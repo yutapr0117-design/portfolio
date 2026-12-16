@@ -175,3 +175,28 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 委員会が取り下げを受けたこと（受領の確認の通はアーカイブに無い）。AI の書いた提出の扱いの規則。
 
 **反映**: B14（AIDL-1.0 は決める側の批判の後に提出者が取り下げた・却下の記録は無い —— ドシエへ）/ なし（ACD の本文と入口の変更は無い・次の版の監視は統合の日次で）。
+
+## 1.543 PMP-SBsSL 1.1 の審査（`license-review` 2026-12-15）—— 人格権を明示した帰属なしのライセンスに、決める側の Piana 氏が「人格権は在る所では放棄できず、PD の献呈の証書のつまずきどころ」、Chestek 氏が「事業体の名を冠したライセンスはもう承認しない」「specificity は解くより多くの問題を生むことがある」、参加者の Fleming 氏が「CC-0 との比較を」と書いた
+
+**方法**: `license-review` の 12 月の写し（`~/osi-archive-cache`）が 10 → 17 通に増え、増えた 7 通は 1 本のスレッド（提出 1・返信 6・どれも 12-15）。`add_round.py` で[無改変で置いた](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt)。引用の行は引用（`>`）でない行。決める側・参加者の区別は §1.540・§1.541 の書き方に合わせた。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"The intended gap is a simple no-attribution license with explicit, narrowly limited treatment of moral rights across jurisdictions. 0BSD and MIT-0 already permit no-notice use"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L33-L36) | 提出者（Maximilian Wolff 氏・個人の立場）2026-12-15 | 隙を「人格権の明示の扱い」に置く提出。ACD は 2.6 で人格権を放棄し、同意し、2.5(c) で約束する —— 同じ面を扱う |
+| [*"A lawyer assisted me; I wrote the license text. It has not received a separate formal legal review."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L61-L62) | 同 | 提出の材料に法律家の関わりを書いた型。ACD の B.0 の「法律家は読んでいない」と同じ面 |
+| [*"It would be useful if you also provided a comparison against CC-0, which is intended to fill the same need."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L129-L129) | Kevin P. Fleming 氏 2026-12-15（参加者） | ACD は `ACD-1.0.comparison.md` で CC0 を「意図で最も近い」と比べている —— 求められる比べの型を既に持つ |
+| [*"I believe also that the OSI no longer approves licenses that are named for an entity."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L179-L180) | Pamela Chestek 氏 2026-12-15 | ACD の名は *Autonomous Commons Dedication*（草案の題）で、事業体の名を含まない |
+| [*"moral rights, where they exist, are AFAICT all non-waivable, can't be assigned. … This is one of the stumbling points of all PD dedication deeds."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251-L251) | Carlo Piana 氏 2026-12-15（*"personal opinions and capacity"* と自分で書く） | ACD の 2.6 の放棄に直に当たる |
+| [*"Sometimes specificity causes more problems than it solves."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L314-L314) | Pamela Chestek 氏 2026-12-15 | 原文と形を定義して許諾を形ごとに書いた文が、どの形にも当たらない物を生む、という指摘の結び（L298〜L313）。議題 116 の物差しに当たる |
+
+**読み。**
+- (人格権・Piana 氏) 「放棄できない」は ACD の 2.6 の第一の肢（*waives*）に当たる。ACD は放棄だけに頼らない —— 同じ 2.6 が *"consents, at any time, … to every act or omission … that would otherwise infringe them"* と同意を重ね、2.7 が各肢を *"in its own right, cumulatively, for every jurisdiction, and to the fullest extent the law permits"* で独り立ちさせる。放棄が効かない所でも同意が残る形で、Piana 氏の指摘は ACD が既に前提にしている。残る隙（同意も予見できる変更に限られる法域・遺族の訴え）は開示の一覧の 1 項（LH-6・*Core of moral rights*）が英語で既に開示している。
+- (人格権・逆側) Piana 氏は「すべての PD の献呈の証書のつまずきどころ」と書き、帰属は *"a condition for the copyright grant, not a reinforcement of the equivalent moral right"* と考えるべきだとも書く。ACD は帰属を条件にしない（4.4 *"however phrased, including for attribution or citation, is not a condition"*）ので、この型の答えを取らない。同意の重ねが審査で足りると読まれるかは、この通からは分からない。
+- (名・Chestek 氏) 「事業体の名」の規則は ACD に当たらない（名は事業体でなく、Dedicator の名も入らない）。この規則が書かれた場所（理事会の決定か、委員会の運用か）はこの通には無い。空白を均した 512 か月の写しを *"named for/after (an|a|the) entity/company/organization/…"* の型で数えると、この 1 通だけが当たった —— 型の外の言い方は数えていない。
+- (CC0・Fleming 氏) 「同じ必要を満たすものとして CC-0 と比べよ」は、ACD の提出でも同じ問いが来る見込みを示す。比べは `comparison.md` に在るが、提出の材料（B.0）から CC0 の比べを指しているかは、ドシエが照らす。
+- (specificity・Chestek 氏) 定義を細かく置くことが、意図しない隙を作るという指摘。ACD の草案は定義の節（1.1〜）を持ち、main の草案で 5,489 語（議題 122 の採用の前）。議題 116 の「同じ効果なら短い方」と同じ向きで、短縮の採否（codex の PR 8969 など）の逆側でなく、順側の材料。
+- (法律家) 提出者は「法律家が手伝ったが別の正式な法的レビューは無い」と書いた。この通の返信はこれを論じていない —— 法律家のレビューの要否について、この審査は何も示さない（§1.141 の 2007-12 の要件の外れはそのまま）。
+
+**この節が establish しないこと。** PMP-SBsSL の結論（12-15 の時点で審査は始まったばかり）。Chestek 氏の「事業体の名」の規則の出典。Piana 氏の人格権の読みがイタリア法の外でも同じか（本人は *"where they exist"* と限る）。ACD の同意の重ねが審査で足りると読まれること。
+
+**反映**: 入口・提出の材料（CC0 との比べを B.0 か REVIEWERS から指しているか —— ドシエへ）/ なし（人格権は 2.6・2.7 と開示の一覧の LH-6 が既に持つ・名は当たらない）/ 議題 116 の材料（Chestek 氏の specificity —— 本文と統合へ）。

@@ -1,0 +1,380 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-16 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-16)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-16T02:14:49Z
+Messages: 7 selected from 7 subject-filter matches.
+Subject-filter: literal "Request for approval: PMP-SBsSL 1.1"
+Selected-subjects: ["Request for approval: PMP-SBsSL 1.1"]
+Senders: Progmasoft Support, Kevin P. Fleming, Richard Fontana, Pamela Chestek, Carlo Piana, Rob Landley
+Position: Not addressed to us and not about ACD. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From support at progmasoft.com  Tue Dec 15 04:17:24 2026
+From: support at progmasoft.com (Progmasoft Support)
+Date: Tue, 15 Dec 2026 07:17:24 +0300
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+Message-ID: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+
+Hello License Review list,
+
+I am submitting the Progmasoft Public Simplified BSD-style Source 
+License, Version 1.1 (PMP-SBsSL 1.1), for review as a new license.
+
+Submitter and license steward: Maximilian Wolff, Lead Developer of 
+Progmasoft. I am submitting in my individual capacity. Progmasoft is a 
+non-commercial open-source project.
+Contact: support at progmasoft.com <mailto:support at progmasoft.com>
+
+Purpose and gap:
+PMP-SBsSL permits commercial and proprietary use without requiring 
+retention of copyright notices, reproduction of the license text, or 
+statements of modifications. It also expressly addresses moral rights: 
+to the extent permitted by applicable law, it authorizes the limited 
+exercise needed to use the software without attribution or notice, 
+while preserving rights that cannot be waived. The intended gap is a 
+simple no-attribution license with explicit, narrowly limited treatment 
+of moral rights across jurisdictions. 0BSD and MIT-0 already permit 
+no-notice use; PMP-SBsSL's stated distinction is this explicit 
+moral-rights clause and its express reservation of non-waivable rights. 
+I recognize the similarity to those licenses and ask the review to 
+assess whether this distinction provides a meaningful gap.
+
+OSD statement:
+I affirm that PMP-SBsSL 1.1 meets OSD 3, 5, 6, and 9. It makes source 
+available and permits modification and derivative works; it does not 
+discriminate against persons, groups, or fields of endeavor; and its 
+terms apply to the licensed software rather than unrelated software.
+
+Adoption and identifiers:
+No software projects currently use PMP-SBsSL 1.1. The unique license 
+name is "PMP-SBsSL 1.1." For source file headers and package metadata, 
+Progmasoft currently uses the project-specific SPDX LicenseRef 
+identifiers LicenseRef-PMP-SBsSL-1.1-only and 
+LicenseRef-PMP-SBsSL-1.1-or-later; these are not SPDX License List 
+identifiers. We plan to seek SPDX review after the OSI review. The 
+English (en-US) text is canonical; the French (fr-FR) text is a 
+convenience translation.
+
+Canonical URL: <https://license.progmasoft.com/pmp-sbssl/1.1>
+Repository: <https://github.com/Progmasoft/pmp-sbssl>
+
+Legal drafting:
+A lawyer assisted me; I wrote the license text. It has not received a 
+separate formal legal review.
+
+The canonical plain-text license is attached.
+
+Regards,
+Maximilian Wolff
+Lead Developer, Progmasoft; license steward, PMP-SBsSL
+support at progmasoft.com <mailto:support at progmasoft.com>
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261215/2b62becf/attachment.htm>
+-------------- next part --------------
+Progmasoft Public Simplified BSD-style Source License, Version 1.1 (PMP-SBsSL 1.1)
+Canonical URL: https://license.progmasoft.com/pmp-sbssl/1.1
+
+Copyright (c) <YEAR> <COPYRIGHT HOLDER>
+
+1. Definitions
+
+"Source form" means the preferred form for making modifications to the Software, including but not limited to human-readable software source code, documentation source, build scripts, and configuration files. Deliberately obfuscated code or intermediate forms such as the output of a preprocessor or translator do not constitute Source form.
+
+"Object form" means any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, executable binaries, generated documentation, and conversions to other media types.
+
+"Software" means the work of authorship, whether in Source form or Object form, made available under this License.
+
+2. Grant of Rights
+
+Permission is hereby granted, free of charge, to any individual or legal entity obtaining a copy of the Software ("You"), to use, copy, reproduce, modify, merge, publish, distribute in Source form or Object form, sell, and sublicense copies of the Software and derivative works, for any purpose, including commercial and proprietary (closed-source) purposes, without any requirement to retain copyright notices, reproduce this license text, or state modifications.
+
+To the greatest extent permitted by, but not in contravention of, applicable law, the copyright holder waives, or where waiver is not legally effective under applicable law, grants a limited, non-exclusive, royalty-free authorization to exercise and agrees not to assert, any moral rights (including rights of attribution and integrity) solely to the limited extent strictly necessary to enable You to exercise the rights granted under this Section 2 without attribution or notice requirements. Nothing in this License limits any non-waivable moral right that cannot lawfully be waived, authorized, or restricted under applicable law.
+
+3. Non-Endorsement
+
+Nothing in this License grants any right to use the names, trademarks, service marks, or logos of the copyright holder or contributors to endorse or promote products derived from this Software without specific prior written permission.
+
+4. Disclaimer of Warranty and Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+5. Future Versions, Severability, and Canonical Language
+
+If the copyright holder designates the Software under LicenseRef-PMP-SBsSL-1.1-or-later, You may, at Your option, follow the terms and conditions either of this Version 1.1 or of any later version published by Progmasoft.
+
+If any provision of this License is held invalid or unenforceable under applicable law, that provision shall be limited or reformed to the minimum extent necessary to make it enforceable, and the remaining provisions shall remain in full force and effect.
+
+The English (en-US) version of this License is the sole canonical and legally binding text. Any translation is provided for convenience only and has no legal effect in the event of a discrepancy.
+
+---
+License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses/by-nd/4.0/).
+You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.
+
+From lists.osi-license-review at kevin.km6g.us  Tue Dec 15 12:52:47 2026
+From: lists.osi-license-review at kevin.km6g.us (Kevin P. Fleming)
+Date: Tue, 15 Dec 2026 07:52:47 -0500
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+Message-ID: <2bd674f4-c5f9-4614-89f6-172ab7583874@app.fastmail.com>
+
+On Mon, Dec 14, 2026, at 23:17, Progmasoft Support via License-review wrote:
+> PMP-SBsSL permits commercial and proprietary use without requiring retention of copyright notices, reproduction of the license text, or statements of modifications. It also expressly addresses moral rights: to the extent permitted by applicable law, it authorizes the limited exercise needed to use the software without attribution or notice, while preserving rights that cannot be waived. The intended gap is a simple no-attribution license with explicit, narrowly limited treatment of moral rights across jurisdictions. 0BSD and MIT-0 already permit no-notice use; PMP-SBsSL's stated distinction is this explicit moral-rights clause and its express reservation of non-waivable rights. I recognize the similarity to those licenses and ask the review to assess whether this distinction provides a meaningful gap. 
+
+It would be useful if you also provided a comparison against CC-0, which is intended to fill the same need.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261215/d31e0039/attachment.htm>
+
+From rfontana at redhat.com  Tue Dec 15 15:53:29 2026
+From: rfontana at redhat.com (Richard Fontana)
+Date: Tue, 15 Dec 2026 10:53:29 -0500
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: <2bd674f4-c5f9-4614-89f6-172ab7583874@app.fastmail.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+ <2bd674f4-c5f9-4614-89f6-172ab7583874@app.fastmail.com>
+Message-ID: 
+ <CAC1cPGz=7HBX9UarQji6_zNYmeFkJGXPCDY=JH_7v5zrQE+UKA@mail.gmail.com>
+
+Not a substantive comment, but calling this "BSD-style" seems odd
+since there is essentially no textual similarity to any of the
+historical BSD licenses. We do have the precedent of 0BSD in this
+regard but that is based on the ISC license which was used by OpenBSD.
+
+Richard
+
+On Tue, Dec 15, 2026 at 7:54 AM Kevin P. Fleming via License-review
+<license-review at lists.opensource.org> wrote:
+>
+> On Mon, Dec 14, 2026, at 23:17, Progmasoft Support via License-review wrote:
+>
+> PMP-SBsSL permits commercial and proprietary use without requiring retention of copyright notices, reproduction of the license text, or statements of modifications. It also expressly addresses moral rights: to the extent permitted by applicable law, it authorizes the limited exercise needed to use the software without attribution or notice, while preserving rights that cannot be waived. The intended gap is a simple no-attribution license with explicit, narrowly limited treatment of moral rights across jurisdictions. 0BSD and MIT-0 already permit no-notice use; PMP-SBsSL's stated distinction is this explicit moral-rights clause and its express reservation of non-waivable rights. I recognize the similarity to those licenses and ask the review to assess whether this distinction provides a meaningful gap.
+>
+>
+> It would be useful if you also provided a comparison against CC-0, which is intended to fill the same need.
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+From pamela at chesteklegal.com  Tue Dec 15 18:18:05 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 15 Dec 2026 10:18:05 -0800
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: 
+ <CAC1cPGz=7HBX9UarQji6_zNYmeFkJGXPCDY=JH_7v5zrQE+UKA@mail.gmail.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+ <2bd674f4-c5f9-4614-89f6-172ab7583874@app.fastmail.com>
+ <CAC1cPGz=7HBX9UarQji6_zNYmeFkJGXPCDY=JH_7v5zrQE+UKA@mail.gmail.com>
+Message-ID: <7f545486-f2e6-40c0-b053-7d9068342634@chesteklegal.com>
+
+I believe also that the OSI no longer approves licenses that are named 
+for an entity. Do you have an alternative proposal for the name?
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+On 12/15/2026 7:53 AM, Richard Fontana via License-review wrote:
+> Not a substantive comment, but calling this "BSD-style" seems odd
+> since there is essentially no textual similarity to any of the
+> historical BSD licenses. We do have the precedent of 0BSD in this
+> regard but that is based on the ISC license which was used by OpenBSD.
+>
+> Richard
+>
+> On Tue, Dec 15, 2026 at 7:54 AM Kevin P. Fleming via License-review
+> <license-review at lists.opensource.org> wrote:
+>> On Mon, Dec 14, 2026, at 23:17, Progmasoft Support via License-review wrote:
+>>
+>> PMP-SBsSL permits commercial and proprietary use without requiring retention of copyright notices, reproduction of the license text, or statements of modifications. It also expressly addresses moral rights: to the extent permitted by applicable law, it authorizes the limited exercise needed to use the software without attribution or notice, while preserving rights that cannot be waived. The intended gap is a simple no-attribution license with explicit, narrowly limited treatment of moral rights across jurisdictions. 0BSD and MIT-0 already permit no-notice use; PMP-SBsSL's stated distinction is this explicit moral-rights clause and its express reservation of non-waivable rights. I recognize the similarity to those licenses and ask the review to assess whether this distinction provides a meaningful gap.
+>>
+>>
+>> It would be useful if you also provided a comparison against CC-0, which is intended to fill the same need.
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+From carlo at piana.eu  Tue Dec 15 18:43:21 2026
+From: carlo at piana.eu (Carlo Piana)
+Date: Tue, 15 Dec 2026 19:43:21 +0100 (CET)
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+Message-ID: <1840182683.23011529.1797360201218.JavaMail.zimbra@piana.eu>
+
+> Da: "Progmasoft Support via License-review"
+> <license-review at lists.opensource.org>
+> A: "license-review at lists.opensource.org" <license-review at lists.opensource.org>
+> Cc: "Progmasoft Support" <support at progmasoft.com>
+> Inviato: Martedì, 15 dicembre 2026 5:17:24
+> Oggetto: [License-review] Request for approval: PMP-SBsSL 1.1
+
+> Hello License Review list, I am submitting the Progmasoft Public Simplified
+> BSD-style Source License, Version 1.1 (PMP-SBsSL 1.1), for review as a new
+> license. Submitter and license steward: Maximilian Wolff, Lead Developer of
+> Progmasoft. I am submitting in my individual capacity. Progmasoft is a
+> non-commercial open-source project. Contact: [ mailto:support at progmasoft.com |
+> support at progmasoft.com ] Purpose and gap: PMP-SBsSL permits commercial and
+> proprietary use without requiring retention of copyright notices, reproduction
+> of the license text, or statements of modifications. It also expressly
+> addresses moral rights: to the extent permitted by applicable law, it
+> authorizes the limited exercise needed to use the software without attribution
+> or notice, while preserving rights that cannot be waived.
+
+Not commenting the substance, just flagging that moral rights, where they exist, are AFAICT all non-waivable, can't be assigned. I am practicing Italian law and that is the case. This is one of the stumbling points of all PD dedication deeds. Attribution in licenses must be considered a condition for the copyright grant, not a reinforcement of the equivalent moral right. 
+
+I hold a personal position that moral rights do not exist in software, but this is a digression and not a widely accepted position, for that matter. 
+
+[...] 
+
+Cheers 
+
+Carlo (personal opinions and capacity) 
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261215/a988bdce/attachment.htm>
+
+From rob at landley.net  Tue Dec 15 19:48:56 2026
+From: rob at landley.net (Rob Landley)
+Date: Tue, 15 Dec 2026 13:48:56 -0600
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: 
+ <CAC1cPGz=7HBX9UarQji6_zNYmeFkJGXPCDY=JH_7v5zrQE+UKA@mail.gmail.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+ <2bd674f4-c5f9-4614-89f6-172ab7583874@app.fastmail.com>
+ <CAC1cPGz=7HBX9UarQji6_zNYmeFkJGXPCDY=JH_7v5zrQE+UKA@mail.gmail.com>
+Message-ID: <5c2a9168-5f90-4677-9bf7-c2b5695b78af@landley.net>
+
+On 12/15/26 09:53, Richard Fontana via License-review wrote:
+> Not a substantive comment, but calling this "BSD-style" seems odd
+> since there is essentially no textual similarity to any of the
+> historical BSD licenses. We do have the precedent of 0BSD in this
+> regard but that is based on the ISC license which was used by OpenBSD.
+
+_And_ I asked Kirk McKusick back in 2013 _before_ I started using the 
+name. (And got it in writing later.)
+
+https://landley.net/toybox/0bsd-mckusick.txt
+
+https://www.oreilly.com/openbook/opensources/book/kirkmck.html
+
+Rob
+
+From pamela at chesteklegal.com  Tue Dec 15 20:35:57 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 15 Dec 2026 12:35:57 -0800
+Subject: [License-review] Request for approval: PMP-SBsSL 1.1
+In-Reply-To: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+References: <0XJ2QT.IAVZA43UZHYO2@progmasoft.com>
+Message-ID: <900f2b4f-515f-4321-88ba-ac5d0c29b9b2@chesteklegal.com>
+
+What is the purpose of distinguishing source code and object code? There 
+is no obligation to provide either, so how does it matter? By defining 
+it you may be leaving inadvertent gaps, or you already have one. You say 
+"Deliberately obfuscated code or intermediate forms such as the output 
+of a preprocessor or translator do not constitute Source form." So are 
+these Object form instead? Or neither type, so they are not Software and 
+this license doesn't grant a license for obfuscated or intermediate 
+forms that may be included in project? This problem is compounded by 
+then granting the license to use, copy, reproduce, modify, merge, 
+publish and distribute expressly for Source form and Object form, but 
+apparently not for any other forms? It continues to be confusing by then 
+granting rights "[to] sell, and sublicense copies of the Software and 
+derivative works" -- is this broader, the right to sell and sublicense 
+has been granted for Software in all forms? So I can't publish an 
+intermediate form, but I can sell it?
+
+Sometimes specificity causes more problems than it solves.
+
+As with the title, you should remove the reference to Progmasoft in the 
+section on future versions. You can use "license steward" instead.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+
+On 12/14/2026 8:17 PM, Progmasoft Support via License-review wrote:
+> Hello License Review list, I am submitting the Progmasoft Public 
+> Simplified BSD-style Source License, Version 1.1 (PMP-SBsSL 1.1), for 
+> review as a new license. Submitter and license steward: Maximilian 
+> Wolff, Lead Developer of Progmasoft. I am submitting in my individual 
+> capacity. Progmasoft is a non-commercial open-source project. Contact: 
+> support at progmasoft.com Purpose and gap: PMP-SBsSL permits commercial 
+> and proprietary use without requiring retention of copyright notices, 
+> reproduction of the license text, or statements of modifications. It 
+> also expressly addresses moral rights: to the extent permitted by 
+> applicable law, it authorizes the limited exercise needed to use the 
+> software without attribution or notice, while preserving rights that 
+> cannot be waived. The intended gap is a simple no-attribution license 
+> with explicit, narrowly limited treatment of moral rights across 
+> jurisdictions. 0BSD and MIT-0 already permit no-notice use; 
+> PMP-SBsSL's stated distinction is this explicit moral-rights clause 
+> and its express reservation of non-waivable rights. I recognize the 
+> similarity to those licenses and ask the review to assess whether this 
+> distinction provides a meaningful gap. OSD statement: I affirm that 
+> PMP-SBsSL 1.1 meets OSD 3, 5, 6, and 9. It makes source available and 
+> permits modification and derivative works; it does not discriminate 
+> against persons, groups, or fields of endeavor; and its terms apply to 
+> the licensed software rather than unrelated software. Adoption and 
+> identifiers: No software projects currently use PMP-SBsSL 1.1. The 
+> unique license name is "PMP-SBsSL 1.1." For source file headers and 
+> package metadata, Progmasoft currently uses the project-specific SPDX 
+> LicenseRef identifiers LicenseRef-PMP-SBsSL-1.1-only and 
+> LicenseRef-PMP-SBsSL-1.1-or-later; these are not SPDX License List 
+> identifiers. We plan to seek SPDX review after the OSI review. The 
+> English (en-US) text is canonical; the French (fr-FR) text is a 
+> convenience translation. Canonical URL: 
+> https://license.progmasoft.com/pmp-sbssl/1.1 Repository: 
+> https://github.com/Progmasoft/pmp-sbssl Legal drafting: A lawyer 
+> assisted me; I wrote the license text. It has not received a separate 
+> formal legal review. The canonical plain-text license is attached. 
+> Regards, Maximilian Wolff Lead Developer, Progmasoft; license steward, 
+> PMP-SBsSL support at progmasoft.com
+>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261215/09ca9b29/attachment-0001.htm>
+
