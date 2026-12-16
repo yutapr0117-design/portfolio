@@ -911,3 +911,30 @@ Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られ�
 **本文の照らし（議題 121・本文 28・2026-12-15）**: Hermes の読みを受ける —— 本文が議題 119 の (A′) で「同じ効果」と記録したのは、寄与として提出された Work だけを見ていた（通知で献呈された Work が後から 1.11 の寄与になる場面を見ていなかった）。**本文の形 (a′)**: *"Where this Dedication applies to the Work only by Section 10.4, the only material in paragraph (a) is …"*（**+5**・議題 119 の後の草案 5,481 → 5,486）—— 寄与の適用の道は 10.4 なので、条番号で経路を名指す。Hermes の (a)（*"Where the Dedicator applied this Dedication to the Work only as a Contribution,"*・+7）より 2 語短く、*as a Contribution* の身分の語を使わない。**掛かり先**: *only by Section 10.4* は、通知（10.1・10.2）でも当てられた Work を外す —— 通知で献呈された Work は他人が取り込んでも (a) の一般の肢が残る。献呈者が自分で通知と提出の両方をした Work も一般の肢が残る（*only* —— 受け手に広い側）。**逆側**: 10.4 の条番号で引くので、10.4 を動かすと引きが割れる（条番号の名指しは草案に多い型で、確定の道具の地図が照らす）。台帳の LH-133（ドシエ）。
 
 **採否（合議・議題 121・§219）**: (a′) を採った（+8 → 5,489 語）。
+
+## 220. T386 —— T385 で引き金から *Contribution* が消え、2.3 の末の文の後半の *the Contribution* 3 か所の先行詞が文に無い（ドシエの反例・issue 8967・議題 122の材料・本文 28・2026-12-16）
+
+**文**: 2.3 の末の文（議題 121 の採用の後）*"Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, the only material in paragraph (a) is the material it was submitted for inclusion in, taken as it stood when the Contribution was first included in it or, if the Contribution was never included in it, when the Contribution was submitted."*
+
+**隙**: 前は引き金 *"Where the Work is a Contribution"* が *the Contribution* を導いていた。T385 の引き金には *Contribution* の語が無く、定冠詞の *the Contribution* が「どの寄与か」は文に無い。読み手は「10.4 で適用したのだから寄与」と補うが、審査者が引っかかる型（議題 119 の (A″) で退けた省略と同じ向き）。
+
+**形**:
+- (a) 3 か所の *the Contribution* を *the Work* に（±0）—— **ドシエが取り下げた**: 1.3 で献呈者ごとの Work は適用した素材の全部（*has applied*）なので、同じ献呈者が寄与を 2 つ出すと *when the Work was first included* の時点が割れ、別々の提出先なら *it* も複数を指す。
+- **(b) T386′**: *"…the only material in paragraph (a) is, for each Contribution, the material it was submitted for inclusion in, taken as it stood when that Contribution was first included in it or, if that Contribution was never included in it, when that Contribution was submitted."*（**+3**・ドシエ）—— 寄与ごとに先行詞を置く。
+- (c) 直さない（±0）—— 先行詞の無い *the Contribution* は寄与ごとに読めるので効果は 1 つ。
+- (d) 採掘の *for each of its Contributions*（(b) から +2）—— 持ち主の語が無いと、同じプロジェクトへの他人の寄与まで含む「寄与の全部」と読む余地（寄与者に重い）。
+- **(e) 本文 *for each of the Dedicator's Contributions***（(b) から +3・合計 **+6**）—— この文では *its* の直前の名詞が引き金の *the Work* で「その Work の寄与」と読む余地が立つので、*the Dedicator's* で持ち主を名指す。
+
+**語数**: (a) ±0・(b) +3（5,492）・(c) ±0・(d) +5（5,494）・(e) +6（5,495）。
+
+**詰め直し**: (b) は *for each Contribution* の 3 語で先行詞と寄与ごとの読みを 1 度に置き、*the* を *that* に替える（±0）。
+
+**掛かり先**: (b) *for each Contribution* が *the material it was submitted for inclusion in* の *it* と後の *that Contribution* の先行詞になり、寄与ごとに時点と提出先が決まる（同じ献呈者の寄与が 2 つでも割れない）。
+
+**504**: LH-133（閉じの便の根拠の語 —— ドシエが T386 の後に当て直す）。
+
+**ドシエの当て直し**: 
+
+**本文の推し**: (e)（+6）。(c) は効果は 1 つだが先行詞の無い定冠詞を審査者が起草の粗さ（B13）と読む逆側が残り、(b) は他人の寄与まで含む読み（採掘）、(d) は *its* の先行詞の割れが残る。効果が割れる所なので短さより割れの無さを先に置く。
+
+**逆側**: (e) は 6 語を足す（余白 155 → 149）。(c) は語を足さないが、先行詞の無い *the Contribution* が残る。
