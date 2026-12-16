@@ -34,21 +34,24 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
 
   (Items 1.5-1 to 1.5-36 are in LICENSES/CHANGES-ACD-1.6-ITEMS-1.5.txt.)
 
-   1.6-1. The combination of a Contribution with the material it was submitted
-       for inclusion in is measured against that material as it stood when the
-       Contribution was first included in it or, if it never was, when it was
-       submitted (Section 2.3). Narrower for recipients than ACD-1.5, under
-       which that material could be read as it later grows (Section 9.1); wider
-       for recipients than ACD-1.4, under which whether the combination was
-       reached was a divided reading (errata E95); lighter for contributors,
-       whose licence is fixed when their Contribution is taken in, though a
-       Contribution never taken in, one that is rejected for example, still
-       licenses the combination as that material stood when it was submitted;
-       the claims counted include those acquired later (Section 1.7). For a
-       Contribution, that material is the only material with which its
-       combination is reached: the general words of Section 2.3(a) (item
-       1.6-63) do not reach the project as it grows after that time, or other
-       material (item 1.6-92).
+   1.6-1. Where the Dedicator applies this Dedication to the Work only as
+       Section 10.4 states, the combination of each of that Dedicator's
+       Contributions with the material it was submitted for inclusion in is
+       measured against that material as it stood when that Contribution was
+       first included in it or, if it never was, when it was submitted (Section
+       2.3). Narrower for recipients than ACD-1.5, under which that material
+       could be read as it later grows (Section 9.1); wider for recipients than
+       ACD-1.4, under which whether the combination was reached was a divided
+       reading (errata E95); lighter for contributors, whose licence is fixed
+       when their Contribution is taken in, though a Contribution never taken
+       in, one that is rejected for example, still licenses the combination as
+       that material stood when it was submitted; the claims counted include
+       those acquired later (Section 1.7). For such a Dedicator, that material
+       is the only material with which the combination is reached: the general
+       words of Section 2.3(a) (item 1.6-63) do not reach the project as it
+       grows after that time, or other material (item 1.6-92). A Dedicator who
+       also applies this Dedication to the material by a notice is not within
+       this limit (item 1.6-93).
 
    1.6-2. A person to whom a Covered Right or a Patent Claim is later
        exclusively licensed is bound only if that person is or becomes entitled
@@ -576,9 +579,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        material with which it is designed, documented, or reasonably expected to
        be used. Wider for recipients; heavier for the Dedicator. A law that
        requires each use to be named, or lets an author revoke a grant for
-       unknown uses, is not closed by these words. They do not apply to a
-       Contribution, for which Section 2.3 names the only material (items 1.6-1
-       and 1.6-92).
+       unknown uses, is not closed by these words. They do not apply where the
+       Dedicator applies this Dedication to the Work only as Section 10.4
+       states, for which Section 2.3 names the only material (items 1.6-1 and
+       1.6-92); they do apply to a Work dedicated by a notice that another
+       person later submits as a Contribution (item 1.6-93).
 
    1.6-64. Section 7.2(b) binds a person in whose favour a security interest is
        granted once entitled to enforce the right, Section 7.2(c) binds a person
@@ -835,27 +840,37 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Wider for recipients; heavier for a Dedicator whose service requires
        authentication.
 
-   1.6-92. Where the Work is a Contribution, the only material in Section 2.3(a)
-       with which its combination is reached is the material it was submitted
-       for inclusion in, taken as it stood when the Contribution was first
-       included in it, or when it was submitted if it was never included
-       (Section 2.3). The general words of Section 2.3(a) on material with which
-       the Work is designed, documented, or reasonably expected to be used (item
-       1.6-63) apply only to a Work that is not a Contribution. ACD-1.4 and
-       ACD-1.5 did not name a Contribution's combination with other material;
-       their "caused by subject matter" in the Work can be read to reach it, as
-       errata E95 records for the material a Contribution was submitted for, and
-       this draft's "alone or combined with" the named material does not.
-       Narrower for recipients, and lighter for contributors, than that reading
-       and than the general words alone would be. The same as Apache-2.0 Section
-       3 in limiting the combination to the work submitted to.
+   1.6-92. Where the Dedicator applies this Dedication to the Work only as
+       Section 10.4 states, the only material in Section 2.3(a) with which the
+       combination of each of that Dedicator's Contributions is reached is the
+       material it was submitted for inclusion in, taken as it stood when that
+       Contribution was first included in it, or when it was submitted if it was
+       never included (Section 2.3). The general words of Section 2.3(a) on
+       material with which the Work is designed, documented, or reasonably
+       expected to be used (item 1.6-63) apply to every other Work, including a
+       Work dedicated by a notice that is later submitted as a Contribution
+       (item 1.6-93). ACD-1.4 and ACD-1.5 did not name a Contribution's
+       combination with other material; their "caused by subject matter" in the
+       Work can be read to reach it, as errata E95 records for the material a
+       Contribution was submitted for, and this draft's "alone or combined with"
+       the named material does not. Narrower for recipients, and lighter for
+       contributors, than that reading and than the general words alone would
+       be. The same as Apache-2.0 Section 3 in limiting the combination to the
+       work submitted to.
 
-   1.6-93. The limit in Section 2.3 to the material a Contribution was submitted
-       for inclusion in applies only where the Dedicator applies this Dedication
-       to the Work only as Section 10.4 states (item 1.6-92). A Work dedicated
-       by a notice that another person later submits to a project keeps the
-       general words of Section 2.3(a), so that its licence does not narrow
-       after it was given. Wider for recipients than item 1.6-92 alone.
+   1.6-93. Whether the limit in item 1.6-92 applies is decided for each
+       Dedicator by how that Dedicator applied this Dedication, not by whether
+       the material is a Contribution (Section 2.3). A Dedicator who dedicated a
+       Work by a notice keeps the general words of Section 2.3(a) when another
+       person later submits that Work to a project, so that the licence does not
+       narrow after it was given (Section 2.4); the person who submits it, as a
+       Dedicator of that Contribution (Section 10.4), is limited as item 1.6-92
+       states. A contributor who also applies this Dedication to the material by
+       a notice, in that contributor's own copy for example, keeps the general
+       words and does not have the limit. Wider for recipients, and heavier for
+       such a Dedicator or contributor, than ACD-1.4, under which whether a
+       combination was reached was a divided reading (errata E95), as items
+       1.6-1 and 1.6-63 state.
 
    1.6-94. Section 2.3 states the limit to the material a Contribution was
        submitted for inclusion in for each of the Dedicator's Contributions, so
