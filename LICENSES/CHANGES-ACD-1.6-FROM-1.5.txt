@@ -681,5 +681,9 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       keeps the general words of Section 2.3(a) when another person submits it
       (trial T385). (+8 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5489 words, 55 clauses.
+    * Section 2.3: the limit to the material a Contribution was submitted for
+      inclusion in is stated for each of the Dedicator's Contributions, so that
+      each has its own time and destination (trial T386). (+6 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5495 words, 55 clauses.
       Both are counted from the title, below the separator line.

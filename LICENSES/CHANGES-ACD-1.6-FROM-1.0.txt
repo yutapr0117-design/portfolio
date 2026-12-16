@@ -232,7 +232,8 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       material (item 1.6-92). The patent licence reaches only a controlled
       claim, and paragraphs (a) and (b) are alternatives (item 1.6-78). The same
       in effect as intended. The limit applies only where the Dedicator applies
-      this Dedication to the Work only as Section 10.4 states (item 1.6-93).
+      this Dedication to the Work only as Section 10.4 states (item 1.6-93). The
+      limit is stated for each of the Dedicator's Contributions (item 1.6-94).
 
   10. Section 2.3(b) (item 1.5-6; ACD-1.4 and ACD-1.5): as to a Result, the
       patent licence reaches a feature that the Work teaches or embodies, that
