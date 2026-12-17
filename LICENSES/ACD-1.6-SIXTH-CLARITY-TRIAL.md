@@ -497,6 +497,21 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **語を戻して採った**（議題 123・B: *in either case* を残す（Hermes issue 9017・ドシエ））—— 草案へ
 
+### §255 の追試（§10.1・§10.5・未採決）
+
+通知例の無条件性を簡潔にし、改変の扱いと配布できる三類型の導入をまとめる。T421 の in either case を維持する。
+
+- **照合する例**　名称の大文字小文字だけを替えた版と、識別子に小文字の acd- と数字を含む版が、ともに禁止に該当するか。
+- **測定**　議題 123 反映後の草案で 61 → 56 語（置換部分のみ、全文 −5 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "10.1", "old": "No conditions are imposed on the work.", "new": "The work carries no conditions."},
+  {"clause": "10.5", "old": "Modified texts may be distributed under any name and identifier, but never under a name containing \"Autonomous Commons Dedication\" or an identifier containing \"ACD-\" followed by a digit, in either case regardless of case.", "new": "Modified texts may be distributed under any name and identifier except a name containing \"Autonomous Commons Dedication\" or an identifier containing \"ACD-\" followed by a digit, in either case regardless of case."},
+  {"clause": "10.5", "old": "Line breaks, indentation and markup do not count as modifications. The following are not modified texts. Anyone may distribute them:", "new": "Line breaks, indentation and markup are not modifications. The following are not modified texts and anyone may distribute them:"}
+]
+```
+
 ## 256. T422 —— 10.5(a) を詰める（-2）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
