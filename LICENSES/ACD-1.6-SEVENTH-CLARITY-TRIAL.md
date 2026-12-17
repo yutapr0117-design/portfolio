@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 278. T444 —— §1.5・§1.6 を詰める（−7）｜将来の人格権と譲渡後の Covered Right（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *""Moral Rights" means the rights of authors or performers to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or in future. Moral Rights include a right the law declares inalienable."* → 後 *""Moral Rights" means authors' or performers' rights to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or later. Moral Rights include a right the law declares inalienable."*
+- 前 *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it."* → 後 *"A right that is a Covered Right on application of this Dedication or later remains one after the Dedicator ceases to hold it."*
+
+**詰め直し**　著作者・実演家を所有格で示す。Covered Right であった時と、保持をやめた後の二つの時点を一文で結ぶ。置換部分は 75 → 68 語。
+
+- **掛かり先**　作品を献呈した翌年に得た権利を、その翌年に手放した。献呈時に保持していた場合と同じく Covered Right に残るか。
+- **先行の反例**　T391・T392 と §259 の holds を維持。人格権の氏名表示・同一性・初回公表、後発の権利と不可譲の権利を照合する。
+- **逆側**　LH-107 は or later が適用後に取得した権利にも及ぶかを再検証する。譲渡後まで権利自体を保持すると読めるなら現行文を残す。
+- **504**　1 行（LH-107 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
