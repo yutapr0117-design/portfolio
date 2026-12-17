@@ -1,0 +1,49 @@
+Source: OSI license-review public archive, 2025-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-February.txt=2026-10-24T12:25:49Z
+Messages: 1 selected from 18 subject-filter matches.
+Subject-filter: literal "MGB 1.0"
+Selected-subjects: ["Request for approval of the resubmitted new \"MGB 1.0\" license"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon at webmink.com  Tue Feb 25 16:02:49 2025
+From: simon at webmink.com (Simon Phipps)
+Date: Tue, 25 Feb 2025 16:02:49 +0000
+Subject: [License-review] Request for approval of the resubmitted new
+ "MGB 1.0" license
+In-Reply-To: <cbdc3a69-5afc-1048-7388-681d8a321825@chesteklegal.com>
+References: <BY5PR04MB65509A9A72F56CC796AE6774CEC72@BY5PR04MB6550.namprd04.prod.outlook.com>
+ <84b05454-1fe9-42d7-939c-285aed820cb8@lexpan.law>
+ <1688767557.11087695.1740420949313.JavaMail.zimbra@piana.eu>
+ <6e29c5c6-d6af-c40b-6da8-b868017a1a16@chesteklegal.com>
+ <cbdc3a69-5afc-1048-7388-681d8a321825@chesteklegal.com>
+Message-ID: <CAA4ffp_k8mUwC6Rqyi-F_Dk9AEN_cCCuD=9iNwgCmt8AcPpwqQ@mail.gmail.com>
+
+Hi!
+
+On Tue, Feb 25, 2025 at 5:16?AM Pamela Chestek <pamela at chesteklegal.com>
+wrote:
+
+>
+> On 2/24/2025 9:05 PM, Pamela Chestek wrote:
+>
+> I also think it's a bad precedent for the OSI to approve a license where
+> we know the licensor's intent is not to grant all rights necessary.
+>
+As a non-lawyer struggling to follow the wall of text in the thread, this
+is the decisive point for me. A license is only an open source license if
+it delivers all rights necessary to use, improve and share the software it
+licenses to everyone with no consideration of the way in which  the rights
+are exercised. If there is a risk (especially if it is intentional) that
+some rights are not delivered then it should not be approved.
+
+Cheers
+
+Simon
+(in a personal capacity)
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20250225/a4f3e847/attachment.htm>
+

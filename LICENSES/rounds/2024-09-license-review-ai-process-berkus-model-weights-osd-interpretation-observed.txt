@@ -1,0 +1,47 @@
+Source: OSI license-review public archive, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Adapting the license-review process to AI"
+Selected-subjects: ["Adapting the license-review process to AI"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Thu Sep 12 00:11:13 2024
+From: josh at berkus.org (Josh Berkus)
+Date: Wed, 11 Sep 2024 17:11:13 -0700
+Subject: [License-review] Adapting the license-review process to AI
+In-Reply-To: <33661976-6260-4e11-a139-caec807a3297@rolandturner.com>
+References: <CAH=j4iTnb2ZvZX5zc644HofPok1xFMyzrcdT-A6TyGgmaKzMVQ@mail.gmail.com>
+ <9b32b1a0-981f-46ab-8d10-e91b7711c236@berkus.org>
+ <0812c430-1d59-4579-be43-86ebb1ba90d4@chesteklegal.com>
+ <33661976-6260-4e11-a139-caec807a3297@rolandturner.com>
+Message-ID: <6636dc08-fd5c-4f8a-9ca8-ca5586b89da8@berkus.org>
+
+On 9/9/24 20:59, Roland Turner via License-review wrote:
+>> On 9/9/2024 7:31 PM, Josh Berkus wrote:
+>>
+>> > 2. We will also need to evaluate whether certain types of content 
+>> > (model weights, training process docs, etc.) require any clarification 
+>> > of the OSD for compliance.
+>> I'm not following - the measure will be against the OSAID, not the OSD.
+> 
+> There may be a disconnect here. The checklist accompanying the OSAID 
+> specifically refers to *components* being under OSD -approved or - 
+> compliant licenses, or -conformant terms. The process is not spelled 
+> out, but the implication appears to be that a large part of determining 
+> a complete set of terms' compliance with OSAID will in fact be 
+> determining OSD -compliance or -conformance for individual components.
+> 
+
+Yes, that's exactly what I'm taking about.  Never having tried to verify 
+if the terms for model weights are "OSD-compatible" I don't know yet 
+whether or not we'll need to argue out OSD interpretation in a new 
+context.  We usually do.
+
+
+-- 
+Josh Berkus
+
+

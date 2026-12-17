@@ -1,0 +1,57 @@
+Source: OSI license-review public archive, 2023-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2023-August.txt=2026-10-24T12:25:56Z
+Messages: 1 selected from 11 subject-filter matches.
+Subject-filter: literal "Mulan OWLs"
+Selected-subjects: ["A request for checking the review status of Mulan OWLs v1"]
+Senders: McCoy Smith
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Fri Aug 11 16:52:10 2023
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Fri, 11 Aug 2023 09:52:10 -0700
+Subject: [License-review] A request for checking the review status of
+ Mulan OWLs v1
+In-Reply-To: <d97a8028-ca18-486c-afbb-ff9ab38ea935@berkus.org>
+References: <tencent_432242E7C4943D054CCD1A4363B191998608@qq.com>
+ <1545611467.2073870.1688565578446.JavaMail.zimbra@piana.eu>
+ <b425c2dc-3ae6-e31f-1ed0-c120be7e5fb1@opensource.org>
+ <d97a8028-ca18-486c-afbb-ff9ab38ea935@berkus.org>
+Message-ID: <003b01d9cc74$2c5941e0$850bc5a0$@lexpan.law>
+
+> -----Original Message-----
+> From: License-review <license-review-bounces at lists.opensource.org> On
+> Behalf Of Josh Berkus
+> Sent: Friday, August 11, 2023 9:47 AM
+> To: License submissions for OSI review <license-
+> review at lists.opensource.org>; Pamela Chestek
+> <pamela.chestek at opensource.org>
+> Subject: Re: [License-review] A request for checking the review status of
+> Mulan OWLs v1
+> 
+> On 8/10/23 21:32, Pamela Chestek wrote:
+> >
+> > Is there agreement that these licenses are not appropriate subject
+> > matter for OSI- approval, or are there some who disagree with that
+> > statement?
+> 
+> I'm not ready to take on OSI developing a process and criteria for
+approving
+> content licenses this year.  I do think it's something we should consider
+for
+> the future ... in fact, should have done years ago ... but it's also going
+to be a
+> ginormous effort for someone.  FUrther discussion should move to license-
+> discuss.
+> 
+> --
+> Josh Berkus
+
+Agree with Josh where this discussion should be.
+I will note that the CERN licenses are designed for hardware, not software,
+so I'm not sure that OSI is limited to just software (or primarily directed
+to software) licenses.
+
+
+

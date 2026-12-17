@@ -1,0 +1,58 @@
+Source: OSI license-discuss public archive, 2024-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2024-October.txt=2026-10-24T12:25:24Z
+Messages: 1 selected from 12 subject-filter matches.
+Subject-filter: literal "chewkeanho"
+Selected-subjects: ["Request Discussion Pre-Reviews For New Licenses (chewkeanho-rlos, chewkeanho-cos, chewkeanho-gpos)"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Oct  1 15:57:41 2024
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 1 Oct 2024 11:57:41 -0400
+Subject: [License-discuss] Request Discussion Pre-Reviews For New
+ Licenses (chewkeanho-rlos, chewkeanho-cos, chewkeanho-gpos)
+In-Reply-To: <7c1d3877-57a6-40fb-8627-a345736b9546@berkus.org>
+References: <CA+gMoNWbFtm-6awTfQWNz5Dj1MD8neP3hm7rCza9xXDyA6KT3A@mail.gmail.com>
+ <7c1d3877-57a6-40fb-8627-a345736b9546@berkus.org>
+Message-ID: <9cf42779-1935-400f-a163-0e3ddd1e261f@chesteklegal.com>
+
+
+On 10/1/2024 11:47 AM, Josh Berkus wrote:
+> On 9/29/24 23:58, (Holloway) Chew, Kean Ho via License-discuss wrote:
+>> The main goal is to create a new set of license frameworks which does 
+>> not require issuing multiple outbound licenses (e.g. Apache 2.0 for 
+>> software, CC-BY-ND for images, CC-BY-SA for video, ...) for a single 
+>> project repository and picked up the latest updates in the market 
+>> implementations.
+>
+> Can you explain this goal in more detail?? I think this is the 
+> interesting part to discuss.
+>
+> > Wait,? you mean rlos will not be approved mainly due to reason (1)
+> > 
+> fromhttps://opensource.org/licenses/common-reasons-for-rejection-of-licenses,
+> > right? I drafted this based on BSD-3-Clear and BSD-2-Patent licenses.
+>
+> The BSD-2-Patent license specificially *grants* limited patent rights. 
+> Your license specifically *denies them*, so I don't understand how 
+> it's "based on" the approved license.
+>
+>
+>
+To add to this, IIRC the BSD-Clear license is not an OSI-approved 
+license specifically because it is meant to withhold patent rights.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+300 Fayetteville St.
+Unit 2492
+Raleigh, NC 27602
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+

@@ -1,0 +1,41 @@
+Source: OSI license-review public archive, 2026-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2026-January.txt=2026-10-24T12:26:43Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "OSN-1.0"
+Selected-subjects: ["Submission of Orivex Syscall Note License (OSN-1.0) for OSI Approval"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh.berkus at opensource.org  Fri Jan  9 00:09:47 2026
+From: josh.berkus at opensource.org (Josh Berkus)
+Date: Thu, 8 Jan 2026 16:09:47 -0800
+Subject: [License-review] Submission of Orivex Syscall Note License
+ (OSN-1.0) for OSI Approval
+In-Reply-To: <71e3e4dc-eda3-496c-9921-631ece479c83@opensource.org>
+References: 
+ <CAE0NYFH31bsTaf_Mv1qcz7jqHwPPfy7NMaw_TzxRTC9WLQWYOw@mail.gmail.com>
+ <6844d5f8-3e82-49a3-9890-0cc0898370a5@opensource.org>
+ <71e3e4dc-eda3-496c-9921-631ece479c83@opensource.org>
+Message-ID: <b0232cb7-4946-42ae-bacf-e1de2c6c6fbf@opensource.org>
+
+On 12/10/25 1:04 PM, Josh Berkus wrote:
+
+> Since we have not heard from the submitter, the License Committee will 
+> be recommending that the board reject this license because of drafting 
+> issues and missing supporting data.
+> 
+> Should the submitter return in the future and be available for revisions 
+> and answering questions, the license may be submitted again.
+
+The OSI Board has rejected this license as not listable due to problems 
+with the license submission.  This is not a determination on its 
+validity as an open source license; should a license steward wish to do 
+so, it may be resubmitted.
+
+-- 
+-- Josh Berkus
+OSI Board Member
+
+

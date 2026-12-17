@@ -1,0 +1,83 @@
+Source: OSI license-review public archive, 2023-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2023-January.txt=2026-10-24T12:27:00Z
+Messages: 1 selected from 7 subject-filter matches.
+Subject-filter: literal "MAPOD4D"
+Selected-subjects: ["Submission of license \"MAPOD4D\" for approval"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon at webmink.com  Mon Jan 16 00:07:39 2023
+From: simon at webmink.com (Simon Phipps)
+Date: Mon, 16 Jan 2023 00:07:39 +0000
+Subject: [License-review] Submission of license "MAPOD4D" for approval
+In-Reply-To: <9cad50f0-4c58-66ad-f01e-57ae456971b3@progettosl.eu>
+References: <9cad50f0-4c58-66ad-f01e-57ae456971b3@progettosl.eu>
+Message-ID: <CAA4ffp-fpTcg9-vDwr0vq-hNQCzgP=A0Z9yA38uiotaGz277UA@mail.gmail.com>
+
+Thanks for submitting your license for approval. I would recommend OSI NOT
+to approve this as an open source license for the following OSD-breaching
+reasons:
+
+Section 6: (also in other sections)
+* Prohibition of charging any fee at all
+* Denies the right to apply another license, effectively prohibiting
+incorporation of portions of the code in a larger work under an otherwise
+compatible license apart from as authorised in section 14.
+
+Section 13:
+Denies "other rights" implying rights necessary for a developer or user to
+enjoy the work such as patent rights are not licensed.
+
+Section 17:
+Outright forbids TPMs.
+
+There are other issues too but the above appear disqualifying.
+
+Cheers
+
+Simon
+(in a private capacity)
+
+On Sun, Jan 15, 2023 at 8:26 PM Dr.ssa Serenella Saccon <
+s.saccon at progettosl.eu> wrote:
+
+> Dear Sirs,
+> I am writing to submit our license MAPOD4D for approval.
+> I am sending as attachments the license and the supporting data.
+>
+> I look forward to your communications,
+> best regards.
+>
+>
+> Dr.ssa Serenella Saccon
+>
+> --
+> Leicon di Serenella Saccon - progettosl
+> http://www.progettosl.eu
+> Via delle Cascine 38
+> 21041 Albizzate (Va)
+> Tel. +39 0331993610
+> Mob. +39 3406825226
+> Contact name: Serenella
+> Contact surname: Saccon_______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+
+
+-- 
+*Simon Phipps*
+*Office:* +1 (415) 683-7660 *or* +44 (238) 098 7027
+*Signal/Telegram/Mobile*:  +44 774 776 2816
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20230116/6d971022/attachment.html>
+
