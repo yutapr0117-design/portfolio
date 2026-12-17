@@ -1,0 +1,50 @@
+Source: OSI license-review public archive, 2010-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2010-April.txt=2026-10-24T12:27:08Z
+Messages: 1 selected from 24 subject-filter matches.
+Subject-filter: literal "BSD+1 License"
+Selected-subjects: ["BSD+1 License"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at postgresql.org  Tue Apr  6 03:32:59 2010
+From: josh at postgresql.org (Josh Berkus)
+Date: Mon, 05 Apr 2010 20:32:59 -0700
+Subject: BSD+1 License
+In-Reply-To: <2A84BAD9-65B2-4D50-8235-FEEB71DEDDFC@lavabit.com>
+References: <B3424D7B-BAAB-4B8C-81DE-A1231B7A5955@lavabit.com> <2A84BAD9-65B2-4D50-8235-FEEB71DEDDFC@lavabit.com>
+Message-ID: <4BBAAB6B.5050403@postgresql.org>
+
+Ciao Stefano,
+
+> I have tought about it, and it is more like this: if you make a
+> commercial distribution, share alike. What I want is a copyleft license
+> that isn't as long as the GPL... but I guess it will be better to read
+> and analyse the GPL before making that.
+
+First of all, if people are distributing the work non-commercially, why
+would they care if they make source code available or not?  You're
+adding a condition which has no purpose; only commercial distributors
+care about copyleft requirements.
+
+Four degrees of licenses - BSD/MIT, APL/MPL, GPL, and AGPL -- pretty
+much define the whole spectrum of "completely free" to "copyleft".  Any
+new license hairsplitting you seek to define is essentially pointless.
+
+> I listened the video, and honestly don't know how it is relevant to a
+> BSD license with an extra clause that adds copyleft (without using GPL).
+
+The point is, strange unfamiliar licenses discourage adoption (Method
+#3)  I don't know what your OSS project is, but I highly doubt whatever
+you're doing is so original and innovative that people will be willing
+to buck the company lawyers to have it.  Nothing *I've* ever done ha
+been.  You're just setting yourself up for a failed project.
+
+Pick a well-established license which people, especially company
+laywers, are familiar with.  Unless you are a bored licensing attorney,
+there is no point in writing your own license.
+
+--Josh Berkus
+
+
