@@ -141,6 +141,19 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: ドシエの先行の反例: 小文字の *patent claim* は定義語 *Patent Claim* と別の物に読める —— 戻す
 - **採否**: **採らない**（議題 123・C: 小文字の *patent claim*（ドシエ））—— main のまま
 
+### §227 の追試（§1.7・未採決）
+
+T393 で定義語と紛れた小文字の patent claim を避け、保有の終了と後日の登録を別の文に置く。
+
+- **照合する例**　共同保有を解消した場合と、適用時に支配した出願を譲渡してから登録された場合に、どちらも Patent Claim に残るか。
+- **測定**　議題 123 反映後の草案で 56 → 50 語（置換部分のみ、全文 −6 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "1.7", "old": "A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after the Dedicator ceases to own it, and a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim.", "new": "A claim that the Dedicator owns solely or jointly upon applying this Dedication or later remains a Patent Claim after the Dedicator ceases to own it. A claim of a patent later granted on an application the Dedicator owned or controlled at such a time is also a Patent Claim."}
+]
+```
+
 ## 228. T394 —— 1.12 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
