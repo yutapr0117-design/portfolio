@@ -1,0 +1,35 @@
+Source: OSI license-review public archive, 2025-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-July.txt=2026-10-24T12:26:34Z
+Messages: 1 selected from 5 subject-filter matches.
+Subject-filter: literal "ModelGo Attribution"
+Selected-subjects: ["[2nd Resubmission] ModelGo Attribution License, Version 2.0"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh.berkus at opensource.org  Thu Jul 10 18:15:56 2025
+From: josh.berkus at opensource.org (Josh Berkus)
+Date: Thu, 10 Jul 2025 11:15:56 -0700
+Subject: [License-review] [2nd Resubmission] ModelGo Attribution License,
+ Version 2.0
+In-Reply-To: <A34D9DA1-D2E4-424B-81A2-9B4110DF216C@gmail.com>
+References: <883778D3-40CF-4DCF-B65F-AD07D9F427AD@gmail.com>
+ <ef8ea4fc-7a96-4639-8701-75e96ad47d56@berkus.org>
+ <A34D9DA1-D2E4-424B-81A2-9B4110DF216C@gmail.com>
+Message-ID: <5925bcd6-9dc6-47a6-ab3c-c07958ff3e04@opensource.org>
+
+On 7/10/25 01:03, Moming Duan wrote:
+> My legal assistant agrees with this clarification of the definition of Licensed Materials. I’ve made the quick fix accordingly, as shown in the attached file below. Thanks.
+
+Thanks!
+
+Sorry this is so drawn out.  This is our first open source AI license, 
+so we're needing to do a lot of making sure we're doing everything 
+right.  I've asked some additional experts to take a look at these. 
+Thank you for persisting.
+
+-- 
+-- Josh Berkus
+OSI Board Member
+

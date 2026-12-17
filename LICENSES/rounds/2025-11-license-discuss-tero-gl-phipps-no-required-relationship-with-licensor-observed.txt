@@ -1,0 +1,109 @@
+Source: OSI license-discuss public archive, 2025-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2025-November.txt=2026-10-24T12:27:31Z
+Messages: 1 selected from 21 subject-filter matches.
+Subject-filter: literal "TERO-GL"
+Selected-subjects: ["Proposal of new new open-source license for graphics (TERO-GL-1.0)"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon at webmink.net  Thu Nov  6 17:09:15 2025
+From: simon at webmink.net (Simon Phipps)
+Date: Thu, 6 Nov 2025 18:09:15 +0100
+Subject: [License-discuss] Proposal of new new open-source license for
+ graphics (TERO-GL-1.0)
+In-Reply-To: 
+ <SJ2PR17MB649514C6D843DD43FCB20906A7C2A@SJ2PR17MB6495.namprd17.prod.outlook.com>
+References: 
+ <SJ2PR17MB64955F309CE62FF268387388A7FCA@SJ2PR17MB6495.namprd17.prod.outlook.com>
+ <feefcd3b-5581-40f7-92d3-6ff6d4256c7c@berkus.org>
+ <SJ2PR17MB649573B892449B86F4EF48B3A7C7A@SJ2PR17MB6495.namprd17.prod.outlook.com>
+ <2c685aa8-6e70-4641-8304-d87f6b867abe@berkus.org>
+ <CAK2MWOtkfF4pM0Vf+Qp9uKw9QEw8nzcZk7iPzVHaSuNnEQs2PA@mail.gmail.com>
+ <SJ2PR17MB649563DB81774FB9770873BDA7C4A@SJ2PR17MB6495.namprd17.prod.outlook.com>
+ <56f6134f-8654-4483-b42a-751555e319b1@opensource.org>
+ <CAK2MWOtnLgiVUHGHk+s8HFe3nttWjkN1k7GEM3VdJjza=G0ejw@mail.gmail.com>
+ <SJ2PR17MB649514C6D843DD43FCB20906A7C2A@SJ2PR17MB6495.namprd17.prod.outlook.com>
+Message-ID: 
+ <CAA4ffp8jJnquZ5Se+ZwLVNr_PBV-3Y5sHLpB6oE5odEyqTiKhg@mail.gmail.com>
+
+Hi Morten,
+
+Rather than diving too deeply into legal interpretations at this stage,
+it's possible that the following rule-of-thumb I offer to my clients may
+help you here.
+
+If the recipient of some source code unavoidably requires a
+relationship with the party granting the license in order to use it for any
+purpose in any location, it should not be considered open source.
+
+
+Obviously there is plenty of nuance to be wrapped around that, but the
+principle may well help you understand whether your intention is achievable
+through OSI's approval process.
+
+Best regards
+
+Simon
+(in a personal capacity only)
+
+
+On Thu, Nov 6, 2025 at 2:48 PM Morten Fruelund via License-discuss <
+license-discuss at lists.opensource.org> wrote:
+
+> Hi Bruce and Josh
+>
+> Again, thanks for your feedback and insights. We will review them
+> thoroughly and get back with a reply.
+>
+>  Best Regards
+>
+> *Morten Fruelund*
+> *IPR Manager*
+>
+> Energivej 51
+> 5260 Odense S
+> Denmark
+> Cell: +45 28 93 03 22
+> morten.fruelund at teradyne-robotics.com
+>
+>
+>
+>
+>
+> [image: A black and grey logo Description automatically generated]
+>
+>
+>
+> Please note that this message may contain confidential information. If you
+> have received this message by mistake,
+> please inform the sender of the mistake, then delete the message from your
+> system without making,
+> distributing or retaining any copies of it. Although we believe that the
+> message and any attachments are free
+> from viruses and other errors that might affect the computer or IT system
+> where it is received and read,
+> the recipient opens the message at his or her own risk. We assume no
+> responsibility for any loss or damage arising from the receipt or use of
+> this message.
+>
+> If Universal Robots A/S processes personal data relating to physical
+> persons, such processing will meet the requirements of applicable data
+> protection legislation.
+> Please see our Privacy Policy here
+> <https://www.universal-robots.com/about-universal-robots/privacy-policy/>.
+>
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20251106/004e3db6/attachment-0001.htm>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: Outlook-A black an.png
+Type: image/png
+Size: 17311 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20251106/004e3db6/attachment-0001.png>
+

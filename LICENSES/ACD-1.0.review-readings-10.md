@@ -175,3 +175,53 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 点 0 の当たりのうち、§1.553 と §1.554 に書かなかった約 100 通（AI とソフトウェアの外・特許・引き上げ条項・その他）は次の節で書く。
 
 **反映**: 提出の材料へ（項 1 の 3 つと「誰のためか」に §B.0 の事実が順に答えるかの照らし、項 4 の送った後の手順を §D の確かめの一覧へ —— ドシエ）/ 不利な事実の一覧へ（項 2 の「審査者には確かめの文に見えうる」と長さ —— ドシエ）/ 本文へ（項 2 の働きを 1 文で言う短い型を 1.7 の候補として問う、項 3 の定義語 —— 本文）/ なし（項 3 の名の 16 条は既に在る）。
+
+## 1.555 同じ点 0 の 796 通 その 3 —— AI とソフトウェアの外、特許の射程、引き上げ条項。Piana 氏（2025）の「モデルの出力を支配する条件は著作権の届く所を越えて行き過ぎ」、Perens 氏（2025）の「許諾する対象は、権利で保護されるものすべてと定めるのが一般に良い」、Chestek 氏（2025）の「どの侵害の理論の下でも請求から自由でなければならない」、Phipps 氏（2025）の「許諾者との関係を避けられないなら open source でない」、Berkus 氏（2019）の「更新の条項は非営利の財団なしには意味をなさない」（2026-12-17）
+
+**方法**: §1.553 と同じ当たりの 140 通のうち、§1.553 と §1.554 に書かなかった通から、この 3 つの論点に当たる 8 通を選んだ。受領文の無かった 8 通は `add_round.py` で置いた。引用はすべて本人の行に当てた。
+
+1. **AI とソフトウェアの外（B10・B15）。**
+   - Piana 氏 2025-02-13（`license-review` "ModelGo Zero License, Version 2.0"）[*"this could be the first AI-oriented candidate license to OSI"*](rounds/2025-02-license-review-modelgo-zero-piana-first-ai-oriented-candidate-observed.txt#L21-L21)。
+   - Berkus 氏 2025-07-10（`license-review` "ModelGo Attribution License, Version 2.0"・opensource.org のアドレス・署名 *"OSI Board Member"*）[*"This is our first open source AI license,"*](rounds/2025-07-license-review-modelgo-attribution-berkus-first-open-source-ai-license-observed.txt#L27-L28) *"so we're needing to do a lot of making sure we're doing everything right."*
+   - Piana 氏 2025-05-16（`license-review` "Please review revised ModelGo licenses"）は、モデルの出力を集めたデータセットを派生とみなして支配する条について [*"Any obligations or conditions that go outside the distribution artifact and derivatives thereof"*](rounds/2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt#L25-L25) を超えるものは *"overreaching and go beyond Open Source"* と書き、[*"If you say that models (and AI systems altogether) are not (only) software"*](rounds/2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt#L27-L27) *"and necessary adaptations are required, you are actually preaching the choir."* とも書いた。
+   - Perens 氏 2025-10-28（`license-discuss` "Proposal of new new open-source license for graphics (TERO-GL-1.0)"）*"For"* [*"simplicity of interpretation, licensed material should generally be defined"*](rounds/2025-10-license-discuss-tero-gl-perens-licensed-material-anything-legally-protected-observed.txt#L31-L32) *"as anything for which rights are legally protected."*
+
+   **ACD に当たる所**: 有利な側が重い。
+   - ACD-1.4 は出力を支配しない。6.4 は、Computational Use から生じたモデル・出力について *"no enforceable claim arises against You"* と定める。8.4 は、それらへの特許の許諾を与える。Piana 氏の異議は、出力に条件を課す型に向いていて、ACD はその逆の向き（請求を生じさせない）にある。
+   - Work をソフトウェアに限らず、権利のある material に広げる ACD の形は、Perens 氏の勧めと同じ向きである（FAQ A1 の 1.4 の注のとおり、16.3 は権利のある material に限る）。
+   - Berkus 氏の文は、AI のライセンスの審査が 2025 年にはまだ先例を作る段にあり、時間がかかることを示す。
+
+   **逆側（不利）**:
+   - Piana 氏の *"go beyond Open Source"* の線は、条件についての文である。許諾をモデルと出力へ広げる ACD の型（B10）を支持した文ではない。
+   - Mulan OWL の決定（2023）が、ソフトウェアに特化しないライセンスを *"open culture licenses"* として承認の外に置いたこと（既に在る記録）は、この節の文で崩れない。
+
+2. **特許の射程（B7）。**
+   - Chestek 氏 2025-02-20（`license-review` "Request for approval of new "MGB 1.0" license"・*"(in my personal capacity)"*）[*"The licensee must"*](rounds/2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt#L24-L26) *"be free to use the licensed software free of any potential claim for infringement under any infringement theory."*
+
+   **ACD に当たる所**: 有利な側。1.6 草案の 2.3 は、特許の許諾が及ぶ請求項を *"that such an act would infringe, on any theory"* で定める。Chestek 氏が OSD の線として述べた「どの侵害の理論の下でも」と、同じ向きの語である。1.4 の 8.4（*"under every patent claim owned or controlled by the Dedicator"*）も同じ側にある。
+   **逆側**: Chestek 氏の文は、許諾者が特定の侵害の型を許諾から外した MGB への文である。「どの理論でも」を満たすことが承認の十分条件だとは書いていない。B7（射程が広いことが uptake を下げる）は、この文では動かない。
+
+3. **関係を避けられないか（OSD の線）。**
+   - Phipps 氏 2025-11-06（`license-discuss` TERO-GL）[*"If the recipient of some source code unavoidably requires a"*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L37-L38) *"relationship with the party granting the license in order to use it for any purpose in any location, it should not be considered open source."*
+
+   **ACD に当たる所**: 有利な側。ACD は献呈で、Dedication は受け手に何も約束させない（1.4 の 10.1 *"imposes no condition, obligation, restriction, or requirement upon You in respect of the Work"*）。受け手が献呈者との関係を要する場面は、本文には無い。
+   **逆側**: Phipps 氏は *"rule-of-thumb"* と断っている。審査の基準ではない。
+
+4. **引き上げ条項と、版を出す人（B5 の周辺）。**
+   - Berkus 氏 2019-08-19（`license-review` "For Legacy Approval: OpenLDAP Public License"）[*"One key to this license, though, is that it really doesn't make sense"*](rounds/2019-08-license-review-openldap-berkus-updatability-needs-nonprofit-observed.txt#L35-L37) *"without a nonprofit foundation as the issuing entity.  I think that's something we can assert for all updatability clauses, really."* 続けて *"With individuals & for-profit corporations, we really can't."* と書いた。
+   - Berkus 氏 2025-03-13（`license-review` MGB 1.0）[*"Whenever we examine licenses in this forum, we make an effort to guide"*](rounds/2025-03-license-review-mgb-berkus-guide-toward-generic-reusable-observed.txt#L42-L43) *"new licenses towards being generic and reusable to the extent that it's possible to do so."*
+
+   **ACD に当たる所**:
+   - 有利な側: ACD-1.4 に or-later の条は無い。献呈した Work は、その版の本文に固定される。版を出す人（1.6 草案の 10.6 の Steward）が新しい版を出しても、既に献呈した Work の条件は変わらない。Berkus 氏が個人に任せられないとした「更新の条項」を、ACD は持たない。
+   - ACD は名を挙げた 1 つの組織のためのライセンスではない。誰でも自分の material に当てられる（1.6 草案の 10.3）。Berkus 氏 2025 の「汎用で再利用できる」の側にある。
+   - 逆側（不利）: Steward は個人（最初に公表した人）である。名と識別子を新しい版に与える権限を個人が持つことは、Berkus 氏 2019 の「個人には任せられない」と同じ型の問いを、名の管理について招きうる。
+
+**この節が establish しないこと。**
+- どの通も ACD を読んでいない。
+- 項 1 の Piana 氏と Perens 氏の文が、ソフトウェアの外を含むライセンスの承認を支持すること。
+- 項 2 の語が同じであることが、射程が同じであること。
+- 項 4 の Berkus 氏の文が、更新の条項の無いライセンスを有利に扱う規則であること。
+- 各人の役は、在任の表と本人の署名・本人が書いた立場のほかは確かめていない。
+- **点 0 の当たり 140 通のうち、§1.553〜§1.555 に書かなかった通**は、読み手の返した引用と要旨から、採掘が「既に在る記録と同じ向き」か「ACD に当たらない」と判断した通である。受領文の行には当てていない。読み手 5 体の控えは scratchpad の一時の写しで、リポジトリには残していない（帯ごとの当たりの数は §1.553 の方法に書いた）。これで順位表の点 0（796 通）と点 1（185 通）は、全数を読み手か採掘が読んだことになる。ただし、点 0 の 796 通は読み手が読んだ。採掘が受領文で読んだのは、§1.553〜§1.555 に書いた 48 通だけである。
+
+**反映**: 承認されるべき理由へ（項 1 の 6.4 と Piana 氏の線、項 2 の *on any theory*、項 3 の関係を要しない、項 4 の or-later の不在 —— ドシエ）/ 不利な事実の一覧へ（項 4 の Steward が個人であること —— ドシエ）/ なし（項 1 の逆側の Mulan OWL は既に在る）。
