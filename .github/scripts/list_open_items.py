@@ -89,6 +89,25 @@ def register_items() -> tuple[list[tuple[str, str, str, str]], list[tuple[str, s
     return ours, external
 
 
+def errata_reason(e: str, still: str):
+    r"""「Still open in this draft」の文から、errata e の理由の括弧の中身を読む (最後の一致・無ければ None)。
+
+    点の印 (ii) は飛ばす。点の印だけの括弧 (「E106 (ii).」) は理由として読まない (2026-12-17・機械層): 読むと、省ける点の印の組が外れて
+    後ろへ戻り、「ii」を理由にした一致が最後の一致になって、分類が黙って既定の側へ変わる。
+    >>> errata_reason("E106", "E106 (ii) (the reasons are in X).").group(1)
+    'the reasons are in X'
+    >>> errata_reason("E106", "E106 (ii) (deliberately kept; (i), ...)").group(1)
+    'deliberately kept; '
+    >>> errata_reason("E106", "E106 (ii) (deliberately kept). Later: E106 (ii).").group(1)
+    'deliberately kept'
+    >>> errata_reason("E106", "E106 (ii) is open.") is None
+    True
+    >>> errata_reason("E6", "E6 (not narrowed) and E10 (each new version)").group(1)
+    'not narrowed'
+    """
+    return ([None] + list(re.finditer(rf"\b{e}(?: \([ivx]+\))? \((?![ivx]+\))([^()]*)", still)))[-1]
+
+
 def errata_items() -> list[tuple[str, str, str, str]]:
     """閉じた印の無い errata。草案の冒頭の "Still open in this draft: E6 (…) and E10 (…)" の括弧を読み、種類を分ける
     (1c の依頼・2026-11-16: E6 は検証して狭めないと決めた問い、E10 は版ごとの記述子で確定の日に閉じ直すもの —— 一律に「未閉」と
@@ -105,7 +124,7 @@ def errata_items() -> list[tuple[str, str, str, str]]:
         # 「E106 (ii) (…; (i), …)」のように、番号の後に点の印 (ii) が挟まり、理由の括弧の中に (i) が入れ子になる宣言がある
         #   (2026-12-17・本文)。点の印を飛ばし、理由は最初の入れ子の括弧の手前までを読む (分類に要る語はその手前に在る)
         #   短い宣言 (一覧の「E106 (ii) (the reasons are in …)」) が先に在るので、最後の一致 (草案の冒頭の詳しい宣言) を取る
-        why = ([None] + list(re.finditer(rf"\b{e}(?: \([ivx]+\))? \(([^()]*)", still)))[-1]
+        why = errata_reason(e, still)
         if not why:
             kind = "未閉（草案の宣言なし）"
         elif re.search(r"descriptor|each new version|closed again", why.group(1)):
