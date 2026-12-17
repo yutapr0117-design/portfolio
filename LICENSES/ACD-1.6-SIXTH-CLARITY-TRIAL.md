@@ -228,6 +228,21 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **採らない**（議題 123・C: 分詞 *permitted or purportedly permitted here* の掛かり（本文））—— main のまま
 
+### §234 の追試（§2.5(d)・§6.4・未採決）
+
+T400 の分詞化を避け、許されるとされる利用まで含む関係節を維持する。両条で a right of 以下の列挙を維持し、前置きと第三者の許可の文を詰める。
+
+- **照合する例**　他人の声を含む Work とその Result では、献呈者の不行使を第三者の許可として読まずに済むか。
+- **測定**　議題 123 反映後の草案で 56 → 52 語（置換部分のみ、全文 −4 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "2.5", "old": "including a claim under a right of privacy, publicity, or personality.", "new": "including claims under a right of privacy, publicity, or personality."},
+  {"clause": "6.4", "old": "Where the Work contains another person's personal data, likeness, voice, or performance, any permission that law requires is not the Dedicator's to give in the Dedicator's capacity as a Dedicator.", "new": "For another person's personal data, likeness, voice, or performance in the Work, any legally required permission is not the Dedicator's to give in the Dedicator's capacity as a Dedicator."},
+  {"clause": "6.4", "old": "under the law of data protection or under a right of privacy, publicity, or personality.", "new": "under data protection law or under a right of privacy, publicity, or personality."}
+]
+```
+
 ## 235. T401 —— 2.6 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
