@@ -703,6 +703,12 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       keeps the grant to both). Narrower in express words for recipients;
       probably the same in effect.
 
+  33. Wording (item 1.6-97; this draft): sentences in Sections 1.1, 1.2, 1.4,
+      1.5, 1.6, 1.12, 2.1, 2.2, 2.4, 2.5(a), 2.6, 2.7, 3.2, 4.2, 4.3, 4.4, 5.6,
+      6.3, 7.1, 7.6, 8.1, 9.1, 9.2, 10.1, 10.5, 10.6, and in the example notice
+      in Section 10.1, are shortened without change of effect. The same in
+      effect.
+
   Introduced in ACD-1.1 to ACD-1.4 and not in this draft, or kept only in part
   (the version that introduced each is from LICENSES/REASONS-1.0-TO-1.4.md):
 
