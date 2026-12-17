@@ -479,3 +479,44 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
 - **先行の反例**: なし
 - **採否**: （反例と測りの後に）
+
+## 259. T425 —— 1.6 の *holds* は被許諾者の権利を決めていない —— 限りは 2.2 にだけ置く（LH-134・ドシエ PR 9005・採掘の PR 9002 の Chestek 氏 2026-06-21・議題 126 の材料・議題 124 の採用の後の草案 5,502 に当てた・本文 26cfb7・2026-12-17）
+
+**文**: 1.6 *"every right in the Work that the Dedicator holds or may come to hold"* と、1.6 末 *"remains one after the Dedicator ceases to hold it"*。特許の側の 1.7 は *"owns, solely or jointly, or controls"* と書き、*controls* を *"the Dedicator has the right, without breaching an obligation to, or incurring a payment to, another person, to license it as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise to make as to it the covenant in Section 2.5"* に限る。
+
+**隙**（LH-134・ドシエ）: 非独占の被許諾者が自分の受けた許諾の対象に献呈を当てる場面で、読みが 2 つに割れる。(i) 許諾も *right in the Work* なので Covered Right になり、2.2 が再許諾を与える。上流の許諾が再許諾を許さない部分では、献呈者が上流に背く（LH-51 が特許の側で塞いだ害と同じ型）。(ii) 許諾は *right in the Work* ではないので、何も献呈しない。上流が再許諾を許していても、受け手は何も得ない。所有者の権利は 6.1 *"This Dedication affects no right held by a person other than the Dedicator"* により、どちらの読みでも動かない。
+
+**本文の照らし —— ドシエの案 (A) をそのまま写すと塞がらない**: 1.7 の *controls* の物差しは、特許以外の権利について *"to make as to it the covenant in Section 2.5"* だけを求める。非独占の被許諾者は、もともと許諾を他人に対して主張する力を持たない。だから、2.5 の約束をしても誰にも背かず、物差しは自明に満たされる。1.6 に「*controls* する限りで」とだけ足す形（+17）は、(i) の読みでは被許諾者の許諾の全部を Covered Right に入れ、2.2 の再許諾が上流に背く害を残す。物差しは 2.2 の許諾そのもので測る必要がある。
+
+**形（案・合議が決める）**:
+- (a) **取り下げ**（下のドシエの反例 (1)(2)）: 1.6 の第 1 文の後に *"The Dedicator holds a right it has under a licence to the extent the Dedicator controls it."* を置く。1.7 の物差しには *"…to license it as Sections 2.3 and 2.4 state if it is a claim of a patent, to grant under it the licence in Section 2.2 if the Dedicator has it under a licence, and otherwise to make as to it the covenant in Section 2.5."* と足す。*to the extent* は「その限りで持ち、それを超えては持たない」の両向きに働く。軸 1（上流が再許諾を許す範囲）では (ii) を外して入れ、軸 2（許さない範囲）では (i) を外して塞ぐ。*holds* を許諾について定めるので、Chestek 氏の「holder とは何か」に、語で答える。
+- (a-) 1.6 の 1 文だけを足し、1.7 は変えない（+17）。上の照らしのとおり軸 2 を塞がないので、推さない。
+- (b) ドシエの (B): 1.6 に 10.3 の *as rights of their own* を写す（+5）。*own* が「受けた許諾も自分の権利」を含むかがまた割れるので、どちらの軸にも寄せない。
+- (c) 1.6 の *holds* を *owns or controls* に替え（末の *ceases to hold it* も *ceases to own or control it* へ）、1.7 の物差しに *as Section 2.2 states if it is a right in the Work* を足す（+18）。米国の非独占の許諾は所有に当たらないので外れる。独占の被許諾者（米 17 U.S.C. 201(d)(2) では所有者・独の UrhG 35 条では再許諾に同意が要る）は *owns* の肢で入り、同意の無い再許諾の害が残る。だから (a) に劣る。
+- (d) ドシエの (C): 開示だけ（±0）。
+
+**語数**: 5,502 に当てた（`prepare_version_freeze.size()` の空白区切り）。(a) +34 → 5,536・余白 108。(a-) +17。(b) +5。(c) +18。(d) ±0。
+
+**詰め直し**: (a) の 1.7 の足しは、既存の列 *"if it is a claim of a patent, and otherwise"* の中に肢を 1 つ足す形で、新しい文を立てていない。1.6 の 1 文は、既存の文に入れると *every right … that the Dedicator holds* の関係詞の中に条件が 2 重に入る。それより読みやすいので別の文にした。*so far as, and only so far as* では +38 になるので、*to the extent* を採った。
+
+**掛かり先**: *a right it has under a licence* は、献呈者が他人から受けた許諾（独占・非独占を問わない）に掛かる。*controls it* の *it* はその権利。1.7 の新しい肢は *the Dedicator has it under a licence* で、物差しの主語 *a claim or right* の *right* に掛かる。特許の許諾は前の肢（*if it is a claim of a patent*）が先に取る。1.6 の除外（*Covered Rights exclude patent rights …*）は、*holds* の範囲を決めた後に働く。
+
+**504**: LH-134 の行の根拠の引用は、(a) の 1.6 の新しい文と 1.7 の新しい肢になる（ドシエと機械層が閉じの便で当てる）。LH-107（*holds or may come to hold* を引く譲受人の型）と LH-51 の引用は動かない —— (a) は既存の文の語を消さないため。
+
+**逆側**: (1) 1.6 末 *"remains one after the Dedicator ceases to hold it"* により、上流の許諾が終わった後も再許諾が残ると読ませる。その読みが所有者に効くかは法に預けたまま（L4 —— ドシエの PR 9005 の逆側と同じ）。確定の日の開示の一覧に残す。(2) 被許諾者が *controls* しているかは、受け手からは見えない（LH-51 の逆側と同じ）。9.1 の「受け手に多く与える読み」は、上流に背く範囲までは広げない。6.1 が所有者の権利を外すためである。(3) +34 は余白 142 の 4 分の 1 弱を使う。オーナーの物差し「同じ効果なら短い方」は、効果が割れる所には当てない（議題 116〜124 の教訓）。この節は効果を決める足しである。
+
+**読んでいないもの**: 非独占の被許諾者の再許諾が上流の終了の後に残るかの判例（米・英・独・日）。Chestek 氏の通の全文は採掘が PR 9002 で rounds/ に置いたものに当てた（逐語の照合は採掘の便）。
+
+**ドシエの反例（67346a・2026-12-17）**: (1) **重い** —— (a) の 1.6 の文は Covered Rights の定義そのものを狭め、2.2 だけでなく 2.1 の放棄と 2.5(a) の不主張の約束（*any Covered Right*）からも *controls* の外の部分を外す。独占の被許諾者が再許諾に所有者の同意を要する場合（UrhG 35 条）、その権利は全く *held* でなくなり、受け手に対して自分の独占の権利を主張しない約束が消える —— 献呈しながら受け手を訴えられる。特許の側は 2.5(b) が *"entitled to enforce"* で同じ人を約束に入れているので、著作権の側だけが逆向きになる。(2) 1.7 の新しい肢は *"if it is a claim of a patent"* の肢と排他でない。許諾で得た特許の請求項が両方の条件に当たると読むと、特許の非独占の被許諾者は一度も *controls* にならない。2.5(d) の *holds or controls* も、許諾で得た肖像・パブリシティの権利（Covered Rights の外）を拾わなくなる。(3) 1.6 末の存続の文は、上流の許諾が再許諾を禁じる方へ変わっただけで *ceases to hold* になったときにも「再許諾は残る」と読ませる。所有者には 6.1 で効かないので、受け手には効かない約束を見せることになる。ドシエの直し案: 限りを 2.2 にだけ置く（*"The licence reaches a right that the Dedicator has under a licence only to the extent that the Dedicator controls it."*）。
+
+**本文の照らし 2**: (1)〜(3) を受け、(a) を取り下げる。ドシエの直し案は限りを *controls* で測る。この語は 1.7 の物差しに戻るので、§259 の最初の照らしの穴がそのまま残る —— 非独占の被許諾者は 2.5 の約束を誰にも背かずにでき、物差しが自明に満たされる。そこで、2.2 にだけ限りを置き、物差しは 1.7 の語を *controls* を経ずに直接書く。
+
+- (e) **本文の推し**: 2.2 の末（目的の文の後）に *"As to a Covered Right the Dedicator has under a licence, this licence reaches only what the Dedicator may grant without breaching an obligation to, or incurring a payment to, another person."* を置く（+32 → 5,534・余白 110）。
+  - 1.6・1.7・2.1・2.5 は触らない。独占の被許諾者の放棄と不主張は *holds* のまま残る（反例 (1) が消える）。1.7 の肢は足さない（反例 (2) が消える）。
+  - 目的の文 *"…be permitted as fully as if no Covered Right subsisted"* の後に置くのは、目的の文と 9.1 の「多く与える読み」が限りを読み消さないようにするためである。限りの文が後にあり、効果を名指す。
+  - 軸 1: 文が「許諾の下で持つ Covered Right」を前提に書かれるので、(ii)（許諾は Covered Right でない）より (i) に寄る。ただし、語で決めてはいない（逆側 (4)）。軸 2: 上流に背く範囲と、払いを生む範囲を外す。
+- (e+) (e) に加え、1.6 末の存続の文を *"…remains one after the Dedicator ceases to hold it, other than a right the Dedicator had only under a licence."* とする（+43 → 5,545・余白 99）。反例 (3) の場面では、存続を約束しない。上流の終了の後に再許諾が残るかは、法が決める（受け手に効かない約束を見せない）。
+
+**逆側（(e) について）**: (1) *holds* を定義しないので、Chestek 氏の「holder とは何か」には語で答えない。答えるのは 2.2 の効果だけである（ドシエの逆側と同じ）。(2) (e) だけでは反例 (3) が残る。(e+) にするか、確定の日の開示の一覧に残すかは合議。(3) 上流の義務の有無は、受け手から見えない（LH-51 の逆側と同じ）。(4) 軸 1 は前提で寄せているだけで、定義はしていない。(ii) の読みを取る法廷では、許される範囲でも受け手は何も得ない —— 開示に残す。(5) **余白と議題 123 の順**（統合の依頼）: 議題 123 の Codex の詰めのうち、2.2 の詰め（§230 T396・−6）は、(e) が足す場所の直前の目的の文を *"…is to permit every use, known or unknown, as fully as …"* へ書き換える。後に採る方が、文の位置を当て直す。1.6 の詰め（§226 T392・−5）は *holds or may later hold* で、(e) の文と重ならない。数は足し算で、順で終わりの語数は変わらない。ただし途中の余白が変わる。126 を先に採れば 5,534（余白 110）から 123 の採った分だけ戻る。123 を先に採れば、詰めた後の数に +32 が乗る。どちらでも上限 5,644 を越えない（123 を 1 つも採らない最悪でも 5,545）。
+
+**採否**: （合議・議題 126）
