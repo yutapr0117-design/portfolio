@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 283. T449 —— 2.6 を詰める（−6）｜死後の同意と作品に含まれた部分の限界（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The Dedicator consents, at any time, even after the Dedicator's death, to every act or omission, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them, whether foreseen or not."* → 後 *"The Dedicator consents, at all times including after the Dedicator's death, to every act or omission, whether foreseen or not, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them."*
+- 前 *"This waiver and consent and the covenant in Section 2.5(c) exclude the Dedicator's other material, except as to any part of it as contained in the Work."* → 後 *"This waiver, consent and the Section 2.5(c) covenant exclude the Dedicator's other material except to the extent contained in the Work."*
+
+**詰め直し**　予見の有無を作為・不作為の直後へ移し、権利放棄・同意・不行使の三つに共通する除外をまとめる。置換部分は 63 → 57 語。
+
+- **掛かり先**　著作者の死後、受領者が予想外の用途で作品を改変した。同じ著作者の別作品のうち、組み込まれた部分と未収録部分を区別できるか。
+- **先行の反例**　T401 で戻した the Dedicator’s Moral Rights は変更しない。You と誰からでも受領した人、作為と不作為、五つの例も保持する。
+- **逆側**　LH-78 は一部分だけ収録した場合を照合する。別作品全体に効果が伸びる読み、または収録部分も除外する読みがあれば採らない。
+- **504**　1 行（LH-78 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
