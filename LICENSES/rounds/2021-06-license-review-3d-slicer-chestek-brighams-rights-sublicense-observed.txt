@@ -1,0 +1,44 @@
+Source: OSI license-review public archive, 2021-June.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2021-June.txt=2026-10-24T12:28:35Z
+Messages: 1 selected from 32 subject-filter matches.
+Subject-filter: literal "request for review of the 3D Slicer License"
+Selected-subjects: ["request for review of the 3D Slicer License"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Tue Jun  8 05:02:34 2021
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Tue, 8 Jun 2021 01:02:34 -0400
+Subject: [License-review] request for review of the 3D Slicer License
+In-Reply-To: <CADkb7uMjyLEXj-WWBm_7k000+Noy-vwOOVexQfrSL7DOvEOsUQ@mail.gmail.com>
+References: <CADkb7uMjyLEXj-WWBm_7k000+Noy-vwOOVexQfrSL7DOvEOsUQ@mail.gmail.com>
+Message-ID: <d6c28605-0f0a-a405-b3e6-8d6e088a66a2@chesteklegal.com>
+
+On 5/27/2021 3:11 PM, Steve Pieper wrote:
+> The Brigham and Women's Hospital,
+> ? ?Inc. ("Brigham") hereby grants you, with right to sublicense, with
+> ? ?respect to Brigham's rights in the software, and data, if any,
+> ? ?which is the subject of this Software License (collectively, the
+> ? ?"Software"), a royalty-free, non-exclusive license to use,
+> ? ?reproduce, make derivative works of, display and distribute the
+> ? ?Software,
+
+I'm troubled by this language. Part A is a grant of licenses to Brigham 
+only, although Brigham can sublicense ("You hereby grant to Brigham, 
+with the right to sublicense") but Part B does not appear to actually 
+grant a sublicense to the contributions, only to "Brigham's rights in 
+the software and data." Is a grant of "Brigham's rights" necessarily 
+construed as a grant of the contributor rights they received too?
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PO Box 2492
+Raleigh, NC 27602
+pamela at chesteklegal.com
++1 919-800-8033
+
+

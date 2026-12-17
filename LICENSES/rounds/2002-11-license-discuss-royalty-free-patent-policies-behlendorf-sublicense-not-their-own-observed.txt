@@ -1,0 +1,48 @@
+Source: OSI license-discuss public archive, 2002-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2002-November.txt=2026-11-07T05:18:50Z
+Messages: 1 selected from 6 subject-filter matches.
+Subject-filter: literal "Royalty-free Patent Policies for Open Source?"
+Selected-subjects: ["Royalty-free Patent Policies for Open Source?"]
+Senders: Brian Behlendorf
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From brian at collab.net  Fri Nov 22 05:23:12 2002
+From: brian at collab.net (Brian Behlendorf)
+Date: Thu, 21 Nov 2002 21:23:12 -0800 (PST)
+Subject: Royalty-free Patent Policies for Open Source?
+In-Reply-To: <043c01c29101$77b9b810$927ba8c0@ROSENGARDEN>
+Message-ID: <20021121192423.C3496-100000@yez.hyperreal.org>
+
+On Wed, 20 Nov 2002, Lawrence E. Rosen wrote:
+> Almost every patent grant included in an OSI-approved open source
+> license already meets the new W3C patent policy.  Here, for example, is
+> how the Open Software License (OSL) says it:
+>
+>    2) Grant of Patent License. Licensor hereby grants
+>    You a world-wide, royalty-free, non-exclusive, perpetual,
+>    non-sublicenseable license, under patent claims owned or
+>    controlled by the Licensor that are embodied in the Original
+>    Work as furnished by the Licensor ("Licensed Claims") to make,
+>    use, sell and offer for sale the Original Work.  Licensor
+>    hereby grants You a world-wide, royalty-free, non-exclusive,
+>    perpetual, non-sublicenseable license under the Licensed Claims
+>    to make, use, sell and offer for sale Derivative Works.
+
+That appears to only apply to the grants that the Licensor owns.  What
+about the patent grants from contributors?  That was the meat of the
+question I sent here a few days ago.  Few patent holders would be willing
+to essentially grant the right to sublicense a patent to an open source
+project (that wasn't their own).  In fact most fall far short of that, and
+my query was around what a group like the ASF should do.
+
+	Brian
+
+
+
+
+--
+license-discuss archive is at http://crynwr.com/cgi-bin/ezmlm-cgi?3
+
+
