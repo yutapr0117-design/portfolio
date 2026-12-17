@@ -34,9 +34,9 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   because each version carries its own descriptor), E94 (Section 2.2 names
   several acts of making a changed work and one word for the object passed on --
   examined and deliberately left as it is), and E106 (ii) (a right to
-  compensation while a patent application is pending is not named; (i), a
-  transfer of an application before grant, is closed in Sections 1.7, 7.2(b),
-  and 7.5).
+  compensation while a patent application is pending is not named -- examined
+  and deliberately left to each country's law; (i), a transfer of an application
+  before grant, is closed in Sections 1.7, 7.2(b), and 7.5).
 
   Closed in this draft: E87 (Section 5.4(b)), E91 (Sections 1.7, 2.3, and
   2.5(b)), E96 (Section 2.1), E99 (Section 2.3), E100 (Section 2.5(c)), and E103
