@@ -105,6 +105,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-12 | `license-discuss` | **観測（Tiemann 氏・or later は範囲外・1 通）** | `2007-12-license-discuss-tiemann-or-later-scope-observed.txt` |
 | 2008-01〜02 | `license-review` | **観測（GNU Affero GPLv3 の提出から 7 通・分類の基準をめぐる意見の違い）** | `2008-01-license-review-agpl-category-observed.txt` |
 | 2008-01 | `license-discuss` | **観測（"License committee report for January 2008"・Nelson 氏 2008-01-09・Boost の承認勧告ほか）** | `2008-01-license-discuss-committee-report-nelson-boost-observed.txt` |
+| 2008-01 | `license-discuss` | **観測（Nelson 氏・公有と帰属の管理・1 通・2008-01-11）** | `2008-01-license-discuss-osi-enforcement-nelson-acknowledgement-observed.txt` |
 | 2008-02 | `license-discuss` | **観測（Nelson 氏・約束は見知らぬ者の間に成り立つか・1 通）** | `2008-02-license-discuss-nelson-covenant-strangers-observed.txt` |
 | 2009-01〜02 | `license-review` | **観測（caGrid License の legacy approval の求めから 5 通・数百の配備は広い分類に足りない）** | `2009-01-license-review-cagrid-legacy-approval-observed.txt` |
 | 2011-05〜08 | `license-review` | **観測（Python のライセンスの改訂の承認の求めから 3 通・先例は参考であって拘束しない、古い版を非推奨にしても効かない）** | `2011-05-to-08-license-review-python-license-changes-observed.txt` |

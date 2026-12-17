@@ -1,0 +1,51 @@
+Source: OSI license-discuss public archive, 2020-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2020-August.txt=2026-10-24T12:27:49Z
+Messages: 1 selected from 22 subject-filter matches.
+Subject-filter: literal "Improvement to the License-Review Process"
+Selected-subjects: ["Improvement to the License-Review Process"]
+Senders: Vicky) Brasseur
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From vmbrasseur at opensource.org  Tue Aug 25 22:54:54 2020
+From: vmbrasseur at opensource.org (VM (Vicky) Brasseur)
+Date: Tue, 25 Aug 2020 15:54:54 -0700
+Subject: [License-discuss] Improvement to the License-Review Process
+In-Reply-To: <125601d67b30$ee7fd510$cb7f7f30$@lexpan.law>
+References: <0d7301d67afa$40281670$c0784350$@lexpan.law>
+ <CAORThyq5pkYB2fyR+VOH-VQZg7rDox+ZaFZ76rpM4j+XAHpX0Q@mail.gmail.com>
+ <af383898-0181-30d1-de2b-e432df42c676@gmail.com>
+ <CAORThyoNsGPZR6xMifb2G4xYsxH9U2BoA923MiaK-oGOQYHvEA@mail.gmail.com>
+ <958d11e4-a5da-ed3c-2f6c-19764e8f832d@opensource.org>
+ <125601d67b30$ee7fd510$cb7f7f30$@lexpan.law>
+Message-ID: <1fd3a86f-90a3-5d30-c573-2a57f6a4cc63@opensource.org>
+
+McCoy Smith wrote on 25/8/20 15:41:
+
+> Interestingly enough, the original submission of the Vaccine License to the
+> OSI had what appears to be a phony SPDX designation, "SPDX: Vaccine-1.0 "
+> included in the submitted license text.
+> https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2
+> 019-October/004427.html
+> Not sure if they were trying to give the license an air of acceptance, or if
+> they also simultaneously asked SPDX for that designation to be accepted and
+> it was turned down using the criteria above.
+
+It's easy enough to check. The SPDX License List process is all via 
+GitHub issues (and works great, btw?hint hint?).
+
+As this search shows, there's never been an issue filed with the word 
+'vaccine' in it: 
+https://github.com/spdx/license-list-XML/issues?q=is%3Aissue+vaccine
+
+A license sent to this list having an SPDX identifier in it would be a 
+bit weird, but could imply a desired ID rather than an approved or faked 
+one. Though the two processes can work in parallel so there's always the 
+possibility that a license is approved for SPDX before it's 
+proposed/approved here. I can't imagine it'd happen very often, but it's 
+not impossible.
+
+--V
+
+
