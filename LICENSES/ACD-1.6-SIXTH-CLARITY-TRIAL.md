@@ -267,6 +267,21 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **本文の反例（26cfb7・2026-12-17）**: *"As to the Work, the Dedicator withdraws any Reservation within its power to withdraw"* の *its* は、直前の *the Work* にも *the Dedicator* にも掛かる（main は *that the Dedicator has the power to withdraw* と主語を名指していた）。また、末の *"disclaims reliance on every Reservation"* が文頭の *As to the Work* の掛かりの内にあるかは、等位の後半なので読みが残る（main は *in respect of the Work* を句ごとに置いていた）。後者が外れる読みでは、Work 以外の素材への留保まで依拠を放棄したと読める —— 広がる向き。推し: 採るなら *within the Dedicator's power* に戻し、末の *in respect of the Work* を残す形（+5 前後）で測り直す。
 - **採否**: **採らない**（議題 123・C: *within its power* の *its*・*As to the Work* の掛かり（本文・ドシエ））—— main のまま
 
+### §237 の追試（§1.10・§3.1・未採決）
+
+T403 の its と文頭の一括限定を避ける。撤回の可否は撤回だけに掛け、依拠の否認では対象を言い直す。
+
+- **照合する例**　第三者が以前に置き、献呈者には撤回できない信号でも、それを根拠に権利を主張できないと読めるか。
+- **測定**　議題 123 反映後の草案で 35 → 28 語（置換部分のみ、全文 −7 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "3.1", "old": "that the Dedicator has the power to withdraw,", "new": "that the Dedicator can withdraw,"},
+  {"clause": "3.1", "old": "disclaims reliance on every Reservation in respect of the Work.", "new": "disclaims reliance on every Reservation concerning the Work."},
+  {"clause": "1.10", "old": "This includes a reservation under Article 4(3) of Directive (EU) 2019/790 or any law of similar effect.", "new": "Reservations include those under Article 4(3) of Directive (EU) 2019/790 or laws of similar effect."}
+]
+```
+
 ## 238. T404 —— 3.2 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
