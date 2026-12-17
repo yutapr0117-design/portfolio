@@ -203,6 +203,10 @@ Ian Lance Taylor 氏 2003-07-16（`license-discuss`）[*"If you can't use an exi
 
 Smith 氏 2017-01-09（NOSA 2.0・脚注）[*"I believe as a matter of practice, it is something that should be a feature of any new licenses approved by OSI."*](rounds/2017-01-license-review-nosa-2-0-smith-express-patent-license-new-licenses-observed.txt#L31-L31)（前の文は明示の特許の許諾が無いことを OSD 7 の違反になりうると書く）。**有利**: ACD-1.4 §8.1 は明示の特許の許諾を持つ —— CC0 が特許を明示に外したこととの差でもあり、B10 の差の 1 本目に決める側の裏付けが付く。**逆側**: 同じ脚注は、その意見が承認済みの複数のライセンスと矛盾すると認める（規則ではない）。§8.1 の広さ（派生物まで）は細かく読まれうる。Smith 氏のこの時の役は確かめていない（委員長は在任の表で 2026-01〜）。
 
+### 2026-12-17 —— 特許を否む・差し控えるライセンスは承認しない、が委員会の周りの方針として 3 度書かれた（`review-readings-9.md` §1.550 項 1・項 5）
+
+Smith 氏 2023-01-16（MAPOD4D）[*"Given that I believe it is the policy of OSI to deny approval of licenses that purport to disclaim grants of at least patent licenses (expressly and impliedly), this also seems a fatal flaw"*](rounds/2023-01-license-review-mapod4d-smith-policy-deny-patent-disclaim-observed.txt#L59-L59)、Chestek 氏 2024-10-01（当時の委員長）[*"IIRC the BSD-Clear license is not an OSI-approved license specifically because it is meant to withhold patent rights."*](rounds/2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt#L44-L45)、同じ日の Phipps 氏も同じ向き。**有利**: ACD は明示の特許の許諾を持ち、CC0 が特許を外した点との差（この冊の差の 1 本目）に決める側の方針の記録が付く。**逆側**: どれも「否む」ライセンスへの文で、許諾の広さを測る基準ではない。ACD の許諾は献呈者が持つか支配する請求項に限る（承認済みの許諾も同じ）。**もう 1 つの不利**: Berkus 氏 2024-09-11（AI への審査の適応のスレッド）はモデルの重みの条件が OSD に合うかについて [*"whether or not we'll need to argue out OSD interpretation in a new context."*](rounds/2024-09-license-review-ai-process-berkus-model-weights-osd-interpretation-observed.txt#L40-L41) と書き *"We usually do."* と続けた —— モデルと出力に届く ACD は、審査で OSD の読みを新しい文脈で論じさせうる（2024 年の 1 人の見通し。ACD は条件を課さないので、論じられるのは届く範囲で制限ではない）。
+
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
 **§6 が扱う問いは仮想ではない。** ハンブルク上級地方裁判所 第 5 民事部は 2025-12-10 に
