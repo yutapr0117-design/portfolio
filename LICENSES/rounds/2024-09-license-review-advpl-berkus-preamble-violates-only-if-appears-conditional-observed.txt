@@ -1,0 +1,35 @@
+Source: OSI license-review public archive, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 1 selected from 12 subject-filter matches.
+Subject-filter: literal "ADVPL"
+Selected-subjects: ["New License for review: ADVPL 1.0"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Tue Sep 10 00:11:25 2024
+From: josh at berkus.org (Josh Berkus)
+Date: Mon, 9 Sep 2024 17:11:25 -0700
+Subject: [License-review] New License for review: ADVPL 1.0
+In-Reply-To: <2AB7E313-AB9C-4D3D-92D2-9A4F6A9144E5@wwahammy.com>
+References: <CACZE8Y4LpOwHz5HMQ+FMm7AeWdKGv3dxZoWDRR1Ng5evkBBYWw@mail.gmail.com>
+ <2AB7E313-AB9C-4D3D-92D2-9A4F6A9144E5@wwahammy.com>
+Message-ID: <e6815bad-de4a-4684-806a-4cc9aa9cac32@berkus.org>
+
+On 9/5/24 09:50, Eric Schultz wrote:
+> Some people on this list have expressed that some non-operative 
+> preambles could preclude a license from being OSD compliant. I don't 
+> think I agree with that conclusion but you should be aware of that.
+
+Seems unlikely?  That might require us to rule the GPL as non-compliant, 
+and I'm for sure not going there.
+
+The only way I can see a preamble as an OSD violation is if it 
+*appeared* to contain conditions.  The 7 tenets here would not qualify, 
+they don't obligate the recipient to do anything.
+
+-- 
+Josh Berkus
+
+
