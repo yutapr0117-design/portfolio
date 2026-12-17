@@ -55,6 +55,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から委員長の Chestek 氏の 1 通・許諾で受けた権利は「自分の権利」の許諾に入るか・2021-06-08）** | `2021-06-license-review-3d-slicer-chestek-brighams-rights-sublicense-observed.txt` |
 | 2025-05〜12 | `license-review` | **観測（ModelGo の再提出の審査から、出力・AI の語彙・権利の列挙・3 通）** | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` |
 | 2025-05 | `license-review` | **観測（Tiwaz License の審査から 1 通・Piana 氏 2025-05-28・自分で使わない新しいライセンスは知的な演習）** | `2025-05-license-review-tiwaz-piana-intellectual-exercise-observed.txt` |
+| 2025-05 | `license-review` | **観測（ModelGo の再提出から Chestek 氏の 1 通・モデルとコピーレフト・起草の指摘・2025-05-14）** | `2025-05-license-review-modelgo-chestek-copyleft-models-drafting-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
@@ -257,6 +258,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2022-09 | `license-discuss` | **観測（license-discuss 2022-09 から Chestek 氏の 1 通・通知の保持の義務は契約上・1202 条は知って行う除去だけ）** | `2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Perens 氏の 1 通・より良いライセンスを作るのは弁護士資格を持つ人の仕事）** | `2022-12-license-discuss-retro-disapprove-perens-bar-observed.txt` |
 | 2023-01 | `license-review` | **観測（license-review 2023-01 の MAPOD4D から 1 通・Piana 氏 2023-01-16・明示されない権利と他の権利）** | `2023-01-license-review-mapod4d-piana-other-rights-not-granted-observed.txt` |
+| 2023-01 | `license-review` | **観測（Sendmail License から Chestek 氏の 1 通・承認した文言を特定する・2023-01-22）** | `2023-01-license-review-sendmail-chestek-exactly-what-language-approved-observed.txt` |
 | 2022-12 | `license-review` | **観測（Open Logistics License の審査から 1 通・Chestek 氏 2022-12-12・準拠法は個人の licensor を守りうる）** | `2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Smith 氏の 1 通・起草の拙さとあいまいさは OSD の外の承認の要素）** | `2022-12-license-discuss-retro-disapprove-smith-drafting-observed.txt` |
 | 2026-10-24 | `license-discuss` | **観測（OSEL 0.2 の議論依頼・我々宛ではない）** | **2026-10-27 03:04 UTC に portfolio-01 が取得。** OpenReciprocal が *"This is not a license-review submission"* と断って議論を求めた 1 通。commit を固定し *"I will not edit that file while it is under discussion"*、*"The text has not been reviewed by counsel. I am not a lawyer. No software project outside this repository uses the draft."* と開示する ——**提出の形は我々の 2026-08-26 とほぼ同じ**。中身は逆向き（より厳しい承認済みライセンスへの一方向の付け替え）。読みは `OSI-EVENTS-2026-10.md` の 10-27 行 |
@@ -275,6 +277,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-09-14 | `license-review` | **観測（OpenMDW スレッド・2 通）** | **我々宛でも ACD-1.0 についてでもない。** Fontana 氏 *"The OSI does not currently have a process for **de-listing** licenses"*（配送された本体を保存）と、Piana 氏 *"revising **ALL** the approved licenses (which we have done recently), some approved licenses … leave licensing experts **scratching their heads**"*。**承認は取り消せず、承認済みに首をかしげる起草が実在すると承認する側が述べている** ——**有利・不利の両方に読める**（`review-precedents.md` §1.88）|
 | 2026-09-18 | （リスト外）| **受領（moderator とのやり取り round 4・Gmail 逐語）** | **`license-discuss` への投稿が拒否された** ——**discuss 側の拒否は、これまでどこにも記録が無かった**（記録は review 側の 2 通のみ）。steward は *"content of this specific message, or … my current moderation status"* のどちらかを問い、**その問いには答えが返っていない**。**moderator が警告の根拠として引いたのは、我々が `LICENSE` に載せている開示文そのもの**（`against.md` #215）。**#214 の一次資料でもある** |
 | 2026-04-06 | `license-discuss` | **観測（AI エージェントの skill のライセンス・全 3 通）** | **ACD が立つ 3 つの gap の 1 つに正面から当たる。** Fontana 氏 *"open source software licenses are extensively used for non-software material"* / *"appropriate **even in situations where copyrightability is relatively dubious**"* ——**§9 が在る理由そのものの状況**（`against.md` #211）。**⚠ 同じ 1 通が逆にも働く**（*"sufficiently creative prompts may be copyrightable"* = 境界は本当に不確か）。**主題は我々が実際に公開している資料の類型でもあり、そこを測って #212 が出た** |
+| 2026-04 | `license-review` | **観測（CNPL-1.0 から Berkus 氏の 1 通・要件がはっきりしている・短い・2026-04-17）** | `2026-04-license-review-cnpl-berkus-clear-requirements-short-observed.txt` |
 | 2026-01-03 | `license-discuss` | **観測（curl ライセンスの追加・discuss 側 4 通）** | **B1 / B2 の二経路が投票の言葉で現れた唯一の例。** Piana 氏 *"**If it was a new license, I would advise to non-accept it.** But since it's a widely used and for a long time license … **proliferation concerns are moot at this point**"* / Chestek 氏「legacy category は ***a more liberal review***」。**四票が付いた上で 3 か月動かなかった** ——**全会一致の支持は決定ではない**（`against.md` #220）|
 | 2026-02-04 | `license-review` | **観測（curl ライセンスの追加・review 側 7 通）** | **承認する側の投票が出た側。** 同上（`against.md` #220）|
 | 2026-03-10 | `license-discuss` | **観測（OSI が承認済みライセンスの URL を SPDX 識別子へ標準化・全 6 通）** | **§16.4 / E14 に両向きで当たる。** **有利**: Fontana 氏が GPL の `-only`/`-or-later` 分割を *"a complete debacle"*、Šuklje 氏が *"the GNU license naming debacle"* と呼ぶ ——**識別子が 1 つの固定テキストを指さなくなる害の、初めての外部の証人**。**不利**: Fontana 氏 *"one level of abstraction removed from its actual application"* / Phipps 氏 *"deployment options … do not reflect the licenses that OSI has actually approved"* ——**OSI 自身の模型は 1 識別子対多形態で、§16.4 は 1 対 1 を主張する。** しかも **11 時間で方針が 1 度変わっている**（`against.md` #210）|
@@ -382,6 +385,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-08 | `license-discuss` | **観測（Smith 氏の 1 通・提出者と法的な審査の人に実名を・2020-08-25）** | `2020-08-license-discuss-license-review-process-smith-name-legal-reviewer-observed.txt` |
 | 2020-10 | `license-review` | **観測（Brasseur 氏の 1 通・リストの参加者は相談すべき法律家の代わりを務めない）** | `2020-10-license-review-digest95-brasseur-consult-lawyer-observed.txt` |
 | 2020-10 | `license-review` | **観測（Anti-IP License から Smith 氏の 1 通・source code と OSD 2）** | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` |
+| 2020-11 | `license-review` | **観測（CERN-OHL v2 から Berkus 氏の 1 通・別の分野向けの語をソフトウェアに当てる難しさ・2020-11-19）** | `2020-11-license-review-cern-ohl-berkus-meant-for-hardware-can-use-software-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（委員長の Chestek 氏の 1 通・書いた本人が説明し、代理人はうまくいかなかった、直す意思が要る）** | `2020-02-license-discuss-authors-explain-not-proxies-observed.txt` |
 | 2021-09-12 | `license-review`（観測）| **委員会の Jam の勧告と Rationale Document → 観測保存** | *"to date, OSI has not used the number of projects adopting a license as a factor in deciding whether a license can be approved"*（`board-decisions.md` §2d）|
 | 2021-09 | `license-discuss` | **観測（Crane 氏の 1 通・AFL の文言は REUSE と SPDX の識別子での使用を妨げる）** | `2021-09-license-discuss-afl-reuse-crane-observed.txt` |
@@ -390,6 +394,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-03 | `license-review` | **観測（OSSNL の審査から Nelson 氏の 1 通・法律家の起草と、未承認のライセンスで open source と称する危険・2020-03-28）** | `2020-03-license-review-ossnl-nelson-attorneys-unapproved-claim-risk-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Atkinson 氏の 1 通・前文は役に立つが、調子は中立でも足りる）** | `2020-12-license-discuss-invariant-manifestos-atkinson-preamble-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Chestek 氏の 1 通・法的な文書に拘束しない部分は無い、前文は意図の解釈に使われる）** | `2020-12-license-discuss-invariant-manifestos-chestek-no-non-binding-observed.txt` |
+| 2020-12 | `license-review` | **観測（OIN License から Brasseur 氏の 1 通・文言は直しやすい・取り下げて再提出・2020-12-27）** | `2020-12-license-review-oin-brasseur-wording-easy-to-alter-resubmit-observed.txt` |
 | 2024-09-01 | `license-review`（観測）| **Stefano Maffulli 氏（事務局長）の問い → 観測保存** | *"non-software artifacts like datasets, documentation, and model parameters (aka weights)"*（`board-decisions.md` §2g）|
 | 2024-09 | `license-review` | **観測（license-review 2024-09 の AI の審査の会話から 1 通・Chestek 氏 2024-09-10・terms of use は使用に課す法的な合意）** | `2024-09-license-review-ai-process-chestek-terms-of-use-legal-agreements-observed.txt` |
 | 2024-09 | `license-review` | **観測（同じ会話から 1 通・Berkus 氏 2024-09-09・著作権以外の条の評価）** | `2024-09-license-review-ai-process-berkus-non-copyright-education-observed.txt` |
@@ -399,6 +404,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09 | `license-review` | **観測（Maffulli 氏の 1 通・AI には一般化に使える実践の例がまだ無い）** | `2024-09-license-review-ai-process-maffulli-no-practice-observed.txt` |
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"legal mechanisms other than a license"*（`board-decisions.md` §2g）|
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"This area needs room to develop"*。1 本か複数かを OSI が決めないと述べる（`board-decisions.md` §2g）|
+| 2024-10 | `license-discuss` | **観測（OSD6 の問いから Perens 氏の 1 通・承認済みを選び商標は別の文書へ・2024-10-05）** | `2024-10-license-discuss-osd6-perens-trademark-policy-separate-document-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |
 | 2024-07 | `license-review` | **観測（2024-07〜09 の `license-review` から 2 通・承認が今要るかの問いと、正式な提出）** | `2024-07-license-review-cddl-11-chestek-current-need-observed.txt` |
 | 2024-08 | `license-discuss` | **観測（Fontana 氏の 1 通・OSI は識別子ではなくライセンスを承認する）** | `2024-08-license-discuss-gplv2-spdx-fontana-observed.txt` |

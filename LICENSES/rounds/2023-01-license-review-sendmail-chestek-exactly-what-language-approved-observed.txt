@@ -1,0 +1,86 @@
+Source: OSI license-review public archive, 2023-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2023-January.txt=2026-10-24T12:27:00Z
+Messages: 1 selected from 7 subject-filter matches.
+Subject-filter: literal "Sendmail License"
+Selected-subjects: ["Sendmail License -- Legacy Approval Submission"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Sun Jan 22 17:58:57 2023
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Sun, 22 Jan 2023 12:58:57 -0500
+Subject: [License-review] Sendmail License -- Legacy Approval Submission
+In-Reply-To: <378E947A-83C9-4202-9733-F597207010DF@prime.gushi.org>
+References: <A5393F72-B7E6-44AA-9751-6CDD71D4DAD4@prime.gushi.org>
+ <cef5fd16-03fe-3a20-28a6-7a36877d8d8d@opensource.org>
+ <378E947A-83C9-4202-9733-F597207010DF@prime.gushi.org>
+Message-ID: <7620e29b-c704-5bed-cbac-b687ce51474d@opensource.org>
+
+The Trusted Domain Project links differ from the language you submitted. 
+They say "Redistributions are accompanied by a copy of the modified 
+Source Code */(on an acceptable machine-readable medium)/* or by an 
+irrevocable offer to provide a copy of the modified Source Code */(on an 
+acceptable machine-readable medium)/* ..." The highlighted language is 
+not in the version you submitted. This one also doesn't uppercase "open 
+source software" as the others seem to. This one says "$Revision: 1.1 $ 
+$Date: 2009/07/16 18:43:18 $?" I don't know if there are more 
+differences than that; I just caught those differences and stopped there 
+to ask about it.
+
+Are you submitting the text you included in the email (which I'm taking 
+is the SPDX version) or the version that I understand you're interested 
+in, from the Trusted Domain Project, at
+https://github.com/trusteddomainproject/OpenARC
+https://github.com/trusteddomainproject/OpenDKIM
+https://github.com/trusteddomainproject/OpenDMARC?
+
+I don't know if there are any differences that matter at the end of the 
+day, but we need to be clear on exactly what language we have approved. 
+If the one that matters to you is used by Trusted Domain Project, then 
+it's best if that's the license language that we review.
+
+Pam
+
+On 1/22/2023 2:35 AM, Dan Mahoney wrote:
+>
+>
+>> On Jan 21, 2023, at 8:35 PM, Pamela Chestek 
+>> <pamela.chestek at opensource.org> wrote:
+>>
+>> Can you clarify what link is the license you copied? I'm not sure 
+>> which one is the "first entry a few lines above" and I'm seeing 
+>> differences beyond the two different SPDX versions you mention.
+>
+> There are two listed on spdx.org (which choosealicense.com also 
+> requires an entry for in order to list them).
+>
+> https://spdx.org/licenses/Sendmail.html?is the one that mentions 
+> sendmail, inc.
+>
+> The version tag at the bottom lists it as 8.16, and there may have 
+> been minor changes to that license such as the address for Sendmail 
+> Inc, or the copyright date both before and since.
+>
+> This is the one that I copy/pasted into my original request, and which 
+> most likely covers most of the editions of sendmail that have been 
+> ?baked in? to various OSes over the years.
+>
+> The ?8.23? version, on the other hand, mentions Sentrion: 
+> https://spdx.org/licenses/Sendmail-8.23.html
+>
+> Hope that clarifies things,
+>
+> -Dan
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20230122/845da5a0/attachment.html>
+

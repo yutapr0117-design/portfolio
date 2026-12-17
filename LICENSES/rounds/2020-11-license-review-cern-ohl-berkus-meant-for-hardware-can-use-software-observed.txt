@@ -1,0 +1,55 @@
+Source: OSI license-review public archive, 2020-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2020-November.txt=2026-10-24T12:27:52Z
+Messages: 1 selected from 7 subject-filter matches.
+Subject-filter: literal "CERN Open Hard"
+Selected-subjects: ["For Approval \u2013 CERN Open Hardware Licence Version 2\u2013 Strongly Reciprocal (SPDX: CERN-OHL-S-2.0); CERN Open Hardware Licence Version 2\u2013 Weakly Reciprocal (SPDX: CERN-OHL-W-2.0); CERN Open Hardware Licence Version 2\u2013 Permissive (SPDX: CERN-OHL-P-2.0)"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Thu Nov 19 16:38:54 2020
+From: josh at berkus.org (Josh Berkus)
+Date: Thu, 19 Nov 2020 08:38:54 -0800
+Subject: [License-review] 
+ =?utf-8?q?For_Approval_=E2=80=93_CERN_Open_Hard?=
+ =?utf-8?q?ware_Licence_Version_2=E2=80=93_Strongly_Reciprocal_=28SPDX=3A_?=
+ =?utf-8?q?CERN-OHL-S-2=2E0=29=3B_CERN_Open_Hardware_Licence_Version_2?=
+ =?utf-8?q?=E2=80=93_Weakly_Reciprocal_=28SPDX=3A_CERN-OHL-W-2=2E0=29=3B_C?=
+ =?utf-8?q?ERN_Open_Hardware_Licence_Version_2=E2=80=93_Permissive_=28SPDX?=
+ =?utf-8?q?=3A_CERN-OHL-P-2=2E0=29?=
+In-Reply-To: <99AF1556-BF90-4F92-BFC4-9FFA799BB979@gmail.com>
+References: <dcab82dd-3389-14f5-588b-17201f60bd07@cern.ch>
+ <91FAA873-B2C9-4F9E-B8D7-E0C2FF332782@gmail.com>
+ <6c9b7929-484b-d476-7721-da97b3417157@chesteklegal.com>
+ <B27C1ACA-E5A3-47DC-96B9-598051152FD4@gmail.com>
+ <d30fcc7d-4568-1d91-16d3-820178189a0f@chesteklegal.com>
+ <DE7A6815-2571-4E5B-B5EA-692754A039AD@gmail.com>
+ <8bb31f7a-7325-12b9-f01a-bb6605953ff3@chesteklegal.com>
+ <86fe30a0-5d03-eb18-a8f1-e311a223af3d@berkus.org>
+ <99AF1556-BF90-4F92-BFC4-9FFA799BB979@gmail.com>
+Message-ID: <1f69e33d-7504-8270-5143-22e49bc19591@berkus.org>
+
+On 11/19/20 7:26 AM, Andrew Katz wrote:
+> Many thanks for your question. CERN-OHL *can* be applied to software at the option of the licensor, but that is not a requirement. The suite of licences was written with the ability to license software in mind, and some licensors will want the simplicity of having the entire design - hardware and software - available under the same licence. However, we also recognise that this can create problems, and we do not want to tempt people away from the software commons which have coalesced around well-recognised copyleft/reciprocal licences, particularly GPLv2 and GPLv3. 
+
+So this approach of "you aren't MEANT to use them for software, but you
+CAN use them for software" creates some fundamental problems, and I'm
+not convinced that those problems are surmountable.
+
+For example, you've set up this intricate maze of Source, Covered
+Source, Available Components, and Complete Source that's really quite
+hard to decipher, at least for a software geek like me.  When I check
+your FAQ, it offers me zero help or interpretation on these for normal,
+standard software situations; 100% of the guidance is about either
+designs, 3rd-party design software, or the actual hardware.  Firmware is
+not mentioned at all; the word doesn't even appear.
+
+There's also that this kind of dependencies among various kinds of
+source may be common, and understood, in the Open Hardware world (is
+it?), but in the OSS world the terminology is all new and very confusing.
+
+-- 
+Josh Berkus
+
+

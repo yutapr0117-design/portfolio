@@ -1,0 +1,60 @@
+Source: OSI license-discuss public archive, 2024-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2024-October.txt=2026-10-24T12:25:24Z
+Messages: 1 selected from 11 subject-filter matches.
+Subject-filter: literal "in violation of OSD6"
+Selected-subjects: ["Question: is the following paragraph in violation of OSD6"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Sun Oct  6 05:04:36 2024
+From: bruce at perens.com (Bruce Perens)
+Date: Sat, 5 Oct 2024 22:04:36 -0700
+Subject: [License-discuss] Question: is the following paragraph in
+ violation of OSD6
+In-Reply-To: <19255bcd-39e9-4d58-9c3d-3e12e32ea4eb@rolandturner.com>
+References: <Mime4j.3.3b6226e73c01ba46.192556b6c9c@imap.gmail.com>
+ <19255bcd-39e9-4d58-9c3d-3e12e32ea4eb@rolandturner.com>
+Message-ID: <CAK2MWOt0s9Bpr5pMev+XSe1R2aZEtYeS=Yb5Qs=BsggfcJEeHA@mail.gmail.com>
+
+On Sat, Oct 5, 2024 at 9:08?PM Roland Turner via License-discuss <
+license-discuss at lists.opensource.org> wrote:
+
+> On 4/10/24 04:12, Lucy Brown via License-discuss wrote:
+> I'd suggest that there are better ways of drafting this, in particular
+> that it needs to be clear in a legally robust sense what the Standard
+> Version is
+>
+
+Good catch. The obvious thing you should do, Lucy, is file a trademark. Or
+two, one for public use and one for use with the definitive version. And
+make a policy for them.  Debian's trademark policy is one example, see
+https://www.debian.org/trademark.
+
+This is not to say that you should actually pursue creating a new copyright
+license for software. You probably should find an approved one that you
+like and make a trademark policy in a separate document. See recent
+discussion on this list for why.
+
+Also, please be aware that there are different main kinds of intellectual
+property: copyright, patent, trademark, moral rights, trade secret. All of
+these have different complications in law that you may not be aware of. You
+get your copyright automatically the moment you type something in ("affix
+it in a permanent medium", to be technical). You do _not_ get your
+trademark without filing and paying, and even though you have stated your
+preference for the representation of the original version in your license,
+you would probably find it unnecessarily difficult to enforce without a
+trademark.
+
+For the nerds: I was able to think of three unusual forms of intellectual
+property: mask rights, appellations, the Smokey Bear Act and its ilk. Any
+more?
+
+    Thanks
+
+    Bruce
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20241005/7a95b1ce/attachment.htm>
+

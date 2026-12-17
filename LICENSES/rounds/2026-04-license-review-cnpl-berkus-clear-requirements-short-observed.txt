@@ -1,0 +1,38 @@
+Source: OSI license-review public archive, 2026-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2026-April.txt=2026-10-24T12:25:31Z
+Messages: 1 selected from 4 subject-filter matches.
+Subject-filter: literal "CompanioNation Public Licence"
+Selected-subjects: ["[SUBMISSION] CompanioNation Public Licence, version 1.0 (CNPL-1.0)"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Fri Apr 17 18:02:00 2026
+From: josh at berkus.org (Josh Berkus)
+Date: Fri, 17 Apr 2026 11:02:00 -0700
+Subject: [License-review] [SUBMISSION] CompanioNation Public Licence,
+ version 1.0 (CNPL-1.0)
+In-Reply-To: 
+ <CAKz6_JOm_paPyZOTgsObQu=kqb60VUBgdzhyci3jeiou5CP7Pg@mail.gmail.com>
+References: 
+ <CAKz6_JOm_paPyZOTgsObQu=kqb60VUBgdzhyci3jeiou5CP7Pg@mail.gmail.com>
+Message-ID: <15fda0c9-12ac-4587-8bda-d15a8102f737@berkus.org>
+
+Drew,
+
+> ## 4. Gap not filled by existing licenses
+> 
+> CNPL-1.0 is a simple permissive license with two features not combined 
+> in any single currently approved license:
+
+Seems straightforwards; speaking as a developer, the requirements to 
+comply with this license seem clear.  I'll let the attorneys say whether 
+the patent clause works, legally.
+
+I'm not entirely sure that there isn't already a license that covers 
+your conditions, but if there is it's not as short as yours.
+
+-- 
+Josh Berkus
+
