@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 285. T451 —— §4.3・§5.1 を詰める（−8）｜再配布者の条件と献呈者の制約（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"You may distribute the Work, and any adaptation or collection containing it, on any terms You choose, including terms incompatible with this Dedication. Those terms govern what You give and do not narrow what the Dedicator gives."* → 後 *"You may distribute the Work and any adaptation or collection containing it on any terms, even terms incompatible with this Dedication. They govern what You give without narrowing what the Dedicator gives."*
+- 前 *"The Dedicator covenants that it will not, by contract, terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means, impose, in respect of the Work, anything derived from it, or any Result by reason of its being a Result, a condition, obligation, or restriction that this Dedication does not itself impose."* → 後 *"The Dedicator covenants not to impose, by contract, terms of service, acceptable-use policy, access condition, registration requirement or other collateral means, in respect of the Work, anything derived from it, or any Result by reason of its being a Result, a condition, obligation, or restriction that this Dedication does not itself impose."*
+
+**詰め直し**　再配布者の条件が及ぶ先を一文にまとめ、献呈者側は covenants not to impose で始める。置換部分は 92 → 84 語。
+
+- **掛かり先**　同じ人が配布者と献呈者を兼ね、元の作品に利用登録を求める場合、再配布条件を選べることを理由に制約を上書きできないか。
+- **先行の反例**　T427 の §5 への接続をそのまま残す。作品、派生物、Result であることを理由にする場合、契約・規約・利用方針・アクセス・登録と他の手段を照合する。
+- **逆側**　They が配布者の選ぶ条件を受け、相容れない条件まで選べることと、既存の許諾を狭められないことが両立するかを読む。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
