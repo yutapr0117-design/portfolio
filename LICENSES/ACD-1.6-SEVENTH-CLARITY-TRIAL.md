@@ -360,3 +360,17 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 279. T445 —— 1.12 を詰める（−14）｜登録意匠の扱いと素材ごとの適用時点（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *""patent" includes a utility model and a registered design, and the design that a registered design protects is its claim; "include", "including", and "in particular" are non-exhaustive. A law includes its amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. A time stated by reference to applying this Dedication is, as to any material, the time the Dedicator applied it to that material."* → 後 *""patent" includes utility models and registered designs. A registered design's claim is the design it protects; "include", "including", and "in particular" are non-exhaustive. Laws include amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. The time of application is when the Dedicator applied this Dedication to the particular material."*
+
+**詰め直し**　patent が含む二種類の対象と、登録意匠の請求の対象を別の文に置く。適用時点を各素材に結び直す。置換部分は 78 → 64 語。
+
+- **掛かり先**　同じリポジトリに別の日に献呈した二つの素材がある。適用時点を先行素材の公開日に一本化せず、後発素材の時点を取り出せるか。
+- **先行の反例**　T394 の単複、法人も含む person と同列の四語、例示の非限定性、改正・代替法、§2.2 と §2.3 の全行為を残す。
+- **逆側**　LH-124 は登録意匠の保護対象を claim として扱えるか、LH-94 は各素材と各献呈者の時点を区別できるかを照合する。特許出願日との混同にも注意する。
+- **504**　2 行（LH-94・LH-124 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
