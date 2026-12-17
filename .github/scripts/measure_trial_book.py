@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに **単独で** いまの草案へ当て、閉じた根拠の外れ (504) と
+1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) を節ごとに 1 行で出す (2026-12-17・機械層)。
+
+**なぜ在るか**: 外の AI の PR (Codex の #8969・32 条) を本文が冊の節に割って載せると、各節に「**504**」「**型 (u)**」の欄が立ち、
+機械層が節ごとに当てて埋める。measure_trial は置き換えの組を **まとめて** 当てるので、どの節が外れや割れを持ち込むかが分からない。
+議題 123 の 37 節 (6 冊目 §222〜§258) を scratchpad の使い捨てで測ったので、同じ欄が次に立ったときに同じ手順で回せる形にした。
+
+**当て方**: 節の題の「—— N.M を…」の条に限って当てる (前の句が 2 つの条に在ると、条を限らなければ当てる所が決まらない ——
+§233 の *"by an act that Section 2.3 describes,"* は 2.5(b) と 7.4 に在った)。題に条が無い節は全文に当てる。
+当たらない節は理由を書き、測らない。(u) は当てる前の草案に既に在る句を除いて数える (試作が持ち込んだ分だけ)。
+
+**限り**: 節を **1 つずつ** 当てるので、2 つの節を同時に採ったときにだけ出る割れや外れ (対で採る組) は出ない —— 対は本文が欄に書く。
+前と後の句は冊の行の逐語に頼る (空白は apply_edits が均す)。
+
+使い方:
+    python3 .github/scripts/measure_trial_book.py LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md --from 222 --to 258
+    python3 .github/scripts/measure_trial_book.py <冊> --draft <草案> --version 1.6
+    python3 .github/scripts/measure_trial_book.py --self-test
+終了コード: 当たらない節が在れば 1、それ以外は 0。
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[2]
+
+PAIR = re.compile(r'前 \*"(.+?)"\* → 後 \*"(.+?)"\*')
+HEAD = re.compile(r"## (\d+)\. ")
+CLAUSE = re.compile(r"—— (\d+\.\d+)")
+
+
+def sections(book: str, lo: int, hi: int) -> list[tuple[int, str, list[dict]]]:
+    r"""冊から [lo, hi] の節を取り、(節番号, 題, 置き換えの組) を返す。組は題の条に限る。
+
+    >>> b = '## 1. T1 —— 2.5(b) を詰める\n- 前 *"a b"* → 後 *"a"*\n\n## 2. T2 —— 束\n- 前 *"c"* → 後 *"d"*\n## 3. x\n'
+    >>> [(n, e) for n, _, e in sections(b, 1, 2)]
+    [(1, [{'old': 'a b', 'new': 'a', 'clause': '2.5'}]), (2, [{'old': 'c', 'new': 'd'}])]
+    >>> sections(b, 3, 3)[0][2]
+    []
+    """
+    out = []
+    for sec in re.split(r"(?m)^(?=## \d+\. )", book):
+        m = HEAD.match(sec)
+        if not m or not lo <= int(m.group(1)) <= hi:
+            continue
+        title = sec.split("\n", 1)[0]
+        cm = CLAUSE.search(title)
+        extra = {"clause": cm.group(1)} if cm else {}
+        out.append((int(m.group(1)), title, [dict({"old": a, "new": b}, **extra) for a, b in PAIR.findall(sec)]))
+    return out
+
+
+def new_mixed(before: str, after: str) -> list[tuple[str, str]]:
+    r"""after に在って before に無い (u) の句。
+
+    >>> new_mixed("1. X\n\n  1.1  A b.\n", "1. X\n\n  1.1  The name and version or the identifier.\n")
+    [('1.1', 'The name and version or the identifier')]
+    >>> new_mixed("1. X\n\n  1.1  The name and version or the identifier.\n", "1. X\n\n  1.1  The name and version or the identifier.\n")
+    []
+    """
+    from moved_clauses import clauses
+    from scan_draft_ambiguity import mixed_coordination_hits
+    seen = {" ".join(c.split()) for _, c in mixed_coordination_hits(clauses(before))}
+    return [(k, c) for k, c in mixed_coordination_hits(clauses(after)) if " ".join(c.split()) not in seen]
+
+
+def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object]]:
+    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None)。"""
+    import measure_trial as mt
+    rows = []
+    for n, title, edits in sections(book, lo, hi):
+        t = (re.search(r"\bT\d+\b", title) or re.match(r"", "")).group(0)
+        if not edits:
+            rows.append((n, t, "前→後の行が無い", None))
+            continue
+        text, probs = mt.apply_edits(draft, edits)
+        if probs:
+            rows.append((n, t, "当たらない: " + "; ".join(probs), None))
+            continue
+        rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text)))
+    return rows
+
+
+def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        import doctest
+        res = doctest.testmod(sys.modules[__name__])
+        print(f"measure-trial-book self-test: {res.attempted - res.failed} passed / {res.attempted}")
+        return 1 if res.failed else 0
+    import argparse
+    from _lib_legal_holes import ledger_text
+    ap = argparse.ArgumentParser()
+    ap.add_argument("book")
+    ap.add_argument("--from", dest="lo", type=int, default=0)
+    ap.add_argument("--to", dest="hi", type=int, default=10 ** 6)
+    ap.add_argument("--version", default=None, help="草案と台帳の版 (既定: 冊の名の ACD-N.M)")
+    ap.add_argument("--draft", default=None, help="既定: LICENSES/ACD-<版>-DRAFT.txt")
+    a = ap.parse_args(argv)
+    ver = a.version or re.search(r"ACD-(\d+\.\d+)-", a.book).group(1)
+    draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
+    rows = measure(Path(a.book).read_text(encoding="utf-8"), draft, ledger_text(ROOT / "LICENSES", ver), a.lo, a.hi)
+    bad = 0
+    for n, t, lost, mc in rows:
+        if mc is None:
+            bad += 1
+            print(f"§{n} {t}: {lost}")
+            continue
+        s = f"§{n} {t}: 504 {len(lost)}" + (f" {[x[:70] for x in lost]}" if lost else "")
+        s += f" | (u) {len(mc)}" + (f" {[(k, c[-60:]) for k, c in mc]}" if mc else "")
+        print(s)
+    print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}")
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
