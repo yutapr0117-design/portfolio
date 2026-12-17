@@ -193,7 +193,10 @@ ACD-1.6 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       in a co-owned right is surrendered once every other holder has applied
       this Dedication or is bound by it (item 1.6-79). Wider for recipients. The
       first sentence of Section 2.1 is split in two, without change of effect
-      (item 1.6-88).
+      (item 1.6-88). A right the Dedicator has under a licence is outside the
+      surrender and the waiver, and the licence in Section 2.2 reaches it only
+      as far as the Dedicator may grant it without breaching an obligation to,
+      or incurring a payment to, another person (item 1.6-96).
 
    8. Sections 2.2 and 7.1, database extraction and withdrawal (item 1.5-32;
       errata E105): ACD-1.0's Section 7.2 said "You may extract and re-utilise
