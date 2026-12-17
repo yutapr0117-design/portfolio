@@ -43,7 +43,6 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-C
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
-| LH-137 | L1 | 8.1・8.2 ↔ 4.1 | 否認と責任の限りは献呈者だけを守る（8.2 *"TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON ANY LEGAL THEORY,"*）。Work を改めて配る者・改変して配る者は守らない —— GPLv3 の否認は *"OR ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM"* まで名指す。配る者が自分の否認を付けずに配ると、その者の責任は ACD の外の各法で決まる | 採掘 `review-readings-9.md` §1.550 項 7（Piana 氏 2024-04-20・W3C の審査・*"in my personal capacity"*）—— **読みの回の外**（LOW） | 全般 | Piana 氏 [*"may I point out that the disclaimer only benefits copyright holders"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L616-L616)（GPLv3 の文を対に挙げる）。逆側: 同じ通が [*"All licenses should be as much as possible self-contained and self-sufficient."*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L615-L615) と書きつつ、指摘は異議ではないと添える。承認済みの MIT の否認も *AUTHORS OR COPYRIGHT HOLDERS* だけを守る | 語を足さない —— 配る者は Dedication の当事者でなく、ACD は配る者に何も約束させない（4.1・4.2）ので、配る者は自分の否認を自由に付けられる。名指して守ると、献呈者でない者のために献呈者が約束する形になり、範囲が広がる。逆側: 改変して配る者が否認を付け忘れると、受け手に対する責任は各法に残る。**次の手**: 議題 128（ドシエの発議・語を足さず「残る（政策で残す）」へ移し known-limits §2 に足す案）で決める | 開いている |
 
 ## 当てた範囲と、まだ当てていないもの（2026-12-04）
 
