@@ -322,3 +322,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 - §2.3（T387） | 別の読み: 寄与 P の中身を後の寄与 Q の時点の相手（他人の F を含む）と組む／献呈者の寄与どうしの組み合わせを外す | 一意 | 根拠: *"with which subject matter in each of the Dedicator's Contributions is combined"*・(a) の *"alone"*
 
+### 19.30 許諾の下で持つ権利（議題 126・本文 26cfb7）
+
+- §2.2（T425） | 別の読み: *the licence* が上流の許諾を指す／時点の主語が *a Covered Right*（目的語の権利が自分に届くことは無いので意味を成さない）／時点の主語が同じ文の上流の *a licence*（時点が上流の許諾の届いた時へ動き、背く害が戻る —— *when Section 2.2 first reaches* と条で名指して外した・ドシエ）／各時点で測り許諾が縮む／許諾は Covered Right でなく何も与えない | 一意 | 根拠: *"the licence in Section 2.2 reaches only what, when Section 2.2 first reaches that right"*・*"As to a Covered Right the Dedicator has under a licence"*
+- §2.1（T425） | 別の読み: 放棄が被許諾者自身の許諾を失わせる | 一意 | 根拠: *"Neither reaches a right the Dedicator has under a licence"*
+

@@ -167,7 +167,8 @@ Short identifier: ACD-1.6
        waives any Covered Right that the law permits to be waived but not
        surrendered. The surrender and the waiver include any right, whether it
        arose before or after this Dedication was applied, under the Covered
-       Rights to compensation, remuneration, levy, or royalty.
+       Rights to compensation, remuneration, levy, or royalty. Neither reaches a
+       right the Dedicator has under a licence.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose whatsoever, in source, object, or any other form,
@@ -178,7 +179,11 @@ Short identifier: ACD-1.6
        display, broadcast, communicate to the public, publish, distribute, lend,
        rent, sell, and sublicense the Work and any adaptation of it. The purpose
        of this Dedication is that every type of use, known or unknown, be
-       permitted as fully as if no Covered Right subsisted.
+       permitted as fully as if no Covered Right subsisted. As to a Covered
+       Right the Dedicator has under a licence, the licence in Section 2.2
+       reaches only what, when Section 2.2 first reaches that right, the
+       Dedicator may grant without breaching an obligation to, or incurring a
+       payment to, another person.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
