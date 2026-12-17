@@ -65,3 +65,53 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** どの通も ACD を読んでいない。項 1 の Perens 氏の文が、使う人の名を挙げない申請を委員会が却下する規則であること。項 2 の pro bono の問いが、法律家を要件としない運用を示すこと。項 3 と項 4 の Kuhn 氏の文が委員会の規則であること（その日の Kuhn 氏の役は確かめていない）。項 5 の Perens 氏の文が、いまの委員会の見方であること。項 7 の文が、比較の材料を出すことへの反対であること。項 9 の 2003 年の読みが、いまの審査で通ること。点 0 の通は読んでいない。
 
 **反映**: 不利な事実の一覧と B の欄へ（項 1 を B2 へ・項 2 を B1 へ、pro bono の問いと Perens 氏の自分の文を B1 の有利な側へ・項 3 の開示を B14 の有利な側と不利な側の両方へ・項 7 を先例の議論の限りとして・項 8 を長さの費用として —— ドシエ）/ 入口・提出の材料へ（項 4 の経路・項 5 の 16.4 の版の管理・項 6 の引き上げ条項の無さ・項 9 の 11.1 の念押しの型・項 10 の受け手に特許の義務が無いこと・項 11 の作者自身の提出 —— ドシエ）/ 本文へ（項 8 の短縮の基準 —— 本文の議題 116 の作業に当てる）/ なし（ほかは既に在る設計と手順の観測）。
+
+## 1.553 決める側の未引用の通（同じ順位表の点 0 の 796 通）その 1 —— B1 と B2。Smith 氏（2020）は「次に出す前に法的レビューの無さを正すべき」、Perens 氏（2012）は crayon license を「法律家でない人が作った試作」でなく目標の一覧として論じよと書いた。使う人については、Perens 氏（2017）が「使う人の共同体の無いライセンスは、作業を扱える量に保つためだけでも検討を断りうる」、Smith 氏（2025）が「使うプロジェクトが無いなら需要は何か」と書いた。逆側は、Chestek 氏（2025）の「より良い慣行と、承認されうるものは違う」と、Fontana 氏（2020）の「承認されても、誰にも使うことを勧めない」（2026-12-17）
+
+**方法**: 順位表の点 0 の 796 通（順位 388〜1183・1999-05〜2026-03）を、年の帯で 5 つに分けた。読み手 5 体（Explore・opus）が全行を読み、ACD に当たる通を逐語の引用つきで返した。当たりは 140 通（21・27・28・26・38）だった。この節に書く引用は、採掘がすべて受領文の行に当てた。受領文が rounds/ に無かった 11 通は `add_round.py` で置き、ほかは既に在る写しの本人の行へ結んだ。読み手の返した引用のうち次の 2 つは使わなかった。
+- 本人の文か確かめられないもの（Perens 氏 2024-10-05 の通の末に *"Richard"* の署名がある段落）
+- 本人の文でないもの（Smith 氏の通の中の Chestek 氏の文、Chestek 氏が転送した Rosen 氏の文）
+
+この節は B1 と B2 に当たる 21 通を書く。ほかの当たり（新しいライセンスの正当化・長さと読みやすさ・AI とソフトウェアの外・名・手続き・引き上げ条項）は次の節で書く。役は、在任の表（CHAIR_TERMS）と、本人の署名・本人が書いた立場のほかは書かない。
+
+1. **B1 —— 法律家の手が要るか（不利な側）。**
+   - Smith 氏 2020-12-10（`license-review` "Approval Request - ViraTrace Public Source License 1.0"）は、本文の中の名の食い違いなどを挙げた後、[*"the lack of any legal review of this license ought to be corrected"*](rounds/2020-12-license-review-viratrace-gdpr-observed-4of6.txt#L464-L464) *"before next submission."* と書いた。
+   - 同じ月の 2020-12-28（`license-review` "Approval: Open Innovation License v2.0"）には [*"get someone with a background in legal, specifically, license drafting to work with you on this."*](rounds/2020-12-license-review-oin-v2-smith-get-license-drafting-background-observed.txt#L24-L24) と書いた。
+   - Perens 氏 2012-01-03（`license-review` "OSI, legal conditions outside the 'four corners' of the license, and PD/CC 0"）は crayon license について [*"The point is that such things have done serious harm to developers when"*](rounds/2012-01-license-review-four-corners-perens-crayon-prototype-by-non-legal-professional-observed.txt#L31-L32) *"they've not behaved as expected in court."* と書いた。続けて、そうしたものは [*"list of goals rather than an actual license prototype constructed by a"*](rounds/2012-01-license-review-four-corners-perens-crayon-prototype-by-non-legal-professional-observed.txt#L35-L36) *"non-legal-professional."* として論じよと勧めた。
+   - Berkus 氏 2016-11-28（`license-review` "Submission of the Upstream Compatibility License v1.0 (UCL-1.0) for approval"）は、提出者を擁護して [*"everything right in terms of license submission, including getting"*](rounds/2016-11-license-review-ucl-berkus-outside-legal-assistance-everything-right-observed.txt#L42-L43) *"outside legal assistance"* と書いた。外の法的な助けを、提出を「正しく」行うことの一部に数えている。
+
+   **ACD に当たる所**: B1 の不利な側。ACD は法律家の吟味を受けておらず、起草の大半を AI が書いたことを開示している。Perens 氏の文は、公有の献呈の型（同じ話題の CC0）を法律家でない人が作ることへの警告で、ACD の型にそのまま当たる。§1.551 項 4（Rosen 氏 2021）と §1.552 項 2（Perens 氏 2018）と同じ向きである。
+
+   **逆側（有利）**:
+   - Smith 氏の 2 通は、どちらも OSD に合わない所の多い提出への文である（ViraTrace は *"contra OSD in many of its aims"*）。法的レビューの無さだけを理由にした文ではない。
+   - Chestek 氏 2025-01-22（`license-review` "Submission for review of Mulan Public License，Version 2"・*"Pam (in my personal capacity)"*・在任の表では委員長の在任中）は [*"I think there's a difference between what is the better practice and"*](rounds/2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt#L34-L35) *"what would be acceptable to be approved as an open source license."* と書いた。起草の質が理想に届かないことと、承認されないことを分けている。
+   - Phipps 氏 2019-02-06（`license-review` "Encouraging discussion around the technicalities of licensing"・署名 *"President, The Open Source Initiative"*）は [*"the list is for discussing the approval of the license and not for"*](rounds/2019-02-license-review-encouraging-discussion-phipps-license-not-submitter-observed.txt#L61-L62) *"the approval of the submitter or their business."* と書いた。
+   - Piana 氏 2018-10-17（`license-review` SSPL）は、権威への偏りを避けるため [*"analysis shouldn't be done (or pretended to be done) in double blind, to"*](rounds/2018-10-license-review-sspl-piana-double-blind-authority-bias-observed.txt#L44-L45) と問うた。
+   - Villa 氏 2018-10-17（同じ話題）は [*"I've long argued that OSI should formally require a public process, as a"*](rounds/2018-10-license-review-sspl-villa-public-process-instead-of-good-drafting-observed.txt#L22-L23) *"more objective replacement for the subjective "good drafting" requirement."* と書いた。主観的な「良い起草」の要件が在ることを認めたうえで、公の過程で置き換える案である。ACD は起草の記録を公開し、`license-discuss` へ先に出した（その過程は在る）。ただし、Villa 氏は同じ通で *"But I'm pretty loath to tack it on as a requirement after the fact."* とも書いた。案は規則になっていない。
+
+2. **B2 —— 使う人（不利な側）。**
+   - Perens 氏 2017-11-13（`license-review` "For Approval: Rewrite of License Zero Reciprocal Public License"）は、使う人の共同体が実際の使い方を生むことを挙げ、[*"OSI might"*](rounds/2017-09-license-review-license-zero-reciprocal-observed-20of22.txt#L290-L292) *"practically refuse to consider licenses with no user community simply to keep the workload for approval manageable."* と書いた（§1.552 項 1 の前日の通と同じ写しの中）。
+   - Perens 氏 2019-04-30（`license-review` "For Approval: The Cryptographic Autonomy License"）は [*"The danger here is that people see its probable non-use by anyone but Van's"*](rounds/2019-04-license-review-cal-approval-observed-9of61.txt#L281-L283) *"customer as a reason to approve it because it won't do much harm. OSI should guard its imprimatur better than that."* と書いた。
+   - Fontana 氏 2020-01-01（`license-review` CAL Beta 4・在任の表では委員長の後）は、懸念の理由に [*"where the only foreseeable user is Holochain itself."*](rounds/2019-04-license-review-cal-approval-observed-46of61.txt#L619-L619) を挙げた。
+   - Chestek 氏 2019-06-27（CAL・*"all my personal opinion! Not speaking for OSI."*）は、提出者に [*"more people who might agree with"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L441-L443) *"you and make a persuasive case"* を望み、*"you didn't have a lot of allies"* と書いた。
+   - Smith 氏 2025-05-13（`license-review` "The Better Attribution License."・*"speaking in personal capacity and not as member of the Board"*）は [*"And given this is greenfield with no (as yet) identified project"*](rounds/2025-05-license-review-better-attribution-smith-no-identified-project-demand-observed.txt#L38-L39) *"associated with it, what is the demand for this license?"* と書いた。
+   - Nelson 氏 2006-11-18（`license-discuss` "FOR APPROVAL: WhizbangApplicationCompany Public License 1.0"）[*"What is the point behind approving such a license if nobody is"*](rounds/2006-11-license-discuss-whizbang-nelson-nobody-planning-to-use-observed.txt#L27-L28) *"planning to use it?"*。
+   - Chestek 氏 2025-07-13（`license-review` "License Approval Request: BSD-3-Clause-Open-MPI"）は、異議が無いことに添えて [*"protections for the copyright owners. It also is in current use."*](rounds/2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt#L22-L22) と書き、いまの使用を承認の側の材料に数えた。
+
+   **ACD に当たる所**: B2 の不利な側で、§1.552 項 1 と §1.551 項 1〜3 を、2006 年から 2025 年まで同じ向きの文が続くことで補う。ACD を使うのはこのリポジトリ 1 件で、名を挙げられるプロジェクトは無い。Perens 氏 2019 の文は「使われないから害が無い」を承認の理由にさせない。ACD の材料も、使う人の少なさを害の少なさとして書かない。
+
+   **逆側（有利）**:
+   - Fontana 氏 2020-02-07（CAL）は [*"If this license is approved, I would not recommend"*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L42-L43) *"that anyone use it."* と書いたうえで、本文が OSD に合うと読んだ。承認は使うことの推薦ではない。
+   - Perens 氏 2019-06-28（CAL）[*"think license approval *shouldn't be based upon a popular vote,* but on"*](rounds/2019-04-license-review-cal-approval-observed-20of61.txt#L212-L213) *"whether the license preserves software freedom and meets the OSD."*。
+   - Cooper 氏 2006-11-18（Whizbang）は、他人が代わりに出す提出に対して [*"In our experience, if we can get someone who is *actually* using a"*](rounds/2006-11-license-discuss-whizbang-cooper-actual-user-works-with-osi-observed.txt#L19-L21) *"given license to work with us we stand a much better chance of working through the issues"* と書いた。ACD は使う本人が出す（§1.552 項 11 と同じ側）。
+   - 不利な文のうち Perens 氏 2017 と 2019 は、使用制限のある L0-R と CAL への文である。Fontana 氏 2020 も、その *"only foreseeable user"* を、新しい条件と商業の関係に結んでいた。
+
+**この節が establish しないこと。**
+- どの通も ACD を読んでいない。
+- 項 1 の Smith 氏の文が、法的レビューを提出の要件にする規則であること（§1.141 と register B1 のとおり、要件ではない）。
+- Villa 氏の案が規則になったこと。
+- 項 2 の文が、使う人の数で承認を決める規則であること。Chestek 氏 2025-07 の「いまの使用」は、legacy に近い提出への添え書きである。
+- 各人の役は、在任の表と本人の署名・本人が書いた立場のほかは確かめていない（Cooper 氏・Nelson 氏・Piana 氏・Villa 氏・Berkus 氏の、その日の役を含む）。
+- 点 0 の当たりのうち、この節に書かなかった 119 通は次の節で書く。
+
+**反映**: 不利な事実の一覧と B の欄へ（項 1 を B1 へ、項 2 を B2 へ。逆側の Chestek 氏 2025・Phipps 氏 2019・Fontana 氏 2020 を両方の有利な側へ —— ドシエ）/ 入口・提出の材料へ（使う人の少なさを「害が少ない」と書かないこと、承認は推薦でないこと —— ドシエ）/ なし（ほかは既に在る B1・B2 の記録の補強）。

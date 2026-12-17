@@ -1,0 +1,50 @@
+Source: OSI license-review public archive, 2025-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-January.txt=2026-10-24T12:26:07Z
+Messages: 1 selected from 10 subject-filter matches.
+Subject-filter: literal "Mulan Public License"
+Selected-subjects: ["Submission for review of Mulan Public License\uff0cVersion 2"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Wed Jan 22 17:02:00 2025
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Wed, 22 Jan 2025 09:02:00 -0800
+Subject: [License-review] 
+ =?utf-8?q?Submission_for_review_of_Mulan_Public?=
+ =?utf-8?q?_License=EF=BC=8CVersion_2?=
+In-Reply-To: <acc748e9-ad89-4a74-bb7c-8b3430cd9dbb@lexpan.law>
+References: <tencent_4FB8D61F741F7140184E397B@qq.com>
+ <0cf99d5d-b80b-77a9-9b79-509dfdbd5242@opensource.org>
+ <99b6c0de-4181-a6f3-e060-70ff1a064d5e@opensource.org>
+ <2c98e211.af86.194651cccae.Coremail.zhmh@pku.edu.cn>
+ <43a160f8-c967-cc6b-92d2-6e733b219ec3@opensource.org>
+ <acc748e9-ad89-4a74-bb7c-8b3430cd9dbb@lexpan.law>
+Message-ID: <6afb129b-3a49-3152-eeb8-a6183aba1e51@chesteklegal.com>
+
+
+On 1/22/2025 7:57 AM, McCoy Smith wrote:
+> If new licenses ought to include the full panoply of copyright rights, 
+> and are to conform to international standards, shouldn't they instead 
+> use the full Berne formulation of copyright rights rather than the US 
+> formulation? In many cases they are articulated the same, or very 
+> similarly, but in others there are distinct differences.
+
+I think there's a difference between what is the better practice and 
+what would be acceptable to be approved as an open source license. There 
+are many approved licenses that enumerate US rights only.
+
+Pam (in my personal capacity)
+
+Pamela S. Chestek
+Chestek Legal
+PLEASE NOTE OUR NEW MAILING ADDRESS
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+

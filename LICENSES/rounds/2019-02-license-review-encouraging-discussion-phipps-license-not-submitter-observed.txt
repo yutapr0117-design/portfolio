@@ -1,0 +1,79 @@
+Source: OSI license-review public archive, 2019-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2019-February.txt=2026-10-24T12:25:40Z
+Messages: 1 selected from 10 subject-filter matches.
+Subject-filter: literal "Encouraging discussion"
+Selected-subjects: ["Encouraging discussion around the technicalities of licensing"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From webmink at opensource.org  Wed Feb  6 16:47:16 2019
+From: webmink at opensource.org (Simon Phipps)
+Date: Wed, 6 Feb 2019 16:47:16 +0000
+Subject: [License-review] Encouraging discussion around the
+ technicalities of licensing
+In-Reply-To: <CAP7YuAT64bZoEQUp3kxQ2ZFHaoYq2sKCD48qr7Cb=S7yJpf7yQ@mail.gmail.com>
+References: <CAP7YuAT64bZoEQUp3kxQ2ZFHaoYq2sKCD48qr7Cb=S7yJpf7yQ@mail.gmail.com>
+Message-ID: <CAA4ffp91WcLwEzxPgaqU5wepyJtrKwbMFUzXTtmxwEb-1KTRuQ@mail.gmail.com>
+
+Many thanks for your comments, Martijn.
+
+On Wed, Feb 6, 2019 at 10:04 AM Martijn Verburg <martijnverburg at gmail.com>
+wrote:
+
+> Hi all,
+>
+> *Background Disclaimer* - I sit on a fair number of industry body boards,
+> community groups, steering committees etc around the Java ecosystem - so
+> I'm biased in how I perceive communication.
+>
+> I?m a newcomer to this list and I?ve mostly been in ?read-only? mode so I
+> can figure out what the list norms are. There is one aspect that I feel as
+> a collective we could do a little better on, I'll try to explain below.
+>
+> I?ve seen some really excellent messages and threads clearly explaining
+> why a license proposal fails a particular OSD clause. It?s been truly
+> insightful stuff and it's the sort of communication that really makes the
+> OSI stand out as an entity!
+>
+> I?ve also seen quite a fair bit of emotive/hostile language used, even
+> against folks who are new here and come in good faith (yes I feel we should
+> assume good faith in the first instance). I understand why OSS licensing
+> and discussions around software freedoms bring out strong feelings, these
+> topics *matter* and have far-reaching impacts on our industry and even
+> (dare I say it) our society as a whole.
+>
+> I?d very much like to see the OSI continue to be held in high regard,
+> whose members defend the OSD principles with reasoned arguments and even
+> offer guidance to license authors on how they can meet those principles. I
+> think if we focus on that in this list we'll get better long term results
+> for the OSI and the defense of the OSD clauses.
+>
+> Right, now that I've committed the mailing list sin of the newcomer
+> telling everyone how to behave.... :-) - I'll happily take
+> comments/questions/feedback and even some sticks and stones ;-).
+>
+> Cheers,
+> Martijn
+>
+
+I agree; the list is for discussing the approval of the license and not for
+the approval of the submitter or their business. We welcome comments that
+help the submitter know how to correct defects in the text, or to
+understand why their goals cannot achieve the effect they are seeking with
+the license while still creating an OSD-compliant license. We also welcome
+comments that support the text as OSD compliant. Comments aimed at the
+submitter alone, such as about their business, business model or investors,
+are rarely appropriate.
+
+Best regards,
+
+Simon
+-- 
+Simon Phipps*, President, The Open Source Initiative*
+www.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20190206/acfbe2f7/attachment-0001.html>
+

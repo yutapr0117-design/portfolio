@@ -1,0 +1,42 @@
+Source: OSI license-discuss public archive, 2006-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2006-November.txt=2026-10-24T12:26:23Z
+Messages: 1 selected from 16 subject-filter matches.
+Subject-filter: literal "WhizbangApplicationCompany"
+Selected-subjects: ["FOR APPROVAL: WhizbangApplicationCompany Public License 1.0"]
+Senders: Russ Nelson
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Sat Nov 18 06:33:45 2006
+From: nelson at crynwr.com (Russ Nelson)
+Date: Sat, 18 Nov 2006 01:33:45 -0500
+Subject: FOR APPROVAL: WhizbangApplicationCompany Public License 1.0
+In-Reply-To: <1163621048.13417.46.camel@kl.nicholasgoodman.com>
+References: <9C9C7BC90E5D2C4CB82929A838A698747CB85A@SVCEXCH01.firm.fenwick.llp>
+	<1163621048.13417.46.camel@kl.nicholasgoodman.com>
+Message-ID: <17758.43337.209797.854373@desk.crynwr.com>
+
+Nicholas Goodman writes:
+ > You understand correctly.  I do not plan to use this license.  I am
+ > submitting a "template" of a license in use by several companies.
+ > 
+ > It's strange, I know.  Does that preclude me from submitting a license
+ > if I don't intend on using it?
+
+What is the point behind approving such a license if nobody is
+planning to use it?
+
+If you want to submit a license for use value, that would be fine.  We
+have in the past discouraged third-party submissions because we have
+found it VERY useful to work with the author of the license while it's
+still in draft form.  The most that can be done with a third-party
+submission is yea/nay, and that's emotionally unsatisfying.
+
+-- 
+--my blog is at    http://blog.russnelson.com   | You can do any damn thing
+Crynwr sells support for free software  | PGPok | you want, as long as you
+521 Pleasant Valley Rd. | +1 315-323-1241       | don't expect somebody else
+Potsdam, NY 13676-3213  |     Sheepdog          | to pick up the pieces.
+
+

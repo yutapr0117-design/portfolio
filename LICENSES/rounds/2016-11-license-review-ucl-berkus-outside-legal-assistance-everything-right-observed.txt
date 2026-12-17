@@ -1,0 +1,54 @@
+Source: OSI license-review public archive, 2016-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2016-November.txt=2026-10-24T12:29:45Z
+Messages: 1 selected from 19 subject-filter matches.
+Subject-filter: literal "Upstream Compatibility License"
+Selected-subjects: ["Submission of the Upstream Compatibility License v1.0 (UCL-1.0) for approval"]
+Senders: Josh berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at postgresql.org  Tue Nov 29 00:17:35 2016
+From: josh at postgresql.org (Josh berkus)
+Date: Mon, 28 Nov 2016 16:17:35 -0800
+Subject: [License-review] Submission of the Upstream Compatibility
+ License v1.0 (UCL-1.0) for approval
+In-Reply-To: <20161128234317.2wldghyalrnatso4@antelope>
+References: <CADaGzk5w8RjL3zd_JZ6P7bgJwX40EE--BOMajwcc1EiKHywUkw@mail.gmail.com>
+ <9d5de046-caf0-55d6-fd4f-458c21775308@mozilla.org>
+ <686c436f-c8aa-4e80-249a-86c4159bdbe1@piana.eu>
+ <CADaGzk5PudvoKqZGTsFT=bSC2pjFTJb9v7q=+DbVW4non6xJVg@mail.gmail.com>
+ <81bccd72-6e30-cea4-23c0-b857cc3ee6b6@postgresql.org>
+ <d4f70a81-1ce5-bdb9-bd9f-d7bb34b9695b@mozilla.org>
+ <CADaGzk6ngkv=66VBCJW8vtbFGgALrP6yiVoPb1v8kExmHJsBmQ@mail.gmail.com>
+ <d131fc0a-3fc5-105d-c867-7ac2400c1a08@mozilla.org>
+ <CADaGzk7xJEA7VTcjDZu_oRw0T3S_hgc3kB3F19Zd7HAFWFBu9A@mail.gmail.com>
+ <CADaGzk4EZ0NF=La01DLNpVgn68HW-x+GjNV1-pdWHeWAk=tRww@mail.gmail.com>
+ <20161128234317.2wldghyalrnatso4@antelope>
+Message-ID: <2cde7609-01f8-9194-b021-6cfd9adf8108@postgresql.org>
+
+Richard,
+
+On 11/28/2016 03:43 PM, Richard Fontana wrote:
+> Hi Nigel,
+> 
+> My general sense of the license-review discussion of the UCL, and this
+> is confirmed for me by re-reading it now, is that opinion was mostly
+> negative, with concerns being expressed about the asymmetrical nature
+> of the license. This matches my personal view of the license. Thus I
+> would recommend against approval.
+
+I feel that this is unfair to Nigel.  He's gone to the trouble of doing
+everything right in terms of license submission, including getting
+outside legal assistance, and we're going to reject the license based on
+"sorta-kinda-negative-maybe" feedback?
+
+Either we're approving and rejecting licenses based on hard criteria, or
+we're not.  If we're not, I'll propose that we simply reject all license
+proposals in the future and save ourselves a lot of time.
+
+So, are we serious about license review, or are we just farting around?
+
+--Josh Berkus
+
+
