@@ -696,5 +696,13 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       it, without breaching an obligation to, or incurring a payment to, another
       person (trial T425). (+52 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5554 words, 55 clauses.
+    * Section 1.1; Section 1.2; Section 1.4; Section 1.5; Section 1.6; Section
+      1.12; Section 2.1; Section 2.2; Section 2.4; Section 2.5(a); Section 2.6;
+      Section 2.7; Section 3.2; Section 4.2; Section 4.3; Section 4.4; Section
+      5.6; Section 6.3; Section 7.1; Section 7.6; Section 8.1; Section 9.1;
+      Section 9.2; Section 10.1; Section 10.5; Section 10.6; and the example
+      notice in Section 10.1: wording is shortened, without change of effect
+      (trials T388 to T427, 28 of them). (-164 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5390 words, 55 clauses.
       Both are counted from the title, below the separator line.
