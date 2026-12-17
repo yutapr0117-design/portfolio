@@ -69,6 +69,19 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 
 **採否**: （合議・本文の役が決める）
 
+### §221 の関連試作（§1.11・未採決）
+
+§10.1 の通知を投稿先でどう見せるかに着目し、投稿の目的・宛先・事前表示・二種類の印を分ける。
+
+- **照合する例**　招待制の投稿先で特許許諾の表示が送信後だけならどうなるか。共同投稿で一人だけが除外を明記した場合と討議専用の場合は区別できるか。
+- **測定**　議題 123 反映後の草案で 185 → 162 語（置換部分のみ、全文 −23 語）。台帳の解決済み行で根拠の引用が一致しなくなるのは LH-96・LH-105・LH-112・LH-123。採否は各行を新旧の文で再検証してから判断する。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "1.11", "old": "\"Contribution\" means any material intentionally submitted, by or on behalf of a person, for inclusion in the Work of a Dedicator or in material offered with a notice of this Dedication, to a Dedicator, repository, or forum that offers that Work or material, to the public or to those invited to contribute, with a notice, shown, where the material is submitted, to the person submitting it before it is submitted, that states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence. Material is excluded if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only, or is submitted to a repository or forum that puts such submissions under other terms instead; a term that Section 5.4(d) describes does not by itself do so. Material that a person marks, when it is submitted, in the material or in a record published with it, as not being a Contribution is excluded as to that person, and as to any person with whose authority that person marks it.", "new": "\"Contribution\" means material intentionally submitted by or on behalf of a person for inclusion in the Work of a Dedicator or in material offered with a notice of this Dedication. The submission qualifies only if made to a Dedicator, repository, or forum offering that Work or material publicly or to invited contributors. In either case the offer includes a notice shown at the place of submission to the submitter before submission. The notice states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence. Material marked for discussion only when sent is excluded. So are submissions a repository or forum puts under other terms instead; a term that Section 5.4(d) describes does not by itself do so. Marking material as not a Contribution at submission excludes it as to the person marking it and anyone authorising that marking. Both kinds of marking take effect only in the material or in a record published with it."}
+]
+```
+
 ## 222. T388 —— 1.2 を詰める（-7）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
