@@ -1,0 +1,56 @@
+Source: OSI license-discuss public archive, 2006-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2006-November.txt=2026-10-24T12:26:23Z
+Messages: 1 selected from 34 subject-filter matches.
+Subject-filter: literal "why attribution matters"
+Selected-subjects: ["ZDNet article - why attribution matters"]
+Senders: Michael Tiemann
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From tiemann at redhat.com  Tue Nov 28 03:08:00 2006
+From: tiemann at redhat.com (Michael Tiemann)
+Date: Mon, 27 Nov 2006 22:08:00 -0500
+Subject: ZDNet article - why attribution matters
+In-Reply-To: <00bf01c71297$ea3ce710$0202fea9@LROSENTOSHIBA>
+References: <00bf01c71297$ea3ce710$0202fea9@LROSENTOSHIBA>
+Message-ID: <1164683280.20422.7.camel@localhost.localdomain>
+
+On Mon, 2006-11-27 at 18:50 -0800, Lawrence Rosen wrote:
+> Hi John,
+> 
+> The issue isn't just "Why attribution matters," because it obviously does.
+> Attribution is already mentioned in lots of FOSS licenses. Attribution is
+> important to every author, not just commercial ones who work for a living
+> (although most do!). Notice of authorship is so important that the US
+> Copyright Act even makes the fraudulent removal of a copyright notice a
+> criminal offense. 17 USC 506(d). 
+> 
+> We should instead be asking: How much attribution is enough? How much
+> attribution can be demanded in an open source license? 
+
+This conflates two very important questions.
+
+> I don't believe anyone has argued yet that Sugar's license crosses the line.
+> Most of us simply aren't sure where the line should be drawn. You can
+> legally require in a software license that licensees put neon signs on the
+> highway to announce your copyrighted work, but is that open source?
+
+First: is it attribution?  The Creative Commons folks seem to agree that
+attribution "in the manner specified by the author" is not a blank
+check, and they say so in the code (but not the deed) of the license.  A
+requirement for neon in attribution is not, strictly speaking, needed to
+satisfy the legal requirements of legal attribution.
+
+Second: is it open source?  Just as a lawyer cannot say for sure what
+the law says until a judge renders a verdict (and even then a successor
+judge can render a different judgment), the only way to know for sure
+that something satisfies the Open Source Definition is to put the
+license before the OSI approval process and see if it is approved by the
+process.
+
+M
+
+
+
+

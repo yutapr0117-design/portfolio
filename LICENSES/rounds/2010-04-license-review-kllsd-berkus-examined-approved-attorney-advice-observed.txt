@@ -1,0 +1,36 @@
+Source: OSI license-review public archive, 2010-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2010-April.txt=2026-10-24T12:27:08Z
+Messages: 1 selected from 9 subject-filter matches.
+Subject-filter: literal "KLLSD License"
+Selected-subjects: ["KLLSD License"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at postgresql.org  Tue Apr  6 03:38:15 2010
+From: josh at postgresql.org (Josh Berkus)
+Date: Mon, 05 Apr 2010 20:38:15 -0700
+Subject: KLLSD License
+In-Reply-To: <r2ued4330601004051856sed79ff63i27ec87f97842eb4@mail.gmail.com>
+References: <r2ued4330601004051856sed79ff63i27ec87f97842eb4@mail.gmail.com>
+Message-ID: <4BBAACA7.20400@postgresql.org>
+
+Ricardo,
+
+First, have you examined all 60+ licenses already approved by the OSI
+and determined that none of them are materially the same as the
+provisions you want?  If so, what are the differences from major
+licenses which you do not feel are satisfied without creating a new license?
+
+Also, did you have the advice of an attorney in crafting this license?
+
+> d-Modified works must say clearly that they are a modified version AND clearly
+> remark what the changes are.
+
+This seems rather impractical; have you considered 3rd-generation
+modified works?
+
+--Josh Berkus
+
+

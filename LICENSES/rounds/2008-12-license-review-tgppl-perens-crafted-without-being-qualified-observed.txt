@@ -1,0 +1,56 @@
+Source: OSI license-review public archive, 2008-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2008-December.txt=2026-10-24T12:26:41Z
+Messages: 1 selected from 14 subject-filter matches.
+Subject-filter: literal "Transitive Grace Period Public Licence"
+Selected-subjects: ["For Approval: Transitive Grace Period Public Licence, v1.0"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Sat Dec 20 05:20:27 2008
+From: bruce at perens.com (Bruce Perens)
+Date: Fri, 19 Dec 2008 21:20:27 -0800
+Subject: For Approval: Transitive Grace Period Public Licence, v1.0
+In-Reply-To: <E1D892E2-2388-44F1-8354-ACC8777295C5@zooko.com>
+References: <32A0293C-F7A0-401E-9F43-B18412CE110B@zooko.com> <803A6C7A-BEF1-4FE5-9F43-8D09C6A266BD@zooko.com> <4945D81C.6020600@perens.com> <8753473FE8264592B95D637BC2F94D34@LROSENTOSHIBA> <D2C6CF08-8E84-4190-B07B-2189F7629F0A@zooko.com> <49473F92.6020003@gatech.edu> <E1D892E2-2388-44F1-8354-ACC8777295C5@zooko.com>
+Message-ID: <494C809B.7000007@perens.com>
+
+zooko wrote:
+> (Prof. Moglen also colorfully offered that he disapproved of the idea 
+> and of my boldness in venturing to craft new licence terms without 
+> being admitted to the bar. 
+The part that probably bothers Eben is that you are attempting to 
+encourage others to use a license you crafted without being qualified to 
+fully determine whether/how it could hurt them. If it could just hurt 
+you, he might simply consider that your expression of freedom.
+> As I understand it, an exception to the OSLv3 would not have that same 
+> consequence.  Even if someone argues that such a transitive 
+> requirement could be crafted as an exception, it would be harmfully 
+> ambiguous whether software was licensed under OSLv3 or under 
+> OSLv3-with-1c-waived-for-12-months-and-transitively-requiring-that-waiver.
+I still don't buy it. It's very clear if you state it this way.
+
+    Copyright (C) 2008 Bruce Perens
+    LICENSE
+    The terms of the Open Software License, version 3.0, in appendix A,
+    are included by reference. In addition to those terms
+    [your text here].
+    You must convey this license and all appendices along with the
+    covered software, without modification.
+    END OF LICENSE
+
+    APPENDIX A
+    Open Software License text goes here.
+
+
+Of course you need to have your own attorney approve any such text.
+> I hope that this answers why I use TGPPL instead of an exception 
+> clause to another licence.
+It explains why you think it's necessary. But you don't have a real 
+attorney saying that it just can't be done by reference.
+
+    Thanks
+
+    Bruce
+
