@@ -94,6 +94,20 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: ドシエの先行の反例: 時制 *has applied → applies* は過去に適用した素材を外す読み —— 戻す
 - **採否**: **採らない**（議題 123・C: 時制 *has applied → applies*（ドシエ））—— main のまま
 
+### §223 の追試（§1.3・未採決）
+
+T389 で失った has applied を保ち、各人の行為が独立することを二文に分ける。
+
+- **照合する例**　A が昨年適用した素材に B が追加した。B の行為だけが無効でも A の素材は残るか。
+- **測定**　議題 123 反映後の草案で 46 → 38 語（置換部分のみ、全文 −8 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "1.3", "old": "means each person who applies this Dedication to the Work.", "new": "means each person applying this Dedication to the Work."},
+  {"clause": "1.3", "old": "As to each Dedicator, the Work is the material to which that Dedicator has applied this Dedication. This Dedication operates severally as to each Dedicator, and the failure of one Dedicator's act does not affect another's.", "new": "For each Dedicator, the Work is the material to which that Dedicator has applied this Dedication. This Dedication operates severally. Failure of one Dedicator's act does not affect another's."}
+]
+```
+
 ## 224. T390 —— 1.4 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
