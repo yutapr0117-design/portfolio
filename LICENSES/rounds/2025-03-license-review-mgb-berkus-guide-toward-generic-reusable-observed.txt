@@ -1,0 +1,51 @@
+Source: OSI license-review public archive, 2025-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-March.txt=2026-10-24T12:25:46Z
+Messages: 1 selected from 15 subject-filter matches.
+Subject-filter: literal "MGB 1.0"
+Selected-subjects: ["2nd resubmission of the new MGB 1.0 license"]
+Senders: Josh Berkus
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Thu Mar 13 16:05:03 2025
+From: josh at berkus.org (Josh Berkus)
+Date: Thu, 13 Mar 2025 09:05:03 -0700
+Subject: [License-review] 2nd resubmission of the new MGB 1.0 license
+In-Reply-To: <BY5PR04MB6550B54C6138EA9D4846C782CED32@BY5PR04MB6550.namprd04.prod.outlook.com>
+References: <BY5PR04MB6550B54C6138EA9D4846C782CED32@BY5PR04MB6550.namprd04.prod.outlook.com>
+Message-ID: <3fe6f022-15e9-4a94-9717-75cf85768a58@berkus.org>
+
+On 3/13/25 02:25, Barksdale, Marvin wrote:
+> 1.??????? > What about making it more generic to PII laws in general?  
+> It's best to write licenses for posterity, and there's no way for us to 
+> predict what new data privacy laws may exist in the future.
+> 
+> Although I understand the general desire to ?write licenses for 
+> prosperity,? it appears the drafters of several popular osi licenses 
+> have similarly looked to strike a balance between evergreen language and 
+> utilizing critical statutory definitions which are relevant to industry 
+> standards in licensing. This practice has even extended as far as 
+> historical statutory definitions that are 20+ years old, ?deemed 
+> relevant to the practices and standards of the time:
+
+> *OSET Public License version 2.1 (2015): ?*The Covered Software is a 
+
+> *NASA Open Source Agreement v1.3*: (2004)**?Modification means any 
+
+> *Common Development and Distribution License 1.0 (2004): * ?The Covered 
+
+So, here you've quoted two licenses which were written for specific 
+government agencies -- and are "non-reusable" -- and one which is 
+retired.  Nobody uses the NASA license but NASA.
+
+Whenever we examine licenses in this forum, we make an effort to guide 
+new licenses towards being generic and reusable to the extent that it's 
+possible to do so.  As you've noted, that wasn't possible with the OSET 
+or NASA license and given the purpose of the MGB it might not be 
+possible either.  But we should at least discuss it.
+
+-- 
+Josh Berkus
+
+

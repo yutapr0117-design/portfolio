@@ -1,0 +1,40 @@
+Source: OSI license-review public archive, 2025-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-February.txt=2026-10-24T12:25:49Z
+Messages: 1 selected from 18 subject-filter matches.
+Subject-filter: literal "MGB 1.0"
+Selected-subjects: ["Request for approval of new \"MGB 1.0\" license (Pamela Chestek)"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Thu Feb 20 16:25:29 2025
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Thu, 20 Feb 2025 08:25:29 -0800
+Subject: [License-review] Request for approval of new "MGB 1.0" license
+ (Pamela Chestek)
+In-Reply-To: <BY5PR04MB6550EBAE6EA549B2120B0429CEC52@BY5PR04MB6550.namprd04.prod.outlook.com>
+References: <mailman.117.1739612123.539644.license-review_lists.opensource.org@lists.opensource.org>
+ <BY5PR04MB6550EBAE6EA549B2120B0429CEC52@BY5PR04MB6550.namprd04.prod.outlook.com>
+Message-ID: <7c2a7378-efe2-7a15-f146-a3b523432ebb@chesteklegal.com>
+
+
+On 2/19/2025 12:36 PM, Barksdale, Marvin wrote:
+> The issue  MGB 1.0 looks to address is that some of the licensor's or contributor's patent claims may be subject to the Apache grant at the time of the license or contribution due to the "infringement" standard ...
+And this is what makes it not an open source license. The licensee must 
+be free to use the licensed software free of any potential claim for 
+infringement under any infringement theory.
+
+Pam
+
+Pamela S. Chestek (in my personal capacity)
+Chestek Legal
+PLEASE NOTE OUR NEW MAILING ADDRESS
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+

@@ -93,6 +93,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL の審査で Berkus 氏が条ごとに付けた所見の 1 通・迂回を禁じる法には政府の行為の例外が要るか）** | `2019-08-license-review-cal-anti-circumvention-exemption-observed.txt` |
 | 2019-08 | `license-review` | **観測（OpenLDAP から Fontana 氏の 1 通・EUPL 1.0 の取り下げは引き上げ条項が受け手を縛ったため・2019-08-20）** | `2019-08-license-review-openldap-fontana-eupl-upgrade-clause-binding-observed.txt` |
+| 2019-08 | `license-review` | **観測（OpenLDAP から Berkus 氏の 1 通・更新の条項は非営利の財団なしには意味をなさない・2019-08-19）** | `2019-08-license-review-openldap-berkus-updatability-needs-nonprofit-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |
 | 2019-05 | `license-review` | **観測（LBNL BSD の旧来の承認から 1 通・Fontana 氏 2019-05-17・起草の基準は今のほうが高い）** | `2019-05-license-review-lbnl-fontana-higher-drafting-standards-observed.txt` |
 | 2014-09 | `license-review` | **観測（"Sublicensing" から 4 通・再許諾で約束は落ちる、FOSS は直接の許諾、再許諾を許す理由を示せ）** | `2014-09-license-review-sublicensing-privity-observed.txt` |
