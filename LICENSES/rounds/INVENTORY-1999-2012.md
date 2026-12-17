@@ -45,6 +45,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-06 | `license-discuss` | **観測（DiBona 氏・新しいライセンスは混乱を増やす・1 通）** | `2007-06-license-discuss-dibona-every-new-licence-confusion-observed.txt` |
 | 2007-06 | `license-discuss` | **観測（Phipps 氏・法体系は書くか何も書かないか・1 通）** | `2007-06-license-discuss-phipps-fixed-law-or-none-observed.txt` |
 | 2007-04 | `license-discuss` | **観測（Rosen 氏・承認の指針は独自性の証明・1 通）** | `2007-04-license-discuss-rosen-uniqueness-observed.txt` |
+| 2007-04 | `license-discuss` | **観測（Behlendorf 氏・ECL 1.0 の寄与者と使用者・1 通・2007-04-30）** | `2007-04-license-discuss-ecl-1-0-behlendorf-employers-observed.txt` |
 | 2008-03・2012-04 | `license-discuss`・`license-review` | **観測（公有化の 2 スレッドから 7 通・公有のソフトウェアは open source か、FAQ の公有化と CC0 の答えの受け取られ方）** | `2008-03-and-2012-04-license-lists-public-domain-faq-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-17・準拠法は却下の理由にならない）** | `2008-03-license-review-eupl-perens-choice-of-law-not-grounds-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-16・準拠法を定めないことを求める案）** | `2008-03-license-review-eupl-perens-no-choice-of-law-observed.txt` |
@@ -122,6 +123,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-03 | `license-discuss` | **観測（Rosen 氏・ライセンスに商標の許諾を入れない・1 通）** | `2007-03-license-discuss-rosen-no-trademark-licence-observed.txt` |
 | 2003-08 | `license-discuss` | **観測（"Open Source Licensing" の全 3 通・OSL の perpetual と 17 U.S.C. §203、法はどのみち勝つので書く必要は無いという文の引用）** | `2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt` |
 | 2007-07〜08 | `license-discuss` | **観測（GPLv3 の審査の進め方から 2 通・審査を OSD だけに絞る主張と、その前提だった採用と検討）** | `2007-07-license-discuss-gplv3-review-scope-observed.txt` |
+| 2007-07 | `license-discuss` | **観測（Rosen 氏・公有の献呈と、承認済みライセンス + 条件の放棄・1 通・2007-07-26）** | `2007-07-license-discuss-near-public-domain-rosen-waiver-observed.txt` |
+| 2007-07 | `license-discuss` | **観測（Behlendorf 氏・承認済みライセンスはソフトウェアに限られない・1 通・2007-07-06）** | `2007-07-license-discuss-oshw-behlendorf-not-only-software-observed.txt` |
 | 2005-08 | `license-discuss` | **観測（OVPL の会話から 6 通・委員長の逐語の再利用の要求と、認証の要件は OSD に限るべきだという理事の反対）** | `2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt` |
 | 2005-08 | `license-discuss` | **観測（Rosen 氏の 1 通・受諾が無ければ bare license）** | `2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt` |
 | 2002-08 | `license-discuss` | **観測（"A new "use" clause in the OSD" から 4 通・許される制限だけを列挙する OSD の条の案）** | `2002-08-license-discuss-osd-use-clause-observed.txt` |
@@ -144,6 +147,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-11 | `license-discuss` | **観測（"time frame between request for approval …" から 1 通・Nelson 氏 2002-11-20）** | `2002-11-license-discuss-time-frame-nelson-pre-vet-observed.txt` |
 | 2002-11 | `license-discuss` | **観測（"time frame between request for approval …" から 1 通・Rosen 氏 2002-11-20）** | `2002-11-license-discuss-time-frame-rosen-buzz-observed.txt` |
 | 2002-11 | `license-discuss` | **観測（"time frame between request for approval …" から 1 通・Rosen 氏 2002-11-21）** | `2002-11-license-discuss-time-frame-rosen-no-legal-blessing-observed.txt` |
+| 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の許諾と、その後の派生物・1 通・2002-11-18）** | `2002-11-license-discuss-mpl-2-2-patent-derivative-behlendorf-observed.txt` |
 | 2010-10-07 | Schmitz 氏（EUPL の起草者） | **観測（netX の審査・一般的な免責は欧州で不当とされ、EUPL は故意と自然人への損害を除外しない理由・Wilson 氏の問いの引用つき）** | `2010-10-license-review-netx-schmitz-liability-exclusion-observed.txt` |
 | 2003-03 | `license-discuss` | **観測（Public Domain を一覧に載せる求め・5 通）** | `2003-03-license-discuss-public-domain-on-the-list-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・既に与えた許諾が取り消せないかは明らかでない）** | `2003-05-license-discuss-language-question-cowan-irrevocable-observed.txt` |
