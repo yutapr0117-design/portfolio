@@ -228,6 +228,18 @@ SUBMISSION-TARGET が示す ACD-1.4 である。1.0 向けの旧文面は同フ�
 
 **この小節は分冊へ移した（2026-12-03・byte の予算・Check 495）**: 8 つの仕掛けの表（条・本文が述べる理由・承認済みとの比較・逆側）、「新しくない仕掛け」の段、「この表が establish しないこと」は、[`SUBMISSION-MATERIALS-DEVICES.md`](SUBMISSION-MATERIALS-DEVICES.md) の同じ見出しの下に 1 字も変えずに在る。申請の日に *novel devices* を問われたら、そちらを引く。
 
+### 決める側の文に当てた有利な側（2026-12-17・`review-readings-10.md` §1.555・§1.556）
+
+どれも ACD を読んだ文ではない。各項に逆側を同じ重さで置く。
+
+- **出力に請求を生じさせない**: Piana 氏 2025-05-16（ModelGo の改訂）は、出力を集めたデータセットを支配する条を [*"Any obligations or conditions that go outside the distribution artifact and derivatives thereof"*](rounds/2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt#L25-L25) を超えるものとして *"overreaching and go beyond Open Source"* と書いた。1.4 の 6.4 はその逆の向きで、Computational Use から生じたモデルと出力について請求を生じさせない。**逆側**: 氏の線は条件についての文で、許諾をモデルと出力へ広げる ACD の型（B10）を支持した文ではない。2023 年の Mulan OWL の決定（ソフトウェアに特化しないライセンスを承認の外に置いた）は、この文で崩れない。
+- **どの侵害の理論でも**: Chestek 氏 2025-02-20（MGB 1.0・*"(in my personal capacity)"*）[*"The licensee must"*](rounds/2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt#L24-L26) *"be free to use the licensed software free of any potential claim for infringement under any infringement theory."* 1.6 草案の 2.3 は請求項を *"that such an act would infringe, on any theory"* で定め、1.4 の 8.4 は *"under every patent claim owned or controlled by the Dedicator"* と書く。**逆側**: 特定の侵害の型を外した MGB への文で、満たせば承認に足りるとは書いていない。語が同じでも射程が同じとは限らず、B7（射程の広さが採用を妨げうる）はこの文で動かない。
+- **許諾者との関係を要しない**: Phipps 氏 2025-11-06（TERO-GL）[*"If the recipient of some source code unavoidably requires a"*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L37-L38) *"relationship with the party granting the license in order to use it for any purpose in any location, it should not be considered open source."* ACD は献呈で、受け手が献呈者との関係を要する場面は本文に無い（1.4 の 10.1）。**逆側**: 氏は *"rule-of-thumb"* と断っていて、審査の基準ではない。
+- **更新の条項を持たない**: Berkus 氏 2019-08-19（OpenLDAP の legacy の審査）[*"One key to this license, though, is that it really doesn't make sense"*](rounds/2019-08-license-review-openldap-berkus-updatability-needs-nonprofit-observed.txt#L35-L37) *"without a nonprofit foundation as the issuing entity.  I think that's something we can assert for all updatability clauses, really."* と書き、*"With individuals & for-profit corporations, we really can't."* と続けた。ACD-1.4 に or-later の条は無く、献呈した Work はその版の本文に固定される。**逆側**: 版の名と識別子を出す Steward は個人である（`ACD-1.0.against-2.md` #354）。
+- **前文は条件を含まない**: Berkus 氏 2024-09-09（ADVPL）[*"The only way I can see a preamble as an OSD violation is if it"*](rounds/2024-09-license-review-advpl-berkus-preamble-violates-only-if-appears-conditional-observed.txt#L28-L29) *"*appeared* to contain conditions."* 1.4 の前文は見出しで *"PREAMBLE (informative; not part of the operative terms)"* と断り、受け手に何も求めない。**逆側**: 前文は法の状態について言い切る文を持ち、その正しさは条件の有無とは別に問われうる（`ACD-1.0.against-2.md` #295）。氏のこの日の役は確かめていない。
+- **受諾なしに効き、受け手に何も求めない**: Chestek 氏 2025-05-18（ModelGo の改訂）は、下流の人がライセンスに入ったかについて [*"It's a possible outcome under US law,"*](rounds/2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt#L32-L34) *"which can be very generous in finding that there has been contract formation, although I think it is a lower probability outcome."* と書いた。1.4 の 2.3 は受諾なしに効き（*"This Dedication takes effect without any act of acceptance by You"*）、10.1 は受け手に何も課さないので、契約の成立が認められても受け手に新しい義務は生じない。**逆側**: 成立が認められると、献呈者の側の約束に契約の準拠法や消費者の法が入りうる（台帳 LH-17）。どの法域でも同じとは言えない。
+
+
 ## 2. 先に自分から名指すと良い反論（審査者が見つける前に）
 
 **表は分冊へ移した（2026-11-29・byte の予算・Check 495）**: 下の 5 行が名指す反論も含め、表の全行と「右の列の出どころ」は [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) の同じ見出しの下に在る。この節に残すのは、申請の日の使い方の 2 段だけ。
