@@ -6,7 +6,7 @@ r"""measure_pr_tree.py — PR の head を **いまの main と merge した木*
 で main と重ねた木から草案と台帳を取り出して測る。議題 113〜117 の測りで毎回手で組んでいた手順を 1 つにした。
 
 出すもの: 衝突の有無・草案の語数 (size()・上限と余白)・文の長さ (平均・中央値・最長・45 語超の割合・45 語超の文の数)・468ah の
-肯定の約束の gap・閉じた根拠の外れ (504)・台帳の残る行の数 (510)・(--limits で) known-limits の下書きとの 1 対 1。main の同じ値と並べる。
+肯定の約束の gap・1 つの句の中の and / or の混在 (scan_draft_ambiguity の (u)・2026-12-17)・閉じた根拠の外れ (504)・台帳の残る行の数 (510)・(--limits で) known-limits の下書きとの 1 対 1。main の同じ値と並べる。
 --full は merge した木で consistency を回す (一時の commit から worktree を作り、終わったら消す・ref は作らない)。
 衝突の木は測らず終了 1。merge-tree の異常は終了 2。--full は consistency の終了コードを返す。
 **限り**: 表の数は main の版の道具 (scan_draft_ambiguity など) で数える —— PR が道具も変える (#8884 の 468ah の読み) なら、
@@ -66,7 +66,8 @@ def numbers(lic: Path, version: str, limits: Path | None = None) -> dict:
     cl = clauses(text)
     out = {"words": size(text)[0], "mean": r[2], "median": r[3], "max": r[4], "over45": r[5],
            "over45_sentences": sum(1 for s in sentences(body(text)) if len(s.split()) > 45),
-           "affirmative_gaps": [g[0] for g in sda.affirmative_gaps(cl)]}
+           "affirmative_gaps": [g[0] for g in sda.affirmative_gaps(cl)],
+           "mixed_coordination": [k for k, _ in sda.mixed_coordination_hits(cl)]}
     c, _ = cap(version, [p.read_text(encoding="utf-8") for p in sorted(lic.glob(f"ACD-{version}-CHANGELIST*.md"))])
     out["cap"] = c
     if ledger_paths(lic, version):
@@ -149,11 +150,11 @@ def main(argv: list[str]) -> int:
             d.mkdir()
             extract(ref, d, version)
             rows[name] = numbers(d, version, limits)
-    print("| | 語数 (余白) | 平均 | 中央値 | 最長 | 45 語超 | 45 語超の文 | 468ah の gap | 閉じた根拠の外れ (504) | 残る行 (510) |\n|---|---|---|---|---|---|---|---|---|---|")
+    print("| | 語数 (余白) | 平均 | 中央値 | 最長 | 45 語超 | 45 語超の文 | 468ah の gap | and/or の混在 (u) | 閉じた根拠の外れ (504) | 残る行 (510) |\n|---|---|---|---|---|---|---|---|---|---|---|")
     for name, n in rows.items():
         room = f" ({n['cap'] - n['words']})" if n.get("cap") else ""
         print(f"| {name} | {n['words']}{room} | {n['mean']} | {n['median']} | {n['max']} | {n['over45']}% | {n['over45_sentences']} | "
-              f"{n['affirmative_gaps'] or 0} | {n['closed_basis_misses'] or 0} | {n['remaining']} |")
+              f"{n['affirmative_gaps'] or 0} | {n['mixed_coordination'] or 0} | {n['closed_basis_misses'] or 0} | {n['remaining']} |")
     if limits:
         print(f"# known-limits の下書き ({limits.name}) と #{pr} の木の台帳: {rows[f'#{pr}'].get('known_limits')}")
     if full:
