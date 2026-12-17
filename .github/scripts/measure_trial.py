@@ -11,7 +11,7 @@ r"""measure_trial.py — 試作の置き換えを草案に当て、測りを 1 �
 
 **出すもの**: 語数の差 (条の本文の split)・重複・先行詞の無い指示語・比較と照応の句・許可の声・文が変わった所の代名詞と時の指示語・変更された
 条を参照する箇所・そろえ残し・全称の句・外した文に依拠する外向きのドシエ・条ごとの効果の語の増減 (以上は `--compare` の行で、見出しごとに
-12 行まで)・guard の消え・468u の目印の消え・scan_draft_integrity の候補の欄の判定。AFTER の草案は --out に書く (省けば scratch の一時の file)。
+12 行まで)・guard の消え・468u の目印の消え・mutation の錨の消え (Check 362)・scan_draft_integrity の候補の欄の判定。AFTER の草案は --out に書く (省けば scratch の一時の file)。
 
 2026-12-05: 報告は `--compare` の 5 つの見出しの 1 行目だけを拾い、代名詞の行を落としていた —— 議題 90 で統合が問うた T213 の *that time* と
 T225 の *them* の先行詞に答える行がそこに在った (測りを手で `--compare` に回し直して見つけた)。
@@ -138,6 +138,17 @@ def closed_basis_lost(before: str, after: str, ledger: str) -> list[str]:
     return [x for x in closed_basis_missing(ledger, clauses(after)) if x not in gone]
 
 
+def mutation_anchors_lost(before: str, after: str, muts: list[dict] | None = None) -> list[str]:
+    """作業中の草案に錨 (find) を置く consistency の mutation のうち、before では当たり after では当たらないものの名 (2026-12-17)。
+    採用の PR で錨が消えると Check 362 (孤立した錨・BLOCKING) が赤くなる —— 議題 123 の T427 (4.3 の *does not permit a person*) が
+    468ab の mutation (archive7) の錨を消すことを、測りの外の grep で見つけた。錨の照らし方は probe と同じ find_spans (空白を均す)。"""
+    from mutation_samples_common import CURRENT_DRAFT, find_spans
+    if muts is None:
+        from mutation_samples import MUTATIONS as muts
+    return [m["name"] for m in muts
+            if Path(m["file"]) == CURRENT_DRAFT and find_spans(m, before) and not find_spans(m, after)]
+
+
 def report(before: Path, after: Path, source: Path | None = None) -> str:
     out = []
     cmp_ = _run([str(SCRIPTS / "measure_clause_overlap.py"), "--compare", str(before), str(after)])
@@ -152,6 +163,9 @@ def report(before: Path, after: Path, source: Path | None = None) -> str:
     b = clauses(before.read_text(encoding="utf-8"))
     gone = [(k, p) for k, p in gone if " ".join(p.split()) in b.get(k, "")]  # 前から無い句は数えない
     out.append(f"# 468u の目印の消え: {len(gone)}" + ("" if not gone else " —— " + " / ".join(f"§{k} *{p[:60]}*" for k, p in gone)))
+    ml = mutation_anchors_lost(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
+    out.append(f"# mutation の錨の消え (採用の PR で Check 362 が赤・同じ PR で錨を当て直す): {len(ml)}"
+               + ("" if not ml else " —— " + " / ".join(x[:90] for x in ml)))
     try:
         from moved_clauses import working_draft
         from _lib_legal_holes import ledger_text
@@ -229,10 +243,14 @@ def selftest_errors() -> list[str]:
     d0 = "H\n" + RULE + "\n1. A\n\n  1.1  The Work is free and open to all.\n"
     if closed_basis_lost(d0, d0.replace("free and open", "free"), led) != ["LH-1: *is free and open to all*"] or closed_basis_lost(d0, d0, led):
         errs.append(f"閉じた根拠の引用が試作で消える行: {closed_basis_lost(d0, d0.replace('free and open', 'free'), led)}")
+    from mutation_samples_common import CURRENT_DRAFT
+    fake = [{"name": "M1", "file": CURRENT_DRAFT, "find": "is free and open"}, {"name": "M2", "file": Path("x.py"), "find": "is free and open"}]
+    if mutation_anchors_lost(d0, d0.replace("free and open", "free"), fake) != ["M1"] or mutation_anchors_lost(d0, d0, fake):
+        errs.append("草案に錨を置く mutation の錨が試作で消えるのを返さない (別の file の mutation を数える)")
     return errs
 
 
-SELFTEST_CASES = 8
+SELFTEST_CASES = 9
 
 
 def main(argv: list[str]) -> int:
