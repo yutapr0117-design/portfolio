@@ -266,13 +266,15 @@ def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     """(u) 区切り (カンマ・セミコロン・括弧・引用符) の無い 1 つの句の中の *X and Y or Z* / *X or Y and Z* —— (X and Y) or Z か
     X and (Y or Z) かで掛かりが割れる (2026-12-17・Hermes の issue 8995: PR 8969 が 10.1 を *name and version or the identifier*
     へ詰め、識別子だけの通知 (SPDX の 1 行) が適用の道から外れる読みが立った。main の形はカンマと 2 つ目の *that bears* で道を
-    分けていた)。読む候補であって欠陥の証拠ではない。次の形は、語がまとまりを閉じるので数えない: 中の項 Y が限定詞・否定・動詞を
+    分けていた)。読む候補であって欠陥の証拠ではない。Check 468an (ADVISORY・議題 125) が草案で 0 を保つ。次の形は、語がまとまりを閉じるので数えない: 中の項 Y が限定詞・否定・動詞を
     含む (*and any adaptation or collection* —— or は any の内側)、句の前に whether / either / both / neither / between が在る、
     Z が X の前の前置詞の繰り返し (*for X and Y or for Z*)。
 
     >>> mixed_coordination_hits({'10.1': "a notice giving this Dedication's name and version or the identifier ACD-1.6, for example"})
     [('10.1', "a notice giving this Dedication's name and version or the identifier ACD-1.6")]
     >>> mixed_coordination_hits({'10.1': 'a notice that names this Dedication by name and version, or that bears the identifier'})
+    []
+    >>> mixed_coordination_hits({'10.1': "a notice giving this Dedication's name and version, or the identifier ACD-1.6"})  # カンマを戻した形 (議題 125 の条件 (d))
     []
     >>> mixed_coordination_hits({'4.3': 'the Work and any adaptation or collection containing it'})
     []

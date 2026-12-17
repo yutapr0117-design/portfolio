@@ -130,6 +130,23 @@ def run_antecedent(check, _flat468ab) -> None:
     )
 
 
+def run_mixed_coordination(check, _flat468ab) -> None:
+    """Check 468an (ADVISORY): 草案の 1 つの句の中に *X and Y or Z* が無い (scan_draft_ambiguity の (u)・議題 125)。自己対照つき。"""
+    from scan_draft_ambiguity import mixed_coordination_hits
+    ctl = (mixed_coordination_hits({"10.1": "a notice giving its name and version or the identifier"}) != []
+           and mixed_coordination_hits({"10.1": "a notice that names it by name and version, or that bears the identifier"}) == [])
+    hits = mixed_coordination_hits(_flat468ab)
+    check(
+        ctl and not hits,
+        "Check 468an: 草案の 1 つの句の中に *X and Y or Z*（and と or の混在）は無い",
+        ("Check 468an (ADVISORY): 自己対照が通らない —— mixed_coordination_hits の読み方が壊れた" if not ctl else
+         f"Check 468an (ADVISORY): 1 つの句の中の *X and Y or Z* が {len(hits)} 件: {[(k, h[-70:]) for k, h in hits[:4]]} —— "
+         "(X and Y) or Z か X and (Y or Z) かで割れる。カンマ・2 つ目の関係詞・限定詞でまとまりを閉じるか、どちらに読んでも効果が同じことを"
+         "確かめて issue 9004 に「割れた / 効果は同じ / 誤検出」で記録する (議題 125)"),
+        blocking=False,
+    )
+
+
 def run_purpose(check, _flat468ab) -> None:
     """Check 468ak (ADVISORY): 献呈の目的を言い切る句が 1 つの条だけに在る (scan_draft_ambiguity の (x))。自己対照つき。"""
     from scan_draft_ambiguity import purpose_declarations
