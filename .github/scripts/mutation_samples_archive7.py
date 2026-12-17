@@ -443,10 +443,10 @@ MUTATIONS_ARCHIVE7 = [
     "check": CHECK,
 },
     {
-    "name": "Check 468ab: 草案の §4.3 の \"Section 4.3 does not permit\" を \"This Section does not permit\" へ戻す —— 小項の中の \"this Section\" は §4 か §4.3 かで割れる (T84〜T88 で 5 → 0 にした型・2026-11-16・1.5 の書き直しで §8.4 → §4.3)",
+    "name": "Check 468ab: 草案の §4.3 の \"Section 4.3 does not permit\" を \"This Section does not permit\" へ戻す (議題 123 の T427 で 4.3 が *permits no person* になったので錨を当て直した・2026-12-17) —— 小項の中の \"this Section\" は §4 か §4.3 かで割れる (T84〜T88 で 5 → 0 にした型・2026-11-16・1.5 の書き直しで §8.4 → §4.3)",
     "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
-    "find": "Section 4.3 does not permit a person to impose what",
-    "replace": "This Section does not permit a person to impose what",
+    "find": "Section 4.3 permits no person to impose what",
+    "replace": "This Section permits no person to impose what",
     "check": CHECK,
 },
     {
