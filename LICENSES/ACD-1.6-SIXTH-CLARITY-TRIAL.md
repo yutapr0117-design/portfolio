@@ -402,6 +402,19 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **採った**（議題 123・A）—— 草案へ
 
+### §248 の追試（§8.1・未採決）
+
+保証・条件の種類と、権利の存否・保有・条項の効力に関する不保証を分け、後文にも限度を置く。
+
+- **照合する例**　強行的な制約がある場合も二文が同じ限度に従い、§5.3 と §7.1 の保護が残るか。
+- **測定**　議題 123 反映後の草案で 43 → 39 語（置換部分のみ、全文 −4 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "8.1", "old": "INCLUDING ANY WARRANTY OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE, AND THE DEDICATOR DOES NOT WARRANT THAT ANY RIGHT SUBSISTS IN THE WORK, THAT THE DEDICATOR HOLDS ANY SUCH RIGHT, OR THAT ANY SECTION HERE IS EFFECTIVE IN ANY JURISDICTION.", "new": "INCLUDING TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. TO THAT EXTENT THE DEDICATOR DOES NOT WARRANT THAT ANY RIGHT SUBSISTS IN THE WORK, THAT THE DEDICATOR HOLDS ANY SUCH RIGHT, OR THAT ANY SECTION IS EFFECTIVE ANYWHERE."}
+]
+```
+
 ## 249. T415 —— 9.1 を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
