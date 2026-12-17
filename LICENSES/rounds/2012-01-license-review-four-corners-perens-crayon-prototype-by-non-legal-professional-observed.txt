@@ -1,0 +1,55 @@
+Source: OSI license-review public archive, 2012-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2012-January.txt=2026-10-24T12:25:48Z
+Messages: 1 selected from 25 subject-filter matches.
+Subject-filter: literal "four corners"
+Selected-subjects: ["OSI, legal conditions outside the \"four corners\" of the license, and PD/CC 0 [was Re: Can OSI specify that public domain is open source?]"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Tue Jan  3 18:53:13 2012
+From: bruce at perens.com (Bruce Perens)
+Date: Tue, 03 Jan 2012 10:53:13 -0800
+Subject: [License-review] OSI,
+ legal conditions outside the "four corners" of the license,
+ and PD/CC 0 [was Re: Can OSI specify that public domain is open source?]
+In-Reply-To: <20120103183355.GD20156@hemlock.hydra>
+References: <CAFPTOkWtgFFC=XjFquDdChuWY5RWc1Q4QnZh=zaf2uW15dP=Xw@mail.gmail.com>
+	<20120103012331.GA3779@hemlock.hydra>
+	<20120103014217.GI22539@linuxmafia.com>
+	<20120103183355.GD20156@hemlock.hydra>
+Message-ID: <4F034E99.9080901@perens.com>
+
+On 01/03/2012 10:33 AM, Chad Perrin wrote:
+> I find it dismaying that your response to me seems so hostile, given 
+> all I did was suggest that the Unlicense be *considered*.
+
+Please see the discussion of "crayon" licenses at 
+http://projects.opensource.org/pipermail/license-discuss/2011-December/000039.html
+
+The point is that such things have done serious harm to developers when 
+they've not behaved as expected in court. Thus, na?vely propagating one 
+could be considered to be in the category of irresponsible acts that can 
+damage others. In general I suggest that such things be discussed as a 
+list of goals rather than an actual license prototype constructed by a 
+non-legal-professional.
+
+     Thanks
+
+     Bruce
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: bruce.vcf
+Type: text/x-vcard
+Size: 266 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120103/78973ec5/attachment.vcf>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 4447 bytes
+Desc: S/MIME Cryptographic Signature
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120103/78973ec5/attachment.p7s>
+

@@ -189,6 +189,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-01〜04 | `license-review` | **観測（CC0 の審査から引いた 27 通・2 分割の 2/2 部）** | 同じ束の 2/2 部。`2012-01-to-04-license-review-cc0-cited-observed-2of2.txt` |
 | 2012-01 | `license-review` | **観測（four corners と PD/CC0 のスレッドから Fogel 氏の 1 通・PD dedication の語・2012-01-02）** | `2012-01-license-review-four-corners-fogel-pd-dedication-not-license-observed.txt` |
 | 2012-01 | `license-review` | **観測（CC0 の話題から Perens 氏の 1 通・他人が出さず作者の提出を待つと決めた先例・2012-01-02）** | `2012-01-license-review-four-corners-perens-wait-for-the-steward-to-submit-observed.txt` |
+| 2012-01 | `license-review` | **観測（CC0 の話題から Perens 氏の 1 通・crayon license は法律家でない人の試作でなく目標の一覧として論じよ・2012-01-03）** | `2012-01-license-review-four-corners-perens-crayon-prototype-by-non-legal-professional-observed.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 1/2 部）** | 票数そのものが証拠なのでスレッドを全部置いた（規則 6）。`2012-03-license-review-cc0-straw-poll-observed-1of2.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 2/2 部）** | 同じ束の 2/2 部。`2012-03-license-review-cc0-straw-poll-observed-2of2.txt` |
 | 2010-04 / 2017-04〜05 | `license-review` | **観測（我々の類型の提出 2 件・全 10 通・2 分割の 1/2 部）** | **全期間 census（199 か月）が挙げた 27 件のうち、ドシエ未言及だった 2 件。** **(B) の最初の実質返信は Fontana 氏の *"Do you see anything distinctive about your license relative to FPL/0BSD?"*** ——**Landley 氏が後に我々へ向けたのと同じ問いが 9 年前に在った**。**そして McCoy 氏が試験を言葉にしている** —— *"the wording they use in CC0 is **much more comprehensive** … The language you use is **quite brief**"*。**当てた結果は 5 要素中 4 つ被覆・1 つ未対応**（`review-doctrine.md` §1.129）。**(A) は我々の類型で返信ゼロの 1 例。** |
@@ -275,3 +276,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（5/6 部）** | **同じスレッドの 5/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（6/6 部）** | **同じスレッドの 6/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2006-11 | `license-discuss` | **観測（ZDNet の記事のスレッドから Tiemann 氏の 1 通・OSD を満たすかは承認の手続きで知る・2006-11-27）** | `2006-11-license-discuss-zdnet-attribution-tiemann-only-way-to-know-osd-observed.txt` |
+| 2006-11 | `license-discuss` | **観測（Whizbang から Nelson 氏の 1 通・誰も使う予定が無いライセンスを承認する意味は何か・2006-11-18）** | `2006-11-license-discuss-whizbang-nelson-nobody-planning-to-use-observed.txt` |
+| 2006-11 | `license-discuss` | **観測（Whizbang から Cooper 氏の 1 通・実際に使う人と組めば論点を解ける見込みが高い・2006-11-18）** | `2006-11-license-discuss-whizbang-cooper-actual-user-works-with-osi-observed.txt` |

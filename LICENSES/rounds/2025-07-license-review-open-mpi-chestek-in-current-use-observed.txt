@@ -1,0 +1,77 @@
+Source: OSI license-review public archive, 2025-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-July.txt=2026-10-24T12:26:34Z
+Messages: 1 selected from 6 subject-filter matches.
+Subject-filter: literal "Open-MPI"
+Selected-subjects: ["License Approval Request: BSD-3-Clause-Open-MPI"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Sun Jul 13 18:34:27 2025
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Sun, 13 Jul 2025 11:34:27 -0700
+Subject: [License-review] License Approval Request: BSD-3-Clause-Open-MPI
+In-Reply-To: <1892004737.60423551.1750340729650.JavaMail.zimbra@piana.eu>
+References: <27ce4ea2-e3b6-49dc-a0dd-481a5d37c088@lexpan.law>
+ <f2276ac1-5650-493f-92c2-be16418ef61d@berkus.org>
+ <1892004737.60423551.1750340729650.JavaMail.zimbra@piana.eu>
+Message-ID: <6742628e-a628-469c-9193-cbdfa298eaa5@chesteklegal.com>
+
+I agree, I have no objections to the license and it adds additional 
+protections for the copyright owners. It also is in current use.
+
+I have long wondered by GPLv3 doesn't disclaim IP infringement.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PLEASE NOTE OUR NEW MAILING ADDRESS
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal
+www.chesteklegal.com
+
+
+On 6/19/2025 6:45 AM, Carlo Piana wrote:
+> I agree.
+>
+> The added language, referring only to third parties patents, seems an extension of the liability disclaimer clause, therefore it is not a patent-carve-out provision.
+>
+> I don't see much problem here and the submission is impeccable and eloquent.
+>
+> K
+>
+>
+> ----- Messaggio originale -----
+>> Da: "Josh Berkus" <josh at berkus.org>
+>> A: "License submissions for OSI review" <license-review at lists.opensource.org>, "McCoy Smith" <mccoy at lexpan.law>
+>> Inviato: Giovedì, 19 giugno 2025 2:24:59
+>> Oggetto: Re: [License-review] License Approval Request: BSD-3-Clause-Open-MPI
+>> All,
+>>
+>> Having looked over this BSD variant, this seems unquestionable
+>> OSD-compliant.  I have no opinions on the utility of the added language,
+>> but it doesn't pose any problems for developers.
+>>
+>> --
+>> Josh Berkus
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily
+>> those of the Open Source Initiative. Communication from the Open Source
+>> Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+

@@ -1,0 +1,51 @@
+Source: OSI license-review public archive, 2018-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-October.txt=2026-10-24T12:26:12Z
+Messages: 1 selected from 84 subject-filter matches.
+Subject-filter: literal "Server Side Public License"
+Selected-subjects: ["Approval: Server Side Public License, Version 1 (SSPL v1)"]
+Senders: Luis Villa
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From luis at lu.is  Wed Oct 17 14:38:40 2018
+From: luis at lu.is (Luis Villa)
+Date: Wed, 17 Oct 2018 10:38:40 -0400
+Subject: [License-review] Approval: Server Side Public License,
+ Version 1 (SSPL v1)
+In-Reply-To: <20181017135756.GB9533@bluenote>
+References: <CAJ6sj3fnPf4ovFyWF7R_i_6tVLuC=J9BBfE4WqnuoB_-jjhzCg@mail.gmail.com>
+ <20181016230655.GB12946@bluenote> <20181017065226.kot7caxslpofjrfv@ebb.org>
+ <20181017135756.GB9533@bluenote>
+Message-ID: <CAFjZtRfHgLXjSge6tkgDGsoADOcornS8toU+_2fNdTCvWz=yQg@mail.gmail.com>
+
+I've long argued that OSI should formally require a public process, as a
+more objective replacement for the subjective "good drafting" requirement.
+But I'm pretty loath to tack it on as a requirement after the fact.
+(Consider this a particular example of my general distaste for "unwritten
+rules".)
+
+On Wed, Oct 17, 2018, 9:58 AM Richard Fontana <
+richard.fontana at opensource.org> wrote:
+
+> On Tue, Oct 16, 2018 at 11:52:26PM -0700, Bradley M. Kuhn wrote:
+> > MongoDB had no public process for this license.  Experts in copyleft
+> > licensing were not asked for input before the license was officially
+> > released.  The OSI was (apparently) not included early in the drafting
+> > process as OSI has been when other copylefts (e.g., GPL, MPL).
+>
+> That is correct -- OSI was not involved prior to MongoDB, Inc.'s
+> public submission of the license.
+>
+> Richard
+>
+> _______________________________________________
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20181017/4500baa7/attachment.html>
+

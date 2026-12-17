@@ -32,6 +32,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-12 | `license-discuss` | **観測（同じ会話から 2 通・同じ誤解がほぼ月に一度来ること、出力への条件は契約でしか働かず同意した者しか縛らないこと）** | `2025-12-license-discuss-trpl-once-a-month-and-contract-observed.txt` |
 | 2025-07〜10 | `license-review` | **観測（PPPL BSD-3 の提出から 4 通・名前だけが違う同じライセンスは承認しない、著作権者の表示はライセンスの外に置く、名は steward が決める）** | `2025-07-to-10-license-review-pppl-same-license-new-name-observed.txt` |
 | 2025-07 | `license-review` | **観測（The Better Attribution License の審査から 1 通・Chestek 氏 2025-07-19・起草の型）** | `2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt` |
+| 2025-07 | `license-review` | **観測（BSD-3-Clause-Open-MPI から Chestek 氏の 1 通・異議は無く、いま使われてもいる・2025-07-13）** | `2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt` |
 | 2025-08 | `license-review` | **観測（Berkus 氏の 1 通・撤回不能の明記は少し冗長、撤回の実例は無い）** | `2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Chestek 氏 2025-08-15・surplusage, circular・perpetual と irrevocable の語）** | `2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Smith 氏 2025-08-14・may not revoke は冗長）** | `2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt` |
@@ -62,6 +63,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05〜12 | `license-review` | **観測（ModelGo の再提出の審査から、出力・AI の語彙・権利の列挙・3 通）** | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` |
 | 2025-05 | `license-review` | **観測（Tiwaz License の審査から 1 通・Piana 氏 2025-05-28・自分で使わない新しいライセンスは知的な演習）** | `2025-05-license-review-tiwaz-piana-intellectual-exercise-observed.txt` |
 | 2025-05 | `license-review` | **観測（ModelGo の再提出から Chestek 氏の 1 通・モデルとコピーレフト・起草の指摘・2025-05-14）** | `2025-05-license-review-modelgo-chestek-copyleft-models-drafting-observed.txt` |
+| 2025-05 | `license-review` | **観測（Better Attribution License から Smith 氏の 1 通・使うプロジェクトが無いならこのライセンスの需要は何か・2025-05-13）** | `2025-05-license-review-better-attribution-smith-no-identified-project-demand-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
@@ -391,6 +393,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-discuss` | **観測（PUWL の草案から 4 通・人格権は放棄＋不行使の約束＋虚偽の著者表示の除外＋可分、特許の許諾は CC0 との違い）** | `2025-10-license-discuss-puwl-moral-rights-observed.txt` |
 | 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・改訂版の全文と原文との語の差を求める・2025-10-30）** | `2025-10-license-review-modelgo-piana-full-set-and-word-diff-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
+| 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2026-06-19 | `license-review`（観測）| **Carlo Piana 氏の Linkumori への 1 通 → 観測保存** | *"not having an active project with an urgency to adopt a license or to have it approved, I would suggest deferring license review"*。個人の自著の利用が足りるとは限らないことの逆側である（`board-decisions.md` §2c）|
 | 2026-06 | `license-review` | **観測（Linkumori から Piana 氏の 1 通・誰の何か、理論上の試みか実際に使われるか・2026-06-17）** | `2026-06-license-review-linkumori-piana-who-and-is-it-used-observed.txt` |
 | 2020-08-04 | `license-review`（観測）| **委員会の MIT-0 の勧告と Rationale Document → 観測保存** | *"this is not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"*。理事会はこの勧告どおり承認した（`board-decisions.md` §2d）|
@@ -411,6 +414,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-12 | `license-discuss` | **観測（Atkinson 氏の 1 通・前文は役に立つが、調子は中立でも足りる）** | `2020-12-license-discuss-invariant-manifestos-atkinson-preamble-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Chestek 氏の 1 通・法的な文書に拘束しない部分は無い、前文は意図の解釈に使われる）** | `2020-12-license-discuss-invariant-manifestos-chestek-no-non-binding-observed.txt` |
 | 2020-12 | `license-review` | **観測（OIN License から Brasseur 氏の 1 通・文言は直しやすい・取り下げて再提出・2020-12-27）** | `2020-12-license-review-oin-brasseur-wording-easy-to-alter-resubmit-observed.txt` |
+| 2020-12 | `license-review` | **観測（OIN v2.0 から Smith 氏の 1 通・ライセンスの起草の経験のある人と組め・2020-12-28）** | `2020-12-license-review-oin-v2-smith-get-license-drafting-background-observed.txt` |
 | 2024-09-01 | `license-review`（観測）| **Stefano Maffulli 氏（事務局長）の問い → 観測保存** | *"non-software artifacts like datasets, documentation, and model parameters (aka weights)"*（`board-decisions.md` §2g）|
 | 2024-09 | `license-review` | **観測（license-review 2024-09 の AI の審査の会話から 1 通・Chestek 氏 2024-09-10・terms of use は使用に課す法的な合意）** | `2024-09-license-review-ai-process-chestek-terms-of-use-legal-agreements-observed.txt` |
 | 2024-09 | `license-review` | **観測（同じ会話から 1 通・Berkus 氏 2024-09-09・著作権以外の条の評価）** | `2024-09-license-review-ai-process-berkus-non-copyright-education-observed.txt` |

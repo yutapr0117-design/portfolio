@@ -1,0 +1,54 @@
+Source: OSI license-review public archive, 2018-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-October.txt=2026-10-24T12:26:12Z
+Messages: 1 selected from 84 subject-filter matches.
+Subject-filter: literal "Server Side Public License"
+Selected-subjects: ["Approval: Server Side Public License, Version 1 (SSPL v1)"]
+Senders: Carlo Piana
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From carlo at piana.eu  Wed Oct 17 09:19:19 2018
+From: carlo at piana.eu (Carlo Piana)
+Date: Wed, 17 Oct 2018 11:19:19 +0200
+Subject: [License-review] Approval: Server Side Public License,
+ Version 1 (SSPL v1)
+In-Reply-To: <fa796eb1-d99b-a6cc-a04d-f25b8dd49de7@piana.eu>
+References: <CAJ6sj3fnPf4ovFyWF7R_i_6tVLuC=J9BBfE4WqnuoB_-jjhzCg@mail.gmail.com>
+ <20181016230655.GB12946@bluenote> <20181017065226.kot7caxslpofjrfv@ebb.org>
+ <fa796eb1-d99b-a6cc-a04d-f25b8dd49de7@piana.eu>
+Message-ID: <d11ab657-c825-a551-64a8-29e0f0cf23c5@piana.eu>
+
+On 17/10/18 10:34, Carlo Piana wrote:
+> I only notice that what MongoDB is seeking is a **perversion** of
+> copyleft, and it gives copyleft a bad name (cit).
+
+Just a clarification, since this is a public list and strong wording
+might be mistaken for insult to individuals or corporations.
+
+I have **nothing** against MongoDB for trying to monetize their
+investment or -- even less so -- against those who have drafted the
+license. To keep my intellectual honesty at highest level, I tried as
+hard as possible not to guess or figure out who was involved. As an
+author and proponent of an unsuccessful submission, I know that the
+problem lies in the specifications, not in the execution, and request
+for rejection shall not tarnish the professional reputation of those who
+have contributed.
+
+My strong words (here an in other outspokenly critic messages) shall be
+directed against the message, not the messenger. We all do our job at
+the best of our abilities and we all play the cards we have been given.
+
+At the same time, our job is to dissect and thrash anything that is open
+to criticism, for the good of the process. This is why I wonder if
+analysis shouldn't be done (or pretended to be done) in double blind, to
+avoid the authority bias, appeal to the authority or argumentum ad
+verecundiam [0] (or cronism bias, for that matter) in assessing licenses.
+
+Carlo
+
+
+[0] https://en.wikipedia.org/wiki/Authority_bias
+
+
+
