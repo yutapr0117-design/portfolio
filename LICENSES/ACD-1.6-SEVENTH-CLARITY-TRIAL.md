@@ -360,3 +360,19 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 280. T446 —— 2.1 を詰める（−12）｜共有持分の例外と献呈前の報酬請求（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"in each jurisdiction that gives effect to such an act. A co-owner's share is excepted if surrender would pass that share to another holder, but only"* → 後 *"wherever that act has legal effect. A co-owner's share that surrender would pass to another holder is excepted only"*
+- 前 *"The Dedicator likewise waives any Covered Right that the law permits to be waived but not surrendered."* → 後 *"The Dedicator likewise waives any Covered Right the law permits to be waived but not surrendered."*
+- 前 *"The surrender and the waiver include any right, whether it arose before or after this Dedication was applied, under the Covered Rights to compensation, remuneration, levy, or royalty."* → 後 *"Surrender and waiver include any right, arising before or after application of this Dedication, under the Covered Rights to compensation, remuneration, levy, or royalty."*
+
+**詰め直し**　例外となる持分を主語にし、権利の発生時期を any right の直後に残す。置換部分は 71 → 59 語。
+
+- **掛かり先**　持分を放棄すると他の共有者に移る場合、残る一人がまだ献呈せず §7.2 にも拘束されていなければ、例外は続くか。
+- **先行の反例**　T395 で戻した Subject to the exception that follows を保持。譲渡でないこと、放棄できる場合の処理、ライセンスで得た権利の除外も残す。
+- **逆側**　LH-53 は適用前に発生した報酬・補償等の請求権と適用後に発生したものが共に入るかを確認する。共有持分の例外を他の権利に広げない。
+- **504**　1 行（LH-53 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
