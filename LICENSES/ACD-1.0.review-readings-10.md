@@ -145,7 +145,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
    **逆側（有利）**:
    - Chestek 氏は同じ通で、その条項について [*"I don't think that's a problem with whether the license is open source,"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L37-L37) と書いた。効果の無い文は、OSD 違反でなく起草の質の問題として扱われている（§1.553 項 1 の *"better practice"* と同じ線）。
-   - 2019 年の CAL の条は、再許諾を許さない本文の中で再許諾に触れる、本当に効果の無い文だった。10.1 と 11.3 は、上のとおり読みを選ぶ働きを持つので、同じ型ではない。
+   - 2019 年の CAL の条（2.3）は、効果が無いように見え、混乱だけを生むと Chestek 氏が読んだ文である（氏は *"doesn't seem to have an effect"* と *seem* で書いた）。それは、7.2 が再許諾を許さないのに Licensee に許諾を与えさせる文で、ほかの条と打ち消し合う。1.4 の 10.1 と 11.3 は、ほかの条（4.4 の依頼や 11 の限り）の性格を決める文で、ほかの条と矛盾しない。型が違う（本文の読み・2026-12-17）。ACD でこの型に当たりうるのは、許諾する権限の外のものを許諾させる文の側である（本文の指しは台帳 LH-51 —— 1.7 の *owns* に *controls* と同じ「他人への義務に背かず」の限りが無い型）。1.4 の 4.1 は許諾を *"sublicensable"* とするので、CAL と同じ矛盾は起きない。
+   - ただし、審査者が 10.1 と 11.3 を、CAL 2.3 と同じ「効果の無い文」の箱に入れて読む見込みは残る。上の「審査者には確かめの文に見えうる」は、その形の不利として残す。
    - 逆の側の問い: その働きを 1 文で言う短い型（たとえば *Nothing here is a condition.*）で足りるかは、1.7 の候補として問いうる（本文へ）。
 
 3. **名（B5 の周辺）。**
