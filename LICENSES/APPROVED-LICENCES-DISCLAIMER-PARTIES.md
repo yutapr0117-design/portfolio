@@ -2,7 +2,7 @@
 file: LICENSES/APPROVED-LICENCES-DISCLAIMER-PARTIES.md
 audience: ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-17
-canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (LH-137) / LICENSES/ACD-1.6.known-limits.md / LICENSES/ACD-1.6-CHANGELIST-3.md (議題 128)
+canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (LH-137) / LICENSES/ACD-1.6.known-limits.md / LICENSES/ACD-1.6-CHANGELIST-4.md (議題 128)
 ---
 
 # OSI 承認済みライセンスの否認と責任の限りは、誰を守るか（141 本・2026-12-17）
