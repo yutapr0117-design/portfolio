@@ -589,6 +589,12 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 
 **採否**: （合議・議題 126）
 
+**採否（合議・議題 126・§259）**: (f) を採った（+52 → 5,554 語）。*the licence in this Section* は Check 468ab（小項の中の this Section）に従い *the licence in Section 2.2* と名指した（語数は同じ）。時点の *when it first reaches that right* の *it* は同じ文の上流の *a licence* にも取られ、時点が上流の許諾の届いた時へ動く（ドシエ・塞いだ害が戻る）ので、*when Section 2.2 first reaches that right* と名指した（+1）。存続の文（(f+)）は語にせず、確定の日の開示の一覧（known-limits）に残す。
+
+**逆側（統合の条件 (b)・議題 126）**: 2.1 頭の *places the Work in the public domain* は *Neither* の主語（*The surrender and the waiver*）に入らない。許諾の下の権利を公有に置く力は被許諾者に無く、所有者の権利は 6.1 で動かないので、効果は同じと読む。
+
+**決める側の材料（採掘・2026-12-17）**: 有利な側として、Prabhakar 氏（2006-07-14・BIPL）は、許諾できる権利は全部許諾し *"but admit that there are certain rights you no longer have the right to grant."* と書いた（`rounds/` の BIPL の写し 3 of 3）。(f) は、この「与える力の無い権利」を 2.2 の限りとして語にした形である。両側として、Rosen 氏（2007-09-28）は再許諾と元の許諾者からの直接の許諾について *"Those are different way of describing the relationship of the parties, but I believe both have the same practical result."* と書いた。2.4 の直接の許諾の型は、ここでは冗長でも矛盾でもないと読める。ただし Rosen 氏は別の説明をする *some lawyers* がいることも認めている。許諾で受けた権利を渡す場面では、再許諾の型だけが効き、結果が同じにならない場面が在りうる。(f) は *may grant* で、どちらの型で与えても、与える力の範囲に限る。
+
 ## 260. T426 —— 1.1 を詰める（-1）（Muse の Issue 9027・議題 123 の材料・草案 5,502 に当てた・2026-12-17）
 
 **形**（現行草案 5,502 語——区切り線の後、`END OF TERMS` を含む空白区切り——に単独で当てた差）:

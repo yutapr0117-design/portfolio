@@ -884,6 +884,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Contributions combined with one another remain within the Work alone
        (item 1.6-94).
 
+   1.6-96. Sections 2.1 and 2.2: where the Dedicator has a Covered Right only
+       under a licence from another person, the surrender and the waiver do not
+       reach it, and the licence in Section 2.2 reaches only what the Dedicator
+       may grant, when Section 2.2 first reaches the right, without breaching an
+       obligation to, or incurring a payment to, another person.
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 
