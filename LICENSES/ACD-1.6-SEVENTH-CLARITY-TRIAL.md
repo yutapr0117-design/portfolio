@@ -360,3 +360,17 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 287. T453 —— 5.6 を詰める（−10）｜組み込まれた作品の抽出と回避の目的（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of what is the Work. The Dedicator waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives."* → 後 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of the Work within it. The Dedicator waives any power under circumvention law to forbid circumventing measures it applies to that material, insofar as the purpose is to exercise a permission this Dedication gives for the Work within it."*
+
+**詰め直し**　二つの約束の対象を the Work within it で揃え、回避を禁じる権限の放棄に目的を明記する。置換部分は 63 → 53 語。
+
+- **掛かり先**　別の製品に作品の一部だけが含まれる。許された再利用のためにその部分を取り出す場合と、製品の無関係な部分を取り出す場合を区別できるか。
+- **先行の反例**　T408 の冒頭を保持。一部のコピーも Work のままであること、§5.5 の適用、§2 の対象外、献呈者自身が付けた措置という限界を照合する。
+- **逆側**　LH-43 は措置と抽出・再利用の双方、LH-127 は回避の行為自体とその目的の区別を照合する。複数目的の場合に範囲が拡張するなら現行文を残す。
+- **504**　2 行（LH-43・LH-127 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
