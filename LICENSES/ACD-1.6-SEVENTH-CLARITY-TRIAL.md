@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 284. T450 —— 4.2 を詰める（−8）｜申込みの存続期間と異なる条件の返答（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an offer to everyone that is not revocable."* → 後 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an irrevocable offer to everyone."*
+- 前 *"and can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns. A response that proposes different terms does not end the offer."* → 後 *"and can be accepted for the full term of each right it concerns, including rights underlying claims it concerns. A response proposing different terms does not end the offer."*
+
+**詰め直し**　取消不能を offer に直接掛け、請求の基礎となる権利と異なる条件の提案を短い句で表す。置換部分は 64 → 56 語。
+
+- **掛かり先**　受領者が別条件を提案した後、元の条件で許される行為をした。献呈者がその前に権利を移転していても申込みが残るか。
+- **先行の反例**　T405 の無条件性、法が承諾を要する場合の限定、承諾通知の放棄、承諾となり得る行為、死亡・解散・移転にも存続することを維持する。
+- **逆側**　LH-111 は対象の請求を支える権利の全期間、LH-116 は条件を変えた返答の後も当人が承諾できることを確認する。
+- **504**　2 行（LH-111・LH-116 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
