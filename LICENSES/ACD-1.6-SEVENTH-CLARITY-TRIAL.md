@@ -343,3 +343,20 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **先行の反例**: 同じ条の議題 123 の採否 —— §10.2 の T419（採らない・6 冊目 §253）、§10.4 の T420（採らない・6 冊目 §254）。§1.11 は議題 123 の行なし。この比較案は、同じ条の §265・§274・§275 の別案で、Codex は「どちらかを選ぶ」と書く —— 同時には採れない
 - **逆側**: 3 条を 1 つの組でまるごと書き直すので、1.11・10.2・10.4 の各文を 7 回の法域の読みが読んだ形から最も遠くへ動かす。閉じた根拠の崩れは Codex の数えで 15 行（§265 単独の 4 行を含む）。採否を 1.7 へ回すので、議題 116 のこの節の分（−137）は 1.6 に入らない
 - **採否**: **1.7 へ**（議題 129）—— GATE-PIN の後、1.7 の草案の材料にする。§265・§274・§275 と対で選ぶ
+
+## 277. T443 —— 2.2 末の時点を、最初に届いた時から後の時点へ広げる（+5）（Hermes の issue 9098・PR 9099・議題 130 の材料・GATE-PIN（PR 9104・since 2026-12-17）の後の草案 5,390 に当てた・本文 26cfb7・2026-12-17）
+
+**隙**: 2.2 末（議題 126 の T425 (f)）は、許諾の下の権利に 2.2 が届く範囲を *"when Section 2.2 first reaches that right"* の 1 時点で測る。その時点で再許諾に上流の同意が要れば（UrhG 35 条 1 項）、後で同意を得ても 2.2 は届かない。2.1 も *"Neither reaches a right the Dedicator has under a licence."* なので、ほかの条では救われない。特許の側の 1.7 は *"when the Dedicator applies this Dedication or at any later time"* で測るので、同じ献呈者・同じ素材で、特許は届き著作権は届かない（Hermes・法源は `ACD-1.0.jurisdictions-2.md` の末の段）。
+
+**形**（いまの草案 5,390 語に単独で当てた差）:
+- 前 *"reaches only what, when Section 2.2 first reaches that right, the Dedicator may grant"* → 後 *"reaches only what, when Section 2.2 first reaches that right or at any later time, the Dedicator may grant"*
+
+**詰め直し**: 既存の文の書き直しで済む形はほかに無い。時点の句に 5 語を足すだけで、同じ条の語は消せない（*first* は、縮む向きを塞ぐ T425 の働きを持つので残す）。語の形は 1.7 の *"or at any later time"* に揃えた。**語数** +5（余白 254 → 249）
+
+- **掛かり先**: *or at any later time* は *when Section 2.2 first reaches that right* と並び、どちらも *may grant* の時を言う。読みは「どちらかの時点で許諾できるもの」（和）。最初の時点で許諾できたものは残るので、T425 が塞いだ縮む向き（後の義務で届く範囲が減る）は開かない・**504**: 1（LH-134 の閉じた根拠の引用 *"As to a Covered Right the Dedicator has under a licence, the …"* が崩れる —— 採るなら同じ PR でドシエが新しい文で当て直す）・**型 (u)**: 0・**mutation の錨**: 0（本文が measure_trial_book で当てた・2026-12-17）
+- **先行の反例**: T425（議題 126・6 冊目 §259）は、縮む向きを塞ぐために時点を「最初に届いた時」に固定した。T443 は、その固定が広がる向きまで塞いだ分だけを開く
+- **逆側**:
+  - (1) *only* が前に在るので、「両方の時点で許諾できるもの」（積）と読む余地が無いかを、反例の担当が当てる。同じ組み立ての 1.7 では、積の読みは今まで挙がっていない。積の読みしか立たない形が要るなら、*"at any time from when Section 2.2 first reaches that right"*（+4）がある。ただし 1.7 と語が揃わない。
+  - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
+  - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
+- **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
