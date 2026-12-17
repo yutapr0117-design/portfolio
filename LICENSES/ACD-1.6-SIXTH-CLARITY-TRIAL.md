@@ -202,6 +202,20 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **採った**（議題 123・A）—— 草案へ
 
+### §232 の追試（§2.5(a)・未採決）
+
+撤回や対抗措置を求めない範囲を先に示し、直接徴収の放棄と識別情報の提供を別々に読めるようにする。
+
+- **照合する例**　団体が単独で条件を変えた場合と、献呈者が変更に同意した場合で、先行契約の扱いを区別できるか。
+- **測定**　議題 123 反映後の草案で 98 → 87 語（置換部分のみ、全文 −11 語）。台帳の解決済み行で根拠の引用が一致しなくなるのは LH-92・LH-93・LH-103。採否は各行を新旧の文で再検証してから判断する。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "2.5", "old": "Paragraph (a) does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation to which the Dedicator assigned or entrusted it before applying this Dedication, while that assignment or entrustment continues on the terms then agreed or as later changed without the Dedicator's agreement.", "new": "Paragraph (a) requires no withdrawal of a right from, or action against, a collective management organisation to which the Dedicator assigned or entrusted the right before applying this Dedication, while that arrangement continues on original terms or terms changed without the Dedicator's agreement."},
+  {"clause": "2.5", "old": "The Dedicator will identify, in a form that accompanies the Work, the organisation, the material, and the rights it so assigned or entrusted, when it applies this Dedication to, or includes in the Work, that material, so that a person or an automated system can determine them;", "new": "The Dedicator will identify the organisation, the material, and the rights it so assigned or entrusted, when it applies this Dedication to the material or includes it in the Work. The identification accompanies the Work so a person or automated system can determine them;"}
+]
+```
+
 ## 233. T399 —— 2.5(b) を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
