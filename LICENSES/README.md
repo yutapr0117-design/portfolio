@@ -63,6 +63,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **license-review へ出す日の材料（要件ごとの事実と根拠・文面ではない）** | [`SUBMISSION-MATERIALS.md`](SUBMISSION-MATERIALS.md) —— オーナーが自分の言葉で書くための材料。出す版（1.4 以降）向け |
 | **その分冊: 先に自分から名指すと良い反論の表** | [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) —— 親の §2 の表（2026-11-29 に byte の予算で分けた）。どの 5 行を先に名指すかは親の §2 |
 | **その分冊: 承認済みに無い仕掛けと、本文が述べる理由** | [`SUBMISSION-MATERIALS-DEVICES.md`](SUBMISSION-MATERIALS-DEVICES.md) —— 親の §1c の最後の小節（Phipps 氏の *novel devices* への備え・2026-12-03 に byte の予算で分けた）。OSD 10 条と基準 8 条の表は親の §1c |
+| **その分冊: gap ごとに、ACD 自身はそれを果たしているか** | [`SUBMISSION-MATERIALS-GAPS.md`](SUBMISSION-MATERIALS-GAPS.md) —— 親の §1b（約束ごとに作用として果たしているか・明示しているだけかの表・2026-12-17 に byte の予算で分けた）。OSI が求める項目の表は親の §1 |
 | **自分の著作物に適用する前に読むもの（英語）** | [`ADOPTING.md`](ADOPTING.md) —— 取り消せないこと、分かっていないこと、別のライセンスの方が良い場合、適用の手順 |
 | **弁護士に何を尋ねるか（英語）** | [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) —— 法的レビューが無い（B1）。法律家の分析は 2007-12 に提出手順の要件から外れ、いまはレビューの有無を述べる開示（`review-rules.md` §1.141）。代わりに、次の草案の法的な隙と矛盾を台帳 [`ACD-1.6-LEGAL-HOLES.md`](ACD-1.6-LEGAL-HOLES.md) で閉じる（議題 81・82 —— 閉じた行の数は台帳の数え〔Check 504〕が持つ。台帳も法律家は読んでいない）。弁護士の読みが本文を最も変える 10 問を、帰結の大きい順に。問いを含まない法の材料の 5 段（「What the law already settles」など）は 2026-11-30 から [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) に在る（行の advisory で分けた・10 問は本体の 1 冊で読める） |
 | **ML の実務家に何を尋ねるか（英語）** | [`QUESTIONS-FOR-PRACTITIONERS.md`](QUESTIONS-FOR-PRACTITIONERS.md) —— 審査の側が ML の条に AI システムを作る人のコメントを求めた（Berkus 氏 2025-02-25）。§1.7・§2.6・§6・§8.4 の語が実務の行為・成果物・合図・形式と合うかを 5 問で |
