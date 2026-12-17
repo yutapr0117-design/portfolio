@@ -465,6 +465,24 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: ドシエの先行の反例: *All terms* は何の条件の全部かが割れる —— 戻す
 - **採否**: **採らない**（議題 123・C: *All terms*・*a Dedicator's notice*（ドシエ・本文））—— main のまま
 
+### §253 の追試（§10.2・未採決）
+
+T419 の All terms を避け、全文が適用される対象を明示する。通知を置いた主体と、対象を特定する各方法を残す。
+
+- **照合する例**　他人の通知を残したまま自作部分を足した人と、ファイルの一部に自ら狭い通知を置いた人で結果を区別できるか。
+- **測定**　議題 123 反映後の草案で 86 → 70 語（置換部分のみ、全文 −16 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "10.2", "old": "whose terms apply in full whether or not a copy of this text accompanies the material.", "new": "whose terms apply in full even without an accompanying copy of this text."},
+  {"clause": "10.2", "old": "Neither passing on or recording another person's notice with the material it applies to, nor mentioning this Dedication, applies it to anything", "new": "Forwarding or recording another person's notice with the material it covers, or mentioning this Dedication, applies it to nothing"},
+  {"clause": "10.2", "old": "by a file name that refers to other material, or by markers that delimit part of a file,", "new": "by a filename referring to other material, or by markers delimiting part of a file,"},
+  {"clause": "10.2", "old": "It does not apply this Dedication to material that a narrower notice", "new": "The notice does not cover material that a narrower notice"},
+  {"clause": "10.2", "old": "or expresses anything that Section 4.4 describes,", "new": "or expresses anything Section 4.4 describes,"},
+  {"clause": "10.2", "old": "The identifiers named in Section 10.1 match without regard to case.", "new": "Section 10.1 identifiers match regardless of case."}
+]
+```
+
 ## 254. T420 —— 10.4 を詰める（-19）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
