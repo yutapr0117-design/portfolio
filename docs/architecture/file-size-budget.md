@@ -612,6 +612,8 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
 
 **1.6 の合議の記録の 3 冊目の byte の登録（2026-12-17）**: 1 冊目が議題 125 の決定の行で 167,182 バイトになり、決定の行は平均 4 KB で advisory（140,000）を一行ごとに鳴らし直すので、合議の記録の決定の行（議題 117〜125 の 8 行・31,746 バイト）を 1 字も変えずに `LICENSES/ACD-1.6-CHANGELIST-3.md` の表の末へ移し、以後の決定の行も 3 冊目へ足すことにした（統合の同意）。3 冊目は 101,388 バイト / 35 行になり Check 495c の登録の床（10 万バイト）を越えたので、1・2 冊目と同じ advisory 140,000 / ceiling 200,000 で登録する。1 冊目は 135,743 バイトで、以後は主表の追随でしか育たない。3 冊目が advisory に近づいたら 4 冊目を切る（同じ型）。
 
+**採掘の記録の byte の登録（2026-12-17）**: `LICENSES/ACD-1.0.review-readings-9.md` は採掘の新しい節の置き場（§1.535〜）で、§1.547（census の順位表の点 3 の 48 通）を足して 100,800 バイト / 294 行・1 行の平均約 343 バイトになり、Check 495c の登録の床（10 万バイト・平均 300 バイト）を越えた。readings-8 と同じく表の行と長い引用で 1 行が長い冊なので、行数（Check 454 の 800 行）より先に byte で大きくなる。advisory を 160000（1 節が 5〜10 KB なので 6〜10 節ほどで鳴る）、ceiling を 200000 にした。advisory が鳴ったら新しい節は readings-10 へ移し、この冊は置き換えの訂正だけにする（readings-6・-7・-8 と同じ扱い）。
+
 <!-- BYTE-BUDGET-DATA
 CLAUDE.md | 60000 | 80000
 .claude/CLAUDE.md | 20000 | 30000
@@ -637,6 +639,7 @@ LICENSES/SUBMISSION-MATERIALS.md | 120000 | 160000
 LICENSES/ACD-1.0.review-readings-6.md | 188500 | 200000
 LICENSES/ACD-1.0.review-readings.md | 311000 | 330000
 LICENSES/ACD-1.0.review-readings-8.md | 166000 | 200000
+LICENSES/ACD-1.0.review-readings-9.md | 160000 | 200000
 LICENSES/ACD-1.6-LEGAL-HOLES.md | 160000 | 250000
 LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED.md | 100000 | 160000
 LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md | 200000 | 250000

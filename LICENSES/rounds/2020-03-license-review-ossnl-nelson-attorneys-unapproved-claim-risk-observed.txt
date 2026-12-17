@@ -1,0 +1,64 @@
+Source: OSI license-review public archive, 2020-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2020-March.txt=2026-10-24T12:26:16Z
+Messages: 1 selected from 35 subject-filter matches.
+Subject-filter: literal "For Approval | Open Source Social Network License 1.0"
+Selected-subjects: ["For Approval | Open Source Social Network License 1.0"]
+Senders: Russell Nelson
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Sat Mar 28 19:08:48 2020
+From: nelson at crynwr.com (Russell Nelson)
+Date: Sat, 28 Mar 2020 15:08:48 -0400
+Subject: [License-review] Fwd: For Approval | Open Source Social Network
+ License 1.0
+In-Reply-To: <CACQ8_ZzPZDN2yYq46XhGMwH=r8-Nf3BCD7WQncjJvekc3Hde4w@mail.gmail.com>
+References: <CACQ8_ZzoBvnzD4Rsq1NWzHqzfhZoVD5FZgYc67wp=ifOL4UFcA@mail.gmail.com>
+ <CACQ8_ZyTyODS3x-AyJmv=duz15r_GMsVNtNV2ToUUxDAcGjXvQ@mail.gmail.com>
+ <CAE+Udoq4MqdLOWaCHJdLW_3-WHor_8DKf9yExrbZ_=AYV71Tmw@mail.gmail.com>
+ <CAJTYOd2mKHCu3N_qgS39YfTDLpE28so5mwXCB=ZfqkCvwiC1Yw@mail.gmail.com>
+ <99238063-dacd-c12b-3b00-40e5b056e55e@berkus.org>
+ <071a01d603b0$a4df18a0$ee9d49e0$@lexpan.law>
+ <868b4ee7-87da-0678-f9de-653a4891fe2a@berkus.org>
+ <CACQ8_Zwfjz77EUPWjX1Xh6HByVX_a9NdfLCa9OQmWaZ7jV3iyg@mail.gmail.com>
+ <CAE+UdopAEvOPKXY0WwNmg2LUCc3Sx+bEVfm8J2-7h0VppRm5Ug@mail.gmail.com>
+ <a30f443b-01dc-dc83-69f1-271fc6ed05c0@berkus.org>
+ <CACQ8_ZzNvW5U=5g7_2wAzMH3354sU4G7tKsu7EwiSOgb1qNHhw@mail.gmail.com>
+ <CAMkzgA5Yv4fGX+5EVRuVGqqzOuHHd1JukMb_-C-VWweTHcQmXw@mail.gmail.com>
+ <CACQ8_ZzPZDN2yYq46XhGMwH=r8-Nf3BCD7WQncjJvekc3Hde4w@mail.gmail.com>
+Message-ID: <7abd5378-92bc-c496-0fbd-0197341abde6@crynwr.com>
+
+On 3/28/20 2:54 AM, Syed Arsalan Hussain Shah wrote:
+> 3. As likely the license i submitted is not drafted by attorney,? and 
+> will likely be rejected. Will there be any problem from opensource.org 
+> <http://opensource.org> side if we continue using OSSNL license?? (as 
+> its not approved). (like legal action from opensource.org 
+> <http://opensource.org> side if we continue using that license? in our 
+> opensource called software?)
+
+We need to be clear. It's not that you need an attorney because we love 
+attorneys. It's that attorneys are skilled at writing licenses, just as 
+programmers are skilled at writing code. It's possible that you could 
+write a license which will be approved, just less likely.
+
+Since the OSI doesn't have a certification mark on "Open Source", we 
+would have no standing to sue you if you used those words (but don't!). 
+If you used the green keyhole trademark, you would promptly get a demand 
+letter if you used it and the OSSNL at the same time.
+
+If someone got your software, and felt that you were profiting from 
+using "Open Source" while using a license that was not approved by us, 
+it's possible that they could sue you for fraud (profiting from a lie is 
+fraud).
+
+Yes, to answer your question, you are at legal risk if you use an 
+unapproved (worse, rejected!) license and claim that your software is 
+open source. Surely the benefit you hope to get by using a license that 
+hasn't been approved isn't worth the legal risk.
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200328/30ff8aae/attachment.html>
+
