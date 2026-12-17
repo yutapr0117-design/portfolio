@@ -24,6 +24,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2009-09〜11 | `license-review` | **観測（2009 年 9 月の委員会報告と Falcon の審査から 6 通）** | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` |
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（2007 年 8 月分の委員会報告と理事会の対応・オープンソースハードウェアを範囲に入れた答えを含む 4 通）** | `2007-09-license-discuss-committee-report-august-and-board-remit-observed.txt` |
+| 2007-09 | `license-discuss` | **観測（派生物の著作権の範囲から Rosen 氏の 1 通・再許諾と直接の許諾・2007-09-28）** | `2007-09-license-discuss-derivative-scope-rosen-sublicensing-or-direct-same-result-observed.txt` |
 | 2004-01 / 2019-10 / 2026-09 | `license-discuss` / `license-review` | **観測（禁反言と bare license・Rosen 氏、本文の外の説明・Chestek 氏の 3 通）** | `2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt` |
 | 2004-06 / 2004-08 / 2009-11 | `license-discuss` / `license-review` | **観測（ECL の 2004 年の審査から 4 通と、2009 年 12 月分の委員会報告）** | `2004-to-2009-license-lists-ecl-and-committee-report-december-2009-observed.txt` |
 | 2008-11 | `license-review` | **観測（SIL Open Font License 1.1 の審査から 5 通・フォントをソフトウェアとして扱う読み、ハードウェアについての当時の扱い）** | `2008-11-license-review-sil-open-font-license-observed.txt` |
@@ -47,6 +48,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-04 | `license-discuss` | **観測（Rosen 氏・承認の指針は独自性の証明・1 通）** | `2007-04-license-discuss-rosen-uniqueness-observed.txt` |
 | 2007-04 | `license-discuss` | **観測（Behlendorf 氏・ECL 1.0 の寄与者と使用者・1 通・2007-04-30）** | `2007-04-license-discuss-ecl-1-0-behlendorf-employers-observed.txt` |
 | 2007-05 | `license-discuss` | **観測（ECL 1.0 から Behlendorf 氏の 1 通・特許の範囲を受け手に分かりにくくする負担・2007-05-01）** | `2007-05-license-discuss-ecl-1-0-behlendorf-patent-scope-burden-recipients-observed.txt` |
+| 2007-05 | `license-discuss` | **観測（ECL 1.0 から Behlendorf 氏の 1 通・共有の場と細かな非互換・2007-05-08）** | `2007-05-license-discuss-ecl-1-0-behlendorf-commons-subtle-incompatibilities-observed.txt` |
 | 2008-03・2012-04 | `license-discuss`・`license-review` | **観測（公有化の 2 スレッドから 7 通・公有のソフトウェアは open source か、FAQ の公有化と CC0 の答えの受け取られ方）** | `2008-03-and-2012-04-license-lists-public-domain-faq-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-17・準拠法は却下の理由にならない）** | `2008-03-license-review-eupl-perens-choice-of-law-not-grounds-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-16・準拠法を定めないことを求める案）** | `2008-03-license-review-eupl-perens-no-choice-of-law-observed.txt` |
@@ -186,6 +188,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2010-04 | `license-review` | **観測（KLLSD License から Perens 氏の 1 通・短さと法廷での働き）** | `2010-04-license-review-kllsd-perens-short-is-a-bonus-observed.txt` |
 | 2010-04 / 2017-04〜05 | `license-review` | **観測（我々の類型の提出 2 件・2 分割の 2/2 部）** | **同じ束の 2/2 部。** 本文は無改変で、2 部を順に結合すれば元に戻る（分割は早期警告 800 行のため・**行境界**。**一次資料に予算行を与えるのではなく、下に収める**）|
 | 2010-04 | `license-review` | **観測（BSD+1 から Berkus 氏の 1 通・見慣れないライセンスは採用を妨げる・2010-04-05）** | `2010-04-license-review-bsd-plus-1-berkus-pick-established-license-observed.txt` |
+| 2010-04 | `license-review` | **観測（KLLSD から Berkus 氏の 1 通・承認済みを調べたか・法律家の助言・2010-04-05）** | `2010-04-license-review-kllsd-berkus-examined-approved-attorney-advice-observed.txt` |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 1/3 部）** | **ACD が立っている 2 問（著作権は放棄できるか / 「irrevocable」に何が残るか）を、リスト自身がどう扱ったか。****不利**: 実務弁護士 Lawrence Rosen 氏が *"If you want to worry about copyright law, consider **17 USC 203**"* と、我々が `jurisdictions.md` 5a で statute から見つけた当の条文を「心配すべき橋」として名指ししている。**有利**: Tom Callaway 氏（Fedora）が Red Hat Legal の結論として *"such a declaration, were it to go to trial, would likely **limit the effectiveness of the copyright 'holder' suing for infringement**"* ——**放棄の可否が不確かでも、明確な献呈は効果を持つ**（`jurisdictions.md` 5c） |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 2/3 部）** | **同じスレッドの 2/3 部。** 本文は無改変で、3 部を順に結合すれば元に戻る（分割は Check 365 の 1,000 行上限のため・**行境界**） |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 3/3 部）** | **同じスレッドの 3/3 部。** 本文は無改変で、3 部を順に結合すれば元に戻る（分割は Check 365 の 1,000 行上限のため・**行境界**） |
@@ -238,6 +241,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2008-12 | `license-review`（観測）| **Transitive Grace Period Public Licence の審査 134 通（未承認） → 観測保存（6/8 部）** | **同じ束の 6/8 部。** 本文は無改変で、8 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2008-12 | `license-review`（観測）| **Transitive Grace Period Public Licence の審査 134 通（未承認） → 観測保存（7/8 部）** | **同じ束の 7/8 部。** 本文は無改変で、8 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2008-12 | `license-review`（観測）| **Transitive Grace Period Public Licence の審査 134 通（未承認） → 観測保存（8/8 部）** | **同じ束の 8/8 部。** 本文は無改変で、8 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
+| 2008-12 | `license-review` | **観測（TGPPL から Perens 氏の 1 通・資格なしに作ったライセンスを他人に勧める・2008-12-19）** | `2008-12-license-review-tgppl-perens-crafted-without-being-qualified-observed.txt` |
 | 2004-09 | `license-discuss`（観測）| **Allegro Giftware License の承認相談 11 通 → 観測保存（1/1 部）** | **proliferation の反対が「すべてを与える」ライセンスへ向けられている唯一の記録** —— Moen 氏 *"even an extremely permissive one like yours ... **needlessly putting it in a ghetto of your devising**"*。**そして「献呈 + 許諾の組み合わせ」を出すという発想が 2004 年に在る** —— Rousskov 氏 *"a **'Public Domain or whatever license you want' dedication/license combo** for OSI approval"*（#253）|
 | 2004-09 | `license-discuss` | **観測（"Exact license to solve the Open Source/Closed Standard problem?" から 1 通・Behlendorf 氏 2004-09-28・商標の文を告知の形へ）** | `2004-09-license-discuss-closed-standard-behlendorf-nothing-gives-right-to-marks-observed.txt` |
 | 2001-06 | `license-discuss`（観測）| **qmail のライセンスと OSD 4 21 通 → 観測保存（1/2 部）** | **OSD 3 の後半が実際に判定の決め手として使われている例**（Moen 氏 *"OSD clause #3, immediately preceding, strikes me as disambiguating this."*）。**条件一般について Cowan 氏** —— *"a claim that 'X must allow Y' is satisfied by a statement by X that 'Y is allowed under conditions Z' **can't be true in general, since the conditions Z can be arbitrarily restrictive**."*（#251） |
@@ -261,3 +265,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（4/6 部）** | **同じスレッドの 4/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（5/6 部）** | **同じスレッドの 5/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（6/6 部）** | **同じスレッドの 6/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
+| 2006-11 | `license-discuss` | **観測（ZDNet の記事のスレッドから Tiemann 氏の 1 通・OSD を満たすかは承認の手続きで知る・2006-11-27）** | `2006-11-license-discuss-zdnet-attribution-tiemann-only-way-to-know-osd-observed.txt` |

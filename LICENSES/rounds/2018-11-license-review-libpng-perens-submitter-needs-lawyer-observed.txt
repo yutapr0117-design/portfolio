@@ -1,0 +1,77 @@
+Source: OSI license-review public archive, 2018-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-November.txt=2026-10-24T12:27:42Z
+Messages: 1 selected from 13 subject-filter matches.
+Subject-filter: literal "libpng license, version 2.0"
+Selected-subjects: ["For Approval: libpng license, version 2.0"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Mon Nov  5 23:12:34 2018
+From: bruce at perens.com (Bruce Perens)
+Date: Mon, 5 Nov 2018 15:12:34 -0800
+Subject: [License-review] For Approval: libpng license, version 2.0
+In-Reply-To: <2D52F7EE739F8542A700CAB96276B5198A4C65A0@FMSMSX108.amr.corp.intel.com>
+References: <CAAoVtZyeH+oT9p_iJk6BKpd--iWXsMzAKmhwa0dD3k2OJjZ96g@mail.gmail.com>
+ <CAKHykesmPVTDuf7yYPqFXmf3REmrmM1X2RtOHLwcXT-cmpPb=w@mail.gmail.com>
+ <2D52F7EE739F8542A700CAB96276B5198A4C5C20@FMSMSX108.amr.corp.intel.com>
+ <CAD2gp_Rr8iV5AU4stguw0j1MyLHQLodvQ+Wzqg7dHqs5371Luw@mail.gmail.com>
+ <2D52F7EE739F8542A700CAB96276B5198A4C65A0@FMSMSX108.amr.corp.intel.com>
+Message-ID: <CAK2MWOsvc0uxAgSYb7M0yGZbV2HkyM4K-PNPbHOCz6MjsxNYeA@mail.gmail.com>
+
+IMO the submitter needs a lawyer, and we're not it. The main question they
+need to work out with the attorney is how they handle past developer's
+rights. I suggest that they get approval from past developers and/or their
+estates, publish for opposition to cover the people they don't have
+explicit approval from, and change to some already-accepted and coherent
+license. Having done that, their best path would probably be to choose one
+approved license, and make everyone's lives easier. Getting this sort of
+support from SFLC or SFC is a good suggestion, but acceptance by those
+groups tends to take a long time. Finding other pro-bono help might be
+appropriate.
+
+    Thanks
+
+    Bruce
+
+On Mon, Nov 5, 2018 at 12:12 PM Smith, McCoy <mccoy.smith at intel.com> wrote:
+
+>
+>
+>
+>
+> *>>From:* License-review [mailto:
+> license-review-bounces at lists.opensource.org] *On Behalf Of *John Cowan
+> *>>Sent:* Monday, November 5, 2018 10:27 AM
+> *>>To:* License submissions for OSI review <
+> license-review at lists.opensource.org>
+> *>>Cc:* henrik.ingo at avoinelama.fi
+> *>>Subject:* Re: [License-review] For Approval: libpng license, version
+> 2.0
+>
+>
+>
+>
+>
+> >>When I looked at the Python license tangle, which was many years ago, I
+> concluded that only the most recent license was actually applicable, and
+> that the other licenses were inert but could not be removed because they
+> themselves said they could not be, like so many DNA viruses -- they get
+> copied when Python is but have no >>function at all.
+>
+>
+>
+> If that is true in this case, then this isn?t really a request for an
+> approval of a license, it is a request for an approval of header
+> formatting.  The license he wants to use here, Boost, is already approved.
+> _______________________________________________
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20181105/2ea0522d/attachment.html>
+

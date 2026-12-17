@@ -1,0 +1,88 @@
+Source: OSI license-discuss public archive, 2007-May.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2007-May.txt=2026-11-07T05:13:25Z
+Messages: 1 selected from 8 subject-filter matches.
+Subject-filter: literal "Educational Community License 1.0"
+Selected-subjects: ["For Approval: Educational Community License 1.0"]
+Senders: Brian Behlendorf
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From brian at collab.net  Tue May  8 16:20:39 2007
+From: brian at collab.net (Brian Behlendorf)
+Date: Tue, 8 May 2007 09:20:39 -0700 (PDT)
+Subject: For Approval: Educational Community License 1.0
+In-Reply-To: <3DC503B8-AFC9-440F-A417-B498454354CD@rsmart.com>
+References: <20070419143553.GK1262@mercury.ccil.org>
+ <B07D8F16-BA9F-4E5F-A069-510EF88993D5@rsmart.com> <alpine.DEB.0.82.0704301232060.8968@pez2>
+ <09514D5A-6EE5-47EE-91AE-D35B9C9F270D@rsmart.com> <alpine.DEB.0.82.0705011014510.5740@pez2>
+ <3DC503B8-AFC9-440F-A417-B498454354CD@rsmart.com>
+Message-ID: <alpine.DEB.0.82.0705080909070.5616@pez2>
+
+On Mon, 7 May 2007, Christopher D. Coppola wrote:
+> I'm curious about a comment you made...
+>
+>> I just can't wrap my head around the idea that making the scope of the
+>> patent rights less clear for recipients (placing the burden on them to
+>> determine who the employers of contributors are, and whether the
+>> contributions were on the clock or off, etc) is an improvement that merits
+>> certification as a new open source license -
+>
+> It seems to me that with ECL 2.0 we're making the situation much more clear.
+
+I meant in comparison to the Apache license, and being able to consult a 
+public list of contributors to an Apache-licensed project.
+
+> Today it's anyone's guess whether or not any given patent held by the 
+> individual contributor or institution might be licensed. ECL 1.0 makes no 
+> such claims and we're unsuccessful getting full compliance on the inbound 
+> (contribution agreement side because of this hang-up with many of the 
+> universities involved)...
+
+Which certainly is not an unfamiliar story - there's a similar reaction
+when corporations first look at the Apache contributor agreement.  At some
+point they realize that their own use of the technology typically vastly
+outsizes their potential contributions, and that they get a whole lot of
+quid for comparatively little quo, and can scope that quo further through 
+the contributor agreement.
+
+> with ECL 2.0 and the accompanying contribution agreements we make it 
+> clear on the outbound side (ECL 2.0) that patents are licensed for the 
+> scope of work intended to be contributed. We consider this a big step in 
+> the right direction. That said, we're eager to simply adopt the Apache 
+> license without modifications and we'll be working toward this as a next 
+> step.
+
+That's great!
+
+> Keep in mind that what we're requesting isn't a new license--it's a 
+> replacement, and it's really not intended for general use.
+
+The problem with that thinking is that one goal for Open Source licenses 
+and software is the creation of a software commons from which other 
+projects can draw, regardless of purpose or origin.  If you come up with a 
+cool new end-user-friendly collaborative document editing tool, a license 
+with subtle incompatibilities (even OSI-licensed) will tend to inhibit the 
+kinds of external contributions that could really make a difference.
+
+> Our license falls into the Special Purpose category because at present 
+> we clearly have some unique challenges as a community.
+
+I don't see what you've suggested as being unique to the educational field 
+- lots of large companies claim that it's impossible for them to keep 
+track of their own IP, at first.  Lots of them have complex R&D projects 
+that bind the resulting IP to exclusive licensing arrangements.  That this 
+is happening in academia is a result of the game-theory disaster that 
+patent precedents and Bayh-Dole created - there's a mad rush to patent as 
+much as possible, and then exclusively license to generate revenue for the 
+campus.  I'm not unsympathetic to the needs of universities for funding, 
+but if they're going to become arms of corporate R&D departments, then 
+being able to keep track of the IP they create and keep their own 
+developers appraised of such seems like the least one can ask for - or at 
+the very least, to consider a contributor agreement that provides the 
+scoping they feel they need.
+
+ 	Brian
+
+
+

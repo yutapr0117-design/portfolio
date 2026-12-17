@@ -1,0 +1,94 @@
+Source: OSI license-review public archive, 2015-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2015-July.txt=2026-10-24T12:28:14Z
+Messages: 1 selected from 9 subject-filter matches.
+Subject-filter: literal "TOPPERS License"
+Selected-subjects: ["For Legacy Approval: TOPPERS License"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon at webmink.com  Thu Jul  9 11:53:40 2015
+From: simon at webmink.com (Simon Phipps)
+Date: Thu, 9 Jul 2015 12:53:40 +0100
+Subject: [License-review] For Legacy Approval: TOPPERS License
+In-Reply-To: <559C2A85.5050605@ertl.jp>
+References: <55787063.6000003@ertl.jp>
+ <7b4598460a8f358af83cb5eadf51f3f7.squirrel@www.ccil.org>
+ <5579B7CF.6080801@ertl.jp>
+ <CAKHyketcnK4Y7iN7gk6xuqQSaQ4XKrW0rUO-QX+_BZUtdhOmFg@mail.gmail.com>
+ <CAEEOspHPnBrmqDRjXF9gRN9yk8N3izeYv7_7WaBSw06ewYhqYA@mail.gmail.com>
+ <57fc9851ebe0dcbacff2e694f582f1f7.squirrel@www.ccil.org>
+ <557C6062.6070801@ertl.jp>
+ <5594BC79.30008@ertl.jp> <55953367.3050905@piana.eu>
+ <559C2A85.5050605@ertl.jp>
+Message-ID: <CAF4JVJBjT8BoEcR_8S_tSV_KL3LtH9MG9w8bYnTKh8_rRnR+SQ@mail.gmail.com>
+
+Hi there Yutaka,
+
+On Tue, Jul 7, 2015 at 8:37 PM, Yutaka MATSUBARA <yutaka at ertl.jp> wrote:
+
+> Hello Carlo,
+>
+>      (a) The above copyright notice, this use conditions, and the
+>>>         disclaimer shown below must be shown without modification in
+>>>         the document provided with the redistributed software, such as
+>>>         the user manual.
+>>>
+>>
+>> The example is clear, but why is it not sufficient to accompany any
+>> distribution in such a form with a copy of the license itself?
+>>
+>
+> The form with a copy of the license itself meets (a) clearly.
+> Do you have a concern?
+>
+>
+>>     (b) How the software is to be redistributed must be reported to the
+>>>         TOPPERS Project according to the procedure described
+>>>         separately.
+>>>
+>>
+>> If this was the only option available, this would make the entire
+>> license strikingly non-compliant, IMHO. In addition, reference to a
+>> specific project ought to be omitted, otherwise the license would
+>> practically be limited to a single use -- a one-way free ticket to
+>> proliferation.
+>>
+> > I would advocate that, because the condition under b) is non-compliant,
+> > it should be removed for the license to be approved.
+>
+> I think that if a user can do (b), then the user can do (a) as well.
+> What kinds of situations do you imagine?
+>
+
+I am still concerned that the license could result in situations where a
+developer is unable to ensure a document is included with the software they
+are distributing (imagine a portion of the code is excerpted and used in an
+embedded function in a hardware component used for constructing other
+products). In this event, (b) would be the only option and it is clearly
+not OSD compliant. As such I don't believe the license as a whole can be
+OSD compliant.
+
+Remember, open source code is frequently excerpted outside the scope of the
+original project, even if you are not aiming for that. In addition, OSI
+approves licenses for general use not just for your use.
+
+
+>
+> Several licences including names of specific projects/companies have been
+> already approved. I think that these licences seem to be limited to use
+> cases. What differences between these licenses and TOPPERS license do you
+> see?
+>
+
+Indeed, licenses were historically approved with specific names in them.
+Since the anti-proliferation discussions OSI hosted nearly a decade ago, we
+have been avoiding new licenses that refer to specific projects. The
+license should be genericised for anyone to use before being approved.
+
+S.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20150709/46a8cbdd/attachment.html>
+

@@ -55,6 +55,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-08 | `license-discuss` | **観測（Fontana 氏・CC0 は権利の帰属を前提にする・1 通・2017-08-28）** | `2017-08-license-discuss-nosa-copyfraud-fontana-cc0-observed.txt` |
 | 2019-02 | `license-review` | **観測（"For Approval: Twente License" から 4 通・プライバシーと人権の条件を利用に課して OSD 6 で退けられた）** | `2019-02-license-review-twente-license-observed.txt` |
 | 2015-07〜08 | `license-review` | **観測（"Request for approval of the Non-Coercive Copyleft Licence (NCCL) 1.0" から 4 通・本文を添えずに配ることへの懸念、同意を求めない形、誰も賛成せず 18 日で「却下」）** | `2015-07-and-08-license-review-nccl-observed.txt` |
+| 2015-07 | `license-review` | **観測（TOPPERS から Phipps 氏の 1 通・一般の用途・汎用の形・2015-07-09）** | `2015-07-license-review-toppers-phipps-general-use-genericised-observed.txt` |
 | 2017-04・2019-08 | `license-review` / `license-discuss` | **観測（BSD+Patent の承認の告知と "Fact-gathering on OSI-approved licenses" から 5 通・分類は当面「特別な目的」、承認しない処分は却下に等しいと言え、CC0 の取り下げを「却下」と呼んだ委員）** | `2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt` |
 | 2013-04〜06 | `license-review` | **観測（"Comment on MOSL and similar licenses" とその枝から 6 通・法的な助言なしの起草、支持者と採用を求める案への反対、OSD に適合しても退ける裁量、却下の 3 理由）** | `2013-04-to-06-license-review-mosl-legal-review-and-approval-bar-observed.txt` |
 | 2013-05 | `license-discuss` | **観測（Fogel 氏の 1 通・新しいライセンスを作ることは強く勧めない）** | `2013-05-license-discuss-akshar-fogel-discourage-observed.txt` |
@@ -79,6 +80,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-10 | `license-review` | **観測（Phipps 氏の 1 通・指摘が改訂版で扱われていないので理事会は判断を延ばした）** | `2018-10-license-review-cfsl-phipps-postponed-observed.txt` |
 | 2018-10 | `license-review` | **観測（Fontana 氏・SPDX の一覧は承認でない・1 通・2018-10-16）** | `2018-10-license-review-rename-fpl-0bsd-fontana-spdx-observed.txt` |
 | 2018-10 | `license-review` | **観測（Fontana 氏・CC0 の取り下げと、名の先行の使用・1 通・2018-10-16）** | `2018-10-license-review-rename-fpl-0bsd-fontana-cc0-name-observed.txt` |
+| 2018-10 | `license-review` | **観測（SSPL v1 から Kuhn 氏の 1 通・公開の起草の手続き・2018-10-16）** | `2018-10-license-review-sspl-kuhn-public-drafting-process-observed.txt` |
 | 2019-06 | `license-discuss` | **観測（"Copyright on APIs" から 2 通・在るか分からない権利を主張すること、名指すことが権利の拡張の例になること）** | `2019-06-license-discuss-api-copyright-claiming-rights-observed.txt` |
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL の審査で Berkus 氏が条ごとに付けた所見の 1 通・迂回を禁じる法には政府の行為の例外が要るか）** | `2019-08-license-review-cal-anti-circumvention-exemption-observed.txt` |
@@ -94,7 +96,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2016-12 | `license-discuss` | **観測（React の別ファイルの特許許諾と、CC0 に添える特許の文言・4 通）** | `2016-12-license-discuss-react-patents-and-cc0-patent-language-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React のライセンスの会話から 1 通・Mitchell 氏 2016-12-02・すべての知的財産を名指すライセンスは無い）** | `2016-12-license-discuss-react-mitchell-all-ip-by-name-observed.txt` |
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |
+| 2018-11 | `license-review` | **観測（libpng 2.0 から Perens 氏の 1 通・提出者には法律家が要る・2018-11-05）** | `2018-11-license-review-libpng-perens-submitter-needs-lawyer-observed.txt` |
 | 2017-01〜04 | `license-discuss` | **観測（人気の一覧の作り方の提案と返信・3 通）** | `2017-01-to-04-license-discuss-systematic-approach-popular-licenses-observed.txt` |
+| 2017-01 | `license-review` | **観測（NOSA 2.0 から Smith 氏の 1 通・明示の特許の許諾・2017-01-09）** | `2017-01-license-review-nosa-2-0-smith-express-patent-license-new-licenses-observed.txt` |
 | 2016-08〜2017-03 | `license-discuss` | **観測（ARL OSL の議論から引いた 21 通・1/2 部）** | `2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt` |
 | 2016-08 | `license-discuss` | **観測（"U.S. Army Research Laboratory Open Source License (ARL OSL)" から 1 通・Fontana 氏 2016-08-20）** | `2016-08-license-discuss-arl-fontana-nosa-too-complex-observed.txt` |
 | 2016-08〜2017-03 | `license-discuss` | **観測（ARL OSL の議論から引いた 21 通・2/2 部）** | `2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-2of2.txt` |
@@ -122,6 +126,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-06 | `license-review` | **観測（Perens 氏の「提出者への注意書き」1 通・効果の重複は判例の新しい展開か明白な法的欠陥のためでなければ受け入れない、法律家なしでは裁判所での実行のされ方が分からない）** | `2018-06-license-review-perens-notes-for-submitters-observed.txt` |
 | 2018-06 | `license-review` | **観測（NOSA 2.0 の会話から 2 通・作品全体に許諾する、プログラムの一部は機械の仕事、許諾は 1 つに統合された文書で）** | `2018-06-license-review-nosa-whole-work-machine-portions-observed.txt` |
 | 2018-06 | `license-review` | **観測（Perens 氏の 1 通・法に不慣れな開発者と、下級審が献呈と見た例・2018-06-12）** | `2018-06-license-review-notes-for-submitters-perens-law-naive-developer-observed.txt` |
+| 2018-06 | `license-review` | **観測（YetiForce から Perens 氏の 1 通・法律家なしの提出を勧めない・2018-06-14）** | `2018-06-license-review-yetiforce-perens-do-not-submit-without-lawyer-observed.txt` |
 | 2014-05-04 | `license-discuss`（観測）| **Karl Fogel 氏の 1 通 → 観測保存** | *"would certify PD *when accompanied by* a particular patent non-assertion text"*。§3 と §8.6 の組み合わせに近い形への発言で、ドシエに記録が無かった |
 | 2017-10-26 | `license-discuss`（観測）| **Christopher Sean Morrison 氏の 1 通 → 観測保存** | *"something close to public domain yet still addressing indemnification and contributor patent grants"*。受益者が少ないという反論（#284）に当たる需要の記述で、採用の実績ではない |
 | 2017-10 | `license-review` | **観測（License Zero Reciprocal の審査から 1 通・Berkus 氏 2017-10-24・確かな利用者の無いライセンスは承認したくない）** | `2017-10-license-review-lzrpl-berkus-no-confirmed-users-observed.txt` |
