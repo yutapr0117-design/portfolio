@@ -693,8 +693,8 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
     * Sections 2.1 and 2.2: a right the Dedicator has under a licence is outside
       the surrender and the waiver, and the licence in Section 2.2 reaches it
       only as far as the Dedicator may grant it, when Section 2.2 first reaches
-      it, without breaching an obligation to, or incurring a payment to, another
-      person (trial T425). (+52 words.)
+      it or at any later time, without breaching an obligation to, or incurring
+      a payment to, another person (trial T425). (+52 words.)
 
     * Section 1.1; Section 1.2; Section 1.4; Section 1.5; Section 1.6; Section
       1.12; Section 2.1; Section 2.2; Section 2.4; Section 2.5(a); Section 2.6;
@@ -704,5 +704,11 @@ ACD-1.6 -- CHANGES FROM ACD-1.5 (DRAFT). Not part of the Dedication.
       notice in Section 10.1: wording is shortened, without change of effect
       (trials T388 to T427, 28 of them). (-164 words.)
 
-    * ACD-1.5: 3479 words, 52 clauses. This draft: 5390 words, 55 clauses.
+    * Section 2.2: the licence reaches what the Dedicator may grant, under a
+      right it has under a licence, at any time after Section 2.2 first reaches
+      that right, and not only at that first time, so that a later consent of
+      the person who granted the licence widens it as it would for a patent
+      claim under Section 1.7 (trial T443). (+5 words.)
+
+    * ACD-1.5: 3479 words, 52 clauses. This draft: 5395 words, 55 clauses.
       Both are counted from the title, below the separator line.
