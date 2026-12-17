@@ -1,0 +1,97 @@
+Source: OSI license-review public archive, 2018-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-October.txt=2026-10-24T12:26:12Z
+Messages: 1 selected from 58 subject-filter matches.
+Subject-filter: literal "Please rename \"Free Public License-1.0.0\" to 0BSD."
+Selected-subjects: ["Please rename \"Free Public License-1.0.0\" to 0BSD."]
+Senders: Richard Fontana
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From richard.fontana at opensource.org  Tue Oct 16 21:50:06 2018
+From: richard.fontana at opensource.org (Richard Fontana)
+Date: Tue, 16 Oct 2018 17:50:06 -0400
+Subject: [License-review] Please rename "Free Public License-1.0.0" to
+ 0BSD.
+In-Reply-To: <6e25517c-7e17-63e3-2730-b3272e4a8c62@landley.net>
+References: <mailman.247.1538106776.14196.license-review_lists.opensource.org@lists.opensource.org>
+ <64B2CCCA-1031-4603-94E5-6A1F306527EF@mac.com>
+ <142e2648-6eee-7319-89df-4ba2ca6744d4@landley.net>
+ <20181009233914.GB18719@bluenote.lan>
+ <c0dc03fd-5f08-19b2-9bcf-1d494d97f858@landley.net>
+ <CAK2MWOvAjdC5YtsESGFASp-1qOSZ6yLpP12bJkrd8+3j-r8WEA@mail.gmail.com>
+ <20181015201214.GA8111@bluenote>
+ <280dc105-cc33-50fc-78b0-a7ab986d1e66@landley.net>
+ <20181016032619.GA13424@bluenote>
+ <6e25517c-7e17-63e3-2730-b3272e4a8c62@landley.net>
+Message-ID: <20181016215006.GB10594@bluenote>
+
+On Tue, Oct 16, 2018 at 03:01:52PM -0500, Rob Landley wrote:
+
+> When you were trying to convince SPDX to change its mind in 2015 (because you
+> couldn't change yours), you said your official policy was to be compatible with
+> SPDX. That implies you'd use what SPDX already says. I'm happy with that.
+
+Let me attempt to address some of this. 
+
+First, OSI and SPDX have very different purposes. You seem to think
+that OSI decided in ~2005 that license proliferation was a bad thing
+(true), stopped approving licenses (not true, though it probably
+entered a long period of intentional resistance to new approvals), and
+SPDX was formed to take up the slack (not at all true).
+
+SPDX is not a license certification or license recognition
+authority. It does not vet or approve licenses.
+
+SPDX is first a standard for sharing data about software licenses (and
+a working group for developing that standard). An important
+side-activity (in some ways the most visible and unquestionably the
+most successful aspect of SPDX so far) is its designation of standard
+long and short identifiers for a set of a few hundred licenses. Those
+licenses are a superset of the set of licenses that have been approved
+by OSI. Inclusion of a license in the SPDX identifier list does not
+signify approval. It signifies that someone asked the SPDX legal group
+to add an identifier for a given license -- as you did with what ended
+up being given SPDX short identifier 0BSD -- and the SPDX group
+agreed.
+
+Now, as for "official policy was to be compatible with SPDX": My
+secondhand understanding is as follows: Sometime not too long before
+mid-2013, representatives of the SPDX group and OSI appear to have
+agreed to something like the following: (a) SPDX would make an effort
+to distinguish OSI-approved licenses from other licenses in the
+license identifier lists; (b) SPDX and OSI would coordinate such that
+if OSI approved a new license, SPDX would be given notice so that it
+could designate identifiers for the new license; and (c) OSI would
+endeavor to promote the SPDX identifiers on the OSI website.
+
+It is possible that (b) came later, and it is possible that (c) was
+more specific than I am suggesting. (If Jilayne Lovejoy is on this
+list she'd know.) There had been a partial effort to reform OSI
+license page URLs so that the URL would make use of the SPDX short
+identifier. 
+
+When I got appointed to the OSI board and got somewhat interested in
+license approvals and in the way licenses were organized and presented
+on the OSI website, a few things became clear to me. First, the SPDX
+"long identifiers" should generally not be promoted by OSI because in
+many cases they deviate significantly from longstanding traditional
+names by which particular licenses are or have been known. I'm not
+sure OSI was actually promoting them. In any case the SPDX long names
+see little to no real world use as far as I can tell, in contrast to
+the short identifiers which have been remarkably successful [though
+perhaps in a way that the SPDX group did not really intend].
+
+Second, the attempt to use SPDX short identifiers in URLs was not
+practical in some cases, because a "short" identifier might actually
+be relatively lengthy and cumbersome compared to the actual or likely
+common-reference name of the license, or might be typographically
+problematic.
+
+Anyway, there was no policy to be "compatible" with SPDX beyond more
+or less what I've described above. 
+
+Richard
+
+
+
