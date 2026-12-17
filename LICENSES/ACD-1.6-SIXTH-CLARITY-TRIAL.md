@@ -342,6 +342,20 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **採らない**（議題 123・C: *statutory limitations* が出訴期限と読める・*other persons'* が議題 126 の理由の錨を落とす（ドシエ））—— main のまま
 
+### §243 の追試（§6.1・§6.2・未採決）
+
+T409 で出訴期限とも読めた表現を避け、法が何を制限するかを明記する。出所を説明する文も短くする。
+
+- **照合する例**　利用者が頒布後の消尽を主張し、製作者と出所を事実どおりに示すとき、出訴期限や商標権の付与に読み替えられないか。
+- **測定**　議題 123 反映後の草案で 33 → 20 語（置換部分のみ、全文 −13 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "6.1", "old": "and does not displace an exception or limitation that a statute places on a right, or the exhaustion of a right.", "new": "and preserves exceptions and limits imposed by statute on rights, and exhaustion of rights."},
+  {"clause": "6.2", "old": "what the Work is, where it came from, and who made it.", "new": "the Work's identity, origin, and creator."}
+]
+```
+
 ## 244. T410 —— 6.3 を詰める（-5）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
