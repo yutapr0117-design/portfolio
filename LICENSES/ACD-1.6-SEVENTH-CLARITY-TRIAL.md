@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 288. T454 —— §9.1・§9.2 を詰める（−7）｜解釈規則の適用除外と法域ごとの最小修正（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"and impose the least obligation upon You that its words allow. Among possible readings as to Covered Material, the one giving You more prevails."* → 後 *"and impose the least obligation upon You that its words allow. For Covered Material, the reading giving You more prevails."*
+- 前 *"is, where lawful, reformed there as little as necessary for validity and enforceability while preserving its purpose. Reformation narrows Your permissions only as that jurisdiction requires. If it cannot be reformed, it is treated as severed there only. The remainder continues in full force everywhere."* → 後 *"is, where lawful, minimally reformed there for validity and enforceability while preserving its purpose. Reformation narrows Your permissions only as that jurisdiction requires. If it cannot be reformed, it is treated as severed there only. The remainder continues in full force everywhere."*
+
+**詰め直し**　複数の読みの比較を一文で表し、有効性と執行可能性を回復する修正量を副詞で示す。置換部分は 69 → 62 語。
+
+- **掛かり先**　一つの法域で独立した一部分だけが執行不能になった場合、当該法域に限って必要最小限に修正し、修正不能ならその部分を分離できるか。
+- **先行の反例**　T415・T416 を起点に、議題116 の訂正で明記された §8 への適用除外と、献呈者・§7.2 の被拘束者としての立場に関する除外は維持する。
+- **逆側**　minimally が必要最小限を指し、目的維持・当該法域が要する限度・他の部分と法域での存続がすべて残るかを確認する。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
