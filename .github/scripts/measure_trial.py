@@ -186,6 +186,13 @@ def report(before: Path, after: Path, source: Path | None = None) -> str:
     par = new_asymmetries(before.read_text(encoding="utf-8"), after.read_text(encoding="utf-8"))
     out.append(f"# 試作が持ち込んだ、同じ列を持つ条の組の片落ち: {len(par)}"
                + ("" if not par else " —— " + " / ".join(f"§{a} ⇄ §{b}「{x[:40]}」/「{y[:40]}」" for a, b, x, y in par[:4])))
+    # 1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・2026-12-17・Hermes の issue 8995 が PR 8969 の 10.1 で見つけた型):
+    # 詰めでカンマや 2 つ目の関係詞・限定詞が落ちると、まとまりが 2 通りに割れる。試作が新しく持ち込んだものだけ
+    from scan_draft_ambiguity import mixed_coordination_hits
+    _mc_before = {" ".join(c.split()) for _, c in mixed_coordination_hits(b)}
+    mc = [(k, c) for k, c in mixed_coordination_hits(a) if " ".join(c.split()) not in _mc_before]
+    out.append(f"# 試作が持ち込んだ、1 つの句の中の X and Y or Z (掛かりが割れる): {len(mc)}"
+               + ("" if not mc else " —— " + " / ".join(f"§{k}「{c[-70:]}」" for k, c in mc[:4])))
     integ = _run([str(SCRIPTS / "scan_draft_integrity.py"), "--compare", str(before), str(after)])
     out += [ln for ln in integ.splitlines() if ln.startswith(("# 候補", "# 判定", "# 増えた", "  - "))]
     return "\n".join(out)

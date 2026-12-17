@@ -37,6 +37,9 @@
   (r) 否定の条件が "X or Y" に掛かる所 —— "Where … does not permit the exclusion or limitation …" は「どちらも許さない場合」と
       「片方を許さない場合」に割れ、条件の真偽が場面で変わる (2026-11-20・1c の 4 巡目・T126 の §14.2)。条件の句 (Where / If /
       Unless / To the extent / So far as) の中に否定と or / nor が在るものを出す。"whether or not" は数えない。
+  (u) 1 つの句の中の "X and Y or Z" —— 区切りの無い句で and と or が混ざると、(X and Y) or Z と X and (Y or Z) に割れる
+      (2026-12-17・Hermes の issue 8995: PR 8969 の 10.1 *name and version or the identifier* で、識別子だけの通知が適用の道から
+      外れる読みが立った)。限定詞・否定・動詞を含む中の項、whether / either / both の後、前置詞の繰り返しは数えない。
 
 **--law** (2026-11-16・50 の方法の (a)): 条ごとに「法に頼る句」(to the extent / applicable law / where … permits /
 in a jurisdiction / held invalid / takes effect / is not / does not …) を抜き、5 人の帯 (1c §1〜4・30 §5〜7・50 §8〜10・
@@ -249,6 +252,60 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
             c = m.group(1)
             if re.search(r"\b(?:not|no|neither|never|without|cannot)\b", c, re.I) and re.search(r"\b(?:or|nor)\b", c, re.I):
                 out.append((k, c))
+    return out
+
+
+# (u) の中の項に在ると、or (and) がその名詞句・動詞句の内側で結ぶと示す語 (限定詞・否定・前置詞の to/by・動詞)。項の頭だけでなく
+# 途中も見る: *extract and re-utilise the whole or any substantial part* (1.0〜1.4 の 7.2) は or が *the whole* の内側で結ぶ。
+_GROUPING_WORD = re.compile(r"\b(?:any|the|a|an|each|every|not|to|by|otherwise|its|their|his|her|all|no|such|that|this|those|"
+                            r"these|is|are|was|does|do|has|have)\b", re.I)
+_WORD = r"[\w'’-]+"
+
+
+def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
+    """(u) 区切り (カンマ・セミコロン・括弧・引用符) の無い 1 つの句の中の *X and Y or Z* / *X or Y and Z* —— (X and Y) or Z か
+    X and (Y or Z) かで掛かりが割れる (2026-12-17・Hermes の issue 8995: PR 8969 が 10.1 を *name and version or the identifier*
+    へ詰め、識別子だけの通知 (SPDX の 1 行) が適用の道から外れる読みが立った。main の形はカンマと 2 つ目の *that bears* で道を
+    分けていた)。読む候補であって欠陥の証拠ではない。次の形は、語がまとまりを閉じるので数えない: 中の項 Y が限定詞・否定・動詞を
+    含む (*and any adaptation or collection* —— or は any の内側)、句の前に whether / either / both / neither / between が在る、
+    Z が X の前の前置詞の繰り返し (*for X and Y or for Z*)。
+
+    >>> mixed_coordination_hits({'10.1': "a notice giving this Dedication's name and version or the identifier ACD-1.6, for example"})
+    [('10.1', "a notice giving this Dedication's name and version or the identifier ACD-1.6")]
+    >>> mixed_coordination_hits({'10.1': 'a notice that names this Dedication by name and version, or that bears the identifier'})
+    []
+    >>> mixed_coordination_hits({'4.3': 'the Work and any adaptation or collection containing it'})
+    []
+    >>> mixed_coordination_hits({'7.2': 'You may extract and re-utilise the whole or any substantial part'})
+    []
+    >>> mixed_coordination_hits({'5.2': 'authorises circumventing such measures and removing or altering information'})
+    [('5.2', 'authorises circumventing such measures and removing or altering information')]
+    >>> mixed_coordination_hits({'5.2': 'authorises circumventing such measures and the removal or alteration of information'})
+    []
+    >>> mixed_coordination_hits({'1.10': 'permission for text and data mining or for the development of a model'})
+    []
+    >>> mixed_coordination_hits({'2.2': 'whether copies and adaptations or neither are made'})
+    []
+    >>> mixed_coordination_hits({'2.2': 'COPIES AND ADAPTATIONS OR TRANSLATIONS'})
+    [('2.2', 'COPIES AND ADAPTATIONS OR TRANSLATIONS')]
+    """
+    out = []
+    pat = re.compile(rf"({_WORD})\s+(and|or)\s+((?:{_WORD}\s+){{0,3}}?{_WORD})\s+(and|or)\s+({_WORD})", re.I)
+    for k, v in flat.items():
+        for seg in re.split(r'[,;:()"“”]\s*|\.(?!\d)\s*', " ".join(v.split())):  # 数の点 (ACD-1.6・10.1) は区切らない
+            for m in pat.finditer(seg):
+                x, a, mid, b, z = m.groups()
+                if a.lower() == b.lower() or _GROUPING_WORD.search(mid) or re.search(r"\b(?:and|or|nor)\b", mid, re.I):
+                    continue
+                pre = seg[:m.start()]
+                if re.search(r"\b(?:whether|either|both|neither|between)\b", pre + " " + x, re.I):
+                    continue
+                preps = re.findall(r"\b(for|to|by|of|under|in|on|with|from)\b", pre + " " + x, re.I)
+                if preps and z.lower() == preps[-1].lower():
+                    continue
+                # 文脈: X の前の 40 字から、Z の後の 2 語まで
+                tail = re.match(r"(?:\s+\S+){0,2}", seg[m.end():]).group(0)
+                out.append((k, (seg[max(0, m.start() - 40):m.end()] + tail).strip()))
     return out
 
 
@@ -723,6 +780,9 @@ def main(argv: list[str]) -> int:
     # (r) 否定の条件が or の並びに掛かる (Check 468ab が 0 を保つ)
     for k, c in negated_condition_hits(flat):
         found["r"].append(f"§{k}: 「{c[:120]}」 —— 否定が or の並びの両方に掛かるか片方か")
+    # (u) 1 つの句の中の X and Y or Z (読む候補・2026-12-17 Hermes #8995)
+    for k, c in mixed_coordination_hits(flat):
+        found["u"].append(f"§{k}: 「{c[:140]}」 —— (X and Y) or Z か X and (Y or Z) か")
     # (c) 使われない定義
     for t, k in terms.items():
         uses = [c for c, v in flat.items() if c != k and re.search(r"\b" + re.escape(t) + r"s?\b", v)]
@@ -750,7 +810,8 @@ def main(argv: list[str]) -> int:
              "q": "承継人を縛ると言い直す文 (the persons Section 2.8 names) に名指されない約束",
              "s": "互いを例外として名指す 2 つの条 (except / other than as / unless … Section N.M の輪)",
              "t": "免責の例外の行為の型に当たらない肯定の約束 (will identify ほか —— 不作為の違反は免責の内に残る)",
-             "r": "否定の条件が \"X or Y\" に掛かる (両方か片方か)"}
+             "r": "否定の条件が \"X or Y\" に掛かる (両方か片方か)",
+             "u": "1 つの句の中の \"X and Y or Z\" —— (X and Y) or Z か X and (Y or Z) か"}
     for typ, name in names.items():
         xs = found.get(typ, [])
         print(f"\n## ({typ}) {name}: {len(xs)}")
