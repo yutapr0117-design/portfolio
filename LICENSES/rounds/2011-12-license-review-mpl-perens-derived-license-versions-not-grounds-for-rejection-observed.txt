@@ -1,0 +1,52 @@
+Source: OSI license-review public archive, 2011-December.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2011-December.txt=2026-11-07T05:04:04Z
+Messages: 1 selected from 11 subject-filter matches.
+Subject-filter: literal "Submitting MPL for Approval"
+Selected-subjects: ["Submitting MPL for Approval"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Fri Dec  9 04:00:16 2011
+From: bruce at perens.com (Bruce Perens)
+Date: Thu, 08 Dec 2011 20:00:16 -0800
+Subject: [License-review] Submitting MPL for Approval
+In-Reply-To: <87pqfycsmt.fsf@red-bean.com>
+References: <CAFPTOkWjcmxkmDfEkOW-UvXDT4nNQu1Ui_gcUgsc9uhrhW1b8g@mail.gmail.com>
+	<87pqfycsmt.fsf@red-bean.com>
+Message-ID: <4EE187D0.1000105@perens.com>
+
+Sigh. This makes it all too easy for people to make derived versions of 
+the license, and thus it drives license proliferation. This is not 
+grounds for rejection of the license.
+
+A lot of the 69 licenses currently on the approved list are derivative 
+of older Mozilla text.
+
+     Bruce
+
+On 12/08/2011 07:48 PM, Karl Fogel wrote:
+> 10.3. Modified Versions
+> >
+> >If you create software not governed by this License, and you want to
+> >create a new license for such software, you may create and use a
+> >modified version of this License if you rename the license and remove
+> >any references to the name of the license steward (except to note that
+> >such modified license differs from this License).
+
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: bruce.vcf
+Type: text/x-vcard
+Size: 266 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20111208/02c4c072/attachment.vcf>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 4447 bytes
+Desc: S/MIME Cryptographic Signature
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20111208/02c4c072/attachment.p7s>
+

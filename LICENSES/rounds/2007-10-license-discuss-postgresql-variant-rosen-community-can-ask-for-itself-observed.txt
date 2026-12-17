@@ -1,0 +1,52 @@
+Source: OSI license-discuss public archive, 2007-October.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2007-October.txt=2026-11-07T05:12:58Z
+Messages: 1 selected from 36 subject-filter matches.
+Subject-filter: literal "PostgreSQL Variant"
+Selected-subjects: ["For Approval: BSD License, PostgreSQL Variant"]
+Senders: Lawrence Rosen
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Thu Oct 11 00:15:23 2007
+From: lrosen at rosenlaw.com (Lawrence Rosen)
+Date: Wed, 10 Oct 2007 17:15:23 -0700
+Subject: For Approval: BSD License, PostgreSQL Variant
+In-Reply-To: <f5cca7ed0710101629s50d7c93aye20e46019d5d3dc6@mail.gmail.com>
+References: <f5cca7ed0710101629s50d7c93aye20e46019d5d3dc6@mail.gmail.com>
+Message-ID: <00df01c80b9b$d1a2c140$6401a8c0@LROSENTOSHIBA>
+
+The "BSD License, PostgreSQL Variant" is obviously OSD-compliant and could
+be approved on that basis. But given that there is a vibrant PostgreSQL
+community that can ask for themselves, why is Chris Travers doing it for
+them?
+
+Furthermore, when the PostgreSQL community actually considers submitting a
+license for approval, they may find it to be a good time to consider a
+better licensing solution altogether. They could elect to use a more robust,
+or at least a more popular, open source license for their next release of
+PostgreSQL. That won't affect past releases of the software, of course, and
+it won't affect the individual licenses already covering PostgreSQL
+components, but I don't know any reason why the PostgreSQL community
+couldn't distribute its entire newest release under a better license given
+that the old PostgreSQL license seems to permit that very thing. All they
+must continue to do is to make sure that the old license text is copied in
+each copy of the software.
+
+That's a better way to avoid license proliferation, and it encourages
+PostgreSQL to reconsider their alternatives in light of the latest licensing
+technology available to replace their variant of the BSD license.
+
+/Larry
+
+Lawrence Rosen
+Rosenlaw & Einschlag, a technology law firm (www.rosenlaw.com)
+3001 King Ranch Road, Ukiah, CA 95482
+707-485-1242 * cell: 707-478-8932 * fax: 707-485-1243
+Skype: LawrenceRosen
+Author of "Open Source Licensing: Software Freedom and 
+                Intellectual Property Law" (Prentice Hall 2004)
+
+
+
+
