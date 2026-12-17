@@ -878,6 +878,12 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        when that Contribution was first included or submitted (item 1.6-92). The
        same in effect as intended; the words name which Contribution is meant.
 
+   1.6-95. Section 2.3 pairs subject matter in each of the Dedicator's
+       Contributions with the material that Contribution was submitted for
+       inclusion in, as it stood at that Contribution's time; the Dedicator's
+       Contributions combined with one another remain within the Work alone
+       (item 1.6-94).
+
   Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md).
 

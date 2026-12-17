@@ -316,5 +316,9 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.28 *the Contribution* の先行詞（議題 122・本文 28）
 
-- §2.3（T386） | 別の読み: 同じ献呈者の寄与が 2 つあると時点と提出先が割れる／他人の寄与まで含む | 一意 | 根拠: *"for each of the Dedicator's Contributions"*・*"when that Contribution was first included in it"*
+- §2.3（T386） | 別の読み: 同じ献呈者の寄与が 2 つあると時点と提出先が割れる／他人の寄与まで含む | 一意 | 根拠: （T387 より前の語）*"for each of the Dedicator's Contributions"*・*"when that Contribution was first included in it"* —— **2026-12-17: この根拠の前の語は議題 124 の T387 で改まった（今の根拠は 19.29 の T387 の行 —— 組む側を寄与ごとに対にした）**
+
+### 19.29 組む側の対（議題 124・本文 28）
+
+- §2.3（T387） | 別の読み: 寄与 P の中身を後の寄与 Q の時点の相手（他人の F を含む）と組む／献呈者の寄与どうしの組み合わせを外す | 一意 | 根拠: *"with which subject matter in each of the Dedicator's Contributions is combined"*・(a) の *"alone"*
 

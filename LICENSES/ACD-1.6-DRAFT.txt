@@ -201,11 +201,11 @@ Short identifier: ACD-1.6
             the Work was processed, or was the starting point for what was made.
 
        Where the Dedicator applies this Dedication to the Work only as Section
-       10.4 states, the only material in paragraph (a) is, for each of the
-       Dedicator's Contributions, the material it was submitted for inclusion
-       in, taken as it stood when that Contribution was first included in it or,
-       if that Contribution was never included in it, when that Contribution was
-       submitted.
+       10.4 states, the only material in paragraph (a) with which subject matter
+       in each of the Dedicator's Contributions is combined is the material that
+       Contribution was submitted for inclusion in, taken as it stood when that
+       Contribution was first included in it or, if that Contribution was never
+       included in it, when that Contribution was submitted.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable,
