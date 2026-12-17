@@ -316,6 +316,19 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **本文の反例（26cfb7・2026-12-17）**: (1) main の *"a holder of a right in it, or terms of its use"* は列の 4 つ目（利用条件）をカンマで切っていた。詰めた *"any holder of rights in it or its terms of use"* では *its terms of use* が *rights in* の目的語にも読める（「Work か利用条件に権利を持つ者」）—— その読みでは利用条件を示す情報が列から落ち、その削除・改変の授権と 5.2 末の放棄が届かない。型 (u) の機械の照らしは *X or Y* の 2 項なので拾わない。(2) *"It excludes alterations …"* の *It* は直前の *this authorisation* と読むのが自然だが、main の括弧は情報の改変だけを外していた —— 詰めた形も *alterations* が情報の改変に限ると読めるので割れは弱い。推し: (1) が立つので、この節は詰めの全体を採らず、採るなら *"…its author, any holder of rights in it, or its terms of use"* とカンマを戻した形で測り直す。
 - **採否**: **採らない**（議題 123・C: 型 (u)・*rights in it or its terms of use* の吸い込み・*In both cases*（機械層・本文・ドシエ））—— main のまま
 
+### §241 の追試（§5.2・未採決）
+
+T407 の読み違いを避け、権利者と利用条件を別の列挙項目にする。許可の対象・付与者・目的と改変の例外を分ける。
+
+- **照合する例**　第三者が付けた措置、利用条件だけを表すコード、§6.3 の虚偽表示を生む改変をそれぞれどう扱うか。
+- **測定**　議題 123 反映後の草案で 160 → 150 語（置換部分のみ、全文 −10 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "5.2", "old": "The Dedicator covenants not to assert rights in respect of any technological measure that restricts access to or use of a copy of the Work that has been made available, or to invoke against You any law concerning the circumvention of such a measure. The Dedicator authorises the circumvention of any such measure, and the removal or alteration of any information that identifies the Work, its author, a holder of a right in it, or terms of its use, including a number or code representing that information (other than an alteration that makes a false representation that Section 6.3 describes), in each case applied or attached, at any time, by or on behalf of the Dedicator to a copy of the Work that has been made available, for the purpose of any use that this Dedication permits or purports to permit. The Dedicator waives any power under such a law, or under a law concerning such information, to forbid either.", "new": "The Dedicator covenants not to assert rights concerning technological measures restricting access to or use of a copy of the Work that has been made available, or to invoke against You any law concerning the circumvention of such measures. The Dedicator authorises circumvention of such measures and the removal or alteration of information identifying the Work, its author, any holder of rights in it, or its terms of use, including a number or code representing that information. The authorisation covers only measures or information applied or attached at any time by or on behalf of the Dedicator to such a copy. It applies only for the purpose of any use this Dedication permits or purports to permit and excludes alterations making a false representation that Section 6.3 describes. The Dedicator waives any power under such a law or a law concerning such information to forbid such circumvention, removal or alteration."}
+]
+```
+
 ## 242. T408 —— 5.6 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
