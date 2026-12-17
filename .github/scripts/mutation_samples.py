@@ -602,6 +602,16 @@ _MUTATIONS_TAIL.append({
     "replace": "        elif False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468an: 草案 10.1 の通知の 2 つの道を分けるカンマを外す (*by name and version, or that bears* → *by name and version or"
+            " that bears*) —— 語数を変えずに 1 つの句の中に *X and Y or Z* を持ち込む形 (2026-12-17・議題 125 が守る退行そのもの。"
+            "Hermes の issue 8995 の PR 8969 の詰めと同じ割れ。草案の改稿で句が消えたら DRIFT になるので、そのとき別の *, or* の句へ当て直す)",
+    "file": CURRENT_DRAFT,
+    "find": "this Dedication by name and version, or that bears",
+    "replace": "this Dedication by name and version or that bears",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
