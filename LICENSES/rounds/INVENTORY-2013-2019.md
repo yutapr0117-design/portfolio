@@ -188,6 +188,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-11 | `license-discuss` | **観測（Morrison 氏の 1 通・CC0 には特許の条を消すか特許の許諾を組み込め）** | `2017-11-license-discuss-cc0-request-morrison-patent-observed.txt` |
 | 2017-11 | `license-discuss` | **観測（Ingo 氏の 1 通・ソフトウェアには承認済みのライセンスを、CC0 が承認されなかった理由は特許の除外）** | `2017-11-license-discuss-cc0-request-ingo-observed.txt` |
 | 2018-05 | `license-review` | **観測（Perens 氏の 1 通・論点を本文でなく FAQ で答える応答への評価は「meh」）** | `2018-05-license-review-esa-pl-perens-faq-not-text-observed.txt` |
+| 2018-05 | `license-review` | **観測（Perens 氏・承認の意味と、公有の素材の契約での制限・1 通・2018-05-04）** | `2018-05-license-review-nosa-resolution-perens-imprimatur-observed.txt` |
+| 2018-05 | `license-review` | **観測（Perens 氏・Open Data と Open Hardware のライセンスが作る新しい規範・1 通・2018-05-07）** | `2018-05-license-review-nosa-resolution-perens-new-norms-observed.txt` |
 | 2017-11 | `license-review` | **観測（Berkus 氏の 1 通・承認済みに無いことを複数するライセンスの審査は速くも簡単でもない）** | `2017-11-license-review-l0r-berkus-novel-not-fast-observed.txt` |
 | 2017-11 | `license-review`（観測）| **Unicode の 2 つの承認 16 通（2018 legacy / 2023 v3） → 観測保存（2/3 部）** | **同じ束の 2/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2017-11 | `license-review`（観測）| **Unicode の 2 つの承認 16 通（2018 legacy / 2023 v3） → 観測保存（3/3 部）** | **同じ束の 3/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |

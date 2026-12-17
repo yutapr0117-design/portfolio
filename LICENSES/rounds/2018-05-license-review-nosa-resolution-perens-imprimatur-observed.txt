@@ -1,0 +1,95 @@
+Source: OSI license-review public archive, 2018-May.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-May.txt=2026-10-24T12:27:37Z
+Messages: 1 selected from 4 subject-filter matches.
+Subject-filter: literal "Resolution on NOSA 2.0"
+Selected-subjects: ["[Non-DoD Source] Resolution on NOSA 2.0"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Fri May  4 13:30:19 2018
+From: bruce at perens.com (Bruce Perens)
+Date: Fri, 4 May 2018 06:30:19 -0700
+Subject: [License-review] Fwd: [Non-DoD Source] Resolution on NOSA 2.0
+In-Reply-To: <1E7449DC3319BF42BC76414D53B56D630FA68201@NDJSMBX203.ndc.nasa.gov>
+References: <CAK2MWOvQcaSi0LJo-s1aF+gKoVZTswxghM1CAjXL+Ke061XqAQ@mail.gmail.com>
+ <C67753CC-0D03-4A07-8F15-84F0BFCA9148@jhuapl.edu>
+ <EEA0F71EB77D4141B3E9ABFB96C6EB54AC1B2A@NDMSMBX404.ndc.nasa.gov>
+ <CA+xoNzHEbv395Fb472mtScYWEdTSqw7082-JWJ6PYPRp75qq9A@mail.gmail.com>
+ <E02B7513-53F1-4D2F-A116-BADFCCCE87B5@nasa.gov>
+ <CAK2MWOvKQVsNxj8LHkSS4zyH+Wu3GyH=6YuRWV82rMDkwgJ7bg@mail.gmail.com>
+ <CAK2MWOvayZJEN3e4E3e+jdtE-UMRtO+88u+-5N2R1kjXSoC9uA@mail.gmail.com>
+ <CAK2MWOuBmpjMJYs8_i7xtv_xjcHwgQMAKP8s5ghFYs3xCm7Jpw@mail.gmail.com>
+ <E32546DA-1DF3-4DD5-949B-D65AC3516C0A@jhuapl.edu>
+ <CAK2MWOuLRB105k04EWFktiPyY5pjDcuPhodk6VkcqKue593+wA@mail.gmail.com>
+ <D0A3B5FA-6C5E-41B7-9E84-64DB04396919@jhuapl.edu>
+ <CAK2MWOuSRzPtDXb0ropDnDMspecG8o+UbaHWYgjX5wGE2273rw@mail.gmail.com>
+ <CAD2gp_RnbN6nq+xn8c5Xx8WKefiRnB4GH4DsK0n50P5CBZseSA@mail.gmail.com>
+ <CAK2MWOsi2cA+vDQBu+EADkT3mFqpAiJzcuH6yjjcHuaU25n2Zg@mail.gmail.com>
+ <CAD2gp_S_BpMfqdnmtLh-KdLkTRoObHxUAAPAH-qv+BYk+=i-RA@mail.gmail.com>
+ <CAK2MWOvuVbdhkVCGfoBUcMKVsoX1zbGWs4FykD7+=q2v03jAHQ@mail.gmail.com>
+ <CAK2MWOuofrxZzvReGqLqYJDBKKAO_-87fyb_BxZd9qU=irBN0Q@mail.gmail.com>
+ <CAA4ffp_coHpLFU+0=MLx_YJTPbY3-=VMxhng_c8kf+=A6SM2Zw@mail.gmail.com>
+ <7911DAF7-B18D-4DC4-9909-ED49609C98C6@jhuapl.edu>
+ <CAK2MWOupfG1-dBJZH1CwD2sTHEGtJwXgPCbxWumeTsMC5J-mnA@mail.gmail.com>
+ <C93A1B296F96E4428C30F0AFDCB1F242143308AD@NDMSMBX304.ndc.nasa.gov>
+ <CAK2MWOui=4=x7NvP3fmYkLGWf9w4x7orS1cMd1ZJMDgFWbJ2Sw@mail.gmail.com>
+ <CAK2MWOs9Yim1G9z0e=7iZAXCZ2uzxFP1W6zOP=Bs=gHPFbOmDw@mail.gmail.com>
+ <1E7449DC3319BF42BC76414D53B56D630FA68120@NDJSMBX203.ndc.nasa.gov>
+ <CAK2MWOvU4yCis4BHscQCR=Daa8u+V_2ZefCi+FQcevRU188STA@mail.gmail.com>
+ <1E7449DC3319BF42BC76414D53B56D630FA68201@NDJSMBX203.ndc.nasa.gov>
+Message-ID: <CAK2MWOv=YaGMbssyK2mqDskHWCPC9w2a6zhZiuYmDOWodMcgqg@mail.gmail.com>
+
+On Fri, May 4, 2018 at 1:05 AM, Padilla, Rob (ARC-DL) <
+robert.m.padilla at nasa.gov> wrote:
+
+> Hello Bruce,
+>
+>
+>
+> Please do talk with other attorneys about the interpretation.  I?ve cc:ed
+> Mark Radcliffe.
+>
+
+Mark has to be be disqualified on this particular issue, on the basis of
+his having already formed and stated an opinion years ago. I have access to
+other counsel.
+
+
+> The federal judge in the Gilmore case decided that the software wasn?t an
+> agency record subject to FOIA because it didn?t provide any insight into
+> agency decision making or otherwise reflect or show the structure,
+> operation, or decision-making functions of the agency.
+>
+
+FOIA is not necessarily relevant here. Even if we accept that the software
+is not an agency record, that interpretation is regarding whether FOIA
+mandated a release of the software from secrecy. Extending that
+interpretation into a thesis that the software is somehow not in the public
+domain once no longer secret seems far beyond what is there in the ruling.
+
+OSI's imprimatur does not block NASA from making releases. It only advises
+the Open Source community that the license should be accepted, meaning that
+it fulfilled the OSD requirements and is otherwise reasonable and likely
+not to yield surprises in court.
+
+This thesis of contractually restricted material in the public domain,
+however, is still undetermined law. Attorneys have opinions but courts have
+not ruled. So, I can't say that the license will behave as intended in
+court. Nor can I recommend before a court finds on the issue that OSI
+promote this interpretation over one that the software is unrestricted.
+It's not in their interest.
+
+So, there is a high bar for me to recommend that OSI accept the license,
+and I understand fully why the board has so far declined to do so. I will
+continue to look into the issue, but I have to say that the probability
+that I will recommend that OSI rescind their opinion is low.
+
+    Thanks
+
+    Bruce
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20180504/bb6887b8/attachment.html>
+
