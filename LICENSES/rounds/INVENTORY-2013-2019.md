@@ -70,6 +70,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-01 | `license-discuss` | **観測（Perens 氏の 1 通・Autonomous Agent License の API の条項は承認しないよう強く勧める）** | `2019-01-license-discuss-autonomous-agent-license-perens-observed.txt` |
 | 2019-01 | `license-discuss` | **観測（Lindberg 氏の 1 通・後の CAL の前身「Autonomous Agent License」の事前の告知）** | `2019-01-license-discuss-autonomous-agent-license-lindberg-observed.txt` |
 | 2019-01 | `license-review` | **観測（Phipps 氏の 1 通・四つの自由は評価の前提、一般の利用のための承認、対等な権利）** | `2019-01-license-review-cfsl-phipps-general-use-observed.txt` |
+| 2019-01 | `license-review` | **観測（License Committee Report から Perens 氏の 1 通・人気投票でない・法律家でない人の起草・2019-01-09）** | `2019-01-license-review-committee-report-perens-not-popularity-non-lawyer-written-observed.txt` |
 | 2015-01 | `license-discuss` | **観測（"FAQ entry on CLAs" から 3 通・OSI は外向きのライセンスだけを審査する）** | `2015-01-license-discuss-osi-reviews-outbound-only-observed.txt` |
 | 2015-01 | `license-discuss` | **観測（Woolley 氏の 1 通・公有のライセンスは放棄の試みと代わりの許諾の組み合わせ）** | `2015-01-license-discuss-pd-customized-woolley-no-pd-licence-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL と OSD 9 の会話から 3 通・OSD は別の時代のために書かれた、承認済みのライセンスは OSD の隙を整えられる）** | `2018-10-license-review-osd9-written-for-another-time-observed.txt` |
