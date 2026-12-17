@@ -41,6 +41,26 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **出所の注**: 各節の「Codex の題」「Codex の要約」「照合する例」「測定」は Codex の PR の文を逐語で写した。前と後の句は、PR の JSON の `old`・`new` の空白を均しただけで写した。
 
+### 1.7 向けの追加試作を読む順序（§278〜§288、採否未定）
+
+議題116・129 の続き。1.6 の固定本文（ad8bc79c、5,390 語）に対する比較であり、従来の採否と GATE-PIN は変更しない。各節の「前」をその節単独で当て、さらに下の組ごとにまとめて当てた。語数は空白区切り、長文は45語を超える文、引用は Check 504 の照合対象から新たに外れる行数と断片数。
+
+| 選択 | 語数 | 長文 | 最長（語） | 引用（行／断片） |
+|---|---:|---:|---:|---:|
+| 固定本文 | 5,390 | 24 | 110 | 0／0 |
+| 今回のうち §281・282・285・288 | 5,361 | 24 | 110 | 0／0 |
+| 今回の §278〜288 | 5,297 | 24 | 110 | 10／11 |
+| 既存と今回から引用が残る15節（下記） | 5,274 | 21 | 90 | 0／0 |
+| 既存の比較案（下記） | 5,167 | 10 | 78 | 25／26 |
+| 既存の比較案と今回の11節 | 5,074 | 10 | 78 | 35／37 |
+| 上の組に §277 の T443 を仮に足す場合 | 5,079 | 11 | 78 | 36／38 |
+
+- **引用が残る15節**　§262〜264・267〜270・272〜275・281・282・285・288。まずここで反例を照合する。引用が残ることだけでは効果の一致は決まらない。
+- **既存の比較案**　§262〜276 から §265・274・275 を外した12節。§276 と置換箇所が重なるため、外した3節の語数は足さない。§277 は許諾の時点に関わる別の判断なので、最終行だけに含めた。
+- **引用の照合**　今回の §280 を採る場合は、LH-53 のほか known-limits 第14項（LH-47）の法域を限る句も再照合する。§287 の LH-43・127 は2行、3断片。採否が決まるまで引用を置き直さない。
+- **組合せでの読み**　§282 と §275 または §276 を併用すると、提出と通知の対を調べる検査に §2.3 の1文と §10.4 の2文が出る。特許の基準時、守秘下の提出、提出・受入れの自由を、署名の対象となる提出と通知の組から切り分けて読む。
+- **検証範囲**　各組で55条、各条から参照する条番号の集合、小項目記号の順序と §8.2 の文を保持した。語をまとめると参照の出現回数は変わる。特に §286 の such が §6.3 の虚偽表示だけを受けるかを個別に読む。
+
 ## 262. T428 —— 1.3 を詰める（−8）（Codex の PR 9052・issue 9051・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
 
 **Codex の題**: §1.3 過去に献呈した素材と複数人の独立性を試す（草案換算 −8 語）
@@ -360,3 +380,166 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 278. T444 —— §1.5・§1.6 を詰める（−7）｜将来の人格権と譲渡後の Covered Right（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *""Moral Rights" means the rights of authors or performers to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or in future. Moral Rights include a right the law declares inalienable."* → 後 *""Moral Rights" means authors' or performers' rights to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or later. Moral Rights include a right the law declares inalienable."*
+- 前 *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it."* → 後 *"A right that is a Covered Right on application of this Dedication or later remains one after the Dedicator ceases to hold it."*
+
+**詰め直し**　著作者・実演家を所有格で示す。Covered Right であった時と、保持をやめた後の二つの時点を一文で結ぶ。置換部分は 75 → 68 語。
+
+- **掛かり先**　作品を献呈した翌年に得た権利を、その翌年に手放した。献呈時に保持していた場合と同じく Covered Right に残るか。
+- **先行の反例**　T391・T392 と §259 の holds を維持。人格権の氏名表示・同一性・初回公表、後発の権利と不可譲の権利を照合する。
+- **逆側**　LH-107 は or later が適用後に取得した権利にも及ぶかを再検証する。譲渡後まで権利自体を保持すると読めるなら現行文を残す。
+- **504**　1 行（LH-107 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 279. T445 —— 1.12 を詰める（−14）｜登録意匠の扱いと素材ごとの適用時点（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *""patent" includes a utility model and a registered design, and the design that a registered design protects is its claim; "include", "including", and "in particular" are non-exhaustive. A law includes its amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. A time stated by reference to applying this Dedication is, as to any material, the time the Dedicator applied it to that material."* → 後 *""patent" includes utility models and registered designs. A registered design's claim is the design it protects; "include", "including", and "in particular" are non-exhaustive. Laws include amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. The time of application is when the Dedicator applied this Dedication to the particular material."*
+
+**詰め直し**　patent が含む二種類の対象と、登録意匠の請求の対象を別の文に置く。適用時点を各素材に結び直す。置換部分は 78 → 64 語。
+
+- **掛かり先**　同じリポジトリに別の日に献呈した二つの素材がある。適用時点を先行素材の公開日に一本化せず、後発素材の時点を取り出せるか。
+- **先行の反例**　T394 の単複、法人も含む person と同列の四語、例示の非限定性、改正・代替法、§2.2 と §2.3 の全行為を残す。
+- **逆側**　LH-124 は登録意匠の保護対象を claim として扱えるか、LH-94 は各素材と各献呈者の時点を区別できるかを照合する。特許出願日との混同にも注意する。
+- **504**　2 行（LH-94・LH-124 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 280. T446 —— 2.1 を詰める（−12）｜共有持分の例外と献呈前の報酬請求（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"in each jurisdiction that gives effect to such an act. A co-owner's share is excepted if surrender would pass that share to another holder, but only"* → 後 *"wherever that act has legal effect. A co-owner's share that surrender would pass to another holder is excepted only"*
+- 前 *"The Dedicator likewise waives any Covered Right that the law permits to be waived but not surrendered."* → 後 *"The Dedicator likewise waives any Covered Right the law permits to be waived but not surrendered."*
+- 前 *"The surrender and the waiver include any right, whether it arose before or after this Dedication was applied, under the Covered Rights to compensation, remuneration, levy, or royalty."* → 後 *"Surrender and waiver include any right, arising before or after application of this Dedication, under the Covered Rights to compensation, remuneration, levy, or royalty."*
+
+**詰め直し**　例外となる持分を主語にし、権利の発生時期を any right の直後に残す。置換部分は 71 → 59 語。
+
+- **掛かり先**　持分を放棄すると他の共有者に移る場合、残る一人がまだ献呈せず §7.2 にも拘束されていなければ、例外は続くか。
+- **先行の反例**　T395 で戻した Subject to the exception that follows を保持。譲渡でないこと、放棄できる場合の処理、ライセンスで得た権利の除外も残す。
+- **逆側**　LH-53 は適用前に発生した報酬・補償等の請求権と適用後に発生したものが共に入るかを確認する。共有持分の例外を他の権利に広げない。
+- **504**　1 行（LH-53 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 281. T447 —— §2.2・§2.4 を詰める（−8）｜利用許諾の目的と各権利の存続期間（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The purpose of this Dedication is to permit"* → 後 *"This Dedication aims to permit"*
+- 前 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable. They are irrevocable for the full term of each Covered Right and Patent Claim they reach, including any extension, restoration or revival of that right or claim."* → 後 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable. They are irrevocable for the full term of each Covered Right and Patent Claim they reach, including any extension, restoration or revival."*
+
+**詰め直し**　目的を表す動詞を使い、延長・回復・復活の列挙の直後で文を閉じる。置換部分は 49 → 41 語。
+
+- **掛かり先**　同じ作品で一つの権利だけが延長され、別の権利が後日復活した場合、それぞれについて許諾が続くと読めるか。
+- **先行の反例**　T396・T397 の範囲を起点とし、全ての利用行為、現在未知の利用、特許請求項、直接許諾と不行使による失効の否定を維持する。
+- **逆側**　並べた三つの事由が各権利と各請求項の双方に掛かることを確認する。議題130 の T443 が扱う §2.2 末文には触れない。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 282. T448 —— 2.3 を詰める（−6）｜投稿が収録されなかった場合の特許の基準時（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"taken as it stood when that Contribution was first included in it or, if that Contribution was never included in it, when that Contribution was submitted."* → 後 *"as it stood when that Contribution was first included in it or, if that Contribution was never included, at submission."*
+
+**詰め直し**　末尾で二度繰り返す提出の説明を at submission に縮め、初回収録と未収録の分岐を残す。置換部分は 26 → 20 語。
+
+- **掛かり先**　投稿後に受入先の素材が更新された。初採用された投稿には初回収録時、最後まで不採用の投稿には提出時の素材が使われるか。
+- **先行の反例**　§10.4 経由だけで適用する場合に限る導入、組み合わされる素材の特定、§2.3(a) と (b) の因果関係はそのまま。
+- **逆側**　同じ人が複数回投稿した場合と守秘下で投稿した場合を照合する。submission が当該 Contribution の提出を指すと一意に読めなければ時点を明記した現行文を残す。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 283. T449 —— 2.6 を詰める（−6）｜死後の同意と作品に含まれた部分の限界（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The Dedicator consents, at any time, even after the Dedicator's death, to every act or omission, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them, whether foreseen or not."* → 後 *"The Dedicator consents, at all times including after the Dedicator's death, to every act or omission, whether foreseen or not, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them."*
+- 前 *"This waiver and consent and the covenant in Section 2.5(c) exclude the Dedicator's other material, except as to any part of it as contained in the Work."* → 後 *"This waiver, consent and the Section 2.5(c) covenant exclude the Dedicator's other material except to the extent contained in the Work."*
+
+**詰め直し**　予見の有無を作為・不作為の直後へ移し、権利放棄・同意・不行使の三つに共通する除外をまとめる。置換部分は 63 → 57 語。
+
+- **掛かり先**　著作者の死後、受領者が予想外の用途で作品を改変した。同じ著作者の別作品のうち、組み込まれた部分と未収録部分を区別できるか。
+- **先行の反例**　T401 で戻した the Dedicator’s Moral Rights は変更しない。You と誰からでも受領した人、作為と不作為、五つの例も保持する。
+- **逆側**　LH-78 は一部分だけ収録した場合を照合する。別作品全体に効果が伸びる読み、または収録部分も除外する読みがあれば採らない。
+- **504**　1 行（LH-78 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 284. T450 —— 4.2 を詰める（−8）｜申込みの存続期間と異なる条件の返答（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an offer to everyone that is not revocable."* → 後 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an irrevocable offer to everyone."*
+- 前 *"and can be accepted for the full term of each right it concerns, including a right on which rests a claim it concerns. A response that proposes different terms does not end the offer."* → 後 *"and can be accepted for the full term of each right it concerns, including rights underlying claims it concerns. A response proposing different terms does not end the offer."*
+
+**詰め直し**　取消不能を offer に直接掛け、請求の基礎となる権利と異なる条件の提案を短い句で表す。置換部分は 64 → 56 語。
+
+- **掛かり先**　受領者が別条件を提案した後、元の条件で許される行為をした。献呈者がその前に権利を移転していても申込みが残るか。
+- **先行の反例**　T405 の無条件性、法が承諾を要する場合の限定、承諾通知の放棄、承諾となり得る行為、死亡・解散・移転にも存続することを維持する。
+- **逆側**　LH-111 は対象の請求を支える権利の全期間、LH-116 は条件を変えた返答の後も当人が承諾できることを確認する。
+- **504**　2 行（LH-111・LH-116 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 285. T451 —— §4.3・§5.1 を詰める（−8）｜再配布者の条件と献呈者の制約（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"You may distribute the Work, and any adaptation or collection containing it, on any terms You choose, including terms incompatible with this Dedication. Those terms govern what You give and do not narrow what the Dedicator gives."* → 後 *"You may distribute the Work and any adaptation or collection containing it on any terms, even terms incompatible with this Dedication. They govern what You give without narrowing what the Dedicator gives."*
+- 前 *"The Dedicator covenants that it will not, by contract, terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means, impose, in respect of the Work, anything derived from it, or any Result by reason of its being a Result, a condition, obligation, or restriction that this Dedication does not itself impose."* → 後 *"The Dedicator covenants not to impose, by contract, terms of service, acceptable-use policy, access condition, registration requirement or other collateral means, in respect of the Work, anything derived from it, or any Result by reason of its being a Result, a condition, obligation, or restriction that this Dedication does not itself impose."*
+
+**詰め直し**　再配布者の条件が及ぶ先を一文にまとめ、献呈者側は covenants not to impose で始める。置換部分は 92 → 84 語。
+
+- **掛かり先**　同じ人が配布者と献呈者を兼ね、元の作品に利用登録を求める場合、再配布条件を選べることを理由に制約を上書きできないか。
+- **先行の反例**　T427 の §5 への接続をそのまま残す。作品、派生物、Result であることを理由にする場合、契約・規約・利用方針・アクセス・登録と他の手段を照合する。
+- **逆側**　They が配布者の選ぶ条件を受け、相容れない条件まで選べることと、既存の許諾を狭められないことが両立するかを読む。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 286. T452 —— §5.4(b)・(c) を詰める（−7）｜虚偽表示と複製物・サービスの対価（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"(b) a claim for a false statement or representation that Section 6.3 describes, or an obligation not to make a false representation that Section 6.3 describes;"* → 後 *"(b) a claim for a false statement or representation that Section 6.3 describes, or an obligation not to make such a false representation;"*
+- 前 *"(c) a payment You agreed to make for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work;"* → 後 *"(c) a payment You agreed to make for a copy the Dedicator provides or the Dedicator's service, in either case not for permission to use the Work;"*
+
+**詰め直し**　§6.3 の同一の参照先を such で受け、複製物とサービスの提供者の重複を省く。置換部分は 57 → 50 語。
+
+- **掛かり先**　複製物の代金と利用許可の代金を分けて請求したとき、合意した前者だけを例外として扱えるか。サービス料金でも同じか。
+- **先行の反例**　(b) の請求では statement と representation の両方を、義務では false representation だけを扱う。特許・標章に関する (a) と投稿条件の (d) は維持する。
+- **逆側**　LH-119 は in either case が二つの対価に掛かるかを確認する。第三者の提供する複製物、同意のない請求、利用許可自体の代金に広げない。
+- **504**　1 行（LH-119 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 287. T453 —— 5.6 を詰める（−10）｜組み込まれた作品の抽出と回避の目的（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of what is the Work. The Dedicator waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives."* → 後 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of the Work within it. The Dedicator waives any power under circumvention law to forbid circumventing measures it applies to that material, insofar as the purpose is to exercise a permission this Dedication gives for the Work within it."*
+
+**詰め直し**　二つの約束の対象を the Work within it で揃え、回避を禁じる権限の放棄に目的を明記する。置換部分は 63 → 53 語。
+
+- **掛かり先**　別の製品に作品の一部だけが含まれる。許された再利用のためにその部分を取り出す場合と、製品の無関係な部分を取り出す場合を区別できるか。
+- **先行の反例**　T408 の冒頭を保持。一部のコピーも Work のままであること、§5.5 の適用、§2 の対象外、献呈者自身が付けた措置という限界を照合する。
+- **逆側**　LH-43 は措置と抽出・再利用の双方、LH-127 は回避の行為自体とその目的の区別を照合する。複数目的の場合に範囲が拡張するなら現行文を残す。
+- **504**　2 行（LH-43・LH-127 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
+
+## 288. T454 —— §9.1・§9.2 を詰める（−7）｜解釈規則の適用除外と法域ごとの最小修正（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"and impose the least obligation upon You that its words allow. Among possible readings as to Covered Material, the one giving You more prevails."* → 後 *"and impose the least obligation upon You that its words allow. For Covered Material, the reading giving You more prevails."*
+- 前 *"is, where lawful, reformed there as little as necessary for validity and enforceability while preserving its purpose. Reformation narrows Your permissions only as that jurisdiction requires. If it cannot be reformed, it is treated as severed there only. The remainder continues in full force everywhere."* → 後 *"is, where lawful, minimally reformed there for validity and enforceability while preserving its purpose. Reformation narrows Your permissions only as that jurisdiction requires. If it cannot be reformed, it is treated as severed there only. The remainder continues in full force everywhere."*
+
+**詰め直し**　複数の読みの比較を一文で表し、有効性と執行可能性を回復する修正量を副詞で示す。置換部分は 69 → 62 語。
+
+- **掛かり先**　一つの法域で独立した一部分だけが執行不能になった場合、当該法域に限って必要最小限に修正し、修正不能ならその部分を分離できるか。
+- **先行の反例**　T415・T416 を起点に、議題116 の訂正で明記された §8 への適用除外と、献呈者・§7.2 の被拘束者としての立場に関する除外は維持する。
+- **逆側**　minimally が必要最小限を指し、目的維持・当該法域が要する限度・他の部分と法域での存続がすべて残るかを確認する。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
