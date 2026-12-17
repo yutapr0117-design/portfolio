@@ -84,6 +84,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-06 | `license-discuss` | **観測（"Copyright on APIs" から 2 通・在るか分からない権利を主張すること、名指すことが権利の拡張の例になること）** | `2019-06-license-discuss-api-copyright-claiming-rights-observed.txt` |
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL の審査で Berkus 氏が条ごとに付けた所見の 1 通・迂回を禁じる法には政府の行為の例外が要るか）** | `2019-08-license-review-cal-anti-circumvention-exemption-observed.txt` |
+| 2019-08 | `license-review` | **観測（OpenLDAP から Fontana 氏の 1 通・EUPL 1.0 の取り下げは引き上げ条項が受け手を縛ったため・2019-08-20）** | `2019-08-license-review-openldap-fontana-eupl-upgrade-clause-binding-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |
 | 2019-05 | `license-review` | **観測（LBNL BSD の旧来の承認から 1 通・Fontana 氏 2019-05-17・起草の基準は今のほうが高い）** | `2019-05-license-review-lbnl-fontana-higher-drafting-standards-observed.txt` |
 | 2014-09 | `license-review` | **観測（"Sublicensing" から 4 通・再許諾で約束は落ちる、FOSS は直接の許諾、再許諾を許す理由を示せ）** | `2014-09-license-review-sublicensing-privity-observed.txt` |
@@ -203,6 +204,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-11 | `license-review`（観測）| **Unicode の 2 つの承認 16 通（2018 legacy / 2023 v3） → 観測保存（3/3 部）** | **同じ束の 3/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2019-05 | `license-review`（観測）| **Master-Console's Open-Source Definitive License の取り下げ 15 通 → 観測保存（1/2 部）** | **非弁護士の起草に対する記録上いちばん鋭い警告** —— Perens 氏 *"**Jacobsen v. Katzer** ... **tens of thousands of dollars in losses and five years of hardship in court** ... an **active disservice to the programmers of the world** ... **So, please get a lawyer to write a license for you.**"*。**そして委員長が示した経路（取り下げ → license-discuss → 再提出）は、我々がいま辿っている経路そのもの**（#262） |
 | 2019-05 | `license-review`（観測）| **Master-Console's Open-Source Definitive License の取り下げ 15 通 → 観測保存（2/2 部）** | **同じ束の 2/2 部。** 本文は無改変で、2 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
+| 2019-05 | `license-discuss` | **観測（License licenses から Masson 氏の 1 通・承認済みのライセンスの本文自体の著作権・ライセンス・連絡先を集める・2019-05-30）** | `2019-05-license-discuss-license-licenses-masson-copyright-license-contact-observed.txt` |
 | 2019-04 | `license-review`（観測）| **Cryptographic Autonomy License の承認審査 585 通 → 観測保存（1/61 部）** | **アーカイブ中で最大の提出スレッド。** ドシエは CAL-1.0 の**本文**を分析していたが、その**審査**は一度も読んでいなかった（**「言及 ≠ 読了」**・#264）。**委員長が反対意見を繰り返し条文と OSD へ差し戻している** —— *"Can you explain **what OSD is not met and where you find that in the license**?"*。**2020-02-14 の理事会で承認**（賛成 8・反対 0・棄権 1・欠席 2） |
 | 2019-04 | `license-review`（観測）| **Cryptographic Autonomy License の承認審査 585 通 → 観測保存（2/61 部）** | **同じ束の 2/61 部。** 本文は無改変で、61 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2019-04 | `license-review`（観測）| **Cryptographic Autonomy License の承認審査 585 通 → 観測保存（3/61 部）** | **同じ束の 3/61 部。** 本文は無改変で、61 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |

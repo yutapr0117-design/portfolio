@@ -1,0 +1,70 @@
+Source: OSI license-discuss public archive, 2019-May.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2019-May.txt=2026-10-24T12:26:56Z
+Messages: 1 selected from 17 subject-filter matches.
+Subject-filter: literal "License licenses"
+Selected-subjects: ["License licenses"]
+Senders: Patrick Masson
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From masson at opensource.org  Thu May 30 20:26:05 2019
+From: masson at opensource.org (Patrick Masson)
+Date: Thu, 30 May 2019 16:26:05 -0400
+Subject: [License-discuss] License licenses
+Message-ID: <4dbb64868d19b7e22271c2f182e4fd6d4e33913d.camel@opensource.org>
+
+All,
+
+We recently received a question asking, "What are the licenses for the
+OSI approved license texts themselves?"
+
+Currently the OSI website, including the pages with license text,
+states,
+
+"The content on this website, of which Opensource.org is the author, is
+licensed under a Creative Commons Attribution 4.0 International
+License."
+"Opensource.org is not the author of any of the licenses reproduced on
+this site. Questions about the copyright in a license should be
+directed to the license steward."
+
+
+We would like to add the following information to each license page:
+
+- License Copyright: [Name of person/organization who submitted the
+license, and year submitted]
+- License License: [The license e.g. CC-BY-SA, for the text of the
+license]
+- License Contact: [Contact info for person/organization who submitted,
+or currently manages, the license]
+If you have any of the above, can you please share it with me?
+
+I will also be searching the OSI License Review / Discuss archives and
+OSI Board meeting notes for references to try to collect the same info.
+It would be nice if the people on this list could provide any
+information they may have, so I can confirm any information I may
+find/have.
+
+Thanks for your help,
+Patrick
+
+
+
+-- 
+  ||  |   | || |  ||  ||  | || |  |||  |  |||  
+
+Patrick Masson
+General Manager & Director, Open Source Initiative
+855 El Camino Real, Ste 13A, #270
+Palo Alto, CA 94301
+United States
+Office: (415) 857-5398
+Mobile: (970) 4MASSON
+Freenode: OSIMasson
+Email: masson at opensource.org
+Website: www.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20190530/69c47f2c/attachment.html>
+

@@ -1,0 +1,123 @@
+Source: OSI license-review public archive, 2019-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2019-August.txt=2026-10-24T12:28:23Z
+Messages: 1 selected from 24 subject-filter matches.
+Subject-filter: literal "OpenLDAP"
+Selected-subjects: ["For Legacy Approval: OpenLDAP Public License"]
+Senders: Richard Fontana
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From rfontana at redhat.com  Tue Aug 20 14:38:04 2019
+From: rfontana at redhat.com (Richard Fontana)
+Date: Tue, 20 Aug 2019 10:38:04 -0400
+Subject: [License-review] For Legacy Approval: OpenLDAP Public License
+In-Reply-To: <CAKHyketNPJvp1xcjyN=T7t1bj9VhO7w5rtswo27Ua8AXsgpkUQ@mail.gmail.com>
+References: <488b5cc9-4875-3ff3-3f06-dbc81eb4861c@openldap.org>
+ <2D52F7EE739F8542A700CAB96276B5199F4034E2@fmsmsx117.amr.corp.intel.com>
+ <CAA4ffp-cm5O5h2VbSMZMuH=WA0h7ECOyYYPumtreMYczoCpi8w@mail.gmail.com>
+ <2D52F7EE739F8542A700CAB96276B5199F405695@fmsmsx117.amr.corp.intel.com>
+ <CAJ-h4vsb4KKJ=mej_D23TFis6rvs9E_rfzReSpq09Qj4_=EV5Q@mail.gmail.com>
+ <086fabde-9b4b-51ab-0c52-193189546830@berkus.org>
+ <CAJ-h4vuL-dhqkDw+z+5T67DHJEaeoSsgHbtgsTWzK-1yTZkyVQ@mail.gmail.com>
+ <CAKHyketFwnboi3JDG55MJ7m8wJka+DZNcWwHDL+0SohF_WYEQA@mail.gmail.com>
+ <CAFQvZEMUTgY7YUirwP+YQ6DxJ3YoZ2L5moboJPxTC75qmA7oxw@mail.gmail.com>
+ <CAKHyketNPJvp1xcjyN=T7t1bj9VhO7w5rtswo27Ua8AXsgpkUQ@mail.gmail.com>
+Message-ID: <CAC1cPGxoUato43=DGa+dtfF8EYN3vysgZydbYtr5pKZghG2c5A@mail.gmail.com>
+
+Indeed - as I recall (aided by quick review of the archives) the main
+issue that led to the withdrawal of the submission of EUPL 1.0 in 2008
+(and also for the decision of the Fedora Project to classify EUPL 1.0
+as a non-free license) was that its upgrade clause was binding on
+licensees rather than an option for licensees to upgrade.
+
+Richard
+
+On Tue, Aug 20, 2019 at 10:24 AM Henrik Ingo <henrik.ingo at avoinelama.fi> wrote:
+>
+> The upgrade clause should of course be "at your option, a later version". A user or fork needs to always have the choice of staying on the original version for code that was released before the undesired change.
+>
+> henrik
+>
+> On Tue, Aug 20, 2019 at 4:44 PM VanL <van.lindberg at gmail.com> wrote:
+>>
+>> Hi Henrik,
+>>
+>> An upgrade clause allows a licensor who is the license steward to arbitrarily change terms in the license - for example changing a BSDish license to a GPLish one. All licensees would automatically have "accepted" the applicability of the new terms.
+>>
+>> Thanks,
+>> Van
+>>
+>> On Tue, Aug 20, 2019 at 3:31 AM Henrik Ingo <henrik.ingo at avoinelama.fi> wrote:
+>>>
+>>> I'm not quite following here... A BSD style license allows me to do pretty much anything with downstream software anyway. How can an upgrade clause be an issue?
+>>>
+>>> With copyleft licenses there's a clear need to trust that rules and requirements stay the same for all parties - that requirements aren't removed. What is the problem for a BSD-style license? There's nothing to remove, and adding limitations is not a problem, because you can just use the old license.
+>>>
+>>> henrik
+>>>
+>>> On Mon, Aug 19, 2019 at 11:17 PM Brendan Hickey <brendan.m.hickey at gmail.com> wrote:
+>>>>
+>>>> The OpenLDAP Foundation is a non-profit. Still, I think we need to draw a distinction between narrowly and broadly focused groups. With reasonable certainty we can say that the FSF isn't going to write the GPLv4 to demand royalty payments to the SCO (even if they did decide to co-opt the works of GPLv2+ users for the benefit of the AGPL). A single user license is inherently more susceptible to the whims of a sponsor.  With someone else in the driver's seat the AGPLv3 probably would've transformed seamlessly into the SSPL.
+>>>>
+>>>> Brendan
+>>>>
+>>>> On Mon, Aug 19, 2019, 16:04 Josh Berkus <josh at berkus.org> wrote:
+>>>>>
+>>>>> On 8/16/19 2:10 PM, Brendan Hickey wrote:
+>>>>> >
+>>>>> > We should regard upgrade clauses skeptically, particularly when the
+>>>>> > license steward is the only user of the license. This language could be
+>>>>> > used to generate a proprietary fork if the steward saw fit. The GPL at
+>>>>> > least claims that revisions will be in the spirit of the original, AGPL
+>>>>> > linking clause notwithstanding.
+>>>>>
+>>>>> I don't think that's significantly different. "in the spirit" is
+>>>>> subjectively interpretatable, and can mean whatever the issuing entity
+>>>>> wants it to mean.
+>>>>>
+>>>>> One key to this license, though, is that it really doesn't make sense
+>>>>> without a nonprofit foundation as the issuing entity.  I think that's
+>>>>> something we can assert for all updatability clauses, really.  With
+>>>>> NGOs, we can generally trust the original NGO to have the public
+>>>>> interest at heart.  With individuals & for-profit corporations, we
+>>>>> really can't.
+>>>>>
+>>>>> Now, we can't enforce that except via notes on the license at
+>>>>> opensource.org, of course.
+>>>>>
+>>>>> --
+>>>>> Josh Berkus
+>>>>
+>>>> _______________________________________________
+>>>> License-review mailing list
+>>>> License-review at lists.opensource.org
+>>>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>>>
+>>>
+>>>
+>>> --
+>>> henrik.ingo at avoinelama.fi
+>>> +358-40-5697354        skype: henrik.ingo            irc: hingo
+>>> www.openlife.cc
+>>>
+>>> My LinkedIn profile: http://fi.linkedin.com/pub/henrik-ingo/3/232/8a7
+>>> _______________________________________________
+>>> License-review mailing list
+>>> License-review at lists.opensource.org
+>>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+>
+>
+> --
+> henrik.ingo at avoinelama.fi
+> +358-40-5697354        skype: henrik.ingo            irc: hingo
+> www.openlife.cc
+>
+> My LinkedIn profile: http://fi.linkedin.com/pub/henrik-ingo/3/232/8a7
+> _______________________________________________
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
