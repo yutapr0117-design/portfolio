@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md / LICENSES/ACD-1.6-FIFTH-CLARIT
 
 ## What
 
-1.6 草案の試作の 6 冊目。5 冊目（§185〜§221）の続きで、節番号 222 から。議題 123（Codex の PR 8969 —— 32 条を詰める）の材料。
+1.6 草案の試作の 6 冊目。5 冊目（§185〜§221）の続きで、節番号 222 から。議題 123（Codex の PR 8969 —— 32 条を詰める）の材料。§259 は議題 126（LH-134 —— 非独占の被許諾者の *holds*）の材料。
 
 ## Why
 
