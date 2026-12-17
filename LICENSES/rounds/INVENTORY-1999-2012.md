@@ -11,6 +11,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 
 | 日付 | venue | 相手 / 向き | 中身 |
 |---|---|---|---|
+| 1999-05 | `license-discuss` | **観測（新しいライセンスの審査から Perens 氏の 1 通・OSI は増殖をできるだけ抑えるべき・1999-05-07）** | `1999-05-license-discuss-perens-discourage-license-proliferation-observed.txt` |
 | 2009-03-04 | OSI 理事会の公式議事録 | **観測（最終動議の短い抜粋）** | `2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt`。委員会の推奨と最終動議を区別する（`board-decisions.md` §8.1） |
 | 2002〜2005 | `license-discuss` | **観測（著作権を伴わない特許の許諾と、標準の特許方針・3 通）** | `2002-to-2005-license-discuss-standalone-patent-licences-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC0 の審査から、特許について述べた 7 通）** | `2012-02-license-review-cc0-submission-patent-statements-observed.txt` |
@@ -53,6 +54,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-17・準拠法は却下の理由にならない）** | `2008-03-license-review-eupl-perens-choice-of-law-not-grounds-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-16・準拠法を定めないことを求める案）** | `2008-03-license-review-eupl-perens-no-choice-of-law-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL から Perens 氏の 1 通・準拠法の条と OSI の法律顧問の範囲・2008-03-16）** | `2008-03-license-review-eupl-perens-choice-of-law-osi-counsel-observed.txt` |
+| 2008-03 | `license-review` | **観測（EUPL から Nelson 氏の 1 通・新しい版が拘束する条項は受け入れられない・2008-03-15）** | `2008-03-license-review-eupl-nelson-new-version-binding-clause-not-acceptable-observed.txt` |
 | 2006-03 | `license-discuss` | **観測（"Looking for license stewards" から 1 通・連絡の取れない steward の承認済みライセンス 12 本）** | `2006-03-license-discuss-looking-for-license-stewards-observed.txt` |
 | 2012-01 | `license-review` | **観測（"[PROPOSAL] Invite Creative Commons to submit CC0 Dedication." から 5 通・CC0 を招く前の、放棄と許諾を 1 つに持つ文書を審査できるかの議論）** | `2012-01-license-review-invite-cc0-observed.txt` |
 | 2012-01 | `license-review` | **観測（"four corners" の会話から 1 通・Moen 氏 2012-01-02・CC0 は予備の許諾のおかげでライセンス）** | `2012-01-license-review-four-corners-moen-cc0-fallback-observed.txt` |
@@ -95,9 +97,11 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-11・2007-12 | `license-discuss` / `license-review` | **観測（3 通・審査中に直すことへの法律家の受け止め、自動で新しい版へ移す条、曖昧でないライセンスと行数）** | `2004-11-and-2007-12-license-lists-rewriting-upgrade-and-length-observed.txt` |
 | 2004-11 | `license-discuss` | **観測（German Free Software License から 1 通・Nelson 氏 2004-11-26・言語の食い違いと英語の法律家のレビュー）** | `2004-11-license-discuss-gfsl-nelson-native-english-lawyer-observed.txt` |
 | 2004-12 | `license-discuss` | **観測（"For Approval: German Free Software License" から 1 通・Nelson 氏 2004-12-01）** | `2004-12-license-discuss-gfsl-nelson-intrinsic-need-observed.txt` |
+| 2004-12 | `license-discuss` | **観測（OZPLB から Nelson 氏の 1 通・自分のライセンスを出す理由にならない・2004-12-22）** | `2004-12-license-discuss-ozplb-nelson-not-a-reason-to-publish-own-license-observed.txt` |
 | 2003-07〜08 | `license-discuss` | **観測（"Academic Free License version 2.0" から 4 通・BSD 型が欠く細部を埋める、明確にするのに要る語数）** | `2003-07-and-08-license-discuss-afl-2-0-gaps-and-length-observed.txt` |
 | 2003-07 | `license-discuss` | **観測（Taylor 氏の 1 通・新しいライセンスの前に、既存のどれも合わない理由をリストに説明せよ）** | `2003-07-license-discuss-license-idea-taylor-first-step-observed.txt` |
 | 2007-10 | `license-discuss` | **観測（"For Approval: Microsoft Public License" から 2 通・残る異議は「また 1 つのライセンス」と「Microsoft だ」、ライセンスか提出者か）** | `2007-10-license-discuss-ms-pl-remaining-objections-observed.txt` |
+| 2007-10 | `license-discuss` | **観測（PostgreSQL Variant から Rosen 氏の 1 通・共同体が自分で頼めるのになぜ他人が出すのか・2007-10-10）** | `2007-10-license-discuss-postgresql-variant-rosen-community-can-ask-for-itself-observed.txt` |
 | 2012-06 | `license-discuss` | **観測（ライセンスの頁の再編の議論から 1 通・open source でも OSI に承認されない理由 3 つ）** | `2012-06-license-discuss-open-source-but-not-osi-approved-observed.txt` |
 | 2005-12〜2007-10 | `license-discuss` | **観測（Microsoft Community License と Reciprocal License の審査から 13 通・弁護士が指摘し提出者が認めた曖昧さが、本文を変えないまま承認された）** | `2005-12-to-2007-10-license-discuss-ms-cl-and-ms-rl-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（"Question on OSD #5" から 3 通・合衆国の取り戻しの規定があるので本当に perpetual なライセンスは無い）** | `2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` |
@@ -157,6 +161,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の再許諾の権限を project に渡す特許権者は少ない・1 通・2002-11-21）** | `2002-11-license-discuss-royalty-free-patent-policies-behlendorf-sublicense-not-their-own-observed.txt` |
 | 2010-10-07 | Schmitz 氏（EUPL の起草者） | **観測（netX の審査・一般的な免責は欧州で不当とされ、EUPL は故意と自然人への損害を除外しない理由・Wilson 氏の問いの引用つき）** | `2010-10-license-review-netx-schmitz-liability-exclusion-observed.txt` |
 | 2003-03 | `license-discuss` | **観測（Public Domain を一覧に載せる求め・5 通）** | `2003-03-license-discuss-public-domain-on-the-list-observed.txt` |
+| 2003-03 | `license-discuss` | **観測（AFL と GPL の両立から Behlendorf 氏の 1 通・商標は条件でなく「念押し」なら追加の制限ではない・2003-03-11）** | `2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・既に与えた許諾が取り消せないかは明らかでない）** | `2003-05-license-discuss-language-question-cowan-irrevocable-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・許諾の維持を目的とする法人に移せば取り消せない）** | `2003-05-license-discuss-language-question-cowan-corporation-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・取り消せないと書いても自分への約束で拘束しない）** | `2003-05-license-discuss-language-question-cowan-promise-observed.txt` |
@@ -165,6 +170,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2011-09 | `license-discuss` | **観測（Can OSI specify that public domain is open source?・4 通）** | `2011-09-license-discuss-can-osi-specify-public-domain-observed.txt` |
 | 2011-12 | `license-review` | **観測（"Submitting MPL for Approval" から 1 通・Fogel 氏 2011-12-15）** | `2011-12-license-review-mpl2-fogel-proliferation-not-grounds-observed.txt` |
 | 2011-12 | `license-review` | **観測（license-review 2011-12 の Submitting MPL for Approval から 1 通・Fogel 氏 2011-12-08・MPL 2.0 の Contributor Version と発効の日）** | `2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt` |
+| 2011-12 | `license-review` | **観測（MPL 2.0 から Perens 氏の 1 通・ライセンスの派生版を作りやすいことは増殖を招くが却下の理由ではない・2011-12-08）** | `2011-12-license-review-mpl-perens-derived-license-versions-not-grounds-for-rejection-observed.txt` |
 | 2011〜2017 | `license-discuss` / `license-review` | **観測（waive all rights と BSD + Patent から引いた 16 通・2 分割の 1/2 部）** | `2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt` |
 | 2011〜2017 | `license-discuss` / `license-review` | **観測（waive all rights と BSD + Patent から引いた 16 通・2 分割の 2/2 部）** | `2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-2of2.txt` |
 | 2011-05 | `license-discuss` | **観測（NASA の依頼の会話から 2 通・政府のコードがパブリックドメインなのは米国の中だけ、同意の無い人に条件はどう及ぶか）** | `2011-05-license-discuss-nasa-us-only-public-domain-observed.txt` |
@@ -182,6 +188,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-01〜04 | `license-review` | **観測（CC0 の審査から引いた 27 通・2 分割の 1/2 部）** | ドシエが引いた通だけを束ねた。スレッド全体ではない。`2012-01-to-04-license-review-cc0-cited-observed-1of2.txt` |
 | 2012-01〜04 | `license-review` | **観測（CC0 の審査から引いた 27 通・2 分割の 2/2 部）** | 同じ束の 2/2 部。`2012-01-to-04-license-review-cc0-cited-observed-2of2.txt` |
 | 2012-01 | `license-review` | **観測（four corners と PD/CC0 のスレッドから Fogel 氏の 1 通・PD dedication の語・2012-01-02）** | `2012-01-license-review-four-corners-fogel-pd-dedication-not-license-observed.txt` |
+| 2012-01 | `license-review` | **観測（CC0 の話題から Perens 氏の 1 通・他人が出さず作者の提出を待つと決めた先例・2012-01-02）** | `2012-01-license-review-four-corners-perens-wait-for-the-steward-to-submit-observed.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 1/2 部）** | 票数そのものが証拠なのでスレッドを全部置いた（規則 6）。`2012-03-license-review-cc0-straw-poll-observed-1of2.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 2/2 部）** | 同じ束の 2/2 部。`2012-03-license-review-cc0-straw-poll-observed-2of2.txt` |
 | 2010-04 / 2017-04〜05 | `license-review` | **観測（我々の類型の提出 2 件・全 10 通・2 分割の 1/2 部）** | **全期間 census（199 か月）が挙げた 27 件のうち、ドシエ未言及だった 2 件。** **(B) の最初の実質返信は Fontana 氏の *"Do you see anything distinctive about your license relative to FPL/0BSD?"*** ——**Landley 氏が後に我々へ向けたのと同じ問いが 9 年前に在った**。**そして McCoy 氏が試験を言葉にしている** —— *"the wording they use in CC0 is **much more comprehensive** … The language you use is **quite brief**"*。**当てた結果は 5 要素中 4 つ被覆・1 つ未対応**（`review-doctrine.md` §1.129）。**(A) は我々の類型で返信ゼロの 1 例。** |
@@ -189,6 +196,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2010-04 / 2017-04〜05 | `license-review` | **観測（我々の類型の提出 2 件・2 分割の 2/2 部）** | **同じ束の 2/2 部。** 本文は無改変で、2 部を順に結合すれば元に戻る（分割は早期警告 800 行のため・**行境界**。**一次資料に予算行を与えるのではなく、下に収める**）|
 | 2010-04 | `license-review` | **観測（BSD+1 から Berkus 氏の 1 通・見慣れないライセンスは採用を妨げる・2010-04-05）** | `2010-04-license-review-bsd-plus-1-berkus-pick-established-license-observed.txt` |
 | 2010-04 | `license-review` | **観測（KLLSD から Berkus 氏の 1 通・承認済みを調べたか・法律家の助言・2010-04-05）** | `2010-04-license-review-kllsd-berkus-examined-approved-attorney-advice-observed.txt` |
+| 2010-04 | `license-review` | **観測（BSD+1 から Perens 氏の 1 通・オープンソースの開発者に無償で付く弁護士の一覧は無い・2010-04-05）** | `2010-04-license-review-bsd-plus-1-perens-pro-bono-attorneys-observed.txt` |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 1/3 部）** | **ACD が立っている 2 問（著作権は放棄できるか / 「irrevocable」に何が残るか）を、リスト自身がどう扱ったか。****不利**: 実務弁護士 Lawrence Rosen 氏が *"If you want to worry about copyright law, consider **17 USC 203**"* と、我々が `jurisdictions.md` 5a で statute から見つけた当の条文を「心配すべき橋」として名指ししている。**有利**: Tom Callaway 氏（Fedora）が Red Hat Legal の結論として *"such a declaration, were it to go to trial, would likely **limit the effectiveness of the copyright 'holder' suing for infringement**"* ——**放棄の可否が不確かでも、明確な献呈は効果を持つ**（`jurisdictions.md` 5c） |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 2/3 部）** | **同じスレッドの 2/3 部。** 本文は無改変で、3 部を順に結合すれば元に戻る（分割は Check 365 の 1,000 行上限のため・**行境界**） |
 | 2012-08 | `license-discuss` | **観測（著作権の放棄可能性・全 34 通・3 分割の 3/3 部）** | **同じスレッドの 3/3 部。** 本文は無改変で、3 部を順に結合すれば元に戻る（分割は Check 365 の 1,000 行上限のため・**行境界**） |
@@ -205,6 +213,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-03 | `license-discuss` | **観測（"Static v. Dynamic Linking -- redux" から 1 通・Nelson 氏 2002-03-16）** | `2002-03-license-discuss-static-dynamic-nelson-interpret-observed.txt` |
 | 2002-03 | `license-discuss` | **観測（"OSD modification regarding what license can require of user" から 1 通・Perens 氏 2002-03-13）** | `2002-03-license-discuss-osd-modification-perens-not-no-use-observed.txt` |
 | 2002-03 | `license-discuss` | **観測（"OSD modification regarding what license can require of user" から 1 通・Nelson 氏 2002-03-16）** | `2002-03-license-discuss-osd-modification-nelson-use-restricted-observed.txt` |
+| 2002-06 | `license-discuss` | **観測（AFL から Rosen 氏の 1 通・ライセンスの本文に著作権を主張するのは版の管理のため・2002-06-25）** | `2002-06-license-discuss-afl-rosen-copyright-in-license-text-version-control-observed.txt` |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（2of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（3of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（4of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |

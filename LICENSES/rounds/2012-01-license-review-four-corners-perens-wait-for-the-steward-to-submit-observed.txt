@@ -1,0 +1,55 @@
+Source: OSI license-review public archive, 2012-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2012-January.txt=2026-10-24T12:25:48Z
+Messages: 1 selected from 25 subject-filter matches.
+Subject-filter: literal "four corners"
+Selected-subjects: ["OSI, legal conditions outside the \"four corners\" of the license, and PD/CC 0 [was Re: Can OSI specify that public domain is open source?]"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Tue Jan  3 00:54:28 2012
+From: bruce at perens.com (Bruce Perens)
+Date: Mon, 02 Jan 2012 16:54:28 -0800
+Subject: [License-review] OSI,
+ legal conditions outside the "four corners" of the license,
+ and PD/CC 0 [was Re: Can OSI specify that public domain is open source?]
+In-Reply-To: <20120103001255.GF22539@linuxmafia.com>
+References: <CAFPTOkWtgFFC=XjFquDdChuWY5RWc1Q4QnZh=zaf2uW15dP=Xw@mail.gmail.com>
+	<20120102230634.GE22539@linuxmafia.com>
+	<87y5tpzo04.fsf@kwarm.red-bean.com>
+	<20120103001255.GF22539@linuxmafia.com>
+Message-ID: <4F0251C4.6080808@perens.com>
+
+See the mailing-list dialogue when I submitted the Google WebM license 
+instead of waiting for Google to do so. The decision was to wait for 
+Google rather than allow me to force the issue. However, Google did 
+respond positively, allowing me to work with their attorney until I felt 
+the license was acceptable.
+
+We can't expect everyone to respond at all, and IMO it's within OSI's 
+purview to say, clearly, that something is /not /an Open Source license 
+and thus inform their community that it's not acceptable. This doesn't 
+have to be the same process as reviewing a license for acceptance.
+
+     Thanks
+
+     Bruce
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120102/9ea697d2/attachment.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: bruce.vcf
+Type: text/x-vcard
+Size: 266 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120102/9ea697d2/attachment.vcf>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 4447 bytes
+Desc: S/MIME Cryptographic Signature
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120102/9ea697d2/attachment.p7s>
+

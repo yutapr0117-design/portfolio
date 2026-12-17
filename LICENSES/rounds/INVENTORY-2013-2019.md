@@ -23,6 +23,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2015-09 | `license-discuss` | **観測（Rosen 氏の 1 通・オープンソースのライセンスは裸の約束ではない、対価はあふれている）** | `2015-09-license-discuss-violations-rosen-consideration-abounds-observed.txt` |
 | 2015-09 | `license-review` | **観測（Berkus 氏の 1 通・既にそうなら条は要らず、そうでないなら条は悪い）** | `2015-09-license-review-oset-ns-berkus-not-needed-observed.txt` |
 | 2015-09 | `license-review` | **観測（Fontana 氏の 1 通・OSD に合っても OSI が承認するとは考えられないライセンスがある）** | `2015-09-license-review-oset-ns-fontana-inconceivable-observed.txt` |
+| 2015-09 | `license-review` | **観測（LiLiQ から Phipps 氏の 1 通・許可が前もって与えられている確かさ・助言者に尋ねる必要があれば確かではない・2015-09-24）** | `2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt` |
 | 2014-04 | `license-discuss` | **観測（"why standard licenses" の FAQ の下書きから 4 通・承認は受け入れの床か信頼か）** | `2014-04-license-discuss-why-standard-licenses-observed.txt` |
 | 2015-05・08 | `license-discuss` | **観測（Apache の第三者ライセンス方針の 2 件名から 7 通・下流の一覧は各組織が決める、opensource.org からの返信）** | `2015-05-and-08-license-discuss-apache-third-party-policy-observed.txt` |
 | 2019-08 | `license-discuss` | **観測（"For Public Comment: The Libre Source License" から 4 通・個人の起草者に示された順序、list に出すことの適否）** | `2019-08-license-discuss-libre-source-license-observed.txt` |
@@ -81,6 +82,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-10 | `license-review` | **観測（Fontana 氏・SPDX の一覧は承認でない・1 通・2018-10-16）** | `2018-10-license-review-rename-fpl-0bsd-fontana-spdx-observed.txt` |
 | 2018-10 | `license-review` | **観測（Fontana 氏・CC0 の取り下げと、名の先行の使用・1 通・2018-10-16）** | `2018-10-license-review-rename-fpl-0bsd-fontana-cc0-name-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL v1 から Kuhn 氏の 1 通・公開の起草の手続き・2018-10-16）** | `2018-10-license-review-sspl-kuhn-public-drafting-process-observed.txt` |
+| 2018-10 | `license-review` | **観測（SSPL から Kuhn 氏の 1 通・license-review は既に公に吟味されたライセンスを OSD に当てる狭い仕事・2018-10-17）** | `2018-10-license-review-sspl-kuhn-review-evaluates-already-publicly-vetted-licenses-observed.txt` |
+| 2018-10 | `license-review` | **観測（SSPL から Kuhn 氏の 1 通・誰が起草し誰が承認を求めるかを知ることが大事・2018-10-17）** | `2018-10-license-review-sspl-kuhn-important-to-know-who-drafted-observed.txt` |
+| 2018-10 | `license-review` | **観測（SSPL から Perens 氏の 1 通・起草した人が名乗らず議論にも出ていない・2018-10-18）** | `2018-10-license-review-sspl-perens-who-wrote-the-license-not-identified-observed.txt` |
 | 2019-06 | `license-discuss` | **観測（"Copyright on APIs" から 2 通・在るか分からない権利を主張すること、名指すことが権利の拡張の例になること）** | `2019-06-license-discuss-api-copyright-claiming-rights-observed.txt` |
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL の審査で Berkus 氏が条ごとに付けた所見の 1 通・迂回を禁じる法には政府の行為の例外が要るか）** | `2019-08-license-review-cal-anti-circumvention-exemption-observed.txt` |

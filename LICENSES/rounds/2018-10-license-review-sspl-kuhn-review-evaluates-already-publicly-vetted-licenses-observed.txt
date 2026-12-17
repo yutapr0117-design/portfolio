@@ -1,0 +1,60 @@
+Source: OSI license-review public archive, 2018-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2018-October.txt=2026-10-24T12:26:12Z
+Messages: 1 selected from 84 subject-filter matches.
+Subject-filter: literal "Server Side Public License"
+Selected-subjects: ["Approval: Server Side Public License, Version 1 (SSPL v1)"]
+Senders: Bradley M. Kuhn
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bkuhn at ebb.org  Thu Oct 18 04:32:46 2018
+From: bkuhn at ebb.org (Bradley M. Kuhn)
+Date: Wed, 17 Oct 2018 21:32:46 -0700
+Subject: [License-review] Approval: Server Side Public License,
+ Version 1 (SSPL v1)
+In-Reply-To: <CAJ6sj3dw+QCyDfi2P5+gKNLF4xQdmCB08i8fiY6mtb6K1CqPCw@mail.gmail.com>
+References: <CAJ6sj3fnPf4ovFyWF7R_i_6tVLuC=J9BBfE4WqnuoB_-jjhzCg@mail.gmail.com>
+ <CAJ6sj3dw+QCyDfi2P5+gKNLF4xQdmCB08i8fiY6mtb6K1CqPCw@mail.gmail.com>
+Message-ID: <20181018043246.ogvbts7lmraf7brb@ebb.org>
+
+Eric Shultz has asked Eliot some good questions (and I'm not surprised, as
+Eric one of the key community members who has been exploring the future of
+web services copyleft).  However, I am still not convinced that the OSI's
+license-review process is the place where...
+
+Eliot Horowitz wrote a little while ago:
+> We [MongoDB] think it is time for an extension of copyleft.
+
+... the FOSS community as a whole should decide how, when, and where strong
+copyleft should be expanded, and, who should be the license steward for that
+expansion.  Strong copyleft was invented in 1985 and last expanded in 2002.
+It may indeed be useful to begin discussion soon if expansion is possible.
+There has already been discussion in copyleft-next about that topic, so
+that is one forum (among many) where the discussion could rekindle.
+
+The OSI license-review has a fundamental and important but ultimately narrow
+job: to evaluate already-publicly-vetted licenses against the OSD and decide
+if those licenses meet the OSD -- and that process is mandated to occur in a
+period of about 60 days from submission to OSI Board decision.  It is just
+unreasonable to ask the OSI to moderate the complex community discussion
+necessary for considering expansion of copyleft.  If nothing else, it's
+unfair to drag the good people who volunteer their time as OSI directors
+into such a high-pressure, time-compressed political game.
+
+MongoDB should withdraw their request for license-review for now; we should
+move the discussion of copyleft expansion over to OSI's license-discuss and
+copyleft-next mailing lists instead; we should encourage that discussion to
+blossom, expanding out into other areas of the community.  This will allow
+the FOSS process of wide-ranging public discussion to shake out these ideas,
+just as was done with Affero GPL from the 2002-2008 period of its vetting.
+
+Given the higher level of sophistication of the FOSS community today, I suspect
+we could yield reasonable consensus in just 3-4 (instead of 6) years from now.
+--
+Bradley M. Kuhn
+
+Pls. support the charity where I work, Software Freedom Conservancy:
+https://sfconservancy.org/supporter/
+
+

@@ -1,0 +1,33 @@
+Source: OSI license-review public archive, 2010-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2010-April.txt=2026-10-24T12:27:08Z
+Messages: 1 selected from 24 subject-filter matches.
+Subject-filter: literal "BSD+1"
+Selected-subjects: ["BSD+1 License"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Mon Apr  5 22:22:26 2010
+From: bruce at perens.com (Bruce Perens)
+Date: Mon, 05 Apr 2010 15:22:26 -0700
+Subject: BSD+1 License
+In-Reply-To: <4BBA12E2.9040502@postgresql.org>
+References: <18D22720-AA00-4C09-B75B-D604DAC18E91@lavabit.com> <4BBA12E2.9040502@postgresql.org>
+Message-ID: <4BBA62A2.8060809@perens.com>
+
+Josh Berkus wrote:
+>
+> Effectively such a license would be shareware and not open source.  You do realize that, yes?
+>   
+Read the license text, please, not just the commentary. The overall 
+requirements he made of commercial users were within the OSD. He 
+probably hit the anti-discrimination rule.
+
+I told him offline about SFLC and Beekman. I don't have a full list of 
+attorneys willing to do pro bono for Open Source developers. Does anyone?
+
+    Thanks
+
+    Bruce
+
