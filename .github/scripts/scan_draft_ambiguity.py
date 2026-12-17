@@ -39,7 +39,7 @@
       Unless / To the extent / So far as) の中に否定と or / nor が在るものを出す。"whether or not" は数えない。
   (u) 1 つの句の中の "X and Y or Z" —— 区切りの無い句で and と or が混ざると、(X and Y) or Z と X and (Y or Z) に割れる
       (2026-12-17・Hermes の issue 8995: PR 8969 の 10.1 *name and version or the identifier* で、識別子だけの通知が適用の道から
-      外れる読みが立った)。限定詞・否定・動詞を含む中の項、whether / either / both の後、前置詞の繰り返しは数えない。
+      外れる読みが立った)。限定詞・否定・動詞・助動詞を含む中の項、whether / either / both の後、Z が前置詞のものは数えない。
 
 **--law** (2026-11-16・50 の方法の (a)): 条ごとに「法に頼る句」(to the extent / applicable law / where … permits /
 in a jurisdiction / held invalid / takes effect / is not / does not …) を抜き、5 人の帯 (1c §1〜4・30 §5〜7・50 §8〜10・
@@ -258,7 +258,9 @@ def negated_condition_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
 # (u) の中の項に在ると、or (and) がその名詞句・動詞句の内側で結ぶと示す語 (限定詞・否定・前置詞の to/by・動詞)。項の頭だけでなく
 # 途中も見る: *extract and re-utilise the whole or any substantial part* (1.0〜1.4 の 7.2) は or が *the whole* の内側で結ぶ。
 _GROUPING_WORD = re.compile(r"\b(?:any|the|a|an|each|every|not|to|by|otherwise|its|their|his|her|all|no|such|that|this|those|"
-                            r"these|is|are|was|does|do|has|have)\b", re.I)
+                            r"these|is|are|was|does|do|has|have|may|must|shall|will|can)\b", re.I)
+# Z が前置詞なら、2 つ目の接続詞は新しい前置詞句をつなぐ (*in any current or future medium and for any number* —— CC0 の対照・2026-12-17)
+_PREP = re.compile(r"(?:for|to|by|of|under|in|on|with|from|at|as|through|without)$", re.I)
 _WORD = r"[\w'’-]+"
 
 
@@ -268,7 +270,8 @@ def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     へ詰め、識別子だけの通知 (SPDX の 1 行) が適用の道から外れる読みが立った。main の形はカンマと 2 つ目の *that bears* で道を
     分けていた)。読む候補であって欠陥の証拠ではない。Check 468an (ADVISORY・議題 125) が草案で 0 を保つ。次の形は、語がまとまりを閉じるので数えない: 中の項 Y が限定詞・否定・動詞を
     含む (*and any adaptation or collection* —— or は any の内側)、句の前に whether / either / both / neither / between が在る、
-    Z が X の前の前置詞の繰り返し (*for X and Y or for Z*)。
+    Z が前置詞 (*for X and Y or for Z*・*in X or Y medium and for Z*)。助動詞 (may / must …) も項の中で
+    まとまりを閉じる語に数える。
 
     >>> mixed_coordination_hits({'10.1': "a notice giving this Dedication's name and version or the identifier ACD-1.6, for example"})
     [('10.1', "a notice giving this Dedication's name and version or the identifier ACD-1.6")]
@@ -288,6 +291,10 @@ def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     []
     >>> mixed_coordination_hits({'2.2': 'whether copies and adaptations or neither are made'})
     []
+    >>> mixed_coordination_hits({'4': 'add Your own copyright statement to Your modifications and may provide additional or different terms'})
+    []
+    >>> mixed_coordination_hits({'2': 'in any current or future medium and for any number of copies'})
+    []
     >>> mixed_coordination_hits({'2.2': 'COPIES AND ADAPTATIONS OR TRANSLATIONS'})
     [('2.2', 'COPIES AND ADAPTATIONS OR TRANSLATIONS')]
     """
@@ -302,8 +309,7 @@ def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
                 pre = seg[:m.start()]
                 if re.search(r"\b(?:whether|either|both|neither|between)\b", pre + " " + x, re.I):
                     continue
-                preps = re.findall(r"\b(for|to|by|of|under|in|on|with|from)\b", pre + " " + x, re.I)
-                if preps and z.lower() == preps[-1].lower():
+                if _PREP.match(z):
                     continue
                 # 文脈: X の前の 40 字から、Z の後の 2 語まで
                 tail = re.match(r"(?:\s+\S+){0,2}", seg[m.end():]).group(0)
