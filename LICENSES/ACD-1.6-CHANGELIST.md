@@ -426,6 +426,43 @@ ACD-1.5 は 2026-12-04 に確定・凍結した。草案 `ACD-1.6-DRAFT.txt` は
 | L | T385 | 2.3 | T384 (A′) の引き金が 1.11 の身分で決まり、通知で献呈された Work が他人の取り込みで寄与になる（(a) +7 / (a′) +5） | 台帳 LH-133・Hermes の PR 8954 | —— | 議題 121 | **採った (a′)**（議題 121）—— 草案へ |
 | L | T386 | 2.3 | T385 の後の *the Contribution* 3 か所の先行詞を *for each of the Dedicator's Contributions* と *that Contribution* に（(e) +6） | ドシエの反例（議題 121 の採用の木） | —— | 議題 122 | **採った (e)**（議題 122）—— 草案へ |
 | L | T387 | 2.3 | 組む側の中身を寄与ごとに外の相手と対に（+7） | Hermes の反例（issue 8986・PR 8987） | —— | 議題 124 | **採った（ドシエの形）**（議題 124）—— 草案へ（試作 `ACD-1.6-FIFTH-CLARITY-TRIAL.md` §220） |
+| L | T388 | 1.2 | Codex の詰め（-7） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §222（議題 123 の材料・2026-12-17） |
+| L | T389 | 1.3 | Codex の詰め（-13） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §223（議題 123 の材料・2026-12-17） |
+| L | T390 | 1.4 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §224（議題 123 の材料・2026-12-17） |
+| L | T391 | 1.5 | Codex の詰め（-4） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §225（議題 123 の材料・2026-12-17） |
+| L | T392 | 1.6 | Codex の詰め（-5） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §226（議題 123 の材料・2026-12-17） |
+| L | T393 | 1.7 | Codex の詰め（-13） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §227（議題 123 の材料・2026-12-17） |
+| L | T394 | 1.12 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §228（議題 123 の材料・2026-12-17） |
+| L | T395 | 2.1 | Codex の詰め（-13） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §229（議題 123 の材料・2026-12-17） |
+| L | T396 | 2.2 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §230（議題 123 の材料・2026-12-17） |
+| L | T397 | 2.4 | Codex の詰め（-4） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §231（議題 123 の材料・2026-12-17） |
+| L | T398 | 2.5(a) | Codex の詰め（-3） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §232（議題 123 の材料・2026-12-17） |
+| L | T399 | 2.5(b) | Codex の詰め（-10） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §233（議題 123 の材料・2026-12-17） |
+| L | T400 | 2.5(d) | Codex の詰め（-7） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §234（議題 123 の材料・2026-12-17） |
+| L | T401 | 2.6 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §235（議題 123 の材料・2026-12-17） |
+| L | T402 | 2.7 | Codex の詰め（-9） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §236（議題 123 の材料・2026-12-17） |
+| L | T403 | 3.1 | Codex の詰め（-9） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §237（議題 123 の材料・2026-12-17） |
+| L | T404 | 3.2 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §238（議題 123 の材料・2026-12-17） |
+| L | T405 | 4.2 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §239（議題 123 の材料・2026-12-17） |
+| L | T406 | 4.4 | Codex の詰め（-5） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §240（議題 123 の材料・2026-12-17） |
+| L | T407 | 5.2 | Codex の詰め（-21） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §241（議題 123 の材料・2026-12-17） |
+| L | T408 | 5.6 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §242（議題 123 の材料・2026-12-17） |
+| L | T409 | 6.1 | Codex の詰め（-17） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §243（議題 123 の材料・2026-12-17） |
+| L | T410 | 6.3 | Codex の詰め（-5） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §244（議題 123 の材料・2026-12-17） |
+| L | T411 | 7.1 | Codex の詰め（-7） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §245（議題 123 の材料・2026-12-17） |
+| L | T412 | 7.4 | Codex の詰め（-3） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §246（議題 123 の材料・2026-12-17） |
+| L | T413 | 7.6 | Codex の詰め（-10） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §247（議題 123 の材料・2026-12-17） |
+| L | T414 | 8.1 | Codex の詰め（-8） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §248（議題 123 の材料・2026-12-17） |
+| L | T415 | 9.1 | Codex の詰め（-10） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §249（議題 123 の材料・2026-12-17） |
+| L | T416 | 9.2 | Codex の詰め（-15） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §250（議題 123 の材料・2026-12-17） |
+| L | T417 | 10.1 | Codex の詰め（-4） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §251（議題 123 の材料・2026-12-17） |
+| L | T418 | 10.1 | Codex の詰め（-5） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §252（議題 123 の材料・2026-12-17） |
+| L | T419 | 10.2 | Codex の詰め（-26） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §253（議題 123 の材料・2026-12-17） |
+| L | T420 | 10.4 | Codex の詰め（-19） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §254（議題 123 の材料・2026-12-17） |
+| L | T421 | 10.5 | Codex の詰め（-13） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §255（議題 123 の材料・2026-12-17） |
+| L | T422 | 10.5(a) | Codex の詰め（-2） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §256（議題 123 の材料・2026-12-17） |
+| L | T423 | 10.5(b) | Codex の詰め（-2） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §257（議題 123 の材料・2026-12-17） |
+| L | T424 | 10.6 | Codex の詰め（-6） | Codex の PR 8969 | —— | 議題 123 | 試作 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` §258（議題 123 の材料・2026-12-17） |
 | 3 | R1・T183 | 2.7 | 独立の語が「予備 / 受け皿 / 二段」と読まれる（外向きの 3 冊で 10 件前後） | ドシエ（言い換えの照合） | 対象外（読み違えの型） |  | 試作 T183 —— 反例の段で、本文に *fallback* を名指すか、外向きの冊の側で潰すかを比べる |
 | 3 | R2・T184 | 4.1 | *other than in Your capacity as a Dedicator* が言い換えで落ちる（6 冊で 15 件） | ドシエ（言い換えの照合） | 対象外 |  | 試作 T184（句を文の頭へ寄せるか・10.4 の定義との往復を当てる） |
 | 3 | R3 | 10.2 | 第 1 文と第 2 文の取り違え（2 冊） | ドシエ（言い換えの照合） | 対象外 |  | n8 10.2 で 2 文の役を確かめる |

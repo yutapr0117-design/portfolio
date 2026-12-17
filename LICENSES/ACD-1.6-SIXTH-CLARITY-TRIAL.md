@@ -1,0 +1,481 @@
+---
+file: LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md
+audience: 次のセッションの実装者（一次読者）/ 監査人
+last-updated: 2026-12-17
+canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md (§185〜§221) / LICENSES/ACD-1.6-DRAFT.txt
+---
+
+# ACD-1.6 草案の試作（6 冊目）—— §222 から
+
+5 冊目が予算（Check 52 の 950 行）を越え（Hermes の §221 で 998 行）、議題 123（issue 8979・Codex の PR 8969 —— 32 条を詰める）の材料が入らないので節の単位で分けた。節番号は続き番号。規則は 1 冊目の冒頭に従う。
+
+**数え**: Codex の PR 8969 を議題 124 の採用の後の草案（5,502 語）に 3 方向で重ねた（衝突 0）—— **37 か所・-317 → 5,185 語**。各節の差は空白で均した語で、近い変更は 1 行にまとめた（前後 3 語）。
+
+**物差し**: 同じ効果なら短い方（オーナー 2026-12-14）。効果の割れが立つ節は採らない（議題 116〜122 で詰めるたびに割れが出た —— 本文の逆側）。
+
+**本文の推し（全節に共通）**: 反例と測りの後に決める。効果の割れが立てば採らない —— 短さより割れの無さ。
+
+**逆側（全節に共通）**: 詰めると 7 回の法域の読みが読んだ本文から離れる —— 固定の後の開示の読み 1 回がその差を読む（議題 114）。
+
+**手順の注**: 10.1 の例の通知の段は行頭の *Full text:* と *SPDX-License-Identifier:* を保つ（Check 445e）。
+
+## 222. T388 —— 1.2 を詰める（-7）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"which the Dedicator has applied this Dedication,"* → 後 *"which the Dedicator applied this Dedication,"*
+- 前 *"medium and form, and every separable part of it. It does not include the text of this Dedication."* → 後 *"medium and form, including each separable part but excluding this Dedication's text."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -7
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 223. T389 —— 1.3 を詰める（-13）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"means each person who applies this Dedication to"* → 後 *"means each person applying this Dedication to"*
+- 前 *"that person's authority. As to each Dedicator, the Work is the material to which that Dedicator has applied this Dedication. This Dedication operates severally as to each Dedicator, and the failure of one Dedicator's"* → 後 *"that person's authority. This Dedication operates severally. For each Dedicator the Work means the material to which that Dedicator applies this Dedication. Failure of one Dedicator's"*
+- 前 *"not affect another's. Succeeding the Dedicator, or being named in Section 7.2, makes no person a Dedicator; Section 7.2 states how such a person is bound."* → 後 *"not affect another's. Neither succession nor listing in Section 7.2 makes anyone a Dedicator. Section 7.2 specifies whom it binds and how."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -13
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: ドシエの先行の反例: 時制 *has applied → applies* は過去に適用した素材を外す読み —— 戻す
+- **採否**: （反例と測りの後に）
+
+## 224. T390 —— 1.4 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"permission given here. A permission an automated system exercises is given equally to the person on whose behalf it acts and to the person who operates it."* → 後 *"permission given here. Each permission an automated system exercises extends equally to its operator and anyone on whose behalf it acts."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 225. T391 —— 1.5 を詰める（-4）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"the rights of an author or performer to be identified,"* → 後 *"the rights of authors or performers to be identified,"*
+- 前 *"object to derogatory treatment, to control first publication, and any other right of a personal character that the law confers on an author or performer, now or in"* → 後 *"object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or in"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -4
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 226. T392 —— 1.6 を詰める（-5）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"holds or may come to hold, anywhere in the"* → 後 *"holds or may later hold anywhere in the"*
+- 前 *"and names, and rights under the law of data protection, privacy, publicity, or personality. A right that"* → 後 *"and names, and data protection, privacy, publicity and personality rights. A right that"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -5
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 227. T393 —— 1.7 を詰める（-13）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *""Patent Claims" means claims of patents that the Dedicator owns, solely or jointly, or controls, when the Dedicator applies this Dedication or at any later time. The Dedicator controls"* → 後 *""Patent Claims" means patent claims the Dedicator owns solely or jointly, or controls, upon applying this Dedication or later. The Dedicator controls"*
+- 前 *"2.5. A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent"* → 後 *"2.5. A claim the Dedicator owns solely or jointly upon applying this Dedication or later remains a Patent"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -13
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: ドシエの先行の反例: 小文字の *patent claim* は定義語 *Patent Claim* と別の物に読める —— 戻す
+- **採否**: （反例と測りの後に）
+
+## 228. T394 —— 1.12 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"and "in particular" do not limit what precedes them; and a law includes that law as amended or replaced. In this Dedication,"* → 後 *"and "in particular" are non-exhaustive. A law includes its amended and replacement versions. In this Dedication,"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 229. T395 —— 2.1 を詰める（-13）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"2.1 Dedication. Subject to the exception that follows, the Dedicator irrevocably"* → 後 *"2.1 Dedication. With one exception, the Dedicator irrevocably"*
+- 前 *"for their full term and any extension, restoration, or revival of any of them, and places the"* → 後 *"for their full terms including any extension, restoration or revival, and places the"*
+- 前 *"such an act. That exception is a share in a co-owned right whose surrender would pass to another holder, and lasts until every other"* → 後 *"such an act. A co-owner's share is excepted if surrender would pass that share to another holder, but only until every other"*
+- 前 *"under Section 7.2. The surrender transfers no right to any person. The Dedicator likewise"* → 後 *"under Section 7.2. Surrender transfers no rights. The Dedicator likewise"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -13
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 230. T396 —— 2.2 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"whatsoever, in source, object, or any other form, and by any means now known or later devised. The licence includes"* → 後 *"whatsoever, in source, object or any other form, by any present or future means. The licence includes"*
+- 前 *"this Dedication is that every type of use, known or unknown, be permitted as fully as"* → 後 *"this Dedication is to permit every use, known or unknown, as fully as"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 231. T397 —— 2.4 を詰める（-4）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"non-exclusive, sublicensable, and transferable, and are irrevocable for"* → 後 *"non-exclusive, sublicensable, and transferable. They are irrevocable for"*
+- 前 *"Patent Claim they reach and any extension, restoration, or revival of"* → 後 *"Patent Claim they reach, including any extension, restoration or revival of"*
+- 前 *"applies this Dedication, whether or not that person has yet received any of it or acted."* → 後 *"applies this Dedication, even without prior receipt or action by that person."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -4
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 232. T398 —— 2.5(a) を詰める（-3）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"(a) any Covered Right, in respect of any use of the Work or of any Result. Paragraph"* → 後 *"(a) any Covered Right for any use of the Work or any Result. Paragraph"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -3
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 233. T399 —— 2.5(b) を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"Section 2.3 states, in respect of any such act, or against anyone who obtains, directly or indirectly,"* → 後 *"Section 2.3 states, for any such act, or against anyone obtaining, directly or indirectly,"*
+- 前 *"by an act that Section 2.3 describes,"* → 後 *"by an act Section 2.3 describes,"*
+- 前 *"assisting the owner of a claim of a patent that the Dedicator is entitled to enforce, but does not own, to assert or exercise it, as required by a contract that the Dedicator made"* → 後 *"assisting the owner in asserting or exercising a patent claim the Dedicator is entitled to enforce but does not own, as required by a contract the Dedicator made"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -10
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: ドシエの先行の反例: 小文字の *patent claim* —— 戻す
+- **本文の反例（26cfb7・2026-12-17）**: main の *"the owner of a claim of a patent that the Dedicator is entitled to enforce"* は *owner* をその場で定めていた。詰めた *"assisting the owner in asserting or exercising a patent claim …"* では *the owner* が後の *a patent claim* を先取りして指し、先行詞の無い定冠詞になる（誰の owner か —— 特許の / 請求項の / Work の）。効果は文脈で決まるが、語で決めていない。推し: 採るなら *the owner of that claim* の形（+3）で測り直す。
+- **採否**: （反例と測りの後に）
+
+## 234. T400 —— 2.5(d) を詰める（-7）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"the Work or of any Result, which this Dedication permits or purports to permit, as wrongful, or"* → 後 *"the Work or any Result permitted or purportedly permitted here, as wrongful, or"*
+- 前 *"Work contains, including a claim under a right of privacy, publicity, or personality. Paragraph (d) reaches"* → 後 *"Work contains, including claims under privacy, publicity or personality rights. Paragraph (d) reaches"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -7
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 235. T401 —— 2.6 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"Rights. The Dedicator also waives all the Dedicator's Moral Rights in the Work, and consents, at any time, including after the Dedicator's"* → 後 *"Rights. The Dedicator waives all its Moral Rights in the Work. The Dedicator consents, at any time, even after the Dedicator's"*
+- 前 *"otherwise infringe them, including omitting the author's"* → 後 *"otherwise infringe them, whether foreseen or not. Examples include omitting the author's"*
+- 前 *"combination with other material, and use in training a model, whether foreseen or not. The waiver, the consent, and the covenant in Section 2.5(c) extend to no other material of the Dedicator, except as to"* → 後 *"combination with other material and model training. This waiver and consent and the covenant in Section 2.5(c) exclude the Dedicator's other material, except as to"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **本文の反例（26cfb7・2026-12-17）**: *"The Dedicator waives all its Moral Rights"* の *its* は、献呈者が自然人のとき（人格権を持つのは主に自然人）に人を *it* で受ける。議題 124 の採用の後の草案で献呈者を *its* で受けるのは *"the Dedicator or its property"* の 1 か所だけで、ほかは *the Dedicator's* で受ける。Codex の詰めはこれを 4 か所にする（2.6・3.1・10.x の *its signature* を足す）。効果は割れないが、自然人の権利を *its* で受けると、審査者が別の主体を指すのかと問う種になる。推し: 採るなら *the Dedicator's Moral Rights* に戻す（+1）。
+- **採否**: （反例と測りの後に）
+
+## 236. T402 —— 2.7 を詰める（-9）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"Dedication is given in its own right, cumulatively, for every"* → 後 *"Dedication is given independently, cumulatively, for every"*
+- 前 *"them is effective in any jurisdiction, and none depends on how that question is answered."* → 後 *"them is effective anywhere. None depends on the answer."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -9
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 237. T403 —— 3.1 を詰める（-9）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"or Patent Claims. The Dedicator withdraws any Reservation in respect of the Work that the Dedicator has the power to withdraw,"* → 後 *"or Patent Claims. As to the Work, the Dedicator withdraws any Reservation within its power to withdraw,"*
+- 前 *"reliance on every Reservation in respect of the Work."* → 後 *"reliance on every Reservation."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -9
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **本文の反例（26cfb7・2026-12-17）**: *"As to the Work, the Dedicator withdraws any Reservation within its power to withdraw"* の *its* は、直前の *the Work* にも *the Dedicator* にも掛かる（main は *that the Dedicator has the power to withdraw* と主語を名指していた）。また、末の *"disclaims reliance on every Reservation"* が文頭の *As to the Work* の掛かりの内にあるかは、等位の後半なので読みが残る（main は *in respect of the Work* を句ごとに置いていた）。後者が外れる読みでは、Work 以外の素材への留保まで依拠を放棄したと読める —— 広がる向き。推し: 採るなら *within the Dedicator's power* に戻し、末の *in respect of the Work* を残す形（+5 前後）で測り直す。
+- **採否**: （反例と測りの後に）
+
+## 238. T404 —— 3.2 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"an automated system, whether or not a person directed, reviewed, or edited it, and asserts none"* → 後 *"an automated system, regardless of human direction, review or editing, and asserts none"*
+- 前 *"Work are so generated, and no permission given here depends on the answer. Where a right this Dedication reaches subsists, or is later held to subsist, this Dedication applies to it."* → 後 *"Work are so generated. No permission here depends on the answer. This Dedication applies to every right within its scope that subsists or is later held to subsist."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 239. T405 —— 4.2 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"any licence, consent, waiver, or covenant in this Dedication to arise or"* → 後 *"any licence, consent, waiver or covenant here to arise or"*
+- 前 *"that is not revocable, the Dedicator waives notice of acceptance, and an act that this Dedication permits may accept it. The offer is made also on behalf of, and binds, every person Section 7.2 names, and does not lapse on the Dedicator's death, dissolution, or any transfer,"* → 後 *"that is not revocable. The Dedicator waives notice of acceptance. An act this Dedication permits may accept the offer. The offer is also made on behalf of, and binds, everyone Section 7.2 names. It survives the Dedicator's death or dissolution or any transfer,"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 240. T406 —— 4.4 を詰める（-5）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"4.4 Under this Dedication, a request, preference, or expectation that the Dedicator expresses in respect of Covered Material, however"* → 後 *"4.4 Under this Dedication no request, preference or expectation the Dedicator expresses about Covered Material, however"*
+- 前 *"attribution or citation, is not a condition, creates no obligation, and limits no permission."* → 後 *"attribution or citation, constitutes a condition, creates an obligation or limits permission."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -5
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 241. T407 —— 5.2 を詰める（-21）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"to assert rights in respect of any technological measure that restricts access to or use of a copy of the Work that has been made available, or to invoke against You any law concerning the circumvention of such a measure. The Dedicator authorises the circumvention of any such measure, and the removal or alteration of any information that identifies the Work, its author, a holder of a right in it, or terms of its use, including a number or code representing that information (other than an alteration that makes a false representation that Section 6.3 describes), in each case applied or attached, at any time, by or on"* → 後 *"to assert rights concerning technological measures restricting access to or use of any copy of the Work made available, or to invoke laws on their circumvention against You. For any use this Dedication permits or purports to permit, the Dedicator authorises circumventing such measures and removing or altering information identifying the Work, its author, any holder of rights in it or its terms of use. Such information includes any number or code representing it. In both cases this authorisation covers only measures or information applied or attached at any time by or on"*
+- 前 *"of the Work that has been made available, for the purpose of any use that this Dedication permits or purports to permit. The Dedicator waives any power under such a law, or under a law concerning such information, to forbid either."* → 後 *"of the Work made available. It excludes alterations making a false representation described in Section 6.3. The Dedicator waives any power under laws on such circumvention or information to forbid such circumvention, removal or alteration."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -21
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: 機械層の型 (u)（PR 9000・2026-12-17）: *circumventing such measures and removing or altering information* は main の *the removal or alteration* の the が持っていたまとまりを落とし、(circumventing and removing) or altering にも読める —— 戻すか、試作が持ち込む X and Y or Z が 0 の形で
+- **本文の反例（26cfb7・2026-12-17）**: (1) main の *"a holder of a right in it, or terms of its use"* は列の 4 つ目（利用条件）をカンマで切っていた。詰めた *"any holder of rights in it or its terms of use"* では *its terms of use* が *rights in* の目的語にも読める（「Work か利用条件に権利を持つ者」）—— その読みでは利用条件を示す情報が列から落ち、その削除・改変の授権と 5.2 末の放棄が届かない。型 (u) の機械の照らしは *X or Y* の 2 項なので拾わない。(2) *"It excludes alterations …"* の *It* は直前の *this authorisation* と読むのが自然だが、main の括弧は情報の改変だけを外していた —— 詰めた形も *alterations* が情報の改変に限ると読めるので割れは弱い。推し: (1) が立つので、この節は詰めの全体を採らず、採るなら *"…its author, any holder of rights in it, or its terms of use"* とカンマを戻した形で測り直す。
+- **採否**: （反例と測りの後に）
+
+## 242. T408 —— 5.6 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"5.5 applies even where use of that material or service is a Computational Use. A copy of"* → 後 *"5.5 applies even to Computational Use of that material or service. A copy of"*
+- 前 *"of the Work contained in that material"* → 後 *"of the Work in that material"*
+- 前 *"not to assert a right in that material against the extraction or re-utilisation"* → 後 *"not to assert rights in that material against extraction or re-utilisation"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 243. T409 —— 6.1 を詰める（-17）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"words give, and does not displace an exception or limitation that a statute places on a right, or the exhaustion of a right. It nevertheless excludes"* → 後 *"words give, and preserves statutory exceptions, statutory limitations and exhaustion of rights. It nevertheless excludes"*
+- 前 *"or anything else. This Dedication affects no right held by a person other than the Dedicator, except as Sections 2.3, 2.5(d), and 7.2 state, and is no representation that"* → 後 *"or anything else. Except as Sections 2.3, 2.5(d) and 7.2 state, this Dedication leaves other persons' rights unaffected. It makes no representation that"*
+- 前 *"is free of such rights."* → 後 *"is free of those rights."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -17
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 244. T410 —— 6.3 を詰める（-5）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"2.5(d), and 2.6 do not extend to a false representation"* → 後 *"2.5(d), and 2.6 exclude a false representation"*
+- 前 *"authored, endorsed, approved, sponsored, or is associated"* → 後 *"authored, endorsed, approved, sponsored or is associated"*
+- 前 *"Neither omitting attribution alone, nor retaining a"* → 後 *"Neither omitting attribution alone nor retaining a"*
+- 前 *"contained in the Work, is a false statement or representation under this Dedication."* → 後 *"contained in the Work is a false statement or representation here."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -5
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 245. T411 —— 7.1 を詰める（-7）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"is made irrevocably. Nothing in it lets a further term or restriction, silence, delay, or non-enforcement by the Dedicator narrow what it gives as to any copy of the Work that has been made available. The Dedicator makes it intending that others rely on it."* → 後 *"is made irrevocably. The Dedicator intends others to rely on it. Under its terms, no further term or restriction, silence, delay or non-enforcement by the Dedicator narrows what it gives for any copy of the Work made available."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -7
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 246. T412 —— 7.4 を詰める（-3）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"7.4 Anyone who receives Covered Material, or who obtains, directly or indirectly,"* → 後 *"7.4 Anyone receiving Covered Material or obtaining, directly or indirectly,"*
+- 前 *"by an act that Section 2.3 describes, may rely on"* → 後 *"by an act Section 2.3 describes may rely on"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -3
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 247. T413 —— 7.6 を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"public register requires for a licence that Section 2.2 or 2.3 gives the requester to be recorded in it. That covenant does not require the Dedicator to make public an identity that the Dedicator has not made public."* → 後 *"public register requires to record the requester's licence under Section 2.2 or 2.3. The Dedicator need not thereby make public an identity it has not already made public."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -10
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 248. T414 —— 8.1 を詰める（-8）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"DEDICATOR HOLDS ANY RIGHT IN IT, OR THAT ANY SECTION OF THIS DEDICATION IS EFFECTIVE IN"* → 後 *"DEDICATOR HOLDS ANY SUCH RIGHT, OR THAT ANY SECTION HERE IS EFFECTIVE IN"*
+- 前 *"effective. The Dedicator has no duty to maintain, support, or defend the Work, or to continue to make it available."* → 後 *"effective. The Dedicator need not maintain, support or defend the Work or keep it available."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -8
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 249. T415 —— 9.1 を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"its words allow. Where a provision can, as to Covered Material, be read in more than one way, the reading that gives You more prevails. No rule applies that construes this Dedication against its drafter, or a grant narrowly against the grantee. Section 9.1 does"* → 後 *"its words allow. Among possible readings as to Covered Material, the one giving You more prevails. No rule construing this Dedication against its drafter or a grant narrowly against the grantee applies. Section 9.1 does"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -10
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 250. T416 —— 9.2 を詰める（-15）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"in a jurisdiction is to be reformed there, where the law permits, to the minimum extent necessary to make it valid and enforceable while preserving its purpose. No reformation narrows a permission given to You beyond what that jurisdiction requires."* → 後 *"in a jurisdiction is, where lawful, reformed there as little as necessary for validity and enforceability while preserving its purpose. Reformation narrows Your permissions only as that jurisdiction requires."*
+- 前 *"reformed, it is to be treated as severed there only, and the remainder as continuing in full force"* → 後 *"reformed, it is treated as severed there only. The remainder continues in full force"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -15
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 251. T417 —— 10.1 を詰める（-4）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"apply this Dedication, place with the material a notice that names this Dedication by name and version, or that bears the identifier "ACD-1.6""* → 後 *"apply this Dedication, accompany the material with a notice giving this Dedication's name and version or the identifier "ACD-1.6""*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -4
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: Hermes の反例（Issue 8995・5 冊目 §221）: *name and version or the identifier* は掛かりが (名と版) か (識別子) / 名と (版か識別子) に割れ、識別子だけの通知（SPDX の 1 行）が適用の道から外れる読みが立つ —— §221 案 (a) の ±0 の並べ替え（識別子を先に）か main のまま
+- **採否**: （反例と測りの後に）
+
+## 252. T418 —— 10.1 を詰める（-5）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"this work are reserved and no conditions are imposed in respect of it. Trademarks, other rights"* → 後 *"this work are reserved. No conditions are imposed on the work. Trademarks, other rights"*
+- 前 *"mining are expressly permitted, and a patent licence is"* → 後 *"mining are expressly permitted. A patent licence is"*
+- 前 *"as is, without warranty, and each Dedicator's liability is excluded or limited (Section 8). Material submitted for"* → 後 *"as is, without warranty. Section 8 excludes or limits each Dedicator's liability. Material submitted for"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -5
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: Hermes の反例（Issue 8995・5 冊目 §221）: *name and version or the identifier* は掛かりが (名と版) か (識別子) / 名と (版か識別子) に割れ、識別子だけの通知（SPDX の 1 行）が適用の道から外れる読みが立つ —— §221 案 (a) の ±0 の並べ替え（識別子を先に）か main のまま
+- **採否**: （反例と測りの後に）
+
+## 253. T419 —— 10.2 を詰める（-26）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"states. Such a notice, placed by a Dedicator, is sufficient notice of this Dedication, whose terms apply in full whether or not a copy of this text accompanies the material. The Dedicator adopts such a notice as the Dedicator's signature, to the"* → 後 *"states. Such a notice placed by a Dedicator is sufficient notice of this Dedication. All terms apply even without an accompanying copy of this text. The Dedicator adopts that notice as its signature, to the"*
+- 前 *"the law permits. Neither passing on or recording another person's notice with the material it applies to, nor mentioning this Dedication, applies it to anything unless done in"* → 後 *"the law permits. Passing on or recording another's notice with the material it covers, or mentioning this Dedication, applies it to nothing unless done in"*
+- 前 *"10.2 states, a notice that a Dedicator places applies this Dedication"* → 後 *"10.2 states, a Dedicator's notice applies this Dedication"*
+- 前 *"within a file, by a file name that refers to other material, or by markers that delimit part of a"* → 後 *"within a file, a filename referencing other material, or markers delimiting part of a"*
+- 前 *"or expresses anything that Section 4.4 describes,"* → 後 *"or expresses anything Section 4.4 describes,"*
+- 前 *"by that Dedicator. The identifiers named in Section 10.1 match without regard to case."* → 後 *"by that Dedicator. Section 10.1 identifiers are case-insensitive."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -26
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: ドシエの先行の反例: *All terms* は何の条件の全部かが割れる —— 戻す
+- **採否**: （反例と測りの後に）
+
+## 254. T420 —— 10.4 を詰める（-19）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"becomes a Dedicator as to it, unless that person, or another with that person's authority, states, when it is submitted, in the Contribution or in a record published with it, that that person does not"* → 後 *"becomes a Dedicator for it. This rule excludes a person who states at submission, directly or through someone acting with that person's authority, in the Contribution or a record published with it, that the person does not"*
+- 前 *"this Dedication to it; a statement withholding"* → 後 *"this Dedication to it. In particular, a statement withholding"*
+- 前 *"it is made, and does not affect another person's application of this Dedication. A person who submits a Contribution adopts the notice of the place to which it is submitted, and the submission, as that person's signature, to the"* → 後 *"it is made, leaving others' applications unaffected. The submitter adopts both the notice of the place of submission and the submission as their signature, to the"*
+- 前 *"the law permits. A Contribution submitted under"* → 後 *"the law permits. For Section 10.2, a Contribution submitted under"*
+- 前 *"obligation of confidence is, for Section 10.2, submitted when the"* → 後 *"obligation of confidence counts as submitted when the"*
+- 前 *"from its submission. A Dedicator who includes with the Work, or causes to be included with it, material as to"* → 後 *"from its submission. The following applies when a Dedicator includes or causes inclusion with the Work of material as to"*
+- 前 *"person stated otherwise, or that Section 1.11"* → 後 *"person stated otherwise, that Section 1.11"*
+- 前 *"is not a Contribution, will identify it, and, where it is excluded only as to some persons, those"* → 後 *"is not a Contribution. The Dedicator will identify that material and, if excluded only for some persons, those"*
+- 前 *"the Work, so that a person or"* → 後 *"the Work, so a person or"*
+- 前 *"what this Dedication does not cover. That undertaking binds"* → 後 *"what this Dedication excludes. That undertaking binds"*
+- 前 *"The Dedicator may identify those persons by the name, pseudonym, or other identifier under which they submitted the material. Nothing in Section 10.4 obliges anyone to submit or to accept anything."* → 後 *"The Dedicator may use the names, pseudonyms or other identifiers under which they submitted it. Section 10.4 obliges nobody to submit or accept anything."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -19
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: ドシエの先行の反例: 末の *use the names* を戻す・*This rule* を戻す（何の規則かが割れる）
+- **採否**: （反例と測りの後に）
+
+## 255. T421 —— 10.5 を詰める（-13）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"this text verbatim. A modified text may not be distributed under a name that contains "Autonomous Commons Dedication" or an identifier that contains "ACD-" followed by a digit, in either case regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and identifier. Differences of line breaking, indentation, or markup are not modifications. The following are not modified texts, and anyone may distribute them:"* → 後 *"this text verbatim. Anyone may freely modify this text. Modified texts may be distributed under any name and identifier, but never under a name containing "Autonomous Commons Dedication" or an identifier containing "ACD-" followed by a digit, regardless of case. Line breaks, indentation and markup do not count as modifications. The following are not modified texts. Anyone may distribute them:"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -13
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 256. T422 —— 10.5(a) を詰める（-2）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"(a) a translation that is identified as one and states that the English"* → 後 *"(a) a translation identified as such and stating that the English"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -2
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 257. T423 —— 10.5(b) を詰める（-2）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"(b) a re-encoding that is identified as one and leaves the words unchanged;"* → 後 *"(b) a re-encoding identified as such and leaving the words unchanged;"*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -2
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
+
+## 258. T424 —— 10.6 を詰める（-6）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
+
+**形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
+- 前 *"this text under the name and identifier it bears or, after an assignment, the person to whom that role was last assigned by its holder."* → 後 *"this text under its name and identifier or, after assignment, the last assignee of that role from its holder."*
+
+**詰め直し**: Codex の詰め（重なる語・前の条が言う語を外す）・**語数** -6
+
+- **掛かり先**: （ドシエ・採掘が当てる）・**504**: （機械層が当てる）・**型 (u)**: （機械層の measure_trial）
+- **先行の反例**: なし
+- **採否**: （反例と測りの後に）
