@@ -199,6 +199,10 @@ Ian Lance Taylor 氏 2003-07-16（`license-discuss`）[*"If you can't use an exi
 
 不利な側: Carlo Piana 氏 2014-03-12（`license-review`・Public Software License・`rounds/2014-03-license-review-psl-piana-disclaimer-not-a-proxy-observed.txt`）*"I don't see "better liability disclaimer" a good proxy to assess the worthiness of a new license in terms of non-proliferation."*、同じ会話で Richard Fontana 氏 *"I know of no specific reason (other than desire for elegance) why one could not simply supplement the form disclaimers with additional ones."* ACD が既存との差を述べるときに §13 の否認や §14 の責任の制限を挙げても、増殖に見合う価値の証拠にはならない。**逆側**: ACD の gap の 3 本（G1 §8.4・G2 §7・G3 §6.2）は否認に依っていないので、この文が崩す主張は今のドシエには無い。重さが足されるのは、差の説明に否認を混ぜたときだけである。
 
+### 2026-12-17 —— 明示の特許の許諾は「新しいライセンスに要る特徴」と、後の委員長が書いた（`review-readings-9.md` §1.549 項 9）
+
+Smith 氏 2017-01-09（NOSA 2.0・脚注）[*"I believe as a matter of practice, it is something that should be a feature of any new licenses approved by OSI."*](rounds/2017-01-license-review-nosa-2-0-smith-express-patent-license-new-licenses-observed.txt#L31-L31)（前の文は明示の特許の許諾が無いことを OSD 7 の違反になりうると書く）。**有利**: ACD-1.4 §8.1 は明示の特許の許諾を持つ —— CC0 が特許を明示に外したこととの差でもあり、B10 の差の 1 本目に決める側の裏付けが付く。**逆側**: 同じ脚注は、その意見が承認済みの複数のライセンスと矛盾すると認める（規則ではない）。§8.1 の広さ（派生物まで）は細かく読まれうる。Smith 氏のこの時の役は確かめていない（委員長は在任の表で 2026-01〜）。
+
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
 **§6 が扱う問いは仮想ではない。** ハンブルク上級地方裁判所 第 5 民事部は 2025-12-10 に
