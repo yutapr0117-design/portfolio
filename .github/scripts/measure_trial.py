@@ -89,11 +89,18 @@ def pick_compare(text: str, cap: int = 12) -> list[str]:
     ['## 条ごとの語数と、効果を運ぶ語の増減 (x)', '### §2.4 (変更: 85 → 95 語)', '- 除外・限定: not 1→2']
     >>> pick_compare(t, cap=1)[2:4]
     ["#   ・ §2.4 'them'", '#   …ほか 1 行 (--compare で全部)']
+
+    あふれが 2 行以上でも「…ほか N 行」は見出しごとに 1 行 (2026-12-17 まで、あふれた行ごとに「…ほか 1 行」を出し、45 の置き換えの
+    報告が数百行の「…ほか 1 行」で埋まった —— あふれた行 `#   ・` 自身も "# " で始まるので、書き出しの条件に当たっていた):
+
+    >>> u = "# 差: 語 +1\n# 変更された条を参照する箇所: 4 (x)\n#   ・ a\n#   ・ b\n#   ・ c\n#   ・ d\n# 差: 語 +2"
+    >>> pick_compare(u, cap=1)
+    ['# 差: 語 +1', '# 変更された条を参照する箇所: 4 (x)', '#   ・ a', '#   …ほか 3 行 (--compare で全部)', '# 差: 語 +2']
     """
     out: list[str] = []
     keep, n, extra, tail = False, 0, 0, False
     for ln in text.splitlines() + ["# "]:
-        if ln.startswith(("# ", "## ")) and extra:
+        if ln.startswith(("# ", "## ")) and not ln.startswith("#   ") and extra:  # あふれた行 (#   ・) 自身も "# " で始まる
             out.append(f"#   …ほか {extra} 行 (--compare で全部)")
             extra = 0
         if ln.startswith("## "):
