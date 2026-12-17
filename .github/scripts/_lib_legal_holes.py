@@ -205,10 +205,17 @@ def closed_basis_missing(text: str, clauses: dict[str, str]) -> list[str]:
         cell = r["案"]
         mark = re.search(r"\*\*根拠\*\*\s*[:：]|根拠\s*[:：]", cell)
         cell = cell[mark.end():] if mark else cell
+        quoted = False
         for q in (x.replace('\\"', '"') for x in re.findall(r'\*"((?:[^"\\]|\\.){12,}?)"\*', cell)):
             frags = [" ".join(f.split()) for f in re.split(r"\s*(?:…|\.\.\.)\s*", q) if len(f.split()) >= 3]
             if frags and not all(f in flat for f in frags):
                 out.append(f"{r['LH']}: *{q[:60]}*")
+            if frags:
+                quoted = True
+        # 照らす引用が 1 つも無い閉じた行は、外れが無いのでなく照らせない (2026-12-17・採掘の指摘: LH-55 の案は
+        #   「—（2.7 の語で効果が 1 つに決まる）」だけで、2.7 が動いても黙って閉じたまま残った・安全網の規律 (3))
+        if not quoted:
+            out.append(f"{r['LH']}: *（案の欄に照らせる根拠の引用が無い —— **根拠**: の後に草案の語を 3 語以上引く）*")
     return out
 
 
@@ -563,10 +570,10 @@ def selftest_errors() -> list[str]:
     import tempfile
     head = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
     ok = ("| LH-1 | L1 | 2.5(d) ↔ 6.1 | x | y | 全般 | — | T187 | 開いている |\n"
-          "| LH-2 | L2 | 1.7 | x | y | 全般 | — | T189 | 閉じた（効果が 1 つに決まる・T189） |\n"
+          "| LH-2 | L2 | 1.7 | x | y | 全般 | — | *\"a (d) b x x x x\"* T189 | 閉じた（効果が 1 つに決まる・T189） |\n"
           "| LH-3 | L4 | 2.7 | x | y | DE | rounds/law.txt | 本文へ | 閉じた（受け皿・法源で確かめた） |\n"
           "| LH-4 | L1 | 9.3 | x | y | 全般 | — | — | 開いている（起草の問い・欠陥ではない） |\n"
-          "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n"
+          "| LH-5 | L1 | 9.3 | x | y | 全般 | — | **根拠**: *\"a (d) b x x x x\"* | 閉じた（効果が 1 つに決まる） |\n"
           "| LH-6 | L1 | 9.3 | x | y | 全般 | — | — | 残る（政策で残す: 受け手の選択を残す・議題 85） |\n"
           "| LH-7 | L4 | 2.7 | x | y | DE | rounds/law.txt | — | 残る（語で閉じない: 人格権は放棄できない） |\n")
     cl = {"2.5": "a (d) b", "6.1": "x", "1.7": "x", "2.7": "x", "9.3": "x"}
@@ -593,10 +600,12 @@ def selftest_errors() -> list[str]:
                 errs.append(f"{name} の外れを拾わない")
     if uncovered_law_clauses({"2.7": "to the fullest extent the law permits", "9.3": "statutory waiver", "1.5": "waives"}, head + ok) != ["9.3"]:
         errs.append("L4 の覆いの照らし")
-    if closed_basis_missing(head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"the licence arises when"* T189 | 閉じた（効果が 1 つに決まる・T189） |'),
-                            {"1.7": "the licence arises when applied"}) != [] or not closed_basis_missing(
-            head + ok.replace("| T189 | 閉じた（効果が 1 つに決まる・T189） |", '| *"words that left the draft"* T189 | 閉じた（効果が 1 つに決まる・T189） |'), cl):
+    if closed_basis_missing(head + ok.replace('| *"a (d) b x x x x"* T189 | 閉じた（効果が 1 つに決まる・T189） |', '| *"the licence arises when"* T189 | 閉じた（効果が 1 つに決まる・T189） |'),
+                            {"1.7": "the licence arises when applied", "9.3": "a (d) b x x x x"}) != [] or not closed_basis_missing(
+            head + ok.replace('| *"a (d) b x x x x"* T189 | 閉じた（効果が 1 つに決まる・T189） |', '| *"words that left the draft"* T189 | 閉じた（効果が 1 つに決まる・T189） |'), cl):
         errs.append("閉じた根拠の引用の照らし")
+    if [x.split(":")[0] for x in closed_basis_missing(head + ok.replace('*"a (d) b x x x x"* T189', "— T189"), cl)] != ["LH-2"]:
+        errs.append("照らせる引用の無い閉じた行を黙って通す (LH-55 の型)")
     marked = head + ('| LH-9 | L1 | 1.7 | x | y | 全般 | — | 読み手の案 *"words never adopted by the draft"*（採らない）。**根拠**: '
                      '*"the \\"licence\\" arises when"* | 閉じた（効果が 1 つに決まる） |\n')
     if closed_basis_missing(marked, {"1.7": 'the "licence" arises when applied'}) \
