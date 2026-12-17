@@ -216,6 +216,21 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **本文の反例（26cfb7・2026-12-17）**: main の *"the owner of a claim of a patent that the Dedicator is entitled to enforce"* は *owner* をその場で定めていた。詰めた *"assisting the owner in asserting or exercising a patent claim …"* では *the owner* が後の *a patent claim* を先取りして指し、先行詞の無い定冠詞になる（誰の owner か —— 特許の / 請求項の / Work の）。効果は文脈で決まるが、語で決めていない。推し: 採るなら *the owner of that claim* の形（+3）で測り直す。
 - **採否**: **採らない**（議題 123・C: *the owner* の先行詞・§246 と対（本文・ドシエ））—— main のまま
 
+### §233 の追試（§2.5(b)・§7.4・未採決）
+
+T399 と T412 を一緒に再検討する。取得物を定める that Section 2.3 describes と、助力先の owner of a claim of a patent を両方残す。
+
+- **照合する例**　間接取得者も不行使の約束に依拠できるか。行使権だけを持つ献呈者が後日拡張した契約に基づいて権利者を助ける余地が生じないか。
+- **測定**　議題 123 反映後の草案で 80 → 76 語（置換部分のみ、全文 −4 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。
+
+```json
+[
+  {"clause": "2.5", "old": "in respect of any such act, or against anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes,", "new": "for any such act, or against anyone who obtains, directly or indirectly, anything made by an act that Section 2.3 describes,"},
+  {"clause": "2.5", "old": "the owner of a claim of a patent that the Dedicator is entitled to enforce, but does not own, to assert or exercise it, as required by a contract that the Dedicator made before applying this Dedication,", "new": "the owner of a claim of a patent that the Dedicator is entitled to enforce, but does not own, to assert or exercise it as required by a contract the Dedicator made before applying this Dedication,"},
+  {"clause": "7.4", "old": "Anyone who receives Covered Material, or who obtains, directly or indirectly, anything made by an act that Section 2.3 describes,", "new": "Anyone who receives Covered Material or obtains, directly or indirectly, anything made by an act that Section 2.3 describes,"}
+]
+```
+
 ## 234. T400 —— 2.5(d) を詰める（-7）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
