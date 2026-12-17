@@ -24,6 +24,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2015-09 | `license-review` | **観測（Berkus 氏の 1 通・既にそうなら条は要らず、そうでないなら条は悪い）** | `2015-09-license-review-oset-ns-berkus-not-needed-observed.txt` |
 | 2015-09 | `license-review` | **観測（Fontana 氏の 1 通・OSD に合っても OSI が承認するとは考えられないライセンスがある）** | `2015-09-license-review-oset-ns-fontana-inconceivable-observed.txt` |
 | 2015-09 | `license-review` | **観測（LiLiQ から Phipps 氏の 1 通・許可が前もって与えられている確かさ・助言者に尋ねる必要があれば確かではない・2015-09-24）** | `2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt` |
+| 2015-09 | `license-review` | **観測（提出の滞りから Fontana 氏の 1 通・NOSA 2.0 は複雑すぎて list の議論で審査できるか分からない・2015-09-15）** | `2015-09-license-review-outstanding-fontana-nosa-too-complex-for-list-review-observed.txt` |
 | 2014-04 | `license-discuss` | **観測（"why standard licenses" の FAQ の下書きから 4 通・承認は受け入れの床か信頼か）** | `2014-04-license-discuss-why-standard-licenses-observed.txt` |
 | 2015-05・08 | `license-discuss` | **観測（Apache の第三者ライセンス方針の 2 件名から 7 通・下流の一覧は各組織が決める、opensource.org からの返信）** | `2015-05-and-08-license-discuss-apache-third-party-policy-observed.txt` |
 | 2019-08 | `license-discuss` | **観測（"For Public Comment: The Libre Source License" から 4 通・個人の起草者に示された順序、list に出すことの適否）** | `2019-08-license-discuss-libre-source-license-observed.txt` |
@@ -105,6 +106,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2016-12 | `license-discuss` | **観測（React のライセンスの会話から 1 通・Mitchell 氏 2016-12-02・すべての知的財産を名指すライセンスは無い）** | `2016-12-license-discuss-react-mitchell-all-ip-by-name-observed.txt` |
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |
 | 2018-11 | `license-review` | **観測（libpng 2.0 から Perens 氏の 1 通・提出者には法律家が要る・2018-11-05）** | `2018-11-license-review-libpng-perens-submitter-needs-lawyer-observed.txt` |
+| 2018-11 | `license-review` | **観測（0BSD から Fontana 氏の 1 通・同じ本文に複数の名がある混乱を避けるため理事会が改名した・2018-11-14）** | `2018-11-license-review-zero-bsd-fontana-board-renamed-one-text-one-name-observed.txt` |
 | 2017-01〜04 | `license-discuss` | **観測（人気の一覧の作り方の提案と返信・3 通）** | `2017-01-to-04-license-discuss-systematic-approach-popular-licenses-observed.txt` |
 | 2017-01 | `license-review` | **観測（NOSA 2.0 から Smith 氏の 1 通・明示の特許の許諾・2017-01-09）** | `2017-01-license-review-nosa-2-0-smith-express-patent-license-new-licenses-observed.txt` |
 | 2016-08〜2017-03 | `license-discuss` | **観測（ARL OSL の議論から引いた 21 通・1/2 部）** | `2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt` |
