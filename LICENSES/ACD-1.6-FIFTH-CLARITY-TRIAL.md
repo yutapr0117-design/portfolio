@@ -946,3 +946,53 @@ Claude Duet の PR 8884 は議題 116 の採用の後（5,523）から切られ�
 **逆側**: (e) は 6 語を足す（余白 155 → 149）。(c) は語を足さないが、先行詞の無い *the Contribution* が残る。
 
 **採否（合議・議題 122・§220）**: (e) を採った（+6 → 5,495 語）。
+
+## 221. 10.1 の通知の 2 つの道 —— PR 8969 の詰め *name and version or the identifier* は掛かりが割れ、識別子だけの通知が適用の道から外れる読みが立つ（Hermes の反例・Issue 8995・Issue 8860 の決定を助ける・議題 123 の材料・main の草案 5,495 と PR 8969 の head 799fbd78 に当てた・2026-12-17）
+
+**文**: main の 10.1 *"To apply this Dedication, place with the material a notice that names this Dedication by name and version, or that bears the identifier "ACD-1.6" or "LicenseRef-ACD-1.6", for example:"*。PR 8969 の案は *"To apply this Dedication, accompany the material with a notice giving this Dedication's name and version or the identifier "ACD-1.6" or "LicenseRef-ACD-1.6", for example:"*（−4）。
+
+**隙**: main は、カンマと 2 つ目の *that bears* で 2 つの道を分ける。1 つは名と版を示す通知、もう 1 つは識別子を持つ通知である。PR 8969 の案は A と B か C の並びになり、掛かりが 2 通りに割れる。
+
+- 読み (A): 名と版の組か、識別子。
+- 読み (B): 名と、版か識別子のどちらか。識別子 *ACD-1.6* は版を含むので、(B) も意味が通る。
+
+**場面**: 献呈者がファイルの先頭に SPDX の 1 行（識別子 LicenseRef-ACD-1.6 の tag）だけを置いて公開した。
+
+- (A) では、10.2 *"Such a notice, placed by a Dedicator, is sufficient notice of this Dedication"* に当たり、献呈が当たる。
+- (B) では名が無いので、10.1 の通知にならず、献呈が当たらない。
+
+9.1 *"As to Covered Material, this Dedication is to be construed …"* は、ここでは決め手にならない。問われているのは、その素材が Work（＝Covered Material）になるかどうかだからである。9.1 で (A) を選ぶのは循環になる。同じ 9.1 の *"No rule applies that construes this Dedication against its drafter"* は、作成者に不利に読む準則も外す。
+
+出す版 1.4 の 16.2 は、識別子か tag だけで足りることを列で明示する: *"is accompanied by the identifier "ACD-1.4", by an "SPDX-License-Identifier: ACD-1.4" or "LicenseRef-ACD-1.4" tag, or by a reference to this Dedication by name and version, that is sufficient notice of this Dedication"*。
+
+UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedication by name and version, or that bears the identifier"* を一意の根拠に引く。PR 8969 はこの引用を新しい語に替えたが、一意の根拠だったカンマと *that bears* が消えたことには触れていない —— **効果が割れる**。
+
+**一次の資料・法源（2026-12-17 に読んだ）**:
+- SPDX の案内 https://spdx.dev/learn/handling-license-info/ は「In each file in your project, just add a single line in the following format」「Adding an SPDX ID only requires adding a single SPDX-License-Identifier: line.」と書く。識別子の 1 行だけで付けるのが、Linux kernel・REUSE・スキャナの標準の使い方である。
+- 一般の法の決め手は、(A)（献呈者に不利）を選ぶ。
+  - BGB 305c 条 2 項（https://www.gesetze-im-internet.de/bgb/__305c.html）「Zweifel bei der Auslegung Allgemeiner Geschäftsbedingungen gehen zu Lasten des Verwenders.」
+  - 英 Consumer Rights Act 2015 s.69(1)（https://www.legislation.gov.uk/ukpga/2015/15/section/69）「If a term in a consumer contract, or a consumer notice, could have different meanings, the meaning that is most favourable to the consumer is to prevail.」
+  - ただし、効くのは約款と事業者の消費者向けの通知の場面だけである。事業者でない個人の献呈者や米国では、決め手にならない。
+- 未読: 名詞の並びの *and* と *or* の掛かりを決めた判例。
+
+**形（案・合議が決める）**:
+- (a) 並びを入れ替える。案 *"To apply this Dedication, accompany the material with a notice giving the identifier "ACD-1.6" or "LicenseRef-ACD-1.6", or this Dedication's name and version, for example:"*。名と版の *and* の組を列の末に置くと、前の *or* の組（識別子）との掛かりが 1 つに決まる。
+- (b) 10.1 は main の形のまま採らない（±0）。
+
+**語数**: 空白区切りで数えた。
+- (a) は PR 8969 の案と同じ 20 語（±0）で、main の 24 語から −4 → 5,491・余白 153。
+- (b) は ±0（5,495）。
+
+**詰め直し**: (a) は PR 8969 の案の語を 1 語も足さず、引かず、並べ替えとカンマ 1 つだけで割れを消す。新しい文は立てていない。同じ条の中で要らなくなる語は無い（*for example* と例の通知は、T201 の一意の根拠なので残す）。
+
+**掛かり先**: (a) の *giving* は、2 つの目的語に掛かる。1 つは「識別子の 2 つのどちらか」、もう 1 つは「名と版の組」で、カンマの後の *or* が 2 つの道を分ける。10.2 の *"The identifiers named in Section 10.1 match without regard to case."* は、(a) でも「識別子の 2 つ」を指す。
+
+**504**: UNIQUE-READING の §10.1 の例（T201）の根拠の引用（main の語）は、(a) を採れば新しい語へ当て直す（ドシエ）。台帳の閉じた根拠の引用で 10.1 の語を持つものは、grep（*name and version*・*bears the identifier*）で見つからなかった。
+
+**逆側**:
+1. 文脈から (A) が自然と見る余地がある。例の通知は名と識別子の両方を持ち、10.2 は識別子の大小文字を言う。法廷はこの構造から (A) を採るかもしれない。
+2. 献呈者が後から (B) を主張する場面は稀である。同じ素材の README などに名があれば、(B) でも足りる。
+3. (b) なら割れは生じない。ただし 4 語の短さを捨てる。(a) の並びでも、識別子の 2 つと名を 1 つの列にして、末の *and version* を 3 つ全部に掛ける読みは文の上で残る。しかし、識別子は版を含むので、その読みでも識別子だけの通知は足りる。場面の結論は (A) と同じになる。
+4. PR 8971（全文試作）の 10.1 も PR 8969 の案と同じ形なので、同じ割れを持つ。
+
+**採否**: （合議・本文の役が決める）
