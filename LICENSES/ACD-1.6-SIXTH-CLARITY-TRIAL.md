@@ -379,6 +379,20 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: なし
 - **採否**: **採らない**（議題 123・C: §233 と対・*that* の片落ち（機械層））—— main のまま
 
+### §246 の関連試作（§7.2・§7.5・未採決）
+
+§7.4 の受益者と区別して、拘束される取得者と移転時に献呈に服させる対象を対で試す。専用実施権者と担保権者を別の文にする。
+
+- **照合する例**　設定後に初めて執行権を得た担保権者と、当初から損害回復を求められる独占的被許諾者を区別できるか。
+- **測定**　議題 123 反映後の草案で 215 → 201 語（置換部分のみ、全文 −14 語）。台帳の解決済み行で根拠の引用が一致しなくなるのは LH-27・LH-40・LH-82・LH-100・LH-110・LH-114・LH-122。採否は各行を新旧の文で再検証してから判断する。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "7.5", "old": "The Dedicator covenants to transfer, exclusively license, or grant a security interest in a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches, or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches, an application on which a claim that Section 2.5(b) would reach may be granted, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes, only subject to this Dedication.", "new": "The Dedicator covenants to transfer, exclusively license, or grant a security interest in the following only subject to this Dedication. This covers every Covered Right. For Patent Claims, claims of patents, and rights to enforce them, it covers only those Section 2.5(b) reaches. The covenant also covers rights underlying Section 2.5(d) claims when those rights are transferred or licensed, applications on which claims Section 2.5(b) would reach may be granted, and rights in material Section 5.6 describes to the extent Section 5.6 limits them."},
+  {"clause": "7.2", "old": "(a) the Dedicator's successors, assigns, heirs, and personal representatives, as to what they acquire from the Dedicator after this Dedication is applied; (b) any person to whom a right, claim, or application that Section 7.5 describes is, after this Dedication is applied, transferred, or exclusively licensed if the licensee is or becomes entitled to enforce it, or to recover for its infringement, against others, or in whose favour a security interest in it is granted, if that person becomes entitled to enforce it; (c) as to Sections 2.5(c) and 2.6, any person entitled to exercise or enforce the Dedicator's Moral Rights in the Work, or any protection of the Dedicator's personal interests as an author, after the Dedicator's death or dissolution, however that entitlement arose; and", "new": "(a) the Dedicator's successors, assigns, heirs, and personal representatives as to acquisitions from the Dedicator after this Dedication is applied;\n\n       (b)  for any right, claim, or application Section 7.5 describes, anyone receiving a transfer, exclusive licence or security interest in it after this Dedication is applied. An exclusive licensee qualifies only if entitled then or later to enforce it or recover for its infringement against others. A secured party qualifies only upon becoming entitled to enforce it;\n\n       (c)  for Sections 2.5(c) and 2.6, anyone entitled, however that entitlement arose, to exercise or enforce the Dedicator's Moral Rights in the Work or any protection of the Dedicator's personal interests as author, after the Dedicator's death or dissolution; and"}
+]
+```
+
 ## 247. T413 —— 7.6 を詰める（-10）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
