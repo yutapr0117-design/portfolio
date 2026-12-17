@@ -1,0 +1,32 @@
+---
+file: .github/scripts/measure_trial_book.py
+audience: ai, human, auditors
+last-updated: 2026-12-17
+canonical-ref: .github/scripts/measure_trial.py (置き換えの当て方と 504) / .github/scripts/scan_draft_ambiguity.py ((u)・Check 468an) / .github/scripts/_lib_legal_holes.py (台帳の冊)
+---
+
+# .github/scripts/measure_trial_book.py
+
+## What
+
+試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに単独でいまの草案へ当て、閉じた根拠の外れ（504）と、試作が持ち込んだ 1 つの句の中の *X and Y or Z*（scan_draft_ambiguity の (u)）を節ごとに 1 行で出す。節の題の「—— N.M を…」の条に限って当てる。当たらない節は理由を書いて測らない。
+
+## Why
+
+2026-12-17、外の AI の PR（Codex の #8969・32 条）を本文が 6 冊目の 37 節に割って載せ、各節に「504」「型 (u)」の欄が立った。measure_trial は置き換えの組をまとめて当てるので、どの節が外れや割れを持ち込むかが分からない。使い捨てで測った手順を、同じ欄が次に立ったときに回せる形にした。最初の回で、#9008 が LH-55 に置いた 2.7 の根拠の引用を §236（T402）の詰めが崩すことを捕まえた（使い捨ては #9008 の前の台帳で測っていて 0 と出していた —— 台帳はいまの main で読む）。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py <冊> [--from N] [--to M] [--version 1.6] [--draft <草案>]`／`--self-test`（doctest 5・Check 489 の表）。当たらない節が在れば終了 1。
+
+## Constraints
+
+節を 1 つずつ当てるので、2 つの節を同時に採ったときにだけ出る割れや外れ（対で採る組）は出ない —— 対は本文が欄に書き、組を measure_trial にまとめて当てる。
+
+## Change impact
+
+冊の差の書式（`前 *"…"* → 後 *"…"*`・題の `—— N.M`）を変えたら `PAIR` と `CLAUSE` を合わせる。
+
+## Audience-specific notes
+
+- **機械層**: 冊の欄を埋める前に、いまの main の台帳で回す。
