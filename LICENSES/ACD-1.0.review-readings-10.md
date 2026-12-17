@@ -138,11 +138,15 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
    - Perens 氏 2019-03-17（`license-discuss` CAL）は [*"the sum is"*](rounds/2019-04-license-review-cal-approval-observed-2of61.txt#L50-L51) *"more complicated than is really necessary."* と書いた。
    - Fontana 氏 2015-09-15（`license-review` "Outstanding license submissions"・在任の表では委員長の在任中・*"Just speaking for myself here"*）は、NOSA 2.0 について [*"For a potential open"*](rounds/2015-09-license-review-outstanding-fontana-nosa-too-complex-for-list-review-observed.txt#L33-L35) *"source license it is so complex that I just don't know if mailing list discussion is an adequate basis of review and analysis."* と書いた。
 
-   **ACD に当たる所**: B3 と B13 の不利な側。ACD には、それ自体は権利も義務も生まない「確かめの文」がある（1.4 の 11.3 *"Section 11.3 states a limit of the Dedication's reach; it is not a condition"*、10.1 の *"imposes no condition"*）。1.6 草案の 5,390 語は CC0 や Unlicense より長い。Chestek 氏の 2025 の問いは、そうした文の 1 つずつに「言わなければ何が違うか」を答えさせる。
+   **ACD に当たる所**: B3 と B13 の不利な側だが、当たり方は限られる。
+   - 1.4 には、審査者に「確かめの文」と見えうる文がある。11.3 の *"Section 11.3 states a limit of the Dedication's reach; it is not a condition"* と、10.1 の *"imposes no condition, obligation, restriction, or requirement upon You in respect of the Work, other than in Your capacity as a Dedicator"* である。1.6 草案の 5,390 語は CC0 や Unlicense より長く、Chestek 氏の 2025 の問いは、こうした文の 1 つずつに「言わなければ何が違うか」を答えさせる。
+   - ただし、この 2 つは言わなくても真であることを言う文ではない（本文の読み・2026-12-17）。どちらも、条件付きの許諾という読みと、範囲の限りや約束という読みの間を選ぶ。条件付きの許諾なら、条件に背いた利用は許諾の外になり侵害になる。条件でなければ、効果は範囲の限りか約束にとどまる。「何が違うか」への答えは、背いたときに侵害になるかどうかである。10.1 の末の *other than in Your capacity as a Dedicator* は、献呈者としての約束を外す働きも持つ。CC0 や Unlicense に同じ文が無いのは、それらが受け手について何も限らないからである。
+   - ゆえに、残る不利は「審査者には確かめの文に見えうる」ことと、その働きを審査者の読める場所で 1 文で言えるかである（項 1 の FAQ）。
 
    **逆側（有利）**:
    - Chestek 氏は同じ通で、その条項について [*"I don't think that's a problem with whether the license is open source,"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L37-L37) と書いた。効果の無い文は、OSD 違反でなく起草の質の問題として扱われている（§1.553 項 1 の *"better practice"* と同じ線）。
-   - ACD の確かめの文の多くは、台帳（LEGAL-HOLES）で読みが割れた所を閉じるために入った。「言わなくても真」かは法域で違う、という理由が記録にある。ただし、その理由を審査者が読める場所に置いているかは別の問いである（項 1 の FAQ）。
+   - 2019 年の CAL の条は、再許諾を許さない本文の中で再許諾に触れる、本当に効果の無い文だった。10.1 と 11.3 は、上のとおり読みを選ぶ働きを持つので、同じ型ではない。
+   - 逆の側の問い: その働きを 1 文で言う短い型（たとえば *Nothing here is a condition.*）で足りるかは、1.7 の候補として問いうる（本文へ）。
 
 3. **名（B5 の周辺）。**
    - Fontana 氏 2018-11-14（`license-review`・opensource.org のアドレス）は理事会の改名を知らせ、その理由を [*"to address concerns about potential confusion over and"*](rounds/2018-11-license-review-zero-bsd-fontana-board-renamed-one-text-one-name-observed.txt#L26-L28) *"inconsistency surrounding the use of multiple names for the same license text."* と書いた。
@@ -169,4 +173,4 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 各人の役は、在任の表と本人の署名・本人が書いた立場のほかは確かめていない。
 - 点 0 の当たりのうち、§1.553 と §1.554 に書かなかった約 100 通（AI とソフトウェアの外・特許・引き上げ条項・その他）は次の節で書く。
 
-**反映**: 提出の材料へ（項 1 の 3 つと「誰のためか」に §B.0 の事実が順に答えるかの照らし、項 4 の送った後の手順を §D の確かめの一覧へ —— ドシエ）/ 不利な事実の一覧へ（項 2 の確かめの文と長さ —— ドシエ）/ 本文へ（項 2 の確かめの文の 1 つずつに「言わなければ何が違うか」を当てる、項 3 の定義語 —— 本文）/ なし（項 3 の名の 16 条は既に在る）。
+**反映**: 提出の材料へ（項 1 の 3 つと「誰のためか」に §B.0 の事実が順に答えるかの照らし、項 4 の送った後の手順を §D の確かめの一覧へ —— ドシエ）/ 不利な事実の一覧へ（項 2 の「審査者には確かめの文に見えうる」と長さ —— ドシエ）/ 本文へ（項 2 の働きを 1 文で言う短い型を 1.7 の候補として問う、項 3 の定義語 —— 本文）/ なし（項 3 の名の 16 条は既に在る）。
