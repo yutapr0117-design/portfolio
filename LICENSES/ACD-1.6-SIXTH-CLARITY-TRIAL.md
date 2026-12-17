@@ -486,6 +486,23 @@ UNIQUE-READING の §10.1 の例（T201）の行は、main の *"names this Dedi
 - **先行の反例**: ドシエの先行の反例: 末の *use the names* を戻す・*This rule* を戻す（何の規則かが割れる）
 - **採否**: **採らない**（議題 123・C: *This rule*・*use the names*（ドシエ））—— main のまま
 
+### §254 の追試（§10.4・未採決）
+
+T420 の This rule に頼らず、適用と献呈者になる効果を明記する。署名と除外素材の特定を独立して読めるようにする。
+
+- **照合する例**　二人のうち一人の代理人だけが一部を留保した場合、その一人についてのみ全部が外れ、非公開の実名を公表せずに済むか。
+- **測定**　議題 123 反映後の草案で 128 → 118 語（置換部分のみ、全文 −10 語）。台帳の解決済み行で根拠の引用が新たに失われるものは 0 件。 UNIQUE-READING の引用も再照合が必要。
+
+```json
+[
+  {"clause": "10.4", "old": "and becomes a Dedicator as to it, unless that person, or another with that person's authority, states, when it is submitted, in the Contribution or in a record published with it, that that person does not apply this Dedication to it; a statement withholding", "new": "and becomes a Dedicator for it. For a person, neither application nor Dedicator status follows if that person, or another with that person's authority, states, when it is submitted, in the Contribution or in a record published with it, that the person does not apply this Dedication to it; a statement withholding"},
+  {"clause": "10.4", "old": "A person who submits a Contribution adopts the notice of the place to which it is submitted, and the submission, as that person's signature,", "new": "The submitter adopts the submission and the notice of the place of submission as the submitter's signature,"},
+  {"clause": "10.4", "old": "A Dedicator who includes with the Work, or causes to be included with it, material as to which a person stated otherwise, or that Section 1.11 excludes, or that was submitted for inclusion but is not a Contribution, will identify it, and,", "new": "A Dedicator who includes or causes inclusion with the Work of material as to which anyone stated otherwise, that Section 1.11 excludes, or that was submitted for inclusion but is not a Contribution will identify that material and,"},
+  {"clause": "10.4", "old": "what this Dedication does not cover.", "new": "what this Dedication excludes."},
+  {"clause": "10.4", "old": "Nothing in Section 10.4 obliges anyone to submit or to accept anything.", "new": "Section 10.4 compels neither submission nor acceptance."}
+]
+```
+
 ## 255. T421 —— 10.5 を詰める（-13）（Codex の PR 8969・議題 123 の材料・本文 26cfb7・2026-12-17）
 
 **形**（議題 124 の採用の後の草案に 3 方向で重ねた差・変わった所の前後 3 語までを 1 行に）:
