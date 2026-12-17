@@ -1,0 +1,54 @@
+Source: OSI license-discuss public archive, 2007-July.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-discuss-2007-July.txt=2026-11-07T05:13:12Z
+Messages: 1 selected from 32 subject-filter matches.
+Subject-filter: literal "Open Source Hardware License"
+Selected-subjects: ["For Approval: Open Source Hardware License"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From Simon.Phipps at Sun.COM  Fri Jul  6 17:21:01 2007
+From: Simon.Phipps at Sun.COM (Simon Phipps)
+Date: Fri, 06 Jul 2007 18:21:01 +0100
+Subject: For Approval: Open Source Hardware License
+In-Reply-To: <20070706011200.GA2419@linuxmafia.com>
+References: <468D5A75.9040706@nokia.com> <20070706011200.GA2419@linuxmafia.com>
+Message-ID: <0E96D6BC-31E5-431A-AAAD-1BD8F973E44D@Sun.COM>
+
+
+On Jul 6, 2007, at 02:12, Rick Moen wrote:
+
+> Quoting Jamey Hicks (jamey.hicks at nokia.com):
+>
+>> There are no OSI-approved licenses for open source hardware, so I am
+>> proposing this license.
+>
+> My understanding is that OSI's licence approval process
+> (http://www.opensource.org/docs/certification_mark.html) is  
+> specifically
+> for _software_ licences.  That scope limitation came up previously  
+> when
+> people proposed documentation licences for certification; I suspect  
+> the
+> same logic applies here.
+
+I'm afraid the distinction between "software" and "hardware" is  
+getting harder and harder to make. The Verilog that's used to make  
+the UltraSPARC T1 is definitely software, and the GPL (or any other  
+Free software license approved for open source community use by OSI)  
+seems 100% applicable to me.
+
+If we allow special "hardware" licenses because the copyrighted work  
+is used for that purpose, we are on a slippery slope towards many  
+other specialist (an in my view redundant) sub-categories.
+
+S.
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 2494 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20070706/57c32f19/attachment.p7s>
+

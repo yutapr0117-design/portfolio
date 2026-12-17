@@ -47,6 +47,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-02 | `license-discuss` | **観測（Rosen 氏の 1 通・法律家でない人を通してライセンスを出すことへの反発）** | `2017-02-license-discuss-arl-osl-rosen-non-lawyer-funnel-observed.txt` |
 | 2017-03 | `license-review` | **観測（license-review 2017-03 の BSD + Patent License から 1 通・Smith 氏 2017-03-14・括弧を外した本文）** | `2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt` |
 | 2017-03 | `license-review` | **観測（license-review 2017-03 の BSD + Patent から 1 通・Smith 氏 2017-03-24・Apache/Eclipse の型）** | `2017-03-license-review-bsd-patent-smith-apache-eclipse-model-observed.txt` |
+| 2017-03 | `license-review` | **観測（BSD+Patent から Rosen 氏の 1 通・権利者から下流への直接の許諾と再許諾・2017-03-24）** | `2017-03-license-review-bsd-patent-rosen-direct-license-bypassing-sublicensing-observed.txt` |
 | 2016-06・2017-01 | `license-review` | **観測（"Approval request for ZENTAO PUBLIC LICENSE" から 4 通と 2017-01 の委員会報告の会話から 1 通・badgeware、中国語の正本、利用者の多さでは足りなかった提出）** | `2016-06-license-review-zentao-public-license-observed.txt` |
 | 2017-05・07 | `license-review` | **観測（"EUPL v1.2" から 2 通・International の分類の目的、全ての言語の版に及ぶ承認）** | `2017-05-and-07-license-review-eupl-1-2-observed.txt` |
 | 2017-07 | `license-review` | **観測（Piana 氏の 1 通・大文字の語が定義されていない）** | `2017-07-license-review-hooyami-piana-capitalised-undefined-observed.txt` |
@@ -119,6 +120,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-12 | `license-review` | **観測（Perens 氏の 1 通・問題は承認の欠如ではなく関心の欠如）** | `2018-12-license-review-sspl-support-perens-fairy-dust-observed.txt` |
 | 2018-06 | `license-review` | **観測（Perens 氏の「提出者への注意書き」1 通・効果の重複は判例の新しい展開か明白な法的欠陥のためでなければ受け入れない、法律家なしでは裁判所での実行のされ方が分からない）** | `2018-06-license-review-perens-notes-for-submitters-observed.txt` |
 | 2018-06 | `license-review` | **観測（NOSA 2.0 の会話から 2 通・作品全体に許諾する、プログラムの一部は機械の仕事、許諾は 1 つに統合された文書で）** | `2018-06-license-review-nosa-whole-work-machine-portions-observed.txt` |
+| 2018-06 | `license-review` | **観測（Perens 氏の 1 通・法に不慣れな開発者と、下級審が献呈と見た例・2018-06-12）** | `2018-06-license-review-notes-for-submitters-perens-law-naive-developer-observed.txt` |
 | 2014-05-04 | `license-discuss`（観測）| **Karl Fogel 氏の 1 通 → 観測保存** | *"would certify PD *when accompanied by* a particular patent non-assertion text"*。§3 と §8.6 の組み合わせに近い形への発言で、ドシエに記録が無かった |
 | 2017-10-26 | `license-discuss`（観測）| **Christopher Sean Morrison 氏の 1 通 → 観測保存** | *"something close to public domain yet still addressing indemnification and contributor patent grants"*。受益者が少ないという反論（#284）に当たる需要の記述で、採用の実績ではない |
 | 2017-10 | `license-review` | **観測（License Zero Reciprocal の審査から 1 通・Berkus 氏 2017-10-24・確かな利用者の無いライセンスは承認したくない）** | `2017-10-license-review-lzrpl-berkus-no-confirmed-users-observed.txt` |
