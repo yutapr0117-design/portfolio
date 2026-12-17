@@ -69,6 +69,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05 | `license-review` | **観測（ModelGo の再提出から Chestek 氏の 1 通・モデルとコピーレフト・起草の指摘・2025-05-14）** | `2025-05-license-review-modelgo-chestek-copyleft-models-drafting-observed.txt` |
 | 2025-05 | `license-review` | **観測（Better Attribution License から Smith 氏の 1 通・使うプロジェクトが無いならこのライセンスの需要は何か・2025-05-13）** | `2025-05-license-review-better-attribution-smith-no-identified-project-demand-observed.txt` |
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Piana 氏の 1 通・出力を支配する条件は著作権の届く所を越えて行き過ぎ・2025-05-16）** | `2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt` |
+| 2025-05 | `license-review` | **観測（改訂 ModelGo から Chestek 氏の 1 通・米国法は契約の成立を寛く認めうる・2025-05-18）** | `2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
@@ -436,6 +437,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"legal mechanisms other than a license"*（`board-decisions.md` §2g）|
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"This area needs room to develop"*。1 本か複数かを OSI が決めないと述べる（`board-decisions.md` §2g）|
 | 2024-09 | `license-review` | **観測（審査の手順と AI から Berkus 氏の 1 通・モデルの重みでは OSD の読みを新しく論じることになる・2024-09-11）** | `2024-09-license-review-ai-process-berkus-model-weights-osd-interpretation-observed.txt` |
+| 2024-09 | `license-review` | **観測（ADVPL から Berkus 氏の 1 通・前文が OSD に反するのは条件を含むように見えるときだけ・2024-09-09）** | `2024-09-license-review-advpl-berkus-preamble-violates-only-if-appears-conditional-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（OSD6 の問いから Perens 氏の 1 通・承認済みを選び商標は別の文書へ・2024-10-05）** | `2024-10-license-discuss-osd6-perens-trademark-policy-separate-document-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（chewkeanho の事前の議論から Chestek 氏の 1 通・BSD-Clear は特許を留保するので承認されていない・2024-10-01）** | `2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |

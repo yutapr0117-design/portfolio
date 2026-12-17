@@ -225,3 +225,24 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - **点 0 の当たり 140 通のうち、§1.553〜§1.555 に書かなかった通**は、読み手の返した引用と要旨から、採掘が「既に在る記録と同じ向き」か「ACD に当たらない」と判断した通である。受領文の行には当てていない。読み手 5 体の控えは scratchpad の一時の写しで、リポジトリには残していない（帯ごとの当たりの数は §1.553 の方法に書いた）。これで順位表の点 0（796 通）と点 1（185 通）は、全数を読み手か採掘が読んだことになる。ただし、点 0 の 796 通は読み手が読んだ。採掘が受領文で読んだのは、§1.553〜§1.555 に書いた 48 通だけである。
 
 **反映**: 承認されるべき理由へ（項 1 の 6.4 と Piana 氏の線、項 2 の *on any theory*、項 3 の関係を要しない、項 4 の or-later の不在 —— ドシエ）/ 不利な事実の一覧へ（項 4 の Steward が個人であること —— ドシエ）/ なし（項 1 の逆側の Mulan OWL は既に在る）。
+
+## 1.556 同じ点 0 の当たりから 2 通 —— 前文と、契約の成立。Berkus 氏（2024）の「前文が OSD に反するのは、条件を含むように見えるときだけ」と、Chestek 氏（2025）の「米国法は契約の成立をとても寛く認めうる」（2026-12-17）
+
+**方法**: §1.553〜§1.555 と同じ当たりの 140 通のうち、まだ書いていなかった 2 通。ACD-1.4 の前文と 2.3 に直接当たるので、受領文を `add_round.py` で置き、本人の行に当てた。
+
+1. **前文（B3 の周辺）。** Berkus 氏 2024-09-09（`license-review` "New License for review: ADVPL 1.0"）は、前文の 7 つの信条について [*"The only way I can see a preamble as an OSD violation is if it"*](rounds/2024-09-license-review-advpl-berkus-preamble-violates-only-if-appears-conditional-observed.txt#L28-L29) *"*appeared* to contain conditions."* と書き、続けて *"they don't obligate the recipient to do anything."* と書いた。
+
+   **ACD に当たる所**: 有利な側。ACD-1.4 の前文は見出しで *"PREAMBLE (informative; not part of the operative terms)"* と断り、受け手に何も求めない。前文の *"It gives away, once and without conditions, every right it reaches"* は、献呈者の側の行為を述べる文で、受け手への条件ではない。
+   **逆側**: 前文は長く、法の状態について言い切る文を含む（*"silence is not refusal, but neither is it permission that an automated system can rely on"*）。Berkus 氏の基準は条件の有無だけを見ているので、言い切りの正しさは別に問われうる（B3 の長さと、項 1 の FAQ の問い）。Berkus 氏のこの日の役は確かめていない（在任の表の委員長の始まりは 2025-03 の推定）。
+
+2. **契約の成立（B1 の周辺・法域）。** Chestek 氏 2025-05-18（`license-review` "Please review revised ModelGo licenses"）は、再許諾できないライセンスでは、すべての利用者が直接の利用者になると述べた。そのうえで、学習の出力から作られたモデルを受け取った人がライセンスに入ったかについて、[*"It's a possible outcome under US law,"*](rounds/2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt#L32-L34) *"which can be very generous in finding that there has been contract formation, although I think it is a lower probability outcome."* と書いた。
+
+   **ACD に当たる所**: 有利な側。ACD-1.4 の 2.3 は *"This Dedication takes effect without any act of acceptance by You"* と定め、受け手が知らなくても許可を持つ。成立を待たずに効き、受け手に何も求めない（10.1）。そのため、契約が成立したと見られても、受け手に新しい義務は生じない。ModelGo で問題になった「下流の人が知らずに義務を負う」型は、ACD では起きない。
+   **逆側**: 契約の成立が認められると、献呈者の側の約束（7 条など）に、契約の準拠法や消費者の法が入りうる。台帳の LH-17（準拠法の定めが無い）がこの側を持つ。Chestek 氏の文は米国法の一般の傾きで、ACD には触れていない。
+
+**この節が establish しないこと。**
+- どちらの通も ACD を読んでいない。
+- 項 1 の基準が審査の規則であること（Berkus 氏の 1 通の読み）。
+- 項 2 の「成立しても受け手に義務が生じない」が、どの法域でも成り立つこと。
+
+**反映**: 承認されるべき理由へ（項 1 の前文は条件を含まない、項 2 の受諾なしに効き受け手に何も求めない —— ドシエ）/ 不利な事実の一覧へ（項 1 の前文の法の言い切り —— ドシエが既に在る行かを確かめる）/ なし（項 2 の逆側は LH-17 に在る）。

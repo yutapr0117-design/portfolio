@@ -1,0 +1,51 @@
+Source: OSI license-review public archive, 2025-May.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2025-May.txt=2026-10-24T12:25:32Z
+Messages: 1 selected from 14 subject-filter matches.
+Subject-filter: literal "revised ModelGo"
+Selected-subjects: ["Please review revised ModelGo licenses"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Sun May 18 15:28:32 2025
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Sun, 18 May 2025 08:28:32 -0700
+Subject: [License-review] Please review revised ModelGo licenses
+In-Reply-To: <99329C69-0CB2-40AD-8CD0-A906A1F497BE@gmail.com>
+References: <8b7cf1f6-08c4-4448-8c84-09840483af19@opensource.org>
+ <1375873151.44917731.1747231771304.JavaMail.zimbra@piana.eu>
+ <c0c5bbff-63ad-c515-a26e-aec8cc9db326@chesteklegal.com>
+ <CD03810C-99F8-4020-9508-DE1288CB46BB@gmail.com>
+ <15e39f22-0e2b-ff3e-77de-6ac64a54508d@chesteklegal.com>
+ <99329C69-0CB2-40AD-8CD0-A906A1F497BE@gmail.com>
+Message-ID: <2525664f-75a0-1dd1-72a4-f03641c9c02d@chesteklegal.com>
+
+
+On 5/17/2025 10:10 PM, Moming Duan wrote:
+> However, the intention behind the output provision is simply to remind 
+> sub-users at the /first generation/to respect attribution.
+
+In your licenses that are not sublicenseable, every user is a first 
+generation user. So the question is whether a person who has received a 
+model that was trained on the Output of a ModelGo-licensed model has 
+entered into a license with you. It's a possible outcome under US law, 
+which can be very generous in finding that there has been contract 
+formation, although I think it is a lower probability outcome.
+
+Pam
+
+
+Pamela S. Chestek
+Chestek Legal
+PLEASE NOTE OUR NEW MAILING ADDRESS
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal
+www.chesteklegal.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20250518/1839a6f2/attachment.htm>
+
