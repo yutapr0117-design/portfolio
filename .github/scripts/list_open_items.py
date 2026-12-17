@@ -102,7 +102,10 @@ def errata_items() -> list[tuple[str, str, str, str]]:
     out = []
     for e in unmarked:
         m = re.search(rf"^\| {e} \|\s*([^|]*)\|", text, re.M)
-        why = re.search(rf"\b{e} \(([^()]*)\)", still)
+        # 「E106 (ii) (…; (i), …)」のように、番号の後に点の印 (ii) が挟まり、理由の括弧の中に (i) が入れ子になる宣言がある
+        #   (2026-12-17・本文)。点の印を飛ばし、理由は最初の入れ子の括弧の手前までを読む (分類に要る語はその手前に在る)
+        #   短い宣言 (一覧の「E106 (ii) (the reasons are in …)」) が先に在るので、最後の一致 (草案の冒頭の詳しい宣言) を取る
+        why = ([None] + list(re.finditer(rf"\b{e}(?: \([ivx]+\))? \(([^()]*)", still)))[-1]
         if not why:
             kind = "未閉（草案の宣言なし）"
         elif re.search(r"descriptor|each new version|closed again", why.group(1)):
