@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 286. T452 —— §5.4(b)・(c) を詰める（−7）｜虚偽表示と複製物・サービスの対価（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"(b) a claim for a false statement or representation that Section 6.3 describes, or an obligation not to make a false representation that Section 6.3 describes;"* → 後 *"(b) a claim for a false statement or representation that Section 6.3 describes, or an obligation not to make such a false representation;"*
+- 前 *"(c) a payment You agreed to make for a copy that the Dedicator provides or for a service of the Dedicator, in either case not for permission to use the Work;"* → 後 *"(c) a payment You agreed to make for a copy the Dedicator provides or the Dedicator's service, in either case not for permission to use the Work;"*
+
+**詰め直し**　§6.3 の同一の参照先を such で受け、複製物とサービスの提供者の重複を省く。置換部分は 57 → 50 語。
+
+- **掛かり先**　複製物の代金と利用許可の代金を分けて請求したとき、合意した前者だけを例外として扱えるか。サービス料金でも同じか。
+- **先行の反例**　(b) の請求では statement と representation の両方を、義務では false representation だけを扱う。特許・標章に関する (a) と投稿条件の (d) は維持する。
+- **逆側**　LH-119 は in either case が二つの対価に掛かるかを確認する。第三者の提供する複製物、同意のない請求、利用許可自体の代金に広げない。
+- **504**　1 行（LH-119 の引用を再照合）。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
