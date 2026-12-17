@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに **単独で** いまの草案へ当て、閉じた根拠の外れ (504) と
-1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) を節ごとに 1 行で出す (2026-12-17・機械層)。
+1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) と、錨を失う consistency の mutation (Check 362) を
+節ごとに 1 行で出す (2026-12-17・機械層)。
 
 **なぜ在るか**: 外の AI の PR (Codex の #8969・32 条) を本文が冊の節に割って載せると、各節に「**504**」「**型 (u)**」の欄が立ち、
 機械層が節ごとに当てて埋める。measure_trial は置き換えの組を **まとめて** 当てるので、どの節が外れや割れを持ち込むかが分からない。
@@ -68,20 +69,20 @@ def new_mixed(before: str, after: str) -> list[tuple[str, str]]:
     return [(k, c) for k, c in mixed_coordination_hits(clauses(after)) if " ".join(c.split()) not in seen]
 
 
-def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object]]:
-    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None)。"""
+def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list]]:
+    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None, 錨を失う mutation の名)。"""
     import measure_trial as mt
     rows = []
     for n, title, edits in sections(book, lo, hi):
         t = (re.search(r"\bT\d+\b", title) or re.match(r"", "")).group(0)
         if not edits:
-            rows.append((n, t, "前→後の行が無い", None))
+            rows.append((n, t, "前→後の行が無い", None, []))
             continue
         text, probs = mt.apply_edits(draft, edits)
         if probs:
-            rows.append((n, t, "当たらない: " + "; ".join(probs), None))
+            rows.append((n, t, "当たらない: " + "; ".join(probs), None, []))
             continue
-        rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text)))
+        rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text), mt.mutation_anchors_lost(draft, text)))
     return rows
 
 
@@ -104,15 +105,17 @@ def main(argv: list[str]) -> int:
     draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
     rows = measure(Path(a.book).read_text(encoding="utf-8"), draft, ledger_text(ROOT / "LICENSES", ver), a.lo, a.hi)
     bad = 0
-    for n, t, lost, mc in rows:
+    for n, t, lost, mc, ml in rows:
         if mc is None:
             bad += 1
             print(f"§{n} {t}: {lost}")
             continue
         s = f"§{n} {t}: 504 {len(lost)}" + (f" {[x[:70] for x in lost]}" if lost else "")
         s += f" | (u) {len(mc)}" + (f" {[(k, c[-60:]) for k, c in mc]}" if mc else "")
+        s += f" | 錨 {len(ml)}" + (f" {[x[:60] for x in ml]}" if ml else "")
         print(s)
-    print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}")
+    print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
+          f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)")
     return 1 if bad else 0
 
 
