@@ -149,6 +149,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-11 | `license-discuss` | **観測（"time frame between request for approval …" から 1 通・Rosen 氏 2002-11-20）** | `2002-11-license-discuss-time-frame-rosen-buzz-observed.txt` |
 | 2002-11 | `license-discuss` | **観測（"time frame between request for approval …" から 1 通・Rosen 氏 2002-11-21）** | `2002-11-license-discuss-time-frame-rosen-no-legal-blessing-observed.txt` |
 | 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の許諾と、その後の派生物・1 通・2002-11-18）** | `2002-11-license-discuss-mpl-2-2-patent-derivative-behlendorf-observed.txt` |
+| 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の再許諾の権限を project に渡す特許権者は少ない・1 通・2002-11-21）** | `2002-11-license-discuss-royalty-free-patent-policies-behlendorf-sublicense-not-their-own-observed.txt` |
 | 2010-10-07 | Schmitz 氏（EUPL の起草者） | **観測（netX の審査・一般的な免責は欧州で不当とされ、EUPL は故意と自然人への損害を除外しない理由・Wilson 氏の問いの引用つき）** | `2010-10-license-review-netx-schmitz-liability-exclusion-observed.txt` |
 | 2003-03 | `license-discuss` | **観測（Public Domain を一覧に載せる求め・5 通）** | `2003-03-license-discuss-public-domain-on-the-list-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・既に与えた許諾が取り消せないかは明らかでない）** | `2003-05-license-discuss-language-question-cowan-irrevocable-observed.txt` |

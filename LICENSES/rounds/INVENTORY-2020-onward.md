@@ -52,6 +52,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2021-04 | `license-discuss` | **観測（0BSD の作者が名前の付け方の戦略を述べた 1 通）** | `2021-04-license-discuss-0bsd-naming-strategy-observed.txt` |
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から 1 通・Rosen 氏 2021-06-09・約束するのは licensor だけ）** | `2021-06-license-review-3d-slicer-rosen-only-licensor-promises-observed.txt` |
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から 1 通・Chestek 氏 2021-06-09・その句は許諾の条件か）** | `2021-06-license-review-3d-slicer-chestek-condition-question-observed.txt` |
+| 2021-06 | `license-review` | **観測（3D Slicer の審査から委員長の Chestek 氏の 1 通・許諾で受けた権利は「自分の権利」の許諾に入るか・2021-06-08）** | `2021-06-license-review-3d-slicer-chestek-brighams-rights-sublicense-observed.txt` |
 | 2025-05〜12 | `license-review` | **観測（ModelGo の再提出の審査から、出力・AI の語彙・権利の列挙・3 通）** | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` |
 | 2025-05 | `license-review` | **観測（Tiwaz License の審査から 1 通・Piana 氏 2025-05-28・自分で使わない新しいライセンスは知的な演習）** | `2025-05-license-review-tiwaz-piana-intellectual-exercise-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
