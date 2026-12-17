@@ -1,0 +1,33 @@
+Source: OSI license-review public archive, 2010-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2010-April.txt=2026-10-24T12:27:08Z
+Messages: 1 selected from 9 subject-filter matches.
+Subject-filter: literal "KLLSD"
+Selected-subjects: ["KLLSD License"]
+Senders: Bruce Perens
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Tue Apr  6 05:35:53 2010
+From: bruce at perens.com (Bruce Perens)
+Date: Mon, 05 Apr 2010 22:35:53 -0700
+Subject: KLLSD License
+In-Reply-To: <03BFDEE4-E069-4B71-9169-8971FE87A677@gmail.com>
+References: <r2ued4330601004051856sed79ff63i27ec87f97842eb4@mail.gmail.com> <03BFDEE4-E069-4B71-9169-8971FE87A677@gmail.com>
+Message-ID: <4BBAC839.9010801@perens.com>
+
+Will Robertson wrote:
+> Forgive the question, but what advantages does this have over the Apache License?
+Right. For a serious proposal, we would need:
+
+1. Rationale: why this license is necessary.
+2. Analysis of similar licenses that are already accepted by OSI and why 
+they don't do the job.
+3. Explanation of what license(s) you derived from, and what text you 
+changed.
+
+    Thanks
+
+    Bruce
+
+

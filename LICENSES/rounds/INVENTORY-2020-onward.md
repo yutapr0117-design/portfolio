@@ -45,6 +45,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-02 | `license-review` | **観測（MGB 1.0 の審査から 1 通・Piana 氏 2025-02-24・前例は論拠にならない）** | `2025-02-license-review-mgb-piana-no-stare-decisis-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 から Phipps 氏の 1 通・必要な権利が届かない危険があれば承認しない・2025-02-25）** | `2025-02-license-review-mgb-phipps-all-rights-necessary-risk-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 から Chestek 氏の 1 通・リストの議論は裁判で意味の決定に使われうる・2025-02-24）** | `2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt` |
+| 2025-02 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・審査の途中で本文が変わるなら取り下げと出し直しを・2025-02-11）** | `2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW の審査から 3 通・著作権の反訴による終了は公平か、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら」の基準だけで量らない）** | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 から Chestek 氏の 1 通・学習と content management information の除去の控訴・法の帰結を押し付けるな）** | `2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 の OpenMDW から 1 通・Fontana 氏 2026-08-15 が GPLv3 の第 3 討議草案の理由書〔FSF・2007〕の「消尽と黙示の許諾は法域で違う」の文を引いた）** | `2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt` |
@@ -262,6 +263,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-04 | `license-review` | **観測（2025-04 の `license-review` から 1 通・legacy の承認は新しいライセンスより緩い・内部の利用への義務）** | `2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt` |
 | 2025-04 | `license-review` | **観測（license-review 2025-04 の WordNet から 1 通・Smith 氏 2025-04-30 14:28・広告・宣伝への名の使用の制限）** | `2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 の 2 回目の出し直しから 1 通・Chestek 氏 2025-03-13・意図を言葉どおりに取る）** | `2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt` |
+| 2025-03 | `license-review` | **観測（MGB 1.0 から Phipps 氏の 1 通・変えた所を簡潔に示してほしい・2025-03-03）** | `2025-03-license-review-mgb-phipps-concisely-highlight-changes-observed.txt` |
+| 2025-03 | `license-review` | **観測（MGB 1.0 から Chestek 氏の 1 通・言わなくても真であることを言う値が分からない・2025-03-06）** | `2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt` |
 | 2022-07 | Fedora legal list / LWN / BleepingComputer / Fedora のデータ | **観測（CC0 をコードから外した判断と、いまのデータ）** | 最初の 1 通は取得できず、LWN と BleepingComputer の引用で置いた。`2022-07-fedora-legal-cc0-classification-observed.txt` |
 | 2022-09 | `license-discuss` | **観測（license-discuss 2022-09 から Chestek 氏の 1 通・通知の保持の義務は契約上・1202 条は知って行う除去だけ）** | `2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt` |
 | 2022-12 | `license-discuss` | **観測（Perens 氏の 1 通・より良いライセンスを作るのは弁護士資格を持つ人の仕事）** | `2022-12-license-discuss-retro-disapprove-perens-bar-observed.txt` |
@@ -392,6 +395,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-discuss` | **観測（PUWL の議論から 1 通・Chestek 氏 2025-10-16・ChatGPT の文の目的は何か）** | `2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（PUWL の草案から 4 通・人格権は放棄＋不行使の約束＋虚偽の著者表示の除外＋可分、特許の許諾は CC0 との違い）** | `2025-10-license-discuss-puwl-moral-rights-observed.txt` |
 | 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・改訂版の全文と原文との語の差を求める・2025-10-30）** | `2025-10-license-review-modelgo-piana-full-set-and-word-diff-observed.txt` |
+| 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・定義語に誤解を招く名を付けない、出力を派生に含めることへの疑い・2025-10-28）** | `2025-10-license-review-modelgo-piana-misleading-defined-name-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2026-06-19 | `license-review`（観測）| **Carlo Piana 氏の Linkumori への 1 通 → 観測保存** | *"not having an active project with an urgency to adopt a license or to have it approved, I would suggest deferring license review"*。個人の自著の利用が足りるとは限らないことの逆側である（`board-decisions.md` §2c）|
@@ -434,6 +438,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-07 | 一次資料（OSI のサイト）| **記事 *Public Domain Is Not Open Source*（2017-07-28・署名 OSI Policy Team）→ スナップショット** | *"A solution would be"*、放棄できる法域では放棄し、できない法域のために許諾を与える形。CC0 が止まった理由は特許の議論だと述べ、結びは MIT を勧める（`board-decisions.md` §2f）|
 | 2026-11-07 | 一次資料（OSI のサイト）| **McCoy Smith 氏の記事 *Patents and Open Source*（2025-12-04）→ スナップショット** | *"(with or without defensive termination provisions)"* と、CC0 の特許の除外への懸念を述べる。同じ記事は Apache-2.0 の防御的終了を肯定する |
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |
+| 2026-03 | `license-discuss` | **観測（AI-MIT から Phipps 氏の 1 通・名の MIT が機関との関係を示唆する・2026-03-13）** | `2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt` |
+| 2026-03 | `license-review` | **観測（AI-MIT から Chestek 氏の 1 通・添付で出す、リンクには頼れない・2026-03-12）** | `2026-03-license-review-ai-mit-chestek-attach-the-text-observed.txt` |
 | 2026-12-06 | デンマーク著作権法 | **観測（3 条・55 d 条・65 条 6 項・LOV 676 の該当の項を WIPO Lex の本文で・モデルを通した読み取りで byte でない）** | `2026-12-06-dk-ophavsret-lbk1093-s3-s65-s55d-lov676-snapshot.txt` |
 | 2026-12-07 | 日本の法 | **観測（民法 255 条・264 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt` |
 | 2026-12-08 | 日本の法 | **観測（民法 95 条・e-Gov 法令 API 第 2 版・現行の版）** | `2026-12-08-jp-minpo-95-mistake-e-gov-api-v2-snapshot.txt` |

@@ -115,3 +115,58 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 点 0 の当たりのうち、この節に書かなかった 119 通は次の節で書く。
 
 **反映**: 不利な事実の一覧と B の欄へ（項 1 を B1 へ、項 2 を B2 へ。逆側の Chestek 氏 2025・Phipps 氏 2019・Fontana 氏 2020 を両方の有利な側へ —— ドシエ）/ 入口・提出の材料へ（使う人の少なさを「害が少ない」と書かないこと、承認は推薦でないこと —— ドシエ）/ なし（ほかは既に在る B1・B2 の記録の補強）。
+
+## 1.554 同じ点 0 の 796 通 その 2 —— 新しいライセンスの理由、長さと効果の無い条、名、手続き。Perens 氏（2010）が真剣な提出に求めた 3 つ（理由・既存の似たライセンスの分析・派生元と変えた文）、Berkus 氏（2023）の「票の前に FAQ を」、Chestek 氏（2019・2025）の「効果の無い条は混乱だけを生む」と「言わなくても真であることを言う値が分からない」、理事会（2018）の「同じ本文に複数の名は混乱」、Chestek 氏（2022・2025・2026）の取り下げ・出し直し・添付・すべての問いに答える（2026-12-17）
+
+**方法**: §1.553 と同じ当たりの 140 通から、§1.553 に書かなかった通のうち、ここに書く 4 つの論点に当たる 19 通を選んだ。受領文が rounds/ に無かった 9 通を `add_round.py` で置いた。引用はすべて本人の行に当てた。役は、在任の表（CHAIR_TERMS）と、本人の署名・本人が書いた立場のほかは書かない。
+
+1. **新しいライセンスの理由（B7・B10 の前提）。**
+   - Perens 氏 2010-04-05（`license-review` "KLLSD License"）は、真剣な提出に要るものとして次の 3 つを挙げた。
+     - [*"1. Rationale: why this license is necessary."*](rounds/2010-04-license-review-kllsd-perens-rationale-similar-licenses-derived-from-observed.txt#L23-L23)
+     - [*"2. Analysis of similar licenses that are already accepted by OSI and why"*](rounds/2010-04-license-review-kllsd-perens-rationale-similar-licenses-derived-from-observed.txt#L24-L25) *"they don't do the job."*
+     - [*"3. Explanation of what license(s) you derived from, and what text you"*](rounds/2010-04-license-review-kllsd-perens-rationale-similar-licenses-derived-from-observed.txt#L26-L27) *"changed."*
+   - Berkus 氏 2023-01-19（`license-review` "For Approval: Open Logistics License v1.3"）は [*"I'm asking for a FAQ before we vote"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L242-L243) *"on the license.  Or my vote is going to be "no"."* と書いた。2023-01-26 には [*"the change.  Why is this necessary?  Who is it benefitting, and how?"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L543-L543) と問うた。
+   - Berkus 氏 2017-10-20（L0-R）は [*"And is the value of reducing a 3-page"*](rounds/2017-09-license-review-license-zero-reciprocal-observed-7of22.txt#L204-L206) *"license to 1 page enough to make it worth adding another license to the OSS ecosystem?"* と問うた。
+
+   **ACD に当たる所**: 提出の材料が、この 3 つと Berkus 氏の 2 つの問い（誰のためか・なぜ要るか）に、事実の箇条で順に答えているかを照らす（`ACD-1.0.submission.md` §B.0）。ACD は CC0 と Unlicense に近い型なので、項 2 の「既存の似たライセンスがなぜ足りないか」が最も厳しく問われる。Berkus 氏 2017 の問いは、同じ効果を短い形で書き直すことだけでは、新しいライセンスを足す理由にならないと読める（ACD は CC0 より長くも短くもなりうるが、どちらでも答えにならない）。
+
+   **逆側（有利）**: Chestek 氏 2019-04-30（CAL・在任の表では委員長の在任中）は、新しい・異例だという指摘に対して [*"but not a reason why it therefore fails the definition."*](rounds/2019-04-license-review-cal-approval-observed-8of61.txt#L358-L358) と書いた。新しさは OSD 違反の理由にならない。Perens 氏の 3 つは 2010 年の 1 通で、規則の文ではない（process ページの現行の要求は `review-rules.md` が持つ）。
+
+2. **長さと、効果の無い条（B3・B13）。**
+   - Chestek 氏 2019-04-27（CAL）は、再許諾を許さない本文の中で再許諾に触れる条について [*"The clause doesn't seem to have an effect and"*](rounds/2019-04-license-review-cal-approval-observed-6of61.txt#L194-L195) *"therefore only creates confusion."* と書いた。
+   - Chestek 氏 2025-03-06（`license-review` "2nd resubmission of the new "MGB 1.0" license"・*"(in my personal capacity)"*）は [*"I don't understand the value of saying any of this:"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L21-L21) と書き、[*"Aren't you just"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L33-L34) *"stating what would be true whether you say it or not?"* と問うた。
+   - Perens 氏 2019-03-17（`license-discuss` CAL）は [*"the sum is"*](rounds/2019-04-license-review-cal-approval-observed-2of61.txt#L50-L51) *"more complicated than is really necessary."* と書いた。
+   - Fontana 氏 2015-09-15（`license-review` "Outstanding license submissions"・在任の表では委員長の在任中・*"Just speaking for myself here"*）は、NOSA 2.0 について [*"For a potential open"*](rounds/2015-09-license-review-outstanding-fontana-nosa-too-complex-for-list-review-observed.txt#L33-L35) *"source license it is so complex that I just don't know if mailing list discussion is an adequate basis of review and analysis."* と書いた。
+
+   **ACD に当たる所**: B3 と B13 の不利な側。ACD には、それ自体は権利も義務も生まない「確かめの文」がある（1.4 の 11.3 *"Section 11.3 states a limit of the Dedication's reach; it is not a condition"*、10.1 の *"imposes no condition"*）。1.6 草案の 5,390 語は CC0 や Unlicense より長い。Chestek 氏の 2025 の問いは、そうした文の 1 つずつに「言わなければ何が違うか」を答えさせる。
+
+   **逆側（有利）**:
+   - Chestek 氏は同じ通で、その条項について [*"I don't think that's a problem with whether the license is open source,"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L37-L37) と書いた。効果の無い文は、OSD 違反でなく起草の質の問題として扱われている（§1.553 項 1 の *"better practice"* と同じ線）。
+   - ACD の確かめの文の多くは、台帳（LEGAL-HOLES）で読みが割れた所を閉じるために入った。「言わなくても真」かは法域で違う、という理由が記録にある。ただし、その理由を審査者が読める場所に置いているかは別の問いである（項 1 の FAQ）。
+
+3. **名（B5 の周辺）。**
+   - Fontana 氏 2018-11-14（`license-review`・opensource.org のアドレス）は理事会の改名を知らせ、その理由を [*"to address concerns about potential confusion over and"*](rounds/2018-11-license-review-zero-bsd-fontana-board-renamed-one-text-one-name-observed.txt#L26-L28) *"inconsistency surrounding the use of multiple names for the same license text."* と書いた。
+   - Piana 氏 2025-10-28（`license-review` "ModelGo Attribution License, Version 2.0"）は、定義語について [*"it is not good practice to define something with a name which is misleading"*](rounds/2025-10-license-review-modelgo-piana-misleading-defined-name-observed.txt#L30-L30) と書いた。
+   - Phipps 氏 2026-03-13（`license-discuss` "AI-MIT License 1.0"・*"(in a personal capacity)"*）は 名の MIT について [*"license name implies an association with Massachusetts Institute of"*](rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt#L25-L26) *"Technology."* と書いた。
+
+   **ACD に当たる所**: 有利な側。ACD-1.4 の 16 条は、名と識別子のそれぞれが 1 つの固定した本文を指すと定める（*"so that each name and identifier in this family continues to denote one fixed text"*）。理事会が 2018 年に避けた「同じ本文に複数の名」と、逆向きの「1 つの名に複数の本文」の両方を閉じる形である。ACD の名は他の機関の名を含まない。定義語（*Work*・*Dedicator*・*Contribution*）が誤解を招かないかは、Piana 氏の型の問いとして審査で来うる。名の読みに隙があるかの照らしは、本文に回す。
+
+4. **手続き（B14 の外側 —— オーナーが送ってからの振る舞い）。**
+   - Chestek 氏 2022-07-06（`license-review` "For Approval: Open Logistics License"・opensource.org のアドレス・在任の表では委員長の在任中）は [*"Our preference would be to withdraw the license and then resubmit it"*](rounds/2022-04-license-review-open-logistics-license-observed-3of15.txt#L42-L43) *"after it has been amended."* と書いた。
+   - Chestek 氏 2025-02-11（Mulan PSL v2・署名 *"Chair, Licensing Committee"*）は [*"That's why I don't want to"*](rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt#L37-L39) *"have a license that changes during the process without a clear withdrawal and resubmission."* と書いた。
+   - Chestek 氏 2022-12-13（同じ OLL）[*"The license submitter should answer all questions directed at"*](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L252-L253) *"them and defend challenges that the license doesn't meet the OSD."*。
+   - Chestek 氏 2026-03-12（`license-review` "AI-MIT License 1.0"）は添付を求め、[*"Websites"*](rounds/2026-03-license-review-ai-mit-chestek-attach-the-text-observed.txt#L25-L27) *"change, so we cannot rely on links to accurately reflect what is being submitted."* と書いた。
+   - Phipps 氏 2025-03-03（MGB 1.0 の再提出・*"(in a personal capacity)"*）[*"I for one would ve very grateful if you would concisely highlight what you"*](rounds/2025-03-license-review-mgb-phipps-concisely-highlight-changes-observed.txt#L23-L24) *"have changed here please."*。
+
+   **ACD に当たる所**: 送った後の手順。審査の途中で版を替えない（替えるなら取り下げて出し直す）、添付で出す（議題 4 の区切り線より下）、問いにすべて答える、出し直すときは変えた所を簡潔に示す（`make_redline.py`）。どれも B14 によりオーナーが自分の言葉で行う。AI が用意できるのは、問いへの答えの事実の材料と redline である。答えるのに長くかかる問いの型（項 1 の 3 つ・項 2 の「言わなくても真か」）は、送る前に材料を揃えておく。
+
+**この節が establish しないこと。**
+- どの通も ACD を読んでいない。
+- 項 1 の 3 つや FAQ が、提出の要件であること。
+- 項 2 の文が、長さや確かめの文を理由に却下する規則であること。
+- 項 3 の理事会の改名が、ACD の名の扱いを支持すること（2018 年の 0BSD への決定で、ACD には触れていない）。
+- 項 4 の Chestek 氏の手順の文が、委員長の交代の後も運用されていること（2025-03 からの委員長は Berkus 氏、2026-01 からは Smith 氏 —— 在任の表）。
+- 各人の役は、在任の表と本人の署名・本人が書いた立場のほかは確かめていない。
+- 点 0 の当たりのうち、§1.553 と §1.554 に書かなかった約 100 通（AI とソフトウェアの外・特許・引き上げ条項・その他）は次の節で書く。
+
+**反映**: 提出の材料へ（項 1 の 3 つと「誰のためか」に §B.0 の事実が順に答えるかの照らし、項 4 の送った後の手順を §D の確かめの一覧へ —— ドシエ）/ 不利な事実の一覧へ（項 2 の確かめの文と長さ —— ドシエ）/ 本文へ（項 2 の確かめの文の 1 つずつに「言わなければ何が違うか」を当てる、項 3 の定義語 —— 本文）/ なし（項 3 の名の 16 条は既に在る）。
