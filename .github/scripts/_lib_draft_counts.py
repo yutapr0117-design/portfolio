@@ -40,7 +40,13 @@ def merge_from_lists(ch: Path) -> str:
         text_f = f.read_text(encoding="utf-8").rstrip("\n")
         # 題名の行と冊の説明の段落は差し戻さない。ITEMS-<x> は最初の項 (「   <x>-1. 」) の行から下
         at = text_f.find(f"\n   {m.group('items')}-1. ") if m.group("items") else text_f.find("\n  Changes in this draft")
-        return text_f[at + 1:] if at >= 0 else m.group(0)
+        if at < 0:
+            return m.group(0)
+        # 案内の行が空行なしで次の案内の行に続くときは、戻した項の後に空行を 1 つ足す (2026-12-17・議題 127 の予行): 足さないと
+        #   2 冊の項が空行なしで繋がり (1.5-36 の直後に 1.6-1)、分ける前の一覧と byte で一致しない。案内の行の間に空行を
+        #   置き忘れても合流の文が変わらないようにする
+        nxt = FROM_MARKER.match(text, m.end() + 1) if text[m.end():m.end() + 1] == "\n" else None
+        return text_f[at + 1:] + ("\n" if nxt else "")
     return FROM_MARKER.sub(body, text)
 
 
@@ -803,6 +809,27 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     return out
 
 
+def merge_adjacent_markers_self_test() -> list[str]:
+    """隣り合う 2 つの案内の行 (議題 107 / 127 の ITEMS-<x>) と、空行を挟んだ 2 つの行が、分ける前の一覧と同じ文に戻るか (2026-12-17)。"""
+    from tempfile import TemporaryDirectory
+    items_a = "   9.5-1. A.\n\n   9.5-2. B."
+    items_b = "   9.6-1. C.\n\n   9.6-2. D."
+    whole = f"HEAD\n\n{items_a}\n\n{items_b}\n\n   9.6-3. E.\n"
+    errs = []
+    with TemporaryDirectory(prefix="acd-merge-adj-") as d:
+        lic = Path(d)
+        (lic / "CHANGES-ACD-9.6-ITEMS-9.5.txt").write_text(f"T\n\n  About.\n\n{items_a}\n", encoding="utf-8")
+        (lic / "CHANGES-ACD-9.6-ITEMS-9.6.txt").write_text(f"T\n\n  About.\n\n{items_b}\n", encoding="utf-8")
+        mk_a = "  (Items 9.5-1 to 9.5-2 are in LICENSES/CHANGES-ACD-9.6-ITEMS-9.5.txt.)"
+        mk_b = "  (Items 9.6-1 to 9.6-2 are in LICENSES/CHANGES-ACD-9.6-ITEMS-9.6.txt.)"
+        for label, sep in (("空行あり", "\n\n"), ("隣り合う", "\n")):
+            ch = lic / "CHANGES-ACD-9.6.txt"
+            ch.write_text(f"HEAD\n\n{mk_a}{sep}{mk_b}\n\n   9.6-3. E.\n", encoding="utf-8")
+            if merge_from_lists(ch) != whole:
+                errs.append(f"merge-adjacent self-test: {label} の 2 つの案内の行が分ける前の一覧に戻らない")
+    return errs
+
+
 if __name__ == "__main__":
     import argparse
 
@@ -810,6 +837,8 @@ if __name__ == "__main__":
     parser.add_argument("--self-test", action="store_true", required=True)
     parser.parse_args()
     errors, count = changelist_cost_self_test()
+    adj = merge_adjacent_markers_self_test()
+    errors, count = errors + adj, count + 1
     for error in errors:
         print(error)
     print(f"changelist cost self-test: {count - len(errors)} passed / {count}")

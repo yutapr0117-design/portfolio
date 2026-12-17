@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_counts.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-17
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468n / 468s / 定義語) / .github/scripts/checks_license_self_reporting.py (Check 460 (x))
 ---
 
@@ -62,7 +62,7 @@ uses, bad = defined_term_uses(cur_clauses)
 
 - 関数の誤りの文の頭（`468n (箇条ごと)`・`468s`・`(x)`・`468 (定義語)`）は mutation の帰属に使われる。変えるなら mutation の名前と合わせる。
 - 460 (x) の誤りは呼び出し側で `# (x)` の直後に append する。Check 469 (a) と 479c はその組を数える。
-- `python3 .github/scripts/_lib_draft_counts.py --self-test` は一時主表の 28 対照で数値・注記・不正セル・複数行を確認する。同じ対照を Check 489 が実行する。実際の草案、CHANGES、CHANGELIST は自己試験で読み書きしない。
+- `python3 .github/scripts/_lib_draft_counts.py --self-test` は一時主表の 28 対照で数値・注記・不正セル・複数行を確認し、加えて 1 対照で `merge_from_lists` が隣り合う 2 つの案内の行（議題 107 / 127 の ITEMS-<x>）と空行を挟んだ 2 つの行を、どちらも分ける前の一覧と同じ文へ戻すことを確かめる（2026-12-17・議題 127 の予行で、隣り合わせると 2 冊の項の間の空行が 1 行落ちた）。同じ対照を Check 489 が実行する。実際の草案、CHANGES、CHANGELIST は自己試験で読み書きしない。
 
 - Check 489 は `length_claim_scope_selftest()` の 20 条件を実行する。合成の 3 本文に対し、同一行の版の順序・反復・日本語と英語・草案と凍結版・日付の境界・「長いまま」を実 reader / writer で照合する。
 
