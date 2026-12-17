@@ -360,3 +360,17 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 282. T448 —— 2.3 を詰める（−6）｜投稿が収録されなかった場合の特許の基準時（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"taken as it stood when that Contribution was first included in it or, if that Contribution was never included in it, when that Contribution was submitted."* → 後 *"as it stood when that Contribution was first included in it or, if that Contribution was never included, at submission."*
+
+**詰め直し**　末尾で二度繰り返す提出の説明を at submission に縮め、初回収録と未収録の分岐を残す。置換部分は 26 → 20 語。
+
+- **掛かり先**　投稿後に受入先の素材が更新された。初採用された投稿には初回収録時、最後まで不採用の投稿には提出時の素材が使われるか。
+- **先行の反例**　§10.4 経由だけで適用する場合に限る導入、組み合わされる素材の特定、§2.3(a) と (b) の因果関係はそのまま。
+- **逆側**　同じ人が複数回投稿した場合と守秘下で投稿した場合を照合する。submission が当該 Contribution の提出を指すと一意に読めなければ時点を明記した現行文を残す。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
