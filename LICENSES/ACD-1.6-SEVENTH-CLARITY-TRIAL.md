@@ -360,3 +360,18 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 281. T447 —— §2.2・§2.4 を詰める（−8）｜利用許諾の目的と各権利の存続期間（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**形**（1.6 の固定本文 5,390 語に単独で適用）
+
+- 前 *"The purpose of this Dedication is to permit"* → 後 *"This Dedication aims to permit"*
+- 前 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable. They are irrevocable for the full term of each Covered Right and Patent Claim they reach, including any extension, restoration or revival of that right or claim."* → 後 *"The licences in Sections 2.2 and 2.3 are worldwide, royalty-free, non-exclusive, sublicensable, and transferable. They are irrevocable for the full term of each Covered Right and Patent Claim they reach, including any extension, restoration or revival."*
+
+**詰め直し**　目的を表す動詞を使い、延長・回復・復活の列挙の直後で文を閉じる。置換部分は 49 → 41 語。
+
+- **掛かり先**　同じ作品で一つの権利だけが延長され、別の権利が後日復活した場合、それぞれについて許諾が続くと読めるか。
+- **先行の反例**　T396・T397 の範囲を起点とし、全ての利用行為、現在未知の利用、特許請求項、直接許諾と不行使による失効の否定を維持する。
+- **逆側**　並べた三つの事由が各権利と各請求項の双方に掛かることを確認する。議題130 の T443 が扱う §2.2 末文には触れない。
+- **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
+- **採否**　未採決。1.7 の草案で判断する候補。
