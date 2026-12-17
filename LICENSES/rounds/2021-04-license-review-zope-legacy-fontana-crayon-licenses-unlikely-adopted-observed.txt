@@ -1,0 +1,77 @@
+Source: OSI license-review public archive, 2021-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2021-April.txt=2026-10-24T12:28:32Z
+Messages: 1 selected from 15 subject-filter matches.
+Subject-filter: literal "Zope Public License"
+Selected-subjects: ["For Legacy Approval: Zope Public License v2.1"]
+Senders: Richard Fontana
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From rfontana at redhat.com  Wed Apr  7 13:56:16 2021
+From: rfontana at redhat.com (Richard Fontana)
+Date: Wed, 7 Apr 2021 09:56:16 -0400
+Subject: [License-review] For Legacy Approval: Zope Public License v2.1
+In-Reply-To: <CAE+Udor2P9v93z4Aw+6PuwNf=oo4QMbphkje-b145BzsOkd85g@mail.gmail.com>
+References: <4586E116-2DEC-432D-8CB9-BAD105DA1FC7@netz.ooo>
+ <0fff01d72b48$4c9bd640$e5d382c0$@lexpan.law>
+ <cba40acc-f177-9fa7-60c4-73ec362ccf4e@berkus.org>
+ <CAE+Udor2P9v93z4Aw+6PuwNf=oo4QMbphkje-b145BzsOkd85g@mail.gmail.com>
+Message-ID: <CAC1cPGzovci0gm0dAt5PWtkOU0p3nu_3EBEAy+YCX4vUqJ-g_g@mail.gmail.com>
+
+This confused me in the past, but the OSI's view of "legacy approval"
+is given here:
+https://opensource.org/approval#legacy-approval
+
+"Retroactive approval of historic/legacy licenses that have already
+been extensively used by an existing community, but have not
+previously been approved."
+
+So "legacy" does not indicate "no longer in active use", but the
+description uses "historic/legacy" without explaining what that means.
+I think there is something problematic here, both in that
+"historic/legacy" gives the impression of "no longer actively used",
+and also in suggesting that what's normal is to have approval of
+brand-new licenses (which I think is an implied view of the OSI that
+has led to some problems such as the tendency for people to submit
+so-called "crayon" licenses and licenses that are otherwise
+foreseeably unlikely to be widely adopted).
+
+Richard
+
+On Wed, Apr 7, 2021 at 6:13 AM Kevin P. Fleming <kevin+osi at km6g.us> wrote:
+>
+> Is there a reason Zope 2.1 should be listed as 'legacy' and not as a
+> 'non-reusable' license as Zope 2.0 is currently listed? It's still in
+> active use, so it doesn't seem like it should be listed as 'legacy'.
+>
+> On Tue, Apr 6, 2021 at 9:27 PM Josh Berkus <josh at berkus.org> wrote:
+> >
+> > On 4/6/21 5:52 PM, McCoy Smith wrote:
+> > > Shouldn't ZPL2.0 also be listed as superseded if this latest version is a replacement for it?
+> >
+> > Presumably, yes.
+> >
+> > +1 to do that, and +1 to approve Zope 2.1
+> >
+> >
+> > --
+> > Josh Berkus
+> >
+> > _______________________________________________
+> > The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> >
+> > License-review mailing list
+> > License-review at lists.opensource.org
+> > http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+
+
+

@@ -1,0 +1,45 @@
+Source: OSI license-review public archive, 2020-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2020-July.txt=2026-10-24T12:27:47Z
+Messages: 1 selected from 20 subject-filter matches.
+Subject-filter: literal "CERN Open Hardware"
+Selected-subjects: ["For Approval \u2013 CERN Open Hardware Licence Version 2\u2013 Strongly Reciprocal (SPDX: CERN-OHL-S-2.0); CERN Open Hardware Licence Version 2\u2013 Weakly Reciprocal (SPDX: CERN-OHL-W-2.0); CERN Open Hardware Licence Version 2\u2013 Permissive (SPDX: CERN-OHL-P-2.0)"]
+Senders: Simon Phipps
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon.phipps at opensource.org  Mon Jul 20 16:54:03 2020
+From: simon.phipps at opensource.org (Simon Phipps)
+Date: Mon, 20 Jul 2020 17:54:03 +0100
+Subject: [License-review] 
+	=?utf-8?q?For_Approval_=E2=80=93_CERN_Open_Hard?=
+	=?utf-8?q?ware_Licence_Version_2=E2=80=93_Strongly_Reciprocal_=28S?=
+	=?utf-8?q?PDX=3A_CERN-OHL-S-2=2E0=29=3B_CERN_Open_Hardware_Licence?=
+	=?utf-8?q?_Version_2=E2=80=93_Weakly_Reciprocal_=28SPDX=3A_CERN-OH?=
+	=?utf-8?q?L-W-2=2E0=29=3B_CERN_Open_Hardware_Licence_Version_2?=
+	=?utf-8?q?=E2=80=93_Permissive_=28SPDX=3A_CERN-OHL-P-2=2E0=29?=
+In-Reply-To: <c9323707-c32d-a13c-997e-1a68534ce4a4@berkus.org>
+References: <dcab82dd-3389-14f5-588b-17201f60bd07@cern.ch>
+ <91FAA873-B2C9-4F9E-B8D7-E0C2FF332782@gmail.com>
+ <bec437f8-9e23-51ae-845a-1d9df5118fec@opensource.org>
+ <c9323707-c32d-a13c-997e-1a68534ce4a4@berkus.org>
+Message-ID: <CANDKxoVxheiAXyLJfXPH25ues1Fb2dwBMgUbCkOdycGDN9co8Q@mail.gmail.com>
+
+On Mon, Jul 20, 2020 at 5:19 PM Josh Berkus <josh at berkus.org> wrote:
+
+>
+> I have no personal experience with open hardware licenses, and am not a
+> hardware engineer.  So I planned to sit this one out.
+>
+
+Since these are submitted to OSI for review, they need to be reviewed as
+licenses suitable for use with software as approval will indicate that.
+Indeed, I believe that was the original intent of the submitters. So it
+would be better if those of us without the background to consider hardware
+licensing did not sit this one out!
+
+Simon
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200720/2b5af798/attachment.html>
+

@@ -1,0 +1,176 @@
+Source: OSI license-review public archive, 2020-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-17)
+Source-copy-mtimes-UTC: license-review-2020-March.txt=2026-10-24T12:26:16Z
+Messages: 1 selected from 35 subject-filter matches.
+Subject-filter: literal "Open Source Social Network"
+Selected-subjects: ["For Approval | Open Source Social Network License 1.0"]
+Senders: McCoy Smith
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Fri Mar 27 22:50:06 2020
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Fri, 27 Mar 2020 15:50:06 -0700
+Subject: [License-review] Fwd: For Approval | Open Source Social Network
+ License 1.0
+In-Reply-To: <CAMkzgA5Yv4fGX+5EVRuVGqqzOuHHd1JukMb_-C-VWweTHcQmXw@mail.gmail.com>
+References: <CACQ8_ZzoBvnzD4Rsq1NWzHqzfhZoVD5FZgYc67wp=ifOL4UFcA@mail.gmail.com>
+ <CACQ8_ZyTyODS3x-AyJmv=duz15r_GMsVNtNV2ToUUxDAcGjXvQ@mail.gmail.com>
+ <CAE+Udoq4MqdLOWaCHJdLW_3-WHor_8DKf9yExrbZ_=AYV71Tmw@mail.gmail.com>
+ <CAJTYOd2mKHCu3N_qgS39YfTDLpE28so5mwXCB=ZfqkCvwiC1Yw@mail.gmail.com>
+ <99238063-dacd-c12b-3b00-40e5b056e55e@berkus.org>
+ <071a01d603b0$a4df18a0$ee9d49e0$@lexpan.law>
+ <868b4ee7-87da-0678-f9de-653a4891fe2a@berkus.org>
+ <CACQ8_Zwfjz77EUPWjX1Xh6HByVX_a9NdfLCa9OQmWaZ7jV3iyg@mail.gmail.com>
+ <CAE+UdopAEvOPKXY0WwNmg2LUCc3Sx+bEVfm8J2-7h0VppRm5Ug@mail.gmail.com>
+ <a30f443b-01dc-dc83-69f1-271fc6ed05c0@berkus.org>
+ <CACQ8_ZzNvW5U=5g7_2wAzMH3354sU4G7tKsu7EwiSOgb1qNHhw@mail.gmail.com>
+ <CAMkzgA5Yv4fGX+5EVRuVGqqzOuHHd1JukMb_-C-VWweTHcQmXw@mail.gmail.com>
+Message-ID: <07f201d6048a$0fe1c2e0$2fa548a0$@lexpan.law>
+
+Except the license as submitted by Syed is a minor revision of an existing OSI-approved license, the AAL.  I sent around a compare between the two previously; it is attached again.
+
+Are you saying that a lawyer must be retained under those conditions?
+
+ 
+
+From: License-review <license-review-bounces at lists.opensource.org> On Behalf Of Eric Schultz
+Sent: Friday, March 27, 2020 3:37 PM
+To: License submissions for OSI review <license-review at lists.opensource.org>
+Subject: Re: [License-review] Fwd: For Approval | Open Source Social Network License 1.0
+
+ 
+
+Syed,
+
+ 
+
+Thanks for submitting this license. I get the impression you're really trying to comply with the OSD and it's appreciated.
+
+ 
+
+While you're free to continue trying to get your license approved, I want you to consider whether this is the best use of your limited resources.
+
+ 
+
+An obligation of OSI approval is that the license be drafted by an attorney. Since your team is so small, it's totally reasonable such a requirement would be prohibitive. Open source licenses are brutally difficult to draft because they must meet a complex set of requirements; there just aren't that many intellectual property attorneys who are even qualified to write them. Since that's the case and it's extremely unlikely you will find free help to draft it, I'd very much encourage you to evaluate other licenses that have already been approved.
+
+ 
+
+I appreciate that you feel that no license quite fits but as long as you keep your goal as being compliant with the OSD, I think it's likely that there's at least one license that will either fit your needs perfectly or be very close.
+
+ 
+
+Based on my understanding of what your current license seems to be trying to do, I would encourage you to look at the AGPL 3 or the Cryptographic Autonomy License (viewable at https://github.com/holochain/cryptographic-autonomy-license and approved recently but not yet posted on opensource.org <http://opensource.org> ). They both work somewhat differently and add different obligations but they cover many of the issues you seem to be trying to address.
+
+ 
+
+Eric 
+
+ 
+
+ 
+
+On Fri, Mar 27, 2020 at 3:54 PM Syed Arsalan Hussain Shah <arsalan at buddyexpress.net <mailto:arsalan at buddyexpress.net> > wrote:
+
+@Josh, i am not an expert in these things but 
+
+ 
+
+The license provide example for prominent display it didn't means you must show on splash screen, that means on any visible place.
+
+Regarding your other 3 points,  the initial license is introduced for our web application only.
+
+ 
+
+- If you are running web based application on headless machine that means either it is API or something else.
+
+- If it is embedded hardware then it should be provided somewhere on hardware just like arduino microcontroller have it on back side. (in context of our web based software to see how it can be installed on embedded machine https://opensource.com/article/20/3/raspberry-pi-open-source-social)
+
+- You can borrow the libraries / source files but in source files you should mention the copyrights and attribution notice.
+
+ 
+
+I think the draft can be reset into better English and few new points that clears these types of ambiguities?  
+
+Maybe it should be mentioned in license that it is suitable for web based applications?
+
+ 
+
+On Sat, Mar 28, 2020 at 1:28 AM Josh Berkus <josh at berkus.org <mailto:josh at berkus.org> > wrote:
+
+On 3/27/20 11:41 AM, Kevin P. Fleming wrote:
+> 1. Must they be retained in source code distributions?
+> 2. Must they be included in binary distributions?
+> 3. Must they be presented to the user of the software in any fashion?
+> 
+> (1) is quite common and completely acceptable.
+> 
+> (2) is also quite common and completely acceptable.
+> 
+> (3) is not common, and by common interpretation of the OSD it is not
+> acceptable because it disallows a particular type of modification of
+> the software. OSD-compliant licenses allow recipients to make any
+> modifications they wish and to distribute those modified versions.
+
+It's even finer-grained than that, because we consciously approved the
+GPLv3 despite its attribution notice requirement.
+
+The reason why the GPLv3 was acceptable was that the notice requirement
+was flexible; that is, notice is only required if the derivative work is
+already presenting other information to the user, and the exact format
+of the notification is not defined.
+
+Contrast this with the OSSNL, which *requires* a splash screen.  This
+means that:
+
+- I can't run OSSNL-licensed software on any "headless" machine
+- I can't run OSSNL-licensed software in an embedded context
+- I can't borrow useful libraries out of OSSNL-licensed software and use
+them in a program that has no GUI
+
+This makes it a clear violation of OSD#10.
+
+
+-- 
+Josh Berkus
+
+_______________________________________________
+The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org <http://opensource.org>  email address.
+
+License-review mailing list
+License-review at lists.opensource.org <mailto:License-review at lists.opensource.org> 
+http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+_______________________________________________
+The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org <http://opensource.org>  email address.
+
+License-review mailing list
+License-review at lists.opensource.org <mailto:License-review at lists.opensource.org> 
+http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+
+-- 
+
+Eric Schultz, Developer and FOSS Advocate
+
+wwahammy.com <http://wwahammy.com> 
+
+eric at wwahammy.com <mailto:eric at wwahammy.com> 
+
+@wwahammy
+
+Pronouns: He/his/him
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200327/2b0ad1b1/attachment-0001.html>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: compare aal and ossnl.ott
+Type: application/vnd.oasis.opendocument.text-template
+Size: 19006 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200327/2b0ad1b1/attachment-0001.ott>
+
