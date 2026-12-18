@@ -1,0 +1,18 @@
+Source: https://www.legislation.gov.uk/ukpga/1988/48/section/296ZG
+Law: Copyright, Designs and Patents Act 1988 (UK), as revised on legislation.gov.uk
+Articles: section 296ZG (1 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-06 04:24:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: d6b7c4f13890ab5edfaf663242ef10815835609b6605876fa9dc00b376894a38 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 10.2, 16.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright, Designs and Patents Act 1988 section 296ZG (Electronic rights management information) =====
+"(1)This section applies where a person (D), knowingly and without authority, removes or alters electronic rights management information which— (a)is associated with a copy of a copyright work, or (b)appears in connection with the communication to the public of a copyright work, and where D knows, or has reason to believe, that by so doing he is inducing, enabling, facilitating or concealing an infringement of copyright."
+"(2)This section also applies where a person (E), knowingly and without authority, distributes, imports for distribution or communicates to the public copies of a copyright work from which electronic rights management information— (a)associated with the copies, or (b)appearing in connection with the communication to the public of the work, has been removed or altered without authority and where E knows, or has reason to believe, that by so doing he is inducing, enabling, facilitating or concealing an infringement of copyright."
+"(7)In this section— (a)expressions which are defined for the purposes of Part 1 of this Act (copyright) have the same meaning as in that Part; and (b) “ rights management information ” means any information provided by the copyright owner or the holder of any right under copyright which identifies the work, the author, the copyright owner or the holder of any intellectual property rights, or information about the terms and conditions of use of the work, and any numbers or codes that represent such information."
+（注）legislation.gov.uk の "Latest available (Revised)" の版（頁は "There are currently no known outstanding effects for the Copyright, Designs and Patents Act 1988, Section 296ZG." と言う）。取得の道具は 125 字以内の連続した逐語の片で返し、片の継ぎ目に空白 1 つを置いて結んだ（"(1)This" などの番号と語の間に空白が無いのは返った片のまま）。(3)〜(6)・(8) は写していない。取得の道具が返した取得時刻は 2026-12-06 04:24 UTC の保存した写し（stored copy）で、このセッションが道具を呼んだのは 2026-12-18 の 12:20〜12:30 UTC の間 —— ヘッダの Retrieved には道具の示す保存時刻を書いた。
+（注）読み（§9m・Question 5）: (1)・(2) は *knowingly and without authority* と侵害の誘発等の認識を要件とし、(7)(b) の定義は *information about the terms and conditions of use of the work* を含む —— §9m の照合と一致する。逆側: 授権の主体（共同著作者・実演家・排他的許諾を受けた者が並ぶとき誰の授権で足りるか）はこの条の語では決まらない。
