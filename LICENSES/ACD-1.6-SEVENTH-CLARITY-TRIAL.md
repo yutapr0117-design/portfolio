@@ -9,6 +9,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 6 冊目は §261 で閉じた。Codex が議題 123 の採用（PR 9040）の後に出した追試 14 本（PR 9052〜9079・issue 9051〜9078・Refs issue 8860）と、3 条を通して詰める 15 本目の比較案（PR 9082・issue 9081・§276）を、議題 129（issue 9083）の決定に従い、この冊に置いた。14 本はどれも 6 冊目の §221 の中の同じ段落の後へ入る形で、互いに衝突し、置き換えの組が JSON で書かれていて measure_trial_book が読めなかった。そこで本文が、節ごとに冊の形（前 → 後）へ逐語で写した（2026-12-17）。節番号は §262 から続き番号、試作の番号は T428 から。規則は 1 冊目の冒頭に従う。
 
+**後から足した節**: §277 は Hermes の 2.2 末の時点（T443・議題 130 で 1.6 に採った）、§278〜§288 は Codex の 1.7 向けの追試 11 本（PR 9153・PR 9134 の載せ直し）である。§289 は Claude Duet の T455（PR 9143）のために空けてある。§290〜§291 は本文の 1.7 向けの試作で、形の語（OSD 2）と、最長の文を分ける案である。
+
 **採否の時**: 議題 129 で **1.7 へ**回した。GATE-PIN の後、1.7 の草案の材料にする。理由は 2 つ。多くは議題 123 で割れが見つかったばかりの条への追試で、固定の直前に往復を開かない。また、§1.11 は Codex 自身の測りでも台帳の閉じた根拠 4 行の引用を崩す。
 
 **議題 123 の理由と、各追試の主張**（統合の条件 (c)・本文が新旧の語で照らした・2026-12-17）: 「主張」の欄は Codex の要約で、主張が理由を塞ぐかは、前と後の句の語を数えて照らした。塞ぐと照らせたことは、採ってよいことを意味しない（効果の割れは 1.7 の草案で反例の担当が当てる）。
@@ -543,3 +545,52 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **逆側**　minimally が必要最小限を指し、目的維持・当該法域が要する限度・他の部分と法域での存続がすべて残るかを確認する。
 - **504**　0。**型 (u)** 0、**mutation の錨の消失** 0。
 - **採否**　未採決。1.7 の草案で判断する候補。
+
+## 290. T456 —— 許諾と「求めない」の列挙から、ソースと形の語を外す（−9）（PMP-SBsSL 1.1 の審査で委員長 McCoy Smith 氏 2026-12-17 の OSD 2 の読み・採掘の §1.557・PR 9146・GATE-PIN（since 2026-12-18）の後の草案 5,395 に当てた・本文 26cfb7・2026-12-18）
+
+**隙**: 委員長は、ライセンスの語が Object form での許諾を明示すると、その語が非ソースの頒布という選択肢を与えるので OSD 2 に反すると読んだ。*"This license does say that. So it specifically provides for an option for non-source distribution. Which I think means \*its terms\* provides an option that violates OSD 2. BSD and other non-copyleft licenses don't specifically by their terms violate OSD 2, but they may \*in practice.\*"* 直し方は、定義から形の語を外すこととした（*""Software" means the work of authorship made available under this License."*）。1.6 草案は、許諾の 2.2 に *"in source, object or any other form"* を持つ。さらに 4.2 の「求めない」の列挙に *"disclose source"* を持ち、非ソースの頒布を条文の語で名指す。提出する 1.4 も、§4.2 に *"in source form, in object form, or in any other form"*、§10.2 に *"make source available"* を持つ（凍結しているので直せない —— 不利な事実はドシエの against へ）。
+
+**形**（議題 130 の後の草案 5,395 語に当てた差・2 組・measure_trial_book で 504 0・(u) 0・錨 0・語 −9・2026-12-18）:
+- 前 *"for any purpose whatsoever, in source, object or any other form, by any present or future means"* → 後 *"for any purpose whatsoever, by any present or future means"*
+- 前 *"state changes, disclose source, license anything"* → 後 *"state changes, license anything"*
+
+**詰め直し**: 形の語は許諾の範囲を足していない。2.2 は *"all Covered Rights for any purpose whatsoever"* を許すので、どの形で使うかは既に含まれる。4.2 の列挙は *"In particular"* で始まる例の列で、条件を課さない働きは同じ段の前の文が持つ。だから、2 組とも消しても効果は変わらない、という読みである。1.2 の *"in any medium and form"* は、作品の定義に媒体と形を問わないと言うだけで、非ソースの頒布を名指さないので残した。1.8 の *"A copy of the Work in any form, including object code compiled from it"* は、Result の定義から写しを外す文で、許諾の語ではないので残した（委員長の型に当たるかは反例の担当が当てる）。**語数** −9（形の句 7・disclose source 2・5,395 → 5,386・余白 249 → 258）
+
+**先行の反例**:
+- 前の委員長の Fontana 氏が、同じ日に反対している。*"Possibly all OSI-approved licenses are susceptible of use on binary-only software releases. Again, if source code is not made available in an OSD 2 manner the result cannot be considered "open source" under the OSD, but I've never seen that as somehow a requirement that has consequences for licenses, as opposed to the manner in which distribution is actually done."*
+- 承認済みの Unlicense は *"in source code form or as a compiled binary"* を持つ（`rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt`）。Apache-2.0 §2 も Source と Object の形を許諾の語に持つ（手元に写しが無い・引くなら取ってから）。
+
+**逆側**:
+- (1) 委員長 1 人の読みで、理事会の決定ではない。PMP-SBsSL 1.1 の帰結はまだ出ていない（統合の議題の引き金 (1)）。Fontana 氏の側で承認されれば、この節の理由は弱くなる。
+- (2) 形の語は、ソースと非ソースのどちらでも使えることを読み手に見せる。消すと、許諾が非ソースの形に及ぶかを問う読み手が出うる。答えは 2.2 の *any purpose* と *all Covered Rights* が持つ。
+- (3) *disclose source* は、コピーレフトでないことを利用者へ示す語である。消すと、4.2 の列挙から最もよく問われる項目が無くなる。働きは同じ段の前の文が持つ。
+- (4) 提出する 1.4 は直らない。この節は 1.6 / 1.7 の材料で、1.4 の不利はドシエの against と submission-osd の併記が受け持つ。
+- (5) 1.6 は固定中（GATE-PIN）。採るなら、門の読みの後に合議にかける（統合の引き金 (2)）。それをしなければ 1.7 で決める。
+
+- **採否**: （1.6 の門の読みの後、または 1.7 —— PMP-SBsSL の帰結を待つ）
+
+## 291. T457 —— 10.4 の最初の文を、セミコロンで 2 文に分ける（±0）（against #329 の最長の文・議題 129 の後に記録した 1.7 の候補「最長の 2 文を分ける」の 1 つ目・GATE-PIN（since 2026-12-18）の後の草案 5,395 に当てた・本文 26cfb7・2026-12-18）
+
+**隙**: 10.4 の最初の文は 110 語で、草案で最も長い。2 番目は 5.2 の 97 語である。against #329 は、提出する版の文が投稿した版より長いことを、文の長さの物差しの全部で不利な事実として持つ。最長の文はその物差しの 1 つである。この文は、2 つの規則をセミコロンでつないでいる。1 つは誰が献呈者になるか（とその外し方）で、もう 1 つは外す言明の範囲（全部を外し、他人には及ばない）である。
+
+**形**（議題 130 の後の草案 5,395 語に当てた差・1 組）:
+- 前 *"that that person does not apply this Dedication to it; a statement withholding any part"* → 後 *"that that person does not apply this Dedication to it. A statement withholding any part"*
+
+**詰め直し**: 語は 1 つも足さず、消さない。セミコロンを句点に、*a* を *A* に替えるだけである。後の文の *A statement withholding any part of what this Dedication gives* は、前の文の *states … that that person does not apply this Dedication to it* を受ける。セミコロンで続いていても、句点で切っても、受け方は同じである。文の長さは 110 → 77 と 33 になる。草案の最長の文は 5.2 の 97 語になる。**語数** ±0（5,395 のまま）
+
+- **504**: 1（LH-97 の閉じた根拠の引用 *"a statement withholding any part of what this Dedication giv…"* が、小文字の *a* で始まる —— 採るなら同じ PR でドシエが *A statement* の形に当て直す）・**型 (u)**: 0・**mutation の錨**: 0（本文が measure_trial_book で当てた・2026-12-18）
+
+**物差しの動き**（against #329 の物差しで）:
+- 最長の文が 110 → 97 になる。
+- 45 語超の文の数は変わらない。77 語の文が 45 語を越えたまま残るからである。
+- 文の数が 1 つ増え、平均がわずかに下がる。
+- 有利に動くのは最長と平均だけで、45 語超の割合の主張には使えない。
+
+**先行の反例**: 7 冊目の §275（T441・Codex・10.4 を詰める −10）と §276（T442・−137・1.11・10.2・10.4 を通して詰める）が、同じ文を書き直す。この節の組は、それらと同じ文字列に当たる。§275〜§291 をまとめて当てると、この節の組は §275・§276 と重なって当たらない（measure_trial_book のまとめの行・2026-12-18）。どれか 1 つを採る、という関係である。§276 の −137 を採らない場合の、語を減らさない最小の代わりとして置く。
+
+**逆側**:
+- (1) 効果は変わらないので、審査者にとっての得は読みやすさだけである。#329 の最長の物差しは動くが、*"on every sentence-length measure"* という不利の主張のうち、45 語超の割合は残る。
+- (2) 2 つの文に分けると、*A statement* が前の文のどの言明を指すかを、読み手が文の境を越えて探すことになる。*a statement* を *that statement* にすれば明示できるが（±0）、そうすると「他人の権威で出した言明」（前の文の *another with that person's authority*）を外さないかを、反例の担当が当てる必要がある。いまの形は *A statement withholding …* のまま、どの言明でも同じに扱う。
+- (3) 5.2 の 97 語の文は、分けると語が増える。*in each case applied or attached … by or on behalf of the Dedicator* が、措置と情報の両方を限っているためである。だから、この節では扱わない。
+
+- **採否**: （1.7 —— §275・§276 と合わせて決める）
