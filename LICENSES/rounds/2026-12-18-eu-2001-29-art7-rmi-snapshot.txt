@@ -1,10 +1,10 @@
 Source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32001L0029
 Law: Directive 2001/29/EC (Information Society Directive), EUR-Lex
-Articles: Article 7 (1 sections below; 6 lines of verbatim passages, 2 note lines)
+Articles: Article 7 (1 sections below; 6 lines of verbatim passages, 3 note lines)
 Retrieved: 2026-09-19 14:07:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
         quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: 921dfcf203ebedf2487956f3cfdf0094e496de47556cea68a3cf70ba5745f2ff (of this file's text below the rule, not of the official source)
+Body-SHA256: 38d66766d02d83555dec28d532e71c6f57f9adf43270984e42496f5ac5532bcf (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.4 Sections 10.2, 16.1
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
@@ -18,4 +18,5 @@ WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 "2. For the purposes of this Directive, the expression "rights-management information" means any information provided by rightholders which identifies the work or other subject-matter referred to in this Directive or covered by the sui generis right provided for in Chapter III of Directive 96/9/EC, the author or any other rightholder, or information about the terms and conditions of use of the work or other subject-matter, and any numbers or codes that represent such information."
 "The first subparagraph shall apply when any of these items of information is associated with a copy of, or appears in connection with the communication to the public of, a work or other subjectmatter referred to in this Directive or covered by the sui generis right provided for in Chapter III of Directive 96/9/EC."
 （注）EUR-Lex の HTML（CELEX 32001L0029・制定時の文）。取得の道具は 125 字以内の連続した逐語の片で返し、片の継ぎ目に空白 1 つを置いて結んだ。"subjectmatter"（ハイフンの無い形）は返った片のまま —— 頁の改行でハイフンが落ちたのか、頁の文のままかは確かめていない。取得の道具が返した取得時刻は 2026-09-19 14:07 UTC の保存した写し（stored copy）で、このセッションが道具を呼んだのは 2026-12-18 の 12:20〜12:30 UTC の間 —— ヘッダの Retrieved には道具の示す保存時刻を書いた。指令の水準の文で、加盟国の実施の条（ドイツの UrhG 95c 条など）は文言が異なりうる。
+（注）時刻の精度と古さ: 取得の道具は結果に保存の時刻を分の単位で返した（"retrieved_at: 2026-09-19 14:07 UTC (stored copy)"）。ヘッダの秒の :00 は道具が返した値ではなく、ヘッダの形に合わせて足したもの —— 秒は分からない。2026-12-18 に呼んだ道具が、自分の側に 2026-09-19 から保存していた写しを返した —— この写しの文は 09-19 の EUR-Lex の頁であって、12-18 に取り直した頁ではない（制定時の文なので変わる見込みは小さいが、確かめていない）。
 （注）読み（§9m・Question 5）: 1 項は *knowingly performing without authority* を要件とし、2 項の定義は *information about the terms and conditions of use* を含む —— §9m の照合と一致する。
