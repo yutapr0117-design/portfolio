@@ -8,7 +8,11 @@ r"""compare_changes_items.py — 英語の変更の一覧 (CHANGES-ACD-*.txt) �
 
 使い方:
     python3 .github/scripts/compare_changes_items.py BEFORE.txt AFTER.txt   # 違いを並べる (違いが在れば rc=1)
+    python3 .github/scripts/compare_changes_items.py --audit-directions LIST.txt [ITEMS.txt ...]
     python3 .github/scripts/compare_changes_items.py --self-test
+
+--audit-directions は指定した全冊の各項に向きの語か効果不変の明記があるかを調べる。要確認の項・読める項の無い冊・番号の重複で rc=1。
+一覧の冒頭や他の項にある語は補わない。比較対象の二つの文がともに向きを欠く場合も調べられる。
 """
 from __future__ import annotations
 
@@ -57,6 +61,30 @@ def compare(before: str, after: str) -> list[str]:
     return out
 
 
+# 差分の計測と区別する。この二つは同じ効果を明記する文の冒頭だけを認める。
+SAME_EFFECT = re.compile(r"(?:^|[.!?] )(?:The same as intended|No difference in what is given)(?=[:.])", re.I)
+
+
+def audit_directions(books: list[tuple[str, str]]) -> tuple[int, list[str]]:
+    """複数冊を一緒に調べる。項が無い入力と番号の重複も報告する。"""
+    locations: dict[str, str] = {}
+    findings = []
+    for path, text in books:
+        hits = list(ITEM.finditer(text))
+        if not hits:
+            findings.append(f"{path}: 読める項が無い")
+        for m in hits:
+            key = m.group(1)
+            if key in locations:
+                findings.append(f"{path}: {key} が重複 (初出 {locations[key]})")
+            else:
+                locations[key] = path
+        for key, body in items(text).items():
+            if not profile(body)[0] and not SAME_EFFECT.search(body):
+                findings.append(f"{path}: {key} の効果の向きを要確認")
+    return len(locations), findings
+
+
 def selftest_errors() -> list[str]:
     before = ("  head\n\n   1.5-1. A thing (Section 2.2). Wider for recipients: more. Heavier for the Dedicator.\n"
               "       It goes on (ACD-1.4's Section 5.2(c)).\n\n   1.6-2. Other (Section 9.1). Neither.\n\n  tail\n")
@@ -75,6 +103,15 @@ def selftest_errors() -> list[str]:
         errs.append(f"「The same in effect」だけを向きに数え、並べの the same を数えない: {dict(profile(items(same)['1.6-3'])[0])}")
     if items(before).get("1.6-2") != "Other (Section 9.1). Neither.":
         errs.append(f"項の切り出し: {items(before)}")
+    neutral = ("   1.5-22. A notice. No difference in what is given: example.\n"
+               "   1.6-57. A correction. The same as\n       intended: the order changes.\n")
+    if audit_directions([("a", before), ("b", neutral)]) != (4, []):
+        errs.append("向きの明記・効果不変の明記を取りこぼす")
+    if audit_directions([("a", same.replace("The same in effect.", ""))]) != (1, ["a: 1.6-3 の効果の向きを要確認"]):
+        errs.append("同じ線を引くという比較を効果の向きと読む")
+    if audit_directions([("a", ""), ("b", same + same), ("c", same)]) != (
+            1, ["a: 読める項が無い", "b: 1.6-3 が重複 (初出 b)", "c: 1.6-3 が重複 (初出 b)"]):
+        errs.append("空の冊か、冊内・冊間の番号の重複を見落とす")
     return errs
 
 
@@ -86,8 +123,17 @@ def main(argv: list[str]) -> int:
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"compare-changes-items self-test: {6 - len(e)} passed / 6")
+        print(f"compare-changes-items self-test: {9 - len(e)} passed / 9")
         return 1 if e else 0
+    if argv[:1] == ["--audit-directions"]:
+        if len(argv) < 2 or any(x.startswith("--") for x in argv[1:]):
+            print(__doc__, file=sys.stderr)
+            return 2
+        count, findings = audit_directions([(x, Path(x).read_text(encoding="utf-8")) for x in argv[1:]])
+        print(f"# {len(argv) - 1} 冊・項 {count}・要確認 {len(findings)}")
+        for finding in findings:
+            print(f"- {finding}")
+        return 1 if findings else 0
     a = [x for x in argv if not x.startswith("--")]
     if len(a) != 2:
         print(__doc__)
