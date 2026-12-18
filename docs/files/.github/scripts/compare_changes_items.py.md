@@ -17,9 +17,9 @@ canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (照らす一覧) / LICENSES/ACD-1.6
 
 ## How
 
-`python3 .github/scripts/compare_changes_items.py BEFORE AFTER` —— 違いを並べ、違いが在れば rc=1。`--self-test` は 9 件（言い換えだけ / 向きの入れ替え / 条の版の取り違え / 項の落とし / 項の切り出し / 向きの明記と効果不変の明記 / 並べの the same を向きと読まない / 空の冊と番号の重複）。
+`python3 .github/scripts/compare_changes_items.py BEFORE AFTER` —— 違いを並べ、違いが在れば rc=1。`--self-test` は 10 件（言い換えだけ / 向きの入れ替え / 条の版の取り違え / 項の落とし / 項の切り出し / 向きの明記と効果不変の明記 / 並べの the same を向きと読まない / 空の冊と番号の重複 / 通し番号の項）。
 
-`python3 .github/scripts/compare_changes_items.py --audit-directions LIST.txt [ITEMS.txt ...]` —— 渡した全冊の各項に、向きの語か効果不変の明記（*The same as intended* / *No difference in what is given*）が在るかを見る。要確認の項・読める項の無い冊・冊の内外の番号の重複が在れば rc=1。冒頭の約束 *"Each item states which way its effect goes"* を項ごとに照らす形（議題 132・2026-12-18 Codex #9182）。対照: 議題 132 の前の main の 3 冊（CHANGES-ACD-1.6・ITEMS-1.5・ITEMS-1.6）で「133 項・要確認 3」（1.6-42・95・96）、PR 9166 の後で 0。
+`python3 .github/scripts/compare_changes_items.py --audit-directions LIST.txt [ITEMS.txt ...]` —— 渡した全冊の各項に、向きの語か効果不変の明記（*The same as intended* / *No difference in what is given*）が在るかを見る。要確認の項・読める項の無い冊・冊の内外の番号の重複が在れば rc=1。冒頭の約束 *"Each item states which way its effect goes"* を項ごとに照らす形（議題 132・2026-12-18 Codex #9182）。1.N-M の項が 1 つも無い冊は、通し番号（` 1.`〜`33.`）の項として読む —— ACD-1.0 から測った一覧（CHANGES-ACD-1.6-FROM-1.0.txt）も冒頭で同じ約束をするが、項 0 に読めて「読める項が無い」で止まっていた（2026-12-18 に足した・4 冊で 166 項・要確認 0。項 23 の向きの語を消す対照で拾う）。通し番号は冊ごとに数え、別の冊の「1.」とは重複にしない。対照: 議題 132 の前の main の 3 冊（CHANGES-ACD-1.6・ITEMS-1.5・ITEMS-1.6）で「133 項・要確認 3」（1.6-42・95・96）、PR 9166 の後で 0。
 
 ## Constraints
 
