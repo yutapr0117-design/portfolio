@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-16
+last-updated: 2026-12-18
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,10 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-18 の読了（新しいものが上）
+
+- 2026-12-16 に "Request for approval: PMP-SBsSL 1.1"（`license-review` 2026-12-15・7 通・2026-12-16 02:13 UTC の日次の取得で候補に入った）を `review-readings-9.md` §1.543 へ（人格権は放棄できない・事業体名・specificity・CC-0 との比べ）
 
 ## 2026-12-16 の読了（新しいものが上）
 
