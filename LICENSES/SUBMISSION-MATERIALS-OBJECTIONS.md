@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-OBJECTIONS.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §2（申請の日に先に名指す 5 行と、答えを本文の語で書く点検）/ LICENSES/ACD-1.0.against.md・ACD-1.0.against-2.md（表が引く #N）/ LICENSES/ACD-OSI-BOTTLENECKS.md（B の行）
 ---
 
