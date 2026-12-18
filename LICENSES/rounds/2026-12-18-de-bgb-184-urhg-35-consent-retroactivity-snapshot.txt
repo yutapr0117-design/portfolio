@@ -1,0 +1,26 @@
+Source: https://www.gesetze-im-internet.de/bgb/__184.html
+        https://www.gesetze-im-internet.de/urhg/__35.html
+Law: Bürgerliches Gesetzbuch (BGB) and Urheberrechtsgesetz (UrhG), Germany — gesetze-im-internet.de (official federal law portal)
+Articles: BGB § 184, UrhG § 35 (2 sections below; 9 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-18 08:50:31 UTC by portfolio-34, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ae3ca310f6a82d86bd095a36f080e3b4b4360eaf0d21cf3c5d3cf5e985d01bf0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.6, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 184 (Rückwirkung der Genehmigung) =====
+(1) "Die nachträgliche Zustimmung (Genehmigung) wirkt auf den Zeitpunkt der Vornahme des Rechtsgeschäfts zurück,"
+    "soweit nicht ein anderes bestimmt ist."
+(2) "Durch die Rückwirkung werden Verfügungen nicht unwirksam, die vor der Genehmigung über den Gegenstand des Rechtsgeschäfts"
+    "von dem Genehmigenden getroffen worden oder im Wege der Zwangsvollstreckung"
+    "oder der Arrestvollziehung oder durch den Insolvenzverwalter erfolgt sind."
+（注）URL: https://www.gesetze-im-internet.de/bgb/__184.html 。各項は、道具が 125 字の上限で切って返した逐語の片を、返したとおりの順で行に置いた（片は 1 つの空白でつながる、と道具が書いた）。
+===== UrhG § 35 (Einräumung weiterer Nutzungsrechte) =====
+(1) "Der Inhaber eines ausschließlichen Nutzungsrechts kann weitere Nutzungsrechte nur mit Zustimmung des Urhebers einräumen."
+    "Der Zustimmung bedarf es nicht, wenn das ausschließliche Nutzungsrecht nur zur Wahrnehmung"
+    "der Belange des Urhebers eingeräumt ist."
+(2) "Die Bestimmungen in § 34 Abs. 1 Satz 2, Abs. 2 und Absatz 5 Satz 2 sind entsprechend anzuwenden."
+（注）URL: https://www.gesetze-im-internet.de/urhg/__35.html 。1 項 2 文は 2 つの片で返った（1 つの空白でつながる）。
