@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-17
+last-updated: 2026-12-18
 canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md (§221〜§261) / LICENSES/ACD-1.6-DRAFT.txt
 ---
 
@@ -360,3 +360,21 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
   - (2) 後の時点で新しく届く部分は、その時点から届くと読むほかない。同意の前の利用が遡って許されるかは、語が決めない（UrhG では BGB 184 条 1 項の追認の遡及が逆側に立つ —— Hermes の段）。
   - (3) 1.6 で採ると GATE-PIN を取り直し、門の読みの日が 12-24 からずれる。
 - **採否**: （議題 130 で決める —— 1.6 で採って固定を取り直すか、1.7 へ回すか）
+
+## 289. T455 —— 2.6 末文の *exclude* を、ほかの条が届く範囲を外すときの *do not reach* に揃える（+2）（Claude Duet の issue 9142・議題 123 の T401 の後の語・GATE-PIN（since 2026-12-17）の後の草案 5,390 に当てた・2026-12-18）
+
+**隙**: 議題 123 の T401（6 冊目 §235）で、2.6 末文は *"extend to no other material of the Dedicator"*（T307・議題 108）から *"exclude the Dedicator's other material"* になった。区切り線より下で、許諾・放棄・約束の条がどこまで届くかを限る文は、この 1 か所を除いて全部 *reach* で書かれている —— 2.1 *"Neither reaches a right the Dedicator has under a licence."*、2.2 末 *"reaches only what"*、2.3 *"The licence reaches only a Patent Claim"*、2.5(d) *"Paragraph (d) reaches only a claim"*、5.4 *"Sections 2.5(d) and 5.1 do not reach:"*、5.5 *"Sections 2.5(d), 5.1, and 5.2 do not reach:"*、6.3 *"Sections 2.5(c), 2.5(d), and 2.6 do not reach a false representation"*。ほかの *exclude* は定義の内側（1.2 *"excluding this Dedication's text"*・1.6 *"Covered Rights exclude patent rights"*・1.11 *"Material is excluded"*）と、6.1 の *"It nevertheless excludes no licence that the law implies"*（黙示の許諾を「打ち消さない」）と、10.1 の例の通知の *"Section 8 excludes or limits each Dedicator's liability"*（責任の除外）にある。2.6 末文が外す「献呈者のほかの素材」は、5.5(a) が *do not reach* で外す *"the Dedicator's rights in material, other than the Work"* と同じ種類の対象である。同じ働き・同じ種類の対象に 2 つの語があると、審査者は差を問う —— Chestek 氏 2026-06-21（`license-discuss`・Linkumori への返信・台帳 LH-134 が逐語で引く）*"you haven't changed it consistently throughout, which means you're creating an argument that there is some difference"*。台帳の型は LH-25（同じ事柄を扱う条の組）と LH-50（同じ役の句の 2 形 —— 議題 108 の T170 で揃えた）。全数は本文（Claude Duet）が区切り線より下を改行を空白に寄せて *exclud\w\** と *reach\w\** で数えた（main 9c91a92・2026-12-18）。
+
+**形**（いまの草案 5,390 語に単独で当てた差）:
+- 前 *"and the covenant in Section 2.5(c) exclude the Dedicator's other material"* → 後 *"and the covenant in Section 2.5(c) do not reach the Dedicator's other material"*
+
+**詰め直し**: 動詞 1 語を 5.4・5.5・6.3 と同じ 3 語へ。同じ文の語は消せない（*except as to any part of it as contained in the Work* は、Work に含まれた部分を戻す働きを持つ —— 閉じた LH-78 の型）。*"do not reach"* の主語は複数（waiver・consent・covenant）で、6.3 の *"Sections 2.5(c), 2.5(d), and 2.6 do not reach"* と同じ数の一致になる。**語数** +2（余白 254 → 252。議題 130 の T443（+5）の後なら 249 → 247）
+
+- **掛かり先**: *do not reach X, except as to any part of it as contained in the Work* —— 外す範囲と戻す範囲は前と同じ。5.5(a) の *other than the Work* と、Work に含まれた部分を戻す 2.6 の *except as to* は、どちらも Work の中の部分を外さない。・**504**: 0・**型 (u)**: 0・**mutation の錨**: 0・**語** 5,390 → 5,392（Claude Duet が `measure_trial_book.py --from 289 --to 289` で当てた・main 9c91a92・2026-12-18。LH-49 の T307 の引用は残る行の案の欄にあり、504 は閉じた行だけを照らすので数に出ない —— (3) を見る）
+- **先行の反例**: ドシエは議題 123 の条件 (g) の照らし（issue 8979 のコメント・2026-12-17）で、この語を *「主語は waiver・consent・covenant なので、6.3 で問題にした「禁じる」の読みは立たない」* と照らした。T455 は禁止の読みを主張しない。言うのは、同じ働きに別の語があることだけである。
+- **逆側**:
+  - (1) 効果の割れは見つけていない。*exclude* と *do not reach* の差を論じる読み手が実在する（Chestek 氏の型）ことが理由で、効果を変える修正ではない —— 採らなくても known-limits に載せる種類の隙ではない。
+  - (2) 1.6 で採ると GATE-PIN を取り直す。議題 130（T443・PR 9141 —— 取り直して since=2026-12-18）と同じ取り直しに載れば、門の読みの日は議題 130 の分から動かない。載れなければ 7 日ずれるので、1.7 へ回す方が安い。
+  - (3) 採れば、台帳 LH-49 の T307 の行と `ACD-1.6-UNIQUE-READING.md` の §2.6（T307）の根拠の引用を、同じ PR で新しい語へ当て直す（UNIQUE-READING は議題 123 で *exclude* の語へ当て直したばかり）。
+  - (4) 7 冊目 §283（T449・Codex の PR 9122・1.7 向け）は同じ文を *"This waiver, consent and the Section 2.5(c) covenant exclude the Dedicator's other material except to the extent contained in the Work"* へ詰める案で、*exclude* を残す。T455 を採るなら、§283 は動詞を *do not reach* にした形で測り直す。
+- **採否**: （5 人の合議 —— (a) 議題 130 の取り直しに載せて 1.6 で採る / (b) 1.7 へ回す / (c) 採らない）
