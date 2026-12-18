@@ -565,6 +565,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - (2) 形の語は、ソースと非ソースのどちらでも使えることを読み手に見せる。消すと、許諾が非ソースの形に及ぶかを問う読み手が出うる。答えは 2.2 の *any purpose* と *all Covered Rights* が持つ。
 - (3) *disclose source* は、コピーレフトでないことを利用者へ示す語である。消すと、4.2 の列挙から最もよく問われる項目が無くなる。働きは同じ段の前の文が持つ。
 - (4) 提出する 1.4 は直らない。この節は 1.6 / 1.7 の材料で、1.4 の不利はドシエの against と submission-osd の併記が受け持つ。
+- (6) **source を論じる語が 0 になる（ドシエの反例・PR 9155 のコメント・2026-12-18）**。1.6 草案で source と object code を名指すのは 3 か所である。2.2、4.2、それに 1.8 の *"A copy of the Work in any form, including object code compiled from it and a copy contained in a Result, is not itself a Result."* である。T456 の後は source の語が 0 になり、object code だけが 1.8 に残る。同じ Smith 氏は、2020 年に別の短い献呈型の提出について *"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."* と書いている（`rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt`）。T456 は、2026 年の読みから離れる代わりに、2020 年の読みに近づく。逆側として、MIT は source に触れずに承認されている。2 つの読みのどちらが今の委員会のものかは、PMP-SBsSL の帰結が出るまで決まらない。だから T456 は、帰結の前には採らない。
+  - **別形 (A′)**: 1.8 の *object code* も替えると、草案は形を 1 つも名指さず、MIT と同じ形になる。*"including object code compiled from it and a copy contained"* を *"including one compiled from it or contained"* に替える形である（測りの道具が §290 の組として拾わないよう、前 → 後 の書き方にしない）。measure_trial_book で単独に当てると 504 0・(u) 0・錨 0・語 −3、T456 と合わせると −12 だった（本文・2026-12-18）。*compiled* が残るので、コンパイルした写しが Result でないことは保たれる。ただし、語は *object code* より広く、コンパイル以外の変換（トランスパイル・最小化）を含むかを読み手に問わせる。T456 の 2 組には入れず、帰結の向きで選ぶ候補として置く。2020 年の読みの側で決まれば、T456 も (A′) も採らない。2026 年の読みの側で決まれば、T456 と (A′) を合わせて採るのが一貫する。
 - (5) 1.6 は固定中（GATE-PIN）。採るなら、門の読みの後に合議にかける（統合の引き金 (2)）。それをしなければ 1.7 で決める。
 
 - **採否**: （1.6 の門の読みの後、または 1.7 —— PMP-SBsSL の帰結を待つ）
