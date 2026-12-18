@@ -21,7 +21,7 @@ canonical-ref: .github/scripts/measure_trial.py (置き換えの当て方と 504
 
 ## How
 
-`python3 .github/scripts/measure_trial_book.py <冊> [--from N] [--to M] [--version 1.6] [--draft <草案>]`／`--self-test`（doctest 12・Check 489 の表）。当たらない節が在れば終了 1。
+`python3 .github/scripts/measure_trial_book.py <冊> [--from N] [--to M] [--version 1.6] [--draft <草案>]`／`<冊> --select 262-264,267,…`（離れた節の一組を元の草案へ同時に当て、置換が重なれば節の番号を出して終了 1・--from/--to と併用不可で終了 2・2026-12-18 Codex #9168）／`--self-test`（doctest 22・Check 489 の表）。当たらない節が在れば終了 1。
 
 ## Constraints
 
