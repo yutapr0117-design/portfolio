@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに **単独で** いまの草案へ当て、閉じた根拠の外れ (504) と
-1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) と、錨を失う consistency の mutation (Check 362) を
-節ごとに 1 行で出す (2026-12-17・機械層)。
+1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) と、錨を失う consistency の mutation (Check 362) と、
+語数の差 (size()・草案の冒頭の This draft: と同じ数え方) を節ごとに 1 行で出す (2026-12-17・機械層)。最後に、範囲の全部の節を
+**まとめて** 当てた語数を 1 行で出す (2026-12-18・機械層: 議題 129 の条件 (e) で Codex の一括 #9134 の「節ごと −7…・全部で −93」の
+申告を照らすのに、節ごとの差と合計を scratchpad の使い捨てで数えた。申告の語数を照らす欄が立つたびに要るので、出力に入れた)。
 
 **なぜ在るか**: 外の AI の PR (Codex の #8969・32 条) を本文が冊の節に割って載せると、各節に「**504**」「**型 (u)**」の欄が立ち、
 機械層が節ごとに当てて埋める。measure_trial は置き換えの組を **まとめて** 当てるので、どの節が外れや割れを持ち込むかが分からない。
@@ -69,21 +71,51 @@ def new_mixed(before: str, after: str) -> list[tuple[str, str]]:
     return [(k, c) for k, c in mixed_coordination_hits(clauses(after)) if " ".join(c.split()) not in seen]
 
 
-def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list]]:
-    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None, 錨を失う mutation の名)。"""
+def word_delta(before: str, after: str) -> int:
+    r"""語数の差 (prepare_version_freeze の size() —— 草案の冒頭の This draft: と Check 498 (m) の上限が使う数え方)。
+
+    >>> d = "ACD\n\n1. X\n\n  1.1  A b c.\n"
+    >>> word_delta(d, d.replace("A b c.", "A c."))
+    -1
+    """
+    from prepare_version_freeze import size
+    return size(after)[0] - size(before)[0]
+
+
+def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list, object]]:
+    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None, 錨を失う mutation の名, 語数の差 or None)。"""
     import measure_trial as mt
     rows = []
     for n, title, edits in sections(book, lo, hi):
         t = (re.search(r"\bT\d+\b", title) or re.match(r"", "")).group(0)
         if not edits:
-            rows.append((n, t, "前→後の行が無い", None, []))
+            rows.append((n, t, "前→後の行が無い", None, [], None))
             continue
         text, probs = mt.apply_edits(draft, edits)
         if probs:
-            rows.append((n, t, "当たらない: " + "; ".join(probs), None, []))
+            rows.append((n, t, "当たらない: " + "; ".join(probs), None, [], None))
             continue
-        rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text), mt.mutation_anchors_lost(draft, text)))
+        rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text), mt.mutation_anchors_lost(draft, text),
+                     word_delta(draft, text)))
     return rows
+
+
+def measure_all(book: str, draft: str, lo: int, hi: int) -> tuple[int, list[str]]:
+    r"""範囲の全部の節の組を **まとめて** 当てた語数の差と、当たらない組の理由。節ごとの差の和と違えば、組どうしが重なる
+    (後の組の「前」が先の組で消える・同じ句を 2 つの節が書き換える) —— 和でなくこの数を申告と比べる。
+
+    >>> b = '## 1. T1 —— 1.1 を詰める\n- 前 *"A b c"* → 後 *"A c"*\n## 2. T2 —— 1.1 も\n- 前 *"A b"* → 後 *"A"*\n'
+    >>> from moved_clauses import RULE
+    >>> d = f"ACD\n{RULE}\n1. X\n\n  1.1  A b c.\n"
+    >>> measure_all(b, d, 1, 2)
+    (-1, ['#2: §1.1 の中で 0 回当たる (期待 1): A b'])
+    >>> measure_all(b, d, 1, 1)
+    (-1, [])
+    """
+    import measure_trial as mt
+    edits = [e for _, _, es in sections(book, lo, hi) for e in es]
+    text, probs = mt.apply_edits(draft, edits)  # 当たらない組は当てずに飛ばす —— 差は当たった組だけの差
+    return word_delta(draft, text), probs
 
 
 def main(argv: list[str]) -> int:
@@ -105,7 +137,7 @@ def main(argv: list[str]) -> int:
     draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
     rows = measure(Path(a.book).read_text(encoding="utf-8"), draft, ledger_text(ROOT / "LICENSES", ver), a.lo, a.hi)
     bad = 0
-    for n, t, lost, mc, ml in rows:
+    for n, t, lost, mc, ml, dw in rows:
         if mc is None:
             bad += 1
             print(f"§{n} {t}: {lost}")
@@ -113,9 +145,15 @@ def main(argv: list[str]) -> int:
         s = f"§{n} {t}: 504 {len(lost)}" + (f" {[x[:70] for x in lost]}" if lost else "")
         s += f" | (u) {len(mc)}" + (f" {[(k, c[-60:]) for k, c in mc]}" if mc else "")
         s += f" | 錨 {len(ml)}" + (f" {[x[:60] for x in ml]}" if ml else "")
+        s += f" | 語 {dw:+d}"
         print(s)
     print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
           f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)")
+    from prepare_version_freeze import size
+    total, probs = measure_all(Path(a.book).read_text(encoding="utf-8"), draft, a.lo, a.hi)
+    w = size(draft)[0]
+    print(f"# 全部の節をまとめて当てる: 語 {w} → {w + total} ({total:+d})・節ごとの差の和 {sum(r[5] for r in rows if r[5] is not None):+d}"
+          + (f"・当たらない組 {len(probs)} (組どうしが重なる): {[p[:80] for p in probs]}" if probs else "・当たらない組 0"))
     return 1 if bad else 0
 
 
