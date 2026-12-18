@@ -419,13 +419,13 @@ Not part of the Dedication.
        the covenant, which may conflict with a licence that requires it to sue.
 
    1.6-42. A share in a co-owned right whose surrender would pass to another
-       holder is not surrendered (Section 2.1); it is still licensed and covered
-       by the covenants. Avoids strengthening a co-owner who did not dedicate,
-       as a surrender of a share may under Japan's Civil Code. Wider for
-       recipients where a law passes a surrendered share to the other
+       holder is not surrendered (Section 2.1); it is still licensed and
+       covered by the covenants. Avoids strengthening a co-owner who did not
+       dedicate, as a surrender of a share may under Japan's Civil Code. Wider
+       for recipients where a law passes a surrendered share to the other
        co-owners: under ACD-1.4, which surrenders every Covered Right without
-       this exception, the share could leave the Dedicator, and with it the
-       licence and the covenants as to that share.
+       this exception, the share could pass to them, and the licence and the
+       covenants as to that share could then lose their effect against them.
 
    1.6-43. Section 6.1 excludes no licence that the law implies from the
        Dedicator's own supply of anything other than the Work, such as a device
