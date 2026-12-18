@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-09
+last-updated: 2026-12-18
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (the original text and our reading of each objection) / LICENSES/ACD-1.0.against.md (the adverse record) / LICENSES/REVIEWERS.md (the entry page)
 ---
@@ -125,6 +125,7 @@ Older, or not from the lists, but each one goes to whether ACD can be approved.
 | O94 | *"If there is a risk (especially if it is intentional) that some rights are not delivered then it should not be approved."* | Simon Phipps (personal capacity), `license-review` 2025-02-25, MGB 1.0 | **Lands on the 1.6 draft's agenda-126 limit** (no sublicence the Dedicator could grant only by breaching an upstream contract). What is withheld is not the Dedicator's to give without breach, and the owner's rights reach the recipient directly. #342. |
 | O95 | *"Aren't you just stating what would be true whether you say it or not?"* | Pamela Chestek (personal capacity), `license-review` 2025-03-06, MGB 1.0 | **Lands on 1.4 §10.1 and §11.3.** In our reading, neither is true anyway: each decides whether a term is a condition (a use outside it infringes) or a limit or promise (it does not). The same message calls this not a question of OSD conformance. #352. |
 | O96 | *"With individuals & for-profit corporations, we really can't."* (of update clauses) | Josh Berkus, `license-review` 2019-08-19, OpenLDAP legacy approval | **Lands on the 1.6 draft's Section 10.6** (the Steward is an individual). ACD has no update clause: a dedicated Work stays under its version. The role is assignable to a non-profit body. #354. |
+| O97 | *"So it specifically provides for an option for non-source distribution."* (of a licence that names object form in its terms) | McCoy Smith, `license-review` 2026-12-17, PMP-SBsSL 1.1 | **Lands on ACD-1.4 Sections 1.3 and 4.2** (both name object form). One member's hedged reading; Richard Fontana disagreed the same day; the Unlicense and Apache-2.0 name both forms; in 2020 the same member faulted a dedication for not discussing source code. #355. |
 
 ### Objections that do not land (checked against the text)
 
@@ -159,4 +160,4 @@ out because we cannot have it, not because leaving it out is better** (register 
    date, OSI has not used the number of projects adopting a license as a factor"* (Jam rationale, 2021-09-12).
 3. **It is not exhaustive.** The windows we read are listed in `PEER-REVIEW-WATCH.md` §3.9.
 4. **Nothing updates this page automatically.** An entry added to `ACD-1.0.against.md` does not reach
-   it. It went stale twice (#196, and again until 2026-11-06), and it last caught up at #354 (2026-12-17). #332 (the 1.5 draft rewritten in a day) is our own finding with no outside objection to map, and so is #338 (a notice that adds terms dedicates the file without them, raised by another AI's pull request and by us, not by a reviewer), and so is #341 (ACD-1.4 says nothing about works entrusted to a collecting society, found by us in agenda 105).
+   it. It went stale twice (#196, and again until 2026-11-06), and it last caught up at #355 (2026-12-18). #332 (the 1.5 draft rewritten in a day) is our own finding with no outside objection to map, and so is #338 (a notice that adds terms dedicates the file without them, raised by another AI's pull request and by us, not by a reviewer), and so is #341 (ACD-1.4 says nothing about works entrusted to a collecting society, found by us in agenda 105).
