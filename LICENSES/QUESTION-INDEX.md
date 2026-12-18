@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, and ACD-1.5 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
