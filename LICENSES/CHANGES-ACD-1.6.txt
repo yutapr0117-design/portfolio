@@ -432,14 +432,22 @@ ACD-1.6 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Contributions with the material that Contribution was submitted for
        inclusion in, as it stood at that Contribution's time; the Dedicator's
        Contributions combined with one another remain within the Work alone
-       (item 1.6-94).
+       (item 1.6-94). Narrower for recipients, and lighter for contributors,
+       only as item 1.6-92 states: a Contribution is not paired with material
+       that another person added after that Contribution's time, even where the
+       Dedicator submits a later Contribution. The same in effect as ACD-1.4 for
+       the Dedicator's own Contributions combined with one another.
 
    1.6-96. Sections 2.1 and 2.2: where the Dedicator has a Covered Right only
        under a licence from another person, the surrender and the waiver do not
        reach it, and the licence in Section 2.2 reaches only what the Dedicator
        may grant, when Section 2.2 first reaches the right or at any later time,
        without breaching an obligation to, or incurring a payment to, another
-       person.
+       person. Narrower for recipients, and lighter for such a Dedicator, than a
+       reading of ACD-1.4 under which its licence reached the whole of a right
+       held under a licence, so that granting it could breach that licence;
+       wider for recipients than a reading under which ACD-1.4 gave nothing as
+       to such a right. ACD-1.4 does not say which reading applies.
 
    1.6-97. Wording is shortened, without change of effect, in Sections 1.1, 1.2,
        1.4, 1.5, 1.6, 1.12, 2.1, 2.2, 2.4, 2.5(a), 2.6, 2.7, 3.2, 4.2, 4.3, 4.4,
