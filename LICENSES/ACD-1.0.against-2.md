@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against-2.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 reachable-via: ACD-1.0.against.md
 canonical-ref: LICENSES/ACD-1.0.against.md (rows #1–#222, the status notation, the totals, and what would cause withdrawal)
 ---
