@@ -1,0 +1,26 @@
+Source: https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=J0070017
+        https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0070017
+Law: Copyright Act of the Republic of China (Taiwan), as amended 2022-06-15
+Articles: Article 15, Article 16, Article 18, Article 21 (4 sections below; 5 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-18 07:29:42 UTC by portfolio-700d, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e353baa169794e3293a77885e924846a50843d551ffd4db0e0a3bebd578a44eb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.5, 2.6, 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act (Taiwan) Article 15 (right of publication) =====
+"The author of a work shall enjoy the right to publicly release the work"
+（注）English page, opening fragment only. The article continues with a civil-servant proviso and, in paragraph 2, three cases of presumed consent; not returned verbatim.
+===== Copyright Act (Taiwan) Article 16 (right of attribution) =====
+"The author of a work shall have the right to indicate its name, a pseudonym, or no name"
+（注）English page, opening fragment only. Paragraphs 3 and 4 (cover design; omission of the name in limited cases) were not returned verbatim.
+===== Copyright Act (Taiwan) Article 18 (protection after death) =====
+「著作人死亡或消滅者，關於其著作人格權之保護，視同生存或存續，任何人不得侵害。」
+「但依利用行為之性質及程度、社會之變動或其他情事可認為不違反該著作人之意思者，不構成侵害。」
+（注）The Chinese text of the whole article: the main clause and the proviso. The English opening fragment is in rounds/2026-12-18-tw-copyright-act-17-18-21-moral-rights-snapshot.txt, whose note says the rest was not returned in full.
+===== Copyright Act (Taiwan) Article 21 (moral rights not transferable or inheritable) =====
+「著作人格權專屬於著作人本身，不得讓與或繼承。」
+（注）The Chinese text of the whole article. The English text is in rounds/2026-12-18-tw-copyright-act-17-18-21-moral-rights-snapshot.txt. The English page states that the Chinese version prevails in case of discrepancy; the Chinese page states that the official promulgated text governs over the database.

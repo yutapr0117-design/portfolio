@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-GATE.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 canonical-ref: LICENSES/ACD-1.5-GATE.md (写した元の門) / LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 76)
 ---
 
@@ -53,7 +53,7 @@ Report: first line = number of HIGH, and how many of those are NOT LISTED. Then 
 
 `moved_clauses.py --pin` が書く（読む 7 日前に）。
 
-<!-- GATE-PIN: version=1.6 since=2026-12-17 days=7 body-sha256=54c6c39210515cf95eaa315d172e74d4cfc5698f7ff2c5b9aeda1836018877d2 changes-sha256=0df29c86466e2ed21345c271238359c63d5cca1efe433d504710dff8acc313db text-sha256=76d3596a1395aa64b1f77b72c0199b0f8167aba841273e43958d6fbe3cedff67 prompt-sha256=352f3cae9d145194e8194e057cb7ed85a4cdc8a4afef625e3aec4b5eccdce8c8 -->
+<!-- GATE-PIN: version=1.6 since=2026-12-18 days=7 body-sha256=aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6 changes-sha256=be613ebf129fddb5ad491394e264b97641f56957853a046a87567a6752c4cb33 text-sha256=76d3596a1395aa64b1f77b72c0199b0f8167aba841273e43958d6fbe3cedff67 prompt-sha256=352f3cae9d145194e8194e057cb7ed85a4cdc8a4afef625e3aec4b5eccdce8c8 -->
 
 ## 読みの結果（1 回だけ）
 

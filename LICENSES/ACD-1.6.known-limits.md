@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6.known-limits.md
 audience: OSI license-review participants, adopters, 監査人, ai
-last-updated: 2026-12-15
+last-updated: 2026-12-18
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
 ---
@@ -58,7 +58,7 @@ None at present: the three gaps first left here for the word limit were closed i
 
 ## 3. Left because the law decides
 
-1. _Core of moral rights_ (Sections 2.5(c), 2.6, 7.2(c) and others; LH-6). Where moral rights cannot be waived or consent is limited to foreseeable changes, a reviewer could ask what the freedom to modify rests on, and surviving relatives may act in their own right. The law of France, Germany, Japan, the UK and the US decides (copy: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt). Other side: where an author's consent binds those holding the rights after death, Sections 2.6 and 7.2(c) are supported.
+1. _Core of moral rights_ (Sections 2.5(c), 2.6, 7.2(c) and others; LH-6). Where moral rights cannot be waived or consent is limited to foreseeable changes, a reviewer could ask what the freedom to modify rests on, and surviving relatives may act in their own right. The law of France, Germany, Japan, South Korea, China, Taiwan, the UK and the US decides; in South Korea, China and Taiwan the core of moral rights can be neither waived nor transferred (copies: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt, rounds/2026-11-19-kr-copyright-act-14-cn-copyright-law-10-moral-rights-snapshot.txt, rounds/2026-12-18-tw-copyright-act-15-16-18-21-chinese-text-snapshot.txt). Other side: where an author's consent binds those holding the rights after death, Sections 2.6 and 7.2(c) are supported.
 
 2. _Revocability of a gratuitous permission_ (Sections 2.4, 7.1, 5.3 and others; LH-7). Because the recipient gives nothing, the permission may be argued revocable for the future and a promise without consideration or deed unenforceable. Section 2.4 now has a term, but revocation and the form of promises are for the law of France, Germany, the US, the UK and Japan (copy: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt).
 
@@ -108,4 +108,4 @@ None at present: the three gaps first left here for the word limit were closed i
 
 25. _Claims while a patent application is pending_ (Sections 1.7 and 7.5; LH-117). The draft now reaches a patent granted on an application the Dedicator owned or controlled, and binds a person to whom such an application is assigned, but it does not name a claim for compensation for acts while the application is pending. That claim is left to each country's law (copy: rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt; and rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt, where Patent Act Article 65(1) gives the same type of claim in Japan, exercisable only after registration under Article 65(2) (copy: rounds/2026-12-14-jp-tokkyoho-65-2-3-34-2-e-gov-api-v2-snapshot.txt)); it is also recorded as errata E106 because ACD-1.0 has the same gap.
 
-26. _A sublicence after the upstream licence ends_ (Sections 1.6 and 2.2; LH-136). Section 1.6 says a right that was a Covered Right remains one after the Dedicator ceases to hold it, but whether a recipient's licence survives the end of the licence under which the Dedicator held the right is for each country's law, and the text cannot bind the owner (Section 6.1). No copy of the law is held.
+26. _A sublicence after the upstream licence ends_ (Sections 1.6 and 2.2; LH-136). Section 1.6 says a right that was a Covered Right remains one after the Dedicator ceases to hold it, but whether a recipient's licence survives the end of the licence under which the Dedicator held the right is for each country's law, and the text cannot bind the owner (Section 6.1). No copy of the law is held. The same holds for time running the other way: Section 2.2 reaches what the Dedicator may grant when it first reaches the right or at any later time, so it reaches a right once the upstream owner consents; whether it then also reaches use made before the consent is for each country's law, as it is for patent claims under Section 1.7.

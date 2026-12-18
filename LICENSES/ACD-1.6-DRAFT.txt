@@ -179,8 +179,9 @@ Short identifier: ACD-1.6
        Dedication is to permit every use, known or unknown, as fully as if no
        Covered Right subsisted. As to a Covered Right the Dedicator has under a
        licence, the licence in Section 2.2 reaches only what, when Section 2.2
-       first reaches that right, the Dedicator may grant without breaching an
-       obligation to, or incurring a payment to, another person.
+       first reaches that right or at any later time, the Dedicator may grant
+       without breaching an obligation to, or incurring a payment to, another
+       person.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,

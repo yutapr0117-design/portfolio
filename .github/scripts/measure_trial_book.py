@@ -13,14 +13,17 @@ r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"�
 §233 の *"by an act that Section 2.3 describes,"* は 2.5(b) と 7.4 に在った)。題に条が無い節は全文に当てる。
 当たらない節は理由を書き、測らない。(u) は当てる前の草案に既に在る句を除いて数える (試作が持ち込んだ分だけ)。
 
-**限り**: 節を **1 つずつ** 当てるので、2 つの節を同時に採ったときにだけ出る割れや外れ (対で採る組) は出ない —— 対は本文が欄に書く。
+**限り**: --from / --to は節を **1 つずつ** 当てるので、2 つの節を同時に採ったときにだけ出る割れや外れ (対で採る組) は節の行に出ない ——
+最後の「まとめて当てる」の行と --select で見る。
+**--select** は離れた節を含む一組を元の本文へ同時に当てる。重なる置換は合計を出さない。指定しない場合は従来どおり節別に測り、最後に当たった分の語数を出す。
 前と後の句は冊の行の逐語に頼る (空白は apply_edits が均す)。
 
 使い方:
     python3 .github/scripts/measure_trial_book.py LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md --from 222 --to 258
     python3 .github/scripts/measure_trial_book.py <冊> --draft <草案> --version 1.6
+    python3 .github/scripts/measure_trial_book.py <冊> --select 262-264,267-270,272-275,281-282,285,288
     python3 .github/scripts/measure_trial_book.py --self-test
-終了コード: 当たらない節が在れば 1、それ以外は 0。
+終了コード: 当たらない節、または --select の不成立で 1。引数の併用エラーは 2。
 """
 from __future__ import annotations
 
@@ -118,6 +121,119 @@ def measure_all(book: str, draft: str, lo: int, hi: int) -> tuple[int, list[str]
     return word_delta(draft, text), probs
 
 
+def selected(book: str, spec: str) -> list[tuple[int, str, list[dict]]]:
+    r"""節の抜け・二重計上を許さない。入力の順によらず冊の順で返す。
+
+    >>> b = '## 1. T1\n## 3. T3\n## 4. T4\n'
+    >>> [n for n, _, _ in selected(b, "3-4,1")]
+    [1, 3, 4]
+    >>> selected(b, "1-3")
+    Traceback (most recent call last):
+    ...
+    ValueError: §2 が冊に無い
+    >>> selected(b, "3,3-4")
+    Traceback (most recent call last):
+    ...
+    ValueError: §3 を二度指定
+    >>> selected(b, "4-3")
+    Traceback (most recent call last):
+    ...
+    ValueError: 範囲が逆: 4-3
+    """
+    rows = sections(book, 0, 10 ** 6)
+    have = [n for n, _, _ in rows]
+    wanted = set()
+    for part in spec.split(","):
+        if not re.fullmatch(r"[0-9]+(?:-[0-9]+)?", part):
+            raise ValueError(f"節番号または範囲が必要: {part!r}")
+        ends = part.split("-")
+        lo, hi = int(ends[0]), int(ends[-1])
+        if hi < lo:
+            raise ValueError(f"範囲が逆: {part}")
+        for n in range(lo, hi + 1):
+            if n in wanted:
+                raise ValueError(f"§{n} を二度指定")
+            if n not in have:
+                raise ValueError(f"§{n} が冊に無い")
+            if have.count(n) != 1:
+                raise ValueError(f"§{n} が冊に複数在る")
+            wanted.add(n)
+    return [r for r in rows if r[0] in wanted]
+
+
+def simultaneous(draft: str, rows: list) -> str:
+    r"""「前」の位置を元の草案で決める。先の置換が「前」を残す場合も重なりを弾く。
+
+    >>> from moved_clauses import RULE
+    >>> d = f"ACD\n{RULE}\n1. X\n\n  1.1  A b c.\n  1.2  A b c.\n"
+    >>> b = '## 1. T1 —— 1.1\n前 *"A b"* → 後 *"A b x"*\n## 2. T2 —— 1.1\n前 *"b c"* → 後 *"b"*\n'
+    >>> simultaneous(d, selected(b, "1,2"))
+    Traceback (most recent call last):
+    ...
+    ValueError: §1 と §2 の置換が重なる
+    >>> simultaneous(d, selected(b.replace("T2 —— 1.1", "T2 —— 1.2"), "1-2")).splitlines()[-2:]
+    ['  1.1  A b x c.', '  1.2  A b.']
+    """
+    import measure_trial as mt
+    from moved_clauses import RULE
+    head, sep, body = draft.partition("\n" + RULE + "\n")
+    if not sep:
+        raise ValueError("草案に本文の区切りが無い")
+    spans = []
+    for n, _, edits in rows:
+        if not edits:
+            raise ValueError(f"§{n} に前→後の行が無い")
+        for e in edits:
+            start, end = 0, len(body)
+            if "clause" in e:
+                # measure_trial.apply_edits と同じ条の境界。位置は常に本文の先頭から。
+                clause = re.escape(e["clause"])
+                m = re.search(rf"(?ms)^  {clause}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
+                if not m:
+                    raise ValueError(f"§{n} の対象の条が無い")
+                start, end = m.span()
+            hits = list(re.compile(mt._pat(e["old"])).finditer(body, start, end))
+            if len(hits) != 1:
+                raise ValueError(f"§{n} で {len(hits)} 回当たる (期待 1): {e['old'][:50]}")
+            spans.append((*hits[0].span(), n, e["new"]))
+    parts, pos, prev = [head, sep], 0, None
+    for start, end, n, new in sorted(spans):
+        if start < pos:
+            raise ValueError(f"§{prev} と §{n} の置換が重なる")
+        parts.extend((body[pos:start], new))
+        pos, prev = end, n
+    return "".join(parts) + body[pos:]
+
+
+def joint(draft: str, after: str, ledger: str) -> None:
+    """選択全体で再計測する。差は読み直す箇所であり、採否を判定しない。"""
+    import measure_trial as mt
+    from measure_clause_clarity import body, sentences
+    from moved_clauses import clauses, referenced_clauses
+    from prepare_version_freeze import size
+
+    def stats(text):
+        lengths = [len(s.split()) for s in sentences(body(text))]
+        return size(text)[0], sum(w > 45 for w in lengths), max(lengths, default=0)
+
+    def refs(c, k):
+        return referenced_clauses(c.get(k, ""), set(c))
+
+    def items(c):
+        # 置換が折り返しを消すので、字下げを使わず条内の参照も含めて比べる。
+        return {k: re.findall(r"(?<!\S)\(([a-z])\)", v) for k, v in c.items()}
+
+    a, b = clauses(draft), clauses(after)
+    changed = [k for k in a.keys() | b.keys() if refs(a, k) != refs(b, k)]
+    lost = mt.closed_basis_lost(draft, after, ledger)
+    ids = sorted({s.split(":", 1)[0] for s in lost})
+    print(f"語・45 語超の文・最長 {stats(draft)} → {stats(after)}")
+    print(f"条数 {len(a)} → {len(b)}・条番号と順序の一致 {list(a) == list(b)}・参照先集合の変わる条 {sorted(changed)}")
+    print(f"小項目記号 (参照含む) の並びの一致 {items(a) == items(b)}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
+    print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}")
+    print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         import doctest
@@ -128,14 +244,29 @@ def main(argv: list[str]) -> int:
     from _lib_legal_holes import ledger_text
     ap = argparse.ArgumentParser()
     ap.add_argument("book")
-    ap.add_argument("--from", dest="lo", type=int, default=0)
-    ap.add_argument("--to", dest="hi", type=int, default=10 ** 6)
+    ap.add_argument("--from", dest="lo", type=int)
+    ap.add_argument("--to", dest="hi", type=int)
+    ap.add_argument("--select", help="一緒に測る節 (例 262-264,267)・--from/--to との併用不可")
     ap.add_argument("--version", default=None, help="草案と台帳の版 (既定: 冊の名の ACD-N.M)")
     ap.add_argument("--draft", default=None, help="既定: LICENSES/ACD-<版>-DRAFT.txt")
     a = ap.parse_args(argv)
+    if a.select is not None and (a.lo is not None or a.hi is not None):
+        ap.error("--select と --from/--to は併用できません")
     ver = a.version or re.search(r"ACD-(\d+\.\d+)-", a.book).group(1)
     draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
-    rows = measure(Path(a.book).read_text(encoding="utf-8"), draft, ledger_text(ROOT / "LICENSES", ver), a.lo, a.hi)
+    book = Path(a.book).read_text(encoding="utf-8")
+    ledger = ledger_text(ROOT / "LICENSES", ver)
+    if a.select is not None:
+        try:
+            rows = selected(book, a.select)
+            after = simultaneous(draft, rows)
+            joint(draft, after, ledger)
+        except ValueError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+        return 0
+    lo, hi = a.lo or 0, a.hi if a.hi is not None else 10 ** 6
+    rows = measure(book, draft, ledger, lo, hi)
     bad = 0
     for n, t, lost, mc, ml, dw in rows:
         if mc is None:
@@ -150,7 +281,7 @@ def main(argv: list[str]) -> int:
     print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
           f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)")
     from prepare_version_freeze import size
-    total, probs = measure_all(Path(a.book).read_text(encoding="utf-8"), draft, a.lo, a.hi)
+    total, probs = measure_all(book, draft, lo, hi)
     w = size(draft)[0]
     print(f"# 全部の節をまとめて当てる: 語 {w} → {w + total} ({total:+d})・節ごとの差の和 {sum(r[5] for r in rows if r[5] is not None):+d}"
           + (f"・当たらない組 {len(probs)} (組どうしが重なる): {[p[:80] for p in probs]}" if probs else "・当たらない組 0"))

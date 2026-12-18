@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-10.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-17
+last-updated: 2026-12-18
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-9.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -246,3 +246,54 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 項 2 の「成立しても受け手に義務が生じない」が、どの法域でも成り立つこと。
 
 **反映**: 承認されるべき理由へ（項 1 の前文は条件を含まない、項 2 の受諾なしに効き受け手に何も求めない —— ドシエ）/ 不利な事実の一覧へ（項 1 の前文の法の言い切り —— ドシエが既に在る行かを確かめる）/ なし（項 2 の逆側は LH-17 に在る）。
+
+## 1.557 PMP-SBsSL 1.1 の審査の続き（`license-review` 2026-12-17・7 通）—— 委員長の McCoy Smith 氏が、ライセンスの語が Object form での許諾を明示すると OSD 2 に反すると読み、Fontana 氏が同じ日に反対した。ACD-1.4 の 1.3・4.2・4.3・10.2 は同じ型の語を持つ。同氏は、法律家の確認の不在と、名と本文からブランドを外す規則の議論にも触れた（2026-12-18）
+
+**方法**: `license-review` の 12 月の写し（`~/osi-archive-cache`・2026-12-18 00:57 UTC の取得）が 24 通になり（封筒の行で数えた。本文の中の `From:` の行は数えない）、PMP-SBsSL 1.1 のスレッドに 12-17 付けの 7 通が増えた。`add_round.py` で[無改変で置いた](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt)。12-15 の 7 通は §1.543 が読んでいる。引用の行は、引用（`>`）でない行。役は `_lib_dossier.py` の在任の表で照らした（McCoy Smith 氏は 2026-01 からの委員長、Fontana 氏は 2019-05 までの委員長）。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"there is a problem with the drafting here that might (or likely does) make this license non-OSD compliant."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L389-L391) | McCoy Smith 氏（委員長）2026-12-17 | 指したのは PMP の定義 *""Software" means the work of authorship, whether in Source form or Object form, made available under this License."*（L393〜L394）。ACD-1.4 の 1.3 は *""Work" means the material to which the Dedicator has applied this Dedication, in any medium and in any form, including source code, object code, …"* で、同じ型 |
+| [*"So it specifically provides for an option for non-source distribution."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L579-L580) | 同 | 同氏の物差しは、語が形を「明示する」かどうか（BSD は *"It's silent on the matter."* L569）。ACD-1.4 は 4.2（4.1 の許諾の中身）で *"in source form, in object form, or in any other form"*、4.3 で *"not conditioned … on disclosure of source"*、10.2 で *"You need not … make source available"* と明示する |
+| [*"IMHO, the former is a problem for OSD 2 approval , the latter is not for approval"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L584-L585) | 同 | 「語が明示する」型は承認の問題、「実際にソースを出さない使い方」は承認の問題ではない、という区別 |
+| [*""Software" means the work of authorship made available under this License."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L591-L591) | 同 | 同氏が示した直し方。形の語を定義から外す |
+| [*"this is the sort of problem that legal review likely would have caught"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L403-L404) | 同 | 提出者は法律家の正式なレビューを受けていない、と書いていた（§1.543）。ACD も法律家は読んでいない（B1） |
+| [*"It might be worth a discussion within OSI as to whether we set a rule that brands must not be used either in license text or license names."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L293-L295) | 同 | ACD の名（*Autonomous Commons Dedication*）にも本文にも、事業体や企画の名は無い |
+| [*"Possibly all OSI-approved licenses are susceptible of use on binary-only software releases."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L521-L523) | Richard Fontana 氏 2026-12-17 | 同じ日の反対。ソースを出すかは配る仕方の問題で、ライセンスへの要件ではない、と読む（L523〜L527） |
+| [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) | Pamela Chestek 氏 2026-12-17 | ACD の 2.6（放棄・同意）と 2.7（法の許す限り、法域ごとに独り立ち）の型を支える問い |
+| [*"under Japanese copyright law, moral rights can neither be waived nor assigned, even in the case of software source code."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L25-L27) | Shuji Sado 氏 2026-12-17（Open Source Group Japan の代表と署名・決める側の在任の表には無い） | 日本は LH-6 が扱う。同氏が並べた国のうち、韓国（著作権法 14 条・128 条）と中国（著作権法 10 条）は rounds/ に写しが在るが、LH-6 の行に語が無い。台湾は同日に写しを置いた（読みの段の追記）。ベトナム・インドネシアは写しが無い |
+| [*"A license can't make you the original author"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L205-L206) | Rob Landley 氏 2026-12-17（参加者） | ACD は著作者であることを動かそうとしない。当たらない |
+
+**読み。**
+- (OSD 2・不利) 委員長の物差しは「ライセンスの語が、ソースを伴わない形での許諾を明示するか」である。ACD-1.4 は PMP より強く明示する。PMP は定義に形を書くだけだが、ACD-1.4 は定義（1.3 の *object code*）、許諾の中身（4.2 の *in object form*）、条件の不在（4.3 の *disclosure of source*）、受け手の自由（10.2 の *make source available*）の 4 か所で書く。同氏の直し方（定義から形の語を外す）だけでは、ACD は物差しを外れない。想定問答の OSD 2 の答え（`ACD-1.0.review-responses.md` の **2. Source code.**）は *"object form alone included"* と書いており、同氏の読みでは、答えそのものが問題の側を言い立てる。1.6 草案も、1.2 からは形の語を外したが、2.2 の *"in source, object or any other form"*、1.8 の *"object code compiled from it"*、4.2 の *"disclose source"* が残る。
+- (OSD 2・逆側・同じ重さ) 同じ日に Fontana 氏が反対し、承認済みのライセンスはどれもバイナリだけの配布に使われうると書いた。同氏自身の語も *"might (or likely does)"*・*"I think"*・*"IMHO"* と限られ、決定ではない。承認済みのライセンスにも、形を明示する語が在る。Apache-2.0 の 4 条は *"in Source or Object form"*（[写し](rounds/2026-12-05-apache-2-0-s4-own-terms-gpl-3-0-s5c-spdx-snapshot.txt#L21-L21)）、Unlicense は *"either in source code form or as a compiled binary"*（[写し](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt#L40-L40)）と書く。同氏の *"which how the other approved licenses handle this"*（L593）は、この 2 本には当たらない。ただし 2 本とも、同氏の物差しが言われる前に承認されたものである。同じ McCoy Smith 氏は 2020-10-16 に、短い献呈型の提出（Anti-IP License）について、逆の向きの読みを書いていた —— [*"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L18-L19)。ソースに触れない語を OSD 2 に反すると読み、2026 年には形を明示する語を OSD 2 に反すると読んだ。ACD が形を名指したのは、2020 年の物差しに合わせた面がある（`ACD-1.0.submission-osd.md` の OSD 2 の行が 2020 年の通を引く —— ドシエの指摘）。同じ人の 2 つの読みが逆を向くので、どちらの語を選んでも、同氏の片方の読みに当たる。
+- (法律家・不利) §1.543 は「この審査は法律家のレビューの要否について何も示さない」と書いたが、12-17 に委員長がその不在を問題の源として名指した。要件とは書いていない（*FWIW*・*likely*）。同氏は 2020-10-16 の同じ通でも [*"I'd say this is one that really needs a lawyer's involvement, to ensure its terms meet the goals of the author and also satisfy the OSD."*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L20-L21) と書いており、向きは 2020 年から変わらない。ACD の B1（法律家は読んでいない）は、開示を薄めずに残る。
+- (ブランド・有利) 規則は議論の提案の段で、まだ無い。ACD は名にも本文にも事業体の名を持たないので、規則ができても当たらない。
+- (人格権) Chestek 氏の問いは「放棄できる所では放棄し、できない所でも害は無い」という型を支え、ACD の 2.6・2.7 はこの型に在る。Sado 氏の読みは、日本・韓国・台湾で放棄も譲渡もできないというもの。日本は LH-6 と開示の一覧の 1 が扱う。韓国著作権法 14 条（人格権は著作者に一身専属）と 128 条、中国著作権法 10 条（許諾・譲渡できる権利の列挙は (5)〜(17) で、人格権の (1)〜(4) を含まない）は rounds/ に写しが在り、`ACD-1.0.comparison.md` が韓国 14 条を引く。ただし LH-6 の行は、人格権について韓国も中国も挙げていない。台湾は写しも無い。（2026-12-18 訂正: 前の文は「韓国と台湾は、台帳にも開示の一覧にも法令の写しにも無い」で、韓国の写しを見落としていた。）（同日の追記: 台湾の写しは、この節の後に rounds/ に置かれた。英訳の 17・18・21 条の片は [`2026-12-18-tw-copyright-act-17-18-21-moral-rights-snapshot.txt`](rounds/2026-12-18-tw-copyright-act-17-18-21-moral-rights-snapshot.txt)（ドシエ）、中国語の 18 条・21 条の全文と 15・16 条の英訳の片は [`2026-12-18-tw-copyright-act-15-16-18-21-chinese-text-snapshot.txt`](rounds/2026-12-18-tw-copyright-act-15-16-18-21-chinese-text-snapshot.txt)（採掘）。21 条は「著作人格權專屬於著作人本身，不得讓與或繼承。」で、Sado 氏の読みと合う。）
+- (Landley 氏) 当たらない。
+
+**この節が establish しないこと。** PMP-SBsSL の結論（審査は続いている）。委員長の OSD 2 の物差しが、委員会や理事会の規則になること。Apache-2.0 と Unlicense の先例が、同氏の物差しへの答えとして受け取られること。台湾の法の中身（写しは逐語の片で、公式の本文の byte の写しではない）。韓国・中国の写しはモデルを通した取得で、公式の本文の byte の写しではない。ブランドの規則が作られること。
+
+**反映**: 不利な事実の一覧へ（OSD 2 の委員長の物差しと ACD-1.4 の 4 か所の語、逆側に同じ委員の 2020 年の逆の向き —— ドシエ・against-2 の #355・PR 9152 と追いの PR 9156）/ 提出の材料へ（`ACD-1.0.submission-osd.md` の OSD 2 の根拠の段と反論の表に、委員長の読みと逆側を併記 —— ドシエ・PR 9152）/ 想定問答の OSD 2 の答えの *"object form alone included"* の扱い（ドシエの発議は、句を外し §4.2 の引用と against-2 の #355 を指す案 (b) —— 議題 131・issue 9149・合議が決める）/ 1.7 の材料（2.2・1.8・4.2 の形の語の要否 —— 本文の 7 冊目 §290）/ 台帳へ（LH-6 の行に韓国 14 条・中国 10 条の写しを名指し、台湾は写しが無いと書く —— ドシエ・PR 9152。台湾の写しは同日に置いた）/ なし（ブランド・Landley 氏）。
+
+## 1.558 OSD 2 と形の語 —— 全 508 か月で、決める側の通が「OSD 2」と形の語（object・binary・compiled）を同じ本人の行に持つものは 6 通。12-17 の前の記録は、ライセンスが compiled form での配布を**許す**ことを OSD 2 の要件と読む向きだけで、McCoy Smith 氏の 2026 年の物差しは、この型の数えでは 12-17 の前に見つからない（他の言い方は数えていない・2026-12-18）
+
+**方法**: `~/osi-archive-cache` の全 512 ファイル（両リストの 508 か月と付属）を、`_lib_mbox_envelope.ENVELOPE` で 28,941 通に切り出した。差出人の行が決める側の名（`census_decision_statements.py` の DECIDERS の主な名）に当たる通のうち、引用（`>`）でない本人の行に、`OSD ?#? ?2` / `OSD section 2` / `criterion 2` / `source code requirement` のどれかと、`object (code|form)` / `binar(y|ies)` / `compiled form` のどれかを、ともに持つ通を数えた（道具は scratchpad の一時の script・2026-12-18）。**対照**: 最初に自前の封筒の正規表現で回すと 0 通だった。差出人に空白を含む封筒の行（`From mccoy at lexpan.law  Thu …`）を切り出せていなかった。リポジトリの ENVELOPE に替えて 6 通になり、12-17 の 3 通が当たることで、道具が効くことを確かめた。2020-10-16 の McCoy Smith 氏の通（§1.557）は形の語を持たないので、当たらないのが正しい。
+
+| 原文 | 誰・いつ | ACD への当て |
+| :-- | :-- | :-- |
+| [*"OSD #2 requires that the license allow distribution in compiled form as well as source form."*](rounds/2009-02-license-review-ipa-font-license-observed-1of3.txt#L542-L543) | Bruce Perens 氏 2009-02-17（IPA Font License v1.0 の審査） | ライセンスが compiled form での配布を**許す**ことが要件、という読み。ACD-1.4 の 4.2 *"in source form, in object form, or in any other form"* は、この読みの向きで要件を満たす語である |
+| [*"I think that Bruce makes strong points both with respect to OSD #4 and OSD #2."*](rounds/2009-02-license-review-ipa-font-license-observed-1of3.txt#L678-L679) | Michael Tiemann 氏 2009-02-19（同じ審査・2007 年には OSI 会長〔`review-doctrine.md` が引く〕） | 同意。形について、ソースとバイナリのどちらの条件で判断するかを明らかにせよ、と続ける（L681〜L697） |
+| [*"Source-only isn't sufficient; OSD #2 states "The program must include source code, and must allow distribution in source code as well as compiled form.""*](rounds/2012-03-license-review-cc0-osd-patents-observed-1of6.txt#L106-L106) | Chuck Swiger 氏 2012-03-02（CC0 の審査・**参加者**で、決める側の表に無い・census の外） | 同じ向き。ソースだけの配布を前提にした条項では足りない、という読み |
+
+決める側の残りの 3 通は、12-17 の PMP の 3 通（McCoy Smith 氏 2 通・Fontana 氏 1 通・§1.557）と、Fontana 氏 2013-09-18（`license-discuss`・BeanBooks Public License）である。2013 年の通は OSD 2 の本文を引いて違反の候補を並べるだけで、形の語の向きを論じない。
+
+**読み。**
+- (順側) この 6 通と参加者の 1 通の範囲では、12-17 の前の記録は「ライセンスは compiled form での配布を**許さなければならない**」の向きだけである。OSD 2 の本文も *"must allow distribution in source code as well as compiled form"* と書く（Swiger 氏の引用・2013 年の Fontana 氏の引用）。ACD-1.4 の 4.2 が形を名指すのは、この向きでは要件を満たす語である。
+- (新しさ) McCoy Smith 氏の 2026 年の物差し（ソースを伴わない選択肢を語が明示すると OSD 2 に反する）を、12-17 の前に述べた決める側の通は、この型では見つからない。この型の数えの範囲では新しい読みで、委員会の先例にはまだなっていない。
+- (逆側・同じ重さ) 2 つの向きは両立しうる。Perens 氏の物差しは「compiled form の配布を**許す**か」、Smith 氏の物差しは「ソースを**伴わずに**許すと語が言うか」で、ACD-1.4 は前者を満たし、後者に当たる（4.2 と 10.2）。新しい読みであることは、当たらないことを意味しない。今の委員長の読みは、古い記録より重く読まれうる。IPA Font License は Perens 氏の OSD 2 の指摘の後に承認されたが（`review-precedents.md` §1.105）、OSD 2 の論点がどう解かれたかはこの節では読んでいない。
+- (型の外) 数えた型は「OSD 2 の語」と「形の語」が同じ通に在るものだけで、*"the Open Source Definition's second criterion"* のような言い方や、形を *source only* と書く通は数えていない。決める側の名の表も、`census_decision_statements.py` の表の主な名に限った。
+
+**この節が establish しないこと。** 型の外の言い方で、Smith 氏の読みと同じ向きを述べた通が無いこと。IPA Font License の審査で、OSD 2 の論点がどう決着したか。PMP-SBsSL の帰結。
+
+**反映**: 不利な事実の一覧へ（#355 の逆側に、OSD 2 の本文と 2009 年の Perens 氏・Tiemann 氏の向き、本人の行に OSD 2 と形の語を持つ通を数えた範囲（6 通）では 12-17 の前に同じ物差しが無いこと〔他の言い方は数えていない〕を足す —— ドシエ）/ 提出の材料へ（`ACD-1.0.submission-osd.md` の OSD 2 の根拠の段に、同じ 2 点を併記するか —— ドシエ）/ なし（議題 131 の決定は変わらない。想定問答の答えは、句を外しても §4.2 を引いて許す側の事実を保っている）。

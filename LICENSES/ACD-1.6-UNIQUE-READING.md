@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-UNIQUE-READING.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UNIQUE-READING.md（1.6 草案で動かしていない条の行）/ .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）
 ---
 
@@ -335,3 +335,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.6（T424） | 別の読み: *from its holder* の *its* が *this text* を指す | 一意 | 根拠: *"the last assignee of that role from its holder"*（*its* は直前の *that role*。同じ文の *its name and identifier* の *its* は *this text* で、main の *by its holder* と同じ 2 つの先行詞の形）
 - §1.1（T426） | 別の読み: *this document's* が区切り線の上の説明や付録まで含み、それらが Dedication の条になる | 一意 | 根拠: *"means this document's Sections 1 to 10."*（名指すのは Sections 1 to 10 だけで、文書の他の部分は入らない）
 - §4.3（T427） | 別の読み: *permits no person to impose* が、5 の禁じないものまで含め、誰かが何かを課すことを一切禁じる | 一意 | 根拠: *"permits no person to impose what Section 5 forbids that person to impose"*（目的語の *what Section 5 forbids* が範囲を限る。4.3 は許しを与えないと言うだけで、禁止を足さない）
+
+### 19.32 2.2 末の時点（議題 130・T443・本文 26cfb7）
+
+- §2.2（T443） | 別の読み: 時を並べた *or* を「どの時点でも許諾できるもの」（積）と読む（全称の語 *at every time* が無いので立たない —— 統合の反例・同じ組み立ての 1.7 も和で読まれてきた）／後の時点で許諾できるようになったものが、最初から届いていたと読む（遡及 —— 語は何に届くかを定め、いつから届くかを定めない。同じ構造の 1.7 と共有する既存の割れで、開示に残す —— ドシエ）／後の義務で届く範囲が縮む（最初の時点で許諾できたものは残るので立たない —— T425 の塞ぎは保たれる） | 一意（遡及の点は開示） | 根拠: *"when Section 2.2 first reaches that right or at any later time, the Dedicator may grant"*
+

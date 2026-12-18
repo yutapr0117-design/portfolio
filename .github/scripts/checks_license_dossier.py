@@ -354,6 +354,7 @@ def run(ctx):
          "Check 461b (ADVISORY): LICENSES/*.md の last-updated が 14 日以上 stale でない"),
         f"Check 461b (ADVISORY): last-updated が 14 日以上古いファイルがある: {_lu461[:6]}。"
         f"**古い日付は「更新されていない文書」に見せる**。内容を見直したら日付も直せ "
+        f"(branch が書き換えた冊は `python3 .github/scripts/touch_last_updated.py --apply` で上げられる) "
         f"(1〜13 日の乖離は一括変更で普通に起きるので鳴らさない — 初版が BLOCKING で "
         f"これを見落として CI を落とした)",
         blocking=False,

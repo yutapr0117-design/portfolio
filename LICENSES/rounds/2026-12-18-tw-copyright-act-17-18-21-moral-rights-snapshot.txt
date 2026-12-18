@@ -1,0 +1,22 @@
+Source: https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=J0070017
+Law: Copyright Act of Taiwan (Republic of China), English translation on the Ministry of Justice Laws & Regulations Database (header: Amended Date 2022-06-15; whether the page calls the English text official was not verified — treat it as a translation)
+Articles: Article 21, Article 17, Article 18 (3 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-18 05:48:58 UTC by portfolio-34, with the WebFetch tool, one page at a time (the time the fetch returned, from the subagent transcript; the call was at 05:48:50 UTC).
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: dc3ae702f1edfebc14385ab8cb8987c1f0260350a45f783153d2ba0d9f8ced28 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.6, 7.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Copyright Act of Taiwan (Republic of China) Article 21 (Moral rights not transferable or succeeded) =====
+"Moral rights belong exclusively to the author and shall not be transferred or succeeded."
+
+===== Copyright Act of Taiwan (Republic of China) Article 17 (Right of integrity) =====
+"The author has the right to prohibit others from distorting, mutilating, modifying, or otherwise changing the content"
+（注）The fetch tool capped each quote at 125 characters. It reported that the sentence continues "form, or name of the work, thereby prejudicing the author's reputation."; that continuation is kept here as a note, not as a verbatim passage.
+
+===== Copyright Act of Taiwan (Republic of China) Article 18 (Moral rights after death or extinction) =====
+"The protection of moral rights of an author who has died or been extinguished shall be deemed to be the same"
+（注）The tool reported that the sentence continues "as when the author was living or in existence" and that the article has a proviso; neither was returned in full and both are left out of the verbatim passages.
