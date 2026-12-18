@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-18
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -184,8 +184,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
 > (Section 10.2) — but neither does it restrict it. Like the approved permissive licences, the
-> text lets a recipient pass the Work on in any form (Section 4.2), object form
-> alone included; it conditions nothing on source. ACD permission alone does not supply the source.
+> text lets a recipient pass the Work on in any form (Section 4.2:
+> *"in source form, in object form, or in any other form"*); it conditions nothing on source.
+> ACD permission alone does not supply the source.
+> Section 4.2 names object form. One member of the License Committee has read a licence that names
+> object form in its own terms as conflicting with OSD 2 (`license-review`, 2026-12-17) — one member's
+> reading, with no outcome yet, which Richard Fontana disputed the same day; in 2020 the same member
+> faulted a dedication from the other side, for not discussing source code (against #355).
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
