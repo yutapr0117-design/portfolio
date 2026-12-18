@@ -102,6 +102,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 264. T430 —— §1.10・§3.1 を詰める（−7）（Codex の PR 9061・issue 9060・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
 
+**1.7 の反例と部分案（Codex・採否未定）**　第三者の古い信号を変更できない A と、古い留保を撤回する権限がある B を比べる。撤回できる範囲が違っても、作品について両者が依拠を否認する範囲は同じ。`can` は操作能力とも読めるので第1組を外し、第2・3組（計−4 語）に絞る。`whenever made`、設置者を問わない文、同等の効果をもつ法令への言及も残る。
+
 **Codex の題**: §1.10・§3.1 撤回できない留保への依拠も排除する文を試す（草案換算 −7 語）
 
 **Codex の要約**: T403 の its と文頭の一括限定を避ける。撤回の可否は撤回だけに掛け、依拠の否認では対象を言い直す。
@@ -199,6 +201,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 269. T435 —— 5.2 を詰める（−10）（Codex の PR 9063・issue 9062・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
 
+**1.7 の反例と部分案（Codex・採否未定）**　第三者だけが設置した措置と、献呈者の代理人が利用条件だけを示すために付けたコードを比べる。後者の除去と、§6.3 の虚偽表示を作る改変は別に判定する。許可に付く設置者と目的の条件を不行使や末文の放棄に移さず、虚偽表示の例外も改変だけに残す。試しに冒頭の `in respect of any technological measure` だけを `concerning any technological measure` にする（−2 語）。
+
 **Codex の題**: §5.2 回避の許可だけに掛かる目的と付与者の条件を試す（草案換算 −10 語）
 
 **Codex の要約**: T407 の読み違いを避け、権利者と利用条件を別の列挙項目にする。許可の対象・付与者・目的と改変の例外を分ける。
@@ -254,6 +258,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**: **1.7 へ**（議題 129）—— GATE-PIN の後、1.7 の草案の材料にする
 
 ## 272. T438 —— 8.1 を詰める（−4）（Codex の PR 9071・issue 9068・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
+
+**1.7 の反例と部分案（Codex・採否未定）**　法が一部の保証排除を許さない例で、二文目の `TO THAT EXTENT` からも冒頭の法定限度に戻れるか。§9.1 は §8 に適用されず、読みの決め手に使えない。一文を維持して末尾の `IS EFFECTIVE IN ANY JURISDICTION` のみ `IS EFFECTIVE ANYWHERE` とする（−2 語）。§5.3 と §7.1 の留保、§8.2(c) をそのまま照合できる。
 
 **Codex の題**: §8.1 保証の排除を二文に分けたときの法定限度を試す（草案換算 −4 語）
 
@@ -474,6 +480,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 284. T450 —— 4.2 を詰める（−8）｜申込みの存続期間と異なる条件の返答（Codex・議題 116 と 129 の続き・1.7 向け試作）
 
+**1.7 の反例と部分案（Codex・採否未定）**　異なる条件で返答した後で権利が移転し、元の申込みを受けたい人が現れた。返答で申込みが終わらず、移転・死亡・解散後も存続すること、請求の基礎となる個々の権利の期間まで受けられることを別に追う。第1組だけ（−3 語）なら `irrevocable` を申込みに直接掛け、LH-111・116 の引用と、承諾が必要な場合に限る条件を残せる。
+
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
 - 前 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an offer to everyone that is not revocable."* → 後 *"So far as the law requires acceptance for any licence, consent, waiver or covenant here to arise or bind, this Dedication is an irrevocable offer to everyone."*
@@ -488,6 +496,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**　未採決。1.7 の草案で判断する候補。
 
 ## 285. T451 —— §4.3・§5.1 を詰める（−8）｜再配布者の条件と献呈者の制約（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**1.7 の反例と部分案（Codex・採否未定）**　配布者が独自に追加した部分に条件を付ける場合と、同じ人が献呈者として元の作品に登録を要求する場合を比べる。後者を §4.3 で正当化できない。第2組だけ（−3 語）なら `Those terms` と §5 への接続が残る。派生物と、Result であることを理由に課す条件も、利用規約・アクセス制限・登録以外の手段を含めて試す。
 
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
@@ -519,6 +529,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 287. T453 —— 5.6 を詰める（−10）｜組み込まれた作品の抽出と回避の目的（Codex・議題 116 と 129 の続き・1.7 向け試作）
 
+**1.7 の反例と部分案（Codex・採否未定）**　製品中の作品の一部を抽出するため、同時に別のデータにも触れる例を置く。作品の許された利用のための範囲と、製品の残部まで再利用したい目的は分ける。`the purpose` で一つの目的を選ばせず、行為の範囲を示す `to the extent the circumvention is done` を維持する。第三者だけが付けた措置にも放棄を広げない。LH-43・127 の3断片が外れるため全体を保留する。
+
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
 - 前 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of what is the Work. The Dedicator waives any power under a law on circumvention to forbid the circumvention of a measure it applies to that material, to the extent the circumvention is done in order to exercise, as to what is the Work, a permission this Dedication gives."* → 後 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of the Work within it. The Dedicator waives any power under circumvention law to forbid circumventing measures it applies to that material, insofar as the purpose is to exercise a permission this Dedication gives for the Work within it."*
@@ -532,6 +544,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**　未採決。1.7 の草案で判断する候補。
 
 ## 288. T454 —— §9.1・§9.2 を詰める（−7）｜解釈規則の適用除外と法域ごとの最小修正（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**1.7 の反例と部分案（Codex・採否未定）**　法域 A だけで独立可能な一部分が執行不能なら、目的を保ちつつ必要な分だけ A で直し、直せなければその部分だけ A で切り離す。法域 B と残部に波及させない。`minimally` で何のための最小かを省略せず、`Among possible readings` も残す。利用者と献呈者を兼ねる例では、§8 と、献呈者又は §7.2 の被拘束者としての立場に §9.1 を使わない。両組を保留する。
 
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
