@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6.known-limits.md
 audience: OSI license-review participants, adopters, 監査人, ai
-last-updated: 2026-12-15
+last-updated: 2026-12-18
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
 ---
@@ -58,7 +58,7 @@ None at present: the three gaps first left here for the word limit were closed i
 
 ## 3. Left because the law decides
 
-1. _Core of moral rights_ (Sections 2.5(c), 2.6, 7.2(c) and others; LH-6). Where moral rights cannot be waived or consent is limited to foreseeable changes, a reviewer could ask what the freedom to modify rests on, and surviving relatives may act in their own right. The law of France, Germany, Japan, the UK and the US decides (copy: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt). Other side: where an author's consent binds those holding the rights after death, Sections 2.6 and 7.2(c) are supported.
+1. _Core of moral rights_ (Sections 2.5(c), 2.6, 7.2(c) and others; LH-6). Where moral rights cannot be waived or consent is limited to foreseeable changes, a reviewer could ask what the freedom to modify rests on, and surviving relatives may act in their own right. The law of France, Germany, Japan, South Korea, China, Taiwan, the UK and the US decides; in South Korea, China and Taiwan the core of moral rights can be neither waived nor transferred (copies: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt, rounds/2026-11-19-kr-copyright-act-14-cn-copyright-law-10-moral-rights-snapshot.txt, rounds/2026-12-18-tw-copyright-act-15-16-18-21-chinese-text-snapshot.txt). Other side: where an author's consent binds those holding the rights after death, Sections 2.6 and 7.2(c) are supported.
 
 2. _Revocability of a gratuitous permission_ (Sections 2.4, 7.1, 5.3 and others; LH-7). Because the recipient gives nothing, the permission may be argued revocable for the future and a promise without consideration or deed unenforceable. Section 2.4 now has a term, but revocation and the form of promises are for the law of France, Germany, the US, the UK and Japan (copy: rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt).
 
