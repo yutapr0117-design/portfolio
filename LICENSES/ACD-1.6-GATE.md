@@ -53,7 +53,7 @@ Report: first line = number of HIGH, and how many of those are NOT LISTED. Then 
 
 `moved_clauses.py --pin` が書く（読む 7 日前に）。
 
-<!-- GATE-PIN: version=1.6 since=2026-12-18 days=7 body-sha256=aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6 changes-sha256=87cc99e27ea86711e88e0f5c26558e3a9db71d2aacb6b6b55ddeee40ae3c0e83 text-sha256=76d3596a1395aa64b1f77b72c0199b0f8167aba841273e43958d6fbe3cedff67 prompt-sha256=352f3cae9d145194e8194e057cb7ed85a4cdc8a4afef625e3aec4b5eccdce8c8 -->
+<!-- GATE-PIN: version=1.6 since=2026-12-18 days=7 body-sha256=aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6 changes-sha256=be613ebf129fddb5ad491394e264b97641f56957853a046a87567a6752c4cb33 text-sha256=76d3596a1395aa64b1f77b72c0199b0f8167aba841273e43958d6fbe3cedff67 prompt-sha256=352f3cae9d145194e8194e057cb7ed85a4cdc8a4afef625e3aec4b5eccdce8c8 -->
 
 ## 読みの結果（1 回だけ）
 
