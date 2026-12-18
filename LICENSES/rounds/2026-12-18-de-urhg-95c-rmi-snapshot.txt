@@ -1,10 +1,10 @@
 Source: https://www.gesetze-im-internet.de/urhg/__95c.html
 Law: Urheberrechtsgesetz (UrhG, Germany), gesetze-im-internet.de
-Articles: § 95c (1 sections below; 2 lines of verbatim passages, 2 note lines)
+Articles: § 95c (1 sections below; 2 lines of verbatim passages, 3 note lines)
 Retrieved: 2026-12-15 05:49:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
 Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
         quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
-Body-SHA256: 38dd024c84d549feca19c217377e136bc9987106008397d85153cdf53b2f8449 (of this file's text below the rule, not of the official source)
+Body-SHA256: 5b9e980a34265fe223da99b3c85081c465f64858b50c57714c13bcf0647e045a (of this file's text below the rule, not of the official source)
 Applied to: ACD-1.4 Sections 10.2, 16.1
 
 WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
@@ -14,4 +14,5 @@ WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
 "(1) Von Rechtsinhabern stammende Informationen für die Rechtewahrnehmung dürfen nicht entfernt oder verändert werden, wenn irgendeine der betreffenden Informationen an einem Vervielfältigungsstück eines Werkes oder eines sonstigen Schutzgegenstandes angebracht ist oder im Zusammenhang mit der öffentlichen Wiedergabe eines solchen Werkes oder Schutzgegenstandes erscheint und wenn die Entfernung oder Veränderung wissentlich unbefugt erfolgt und dem Handelnden bekannt ist oder den Umständen nach bekannt sein muss, dass er dadurch die Verletzung von Urheberrechten oder verwandter Schutzrechte veranlasst, ermöglicht, erleichtert oder verschleiert."
 "(2) Informationen für die Rechtewahrnehmung im Sinne dieses Gesetzes sind elektronische Informationen, die Werke oder andere Schutzgegenstände, den Urheber oder jeden anderen Rechtsinhaber identifizieren, Informationen über die Modalitäten und Bedingungen für die Nutzung der Werke oder Schutzgegenstände sowie die Zahlen und Codes, durch die derartige Informationen ausgedrückt werden."
 （注）gesetze-im-internet.de の頁（"Nichtamtliches Inhaltsverzeichnis"・頁に Stand の行は無い）。取得の道具は 125 字以内の連続した逐語の片で返し、片の継ぎ目に空白 1 つを置いて結んだ。(3) は写していない。取得の道具が返した取得時刻は 2026-12-15 05:49 UTC の保存した写し（stored copy）で、このセッションが道具を呼んだのは 2026-12-18 の 12:20〜12:30 UTC の間 —— ヘッダの Retrieved には道具の示す保存時刻を書いた（頁の文がその後に変わっていても、この写しには映らない）。
+（注）時刻の精度: 取得の道具は結果に保存の時刻を分の単位で返した（"retrieved_at: 2026-12-15 05:49 UTC (stored copy)"）。ヘッダの秒の :00 は道具が返した値ではなく、ヘッダの形に合わせて足したもの —— 秒は分からない。
 （注）読み（jurisdictions-sources-2 §9m・QUESTIONS-FOR-COUNSEL-LAW の Question 5）: (1) の要件は *wissentlich unbefugt*（故意に無権限で）と侵害を *veranlasst, ermöglicht, erleichtert oder verschleiert* することの認識で、「権利者の同意なく（ohne Zustimmung des Rechtsinhabers）」の語は無い —— §9m の文言の照合と一致する。(2) の定義は *Informationen über die Modalitäten und Bedingungen für die Nutzung* を含み、ACD の通知そのものが権利管理情報になりうる（電子的な情報に限る）。逆側: *unbefugt* が権利者の授権で外れるかを裏付ける判例・コンメンタールは読んでいない（§9m のまま）。
