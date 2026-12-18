@@ -565,22 +565,22 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - (2) 形の語は、ソースと非ソースのどちらでも使えることを読み手に見せる。消すと、許諾が非ソースの形に及ぶかを問う読み手が出うる。答えは 2.2 の *any purpose* と *all Covered Rights* が持つ。
 - (3) *disclose source* は、コピーレフトでないことを利用者へ示す語である。消すと、4.2 の列挙から最もよく問われる項目が無くなる。働きは同じ段の前の文が持つ。
 - (4) 提出する 1.4 は直らない。この節は 1.6 / 1.7 の材料で、1.4 の不利はドシエの against と submission-osd の併記が受け持つ。
-- (6) **source を論じる語が 0 になる（ドシエの反例・PR 9155 のコメント・2026-12-18）**。1.6 草案で source と object code を名指すのは 3 か所である。2.2、4.2、それに 1.8 の *"A copy of the Work in any form, including object code compiled from it and a copy contained in a Result, is not itself a Result."* である。T456 の後は source の語が 0 になり、object code だけが 1.8 に残る。同じ Smith 氏は、2020 年に別の短い献呈型の提出について *"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."* と書いている（`rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt`）。T456 は、2026 年の読みから離れる代わりに、2020 年の読みに近づく。逆側として、MIT は source に触れずに承認されている。2 つの読みのどちらが今の委員会のものかは、PMP-SBsSL の帰結が出るまで決まらない。だから T456 は、帰結の前には採らない。
+- (6) **source を論じる語が 0 になる（ドシエの反例・PR 9155 のコメント・2026-12-18）**。1.6 草案で source と object code を名指すのは 3 か所である。2.2、4.2、それに 1.8 の *"A copy of the Work in any form, including object code compiled from it and a copy contained in a Result, is not itself a Result."* である。T456 の後は source の語が 0 になり、object code だけが 1.8 に残る。同じ Smith 氏は、2020 年に別の短い献呈型の提出について *"Another is that it doesn't anywhere discuss source code (which would seem to violate OSD 2)."* と書いている（`rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt`）。T456 は、2026 年の読みから離れる代わりに、2020 年の読みに近づく。逆側として、MIT は source に触れずに承認されている。2 つの読みのどちらが今の委員会のものかは、PMP-SBsSL の帰結が出るまで決まらない。採掘の数え（`ACD-1.0.review-readings-10.md` §1.558・2026-12-18）では、決める側の通のうち、本人の行に「OSD 2」と形の語（object・binary・compiled）をともに持つ 6 通の範囲で、12-17 より前の記録は「ライセンスは compiled form での配布を**許さなければならない**」の向きだけだった（Perens 氏 2009-02-17 *"OSD #2 requires that the license allow distribution in compiled form as well as source form."*）。Smith 氏の 2026 年の物差しは、**この型の数えでは** 12-17 の前に見つからない（他の言い方は数えていない）。この向きでは、2.2 と 4.2 の形の語は要件を満たす語で、T456 はそれを消して *any purpose* と *all Covered Rights* の暗黙に預ける。2 つの物差しは両立しうる（Perens 氏は「許すか」、Smith 氏は「ソースを伴わずに許すと語が言うか」）。だから T456 は、古い向きの要件を外すことにはならないが、その要件を満たすと見えやすい語を失う。だから T456 は、帰結の前には採らない。
   - **別形 (A′)**: 1.8 の *object code* も替えると、非ソースの形を指す語は *compiled* の 1 語に減る。ただし 0 にはならない（*compiled* も非ソースの形を指す —— ドシエの当て・PR 9155 のコメント・2026-12-18。前の版のこの文は「形を 1 つも名指さず、MIT と同じ形になる」と言い過ぎていた）。1.8 は Result から外す定義の語であり、PMP-SBsSL の "Software" の定義と同じ型とまでは言えない。*"including object code compiled from it and a copy contained"* を *"including one compiled from it or contained"* に替える形である（測りの道具が §290 の組として拾わないよう、前 → 後 の書き方にしない）。measure_trial_book で単独に当てると 504 0・(u) 0・錨 0・語 −3、T456 と合わせると −12 だった（本文・2026-12-18）。*compiled* が残るので、コンパイルした写しが Result でないことは保たれる。ただし、語は *object code* より広く、コンパイル以外の変換（トランスパイル・最小化）を含むかを読み手に問わせる。ドシエの当てでは、狭まる読みは立たない。外に置くのは *A copy of the Work in any form* で、*including* は 1.12 により限定ではないので、トランスパイルや最小化の写しは、前も後も「写しか」だけで決まる。前後で同じ割れが 1 つ残る（変換の出力が「写し」か「別の作品」かは法が決める）。効果の割れない揺れが 1 つ加わる（*one* は copy にも form にも掛かりうる）。T456 の 2 組には入れず、帰結の向きで選ぶ候補として置く。2020 年の読みの側で決まれば、T456 も (A′) も採らない。2026 年の読みの側で決まれば、T456 と (A′) を合わせて採るのが一貫する。
 - (5) 1.6 は固定中（GATE-PIN）。採るなら、門の読みの後に合議にかける（統合の引き金 (2)）。それをしなければ 1.7 で決める。
 
 - **採否**: （1.6 の門の読みの後、または 1.7 —— PMP-SBsSL の帰結を待つ）
 
-## 291. T457 —— 10.4 の最初の文を、セミコロンで 2 文に分ける（±0）（against #329 の最長の文・議題 129 の後に記録した 1.7 の候補「最長の 2 文を分ける」の 1 つ目・GATE-PIN（since 2026-12-18）の後の草案 5,395 に当てた・本文 26cfb7・2026-12-18）
+## 291. T457 —— 10.4 の最初の文を 2 文に分け、2 つ目を *A statement so made* で始める（+2）（against #329 の最長の文・議題 129 の後に記録した 1.7 の候補「最長の 2 文を分ける」の 1 つ目・GATE-PIN（since 2026-12-18）の後の草案 5,395 に当てた・本文 26cfb7・2026-12-18・Hermes の反例（issue 9161・PR 9162）で ±0 の形から替えた）
 
 **隙**: 10.4 の最初の文は 110 語で、草案で最も長い。2 番目は 5.2 の 97 語である。against #329 は、提出する版の文が投稿した版より長いことを、文の長さの物差しの全部で不利な事実として持つ。最長の文はその物差しの 1 つである。この文は、2 つの規則をセミコロンでつないでいる。1 つは誰が献呈者になるか（とその外し方）で、もう 1 つは外す言明の範囲（全部を外し、他人には及ばない）である。
 
 **形**（議題 130 の後の草案 5,395 語に当てた差・1 組）:
-- 前 *"that that person does not apply this Dedication to it; a statement withholding any part"* → 後 *"that that person does not apply this Dedication to it. A statement withholding any part"*
+- 前 *"that that person does not apply this Dedication to it; a statement withholding any part"* → 後 *"that that person does not apply this Dedication to it. A statement so made withholding any part"*
 
-**詰め直し**: 語は 1 つも足さず、消さない。セミコロンを句点に、*a* を *A* に替えるだけである。後の文の *A statement withholding any part of what this Dedication gives* は、前の文の *states … that that person does not apply this Dedication to it* を受ける。セミコロンで続いていても、句点で切っても、受け方は同じである。文の長さは 110 → 77 と 33 になる。草案の最長の文は 5.2 の 97 語になる。**語数** ±0（5,395 のまま）
+**詰め直し**: セミコロンを句点に替え、2 つ目の文の頭に *so made* の 2 語を足す。*so made* は、前の文の *states, when it is submitted, in the Contribution or in a record published with it* を受ける。そのため、2 つ目の文の規則は、寄与の提出の時に寄与か添えた記録の中で述べた言明にだけ掛かる。前の文の *that person, or another with that person's authority* が述べた言明も、*so made* に含まれる。文の長さは 110 → 77 と 35 になる。草案の最長の文は 5.2 の 97 語になる。**語数** +2（5,395 → 5,397・余白 249 → 247）
 
-- **504**: 1（LH-97 の閉じた根拠の引用 *"a statement withholding any part of what this Dedication giv…"* が、小文字の *a* で始まる —— 採るなら同じ PR でドシエが *A statement* の形に当て直す）・**型 (u)**: 0・**mutation の錨**: 0（本文が measure_trial_book で当てた・2026-12-18）
+- **504**: 1（LH-97 の閉じた根拠の引用 *"a statement withholding any part of what this Dedication giv…"* が崩れる —— 採るなら同じ PR でドシエが新しい文で当て直す）・**型 (u)**: 0・**mutation の錨**: 0（本文が measure_trial_book で当てた・2026-12-18）
 
 **物差しの動き**（against #329 の物差しで）:
 - 最長の文が 110 → 97 になる。
@@ -588,11 +588,14 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - 文の数が 1 つ増え、平均がわずかに下がる。
 - 有利に動くのは最長と平均だけで、45 語超の割合の主張には使えない。
 
-**先行の反例**: 7 冊目の §275（T441・Codex・10.4 を詰める −10）と §276（T442・−137・1.11・10.2・10.4 を通して詰める）が、同じ文を書き直す。この節の組は、それらと同じ文字列に当たる。§275〜§291 をまとめて当てると、この節の組は §275・§276 と重なって当たらない（measure_trial_book のまとめの行・2026-12-18）。どれか 1 つを採る、という関係である。§276 の −137 を採らない場合の、語を減らさない最小の代わりとして置く。
+**先行の反例**:
+- **±0 の形（この節の最初の形・PR 9155）は効果を変える（Hermes・issue 9161・PR 9162・`ACD-1.0.jurisdictions-2.md` の T457 の段）**。最初の形は、セミコロンを句点に替えるだけで、2 つ目の文を *A statement withholding any part …* のままにしていた。2 文に分けると、2 つ目の文が寄与の提出の時と場所から離れ、どの言明にも当てはまる一般の規則として読める。すると 10.2 の *"Except as to a statement that Section 10.4 describes, a notice that adds terms to this Dedication, or expresses anything that Section 4.4 describes, puts nothing under other terms."* が、献呈者が自分の素材に置く通知（「ACD-1.6, non-commercial only」）まで拾う。今は全部を献呈する通知が、全部を留保する通知になる。閉じた LH-97 の割れが、献呈者の側で戻る。9.1 は *As to Covered Material* で始まるので、入口の問いには使えない。本文は、最初の形の逆側 (2) で「*A statement withholding …* のまま、どの言明でも同じに扱う」と書いていた。これが、まさに反例の読みを開く書き方で、誤りだった。統合とドシエが反例を当てて成り立つとし、本文が (ii) の *so made*（Hermes の案）を冊の形とした（2026-12-18）。
+- 7 冊目の §275（T441・Codex・10.4 を詰める −10）と §276（T442・−137・1.11・10.2・10.4 を通して詰める）が、同じ文を書き直す。この節の組は、それらと同じ文字列に当たる。§275〜§291 をまとめて当てると、この節の組は §275・§276 と重なって当たらない（measure_trial_book のまとめの行・2026-12-18）。どれか 1 つを採る、という関係である。§276 の −137 を採らない場合の、最長の文だけを短くする最小の代わりとして置く。
 
 **逆側**:
-- (1) 効果は変わらないので、審査者にとっての得は読みやすさだけである。#329 の最長の物差しは動くが、*"on every sentence-length measure"* という不利の主張のうち、45 語超の割合は残る。
-- (2) 2 つの文に分けると、*A statement* が前の文のどの言明を指すかを、読み手が文の境を越えて探すことになる。*a statement* を *that statement* にすれば明示できるが（±0）、そうすると「他人の権威で出した言明」（前の文の *another with that person's authority*）を外さないかを、反例の担当が当てる必要がある。いまの形は *A statement withholding …* のまま、どの言明でも同じに扱う。
+- (1) 効果は変わらないので、審査者にとっての得は読みやすさだけである。#329 の最長の物差しは動くが、*"on every sentence-length measure"* という不利の主張のうち、45 語超の割合は残る。2 語を足すので、語数の物差しは不利に動く。
+- (2) *so made* は前の文の「提出の時と場所」を受ける。*that statement*（±0）なら語は増えないが、前の文には言明を述べる主体が 2 つある（*that person* と *another with that person's authority*）。そのため、*that* がどちらを受けるかを問わせる。*so made* は述べ方を受けるので、主体を問わない。
 - (3) 5.2 の 97 語の文は、分けると語が増える。*in each case applied or attached … by or on behalf of the Dedicator* が、措置と情報の両方を限っているためである。だから、この節では扱わない。
+- (4) 試作が効果を変えないことを、起草者は 1 回で確かめられなかった。±0 の書き換えでも、10.2 の相互参照（*a statement that Section 10.4 describes*）の届き方が変わった。1.7 で文を分ける試作は、分けた文を名指す相互参照を全数当ててから出す。
 
 - **採否**: （1.7 —— §275・§276 と合わせて決める）
