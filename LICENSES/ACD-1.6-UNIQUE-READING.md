@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-UNIQUE-READING.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-12-04
+last-updated: 2026-12-18
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UNIQUE-READING.md（1.6 草案で動かしていない条の行）/ .github/scripts/measure_legal_uncertainty.py（section19 が行を数える）
 ---
 
