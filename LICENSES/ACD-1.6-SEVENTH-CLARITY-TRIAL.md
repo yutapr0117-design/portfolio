@@ -65,6 +65,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 262. T428 —— 1.3 を詰める（−8）（Codex の PR 9052・issue 9051・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
 
+**1.7 の反例と部分案（Codex・採否未定）**　A が昨年、代理人を通じて X に適用し、今年 B が加えた Y への行為だけが無効だったとする。A は今も操作している必要があるか。`applying` はその読みを招くので、第2組だけ（−7 語）を比較に残す。`has applied` で A の X を拾い、B の失敗は A に波及しない。§7.2 による拘束だけを受ける承継人を新たな献呈者に数えない。
+
 **Codex の題**: §1.3 過去に献呈した素材と複数人の独立性を試す（草案換算 −8 語）
 
 **Codex の要約**: T389 で失った has applied を保ち、各人の行為が独立することを二文に分ける。
@@ -83,6 +85,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**: **1.7 へ**（議題 129）—— GATE-PIN の後、1.7 の草案の材料にする
 
 ## 263. T429 —— 1.7 を詰める（−6）（Codex の PR 9057・issue 9056・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
+
+**1.7 の反例と部分案（Codex・採否未定）**　適用時に共同保有して後に手放した請求項と、適用後に支配した出願を譲渡した後で登録された請求項を分ける。後者で試すのは登録日の支配ではなく、出願を保有又は支配した時点。必要な許諾に第三者への支払いや義務違反を伴うだけの権限では、支配の条件を満たさない。分割後の `at such a time` から二つの時点を取り出す負担が増すため、この組は保留する。
 
 **Codex の題**: §1.7 保有終了後の請求項と出願譲渡後の登録を試す（草案換算 −6 語）
 
@@ -385,6 +389,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 278. T444 —— §1.5・§1.6 を詰める（−7）｜将来の人格権と譲渡後の Covered Right（Codex・議題 116 と 129 の続き・1.7 向け試作）
 
+**1.7 の反例と部分案（Codex・採否未定）**　翌年に得た著作権を翌々年に譲渡した場合、残るのは Covered Right という分類であり、元の人の保有が続くわけではない。第2組は LH-107 の時点を残して保留する。第1組だけ（−3 語）なら、後に認められる実演家の人格権や不可譲の権利も §1.5 で拾え、§1.6 の除外は動かない。
+
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
 - 前 *""Moral Rights" means the rights of authors or performers to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or in future. Moral Rights include a right the law declares inalienable."* → 後 *""Moral Rights" means authors' or performers' rights to be identified, to object to derogatory treatment and to control first publication, and all other rights of a personal character the law confers on them now or later. Moral Rights include a right the law declares inalienable."*
@@ -400,6 +406,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 279. T445 —— 1.12 を詰める（−14）｜登録意匠の扱いと素材ごとの適用時点（Codex・議題 116 と 129 の続き・1.7 向け試作）
 
+**1.7 の反例と部分案（Codex・採否未定）**　同じ人が X に1月、Y に6月に適用し、3月に両方を管理団体に委ねる。§2.5(a) の `before applying` を満たすのは Y だけ。`The time of application` では、このような言い回しまで定義が届くかが残る（LH-94）。登録意匠の保護対象を claim とする句（LH-124）も残し、`A law includes its amended and replacement versions.` だけを `Laws include amended and replacement versions.` とする比較に絞る（−2 語）。
+
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
 - 前 *""patent" includes a utility model and a registered design, and the design that a registered design protects is its claim; "include", "including", and "in particular" are non-exhaustive. A law includes its amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. A time stated by reference to applying this Dedication is, as to any material, the time the Dedicator applied it to that material."* → 後 *""patent" includes utility models and registered designs. A registered design's claim is the design it protects; "include", "including", and "in particular" are non-exhaustive. Laws include amended and replacement versions. In this Dedication, use of the Work or of a Result includes every act that Section 2.2 or 2.3 names. The time of application is when the Dedicator applied this Dedication to the particular material."*
@@ -413,6 +421,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**　未採決。1.7 の草案で判断する候補。
 
 ## 280. T446 —— 2.1 を詰める（−12）｜共有持分の例外と献呈前の報酬請求（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**1.7 の反例と部分案（Codex・採否未定）**　放棄で持分が他の共有者に移る場合、他の二人のうち一人だけが適用しても例外は続く。残る一人も §7.2 に拘束されれば終わる。移らない場合には初めからこの例外は働かない。第2組だけ（−1 語）なら、法域の限定、適用の前後の報酬請求（LH-53）、ライセンスで得た権利の除外はそのまま読める。
 
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
