@@ -9,12 +9,15 @@ r"""measure_pr_tree.py — PR の head を **いまの main と merge した木*
 肯定の約束の gap・1 つの句の中の and / or の混在 (scan_draft_ambiguity の (u)・2026-12-17)・閉じた根拠の外れ (504)・台帳の残る行の数 (510)・(--limits で) known-limits の下書きとの 1 対 1。main の同じ値と並べる。
 --full は merge した木で consistency を回す (一時の commit から worktree を作り、終わったら消す・ref は作らない)。
 衝突の木は測らず終了 1。merge-tree の異常は終了 2。--full は consistency の終了コードを返す。
+PR の番号の代わりに branch か commit を渡せる (2026-12-18・機械層: 議題 130 の採用 branch を PR が開く前に測るのに、merge-tree・
+commit-tree・worktree を手で組み、衝突で worktree が作られないまま古い checkout を測りかけた)。
 **限り**: 表の数は main の版の道具 (scan_draft_ambiguity など) で数える —— PR が道具も変える (#8884 の 468ah の読み) なら、
 PR の道具での結果は --full の consistency が出す。
 
 使い方:
     python3 .github/scripts/measure_pr_tree.py 8884
     python3 .github/scripts/measure_pr_tree.py 8884 --limits ~/…/known-limits-draft.md --full
+    python3 .github/scripts/measure_pr_tree.py 855/adopt130-onmain-1218 --full   # PR の前の branch (origin から取る)
     python3 .github/scripts/measure_pr_tree.py --self-test
 """
 from __future__ import annotations
@@ -103,6 +106,16 @@ def clean_tree(result: subprocess.CompletedProcess) -> str:
     return lines[0]
 
 
+def resolve_head(arg: str) -> tuple[str, str]:
+    """PR の番号なら pull/N/head を、それ以外は origin の branch を (無ければ手元の ref を) 取り、(head, 表示の名) を返す。"""
+    if re.fullmatch(r"\d+", arg):
+        git("fetch", "-q", "origin", f"pull/{arg}/head")
+        return git("rev-parse", "FETCH_HEAD").stdout.strip(), f"PR #{arg}"
+    if git("fetch", "-q", "origin", arg, check=False).returncode == 0:
+        return git("rev-parse", "FETCH_HEAD").stdout.strip(), f"branch {arg}"
+    return git("rev-parse", "--verify", f"{arg}^{{commit}}").stdout.strip(), f"ref {arg}"
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         import doctest
@@ -116,11 +129,11 @@ def main(argv: list[str]) -> int:
     limits = Path(argv[argv.index("--limits") + 1]).expanduser() if "--limits" in argv else None
     git("fetch", "-q", "origin", "main")
     base = git("rev-parse", "FETCH_HEAD").stdout.strip()
-    git("fetch", "-q", "origin", f"pull/{pr}/head")
-    head = git("rev-parse", "FETCH_HEAD").stdout.strip()
+    head, shown = resolve_head(pr)
+    tag = f"#{pr}" if pr.isdigit() else pr
     mt = git("merge-tree", "--write-tree", base, head, check=False)
     tree = clean_tree(mt)
-    label = f"# PR #{pr} (head {head[:8]}) を origin/main ({base[:8]}) と merge した木"
+    label = f"# {shown} (head {head[:8]}) を origin/main ({base[:8]}) と merge した木"
     if not tree:
         conflict = mt.returncode == 1
         reason = "衝突あり" if conflict else f"merge-tree の異常 (rc={mt.returncode})"
@@ -145,8 +158,8 @@ def main(argv: list[str]) -> int:
     version = versions[0]
     rows = {}
     with tempfile.TemporaryDirectory(prefix="pr-tree-") as td:
-        for name, ref in (("main", base), (f"#{pr}", tree)):
-            d = Path(td) / name.strip("#")
+        for name, ref in (("main", base), (tag, tree)):
+            d = Path(td) / ("main" if ref == base else "pr")  # branch の名は / を含むので dir の名にしない
             d.mkdir()
             extract(ref, d, version)
             rows[name] = numbers(d, version, limits)
@@ -156,7 +169,7 @@ def main(argv: list[str]) -> int:
         print(f"| {name} | {n['words']}{room} | {n['mean']} | {n['median']} | {n['max']} | {n['over45']}% | {n['over45_sentences']} | "
               f"{n['affirmative_gaps'] or 0} | {n['mixed_coordination'] or 0} | {n['closed_basis_misses'] or 0} | {n['remaining']} |")
     if limits:
-        print(f"# known-limits の下書き ({limits.name}) と #{pr} の木の台帳: {rows[f'#{pr}'].get('known_limits')}")
+        print(f"# known-limits の下書き ({limits.name}) と {tag} の木の台帳: {rows[tag].get('known_limits')}")
     if full:
         commit = git("commit-tree", tree, "-p", base, "-m", f"measure_pr_tree #{pr}").stdout.strip()
         with tempfile.TemporaryDirectory(prefix="pr-tree-wt-") as td:
