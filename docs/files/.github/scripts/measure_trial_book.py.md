@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/measure_trial.py (置き換えの当て方と 504
 
 ## What
 
-試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに単独でいまの草案へ当て、閉じた根拠の外れ（504）と、試作が持ち込んだ 1 つの句の中の *X and Y or Z*（scan_draft_ambiguity の (u)）と、錨を失う consistency の mutation（採用の PR で Check 362 が赤になる）を節ごとに 1 行で出す。節の題の「—— N.M を…」の条に限って当てる。当たらない節は理由を書いて測らない。
+試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに単独でいまの草案へ当て、閉じた根拠の外れ（504）と、試作が持ち込んだ 1 つの句の中の *X and Y or Z*（scan_draft_ambiguity の (u)）と、錨を失う consistency の mutation（採用の PR で Check 362 が赤になる）と、語数の差（size()・草案の冒頭の This draft: と同じ数え方）を節ごとに 1 行で出す。最後に、範囲の全部の節をまとめて当てた語数と、節ごとの差の和と、まとめると当たらない組（組どうしの重なり）を 1 行で出す。節の題の「—— N.M を…」の条に限って当てる。当たらない節は理由を書いて測らない。
 
 ## Why
 
@@ -17,9 +17,11 @@ canonical-ref: .github/scripts/measure_trial.py (置き換えの当て方と 504
 
 錨の列は 2026-12-17 に足した: 議題 123 の §261 T427（4.3 の *does not permit a person*）が 468ab の mutation（archive7）の錨を消すことを、測りの外の grep で見つけた。同じ回で §251 T417 が 468an の mutation の錨を消すことも出た。
 
+語数の列とまとめの行は 2026-12-18 に足した: 議題 129 の条件 (e) で Codex の一括 #9134（7 冊目 §278〜§288・20 置換）の申告「節ごと −7 … −7・全部で −93（5,390 → 5,297）」を照らすのに、節ごとの差と合計を scratchpad の使い捨てで数えた（全部一致）。申告の語数を照らす欄は外の AI の PR のたびに立つので出力に入れた。和とまとめた数を並べるのは、2 つの節が同じ句を書き換えると、和は合っても、まとめて当てると後の組が当たらなくなるため。
+
 ## How
 
-`python3 .github/scripts/measure_trial_book.py <冊> [--from N] [--to M] [--version 1.6] [--draft <草案>]`／`--self-test`（doctest 5・Check 489 の表）。当たらない節が在れば終了 1。
+`python3 .github/scripts/measure_trial_book.py <冊> [--from N] [--to M] [--version 1.6] [--draft <草案>]`／`--self-test`（doctest 12・Check 489 の表）。当たらない節が在れば終了 1。
 
 ## Constraints
 
