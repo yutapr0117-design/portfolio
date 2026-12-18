@@ -179,6 +179,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 268. T434 —— §2.5(d)・§6.4 を詰める（−4）（Codex の PR 9055・issue 9054・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
 
+**1.7 の反例と部分案（Codex・採否未定）**　A が献呈した録音に B の声がある。録音自体を使う場合も、処理結果を使う場合も、§2.5(d) の `which` が受けるのは利用であり、その約束で B 固有の許可は得られない。A が保有・支配する請求や A を通じて他人が持つ請求と、B 独自の請求を分ける。3組（計−4 語）を一緒に試し、§6.4 のデータ保護の留保と、献呈者の資格では他人の許可を与えられない旨を残す。
+
 **Codex の題**: §2.5(d)・§6.4 プライバシーに関する不行使と許可の区別を試す（草案換算 −4 語）
 
 **Codex の要約**: T400 の分詞化を避け、許されるとされる利用まで含む関係節を維持する。両条で a right of 以下の列挙を維持し、前置きと第三者の許可の文を詰める。
@@ -216,6 +218,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**: **1.7 へ**（議題 129）—— GATE-PIN の後、1.7 の草案の材料にする
 
 ## 270. T436 —— §6.1・§6.2 を詰める（−13）（Codex の PR 9065・issue 9064・Refs issue 8860・議題 129 で 7 冊目へ移した・採否は 1.7 へ・議題 123 の採用の後の草案 5,390 に当てた・2026-12-17）
+
+**1.7 の反例と部分案（Codex・採否未定）**　頒布後の消尽と、訴えを提起できる期間の制限を取り替えて読む。第1組は権利そのものへの法定の制限を明示する原文を残す。第2組だけ（−6 語）なら、作者と出所を正しく示せても商標の付与は導けない。献呈者自身の供給に基づく黙示の許諾を排除しない文と、第三者についての §2.3・§2.5(d)・§7.2 の例外も維持できる。
 
 **Codex の題**: §6.1・§6.2 法定の権利制限と権利消尽の読み分けを試す（草案換算 −13 語）
 
@@ -459,6 +463,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 ## 283. T449 —— 2.6 を詰める（−6）｜死後の同意と作品に含まれた部分の限界（Codex・議題 116 と 129 の続き・1.7 向け試作）
 
+**1.7 の反例と部分案（Codex・採否未定）**　A の死後、下流の受領者が予見されなかった方法で氏名表示を省いた。別作品 Y の一節が X に含まれていれば、その一節を X の一部として扱う場合と Y を別に利用する場合を分ける。第1組で `whether foreseen or not` を行為と不作為に結ぶ。末文は二重置換しない。T449 の短い末文で `exclude` を `do not reach` に替えると計−4 語で LH-78 の引用が外れる。第1組と T455（#9142）のみなら計＋2 語で `as contained in the Work` と引用が残る。後者を比較に使い、LH-49 の旧引用も採用時に別に読む。
+
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
 - 前 *"The Dedicator consents, at any time, even after the Dedicator's death, to every act or omission, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them, whether foreseen or not."* → 後 *"The Dedicator consents, at all times including after the Dedicator's death, to every act or omission, whether foreseen or not, by You or by anyone who receives Covered Material from anyone, that would otherwise infringe them."*
@@ -503,6 +509,8 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 - **採否**　未採決。1.7 の草案で判断する候補。
 
 ## 286. T452 —— §5.4(b)・(c) を詰める（−7）｜虚偽表示と複製物・サービスの対価（Codex・議題 116 と 129 の続き・1.7 向け試作）
+
+**1.7 の反例と部分案（Codex・採否未定）**　虚偽の陳述に関する請求と、虚偽の表示をしない義務を別々に試す。§6.3 の氏名省略だけの例を後者に入れず、義務に `statement` を足さない。第1組は `such` から対象を復元させず §6.3 の二度の明記を残す。複製物代・サービス代・利用許可料の三行を請求した場合、合意した前二者だけが (c) の候補。第2組も LH-119 を保つため保留し、(a) と (d) は動かさない。
 
 **形**（1.6 の固定本文 5,390 語に単独で適用）
 
