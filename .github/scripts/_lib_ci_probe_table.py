@@ -25,7 +25,7 @@ def tools489(draft_version: str) -> tuple:
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 25 passed / 25"),
         (["measure_trial.py", "--self-test"], r"measure-trial self-test: 9 passed / 9"),
         (["touch_last_updated.py", "--self-test"], r"touch-last-updated self-test: 7 passed / 7"),
-        (["compare_changes_items.py", "--self-test"], r"compare-changes-items self-test: 6 passed / 6"),
+        (["compare_changes_items.py", "--self-test"], r"compare-changes-items self-test: 9 passed / 9"),
         (["compare_objection_rows.py", "--self-test"], r"compare-objection-rows self-test: 6 passed / 6"),
         (["lint_external_rows.py", "--self-test"], r"lint-external-rows self-test: 5 passed / 5"),
         (["compare_parallel_clauses.py", "--self-test"], r"compare-parallel-clauses self-test: 4 passed / 4"),
