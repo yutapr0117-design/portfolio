@@ -8,7 +8,9 @@ r"""find_stale_absence.py — 「写しは（rounds/ に）無い」と書いた
 known-limits) は読み手を台帳へ送るので、在る法源を「未確かめ」と言うと、確かめられる主張が確かめられないものとして読まれる (B1・B13)。
 
 **読み方**: 行ごとに「写しは…無い」「写しが無い」と、同じ向きの句 (「写しは rounds/ に置いていない」「写しを持たない」
-「写しは取れていない」「写しは取っていない」・英文の *no copy is kept in `rounds/`* と *hold no copy in `rounds/`*) を探す。
+「写しは取れていない」「写しは取っていない」・英文の *no copy is kept in `rounds/`* と *hold no copy in `rounds/`*・
+条文と判決の「条文は未取得」「判決本文は取れていない」「原文はまだ取得できていない」) を探す。句が「判決…」なら判決の鍵
+(事件の名・中立の引用・事件番号) だけ、「条文…」なら条の鍵だけを使う (URL はどちらにも使う)。
 句の直前の 1 節 (「。」「**」「|」で切る・表の行は 160 字、和文の散文は 400 字まで。英文の句は 300 字まで遡り「|」「**」だけで切る)
 から法源の鍵を取る。続く引用の行 (`> `) は 1 行につなぐ (英文の句が 2 行に割れる・meta の Q37)。`LICENSES/rounds/` の写しのうち、
 次のどれかに当たるものを候補にする: file の名の語 (`-` で区切る) が鍵を全部含む。写しの頭と見出しの行から取った鍵が同じ。
@@ -21,9 +23,11 @@ known-limits) は読み手を台帳へ送るので、在る法源を「未確か
 `BGB 528`・`UrhG 31` → de・bgb・528 / `CDPA s.296` → cdpa・s296 / `ACL` → au・acl / `Fisher v Brooker` → fisher・brooker /
 `Dastar（2003）` → dastar / `AI Act 53 条`・`(AI Act), Article 53` → ai・act・53 / `[2026] FCA 173` → 2026・fca・173 /
 `CPI L131-6`・`L122-7-1` → l131・6 / l122・7-1 / `s.87(1)`・`s 382` → s87 (法令の写し `-snapshot.txt` にだけ当てる) /
+`民法 527 条`・`民法第 527 条` → jp・minpo・527 (前に片仮名・漢字の付く「フランス民法」は外す) / `5 U 104/24`・`I ZR 69/08` → 5・u・104・24 /
 `Taiwan's Copyright Act Article 21` → tw・copyright・act・21 (前に国の名が無ければ鍵にしない) / `LEGIARTI000006278965` →
 legiarti000006278965 / `gesetze-im-internet.de/urhg/__31.html` → de・urhg・31 / URL → url・(scheme・www.・末の / を落とした形。
-写しの `Source:` の行の URL と同じときだけ当たる)。1 語の名の鍵 (dastar) は file の名の語にだけ当てる。英文の句の節が条・判決・
+写しの `Source:` の行の URL と同じときだけ当たる)。写しの見出しの漢数字 (「著作権法 第六十三条」・e-Gov の写し) は算用数字へ直して
+鍵を取る。1 語の名の鍵 (dastar) は file の名の語にだけ当てる。英文の句の節が条・判決・
 法の名を持たない (URL だけか、何も無い) ときは、段落の頭の太字の見出しと次の 1 文 (200 字まで) を節の前に足す (ドシエの PR 9253 の
 McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。節が写しの名をそのまま引いていれば、句はその写しの外の物を言うので、
 その写しは候補にしない (FAQ の「… は `rounds/2026-11-19-…`、英国 s.11(2) の語は … 写しは無く」)。句の直後が「:」「：」なら、その後の 1 節
@@ -32,7 +36,8 @@ McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。�
 「〔YYYY-MM-DD」か *(Corrected YYYY-MM-DD* が在る句 (訂正・補いの印を付けた古い文) は数えない (印の語は「訂正」(issue 9232) と
 「補い」(PR 9242 の LH-114) の両方が在る)。表の行でない散文では、句の後の最も近い日付つきの印の後 600 字にその写しの名が在れば
 数えない (ドシエの PR 9253: 古い文を残し、段落の末の *(Corrected 2026-12-19: …)* に写しの名を書く形)。表の行 (台帳) には当てない ——
-1 行に句と印が幾つも並び、後ろの句の印が前の句まで消す。
+1 行に句と印が幾つも並び、後ろの句の印が前の句まで消す。句の直後 150 字がその写しの名を引けば、句はその場で直されているので数えない
+(「判決の原文はまだ取得できていない —— 2026-11-30 に取得した（`rounds/…`）」)。
 
 **限り**: 候補であって判定ではない。写しの本文の逐語には当てない (行で折り返した引用を照らすのは verify_dossier_quotations の側 ——
 採掘の 3 つ目の材料、review-readings §1.191 の GPL 3.0 §2 の文)。句が指すのが別の条のこともある (LH-114 の「101 条の写しは無い」は 1201 条の写しの名に当たる ——
@@ -41,7 +46,9 @@ McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。�
 33・34・…65 条は写しが無い」は 35 条の写しを指す。文が古いこと自体は正しい ―― 33〜65 条の写しは 12-14 に在る。QUESTIONS-FOR-COUNSEL の
 L399 は s 387 の写しが無いと言うが、同じ節の s 382 の写しに当たる)。条までを照らし、項は照らさない (QUESTIONS-FOR-COUNSEL-LAW の
 L42: 11-16 の写しは UrhG 31 条 5 項だけで、句が言う 2・3 項を持たないが、31 条の鍵で当たる)。「写し」の語の無い句
-(「判決本文は未読」) と「写し（…）にも無く」の形は読まない。写しが在ることは、
+(「判決本文は未読」) と「写し（…）にも無く」の形は読まない。事件の通称が写しの頭に無い形 (jurisdictions-sources の「Qimonda の点 …
+判決本文は未取得」の写しは *Jaffé v. Samsung* の名で置かれている) と、主題が節の本文にだけ在る形 (同じ冊の「(8) UrhG 44b 条 / 60d 条」の
+節の「判決本文（PDF / 全文）は取れていない」は Kneschke の判決を言うが、名は節の見出しにも句の節にも無い) は拾わない。写しが在ることは、
 行の読みが正しいことを意味しない。候補を見た人が、行の欄に写しの名と逐語の片と逆側を足し、古い文に訂正の印を付ける (issue 9232 の形)。
 
 使い方:
@@ -60,13 +67,20 @@ ABSENT = re.compile(
     r"写し(?:は|が)(?:(?![在、がは])[^|。]){0,25}?無[いく]"
     r"|写し(?:は|を)\s*(?:`?(?:LICENSES/)?rounds/`?\s*に\s*)?(?:置いていない|持たない|持たず|取っていない|取れていない|取れない)"
     r"|写しが取れない"
+    # 条文・判決の本文の「未取得」「取れていない」(2026-12-20・ドシエの 2 巡目の材料: jurisdictions の 104 行「条文は未取得」・
+    #   jurisdictions-sources の「判決本文は未取得である」「判決本文（PDF / 全文）は取れていない」)
+    r"|(?:条文|判決本文|判決の本文|判決文|判決|原文|全文)(?:（[^）]{0,30}）)?\s*(?:は|が|も)\s*(?:まだ\s*)?"
+    r"(?:未取得|取れていない|取得していない|取得できていない)"
     r"|(?i:\bno copy\b[^.|;]{0,30}?rounds/)")
 DATED = r"(?:〔\d{4}-\d{2}-\d{2}|\*?\((?:Corrected|Added|Supplemented)\b[^)|]{0,20}?\d{4}-\d{2}-\d{2})"
 MARK = re.compile(r"[^|]{0,40}?" + DATED)
 LAW = [
     (re.compile(r"(\d+)\s*U\.?\s?S\.?\s?C\.?\s*§*\s*(\d+)"), lambda m: ("us", m.group(1), "usc", m.group(2))),
-    (re.compile(r"著作権法\s*[（(]?\s*(\d+)\s*条"), lambda m: ("jp", "chosakukenho", m.group(1))),
-    (re.compile(r"特許法\s*[（(]?\s*(\d+)\s*条"), lambda m: ("jp", "tokkyoho", m.group(1))),
+    # 「著作権法第 63 条」の第と、写しの見出しの漢数字 (「著作権法 第六十三条」・e-Gov の写し) も読む (漢数字は keys が先に算用数字へ直す)
+    (re.compile(r"著作権法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "chosakukenho", m.group(1))),
+    (re.compile(r"特許法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "tokkyoho", m.group(1))),
+    # 民法は日本の民法だけ (「フランス民法」「ドイツ民法」の前の片仮名・漢字を外す)
+    (re.compile(r"(?<![ァ-ヶー一-龥])民法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "minpo", m.group(1))),
     # 枝番 (32a・54b) を残し、「UrhG 32・32a・32c」の列は条ごとの鍵にする (2026-12-20: 枝番を落とすと 32c の URL が 32a の写しに当たった)
     (re.compile(r"\b(BGB|UrhG|InsO|PatG)\s*§*\s*(\d+[a-z]?(?:\s*[・,、]\s*\d+[a-z]?)*)(?![0-9a-z])"),
      lambda m: [("de", m.group(1).lower(), n) for n in re.split(r"\s*[・,、]\s*", m.group(2))]),
@@ -74,6 +88,9 @@ LAW = [
     (re.compile(r"\bACL\b"), lambda m: ("au", "acl")),
     # 判決の中立の引用 ([2026] FCA 173・[2026] EWHC 983) と、仏の法典の条 (L131-3)・節だけの引き方 (s.87・s 382)・
     #   「Copyright Act … Article 21」(2026-12-20・ドシエの PR 9253 が手で見つけて道具が拾わなかった形)
+    # ドイツの事件番号 (OLG の「5 U 104/24」・LG の「310 O 227/23」・BGH の「I ZR 69/08」)
+    (re.compile(r"\b(\d{1,3}|[IVX]{1,4})\s+(U|O|ZR|ZB|W)\s+(\d{1,4})/(\d{2})\b"),
+     lambda m: (m.group(1).lower(), m.group(2).lower(), m.group(3), m.group(4))),
     (re.compile(r"\[((?:19|20)\d\d)\]\s*(FCAFC|FCA|HCA|EWHC|EWCA|UKSC|UKHL|SGCA|SGHC|NZSC|NZCA|IEHC|IESC|SCC|ONCA|QCCS)\s*(?:Civ\s*)?(\d+)"),
      lambda m: (m.group(1), m.group(2).lower(), m.group(3))),
     # 枝番 (L122-7-1) は 1 語に結ぶ: L122-7 の写しに L122-7-1 を当てない (2026-12-20・review-responses-clauses の L44)
@@ -85,7 +102,8 @@ LAW = [
     (re.compile(r"\bAI Act\)?,?\s*(?:Article|Art\.)?\s*(\d+)"), lambda m: ("ai", "act", m.group(1))),
     # 英文の冊は法源を名でなく URL と公式の番号で引く (2026-12-20・QUESTIONS-FOR-COUNSEL-LAW の Légifrance・gesetze-im-internet)。
     #   番号と URL は、写しの Source: の行から取った鍵と同じときだけ当たる (語の部分集合では当てない)
-    (re.compile(r"\b((?:LEGIARTI|JURITEXT|LEGITEXT)\d{12})"), lambda m: (m.group(1).lower(),)),
+    (re.compile(r"\b((?:LEGIARTI|LEGITEXT)\d{12})"), lambda m: (m.group(1).lower(),)),
+    (re.compile(r"\b(JURITEXT\d{12})"), lambda m: (m.group(1).lower(),)),
     (re.compile(r"gesetze-im-internet\.de/(\w+)/__(\d+[a-z]?)\.html"), lambda m: ("de", m.group(1).lower(), m.group(2))),
     (re.compile(r"https?://[^\s)>\]`'\"*,;|）（、。」「】【]+"), lambda m: ("url", _url(m.group(0)))),
     (re.compile(r"\b([A-Z][A-Za-z]{2,})(?: [A-Z][a-z]+)? v\.? (?:[A-Z][a-z]+ )?([A-Z][A-Za-z]{2,})"),
@@ -117,8 +135,49 @@ def _url(u: str) -> str:
     return u.rstrip("/.")
 
 
-def keys(text: str) -> list[tuple[str, ...]]:
-    r"""法源の鍵を書いた順に返す (重複は除く)。
+COURTS = {"fcafc", "fca", "hca", "ewhc", "ewca", "uksc", "ukhl", "sgca", "sghc", "nzsc", "nzca", "iehc", "iesc", "scc", "onca", "qccs"}
+
+
+def kind_of(k: tuple[str, ...]) -> str:
+    """鍵の種類: 条 (statute)・判決 (case)・どちらにも当てる (any = URL)。
+
+    >>> [kind_of(k) for k in (("jp", "minpo", "527"), ("2026", "fca", "173"), ("5", "u", "104", "24"), ("fisher", "brooker"), ("url", "x"))]
+    ['statute', 'case', 'case', 'case', 'any']
+    """
+    if k[0] == "url":
+        return "any"
+    if k[0].startswith("juritext") or (len(k) == 3 and k[1] in COURTS) or (len(k) == 4 and k[1] in ("u", "o", "zr", "zb", "w")):
+        return "case"
+    if k[0] in ("us", "jp", "de", "cdpa", "cra", "au", "ai") or "copyright" in k or re.fullmatch(r"[lr]\d{3}|s\d+[a-z]*|leg(?:iarti|itext)\d+", k[0]):
+        return "statute"
+    return "case"  # 名の鍵 (X v Y・Dastar)
+
+
+def _kanji_int(s: str) -> int:
+    d = dict(zip("〇一二三四五六七八九", range(10)))
+    total, cur = 0, 0
+    for ch in s:
+        if ch in d:
+            cur = d[ch]
+        else:
+            total += (cur or 1) * {"十": 10, "百": 100, "千": 1000}[ch]
+            cur = 0
+    return total + cur
+
+
+def arabic(text: str) -> str:
+    """「第六十三条」「第五百二十七条」を「63 条」「527 条」へ (e-Gov の写しの見出しは漢数字で条を書く)。
+
+    >>> arabic("===== 著作権法 第六十三条（著作物の利用の許諾） ====="), arabic("民法 第五百二十七条"), arabic("第十五条")
+    ('===== 著作権法 63 条（著作物の利用の許諾） =====', '民法 527 条', '15 条')
+    """
+    return re.sub(r"第([〇一二三四五六七八九十百千]+)条", lambda m: f"{_kanji_int(m.group(1))} 条", text)
+
+
+def keys(text: str, kind: str | None = None) -> list[tuple[str, ...]]:
+    r"""法源の鍵を書いた順に返す (重複は除く)。`kind` を渡すと、その種類 (statute / case) と URL の鍵だけを返す
+    (句が「判決本文は未取得」なら判決の鍵だけ・「条文は未取得」なら条の鍵だけ —— 2026-12-20: jurisdictions-sources の
+    「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」は、条の写しが在っても判決の句は古くない)。
 
     >>> keys("17 U.S.C. 201 条 (b)・著作権法 15 条 2 項")
     [('us', '17', 'usc', '201'), ('jp', 'chosakukenho', '15')]
@@ -153,13 +212,18 @@ def keys(text: str) -> list[tuple[str, ...]]:
     ([], [('l122', '7-1')])
     >>> keys("UrhG 32・32a・32c 条と [32c](https://www.gesetze-im-internet.de/urhg/__32c.html)")
     [('de', 'urhg', '32'), ('de', 'urhg', '32a'), ('de', 'urhg', '32c'), ('url', 'gesetze-im-internet.de/urhg/__32c.html')]
+    >>> keys("著作権法 第六十三条・民法第 527 条・フランス民法 1103 条・OLG Hamburg 5 U 104/24")
+    [('jp', 'chosakukenho', '63'), ('jp', 'minpo', '527'), ('5', 'u', '104', '24')]
+    >>> keys("UrhG 44b 条 —— 判決（OLG Hamburg 5 U 104/24）", "case"), keys("UrhG 44b 条 —— 判決（5 U 104/24）", "statute")
+    ([('5', 'u', '104', '24')], [('de', 'urhg', '44b')])
     """
+    text = arabic(text)
     out: list[tuple[str, ...]] = []
     for rx, f in LAW:
         for m in rx.finditer(text):
             got = f(m)
             for k in (got if isinstance(got, list) else [got]):
-                if k and k not in out:
+                if k and k not in out and (kind is None or kind_of(k) in (kind, "any")):
                     out.append(k)
     return out
 
@@ -281,8 +345,13 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     []
     >>> [x[3][:20] for x in scan([("B", "| LH-33 | 有利 —— 写しは rounds/ に無い: Dastar（2003） |\n")], names)]
     ['2026-12-12-us-scotus']
-    >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い。`2026-11-19-us-17-usc-101-snapshot.txt` |\n")], names)[0][4]
+    >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い。" + "x" * 160 + "`2026-11-19-us-17-usc-101-snapshot.txt` |\n")], names)[0][4]
     True
+
+    句の直後 150 字が写しの名を引けば、句はその場で直されている:
+
+    >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い —— 後に取った（`2026-11-19-us-17-usc-101-snapshot.txt`） |\n")], names)
+    []
     >>> scan([("B", "| LH-2 | 日本の条の写しは無い |\n")], names)
     []
     >>> scan([("B", "| LH-6 | 17 U.S.C. 101 の写しが在るが、LH-6 の行に語が無い |\n")], names)
@@ -327,7 +396,9 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                     continue
                 # 1 語の名の鍵 (Dastar・Autor) は file の名の語にだけ当てる: 写しの見出しの一般の語 (Ley … de Derecho de Autor) に当たると、
                 #   1 句が中南米の写し 10 本に当たった (2026-12-20・#9253 の前の木の L289)
-                ks = keys(win)
+                # 句の種類で鍵を絞る: 「判決本文は未取得」は判決の鍵、「条文は未取得」は条の鍵だけ
+                pk = "case" if a.group(0).startswith("判決") else "statute" if a.group(0).startswith("条文") else None
+                ks = keys(win, pk)
                 # 窓 (句の節) が写しの名をそのまま引いていれば、句はその写しの外の物についての文 (FAQ の L391:
                 #   「… は `rounds/2026-11-19-jp-…` 、英国 s.11(2) の語は … rounds/ に写しは無く」)
                 found = sorted({n for k in ks for n in names
@@ -345,6 +416,9 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                 #   句の後の最も近い日付つきの印の後 600 字にその写しの名が在れば、扱い済みとして数えない。
                 #   表の行 (台帳) には当てない: 1 行に句と印が幾つも並び、後ろの別の句の印が前の句まで消した (LH-76 の 3 つの句・
                 #   2026-12-20・採掘の PR 9259 が前の 2 つに印を足す前の main で、後ろのドシエの印が 3 つとも消していた)
+                # 句の直後 150 字がその写しの名を引けば、句はその場で直されている (THIRD の L278「判決の原文はまだ取得できていない
+                #   —— 2026-11-30 に取得した（`rounds/2026-11-30-de-bgh-i-zr-69-08-…`）」・日付の印の形を取らない直し)
+                found = [n for n in found if n not in line[a.end():a.end() + 150]]
                 near = re.search(DATED, line[a.end():])
                 if near and not line.startswith("|"):
                     found = [n for n in found if n not in line[a.end() + near.start():a.end() + near.start() + 600]]
