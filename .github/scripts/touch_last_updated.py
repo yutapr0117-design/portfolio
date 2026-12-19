@@ -20,7 +20,8 @@ PR どうしが日付の行で衝突しやすくなる)。
     python3 .github/scripts/touch_last_updated.py --all --apply   # 今日より古い全部
     python3 .github/scripts/touch_last_updated.py --base origin/main --date 2026-12-18 --apply
     python3 .github/scripts/touch_last_updated.py --self-test
-日付の既定は手元の今日 (git の commit の日付 %ad と同じく手元の時刻 —— 461b はそれと比べる)。
+日付の既定は UTC の今日 (2026-12-19 から —— 日付を書く規律 `date -u` と、461b が git の日付を UTC の日で取るのに揃えた。
+それまでは手元の今日で、JST の 0〜9 時には UTC の明日を書いていた)。
 """
 from __future__ import annotations
 
@@ -86,7 +87,7 @@ def main(argv: list[str]) -> int:
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="origin/main")
-    ap.add_argument("--date", default=dt.date.today().isoformat())
+    ap.add_argument("--date", default=dt.datetime.now(dt.timezone.utc).date().isoformat())
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--all", action="store_true", help="今日より古い全部 (既定は 461b が鳴らす 14 日以上だけ)")
     a = ap.parse_args(argv)
