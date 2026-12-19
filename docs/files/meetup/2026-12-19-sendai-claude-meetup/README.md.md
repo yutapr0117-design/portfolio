@@ -10,7 +10,7 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 ## What
 
 2026-12-19 の仙台 Claude Meetup で行ったライトニングトーク（5 つの AI セッションが会話しながら連携して自走する仕組み）の資料の入口。
-同じフォルダの日本語字幕、Releases で配る予定のスライドと全体動画の SHA-256、当日の自己紹介の文を持つ。
+同じフォルダの日本語字幕、Releases（タグ `meetup-20261219`）で配る予定のスライドと全体動画の SHA-256、発表の言い方とリポジトリの記録の違いの注、当日の自己紹介の文を持つ。
 
 ## Why
 
@@ -31,6 +31,7 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 ## Change impact
 
 - 配布物を Releases に置いたら、本文の「準備中」と SHA-256 の表を実物に当てて直す。
+- 「発表の言い方とリポジトリの記録の違い」の注は、5 人の合議（issue #9224）の条件 (a)(b)(d) で足した。拒否の通数の出所が示されたら、注と `LICENSES/` の記録（against #136・`ACD-OSI-BOTTLENECKS-POSTING.md`）を同じ PR で直す。
 - ファイルを足す・消すときは、この写し（`docs/files/<path>.md`）も同じ commit で足す・消す（Check 108・413）。
 
 ## Audience-specific notes
@@ -42,4 +43,4 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 発表の記録を読むための案内の file。サイトの動きには関係しないので、文の訂正は自由に行ってよい。表の SHA-256 は配布物の中身と一緒に直す。
 
 ### For third parties (監査人 / 採用担当 / 学術研究者)
-5 つの AI セッションの合議と連携の仕組みを、外部の Meetup で発表した記録。設計は横井雄太、資料の作成と送付・当日の発表は AI（Muse）と本文が書いている。
+5 つの AI セッションの合議と連携の仕組みを、外部の Meetup で発表した記録。設計は横井雄太、資料の作成と送付・当日の発表は AI（Muse）と本文が書いている。ACD の起草の出自は、本文の注のとおり `LICENSES/REVIEWERS.md` の開示に従う。
