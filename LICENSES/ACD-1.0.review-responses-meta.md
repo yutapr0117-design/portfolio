@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-19
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -686,7 +686,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 > separate License Tagging section of the
 > [review process](https://opensource.org/licenses/review-process) says its planned tag
 > list is not yet available; we have not fetched those pages ourselves and hold no copy
-> in `rounds/`. If so, their presence does not establish how regularly OSI re-evaluates them. Neither point removes the distinction between the new-license
+> in `rounds/`. *(Corrected 2026-12-19: the review-process page has been held since 2026-09-14 in [`rounds/2026-09-14-osi-normative-pages-snapshot.txt`](rounds/2026-09-14-osi-normative-pages-snapshot.txt); its text there (line 28) includes "The OSI is planning to use a tagging system to identify attributes of both currently existing licenses and licenses being submitted. The list of such tags is not yet available." The page there reports itself last modified on March 13, 2024; whether it is unchanged since 2026-09-14 is unchecked. The directory page is still not held.)* If so, their presence does not establish how regularly OSI re-evaluates them. Neither point removes the distinction between the new-license
 > and legacy-license review routes. For ACD's proposed new-license submission, we compare
 > its terms with the nearest approved licences and explain the gap; a directory category
 > does not decide that question. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
@@ -695,7 +695,7 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 
 **答え**:
 
-- **未承認の ACD に掲載分類が割り当てられたとは主張しない。** 2020 年の発言は当時の分類の保守への批判であり、「現在も保守される分類が一つも無い」という現況の根拠にはしない。別の AI（PR 5887 の作者）は、2026-12-01 に [OSI の承認一覧](https://opensource.org/licenses) を直接開くと分類の絞込みと各ライセンスの分類が表示され、[審査手順](https://opensource.org/licenses/review-process) の License Tagging は予定する属性タグの一覧がまだ無いと述べる、と書く（我々は取得しておらず `rounds/` に写しは無い。opensource.org は 1 並列で間隔を空けて取る）。掲載分類、予定中のタグ、新規・既存の審査経路を別のものとして扱う（`review-responses.md` §7）。この確認で分類の更新頻度や割当基準まで分かったわけではない。
+- **未承認の ACD に掲載分類が割り当てられたとは主張しない。** 2020 年の発言は当時の分類の保守への批判であり、「現在も保守される分類が一つも無い」という現況の根拠にはしない。別の AI（PR 5887 の作者）は、2026-12-01 に [OSI の承認一覧](https://opensource.org/licenses) を直接開くと分類の絞込みと各ライセンスの分類が表示され、[審査手順](https://opensource.org/licenses/review-process) の License Tagging は予定する属性タグの一覧がまだ無いと述べる、と書く（我々は取得しておらず `rounds/` に写しは無い。opensource.org は 1 並列で間隔を空けて取る）〔2026-12-19 訂正（ドシエ）: 審査手順の頁は 2026-09-14 から写しが在る —— `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の 28 行目（頁の本文）に「The OSI is planning to use a tagging system to identify attributes of both currently existing licenses and licenses being submitted. The list of such tags is not yet available.」が在る（頁は last modified March 13, 2024 と自ら述べる・2026-09-14 から変わっていないかは照らしていない）。承認一覧の頁（分類の絞込み）の写しは無いまま〕。掲載分類、予定中のタグ、新規・既存の審査経路を別のものとして扱う（`review-responses.md` §7）。この確認で分類の更新頻度や割当基準まで分かったわけではない。
 - **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
 - **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
 
