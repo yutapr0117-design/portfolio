@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-GATE.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-19
 canonical-ref: LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 76) / LICENSES/ACD-1.5-GATE.md (写した元の門) / .github/scripts/_lib_gate_pin.py (Check 504)
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST-2.md (合議の記録・議題 76) / 
 
 ## How (usage)
 
-読むのは全部の束が閉じ、OSI の行動規範の改定を読んで束 0 を当てた後に 1 回。読む 7 日前に `moved_clauses.py --pin` で印を打つ。`prepare_gate_reading.py --check` が固定対象と読める日を照合し、`--out <空の dir>` が読みの材料（出す版・1.6 草案・`CHANGES-ACD-1.6.txt`）を出す。束ごとの比べ読み（not-a-gate）は `prepare_effect_reading.py` で別に回し、その結果は門の読み手に渡さない。
+読むのは全部の束が閉じた後に 1 回で、`moved_clauses.py --pin` で打つ固定の印（GATE-PIN）の since から 7 日を置く（印と since は門の file の GATE-PIN の行が持つ）。門の文の 1 項は「OSI の行動規範の改定を読んで束 0 を当てた後」と書くが、議題 103 の 5 項が、1 項自身の口（「改定が長く出なければ、時機は別の議題で決め直す」）を使って門の時機の条件から外した —— 門の文は 1 字も変えていない（変えれば 7 日を数え直す）。改定を取り込むことは、`license-review` へ送る時機の条件（議題 98 の (2)）として残る。`prepare_gate_reading.py --check` が固定対象と読める日を照合し、`--out <空の dir>` が読みの材料（出す版・1.6 草案・`CHANGES-ACD-1.6.txt`）を出す。束ごとの比べ読み（not-a-gate）は `prepare_effect_reading.py` で別に回し、その結果は門の読み手に渡さない。
 
 ## Constraints
 
