@@ -1,22 +1,47 @@
 #!/usr/bin/env python3
-r"""find_stale_absence.py — 法の隙の台帳の「写しは（rounds/ に）無い」のうち、その法源の写しが後で `LICENSES/rounds/` に置かれた
-ものを候補として並べる (2026-12-19・機械層)。
+r"""find_stale_absence.py — 「写しは（rounds/ に）無い」と書いた文のうち、その法源の写しが後で `LICENSES/rounds/` に置かれた
+ものを候補として並べる (2026-12-19・機械層)。初めは法の隙の台帳だけを読んだ。2026-12-20 から `LICENSES/*.md` の全冊を読む。
 
 **なぜ在るか**: 台帳 (`ACD-*-LEGAL-HOLES*.md`) の「一次の法源」の欄は、法源の写しが無いと書いた後、写しが置かれても直らない。
 2026-12-19 の 1 日で 2 回見つかった —— issue 9232 (LH-7・33・41・48: 米国の判決 4 件・写しは 12-12 に在った) と、PR 9242
 (LH-130・76・114・117: 17 U.S.C. 201 条 (b)・豪 ACL・17 U.S.C. 101 条・特許法 33〜65 条)。開示の層 (QUESTIONS-FOR-COUNSEL・
 known-limits) は読み手を台帳へ送るので、在る法源を「未確かめ」と言うと、確かめられる主張が確かめられないものとして読まれる (B1・B13)。
 
-**読み方**: 行 (`| LH-N |` で始まる) の中の「写しは…無い」「写しが無い」ごとに、その直前の 1 節 (160 字まで・「。」「**」「|」で切る)
-から法源の鍵を取り、`LICENSES/rounds/` の file の名の語 (`-` で区切る) が鍵を全部含むものを候補にする。鍵の形:
+**読み方**: 行ごとに「写しは…無い」「写しが無い」と、同じ向きの句 (「写しは rounds/ に置いていない」「写しを持たない」
+「写しは取れていない」「写しは取っていない」・英文の *no copy is kept in `rounds/`* と *hold no copy in `rounds/`*) を探す。
+句の直前の 1 節 (「。」「**」「|」で切る・表の行は 160 字、和文の散文は 400 字まで。英文の句は 300 字まで遡り「|」「**」だけで切る)
+から法源の鍵を取る。続く引用の行 (`> `) は 1 行につなぐ (英文の句が 2 行に割れる・meta の Q37)。`LICENSES/rounds/` の写しのうち、
+次のどれかに当たるものを候補にする: file の名の語 (`-` で区切る) が鍵を全部含む。写しの頭と見出しの行から取った鍵が同じ。
+名の鍵 (数字だけの要素を持たない) なら、頭と見出しの行の 1 行の語が鍵を全部含む。
+頭と見出しの行とは、`Source:`・`Law:`・`Articles:`・`Title:` の欄 (続きの字下げの行を含む)、`===== 名 =====`、
+`---- added …` の行である (2026-12-20・採掘の LH-103: AI Act 53(1)(c) は 11-16 の写しに 11-18 に足した段で、file の名に条が無い)。
+写しの本文は読まない (本文の注が名を挙げるだけの法源に当たり、偽の候補が増える ―― 採掘の逆側)。行の名は台帳の行なら `LH-N`、
+ほかの冊は `L<行番号>`。鍵の形:
 `17 U.S.C. 201` → us・17・usc・201 / `著作権法 15 条` → jp・chosakukenho・15 / `特許法 33 条` → jp・tokkyoho・33 /
 `BGB 528`・`UrhG 31` → de・bgb・528 / `CDPA s.296` → cdpa・s296 / `ACL` → au・acl / `Fisher v Brooker` → fisher・brooker /
-`Dastar（2003）` → dastar。句の直後が「:」「：」なら、その後の 1 節 (80 字まで) も読む (「写しは rounds/ に無い: Dastar（2003）」の形 ——
-issue 9232 の LH-33・41・48)。直後 40 字に日付つきの注「〔YYYY-MM-DD」が在る句 (訂正・補いの印を付けた古い文) は数えない
-(印の語は「訂正」(issue 9232) と「補い」(PR 9242 の LH-114) の両方が在る)。
+`Dastar（2003）` → dastar / `AI Act 53 条`・`(AI Act), Article 53` → ai・act・53 / `[2026] FCA 173` → 2026・fca・173 /
+`CPI L131-6`・`L122-7-1` → l131・6 / l122・7-1 / `s.87(1)`・`s 382` → s87 (法令の写し `-snapshot.txt` にだけ当てる) /
+`Taiwan's Copyright Act Article 21` → tw・copyright・act・21 (前に国の名が無ければ鍵にしない) / `LEGIARTI000006278965` →
+legiarti000006278965 / `gesetze-im-internet.de/urhg/__31.html` → de・urhg・31 / URL → url・(scheme・www.・末の / を落とした形。
+写しの `Source:` の行の URL と同じときだけ当たる)。1 語の名の鍵 (dastar) は file の名の語にだけ当てる。英文の句の節が条・判決・
+法の名を持たない (URL だけか、何も無い) ときは、段落の頭の太字の見出しと次の 1 文 (200 字まで) を節の前に足す (ドシエの PR 9253 の
+McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。節が写しの名をそのまま引いていれば、句はその写しの外の物を言うので、
+その写しは候補にしない (FAQ の「… は `rounds/2026-11-19-…`、英国 s.11(2) の語は … 写しは無く」)。句の直後が「:」「：」なら、その後の 1 節
+(80 字まで) も読む (「写しは rounds/ に無い: Dastar（2003）」の形 —— issue 9232 の LH-33・41・48)。句が括弧の中に在り、括弧を閉じてから
+「:」が来る形 (「新しい法源（写しは無い）: Nguyen v Barnes & Noble」・採掘の LH-9) も同じ。直後 40 字に日付つきの注
+「〔YYYY-MM-DD」か *(Corrected YYYY-MM-DD* が在る句 (訂正・補いの印を付けた古い文) は数えない (印の語は「訂正」(issue 9232) と
+「補い」(PR 9242 の LH-114) の両方が在る)。表の行でない散文では、句の後の最も近い日付つきの印の後 600 字にその写しの名が在れば
+数えない (ドシエの PR 9253: 古い文を残し、段落の末の *(Corrected 2026-12-19: …)* に写しの名を書く形)。表の行 (台帳) には当てない ——
+1 行に句と印が幾つも並び、後ろの句の印が前の句まで消す。
 
-**限り**: 候補であって判定ではない。句が指すのが別の条のこともある (LH-114 の「101 条の写しは無い」は 1201 条の写しの名に当たる ——
-101 条の写しも在るが、`101 条` だけでは鍵にならない)。鍵の形に無い書き方 (`日本の条`・判決の略称) は拾わない。写しが在ることは、
+**限り**: 候補であって判定ではない。写しの本文の逐語には当てない (行で折り返した引用を照らすのは verify_dossier_quotations の側 ——
+採掘の 3 つ目の材料、review-readings §1.191 の GPL 3.0 §2 の文)。句が指すのが別の条のこともある (LH-114 の「101 条の写しは無い」は 1201 条の写しの名に当たる ——
+101 条の写しも在るが、`101 条` だけでは鍵にならない)。鍵の形に無い書き方 (`日本の条`・判決の略称・法の名を前に置かない条の列「33・34・65 条」) は拾わない。
+同じ文に写しの在る条と無い条が並ぶと、在る側の条の写しを候補に出す (2026-12-20 の main の FIFTH L502「特許法 35 条の写しだけで、
+33・34・…65 条は写しが無い」は 35 条の写しを指す。文が古いこと自体は正しい ―― 33〜65 条の写しは 12-14 に在る。QUESTIONS-FOR-COUNSEL の
+L399 は s 387 の写しが無いと言うが、同じ節の s 382 の写しに当たる)。条までを照らし、項は照らさない (QUESTIONS-FOR-COUNSEL-LAW の
+L42: 11-16 の写しは UrhG 31 条 5 項だけで、句が言う 2・3 項を持たないが、31 条の鍵で当たる)。「写し」の語の無い句
+(「判決本文は未読」) と「写し（…）にも無く」の形は読まない。写しが在ることは、
 行の読みが正しいことを意味しない。候補を見た人が、行の欄に写しの名と逐語の片と逆側を足し、古い文に訂正の印を付ける (issue 9232 の形)。
 
 使い方:
@@ -30,14 +55,39 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-ABSENT = re.compile(r"写し(?:は|が)[^|。]{0,25}?無い")
+ABSENT = re.compile(
+    # 間に「在」「、」「が」「は」を挟む文は別の主語の「無い」(「写しが在るが、LH-6 の行に語が無い」「§4 が受けるので害は無い」)
+    r"写し(?:は|が)(?:(?![在、がは])[^|。]){0,25}?無[いく]"
+    r"|写し(?:は|を)\s*(?:`?(?:LICENSES/)?rounds/`?\s*に\s*)?(?:置いていない|持たない|持たず|取っていない|取れていない|取れない)"
+    r"|写しが取れない"
+    r"|(?i:\bno copy\b[^.|;]{0,30}?rounds/)")
+DATED = r"(?:〔\d{4}-\d{2}-\d{2}|\*?\((?:Corrected|Added|Supplemented)\b[^)|]{0,20}?\d{4}-\d{2}-\d{2})"
+MARK = re.compile(r"[^|]{0,40}?" + DATED)
 LAW = [
     (re.compile(r"(\d+)\s*U\.?\s?S\.?\s?C\.?\s*§*\s*(\d+)"), lambda m: ("us", m.group(1), "usc", m.group(2))),
-    (re.compile(r"著作権法\s*(\d+)\s*条"), lambda m: ("jp", "chosakukenho", m.group(1))),
-    (re.compile(r"特許法\s*(\d+)\s*条"), lambda m: ("jp", "tokkyoho", m.group(1))),
-    (re.compile(r"\b(BGB|UrhG|InsO|PatG)\s*§*\s*(\d+)"), lambda m: ("de", m.group(1).lower(), m.group(2))),
+    (re.compile(r"著作権法\s*[（(]?\s*(\d+)\s*条"), lambda m: ("jp", "chosakukenho", m.group(1))),
+    (re.compile(r"特許法\s*[（(]?\s*(\d+)\s*条"), lambda m: ("jp", "tokkyoho", m.group(1))),
+    # 枝番 (32a・54b) を残し、「UrhG 32・32a・32c」の列は条ごとの鍵にする (2026-12-20: 枝番を落とすと 32c の URL が 32a の写しに当たった)
+    (re.compile(r"\b(BGB|UrhG|InsO|PatG)\s*§*\s*(\d+[a-z]?(?:\s*[・,、]\s*\d+[a-z]?)*)(?![0-9a-z])"),
+     lambda m: [("de", m.group(1).lower(), n) for n in re.split(r"\s*[・,、]\s*", m.group(2))]),
     (re.compile(r"\b(CDPA|CRA)(?: 2015)?\s*s\.?\s*(\d+[A-Z]*)"), lambda m: (m.group(1).lower(), "s" + m.group(2).lower())),
     (re.compile(r"\bACL\b"), lambda m: ("au", "acl")),
+    # 判決の中立の引用 ([2026] FCA 173・[2026] EWHC 983) と、仏の法典の条 (L131-3)・節だけの引き方 (s.87・s 382)・
+    #   「Copyright Act … Article 21」(2026-12-20・ドシエの PR 9253 が手で見つけて道具が拾わなかった形)
+    (re.compile(r"\[((?:19|20)\d\d)\]\s*(FCAFC|FCA|HCA|EWHC|EWCA|UKSC|UKHL|SGCA|SGHC|NZSC|NZCA|IEHC|IESC|SCC|ONCA|QCCS)\s*(?:Civ\s*)?(\d+)"),
+     lambda m: (m.group(1), m.group(2).lower(), m.group(3))),
+    # 枝番 (L122-7-1) は 1 語に結ぶ: L122-7 の写しに L122-7-1 を当てない (2026-12-20・review-responses-clauses の L44)
+    (re.compile(r"(?<![A-Za-z0-9-])([LR])\.?\s?(\d{3})-(\d+(?:-\d+)*)"), lambda m: (m.group(1).lower() + m.group(2), m.group(3))),
+    (re.compile(r"(?<![A-Za-z])s\.?\s?(\d{2,3}[A-Z]{0,3})(?=[\s(,.;)]|$)"), lambda m: ("s" + m.group(1).lower(),)),
+    #   「Copyright Act」は国ごとに在るので、直前に名指した国の略号を鍵に足す (国の名が無ければ鍵にしない・
+    #   2026-12-20: 国を付けないと台湾の 21 条がインドの Copyright Act 1957 の写し (…-in-copyright-act-1957-s18-19-21-…) に当たった)
+    (re.compile(r"\bCopyright Act\b\*?[^.|]{0,20}?\b(?:Article|Art\.)\s*(\d+)"), lambda m: _country(m) and (_country(m), "copyright", "act", m.group(1))),
+    (re.compile(r"\bAI Act\)?,?\s*(?:Article|Art\.)?\s*(\d+)"), lambda m: ("ai", "act", m.group(1))),
+    # 英文の冊は法源を名でなく URL と公式の番号で引く (2026-12-20・QUESTIONS-FOR-COUNSEL-LAW の Légifrance・gesetze-im-internet)。
+    #   番号と URL は、写しの Source: の行から取った鍵と同じときだけ当たる (語の部分集合では当てない)
+    (re.compile(r"\b((?:LEGIARTI|JURITEXT|LEGITEXT)\d{12})"), lambda m: (m.group(1).lower(),)),
+    (re.compile(r"gesetze-im-internet\.de/(\w+)/__(\d+[a-z]?)\.html"), lambda m: ("de", m.group(1).lower(), m.group(2))),
+    (re.compile(r"https?://[^\s)>\]`'\"*,;|）（、。」「】【]+"), lambda m: ("url", _url(m.group(0)))),
     (re.compile(r"\b([A-Z][A-Za-z]{2,})(?: [A-Z][a-z]+)? v\.? (?:[A-Z][a-z]+ )?([A-Z][A-Za-z]{2,})"),
      lambda m: (m.group(1).lower(), m.group(2).lower())),
     # 判決の片方の名: 年が括弧の中に続く名 (「Dastar（2003）」「Reid（CCNV v Reid, 1989）」) と、句の直前の「X は」。
@@ -49,6 +99,24 @@ LAW = [
 ]
 
 
+COUNTRY = {"Taiwan": "tw", "Singapore": "sg", "India": "in", "Australia": "au", "Canada": "ca", "New Zealand": "nz",
+           "Ireland": "ie", "Hong Kong": "hk", "Korea": "kr", "Malaysia": "my", "Philippines": "ph", "South Africa": "za",
+           "Israel": "il", "Kenya": "ke", "Nigeria": "ng", "Jamaica": "jm", "Ghana": "gh"}
+
+
+def _country(m: re.Match) -> str:
+    """一致の前で最後に名指した国の略号 (無ければ空)。"""
+    hits = [(x.end(), COUNTRY[x.group(0)]) for x in re.finditer("|".join(COUNTRY), m.string[:m.start()])]
+    return hits[-1][1] if hits else ""
+
+
+def _url(u: str) -> str:
+    """URL を比べる形へ (scheme・www.・末の / と . と ?view=plain を落とし、小文字へ)。"""
+    u = re.sub(r"^https?://(?:www\.)?", "", u.lower())
+    u = re.sub(r"\?view=plain$", "", u)
+    return u.rstrip("/.")
+
+
 def keys(text: str) -> list[tuple[str, ...]]:
     r"""法源の鍵を書いた順に返す (重複は除く)。
 
@@ -58,6 +126,8 @@ def keys(text: str) -> list[tuple[str, ...]]:
     [('au', 'acl'), ('fisher', 'brooker'), ('dastar',)]
     >>> keys("日本の条")
     []
+    >>> keys("日本の特許法（65 条の補償金の請求）は")
+    [('jp', 'tokkyoho', '65')]
 
     >>> keys("Routledge v Grant（1828）")
     [('routledge', 'grant')]
@@ -69,18 +139,35 @@ def keys(text: str) -> list[tuple[str, ...]]:
     [('routledge', 'grant')]
     >>> keys("Wang（103 F.3d 1571）の")
     []
+    >>> keys("AI Act 53 条 1 項 (c) は"), keys("Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)")
+    ([('ai', 'act', '53')], [('ai', 'act', '53')])
+    >>> keys("(https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278965), which another AI")
+    [('legiarti000006278965',), ('url', 'legifrance.gouv.fr/codes/article_lc/legiarti000006278965')]
+    >>> keys("(https://www.gesetze-im-internet.de/urhg/__31.html), which")
+    [('de', 'urhg', '31'), ('url', 'gesetze-im-internet.de/urhg/__31.html')]
+    >>> keys("*McCallum v Projector Films Pty Ltd* [2026] FCA 173")
+    [('2026', 'fca', '173'), ('mccallum', 'films')]
+    >>> keys("CPI L131-3 and s.87(1) and Taiwan's *Copyright Act* Article 21")
+    [('l131', '3'), ('s87',), ('tw', 'copyright', 'act', '21')]
+    >>> keys("the *Copyright Act* Article 21"), keys("CPI L122-7-1 は")
+    ([], [('l122', '7-1')])
+    >>> keys("UrhG 32・32a・32c 条と [32c](https://www.gesetze-im-internet.de/urhg/__32c.html)")
+    [('de', 'urhg', '32'), ('de', 'urhg', '32a'), ('de', 'urhg', '32c'), ('url', 'gesetze-im-internet.de/urhg/__32c.html')]
     """
     out: list[tuple[str, ...]] = []
     for rx, f in LAW:
         for m in rx.finditer(text):
-            k = f(m)
-            if k not in out:
-                out.append(k)
+            got = f(m)
+            for k in (got if isinstance(got, list) else [got]):
+                if k and k not in out:
+                    out.append(k)
     return out
 
 
 def window(line: str, start: int, end: int | None = None) -> str:
     r"""句の直前の 1 節 (160 字まで・「。」「**」「|」で切る)。句の直後が「:」「：」なら、その後の 1 節 (80 字まで) も足す。
+    英文の句 (*no copy …*) は 300 字まで遡り、「|」「**」だけで切る (英文の段落は法源の URL を句の 1〜2 文前に置く)。
+    表の行でない和文の散文は 400 字まで遡る (1 文が長い)。
 
     >>> s = "| LH-1 | 前の文。Reid（1989）の写しは無い"
     >>> window(s, s.index("写し"))
@@ -95,22 +182,95 @@ def window(line: str, start: int, end: int | None = None) -> str:
     >>> s = "| LH-48 | x。**候補の判決（3 回目 —— 写しは rounds/ に無い。採掘が取る）**: Tasini（2001） |"
     >>> window(s, s.index("写し"), s.index("無い") + 2)
     '候補の判決（3 回目 —— : Tasini（2001） '
+
+    括弧を閉じてから「:」が来る形 (** の無い見出し・採掘の LH-9):
+
+    段落の頭の太字の見出しは段落の主題なので、窓の前に足す:
+
+    >>> s = "**2026-11-28 — *McCallum v Projector* [2026] FCA 173.** " + "y" * 400 + " so no copy is kept in `rounds/`."
+    >>> window(s, s.index("no copy"))[:52]
+    '2026-11-28 — *McCallum v Projector* [2026] FCA 173. '
+
+    >>> s = "| LH-9 | x。新しい法源（写しは無い）: Nguyen v Barnes & Noble（米 9 巡回 2014）・Effects Associates v Cohen（1990）。 |"
+    >>> window(s, s.index("写し"), s.index("無い") + 2)
+    '新しい法源（: Nguyen v Barnes & Noble（米 9 巡回 2014）・Effects Associates v Cohen（1990）'
     """
-    lo = max(start - 160, 0)
-    cut = max((line.rfind(x, lo, start) + len(x)) if line.rfind(x, lo, start) >= 0 else lo for x in ("|", "。", "**"))
-    out = line[max(lo, cut):start]
-    head = re.match(r"[^|*]{0,60}?）\*\*\s*(?=[:：])", line[end:]) if end is not None else None
+    english = line[start:start + 7].lower().startswith("no copy")
+    # 和文の散文 (表の行でない) は 1 文が長い: 文の頭まで 400 字遡る (jurisdictions の L649: 1 文の頭の s.1 の URL が 160 字の外だった)
+    lo = max(start - (300 if english else 160 if line.startswith("|") else 400), 0)
+    cut = max((line.rfind(x, lo, start) + len(x)) if line.rfind(x, lo, start) >= 0 else lo
+              for x in (("|", "**") if english else ("|", "。", "**")))
+    st = max(lo, cut)
+    if st == lo and lo > 0:  # 長さで切ったときだけ: 頭が URL の途中なら、URL の頭まで戻す (L500 の __54.html が切れた)
+        u = re.search(r"https?://[^\s)\]]*$", line[max(0, lo - 300):lo])
+        if u and not re.match(r"[\s)\]]", line[lo:lo + 1]):
+            st = max(0, lo - 300) + u.start()
+    out = line[st:start]
+    head = re.match(r"[^|*]{0,60}?）(?:\*\*)?\s*(?=[:：])", line[end:]) if end is not None else None
     if head:
         end += head.end()
     if end is not None and line[end:end + 1] in (":", "："):
         tail = line[end:end + 80]
         stops = [i for i in (tail.find(x) for x in ("|", "。", "**", "／")) if i > 0]
         out += tail[:min(stops)] if stops else tail
+    # 段落の頭の太字の見出しと、その後の 1 文 (200 字まで) は段落の主題 —— 句の節が条・判決・法の名を持たない
+    #   (URL だけか、何も無い) ときだけ前に足す (ドシエの PR 9253 の McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。
+    #   句の節が自分の条を名指すなら足さない: 見出しの次の文の L122-7 が「L122-7-1 の写しは無い」に当たった (review-responses-clauses の L44)。
+    #   英文の句だけ: 和文の冊の太字は「**本文 28 の照合（2026-12-10）**」のような記録の見出しで主題を持たず、句の節の語
+    #   (「1997 年規則 23 条」「指令 93/13 の 6 条」) を鍵が読めないときに見出しの別の条へ当たった (2026-12-20・jurisdictions の L449・
+    #   SECOND の L132・B8 の L75、THIRD の L299 は Work の「写し」)
+    head0 = re.match(r"\*\*(.{4,300}?)\*\*", line)
+    if english and head0 and head0.end() <= st and all(k[0] == "url" for k in keys(out)):
+        first = re.split(r"(?<=[.。])\s", line[head0.end():min(head0.end() + 200, st)].strip(), maxsplit=1)[0]
+        out = head0.group(1) + " ・ " + (first + " ・ " if first else "") + out
     return out
 
 
-def scan(books: list[tuple[str, str]], names: list[str]) -> list[tuple[str, str, str, str, bool]]:
-    r"""(行, 冊, 句, 写しの名, 行の別の所で引いているか) の list。
+def logical_lines(text: str) -> list[tuple[int, str]]:
+    r"""(行番号, 行)。続く引用の行 (`> `) は 1 行につなぐ (句が「hold no copy」と「> in `rounds/`」に割れる・meta の Q37)。
+
+    >>> logical_lines("a\n> we hold no copy\n> in `rounds/`.\nb")
+    [(1, 'a'), (2, '> we hold no copy in `rounds/`.'), (4, 'b')]
+    """
+    merged: list[tuple[int, str]] = []
+    last = -1
+    for no, line in enumerate(text.split("\n"), 1):
+        if merged and line.startswith(">") and merged[-1][1].startswith(">") and last == no - 1:
+            merged[-1] = (merged[-1][0], merged[-1][1] + " " + line.lstrip(">").strip())
+        else:
+            merged.append((no, line))
+        last = no
+    return merged
+
+
+def heads(text: str, snapshot: bool = False) -> list[str]:
+    r"""写しの頭と見出しの行。頭の欄 (Source:・Law:・Articles:・Title: と、続きの字下げの行) は最初の `----- begin` より前だけ。
+    `===== 名 =====` と `---- added …` の行は file のどこでも。
+
+    >>> heads("Source: (1) Directive (EU) 2019/790\n        Article 4\nRetrieved: x\n----- begin -----\nTitle: in body\n"
+    ...       "===== 17 U.S.C. §201(b) (Works Made for Hire) =====\n====================\n"
+    ...       "---- added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c) ----\n")
+    ['Source: (1) Directive (EU) 2019/790 Article 4', '17 U.S.C. §201(b) (Works Made for Hire)', 'added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)']
+    """
+    out: list[str] = []
+    top = True
+    for line in text.split("\n"):
+        if line.startswith("----- begin"):
+            top = False
+        m = re.match(r"^={3,}\s*([^=\s].*?)\s*={3,}\s*$", line) or re.match(r"^-{3,}\s*(added\b.*?)\s*-*\s*$", line)
+        if m:
+            out.append(m.group(1))
+        elif top and re.match(r"(?:Source|Law|Articles|Title):", line):
+            out.append(line.strip())
+        elif snapshot and re.fullmatch(r"https?://\S+", line.strip()):  # 頁の写しの節の URL の行 (osi-normative-pages の review-process)
+            out.append(line.strip())
+        elif top and out and line[:1] in (" ", "\t") and line.strip() and re.match(r"(?:Source|Law|Articles|Title):", out[-1]):
+            out[-1] += " " + line.strip()
+    return out
+
+
+def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[str]] | None = None) -> list[tuple[str, str, str, str, bool]]:
+    r"""(行, 冊, 句, 写しの名, 行の別の所で引いているか) の list。`units` は写しの名 → 頭と見出しの行 (`heads`)。
 
     >>> names = ["2026-12-12-us-scotus-reid-1989-dastar-2003-snapshot.txt", "2026-11-19-us-17-usc-101-snapshot.txt"]
     >>> scan([("B", "| LH-41 | x | Reid（1989）—— 写しは rounds/ に無い |\n")], names)
@@ -125,25 +285,70 @@ def scan(books: list[tuple[str, str]], names: list[str]) -> list[tuple[str, str,
     True
     >>> scan([("B", "| LH-2 | 日本の条の写しは無い |\n")], names)
     []
+    >>> scan([("B", "| LH-6 | 17 U.S.C. 101 の写しが在るが、LH-6 の行に語が無い |\n")], names)
+    []
     >>> scan([("B", "| LH-41 | **候補（写しは rounds/ に無い）**: Reid（1989）〔2026-12-19 訂正: 在る〕。 |\n")], names)
     []
+
+    写しの見出しの行の鍵 (採掘の LH-103)・台帳の外の冊の行 (`L<行番号>`)・英文の句と印:
+
+    >>> u = {"2026-11-16-eu-tdm-snapshot.txt": ["added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)"]}
+    >>> scan([("B", "| LH-103 | x。AI Act 53 条 1 項 (c) は写しが無い | y |\n")], list(u), u)
+    [('LH-103', 'B', '写しが無い', '2026-11-16-eu-tdm-snapshot.txt', False)]
+    >>> scan([("Q.md", "intro\nas *Fisher v Brooker* held (no copy is kept in `rounds/`).\n")], ["2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt"])
+    [('L2', 'Q.md', 'no copy is kept in `rounds/', '2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt', False)]
+    >>> scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`). *(Corrected 2026-12-20: it is.)*\n")], ["2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt"])
+    []
+
+    段落の末の印がその写しの名を書いていれば数えない。別の写しの名なら数える:
+
+    >>> n1 = ["2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt"]
+    >>> scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`) and more text. " + "x" * 300 + " *(Corrected 2026-12-20: held in `rounds/" + n1[0] + "`.)*\n")], n1)
+    []
+    >>> len(scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`) and more. " + "x" * 60 + " *(Corrected 2026-12-20 on another point: `rounds/2026-other.txt`.)*\n")], n1))
+    1
     """
     toks = {n: set(re.split(r"[-_.]", n.lower())) for n in names}
+    units = units or {}
+    usets = {n: [set(re.split(r"[^0-9a-z]+", u.lower())) for u in units.get(n, [])] for n in names}
+    ukeys = {n: set(keys(" ・ ".join(units.get(n, [])))) for n in names}
     out = []
     for book, text in books:
-        for line in text.split("\n"):
+        for no, line in logical_lines(text):
             m0 = re.match(r"\| (LH-\d+) \|", line)
-            if not m0:
-                continue
+            label = m0.group(1) if m0 else f"L{no}"
             for a in ABSENT.finditer(line):
-                if re.match(r"[^|]{0,40}?〔\d{4}-\d{2}-\d{2}", line[a.end():]):
+                if MARK.match(line[a.end():]):
                     continue
                 win = window(line, a.start(), a.end())
                 # 見出しの後の名に印が付いていれば (issue 9232 の LH-41: 「Reid（CCNV v Reid, 1989）〔2026-12-19 訂正: …〕」) 数えない
-                if re.search(r"[:：][^:：]*〔\d{4}-\d{2}-\d{2}", win):
+                # 窓の後ろの 1 節は 80 字で切るので、印の日付の途中で切れうる (採掘の LH-9「…Cohen（1990）〔2026-12-」) —— 年と月まで見る
+                if re.search(r"[:：][^:：]*〔\d{4}-\d{2}", win):
                     continue
-                found = sorted({n for k in keys(win) for n in names if set(k) <= toks[n]})
-                out.extend((m0.group(1), book, a.group(0), n, n in line) for n in found)
+                # 1 語の名の鍵 (Dastar・Autor) は file の名の語にだけ当てる: 写しの見出しの一般の語 (Ley … de Derecho de Autor) に当たると、
+                #   1 句が中南米の写し 10 本に当たった (2026-12-20・#9253 の前の木の L289)
+                ks = keys(win)
+                # 窓 (句の節) が写しの名をそのまま引いていれば、句はその写しの外の物についての文 (FAQ の L391:
+                #   「… は `rounds/2026-11-19-jp-…` 、英国 s.11(2) の語は … rounds/ に写しは無く」)
+                found = sorted({n for k in ks for n in names
+                                if set(k) <= toks[n]
+                                or ((len(k) > 1 or re.search(r"\d", k[0])) and k in ukeys[n])
+                                # 見出しの行の語の部分集合は名の鍵だけ: 条の鍵 ('l131', '6') が「Articles: L131-2, L131-3 … (6 sections below」
+                                #   の語に当たった (2026-12-20・QUESTIONS-FOR-COUNSEL-LAW の L40)
+                                or (len(k) > 1 and not any(x.isdigit() for x in k) and any(set(k) <= t for t in usets[n]))})
+                # 節だけの鍵 (s87) は法令の写し (-snapshot.txt) にだけ当てる: MPL 2.0 の s11 の通 (…-mpl2-s11-…-observed.txt) が
+                #   CDPA s.11(2) に当たった (2026-12-20・FAQ の L372・L391)
+                found = [n for n in found if n not in win]
+                found = sorted(n for n in found if n.endswith("-snapshot.txt")
+                               or not all(len(k) == 1 and re.fullmatch(r"s\d+[a-z]*", k[0]) for k in ks if set(k) <= toks[n] or k in ukeys[n]))
+                # 段落の末に印を置く形 (ドシエの PR 9253: 古い文を残し、段落の末の *(Corrected 2026-12-19: …)* に写しの名を書く)。
+                #   句の後の最も近い日付つきの印の後 600 字にその写しの名が在れば、扱い済みとして数えない。
+                #   表の行 (台帳) には当てない: 1 行に句と印が幾つも並び、後ろの別の句の印が前の句まで消した (LH-76 の 3 つの句・
+                #   2026-12-20・採掘の PR 9259 が前の 2 つに印を足す前の main で、後ろのドシエの印が 3 つとも消していた)
+                near = re.search(DATED, line[a.end():])
+                if near and not line.startswith("|"):
+                    found = [n for n in found if n not in line[a.end() + near.start():a.end() + near.start() + 600]]
+                out.extend((label, book, a.group(0), n, n in line) for n in found)
     return out
 
 
@@ -160,12 +365,14 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     lic = ROOT / "LICENSES"
-    books = [(p.name, p.read_text(encoding="utf-8")) for p in sorted(lic.glob("ACD-*-LEGAL-HOLES*.md"))]
-    names = sorted(p.name for p in (lic / "rounds").iterdir() if p.is_file())
-    found = scan(books, names)
+    books = [(p.name, p.read_text(encoding="utf-8")) for p in sorted(lic.glob("*.md"))]
+    paths = sorted(p for p in (lic / "rounds").iterdir() if p.is_file())
+    names = [p.name for p in paths]
+    units = {p.name: heads(p.read_text(encoding="utf-8", errors="replace"), p.name.endswith("-snapshot.txt")) for p in paths}
+    found = scan(books, names, units)
     for lh, book, phrase, name, cited in found:
         print(f"{lh} ({book}): 「{phrase}」 → rounds/{name} ({'行の別の所で引いている' if cited else '行は引いていない'})")
-    print(f"# 台帳 {len(books)} 冊・写し {len(names)} 本・候補 {len(found)} (句 {len({(x[0], x[1], x[2]) for x in found})})")
+    print(f"# 冊 {len(books)}・写し {len(names)} 本・候補 {len(found)} (句 {len({(x[0], x[1], x[2]) for x in found})})")
     return 1 if found else 0
 
 
