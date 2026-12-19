@@ -623,7 +623,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **文**: 2.1 *"The Dedicator irrevocably surrenders all Covered Rights, …"*。
 
-**隙**: 1 人の共有者の献呈は Work の許諾にならない（著作権法 65 条 2 項・特許法 73 条 3 項）—— これは 6.1 第 2 文（他人の権利に影響しない）が受ける法の層。加えて 2.1 の持分の放棄は、日本では他の共有者に帰属する（民法 255 条・264 条 —— 写しは無い）—— 献呈に同意しなかった共有者を強め、受け手は前より悪くなる。
+**隙**: 1 人の共有者の献呈は Work の許諾にならない（著作権法 65 条 2 項・特許法 73 条 3 項）—— これは 6.1 第 2 文（他人の権利に影響しない）が受ける法の層。加えて 2.1 の持分の放棄は、日本では他の共有者に帰属する（民法 255 条・264 条 —— 写しは無い〔2026-12-19 補い（本文・機械層の find_stale_absence）: 書いた後の 2026-12-07 に写しが置かれた —— `rounds/2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt`（e-Gov の法令 API 第 2 版・255 条と 264 条の逐語）〕）—— 献呈に同意しなかった共有者を強め、受け手は前より悪くなる。
 
 **形**: (a) 2.1 の放棄から *"except a share in a co-owned right whose surrender would pass to another holder"*（+14・席 3）を外す —— その持分は許諾（2.2）と約束（2.5）で受ける。(b) 変えない。
 
