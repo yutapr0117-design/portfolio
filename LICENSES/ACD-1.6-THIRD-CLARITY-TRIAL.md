@@ -83,7 +83,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **文**: 4.2 *"In particular, You need not know of or accept this Dedication, …"* / 2.4 *"… from when the Dedicator applies this Dedication …"*。
 
-**隙**: 独では利用権は合意で生じ（全員への申込みと、通知の無い使用による承諾・BGB 151 条 —— `rounds/2026-11-16-bgb-151-gesetze-im-internet-snapshot.txt`）、1.6 は「承諾しなくてよい」と言うだけで、承諾が要る法域で何が承諾かを言わず、承諾の通知を要しないとも言わない。最初の使用の前の空白は語で閉じない（台帳 LH-70・席 2）。日 民法 527 条も同じ型（写しは無い）。
+**隙**: 独では利用権は合意で生じ（全員への申込みと、通知の無い使用による承諾・BGB 151 条 —— `rounds/2026-11-16-bgb-151-gesetze-im-internet-snapshot.txt`）、1.6 は「承諾しなくてよい」と言うだけで、承諾が要る法域で何が承諾かを言わず、承諾の通知を要しないとも言わない。最初の使用の前の空白は語で閉じない（台帳 LH-70・席 2）。日 民法 527 条も同じ型（写しは無い〔2026-12-19 訂正（本文・機械層の find_stale_absence）: 書いた 12-07 の時点で写しは在った —— `rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt` の「民法 第五百二十七条」の段（11-16）。2026-12-11 からは `rounds/2026-12-11-jp-minpo-525-527-e-gov-api-v2-snapshot.txt` も 527 条を持つ。この節の読みは変えない〕）。
 
 **形**: (a) 台帳の席 2 の向き —— 4.2 の末に *"So far as the law requires acceptance, any use accepts this Dedication, and the Dedicator waives notice of acceptance."*（見込み +18）。(b) 他の AI の PR 8172 の擬制の弱い語 —— *"Where applicable law nevertheless requires acceptance for a licence to take effect, the Dedicator offers the licence on these terms and waives notice of acceptance to the extent permitted by law; an act exercising the offered licence may constitute acceptance under that law."*（見込み +40）。(c) 変えない（L4 として残す）。
 
