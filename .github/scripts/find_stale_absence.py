@@ -67,6 +67,9 @@ L693: 11-29 の 403 の記録「写しは rounds/ に無く」の約 150 字後�
 当たった鍵には、頭の Articles: の行 —— 逐語の片の行数 —— を添える)。候補が在れば、最後に「印を書く前に写しの該当の行を開き、句の言う物
 (条・項・段落・判決の語) を写しが逐語で持つかを確かめる」の 1 行を出す (2026-12-19・ドシエの依頼。在りかを file の名と要約だけで書き、
 2 人が読み違えた —— ドシエの PR 9242 と、機械層が 11-30 の写しを「[689]–[693] の逐語 3 行」と書いた便。判決の語は [692] の 1 行だけだった)。
+見出しの行には節の範囲と逐語・注の行数を添える (`section`)。句の節と写しの頭・見出しが同じ条の別の項だけを言えば「項が違う」を添え、
+候補からは外さない (`subsections`)。Articles: の行の無い写しには、Source: の欄と見出しの一覧の 1 行を足す (2026-12-19・ドシエの依頼。
+QUESTIONS-FOR-COUNSEL-LAW の L42 と QUESTIONS-FOR-COUNSEL の L399 は、鍵が条の単位で、句が項の単位を言う偽の候補だった)。
 
 使い方:
     python3 .github/scripts/find_stale_absence.py              # 候補を並べる (候補が在れば rc=1)
@@ -480,7 +483,7 @@ def heads(text: str, snapshot: bool = False) -> list[str]:
 
 
 def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[str]] | None = None,
-         why: dict | None = None) -> list[tuple[str, str, str, str, bool]]:
+         why: dict | None = None, wins: dict | None = None) -> list[tuple[str, str, str, str, bool]]:
     r"""(行, 冊, 句, 写しの名, 行の別の所で引いているか) の list。`units` は写しの名 → 頭と見出しの行 (`heads`)。
     `why` に dict を渡すと、候補ごとに当たった鍵と、その鍵が在った所 (見出しの行・file の名なら None) を
     `(行, 冊, 句, 写しの名) → [(鍵, 見出しの行 | None)]` で書き込む (印を書く前に写しの行を開くため・2026-12-19)。
@@ -536,6 +539,12 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     []
     >>> len(scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`) and more. " + "x" * 60 + " *(Corrected 2026-12-20 on another point: `rounds/2026-other.txt`.)*\n")], n1))
     1
+
+    `wins` に dict を渡すと、候補の在る句ごとに句の節 (鍵を取った窓) を `(行, 冊, 句) → 節` で書き込む (`evidence` が項を照らすため):
+
+    >>> w = {}; _ = scan([("Q.md", "First, s 382(4)(e) still allows a waiver (no copy is kept in `rounds/`).\n")],
+    ...                  ["2026-11-30-sg-copyright-act-2021-s382-snapshot.txt"], None, None, w); w
+    {('L1', 'Q.md', 'no copy is kept in `rounds/'): 'First, s 382(4)(e) still allows a waiver ('}
 
     当たった鍵と、それが在った所 (file の名なら None・見出しの行ならその行):
 
@@ -601,6 +610,8 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                     close = [i for i in (line.find("〕", m0), line.find(")*", m0)) if i > 0]
                     if f"「{a.group(0)}」" in line[m0:min(close + [m0 + 600])]:
                         found = []
+                if wins is not None and found:
+                    wins[(label, book, a.group(0))] = win
                 if why is not None:
                     for n in found:
                         why[(label, book, a.group(0), n)] = [
@@ -611,7 +622,66 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     return out
 
 
-def evidence(why: list, text: str) -> list[str]:
+NOTE = re.compile(r"\s*(?:（注）|\(注\)|\(Note\)|Note:|\[Note)")
+SEP = re.compile(r"(?:={3,}|-{3,})")
+
+
+def section(lines: list[str], no: int) -> str:
+    r"""見出しの行 (`===== … =====`・`---- added …`・1 始まり) の節の範囲と、逐語の行数・注の行数 (見出しの行でなければ空)。
+    節は見出しから次の区切り (`=====`・`-----`) の手前まで。注は「（注）」「(Note)」「Note:」で始まる行、逐語はほかの空でない行
+    (2026-12-19・ドシエの依頼: 「見出しは在るが逐語は一部」の型 —— 11-30 の写しの [689]–[693] —— が、開く前に見える)。
+
+    >>> ls = ["===== A s.382(1) =====", '"Despite …"', "(Note) the rest is a paraphrase", "", "===== B =====", "", "----- end -----"]
+    >>> section(ls, 1), section(ls, 5), section(ls, 2)
+    ('（節は 1〜3 行目・逐語 1 行・注 1 行）', '（節は見出しだけ・逐語 0 行）', '')
+    """
+    if not re.match(r"={3,}|-{3,}\s*added", lines[no - 1]):
+        return ""
+    end = next((i for i in range(no + 1, len(lines) + 1) if SEP.match(lines[i - 1])), len(lines) + 1)
+    body = [x for x in lines[no:end - 1] if x.strip()]
+    if not body:
+        return "（節は見出しだけ・逐語 0 行）"
+    notes = sum(1 for x in body if NOTE.match(x))
+    last = max(i for i in range(no + 1, end) if lines[i - 1].strip())
+    return f"（節は {no}〜{last} 行目・逐語 {len(body) - notes} 行・注 {notes} 行）"
+
+
+def article_no(k: tuple[str, ...]) -> str | None:
+    """条の鍵の条番号 (項を照らすため)。判決・URL・仏の法典 (L131-3 の 3 は枝番) は None。
+
+    >>> article_no(("de", "urhg", "31")), article_no(("s382",)), article_no(("l131", "3")), article_no(("2026", "fca", "173"))
+    ('31', '382', None, None)
+    """
+    if kind_of(k) != "statute" or re.fullmatch(r"[lr]\d{3}", k[0]):
+        return None
+    m = re.fullmatch(r"s?(\d+[a-z]?)", k[-1])
+    return m.group(1) if m else None
+
+
+def subsections(text: str, n: str) -> set[str]:
+    r"""条 n に付いた項の集合 (「31(2)–(3)」「s 382(4)(e)」「31 条 2・3 項」「§ 31 … Absatz 5」の最初の段だけ)。「30 条の 4」の枝番は項でない。
+
+    >>> sorted(subsections("[UrhG section 31(2)–(3)](https://x/__31.html)", "31")), sorted(subsections("s 387(2) … s 382(4)(e)", "382"))
+    (['2', '3'], ['4'])
+    >>> sorted(subsections('Source: UrhG, § 31 "Einräumung von Nutzungsrechten", Absatz 5, https://x', "31")), sorted(subsections("著作権法 63 条 2・3 項", "63"))
+    (['5'], ['2', '3'])
+    >>> subsections("30 条の 4 第 1 項", "30"), subsections("Articles: s.382 heading, s.382(1), s.382(3)", "382") == {"1", "3"}
+    (set(), True)
+    """
+    t, num = text.lower(), re.escape(n.lower())
+    out: set[str] = set()
+    for m in re.finditer(rf"(?<!\d)(?<!\d\.){num}\s*(?:条\s*)?\((\w{{1,3}})\)((?:\s*[–\-‐−~〜・,、]\s*\((\w{{1,3}})\))*)", t):
+        out.add(m.group(1))
+        out.update(re.findall(r"\((\w{1,3})\)", m.group(2)))
+    for m in re.finditer(rf"(?<!\d)(?<!\d\.){num}\s*条\s*(?:第\s*)?(\d+)((?:\s*[・、〜~–\-]\s*\d+)*)\s*項", t):
+        out.add(m.group(1))
+        out.update(re.findall(r"\d+", m.group(2)))
+    for m in re.finditer(rf"§\s*{num}(?![\da-z])[^§\n]{{0,60}}?\b(?:abs\.|absatz)\s*(\d+)", t):
+        out.add(m.group(1))
+    return out
+
+
+def evidence(why: list, text: str, win: str = "") -> list[str]:
     r"""候補の下に出す行: 当たった鍵と、それが写しの何行目に在るか。file の名で当たった鍵には Articles: の行 (逐語の片の行数) も添える。
     行は物理の行で探し、本文の区切りの見出し (`===== … =====`・`---- added …`) を先に見る —— 逐語の片はその下に在る
     (gesetze-im-internet の URL も鍵 de・urhg・54 を持つので、頭の Source: の行より見出しを出す)。頭の欄の続きの行の URL は、継いだ頭
@@ -620,10 +690,24 @@ def evidence(why: list, text: str) -> list[str]:
     ...      "Articles: § 54 (1 sections below; 2 lines of verbatim passages)\n----- begin -----\n===== UrhG § 54 (Vergütungspflicht) =====\n")
     >>> for e in evidence([(("de", "urhg", "54"), None), (("url", "gesetze-im-internet.de/urhg/__54.html"), "Source: (1) Act https://…")], t):
     ...     print(e)
-    鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」に在る —— Articles: § 54 (1 sections below; 2 lines of verbatim passages)
+    鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」（節は見出しだけ・逐語 0 行）に在る —— Articles: § 54 (1 sections below; 2 lines of verbatim passages)
     鍵 url・gesetze-im-internet.de/urhg/__54.html は写しの 2 行目「https://www.gesetze-im-internet.de/urhg/__54.html」
     >>> evidence([(("s54",), None)], "Articles: s 54 (1 sections below)\n")[0]
     '鍵 s54 は写しの file の名と 1 行目「Articles: s 54 (1 sections below)」に在る'
+
+    見出しの行には節の範囲と逐語・注の行数を添える。`win` (句の節) と写しの頭と見出しが同じ条の別の項だけを言えば「項が違う」を添える
+    (候補からは外さない —— 項まで同じ写しが在るのに句が古い型を落とさない)。Articles: の行の無い写しには、Source: の欄 (続きの行を継ぐ) と
+    見出しの一覧の 1 行を足す (11-16 の UrhG 31 条の写しは Source: の続きの行と見出しだけが「Absatz 5」を言う・2026-12-19・ドシエの依頼):
+
+    >>> t = ('Source: UrhG, § 31\n        "Einräumung von Nutzungsrechten", Absatz 5,\n        https://www.gesetze-im-internet.de/urhg/__31.html\n'
+    ...      "----- begin -----\n===== § 31 UrhG, heading =====\n1. \"Einräumung\"\n\n===== § 31 Absatz 5 UrhG =====\n2. \"Sind …\"\n")
+    >>> for e in evidence([(("de", "urhg", "31"), "Source: …")], t, "[UrhG section 31(2)–(3)](https://www.gesetze-im-internet.de/urhg/__31.html)"):
+    ...     print(e)
+    鍵 de・urhg・31 は写しの 3 行目「https://www.gesetze-im-internet.de/urhg/__31.html」（項が違う: 句は 31 の (2)(3)、写しの頭と見出しは (5)）
+    Articles: の行は無い —— Source: UrhG, § 31 "Einräumung von Nutzungsrechten", Absatz 5, https://www.gesetze-im-internet.de/urhg/__31.html —— 見出し: § 31 UrhG, heading ／ § 31 Absatz 5 UrhG
+    >>> t = "Articles: s.382 heading, s.382(1), s.382(3) (3 sections below)\n----- begin -----\n===== SG s.382 heading =====\n\"Consent\"\n===== SG s.382(1) =====\n"
+    >>> evidence([(("s382",), None)], t, "s 387(2) binds … s 382(4)(e) still allows")[0]
+    '鍵 s382 は写しの file の名と 3 行目「===== SG s.382 heading =====」（節は 3〜4 行目・逐語 1 行・注 0 行）に在る —— Articles: s.382 heading, s.382(1), s.382(3) (3 sections below)（項が違う: 句は 382 の (4)、写しの頭と見出しは (1)(3)）'
     """
     out = []
     lines = text.split("\n")
@@ -637,17 +721,33 @@ def evidence(why: list, text: str) -> list[str]:
         return (next((i for i in marks if hit(lines[i - 1])), None)
                 or next((i for i, x in enumerate(lines, 1) if hit(x)), None))
 
+    hl = " ・ ".join(heads(text, True))
     for k, head in why:
         no = where(k)
         if no is None and head is not None:
             no = next((i for i, x in enumerate(lines, 1) if head[:40] in x), None)
-        at = f"{no} 行目「{lines[no - 1].strip()[:110]}」" if no else ""
+        at = f"{no} 行目「{lines[no - 1].strip()[:110]}」{section(lines, no)}" if no else ""
+        n = article_no(k)
+        w, h = (subsections(win, n), subsections(hl, n)) if win and n else (set(), set())
+        diff = (f"（項が違う: 句は {n} の ({')('.join(sorted(w))})、写しの頭と見出しは ({')('.join(sorted(h))})）"
+                if w and h and not w & h else "")
         if head is None:
             same = bool(no) and lines[no - 1].startswith("Articles:")
             out.append(f"鍵 {'・'.join(k)} は写しの file の名" + (f"と {at}" if at else "") + "に在る"
-                       + (f" —— {art}" if art and not same else ""))
+                       + (f" —— {art}" if art and not same else "") + diff)
         else:
-            out.append(f"鍵 {'・'.join(k)} は写しの " + (at or f"頭「{head[:110]}」"))
+            out.append(f"鍵 {'・'.join(k)} は写しの " + (at or f"頭「{head[:110]}」") + diff)
+    if why and not art:
+        i0 = next((i for i, x in enumerate(lines) if x.startswith("Source:")), None)
+        j = i0 + 1 if i0 is not None else 0
+        while i0 is not None and j < len(lines) and re.match(r"\s+\S", lines[j]):
+            j += 1
+        src = " ".join(x.strip() for x in lines[i0:j]) if i0 is not None else ""
+        hd = [x.strip("= ").strip() for x in lines if re.match(r"={3,}\s*\S", x)]
+        bits = ([re.sub(r"\s+", " ", src)[:220]] if src else []) + (
+            ["見出し: " + " ／ ".join(hd[:6]) + (f" ほか {len(hd) - 6}" if len(hd) > 6 else "")] if hd else [])
+        if bits:
+            out.append("Articles: の行は無い —— " + " —— ".join(bits))
     return out
 
 
@@ -674,10 +774,12 @@ def main(argv: list[str]) -> int:
     names = [p.name for p in paths]
     units = {p.name: heads(p.read_text(encoding="utf-8", errors="replace"), p.name.endswith("-snapshot.txt")) for p in paths}
     why: dict = {}
-    found = scan(books, names, units, why)
+    wins: dict = {}
+    found = scan(books, names, units, why, wins)
     for lh, book, phrase, name, cited in found:
         print(f"{lh} ({book}): 「{phrase}」 → rounds/{name} ({'行の別の所で引いている' if cited else '行は引いていない'})")
-        for e in evidence(why.get((lh, book, phrase, name), []), (lic / "rounds" / name).read_text(encoding="utf-8", errors="replace")):
+        for e in evidence(why.get((lh, book, phrase, name), []), (lic / "rounds" / name).read_text(encoding="utf-8", errors="replace"),
+                          wins.get((lh, book, phrase), "")):
             print(f"    {e}")
     print(f"# 冊 {len(books)}・写し {len(names)} 本・候補 {len(found)} (句 {len({(x[0], x[1], x[2]) for x in found})})")
     if found:

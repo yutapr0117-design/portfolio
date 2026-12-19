@@ -17,14 +17,32 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (台帳の本冊と分冊) / LICE
 
 ## How
 
-`python3 .github/scripts/find_stale_absence.py` —— 候補を並べ、候補が在れば rc=1。`--self-test` は doctest 85 件。
+`python3 .github/scripts/find_stale_absence.py` —— 候補を並べ、候補が在れば rc=1。`--self-test` は doctest 96 件。
 
 候補ごとに、当たった鍵と、それが写しの何行目に在るかを下に出す。本文の区切りの見出し（`===== … =====`）を先に探すのは、逐語の片がその下に在るからである。file の名で当たった鍵には、頭の `Articles:` の行（逐語の片の行数）を添える。最後に「印を書く前に写しの該当の行を開き、句の言う物を写しが逐語で持つかを確かめる」の 1 行を出す。これは 2026-12-19 のドシエの依頼による。ドシエの PR 9242 と機械層の便が、在りかを file の名と要約だけで書いて読み違えた（11-30 の写しの「[689]–[693] の逐語 3 行」は、判決の語が [692] の 1 行だけだった）。出力の例:
 
 ```
 L626 (ACD-1.6-SECOND-CLARITY-TRIAL.md): 「写しは無い」 → rounds/2026-12-07-jp-minpo-255-264-…-snapshot.txt (行は引いていない)
-    鍵 jp・minpo・255 は写しの file の名と 14 行目「===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====」に在る —— Articles: 第二百五十五条, 第二百六十四条 (2 sections below; 2 lines of verbatim passages, 3 note lines)
+    鍵 jp・minpo・255 は写しの file の名と 14 行目「===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====」（節は 14〜15 行目・逐語 1 行・注 0 行）に在る —— Articles: 第二百五十五条, 第二百六十四条 (2 sections below; 2 lines of verbatim passages, 3 note lines)
 ```
+
+2026-12-19 のドシエの依頼（#9276 の出し方を pr9276 で照らした便）から、次の 3 つも出す。
+
+- 見出しの行には、節の範囲（見出しから次の区切り `=====`・`-----` の手前まで）と、その節の逐語の行数・注の行数を添える（「（節は 14〜15 行目・逐語 1 行・注 0 行）」）。注は「（注）」「(Note)」「Note:」で始まる行。「見出しは在るが逐語は一部」の型（11-30 の写しの [689]–[693]）が、開く前に見える。
+- 句の節と、写しの頭・見出しが、同じ条の別の項だけを言えば「（項が違う: 句は 31 の (2)(3)、写しの頭と見出しは (5)）」を添える。項は「31(2)–(3)」「s 382(4)(e)」「31 条 2・3 項」「§ 31 … Absatz 5」の最初の段だけを読み、「30 条の 4」の枝番は項と読まない。候補からは外さない。外すと、項まで同じ写しが在るのに句が古い型を落とす。
+- `Articles:` の行の無い写し（2026-12-19 に `-snapshot.txt` 263 本のうち 66 本）には、`Source:` の欄（続きの字下げの行を継ぐ）と見出しの一覧の 1 行を足す。
+
+依頼の材料は 2 つの偽の候補で、どちらも鍵が条の単位で、句が項の単位を言う型だった。QUESTIONS-FOR-COUNSEL-LAW の L42 は、句が UrhG 31 条 2・3 項を言い、11-16 の写しは 5 項だけを持つ（Articles の行が無く、`Source:` の続きの行と見出しだけが「Absatz 5」を言う）。QUESTIONS-FOR-COUNSEL の L399 は、句が s 387(2) と s 382(4)(e) を言い、写しの Articles は「s.382 heading, s.382(1), s.382(3)」。この 2 つは今の版で次のように出る（ドシエの #9280 の前の main）:
+
+```
+L42 (QUESTIONS-FOR-COUNSEL-LAW.md): 「no copy in `rounds/」 → rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt (行は引いていない)
+    鍵 de・urhg・31 は写しの 3 行目「https://www.gesetze-im-internet.de/urhg/__31.html (Bundesministerium der Justiz / juris)」（項が違う: 句は 31 の (2)(3)、写しの頭と見出しは (5)）
+    Articles: の行は無い —— Source: Gesetz über Urheberrecht … § 31 "Einräumung von Nutzungsrechten", Absatz 5, https://… —— 見出し: § 31 UrhG, heading, as reported ／ § 31 Absatz 5 UrhG, as reported
+L399 (QUESTIONS-FOR-COUNSEL.md): 「no copy is kept in `rounds/」 → rounds/2026-11-30-sg-copyright-act-2021-s382-moral-rights-waiver-snapshot.txt (行は引いていない)
+    鍵 s382 は写しの file の名と 13 行目「===== Singapore Copyright Act 2021 s.382 heading =====」（節は 13〜14 行目・逐語 1 行・注 0 行）に在る —— Articles: s.382 heading, s.382(1), s.382(3) (…)（項が違う: 句は 382 の (4)、写しの頭と見出しは (1)(3)）
+```
+
+出し方の 7 つの読み（節の範囲・Absatz・項の違い・Articles の無い写しの行・scan が句の節を渡す・和文の項・枝番を項と読まない）を 1 つずつ外す mutation は、どれも名指した関数（`section`・`subsections`・`evidence`・`scan`）の doctest で落ちる。節の範囲を外す mutation は、`add_law_snapshot.py --self-test` の `stale_phrases` の doctest でも落ちる（2026-12-19）。
 
 - 句の直前の 1 節から、法源の鍵を取る。「。」「**」「|」で切り、遡るのは表の行で 160 字、和文の散文で 400 字まで。英文の句は 300 字まで遡り、「|」「**」だけで切る。続く引用の行（`> `）は 1 行につなぐ（英文の句が 2 行に割れる）。
 - 句の直後が「:」のときと、句が見出しの括弧の中にあるときは、後ろの 1 節も読む。

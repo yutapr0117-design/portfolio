@@ -294,11 +294,11 @@ def stale_phrases(name: str, text: str, books: list[tuple[str, str]]) -> list[st
 
     >>> head = ("Source: https://www.gesetze-im-internet.de/urhg/__54.html\nLaw: Urheberrechtsgesetz (UrhG)\n"
     ...         "Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)\n----- begin fetched passages -----\n"
-    ...         "===== UrhG § 54 (Vergütungspflicht) =====\n")
+    ...         "===== UrhG § 54 (Vergütungspflicht) =====\n\"Lässt die Art eines Werkes erwarten, …\"\n")
     >>> for x in stale_phrases("2026-12-19-de-urhg-54-snapshot.txt", head, [("J.md", "独の UrhG 54 条の写しは rounds/ に無い。\n")]):
     ...     print(x)
     L1 (J.md): 「写しは rounds/ に無い」 (行は引いていない)
-        鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」に在る —— Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)
+        鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」（節は 5〜6 行目・逐語 1 行・注 0 行）に在る —— Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)
     >>> stale_phrases("2026-12-19-de-urhg-54-snapshot.txt", head, [("J.md", "UrhG 54 条の写しは無い〔2026-12-19 補い: 在る〕。\n")])
     []
 
@@ -306,14 +306,15 @@ def stale_phrases(name: str, text: str, books: list[tuple[str, str]]) -> list[st
 
     >>> jp = "Law: 民法\n----- begin fetched passages -----\n===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====\n"
     >>> stale_phrases("2026-12-19-jp-co-ownership-share-waiver-snapshot.txt", jp, [("T.md", "日本では民法 255 条 —— 写しは無い。\n")])[1]
-    '    鍵 jp・minpo・255 は写しの 3 行目「===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====」'
+    '    鍵 jp・minpo・255 は写しの 3 行目「===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====」（節は見出しだけ・逐語 0 行）'
     """
     import find_stale_absence as fsa
     why: dict = {}
+    wins: dict = {}
     out = []
-    for lh, book, phrase, _, cited in fsa.scan(books, [name], {name: fsa.heads(text, True)}, why):
+    for lh, book, phrase, _, cited in fsa.scan(books, [name], {name: fsa.heads(text, True)}, why, wins):
         out.append(f"{lh} ({book}): 「{phrase}」 ({'行の別の所で既にこの写しを引いている' if cited else '行は引いていない'})")
-        out.extend(f"    {e}" for e in fsa.evidence(why.get((lh, book, phrase, name), []), text))
+        out.extend(f"    {e}" for e in fsa.evidence(why.get((lh, book, phrase, name), []), text, wins.get((lh, book, phrase), "")))
     return out
 
 
