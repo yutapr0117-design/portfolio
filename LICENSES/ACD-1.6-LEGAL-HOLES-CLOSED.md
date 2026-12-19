@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
-last-updated: 2026-12-20
+last-updated: 2026-12-19
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語・範囲の規律・読みの段はそこに)
 ---
