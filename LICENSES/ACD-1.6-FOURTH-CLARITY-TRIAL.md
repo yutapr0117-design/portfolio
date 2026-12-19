@@ -289,7 +289,7 @@ canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそち�
 
 **見直し（議題 113・ドシエの反例と機械層の測り・2026-12-13）**: (a) の語は席 3 の形 *"a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches"*（各 +12・計 +24）。7.2⇄7.5 の片落ち 0（機械層）。(b) 出願の段は上限（議題 114）の余白に入らないので、この議題では足さない —— LH-117 は errata で開示する側（逆側: 出願中の譲渡 1 つで特許の許諾を外せる読みが残る）。
 
-**採掘の条件（議題 113 の票・c1・2026-12-13）**: (b)（出願の段・LH-117）を errata で開示するときは、法源を書き分ける —— EPC 71〜74 条（出願の移転・実施許諾・準拠法 —— `rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt`）と 35 U.S.C. 154 条 (d)（公開された出願の仮の権利 —— `rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt`）は写しが在り、日本の特許法（65 条の補償金の請求）は e-Gov の権限で閉じていて写しが無い。
+**採掘の条件（議題 113 の票・c1・2026-12-13）**: (b)（出願の段・LH-117）を errata で開示するときは、法源を書き分ける —— EPC 71〜74 条（出願の移転・実施許諾・準拠法 —— `rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt`）と 35 U.S.C. 154 条 (d)（公開された出願の仮の権利 —— `rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt`）は写しが在り、日本の特許法（65 条の補償金の請求）は e-Gov の権限で閉じていて写しが無い〔2026-12-19 補い（本文・機械層の find_stale_absence）: 翌日の 2026-12-14 から写しは在る —— e-Gov の法令 API 第 2 版で取った `rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt`（65 条 1 項）と `rounds/2026-12-14-jp-tokkyoho-65-2-3-34-2-e-gov-api-v2-snapshot.txt`（65 条 2 項・3 項）。どちらも条の一部の項だけを写す（各段の注のとおり）〕。
 
 **採否（合議・議題 113）**: (a) を採った（語数は CHANGELIST の主表）。(b)（出願の段・LH-117）は語数の上限（議題 114）に入らないので errata で開示する。
 
