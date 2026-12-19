@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-08
+last-updated: 2026-12-19
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -305,7 +305,7 @@ census の `unquoted-decider`（候補の外の会話のうち、決める側の
 
 **逆側。** Tzeng 氏の文は ACD の型に正面から当たり、CC と FSF の採用という条件は ACD に満たせない。ACD が答えられるのは、CC0 が特許の留保で OSI の一覧に無いという事実と、§8 の明示の特許許諾だけである。Mitchell 氏の文の有利な半分（すべての知的財産を名指す）は、不利な半分（簡潔でない）と対になる。
 
-**この節が establish しないこと。** これらの参加者の読みが決める側に採られたか。Chestek 氏の問いが AI の開示への否定的な評価か（問いの形で、評価は書かれていない）。献呈の語に当たる 385 通のうち読んでいない 245 通に、ACD に当たる文が無いこと。Schoen 氏 2000 の「OSI はパブリックドメインのコードをオープンソースとして受け入れてきた」が当時の扱いだったか。
+**この節が establish しないこと。** これらの参加者の読みが決める側に採られたか。Chestek 氏の問いが AI の開示への否定的な評価か（問いの形で、評価は書かれていない）。献呈の語に当たる 385 通のうち読んでいない 245 通に、ACD に当たる文が無いこと〔2026-12-19 補い（採掘）: 母集団を census の道具の関数で作り直し（350 通）、献呈の語と ACD の特徴の語が同じ段落に在る 130 通の段落を全数読んだ。新しい材料は Creative Commons の法務責任者 Diane Peters 氏の 2017 年の 2 通（献呈は作品そのものに効き、予備の許諾は表現を再利用する誰にでも及ぶ・§1.560）だった。ほかは、ドシエが別の人の文で既に持つ論の言い直しだった。語の共起で選んだ限りは §1.560 に書いた〕。Schoen 氏 2000 の「OSI はパブリックドメインのコードをオープンソースとして受け入れてきた」が当時の扱いだったか。
 
 **反映**: B10（Tzeng 氏 2012 の「別の献呈と予備の許諾は増殖」を不利な側の先頭に、逆側に CC0 の特許の留保と §8・cd へ）/ B4（Moen 氏 2012・Hickey 氏 2020 の「予備の許諾がライセンスにする」を `board-decisions.md` §8.1 の段の有利な側に・cd へ）/ B14（Chestek 氏 2025 の PUWL の ChatGPT の文への問いと、ACD が開示を本文の外に置くこと・cd へ）/ against #321（Moen 氏 2012-01-03 の Unlicense の否認の段への批判を同じ論点の補強として・cd へ）。本文は変えない。
 
