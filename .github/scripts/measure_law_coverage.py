@@ -261,7 +261,7 @@ def ledger_cited() -> dict[str, set[tuple[str, str]]]:
 
     2026-12-09 (統合・ドシエ): 12-04 以降の束 L の写しの多くはヘッダに 1.6 の条を名乗り、台帳の法源の欄から引かれている。この数えは
     §18・jurisdictions・§19 だけを見て台帳を見ていなかったので、list_open_items の「当てていない」が条ごとに 183 件ふくらんでいた。
-    2026-12-20 (採掘の問い・機械層): 「一次の法源」の欄だけでなく行の全部の欄を読む。写しを隙と案の欄で引いて読む行 (LH-136 の
+    2026-12-19 (採掘の問い・機械層): 「一次の法源」の欄だけでなく行の全部の欄を読む。写しを隙と案の欄で引いて読む行 (LH-136 の
     BGB 184 条・12-18 の写し) も、その行の条の読みに当てている。"""
     from _lib_legal_holes import rows
     out: dict[str, set[tuple[str, str]]] = {}
@@ -289,7 +289,7 @@ def reading_records() -> list[Path]:
 def cited_without_target_clause() -> set[str]:
     """読みの記録の冊が名を引く写しの集合 (提出対象の条の番号が付くかを問わない)。
 
-    2026-12-20 (採掘の問い・機械層): list_open_items の「法令の写しが条に当たっていない」に、引かれているのに数えに入らない写しが 10 本
+    2026-12-19 (採掘の問い・機械層): list_open_items の「法令の写しが条に当たっていない」に、引かれているのに数えに入らない写しが 10 本
     在った —— 逐条リファレンスの草案 (ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) だけが引く 5 本と、jurisdictions の段が 1.6 の番号だけで引く 4 本
     (段の「1.6 草案 §x.y」は台帳の番号でないので数えない・ledger_numbers)。ヘッダが 1.6 の条を名乗り、1.4 への対応表
     (CLAUSE-MAP-1.4-1.6) が無いので、提出対象の条に写せない。どこからも引かれない写しと分けて出すために、引かれたことだけを返す。"""
@@ -304,7 +304,7 @@ def cited_without_target_clause() -> set[str]:
 def fully_withdrawn(snapshot: Path) -> bool:
     """ヘッダが宣言した条 (ヘッダの版の番号) を、mirror の「当てる条の取り下げ」が全部外したか。
 
-    2026-12-20 (採掘の問い): ヘッダの版が提出対象と違い対応表も無い写しは、取り下げを書いても提出対象の条の集合が初めから空なので、
+    2026-12-19 (採掘の問い): ヘッダの版が提出対象と違い対応表も無い写しは、取り下げを書いても提出対象の条の集合が初めから空なので、
     「条に当たっていない」から外れなかった。採らないと決めた写し (EU 営業秘密指令・PR 8480 を閉じた統合のコメント) は、ヘッダの版の
     番号で取り下げが全部の条を覆えば、決まったものとして一覧に出さない。"""
     a = applied_to(snapshot.read_text(encoding="utf-8")[:2000], submission_target_version(L))
@@ -459,7 +459,7 @@ def main(argv: list[str]) -> int:
                 unique.write_text(f"- §2.5（ACD-1.0 では §2.3） | {name}\n", encoding="utf-8")
                 if not unapplied():
                     raise SystemExit("self-test failed: UNIQUE-READING counted a different version inside parentheses")
-                # 2026-12-20: 1.6 の条だけを名乗り対応表の無い写し —— 逐条リファレンスが引けば「引かれている」、取り下げが全部の条を覆えば決まったもの、
+                # 2026-12-19: 1.6 の条だけを名乗り対応表の無い写し —— 逐条リファレンスが引けば「引かれている」、取り下げが全部の条を覆えば決まったもの、
                 #   台帳の行が法源の欄の外 (案の欄) で引いても台帳が引いたと数える
                 n6 = "2026-12-20-test6-snapshot.txt"
                 (lic / "rounds" / n6).write_text("Applied to: ACD-1.6 draft Sections 5.6\n", encoding="utf-8")
