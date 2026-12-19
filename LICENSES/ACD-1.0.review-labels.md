@@ -148,7 +148,7 @@ significantly reduce the risk of a return to vanity license proliferation"* と�
 **⚠ 逆側を同じ重さで**: **steward を本文に置く承認済みライセンスもある。**
 [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/) §10.1 は Mozilla Foundation を steward とし、
 新版の公表権限を定める。§10.3 は改名等を条件に他者の改変版も許す。**ACD との比較は、
-本文内か外かではなく、誰がどの名称で何を公表できるかに当てる**（2026-12-01 に別の AI が mozilla.org の本文を読んだと書く・我々は写しを持たない。同旨は `ACD-1.1-SELF-AUDIT-2.md` の表）。
+本文内か外かではなく、誰がどの名称で何を公表できるかに当てる**（2026-12-01 に別の AI が mozilla.org の本文を読んだと書く・我々は写しを持たない〔2026-12-19 補い（採掘）: 10.1 と 10.3 の文は、OSI に提出された本文の写しが 2026-12-04 から在る —— [`rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt`](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L430-L450)（Karl Fogel 氏が 2011-12 に license-review へ送った通が、本文を引用で持つ）。10.1 は *"Mozilla Foundation is the license steward."*、10.3 は *"modified version of this License if you rename the license and remove"* … と書き、この段の要約と合う。これは提出の時点の本文で、mozilla.org の現行の頁とも SPDX の本文とも照らしていない〕。同旨は `ACD-1.1-SELF-AUDIT-2.md` の表）。
 **MIT / 0BSD / Unlicense は steward を本文に持たない。** そして**書いた理由は E14**
 ——識別子が固定テキストを指し続けることを、登録簿が引き受けるまでのあいだ本文で保つためで、
 `ACD-1.1-CHANGELIST.md` §2.6 はそれを「**登録されるまでの橋**」と呼んでいる。
