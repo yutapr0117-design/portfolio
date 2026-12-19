@@ -110,6 +110,7 @@ import re
 from _lib_applied_license import applied_acd_match
 from _lib_dossier import AGAINST_FILES, errata_text  # register (against) の file の一覧は 1 か所
 import json
+import os
 import subprocess
 import datetime as _dt461
 
@@ -318,6 +319,11 @@ def run(ctx):
     # 毎回 stale と報告されていた (実例: gap-census.md 申告 09-25 / 実際の最終 commit 09-25 が CI では
     # 「11-02・38 日」)。誤報しか出せない環境では測らず、**測っていないことを OK 行で明示する**。
     # 完全な履歴を持つローカルの `npm run verify` (CLAUDE.md §5 で毎増分必須) が実際に測る。
+    #
+    # **git の日付は UTC の日で取る (2026-12-19)。** 初めは `--date=short` で、作者の手元の時刻 (+09:00) の日を
+    # 取っていた。日付を書く規律は `date -u` で、touch_last_updated.py もそれに合わせて UTC の今日を書く。
+    # 手元の日のままだと、JST の 0〜9 時の commit は UTC の明日に数えられ、申告との差が 1 日ずれる
+    # (統合とドシエの指摘・#9249 で touch が UTC の明日 12-20 を書いた)。
     _lu461 = []
     _lic461 = ROOT / "LICENSES"
     try:
@@ -333,8 +339,9 @@ def run(ctx):
                 continue
             try:
                 _git461 = subprocess.run(
-                    ["git", "log", "-1", "--format=%ad", "--date=short", "--", str(_f461)],
-                    capture_output=True, text=True, cwd=str(ROOT), timeout=20).stdout.strip()
+                    ["git", "log", "-1", "--format=%ad", "--date=format-local:%Y-%m-%d", "--", str(_f461)],
+                    capture_output=True, text=True, cwd=str(ROOT), timeout=20,
+                    env={**os.environ, "TZ": "UTC"}).stdout.strip()
             except Exception:
                 continue
             if not _git461:

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/touch_last_updated.py
 audience: ai, human, auditors
-last-updated: 2026-12-18
+last-updated: 2026-12-19
 canonical-ref: .github/scripts/checks_license_dossier.py (Check 461b) / .github/scripts/safe_merge.py (日付の行だけの衝突)
 ---
 
@@ -21,7 +21,7 @@ branch が書き換えた `LICENSES/*.md`（直下だけ・Check 461b の範囲�
 
 ## Constraints
 
-当てる冊は、base との merge-base から HEAD までの差と、まだ commit していない差（staged を含む）。日付の既定は手元の今日（461b は git の %ad と比べ、それも手元の時刻）。
+当てる冊は、base との merge-base から HEAD までの差と、まだ commit していない差（staged を含む）。日付の既定は UTC の今日（461b も git の日付を UTC の日で取る・2026-12-19 から。それまでは両方とも手元の時刻で、JST の 0〜9 時には UTC の明日を書いていた）。
 
 ## Change impact
 
