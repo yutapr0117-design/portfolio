@@ -176,7 +176,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §4.2（T315） | 別の読み: 約束・同意・放棄に承諾の道が無い | 一意 | 根拠: *"any licence, consent, waiver or covenant here to arise or bind"*（議題 123 で詰めた語・効果は同じ） —— *surrender* は列に入れない（公有にする一方の行為を申込みと読ませない）
 - §2.3（T317・T318） | 別の読み: (a) と (b) の両方を要する／所有するが支配しない請求項に許諾が届く | 一意 | 根拠: *"; or (b)"*・*"The licence reaches only a Patent Claim that the Dedicator controls"*
 - §6.1（T319） | 別の読み: 支配だけの請求項の持ち主が 6.1 を盾にする | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"* —— 2.5(b) は持ち主の権利に触れないので名指さない
-- §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）
+- §1.6（T320） | 別の読み: 手放した後の権利は Covered Right でなく、2.5(a)・7.2(b) の外 | 一意 | 根拠: *"A right that is a Covered Right when the Dedicator applies this Dedication or at any later time remains one after the Dedicator ceases to hold it"* —— 2.1 の放棄は譲受人の手で新しく効かない（献呈者が持つ時に効く）。逆側（法の層・2026-12-19 補記・Gemini）: 上流の許諾に基づく権利が終了した後の再許諾の存続や、追認前の処分・強制執行・倒産管財人の行為の効力（独 BGB 184 条 2 項・UrhG 35 条 1 項、写し `rounds/2026-12-18-de-bgb-184-urhg-35-consent-retroactivity-snapshot.txt`・LH-136）は §6.1 の通り各法の層に委ねられ、本文の語は上流の所有者を縛らない（同写しは WebFetch の逐語の片でありバイトコピーではない）
 - §10.2（T321） | 別の読み: 代理人の置いた通知が範囲の規則の外 | 一意 | 根拠: *"placed by a Dedicator, or another with the Dedicator's authority"*（T365 の前の語）
 - §1.7（T322） | 別の読み: 適用の時に譲った請求項は「手放した後も Patent Claim」に入らない | 一意 | 根拠: *"when the Dedicator applies this Dedication or at any later time remains a Patent Claim"*
 - §1.3（T323） | 別の読み: 承継人が承継した物について献呈者になる | 一意 | 根拠: *"makes no person a Dedicator; Section 7.2 states how such a person is bound"*
@@ -338,5 +338,5 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.32 2.2 末の時点（議題 130・T443・本文 26cfb7）
 
-- §2.2（T443） | 別の読み: 時を並べた *or* を「どの時点でも許諾できるもの」（積）と読む（全称の語 *at every time* が無いので立たない —— 統合の反例・同じ組み立ての 1.7 も和で読まれてきた）／後の時点で許諾できるようになったものが、最初から届いていたと読む（遡及 —— 語は何に届くかを定め、いつから届くかを定めない。同じ構造の 1.7 と共有する既存の割れで、開示に残す —— ドシエ）／後の義務で届く範囲が縮む（最初の時点で許諾できたものは残るので立たない —— T425 の塞ぎは保たれる） | 一意（遡及の点は開示） | 根拠: *"when Section 2.2 first reaches that right or at any later time, the Dedicator may grant"*
+- §2.2（T443） | 別の読み: 時を並べた *or* を「どの時点でも許諾できるもの」（積）と読む（全称の語 *at every time* が無いので立たない —— 統合の反例・同じ組み立ての 1.7 も和で読まれてきた）／後の時点で許諾できるようになったものが、最初から届いていたと読む（遡及 —— 語は何に届くかを定め、いつから届くかを定めない。同じ構造の 1.7 と共有する既存の割れで、開示に残す —— ドシエ）／後の義務で届く範囲が縮む（最初の時点で許諾できたものは残るので立たない —— T425 の塞ぎは保たれる） | 一意（遡及の点は開示） | 根拠: *"when Section 2.2 first reaches that right or at any later time, the Dedicator may grant"*。独法での一次法源（2026-12-19 補記・Gemini・LH-136）: `rounds/2026-12-18-de-bgb-184-urhg-35-consent-retroactivity-snapshot.txt` —— 排他的利用権者による再許諾には原則として著作者の同意を要する（UrhG 35 条 1 項 1 文・例外は著作者の利益管理目的のみの 2 文）が、事後の追認（*Genehmigung*）は別段の定めがない限り法律行為の時点へ遡及する（BGB 184 条 1 項・有利）。逆側: 追認前に追認者・強制執行・倒産管財人が行った処分は遡及効で無効とならず（BGB 184 条 2 項）、遡及の有無と限界は各国の法に委ねられる（同写しは WebFetch の逐語の片でありバイトコピーではない）
 
