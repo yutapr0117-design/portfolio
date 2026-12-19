@@ -541,3 +541,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-18 | ドイツ連邦法務省 gesetze-im-internet.de | **観測（BGB 184 条・UrhG 35 条・WebFetch の逐語の片で、バイト単位の写しではない・片は 125 字で切れる）** | `2026-12-18-de-bgb-184-urhg-35-consent-retroactivity-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
+| 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |
