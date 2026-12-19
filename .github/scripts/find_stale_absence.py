@@ -37,7 +37,8 @@ McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。�
 「補い」(PR 9242 の LH-114) の両方が在る)。表の行でない散文では、句の後の最も近い日付つきの印の後 600 字にその写しの名が在れば
 数えない (ドシエの PR 9253: 古い文を残し、段落の末の *(Corrected 2026-12-19: …)* に写しの名を書く形)。表の行 (台帳) には当てない ——
 1 行に句と印が幾つも並び、後ろの句の印が前の句まで消す。句の直後 150 字がその写しの名を引けば、句はその場で直されているので数えない
-(「判決の原文はまだ取得できていない —— 2026-11-30 に取得した（`rounds/…`）」)。
+(「判決の原文はまだ取得できていない —— 2026-11-30 に取得した（`rounds/…`）」)。句の後の最も近い印が句の文を「」で引けば
+(「見出しの「条文は未取得」は 11-16 の記録」・ドシエの PR 9261)、印はその句を扱っているので、写しの名を書かない印でも数えない。
 
 **限り**: 候補であって判定ではない。写しの本文の逐語には当てない (行で折り返した引用を照らすのは verify_dossier_quotations の側 ——
 採掘の 3 つ目の材料、review-readings §1.191 の GPL 3.0 §2 の文)。句が指すのが別の条のこともある (LH-114 の「101 条の写しは無い」は 1201 条の写しの名に当たる ——
@@ -348,6 +349,11 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い。" + "x" * 160 + "`2026-11-19-us-17-usc-101-snapshot.txt` |\n")], names)[0][4]
     True
 
+    句の後の最も近い印が句の文を「」で引けば、印はその句を扱っている (写しの名を書かなくても):
+
+    >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い。" + "x" * 160 + "〔2026-12-19 注: 「写しは無い」は 11-16 の記録〕 |\n")], names)
+    []
+
     句の直後 150 字が写しの名を引けば、句はその場で直されている:
 
     >>> scan([("B", "| LH-9 | 17 U.S.C. 101 の写しは無い —— 後に取った（`2026-11-19-us-17-usc-101-snapshot.txt`） |\n")], names)
@@ -422,6 +428,13 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                 near = re.search(DATED, line[a.end():])
                 if near and not line.startswith("|"):
                     found = [n for n in found if n not in line[a.end() + near.start():a.end() + near.start() + 600]]
+                # 句の後の最も近い印が句の文そのものを引けば (「見出しの「条文は未取得」は 11-16 の記録。同じ写しは …」・ドシエの PR 9261 の
+                #   jurisdictions L104)、印はその句を扱っている —— 写しの名を書かない印でも数えない (表の行にも当てる: 句の文で名指すので、別の句の印と混ざらない)
+                if near:
+                    m0 = a.end() + near.start()
+                    close = [i for i in (line.find("〕", m0), line.find(")*", m0)) if i > 0]
+                    if f"「{a.group(0)}」" in line[m0:min(close + [m0 + 600])]:
+                        found = []
                 out.extend((label, book, a.group(0), n, n in line) for n in found)
     return out
 
