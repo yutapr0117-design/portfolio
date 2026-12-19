@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-09
+last-updated: 2026-12-19
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この文書の元) / LICENSES/ACD-1.0.against.md (#170 外から届いた法源)
 ---
 
@@ -50,7 +50,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この
 | **17 U.S.C. §1202** | Cornell LII | ✅ 逐語 |
 | **11 U.S.C. §365(n)** | Cornell LII | ✅ 逐語 |
 | **消費者契約法 8 条** | e-Gov 法令 API（412AC0000000061）| ✅ 逐語 |
-| **UrhG 44b 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`） / UrhG 60d 条**（Kneschke の争点）| gesetze-im-internet.de | ✅ **条文は逐語。判決本文は未取得**（openjur が captcha）|
+| **UrhG 44b 条（`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`） / UrhG 60d 条**（Kneschke の争点）| gesetze-im-internet.de | ✅ **条文は逐語。判決本文は未取得**（openjur が captcha）。**2026-12-19 追記**: 控訴審の判決は、2026-12-01 に AI（ChatGPT）が第三者の再掲 2 つを照合した（下の §9a (9)）。2026-12-19 には Open Legal Data の再掲から主文と Rn. 71 を `rounds/2026-12-19-de-olg-hamburg-5-u-104-24-kneschke-tenor-rn71-snapshot.txt` に置いた。裁判所の公式の全文は未取得のまま |
 | **HansOLG 5 U 104/24**（Kneschke 控訴審・2025-12-10）| justiz.hamburg.de の press release | ⚠ **裁判所自身の発表は逐語。判決本文ではない**（下の §9a (9)）|
 | **Jaffé v. Samsung**（Qimonda 控訴審・4th Cir. 2013-12-03）| ca4.uscourts.gov の公刊判決 PDF | ✅ **判決本文を全文（64,760 文字）**（下の §9a (10)）|
 | **CPI L121-4 / L121-7**（droit de retrait）| Légifrance LEGIARTI000006278894 / LEGIARTI000006278899 | ✅ **2026-11-08 に逐語**（L121-4 は断片を繋いだもの・下の §9a (11)）|

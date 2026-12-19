@@ -539,5 +539,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-18 | 台湾 法務部 全国法規資料庫 | **観測（台湾著作権法 17・18・21 条・英訳・WebFetch の逐語の片で、バイト単位の写しではない・片は 125 字で切れる）** | `2026-12-18-tw-copyright-act-17-18-21-moral-rights-snapshot.txt` |
 | 2026-12-18 | 台湾 法務部 全国法規資料庫 | **観測（台湾著作権法 15・16・18・21 条・全国法規資料庫の中国語と英訳・WebFetch の逐語の片で、バイト単位の写しではない・17・18・21 条の英訳の写しを補う）** | `2026-12-18-tw-copyright-act-15-16-18-21-chinese-text-snapshot.txt` |
 | 2026-12-18 | ドイツ連邦法務省 gesetze-im-internet.de | **観測（BGB 184 条・UrhG 35 条・WebFetch の逐語の片で、バイト単位の写しではない・片は 125 字で切れる）** | `2026-12-18-de-bgb-184-urhg-35-consent-retroactivity-snapshot.txt` |
+| 2026-12-19 | Open Legal Data（第三者の再掲） | **観測（Kneschke 控訴審の判決の第三者による再掲・主文と Rn. 71 だけ・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-19-de-olg-hamburg-5-u-104-24-kneschke-tenor-rn71-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
