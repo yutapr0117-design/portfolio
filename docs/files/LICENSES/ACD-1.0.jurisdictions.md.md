@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-05
+last-updated: 2026-12-20
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の姿勢) / LICENSES/READY-TO-SUBMIT.md (残る弱点 1 = 法的レビュー未了)
 ---
 
@@ -11,7 +11,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LIC
 
 **「あなたの国では効かないのでは」への答えの地図。** 法域ごとに 3 段で書く ―― **問い** / **本文の手当て（条番号）** / **確立していないこと**。
 
-収録: 全法域に共通する構造（5 層の受け皿）/ 日本 / ドイツ / フランス / 米国 / EU / 英国 / オーストラリア / 本書の限界。§9（外から届いた法源）と §9a（原典の読み）は 2026-11-16 に `ACD-1.0.jurisdictions-sources.md` へ分けた。§8a（カナダ）は 2026-12-03 に `ACD-1.0.jurisdictions-2.md` へ無改変で分けた（byte の advisory）。下の記録の「§8a」はその冊の節を指す。 §8 のメキシコ・アルゼンチン・コロンビア・ウクライナの 4 段は 2026-12-04 に同じ冊の §8b へ無改変で移した（Check 495）。
+収録: 全法域に共通する構造（5 層の受け皿）/ 日本 / ドイツ / フランス / 米国 / EU / 英国 / オーストラリア / 本書の限界。§9（外から届いた法源）と §9a（原典の読み）は 2026-11-16 に `ACD-1.0.jurisdictions-sources.md` へ分けた。§8a（カナダ）は 2026-12-03 に `ACD-1.0.jurisdictions-2.md` へ無改変で分けた（byte の advisory）。下の記録の「§8a」はその冊の節を指す。 §8 のメキシコ・アルゼンチン・コロンビア・ウクライナの 4 段は 2026-12-04 に同じ冊の §8b へ無改変で移した（Check 495）。 ドイツの §3 は 2026-12-09 に 2 冊目へ移した。2026-12-19 に、2 冊目が byte の advisory（180,000）を越えたので、§8a・§8b・日本の §2d・§2f を `ACD-1.0.jurisdictions-3.md` へ無改変で移した。ドイツの §3 は 2 冊目に残る。下の記録の「§8a」は、いまは 3 冊目の節を指す。
 
 ## Why
 
