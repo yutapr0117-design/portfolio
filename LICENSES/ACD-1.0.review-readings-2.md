@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-2.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-19
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md (§1.164〜§1.217) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.against.md
 ---
@@ -161,7 +161,7 @@ portfolio-1c の依頼（1.4 草案の §16.4 の名前と識別子の規律、�
 
 **逆側。** 先例の MPL・CPL・EPL の Steward は大きな組織（Mozilla・IBM・Eclipse）で、ACD の Steward は個人である（B12）。譲渡の形が在っても、譲る相手がいるかは別の問いである。Rosen 氏が比較したのは OSI の認証マークと相手の製品名である。ACD §16.4 が扱う、改変した文書を同じ版名で配れるかという問いについては、その発言に直接の答えはない。
 
-**この節が establish しないこと。** MPL 2.0 §10.3 の承認の過程でこの条が論じられたかは読んでいない。CPL・EPL の Steward の条が承認の理由に挙がったかも確かめていない。
+**この節が establish しないこと。** MPL 2.0 §10.3 の承認の過程でこの条が論じられたかは読んでいない〔2026-12-19 補い（採掘）: 後の読みで、論じられていたと分かった。Bruce Perens 氏 2011-12-08（`license-review` "Submitting MPL for Approval"）は 10.3 を引いて、[*"This makes it all too easy for people to make derived versions of"*](rounds/2011-12-license-review-mpl-perens-derived-license-versions-not-grounds-for-rejection-observed.txt#L20) … *"This is not grounds for rejection of the license."* と書いた（§1.552 の項 5 が ACD-1.4 の 16.4 に当てた）。同じ会話で、理事会へ勧告を送ると書いた Karl Fogel 氏 2011-12-15 は [*"Agree with Bruce that the clause that opens the door to license"*](rounds/2011-12-license-review-mpl2-fogel-proliferation-not-grounds-observed.txt#L27) … *"proliferation is not in itself grounds for rejection."* と同意した（§1.458）。2 人が論じたのは派生版が増殖を招くことで、この節の逆側の「ACD が MPL より広く名前を縛る点」は論じていない〕。CPL・EPL の Steward の条が承認の理由に挙がったかも確かめていない。
 
 ## 1.227 権利の移転を扱う約束と、倒産時に受益者が権利を維持する選択肢 —— OWFa の 3 つの条を Rosen 氏が示した（2013）（2026-11-15）
 
