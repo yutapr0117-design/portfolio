@@ -145,6 +145,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-10 | `license-review` | **観測（"resolving ambiguities in OSD" から 1 通・Berkus 氏 2017-10-24・承認の基準 4 つ）** | `2017-10-license-review-ambiguities-berkus-four-criteria-observed.txt` |
 | 2017-10 | `license-review` | **観測（Phipps 氏の 1 通・OSI・FSF・Debian の全部に承認されるかは良い事前点検）** | `2017-10-license-review-l0r-phipps-preflight-observed.txt` |
 | 2017-10 | `license-review` | **観測（Perens 氏の 1 通・使うだけの人には法的な負担を限りなく 0 に）** | `2017-10-license-review-l0r-perens-no-legal-load-observed.txt` |
+| 2017-10 | `license-discuss` | **観測（会話の 7 通・CC0 の steward の法務責任者が、献呈は作品そのものに効き、予備の許諾はその表現を再利用する誰にでも及ぶと書いた）** | `2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt` |
 | 2014-05 | `license-discuss`（観測）| **Can OSI take stance that U.S. public domain is open sour → 観測保存（1of2 部）** | **当時の OSI 会長 Simon Phipps 氏が「CC0 は OSI が否決したのではなく取り下げられた」と明言**し、Fontana 氏が「CC0 は明らかに小文字の open source」、Cowan 氏が「明示的特許許諾が無いライセンスを open source でないとは誰も言えない」と述べている。**§3 の枠と特許 gap の重みの両方に当たる。** |
 | 2014-05 | `license-discuss`（観測）| **Can OSI take stance that U.S. public domain is open sour → 観測保存（2of2 部）** | **当時の OSI 会長 Simon Phipps 氏が「CC0 は OSI が否決したのではなく取り下げられた」と明言**し、Fontana 氏が「CC0 は明らかに小文字の open source」、Cowan 氏が「明示的特許許諾が無いライセンスを open source でないとは誰も言えない」と述べている。**§3 の枠と特許 gap の重みの両方に当たる。** |
 | 2014〜2018 | `license-review` | **観測（3 つの提出から 3 通・知らない受益者は成り立つか、直接の許諾は privity を避ける、受益者は契約法の特別な意味を持つ）** | `2014-to-2018-license-review-third-party-beneficiary-privity-observed.txt` |

@@ -1,0 +1,553 @@
+Source: OSI license-discuss public archive, 2017-October.txt, 2017-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-19)
+Source-copy-mtimes-UTC: license-discuss-2017-November.txt=2026-10-24T12:26:45Z; license-discuss-2017-October.txt=2026-10-24T12:26:33Z
+Messages: 7 selected from 7 subject-filter matches.
+Subject-filter: literal "MakeHuman, CC0 and AGPL"
+Selected-subjects: ["MakeHuman, CC0 and AGPL"]
+Senders: Lindsay Patten, John Cowan, Diane Peters, Thorsten Glaser
+Position: Not addressed to us. Observed. The whole conversation (7 messages) is kept whole.
+
+----- begin verbatim -----
+From blindsaypatten at gmail.com  Wed Oct 25 13:30:29 2017
+From: blindsaypatten at gmail.com (Lindsay Patten)
+Date: Wed, 25 Oct 2017 10:30:29 -0300
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+Message-ID: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+
+Hello,
+
+I'm hoping I can get a better understanding of the licenses associated 
+with MakeHuman.
+
+MakeHuman is a program that allows you to generate 3D human characters, 
+adjusting numerous parameters such as height, weight, gender, race, 
+facial and body details, clothing, etc. etc.? The program is licensed 
+with the AGPL.? It creates exports consisting of 3D meshes, material 
+descriptions, and texture images.? The exports are licensed AGPL as 
+well, but if they are produced using an unmodified official version of 
+the program the user is granted the option to apply CC0 instead.
+
+    As a special and limited exception, the copyright holders of the
+    MakeHuman assets grants the option to use CC0 1.0 Universal as
+    published by the Creative Commons, either version 1.0 of the
+    License, or (at your option) any later version, as a license for the
+    MakeHuman characters exported under the conditions that a) The
+    assets were bundled in an export that was made using the file export
+    functionality inside an OFFICIAL and UNMODIFIED version of MakeHuman
+    and/or b) the asset solely consists of a 2D binary image in PNG, BMP
+    or JPG format.
+
+My understanding of CC0 is that it is a declaration that you have placed 
+the work in the public domain, with a fallback license in case the law 
+in a particular jurisdiction doesn't permit that.? If the user takes the 
+CC0 option, what is the status of the individual assets that are bundled 
+into the export?? Are they in the public domain or still copyrighted by 
+the MakeHuman authors?
+
+What I find confusing is whether CC0 is a license that can be applied to 
+a particular copy of a work, or if using CC0 means the work itself, not 
+just a particular copy of it, is placed in the public domain.? I'm also 
+unsure about licensing a bundle of assets.
+
+The complete license is at http://www.makehuman.org/license.php and 
+there is an explanation of it at 
+http://www.makehuman.org/license_explanation.php
+
+I am interested in understanding the implications of the current 
+license, and also in knowing if there is a better way to license 
+MakeHuman that prevents MakeHuman non-code assets from being used in 
+closed source software, while still allowing unencumbered use of the 
+exported character.
+
+I should say that the vast majority of MakeHuman users do not 
+redistribute the exported character data, they use it to create images 
+or video, which MakeHuman makes no claim on.? The only time there are 
+issues is if the generated character is used in a larger work, such as a 
+game, 3D artwork, or VR experience.
+
+Thanks,
+ ??? Lindsay
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171025/49578a59/attachment.html>
+
+From cowan at ccil.org  Wed Oct 25 14:04:32 2017
+From: cowan at ccil.org (John Cowan)
+Date: Wed, 25 Oct 2017 10:04:32 -0400
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+Message-ID: <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+
+On Wed, Oct 25, 2017 at 9:30 AM, Lindsay Patten <blindsaypatten at gmail.com>
+wrote:.
+>
+> My understanding of CC0 is that it is a declaration that you have placed
+> the work in the public domain, with a fallback license in case the law in a
+> particular jurisdiction doesn't permit that.  If the user takes the CC0
+> option, what is the status of the individual assets that are bundled into
+> the export?  Are they in the public domain or still copyrighted by the
+> MakeHuman authors?
+>
+Those particular copies are effectively in the public domain, provided that
+the MakeHuman folks actually hold copyright.  Third party copyrights are of
+course unaffected.
+
+> What I find confusing is whether CC0 is a license that can be applied to a
+> particular copy of a work,
+>
+Every license is applicable only to particular copies.  The self-same bunch
+of bits may have a commercial license for one copy that permits certain
+acts and forbids others, and a GPL license on another copy which has
+completely different conditions from the commercial license.  As long as
+the licensor is the owner, that's just fine.  SImilarly, bits inside an
+executable that have been compiled from a BSD source are (at least
+arguably) under the GPL if other bits in the same executable come from
+GPLed source.
+
+-- 
+John Cowan          http://vrici.lojban.org/~cowan        cowan at ccil.org
+The whole of Gaul is quartered into three halves.
+        --Julius Caesar
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171025/83480a70/attachment.html>
+
+From blindsaypatten at gmail.com  Wed Oct 25 16:12:22 2017
+From: blindsaypatten at gmail.com (Lindsay Patten)
+Date: Wed, 25 Oct 2017 13:12:22 -0300
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+ <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+Message-ID: <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+
+Thank you for your quick response!
+
+Can you clarify whether you can you put a copy of a work in the public 
+domain while maintaining a license on another copy?? Or is it the work 
+itself that is placed in the public domain, and any ability to enforce 
+copyright on any copies has been surrendered? My understanding was that 
+works are placed in the public domain while copies are licensed, and 
+that placing a work in the public domain renounces any copyright claim 
+you might have on any copies regardless of what license they may have 
+been previously released under.? You seem to be saying that a particular 
+copy of a work can be placed in the public domain while other copies 
+remain under copyright restrictions?
+
+With regard to bundled exports, it would help me to look at a concrete 
+case.? Say we have an export from MakeHuman that consists of three files
+
+1) A 3D mesh that was created starting with a 3D mesh that comes with 
+MakeHuman and transformed by the user using MakeHuman.
+
+2) A meta-data file containing information about the character and its 
+appearance created by the user using MakeHuman
+
+3) A texture in the form of an image file from the MakeHuman collection 
+of texture images.
+
+Let's say the user chooses to take the CC0 option.? What is the 
+copyright status of the three files?? Are all three files now in the 
+public domain?? Can the user, or a third party use the individual files 
+without being restricted by the AGPL license that would apply if the CC0 
+option hadn't been taken?? Or is it only the particular combination of 
+the three that is in the public domain while the individual files are 
+still under copyright?? If it is only the combination that is in the 
+public domain, does it revert to AGPL if you make any modifications?
+
+Thanks again.
+
+
+On 2017-10-25 11:04 AM, John Cowan wrote:
+>
+>
+> On Wed, Oct 25, 2017 at 9:30 AM, Lindsay Patten 
+> <blindsaypatten at gmail.com <mailto:blindsaypatten at gmail.com>> wrote:.
+>
+>     My understanding of CC0 is that it is a declaration that you have
+>     placed the work in the public domain, with a fallback license in
+>     case the law in a particular jurisdiction doesn't permit that.? If
+>     the user takes the CC0 option, what is the status of the
+>     individual assets that are bundled into the export?? Are they in
+>     the public domain or still copyrighted by the MakeHuman authors?
+>
+> Those particular copies are effectively in the public domain, provided 
+> that the MakeHuman folks actually hold copyright.? Third party 
+> copyrights are of course unaffected.
+>
+>     What I find confusing is whether CC0 is a license that can be
+>     applied to a particular copy of a work,
+>
+> Every license is applicable only to particular copies. The self-same 
+> bunch of bits may have a commercial license for one copy that permits 
+> certain acts and forbids others, and a GPL license on another copy 
+> which has completely different conditions from the commercial 
+> license.? As long as the licensor is the owner, that's just fine. 
+> SImilarly, bits inside an executable that have been compiled from a 
+> BSD source are (at least arguably) under the GPL if other bits in the 
+> same executable come from GPLed source.
+>
+> -- 
+> John Cowan http://vrici.lojban.org/~cowan 
+> <http://vrici.lojban.org/%7Ecowan> cowan at ccil.org <mailto:cowan at ccil.org>
+> The whole of Gaul is quartered into three halves.
+> ? ? ? ? --Julius Caesar
+>
+>
+>
+> _______________________________________________
+> License-discuss mailing list
+> License-discuss at opensource.org
+> https://lists.opensource.org/cgi-bin/mailman/listinfo/license-discuss
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171025/0d1086c8/attachment.html>
+
+From diane at creativecommons.org  Wed Oct 25 16:30:54 2017
+From: diane at creativecommons.org (Diane Peters)
+Date: Wed, 25 Oct 2017 09:30:54 -0700
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+ <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+ <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+Message-ID: <CAJjMn5rPWp1MPNLHHF35AupTAp+CBGs-QUW9YAjPcgOudU3K4w@mail.gmail.com>
+
+It's the former if you're using CC0. The work itself -- in whatever form
+and whatever the number of copies -- is placed as nearly as possible in the
+public domain. You could try to enforce a license on a particular copy, but
+you can't enforce it as a matter of copyright and related rights (as
+defined in CC0).
+
+Diane M. Peters
+General Counsel, Creative Commons
+Portland, Oregon
+http://creativecommons.org/staff#dianepeters
+13:00-21:00 UTC
+
+
+On Wed, Oct 25, 2017 at 9:12 AM, Lindsay Patten <blindsaypatten at gmail.com>
+wrote:
+
+> Thank you for your quick response!
+>
+> Can you clarify whether you can you put a copy of a work in the public
+> domain while maintaining a license on another copy?  Or is it the work
+> itself that is placed in the public domain, and any ability to enforce
+> copyright on any copies has been surrendered?  My understanding was that
+> works are placed in the public domain while copies are licensed, and that
+> placing a work in the public domain renounces any copyright claim you might
+> have on any copies regardless of what license they may have been previously
+> released under.  You seem to be saying that a particular copy of a work can
+> be placed in the public domain while other copies remain under copyright
+> restrictions?
+>
+> With regard to bundled exports, it would help me to look at a concrete
+> case.  Say we have an export from MakeHuman that consists of three files
+>
+> 1) A 3D mesh that was created starting with a 3D mesh that comes with
+> MakeHuman and transformed by the user using MakeHuman.
+>
+> 2) A meta-data file containing information about the character and its
+> appearance created by the user using MakeHuman
+>
+> 3) A texture in the form of an image file from the MakeHuman collection of
+> texture images.
+>
+> Let's say the user chooses to take the CC0 option.  What is the copyright
+> status of the three files?  Are all three files now in the public domain?
+> Can the user, or a third party use the individual files without being
+> restricted by the AGPL license that would apply if the CC0 option hadn't
+> been taken?  Or is it only the particular combination of the three that is
+> in the public domain while the individual files are still under copyright?
+> If it is only the combination that is in the public domain, does it revert
+> to AGPL if you make any modifications?
+>
+> Thanks again.
+>
+> On 2017-10-25 11:04 AM, John Cowan wrote:
+>
+>
+>
+> On Wed, Oct 25, 2017 at 9:30 AM, Lindsay Patten <blindsaypatten at gmail.com>
+> wrote:.
+>>
+>> My understanding of CC0 is that it is a declaration that you have placed
+>> the work in the public domain, with a fallback license in case the law in a
+>> particular jurisdiction doesn't permit that.  If the user takes the CC0
+>> option, what is the status of the individual assets that are bundled into
+>> the export?  Are they in the public domain or still copyrighted by the
+>> MakeHuman authors?
+>>
+> Those particular copies are effectively in the public domain, provided
+> that the MakeHuman folks actually hold copyright.  Third party copyrights
+> are of course unaffected.
+>
+>> What I find confusing is whether CC0 is a license that can be applied to
+>> a particular copy of a work,
+>>
+> Every license is applicable only to particular copies.  The self-same
+> bunch of bits may have a commercial license for one copy that permits
+> certain acts and forbids others, and a GPL license on another copy which
+> has completely different conditions from the commercial license.  As long
+> as the licensor is the owner, that's just fine.  SImilarly, bits inside an
+> executable that have been compiled from a BSD source are (at least
+> arguably) under the GPL if other bits in the same executable come from
+> GPLed source.
+>
+> --
+> John Cowan          http://vrici.lojban.org/~cowan        cowan at ccil.org
+> The whole of Gaul is quartered into three halves.
+>         --Julius Caesar
+>
+>
+>
+> _______________________________________________
+> License-discuss mailing listLicense-discuss at opensource.orghttps://lists.opensource.org/cgi-bin/mailman/listinfo/license-discuss
+>
+>
+>
+> _______________________________________________
+> License-discuss mailing list
+> License-discuss at opensource.org
+> https://lists.opensource.org/cgi-bin/mailman/listinfo/license-discuss
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171025/be5b7a4b/attachment.html>
+
+From cowan at ccil.org  Thu Oct 26 01:26:28 2017
+From: cowan at ccil.org (John Cowan)
+Date: Wed, 25 Oct 2017 21:26:28 -0400
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+ <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+ <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+Message-ID: <CAD2gp_T055uPMY2hEkgJ8u29=MOPG16GErGG33CmLvQPa=E4vw@mail.gmail.com>
+
+On Wed, Oct 25, 2017 at 12:12 PM, Lindsay Patten <blindsaypatten at gmail.com>
+wrote:
+
+> Can you clarify whether you can you put a copy of a work in the public
+> domain while maintaining a license on another copy?  Or is it the work
+> itself that is placed in the public domain, and any ability to enforce
+> copyright on any copies has been surrendered?  My understanding was that
+> works are placed in the public domain while copies are licensed, and that
+> placing a work in the public domain renounces any copyright claim you might
+> have on any copies regardless of what license they may have been previously
+> released under.  You seem to be saying that a particular copy of a work can
+> be placed in the public domain while other copies remain under copyright
+> restrictions?
+>
+I oversimplified.  A work in the copyright sense is really an expression of
+the abstract work.  Beethoven's Ninth Symphony is an abstraction existing
+in people's minds (originally only Beethoven's mind) and not in itself
+subject to copyright, whereas each draft of it that he wrote down, as well
+as each recorded performance of any draft, constitute different expressions
+("fixations" in copyright jargon) of the abstract work.  Likewise, multiple
+editions of a book are separate expressions. Each expression exists in one
+or more manifestations.  For example, a specific recording of the symphony,
+which is an expression, can be manifested as a vinyl disk, a cassette, a
+CD, a digital version.  The manifestations of a book might be as a
+hardback, a paperback, an e-book, or in a single-volume vs. a multi-volume
+version.  And each manifestation typically exists in multiple copies.
+
+Copyright status attaches to the expression: if a specific expression is in
+the public domain, then all manifestations and copies are too. .  The 11th
+Britannica (an expression which manifests as a set of books and several
+websites)  is in the public domain, whereas the 15th Britannica is not.
+Licenses can attach to an expression, a manifestation (you may have one
+license for a CD and a different one for digital audio), and exceptionally
+to a copy.
+
+CC0 is both a public domain dedication and a license.  If the dedication is
+effective, then it affects all the manifestations (on a website or a
+CD/DVD-ROM) and copies.  If it is not, then the permissive license affects
+only the copies it is attached to.
+
+> With regard to bundled exports, it would help me to look at a concrete
+> case.  Say we have an export from MakeHuman that consists of three files
+>
+> 1) A 3D mesh that was created starting with a 3D mesh that comes with
+> MakeHuman and transformed by the user using MakeHuman.
+>
+> 2) A meta-data file containing information about the character and its
+> appearance created by the user using MakeHuman
+>
+> 3) A texture in the form of an image file from the MakeHuman collection of
+> texture images.
+>
+> Let's say the user chooses to take the CC0 option.  What is the copyright
+> status of the three files?  Are all three files now in the public domain?
+> Can the user, or a third party use the individual files without being
+> restricted by the AGPL license that would apply if the CC0 option hadn't
+> been taken?  Or is it only the particular combination of the three that is
+> in the public domain while the individual files are still under copyright?
+> If it is only the combination that is in the public domain, does it revert
+> to AGPL if you make any modifications?
+>
+I can't answer this specifically.  But in general, a work that combines
+public-domain material and copyrighted material is itself subject to
+copyright, provided the copyrighted material is used under license.
+Obviously, if the creator of the combined work and of the copyrighted
+material are the same, such a license isn't hard to obtain.
+
+-- 
+John Cowan          http://vrici.lojban.org/~cowan        cowan at ccil.org
+My confusion is rapidly waxing
+For XML Schema's too taxing:
+I'd use DTDs / If they had local trees --
+I think I best switch to RELAX NG.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171025/95589a80/attachment.html>
+
+From diane at creativecommons.org  Wed Nov  1 18:27:00 2017
+From: diane at creativecommons.org (Diane Peters)
+Date: Wed, 1 Nov 2017 11:27:00 -0700
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <CAD2gp_T055uPMY2hEkgJ8u29=MOPG16GErGG33CmLvQPa=E4vw@mail.gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+ <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+ <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+ <CAD2gp_T055uPMY2hEkgJ8u29=MOPG16GErGG33CmLvQPa=E4vw@mail.gmail.com>
+Message-ID: <CAJjMn5oDUPDv9WySH6xksRJguuuowUiMGqx7sbyGDhYu19aukQ@mail.gmail.com>
+
+"CC0 is both a public domain dedication and a license.  If the dedication
+is effective, then it affects all the manifestations (on a website or a
+CD/DVD-ROM) and copies.  If it is not, then the permissive license affects
+only the copies it is attached to."
+
+
+The final sentence is incorrect, at least in terms of how CC licenses
+operate. If the expression is licensed under a CC license (or the CC0 back
+up license, as described here), then that license is available to anyone
+who reuses that expression as a matter of copyright and the closely related
+rights as defined in CC0 or the CC license.
+
+On Wed, Oct 25, 2017 at 6:26 PM, John Cowan <cowan at ccil.org> wrote:
+
+>
+>
+> On Wed, Oct 25, 2017 at 12:12 PM, Lindsay Patten <blindsaypatten at gmail.com
+> > wrote:
+>
+>> Can you clarify whether you can you put a copy of a work in the public
+>> domain while maintaining a license on another copy?  Or is it the work
+>> itself that is placed in the public domain, and any ability to enforce
+>> copyright on any copies has been surrendered?  My understanding was that
+>> works are placed in the public domain while copies are licensed, and that
+>> placing a work in the public domain renounces any copyright claim you might
+>> have on any copies regardless of what license they may have been previously
+>> released under.  You seem to be saying that a particular copy of a work can
+>> be placed in the public domain while other copies remain under copyright
+>> restrictions?
+>>
+> I oversimplified.  A work in the copyright sense is really an expression
+> of the abstract work.  Beethoven's Ninth Symphony is an abstraction
+> existing in people's minds (originally only Beethoven's mind) and not in
+> itself subject to copyright, whereas each draft of it that he wrote down,
+> as well as each recorded performance of any draft, constitute different
+> expressions ("fixations" in copyright jargon) of the abstract work.
+> Likewise, multiple editions of a book are separate expressions. Each
+> expression exists in one or more manifestations.  For example, a specific
+> recording of the symphony, which is an expression, can be manifested as a
+> vinyl disk, a cassette, a CD, a digital version.  The manifestations of a
+> book might be as a hardback, a paperback, an e-book, or in a single-volume
+> vs. a multi-volume version.  And each manifestation typically exists in
+> multiple copies.
+>
+> Copyright status attaches to the expression: if a specific expression is
+> in the public domain, then all manifestations and copies are too. .  The
+> 11th Britannica (an expression which manifests as a set of books and
+> several websites)  is in the public domain, whereas the 15th Britannica is
+> not. Licenses can attach to an expression, a manifestation (you may have
+> one license for a CD and a different one for digital audio), and
+> exceptionally to a copy.
+>
+> CC0 is both a public domain dedication and a license.  If the dedication
+> is effective, then it affects all the manifestations (on a website or a
+> CD/DVD-ROM) and copies.  If it is not, then the permissive license affects
+> only the copies it is attached to.
+>
+>> With regard to bundled exports, it would help me to look at a concrete
+>> case.  Say we have an export from MakeHuman that consists of three files
+>>
+>> 1) A 3D mesh that was created starting with a 3D mesh that comes with
+>> MakeHuman and transformed by the user using MakeHuman.
+>>
+>> 2) A meta-data file containing information about the character and its
+>> appearance created by the user using MakeHuman
+>>
+>> 3) A texture in the form of an image file from the MakeHuman collection
+>> of texture images.
+>>
+>> Let's say the user chooses to take the CC0 option.  What is the copyright
+>> status of the three files?  Are all three files now in the public domain?
+>> Can the user, or a third party use the individual files without being
+>> restricted by the AGPL license that would apply if the CC0 option hadn't
+>> been taken?  Or is it only the particular combination of the three that is
+>> in the public domain while the individual files are still under copyright?
+>> If it is only the combination that is in the public domain, does it revert
+>> to AGPL if you make any modifications?
+>>
+> I can't answer this specifically.  But in general, a work that combines
+> public-domain material and copyrighted material is itself subject to
+> copyright, provided the copyrighted material is used under license.
+> Obviously, if the creator of the combined work and of the copyrighted
+> material are the same, such a license isn't hard to obtain.
+>
+> --
+> John Cowan          http://vrici.lojban.org/~cowan        cowan at ccil.org
+> My confusion is rapidly waxing
+> For XML Schema's too taxing:
+> I'd use DTDs / If they had local trees --
+> I think I best switch to RELAX NG.
+>
+>
+>
+> _______________________________________________
+> License-discuss mailing list
+> License-discuss at opensource.org
+> https://lists.opensource.org/cgi-bin/mailman/listinfo/license-discuss
+>
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20171101/34e32bb6/attachment.html>
+
+From tg at mirbsd.de  Wed Nov  1 19:44:45 2017
+From: tg at mirbsd.de (Thorsten Glaser)
+Date: Wed, 1 Nov 2017 19:44:45 +0000 (UTC)
+Subject: [License-discuss] MakeHuman, CC0 and AGPL
+In-Reply-To: <CAJjMn5oDUPDv9WySH6xksRJguuuowUiMGqx7sbyGDhYu19aukQ@mail.gmail.com>
+References: <6b04a1d5-1849-8f35-0fe9-7a92264ebb1e@gmail.com>
+ <CAD2gp_R9PFED1Vry_gxbVOyE=6iz8Bh-5rjUiL-yxFP59D2+Nw@mail.gmail.com>
+ <bec530ee-a60b-a304-896f-460105dce483@gmail.com>
+ <CAD2gp_T055uPMY2hEkgJ8u29=MOPG16GErGG33CmLvQPa=E4vw@mail.gmail.com>
+ <CAJjMn5oDUPDv9WySH6xksRJguuuowUiMGqx7sbyGDhYu19aukQ@mail.gmail.com>
+Message-ID: <Pine.BSM.4.64L.1711011943380.11807@herc.mirbsd.org>
+
+Diane Peters dixit:
+
+>"CC0 is both a public domain dedication and a license.  If the dedication
+
+AIUI (after several attempts at reading it) CC0 does not licence
+the work but the right to act in the stead of the work?s author,
+therefore allowing everyone to put any licence on it.
+
+bye,
+//mirabilos
+-- 
+I believe no one can invent an algorithm. One just happens to hit upon it
+when God enlightens him. Or only God invents algorithms, we merely copy them.
+If you don't believe in God, just consider God as Nature if you won't deny
+existence.		-- Coywolf Qi Hunt
+
+
