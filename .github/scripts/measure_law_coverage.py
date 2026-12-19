@@ -257,10 +257,12 @@ def snapshots() -> dict[str, set[str]]:
 
 
 def ledger_cited() -> dict[str, set[tuple[str, str]]]:
-    """束 L の台帳 (ACD-<版>-LEGAL-HOLES*.md) の「一次の法源」の欄が名指す写し → {(版, 条)} (版は冊の名・条はその行の「条」の列)。
+    """束 L の台帳 (ACD-<版>-LEGAL-HOLES*.md) の行が名指す写し → {(版, 条)} (版は冊の名・条はその行の「条」の列)。
 
     2026-12-09 (統合・ドシエ): 12-04 以降の束 L の写しの多くはヘッダに 1.6 の条を名乗り、台帳の法源の欄から引かれている。この数えは
-    §18・jurisdictions・§19 だけを見て台帳を見ていなかったので、list_open_items の「当てていない」が条ごとに 183 件ふくらんでいた。"""
+    §18・jurisdictions・§19 だけを見て台帳を見ていなかったので、list_open_items の「当てていない」が条ごとに 183 件ふくらんでいた。
+    2026-12-20 (採掘の問い・機械層): 「一次の法源」の欄だけでなく行の全部の欄を読む。写しを隙と案の欄で引いて読む行 (LH-136 の
+    BGB 184 条・12-18 の写し) も、その行の条の読みに当てている。"""
     from _lib_legal_holes import rows
     out: dict[str, set[tuple[str, str]]] = {}
     for f in sorted(L.glob("ACD-*-LEGAL-HOLES*.md")):
@@ -272,9 +274,41 @@ def ledger_cited() -> dict[str, set[tuple[str, str]]]:
             if "_bad" in r:
                 continue
             nums = set(re.findall(r"\d+\.\d+", r.get("条", "")))
-            for s in snapshot_names(r.get("一次の法源", "")):
+            for s in snapshot_names(" ".join(v for k, v in r.items() if k != "LH")):
                 out.setdefault(s, set()).update((m.group(1), c) for c in nums)
     return out
+
+
+def reading_records() -> list[Path]:
+    """写しを読みに当てる記録の冊: 法域の台帳 (jurisdictions)・§19 の一意の読み (UNIQUE-READING)・逐条リファレンス
+    (clause-reference・CLAUSE-REFERENCE-DRAFT)。束 L の台帳は ledger_cited が版と条の組で読む。"""
+    return sorted(p for p in L.glob("ACD-*.md")
+                  if re.search(r"(?i)\.jurisdictions|-UNIQUE-READING\.md$|clause-reference", p.name))
+
+
+def cited_without_target_clause() -> set[str]:
+    """読みの記録の冊が名を引く写しの集合 (提出対象の条の番号が付くかを問わない)。
+
+    2026-12-20 (採掘の問い・機械層): list_open_items の「法令の写しが条に当たっていない」に、引かれているのに数えに入らない写しが 10 本
+    在った —— 逐条リファレンスの草案 (ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) だけが引く 5 本と、jurisdictions の段が 1.6 の番号だけで引く 4 本
+    (段の「1.6 草案 §x.y」は台帳の番号でないので数えない・ledger_numbers)。ヘッダが 1.6 の条を名乗り、1.4 への対応表
+    (CLAUSE-MAP-1.4-1.6) が無いので、提出対象の条に写せない。どこからも引かれない写しと分けて出すために、引かれたことだけを返す。"""
+    out: set[str] = set()
+    for f in reading_records():
+        out.update(snapshot_names(f.read_text(encoding="utf-8")))
+    for _, line in s18_rows():
+        out.update(snapshot_names(line))
+    return out
+
+
+def fully_withdrawn(snapshot: Path) -> bool:
+    """ヘッダが宣言した条 (ヘッダの版の番号) を、mirror の「当てる条の取り下げ」が全部外したか。
+
+    2026-12-20 (採掘の問い): ヘッダの版が提出対象と違い対応表も無い写しは、取り下げを書いても提出対象の条の集合が初めから空なので、
+    「条に当たっていない」から外れなかった。採らないと決めた写し (EU 営業秘密指令・PR 8480 を閉じた統合のコメント) は、ヘッダの版の
+    番号で取り下げが全部の条を覆えば、決まったものとして一覧に出さない。"""
+    a = applied_to(snapshot.read_text(encoding="utf-8")[:2000], submission_target_version(L))
+    return bool(a and a[1] and a[1] <= withdrawn_clauses(snapshot))
 
 
 UNMAPPED = "対応表に条が無い"
@@ -425,6 +459,26 @@ def main(argv: list[str]) -> int:
                 unique.write_text(f"- §2.5（ACD-1.0 では §2.3） | {name}\n", encoding="utf-8")
                 if not unapplied():
                     raise SystemExit("self-test failed: UNIQUE-READING counted a different version inside parentheses")
+                # 2026-12-20: 1.6 の条だけを名乗り対応表の無い写し —— 逐条リファレンスが引けば「引かれている」、取り下げが全部の条を覆えば決まったもの、
+                #   台帳の行が法源の欄の外 (案の欄) で引いても台帳が引いたと数える
+                n6 = "2026-12-20-test6-snapshot.txt"
+                (lic / "rounds" / n6).write_text("Applied to: ACD-1.6 draft Sections 5.6\n", encoding="utf-8")
+                if snapshots()[n6] or n6 in cited_without_target_clause():
+                    raise SystemExit("self-test failed: an uncited 1.6-only snapshot counted as cited or mapped")
+                (lic / "ACD-1.6-CLAUSE-REFERENCE-DRAFT.md").write_text(f"## §5.6\nrounds/{n6}\n", encoding="utf-8")
+                if n6 not in cited_without_target_clause():
+                    raise SystemExit("self-test failed: the clause reference draft was not read as a citing record")
+                mirror = root / "docs" / "files" / "LICENSES" / "rounds"
+                mirror.mkdir(parents=True)
+                if fully_withdrawn(lic / "rounds" / n6):
+                    raise SystemExit("self-test failed: a snapshot without a withdrawal counted as withdrawn")
+                (mirror / f"{n6}.md").write_text("**当てる条の取り下げ**: §5.6（採らない）\n", encoding="utf-8")
+                if not fully_withdrawn(lic / "rounds" / n6):
+                    raise SystemExit("self-test failed: a withdrawal of every declared clause was not read")
+                (lic / "ACD-1.6-LEGAL-HOLES.md").write_text(
+                    f"| LH-1 | 型 | §5.6 | 隙 | 発見元 | 法域 | — | 案は rounds/{n6} の 3 条で読む | 状態 |\n", encoding="utf-8")
+                if ("1.6", "5.6") not in ledger_cited().get(n6, set()):
+                    raise SystemExit("self-test failed: a ledger row citing the snapshot outside the source column was not counted")
         import doctest
         result = doctest.testmod()
         if result.failed:

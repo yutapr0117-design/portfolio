@@ -279,9 +279,21 @@ def legal_uncertainty_items() -> list[tuple[str, str, str, str]]:
         out.append((lab.group(1) if lab else f[:30], "いまの草案に無い文を引いている（試作の前の文）", fr[:90],
                     f"{who} (いまの文に揃えるか、引用の前で「Tnn の前の文」と名乗る)"))
     snaps = mlc.snapshots()
+    # 提出対象の条に当たらない写しを 3 つに分ける (2026-12-20・採掘の問い): 取り下げが全部の条を覆う写しは決まったものとして出さない。
+    #   読みの記録 (逐条リファレンス・jurisdictions・§19) が引くのに条の番号が当たらない写しは、別の版 (1.6) の番号だけで引かれ、
+    #   提出対象への対応表 (CLAUSE-MAP) が無いもの —— 「段に写しの名を書く」では解けないので、どこからも引かれない写しと分ける
+    _cited = mlc.cited_without_target_clause()
     for s, cs in snaps.items():
-        if not cs and s not in _ledger and mlc.LAW_HOST.search((L / "rounds" / s).read_text(encoding="utf-8")[:1500]):
-            out.append((s[:40], "法令の写しが条に当たっていない", "§18 の行か jurisdictions の段に写しの名を書く", "置いた人"))
+        if cs or s in _ledger or not mlc.LAW_HOST.search((L / "rounds" / s).read_text(encoding="utf-8")[:1500]):
+            continue
+        if mlc.fully_withdrawn(L / "rounds" / s):
+            continue
+        if s in _cited:
+            out.append((s[:40], "法令の写しは読みに引かれているが、提出対象の条の番号に当たらない",
+                        "引く記録とヘッダが別の版の番号だけで、提出対象への対応表 (CLAUSE-MAP) が無い。提出対象の条で読むなら、引く段にその番号を書く",
+                        "— (別の版が提出対象になれば当たる)"))
+            continue
+        out.append((s[:40], "法令の写しが条に当たっていない", "§18 の行か jurisdictions の段に写しの名を書く (採らないなら mirror に当てる条の取り下げを書く)", "置いた人"))
     return out
 
 
