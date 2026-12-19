@@ -24,12 +24,19 @@ known-limits) は読み手を台帳へ送るので、在る法源を「未確か
 `Dastar（2003）` → dastar / `AI Act 53 条`・`(AI Act), Article 53` → ai・act・53 / `[2026] FCA 173` → 2026・fca・173 /
 `CPI L131-6`・`L122-7-1` → l131・6 / l122・7-1 / `s.87(1)`・`s 382` → s87 (法令の写し `-snapshot.txt` にだけ当てる) /
 `民法 527 条`・`民法第 527 条` → jp・minpo・527 (前に片仮名・漢字の付く「フランス民法」は外す) / `5 U 104/24`・`I ZR 69/08` → 5・u・104・24 /
-`Taiwan's Copyright Act Article 21` → tw・copyright・act・21 (前に国の名が無ければ鍵にしない) / `LEGIARTI000006278965` →
+`Taiwan's Copyright Act Article 21`・`Copyright Act … section 33`・`Copyright Act 31 条 (1)` → tw・copyright・act・21 と tw・s21 (国は窓の中か、
+句より前に同じ行が最後に名指した国。国が無ければ鍵にしない。和文の国の名「ケニア」「フィリピン」も読む) / 「ケニアで…（著作権法 33 条 7 項）」→
+ke・copyright・act・33 と ke・s33 (窓の中で最後に名指した国が日本以外のときだけ。窓の外の国では日本の条のまま —— 比べる段は日本の 63 条を
+「日本の」と書かずに引く) / `知的財産法 180.4 条`・`知的財産法178.4条`・`Intellectual Property Code of the Philippines section 178.4` →
+ph・ipc・178 と ph・s178 (国がフィリピンのときだけ。写しの名の `ipc-180` と `s178-4` の両方に当てる) / `LEGIARTI000006278965` →
 legiarti000006278965 / `gesetze-im-internet.de/urhg/__31.html` → de・urhg・31 / URL → url・(scheme・www.・末の / を落とした形。
 写しの `Source:` の行の URL と同じときだけ当たる)。写しの見出しの漢数字 (「著作権法 第六十三条」・e-Gov の写し) は算用数字へ直して
 鍵を取る。1 語の名の鍵 (dastar) は file の名の語にだけ当てる。英文の句の節が条・判決・
 法の名を持たない (URL だけか、何も無い) ときは、段落の頭の太字の見出しと次の 1 文 (200 字まで) を節の前に足す (ドシエの PR 9253 の
-McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。節が写しの名をそのまま引いていれば、句はその写しの外の物を言うので、
+McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。和文の句の節が法を名指さない (URL だけか何も無く、法の名の無い条番号
+「63a 条」も無い) ときは、逐条の欄の中の段の頭の太字の見出し (国の名を含み句点で終わる 60 字まで・「**ケニアで受託制作物を請負人が献呈する
+場合。**」) と次の 1 文か、UNIQUE-READING の行の根拠の欄の句なら別の読みの欄を、節の前に足す (2026-12-19・本文の PR 9279 が手で直した
+4 句・`subject`)。長さで切った節の頭が URL の途中 (「https」の途中を含む) なら、URL の頭まで戻す。節が写しの名をそのまま引いていれば、句はその写しの外の物を言うので、
 その写しは候補にしない (FAQ の「… は `rounds/2026-11-19-…`、英国 s.11(2) の語は … 写しは無く」)。句の直後が「:」「：」なら、その後の 1 節
 (80 字まで) も読む (「写しは rounds/ に無い: Dastar（2003）」の形 —— issue 9232 の LH-33・41・48)。句が括弧の中に在り、括弧を閉じてから
 「:」が来る形 (「新しい法源（写しは無い）: Nguyen v Barnes & Noble」・採掘の LH-9) も同じ。直後 40 字に日付つきの注
@@ -53,7 +60,8 @@ L42: 11-16 の写しは UrhG 31 条 5 項だけで、句が言う 2・3 項を�
 日付を追う記録の行で、句の 150 字より後に同じ行が写しの在りかを書く形は候補に残る (「行の別の所で引いている」と出る。jurisdictions の
 L693: 11-29 の 403 の記録「写しは rounds/ に無く」の約 150 字後に「2026-11-30 には … `rounds/2026-11-30-…` に置いた」。読みは正しく、
 ドシエと機械層は直さないと決めた・2026-12-19)。独の条を法の名の前に置く引き方 (`§ 31 Abs. 5 UrhG`) は鍵にしない
-(2026-12-19 に全冊で 7 件・「写しは無い」の句の窓では 0 件と数えた。窓に現れたら足す)。行の読みが正しいことを意味しない。候補を見た人が、行の欄に写しの名と逐語の片と逆側を足し、古い文に訂正の印を付ける (issue 9232 の形)。
+(2026-12-19 に全冊で 7 件・「写しは無い」の句の窓では 0 件と数えた。窓に現れたら足す)。法の番号だけ (「RA 10372 による改正後の」) は
+鍵にしない (改正法の番号は改正後の法典の別の条の写しの頭にも在り、12-13 の 178.4 の写しに 180.4 条の句が当たった)。行の読みが正しいことを意味しない。候補を見た人が、行の欄に写しの名と逐語の片と逆側を足し、古い文に訂正の印を付ける (issue 9232 の形)。
 
 **出し方**: 候補ごとに、当たった鍵と、それが写しの何行目に在るかを出す (本文の区切りの見出し `===== … =====` を先に見る。file の名で
 当たった鍵には、頭の Articles: の行 —— 逐語の片の行数 —— を添える)。候補が在れば、最後に「印を書く前に写しの該当の行を開き、句の言う物
@@ -86,7 +94,10 @@ MARK = re.compile(r"[^|]{0,40}?" + DATED)
 LAW = [
     (re.compile(r"(\d+)\s*U\.?\s?S\.?\s?C\.?\s*§*\s*(\d+)"), lambda m: ("us", m.group(1), "usc", m.group(2))),
     # 「著作権法第 63 条」の第と、写しの見出しの漢数字 (「著作権法 第六十三条」・e-Gov の写し) も読む (漢数字は keys が先に算用数字へ直す)
-    (re.compile(r"著作権法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "chosakukenho", m.group(1))),
+    # 窓の中で最後に名指した国が日本以外なら、その国の著作権法 (「ケニアで、… (著作権法 33 条 7 項)」・本文の PR 9279 が手で直した句)。
+    #   段の頭の国 (窓の外) は使わない —— 比べる段は日本の 63 条を「日本の」と書かずに引く
+    (re.compile(r"著作権法\s*[（(]?\s*第?\s*(\d+)\s*条"),
+     lambda m: _foreign(_country(m), m.group(1)) or ("jp", "chosakukenho", m.group(1))),
     (re.compile(r"特許法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "tokkyoho", m.group(1))),
     # 民法は日本の民法だけ (「フランス民法」「ドイツ民法」の前の片仮名・漢字を外す)
     (re.compile(r"(?<![ァ-ヶー一-龥])民法\s*[（(]?\s*第?\s*(\d+)\s*条"), lambda m: ("jp", "minpo", m.group(1))),
@@ -107,7 +118,16 @@ LAW = [
     (re.compile(r"(?<![A-Za-z])s\.?\s?(\d{2,3}[A-Z]{0,3})(?=[\s(,.;)]|$)"), lambda m: ("s" + m.group(1).lower(),)),
     #   「Copyright Act」は国ごとに在るので、直前に名指した国の略号を鍵に足す (国の名が無ければ鍵にしない・
     #   2026-12-19: 国を付けないと台湾の 21 条がインドの Copyright Act 1957 の写し (…-in-copyright-act-1957-s18-19-21-…) に当たった)
-    (re.compile(r"\bCopyright Act\b\*?[^.|]{0,20}?\b(?:Article|Art\.)\s*(\d+)"), lambda m: _country(m) and (_country(m), "copyright", "act", m.group(1))),
+    (re.compile(r"\bCopyright Act\b\*?[^.|]{0,20}?\b(?:Article|Art\.|[Ss]ection)\s*(\d+)"), lambda m: _foreign(_country(m) or _CTX[0], m.group(1))),
+    #   英語の法の名と和文の条 (「Copyright Act 31 条 (1)」・本文の PR 9279 のケニアの段: 国は段の頭の「**ケニアで…。**」にだけ在る)
+    (re.compile(r"\bCopyright Act\b\*?[^。|]{0,30}?(\d+)\s*条"), lambda m: _foreign(_country(m) or _CTX[0], m.group(1))),
+    # フィリピンの知的財産法 (Republic Act No. 8293) の条は「178.4 条」の形 (小数の前が条)。写しの名は `ipc-180` と `s178-4` の 2 形が在るので
+    #   両方の鍵を返す。国は窓か、句より前に同じ行が名指した国 (「**フィリピンで…。** 知的財産法178.4条」)。法の番号だけ (「RA 10372 による改正後の」)
+    #   は鍵にしない: 改正法の番号は、改正後の法典の別の条の写しの頭にも在る (12-13 の 178.4 の写しの「amended up to Republic Act No. 10372」に
+    #   180.4 条の句が当たった・2026-12-19 の対照)
+    (re.compile(r"知的財産法\s*第?\s*(\d+)(?:\.\d+)*\s*条"), lambda m: _ipc(_country(m) or _CTX[0], m.group(1))),
+    (re.compile(r"\bIntellectual Property Code\b(?: of the (Philippines))?[^.|]{0,20}?\b(?:[Ss]ection|[Ss]ec\.)\s*(\d+)"),
+     lambda m: _ipc("ph" if m.group(1) else _country(m) or _CTX[0], m.group(2))),
     (re.compile(r"\bAI Act\)?,?\s*(?:Article|Art\.)?\s*(\d+)"), lambda m: ("ai", "act", m.group(1))),
     # 英文の冊は法源を名でなく URL と公式の番号で引く (2026-12-19・QUESTIONS-FOR-COUNSEL-LAW の Légifrance・gesetze-im-internet)。
     #   番号と URL は、写しの Source: の行から取った鍵と同じときだけ当たる (語の部分集合では当てない)
@@ -131,10 +151,41 @@ COUNTRY = {"Taiwan": "tw", "Singapore": "sg", "India": "in", "Australia": "au", 
            "Israel": "il", "Kenya": "ke", "Nigeria": "ng", "Jamaica": "jm", "Ghana": "gh"}
 
 
+# 和文の国の名 (段の頭の「**ケニアで…。**」・「フィリピンで、…」)。「インドネシア」は「インド」に数えない。日本は「日本以外か」の判定に使う
+JA_COUNTRY = {"台湾": "tw", "シンガポール": "sg", "インド(?!ネシア)": "in", "オーストラリア": "au", "豪州": "au", "カナダ": "ca",
+              "ニュージーランド": "nz", "アイルランド": "ie", "香港": "hk", "韓国": "kr", "マレーシア": "my", "フィリピン": "ph",
+              "南アフリカ": "za", "イスラエル": "il", "ケニア": "ke", "ナイジェリア": "ng", "ジャマイカ": "jm", "ガーナ": "gh", "日本": "jp"}
+_COUNTRY_RX = re.compile("|".join(list(COUNTRY) + list(JA_COUNTRY)))
+_CTX = [""]  # keys() が渡された段の頭の国を置く (窓の中に国が無いときの Copyright Act・知的財産法の国)
+
+
+def country_code(name: str) -> str:
+    return COUNTRY.get(name) or next((c for rx, c in JA_COUNTRY.items() if re.fullmatch(rx, name)), "")
+
+
+def last_country(text: str) -> str:
+    """文の中で最後に名指した国の略号 (英語か和文の名・無ければ空)。
+
+    >>> last_country("**ケニアで受託制作物を請負人が献呈する場合。** Copyright Act"), last_country("インドネシアの"), last_country("Taiwan と日本の")
+    ('ke', '', 'jp')
+    """
+    hits = list(_COUNTRY_RX.finditer(text))
+    return country_code(hits[-1].group(0)) if hits else ""
+
+
 def _country(m: re.Match) -> str:
     """一致の前で最後に名指した国の略号 (無ければ空)。"""
-    hits = [(x.end(), COUNTRY[x.group(0)]) for x in re.finditer("|".join(COUNTRY), m.string[:m.start()])]
-    return hits[-1][1] if hits else ""
+    return last_country(m.string[:m.start()])
+
+
+def _foreign(cc: str, n: str) -> list[tuple[str, ...]] | None:
+    """日本以外の国の Copyright Act の条の鍵 2 形 (写しの名の `copyright-act-…-21` と `s31`)。国が無いか日本なら None。"""
+    return [(cc, "copyright", "act", n), (cc, "s" + n)] if cc and cc != "jp" else None
+
+
+def _ipc(cc: str, n: str) -> list[tuple[str, ...]] | None:
+    """フィリピンの知的財産法の条の鍵 2 形 (写しの名の `ipc-180` と `s178-4`)。"""
+    return [(cc, "ipc", n), (cc, "s" + n)] if cc == "ph" else None
 
 
 def _url(u: str) -> str:
@@ -157,7 +208,8 @@ def kind_of(k: tuple[str, ...]) -> str:
         return "any"
     if k[0].startswith("juritext") or (len(k) == 3 and k[1] in COURTS) or (len(k) == 4 and k[1] in ("u", "o", "zr", "zb", "w")):
         return "case"
-    if k[0] in ("us", "jp", "de", "cdpa", "cra", "au", "ai") or "copyright" in k or re.fullmatch(r"[lr]\d{3}|s\d+[a-z]*|leg(?:iarti|itext)\d+", k[0]):
+    if (k[0] in ("us", "jp", "de", "cdpa", "cra", "au", "ai") or "copyright" in k or re.fullmatch(r"[lr]\d{3}|s\d+[a-z]*|leg(?:iarti|itext)\d+", k[0])
+            or (len(k) == 2 and k[0] in set(COUNTRY.values()) and re.fullmatch(r"s\d+[a-z]*", k[1])) or (len(k) == 3 and k[0] == "ph" and k[1] == "ipc")):
         return "statute"
     return "case"  # 名の鍵 (X v Y・Dastar)
 
@@ -183,7 +235,7 @@ def arabic(text: str) -> str:
     return re.sub(r"第([〇一二三四五六七八九十百千]+)条", lambda m: f"{_kanji_int(m.group(1))} 条", text)
 
 
-def keys(text: str, kind: str | None = None) -> list[tuple[str, ...]]:
+def keys(text: str, kind: str | None = None, ctx: str = "") -> list[tuple[str, ...]]:
     r"""法源の鍵を書いた順に返す (重複は除く)。`kind` を渡すと、その種類 (statute / case) と URL の鍵だけを返す
     (句が「判決本文は未取得」なら判決の鍵だけ・「条文は未取得」なら条の鍵だけ —— 2026-12-19: jurisdictions-sources の
     「#### (8) UrhG 44b 条 / UrhG 60d 条 —— 条文は逐語、判決は未取得」は、条の写しが在っても判決の句は古くない)。
@@ -216,7 +268,7 @@ def keys(text: str, kind: str | None = None) -> list[tuple[str, ...]]:
     >>> keys("*McCallum v Projector Films Pty Ltd* [2026] FCA 173")
     [('2026', 'fca', '173'), ('mccallum', 'films')]
     >>> keys("CPI L131-3 and s.87(1) and Taiwan's *Copyright Act* Article 21")
-    [('l131', '3'), ('s87',), ('tw', 'copyright', 'act', '21')]
+    [('l131', '3'), ('s87',), ('tw', 'copyright', 'act', '21'), ('tw', 's21')]
     >>> keys("the *Copyright Act* Article 21"), keys("CPI L122-7-1 は")
     ([], [('l122', '7-1')])
     >>> keys("UrhG 32・32a・32c 条と [32c](https://www.gesetze-im-internet.de/urhg/__32c.html)")
@@ -225,15 +277,32 @@ def keys(text: str, kind: str | None = None) -> list[tuple[str, ...]]:
     [('jp', 'chosakukenho', '63'), ('jp', 'minpo', '527'), ('5', 'u', '104', '24')]
     >>> keys("UrhG 44b 条 —— 判決（OLG Hamburg 5 U 104/24）", "case"), keys("UrhG 44b 条 —— 判決（5 U 104/24）", "statute")
     ([('5', 'u', '104', '24')], [('de', 'urhg', '44b')])
+
+    外国の法 (本文の PR 9279 が手で直した 4 句の形)。`ctx` は段の頭の国 (窓の中に国が無いときの Copyright Act・知的財産法):
+
+    >>> keys("ケニアで、期間を特定しない許諾は 3 年で終わる（著作権法 33 条 7 項）")
+    [('ke', 'copyright', 'act', '33'), ('ke', 's33')]
+    >>> keys("Copyright Act 31 条 (1) は", ctx="ke"), keys("Copyright Act 31 条 (1) は")
+    ([('ke', 'copyright', 'act', '31'), ('ke', 's31')], [])
+    >>> keys("RA 10372 による改正後の知的財産法 180.4 条", ctx="ph"), keys("RA 10372 による改正後の知的財産法 180.4 条")
+    ([('ph', 'ipc', '180'), ('ph', 's180')], [])
+    >>> keys("知的財産法178.4条", ctx="ph"), keys("Intellectual Property Code of the Philippines section 178.4")
+    ([('ph', 'ipc', '178'), ('ph', 's178')], [('ph', 'ipc', '178'), ('ph', 's178')])
+    >>> keys("著作権法 63 条", ctx="ke"), keys("台湾の 21 条と日本の著作権法 63 条")
+    ([('jp', 'chosakukenho', '63')], [('jp', 'chosakukenho', '63')])
     """
     text = arabic(text)
     out: list[tuple[str, ...]] = []
-    for rx, f in LAW:
-        for m in rx.finditer(text):
-            got = f(m)
-            for k in (got if isinstance(got, list) else [got]):
-                if k and k not in out and (kind is None or kind_of(k) in (kind, "any")):
-                    out.append(k)
+    _CTX[0] = ctx
+    try:
+        for rx, f in LAW:
+            for m in rx.finditer(text):
+                got = f(m)
+                for k in (got if isinstance(got, list) else [got]):
+                    if k and k not in out and (kind is None or kind_of(k) in (kind, "any")):
+                        out.append(k)
+    finally:
+        _CTX[0] = ""
     return out
 
 
@@ -258,6 +327,12 @@ def window(line: str, start: int, end: int | None = None) -> str:
 
     括弧を閉じてから「:」が来る形 (** の無い見出し・採掘の LH-9):
 
+    長さで切った頭が URL の途中なら URL の頭まで戻す。「https」の途中で切れても戻す (逐条 1.3 の「ps://copyright.go.ke/…」・2026-12-19):
+
+    >>> s = "| 1.3 | 前の文。 [法源](https://copyright.go.ke/CopyrightAct12of2001.pdf)・" + "y" * 112 + "（写しは rounds/ に無い）"
+    >>> s[s.index("写し") - 160:][:5], window(s, s.index("写し"))[:24]
+    ('ps://', 'https://copyright.go.ke/')
+
     段落の頭の太字の見出しは段落の主題なので、窓の前に足す:
 
     >>> s = "**2026-11-28 — *McCallum v Projector* [2026] FCA 173.** " + "y" * 400 + " so no copy is kept in `rounds/`."
@@ -274,10 +349,12 @@ def window(line: str, start: int, end: int | None = None) -> str:
     cut = max((line.rfind(x, lo, start) + len(x)) if line.rfind(x, lo, start) >= 0 else lo
               for x in (("|", "**") if english else ("|", "。", "**")))
     st = max(lo, cut)
-    if st == lo and lo > 0:  # 長さで切ったときだけ: 頭が URL の途中なら、URL の頭まで戻す (L500 の __54.html が切れた)
-        u = re.search(r"https?://[^\s)\]]*$", line[max(0, lo - 300):lo])
-        if u and not re.match(r"[\s)\]]", line[lo:lo + 1]):
-            st = max(0, lo - 300) + u.start()
+    if st == lo and lo > 0:  # 長さで切ったときだけ: 頭が URL の途中なら、URL の頭まで戻す (L500 の __54.html が切れた。
+        #   逐条 1.3 は「https」の途中で切れ、残りの「ps://…」が URL に見えず鍵が出なかった —— 2026-12-19・本文の PR 9279 の 4 句)
+        b0 = max(0, lo - 300)
+        u = next((u for u in re.finditer(r"https?://[^\s)\]]+", line[b0:start]) if b0 + u.start() < lo < b0 + u.end()), None)
+        if u:
+            st = b0 + u.start()
     out = line[st:start]
     head = re.match(r"[^|*]{0,60}?）(?:\*\*)?\s*(?=[:：])", line[end:]) if end is not None else None
     if head:
@@ -296,7 +373,67 @@ def window(line: str, start: int, end: int | None = None) -> str:
     if english and head0 and head0.end() <= st and all(k[0] == "url" for k in keys(out)):
         first = re.split(r"(?<=[.。])\s", line[head0.end():min(head0.end() + 200, st)].strip(), maxsplit=1)[0]
         out = head0.group(1) + " ・ " + (first + " ・ " if first else "") + out
+    elif not english and all(k[0] == "url" for k in keys(out)) and not BARE_ARTICLE.search(out):
+        out = subject(line, st, start) + out
     return out
+
+
+# 法の名を前に置かない条番号 (「63a 条は我々は未読で、写しは rounds/ に無い」)。句の節がこれを持てば、句はその条を言うので段の主題を足さない
+#   (1.5 の UNIQUE-READING の L54: 別の読みの欄の UrhG 27 条を足し、27 条の写しに当たった・2026-12-19 の対照)
+BARE_ARTICLE = re.compile(r"\d+[a-z]?\s*条|\b(?:[Ss]ection|Art(?:icle|\.)|s\.)\s*\d")
+
+
+def subject(line: str, st: int, start: int) -> str:
+    r"""和文の句の節 (`line[st:start]`) が法を名指さないとき (URL だけか、何も無い) の段の主題 (無ければ空)。2026-12-19・本文の PR 9279 が
+    手で直した 4 句の形: (a) 逐条の欄の中の段の頭の太字の見出し (句点で終わる文の形「**ケニアで受託制作物を請負人が献呈する場合。**」) と
+    次の 1 文 (200 字まで) —— 法源の名と国は見出しと次の文にだけ在り、句の節は「[法源](URL)・…」だけを持つ。(b) UNIQUE-READING の行
+    (`- §… | 別の読み: … | … | 根拠: …`) の根拠の欄の句は、別の読みの欄が引く法を言う。
+    (a) の見出しは、太字を左から対で読み (「**A**: 本文。 **B**」の A と B の間の「: 本文。」を見出しと取り違えない)、国の名を含み、
+    句点で終わる 60 字までの文の形に限る。記録の見出し (「**本文 28 の照合（2026-12-10）**」・「**写しで当てた分（ドシエ・2026-12-04）**」) は
+    当たらない (和文の冊の太字は記録の見出しが多く、見出しの別の条へ当たった・2026-12-19 の L449・L132・L75。国と長さで絞る前は、台帳の
+    LH-6・LH-9・LH-13 と LEGAL-HOLES の L52・L55、B8 の L75・L81、FAQ-2 の L233 の 8 か所で、記録の太字の別の条へ 17 件当たった)。
+
+    >>> s = "| **10.4** | §10.4 | 前の段。 **フィリピンで発注者が取得する制作物。** 知的財産法178.4条は、創作者に残す。調べる。 [法源](https://e.org/a.pdf)・（写しは rounds/ に無い）"
+    >>> a = s.index("写し"); subject(s, s.rindex("。", 0, a) + 1, a)
+    'フィリピンで発注者が取得する制作物。 ・ 知的財産法178.4条は、創作者に残す。 ・ '
+    >>> s = "- §2.4 | 別の読み: ケニアで 3 年で終わる（著作権法 33 条 7 項） | 一意 | 根拠: 期間を特定している（写しは rounds/ に無い）"
+    >>> a = s.index("写し"); subject(s, s.index("根拠"), a)
+    'ケニアで 3 年で終わる（著作権法 33 条 7 項） ・ '
+    >>> s = "| L | **本文 28 の照合（2026-12-10）** 著作権法 63 条。 [x](https://e.org/a)・（写しは無い）"
+    >>> a = s.index("写し"); subject(s, s.rindex("。", 0, a) + 1, a)
+    ''
+    >>> s = "| LH-6 | **写しで当てた分（日本・2026-12-04）**: 著作権法 113 条。 **残る**: 指針の PDF の写しは rounds/ に無い"
+    >>> a = s.index("写し", 30); subject(s, s.rindex("**", 0, a) + 2, a)
+    ''
+
+    国の名の無い見出しと、60 字を超える見出しは段の主題にしない (記録の太字が句点で終わることもある):
+
+    >>> s = "| L | 前。 **行に数えない。** 著作権法 113 条の段。 [x](https://e.org/a)・（写しは無い）"
+    >>> a = s.index("写し"); subject(s, s.rindex("。", 0, a) + 1, a)
+    ''
+    >>> s = "| L | 前。 **ほかの条（シンガポール・" + "フィリピン・" * 10 + "ドイツ UrhG 42 条）は読まれた。** 次。 [x](https://e.org/a)・（写しは無い）"
+    >>> a = s.index("写し"); subject(s, s.rindex("。", 0, a) + 1, a)
+    ''
+
+    句の節が法の名の無い条番号を持てば、`window` は主題を足さない (句はその条を言う):
+
+    >>> s = "- §2.1 | 別の読み: UrhG 27 条の報酬請求権にも効く | 法の側 | 根拠: 27 条は放棄を禁じる。63a 条は我々は未読で、写しは rounds/ に無い"
+    >>> keys(window(s, s.index("写し")))
+    []
+    >>> s = "- §2.4 | 別の読み: ケニアで 3 年で終わる（著作権法 33 条 7 項） | 一意 | 根拠: 2.4 *irrevocable* —— 期間を特定している（写しは rounds/ に無い）"
+    >>> keys(window(s, s.index("写し")))
+    [('ke', 'copyright', 'act', '33'), ('ke', 's33')]
+    """
+    cell0 = line.rfind("|", 0, st) + 1
+    hs = [h for h in re.finditer(r"\*\*(.+?)\*\*", line[cell0:st]) if re.fullmatch(r"[^*|]{4,60}。", h.group(1)) and last_country(h.group(1))]
+    if hs:
+        b = cell0 + hs[-1].end()
+        first = re.split(r"(?<=。)", line[b:min(b + 200, st)].strip(), maxsplit=1)[0]
+        return hs[-1].group(1) + " ・ " + (first + " ・ " if first else "")
+    ur = re.match(r"- §[^|]*\|\s*別の読み:\s*([^|]*)\|", line)
+    if ur and ur.end() <= st and "根拠:" in line[ur.end():start]:
+        return ur.group(1).strip() + " ・ "
+    return ""
 
 
 def logical_lines(text: str) -> list[tuple[int, str]]:
@@ -386,6 +523,12 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     >>> scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`). *(Corrected 2026-12-20: it is.)*\n")], ["2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt"])
     []
 
+    窓に国の無い知的財産法・Copyright Act の国は、句より前に同じ行が最後に名指した国 (UNIQUE-READING の §7.2(b) は国を別の読みの欄にだけ持つ):
+
+    >>> ph = ["2026-12-11-ph-ra-10372-s8-ipc-180-snapshot.txt"]
+    >>> scan([("UR", "- §7.2(b) | 別の読み: フィリピンで排他的な許諾 | 法の側 | 根拠: RA 10372 による改正後の知的財産法 180.4 条は救済を認める（写しは rounds/ に無い）\n")], ph)
+    [('L1', 'UR', '写しは rounds/ に無い', '2026-12-11-ph-ra-10372-s8-ipc-180-snapshot.txt', False)]
+
     段落の末の印がその写しの名を書いていれば数えない。別の写しの名なら数える:
 
     >>> n1 = ["2026-12-01-uk-fisher-v-brooker-2009-snapshot.txt"]
@@ -426,7 +569,8 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                 #   1 句が中南米の写し 10 本に当たった (2026-12-19・#9253 の前の木の L289)
                 # 句の種類で鍵を絞る: 「判決本文は未取得」は判決の鍵、「条文は未取得」は条の鍵だけ
                 pk = "case" if a.group(0).startswith("判決") else "statute" if a.group(0).startswith("条文") else None
-                ks = keys(win, pk)
+                # 窓に国が無い Copyright Act・知的財産法の国は、句より前に同じ行が最後に名指した国 (UR の §7.2(b) は国を別の読みの欄にだけ持つ)
+                ks = keys(win, pk, last_country(line[:a.start()]))
                 # 窓 (句の節) が写しの名をそのまま引いていれば、句はその写しの外の物についての文 (FAQ の L391:
                 #   「… は `rounds/2026-11-19-jp-…` 、英国 s.11(2) の語は … rounds/ に写しは無く」)
                 found = sorted({n for k in ks for n in names
