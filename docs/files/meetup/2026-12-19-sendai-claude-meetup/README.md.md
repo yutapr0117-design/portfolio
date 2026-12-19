@@ -31,7 +31,7 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 ## Change impact
 
 - 配布物を Releases に置いたら、本文の「準備中」と SHA-256 の表を実物に当てて直す。
-- 「発表の言い方とリポジトリの記録の違い」の注は、5 人の合議（issue #9224）の条件 (a)(b)(d) で足した。拒否の通数の出所が示されたら、注と `LICENSES/` の記録（against #136・`ACD-OSI-BOTTLENECKS-POSTING.md`）を同じ PR で直す。
+- 「発表の言い方とリポジトリの記録の違い」の注は、5 人の合議（issue #9224）の条件 (a)(b)(d) で足した。条件 (c) の照らし（Muse・スライドの全 15 枚）で、スライドの 2 枚目と 13 枚目にも同じ通数が、2 枚目にも同じ向きの出自の文があると分かったので、注をスライドにも当てた。拒否の通数の出所が示されたら、注と `LICENSES/` の記録（against #136・`ACD-OSI-BOTTLENECKS-POSTING.md`）を同じ PR で直す。
 - ファイルを足す・消すときは、この写し（`docs/files/<path>.md`）も同じ commit で足す・消す（Check 108・413）。
 
 ## Audience-specific notes
