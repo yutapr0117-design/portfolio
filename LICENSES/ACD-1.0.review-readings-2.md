@@ -192,7 +192,7 @@ portfolio-1c の依頼（1.4 草案の §16.4 の名前と識別子の規律、�
 
 **逆側。** Cowan 氏が「今は分かりにくくない」とも書いているとおり、分かりにくさは読み手の慣れで変わる。ACD の理由の文は分かりやすさのために置いているが、長さとして数えられる。Perens 氏の問いは L0-R（使用を制限する独自の型）への問いで、委員会の理由書は使用を基準にしていない（§1.201・§1.223）。
 
-**この節が establish しないこと。** L0-R の審査の帰結（提出者が実質的に取り下げた・2019-01 の要約）はこの節では読んでいない。
+**この節が establish しないこと。** L0-R の審査の帰結（提出者が実質的に取り下げた・2019-01 の要約）はこの節では読んでいない〔2026-12-19 補い（採掘）: 帰結を書いた決める側の文は、同じスレッドの写しの最後の通に在る。License Committee Report を書いた Richard Fontana 氏（opensource.org のアドレス）は 2018-12-07 に、[*"In my most recent License Committee Report I recommended that the OSI reject L0-R."*](rounds/2017-09-license-review-license-zero-reciprocal-observed-22of22.txt#L625-L626) と書いた。続けて [*"at its November board meeting, the OSI chose not to make any decision on L0-R, because it appeared that the license submitter had effectively withdrawn the license from consideration."*](rounds/2017-09-license-review-license-zero-reciprocal-observed-22of22.txt#L628-L630) と書いた。委員会は却下を勧め、理事会は決めなかった。上の「2019-01 の要約」は Lukas Atkinson 氏の "2018 December Summary"（`license-review`・2019-01-07）で、OSI に頼まれて参加者が書いた月の要約である。決める側の文ではない（census の決める側の名簿に無い・写しは rounds/ に無い）。同じ結末は `against-2.md` #249 と `review-venue.md` の「結末」の段が読んでいる。この節の読み（B3・B2）は変えない〕。
 
 ## 1.229 承認済みに無いことをするライセンスの審査は速くも一致もしない、使うだけの人に法的な負担を課さない、OSI・FSF・Debian の全部に通るかを先に問う —— License Zero Reciprocal の審査（2017）（2026-11-15）
 
