@@ -52,6 +52,11 @@ L42: 11-16 の写しは UrhG 31 条 5 項だけで、句が言う 2・3 項を�
 節の「判決本文（PDF / 全文）は取れていない」は Kneschke の判決を言うが、名は節の見出しにも句の節にも無い) は拾わない。写しが在ることは、
 行の読みが正しいことを意味しない。候補を見た人が、行の欄に写しの名と逐語の片と逆側を足し、古い文に訂正の印を付ける (issue 9232 の形)。
 
+**出し方**: 候補ごとに、当たった鍵と、それが写しの何行目に在るかを出す (本文の区切りの見出し `===== … =====` を先に見る。file の名で
+当たった鍵には、頭の Articles: の行 —— 逐語の片の行数 —— を添える)。候補が在れば、最後に「印を書く前に写しの該当の行を開き、句の言う物
+(条・項・段落・判決の語) を写しが逐語で持つかを確かめる」の 1 行を出す (2026-12-19・ドシエの依頼。在りかを file の名と要約だけで書き、
+2 人が読み違えた —— ドシエの PR 9242 と、機械層が 11-30 の写しを「[689]–[693] の逐語 3 行」と書いた便。判決の語は [692] の 1 行だけだった)。
+
 使い方:
     python3 .github/scripts/find_stale_absence.py              # 候補を並べる (候補が在れば rc=1)
     python3 .github/scripts/find_stale_absence.py --self-test
@@ -334,8 +339,11 @@ def heads(text: str, snapshot: bool = False) -> list[str]:
     return out
 
 
-def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[str]] | None = None) -> list[tuple[str, str, str, str, bool]]:
+def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[str]] | None = None,
+         why: dict | None = None) -> list[tuple[str, str, str, str, bool]]:
     r"""(行, 冊, 句, 写しの名, 行の別の所で引いているか) の list。`units` は写しの名 → 頭と見出しの行 (`heads`)。
+    `why` に dict を渡すと、候補ごとに当たった鍵と、その鍵が在った所 (見出しの行・file の名なら None) を
+    `(行, 冊, 句, 写しの名) → [(鍵, 見出しの行 | None)]` で書き込む (印を書く前に写しの行を開くため・2026-12-19)。
 
     >>> names = ["2026-12-12-us-scotus-reid-1989-dastar-2003-snapshot.txt", "2026-11-19-us-17-usc-101-snapshot.txt"]
     >>> scan([("B", "| LH-41 | x | Reid（1989）—— 写しは rounds/ に無い |\n")], names)
@@ -382,6 +390,17 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     []
     >>> len(scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`) and more. " + "x" * 60 + " *(Corrected 2026-12-20 on another point: `rounds/2026-other.txt`.)*\n")], n1))
     1
+
+    当たった鍵と、それが在った所 (file の名なら None・見出しの行ならその行):
+
+    >>> why = {}
+    >>> _ = scan([("B", "| LH-103 | x。AI Act 53 条 1 項 (c) は写しが無い | y |\n")], list(u), u, why)
+    >>> why
+    {('LH-103', 'B', '写しが無い', '2026-11-16-eu-tdm-snapshot.txt'): [(('ai', 'act', '53'), 'added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)')]}
+    >>> why = {}
+    >>> _ = scan([("B", "| LH-41 | x | Reid（1989）—— 写しは rounds/ に無い |\n")], names, None, why)
+    >>> list(why.values())
+    [[(('reid',), None)]]
     """
     toks = {n: set(re.split(r"[-_.]", n.lower())) for n in names}
     units = units or {}
@@ -435,8 +454,59 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                     close = [i for i in (line.find("〕", m0), line.find(")*", m0)) if i > 0]
                     if f"「{a.group(0)}」" in line[m0:min(close + [m0 + 600])]:
                         found = []
+                if why is not None:
+                    for n in found:
+                        why[(label, book, a.group(0), n)] = [
+                            (k, None if set(k) <= toks[n] else next(
+                                (h for h in units.get(n, []) if k in keys(h) or set(k) <= set(re.split(r"[^0-9a-z]+", h.lower()))), None))
+                            for k in ks if set(k) <= toks[n] or k in ukeys[n] or any(set(k) <= t for t in usets[n])]
                 out.extend((label, book, a.group(0), n, n in line) for n in found)
     return out
+
+
+def evidence(why: list, text: str) -> list[str]:
+    r"""候補の下に出す行: 当たった鍵と、それが写しの何行目に在るか。file の名で当たった鍵には Articles: の行 (逐語の片の行数) も添える。
+    行は物理の行で探し、本文の区切りの見出し (`===== … =====`・`---- added …`) を先に見る —— 逐語の片はその下に在る
+    (gesetze-im-internet の URL も鍵 de・urhg・54 を持つので、頭の Source: の行より見出しを出す)。頭の欄の続きの行の URL は、継いだ頭
+    ではなく、その URL の在る行を出す。
+    >>> t = ("Source: (1) Act\n        https://www.gesetze-im-internet.de/urhg/__54.html\n"
+    ...      "Articles: § 54 (1 sections below; 2 lines of verbatim passages)\n----- begin -----\n===== UrhG § 54 (Vergütungspflicht) =====\n")
+    >>> for e in evidence([(("de", "urhg", "54"), None), (("url", "gesetze-im-internet.de/urhg/__54.html"), "Source: (1) Act https://…")], t):
+    ...     print(e)
+    鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」に在る —— Articles: § 54 (1 sections below; 2 lines of verbatim passages)
+    鍵 url・gesetze-im-internet.de/urhg/__54.html は写しの 2 行目「https://www.gesetze-im-internet.de/urhg/__54.html」
+    >>> evidence([(("s54",), None)], "Articles: s 54 (1 sections below)\n")[0]
+    '鍵 s54 は写しの file の名と 1 行目「Articles: s 54 (1 sections below)」に在る'
+    """
+    out = []
+    lines = text.split("\n")
+    art = next((x.strip()[:110] for x in lines if x.startswith("Articles:")), "")
+
+    marks = [i for i, x in enumerate(lines, 1) if re.match(r"(?:={3,}|-{3,}\s*added)", x)]
+
+    def where(k: tuple[str, ...]) -> int | None:
+        def hit(x: str) -> bool:
+            return k in keys(x) or (len(k) > 1 and set(k) <= set(re.split(r"[^0-9a-z]+", x.lower())))
+        return (next((i for i in marks if hit(lines[i - 1])), None)
+                or next((i for i, x in enumerate(lines, 1) if hit(x)), None))
+
+    for k, head in why:
+        no = where(k)
+        if no is None and head is not None:
+            no = next((i for i, x in enumerate(lines, 1) if head[:40] in x), None)
+        at = f"{no} 行目「{lines[no - 1].strip()[:110]}」" if no else ""
+        if head is None:
+            same = bool(no) and lines[no - 1].startswith("Articles:")
+            out.append(f"鍵 {'・'.join(k)} は写しの file の名" + (f"と {at}" if at else "") + "に在る"
+                       + (f" —— {art}" if art and not same else ""))
+        else:
+            out.append(f"鍵 {'・'.join(k)} は写しの " + (at or f"頭「{head[:110]}」"))
+    return out
+
+
+CHECK_BEFORE_MARK = ("# 候補は句の鍵と写しの名・見出しが合っただけ。印を書く前に写しの該当の行を開き、句の言う物 (条・項・段落・判決の語) を"
+                     "写しが逐語で持つかを確かめる (2026-12-19: file の名と要約だけで在りかを書き、2 人が読み違えた —— ドシエの PR 9242 と、"
+                     "11-30 の写しの「[689]–[693] の逐語 3 行」は判決の語が [692] の 1 行だけだった)")
 
 
 def main(argv: list[str]) -> int:
@@ -456,10 +526,15 @@ def main(argv: list[str]) -> int:
     paths = sorted(p for p in (lic / "rounds").iterdir() if p.is_file())
     names = [p.name for p in paths]
     units = {p.name: heads(p.read_text(encoding="utf-8", errors="replace"), p.name.endswith("-snapshot.txt")) for p in paths}
-    found = scan(books, names, units)
+    why: dict = {}
+    found = scan(books, names, units, why)
     for lh, book, phrase, name, cited in found:
         print(f"{lh} ({book}): 「{phrase}」 → rounds/{name} ({'行の別の所で引いている' if cited else '行は引いていない'})")
+        for e in evidence(why.get((lh, book, phrase, name), []), (lic / "rounds" / name).read_text(encoding="utf-8", errors="replace")):
+            print(f"    {e}")
     print(f"# 冊 {len(books)}・写し {len(names)} 本・候補 {len(found)} (句 {len({(x[0], x[1], x[2]) for x in found})})")
+    if found:
+        print(CHECK_BEFORE_MARK)
     return 1 if found else 0
 
 
