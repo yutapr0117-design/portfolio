@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-10.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-18
+last-updated: 2026-12-19
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-9.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -291,7 +291,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **読み。**
 - (順側) この 6 通と参加者の 1 通の範囲では、12-17 の前の記録は「ライセンスは compiled form での配布を**許さなければならない**」の向きだけである。OSD 2 の本文も *"must allow distribution in source code as well as compiled form"* と書く（Swiger 氏の引用・2013 年の Fontana 氏の引用）。ACD-1.4 の 4.2 が形を名指すのは、この向きでは要件を満たす語である。
 - (新しさ) McCoy Smith 氏の 2026 年の物差し（ソースを伴わない選択肢を語が明示すると OSD 2 に反する）を、12-17 の前に述べた決める側の通は、この型では見つからない。この型の数えの範囲では新しい読みで、委員会の先例にはまだなっていない。
-- (逆側・同じ重さ) 2 つの向きは両立しうる。Perens 氏の物差しは「compiled form の配布を**許す**か」、Smith 氏の物差しは「ソースを**伴わずに**許すと語が言うか」で、ACD-1.4 は前者を満たし、後者に当たる（4.2 と 10.2）。新しい読みであることは、当たらないことを意味しない。今の委員長の読みは、古い記録より重く読まれうる。IPA Font License は Perens 氏の OSD 2 の指摘の後に承認されたが（`review-precedents.md` §1.105）、OSD 2 の論点がどう解かれたかはこの節では読んでいない。
+- (逆側・同じ重さ) 2 つの向きは両立しうる。Perens 氏の物差しは「compiled form の配布を**許す**か」、Smith 氏の物差しは「ソースを**伴わずに**許すと語が言うか」で、ACD-1.4 は前者を満たし、後者に当たる（4.2 と 10.2）。新しい読みであることは、当たらないことを意味しない。今の委員長の読みは、古い記録より重く読まれうる。IPA Font License は Perens 氏の OSD 2 の指摘の後に承認されたが（`review-precedents.md` §1.105）、OSD 2 の論点がどう解かれたかはこの節では読んでいない〔2026-12-19 補い（採掘）: 解かれ方は `review-precedents.md` の §1.110 が読んでいる（上で引いた §1.105 は TOPPERS の節で、IPA の提出には訂正の注で触れるだけ）。Perens 氏 2009-02-17 の物差しは [*"OSD #2 requires that the license allow distribution in compiled form as well as source form."*](rounds/2009-02-license-review-ipa-font-license-observed-1of3.txt#L542-L543) で、差分ファイルでしか派生版を配れない初版は compiled form の配布を許さない、と読んだ。提出者の側（IPA に代わって提出した Mori Hamada & Matsumoto の Yuko Noguchi 氏）は 2009-03-04 に [*"IPA decides to drop all the requirements regarding the difference file, and thus, also deleted the definition of the difference"*](rounds/2009-02-license-review-ipa-font-license-observed-2of3.txt#L540-L541) … と書き、同じ日に Perens 氏は、異議を聞いて応えたことに謝意を述べ、[*"I feel the major issues have been resolved."*](rounds/2009-02-license-review-ipa-font-license-observed-3of3.txt#L25) と書いた（OSD 2 と名指してはいない）。解いたのは compiled form の配布を**許す**側の欠け（Perens 氏の物差し）で、ソースを伴わない選択肢を語が明示するかという McCoy Smith 氏の物差しには、この先例は答えない〕。
 - (型の外) 数えた型は「OSD 2 の語」と「形の語」が同じ通に在るものだけで、*"the Open Source Definition's second criterion"* のような言い方や、形を *source only* と書く通は数えていない。決める側の名の表も、`census_decision_statements.py` の表の主な名に限った。
 
 **この節が establish しないこと。** 型の外の言い方で、Smith 氏の読みと同じ向きを述べた通が無いこと。IPA Font License の審査で、OSD 2 の論点がどう決着したか。PMP-SBsSL の帰結。
