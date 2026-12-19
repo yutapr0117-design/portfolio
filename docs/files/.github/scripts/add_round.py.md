@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/add_round.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-19
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/sync_stated_counts.py (runbook §9 の数を書き直す)
 ---
 
@@ -14,7 +14,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約) / .github/scripts/
 1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用と添付を除いた本文の部分一致）で通を選ぶ。
 2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved の日付は月の写しの更新日時。
 1. 月の写し（`DOSSIER_ARCHIVE_CACHE`、既定 `~/osi-archive-cache`）を pipermail の区切り行で通に分ける。件名・差出人・Date・本文の決め手（`--needle`・引用行を除いた本文の部分一致）で通を選ぶ。
-2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved は全入力の月の写しの更新日（UTC）の単一日または最古..最新の範囲。Source-copy-mtimes-UTC に各ファイル名と UTC の更新日時を残す。先頭の月の更新日で他の月を代表させない。mtime は HTTP 取得日時を証明する記録ではない。
+2. ヘッダ（Source / Retrieved / Messages / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Retrieved は全入力の月の写しの更新日（UTC）の単一日または最古..最新の範囲。Source-copy-mtimes-UTC に各ファイル名と UTC の更新日時を残す。先頭の月の更新日で他の月を代表させない。mtime は HTTP 取得日時を証明する記録ではない。 同じ行の「read」の日と mirror の last-updated も UTC の日で書く（2026-12-19 から。それまでは手元の日で、JST の 0〜9 時には 1 行の中で時刻帯が混ざり、UTC でまだ来ていない日を書いていた）。
 2. ヘッダ（Source / Retrieved / Messages / Subject-filter / Selected-subjects / Senders / Position）と `----- begin verbatim -----` を書き、選んだ通をそのまま続ける。Messagesは件名条件に一致した通の母数と選んだ通の数、Subject-filterはliteral/regexと条件、Selected-subjectsは選んだ通の件名一覧（いずれもJSONの文字列/配列）を記録する。部分一致の先頭の題名と日付を、後で絞った通すべての会話の来歴として転記しない。Retrieved の日付は月の写しの更新日時。
 3. 1,000 行を越えるなら止め、800 行を越えるなら警告する。
 4. `docs/files/` の mirror の雛形を `--what` / `--why` で書く。

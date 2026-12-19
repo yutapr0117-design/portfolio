@@ -581,7 +581,9 @@ def cache_month(name):
 
 def stale_months():
     """月末前の mtime・最新の月の遅れ・年月を読めない写しを返す。完全な取得の認定ではない。"""
-    today = datetime.date.today()
+    # 月の境は UTC の日で数える (2026-12-19)。self-test (_selftest_cache_freshness.py) も UTC で mtime と前の月を与える。
+    #   手元 (JST) の日だと、月の 1 日の 0〜9 時に取った写しを、UTC ではまだ終わっていない月の完了した写しと読む
+    today = datetime.datetime.now(datetime.timezone.utc).date()
     issues, newest = [], {}
     for path in glob.glob(f"{CACHE}/*.txt"):
         name = os.path.basename(path)
@@ -590,7 +592,7 @@ def stale_months():
             issues.append(f"{name} はファイル名から年月を判定できない（鮮度未評価）")
             continue
         group, year, month, end = period
-        if datetime.date.fromtimestamp(os.path.getmtime(path)) < end <= today:
+        if datetime.datetime.fromtimestamp(os.path.getmtime(path), datetime.timezone.utc).date() < end <= today:
             issues.append(f"{name} は月の終了前の mtime")
         newest[group] = max(newest.get(group, (0, 0)), (year, month))
     behind = [f"{lst} は {y}-{mo:02d} まで" for lst, (y, mo) in sorted(newest.items())
