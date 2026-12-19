@@ -20,6 +20,9 @@ PDF から手元で取り出したときは --pdf-tool でその道具を名指�
 
 **書くもの**: `LICENSES/rounds/<YYYY-MM-DD>-<slug>-snapshot.txt` (既に在れば止まる)・mirror doc・rounds/ の在庫表 (分冊) の 1 行。
 最後に写し・mirror・在庫表の分冊を git add して `sync_stated_counts.py --apply` を回し、未 stage のまま残った file を名指す。--dry-run は何も書かない。
+書く前に (--dry-run でも)、この写しで古くなりうる「写しは無い」の句を `find_stale_absence.py` の読みで並べ、当たった鍵と写しの行を
+添える (2026-12-19・機械層。古い句の少なくとも 16 行は、句が先に書かれ後で写しが置かれた型だった)。止めはしない —— 候補を開いて確かめ、
+写しが句の言う物を逐語で持つなら、句の直後に〔日付 補い（役）: `rounds/<写しの名>` が持つ〕と書く。
 
 使い方:
     python3 .github/scripts/add_law_snapshot.py --slug us-17-usc-203-1201 --law "17 U.S.C. (United States Code, Title 17)" \\
@@ -281,6 +284,33 @@ def retrieval_time(value: str) -> datetime.datetime:
         raise argparse.ArgumentTypeError("取得日時には時刻とタイムゾーンが必要 (例: 2026-11-20T09:30:00Z)") from exc
 
 
+def stale_phrases(name: str, text: str, books: list[tuple[str, str]]) -> list[str]:
+    r"""この写しを置くと古くなりうる「写しは無い」の句を、find_stale_absence.py と同じ形の行で返す (2026-12-19・機械層)。
+
+    **なぜ**: 2026-12-19 にドシエと採掘が手で直した古い句 (台帳の外の冊を含む) を 077bd8f8 の木で数えると、38 行のうち少なくとも
+    16 行は、句の行の最終更新が写しの日付より前だった (句が先に書かれ、後で写しが置かれた「補い」の型)。その 17 本の写しのうち 16 本は
+    この道具の形の頭 (Law:・Articles:) を持つ。置いた時点でどの句が古くなるかを言えば、置いた人がその場で印を書ける。
+    find_stale_absence.scan を、置く 1 本に絞って回す (scan の照合は写しごとに独立なので、全数の走査の部分集合と同じ)。
+
+    >>> head = ("Source: https://www.gesetze-im-internet.de/urhg/__54.html\nLaw: Urheberrechtsgesetz (UrhG)\n"
+    ...         "Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)\n----- begin fetched passages -----\n"
+    ...         "===== UrhG § 54 (Vergütungspflicht) =====\n")
+    >>> for x in stale_phrases("2026-12-19-de-urhg-54-snapshot.txt", head, [("J.md", "独の UrhG 54 条の写しは rounds/ に無い。\n")]):
+    ...     print(x)
+    L1 (J.md): 「写しは rounds/ に無い」 (行は引いていない)
+        鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」に在る —— Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)
+    >>> stale_phrases("2026-12-19-de-urhg-54-snapshot.txt", head, [("J.md", "UrhG 54 条の写しは無い〔2026-12-19 補い: 在る〕。\n")])
+    []
+    """
+    import find_stale_absence as fsa
+    why: dict = {}
+    out = []
+    for lh, book, phrase, _, cited in fsa.scan(books, [name], {name: fsa.heads(text, True)}, why):
+        out.append(f"{lh} ({book}): 「{phrase}」 ({'行の別の所で既にこの写しを引いている' if cited else '行は引いていない'})")
+        out.extend(f"    {e}" for e in fsa.evidence(why.get((lh, book, phrase, name), []), text))
+    return out
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--retrieval-self-test"]:
         import doctest
@@ -478,6 +508,15 @@ def main(argv: list[str]) -> int:
         return 1
     print(f"{rel}: {len(heads)} 条・逐語の片 {verb_lines} 行・注記 {note_lines} 行・{lines} 行・本文の sha256 {digest[:16]}…・当てる条 {clauses}")
     print(f"在庫表 ({inv.name}): {row[:100]}… を {at_line} 行目の後へ")
+    # この写しで古くなりうる「写しは無い」の句 (2026-12-19・機械層)。置いた人がその場で印を書けるように、dry-run でも出す。止めはしない
+    stale = stale_phrases(out.name, text, [(p.name, p.read_text(encoding="utf-8"))
+                                           for p in sorted((ROOT / "LICENSES").glob("*.md"))])
+    if stale:
+        print("この写しで古くなりうる「写しは無い」の句 (find_stale_absence.py の読み・鍵が合った候補であって、誤りの証拠ではない):")
+        for x in stale:
+            print(f"  {x}")
+        print(f"  —— 写しの該当の行を開き、句の言う物 (条・項・段落・判決の語) を逐語で持つかを確かめる。持つなら句の直後に"
+              f"〔{today} 補い（<役>）: `rounds/{out.name}` が持つ〕と書く")
     if o.dry_run:
         # 書く前にヘッダ (Retrieved・Form・Applied to) を目で見られるように出す (2026-11-30・7f: 版の名乗りの誤りは書いてから気づいた)
         print(text.split("----- begin fetched passages -----", 1)[0].rstrip())
