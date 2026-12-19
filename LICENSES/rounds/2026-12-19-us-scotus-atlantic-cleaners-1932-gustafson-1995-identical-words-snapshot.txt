@@ -1,0 +1,24 @@
+Source: https://www.law.cornell.edu/supremecourt/text/286/427
+        https://www.law.cornell.edu/supremecourt/text/513/561
+Law: Atlantic Cleaners & Dyers, Inc. v. United States (1932) and Gustafson v. Alloyd Co. (1995) (U.S. Supreme Court)
+Articles: Atlantic Cleaners, Gustafson (2 sections below; 4 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-19 19:49:40 UTC by 67346a, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 016dfffc3e758247865acfd07808313c2b14b77cb009506f8fdb7bfae86cf93c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Atlantic Cleaners & Dyers, Inc. v. United States, 286 U.S. 427 (1932) (identical words in different parts of the same act) =====
+"Undoubtedly, there is a natural presumption that identical words used in different parts of the same act are intended to have the same meaning."
+"But the presumption is not rigid and readily yields whenever there is such variation in the connection in which the words are used as reasonably to warrant the conclusion that they were employed in different parts of the act with different intent."
+（注）Cornell LII の頁（https://www.law.cornell.edu/supremecourt/text/286/427）。頁は "Decided May 23, 1932." と "Mr. Justice SUTHERLAND delivered the opinion of the Court." を示す。2 文とも、頁が「8」と番号を付けた段に在る（番号は頁のもので、数えたものではない）。2 文の間には "Courtauld v. Legh, L. R., 4 Exch. 126, 130." の文が在る。取得したエージェントは 125 字以内の連続した逐語の片で返し（1 文目は 2 片、2 文目は 3 片）、片の継ぎ目で結んだ（間に足した字は無い）。頁に [286 U.S. …] の頁の印は無い。
+
+===== Gustafson v. Alloyd Co., 513 U.S. 561 (1995), No. 93-404 (the normal rule of statutory construction; noscitur a sociis) =====
+"Only last term we adhered to the "normal rule of statutory construction" that "identical words used in different parts of the same act are intended to have the same meaning." Department of Revenue of Oregon v. ACF Industries, Inc., 510 U.S. ----, ----, 114 S.Ct. 843, 845, 127 L.Ed.2d 165 (1994) (internal quotation marks and citations omitted); see also Brooke Group Ltd. v. Brown & Williamson Tobacco Corp., 509 U.S. ----, ----, 113 S.Ct. 2578, 2591, 125 L.Ed.2d 168 (1993); Atlantic Cleaners & Dryers, Inc. v. United States, 286 U.S. 427, 433, 52 S.Ct. 607, 609, 76 L.Ed. 1204 (1932)."
+"The constructional problem is resolved by the second principle Alloyd overlooks, which is that a word is known by the company it keeps (the doctrine of noscitur a sociis )."
+（注）Cornell LII の頁（https://www.law.cornell.edu/supremecourt/text/513/561）の法廷意見。頁は "No. 93-404."、"Decided Feb. 28, 1995."、"Justice KENNEDY delivered the opinion of the Court, in which REHNQUIST, C.J., and STEVENS, O'CONNOR, and SOUTER, JJ., joined." を示す。1 文目は頁が「23」、2 文目は「32」と番号を付けた段に在る（番号は頁のもの）。取得したエージェントは 125 字以内の連続した逐語の片で返し（1 文目は 6 片、2 文目は 3 片）、片の継ぎ目で結んだ。頁は事件名を "Dryers" と綴る（286 U.S. 427 の頁の事件名は "Dyers"）。"sociis )." の括弧の前の空白は頁のまま。"510 U.S. ----" の線は頁の引用の空欄で、頁の印ではない。取得した道具は頁の 97,745 字のうち先頭の 39,938 字だけを逐語で返し、2 文ともその内に在る。道具が残りについて返した要約は使っていない。
+（注）取得は 2026-12-19 19:44 UTC から 19:49:40 UTC の間（date -u で挟んだ。前の端は、取得を頼む前に最後に date -u を読んだ時刻）。2 頁を 1 つずつ取った。2 判決とも、取得したエージェントが返した逐語の片で、全文の写しではない。
+（注）読み（jurisdictions-2 の 2 段 —— Hermes の PR 9210 と PR 9217・7 冊目の T441 の第 1 組と第 5 組）: 同じ語は同じ意味という推定（Atlantic Cleaners の 1 文目・Gustafson の 23 段）は、*of this Dedication* を伴わない名詞の application と、目的語の無い acceptance を、草案の他の所の意味（特許の出願・4.2 の申込みの承諾）へ寄せる向きに働く。推定は文脈で破れる（Atlantic Cleaners の 2 文目）。Gustafson の 32 段の noscitur a sociis は、submission と並べた acceptance を寄与の受け入れへ寄せる逆側の材料である。どれも推定で、どちらの向きも決めない。
