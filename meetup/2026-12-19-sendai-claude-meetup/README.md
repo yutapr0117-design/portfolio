@@ -9,8 +9,8 @@
 ## ファイル
 
 - `LT-meetup-20261219-fullvideo.ja.srt` — 全体動画の日本語字幕（このフォルダにあります）
-- `LT-meetup-20261219.pptx` — 発表スライド（15枚、約22MB）。サイズが大きいため、GitHub Releases（タグ: meetup-20261219）で配布します（準備中）
-- `LT-meetup-20261219-fullvideo.mp4` — 全体動画（255.583秒、約24MB）。同上
+- `LT-meetup-20261219.pptx` — 発表スライド（15枚、約22MB）。サイズが大きいため、GitHub Releases（タグ: meetup-20261219）で配布しています: https://github.com/yutapr0117-design/portfolio/releases/tag/meetup-20261219
+- `LT-meetup-20261219-fullvideo.mp4` — 全体動画（255.583秒、約24MB）。同じReleaseからダウンロードできます
 
 ### SHA-256
 
