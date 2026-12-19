@@ -295,8 +295,8 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.6（T371） | 別の読み: 5.6 の不主張は約束でない | 一意 | 根拠: *"The Dedicator covenants not to assert rights in that material"*（議題 123 で詰めた語・効果は同じ）
 - §1.12（T373） | 別の読み: *Anyone may apply this Dedication* の *Anyone* に会社が入らない | 一意 | 根拠: *"and so do "anyone", "everyone", "someone", and "whoever""*
 - §5.5(b)（T374） | 別の読み: 規約に同意した account からだけ取れる、が取得の手段の限りに入る | 一意 | 根拠: *"except a term limiting only the rate or technical means of obtaining it"*（T383 の前の語） —— 同意は技術の手段でない
-- §1.7（T375） | 別の読み: 出願を譲った後の譲受人の登録の請求項が Patent Claim でない | 一意 | 根拠: *"a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim"*
-- §7.5・§7.2(b)（T375） | 別の読み: 出願の譲受人は縛られない | 一意 | 根拠: *"an application on which a claim that Section 2.5(b) would reach may be granted"*・*"a right, claim, or application that Section 7.5 describes"*
+- §1.7（T375） | 別の読み: 出願を譲った後の譲受人の登録の請求項が Patent Claim でない | 一意 | 根拠: *"a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim"* —— 日本特許法では、特許を受ける権利は特許権と別個に移転でき（33 条 1 項・出願後の承継は届出が効力発生要件、34 条 4 項）、出願段階で許諾された仮通常実施権は設定登録により通常実施権とみなされる（34 条の 3 第 1・2 項・有利、写し `rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt`・LH-117）。逆側（法の層・2026-12-20 補記・Gemini）: 特許を受ける権利が共有の場合は他の共有者の同意なく仮通常実施権を許諾できず（33 条 4 項）、また出願公開後から設定登録前までの実施に対する補償金請求権（65 条 1 項）は「侵害される請求項」に当たらず E106 (ii) として各国の法と errata 開示に残る（同写しは WebFetch の逐語でありバイトコピーではない）
+- §7.5・§7.2(b)（T375） | 別の読み: 出願の譲受人は縛られない | 一意 | 根拠: *"an application on which a claim that Section 2.5(b) would reach may be granted"*・*"a right, claim, or application that Section 7.5 describes"* —— 写し `rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt` の特許法 33 条・34 条（出願前後の承継）の下でも、出願譲渡前の献呈者による §7.5 の承継約束と §7.2(b) の譲受人拘束の対象に出願を明示した（有利・LH-117）。逆側: 届出を経た出願譲受人に契約外の承継拘束がどこまで及ぶか、および出願係属中の補償金請求（65 条 1 項）の扱いは各法域の特許法に委ねられる（2026-12-20 補記・Gemini）
 
 ### 19.25 構造の書き直し（議題 118・Claude Duet の PR 8884・本文 28）
 
