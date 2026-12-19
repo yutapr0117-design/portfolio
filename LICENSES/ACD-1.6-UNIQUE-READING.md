@@ -120,7 +120,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.11 法の隙の読み 3 回目の A 節（議題 100・2026-12-08・本文 28）
 
 - §2.5(b)（T261） | 別の読み: 行使できる請求項の約束が、Work と無関係な献呈者の全特許に及ぶ | 一意 | 根拠: 第 2 の肢にも *"as paragraph (a) or (b) of Section 2.3 states"*
-- §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる
+- §8.2(a)（T262） | 別の読み: 詐欺・故意の例外が過失から生じた場合に限られる | 一意 | 根拠: *"liability for death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence"* —— 限りの句は *death or personal injury* の直後で、詐欺の肢は後ろ —— 直前の語だけに掛ける読み（過失によらない死亡）は文の上で立つが、承認済み 6 本と UCTA 2 条 1 項の同じ並びは両方に掛けて読まれる。米国判例法上の解釈準則（2026-12-20 補記・Gemini）: *Facebook, Inc. v. Duguid*（2021・列全体修飾準則）は末尾の修飾語が列全体に掛かる推定を示し、*Lockhart v. United States*, 577 U.S. 347 (2016)（直前先行詞準則）も文脈次第で覆りうる推定にとどまる（写し `rounds/2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt`）。逆側: 両準則はいずれも絶対則ではなく、制定法解釈判例の契約条項への当てはめは裁判所の文脈判断に委ねられる（同写しは WebFetch の短い逐語片であり判決全文のバイトコピーではない）
 - §4.2（T265） | 別の読み: 献呈者の死亡・解散・譲渡の後に初めて行為する者には承諾する申込みが無い | 一意 | 根拠: *"It survives the Dedicator's death or dissolution or any transfer"*（議題 123 で詰めた語・効果は同じ）
 - §7.6・§10.4（T266） | 別の読み: 8.2 の下で約束の救済が無い | 一意 | 根拠: *"which does not limit an order to perform it"*（T378 の前の語）
 
@@ -287,7 +287,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.2（T367） | 別の読み: 放棄の主体が献呈そのもの | 一意 | 根拠: *"The Dedicator waives any power under such a law"*
 - §5.6（T362） | 別の読み: 回避の放棄が手段を問う | 一意 | 根拠: *"to the extent the circumvention is done in order to exercise"*
 - §7.2(b)（T363） | 別の読み: 7.5 の現在形で、7.2(b) の過去の譲渡の時の請求が外れる | 一意 | 根拠: *"a right or claim that Section 7.5 describes"*（T375 の前の語） —— 7.5 の *when it is transferred* は 7.2(b) の譲渡の時に当たる
-- §8.2(c)（T368） | 別の読み: 他人に主張させた責任が制限の内に入る | 一意 | 根拠: *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"* —— 行為の列は前のまま
+- §8.2(c)（T368） | 別の読み: 他人に主張させた責任が制限の内に入る | 一意 | 根拠: *"liability for asserting a claim or exercising a right, or, other than as the law requires, authorising or assisting another person to do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6"* —— 行為の列は前のまま。末尾の *in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6* の掛かりについて（2026-12-20 補記・Gemini）: 米国最高裁の *Facebook, Inc. v. Duguid*（2021・列全体修飾準則）は列全体（献呈者自身の主張・行使および授権・助力の双方）へ掛ける読みを支える（有利・写し `rounds/2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt`）。逆側: *Lockhart v. United States*, 577 U.S. 347 (2016) の直前先行詞準則を採れば直前の句のみへ掛かる別解釈が残り、両準則とも文脈依存の推定にとどまる
 - §10.2（T365） | 別の読み: 授権を受けた者の置いた通知が条の途中の文に入らない | 一意 | 根拠: *"In Section 10.2, a notice placed with a Dedicator's authority is placed by that Dedicator."*
 - §10.4（T366） | 別の読み: 作って提出した者が献呈者にならない | 一意 | 根拠: *"Each person on whose authority, the submitter's own included, a Contribution is submitted"*
 
