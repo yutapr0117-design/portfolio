@@ -306,7 +306,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §8.2（T378） | 別の読み: 一般の文が 2.5(a)・7.6・10.4 の約束に掛からない | 一意 | 根拠: *"Section 8.2 does not limit an order to perform a covenant or undertaking in this Dedication."*
 - §7.4（T379） | 別の読み: 列に無い約束を頼れない | 一意 | 根拠: *"every covenant and undertaking in this Dedication"*
 - §8.1（T381） | 別の読み: 法が保守の義務を課す所でも義務が無いと言い張る | 一意 | 根拠: 2.7 *"to the fullest extent the law permits"* が 8.1 の *disclaimer* に掛かる
-- §5.5(b)（T383） | 別の読み: 自動の収集を禁じる規約が 5.1 の外 | 一意 | 根拠: *"except a term limiting only the rate of obtaining it"*
+- §5.5(b)（T383） | 別の読み: 自動の収集を禁じる規約が 5.1 の外 | 一意 | 根拠: *"except a term limiting only the rate of obtaining it"* —— *technical means* を外し、自動収集を禁じる・条件付ける役務規約をすべて §5.1 へ戻した（LH-126・受け手に有利）。逆側（献呈者に重い・2026-12-20 補記・Gemini）: EU DSM 指令 2019/790 前文 16 がシステム・データベースの安全と完全性の保護手段として挙げる IP アドレス検証や利用者認証（*IP address validation or user authentication*・写し `rounds/2026-12-14-eu-dsm-2019-790-recital-16-as-adopted-snapshot.txt`）も §5.5(b) の例外から外れて §5.1 に戻るため、献呈者の役務は Work の写しの取得に認証を課せない（同写しは WebFetch の 2 つの短い逐語片と要約注であり全文のバイトコピーではない）
 
 ### 19.26 2.3(a) の寄与の時点（議題 119・本文 28）
 
