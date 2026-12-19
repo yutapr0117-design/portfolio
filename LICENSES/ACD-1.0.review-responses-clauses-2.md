@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-19
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -32,6 +32,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 >
 > This is the section where I would most welcome correction, and I have flagged
 > it as unreviewed by counsel.
+
+*(Dossier note, 2026-12-19 — not part of the answer above.)* On `license-review` (2026-12-18, PMP-SBsSL 1.1) Shuji Sado wrote that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
 
 **Q. §12.4 が遺族・遺言執行者まで拘束すると言うのは無理では。**
 
