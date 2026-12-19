@@ -1,0 +1,24 @@
+Source: https://de.openlegaldata.io/case/olghh-2025-12-10-5-u-10424
+Law: Hanseatisches Oberlandesgericht Hamburg, Urteil 5 U 104/24 (Kneschke v. LAION) — Open Legal Data republication (third party, not the court's own text)
+Articles: Head, Tenor, Rn. 71 (3 sections below; 6 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-19 00:56:49 UTC by portfolio-34, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f34e382809fec09c8ad1a8864f022e7fdea4d16030d68208a7c6e64597e7f1ff (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 6.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Head (Open Legal Data republication) =====
+"Urteil vom Hanseatisches Oberlandesgericht (5. Zivilsenat) - 5 U 104/24"
+"Erschienen am:" "2025-12-10"
+（注）頁の見出しの欄。ECLI の欄は空。日付は「Erschienen am」（掲載日）の欄で、言渡日の欄は別に無い。
+===== Tenor =====
+"Die Berufung des Klägers gegen das Urteil des Landgerichts Hamburg vom 27.09.2024, Az. 310 O 227/23, wird zurückgewiesen."
+"Der Kläger hat die Kosten des Berufungsverfahrens zu tragen."
+"Die Revision gegen dieses Urteil wird zugelassen."
+（注）第 1 文の「310」は、頁が「3」と「10 O 227/23」を link で分けて表示していたのを、道具がつないだもの。主文の第 3 文（仮執行）は置いていない。
+===== Rn. 71 =====
+"Ein Nutzungsvorbehalt bei online zugänglichen Werken ist nur dann wirksam, wenn er in maschinenlesbarer Form erfolgt."
+（注）頁は 111,809 字のうち最初の 39,932 字だけが逐語で返り、Rn. 89 の途中で切れた。留保の機械可読性と権利者への帰属を当てはめた段（Rn. 98〜125 ほか）は逐語で返らず、ここには置いていない。Rn. 16 と Rn. 27 は当事者の主張で、裁判所の判断ではない。
