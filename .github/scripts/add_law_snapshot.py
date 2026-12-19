@@ -301,6 +301,12 @@ def stale_phrases(name: str, text: str, books: list[tuple[str, str]]) -> list[st
         鍵 de・urhg・54 は写しの file の名と 5 行目「===== UrhG § 54 (Vergütungspflicht) =====」に在る —— Articles: § 54 (1 sections below; 1 lines of verbatim passages, 0 note lines)
     >>> stale_phrases("2026-12-19-de-urhg-54-snapshot.txt", head, [("J.md", "UrhG 54 条の写しは無い〔2026-12-19 補い: 在る〕。\n")])
     []
+
+    file の名に条の番号が無い写しは、見出しの行 (e-Gov の漢数字) から鍵を取る —— 置く写しの頭を scan に渡すのはこのため:
+
+    >>> jp = "Law: 民法\n----- begin fetched passages -----\n===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====\n"
+    >>> stale_phrases("2026-12-19-jp-co-ownership-share-waiver-snapshot.txt", jp, [("T.md", "日本では民法 255 条 —— 写しは無い。\n")])[1]
+    '    鍵 jp・minpo・255 は写しの 3 行目「===== 民法 第二百五十五条 (持分の放棄及び共有者の死亡) =====」'
     """
     import find_stale_absence as fsa
     why: dict = {}
@@ -329,6 +335,8 @@ def main(argv: list[str]) -> int:
                 rounds.mkdir(parents=True)
                 (root / "docs/files/LICENSES/rounds").mkdir(parents=True)
                 (root / "LICENSES/ACD-1.5-DRAFT.txt").write_text("  2.2 Grant.\n", encoding="utf-8")
+                # 古くなりうる句の段が main から出ることも見る (配線の確かめ・2026-12-19): 写しの Source の URL を引く「写しは無い」の行
+                (root / "LICENSES" / "B.md").write_text("| LH-1 | https://example.org/act の写しは無い |\n", encoding="utf-8")
                 body = root / "body.txt"
                 # 区切りの見出しは条の記号つき (article_in_heading は裸の数を法典の編番号・制定年と区別するため "Act 20" を条と取らない)
                 body.write_text('===== Act §20 (scope) =====\n"The passage from the source."\n', encoding="utf-8")
@@ -343,8 +351,10 @@ def main(argv: list[str]) -> int:
                         patch("_lib_git_guard.require_unambiguous_origin"), \
                         patch("_lib_rounds_inventory.insert_row", return_value=(rounds / "README.md", 1)), \
                         patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, "", "")), \
-                        contextlib.redirect_stdout(io.StringIO()):
+                        contextlib.redirect_stdout(io.StringIO()) as said:
                     code = main(args)
+                if "この写しで古くなりうる" not in said.getvalue() or "LH-1 (B.md)" not in said.getvalue():
+                    raise SystemExit("self-test failed: 古くなりうる「写しは無い」の句の段が出ない")
                 snap = next(rounds.glob("*-snapshot.txt")).read_text(encoding="utf-8")
                 mirror = next((root / "docs/files/LICENSES/rounds").glob("*.md")).read_text(encoding="utf-8")
                 expected = pdf or "WebFetch"
