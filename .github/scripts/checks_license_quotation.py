@@ -427,7 +427,8 @@ _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFER
                 "EXAMPLES.md",  # 議題 61 (2026-12-03): 1.4 の本文を架空の事実に当てる例 42 本。審査者に条の番号で読ませる外向きの冊
                 # 議題 43 の残りの段 (2026-11-30): errata・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL。前提の直し (470b の 9 件・
                 #   against の 470c 5 件・errata:65 の案の語を backtick へ) と照合の側の 2 つの例外 (#4618) の後に入れた
-                "ACD-1.0.errata*.md", "ACD-1.0.against*.md", "ACD-1.0.jurisdictions.md", "ACD-1.0.jurisdictions-2.md",
+                #   法域の分冊は [0-9] の glob (2026-12-19・3 冊目を切り出したとき。jurisdictions-sources*.md は面の外のまま)
+                "ACD-1.0.errata*.md", "ACD-1.0.against*.md", "ACD-1.0.jurisdictions.md", "ACD-1.0.jurisdictions-[0-9]*.md",
                 "QUESTIONS-FOR-COUNSEL*.md")  # 分冊 (法の側の段・72 の案・2026-11-30) も同じ面
 
 
