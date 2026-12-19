@@ -13,7 +13,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## Why
 
-Muse の PR 8101 が jurisdictions-2 のベネズエラの段（人格権の放棄の不可・58 条の譲渡の取消権・60 条の公の同意と正当な事由による取消し）の根拠に置いた。
+Muse の PR 8101 が jurisdictions-3 のベネズエラの段（人格権の放棄の不可・58 条の譲渡の取消権・60 条の公の同意と正当な事由による取消し）の根拠に置いた。
 
 ## How
 
@@ -25,7 +25,7 @@ Muse が WIPO Lex の英訳本文から写した（ヘッダに Body-SHA256 を�
 
 ## Change impact
 
-jurisdictions-2 のベネズエラの段と、台帳 LH-6・LH-7 は、この写しで確かめる。
+jurisdictions-3 のベネズエラの段と、台帳 LH-6・LH-7 は、この写しで確かめる。
 
 ## Audience-specific notes
 
