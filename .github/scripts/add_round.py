@@ -348,7 +348,9 @@ def main(argv: list[str]) -> int:
         if name not in senders:
             senders.append(name)
     retrieved, source_dates = source_copy_dates(srcs)
-    today = datetime.date.today().isoformat()
+    # 読んだ日と mirror の last-updated は UTC の日 (2026-12-19)。同じ行の Retrieved: が UTC の日付を名乗るので、
+    #   手元 (JST) の日だと 0〜9 時に 1 行の中で時刻帯が混ざり、UTC でまだ来ていない日を書いていた
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     # 原本は無改変で連ねる。途中の通に LF が無いと、次の From 区切りが本文に連結される。
     for number, message in enumerate(picked[:-1], 1):
         if not message.endswith("\n"):

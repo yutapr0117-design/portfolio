@@ -61,7 +61,8 @@ def reviewers_size_sites() -> list[dict]:
     if abs(said - real) <= real * 0.05:
         new_n, new_d = m.group(2), m.group(1)
     else:
-        new_n, new_d = f"{real:,}", datetime.date.today().isoformat()
+        # 実測日は UTC の日 (2026-12-19・日付を書く規律 date -u。下の asof の today と同じ基準)
+        new_n, new_d = f"{real:,}", datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     # 倍率は書いた語数と表の分母から毎回導く。語数の 5% の幅に関わらない: 提出の版を切り替える日は 472h が表の分母を
     #   1.4 へ替えるので、語数が幅の内でも倍率だけがずれて 472m が RED になる (50 の問い・2026-11-15)
     lw = int(lic.group(1).replace(",", ""))
