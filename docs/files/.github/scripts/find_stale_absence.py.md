@@ -73,7 +73,7 @@ main と 2 本を重ねた木に残る 9 句（11 候補）:
 
 - 写しが後で置かれた（手の一覧の外で、新しく見つけた）: jurisdictions の L500（UrhG 54 条は 12-08 から在る・54b 条は無い）、L649（Requirements of Writing (Scotland) Act 1995 s.1 は 12-11 から在る・s.2 と s.9B は無い）、FAQ-2 の L233（17 U.S.C. §106A は 11-16 の写しが持つ）、SUBMISSION-MATERIALS の L154（審査手続の頁は 09-14 の写しが持つ・FAQ の頁は公共ドメインと CC0 の 2 つの答えだけ）。QUESTIONS-FOR-COUNSEL の L395 は、ドシエの印が引く 12-06 の写しのほかに、11-30 の写しが [689]–[693] の逐語 3 行を持つ。
 - 扱いの決まっているもの: review-responses-meta の L287（UrhG 32a・統合がドシエへ渡した）、jurisdictions の L693（11-29 の記録の段で、同じ行が後で 2 本の写しを引く）。
-- 偽の候補（docstring の「限り」）: QUESTIONS-FOR-COUNSEL-LAW の L42 の 11-16 の写し（31 条 5 項だけ）、QUESTIONS-FOR-COUNSEL の L399（s 387 の句が s 382 の写しに当たる）。
+- 偽の候補（docstring の「限り」）: QUESTIONS-FOR-COUNSEL-LAW の L42 の 11-16 の写し（31 条 5 項だけ）、QUESTIONS-FOR-COUNSEL の L399（s 387 の句が s 382 の写しに当たる）。jurisdictions の L693 は日付を追う記録の行で、句（11-29 の 403）の約 150 字後に同じ行が 11-30 の写しの在りかを書く。読みは正しく、直さない（ドシエと機械層・2026-12-19）。
 
 2 巡目の対照（ドシエの #9261 の材料・5 件と負の対照）:
 
