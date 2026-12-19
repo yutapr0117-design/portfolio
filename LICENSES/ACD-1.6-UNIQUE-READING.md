@@ -86,7 +86,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 ### 19.8 束 L 第 2 部（議題 90・T206〜T213・T223〜T226・2026-12-05・本文 28）
 
 - §1.4・§7.4（T212） | 別の読み: You が全員になり、7.4 の受益者も全世界に広がる | 一意 | 根拠: 7.4 は *"Anyone who receives the Work, anything derived from it, or a Result, or who obtains"*（T376 の前の語） —— You を使わず列で名指す
-- §9.1（T212・T226） | 別の読み: 献呈者が 9.1 で自分の約束を狭く読ませる / 8 の免責が受け手に有利に狭く読まれる | 一意 | 根拠: *"Section 9.1 does not apply to Section 8, or operate in favour of a person in that person's capacity as a Dedicator"*
+- §9.1（T212・T226） | 別の読み: 献呈者が 9.1 で自分の約束を狭く読ませる / 8 の免責が受け手に有利に狭く読まれる | 一意 | 根拠: *"Section 9.1 does not apply to Section 8, or operate in favour of a person in that person's capacity as a Dedicator"* —— 条文上の解釈規則としては一意に §8 を除外する（献呈者に有利）。逆側（法の層・2026-12-20 補記・Gemini）: 英国消費者権利法 2015（Consumer Rights Act 2015）69 条 1 項（消費者契約・消費者向け通知で複数の意味が立ちうるとき消費者に最も有利な意味が優先する・写し `rounds/2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt`）や独 BGB 305c 条 2 項（写し `rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt`）の強行的な作成者不利原則の下では、§8.2(c) に複数の解釈が立つ場合に §9.1 の除外にかかわらず受け手（消費者）に有利な広い責任解釈が選ばれうる。もっとも無償の献呈が同法 2 条・61 条の消費者契約に該当するかは確立していない（同写しは WebFetch の 2 片であり全文のバイトコピーではない）
 - §8.2(c)（T207） | 別の読み: 法が強いる協力（証言・文書の提出）で上限の無い責任を負う | 一意 | 根拠: *"other than as the law requires"*
 - §3.1（T209） | 別の読み: 約束の限り（Work を名指す）が撤回と信頼の否認にも掛かる | 一意 | 根拠: 限りは *"and will make none that identifies the Work"*（T371 の前の語） の約束の句の中だけで、第 3 文は *"any Reservation in respect of the Work"* のまま
 - §8.2(a)（T210） | 別の読み: *resulting from negligence* が *personal injury* だけに掛かり、*death* は原因を問わない | 一意 | 根拠: *"in either case resulting from negligence"*（T262 の前の語）
