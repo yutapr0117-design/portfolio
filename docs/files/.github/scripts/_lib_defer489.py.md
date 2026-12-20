@@ -33,4 +33,11 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 ## How to verify
 
-`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 20 件・Check 489 の表に登録）。条件ごとの mutation 7 件（他の ERROR・時間切れでない項・本体を触る PR・SHA・success・本数・30 秒の境）は、それぞれ名指しした関数の doctest で落ちる（2026-12-20 に手で当てた）。
+`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 40 件・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 14 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
+
+- 条件: 他の ERROR・時間切れでない項・本体を触る PR・SHA・success・本数・30 秒の境。
+- 古い success へ遡る・実行中の run を success と読む（`pick_run`）。
+- import を 1 段だけたどる・関数の中の import を読まない（`import_closure`）。
+- import 先を渡さない・委ねないのに通す・CI を聞かない（`try_defer` の配線）。
+
+**(e) の範囲**: 489 の表の道具から、`import` と `from … import` を推移的にたどった file（12-20 の main で 105 本の道具から 178 file・scripts の 273 file のうち）。`__import__` と `importlib` は読まない。
