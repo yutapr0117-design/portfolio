@@ -38,6 +38,7 @@ from __future__ import annotations
 import argparse
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -127,9 +128,20 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                            f"{m.stdout}{m.stderr}")
         c = run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=wt, check=False)
         errors = [ln[:300] for ln in c.stdout.splitlines() if ln.startswith("ERROR:")]
+        deferred = ""
         if not validation_passed(c):
-            return False, (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
-                           + ("\n".join(errors) if errors else validation_diagnostic(c)))
+            stop = (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
+                    + ("\n".join(errors) if errors else validation_diagnostic(c)))
+            # 議題 132 (2026-12-20): 口が開いていれば、489 の時間切れだけを head の CI の 489 に委ねる (条件は _lib_defer489 の docstring)
+            if os.environ.get("SAFE_MERGE_DEFER_489_TIMEOUT") != "1" or c.returncode != 1:
+                return False, stop
+            import _lib_defer489
+            dd = run(["git", "diff", "-z", "--name-only", f"{base}...{head}"], check=False)
+            ok_d, why_d = (_lib_defer489.try_defer(c.stdout, [f for f in dd.stdout.split("\0") if f], head, wt)
+                           if not dd.returncode else (False, "委ねない: 変更 file の取得に失敗"))
+            if not ok_d:
+                return False, f"{stop}\n{why_d}"
+            deferred = "\n" + why_d
         # ADVISORY を知らせる (2026-11-30・d7): consistency は warning だけなら rc=0 なので、PR が新しい ADVISORY を足しても緑のまま
         #   merge されていた (#4770 が e2e の spec を 901 行にして Check 52 の advisory を鳴らし、main で 72 と 7e が見つけた)。
         #   merge は止めない (止める規則は合議の対象) —— 統合が読めるよう、重ねた形の warning を OK の文に添える。main は ADVISORY 0 の運用
@@ -152,6 +164,7 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
                              + "\n".join(added[:6]))
             if kept:
                 warn_note += f"\n(main にも在る ADVISORY {kept} 件は省いた)"
+        warn_note = deferred + warn_note
         # 確定の道具と、確定の直後に効く面を触る PR は、確定の予行も重ねた形で回す (2026-11-24・fc): 予行は週次 (mutation-probe.yml)
         #   でしか回らず、#3922 (道具が空の「## 記述子の候補」を置く) と #3932 (468z がその節を読む) は、それぞれ緑で入ったのに
         #   組み合わせで次の確定を止めていた (#4000 で直した)。予行は 30 秒ほどかかるので、触った file で絞る
@@ -810,6 +823,11 @@ def main(argv: list[str]) -> int:
     if dry:
         print("dry-run: merge はしない")
         return 0
+    if "DEFERRED-489:" in msg:
+        # 議題 132 の (b)(i): 委ねたことは merge の commit ではなく PR へのコメントに残す (SHA・run id・道具・手元の秒)
+        note = "\n".join(ln for ln in msg.splitlines() if ln.startswith(("DEFERRED-489:", "main の最近の 489")) or "を単独で" in ln)
+        run(["gh", "pr", "comment", pr, "--body", f"safe_merge (議題 132): head {head} を、いまの main ({base[:8]}) に重ねて確かめた。\n{note}"],
+            check=False)
     r = run(["gh", "pr", "merge", pr, "--rebase", "--match-head-commit", head], check=False)
     state = json.loads(run(["gh", "pr", "view", pr, "--json", "state"]).stdout)["state"]
     if state != "MERGED" and "already in progress" in (r.stdout + r.stderr):
