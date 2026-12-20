@@ -612,6 +612,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 511: 写しの在る法源 (17 U.S.C. 201 条・11-19 の写し) について「写しは rounds/ に無い」の句を、印を付けずに冊へ 1 つ足す"
+            " —— 訂正の型の古い句が入る形 (2026-12-20・統合との合意の条件 (3)。道具の候補に出て 511 の warning が名指す)",
+    "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
+    "find": "**この文書が唯一の canonical なボトルネック一覧である。**",
+    "replace": "17 U.S.C. 201 条 (b) の写しは rounds/ に無い。\n\n**この文書が唯一の canonical なボトルネック一覧である。**",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
