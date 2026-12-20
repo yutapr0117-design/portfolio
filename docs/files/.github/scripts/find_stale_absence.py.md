@@ -125,6 +125,8 @@ main と 2 本を重ねた木に残る 9 句（11 候補）:
 
 広げの途中で閉じた偽の候補: MPL 2.0 の s11 の通が CDPA s.11(2) に当たる（節の鍵を法令の写しに限った）、台湾の 21 条がインドの Copyright Act 1957 の写しに当たる（国の略号を鍵に足した）、和文の記録の見出しの別の条に当たる 4 件（見出しを足すのを英文の句に限った）、32c の URL が 32a の写しに当たる（枝番を鍵に残した）。
 
+候補の下の出し方（`evidence`・`section`・`subsections`・`article_no`・`NOTE`・`SEP`）は `.github/scripts/_lib_stale_absence_evidence.py` に在り、本体が import して名を持つ（`add_law_snapshot.py` の `fsa.evidence` もそのまま動く）。2026-12-20 に 900 行の予算に達して分けた。分ける前と後で、候補 54 件の木（077bd8f8）の全出力 143 行が byte で同じだった。`--self-test` は本体と lib の doctest を合わせて数える。
+
 ## Constraints
 
 候補であって判定ではない。
