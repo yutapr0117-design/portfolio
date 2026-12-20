@@ -162,6 +162,7 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_quotation_faces.py", "--self-test-empty-faces"], r"empty-faces doctest: 8 / 8 passed"),
         (["renumber_refs.py", "--self-test-inputs"], r"input-identity self-test: 9 passed / 9"),
         (["pdf_text.py", "--stream-self-test"], r"stream-self-test: [1-9]\d* passed"),
+        (["_lib_entry_wait.py", "--self-test"], r"entry-wait self-test: 18 passed / 18"),
         (["record_read.py", "--self-test-population"], r"population self-test: 5/5 passed"),
         (["record_read.py", "--self-test-dates"], r"date self-test: 13/13 passed"),
         (["_selftest_record_read_entry.py"], r"record entry self-test: [1-9]\d* / [1-9]\d* passed"),
