@@ -594,6 +594,8 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
 
 **法域の読みの byte の登録（2026-12-02）**: `LICENSES/ACD-1.0.jurisdictions.md` は jurisdictions の冊の 2 本目の束の B の直し（別の AI の訂正の横に、消えた逐語・限界の記録・以前の読みを無改変で戻した 41 本分）で 260,891 バイト / 798 行・1 行の平均 327 バイトになり、Check 495c の登録の線（10 万バイト・平均 300）を越えたので登録した。advisory は 270000（いまの値の約 3.5% の余り）、ceiling は 320000。越えたら上げず、§9a と同じように国ごとの節（カナダ §8a・オーストラリア §9 など）を別の file へ分ける。
 
+**法源の 2 冊目の byte の登録（2026-12-20）**: `LICENSES/ACD-1.0.jurisdictions-sources-2.md` は 97 行で 97,223 バイト（main・1 行の平均 1,002 バイト）になり、採掘の #9307（§9q・§9h の写しと補いの印）で 99,185 バイトになる。次の印で Check 495c の登録の線（10 万バイト・平均 300）を越えるので、越える前に登録した（採掘の知らせ・ドシエ）。advisory は 160000・ceiling は 200000（`ACD-1.0.review-readings-10.md` と同じ値・統合の答え）。行の予算（400）には遠いので、byte の advisory が鳴ったら上げず、末尾の節から 3 冊目へ分ける。
+
 **束 L の台帳の byte の登録（2026-12-05・ドシエ）**: `LICENSES/ACD-1.6-LEGAL-HOLES.md`（議題 81 の台帳）は 64 行の表で、1 行に隙・発見元・一次の法源の逐語・案・状態を持つので 1 行の平均が約 1,000 バイトになり、101,351 バイト / 98 行で Check 495c の登録の床（10 万バイト）を越えた。行数（Check 454）より先に byte で大きくなる冊。advisory を 160000（いまの約 1.6 倍・新しい行と写しの結びで 1 便 5〜10 KB 伸びるので 6〜10 便で鳴る）、ceiling を 250000 にした。advisory が鳴ったら、「閉じた」と「残る」の行を別の冊（`ACD-1.6-LEGAL-HOLES-CLOSED.md` の形）へ移し、開いている行だけをこの冊に残す —— Check 504 の数えの対象の冊の一覧も同じ PR で直す（安全網の規律 (8)）。
 
 **続きの冊の byte の登録（2026-12-07・ドシエ）**: `LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED.md` は閉じた行だけの冊で、行が閉じるたびに本冊から移るので増えるのが設計（2026-12-06 の 13 行 → 議題 90・94・95 の採用で 36 行・62,264 バイト）。advisory を 60,000 → 100,000、hard を 120,000 → 160,000 に置き直した。黙らせるためでなく、本冊（開いている・残る）が縮む分を受ける器の大きさで、hard の手前で閉じた行を年ごとや束ごとの冊へ分ける。
@@ -652,6 +654,7 @@ LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED-2.md | 140000 | 200000
 LICENSES/ACD-1.0.jurisdictions.md | 270000 | 320000
 LICENSES/ACD-1.0.jurisdictions-2.md | 180000 | 240000
 LICENSES/ACD-1.0.jurisdictions-3.md | 180000 | 240000
+LICENSES/ACD-1.0.jurisdictions-sources-2.md | 160000 | 200000
 LICENSES/ACD-OSI-BOTTLENECKS.md | 200000 | 280000
 docs/architecture/check-repository-consistency-map.md | 380000 | 500000
 docs/architecture/check-repository-consistency-map-2.md | 300000 | 500000
