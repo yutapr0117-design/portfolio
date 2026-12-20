@@ -28,6 +28,14 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        道具** (`prepare_version_freeze.py` が、無いか 1 対 1 でなければ止める・予行は知らせるだけ)。この Check は、一覧が無い間は OK の文で
        「まだ無い・確定で止まる・残る行 N」と名指し (無いと黙る gate にしない)、在れば外れを ADVISORY で出す。本体は `_lib_known_limits`。
        **逆側**: 一覧の各行の中身 (効果・逆側・2 文以内) は見ない —— ドシエと合議が読む。
+  511. **「写しは (rounds/ に) 無い」と書いた句のうち、その法源の写しが `LICENSES/rounds/` に在るものの候補が 0 であること**
+       (ADVISORY・2026-12-20・機械層と統合の合意。BLOCKING へ上げるのは議題): 本体は `find_stale_absence.py` (`run`)。
+       2026-12-19 の 1 日に 4 人が 5 巡して手で直した古い句のうち、16 件は「訂正」の型 (写しが先に在り、句は書いた時に既に外れていた)
+       で、写しを置く PR の時点で照らす物が無い (補いの型は add_law_snapshot が置く時に知らせる)。候補 0 の main から始めた
+       (#9279・#9280・#9292 の後)。鳴ったら道具を回し、写しの該当の行を開いてから、句の直後に訂正か補いの印を付ける (型の基準は道具の docstring)。
+       **逆側**: 候補は句の鍵と写しの名・見出しが合っただけで、確かめたことを意味しない。鍵の形に無い書き方 (法の名の無い条番号・
+       判決の通称・記録の札にだけ在る法) は拾わないので、**0 は古い句が無いことの証明ではない**。項までは照らさない (道具は「項が違う」を
+       添えるだけ)。
 """
 
 
@@ -245,6 +253,21 @@ def run(ctx):
         not _bad510,
         f"Check 510: {_state510}",
         f"Check 510 (ADVISORY): 確定の日の開示の一覧の外れ: {_bad510} —— 台帳の残る行を 1 行ずつ載せる (議題 115 の A)",
+        blocking=False,
+    )
+
+    # ── 511. 「写しは無い」と書いた句のうち、写しが rounds/ に在るものの候補が 0 であること (ADVISORY) ─────────
+    import find_stale_absence as _fsa511
+    _found511, _why511, _wins511, _books511, _names511 = _fsa511.run(ctx.ROOT)
+    _at511 = [f"{x[1]} {x[0]}「{x[2]}」→ {x[3]}" for x in _found511]
+    check(
+        not _found511,
+        f"Check 511: 「写しは無い」と書いた句で、写しが rounds/ に在るものの候補は 0 (冊 {len(_books511)}・写し {len(_names511)} 本)。"
+        "限り: 鍵の形に無い書き方 (法の名の無い条番号・判決の通称・記録の札にだけ在る法) は拾わないので、0 は古い句が無いことの証明ではない",
+        f"Check 511 (ADVISORY): 写しが rounds/ に在るのに「写しは無い」と書いた句の候補 {len(_found511)} 件: {_at511[:6]}。"
+        "候補は句の鍵と写しの名・見出しが合っただけで、確かめたことを意味しない —— `python3 .github/scripts/find_stale_absence.py` で"
+        "当たった鍵と写しの行を見て、写しの該当の行を開いてから、句の直後に訂正か補いの印を付ける (型の基準は find_stale_absence.py の docstring の末)。"
+        "古い文は消さずに残し、印だけを足す",
         blocking=False,
     )
 

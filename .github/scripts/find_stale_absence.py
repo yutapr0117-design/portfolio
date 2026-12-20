@@ -759,6 +759,20 @@ CHECK_BEFORE_MARK = ("# 候補は句の鍵と写しの名・見出しが合っ�
                      "11-30 の写しの「[689]–[693] の逐語 3 行」は判決の語が [692] の 1 行だけだった)")
 
 
+def run(root: Path) -> tuple[list, dict, dict, list, list]:
+    """`root` の `LICENSES/*.md` と `LICENSES/rounds/` を読んで scan する: (候補, why, wins, 冊, 写しの名)。
+    consistency の Check 511 (ADVISORY) と main が同じ読みを使う (2026-12-20)。"""
+    lic = root / "LICENSES"
+    books = [(p.name, p.read_text(encoding="utf-8")) for p in sorted(lic.glob("*.md"))]
+    paths = sorted(p for p in (lic / "rounds").iterdir() if p.is_file())
+    names = [p.name for p in paths]
+    units = {p.name: heads(p.read_text(encoding="utf-8", errors="replace"), p.name.endswith("-snapshot.txt")) for p in paths}
+    why: dict = {}
+    wins: dict = {}
+    found = scan(books, names, units, why, wins)
+    return found, why, wins, books, names
+
+
 def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in argv):
         print(__doc__)
@@ -772,13 +786,7 @@ def main(argv: list[str]) -> int:
         print(__doc__, file=sys.stderr)
         return 2
     lic = ROOT / "LICENSES"
-    books = [(p.name, p.read_text(encoding="utf-8")) for p in sorted(lic.glob("*.md"))]
-    paths = sorted(p for p in (lic / "rounds").iterdir() if p.is_file())
-    names = [p.name for p in paths]
-    units = {p.name: heads(p.read_text(encoding="utf-8", errors="replace"), p.name.endswith("-snapshot.txt")) for p in paths}
-    why: dict = {}
-    wins: dict = {}
-    found = scan(books, names, units, why, wins)
+    found, why, wins, books, names = run(ROOT)
     for lh, book, phrase, name, cited in found:
         print(f"{lh} ({book}): 「{phrase}」 → rounds/{name} ({'行の別の所で引いている' if cited else '行は引いていない'})")
         for e in evidence(why.get((lh, book, phrase, name), []), (lic / "rounds" / name).read_text(encoding="utf-8", errors="replace"),
