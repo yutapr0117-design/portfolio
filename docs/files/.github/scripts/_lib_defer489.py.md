@@ -33,11 +33,17 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 ## How to verify
 
-`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 40 件・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 14 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
+`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 43 件・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 17 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
 
 - 条件: 他の ERROR・時間切れでない項・本体を触る PR・SHA・success・本数・30 秒の境。
 - 古い success へ遡る・実行中の run を success と読む（`pick_run`）。
-- import を 1 段だけたどる・関数の中の import を読まない（`import_closure`）。
+- import を 1 段だけたどる・関数の中の import を読まない・動的 import の名を読まない・`x.py` の文字列を読まない・importlib の無い file でも名を拾う（`import_closure`）。
 - import 先を渡さない・委ねないのに通す・CI を聞かない（`try_defer` の配線）。
 
-**(e) の範囲**: 489 の表の道具から、`import` と `from … import` を推移的にたどった file（12-20 の main で 105 本の道具から 178 file・scripts の 273 file のうち）。`__import__` と `importlib` は読まない。
+**(e) の範囲**: 489 の表の道具から推移的にたどった file。数えるものは 3 つある。
+
+- `import` と `from … import`。
+- `importlib` か `__import__` を書く file の、script の名に当たる文字列の定数（本文の指摘: `_lib_errata_closure` の自己検査は 8 本の名を `import_module` に掛ける）。
+- `"x.py"` の形の文字列の定数（subprocess で回す script）。
+
+12-20 の main で、105 本の道具から 271 file になった（scripts の 273 file のうち・外は `backfill_read_through.py` と `count_b_topics.py`）。ほぼ全部なので、**口が実際に効くのは `.github/scripts/` の `.py` を触らない PR**（LICENSES・docs・tests の PR）。多めに拾う向きで、安全側。
