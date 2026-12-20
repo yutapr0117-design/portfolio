@@ -1,0 +1,30 @@
+Source: https://karavarum.aipa.am/en/CopyrightLaw/
+Law: Law of the Republic of Armenia on Copyright and Related Rights (adopted 15 June 2006), English text published by the Intellectual Property Agency
+Articles: Article 13, Article 39, Article 40 (3 sections below; 12 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-20 07:09:00 UTC by 700d30, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b7dd4b617ba1466ef3000dc94df35aecb728bbdda1e294d8252e58819e0bb8c5 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Armenia Law on Copyright and Related Rights Article 13 (paragraph 3) =====
+"The contract on waiving the remuneration shall be null and void."
+===== Armenia Law on Copyright and Related Rights Article 39 (paragraphs 1, 2, 7) =====
+"Third persons may use the work only with the consent of the holder of economic rights"
+"shall be compensative and may be exclusive or non-exclusive"
+"The rights to use an unknown work at the moment of concluding the contract may not be a subject matter"
+===== Armenia Law on Copyright and Related Rights Article 40 (paragraphs 1 to 8) =====
+"The author’s contract shall establish the extent of the transferred rights, the modes of using the work"
+"The size of the fixed amount shall not be less than the minimum rates"
+"shall be limited to the territory of the Republic of Armenia"
+"shall be reserved in favor of the right holder"
+"the defined validity period shall be considered 5 years"
+"only in case it is directly stipulated by the contract"
+"Conditions of the author’s contract, which contradict with the provisions of this Law"
+"An author’s contract shall be concluded in a written form."
+（注）頁の題は印刷のとおり "The Law of the Republic of Armenia on Copyright and Related Rignts"（Rignts の綴りは頁のまま）で、"Adopted by the National Assembly" "15 June 2006" とある。頁の上の改正の注は 25 条の下の "(amended on13 of April, 2013)." だけで、法の全体の版の表示は無い。逐語は取得の道具の上限で 1 片 125 字以内の短い片だけで、段落の全文ではない。13 条 (3) の前段（22〜26 条と 36 条を除き、利用の態様ごとの報酬請求権）、39 条 (1) の残り（法に別段がなければ著作者契約による）、40 条の各項の残りは、道具の言い換えでしか読んでいないので逐語に入れていない。
+（注）照らし: 39 条 (2) の片の主語を、道具は "licence contract"（許諾の契約）と言い換えた。40 条 (5) の文も "license contract" を含むと報告した。jurisdictions-sources-2 の §9q は、39 条 (2) を「著作者契約が shall be compensative」と書く。主語が著作者契約か許諾の契約かは、この写しでは確かめていない。40 条 (7) は、法に反する条件と、ある分野の種類の著作物の将来の創作を制限する条件を無効とすると言い換えられた（逐語は前半だけ）。
+（注）取得の時刻: 道具（web-fetch の subagent）の 2 回の取得は 2026-12-20 07:08〜07:09 UTC ごろで、Retrieved の時刻は報告が届いた時刻から 1 分以内の近似である。
