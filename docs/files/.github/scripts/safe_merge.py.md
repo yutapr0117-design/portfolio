@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/safe_merge.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-20
 canonical-ref: CLAUDE.md §5 (AI2AI handoff-first commit/PR discipline・rebase merge) / .github/scripts/check_repository_consistency.py (重ねた形で回す検査)
 ---
 
@@ -89,3 +89,7 @@ Check 507 は条番号・法令年・予算上限・同じ根拠 path の異な�
 consistency と確定の予行は成功コードに加えて各道具の完了行を要求する。変更 file の取得失敗は予行不要として扱わずに止める。予行の traceback や空の ERROR 集合は main の既知エラーへ帰属させず、stderr と終了コードを表示する。載せ直しでも sync の失敗と consistency の途中停止を push / PR 作成の前に止める。Architecture の必須 job は `SUCCESS` を要求し、`SKIPPED` / `NEUTRAL` を実行済みとして扱わない。純粋な結果判定の対照は `python3 -m doctest .github/scripts/safe_merge.py` で実行できる。
 
 **2026-11-30・操作モードの対照**: `command_mode_errors()` が実際の `main()` を20条件で呼ぶ。Git/GitHub の操作は差し替え、衝突解決だけは一時ファイルで確かめる。誤記やモードの併用で merge・PR 作成・ファイル書換えへ進まないことと、明示した正常な操作を保持することを Check 507 から検査する。
+
+## 489 の時間切れを CI に委ねる口（議題 132・2026-12-20）
+
+env `SAFE_MERGE_DEFER_489_TIMEOUT=1` のときだけ働く。重ねた consistency の赤が Check 489 の「60 秒で終わらない」だけで、head の SHA の CI の 489 が同じ本数で緑なら、STOP の代わりに `DEFERRED-489:` の行を出して先へ進む。merge の前に PR へコメントを残す。条件と閉じる時の数は `_lib_defer489.py` の docstring。既定では閉じている（env が無ければ、今までどおり STOP）。
