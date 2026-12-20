@@ -246,6 +246,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §6.1（T278） | 別の読み: 「献呈者以外の者の権利に影響しない」が、2.5(d) の献呈者を通して持つ者の請求の約束を打ち消す | 一意 | 根拠: *"except as Sections 2.3, 2.5(d), and 7.2 state"*（今の語）
 - §9.2（T281） | 別の読み: 最小の改訂が許しを狭め、4.1 の「どの理由でも狭まらない」と張る | 一意 | 根拠: *"but no reformation narrows a permission given to You beyond what that jurisdiction requires"*（T335 の前の語）
 - §7.2(b)（T284） | 別の読み: 担保権者が担保を実行して権利を得ても縛られない（7.5 は担保の設定を名指す） | 一意 | 根拠: *"or in whose favour a security interest in it is granted, if that person becomes entitled to enforce it"*
+- §2.5・§8.2(c) | 別の読み: 豪州で著作権侵害の提訴予告を受けた場合、§2.5 の不主張約束違反（§8.2(c)）だけで救済が決まり、単なる権利存在の通知も提訴予告に当たる | 法の側 | 根拠: 豪著作権法（Copyright Act 1968 (Cth)）202 条 1〜3 項（写し `rounds/2026-12-13-au-copyright-act-1968-s202-groundless-threats-docx-snapshot.txt`・Compilation No. 65 の `.docx` からスクリプト抽出・行き先: jurisdictions の豪州の段）は、根拠なき著作権侵害提訴の予告を受けた被害者に宣言・差止め・損害賠償を認める一方（1 項）、著作権の存在の単なる通知は予告に当たらないと定める（2 項）。有利な側: §2.5 の *not to assert … against You* は提訴予告にも及ぶと読め、権利や献呈範囲の事実どおりの説明は 202 条 2 項と同様に違反しない。逆側: 202 条は法定の不当警告救済であり、§8.2(c) が責任制限の外に残す献呈約束違反の契約責任とは別個の救済経路であって、202 条 3 項の弁護士免責など固有の要件に服する（同写しは `.docx` からの抽出であり制定法全文のバイトコピーではない・2026-12-20 追記・Gemini）
 
 ### 19.21 法の隙の読み 7 回目・読みの回の外・外の材料（議題 113・本文 28）
 
