@@ -11,8 +11,9 @@
 **委ねる条件** (議題 132 の (a)〜(j)・5/0/0):
   (a) 手元の ERROR が Check 489 の 1 行だけで、その項が全部「<道具>: 60 秒で終わらない (1 本だけで回しても)」。他の失敗
       (道具が rc≠0 で落ちる・期待の出力が無い・構文) が 1 つでも在れば委ねない (今までどおり STOP)。
-  (e) PR が 489 の表の道具の file か、checks_ci_verify.py・_lib_ci_probe_table.py を触れば委ねない (速さそのものを変えうる PR)。
-  (g) CI は、head の SHA の Architecture pipeline の run で、validate-level-constraints が SUCCESS のものに限る。
+  (e) PR が 489 の表の道具の file かその import 先 (推移的・`import_closure`)、checks_ci_verify.py・_lib_ci_probe_table.py を触れば
+      委ねない (速さそのものを変えうる PR)。
+  (g) CI は、head の SHA の Architecture pipeline の最新の run が success のときに限る (古い success へ遡らない・`pick_run`)。
   (h) その run の log の「OK: Check 489: 版確定日の道具 N 本」の N が、手元の重ねた木の tools489 の本数と同じこと。時間切れの道具の
       名が、手元の表に在ること。
   (c) 60 秒は動かさない (この module は時間切れを数えない —— 489 の出力を読むだけ)。
@@ -75,8 +76,45 @@ def timeout_tools(stdout: str) -> list[str] | None:
     return tools or None
 
 
+def import_closure(names: set[str], scripts: Path) -> set[str]:
+    r"""(e) 道具の file から、`.github/scripts/` の module の import を推移的にたどった file 名の集合 (道具自身を含む)。
+
+    本文の指摘 (2026-12-20): 道具が import する lib だけを遅く (速く) する PR も、489 の秒を変えうる。読むのは `import x` と
+    `from x import y` (関数の中のものも) で、`__import__` と `importlib` は読まない (限り)。
+
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "t.py").write_text("import _a\ndef f():\n    from _b import x\nimport json\n")
+    >>> _ = (d / "_a.py").write_text("from _c import y\n")
+    >>> _ = (d / "_b.py").write_text("")
+    >>> _ = (d / "_c.py").write_text("import _a\n")
+    >>> sorted(import_closure({"t.py"}, d))
+    ['_a.py', '_b.py', '_c.py', 't.py']
+    >>> sorted(import_closure({"_b.py"}, d))
+    ['_b.py']
+    """
+    seen, todo = set(), [n for n in names if (scripts / n).is_file()]
+    while todo:
+        name = todo.pop()
+        if name in seen:
+            continue
+        seen.add(name)
+        try:
+            tree = ast.parse((scripts / name).read_text(encoding="utf-8"))
+        except (OSError, SyntaxError, ValueError):
+            continue
+        for node in ast.walk(tree):
+            mods = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                    else [node.module] if isinstance(node, ast.ImportFrom) and node.module and not node.level else [])
+            for mod in mods:
+                f = mod.split(".")[0] + ".py"
+                if f not in seen and (scripts / f).is_file():
+                    todo.append(f)
+    return seen
+
+
 def guarded_changes(changed: list[str], tool_files: set[str]) -> list[str]:
-    """(e) PR が触った file のうち、489 の表の道具か 489 の本体・表 (速さを変えうる file)。
+    """(e) PR が触った file のうち、489 の表の道具とその import 先 (`tool_files`) か、489 の本体・表 (速さを変えうる file)。
 
     >>> guarded_changes([".github/scripts/a.py", "LICENSES/x.md", ".github/scripts/checks_ci_verify.py"], {"a.py", "b.py"})
     ['.github/scripts/a.py', '.github/scripts/checks_ci_verify.py']
@@ -146,20 +184,36 @@ def _gh(args: list[str]) -> str:
     return subprocess.run(["gh", *args], capture_output=True, text=True, timeout=120).stdout
 
 
+def pick_run(runs: list[dict]) -> dict | None:
+    """(g) head の SHA の run のうち、いちばん新しい 1 本 (gh は新しい順)。古い success へ遡らない (採掘の指摘・2026-12-20):
+    rerun の後の最新が failure や実行中なら委ねない。
+
+    >>> pick_run([{"databaseId": 2, "status": "completed", "conclusion": "failure"},
+    ...           {"databaseId": 1, "status": "completed", "conclusion": "success"}])
+    {'run': 2, 'conclusion': 'failure'}
+    >>> pick_run([{"databaseId": 3, "status": "in_progress", "conclusion": ""}, {"databaseId": 1, "status": "completed", "conclusion": "success"}])
+    {'run': 3, 'conclusion': 'in_progress'}
+    >>> pick_run([]) is None
+    True
+    """
+    if not runs:
+        return None
+    r = runs[0]
+    return {"run": r["databaseId"], "conclusion": r.get("conclusion") if r.get("status") == "completed" else r.get("status")}
+
+
 def ci_for_head(head: str) -> dict | None:
-    """(g)(h) head の SHA の Architecture pipeline の run (完了したもの) と、その log の 489 の本数。"""
+    """(g)(h) head の SHA の Architecture pipeline の最新の run と、success ならその log の 489 の本数。"""
     try:
         runs = json.loads(_gh(["run", "list", "--commit", head, "--workflow", WORKFLOW, "--limit", "5",
                                "--json", "databaseId,conclusion,headSha,status"]) or "[]")
     except (ValueError, subprocess.SubprocessError, OSError):
         return None
-    done = [r for r in runs if r.get("status") == "completed"]
-    if not done:
+    picked = pick_run(runs)
+    if not picked:
         return None
-    r = next((x for x in done if x.get("conclusion") == "success"), done[0])
-    line = ci_489_line(_gh(["run", "view", str(r["databaseId"]), "--log"]))
-    return {"run": r["databaseId"], "conclusion": r.get("conclusion"), "sha_match": r.get("headSha") == head,
-            "count": line[0] if line else None}
+    line = ci_489_line(_gh(["run", "view", str(picked["run"]), "--log"])) if picked["conclusion"] == "success" else None
+    return {**picked, "sha_match": runs[0].get("headSha") == head, "count": line[0] if line else None}
 
 
 def main_trend(k: int = 3) -> str:
@@ -213,18 +267,39 @@ def close_hint(tool: str, secs: float | None) -> str:
     return f"{tool} を単独で {secs:.0f} 秒 (30 秒を下回ったら口を閉じる時)"
 
 
-def try_defer(stdout: str, changed: list[str], head: str, wt: Path) -> tuple[bool, str]:
-    """safe_merge の overlay_check から呼ぶ。委ねるなら (True, DEFERRED-489 の行と記録)、委ねないなら (False, 理由)。"""
+def try_defer(stdout: str, changed: list[str], head: str, wt: Path, *, table=None, ci=None, solo=None, trend=None) -> tuple[bool, str]:
+    r"""safe_merge の overlay_check から呼ぶ。委ねるなら (True, DEFERRED-489 の行と記録)、委ねないなら (False, 理由)。
+    table / ci / solo / trend は自己検査で差し替える (既定は local_table / ci_for_head / solo_seconds / main_trend)。
+
+    >>> import tempfile
+    >>> wt = Path(tempfile.mkdtemp()); (wt / ".github/scripts").mkdir(parents=True)
+    >>> _ = (wt / ".github/scripts/t.py").write_text("import _lib_x\n")
+    >>> _ = (wt / ".github/scripts/_lib_x.py").write_text("")
+    >>> out = "ERROR: Check 489: 版確定日に手で回す道具が動かない (['t.py: 60 秒で終わらない (1 本だけで回しても)'])。…\n"
+    >>> fakes = dict(table=lambda w: (170, {"t.py": ["t.py", "--self-test"]}),
+    ...              ci=lambda h: {"run": 9, "conclusion": "success", "sha_match": True, "count": 170},
+    ...              solo=lambda w, a: 41.0, trend=lambda: "main の最近の 489: (fixture)")
+    >>> print(try_defer(out, ["LICENSES/x.md"], "h", wt, **fakes)[1])
+    DEFERRED-489: 手元の時間切れ 1 本 (t.py) を CI の run 9 (489 は 170 本で緑) に委ねた
+    t.py を単独で 41 秒 (30 秒を下回ったら口を閉じる時)
+    main の最近の 489: (fixture)
+    >>> try_defer(out, [".github/scripts/_lib_x.py"], "h", wt, **fakes)
+    (False, '委ねない: PR が 489 の道具・本体を触る (.github/scripts/_lib_x.py)')
+    >>> try_defer("ERROR: Check 1: x\n", [], "h", wt, **fakes)
+    (False, '委ねない: 手元の ERROR が 489 の時間切れだけではない')
+    """
+    table, ci = table or local_table, ci or ci_for_head
+    solo, trend = solo or solo_seconds, trend or main_trend
     tools = timeout_tools(stdout)
     if not tools:
         return decide(tools, [], None, 0, set())
-    count, first = local_table(wt)
-    ok, line = decide(tools, guarded_changes(changed, set(first)), ci_for_head(head), count, set(first))
+    count, first = table(wt)
+    guarded = guarded_changes(changed, import_closure(set(first), wt / ".github/scripts"))
+    ok, line = decide(tools, guarded, ci(head), count, set(first))
     if not ok:
         return False, line
-    hint = close_hint(tools[0], solo_seconds(wt, first[tools[0]]))
-    return True, f"{line}\n{hint}\n{main_trend()}"
-
+    hint = close_hint(tools[0], solo(wt, first[tools[0]]))
+    return True, f"{line}\n{hint}\n{trend()}"
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
