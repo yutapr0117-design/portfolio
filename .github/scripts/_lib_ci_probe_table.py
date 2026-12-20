@@ -191,7 +191,7 @@ def tools489(draft_version: str) -> tuple:
         (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 26 passed / 26"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
         (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 9 passed / 9"),
-        (["_lib_defer489.py", "--self-test"], r"defer489 self-test: 40 passed / 40"),
+        (["_lib_defer489.py", "--self-test"], r"defer489 self-test: 43 passed / 43"),
         (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
     )
 

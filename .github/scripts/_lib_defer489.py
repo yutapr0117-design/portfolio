@@ -79,8 +79,10 @@ def timeout_tools(stdout: str) -> list[str] | None:
 def import_closure(names: set[str], scripts: Path) -> set[str]:
     r"""(e) 道具の file から、`.github/scripts/` の module の import を推移的にたどった file 名の集合 (道具自身を含む)。
 
-    本文の指摘 (2026-12-20): 道具が import する lib だけを遅く (速く) する PR も、489 の秒を変えうる。読むのは `import x` と
-    `from x import y` (関数の中のものも) で、`__import__` と `importlib` は読まない (限り)。
+    本文の指摘 (2026-12-20): 道具が import する lib だけを遅く (速く) する PR も、489 の秒を変えうる。読むのは 3 つ:
+    `import x` と `from x import y` (関数の中のものも)。`importlib` か `__import__` を書く file では、script の名に当たる文字列の
+    定数 (`"_lib_x"`) も (本文の 2 つ目の指摘: _lib_errata_closure の自己検査が 8 本の名を import_module に掛ける)。どの file でも、
+    `"x.py"` の形の文字列の定数 (subprocess で別の script を回す道具)。多めに拾う向きなので安全側 (委ねない PR が増えるだけ)。
 
     >>> import tempfile
     >>> d = Path(tempfile.mkdtemp())
@@ -90,6 +92,10 @@ def import_closure(names: set[str], scripts: Path) -> set[str]:
     >>> _ = (d / "_c.py").write_text("import _a\n")
     >>> sorted(import_closure({"t.py"}, d))
     ['_a.py', '_b.py', '_c.py', 't.py']
+    >>> _ = (d / "u.py").write_text("import importlib\nfor n in ('_b', 'json'):\n    importlib.import_module(n)\n")
+    >>> _ = (d / "v.py").write_text("run(['python3', '.github/scripts/_c.py'])\nNAME = '_b'\n")
+    >>> sorted(import_closure({"u.py"}, d)), sorted(import_closure({"v.py"}, d))
+    (['_b.py', 'u.py'], ['_a.py', '_c.py', 'v.py'])
     >>> sorted(import_closure({"_b.py"}, d))
     ['_b.py']
     """
@@ -103,11 +109,18 @@ def import_closure(names: set[str], scripts: Path) -> set[str]:
             tree = ast.parse((scripts / name).read_text(encoding="utf-8"))
         except (OSError, SyntaxError, ValueError):
             continue
+        dynamic = any(isinstance(n, ast.Name) and n.id == "__import__" or isinstance(n, ast.Attribute) and n.attr == "import_module"
+                      or isinstance(n, ast.Name) and n.id == "importlib" for n in ast.walk(tree))
         for node in ast.walk(tree):
             mods = ([a.name for a in node.names] if isinstance(node, ast.Import)
                     else [node.module] if isinstance(node, ast.ImportFrom) and node.module and not node.level else [])
-            for mod in mods:
-                f = mod.split(".")[0] + ".py"
+            files = [m.split(".")[0] + ".py" for m in mods]
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                if node.value.endswith(".py"):
+                    files.append(node.value.rsplit("/", 1)[-1])
+                elif dynamic and node.value.isidentifier():
+                    files.append(node.value + ".py")
+            for f in files:
                 if f not in seen and (scripts / f).is_file():
                     todo.append(f)
     return seen
