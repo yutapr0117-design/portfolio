@@ -1,0 +1,30 @@
+Source: https://opm.gov.bs/wp-content/uploads/2023/12/CopyrightAct_1998.pdf
+Law: Copyright Act, Chapter 323 (The Bahamas), Statute Law of The Bahamas, LRO 1/2010
+Articles: section 11, section 12, section 16, section 51 (4 sections below; 12 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-20 03:58:28 UTC by 700d30, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 9092eed29c3894d5ef4a58e43d3e84a789480de6efe76f220e62df167c697765 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.6, 2.7
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Bahamas Copyright Act section 11 (subsection 7) =====
+"(7) Except as may otherwise be explicitly provided by contract, right conferred by this section shall not apply in relation to —"
+"(a) a computer program, the design of a typeface or a computer-generated work;"
+"(b) any work created as a work made for hire."
+===== Bahamas Copyright Act section 12 (subsection 3) =====
+"(3) The rights conferred by subsection (1) shall not apply in relation to —"
+"(a) a computer program or to a computer-generated work;"
+===== Bahamas Copyright Act section 16 (Consent and waiver of rights) =====
+"(1) A person having a right conferred under this Part may consent to the doing of any act affecting such right or may waive the rights under sections 11 and 12."
+"(2) A right to which subsection (1) refers must be waived by instrument in writing signed by the person giving up the right and the waiver —"
+"(a) must identify the specific work, and the uses of the work, to which the waiver applies, and"
+"waiver shall apply only to the work and uses identified; and"
+"(b) may be expressed to be subject to revocation."
+"(3) Where a waiver is made in favour of the owner of the copyright in the work or works to which relates, it shall be presumed to extend to his licensees and successors in title, unless a contrary intention is expressed."
+===== Bahamas Copyright Act section 51 (Effect of consent and waiver of rights) =====
+"It is not an infringement of any right conferred under section 11, 12, 13 or 14 to do any act which the person entitled to the right has consented pursuant to section 16 or in respect of which he has given a written waiver pursuant to subsection (2) of that section."
+（注）11 条 (7)、12 条 (3) の (a)、16 条の全文 (1)〜(3)、51 条の全文。12 条 (3) の (b) 以下は写していない。取り出しの文は行の継ぎ目で語の途中に改行が入っていた（subsecti/on など）ので空白だけを直し、空白を除いた形で元の取り出しと一致することをスクリプトで確かめた。16 条 (2) の (a) の「and」と「waiver shall apply only …」の間には、余白の注（「2 of 2004, s. 4.」と 13 条〜16 条の見出し）と頁の柱（「CH.323 – 28] COPYRIGHT」「STATUTE LAW OF THE BAHAMAS」「LRO 1/2010」）が挟まるので、逐語の行を分けた。16 条 (3) の「to which relates」は印刷のとおり（which の後の目的語は無い）。版は表紙の「STATUTE LAW OF THE BAHAMAS」「CHAPTER 323」と頁の柱の「LRO 1/2010」「[Original Service 2001]」。Copyright (Amendment) Act, 2015 がこの版より後に 16 条を改めたかは、この写しでは確かめていない。
+（注）読み: 同意（16 条 (1) 前段）は Part の権利の全部に及び、引いた範囲では書面と特定の要件を持たない。放棄は 11 条（氏名表示）と 12 条（視覚芸術の取扱いへの異議）の権利だけで、署名した書面で特定の著作物と利用を特定し、その範囲だけに及ぶ（(2)）。放棄は撤回できるものとして表しうる（(2)(b)）。著作権者に向けた放棄は、別段の意思が無ければその被許諾者と承継人に及ぶと推定される（(3)）。11 条の権利は、契約に明示の別段の定めが無ければ、プログラム・書体・コンピュータの生成した著作物と職務著作には及ばず（11 条 (7)）、12 条の権利もプログラムとコンピュータの生成した著作物には及ばない（12 条 (3)(a)）。逆側: 掲示型の献呈が (2) の署名と特定を満たすかは、この条からは決まらない。
