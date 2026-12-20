@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-10.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-19
+last-updated: 2026-12-20
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-9.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -348,3 +348,24 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** Peters 氏の 2 通は CC0 と CC のライセンスについての文で、ACD の文の読みではない。OSI の審査者が ACD-1.4 の 2.1・1.6・4.1 を同じ型と読むか。作り直した 350 通が、11-23 の 385 通と同じ通の一覧か（点数づけの道具が無いので照らしていない）。語の共起で選んだので、ACD の特徴の語を使わずに同じ論点を述べた段落は、130 通の外に落ちる。共起の無い 220 通のうち読んだのは、件名で選んだ 4 つの会話の通だけである。上位 40 の外の 163 の会話（どれも 2 通以下）は、130 通に入った通を除いて読んでいない。
 
 **反映**: なし（ACD-1.4 の 2.1・1.3・1.6・4.1 は、この読みを本文で既に書いている。予備でない点（4.4）と、CC0 の予備の形への異議は、`ACD-1.0.comparison.md` の CC0 の段と想定問答が既に持つ。Peters 氏の 2 通を comparison の CC0 の段の出典に足すかはドシエの判断で、便で送る）/ §1.463 の「この節が establish しないこと」に補いの印を足した（この節を指す）。
+
+## 1.561 審査中の PMP-SBsSL 1.1 を「よく知られた複数のライセンスの寄せ集め」と読み、目的と構造の違う条を組むと曖昧さを生みうると書いた通 —— Sado 氏 2026-12-19（決める側ではない）。ACD-1.4 の逐語の借用を数えた（2026-12-20）
+
+**方法**: 統合の 2026-12-20 03:37 UTC の取得（PR 9291）で、`license-review` の PMP-SBsSL 1.1 の会話に 1 通が増えた。その通を `rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt` に置いた。差出人の Shuji Sado 氏は、census の決める側の名簿（`DECIDERS`）に無い（OSI の委員ではないとして外した・`census_decision_statements.py` の注）。ドシエの不利な事実の一覧（against・against-2）には、次の語を当てた: patchwork・collage・cobbl・stitch・mosaic・frankenstein・combin（ライセンス・条の語の近く）。当たったのは against-2 の #280 で、同じ型を、決める側の Fontana 氏 2014 の文で持つ。
+
+| 発言 | 誰が | ACD への当たり方 |
+| :-- | :-- | :-- |
+| [*"some of the wording is nearly identical to that of Apache-2.0, most notably the definition of Software, which closely follows Apache-2.0's definition of Work."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L34-L36) / [*"Overall, the license looks rather like a collage of several well-known licenses."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L37-L38) | Shuji Sado 氏 2026-12-19（参加者・PMP-SBsSL 1.1 の審査） | 物差しは、他のライセンスの語をほぼそのまま持ち込み、組むこと。下の数えでは、ACD-1.4 は長い逐語の借用を持たない |
+| [*"I see nothing inherently wrong with this approach. However, combining provisions from licenses with different purposes and structures may introduce legal ambiguities if insufficient attention is paid to the context in which those provisions originally operated."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L40-L43) | 同じ通 | 前半は組む形そのものを否定しない。後半の懸念（元の文脈を見ずに組むと曖昧さを生む）は、ACD-1.4 の構造に当たりうる。ACD-1.4 は、放棄（3）・許諾（4）・約束（5）・特許の許諾（8）を並置して組む。against-2 の #280 は、Fontana 氏 2014 の *"three different licenses here and combined them into one"* を、同じ論点を扱う条の組の食い違い（2026-11-01 の監査で 3 組）に当てている |
+
+**ACD-1.4 の逐語の借用を数えた（採掘・2026-12-20）。** SPDX の license-list-data の main の `text/<id>.txt` を `gh api` で byte のまま取った。13 本: Apache-2.0・CC0-1.0・MIT・BSD-3-Clause・BSD-2-Clause-Patent・0BSD・MIT-0・BlueOak-1.0.0・UPL-1.0・Unlicense・CC-BY-4.0・MPL-2.0・GPL-3.0-only。`ACD-1.4.txt` の区切り線より下を条（`N.M`）ごとに分け、小文字の英数の語の 6 語の連鎖が、どれかの本文に在るかを数えた（scratchpad の使い捨ての script・repo の道具ではない）。
+- 連鎖を 1 つでも共有する条は、81 条のうち 10 条だった。1.9・4.1・4.2・5.1・5.2・8.1・8.4・13.1・14.1・15.2。
+- 最長の重なりは 9 語で、15.2 と CC-BY-4.0 の *reformed to the minimum extent necessary to make it* である。ほかは 6〜8 語の定型句だった（4.1・8.1 の *grants you a worldwide royalty free non*、13.1 の *is provided as is without warranty*、14.1 の *even if advised of the possibility of such*、5.1 の *of action whether now known or unknown*（CC0-1.0）、8.4 の *to make have made use offer*）。
+- 当たらない条は 71 条で、定義（1.1〜1.8）・放棄（3）・人格権・AI の条を含む。
+- 読み: PMP-SBsSL のように、他のライセンスの定義をほぼ逐語で持ち込む型ではない。
+
+**逆側（同じ重さで）。** (1) 逐語の重なりが少ないことは、構造の借用が無いことを意味しない。ACD-1.4 は、CC0 の放棄と許諾と約束の三段（comparison の CC0 の段）や、Apache-2.0 の特許の許諾の形を、語を変えて取り込む。Sado 氏の懸念の芯は「元の文脈」であり、語を変えて組んだ条にも当たりうる。#280 の監査が見つけた 3 組の食い違いは、まさにその型だった。(2) 語を変えたことには別の代価がある。審査者が既知の語で読めず、条ごとに新しい語の読みを要する（B3 の面）。(3) Sado 氏は決める側ではなく、PMP-SBsSL 1.1 の審査は続いていて帰結が無い。この通は ACD の名を出していない。
+
+**この節が establish しないこと。** ACD-1.4 に、目的と構造の違う条を組んだことによる曖昧さが無いこと。6 語の連鎖の数えは逐語の借用だけを測り、言い換えた借用は測らない。13 本の外のライセンス（CDDL・EPL・EUPL など）との重なり。
+
+**反映**: against #280 の逆側の材料（Sado 氏 2026-12-19 は、参加者による同じ型の 2026 年の言い直しで、組む形そのものは否定しない。ACD-1.4 の逐語の借用は 6 語の連鎖で 81 条中 10 条・最長 9 語。#280 の段に足すかはドシエの判断で、便で送る）。
