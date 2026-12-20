@@ -196,26 +196,15 @@ def _json_clauses(path):
 
 
 def run(ctx):
-    """Run the self-reporting Check against the repository described by `ctx`.
-
-    1 回の実行の間だけ、`Path.read_text` を path ごとに覚える (2026-12-20・機械層): 節ごとに LICENSES と docs/files の mirror の
-    約 1,300 本を読み直していて (1 回で約 5,900 回の open)、Check 489 の errata_closure の自己検査 (この run を 4 回呼ぶ) が、
-    遅い手元の Mac で 60 秒を越えた。この run は file を書かないので、同じ path は同じ字を返す。抜けるときに元へ戻す。
-    """
-    from pathlib import Path as _Path
-    original = _Path.read_text
-    cache: dict = {}
-
-    def cached(self, encoding=None, errors=None):
-        key = (str(self), encoding, errors)
-        if key not in cache:
-            cache[key] = original(self, encoding=encoding, errors=errors)
-        return cache[key]
-    _Path.read_text = cached
+    """Run the self-reporting Check on `ctx`. 1 回の間だけ read_text を path ごとに覚える (2026-12-20: 約 5,900 回の open・file は書かない)。"""
+    from pathlib import Path as _P
+    orig, cache = _P.read_text, {}
+    _P.read_text = lambda self, encoding=None, errors=None: cache[(str(self), encoding, errors)] if (str(self), encoding, errors) in cache \
+        else cache.setdefault((str(self), encoding, errors), orig(self, encoding=encoding, errors=errors))
     try:
         return _run(ctx)
     finally:
-        _Path.read_text = original
+        _P.read_text = orig
 
 
 def _run(ctx):
