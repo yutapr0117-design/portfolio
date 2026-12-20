@@ -390,9 +390,7 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             (rf"ACD-{re.escape(fv.group(1))} has ([\d,]+) words", [ft], "題名からの語数 (確定した本文・英語)"),
             (rf"ACD-{re.escape(fv.group(1))} has [\d,]+ words, \d+ sections, (\d+) clauses", [fc_], "条の数 (確定した本文・英語)"),
         ]))
-    # 名乗りの語を 1 本の正規表現にまとめ、どの名乗りも持たない行を先に飛ばす (2026-12-20・機械層): 行ごとに名乗りの数だけ
-    #   re.escape と finditer を呼んでいて (約 300 万回)、Check 489 の errata_closure の自己検査の CPU 時間の半分がここだった。
-    #   名乗りの無い行では下の処理は何もしないので、結果は同じ
+    # 名乗りを 1 本にまとめ、名乗りの無い行を先に飛ばす (2026-12-20: 行ごとの re.escape が約 300 万回・489 の自己検査の CPU の半分)
     label_rx = [(re.compile(re.escape(label)), label, values, rxs) for label, values, rxs in labels]
     any_label = re.compile("|".join(re.escape(label) for label, _, _ in labels)) if labels else None
     for p in sorted(lic.glob("*.md")) + sorted((lic.parent / "docs/files/LICENSES").glob("*.md")):
