@@ -164,6 +164,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.1（T306） | 別の読み: 放棄が移転と読まれ、移転の規律（書面・期限・対価）が当たる | 法の側 | 根拠: *"Surrender transfers no rights."*（議題 123 で詰めた語・効果は同じ） —— 承認済みに前例 0（CC0 にも無い・新しさの不利）・法が放棄を移転と扱うかは jurisdictions（メキシコ 30 条・33 条）
 - §5.3（T170） | 別の読み: *so far as the law allows* と *to the fullest extent the law permits* で禁反言の及ぶ限りが違う | 一意 | 根拠: *"To the fullest extent the law permits, the Dedicator is estopped from doing so"* —— 同じ役の句は 1 つの形
 - §2.6（T307） | 別の読み: *no other work of the Dedicator* の *work* が定義語の Work と読まれる | 一意 | 根拠: *"exclude the Dedicator's other material"*（議題 123 で詰めた語・効果は同じ）
+- §1.7・§7.2(b)・§7.5 | 別の読み: 欧州特許出願の譲渡・実施許諾は単一の欧州法で対抗要件が統一され、ACD の §7.2(b) 承継人拘束が全指定国で一律に働く（あるいは逆に特許付与前の出願移転には §7.5 が届かない） | 法の側 | 根拠: 欧州特許条約（EPC 17 版・2020 年 11 月）71〜74 条（写し `rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt`・公式 PDF から `pdf_text.py` で抽出・行き先: jurisdictions の EU・欧州特許の段）は、欧州特許出願を指定締約国の一部または全部について譲渡・権利設定でき（71 条）、書面および当事者の署名を要する譲渡（72 条）と契約上の実施許諾（73 条）を認めつつ、財産権としての規律は各指定国の国内特許出願法に委ねる（74 条）。有利な側: §7.5 は譲渡・排他的許諾・担保設定の際の負担承継確保を献呈者に義務付け、§7.2(b) は承継人拘束を明示するため、EPC 71・73 条の指定国別譲渡・許諾の場面でも約束違反責任（§8.2(c)）の根拠が残る。逆側: EPC 74 条により出願段階のライセンス対抗要件や善意譲受人保護は指定国ごとの国内法に分散し、EPC 72 条の書面・署名要件や特許付与前の出願が §1.7 の「Patent Claim」に当たるかの解釈も各国内法・裁判所の判断に委ねられる（同写しは PDF テキスト層抽出であり規則 Rules 22〜24・85 は未収載・2026-12-20 追記・Gemini）
 
 ### 19.16 法の隙の読み 5 回目の語で閉じる型（議題 111・2026-12-10・本文 28）
 
