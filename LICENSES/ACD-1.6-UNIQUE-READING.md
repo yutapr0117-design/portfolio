@@ -68,7 +68,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 
 ### 19.7 特許の枝・存続期間・適用の時・10.2 の外形（議題 89・T215・T216・T220・T221・2026-12-05・本文 28）
 
-- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（T358 の前の語）（議題 97 の T260 で取り戻しを）—— 時を名指す
+- §2.3（T215） | 別の読み: 許諾の届く請求項を献呈者が支配するかを、受け手が行為をする時に測る | 一意 | 根拠: 2.3 の *"controls when this Dedication is applied or when the Dedicator later acquires it or at any later time controls it"*（T358 の前の語）（議題 97 の T260 で取り戻しを）—— 時を名指す。出願公開後の仮保護の権利（米 35 U.S.C. 154 条 (d)・2026-12-20 補記・Gemini）: 同条 (d)(1)–(2) は、特許出願の公開（122 条 (b)）から特許発行までの間に、公開出願の実際の通知を受けて実質的に同一の請求項を実施した者に対する合理的なロイヤルティ請求権を認める（写し `rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt`）。有利な側: §2.3 は献呈後に取得・支配する特許請求項も含み、§2.5(b) の不主張約束と相まって発行後の権利行使を広く遮断する。逆側（法の層）: 出願公開後・特許発行前に献呈が適用された場合、発行前の実施行為に対する 154 条 (d) の仮保護請求権まで §2.3 の「特許の請求項（Patent Claim）」に含まれるかは、発行前の出願請求項を同語が包摂するかの解釈で割れうる（日本特許法 65 条の補償金請求権は写し未取得・同写しは WebFetch の 6 片であり全文のバイトコピーではない）
 - §2.5(b)（T215） | 別の読み: 2.3 の (a)(b) を借りると柱書の支配の限りまで運び、許諾できない請求項が約束からも外れる | 一意 | 根拠: 2.5(b) の *"whether or not the Dedicator controls it"*
 - §2.5(b)（T215 の項 B） | 別の読み: 下流の取得者への約束が、その者の他の製品にまで及ぶ | 一意 | 根拠: 2.5(b) の *"in respect of that thing"*
 - §1.7（T215） | 別の読み: 手放した後も Patent Claim であることが、新しい行為への許諾や、7.2(b) を越えて譲受人への拘束を生む | 一意 | 根拠: 2.3 の許諾は *"controls when this Dedication is applied"* の時に生じ、譲受人を縛るのは 7.2(b) の *"a Patent Claim that Section 2.5(b) reaches"*（T339 の前の語） だけ
