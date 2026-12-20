@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-20
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -412,6 +412,8 @@ rule of thumb であって規則でもない。**
 > the licence "is granted independently of Section 3 and does not depend on Section 3 being
 > ineffective". Its further claim that §4 is "redundant but not void" where §3 is effective was
 > removed in ACD-1.1 as an overstatement (errata E11); ACD-1.4 §4.4 retains the independent grant.
+>
+> **What CC0's steward said the dedication reaches (added 2026-12-20; `review-readings-10.md` §1.560).** Diane Peters, then General Counsel of Creative Commons, on `license-discuss` (*MakeHuman, CC0 and AGPL*), 2017-10-25: [*"The work itself -- in whatever form and whatever the number of copies -- is placed as nearly as possible in the public domain."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L220-L222) On 2017-11-01, answering the view that a permissive licence reaches only the copies it is attached to: [*"If the expression is licensed under a CC license (or the CC0 back up license, as described here), then that license is available to anyone who reuses that expression as a matter of copyright and the closely related rights as defined in CC0 or the CC license."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L429-L432) ACD-1.4 says the same of itself in its own words: §2.1 *"applies to the Work as a whole"* and §1.3 *"in any medium and in any form"*. **⚠ Converse, at the same weight:** (i) her second sentence is about a *back up* licence, one that operates where the waiver fails, and ACD-1.4 §4.4 grants its licence *"not as a fallback for it"* — so her words support whom such a licence reaches and that it works at the level of the work, not ACD's structure; the 2012 objection quoted above is to that same backup shape. (ii) She spoke as counsel to the instrument's steward, not for OSI; the thread reached no decision, and CC0 had been withdrawn from OSI review in 2012. (iii) Two other participants in the same thread read the pair differently — John Cowan at the level of copies, Thorsten Glaser as a licence of the right to act in the author's stead (§1.560; B3). (iv) The 2017-10-25 message begins *"It's the former if you're using CC0."*; which option *the former* names depends on how the question before it is read, so only the sentence that follows is relied on here.
 >
 > **The comparison must also account for the rest of [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3).**
 > Its fallback is conditional on the waiver being judged invalid or ineffective, but its stated
