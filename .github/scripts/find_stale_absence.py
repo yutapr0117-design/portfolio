@@ -55,7 +55,9 @@ McCallum・台湾 21 条: 法源の名は見出しの次の 1 文が持つ)。�
 33・34・…65 条は写しが無い」は 35 条の写しを指す。文が古いこと自体は正しい ―― 33〜65 条の写しは 12-14 に在る。QUESTIONS-FOR-COUNSEL の
 L399 は s 387 の写しが無いと言うが、同じ節の s 382 の写しに当たる)。条までを照らし、項は照らさない (QUESTIONS-FOR-COUNSEL-LAW の
 L42: 11-16 の写しは UrhG 31 条 5 項だけで、句が言う 2・3 項を持たないが、31 条の鍵で当たる)。「写し」の語の無い句
-(「判決本文は未読」) と「写し（…）にも無く」の形は読まない。事件の通称が写しの頭に無い形 (jurisdictions-sources の「Qimonda の点 …
+(「判決本文は未読」) と「写し（…）にも無く」の形は読まない。国の名の無い記録の札の後で、前の記録が引いた条を指す句 (2026-12-20・
+採掘の jurisdictions-sources-2 §9i「**我々の照合（ドシエ・2026-12-04）**: 引いた条文は Muse の読みで、写しは `rounds/` に無い」——
+バハマ 16 条を言うが、条は前の記録にだけ在る) は拾わない。事件の通称が写しの頭に無い形 (jurisdictions-sources の「Qimonda の点 …
 判決本文は未取得」の写しは *Jaffé v. Samsung* の名で置かれている) と、主題が節の本文にだけ在る形 (同じ冊の「(8) UrhG 44b 条 / 60d 条」の
 節の「判決本文（PDF / 全文）は取れていない」は Kneschke の判決を言うが、名は節の見出しにも句の節にも無い) は拾わない。写しが在ることは、
 日付を追う記録の行で、句の 150 字より後に同じ行が写しの在りかを書く形は候補に残る (「行の別の所で引いている」と出る。jurisdictions の
@@ -155,13 +157,13 @@ LAW = [
 
 COUNTRY = {"Taiwan": "tw", "Singapore": "sg", "India": "in", "Australia": "au", "Canada": "ca", "New Zealand": "nz",
            "Ireland": "ie", "Hong Kong": "hk", "Korea": "kr", "Malaysia": "my", "Philippines": "ph", "South Africa": "za",
-           "Israel": "il", "Kenya": "ke", "Nigeria": "ng", "Jamaica": "jm", "Ghana": "gh"}
+           "Israel": "il", "Kenya": "ke", "Nigeria": "ng", "Jamaica": "jm", "Ghana": "gh", "Bahamas": "bs"}
 
 
 # 和文の国の名 (段の頭の「**ケニアで…。**」・「フィリピンで、…」)。「インドネシア」は「インド」に数えない。日本は「日本以外か」の判定に使う
 JA_COUNTRY = {"台湾": "tw", "シンガポール": "sg", "インド(?!ネシア)": "in", "オーストラリア": "au", "豪州": "au", "カナダ": "ca",
               "ニュージーランド": "nz", "アイルランド": "ie", "香港": "hk", "韓国": "kr", "マレーシア": "my", "フィリピン": "ph",
-              "南アフリカ": "za", "イスラエル": "il", "ケニア": "ke", "ナイジェリア": "ng", "ジャマイカ": "jm", "ガーナ": "gh", "日本": "jp"}
+              "南アフリカ": "za", "イスラエル": "il", "ケニア": "ke", "ナイジェリア": "ng", "ジャマイカ": "jm", "ガーナ": "gh", "バハマ": "bs", "日本": "jp"}
 _COUNTRY_RX = re.compile("|".join(list(COUNTRY) + list(JA_COUNTRY)))
 _CTX = [""]  # keys() が渡された段の頭の国を置く (窓の中に国が無いときの Copyright Act・知的財産法の国)
 
@@ -178,6 +180,39 @@ def last_country(text: str) -> str:
     """
     hits = list(_COUNTRY_RX.finditer(text))
     return country_code(hits[-1].group(0)) if hits else ""
+
+
+# 節だけの鍵 (s11) の国を決める語: 国の表に英国・米国・日本・独・仏を足す (英国と米国は Copyright Act の鍵には使わない —— 法の名が別)
+_LAW_COUNTRY_RX = re.compile(r"CDPA|CRA 2015|英国|イギリス|United Kingdom|\bUK\b|U\.S\.C\.|米国|\bUS\b|UrhG|独|ドイツ|CPI|仏|フランス|日本"
+                             r"|" + _COUNTRY_RX.pattern)
+_LAW_COUNTRY = {"cdpa": "uk", "cra 2015": "uk", "英国": "uk", "イギリス": "uk", "united kingdom": "uk", "uk": "uk", "u.s.c.": "us",
+                "米国": "us", "us": "us", "urhg": "de", "独": "de", "ドイツ": "de", "cpi": "fr", "仏": "fr", "フランス": "fr", "日本": "jp"}
+# 写しの名の頭 (日付の次の語) が言う国 (cdpa・urhg・bgb の写しは法の名で始まる)
+_NAME_COUNTRY = {"cdpa": "uk", "urhg": "de", "bgb": "de", "bgh": "de"}
+
+
+def law_country(text: str) -> str:
+    """節だけの鍵 (s11) の手前で最後に名指した国 (法の名 CDPA・UrhG も国に数える)。無ければ空。
+
+    >>> law_country("英国 s.11(2)"), law_country("（CDPA 1988 s.11(2)"), law_country("バハマの 16 条"), law_country("Bahamas s.16"), law_country("s.11")
+    ('uk', 'uk', 'bs', 'bs', '')
+    """
+    hits = list(_LAW_COUNTRY_RX.finditer(text))
+    if not hits:
+        return ""
+    h = hits[-1].group(0)
+    return _LAW_COUNTRY.get(h.lower()) or _LAW_COUNTRY.get(h) or country_code(h)
+
+
+def name_country(name: str) -> str:
+    """写しの名の日付の次の語が言う国 (2 字の略号か、cdpa・urhg などの法の名)。言わなければ空。
+
+    >>> name_country("2026-12-20-bs-copyright-act-ch323-s11-snapshot.txt"), name_country("2026-11-19-cdpa-s11-snapshot.txt"), name_country("2026-12-01-approved-x.txt")
+    ('bs', 'uk', '')
+    """
+    m = re.match(r"\d{4}-\d{2}-\d{2}-([a-z]+)-", name)
+    t = m.group(1) if m else ""
+    return _NAME_COUNTRY.get(t) or (t if len(t) == 2 else "")
 
 
 def _country(m: re.Match) -> str:
@@ -565,6 +600,23 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     >>> len(scan([("Q.md", "*Fisher v Brooker* (no copy is kept in `rounds/`) and more. " + "x" * 60 + " *(Corrected 2026-12-20 on another point: `rounds/2026-other.txt`.)*\n")], n1))
     1
 
+    節だけの鍵 (s11) は、窓が国か法の名 (英国・CDPA) を言い、写しの名が別の国を言えば当てない (2026-12-20・採掘の木: 英国 CDPA s.11(2)
+    の FAQ の 2 句がバハマの写しに当たった)。国を言わない窓は今までどおり当てる:
+
+    >>> bs = ["2026-12-20-bs-copyright-act-ch323-s11-s12-snapshot.txt"]
+    >>> scan([("Q.md", "（CDPA 1988 s.11(2)・この条の写しは `rounds/` に無く、\n")], bs), scan([("Q.md", "英国 s.11(2) の語は、写しは無く\n")], bs)
+    ([], [])
+    >>> len(scan([("Q.md", "バハマの s.11 は、写しは無く\n")], bs)), len(scan([("Q.md", "s.11 は、写しは無く\n")], bs))
+    (1, 1)
+
+    外すのは節だけの鍵で当たった写しで、写しの名が国を言うときだけ。名が国を言わない写しと、国つきの鍵で当たった写しは残す:
+
+    >>> len(scan([("Q.md", "英国 s.11(2) の語は、写しは無く\n")], ["2026-12-20-seat4-s11-snapshot.txt"]))
+    1
+    >>> ke = ["2026-12-19-ke-copyright-act-s45-public-domain-snapshot.txt"]
+    >>> len(scan([("Q.md", "Kenya Copyright Act section 45 (unlike the UK s.45) (no copy is kept in `rounds/`)\n")], ke))
+    1
+
     `wins` に dict を渡すと、候補の在る句ごとに句の節 (鍵を取った窓) を `(行, 冊, 句) → 節` で書き込む (`evidence` が項を照らすため):
 
     >>> w = {}; _ = scan([("Q.md", "First, s 382(4)(e) still allows a waiver (no copy is kept in `rounds/`).\n")],
@@ -616,6 +668,12 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
                 # 節だけの鍵 (s87) は法令の写し (-snapshot.txt) にだけ当てる: MPL 2.0 の s11 の通 (…-mpl2-s11-…-observed.txt) が
                 #   CDPA s.11(2) に当たった (2026-12-19・FAQ の L372・L391)
                 found = [n for n in found if n not in win]
+                # 節だけの鍵 (s11) の国: 窓が国か法の名 (英国・CDPA) を言い、写しの名が別の国を言えば当てない —— 英国 CDPA s.11 の句が
+                #   バハマの写し (…-bs-copyright-act-ch323-s11-…) に当たった (2026-12-20・採掘の木の FAQ L372・L391)
+                wc = law_country(win)
+                if wc:
+                    found = [n for n in found if not name_country(n) or name_country(n) == wc
+                             or not all(len(k) == 1 and re.fullmatch(r"s\d+[a-z]*", k[0]) for k in ks if set(k) <= toks[n] or k in ukeys[n])]
                 found = sorted(n for n in found if n.endswith("-snapshot.txt")
                                or not all(len(k) == 1 and re.fullmatch(r"s\d+[a-z]*", k[0]) for k in ks if set(k) <= toks[n] or k in ukeys[n]))
                 # 段落の末に印を置く形 (ドシエの PR 9253: 古い文を残し、段落の末の *(Corrected 2026-12-19: …)* に写しの名を書く)。
