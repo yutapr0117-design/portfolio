@@ -390,14 +390,21 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
             (rf"ACD-{re.escape(fv.group(1))} has ([\d,]+) words", [ft], "題名からの語数 (確定した本文・英語)"),
             (rf"ACD-{re.escape(fv.group(1))} has [\d,]+ words, \d+ sections, (\d+) clauses", [fc_], "条の数 (確定した本文・英語)"),
         ]))
+    # 名乗りの語を 1 本の正規表現にまとめ、どの名乗りも持たない行を先に飛ばす (2026-12-20・機械層): 行ごとに名乗りの数だけ
+    #   re.escape と finditer を呼んでいて (約 300 万回)、Check 489 の errata_closure の自己検査の CPU 時間の半分がここだった。
+    #   名乗りの無い行では下の処理は何もしないので、結果は同じ
+    label_rx = [(re.compile(re.escape(label)), label, values, rxs) for label, values, rxs in labels]
+    any_label = re.compile("|".join(re.escape(label) for label, _, _ in labels)) if labels else None
     for p in sorted(lic.glob("*.md")) + sorted((lic.parent / "docs/files/LICENSES").glob("*.md")):
         if skip(p.name) or "CLARITY-TRIAL" in p.name:
             continue
         for ln, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if any_label is None or not any_label.search(line):
+                continue
             # 版の定義順で最初の名乗りを選ぶと、別版の数までその版で上書きする。
             # 各出現から次の名乗りまでを読む。同じ版の繰返しも別の範囲にする。
-            claims = sorted((m.start(), label, values, rxs) for label, values, rxs in labels
-                            for m in re.finditer(re.escape(label), line))
+            claims = sorted((m.start(), label, values, rxs) for rx, label, values, rxs in label_rx
+                            for m in rx.finditer(line))
             # 別の版の草案の名乗り (「1.6 草案は」で、いまの草案が 1.7 のとき) は、前の名乗りの範囲を終える (2026-12-14・issue 8890):
             #   確定の直後は「出す計画の 1.6 草案は 5,523 語…」が名乗りとして読まれなくなり、その数を手前の「確定した ACD-1.4 は」が
             #   1.4 の数として読んで 460 (x) を RED にした (確定の予行・Check 489 の自己検査も連れて RED)。この名乗りは数を照らさない ——
