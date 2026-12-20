@@ -274,6 +274,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §10.1（T335） | 別の読み: 例の通知の商標の文が条件の文の一部に読める | 一意 | 根拠: *"Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted"* —— 独立の文
 - §2.4（T336） | 別の読み: *that person* の先行詞が供給した者（*whoever*）になる | 一意 | 根拠: *"Each person holds these licences directly from the Dedicator"*
 - §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator intends others to rely on it."*（議題 123 で詰めた語・効果は同じ） —— 目的を言い切る文は 2.2 だけ
+- §5.6・§7.2(a)・§7.5 | 別の読み: EU データベース指令の下で、独自データベース権（*sui generis*）が著作権と独立して譲渡された後も §5.6 の不主張約束が当然に譲受人を拘束する／あるいは中身（Work）の権利がデータベース権の変動で損なわれる | 法の側 | 根拠: EU データベース指令（Directive 96/9/EC）7 条 3・4 項（写し `rounds/2026-12-10-eu-db-directive-96-9-art7-adopted-paragraph-4-snapshot.txt`・台帳 LH-110・行き先: jurisdictions の EU の段）は、独自データベース権は譲渡・移転または契約による許諾が可能であり（3 項）、著作権その他の保護適格とは無関係に成立し、かつデータベースの内容に関する既存の権利を害しない（4 項）と定める。有利な側: §1.6 は *database rights* を Covered Rights に明示的に含め、§7.2(a) は献呈後の承継人を拘束し、また 7 条 4 項後段はデータベース権が中身の Work の権利を害さないことを裏付ける（§6.1 と整合）。逆側: 7 条 3 項により独自データベース権は著作権と独立して譲渡できるため、§5.6 の技術的保護手段回避に関する不主張約束や §7.5 の承継人拘束条項がデータベース権の譲受人に物権的に対抗できるか（また第三者が Work を含む新たなデータベースを作成して独立のデータベース権を取得した場合の扱い）は EU 各加盟国の債権・物権法に委ねられる（同写しは legislation.gov.uk 採択版の WebFetch 逐語片であり全文のバイトコピーではない・2026-12-21 追記・Gemini）
 
 ### 19.23 同じ効果のまま短くする（議題 116・オーナー 2026-12-14・本文 28）
 
