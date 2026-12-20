@@ -670,12 +670,30 @@ def subsections(text: str, n: str) -> set[str]:
     (['5'], ['2', '3'])
     >>> subsections("30 条の 4 第 1 項", "30"), subsections("Articles: s.382 heading, s.382(1), s.382(3)", "382") == {"1", "3"}
     (set(), True)
+
+    並びの括弧 (「45 条 (2)(3)」・「section 31(2) and (3)」) と、フィリピンの小数の節 (「180.4 条」) (2026-12-20・ドシエが冊の書き方に当てた 3 つの型):
+
+    >>> sorted(subsections("著作権法 45 条 (2)(3)", "45")), sorted(subsections("section 31(2) and (3)", "31")), sorted(subsections("s 382(4)(e)", "382"))
+    (['2', '3'], ['2', '3'], ['4'])
+    >>> sorted(subsections("知的財産法 180.4 条", "180")), sorted(subsections("Articles: section 178.4, section 179", "178")), subsections("ACD-1.6 の 1.6(b)", "1")
+    (['4'], ['4'], set())
     """
     t, num = text.lower(), re.escape(n.lower())
     out: set[str] = set()
-    for m in re.finditer(rf"(?<!\d)(?<!\d\.){num}\s*(?:条\s*)?\((\w{{1,3}})\)((?:\s*[–\-‐−~〜・,、]\s*\((\w{{1,3}})\))*)", t):
-        out.add(m.group(1))
-        out.update(re.findall(r"\((\w{1,3})\)", m.group(2)))
+    for m in re.finditer(rf"(?<!\d)(?<!\d\.){num}\s*(?:条\s*)?\((\w{{1,3}})\)", t):
+        first, pos = m.group(1), m.end()
+        out.add(first)
+        while True:  # 続きの括弧: 区切り (「–」「・」「and」) の後は同じ段。区切りの無い「(2)(3)」は、2 段目も数字なら並び、英字なら入れ子で捨てる
+            c = re.match(r"\s*(?:[–\-‐−~〜・,、]|and|or|及び)\s*\((\w{1,3})\)", t[pos:])
+            if not c and first.isdigit():
+                c = re.match(r"\((\d{1,3})\)", t[pos:])
+            if not c:
+                break
+            out.add(c.group(1))
+            pos += c.end()
+    # フィリピンの知的財産法の小数の節 (「180.4 条」「section 178.4」) は 180 条の 4 番目の項 (L131-3 の枝番とは別の型)
+    for m in re.finditer(rf"(?:(?<!\d)(?<!\d\.){num}\.(\d{{1,2}})\s*条|\bsection\s*{num}\.(\d{{1,2}})(?![\d.]))", t):
+        out.add(m.group(1) or m.group(2))
     for m in re.finditer(rf"(?<!\d)(?<!\d\.){num}\s*条\s*(?:第\s*)?(\d+)((?:\s*[・、〜~–\-]\s*\d+)*)\s*項", t):
         out.add(m.group(1))
         out.update(re.findall(r"\d+", m.group(2)))
