@@ -1,7 +1,7 @@
 # Candidate conversations of the census, begun in 2010 or later (split from THREAD-CANDIDATES.txt on 2026-11-16).
 # Format and history: see the header of THREAD-CANDIDATES.txt. census_decision_statements.py --pin writes the row to the file of its start year.
 # census-definition: f9fd1106a4ee3996 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
-# census-input-sha256: e52f1665dc577ac48f4ec0f3c75b2460f4d7462ab3f8585db611fbb2cca07588
+# census-input-sha256: eef108e797040cb6d1fde26480a2ffa5886dd8a460610bc059599843c2e04d37
 2010-01-19	move licenses to voluntarily retired list?
 2010-01-19	updating the GPL's status in http://www.opensource.org/licenses/category ?
 2010-02-25	Licensing question
