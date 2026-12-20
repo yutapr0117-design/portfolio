@@ -110,6 +110,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §2.6（T237） | 別の読み: Work に含まれた旧版を外で使う行為にも放棄が及ぶ | 一意 | 根拠: *"except as to any part of it as contained in the Work"*
 - §1.12（T241） | 別の読み: *use* が 2.2 の列の狭い意味で、2.5 の受け皿の約束が配布・改変に届かない | 一意 | 根拠: *""Use" of the Work or of a Result includes every act that Section 2.2 or 2.3 names"*（T263 の前の語 —— 今の根拠は 19.20 の T263 の行）
 - §7.6（T248） | 別の読み: 仮名の献呈者に身元を公にさせる | 一意 | 根拠: *"The Dedicator need not thereby make public an identity that the Dedicator has not already made public"*（議題 123 で詰めた語・効果は同じ）
+- §2.5(d)・§6.4 | 別の読み: EU GDPR の下で §2.5(d) の不主張約束がデータ主体の監督機関への苦情申立権（77 条）や司法救済権（79 条）まで放棄・遮断する | 法の側 | 根拠: EU 一般データ保護規則（Regulation (EU) 2016/679）77 条・79 条（写し `rounds/2026-12-11-eu-gdpr-77-79-complaint-and-judicial-remedy-as-adopted-snapshot.txt`・行き先: jurisdictions の EU の段）は、他の行政・司法救済を妨げることなく監督機関へ苦情を申し立てる権利（77 条）と、77 条を含む行政・非司法救済を妨げることなく管理者・処理者に対し実効的な司法救済を求める権利（79 条）を別個に定める。有利な側: §6.4 は *any right of data protection* を許諾対象から明示除外しており、§2.5(d) もデータ保護法上の許諾を与えず EU 公法上の監督権限を覆すものではない。逆側: 77 条の行政苦情申立ては 79 条の司法救済とは別個の手続であるため、§2.5(d) の不主張約束が私法上の請求・訴訟を指すと読まれれば監督機関への苦情申立てには及ばず、また 77・79 条はいずれもデータ主体が苦情権を事前放棄できるかを規定していない（承認済み 56 本に personal data / supervisory complaint 語の前例は 0・同写しは WebFetch の逐語片と要約注であり全文のバイトコピーではない・2026-12-20 追記・Gemini）
 
 ### 19.10 法の隙の読み 2 回目の残りと他の AI の提案（議題 97・2026-12-07・本文 28）
 
