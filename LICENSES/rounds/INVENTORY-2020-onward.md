@@ -555,6 +555,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-20 | 米国最高裁の判決 | **観測（Russello 1983・Cornell LII・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-20-us-scotus-russello-1983-disparate-inclusion-snapshot.txt` |
 | 2026-12-20 | バハマ著作権法 | **観測（バハマ著作権法 11 条 (7)・12 条 (3)・16 条・51 条・首相府の公式の PDF から手元で取り出した・モデルを通していない）** | `2026-12-20-bs-copyright-act-ch323-s11-s12-s16-s51-moral-rights-waiver-snapshot.txt` |
 | 2026-12-20 | アルメニア著作権法 | **観測（アルメニア著作権・関連権法 13 条 (3)・39 条・40 条・知的財産庁の英訳の頁・取得の道具はモデルを通す・短い逐語の片だけ）** | `2026-12-20-am-copyright-law-art13-39-40-remuneration-waiver-author-contract-snapshot.txt` |
+| 2026-12-20 | ニカラグア著作権法 | **観測（ニカラグア著作権法 Ley 312 の 2020 年の統合本文 19〜21 条・44 条・46〜50 条・91 条・WIPO Lex の PDF から手元で取り出した・モデルを通していない）** | `2026-12-20-ni-ley-312-consolidated-2020-art19-21-44-46-50-91-moral-rights-transfer-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |

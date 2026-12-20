@@ -1,0 +1,42 @@
+Source: https://wipolex-res.wipo.int/edocs/lexdocs/laws/es/ni/ni053es.pdf
+Law: Ley N° 312 de Derecho de Autor y Derechos Conexos (Nicaragua), texto consolidado aprobado el 25 de junio de 2020, La Gaceta N° 232 del 16 de diciembre de 2020 (Digesto Jurídico), WIPO Lex NI053
+Articles: Artículo 19, Artículo 20, Artículo 21, Artículo 44, Artículo 46, Artículo 47, Artículo 48, Artículo 49, Artículo 50, Artículo 91 (10 sections below; 17 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-20 07:21:22 UTC by 700d30, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 9af33423f4645d4330501b88a3ce30bdd8a20189e3240277f63f2ef9d6b74b45 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.1, 2.2, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 19 =====
+"Artículo 19 Corresponde al autor los siguientes derechos morales: 1) Derecho a la paternidad, en virtud del cual debe ser reconocido como tal, en particular el derecho a que se indique su nombre en los ejemplares de su obra, y en la medida de lo posible, de forma habitual en relación con cualquier uso público de su obra."
+"2) Derecho a la integridad, que le faculta para exigir que se respete la integridad de la obra, por lo que podrá oponerse a toda deformación, mutilación u otra modificación de la obra cuando pueda causar o cause perjuicio a su honor, legítimo interés o reputación."
+"3) Derecho de divulgación, el autor es quien decide si su obra es divulgada, en qué forma y momento."
+"4) Derecho de retiro o arrepentimiento, que le permite retirar la obra de circulación, previa indemnización de daños y perjuicios a los titulares de derechos de explotación de la obra."
+"5) Derecho de modificarla, respetando los derechos adquiridos por terceros."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 20 =====
+"Artículo 20 Los derechos morales son irrenunciables e inalienables."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 21 =====
+"Artículo 21 Al fallecer el autor se transmite a sus herederos el ejercicio de los derechos contenidos en el Artículo 19 de la presente Ley, sin límite de tiempo."
+"No obstante, el autor mediante testamento, podrá confiar el ejercicio de los derechos mencionados en el párrafo anterior a cualquier persona natural o jurídica."
+"A falta de herederos o de las personas designadas por el autor conforme se mencionan en el párrafo precedente, se procederá según lo dispuesto en el Título VIII, Artículos 1008 y siguientes del Código Civil “De la Distribución de la Herencia", en cuanto a los derechos mencionados en los numerales 1 y 2 del Artículo 19 de la presente Ley."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 44 =====
+"Artículo 44 Al extinguirse el período de protección la obra pasará al dominio público. Las obras en dominio público podrán ser utilizadas libremente respetando la autoría y la integridad de la misma."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 46 =====
+"Artículo 46 Los derechos patrimoniales pueden ser objeto de cesión por actos entre vivos en exclusividad o sin ella, quedando limitada al derecho o derechos concedidos, a las modalidades de explotación expresamente previstas y al tiempo y ámbito territorial. A efectos de su cesión, los derechos se consideran independientes entre sí."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 47 =====
+"Artículo 47 Cuando en el contrato no se indicará la duración, quedará limitado a cinco años. Si no se hubiere expresado el ámbito territorial, se tendrá por tal el país de su otorgamiento; y si no especificaren de modo concreto las modalidades de explotación, el cesionario sólo podrá explotar la obra en la modalidad que se deduzca necesariamente del propio contrato."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 48 =====
+"Artículo 48 Será nula la cesión de derechos por un período mayor de cinco años, respecto del conjunto de las obras que pueda crear el autor; así como el convenio en que el autor se comprometa a no crear ninguna obra."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 49 =====
+"Artículo 49 Toda transferencia debe formalizarse por escrito."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 50 =====
+"Artículo 50 Si en la cesión en exclusividad se produjese una manifiesta desproporción entre la remuneración del autor y los beneficios obtenidos por el cesionario, aquel podrá pedir la revisión del contrato ante la autoridad judicial para que se fije una remuneración equitativa, atendidas las circunstancias del caso."
+"Esta facultad podrá ejercerse dentro de los cinco años siguientes al de celebración del contrato. Dado el carácter patrimonial de este derecho, lo dispuesto en este artículo es negociable y aún renunciable por las partes. Este artículo es aplicable a los contratos celebrados en Nicaragua, salvo pacto en contrario."
+===== Nicaragua Ley N° 312 (texto consolidado 2020) Artículo 91 =====
+"Artículo 91 El artista goza además del derecho al crédito de su nombre en sus interpretaciones o ejecuciones, y al de oponerse a toda deformación o mutilación de su actuación que lesione su prestigio o reputación. Estos derechos son irrenunciables e intransmisibles. A su fallecimiento, el ejercicio de estos derechos pasará a sus herederos por un plazo de 70 años desde la muerte del artista."
+（注）版: 表紙の表示は「TEXTO CONSOLIDADO, LEY DE DERECHO DE AUTOR Y DERECHOS CONEXOS LEY N°. 312, aprobada el 25 de junio de 2020 Publicada en La Gaceta, Diario Oficial N°. 232 del 16 de diciembre de 2020 Digesto Jurídico Nicaragüense de la Materia de Cultura」で、「todas sus modificaciones consolidadas al 25 de junio de 2020」を組み込むとする。WIPO Lex の頁（NI053）は、Ley 577（2006）、Ley 641（刑法典・2008）、Ley 902（民事訴訟法典・2015）の改正を反映すると書く。PDF は WIPO Lex の写しで、官報そのものではない。
+（注）取り出しの文には、語の途中に空白が入る所があった（「cesi ón」「T oda」「derec hos」「indiqu e」など）。空白だけを直し、空白を除いた形で取り出しの文と一致することをスクリプトで確かめた。条の間の章と節の見出しは写していない。21 条の «Herencia"» の閉じの引用符は、印刷のとおり直線の引用符である。
+（注）読み: 20 条は人格権を放棄できず譲渡できないとする。21 条は、死後の行使を相続人へ移し（期間の制限なし）、遺言で任意の者に託すことを認める。44 条の公有化は保護期間の消滅による。46 条〜49 条は、生前の譲渡（cesión）の範囲の限定・期間の定めが無いときの 5 年・著作物全部の 5 年を超える譲渡の無効・移転の書面を定める。50 条は報酬の見直しの権能を当事者が放棄できるとする。91 条は実演家の人格権を放棄できず移転できないとし、死後 70 年は相続人が行使する。逆側: 49 条の «transferencia» と 46 条の «cesión» がライセンスを含むかは、この条からは決まらない。
