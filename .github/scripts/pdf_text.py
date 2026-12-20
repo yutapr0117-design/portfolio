@@ -15,6 +15,12 @@ Td / TD / T* / ET は改行、TJ の中の -200 より大きく詰める数は�
       フォントの obj の Differences を引き、`/F1 9 Tf` で切り替わるフォントごとに `(…)` の byte を字形名 → 字 (GLYPHS) で読む。
   手元の PDF 4 本 (courts.go.jp の判決 3・欧文 1) は、足す前と出力が byte 単位で同じ (既定・--hex-only の両方)。
 
+**LZWDecode と解けない filter の名指し (2026-12-20・採掘の依頼・機械層)**: WIPO Lex の ZA005 (南ア実演家保護法 1967・PDF-1.3) は
+  本文の content stream が LZWDecode で、解かないまま「頁 5・font 0・stream 5・字化け 0」と rc 0 で出し、本文は 1 字も出なかった
+  (無いと黙る型)。LZWDecode (9〜12 bit・EarlyChange 既定 1・`/DecodeParms << /EarlyChange 0 >>` も読む) を解くようにした。
+  なお解けない filter の stream (画像・xref を除く) が在れば、stderr に filter の名と数を出す。本文が空なら rc 3 で止める。
+  ZA005 は採掘の使い捨ての解き手と同じ逐語の 7 行を出す。手元の 4 本は 3 モードとも出力が byte で同じ。
+
 **限り (結果の読み方)**:
   - Differences の表は資源の名ごとに 1 つで、名が頁ごとに別のフォントを指す PDF では後の頁の対応で上書きする。GLYPHS に無い字形名は字化けに数える。
   - 既定は font ごとの CMap を 1 つの表に合わせ、符号幅は最大のものを使う。同じ code に異なる Unicode が在るときは、合成できないので
@@ -57,75 +63,9 @@ class CMapConflict(ValueError):
     """font を分けない抽出では、同じ code の異なる Unicode を決められない。"""
 
 
-def _decode_stream(dict_part: bytes, body: bytes) -> bytes | None:
-    """Filter が無ければ生の stream、在れば指定の順で解く (PDF 32000-1 §7.3.8.2)。
-
-    対応する filter は ASCII85Decode と FlateDecode。未対応の filter / DecodeParms は
-    推測して解かない。画像などもあるので None は「この stream を取り出せない」を表す。
-    """
-    declared = re.search(rb"/Filter\s*(\[[^\]]*\]|/[A-Za-z0-9]+)", dict_part)
-    if re.search(rb"/(?:F|FFilter|FDecodeParms)\b", dict_part):
-        return None
-    # null は既定値を指定する。予測器等のパラメータ付き filter は実装しない。
-    params = re.search(rb"/DecodeParms\b", dict_part)
-    if params and not re.match(rb"\s+null(?=[\s/>])", dict_part[params.end():]):
-        return None
-    if declared is None:
-        return None if re.search(rb"/Filter\b", dict_part) else body
-    filters = re.findall(rb"/([A-Za-z0-9]+)", declared.group(1))
-    if any(f not in (b"ASCII85Decode", b"FlateDecode") for f in filters):
-        return None
-    for filt in filters:
-        try:
-            if filt == b"ASCII85Decode":
-                raw = re.sub(rb"\s", b"", body)
-                if raw.startswith(b"<~"):
-                    raw = raw[2:]
-                body = base64.a85decode(b"<~" + raw, adobe=True)
-            else:
-                body = zlib.decompress(body)
-        except (ValueError, zlib.error):
-            return None
-    return body
-
-
-def streams(data: bytes) -> list[bytes]:
-    """stream の Length (直値または整数 object への参照) で境界を決める。
-
-    本文に endstream の文字が現れても切らず、終端語の一部を次の stream と読まない。
-    未対応の filter / 壊れた長さは飛ばす。PDF 全体の完全性はこの道具では証明しない。
-    """
-    return [dec for _, _, dec in object_streams(data)]
-
-
-def object_streams(data: bytes) -> list[tuple[int, bytes, bytes]]:
-    """streams() と同じ境界で、(object 番号, dict の部分, 解いた stream) を file の順に返す (--per-font が番号で引くため)。"""
-    out = []
-    integers = {(int(n), int(g)): int(v) for n, g, v in re.findall(
-        rb"\b(\d+)\s+(\d+)\s+obj\s+(\d+)\s+endobj\b", data)}
-    pattern = rb"\b(\d+)\s+\d+\s+obj\s*(<<(?:(?!\bendobj\b).)*?>>)\s*stream(?:\r\n|\r|\n)"
-    end = 0
-    for m in re.finditer(pattern, data, re.S):
-        if m.start() < end:
-            continue
-        dict_part = m.group(2)
-        length = re.search(rb"/Length\s+(\d+)(?:\s+(\d+)\s+R)?(?=[\s/>])", dict_part)
-        if length is None:
-            continue
-        size = (integers.get((int(length.group(1)), int(length.group(2))))
-                if length.group(2) is not None else int(length.group(1)))
-        if size is None:
-            continue
-        a = m.end()
-        b = a + size
-        tail = re.match(rb"(?:\r\n|\r|\n)?endstream\b", data[b:])
-        if tail is None:
-            continue
-        end = b + tail.end()
-        dec = _decode_stream(dict_part, data[a:b])
-        if dec is not None:
-            out.append((int(m.group(1)), dict_part, dec))
-    return out
+# stream の境界と filter の解き手 (LZWDecode を含む) は _lib_pdf_streams.py に在る (2026-12-20・1,000 行を越えて分けた)
+from _lib_pdf_streams import (UNDECODED, _decode_stream, _lzw_decode, _lzw_encode,  # noqa: E402,F401
+                              object_streams, streams)
 
 
 def stream_self_test() -> int:
@@ -154,7 +94,13 @@ def stream_self_test() -> int:
         ("literal endstream", obj(b"BT (endstream) Tj ET"), [b"BT (endstream) Tj ET"]),
         ("large dictionary", obj(flate, b"/Filter /FlateDecode /Note (" + b"x" * 700 + b")"), [plain]),
         ("mixed streams", obj(flate, b"/Filter /FlateDecode") + obj(plain), [plain, plain]),
-        ("unknown filter", obj(flate, b"/Filter [/FlateDecode /LZWDecode]"), []),
+        ("unknown filter", obj(flate, b"/Filter [/FlateDecode /RunLengthDecode]"), []),
+        ("LZW", obj(_lzw_encode(plain), b"/Filter /LZWDecode"), [plain]),
+        ("LZW EarlyChange 0", obj(_lzw_encode(plain, early=0), b"/Filter /LZWDecode /DecodeParms << /EarlyChange 0 >>"), [plain]),
+        # 幅が 9 → 10 bit に変わる長さ。EarlyChange を無視すると変わり目が 1 つずれて化ける
+        ("LZW EarlyChange 0 past 511", obj(_lzw_encode(bytes(range(256)) * 4, early=0), b"/Filter /LZWDecode /DecodeParms << /EarlyChange 0 >>"),
+         [bytes(range(256)) * 4]),
+        ("Flate then LZW", obj(_lzw_encode(flate), b"/Filter [/LZWDecode /FlateDecode]"), [plain]),
         ("unsupported parameters", obj(flate, b"/Filter /FlateDecode /DecodeParms << /Predictor 12 >>"), []),
         ("truncated compressed data", obj(flate[:-2], b"/Filter /FlateDecode"), []),
         ("short declared length", obj(plain, length=b"2"), []),
@@ -723,6 +669,7 @@ def main(argv: list[str]) -> int:
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__)
         return 0 if argv else 2
+    UNDECODED.clear()
     try:
         with open(argv[0], "rb") as fh:
             body, st = (text_per_font if "--per-font" in argv else text)(fh.read(), hex_only="--hex-only" in argv)
@@ -731,6 +678,13 @@ def main(argv: list[str]) -> int:
         return 2  # 本文を書き出す前に止め、成功した引用の取り出しに見せない。
     pages = f"頁 {st['pages']}・font {st['fonts']}・" if "pages" in st else ""
     sys.stderr.write(f"{pages}字の表 {st['cmap']}・Differences のフォント {st['diffs']}・stream {st['streams']}・字化け {st['repl']}\n")
+    if UNDECODED:
+        names = "・".join(f"{k} ×{v}" for k, v in sorted(UNDECODED.items()))
+        if not body.strip():
+            # 「stream N・字化け 0」と出して本文が空なのは、無いと黙る型 (2026-12-20・採掘の ZA005)。成功に見せない
+            print(f"ERROR: 解けない filter の stream が在り、本文が空: {names}", file=sys.stderr)
+            return 3
+        print(f"WARNING: 解けない filter の stream が在る (その stream の字は出ていない): {names}", file=sys.stderr)
     sys.stdout.write(body)
     return 0
 
@@ -878,10 +832,39 @@ def self_test() -> tuple[list[str], int]:
             want = expected if not (hex_only and expected == ["XX"]) else ["X"]
             if body.split() != want or stats["repl"]:
                 errors.append(f"{name} hex_only={hex_only}: {body!r}, {stats}")
-    with redirect_stdout(StringIO()):
-        result = doctest.testmod(sys.modules[__name__])
-    count += result.attempted
-    errors += [f"既存の構文 doctest が {result.failed} 件失敗"] * result.failed
+    # LZWDecode と、解けない filter の名指し (2026-12-20・採掘の ZA005): Flate の stream を LZW に符号化し直すと同じ字が出る。
+    #   解けない filter (RunLengthDecode) だけの本文は、空で成功せず rc 3 で名指す。本文の外の解けない stream は WARNING で名指して続ける
+    def refilter(pdf: bytes, name: bytes, encode) -> bytes:
+        def one(m: re.Match) -> bytes:
+            body = encode(zlib.decompress(m.group(2)))
+            return b"<< /Filter /" + name + b" /Length " + str(len(body)).encode() + b" >>\nstream\n" + body + b"\nendstream"
+        return re.sub(rb"<< /Filter /FlateDecode /Length (\d+) >>\nstream\n(.*?)\nendstream", one, pdf, flags=re.S)
+    plain_pdf = fixture([cmap(b"2 beginbfchar <41> <0041> <42> <0042> endbfchar")], b"BT /F1 12 Tf <4142> Tj ET")
+    extra = b"trailer\n", b"20 0 obj\n<< /Filter /RunLengthDecode /Length 3 >>\nstream\nabc\nendstream\nendobj\ntrailer\n"
+    with TemporaryDirectory(prefix="acd-pdf-lzw-") as directory:
+        for name, pdf, want_rc, want_out, want_err in (
+                ("LZW content", refilter(plain_pdf, b"LZWDecode", _lzw_encode), 0, "AB", None),
+                ("undecodable content", refilter(plain_pdf, b"RunLengthDecode", lambda b: b), 3, "", "ERROR: 解けない filter の stream が在り、本文が空: RunLengthDecode ×2"),
+                ("undecodable extra stream", plain_pdf.replace(*extra), 0, "AB", "WARNING: 解けない filter の stream が在る (その stream の字は出ていない): RunLengthDecode ×1"),
+                # 画像 (JPEG) の stream は字を持たないので数えない —— 数えると、画像を持つ PDF が全部 WARNING を出す
+                ("image stream", plain_pdf.replace(extra[0], b"21 0 obj\n<< /Type /XObject /Subtype /Image /Filter /DCTDecode /Length 3 >>\n"
+                                                   b"stream\nabc\nendstream\nendobj\ntrailer\n"), 0, "AB", None)):
+            path = Path(directory) / "f.pdf"
+            path.write_bytes(pdf)
+            for options in ([], ["--per-font"]):
+                count += 1
+                stdout, stderr = StringIO(), StringIO()
+                with redirect_stdout(stdout), redirect_stderr(stderr):
+                    rc = main([str(path), *options])
+                err = stderr.getvalue()
+                if rc != want_rc or stdout.getvalue().strip() != want_out or (want_err and want_err not in err) or (not want_err and "filter" in err):
+                    errors.append(f"{name} {options}: rc={rc}, out={stdout.getvalue()!r}, err={err!r}")
+    import _lib_pdf_streams
+    for module in (sys.modules[__name__], _lib_pdf_streams):
+        with redirect_stdout(StringIO()):
+            result = doctest.testmod(module)
+        count += result.attempted
+        errors += [f"既存の構文 doctest が {result.failed} 件失敗 ({module.__name__})"] * result.failed
     return errors, count
 
 

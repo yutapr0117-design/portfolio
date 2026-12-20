@@ -63,4 +63,6 @@ PDF を読むだけで、何も書かない。
 
 - `.github/scripts/add_law_snapshot.py`（`--pdf-tool`）
 
+2026-12-20（採掘の見つけ・統合の転送）: LZWDecode を解くようにした（PDF 32000-1 §7.4.4・9〜12 bit・EarlyChange）。WIPO Lex の ZA005（南ア実演家保護法 1967・PDF-1.3）は本文の content stream が LZWDecode で、それまで rc 0 で「stream 5・字化け 0」と出しながら本文が空だった。安全網の規律 (3)「無いと黙る gate は RED にする」の型に当たる。あわせて、解けない filter の stream（画像・xref を除く）が在れば、stderr に filter の名と数を出し、本文が空なら rc 3 で止めるようにした。本体が 1,000 行を越えた（Check 365）ので、stream の境界と filter の解き手を `.github/scripts/_lib_pdf_streams.py` へ分けた。本体は名を import して持つ。`--self-test` は本体と lib の doctest を合わせて数える。ZA005 は採掘の使い捨ての解き手と同じ逐語の 7 行を出す。チームの scratchpad の 4 本（GEMA の判決・ケニア・北アイルランド・バハマ）は、既定・--per-font・--hex-only の 3 モードとも出力が byte で同じだった。mutation 7 件（LZW を解かない・EarlyChange の無視・幅の変わり目・表の初期化・空でも止めない・名指しをしない・画像も数える）は、どれも --self-test か --stream-self-test で落ちる。
+
 2026-12-11（issue 8430・採掘の見つけ）: `--per-font` が頁の `/Contents` の参照の先が配列の object（`36811 0 obj [38584 0 R] endobj`）のとき、その配列を辿るようにした（PDF 32000-1 §7.7.3.3）。豪 ACL の公式の第 4 巻（PDF 2.0・591 頁）は全頁がこの形で、それまで本文が空（590 byte）だった。直した後は 591 頁・font 9・字化け 0・約 1.0 MB。self-test に間接の配列の場面。
