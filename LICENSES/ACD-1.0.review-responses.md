@@ -191,7 +191,11 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > object form in its own terms as conflicting with OSD 2 (`license-review`, 2026-12-17) — one member's
 > reading, which Richard Fontana disputed the same day and Pamela Chestek the next (*"I've never
 > understood the OSD to require an assurance of the availability of source code expressly in the
-> license."*), with no outcome in the messages we hold (to 2026-12-18); in 2020 the same member
+> license."*), with no outcome in the messages we hold (to 2026-12-19). The definition he faulted
+> follows, almost word for word, Apache-2.0's definition of "Work" (*"the work of authorship,
+> whether in Source or Object form, made available under the License"*), as a participant noted
+> on 2026-12-19; an approved licence that carries a wording does not show that a new one with it
+> will pass, and Apache-2.0 has no counterpart to Section 10.2 (against #355 (vii)). In 2020 the same member
 > faulted a dedication from the other side, for not discussing source code. Her own analogy also cuts
 > against ACD for a downstream binary: Section 10.2 (*"You need not … make source available"*) is close
 > to the express exclusion that, on her analogy, defeats the inference that source is available
