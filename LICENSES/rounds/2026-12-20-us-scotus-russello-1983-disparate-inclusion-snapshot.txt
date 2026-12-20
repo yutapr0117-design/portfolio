@@ -1,0 +1,18 @@
+Source: https://www.law.cornell.edu/supremecourt/text/464/16
+Law: Russello v. United States, 464 U.S. 16 (1983) (U.S. Supreme Court)
+Articles: Russello (1 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-20 03:47:03 UTC by 67346a, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 1610f6c8b10f36fa0d168c8e5ce02af4272034a976c729752316657d65f79a5d (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Russello v. United States, 464 U.S. 16 (1983), No. 82-472 (disparate inclusion or exclusion) =====
+"[W]here Congress includes particular language in one section of a statute but omits it in another section of the same Act, it is generally presumed that Congress acts intentionally and purposely in the disparate inclusion or exclusion."
+"United States v. Wong Kim Bo, 472 F.2d 720, 722 (CA5 1972)."
+（注）Cornell LII の頁（https://www.law.cornell.edu/supremecourt/text/464/16）。頁は "No. 82-472."、"Argued Oct. 5, 1983."、"Decided Nov. 1, 1983."、"Justice BLACKMUN delivered the opinion of the Court." を示す。1 片目は法廷意見の Part IV の、頁が「16」と番号を付けた段（"We are fortified in this conclusion by our examination of the structure of the RICO statute." で始まる段）に在る文で、法廷意見が先の判決から引いた語。2 片目はその文の後に続く出典の文で、頁は事件名を斜体で示す。取得したエージェントは 125 字以内の連続した逐語の片で返し（1 片目は 2 片で、2 片目は空白から始まる —— 初めの報告は継ぎ目をコンマと書き、問い直して空白と訂正した）、片の継ぎ目で結んだ。頁に [464 U.S. …] の頁の印は無い。取得は打ち切られずに頁の全文（34,609 字）が返った。
+（注）取得は 2026-12-20 03:46:20 UTC から 03:47:03 UTC の間（date -u で挟んだ）。逐語の片で、全文の写しではない。
+（注）読み（Hermes の PR 9283・jurisdictions-2 の段・7 冊目の T435 の 5.2）: 同じ法の 1 つの所に語を置き別の所で落とすと、意図して違えたと推定する（disparate inclusion or exclusion）—— T435 の形が限りの句を授権の文へ移し末文の放棄から落とすと、末文は限りを持たないと読む向きの材料。推定にとどまる。
