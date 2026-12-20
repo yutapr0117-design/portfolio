@@ -277,6 +277,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §9.2（T335） | 別の読み: 狭めない改訂の限りが目的を保つ改訂の中だけに掛かる | 一意 | 根拠: *"Reformation narrows Your permissions only as that jurisdiction requires."*（議題 123 で詰めた語・効果は同じ） —— 独立の文で全ての改訂に掛かる
 - §10.1（T335） | 別の読み: 例の通知の商標の文が条件の文の一部に読める | 一意 | 根拠: *"Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted"* —— 独立の文
 - §2.4（T336） | 別の読み: *that person* の先行詞が供給した者（*whoever*）になる | 一意 | 根拠: *"Each person holds these licences directly from the Dedicator"*
+- §2.1・§2.6・§4.2 | 別の読み: ブラジルで複数の寄与者による集合著作物（*obra coletiva*）を氏名省略で頒布すると、著作者名の省略から権利放棄・譲渡が推定される／あるいは編集者の法定記載義務（88 条）を ACD が免除できる | 法の側 | 根拠: ブラジル著作権法（Lei nº 9.610/1998）17 条・52 条・88 条（写し `rounds/2026-12-13-br-lei-9610-art17-52-88-obra-coletiva-snapshot.txt`・行き先: jurisdictions のブラジルの段）。有利な側: 52 条が「著作者・共同著作者の名の省略は匿名や権利譲渡を推定しない」と定める下でも、ACD は §2.1 の明示的な権利放棄・§2.2 の許諾および §2.6 の氏名省略への明示同意に依拠するため、単なる氏名省略の推定に頼らない。また 17 条 2 項は集合著作物全体の財産権を編集者（organizador）に帰属させる。逆側: 17 条 1 項は各参加者の個別寄与を保護し、88 条は集合著作物の公刊時に各複製物へ全参加者一覧等の記載を義務付けており（不記載には引渡しまでの書面通知を要する・88 条但書）、強行的な氏名記載義務や人格権の可処分性は各法域の著作権法が決める（同写しは WebFetch の逐語片でありアクセント復元の照合も未了・全文のバイトコピーではない・2026-12-20 追記・Gemini）
 - §7.1（T337） | 別の読み: 依拠が献呈の目的で、目的の法理（UrhG 31 条 5 項の型）が依拠された利用へ範囲を寄せる | 一意 | 根拠: *"The Dedicator intends others to rely on it."*（議題 123 で詰めた語・効果は同じ） —— 目的を言い切る文は 2.2 だけ
 
 ### 19.23 同じ効果のまま短くする（議題 116・オーナー 2026-12-14・本文 28）
