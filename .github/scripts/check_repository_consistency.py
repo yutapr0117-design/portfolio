@@ -77,6 +77,12 @@ if sys.version_info < (3, 10):
         f"(found {sys.version.split()[0]}). Use python3.12 — see CLAUDE.md / .zprofile."
     )
 
+# 手元の full を、先に始まった consistency の終わりを待ってから回す (opt-in: --wait-others か CONSISTENCY_WAIT=1・2026-12-20)。
+#   3 本が同時に回って load が 170 を越え、Check 489 の 60 秒の時間切れで統合の列が 2 回止まった。既定では待たない
+#   (probe・safe_merge が並べて起こす子が互いを待たないため)。待ちは検査ではない —— 検査の中身と 489 の上限は変えない
+from _lib_entry_wait import wait_others as _wait_others  # noqa: E402
+sys.argv = _wait_others(sys.argv)
+
 ROOT = Path(__file__).resolve().parents[2]
 errors: list[str] = []
 warnings: list[str] = []
