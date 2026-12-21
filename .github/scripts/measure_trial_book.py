@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"…"*」を、節ごとに **単独で** いまの草案へ当て、閉じた根拠の外れ (504) と
 1 つの句の中の X and Y or Z (scan_draft_ambiguity の (u)・Check 468an) と、錨を失う consistency の mutation (Check 362) と、
-語数の差 (size()・草案の冒頭の This draft: と同じ数え方) を節ごとに 1 行で出す (2026-12-17・機械層)。最後に、範囲の全部の節を
+語数の差 (size()・草案の冒頭の This draft: と同じ数え方) を節ごとに 1 行で出す (2026-12-17・機械層)。
+効果の目印を消す節 (Check 468u の EFFECT_MARKERS_468U と 468d の gap_losses) も同じ行に出す (2026-12-21・機械層: Codex の二の組 8 本は
+「錨 []」と出たが、草案に当てると 8 本とも 468u か 468d の目印を消していた —— ドシエが見つけ、本文が確かめた。錨だけを見ると採用の PR で
+468u / 468d が赤になる節を篩えない)。最後に、範囲の全部の節を
 **まとめて** 当てた語数を 1 行で出す (2026-12-18・機械層: 議題 129 の条件 (e) で Codex の一括 #9134 の「節ごと −7…・全部で −93」の
 申告を照らすのに、節ごとの差と合計を scratchpad の使い捨てで数えた。申告の語数を照らす欄が立つたびに要るので、出力に入れた)。
 
@@ -86,21 +89,52 @@ def word_delta(before: str, after: str) -> int:
     return size(after)[0] - size(before)[0]
 
 
+def marker_losses(before: str, after: str) -> tuple[list[str], list[str]]:
+    r"""before で在り after で消える効果の目印: (468u の「§条: 句」, 468d の gap_losses の行)。前から無いものは数えない。
+    条の切り方と空白の均し方は Check 468u と同じ (条の頭の「  N.M 」から次の条か節の頭まで)。
+
+    >>> from moved_clauses import RULE
+    >>> d = f"ACD\n{RULE}\n1. X\n\n  1.12  A \"person\" includes an entity.\n  1.13  B.\n2. Y\n"
+    >>> marker_losses(d, d)
+    ([], [])
+    >>> u, g = marker_losses(d, d.replace('includes an', 'includes\n        an'))
+    >>> u
+    []
+    >>> marker_losses(d, d.replace('"person" includes an entity', 'a person may be an entity'))[0]
+    ['§1.12: \'"person" includes an entity\'']
+    >>> marker_losses(d.replace("includes", "covers"), d.replace("includes", "covers"))
+    ([], [])
+    """
+    from _lib_draft_markers import EFFECT_MARKERS_468U, _operative_body, gap_losses
+
+    def lacks(text):
+        t = _operative_body(text)
+        out = []
+        for sec, mk in EFFECT_MARKERS_468U:
+            m = re.search(r"^  " + re.escape(sec) + r"\s.*?(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", t, re.M | re.S)
+            if not m or mk not in " ".join(m.group(0).split()):
+                out.append(f"§{sec}: {mk!r}")
+        return out
+    before_u, before_d = set(lacks(before)), set(gap_losses(before))
+    return ([x for x in lacks(after) if x not in before_u], [x for x in gap_losses(after) if x not in before_d])
+
+
 def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list, object]]:
-    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None, 錨を失う mutation の名, 語数の差 or None)。"""
+    """各節を単独で当てた (節番号, T, 504 の外れ or 当たらない理由, (u) の新しい句 or None, 錨を失う mutation の名, 語数の差 or None,
+    消える効果の目印 (468u, 468d) or None)。"""
     import measure_trial as mt
     rows = []
     for n, title, edits in sections(book, lo, hi):
         t = (re.search(r"\bT\d+\b", title) or re.match(r"", "")).group(0)
         if not edits:
-            rows.append((n, t, "前→後の行が無い", None, [], None))
+            rows.append((n, t, "前→後の行が無い", None, [], None, None))
             continue
         text, probs = mt.apply_edits(draft, edits)
         if probs:
-            rows.append((n, t, "当たらない: " + "; ".join(probs), None, [], None))
+            rows.append((n, t, "当たらない: " + "; ".join(probs), None, [], None, None))
             continue
         rows.append((n, t, mt.closed_basis_lost(draft, text, ledger), new_mixed(draft, text), mt.mutation_anchors_lost(draft, text),
-                     word_delta(draft, text)))
+                     word_delta(draft, text), marker_losses(draft, text)))
     return rows
 
 
@@ -267,6 +301,8 @@ def joint(draft: str, after: str, ledger: str) -> None:
     print(f"小項目記号 (参照含む) の並びの一致 {items(a) == items(b)}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
     print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}")
     print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
+    u, g = marker_losses(draft, after)
+    print(f"468u の目印を消すもの {u}・468d の gap の中身が消えるもの {g}")
 
 
 def main(argv: list[str]) -> int:
@@ -307,7 +343,7 @@ def main(argv: list[str]) -> int:
     lo, hi = a.lo or 0, a.hi if a.hi is not None else 10 ** 6
     rows = measure(book, draft, ledger, lo, hi)
     bad = 0
-    for n, t, lost, mc, ml, dw in rows:
+    for n, t, lost, mc, ml, dw, mk in rows:
         if mc is None:
             bad += 1
             print(f"§{n} {t}: {lost}")
@@ -315,10 +351,13 @@ def main(argv: list[str]) -> int:
         s = f"§{n} {t}: 504 {len(lost)}" + (f" {[x[:70] for x in lost]}" if lost else "")
         s += f" | (u) {len(mc)}" + (f" {[(k, c[-60:]) for k, c in mc]}" if mc else "")
         s += f" | 錨 {len(ml)}" + (f" {[x[:60] for x in ml]}" if ml else "")
+        s += f" | 468u {len(mk[0])}" + (f" {[x[:60] for x in mk[0]]}" if mk[0] else "")
+        s += f" | 468d {len(mk[1])}" + (f" {[x[:60] for x in mk[1]]}" if mk[1] else "")
         s += f" | 語 {dw:+d}"
         print(s)
     print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
-          f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)")
+          f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)"
+          f"・468u / 468d の目印を消す {sum(1 for r in rows if r[6] and (r[6][0] or r[6][1]))} (採れば 468u / 468d が赤 —— 目印の付け替えは合議)")
     from prepare_version_freeze import size
     total, probs = measure_all(book, draft, lo, hi)
     w = size(draft)[0]
