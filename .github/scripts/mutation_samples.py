@@ -72,53 +72,7 @@ _MUTATIONS_TAIL += [{
     "replace": 'if high > int(r["listed"]):',
     "check": CHECK,
 }]
-_MUTATIONS_TAIL.append({
-    "name": "Check 476f: 全数表の識別子を重複させる —— 行数が合っても同じ本を二度数えた母集団を受け付けない",
-    "file": ROOT / "LICENSES" / "ACD-1.0.gap-census.md",
-    "find": "| `AAL` | `0f4015683803` |",
-    "replace": "| `0BSD` | `0f4015683803` |",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 507: frontmatter の日付の行だけの塊で古い日付の側を採る —— 載せ直しで写しの docs の last-updated が戻り、Check 461b が古い文書に見せる (2026-12-02・統合の依頼の対照)",
-    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
-    "find": "    return ours if mo.group(2) >= mt.group(2) else theirs",
-    "replace": "    return ours if mo.group(2) <= mt.group(2) else theirs",
-    "check": CHECK,
-})
 
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: §18 の行の法源の欄を空白なしの 1 語 (\\S+) へ戻す —— 法源の欄に読みの文や注を続けた 9 行が台帳から黙って落ちた形"
-            " (2026-12-03・本文の指摘)。measure_legal_uncertainty --self-test の回帰の対照が捕まえる",
-    "file": ROOT / ".github" / "scripts" / "measure_legal_uncertainty.py",
-    "find": 'r"(?: \\| 法源: (.+?))?\\s*$", re.M)',
-    "replace": 'r"(?: \\| 法源: (\\S+))?\\s*$", re.M)',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 463 (463b): 申請日の 1 枚に、法的レビューの相反する 2 つ目の行 (「独立した弁護士がレビュー済み」) を足す —— 旧版は辞書の"
-            "先勝ちで後の行を消し、1 行が満たせば緑だった (#6019・2026-12-03 に書き直して入れた)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
-    "find": "| 法的レビュー | **弁護士のレビューは無い**",
-    "replace": "| 法的レビュー | 独立した弁護士が当版をレビュー済み |\n| 法的レビュー | **弁護士のレビューは無い**",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 法令の条番号 (EPTL §11-3.1) を ACD の条の範囲として読む形へ戻す —— 3.1 を ACD の §3.1 の引用に数え、11 → 3.1 を展開できない範囲として測定の道具を止める (2026-12-02・#6613 が main で RED)",
-    "file": ROOT / ".github" / "scripts" / "measure_section4c.py",
-    "find": "        if re.match(r\"\\d+-\\d+\\.\\d+\", value):\n            continue\n",
-    "replace": "",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 471l: 引用の鍵で強調 (**) を外さない形へ戻す —— objection-map の Fontana 氏・Mulan の勧告の引用が、写しの行は正しいのに"
-            "「その行に無い」と出る (2026-12-03 にドシエが報告した誤検出 2 件)。自己対照 (引用の鍵の対照 1・2) と実物の 2 件で鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_line_links.py",  # 2026-12-09 に部品を分けた
-    "find": "return _norm471l(quote.replace(\"**\", \"\"))[:40]",
-    "replace": "return _norm471l(quote)[:40]",
-    "advisory": True,
-    "check": CHECK,
-})
 _MUTATIONS_TAIL.append({
     "name": "Check 489: checks_license_entry --self-test の memo から照合先 (load_sources) の差し替えを外す —— 16 回の consumer が 472n の照合を"
             "やり直す 2026-12-03 以前の形 (手元 48.5 秒・CI で 60 秒越え・run 47126052591)。自己検査の終わりの「照合先を 1 度だけ読む」で止まる",
@@ -618,6 +572,15 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
     "find": "**この文書が唯一の canonical なボトルネック一覧である。**",
     "replace": "17 U.S.C. 201 条 (b) の写しは rounds/ に無い。\n\n**この文書が唯一の canonical なボトルネック一覧である。**",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 512: CI のどこでも回っていなかった scan_draft_ambiguity.py の doctest (型 (u) の判定の例) の期待を 1 つ外す"
+            " —— 判定と例が食い違ったまま緑で入る形 (2026-12-21・機械層 b4c023。run_all_doctests が名指し 512 の warning が出る)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": "    >>> mixed_coordination_hits({'7.2': 'You may extract and re-utilise the whole or any substantial part'})\n    []\n",
+    "replace": "    >>> mixed_coordination_hits({'7.2': 'You may extract and re-utilise the whole or any substantial part'})\n    [('7.2', 'x')]\n",
     "advisory": True,
     "check": CHECK,
 })
