@@ -59,7 +59,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        review-readings-10.md:422 が、行は正しいのに *"by the > open source"* と繋がって外れと出ていた（採掘の報告）。
 
        **471m (ADVISORY)・2026-12-03**: 「ACD-1.N-CHANGELIST(-K).md の議題 M」と冊と議題を並べた名指しが、その議題の行
-       (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。"""
+       (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。
+
+       **471n (ADVISORY)・2026-12-21**: 外の AI の札を写した表 (`ACD-1.6-CODEX-REVIEW-TRIAGE.md`・議題 140) の「行き先」の列の
+       名指し (異論表の O・台帳の LH・against-2・1.7 の試案・1.6 草案の §) が在ること (`_lib_triage_dests.py`)。「候補」「取り置き」は数えない。"""
 
 import re
 from _lib_markdown_fences import visible_fence_lines, fence_regressions
@@ -569,6 +572,19 @@ def run(ctx):
             f"Check 471l: 行への link {_links471l} 本の範囲が対象に在り、直前の引用との組 {_pairs471l} 本で引用がその行に在る",
             (f"Check 471l (ADVISORY): 行への link が外れている: {_bad471l[:5]}。link の行番号を写しの実際の行へ直すか、"
              "引用をその行の語に直す (写しは byte が動かないので、外れは書いた日の打ち間違い)"),
+            blocking=False,
+        )
+        # 471n (ADVISORY): 議題 140 の表の行き先の名指しが在る (docstring の 471n・2026-12-21)
+        import doctest as _dt471n
+        import _lib_triage_dests as _td471n
+        _n471n, _bad471n, _pend471n = _td471n.triage_dest_problems(ROOT)
+        if _dt471n.testmod(_td471n, verbose=False).failed:
+            _bad471n.append("_lib_triage_dests の doctest が失敗")
+        check(
+            not _bad471n and _n471n > 0,
+            f"Check 471n: 議題 140 の表の {_n471n} 行の行き先の名指しが在る (まだ作られていない候補・取り置き {len(_pend471n)} 件)",
+            (f"Check 471n (ADVISORY): 表の行き先が外れている (行 {_n471n}): {_bad471n[:5]}。異論表の行・台帳の分冊・試案の改名を"
+             "追って行き先を直す (表の事例の文は写した時点のまま直さない)"),
             blocking=False,
         )
         # 471m (ADVISORY): 合議の記録の議題の名指しが、その議題の行か見出しを持つ冊を指す (docstring の 471m・2026-12-03)
