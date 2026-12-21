@@ -1,0 +1,15 @@
+Source: https://www.supremecourt.gov/opinions/20pdf/19-511_p86b.pdf
+Law: Facebook, Inc. v. Duguid, 592 U.S. ___ (2021), No. 19-511
+Articles: concurrence (1 sections below; 1 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-21 18:03:04 UTC by 94cc3c, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 054a5b2a810d8016c0ce6d3d22c9bf4594afdbe7218e748e659e1fdad9c38462 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 8.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Facebook, Inc. v. Duguid, 592 U.S. ___ (2021), No. 19-511 concurrence (Alito, J., concurring in the judgment, slip op. at 2, quoting Reading Law 150) =====
+"And Reading Law goes out of its way to emphasize the limitations of the series-qualifier canon, warning: “Perhaps more than most of the other canons, [the series-qualifier canon] is highly sensitive to context. Often the sense of the matter prevails: He went forth and wept bitterly does not suggest that he went forth bitterly.” Reading Law 150."
+（注）取り出しは `.github/scripts/pdf_text.py`（repo）で、最高裁の公式の slip opinion の PDF（sha256 5a664c154b5b9ba6f1e65fa898a6c9a6938b8d030ff666e0f0bbaab8687754e2）から行った。取り出しの行の折り返しと、語の間の 2 つ以上の空白は 1 つの空白に均した。原文では "He went forth and wept bitterly" が斜体で、補足意見は直後にこれを Matthew 26:75 の英訳と説明する。法廷意見の series-qualifier canon の段は `rounds/2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt` が持つ。
