@@ -39,6 +39,8 @@ Check 476f の対照は、全数表の `AAL` を既存の `0BSD` へ変える。
 - 本ファイルの構文エラーは Check 10 (`.github/scripts/*.py` parse) が捕捉。
 - 本ファイルは git-tracked ゆえ Check 108 (docs/files full bijection) が本 mirror doc の存在を BLOCKING で要求する。
 
+**2026-12-21 の数え直し（probe_scope の空振り・機械層 b4c023）**: Check 489 を名指す mutation 30 件は、2026-12-21 より前の速い経路（`CHECK_ONLY_MODULE=checks_ci_verify`）では、mutation に依らず 489 が赤だった —— probe_scope が他の module の `run` を空にし、489 の中の 476・470・473b の self-test 67 例が記録 0 で落ちたため。つまり 30 件の「caught」は名指しの層の捕捉として数えられない。`scoped_out` に直した木で 30 件を当て直した: ERROR を名指す 29 件は 29 件とも 489 の ERROR で捕捉、ADVISORY の 489d を名指す 1 件は warning で数える型（当て直しの手順が ERROR だけを見たので数えていない・probe 本体は named_warning_fired で数える）。隠れていた生き残りは 0。
+
 ## Audience-specific notes
 
 - **AI (次担当)**: mutation の追記は本ファイルの `_MUTATIONS_TAIL` / `E2E_MUTATIONS` 末尾に行う (`MUTATIONS` は archive+tail の連結ゆえ直接編集しない)。runner (mutation_probe.py) と archive は触らない。

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/probe_scope.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-04
+last-updated: 2026-12-21
 canonical-ref: .github/scripts/mutation_probe.py (使う側) / .github/scripts/check_repository_consistency.py (import する側) / .github/workflows/mutation-probe.yml (所要の記録)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/mutation_probe.py (使う側) / .github/scripts/c
 
 ## What
 
-mutation-probe が consistency gate を「名指した Check の module だけ」で走らせるための import hook。環境変数 `CHECK_ONLY_MODULE` があるときだけ、それ以外の `checks_*` module の `run` を何もしない関数へ差し替える（module 自体は import されるので、他 module が使う helper は残る）。値が `__monolith__` なら、すべての module の `run` を空にする。
+mutation-probe が consistency gate を「名指した Check の module だけ」で走らせるための import hook。環境変数 `CHECK_ONLY_MODULE` があるときだけ、それ以外の `checks_*` module の `run` を、gate 本体（ctx.ROOT がこの repo）からの呼び出しでは何もしない関数へ差し替える（self-test が一時の木で回す実 Check は動く —— 2026-12-21 まで無条件に空にしていたので、Check 489 が中で回す 476・470・473b の self-test 67 例が scoped の走りで必ず赤になり、489 を名指す mutation は速い経路で何を壊しても caught になっていた・`scoped_out`）（module 自体は import されるので、他 module が使う helper は残る）。値が `__monolith__` なら、すべての module の `run` を空にする。
 
 ## Why
 
