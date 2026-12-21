@@ -689,7 +689,7 @@ strongly invite drafters NOT to include choice-of-law provisions in their licens
 notable license dropping it for good is Creative Commons (v3 -> v4)"*, and Mike Milinkovich, steward of
 the EPL, recalled lawyers who *"found the EPL-1.0 USA-centric because of its choice of law provision"*
 and avoided it (`rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt` and `-12of15.txt`,
-the second as Lawrence Rosen quoted it). Rosen answered by asking whether omitting the clause sends the
+the second as Lawrence Rosen quoted it; the full reading, with Bradley M. Kuhn's reasons, is in `review-readings-2.md` §1.262). Rosen answered by asking whether omitting the clause sends the
 licence to the licensee's law at all. In the European Union the paragraph in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) ("Question 7: the law side") answers in two parts:
 infringement and contract obligations have different rules. For a contract within Rome I, treating
 the Dedicator’s grant as the characteristic performance can point to that party’s habitual residence,
