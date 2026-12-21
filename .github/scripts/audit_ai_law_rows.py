@@ -89,8 +89,14 @@ def bare(text: str) -> str:
 
     >>> bare('„Der  Urheber“ darf') == bare('"der urheber" darf')
     True
+
+    写しの側の編集の角括弧も均す (2026-12-21・採掘の実例: Nguyen の写しは "[m]utual manifestation of assent" と書き、行の
+    *mutual manifestation of assent* が外れと出た)。
+
+    >>> bare('"[m]utual manifestation of assent"') == bare('mutual manifestation of assent')
+    True
     """
-    return squash(text.translate(QUOTES)).lower()
+    return squash(re.sub(r"\[(\w)\]", r"\1", text).translate(QUOTES)).lower()
 
 
 def audit_line(line: str, snapshots: dict[str, str | None], clauses: dict[str, str],
@@ -148,21 +154,29 @@ def audit_line(line: str, snapshots: dict[str, str | None], clauses: dict[str, s
     return bad
 
 
+_FIRM_WORDS = {"inc", "ltd", "corp", "llc", "plc", "the", "and", "ors", "gmbh"}
+
+
 def italic_found(word: str, hay: str) -> bool:
     """斜体の片が hay (bare 済み) に在るか。「X v. Y」の判例名は引用でなく名なので、当事者の名の最初の語 (3 字以上) が
     在るかだけを見る (2026-12-21・採掘: 写しは "Twentieth Century Fox Film Corp & Ors v Newzbin Ltd" のように名を略さず書き、
     行の *Twentieth Century Fox v. Newzbin* が逐語の照合で外れと出た)。
 
+    当事者の名のどれか 1 語が在ればよい (2026-12-21・採掘の実例: *CCNV v. Reid* の写しは略さない名で書き CCNV を持たず、Reid だけが在る)。
+    Inc・Ltd などの社名の語は数えず、語の境で当てる ("inc" が "including" に当たらない)。
+
     >>> hay = bare("Twentieth Century Fox Film Corp v Newzbin Ltd [2010] EWHC 608")
-    >>> italic_found("Twentieth Century Fox v. Newzbin", hay), italic_found("Universal v. Newzbin", hay)
+    >>> italic_found("Twentieth Century Fox v. Newzbin", hay), italic_found("Universal v. Sony", hay)
+    (True, False)
+    >>> italic_found("CCNV v. Reid", bare("Community for Creative Non-Violence v. Reid, 490 U.S. 730")), italic_found("Acme Inc. v. Foo Ltd.", bare("including"))
     (True, False)
     >>> italic_found("exclusively license", bare("may not exclusively license")), italic_found("sublicense", hay)
     (True, False)
     """
     parts = re.split(r"\s+v\.?\s+", word)
     if len(parts) == 2:
-        firsts = [re.findall(r"[A-Za-zÀ-ÿ][\w'’\-]{2,}", p)[:1] for p in parts]
-        return all(f and bare(f[0]) in hay for f in firsts)
+        names = [w for p in parts for w in re.findall(r"[A-Za-zÀ-ÿ][\w'’\-]{2,}", p) if w.lower() not in _FIRM_WORDS]
+        return any(re.search(rf"(?<!\w){re.escape(bare(w))}(?!\w)", hay) for w in names)
     return bare(word) in hay
 
 
