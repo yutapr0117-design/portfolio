@@ -70,6 +70,13 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        予算表の実測行数だけが違う行は main 側・別々の行を変えた塊は両側の変更を採る (古い行を足さない)・同じ行を別々に変えた塊は解かずに止める・
        行数が違い PR 側が変えた元の行が main 側に残る塊は止める。条番号・法令年・根拠の説明・削除と訂正も勝手に片側を捨てない。
        file の頭の `last-updated:` の 1 行 (と空行) だけの塊は新しい日付の側 (同じなら main 側・2026-12-02・統合の依頼)。**逆側**: 作った塊の形しか見ない (実際の衝突の形の全部ではない)。
+  512. **`.github/scripts/` の doctest が全部通る** (ADVISORY・2026-12-21・機械層 b4c023・本体は `run_all_doctests.py`):
+       doctest は、どこかが testmod を呼ぶか Check 489 の表がその道具の self-test を回すときにだけ走る。2026-12-21 に数えると、doctest を
+       持つ 70 本 (1,130 例) のうち 7 本・約 135 例 (`scan_draft_ambiguity.py` の 91 例 —— Check 468ab の型の判定の例 —— ほか) が CI の
+       どこでも回っていなかった。`>>> ` の行を持つ file を名の一覧なしで全部拾い、別の process で testmod を回す (0.3 秒)。失敗・import の
+       失敗・`>>> ` を持つのに例を集めない module を名指す。作り物の 4 module の self-test も回す (拾い漏れ・失敗の見逃しを当てる)。
+       ADVISORY から始め、BLOCKING へ上げるのは合議 (他人の PR を止めうる)。**逆側**: doctest の無い道具は数に入らない。doctest が正しい
+       仕様かは見ない。
 """
 import re
 import json
@@ -435,4 +442,34 @@ def run(ctx):
         f"Check 507: safe_merge.py --reland の衝突の解き方が、作った {len(_cases507)} つの塊を期待どおりに解き、操作モードの20対照も通る (古い行を足さない・決められない塊は止める)",
         f"Check 507: safe_merge.py --reland の衝突の解き方が期待と違う: {_bad507} —— 解き方を誤ると、古い行が戻る・行が二重になる形が緑のまま "
         "main に入る (2026-11-29 の #4367 の載せ直しで B1〜B3 が 2 行ずつになった)。resolve_numbers_only の表の分岐を直す",
+    )
+
+    # ── 512. .github/scripts/ の doctest が全部通る (ADVISORY) ──────────
+    #   import した道具の状態が他の Check へ漏れないよう、別の process で回す (run_all_doctests.py の docstring)
+    import subprocess as _sp512
+    import sys as _sys512
+    _tool512 = ROOT / ".github" / "scripts" / "run_all_doctests.py"
+    _bad512 = []
+    _sum512 = ""
+    for _args512 in (["--self-test"], []):
+        try:
+            _r512 = _sp512.run([_sys512.executable, str(_tool512), *_args512], capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+        except (OSError, _sp512.TimeoutExpired) as _e512:
+            _bad512.append(f"{' '.join(_args512) or '全数'}: 起動できない / 120 秒で終わらない ({type(_e512).__name__})")
+            continue
+        _out512 = _r512.stdout.strip().splitlines()
+        _last512 = _out512[-1] if _out512 else ""
+        if _r512.returncode != 0:
+            _bad512.append(f"{' '.join(_args512) or '全数'}: rc={_r512.returncode} {[l for l in _out512 if l.startswith(('FAIL', 'NONE'))][:6]} {_last512}")
+        elif not _args512:
+            _m512 = re.fullmatch(r"doctest-all: ([1-9]\d*) modules / ([1-9]\d*) examples / 0 failed / 0 collected-none", _last512)
+            if not _m512:
+                _bad512.append(f"全数: 最後の行の形が違う (無いと黙る gate にしない): {_last512!r}")
+            _sum512 = _last512
+    check(
+        not _bad512,
+        f"Check 512: .github/scripts/ の doctest が全部通る ({_sum512.removeprefix('doctest-all: ')}・作り物の 4 module の self-test も通る)",
+        f"Check 512 (ADVISORY): doctest が通らない: {_bad512} —— `python3 .github/scripts/run_all_doctests.py` で名指しの module を回し、"
+        "関数か例のどちらが正しいかを決めて直す (例を消して黙らせない)",
+        blocking=False,
     )
