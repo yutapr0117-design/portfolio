@@ -292,9 +292,17 @@ TEXT_REDISTRIBUTION_NOTE = (
 # 草案の §16.4 に在れば注にも在るべき語 (Check 451g)
 #   語は「どの部分の語か」が分かる句にする: "contains" だけだと名前の側にも在り、識別子の側を「begins with」へ戻しても通った
 #   (mutation で実測・2026-11-16)
-TEXT_REDISTRIBUTION_TERMS = ("name that contains", "identifier that contains", "regardless of case", "any other name and identifier",
+#   語は言い換えの組にする (2026-12-21・#10099): 1.6 草案の §10.5 は "a name containing" / "an identifier containing" /
+#   "any name and identifier" / "Line breaks, indentation and markup do not count" と書き換わり、句 1 つだけの鍵は草案に当たらず、
+#   注の識別子の側を「begins with」へ戻す mutation が週次の probe で SURVIVED した。組のどれかが草案に在れば、組のどれかが注に要る。
+#   名前と識別子の 2 組 (TEXT_REDISTRIBUTION_REQUIRED) は E10 の鍵なので、草案にどれも無ければ照らしが空になったとして RED にする
+TEXT_REDISTRIBUTION_TERMS = (("name that contains", "name containing"), ("identifier that contains", "identifier containing"),
+                             "regardless of case", ("any other name and identifier", "any name and identifier"),
                              "version number and identifier", "a former Steward", "translation", "re-encoding",
-                             "draft identified as such", "Differences of line breaking, indentation, or markup are not modifications")
+                             "draft identified as such",
+                             ("Differences of line breaking, indentation, or markup are not modifications",
+                              "Line breaks, indentation and markup do not count as modifications"))
+TEXT_REDISTRIBUTION_REQUIRED = TEXT_REDISTRIBUTION_TERMS[:2]
 
 
 # 1.5 の書き直し (2026-11-24・議題 15) の条の番号。記述子の key ごとに 1.5 の条を置く (1 つの旧条が複数の新条へ分かれるので、

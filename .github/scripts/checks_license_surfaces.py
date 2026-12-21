@@ -576,7 +576,11 @@ def run(ctx):
     _d451g = _pvf451g.working_draft()
     _n451g, _b451g = clause_by_lead(_d451g.read_text(encoding="utf-8"), TEXT_RULE_LEADS) if _d451g else (None, "")
     _c451g = " ".join(_b451g.split())
-    _miss451g = [w for w in _pvf451g.TEXT_REDISTRIBUTION_TERMS if w in _c451g and w not in _pvf451g.TEXT_REDISTRIBUTION_NOTE]
+    _vs451g = [(_t,) if isinstance(_t, str) else _t for _t in _pvf451g.TEXT_REDISTRIBUTION_TERMS]
+    _miss451g = [_v[0] for _v in _vs451g if any(_w in _c451g for _w in _v)
+                 and not any(_w in _pvf451g.TEXT_REDISTRIBUTION_NOTE for _w in _v)]
+    #   鍵の組が草案にどれも当たらなければ、照らしが空になったとして RED (2026-12-21・#10099: 草案の言い換えで黙った)
+    _miss451g += [f"草案に無い鍵: {_t[0]}" for _t in _pvf451g.TEXT_REDISTRIBUTION_REQUIRED if not any(_w in _c451g for _w in _t)]
     _generation451g = descriptor_generation_failures(ROOT)
     check(bool(_c451g) and not _miss451g and not _generation451g,
           f"Check 451g: 記述子の再頒布注が草案 ({_d451g.name if _d451g else '?'}) の §{_n451g} と合い、生成時の確定日・説明が新版を指す",
