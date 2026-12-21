@@ -1,0 +1,36 @@
+Source: https://www.wipo.int/wipolex/es/legislation/details/21963
+        https://wipolex-res.wipo.int/edocs/lexdocs/laws/es/cr/cr124es_1.pdf
+Law: Costa Rica Ley N° 6683 sobre Derechos de Autor y Derechos Conexos (reformada hasta la Ley N° 9957; WIPO Lex CR124)
+Articles: Artículo 13, Artículo 14, Artículo 15, Artículo 16 (párrafo 1, primera parte), Artículo 89, Artículo 151, Artículo 35 (nota de reforma) (7 sections below; 13 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-20 10:29:45 UTC by portfolio-94cc, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: ad9b70912704313fecccad7feee51fd4bbd479dfed4a4b655cd9681d4bb5f942 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 2.6, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 13 =====
+"Artículo 13°.-Independientemente de sus derechos patrimoniales, incluso después de su cesión, el autor conservará sobre la obra un derecho personalísimo, inalienable e irrenunciable y perpetuo, denominado derecho moral."
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 14 =====
+"Artículo 14°.- El derecho moral comprende las siguientes facultades:"
+"a) A menos que se acuerde de otra manera, mantener la obra inédita, pudiendo aplazar, por testamento, su publicación y reproducción durante un lapso hasta de cincuenta (50) años posteriores a su muerte."
+"b) Reivindicar la autoría de la obra."
+"c) Oponerse a cualquier deformación, mutilación u otra modificación de la obra o a cualquier atentado a esta que cause perjuicio a su honor o a su reputación."
+"d) A menos que se acuerde de otra manera, retirar la obra de la circulación, previa indemnización a los perjudicados con su acción."
+"Los derechos morales son independientes de los derechos patrimoniales del autor. Los derechos mencionados en los incisos a) y d) anteriores, solo serán ejercitados una vez que se haya pagado una compensación apropiada a los terceros que puedan ser afectados por dichas acciones, a menos que se acuerde de otra manera."
+"(Así reformado por el artículo 1° de la ley N° 8686 del 21 de noviembre de 2008)"
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 15 =====
+"Artículo 15°. - Al fallecimiento del autor, a falta de disposición testamentaria específica, el ejercicio del derecho moral se trasmite sucesivamente a su cónyuge, descendientes y ascendientes, en ese orden, por todo el plazo de protección de la obra, con excepción de los casos referidos en los incisos d) y e) del artículo anterior."
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 16 (párrafo 1, primera parte) =====
+"Artículo 16°.- 1.- Al autor de la obra literaria o artística le corresponde el derecho exclusivo de utilizarla. Los contratos sobre derechos de autor se interpretarán siempre restrictivamente y al adquirente no se le reconocerán derechos más amplios que los expresamente citados, salvo cuando resulten necesariamente de la naturaleza de sus términos; por consiguiente, compete al autor autorizar:"
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 89 =====
+"Artículo 89°. - Todo acto de enajenación de una obra literaria o artística o de derecho conexo, sea total o parcial, deberá constar en instrumento público o privado, ante dos testigos."
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 151 =====
+"Artículo 151°.-En toda operación de reventa de una obra de arte original o de manuscritos originales de escritores y compositores, el autor goza del derecho inalienable e irrenunciable de percibir del vendedor un cinco por ciento del precio de reventa. A la muerte del autor, este derecho de persecución se transmite, por el plazo de cincuenta años al cónyuge y posteriormente a sus herederos consanguíneos."
+===== Costa Rica Ley N° 6683 (reformada hasta la Ley N° 9957) Artículo 35 (nota de reforma) =====
+"(Así reformado por el artículo 74 de la ley N° 9957 del 14 de abril del 2021 “Ley Concursal de Costa Rica)"
+（注）版: WIPO Lex の頁（CR124）の題は「Ley N° 6683 del 14 octubre de 1982, sobre Derechos de Autor y Derechos Conexos」「(reformada hasta la Ley N° 9957 del 14 de abril de 2021)」で、「Enmendado/a hasta: 1 de diciembre de 2021」とある（頁の表示は取得の道具を通して読んだ）。写したのは主文の PDF（cr124es_1.pdf・49 頁）で、同じ頁のもう 1 つの PDF（cr124es-wto_1.pdf）は WTO の通知 IP/N/1/CRI/21（2023-02-15）の表紙 2 頁だけだった。その表紙は、通知した統合版の改正を Ley 8686（2008）と Ley 8834（2010）として挙げ、本文の在りかを別の URL（ip-documents.info の 23_0751_00_s.pdf）として示し、Ley 9957 の名を挙げない。その URL の本文が cr124es_1.pdf と同じかは確かめていない。統合本文は官報そのものではない。
+（注）取り出し: pdf_text.py --per-font（repo）で手元で取り出し、モデルを通していない。取り出しの文は語の途中に空白が入る所があった（「Independientement e」「conservar á」「obr a」など）。空白だけを直し、空白を除いた形で各行が取り出しの文と一致することをスクリプトで確かめた。頁の番号（「6 of 49」など）と章の見出しは写していない。15 条は第 1 文だけを、16 条は 1 項の柱書だけを写した（a)〜j) の列挙は写していない）。35 条の改正の注の閉じの引用符が欠けているのは、印刷のとおり。
+（注）読み: 13 条は人格権を、譲渡できず放棄できない永久の権利とする。14 条は a) と d) にだけ「A menos que se acuerde de otra manera」を付け、b) と c) には付けない（2008 年の Ley 8686 による文）。15 条は前条の「d) y e)」を引くが、14 条の項は a)〜d) だけで e) は無い。16 条 1 項は著作権の契約を制限的に解釈するが、例外の句が付く。89 条は譲渡の行為に、2 名の証人の前での公文書か私文書を求める。逆側: 89 条の «enajenación» が非独占の許諾を含むかは、この条からは決まらない。

@@ -1,0 +1,20 @@
+Source: https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf
+Law: Jaffé v. Samsung Electronics Co., No. 12-1802 (4th Cir. Dec. 3, 2013), opinion of the court
+Articles: the bankruptcy court's section 1506 conclusion, as the court of appeals describes it, the ground on which the court of appeals affirmed (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-20 11:29:31 UTC by portfolio-94cc, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: 3eb2b1f09bd6f7387b6cf271c8935135c0bc607c378743964dcba7302e97dd5e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 7.2, 7.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Jaffé v. Samsung Electronics Co., No. 12-1802 (4th Cir. Dec. 3, 2013) (opinion of the court: the bankruptcy court's section 1506 conclusion, as the court of appeals describes it) =====
+"The bankruptcy court also concluded, pursuant to 11 U.S.C. § 1506, that allowing Jaffé to cancel unilaterally Qimonda’s licenses of U.S. patents “would be manifestly contrary to the public policy of the United States,” recognizing “a fundamental U.S. public policy promoting technological innovation,” which would be undermined if it failed to apply § 365(n) to the licenses under Qimonda’s U.S. patents."
+"On this basis, the court concluded that “failure to apply § 365(n) under the"
+"circumstances of this case and this industry would ‘severely impinge’ an important statutory protection accorded licensees of U.S. patents and thereby undermine a fundamental U.S. public policy promoting technological innovation.” Id."
+===== Jaffé v. Samsung Electronics Co., No. 12-1802 (4th Cir. Dec. 3, 2013) (opinion of the court: the ground on which the court of appeals affirmed) =====
+"In this case, it is sufficient for us to affirm the bankruptcy court, based on its application of § 1522(a)."
+（注）取り出し: 第 4 巡回区控訴裁判所のサイトの判決の PDF（https://www.ca4.uscourts.gov/Opinions/Published/121802.P.pdf・2026-12-20 11:29:31 UTC 取得・sha256 eea60ffa8e223e3d2a02951f5eb76ce24fbb1149eaa192eaab79e523ae407b02・45 頁）から、pdf_text.py --per-font（repo）で手元で取り出し、モデルを通していない。2 行目と 3 行目の間（«under the» と «circumstances» の間）には頁の番号「20」が挟まるので、逐語の行を分けた。空白を除いた形で、各行が取り出しの文と一致することをスクリプトで確かめた。
+（注）読み: 2 つの句（«would be manifestly contrary to the public policy of the United States» と «a fundamental U.S. public policy promoting technological innovation»）は、破産裁判所の結論の語で、控訴審の判決がそれを引いて述べている。控訴審は 1522 条 (a) の衡量だけで結論を維持すると書き、1506 条の結論には立ち入らない。逆側: 1506 条の公序の読みは破産裁判所の判断で、控訴審の判断ではない。同じ PDF の別の写し（`rounds/2026-11-19-us-jaffe-v-samsung-4th-cir-2013-snapshot.txt`・2f）は、1506 条について控訴審の語を 1 行持つ。
