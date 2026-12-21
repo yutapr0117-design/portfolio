@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-19
+last-updated: 2026-12-20
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,10 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-20 の読了（新しいものが上）
+
+- 2026-12-19 に "Request for approval: PMP-SBsSL 1.1"（`license-review` 2026-12-18・2 通・2026-12-19 00:56 UTC の日次の取得で増えた）を `review-readings-10.md` §1.559 へ（Chestek 氏の OSD 2 の物差しへの反対と特許の類比、Sado 氏の人格権の放棄と不行使・particular uses）
 
 ## 2026-12-19 の読了（新しいものが上）
 
