@@ -251,6 +251,22 @@ def stale(pairs: dict[str, tuple[str, str]]) -> list[str]:
     return [p + ("" if a else " (束に無い)") for p, (a, b) in sorted(pairs.items()) if a != b]
 
 
+def landed(pairs: dict[str, tuple[str, str]]) -> str | None:
+    """元の PR の file (docs/files の写しを除く) が全部 main に既に在れば、その理由 (束が merge された後で、まだ閉じていない PR)。
+    pairs は path → (main の blob・無ければ空, PR の head の blob)。1 つでも main に無ければ None (束ねる)。
+
+    2026-12-21: 束 4 (#10101) の merge の後、閉じの列を待つ元の 22 本を --open がもう一度束ねた (機械層が束 5 として作りかけた)。
+    中身が違う file は「束の後の push」なので、閉じる前に --stale で見る。
+
+    >>> landed({"a.md": ("1", "1")}), landed({"a.md": ("1", "2")}), landed({"a.md": ("", "1"), "b.md": ("2", "2")})
+    ('main に在る (閉じてよい)', 'main に在るが中身が違う: a.md (束の後の push —— --stale で見る)', None)
+    """
+    if not pairs or any(not a for a, _ in pairs.values()):
+        return None
+    diff = [k for k, (a, b) in sorted(pairs.items()) if a != b]
+    return f"main に在るが中身が違う: {', '.join(diff)} (束の後の push —— --stale で見る)" if diff else "main に在る (閉じてよい)"
+
+
 def title_of(text: str, fallback: str) -> str:
     return next((l.lstrip("# ").strip() for l in text.splitlines() if l.startswith("#")), fallback)
 
@@ -319,6 +335,11 @@ def main(argv: list[str]) -> int:
         if not files or not all(in_scope(f) for f in files):
             skipped.append((n, f"dir の外を触る / 差が無い: {files[:4]}"))
             continue
+        blob = lambda ref, f: git("rev-parse", "-q", "--verify", f"{ref}:{f}", check=False).stdout.strip()
+        why = landed({f: (blob("HEAD", f), blob(f"refs/remotes/pr/{n}", f)) for f in files if not f.startswith("docs/files/")})
+        if why:
+            skipped.append((n, why))
+            continue
         commits = git("rev-list", "--reverse", f"HEAD..refs/remotes/pr/{n}").stdout.split()
         # PR ごとに 1 commit にする (作者・日付・本文は PR の最初の commit —— 試案そのものを名乗る —— を -C で保つ)。12-21 の 2 本目は 58 本 × 2 commit で
         #   118 になり、GitHub の rebase merge の上限 (90) を超えた。元の commit の列は元の PR (閉じても残る) が持つ
@@ -330,6 +351,11 @@ def main(argv: list[str]) -> int:
             continue
         git("commit", "-q", "--allow-empty", "-C", commits[0])
         taken.append((n, files))
+    if not taken:  # 0 本でも README を作り直して commit していた (2026-12-21・束 4 の merge の後の --open)
+        for n, why in skipped:
+            print(f"飛ばした PR {n}: {why}")
+        print(f"STOP: 束ねる PR が無い (飛ばした {len(skipped)} 本・閉じてよい {sum('閉じてよい' in w for _, w in skipped)} 本)")
+        return 2
     rows, measured = [], []
     src_of = {f: f"PR {n}" for n, fs in taken for f in fs}
     side_names = set(side.values()) | {p.name for p in (ROOT / D).glob("*.md") if not re.match(r"\d", p.name)}
