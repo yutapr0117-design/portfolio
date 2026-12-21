@@ -1,6 +1,6 @@
 ## 124. ACD 1.7 短縮案 124 —— 2.3 侵害の理論と対象行為を分けて読む
 
-- 前 *"and that such an act would infringe, on any theory:"* → 後 *"and infringed by such an act under any theory:"*
+- 前 *"and that such an act would infringe, on any theory:"* → 後 *"and that the act would infringe on any theory:"*
 
 [1.6 草案 §2.3](https://github.com/yutapr0117-design/portfolio/blob/a46c77b7768e0a8cc549d5ea6e041a7e604e4a89/LICENSES/ACD-1.6-DRAFT.txt#L186) の短縮を、[新規ライセンス審査基準 3・4](https://opensource.org/licenses/review-process) の曖昧さと構文の観点から検討する。初回 100 案の置換箇所とは重ならない。併用時には文脈を再確認する。
 
@@ -8,7 +8,7 @@
 
 製造委託と自社製造を比較し、該当する理論が一つだけでも、後続の対象要件を満たす限り排除しない。
 
-**見送りの条件**　infringed が過去の現実の侵害を要求し、仮定上の判定ができなければ元の would を保つ。
+**見送りの条件**　the act が直前の一行為に狭まる場合は such an act を保つ。仮定を示す would は省かない。
 
 ### 単独適用の測定
 
