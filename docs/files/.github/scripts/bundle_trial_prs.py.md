@@ -1,0 +1,33 @@
+---
+file: .github/scripts/bundle_trial_prs.py
+audience: ai, human, auditors
+last-updated: 2026-12-21
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST-4.md (議題 137) / docs/architecture/acd-1.7-trials/README.md
+---
+
+# .github/scripts/bundle_trial_prs.py
+
+## What
+
+外の AI (OpenAI Codex) の「1.7 試案」の PR —— `docs/architecture/acd-1.7-trials/NNN-*.md` を 1 本ずつ足すもの —— を 1 本の束にする。元の PR の commit を作者ごと cherry-pick し、dir の README と docs/files の写し (無いものだけ) を 1 つの commit で作り、各 file の自己申告の数 (語数・45 語超の文・最長) と `measure_trial_book.py --select <file の節「## N.」>` の値を並べた表を出す。
+
+## Why
+
+Codex は 12-21 に 30 本超の比較案を 1 本 1 PR で送り、どれも docs/files の写しを持たないので Check 108 / 413 で赤かった。1 本ずつ列に流すと列が Codex で埋まる。議題 137 (5/0/0・2026-12-21) で、機械層がこの道具で束ねると決めた。束の PR は各 issue を Closes し、元の PR は束の merge の後に統合が束を指すコメントで閉じる。
+
+## How
+
+`python3 .github/scripts/bundle_trial_prs.py --open` (開いている PR のうち差が dir の中だけのもの全部) か、PR の番号を並べる。作業ツリーは origin/main の上の新しい branch で、汚れていないこと。dir の外を触る PR と cherry-pick が止まる PR は飛ばして名指す。`--self-test` は自己申告と道具の出力の読み取りの doctest。
+
+## Constraints
+
+自己申告の読み取りは 12-21 の Codex の書き方に合わせた正規表現で、書き方が変われば「読めない」と出す (一致とはしない)。道具の値は束の base の 1.6 草案に当てたもの。中身 (効果が同じか) は見ない —— 採否は 1.7 の作業場が議題 136 の物差しで決める。
+
+## Change impact
+
+README の表と写しの文は議題 137 の 4 人の条件 (未採用・人も法律家も起草していない・提出する本文の一部でない・1.7 は確定していない・名の 1.7 は作業場の名でない) を持つ。文を変えるときは議題 137 の行と照らす。
+
+## Audience-specific notes
+
+- 統合: 束の PR を列に入れ、merge の後に元の PR を閉じる。
+- 機械層: 1.7 の全数の表を作る時に、各 file を 1.7 の草案で測り直す。
