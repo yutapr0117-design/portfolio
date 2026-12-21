@@ -79,7 +79,7 @@ SPLIT = ENVELOPE
 #   「理事ではない」と言われての本人の返信 "not everyone on the board will be directly involved in every activity …")。
 #   根拠も別の役の根拠も見つけられない (推測で外さず残す) —— Garbee (From は 2007-09-05 の 1 通で役の文が無い)。Gune・Freund・Nwakanma は
 #   From に当たる通が 0。ここに名前を足すときは、在任の根拠 (本人の文・署名・議事録) を 1 行で書く
-DECIDERS = re.compile(r"\b(?:" + "|".join(re.escape(x) for x in [
+DECIDER_NAMES = [
     "Tiemann", "Danese Cooper", "Coar", "Radcliffe", "Rishab", "Souza", "Nelson", "Nwakanma",
     "Alolita", "Tracy Hinds", "Maracke", "Piana", "Aniszczyk", "Choudhury", "Carrez", "Majerus",
     "Prabhakar", "Blondelle", "Berkus", "Gune", "Garbee", "Suehle", "Michlmayr",
@@ -92,14 +92,48 @@ DECIDERS = re.compile(r"\b(?:" + "|".join(re.escape(x) for x in [
     #   Patrick Masson 氏 (General Manager & Director)、VM (Vicky) Brasseur 氏 (理事)。足すと候補が 4 本増え、「未読 0」は
     #   漏れのぶん狭い範囲の 0 だった
     "Jagielski", "Masson", "Brasseur",
-]) + r")\b")
+]
+DECIDERS = re.compile(r"\b(?:" + "|".join(re.escape(x) for x in DECIDER_NAMES) + r")\b")
 # 決める側の宛名 (2026-11-23・d7 の実測): DECIDERS は表示名を大小文字を区別して照らすので、表示名が小文字・アドレスだけ・
 #   MIME 符号化の通 (全 508 か月で約 224 通: "bruce at perens.com (bruce at perens.com)" 121・"(Josh berkus)" 72・
 #   "lrosen at rosenlaw.com" 9・"carlo at piana.eu (Carlo)" 9 ほか) が落ち、候補と unquoted-decider の外にいた。名前を re.I に
 #   すると短い姓 (Villa・Oliver・Dolan …) の誤検出が増えるので、本人のアドレスで照らし、MIME の表示名は decode してから照らす
 DECIDER_ADDRS = re.compile(r"\b(?:bruce at perens\.com|josh at postgresql\.org|lrosen at rosenlaw\.com|carlo at piana\.eu"
                            r"|osi-review at piana\.eu|nelson at crynwr\.com|mdtiemann at gmail\.com|bkuhn at ebb\.org"
-                           r"|coar at opensource\.org|massonpj at \S+|pamela at chesteklegal\.com|mccoy at lexpan\.law)\b", re.I)
+                           r"|coar at opensource\.org|massonpj at \S+|pamela at chesteklegal\.com|mccoy at lexpan\.law"
+                           # 2026-12-21 (採掘 94cc3c の実測・機械層 b4c023): 名簿の "Josh Simmons" と "Deb Bryant" は表示名が
+                           #   "Joshua R. Simmons" (7 通)・"Deborah Bryant" (1 通) で、字面の名に 1 通も当たっていなかった
+                           #   (OIN v2 の 2020-12-28 の Simmons 氏の 2 通が rounds/ にもドシエにも無かった)
+                           r"|josh\.simmons at opensource\.org|bryant\.deb at gmail\.com)\b", re.I)
+# 名簿の名のうち、全 508 か月の From に 1 通も無いと確かめた名 (2026-12-21・採掘 94cc3c: 大小文字を無視しても姓でも 0 通 ——
+#   投稿が無いだけと読める)。これ以外の名が 0 通なら、表示名の書き方の違いで照らし損ねている形を疑う (zero_hit_names)
+KNOWN_ZERO_NAMES = frozenset({"Nwakanma", "Tracy Hinds", "Choudhury", "Carrez", "Blondelle", "Gune", "Suehle", "Colannino",
+                              "Freund", "Hashman", "Liambotis", "Vignoli"})
+
+
+def zero_hit_names(senders) -> list[str]:
+    """名簿の名のうち、決める側と照らした From に 1 通も当たらない名 (既知の 0 を除く)。名は字面か、姓 (最後の語) を大小文字を
+    無視して表示名に持つ決める側の通で当たりとする —— 名簿が「無いと黙る」形 (2026-12-21: "Josh Simmons" の通は全部
+    "Joshua R. Simmons" で、名簿に在るのに 0 通のまま誰も気づかなかった) を名指す。
+
+    >>> zero_hit_names(['josh.simmons at opensource.org (Joshua R. Simmons)', 'bryant.deb at gmail.com (Deborah Bryant)'])[:2]
+    ['Tiemann', 'Danese Cooper']
+    >>> 'Josh Simmons' in zero_hit_names(['josh.simmons at opensource.org (Joshua R. Simmons)'])
+    False
+    >>> 'Josh Simmons' in zero_hit_names(['someone at example.org (Joshua R. Simmons)'])  # 宛名が名簿に無い通は数えない
+    True
+    >>> 'Nwakanma' in zero_hit_names([])
+    False
+    """
+    decided = [d for d in (decode_sender(x) for x in set(senders)) if DECIDERS.search(d) or DECIDER_ADDRS.search(d)]
+    out = []
+    for name in DECIDER_NAMES:
+        if name in KNOWN_ZERO_NAMES:
+            continue
+        sur = re.compile(r"\b" + re.escape(name.split()[-1]) + r"\b", re.I)
+        if not any(re.search(r"\b" + re.escape(name) + r"\b", d) or sur.search(d) for d in decided):
+            out.append(name)
+    return out
 
 
 def decode_sender(sender: str) -> str:
@@ -678,6 +712,9 @@ def threads(out):
     if not convs:
         print(f"STOP: アーカイブの写しが読めない ({CACHE})。DOSSIER_ARCHIVE_CACHE=<写しの dir> を付ける")
         sys.exit(2)
+    _zero = zero_hit_names(x[2] for cs in convs.values() for _s, _e, g in cs for x in g)
+    print(f"名簿の名で決める側の From に 1 通も当たらない名 {len(_zero)} (既知の 0 の {len(KNOWN_ZERO_NAMES)} 名を除く)"
+          + (f": {_zero} —— 表示名の書き方の違いで照らし損ねていないか、写しの From を grep して DECIDER_ADDRS か注を足す" if _zero else ""))
     rows, topical = [], []
     for key, cs in convs.items():
         for start, _end, g in cs:
