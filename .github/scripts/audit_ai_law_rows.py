@@ -143,9 +143,27 @@ def audit_line(line: str, snapshots: dict[str, str | None], clauses: dict[str, s
             bad.append(f"(iv) §{s} が 1.6 草案に無い" + (" (1.0〜1.5 の番号に在る)" if other and s in other else ""))
     named_text = bare(" ".join(clauses.get(s, "") for s in secs) + " " + body + " " + corpus)
     for word in italics(line):
-        if secs and named_text.strip() and bare(word) not in named_text:
+        if secs and named_text.strip() and not italic_found(word, named_text):
             bad.append(f"(iv) *{word}* が §{'・§'.join(secs)} の本文にも写しにも 1.4〜1.6 の本文にも無い")
     return bad
+
+
+def italic_found(word: str, hay: str) -> bool:
+    """斜体の片が hay (bare 済み) に在るか。「X v. Y」の判例名は引用でなく名なので、当事者の名の最初の語 (3 字以上) が
+    在るかだけを見る (2026-12-21・採掘: 写しは "Twentieth Century Fox Film Corp & Ors v Newzbin Ltd" のように名を略さず書き、
+    行の *Twentieth Century Fox v. Newzbin* が逐語の照合で外れと出た)。
+
+    >>> hay = bare("Twentieth Century Fox Film Corp v Newzbin Ltd [2010] EWHC 608")
+    >>> italic_found("Twentieth Century Fox v. Newzbin", hay), italic_found("Universal v. Newzbin", hay)
+    (True, False)
+    >>> italic_found("exclusively license", bare("may not exclusively license")), italic_found("sublicense", hay)
+    (True, False)
+    """
+    parts = re.split(r"\s+v\.?\s+", word)
+    if len(parts) == 2:
+        firsts = [re.findall(r"[A-Za-zÀ-ÿ][\w'’\-]{2,}", p)[:1] for p in parts]
+        return all(f and bare(f[0]) in hay for f in firsts)
+    return bare(word) in hay
 
 
 def italics(line: str) -> list[str]:
@@ -154,10 +172,17 @@ def italics(line: str) -> list[str]:
 
     >>> italics('**§5.1**: *exclusively license* と *angemessene Vergütung*、*"a b" … "c d"*、*著作者*')
     ['exclusively license', 'angemessene Vergütung', 'a b', 'c d']
+
+    写しの編集の角括弧 (2026-12-21・採掘の照らしの誤検出): 1 字の [m] は括弧だけを外し ("[m]utual" → "mutual")、2 字以上の
+    [the Licensor] と [...] は書き手が足した語なので、そこで片を割る。
+
+    >>> italics('*"[m]utual consent"* と *"the [Licensor] shall not"* と *"a b [...] c d"*')
+    ['mutual consent', 'the', 'shall not', 'a b', 'c d']
     """
     out = []
     for body in re.findall(r"(?<!\*)\*(?!\*)([^*\n]+?)(?<!\*)\*(?!\*)", line):
-        for frag in re.split(r"…|\.\.\.", body):
+        body = re.sub(r"\[(\w)\]", r"\1", body)
+        for frag in re.split(r"…|\.\.\.|\[[^\]]{2,}\]|\[…\]", body):
             frag = frag.strip().strip('"“”„‚\'‘’«»').strip()
             if re.search(r"[A-Za-zÀ-ÿ]", frag) and len(frag) >= 2:
                 out.append(frag)
@@ -297,7 +322,7 @@ def audit_ledger_row(pair: dict[str, str], snapshots: dict[str, str | None], cla
             secs = sorted(set(re.findall(r"§(\d+\.\d+)", add)) | set(re.findall(r"(?<![\d.])(\d+\.\d+)", cn[2])))
             hay = bare(" ".join(clause.get(x, "") for x in secs) + " " + texts + " " + corpus)
             for word in italics(add):
-                if bare(word) not in hay:
+                if not italic_found(word, hay):
                     bad.append(f"(iv) *{word[:40]}* が条の本文にも写しにも 1.4〜1.6 の本文にも無い")
     if pair.get("old_book") != pair.get("new_book"):
         changes.append(f"冊の移動 {pair.get('old_book')} → {pair.get('new_book')}")
