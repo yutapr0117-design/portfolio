@@ -390,4 +390,4 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** 審査者が ACD の版の数を問題にすること、またはしないこと。2020 年の (1)〜(5) が今の運用であること（今の手順の頁は `review-rules.md` の側が持つ）。Simmons 氏・Brasseur 氏の 2020 年の役。
 
-**反映**: `OSI-APPROVAL-PLAN.md` の「審査中の変更」の行に、(1) の委員長の文を 2 つ目の根拠として足す（この PR）。議題 136 の (2) の逆側の「見つからなかった」と方法は本文へ便で送った。against に当てる行は無い（新しい不利な事実ではなく、計画の既存の規則の根拠）—— ドシエへ便で送った。census の名簿の空振り（*"Josh Simmons"*・*"Deb Bryant"*）は機械層へ便で送った。
+**反映**: 入口（`OSI-APPROVAL-PLAN.md` の「審査中の変更」の行に、(1) の委員長の文を 2 つ目の根拠として足した・この PR）。議題 136 の (2) の逆側の「見つからなかった」と方法は本文へ便で送った。against に当てる行は無い（新しい不利な事実ではなく、計画の既存の規則の根拠）—— ドシエへ便で送った。census の名簿の空振り（*"Josh Simmons"*・*"Deb Bryant"*）は機械層へ便で送った。
