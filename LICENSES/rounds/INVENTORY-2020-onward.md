@@ -556,6 +556,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-20 | バハマ著作権法 | **観測（バハマ著作権法 11 条 (7)・12 条 (3)・16 条・51 条・首相府の公式の PDF から手元で取り出した・モデルを通していない）** | `2026-12-20-bs-copyright-act-ch323-s11-s12-s16-s51-moral-rights-waiver-snapshot.txt` |
 | 2026-12-20 | アルメニア著作権法 | **観測（アルメニア著作権・関連権法 13 条 (3)・39 条・40 条・知的財産庁の英訳の頁・取得の道具はモデルを通す・短い逐語の片だけ）** | `2026-12-20-am-copyright-law-art13-39-40-remuneration-waiver-author-contract-snapshot.txt` |
 | 2026-12-20 | ニカラグア著作権法 | **観測（ニカラグア著作権法 Ley 312 の 2020 年の統合本文 19〜21 条・44 条・46〜50 条・91 条・WIPO Lex の PDF から手元で取り出した・モデルを通していない）** | `2026-12-20-ni-ley-312-consolidated-2020-art19-21-44-46-50-91-moral-rights-transfer-snapshot.txt` |
+| 2026-12-21 | WIPO Lex | **観測（南ア実演家保護法 1967 の制定本文の 8 条 (2)・(4)・WIPO Lex の PDF から手元で取り出した）** | `2026-12-21-za-performers-protection-act-1967-s8-as-enacted-snapshot.txt` |
+| 2026-12-21 | WIPO Lex | **観測（コスタリカ Ley 6683・Ley 9957 までの統合本文の 13〜16・35・89・151 条・WIPO Lex の cr124es_1.pdf から手元で取り出した）** | `2026-12-21-cr-ley-6683-reformada-9957-art13-16-89-151-moral-rights-snapshot.txt` |
+| 2026-12-21 | 第 4 巡回区控訴裁判所 | **観測（Jaffé v. Samsung・第 4 巡回区 2013 の判決の 1506 条の 2 句と維持の根拠・判決の PDF から手元で取り出した）** | `2026-12-21-us-jaffe-v-samsung-4th-cir-2013-s1506-public-policy-snapshot.txt` |
+| 2026-12-21 | OLG Hamburg | **観測（OLG Hamburg 5 U 104/24 の裁判所の press release・2025-12-10・PDF から手元で取り出した）** | `2026-12-21-de-olg-hamburg-5-u-104-24-press-release-2025-12-10-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |

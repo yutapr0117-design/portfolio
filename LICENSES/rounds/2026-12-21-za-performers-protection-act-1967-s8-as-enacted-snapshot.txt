@@ -1,0 +1,24 @@
+Source: https://www.wipo.int/wipolex/en/legislation/details/4070
+        https://wipolex-res.wipo.int/edocs/lexdocs/laws/en/za/za005en_1.pdf
+Law: South Africa Performers' Protection Act 11 of 1967 (as enacted; WIPO Lex ZA005)
+Articles: section 8 (subsection 2), section 8 (subsection 4) (2 sections below; 7 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-21 06:25:29 UTC by portfolio-94cc, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: ee4fc340d943868f80a2f5d9e57f08cdd0996994c5991d003fc90ff7f1a5bfa3 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.6, 9.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== South Africa Performers' Protection Act 11 of 1967 (as enacted) section 8 (subsection 2) =====
+"(2) A performance, a fixation of a performance or a reproduction of such a fixation may be used without the consent required by section 5–"
+"(a) if it is for the purposes of private study or personal and private use; or"
+"(b) if it is for the purposes of criticism or review or for the purpose of reporting on current events, provided that not more than short excerpts from the performance are used and, whenever possible, the performer’s name or the names of the leading performers are acknowledged; or"
+"(c) if it is for the purposes of teaching or scientific research; or"
+"(d) if it is for the purpose of legal proceedings; or"
+"(e) if it is for the demonstration of recording, amplifying or similar apparatus, provided that the demonstration is made by a licensed dealer on his premises to a specific client."
+===== South Africa Performers' Protection Act 11 of 1967 (as enacted) section 8 (subsection 4) =====
+"(4) The general exceptions from copyright protection of literary and artistic works provided by sections 7 and 10 of the Copyright Act, 1965, shall apply mutatis mutandis in respect of performances."
+（注）版: これは制定時の本文である。PDF の頁の上に「SOUTH AFRICA WIPO Database of Intellectual Property Legislative Texts ZA005EN」「Performers Protection, Act, 10/02/1967, No. 11」とあり、本文の題は「PERFORMERS’ PROTECTION ACT NO. 11 OF 1967」、「[Assented to 10 February, …]」。PDF の CreationDate は 1997-09-12。改正（1997 年法 22 条・2002 年法 4 条・2013 年法）を反映した本文ではない。(4) は 1997 年法 22 条 (c) で削除されたと jurisdictions-sources-2 の §9d は書くが、この写しは改正法を写していない。
+（注）取り出し: PDF の本文の流れは LZWDecode で、文字の層はある。2026-12-20 には pdf_text.py がこの圧縮を解かなかったので、使い捨ての script で解いて照らした。2026-12-21 06:25:29 UTC に WIPO Lex の details/4070 の頁が示す PDF（za005en_1.pdf）を取り直し、sha256 は 45674444a0c81a0a11bfedd3a1145e6ba053e56dc06bcf9d86248803501c7218 で 12-20 の取得（09:30:07 UTC）と同じだった。この写しの逐語は、取り直した PDF から pdf_text.py --per-font（repo・LZWDecode を解く版・PR 9309）で手元で取り出した文に当て、モデルは通していない（頁 5・字化け 0）。字の符号は WinAnsi で、\222 は ’、\226 は – である。空白を除いた形で、各行が取り出しの文字列の連なりと一致することを確かめた。(4) の «mutatis mutandis» は、印刷では別の字体（斜体）である。(3) は写していない（2002 年法 4 条で置き換えられた）。

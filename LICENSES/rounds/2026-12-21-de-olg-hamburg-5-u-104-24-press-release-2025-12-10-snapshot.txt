@@ -1,0 +1,22 @@
+Source: https://justiz.hamburg.de/gerichte/oberlandesgericht/gerichtspressestelle/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-1126528
+        https://justiz.hamburg.de/resource/blob/1126574/2495057737fed4883eec42dce4d2430b/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-data.pdf
+Law: Hanseatisches Oberlandesgericht Hamburg, Gerichtspressestelle (5 U 104/24) — the court's press release, not the judgment
+Articles: Pressemitteilung vom 10. Dezember 2025 (1 sections below; 6 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-20 11:58:58 UTC by portfolio-94cc, from the PDF at the Source, extracted locally with pdf_text.py --per-font (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: f24b736c71ddb36f5f8903d6d698a5968a6637178224b4cb85df519095597a2c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 3.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Hanseatisches Oberlandesgericht Hamburg, Gerichtspressestelle, Pressemitteilung vom 10. Dezember 2025 (5 U 104/24) =====
+"Hanseatisches Oberlandesgericht Gerichtspressestelle Hamburg, 10. Dezember 2025"
+"KI und Urheberrecht: Hanseatisches Oberlandesgericht weist Berufung zurück"
+"Der 5. Zivilsenat des Hanseatischen Oberlandesgerichts hat mit heute verkündetem Urteil (Az.: 5 U 104/24) die Berufung eines Fotografen gegen das klagabweisende Urteil des Landgerichts Hamburg (Az.: 310 O 227/23) zurückgewiesen."
+"Da sich der Kläger zur Verwertung seiner Bilder einer Agentur bedient habe, müsse ein von dieser aufgestellter Nutzungsvorbehalt auch ihm als"
+"Rechtsinhaber zugerechnet werden. Der auf der Webseite der Bildagentur zum Zeitpunkt des Downloads der Fotografie vorhandene Nutzungsvorbehalt habe vorliegend aber nicht die gesetzlich vorgesehene Form (Maschinenlesbarkeit) aufgewiesen (§ 44b Abs. 3 S. 2 UrhG), so dass die streitgegenständliche Vervielfältigung zulässig gewesen sei."
+"Die Entscheidung ist nicht rechtskräftig. Der Senat hat die Revision zugelassen, über die der Bundesgerichtshof zu entscheiden hätte. Eine anonymisierte Volltextfassung der Entscheidung kann angefragt werden."
+（注）取り出し: 裁判所の press release の PDF（justiz.hamburg.de の resource/blob/1126574/…/ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-data.pdf・2026-12-20 11:58:58 UTC 取得・sha256 ff96c0c33486a58151748d9e0e5c243410175a9cab1b784331db7a87715c795e・2 頁）から、pdf_text.py --per-font（repo）で手元で取り出し、モデルを通していない。取り出しの文は語の途中に空白が入る所があった（「D er」「Hanseatische n」「Nutzungsvorb ehalt」「n icht」など）。空白だけを直し、空白を除いた形で各行が取り出しの文と一致することをスクリプトで確かめた。4 行目と 5 行目の間（«ihm als» と «Rechtsinhaber» の間）には頁の番号「2」が挟まるので、逐語の行を分けた。
+（注）読み: これは判決ではなく press release で、判決の語の要約（接続法 I の間接話法）である。press release は、判決が確定しておらず上告が許されたこと、匿名化した全文は請求すれば得られることを書く。44b 条 3 項 2 文の機械可読性の判断は、上告審で変わりうる。
