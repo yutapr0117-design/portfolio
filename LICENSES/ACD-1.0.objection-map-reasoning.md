@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-09
+last-updated: 2026-12-21
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -86,3 +86,7 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 ### O72
 
 **Lands in part.** No law gives a separate right in training; ACD-1.4 §6.1 names Computational Use because, where no text-and-data-mining exception applies, training involves reproduction and extraction that copyright and database rights reach. Naming it can still be read as implying that a separate permission is needed, and the answer belongs in the clause-by-clause notes and the FAQ rather than in the licence; the answer is now in the row for Section 2.2 of [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) (in Japanese)
+
+### O92
+
+*(Written 2026-12-21 for this row (issue 10137), not moved from the map under agenda 106; the cell in the map is cut from it.)* **Lands on ACD's machine-learning terms (B15).** CERN-OHL and the IPA Font Licence were approved despite it. The terms are there because what ACD adds over approved texts acts on those things (§6.1, §6.4, §8.4); the answer is the definition in §1.7, not a claim that the category is settled. Section 1.7 defines Computational Use as automated processing of the Work, names training, fine-tuning, evaluation, alignment and distillation of a machine learning model among it, and includes the making, distribution and use of any model, parameter set, weight, embedding, output or other data that results. Section 6.1 permits that use expressly, Section 6.4 says that, to the fullest extent the law permits, no enforceable claim arises against a recipient in respect of what results from it, and Section 8.4 grants a patent licence to make, use and transfer what results; register B10 finds that no approved text carries a patent grant beyond the work with no condition and no termination provision. A text that left the terms out would leave those three effects with nothing to act on. When a reviewer asks, the answer is to point to those clauses and §1.7, and to say that OSI's review has not settled how far models and their outputs are in scope (B15). Both objections were made on licences that were approved, and Tiemann's sentence predicted a slower review, not a refusal. The cost does not go away. Reviewers who read ACD as software lawyers may find the terms unfamiliar, the list in §1.7 is long, and naming models may be where a reviewer starts to ask whether ACD is still a software licence (Piana 2026-08-31, B15). No one close to the decision has supported a patent reach to a model or its output (#305), so pointing to Section 8.4 explains the terms without answering that objection.
