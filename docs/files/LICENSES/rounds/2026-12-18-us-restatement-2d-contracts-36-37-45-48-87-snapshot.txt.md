@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2026-12-18-us-restatement-2d-contracts-36-37-45-48-87-snapshot.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-18
+last-updated: 2026-12-21
 canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 ---
 
@@ -9,19 +9,19 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約)
 
 ## What
 
-Restatement (Second) of Contracts (1981) の sections 36・37・45・46・48・87（と section 25 の定義）を 2026-12-18 14:22-14:26 UTC に Web の再録と判決文で取得した結果（Muse）。バイト単位の写しではない。
+Restatement (Second) of Contracts (1981) の sections 37・45・48・87（と section 25 の定義）のうち、裁判所の判決文が引用している文だけを集めた写し。判決引用が無い sections 36(1)・46 Comment a・48 Comment a・d は名指しのみで、文は置いていない。バイト単位の写しではない。
 
 ## Why
 
-台帳 LH-88（§4.2 の申込みと申込者の死亡）が、採掘で「写しが取れない」と記録したままだった section 48 を確かめる。section 48 の本文と Comment a・c・d、option contract の例外（section 37）、その入口（sections 45・87）、一般申込みの Comment（section 46）を逐語で置く。（当てる条: ACD-1.6 draft Section 4.2）
+台帳 LH-88（§4.2 の申込みと申込者の死亡）が、採掘で「写しが取れない」と記録したままだった section 48 を確かめる。section 48 の本文と Comment c、option contract の例外（section 37 の本文）、その入口（sections 45・87）を、判決が引いた文の範囲で逐語で置く。（当てる条: ACD-1.6 draft Section 4.2）
 
 ## How
 
-再録頁（American Legal Digest）を開いて sections 45-50・62-63 を読み、判決文（Smith v. Cynfax Corp.／Biggins v. Shore／1464-Eight, Ltd. v. Joppich）の引用で sections 36・37・87 の一致を確かめた。ヘッダに出典 URL・取得日時 (UTC)・本文の sha256 を書いてある。
+判決文そのもの（Smith v. Cynfax Corp.／Biggins v. Shore／1464-Eight, Ltd. v. Joppich／Blackhurst v. Transamerica／Knott v. Racicot／Harwood v. Avaya）から、各判決が引用した Restatement の文だけを転記した。ヘッダに出典の判決・pinpoint・取得日 (UTC)・本文の sha256 を書いてある。初版（2026-12-18）は再録頁経由の文を含んでいたが、2026-12-21 の照らしで規約（Restatement の文は判決の引用からのみ取る）に反すると指摘され、判決引用のみで取り直した。
 
 ## Constraints
 
-写しは再録を通ったもので、ALI の印刷版そのものは開いていない。法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。
+ALI の印刷版そのものは開いていない。法源は ACD を扱っていない。本文を直さない（`rounds/README.md`）。
 
 ## Change impact
 
@@ -29,4 +29,4 @@ Restatement (Second) of Contracts (1981) の sections 36・37・45・46・48・8
 
 ## Audience-specific notes
 
-- **監査人**: ヘッダの URL を開き、片を原文に当てて確かめられる。
+- **監査人**: ヘッダの判決を開き、片を判決文の引用に当てて確かめられる。

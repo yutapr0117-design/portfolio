@@ -549,7 +549,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-18 | ドイツ連邦法 | **観測（UrhG 95c 条 (1)(2)・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-18-de-urhg-95c-rmi-snapshot.txt` |
 | 2026-12-18 | 英国法 | **観測（CDPA 1988 s.296ZG (1)(2)(7)・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-18-uk-cdpa-1988-s296zg-rmi-snapshot.txt` |
 | 2026-12-18 | EU 指令 | **観測（指令 2001/29/EC 7 条 1・2 項・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-18-eu-2001-29-art7-rmi-snapshot.txt` |
-| 2026-12-18 | 米国法（American Law Institute） | **観測（Restatement (Second) of Contracts (1981) sections 36(1)・37・45・46 Comment a・48・87・25 の再録頁の逐語の片で、バイト単位の写しではない・ALI 印刷版は未開）** | `2026-12-18-us-restatement-2d-contracts-36-37-45-48-87-snapshot.txt` |
+| 2026-12-18 | 米国法（American Law Institute） | **観測（Restatement (Second) of Contracts (1981) sections 37・45・48（本文・Comment c）・87・25 を判決文の引用から取った逐語の片で、バイト単位の写しではない・ALI 印刷版は未開。36(1)・46 Comment a・48 Comment a・d は判決引用が無く名指しのみ。2026-12-21 に、再録頁経由の文を含んだ初版を判決引用のみへ取り直した）** | `2026-12-18-us-restatement-2d-contracts-36-37-45-48-87-snapshot.txt` |
 | 2026-12-18 | 英国判例 | **観測（Routledge v Grant (1828) 4 Bing. 653; 130 ER 920 の headnote と Best C.J. の判断（4 Bing. 660-662）・English Reports 再版本文の再録（OCR）で、バイト単位の写しではない・印刷版は未開）** | `2026-12-18-uk-routledge-v-grant-1828-4-bing-653-130-er-920-snapshot.txt` |
 | 2026-12-18 | 英国判例 | **観測（Dickinson v. Dodds (1876) 2 Ch. D. 463 と Bradbury v. Morgan (1862) 1 H. & C. 249; 158 ER 877 の再録で、バイト単位の写しではない・印刷版は未開）** | `2026-12-18-uk-dickinson-v-dodds-1876-bradbury-v-morgan-1862-snapshot.txt` |
 | 2026-12-19 | Open Legal Data（第三者の再掲） | **観測（Kneschke 控訴審の判決の第三者による再掲・主文と Rn. 71 だけ・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-19-de-olg-hamburg-5-u-104-24-kneschke-tenor-rn71-snapshot.txt` |
