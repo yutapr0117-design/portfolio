@@ -20,6 +20,7 @@ README を作り、自己申告の数を measure_trial_book.py で照らした�
     python3 .github/scripts/bundle_trial_prs.py --open                  # 開いている PR のうち差が dir の中だけのものを全部
     python3 .github/scripts/bundle_trial_prs.py --self-test             # 自己申告の読み取りの対照
     python3 .github/scripts/bundle_trial_prs.py --overlap               # 束の案の「前」の範囲が main の案・束の中の案と重なるか
+    python3 .github/scripts/bundle_trial_prs.py --stale [PR …]          # 束 (HEAD) の file が元の PR の今の head と同じか (束の後の push)
     python3 .github/scripts/bundle_trial_prs.py 9418 --side 9538=COMPARISON.md --note 9538='組 B は …'
         # dir の README.md を作る PR (比較表など) は、名を変えて byte のまま置く (README は道具の 1 本に保つ・2026-12-21 本文と統合)
 
@@ -239,6 +240,17 @@ def overlaps(new: dict[str, str], old: dict[str, str], draft: str) -> dict[str, 
     return out
 
 
+def stale(pairs: dict[str, tuple[str, str]]) -> list[str]:
+    """束の file と元の PR の今の head の blob が違うものの一覧。pairs は path → (束の blob, PR の head の blob)。
+    束を作った後に外の AI が元の PR へ push すると、束は古い版を持つ (2026-12-21・採掘: 束 3 の 203・204 は束の 3 分後の push で
+    語数と「前」が変わっていた)。元の PR を閉じる前の照らしにも使う。docs/files の写しは束が未採用の文を足すので比べない。
+
+    >>> stale({"a.md": ("1", "1"), "b.md": ("2", "3"), "c.md": ("", "4")})
+    ['b.md', 'c.md (束に無い)']
+    """
+    return [p + ("" if a else " (束に無い)") for p, (a, b) in sorted(pairs.items()) if a != b]
+
+
 def title_of(text: str, fallback: str) -> str:
     return next((l.lstrip("# ").strip() for l in text.splitlines() if l.startswith("#")), fallback)
 
@@ -254,6 +266,20 @@ def main(argv: list[str]) -> int:
         return 1 if r.failed else 0
     import datetime
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if argv[:1] == ["--stale"]:  # 束の後に元の PR へ push された file を名指す (PR を名指さなければ dir に収まる開いた PR を全部)
+        prs = [int(x) for x in argv[1:]] or open_prs()
+        pairs, src = {}, {}
+        for n in prs:
+            git("fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/remotes/pr/{n}")
+            for f in git("diff", "--name-only", f"HEAD...refs/remotes/pr/{n}").stdout.split():
+                if in_scope(f) and not f.startswith("docs/files/"):
+                    pairs[f] = (git("rev-parse", f"HEAD:{f}", check=False).stdout.strip(), git("rev-parse", f"refs/remotes/pr/{n}:{f}").stdout.strip())
+                    src[f] = n
+        bad = stale(pairs)
+        for b in bad:
+            print(f"古い: {b} (PR {src[b.split(' ')[0]]})")
+        print(f"# 元の PR {len(prs)} 本・file {len(pairs)}・束が古い {len(bad)}")
+        return 1 if bad else 0
     if argv == ["--overlap"]:  # HEAD で dir に足された案を、origin/main に在る案・HEAD で足された別の案と照らす
         draft = git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt").stdout
         added = git("diff", "--name-only", "--diff-filter=A", "origin/main...HEAD", "--", D).stdout.split()
