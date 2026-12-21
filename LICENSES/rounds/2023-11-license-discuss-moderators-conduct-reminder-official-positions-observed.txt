@@ -1,0 +1,38 @@
+Source: OSI license-discuss public archive, 2023-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-21)
+Source-copy-mtimes-UTC: license-discuss-2023-November.txt=2026-10-24T12:25:58Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "Mailing List Conduct Reminder"
+Selected-subjects: ["Mailing List Conduct Reminder"]
+Senders: Moderators
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From moderator at opensource.org  Wed Nov  1 19:06:42 2023
+From: moderator at opensource.org (Moderators)
+Date: Wed, 1 Nov 2023 19:06:42 +0000
+Subject: [License-discuss] Mailing List Conduct Reminder
+Message-ID: <CANDKxoU33bEyUC8SP3Se-xDtZ5PUB07yVS4_bqYbqMi8Gu6CPg@mail.gmail.com>
+
+Dear members of the license-discuss list
+
+You are reminded that OSI hosts this list as a discussion venue for topics
+adjacent to open source license submissions (which are addressed to the
+license-review list). Comments made by members of the list are not a
+reflection of OSI positions and policy, unless they're explicitly stated as
+official positions of OSI (approved by the board) and are sent from an
+opensource.org e-mail address. OSI added a message to this effect at the
+foot of every post on the list but it seems some have overlooked this.
+
+Members of the list are also reminded of OSI's policy on the conduct of
+discussions on this list, which can be found at
+https://opensource.org/codeofconduct/
+
+Many thanks,
+
+Simon
+(Co-Moderator)
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20231101/19598bf6/attachment.html>
+
