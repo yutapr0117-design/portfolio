@@ -132,7 +132,7 @@ def overlay_check(pr: str, head: str, base: str) -> tuple[bool, str]:
         if not validation_passed(c):
             stop = (f"STOP: #{pr} をいまの main ({base[:8]}) に重ねると consistency が赤 ({len(errors)} 件):\n"
                     + ("\n".join(errors) if errors else validation_diagnostic(c)))
-            # 議題 132 (2026-12-20): 口が開いていれば、489 の時間切れだけを head の CI の 489 に委ねる (条件は _lib_defer489 の docstring)
+            # 議題 133 (2026-12-20): 口が開いていれば、489 の時間切れだけを head の CI の 489 に委ねる (条件は _lib_defer489 の docstring)
             if os.environ.get("SAFE_MERGE_DEFER_489_TIMEOUT") != "1" or c.returncode != 1:
                 return False, stop
             import _lib_defer489
@@ -824,9 +824,9 @@ def main(argv: list[str]) -> int:
         print("dry-run: merge はしない")
         return 0
     if "DEFERRED-489:" in msg:
-        # 議題 132 の (b)(i): 委ねたことは merge の commit ではなく PR へのコメントに残す (SHA・run id・道具・手元の秒)
+        # 議題 133 の (b)(i): 委ねたことは merge の commit ではなく PR へのコメントに残す (SHA・run id・道具・手元の秒)
         note = "\n".join(ln for ln in msg.splitlines() if ln.startswith(("DEFERRED-489:", "main の最近の 489")) or "を単独で" in ln)
-        run(["gh", "pr", "comment", pr, "--body", f"safe_merge (議題 132): head {head} を、いまの main ({base[:8]}) に重ねて確かめた。\n{note}"],
+        run(["gh", "pr", "comment", pr, "--body", f"safe_merge (議題 133): head {head} を、いまの main ({base[:8]}) に重ねて確かめた。\n{note}"],
             check=False)
     r = run(["gh", "pr", "merge", pr, "--rebase", "--match-head-commit", head], check=False)
     state = json.loads(run(["gh", "pr", "view", pr, "--json", "state"]).stdout)["state"]

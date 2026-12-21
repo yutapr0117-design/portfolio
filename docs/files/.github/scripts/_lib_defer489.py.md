@@ -2,7 +2,7 @@
 file: .github/scripts/_lib_defer489.py
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-20
-canonical-ref: .github/scripts/safe_merge.py (呼ぶ側) / LICENSES/ACD-1.6-CHANGELIST.md の合議の記録 (議題 132)
+canonical-ref: .github/scripts/safe_merge.py (呼ぶ側) / LICENSES/ACD-1.6-CHANGELIST-4.md の合議の記録 (議題 133)
 ---
 
 # .github/scripts/_lib_defer489.py
@@ -13,7 +13,7 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 ## Why
 
-2026-12-20 に手元の Mac が素の CPU で 7〜10 倍遅くなった。CI の 489 は 35〜47 秒で横ばいだったのに、手元の 489 の時間切れだけで統合の列が止まった。議題 132（5/0/0）で、物差しの 60 秒は動かさず、時間切れの帰属を CI に委ねる口を作ると決めた。条件 (a)〜(j) は docstring に書いてある。
+2026-12-20 に手元の Mac が素の CPU で 7〜10 倍遅くなった。CI の 489 は 35〜47 秒で横ばいだったのに、手元の 489 の時間切れだけで統合の列が止まった。議題 133（5/0/0）で、物差しの 60 秒は動かさず、時間切れの帰属を CI に委ねる口を作ると決めた。条件 (a)〜(j) は docstring に書いてある。
 
 ## Constraints
 
