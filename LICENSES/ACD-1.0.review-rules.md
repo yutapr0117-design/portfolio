@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-21
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -454,6 +454,8 @@ duplicative and not used by a project"*・`board-decisions.md` §2）を、**こ
 > *"The opinions expressed in this email are those of the sender and **not necessarily those of
 > the Open Source Initiative**. **Communication from the Open Source Initiative will be sent
 > from an opensource.org email address.**"*
+
+**2026-12-21 訂正（採掘・`review-readings-10.md` §1.564）**: 上の文言は `license-review` の足元である。`license-discuss` の足元は最後の文が違い、*"Official statements by the Open Source Initiative will be sent from an opensource.org email address."* と書く（下の効果 2 が対照に置く Perens 氏の `license-discuss` の返信が持つのもこちら —— [60〜61 行](rounds/2026-09-09-license-discuss-perens-reply-observed.txt#L60-L61)）。pipermail の写しは足元を落とし、返信の引用の中にだけ残るので、引用の行で数えた（`~/osi-archive-cache`・12-21 04:36 UTC の日次の取得の写し）: 2020-03〜2026-12 の写しで、`license-discuss` には主に *Official statements* の文、`license-review` には主に *Communication* の文が出る（両方が出る月があり、相互の引用と見ているが通ごとには確かめていない）。2019 年以前の写しには足元の文の行が 0。効果 1・2 の読みは変わらない —— どちらの文も「OSI のアドレスから送る」の必要条件の形で、残りの条件（公式の立場と明示され、理事会が承認したもの）は 2023-11-01 の Co-Moderator の通が明言した（§1.564）。
 
 **これは我々が既に持っていた。** `rounds/` の 5 file（Perens 返信 / Sado 引用 / OpenMDW スレッド /
 Dolan 受領 ×2）に逐語で入っている。**引用の一部として保存され、規則として読まれていなかった。**
