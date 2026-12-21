@@ -287,7 +287,11 @@ def main(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     if a.select is not None and (a.lo is not None or a.hi is not None):
         ap.error("--select と --from/--to は併用できません")
-    ver = a.version or re.search(r"ACD-(\d+\.\d+)-", a.book).group(1)
+    named = re.search(r"ACD-(\d+\.\d+)-", Path(a.book).name)
+    if a.version is None and named is None:
+        # 冊の名に版が無い file (Codex の docs/architecture/acd-1.7-trials/*.md ほか) は AttributeError で落ちていた (2026-12-21・本文)
+        ap.error(f"冊の名 {Path(a.book).name} に ACD-N.M- が無いので版が分からない —— --version 1.6 のように版を付ける")
+    ver = a.version or named.group(1)
     draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
     book = Path(a.book).read_text(encoding="utf-8")
     ledger = ledger_text(ROOT / "LICENSES", ver)
