@@ -55,6 +55,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        逆側: 引用の頭で見るので、省略（…）で始めた引用や、行をまたぐ引用の後半を指す link は外れと読む（いまの 62 に 0）。
        2026-12-03: 引用の中の強調（`**…**`）は我々が足した印で写しに無いので、鍵を作る前に外す（`_quote_key471l`）——
        objection-map の 2 件（Fontana 氏・Mulan の勧告）が、写しの行は正しいのに外れと出ていた（ドシエの報告）。
+       2026-12-21: 写しの行の頭の返信の引用の印（`> `）も、繋ぐ前に外す（`_join_span471l`）—— against.md:452 と
+       review-readings-10.md:422 が、行は正しいのに *"by the > open source"* と繋がって外れと出ていた（採掘の報告）。
 
        **471m (ADVISORY)・2026-12-03**: 「ACD-1.N-CHANGELIST(-K).md の議題 M」と冊と議題を並べた名指しが、その議題の行
        (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。"""
@@ -65,7 +67,7 @@ import sys
 
 from _lib_license_tables import table_cells as _table_cells, delimiter_matches as _table_delimiter_matches
 from _lib_line_links import (  # noqa: E402  471l の部品 (2026-12-09 に分けた)
-    _line_span471l, _line_span_regressions471l, _norm471l, _quote_key471l, _last_quote471l, _quote_key_regressions471l)
+    _join_span471l, _line_span471l, _line_span_regressions471l, _norm471l, _quote_key471l, _last_quote471l, _quote_key_regressions471l)
 
 
 class _FaceTagged471(list):
@@ -560,7 +562,7 @@ def run(ctx):
                     _q471l = _last_quote471l(_ln471l, _m471l.start())
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
-                        if _quote_key471l(_q471l) not in _norm471l(" ".join(_span471l)):
+                        if _quote_key471l(_q471l) not in _norm471l(_join_span471l(_span471l)):
                             _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[:30]}…」がその行 (±1) に無い")
         check(
             not _bad471l,
