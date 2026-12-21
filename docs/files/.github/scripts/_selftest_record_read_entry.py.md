@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_selftest_record_read_entry.py
 audience: ai, human, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-21
 canonical-ref: .github/scripts/record_read.py / .github/scripts/checks_ci_verify.py (Check 489)
 ---
 
@@ -34,3 +34,7 @@ CLI の保存先・記録書式を変えるときは、拒否時の全記録と 
 ## Audience-specific notes
 
 正式な READ-THREADS、AS-OF、LOG、取得物を試験入力として変更しない。
+
+## scripts の写し（2026-12-21）
+
+`.github/scripts` は最初に 1 回だけ一時 dir へ写します。各ケースは、その写しから hard link でつなぎます（張れない file system では写します）。19 ケースが毎回 270 file を写していて、遅い Mac の profile では 89 秒のうち 20 秒が写しでした。link 先は写しの写しなので、道具が file を書いても repo は変わりません。hard link は symlink と違い、`Path(__file__).resolve()` はケースの dir を指したままです。
