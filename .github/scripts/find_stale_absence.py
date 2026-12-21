@@ -99,7 +99,11 @@ ABSENT = re.compile(
     r"(?:未取得|取れていない|取得していない|取得できていない)"
     r"|(?i:\bno copy\b[^.|;]{0,30}?rounds/)")
 DATED = r"(?:〔\d{4}-\d{2}-\d{2}|\*?\((?:Corrected|Added|Supplemented)\b[^)|]{0,20}?\d{4}-\d{2}-\d{2})"
-MARK = re.compile(r"[^|]{0,40}?" + DATED)
+# 日付のある「時点の記録」の注も印 (2026-12-21・Muse の #10113: LH-88 の「（※この「写しが取れない」は 2026-12-08 時点の記録で、2026-12-18 に
+#   写しを取った）」と、それを受ける「（※同上）」)。〔日付〕の形だけを認めていたので、日付のある正しい注を Check 511 が候補に数えていた
+DATED_NOTE = r"（※[^）|]{0,60}?\d{4}-\d{2}-\d{2}"
+MARK = re.compile(r"[^|]{0,40}?(?:" + DATED + "|" + DATED_NOTE + ")")
+SAME_NOTE = re.compile(r"[^|]{0,10}?（※同上）")
 LAW = [
     (re.compile(r"(\d+)\s*U\.?\s?S\.?\s?C\.?\s*§*\s*(\d+)"), lambda m: ("us", m.group(1), "usc", m.group(2))),
     # 「著作権法第 63 条」の第と、写しの見出しの漢数字 (「著作権法 第六十三条」・e-Gov の写し) も読む (漢数字は keys が先に算用数字へ直す)
@@ -629,6 +633,11 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
     >>> _ = scan([("B", "| LH-103 | x。AI Act 53 条 1 項 (c) は写しが無い | y |\n")], list(u), u, why)
     >>> why
     {('LH-103', 'B', '写しが無い', '2026-11-16-eu-tdm-snapshot.txt'): [(('ai', 'act', '53'), 'added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)')]}
+    >>> scan([("B", "| LH-41 | x | Reid（1989）は**写しが取れない**（採掘・2026-12-08）（※この「写しが取れない」は 2026-12-08 時点の記録で、"
+    ...            "2026-12-18 に写しを取った）。Reid（1989）の効果は定まらない（写しが取れない）（※同上） |\n")], names, None, {})
+    []
+    >>> len(scan([("B", "| LH-41 | x | Reid（1989）の効果は定まらない（写しが取れない）（※同上） |\n")], names, None, {}))
+    1
     >>> why = {}
     >>> _ = scan([("B", "| LH-41 | x | Reid（1989）—— 写しは rounds/ に無い |\n")], names, None, why)
     >>> list(why.values())
@@ -644,7 +653,9 @@ def scan(books: list[tuple[str, str]], names: list[str], units: dict[str, list[s
             m0 = re.match(r"\| (LH-\d+) \|", line)
             label = m0.group(1) if m0 else f"L{no}"
             for a in ABSENT.finditer(line):
-                if MARK.match(line[a.end():]):
+                before = line[:a.start()]
+                if MARK.match(line[a.end():]) or (SAME_NOTE.match(line[a.end():]) and re.search(DATED_NOTE, before)) \
+                        or before.rfind("（※") > before.rfind("）"):  # ※の注の中で引いた句 (「※この「写しが取れない」は …」) は句でない
                     continue
                 win = window(line, a.start(), a.end())
                 # 見出しの後の名に印が付いていれば (issue 9232 の LH-41: 「Reid（CCNV v Reid, 1989）〔2026-12-19 訂正: …〕」) 数えない
