@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-20
+last-updated: 2026-12-21
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1�
 
 # ACD-1.0 — 提出参考資料のうち OSD の節（§3 / §3b / §3c / §3d・**貼らない**）
 
-**2026-11-23（5 人の合議・議題 3）: 提出対象を ACD-1.4 へ切り替えた。** 条の中身を現在形で述べる行（OSD 5・OSD 7 の項、表の §5.2・§12.2・§16.4、§3d の Work の定義）は ACD-1.4 の語と番号で書き直し、1.0 の番号が違う所は括弧で添えた。1.0 について書いた日付つきの訂正と記録は書き換えていない。1.4 で変わった条への OSD 1〜10 の当て直しは `ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.52（立つもの 0）。
+**2026-11-23（5 人の合議・議題 3）: 提出対象を ACD-1.4 へ切り替えた。** 条の中身を現在形で述べる行（OSD 5・OSD 7 の項、表の §5.2・§12.2・§16.4、§3d の Work の定義）は ACD-1.4 の語と番号で書き直し、1.0 の番号が違う所は括弧で添えた。1.0 について書いた日付つきの訂正と記録は書き換えていない。1.4 で変わった条への OSD 1〜10 の当て直しは `ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.52（立つもの 0）。**2026-12-21 追記（issue 10141）**: 出す版を 1.7 か 1.8（議題 136）へ替える日に、この節の OSD 1〜10 の行のうち、1.4 の条と語に頼っていて出す版では言えなくなるもの（OSD 5・7・8・10 と冒頭の段）と、新しく読まれうる点（OSD 1・10）は、`ACD-1.6-CHANGELIST-3.md` の「出す版を 1.7 か 1.8 へ替える日の OSD 逐条」の節に表で置いた。替える日はその表から当て直す —— 語だけを写し替えない。
 
 **`ACD-1.0.submission-reference.md` から 2026-09-25 に切り出した**（899 行で advisory 900 の 1 行手前に達したため・
 予算表が事前に宣言していた分割計画どおり）。**節番号は動かしていない。** 切り出し元には各節の案内見出しを残してあるので、
