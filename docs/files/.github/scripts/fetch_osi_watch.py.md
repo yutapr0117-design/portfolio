@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/fetch_osi_watch.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-21
 canonical-ref: LICENSES/PEER-REVIEW-WATCH.md (取得の分担) / LICENSES/OSI-APPROVAL-PLAN.md §3.8 (行動規範の改定の検出) / LICENSES/OSI-EVENTS-2026-10.md (取り込みログ)
 ---
 
@@ -9,7 +9,9 @@ canonical-ref: LICENSES/PEER-REVIEW-WATCH.md (取得の分担) / LICENSES/OSI-AP
 
 ## What
 
-**OSI の監視対象 10 URL を 1 回取り、前回との差を出す手動の道具。** 両リストの今月と先月のアーカイブ、行動規範の 2 ページ、公式 FAQ、議事録の一覧、決定記録 API、ブログを取る。行動規範と FAQ は Last modified の表示に加え、main 内の文字とリンクの SHA-256 で比べる。main が無ければページ全体の文字とリンクを使う。議事録と記事の一覧は既存の最新日を比べる。
+**OSI の監視対象 11 URL を 1 回取り、前回との差を出す手動の道具。** 両リストの今月と先月のアーカイブ、行動規範の 2 ページ、公式 FAQ、議事録の一覧、決定記録 API、ブログ、OSI の Discourse（`discuss.opensource.org/latest.json` の 1 ページ目）を取る。行動規範と FAQ は Last modified の表示に加え、main 内の文字とリンクの SHA-256 で比べる。main が無ければページ全体の文字とリンクを使う。議事録と記事の一覧は既存の最新日を比べる。
+
+**Discourse（2026-12-21・採掘 94cc3c の依頼・統合の条件）**: 行動規範の AI の改定（オーナーの本申請の引き金の 1 つ・2026-09-09 に Nick Vidal 氏が予告）はフォーラムで先に告知されうる。要約は題の集合 `{id: [題, 最終投稿の時刻]}` で、前回の要約と比べて新しい題・最終投稿が動いた題を数え、そのうち行動規範・モデレーション・リスト・AI の投稿の方針の語に当たる題を ⚠⚠ で名指す。「AI」だけの語は OSI の AI の題（OSAID ほか）に 30 題中 7 題当たったので、告知の形（AI-generated・AI policy ほか）に絞った。取れなかった日は取れなかったと出す（告知が無い証拠にしない）。別のホストだが、12-21 の 1 回の取得は HTTP 200（JSON・30 題）で、opensource.org の遮断の型には当たらなかった。
 
 ## Why
 
