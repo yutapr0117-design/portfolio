@@ -221,6 +221,7 @@ ki-und-urheberrecht-hanseatisches-oberlandesgericht-weist-berufung-zurueck-11265
 （差は PDF 抽出に由来する空白とページ番号だけ）。PDF 本体は commit しない（Check 122）。**HTML 版が消えた理由（移転か削除か）は分からない。**
 **`rounds/` には置かない** ——同ディレクトリの規則 6 が述べるとおり、そこは**我々のやり取りと、
 我々を名指しした短い観測**のための場所であって、公開されている第三者ページの複製ではない。
+〔2026-12-21 補い（採掘）: 「`rounds/` には置かない」は 2026-09-20 の規則である。2026-11-20 から法令と判決の写しは `add_law_snapshot.py` で rounds/ に置く運用になり、この press release も `rounds/2026-12-21-de-olg-hamburg-5-u-104-24-press-release-2025-12-10-snapshot.txt` に置いた（上の PDF を 2026-12-20 11:58:58 UTC に取り直し、sha256 は上と同じ ff96c0c33486a581…715c795e・pdf_text.py --per-font で手元で取り出し、モデルを通していない）。この節が引く独語のうち、写しが持つのは、主文の *"hat mit heute verkündetem Urteil"* の文、(3) の 2 句、210 行の *"Eine anonymisierte Volltextfassung der Entscheidung kann angefragt werden"* である。(1)・(2)・(4) の句は写しに置いていない（照らすときは上の PDF に当てる）。press release は判決ではない〕
 **決定的な箇所を発言者（ここでは裁判所）と日付つきで引く**のが、この種の資料の扱いである。
 
 **ハンブルク上級地方裁判所 第 5 民事部の press release（裁判所自身の発表）より:**
@@ -283,6 +284,7 @@ signal を Reservation と読まない」という §6.2 の一文は、**(2) �
 さらに 11 U.S.C. §1506 により、管財人による一方的解除は
 *"would be manifestly contrary to the public policy of the United States"* であり、
 *"a fundamental U.S. public policy promoting technological innovation"* を損なうとした。
+〔2026-12-21 補い（採掘）: 2 つの句は、`rounds/2026-12-21-us-jaffe-v-samsung-4th-cir-2013-s1506-public-policy-snapshot.txt` の 14 行目に在る（判決の PDF から手元で取り出した・モデルを通していない）。どちらも、控訴審の判決が破産裁判所の結論を引いて述べた語で、控訴審自身の判断の語ではない。控訴審は *"In this case, it is sufficient for us to affirm the bankruptcy court, based on its application of § 1522(a)."*（同じ写しの 18 行目）と書く。この段の「控訴審は、§1522(a) の衡量に基づいて結論を維持した」と合う〕
 **控訴審は、§1522(a) の衡量に基づいて結論を維持した**:
 
 > the bankruptcy court reasonably exercised its discretion in balancing the interests of the
