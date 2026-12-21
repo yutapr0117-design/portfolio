@@ -15,13 +15,14 @@ r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"�
 
 **限り**: --from / --to は節を **1 つずつ** 当てるので、2 つの節を同時に採ったときにだけ出る割れや外れ (対で採る組) は節の行に出ない ——
 最後の「まとめて当てる」の行と --select で見る。
-**--select** は離れた節を含む一組を元の本文へ同時に当てる。重なる置換は合計を出さない。指定しない場合は従来どおり節別に測り、最後に当たった分の語数を出す。
+**--select** は離れた節を含む一組を元の本文へ同時に当てる。「節:組+組」で節の中の組 (「前 → 後」の出現順・1 始まり) だけを選べる。重なる置換は合計を出さない。指定しない場合は従来どおり節別に測り、最後に当たった分の語数を出す。
 前と後の句は冊の行の逐語に頼る (空白は apply_edits が均す)。
 
 使い方:
     python3 .github/scripts/measure_trial_book.py LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md --from 222 --to 258
     python3 .github/scripts/measure_trial_book.py <冊> --draft <草案> --version 1.6
     python3 .github/scripts/measure_trial_book.py <冊> --select 262-264,267-270,272-275,281-282,285,288
+    python3 .github/scripts/measure_trial_book.py <冊> --select 262-264,275:2+3+5,281   # §275 は 2・3・5 番目の組だけ
     python3 .github/scripts/measure_trial_book.py --self-test
 終了コード: 当たらない節、または --select の不成立で 1。引数の併用エラーは 2。
 """
@@ -139,13 +140,39 @@ def selected(book: str, spec: str) -> list[tuple[int, str, list[dict]]]:
     Traceback (most recent call last):
     ...
     ValueError: 範囲が逆: 4-3
+
+    節の中の組 (「前 → 後」の出現順・1 始まり) は「節:組+組」で選ぶ (2026-12-21・本文 27cebe の依頼: 7 冊目の「部分案」は
+    §275(2,5) のように組で書き、反例で割れる組を外して測る)。範囲には付けられない。
+
+    >>> c = '## 1. T1\n前 *"a"* → 後 *"A"*\n前 *"b"* → 後 *"B"*\n前 *"c"* → 後 *"C"*\n## 2. T2\n前 *"d"* → 後 *"D"*\n'
+    >>> [(n, [e["new"] for e in es]) for n, _, es in selected(c, "1:3+1,2")]
+    [(1, ['A', 'C']), (2, ['D'])]
+    >>> selected(c, "1:4")
+    Traceback (most recent call last):
+    ...
+    ValueError: §1 の組 4 が無い (組は 3 つ)
+    >>> selected(c, "1:2+2")
+    Traceback (most recent call last):
+    ...
+    ValueError: §1 の組 2 を二度指定
+    >>> selected(c, "1-2:1")
+    Traceback (most recent call last):
+    ...
+    ValueError: 節番号または範囲が必要: '1-2:1'
     """
     rows = sections(book, 0, 10 ** 6)
     have = [n for n, _, _ in rows]
-    wanted = set()
+    wanted, picks = set(), {}
     for part in spec.split(","):
-        if not re.fullmatch(r"[0-9]+(?:-[0-9]+)?", part):
+        if not re.fullmatch(r"[0-9]+(?:-[0-9]+)?|[0-9]+:[0-9]+(?:\+[0-9]+)*", part):
             raise ValueError(f"節番号または範囲が必要: {part!r}")
+        part, _, grp = part.partition(":")
+        if grp:
+            idx = [int(x) for x in grp.split("+")]
+            dup = next((i for k, i in enumerate(idx) if i in idx[:k]), None)
+            if dup is not None:
+                raise ValueError(f"§{part} の組 {dup} を二度指定")
+            picks[int(part)] = idx
         ends = part.split("-")
         lo, hi = int(ends[0]), int(ends[-1])
         if hi < lo:
@@ -158,7 +185,15 @@ def selected(book: str, spec: str) -> list[tuple[int, str, list[dict]]]:
             if have.count(n) != 1:
                 raise ValueError(f"§{n} が冊に複数在る")
             wanted.add(n)
-    return [r for r in rows if r[0] in wanted]
+    out = []
+    for n, title, edits in (r for r in rows if r[0] in wanted):
+        if n in picks:
+            bad = next((i for i in picks[n] if not 1 <= i <= len(edits)), None)
+            if bad is not None:
+                raise ValueError(f"§{n} の組 {bad} が無い (組は {len(edits)} つ)")
+            edits = [edits[i - 1] for i in sorted(picks[n])]
+        out.append((n, title, edits))
+    return out
 
 
 def simultaneous(draft: str, rows: list) -> str:
@@ -246,7 +281,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("book")
     ap.add_argument("--from", dest="lo", type=int)
     ap.add_argument("--to", dest="hi", type=int)
-    ap.add_argument("--select", help="一緒に測る節 (例 262-264,267)・--from/--to との併用不可")
+    ap.add_argument("--select", help="一緒に測る節 (例 262-264,267,275:2+5 —— 節:組で節の中の組だけ)・--from/--to との併用不可")
     ap.add_argument("--version", default=None, help="草案と台帳の版 (既定: 冊の名の ACD-N.M)")
     ap.add_argument("--draft", default=None, help="既定: LICENSES/ACD-<版>-DRAFT.txt")
     a = ap.parse_args(argv)
