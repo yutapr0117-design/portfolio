@@ -1,6 +1,6 @@
 ## 204. ACD 1.7 短縮案 204 —— 1.7 特許付与と出願を支配した時点を二つの文で区別する
 
-- 前 *"A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after the Dedicator ceases to own it, and a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim."* → 後 *"A claim the Dedicator owns, solely or jointly, upon applying this Dedication or later remains a Patent Claim after the Dedicator ceases to own it. Patent Claims also include claims of patents later granted on applications the Dedicator owned or controlled upon applying this Dedication or later."*
+- 前 *"A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after the Dedicator ceases to own it, and a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim."* → 後 *"A claim the Dedicator owns, solely or jointly, upon applying this Dedication or later remains a Patent Claim after the Dedicator ceases to own it. Patent Claims also include each claim of a patent later granted on an application the Dedicator owned or controlled upon applying this Dedication or later."*
 
 [1.6 草案 §1.7](https://github.com/yutapr0117-design/portfolio/blob/a46c77b7768e0a8cc549d5ea6e041a7e604e4a89/LICENSES/ACD-1.6-DRAFT.txt#L94) の短縮を、[新規ライセンス審査基準 3・4](https://opensource.org/licenses/review-process) の曖昧さと構文の観点から検討する。初回 100 案の置換箇所とは重ならない。併用時には文脈を再確認する。
 
@@ -12,7 +12,7 @@
 
 ### 単独適用の測定
 
-単独で 5386 語（-9）。45 語超の文は 24、最長 110 語。55 条の順序・条参照先の集合・小項目記号列は不変。
+単独で 5389 語（-6）。45 語超の文は 24、最長 110 語。55 条の順序・条参照先の集合・小項目記号列は不変。
 
 閉じた台帳の引用外れ（504）、新しい混合接続、変異テストの照合箇所の消失（362）、468u・468d・468r の検出はいずれも 0。 語句の一致だけでは法的効果の同一性は分からない。
 
