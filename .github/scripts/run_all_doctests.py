@@ -44,24 +44,35 @@ def run(scripts: Path) -> tuple[int, int, list[str], list[str]]:
     sys.path.insert(0, str(scripts))
     examples, failed, none = 0, [], []
     sink = io.StringIO()
-    for p in files:
-        try:
-            with contextlib.redirect_stderr(sink), contextlib.redirect_stdout(sink):
-                mod = importlib.import_module(p.stem)
-                res = doctest.testmod(mod, report=True)
-        except BaseException as exc:  # SystemExit を含む: import の時に動いて止まる道具も失敗に数える
-            failed.append(f"{p.name}: import / 実行の失敗 {type(exc).__name__}: {str(exc)[:120]}")
-            continue
-        examples += res.attempted
-        if res.failed:
-            failed.append(f"{p.name}: {res.failed} / {res.attempted} 例が失敗")
-        if res.attempted == 0:
-            none.append(p.name)
+    # 循環 import の組 (本体と、本体からだけ使う lib —— find_stale_absence と _lib_stale_absence_evidence・2026-12-21) は、lib を先に
+    #   import すると「partially initialized」で落ちる。名の順の 1 巡目で ImportError になった module は後回しにし、2 巡目で回す
+    #   (本体の import が lib を sys.modules に入れている)。2 巡目でも落ちれば失敗に数える
+    deferred: list[Path] = []
+    for rnd, todo in ((1, files), (2, deferred)):
+        for p in list(todo):
+            try:
+                with contextlib.redirect_stderr(sink), contextlib.redirect_stdout(sink):
+                    mod = sys.modules.get(p.stem) or importlib.import_module(p.stem)
+                    res = doctest.testmod(mod, report=True)
+            except ImportError as exc:
+                if rnd == 1:
+                    deferred.append(p)
+                    continue
+                failed.append(f"{p.name}: import の失敗 (2 巡目も) {type(exc).__name__}: {str(exc)[:120]}")
+                continue
+            except BaseException as exc:  # SystemExit を含む: import の時に動いて止まる道具も失敗に数える
+                failed.append(f"{p.name}: import / 実行の失敗 {type(exc).__name__}: {str(exc)[:120]}")
+                continue
+            examples += res.attempted
+            if res.failed:
+                failed.append(f"{p.name}: {res.failed} / {res.attempted} 例が失敗")
+            if res.attempted == 0:
+                none.append(p.name)
     return len(files), examples, failed, none
 
 
 def self_test() -> list[str]:
-    """作り物の 3 module (通る・落ちる・docstring の外にだけ `>>> `) で、数と名指しを当てる。誤りの一覧を返す。"""
+    """作り物の module (通る・落ちる・docstring の外にだけ `>>> `・`>>> ` なし・循環 import の組) で、数と名指しを当てる。誤りの一覧を返す。"""
     errs = []
     with tempfile.TemporaryDirectory() as d:
         root = Path(d)
@@ -69,14 +80,19 @@ def self_test() -> list[str]:
         (root / "zz_bad_512.py").write_text('def f():\n    """\n    >>> 1 + 1\n    3\n    """\n', encoding="utf-8")
         (root / "zz_none_512.py").write_text('X = """\n>>> 1\n"""\n', encoding="utf-8")
         (root / "zz_plain_512.py").write_text("Y = 1\n", encoding="utf-8")
+        # 循環の組: lib (名の順で先) は本体を import し、本体は lib の名を import する (find_stale_absence の形)
+        (root / "_lib_zz_cyc_512.py").write_text('import zz_cyc_512\nNOTE = 1\ndef g():\n    """\n    >>> 2 * 2\n    4\n    """\n',
+                                                encoding="utf-8")
+        (root / "zz_cyc_512.py").write_text('from _lib_zz_cyc_512 import NOTE\ndef h():\n    """\n    >>> NOTE\n    1\n    """\n',
+                                           encoding="utf-8")
         n, ex, failed, none = run(root)
-        for m in ("zz_ok_512", "zz_bad_512", "zz_none_512"):
+        for m in ("zz_ok_512", "zz_bad_512", "zz_none_512", "_lib_zz_cyc_512", "zz_cyc_512"):
             sys.modules.pop(m, None)
         sys.path.remove(str(root))
-    if n != 3:
-        errs.append(f"拾った module が {n} (期待 3 —— `>>> ` の無い file を拾った / 拾い漏れ)")
-    if ex != 2:
-        errs.append(f"例の数が {ex} (期待 2)")
+    if n != 5:
+        errs.append(f"拾った module が {n} (期待 5 —— `>>> ` の無い file を拾った / 拾い漏れ)")
+    if ex != 4:
+        errs.append(f"例の数が {ex} (期待 4 —— 循環の組の lib を 2 巡目で回していない?)")
     if [f.split(":")[0] for f in failed] != ["zz_bad_512.py"]:
         errs.append(f"失敗の名指しが {failed} (期待 zz_bad_512.py だけ)")
     if none != ["zz_none_512.py"]:

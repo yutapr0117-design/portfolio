@@ -74,7 +74,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        doctest は、どこかが testmod を呼ぶか Check 489 の表がその道具の self-test を回すときにだけ走る。2026-12-21 に数えると、doctest を
        持つ 70 本 (1,130 例) のうち 7 本・約 135 例 (`scan_draft_ambiguity.py` の 91 例 —— Check 468ab の型の判定の例 —— ほか) が CI の
        どこでも回っていなかった。`>>> ` の行を持つ file を名の一覧なしで全部拾い、別の process で testmod を回す (0.3 秒)。失敗・import の
-       失敗・`>>> ` を持つのに例を集めない module を名指す。作り物の 4 module の self-test も回す (拾い漏れ・失敗の見逃しを当てる)。
+       失敗・`>>> ` を持つのに例を集めない module を名指す。作り物の module の self-test も回す (拾い漏れ・失敗の見逃し・循環 import の組を当てる)。
        ADVISORY から始め、BLOCKING へ上げるのは合議 (他人の PR を止めうる)。**逆側**: doctest の無い道具は数に入らない。doctest が正しい
        仕様かは見ない。
 """
@@ -468,7 +468,7 @@ def run(ctx):
             _sum512 = _last512
     check(
         not _bad512,
-        f"Check 512: .github/scripts/ の doctest が全部通る ({_sum512.removeprefix('doctest-all: ')}・作り物の 4 module の self-test も通る)",
+        f"Check 512: .github/scripts/ の doctest が全部通る ({_sum512.removeprefix('doctest-all: ')}・作り物の module の self-test も通る)",
         f"Check 512 (ADVISORY): doctest が通らない: {_bad512} —— `python3 .github/scripts/run_all_doctests.py` で名指しの module を回し、"
         "関数か例のどちらが正しいかを決めて直す (例を消して黙らせない)",
         blocking=False,
