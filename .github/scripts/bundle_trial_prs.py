@@ -74,9 +74,15 @@ def git(*a: str, check: bool = True) -> subprocess.CompletedProcess:
 
 
 def open_prs() -> list[int]:
-    out = subprocess.run(["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "number,files"],
+    # --limit は開いた PR の全数より大きく取る (2026-12-21: 開いた PR が 300 本になり、200 で頭打ちして試案を取りこぼした —— 統合が
+    # search API の total_count で数えて見つけた)。足りなければ黙って欠けるので、集めた数が上限に届いたら止める。
+    limit = 1000
+    out = subprocess.run(["gh", "pr", "list", "--state", "open", "--limit", str(limit), "--json", "number,files"],
                          capture_output=True, text=True, check=True, cwd=ROOT).stdout
-    return sorted(p["number"] for p in json.loads(out)
+    prs = json.loads(out)
+    if len(prs) >= limit:
+        raise SystemExit(f"開いた PR が --limit {limit} に届いた —— 取りこぼしうるので止める (limit を上げる)")
+    return sorted(p["number"] for p in prs
                   if p["files"] and all(in_scope(f["path"]) for f in p["files"]))
 
 
