@@ -297,6 +297,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（読む本文）/ LICENSES/ACD-1.5-UN
 - §5.5(b)（T374） | 別の読み: 規約に同意した account からだけ取れる、が取得の手段の限りに入る | 一意 | 根拠: *"except a term limiting only the rate or technical means of obtaining it"*（T383 の前の語） —— 同意は技術の手段でない
 - §1.7（T375） | 別の読み: 出願を譲った後の譲受人の登録の請求項が Patent Claim でない | 一意 | 根拠: *"a claim of a patent later granted on an application that the Dedicator owned or controlled at such a time is a Patent Claim"*
 - §7.5・§7.2(b)（T375） | 別の読み: 出願の譲受人は縛られない | 一意 | 根拠: *"an application on which a claim that Section 2.5(b) would reach may be granted"*・*"a right, claim, or application that Section 7.5 describes"*
+- §5.6・§7.2(a)・§7.5 | 別の読み: 英国データベース規則 1997 年 23 条により CDPA 90 条 4 項が準用されるため、データベース権の譲受人には §2.2 の許諾だけでなく §5.6 の不主張約束も当然に対抗できる | 法の側 | 根拠: 英国 1997 年著作権・データベース権規則（SI 1997/3032）23 条（写し `rounds/2026-12-10-uk-database-regulations-1997-reg-23-snapshot.txt`・台帳 LH-110・行き先: jurisdictions の英国の段）は、CDPA 1988 年法 90〜93 条（権利の処分・90 条 4 項の承継人拘束を含む）、96〜98 条（救済）、101〜102 条（排他的ライセンシーの権利・救済）をデータベース権に準用する。有利な側: §1.6 は *database rights* を Covered Rights に含めるため、§2.2 のデータベース権許諾は 23 条が準用する CDPA 90 条 4 項によって承継人を拘束し、§7.2(b) も 101〜102 条の排他的ライセンシー救済と整合する。逆側: CDPA 90 条 4 項が承継人を拘束する対象は *A licence granted by a copyright owner*（かつ善意有償取得者の例外あり）に限られるため、許諾ではなく不主張の約束である §5.6（技術的保護手段回避）がデータベース権の譲受人に同じ効力で対抗できるかは規則 23 条の文言だけでは決まらない（同写しは legislation.gov.uk 制定版の WebFetch 1 文であり全文のバイトコピーではない・2026-12-21 追記・Gemini）
 
 ### 19.25 構造の書き直し（議題 118・Claude Duet の PR 8884・本文 28）
 
