@@ -104,6 +104,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 1.6 草案の試作の 5 冊目（§185 から・議題 116 —— 同じ効果のまま短くする） | [`ACD-1.6-FIFTH-CLARITY-TRIAL.md`](ACD-1.6-FIFTH-CLARITY-TRIAL.md) —— 4 冊目は議題 115 で閉じた |
 | 1.6 草案の試作の 6 冊目（§221 から・議題 123 —— Codex の詰め） | [`ACD-1.6-SIXTH-CLARITY-TRIAL.md`](ACD-1.6-SIXTH-CLARITY-TRIAL.md) —— 5 冊目が予算の手前に来たので分けた |
 | 1.6 草案の試作の 7 冊目（§262 から・議題 129 —— Codex の追試 14 本と比較案 1 本・採否は 1.7 へ） | [`ACD-1.6-SEVENTH-CLARITY-TRIAL.md`](ACD-1.6-SEVENTH-CLARITY-TRIAL.md) —— 14 本の PR が 6 冊目の同じ所へ入って衝突し、JSON の形で道具が読めなかったので、本文が冊の形へ写した |
+| 1.6 の材料の中で版 1.7 へ送られている項目の棚卸し（門の定め 3・段取り 3・試作の候補 6・個別の問い 1 の 13 項目） | [`ACD-1.7-CARRYOVER.md`](ACD-1.7-CARRYOVER.md) —— 版としての 1.7 への言及だけを数え直して 1 冊に集めた所在の案内（件数と所在は 2026-12-20 の main 時点）。ライセンス本文の第 1.7 条への言及は引き継ぎではないので数に入れていない |
 | Codex の 1.6・1.7 向けの issue 33 本の問いと移した先（議題 135 —— 閉じる前に題と本文を 1 issue 1 行で写した・採否は 1.7） | [`ACD-1.6-CODEX-ISSUES.md`](ACD-1.6-CODEX-ISSUES.md) —— 7 冊目が 800 行に近いので別の冊にした |
 | Codex の「ACD 1.7 審査検証」102 本の事例と異論表への照らし（議題 140 —— 札の木を入れず、事例と Reviewer note を 1 PR 1 行で写した・答えの足しは 1.7） | [`ACD-1.6-CODEX-REVIEW-TRIAGE.md`](ACD-1.6-CODEX-REVIEW-TRIAGE.md) |
 | OSI 承認済み 141 本の否認と責任の限りが誰を守るか（議題 128 の条件 (c)・長い側 62 本で配る者などを名指す 39・2026-12-17） | [`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`](APPROVED-LICENCES-DISCLAIMER-PARTIES.md) |
