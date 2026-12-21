@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-21
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -27,6 +27,8 @@ ACD の OSI 承認に向けて「開いている項目」をドシエ全体か�
 `反例の N 巡目（…）`）があれば、見出しの印を直す項目として出す。「反例の担当へ」「反例の担当に当ててほしい点」
 「反例の種」は回答を名乗らないので、依頼だけの節は反例待ちに残す。同じ行に追記された回答ラベルも読む。
 `--self-test-trials` は一時の冊で依頼・回答・併記・別の節を対照し、Check 489 が実行する。
+
+読みの冊（review-readings*）の §1.242 以降の節で、「**反映**:」の欄が「なし」以外なのに、ほかのどの冊（LICENSES 直下の .md / .txt・同じ冊を除く）も番号（§1.N か 1.N）で引いていない節を ADVISORY の行として出す（2026-12-21・採掘の案）。Check 501 は欄の書き出しだけを照らし、行き先に何かが入ったかを見ない（ドシエが §1.551・§1.552 で手で見つけた型）。番号を書かずに中身だけが行き先に入った節も当たる（12-21 の採掘の測りで 8 節中 3 節）ので BLOCKING にせず、行に「読んで確かめる」と書く。
 
 法的解釈の台帳では `measure_legal_uncertainty.count()` が返す法源の欠落も「法源の記録が不整合」として一覧へ載せる。
 「出典あり」と書いた行でも、参照先を読めない状態を残作業なしへ落とさない。計測器の条番号とファイル名を省略せず示す。

@@ -21,6 +21,9 @@
      試作の文書の「先に登録する反例」で「**反例の結果**」の段の無いもの (印の語は 1c が決めた・2026-11-16)。
   11. --advisory を付けると、consistency を回して ADVISORY の警告を足す (重い・約 2 分)。
   13. 台帳の閉じた行で、根拠の引用が作業中の草案に無いもの (Check 504 の ADVISORY と同じ数え方・2026-12-13)。
+  14. 読みの冊 (review-readings*) の §1.242 以降の節で、「**反映**:」の欄が「なし」以外なのに、ほかのどの冊 (LICENSES 直下の .md / .txt・
+     同じ冊を除く) も番号 (§1.N か 1.N) で引いていないもの (2026-12-21・採掘の案)。Check 501 は欄の書き出しだけを見て、行き先に
+     何かが入ったかは見ない。番号を書かずに中身が入った節も当たる (12-21 に 8 節中 3 節がそれ) ので BLOCKING にしない。
   12. GitHub で開いている issue と PR (gh で読む・2026-12-10 のオーナーの依頼「issue も PR も常に 0 に」)。gh が無いか
      認証が無い所 (CI) では「数えていない」と 1 行で名指す (0 と言わない)。
 **担当の候補** は役の名で出す (目安): 本文・ドシエ (register と B と反例)・統合 (入口と手順)・採掘 (未読と合成)・機械層。
@@ -515,6 +518,43 @@ ROLE_OF = {"1c": "本文", "30": "ドシエ", "50": "統合", "2f": "採掘", "9
 _ROLE_RE = re.compile(r"(?<![0-9A-Za-z#§.])(" + "|".join(ROLE_OF) + r")(?![0-9A-Za-z.])")
 
 
+def reflection_target(section: str, body: str, others: dict[str, str]) -> str | None:
+    r"""読みの節の反映の欄を返す —— 欄が「なし」以外で、others のどの冊も節の番号を引いていないときだけ (引いていれば None)。
+
+    >>> b = "## 1.300 x\n\n**反映**: 1c（§2.3 の試作へ）\n"
+    >>> reflection_target("1.300", b, {"T.md": "§1.30 と 1.3001"})
+    '1c（§2.3 の試作へ）'
+    >>> reflection_target("1.300", b, {"T.md": "読み §1.300 から"}) is None, reflection_target("1.300", b, {"T.md": "(1.300)"}) is None
+    (True, True)
+    >>> reflection_target("1.300", "## 1.300 x\n\n**反映**: なし（記録だけ）\n", {}) is None
+    True
+    """
+    m = re.search(r"(?m)^\*\*反映\*\*: ?(.*)$", body)
+    field = m.group(1).strip() if m else ""
+    if not field or field.startswith("なし"):
+        return None
+    cite = re.compile(r"(?<![\d.])" + re.escape(section) + r"(?!\d)")
+    return None if any(cite.search(t) for t in others.values()) else field
+
+
+def reflection_items() -> list[tuple[str, str, str, str]]:
+    """§1.242 以降の読みの節で、反映の欄が在るのに、ほかの冊が番号で引いていない節 (Check 501 の穴・採掘の案・2026-12-21)。"""
+    texts = {p.name: p.read_text(encoding="utf-8") for p in sorted(L.glob("*.md")) + sorted(L.glob("*.txt"))}
+    out = []
+    for book in sorted(n for n in texts if n.startswith("ACD-1.0.review-readings")):
+        t = texts[book]
+        secs = list(re.finditer(r"(?m)^## (1\.(\d+)) ", t))
+        others = {n: x for n, x in texts.items() if n != book}
+        for i, m in enumerate(secs):
+            if int(m.group(2)) < 242:
+                continue
+            field = reflection_target(m.group(1), t[m.start(): secs[i + 1].start() if i + 1 < len(secs) else len(t)], others)
+            if field:
+                out.append((f"§{m.group(1)}", "反映の行き先が番号を引いていない (中身だけ入った節もある・読んで確かめる)",
+                            f"{book}: {field[:80]}", "欄が名指す役"))
+    return out
+
+
 def closed_basis_items() -> list[tuple[str, str, str, str]]:
     """台帳の「閉じた」行のうち、根拠の引用 (「**根拠**:」の後の *"…"*) が作業中の草案に無い行 (Check 504 の ADVISORY の枝と同じ数え方・
     2026-12-13・統合とドシエ): 採用の PR は台帳の便を後に回すので、便が来ないと外れが残る —— heartbeat の 1 回の一覧で見えるように。"""
@@ -673,6 +713,7 @@ def main(argv: list[str]) -> int:
               ("法的解釈の台帳で手を打てる行（§18 の法源・② の未着手・③ の行き先なし、§19 の開いている試作）", legal_uncertainty_items()),
               ("閉じた印の無い SELF-AUDIT の 🔴 と、答えの記録の無い先に登録した反例", candidate_items()),
               ("台帳の閉じた行で、根拠の引用が草案に無いもの（Check 504 の ADVISORY・ドシエの便で当て直す）", closed_basis_items()),
+              ("反映の欄が在るのに、どの冊も番号で引いていない読みの節（Check 501 の穴・ADVISORY・偽の当たりあり）", reflection_items()),
               ("GitHub で開いている issue と PR（オーナーの依頼: 常に 0）", github_items())]
     if advisory is not None:
         groups.append(("ADVISORY の警告", advisory))
