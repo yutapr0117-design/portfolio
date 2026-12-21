@@ -584,6 +584,16 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 471n: 行き先の §N.M を 1.6 草案の条の集合に当てなくする —— 草案の条の番号が動いた後に、議題 140 の表の行き先が古いまま"
+            "緑で残る形 (2026-12-21・機械層 b4c023)。doctest の「§1.11 が 1.6 草案に無い」の例が外れて 471n が鳴る。表の file は版の名を"
+            "持つので (479e)、的は版に依らない読み口にした",
+    "file": ROOT / ".github" / "scripts" / "_lib_triage_dests.py",
+    "find": "            if x not in secs:\n",
+    "replace": "            if x not in secs and False:\n",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
