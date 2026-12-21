@@ -18,7 +18,14 @@ PR ごとに道具で当てる。採掘は #9666 を手で当てて 4 点とも�
   消す行: PR が消す行ごとに、その文を最初に入れた commit (`git log -S` の最古) を出す (ドシエの条件: 由来を先に見る)。
 
     python3 .github/scripts/audit_ai_law_rows.py 9666 9554 …        # PR を名指す (作業ツリーは origin/main を含むこと)
+    python3 .github/scripts/audit_ai_law_rows.py --ledger 9742 9744 …  # 台帳 LEGAL-HOLES の行の書き換え (議題 139 (A))
     python3 .github/scripts/audit_ai_law_rows.py --self-test
+
+--ledger (議題 139 (A)・2026-12-21): 台帳の表の行 (| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |) を書き換える PR を、
+LH の番号で旧と新の行に組み、欄ごとに「足した / 消した」を出す。一次の法源の欄への追記だけの行は「追記」、ほかの欄 (条・隙・案・状態) を
+変える行・冊の間を移る行・新しい行・消える行は「要読み」(ドシエの読みで通すと書かれるまで束に入れない・統合への条件)。状態の欄を変える行は
+「型 B」(不利な事実の状態を変える —— 1 本ずつ合議)。足した文には (i) 写しが在る (ii)「」の逐語と、link の #L の範囲があればその範囲に在る
+(iv) 斜体が名指した § の本文・写し・1.4〜1.6 に在る、を当て、条の欄の条は 1.6 草案に在るかを見る。
 
 出力: PR ごとの 1 行の表 (OK / NG / 読めない) と、NG の理由。終了コードは 1 本でも NG があれば 1。
 
@@ -171,6 +178,170 @@ def law_key(line: str) -> tuple[str, str] | None:
     return (m.group(1).strip(), m.group(2)) if m else None
 
 
+def cells(row: str) -> list[str]:
+    r"""表の行を欄に割る (頭と末の | を外す)。欄の中の `\|` は割らない。
+
+    >>> cells("| LH-1 | L4 | 1.3 | a \\| b | x |")
+    ['LH-1', 'L4', '1.3', 'a \\| b', 'x']
+    """
+    return [c.strip() for c in re.split(r"(?<!\\)\|", row.strip().strip("|"))]
+
+
+def cell_changes(old: str, new: str) -> tuple[str, str]:
+    r"""1 つの欄の旧と新から (足した文, 消した文)。順を入れ替えただけの片は、消した側と足した側の両方に出る。
+
+    >>> cell_changes("a b", "a b c")
+    ('c', '')
+    >>> cell_changes("7.2(b)・7.5・1.7 ↔ 2.5(b)", "1.7・2.3・2.5(b) ↔ 7.2(b)・7.5")[1] != ""
+    True
+    """
+    import difflib
+    sm = difflib.SequenceMatcher(None, old, new, autojunk=False)
+    add = " ".join(new[b1:b2].strip() for op, a1, a2, b1, b2 in sm.get_opcodes() if op in ("insert", "replace") and new[b1:b2].strip())
+    rem = " ".join(old[a1:a2].strip() for op, a1, a2, b1, b2 in sm.get_opcodes() if op in ("delete", "replace") and old[a1:a2].strip())
+    return add, rem
+
+
+LEDGER_COLS = ("LH", "型", "条", "隙", "発見元", "法域", "一次の法源", "案", "状態")
+
+
+def ledger_pairs(diff: str) -> dict[str, dict[str, str]]:
+    r"""PR の差から LH の番号ごとに {old, old_book, new, new_book} を組む (同じ番号の行を消して足すと書き換え)。
+
+    >>> d = "+++ b/LICENSES/A.md\n-| LH-1 | L4 | 1.3 | x |\n+| LH-1 | L4 | 1.3 | x y |\n+++ b/LICENSES/B.md\n+| LH-2 | L1 | 2.3 | z |\n"
+    >>> sorted((k, v.get("old_book"), v.get("new_book")) for k, v in ledger_pairs(d).items())
+    [('LH-1', 'A.md', 'A.md'), ('LH-2', None, 'B.md')]
+    """
+    out: dict[str, dict[str, str]] = {}
+    book = "?"
+    for d in diff.splitlines():
+        if d.startswith("+++ b/"):
+            book = d[6:].removeprefix("LICENSES/")
+        elif d[:1] in "+-" and d[1:3] == "| " and re.match(r"\| (LH-\d+) \|", d[1:]):
+            lh = re.match(r"\| (LH-\d+) \|", d[1:]).group(1)
+            side = "old" if d[0] == "-" else "new"
+            out.setdefault(lh, {})[side] = d[1:]
+            out[lh][side + "_book"] = book
+    return out
+
+
+def audit_ledger_row(pair: dict[str, str], snapshots: dict[str, str | None], clause: dict[str, str], corpus: str = "") -> tuple[str, list[str], list[str]]:
+    r"""台帳の 1 行の書き換えの (種類, 欄ごとの変化, NG の理由)。種類は 追記 / 要読み / 型 B。
+
+    >>> snaps = {"rounds/a.txt": "1\n第七十七条 専用実施権者は専有する。\n3\n"}
+    >>> old = "| LH-9 | L1 | 1.7 | gap | x | JP | 特許法 | 案 | 開いている |"
+    >>> new = old.replace("特許法", "特許法。[「専用実施権者は専有する。」](rounds/a.txt#L2-L2)")
+    >>> audit_ledger_row({"old": old, "new": new, "old_book": "R.md", "new_book": "R.md"}, snaps, {"1.7": "x"})[::2]
+    ('追記', [])
+    >>> audit_ledger_row({"old": old, "new": new.replace("専有する。」", "持つ。」"), "old_book": "R.md", "new_book": "R.md"}, snaps, {"1.7": "x"})[2]
+    ['(ii) 「専用実施権者は持つ。」が rounds/a.txt#L2-L2 の範囲に無い']
+    >>> de = old.replace("特許法", 'UrhG ["Der Urheber kann aber … verzichten"](rounds/a.txt#L2-L3)')
+    >>> audit_ledger_row({"old": old, "new": de, "old_book": "R.md", "new_book": "R.md"}, {"rounds/a.txt": "x\nDer Urheber kann aber\nunentgeltlich verzichten.\n"}, {"1.7": "x"})[2]
+    []
+    >>> audit_ledger_row({"old": old, "new": de.replace("aber", "nicht"), "old_book": "R.md", "new_book": "R.md"}, {"rounds/a.txt": "x\nDer Urheber kann aber\nunentgeltlich verzichten.\n"}, {"1.7": "x"})[2]
+    ['(ii) 「Der Urheber kann nicht」が rounds/a.txt#L2-L3 の範囲に無い']
+    >>> audit_ledger_row({"old": old, "new": de.replace("#L2-L3", "#L3-L4"), "old_book": "R.md", "new_book": "R.md"}, {"rounds/a.txt": "x\nDer Urheber kann aber\nunentgeltlich verzichten.\nz\n"}, {"1.7": "x"})[2]
+    ['(ii) 「Der Urheber kann aber」は rounds/a.txt#L3-L4 の 1 行前か後にある (link の行がずれている)']
+    >>> audit_ledger_row({"old": old, "new": new.replace("| 1.7 |", "| 1.3・1.7 |"), "old_book": "R.md", "new_book": "R.md"}, snaps, {"1.7": "x"})
+    ('要読み', ['条 + (1.3・)', '一次の法源 +'], ['(iv) 条の欄の 1.3 が 1.6 草案に無い'])
+    >>> audit_ledger_row({"old": old, "new": new.replace("開いている", "閉じた"), "old_book": "R.md", "new_book": "C.md"}, snaps, {"1.7": "x"})[:2]
+    ('型 B', ['一次の法源 +', '状態 + (閉じた) − (開いている)', '冊の移動 R.md → C.md'])
+    """
+    old, new = pair.get("old"), pair.get("new")
+    if old is None or new is None:
+        return "要読み", ["新しい行" if old is None else "消える行"], []
+    co, cn = cells(old), cells(new)
+    changes, bad, kind = [], [], "追記"
+    if len(co) != len(cn):
+        return "要読み", [f"欄の数 {len(co)} → {len(cn)}"], []
+    for i, (a, b) in enumerate(zip(co, cn)):
+        if a == b:
+            continue
+        name = LEDGER_COLS[i] if i < len(LEDGER_COLS) else f"欄 {i + 1}"
+        add, rem = cell_changes(a, b)
+        short = (f" ({add[:40]})" if add and name != "一次の法源" else "") + (f" − ({rem[:40]})" if rem else "")
+        changes.append(f"{name} " + ("+" if add else "") + short)
+        if name == "状態":
+            kind = "型 B"
+        elif (name != "一次の法源" or rem) and kind != "型 B":
+            kind = "要読み"
+        if name == "条":
+            for sec in re.findall(r"(?<![\d.])(\d+\.\d+)", add):
+                if sec not in clause:
+                    bad.append(f"(iv) 条の欄の {sec} が 1.6 草案に無い")
+        if name == "一次の法源" or name == "隙" or name == "案":
+            for name_ in sorted(set(re.findall(r"rounds/[\w.\-]+\.txt", add))):
+                if snapshots.get(name_) is None:
+                    bad.append(f"(i) 写しが main に無い: {name_}")
+            # 行への link の文 ([「…」](rounds/x.txt#L3-L4)・["…"](…)): 引用符と「」を外し、範囲 (±1 行) の中に在るか
+            for m in re.finditer(r"\[([^\]]{4,600})\]\(((rounds/[\w.\-]+\.txt)#L(\d+)(?:-L(\d+))?)\)", add):
+                term, link, snap = m.group(1), m.group(2), m.group(3)
+                if snapshots.get(snap) is None:
+                    continue
+                lines = snapshots[snap].split("\n")
+                a1, a2 = int(m.group(4)), int(m.group(5) or m.group(4))
+                for frag in re.split(r"…|\.\.\.", term.strip("「」")):
+                    frag = frag.strip().strip('"“”„‚\'‘’«»').strip()
+                    if len(frag) < 4:
+                        continue
+                    if bare(frag) not in bare(" ".join(lines[max(0, a1 - 2):a2 + 1])):
+                        bad.append(f"(ii) 「{frag[:40]}」が {link} の範囲に無い")
+                    elif bare(frag) not in bare(" ".join(lines[a1 - 1:a2])):  # ±1 行で当たる: link の行のずれ (12-21 の 9752 の型)
+                        bad.append(f"(ii) 「{frag[:40]}」は {link} の 1 行前か後にある (link の行がずれている)")
+            # link の無い「」: 名指した写しのどれかに在るか
+            for term in re.findall(r"「([^「」]{2,200})」(?!\]\()", add):
+                named = [snapshots[x] for x in re.findall(r"rounds/[\w.\-]+\.txt", add) if snapshots.get(x)]
+                if named and squash(term) not in squash(" ".join(named)):
+                    bad.append(f"(ii) 「{term[:40]}」が名指した写しに無い")
+            texts = " ".join(snapshots[x] or "" for x in re.findall(r"rounds/[\w.\-]+\.txt", add) if x in snapshots)
+            secs = sorted(set(re.findall(r"§(\d+\.\d+)", add)) | set(re.findall(r"(?<![\d.])(\d+\.\d+)", cn[2])))
+            hay = bare(" ".join(clause.get(x, "") for x in secs) + " " + texts + " " + corpus)
+            for word in italics(add):
+                if bare(word) not in hay:
+                    bad.append(f"(iv) *{word[:40]}* が条の本文にも写しにも 1.4〜1.6 の本文にも無い")
+    if pair.get("old_book") != pair.get("new_book"):
+        changes.append(f"冊の移動 {pair.get('old_book')} → {pair.get('new_book')}")
+        kind = "型 B" if kind == "型 B" else "要読み"
+    return kind, changes, bad
+
+
+def ledger_main(prs: list[int]) -> int:
+    sys.path.insert(0, str(Path(__file__).parent))
+    from moved_clauses import clauses
+    git("fetch", "-q", "origin", "main")
+    draft = git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt")
+    clause = clauses(draft)
+    corpus = squash(" ".join(git("show", f"origin/main:LICENSES/{n}") for n in ("ACD-1.4.txt", "ACD-1.5.txt")) + " " + draft)
+    print("| PR | LH | 冊 | 種類 | 変えた欄 | 照らし |\n| :-- | :-- | :-- | :-- | :-- | :-- |")
+    any_bad, reasons = False, []
+    for n in prs:
+        git("fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/remotes/pr/{n}")
+        diff = git("diff", f"origin/main...refs/remotes/pr/{n}", "--", "LICENSES/")
+        pairs = ledger_pairs(diff)
+        if not pairs:
+            print(f"| {n} | - | - | 読めない | 台帳の行が無い | - |")
+            any_bad = True
+            continue
+        for lh, pair in sorted(pairs.items()):
+            names = set(re.findall(r"rounds/[\w.\-]+\.txt", pair.get("new", "")))
+            snaps = {}
+            for name in names:
+                t = subprocess.run(["git", "show", f"origin/main:LICENSES/{name}"], capture_output=True, text=True, cwd=ROOT)
+                if t.returncode:
+                    t2 = subprocess.run(["git", "show", f"refs/remotes/pr/{n}:LICENSES/{name}"], capture_output=True, text=True, cwd=ROOT)
+                    snaps[name] = t2.stdout if t2.returncode == 0 else None
+                else:
+                    snaps[name] = t.stdout
+            kind, changes, bad = audit_ledger_row(pair, snaps, clause, corpus)
+            any_bad |= bool(bad) or kind != "追記"
+            book = pair.get("new_book") or pair.get("old_book")
+            print(f"| {n} | {lh} | {book} | {kind} | {'; '.join(changes)} | {'OK' if not bad else 'NG ' + str(len(bad))} |")
+            reasons += [f"{n} {lh}: {b}" for b in bad]
+    if reasons:
+        print("\n# NG の理由\n" + "\n".join(f"- {r}" for r in reasons))
+    return 1 if any_bad else 0
+
+
 def git(*a: str) -> str:
     return subprocess.run(["git", *a], capture_output=True, text=True, cwd=ROOT).stdout
 
@@ -181,6 +352,8 @@ def main(argv: list[str]) -> int:
         r = doctest.testmod()
         print(f"audit-ai-law-rows self-test: {r.attempted - r.failed} passed / {r.attempted}")
         return 1 if r.failed else 0
+    if argv[:1] == ["--ledger"] and len(argv) > 1:
+        return ledger_main([int(x) for x in argv[1:]])
     if not argv or argv[0].startswith("-"):
         print(__doc__)
         return 2
