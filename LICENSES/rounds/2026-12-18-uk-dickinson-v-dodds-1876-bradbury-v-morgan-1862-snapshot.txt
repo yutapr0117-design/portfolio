@@ -1,0 +1,24 @@
+Source: https://digest.law/contract-law/formation-and-enforceability/mutual-assent/offer-and-acceptance/termination-of-offers/revocation-by-inconsistent-act/sources/1894-dickinson-v-dodds-1874-d-94-1876-2-ch-d-463/ (retained-source reproduction of the Law Reports text of Dickinson v. Dodds; read 2026-12-18 14:25 UTC) and https://vlex.co.uk/vid/bradbury-and-others-v-803786113 (English Reports text of Bradbury v. Morgan, headnote; read as displayed 2026-12-18 14:25 UTC)
+Law: Dickinson v. Dodds (1876) 2 Ch. D. 463 (Court of Appeal); Bradbury v. Morgan (1862) 1 H. & C. 249; 158 ER 877 (Court of Exchequer)
+Articles: Dickinson - judgments of James L.J. and Mellish L.J. (3 passages); Bradbury - headnote and Bramwell B. (2 passages)
+Retrieved: 2026-12-18 14:25 UTC by Muse, from the reproductions named above; the James L.J. passage was also read as quoted at https://law.justia.com/cases/foreign/united-kingdom/2-ch-div-463-1876.html
+Form: NOT A BYTE COPY of the Law Reports or English Reports volumes. Passages are the reproduced text (line breaks joined); the printed volumes were not opened. Re-check against the reports before relying on it.
+Body-SHA256: 1251464db0a4398ca3e1026eb5c0bba08daa0012a85c923ebcb28b13d9b22a6f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Section 4.2 (offer; LH-88)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Dickinson v. Dodds (1876) 2 Ch. D. 463, 476, James L.J. =====
+"But it is clear settled law, on one of the clearest principles of law, that this promise, being a mere nudum pactum, was not binding, and that at any moment before a complete acceptance by Dickinson of the offer, Dodds was as free as Dickinson himself."
+===== Dickinson v. Dodds (1876) 2 Ch. D. 463, 476, James L.J. =====
+"It appears to me that there is neither principle nor authority for the proposition that there must be an express and actual withdrawal of the offer, or what is called a retractation. It must, to constitute a contract, appear that the two minds were at one, at the same moment of time, that is, that there was an offer continuing up to the time of the acceptance. If there was not such a continuing offer, then the acceptance comes to nothing."
+===== Dickinson v. Dodds (1876) 2 Ch. D. 463, Mellish L.J. =====
+"It is admitted law that, if a man who makes an offer dies, the offer cannot be accepted after he is dead, and parting with the property has very much the same effect as the death of the owner, for it makes the performance of the offer impossible. I am clearly of opinion that, just as when a man who has made an offer dies before it is accepted it is impossible that it can then be accepted, so when once the person to whom the offer was made knows that the property has been sold to some one else, it is too late for him to accept the offer."
+===== Bradbury v. Morgan (1862) 1 H. & C. 249, 158 ER 877, headnote =====
+"Guarantie as follows:- 'I request you will give credit in the usual way of your business to L., and in consideration of your doing so I hereby engage to guarantee the regular payment of the running balance of his account with you, until I give you notice to the contrary, to the extent of 100l. sterling.' Held, that the guarantie was not a bare authority, but a contract, and therefore the executor of the guarantor was liable for goods supplied after his death."
+===== Bradbury v. Morgan (1862) 1 H. & C. 252, Bramwell B. (as reproduced in the English Reports text) =====
+"the executor must give some timely notice in order to put an end to the contract."
+（注）取り出し: Dickinson は retained-source 頁（digest.law）と Justia の Law Reports 再録を 2026-12-18 14:25 UTC に開いて読み、Mellish L.J. の死亡の段は両再録で一致した。Bradbury の headnote は vLex の English Reports 表示で読み、Bramwell B. の一文は同じ判決の再録（Scribd 文書 553418467）の表示で読んだ。Bradbury の headnote の編集注は "Dissented from, Harriss v. Fawcett, 1873, L. R. 15 Eq. 313" と記す —— 保証の線は後に分かれた、と射程を書くこと。
+（注）読み（LH-88・ACD 4.2 への当てはめ）: 不利な側 —— Mellish L.J. の段は、申込者の死亡後は承諾できないことを "admitted law" とする（ただし本件自体は第三者からの撤回通知の事件で、死亡は類推として述べられた dictum である）。James L.J. の段は Routledge の約因の線を強める。有利な側 —— Bradbury は、文書が単なる権限・申込みではなく契約・引受けである場合は、死亡だけでは終わらず、終了には executor からの適時の通知が要り、死亡を知らずに死亡後も供給した相手方に対して executor が責任を負うとした。ACD の献呈は 7.2 で承継人を縛る引受けの形を持ち、Bradbury の「契約か単なる権限か」の区別が英国側の当てはめの軸になる。もっとも Bradbury は継続保証の事件で、Harriss v. Fawcett の不同意もあり、著作権の公衆許諾への直接の判断ではない —— その射程を超えて書かない。
+（注）取得時刻: 2026-12-18 14:25 UTC。
