@@ -1,0 +1,27 @@
+Source: OSI license-discuss public archive, 2020-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-21)
+Source-copy-mtimes-UTC: license-discuss-2020-February.txt=2026-10-24T12:26:37Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Moderator Notice"
+Selected-subjects: ["Moderator Notice"]
+Senders: Moderators
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From moderator at opensource.org  Wed Feb 26 23:23:13 2020
+From: moderator at opensource.org (Moderators)
+Date: Wed, 26 Feb 2020 23:23:13 +0000
+Subject: [License-discuss] Moderator Notice
+Message-ID: <CANDKxoV15tHg8wAOYY-spyh9Dee6JCfLTGXHbtbF2+AdY68z0w@mail.gmail.com>
+
+The OSI Board is aware that some offensive emails have been sent to this
+list. The OSI does not tolerate deliberately divisive or disrespectful
+messages from any quarter. We have already taken moderation actions to this
+effect and we will apply further sanctions if necessary.
+
+To review OSI's policies in this area, please see
+https://opensource.org/codeofconduct
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20200226/47dc934f/attachment.html>
+

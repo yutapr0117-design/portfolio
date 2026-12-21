@@ -71,6 +71,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Piana 氏の 1 通・出力を支配する条件は著作権の届く所を越えて行き過ぎ・2025-05-16）** | `2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt` |
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Chestek 氏の 1 通・米国法は契約の成立を寛く認めうる・2025-05-18）** | `2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
+| 2023-11 | `license-discuss` | **観測（license-discuss 2023-11 から 1 通・Moderators）** | `2023-11-license-discuss-moderators-conduct-reminder-official-positions-observed.txt` |
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
 | 2024-02 | `license-review` | **観測（license-review 2024-02 の Zeppelin から 1 通・Chestek 氏 2024-02-25・contribution が定義されていない）** | `2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt` |
@@ -415,6 +416,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-10 | `license-review` | **観測（Anti-IP License から Smith 氏の 1 通・source code と OSD 2）** | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` |
 | 2020-11 | `license-review` | **観測（CERN-OHL v2 から Berkus 氏の 1 通・別の分野向けの語をソフトウェアに当てる難しさ・2020-11-19）** | `2020-11-license-review-cern-ohl-berkus-meant-for-hardware-can-use-software-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（委員長の Chestek 氏の 1 通・書いた本人が説明し、代理人はうまくいかなかった、直す意思が要る）** | `2020-02-license-discuss-authors-explain-not-proxies-observed.txt` |
+| 2020-02 | `license-discuss` | **観測（license-discuss 2020-02 から 1 通・Moderators）** | `2020-02-license-discuss-moderators-notice-board-aware-observed.txt` |
 | 2021-09-12 | `license-review`（観測）| **委員会の Jam の勧告と Rationale Document → 観測保存** | *"to date, OSI has not used the number of projects adopting a license as a factor in deciding whether a license can be approved"*（`board-decisions.md` §2d）|
 | 2021-09 | `license-discuss` | **観測（Crane 氏の 1 通・AFL の文言は REUSE と SPDX の識別子での使用を妨げる）** | `2021-09-license-discuss-afl-reuse-crane-observed.txt` |
 | 2021-01-09 | `license-review`（観測）| **委員会の CERN-OHL の勧告と Rationale Document → 観測保存（抜粋）** | *"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。審査対象の基準である（`board-decisions.md` §2e）。本文の Exhibit A（ライセンス全文）は省いた |
