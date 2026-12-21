@@ -1,0 +1,46 @@
+---
+file: docs/architecture/acd-1.7-trials/098-version-reuse.md
+audience: ai, human (起草者), 監査人, 第三者全般
+last-updated: 2026-12-21
+canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/FROZEN.md / .github/scripts/measure_trial_book.py
+---
+
+# docs/architecture/acd-1.7-trials/098-version-reuse.md
+
+## What
+
+ACD 1.7 の試案 098。比較元は 1.6 草案 §10.5。「過去の管理者の版番号と草案の例外を区別する」ための英文と判定例を収める。
+
+## Why
+
+番号だけが同じで識別子が異なるときに、二つを組として比べるか個別に比べるかを決める必要がある。
+
+## How (usage)
+
+リポジトリのルートで実行する。
+
+```sh
+python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/098-version-reuse.md --version 1.6 --select 98
+```
+
+## Constraints
+
+適用中の許諾と提出先は `LICENSES/FROZEN.md` で確認する。試案の番号は共同の試作台帳の番号と独立している。
+
+## Change impact
+
+単独適用での語数差は -2。比較元または置換を変えたら、語数と文の長さ、条の参照、台帳の引用、テストの照合箇所を再計測する。
+
+## Audience-specific notes
+
+### For AI agents
+
+前後の英文を同じ条に一度だけ適用する。採用候補の組合せは同時に測り直す。
+
+### For human engineers
+
+前任者の公開済み確定版を同じ番号・識別子で置き換えられない。
+
+### For third parties
+
+草案と明記した版を確定版にする際の番号利用は残す。 この試案を承認済みの条文として扱わない。
