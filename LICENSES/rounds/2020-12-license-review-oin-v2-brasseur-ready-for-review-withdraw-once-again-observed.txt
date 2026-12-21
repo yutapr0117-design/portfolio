@@ -1,0 +1,66 @@
+Source: OSI license-review public archive, 2020-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-21)
+Source-copy-mtimes-UTC: license-review-2020-December.txt=2026-10-24T12:26:48Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Approval: Open Innovation License v2.0"
+Selected-subjects: ["Approval: Open Innovation License v2.0"]
+Senders: Vicky) Brasseur
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From osi-lists at vmbrasseur.com  Mon Dec 28 23:03:57 2020
+From: osi-lists at vmbrasseur.com (VM (Vicky) Brasseur)
+Date: Mon, 28 Dec 2020 15:03:57 -0800
+Subject: [License-review] Approval: Open Innovation License v2.0
+In-Reply-To: <CAHgfts+fYksMR0WMX=JAKwixzKQchS2Q=HaVUXt_MKY_0hKLLg@mail.gmail.com>
+References: <CAHgftsJ3c7qL4bdi0e06aqBCaUrohmMJRwydaKbbtQOkpYyAwg@mail.gmail.com>
+ <CAHgftsJ3pA=L6v-EKg9aTodDG6XR1yP0hYAaMj69Q+_HspPVpw@mail.gmail.com>
+ <058a01d6dd66$b7202c30$25608490$@lexpan.law>
+ <CAHgftsJJaHfT5G4UQ3qv4stC51W0gh3yZt=_jcQHJ-DwaTSuSQ@mail.gmail.com>
+ <05e201d6dd67$dd7dfdc0$9879f940$@lexpan.law>
+ <CAHgftsKERO3dFG1mA46zzLOWuFoo8n1EzP=_sCxy3FXu4UvU6w@mail.gmail.com>
+ <061701d6dd68$df996e40$9ecc4ac0$@lexpan.law>
+ <CAHgftsLQqgE9=Go8oMey3eoW4nKXBmwA4dAh9PdOaCOsv1wmrg@mail.gmail.com>
+ <CAHgftsJ1oouFdhmFtx-42YrvcVwJ5Jc=bXyFMLsKxXYjEurdaw@mail.gmail.com>
+ <069201d6dd6a$84137d70$8c3a7850$@lexpan.law>
+ <CAHgfts+fYksMR0WMX=JAKwixzKQchS2Q=HaVUXt_MKY_0hKLLg@mail.gmail.com>
+Message-ID: <1e30d04c-abbf-258b-b19a-ae447008bd5d@vmbrasseur.com>
+
+Hello, Andrew.
+
+This mailing list is for reviewing licenses for OSI approval. It's not 
+for providing free legal advice or otherwise discussing the theories of 
+licensing.
+
+This means that the expectation is that any license submitted here will 
+already have been reviewed by qualified legal counsel and will be ready 
+for review for OSI approval.
+
+It appears this license has not been reviewed by qualified legal counsel 
+yet and is not ready to be reviewed by the OSI.
+
+I encourage you to withdraw the license once again and wait to resubmit 
+it until after you have taken the advice of the list members (a 
+membership that includes many well-respected and knowledgeable 
+intellectual property lawyers, several of whom have repeatedly expressed 
+concern over the wording of this license) and have redrafted it with the 
+assistance of qualified legal counsel expressly hired for that purpose.
+
+--V
+
+Andrew Nassief wrote on 28/12/20 14:44:
+> I am looking for feedback outside of the realm of go hire somebody. 
+> Anyways for what it's worth, thank you for the help.
+> Best regards, Andrew
+> 
+> 
+> 
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> 
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+> 
+
+

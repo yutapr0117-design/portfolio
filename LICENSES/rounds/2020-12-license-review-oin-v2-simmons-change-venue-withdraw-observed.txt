@@ -1,0 +1,60 @@
+Source: OSI license-review public archive, 2020-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-21)
+Source-copy-mtimes-UTC: license-review-2020-December.txt=2026-10-24T12:26:48Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Approval: Open Innovation License v2.0"
+Selected-subjects: ["Approval: Open Innovation License v2.0"]
+Senders: Joshua R. Simmons
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh.simmons at opensource.org  Tue Dec 29 02:18:57 2020
+From: josh.simmons at opensource.org (Joshua R. Simmons)
+Date: Mon, 28 Dec 2020 18:18:57 -0800
+Subject: [License-review] Approval: Open Innovation License v2.0
+In-Reply-To: <CAHgftsJGgsrKo0YWUxCfWiMwgRoOxNxx5SoOj-Fvyzs6230KBQ@mail.gmail.com>
+References: <CAHgftsJ3c7qL4bdi0e06aqBCaUrohmMJRwydaKbbtQOkpYyAwg@mail.gmail.com>
+ <CAHgftsJ3pA=L6v-EKg9aTodDG6XR1yP0hYAaMj69Q+_HspPVpw@mail.gmail.com>
+ <058a01d6dd66$b7202c30$25608490$@lexpan.law>
+ <CAHgftsJJaHfT5G4UQ3qv4stC51W0gh3yZt=_jcQHJ-DwaTSuSQ@mail.gmail.com>
+ <05e201d6dd67$dd7dfdc0$9879f940$@lexpan.law>
+ <CAHgftsKERO3dFG1mA46zzLOWuFoo8n1EzP=_sCxy3FXu4UvU6w@mail.gmail.com>
+ <061701d6dd68$df996e40$9ecc4ac0$@lexpan.law>
+ <CAHgftsLQqgE9=Go8oMey3eoW4nKXBmwA4dAh9PdOaCOsv1wmrg@mail.gmail.com>
+ <CAHgftsJ1oouFdhmFtx-42YrvcVwJ5Jc=bXyFMLsKxXYjEurdaw@mail.gmail.com>
+ <069201d6dd6a$84137d70$8c3a7850$@lexpan.law>
+ <CAHgfts+fYksMR0WMX=JAKwixzKQchS2Q=HaVUXt_MKY_0hKLLg@mail.gmail.com>
+ <1e30d04c-abbf-258b-b19a-ae447008bd5d@vmbrasseur.com>
+ <CAHgftsLQVaqK8GzW+b+R597isfyjCC6JAk3MTqLBODKfBFv_bQ@mail.gmail.com>
+ <CAMn5X_AkOMP=ZON_=tFH1x+sE6VwHwgeGTs6PT=RYu3n1m1+OQ@mail.gmail.com>
+ <CAHgftsJKPLphLrQe3gGpT9BBYH7HzjeOXU=wec0K42xbOTc0sw@mail.gmail.com>
+ <Pine.BSM.4.64L.2012290109160.20172@herc.mirbsd.org>
+ <CAHgftsKbD1C53e6Jm1QyzMkiVECqmmgikbPsyMk+-AXKUPSygA@mail.gmail.com>
+ <CAHgftsJGgsrKo0YWUxCfWiMwgRoOxNxx5SoOj-Fvyzs6230KBQ@mail.gmail.com>
+Message-ID: <CAMn5X_DW-o2=NtwtXhrZxMnUYfvO9zxGRxTfn8wP8C4fxPLywA@mail.gmail.com>
+
+Andrew, respectfully, you've been asked politely to change venue, and it's
+been recommended that you seek expert advice and withdraw the license in
+the meantime.
+
+People have been extremely generous with their time.
+
+At this point, your engagement here is beginning to veer into territory
+that our Code of Conduct explicitly discourages. Namely, the guidance under
+the heading "Respect time and attention" here:
+https://opensource.org/codeofconduct
+
+Please read our Code of Conduct, take the advice you've been given, and
+give this list a rest. Expect moderation if you can't respect the venue.
+
+Thanks,
+Josh
+
+Josh Simmons (he/him), President, Open Source Initiative
+@joshsimmons | josh.simmons at opensource.org | 1-707-600-6098 | bluesomewhere
+on Freenode
+ad astra per aspera ?
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20201228/258b0851/attachment.html>
+
