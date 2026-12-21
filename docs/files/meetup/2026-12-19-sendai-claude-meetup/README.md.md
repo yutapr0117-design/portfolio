@@ -1,7 +1,7 @@
 ---
 file: meetup/2026-12-19-sendai-claude-meetup/README.md
 audience: ai, human (新卒), 監査人, 採用担当, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-21
 canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-meetup/LT-meetup-20261219-fullvideo.ja.srt
 ---
 
@@ -10,7 +10,7 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 ## What
 
 2026-12-19 の仙台 Claude Meetup で行ったライトニングトーク（5 つの AI セッションが会話しながら連携して自走する仕組み）の資料の入口。
-同じフォルダの日本語字幕、Releases（タグ `meetup-20261219`）で配る予定のスライドと全体動画の SHA-256、発表の言い方とリポジトリの記録の違いの注、当日の自己紹介の文を持つ。
+同じフォルダの日本語字幕、Releases（タグ `meetup-20261219`）で配布しているスライドと全体動画の SHA-256、発表の言い方とリポジトリの記録の違いの注、当日の自己紹介の文を持つ。
 
 ## Why
 
@@ -30,7 +30,7 @@ canonical-ref: CLAUDE.md §7（5 人体制） / meetup/2026-12-19-sendai-claude-
 
 ## Change impact
 
-- 配布物を Releases に置いたら、本文の「準備中」と SHA-256 の表を実物に当てて直す。
+- 配布物は2026-12-20に Releases（タグ `meetup-20261219`）へ置き、本文の案内は「配布しています」へ更新した。SHA-256 の表は確定版と一致を確認済み。
 - 「発表の言い方とリポジトリの記録の違い」の注は、5 人の合議（issue #9224）の条件 (a)(b)(d) で足した。条件 (c) の照らし（Muse・スライドの全 15 枚）で、スライドの 2 枚目と 13 枚目にも同じ通数が、2 枚目にも同じ向きの出自の文があると分かったので、注をスライドにも当てた。拒否の通数の出所が示されたら、注と `LICENSES/` の記録（against #136・`ACD-OSI-BOTTLENECKS-POSTING.md`）を同じ PR で直す。
 - ファイルを足す・消すときは、この写し（`docs/files/<path>.md`）も同じ commit で足す・消す（Check 108・413）。
 
