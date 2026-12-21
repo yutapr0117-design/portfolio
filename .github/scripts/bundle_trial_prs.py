@@ -8,8 +8,10 @@ README を作り、自己申告の数を measure_trial_book.py で照らした�
 統合が束を指すコメントで閉じる。
 
 やること (作業ツリーは HEAD が origin/main の上の新しい branch であること):
-  1. 各 PR の head を `refs/remotes/pr/<N>` へ fetch し、差の file が全部 dir の中かを見る (外を触る PR は飛ばして名指す)。
-  2. 差の commit を cherry-pick する (作者を保つ)。止まったら abort して名指し、その PR を飛ばす。
+  1. 各 PR の head を `refs/remotes/pr/<N>` へ fetch し、差の file が全部 dir の中かその docs/files の写しかを見る (外を触る PR は
+     飛ばして名指す・12-21 の 2 本目から Codex は写しも自分で足す)。
+  2. 差の commit を PR ごとに 1 commit へまとめて cherry-pick する (作者・本文は PR の最初の commit を -C で保つ・束が GitHub の
+     rebase の上限 90 commit を超えないため)。止まったら abort して名指し、その PR を飛ばす。
   3. dir の README と、dir の全 file の docs/files の写し (無いものだけ) を作り、1 つの commit にする。
   4. 各 file の自己申告 (「単独で N 語」「45 語超の文は N、最長 N 語」) と、measure_trial_book.py の `--select <file の節>` の値を並べた
      表を stdout に出す (束の PR の本文に貼る)。「どの形の数か」の列は、file の節 (「## N.」) の全部の組を当てた値であることを書く。
@@ -17,6 +19,8 @@ README を作り、自己申告の数を measure_trial_book.py で照らした�
     python3 .github/scripts/bundle_trial_prs.py 9329 9331 9333          # PR を名指す
     python3 .github/scripts/bundle_trial_prs.py --open                  # 開いている PR のうち差が dir の中だけのものを全部
     python3 .github/scripts/bundle_trial_prs.py --self-test             # 自己申告の読み取りの対照
+    python3 .github/scripts/bundle_trial_prs.py 9418 --side 9538=COMPARISON.md --note 9538='組 B は …'
+        # dir の README.md を作る PR (比較表など) は、名を変えて byte のまま置く (README は道具の 1 本に保つ・2026-12-21 本文と統合)
 
 限り (逆側): 自己申告の読み取りは Codex の書き方 (12-21 の形) に合わせた正規表現で、書き方が変われば「読めない」と出す (黙って
 一致としない)。道具の値は 1.6 草案に当てたもので、1.7 の全数の表を作る時に 1.7 の草案で測り直す。中身 (効果が同じか) は見ない。
@@ -61,6 +65,10 @@ def tool_report(out: str) -> tuple[int, int, int] | None:
     return tuple(int(x) for x in m.groups()[3:]) if m else None
 
 
+def git_bytes(*a: str) -> bytes:
+    return subprocess.run(["git", *a], capture_output=True, check=True, cwd=ROOT).stdout
+
+
 def git(*a: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=check)
 
@@ -69,7 +77,42 @@ def open_prs() -> list[int]:
     out = subprocess.run(["gh", "pr", "list", "--state", "open", "--limit", "200", "--json", "number,files"],
                          capture_output=True, text=True, check=True, cwd=ROOT).stdout
     return sorted(p["number"] for p in json.loads(out)
-                  if p["files"] and all(f["path"].startswith(D + "/") for f in p["files"]))
+                  if p["files"] and all(in_scope(f["path"]) for f in p["files"]))
+
+
+def in_scope(path: str) -> bool:
+    """束が受け入れる path: dir の中か、その docs/files の写し。
+
+    >>> in_scope("docs/architecture/acd-1.7-trials/046-counteroffer.md")
+    True
+    >>> in_scope("docs/files/docs/architecture/acd-1.7-trials/046-counteroffer.md.md")
+    True
+    >>> in_scope("docs/files/docs/architecture/acd-1.7-trials-x/a.md.md"), in_scope("LICENSES/ACD-1.6-DRAFT.txt")
+    (False, False)
+    """
+    return path.startswith(D + "/") or path.startswith("docs/files/" + D + "/")
+
+
+DISCLAIMER = ("OpenAI Codex が生成した未採用の比較案で、人も法律家も起草していない。提出する本文 (どの版の ACD) の一部ではなく、"
+              "1.7 は確定していない。議題 137 で形を変えずに材料として受けた。採否は 1.7 の作業場が議題 136 の物差しで決める。")
+
+
+def ensure_disclaimer(text: str) -> str:
+    r"""Codex が自分で足した写しに、議題 137 の条件の文 (未採用・起草者・提出の外) が無ければ「## Why」の頭に差し込む。
+
+    >>> t = "# x\n\n## What\n\nA\n\n## Why\n\nB\n"
+    >>> ensure_disclaimer(t).split("## Why\n\n")[1].startswith("OpenAI Codex が生成した未採用の比較案")
+    True
+    >>> ensure_disclaimer(ensure_disclaimer(t)) == ensure_disclaimer(t)
+    True
+    >>> "未採用の比較案" in ensure_disclaimer("# x\n\n## What\n\nA\n")
+    True
+    """
+    if "未採用の比較案" in text:
+        return text
+    if "\n## Why\n\n" in text:
+        return text.replace("\n## Why\n\n", "\n## Why\n\n" + DISCLAIMER + "\n\n", 1)
+    return text.rstrip("\n") + "\n\n" + DISCLAIMER + "\n"
 
 
 def mirror_text(src: str, what: str, date: str) -> str:
@@ -109,8 +152,27 @@ OpenAI Codex が生成した未採用の比較案で、人も法律家も起草�
 """
 
 
-def readme_text(rows: list[tuple[str, str, str]], date: str) -> str:
+def parse_args(argv: list[str]) -> tuple[list[str], dict[int, str], dict[int, str]]:
+    """PR の番号 (か --open) と、--side N=名・--note N=句 を分ける。
+
+    >>> parse_args(["9418", "--side", "9538=COMPARISON.md", "--note", "9538=組 B は割れを含む", "9421"])
+    (['9418', '9421'], {9538: 'COMPARISON.md'}, {9538: '組 B は割れを含む'})
+    """
+    rest, side, note, i = [], {}, {}, 0
+    while i < len(argv):
+        if argv[i] in ("--side", "--note"):
+            n, _, v = argv[i + 1].partition("=")
+            (side if argv[i] == "--side" else note)[int(n)] = v
+            i += 2
+        else:
+            rest.append(argv[i])
+            i += 1
+    return rest, side, note
+
+
+def readme_text(rows: list[tuple[str, str, str]], date: str, sides: list[str] = ()) -> str:
     table = "\n".join(f"| {name} | {title} | {src} |" for name, title, src in rows)
+    side = "".join(f"\n{line}\n" for line in sides)
     return f"""# acd-1.7-trials —— OpenAI Codex の未採用の比較案
 
 **この dir の file は、OpenAI Codex が生成した未採用の比較案である。人も法律家も起草しておらず、提出する本文 (どの版の ACD) の一部でもない。1.7 は確定していない。** 名の「1.7」は作業場の名ではない —— 1.7 の作業場は、1.6 の門の読み (2026-12-25 以後) の後に開く (議題 136)。
@@ -118,7 +180,7 @@ def readme_text(rows: list[tuple[str, str, str]], date: str) -> str:
 受け方は議題 137 (`LICENSES/ACD-1.6-CHANGELIST-4.md` の合議の記録): Codex の PR の file を形を変えずに受け、採否は 1.7 の作業場が議題 136 の物差しで決める —— 同じ効果で短くする案と、台帳の開いた行 (LH) か 1.6 の門の HIGH を閉じる案だけを 1.7 の候補にし、効果を足す案は既定で 1.8 の全数の表へ送る。1.7 の GATE-PIN の時点で main に在る file までを 1.7 の材料にし、後から来たものは 1.8 の材料にする。各 file の自己申告の数は 1.6 草案に当てた値で、1.7 の全数の表を作る時に機械層が測り直す。
 
 束ねる道具は `.github/scripts/bundle_trial_prs.py` (元の PR の commit を作者ごと取り込み、docs/files の写しとこの README を作る)。
-
+{side}
 | file | 題 | 出所 |
 | :-- | :-- | :-- |
 {table}
@@ -142,7 +204,9 @@ def main(argv: list[str]) -> int:
         return 1 if r.failed else 0
     import datetime
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    argv, side, note = parse_args(argv)
     prs = open_prs() if argv == ["--open"] else [int(x) for x in argv]
+    prs += [n for n in side if n not in prs]
     if not prs:
         print("STOP: 束ねる PR が無い")
         return 2
@@ -152,21 +216,46 @@ def main(argv: list[str]) -> int:
     taken, skipped = [], []
     for n in prs:
         git("fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/remotes/pr/{n}")
+        if n in side:
+            # dir の README.md を作る PR: 中身を byte のまま side[n] へ置き、PR の最初の commit の作者・本文で 1 commit にする
+            target = ROOT / D / side[n]
+            target.write_bytes(git_bytes("show", f"refs/remotes/pr/{n}:{D}/README.md"))
+            first = git("rev-list", "--reverse", f"HEAD..refs/remotes/pr/{n}").stdout.split()[0]
+            git("add", str(target.relative_to(ROOT)))
+            git("commit", "-q", "-C", first)
+            taken.append((n, [str(target.relative_to(ROOT))]))
+            continue
         files = git("diff", "--name-only", f"HEAD...refs/remotes/pr/{n}").stdout.split()
-        if not files or not all(f.startswith(D + "/") for f in files):
+        if not files or not all(in_scope(f) for f in files):
             skipped.append((n, f"dir の外を触る / 差が無い: {files[:4]}"))
             continue
         commits = git("rev-list", "--reverse", f"HEAD..refs/remotes/pr/{n}").stdout.split()
-        r = git("cherry-pick", "--allow-empty", *commits, check=False)
+        # PR ごとに 1 commit にする (作者・日付・本文は PR の最初の commit —— 試案そのものを名乗る —— を -C で保つ)。12-21 の 2 本目は 58 本 × 2 commit で
+        #   118 になり、GitHub の rebase merge の上限 (90) を超えた。元の commit の列は元の PR (閉じても残る) が持つ
+        r = git("cherry-pick", "--no-commit", *commits, check=False)
         if r.returncode:
             git("cherry-pick", "--abort", check=False)
+            git("reset", "-q", "--merge", check=False)
             skipped.append((n, f"cherry-pick が止まった: {r.stderr.strip()[:120]}"))
             continue
+        git("commit", "-q", "--allow-empty", "-C", commits[0])
         taken.append((n, files))
     rows, measured = [], []
     src_of = {f: f"PR {n}" for n, fs in taken for f in fs}
+    side_names = set(side.values()) | {p.name for p in (ROOT / D).glob("*.md") if not re.match(r"\d", p.name)}
+    side_lines = []
     for p in sorted((ROOT / D).glob("*.md")):
         if p.name == "README.md":
+            continue
+        if p.name in side_names:  # 比較表など (番号の無い file): 一覧の表でなく README の上の段で link し、自己申告の照らしに入れない
+            rel = str(p.relative_to(ROOT))
+            n = next((k for k, v in side.items() if v == p.name), None)
+            m = ROOT / "docs" / "files" / (rel + ".md")
+            if not m.exists():
+                m.write_text(mirror_text(rel, f"Codex の比較表 (元の名は {D}/README.md・PR {n})。各案の file と同じ節の形 (「## N.」) を byte のまま持つ。"
+                                         if n else "Codex の比較表。", date), encoding="utf-8")
+            side_lines.append(f"- [`{p.name}`]({p.name}) —— Codex の比較表を byte のまま置いた" + (f" (元の名は README.md・PR {n})" if n else "")
+                              + (f"。{note[n]}" if n in note else "") + "。採否の物差しは下の各案と同じ。")
             continue
         rel = str(p.relative_to(ROOT))
         text = p.read_text(encoding="utf-8")
@@ -176,13 +265,17 @@ def main(argv: list[str]) -> int:
         if not m.exists():
             m.parent.mkdir(parents=True, exist_ok=True)
             m.write_text(mirror_text(rel, f"Codex の比較案「{title}」({src_of.get(rel, '前の束')})。", date), encoding="utf-8")
+        elif str(m.relative_to(ROOT)) in src_of:  # Codex が足した写し: 中身は保ち、議題 137 の条件の文だけを足す
+            body = m.read_text(encoding="utf-8")
+            if ensure_disclaimer(body) != body:
+                m.write_text(ensure_disclaimer(body), encoding="utf-8")
         if rel in src_of:
             sec = re.search(r"(?m)^## (\d+)\. ", text)  # 節の番号は file の番号 (043 は「## 43.」) —— 1 とは限らない
             out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/measure_trial_book.py"), rel, "--version", "1.6",
                                   "--select", sec.group(1) if sec else "1"], capture_output=True, text=True, cwd=ROOT)
             measured.append((p.name, self_report(text), tool_report(out.stdout + out.stderr)))
     readme = ROOT / D / "README.md"
-    readme.write_text(readme_text(rows, date), encoding="utf-8")
+    readme.write_text(readme_text(rows, date, side_lines), encoding="utf-8")
     rm = ROOT / "docs" / "files" / (D + "/README.md.md")
     if not rm.exists():
         rm.write_text(mirror_text(f"{D}/README.md", "Codex の 1.7 向けの比較案の dir の入口。未採用であること・受け方 (議題 137)・file の一覧を書く。",
