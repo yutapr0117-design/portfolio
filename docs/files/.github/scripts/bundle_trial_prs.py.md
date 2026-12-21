@@ -17,7 +17,7 @@ Codex は 12-21 に 30 本超の比較案を 1 本 1 PR で送り、どれも do
 
 ## How
 
-`python3 .github/scripts/bundle_trial_prs.py --open` (開いている PR のうち差が dir の中だけのもの全部) か、PR の番号を並べる。作業ツリーは origin/main の上の新しい branch で、汚れていないこと。dir の外を触る PR と cherry-pick が止まる PR は飛ばして名指す。`--self-test` は自己申告と道具の出力の読み取りの doctest。
+`python3 .github/scripts/bundle_trial_prs.py --open` (開いている PR のうち差が dir の中かその docs/files の写しだけのもの全部・Codex が足した写しは中身を保ち、議題 137 の条件の文「未採用の比較案…」が無ければ「## Why」の頭に足す) か、PR の番号を並べる。作業ツリーは origin/main の上の新しい branch で、汚れていないこと。dir の外を触る PR と cherry-pick が止まる PR は飛ばして名指す。`--self-test` は自己申告と道具の出力の読み取りの doctest。
 
 ## Constraints
 
