@@ -2,7 +2,7 @@
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
 last-updated: 2026-12-18
-canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・1.4 を少ない語で書き直した版・本申請には後の 1.6 か 1.7) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
+canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・1.4 を少ない語で書き直した版・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
 # LICENSES/ — 何がどこにあるか
@@ -10,7 +10,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 > **Reviewing the licence and cannot read Japanese?** Start at
 > **[`REVIEWERS.md`](REVIEWERS.md)** — it is in English, states the submission status, says which
 > documents are already in English, and gives the commands to verify every claim made here.
-> This repository applies [`ACD-1.5.txt`](ACD-1.5.txt), which rewrites ACD-1.4 in fewer words. The version to be submitted will be a later version that builds on it (1.6 or 1.7); until then [`ACD-1.4.txt`](ACD-1.4.txt) remains the version to be submitted. The shorter length has not carried over so far. The 1.6 draft has 5,395 words and 55 clauses, against 3,479 and 52 for ACD-1.5 and 5,879 and 80 for ACD-1.4 (counted below the separator line), under a word limit of 5,644 set on 2026-12-13 (agenda 114); `REVIEWERS.md` gives its sentence lengths, the reason, and what the limit does not answer. At a gate on 2026-12-04, one of two readers found two differences in effect from ACD-1.4 that ACD-1.5's list of changes names but whose effect it does not state (errata E98 to E105); `REVIEWERS.md` sets the three versions apart. The text posted to
+> This repository applies [`ACD-1.5.txt`](ACD-1.5.txt), which rewrites ACD-1.4 in fewer words. The version to be submitted will be a later version that builds on it (1.7 or 1.8; until 2026-12-21, 1.6 or 1.7); until then [`ACD-1.4.txt`](ACD-1.4.txt) remains the version to be submitted. The shorter length has not carried over so far. The 1.6 draft has 5,395 words and 55 clauses, against 3,479 and 52 for ACD-1.5 and 5,879 and 80 for ACD-1.4 (counted below the separator line), under a word limit of 5,644 set on 2026-12-13 (agenda 114); `REVIEWERS.md` gives its sentence lengths, the reason, and what the limit does not answer. At a gate on 2026-12-04, one of two readers found two differences in effect from ACD-1.4 that ACD-1.5's list of changes names but whose effect it does not state (errata E98 to E105); `REVIEWERS.md` sets the three versions apart. The text posted to
 > `license-discuss` was [`ACD-1.0.txt`](ACD-1.0.txt), and [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows what changed. The case against approving it is
 > [`ACD-1.0.against.md`](ACD-1.0.against.md), written by us.
 
@@ -18,7 +18,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 
 
 このディレクトリには **Autonomous Commons Dedication (ACD)** の各版の本文（1.0〜1.5 は凍結・1.6 は草案）と、その周辺文書が
-置いてある。**このリポジトリが適用しているのは ACD-1.5**（2026-12-04〜。ACD-1.4 を少ない語で書き直した版 —— 3,479 語・52 条。2026-11-23〜12-04 は 1.4、それまでの 2026-10-25 からは 1.3）。本申請には、これを改善した後の版（1.6 か 1.7）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す。それまで**出す版は ACD-1.4** のままで、周辺文書の分析の多くは**リストで議論された ACD-1.0** に対して書かれている。**目的は「疑問がこのリポジトリを見れば潰せる」ことである。**
+置いてある。**このリポジトリが適用しているのは ACD-1.5**（2026-12-04〜。ACD-1.4 を少ない語で書き直した版 —— 3,479 語・52 条。2026-11-23〜12-04 は 1.4、それまでの 2026-10-25 からは 1.3）。本申請には、これを改善した後の版（1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す。それまで**出す版は ACD-1.4** のままで、周辺文書の分析の多くは**リストで議論された ACD-1.0** に対して書かれている。**目的は「疑問がこのリポジトリを見れば潰せる」ことである。**
 
 **権威は各版の本文（`ACD-1.<版>.txt`）だけ**である。他はすべて非規範で、齟齬があればその版の本文が勝つ（**2026-11-01 訂正**: 旧文は「権威は `ACD-1.0.txt` だけ」で、1.1〜1.3 が確定し 1.3 を適用した後も 1.0 を唯一の本文と述べていた）。
 
@@ -82,7 +82,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **その機械可読記述子（1.3）** | [`ACD-1.3.machine.json`](ACD-1.3.machine.json) |
 | **旧い草案の file 名（案内のみ・本文ではない）** | [`ACD-1.3-DRAFT.txt`](ACD-1.3-DRAFT.txt) —— 凍結済みの 1.2 が名指すので残した |
 | **1.4 の確定テキスト（凍結・2026-11-23）—— 出す版（2026-11-23〜12-04 はこのリポジトリに適用）** | [`ACD-1.4.txt`](ACD-1.4.txt) —— **FROZEN / NOT SUBMITTED FOR APPROVAL**。2026-11-23 の時点ではどのリストにも出していない（投稿の記録は [`FROZEN.md`](FROZEN.md) の POSTING-STATUS）。条番号は 1.3 に従う。冒頭は適用状態を述べない。1.3 から変わった条と理由は [`CHANGES-ACD-1.4.txt`](CHANGES-ACD-1.4.txt)（英語）と下の変更記録 |
-| **ACD-1.5 の確定テキスト（凍結・2026-12-04）—— このリポジトリに適用している版** | [`ACD-1.5.txt`](ACD-1.5.txt) —— ACD-1.4 を少ない語で書き直した版（3,479 語・52 条。1.4 は 5,879 語・80 条。区切り線より下で数えた）。**このリポジトリは ACD-1.5 を適用している。** 本申請には、これを改善した後の版（1.6 か 1.7）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す。それまで出す版は ACD-1.4 のまま。2026-12-04 の門の読み（[`ACD-1.5-GATE.md`](ACD-1.5-GATE.md)）で、2 体の読み手の 1 体が、変更の一覧が名を挙げているが効果を書いていない 1.4 との効果の差を 2 つ見つけた —— 一覧のほかの不正確と一緒に、errata-2 の E98〜E105 に記録した。1.4 から変わった条と理由は [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
+| **ACD-1.5 の確定テキスト（凍結・2026-12-04）—— このリポジトリに適用している版** | [`ACD-1.5.txt`](ACD-1.5.txt) —— ACD-1.4 を少ない語で書き直した版（3,479 語・52 条。1.4 は 5,879 語・80 条。区切り線より下で数えた）。**このリポジトリは ACD-1.5 を適用している。** 本申請には、これを改善した後の版（1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す。それまで出す版は ACD-1.4 のまま。2026-12-04 の門の読み（[`ACD-1.5-GATE.md`](ACD-1.5-GATE.md)）で、2 体の読み手の 1 体が、変更の一覧が名を挙げているが効果を書いていない 1.4 との効果の差を 2 つ見つけた —— 一覧のほかの不正確と一緒に、errata-2 の E98〜E105 に記録した。1.4 から変わった条と理由は [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | **1.3 → 1.4 の変更記録（確定の判断と、草案ヘッダの逐語を含む）** | [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) |
 | **その機械可読記述子（1.4）** | [`ACD-1.4.machine.json`](ACD-1.4.machine.json) / [`ACD-1.4.spdx.xml`](ACD-1.4.spdx.xml) |
 | **1.0 → 1.4 の条ごとの語の差（英語・80 桁）** | [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) —— list に出した 1.0 から、適用している 1.4 への差。`make_redline.py` の出力で、入力が 2 つとも凍結なので変わらない |
