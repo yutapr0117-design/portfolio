@@ -19,6 +19,7 @@ README を作り、自己申告の数を measure_trial_book.py で照らした�
     python3 .github/scripts/bundle_trial_prs.py 9329 9331 9333          # PR を名指す
     python3 .github/scripts/bundle_trial_prs.py --open                  # 開いている PR のうち差が dir の中だけのものを全部
     python3 .github/scripts/bundle_trial_prs.py --self-test             # 自己申告の読み取りの対照
+    python3 .github/scripts/bundle_trial_prs.py --overlap               # 束の案の「前」の範囲が main の案・束の中の案と重なるか
     python3 .github/scripts/bundle_trial_prs.py 9418 --side 9538=COMPARISON.md --note 9538='組 B は …'
         # dir の README.md を作る PR (比較表など) は、名を変えて byte のまま置く (README は道具の 1 本に保つ・2026-12-21 本文と統合)
 
@@ -195,6 +196,49 @@ def readme_text(rows: list[tuple[str, str, str]], date: str, sides: list[str] = 
 """
 
 
+def spans(text: str, draft: str) -> list[tuple[int, int]]:
+    r"""案の「前 *"…"*」の、草案 (空白と ’ を均す) の中の位置。草案に無いか 2 回以上在る句は位置にしない (重なりを言えない)。
+
+    >>> spans('前 *"b  c"* → 後 *"x"*; 前 *"zz"* → 後 *"y"*', "a b c d")
+    [(2, 5)]
+    """
+    def norm(x):
+        return " ".join(x.replace("\u2019", "'").split())
+    d, out = norm(draft), []
+    for q in re.findall(r'前 \*"(.+?)"\*', text):
+        q = norm(q)
+        i = d.find(q)
+        if i >= 0 and d.find(q, i + 1) < 0:
+            out.append((i, i + len(q)))
+    return out
+
+
+def overlaps(new: dict[str, str], old: dict[str, str], draft: str) -> dict[str, list[str]]:
+    r"""束の各案について、「前」の範囲が重なる案の番号と型 (中 = 相手の「前」の中に入る・包 = 相手を包む・一部)。
+    相手は main に在る案 (old) と束の中の別の案 (new)。自己申告の「重ならない」を写さず、この列を表に出す (議題 137・統合の条件
+    2026-12-21: Codex の 84 本の申告「初回 100 案と重ならない」は、採掘の照らしで 47 本が成り立たなかった)。
+
+    >>> d = "one two three four five six"
+    >>> r = overlaps({"101-a.md": '前 *"two three"*', "102-b.md": '前 *"five six"*'}, {"001-x.md": '前 *"one two three four"*'}, d)
+    >>> r["101-a.md"], r["102-b.md"]
+    (['001 (中)'], [])
+    >>> overlaps({"101-a.md": '前 *"two three four five"*', "102-b.md": '前 *"five six"*'}, {}, d)["102-b.md"]
+    ['101 (一部)']
+    """
+    sp = {k: spans(v, draft) for k, v in {**old, **new}.items()}
+
+    def kind(a, b):
+        for x in a:
+            for y in b:
+                if x[0] < y[1] and y[0] < x[1]:
+                    return "中" if y[0] <= x[0] and x[1] <= y[1] else "包" if x[0] <= y[0] and y[1] <= x[1] else "一部"
+        return None
+    out = {}
+    for k in new:
+        out[k] = [f"{o[:3]} ({kd})" for o in sorted(set(old) | set(new)) if o != k and (kd := kind(sp[k], sp[o]))]
+    return out
+
+
 def title_of(text: str, fallback: str) -> str:
     return next((l.lstrip("# ").strip() for l in text.splitlines() if l.startswith("#")), fallback)
 
@@ -210,6 +254,20 @@ def main(argv: list[str]) -> int:
         return 1 if r.failed else 0
     import datetime
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    if argv == ["--overlap"]:  # HEAD で dir に足された案を、origin/main に在る案・HEAD で足された別の案と照らす
+        draft = git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt").stdout
+        added = git("diff", "--name-only", "--diff-filter=A", "origin/main...HEAD", "--", D).stdout.split()
+        base = git("ls-tree", "--name-only", "origin/main", D + "/").stdout.split()
+        pick = lambda fs, ref: {f.split("/")[-1]: git("show", f"{ref}:{f}").stdout for f in fs if re.search(r"/\d{3}-[^/]*\.md$", f)}
+        old = pick(base, "origin/main")
+        res = overlaps(pick(added, "HEAD"), old, draft)
+        print("| file | 「前」の範囲が重なる案 (番号・型 —— 中 / 包 / 一部) |\n| :-- | :-- |")
+        for k in sorted(res):
+            print(f"| {k} | {'、'.join(res[k]) or '-'} |")
+        olds = {k[:3] for k in old}
+        print(f"\n# 重なる案を持つ {sum(1 for v in res.values() if v)} / {len(res)} 本"
+              f" (main に在る案と重なる {sum(1 for v in res.values() if any(x[:3] in olds for x in v))} 本)")
+        return 0
     argv, side, note = parse_args(argv)
     prs = open_prs() if argv == ["--open"] else [int(x) for x in argv]
     prs += [n for n in side if n not in prs]
