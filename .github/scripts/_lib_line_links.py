@@ -40,6 +40,13 @@ def _norm471l(text):
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
 
 
+def _join_span471l(span):
+    """写しの行を繋いで 1 つの文にする。各行の頭の返信の引用の印 (`> `・`>> `) は外す (2026-12-21・採掘: rounds/ の返信が
+    引いた足元の文は行ごとに `> ` を持ち、L60 *"…statements by the"* と L61 *"> Open Source Initiative"* を繋ぐと
+    *"by the > open source"* になって、行の正しい link が外れと出た —— against.md:452 と review-readings-10.md:422)。"""
+    return " ".join(re.sub(r"^\s*(?:>\s?)+", "", line) for line in span)
+
+
 def _quote_key471l(quote):
     """引用の頭 40 字の鍵。引用の中の強調 (`**…**`) は我々が足した印で写しに無いので、比べる前に外す
     (2026-12-03: objection-map の Fontana 氏・Mulan の勧告の 2 件が、写しの行は正しいのに外れと出た)。"""
@@ -72,8 +79,14 @@ def _quote_key_regressions471l():
              ("The OSI **does not currently have a process for de-listing** licenses",
               "form of encouragement of Michael Tiemann to promote the license", False),
              ("plain quote without emphasis here", "a plain quote without emphasis here", True)]
+    # 返信の引用の印で折り返した行 (2026-12-21): 印を外せば当たり、印を外しても別の行では当たらない
+    cases += [("Official statements by the Open Source Initiative are made",
+               "> > Official statements by the\n> > Open Source Initiative are made only", True),
+              ("Official statements by the Open Source Initiative are made",
+               "> Official statements by the\n> board of directors", False),
+              ("a > b is the rule here in plain text", "a > b is the rule here in plain text", True)]
     out = [f"引用の鍵の対照 {i}" for i, (quote, span, want) in enumerate(cases, 1)
-           if (_quote_key471l(quote) in _norm471l(span.replace("\n", " "))) != want]
+           if (_quote_key471l(quote) in _norm471l(_join_span471l(span.split("\n")))) != want]
     # 直前の引用が短いなら前の長い引用へ戻らない (2026-12-09・against-2.md:135 の形)
     line = ('A: *"This AI-written correspondence was not reviewed"* ([x](a.txt#L26-L28)); B wants it *"up front"* '
             '([y](b.txt#L28-L28)).')
