@@ -87,6 +87,8 @@ def run(repo):
                     return io.BytesIO(b'<a href="/meeting-minutes/2026-11-01">Synthetic minutes</a>')
                 if request.full_url.rstrip("/").endswith("/blog"):
                     return io.BytesIO(b'<time class="published" datetime="2026-11-01T00:00:00+00:00">1 Nov</time>')
+                if request.full_url.endswith("/latest.json"):  # Discourse の最新の題 (fetch_osi_watch の DISCOURSE)
+                    return io.BytesIO(b'{"topic_list": {"topics": [{"id": 1, "title": "Synthetic", "last_posted_at": "t"}]}}')
                 return io.BytesIO(valid_mail)
             with patch.object(watch.urllib.request, "urlopen", side_effect=response), patch.object(watch.time, "sleep"), \
                     patch.dict(os.environ, {"DOSSIER_ARCHIVE_CACHE": str(cache)}), patch.object(Path, "home", return_value=root / "home"):
@@ -95,7 +97,8 @@ def run(repo):
             after = snapshot(root)
             effects = {"requests": len(calls), "watch_files": len([p for p in out.rglob("*") if p.is_file()]),
                        "cache_files": len(list(cache.iterdir())), "same": before == after}
-            wanted = {"requests": 10 if writes else 0, "watch_files": 12 if writes else 0,
+            # 取得先は 11 (両リストの今月と先月 4・opensource.org の 6・Discourse の最新の題 1・2026-12-21)、写しは 11 + summary.json
+            wanted = {"requests": 11 if writes else 0, "watch_files": 13 if writes else 0,
                       "cache_files": 4 if copies else 0, "same": not writes}
             rows.append(row("fetch_osi_watch", label, args, expected, result, before, after, effects, wanted))
 
