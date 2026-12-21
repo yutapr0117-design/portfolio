@@ -9,7 +9,7 @@ canonical-ref: docs/architecture/acd-1.7-trials/README.md / LICENSES/ACD-1.6-DRA
 
 ## What
 
-ACD 1.7 短縮案 201｜§1.11 投稿の意図と事前通知を分けて87語の定義文を読む。
+ACD 1.7 短縮案 201｜§1.11 投稿の意図と事前通知を分けて90語の定義文を読む。
 
 ## Why
 
