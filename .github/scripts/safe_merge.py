@@ -384,6 +384,50 @@ def closing_lines(body: str) -> list[str]:
             if re.match(r"\s*(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#\d+", ln, re.I)]
 
 
+def reland_drift(orig: str, new: str) -> list[str]:
+    r"""元の PR の差 (orig) と載せ直した差 (new) の `git diff -U0` を file ごとに比べ、数字以外で食い違う file を返す。
+    足した行と消した行を数字を均して数え、同じ形の足しと消しは打ち消す (数の行の同期は +1 −1 の数字だけの差で消える)。
+
+    2026-12-21 (統合): #9308 (CLAUDE.md の段の 1 行の置き換え・+1 −1) が --reland で #10037 になったとき、衝突の解き方が置き換えを
+    足し (+2 −0) に変え、§7 の段が 2 重のまま緑で merge された (Check 495 の byte の ADVISORY で気づいた)。consistency は段の重複を
+    見ないので、載せ直しの前後で差そのものを比べる。良い例は #10094 → #10100 (予算表の行数の同期だけ)。
+
+    >>> o = "diff --git a/A.md b/A.md\n+++ b/A.md\n@@ -1 +1 @@\n-old line\n+new line\n"
+    >>> reland_drift(o, o)
+    []
+    >>> reland_drift(o, "diff --git a/A.md b/A.md\n+++ b/A.md\n@@ -1 +1,2 @@\n+old line\n+new line\n")
+    ['A.md']
+    >>> sync = "diff --git a/b.md b/b.md\n+++ b/b.md\n@@ -9 +9 @@\n-| `x.py` | 588 | 650 |\n+| `x.py` | 591 | 650 |\n"
+    >>> reland_drift(o + sync, o.replace("@@ -1 +1 @@", "@@ -3 +3 @@") + sync.replace("591", "593"))
+    []
+    >>> reland_drift(o, o + sync.replace("588", "586"))
+    []
+    >>> reland_drift(o, "")
+    ['A.md']
+    """
+    from collections import Counter
+
+    def nets(diff):
+        out, f = {}, None
+        for line in diff.splitlines():
+            if line.startswith("+++ "):
+                f = line[6:] if line.startswith("+++ b/") else line[4:]
+                out.setdefault(f, Counter())
+            elif line.startswith("--- ") or line.startswith("diff --git") or f is None:
+                continue
+            elif line[:1] in "+-":
+                out[f][(line[0], re.sub(r"\d+", "#", line[1:]))] += 1
+        for c in out.values():  # 数字だけの差の +1 −1 を打ち消す
+            for (sign, body) in list(c):
+                if sign == "+" and c[("-", body)]:
+                    k = min(c[("+", body)], c[("-", body)])
+                    c[("+", body)] -= k
+                    c[("-", body)] -= k
+        return {f: +c for f, c in out.items()}
+    a, b = nets(orig), nets(new)
+    return sorted(f for f in set(a) | set(b) if a.get(f, Counter()) != b.get(f, Counter()))
+
+
 def reland(pr: str, info: dict) -> int:
     """衝突した PR を、いまの main から新しい branch へ cherry-pick し、数の行だけの衝突を解いて新しい PR を出す。
 
@@ -451,6 +495,11 @@ def reland(pr: str, info: dict) -> int:
         if not validation_passed(c):
             print("STOP: 載せ直した形で consistency が赤または未完了。手で直す:\n" +
                   ("\n".join(errors) if errors else validation_diagnostic(c)))
+            return 1
+        drift = reland_drift(run(["git", "diff", "-U0", f"origin/main...{info['headRefOid']}"]).stdout,
+                             run(["git", "diff", "-U0", "origin/main", "HEAD"], cwd=wt).stdout)
+        if drift:  # 置き換えが足しに化けた・行が落ちた (2026-12-21・#10037) —— 数字だけの差は打ち消すので、同期の行では止まらない
+            print(f"STOP: 載せ直した差が元の PR と数字以外で違う file: {drift}。`git diff -U0` を比べて手で載せ直す")
             return 1
         run(["git", "push", "-q", "-u", "origin", new], cwd=wt)
         meta = json.loads(run(["gh", "pr", "view", pr, "--json", "title,body"]).stdout)
