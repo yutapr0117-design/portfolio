@@ -17,7 +17,9 @@ doctest は関数の読み方の仕様であることが多いが、どこかが
 
 ## How
 
-`python3 .github/scripts/run_all_doctests.py` —— 全部を 1 つの process で回す (0.3 秒・2026-12-21)。失敗か集めない module が在れば rc=1。`--self-test` は作り物の 4 module (通る・落ちる・docstring の外にだけ `>>> `・`>>> ` なし) で、拾う数・例の数・名指しを当てる。
+`python3 .github/scripts/run_all_doctests.py` —— 全部を 1 つの process で回す (0.3 秒・2026-12-21)。失敗か集めない module が在れば rc=1。`--self-test` は作り物の module (通る・落ちる・docstring の外にだけ `>>> `・`>>> ` なし・循環 import の組) で、拾う数・例の数・名指しを当てる。
+
+**循環 import の組**: 本体と、本体からだけ使う lib (`find_stale_absence.py` と `_lib_stale_absence_evidence.py`) は、lib を先に import すると「partially initialized」で落ちる。名の順の 1 巡目で ImportError になった module は後回しにし、2 巡目で回す (本体の import が lib を `sys.modules` に入れている)。2 巡目でも落ちれば失敗に数える。2026-12-21 に #9306 の後の main で見つけた。
 
 Check 512 は、import した道具の状態が他の Check へ漏れないよう、この道具を別の process で回す。
 
