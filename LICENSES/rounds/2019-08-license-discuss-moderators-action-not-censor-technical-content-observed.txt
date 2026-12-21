@@ -1,0 +1,44 @@
+Source: OSI license-discuss public archive, 2019-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-21)
+Source-copy-mtimes-UTC: license-discuss-2019-August.txt=2026-10-24T12:28:25Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Moderator Action"
+Selected-subjects: ["Moderator Action"]
+Senders: Moderators
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From moderator at opensource.org  Mon Aug 12 11:40:31 2019
+From: moderator at opensource.org (Moderators)
+Date: Mon, 12 Aug 2019 12:40:31 +0100
+Subject: [License-discuss] Moderator Action
+Message-ID: <CANDKxoWHiaCS7w6gpOxgTKw7jn_47zM3BL_PRU194eZ7zCT4rw@mail.gmail.com>
+
+A list member breached OSI's code of conduct and was temporarily prevented
+from posting. The list member sadly flouted the guidance reasonably
+supplied by the moderators to remedy the breach and escalated the situation
+with attempts to circumvent moderation. This list member has now been
+placed on extended suspension from the list.
+
+This has not been done because of the technical content of the messages
+posted which, although flawed, could have been tolerated in isolation - OSI
+does not "censor". It has been done because of the continuing breach of the
+OSI code of conduct's requirement to respect other list members and the OSI.
+
+This list member has mailed other list members directly, with the intent of
+circumventing moderation, triggering complaints. Generally license-discuss
+messages are sent only to the list and not to a long addressee list (indeed
+Mailman places messages with multiple addressees in moderation
+automatically). We encourage you not to respond to these provocations until
+the list member's posts are once again allowed on the list.
+
+Please contact the lead moderators directly rather than discussing this
+on-list if you require clarification.
+
+Sincerely,
+
+The OSI lead moderators
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20190812/5ab4849f/attachment.html>
+
