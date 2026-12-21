@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OSI の監視対象 10 URL を 1 回取り、前回との差を出す (手で回す道具・CI には入れない)。
+"""OSI の監視対象 11 URL (両リストの今月と先月・opensource.org の 6 頁・OSI の Discourse の最新の題) を 1 回取り、前回との差を出す (手で回す道具・CI には入れない)。
 
     python3 .github/scripts/fetch_osi_watch.py [保存先]      # 既定は ~/osi-fetch/watch
     python3 .github/scripts/fetch_osi_watch.py --to-cache    # 両リストの今月と先月を census の写しにも置く (提出の日に・6c)
@@ -9,6 +9,8 @@
 外部情報は Mac で動くセッションしか取れない (`PEER-REVIEW-WATCH.md`)。日次の取得は 10-30 に、取得役の
 session の終了とともに止まった。手順が session の中にしか無かったからなので、ここに置く。
 opensource.org は一括取得で Cloudflare に遮断された実害があるので 1 並列・8 秒間隔で、URL を足さない。
+OSI の Discourse (discuss.opensource.org・別のホスト) は latest.json の 1 ページ目だけを同じ間隔で取る (2026-12-21・採掘の依頼・
+統合の条件)。行動規範の AI の改定 (オーナーの本申請の引き金の 1 つ) はフォーラムで先に告知されうる。
 分析はしない。変化があれば生データの場所を portfolio-00 の持ち分 (register) へ渡す。
 """
 from __future__ import annotations
@@ -106,14 +108,69 @@ def policy_content_digest(text: str) -> str:
 
 
 def targets(now: datetime.datetime) -> list[tuple[str, str]]:
-    """両リストの今月と先月、opensource.org の 6 ページ。月は実行日から導出する。"""
+    """両リストの今月と先月、opensource.org の 6 ページ、Discourse の最新の題。月は実行日から導出する。"""
     first = now.replace(day=1)
     months = [(first - datetime.timedelta(days=1)).strftime("%Y-%B"), now.strftime("%Y-%B")]
     out = [(f"license-{name}_{m}.txt", LIST.format(name, m)) for name in ("review", "discuss") for m in months]
     out += [(f"oso_{n}", f"https://opensource.org/{p}") for n, p in (
         ("code-of-conduct.html", "code-of-conduct"), ("codeofconduct.html", "codeofconduct"), ("faq.html", "faq"),
         ("minutes.html", "minutes"), ("api_licenses.json", "api/licenses"), ("blog.html", "blog"))]
+    out.append((DISCOURSE[0], DISCOURSE[1]))
     return out
+
+
+# OSI の Discourse の最新の題 (2026-12-21・採掘 94cc3c の依頼・統合の条件 (a)〜(c)): 1 ページ目だけ・1 並列。日次に置くのは、
+#   本申請の引き金 (行動規範の AI の改定) が来た日を 1 日でも早く知るため。WEEKLY の 2 本の数の検査を巻き込まないよう日次に足す
+DISCOURSE = ("discourse_latest.json", "https://discuss.opensource.org/latest.json")
+# 語: 「AI」だけでは OSI の AI の題 (OSAID・AI Openness ほか) が 1 ページ目の 30 題のうち 7 題に当たった (2026-12-21 の 1 回の取得)。
+#   告知の形 (AI を使った投稿・AI の使い方の方針) に絞る
+DISCOURSE_WORDS = re.compile(r"code of conduct|\bCoC\b|moderat|mailing[- ]lists?\b|\bAI[- ](?:generated|assisted|written|authored)"
+                             r"|\b(?:use|usage) of (?:generative )?AI\b|\bAI (?:policy|use|usage|contributions?|posts?)\b", re.I)
+
+
+def discourse_summary(data: bytes) -> str:
+    """latest.json の題を {id: [題, 最終投稿の時刻]} の JSON で (id の順)。JSON でなければ、そう名乗る文字列。
+
+    >>> discourse_summary(b'{"topic_list": {"topics": [{"id": 2, "title": "B", "last_posted_at": "t2"}, {"id": 1, "title": "A", "last_posted_at": "t1"}]}}')
+    '{"1": ["A", "t1"], "2": ["B", "t2"]}'
+    >>> discourse_summary(b'<html>Just a moment...</html>').startswith('JSON でない: sha256 ')
+    True
+    """
+    try:
+        topics = json.loads(data.decode("utf-8"))["topic_list"]["topics"]
+        return json.dumps({str(t["id"]): [t.get("title", ""), t.get("last_posted_at") or ""]
+                           for t in sorted(topics, key=lambda t: t["id"])}, ensure_ascii=False)
+    except (ValueError, KeyError, TypeError, UnicodeDecodeError):
+        return "JSON でない: sha256 " + hashlib.sha256(data).hexdigest()
+
+
+def discourse_alerts(old: str | None, new: str) -> tuple[list[str], list[str], list[str]]:
+    """前回と今回の要約から (新しい題, 最終投稿が動いた題, そのうち語に当たる題) を返す。前回が無ければ全部の題を新しい題とする。
+
+    >>> o = '{"1": ["Board minutes", "t1"], "2": ["OSAID", "t2"]}'
+    >>> n = '{"1": ["Board minutes", "t1"], "2": ["OSAID", "t3"], "3": ["Updated Code of Conduct for AI-assisted posts", "t4"]}'
+    >>> discourse_alerts(o, n)
+    (['Updated Code of Conduct for AI-assisted posts'], ['OSAID'], ['Updated Code of Conduct for AI-assisted posts'])
+    >>> discourse_alerts(n, n)
+    ([], [], [])
+    >>> discourse_alerts(None, '{"9": ["Mailing list moderation", "t"]}')
+    (['Mailing list moderation'], [], ['Mailing list moderation'])
+    >>> discourse_alerts(None, '{"7": ["The AI Era Arcs Toward Openness", "t"], "8": ["Policy on AI-generated contributions", "t"]}')[2]
+    ['Policy on AI-generated contributions']
+    >>> discourse_alerts(o, "JSON でない: sha256 00")
+    ([], [], [])
+    """
+    try:
+        cur = json.loads(new)
+    except ValueError:
+        return [], [], []
+    try:
+        prev = json.loads(old) if old else {}
+    except ValueError:
+        prev = {}
+    fresh = [v[0] for k, v in cur.items() if k not in prev]
+    moved = [v[0] for k, v in cur.items() if k in prev and prev[k][1] != v[1]]
+    return fresh, moved, [t for t in fresh + moved if DISCOURSE_WORDS.search(t)]
 
 
 # 審査の手順の 2 頁 (議題 72・2026-12-04・甲 5/0/0): 日次の 6 頁に無く、最後の写しは 2026-09-14 (rounds/ の normative-pages)。
@@ -138,6 +195,8 @@ class SummaryUnavailable(OSError):
 
 def summarize(name: str, data: bytes) -> str:
     """ページの生成で揺れる byte ではなく、変わったら意味のある値を返す。"""
+    if name == DISCOURSE[0]:
+        return discourse_summary(data)
     text = data.decode("utf-8", "replace")
     if name in dict(WEEKLY):
         # 審査の手順の 2 頁は「Last modified on X」か、WordPress の modified-date の <time> で名乗る (common-reasons は後者だけ・
@@ -237,6 +296,16 @@ def main() -> int:
     if coc:
         print("⚠⚠ CoC (OSI の Code of Conduct) の頁が変わった —— 2026-09-09 に予告された改定 (AI の使い方) の候補。採掘とドシエへ"
               " (写しを rounds/ に置き、1.6 / 1.7 の取り込みと B14 の読みを当て直す):", json.dumps(coc, ensure_ascii=False))
+    if DISCOURSE[0] in good:
+        _fresh, _moved, _hits = discourse_alerts(base.get(DISCOURSE[0]), good[DISCOURSE[0]])
+        if _hits:
+            print("⚠⚠ OSI の Discourse に行動規範・AI・モデレーション・リストの語の題が新しく出た / 動いた —— 2026-09-09 に予告された"
+                  " CoC の改定 (AI の使い方) の候補。採掘とドシエへ (題を開いて読み、写しを rounds/ に置く):", _hits)
+        print(f"Discourse の最新の題: 新しい題 {len(_fresh)}・最終投稿が動いた題 {len(_moved)}・語に当たる題 {len(_hits)}"
+              + ("" if base.get(DISCOURSE[0]) else " (前回の写しが無いので全部の題を新しい題に数えた)"))
+        current[DISCOURSE[0]] = f"題 {len(json.loads(good[DISCOURSE[0]])) if good[DISCOURSE[0]].startswith('{') else '?'} (要約は baseline.json)"
+    elif not options.weekly_pages:
+        print("⚠ OSI の Discourse の最新の題を取れなかった —— 取れなかったことは告知が無い証拠ではない")
     if options.weekly_pages:
         weekly_report(changed, good, base)
     print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
