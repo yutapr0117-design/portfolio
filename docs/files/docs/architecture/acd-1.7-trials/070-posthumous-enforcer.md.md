@@ -1,0 +1,46 @@
+---
+file: docs/architecture/acd-1.7-trials/070-posthumous-enforcer.md
+audience: ai, human (起草者), 監査人, 第三者全般
+last-updated: 2026-12-21
+canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/FROZEN.md / .github/scripts/measure_trial_book.py
+---
+
+# docs/architecture/acd-1.7-trials/070-posthumous-enforcer.md
+
+## What
+
+ACD 1.7 の試案 070。比較元は 1.6 草案 §7.2。「死後の人格的利益の保護を二つの条に限定する」ための英文と判定例を収める。
+
+## Why
+
+LH-6。権限が生じた時期と行使の時期を区別する。(a) にも該当する人の別の義務は残る。
+
+## How (usage)
+
+リポジトリのルートで実行する。
+
+```sh
+python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/070-posthumous-enforcer.md --version 1.6 --select 70
+```
+
+## Constraints
+
+適用中の許諾と提出先は `LICENSES/FROZEN.md` で確認する。試案の番号は共同の試作台帳の番号と独立している。
+
+## Change impact
+
+単独適用での語数差は -2。比較元または置換を変えたら、語数と文の長さ、条の参照、台帳の引用、テストの照合箇所を再計測する。
+
+## Audience-specific notes
+
+### For AI agents
+
+前後の英文を同じ条に一度だけ適用する。採用候補の組合せは同時に測り直す。
+
+### For human engineers
+
+死後に人格権を行使できる人が相続人とは限らなくても対象にする。
+
+### For third parties
+
+この号だけから特許出願の譲渡制限まで負わせない。 この試案を承認済みの条文として扱わない。
