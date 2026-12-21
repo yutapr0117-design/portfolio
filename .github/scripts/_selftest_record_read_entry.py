@@ -25,6 +25,15 @@ SUBJECT = "Synthetic reading entry boundary"
 OLD_ENTRY = "2026-10-31 に前の合成記録"
 
 
+def _link_or_copy(src, dst):
+    """hard link を張る。張れない file system (別の device など) では写す。"""
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copy2(src, dst)
+    return dst
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("checkout", nargs="?", type=Path, default=ROOT)
@@ -53,11 +62,17 @@ def main() -> int:
         ("invalid-dry-run", "一つ目\n二つ目", "dry", False),
     ]
     results = []
+    # scripts は 1 回だけ写し、各ケースは hard link でつなぐ (2026-12-21・機械層): 19 ケースが 270 file を毎回写し、
+    #   遅い Mac で 89 秒のうち 20 秒が写しだった。写しの写しに link するので、道具が file を書いても repo は変わらない。
+    #   hard link は symlink と違い、record_read の `Path(__file__).resolve()` はケースの dir のままを指す
+    template_dir = tempfile.TemporaryDirectory(prefix="acd-entry-scripts-")
+    template = Path(template_dir.name) / "scripts"
+    shutil.copytree(repo / ".github/scripts", template, ignore=shutil.ignore_patterns("__pycache__"))
     for name, entry, mode, accepted in cases:
         with tempfile.TemporaryDirectory(prefix="acd-entry-control-") as td:
             root = Path(td)
             scripts = root / ".github/scripts"
-            shutil.copytree(repo / ".github/scripts", scripts, ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(template, scripts, copy_function=_link_or_copy)
             licenses = root / "LICENSES"
             licenses.mkdir()
             (root / "docs/architecture").mkdir(parents=True)
@@ -132,6 +147,7 @@ def main() -> int:
                                 asof_lines=len(asof.splitlines()), log_lines=len(log.splitlines()),
                                 changed_paths=sorted(p for p in set(before) | set(after) if before.get(p) != after.get(p)),
                                 stdout=completed.stdout, stderr=completed.stderr))
+    template_dir.cleanup()
     passed = sum(row["passed"] for row in results)
     if args.json:
         print(json.dumps(dict(passed=passed, total=len(results), results=results), ensure_ascii=False, indent=2))
