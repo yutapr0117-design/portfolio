@@ -267,6 +267,26 @@ def landed(pairs: dict[str, tuple[str, str]]) -> str | None:
     return f"main に在るが中身が違う: {', '.join(diff)} (束の後の push —— --stale で見る)" if diff else "main に在る (閉じてよい)"
 
 
+def side_line(name: str, n: int | None, note: dict[int, str], old: dict[str, str]) -> str:
+    """README の上の段の、番号の無い file の 1 行。この回の --side で置いた Codex の比較表なら出どころを書き、そうでなければ
+    いまの README の行を写す (無ければ出どころを決めつけない行)。
+
+    2026-12-21: 本文の FIX-FORMS.md (PR 10129) が dir に入り、次の束で「Codex の比較表を byte のまま置いた」と書かれる形だった
+    —— 番号の無い file を全部 Codex の比較表と書いていた。
+
+    >>> side_line("C.md", 9538, {9538: "組 B"}, {})
+    '- [`C.md`](C.md) —— Codex の比較表を byte のまま置いた (元の名は README.md・PR 9538)。組 B。採否の物差しは下の各案と同じ。'
+    >>> side_line("C.md", None, {}, {"C.md": "- [`C.md`](C.md) —— 前の束の行。"})
+    '- [`C.md`](C.md) —— 前の束の行。'
+    >>> side_line("FIX-FORMS.md", None, {}, {})
+    '- [`FIX-FORMS.md`](FIX-FORMS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。'
+    """
+    if n is None:
+        return old.get(name) or f"- [`{name}`]({name}) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。"
+    return (f"- [`{name}`]({name}) —— Codex の比較表を byte のまま置いた (元の名は README.md・PR {n})"
+            + (f"。{note[n]}" if n in note else "") + "。採否の物差しは下の各案と同じ。")
+
+
 def title_of(text: str, fallback: str) -> str:
     return next((l.lstrip("# ").strip() for l in text.splitlines() if l.startswith("#")), fallback)
 
@@ -360,6 +380,8 @@ def main(argv: list[str]) -> int:
     src_of = {f: f"PR {n}" for n, fs in taken for f in fs}
     side_names = set(side.values()) | {p.name for p in (ROOT / D).glob("*.md") if not re.match(r"\d", p.name)}
     side_lines = []
+    old_readme = (ROOT / D / "README.md").read_text(encoding="utf-8") if (ROOT / D / "README.md").exists() else ""
+    old_side = {m.group(1): m.group(0) for m in re.finditer(r"(?m)^- \[`([^`/]+\.md)`\]\(\1\) —— .*$", old_readme)}
     for p in sorted((ROOT / D).glob("*.md")):
         if p.name == "README.md":
             continue
@@ -369,9 +391,8 @@ def main(argv: list[str]) -> int:
             m = ROOT / "docs" / "files" / (rel + ".md")
             if not m.exists():
                 m.write_text(mirror_text(rel, f"Codex の比較表 (元の名は {D}/README.md・PR {n})。各案の file と同じ節の形 (「## N.」) を byte のまま持つ。"
-                                         if n else "Codex の比較表。", date), encoding="utf-8")
-            side_lines.append(f"- [`{p.name}`]({p.name}) —— Codex の比較表を byte のまま置いた" + (f" (元の名は README.md・PR {n})" if n else "")
-                              + (f"。{note[n]}" if n in note else "") + "。採否の物差しは下の各案と同じ。")
+                                         if n else "番号の無い file (案の一覧の表の外)。", date), encoding="utf-8")
+            side_lines.append(side_line(p.name, n, note, old_side))
             continue
         rel = str(p.relative_to(ROOT))
         text = p.read_text(encoding="utf-8")
