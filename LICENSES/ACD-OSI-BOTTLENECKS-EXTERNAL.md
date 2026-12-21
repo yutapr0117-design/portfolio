@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-21
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -250,6 +250,10 @@ embedding / output にまで特許許諾を及ぼす。** 射程はこの発言�
 > **⚠ 文脈**: これは steward が「本文を改訂しても、既に配布されたモデルは出荷時の文言のまま」
 > と述べたことへの返信であり、**続けて Chestek 氏（委員・元委員長）は「steward の見解は契約解釈に関係しないかもしれない」
 > とも述べている**（#124 と同じ論点）。**有利な半分だけを取らない。**
+
+> **🆕 2026-12-21 追記 —— 2020-01-02 の同じ板挟み（`review-readings-10.md` §1.551 項 1）に、OSI の VP の署名を持つ人が同意し「採用を積む前に出す」順を勧めていた。**CAL（Cryptographic Autonomy License）の審査で、McCoy Smith 氏（決める側の名簿 DECIDERS に在る・2020 年の役はここでは書かない）が [*"I feel like that sets up a Catch 22: you aren?t supposed to submit it until it has been finalized and used"*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L455)（? は写しの文字化け・§1.551 項 1）と書き、同じ日に Joshua R. Simmons 氏（前日の通の署名は [*"Josh Simmons, VP at Open Source Initiative"*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L66)）が [*"I agree, this is definitely a bit of a Catch-22."*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L472) と受けて [*"I for one would encourage people to submit licenses to LR as soon as they have a sound draft for review, rather than trying to build up adoption with the promise that the license in question is OSD conformant and will eventually be submitted to LR. (And I'd encourage people to engage LD even earlier.)"*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L474-L478) と述べた（`review-readings-10.md` §1.563）。採用が 1 件のまま出す順は、少なくとも 1 人の当時の OSI の役員が勧めた順と同じ向きである。
+>
+> **⚠ 逆側（同じ重さで）**: (1) *"I for one"* は個人の勧めで、委員会や理事会の決定ではない。(2) 条件は *"a sound draft"* —— B1（法的レビューが無い）は、その条件を満たすかを我々が言えない所である。(3) 2026 年の Chestek 氏の *"less inclined to approve a license that doesn't have a track record"*（上）は、この勧めの後に書かれ、いまも残る。勧めは「早く出してよい」であって「実績が無くても承認する」ではない。(4) 同じ通は SSPL の出し方を *"antipattern"* と呼ぶ —— 採用を積んでから出す順を退けた文で、ACD の B2 を軽くする文ではない。**B2 の disposition は動かない。** 動くのは、出す順が審査側の勧めと食い違っていないという一点である。
 
 **分けて書かない理由**: ドシエは長らく「法的レビューが無い」(#5 / #79) と「採用が 1 件」(#2) を
 別項目・別回答として持っていた。**リスト上では 1 文で結ばれている**（#113）——
