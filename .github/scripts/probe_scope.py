@@ -7,8 +7,8 @@ mutation-probe.yml のコメントは 2026-09-29 に「余裕が 1.5 倍を切�
 2026-09-29 からの帰属は「名指した Check が発火したか」で決まるので、まず名指した Check の module
 だけで走らせ、発火しなかったときだけ gate 全体で走らせ直す (mutation_probe.py)。判定は従来と同じになる。
 
-**働き**: 環境変数 `CHECK_ONLY_MODULE` があるときだけ、それ以外の `checks_*` module の `run` を
-何もしない関数へ差し替える。module 自体は import されるので、他 module が使う helper は残る。
+**働き**: 環境変数 `CHECK_ONLY_MODULE` があるときだけ、それ以外の `checks_*` module の `run` を、gate 本体
+(ctx.ROOT がこの repo) からの呼び出しでは何もしない関数へ差し替える (self-test が一時の木で回す実 Check は動く・scoped_out)。module 自体は import されるので、他 module が使う helper は残る。
 値が `__monolith__` なら、すべての module の `run` を空にする (名指した Check が monolith 内にある場合)。
 **環境変数が無ければ何もしない** —— 通常の verify / CI の挙動は不変。
 """
@@ -44,6 +44,36 @@ def valid_scope(name):
     return name == "__monolith__" or bool(re.fullmatch(r"checks_[a-z0-9_]+", name) and Path(__file__).with_name(name + ".py").is_file())
 
 
+_REPO = Path(__file__).resolve().parents[2]
+
+
+def scoped_out(orig):
+    """名指していない module の run を、gate 本体 (ctx.ROOT がこの repo) からの呼び出しでだけ空にする。
+
+    **なぜ (2026-12-21・機械層)**: 以前は run を無条件に空にしていた。Check 489 は 476・470・473b の self-test を、一時の木に
+    `run` を当てて回す (quotation_count_errors ほか 4 つ・67 例)。名指した module が checks_ci_verify の scoped の走りでは、その
+    run が空で記録が 0 になり、489 は mutation に依らず必ず赤 —— 489 を名指す mutation は速い経路で何を壊しても「caught」に
+    なっていた (空振り)。self-test は一時の木 (ROOT が repo の外) で呼ぶので、ROOT で gate 本体の呼び出しと分ける。
+
+    >>> import tempfile, types
+    >>> calls = []
+    >>> run = scoped_out(lambda ctx: calls.append(ctx.ROOT))
+    >>> run(types.SimpleNamespace(ROOT=_REPO)), calls
+    (None, [])
+    >>> with tempfile.TemporaryDirectory() as d:
+    ...     _ = run(types.SimpleNamespace(ROOT=Path(d)))
+    >>> len(calls)
+    1
+    >>> run(types.SimpleNamespace())  # ROOT の無い ctx は gate 本体と同じく空
+    """
+    def run(ctx):
+        root = getattr(ctx, "ROOT", None)
+        if root is None or Path(root).resolve() == _REPO:
+            return None
+        return orig(ctx)
+    return run
+
+
 class _ScopedFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, name, path, target=None):
         if not name.startswith("checks_") or name == _ONLY:
@@ -59,7 +89,7 @@ class _ScopedFinder(importlib.abc.MetaPathFinder):
 
             def exec_module(self, module):
                 _orig.exec_module(module)
-                module.run = lambda ctx: None
+                module.run = scoped_out(module.run)
 
         spec.loader = _Loader()
         return spec
