@@ -10,6 +10,19 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (台帳の残る行 —
 
 This list gives every gap in the ACD-1.6 draft that the drafters know of and have left as it is, with the ledger row (LH id) where each is recorded. It is not a claim that no other gaps exist. No lawyer has drafted or reviewed the licence or this list. We found no earlier submission to license-review in which the submitter attached such a list (a search of 2,837 submission messages; counted 2026-12-13); the absence of a precedent is not a rule against it.
 
+## How Section 9.1 of the draft bears on these items
+
+Section 9.1 says that, as to Covered Material (the Work, anything derived from it, or any Result: Section 1.13), the reading giving You more prevails. It does not apply to Section 8, and it does not operate in favour of a person as a Dedicator or as a person Section 7.2 binds. This list is written by the drafters' side and sets out where the words can be read narrowly, so it could be offered as evidence of what the text was understood to mean (the case against, #351). For that reason, this is how the rule bears on each item in Section 2, in our reading and not a lawyer's (added 2026-12-22):
+
+- Items 2, 6, 7, 8, 11, 15 and 19 describe a split in reading as to Covered Material. The drafters intend the reading that gives You more, and Section 9.1 directs it. Each item says why the words were left as they are; none states which reading the drafters prefer.
+- Items 13 and 20 concern Section 8, which Section 9.1 does not reach, so the law that applies decides them.
+- Item 17 concerns who may permit changes to this text (Section 10.5). The text is not Covered Material, so Section 9.1 does not decide it.
+- Item 16 turns on how far Section 7.2 binds You, and we have not settled whether Section 9.1 decides it.
+- In items 18 and 21, Section 9.1 favours a reading the drafters did not intend. In item 18 that reading gives You more than intended. In item 21 the drafters intend the reading that gives You less: a contributor who sent material in confidence may place a narrower notice until the material is first made available. Section 9.1 favours the other reading, under which that part is dedicated. The fix taken up for the next version adopts the intended reading.
+- Items 1, 3, 4, 5, 9, 10, 12 and 14 do not describe a split in reading: each is a limit the drafters chose, or a matter of title, proof or the law, and Section 9.1 does not change it.
+
+The items in Section 3 are left to the law; Section 9.1 cannot change what a law requires, and Section 9.2 governs a provision held invalid.
+
 ## 1. Not closed because of the word limit
 
 None at present: the three gaps first left here for the word limit were closed in the text on 2026-12-14 (agenda 117), except part of one, listed in Section 3.
