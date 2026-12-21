@@ -347,6 +347,9 @@ def git(*a: str) -> str:
 
 
 def main(argv: list[str]) -> int:
+    if argv[:1] in (["-h"], ["--help"]):
+        print(__doc__)
+        return 0
     if argv == ["--self-test"]:
         import doctest
         r = doctest.testmod()
