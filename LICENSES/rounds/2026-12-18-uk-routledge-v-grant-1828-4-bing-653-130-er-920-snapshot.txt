@@ -1,0 +1,24 @@
+Source: https://www.scribd.com/document/539495297/1828-Routledge-v-Grant (reproduction of the English Reports text, 130 ER 920-924; read 2026-12-18 14:24 UTC). Quotations of Best C.J. cross-checked against the page-cited quotations at https://lawprof.co/contract/contract-formation-cases/routledge-v-grant-1828-4-bing-653-130-er-920/
+Law: Routledge v. Grant (1828) 4 Bing. 653; 130 ER 920 (Court of Common Pleas, May 13, 1828)
+Articles: headnote point 1; the defendant's proposal of 18 March 1825; judgment of Best C.J. at 4 Bing. 660-662 (5 passages below)
+Retrieved: 2026-12-18 14:24 UTC by Muse, from the reproduction at the Source (OCR of the English Reports reprint; garbled in places - the passages below are the ones whose OCR text is clean and which agree with the independent page-cited quotations named above).
+Form: NOT A BYTE COPY of the English Reports volume. Passages are the reproduced text as printed (line breaks joined, OCR errors in the quoted passages corrected only where the independent quotation named above confirms the reading); the printed volume was not opened. Re-check against the English Reports before relying on it.
+Body-SHA256: 56c0e953adc02d4fa55912db85c5c49c65da2256fc66033e2c4fe7626b68d680 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Section 4.2 (offer; LH-88)
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Routledge v. Grant (1828) 4 Bing. 653, headnote, point 1 =====
+"Defendant having offered to purchase a house, and to give Plaintiff six weeks for a definitive answer, Held, that before the offer was accepted, the Defendant might retract it at any time during the six weeks."
+===== Routledge v. Grant (1828) 4 Bing. 654, the defendant's proposal =====
+"Mr. Grant's proposal. To pay a premium of 2750l., upon receiving a lease for twenty-one years, with the option (upon giving six months' previous notice to the landlord or his agent) of having the time extended to thirty-one years, paying the same yearly rent as before, for such extended term of ten years beyond twenty-one years. Rent, 250l. Mr. Grant to pay for the fixtures at a valuation, possession to be given on or before 25th July next, to which time all taxes and outgoings are to be discharged by Mr. Routledge; and a definitive answer to be given within six weeks from the 18th March 1825."
+===== Routledge v. Grant (1828) 4 Bing. 660, Best C.J. =====
+"BEST C. J. The nonsuit was right on both grounds. ... Here is a proposal by the Defendant to take property on certain terms; namely, that he should be let into possession in July. In that proposal he gives the Plaintiff six weeks to consider; but if six weeks are given on one side to accept an offer, the other has six weeks to put an end to it. One party cannot be bound without the other."
+===== Routledge v. Grant (1828) 4 Bing. 661, Best C.J. =====
+"These cases have established the principle on which I decide, namely, that, till both parties are agreed, either has a right to be off."
+===== Routledge v. Grant (1828) 4 Bing. 661-662, Best C.J. =====
+"As the Defendant repudiated the contract on the 9th of April, before the expiration of the six weeks, he had a right to say that the Plaintiff should not enforce it afterwards."
+（注）取り出し: English Reports 再版本文の再録（Scribd 文書 539495297）を 2026-12-18 14:24 UTC に開き、4 Bing. 653-662 の範囲を読んだ。再録は OCR で判読できない箇所を含む（人名の誤読ほか）ため、上の引用は OCR が清く、かつ lawprof.co の頁番号付き引用（p. 660・p. 661）と一致する段だけに限った。Burrough J. は variance の点でのみ同意し、Gaselee J. は撤回の点は判断を留保した —— 撤回の原則は Best C.J. の判断と headnote の形で残る、と射程を書くこと。
+（注）読み（LH-88・ACD 4.2 への当てはめ）: 本件は死亡ではなく撤回の事件である。持つ意味は一 点 —— 開いておく約束は約因が無ければ nudum pactum で、期間を書いても申込みは撤回できる。したがって英国で ACD の献呈が「単なる申込み」と扱われる限り、4.2 の "not revocable" の語だけでは Routledge を外せない（不利な側）。逆側: 本件は双方向の売買の申込みであり、ACD の第一の分析は承諾も約因も要しない許諾（bare licence）の授与であって、申込みの文は「法が承諾を要する限り」の予備であること、また Dickinson v. Dodds と Bradbury v. Morgan の写し（別ファイル）が示すとおり、文書が契約・引受けの性質を持つ場合は死亡の扱い自体が分かれること。
+（注）取得時刻: 2026-12-18 14:24 UTC。
