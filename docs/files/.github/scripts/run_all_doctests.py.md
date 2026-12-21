@@ -23,4 +23,15 @@ doctest は関数の読み方の仕様であることが多いが、どこかが
 
 Check 512 は、import した道具の状態が他の Check へ漏れないよう、この道具を別の process で回す。
 
-**限り**: doctest の無い道具は数に入らない。doctest が正しい仕様かは見ない。`if __name__ == "__main__":` の外で仕事をする道具は import の時に動く。
+## Constraints
+
+doctest の無い道具は数に入らない。doctest が正しい仕様かは見ない。`if __name__ == "__main__":` の外で仕事をする道具は import の時に動く（Check 512 が別の process で回すのはそのため）。名の一覧を持たないので、新しい道具の doctest も自動で入る —— 一覧を足して絞らない。
+
+## Change impact
+
+Check 512（ADVISORY）がこの道具の self-test と全数の 2 回を回し、最後の行 `doctest-all: M modules / N examples / 0 failed / 0 collected-none` の形を照らす。出力の最後の行の形を変えるときは Check 512 の正規表現も同じ commit で直す。
+
+## Audience-specific notes
+
+- 道具を書く人: doctest を足したら、この道具で回る（`python3 .github/scripts/run_all_doctests.py`）。落ちたら関数か例のどちらが正しいかを決めて直し、例を消して黙らせない。
+- 機械層: BLOCKING へ上げるのは合議（他人の PR を止めうる）。
