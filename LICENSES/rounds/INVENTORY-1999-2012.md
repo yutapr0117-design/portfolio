@@ -72,6 +72,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-04 | `license-discuss` | **観測（"Draft of new OSI licenses landing page; please review." から 4 通・短い一覧へ導く案、特許を正しく扱うこと、献呈の型を勧める弁護士の文）** | `2012-04-license-discuss-licenses-landing-page-observed.txt` |
 | 2003-08 | `license-discuss` | **観測（"Can abandonment be irrevocable?" から 7 通・放棄の代わりに撤回できない許諾を、と勧めた翌日に、撤回された許諾も放棄と変わらないかもしれないと書いた弁護士の文、禁反言は依拠した人しか守らないという読み）** | `2003-08-license-discuss-can-abandonment-be-irrevocable-observed.txt` |
 | 2003-09 | `license-discuss` | **観測（Cowan 氏の 1 通・"may not" は読み違えられやすい）** | `2003-09-license-discuss-ossal-cowan-may-not-misreading-observed.txt` |
+| 2003-09 | `license-discuss` | **観測（Open Source Software Alliance License から 1 通・Nelson 氏 2003-09-26・なぜ FSF を差別する条を置くのか）** | `2003-09-license-discuss-ossa-nelson-why-discriminate-against-fsf-observed.txt` |
 | 2000-03 | `license-discuss` | **観測（"Wired Article on the GPL" から 15 通・cphack の譲渡のあとで GPL を撤回できるか、署名した書面が無い許諾は譲渡に優先するか（17 U.S.C. §205(e)）、条件が対価になるか）** | `2000-03-license-discuss-gpl-revocation-cphack-observed.txt` |
 | 2000-03 | `license-discuss` | **観測（Cowan 氏の 1 通・無条件の公の許諾は公有への献呈と取られうる）** | `2000-03-license-discuss-rms-position-cowan-unconditional-dedication-observed.txt` |
 | 2000-08 | `license-discuss` | **観測（"Public Domain and liability" と "Abandonment" から 3 通・公有化した作品の免責、登録の無い宣言による公有化）** | `2000-08-license-discuss-public-domain-liability-and-abandonment-observed.txt` |
@@ -226,6 +227,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（3of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（4of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Response to comments on Intel's proposed BSD+Patent lice → 観測保存** | 上記への提出者 Intel の応答。**「BSD より多くの権利を与えるライセンスが open でないとは論理的でない」**という主張と、その反論。 |
+| 2001-11 | `license-discuss` | **観測（Wonka Public Licence から 1 通・Nelson 氏 2001-11-14・依頼の文は何を解くのか）** | `2001-11-license-discuss-wonka-nelson-what-problem-is-it-solving-observed.txt` |
 | 2004-01 | `license-discuss`（観測）| **Public domain mistake? → 観測保存** | **promissory estoppel の 4 要件と、公開ライセンスに当てたときの反論** ——Cowan 氏「licensor は相手を知らないので要件 (2) が立たない」、Rosen 氏「estoppel は契約の法理で bare license とは無関係」。**§2.5 に直接当たる。** |
 | 2004-02 | `license-discuss`（観測）| **International treatment of the public domain → 観測保存** | **Engelfriet 氏「人格権は譲渡も放棄もできず、それゆえ他の方法で真に public domain へ入ることは不可能かもしれない」** —— §3 と §12 の中核問題に当たる 2004 年の議論。 |
 | 2005-04 | `license-discuss`（観測）| **Proposed new OSD item - patent termination → 観測保存（1of2 部）** | **Perens 氏「BSD には黙示の特許許諾が在る —— 自分の特許を体現するソフトを使用許諾つきで頒布すれば、その特許について estoppel を与えたことになる」**、Garrett 氏「OSD はそもそも特許許諾を要求していない」。**特許 gap の重みに直接当たる。** |

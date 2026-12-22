@@ -1,0 +1,51 @@
+Source: OSI license-discuss public archive, 2003-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2003-September.txt=2026-10-24T12:26:22Z
+Messages: 1 selected from 119 subject-filter matches.
+Subject-filter: literal "For Approval: Open Source Software Alliance License"
+Selected-subjects: ["For Approval: Open Source Software Alliance License"]
+Senders: Russell Nelson
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Fri Sep 26 19:46:28 2003
+From: nelson at crynwr.com (Russell Nelson)
+Date: Fri, 26 Sep 2003 15:46:28 -0400
+Subject: For Approval: Open Source Software Alliance License
+In-Reply-To: <20030925160944.GQ3288@perrin.nxad.com>
+References: <20030924220553.GA19624@perrin.nxad.com>
+	<m3k77xerrr.fsf@gossamer.airs.com>
+	<20030925044709.GL3288@perrin.nxad.com>
+	<m3k77xa24b.fsf@gossamer.airs.com>
+	<20030925064557.GO3288@perrin.nxad.com>
+	<16243.1677.37224.501962@desk.crynwr.com>
+	<20030925160944.GQ3288@perrin.nxad.com>
+Message-ID: <16244.38804.525308.514025@desk.crynwr.com>
+
+Sean Chittenden writes:
+ > > The GPL interferes with the creation of proprietary software.
+ > 
+ > Correct, which is what I object to and why I created the OSSAL.
+ > Businesses using OSSAL software would give the business the ability to
+ > create proprietary software, even though the non-core parts are most
+ > likely open and available to the public.
+
+That's really perverse, Sean.  Pretend that the GPL is a proprietary
+license for software distributed by the FSF.  Let's say that this
+business (the FSF) takes a piece of BSD-licensed software, makes even
+a trivial modification, and licenses it under their proprietary
+license (the GPL).  The software leaves the realm of software
+modifiable by you, or anyone else who wants to make proprietary
+changes.  You say this is bad, but it's exactly the same thing that
+happens when any other company does the same thing.  Why do you want
+your license to discriminate against the FSF?
+
+-- 
+--My blog is at angry-economist.russnelson.com  | Can I recommend python?
+Crynwr sells support for free software  | PGPok | Just a thought.
+521 Pleasant Valley Rd. | +1 315 268 1925 voice | -Dr. Jamey Hicks
+Potsdam, NY 13676-3213  | +1 315 268 9201 FAX   | 
+--
+license-discuss archive is at http://crynwr.com/cgi-bin/ezmlm-cgi?3
+
+

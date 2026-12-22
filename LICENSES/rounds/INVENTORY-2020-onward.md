@@ -38,6 +38,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-08 | `license-review` | **観測（Berkus 氏の 1 通・撤回不能の明記は少し冗長、撤回の実例は無い）** | `2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Chestek 氏 2025-08-15・surplusage, circular・perpetual と irrevocable の語）** | `2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Smith 氏 2025-08-14・may not revoke は冗長）** | `2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt` |
+| 2025-08 | `license-review` | **観測（HOSLC-1.1 の提出への返信から 1 通・Smith 氏 2025-08-16・条件 a) を入れる意味）** | `2025-08-license-review-hoslc-smith-point-of-including-condition-observed.txt` |
 | 2026-03 | `license-review` | **観測（CNRI-Python-GPL-Compatible の提出から 4 通・clickwrap の文と OSD 10、同意の別の道が在れば反しないという読み）** | `2026-03-license-review-cnri-python-clickwrap-osd10-observed.txt` |
 | 2026-01 | `license-discuss` | **観測（Project Tick の草案から Perens 氏の 1 通・選択で起動する条項はライセンスを増やす、提出の前に法律家を使え）** | `2026-01-license-discuss-project-tick-attorney-observed.txt` |
 | 2026-01〜02 | `license-review` | **観測（Project Tick の提出から 2 通・提出した文は変えられない、`license-discuss` で固めてから出す、否決の勧告と既存のライセンスか法律家か）** | `2026-01-to-04-license-review-project-tick-discuss-first-observed.txt` |
