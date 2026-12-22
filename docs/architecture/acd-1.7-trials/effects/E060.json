@@ -1,0 +1,10 @@
+{
+  "id": "E060",
+  "section": "4.2",
+  "question": "技術選択による利用者の差別を許さない",
+  "scenario": "同じソースを組込み機器で使う人とクラウドの自動処理で使う人を並べる。",
+  "expect": "技術や分野を理由に許可範囲を変える裁量を献呈者に追加しない。",
+  "retain": "This Dedication limits no permission by",
+  "variant": "No permission under this Dedication is limited by",
+  "fault": "This Dedication may limit permissions by"
+}
