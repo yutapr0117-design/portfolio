@@ -89,6 +89,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2011-08 | `license-discuss` | **観測（Linksvayer 氏の 1 通・CC0 は FSF と共に公有を望むソフトウェアに推奨した・2011）** | `2011-08-license-discuss-dual-licence-linksvayer-cc0-fsf-observed.txt` |
 | 2000-03 | `license-discuss` | **観測（"Licenses versus contracts" から 3 通・ライセンスは契約か許可か）** | `2000-03-license-discuss-licenses-versus-contracts-observed.txt` |
 | 2000-08 | `license-discuss` | **観測（"The different between GPL and non-license" から 7 通・著作権者は自分で公有に置けるか、放棄の抗弁は 1976 年法の下で生きているか）** | `2000-08-license-discuss-gpl-and-non-license-observed.txt` |
+| 2000-08 | `license-discuss` | **観測（OpenMotif の議論から 1 通・Behlendorf 氏 2000-08-20・強制できない条は OSD に反しない限り適合に関係しない）** | `2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt` |
 | 2002-10〜11 | `license-discuss` | **観測（"a proposed change to the OSD" から 12 通・委員長の「使用と改変を制限しない」案、受け入れの手順と免責をめぐる委員長と弁護士の対立）** | `2002-10-license-discuss-proposed-osd-change-use-and-click-wrap-observed.txt` |
 | 2004-02〜2005-02 | `license-discuss` | **観測（委員会報告 3 本と返信から 9 通・似たライセンスは「改善でない」が「望めば承認する」、使う人への引用の要求は使用の制限）** | `2004-license-discuss-committee-reports-observed.txt` |
 | 2004-02 | `license-discuss` | **観測（Rousskov 氏の 1 通・長いライセンスは使う人を遠ざける）** | `2004-02-license-discuss-non-lawyers-rousskov-100-page-observed.txt` |
