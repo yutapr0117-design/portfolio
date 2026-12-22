@@ -1,0 +1,10 @@
+{
+  "id": "E073",
+  "section": "5.3",
+  "question": "方式の欠缺に関する禁反言の法的限度を残す",
+  "scenario": "ある法域で禁反言の主張が一部だけ認められると仮定して、直前の約束との関係を調べる。",
+  "expect": "法的限度を無視した効力を言い切らない。直前の不行使の約束は独立に読む。",
+  "retain": "To the fullest extent the law permits, the Dedicator is estopped",
+  "variant": "To the fullest extent the law permits, the Dedicator is likewise estopped",
+  "fault": "Even where prohibited by law, the Dedicator is estopped"
+}
