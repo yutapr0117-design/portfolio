@@ -175,3 +175,43 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
 **この節が establish しないこと**: ACD の定めの無い語が審査で問われるか、問われたら不承認になるか。却下の 4 つで、定めの無い語が決め手だったこと。
 
 **反映**: against #268（「議論で解けたかどうか」の中身として、CAL が問われた 2 語を承認の前に定め直したことを足し、同時に「定めの無いまま承認された前例ではない」と限る）・O103（Project Tick の否決の隣に、定めの無い語の読みが OSD に反するとされた Ritchey・Zeppelin と、却下の Milenium を足す）・against #342（*holds* の逆側に、(c) の備えの型を足す）—— どれもドシエへ送る（register の B15 は主題適格の行なので、ここには当てない）。
+
+## 1.576 決める側の名の人が、提出の本文を「曖昧」と書いた提出（42）と、その帰結 —— 承認された 8 のうち 5 は、承認の前に本文を改訂していた
+
+**問い**: against #268 は「同じ委員会が曖昧さを一方では容れ、他方では否決の理由にしている —— 違いは議論で解けたかどうか」と書き、2026-12-01 の注で、これは CAL と Project Tick GPL の 2 例からの読みだと限った。では全期間で、決める側の名の人が提出の本文を曖昧と書いた提出は、どう決まったか。
+
+**数え方**: `census_decision_statements.py` の `conversations()` の全 28,479 通から、`is_decider(frm)` の通の `own_text(body)`（空白を均した文）に、大文字小文字を無視して `\bambigu(?:ous|ity|ities|ously)\b|\bunclear\b|\bvague(?:ly|ness)?\b` を当てた（1 通を 1 回）。当たりは 272 通で、そのうち `license-review` の写しの通が 147 通。審査の仕組みを論じるスレッド（*"Resolving ambiguities in OSD"*・*"Evolving the license review process"*・委員会の報告ほか）を除き、残りを 1 通ずつ読んで、話し手が**提出の本文**（条・語・定義）を曖昧・不明瞭・あいまいと書いた通を残した。提出の目的が不明瞭だという通（CasperLabs）、OSD や他のライセンスの曖昧さを言う通（MXM・Twente の OSD 6 の行）、提出者本人の通（BSD+Patent の Smith 氏・Unicode 3 の Smith 氏）は外した。残ったのは 42 の提出である。
+
+**42 の提出**: EUPL（2008）・OSCL・CeCILL 2.1・NOSA 2.0・SFSL 1.3.5・UPL・TOPPERS（レガシー）・OSET PL・Moritz30・W3C（2015 年版）・L0-R・CFSL 1.1・SSPL・Twente・CAL・OpenLDAP 2.8（レガシー）・OIN（2 つの版）・Ritchey・YOS・Open Logistics・Open Constitution・Zeppelin・2024-05 の名の無い提出（件名 *"License review"*）・Open Source Protection License・FFOL・ADVPL・Berkeley Artistic V5・Accountable Resolver・ModelGo の各版・MGB 1.0・Better Attribution・MIT-I・Orivex OSN・Misty Foundation・IDCIYMI・Project Tick GPL・FARCL・Modified 0BSD・CNPL・Milenium・MutuaL・OpenMDW。
+
+**帰結**（SPDX の `licenses.json` の `isOsiApproved`・2026-12-22 に `gh api` で取得、と議事録・スレッドの記録で照らした）:
+
+1. **承認されたのは 8 つ** —— EUPL-1.1・CECILL-2.1・UPL-1.0・OSET-PL-2.1・W3C-20150513・CAL-1.0・OLDAP-2.8・OLFL-1.3。
+2. **8 つのうち 5 つは、承認の前に本文を改訂していた。**
+   - UPL: Richard Fontana 氏 2014-04-15 は [*"I think the license is unclear as to the scope of"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt#L520-L520) と書いた。提出者は 2014-07 から 2015-02 まで改訂を重ね、Simon Phipps 氏 2015-02-18 は、理事会が [*"approve the license subject to"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-3of3.txt#L367-L367) 最後の起草の調整を条件に承認した、と書いた。
+   - OSET PL: Fontana 氏は 4 条を MPL 2.0 の形に戻すよう [*"we ask that the OSET Foundation"*](rounds/2015-09-to-11-license-review-oset-public-license-observed.txt#L128-L128) と求め、2015-11-12 に [*"The OSI has approved the OSET Foundation Public License version 2.1."*](rounds/2015-09-to-11-license-review-oset-public-license-observed.txt#L163-L163) と知らせた。この改訂の求めは特定の利用者への優遇についてで、Lawrence Rosen 氏 2015-09-07 が *"vague"* と書いた公益の文言についてではない。
+   - Open Logistics: 1.0 から 1.1・1.2・1.3 と改訂し、Pamela Chestek 氏は [*"We will consider version 1.2 withdrawn and this a resubmission."*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L260-L260) と書いた。理事会の知らせは [*"The Board of the Open Source Initiative approved the Open Logistics License version 1.3"*](rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt#L324-L324) である。
+   - EUPL: Bruce Perens 氏 2008-03-17 は、ある言い換えが [*"would remove ambiguity."*](rounds/2008-03-license-review-eupl-perens-choice-of-law-not-grounds-observed.txt#L28-L28) と書いた（同じ通で [*"I am not representing OSI, just myself."*](rounds/2008-03-license-review-eupl-perens-choice-of-law-not-grounds-observed.txt#L18-L18) とも書いている）。提出者の側は 2009-01-26 に、改訂した草案 1.1 を [*"was submitted to OSI on 13 May 2008."*](rounds/2009-01-license-review-eupl-status-schmitz-revised-draft-1-1-observed.txt#L32-L32) と書いた。承認されたのは 1.1 である。
+   - CAL: 問われた語を承認の前に定め直したことは §1.575 の項 1 に書いた。McCoy Smith 氏 2019-05-11 は、同じ審査で [*"Complexity that results in ambiguity is, in my opinion, a valid reason to decline approval of a license"*](rounds/2019-04-license-review-cal-approval-observed-14of61.txt#L226-L226) と書いた。
+3. **本文を変えずに承認されたのは 2 つ。**
+   - W3C の 2015 年版: Carlo Piana 氏 2017-08-10 は [*"Thank you for resolving the ambiguity, which indeed does not come from"*](rounds/1999-2024-license-review-w3c-software-license-observed-4of7.txt#L158-L158) と書いた（続く行は、曖昧さが本文からではなく、ライセンスの性格の主張から来たと書く）。Fontana 氏 2017-11-29 は [*"The OSI has approved the W3C Software and Document License (2015), as"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L414-L414) 提出のとおり承認したと知らせた。**議論だけで解けた例は、42 のうちこの 1 つである。**
+   - OpenLDAP 2.8（レガシー）: Smith 氏 2019-08-13 は [*"so this license has some drafting/ambiguity issues"*](rounds/2019-08-license-review-openldap-legacy-smith-drafting-ambiguity-observed.txt#L23-L23) と書いた。2003 年の本文のまま、委員長の Chestek 氏 2019-09-23 は [*"The motion was brought and the Board approved the license by unanimous"*](rounds/2019-09-license-review-openldap-legacy-chestek-approved-unanimous-observed.txt#L22-L22) と知らせた。レガシーの承認は、既に使われている本文を対象にする。
+4. **CeCILL 2.1 は、改訂したかを照らしていない。** Simon Phipps 氏 2012-04-06 は [*"Once again, it's unhelpful as it uses a vague term in a general way."*](rounds/2012-04-to-05-license-review-cecill-2-1-observed.txt#L52-L52) と書いた。再提出を経て、Luis Villa 氏 2013-07-08 が [*"Following up on the decision of this list, the board has approved, and"*](rounds/2013-07-license-review-cecill-2-1-villa-approved-published-observed.txt#L17-L17) と知らせた。2012 年の本文と 2013 年 3 月の本文の差は確かめていない。
+5. **承認されていないのは 32、審議中が 2（ModelGo・OpenMDW）。** 決定の記録が曖昧さや起草を名指すのは次の 5 つ。
+   - NOSA 2.0: 理事会の決議（Fontana 氏 2017-11-29 の知らせ）は [*"in view of the length, complexity, and ambiguities in the"*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-13of23.txt#L172-L172) 提出の草案を理由に、適合を確かめられないとして [*"OSI thus can neither approve nor reject the license"*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-13of23.txt#L175-L175) と決め、新しい草案を求めた。
+   - 2026-09-24 の理事会の議事録が、委員会の委任による却下として記す 4 つ: Project Tick GPL と CNPL は [*"(Poor drafting; no response)"*](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L51-L52)、Milenium と MutuaL は [*"(Poor drafting; argument without revision)"*](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L53-L54)。
+
+   ほかに、Ritchey と Zeppelin の却下（§1.575・定めの無い語の読みが OSD に結び付けられた）、SSPL の提出者による取り下げ（Eliot Horowitz 氏 2019-03-08・アーカイブの `license-review-2019-March.txt`・写しは置いていない）、L0-R の「決定しない」（§1.575 の項 7）、Open Constitution の `license-discuss` への移し（§1.575 の項 10）がある。Moritz30 には決定の記録が見つからなかった（§1.575 の項 11）。残りの 21 は、決定の記録を照らしていない。
+6. **基準を当てて「曖昧さは無い」とした承認もある。** Blue Oak の審査で Chestek 氏 2023-12-11 は、新規の基準 [*"the ambiguity must not have a material effect on the"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L394-L394) を引き、当たる語を見つけなかった。この 1 つは 42 に数えていない。
+
+**ACD にとっての意味**:
+
+- (a) **#268 の「議論で解けた」の中身は、全数で見ると多くが「審査の中で本文を改訂した」である。** 承認された 8 つのうち 5 つが改訂した。議論だけで解けたのは W3C の 1 つで、そこでは曖昧さが本文から来ていなかった。2026 年の却下の分類 *"argument without revision"* も、この向きと合う。
+- (b) **有利な側**: 曖昧さを指摘された提出のうち 8 つは承認された。改訂を重ねた提出（Open Logistics は 3 回、UPL は少なくとも 2 回）も承認されている。指摘はそれだけで致命ではなく、版を改めて応える道が前例にある。ACD が次の版を出す道筋は、これと同じ形である。
+- (c) **不利な側**: 改訂で応えるには、何を指摘されたかを知る必要があり、議論の場に居る必要がある（B14）。凍結した本文を審査中に直さない ACD の規律は、承認された 5 つの道筋（審査中に版を改める）と擦れる（board-decisions §4a が 2026 年の却下について書いたこと）。NOSA 2.0 の決議は、長さ・複雑さ・曖昧さを 1 つの理由として並べた（B3）。
+
+**逆側**: 42 は 3 語の型で拾った数で、*"confusing"*・*"not clear"*・*"imprecise"* などで書いた通は入らない（下限）。どの通が「提出の本文」を言っているかは我々の読みで、Open Logistics の Chestek 氏（新しい定義は曖昧さを作る機会になる、という注意）のような弱い指摘も 1 つに数えた。`is_decider` は名で照らし、当時の役を見ない —— Perens 氏は 2008 年に自分は OSI を代表しないと書き、Smith 氏の 2017〜2019 年の役は確かめていない。承認の前の改訂が、指摘された曖昧さの箇所そのものを直したかは、CAL のほかは照らしていない（OSET は別の箇所の改訂だった）。承認されていない 32 のうち、21 は決定の記録を照らしておらず、取り下げや放置も含む。曖昧さの指摘の有無で帰結を比べる対照（指摘の無かった提出の承認の率）は取っていない。
+
+**この節が establish しないこと**: 曖昧さを指摘された提出が承認される確率。改訂すれば承認されること。ACD の本文が審査で曖昧と書かれるか。
+
+**反映**: against #268（「議論で解けたかどうか」に、全期間の 42 の提出で承認 8・その 5 は改訂・議論だけは W3C の 1 つ、を足す）・B3（NOSA 2.0 の決議が長さ・複雑さ・曖昧さを並べたこと）—— どちらもドシエへ送る。

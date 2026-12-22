@@ -1,0 +1,104 @@
+Source: OSI license-review public archive, 2019-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2019-August.txt=2026-10-24T12:28:23Z
+Messages: 1 selected from 24 subject-filter matches.
+Subject-filter: literal "For Legacy Approval: OpenLDAP Public License"
+Selected-subjects: ["For Legacy Approval: OpenLDAP Public License"]
+Senders: Smith, McCoy
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy.smith at intel.com  Tue Aug 13 20:14:45 2019
+From: mccoy.smith at intel.com (Smith, McCoy)
+Date: Tue, 13 Aug 2019 20:14:45 +0000
+Subject: [License-review] For Legacy Approval: OpenLDAP Public License
+In-Reply-To: <c83d3b13-cb35-46d1-82c1-8c2af2f16e87@openldap.org>
+References: <488b5cc9-4875-3ff3-3f06-dbc81eb4861c@openldap.org>
+ <2D52F7EE739F8542A700CAB96276B5199F4034E2@fmsmsx117.amr.corp.intel.com>
+ <c83d3b13-cb35-46d1-82c1-8c2af2f16e87@openldap.org>
+Message-ID: <2D52F7EE739F8542A700CAB96276B5199F40376F@fmsmsx117.amr.corp.intel.com>
+
+So the copyright file is a "list of conditions" and a "disclaimer"?
+
+If that's the intent, I'm not sure that's consistent with the text used, so this license has some drafting/ambiguity issues, particularly since both clause 1 and 2 specifically reference "copyright statements and notices" which makes the use of "list of conditions" and "disclaimers to also reference copyright notice files redundant.
+
+-----Original Message-----
+From: Howard Chu [mailto:hyc at openldap.org] 
+Sent: Tuesday, August 13, 2019 12:50 PM
+To: License submissions for OSI review <license-review at lists.opensource.org>; Smith, McCoy <mccoy.smith at intel.com>
+Subject: [License-review] For Legacy Approval: OpenLDAP Public License
+
+Smith, McCoy wrote:
+> What's the difference between:
+> 
+> "Redistributions in binary form must reproduce ... this list of conditions, and the following disclaimer"
+> 
+> and
+> 
+> "Redistributions must contain a verbatim copy of this document"?
+> 
+> Seems like the same obligation, recited twice using different language.
+
+No, "this document" only means this LICENSE file, but clause #2 also requires reproducing the COPYRIGHT file. And individual files within the source tree have their own particular copyright statements, which clause #1 requires they reproduce as well.
+> 
+> Also, are there any substantive differences between this license and BSD-3 clause?
+
+My reading of the BSD-3 Clause indicates that there is only a single copyright owner and single copyright statement for the entire source tree, but that is not the case here.
+
+> 
+> -----Original Message-----
+> From: License-review 
+> [mailto:license-review-bounces at lists.opensource.org] On Behalf Of 
+> Howard Chu
+> Sent: Tuesday, August 13, 2019 12:21 PM
+> To: license-review at lists.opensource.org
+> Subject: [License-review] For Legacy Approval: OpenLDAP Public License
+> 
+> License text:
+> The OpenLDAP Public License
+>   Version 2.8, 17 August 2003
+> 
+> Redistribution and use of this software and associated documentation ("Software"), with or without modification, are permitted provided that the following conditions are met:
+> 
+> 1. Redistributions in source form must retain copyright statements
+>    and notices,
+> 
+> 2. Redistributions in binary form must reproduce applicable copyright
+>    statements and notices, this list of conditions, and the following
+>    disclaimer in the documentation and/or other materials provided
+>    with the distribution, and
+> 
+> 3. Redistributions must contain a verbatim copy of this document.
+> 
+> The OpenLDAP Foundation may revise this license from time to time.
+> Each revision is distinguished by a version number.  You may use this Software under terms of this license revision or under the terms of any subsequent revision of the license.
+> 
+> THIS SOFTWARE IS PROVIDED BY THE OPENLDAP FOUNDATION AND ITS CONTRIBUTORS ``AS IS'' AND ANY EXPRESSED OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL THE OPENLDAP FOUNDATION, ITS CONTRIBUTORS, OR THE AUTHOR(S) OR OWNER(S) OF THE SOFTWARE BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+> 
+> The names of the authors and copyright holders must not be used in advertising or otherwise to promote the sale, use or other dealing in this Software without specific, written prior permission.  Title to copyright in this Software shall at all times remain with copyright holders.
+> 
+> OpenLDAP is a registered trademark of the OpenLDAP Foundation.
+> 
+> Copyright 1999-2003 The OpenLDAP Foundation, Redwood City, California, USA.  All Rights Reserved.  Permission to copy and distribute verbatim copies of this document is granted.
+> 
+> ----------------
+> 
+> Rationale:
+> 
+> The OpenLDAP Public License has been in use since 1998, with this latest revision in 2003. Previous versions of the license were already OSI approved back in 2001.
+> https://www.openldap.org/lists/openldap-announce/200206/msg00001.html
+> I am not aware of the circumstances why the license was de-listed.
+> 
+> It is essentially a BSD 3-clause license. It is currently an FSF-approved license.
+> 
+> ----------------
+> 
+> Proliferation category:
+> Licenses that are redundant with more popular licenses (BSD 3-clause)
+
+--
+  -- Howard Chu
+  CTO, Symas Corp.           http://www.symas.com
+  Director, Highland Sun     http://highlandsun.com/hyc/
+  Chief Architect, OpenLDAP  http://www.openldap.org/project/
+

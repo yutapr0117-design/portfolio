@@ -1,0 +1,25 @@
+Source: OSI license-review public archive, 2013-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2013-July.txt=2026-10-24T12:29:10Z
+Messages: 1 selected from 4 subject-filter matches.
+Subject-filter: literal "CeCILL 2.1 formally published"
+Selected-subjects: ["CeCILL 2.1 formally published on opensource.org"]
+Senders: Luis Villa
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From luis at lu.is  Tue Jul  9 02:54:00 2013
+From: luis at lu.is (Luis Villa)
+Date: Mon, 8 Jul 2013 19:54:00 -0700
+Subject: [License-review] CeCILL 2.1 formally published on opensource.org
+Message-ID: <CAFPTOkWaxRAkko1E6ZK+DjriX2nFPHs2ZPXVphKiH5BEyGg92Q@mail.gmail.com>
+
+Following up on the decision of this list, the board has approved, and
+I have published, CeCILL 2.1:
+
+http://opensource.org/licenses/CECILL-2.1
+
+Thanks to everyone for their participation-
+Luis
+
+
