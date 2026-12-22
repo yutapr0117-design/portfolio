@@ -1,0 +1,10 @@
+{
+  "id": "E057",
+  "section": "4.2",
+  "question": "許可された行為を必ず承諾したものとみなさない",
+  "scenario": "コードを読んだ人に、新しい契約への同意を当然に推定できるか検討する。",
+  "expect": "行為による承諾の可能性と全利用者が必ず同意したとの擬制を区別する。",
+  "retain": "may accept the offer",
+  "variant": "may constitute acceptance of the offer",
+  "fault": "always constitutes acceptance of the offer"
+}
