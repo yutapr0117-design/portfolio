@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVISION-PROTOCOL.md
 audience: 次のセッションの実装者（一次読者） / OSI license-discuss・license-review の参加者（§0 の英文）
-last-updated: 2026-12-01
+last-updated: 2026-12-22
 canonical-ref: LICENSES/FROZEN.md (凍結と venue の単一ソース) / LICENSES/ACD-1.0.discussion-log.md (指摘の記録) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
 
@@ -434,6 +434,8 @@ ACD-1.0 向けの完成メールから、提出対象 ACD-1.4 の事実と根拠
 
 **根拠**: 2026-09-24 の理事会議事録で、委員会は 2026-05 の委任を初めて行使し、4 本を理事会の議決なしに却下した。2 本の理由は *"Poor drafting; argument without revision"* —— 応答はしたが、直さずに反論した（`ACD-1.0.board-decisions.md` §4a）。同じ向きの文は 6 年前から在る: 当時の委員長の Pamela Chestek 氏 2020-02-28 *"There also needs to be some willingness to modify the license based on feedback. … If it's presented to license-review as "take it or leave it," the outcome for a newly written license is likely going to be "leave it.""*（`review-readings-2.md` §1.221）。その 2 年前には、理事会が同じ理由で判断を延ばしていた: Simon Phipps 氏 2018-10-15（Convertible Free Software License の審査・理事会の決定の報告）*"since there are so many comments indicating problems -- including drafting issues and multiple conflicts with the OSD -- that have so far not been addressed in a revised version, the Board has postponed any decision on this license for another month."*（§1.230）。2018・2020・2026 の 3 つの記録が、指摘に**改訂版**で答えることを判断の前提にしている。**逆側**: 凍結した本文は直さず次版で直す、という我々の手順は、審査の途中で「改訂版がまだ無い」と見える時間を作る —— この表の撤退線は、その時間を短くするために先に書いてある。`against.md` の `[TRADE]`（意図した設計上の取引・29 件）は、定義上「直すものは無い・立場を述べ切れているかが合否」で、審査で押されたときの答えが**説明だけ**になる項目である。そこで、本文に関わる `[TRADE]` 13 件について、**押されたら出す直しの形**か、**直さない理由を先に述べる赤線**かを、指摘を受ける前に決めておく。
 
+
+**全数で見た帰結（2026-12-22・`ACD-1.0.review-readings-11.md` §1.576）**: 決める側の名の人が提出の本文を曖昧・不明瞭と書いた提出は全期間で 42 あり、承認された 8 のうち 5（UPL・OSET PL・Open Logistics・EUPL・CAL）は、承認の前に本文を改訂していた。Open Logistics では、版を改めるたびに前の版を取り下げた扱いになった（Chestek 氏 [*"We will consider version 1.2 withdrawn and this a resubmission."*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L260-L260)） —— `OSI-APPROVAL-PLAN.md` の「審査中の変更」の行の「取り下げて新版を出す」と同じ形である。本文を変えずに議論だけで解けたのは W3C の 2015 年版の 1 つで、そこでは曖昧さが本文から来ていなかった。承認されなかった 32 のうち理由の記録が在る 16 では、13 が起草・曖昧さ・読めなさ・読みの割れを名指す（ambiguous・unclear・vague・drafting に狭めると 12）。**逆側**: 指摘された語を残したまま承認された前例もある（CeCILL 2.1 と、レガシーの OpenLDAP 2.8）—— 指摘は、いつも直すことを求めたわけではない。13 / 16 は 42 の中の数で、却下全体の比率ではない。議事録で決定まで読める窓では、42 に入らない regular の提出も 1 / 5 しか承認されていない（基底率と分けられない）。改訂が指摘の箇所そのものを直したかは、CAL のほかは照らしていない。この記録は「直せば承認される」とは言わない。
 **規則**: (1) 撤退線のある項目は、同じ指摘が 2 人から来たら、説明と一緒に直しの試作（`ACD-1.4-SECOND-CLARITY-TRIAL.md`）を返す。(2) 赤線の項目は、説明の最初の段で「直さない」と言い、その費用を自分から述べる（議事録の 2 本は、直さないこと自体ではなく、直さずに反論したことで却下された）。(3) どちらでも、指摘への返信は「何を変えたか / 変えないなら何を引き受けるか」で始める。
 
 | against | 条（1.4 草案） | 押されたら出す直しの形 | 費用 | 区分 |
