@@ -603,6 +603,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ae: 作業場の版の 1.0 からの差の一覧が無い形 (1.7 を開いた日から本文が採用の後に書くまで) —— 名の参照を無い冊へ"
+            "向け、468ae が「在るが … が無い」と ADVISORY で言うのを見る (2026-12-22・本文と統合の依頼・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_draft.py",
+    "find": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0.txt\"))",
+    "replace": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0-absent.txt\"))",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
