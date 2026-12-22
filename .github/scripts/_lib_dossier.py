@@ -743,14 +743,19 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
 # License Committee の委員長の在任 (YYYY-MM・両端を含む)。根拠 (2026-11-25 に引き直した):
 #   Fontana     — 2019-01-10 の license-review に "the License Committee Chair (currently me)"。始まりは確かめていない。
 #   Chestek     — 自分の署名 "Chair, License (Review) Committee" が 2019-05-24〜2025-02-14 に 191 通 (license-review / -discuss の写し)。
+#                 退いた後の 2026-04-23 の license-review に "When I was chair of the License Committee, succeeding Richard Fontana" (過去形・
+#                 Fontana 氏の後を継いだ —— 上の Fontana の終わりと並ぶ)。
 #                 議事録 2025-01-17 "appoint a new License committee chair as Pam's term on the board ends on April 1st"。
 #   Berkus      — 任命は議事録 2025-01-17 "Anne-Marie moves to appoint Josh Berkus as the new chair of the License Review Committee."
 #                 (Second: Tracy・"All others approve.")。効力の日は書いていない (同じ議事録は Chestek 氏の理事の任期が "ends on April 1st")。
 #                 Chestek 氏の署名は 2025-02-14 まで在るので、始まりの月 2025-03 は動かさず境目にする (2026-12-22・統合と機械層が
 #                 議事録を web-fetch で読んで直した。旧注は「始まりは直接の記録が無い推定」)。終わりは 2026-02-20 "his leadership as
-#                 Chair of the License Committee" (過去形で労う)。
+#                 Chair of the License Committee" (過去形で労う)。在任中の自署: 2025-12-10 の license-review (josh.berkus) の署名
+#                 "OSI Board Member / License Committee Chair" (写しの 2025〜2026 で引用でない自署はこの 1 通。2025-04-12 の返信が同じ署名を引く)。
 #   McCoy Smith — 議事録 2026-03-20 "McCoy reports for the Licensing Committee"、2026-02-20 も同氏が状況を報告。**委員長と名乗った
-#                 記録・任命の記録は未確認** (報告は委員でもできる。Berkus 氏の終わりと並ぶので始まり 2026-01 は推定)。
+#                 記録・任命の記録は未確認** (報告は委員でもできる。Berkus 氏の終わりと並ぶので始まり 2026-01 は推定)。2025〜2026 の写し
+#                 (~/osi-archive-cache・2026-12-22 の取得・最後の通は 2026-12-03) の同氏の 98 通で、引用でない行に "chair" は 0 (採掘の census・機械層が当て直した・
+#                 2026-12-22)。2026-08-27 の license-review は "[on behalf of the Licensing Committee]" と結ぶ —— 委員会の名で書くが委員長とは名乗らない。
 #   Nelson      — 2003-04 の license-discuss "License Approval Committee" で委員会を作り "I'd like it if somebody would step forward to
 #                 serve as the Committee chair" (このとき委員長ではない)。本人が報告の冒頭に "I'm the chair of the license approval
 #                 committee. This is my report" と書いた通が 2004-02〜2010-12 に在る (census_board_self_identification.py・2026-11-27)。
