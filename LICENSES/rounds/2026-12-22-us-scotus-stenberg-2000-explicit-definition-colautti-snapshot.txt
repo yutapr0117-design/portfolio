@@ -1,0 +1,16 @@
+Source: https://www.govinfo.gov/content/pkg/USREPORTS-530/pdf/USREPORTS-530-914.pdf
+Law: Stenberg v. Carhart, 530 U.S. 914 (2000)
+Articles: Opinion of the Court (1 sections below; 2 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-22 00:26:30 UTC by 94cc3c, from the PDF at the Source, extracted locally with pdf_text.py (repo).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: f462f2405f551d605ba3a49f3afba12020e82b3d34e1a7fb269f51f3bad3e70b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 1.11
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Stenberg v. Carhart, 530 U.S. 914 (2000) Opinion of the Court (explicit statutory definition, 530 U.S. at 942, quoting Colautti v. Franklin) =====
+"They are subject to the statute’s further explicit statutory definition, specifying that both terms include “delivering into the vagina a living unborn child, or a substantial portion thereof.” Ibid. When a statute includes an explicit definition, we must follow that definition, even if it varies from that term’s ordinary meaning. Meese v. Keene, 481 U. S. 465, 484–485 (1987) (“It is axiomatic that the statutory definition of the term excludes unstated meanings of that term”); Colautti v. Franklin, 439 U. S., at 392–393, n. 10 (“As a rule, ‘a definition which declares what a term “means” . . . excludes any meaning that is not stated’”); Western Union Telegraph Co. v. Lenroot, 323 U. S. 490, 502 (1945); Fox v. Standard Oil Co. of N. J., 294 U. S. 87, 95–96 (1935) (Cardozo, J.); see also 2A N. Singer, Sutherland on Statutes and Statutory Construction §47.07, p. 152, and n. 10 (5th ed. 1992) (collecting cases)."
+"That definition does not include the Attorney General’s restriction—“the child up to the head.” Its words, “substantial portion,” indicate the contrary."
+（注）取り出しは `.github/scripts/pdf_text.py`（repo）で、GovInfo の United States Reports の PDF（USREPORTS-530-914・sha256 bf2277ae20a08f9492cb3de87057b24a38aedfb4414aedb2b6046fca7befe349）から行った。この PDF は "fi" を合字 1 字で組み、道具はその字を落とす（取り出しは "denition"）。上の 2 つの片では、"definition" の 6 か所すべてに "fi" を戻した（ほかに "fi" を含む語は片に無い）。ほかは、行末のハイフンでの分かち（"axio- matic"・"Len- root"・"sub- stantial"）を繋ぎ、行の折り返しを 1 つの空白に均しただけである。2 つ目の片の前には、Thomas 判事の反対意見（post, at 998）を指す 1 文の残りと頁の頭書きがあり、省いた。Colautti v. Franklin（439 U.S. 379）そのものの写しは置いていない —— 上は Stenberg の法廷意見が引いた形である。
