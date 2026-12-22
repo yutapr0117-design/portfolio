@@ -42,6 +42,8 @@ Check 489 は Check 476 の引用除外を実行する 24 対照も持つ。第�
 
 - Check 489 は `attribution_wrap_selftest_errors()` で実 Check 470 を一時 corpus に適用し、引用を折り返しても帰属の判定と検査対象数が変わらないことを確認する。
 
+- 2026-12-23: 489 が名で呼ぶ自己検査 6 本（`attribution_wrap_selftest_errors`・`attribution_range_selftest_errors`・`comparison_argument_errors`・`submission_argument_errors`・`reference_context_errors`・`attribution_annotation_errors`）は `_lib_ci_selftests.py` へ無改変で移した（936 → 705 行）。ここは同じ名前で import し直すので、489 の呼び出しは変わらない。
+
 Check 489 は `attribution_range_selftest_errors()` で実 Check 470 の範囲と列を検査する。範囲の中間条を含める正常系と、単なる列・範囲外・未知の条・引用内の番号を誤って受け入れない対照を持つ。
 
 Check 489 は引用 drift 2 道具の実 CLI を 18 対照で検査する。submission gate の実 main も合成の通過・停止条件を用いた 10 対照で検査し、不正な引数では origin・gate の判定を始めないことを確かめる。引数なし・比較元だけ・同じ版同士・help を保持し、余分な引数や不正な版指定から測定結果を作らないことを確かめる。

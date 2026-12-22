@@ -11,7 +11,7 @@
 **委ねる条件** (議題 133 の (a)〜(j)・5/0/0):
   (a) 手元の ERROR が Check 489 の 1 行だけで、その項が全部「<道具>: 60 秒で終わらない (1 本だけで回しても)」。他の失敗
       (道具が rc≠0 で落ちる・期待の出力が無い・構文) が 1 つでも在れば委ねない (今までどおり STOP)。
-  (e) PR が 489 の表の道具の file かその import 先 (推移的・`import_closure`)、checks_ci_verify.py・_lib_ci_probe_table.py を触れば
+  (e) PR が 489 の表の道具の file かその import 先 (推移的・`import_closure`)、checks_ci_verify.py・_lib_ci_probe_table.py・_lib_ci_selftests.py を触れば
       委ねない (速さそのものを変えうる PR)。
   (g) CI は、head の SHA の Architecture pipeline の最新の run が success のときに限る (古い success へ遡らない・`pick_run`)。
   (h) その run の log の「OK: Check 489: 版確定日の道具 N 本」の N が、手元の重ねた木の tools489 の本数と同じこと。時間切れの道具の
@@ -36,7 +36,8 @@ from pathlib import Path
 
 ENV = "SAFE_MERGE_DEFER_489_TIMEOUT"
 WORKFLOW = "Architecture Constraint Validation Pipeline"
-GUARD_FILES = {".github/scripts/checks_ci_verify.py", ".github/scripts/_lib_ci_probe_table.py"}
+# _lib_ci_selftests.py は 2026-12-23 に checks_ci_verify.py から移した 489 の自己検査 6 本 (移す前は本体の中で守られていた)
+GUARD_FILES = {".github/scripts/checks_ci_verify.py", ".github/scripts/_lib_ci_probe_table.py", ".github/scripts/_lib_ci_selftests.py"}
 CLOSE_BELOW = 30  # (j) 時間切れの道具 1 本が単独でこの秒を下回ったら、口を閉じる時
 _ERR = re.compile(r"ERROR: Check 489: 版確定日に手で回す道具が動かない \((\[.*\])\)。")
 _ITEM = re.compile(r"^(?P<tool>[^:\s]+): 60 秒で終わらない \(1 本だけで回しても\)$")
@@ -133,6 +134,8 @@ def guarded_changes(changed: list[str], tool_files: set[str]) -> list[str]:
     ['.github/scripts/a.py', '.github/scripts/checks_ci_verify.py']
     >>> guarded_changes(["LICENSES/x.md", ".github/scripts/c.py"], {"a.py"})
     []
+    >>> guarded_changes([".github/scripts/_lib_ci_selftests.py"], set())
+    ['.github/scripts/_lib_ci_selftests.py']
     """
     return [f for f in changed if f in GUARD_FILES or (f.startswith(".github/scripts/") and f.rsplit("/", 1)[-1] in tool_files)]
 

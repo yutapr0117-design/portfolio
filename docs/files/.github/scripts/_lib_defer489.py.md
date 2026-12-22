@@ -19,6 +19,7 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 - 口は env `SAFE_MERGE_DEFER_489_TIMEOUT=1` でだけ開く。既定は閉じる（条件 (d)）。開け閉めは統合が行う。
 - 489 の 60 秒（`_lib_ci_probe_table.LIMIT_SECONDS`）は読むだけで、動かさない（条件 (c)）。
+- `GUARD_FILES` は 489 の本体・表・自己検査（2026-12-23 に `checks_ci_verify.py` から移した `_lib_ci_selftests.py`）。移した 6 本は移す前も本体の中で守られていたので、同じ被覆を保つ。
 - 489 の道具・本体・表を触る PR は委ねない（条件 (e)）。この file 自身も表に載る道具なので、この file を直す PR は口を使えない。
 
 ## Change impact
@@ -33,7 +34,7 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 ## How to verify
 
-`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 43 件・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 17 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
+`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 44 件・2026-12-23 に GUARD_FILES の 1 件を足した・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 17 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
 
 - 条件: 他の ERROR・時間切れでない項・本体を触る PR・SHA・success・本数・30 秒の境。
 - 古い success へ遡る・実行中の run を success と読む（`pick_run`）。
