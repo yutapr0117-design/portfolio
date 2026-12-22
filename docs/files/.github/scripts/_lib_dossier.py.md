@@ -89,3 +89,5 @@ register の中身や判断には関わらない。どの file を register と�
 468x の主表 After もこの module の照合を共有する。全断片・順序を照らし、欠けた断片を後続 Before が引く場合や明示された再改の印は保つ。削除側の短語や他条への残存を禁じる範囲は広げない。
 
 **索引の表示と Check 503（2026-12-01）**: `register_display_text` は HTML コメントと fenced example を空白にし、`register_other_side_misses` と `register_dated_addition_misses` が同じ表示対象を読むようにする。隠れた反対の見方・固有名・語数・節参照では、英語の索引の記載を満たせない。code span 内のコメント記号と escape した記号は残す。`register_visibility_selftest` は一時ファイルの 30 対照を両 consumer に通す。索引の本文・翻訳の意味・重大度は変更しない。完全な Markdown renderer や表の構造検査を置き換えるものではない。
+
+- 2026-12-22: CHAIR_TERMS の注を直した —— Berkus 氏の任命は議事録 2025-01-17 の動議に直接在る（効力の日は書いていない・Chestek 氏の署名は 2025-02-14 まで）。McCoy Smith 氏は委員長と名乗った記録・任命の記録が未確認（始まりは推定）。在任の値は変えていない（Check 505 の照らしは動かない）。
