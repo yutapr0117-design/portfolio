@@ -1,0 +1,10 @@
+{
+  "id": "E021",
+  "section": "1.9",
+  "question": "例示外のモデル開発工程も含める",
+  "scenario": "従来の訓練、評価、蒸留のどれにも当たらない新しいモデル開発工程を想定する。",
+  "expect": "列挙外の開発工程も計算利用に含めて検討する。結果に別の権利があるかは別に確認する。",
+  "retain": "or otherwise develop a machine learning model",
+  "variant": "or develop a machine learning model in another way",
+  "fault": "but not otherwise develop a machine learning model"
+}
