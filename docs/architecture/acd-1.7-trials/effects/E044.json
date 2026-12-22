@@ -1,0 +1,10 @@
+{
+  "id": "E044",
+  "section": "2.6",
+  "question": "死後の改変まで含めた同意の時点を保持する",
+  "scenario": "配布時は存命だった作者が亡くなった後で初めて翻訳が行われる。",
+  "expect": "死後の行為も文面上の同意の対象として検討する。特定の法域で同意が効くかは別に調べる。",
+  "retain": "at any time, even after the Dedicator's death",
+  "variant": "at any time, including after the Dedicator's death",
+  "fault": "only during the Dedicator's lifetime"
+}
