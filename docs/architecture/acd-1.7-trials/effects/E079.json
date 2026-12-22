@@ -1,0 +1,10 @@
+{
+  "id": "E079",
+  "section": "6.3",
+  "question": "虚偽の関係表示にも除外を及ぼす",
+  "scenario": "作者と共同開発したと虚偽の宣伝をするが、出資や推薦は主張していない。",
+  "expect": "虚偽の関係表示を資金提供だけに限らない。単なる出所説明とは区別する。",
+  "retain": "sponsored or is associated with a work",
+  "variant": "sponsored a work or is associated with it",
+  "fault": "sponsored a work but only through financial support"
+}
