@@ -1,0 +1,49 @@
+Source: OSI license-review public archive, 2012-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2012-September.txt=2026-10-24T12:28:02Z
+Messages: 1 selected from 27 subject-filter matches.
+Subject-filter: literal "Modular Open-source Software License"
+Selected-subjects: ["Request for Approval : Modular Open-source Software License (MOSL)"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Tue Sep 25 19:12:18 2012
+From: bruce at perens.com (Bruce Perens)
+Date: Tue, 25 Sep 2012 12:12:18 -0700
+Subject: [License-review] Request for Approval : Modular Open-source
+ Software License (MOSL)
+In-Reply-To: <Pine.BSM.4.64L.1209251902400.7216@herc.mirbsd.org>
+References: <505EDDF2.3020205@yahoo.fr>
+	<20120924171915.GA1185@mercury.ccil.org>
+	<50614546.2020208@yahoo.fr> <5061486A.3050301@perens.com>
+	<Pine.BSM.4.64L.1209251129130.4072@herc.mirbsd.org>
+	<5061DA83.4010908@perens.com> <5061DE72.9080202@yahoo.fr>
+	<5061E3C1.7080309@perens.com> <5061EF0B.5030001@yahoo.fr>
+	<5061F128.4090900@perens.com> <5061F4A3.8000203@yahoo.fr>
+	<5061FBA0.1010502@perens.com>
+	<Pine.BSM.4.64L.1209251902400.7216@herc.mirbsd.org>
+Message-ID: <50620212.7060801@perens.com>
+
+On 09/25/2012 12:04 PM, Thorsten Glaser wrote:
+> I don't think arbitrary terms can be added ? only those that don?t 
+> contradict the original provisions
+Just what such terms do and do not contradict the original ones is a 
+matter of interpretation. The GPL simplifies this issue by saying "no 
+further restrictions". The meaning in this case seems to be "only 
+compatible restrictions", where compatibility isn't defined.
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: bruce.vcf
+Type: text/x-vcard
+Size: 266 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120925/72fe5f76/attachment.vcf>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: smime.p7s
+Type: application/pkcs7-signature
+Size: 4460 bytes
+Desc: S/MIME Cryptographic Signature
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20120925/72fe5f76/attachment.p7s>
+

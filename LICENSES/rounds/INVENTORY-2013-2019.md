@@ -109,6 +109,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2013-09 | `license-review` | **観測（Villa 氏の 1 通・おおむね正しい、BSD・MIT の既定の本文は例外）** | `2013-09-license-review-miros-villa-roughly-right-observed.txt` |
 | 2013-08 | `license-discuss` | **観測（Rosen 氏の 1 通・OWFa の後継者を縛る約束、倒産法 365(n)、迂回しない約束）** | `2013-08-license-discuss-owfa-successors-bankruptcy-observed.txt` |
 | 2016-06 | `license-review` | **観測（Moritz30 の提出から 6 通・読めなければ適合しないと推定する、法律家への相談を要件にしない、長い語は効くために要る）** | `2016-06-license-review-moritz30-unclear-means-nonconformant-observed.txt` |
+| 2016-06 | `license-review` | **観測（Moritz30・Piana 氏 2016-06-07・5 条の新しいライセンスが定められていない）** | `2016-06-license-review-moritz30-piana-new-license-undefined-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React の別ファイルの特許許諾と、CC0 に添える特許の文言・4 通）** | `2016-12-license-discuss-react-patents-and-cc0-patent-language-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React のライセンスの会話から 1 通・Mitchell 氏 2016-12-02・すべての知的財産を名指すライセンスは無い）** | `2016-12-license-discuss-react-mitchell-all-ip-by-name-observed.txt` |
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |
