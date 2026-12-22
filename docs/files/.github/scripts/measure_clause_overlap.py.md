@@ -46,6 +46,7 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 
 ## Constraints
 
+- 2026-12-23: 文の単位の分析 16 個（`changed_sentences`・`pronoun_shift`・`dangling`・`coordination_gaps`・`universal_scope`・`universal_mark` と、`_SENT` ほか正規表現の定数 10）は `_lib_clause_sentences.py` へ無改変で移した（935 → 788 行）。ここは同じ名前で import し直すので、`--compare` の出力と、`_lib_sentence_occurrences` の `from measure_clause_overlap import _SENT, changed_sentences, pronoun_shift` は変わらない。
 - `refs_to` は `Sections 8.1 to 8.4` の途中の条、`Sections 3 to 5 and 8` の節全体も読む。実在する条の集合へ展開し、表示する文脈は範囲全体を含める。`--self-test-references` の17例は Check 489 から外部取得なしで実行する。
 
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
