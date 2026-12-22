@@ -74,163 +74,6 @@ _MUTATIONS_TAIL += [{
 }]
 
 _MUTATIONS_TAIL.append({
-    "name": "Check 489: checks_license_entry --self-test の memo から照合先 (load_sources) の差し替えを外す —— 16 回の consumer が 472n の照合を"
-            "やり直す 2026-12-03 以前の形 (手元 48.5 秒・CI で 60 秒越え・run 47126052591)。自己検査の終わりの「照合先を 1 度だけ読む」で止まる",
-    "file": ROOT / ".github" / "scripts" / "checks_license_entry.py",
-    "find": 'patch.object(vdq, "load_sources", load_once), ',
-    "replace": "",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489d: 自己検査の経過の閾値を 0 秒にする —— どの行も「上限の半分を越えた」と出る形で、ADVISORY が名指して鳴ることを確かめる"
-            " (2026-12-03・上限 60 秒に当たってから直すと列の PR が全部止まる)",
-    "file": ROOT / ".github" / "scripts" / "_lib_ci_probe_table.py",
-    "find": "SLOW_SECONDS = 30   #",
-    "replace": "SLOW_SECONDS = 0   #",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 割り込みで止めた子の停止を 1 回の /proc の読みで決める形へ戻す —— 終了処理中の ESRCH の一瞬の空で待ちを抜け、"
-            "次の読みで終了処理中の子を「止まらない」と数える (2026-12-03・run 47134672404 の「3028:?」)。どの OS でも走る settle の対照で止まる",
-    "file": ROOT / ".github" / "scripts" / "_lib_mutation_interrupt.py",
-    "find": "STABLE_READS = 3  #",
-    "replace": "STABLE_READS = 1  #",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 門の文の区切りを、完成した組だけで数える形へ戻す —— 閉じ忘れの開き・孤立した閉じを足しても中身が読めてしまう (PR 5206 の書き直し・2026-12-03)",
-    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
-    "find": 'if re.findall(rf"<!--\\s*(/?)\\s*{re.escape(tag)}(?=[\\s:>]|$)", text) != ["", "/"]:',
-    "replace": "if False:",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 印と結果の marker を数えない形へ戻す —— 正しい結果の後ろに読めない形の結果を足しても、読めた 1 つだけで通る (PR 5206 の書き直し)",
-    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
-    "find": 'raw_pins, raw_results = (len(re.findall(rf"<!--\\s*{tag}\\b", t)) for tag in ("GATE-PIN", "GATE-RESULT"))',
-    "replace": "raw_pins, raw_results = 1, 1",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 固定期間の履歴の日を author の日だけで見る形へ戻す —— author の日が固定の前で committer の日が後の変更を見落とす (議題 59)",
-    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
-    "find": "day = max(datetime.datetime.fromisoformat(x).astimezone(datetime.timezone.utc).date() for x in (at, ct)).isoformat()",
-    "replace": "day = datetime.datetime.fromisoformat(at).astimezone(datetime.timezone.utc).date().isoformat()",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 固定期間の履歴から門の文と指示文 (GATE.md) を外す —— 門の文を動かして戻す形が確定の道具を素通りする (PR 5206 の書き直し)",
-    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
-    "find": ',\n                     (f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha)):',
-    "replace": "):",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 470b・506 の「型が空」の止めで、作業中の版の名の逐条らしい別の形 (改名の取りこぼし) が在っても下書きの型の空を許す形へ"
-            " —— 確定から次版の逐条を作るまでの空だけを許す限定が消え、改名の取りこぼしで外向きの冊が黙って面から外れる (2026-12-04)",
-    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
-    "find": "            if working and not stray:\n",
-    "replace": "            if working:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: retire_freeze_orphans の「退役の数と同じ名の entry の数が合わなければ止まる」を外す —— 名の無い退役や、"
-            "同じ名の別の entry まで消す形 (確定の後に修復の候補や生きた mutation を黙って消す・2026-12-04)",
-    "file": ROOT / ".github" / "scripts" / "retire_freeze_orphans.py",
-    "find": "        if len(where) != count:\n",
-    "replace": "        if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: prepare_effect_reading の「dir の名に not-a-gate」の止めを外す —— 門でない比べ読みの dir が門の読みの dir と"
-            "同じ名で作れ、1 回きりの門の資料と混ざる (議題 70・2026-12-04)",
-    "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
-    "find": '    if "not-a-gate" not in out.name:\n',
-    "replace": '    if False:\n',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: list_open_items の議題番号の読みで「19・21.」のまとめ行の 2 つ目以降を数えない形へ —— まとめて記録した議題を"
-            "抜けと数え、一覧に偽の抜けが出る (2026-12-04・議題 55 の決定の 1 行)",
-    "file": ROOT / ".github" / "scripts" / "list_open_items.py",
-    "find": 'for n in (m.group(1), *m.group(2).split("・")[1:])}',
-    "replace": 'for n in (m.group(1),)}',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 508: 条が版の本文に在るかの照らしを外す —— 確定の道具が残した前の版の条番号 (「ACD-1.5 §11.2」) が、"
-            "適用の面に緑のまま残る (2026-12-04 の 1.5 の確定で 62 か所・議題 69)",
-    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
-    "find": "            if (cl is None and sec not in have[0]) or (cl is not None and f\"{sec}.{cl}\" not in have[1]):\n",
-    "replace": "            if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: fetch_osi_watch --weekly-pages の要約から WordPress の modified-date の <time> の読みを外す —— common-reasons の頁は"
-            "その形でしか日付を名乗らず、初回の比べが「日付が違う」と偽の変化を言う (2026-12-04 の試しの取得で実測・議題 72)",
-    "file": ROOT / ".github" / "scripts" / "fetch_osi_watch.py",
-    "find": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or re.findall(\n",
-    "replace": "        found = re.findall(r\"Last modified on ([A-Za-z]+ \\d+, \\d{4})\", text) or [] and re.findall(\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: screen_pr_diff の SEC? で、版によって条の頭が違うかを見ずに版を名乗らない § を全部旗にする形へ —— どの版でも同じ条を"
-            "指す § まで旗が立ち、採掘が見る旗が増えて本当に版で割れる § が埋もれる (2026-12-04・#7370 / #7371 の型)",
-    "file": ROOT / ".github" / "scripts" / "screen_pr_diff.py",
-    "find": "            if len(set(seen.values())) > 1:\n",
-    "replace": "            if True:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470: 作業版の読みの冊が 0 冊のとき、草案が直前の凍結版と同文かを見ずに通す形へ —— 試作が入って草案が変わっても冊が無いまま、"
-            "問いの引用の枝が空で通る (2026-12-04・1.5 の確定で 1.6 の冊が 0 冊・ドシエの指摘・本文の案)",
-    "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
-    "find": "    if same:\n",
-    "replace": "    if True:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: measure_clause_overlap の許可の声から「is or becomes entitled」の形を外す —— 試作の測定で、is と動詞の間に "
-            "or becomes が入ると許可の声が増えた条を 0 と言う (2026-12-04・T185 (a′) で実測)",
-    "file": ROOT / ".github" / "scripts" / "measure_clause_overlap.py",
-    "find": "(?:is|are)(?: or (?:becomes?|will be|may become))? (?:permitted",
-    "replace": "(?:is|are) (?:permitted",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 470: 草案が動かした条ごとの UNIQUE-READING の「- §N」の行の照らしを外す —— 冊が在るだけで読みが追いつかない形 "
-            "(11-19 の 468ac の型・議題 73 のドシエの条件・ADVISORY の本体を BLOCKING の自己検査で守る)",
-    "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
-    "find": "    return changed, [c for c in changed if c not in rows]\n",
-    "replace": "    return changed, []\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 444m: canonical-ref の注の照らしで、日付つきの経緯の除外を外し全部を現在の主張と読む —— 経緯の注 (applied here from … to …) "
-            "まで古い主張と数え、確定のたびに正しい注を書き換えさせる形 (2026-12-04・ドシエの指摘の枝)",
-    "file": ROOT / ".github" / "scripts" / "_lib_canonical_ref_claims.py",
-    "find": "and not re.search(r\"\\d{4}-\\d\\d-\\d\\d\", note) and",
-    "replace": "and",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 508: 適用の版について書く面で、版の名の無い文の § を適用の版に当てる枝を外す —— 確定の直後の LICENSE の "
-            "「(§10.1, §16.4, §16.6)」のような 1.5 に無い条が素通りする (2026-12-04)",
-    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
-    "find": "        elif (sentence or bare) and not names and default and not _OTHER_DOC.search(sent) and not _JA_NAMED.search(sent):\n",
-    "replace": "        elif False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 予行の consistency の失敗集計の読みを「Check N:」の形だけへ戻す —— 枝の名を括弧で添える RED (「Check 444m "
-            "(canonical-ref):」) を番号の読めないエラーと見て、確定の予行を誤って止める (2026-12-04・議題 75 の採掘の条件)",
-    "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
-    "find": "    if any(not re.match(r\"Check \\S+?(?: \\([^)]*\\))?:\", error) for error in errors):\n",
-    "replace": "    if any(not re.match(r\"Check \\S+?:\", error) for error in errors):\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
             "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",
     "file": ROOT / ".github" / "scripts" / "screen_pr_diff.py",
@@ -610,6 +453,14 @@ _MUTATIONS_TAIL.append({
     "find": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0.txt\"))",
     "replace": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0-absent.txt\"))",
     "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 441g: 草案の条文 (区切りの線より下) に採用した素材を指す指示語 (this repository) を入れる —— 別の採用者は本文を"
+            "書き換えないと使えない (基準 1 の without changing the terms・1.5 から先は 441g の構造だけが支え・issue 10586・#10587)",
+    "file": CURRENT_DRAFT,
+    "find": "END OF TERMS",
+    "replace": "These terms apply to this repository. END OF TERMS",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
