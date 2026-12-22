@@ -11,6 +11,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 
 | 日付 | venue | 相手 / 向き | 中身 |
 |---|---|---|---|
+| 2013-02 | `license-discuss` | **観測（code of conduct posted・Villa 氏 2013-02-08・当てながら直す）** | `2013-02-license-discuss-coc-posted-villa-still-beta-observed.txt` |
 | 2013-10〜12 | `license-review` | **観測（Tidepool Open Access to Health Data Software License の審査から 13 通・2 部の 1）** | `2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt` |
 | 2013-11 | `license-discuss` | **観測（Rosen 氏の 1 通・OSL と AFL は版を重ねて承認された）** | `2013-11-license-discuss-osl-afl-rosen-iterations-observed.txt` |
 | 2014-03 | `license-review` | **観測（Public Software License の審査から 1 通・Piana 氏 2014-03-12・より良い否認は価値の代わりにならない）** | `2014-03-license-review-psl-piana-disclaimer-not-a-proxy-observed.txt` |
@@ -75,6 +76,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-01 | `license-discuss` | **観測（Lindberg 氏の 1 通・後の CAL の前身「Autonomous Agent License」の事前の告知）** | `2019-01-license-discuss-autonomous-agent-license-lindberg-observed.txt` |
 | 2019-01 | `license-review` | **観測（Phipps 氏の 1 通・四つの自由は評価の前提、一般の利用のための承認、対等な権利）** | `2019-01-license-review-cfsl-phipps-general-use-observed.txt` |
 | 2019-01 | `license-review` | **観測（License Committee Report から Perens 氏の 1 通・人気投票でない・法律家でない人の起草・2019-01-09）** | `2019-01-license-review-committee-report-perens-not-popularity-non-lawyer-written-observed.txt` |
+| 2019-01 | `license-review` | **観測（License Committee Report・Fontana 委員長 2019-01-10・提案中の手順を審査中の提出の手引きに使う）** | `2019-01-license-review-committee-report-fontana-proposed-process-as-guide-observed.txt` |
+| 2019-01 | `license-review` | **観測（License Committee Report・Fontana 委員長 2019-01-18・新しい手順を審査中の SSPLv2 に当てる —— 採択の告知から 30 日）** | `2019-01-license-review-committee-report-fontana-newly-adopted-process-30-days-observed.txt` |
+| 2019-01 | `license-discuss` | **観測（Proposed license decision process・Fontana 氏 2019-01-18・理事会が手順を採った・今後も磨く）** | `2019-01-license-discuss-decision-process-fontana-adopted-refined-observed.txt` |
 | 2015-01 | `license-discuss` | **観測（"FAQ entry on CLAs" から 3 通・OSI は外向きのライセンスだけを審査する）** | `2015-01-license-discuss-osi-reviews-outbound-only-observed.txt` |
 | 2015-01 | `license-discuss` | **観測（Woolley 氏の 1 通・公有のライセンスは放棄の試みと代わりの許諾の組み合わせ）** | `2015-01-license-discuss-pd-customized-woolley-no-pd-licence-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL と OSD 9 の会話から 3 通・OSD は別の時代のために書かれた、承認済みのライセンスは OSD の隙を整えられる）** | `2018-10-license-review-osd9-written-for-another-time-observed.txt` |
@@ -95,6 +99,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-08 | `license-review` | **観測（OpenLDAP から Fontana 氏の 1 通・EUPL 1.0 の取り下げは引き上げ条項が受け手を縛ったため・2019-08-20）** | `2019-08-license-review-openldap-fontana-eupl-upgrade-clause-binding-observed.txt` |
 | 2019-08 | `license-review` | **観測（OpenLDAP から Berkus 氏の 1 通・更新の条項は非営利の財団なしには意味をなさない・2019-08-19）** | `2019-08-license-review-openldap-berkus-updatability-needs-nonprofit-observed.txt` |
 | 2019-08 | `license-discuss` | **観測（license-discuss 2019-08 から 1 通・Moderators）** | `2019-08-license-discuss-moderators-action-not-censor-technical-content-observed.txt` |
+| 2019-08 | `license-review` | **観測（CAL Beta 2 の審査・Phipps 氏 2019-08-23・moderator の量と長さの目安 —— 1 日に 2〜3 通を超えるのは例外）** | `2019-08-license-review-cal-beta2-phipps-moderator-volume-guideline-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |
 | 2019-05 | `license-review` | **観測（LBNL BSD の旧来の承認から 1 通・Fontana 氏 2019-05-17・起草の基準は今のほうが高い）** | `2019-05-license-review-lbnl-fontana-higher-drafting-standards-observed.txt` |
 | 2014-09 | `license-review` | **観測（"Sublicensing" から 4 通・再許諾で約束は落ちる、FOSS は直接の許諾、再許諾を許す理由を示せ）** | `2014-09-license-review-sublicensing-privity-observed.txt` |

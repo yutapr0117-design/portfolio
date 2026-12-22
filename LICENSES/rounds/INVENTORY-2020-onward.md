@@ -427,6 +427,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-02 | `license-discuss` | **観測（委員長の Chestek 氏の 1 通・書いた本人が説明し、代理人はうまくいかなかった、直す意思が要る）** | `2020-02-license-discuss-authors-explain-not-proxies-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（license-discuss 2020-02 から 1 通・Moderators）** | `2020-02-license-discuss-moderators-notice-board-aware-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（Columbia S&T Law Review の分析・McCoy Smith 氏 2020-02-29 の 1 通・1999〜2007 の承認の議論はアーカイブに全部は無い）** | `2020-02-license-discuss-columbia-analysis-smith-archive-incomplete-before-2007-observed.txt` |
+| 2020-02 | `license-discuss` | **観測（Member conduct・Chestek 委員長 2020-02-27・繰り返しの違反で理事会が購読者を外した）** | `2020-02-license-discuss-member-conduct-chestek-board-removed-repeated-observed.txt` |
 | 2021-09-12 | `license-review`（観測）| **委員会の Jam の勧告と Rationale Document → 観測保存** | *"to date, OSI has not used the number of projects adopting a license as a factor in deciding whether a license can be approved"*（`board-decisions.md` §2d）|
 | 2021-09 | `license-discuss` | **観測（Crane 氏の 1 通・AFL の文言は REUSE と SPDX の識別子での使用を妨げる）** | `2021-09-license-discuss-afl-reuse-crane-observed.txt` |
 | 2021-01-09 | `license-review`（観測）| **委員会の CERN-OHL の勧告と Rationale Document → 観測保存（抜粋）** | *"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。審査対象の基準である（`board-decisions.md` §2e）。本文の Exhibit A（ライセンス全文）は省いた |

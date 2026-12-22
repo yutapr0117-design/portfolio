@@ -1,0 +1,59 @@
+Source: OSI license-review public archive, 2019-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2019-August.txt=2026-10-24T12:28:23Z
+Messages: 1 selected from 110 subject-filter matches.
+Subject-filter: literal "For approval: The Cryptographic Autonomy License (Beta 2)"
+Selected-subjects: ["For approval: The Cryptographic Autonomy License (Beta 2)"]
+Senders: Simon Phipps
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From webmink at opensource.org  Thu Aug 22 23:33:09 2019
+From: webmink at opensource.org (Simon Phipps)
+Date: Fri, 23 Aug 2019 00:33:09 +0100
+Subject: [License-review] For approval: The Cryptographic Autonomy
+ License (Beta 2)
+In-Reply-To: <CAK2MWOugGFGUC628qzA0euppgkD=bht1Kc8-p0ykFmtBM0ampg@mail.gmail.com>
+References: <CAFQvZEPabzy-uJTOmqgtKMUCsET7wbSTmmH_3U2VMrkB9xeRdA@mail.gmail.com>
+ <cab0e8ad-5d6c-57a3-e388-243496f53201@berkus.org>
+ <CAFQvZENyQ=w5fDf8Lu3_aiPVCioi5txQ2T4T2YN9Nb_mDQxqYw@mail.gmail.com>
+ <8a196fc8-a802-23e2-abff-3782b6c57ee3@berkus.org>
+ <CAFQvZEO92npqZwVp+ohX14PRq0ef3cGHMRaioB9ir7BQnVFTag@mail.gmail.com>
+ <28c66a4f-445d-d6f6-7106-93d333c55ed5@opensource.org>
+ <42cca395-e6ea-2220-57f3-fa9a3f4908b2@opensource.org>
+ <CAK2MWOugpYpNN0v8sGSF=UOLA6BFWdLVLcV6T5OOEz+tKe54=g@mail.gmail.com>
+ <3e5383bb-27b4-20e8-361d-b5e7a1506a75@berkus.org>
+ <CAK2MWOun8V2Q_W3=H89=1jnUgVamQk0SZ8g1UFaZDLrkrRsYWQ@mail.gmail.com>
+ <CAK2MWOvNRnphGWZrSeUXgz1c+xZG=KRqA_sgC3VuTkDjo_CaTA@mail.gmail.com>
+ <ee00f4ac-a2e9-7266-1f94-dad3025048c6@berkus.org>
+ <CAK2MWOtvNUd3v6dqG4zcKzdA5hjV2KtXn+hv3Ofyvx7T-whZxA@mail.gmail.com>
+ <CAFQvZEMmVMA3gcrTpP+gLzwfrfjWJ8Do9pCDdiggDYP+c-jsXA@mail.gmail.com>
+ <CAK2MWOugGFGUC628qzA0euppgkD=bht1Kc8-p0ykFmtBM0ampg@mail.gmail.com>
+Message-ID: <CAA4ffp_6iaDuXF5EvOxg3MOYD67bNfZnCEt3uneG5LnYd3jAiw@mail.gmail.com>
+
+With a moderator hat on, list members - especially in this thread - should
+note:
+
+   1. It is not appropriate to post excessively, The flood of messages
+   alienates other participants and shows a lack of respect. As a guideline,
+   posting more than 2-3 times in a day should be the exception
+   2. Some matters require long messages, but repeatedly sending lengthy
+   and complex replies is discouraged. Please take the time to write shorter
+   and simpler messages rather than "shooting from the hip" - the deadlines
+   are long here.
+   3. Please avoid censorious messages. If you believe a participant needs
+   instructing in etiquette please contact the moderators.
+   4. Please do not characterise your views as those of OSI, even if you
+   are a past or present director. The OSI Board will make it clear when such
+   a statement is made.
+
+We aim for a light touch, but repeated exceptional behaviour has been and
+will be treated as a code of conduct violation.
+
+Thanks,
+
+Simon
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20190823/96fe521d/attachment.html>
+
