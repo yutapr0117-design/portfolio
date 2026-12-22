@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md (1 表の要約) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -406,7 +406,7 @@ incumbent は「著作者がいつでも改変を止められる」状態を残�
 ## 1.60 委員長が 3 か月前に「長さ」を承認しない理由として述べている —— そして我々はその数を測っていなかった
 
 **Linkumori Free License への Pamela Chestek 氏の返信**（`license-discuss` 2026-06-23）。
-**Licensing Committee 委員（元委員長）**であり、2025-03 までは委員長として `license-review` の審査を主導していた人物である（2026-06 の時点の委員長は McCoy Smith 氏）。
+**Licensing Committee 委員（元委員長）**であり、2025-03 までは委員長として `license-review` の審査を主導していた人物である（2026-06 の時点の委員長は McCoy Smith 氏）。〔2026-12-22 補い（ドシエ・役の出所）: **「2025-03 まで」は我々の読みである。**確かなのは次の 3 つ。(1) 本人の署名は *"Chair, License Review Committee"*・*"Chair, License Committee"*・*"Chair, Licensing Committee"* の 3 つの字で在り、写しの最後は 2025-02-11 の通の *"Chair, Licensing Committee"*（[`rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt`](rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt#L44-L44)）。(2) 理事会の議事録 2025-01-17（https://opensource.org/meeting-minutes/2025-01-17 ・2026-12-22 に統合が取得・rounds/ に写しは無い —— 取得の道具は 125 字までの引用しか返さない）は、Chestek 氏の理事の任期が 4 月 1 日に終わるので後任の委員長を任命する必要を述べ、同じ会合で Josh Berkus 氏を License Review Committee の新しい委員長に任命する動議を記録した（効力の日は書いていない）。(3) よって「2025-02 まで委員長として署名した・2025-01-17 に後任が任命された・理事の任期は 2025-04-01 まで」で、終わりの月はここからの読みである。**2026 年の McCoy Smith 氏の役**も読みである。議事録は 2026-02-20 に Berkus 氏の *"leadership as Chair of the License Committee"* を過去形で労い（[`rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt`](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51-L51)）、2026-03-20 に *"McCoy reports for the Licensing Committee"* と書く（[同](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L56-L56)）。Smith 氏が委員長と署名した通は見つかっていない（採掘の全数・2026-12-22）。道具の CHAIR_TERMS（`.github/scripts/_lib_dossier.py`）は両方を在任として扱う〕
 
 > That said, your license seems to be undergoing substantial **mission creep**. You originally said
 > it was to address the problem of attribution in a web-based context, but now you have added
