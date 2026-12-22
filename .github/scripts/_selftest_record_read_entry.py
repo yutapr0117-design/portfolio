@@ -60,6 +60,7 @@ def main() -> int:
         ("code-pipe", "合成の `a|b` を記録", "note", False),
         ("even-backslash-pipe", "合成 " + "\\" * 2 + "| を記録", "note", False),
         ("invalid-dry-run", "一つ目\n二つ目", "dry", False),
+        ("leading-date", "2026-12-22 に 合成の一行記録", "note", False),
     ]
     results = []
     # scripts は 1 回だけ写し、各ケースは hard link でつなぐ (2026-12-21・機械層): 19 ケースが 270 file を毎回写し、
