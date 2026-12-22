@@ -417,6 +417,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2026-06-19 | `license-review`（観測）| **Carlo Piana 氏の Linkumori への 1 通 → 観測保存** | *"not having an active project with an urgency to adopt a license or to have it approved, I would suggest deferring license review"*。個人の自著の利用が足りるとは限らないことの逆側である（`board-decisions.md` §2c）|
 | 2026-06 | `license-review` | **観測（Linkumori から Piana 氏の 1 通・誰の何か、理論上の試みか実際に使われるか・2026-06-17）** | `2026-06-license-review-linkumori-piana-who-and-is-it-used-observed.txt` |
+| 2026-06 | `license-discuss` | **観測（Linkumori・Chestek 氏 2026-06-21・Apache の owner を holder に変えた理由と、非独占の被許諾者は holder か）** | `2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt` |
+| 2026-06 | `license-discuss` | **観測（Linkumori・Fontana 氏 2026-06-22・copyright holder は owner と同義の広く使われる語）** | `2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt` |
 | 2020-08-04 | `license-review`（観測）| **委員会の MIT-0 の勧告と Rationale Document → 観測保存** | *"this is not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"*。理事会はこの勧告どおり承認した（`board-decisions.md` §2d）|
 | 2020-08 | `license-discuss` | **観測（Brasseur 氏・SPDX と OSI の手続きは並行・1 通・2020-08-25）** | `2020-08-license-discuss-license-review-process-brasseur-spdx-parallel-observed.txt` |
 | 2020-08 | `license-discuss` | **観測（Smith 氏の 1 通・提出者と法的な審査の人に実名を・2020-08-25）** | `2020-08-license-discuss-license-review-process-smith-name-legal-reviewer-observed.txt` |
@@ -578,6 +580,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-21 | OLG Hamburg | **観測（OLG Hamburg 5 U 104/24 の裁判所の press release・2025-12-10・PDF から手元で取り出した）** | `2026-12-21-de-olg-hamburg-5-u-104-24-press-release-2025-12-10-snapshot.txt` |
 | 2026-12-21 | 連邦最高裁 | **観測（Duguid 2021 の Alito 判事の補足意見・slip op. 2 頁・公式 PDF からの手元の取り出し）** | `2026-12-21-us-scotus-duguid-2021-alito-concurrence-reading-law-150-snapshot.txt` |
 | 2026-12-22 | 連邦最高裁 | **観測（Stenberg 2000 の法廷意見・530 U.S. 942・明示の定義と Colautti の引用・GovInfo の PDF からの手元の取り出し）** | `2026-12-22-us-scotus-stenberg-2000-explicit-definition-colautti-snapshot.txt` |
+| 2026-12-22 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（copyright holder と copyright owner の名詞 —— holder 24 本・owner 3 本・名詞を定めるのは Artistic-2.0 の 1 本のスクリプトの数え・MIT・GPL-2.0・GPL-3.0・Artistic-2.0・Apache-2.0・EUPL-1.2 の行を byte のまま・against-2 #342 の逆側）** | `2026-12-22-approved-licences-copyright-holder-owner-spdx-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |

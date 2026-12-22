@@ -87,3 +87,23 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと**: 2026-09-09 に予告された改定が、いつ、どの形で来るか。来たときに審査中の提出へどう当てられるか。項 1・2 の当て方は 2019 年の決定の手順についての 1 件で、行動規範の改定に同じ当て方がされることは言えない。
 
 **反映**: B14（項 1・2 —— `OSI-APPROVAL-PLAN.md` の 5 (b) の「提出の扱いには当たりうる」の支えと、逆側の「提出の直後に改定が出れば手順を合わせ直す」に、2019 年の 1 件の記録を足す。審査中の提出に採った手順が当てられ、期限は採択の告知の日から数えられた。先に出しても改定は避けられないので、オーナーの「改定の後に本申請」の順はこの記録で変わらない。項 3〜6 —— 本申請の後の審査のスレッドでの量の目安（moderator の 1 日 2〜3 通）、除名は理事会が繰り返しの違反に決めたこと、行動規範は当てながら直すものとして置かれたこと、*"Respect time and attention"* が 2020 年に審査中の提出者自身へ当てられたこと —— ドシエへ送る）。
+
+## 1.572 Chestek 氏の「holder が何かを知らない」の文脈 —— Apache の *copyright owner* を一部だけ *copyright holder* に変えた本文への問いで、同じスレッドで Fontana 氏は「holder は owner と同義の広く使われる語」と返した。承認済み 56 本では *copyright holder* が 24 本、*copyright owner* が 3 本で、名詞を定めるのは 1 本（読んだ日は 2026-12-22）
+
+against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non-exclusive licensee a "holder"?"* を、ACD が誰の権利に届くかを動詞 *holds* で言い、それを定めないことへの不利な事実として記録する。引いている文の通そのものの受領文は無く、2026-06-23 の通の引用の中にだけ在った。Duet の PR 10978 がこの事実を提出の材料（READY-TO-SUBMIT の 6）へ運ぶのを照らしたときに気づいた。通そのものと、同じスレッドの返事を読み、承認済みの本文の用法を数えた。
+
+1. **Pamela Chestek 氏 2026-06-21（`license-discuss` "Linkumori Free License, Version 1.0 – Submission for OSI Review"）** —— Apache-2.0 を元にした提出に、[*"You've changed some of the original Apache words to words that, in my opinion, are worse. What is the reason for changing "copyright owner" to "copyright holder"? I don't know what a "holder" is but I do know what an "owner" is. Is a non-exclusive licensee a "holder"? And you haven't changed it consistently throughout, which means you're creating an argument that there is some difference between a "copyright holder" and a "copyright owner.""*](rounds/2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt#L92-L98)
+
+   問いの対象は、元の本文が使う語を一部だけ別の語に変えたことである。同じ文書の中に 2 つの語が並ぶと、違いがあるという議論を生む、という指摘が後半にある。
+
+2. **Richard Fontana 氏 2026-06-22（同じスレッド・Chestek 氏への返事）** —— [*"This may now be moot (in the American English sense) because the submitter has apparently revised the license to consistently use "copyright owner", but it seems "copyright holder" is a fairly widely used alternative to "copyright owner" (the terms seem to be synonymous when looking at evidence of existing use) including in some governmental materials."*](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L28-L33) 続けて [*"In FOSS rhetoric/documents, it has been my casual observation that "copyright holder" seems to be preferred over "copyright owner","*](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L33-L35) と書いた。
+
+3. **承認済み 56 本の数え**（SPDX の license-list-data・commit cc4fe1ac・`rounds/2026-12-22-approved-licences-copyright-holder-owner-spdx-snapshot.txt`）—— *copyright holder(s)* は 24 本に在る（MIT・BSD の 3 本・GPL と LGPL の族・Artistic-2.0・OFL-1.1・UPL-1.0・W3C ほか）。*copyright owner(s)* は 3 本（Apache-2.0・それに倣う ECL-2.0・MulanPSL-2.0 —— MulanPSL は holder も持つ）。名詞を定めるのは Artistic-2.0 の 1 本だけで（*"Copyright Holder" means* の行）、Apache-2.0 も *copyright owner* を定めない。定めの無い holder を、許諾の効き方に関わる人の名に使う本文もある。GPL-2.0 と QPL-1.0 は、ライセンスを当てる通知を置く人に使う。GPL-3.0 の族は、追加の条件を認めうる人に使う。OFL-1.1 と W3C は、作品を出す人に使う。
+
+**ACD に当たる所**: against #342 の逆側に、3 つの材料が足りる。(a) Chestek 氏の問いは、元の本文の語を一部だけ変えたことへの問いで、holder の語そのものを使えないとした文ではない。後半の「違いがあるという議論を生む」は、同じ文書に 2 つの語が並ぶことへの指摘である。ACD は、著作権の側を *holds*、特許の側を *owns or controls*（1.4 §8.5 が *controlled* を定める）で言い分けている。この並びが同じ型の議論を生みうるかは、別に問われうる（不利の側に残す）。(b) 同じスレッドで、委員長を務めたことのある Fontana 氏が、holder を owner と同義の広く使われる語と返した。(c) 承認済みの本文では、定めの無い *copyright holder* の方が多数で、許諾の効き方に関わる人の名にも使われている。
+
+**逆側**: Chestek 氏の問い（非独占の被許諾者は holder か）に、スレッドの誰も答えていない。Fontana 氏の返事は語の同義を述べただけで、被許諾者がどちらに入るかは述べていない。しかも *"casual observation"* と自分で限っている。ACD は *holds* で許諾の届く範囲を決める。これは免責の主体や通知を置く人を名指す用法より重く、被許諾者が当てたときに何が渡るかは語から決まらない（#342 の本体・1.6 草案の 2.2 の末が閉じた分岐）。承認済みの本文が同じ語を定めずに使うことは、その分岐が審査で問われないことを意味しない。56 本は承認済みの全部ではない。Fontana 氏の 2026 年の役は、この通からは確かめていない（署名は無く、アドレスは個人のもの）。
+
+**この節が establish しないこと**: 審査者が ACD の *holds* を問わないこと。非独占の被許諾者が、承認済みのどの本文の下でどう読まれるか。
+
+**反映**: against #342（逆側に、項 1 の問いの対象が元の本文の語を一部だけ変えたことだったこと、項 2 の Fontana 氏の「同義の広く使われる語」、項 3 の 56 本の数え（holder 24・owner 3・定めるのは 1）を足し、Chestek 氏の問いに答えが無いことを同じ重さで残す。objection-map O84 と、PR 10978 が足す READY-TO-SUBMIT の 6 の引用に、受領文の link を足す —— ドシエへ送る）。

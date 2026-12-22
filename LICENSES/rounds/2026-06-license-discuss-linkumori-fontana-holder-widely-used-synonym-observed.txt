@@ -1,0 +1,46 @@
+Source: OSI license-discuss public archive, 2026-June.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2026-June.txt=2026-10-24T12:25:16Z
+Messages: 1 selected from 10 subject-filter matches.
+Subject-filter: literal "Linkumori"
+Selected-subjects: ["Linkumori Free License, Version 1.0 \u2013 Submission for OSI Review"]
+Senders: Richard Fontana
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From fontana at sharpeleven.org  Mon Jun 22 17:22:27 2026
+From: fontana at sharpeleven.org (Richard Fontana)
+Date: Mon, 22 Jun 2026 13:22:27 -0400
+Subject: [License-discuss] =?utf-8?q?Linkumori_Free_License=2C_Version_?=
+	=?utf-8?q?1=2E0_=E2=80=93_Submission_for_OSI_Review?=
+In-Reply-To: <06d7d86c-b607-4f96-bb4a-9c7cf5e1e1a1@chesteklegal.com>
+References: 
+ <CAPePE0LzffXBD-6QwcY9YC0CAiF8TkWbiGcpJsPv-cuRGycFWQ@mail.gmail.com>
+ <CAPePE0KzZ7wPv_KDyLfHNMao5TWUfa5-34umV2VepZoofa0b-A@mail.gmail.com>
+ <06d7d86c-b607-4f96-bb4a-9c7cf5e1e1a1@chesteklegal.com>
+Message-ID: 
+ <CAGT84B3eeSMvUZKvPzTM4nVrHskp0-B-rVhbhRe_nsBS8DjnHg@mail.gmail.com>
+
+On Mon, Jun 22, 2026 at 12:35 AM Pamela Chestek <pamela at chesteklegal.com> wrote:
+>
+> You've changed some of the original Apache words to words that, in my opinion, are worse. What is the reason for changing "copyright owner" to "copyright holder"? I don't know what a "holder" is but I do know what an "owner" is. Is a non-exclusive licensee a "holder"? And you haven't changed it consistently throughout, which means you're creating an argument that there is some difference between a "copyright holder" and a "copyright owner."
+
+This may now be moot (in the American English sense) because the
+submitter has apparently revised the license to consistently use
+"copyright owner", but it seems "copyright holder" is a fairly widely
+used alternative to "copyright owner" (the terms seem to be synonymous
+when looking at evidence of existing use) including in some
+governmental materials. In FOSS rhetoric/documents, it has been my
+casual observation that "copyright holder" seems to be preferred over
+"copyright owner", I think perhaps due to the influence of Richard
+Stallman and the Free Software Foundation (where, I'd hypothesize, the
+preference in FOSS, if there is one, originally arose). As to *why*
+that preference exists in FOSS, or at least in the part of it that is
+close to the FSF, I'd speculate that it's because of some discomfort
+in using more direct "ownership" rhetoric, as perhaps that seems to
+legitimize so-called intellectual property, especially in a context
+where the copyright owner is playing a neutral-to-positive role (from
+a free software/copyleft perspective).
+
+Richard
+
