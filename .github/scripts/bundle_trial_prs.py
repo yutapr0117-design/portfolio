@@ -15,6 +15,8 @@ README を作り、自己申告の数を measure_trial_book.py で照らした�
   3. dir の README と、dir の全 file の docs/files の写し (無いものだけ) を作り、1 つの commit にする。
   4. 各 file の自己申告 (「単独で N 語」「45 語超の文は N、最長 N 語」) と、measure_trial_book.py の `--select <file の節>` の値を並べた
      表を stdout に出す (束の PR の本文に貼る)。「どの形の数か」の列は、file の節 (「## N.」) の全部の組を当てた値であることを書く。
+  5. 元の PR の本文が `python3 [-I] <path>.py` の形で名指す道具のうち、束の木に無いものを名指す (2026-12-23・E 系の本文が
+     まだ届いていない `check_effects.py` を名指していた・統合の依頼)。本文のコマンドを読む人が main の道具で回せるかを、束ねる時に見る。
 
     python3 .github/scripts/bundle_trial_prs.py 9329 9331 9333          # PR を名指す
     python3 .github/scripts/bundle_trial_prs.py --open                  # 開いている PR のうち差が dir の中だけのものを全部
@@ -65,6 +67,26 @@ def tool_report(out: str) -> tuple[int, int, int] | None:
     """
     m = TOOL.search(out)
     return tuple(int(x) for x in m.groups()[3:]) if m else None
+
+
+NAMED = re.compile(r"python3(?:\s+-[A-Za-z]+)*\s+([\w./-]+\.py)\b")
+
+
+def named_scripts(body: str) -> list[str]:
+    r"""PR の本文が `python3 [-I] <path>.py` の形で名指す道具の path (出た順・重複なし)。
+
+    >>> named_scripts("~~~sh\npython3 -I .github/scripts/measure_trial_book.py docs/x.md --select 602\n~~~\n"
+    ...               "再現は `python3 docs/architecture/acd-1.7-trials/check_effects.py --replay` で。"
+    ...               "\n```sh\npython3 -I .github/scripts/measure_trial_book.py y.md\n```")
+    ['.github/scripts/measure_trial_book.py', 'docs/architecture/acd-1.7-trials/check_effects.py']
+    >>> named_scripts("python3 -I -B tools/a.py; python3.12 b.py; python3 -c 'print(1)'")
+    ['tools/a.py']
+    """
+    out: list[str] = []
+    for m in NAMED.finditer(body):
+        if m.group(1) not in out:
+            out.append(m.group(1))
+    return out
 
 
 def git_bytes(*a: str) -> bytes:
@@ -468,7 +490,10 @@ def main(argv: list[str]) -> int:
         bad += ok != "一致"
         print(f"| {name} | {s} | {t} | {ok} | 1.6 草案 (束の base) に file の節の全部の組を当てた値 |")
     print(f"\n# 食い違いか読めない {bad} / {len(measured)}")
-    lines, none = closes_lines(pr_bodies([n for n, _ in taken]))
+    bodies = pr_bodies([n for n, _ in taken])
+    lines, none = closes_lines(bodies)
+    absent = [(n, path) for n in sorted(bodies) for path in named_scripts(bodies[n]) if not (ROOT / path).is_file()]
+    print(f"\n# 本文が名指して束の木に無い道具 {len(absent)}" + "".join(f"\n- PR {n}: {path}" for n, path in absent))
     print(f"\n# 束の PR の本文に貼る Closes ({len(lines)} 行・元の PR {len(taken)} 本のうち Closes を持たない {len(none)}: {none})")
     print("\n".join(lines))
     return 0
