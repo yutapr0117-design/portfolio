@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこちら) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md (日付つきの外部事実)
 ---
 
@@ -175,7 +175,7 @@ public domain / dedication / waiver / CC0 / Unlicense / 0BSD のいずれも含�
 
 **ACD-1.0 §4.1 は逐語でそうなっている** —— *"worldwide, royalty-free, non-exclusive, **irrevocable,
 perpetual**, sublicensable, and transferable licence"*。§8.1 の特許許諾も同じ語を持ち、§10.4 が
-「この Dedication の下ではいかなる理由でも終了しない・Work について終了条項も復活条項も無い」と述べる。**元委員長の Chestek 氏（委員長の在任は 2019-02〜2025-03）が「最小限これをすればよい」と
+「この Dedication の下ではいかなる理由でも終了しない・Work について終了条項も復活条項も無い」と述べる。**元委員長の Chestek 氏（委員長の在任は 2019-02〜2025-03・境目の月は読み —— `ACD-1.0.reviewer-positions.md` §1.60 の補い）が「最小限これをすればよい」と
 述べたことを、本文が既に満たしている。**（**2026-12-04 訂正**: 初版はこの人を「委員長」と書いた。2025-08 の委員長は Berkus 氏（2025-03〜2026-02・`_lib_dossier.CHAIR_TERMS`）で、下の 2026-11-16 の段の *"a bit redundant"* がその時の委員長の文である。採掘が Check 505 の当てで見つけた）
 
 ### 同じスレッドから来る、我々への警告
