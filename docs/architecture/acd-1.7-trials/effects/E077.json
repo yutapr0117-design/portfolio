@@ -1,0 +1,10 @@
+{
+  "id": "E077",
+  "section": "6.1",
+  "question": "法定の例外を許諾文から排除しない",
+  "scenario": "利用者が許諾の対象外の行為を法定の例外に基づいて行う場面を置く。",
+  "expect": "許諾が与える範囲と独立した例外の利用可能性を区別する。例外が実際に成立するかは別途確認する。",
+  "retain": "and does not displace an exception or limitation",
+  "variant": "and leaves intact an exception or limitation",
+  "fault": "and overrides every exception or limitation"
+}
