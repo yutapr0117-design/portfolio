@@ -33,7 +33,7 @@ def tools489(draft_version: str) -> tuple:
         (["phrase_variants.py", "--self-test"], r"phrase-variants self-test: 3 passed / 3"),
         (["measure_pr_tree.py", "--self-test"], r"measure-pr-tree self-test: 9 passed / 9"),
         (["measure_trial_book.py", "--self-test"], r"measure-trial-book self-test: 34 passed / 34"),
-        (["_lib_known_limits.py", "--self-test"], r"known-limits self-test: 10 passed / 10"),
+        (["_lib_known_limits.py", "--self-test"], r"known-limits self-test: 11 passed / 11"),
         (["long_sentence_map.py", "--self-test"], r"long-sentence-map self-test: 5 passed / 5"),
         (["_lib_word_cap.py", "--self-test"], r"word-cap self-test: 9 passed / 9"),
         (["_lib_clarity_sites.py", "--self-test"], r"clarity-sites self-test: 10 passed / 10"),
