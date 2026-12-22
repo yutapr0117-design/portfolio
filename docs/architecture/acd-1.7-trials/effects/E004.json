@@ -1,0 +1,10 @@
+{
+  "id": "E004",
+  "section": "2.3",
+  "question": "不採用の投稿で組合せの基準を送信時に置く",
+  "scenario": "提案を送った翌日に受け手が別モジュールを追加し、翌月に提案を却下した。",
+  "expect": "一度も収録されなければ送信時の版を使う。却下日までの追加分を組合せに算入しない。",
+  "retain": "when that Contribution was submitted",
+  "variant": "at the time of that Contribution's submission",
+  "fault": "when that Contribution was rejected"
+}
