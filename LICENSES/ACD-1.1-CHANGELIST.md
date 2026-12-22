@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-CHANGELIST.md
 audience: ai, 監査人, OSI license-review / license-discuss participants, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.errata.md (欠陥の一次記録) / LICENSES/REVISION-PROTOCOL.md (§1 ラウンドの流れ・§2 版管理) / LICENSES/FROZEN.md (1.0 が動かないことの機械強制)
 ---
 
@@ -796,7 +796,7 @@ gap 部 1,041 語を削れば届くが、**それは新規性の根拠を捨て�
 
 **⚠ 採らなかったもの**: 「OSAID との境界を本文で述べる」——**理事会が既に
 *"When licenses aimed at AI/ML projects are approved"* と述べており、OSAID 適合は承認の条件ではない**
-（`board-decisions.md`）。**既に答えの出ている問いに語数を払うのは padding である。**
+（`board-decisions.md`）。〔2026-12-22 補い（ドシエ・§1.569）: 言い過ぎだった。委員長は 2026-08-28 に、AI 向けのライセンスは OSD と OSAID の両方で評価すると書いた（リストの通）。理事会の議事録 2025-07-18 は OSAID とかかわりなく OSD でも審査できると言うだけで、OSAID を当てないとは言っていない。両側は `SUBMISSION-MATERIALS.md` の「OSAID 1.0 との関係」の行〕**既に答えの出ている問いに語数を払うのは padding である。**
 
 ## 3d. 外部の法域調査（米国・EU・英国・日本）を当てた結果（2026-09-17）
 
