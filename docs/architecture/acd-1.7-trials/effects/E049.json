@@ -1,0 +1,10 @@
+{
+  "id": "E049",
+  "section": "3.1",
+  "question": "撤回可能な既存の留保を時期で除外しない",
+  "scenario": "作品の公開前から配信メタデータに留保が含まれ、献呈者にその撤回権限がある。",
+  "expect": "献呈前の作成であっても撤回の対象として扱う。依拠の放棄とは区別する。",
+  "retain": "to withdraw, whenever made",
+  "variant": "to withdraw, regardless of when made",
+  "fault": "to withdraw, only if made after dedication"
+}
