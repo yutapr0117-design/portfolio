@@ -1,0 +1,9 @@
+{
+  "id": "E015",
+  "section": "1.6",
+  "question": "地域の限定を権利定義に持ち込まない",
+  "scenario": "最初の公開地と別の国で、献呈者が録音に関する権利を持つ。",
+  "expect": "初回公開国以外の権利も対象として検討する。その権利の成立と救済は別の問いとして扱う。",
+  "retain": "anywhere in the world",
+  "fault": "only in the country of first publication"
+}
