@@ -1,0 +1,10 @@
+{
+  "id": "E069",
+  "section": "5.2",
+  "question": "虚偽の推薦表示を作る改変は許可から除く",
+  "scenario": "名前の除去と、作者が改変版を公式に推薦したと書き換える行為を比較する。",
+  "expect": "虚偽の推薦を作る改変だけをこの例外で外す。単なる削除に当然には広げない。",
+  "retain": "other than an alteration that makes a false representation",
+  "variant": "except an alteration making a false representation",
+  "fault": "including an alteration that makes a false representation"
+}
