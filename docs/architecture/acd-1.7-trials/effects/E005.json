@@ -1,0 +1,10 @@
+{
+  "id": "E005",
+  "section": "2.5",
+  "question": "支配できない請求項にも及ぶ不行使を保つ",
+  "scenario": "共同保有する請求項を無償で許諾する権限はないが、§2.3 の行為と因果要件に該当する。",
+  "expect": "支配を要する許諾と支配の有無を問わない不行使を分ける。共同権利者本人の約束までは導かない。",
+  "retain": "whether or not the Dedicator controls it",
+  "variant": "irrespective of the Dedicator's control of it",
+  "fault": "only if the Dedicator controls it"
+}
