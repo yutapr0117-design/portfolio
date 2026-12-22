@@ -114,6 +114,16 @@ def pr_bodies(prs: list[int]) -> dict[int, str]:
     return out
 
 
+def old_sources(readme: str) -> dict[str, str]:
+    r"""古い README の一覧の表の出どころ (「PR N」か「前の束」)。束を重ねるたびに直前の束の PR 番号が「前の束」へ消えていた
+    (2026-12-22・束 6d で 6c の 68 行が消える形を手で戻した)。この束に無い file の行は、古い README の値を引き継ぐ。
+
+    >>> old_sources("| 434-a.md | 434. 題 | PR 10333 |\n| 101-b.md | 101. 題 | 前の束 |\n| file | 題 | 出所 |\n")
+    {'434-a.md': 'PR 10333', '101-b.md': '前の束'}
+    """
+    return {m.group(1): m.group(2) for m in re.finditer(r"(?m)^\| (\S+\.md) \| .* \| (PR \d+|前の束) \|$", readme)}
+
+
 def in_scope(path: str) -> bool:
     """束が受け入れる path: dir の中か、その docs/files の写し。
 
@@ -408,6 +418,7 @@ def main(argv: list[str]) -> int:
     side_lines = []
     old_readme = (ROOT / D / "README.md").read_text(encoding="utf-8") if (ROOT / D / "README.md").exists() else ""
     old_side = {m.group(1): m.group(0) for m in re.finditer(r"(?m)^- \[`([^`/]+\.md)`\]\(\1\) —— .*$", old_readme)}
+    prev_src = old_sources(old_readme)
     for p in sorted((ROOT / D).glob("*.md")):
         if p.name == "README.md":
             continue
@@ -423,7 +434,7 @@ def main(argv: list[str]) -> int:
         rel = str(p.relative_to(ROOT))
         text = p.read_text(encoding="utf-8")
         title = title_of(text, p.stem)
-        rows.append((p.name, title, src_of.get(rel, "前の束")))
+        rows.append((p.name, title, src_of.get(rel, prev_src.get(p.name, "前の束"))))
         m = ROOT / "docs" / "files" / (rel + ".md")
         if not m.exists():
             m.parent.mkdir(parents=True, exist_ok=True)
