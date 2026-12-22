@@ -1,0 +1,10 @@
+{
+  "id": "E085",
+  "section": "7.3",
+  "question": "倒産手続の開始と担当者の行為を独立に扱う",
+  "scenario": "倒産手続が始まった後、担当者が一方的に利用許諾を停止する通知を出した。",
+  "expect": "手続開始だけでなく担当者の行為も条文に含める。法定の強行規定の扱いは別に確認する。",
+  "retain": "or an act of an officer in one",
+  "variant": "or an officer's act in such proceedings",
+  "fault": "unless an officer in such proceedings so directs"
+}
