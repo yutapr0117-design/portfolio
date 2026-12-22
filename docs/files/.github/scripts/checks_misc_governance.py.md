@@ -45,3 +45,5 @@ owner 合意 C-first の check.py 段階分割（**Phase 50**）。残ってい�
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 44 split module 横断で緑（Phase 50 で 1,505→1,167）。抽出前後の全 check 出力 diff で byte-equivalence を実証。
+
+- 2026-12-22: Check 10（構文）の走査を `.github/scripts/*.py` と追跡されたすべての `*.py` の和へ広げた。外の道具は repo からの path で名指す。

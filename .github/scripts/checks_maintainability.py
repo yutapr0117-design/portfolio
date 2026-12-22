@@ -93,6 +93,8 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        checks_* / _lib_* / mutation_samples* は外す —— consistency から import される module か mutation のデータで、
        CLI として渡される引数を持たない (`__main__` を持つものも自己検査用)。
        導入時の走査で誤検出 0 件 (13 file がガードを持ち、違反 0)。(BLOCKING)
+       456 / 456b の走査は 2026-12-22 から追跡されたすべての *.py（.github/scripts の外の道具 —— docs/architecture/acd-1.7-trials/
+       の Codex の check_boundaries.py が最初の 1 本 —— も入る。広げた日に外の .py は main に 0 本）。
 """
 import ast
 import re
@@ -597,7 +599,8 @@ def run(ctx):
     # **最も助けが要るときにだけ**壊れる形だった。
     import subprocess as _sp456
     try:
-        _ls456 = _sp456.run(["git", "ls-files", "-z", ".github/scripts"], cwd=str(ROOT),
+        # 追跡されたすべての *.py (2026-12-22・機械層): .github/scripts の外の道具 (Codex の check_boundaries.py) も 456 / 456b に入れる
+        _ls456 = _sp456.run(["git", "ls-files", "-z", "--", "*.py"], cwd=str(ROOT),
                             capture_output=True, text=True, check=True)
         _bad456 = []
         _help456b, _nohelp456b = [], []

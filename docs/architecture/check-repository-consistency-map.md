@@ -116,7 +116,7 @@ JSON/YAML/XML/Python の構文妥当性、package.json ↔ lockfile、lint 配�
 
 | # | 検査内容（要約） | 級 | 所在 |
 |---|---|---|---|
-| 10 | `.github/scripts/*.py` がすべて構文エラーなくパース。**2026-11-11**: compile して SyntaxWarning（文字列の無効なエスケープ・将来の版で SyntaxError）も誤りにする（ast.parse は通る。checks_tooling.py の docstring の `\s` がこれだった） | BLOCKING |
+| 10 | `.github/scripts/*.py` と、追跡されたほかのすべての `*.py`（2026-12-22 から・`.github/scripts` の外の道具 —— Codex の `check_boundaries.py` が最初）が構文エラーなくパース。**2026-11-11**: compile して SyntaxWarning（文字列の無効なエスケープ・将来の版で SyntaxError）も誤りにする（ast.parse は通る。checks_tooling.py の docstring の `\s` がこれだった） | BLOCKING |
 | 23 | `.github/workflows/*.yml` と `dependabot.yml` が YAML 構文エラーなし | BLOCKING |
 | 37 | 生成物/キャッシュ（node_modules / __pycache__ / *.pyc / test-results 等）が追跡されていない | BLOCKING |
 | 38 | package.json ↔ package-lock.json 整合（lockfileVersion 3・名前・版・devDeps・private・runtime 依存ゼロ） | BLOCKING |

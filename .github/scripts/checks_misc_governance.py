@@ -7,7 +7,7 @@ propagation are byte-equivalent. 各 Check は対象 file を自前 read。annot
 
 Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()):
   9.  sitemap.xml is valid XML
-  10. All .github/scripts/*.py parse without syntax errors
+  10. All .github/scripts/*.py and every other tracked *.py parse without syntax errors (the tracked set since 2026-12-22)
   12. No stale "72回/72回以上" in current-description files (history lines exempt)
   13. "70超" appears only in history/log context
   15. Project Pages robots/.well-known constraint documented (llms-full.txt / AI2AI.md / README.md)
@@ -143,21 +143,29 @@ def run(ctx):
     # ── 10. .github/scripts/*.py syntax ──────────────────────────────────────────
     # SyntaxWarning も誤りにする (2026-11-11): 文字列の無効なエスケープ (docstring の `\s` など) は 3.12 では警告だけで
     #   ast.parse は通るが、将来の版では SyntaxError になる。checks_tooling.py の docstring がこれを持っていた
+    # 追跡されたすべての *.py へ広げた (2026-12-22・機械層): Codex の境界テストの道具 (docs/architecture/acd-1.7-trials/
+    #   check_boundaries.py・PR 10602) が .github/scripts の外の初めての .py で、構文の照らしの外に置かれるところだった。
+    #   .github/scripts は glob のまま (add する前の新しい道具も照らす)
     import warnings as _w10
-    for py_path in sorted((ROOT / ".github/scripts").glob("*.py")):
+    import subprocess as _sp10
+    _tracked10 = _sp10.run(["git", "ls-files", "-z", "--", "*.py"], cwd=str(ROOT), capture_output=True, text=True, check=True).stdout
+    _all10 = set((ROOT / ".github/scripts").glob("*.py")) | {ROOT / _r for _r in _tracked10.split("\0") if _r}
+    def _n10(p):  # .github/scripts は名だけ (前と同じ出力)、外は repo からの path
+        return p.name if p.parent == ROOT / ".github/scripts" else p.relative_to(ROOT).as_posix()
+    for py_path in sorted(p for p in _all10 if p.is_file()):
         try:
             with _w10.catch_warnings(record=True) as _caught10:
                 _w10.simplefilter("always", SyntaxWarning)
                 compile(py_path.read_text(encoding="utf-8"), str(py_path), "exec")
             _sw10 = [str(x.message) for x in _caught10 if issubclass(x.category, SyntaxWarning)]
             if _sw10:
-                errors.append(f"Check 10: {py_path.name}: SyntaxWarning: {_sw10[:2]}")
-                print(f"ERROR: Check 10: {py_path.name}: SyntaxWarning (将来の版で SyntaxError): {_sw10[:2]}")
+                errors.append(f"Check 10: {_n10(py_path)}: SyntaxWarning: {_sw10[:2]}")
+                print(f"ERROR: Check 10: {_n10(py_path)}: SyntaxWarning (将来の版で SyntaxError): {_sw10[:2]}")
             else:
-                print(f"OK: {py_path.name} — Python syntax valid")
+                print(f"OK: {_n10(py_path)} — Python syntax valid")
         except SyntaxError as e:
-            errors.append(f"Check 10: {py_path.name}: Python syntax error: {e}")
-            print(f"ERROR: Check 10: {py_path.name}: Python syntax error: {e}")
+            errors.append(f"Check 10: {_n10(py_path)}: Python syntax error: {e}")
+            print(f"ERROR: Check 10: {_n10(py_path)}: Python syntax error: {e}")
 
     # ── 12. No stale 72回/72回以上 in current-description context ─────────────────
     # History records (e2e comments, version history lines) are exempt — we only
