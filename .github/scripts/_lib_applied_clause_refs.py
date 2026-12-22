@@ -162,6 +162,74 @@ def declaration_fit_selftest() -> list[str]:
     return errs
 
 
+def map_chain(lic: Path, start: str, goal: str) -> list[str] | None:
+    r"""start → goal の CLAUSE-MAP の鎖 (表の名の列)。版の数の順に 1 段ずつ表が在る鎖だけを探す。同じ版なら []・無ければ None。
+
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> for n in ("CLAUSE-MAP-9.4-9.5.tsv", "CLAUSE-MAP-9.5-9.6.tsv"):
+    ...     _ = (d / n).write_text("1.1\t1.1\n", encoding="utf-8")
+    >>> map_chain(d, "9.4", "9.6")
+    ['CLAUSE-MAP-9.4-9.5.tsv', 'CLAUSE-MAP-9.5-9.6.tsv']
+    >>> map_chain(d, "9.4", "9.4")
+    []
+    >>> map_chain(d, "9.4", "9.7") is None
+    True
+    """
+    key = lambda v: tuple(int(x) for x in v.split("."))
+    edges = {}
+    for p in lic.glob("CLAUSE-MAP-*.tsv"):
+        m = re.fullmatch(r"CLAUSE-MAP-(\d+\.\d+)-(\d+\.\d+)\.tsv", p.name)
+        if m and key(m.group(1)) < key(m.group(2)):
+            edges.setdefault(m.group(1), []).append(m.group(2))
+    path, here = [], start
+    while here != goal:
+        nxt = [v for v in edges.get(here, []) if key(v) <= key(goal)]
+        if not nxt:
+            return None
+        step = max(nxt, key=key)  # 直の表があればそれを、無ければ最も遠くまで届く表を (合成の段を減らす)
+        path.append(f"CLAUSE-MAP-{here}-{step}.tsv")
+        here = step
+    return path
+
+
+def target_chain_gaps(lic: Path, names, target: str) -> list[str]:
+    """Check 508 (宣言と出す版・ADVISORY・議題 146): 条番号の版を宣言する外向きの冊のうち、宣言の版が出す版 (SUBMISSION-TARGET) でも、
+    出す版まで CLAUSE-MAP の鎖が在る版でもないもの。出す版を替えた日に、renumber_refs で付け替えられない冊の一覧になる
+    (鎖が在る冊は compose_clause_map.py で合成して renumber_refs に渡せる)。いま (出す版 = 宣言の版) は 0 件。"""
+    out = []
+    for n in names:
+        p = lic / n
+        if not p.is_file():
+            continue
+        m = _DECL.search(p.read_text(encoding="utf-8"))
+        if not m:
+            continue
+        d = m.group(1) or m.group(2)
+        if d != target and map_chain(lic, d, target) is None:
+            out.append(f"{n}: 宣言 ACD-{d}・出す版 ACD-{target} への CLAUSE-MAP の鎖が無い")
+    return out
+
+
+def target_chain_selftest() -> list[str]:
+    """出す版と同じ宣言・鎖の在る宣言・鎖の無い宣言・宣言の無い冊の 4 つの対照 (一時の LICENSES のみ)。"""
+    import tempfile
+    errs = []
+    with tempfile.TemporaryDirectory(prefix="acd-508t-") as td:
+        lic = Path(td)
+        (lic / "CLAUSE-MAP-9.4-9.5.tsv").write_text("1.1\t1.1\n", encoding="utf-8")
+        for name, ver in (("same.md", "9.6"), ("chain.md", "9.4"), ("nochain.md", "9.3")):
+            (lic / name).write_text(f"---\nclause-numbers: ACD-{ver}\n---\n", encoding="utf-8")
+        (lic / "none.md").write_text("no declaration\n", encoding="utf-8")
+        names = ["same.md", "chain.md", "nochain.md", "none.md"]
+        if target_chain_gaps(lic, names, "9.5") != ["same.md: 宣言 ACD-9.6・出す版 ACD-9.5 への CLAUSE-MAP の鎖が無い",
+                                                    "nochain.md: 宣言 ACD-9.3・出す版 ACD-9.5 への CLAUSE-MAP の鎖が無い"]:
+            errs.append(f"鎖の照らし: {target_chain_gaps(lic, names, '9.5')}")
+        if target_chain_gaps(lic, ["chain.md"], "9.4") or target_chain_gaps(lic, ["same.md"], "9.6"):
+            errs.append("出す版と同じ宣言を鎖の無い冊として数えた")
+    return errs
+
+
 def check_rows(root: Path) -> tuple[list[str], list[str], list[str], int, int]:
     """Check 508 の行: (適用の面の外れ, 自己検査の失敗, 外向きの冊の外れ, 適用の面の冊数, 外向きの冊数)。"""
     from measure_citation_drift import FACES
