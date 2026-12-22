@@ -1,0 +1,10 @@
+{
+  "id": "E003",
+  "section": "10.4",
+  "question": "共同投稿者の一部留保を他人に波及させない",
+  "scenario": "同じパッチを甲乙の二人が送る。甲だけが特許部分を留保し、乙は留保していない。",
+  "expect": "甲についての全部留保と乙の独自の適用を分ける。乙の適用を甲の意思表示で無効にしない。",
+  "retain": "does not affect another person's application",
+  "variant": "leaves unaffected another person's application",
+  "fault": "also invalidates another person's application"
+}
