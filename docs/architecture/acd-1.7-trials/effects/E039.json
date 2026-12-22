@@ -1,0 +1,10 @@
+{
+  "id": "E039",
+  "section": "2.5",
+  "question": "不行使が間接取得した製品にも届くかを区別する",
+  "scenario": "製品を委託製造し、二段階の卸を経て取得した人が訴えられた。",
+  "expect": "取得経路が間接であることだけでは保護から除かない。どの製品に関する請求かを特定する。",
+  "retain": "against anyone who obtains, directly or indirectly",
+  "variant": "against anyone obtaining, directly or indirectly",
+  "fault": "against direct buyers alone who obtain"
+}
