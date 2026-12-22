@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-20
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -235,7 +235,9 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > grant, so those rights travel with the component when it leaves the original
 > product. My own project's application of it is a
 > separate file (`LICENSE`), not part of the text. Check 441g scans the licence
-> for a listed set of project names, identifiers, URLs and placeholder patterns.
+> for a listed set of project names, identifiers, URLs, domain names and
+> placeholder patterns, and the clauses for words that point to one adopter's own
+> material, such as *"this repository"*.
 > A pass supports that limited check; it does not prove that no other
 > project-specific wording could enter the text. Reusability still needs reading.
 >
@@ -255,7 +257,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 **出す版を 1.7 か 1.8 へ替える日（英語ブロックの外・2026-12-22・issue 10574）**: 上の英語の参考は ACD-1.4 の条番号と語で書いてある。替える日は、`SUBMISSION-MATERIALS-DEVICES.md` の末の表と `ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表から当て直す（1.6 の条番号と語はここに写さない・`ACD-1.5-CHANGELIST.md` の議題 64 (5)）。そのまま写すと出す版に無い語を引く所がある。例えば OSD 1 の太字の句は 1.6 草案で前置詞が替わり、OSD 5 の You の定義は「許しを行使する人」でなくなり、OSD 6 の「Section 6.1 states expressly」の文は 1.6 草案に無い。
 
-**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。
+**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any work"* は 1.4 の文で、**1.5 から先には無い**（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
 
 ---
 
