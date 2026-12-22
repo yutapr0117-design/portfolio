@@ -70,7 +70,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 1.6 草案は 1.4 より *Nothing in* を減らし、*does not limit* を増やした。6 か所のどれにも、要るか要らないかを問うた試作は無い（本文 27cebe に確かめた・2026-12-22）。語を言い換える単位は 3 つ在る。
   - 1.6 草案の §8.1 の *Section 8.1 does not limit Section 5.3* は、英文再構成 686（`docs/architecture/acd-1.7-trials/`）が *limits neither … nor* の形へ言い換える。
   - 1.6 草案の §8.2 の *does not limit an order to perform* は、Codex の 078 が言い換える（議題 141 で採らなかった初回 100 案の 1 つ）。
-  - 1.6 草案の §10.4 の *Nothing in Section 10.4 obliges anyone to submit or to accept anything.* は、7 冊目の試作（`ACD-1.6-SEVENTH-CLARITY-TRIAL.md` の第 5 組）が *Section 10.4 obliges no one to submit or accept anything.* に言い換える。本文によれば 1.7 の予行の本文ではもう替わっているので、1.7 の予行で数えると *Nothing in* は 1 になる。
+  - 1.6 草案の §10.4 の *Nothing in Section 10.4 obliges anyone to submit or to accept anything.* は、7 冊目の試作（`ACD-1.6-SEVENTH-CLARITY-TRIAL.md` の第 5 組）が *Section 10.4 obliges no one to submit or accept anything.* に言い換える。この組は議題 141 の発議 v2（91 組）に入っており、採れば 1.7 草案で替わり、*Nothing in* は 1 になる（本文 27cebe の手元の予行による・main には無い・議題 141 はまだ決まっていない）。
 - どの単位も触っていない 3 か所:
   - 1.6 草案の §8.2 の除外の頭 *Section 8.2 does not limit:*。(a)〜(c) の除外を並べる文で、条の働きを決める。ただし (b) *any other liability that the law does not permit to be limited* は、法が許さない限りは効かないという、言わなくても真の形に近い（Chestek 氏が PUWL で surplusage と書いた句と同じ向き）。
   - 1.6 草案の §5.6 の *nothing in Section 5.5 lets the terms or measures it names*（英文再構成 666 は、1.7 で別の形に替わった）。
