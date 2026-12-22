@@ -1,0 +1,42 @@
+Source: OSI license-review public archive, 2025-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2025-February.txt=2026-10-24T12:25:49Z
+Messages: 1 selected from 16 subject-filter matches.
+Subject-filter: literal "ModelGo Zero License"
+Selected-subjects: ["ModelGo Zero License, Version 2.0"]
+Senders: Josh Berkus
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh at berkus.org  Fri Feb 14 19:23:40 2025
+From: josh at berkus.org (Josh Berkus)
+Date: Fri, 14 Feb 2025 11:23:40 -0800
+Subject: [License-review] ModelGo Zero License, Version 2.0
+In-Reply-To: <P3HdM4QP4fa8Mh0QxION9YkvDBaVb8rKljV8e5mXsLM525yI_MN5EoRK1FeQTIWNPthOaPwt2OfDvaMtliZSkID6s7f2vNMhrs3RlAgXqWw=@wwahammy.com>
+References: <9A7AE7A5-4999-4CC8-AFF4-5C967B3505BF@gmail.com>
+ <P3HdM4QP4fa8Mh0QxION9YkvDBaVb8rKljV8e5mXsLM525yI_MN5EoRK1FeQTIWNPthOaPwt2OfDvaMtliZSkID6s7f2vNMhrs3RlAgXqWw=@wwahammy.com>
+Message-ID: <6a574964-115e-4d48-8bb0-1ad6e5f80dc4@berkus.org>
+
+On 2/13/25 18:56, Eric Schultz wrote:
+> Thank you for your submission. I'm no lawyer but after a quick skim of 
+> the license I worry that the license may fail OSD 5 and 6 due to the 
+> following part:
+> 
+> You shall use, reproduce, Distribute, modify and create derivative works 
+> of the Licensed Materials, Derivative Materials (where authorised under 
+> this License) and/or Output (where authorised under this License) in 
+> compliance with: (i) all applicable laws.
+
+While an entirely unnecessary clause, and something we advise strongly 
+against, we haven't held this kind of clause to be an OSD violation in 
+the past.  Several approved licenses carry something similar, 
+particularly licenses written by government entities.
+
+Where this could become a violation is if it required compliance with 
+the laws of a particularly country or jurisdiction, regardless of where 
+the licensor and user reside.  That's still argueable, though.
+
+-- 
+Josh Berkus
+
+

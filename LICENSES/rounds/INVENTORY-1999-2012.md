@@ -57,6 +57,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2008-03 | `license-review` | **観測（EUPL から Perens 氏の 1 通・準拠法の条と OSI の法律顧問の範囲・2008-03-16）** | `2008-03-license-review-eupl-perens-choice-of-law-osi-counsel-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL から Nelson 氏の 1 通・新しい版が拘束する条項は受け入れられない・2008-03-15）** | `2008-03-license-review-eupl-nelson-new-version-binding-clause-not-acceptable-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL の審査・Perens 氏 1 通・reasonable has been much abused）** | `2008-03-license-review-eupl-perens-reasonable-much-abused-observed.txt` |
+| 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Behlendorf 氏 2008-03-17・新しい訳の定めは余計）** | `2008-03-license-review-eupl-behlendorf-new-translations-superfluous-observed.txt` |
 | 2006-03 | `license-discuss` | **観測（"Looking for license stewards" から 1 通・連絡の取れない steward の承認済みライセンス 12 本）** | `2006-03-license-discuss-looking-for-license-stewards-observed.txt` |
 | 2012-01 | `license-review` | **観測（"[PROPOSAL] Invite Creative Commons to submit CC0 Dedication." から 5 通・CC0 を招く前の、放棄と許諾を 1 つに持つ文書を審査できるかの議論）** | `2012-01-license-review-invite-cc0-observed.txt` |
 | 2012-01 | `license-review` | **観測（"four corners" の会話から 1 通・Moen 氏 2012-01-02・CC0 は予備の許諾のおかげでライセンス）** | `2012-01-license-review-four-corners-moen-cc0-fallback-observed.txt` |
@@ -96,6 +97,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-03 | `license-discuss` | **観測（Cowan 氏の 1 通・公の許諾は常に取り消せないものとして扱われてきた、撤回は期待に反し禁反言に当たる）** | `2004-03-license-discuss-must-read-cowan-irrevocable-expectation-observed.txt` |
 | 2008-11〜2012-03 | `license-review` / `license-discuss` | **観測（委員会報告 3 本と "license committee" から 10 通・条件を放棄しても承認は外れないという案、簡単な方がよいとは限らない、何でもしてよい式の差し戻し）** | `2008-to-2012-license-lists-committee-reports-observed.txt` |
 | 2008-11 | `license-review` | **観測（OFL 1.1・Perens 氏 2008-11-06・software を定めないことの危うさ）** | `2008-11-license-review-ofl-perens-software-not-defined-observed.txt` |
+| 2008-11 | `license-review` | **観測（SIL OFL 1.1 の審査から 1 通・Rosen 氏 2008-11-10・リンクを言うのは不要で効かない）** | `2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt` |
 | 2005-09 | `license-discuss` | **観測（OSL 3.0 / AFL 3.0 の提出から 3 通・改変版を許す第 16 条と steward、提出の件名の形）** | `2005-09-license-discuss-osl-afl-3-0-section-16-and-submission-form-observed.txt` |
 | 2011-04 | `license-discuss` | **観測（"Accidental Public License?" から 2 通・法務部門は既存の複雑さを一度学べばよい、新しく試されていないライセンスの限界費用）** | `2011-04-license-discuss-accidental-public-license-observed.txt` |
 | 2004-11・2007-12 | `license-discuss` / `license-review` | **観測（3 通・審査中に直すことへの法律家の受け止め、自動で新しい版へ移す条、曖昧でないライセンスと行数）** | `2004-11-and-2007-12-license-lists-rewriting-upgrade-and-length-observed.txt` |
@@ -154,6 +156,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2010-10 | `license-review` | **観測（Perens 氏の 1 通・サイトが消えてもライセンスは続かなければならない）** | `2010-10-license-review-netx-perens-website-observed.txt` |
 | 2010-11 | `license-review` | **観測（Villa 氏の 1 通・OSI と同時に FSF にも一覧への掲載を求めている）** | `2010-11-license-review-mpl2-s11-villa-fsf-too-observed.txt` |
 | 2010-11 | `license-review` | **観測（Perens 氏の 1 通・追加の許可は本文の外で、ライセンスは不変に）** | `2010-11-license-review-mpl2-s11-perens-invariant-observed.txt` |
+| 2010-11 | `license-review` | **観測（MPL 2 の案の議論から 1 通・Rosen 氏 2010-11-24・11 条の許しはまったく不要）** | `2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt` |
 | 2012〜2020 | `license-review` | **観測（特許を扱う新しい permissive の必要性と、増殖の分類の現状・4 通）** | `2012-to-2020-license-review-need-and-proliferation-categories-cited-observed.txt` |
 | 2002-11〜12 | `license-discuss` | **観測（寄与者の特許の許諾が派生物まで届くか・3 通）** | `2002-11-to-12-license-discuss-mpl-patent-grants-on-derivatives-observed.txt` |
 | 2003-01 | `license-discuss` | **観測（"\"Derivative Work\" for Software Defined" から 1 通・Rosen 氏 2003-01-14）** | `2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt` |
