@@ -10,7 +10,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 `ACD-1.0.review-readings-11.md` は §1.578 を足した時点で 138,607 B になった（2026-12-22・`wc -c`）。§1.579（約 16,000 B）を足すと 150,000 B を越え、Check 495 の byte の advisory（160,000 B）まで 1 節分しか残らない。そこで、越える前に節 1.579 からの節をここへ置く（機械層と決めた目安: 次の節で 150,000 B を越えるなら新しい冊・2026-12-22）。節の形・反映の欄・引用の規律は readings-11 と同じ。節番号は readings-11 の続きで、文書をまたいで重ならない（Check 500 が重複を止める）。readings-11 の既存の節は動かしていない。
 
-## 1.579 決める側が、提出の条を「不要・冗長・効果が無い」と書いた通（19 のライセンス・23 通）と、その帰結 —— 承認された 6 のうち、言われた条を残したのは EUPL と MPL 2（形を変えて）、一部を残したのは OSET、書き換えたのは CAL、消したのは Open Logistics。2025〜2026 年の 11 通のうち 8 通は Chestek 氏で、その 7 つのライセンスはどれも一覧に無い。Berkus 氏は 2025 年に「不要だが、この種の条を OSD 違反とはしてこなかった」と書いた（2026-12-22）
+## 1.579 決める側が、提出の条を「不要・冗長・効果が無い」と書いた通（19 のライセンス・23 通）と、その帰結 —— 承認された 6 のうち、言われた条を残したのは EUPL と MPL 2（形を変えて）、一部を残したのは OSET、書き換えたのは CAL、消したのは Open Logistics。2025〜2026 年の 11 通のうち 8 通は Chestek 氏で、その 7 つのライセンスはどれも一覧に無い〔2026-12-22 補い（採掘・本文の注）: 「その 7 つ」は 11 通で言われたライセンスの数で、Chestek 氏の 8 通の 6 つと Berkus 氏の ModelGo を合わせたもの〕。Berkus 氏は 2025 年に「不要だが、この種の条を OSD 違反とはしてこなかった」と書いた（2026-12-22）
 
 **方法**: §1.578 と同じく、census の `conversations()` の全 28,479 通のうち、決める側の名の人の通（`is_decider` は名で照らし、在任の時期を見ない）の本人の文から署名の欄（`-- ` だけの行より後と、*service mark* を含む行）を消し、空白を 1 つに均して、次の型を当てた。型は Python の `re` で大小文字を区別せず、9 の選択肢を `|` で繋いだものである。`W` は `(clause|section|sentence|provision|paragraph|language|definition|preamble|phrase|statement|term|wording|disclaimer|this|that)` を指す。
 
@@ -43,9 +43,9 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | EUPL（2008） | Brian Behlendorf 氏 2008-03-17、欧州委員会が新しい訳と新版を出す定めについて、新しい訳はこのライセンスの下の利用者に効かないはずだとして: [*"so that seems superfluous."*](rounds/2008-03-license-review-eupl-behlendorf-new-translations-superfluous-observed.txt#L55-L55) | 承認（EUPL-1.1・2009）。定めは残り、1.1 は「付与した権利の範囲を減らさずに」の限りを足した（`review-readings-11.md` §1.577 の EUPL の行）。時間の順だけで、この通を受けて足したとは言えない |
 | SIL Open Font License 1.1（2008） | 不要と言われたのは提出の条ではなく、審査の中で Perens 氏が足すよう勧めた文である。提出の側の Spalinger 氏が文書への埋め込みを問うたのに応えた案で、Rosen 氏の通の Outlook 形の引用に残る: [*"font shall not be considered to be a derivative work of this font. For"*](rounds/2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt#L46-L46)。Rosen 氏 2008-11-10: [*"is unnecessary and ineffective to say anything about linking of the font in"*](rounds/2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt#L20-L20) [*"the license itself."*](rounds/2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt#L21-L21) | 承認（OFL-1.1）。足す案は入らなかった。承認された本文に *derivative work of this font* の語は無く、文書は前文の *does not apply to any document created using the fonts*（9 行）で扱う。同じ往復で、Rosen 氏は [*"Bruce, I agree, we're agreed."*](rounds/2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt#L19-L19) と書いた |
 | MPL 2（2010 の案） | Rosen 氏 2010-11-24、案の 11 条（GPL のコードと組み合わせる許し）について: [*"MPL code with GPL code is entirely unnecessary. More"*](rounds/2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt#L31-L31)。続けて、その組み合わせだけが許されるという誤った印象を残すと書いた | 承認（MPL-2.0）。組み合わせの許しは 3.3（*Distribution of a Larger Work*・185 行）に形を変えて残る。3.3 は、まずどの条件でも Larger Work を配ってよいと書き、そのうえで Secondary License との組み合わせを許す。誤った印象への懸念には、一般の文を先に置く形で応えたと読めるが、時間の順だけである |
-| OSET Public License（2015） | Josh Berkus 氏 2015-09-17、提出の 3.5B と 4 条に足された国家安全保障の語を論じたスレッドで: [*"Precisely.  If governments already have immunity, the clause is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L27-L27) [*"needed; if they don't, then the clause is bad.  Either way, it is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L28-L28) | 承認（OSET-PL-2.1）。3.5.2 は *national security, or public interest* の語を残す（93 行）。4 条（法令で従えないとき・95〜98 行）は *statute, judicial order, or regulation* だけを挙げ、国家安全保障の語を持たない。Berkus 氏がどちらの条を指したかは通に書かれていない |
+| OSET Public License（2015） | Josh Berkus 氏 2015-09-17、提出の 3.5B と 4 条に足された国家安全保障の語を論じたスレッドで: [*"Precisely.  If governments already have immunity, the clause is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L27-L27) [*"needed; if they don't, then the clause is bad.  Either way, it is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L28-L28) | 承認（OSET-PL-2.1）。3.5.2 は *national security, or public interest* の語を残す（93 行）。4 条（法令で従えないとき・95〜98 行）は *statute, judicial order, or regulation* だけを挙げ、国家安全保障の語を持たない。Berkus 氏がどちらの条を指したかは通に書かれていない〔2026-12-22 補い（採掘・本文の注）: 4 条の語は、提出の側が足したものだった。Meeker 氏は 2015-09-07 に、4 条で *national security or necessity of public interest* を *statute, judicial order, or regulation* に足したと書き、[*"If there is a difference, it would be a matter of national security or necessity of public interest that is not embodied in any law."*](rounds/2015-09-license-review-oset-meeker-section-4-added-national-security-observed.txt#L22-L22) と続けた。承認された 4 条はこの語を落とし、3.5.2 は残した〕 |
 | CAL（2019） | Pamela Chestek 氏 2019-04-27、2.2.2 の *With the exception in section 2.4* について、例外を除く意味でないなら: [*"then the clause is unnecessary. The language is also different from"*](rounds/2019-04-license-review-cal-approval-observed-6of61.txt#L183-L183) | 承認（CAL-1.0）。承認された本文は、Chestek 氏が並べた 2.2.1 と同じ *Subject to the exception in section 4.4*（109 行）・*4.5*（130 行）の形で、*With the exception in* は 0 回である。例外を除く読みに書き換わった |
-| Open Logistics License（2022） | Chestek 氏 2022-07-04（個人の立場と断った通）、*Subject Matter* の定義の *in accordance with a copyright notice inserted into or attached to the work* の句について: [*"This clause seems"*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L97-L97) [*"unnecessary. If a third-party included component states that it is under"*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L98-L98) | 承認（OLFL-1.3）。定義は *which are made available under this License.*（10 行）で終わり、通知の句は無い |
+| Open Logistics License（2022） | Chestek 氏 2022-07-04（個人の立場と断った通）、*Subject Matter* の定義の *in accordance with a copyright notice inserted into or attached to the work* の句について: [*"This clause seems"*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L97-L97) [*"unnecessary. If a third-party included component states that it is under"*](rounds/2022-04-license-review-open-logistics-license-observed-2of15.txt#L98-L98) | 承認（OLFL-1.3）。定義は *which are made available under this License.*（10 行〔2026-12-22 訂正（採掘・本文の注）: SPDX の写し（head 8ef412df）では 11 行目〕）で終わり、通知の句は無い |
 
 **一覧に無い 13 のライセンス**（年・言った人。PUWL・AIAL v2・Linkumori は `license-discuss` での議論）:
 
@@ -91,3 +91,83 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと**: 不要な定めを消せば承認されること。1.6 草案の *does not limit* の 4 か所や *to the fullest extent* の 8 か所が不要であること。直近の 2 年の向きが、ルールの改定の後も続くこと。
 
 **反映**: 1c 種（1.7 の短くする試作の材料 —— 1.6 草案の 6 か所（§8.1・§8.2 の 2 つ・§5.6・§10.4・§10.7）を、条の間の優先を決める文か、言わなくても真の文かに分ける。言い換えの単位（686・078・7 冊目の第 5 組）と同じ文を触るので、当日は組で当てる。言い換えの逆側にも、承認の例（EUPL・MPL 2・BSD + Patent）と消された例（Open Logistics）の両方が在ることを足しうる）—— 本文へ送る。against #337 の逆側に、Berkus 氏 2025 の「不要だが OSD 違反とはしてこなかった」と、承認された 6 の帰結の割れ方を足すかはドシエが決める —— ドシエへ送る。errata は無し。
+
+## 1.580 決める側が、提出の条どうしの矛盾・循環・語の揺れを指摘した通（24 のライセンス・34 通）と、その帰結 —— 承認された 2 つのうち、CAL は循環を切って定義を足し、自己矛盾と言われた目的の文は残した。Open Logistics は終了の句を差し替えた。1.6 草案の相互参照の 2 循環は §10.2 と §10.4 の 1 組で、1.4 には無い（2026-12-22）
+
+**方法**: §1.575〜§1.579 と同じく、問われた条の帰結を見る。§1.534 は矛盾の型を 3 例で 1.6 草案に当てたが、帰結は見ていない。両 list の全期間（写し `~/osi-archive-cache`）で、census の決める側の差出人の、引用でない文を読んだ。署名は §1.578 と同じく、`-- ` の行より下と service mark の行だけを消した。
+
+1. 次の型に当たる語を持ち、同じ文の中に条や文書を指す語（*section*・*clause*・*paragraph*・*preamble*・*definition*・*provision*・*grant*・*term* とその複数形、*itself*・*each other*・*internally*・*terminology*・*text*・*document*・*this license* など）を持つ通: 127 通。
+2. 型を足した 2 本目（*conflict between*・*reconcile*・*tension with*・*clash*）を当て、件名が提出や議論のスレッドに見える通のうち、1 で拾わなかった通: 78 通。
+
+```
+\b(contradict\w*|self-contradict\w*|inconsisten\w*|circular\w*|conflicts? with|conflicting|in conflict|at odds with|irreconcil\w*|mutually exclusive)\b
+2 本目で足した選択肢: conflicts? between | reconcil\w* | tension (between|with) | clash\w*
+```
+
+205 通を読んで分けた。
+
+| 分類 | 通 |
+| :-- | --: |
+| 提出または議論のライセンスの本文が、自分の中で矛盾する・循環する・語が揺れる | 34 |
+| 本文と、その FAQ の食い違い | 1 |
+| 既存のライセンスに足した条が、元のライセンスの条と食い違う | 1 |
+| 一般の言明（矛盾は承認しない理由になる、など） | 4 |
+| そのほか（ライセンスと OSD・目的と OSD・提出者の説明どうし・法や判決との食い違い・OSI の判断の一貫性・ライセンスの文の引用・議論の進め方） | 165 |
+
+34 通の話者は Chestek 氏 9、Perens 氏 8、Smith 氏 8、Berkus 氏 4、Fontana 氏 3、Piana 氏 2 である。Smith 氏の 2017 年と 2019 年の通は、理事になる前のものである（census の決める側は名前で数える）。
+
+**承認された 2 つの帰結**（SPDX の写し・head 8ef412df の本文で照らした）:
+
+| ライセンス | 言われたこと | 承認された本文 |
+| :-- | :-- | :-- |
+| Cryptographic Autonomy License（2019〜2020） | Chestek 氏 2019-04-27: [*"Section 2.2.1 and 2.4 are circular references so that it's not clear"*](rounds/2019-04-license-review-cal-approval-observed-6of61.txt#L168-L168)。2.2.1 は 2.4 の例外に従い、2.4 は 2.2.1 に従えと言っていた | 循環を切った。4.1（109 行）は *Subject to the exception in section 4.4* と言い、4.4（215〜221 行）は 4.1 を指し返さず、条件を *only relative to those who are Recipients of the Work from You* に限る |
+| 同 | Fontana 氏 2020-02-07: [*"A couple of extremely minor points: Capital-a"*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L4-L4) …[*"appear to be used inconsistently and there is no definition of"*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L5-L5)（*Access* の大文字と小文字） | 定義を足した。4.1 は *the Source Code corresponding to the Work ("Access").*（110〜111 行）で語を定める |
+| 同 | Perens 氏 2019-08-13（Beta 2）: [*"it is self-contradictory, in that it states that the licensee has unlimited"*](rounds/2019-04-license-review-cal-approval-observed-24of61.txt#L574-L574) [*"permission to use, and then limits that permission by specifying a"*](rounds/2019-04-license-review-cal-approval-observed-24of61.txt#L575-L575) | 残した。1 条（20〜22 行）は *unlimited permission to use and modify* を *for Your private purposes* に限って持ち、続く段（25〜30 行）が第三者への義務を課す |
+| Open Logistics License（2022） | Smith 氏 2022-04-15（v1.0）: [*"The patent clause is awkwardly written and self-contradictory."*](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L269-L269) 2022-09-19（v1.1）: [*"Those two clauses seem mutually contradictory: if you"*](rounds/2022-04-license-review-open-logistics-license-observed-4of15.txt#L738-L738)。特許の許諾は後の改変に及ばないのに、終了は *contributory factor* の主張で起きる、という指摘 | 終了の句を差し替えた。1.3 の終了（126〜132 行）は *constitutes patent infringement or indirect infringement* と言い、*contributory* の語は 0 回。許諾の限り（121〜124 行）は残した。差し替えは v1.2 の添付（2022-12）で既に入っていた。受領文の 15 冊の範囲では、Smith 氏がこの形を論じた通は見つからなかった |
+
+**一覧に無い 22 のライセンス**（年・言った人。SPDX の OSI 承認の一覧に無い。SSPL は提出者が取り下げた）:
+
+- Simple Public License の第 2 案（1999・Perens 氏・競合製品の制限と改変版の例外）、Free World Licence（1999・Perens 氏・集積の段）、SOS license（1999・Perens 氏）
+- Russian Permissive Free Software Licence（2014・Fontana 氏・訳の中で責任の制限が何か所にも書かれ、食い違いうるという懸念）、ZENTAO Public License（2016・Piana 氏）、License Zero Reciprocal の書き直し（2017・Smith 氏・著作権に *infringe*、特許に *read on* という語の揺れ）
+- NOSA 2.0（2018・Perens 氏・派生物の定義が循環する。同じ趣旨の通が翌日にも 1 通）、ESA-PL Strong 2.3（2018・Perens 氏・3.4 と 3.3(b)）
+- SSPL v1（2018・Fontana 氏 [*"And that this paragraph is arguably in conflict with section"*](rounds/2018-10-license-review-sspl-fontana-aggregate-conflict-section-13-observed.txt#L38-L38)、他の人の指摘を伝えた。Piana 氏 [*"seem to directly contradict other rules in the same legal text"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L332-L332)）
+- Libre Source License（2019・Smith 氏 [*"The patent grants are also inconsistent as between the preamble and the grant itself."*](rounds/2019-08-license-discuss-libre-source-license-observed.txt#L17-L17) と Chestek 氏）
+- Open Source Social Network License（2020・Berkus 氏 2 通 [*"For example, clauses (3) and (4) directly contradict each other, something that any drafting expert would have pointed out."*](rounds/2020-03-license-review-ossn-berkus-clauses-contradict-observed.txt#L44-L45)）
+- Open Constitution License v1（2023・Berkus 氏 [*"The text in many of these callouts directly contradicts"*](rounds/2023-08-license-review-open-constitution-berkus-callouts-contradict-observed.txt#L32-L32)）、Zeppelin Public License（2023・Smith 氏 [*"Sections 1 & 3 are also mutually contradictory, at least with respect to binaries"*](rounds/2023-10-license-review-zeppelin-smith-sections-mutually-contradictory-observed.txt#L27-L27)）
+- Software and Development License 3.0（2024・Perens 氏 [*"You are self-contradictory here, as your previous sentence can be read"*](rounds/2024-01-license-discuss-sadl-perens-legal-professional-observed.txt#L90-L90)）
+- MGB（2024 の議論の通と 2025 の提出・Chestek 氏が他の人の読みに同意した通と、Smith 氏 [*"The grant itself is internally inconsistent"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L40-L40)）
+- Better Attribution License（2025・Chestek 氏・並行して書くべき許諾の構造）、PUWL（2025・Chestek 氏 2 通 [*"internally contradictory."*](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L64-L64)）
+- Orivex Syscall Note License（2025・Smith 氏 [*"At least the Limitation of Liability clause (8) and the Indemnity"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L64-L64) [*"clause (9) are in conflict."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L65-L65)）
+- Project Tick General Public License（2026・Chestek 氏 2 通。草案の議論で定義の循環を、提出で [*"There are internal inconsistencies."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L46-L46)）
+- Free Archive License（2026・Berkus 氏 [*"There's also the problem that this paragraph contradicts the first"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-3of5.txt#L484-L484)）、Open Source Copyleft License（2026・Chestek 氏 [*"and the license will be fine, there are many other inconsistencies"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L335-L335)）、Milenium License（2026・Smith 氏 [*"is spelled inconsistently throughout the license."*](rounds/2026-05-license-review-milenium-smith-publicly-accessible-undefined-observed.txt#L23-L23)・名の綴り）
+
+ほかの型の 2 通: ESA Permissive PL v2.3 で本文と FAQ の食い違い（Masson 氏 2020-04-28 のまとめ [*"Concern was expressed with conflicts between the license text and its"*](rounds/2020-04-license-review-esa-permissive-masson-summary-text-faq-conflict-observed.txt#L32-L32)・一覧に無い）、AGPL に非商用の条を足した案で、足した条が AGPL の 2 条と食い違う（Chestek 氏 2026-08-05・議論）。
+
+**数**: 34 通のうち 2019 年より前は 11 通、2019〜2022 年は 9 通、2023〜2024 年は 4 通、2025〜2026 年は 10 通である。承認されたのは CAL（3 通）と Open Logistics（2 通）の 2 つで、どちらも版を改めてから承認された。2 つの帰結は、循環と定義の欠けを直した 1（CAL）、言われた文を残した 1（CAL の目的の文）、句を差し替えた 1（Open Logistics）である。
+
+**ACD への当て**（区切り線より下・機械で数え、文を読んだ）:
+
+- **条の相互参照の 2 循環**（CAL の型）: 1.6 草案の各条が *Section N.M* の形で指す条を集め、互いに指し合う組を探した。55 条・64 の参照で、組は 1.6 草案の §10.2 と §10.4 の 1 つである。
+  - 1.6 草案の §10.2（564 行）は、Contribution の適用を *as Section 10.4 states* に預ける。
+  - 1.6 草案の §10.4（608 行）は、守秘の下で出した Contribution がいつ出されたことになるかを、*for Section 10.2* に、それが入る素材が最初に公にされた時と定める。
+  - CAL の 2.2.1 と 2.4 とは違い、この組は解ける。1.6 草案の §10.4 が借りるのは、素材全体を公にする §10.2 の第 1 の場合で、その場合は §10.4 に預けていない。ただし読み手は、Chestek 氏が CAL で読んだように循環と読みうる。
+  - 凍結した 1.4 には、この組は無い（1.4 の 2 循環は §16.4 と §16.5 の 1 組で、§16.5 が §16.4 の語を定める定義の参照である）。1.5 以後に足した文が作った組である。
+- **定義語の小文字**（CAL の *Access*・Milenium の型）: 1.6 草案の定義語 14 のうち、小文字でも使うのは *work* 7 か所と *reservation* 1 か所である。*work* のうち 5 か所は 1.6 草案の §10.1 の通知の例（544〜553 行・*this work* ほか）で、1.4 の通知の例では 1 か所（639 行）だった。1 か所は 1.6 草案の §2.2 の *derivative and collective works*（176 行）、1 か所は 1.6 草案の §6.3 の *associated with a work*（420 行）である。*reservation* は 1.6 草案の §1.10 の定義の中で、指令の 4 条 3 項の留保を言う（122 行）。通知の例は *This notice summarises; the full text governs.* で終わる。
+- **責任の制限と補償の衝突**（Orivex の型）: 1.6 草案に *indemn* の語は 0 回で、この型は当たらない。
+- **本文と FAQ の食い違い**（ESA Permissive の型）: ACD は入口の文書と FAQ を持つ。照らすのは本文ではなくドシエの面である。
+
+**読み**: 決める側は、矛盾・循環・語の揺れを、OSD の条とは別に、承認を遅らせる理由として挙げてきた（Perens 氏 2009・Fontana 氏 2014 の委員会の報告は §1.460 と O43）。承認された 2 つは、どちらも指摘を受けた版を改めてから承認された。ただし、言われたことの全部を直してはいない。Fontana 氏の *Access* は *extremely minor points* と断った指摘で、CAL は定義を足して応えた。Perens 氏の自己矛盾の指摘は、目的の文を残したまま承認された。ACD の 1.6 草案に、CAL の型の解けない循環は見つからなかった。言われうる所は 2 つある。§10.2 と §10.4 の指し合いと、通知の例の小文字の *work* である。
+
+**逆側**:
+
+1. 矛盾を言われたことは、それだけで承認を止めた記録ではない。CAL は Perens 氏の指摘の文を残して承認された。一覧に無い 22 の多くは、同じ通や同じスレッドで、OSD の条との食い違い（SSPL・ZENTAO・Libre Source・OSSN・FARCL）や、許諾の欠け（MGB・Orivex）を言われている。矛盾の指摘のせいで一覧に無いとは言えない。
+2. 循環の検出は、同じ条の中の *Section N.M* の形だけを辿る。*that Section*・*this Section* や、条を名指さない参照は辿らない。組は下限である。
+3. 1.6 草案の §10.2 と §10.4 の組が解けるという読みは、こちらの読みである。決める側の読みは記録に無い。
+4. 小文字の *work* は、通知の例では使う人が写す平易な文として書いている、という読みもある。CAL の *Access* と違い、通知の例は本文が優先すると自分で言う。
+5. 帰結は時間の順だけである。CAL と Open Logistics の本文が、その通を受けて変わったかは、改訂の理由の記録に当てていない。
+6. 型で拾った数なので下限である。Smith 氏の 2017 年と 2019 年の通は理事になる前の文で、決める側として数えるかは読み方による。
+7. 凍結した 1.4 は版を改めて応えられない。1.4 に組は無く、通知の例の小文字は 1 か所である。
+
+この節は、矛盾の指摘が承認を止めることも、止めないことも establish しない。分かるのは、承認された 2 つが版を改めてから承認され、言われたことの一部を残したことである。
+
+**反映**: 1c 種（1.7 の試作の材料 —— 1.6 草案の §10.2 と §10.4 の指し合いを、§10.4 が §10.2 の第 1 の場合を借りると分かる形にするか、今のまま置くか。§10.1 の通知の例の小文字の *work* 5 か所を、本文の *Work* に揃えるか、平易な文として残すか）—— 本文へ送る。FAQ と入口の文書が 1.4 と 1.6 の本文と食い違わないかの照らし（ESA Permissive の型）—— ドシエへ送る。errata は無し（1.4 に組は無く、通知の例の小文字は 1 か所で、本文が優先すると自分で言う）。

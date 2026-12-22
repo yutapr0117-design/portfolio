@@ -1,0 +1,44 @@
+Source: OSI license-review public archive, 2018-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2018-October.txt=2026-10-24T12:26:12Z
+Messages: 1 selected from 84 subject-filter matches.
+Subject-filter: literal "Server Side Public License"
+Selected-subjects: ["Approval: Server Side Public License, Version 1 (SSPL v1)"]
+Senders: Richard Fontana
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From fontana at sharpeleven.org  Tue Oct 16 22:29:24 2018
+From: fontana at sharpeleven.org (Richard Fontana)
+Date: Tue, 16 Oct 2018 18:29:24 -0400
+Subject: [License-review] Approval: Server Side Public License,
+ Version 1 (SSPL v1)
+In-Reply-To: <CAJ6sj3fnPf4ovFyWF7R_i_6tVLuC=J9BBfE4WqnuoB_-jjhzCg@mail.gmail.com>
+References: <CAJ6sj3fnPf4ovFyWF7R_i_6tVLuC=J9BBfE4WqnuoB_-jjhzCg@mail.gmail.com>
+Message-ID: <20181016222924.GA12946@bluenote>
+
+On Tue, Oct 16, 2018 at 09:03:02AM -0400, Eliot Horowitz wrote:
+> This license is being submitted for approval by its steward, MongoDB, Inc.
+
+Someone in today's Hacker News discussion had what I thought was a
+good point, though in the scheme of things maybe less significant than
+other issues raised by this license. They pointed out that SSPL
+retains the "Aggregate" paragraph of (A)GPLv3 at the end of section 5:
+
+> A compilation of a covered work with other separate and independent
+> works, which are not by their nature extensions of the covered work,
+> and which are not combined with it such as to form a larger program,
+> in or on a volume of a storage or distribution medium, is called an
+> ?aggregate? if the compilation and its resulting copyright are not
+> used to limit the access or legal rights of the compilation's users
+> beyond what the individual works permit. Inclusion of a covered work
+> in an aggregate does not cause this License to apply to the other
+> parts of the aggregate.
+
+And that this paragraph is arguably in conflict with section
+13. (Probably easy to fix, of course, if it were the only issue.)
+
+Richard
+
+
+
