@@ -204,6 +204,10 @@ def entry_problem(entry: str, *, in_table: bool) -> str:
         return "--entry は空欄にせず、記録する内容を一段落で指定する"
     if any(ord(char) < 32 or ord(char) == 127 for char in entry):
         return "--entry に改行・tab・制御文字は使えない。一段落を一行で指定する"
+    # 道具が「YYYY-MM-DD に 」を頭に付ける (2026-12-22・機械層): 日付から書いた entry が「2026-12-22 に 2026-12-22 に」と 2 重になった
+    #   (PR 10799 の AS-OF の直近の 1 件と LOG の 4 項目)
+    if re.match(r"\s*\d{4}-\d{2}-\d{2}\s*に", entry):
+        return "--entry は日付から書かない —— 道具が「YYYY-MM-DD に 」を頭に付ける（日付の後ろの本文だけを渡す）"
     if in_table:
         backslashes = 0
         for char in entry:

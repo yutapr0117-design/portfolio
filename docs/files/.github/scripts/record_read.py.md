@@ -72,3 +72,5 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 件数は census の出力そのもので、手で数えていない。
 
 2026-12-07: READ-THREADS の行に任意の 3 列目「どの通まで読んだか」（UTC の時刻）。record_read が書き（`--through`・省けば写しの最後の通）、読了の後に届いた通を読んだときは行の 3 列目だけを進める。census の threads は「読了の後に届いた通のある会話」と「3 列目の無い読了の行」を数え、ゲート 6c は前者が在れば止める（§1.522 の Apertus のスレッドの 5 通目が「読んだ」に隠れた型）。
+
+- 2026-12-22: `entry_problem` が日付から書いた `--entry` を弾く（道具が「YYYY-MM-DD に 」を頭に付けるので、「2026-12-22 に 2026-12-22 に」と 2 重になった・PR 10799）。entry の自己検査に leading-date の事例を足した（20 / 20）。
