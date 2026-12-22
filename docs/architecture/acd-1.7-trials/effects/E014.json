@@ -1,0 +1,10 @@
+{
+  "id": "E014",
+  "section": "1.5",
+  "question": "譲渡不能という理由で定義から取り除かない",
+  "scenario": "現地で譲渡できないとされる実演家の人格的権利を検討する。",
+  "expect": "定義に含める段階と、§2.6でどの行為が効くかを分ける。移転できないというだけで検討を終えない。",
+  "retain": "Moral Rights include a right the law declares inalienable",
+  "variant": "Moral Rights encompass a right the law declares inalienable",
+  "fault": "Moral Rights exclude a right the law declares inalienable"
+}
