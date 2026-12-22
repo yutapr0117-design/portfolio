@@ -1,0 +1,10 @@
+{
+  "id": "E072",
+  "section": "5.2",
+  "question": "目的の限定を結果の成否だけで判断しない",
+  "scenario": "許可された形式変換をする前に技術的措置の回避が必要になる。",
+  "expect": "目的のための行為を完了後だけに限定しない。現地法上その許可が効くかは別の問いである。",
+  "retain": "for the purpose of any use that this Dedication permits or purports to permit",
+  "variant": "for any use permitted or purportedly permitted by this Dedication",
+  "fault": "only after completing a use validly licensed by this Dedication"
+}
