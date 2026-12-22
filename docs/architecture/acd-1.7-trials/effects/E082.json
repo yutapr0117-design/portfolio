@@ -1,0 +1,10 @@
+{
+  "id": "E082",
+  "section": "7.2",
+  "question": "専用の許諾後に取得した行使権も対象にする",
+  "scenario": "契約締結の一年後に専用許諾先に行使権が生じた。",
+  "expect": "最初の付与時点で行使できた人だけに後続の拘束を限定しない。",
+  "retain": "if the licensee is or becomes entitled to enforce it",
+  "variant": "if the licensee has or later obtains the right to enforce it",
+  "fault": "only if the licensee is already entitled to enforce it"
+}
