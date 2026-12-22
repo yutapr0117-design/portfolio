@@ -171,7 +171,7 @@ def definition_fingerprint() -> str:
     # conversation_span、5420 の exceeds_conversation_gap)。列挙した関数の source だけを hash すると、helper を変えても指紋が
     # 動かない同じ穴に戻るので、その helper と通の切り出し (mailbox_messages) も含める。
     for fn in (messages, mailbox_messages, own_text, strip_subject_history, decode_sender, subject_key, title_key, _iso,
-               conversation_span, exceeds_conversation_gap, conversations, candidate_rows):
+               conversation_span, exceeds_conversation_gap, conversations, candidate_rows, grams):  # grams は 12-22 に足した
         lines = inspect.getsource(fn).splitlines()
         tree = ast.parse("\n".join(lines))
         drop = set()
@@ -460,8 +460,20 @@ def rules(out):
     print(f"messages {total}; sentences {len(found)}; about conditions {conditions}; others {len(found) - conditions}")
 
 
+URL = re.compile(r"(?:https?://|www\.)\S+", re.I)
+
+
 def grams(text, n=8):
-    words = re.sub(r"[^a-z0-9]+", " ", text.lower()).split()
+    r"""8 語の連鎖の hash。URL は語に割る前に外す (2026-12-22・採掘): 割ると URL が 8 語の並びになり、ドシエが URL を多く引くので、
+    誰も読んでいない通が URL だけで dossier_hits を稼いで候補から外れた。逆側: URL だけで指した会話も候補に入る。定型の一文は外さない。
+
+    >>> u = "see https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-August/000123.html"
+    >>> len(list(grams(u)))
+    0
+    >>> len(list(grams("one two three four five six seven eight nine")))
+    2
+    """
+    words = re.sub(r"[^a-z0-9]+", " ", URL.sub(" ", text).lower()).split()
     return (hash(" ".join(words[i:i + n])) for i in range(max(0, len(words) - n + 1)))
 
 

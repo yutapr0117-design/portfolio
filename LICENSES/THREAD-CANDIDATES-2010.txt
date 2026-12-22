@@ -1,6 +1,6 @@
 # Candidate conversations of the census, begun in 2010 or later (split from THREAD-CANDIDATES.txt on 2026-11-16).
 # Format and history: see the header of THREAD-CANDIDATES.txt. census_decision_statements.py --pin writes the row to the file of its start year.
-# census-definition: 29965db7d5427ac3 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
+# census-definition: c3b03272e0d4ad72 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
 # census-input-sha256: a6ec8c86df16cadc187edf55714436e7e347230daf4c34457f2526b5d724cb52
 2010-01-19	move licenses to voluntarily retired list?
 2010-01-19	updating the GPL's status in http://www.opensource.org/licenses/category ?
@@ -302,6 +302,7 @@
 2020-04-24	veto against Unlicence
 2020-05-15	What does "appropriate standing" in the review process mean?
 2020-05-16	veto against Unlicense
+2020-06-08	February 2020 License-Review Summary
 2020-07-19	For Approval – CERN Open Hardware Licence Version 2– Strongly Reciprocal (SPDX: CERN-OHL-S-2.0); CERN Open Hardware Licence Version 2– Weakly Reciprocal (SPDX: CERN-OHL-W-2.0); CERN Open Hardware Licence Version 2– Permissive (SPDX:
 2020-08-17	A modest proposal to reduce the number of BSD licenses
 2020-10-09	license review request
@@ -363,6 +364,7 @@
 2026-03-20	Submission: CNRI-Python-GPL-Compatible
 2026-03-20	Submission: Python-2.0.1
 2026-06-06	The Mutualist License (MutuaL) v1.2
+2026-08-03	For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception
 2026-08-13	For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)
 2026-09-05	Weak copyleft license with network use requirement?
 2026-11-28	FL-Copyleft License v1.0 - lightweight copyleft proposal
