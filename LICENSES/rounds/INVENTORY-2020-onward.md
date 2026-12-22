@@ -63,10 +63,12 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2021-04 | `license-review` | **観測（License of Jam から Smith 氏の 1 通・OSI は明示の特許の許諾を見たがる・2021-04-26）** | `2021-04-license-review-jam-legacy-smith-express-patent-osd3-observed.txt` |
 | 2021-04 | `license-review` | **観測（License of Jam から Smith 氏の 2 通目・legacy の使用の量 —— 1 パッケージは少ない・2021-04-26）** | `2021-04-license-review-jam-legacy-smith-one-package-low-observed.txt` |
 | 2021-04 | `license-review` | **観測（ZPL 2.1 から Fontana 氏の 1 通・新しいライセンスの承認を普通とする見方が crayon license を招く・2021-04-07）** | `2021-04-license-review-zope-legacy-fontana-crayon-licenses-unlikely-adopted-observed.txt` |
+| 2021-05 | `license-review` | **観測（YATeam の委員会の勧告と理由書 1 通・unintelligible provisions）** | `2021-05-license-review-yateam-committee-rationale-unintelligible-provisions-observed.txt` |
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から 1 通・Rosen 氏 2021-06-09・約束するのは licensor だけ）** | `2021-06-license-review-3d-slicer-rosen-only-licensor-promises-observed.txt` |
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から 1 通・Chestek 氏 2021-06-09・その句は許諾の条件か）** | `2021-06-license-review-3d-slicer-chestek-condition-question-observed.txt` |
 | 2021-06 | `license-review` | **観測（3D Slicer の審査から委員長の Chestek 氏の 1 通・許諾で受けた権利は「自分の権利」の許諾に入るか・2021-06-08）** | `2021-06-license-review-3d-slicer-chestek-brighams-rights-sublicense-observed.txt` |
 | 2021-06 | `license-discuss` | **観測（3D Slicer から Rosen 氏の 1 通・ライセンスの起草は素人の仕事ではない・2021-06-08）** | `2021-06-license-discuss-3d-slicer-rosen-drafting-not-for-amateur-observed.txt` |
+| 2021-06 | `license-review` | **観測（Ritchey v11 の委員会の勧告と理由書 1 通・poorly drafted）** | `2021-06-license-review-ritchey-committee-rationale-poorly-drafted-observed.txt` |
 | 2025-05〜12 | `license-review` | **観測（ModelGo の再提出の審査から、出力・AI の語彙・権利の列挙・3 通）** | `2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt` |
 | 2025-05 | `license-review` | **観測（Tiwaz License の審査から 1 通・Piana 氏 2025-05-28・自分で使わない新しいライセンスは知的な演習）** | `2025-05-license-review-tiwaz-piana-intellectual-exercise-observed.txt` |
 | 2025-05 | `license-review` | **観測（ModelGo の再提出から Chestek 氏の 1 通・モデルとコピーレフト・起草の指摘・2025-05-14）** | `2025-05-license-review-modelgo-chestek-copyleft-models-drafting-observed.txt` |
@@ -83,6 +85,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-01 | `license-discuss` | **観測（license-discuss 2024-01 の SADL から 1 通・Berkus 氏 2024-01-29・AI/ML の条件は強制できないだろう・版の権威）** | `2024-01-license-discuss-sadl-berkus-ai-ml-clause-unenforceable-version-authority-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
+| 2024-11 | `license-review` | **観測（ADVPL 1.0 の委員会の勧告と理由書 1 通・tenets are too vague）** | `2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt` |
 | 2026-11-16 | FSF・Debian | **観測（FSF の license-list の CC0・Unlicense・公有の項と、Debian Wiki の DFSGLicenses の公有の段・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt` |
 | 2026-11 | `license-discuss` | **観測（2026-11 の `license-discuss` から 1 通・Piana 氏の FL-Copyleft への返信）** | `2026-11-license-discuss-fl-copyleft-piana-personal-capacity-observed.txt` |
 | 2026-11 | `license-review` | **観測（Submission: PSF-2.0 から 1 通・2026-11-20 Mehl 氏の催促）** | `2026-11-license-review-psf-2-0-no-feedback-reminder-observed.txt` |
@@ -419,6 +422,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-discuss` | **観測（TERO-GL から Perens 氏の 1 通・許諾する対象は権利で保護されるものすべてと定めるのが良い・2025-10-28）** | `2025-10-license-discuss-tero-gl-perens-licensed-material-anything-legally-protected-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
+| 2025-01 | `license-review` | **観測（Berkeley Artistic V5 の委員会の勧告と理由書 1 通・interpretation problems with its drafting）** | `2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt` |
+| 2025-01 | `license-review` | **観測（Accountable Resolver の委員会の勧告と理由書 1 通・poorly drafted・ambiguous term）** | `2025-01-license-review-accountable-resolver-committee-rationale-poorly-drafted-observed.txt` |
 | 2026-06-19 | `license-review`（観測）| **Carlo Piana 氏の Linkumori への 1 通 → 観測保存** | *"not having an active project with an urgency to adopt a license or to have it approved, I would suggest deferring license review"*。個人の自著の利用が足りるとは限らないことの逆側である（`board-decisions.md` §2c）|
 | 2026-06 | `license-review` | **観測（Linkumori から Piana 氏の 1 通・誰の何か、理論上の試みか実際に使われるか・2026-06-17）** | `2026-06-license-review-linkumori-piana-who-and-is-it-used-observed.txt` |
 | 2026-06 | `license-discuss` | **観測（Linkumori・Chestek 氏 2026-06-21・Apache の owner を holder に変えた理由と、非独占の被許諾者は holder か）** | `2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt` |
@@ -465,6 +470,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09 | `license-review` | **観測（ADVPL から Berkus 氏の 1 通・前文が OSD に反するのは条件を含むように見えるときだけ・2024-09-09）** | `2024-09-license-review-advpl-berkus-preamble-violates-only-if-appears-conditional-observed.txt` |
 | 2024-09 | `license-review` | **観測（Adapting the license-review process to AI・委員長 Chestek 氏 2024-09-10 の 1 通・審査は OSAID の保証する権利を確かめる）** | `2024-09-license-review-ai-process-chestek-review-assures-osaid-rights-observed.txt` |
 | 2024-09 | `license-review` | **観測（Adapting the license-review process to AI・事務局長 Maffulli 氏 2024-09-10 の 1 通・AI システムの OSAID 適合は公式に審査しない）** | `2024-09-license-review-ai-process-maffulli-no-official-osaid-system-review-observed.txt` |
+| 2024-09 | `license-review` | **観測（OSPL の委員会の勧告と理由書 1 通・unacceptably difficult to apply）** | `2024-09-license-review-ospl-committee-rationale-difficult-to-apply-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（OSD6 の問いから Perens 氏の 1 通・承認済みを選び商標は別の文書へ・2024-10-05）** | `2024-10-license-discuss-osd6-perens-trademark-policy-separate-document-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（chewkeanho の事前の議論から Chestek 氏の 1 通・BSD-Clear は特許を留保するので承認されていない・2024-10-01）** | `2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |

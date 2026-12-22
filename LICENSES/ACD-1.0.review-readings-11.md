@@ -206,6 +206,35 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
    - 2026-09-24 の理事会の議事録が、委員会の委任による却下として記す 4 つ: Project Tick GPL と CNPL は [*"(Poor drafting; no response)"*](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L51-L52)、Milenium と MutuaL は [*"(Poor drafting; argument without revision)"*](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L53-L54)。
 
    ほかに、Ritchey と Zeppelin の却下（§1.575・定めの無い語の読みが OSD に結び付けられた）、SSPL の提出者による取り下げ（Eliot Horowitz 氏 2019-03-08・アーカイブの `license-review-2019-March.txt`・写しは置いていない）、L0-R の「決定しない」（§1.575 の項 7）、Open Constitution の `license-discuss` への移し（§1.575 の項 10）がある。Moritz30 には決定の記録が見つからなかった（§1.575 の項 11）。残りの 21 は、決定の記録を照らしていない。
+
+   〔2026-12-22 訂正と補い（採掘）: **訂正** —— 上の「決定の記録が曖昧さや起草を名指すのは次の 5 つ」は誤りだった。Ritchey と Zeppelin の理由書も起草を名指す。Ritchey は [*"The license is poorly drafted and, as a result,"*](rounds/2021-06-license-review-ritchey-committee-rationale-poorly-drafted-observed.txt#L48-L48)、Zeppelin は [*"Reasons for withholding approval: The license is poorly drafted, leading"*](rounds/2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt#L46-L46) である。Zeppelin の理由書は `ACD-1.0.board-decisions.md` §2e に既に読み（*"poorly drafted"*）があったが、この節を書くとき、帰結を §1.575 の一覧（OSD 9 に結び付けた読み）からだけ取り、理由書に当てなかった。**補い** —— 「照らしていない 21」を、委員長の勧告の通・理事会の議事録・スレッドで照らした。
+
+   - 承認しない決定が在り、理由書が曖昧さや起草を名指すのは 6 つ（ここで「名指す」は、理由書に起草・曖昧さ・読めなさ・読みの割れ（interpretation の問題）を書いていることを言う）。
+     - YATeam（件名 *"Approval,YOS"*）: 2021-05-14 の勧告に [*"the license has unintelligible provisions requiring the use"*](rounds/2021-05-license-review-yateam-committee-rationale-unintelligible-provisions-observed.txt#L53-L53) とある。理事会は 2021-05-21 に承認しなかった。
+     - ADVPL: 2024-11-18 の勧告に [*"the tenets are too vague to"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L63-L63) とある。理事会は 2024-12-20 に承認しなかった。
+     - Berkeley Artistic V5 と Accountable Resolver: 2025-01-15 の勧告に、それぞれ [*"pointing out various interpretation problems with its"*](rounds/2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt#L48-L48) と [*"The license is also poorly drafted, which would cause significant"*](rounds/2025-01-license-review-accountable-resolver-committee-rationale-poorly-drafted-observed.txt#L54-L54) とある。理事会はどちらも 2025-01-17 に承認しなかった（Chestek 氏 2025-01-22 の知らせ・アーカイブの `license-review-2025-January.txt`・写しは置いていない）。
+     - Open Source Protection License: 2024-09-13 の勧告は、改作に作者の *vision* への忠実を求める条を OSD 6 に反するとしたうえで、本文が [*"apply, relying on knowledge or interpretation of what the author"*](rounds/2024-09-license-review-ospl-committee-rationale-difficult-to-apply-observed.txt#L59-L59) に頼るので適用しにくいと書いた。理事会は 2024-09-20 に承認しなかった（board-decisions §8.10）。
+     - Orivex: 2025-12-19 の議事録が、委員会の結論として [*"the License has multiple drafting problems"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L41-L41) を挙げ、理事会は勧告を採った。
+   - 承認しない決定が在り、理由が起草を名指さない、または理由の記録が無いのは 4 つ。
+     - CFSL: Fontana 氏 2019-03-14 は、OSD に適合させる [*"further constructive revision of the license to cause it to conform to"*](rounds/2019-03-license-review-cfsl-fontana-rejected-observed.txt#L27-L27) の見込みが無いとして却下を知らせた。
+     - Setup Tooling License 1.3: 上の一覧の「2024-05 の名の無い提出」はこれである。2024-08-12 の勧告の理由は OSD 6 だった（アーカイブの `license-review-2024-August.txt`）。
+     - IDCIYMI: 2026-02-20 の議事録に [*"since it does not comply with the OSD in every possible variation"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51-L51) とある。
+     - Modified 0BSD: 2026-05-22 の議事録は却下を記すが、理由を書かない（[*"Modified 0BSD Standard License (Maintenance Required)"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L66-L66)）。
+   - 取り下げは 1 つ。Irrevocable MIT は、2025-12-19 の議事録に [*"The committee has withdrawn the NIST Software License (Legacy) and the Irrevocable MIT License"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L41-L41) とある。
+   - 決定に至っていないのは 2 つ。
+     - TOPPERS: Fontana 氏 2015-09-06 は、ある修正を条件に承認を勧めた（アーカイブの `license-review-2015-September.txt`）。SPDX の一覧に TOPPERS の id は無く、承認の記録は見つからなかった。
+     - FARCL: 2026-04-17 の議事録で、委員会は配布の問題を直してコメントの期間を始め直すよう勧めた（[議事録](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L61-L61)）。
+   - 決定の記録が見つからないのは 8 つ: OSCL・SFSL 1.3.5・Twente・OIN・FFOL・MGB 1.0・Better Attribution（Smith 氏が 2026-05 に、取り下げと見なしてよいかを提出者に問うた）・Misty Foundation。
+
+   これで、曖昧と指摘された 42 のうち承認されていない 32 で、理由の記録が在る「承認しない」決定（NOSA の「承認も却下もしない」を含む）は 16 になり、その 13 が起草や曖昧さを名指す: NOSA・Project Tick・CNPL・Milenium・MutuaL・Ritchey・Zeppelin・YATeam・Open Source Protection License・ADVPL・Berkeley Artistic V5・Accountable Resolver・Orivex。語を ambiguous・unclear・vague・drafting に狭めると、OSPL は外れて 12 になる。物差しの順を書いておく: 先に決めたのは狭い方（12）で、interpretation の問題を含める広い方（13）は、理由書を読み直した後（統合の確認点を受けて）に広げた。後から広げた物差しの値なので、両方を並べて置く。逆側: 13 / 16 は、曖昧と指摘された 42 の中の数で、OSI の却下全体の中の比率ではない。42 の外の却下の理由は数えていない。42 は曖昧さを指摘された提出から選んだので、理由に起草が多く出るのは選び方の結果でもある。〕
+
+   〔2026-12-22 補い（採掘・対照）: 13 / 16 の対照として、42 の外の「承認しない」決定のうち理由の記録が在るものを、同じ時期（2019〜2026）で集めた。集めた先は 2 つ。(1) census の `conversations()` のうち、`license-review` の決める側の通で *"Reasons for withholding approval"* か *"Rationale Document"* を持つもの（委員会の理由書・25 の件名）。(2) 2025-06〜2026-10 の理事会の議事録の写し。
+
+   - 42 の外で理由の記録が在る「承認しない」決定は 6 つ: Vaccine（2020-01）・YATeam Public License 1（2022-06）・MulanOWL（2023-09・open culture のライセンスは承認の対象に向かないとした）・PSCL（2025-01）・AFN（2025-11・OSD に適合しない）・ISC の露語訳（2026-06・翻訳は承認しない）。このうち読めなさを名指すのは、YATeam Public License 1 の [*"The license is also unintelligible in the English language version."*](rounds/2022-03-license-review-yateam-not-approved-observed-4of5.txt#L90-L90) の 1 つだけである。2026-05-22 に却下された 3 つ（Free Archive・Open Source Copyleft・Dolby）は、議事録に理由が無いので数えていない。
+   - 同じ時期の 42 の中の決定（上の 16 から 2017 年の NOSA を除いた 15）では、12 が起草や曖昧さを名指す。42 の外の 6 つの理由書には、読みの割れ（interpretation）の語も無い。
+   - CAL 自身も、承認の前の 2019-06-27 に委員会の「承認しない」勧告を受けていた。勧告は [*"Resolved that it is the opinion of the OSI that the Cryptographic Autonomy"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L16-L16) License は OSD に適合しないとし、[*"license is therefore not approved. The license submitter is invited to"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L18-L18) 改訂した新しい草案を出すよう求めた。理由書の 1 つ目は GDPR の特別扱いで、2 つ目は米国法に固有の *public performance* の語により、本文が [*"license would be interpreted in significantly different ways in different"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L60-L60) 法域で読まれ、[*"negative consequence, which is unpredictable interpretation."*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L63-L63) を招くことだった —— 読みの割れが、改訂の前の「承認しない」の理由の 1 つだった。CAL は改訂して 2020 年に承認された（項 1 の数では承認に数え、項 2 の「承認の前に改訂した 5 つ」に入れている）。
+
+   逆側: 数は小さく（6 と 15）、語の型で数えた。42 の外の 6 には、後から広げた広い物差しを当てた（狭い物差しでも 6 のうち 1 で変わらない）。理由書の形は 2019 年からで、それより前の却下は理由書を持たないことが多い。2025-03〜2025-05 の議事録の写しは無い。曖昧と指摘されたから理由に起草が出るのか、起草が悪いから指摘も理由も出るのかは、この数では分けられない。〕
 6. **基準を当てて「曖昧さは無い」とした承認もある。** Blue Oak の審査で Chestek 氏 2023-12-11 は、新規の基準 [*"the ambiguity must not have a material effect on the"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L394-L394) を引き、当たる語を見つけなかった。この 1 つは 42 に数えていない。
 
 **ACD にとっての意味**:
@@ -214,8 +243,8 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
 - (b) **有利な側**: 曖昧さを指摘された提出のうち 8 つは承認された。改訂を重ねた提出（Open Logistics は 3 回、UPL は少なくとも 2 回）も承認されている。指摘はそれだけで致命ではなく、版を改めて応える道が前例にある。ACD が次の版を出す道筋は、これと同じ形である。
 - (c) **不利な側**: 改訂で応えるには、何を指摘されたかを知る必要があり、議論の場に居る必要がある（B14）。凍結した本文を審査中に直さない ACD の規律は、承認された 5 つの道筋（審査中に版を改める）と擦れる（board-decisions §4a が 2026 年の却下について書いたこと）。NOSA 2.0 の決議は、長さ・複雑さ・曖昧さを 1 つの理由として並べた（B3）。
 
-**逆側**: 42 は 3 語の型で拾った数で、*"confusing"*・*"not clear"*・*"imprecise"* などで書いた通は入らない（下限）。どの通が「提出の本文」を言っているかは我々の読みで、Open Logistics の Chestek 氏（新しい定義は曖昧さを作る機会になる、という注意）のような弱い指摘も 1 つに数えた。`is_decider` は名で照らし、当時の役を見ない —— Perens 氏は 2008 年に自分は OSI を代表しないと書き、Smith 氏の 2017〜2019 年の役は確かめていない。承認の前の改訂が、指摘された曖昧さの箇所そのものを直したかは、CAL のほかは照らしていない（OSET は別の箇所の改訂だった）。承認されていない 32 のうち、21 は決定の記録を照らしておらず、取り下げや放置も含む。曖昧さの指摘の有無で帰結を比べる対照（指摘の無かった提出の承認の率）は取っていない。
+**逆側**: 42 は 3 語の型で拾った数で、*"confusing"*・*"not clear"*・*"imprecise"* などで書いた通は入らない（下限）。どの通が「提出の本文」を言っているかは我々の読みで、Open Logistics の Chestek 氏（新しい定義は曖昧さを作る機会になる、という注意）のような弱い指摘も 1 つに数えた。`is_decider` は名で照らし、当時の役を見ない —— Perens 氏は 2008 年に自分は OSI を代表しないと書き、Smith 氏の 2017〜2019 年の役は確かめていない。承認の前の改訂が、指摘された曖昧さの箇所そのものを直したかは、CAL のほかは照らしていない（OSET は別の箇所の改訂だった）。承認されていない 32 のうち、21 は決定の記録を照らしておらず、取り下げや放置も含む。〔2026-12-22 補い（採掘）: 項 5 の注で 21 を照らし、決定の記録が見つからないのは 8 つになった。〕曖昧さの指摘の有無で帰結を比べる対照（指摘の無かった提出の承認の率）は取っていない。
 
 **この節が establish しないこと**: 曖昧さを指摘された提出が承認される確率。改訂すれば承認されること。ACD の本文が審査で曖昧と書かれるか。
 
-**反映**: against #268（「議論で解けたかどうか」に、全期間の 42 の提出で承認 8・その 5 は改訂・議論だけは W3C の 1 つ、を足す）・B3（NOSA 2.0 の決議が長さ・複雑さ・曖昧さを並べたこと）—— どちらもドシエへ送る。
+**反映**: against #268（「議論で解けたかどうか」に、全期間の 42 の提出で承認 8・その 5 は改訂・議論だけは W3C の 1 つ、を足す）・B3（NOSA 2.0 の決議が長さ・複雑さ・曖昧さを並べたこと）—— どちらもドシエへ送る。〔2026-12-22 補い（採掘）: 項 5 の注の「理由の記録が在る 16 のうち 13 が起草や曖昧さを名指す」（曖昧と指摘された 42 の中の数で、却下全体の比率ではない）は、against #268 の不利な側と B1（起草の質）へ —— ドシエへ送る。〕
