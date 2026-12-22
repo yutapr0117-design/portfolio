@@ -2,7 +2,7 @@
 
 **なぜ在るか**: オーナー (2026-12-04)「人間の法的レビューが不要になるように、法的な隙や矛盾を「５人」で無くしてください」。議題 81 (甲) で、
 隙と矛盾を台帳に全数で置き、門の前に閉じると決めた。「閉じた」と書く条件 (ドシエの規律) を記憶に委ねず、行ごとに機械が照らす:
-  - 状態の語は 4 つの形だけ: `開いている`（`（起草の問い・欠陥ではない）` を添えてよい）/ `閉じた（効果が 1 つに決まる[・T<n>|・1.6 草案]）` /
+  - 状態の語は 4 つの形だけ: `開いている`（`（起草の問い・欠陥ではない）` を添えてよい）/ `閉じた（効果が 1 つに決まる[・T<n>|・1.6 草案|・1.7 草案・§<n> / T<n>]）` /
     `閉じた（受け皿・法源で確かめた[・…]）` / `残る`（理由を同じ行に）。
   - `閉じた（受け皿・法源で確かめた…）` は、一次の法源の欄が rounds/ の在る写しを名指す (写しの無い法源で「穴でない」と書かない)。
   - 閉じた行の状態の欄の T<n> は、試作の冊 (ACD-*-TRIAL*.md) に在る (宙づりの試作の番号で閉じた形を拾う。案の欄は、これから出す
@@ -17,7 +17,8 @@ from collections import Counter
 from pathlib import Path
 
 STATE = re.compile(r"^(?:開いている(?:（起草の問い・欠陥ではない）)?|残る（(政策で残す|語で閉じない): [^）]+）"
-                   r"|閉じた（(効果が 1 つに決まる|受け皿・法源で確かめた)(?:・(T\d+[a-z′]*|\d+\.\d+ 草案))?）)$")
+                   r"|閉じた（(効果が 1 つに決まる|受け皿・法源で確かめた)"
+                   r"(?:・(?:T\d+[a-z′]*|\d+\.\d+ 草案)|・\d+\.\d+ 草案・§\d+ / T\d+[a-z′]*)?）)$")
 # 「残る」は 2 つの形だけ (議題 82 の後・統合とドシエ 2026-12-05): 政策で残す (語で閉じられるのに閉じないと選んだ —— 合議の議題が持つ) は
 #   議題の番号を、語で閉じない (法の限りが残る) は rounds/ の一次の法源の写しを要する。括弧の無い「残る」は外れ
 COLUMNS = ("LH", "型", "条", "隙", "発見元", "法域", "一次の法源", "案", "状態")
@@ -167,6 +168,20 @@ def rows(text: str) -> list[dict[str, str]]:
             continue
         out.append(dict(zip(COLUMNS, cells)))
     return out
+
+
+def state_ok(state: str) -> bool:
+    r"""状態の語が 4 つの形のどれかか。閉じた行の後ろは「・T<n>」「・N.M 草案」、または議題 142 (d) の「・N.M 草案・§<試作の節> / T<n>」
+    (1.7 草案で閉じた行・閉じ方の語を残し、議題の番号は案の欄へ・2026-12-22)。1.6 で閉じた行の既存の形はそのまま通す。
+
+    >>> [state_ok(x) for x in ("閉じた（効果が 1 つに決まる・1.7 草案・§292 / T458）", "閉じた（受け皿・法源で確かめた・1.7 草案・§12 / T3a）",
+    ...                        "閉じた（効果が 1 つに決まる・1.6 草案）", "閉じた（効果が 1 つに決まる・T189）", "閉じた（効果が 1 つに決まる）")]
+    [True, True, True, True, True]
+    >>> [state_ok(x) for x in ("閉じた（議題 141・1.7 草案・§292 / T458）", "閉じた（効果が 1 つに決まる・1.7 草案・§292）",
+    ...                        "閉じた（効果が 1 つに決まる・§292 / T458）", "閉じた（効果が 1 つに決まる・1.7 草案・T458・§292）")]
+    [False, False, False, False]
+    """
+    return bool(STATE.match(state))
 
 
 def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path, agendas: set[str] | None = None) -> list[str]:
@@ -725,6 +740,11 @@ def selftest_errors() -> list[str]:
         _f.run(_t, out=lambda s: None)
     if _f.failures:
         errs.append("misplaced_rows の doctest が外れた (冊ごとの置き場所)")
+    _g = doctest.DocTestRunner(verbose=False)  # 状態の語の形 (議題 142 (d)・2026-12-22)
+    for _t in doctest.DocTestFinder().find(state_ok, "state_ok", globs={"state_ok": state_ok}):
+        _g.run(_t, out=lambda s: None)
+    if _g.failures or not _g.tries:
+        errs.append("state_ok の doctest が外れた (状態の語の形・1.7 草案・§N / TN)")
     return errs
 
 
@@ -737,7 +757,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {29 - len(e)} passed / 29")
+        print(f"legal-holes self-test: {30 - len(e)} passed / 30")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
