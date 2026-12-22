@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.dig-2026-09.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 後任 AI
-last-updated: 2026-11-01
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の件数 census) / LICENSES/ACD-1.0.reviewer-positions.md (審査者の立場) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 長さ)
 ---
 
@@ -298,7 +298,7 @@ suitable for **model parameters**, but **that does not apply to code or model ar
 
 ### ⚠ 逆側 —— この節が establish しないこと
 
-1. **OSAID 適合は承認の条件ではない**（理事会が明言・`board-decisions.md`）。**この節は承認の理由にならない。**
+1. **OSAID 適合は承認の条件ではない**（理事会が明言・`board-decisions.md`）。〔2026-12-22 補い（ドシエ・§1.569）: 言い過ぎだった。委員長は 2026-08-28 に、AI 向けのライセンスは OSD と OSAID の両方で評価すると書いた（リストの通）。理事会の議事録 2025-07-18 は OSAID とかかわりなく OSD でも審査できると言うだけで、OSAID を当てないとは言っていない。両側は `SUBMISSION-MATERIALS.md` の「OSAID 1.0 との関係」の行〕**この節は承認の理由にならない。**
 2. **OSAID は parameters について *"They may be free by their nature"* とも述べる** ——
    **パラメータに権利が及ばないなら instrument は要らない**、という読みが同じ文の中にある。
    **我々の §9 が解く問題は、存在しないかもしれない。**
