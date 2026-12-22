@@ -1,0 +1,10 @@
+{
+  "id": "E064",
+  "section": "5.1",
+  "question": "サービスの利用規約で条件を復活させない",
+  "scenario": "公開元がダウンロード画面の規約だけで営利利用を禁止する。",
+  "expect": "付随する規約も検討に含める。有料サービス自体の料金と作品の利用条件を分ける。",
+  "retain": "terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means",
+  "variant": "terms of service, access condition, acceptable-use policy, registration requirement, or any other collateral means",
+  "fault": "registration requirement, or any other collateral means except terms of service"
+}
