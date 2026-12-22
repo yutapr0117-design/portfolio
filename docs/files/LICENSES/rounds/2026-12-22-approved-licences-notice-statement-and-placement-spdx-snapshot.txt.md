@@ -29,7 +29,7 @@ GPL-2.0・LGPL-2.1・QPL-1.0・RPSL-1.0・Apache-2.0（2 行）・EUPL-1.2・MPL
 
 ## Constraints
 
-型は我々が書いた正規表現で、法的な読みではない。最初の型は QPL-1.0 の *"containing a notice"* を落としていたので、*containing* を足して数え直した。言明の型の 8 本が決めるのは「権利者が置いた通知がどこに当たるか」であり、他人の通知を渡したり言及したりする場面ではない。その場面に近いのは EUPL-1.2 の広い型だけである（本文の読み・2026-12-22）。
+型は我々が書いた正規表現で、法的な読みではない。最初の型は QPL-1.0 の *"containing a notice"* を落としていたので、*containing* を足して数え直した。言明の型の 8 本が決めるのは「権利者が置いた通知がどこに当たるか」であり、他人の通知を渡したり言及したりする場面ではない。その場面に近いのは EUPL-1.2 の広い型だけである（本文の読み・2026-12-22）。〔2026-12-22 補い（採掘）: 型は英語の正規表現なので、S の 8 本は下限である。承認済み 141 本のうち 4 本は英語でない本文で（LiLiQ-P / R / Rplus 1.1、OSC-1.0）、LiLiQ の 3 本は前文（6 行）に、同じ言明の型 *"Cette licence s'applique à tout logiciel distribué dont le titulaire du droit d'auteur précise qu'il est sujet aux termes de la Licence"* を持つ。合わせると、言明の型は少なくとも 11 本になる。OSC-1.0 は見ていない。〕
 
 ## Change impact
 
