@@ -1,0 +1,10 @@
+{
+  "id": "E078",
+  "section": "6.2",
+  "question": "商標をソフトウェアの許諾に含めない",
+  "scenario": "改変版の配布者が元のブランドを自分の商品名にしようとする。",
+  "expect": "ソフトウェアの許諾から商標権の付与を自動では導かない。真実の出所の説明は別に評価する。",
+  "retain": "grants no right in a trademark",
+  "variant": "conveys no right in a trademark",
+  "fault": "grants unrestricted rights in a trademark"
+}
