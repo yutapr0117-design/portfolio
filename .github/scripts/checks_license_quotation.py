@@ -316,7 +316,9 @@ def run(ctx):
               f"Check 470 (読みの冊の行・ADVISORY): 動かした条 {_unc470f} に、作業版の UNIQUE-READING の「- §N」の行が無い —— 冊が在るだけでは"
               "読みが追いつかない (11-19 の 468ac の型)。条ごとに最も強い別の読みを 1 行書く", blocking=False)
         _selfquote_470b(ROOT, check)
-        _target_version_470c(ROOT, check)
+        # 本体は _lib_quotation_faces.target_version_470c (2026-12-22・予算 500/500 を下げる・470d と 506 と同じ受け方)
+        from _lib_quotation_faces import target_version_470c
+        target_version_470c(ROOT, check, _OUTWARD470B)
         # 引用と条の結び (ADVISORY・2026-12-04・機械層の献策): 本体・面・仕分けは quote_clause_binding.advisory
         from quote_clause_binding import advisory as _adv470q  # 最初に読む冊は BLOCKING・外向きの残りは ADVISORY (議題 83)
         for _s470q, _b470q, _n470q in (("first", True, "最初に読む冊"), ("all", False, "外向きの全部・ADVISORY")):
@@ -335,78 +337,6 @@ def run(ctx):
         # ここだけが OK も ERROR も出さずに消える (460 / 469 で踏んだ形)。
         check(False, "Check 470: 対象ファイル",
               f"Check 470: 検査対象 {_lic470.relative_to(ROOT).as_posix()} が無い —— 改名・移動したならこの Check の参照先を直す (黙って skip しない)")
-
-
-def _row_versions_470c(row: str, bodies: dict) -> set:
-    """errata の表の行が名乗る版の集合 (「1.0 to 1.3」は間を埋め、「all versions」は全部)。"""
-    out = set()
-    if re.search(r"all versions|every version|どの版も|全版", row):
-        out |= set(bodies)
-    # 条の番号 (「§1.6」「Section 1.3」「1.3(a)」) を版と読まない (2026-11-30・d7: 初版は §1.6・§1.7 を版 1.6・1.7 と数え、行に
-    #   「§1.3」が在るだけで 1.3 を名乗ったことにしていた —— 例外が広すぎる形)
-    for a, b in re.findall(r"(?<![\d.§])(?<!Section )(?<!Sections )(?<!§ )1\.(\d)(?:\s*(?:to|–|-|〜|から)\s*1\.(\d))?(?![\d(])", row):
-        out |= {f"1.{k}" for k in range(int(a), int(b or a) + 1)}
-    if re.search(r"from 1\.(\d) on", row):
-        k0 = int(re.search(r"from 1\.(\d) on", row).group(1))
-        out |= {v for v in bodies if int(v.split(".")[1]) >= k0}
-    return out
-
-
-def _target_version_470c(ROOT, check):
-    """470c の本体 (docstring の 470c)。返り値なし。"""
-    from _lib_dossier import is_errata, submission_target_version
-    L = ROOT / "LICENSES"
-    tv = submission_target_version(L)
-    norm = lambda s: " ".join(s.replace("\u2019", "'").split())
-    bodies = {}
-    for f in sorted(L.glob("ACD-1.[0-9].txt")):
-        v = f.stem.split("-")[1]
-        if tuple(map(int, v.split("."))) <= tuple(map(int, tv.split("."))):
-            bodies[v] = norm(f.read_text(encoding="utf-8").split("-" * 80, 1)[-1])
-    key = re.compile(r"\b(?:Dedicator|Dedication|the Work|Sections? \d)")
-    mark = re.compile(r"(?:ACD-)?1\.[0-" + str(int(tv.split(".")[1]) - 1) + r"]\b|T\d+ の前|earlier version|formerly|used to|\bwas\b"
-                      r"|no longer|corrected|replaced|旧|訂正|外し|外れ|だった|の前の形")
-    faces = sorted({p for g in (*_OUTWARD470B, "ACD-OSI-BOTTLENECKS.md", "ADOPTING.md") for p in L.glob(g)})
-    n, bad = 0, []
-    # 段落の中で行をまたぐ引用も拾う (2026-11-27・d7・470b と同じ穴): 1 行ずつ見た版は 219 件、またいで拾うと 250 件。
-    #   片の先頭 1 字の大小は区別しない —— 文頭の "So far as …" を文の途中で "so far as …" と引くのは引用の慣行で、
-    #   区別すると QUESTIONS-FOR-COUNSEL の §6.2 が「1.1〜1.3 にだけ在る」と誤って出た (1.1〜1.3 は別の文の途中に小文字で在る)
-    def _in(x, body):
-        return x in body or (x[:1].swapcase() + x[1:]) in body
-    for f in faces:
-        text = f.read_text(encoding="utf-8")
-        for m in re.finditer(r'\*"((?:(?!\n[ \t]*\n)[^"*]){12,}?)"\*', text):
-            ln_no = text.count("\n", 0, m.start()) + 1
-            q = norm(m.group(1))
-            parts = [x.strip(" .,;:") for x in re.split(r"\.\.\.|…", q) if len(x.strip(" .,;:")) > 8]
-            if not key.search(q) or not parts:
-                continue
-            n += 1
-            if all(_in(x, bodies.get(tv, "")) for x in parts):
-                continue
-            older = [v for v in bodies if v != tv and all(_in(x, bodies[v]) for x in parts)]
-            # 印を探す窓は、同じ段落の中の前 250 字・後 150 字 (旧版は「同じ行」で、折り返しの位置という偶然に依っていた。
-            #   行で切ると QUESTIONS-FOR-COUNSEL §8 の *"whose infringement depends upon the use of the Work"* が、2 行前の
-            #   "(in ACD-1.3)" を見ずに偽の RED になった)。段落 (空行) はまたがない
-            win = text[max(0, m.start() - 250):m.end() + 150]
-            a0 = m.start() - max(0, m.start() - 250)
-            pa = max(win.rfind("\n\n", 0, a0), -1) + 1
-            pb = win.find("\n\n", a0 + len(m.group(0)))
-            if older and not mark.search(win[pa:pb if pb >= 0 else len(win)]):
-                # errata の表の行 (議題 43 の例外 (2)・2026-11-30): 行は前の版の欠陥を述べるのが本旨で、版の名は行の 2 列目
-                #   (「§5.2 (1.0 to 1.3)」) や見出し (frozen 1.1 / 1.2 / 1.3) に在り、引用のすぐ近くに無い。行が名乗る版のどれかの本文に
-                #   逐語で在れば名乗りとして数える (名乗る版に無ければ RED のまま —— 印を広げすぎない)
-                row = text[text.rfind("\n", 0, m.start()) + 1:text.find("\n", m.end())]
-                if is_errata(f.name) and re.match(r"\|\s*\*{0,2}E\d+", row) and set(older) & _row_versions_470c(row, bodies):
-                    continue
-                bad.append(f"{f.name}:{ln_no} ({'/'.join(older)}) *\"{q[:70]}\"*")
-    check(bool(faces) and bool(bodies.get(tv)) and not bad,
-          f"Check 470c: 外向きの文書の ACD の引用 {n} 件が、提出対象 ACD-{tv} の本文に在るか、前の版を名乗るか経緯の印を持つ",
-          (f"Check 470c: 前の版にだけ在る文を、版を名乗らずに引いている {len(bad)} 件: {bad[:5]}。直し方は 2 つのどちらか: "
-           f"(1) 引用を ACD-{tv} の本文の文に直す、(2) その引用のすぐ近く (同じ行) に版の名を 1 句添える —— 例 "
-           "\"(in ACD-1.0)\"・\"ACD-1.3 said\"・「1.3 まで」。経緯の文なら「旧」「was」「no longer」などの印でもよい" if faces and bodies.get(tv) else
-           f"Check 470c: 外向きの文書か ACD-{tv} の本文を読めない (黙って skip しない)"),
-          blocking=True)
 
 
 # 途中の草案をその日付で名乗る印 (議題 43 の例外 (1)・2026-11-30・(A)): CI は浅い clone で履歴を読めないので、印の形を版の名乗りとして数えるだけで、
