@@ -1,0 +1,10 @@
+{
+  "id": "E032",
+  "section": "2.2",
+  "question": "編集物を派生物の作成許可と別に維持する",
+  "scenario": "変更を加えない複数のモジュールを選択・配列して教材集を作る。",
+  "expect": "派生物に当たるかの判断だけで編集物を作る許可を落とさない。収録した別作品の条件は維持する。",
+  "retain": "prepare derivative and collective works of",
+  "variant": "prepare collective and derivative works of",
+  "fault": "prepare only derivative works of"
+}
