@@ -1,0 +1,10 @@
+{
+  "id": "E087",
+  "section": "7.5",
+  "question": "担保設定にも権利移転時の限定を及ぼす",
+  "scenario": "権利の譲渡も独占許諾もせず担保だけを設定する。",
+  "expect": "担保を設定する場合にも献呈に従う旨の限定が届くこと。行使資格の発生については§7.2と区別する。",
+  "retain": "transfer, exclusively license, or grant a security interest in",
+  "variant": "exclusively license, transfer, or grant a security interest in",
+  "fault": "transfer or exclusively license, but freely encumber"
+}
