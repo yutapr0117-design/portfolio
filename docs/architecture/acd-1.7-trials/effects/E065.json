@@ -1,0 +1,10 @@
+{
+  "id": "E065",
+  "section": "5.1",
+  "question": "追加部分がある素材にも迂回防止を及ぼす",
+  "scenario": "献呈者が自社の派生版に対してだけ無改変の再配布を要求する。",
+  "expect": "作品由来の部分に関する迂回的な条件を、改変済みというだけで除外しない。独立の別素材の扱いは§5.5で確認する。",
+  "retain": "in respect of the Work, anything derived from it",
+  "variant": "as to the Work, anything derived from it",
+  "fault": "in respect of the unmodified Work only, excluding anything derived from it"
+}
