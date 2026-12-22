@@ -1,0 +1,438 @@
+Source: OSI license-review public archive, 2020-June.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2020-June.txt=2026-10-24T12:27:45Z
+Messages: 7 selected from 7 subject-filter matches.
+Subject-filter: literal "February 2020 License-Review Summary"
+Selected-subjects: ["February 2020 License-Review Summary"]
+Senders: Travin Keith, Josh Berkus, Pamela Chestek, Heather Meeker, Kevin P. Fleming
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From travin.keith at opensource.org  Mon Jun  8 16:43:02 2020
+From: travin.keith at opensource.org (Travin Keith)
+Date: Mon, 8 Jun 2020 18:43:02 +0200
+Subject: [License-review] February 2020 License-Review Summary
+Message-ID: <CAG1mU3A8tbovF0iDnbLatutBF00ETqfc7jVHpsOQ=GdxOKeaKw@mail.gmail.com>
+
+Hello all,
+
+In February, the License-Review mailing list went over the following:
+
+   - Continued discussion on the Cryptographic Autonomy License (Beta 4)
+   - Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved
+   - Resolution on the Mulan PSL V2 - Approved
+
+
+*Continued discussion on the Cryptographic Autonomy License (Beta 4)*
+Statement for the need of consistency with capitalizations
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004649.html
+
+Support for approval despite lingering concerns such as the potential for
+abuse and the earlier drafting history, due to lack of grounding in the
+current text.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004650.html
+
+Question concerning the license and its ability to ensure that customer
+data won?t be locked and that the sharing of improvements to the code will
+be maximized
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004651.html
+
+
+Confirmation on all concerns being addressed by the license
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004652.html
+
+
+Suggestion that more discussion is still needed due to concerns with how
+the license is in previously-mentioned situations and how it interacts with
+the principles of FOSS and its effect on users, but with a slight
+inclination towards approval
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004653.html
+
+Support for approval due to conforming with the OSD as well as the
+alignment with the current understanding of values in the FOSS community
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004659.html
+
+
+Support for rejection or further discussion due to privacy risks
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004662.html
+
+Clarification that the license requires that users retain control of keys
+but that system keys are not User Data as defined
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004663.html
+
+Request for the location in the license for this distinction and statement
+that the distinction between user and system as well as client and server
+are unclear in peer-to-peer systems
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004664.html
+
+Directions to section 4.1 in the definition of the source code and user
+autonomy provisions in 4.2.2, both where it is stated that cryptographic
+keys are required to make the distinction clear
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004665.html
+
+
+Concerns regarding the requirement for documentation for use, requirement
+for configuration information, the possibility for coercion regarding
+handing over encrypted data and encryption keys,  the term ?recipient?
+being too broad, and that the issues like privacy attacks caused by the
+client-server style approach of the CAL. Requests for scenario examples for
+further discussion.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004668.html
+
+
+Clarification that there is no requirement for the generation of new
+documentation and that the context of configuration information is just for
+the information needed to install and use, that the CAL is written for a
+peer-to-peer application though is compatible in client-server
+applications, and that the term ?recipient? can be used as in a
+peer-to-peer network users can act as a client as well as act as a server.
+Response that the request reflects a misunderstanding of the CAL
+requirements.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004669.html
+
+
+Request for clarification on the problems being addressed regarding user
+freedom, language adjustment recommendations, statement that the privacy
+attack is easier to accomplish, and a request for information on the
+limitation of the disclosure of recipient user data without the disclosure
+of the operator?s private data, together with an example that highlights
+the issue.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004672.html
+
+
+Answer that a problem addressed is the gradual re-centralization of
+decentralized systems, clarification that no new documentation is required
+and that the context is the provision of the source code, and that the
+example provided that highlights the issue around the disclosure of data is
+in the wrong layer.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004674.html
+
+
+Request for clarification whether interaction with a remote version of an
+application requires distribution of source code or not and modified
+example highlighting the issues of data accessibility and transmission and
+compliance with the license.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004675.html
+
+
+Statement that creating new functionalities regarding data dumps are not
+required by the CAL but that the license prevents removing them and that in
+the example there would be no violations.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004699.html
+
+
+Statement that concerns with the CAL in terms of the OSD are with regards
+to the forced disclosure of private data or keys, the term ?use? being too
+broad with the suggestion to use ?execute? instead, issues with the
+implications of data retention in the event of accidental data loss and
+data extraction if it is not easy, and that a peer-to-peer actor model
+environment would be difficult to be compliant and may result in security
+weakening. Sections 6 and 10 of the OSD are highlighted.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004686.html
+
+
+Clarification that there is no forced disclosure without a legal right,
+that the difference in wording of ?use? and ?execute? are not meaningful in
+the context of providing information, that the difficulty level of
+providing data has already been discussed, that there is no requirements
+with regards to data retention, and that liability regarding data
+extraction is with the service provider and no the developers.  Answer that
+there is no discrimination involved if the author chooses an architecture
+that is more difficult in terms of compliance.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004688.html
+
+
+Clarification on ?user data?, statement that ?use? is better, that the
+License Committee judged that the requirement to give user/recipient data
+is not too burdensome, and that OSD 6 and 10 don?t require that the license
+be usable for every type of software.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004692.html
+
+
+Suggestion to include the nullification of copyleft/proprietary dual
+licensing into the license.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004680.html
+
+
+Answer that it is not a good idea to introduce changes at this stage.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004682.html
+
+
+Recommendation to reject or have more discussions due primarily to the user
+data provision due to unclarity regarding who is the service provider.
+ https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004679.html
+<https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004679.html>
+Direction to section 4 which defines what providing a service is in terms
+of communicating the Work to another person.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004681.html
+
+
+Question with regards to a theoretical example where voice recording is
+submitted to improve the quality of voice recognition and the accessibility
+of all recordings by one user.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004683.html
+
+
+Answer that it would not allow access to the recordings of others.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004684.html
+
+
+Concerns with the PII, GDPR, CCPA, and similar laws and their implications
+with the CAL.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004689.html
+
+
+Answer that the CAL was written to be compatible with the GDPR and the CCPA
+and uses similar language.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004690.html
+
+
+Concerns with regards to the frequent occurrence that a bit of data is
+about more than one person and that GDPR itself is still evolving.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004705.html
+
+
+Answer that data that GDPR applies to is a different set than what the CAL
+considers User Data
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004708.html
+
+
+Statement that the obligations with regards to the cryptographic keys would
+not be under the CAL
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004696.html
+
+
+
+*Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved*
+Approval of the Cryptographic Autonomy License (Beta 4) for the
+Uncategorized Licenses category
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004660.html
+
+Eight voted in favor, none opposed, one abstained, and two were not present.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004694.html
+
+
+
+*Resolution of the Mulan PSL V2 - Approved*
+Approval of the Mulan PSL V2 for the International category
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004670.html
+
+Nine voted in favor, none opposed and abstained, and two were not present.
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-February/004695.html
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200608/6b1d7fa5/attachment.html>
+
+From josh at berkus.org  Mon Jun  8 17:51:33 2020
+From: josh at berkus.org (Josh Berkus)
+Date: Mon, 8 Jun 2020 10:51:33 -0700
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <CAG1mU3A8tbovF0iDnbLatutBF00ETqfc7jVHpsOQ=GdxOKeaKw@mail.gmail.com>
+References: <CAG1mU3A8tbovF0iDnbLatutBF00ETqfc7jVHpsOQ=GdxOKeaKw@mail.gmail.com>
+Message-ID: <90c062fb-9380-5ec8-7cca-03e37ca140a2@berkus.org>
+
+On 6/8/20 9:43 AM, Travin Keith wrote:
+> In February, the License-Review mailing list went over the following:
+> 
+>   * Continued discussion on the Cryptographic Autonomy License (Beta 4)
+>   * Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved
+>   * Resolution on the Mulan PSL V2 - Approved
+
+Hey, can I suggest that these summaries be posted on a page on
+opensource.org, instead of being posted to this list?  And I don't mean
+"the list archives", I mean somewhere easily findable.
+
+Pretty much everyone on the list is aware of what we discussed on the
+list.  The folks who need a summary are folks who don't read the list.
+
+-- 
+Josh Berkus
+
+
+From pamela.chestek at opensource.org  Mon Jun  8 22:41:12 2020
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Mon, 8 Jun 2020 18:41:12 -0400
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <90c062fb-9380-5ec8-7cca-03e37ca140a2@berkus.org>
+References: <CAG1mU3A8tbovF0iDnbLatutBF00ETqfc7jVHpsOQ=GdxOKeaKw@mail.gmail.com>
+ <90c062fb-9380-5ec8-7cca-03e37ca140a2@berkus.org>
+Message-ID: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+
+
+On 6/8/2020 1:51 PM, Josh Berkus wrote:
+> On 6/8/20 9:43 AM, Travin Keith wrote:
+>> In February, the License-Review mailing list went over the following:
+>>
+>>    * Continued discussion on the Cryptographic Autonomy License (Beta 4)
+>>    * Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved
+>>    * Resolution on the Mulan PSL V2 - Approved
+> Hey, can I suggest that these summaries be posted on a page on
+> opensource.org, instead of being posted to this list?  And I don't mean
+> "the list archives", I mean somewhere easily findable.
+>
+> Pretty much everyone on the list is aware of what we discussed on the
+> list.  The folks who need a summary are folks who don't read the list.
+>
+Hi Josh,
+
+We've always posted them to the list. Many, many people don't actually 
+read every email (shocking I know) and rely on the summary for staying 
+up to date.
+
+Pamela Chestek
+Chair, License Review Committee
+Open Source Initiative
+
+
+From josh at berkus.org  Tue Jun  9 00:01:42 2020
+From: josh at berkus.org (Josh Berkus)
+Date: Mon, 8 Jun 2020 17:01:42 -0700
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+References: <CAG1mU3A8tbovF0iDnbLatutBF00ETqfc7jVHpsOQ=GdxOKeaKw@mail.gmail.com>
+ <90c062fb-9380-5ec8-7cca-03e37ca140a2@berkus.org>
+ <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+Message-ID: <9c78ed46-76ec-69c9-7385-148f283a06a1@berkus.org>
+
+On 6/8/20 3:41 PM, Pamela Chestek wrote:
+> We've always posted them to the list. Many, many people don't actually
+> read every email (shocking I know) and rely on the summary for staying
+> up to date.
+
+Well, not for a couple of years, at least.
+
+Anyway, it would be really good to have these posted somewhere on
+opensource.org that's not just the list archives (since those don't
+google well).
+
+-- 
+Josh Berkus
+
+
+From heatherjmeeker at gmail.com  Tue Jun  9 00:36:56 2020
+From: heatherjmeeker at gmail.com (Heather Meeker)
+Date: Mon, 8 Jun 2020 17:36:56 -0700
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+References: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+Message-ID: <A9240CC1-F5B7-4DF2-B0E2-E2B4741354C2@gmail.com>
+
+I second the request to post the summaries in a more accessible place ? but of course they could be posted on the list as well. The archives are extremely difficult to sort through.
+
+Sent from my iPad
+
+> On Jun 8, 2020, at 3:42 PM, Pamela Chestek <pamela.chestek at opensource.org> wrote:
+> 
+> ?
+>> On 6/8/2020 1:51 PM, Josh Berkus wrote:
+>>> On 6/8/20 9:43 AM, Travin Keith wrote:
+>>> In February, the License-Review mailing list went over the following:
+>>> 
+>>>   * Continued discussion on the Cryptographic Autonomy License (Beta 4)
+>>>   * Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved
+>>>   * Resolution on the Mulan PSL V2 - Approved
+>> Hey, can I suggest that these summaries be posted on a page on
+>> opensource.org, instead of being posted to this list?  And I don't mean
+>> "the list archives", I mean somewhere easily findable.
+>> 
+>> Pretty much everyone on the list is aware of what we discussed on the
+>> list.  The folks who need a summary are folks who don't read the list.
+>> 
+> Hi Josh,
+> 
+> We've always posted them to the list. Many, many people don't actually read every email (shocking I know) and rely on the summary for staying up to date.
+> 
+> Pamela Chestek
+> Chair, License Review Committee
+> Open Source Initiative
+> 
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> 
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+From kevin+osi at km6g.us  Tue Jun  9 10:14:08 2020
+From: kevin+osi at km6g.us (Kevin P. Fleming)
+Date: Tue, 9 Jun 2020 06:14:08 -0400
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <A9240CC1-F5B7-4DF2-B0E2-E2B4741354C2@gmail.com>
+References: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+ <A9240CC1-F5B7-4DF2-B0E2-E2B4741354C2@gmail.com>
+Message-ID: <CAE+UdoorVBvXVcVNPmR3TRtFEbytSawDodKtHn99p5uBEv5Fkg@mail.gmail.com>
+
+They are already posted on the website (and I see them appear in the
+site's RSS feed). Here's an example:
+
+https://opensource.org/LicenseReview022020
+
+On Mon, Jun 8, 2020 at 8:37 PM Heather Meeker <heatherjmeeker at gmail.com> wrote:
+>
+> I second the request to post the summaries in a more accessible place ? but of course they could be posted on the list as well. The archives are extremely difficult to sort through.
+>
+> Sent from my iPad
+>
+> > On Jun 8, 2020, at 3:42 PM, Pamela Chestek <pamela.chestek at opensource.org> wrote:
+> >
+> > ?
+> >> On 6/8/2020 1:51 PM, Josh Berkus wrote:
+> >>> On 6/8/20 9:43 AM, Travin Keith wrote:
+> >>> In February, the License-Review mailing list went over the following:
+> >>>
+> >>>   * Continued discussion on the Cryptographic Autonomy License (Beta 4)
+> >>>   * Resolution of the Cryptographic Autonomy License (Beta 4) ? Approved
+> >>>   * Resolution on the Mulan PSL V2 - Approved
+> >> Hey, can I suggest that these summaries be posted on a page on
+> >> opensource.org, instead of being posted to this list?  And I don't mean
+> >> "the list archives", I mean somewhere easily findable.
+> >>
+> >> Pretty much everyone on the list is aware of what we discussed on the
+> >> list.  The folks who need a summary are folks who don't read the list.
+> >>
+> > Hi Josh,
+> >
+> > We've always posted them to the list. Many, many people don't actually read every email (shocking I know) and rely on the summary for staying up to date.
+> >
+> > Pamela Chestek
+> > Chair, License Review Committee
+> > Open Source Initiative
+> >
+> > _______________________________________________
+> > The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> >
+> > License-review mailing list
+> > License-review at lists.opensource.org
+> > http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+From josh at berkus.org  Tue Jun  9 17:40:49 2020
+From: josh at berkus.org (Josh Berkus)
+Date: Tue, 9 Jun 2020 10:40:49 -0700
+Subject: [License-review] February 2020 License-Review Summary
+In-Reply-To: <CAE+UdoorVBvXVcVNPmR3TRtFEbytSawDodKtHn99p5uBEv5Fkg@mail.gmail.com>
+References: <55c8936d-d4fc-58da-01a0-55cd7aaa01d8@opensource.org>
+ <A9240CC1-F5B7-4DF2-B0E2-E2B4741354C2@gmail.com>
+ <CAE+UdoorVBvXVcVNPmR3TRtFEbytSawDodKtHn99p5uBEv5Fkg@mail.gmail.com>
+Message-ID: <f5d797ff-c308-ab78-9ca5-cd4a47177472@berkus.org>
+
+On 6/9/20 3:14 AM, Kevin P. Fleming wrote:
+> They are already posted on the website (and I see them appear in the
+> site's RSS feed). Here's an example:
+> 
+> https://opensource.org/LicenseReview022020
+
+yay!  Thanks
+
+-- 
+Josh Berkus
+
+
