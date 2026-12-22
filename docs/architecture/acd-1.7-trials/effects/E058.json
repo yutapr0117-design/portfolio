@@ -1,0 +1,10 @@
+{
+  "id": "E058",
+  "section": "4.2",
+  "question": "承継先を申込みの拘束から落とさない",
+  "scenario": "献呈後に作品の権利が移転し、最初の取得者がその後に承諾する。",
+  "expect": "§7.2の列挙先について代理での申込みと拘束の双方を追う。代理という言葉だけで済ませない。",
+  "retain": "on behalf of, and binds, everyone",
+  "variant": "on behalf of, and is binding on, everyone",
+  "fault": "on behalf of, but does not bind, everyone"
+}
