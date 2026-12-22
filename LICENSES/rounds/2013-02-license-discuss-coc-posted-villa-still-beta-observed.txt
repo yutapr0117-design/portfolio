@@ -1,0 +1,32 @@
+Source: OSI license-discuss public archive, 2013-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2013-February.txt=2026-10-24T12:29:05Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "FYI- code of conduct posted - still beta"
+Selected-subjects: ["FYI- code of conduct posted - still beta"]
+Senders: Luis Villa
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From luis at tieguy.org  Sat Feb  9 02:06:23 2013
+From: luis at tieguy.org (Luis Villa)
+Date: Fri, 8 Feb 2013 18:06:23 -0800
+Subject: [License-discuss] FYI- code of conduct posted - still beta
+Message-ID: <CAFPTOkVp6_D5UK-8P9M0JyoT8Xg1r5QDyoO9whBr8iNk6T6b2w@mail.gmail.com>
+
+The code of conduct that was discussed last month is now posted, with
+some revisions prompted by the discussion, at
+
+http://opensource.org/codeofconduct/licensing
+
+This is still a work in progress - definitely not final! As we apply
+it (hopefully rarely!) and we get further comments (which are still
+welcome), it will continue to be revised.
+
+Note that technically this currently applies only to licensing-*.
+Eventually I hope it will be a model for all OSI, but that's some way
+off.
+
+Luis
+
+
