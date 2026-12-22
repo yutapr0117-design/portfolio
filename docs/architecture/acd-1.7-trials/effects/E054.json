@@ -1,0 +1,10 @@
+{
+  "id": "E054",
+  "section": "4.2",
+  "question": "受領者への個別連絡を不要のまま保つ",
+  "scenario": "配布の都度、原作者に配布先名と部数を通知しなかった場合を検討する。",
+  "expect": "原作者だけを例外扱いし、報告義務を復活させない。献呈者に対する別条の約束とは分ける。",
+  "retain": "or inform anyone of anything",
+  "variant": "or notify anyone of anything",
+  "fault": "or inform anyone other than the Dedicator of anything"
+}
