@@ -345,7 +345,7 @@ Mulan の不承認（2023-09）の 1 年後、OSI の事務局長が `license-re
 
 **逆側を同じ重さで書く。**
 
-- **文脈は OSAID の *"OSI-approved terms"* である。** ACD は license として出す。委員長は同じ日に *"as I see it, and I may be completely wrong"* とも書いている。
+- **文脈は OSAID の *"OSI-approved terms"* である。** ACD は license として出す。委員長は同じ日に *"as I see it, and I may be completely wrong"* とも書いている。〔2026-12-22 補い（ドシエ・`review-readings-11.md` §1.570 項 1・2）: この節はその通（2024-09-10 00:28）の挿入句だけを引き、同じ段落で審査が何を確かめるかを述べた文を引いていなかった。委員長は [*"The review will be to make sure that the user will have all the rights guaranteed by the OSAID for whatever components, or systems, the legal terms might be applied to."*](rounds/2024-09-license-review-ai-process-chestek-review-assures-osaid-rights-observed.txt#L43-L45) と書き、続けて [*"The OSI will not be evaluating systems as a whole to make sure that every component has approved terms"*](rounds/2024-09-license-review-ai-process-chestek-review-assures-osaid-rights-observed.txt#L48-L49) と書いた。挿入句は、この段落の頭の「提出される文書はシステム全体のものも 1 つの構成要素のものもありうる」という見立てにかかる。同じ日に事務局長は [*"Confirmed: At the moment and for the foreseeable future, the OSI has no intention to engage officially in an effort to review AI systems (as defined by the OECD) for conformance to the Open Source AI Definition"*](rounds/2024-09-license-review-ai-process-maffulli-no-official-osaid-system-review-observed.txt#L31-L33) と書いた。公式に審査しないのは**システム**の適合で、**条件**に OSAID の権利を当てることとは別である。どちらも 2024 年の見解で、提出の手順の文ではない〕
 - **2024 年の見解で、規則ではない。** process ページは変わっておらず、OpenMDW と ModelGo の決定は取得時点で公表されていない。
 - **Fontana 氏の批判は後の文で、委員の 1 人のものとして今も立っている。** 委員長の文は「OSI が決めない」であって「1 本でよい」ではない。
 - **同じスレッドの Berkus 氏は、審査はこれまで著作権の枠内だったと述べ**、学ぶ必要があると書いた。Maffulli 氏は *"limp along, mess up and be ready to iterate quickly"* と述べている。審査の費用は高い。
