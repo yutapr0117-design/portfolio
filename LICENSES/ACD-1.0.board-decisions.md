@@ -481,7 +481,7 @@ of communication with their submitters**."*
 OSD and standard license criteria**, independently of the fact that the system can conform to the
 OSAID or not"*、そして *"**When licenses aimed at AI/ML projects are approved**, OSI will clearly
 communicate the difference between a license approval and OSAID compliance."*
-**「承認されるとき」と書いてある。** OSAID 適合は承認の条件ではない（#62 の関心事に対する答え）。〔2026-12-22 補い（ドシエ・§1.569）: 言い過ぎだった。委員長は 2026-08-28 に、AI 向けのライセンスは OSD と OSAID の両方で評価すると書いた（リストの通）。理事会の議事録 2025-07-18 は OSAID とかかわりなく OSD でも審査できると言うだけで、OSAID を当てないとは言っていない。両側は `SUBMISSION-MATERIALS.md` の「OSAID 1.0 との関係」の行〕
+**「承認されるとき」と書いてある。** OSAID 適合は承認の条件ではない（#62 の関心事に対する答え）。〔2026-12-22 補い（ドシエ・§1.569）: 言い過ぎだった。McCoy Smith 氏は 2026-08-28 に、AI 向けのライセンスは OSD と OSAID の両方で評価すると書いた（リストの通）。理事会の議事録 2025-07-18 は OSAID とかかわりなく OSD でも審査できると言うだけで、OSAID を当てないとは言っていない。両側は `SUBMISSION-MATERIALS.md` の「OSAID 1.0 との関係」の行〕
 
 **(2) 固有名詞を持たないことは、委員会が実際に気にしている性質である。** 2025-10-17 に理事会は
 **「委員会が任意のライセンスを genericize（固有名を placeholder へ置換）する権限」を、
