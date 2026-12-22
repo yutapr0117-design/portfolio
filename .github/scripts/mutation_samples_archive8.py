@@ -293,4 +293,13 @@ MUTATIONS_ARCHIVE8 = [
     "replace": "    if any(not re.match(r\"Check \\S+?:\", error) for error in errors):\n",
     "check": CHECK,
 },
+    {
+    "name": "Check 424d: BUDGET-DATA の js/ai-page.js の予算を 300 → 301 にし、§2 表の 300 と食い違わせる —— 表を読む人と Check 52 が"
+            "違う予算を見る形 (2026-12-23・js/apps.js が表 650 / BUDGET-DATA 950 で、650 は一度も効かなかった)。ADVISORY なので warning の新出で数える",
+    "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
+    "find": "\njs/ai-page.js | 300 | advisory\n",
+    "replace": "\njs/ai-page.js | 301 | advisory\n",
+    "advisory": True,
+    "check": CHECK,
+},
 ]
