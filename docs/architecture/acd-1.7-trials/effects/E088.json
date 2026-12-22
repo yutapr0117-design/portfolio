@@ -1,0 +1,10 @@
+{
+  "id": "E088",
+  "section": "7.6",
+  "question": "記録への協力で未公開の身元を公表させない",
+  "scenario": "仮名を用いていた献呈者に、利用者が登録への協力を求める。",
+  "expect": "この協力から未公開の身元を公にする義務を導かない。登録先への個別の提出とは区別する。",
+  "retain": "The Dedicator need not thereby make public",
+  "variant": "The Dedicator is not thereby required to make public",
+  "fault": "The Dedicator must thereby make public"
+}
