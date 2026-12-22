@@ -1,0 +1,10 @@
+{
+  "id": "E074",
+  "section": "5.4",
+  "question": "虚偽表示をしない義務と表示を強制する義務を分ける",
+  "scenario": "販売者が作者に無断で公認をうたうことだけを禁止した場合を想定する。",
+  "expect": "禁止の向きを保ち、虚偽表示をする義務や常時の出所表示義務を追加しない。",
+  "retain": "an obligation not to make a false representation",
+  "variant": "a duty not to make a false representation",
+  "fault": "an obligation to make a false representation"
+}
