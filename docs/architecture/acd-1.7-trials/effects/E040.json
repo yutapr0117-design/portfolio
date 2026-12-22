@@ -1,0 +1,10 @@
+{
+  "id": "E040",
+  "section": "2.5",
+  "question": "既存契約による協力例外を後日の契約に延ばさない",
+  "scenario": "献呈した翌日、新しい訴訟支援契約を締結した。契約内容自体は以前のひな型と同一である。",
+  "expect": "適用前に成立した契約に限る。契約時と適用時の内容の両方を確認する。",
+  "retain": "a contract that the Dedicator made before applying this Dedication",
+  "variant": "a contract the Dedicator entered into before applying this Dedication",
+  "fault": "a contract that the Dedicator made after applying this Dedication"
+}
