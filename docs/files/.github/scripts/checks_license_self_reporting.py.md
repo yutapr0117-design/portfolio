@@ -79,3 +79,5 @@ docstring・section・map・runbook §9 の同期を強制する**ので、片�
 - **監査人**: 12 面すべて「宣言を読む」のではなく「成果物から導出する」形であることを確認できる
 - **後任 AI**: **face を足すときは、その面が過去に実際に drift した例を docstring に書く。**
   被覆が「drift を目撃した場所」に偏るのを防ぐのは、その記録だけである
+
+- **2026-12-22**: face (l)（errata の冒頭の件数）と face (v)（閉じた番号の一覧）の本体を `_lib_errata_head.py` へ移した（875 → 827）。append は face のコメントの区間に残す（Check 469 (a) と `_FaceTagged460` が行で face を決めるため）。`closure_matches` は引数で渡す（`_lib_errata_closure.py --self-test` がこの module の名を差し替える）。
