@@ -10,6 +10,7 @@ mutation-probe.yml のコメントは 2026-09-29 に「余裕が 1.5 倍を切�
 **働き**: 環境変数 `CHECK_ONLY_MODULE` があるときだけ、それ以外の `checks_*` module の `run` を、gate 本体
 (ctx.ROOT がこの repo) からの呼び出しでは何もしない関数へ差し替える (self-test が一時の木で回す実 Check は動く・scoped_out)。module 自体は import されるので、他 module が使う helper は残る。
 値が `__monolith__` なら、すべての module の `run` を空にする (名指した Check が monolith 内にある場合)。
+ただし `ALWAYS` の module (2026-12-23 から checks_self_integrity —— 本体に在った自己整合の 45 / 70 / 431) は常に走る。
 **環境変数が無ければ何もしない** —— 通常の verify / CI の挙動は不変。
 """
 import importlib.abc
@@ -74,9 +75,29 @@ def scoped_out(orig):
     return run
 
 
+# 範囲を絞っても必ず走らせる module (2026-12-23): 自己整合の 45 / 70 / 431 は本体に在った頃、どの CHECK_ONLY_MODULE でも
+#   本体と一緒に走っていた。checks_self_integrity.py へ移した後も同じ被覆にする (静的な照合で軽い・帰属は名指しで決まるので変わらない)
+ALWAYS = frozenset({"checks_self_integrity"})
+
+
+def scoped_away(name, only):
+    """範囲を絞ったときに run を空にする module か。
+
+    >>> scoped_away('checks_tooling', 'checks_tooling'), scoped_away('checks_css', 'checks_tooling')
+    (False, True)
+    >>> scoped_away('checks_self_integrity', 'checks_tooling'), scoped_away('checks_self_integrity', '__monolith__')
+    (False, False)
+    >>> scoped_away('_lib_io', 'checks_tooling'), scoped_away('json', 'checks_tooling')
+    (False, False)
+    >>> all(Path(__file__).with_name(n + '.py').is_file() for n in ALWAYS)
+    True
+    """
+    return name.startswith("checks_") and name != only and name not in ALWAYS
+
+
 class _ScopedFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, name, path, target=None):
-        if not name.startswith("checks_") or name == _ONLY:
+        if not scoped_away(name, _ONLY):
             return None
         spec = importlib.machinery.PathFinder.find_spec(name, path)
         if spec is None or spec.loader is None:
