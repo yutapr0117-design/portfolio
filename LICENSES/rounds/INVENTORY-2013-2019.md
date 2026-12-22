@@ -17,6 +17,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2014-03 | `license-review` | **観測（Public Software License の審査から 1 通・Piana 氏 2014-03-12・より良い否認は価値の代わりにならない）** | `2014-03-license-review-psl-piana-disclaimer-not-a-proxy-observed.txt` |
 | 2013-11 | `license-review` | **観測（Berkus 氏の 1 通・提出者は理事会の過半数に、オープンソース・法的に有効・必要の 3 つを立証する）** | `2013-11-license-review-sfsl-berkus-burden-three-observed.txt` |
 | 2013-11 | `license-discuss` | **観測（Rosen 氏の 1 通・FOSS の許諾は永遠、旧版を勧めなくても配った物は変わらない）** | `2013-11-license-discuss-osl-afl-rosen-forever-observed.txt` |
+| 2013-11 | `license-review` | **観測（S-FSL の審査・Fontana 氏 1 通・charging reasonable or no fees）** | `2013-11-license-review-sfsl-fontana-reasonable-fees-observed.txt` |
 | 2013-10〜12 | `license-review` | **観測（同・2 部の 2。取り下げの通と、同じ報告のスレッドの NOSA 2.0 についての 1 通を含む）** | `2013-10-to-12-license-review-tidepool-health-data-observed-2of2.txt` |
 | 2018-11 | `license-review` | **観測（SSPL の審査で Kuhn 氏が起草の時間について書いた 2 通）** | `2018-11-license-review-kuhn-sspl-drafting-time-observed.txt` |
 | 2015-09〜11 | `license-review` | **観測（OSET Public License の審査から 6 通・審査の 4 つの問い、提出者の名の外し、承認）** | `2015-09-to-11-license-review-oset-public-license-observed.txt` |

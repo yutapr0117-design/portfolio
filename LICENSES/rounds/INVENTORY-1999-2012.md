@@ -24,6 +24,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2007-07〜08 | `license-discuss` | **観測（2007 年 7 月の委員会報告と、承認の手続きをめぐる枝から 6 通）** | `2007-07-to-08-license-discuss-committee-report-and-approval-process-observed.txt` |
 | 2009-09〜11 | `license-review` | **観測（2009 年 9 月の委員会報告と Falcon の審査から 6 通）** | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` |
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
+| 2009-11 | `license-review` | **観測（BlackBox の審査・Cowan 氏 1 通・Sleepycat with the redundancies removed）** | `2009-11-license-review-blackbox-cowan-sleepycat-redundancies-removed-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（2007 年 8 月分の委員会報告と理事会の対応・オープンソースハードウェアを範囲に入れた答えを含む 4 通）** | `2007-09-license-discuss-committee-report-august-and-board-remit-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（派生物の著作権の範囲から Rosen 氏の 1 通・再許諾と直接の許諾・2007-09-28）** | `2007-09-license-discuss-derivative-scope-rosen-sublicensing-or-direct-same-result-observed.txt` |
 | 2004-01 / 2019-10 / 2026-09 | `license-discuss` / `license-review` | **観測（禁反言と bare license・Rosen 氏、本文の外の説明・Chestek 氏の 3 通）** | `2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt` |
@@ -55,6 +56,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2008-03 | `license-review` | **観測（EUPL の審査から 1 通・Perens 氏 2008-03-16・準拠法を定めないことを求める案）** | `2008-03-license-review-eupl-perens-no-choice-of-law-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL から Perens 氏の 1 通・準拠法の条と OSI の法律顧問の範囲・2008-03-16）** | `2008-03-license-review-eupl-perens-choice-of-law-osi-counsel-observed.txt` |
 | 2008-03 | `license-review` | **観測（EUPL から Nelson 氏の 1 通・新しい版が拘束する条項は受け入れられない・2008-03-15）** | `2008-03-license-review-eupl-nelson-new-version-binding-clause-not-acceptable-observed.txt` |
+| 2008-03 | `license-review` | **観測（EUPL の審査・Perens 氏 1 通・reasonable has been much abused）** | `2008-03-license-review-eupl-perens-reasonable-much-abused-observed.txt` |
 | 2006-03 | `license-discuss` | **観測（"Looking for license stewards" から 1 通・連絡の取れない steward の承認済みライセンス 12 本）** | `2006-03-license-discuss-looking-for-license-stewards-observed.txt` |
 | 2012-01 | `license-review` | **観測（"[PROPOSAL] Invite Creative Commons to submit CC0 Dedication." から 5 通・CC0 を招く前の、放棄と許諾を 1 つに持つ文書を審査できるかの議論）** | `2012-01-license-review-invite-cc0-observed.txt` |
 | 2012-01 | `license-review` | **観測（"four corners" の会話から 1 通・Moen 氏 2012-01-02・CC0 は予備の許諾のおかげでライセンス）** | `2012-01-license-review-four-corners-moen-cc0-fallback-observed.txt` |

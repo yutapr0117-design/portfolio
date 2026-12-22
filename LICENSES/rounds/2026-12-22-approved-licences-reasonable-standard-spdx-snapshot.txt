@@ -1,0 +1,126 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched from the main branch, whose head before and after the fetch was
+        8ef412df51e71cd92dafdf837676973375627222 (2026-12-16T19:28:23Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+        The list of approved ids is json/licenses.json at the same commit (licenseListVersion "4103e93",
+        releaseDate 2026-11-25): 141 ids with isOsiApproved true and isDeprecatedLicenseId false.
+        EUPL-1.0 (not on the approved list) was fetched from the same main branch earlier the same day (before 15:36 UTC), for contrast.
+Retrieved: 2026-12-22 by 94cc3c, with `gh api` (raw content): all 141 files between 15:36:46 and 15:37:38 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed; curly quotes and
+        apostrophes straightened), not by a model. SPDX's texts are copies; they are not the stewards' own files.
+        The sorting of each occurrence into R / S / L below is a keyword rule written by us (listed in the counts
+        header), not a legal reading; it is a reading aid.
+
+WHY THIS FILE EXISTS. `ACD-1.0.review-readings-11.md` Section 1.577 reads what the deciders on the lists said about the
+word "reasonable" in licence texts. The ACD-1.6 draft uses it twice: Section 2.3(a) ("reasonably expected to be used",
+the reach of the patent licence) and Section 10.2 ("a reasonable recipient would understand as applying it", an outward
+standard for when passing on a notice applies the Dedication). The question was how many approved texts use the word,
+and in which roles.
+
+----- begin verbatim: Sleepycat, line 9 (the source-code condition, "under reasonable conditions") -----
+     - Redistributions in any form must be accompanied by information on how to obtain complete source code for the DB software and any accompanying software that uses the DB software. The source code must either be included in the distribution or be available for no more than the cost of distribution plus a nominal fee, and must be freely redistributable under reasonable conditions. For an executable file, complete source code means the source code for all modules it contains. It does not include source code for modules or files that typically accompany the major components of the operating system on which the executable file runs.
+----- end verbatim -----
+
+----- begin verbatim: LPPL-1.3c, line 184 ("reasonable conjectures" as to which files comprise the Work) -----
+in that place. In the absence of an unequivocal list it might be impossible for the licensee to determine what is considered by you to comprise the Work and, in such a case, the licensee would be entitled to make reasonable conjectures as to which files comprise the Work.
+----- end verbatim -----
+
+----- begin verbatim: MPL-1.0, line 41 (Section 2.1(b), patent licence "reasonably necessary") -----
+          (b) under patents now or hereafter owned or controlled by Initial Developer, to make, have made, use and sell (``Utilize'') the Original Code (or portions thereof), but solely to the extent that any such patent is reasonably necessary to enable You to Utilize 	the Original Code (or portions thereof) and not to any greater extent that may be necessary to Utilize further Modifications or combinations.
+----- end verbatim -----
+
+----- begin verbatim: GPL-2.0-only, line 45 (Section 2, "can be reasonably considered independent") -----
+These requirements apply to the modified work as a whole. If identifiable sections of that work are not derived from the Program, and can be reasonably considered independent and separate works in themselves, then this License, and its terms, do not apply to those sections when you distribute them as separate works. But when you distribute the same sections as part of a whole which is a work based on the Program, the distribution of the whole must be on the terms of this License, whose permissions for other licensees extend to the entire whole, and thus to each and every part regardless of who wrote it.
+----- end verbatim -----
+
+----- begin verbatim: Apache-2.0, line 47 (Section 6, "reasonable and customary use") -----
+6. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 98 (Section 6(b), "your reasonable cost of physically performing") -----
+     b) Convey the object code in, or embodied in, a physical product (including a physical distribution medium), accompanied by a written offer, valid for at least three years and valid for as long as you offer spare parts or customer support for that product model, to give anyone who possesses the object code either (1) a copy of the Corresponding Source for all the software in the product that is covered by this License, on a durable physical medium customarily used for software interchange, for a price no more than your reasonable cost of physically performing this conveying of source, or (2) access to copy the Corresponding Source from a network server at no charge.
+----- end verbatim -----
+
+----- begin verbatim: EUPL-1.1, line 127 (Article 13, new versions "so far this is required and reasonable, without reducing") -----
+The European Commission may publish other linguistic versions and/or new versions of this Licence, so far this is required and reasonable, without reducing the scope of the rights granted by the Licence. New versions of the Licence will be published with a unique version number.
+----- end verbatim -----
+
+----- begin verbatim: EUPL-1.0 (not approved; for contrast), line 127 (Article 13, new versions) -----
+The European Commission may put into force translations and/or binding new versions of this Licence, so far this is required and reasonable. New versions of the Licence will be published with a unique version number. The new version of the Licence becomes binding for You as soon as You become aware of its publication.
+----- end verbatim -----
+
+----- counts (script; approved texts only; only licences with at least one occurrence are listed, the others have 0;
+      pattern \breasonabl[ey]\b, case ignored. R = the word sets the measure of an obligation or a condition on the
+      licensee, a distributor or a contributor (the default when neither S nor L matches); S = the word sets the reach of
+      a grant or a permission, or a standard for reading the text, matched by: reasonably considered independent; reasonably necessary to enable You to Utilize; reasonable and customary use; make reasonable modifications; reasonable conjectures; L = the word sits with the
+      licensor, a right holder, a court or a steward, matched by: attorney; reasonable value; Reasonable Value; holder notifies you; fails to notify you; notifies You of the non-compliance; notify You of the non-compliance; Licensor reasonably believes; court may adjudge reasonable; required and reasonable; reasonably calculated to permit inexpensive) -----
+licences with an occurrence: 65 of 141; occurrences: 221
+R: 50 licences, 135 occurrences; S: 16 licences, 17 occurrences; L: 40 licences, 69 occurrences
+licence                           R   S   L
+AFL-1.1                           0   0   1
+AFL-1.2                           1   0   1
+AFL-2.0                           2   0   2
+AFL-2.1                           2   0   2
+AFL-3.0                           2   0   2
+AGPL-3.0-only                     4   0   2
+AGPL-3.0-or-later                 4   0   2
+Apache-2.0                        0   1   0
+APL-1.0                           4   0   1
+Artistic-1.0                      2   1   0
+Artistic-1.0-cl8                  2   1   0
+Artistic-1.0-Perl                 2   1   0
+CAL-1.0                           1   0   1
+CAL-1.0-Combined-Work-Exception   1   0   1
+CATOSL-1.1                        5   0   0
+CDDL-1.0                          1   0   1
+CDDL-1.1                          1   0   2
+CERN-OHL-S-2.0                    0   0   1
+CERN-OHL-W-2.0                    0   0   1
+CPAL-1.0                          6   0   2
+CPL-1.0                           4   0   0
+CUA-OPL-1.0                       4   0   2
+ECL-2.0                           0   1   0
+EPL-1.0                           4   0   0
+EPL-2.0                           3   0   0
+EUPL-1.1                          0   1   1
+EUPL-1.2                          0   1   1
+Frameworx-1.0                     1   0   0
+GPL-2.0-only                      0   1   0
+GPL-2.0-or-later                  0   1   0
+GPL-3.0-only                      4   0   2
+GPL-3.0-or-later                  4   0   2
+IPL-1.0                           4   0   0
+LGPL-2.0-only                     0   1   0
+LGPL-2.0-or-later                 0   1   0
+LGPL-2.1-only                     0   1   0
+LGPL-2.1-or-later                 0   1   0
+LGPL-3.0-only                     4   0   2
+LGPL-3.0-or-later                 4   0   2
+LPL-1.0                           3   0   0
+LPL-1.02                          3   0   0
+LPPL-1.3c                         1   1   0
+Motosoto                          4   0   2
+MPL-1.0                           2   2   1
+MPL-1.1                           4   0   2
+MPL-2.0                           1   0   2
+MPL-2.0-no-copyleft-exception     1   0   2
+NASA-1.3                          2   0   0
+Nokia                             4   0   1
+NPOSL-3.0                         2   0   2
+OCLC-2.0                          2   0   0
+OGTSL                             2   1   0
+OSET-PL-2.1                       1   0   2
+OSL-1.0                           0   0   2
+OSL-2.0                           2   0   2
+OSL-2.1                           2   0   2
+OSL-3.0                           2   0   2
+RPL-1.1                           5   0   3
+RPL-1.5                           4   0   3
+RSCPL                             4   0   2
+SISSL                             0   0   1
+Sleepycat                         1   0   0
+SPL-1.0                           4   0   2
+UCL-1.0                           2   0   2
+Watcom-1.0                        1   0   0
+----- end counts -----
