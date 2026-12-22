@@ -1,0 +1,10 @@
+{
+  "id": "E025",
+  "section": "1.11",
+  "question": "議論専用の印がある資料の除外を保持する",
+  "scenario": "提案を論じるためだけのコードを、送信時に議論専用と明記して共有した。",
+  "expect": "議論用の除外表示と収録の意思を取り違えない。収録用の通常投稿を逆に除外しない。",
+  "retain": "for discussion only, or is submitted",
+  "variant": "solely for discussion, or is submitted",
+  "fault": "ready for inclusion, or is submitted"
+}
