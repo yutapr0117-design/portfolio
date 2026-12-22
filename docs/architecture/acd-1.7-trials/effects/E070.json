@@ -1,0 +1,10 @@
+{
+  "id": "E070",
+  "section": "5.2",
+  "question": "献呈者に由来する措置かを二つの許可で確認する",
+  "scenario": "配布の技術的手段は独立の第三者が設定し、権利情報だけを献呈者が追加した。",
+  "expect": "出所要件が情報だけに掛かる読みを避ける。不行使の約束と積極的な許可を区別する。",
+  "retain": "in each case applied or attached",
+  "variant": "in both cases applied or attached",
+  "fault": "only for information applied or attached"
+}
