@@ -1,0 +1,10 @@
+{
+  "id": "E046",
+  "section": "2.6",
+  "question": "別作品にまで放棄と同意を広げない",
+  "scenario": "同じ人の楽曲甲の一部は収録されているが楽曲乙は全く収録されていない。",
+  "expect": "未収録の乙を巻き込まない。甲の収録部分の扱いは後続の例外で別途判定する。",
+  "retain": "exclude the Dedicator's other material",
+  "variant": "do not cover the Dedicator's other material",
+  "fault": "also cover all the Dedicator's other material"
+}
