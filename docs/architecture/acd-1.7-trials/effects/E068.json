@@ -1,0 +1,10 @@
+{
+  "id": "E068",
+  "section": "5.2",
+  "question": "数値で表された利用条件を除外しない",
+  "scenario": "利用条件は文章でなく整数IDで格納され、表から復元できる。",
+  "expect": "情報の表現方法で許可範囲を狭めない。単に無関係な連番なら識別対象との対応を別に調べる。",
+  "retain": "including a number or code representing that information",
+  "variant": "including a code or number representing that information",
+  "fault": "excluding any number or code representing that information"
+}
