@@ -40,6 +40,7 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 
 ## Constraints
 
+- 2026-12-23: 版の pointer と作業場の 4 面（468k・468p・468t・468v）の本体は `_lib_draft_pointers.py` に在る（863 → 769 行）。見出しと呼ぶ順はここに残したので、誤りの文とその順は移す前と同じ。
 - CLAUSE-MAP は共通の読み手で全行を検証する。対応表が無い版と、不正な表が在る版を区別し、後者を468nの誤りに残す。`_lib_clause_map.clause_map_self_test` の32条件も同じCheckに接続し、実資料を使わず構文とCLIの書込み前の停止を保つ。
 468e の未閉鎖集合と、468i が呼ぶ `_lib_draft_counts.errata_list_mismatch` は `_lib_errata_closure.closure_matches` を共有する。印の直近にある定型否定を閉鎖根拠にせず、未閉鎖の欠陥を「Still open」から消さない。Check 489 の自己検査は、実 468e へメモリ上の追加行を渡して否定印と肯定印を照合する。本文や草案の実ファイルを書き換える試験ではない。
 
