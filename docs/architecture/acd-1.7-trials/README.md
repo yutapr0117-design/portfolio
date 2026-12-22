@@ -6,6 +6,8 @@
 
 束ねる道具は `.github/scripts/bundle_trial_prs.py` (元の PR の commit を作者ごと取り込み、docs/files の写しとこの README を作る)。
 
+- [`BOUNDARIES.md`](BOUNDARIES.md) —— Codex の境界テスト（`boundaries/B*.md` の fixture と `check_boundaries.py`）の説明・限り・照らした範囲と、1.7 の予行で崩れる keep の表（束 6d・B000〜B088 = PR 10602〜・機械層が書いた）。1.6 草案に対する境界で、議題 141 が採られれば当て直す。
+
 - [`COMPARISON.md`](COMPARISON.md) —— Codex の比較表を byte のまま置いた。採否の物差しは下の各案と同じ。
 
 - [`CONTRAST.md`](CONTRAST.md) —— Codex の比較表を byte のまま置いた (対照案 206〜310 の読む順と、既存の 6 ライセンスで足りる場合の検証・PR 10580・issue 10579)。1.6 草案に対する比較で、議題 141 の組が採られれば下敷きは変わる。採否の物差しは下の各案と同じ。

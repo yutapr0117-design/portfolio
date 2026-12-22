@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.6-CHANGELIST-4.md
 
 ## What
 
-ACD 1.7 境界テスト B027｜§2.2 相互運用の調査に事前の書面承認を要求しない。[§2.2](https://github.com/yutapr0117-design/portfolio/blob/8fa736bab8b2ca1037d479b6c66f3add6c6263fa/LICENSES/ACD-1.6-DRAFT.txt#L171) と [§4.1](https://github.com/yutapr0117-design/portfolio/blob/8fa736bab8b2ca1037d479b6c66f3add6c6263fa/LICENSES/ACD-1.6-DRAFT.txt#L300) を併読する負例と対照のデータ。
+ACD 1.7 境界テスト B027｜§2.2 相互運用の調査に事前の書面による許しを要求しない（題の語は写しで言い換えた・本体は Codex の字のまま）。[§2.2](https://github.com/yutapr0117-design/portfolio/blob/8fa736bab8b2ca1037d479b6c66f3add6c6263fa/LICENSES/ACD-1.6-DRAFT.txt#L171) と [§4.1](https://github.com/yutapr0117-design/portfolio/blob/8fa736bab8b2ca1037d479b6c66f3add6c6263fa/LICENSES/ACD-1.6-DRAFT.txt#L300) を併読する負例と対照のデータ。
 
 ## Why
 
