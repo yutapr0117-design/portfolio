@@ -60,7 +60,7 @@ None at present: the three gaps first left here for the word limit were closed i
 
 ## 2. Left by a recorded decision
 
-1. _Claims the Dedicator only controls_ (Section 2.5(d); LH-1). Section 2.5(d) reaches *"a claim that the Dedicator holds or controls"*, with control judged by whether the Dedicator could make the promise without breaching a duty or paying, so a claim of an affiliate controlled only through shares may fall outside it and be brought by that affiliate. This keeps within the "licensable" line of Apache-2.0 and MPL-2.0; the conflict with Section 6.1 was closed in the words (agenda 86).
+1. _Claims the Dedicator only controls_ (Section 2.5(d); LH-1). Section 2.5(d) reaches *"a claim that the Dedicator holds or controls"*, with control judged by whether the Dedicator could make the promise without breaching a duty or paying, so a claim of an affiliate controlled only through shares may fall outside it and be brought by that affiliate. This keeps within the "licensable" line of Apache-2.0 and MPL-2.0; the conflict with Section 6.1 was closed in the words (Section 1.7, agenda 86; Section 6.1 naming Section 2.5(d), agenda 102).
 
 2. _Who made a copy available_ (Sections 5.2 and 7.1; LH-4). *"a copy of the Work that has been made available"* does not say by whom, so it is split whether Sections 5.2 and 7.1 reach a leaked private copy, and a reader could argue the Dedicator may narrow terms for copies not yet released. The actor is not named so that a recipient need not establish who provided their copy; only two existing licences compared name one (agenda 95).
 

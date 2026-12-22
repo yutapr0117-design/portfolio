@@ -352,6 +352,8 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 
 **状態**: 1.5 は凍結・適用中で未修正。1.6 の試作 T187（本文）—— 種 (i) *controls* を外す（Dedicator が持つ請求と、Dedicator を通して持つ請求に限る）、種 (ii) 6.1 の除外に 2.5(d) を名指す。採用の手引き（`ADOPTING.md`）に、子の素材や関係会社の素材に 1.5 を当てる人への注意を足すのはドシエ。
 
+**状態の追記（2026-12-23・Claude Duet・issue 11771）**: 1.6 草案は 2 つの議題で語を閉じた。(a) 議題 86 の E（2026-12-04・5/0/0）で T187 (vi′) を採った —— §1.7 第 2 文が *"The Dedicator controls a claim or right if, and only if, at the time in question, the Dedicator has the right, without breaching an obligation to, or incurring a payment to, another person, to license it as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise to make as to it the covenant in Section 2.5."* になり、上の「逆側 (1)」の割れ（1.7 の定義が (d) の請求に及ぶか）は及ぶ向きに語で決まった。種 (i)（*controls* を外す）は採らなかった（関係会社の回り込みが開く・ドシエの反例）。(b) 議題 102（2026-12-08）で T278 を採った —— §6.1 第 2 文が *"except as Sections 2.3, 2.5(d), and 7.2 state"* になり、種 (ii) が入った。自己矛盾は 1.6 の語で閉じた。残るのは政策の論点で、株式の支配だけの関係会社の請求は約束の外に出うる（台帳 LH-1「残る（政策で残す: 承認済みの licensable の線を越えない・議題 86）」・`ACD-1.6.known-limits.md` 項 1）。後見人が子の請求を義務に反さずに約束できるかは法域の法が決め、法律家は確かめていない。上の「採用の手引きに注意を足す」は、2026-12-23 に `ADOPTING.md` の同じ箇条へ 1.6 の閉じ方として足した。1.5 は凍結・適用中で未修正のまま。
+
 **逆側**: (1) 1.7 は *"The Dedicator controls a claim if, and only if, at the time in question, the Dedicator has the right to license it as Sections 2.3 and 2.4 state without breaching an obligation to, or incurring a payment to, another person"* と定める。これは特許の請求項のための定義だが、語の形（*controls a claim*）は 2.5(d) の *controls* にも及ぶと読める。及ぶなら、子への義務に反せずには子の請求を許諾できない親・後見人は「支配する」に入らず、矛盾は小さくなる —— ただしその読みそのものが割れる（2.5(d) の *claim* は請求で、1.7 の *claim* は特許の請求項）。(2) 6.1 の *except as Section 7.2 states* に 2.5(d) が無いのは、他人の請求を意図して外したとも、名指し漏れとも読める（T187 で決める）。(3) 読み手 1 体の読みで、法廷の読みではない。
 
 
