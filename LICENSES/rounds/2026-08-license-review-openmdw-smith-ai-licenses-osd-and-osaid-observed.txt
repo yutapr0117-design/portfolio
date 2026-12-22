@@ -1,0 +1,88 @@
+Source: OSI license-review public archive, 2026-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2026-August.txt=2026-10-24T12:25:12Z
+Messages: 1 selected from 86 subject-filter matches.
+Subject-filter: literal "For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)"
+Selected-subjects: ["For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)"]
+Senders: McCoy Smith
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Fri Aug 28 21:43:23 2026
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Fri, 28 Aug 2026 14:43:23 -0700
+Subject: [License-review] For Approval: OpenMDW License Agreement,
+ versions 1.1 (OpenMDW-1.1)
+In-Reply-To: 
+ <CAFV=PSEBqNxDD5RLPMMCn1t747Y-U8Rr5x_6ScjnR-TK4BXOug@mail.gmail.com>
+References: 
+ <CAFV=PSG=bsLTemzjyCKYYz9j=rX9dcNo6=2T6htbxTRgervMrA@mail.gmail.com>
+ <CAC1cPGxE=ozAmGTfHt4k+SePQcstym_Kaq=w4Aj5_=hvkp15hA@mail.gmail.com>
+ <CAC1cPGyZf3indkwzeCHvodDFxyPmKhfRqGdbBx=+X+1wB9v86g@mail.gmail.com>
+ <CAFV=PSH_wNaPuPQi5i6-JZP2wfyx5UpudQsrjao3TCCSE4jb9w@mail.gmail.com>
+ <CAC1cPGzpjtL=UyGT=bzu+6JmohsY567PPU=0ZxGJOrM7vNDdyw@mail.gmail.com>
+ <CAFV=PSE7swjqNpbLqLFoJJJOnf03khMJHa_FL_bP9ow40c0E2Q@mail.gmail.com>
+ <4d892328-fe83-471b-8714-bb0b818c54d9@chesteklegal.com>
+ <0e164b03-ff31-48b2-bf23-f1f53e490ecf@maffulli.net>
+ <03dfe4a9-6a89-451c-9b07-0eeb73ba563e@chesteklegal.com>
+ <84ff911e-31c4-4a07-99db-e51a3e0ff0a4@maffulli.net>
+ <10992f43-01cc-45d5-a4e3-6790cd407b0a@landley.net>
+ <39f2cc82-687f-42d8-a646-8d4feaa82604@maffulli.net>
+ <bd9eb42d-8e48-4f44-bba8-49ceadec2ffc@landley.net>
+ <32f4c773-b06b-4e59-989d-495c93cfa4e5@lexpan.law>
+ <CAC1cPGwK2rVxUp2B+gcHSXLV9PH+zs4JYo23ryLPHSAGE1vFmQ@mail.gmail.com>
+ <CAFV=PSEBqNxDD5RLPMMCn1t747Y-U8Rr5x_6ScjnR-TK4BXOug@mail.gmail.com>
+Message-ID: <987ab794-583b-4229-8a07-fa921ecaee48@lexpan.law>
+
+
+On 8/28/2026 2:15 PM, Michael Dolan wrote:
+> On Fri, Aug 28, 2026 at 5:06 PM Richard Fontana via License-review 
+> <license-review at lists.opensource.org> wrote:
+>
+>
+>     Yes. Incidentally, the OSI should bear in mind that OpenMDW-1.1
+>     functions as a "plain old software license" because it is designed in
+>     part to be used for software. I might view it somewhat differently if
+>     it was presented as, say, a "weights license" only (perhaps submitted
+>     as a special sort of "AI license" under what I gather was contemplated
+>     when the OSAID was adopted). I don't think the OSI should be
+>     classifying this as an "AI license" and adopting some new, presumably
+>     looser, standard of approval for it based on that classification. It
+>     is by design not a license just for models in a narrow sense, it is a
+>     license for code as well as other stuff. If it is approved, someone
+>     could conceivably use it in a completely non-AI-related context
+>     involving just code.
+>
+>
+> Richard, this is a good point, and I'd like to expand on it a bit. 
+> OpenMDW-1.1 was submitted for review as a software license, under the 
+> same standard as any other license OSI has reviewed. We are not asking 
+> for an AI-specific classification or a looser OSD interpretation. Your 
+> observation about non-AI reuse is correct and by design: inference 
+> code, preprocessing tools, or other software licensed under 
+> OpenMDW-1.1 as part of one release can be extracted and reused by 
+> developers with entirely different model weights that are under other 
+> licenses, or with no model at all. Each component published under the 
+> license carries the OpenMDW grant, and the license needs to work as a 
+> plain software license in that very scenario.
+>
+For AI licenses, OSI doesn't have looser or stricter standards; they are 
+evaluated against both OSD https://opensource.org/osd as with any 
+license, and the OSAID 
+https://opensource.org/ai/open-source-ai-definition which is applicable 
+to licenses designed to be used on AI. Beyond that, the evaluation is 
+the same.
+
+If, for whatever reason, people believe there should be other tests 
+(like "advancing software freedom" or "Freedom Zero"), I'd be interested 
+in hearing that (although several have already advanced those), but in 
+order for the Board to understand what those tests are and how to apply 
+them to licenses, I think we'd need to hear specificity on how to apply 
+those tests in practice (both against the recently submitted AI 
+licenses: ModelGo-Zero, ModelGo-Attribution, and OpenMDW-1.1, as well as 
+against future licenses). I'd also like to understand if those tests are 
+equally applicable to non-AI licenses, and if not, why not.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20260828/2e68f2e6/attachment.htm>
+

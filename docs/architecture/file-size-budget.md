@@ -623,6 +623,8 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
 
 **採掘の記録の byte の登録（2026-12-19）**: `LICENSES/ACD-1.0.review-readings-10.md` は採掘の新しい節の置き場（§1.551〜）で、§1.560（CC0 の steward の法務責任者の 2 通と、§1.463 の母集団の残りを全数に当てた結果）を足して 111,271 バイト / 350 行・1 行の平均約 318 バイトになり、Check 495c の登録の床（10 万バイト・平均 300 バイト）を越えた。readings-9 と同じく表の行と長い引用で 1 行が長い冊なので、advisory を 160000、ceiling を 200000 にした。advisory が鳴ったら新しい節は readings-11 へ移し、この冊は置き換えの訂正だけにする（readings-6・-7・-8・-9 と同じ扱い）。
 
+**閉じた記録の byte の advisory（2026-12-22）**: `LICENSES/ACD-1.0.review-readings-10.md` は §1.566 を足して 167,215 バイトになり advisory（160000）を越えたので、新しい節は `ACD-1.0.review-readings-11.md`（§1.569〜）へ移し、この冊は閉じた採掘の記録（置き換えの訂正だけ）にした。readings-6・readings・readings-8 と同じく、byte の advisory をいまの大きさ（11 冊目への行を足して 167,588）の 1% 強の余り（169500）に置き、閉じた冊に節を足したら鳴るようにした（教訓 (8) の例外: 閉じた file では「伸びた」が誤って足した印）。ceiling 200000 は変えない。
+
 <!-- BYTE-BUDGET-DATA
 CLAUDE.md | 60000 | 80000
 .claude/CLAUDE.md | 20000 | 30000
@@ -651,7 +653,7 @@ LICENSES/ACD-1.0.review-readings-6.md | 188500 | 200000
 LICENSES/ACD-1.0.review-readings.md | 311000 | 330000
 LICENSES/ACD-1.0.review-readings-8.md | 166000 | 200000
 LICENSES/ACD-1.0.review-readings-9.md | 160000 | 200000
-LICENSES/ACD-1.0.review-readings-10.md | 160000 | 200000
+LICENSES/ACD-1.0.review-readings-10.md | 169500 | 200000
 LICENSES/ACD-1.6-LEGAL-HOLES.md | 160000 | 250000
 LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED.md | 100000 | 160000
 LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md | 200000 | 250000

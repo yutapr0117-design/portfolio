@@ -1,0 +1,65 @@
+Source: OSI license-discuss public archive, 2020-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2020-February.txt=2026-10-24T12:26:37Z
+Messages: 1 selected from 3 subject-filter matches.
+Subject-filter: literal "Columbia S&T Law Review analysis of the OSI license-discuss mailing list"
+Selected-subjects: ["Columbia S&T Law Review analysis of the OSI license-discuss mailing list"]
+Senders: McCoy Smith
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Sat Feb 29 20:25:51 2020
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Sat, 29 Feb 2020 12:25:51 -0800
+Subject: [License-discuss] Columbia S&T Law Review analysis of the OSI
+ license-discuss mailing list
+In-Reply-To: <B09D7A1B-FDC8-45B0-B970-B9ECCC31D4A8@mac.com>
+References: <B09D7A1B-FDC8-45B0-B970-B9ECCC31D4A8@mac.com>
+Message-ID: <000001d5ef3e$7038f750$50aae5f0$@lexpan.law>
+
+Van Lindberg did an article arguing the opposite of the conclusions in this article:  http://www.stlr.org/download/volumes/volume20/lindberg.pdf
+
+ 
+
+What I found curious about the Kappos/Harrington article was this statement and footnote:
+
+
+To remind ourselves of the conversations surrounding OSD compliance and free redistribution accompanying OSS, we examined all OSI License Discuss and License Review archives available from April 1999 to June 2018 for discussions mentioning OSD 1 or OSD 7.6
+
+ 
+
+6See The License-review Archives, OPEN SOURCE INITIATIVE, http://lists.opensource.org/pipermail/license-review_lists.opensource.org/ (last visited Mar. 8, 2019); The License - discuss Archives , OPEN SOURCE INITIATIVE, http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/ (last visited Mar. 8, 2019).
+
+ 
+
+License-approval only goes back to December, 2007; license-discuss goes back to 1999, but as far as I can tell doesn?t include complete discussion about approvals of licenses from 1999-2007 (those discussions are on now-dead links to Russ Nelson?s private webpage).  I think a complete examination of the history of license approvals (particular around the ones that were put early on the list) would require that data.  I?ve heard it exists somewhere, but not sure where.  Would be nice if it was publicly accessible.
+
+ 
+
+ 
+
+From: License-discuss <license-discuss-bounces at lists.opensource.org> On Behalf Of Christopher Sean Morrison via License-discuss
+Sent: Saturday, February 29, 2020 10:54 AM
+To: OSI License Discuss Mailing List <license-discuss at lists.opensource.org>
+Cc: Christopher Sean Morrison <brlcad at mac.com>
+Subject: [License-discuss] Columbia S&T Law Review analysis of the OSI license-discuss mailing list
+
+ 
+
+I just came across interesting commentary by D. Kappos and M. Harrington entitled ?The Truth About OSS-FRAND: By All Indications, Compatible Models in Standards Settings? in Columbia?s STLR, Spring 2019:
+
+ <http://www.stlr.org/download/volumes/volume20/kappos.pdf> http://www.stlr.org/download/volumes/volume20/kappos.pdf
+
+They apparently did an analysis of license-discuss posts from 1999 to 2019, specifically looking at discussion surrounding the OSD and patent rights.  I don?t particularly agree with some conclusions, despite a lack of consensus finding which I do accept, but it?s a fascinating read regardless.  It?s also a particularly interesting use of the license-discuss mailing list.
+
+Cheers!
+Sean
+
+
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20200229/d0d3e42a/attachment.html>
+
