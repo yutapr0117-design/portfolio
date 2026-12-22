@@ -505,3 +505,5 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 3 つの会話の決める側でない通（Behlendorf 氏と Rosen 氏以外）に ACD の論点が無いこと（読んだのは決める側の通だけ）。2001 年の Rosen 氏・Behlendorf 氏の OSI の役。
 
 **反映**: なし（3 つの会話は派生物と商標の境界を条件の側から論じ、条件を課さない ACD の文に当たる論点が無い）。
+
+§1.568 でこの文書は終わり、節 1.569 からは `ACD-1.0.review-readings-11.md` に続く（2026-12-22・§1.566 を足した時点で 167,215 B になり、Check 495 の byte の advisory（160,000 B）を越えたため、§1.569 から新しい冊に置いた。この文書の既存の節は動かしていない。以後は置き換えの訂正だけ）。

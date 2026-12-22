@@ -75,6 +75,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2023-12 | `license-discuss` | **観測（2023-12 の `license-discuss` から 2 通・承認した本文と管理者の版の食い違い）** | `2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
 | 2024-02 | `license-review` | **観測（license-review 2024-02 の Zeppelin から 1 通・Chestek 氏 2024-02-25・contribution が定義されていない）** | `2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt` |
+| 2024-02 | `license-discuss` | **観測（Anu Initiative の議論・Chestek 氏 2024-02-06 の 1 通・提出者を尊厳と敬意をもって扱う、偽装の提出は行動規範の違反）** | `2024-02-license-discuss-anu-chestek-dignity-respect-vaccine-coc-ban-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（license-discuss 2024-01 の SADL から 1 通・Berkus 氏 2024-01-29・AI/ML の条件は強制できないだろう・版の権威）** | `2024-01-license-discuss-sadl-berkus-ai-ml-clause-unenforceable-version-authority-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
@@ -311,6 +312,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-08-28 | `license-review` | **観測（McCoy Smith 氏 → ModelGo steward）** | **ドシエが 4 文書で引きながら、原文を持っていなかった 1 通。** *"We work on a **two-month review cycle**"* と「時計は**最終**提出から動く」の出典であり、同時に資格表示 *"[on behalf of the Licensing Committee]"* の出典でもある。**2026-09-21 に原文で確認: 角括弧は本人の署名であって我々の挿入ではない**（clean）。**⚠ ただし送信元は法律事務所のアドレス** ——アドレスの慣習と自己表示が 1 通の中で逆を向いている（`review-rules.md` §1.103）|
 | 2026-08-26 | `license-discuss` | 送信 | ACD-1.0 の議論依頼（5,778 語）|
 | 2026-08 | `license-discuss` | **観測（AGPLv3 with NonCommercial Exception の議論・14 通・2026-08-03〜06・census の URL の盲点で候補の外だった）** | `2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt` |
+| 2026-08 | `license-review` | **観測（OpenMDW-1.1 の審査・委員長 McCoy Smith 氏 2026-08-28 の 1 通・AI 向けのライセンスは OSD と OSAID の両方で評価する）** | `2026-08-license-review-openmdw-smith-ai-licenses-osd-and-osaid-observed.txt` |
 | 2026-09-14 | **OSI / REUSE の規範ページ 5 件** | 一次資料 → 自己取得 | **我々が「基準」として引いているページの、その日の姿。** review-process / 拒否理由 / OSD / OSAID / REUSE 3.3。**敵対的検証で見つかった第 3 の source class** —— アーカイブを全部取っても出てこず、**予告なく変わる**（理事会が 2 度公表を指示した項目は、この時点でまだ入っていない）。分析は `AUDIT-LEDGER.md` §6 |
 | 2026-09-14 | **リスト外**（Perplexity）| レビュー → オーナー経由で受領 | **1.1 草案本文への、初めての実質的な外部レビュー。** 出自は AI レビューで、**リスト参加者でも弁護士でもなく、公開アーカイブにも無い** ——**B1 を動かさない。** **唯一の改変**: 本文中の presigned URL が AWS の資格情報を含んでいたため query string のみ伏せた（**理由は file の header に明記**。無改変規約と、資格情報を公開しない義務が衝突し、**他者を守る側を採った**）。分解は `ACD-1.0.discussion-log.md`「ラウンド 0」|
 | 2026-09-13 | **OSI 理事会議事録**（`opensource.org/meeting-minutes/`）| 一次資料 → 自己取得 | **公開されている全 12 回**（2025-06-20〜2026-06-29）を**選別せずに**保存。決定の在る回だけを選ぶと、選んだこと自体を読者が検証できない。**index ページ自身が「under construction / 見つからなければ wiki を見よ」と述べており、公開分は不完全**（最古が 2025-06-20・最新が 2026-06-29）。分析は `ACD-1.0.review-corpus.md` §1.83 |
@@ -415,11 +417,13 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-08-04 | `license-review`（観測）| **委員会の MIT-0 の勧告と Rationale Document → 観測保存** | *"this is not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"*。理事会はこの勧告どおり承認した（`board-decisions.md` §2d）|
 | 2020-08 | `license-discuss` | **観測（Brasseur 氏・SPDX と OSI の手続きは並行・1 通・2020-08-25）** | `2020-08-license-discuss-license-review-process-brasseur-spdx-parallel-observed.txt` |
 | 2020-08 | `license-discuss` | **観測（Smith 氏の 1 通・提出者と法的な審査の人に実名を・2020-08-25）** | `2020-08-license-discuss-license-review-process-smith-name-legal-reviewer-observed.txt` |
+| 2020-08 | `license-discuss` | **観測（Improvement to the License-Review Process・McCoy Smith 氏 2020-08-25 の 3 通・提出者の身元と法律家の名、資格の壁ではないこと、偽の SPDX の識別子）** | `2020-08-license-discuss-license-review-process-smith-submitter-identity-phony-spdx-observed.txt` |
 | 2020-10 | `license-review` | **観測（Brasseur 氏の 1 通・リストの参加者は相談すべき法律家の代わりを務めない）** | `2020-10-license-review-digest95-brasseur-consult-lawyer-observed.txt` |
 | 2020-10 | `license-review` | **観測（Anti-IP License から Smith 氏の 1 通・source code と OSD 2）** | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` |
 | 2020-11 | `license-review` | **観測（CERN-OHL v2 から Berkus 氏の 1 通・別の分野向けの語をソフトウェアに当てる難しさ・2020-11-19）** | `2020-11-license-review-cern-ohl-berkus-meant-for-hardware-can-use-software-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（委員長の Chestek 氏の 1 通・書いた本人が説明し、代理人はうまくいかなかった、直す意思が要る）** | `2020-02-license-discuss-authors-explain-not-proxies-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（license-discuss 2020-02 から 1 通・Moderators）** | `2020-02-license-discuss-moderators-notice-board-aware-observed.txt` |
+| 2020-02 | `license-discuss` | **観測（Columbia S&T Law Review の分析・McCoy Smith 氏 2020-02-29 の 1 通・1999〜2007 の承認の議論はアーカイブに全部は無い）** | `2020-02-license-discuss-columbia-analysis-smith-archive-incomplete-before-2007-observed.txt` |
 | 2021-09-12 | `license-review`（観測）| **委員会の Jam の勧告と Rationale Document → 観測保存** | *"to date, OSI has not used the number of projects adopting a license as a factor in deciding whether a license can be approved"*（`board-decisions.md` §2d）|
 | 2021-09 | `license-discuss` | **観測（Crane 氏の 1 通・AFL の文言は REUSE と SPDX の識別子での使用を妨げる）** | `2021-09-license-discuss-afl-reuse-crane-observed.txt` |
 | 2021-01-09 | `license-review`（観測）| **委員会の CERN-OHL の勧告と Rationale Document → 観測保存（抜粋）** | *"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。審査対象の基準である（`board-decisions.md` §2e）。本文の Exhibit A（ライセンス全文）は省いた |
