@@ -79,3 +79,5 @@ uses, bad = defined_term_uses(cur_clauses)
 ### For third parties / auditors
 
 照らしているのは数の一致であって、条文の解釈や効果ではない。
+
+- **2026-12-22**: `stale_draft_quotes` を `_lib_draft_books.py` へ移した（850 → 792）。同じ冊（作業版の UNIQUE-READING・CLAUSE-REFERENCE-DRAFT）を読む lib に寄せた。
