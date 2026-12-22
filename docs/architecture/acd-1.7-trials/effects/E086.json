@@ -1,0 +1,10 @@
+{
+  "id": "E086",
+  "section": "7.4",
+  "question": "対象素材を受け取らない製品取得者の経路を保つ",
+  "scenario": "製造された部品のみを買い、原作品やその翻案物を受け取らなかった流通先を置く。",
+  "expect": "受領経路と製品取得経路を選択的に読む。常に両方を要求しない。",
+  "retain": "Anyone who receives Covered Material, or who obtains",
+  "variant": "Anyone receiving Covered Material or obtaining",
+  "fault": "Only someone who receives Covered Material and also obtains"
+}
