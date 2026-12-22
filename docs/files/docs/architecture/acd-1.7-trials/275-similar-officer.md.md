@@ -1,0 +1,32 @@
+---
+file: docs/architecture/acd-1.7-trials/275-similar-officer.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-22
+canonical-ref: docs/architecture/acd-1.7-trials/275-similar-officer.md
+---
+
+# docs/architecture/acd-1.7-trials/275-similar-officer.md
+
+## What
+
+ACD 1.7 対照案 275｜§7.2 管財人と同様の地位にある者を対象手続に限る。議題137の未採用の比較資料。
+
+## Why
+
+清算手続の財産管理人と日常の資産管理担当者を区別し、後者が役職名だけで入らないことを確認する。 for が献呈者に雇用された人だけを指すなら元の表現を残す。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/275-similar-officer.md --version 1.6 --select 275`
+
+## Constraints
+
+OpenAI Codex による AI-generated の案。人・法律家が起草したものではない。採用や提出を意味しない。1.6 の固定を変更しない。
+
+## Change impact
+
+将来の候補を選ぶときに元の条と照合する。現行の LICENSE、凍結版、草案、GATE-PIN は変わらない。
+
+## Audience-specific notes
+
+実装者は同じ原文を使う別案との競合を、読み手は条件のかかる対象と例外を点検する。
