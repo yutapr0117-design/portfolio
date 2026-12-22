@@ -88,6 +88,32 @@ def open_prs() -> list[int]:
                   if p["files"] and all(in_scope(f["path"]) for f in p["files"]))
 
 
+def closes_lines(bodies: dict[int, str]) -> tuple[list[str], list[int]]:
+    r"""元の PR の本文が閉じる issue を、束の PR の本文に貼る「Closes #N」の行にする (番号の順・重複なし) と、Closes を持たない PR。
+
+    2026-12-22: 束 6a (#10598) は Closes の行を手で組み、`tr ' ' '\n'` で「Closes」と「#N」を別の行に割って、番号の無い「Closes」
+    70 行のまま merge された (GitHub が結んだ issue 0 本・機械層が 70 本を手で閉じた)。道具が組めば割れない。
+
+    >>> closes_lines({9: "x\nCloses #10162\n", 8: "closes #10579 and Fixes #7", 7: "no link"})
+    (['Closes #10162', 'Closes #10579'], [7])
+    """
+    nums, none = set(), []
+    for n, body in sorted(bodies.items()):
+        found = re.findall(r"(?i)\bcloses\s+#(\d+)", body or "")
+        nums.update(int(x) for x in found)
+        if not found:
+            none.append(n)
+    return [f"Closes #{x}" for x in sorted(nums)], none
+
+
+def pr_bodies(prs: list[int]) -> dict[int, str]:
+    out = {}
+    for n in prs:
+        cp = subprocess.run(["gh", "pr", "view", str(n), "--json", "body", "--jq", ".body"], capture_output=True, text=True, cwd=ROOT)
+        out[n] = cp.stdout if cp.returncode == 0 else ""
+    return out
+
+
 def in_scope(path: str) -> bool:
     """束が受け入れる path: dir の中か、その docs/files の写し。
 
@@ -431,6 +457,9 @@ def main(argv: list[str]) -> int:
         bad += ok != "一致"
         print(f"| {name} | {s} | {t} | {ok} | 1.6 草案 (束の base) に file の節の全部の組を当てた値 |")
     print(f"\n# 食い違いか読めない {bad} / {len(measured)}")
+    lines, none = closes_lines(pr_bodies([n for n, _ in taken]))
+    print(f"\n# 束の PR の本文に貼る Closes ({len(lines)} 行・元の PR {len(taken)} 本のうち Closes を持たない {len(none)}: {none})")
+    print("\n".join(lines))
     return 0
 
 
