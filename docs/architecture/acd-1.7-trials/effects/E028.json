@@ -1,0 +1,10 @@
+{
+  "id": "E028",
+  "section": "2.1",
+  "question": "持分が別の保有者へ移る場合に共有例外を適用する",
+  "scenario": "法律上、放棄した共有持分が他の保有者に帰属する場合と、持分が消滅する場合を比べる。",
+  "expect": "他の保有者への移転が例外の発動理由となる。例外が解ける時点は後続の条件で判定する。",
+  "retain": "if surrender would pass that share to another holder",
+  "variant": "if surrender would transfer that share to another holder",
+  "fault": "if surrender would extinguish that share without transfer"
+}
