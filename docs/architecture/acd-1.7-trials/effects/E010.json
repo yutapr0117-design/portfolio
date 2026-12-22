@@ -1,0 +1,10 @@
+{
+  "id": "E010",
+  "section": "1.4",
+  "question": "自動処理の権限を実際の行使範囲と結ぶ",
+  "scenario": "処理系が実行したのは索引作成だけだが、翻訳も技術的には実行できる。",
+  "expect": "二文目が拡張する許可を実際に行使したものから判定する。別条からの直接許諾は別に評価する。",
+  "retain": "Each permission an automated system exercises",
+  "variant": "Every permission exercised by an automated system",
+  "fault": "Every permission an automated system could exercise"
+}
