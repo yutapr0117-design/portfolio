@@ -1,0 +1,10 @@
+{
+  "id": "E047",
+  "section": "2.7",
+  "question": "一つの手段の効力判定を他の手段の前提にしない",
+  "scenario": "放棄の効力について専門家の見解が分かれたまま配布する。",
+  "expect": "放棄が効くか答えを出すまで許諾の判断ができない構造に変えない。",
+  "retain": "None depends on the answer",
+  "variant": "None is contingent on that answer",
+  "fault": "Every grant depends on the answer"
+}
