@@ -447,6 +447,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 504b: 台帳の状態の語の形から議題 142 (d) の「・1.7 草案・§N / TN」を外す —— 1.7 草案で閉じた行が「4 つの形に無い」で"
+            "RED になる形 (2026-12-22・機械層 b4c023)。504b が回す台帳の自己検査の state_ok の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "|・\\d+\\.\\d+ 草案・§\\d+ / T\\d+[a-z′]*)?）)$\")",
+    "replace": ")?）)$\")",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 468ae: 作業場の版の 1.0 からの差の一覧が無い形 (1.7 を開いた日から本文が採用の後に書くまで) —— 名の参照を無い冊へ"
             "向け、468ae が「在るが … が無い」と ADVISORY で言うのを見る (2026-12-22・本文と統合の依頼・機械層 b4c023)",
     "file": ROOT / ".github" / "scripts" / "checks_license_draft.py",
