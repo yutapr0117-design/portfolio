@@ -33,6 +33,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   508. **適用の面と外向きの冊が「ACD-x.y §N」と書いた条が、その版の本文に在る** (BLOCKING / 外向きは ADVISORY・
        2026-12-04・議題 69): 1.5 の確定で、確定の道具が適用の面に 1.4 の条番号を残した (62 か所)。照らす形・逆側・誤検出の
        測りは本体 _lib_applied_clause_refs.py の docstring。
+       2026-12-23 (議題 146) から、宣言の版から出す版 (SUBMISSION-TARGET) まで CLAUSE-MAP の鎖が無い冊も ADVISORY で並べる。
 """
 import json
 import re
@@ -796,3 +797,10 @@ def run(ctx):
     _dfit508 = _fit508(ROOT / "LICENSES", _faces508) + _fitst508()
     check(not _dfit508, f"Check 508 (冊の宣言・ADVISORY): 条番号の版を宣言する外向きの冊は、宣言の版で本文の § が最もよく合う (自己検査 1)",
           f"Check 508 (冊の宣言・ADVISORY): 宣言の版と本文の § の番号がずれている: {_dfit508[:4]}。宣言か本文の番号を直す", blocking=False)
+    # 宣言の版と出す版 (議題 146・2026-12-23): 出す版を替えた日に、付け替えの表の鎖が無い冊を一覧にする (本体は _lib_applied_clause_refs)
+    from _lib_applied_clause_refs import target_chain_gaps as _tcg508, target_chain_selftest as _tcst508
+    from _lib_dossier import submission_target_version as _stv508
+    _tc508 = _tcg508(ROOT / "LICENSES", _faces508, _stv508(ROOT / "LICENSES")) + _tcst508()
+    check(not _tc508, "Check 508 (宣言と出す版・ADVISORY): 条番号の版を宣言する外向きの冊は、出す版か、出す版まで CLAUSE-MAP の鎖が在る版 (自己検査 2)",
+          f"Check 508 (宣言と出す版・ADVISORY): 出す版へ付け替える表の鎖が無い冊: {_tc508[:6]}。本文が段の表を書き compose_clause_map.py で合成する (議題 146)",
+          blocking=False)
