@@ -1,0 +1,10 @@
+{
+  "id": "E008",
+  "section": "1.3",
+  "question": "各人の適用範囲が共同配布物全体へ広がるのを防ぐ",
+  "scenario": "甲はフレームワークに、乙は同梱アダプターだけに献呈を適用した。",
+  "expect": "乙のWorkに甲のフレームワークを自動で算入しない。各人が適用した素材を追う。",
+  "retain": "to which that Dedicator has applied",
+  "variant": "to which that particular Dedicator has applied",
+  "fault": "to which any Dedicator has applied"
+}
