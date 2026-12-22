@@ -444,9 +444,10 @@ def pin_blockers(licenses: Path, v: str) -> list[str]:
     >>> d
     ['台帳の列の崩れた行 1 (LH-4) —— 状態を読めないので、直してから GATE-PIN を打つ (議題 120)']
     """
-    if not (licenses / f"ACD-{v}-LEGAL-HOLES.md").exists():  # 台帳の無い版 (と台帳の道具を持たない作り物の木) は止めない
-        return []
+    if not any(licenses.glob("ACD-*-LEGAL-HOLES.md")):  # どの版の台帳も無い木 (台帳の道具を持たない作り物の木・moved_clauses の
+        return []                                       #   command-self-test) は止めない —— import の前に返す
     from _lib_legal_holes import ledger_paths, ledger_text, rows
+    #   版の台帳の有無は ledger_paths で見る (2026-12-22: 名を直に作ると、1.6 の台帳を引き継ぐ 1.7 の作業場で「台帳の無い版」として黙った)
     if not ledger_paths(licenses, v):
         return []
     rs = rows(ledger_text(licenses, v))

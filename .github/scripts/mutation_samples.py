@@ -594,6 +594,15 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 510: 作業場の版が凍結した直前の版の台帳を引き継ぐ分岐を外す —— 1.7 を開いた日に ledger_paths が [] を返し、510 が"
+            "「台帳が無い (照らさない)」で黙る形 (2026-12-22・台帳の形 (i)・機械層 b4c023)。510 が回す _lib_known_limits の 9.7 の例が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "    if prev and _frozen(licenses, prev) and (licenses / f\"ACD-{prev}-LEGAL-HOLES.md\").exists():\n        return prev\n",
+    "replace": "",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

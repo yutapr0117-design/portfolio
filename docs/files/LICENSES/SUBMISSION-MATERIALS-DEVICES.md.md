@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-22
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.gap-census.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.4.txt / LICENSE
 
 ## What
 
-**`SUBMISSION-MATERIALS.md` §1c の最後の小節「承認済みに無い仕掛けと、本文が述べる理由」の分冊（2026-12-03 新設）。** ACD-1.4 が承認済みのライセンスに無い仕掛け 8 つを、条・本文が述べる理由・承認済みとの比較・逆側の 5 列で並べた表と、「新しくない仕掛け」の段、「この表が establish しないこと」。Phipps 氏の *novel devices*（OSI の裁量）への備え。**送る文面ではない。**
+**`SUBMISSION-MATERIALS.md` §1c の最後の小節「承認済みに無い仕掛けと、本文が述べる理由」の分冊（2026-12-03 新設）。** ACD-1.4 が承認済みのライセンスに無い仕掛け 8 つを、条・本文が述べる理由・承認済みとの比較・逆側の 5 列で並べた表と、「新しくない仕掛け」の段、「この表が establish しないこと」。Phipps 氏の *novel devices*（OSI の裁量）への備え。**送る文面ではない。** **2026-12-22 に末尾へ足した表**: 出す版を 1.7 か 1.8 へ替える日に、親の §1c の理由 6 つ・この表の 8 行・基準 8 条が引く 1.4 の文が 1.6 草案でどこへ行ったか（逐語）、理由がどう変わるか、直す所、逆側を並べた当て直しの表（issue 10147）。記録で門ではない。
 
 ## Why
 
@@ -27,7 +27,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.4.txt / LICENSE
 
 ## Change impact
 
-表の条番号は提出対象（`ACD-1.0.submission.md` の SUBMISSION-TARGET）の版に当てる。提出対象を替えた日に、条と引用を新しい版の本文で照らし直す。
+表の条番号は提出対象（`ACD-1.0.submission.md` の SUBMISSION-TARGET）の版に当てる。提出対象を替えた日に、条と引用を新しい版の本文で照らし直す。 その日の直し先は末尾の当て直しの表に行ごとに在る。1.7 で本文が動けば、表の 1.6 草案の列をその版の語で引き直す。
 
 ## Audience-specific notes
 

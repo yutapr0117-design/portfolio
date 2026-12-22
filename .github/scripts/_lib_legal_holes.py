@@ -23,8 +23,45 @@ STATE = re.compile(r"^(?:開いている(?:（起草の問い・欠陥ではな�
 COLUMNS = ("LH", "型", "条", "隙", "発見元", "法域", "一次の法源", "案", "状態")
 
 
+def _frozen(licenses: Path, version: str) -> bool:
+    d = licenses / f"ACD-{version}-DRAFT.txt"
+    return (licenses / f"ACD-{version}.txt").exists() or (
+        d.exists() and "HAS BEEN FROZEN" in d.read_text(encoding="utf-8").split("\n", 1)[0])
+
+
+def ledger_version(licenses: Path, version: str) -> str:
+    r"""台帳を持つ版。作業場の版 (凍結していない草案の版) が自分の台帳を持たなければ、凍結した直前の版の台帳を引き継ぐ (2026-12-22・
+    1.7 の台帳の形 (i)・ドシエの発議・5 人の票: 1.6 の LEGAL-HOLES の 4 冊を名を変えずに 1.7 の作業場の台帳とする)。
+
+    引き継がないと、開く日に ledger_paths("1.7") が [] を返し、504 (閉じた行の根拠の語)・510 (開示の一覧と残る行の 1 対 1)・
+    _lib_gate_pin が「台帳が無い」で黙る (安全網の規律 (3) の型)。凍結した版 (1.4 など) は引き継がない —— その版に台帳が無いのは事実。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as d:
+    ...     L = Path(d)
+    ...     _ = (L / "ACD-9.6-DRAFT.txt").write_text("THIS DRAFT HAS BEEN FROZEN AS ACD-9.6\n")
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text("x")
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text("x")
+    ...     _ = (L / "ACD-9.7-DRAFT.txt").write_text("ACD-9.7 draft\n")
+    ...     a = (ledger_version(L, "9.7"), [p.name for p in ledger_paths(L, "9.7")], ledger_version(L, "9.5"))
+    ...     _ = (L / "ACD-9.6-DRAFT.txt").write_text("ACD-9.6 draft\n")  # 直前の版がまだ凍結していなければ引き継がない
+    ...     b = ledger_version(L, "9.7")
+    ...     _ = (L / "ACD-9.7-LEGAL-HOLES.md").write_text("x")  # 自分の台帳を作れば、それを使う
+    ...     a, b, ledger_version(L, "9.7")
+    (('9.6', ['ACD-9.6-LEGAL-HOLES.md', 'ACD-9.6-LEGAL-HOLES-CLOSED.md'], '9.5'), '9.7', '9.7')
+    """
+    if (licenses / f"ACD-{version}-LEGAL-HOLES.md").exists() or _frozen(licenses, version) \
+            or not (licenses / f"ACD-{version}-DRAFT.txt").exists():
+        return version
+    m = re.fullmatch(r"(\d+)\.(\d+)", version)
+    prev = f"{m.group(1)}.{int(m.group(2)) - 1}" if m and int(m.group(2)) > 0 else None
+    if prev and _frozen(licenses, prev) and (licenses / f"ACD-{prev}-LEGAL-HOLES.md").exists():
+        return prev
+    return version
+
+
 def ledger_path(licenses: Path, version: str) -> Path:
-    return licenses / f"ACD-{version}-LEGAL-HOLES.md"
+    return licenses / f"ACD-{ledger_version(licenses, version)}-LEGAL-HOLES.md"
 
 
 def ledger_paths(licenses: Path, version: str) -> list[Path]:
@@ -34,7 +71,7 @@ def ledger_paths(licenses: Path, version: str) -> list[Path]:
     main = ledger_path(licenses, version)
     if not main.exists():
         return []
-    return [main] + sorted(p for p in licenses.glob(f"ACD-{version}-LEGAL-HOLES-*.md") if p.is_file())
+    return [main] + sorted(p for p in licenses.glob(f"ACD-{ledger_version(licenses, version)}-LEGAL-HOLES-*.md") if p.is_file())
 
 
 def ledger_text(licenses: Path, version: str) -> str:

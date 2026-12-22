@@ -46,6 +46,11 @@ def problems(licenses: Path, version: str, required: bool) -> tuple[list[str], s
     ...     b = problems(L, "9.6", required=True)[0]
     ...     _ = limits_path(L, "9.6").write_text("1. *x* — LH-1.\n2. *y* — LH-3 and LH-3.\n")
     ...     c = problems(L, "9.6", required=True)[0]
+    ...     _ = (L / "ACD-9.6-DRAFT.txt").write_text("THIS DRAFT HAS BEEN FROZEN AS ACD-9.6\n")
+    ...     _ = (L / "ACD-9.7-DRAFT.txt").write_text("ACD-9.7 draft\n")
+    ...     e = problems(L, "9.7", required=False)
+    >>> e  # 1.7 の作業場は 1.6 の台帳を引き継ぐ (2026-12-22・台帳の形 (i)) —— 「台帳が無い (照らさない)」で黙らない
+    ([], '一覧 ACD-9.7.known-limits.md はまだ無い —— 確定の道具は、無いか台帳の残る行 2 と 1 対 1 でなければ止める')
     >>> a
     ([], '一覧 ACD-9.6.known-limits.md はまだ無い —— 確定の道具は、無いか台帳の残る行 2 と 1 対 1 でなければ止める')
     >>> b

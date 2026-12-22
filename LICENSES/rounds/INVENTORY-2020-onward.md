@@ -563,6 +563,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-21 | WIPO Lex | **観測（コスタリカ Ley 6683・Ley 9957 までの統合本文の 13〜16・35・89・151 条・WIPO Lex の cr124es_1.pdf から手元で取り出した）** | `2026-12-21-cr-ley-6683-reformada-9957-art13-16-89-151-moral-rights-snapshot.txt` |
 | 2026-12-21 | 第 4 巡回区控訴裁判所 | **観測（Jaffé v. Samsung・第 4 巡回区 2013 の判決の 1506 条の 2 句と維持の根拠・判決の PDF から手元で取り出した）** | `2026-12-21-us-jaffe-v-samsung-4th-cir-2013-s1506-public-policy-snapshot.txt` |
 | 2026-12-21 | OLG Hamburg | **観測（OLG Hamburg 5 U 104/24 の裁判所の press release・2025-12-10・PDF から手元で取り出した）** | `2026-12-21-de-olg-hamburg-5-u-104-24-press-release-2025-12-10-snapshot.txt` |
+| 2026-12-21 | 連邦最高裁 | **観測（Duguid 2021 の Alito 判事の補足意見・slip op. 2 頁・公式 PDF からの手元の取り出し）** | `2026-12-21-us-scotus-duguid-2021-alito-concurrence-reading-law-150-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |
