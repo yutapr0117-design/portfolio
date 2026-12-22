@@ -1,0 +1,317 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-22 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-22T00:38:16Z
+Messages: 2 selected from 2 subject-filter matches.
+Subject-filter: literal "Request for approval: EF-Nitrogen 1.0"
+Selected-subjects: ["Request for approval: EF-Nitrogen 1.0"]
+Senders: Canonique Licensing, Pamela Chestek
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From license at canonique.co  Sun Dec 20 13:54:43 2026
+From: license at canonique.co (Canonique Licensing)
+Date: Sun, 20 Dec 2026 16:54:43 +0300
+Subject: [License-review] Request for approval: EF-Nitrogen 1.0
+Message-ID: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+
+Hello License Review list,
+
+I am submitting the Elemental Formation Nitrogen License, Version 1.0 
+(EF-Nitrogen 1.0), for review as a new license.
+
+Submitter: Maximilian Wolff, for Canonique, the license steward of the 
+Elemental Formation (EF) Licenses. Contact: license at canonique.co 
+<mailto:license at canonique.co>
+
+Relation to earlier work:
+EF-Nitrogen 1.0 is a new license. It is built on EF-Carbon 1.0, which I 
+submitted to this list on 2026-12-20 together with EF-Helium 1.0, and 
+it keeps EF-Carbon's grant, notice conditions, contributor patent grant 
+with patent retaliation, non-endorsement clause and disclaimers. It 
+adds one section, a weak copyleft for modified versions (Section 4), 
+and the definitions that section needs. It already follows the points 
+raised here on PMP-SBsSL 1.1: the name refers neither to another 
+license family nor to the steward, and the text names no steward.
+
+Purpose and gap:
+EF-Nitrogen is a file-level weak copyleft. When someone changes the 
+Software or adds files to it, the changed and added files ("Covered 
+Files") must stay under EF-Nitrogen and their source must be offered, 
+whether the modified version is distributed, its source is shared 
+outside the licensee's organization, or it is made available to the 
+public over a network. The unmodified Original Work is not under 
+copyleft: it may be redistributed, with or without its source, under 
+the notice conditions alone. Works that use the Software unchanged as a 
+dependency, by linking or through a package manager, are Separate Works 
+and are not affected.
+
+I recognize the overlap with approved licenses and ask the review to 
+assess whether this combination is a distinct, useful option:
+- MPL-2.0 is also file-level, but a new file added to the covered 
+software may stay proprietary; under EF-Nitrogen, files added as part 
+of the Software are covered. MPL-2.0 has no network trigger.
+- LGPL-2.1 and LGPL-3.0 draw the line at the library and its relinking, 
+through a longer text built on the GPL; EF-Nitrogen draws it at the 
+files of the Software and states the dependency carve-out directly 
+(Section 4(b) and the Separate Work definition).
+- EUPL-1.2 covers derivative works as a whole and includes 
+communication to the public over a network; EF-Nitrogen limits the 
+copyleft to the Covered Files and exempts the unmodified Original Work.
+- CDDL-1.1 is the closest in structure (per-file modifications, a 
+30-day cure), but it has no network trigger and keeps a venue clause; 
+EF-Nitrogen has neither a venue clause nor a choice-of-law clause.
+
+Points written to stay within the OSD:
+- Section 4(e) states that nothing requires disclosing the source of a 
+Separate Work or of any file that is not a Covered File, and that the 
+license places no condition on other software distributed along with 
+the Software, including on the same medium or in the same package (OSD 
+9).
+- The network trigger applies only to making a Derivative Work 
+available to persons outside the licensee's organization; use within 
+the organization triggers nothing (Section 4(f)). The source may be 
+offered in any manner reasonable for the medium, and no technology, 
+interface or act of acceptance is required (Section 4(c), OSD 10).
+- Section 4(g) forbids further restrictions on recipients; Section 4(h) 
+ends rights only for the Derivative Work concerned and reinstates them 
+after a 30-day cure.
+
+OSD statement:
+I affirm that EF-Nitrogen 1.0 meets OSD 3, 5, 6, and 9. It makes source 
+available and permits modification and derivative works; it does not 
+discriminate against persons, groups, or fields of endeavor; and its 
+terms apply to the licensed software rather than to other software 
+distributed with it.
+
+Adoption and identifiers:
+No software projects currently use EF-Nitrogen 1.0. The unique license 
+name is "EF-Nitrogen 1.0." For source file headers and package 
+metadata, Canonique uses the project-specific SPDX LicenseRef 
+identifiers LicenseRef-EF-Nitrogen-1.0-only and 
+LicenseRef-EF-Nitrogen-1.0-or-later; these are not SPDX License List 
+identifiers. We plan to seek SPDX review after the OSI review. The 
+English (en-US) text is canonical; the French (fr-FR) text is a 
+convenience translation.
+
+Canonical URL: 
+<https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt>
+Repository: <https://github.com/Canonique/ef-nitrogen>
+
+Legal drafting:
+A lawyer assisted me; I wrote the license text. It has not received a 
+separate formal legal review.
+
+The canonical plain-text license is attached.
+
+Regards,
+Maximilian Wolff
+for Canonique, license steward of the Elemental Formation Licenses
+license at canonique.co <mailto:license at canonique.co>
+
+
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261220/53d2c0ae/attachment-0001.htm>
+-------------- next part --------------
+Elemental Formation Nitrogen License, Version 1.0 (EF-Nitrogen 1.0)
+Canonical URL: https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt
+
+Copyright (c) <YEAR> <COPYRIGHT HOLDER>
+
+1. Definitions
+
+"Source form" means the preferred form for making modifications to the Software, including but not limited to human-readable software source code, documentation source, build scripts, and configuration files. Deliberately obfuscated code or intermediate forms such as the output of a preprocessor or translator do not constitute Source form.
+
+"Object form" means any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, executable binaries, generated documentation, and conversions to other media types.
+
+"Software" means the work of authorship made available under this License, as indicated by a copyright notice included in or attached to the work.
+
+"Licensor" means the copyright holder or entity authorized by the copyright holder that is granting this License.
+
+"Contributor" means the Licensor and any individual or legal entity on behalf of whom a Contribution has been received by the Licensor and subsequently incorporated within the Software.
+
+"Contribution" means any work of authorship, including the original version of the Software and any modifications or additions to that Software, that is intentionally submitted to the Licensor for inclusion in the Software by the copyright owner or by an individual or legal entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives for the purpose of discussing and improving the Software, excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+
+"You" (or "Your") means an individual or legal entity exercising permissions granted by this License.
+
+"Original Work" means the Software in the form in which the Licensor makes it available under this License, including any Contribution the Licensor incorporates into the Software and makes available under this License. A copy of the Software in which any file has been changed, or to which any file has been added, is not the Original Work, whoever makes it available.
+
+"Derivative Work" means any version of the Software in which one or more files of the Software have been changed, or to which one or more files have been added as part of the Software. A file is added as part of the Software when it is compiled, linked, or packaged into the Software's own program or library, as opposed to a separate program or library that uses the Software. A Derivative Work remains a Derivative Work when it is copied, distributed, or made available without further change, and any Derivative Work of a Derivative Work is itself a Derivative Work. Only the Original Work is not a Derivative Work.
+
+"Covered Files" means, in a Derivative Work, every file of the Software that has been changed and every file that has been added as part of the Software.
+
+"Separate Work" means any work that uses the Software or a Derivative Work as a dependency, or that calls, communicates with, or is distributed together with it, without changing any file of the Software and without adding any of its own files as part of the Software. A work that links to the Software, statically or dynamically, in order to use it as a library or component is a Separate Work. Code put into the Software's own program or library, whether in new files or by being linked statically into the Software's own executable, is added as part of the Software and is not a Separate Work. A Separate Work is not a Derivative Work.
+
+"Your Organization" means You, any legal entity that controls, is controlled by, or is under common control with You, and the employees and contractors of each of them acting on its behalf.
+
+"Make Available to the Public" means to provide any person or entity outside Your Organization with a copy of a work, in Source form or Object form, or with the use of a work through a computer network (for example, as a hosted, cloud, or software-as-a-service offering).
+
+2. Grant of Copyright License and Contributions
+
+(a) Copyright Grant. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in Section 4(h)) copyright license to use, copy, reproduce, modify, prepare Derivative Works of, publicly display, publicly perform, distribute in Source form or Object form, and sell the Software and any Derivative Works, for any purpose, including commercial purposes. You may distribute the Original Work, and any Separate Work, under terms of Your choice, including proprietary terms, subject to Section 3; Covered Files are subject to Section 4.
+
+(b) Sublicensing Limits. You may sublicense the Original Work, but no sublicense may remove or weaken the disclaimers or non-endorsement limitations of this License as applied to the Licensor or Contributors, or grant patent rights broader than those You received under Section 5. You may not sublicense Covered Files under any terms other than this License.
+
+(c) Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Software by You to the Licensor shall be licensed under the terms and conditions of this License, without any additional terms or conditions. Submitting a Contribution does not transfer copyright ownership; You retain ownership of Your Contribution and warrant only that You have the authority to grant the licenses herein for Your Contribution. The Licensor is under no obligation to review, accept, or incorporate any Contribution, and the copyright and patent licenses granted by a Contributor with respect to a Contribution apply upon its incorporation into the Software or its distribution by the Contributor under this License.
+
+3. Conditions
+
+Redistribution and use of the Software or substantial portions of it, in Source form or Object form, with or without modification, are permitted provided that the following conditions are met, in addition to Section 4 for Derivative Works:
+
+(a) All copies or substantial portions of the Software distributed in Source form must retain the above copyright notice, this list of conditions, the patent provisions, the non-endorsement terms, and the disclaimers in this License.
+
+(b) All redistributions of the Software in Object form must reproduce the above copyright notice, this list of conditions, the patent provisions, the non-endorsement terms, and the disclaimers in this License in the documentation and/or other materials provided with the distribution.
+
+4. Copyleft for Derivative Works
+
+(a) When the Copyleft Applies. If You (i) give the Source form of a Derivative Work, in whole or in part, to any person or entity outside Your Organization, (ii) distribute a Derivative Work in Source form or Object form, or (iii) otherwise Make a Derivative Work Available to the Public, You must license all Covered Files of that Derivative Work under this License, and only under this License, and You must make the Source form of those Covered Files available as stated in Section 4(c).
+
+(b) The Original Work Does Not Trigger the Copyleft. Giving the Source form of the Original Work to anyone, distributing the Original Work in Source form or Object form, or Making the Original Work Available to the Public does not trigger this Section 4. Using the Original Work, without changing any of its files, as a dependency of another work by any means its language, platform, or package ecosystem provides (including static or dynamic linking, importing, loading, or declaring it as a package dependency resolved from a package repository) does not trigger this Section 4 either, and does not make that other work a Derivative Work. This Section 4(b) exempts the Original Work from this Section 4 only; every other provision of this License, including Section 3, continues to apply.
+
+(c) How the Source Form Is Made Available. You must make the Source form of the Covered Files available at no charge other than a reasonable fee for physical media, by at least one of the following means: (i) including it with every copy You provide; (ii) offering it, through a written notice provided with every copy, for at least three (3) years from the last time You provide that version, to anyone who receives the Derivative Work; or (iii) publishing it at a network location that You keep available for at least three (3) years from the last time You provide that version, and naming that location in a notice provided with every copy or, for use through a computer network, in a notice that is reasonably visible to the users of that network service. You may give any such notice in any manner reasonable for the medium; no particular technology, interface, or act of acceptance is required.
+
+(d) Change Notices. Every Covered File that You changed must carry a prominent notice stating that You changed the file, and every Covered File that You added must carry a copyright notice and a statement that it is licensed under this License.
+
+(e) What the Copyleft Does Not Cover. Nothing in this License requires You to license, disclose, or make available the Source form of: (i) the Original Work, which You may copy and distribute under Section 3 alone, with or without its Source form; (ii) any Separate Work, whatever its license and however it is combined or distributed with the Software or a Derivative Work, including on the same medium or in the same package; or (iii) any file that is not a Covered File. This License places no condition on any other software distributed along with the Software.
+
+(f) Use Within Your Organization. Changing the Software and using a Derivative Work within Your Organization, without doing any act listed in Section 4(a), is permitted and requires nothing under this Section 4.
+
+(g) No Further Restrictions. When You provide Covered Files under this License, You may not impose on any recipient or user any further restriction on the exercise of the rights granted by this License. You may charge a fee for copies and offer support, warranty, or liability obligations of Your own, provided that You make clear that they are offered by You alone and not by any other Contributor.
+
+(h) Termination and Cure. If You fail to comply with this Section 4, Your rights under this License with respect to the Derivative Work concerned terminate automatically. They are reinstated if You cure the failure within thirty (30) days after You first receive notice of it from a Contributor, and permanently if the Contributor does not notify You within sixty (60) days after You cure it. Termination does not affect the rights of anyone who received copies or rights from You in compliance with this License.
+
+5. Grant of Patent License and Retaliation
+
+(a) Patent Grant. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in Section 5(b)) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Software, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Software to which such Contribution(s) was submitted.
+
+(b) Patent Retaliation. If You institute patent litigation against any entity alleging that the Software or a Contribution incorporated within the Software constitutes direct or contributory patent infringement (other than a defensive counterclaim or cross-claim asserted in response to a patent infringement action brought against You), then any patent licenses granted to You under this License for that Software shall terminate as of the date such litigation is filed.
+
+6. Non-Endorsement
+
+Neither the name of the copyright holder nor the names of its contributors, developer group, or organization may be used to endorse or promote products derived from this Software without specific prior written permission. Nothing in this License grants any rights in any trademarks, service marks, or logos.
+
+7. Disclaimer of Warranty and Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, AND NON-INFRINGEMENT.
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER, CONTRIBUTORS, DEVELOPER GROUP, OR ORGANIZATION BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+8. Future Versions, Severability, and Canonical Language
+
+If the copyright holder designates the Software under LicenseRef-EF-Nitrogen-1.0-or-later, You may, at Your option, follow the terms and conditions either of this Version 1.0 or of any later version published by the license steward.
+
+If any provision of this License is held invalid or unenforceable under applicable law, that provision shall be limited or reformed to the minimum extent necessary to make it enforceable, and the remaining provisions shall remain in full force and effect.
+
+The English (en-US) version of this License is the sole canonical and legally binding text. Any translation is provided for convenience only and has no legal effect in the event of a discrepancy.
+
+---
+License of this license text: CC-BY-ND-4.0 (https://creativecommons.org/licenses/by-nd/4.0/).
+You may replace <YEAR> and <COPYRIGHT HOLDER> when adopting this License for a work; no other modifications to the license text are permitted.
+
+From pamela at chesteklegal.com  Mon Dec 21 23:06:09 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Mon, 21 Dec 2026 15:06:09 -0800
+Subject: [License-review] Request for approval: EF-Nitrogen 1.0
+In-Reply-To: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+References: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+Message-ID: <4ac6ff14-d6fb-4af4-aa53-478d73f4af3c@chesteklegal.com>
+
+I don't see a submission of EF-Carbon 1.0 or EF-Helium 1.0 in the 
+archives - can anyone confirm whether they were received by the list?
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+
+On 12/20/2026 5:54 AM, Canonique Licensing via License-review wrote:
+> Hello License Review list, I am submitting the Elemental Formation 
+> Nitrogen License, Version 1.0 (EF-Nitrogen 1.0), for review as a new 
+> license. Submitter: Maximilian Wolff, for Canonique, the license 
+> steward of the Elemental Formation (EF) Licenses. Contact: 
+> license at canonique.co Relation to earlier work: EF-Nitrogen 1.0 is a 
+> new license. It is built on EF-Carbon 1.0, which I submitted to this 
+> list on 2026-12-20 together with EF-Helium 1.0, and it keeps 
+> EF-Carbon's grant, notice conditions, contributor patent grant with 
+> patent retaliation, non-endorsement clause and disclaimers. It adds 
+> one section, a weak copyleft for modified versions (Section 4), and 
+> the definitions that section needs. It already follows the points 
+> raised here on PMP-SBsSL 1.1: the name refers neither to another 
+> license family nor to the steward, and the text names no steward. 
+> Purpose and gap: EF-Nitrogen is a file-level weak copyleft. When 
+> someone changes the Software or adds files to it, the changed and 
+> added files ("Covered Files") must stay under EF-Nitrogen and their 
+> source must be offered, whether the modified version is distributed, 
+> its source is shared outside the licensee's organization, or it is 
+> made available to the public over a network. The unmodified Original 
+> Work is not under copyleft: it may be redistributed, with or without 
+> its source, under the notice conditions alone. Works that use the 
+> Software unchanged as a dependency, by linking or through a package 
+> manager, are Separate Works and are not affected. I recognize the 
+> overlap with approved licenses and ask the review to assess whether 
+> this combination is a distinct, useful option: - MPL-2.0 is also 
+> file-level, but a new file added to the covered software may stay 
+> proprietary; under EF-Nitrogen, files added as part of the Software 
+> are covered. MPL-2.0 has no network trigger. - LGPL-2.1 and LGPL-3.0 
+> draw the line at the library and its relinking, through a longer text 
+> built on the GPL; EF-Nitrogen draws it at the files of the Software 
+> and states the dependency carve-out directly (Section 4(b) and the 
+> Separate Work definition). - EUPL-1.2 covers derivative works as a 
+> whole and includes communication to the public over a network; 
+> EF-Nitrogen limits the copyleft to the Covered Files and exempts the 
+> unmodified Original Work. - CDDL-1.1 is the closest in structure 
+> (per-file modifications, a 30-day cure), but it has no network trigger 
+> and keeps a venue clause; EF-Nitrogen has neither a venue clause nor a 
+> choice-of-law clause. Points written to stay within the OSD: - Section 
+> 4(e) states that nothing requires disclosing the source of a Separate 
+> Work or of any file that is not a Covered File, and that the license 
+> places no condition on other software distributed along with the 
+> Software, including on the same medium or in the same package (OSD 9). 
+> - The network trigger applies only to making a Derivative Work 
+> available to persons outside the licensee's organization; use within 
+> the organization triggers nothing (Section 4(f)). The source may be 
+> offered in any manner reasonable for the medium, and no technology, 
+> interface or act of acceptance is required (Section 4(c), OSD 10). - 
+> Section 4(g) forbids further restrictions on recipients; Section 4(h) 
+> ends rights only for the Derivative Work concerned and reinstates them 
+> after a 30-day cure. OSD statement: I affirm that EF-Nitrogen 1.0 
+> meets OSD 3, 5, 6, and 9. It makes source available and permits 
+> modification and derivative works; it does not discriminate against 
+> persons, groups, or fields of endeavor; and its terms apply to the 
+> licensed software rather than to other software distributed with it. 
+> Adoption and identifiers: No software projects currently use 
+> EF-Nitrogen 1.0. The unique license name is "EF-Nitrogen 1.0." For 
+> source file headers and package metadata, Canonique uses the 
+> project-specific SPDX LicenseRef identifiers 
+> LicenseRef-EF-Nitrogen-1.0-only and 
+> LicenseRef-EF-Nitrogen-1.0-or-later; these are not SPDX License List 
+> identifiers. We plan to seek SPDX review after the OSI review. The 
+> English (en-US) text is canonical; the French (fr-FR) text is a 
+> convenience translation. Canonical URL: 
+> https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt 
+> Repository: https://github.com/Canonique/ef-nitrogen Legal drafting: A 
+> lawyer assisted me; I wrote the license text. It has not received a 
+> separate formal legal review. The canonical plain-text license is 
+> attached. Regards, Maximilian Wolff for Canonique, license steward of 
+> the Elemental Formation Licenses license at canonique.co
+>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261221/68633718/attachment.htm>
+
