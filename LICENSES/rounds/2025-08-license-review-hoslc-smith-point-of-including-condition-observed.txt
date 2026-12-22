@@ -1,0 +1,126 @@
+Source: OSI license-review public archive, 2025-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2025-August.txt=2026-10-24T12:25:45Z
+Messages: 1 selected from 4 subject-filter matches.
+Subject-filter: literal "Dear OSI License Review Committee"
+Selected-subjects: ["Dear OSI License Review Committee,"]
+Senders: McCoy Smith
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Sat Aug 16 15:16:20 2025
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Sat, 16 Aug 2025 08:16:20 -0700
+Subject: [License-review] Dear OSI License Review Committee,
+In-Reply-To: <5aeed04e-a9d6-9e12-afbf-2e61ae0f60cb@chesteklegal.com>
+References: 
+ <CAFoR8zwqwu6p98X=M4j9qz4DAWuZaK3Qa9O9p7srV2QXyw9cKA@mail.gmail.com>
+ <5aeed04e-a9d6-9e12-afbf-2e61ae0f60cb@chesteklegal.com>
+Message-ID: <15468ae9-ae24-4b85-a1d1-3c8c0bba0c34@lexpan.law>
+
+If you're going to submit completely, as Pam suggests, I think you're 
+going to want to spend some time on what the purpose of this license is 
+and how it is different or an improvement upon, for example, 
+BSD-4-Clause, which is not OSI approved because of the so-called 
+"advertising clause" that this license appears to also contain (it 
+appear to require more than reproduction of attribution notices).
+
+Special "condition" a) doesn't really seem to be a condition at all, so 
+I don't see what is the point of including it.
+
+On 8/15/2025 9:50 PM, Pamela Chestek wrote:
+> When did you submit version 1.0? I couldn't locate a copy in the 
+> listserve archive (which is admittedly difficult to search).
+>
+> You need to provide the information requested on this page 
+> https://opensource.org/licenses/review-process under "How to Submit a 
+> Request" with your submission.
+>
+> Pam
+>
+> Pamela S. Chestek
+> Chestek Legal
+> PLEASE NOTE OUR NEW MAILING ADDRESS
+> 4641 Post St.
+> Unit 4316
+> El Dorado Hills, CA 95762
+> +1 919-800-8033
+> pamela at chesteklegal
+> www.chesteklegal.com
+>
+>
+> On 8/11/2025 5:19 AM, Đfw T wrote:
+>> Dear OSI License Review Committee,
+>>
+>> Following my earlier submission of the HOSLC-1.0 license, I am 
+>> submitting an updated version, HOSLC-1.1, which addresses potential 
+>> concerns regarding OSD §6 (No Discrimination Against Fields of 
+>> Endeavor) and OSD §10 (Technology-Neutral).
+>>
+>> Changes include:
+>> - Replacing platform-specific references with technology-neutral 
+>> wording to ensure compliance with OSD requirements.
+>> - Updating the version number to reflect the revision.
+>>
+>> Full text of HOSLC-1.1:
+>>
+>> HOSLC-1.1 - Hyggshi OS License Commerce v1.1
+>> Copyright © 2025 [HyggshiOSDeveloper]
+>>
+>> 1. Usage Rights
+>>    This software is licensed as open source. You may use, copy, 
+>> modify, and distribute the source code, including for commercial 
+>> purposes, under the conditions below.
+>>
+>> 2. Special Conditions
+>>    a) Use of this code for AI projects is not mandatory.
+>>    b) If this code is used to create an operating system (OS) or 
+>> graphical user interface (GUI) in any software development 
+>> environment or platform, you must clearly display:
+>>       By [HyggshiOSDeveloper]
+>>       in a visible location within the product or accompanying 
+>> documentation.
+>>
+>> 3. Disclaimer
+>>    This software is provided "AS IS", without any warranties, express 
+>> or implied. The author is not liable for any damages, losses, or 
+>> consequences arising from the use of this software.
+>>
+>> 4. Acceptance of License
+>>    By using or distributing this software, you are deemed to have 
+>> read, understood, and agreed to comply with the terms of the 
+>> HOSLC-1.1 license.
+>>
+>> This version remains compliant with the Open Source Definition and 
+>> continues to allow free redistribution, modification, and commercial 
+>> use, while preserving attribution requirements in a 
+>> technology-neutral manner.
+>>
+>> I kindly request that this updated version replace my previous 
+>> submission in the review process.
+>>
+>> Best regards,
+>> HyggshiOSDeveloper
+>> tfhy5321 at gmail.com
+>>
+>> https://github.com/Hyggshi-OS-project-center/license/blob/main/license.1
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not 
+>> necessarily those of the Open Source Initiative. Communication from 
+>> the Open Source Initiative will be sent from an opensource.org email 
+>> address.
+>>
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org 
+>>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+

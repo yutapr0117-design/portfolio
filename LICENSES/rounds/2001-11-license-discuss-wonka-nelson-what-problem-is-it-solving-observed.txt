@@ -1,0 +1,50 @@
+Source: OSI license-discuss public archive, 2001-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2001-November.txt=2026-11-07T05:20:11Z
+Messages: 1 selected from 11 subject-filter matches.
+Subject-filter: literal "Wonka Public Licence"
+Selected-subjects: ["Wonka Public Licence"]
+Senders: Russell Nelson
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Wed Nov 14 20:36:06 2001
+From: nelson at crynwr.com (Russell Nelson)
+Date: Wed, 14 Nov 2001 15:36:06 -0500 (EST)
+Subject: Wonka Public Licence
+In-Reply-To: <3BE66A71.5A6C860F@acunia.com>
+References: <3BE66A71.5A6C860F@acunia.com>
+Message-ID: <15346.54589.426711.740549@desk.crynwr.com>
+
+Chris Gray writes:
+ > Dear all,
+ > 
+ > I was disappointed to see that our licence
+ > (URL:http://wonka.acunia.com/wonkapl.html) seems not to have made
+ > it onto the agenda of last Wednesday's meeting.  Since the WPL is
+ > now really just revised-BSD with a polite request tacked onto the
+ > end (we removed an Apache-style clause because it conflicted with
+ > the GPL), I propose that we self-certify, so to speak: that is, in
+ > our communications we (ACUNIA) simply state that our licence is
+ > fully compliant with the OSD, just as we assert that it is
+ > GPL-compatible.  Of course an OSI-certified gong would still be
+ > very welcome.
+
+If the request is no legal meaning, why do you need your license
+approved?
+
+If the request indeed has legal import, what problem is it solving?
+
+In any case, if you resubmit it according to the new submission
+instructions, I'll get it on the agenda if I have any spare time after 
+dealing with getting my mother home from the hospital.
+
+-- 
+-russ nelson <sig at russnelson.com>  http://russnelson.com
+Crynwr sells support for free software  | PGPok | Why are we still fighting
+521 Pleasant Valley Rd. | +1 315 268 1925 voice | the war on drugs when there
+Potsdam, NY 13676-3213  | +1 315 268 9201 FAX   | is a real war to fight?
+--
+license-discuss archive is at http://crynwr.com/cgi-bin/ezmlm-cgi?3
+
+
