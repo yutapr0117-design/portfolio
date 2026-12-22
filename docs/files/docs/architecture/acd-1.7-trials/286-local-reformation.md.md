@@ -1,0 +1,32 @@
+---
+file: docs/architecture/acd-1.7-trials/286-local-reformation.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-22
+canonical-ref: docs/architecture/acd-1.7-trials/286-local-reformation.md
+---
+
+# docs/architecture/acd-1.7-trials/286-local-reformation.md
+
+## What
+
+ACD 1.7 対照案 286｜§9.2 修正を許される法域に限り目的を維持する。議題137の未採用の比較資料。
+
+## Why
+
+片方の法域だけが修正を許す場合を想定し、別の法域に修正が伝播しないか調べる。 minimally が有効性確保に必要な限度という基準を曖昧にするなら戻す。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/286-local-reformation.md --version 1.6 --select 286`
+
+## Constraints
+
+OpenAI Codex による AI-generated の案。人・法律家が起草したものではない。採用や提出を意味しない。1.6 の固定を変更しない。
+
+## Change impact
+
+将来の候補を選ぶときに元の条と照合する。現行の LICENSE、凍結版、草案、GATE-PIN は変わらない。
+
+## Audience-specific notes
+
+実装者は同じ原文を使う別案との競合を、読み手は条件のかかる対象と例外を点検する。
