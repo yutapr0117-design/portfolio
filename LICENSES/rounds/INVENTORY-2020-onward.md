@@ -460,6 +460,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-12 | `license-review` | **観測（OIN v2 2020-12-28・Brasseur 氏・審査に出す前に法律家を・もう一度取り下げを・1 通）** | `2020-12-license-review-oin-v2-brasseur-ready-for-review-withdraw-once-again-observed.txt` |
 | 2020-12 | `license-review` | **観測（OIN v2 2020-12-28・Simmons 氏・License Discuss の方が合う・1 通）** | `2020-12-license-review-oin-v2-simmons-license-discuss-more-appropriate-observed.txt` |
 | 2020-12 | `license-review` | **観測（OIN v2 2020-12-28・Simmons 氏・場を替え取り下げを・1 通）** | `2020-12-license-review-oin-v2-simmons-change-venue-withdraw-observed.txt` |
+| 2020-12 | `license-review` | **観測（Open Innovation License v2.0 の審査から 1 通・Nelson 氏 2020-12-29・前文は何を解くのか）** | `2020-12-license-review-oil-nelson-what-problem-preamble-observed.txt` |
 | 2024-09-01 | `license-review`（観測）| **Stefano Maffulli 氏（事務局長）の問い → 観測保存** | *"non-software artifacts like datasets, documentation, and model parameters (aka weights)"*（`board-decisions.md` §2g）|
 | 2024-09 | `license-review` | **観測（license-review 2024-09 の AI の審査の会話から 1 通・Chestek 氏 2024-09-10・terms of use は使用に課す法的な合意）** | `2024-09-license-review-ai-process-chestek-terms-of-use-legal-agreements-observed.txt` |
 | 2024-09 | `license-review` | **観測（同じ会話から 1 通・Berkus 氏 2024-09-09・著作権以外の条の評価）** | `2024-09-license-review-ai-process-berkus-non-copyright-education-observed.txt` |
