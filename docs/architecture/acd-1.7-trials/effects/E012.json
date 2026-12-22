@@ -1,0 +1,10 @@
+{
+  "id": "E012",
+  "section": "1.5",
+  "question": "初回の公表だけが対象となる列挙を保つ",
+  "scenario": "既に公開したソースコードを別のミラーが再掲載する。",
+  "expect": "列挙された初回公表の支配を以後の再配布すべてに読み替えない。他の人格的権利は別に判断する。",
+  "retain": "to control first publication",
+  "variant": "to control initial publication",
+  "fault": "to control every publication"
+}
