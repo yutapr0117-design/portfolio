@@ -1,0 +1,61 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z), the same bytes as
+        rounds/2026-12-22-approved-licences-copyright-holder-owner-spdx-snapshot.txt.
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-22 by 94cc3c, with `gh api` (raw content, ?ref=<commit>): the same 56 files between 10:10:07 and
+        10:10:28 UTC. Counted on 2026-12-22 by a script over those bytes, before 13:00 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored, curly quotes
+        read as straight), not by a model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. The holder/owner count (the file named above) shows that most approved texts use the noun
+"copyright holder" undefined, but mostly to name a party in a disclaimer or a notice. Two further questions arise from
+Pamela Chestek's message of 2026-06-21 (rounds/2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt):
+(1) whether any approved text uses the undefined noun to decide who grants, which is nearer to the weight ACD gives
+the verb "holds"; (2) whether any approved text names the copyright side with "holder" and the patent side with
+"owned or controlled", the pairing of two words that her message says creates an argument that they differ.
+
+----- begin verbatim: GPL-3.0-only, line 163 (Section 11, "contributor" is defined by the undefined noun "copyright holder") -----
+A “contributor” is a copyright holder who authorizes use under this License of the Program or a work on which the Program is based. The work thus licensed is called the contributor's “contributor version”.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 165 (Section 11, the patent side: "owned or controlled", and "control" defined) -----
+A contributor's “essential patent claims” are all patent claims owned or controlled by the contributor, whether already acquired or hereafter acquired, that would be infringed by some manner, permitted by this License, of making, using, or selling its contributor version, but do not include claims that would be infringed only as a consequence of further modification of the contributor version. For purposes of this definition, “control” includes the right to grant patent sublicenses in a manner consistent with the requirements of this License.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 146 (Section 8, the licence comes "from a particular copyright holder") -----
+However, if you cease all violation of this License, then your license from a particular copyright holder is reinstated (a) provisionally, unless and until the copyright holder explicitly and finally terminates your license, and (b) permanently, if the copyright holder fails to notify you of the violation by some reasonable means prior to 60 days after the cessation.
+----- end verbatim -----
+
+----- begin verbatim: RPL-1.5, line 45 (Section 1.9, "Licensor" is defined by the undefined noun "copyright holder") -----
+     1.9 "Licensor" means the copyright holder of any Software previously not covered by this License who releases the Software under the terms of this License.
+----- end verbatim -----
+
+----- begin verbatim: RPL-1.5, line 73 (Section 3.3, the patent side: "owned or controlled by Licensor") -----
+     3.3 Under claims of patents now or hereafter owned or controlled by Licensor, to make, use, have made, and/or otherwise dispose of Licensed Software or portions thereof, but solely to the extent that any such claim is necessary to enable You to make, use, have made, and/or otherwise dispose of Licensed Software or portions thereof.
+----- end verbatim -----
+
+----- begin verbatim: MulanPSL-2.0, line 94 (Section 2, the patent side: "owned or controlled by such Contributor") -----
+Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to make, have made, use, offer for sale, sell, import or otherwise transfer its Contribution, where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, or by combination of the Contribution with the Software to which the Contribution was contributed. The patent license shall not apply to any modification of the Contribution, and any other combination which includes the Contribution. If you or your Affiliates directly or indirectly institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that the Software or any Contribution in it infringes patents, then any patent license granted to you under this License for the Software shall terminate as of the date such litigation or activity is filed or taken.
+----- end verbatim -----
+
+----- counts (script; approved texts only; texts with both H and C; H = "copyright holder(s)"; C = "owned or controlled", "owns or controls" or "own or control"; P = a sentence defines "control" of a patent claim; G = a definition of the granting party ("Licensor" or "contributor") is "the/a copyright holder") -----
+licence                  H   C   P   G
+AGPL-3.0-only            11   1   1   1
+GPL-3.0-only             11   1   1   1
+LGPL-3.0-only            11   1   1   1
+MulanPSL-2.0              3   1   0   0
+RPL-1.5                   2   3   0   1
+TOTAL (of 56)            5 texts have both H and C; P in 3; G in 4
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. Five approved texts name the copyright side with "copyright holder" and the
+patent side with "owned or controlled": the three GPL-3.0 texts, RPL-1.5 and MulanPSL-2.0. The GPL-3.0 texts define
+"control" of a patent claim and leave "copyright holder" undefined. GPL-3.0 and RPL-1.5 also use the undefined noun to
+define who grants: a "contributor" is "a copyright holder who authorizes use", and the "Licensor" is "the copyright
+holder" of software it releases. SPDX's LGPL-3.0 text carries the GPL-3.0 text after its own (from its line 73), so
+its counts repeat GPL-3.0's. RPL-1.5 defines "control" only for legal entities within "You", not for patent
+claims. The counts do not show how a non-exclusive licensee is read under these texts, whether anyone raised that in
+their review, or that the pairing was never argued about. They show that approved texts use the undefined noun for
+the party who grants, and pair it with "owned or controlled" on the patent side. The 56 texts are not every
+OSI-approved licence.
