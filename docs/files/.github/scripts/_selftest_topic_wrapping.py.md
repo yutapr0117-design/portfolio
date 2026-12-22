@@ -36,3 +36,5 @@ canonical-ref: .github/scripts/census_decision_statements.py / .github/scripts/c
 ## Related
 
 `docs/files/.github/scripts/census_decision_statements.py.md`、`docs/architecture/check-repository-consistency-map-2.md`。
+
+- **2026-12-22**: census が先頭で import する `_lib_census_mail.py`（census のヘッダと本文の切り出しの移し先）を、一時の木へ写す helper に足した。足さずに census だけを分けた PR #11226 で、CI の Check 489 がこの自己検査の FileNotFoundError で赤になった（census が一時の木で import に失敗し、出力を書かなかった）。

@@ -19,7 +19,8 @@ import tempfile
 
 # add_round と census が読む module (2026-12-03: #6116 の封筒の型と census の取得入力の記録が増えた)
 FILES = ("add_round.py", "_lib_git_guard.py", "_lib_rounds_inventory.py", "census_decision_statements.py",
-         "_lib_mbox_envelope.py", "_lib_census_inputs.py", "_lib_census_rows.py")
+         "_lib_mbox_envelope.py", "_lib_census_inputs.py", "_lib_census_rows.py",
+         "_lib_census_mail.py")  # 2026-12-22: census のヘッダと本文の切り出しを移した先 (census が先頭で import する)
 MARKER = b"----- begin verbatim -----\n"
 HEADER = "| 日付 | venue | 相手 / 向き | 中身 |\n|---|---|---|---|\n"
 
