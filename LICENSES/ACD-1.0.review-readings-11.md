@@ -235,6 +235,16 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
    - CAL 自身も、承認の前の 2019-06-27 に委員会の「承認しない」勧告を受けていた。勧告は [*"Resolved that it is the opinion of the OSI that the Cryptographic Autonomy"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L16-L16) License は OSD に適合しないとし、[*"license is therefore not approved. The license submitter is invited to"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L18-L18) 改訂した新しい草案を出すよう求めた。理由書の 1 つ目は GDPR の特別扱いで、2 つ目は米国法に固有の *public performance* の語により、本文が [*"license would be interpreted in significantly different ways in different"*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L60-L60) 法域で読まれ、[*"negative consequence, which is unpredictable interpretation."*](rounds/2019-04-license-review-cal-approval-observed-19of61.txt#L63-L63) を招くことだった —— 読みの割れが、改訂の前の「承認しない」の理由の 1 つだった。CAL は改訂して 2020 年に承認された（項 1 の数では承認に数え、項 2 の「承認の前に改訂した 5 つ」に入れている）。
 
    逆側: 数は小さく（6 と 15）、語の型で数えた。42 の外の 6 には、後から広げた広い物差しを当てた（狭い物差しでも 6 のうち 1 で変わらない）。理由書の形は 2019 年からで、それより前の却下は理由書を持たないことが多い。2025-03〜2025-05 と 2026-07-24 の議事録の写しは無い。曖昧と指摘されたから理由に起草が出るのか、起草が悪いから指摘も理由も出るのかは、この数では分けられない。〕
+
+   〔2026-12-22 補い（採掘・議事録の窓）: 議事録で決定まで読める窓（2025-06〜2026-06 の 12 回と、2026-09-24・2026-10-23。2026-07-24 の回は公開されていない —— `PEER-REVIEW-WATCH.md` の 2026-11-15 の段の補い）で、決定を 42 に入るかどうかで分けた。決定の一覧は `board-decisions-2.md` §10 の表と、2026-09-24 の委員会の却下 4 つ（`board-decisions.md` §4a）である。
+
+   - 42 に入る提出の決定: 承認しない 9（Orivex・IDCIYMI・Project Tick GPL・FARCL・Modified 0BSD と、2026-09-24 に委員会が却下した Project Tick GPL v3・CNPL・Milenium・MutuaL）、取り下げ 1（Irrevocable MIT）、承認 0。
+   - 42 に入らない regular の決定: 承認 1（BSD-3-Clause-Open-MPI・2025-07-18）、承認しない 4（AFN・Open Source Copyleft・Dolby・ISC の露語訳）。
+   - legacy の決定: 承認 6（WordNet・CDDL 1.1・NIST・Curl・CNRI-Python-GPL-Compatible・Python-2.0.1）、承認しない 0。
+
+   読み: この窓では、42 に入る提出は 1 つも承認されなかった。ただし 42 に入らない regular の提出も、5 のうち 1 しか承認されていない。regular の決定 14 のうち承認は 1 で、窓の中では曖昧さの指摘の有無は基底率と分けられない（against #128 の「承認された側でなく断られた側に似る」と同じ線）。42 は 3 語の型で拾った下限で、Open Source Copyleft のように型の外で起草を指摘された却下が、外の側に入っている。
+
+   逆側: 数が小さい。Project Tick GPL は v2（2026-02-20 の理事会）と v3（2026-09-24 の委員会）を 2 つの決定に数えた。2026-09-24 の 4 つは、2026-05 の委任による委員会の却下で、理事会の票ではない。legacy は既に広く使われている本文の経路で、新しい本文の ACD とは比べられない。〕
 6. **基準を当てて「曖昧さは無い」とした承認もある。** Blue Oak の審査で Chestek 氏 2023-12-11 は、新規の基準 [*"the ambiguity must not have a material effect on the"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L394-L394) を引き、当たる語を見つけなかった。この 1 つは 42 に数えていない。
 
 **ACD にとっての意味**:
