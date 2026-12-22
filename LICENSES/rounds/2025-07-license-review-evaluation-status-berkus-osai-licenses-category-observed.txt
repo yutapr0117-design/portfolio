@@ -1,0 +1,44 @@
+Source: OSI license-review public archive, 2025-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2025-July.txt=2026-10-24T12:26:34Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Current License Evaluation Status"
+Selected-subjects: ["Current License Evaluation Status"]
+Senders: Josh Berkus
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From josh.berkus at opensource.org  Tue Jul  1 00:28:23 2025
+From: josh.berkus at opensource.org (Josh Berkus)
+Date: Mon, 30 Jun 2025 17:28:23 -0700
+Subject: [License-review] Current License Evaluation Status
+Message-ID: <f16a2e2e-4426-4bbd-8cdc-cac7e171fa7e@opensource.org>
+
+L-R,
+
+Here is the current status of recently submitted licenses:
+
+Recommended for Legacy Approval:
+WordNet License
+CDDL 1.1
+
+Legacy Licenses in Discussion:
+BSD-3-Clause-Open-MPI
+
+Standard Licenses in Discussion:
+Better Attribution License
+Tiwaz License
+
+OSAI Licenses in Discussion:
+ModelGo Attribution-OpenSource License
+ModelGo Attribution License
+ModelGo Zero License
+
+Withdrawn:
+MGB 1.0 License
+
+-- 
+-- Josh Berkus
+OSI Board Member
+
+

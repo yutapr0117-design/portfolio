@@ -1,0 +1,57 @@
+Source: OSI license-review public archive, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Adapting the license-review process to AI"
+Selected-subjects: ["Adapting the license-review process to AI"]
+Senders: Stefano Maffulli
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From stefano at opensource.org  Tue Sep 10 13:59:52 2024
+From: stefano at opensource.org (Stefano Maffulli)
+Date: Tue, 10 Sep 2024 15:59:52 +0200
+Subject: [License-review] Adapting the license-review process to AI
+In-Reply-To: <20240910094636.amcft2tb7ghxwwyh@upsilon.cc>
+References: <CAH=j4iTnb2ZvZX5zc644HofPok1xFMyzrcdT-A6TyGgmaKzMVQ@mail.gmail.com>
+ <9b32b1a0-981f-46ab-8d10-e91b7711c236@berkus.org>
+ <354f0254-dc5f-421a-8247-da63a7ba78c5@rolandturner.com>
+ <20240910094636.amcft2tb7ghxwwyh@upsilon.cc>
+Message-ID: <CAH=j4iQtZ=5xZp5oeweifmdvnrFpFujdBK2tPLyOUV8wm4GZBg@mail.gmail.com>
+
+On Tue, Sep 10, 2024 at 11:47?AM Stefano Zacchiroli <zack at opensource.org>
+wrote:
+
+> That is also my understanding, but I'd like to have some official
+> confirmation about this from OSI, as it will impact this discussion and
+> more generally the work of all the volunteers participating on this
+> list.
+>
+
+Confirmed: At the moment and for the foreseeable future, the OSI has no
+intention to engage officially in an effort to review AI systems (as
+defined by the OECD) for conformance to the Open Source AI Definition[1].
+Some ideas of why, read the forum post
+https://discuss.opensource.org/t/initial-report-on-definition-validation/368
+
+[^1]: (that is the official spelling, the acronym is not official)
+
+There's another related practical question: what would be the published
+> *output* of OSAID-related reviews?
+>
+
+The whole field is so new that probably we'll have to start, limp along,
+mess up and be ready to iterate quickly.
+
+One way to get started is to grab 4-5 of these new legal documents (say...
+terms from RAIL, Llama, Gemma --the first that come to mind specifically
+written for AI artifacts), get a few volunteers to check those out and see
+what questions they raise. Versioning may be one issue, but I'm sure we'll
+find more.
+
+A project for the northern hemisphere winter months? :)
+/stef
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20240910/8eb7c373/attachment.htm>
+
