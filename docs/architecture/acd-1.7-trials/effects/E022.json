@@ -1,0 +1,10 @@
+{
+  "id": "E022",
+  "section": "1.10",
+  "question": "権利者が拒否を表明した時点と法的有効性を区別する",
+  "scenario": "献呈者が付けた機械可読の留保信号について有効性が争われている。",
+  "expect": "拒否を示そうとした表示を検討対象とする。有効との確定判断を定義に追加しない。",
+  "retain": "purports to withhold, or opt out of,",
+  "variant": "purports to opt out of, or withhold,",
+  "fault": "validly withholds or opts out of"
+}
