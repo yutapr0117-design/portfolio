@@ -1,0 +1,10 @@
+{
+  "id": "E024",
+  "section": "1.11",
+  "question": "代理提出を本人の手入力に限定しない",
+  "scenario": "会社の権限の下で委託先が修正を投稿し、送信前の表示を確認した。",
+  "expect": "代理というだけで対象から外さない。誰の権限で送ったかと留保の有無は§10.4で別に調べる。",
+  "retain": "by or on behalf of a person",
+  "variant": "by a person or on that person's behalf",
+  "fault": "only by the person acting personally"
+}
