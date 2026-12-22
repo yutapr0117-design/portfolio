@@ -133,6 +133,8 @@
 2001-03-27	Subscription/Service Fees - OSD Intent	2001-04-01T23:35Z
 2001-04-04	APSL 1.2	2001-04-07T13:00Z
 2001-04-12	Certification Mark: OSI Certified	2001-04-13T00:34Z
+2001-04-17	namespace protection compatible with the OSD?	2001-04-23T14:09Z
+2001-04-20	copyrightable APIs?	2001-04-25T06:26Z
 2001-04-22	tomsrtbt license, take 4	2001-04-22T19:41Z
 2001-06-10	so waht? Re: WG: MSFT and GNU questions	2001-06-11T14:19Z
 2001-06-17	SUN Binary Code License	2001-06-20T08:12Z
@@ -157,6 +159,7 @@
 2001-09-25	click, click, boom	2001-09-28T20:06Z
 2001-09-27	forums	2001-10-03T13:25Z
 2001-09-28	News. was[Re: forums]	2001-09-29T18:31Z
+2001-10-13	Is inherited class a derivative work?	2001-10-27T07:23Z
 2001-10-18	fileset without makefiles Open Source?!	2001-10-19T02:34Z
 2001-10-30	Intel's proposed BSD + Patent License	2001-11-06T22:08Z
 2001-10-30	Article on open-source licenses (and the OSI)	2001-10-31T01:53Z

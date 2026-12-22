@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-20
+last-updated: 2026-12-22
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,18 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-22 の読了（新しいものが上）
+
+- 2026-12-22 に 2026-12-22 に "February 2020 License-Review Summary"（`license-review` 2020-06・7 通）を `review-readings-10.md` §1.567 へ（census の URL の盲点で候補の外だった・CAL の要約と委員会の勧告の「本文に根拠が無い懸念は審査に関わらない」、Fontana 氏の 1 通）
+
+- 2026-12-22 に 2026-12-22 に "Is inherited class a derivative work?"（`license-discuss` 2001-10）を `review-readings-10.md` §1.568 へ（census の URL の盲点で候補の外だった・継承と派生物・条件を課さない ACD には論点なし）
+
+- 2026-12-22 に 2026-12-22 に "copyrightable APIs?"（`license-discuss` 2001-04）を `review-readings-10.md` §1.568 へ（census の URL の盲点で候補の外だった・API の著作権・ACD の論点なし）
+
+- 2026-12-22 に 2026-12-22 に "namespace protection compatible with the OSD?"（`license-discuss` 2001-04）を `review-readings-10.md` §1.568 へ（census の URL の盲点で候補の外だった・Behlendorf 氏と Rosen 氏の通に ACD の論点なし）
+
+- 2026-12-20 に "Request for approval: PMP-SBsSL 1.1"（`license-review` 2026-12-19・1 通・Sado 氏・2026-12-20 03:37 UTC の日次の取得で増えた）を `review-readings-10.md` §1.561 へ（寄せ集めの読み・ACD-1.4 の逐語の借用。読了の 3 列目は 2026-12-21 に採掘が進めた）
 
 ## 2026-12-20 の読了（新しいものが上）
 

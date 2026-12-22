@@ -322,6 +322,7 @@
 2020-04-24	veto against Unlicence	2020-05-19T11:54Z
 2020-05-15	What does "appropriate standing" in the review process mean?	2020-05-17T23:39Z
 2020-05-16	veto against Unlicense	2020-06-03T08:45Z
+2020-06-08	February 2020 License-Review Summary	2020-06-09T17:40Z
 2020-07-19	For Approval – CERN Open Hardware Licence Version 2– Strongly Reciprocal (SPDX: CERN-OHL-S-2.0); CERN Open Hardware Licence Version 2– Weakly Reciprocal (SPDX: CERN-OHL-W-2.0); CERN Open Hardware Licence Version 2– Permissive (SPDX:	2020-07-20T17:51Z
 2020-07-27	Feedback about fair-code model	2020-07-30T02:29Z
 2020-08-17	A modest proposal to reduce the number of BSD licenses	2020-08-21T22:24Z
@@ -388,6 +389,7 @@
 2026-03-20	Submission: CNRI-Python-GPL-Compatible	2026-03-20T20:51Z
 2026-03-20	Submission: Python-2.0.1	2026-05-19T16:46Z
 2026-06-06	The Mutualist License (MutuaL) v1.2	2026-06-10T04:24Z
+2026-08-03	For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception	2026-08-06T22:59Z
 2026-08-13	For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)	2026-09-14T23:43Z
 2026-09-05	Weak copyleft license with network use requirement?	2026-09-09T12:56Z
 2026-10-11	Pre-submission discussion: Zero-Clause BSD with Patent Grant (0BSD-P)	2026-10-16T12:50Z
