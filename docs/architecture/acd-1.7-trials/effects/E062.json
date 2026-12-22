@@ -1,0 +1,10 @@
+{
+  "id": "E062",
+  "section": "4.4",
+  "question": "引用の依頼を条件にしない対象素材の範囲を保つ",
+  "scenario": "配布元が翻案物だけに引用を求めており、原作品には同じ依頼がない。",
+  "expect": "元のソースに向けられた依頼だけに限定しない。対象素材に当たるかを§1.13に戻って判断する。",
+  "retain": "the Dedicator expresses about Covered Material",
+  "variant": "expressed by the Dedicator about Covered Material",
+  "fault": "the Dedicator expresses only about the original source code"
+}
