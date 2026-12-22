@@ -1,0 +1,10 @@
+{
+  "id": "E052",
+  "section": "3.2",
+  "question": "生成由来の判定を許可の停止条件に変えない",
+  "scenario": "利用者が生成箇所の特定を試みたが、結論が出る前に配布を始めた。",
+  "expect": "調べる義務と調査結果を許諾の条件にすることを区別し、結果の確定を待たせない。",
+  "retain": "No permission here depends on the answer",
+  "variant": "No permission granted here depends on the answer",
+  "fault": "Every permission here depends on the answer"
+}
