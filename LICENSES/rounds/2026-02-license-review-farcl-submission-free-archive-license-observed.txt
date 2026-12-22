@@ -1,0 +1,72 @@
+Source: OSI license-review public archive, 2026-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2026-February.txt=2026-10-24T12:25:18Z
+Messages: 1 selected from 4 subject-filter matches.
+Subject-filter: literal "Dear OSI License Review Committee (sorry,"
+Selected-subjects: ["Subject: Dear OSI License Review Committee (sorry, resending)"]
+Senders: Bauti el cyerborg Shitpost
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bautielcyerborgshitpost at gmail.com  Thu Feb 12 11:58:41 2026
+From: bautielcyerborgshitpost at gmail.com (Bauti el cyerborg Shitpost)
+Date: Thu, 12 Feb 2026 08:58:41 -0300
+Subject: [License-review] Subject: Dear OSI License Review Committee (sorry,
+ resending)
+Message-ID: 
+ <CAP0kKs-Cum_oHB7UWKhRbnXdygJKKpAzUj1aR2Dd3vcZ67REfQ@mail.gmail.com>
+
+I am submitting the Free Archive License (FARCL-1.0) for official approval.
+This license was born from the urgent need for digital preservation in the
+animation and software communities, specifically to address the
+"End-of-Life" (EOL) crisis of proprietary formats.
+
+1. RATIONALE
+While established licenses like MIT or ISC are excellent for general
+software, they lack a specific mandate for technological migration. In the
+context of preserving culture trapped in closed binaries (such as legacy
+Flash .FLA files), we need a legal tool that conditions the right to use
+the work upon its transformation into functional source code. FARCL-1.0
+bridges this gap by mandating that "Source Code" is the only valid
+distribution format, ensuring long-term interoperability.
+
+2. COMPARISON WITH OTHER LICENSES
+FARCL-1.0 is a hybrid evolution. It uses the permissive core of the ISC/MIT
+licenses but integrates the Attribution Assurance License (AAL) principles.
+This is vital because, in digital archeology, the Archivist/Recreator
+provides a significant technical contribution (the reconstruction of logic
+and assets) that must coexist with the Original Author's credit.
+
+3. OSD COMPLIANCE
+- OSD #2 (Source Code): FARCL-1.0 is "Source Code Mandatory." It prohibits
+proprietary binaries in the final archive, fulfilling the OSD requirement
+that the source code must be the preferred form for modification.
+- OSD #7 (Not product-specific): The license has been refined as a
+general-purpose tool. It applies to any reconstruction of proprietary data
+into open code, regardless of the technology stack or specific product.
+
+4. LEGAL SAFETY (THE DISCLAIMER)
+To encourage community participation in high-risk preservation, we have
+integrated the Daniel Veillard (libxml2) disclaimer. This provides robust
+protection for volunteers, stating they "accept no responsibility in any
+conceivable manner" regarding the technical state or safety of the rescued
+works.
+
+CONCLUSION
+We believe FARCL-1.0 is essential for the future of digital archives. It
+transforms "closed media" into "open software," ensuring that our digital
+history remains human-readable, editable, and free for all.
+
+Sincerely,
+B4uti4GD
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20260212/957b57f0/attachment.htm>
+-------------- next part --------------
+A non-text attachment was scrubbed...
+Name: LICENSE.md
+Type: application/octet-stream
+Size: 2136 bytes
+Desc: not available
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20260212/957b57f0/attachment.a>
+
