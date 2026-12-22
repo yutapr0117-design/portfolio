@@ -1,0 +1,10 @@
+{
+  "id": "E009",
+  "section": "1.4",
+  "question": "代理先に届く許可を運用者だけに限定しない",
+  "scenario": "外部運営の自動テストサービスを委託元のために動かす。",
+  "expect": "システムが行使する許可について運用者と代理先の双方を追えること。単なる第三者にまで代理関係を仮定しない。",
+  "retain": "its operator and anyone on whose behalf it acts",
+  "variant": "its operator and those on whose behalf it acts",
+  "fault": "its operator alone"
+}
