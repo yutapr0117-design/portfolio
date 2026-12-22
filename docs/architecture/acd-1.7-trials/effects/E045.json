@@ -1,0 +1,10 @@
+{
+  "id": "E045",
+  "section": "2.6",
+  "question": "予見できなかった処理を同意の対象から落とさない",
+  "scenario": "公開時に発明されていなかった変換処理が後に使われる。",
+  "expect": "予見の有無だけで同意対象を狭めない。別の作品に対する処理とは区別する。",
+  "retain": "whether foreseen or not",
+  "variant": "whether or not foreseen",
+  "fault": "only if individually foreseen"
+}
