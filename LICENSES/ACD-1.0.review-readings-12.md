@@ -173,3 +173,64 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 この節は、矛盾の指摘が承認を止めることも、止めないことも establish しない。分かるのは、承認された 2 つが版を改めてから承認され、言われたことの一部を残したことである。
 
 **反映**: 1c 種（1.7 の試作の材料 —— 1.6 草案の §10.2 と §10.4 の指し合いを、§10.4 が §10.2 の第 1 の場合を借りると分かる形にするか、今のまま置くか。§10.1 の通知の例の小文字の *work* 5 か所を、本文の *Work* に揃えるか、平易な文として残すか）—— 本文へ送る。FAQ と入口の文書が 1.4 と 1.6 の本文と食い違わないかの照らし（ESA Permissive の型）—— ドシエへ送る。errata は無し（1.4 に組は無く、通知の例の小文字は 1 か所で、本文が優先すると自分で言う）。本文の判断（2026-12-22）: 種 1 は、開く日に、§10.4 の *as that Section states* が第 1 の場合を名指す 0 語か減る語の形を探し、無ければ今のまま置いて、議題 145 の表の §10.4 の行の「問われうる点」に置く（重なる単位は 1.7 の冊の §334 の T500 と §292 の T458）。種 2 は今のまま置く（例は平易な要約で、定義語を本文の外へ持ち出さない）。逆側（Fontana 氏の CAL の大小文字）は、議題 145 の表の §10.1 の行に置く（重なる単位は 004・184・289・481）。
+
+## 1.581 決める側は、条が強制できないことを承認の基準にしてきたか —— 「OSD に反しない限り適合に関係しない」（Behlendorf 氏 2000）、「理事会は条の有効性に意見を述べない」（Rosen 氏 2002）、「強制できないと知りつつ字面で適合しない条を承認するのはおかしい」（Chestek 氏 2022）、「強制できない文だけで OSD に適うなら適わない」（Berkus 氏 2023）。強制できないと言われて承認された 2 つ（LBNL BSD・Open Logistics）は、問われた文を残した（2026-12-22）
+
+**方法**: §1.534 はこの型を 1 例（Berkus 氏 2024 の SADL）で 1.6 草案に当てたが、決める側の言明の並びと、言われた提出の帰結は見ていない。両 list の全期間（写し `~/osi-archive-cache`）で、census の決める側の差出人の、引用でない文を読んだ。署名は §1.578 と同じ消し方である。次の型に当たる語と、同じ文の中に条やライセンスを指す語（*section*・*clause*・*provision*・*term*・*condition*・*requirement*・*restriction*・*obligation*・*grant*・*waiver*・*covenant*・*disclaimer* とその複数形、*this license* など）を持つ通は 80 通だった。
+
+```
+\b(unenforceab\w*|not (be )?enforceable|(can't|cannot|couldn't|won't|wouldn't|will not|would not|may not|might not) (ever )?be enforced|enforceability|no legal effect|without legal effect|legally (meaningless|ineffective|void)|would not hold up|not hold up in court|(is|be|are|would be) (void|invalid|ineffective)|unlikely to be enforced|hard to enforce|difficult to enforce|impossible to enforce)\b
+```
+
+分類は通ごとに手で付けた。境界の 2 通は「そのほか」に置いた。Nelson 氏 2007-12-29（Æsthetic Permissive）の「要件が成り立たない」は、提出者の設計の制約（行数）についての文で、条の効力の判断ではない。Smith 氏 2022-09-19（Open Logistics v1.1）で型に当たった文は、提出者の返信の Outlook 形の引用で、Smith 氏自身の文は特許の条の食い違い（§1.580）である。
+
+| 分類 | 通 |
+| :-- | --: |
+| 提出されたライセンスの文そのもの（切り離しの条など。引用の印なしで貼られ、census の引用の除去を通った） | 29 |
+| 提出か議論のライセンスの条が強制できない・無効だ、という判断 | 19 |
+| 強制できることと承認の関係についての一般の言明 | 9 |
+| そのほか（法・契約の成立・クリックラップ・GPL 一般・消費者・起草の勧め。他人の文が Outlook 形の引用で census を通った 2 通を含む） | 23 |
+
+**決める側の一般の言明**（時間の順）:
+
+1. Behlendorf 氏 2000-08-20（OpenMotif の議論）: [*"Agreed; though unenforceable clauses generally have no bearing on OSD"*](rounds/2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt#L31-L31) [*"conformance by themselves, unless they specifically contravene the"*](rounds/2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt#L32-L32)。承認に注記を添えてよいとも書いた: [*"additional commentary, for instance stating that this would be an"*](rounds/2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt#L34-L34)。
+2. Rosen 氏 2002-01-20（NCSA）: [*"the OSD.  The board renders no opinion about the validity or"*](rounds/2002-01-license-discuss-ncsa-rosen-no-opinion-observed.txt#L40-L40)。§1.464 などで既に引いた。
+3. Behlendorf 氏 2002-08-06: [*"licenses that OSI has certified with unenforceable use provisions"*](rounds/2002-08-license-discuss-click-through-behlendorf-ignore-observed.txt#L73-L73)。承認済みの中に、強制できない使用の条を持つものが在ると書いた。
+4. Chestek 氏 2022-09-22（LinShare の帰属の通知の議論）: [*"the license, they would just have their fingers crossed behind their"*](rounds/2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt#L34-L34) [*"That's just silly, the OSI does not approve licenses that are facially"*](rounds/2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt#L36-L36) [*"non-compliant."*](rounds/2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt#L37-L37)
+5. Berkus 氏 2023-10-25（"Evaluating the Enforceability of a License"）: [*"complies with the OSD only by means of legal text that is unenforceable"*](rounds/2023-10-license-discuss-enforceability-berkus-osd-only-by-unenforceable-text-observed.txt#L34-L34)。§1.534 の物差しである。
+
+ほかの 4 通は、複雑さと強制できることの関係（Rosen 氏 2002-10）、Beerware は強制できないという例（Berkus 氏 2013）、強制できることを基準にする提案が出ているという報告（Villa 氏 2017）、倫理的な条が強制できないことを示す文書を求めた問い（Maffulli 氏 2024）である。
+
+5 つの言明は、互いに食い違ってはいない。強制できない条が OSD に反するなら、強制できないことは救いにならない（1・4）。OSD に適うことが強制できない文だけに頼るなら、適わない（5）。それ以外の、強制できない条は適合に関係せず、理事会は意見を述べない（1・2・3）。
+
+**強制できないと言われた提出と案（18 のライセンスか条の案・19 通）**:
+
+| ライセンス | 言われたこと | 帰結 |
+| :-- | :-- | :-- |
+| LBNL BSD（2019・遺産承認） | Smith 氏 2019-05-28: [*"With regard to the statement of approvals added to the license text, is that not an indication that without DOE approval, the license is void or revoked? That seems to create OSD 7 issues."*](rounds/2019-05-license-review-lbnl-bsd-smith-doe-approvals-void-revoked-osd-7-observed.txt#L35-L35) | 承認（BSD-3-Clause-LBNL）。SPDX の写しの 1 行目は *(subject to receipt of any required approvals from the U.S. Dept. of Energy)* を残す |
+| Open Logistics License（2022） | Smith 氏 2022-04-15: [*"3. IIRC, certain warranty disclaimers are invalid under German law, but I'm"*](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L266-L266) [*"not clear that this license addresses that particular problem."*](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L267-L267) | 承認（OLFL-1.3）。7 条は *This License is granted free of charge and thus constitutes a gift. Accordingly,*（175 行）で保証を除き、ドイツ法に合わせた形を残した |
+
+一覧に無い 16: BXAPL（2002・Rosen 氏）、OVPL（2005・Rosen 氏・書面の契約なしの権利の譲渡）、Tidepool（2013・Behlendorf 氏・患者という第三者への義務）、ARL OSL（2016・Smith 氏・放棄が効かないと思う人がいるかを問うた）、MIT の改変の案（2017・Smith 氏）、YetiForce（2018・Perens 氏・登録の要求）、GPLv3 に帰属を求める一文を足す案（2018・Rosen 氏・「幸せ」を表すことは条件として強制できない）、YATeam（2022・Nelson 氏・英訳に法的な効果が無い）、SADL（2024・Berkus 氏・AI/ML の許諾の条）、原版の表示を求める段落の案（2024・Perens 氏・商標なしでは強制が難しい）、ModelGo（2025・Piana 氏・*do no harm*）、Irrevocable MIT（2025・Smith 氏・濫用の条件は無効ではないが強制できない）、TRPL（2025・Perens 氏と Berkus 氏）、BarrerSoftware（2025・Berkus 氏）、Modified 0BSD（2026・Piana 氏）、Milenium 1.0（2026・Piana 氏 [*"Please note that the disclaimer of liability might be considered null or inapplicable under some jurisdictions (I can name two principles under which it could be invalid under Italian Law)."*](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L35-L35)）。
+
+**数**: 19 通のうち 2019 年より前は 7 通、2019〜2022 年は 3 通、2023 年以後は 9 通である。承認された 2 つは、どちらも問われた文を残して承認された。
+
+**ACD への当て**（区切り線より下）:
+
+- **OSD に適うことが、強制できない文だけに頼っていないか**（5 の物差し）: 1.6 草案の §2.1 の献呈（公有に置く行為）は、それを認めない法域では効かない。1.6 草案の §2.2 の許諾は、すべての Covered Rights をあらゆる目的に許す。1.6 草案の §2.7 は、*Each surrender, grant, permission, waiver, consent,* … *whether or not another is effective.*（273〜278 行）と、それぞれを独立に与える。OSD の求める自由は §2.2 の許諾が運ぶ。1.4 では §4.4 の *The licence in Section 4.1 is granted independently of Section 3*（242 行）が同じ働きをする。
+- **責任の否認が法域で無効になりうるか**（Piana 氏の Milenium・Smith 氏の Open Logistics の型）: 1.6 草案の §8.1 と §8.2 は *TO THE FULLEST EXTENT THE LAW PERMITS*（489 行・500 行）で始まる。§8.2 の (b) は、法が制限を許さない責任を除く。§1.579 の Chestek 氏の PUWL の指摘（この句は言わなくても真）は、この句の逆側である（`against-2.md` #337）。
+- **条件の強制**（§1.534 の SADL の行）: 1.6 草案の §4.1 は条件を課さない。強制できるかの問いが立つ条件は無い。
+
+**読み**: 決める側の言明は、20 年余りで 1 つの形に収まっている。強制できない文は、OSD に反しない限り、また OSD 適合を運ばない限り、承認を左右しない。承認された 2 つが問われた文を残したことは、これと合う。ACD の設計（許諾を献呈から独立させ、否認を法の許す限りに置き、条件を課さない）は、この形の両側に当たる。
+
+**逆側**:
+
+1. 1.6 草案の §2.6 の人格権の放棄と §2.5(c) の人格権を行使しない約束は、それを認めない法域では効かず、改変の自由と人格権の衝突を残しうる。OSD 3 の自由がそこで約束だけに頼っているなら、5 の物差しに触れる。これは束 L の L4（人格権と OSD 3）の論点で、§1.534 がドシエへ送った。承認済みの多くのライセンスも人格権を扱わず、同じ立場にある。
+2. 5 の物差しの *a majority of the world* は数え方を決めていない。献呈が効く法域と効かない法域のどちらが多数かを、こちらは測っていない。§2.2 の許諾が運ぶので、ACD はこの問いに頼らない、というのはこちらの読みである。
+3. LBNL BSD は遺産承認で、広く使われてきた古いライセンスの審査は新しい提出と基準が違いうる。Open Logistics の 7 条が強制できるかを、決める側が後で論じた通は見つからなかった。
+4. 1 と 2 は 2000〜2002 年の言明で、2022〜2023 年の 4 と 5 とは時代が違う。2 の「意見を述べない」と、5 の「強制できることと OSD 評価は切り離せない」は、向きが違うと読むこともできる。
+5. 分類の 29 通は、引用の印なしに貼られた提出の文である。census の引用の除去はこれを落とさず、Outlook 形の引用（2 通）も落とさない。そこで、決める側の判断の数は 19 通と 9 通に限った。型で拾った数なので下限である。分類の境界（Æsthetic と Open Logistics v1.1 の 2 通）は手で決めたので、置き方で 1〜2 通動く。
+6. 帰結は時間の順だけである。
+
+この節は、強制できない文が承認を止めることも、止めないことも establish しない。分かるのは、決める側の言明が上の形に収まることと、強制できないと言われて承認された 2 つが、問われた文を残したことである。
+
+**反映**: なし（本文: 1.4 の §4.4 と 1.6 草案の §2.7 が既に許諾を献呈から独立させ、§8 は法の許す限りに置き、§4.1 は条件を課さない。ドシエ: Behlendorf 氏 2000 年と Chestek 氏 2022 年の言明を `ACD-1.0.reviewer-positions.md` や objection-map に足すかは、ドシエの判断で、便で送る。逆側 1 は束 L の L4 が持つ）。

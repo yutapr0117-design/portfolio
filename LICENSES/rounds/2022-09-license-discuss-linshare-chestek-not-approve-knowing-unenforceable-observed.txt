@@ -1,0 +1,72 @@
+Source: OSI license-discuss public archive, 2022-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2022-September.txt=2026-10-24T12:29:00Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "LinShare"
+Selected-subjects: ["Does the LinShare \"attribution\" notice violate OSD?"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Thu Sep 22 15:11:15 2022
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Thu, 22 Sep 2022 11:11:15 -0400
+Subject: [License-discuss] Does the LinShare "attribution" notice
+ violate OSD?
+In-Reply-To: <87sfklluwc.fsf@ebb.org>
+References: <acf800a7-ee9b-db44-9c8e-cab0f99c5a9e@berkus.org>
+ <083001d8cc57$61434810$23c9d830$@lexpan.law>
+ <20220919202104.eze3g3ujpsy2sxvo@upsilon.cc>
+ <CAA4ffp9hoWJ07xfF7v+-cPyV1vje8u7VFSHxXAY=p2zCNzbTng@mail.gmail.com>
+ <0a7b01d8cc6e$2fdcad90$8f9608b0$@lexpan.law>
+ <CAA4ffp9Y1FiQgjqOPcNPWpYx6v8OUbtW5jKO5fEQ-kVXVmshrA@mail.gmail.com>
+ <87sfklluwc.fsf@ebb.org>
+Message-ID: <8203ce0b-8e6b-5b15-de4d-f598b05d4709@chesteklegal.com>
+
+
+On 9/20/2022 3:15 PM, Bradley M. Kuhn wrote:
+> So, to stay ?Linagora's LinShare license doesn't comply with
+> OSD? is misleading.  It*does*  comply with OSD (and AGPLv3) because Lingora
+> actually gives permission to remove all the problematic restrictions that
+> concern all of us and would (theoretically, but for AGPLv3?7?4) cause
+> OSD-non-compliance.
+So you are saying that it would be appropriate for the OSI to approve 
+the license, they would just have their fingers crossed behind their 
+back that it was with the knowledge that a provision is unenforceable? 
+That's just silly, the OSI does not approve licenses that are facially 
+non-compliant.
+
+I think you're right that no one has a claim against the party adding 
+the restriction, for example, in the situation where a party is using 
+AGPL software and their terms of use prohibit redistribution, because 
+the AGPL is not worded that way. It doesn't prohibit adding restrictions 
+(so it's not a breach of contract to add them), the only relief is to 
+remove them. Which you will do with /Neo4j/, which rejected exactly your 
+theory about removing the restriction, lurking in the background.
+
+And the OSI view on /Neo4j /is quite different from how you 
+characterized it. There were two aspects of the decision, a false 
+advertising one and a license interpretation one. OSI applauded the 
+court's conclusion that the AGPL combined with the Commons Clause could 
+not be called an open source license, which is a victory for open 
+source. But the OSI also took a strong position against the court's 
+interpretation of how the addition of the Commons Clause should have 
+been treated in a blog post titled "User beware: Modified AGPLv3 removes 
+freedoms, adds legal headaches 
+<https://blog.opensource.org/modified-agplv3-removes-freedoms-adds-legal-headaches/>," 
+a blog post that quoted and linked to the Conservancy position. Please 
+be more accurate in your reporting.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PO Box 2492
+Raleigh, NC 27602
+919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20220922/92c82643/attachment.html>
+
