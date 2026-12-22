@@ -41,6 +41,10 @@ from _lib_errata_closure import closure_matches
 
 from _lib_draft_markers import NOTICE_LEAD, clause_by_lead
 from _lib_descriptor_json import loads_descriptor
+# 記述子の 1.5 への書き換え (条の番号・除外) と再頒布注は _lib_freeze_scope へ移した (2026-12-22・予算 900/900 を下げる)。
+#   Check 451g は TEXT_REDISTRIBUTION_* をこの module の名で読むので、ここで import して名を保つ
+from _lib_freeze_scope import (TEXT_REDISTRIBUTION_NOTE, TEXT_REDISTRIBUTION_REQUIRED,  # noqa: F401 (451g が読む)
+                               TEXT_REDISTRIBUTION_TERMS, recite_1_5)
 
 if sys.version_info < (3, 10):
     sys.exit("prepare_version_freeze.py requires Python 3.10+")
@@ -275,62 +279,6 @@ def pointer(v: str, nxt: str, prev: str, date: str) -> str:
              f"kept, word for word, in LICENSES/ACD-{v}-CHANGELIST.md."),
         "",
     ])
-
-
-# 次版の記述子の textRedistribution の注 (errata E10 を閉じる鍵・§16.4 の機械可読の写し)。Check 451g が、草案の §16.4 の鍵の語を
-#   この注が落としていないかを照らす (2026-11-16・9b: 1.4 草案の §16.4 は「ACD- を含む・大文字小文字を問わない・前の Steward・
-#   折り返しは改変でない」へ動いたが、注は「ACD- で始まる」のまま残っていた —— 確定すると記述子が本文と違うことを言う)
-TEXT_REDISTRIBUTION_NOTE = (
-    "Anyone may copy and distribute the text of this Dedication verbatim. A modified text may not be distributed under a name "
-    "that contains \"Autonomous Commons Dedication\" or an identifier that contains \"ACD-\" followed by a digit, in either case "
-    "regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and "
-    "identifier. Differences of line breaking, indentation, or markup are not modifications. "
-    "Not modified texts: a translation that is identified as one and states that the English text prevails; a "
-    "re-encoding that is identified as one and leaves the words unchanged; and a new version that the Steward publishes under "
-    "a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has "
-    "borne. This restriction concerns the text of this Dedication as a document; it is not a term of the Work (section 10.7).")
-# 草案の §16.4 に在れば注にも在るべき語 (Check 451g)
-#   語は部分の分かる句の、言い換えの組にする ("contains" だけだと識別子の側を「begins with」へ戻しても通った・2026-11-16。句 1 つだと
-#   1.6 草案の §10.5 の言い換え "identifier containing" に当たらず、同じ mutation が週次の probe で SURVIVED した・2026-12-21・#10099)。
-#   組のどれかが草案に在れば組のどれかが注に要る。名前と識別子の 2 組 (REQUIRED・E10 の鍵) が草案に無ければ空の照らしとして RED
-TEXT_REDISTRIBUTION_TERMS = (("name that contains", "name containing"), ("identifier that contains", "identifier containing"),
-                             "regardless of case", ("any other name and identifier", "any name and identifier"), "version number and identifier",
-                             "a former Steward", "translation", "re-encoding", "draft identified as such", ("Differences of line breaking, indentation, or markup are not modifications", "Line breaks, indentation and markup do not count as modifications"))
-TEXT_REDISTRIBUTION_REQUIRED = TEXT_REDISTRIBUTION_TERMS[:2]
-
-
-# 1.5 の書き直し (2026-11-24・議題 15) の条の番号。記述子の key ごとに 1.5 の条を置く (1 つの旧条が複数の新条へ分かれるので、
-#   条から条への写しでは決まらない)。1.4 以前から引き継いだ key がここに無ければ descriptor() が止まる
-CLAUSES_1_5 = {
-    "reusableByAnyone": "10.3",
-    **{k: "2.2" for k in ("use", "studyAndAnalysis", "reverseEngineering", "reproduction", "modification", "distribution",
-                          "commercialUse", "computationalUse", "machineLearningTraining", "textAndDataMining",
-                          "databaseExtraction")},
-    "sublicensing": "2.4", "relicensingUnderAnyTerms": "4.3", "modelAndOutputUnencumbered": "4.1",
-    "patentUse": "2.3", "patentUseForTraining": "2.3",
-    **{k: "4.2" for k in ("attribution", "noticeRetention", "stateChanges", "sourceDisclosure", "reciprocalLicensing",
-                          "actOfAcceptance", "fieldOfUseRestriction")},
-    "tdmReservation": "3.1", "patentRetaliation": "4.1", "termination": "4.1", "trademarkGrant": "6.2",
-    "governingLawSpecified": "9.3", "textRedistribution": "10.5",
-    "noAssertionOfCoveredRights": "2.5", "noCollateralObligationByDedicator": "5.1",
-    "noAssertionOfLicensedPatentClaims": "2.5",
-    "rightAssertedByDedicator": "3.2", "recipientMustDetermineWhichParts": "3.2",
-    "warranty": "8.1", "liability": "8.2",
-}
-
-
-def recite_1_5(d: dict) -> None:
-    """記述子の clause を 1.5 の番号へ。key が一覧に無ければ止める (古い番号のまま残すと 451 が別の条を指す記述子を通しうる)。"""
-    for part in [d] + [x for x in d.values() if isinstance(x, dict)]:
-        for k, x in part.items():
-            if isinstance(x, dict) and "clause" in x:
-                if k not in CLAUSES_1_5:
-                    raise SystemExit(f"記述子の key {k} の 1.5 の条が CLAUSES_1_5 に無い")
-                x["clause"] = CLAUSES_1_5[k]
-                if k != "textRedistribution" and "Section 5.2" in x.get("note", ""):
-                    del x["note"]
-    from _lib_freeze_scope import recite_out_of_scope
-    recite_out_of_scope(d["outOfScope"])
 
 
 def descriptor(v: str, prev: str, body: str, date: str) -> str:
