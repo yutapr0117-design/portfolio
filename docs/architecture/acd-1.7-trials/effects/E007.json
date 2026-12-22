@@ -1,0 +1,10 @@
+{
+  "id": "E007",
+  "section": "1.3",
+  "question": "承継人というだけで献呈者にしない",
+  "scenario": "譲受人が従来の作品を取得するが自らは献呈通知を出していない。",
+  "expect": "§7.2による拘束と自分が新しく献呈者になることを分ける。承継だけでは後者にしない。",
+  "retain": "makes no person a Dedicator",
+  "variant": "does not make anyone a Dedicator",
+  "fault": "makes that person a Dedicator"
+}
