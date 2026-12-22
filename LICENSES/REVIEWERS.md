@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-15
+last-updated: 2026-12-22
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.5.txt (applied since 2026-12-04; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -415,11 +415,12 @@ curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
 # None of the listed names or URL prefixes appears in the licence body  → expect 0
 grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 
-# Placeholders: only §16.1's notice template, which the adopter fills in
+# Placeholders, each blank counted once, in <...> or [...] form: only
+# §16.1's notice template, which the adopter fills in
 # their own notice — the licence text itself needs no editing            → expect 1
-grep -cE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
+grep -oE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt | grep -c .
 # To see that line (the Full text field of §16.1's sample notice):
-grep -nE "<[^>]+>|\[year\]|\[name\]|YYYY" LICENSES/ACD-1.4.txt
+grep -nE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt
 
 # Section count                                                       → expect 16
 grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
