@@ -1,0 +1,10 @@
+{
+  "id": "E059",
+  "section": "4.2",
+  "question": "解散を申込みの終了事由にしない",
+  "scenario": "公開会社が清算されてから古い配布版の利用が始まった。",
+  "expect": "解散だけで申込みが消えない読みを維持する。個別の権利の満了とは別に調べる。",
+  "retain": "It survives the Dedicator's death or dissolution",
+  "variant": "It survives the death or dissolution of the Dedicator",
+  "fault": "It expires upon the Dedicator's death or dissolution"
+}
