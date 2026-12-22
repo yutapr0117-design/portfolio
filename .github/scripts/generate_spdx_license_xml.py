@@ -31,7 +31,7 @@ SPDX License List への収録が受理されると、提出者は **XML とテ�
     </SPDXLicenseCollection>
 
 ライセンス本文には `<optional>` / `<alt>` を置かず、本文をそのまま再符号化する
-方針を採る。Work に添える通知の Full text URL には `<alt>` を使う。
+方針を採る。Work に添える通知の Full text URL と、角括弧の空欄（1.6 草案から・名と日付）には `<alt>` を使う。
 SPDX の照合用タグは、別の表記を同じライセンスと識別するための規則であり、
 改変本文を頒布する許可ではない。本文の名前・識別子の下での頒布を定める
 §16.4 とは区別する（公式の matching guidelines と XML fields は設計根拠 §9）。
@@ -159,8 +159,28 @@ def _standard_header(src: str) -> str:
             out.append('      <p>Full text: <alt match=".+" name="fullTextLocation">'
                        '&lt;location of this file&gt;</alt></p>')
         else:
-            out.append(f"      <p>{escape(l)}</p>")
+            out.append(f"      <p>{_blanks_as_alt(escape(l))}</p>")
     return "\n".join(out)
+
+
+def _blanks_as_alt(escaped: str) -> str:
+    """通知の文の中の角括弧の空欄 (`[Name or pseudonym]`・`[date]`) を `<alt>` の可変部にする。
+
+    [2026-12-22] 1.6 草案の 10.1 の例の通知は、`Full text:` の欄に加えて名と日付の 2 欄を持つ。
+    `Full text:` だけを `<alt>` にしていたので、出す版を替えた日に 2 欄が固定の文として出て、
+    名と日付を埋めた実際の通知が SPDX の照合で一致しなくなる (issue 10588)。1.0〜1.5 の通知に
+    角括弧は無いので、凍結した XML の byte は変わらない。
+
+    >>> _blanks_as_alt("[Name or pseudonym] released this work on [date] under")
+    '<alt match=".+" name="nameOrPseudonym">[Name or pseudonym]</alt> released this work on <alt match=".+" name="date">[date]</alt> under'
+    >>> _blanks_as_alt("This work is released under the Autonomous Commons Dedication 1.4")
+    'This work is released under the Autonomous Commons Dedication 1.4'
+    """
+    def _one(m: re.Match) -> str:
+        words = re.findall(r"[A-Za-z0-9]+", m.group(1))
+        name = (words[0].lower() + "".join(w.capitalize() for w in words[1:])) if words else "blank"
+        return f'<alt match=".+" name="{name}">{m.group(0)}</alt>'
+    return re.sub(r"\[([^\]\n]+)\]", _one, escaped)
 
 
 # 1.0 の文は凍結された提出物なので動かさない。§6 と §9 を差と述べるのは 2026-11-04 の再検証で外した主張で、
