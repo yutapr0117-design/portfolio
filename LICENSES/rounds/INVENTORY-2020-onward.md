@@ -53,6 +53,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-02 | `license-review` | **観測（MGB 1.0 から Chestek 氏の 1 通・どの侵害の理論の下でも請求から自由でなければならない・2025-02-20）** | `2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 の再提出・Piana 氏 2025-02-24 の 1 通・7 条は OSD にも OSAID にも耐えない）** | `2025-02-license-review-mgb-piana-osd-or-osaid-scrutiny-observed.txt` |
 | 2025-02 | `license-review` | **観測（ModelGo Zero・Chestek 氏 2025-02-14・定められていない annexes は受け入れられない）** | `2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt` |
+| 2025-02 | `license-review` | **観測（ModelGo Zero License 2.0 の審査から 1 通・Berkus 氏 2025-02-14・不要だが OSD 違反とはしてこなかった）** | `2025-02-license-review-modelgo-berkus-unnecessary-not-osd-violation-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW の審査から 3 通・著作権の反訴による終了は公平か、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら」の基準だけで量らない）** | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 から Chestek 氏の 1 通・学習と content management information の除去の控訴・法の帰結を押し付けるな）** | `2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 の OpenMDW から 1 通・Fontana 氏 2026-08-15 が GPLv3 の第 3 討議草案の理由書〔FSF・2007〕の「消尽と黙示の許諾は法域で違う」の文を引いた）** | `2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt` |
@@ -422,6 +423,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・改訂版の全文と原文との語の差を求める・2025-10-30）** | `2025-10-license-review-modelgo-piana-full-set-and-word-diff-observed.txt` |
 | 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・定義語に誤解を招く名を付けない、出力を派生に含めることへの疑い・2025-10-28）** | `2025-10-license-review-modelgo-piana-misleading-defined-name-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（TERO-GL から Perens 氏の 1 通・許諾する対象は権利で保護されるものすべてと定めるのが良い・2025-10-28）** | `2025-10-license-discuss-tero-gl-perens-licensed-material-anything-legally-protected-observed.txt` |
+| 2025-10 | `license-review` | **観測（OSN-1.0 の提出への返信から 1 通・Chestek 氏 2025-10-26・不要・循環・冗長な節）** | `2025-10-license-review-osn-chestek-unnecessary-circular-redundant-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2025-01 | `license-review` | **観測（Berkeley Artistic V5 の委員会の勧告と理由書 1 通・interpretation problems with its drafting）** | `2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt` |

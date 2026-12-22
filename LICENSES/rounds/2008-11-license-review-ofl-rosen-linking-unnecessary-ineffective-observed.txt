@@ -1,0 +1,62 @@
+Source: OSI license-review public archive, 2008-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2008-November.txt=2026-11-07T05:07:11Z
+Messages: 1 selected from 51 subject-filter matches.
+Subject-filter: literal "SIL Open Font License 1.1"
+Selected-subjects: ["For approval: SIL Open Font License 1.1"]
+Senders: Lawrence Rosen
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Mon Nov 10 17:50:25 2008
+From: lrosen at rosenlaw.com (Lawrence Rosen)
+Date: Mon, 10 Nov 2008 09:50:25 -0800
+Subject: For approval: SIL Open Font License 1.1
+In-Reply-To: <49186B31.1010109@perens.com>
+References: <4910FD49.6050402@sil.org> <491125E9.4020107@perens.com> <4913C1C8.7010701@gatech.edu> <4913E115.5080107@perens.com> <49142251.2090207@gatech.edu> <491449E6.9060101@perens.com> <4914C7EA.5090106@gatech.edu> <49151575.9020500@perens.com> <49173E50.7010509@sil.org> <491746EB.7090905@perens.com> <49175C7B.3040701@sil.org> <49178BFC.1090605@perens.com> <A98013E5516A479C96D2F81526A67577@LROSENTOSHIBA> <49186B31.1010109@perens.com>
+Message-ID: <A04EDFF5D02A485BAE088733D08CF2FD@LROSENTOSHIBA>
+
+Bruce, I agree, we're agreed. :-) I just quoted your text to suggest that it
+is unnecessary and ineffective to say anything about linking of the font in
+the license itself. /Larry
+
+ 
+
+ 
+
+  _____  
+
+From: Bruce Perens [mailto:bruce at perens.com] 
+Sent: Monday, November 10, 2008 9:11 AM
+To: lrosen at rosenlaw.com
+Cc: 'License Review'
+Subject: Re: For approval: SIL Open Font License 1.1
+
+ 
+
+Lawrence Rosen wrote:
+
+
+
+Bruce Perens suggested:
+  
+
+2. When this font, or information derived from this font, is embedded in
+a document, other information in the document that is unrelated to this
+font shall not be considered to be a derivative work of this font. For
+example, embedding this font in a document does not make the text of the
+document a derivative work of this font.
+    
+
+ 
+This is audacious. Nothing you can do with a mere font will make Moby Dick
+(or any other independent copyrightable work) a derivative work of that
+font, regardless of what your license says about linking.
+
+It sounds to me as if we're agreed. Are you sure you read my text correctly?
+
+    Thanks
+
+    Bruce
+
+
