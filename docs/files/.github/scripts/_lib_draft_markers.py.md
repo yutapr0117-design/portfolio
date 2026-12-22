@@ -59,3 +59,5 @@ hits, miss = state_hits(clauses)   # clauses = {"8.4": "...", ...}
 ### For third parties / auditors
 
 一覧は機械の照合の材料で、条文の解釈ではない。
+
+- 2026-12-22: Check 468 の 468m（§16.4 の「1 識別子 = 1 固定本文」）の本体を `steward_rule_468m()` として checks_license_draft.py から無改変で移した（字下げを 1 段浅くしたほかは同じ・呼び手が advisory の予算 900 にちょうど達していた）。468m の mutation 3 本（的は草案）は移した関数で当たる。

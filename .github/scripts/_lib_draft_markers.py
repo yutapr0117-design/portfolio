@@ -154,6 +154,51 @@ def gap_losses(draft_body):
     return lost
 
 
+def steward_rule_468m(_t468):
+    """Check 468 の 468m の本体 (問題の文の一覧)。checks_license_draft.py から無改変で移した (2026-12-22・機械層・呼び手が advisory の
+    予算 900 にちょうど達し、次に 468 を触る PR が ADVISORY を足す形だった)。字下げを 1 段浅くしたほかは文を変えていない。"""
+    _bad468 = []
+    # ── 468m: §16.4 が「1 識別子 = 1 固定本文」を Steward 例外の中でも保つこと ─────────────
+    #   2026-11-01、外部 AI の敵対的レビュー (against.md #279) が、§16.4 の Steward 例外は版番号の
+    #   変更を求めておらず、Steward なら同じ識別子で別本文を出せる —— 同じ文が述べる目的
+    #   (each name and identifier ... one fixed text) と矛盾する、と指摘し、25 が
+    #   "only as a new version under a version number and identifier that no earlier text has borne"
+    #   を足して直した。凍結 (Check 453) と SPDX の stable text はこの保証に依拠するので、
+    #   短くする圧力で**黙って落ちる**のを止める (468d と同じく文言は縛らず、marker の存在だけを見る)。
+    #   2026-11-24 (1.5 の書き直し・議題 15): 目的の句 "so that each name … one fixed text" は外れ、文が
+    #   "under a version number that no earlier text published by a Steward, other than a draft identified as such, has borne." で
+    #   終わる。終わりの "." まで固定し、後ろに例外を足せないようにする。
+    _n468m, _b468m = clause_by_lead(_t468, TEXT_RULE_LEADS)
+    _s468m = " ".join(_b468m.split())
+    _lack468m = [_k for _k in ("a new version that the Steward publishes under a version number and identifier that no earlier text", "has borne.")
+                 if _k not in _s468m]
+    if _lack468m:
+        _bad468.append(f"468m: §{_n468m} から「1 識別子 = 1 固定本文」の保証が欠けている: {_lack468m} "
+                       "(Steward 例外が同じ識別子で別本文を出せる形に戻っていないか)")
+    #   **例外句の形も固定する (2026-11-02)。** 1.4 草案は 25 が自分の後継を作る手順に当てて
+    #   草案の例外を足した (PR #2205・後継の公開草案が同じ識別子を名乗るため)。2026-11-06 に
+    #   修飾語の付き先を直し、"no earlier text" と "has borne" の間へ移した。目印の存在だけを見る形では、
+    #   この例外が後から広げられても (「a draft or a corrected text」等) 黙って通る。目印の間に
+    #   置けるのは、この 1 句か何も無いかのどちらかに限る (例外を消して厳しくするのは通す)。
+    #   "has borne" の後ろも見る (5a の相互検証・2026-11-06): 間の区間だけでは、例外を後ろへ戻して広げても
+    #   正しい句の後ろに足しても通った。文の形が読めないときも黙って通さない。
+    _mx468m = re.search(r"no earlier text(.*?)has borne(.*?)\.", _s468m)
+    if not _mx468m:
+        _bad468.append(f"468m: §{_n468m} の 'no earlier text … has borne.' の形が読めない")
+    #   2026-11-09 (T47): 数える「先の本文」を Steward が公表したものに限った。違反者が先に
+    #   同じ識別子で配った改変版が Steward の番号を塞がないようにするためで、Steward 自身が同じ
+    #   識別子で別本文を出せないことは変わらない (1 識別子 = 1 固定本文は Steward の本文の間で保つ)。
+    #   2026-11-09 (T49): 譲渡のあと (§16.5・T45) の Steward が前の Steward の公表した番号を使えないよう、
+    #   "the Steward or a former Steward has published" の形も許す。
+    #   "published by a Steward" は冠詞が不定なので、前の Steward の本文も数える (2026-11-24・T49 と同じ射程)。
+    elif (_mx468m.group(1).strip(" ,") not in ("published by the Steward or a former Steward",
+                                                "published by the Steward or a former Steward, other than a draft identified as such")
+          or _mx468m.group(2).strip(" ,")):
+        _bad468.append(f"468m: 例外句が変わった: {(_mx468m.group(1) + '|' + _mx468m.group(2)).strip(' ,|')!r} "
+                       "(許すのは 'published by the Steward or a former Steward' と、その後の 'other than a draft identified as such' だけ。広げると 1 識別子 = 1 固定本文が崩れる)")
+
+    return _bad468
+
 def self_test():
     """合成本文だけで、外側の引用・曖昧な条・最後の節の境界を対照する。"""
     rule = "-" * 80
