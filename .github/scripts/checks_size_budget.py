@@ -105,6 +105,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        判断するため、間違った数値は無いより悪い。CLAUDE.md §7 の教訓「『生じないように』は
        doc/convention でなく Check で機械強制せよ」の未適用箇所。(BLOCKING)
        424b: §2 表の path の形をした行は、すべて照合の正規表現で読めること（読めない行を黙って飛ばさない・2026-11-01）。
+       424d: §2 表の「予算（上限）」「予算種別」の列が §4 BUDGET-DATA と一致すること（ADVISORY・2026-12-23・`js/apps.js` が表 650 / BUDGET-DATA 950 で食い違っていた）。
   443. **advisory 予算は hard ceiling より厳密に小さいこと** (BLOCKING): `file-size-budget.md`
        の BUDGET-DATA に登録された advisory 予算が、Check 365 の hard ceiling (1,000 行) 以上だと
        **その file には早期警告が構造的に一度も出ない** —— OK からいきなり BLOCKING へ飛ぶ。
@@ -150,7 +151,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
 import re
 import subprocess
 
-from sync_size_table import allowed_drift
+from sync_size_table import allowed_drift, table_budget_drift
 
 # ── hard ceiling とその除外集合 (Check 365 / 443 の単一ソース) ────────────────────
 # [FIX 2026-08-23] 元は Check 365 の中だけに閉じていたが、Check 443 (advisory 予算は hard
@@ -361,6 +362,18 @@ def run(ctx):
             not _dup424,
             "Check 424c: §2 表の path はすべて一意",
             f"Check 424c: §2 表に同じ path の行が複数ある: {_dup424}。1 行にまとめよ (予算列や理由が食い違い、どちらかが必ず古くなる)",
+        )
+        # 424d: §2 表の「予算（上限）」「予算種別」の列が §4 BUDGET-DATA (Check 52 が読む唯一の値) と一致 (ADVISORY・2026-12-23)。
+        #   表の予算の列は誰も照らしておらず、`js/apps.js` は表が 650 (2026-07-04 に表だけ締めた)・BUDGET-DATA が 1000 → 950
+        #   (2026-08-23) で、表を読む人には予算を超えて見え Check 52 は黙っていた。`LICENSES/ACD-1.0.review-readings.md` も 989 / 992。
+        #   直すのは `python3 .github/scripts/sync_size_table.py` (BUDGET-DATA から写す)。BLOCKING に上げるかは合議にかける。
+        _bdrift424 = table_budget_drift(_src424)
+        check(
+            not _bdrift424,
+            "Check 424d: §2 表の予算と種別の列がすべて §4 BUDGET-DATA と一致",
+            (f"Check 424d: §2 表の予算か種別が §4 BUDGET-DATA と食い違う {len(_bdrift424)} 行: {_bdrift424[:5]}"
+             " (path, 表, BUDGET-DATA)。Check 52 が読むのは BUDGET-DATA なので、表を `python3 .github/scripts/sync_size_table.py` で写す"),
+            blocking=False,
         )
         for _m424 in _rows424.finditer(_src424):
             _p424 = ROOT / _m424.group(1)
