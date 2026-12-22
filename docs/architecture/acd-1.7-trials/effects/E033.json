@@ -1,0 +1,10 @@
+{
+  "id": "E033",
+  "section": "2.2",
+  "question": "公衆伝達を複製物の引渡しに限定しない",
+  "scenario": "作品をダウンロードさせず、公開イベントの画面で配信する。",
+  "expect": "公衆伝達と配布を区別して両方を読めること。配布物の存在を前提にしない。",
+  "retain": "perform, display, broadcast, communicate to the public",
+  "variant": "perform, display, communicate to the public, broadcast",
+  "fault": "perform and display only in private"
+}
