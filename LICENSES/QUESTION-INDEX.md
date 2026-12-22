@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-18
+last-updated: 2026-12-22
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, and ACD-1.5 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **470** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **471** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -59,6 +59,7 @@ Filename links open the referenced document; the section, question and register 
 |---|---|
 | Is there any condition anywhere in this instrument? | **None on any use of the Work (§10.1, §10.4); the rules that exist concern the document, and Dedicators.** A translation distributed under the ACD name must be identified as a translation and state that the English text prevails, and a re-encoding distributed under the name must keep the words and be identified as one (§16.4) — and §10.5 says nothing in Section 16 is a condition upon Your use of the Work. A Dedicator who includes material whose contributor stated, at the time of submission, that it is not submitted under this Dedication, or material that §1.9 excludes, undertakes to identify it (§2.6; §10.1 excepts *"Your capacity as a Dedicator"*). [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md) (§16.4 row) and [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md) (§2.6 row) |
 | Why is the same protection expressed three different ways? | Deliberate, independent footings: surrender (§3), licence (§4), covenant (§5) — §8.6 gives patents a covenant that does not wait for the licences, and §12.2 does the same for moral rights. [`clause-reference.md`](ACD-1.4.clause-reference.md) |
+| What is a "holder"? Is a non-exclusive licensee one? (asked of another licence on `license-discuss`, 2026-06-21) | **ACD-1.4 uses the verb (§1.4, §1.5), never the noun, and its words do not settle whether a non-exclusive licensee who applies it passes a sublicence; we disclose that.** The owner's rights are untouched either way (§11.4). Patent claims are those the Dedicator owns or controls, and §8.5 defines *controlled*; *hold* is not defined. The 1.6 draft settles the licensee case (its Sections 2.1 and 2.2 end with the rule for a right the Dedicator has under a licence) but uses the noun *holder* four times. [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §1; [`against.md`](ACD-1.0.against-2.md) #342 |
 | What does each of the 80 clauses do? | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md) — one row per clause of ACD-1.4, the version prepared for submission. [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) is the 82-clause commentary on the text posted for discussion, in that text's numbering |
 | Didn't you say the text was finished? | **We said "zero findings" and were wrong to put it that way.** [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md) now records what the word meant and what the standard for submitting actually was. [`against.md`](ACD-1.0.against.md) #52 |
 | Are there known defects? | **Yes.** [The errata](ACD-1.0.errata.md) and [its continuation](ACD-1.0.errata-2.md) state the current total and, for each issue, the affected versions, any later repair, severity and remaining uncertainty. A repair in ACD-1.5 or in the 1.6 draft does **not** repair frozen ACD-1.4, the submission target. Defects introduced only by successors are recorded separately in [the self-audit](ACD-1.1-SELF-AUDIT.md). The errata also say why none is fixed in the frozen versions (1.0 to 1.4). ACD-1.5 was frozen on 2026-12-04 and is applied to this repository; at [its gate](ACD-1.5-GATE.md) one of two readers found that its list of changes does not state two differences in effect (errata E98 to E105). The version to be submitted remains ACD-1.4. |
