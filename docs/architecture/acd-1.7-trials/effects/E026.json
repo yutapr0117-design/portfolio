@@ -1,0 +1,10 @@
+{
+  "id": "E026",
+  "section": "2.1",
+  "question": "権利放棄を後から撤回可能に変えない",
+  "scenario": "ダウンロードが一度もないうちに献呈者が気を変えた。",
+  "expect": "条文上の放棄は利用の実績を撤回不能性の条件としていない。法域ごとの効力は別に扱う。",
+  "retain": "irrevocably surrenders all Covered Rights",
+  "variant": "surrenders all Covered Rights irrevocably",
+  "fault": "provisionally surrenders all Covered Rights"
+}
