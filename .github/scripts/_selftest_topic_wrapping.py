@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 
+from _lib_load_imports import load_time_closure
+
 SPLIT = re.compile(r"^From \S+ at \S+  \w{3} \w{3} [ \d]\d \d\d:\d\d:\d\d \d{4}\s*$", re.M)
 SOURCES = (
     ("2024-09-license-review-ai-process-maffulli-no-practice-observed.txt",
@@ -72,12 +74,12 @@ def run_case(repo, case):
         scripts.mkdir(parents=True)
         consumer = scripts / "census_decision_statements.py"
         shutil.copyfile(repo / ".github/scripts/census_decision_statements.py", consumer)
-        # consumer が module の先頭で import する同じ dir の helper (封筒の形 `_lib_mbox_envelope` ・PR 6116、取得入力の記録 `_lib_census_inputs`) も置く。
-        #   無いと threads が ImportError で終わり、対照が出力の欠落 (FileNotFoundError) として落ちる
-        # _lib_census_mail (2026-12-22・census のヘッダと本文の切り出しを移した) も census が module の先頭で import する
-        for helper in ("_lib_mbox_envelope.py", "_lib_census_inputs.py", "_lib_census_rows.py", "_lib_census_mail.py"):
-            if (repo / ".github/scripts" / helper).is_file():
-                shutil.copyfile(repo / ".github/scripts" / helper, scripts / helper)
+        # consumer が module の読み込みの時に import する同じ dir の helper (封筒の形 `_lib_mbox_envelope` ・PR 6116、取得入力の記録
+        #   `_lib_census_inputs`、行、メールの切り出し `_lib_census_mail` …) も置く。無いと threads が ImportError で終わり、対照が出力の
+        #   欠落 (FileNotFoundError) として落ちる。一覧は手で持たず、`load_time_closure` が census から数える (2026-12-22: 手で持った
+        #   一覧に新しい `_lib_census_mail.py` が無く、CI の Check 489 で赤になった・PR 11226)
+        for helper in sorted(load_time_closure({"census_decision_statements.py"}, repo / ".github/scripts") - {consumer.name}):
+            shutil.copyfile(repo / ".github/scripts" / helper, scripts / helper)
         (root / "LICENSES").mkdir()
         (root / "LICENSES/context.md").write_text(SUPPORT + "\n", encoding="utf-8")
         cache = root / "cache"

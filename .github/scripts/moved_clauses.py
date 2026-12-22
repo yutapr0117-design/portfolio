@@ -556,6 +556,7 @@ def command_selftest() -> tuple[int, list[str]]:
     """実CLIと固定の書き手を合成9.8/9.9の一時repoで試す。実在の読みや門は操作しない。"""
     import shutil
     import tempfile
+    from _lib_load_imports import load_time_closure
     repo = Path(__file__).resolve().parents[2]
     cases = [
         ("pin", ["--pin"], 0, True),
@@ -592,7 +593,9 @@ def command_selftest() -> tuple[int, list[str]]:
             scripts, lic = root / ".github/scripts", root / "LICENSES"
             scripts.mkdir(parents=True)
             lic.mkdir()
-            for name in ("moved_clauses.py", "_lib_gate_pin.py", "_lib_draft_counts.py", "_lib_errata_closure.py", "_lib_clause_map.py"):
+            # 関数の中で import する lib は名で挙げ、それらが読み込みの時に import する lib は閉包で足す (2026-12-22・PR 11226 の型)
+            named = ("moved_clauses.py", "_lib_gate_pin.py", "_lib_draft_counts.py", "_lib_errata_closure.py", "_lib_clause_map.py")
+            for name in sorted(set(named) | load_time_closure(named, repo / ".github/scripts")):
                 shutil.copy2(repo / ".github/scripts" / name, scripts / name)
             # No real draft, reading, pin or result is copied into this repository.
             prefix = "Synthetic CLI fixture\n" + "-" * 80 + "\n1. TERMS\n"

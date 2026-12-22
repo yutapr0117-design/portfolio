@@ -17,10 +17,16 @@ import subprocess
 import sys
 import tempfile
 
-# add_round と census が読む module (2026-12-03: #6116 の封筒の型と census の取得入力の記録が増えた)
-FILES = ("add_round.py", "_lib_git_guard.py", "_lib_rounds_inventory.py", "census_decision_statements.py",
-         "_lib_mbox_envelope.py", "_lib_census_inputs.py", "_lib_census_rows.py",
-         "_lib_census_mail.py")  # 2026-12-22: census のヘッダと本文の切り出しを移した先 (census が先頭で import する)
+from _lib_load_imports import load_time_closure
+
+# add_round と census と、関数の中で import する module。読み込みの時に import する lib (封筒の型・census の取得入力の記録・行・
+# メールの切り出し …) は files() が `load_time_closure` で足す —— 2026-12-22 に手で持った一覧へ新しい `_lib_census_mail.py` を
+# 足し忘れ、CI の Check 489 で赤になった (PR 11226)
+BASE = ("add_round.py", "_lib_git_guard.py", "_lib_rounds_inventory.py", "census_decision_statements.py")
+
+
+def files(repo: Path) -> tuple[str, ...]:
+    return tuple(sorted(set(BASE) | load_time_closure(BASE, repo / ".github" / "scripts")))
 MARKER = b"----- begin verbatim -----\n"
 HEADER = "| 日付 | venue | 相手 / 向き | 中身 |\n|---|---|---|---|\n"
 
@@ -91,7 +97,7 @@ def run_case(repo: Path, case) -> dict:
         rounds.mkdir(parents=True)
         (root / "docs" / "files" / "LICENSES" / "rounds").mkdir(parents=True)
         cache.mkdir()
-        for item in FILES:
+        for item in files(repo):
             shutil.copyfile(repo / ".github" / "scripts" / item, scripts / item)
         (scripts / "sync_stated_counts.py").write_text(
             "from pathlib import Path\nPath('sync-called.txt').write_text('synthetic sync completed\\n')\n",
@@ -165,7 +171,7 @@ def main() -> int:
     ap.add_argument("repo", nargs="?", type=Path, default=Path(__file__).resolve().parents[2])
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    paths = [args.repo / ".github" / "scripts" / f for f in FILES]
+    paths = [args.repo / ".github" / "scripts" / f for f in files(args.repo)]
     before = {str(p): digest(p.read_bytes()) for p in paths}
     results = [run_case(args.repo, case) for case in cases()]
     original_unchanged = before == {str(p): digest(p.read_bytes()) for p in paths}
