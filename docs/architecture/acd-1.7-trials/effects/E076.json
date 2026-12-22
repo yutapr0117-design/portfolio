@@ -1,0 +1,10 @@
+{
+  "id": "E076",
+  "section": "5.6",
+  "question": "抽出後の再利用にも別素材の権利を主張しない",
+  "scenario": "複合データベースに含まれた作品だけを別の場所に移して再利用する。",
+  "expect": "抽出段階で約束が終わることを避ける。作品に含まれないデータベースの残部は区別する。",
+  "retain": "against extraction or re-utilisation of what is the Work",
+  "variant": "against extracting or re-utilising what is the Work",
+  "fault": "against extraction but not re-utilisation of what is the Work"
+}
