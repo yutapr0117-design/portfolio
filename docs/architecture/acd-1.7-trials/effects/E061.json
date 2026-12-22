@@ -1,0 +1,10 @@
+{
+  "id": "E061",
+  "section": "4.3",
+  "question": "別条件を選べる配布に非互換な条件を含める",
+  "scenario": "改変した作品を原文と異なる条件で販売する場合を読む。",
+  "expect": "非互換性だけで再配布を禁じない。上流の許可が維持される点と§5の範囲を併せて確認する。",
+  "retain": "including terms incompatible with this Dedication",
+  "variant": "even terms incompatible with this Dedication",
+  "fault": "excluding terms incompatible with this Dedication"
+}
