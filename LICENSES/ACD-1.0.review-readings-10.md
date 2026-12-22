@@ -468,3 +468,23 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと。** 2026-08 の時点の Maffulli 氏の役。Smith 氏の規則が理事会で議論されたこと（同氏は「議論の価値がある」と書いた）。「解く向きの区別は OSD を満たす」が委員会の読みであること。§8.4 の伸びを審査者が「overreach」と読むこと。census の直しの後に残る 4 本の中身。
 
 **反映**: B10（Perens 氏の「必要が議論されてこなかった」と Chestek 氏の「著作権の外へ伸ばす」の 2 文を、逆側の材料として —— register はドシエの持ち場で、便で送る）/ なし（§1.565 の 4.2 の末文に当たる出す版の文は 1.4 の 4.3 で、この節の補いに書いた。§1.565 の本文は PR 10599 の中なので触らない）。
+
+## 1.567 February 2020 License-Review Summary（`license-review` 2020-06・7 通）—— OSI の職員の要約は、CAL の審査の 1 項を「起草の経緯への懸念があっても、今の本文に根拠が無いので承認を支持」とまとめた。元の通は Fontana 氏 2020-02-07 で、どの冊も引いていなかった。委員会の勧告は、審査の手続きへの異議を「本文の中身に関わらない」として退けた。census の盲点で候補の外だった会話（2026-12-22）
+
+**方法**: §1.566 と同じ census の URL の盲点で候補の外にあった未読の 2 本目。要約の通はアーカイブの URL を 35 本並べるので、会話の一致 140 件のほぼ全部が URL の語だった（URL を外すと 0）。`add_round.py` で 7 通を[無改変で置いた](rounds/2020-06-license-review-february-2020-summary-cal-grounding-observed.txt)。要約の項の元の通を、既に在る CAL の写し（`2019-04-license-review-cal-approval-observed-*of61.txt`）に当てた。要約は職員の文で、決定ではない。決定の側の文は、委員会の勧告（Chestek 氏・委員長・2020-02-09）と理事会の票（§1.126）に当てた。
+
+| 通 | 逐語 | ACD への当たり方 |
+| :-- | :-- | :-- |
+| 要約（Travin Keith 氏・opensource.org のアドレス・2020-06-08） | [*"Support for approval despite lingering concerns such as the potential for abuse and the earlier drafting history, due to lack of grounding in the current text."*](rounds/2020-06-license-review-february-2020-summary-cal-grounding-observed.txt#L30-L32) | 職員が 1 通をこう要約した、という記録。決定の文ではない |
+| 元の通（Richard Fontana 氏・2020-02-07・署名は Red Hat・委員長の straw poll への答え。2020-02 の時点の OSI の役は確かめていない） | [*"I have lingering concerns over this license, and the potential for abuse by Holochain or other unknown licensors, based partly on the earlier drafting history, some of Van's earlier comments on those drafts, and general suspicion of new copyleft licenses advanced specifically by narrow commercial interests. However I don't think those concerns are sufficiently grounded in the current license text such that I would recommend rejection or more protracted discussion."*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L35-L42) | **有利な前例（1 人の読み）。** 起草の経緯と licensor への疑いを持ちながら、今の本文に根拠が無いので止めない、という物差し。ACD の起草の経緯への懸念 —— AI が本文の大半を書いたこと（against #5・#319）、1.5 草案を 1 日で書き直したこと（#332）、版を重ねる速さ —— が本文に根拠を持たなければ、同じ物差しでは止める理由にならない |
+| 同じ通の続き | [*"If this license is approved, I would not recommend that anyone use it."*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L42-L43) | **逆側（同じ重さで）。** 止めないことと、使うことを勧めることは別だと同じ人が書いた。ACD は採用が本リポジトリ 1 件で（B2）、「承認されても誰も使わない」は ACD に向けられうる言い方である。承認の物差しと採用の見込みは、この前例では切り離されている |
+| 委員会の勧告（Pamela Chestek 氏・委員長・2020-02-09） | 手続きへの異議（*objections raised about the OSI … review process itself*）について [*"which are not pertinent to the substance of the license."*](rounds/2019-04-license-review-cal-approval-observed-52of61.txt#L522)（写しではアポストロフィが ? に化けているので、その語を挟まない句だけを引く） | **決定の側の文。** 勧告は、手続きへの異議を本文の中身から外した。起草の経緯への懸念を名指してはいない（理由書の 8 つの答えにその項は無い —— §1.126）。だから「起草の経緯は止める理由にならない」を委員会の規則とは書けない |
+| Chestek 氏（2020-06-08・委員長の署名） | [*"We've always posted them to the list. Many, many people don't actually read every email (shocking I know) and rely on the summary for staying up to date."*](rounds/2020-06-license-review-february-2020-summary-cal-grounding-observed.txt#L278-L280) | なし（要約の置き場所の議論。Fleming 氏が opensource.org にも載ると指した） |
+
+**読み。** 起草の経緯への懸念について、決める側の記録は 2 段に分かれる。(1) 審査の参加者の 1 人（Fontana 氏）が「今の本文に根拠が無い懸念では止めない」と書き、職員の要約がそれを承認の支持の 1 項として残した。(2) 委員会の勧告は、手続きへの異議を中身から外したが、起草の経緯を名指して扱ってはいない。ACD にとって (1) は、against #5・#319・#332 のような経緯の事実に対して、本文に根拠のある指摘に答えることで足りるという読みの支えになる。ただし (1) は 1 人の読みで、CAL は 11 か月・4 版の議論を経た後の判断だった（§1.126）。ACD の版は list で 1 日も議論されていない（against #331）。
+
+**逆側（同じ重さで）。** (1) Fontana 氏の懸念は licensor の商業上の動機で、ACD への懸念（AI の起草・一人の steward・版の速さ）とは中身が違う。「経緯の懸念」という同じ箱に入れるのは我々の当て方である。(2) 「承認されても使うことは勧めない」は、B2（採用 1 件）と組むと、審査者が「承認の益が無い」と読む材料にもなる。(3) 要約の 1 項は職員の言い換えで、元の通の *"I would not recommend that anyone use it"* を落としている。要約だけを引くと有利に寄る。
+
+**この節が establish しないこと。** 2020-02 の時点の Fontana 氏の OSI の役。委員会や理事会が起草の経緯を判断の外に置く規則を持つこと。ACD の経緯の懸念が本文に根拠を持たないこと（我々の判断で、誰も確かめていない）。
+
+**反映**: against #332（逆側の材料として、経緯の懸念と本文の根拠を分けた前例 —— register はドシエの持ち場で、便で送る）/ B2（「承認されても使うことは勧めない」の対 —— 同じく便で送る）。
