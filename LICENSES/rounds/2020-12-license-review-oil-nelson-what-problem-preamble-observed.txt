@@ -1,0 +1,50 @@
+Source: OSI license-review public archive, 2020-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2020-December.txt=2026-10-24T12:26:48Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Approval: Open Innovation License v2.0"
+Selected-subjects: ["Approval: Open Innovation License v2.0"]
+Senders: Russell Nelson
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Tue Dec 29 20:18:47 2020
+From: nelson at crynwr.com (Russell Nelson)
+Date: Tue, 29 Dec 2020 15:18:47 -0500
+Subject: [License-review] Approval: Open Innovation License v2.0
+In-Reply-To: <CAHgftsLQqgE9=Go8oMey3eoW4nKXBmwA4dAh9PdOaCOsv1wmrg@mail.gmail.com>
+References: <CAHgftsJ3c7qL4bdi0e06aqBCaUrohmMJRwydaKbbtQOkpYyAwg@mail.gmail.com>
+ <CAHgftsJ3pA=L6v-EKg9aTodDG6XR1yP0hYAaMj69Q+_HspPVpw@mail.gmail.com>
+ <058a01d6dd66$b7202c30$25608490$@lexpan.law>
+ <CAHgftsJJaHfT5G4UQ3qv4stC51W0gh3yZt=_jcQHJ-DwaTSuSQ@mail.gmail.com>
+ <05e201d6dd67$dd7dfdc0$9879f940$@lexpan.law>
+ <CAHgftsKERO3dFG1mA46zzLOWuFoo8n1EzP=_sCxy3FXu4UvU6w@mail.gmail.com>
+ <061701d6dd68$df996e40$9ecc4ac0$@lexpan.law>
+ <CAHgftsLQqgE9=Go8oMey3eoW4nKXBmwA4dAh9PdOaCOsv1wmrg@mail.gmail.com>
+Message-ID: <24a461a5-7820-2d48-3915-fa16733e2c2b@crynwr.com>
+
+On 12/28/20 5:33 PM, Andrew Nassief wrote:
+> I am still confused though in regards to the problems this license 
+> version has. The preamble states a specific company statement that is 
+> reworded in a way that requires nobody to agree with it. The rest of 
+> the license promotes free and open source code and redistribution.
+
+Then why have the preamble?
+
+What problem are you trying to solve?
+
+Maybe you don't want bad people to get your software? Sorry, but no 
+OSI-approved license is going to restrict the distribution of software 
+to bad people.
+
+Maybe you don't want people to do bad things with your software? Sorry, 
+but copyright licenses cannot restrict use. They can only restrict 
+redistribution.
+
+My fear is that the problem isn't with the terms of your license. The 
+problem is that what you want to do is against the goals of the Open 
+Source Initiative. What you want to do, we consider unethical.
+
+
+
+
