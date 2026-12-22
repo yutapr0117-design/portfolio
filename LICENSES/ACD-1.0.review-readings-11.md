@@ -283,3 +283,44 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
 **この節が establish しないこと**: ACD の reasonable が審査で問われないこと。§10.2 の外形の基準が、どの法域でも同じ結果を出すこと。EUPL の改訂が Perens 氏の通を受けたものであること。Chestek 氏の 2021 年の個人の読みが、委員会の読みであること。
 
 **反映**: 1c 種（1.7 の試作の材料 —— §10.2 の T221 の逆側に、「誰にとって」には答えていて「何に照らして」は事実の問いとして残ること、S の型の承認済みの前例 16 本、EUPL-1.0 から 1.1 への「権利を減らさない」の外の限り、S の型の Apache-2.0 の句も決める側の名の人に個人として曖昧と書かれたこと —— §10.2 の *a reasonable recipient* を、通知の置き方という外から見える事実で言い換えられるかを当てる材料）—— 本文へ送る。against #268 の行の末に、両側の 1 段で足す（ACD の 2 か所は、Chestek 氏が曖昧と書いた句と同じ型に入る・逆側は同じ通の "ok from an open source perspective" と承認済みの S の型 16 本）—— ドシエ（2026-12-22 に決めた・#11443 の後の PR）。errata は無し。
+
+## 1.578 決める側が、提出の条ごとに「何を解くのか」を問うた通（12 の提出・15 通）—— 承認された 4 のうち CeCILL 2.1 と CAL は、問われた条を残して承認された。Chestek 氏は 2019〜2026 年に 5 回この形で問うた。ACD の条ごとの「何のためか」は、日本語の逐条にしか無い（2026-12-22）
+
+**方法**: census の `conversations()` の全 28,479 通のうち、決める側の名の人の通（`is_decider` は名で照らし、在任の時期を見ない）に、目的を問う形を当てた。型は 2 段にした。狭い型は *what problem … solve / address / fix*、*what are you trying to accomplish / achieve / do / solve*、*what is the purpose / point / intent / goal of (this|that|the …)*、*why is this section … needed* である。広い型はこれに *what is the rationale / reason for*、*why do you need / want*、*what does this clause do / add*、*what is this clause for* などを足した。当てる前に、Russ Nelson 氏の署名の行（*"What Problem Are You Trying To Solve?"*）を消した。消さないと、その行だけで 4 通が入る。広い型で当たったのは 27 通・25 スレッドで、読んで次のように分けた。
+
+- 提出の条の目的を問うた通: 15 通・12 の提出（下の表）
+- ライセンス全体がなぜ要るかを問うた通: 6 通（Prabhakar 氏 2006 Broad Institute、Nelson 氏 2006 Whizbang、Piana 氏 2013、Rosen 氏 2018 libpng 2.0、Smith 氏 2021 YOS、Piana 氏 2026 Milenium）
+- 提出の外の一般の議論: 5 通（Rosen 氏 2003 の共同著作権の譲渡、Perens 氏 2005 の copy-back、Berkus 氏 2013 の起草の質と手順、Rosen 氏 2014 の再許諾、Berkus 氏 2024 の事前の審査）
+- 問いではない通: 1 通（Rosen 氏 2019 Libre Source。仮定の事実を問うたもの）
+
+| 提出 | 決める側の問い | 帰結（SPDX の承認済みの一覧・head 8ef412df、と冊の記録） |
+| :-- | :-- | :-- |
+| Wonka Public Licence（2001） | Nelson 氏 2001-11-14、本文に入れた依頼の文について: [*"If the request indeed has legal import, what problem is it solving?"*](rounds/2001-11-license-discuss-wonka-nelson-what-problem-is-it-solving-observed.txt#L36-L36) | 一覧に無い。2005-03 に Nelson 氏が引いた議事録は、BSD を勧めて戻したと記録する（`board-decisions.md` の表） |
+| RPSL（2002） | Rosen 氏 2002-08-05、8 条について: [*"Why would you need to provide any"*](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L178-L178) *warranty statement at all for the Covered Code* | 承認（RPSL-1.0） |
+| BXAPL（2002） | Rosen 氏 2002-10-27、寄与者に著作権の譲渡を求める条について: [*"their copyrights to the licensor is entirely unacceptable.  Why do you"*](rounds/2002-10-license-discuss-bxapl-rosen-not-a-contract-observed.txt#L38-L38) *need that?* | 一覧に無い |
+| Open Source Software Alliance License（2003） | Nelson 氏 2003-09-26: [*"happens when any other company does the same thing.  Why do you want"*](rounds/2003-09-license-discuss-ossa-nelson-why-discriminate-against-fsf-observed.txt#L40-L40) [*"your license to discriminate against the FSF?"*](rounds/2003-09-license-discuss-ossa-nelson-why-discriminate-against-fsf-observed.txt#L41-L41) | 一覧に無い（`board-decisions.md` は同じスレッドの Cowan 氏の「どの OSD の条にも当たらない」を読む） |
+| CeCILL V2.1（2012） | Karl Fogel 氏 2012-04-02、6.4 の条について（Phipps 氏 2012-04-06 の通に、Bayle 氏の返信を経て `>>` で引かれた形。In-Reply-To の連なりに Fogel 氏の `87vclhkdi6.fsf@floss.red-bean.com` が在る）: [*"and patent rights.  Is it necessary?"*](rounds/2012-04-to-05-license-review-cecill-2-1-observed.txt#L31-L31) … [*"other words, what is this clause for?"*](rounds/2012-04-to-05-license-review-cecill-2-1-observed.txt#L34-L34) | 承認（CECILL-2.1）。CeCILL の側の Bayle 氏は 2012-04-05 の返信（Phipps 氏の通に `>` で引かれた形）で、[*"The sentence applies to the IPR on the Software as defined by the license. It thus"*](rounds/2012-04-to-05-license-review-cecill-2-1-observed.txt#L36-L36) と、その文は商標と特許には当たらないと答えた。問われた文（*"The Licensee undertakes not to directly or indirectly infringe the"*）は、SPDX の CECILL-2.1 の本文の 342 行に残る |
+| LiLiQ-P（2015） | Simon Phipps 氏 2015-09-24: [*"1. In section 3, what is the intent of the limitation of license grant"*](rounds/2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt#L48-L48) | 承認（LiLiQ-P / R / Rplus 1.1）。SPDX の本文はフランス語なので、問われた英語の句がどうなったかは照らしていない |
+| CAL（2019） | Bruce Perens 氏 2019-04-23: [*"license need to have language to compel disclosure of that data at all?"*](rounds/2019-04-license-review-cal-approval-observed-4of61.txt#L437-L437)。Chestek 氏 2019-08-28: *distribution* について [*"was clear under copyright law, why would you need to add"*](rounds/2019-04-license-review-cal-approval-observed-34of61.txt#L738-L738)。Perens 氏 2019-12-06: [*"What is the purpose of the data terms?"*](rounds/2019-04-license-review-cal-approval-observed-38of61.txt#L731-L731)、同日 [*"It's valid to argue about questions like"*](rounds/2019-04-license-review-cal-approval-observed-39of61.txt#L334-L334) *what is the intent of the terms* | 承認（CAL-1.0）。問われたデータの条は、承認された本文に *User Data* の条（4.2.1 *No Withholding User Data* ほか）として残る |
+| Anti-IP License（2020） | Chestek 氏 2020-10-19: [*"says so in this section or not? What does that sentence add?"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-3of5.txt#L265-L265) | 一覧に無い。翌日、同氏は取り下げと法律家への相談を勧めた（`review-readings-7.md`） |
+| HOSLC-1.1（2025） | McCoy Smith 氏 2025-08-16: 特別の条件 a) について [*"doesn't really seem to be a condition at all, so"*](rounds/2025-08-license-review-hoslc-smith-point-of-including-condition-observed.txt#L28-L28) [*"I don't see what is the point of including it."*](rounds/2025-08-license-review-hoslc-smith-point-of-including-condition-observed.txt#L29-L29) | 一覧に無い |
+| MGB 1.0（2025） | Chestek 氏 2025-09-19: [*"you putting an affirmative burden on a user to figure it out? What"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L412-L412) *problem are you trying to solve with this?* | 一覧に無い。§1.576 の議事録の窓に決定は無い |
+| Linkumori（2026） | Chestek 氏 2026-06-21: [*"And what are you trying to accomplish with the complexity of the"*](rounds/2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt#L45-L45) *registered domain?* | 一覧に無い。§1.576 の議事録の窓に決定は無い |
+| PMP-SBsSL 1.1（2026） | Chestek 氏 2026-12-15: [*"What is the purpose of distinguishing source code and object code? There"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L298-L298) | 審査中（§1.543） |
+
+**数**: 12 の提出のうち、承認 4（RPSL・CeCILL 2.1・LiLiQ・CAL）、一覧に無い 7、審査中 1。承認された 4 のうち CeCILL 2.1 と CAL は、問われた条を残したまま承認された。どちらでも、提出の側がリストでその条の目的を説明していた（CeCILL は Bayle 氏の返信、CAL は 61 に分けた写しに及ぶ長い審査の中）。この形で問うた回数は Chestek 氏が 5（2019 CAL・2020 Anti-IP・2025 MGB・2026 Linkumori・2026 PMP-SBsSL）で、2019 年以後の 9 通のうち 5 を占める。
+
+**ACD の材料に当てる**: 条ごとの「何のためか」の答えは、次のように在る。
+
+- 日本語: `ACD-1.4.clause-reference.md` は [*"本書の役割 : 確定した ACD-1.4 について「この条項は何のためにあるのか」に全条項で答える"*](ACD-1.4.clause-reference.md#L11-L11)（全 16 節 80 条）。1.5 の逐条（52 条）と、1.6 草案の逐条（動かした条だけ）も在る。
+- 英語: `REVIEWERS.md` の *The new language, next to the nearest approved text*（3 行）と *From 1.0 to 1.4: selected changes and reasons*、それに `review-responses-clauses.md` と `-2`（1.0 の節ごとの想定問答）。
+- 条ごとに「何のためか」を 1 行で持つ英語の表は無い。2026-12-22 にスクリプトで数えると、英字が 9 割以上の `LICENSES/*.md` のうち、条の番号で始まる表の行を 15 以上持つ冊は 0 だった。
+- `REVIEWERS.md` の地図は、逐条が日本語であることを自分で書いたうえで、[*"If something you need is only in Japanese and matters to your review, say so on the list and it"*](REVIEWERS.md#L488-L488) [*"will be translated."*](REVIEWERS.md#L489-L489) と申し出ている。
+
+**読み**: 決める側は、提出の条の 1 つずつについて「何を解くのか」を問う。承認された提出は、その問いにリストで答えて条を残した例を持つ（CeCILL 2.1・CAL）。ACD では、その答えの元が日本語の逐条に在るので、出す版について英語にしておけば、問われた日に引ける材料が手元に在る。
+
+**逆側（同じ重さで）**: (1) 答えるのは提出の側の言葉である。承認された例でも、答えたのは提出の側がリストで書いた文だった。AI が書いた英語の表は材料にとどまり、そのまま貼れば B14（AI が大半を書いた投稿は拒否される）に当たる。(2) 英語の表は材料を長くする。材料の長さそのものが不利な事実である（`against.md` #6 *"It is long."*）。条が多いこと（1.6 草案は 55 条）は、問われる条が多いことでもある。(3) 問いのいくつかは説明を求めていない。条が在ること自体への反対である（Rosen 氏 BXAPL の *"entirely unacceptable"*、Nelson 氏 OSSAL）。目的を書いても、在るべきでないと読まれた条には答えにならない。(4) CeCILL の側の答えは、条の読みを狭めた（商標と特許には当たらない）。凍結した本文に対し、リストでの説明が本文と別の読みを足すことになりうる。ACD がそうするなら、その説明は errata か次版の本文に戻す必要がある。(5) 承認されなかった 7 の帰結を、この問いのせいとは言えない。同じ提出には、ほかの欠陥が並んでいた（Anti-IP の起草、HOSLC の提出の不備、Wonka の差の小ささ）。(6) 型で拾った数なので下限である。`is_decider` は名で照らし、問うた時の役は確かめていない。
+
+**この節が establish しないこと**: 問いに答えれば承認されること。英語の表が在れば問われないこと。Chestek 氏のいまの役（`review-responses-clauses.md` は License Committee の委員・以前の委員長と書く）。
+
+**反映**: 入口（出す版 1.7 / 1.8 の条ごとの「何のためか」を、英語で 1 条 1 行の材料にする —— 元は 1.6 草案の逐条と 1.5 の逐条。B14 の下で材料であって送る文ではないこと、長さの逆側 #6 を同じ場所に書く）—— ドシエと本文へ送る。register と errata は無し。
