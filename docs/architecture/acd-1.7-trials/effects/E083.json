@@ -1,0 +1,10 @@
+{
+  "id": "E083",
+  "section": "7.2",
+  "question": "担保の取得と行使資格を同一視しない",
+  "scenario": "融資の担保は設定されたが、担保権者が対象の権利を行使する権限を得ていない。",
+  "expect": "担保を取得しただけで行使資格の条件が満たされたものとしない。別の資格による拘束は別に読む。",
+  "retain": "if that person becomes entitled to enforce it",
+  "variant": "if that person obtains the right to enforce it",
+  "fault": "even if that person never becomes entitled to enforce it"
+}
