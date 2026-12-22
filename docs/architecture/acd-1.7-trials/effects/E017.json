@@ -1,0 +1,10 @@
+{
+  "id": "E017",
+  "section": "1.7",
+  "question": "後から得た支配を適用時の支配と区別する",
+  "scenario": "献呈時には利用許諾権限がなく、後に無償で許諾できるようになった。",
+  "expect": "後の支配も定義に入れ、付与対象の行為と侵害原因は§2.3でもう一度判定する。",
+  "retain": "or controls, when the Dedicator applies this Dedication or at any later time",
+  "variant": "or controls, when the Dedicator applies this Dedication or subsequently",
+  "fault": "or controls, only when the Dedicator applies this Dedication"
+}
