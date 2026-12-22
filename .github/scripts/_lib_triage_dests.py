@@ -18,8 +18,15 @@ import re
 from pathlib import Path
 
 TABLES = ("ACD-1.6-CODEX-REVIEW-TRIAGE.md",)
-LEDGERS = ("ACD-1.6-LEGAL-HOLES.md", "ACD-1.6-LEGAL-HOLES-REMAINING.md", "ACD-1.6-LEGAL-HOLES-CLOSED.md",
-           "ACD-1.6-LEGAL-HOLES-CLOSED-2.md")
+# 表の行き先の「1.6 草案」は、表を書いた時の 1.6 の本文を指す歴史の記録 (統合の判断・2026-12-22)。確定の後は凍結した ACD-1.6.txt
+#   (byte は確定の時の草案と同じ) へ読み替え、表の行は書き換えない。台帳は作業場の版から ledger_paths で読む (1.7 は 1.6 の 4 冊を引き継ぐ)
+DRAFT_OF_TABLE = "1.6"
+
+
+def table_draft(lic: Path) -> Path:
+    """表の「1.6 草案」の本文: 凍結した版の本文が在ればそれ、無ければ草案。"""
+    frozen = lic / f"ACD-{DRAFT_OF_TABLE}.txt"
+    return frozen if frozen.is_file() else lic / f"ACD-{DRAFT_OF_TABLE}-DRAFT.txt"
 
 
 def dest_problems(table: str, orows: set[str], lhs: set[str], against2: set[str], trials: set[str],
@@ -72,10 +79,15 @@ def triage_dest_problems(root: Path) -> tuple[int, list[str], list[str]]:
     lic = root / "LICENSES"
     read = lambda name: (lic / name).read_text(encoding="utf-8") if (lic / name).is_file() else ""
     orows = set(re.findall(r"(?m)^\| ([OJ]\d+) \|", read("ACD-1.0.objection-map.md")))
-    lhs = set(re.findall(r"(?m)^\| (LH-\d+) \|", "".join(read(x) for x in LEDGERS)))
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from _lib_legal_holes import ledger_text
+    from prepare_version_freeze import working_draft
+    lhs = set(re.findall(r"(?m)^\| (LH-\d+) \|", ledger_text(lic, working_draft().name.split("-")[1])))
     against2 = set(re.findall(r"(?m)^\| (\d+) \|", read("ACD-1.0.against-2.md")))
     trials = {p.name[:3] for p in (root / "docs/architecture/acd-1.7-trials").glob("[0-9][0-9][0-9]-*.md")}
-    secs = set(re.findall(r"(?m)^  (\d+\.\d+)\s", read("ACD-1.6-DRAFT.txt")))
+    td = table_draft(lic)
+    secs = set(re.findall(r"(?m)^  (\d+\.\d+)\s", td.read_text(encoding="utf-8") if td.is_file() else ""))
     n, bad, pending = 0, [], []
     for t in TABLES:
         a, b, c = dest_problems(read(t), orows, lhs, against2, trials, secs)

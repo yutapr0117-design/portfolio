@@ -11,7 +11,7 @@ PR ごとに道具で当てる。採掘は #9666 を手で当てて 4 点とも�
   (iii) 「参照」と書いた条 (「63 条の 2 参照」ほか) が写しに在る (日本の条は漢数字の「第六十三条の二」で当てる)。無ければ、同じ行に
         「写しの外」と印があるか。
   (iv)  行が名指す ACD の § (§7.2(b) は 7.2) が在る —— UNIQUE-READING (1.6) の行は 1.6 草案に、法域の冊 (1.0 の名で 1.0 / 1.4 の番号も
-        使う) の段は 1.0・1.4・1.5・1.6 のどれかに。行の *斜体の英語* が、名指した § の本文・名指した写し・1.4〜1.6 の本文のどれかに在る
+        使う) の段は 1.0・1.4・1.5・1.6 のどれかに。行の *斜体の英語* が、名指した § の本文・名指した写し・1.4 以降の本文のどれかに在る
         (判例名や法の語の斜体は写しに在る —— 12-21 のドシエの照らし。初版の道具は § の本文だけを見て 31 本中 25 本を誤って NG にした)。
   当てる行: 足した行のうち、見出し (#) でなく「根拠」か § を持つもの。
   重複: 根拠の法令の名と最初の条が、main の UNIQUE-READING (1.6) と LEGAL-HOLES の 4 冊の、別の行に既に在る (候補として名指す —— 外すかは人)。
@@ -42,8 +42,34 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
-LEDGERS = ("ACD-1.6-UNIQUE-READING.md", "ACD-1.6-LEGAL-HOLES.md", "ACD-1.6-LEGAL-HOLES-REMAINING.md",
-           "ACD-1.6-LEGAL-HOLES-CLOSED.md", "ACD-1.6-LEGAL-HOLES-CLOSED-2.md")
+def books_on_main(names: list[str], first_lines: dict[str, str]) -> tuple[str, list[str], list[str]]:
+    r"""(作業場の草案の名, 作業場の番号で書く冊 —— UNIQUE-READING と台帳, 凍結した版の本文 1.4 以降)。names は main の LICENSES/ の file 名、
+    first_lines は草案の名 → 1 行目。版の名を直書きしない (2026-12-22・1.7 の台帳の形 (e)・採掘: 1.7 を開いた後も 1.6 の本文に当て続け、
+    変わった語を「合う」と返す形だった)。作業場の版が自分の台帳か UNIQUE-READING を持たなければ、凍結した直前の版のものを使う (台帳の形 (i))。
+
+    >>> n = ["ACD-1.4.txt", "ACD-1.5.txt", "ACD-1.6.txt", "ACD-1.6-DRAFT.txt", "ACD-1.7-DRAFT.txt", "ACD-1.6-UNIQUE-READING.md",
+    ...      "ACD-1.6-LEGAL-HOLES.md", "ACD-1.6-LEGAL-HOLES-CLOSED.md", "ACD-1.0.txt"]
+    >>> books_on_main(n, {"ACD-1.6-DRAFT.txt": "THIS DRAFT HAS BEEN FROZEN", "ACD-1.7-DRAFT.txt": "ACD-1.7 draft"})
+    ('ACD-1.7-DRAFT.txt', ['ACD-1.6-UNIQUE-READING.md', 'ACD-1.6-LEGAL-HOLES.md', 'ACD-1.6-LEGAL-HOLES-CLOSED.md'], ['ACD-1.4.txt', 'ACD-1.5.txt', 'ACD-1.6.txt'])
+    """
+    drafts = [x for x in names if re.fullmatch(r"ACD-\d+\.\d+-DRAFT\.txt", x) and "HAS BEEN FROZEN" not in first_lines.get(x, "")]
+    if len(drafts) != 1:
+        raise SystemExit(f"作業場の草案が 1 つに定まらない: {drafts}")
+    ver = lambda x: tuple(int(v) for v in re.match(r"ACD-(\d+)\.(\d+)", x).groups())
+    wv = ver(drafts[0])
+    books = []
+    for pat in (r"ACD-{}-UNIQUE-READING\.md", r"ACD-{}-LEGAL-HOLES(?:-[\w-]+)?\.md"):
+        for v in sorted({ver(x) for x in names if re.fullmatch(pat.format(r"\d+\.\d+"), x) and ver(x) <= wv}, reverse=True)[:1]:
+            books += sorted((x for x in names if re.fullmatch(pat.format(re.escape(f"{v[0]}.{v[1]}")), x)),
+                            key=lambda x: (not x.endswith("-HOLES.md"), x))
+    texts = sorted((x for x in names if re.fullmatch(r"ACD-\d+\.\d+\.txt", x) and (1, 4) <= ver(x) < wv), key=ver)
+    return drafts[0], books, texts
+
+
+def main_books() -> tuple[str, list[str], list[str]]:
+    names = [x.removeprefix("LICENSES/") for x in git("ls-tree", "--name-only", "origin/main", "LICENSES/").split()]
+    firsts = {x: git("show", f"origin/main:LICENSES/{x}").split("\n", 1)[0] for x in names if x.endswith("-DRAFT.txt")}
+    return books_on_main(names, firsts)
 KANJI = "〇一二三四五六七八九"
 
 
@@ -117,11 +143,11 @@ def audit_line(line: str, snapshots: dict[str, str | None], clauses: dict[str, s
     >>> audit_line(ok.replace("64", "x").replace("63 条の 2 参照", "64 条参照・写しの外"), snaps, cl)
     []
     >>> audit_line(ok.replace("*exclusively license*", "*sublicense*"), snaps, cl)
-    ['(iv) *sublicense* が §7.5 の本文にも写しにも 1.4〜1.6 の本文にも無い']
+    ['(iv) *sublicense* が §7.5 の本文にも写しにも 1.4 以降の本文にも無い']
     >>> audit_line(ok.replace("§7.5", "§7.9"), snaps, cl)[0]
-    '(iv) §7.9 が 1.6 草案に無い'
+    '(iv) §7.9 が 作業場の草案に無い'
     >>> audit_line(ok.replace("§7.5", "§14.1"), snaps, cl, other={"14.1": "old"})[0]
-    '(iv) §14.1 が 1.6 草案に無い (1.0〜1.5 の番号に在る)'
+    '(iv) §14.1 が 作業場の草案に無い (1.0〜1.5 の番号に在る)'
     >>> audit_line(ok.replace("*exclusively license*", "*Newzbin*"), {"rounds/a.txt": snaps["rounds/a.txt"] + " Newzbin"}, cl)
     []
     """
@@ -146,11 +172,11 @@ def audit_line(line: str, snapshots: dict[str, str | None], clauses: dict[str, s
     secs = sorted(set(re.findall(r"§(\d+\.\d+)", line)), key=lambda s: [int(x) for x in s.split(".")])
     for s in secs:
         if s not in clauses:
-            bad.append(f"(iv) §{s} が 1.6 草案に無い" + (" (1.0〜1.5 の番号に在る)" if other and s in other else ""))
+            bad.append(f"(iv) §{s} が 作業場の草案に無い" + (" (1.0〜1.5 の番号に在る)" if other and s in other else ""))
     named_text = bare(" ".join(clauses.get(s, "") for s in secs) + " " + body + " " + corpus)
     for word in italics(line):
         if secs and named_text.strip() and not italic_found(word, named_text):
-            bad.append(f"(iv) *{word}* が §{'・§'.join(secs)} の本文にも写しにも 1.4〜1.6 の本文にも無い")
+            bad.append(f"(iv) *{word}* が §{'・§'.join(secs)} の本文にも写しにも 1.4 以降の本文にも無い")
     return bad
 
 
@@ -282,7 +308,7 @@ def audit_ledger_row(pair: dict[str, str], snapshots: dict[str, str | None], cla
     >>> audit_ledger_row({"old": old, "new": de.replace("#L2-L3", "#L3-L4"), "old_book": "R.md", "new_book": "R.md"}, {"rounds/a.txt": "x\nDer Urheber kann aber\nunentgeltlich verzichten.\nz\n"}, {"1.7": "x"})[2]
     ['(ii) 「Der Urheber kann aber」は rounds/a.txt#L3-L4 の 1 行前か後にある (link の行がずれている)']
     >>> audit_ledger_row({"old": old, "new": new.replace("| 1.7 |", "| 1.3・1.7 |"), "old_book": "R.md", "new_book": "R.md"}, snaps, {"1.7": "x"})
-    ('要読み', ['条 + (1.3・)', '一次の法源 +'], ['(iv) 条の欄の 1.3 が 1.6 草案に無い'])
+    ('要読み', ['条 + (1.3・)', '一次の法源 +'], ['(iv) 条の欄の 1.3 が 作業場の草案に無い'])
     >>> audit_ledger_row({"old": old, "new": new.replace("開いている", "閉じた"), "old_book": "R.md", "new_book": "C.md"}, snaps, {"1.7": "x"})[:2]
     ('型 B', ['一次の法源 +', '状態 + (閉じた) − (開いている)', '冊の移動 R.md → C.md'])
     """
@@ -307,7 +333,7 @@ def audit_ledger_row(pair: dict[str, str], snapshots: dict[str, str | None], cla
         if name == "条":
             for sec in re.findall(r"(?<![\d.])(\d+\.\d+)", add):
                 if sec not in clause:
-                    bad.append(f"(iv) 条の欄の {sec} が 1.6 草案に無い")
+                    bad.append(f"(iv) 条の欄の {sec} が 作業場の草案に無い")
         if name == "一次の法源" or name == "隙" or name == "案":
             for name_ in sorted(set(re.findall(r"rounds/[\w.\-]+\.txt", add))):
                 if snapshots.get(name_) is None:
@@ -337,7 +363,7 @@ def audit_ledger_row(pair: dict[str, str], snapshots: dict[str, str | None], cla
             hay = bare(" ".join(clause.get(x, "") for x in secs) + " " + texts + " " + corpus)
             for word in italics(add):
                 if not italic_found(word, hay):
-                    bad.append(f"(iv) *{word[:40]}* が条の本文にも写しにも 1.4〜1.6 の本文にも無い")
+                    bad.append(f"(iv) *{word[:40]}* が条の本文にも写しにも 1.4 以降の本文にも無い")
     if pair.get("old_book") != pair.get("new_book"):
         changes.append(f"冊の移動 {pair.get('old_book')} → {pair.get('new_book')}")
         kind = "型 B" if kind == "型 B" else "要読み"
@@ -348,9 +374,10 @@ def ledger_main(prs: list[int]) -> int:
     sys.path.insert(0, str(Path(__file__).parent))
     from moved_clauses import clauses
     git("fetch", "-q", "origin", "main")
-    draft = git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt")
+    dname, _, texts = main_books()
+    draft = git("show", f"origin/main:LICENSES/{dname}")
     clause = clauses(draft)
-    corpus = squash(" ".join(git("show", f"origin/main:LICENSES/{n}") for n in ("ACD-1.4.txt", "ACD-1.5.txt")) + " " + draft)
+    corpus = squash(" ".join(git("show", f"origin/main:LICENSES/{n}") for n in texts) + " " + draft)
     print("| PR | LH | 冊 | 種類 | 変えた欄 | 照らし |\n| :-- | :-- | :-- | :-- | :-- | :-- |")
     any_bad, reasons = False, []
     for n in prs:
@@ -402,13 +429,14 @@ def main(argv: list[str]) -> int:
     sys.path.insert(0, str(Path(__file__).parent))
     from moved_clauses import clauses
     git("fetch", "-q", "origin", "main")
-    clause = clauses(git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt"))
-    olds = [git("show", f"origin/main:LICENSES/{n}") for n in ("ACD-1.0.txt", "ACD-1.4.txt", "ACD-1.5.txt")]
+    dname, books, texts = main_books()
+    clause = clauses(git("show", f"origin/main:LICENSES/{dname}"))
+    olds = [git("show", f"origin/main:LICENSES/{n}") for n in ("ACD-1.0.txt", *texts)]
     other = {}
     for t in olds:
         other.update(clauses(t))
-    corpus = squash(" ".join(olds[1:]) + " " + git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt"))
-    ledgers = {n: git("show", f"origin/main:LICENSES/{n}") for n in LEDGERS}
+    corpus = squash(" ".join(olds[1:]) + " " + git("show", f"origin/main:LICENSES/{dname}"))
+    ledgers = {n: git("show", f"origin/main:LICENSES/{n}") for n in books}
     print("| PR | 冊 | 足した行 | (i)〜(iv) | 重複の候補 | 消す行の由来 |\n| :-- | :-- | :-- | :-- | :-- | :-- |")
     any_bad, reasons = False, []
     for n in [int(x) for x in argv]:
@@ -433,7 +461,7 @@ def main(argv: list[str]) -> int:
                     snaps[name] = t2.stdout if t2.returncode == 0 else None
                 else:
                     snaps[name] = t.stdout
-            if bk.startswith("ACD-1.6-"):
+            if bk in books:  # 作業場の番号で書く冊 (UNIQUE-READING と台帳)
                 bad += audit_line(line, snaps, clause, other, corpus)
             else:  # 法域の冊は 1.0 / 1.4 の番号でも書く: どの版の条でも在ればよい
                 bad += [b for b in audit_line(line, snaps, {**other, **clause}, None, corpus)]
