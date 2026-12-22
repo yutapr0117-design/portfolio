@@ -568,3 +568,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・Sado 氏 12-19・寄せ集めの読み）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt` |
+| 2026-12 | `license-review` | **観測（EF-Nitrogen 1.0 の提出と Chestek 氏の返信・2 通・2026-12-20〜21）** | `2026-12-license-review-ef-nitrogen-1-0-submission-chestek-archive-observed.txt` |
+| 2026-12 | `license-review` | **観測（MITNCR 1.0 の提出・1 通・2026-12-20）** | `2026-12-license-review-mitncr-1-0-submission-observed.txt` |
+| 2026-12 | `license-review` | **観測（MITNCR 1.0 の審査・3 通・2026-12-21・OSD 5 と取り下げ）** | `2026-12-license-review-mitncr-1-0-osd5-withdrawn-observed.txt` |
