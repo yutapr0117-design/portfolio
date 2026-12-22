@@ -1,0 +1,10 @@
+{
+  "id": "E084",
+  "section": "7.2",
+  "question": "死後の人格的利益を保護できる人の取得経路を限定しない",
+  "scenario": "相続人でない者に法律が死後の人格的利益の保護を委ねたと仮定する。",
+  "expect": "取得が相続以外というだけで対象者を外さない。権限自体があることは確認する。",
+  "retain": "however that entitlement arose",
+  "variant": "regardless of how that entitlement arose",
+  "fault": "only if that entitlement arose by inheritance"
+}
