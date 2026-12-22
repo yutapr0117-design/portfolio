@@ -1,0 +1,10 @@
+{
+  "id": "E043",
+  "section": "2.5",
+  "question": "他人の独立した請求を献呈者が当然に拘束しない",
+  "scenario": "素材に登場する第三者が献呈者と独立して自分の請求権を持つ。",
+  "expect": "献呈者が持つか支配するか、献呈者経由であることを区別する。全ての第三者の請求が消えるとは扱わない。",
+  "retain": "Paragraph (d) reaches only a claim that the Dedicator holds or controls",
+  "variant": "Paragraph (d) covers only a claim the Dedicator holds or controls",
+  "fault": "Paragraph (d) reaches every claim regardless of who holds or controls it"
+}
