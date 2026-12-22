@@ -1,0 +1,10 @@
+{
+  "id": "E006",
+  "section": "1.3",
+  "question": "一人の適用失敗を他の献呈者に連動させない",
+  "scenario": "権限を持たない社員甲と権限のある個人乙が同じ配布物に別々に適用する。",
+  "expect": "甲の行為が失敗しても乙の行為を独立に判定する。乙の権限を甲が保証するわけではない。",
+  "retain": "does not affect another's",
+  "variant": "leaves another's unaffected",
+  "fault": "invalidates another's"
+}
