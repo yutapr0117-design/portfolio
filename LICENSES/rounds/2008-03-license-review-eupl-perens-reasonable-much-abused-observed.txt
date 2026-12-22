@@ -1,0 +1,54 @@
+Source: OSI license-review public archive, 2008-March.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2008-March.txt=2026-11-07T05:08:03Z
+Messages: 1 selected from 46 subject-filter matches.
+Subject-filter: literal "Request for approval: EUPL (European Union Public Licence)"
+Selected-subjects: ["Request for approval: EUPL (European Union Public Licence)"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Mon Mar 17 16:41:49 2008
+From: bruce at perens.com (Bruce Perens)
+Date: Mon, 17 Mar 2008 09:41:49 -0700
+Subject: Request for approval: EUPL (European Union Public Licence)
+In-Reply-To: <428DC95699269E4691DCA0C6F3C51FF604A7EA6F@GBMK-EXCH3.eu.uis.unisys.com>
+References: <47DBEEC3.6010500@gatech.edu> <18395.63680.500387.310326@desk.crynwr.com> <47DBFDB1.70701@gatech.edu> <18396.24772.362081.746577@desk.crynwr.com> <47DC7435.8020202@gatech.edu> <18396.43006.656002.563055@desk.crynwr.com> <47DD7929.5090408@gatech.edu> <47DD89A6.1010703@perens.com> <20080317033331.GC9990@mercury.ccil.org> <47DDFFA6.9070801@perens.com> <20080317055828.GD9990@mercury.ccil.org> <47DE19A2.6040307@perens.com> <428DC95699269E4691DCA0C6F3C51FF604A7EA6F@GBMK-EXCH3.eu.uis.unisys.com>
+Message-ID: <47DE9F4D.1040605@perens.com>
+
+Schmitz, Patrice-Emmanuel wrote:
+> I hope that you will not add an 11th. "fordian" condition to OSD
+No. But my concern is that choice-of-law provisions are meant to make 
+things clear but often have the opposite effect. My company has provided 
+service to an EU project (the European Internet Accessibility 
+Observatory, just concluded) for the past three years. Our customer is a 
+university in Norway (not in the EU, but it is leader of a team of 
+universities working on an EU grant), I am in the U.S. Universities in 
+other nations are involved. The provision as it exists just adds Belgian 
+law to an already large mix.
+
+Can you explain your relationship to IDABC, please?
+
+I think that some language about future changes being required not to 
+reduce rights would be acceptable.
+
+The word "reasonable" has been much abused in the context of IPR policy: 
+most notably in the "reasonable and non-discriminatory" IPR licensing 
+policy of some standards organizations, where they never define what is 
+reasonable or non-discriminatory and thus leave the door open for any 
+amount of unreasonableness and discrimination, particularly against Open 
+Source.
+
+Regarding the address: if it is required in some places and not others, 
+the text should say something generic about compliance with information 
+required by law without having it mention specific requirements such as 
+the address.
+
+Note that a FAQ is not part of the license, a court would probably not 
+consider language in a FAQ to be binding.
+
+    Thanks
+
+    Bruce
+
+
