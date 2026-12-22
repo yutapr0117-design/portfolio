@@ -1,0 +1,10 @@
+{
+  "id": "E042",
+  "section": "2.5",
+  "question": "許可の効力を争われた利用も補充的な約束で扱う",
+  "scenario": "利用者は本文を信頼して改変したが、許諾の有効性が争われている。",
+  "expect": "許可しようとした利用も検討対象に残す。確定判決を先行条件に追加しない。",
+  "retain": "which this Dedication permits or purports to permit",
+  "variant": "which this Dedication permits or professes to permit",
+  "fault": "which a court has finally held this Dedication permits"
+}
