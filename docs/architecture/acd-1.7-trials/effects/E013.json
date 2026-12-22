@@ -1,0 +1,10 @@
+{
+  "id": "E013",
+  "section": "1.5",
+  "question": "将来認められる人格的権利も定義で扱う",
+  "scenario": "献呈後に作者に対する新しい人格的権利が認められたと仮定する。",
+  "expect": "成立が後というだけで定義から除外しない。放棄や同意の効力を当然には推定しない。",
+  "retain": "the law confers on them now or in future",
+  "variant": "the law now or later confers on them",
+  "fault": "the law confers on them only at dedication"
+}
