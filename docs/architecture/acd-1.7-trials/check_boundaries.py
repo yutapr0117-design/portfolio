@@ -23,6 +23,9 @@ sys.path.insert(0, str(ROOT / ".github" / "scripts"))
 from moved_clauses import clauses  # noqa: E402
 
 KEYS = {"id", "section", "keep", "adverse", "peer", "context"}
+# E 系 (反例検査・effects/E###.json) の fixture (2026-12-22・機械層): 同じ型の照らしを 2 本の道具に分けない (統合)。
+#   retain → keep・fault → adverse に当たる。peer は持たない。variant (比較用の別表現) は在れば受ける
+EKEYS = {"id", "section", "question", "scenario", "expect", "retain", "fault"}
 BLOCK = re.compile(r"^~~~json\n(.*?)\n~~~[ \t]*$", re.M | re.S)
 
 
@@ -51,6 +54,44 @@ def read_case(text):
     if c["section"] == c["peer"] or c["keep"] == c["adverse"]:
         raise ValueError("expected distinct clauses and an actual contrast")
     return c
+
+
+def read_effect(text):
+    """effects/E###.json を読む (全体が 1 つの JSON)。variant は任意。"""
+    c = json.loads(text, object_pairs_hook=unique)
+    if not isinstance(c, dict) or not EKEYS <= set(c) <= EKEYS | {"variant"}:
+        raise ValueError("bad effect keys")
+    if not all(isinstance(v, str) and v and v == " ".join(v.split()) for v in c.values()):
+        raise ValueError("expected nonempty, space-normalised strings")
+    if not re.fullmatch(r"E[0-9]{3}", c["id"]) or not re.fullmatch(r"[0-9]+\.[0-9]+", c["section"]):
+        raise ValueError("invalid effect ID or section")
+    phrases = [c["retain"], c["fault"]] + ([c["variant"]] if "variant" in c else [])
+    if len(set(phrases)) != len(phrases):
+        raise ValueError("expected distinct retain, variant and fault")
+    return c
+
+
+def classify_effect(c, parts):
+    """fault が条に在れば ADVERSE、retain か variant が条にちょうど 1 度在れば MATCH、どちらも無ければ REVIEW-TEXT。"""
+    segment = parts.get(c["section"], "")
+    if c["fault"] in segment:
+        return "ADVERSE"
+    if segment.count(c["retain"]) == 1 or ("variant" in c and segment.count(c["variant"]) == 1):
+        return "MATCH"
+    return "REVIEW-TEXT"
+
+
+def replay_effect(c, text):
+    """retain → fault を条の中で置き換えて ADVERSE、retain → variant で MATCH になることを確かめる。"""
+    import measure_trial as trial
+    from measure_trial_book import word_delta
+    out = {}
+    for new, expect in [(c["fault"], "ADVERSE")] + ([(c["variant"], "MATCH")] if "variant" in c else []):
+        variant, problems = trial.apply_edits(text, [{"clause": c["section"], "old": c["retain"], "new": new}])
+        if problems or classify_effect(c, clauses(variant)) != expect:
+            raise ValueError(f"control failed ({expect}): " + repr(problems))
+        out["fault words" if expect == "ADVERSE" else "variant words"] = word_delta(text, variant)
+    return out
 
 
 def classify(c, parts):
@@ -106,6 +147,24 @@ def self_test():
         except ValueError:
             continue
         raise ValueError("invalid case accepted")
+    e = dict(id="E001", section="1.1", question="q", scenario="s", expect="x",
+             retain="may sell", variant="can sell", fault="may sell only locally")
+    if read_effect(json.dumps(e)) != e:
+        raise ValueError("effect JSON round trip")
+    for a, expect in [("may sell", "MATCH"), ("can sell", "MATCH"), ("may sell only locally", "ADVERSE"),
+                      ("may sell or may sell", "REVIEW-TEXT"), ("", "REVIEW-TEXT"), ("might sell", "REVIEW-TEXT")]:
+        if classify_effect(e, {"1.1": a}) != expect:
+            raise ValueError("effect " + expect)
+    no_variant = {k: v for k, v in e.items() if k != "variant"}
+    if classify_effect(no_variant, {"1.1": "can sell"}) != "REVIEW-TEXT":
+        raise ValueError("an unregistered variant was accepted")
+    for invalid in [dict(e, id="B001"), dict(e, variant="may sell"), dict(e, peer="2.1"),
+                    {k: v for k, v in e.items() if k != "fault"}]:
+        try:
+            read_effect(json.dumps(invalid))
+        except ValueError:
+            continue
+        raise ValueError("invalid effect accepted")
     print("self-test OK")
 
 
@@ -114,6 +173,7 @@ def main():
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--replay", action="store_true")
     ap.add_argument("--expect", type=int, help="fail if the case count differs")
+    ap.add_argument("--effects", action="store_true", help="files を省いたとき effects/E###.json を読む (既定は boundaries/)")
     ap.add_argument("draft", nargs="?", type=Path)
     ap.add_argument("files", nargs="*", type=Path)
     args = ap.parse_args()
@@ -123,13 +183,26 @@ def main():
             return 0
     if args.draft is None:
         ap.error("supply the comparison draft explicitly")
-    files = args.files or sorted((HERE / "boundaries").glob("B[0-9][0-9][0-9]-*.md"))
+    files = args.files or (sorted((HERE / "effects").glob("E[0-9][0-9][0-9].json")) if args.effects
+                           else sorted((HERE / "boundaries").glob("B[0-9][0-9][0-9]-*.md")))
     if not files or (args.expect is not None and args.expect != len(files)):
         ap.error(f"found {len(files)} cases, expected {args.expect or 'one or more'}")
     text = args.draft.read_text(encoding="utf-8")
     parts = clauses(text)
     ids, pairs, counts = set(), set(), Counter()
     for p in files:
+        if p.suffix == ".json":
+            c = read_effect(p.read_text(encoding="utf-8"))
+            if c["id"] in ids or p.name != c["id"] + ".json":
+                raise ValueError(f"duplicate or misnamed effect: {p}")
+            ids.add(c["id"])
+            status = classify_effect(c, parts)
+            counts[status] += 1
+            row = {"id": c["id"], "section": c["section"], "status": status}
+            if args.replay and status == "MATCH":
+                row["control"] = replay_effect(c, text)
+            print(json.dumps(row, sort_keys=True, ensure_ascii=False))
+            continue
         c = read_case(p.read_text(encoding="utf-8"))
         pair = (c["section"], c["keep"], c["adverse"])
         if c["id"] in ids or pair in pairs or not p.name.startswith(c["id"] + "-"):
