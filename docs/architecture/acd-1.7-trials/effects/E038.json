@@ -1,0 +1,10 @@
+{
+  "id": "E038",
+  "section": "2.4",
+  "question": "許諾の始期を献呈者の適用時に置く",
+  "scenario": "公開後に成立したミラーから後日初めて入手する人を考える。",
+  "expect": "直接の許諾の基準を個々のダウンロード時点に変更しない。受領や事前行為の要否も併せて調べる。",
+  "retain": "from when the Dedicator applies this Dedication",
+  "variant": "from the time the Dedicator applies this Dedication",
+  "fault": "only from the recipient's first download"
+}
