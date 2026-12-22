@@ -1,0 +1,10 @@
+{
+  "id": "E063",
+  "section": "4.4",
+  "question": "献呈者の要望と法的な義務を区別する",
+  "scenario": "READMEが強い文言で出典を引用するよう要請している。",
+  "expect": "強い表現だけで利用条件や義務が生じることを避ける。要望を尊重する任意の行為は妨げない。",
+  "retain": "no request, preference or expectation",
+  "variant": "no preference, request or expectation",
+  "fault": "every request, preference or expectation"
+}
