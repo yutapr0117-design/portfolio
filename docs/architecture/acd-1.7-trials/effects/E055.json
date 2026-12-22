@@ -1,0 +1,10 @@
+{
+  "id": "E055",
+  "section": "4.2",
+  "question": "承諾が必要な場合の申込みを全員に開く",
+  "scenario": "非会員がミラー経由で初めて取得する。法が承諾を要求すると仮定する。",
+  "expect": "申込みを登録者だけに制限しない。元サイトでの会員登録が前提になることを避ける。",
+  "retain": "an offer to everyone that is not revocable",
+  "variant": "an irrevocable offer to everyone",
+  "fault": "an irrevocable offer to registered users only"
+}
