@@ -275,6 +275,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-03 | `license-discuss` | **観測（Chestek 氏の 1 通・license-review は本物のライセンスに限る、思考実験は license-discuss で）** | `2020-03-license-discuss-what-fits-chestek-thought-experiments-observed.txt` |
 | 2026-10-17 | Hugging Face hub-docs | **観測（ライセンスの識別子の一覧・文書の写し）** | `2026-10-17-huggingface-hub-docs-licenses-snapshot.txt` |
 | 2020-04 | `license-discuss` | **観測（Certifying MIT-0・3 通）** | `2020-04-license-discuss-certifying-mit0-observed.txt` |
+| 2020-04 | `license-review` | **観測（2019 年 12 月の審査のまとめから 1 通・Masson 氏 2020-04-28・ESA Permissive PL v2.3 の本文と FAQ の食い違い）** | `2020-04-license-review-esa-permissive-masson-summary-text-faq-conflict-observed.txt` |
 | 2025-03 | `license-review` | **観測（ModelGo の出力の通知の条項・4 通）** | `2025-03-license-review-modelgo-output-notice-observed.txt` |
 | 2025-04 | `license-review` | **観測（2025-04 の `license-review` から 1 通・legacy の承認は新しいライセンスより緩い・内部の利用への義務）** | `2025-04-license-review-wordnet-smith-legacy-less-stringent-observed.txt` |
 | 2025-04 | `license-review` | **観測（license-review 2025-04 の WordNet から 1 通・Smith 氏 2025-04-30 14:28・広告・宣伝への名の使用の制限）** | `2025-04-license-review-wordnet-smith-advertising-publicity-common-observed.txt` |
@@ -396,10 +397,12 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2023-02 | `license-discuss` | **観測（Chestek 氏の 1 通・放棄できない責任と、「法の許す限り」の句が国によっては句ごと無視されること）** | `2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt` |
 | 2023-08 | `license-review` | **観測（Smith 氏の 1 通・特許の否認は承認できない、コンテンツのライセンスを除くなら方針として決めよ）** | `2023-08-license-review-mulan-owl-smith-content-patent-observed.txt` |
 | 2023-10 | `license-discuss` | **観測（license-discuss 2023-10 の Evaluating the Enforceability から 1 通・Berkus 氏 2023-10-25・強制できない文に頼る OSD 適合は適合しない）** | `2023-10-license-discuss-enforceability-berkus-osd-only-by-unenforceable-text-observed.txt` |
+| 2023-10 | `license-review` | **観測（Zeppelin Public License の審査から 1 通・Smith 氏 2023-10-20・1 条と 3 条が互いに矛盾）** | `2023-10-license-review-zeppelin-smith-sections-mutually-contradictory-observed.txt` |
 | 2023-08 | `license-review` | **観測（license-review 2023-08 の Mulan OWL から 1 通・Chestek 氏・特許の留保は OSD 6・7・8 違反）** | `2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt` |
 | 2023-08 | `license-review` | **観測（Berkus 氏の 1 通・コンテンツのライセンスの承認の基準は未整備で、作るのは大きな作業）** | `2023-08-license-review-mulan-owl-berkus-content-criteria-observed.txt` |
 | 2023-08 | `license-review` | **観測（Mulan OWLs から Smith 氏の 1 通・CERN のライセンスはハードウェア向けで OSI はソフトウェアに限られない・2023-08-11）** | `2023-08-license-review-mulan-owl-smith-cern-hardware-not-only-software-observed.txt` |
 | 2023-08 | `license-review` | **観測（Open Constitution License・Piana 氏 2023-08-17・authenticated authorization が定められた語でない）** | `2023-08-license-review-open-constitution-piana-not-defined-term-observed.txt` |
+| 2023-08 | `license-review` | **観測（Open Constitution License v1 の提出から 1 通・Berkus 氏 2023-08-17・注記が本文の別の所と食い違う）** | `2023-08-license-review-open-constitution-berkus-callouts-contradict-observed.txt` |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（2/11 部）** | **同じスレッドの 2/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（3/11 部）** | **同じスレッドの 3/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（4/11 部）** | **同じスレッドの 4/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |

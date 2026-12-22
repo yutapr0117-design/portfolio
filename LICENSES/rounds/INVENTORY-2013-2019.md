@@ -27,6 +27,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2015-09 | `license-review` | **観測（Fontana 氏の 1 通・OSD に合っても OSI が承認するとは考えられないライセンスがある）** | `2015-09-license-review-oset-ns-fontana-inconceivable-observed.txt` |
 | 2015-09 | `license-review` | **観測（LiLiQ から Phipps 氏の 1 通・許可が前もって与えられている確かさ・助言者に尋ねる必要があれば確かではない・2015-09-24）** | `2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt` |
 | 2015-09 | `license-review` | **観測（提出の滞りから Fontana 氏の 1 通・NOSA 2.0 は複雑すぎて list の議論で審査できるか分からない・2015-09-15）** | `2015-09-license-review-outstanding-fontana-nosa-too-complex-for-list-review-observed.txt` |
+| 2015-09 | `license-review` | **観測（OSET Public License の提出のスレッドから 1 通・提出の側の Meeker 氏 2015-09-07・4 条に国家安全保障の語を足した）** | `2015-09-license-review-oset-meeker-section-4-added-national-security-observed.txt` |
 | 2014-04 | `license-discuss` | **観測（"why standard licenses" の FAQ の下書きから 4 通・承認は受け入れの床か信頼か）** | `2014-04-license-discuss-why-standard-licenses-observed.txt` |
 | 2015-05・08 | `license-discuss` | **観測（Apache の第三者ライセンス方針の 2 件名から 7 通・下流の一覧は各組織が決める、opensource.org からの返信）** | `2015-05-and-08-license-discuss-apache-third-party-policy-observed.txt` |
 | 2019-08 | `license-discuss` | **観測（"For Public Comment: The Libre Source License" から 4 通・個人の起草者に示された順序、list に出すことの適否）** | `2019-08-license-discuss-libre-source-license-observed.txt` |
@@ -97,6 +98,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-10 | `license-review` | **観測（SSPL から Perens 氏の 1 通・起草した人が名乗らず議論にも出ていない・2018-10-18）** | `2018-10-license-review-sspl-perens-who-wrote-the-license-not-identified-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL から Piana 氏の 1 通・権威への偏りを避けるため二重盲検で読むべきかと問う・2018-10-17）** | `2018-10-license-review-sspl-piana-double-blind-authority-bias-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL から Villa 氏の 1 通・主観的な「良い起草」の要件の代わりに公の過程を・2018-10-17）** | `2018-10-license-review-sspl-villa-public-process-instead-of-good-drafting-observed.txt` |
+| 2018-10 | `license-review` | **観測（SSPL v1 の審査から 1 通・Fontana 氏 2018-10-16・Aggregate の段と 13 条の衝突）** | `2018-10-license-review-sspl-fontana-aggregate-conflict-section-13-observed.txt` |
 | 2019-06 | `license-discuss` | **観測（"Copyright on APIs" から 2 通・在るか分からない権利を主張すること、名指すことが権利の拡張の例になること）** | `2019-06-license-discuss-api-copyright-claiming-rights-observed.txt` |
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL の審査で Berkus 氏が条ごとに付けた所見の 1 通・迂回を禁じる法には政府の行為の例外が要るか）** | `2019-08-license-review-cal-anti-circumvention-exemption-observed.txt` |
