@@ -1,0 +1,10 @@
+{
+  "id": "E075",
+  "section": "5.6",
+  "question": "別サービスの計算利用にも例外が及ぶことを維持する",
+  "scenario": "サービスに新しいデータを投入して自動処理し、そこから作品の一部を含んだ出力を受領する。",
+  "expect": "計算利用の一語で§5.5の例外を消さない。出力に残った作品の複製については次の文で追う。",
+  "retain": "applies even to Computational Use of that material or service",
+  "variant": "also applies to Computational Use of that material or service",
+  "fault": "never applies to Computational Use of that material or service"
+}
