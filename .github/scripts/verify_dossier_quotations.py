@@ -58,6 +58,7 @@ file と、最新の file より後の終わった月は、実行の冒頭に警
 **母数が大きすぎるときは、母数の作り方が間違っている。**
 """
 import argparse
+import bisect
 import collections
 import datetime
 import functools
@@ -324,6 +325,49 @@ def _source_segments(blob):
     return tuple(" " + source.strip() + " " for source in blob.split(" || "))
 
 
+@functools.lru_cache(maxsize=2)
+def _source_index(blob):
+    r"""source を 1 本の文字列に並べ、各 source の始まりの位置を持つ (2026-12-23・機械層)。
+
+    **なぜ**: present は引用ごとに source (約 1,800 個) を 1 つずつ find していた。Check 489 の
+    `checks_license_register_structure.py --self-test-objection-progress` は 14 秒のうち 7.5 秒がここで、
+    呼び出し 2,252 回に str.find が 418 万回だった。最初の断片を含む source だけを候補にすれば、候補の外の
+    source は元の手順でも最初の断片で止まる (find が -1) ので、結果は変わらない。境界をまたぐ偽の一致は、
+    候補にしてから元の手順で確かめ直すので誤りにならない。
+
+    >>> joined, starts = _source_index("a b || c d")
+    >>> joined, starts
+    (' a b  c d ', (0, 5))
+    """
+    segments = _source_segments(blob)
+    starts, offset = [], 0
+    for segment in segments:
+        starts.append(offset)
+        offset += len(segment)
+    return "".join(segments), tuple(starts)
+
+
+def _candidates(needle, joined, starts):
+    """needle を含みうる source の番号を昇順に 1 つずつ出す (重複なし)。1 つ見つけたら次の source の始まりから探し直す。
+    遅延して出すので、present は最初に通った source で探すのをやめる (元の手順と同じ止まり方)。
+
+    >>> joined, starts = _source_index("x y || q x y || z")
+    >>> list(_candidates(" x y ", joined, starts))
+    [0, 1]
+    >>> list(_candidates(" z ", joined, starts))
+    [2]
+    >>> list(_candidates(" y q ", joined, starts))
+    []
+    """
+    position = joined.find(needle)
+    while position >= 0:
+        index = bisect.bisect_right(starts, position) - 1
+        yield index
+        if index + 1 >= len(starts):
+            return
+        position = joined.find(needle, starts[index + 1])
+
+
 def present(quote, blob):
     """引用の全断片が、1 つの source に同じ順序・単語境界で在るかを確かめる。
 
@@ -351,12 +395,14 @@ def present(quote, blob):
     # [sic] の挿入と appropri[ate] の補完を両方扱う。ただしどの読みでも全断片を要求する。
     variants = (re.sub(r"\s*\[[^\]]*\]", "", quote), re.sub(r"[\[\]]", "", quote), quote)
     sources = _source_segments(blob)
+    joined, starts = _source_index(blob)
     for variant in variants:
         pieces = [norm(piece) for piece in re.split(r"\.{3}|…", variant)]
         pieces = [piece for piece in pieces if piece]
         if not pieces:
             continue
-        for source in sources:
+        # 最初の断片を含む source だけを確かめる (_source_index の docstring・2026-12-23)。各 source の中の手順は元のまま
+        for source in (sources[i] for i in _candidates(" " + pieces[0] + " ", joined, starts)):
             position = 0
             for piece in pieces:
                 needle = " " + piece + " "

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: LICENSES/AUDIT-LEDGER.md (結果の台帳) / LICENSES/rounds/README.md (一次資料の保存規約)
 ---
 
@@ -64,6 +64,8 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 `python3 -m doctest .github/scripts/verify_dossier_quotations.py` で、不正な4例と正しい省略・角括弧の対照を実行できる。取得物1件が月次アーカイブの全体なら、その中の差出人と年は引き続き `--attribution` で別に照合する。
 
 自己引用の候補を読む `load_self()` も、引用抽出と同じ構文で引用の部分を取り除く。内側の引用符・段落内の改行・400文字を超える引用を残すと、未確認の外部引用が、それを書いたドシエ自体を根拠に自己引用へ分類されてしまう。引用の外にある地の文は引き続き候補に残す。
+
+**速さ（2026-12-23・機械層）**: `present()` は、最初の断片を含む source だけを確かめる。source を 1 本の文字列に並べて最初の断片を探し（`_source_index`・`_candidates`）、見つかった source から元の手順で照合する。最初の断片を含まない source は元の手順でも最初の find で止まるので、判定は変わらない。境界をまたいで見つかった偽の候補は、元の手順で確かめ直すので誤りにならない。旧と新の判定の突き合わせ（同じ引数で両方を呼んで比べた）: 既定の実行 6,904 件・`DOSSIER_ALL=1` で全アーカイブの写しを照合先にした実行 6,256 件・Check 489 の `checks_license_register_structure.py --self-test-objection-progress` 2,252 件・Check 472 の側（`checks_license_entry`）1,126 件で、不一致 0。時間は順に 49.0 → 25.1 秒・225.9 → 88.5 秒・7.0 → 3.3 秒・4.2 → 1.6 秒。
 
 ## Constraints
 
