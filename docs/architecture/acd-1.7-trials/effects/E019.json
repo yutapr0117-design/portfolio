@@ -1,0 +1,10 @@
+{
+  "id": "E019",
+  "section": "1.7",
+  "question": "共有していた請求項の譲渡後の地位を保つ",
+  "scenario": "共同保有の請求項に適用し、後から保有持分をすべて譲渡する。",
+  "expect": "譲渡後も定義上の地位を維持する。承継先がどの範囲で拘束されるかは別に追う。",
+  "retain": "remains a Patent Claim after",
+  "variant": "continues to be a Patent Claim after",
+  "fault": "ceases to be a Patent Claim after"
+}
