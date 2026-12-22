@@ -1,0 +1,10 @@
+{
+  "id": "E053",
+  "section": "4.2",
+  "question": "別のライセンスを選ぶ義務を追加しない",
+  "scenario": "販売用の独自部分と原作品を結合して配布する。",
+  "expect": "販売するという理由だけで追加部分に特定のライセンスを付ける義務を課さない。他の素材自体の条件は別に読む。",
+  "retain": "license anything on any terms",
+  "variant": "license anything under any terms",
+  "fault": "license anything unless commercially distributed"
+}
