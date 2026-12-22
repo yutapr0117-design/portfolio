@@ -59,3 +59,5 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 ## 2026-09-26: 草案が無いときの挙動
 
 以前は `if ACD-1.2-DRAFT.txt exists` の中に全体があり else が無く、**草案が無いと 468 は OK も ERROR も出さずに消えていた**。版を確定して DRAFT を改名した日に、次版の検査が黙って止まる形である（`ACD-1.1-CHANGELIST.md` §0.13 は RED になると書いていた）。else で明示的に RED にし、mutation（草案 path を存在しない名前にずらす）を登録した。
+
+- 2026-12-22: 468m の本体を `_lib_draft_markers.steward_rule_468m()` へ無改変で移した（900 → 863 行・advisory の予算 900 にちょうど達していた）。468 の呼び手は `_bad468 += steward_rule_468m(_t468)` の 1 行。
