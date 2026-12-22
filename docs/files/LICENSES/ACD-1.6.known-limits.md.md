@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6.known-limits.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
-last-updated: 2026-12-23
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-DRAFT.txt
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-DRAF
 
 ## What
 
-1.6 草案が知りながら残した隙の英語の一覧。台帳の「残る」行（政策で残す・語で閉じない）を 1 行ずつ、条・LH の番号・残す理由・逆側・法の写しの名とともに並べる。§1 語数の上限で閉じない、§2 記録した決定で残す、§3 各法の層。冒頭の 2 節は、9.1 の読みの規則が各項にどう掛かるかと、§2 の読みの割れ 8 項が OSD の 10 条のどれかを左右するか（Project Tick GPL の否決理由への答え・2026-12-22・issue 10993。8 項目の §2 の項 22 —— 2.1 の名詞 *holder* —— は 2026-12-23・issue 11750 で足した）。
+1.6 草案が知りながら残した隙の英語の一覧。台帳の「残る」行（政策で残す・語で閉じない）を 1 行ずつ、条・LH の番号・残す理由・逆側・法の写しの名とともに並べる。§1 語数の上限で閉じない、§2 記録した決定で残す、§3 各法の層。冒頭の 2 節は、9.1 の読みの規則が各項にどう掛かるかと、§2 の読みの割れ 8 項が OSD の 10 条のどれかを左右するか（Project Tick GPL の否決理由への答え・2026-12-22・issue 10993。8 項目の §2 の項 22 —— 2.1 の名詞 *holder* —— は 2026-12-22・issue 11750 で足した）。
 
 ## Why
 

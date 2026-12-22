@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6.known-limits.md
 audience: OSI license-review participants, adopters, 監査人, ai
-last-updated: 2026-12-23
+last-updated: 2026-12-22
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
 ---
@@ -25,7 +25,7 @@ The items in Section 3 are left to the law; Section 9.1 cannot change what a law
 
 ## How the splits in reading bear on the Open Source Definition
 
-On 2026-02-20 the Board rejected Project Tick GPL because *"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"* (case against #268), so a reviewer can set the eight splits above (items 2, 6, 7, 8, 11, 15, 19 and 22) beside that motion. On 2026-12-22 we checked each against the ten criteria of the Definition, in our reading and not a lawyer's, to see whether either reading decides a criterion (issue 10993; item 22 was added and checked on 2026-12-23, issue 11750). The freedoms the criteria look to (redistribution, source and object form, modification and derived works, rights passing to every recipient, no discrimination) are given in Sections 2.2, 2.4, 4.1 and 4.2. Six of the eight splits lie outside those Sections; items 8 and 19 lie in Section 2.2, and on neither reading of them is a freedom the criteria ask for taken away:
+On 2026-02-20 the Board rejected Project Tick GPL because *"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"* (case against #268), so a reviewer can set the eight splits above (items 2, 6, 7, 8, 11, 15, 19 and 22) beside that motion. On 2026-12-22 we checked each against the ten criteria of the Definition, in our reading and not a lawyer's, to see whether either reading decides a criterion (issue 10993; item 22 was added and checked on 2026-12-22, issue 11750). The freedoms the criteria look to (redistribution, source and object form, modification and derived works, rights passing to every recipient, no discrimination) are given in Sections 2.2, 2.4, 4.1 and 4.2. Six of the eight splits lie outside those Sections; items 8 and 19 lie in Section 2.2, and on neither reading of them is a freedom the criteria ask for taken away:
 
 - Item 2: the words are in Sections 5.2 and 7.1. The licences of Sections 2.2 and 2.3 do not depend on a copy having been made available, and each person holds them *"directly from the Dedicator, whoever supplied Covered Material"* (Section 2.4), so what OSD 1, 3 and 7 look to is the same on either reading. What is split is the reach of the further covenant on technological measures and of the last sentence of Section 7.1; no criterion asks for either.
 - Item 6: Sections 5.4(a) and 6.2 concern trademarks and names. OSD 4 lets a licence require derived works to carry a different name, Apache-2.0 §6 grants no trademark rights, and on neither reading does this Dedication put a condition of its own on copying, changing or distributing the Work, except as Section 4.1 states.
