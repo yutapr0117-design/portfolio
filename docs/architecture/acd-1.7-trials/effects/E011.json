@@ -1,0 +1,10 @@
+{
+  "id": "E011",
+  "section": "1.5",
+  "question": "実演家も人格的権利の定義に残す",
+  "scenario": "作者と録音の実演者が別人で、実演者だけが素材を提供した。",
+  "expect": "著作者でない実演者にも該当しうる権利を定義から外さない。実際の権利の有無は個別に確認する。",
+  "retain": "rights of authors or performers",
+  "variant": "rights of performers or authors",
+  "fault": "rights of authors alone"
+}
