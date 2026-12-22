@@ -444,7 +444,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** 2026-12 の時点の Chestek 氏の役（census の名簿は決める側に数える）。EF-Carbon と EF-Helium の通が moderation で止められたこと。MITNCR の再提出の有無。EF-Nitrogen の審査の帰結。
 
-**反映**: なし（ACD の文に当たる新しい論点は無い。4.2 の末文と OSD 5 の段（`ACD-1.0.submission-osd.md` の OSD 5 の行）は名指しの除外の不在を既に書いている。B14 の「アーカイブに無い」の事象が他の提出者にも起きた点と、against-2 #319 の逆側に MITNCR の文脈を足すかは、ドシエの判断で、便で送る）。
+**反映**: B14（register の日本語と英語の行に、EF の 2 本がアーカイブに無いことと逆側の 1 段 —— ドシエ・PR 10738）/ against #319（12-22 の追記 —— 審査者が読みうる側に MITNCR の提出者の文、逆側に Chestek 氏の OSD 5・Sado 氏・翌日の取り下げ、合否は動かない —— ドシエ・PR 10738）。本文と submission-osd へは なし（ACD の文に当たる新しい論点は無い。4.2 の末文と `ACD-1.0.submission-osd.md` の OSD 5 の行は、名指しの除外の不在を既に書いている）。
 
 ## 1.566 AGPLv3 with NonCommercial Exception の議論（`license-discuss` 2026-08-03〜06・14 通）—— 委員長の McCoy Smith 氏は「OSI は既存のライセンスへの部分や追加を承認しない」と書き、Chestek 氏と Perens 氏は、ある集団を条件から**解く**向きの区別は OSD に反しないかもしれないと書いた。人を**除く**向きの MITNCR（§1.565）とは逆の向きで、どちらも ACD の文には当たらない。census の盲点で候補の外だった会話（2026-12-22）
 
