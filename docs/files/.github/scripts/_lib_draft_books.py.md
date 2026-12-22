@@ -13,7 +13,7 @@ canonical-ref: .github/scripts/checks_license_quotation.py (Check 470 の作業�
 
 ## Why
 
-`_lib_draft_counts.stale_draft_quotes` は「.txt の無い版」の 2 冊を作業版の冊として読む。1.5 の確定（2026-12-04）で両方が凍結版の冊になり、1.6 の冊は 0 冊 —— 草案の引用の照らしが空で通っていた（安全網の規律 (3)「無いと黙る gate は RED にする」・ドシエの指摘）。本文の案で、冊は空で作らず（写すと 2 冊が drift する）、最初の試作を草案に入れる PR で作る。
+`stale_draft_quotes`（この file・2026-12-22 に `_lib_draft_counts.py` から移した）は「.txt の無い版」の 2 冊を作業版の冊として読む。1.5 の確定（2026-12-04）で両方が凍結版の冊になり、1.6 の冊は 0 冊 —— 草案の引用の照らしが空で通っていた（安全網の規律 (3)「無いと黙る gate は RED にする」・ドシエの指摘）。本文の案で、冊は空で作らず（写すと 2 冊が drift する）、最初の試作を草案に入れる PR で作る。
 
 ## How (usage)
 
@@ -29,8 +29,10 @@ consistency の Check 470 の枝で回る（`draft_books_state(LICENSES)`・自�
 
 ## Change impact
 
-冊の名の形を変えたら `BOOKS` と `_lib_draft_counts.stale_draft_quotes` の glob を両方直す。
+冊の名の形を変えたら `BOOKS` と `stale_draft_quotes` の glob を両方直す（どちらもこの file に在る）。
 
 ## Audience-specific notes
 
 - 本文: 最初の試作を 1.6 草案に入れる PR で、2 冊を作る（変わった条の行だけを書き、他は凍結版の冊を指す）。作らないとこの枝が RED になる。
+
+- **2026-12-22**: `stale_draft_quotes`（Check 470 の問いの引用の枝の本体・list_open_items も使う）を `_lib_draft_counts.py`（予算 850/850）から無改変で移した。使い先の import を直した。前後で出力が同じことを、実際の木（0 件）と、1.0 の文の引用を 1 つ入れた一時の木（1 件）の両方で確かめた。

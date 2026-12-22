@@ -292,8 +292,8 @@ def run(ctx):
         #   変わると、問いが古い文を「1.4 草案は」として引いたままになる (T80・T92・T93 の後に 5 件・9b の測定)。470 は 1.0 の
         #   地図で合えば通すので鳴らない。引用の断片 (5 語以上) が草案に逐語で無く、どれかの ACD の本文と 5 語の連なりを 4 割以上
         #   共有する (= ACD の文の引用で、外の法源や発言の引用ではない) ものを数える。段落のその引用より前が旧版を名乗れば除く
-        # 本体は _lib_draft_counts.stale_draft_quotes (2026-11-20: list_open_items が帯の人へ出すために同じ数え方を使う)
-        from _lib_draft_counts import stale_draft_quotes
+        # 本体は _lib_draft_books.stale_draft_quotes (2026-11-20: list_open_items が帯の人へ出すために同じ数え方を使う)
+        from _lib_draft_books import stale_draft_quotes
         _stale470b = [f"{_f}: \"{_fr[:70]}\"" for _f, _head, _fr in stale_draft_quotes(ROOT)]
         check(
             not _stale470b,
