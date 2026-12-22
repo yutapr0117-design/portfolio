@@ -1,0 +1,87 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z), the same commit
+        as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-22 by 94cc3c, with `gh api` (raw content, ?ref=<commit>): the same 56 files between 10:10:07 and
+        10:10:28 UTC. Counted on 2026-12-22 by a script over those bytes, before 10:30 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. against-2 #342 records that Pamela Chestek asked, on another submission (license-discuss,
+2026-06-21, Linkumori, an Apache-2.0-based text), why "copyright owner" had been changed to "copyright holder", and
+whether a non-exclusive licensee is a "holder". ACD names whose copyright-side rights it reaches with the verb
+"holds" and does not define it. The question here is how the same 56 approved texts use the noun "holder" and the
+noun "owner" next to "copyright", and whether they define either. Richard Fontana's reply in the same thread
+(2026-06-22) is at rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt; it is not
+repeated here.
+
+----- begin verbatim: MIT, line 3 (the copyright line of the template) -----
+Copyright (c) <year> <copyright holders>
+----- end verbatim -----
+
+----- begin verbatim: MIT, line 16 (the disclaimer names the copyright holders) -----
+EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+----- end verbatim -----
+
+----- begin verbatim: GPL-2.0-only, line 29 (Section 0, who places the notice) -----
+0. This License applies to any program or other work which contains a notice placed by the copyright holder saying it may be distributed under the terms of this General Public License. The "Program", below, refers to any such program or work, and a "work based on the Program" means either the Program or any derivative work under copyright law: that is to say, a work containing the Program or a portion of it, either verbatim or with modifications and/or translated into another language. (Hereinafter, translation is included without limitation in the term "modification".) Each licensee is addressed as "you".
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 123 (Section 7, who may authorize further terms) -----
+Notwithstanding any other provision of this License, for material you add to a covered work, you may (if authorized by the copyright holders of that material) supplement the terms of this License with terms:
+----- end verbatim -----
+
+----- begin verbatim: Artistic-2.0, line 15 (the one text that defines the noun) -----
+     "Copyright Holder" means the individual(s) or organization(s) named in the copyright notice for the entire Package.
+----- end verbatim -----
+
+----- begin verbatim: Apache-2.0, line 11 ("Licensor", with "copyright owner" undefined) -----
+"Licensor" shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.
+----- end verbatim -----
+
+----- begin verbatim: EUPL-1.2, line 50 (Section 2, the verb "held" for the Licensor's patents) -----
+The Licensor grants to the Licensee royalty-free, non-exclusive usage rights to any patents held by the Licensor, to the
+----- end verbatim -----
+
+----- counts (script; approved texts only; H = "copyright holder(s)"; O = "copyright owner(s)"; D = a sentence of the form '"Copyright Holder" means' or '"Owner" means' defines the noun) -----
+licence                  H   O   D
+AGPL-3.0-only            11   0   0
+Apache-2.0                0   6   0
+Artistic-2.0             15   0   1
+BSD-2-Clause-Patent       8   0   0
+BSD-2-Clause              2   0   0
+BSD-3-Clause              3   0   0
+BSL-1.0                   1   0   0
+ECL-2.0                   0   6   0
+EUPL-1.2                  1   0   0
+GPL-2.0-only              4   0   0
+GPL-3.0-only             11   0   0
+LGPL-2.1-only             4   0   0
+LGPL-3.0-only            11   0   0
+LPPL-1.3c                10   0   0
+MIT-0                     2   0   0
+MIT                       2   0   0
+MulanPSL-2.0              3   1   0
+NCSA                      1   0   0
+OFL-1.1                   6   0   0
+OLDAP-2.8                 2   0   0
+QPL-1.0                   2   0   0
+RPL-1.5                   2   0   0
+UPL-1.0                   2   0   0
+Unicode-3.0               3   0   0
+W3C-20150513              5   0   0
+Xnet                      1   0   0
+TOTAL texts (of 56)      24  3   1   (H > 0, O > 0, D > 0; 1 text has both H and O)
+NEITHER (30): 0BSD, AFL-3.0, APSL-2.0, Apache-1.1, BlueOak-1.0.0, CAL-1.0, CDDL-1.0, CECILL-2.1, CPL-1.0, EFL-2.0, EPL-1.0, EPL-2.0, ISC, LiLiQ-P-1.1, MPL-1.1, MPL-2.0, MS-PL, MS-RL, NPOSL-3.0, OSET-PL-2.1, OSL-3.0, PHP-3.01, PostgreSQL, Python-2.0, SPL-1.0, Sleepycat, Unlicense, Watcom-1.0, ZPL-2.0, Zlib
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. The noun "copyright holder(s)" is in 24 of the 56 texts, among them MIT, the
+BSD texts, the GPL and LGPL family, Artistic-2.0, OFL-1.1, UPL-1.0 and W3C; "copyright owner(s)" is in 3 (Apache-2.0,
+ECL-2.0, which follows Apache-2.0, and MulanPSL-2.0, which also has "copyright holder"). Only Artistic-2.0 defines the
+noun, by the copyright notice; the others use it undefined, and Apache-2.0 does not define "copyright owner" either.
+Several texts use the undefined noun for the person whose act matters: GPL-2.0 and QPL-1.0 for who places the notice
+that applies the licence, the GPL-3.0 family for who may authorize further terms, OFL-1.1 and W3C for who releases
+the work. The counts do not show how a non-exclusive licensee is read under any of them; that is the question
+Chestek asked and nobody in the thread answered. ACD uses the verb "holds" to set the reach of its grant, which is
+a heavier use than naming a party in a disclaimer. The 56 texts are not every OSI-approved licence.
