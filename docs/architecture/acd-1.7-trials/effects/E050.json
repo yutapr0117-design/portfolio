@@ -1,0 +1,10 @@
+{
+  "id": "E050",
+  "section": "3.2",
+  "question": "生成部分の識別を利用者の作業条件にしない",
+  "scenario": "人の編集と自動生成が混在して元の履歴が残っていないコードを配布する。",
+  "expect": "処理履歴の完全な再構成を利用の前提にしない。第三者素材の調査とは切り分ける。",
+  "retain": "You need not determine which parts of the Work",
+  "variant": "A person or automated system need not determine which parts of the Work",
+  "fault": "Only university researchers need not determine which parts of the Work"
+}
