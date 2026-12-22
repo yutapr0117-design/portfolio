@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -28,6 +28,48 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > | ACD-1.0 said §9.2 *"adds nothing to Your existing freedom and takes nothing away"* | §9.2 *"adds nothing to Your existing freedom as to that right"*、*"Where a right that this Dedication reaches subsists … this Dedication applies to it"* |
 > | ACD-1.0 said §2.2 *"irrevocable"* | §2.2 *"This Dedication is made irrevocably."* |
 > | ACD-1.0 said §6.3 *"whether by the Dedicator or by another person"* の留保を *"withdraws it and disclaims reliance on it, to the fullest extent the Dedicator is able"*（本書は他者の留保を「否認できない」と書いていた —— 誤り・直した） | §6.3 撤回はできないが、*"the disclaimer of reliance is given in every case"* |
+
+---
+
+### §1 DEFINITIONS（2026-12-22 追加）
+
+**Q. ACD-1.4 は権利の主体を *hold* で書く（§1.4 *"holds or may hold Covered Rights"*、§1.5 *"every right that the Dedicator holds or may come to hold"*）。「holder」とは何か。非独占のライセンシーは holder か。**（`against-2.md` #342・2026-12-22・issue 10984）
+
+問いの元は Pamela Chestek 氏（License Committee の委員・以前の委員長）が別の提出（`license-discuss` 2026-06-21、*Linkumori Free License, Version 1.0*）へ書いた起草の一般の指摘で、ACD についての文ではない。逐語は、この写し（Chestek 氏の 2026-06-23 の通）が入れ子で引用する Richard Fontana 氏の 2026-06-22 の返信の中に残る（そこでの引用の頭は *"On Mon, Jun 22, 2026 at 12:35 AM"* —— 米国の西部の時刻では 06-21 の夜にあたり、#342 の日付はそれに従う）—— [*"What is the reason for changing "copyright owner" to "copyright holder"? I don't know what a "holder" is but I do know what an "owner" is. Is a non-exclusive licensee a "holder"?"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L641-L644)、続けて [*"And you haven't changed it consistently throughout, which means you're creating an argument that there is some difference between a "copyright holder" and a "copyright owner.""*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L644-L646)。審査で同じ委員が ACD に同じ問いを当てうるので、先に答えの材料を置く。
+
+> **English (ACD-1.4, with the 1.6 draft where it differs):**
+>
+> ACD-1.4 never uses *holder* as a noun. It uses the verb, in the definitions of
+> Dedicator (§1.4) and Covered Rights (§1.5), and on the patent side it says
+> *"owned or controlled by the Dedicator"* (§8.1). Two answers follow.
+>
+> First, on any reading the true owner loses nothing: ACD-1.4 §11.4 grants no
+> permission *"under any right held by a person other than the Dedicator"*, so a
+> recipient never gets more than the owner permitted.
+>
+> Second, whether a non-exclusive licensee who applies ACD-1.4 passes anything
+> is not settled by the words of 1.4. On one reading the recipient receives a
+> sublicence of what that licensee may grant; on the other, nothing from that
+> person. I disclose that rather than argue it away (`against-2.md` #342). The
+> 1.6 draft settles it: its Section 2.2 ends *"As to a Covered Right the
+> Dedicator has under a licence, the licence in Section 2.2 reaches only what
+> … the Dedicator may grant without breaching an obligation to, or incurring a
+> payment to, another person"*, and its Section 2.1 says *"Neither reaches a
+> right the Dedicator has under a licence"*. So in that draft a licensee is
+> treated as having a right in the Work, and what passes is limited to what it
+> may grant without breach.
+>
+> On the second half of the question, inconsistency: ACD uses two verbs on
+> purpose. Copyright-side rights are those the Dedicator *holds*; patent claims
+> are those it owns or *controls*, and ACD-1.4 defines *controlled* (§8.5;
+> Section 1.7 in the 1.6 draft). The difference between the two is meant, and
+> the definitions state it. What neither version defines is *hold* itself.
+
+**有利な材料（決める側の文）**: 同じスレッドで翌日、Fontana 氏（`against-2.md` #355 が委員会の前の委員長と書く人）が答えた —— [*"it seems "copyright holder" is a fairly widely used alternative to "copyright owner" (the terms seem to be synonymous when looking at evidence of existing use) including in some governmental materials."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L650-L653)、FOSS の文書では *holder* の方が好まれるという観察も書く（L653〜L657）。委員の 1 人は *holder* を *owner* と同義の通用語として読んでいる —— 2 人の読みが割れた記録で、帰結（決定）ではない。この返信は `against-2.md` #342 の行がまだ引いていない（#342 の行は PR 10978 の載せ直しを待つので、この回は触らない。次の回の持ち越し）。
+
+**不利な材料・逆側**: (1) Fontana 氏の同じ通は、提出者がこの指摘を受けて文を一貫して *"copyright owner"* へ直したと書く（L648〜L650 *"the submitter has apparently revised the license to consistently use "copyright owner""*）—— 問われた側は語を替えた。ACD は替えていない。(2) Chestek 氏の後半の指摘（一貫しない語は違いの議論を生む）は、ACD の *hold* と *own/control* の 2 つの動詞にそのまま当たる。上の英文は「違いは意図したもの」と答え、特許の側の *controlled* は 1.4 も §8.5 で定義する（1.6 草案は Section 1.7）。ただし *hold* そのものはどの版も定義しない —— Chestek 氏の前半の問いは、定義の無い側の語に当たる。(3) **1.6 草案は名詞の *holder* を 4 回使う**（1.4 は 0 回 —— 空白区切りで数えた・2026-12-22）: Section 2.1 *"if surrender would pass that share to another holder"* と *"until every other holder of that right has applied this Dedication to its share"*、Section 5.2 *"a holder of a right in it"*、Section 10.6 *"the last assignee of that role from its holder"*。上の英文が言うとおり 1.6 草案の Section 2.2 は「ライセンスの下で持つ Covered Right」を認めるので、草案自身の語では非独占のライセンシーも「right を持つ者」に当たる。すると Section 2.1 の *"every other holder of that right"* が共有者だけを言うのか、その権利の下のライセンシーまで言うのかは語だけでは決まらない（我々の読み）。広く読めば、共有の持分の除外が終わる時が遅れる。文脈（法が持分を移す先は他の共有者 —— 台帳 LH-68・LH-108）は共有者を指し、Section 2.2 の許諾は除外の間も立つ（LH-108 の「実害は公有にする目的が果たせないことだけ」）ので、受け手の側の実害は小さい。これは 1.6 草案の文で、出す版 1.4 には無い。1.6 の本文は門の読みのために動かさない（`ACD-1.6.known-limits.md` §2 の項 21 と同じ扱い）ので、1.7 の作業場の候補として本文の役と台帳へ渡す（issue 10984 の持ち越し）。
+
+**合否**: 審査者が *holder* を問えば、1.4 については #342 の開示と §11.4、1.6 草案については Section 2.2 と 2.1 の末文を指し、Fontana 氏の同義の読みを決める側の材料として添える。(3) の Section 2.1 の名詞は、台帳の行になるまで開いている。問われないことは合格に数えない。
 
 ---
 
