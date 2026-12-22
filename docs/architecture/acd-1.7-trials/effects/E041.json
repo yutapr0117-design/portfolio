@@ -1,0 +1,10 @@
+{
+  "id": "E041",
+  "section": "2.5",
+  "question": "本人が所有する請求項に協力例外を与えない",
+  "scenario": "献呈者が行使権限と所有権の双方を持つ。第三者から協力を求められた。",
+  "expect": "所有していない他人の請求項に関する協力の例外を、自分の請求項に転用しない。",
+  "retain": "entitled to enforce, but does not own",
+  "variant": "entitled to enforce without owning it",
+  "fault": "entitled to enforce and owns"
+}
