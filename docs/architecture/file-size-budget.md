@@ -117,6 +117,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `LICENSES/rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt` | 886 | 900 | `advisory` | **GPLv3 と LGPLv3 を OSI へ出した通の写し**（Chris DiBona 氏 2007-06-29・license-discuss・GPLv3 の最終の本文を転送で含む）。受領文は 1 通を無改変で置く決まりなので切らない。**2026-12-04 に 886 行で Check 454（>800 行は登録必須）に当たったので登録した**（採掘・1.6 の試作 T215 の前例）。写しは足しも削りもしない file なので行数は動かず、advisory はいまの値の 2% 弱の余りに置いた |
 | `LICENSES/rounds/2026-12-license-review-mitncr-1-0-submission-observed.txt` | 833 | 850 | `advisory` | **MITNCR 1.0 の提出の通の写し**（提出者 2026-12-20・license-review・提案の全文を含む）。受領文は 1 通を無改変で置く決まりなので切らない。**2026-12-22 に 833 行で Check 454（>800 行は登録必須）に当たるので、置く PR で登録した**（採掘・§1.565・DiBona の写しの前例）。写しは行数が動かないので、advisory はいまの値の 2% の余りに置いた |
 | `LICENSES/rounds/2026-01-license-review-project-tick-v2-chestek-30-days-hard-no-observed.txt` | 987 | 995 | `advisory` | **段 6b の唯一の出典の通の写し**（Pamela Chestek 氏 2026-01-23・license-review・Project Tick v2 の提出の全文を引用で含む）。受領文は 1 通を無改変で置く決まりなので切らない。**2026-12-22 に 987 行で Check 454（>800 行は登録必須）に当たったので登録した**（採掘・DiBona の写しの前例に倣う）。写しは行数が動かないが、advisory の上限は 995 に置いた（987 の 2% の余りは Check 365 の 1,000 を越え、Check 443 は advisory を 1,000 未満に求めるので） |
+| `LICENSES/rounds/2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt` | 964 | 985 | `advisory` | **AGPLv3 with NonCommercial Exception の議論の写し**（license-discuss 2026-08-03〜06・14 通・提案の全文を含む）。受領文は無改変で置く決まりなので切らない。**2026-12-22 に 964 行で Check 454（>800 行は登録必須）に当たるので、置く PR で登録した**（採掘・§1.566・DiBona の写しの前例）。写しは行数が動かないので、advisory はいまの値の 2% の余りに置いた |
 | `LICENSES/AUDIT-LEDGER.md` | 652 | 900 | `advisory` | 手で回す道具（引用照合・アーカイブ全数調査・文長測定など）を回した結果の台帳。**回すたびに 1 節伸びる追記型**なので、900 で早期警告し、1,000 の手前で古い節を archive へ分ける |
 | `LICENSES/AUDIT-LEDGER-ARCHIVE.md` | 298 | 900 | `advisory` | **`AUDIT-LEDGER.md` から退避した日付つきの回**（2026-09-27 / 09-27〜28 / 10-10）。**2026-11-01 に本台帳が 898 行（advisory の 2 行手前）に達したので先回りで分けた**。本文は無改変で移しており、新しい回は本台帳へ足す |
 | `LICENSES/ACD-1.4-CLARITY-TRIAL.md` | 884 | 900 | `advisory` | **1.4 草案の明瞭性の試作の記録**（Before / After・反例・比較）。試作の族ごとに節が増えるので、1,000 行の前に鳴らす。伸びたら節の単位で分ける |
@@ -768,6 +769,7 @@ LICENSES/rounds/README.md | 900 | advisory
 LICENSES/rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt | 900 | advisory
 LICENSES/rounds/2026-12-license-review-mitncr-1-0-submission-observed.txt | 850 | advisory
 LICENSES/rounds/2026-01-license-review-project-tick-v2-chestek-30-days-hard-no-observed.txt | 995 | advisory
+LICENSES/rounds/2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt | 985 | advisory
 LICENSES/AUDIT-LEDGER.md | 900 | advisory
 LICENSES/AUDIT-LEDGER-ARCHIVE.md | 900 | advisory
 LICENSES/ACD-1.4-CLARITY-TRIAL.md | 900 | advisory
