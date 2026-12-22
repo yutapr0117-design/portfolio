@@ -183,7 +183,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `.github/scripts/mutation_samples_archive6.py` | 925 | 950 | `advisory` | rotate ツールが自動で起こした退避先 (`mutation_samples_archive5.py` の次)。新しい mutation は hot log の tail へ足す |
 | `.github/scripts/mutation_samples_archive7.py` | 942 | 950 | `advisory` | rotate ツールが自動で起こした退避先 (`mutation_samples_archive6.py` の次)。新しい mutation は hot log の tail へ足す |
 | `.github/scripts/mutation_samples_archive8.py` | 304 | 950 | `advisory` | rotate ツールが自動で起こした退避先 (`mutation_samples_archive7.py` の次・2026-12-14)。新しい mutation は hot log の tail へ足す |
-| `.github/scripts/safe_merge.py` | 893 | 900 | `advisory` | 統合の列の merge の道具（--reland・--resolve・revert の止め）。2026-12-11 に --reland が元の PR の本文の `Closes #N` を写す closing_lines を足して 812 行になり Check 454 に当たった。次に伸びたら、Check 507 の対照の型を見ながら --resolve の解き方（resolve_numbers_only）を別の module へ分ける |
+| `.github/scripts/safe_merge.py` | 740 | 825 | `advisory` | 統合の列の merge の道具（--reland・--resolve・revert の止め）。2026-12-11 に --reland が元の PR の本文の `Closes #N` を写す closing_lines を足して 812 行になり Check 454 に当たった。次に伸びたら、Check 507 の対照の型を見ながら --resolve の解き方（resolve_numbers_only）を別の module へ分ける。**2026-12-23**: git の呼び出し（ROOT・run）と巻き戻しの守り（revert_check・revert_selftest_errors ほか 3）を `_lib_merge_git.py` へ無改変で移し 893 → 740 行（統合と時刻を合わせ、列を空けて単独で入れた）。予算を 900 → 825 へ締めた |
 | `.github/scripts/mutation_samples_e2e_archive.py` | 950 | 950 | `advisory` | e2e mutation の rotated log part 1。**2026-08-17: 1,033 行で Check 365 の 1,000 cap に到達したため半数を part 2 へ rotate**。以後の rotate は part 2 が受ける |
 | `.github/scripts/mutation_samples_e2e_archive2.py` | 948 | 950 | `advisory` | e2e mutation の rotated log part 2 (2026-08-17 新設)。**archive も無限には伸ばせない**ため consistency 側と同じ 2 段構成へ揃えた。近接したら archive3 を新設 |
 | `.github/scripts/mutation_samples_e2e_archive3.py` | 871 | 950 | `advisory` | e2e mutation の rotated log part 3。**2026-09-29 に rotate で 811 行へ達し、Check 454 が「800 行超なのに予算が無い = 早期警告が存在しない」と検出したので登録した**。hot log (`mutation_samples.py`) から押し出される先で、rotate のたびに伸びる。越えたら archive4 を起こす（consistency 側と同じ段構成） 元は archive2 が 1,000 行上限に達したための 2 段構成（archive も無限には伸ばせない）。**この行は 2026-11-03 まで 2 行あり、予算列が 950 / 975 と食い違っていた**（09-29 に既存の行に気付かず足した・Check 424c で一意を強制）|
@@ -523,7 +523,7 @@ docs/session-records/AI2AI-archive-old.md | 900 | advisory
 .github/scripts/mutation_samples_archive6.py | 950 | advisory
 .github/scripts/mutation_samples_archive7.py | 950 | advisory
 .github/scripts/mutation_samples_archive8.py | 950 | advisory
-.github/scripts/safe_merge.py | 900 | advisory
+.github/scripts/safe_merge.py | 825 | advisory
 .github/scripts/mutation_samples_e2e_archive.py | 950 | advisory
 .github/scripts/mutation_samples_e2e_archive2.py | 950 | advisory
 .github/scripts/mutation_samples_e2e_archive3.py | 950 | advisory

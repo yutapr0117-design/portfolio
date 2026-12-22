@@ -48,6 +48,7 @@ python3 .github/scripts/safe_merge.py 3060 --dry-run  # 確かめるだけ
 ```
 
 ## Constraints
+- 2026-12-23: git の呼び出し（`ROOT`・`run`）と巻き戻しの守り（`revert_check`・`revert_selftest_errors` と `_diff_lines`・`_sentences`・`_sentence_revert`）は `_lib_merge_git.py` へ無改変で移した（893 → 740 行）。ここは同じ名前で import し直すので、main・overlay_check・reland は呼ぶたびにここの globals から引き、`command_mode_errors` と `_selftest_writer_arguments` の差し替え（run・revert_check）は今までどおり効く。
 - file の頭（40 行以内）の `last-updated:` の 1 行と空行だけの衝突の塊は、新しい日付の側を採る（同じなら main 側・`date_line_only`・2026-12-02・統合の依頼: 列の STOP の半分以上がこの型だった）。Check 507 が 4 例で、mutation 1 本が「古い側を採る」退行で守る。
 
 - 未知オプションをGit/ghや衝突fileへ触れる前に exit 2 で拒否する。--resolve / --dry-run / --reland は択一で、--resolveには対象fileだけを渡す。確認指定と書込モードの混在を黙って優先しない。
