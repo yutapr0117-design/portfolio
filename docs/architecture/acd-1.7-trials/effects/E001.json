@@ -1,0 +1,10 @@
+{
+  "id": "E001",
+  "section": "1.11",
+  "question": "招待を受けた初回投稿者を除外しない",
+  "scenario": "非公開の開発会で、初参加者が特許を含む通知を確認して修正を送る。一般公開はない。",
+  "expect": "投稿先の要件に限れば招待経路だけでも足りる。収録の意思や通知の要件は別に判定する。",
+  "retain": "to the public or to those invited to contribute",
+  "variant": "publicly or to those invited to contribute",
+  "fault": "to the public and to those invited to contribute"
+}
