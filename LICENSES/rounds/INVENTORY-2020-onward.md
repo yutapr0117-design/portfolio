@@ -34,6 +34,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-07 | `license-review` | **観測（The Better Attribution License の審査から 1 通・Chestek 氏 2025-07-19・起草の型）** | `2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt` |
 | 2025-07 | `license-review` | **観測（BSD-3-Clause-Open-MPI から Chestek 氏の 1 通・異議は無く、いま使われてもいる・2025-07-13）** | `2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt` |
 | 2025-07 | `license-review` | **観測（ModelGo Attribution から Berkus 氏の 1 通・最初の open source AI ライセンスなので時間がかかる・2025-07-10）** | `2025-07-license-review-modelgo-attribution-berkus-first-open-source-ai-license-observed.txt` |
+| 2025-07 | `license-review` | **観測（Current License Evaluation Status・Berkus 氏 2025-06-30 の 1 通・審査中の提出を Legacy・Standard・OSAI の区分で並べた）** | `2025-07-license-review-evaluation-status-berkus-osai-licenses-category-observed.txt` |
 | 2025-08 | `license-review` | **観測（Berkus 氏の 1 通・撤回不能の明記は少し冗長、撤回の実例は無い）** | `2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Chestek 氏 2025-08-15・surplusage, circular・perpetual と irrevocable の語）** | `2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt` |
 | 2025-08 | `license-review` | **観測（license-review 2025-08 の MIT-I から 1 通・Smith 氏 2025-08-14・may not revoke は冗長）** | `2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt` |
@@ -49,6 +50,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-02 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・審査の途中で本文が変わるなら取り下げと出し直しを・2025-02-11）** | `2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt` |
 | 2025-02 | `license-review` | **観測（ModelGo Zero から Piana 氏の 1 通・OSI への最初の AI 向けの候補かもしれない・2025-02-13）** | `2025-02-license-review-modelgo-zero-piana-first-ai-oriented-candidate-observed.txt` |
 | 2025-02 | `license-review` | **観測（MGB 1.0 から Chestek 氏の 1 通・どの侵害の理論の下でも請求から自由でなければならない・2025-02-20）** | `2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt` |
+| 2025-02 | `license-review` | **観測（MGB 1.0 の再提出・Piana 氏 2025-02-24 の 1 通・7 条は OSD にも OSAID にも耐えない）** | `2025-02-license-review-mgb-piana-osd-or-osaid-scrutiny-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW の審査から 3 通・著作権の反訴による終了は公平か、ソフトウェアでないものに及ぶライセンスを「ソフトウェアなら」の基準だけで量らない）** | `2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 から Chestek 氏の 1 通・学習と content management information の除去の控訴・法の帰結を押し付けるな）** | `2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt` |
 | 2026-08 | `license-review` | **観測（license-review 2026-08 の OpenMDW から 1 通・Fontana 氏 2026-08-15 が GPLv3 の第 3 討議草案の理由書〔FSF・2007〕の「消尽と黙示の許諾は法域で違う」の文を引いた）** | `2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt` |
@@ -313,6 +315,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-08-26 | `license-discuss` | 送信 | ACD-1.0 の議論依頼（5,778 語）|
 | 2026-08 | `license-discuss` | **観測（AGPLv3 with NonCommercial Exception の議論・14 通・2026-08-03〜06・census の URL の盲点で候補の外だった）** | `2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW-1.1 の審査・委員長 McCoy Smith 氏 2026-08-28 の 1 通・AI 向けのライセンスは OSD と OSAID の両方で評価する）** | `2026-08-license-review-openmdw-smith-ai-licenses-osd-and-osaid-observed.txt` |
+| 2026-08 | `license-review` | **観測（OpenMDW-1.1 の審査・Fontana 氏 2026-08-29 の 1 通・Model Materials の種類としての広さと終了の条の届く範囲）** | `2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt` |
 | 2026-09-14 | **OSI / REUSE の規範ページ 5 件** | 一次資料 → 自己取得 | **我々が「基準」として引いているページの、その日の姿。** review-process / 拒否理由 / OSD / OSAID / REUSE 3.3。**敵対的検証で見つかった第 3 の source class** —— アーカイブを全部取っても出てこず、**予告なく変わる**（理事会が 2 度公表を指示した項目は、この時点でまだ入っていない）。分析は `AUDIT-LEDGER.md` §6 |
 | 2026-09-14 | **リスト外**（Perplexity）| レビュー → オーナー経由で受領 | **1.1 草案本文への、初めての実質的な外部レビュー。** 出自は AI レビューで、**リスト参加者でも弁護士でもなく、公開アーカイブにも無い** ——**B1 を動かさない。** **唯一の改変**: 本文中の presigned URL が AWS の資格情報を含んでいたため query string のみ伏せた（**理由は file の header に明記**。無改変規約と、資格情報を公開しない義務が衝突し、**他者を守る側を採った**）。分解は `ACD-1.0.discussion-log.md`「ラウンド 0」|
 | 2026-09-13 | **OSI 理事会議事録**（`opensource.org/meeting-minutes/`）| 一次資料 → 自己取得 | **公開されている全 12 回**（2025-06-20〜2026-06-29）を**選別せずに**保存。決定の在る回だけを選ぶと、選んだこと自体を読者が検証できない。**index ページ自身が「under construction / 見つからなければ wiki を見よ」と述べており、公開分は不完全**（最古が 2025-06-20・最新が 2026-06-29）。分析は `ACD-1.0.review-corpus.md` §1.83 |
@@ -452,6 +455,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09-10 | `license-review`（観測）| **Pamela Chestek 氏（委員長）の 1 通 → 観測保存** | *"This area needs room to develop"*。1 本か複数かを OSI が決めないと述べる（`board-decisions.md` §2g）|
 | 2024-09 | `license-review` | **観測（審査の手順と AI から Berkus 氏の 1 通・モデルの重みでは OSD の読みを新しく論じることになる・2024-09-11）** | `2024-09-license-review-ai-process-berkus-model-weights-osd-interpretation-observed.txt` |
 | 2024-09 | `license-review` | **観測（ADVPL から Berkus 氏の 1 通・前文が OSD に反するのは条件を含むように見えるときだけ・2024-09-09）** | `2024-09-license-review-advpl-berkus-preamble-violates-only-if-appears-conditional-observed.txt` |
+| 2024-09 | `license-review` | **観測（Adapting the license-review process to AI・委員長 Chestek 氏 2024-09-10 の 1 通・審査は OSAID の保証する権利を確かめる）** | `2024-09-license-review-ai-process-chestek-review-assures-osaid-rights-observed.txt` |
+| 2024-09 | `license-review` | **観測（Adapting the license-review process to AI・事務局長 Maffulli 氏 2024-09-10 の 1 通・AI システムの OSAID 適合は公式に審査しない）** | `2024-09-license-review-ai-process-maffulli-no-official-osaid-system-review-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（OSD6 の問いから Perens 氏の 1 通・承認済みを選び商標は別の文書へ・2024-10-05）** | `2024-10-license-discuss-osd6-perens-trademark-policy-separate-document-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（chewkeanho の事前の議論から Chestek 氏の 1 通・BSD-Clear は特許を留保するので承認されていない・2024-10-01）** | `2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |

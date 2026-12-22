@@ -1,0 +1,99 @@
+Source: OSI license-review public archive, 2026-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2026-August.txt=2026-10-24T12:25:12Z
+Messages: 1 selected from 86 subject-filter matches.
+Subject-filter: literal "For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)"
+Selected-subjects: ["For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)"]
+Senders: Richard Fontana
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From rfontana at redhat.com  Sun Aug 30 02:11:00 2026
+From: rfontana at redhat.com (Richard Fontana)
+Date: Sat, 29 Aug 2026 22:11:00 -0400
+Subject: [License-review] For Approval: OpenMDW License Agreement,
+ versions 1.1 (OpenMDW-1.1)
+In-Reply-To: <43d93f2d-520a-409c-8974-52fb2097969b@lexpan.law>
+References: 
+ <CAFV=PSG=bsLTemzjyCKYYz9j=rX9dcNo6=2T6htbxTRgervMrA@mail.gmail.com>
+ <CAC1cPGxE=ozAmGTfHt4k+SePQcstym_Kaq=w4Aj5_=hvkp15hA@mail.gmail.com>
+ <CAC1cPGyZf3indkwzeCHvodDFxyPmKhfRqGdbBx=+X+1wB9v86g@mail.gmail.com>
+ <CAFV=PSH_wNaPuPQi5i6-JZP2wfyx5UpudQsrjao3TCCSE4jb9w@mail.gmail.com>
+ <CAC1cPGzpjtL=UyGT=bzu+6JmohsY567PPU=0ZxGJOrM7vNDdyw@mail.gmail.com>
+ <CAFV=PSE7swjqNpbLqLFoJJJOnf03khMJHa_FL_bP9ow40c0E2Q@mail.gmail.com>
+ <4d892328-fe83-471b-8714-bb0b818c54d9@chesteklegal.com>
+ <CAFV=PSEyd7Ly8aWtkdcm9X96bpTXBFZToKW0pADpwrhNhXPtog@mail.gmail.com>
+ <bd0fc092-4a3f-4e0a-a446-ccc1f344ee61@chesteklegal.com>
+ <f5ec169a-3f32-4631-a67b-075f18464ad0@berkus.org>
+ <CAC1cPGxNqTn=UhoB8pByXjdUKXicJE1r-bMVcOnRs1wxkzd_HQ@mail.gmail.com>
+ <83b0a64a-2f55-4c37-a235-e20f6c8895cb@chesteklegal.com>
+ <CAC1cPGy7Z3KkgXucNNqwFdpUmAgUK-oF-pnyjyZpG_qjAiNmcw@mail.gmail.com>
+ <920bdeb4-c87f-495d-a015-cd7349088949@chesteklegal.com>
+ <CAC1cPGy_kRtjJ86cstct6An4Ty-ouoda9502o2HehWHxAKe-vg@mail.gmail.com>
+ <43d93f2d-520a-409c-8974-52fb2097969b@lexpan.law>
+Message-ID: 
+ <CAC1cPGzF07tWUkutgm0s2aUXjxH41=gDsa6CfNSH96ny-P1UKg@mail.gmail.com>
+
+On Sat, Aug 29, 2026 at 8:46 PM McCoy Smith <mccoy at lexpan.law> wrote:
+>
+> This seems to me to be primarily a criticism of the manner in which this
+> particular licensor has expressed the license or licenses for the
+> materials that they have posted. I'm not sure I understand how this
+> particular situation is an implication of the license text itself.
+
+NVIDIA seems to be in some sense the 'poster child' for adoption of
+this license. So I think any use of this license by NVIDIA is
+especially significant and instructive.
+
+Anyway my concern is that the example I gave illustrates a general
+problem that is going to arise with use of this license, because of
+prevailing practices in the AI model publisher community. We can
+expect that repositories of stuff stated to be under OpenMDW will
+contain all sorts of things that will be difficult to fit into the
+notion that there is one clear set of "Model Materials", which in turn
+will make it difficult to understand the reach of the termination
+provision. This is the core feature of the license and ironically may
+be its basic practical flaw.
+
+To your next point, I recognize that I might be identifying a problem
+that has been latent in widely used open source licenses all along. I
+think the key concept of "Model Materials" however is what's
+distinctive - it's designed to sweep in a categorically broad set of
+items, in a way that I don't think is true of conventional open source
+licenses.
+
+> I will note that the ModelGo licenses (also directed to AI models) that
+> were submitted and are currently up for consideration articulate the
+> licensed materials in this way too:
+>
+> https://github.com/Xtra-Computing/ModelGo/blob/main/MGL/V2/MG0/LICENSE
+> (""Licensed Materials" means the Model and Complementary Materials that
+> are Distributed by the Licensor under this License. ")
+>
+> https://github.com/Xtra-Computing/ModelGo/blob/main/MGL/V2/MG-BY/LICENSE
+> (""Licensed Materials" means the Model and Complementary Materials that
+> are Distributed by the Licensor under this License.")
+>
+> So I'd like to hear if a similar concern about that definition is a
+> problem for those licenses as well. And if not, why not.
+
+To be honest I haven't paid much attention to the ModelGo licenses
+(sorry Moming Duan) because they aren't seeing any notable use in the
+community as far as I'm aware, and because the prospect of OSI
+approval seems at present to be unlikely without further significant
+revisions, based on the feedback I have half-followed on
+license-review. OpenMDW-1.0 and OpenMDW-1.1 are already seeing
+significant use, as Mike demonstrated, including by some of the most
+prominent companies and labs in the AI space.
+
+But looking at the ModelGo licenses now, I see that at least the
+"sharealike" variant seems to raise the same sort of issue because of
+the "Complimentary Materials" concept.
+
+I do wonder what would have happened if Moming Duan had put a
+copyright-lawsuit-triggered termination in the sharealike ModelGo
+license before the publication of OpenMDW-1.1.
+
+Richard
+
+

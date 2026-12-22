@@ -1,0 +1,65 @@
+Source: OSI license-review public archive, 2024-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2024-September.txt=2026-10-24T12:25:42Z
+Messages: 1 selected from 23 subject-filter matches.
+Subject-filter: literal "Adapting the license-review process to AI"
+Selected-subjects: ["Adapting the license-review process to AI"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Tue Sep 10 04:28:15 2024
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Tue, 10 Sep 2024 00:28:15 -0400
+Subject: [License-review] Adapting the license-review process to AI
+In-Reply-To: <33661976-6260-4e11-a139-caec807a3297@rolandturner.com>
+References: <CAH=j4iTnb2ZvZX5zc644HofPok1xFMyzrcdT-A6TyGgmaKzMVQ@mail.gmail.com>
+ <9b32b1a0-981f-46ab-8d10-e91b7711c236@berkus.org>
+ <0812c430-1d59-4579-be43-86ebb1ba90d4@chesteklegal.com>
+ <33661976-6260-4e11-a139-caec807a3297@rolandturner.com>
+Message-ID: <88538684-2d3e-471b-a129-863de9a9bfbf@opensource.org>
+
+
+On 9/9/2024 11:59 PM, Roland Turner via License-review wrote:
+> On 10/9/24 11:49, Pamela Chestek wrote:
+>
+>> On 9/9/2024 7:31 PM, Josh Berkus wrote:
+>>
+>> > 2. We will also need to evaluate whether certain types of content 
+>> > (model weights, training process docs, etc.) require any clarification 
+>> > of the OSD for compliance.
+>> I'm not following - the measure will be against the OSAID, not the OSD.
+>
+> There may be a disconnect here. The checklist accompanying the OSAID 
+> specifically refers to *components* being under OSD -approved or 
+> -compliant licenses, or -conformant terms. The process is not spelled 
+> out, but the implication appears to be that a large part of 
+> determining a complete set of terms' compliance with OSAID will in 
+> fact be determining OSD -compliance or -conformance for individual 
+> components.
+>
+The concept (as I see it, and I may be completely wrong) is that the 
+documents submitted might be for entire systems or they might be for 
+just a single component, say, models. The review will be to make sure 
+that the user will have all the rights guaranteed by the OSAID for 
+whatever components, or systems, the legal terms might be applied to.
+
+We understand that there might be discrete and separate terms for the 
+various components in a system. The OSI will not be evaluating systems 
+as a whole to make sure that every component has approved terms - that's 
+what a compliance program would do, which we are not doing. As with open 
+source software, it will be up to the community, with support from OSI, 
+to identify false claims that an AI system is open source when it is 
+not, whether it's because some component is missing a necessary grant of 
+rights or because the grant does not assure all the freedoms required.
+
+Pam
+
+
+Pamela S. Chestek
+Chair, License Committee
+Open Source Initiative
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20240910/ff5a7b83/attachment.htm>
+
