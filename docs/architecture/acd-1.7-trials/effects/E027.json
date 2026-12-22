@@ -1,0 +1,10 @@
+{
+  "id": "E027",
+  "section": "2.1",
+  "question": "公有化を他人への移転として扱わない",
+  "scenario": "配布後の一番目の取得者が独占的な権利を受けたと主張する。",
+  "expect": "放棄による権利移転を導かない。直接の許諾や第三者との契約を別に検討する。",
+  "retain": "Surrender transfers no rights",
+  "variant": "No right is transferred by surrender",
+  "fault": "Surrender transfers all rights to the first recipient"
+}
