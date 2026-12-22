@@ -1,0 +1,32 @@
+---
+file: docs/architecture/acd-1.7-trials/227-combined-work.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-22
+canonical-ref: docs/architecture/acd-1.7-trials/227-combined-work.md
+---
+
+# docs/architecture/acd-1.7-trials/227-combined-work.md
+
+## What
+
+ACD 1.7 対照案 227｜§2.3 派生物の側で侵害原因となる内容を限定する。議題137の未採用の比較資料。
+
+## Why
+
+作品由来の機能と、追加した無関係の拡張機能を切り分け、どちらが侵害の原因か調べる。 derivatives が法定の二次的著作物だけに限定されるなら採らない。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/227-combined-work.md --version 1.6 --select 227`
+
+## Constraints
+
+OpenAI Codex による AI-generated の案。人・法律家が起草したものではない。採用や提出を意味しない。1.6 の固定を変更しない。
+
+## Change impact
+
+将来の候補を選ぶときに元の条と照合する。現行の LICENSE、凍結版、草案、GATE-PIN は変わらない。
+
+## Audience-specific notes
+
+実装者は同じ原文を使う別案との競合を、読み手は条件のかかる対象と例外を点検する。
