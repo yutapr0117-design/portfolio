@@ -30,3 +30,5 @@ prepare_version_freeze.recite_1_5 から呼ぶ。既知の4種類が一度ずつ
 ## Audience-specific notes
 
 - **監査人**: 条番号の対応を確定前に本文と照合する。この検査は各除外の法的評価を代替しない。
+
+- **2026-12-22**: 記述子を 1.5 の条の番号へ書き換える表（`CLAUSES_1_5`・`recite_1_5`）と、次版の記述子の再頒布注（`TEXT_REDISTRIBUTION_NOTE` / `_TERMS` / `_REQUIRED`）を `prepare_version_freeze.py` から無改変で移した（そちらは 900/900 で予算の縁だった）。確定の道具は import して同じ名で持つので、Check 451g（`prepare_version_freeze` の名で読む）と `descriptor()` は変わらない。451g の mutation の的もこの file へ移した（手で当てて 451g が「再頒布注の不足語」で赤）。

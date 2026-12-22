@@ -110,3 +110,5 @@ cacheの判定日は、明示 `today` が無ければ取得側 `fetch_osi_watch.
 - **監査人**: 2026-11-06 の予行で、走ったあとの RED は人の判断が要る面と派生値に絞られ、Check 490 は通った。
 
 確定の日に冒頭の一覧を CHANGELIST の付録へ逐語で移すとき、CHANGELIST に `<!-- APPENDIX-NOTE: … -->` があれば、その文を付録の見出しの直下に置く（2026-11-16・portfolio-30 の案）。冒頭の一覧の形が草案の途中で変わったとき（1.4 では 11-16 に理由の句を外した・bd5d71e3）に、前の形の在りかを指す。文は版ごとに CHANGELIST が持ち、道具は版を決め打ちしない。
+
+2026-12-22: 再頒布注（`TEXT_REDISTRIBUTION_*`）と 1.5 の条の表（`CLAUSES_1_5`・`recite_1_5`）を `_lib_freeze_scope.py` へ無改変で移し、ここでは import して同じ名で持つ（900 → 848 行）。注の文を直すときは lib の方を直す。`descriptor()` は `L` を差し替えて呼ぶ検査（451g・descriptor_json_probe・submission_gate）があるので、ここに残した。
