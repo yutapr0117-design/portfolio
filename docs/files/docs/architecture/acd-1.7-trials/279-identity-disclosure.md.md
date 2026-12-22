@@ -1,0 +1,32 @@
+---
+file: docs/architecture/acd-1.7-trials/279-identity-disclosure.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-22
+canonical-ref: docs/architecture/acd-1.7-trials/279-identity-disclosure.md
+---
+
+# docs/architecture/acd-1.7-trials/279-identity-disclosure.md
+
+## What
+
+ACD 1.7 対照案 279｜§7.6 記録の協力による未公開の身元開示を避ける。議題137の未採用の比較資料。
+
+## Why
+
+仮名だけを明らかにした献呈者が記録への協力を求められた場合、本名の公開と相手方への個別連絡を区別する。 publicised が積極的に宣伝した場合に限定されるなら戻す。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/279-identity-disclosure.md --version 1.6 --select 279`
+
+## Constraints
+
+OpenAI Codex による AI-generated の案。人・法律家が起草したものではない。採用や提出を意味しない。1.6 の固定を変更しない。
+
+## Change impact
+
+将来の候補を選ぶときに元の条と照合する。現行の LICENSE、凍結版、草案、GATE-PIN は変わらない。
+
+## Audience-specific notes
+
+実装者は同じ原文を使う別案との競合を、読み手は条件のかかる対象と例外を点検する。
