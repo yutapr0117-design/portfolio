@@ -1,0 +1,10 @@
+{
+  "id": "E036",
+  "section": "2.3",
+  "question": "結果を単独で利用する場合の経路を保持する",
+  "scenario": "既に学習済みの成果物を別会社が利用する。その会社は元の処理に参加していない。",
+  "expect": "計算利用と結果を同時に扱うことを必須にしない。特徴の由来を含む(b)の要件はなお確認する。",
+  "retain": "as to Computational Use or a Result",
+  "variant": "for Computational Use or a Result",
+  "fault": "only as to simultaneous Computational Use and production of a Result"
+}
