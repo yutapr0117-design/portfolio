@@ -771,6 +771,12 @@ def run(ctx):
     _hdr489 = doctest.testmod(_cds489)
     if _hdr489.failed or _hdr489.attempted < 8:
         _bad489.append(f"census header syntax: {_hdr489.failed} failed / {_hdr489.attempted} attempted")
+    # メールのヘッダと本文の切り出しの doctest 25 件は 2026-12-22 に _lib_census_mail へ移った (census の予算 950/950)。
+    #   census の testmod だけでは移した 25 件が 489 から外れるので、ここで一緒に回す
+    import _lib_census_mail as _cm489
+    _mail489 = doctest.testmod(_cm489)
+    if _mail489.failed or _mail489.attempted < 20:
+        _bad489.append(f"census mail parsing: {_mail489.failed} failed / {_mail489.attempted} attempted")
     from _lib_freeze_scope import selftest_errors as _scope_selftest489
     _bad489 += _scope_selftest489()
     from _lib_draft_counts_selftests import apply_sites_selftest_errors

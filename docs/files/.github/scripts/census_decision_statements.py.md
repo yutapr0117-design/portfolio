@@ -98,3 +98,5 @@ OSI の 2 つのリストのアーカイブ全数から、決める側の発言�
 2026-12-07: READ-THREADS の行に任意の 3 列目「どの通まで読んだか」（UTC の時刻）。record_read が書き（`--through`・省けば写しの最後の通）、読了の後に届いた通を読んだときは行の 3 列目だけを進める。census の threads は「読了の後に届いた通のある会話」と「3 列目の無い読了の行」を数え、ゲート 6c は前者が在れば止める（§1.522 の Apertus のスレッドの 5 通目が「読んだ」に隠れた型）。
 
 - 2026-12-22: `grams` は語に割る前に URL を外す（採掘 94cc3c の指摘）。アーカイブの URL が 8 語の並びになり、中身を誰も読んでいない通が URL だけで dossier_hits を稼いで候補から外れていた。`grams` を `definition_fingerprint` の関数の一覧に足した（数え方を変えても 498 (h2) が黙っていた）。回し直しで候補 863 → 868・未読 0 → 5（2001-04-17・2001-04-20・2001-10-13・2020-06-08・2026-08-03 —— 採掘の全数と一致）。
+
+- **2026-12-22**: メールのヘッダと本文の切り出しの 6 関数（`mailbox_messages`・`field`・`_quoted_header_block`・`own_text`・`strip_subject_history`・`own_paragraphs`）を `_lib_census_mail.py` へ逐語で移した（950 → 810）。同じ名で re-export する。`definition_fingerprint` は前後で同じ（c3b03272e0d4ad72）。doctest は census 30・lib 25（計 55・移す前と同じ）。
