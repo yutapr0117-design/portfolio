@@ -48,7 +48,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
          441e: `LICENSE` が `SPDX-License-Identifier: LicenseRef-ACD-<版>` を宣言し、全文ファイルの
                path を実際に参照していること (**存在 ≠ 配線** —— 全文があっても LICENSE が
                指していなければ、受領者はどの条項に従うのか判定できない)。
-       441f = 本文が**純 ASCII** であること (あらゆる符号化のファイルへ埋め込まれる資産なので、非 ASCII 1 文字で latin-1 系の環境が mojibake になり byte 比較にも正規化の議論が要る)。441g = 本文に**プロジェクト固有の要素が無い**こと —— §16.3 が条文で「いかなるプロジェクトにも固有ではない」と主張し、SPDX の inclusion principles も同じことを要件にするので、主張と実態が乖離すれば提出はその一点で崩れる。
+       441f = 本文が**純 ASCII** であること (あらゆる符号化のファイルへ埋め込まれる資産なので、非 ASCII 1 文字で latin-1 系の環境が mojibake になり byte 比較にも正規化の議論が要る)。441g = 本文に**プロジェクト固有の要素が無い**こと —— 1.0〜1.4 は §16.3 が条文で「いかなるプロジェクトにも固有ではない」と主張していた。1.5 から先はその文が無い（1.5-18 が外した）ので、OSI の承認基準の *"reusable ... without changing the terms"* と OSD 8 の行を支えるのは、この Check が守る構造（固有名・URL・置換テキスト・採用した素材を指す指示語が条文に無い）そのものである。SPDX の inclusion principles も同じことを要件にする。
 
   447. **制約を「列挙する」機械可読面が正典の C1–C7 名を使うこと (BLOCKING)**:
        `.well-known/mcp.json` の `audit_architecture_constraints` prompt は、エージェントが
@@ -671,10 +671,17 @@ def run(ctx):
         )
 
         # 441g — 本文に特定プロジェクト固有の要素が入り込まないこと。
-        # §16.3 は「本 Dedication はいかなるプロジェクト・人・組織・法域・事業分野にも固有では
-        # ない」と**条文で主張している**。SPDX の inclusion principles も「特定のプロジェクト・
-        # 団体・企業に固有でないこと」を要件にする。主張と実態が乖離すれば、提出はその一点で
-        # 崩れる。プロジェクト固有の記述は `LICENSE` 側 (適用の宣言) が持つ。
+        # 1.0〜1.4 の §16.3 は「本 Dedication はいかなるプロジェクト・人・組織・法域・事業分野にも
+        # 固有ではない」と**条文で主張していた**。SPDX の inclusion principles も「特定のプロジェクト・
+        # 団体・企業に固有でないこと」を要件にする。プロジェクト固有の記述は `LICENSE` 側 (適用の
+        # 宣言) が持つ。
+        # [2026-12-22] **1.5 から先は §16.3 の not specific の文が無い**（1.5-18 が「自己宣言の文は
+        #   読みを生む。性質は本文の構造が示す」として外した・ACD-1.5-CHANGELIST.md 項 18）。ゆえに
+        #   出す版（1.7 か 1.8）では、OSI の承認基準の *"reusable ... without changing the terms"*
+        #   （REVIEWERS.md の基準の表）・理由 5（SUBMISSION-MATERIALS-DEVICES.md の当て直しの表）・
+        #   OSD 8 の行の最後の支え（ACD-1.6-CHANGELIST-3.md の当て直しの表の行 8）を支えるのは、
+        #   **この Check が守る構造そのもの**であって、条文の宣言ではない。旧い注記は 1.5 以降も
+        #   §16.3 を根拠に書いていた（issue 10586）。
         _proj441 = {}
         _pats441 = [
             (r"portfolio", "プロジェクト名"),
@@ -689,24 +696,48 @@ def run(ctx):
             # コマンド検証止まりだった** (2026-09-06 実測)。片側だけ機械強制されている状態は、
             # 文書が「CI では強制していない」と書く根拠にもなっていた (#72)。
             # [2026-11-08] 複数語の置換テキスト (<your name>) も数える。§16.1 の通知の雛形の 1 欄
-            #   (<location of this file>) は記録した例外で、下で §16.1 を除いてから照合する。旧版は
+            #   (<location of this file>) は記録した例外で、下で §16.1 の例の行を除いてから照合する。旧版は
             #   `<[a-zA-Z]+>` が空白で止まるので、例外がコードではなく正規表現の偶然で通っていた。
             (r"<[A-Za-z][^<>\n]{0,60}>|\[year\]|\[name\]|YYYY|__[A-Z]+__|\{\{", "置換テキスト"),
+            # [2026-12-22] **採用した素材を指す指示語**（issue 10586）。条文に "this repository" が
+            #   1 つ入れば、別の採用者は本文を書き換えないと使えない（基準 1 の *"without changing
+            #   the terms"* が崩れる）が、上の型はどれも当たらない。"a repository" のような不定の語は
+            #   1.0 から 1.6 草案まで定義（Contribution）に在り、固有ではないので数えない。前書き
+            #   （最初の区切りの線より上。1.1 / 1.2 / 1.6 草案は "this repository" を前書きに持つ）は
+            #   条文ではないと本文が自分で書くので、この型だけは区切りの線より下に当てる。
+            (r"\b(?:this|our)\s+(?:repository|repo|project|website|web\s+site|site|package|program|software|product|codebase)\b", "指示語"),
         ]
+        _deictic441 = "指示語"
         # **441g も同じ理由で全版へ広げた**（上の 441f の注記を参照）。
         for _vp441 in _versions441:
             _vt441 = _vp441.read_text(encoding="utf-8", errors="replace")
-            _vt441 = _vt441.replace(clause_by_lead(_vt441, NOTICE_LEAD)[1], "")  # 通知の雛形の条 (1.4 まで §16.1・1.5 から §10.1)
-            _hits441 = [_lab for _pat441, _lab in _pats441 if re.search(_pat441, _vt441, re.I)]
+            # 通知の雛形の条 (1.4 まで §16.1・1.5 から §10.1) のうち、除くのは**雛形の例の行だけ**
+            # （条の続きの行は 7 桁の字下げ、例の行は 11 桁）。[2026-12-22] 旧い実装は条を丸ごと除いて
+            # いたので、条の本文の文（"To apply this Dedication, place with the material ..."）に
+            # 固有の要素が入っても、どの型も当たらなかった —— 1.6 草案の 10.1 の本文の文へ
+            # "this repository" を入れて 441g が緑のままなのを実測した（issue 10586）。例の行の欄
+            # （<location of this file>・1.6 から [Name or pseudonym]・[date]）は採用者が自分の通知で
+            # 埋めるので、記録した例外のまま残す。
+            _notice441 = clause_by_lead(_vt441, NOTICE_LEAD)[1]
+            _keep441 = "".join(_ln441 for _ln441 in _notice441.splitlines(True)
+                               if not re.match(r"^ {9,}\S", _ln441))
+            _vt441 = _vt441.replace(_notice441, _keep441) if _notice441 else _vt441
+            # 区切りの線（`-` が 40 個以上の行）より上は前書き。線の無い版（1.0 と案内の file）は全文。
+            _sep441 = re.search(r"^-{40,}[ \t]*$", _vt441, re.M)
+            _body441 = _vt441[_sep441.end():] if _sep441 else _vt441
+            _hits441 = [_lab for _pat441, _lab in _pats441
+                        if re.search(_pat441, _body441 if _lab == _deictic441 else _vt441, re.I)]
             if _hits441:
                 _proj441[_vp441.name] = _hits441
         check(
             not _proj441,
             f"Check 441g: ACD 各版の本文にプロジェクト固有の要素が無い ({len(_versions441)} 版・「どの素材にも当てられる」の主張が真)",
             (f"Check 441g: ACD 本文にプロジェクト固有の要素がある: {_proj441}。"
-             "**§16.3 は条文で「いかなるプロジェクトにも固有ではない」と主張しており**、"
-             "SPDX の inclusion principles も同じことを要件にする。主張と実態が乖離すれば"
-             "提出はその一点で崩れる。プロジェクト固有の記述は `LICENSE` 側 (適用の宣言) へ"),
+             "1.0〜1.4 は §16.3 が「いかなるプロジェクトにも固有ではない」と条文で主張していた。"
+             "1.5 から先はその文が無い（1.5-18）ので、OSI の承認基準の reusable ... without "
+             "changing the terms と OSD 8 の行を支えるのは、この構造そのものである。SPDX の "
+             "inclusion principles も同じことを要件にする。プロジェクト固有の記述は `LICENSE` 側 "
+             "(適用の宣言) へ"),
             blocking=True,
         )
     else:

@@ -27,6 +27,7 @@ owner 合意 C-first の check.py 段階分割（**Phase 39**）。21-27 は「A
 
 - root `LICENSE` の適用版は `_lib_applied_license.applied_acd_match()` から読む。一意な `SPDX-License-Identifier: LicenseRef-ACD-N.M` 行だけを受け入れ、本文・path・凍結 pin との照合には `ACD-N.M` を使う。凍結した歴史本文の識別表記は読み替えない。
 - Check 441e は reader の19の正負対照も実行する。裸の短縮ID・重複・不正な接尾辞を拒否し、全文 path と凍結済みであることの既存検査を維持する。
+- Check 441g の根拠は版で違う。1.0〜1.4 は §16.3 の not specific の文、1.5 から先はその文が無い（1.5-18）ので、OSI の承認基準の reusable と OSD 8 の行を支えるのは 441g が守る構造そのもの（2026-12-22・issue 10586）。採用した素材を指す指示語（this repository など）の型だけは、前書き（最初の区切りの線より上）を除いた条文に当てる。通知の雛形の条から除くのは例の行（11 桁の字下げ）だけで、条の本文の文は照合する。
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
 - **自己整合（Check 45/70/105）**: docstring inventory と section は 1 対 1、monolith と合わせて bijection。
