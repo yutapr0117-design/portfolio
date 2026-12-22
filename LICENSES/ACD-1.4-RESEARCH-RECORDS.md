@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-RESEARCH-RECORDS.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-03
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md (1.4 の変更の記録・この file の節はもとはそこに在った) / LICENSES/ACD-1.4.txt (当てた対象)
 ---
 
@@ -35,7 +35,7 @@ canonical-ref: LICENSES/ACD-1.4-CHANGELIST.md (1.4 の変更の記録・この f
 
 | 原文の要素 | ACD での位置 | 扱い |
 | :-- | :-- | :-- |
-| 4 つの自由（使用・研究・改変・共有）。使用は *"without having to ask for permission"*、改変は *"including to change its output"* | §4.1〜§4.3 / §2.3（受諾不要）/ §6.4（出力に何の請求も生じない） | 本文は変えない。**改変の自由が出力の変更を名指している**ことは、Chestek 氏の「出力に触れる価値は無い」（`against.md` #133）への反対側の材料として、解説記事ではなく**原文から**引けるようになった。⚠ ただし承認の基準は OSD で、OSAID ではない |
+| 4 つの自由（使用・研究・改変・共有）。使用は *"without having to ask for permission"*、改変は *"including to change its output"* | §4.1〜§4.3 / §2.3（受諾不要）/ §6.4（出力に何の請求も生じない） | 本文は変えない。**改変の自由が出力の変更を名指している**ことは、Chestek 氏の「出力に触れる価値は無い」（`against.md` #133）への反対側の材料として、解説記事ではなく**原文から**引けるようになった。⚠ ただし承認の基準は OSD で、OSAID ではない〔2026-12-22 補い（ドシエ・§1.569）: 言い過ぎだった。委員長は 2026-08-28 に、AI 向けのライセンスは OSD と OSAID の両方で評価すると書いた（リストの通）。理事会の議事録 2025-07-18 は OSAID とかかわりなく OSD でも審査できると言うだけで、OSAID を当てないとは言っていない。両側は `SUBMISSION-MATERIALS.md` の「OSAID 1.0 との関係」の行〕 |
 | 自由は *"a fully functional system and … discrete elements"* の両方に及ぶ | §2.1（全体と分離できる各部分） | 本文は変えない |
 | 改変に適した形 = データ情報・コード・パラメータ。**コードは "OSI-approved licenses"、データ情報とパラメータは "OSI-approved terms"** | §1.3（コード・文書・データ・パラメータを名指す・1.4 で追加） | **ACD が承認されれば 3 要素すべてに使える 1 本の文書になる**。⚠ 逆側: 3 要素を 1 本で覆うことは Fontana 氏の「1 本で全部」批判（`against.md` #266）の形に当たる。#266 は「素材固有の条がどれも義務を外す側にしか働かない」ので当たらないと結論しており、その結論は変わらない |
 | パラメータの例として「中間チェックポイント」「最終的なオプティマイザの状態」 | §1.3 の列挙は例示（§15.5）。学習から生じたものは §1.7 / §6.4 / §8.4 の "parameter set … or output" | 本文は変えない（列挙を 4 箇所で伸ばす費用に見合わない） |
