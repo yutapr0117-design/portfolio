@@ -186,7 +186,7 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
 - 42 の提出のどれにも数えなかったスレッドの 26 通（18 の件名）: OFL 1.1・UOML（件名 *"License for approval"*・2008-05）・SOS・MXM・WebM・MPL 2 の 11 条・CC0 の 3 件名・APL AROS・BSD+Patent（提出者の Smith 氏の 7 通と、法の枠組みの曖昧さを言う Piana 氏の 1 通）・公有の MIT の変種（2017-04）・Vaccine・CasperLabs・Unicode 3・Blue Oak・AI-MIT・Python の 3 ライセンス（2026-08）。
 - 42 の提出のスレッドの 95 通: うち 78 通が本文を言う通で、17 通は同じスレッドの別の話題（OSD の曖昧さ、提出者の目的、モデルの法的な地位ほか）だった。
 
-**42 の提出**: EUPL（2008）・OSCL・CeCILL 2.1・NOSA 2.0・SFSL 1.3.5・UPL・TOPPERS（レガシー）・OSET PL・Moritz30・W3C（2015 年版）・L0-R・CFSL 1.1・SSPL・Twente・CAL・OpenLDAP 2.8（レガシー）・OIN（2 つの版）・Ritchey・YOS・Open Logistics・Open Constitution・Zeppelin・2024-05 の名の無い提出（件名 *"License review"*）・Open Source Protection License・FFOL・ADVPL・Berkeley Artistic V5・Accountable Resolver・ModelGo の各版・MGB 1.0・Better Attribution・MIT-I・Orivex OSN・Misty Foundation・IDCIYMI・Project Tick GPL・FARCL・Modified 0BSD・CNPL・Milenium・MutuaL・OpenMDW。
+**42 の提出**: EUPL（2008）・OSCL（Open Source Content License・2008）・CeCILL 2.1・NOSA 2.0・SFSL 1.3.5・UPL・TOPPERS（レガシー）・OSET PL・Moritz30・W3C（2015 年版）・L0-R・CFSL 1.1・SSPL・Twente・CAL・OpenLDAP 2.8（レガシー）・OIN（2 つの版）・Ritchey・YOS・Open Logistics・Open Constitution・Zeppelin・2024-05 の名の無い提出（件名 *"License review"*）・Open Source Protection License・FFOL・ADVPL・Berkeley Artistic V5・Accountable Resolver・ModelGo の各版・MGB 1.0・Better Attribution・MIT-I・Orivex OSN・Misty Foundation・IDCIYMI・Project Tick GPL・FARCL・Modified 0BSD・CNPL・Milenium・MutuaL・OpenMDW。
 
 **帰結**（SPDX の `licenses.json` の `isOsiApproved`・2026-12-22 に `gh api` で取得、と議事録・スレッドの記録で照らした）:
 
@@ -224,7 +224,7 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
    - 取り下げは 1 つ。Irrevocable MIT は、2025-12-19 の議事録に [*"The committee has withdrawn the NIST Software License (Legacy) and the Irrevocable MIT License"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L41-L41) とある。
    - 決定に至っていないのは 1 つ。
      - TOPPERS: Fontana 氏 2015-09-06 は、ある修正を条件に承認を勧めた（アーカイブの `license-review-2015-September.txt`）。SPDX の一覧に TOPPERS の id は無く、承認の記録は見つからなかった。
-   - 決定の記録が見つからないのは 8 つ: OSCL・SFSL 1.3.5・Twente・OIN・FFOL・MGB 1.0・Better Attribution（Smith 氏が 2026-05 に、取り下げと見なしてよいかを提出者に問うた）・Misty Foundation。
+   - 決定の記録が見つからないのは 8 つ: OSCL（Open Source Content License・2008。2026 年の Open Source Copyleft License とは別）・SFSL 1.3.5・Twente・OIN・FFOL・MGB 1.0・Better Attribution（Smith 氏が 2026-05 に、取り下げと見なしてよいかを提出者に問うた）・Misty Foundation。
 
    これで、曖昧と指摘された 42 のうち承認されていない 32 で、理由の記録が在る「承認しない」決定（NOSA の「承認も却下もしない」を含む）は 16 になり、その 13 が起草や曖昧さを名指す: NOSA・Project Tick・CNPL・Milenium・MutuaL・Ritchey・Zeppelin・YATeam・Open Source Protection License・ADVPL・Berkeley Artistic V5・Accountable Resolver・Orivex。語を ambiguous・unclear・vague・drafting に狭めると、OSPL は外れて 12 になる。物差しの順を書いておく: 先に決めたのは狭い方（12）で、interpretation の問題を含める広い方（13）は、理由書を読み直した後（統合の確認点を受けて）に広げた。後から広げた物差しの値なので、両方を並べて置く。逆側: 13 / 16 は、曖昧と指摘された 42 の中の数で、OSI の却下全体の中の比率ではない。42 の外の却下の理由は数えていない。42 は曖昧さを指摘された提出から選んだので、理由に起草が多く出るのは選び方の結果でもある。〕
 
