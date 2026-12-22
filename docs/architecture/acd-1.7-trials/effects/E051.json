@@ -1,0 +1,10 @@
+{
+  "id": "E051",
+  "section": "3.2",
+  "question": "人の校正を受けただけで生成部分に権利を主張しない",
+  "scenario": "人の指示とレビューを経た自動生成モジュールと、人が自力で書いた隣の関数を比較する。",
+  "expect": "人の関与を理由に自動生成部分だけを非主張の対象から外さない。独立した手書き部分の判定は分ける。",
+  "retain": "regardless of human direction, review or editing",
+  "variant": "irrespective of human direction, review or editing",
+  "fault": "only in the absence of human direction, review or editing"
+}
