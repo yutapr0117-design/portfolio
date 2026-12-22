@@ -1,0 +1,32 @@
+---
+file: docs/architecture/acd-1.7-trials/261-embedded-copy.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-22
+canonical-ref: docs/architecture/acd-1.7-trials/261-embedded-copy.md
+---
+
+# docs/architecture/acd-1.7-trials/261-embedded-copy.md
+
+## What
+
+ACD 1.7 対照案 261｜§5.6 処理対象が別の素材でも複製の地位を維持する。議題137の未採用の比較資料。
+
+## Why
+
+推論サービスで渡す追加資料に一関数だけ複製された場合に、追加資料の条件と関数自体の許可を分ける。 portion が作品の全部を複製した例を除くなら元の文を維持する。
+
+## How
+
+`python3 .github/scripts/measure_trial_book.py docs/architecture/acd-1.7-trials/261-embedded-copy.md --version 1.6 --select 261`
+
+## Constraints
+
+OpenAI Codex による AI-generated の案。人・法律家が起草したものではない。採用や提出を意味しない。1.6 の固定を変更しない。
+
+## Change impact
+
+将来の候補を選ぶときに元の条と照合する。現行の LICENSE、凍結版、草案、GATE-PIN は変わらない。
+
+## Audience-specific notes
+
+実装者は同じ原文を使う別案との競合を、読み手は条件のかかる対象と例外を点検する。
