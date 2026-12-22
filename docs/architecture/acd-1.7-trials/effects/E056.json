@@ -1,0 +1,10 @@
+{
+  "id": "E056",
+  "section": "4.2",
+  "question": "承諾通知と承諾自体を切り分ける",
+  "scenario": "利用者が通知を送らず許可された行為をした。",
+  "expect": "通知しなかったことだけで承諾を排除しない。行為から承諾が成立したかは別に判定する。",
+  "retain": "The Dedicator waives notice of acceptance",
+  "variant": "The Dedicator dispenses with notice of acceptance",
+  "fault": "The Dedicator requires advance notice of acceptance"
+}
