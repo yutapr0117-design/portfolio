@@ -1,0 +1,10 @@
+{
+  "id": "E048",
+  "section": "3.1",
+  "question": "留保の信号を第三者が置いたときにも読み方を保つ",
+  "scenario": "ミラー運営者がサイト共通の採掘拒否ヘッダを追加した。",
+  "expect": "設置者だけで作品の対象権利の留保と読み替えない。第三者自身の別の権利の処分とは区別する。",
+  "retain": "whoever placed it there",
+  "variant": "regardless of who placed it there",
+  "fault": "only if the Dedicator placed it there"
+}
