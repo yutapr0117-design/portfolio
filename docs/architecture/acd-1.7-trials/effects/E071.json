@@ -1,0 +1,10 @@
+{
+  "id": "E071",
+  "section": "5.2",
+  "question": "代理人が設置した仕組みも出所の条件で評価する",
+  "scenario": "献呈者が代理の配信事業者に依頼して権利情報を付けた。",
+  "expect": "本人の直接作業を必須にしない。独立に設定された第三者の措置と混同しない。",
+  "retain": "by or on behalf of the Dedicator to a copy",
+  "variant": "by the Dedicator or on the Dedicator's behalf to a copy",
+  "fault": "personally by the Dedicator alone to a copy"
+}
