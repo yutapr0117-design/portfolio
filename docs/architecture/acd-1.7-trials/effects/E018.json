@@ -1,0 +1,10 @@
+{
+  "id": "E018",
+  "section": "1.7",
+  "question": "出願時の支配を所有との累積条件に変えない",
+  "scenario": "自社に所有権はないが支配していた出願に基づき、移転後に特許が付与された。",
+  "expect": "所有と支配の両方を要求しない。この定義だけで第三者からの実施許諾が得られるとは判断しない。",
+  "retain": "owned or controlled at such a time",
+  "variant": "controlled or owned at such a time",
+  "fault": "owned and controlled at such a time"
+}
