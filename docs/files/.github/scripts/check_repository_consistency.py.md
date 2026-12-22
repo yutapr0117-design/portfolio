@@ -33,6 +33,7 @@ npm run check (= npm run verify の一部)
 - **Check 52** (ADVISORY): 3,600 行 ≤ 3,100 → over (本依頼で BUDGET 引き上げ予定)
 - **Check 70**: runbook §9 の Check 総数値と実装最大 N 一致
 - **Check 74**: `_lib_io.py` の 4 helper を import
+- **2026-12-23**: 本体に残っていた Check の本文 —— 自己整合の 45 / 70 / 431 —— を `checks_self_integrity.py` へ無改変で移した。本体は module の読み込みと `run(_ctx)` の呼び出し、`CHECK_SOURCE_FILES` と `_aggregate_check_numbers`（ctx で渡す）だけを持つ。上の 45 / 70 の行は、いまは `checks_self_integrity.py` の Check を指す
 
 ## Change impact
 

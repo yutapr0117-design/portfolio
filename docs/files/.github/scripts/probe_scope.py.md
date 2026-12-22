@@ -24,6 +24,7 @@ probe は mutation 1 件ごとに gate 全体（約 60 module）を走らせて�
 
 - 通常の gate で `CHECK_ONLY_MODULE` を設定しないこと（設定すると大半の Check が走らない）。
 - 速い経路は「捕捉された」ことにしか使わない。捕捉されないときの結論は必ず gate 全体で出す。
+- `ALWAYS`（2026-12-23・`checks_self_integrity`）の module は、範囲を絞っても run を空にしない。自己整合の 45 / 70 / 431 は本体に在った頃、どの `CHECK_ONLY_MODULE` でも本体と一緒に走っていたので、module へ移した後も同じ被覆にした（判定は `scoped_away()`・doctest 4）。
 
 ## Change impact
 

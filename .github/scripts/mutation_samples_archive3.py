@@ -348,7 +348,7 @@ MUTATIONS_ARCHIVE3 = [
     "replace": "semantic \u7de8\u96c6\u306f orchestrator \u660e\u793a\u627f\u8a8d\u5fc5\u9808",
 },
     {
-    "name": "Check 454 (危険域 file の予算登録): BUDGET-DATA から check_repository_consistency.py の "
+    "name": "Check 454 (危険域 file の予算登録): BUDGET-DATA から mutation_samples_archive.py の "
             "登録行を除去 → その file は Check 52 の advisory 対象から外れ、**早期警告が一度も出ないまま** "
             "Check 365 の 1,000 行 BLOCKING へ飛ぶ状態へ戻る。導入時に実在の未登録 5 file を検出した "
             "class の回帰防止 (帰属実測済: 発火するのは 454 のみ。52/59/365 は緑のまま —— "
@@ -360,9 +360,10 @@ MUTATIONS_ARCHIVE3 = [
             "これを捕捉しない** —— anchor は解決するし一意でもあり、ただ load-bearing でなくなるだけだから。"
             "捕捉層は probe だけである。SURVIVED になったら、危険域に残っている file へ**指し直す**こと"
             "(対象は `git ls-files` で >800 行の登録済み file を数えれば分かる)。"
-            "現在の対象は分割トラック完遂後の薄い dispatcher なので、これ以上縮む予定は無い",
+            "2026-12-23: 前の対象の本体 check_repository_consistency.py が 942 → 813 行へ縮んだ (自己整合 45/70/431 を checks_self_integrity.py へ) ので、"
+            "11-19 から閉じた archive の mutation_samples_archive.py (946 行) へ指し直した (対照で鳴るのは 454 と、§2 表の自身の行数の 424)",
     "file": ROOT / "docs" / "architecture" / "file-size-budget.md",
-    "find": ".github/scripts/check_repository_consistency.py | 950 | advisory\n",
+    "find": ".github/scripts/mutation_samples_archive.py | 950 | advisory\n",
     "replace": "",
 },
     {
