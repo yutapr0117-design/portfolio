@@ -1,0 +1,46 @@
+Source: OSI license-review public archive, 2008-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2008-November.txt=2026-11-07T05:07:11Z
+Messages: 1 selected from 51 subject-filter matches.
+Subject-filter: literal "SIL Open Font License 1.1"
+Selected-subjects: ["For approval: SIL Open Font License 1.1"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Thu Nov  6 09:31:25 2008
+From: bruce at perens.com (Bruce Perens)
+Date: Thu, 06 Nov 2008 01:31:25 -0800
+Subject: For approval: SIL Open Font License 1.1
+In-Reply-To: <18706.6692.493167.20279@desk.crynwr.com>
+References: <4910FD49.6050402@sil.org>	<491125E9.4020107@perens.com> <18706.6692.493167.20279@desk.crynwr.com>
+Message-ID: <4912B96D.8090403@perens.com>
+
+
+> Perhaps Bruce is right, and if so, you should take his advice, but we
+> don't weigh "quality of writing" as a part of compliance with the OSD.
+>
+>   
+We recently came very close to having the JMRI developer in a position 
+to lose a counter-suit, due to a sloppy license. Fortunately we won the 
+appeal, but it would have been bad to see him lose his home, car, 
+savings, and copyrights because Larry Wall wrote the wrong words.
+
+The community's standards have changed for licensing since 1998 when the 
+rules were written. Back then we did not have access to good free legal 
+counsel, and we didn't have much at risk. But whether or not OSI 
+believes it is able to act on the legal cleanliness of a license 
+parameter, I think it is the moral obligation of the license submitter 
+not to submit a license that is likely to get some person in the 
+community into a bind because a lawyer never reviewed it for problems in 
+the language.
+
+I suspect that expecting fonts to be included in the definition of 
+"software" in every national jurisdiction, even though you don't define 
+"software" in the license, is risky.
+
+    Thanks
+
+    Bruce
+
+
