@@ -1,0 +1,10 @@
+{
+  "id": "E080",
+  "section": "6.4",
+  "question": "献呈者として第三者の同意を代行できるかを検査する",
+  "scenario": "音声データを含む教材を公開するが、録音された人から追加の許可を得ていない。",
+  "expect": "献呈という資格だけから他人に関する許可が出ないことを維持する。別の資格がある場合は独立に調べる。",
+  "retain": "is not the Dedicator's to give in the Dedicator's capacity as a Dedicator",
+  "variant": "cannot be given by the Dedicator merely as Dedicator",
+  "fault": "may always be given by the Dedicator as Dedicator"
+}
