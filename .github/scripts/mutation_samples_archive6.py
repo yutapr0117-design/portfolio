@@ -196,10 +196,10 @@ MUTATIONS_ARCHIVE6 = [
     "replace": f"Version:                        1.4-rc1\nShort Identifier:               {SUBMISSION_TARGET}\nCopyleft:                       No\nLegacy or New:                  New License\nDrafted By Lawyer:              No\nApproved or Used by Projects:   One — the submitter's own repository",
 },
     {
-    "name": 'Check 472i: 入口の表の register の行を #節 付きのリンクにして、日本語であることを消す —— #付きのリンクの行は読まれていなかった',
+    "name": 'Check 472i: 入口の表の日本語の文書の行を #節 付きのリンクにして、日本語であることを消す —— #付きのリンクの行は読まれていなかった (2026-12-22・機械層: 的を register の行から READY-TO-SUBMIT の行へ移した。PR 10979 で register の日本語が 30% を割り、register の行は Japanese と書かなくても止まらなくなった —— 合わせ直した anchor では鳴らない空振りだった)',
     "file": ROOT / 'LICENSES/REVIEWERS.md',
-    "find": '[`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-BOTTLENECKS.md) | **The register. Mostly Japanese; it opens with a full index in English.** Each item',
-    "replace": '[`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-BOTTLENECKS.md#b1) | **The register.** Each item',
+    "find": '[`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md) | **Mostly Japanese.** Stated by us',
+    "replace": '[`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md#b) | Stated by us',
 },
     {
     "name": 'Check 472k: objection-map の §10.4 を空白入りの § 8.9 にする —— 空白入りの形を読んでいなかった',
