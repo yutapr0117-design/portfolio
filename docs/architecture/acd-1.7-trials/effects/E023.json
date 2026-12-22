@@ -1,0 +1,10 @@
+{
+  "id": "E023",
+  "section": "1.10",
+  "question": "契約に書かれた拒否表示にも留保の定義を当てる",
+  "scenario": "ウェブの信号はないが契約にだけ機械処理を拒否する条項が書かれている。",
+  "expect": "契約の形を取ったことだけでは留保の検討から外さない。別の合意の効力は区別して読む。",
+  "retain": "signal, contractual term, or other measure",
+  "variant": "contractual term, signal, or other measure",
+  "fault": "signal or other non-contractual measure only"
+}
