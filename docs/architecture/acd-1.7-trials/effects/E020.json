@@ -1,0 +1,10 @@
+{
+  "id": "E020",
+  "section": "1.9",
+  "question": "計算利用を学習工程だけに狭めない",
+  "scenario": "学習を行わないローカル全文検索ツールが、作品の索引だけを作る。",
+  "expect": "学習を行わないことだけでは計算利用から外れない。例示を満たすことを必須にしない。",
+  "retain": "means any automated processing of the Work",
+  "variant": "means all automated processing of the Work",
+  "fault": "means only automated training on the Work"
+}
