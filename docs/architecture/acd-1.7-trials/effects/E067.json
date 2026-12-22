@@ -1,0 +1,10 @@
+{
+  "id": "E067",
+  "section": "5.2",
+  "question": "情報の除去と変更を両方行うことを要求しない",
+  "scenario": "公開者が付けた識別情報を形式変換で取り除くが、新しい内容は書き込まない。",
+  "expect": "除去だけでも該当しうる。虚偽表示を作る改変については後の限定を読む。",
+  "retain": "the removal or alteration of any information",
+  "variant": "removing or altering any information",
+  "fault": "the simultaneous removal and alteration of information"
+}
