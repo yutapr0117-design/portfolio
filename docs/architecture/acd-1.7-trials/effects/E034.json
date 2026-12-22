@@ -1,0 +1,10 @@
+{
+  "id": "E034",
+  "section": "2.3",
+  "question": "特許許諾の輸出と輸入を双方向に保つ",
+  "scenario": "製造国から出荷し、別の国で受け取る。発送者と受取人は別会社である。",
+  "expect": "輸入だけでなく輸出も列挙に残す。対象国の権利、支配、因果関係まで満たすとは仮定しない。",
+  "retain": "lend, lease, import, export, keep",
+  "variant": "lend, lease, export, import, keep",
+  "fault": "lend, lease, import but not export, keep"
+}
