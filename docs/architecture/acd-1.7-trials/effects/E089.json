@@ -1,0 +1,10 @@
+{
+  "id": "E089",
+  "section": "8.1",
+  "question": "無保証の範囲から黙示の保証を落とさない",
+  "scenario": "明示の保証文は付いていないが黙示の保証の有無が争われた。",
+  "expect": "条文上の否認の列挙に黙示のものも残す。現地で否認が効くかは別途確認する。",
+  "retain": "EXPRESS, IMPLIED, OR STATUTORY",
+  "variant": "IMPLIED, EXPRESS, OR STATUTORY",
+  "fault": "EXPRESS OR STATUTORY BUT NOT IMPLIED"
+}
