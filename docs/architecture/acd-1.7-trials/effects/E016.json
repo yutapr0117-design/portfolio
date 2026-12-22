@@ -1,0 +1,10 @@
+{
+  "id": "E016",
+  "section": "1.6",
+  "question": "録音と放送を別々の権利として残す",
+  "scenario": "放送事業者が番組の放送に関する権利だけを保有している状況を置く。",
+  "expect": "放送に関する権利を録音の保有に従属させない。番組に含まれる第三者の権利まで広げない。",
+  "retain": "rights in performances, recordings, and broadcasts",
+  "variant": "rights in broadcasts, recordings and performances",
+  "fault": "rights in performances and recordings but not broadcasts"
+}
