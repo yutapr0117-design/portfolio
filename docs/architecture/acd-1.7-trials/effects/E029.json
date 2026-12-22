@@ -1,0 +1,10 @@
+{
+  "id": "E029",
+  "section": "2.2",
+  "question": "将来の手段による実行を排除しない",
+  "scenario": "公開時に存在しなかった仮想機械でオブジェクトコードを実行する。",
+  "expect": "手段が新しいことを理由に許諾対象から外さない。対象の形式と利用目的を別に評価する。",
+  "retain": "by any present or future means",
+  "variant": "by any means now or in the future",
+  "fault": "only by means known at publication"
+}
