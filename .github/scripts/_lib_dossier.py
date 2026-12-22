@@ -756,6 +756,9 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
 #                 記録・任命の記録は未確認** (報告は委員でもできる。Berkus 氏の終わりと並ぶので始まり 2026-01 は推定)。2025〜2026 の写し
 #                 (~/osi-archive-cache・2026-12-22 の取得・最後の通は 2026-12-03) の同氏の 98 通で、引用でない行に "chair" は 0 (採掘の census・機械層が当て直した・
 #                 2026-12-22)。2026-08-27 の license-review は "[on behalf of the Licensing Committee]" と結ぶ —— 委員会の名で書くが委員長とは名乗らない。
+#                 **役の出所はリストの外に在る**: OSI のブログ "ATO 2026: Open Source Licensing 101" (2026-11-24・Nick Vidal 氏の掲載) の前書きが同氏を
+#                 "Chair of OSI’s License Committee" と書く (readings-7 の §1.488・ドシエが指摘)。読みなのは始まりの月だけ (Berkus 氏を労う
+#                 2026-02-20 と同氏の報告の 2026-03-20 の間・2026-01 は境目を広く取った値)。
 #   Nelson      — 2003-04 の license-discuss "License Approval Committee" で委員会を作り "I'd like it if somebody would step forward to
 #                 serve as the Committee chair" (このとき委員長ではない)。本人が報告の冒頭に "I'm the chair of the license approval
 #                 committee. This is my report" と書いた通が 2004-02〜2010-12 に在る (census_board_self_identification.py・2026-11-27)。
