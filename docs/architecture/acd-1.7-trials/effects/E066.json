@@ -1,0 +1,10 @@
+{
+  "id": "E066",
+  "section": "5.2",
+  "question": "アクセスだけを遮断する技術的手段を含める",
+  "scenario": "入手時にだけアクセス制限があり、一旦取得すると実行は自由である。",
+  "expect": "取得と使用の両方を同時に制限することを要件にしない。積極的な許可の対象かは別に評価する。",
+  "retain": "restricts access to or use of a copy",
+  "variant": "limits access to or use of a copy",
+  "fault": "restricts both access to and use of a copy"
+}
