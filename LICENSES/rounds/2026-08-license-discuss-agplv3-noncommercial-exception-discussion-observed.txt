@@ -1,0 +1,964 @@
+Source: OSI license-discuss public archive, 2026-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-discuss-2026-August.txt=2026-10-24T12:25:13Z
+Messages: 14 selected from 14 subject-filter matches.
+Subject-filter: literal "For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception"
+Selected-subjects: ["For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception", "Retracting: For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception"]
+Senders: Shao Kai, Stefano Maffulli, David Woolley, Kevin P. Fleming, McCoy Smith, Bradley =?iso-8859-1?Q?M=2E_K=FChn?=, Andrew Katz, Henrik Ingo, Pamela Chestek, Bruce Perens
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From lemonhub.io at icloud.com  Sun Aug  2 16:21:04 2026
+From: lemonhub.io at icloud.com (Shao Kai)
+Date: Mon, 3 Aug 2026 00:21:04 +0800
+Subject: [License-discuss] For Discussion: GNU Affero General Public License
+ v3.0 with NonCommercial Exception
+Message-ID: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+
+Hello OSI community,
+
+I am writing to open a discussion on a new license draft that I have been
+working on: the GNU Affero General Public License v3.0 with NonCommercial
+Exception (short name: AGPL-3.0-with-NonCommercial-Exception).
+
+Overview
+
+This license is a composite of the standard AGPLv3 (unmodified) and an
+additional permission granted pursuant to AGPLv3 Section 7. The additional
+permission exempts non-commercial use from the source code disclosure
+obligations set forth in AGPLv3 Sections 5 and 13.
+
+Core Principle
+
+  - Non-commercial use (personal learning, internal business operations,
+    free public services, nonprofit activities, etc.) -> no source code
+    disclosure required.
+
+  - Commercial use (selling products, providing fee-based SaaS, embedding
+    in commercial offerings, etc.) -> source code disclosure required for
+    the Derivative Work.
+
+Rationale
+
+AGPLv3 addresses the network service loophole by requiring source code
+disclosure for all network services, regardless of whether they are
+commercial or non-commercial. While this protects the community from
+proprietary exploitation, it imposes a significant compliance burden on
+legitimate non-commercial actors -- including educational institutions,
+nonprofit organizations, and enterprises using software internally without
+external distribution.
+
+This license preserves AGPLv3's protections for the commercial ecosystem
+while relieving non-commercial users of unnecessary compliance burdens.
+Commercial use still triggers full AGPLv3 copyleft obligations, ensuring
+that commercial entities that build products on the software must
+contribute back to the community.
+
+Comparison with AGPLv3
+
+The key difference lies in when source code disclosure is required:
+
+  - Internal use (no distribution):
+      AGPLv3: No disclosure required.
+      This License: No disclosure required.
+
+  - Free public SaaS:
+      AGPLv3: Disclosure required.
+      This License: No disclosure required (exempt).
+
+  - Commercial distribution:
+      AGPLv3: Disclosure required.
+      This License: Disclosure required.
+
+  - Commercial SaaS:
+      AGPLv3: Disclosure required.
+      This License: Disclosure required.
+
+In short, this License is more permissive for non-commercial and internal
+uses, while preserving the same copyleft obligations for commercial
+activities as AGPLv3.
+
+Conformance with the Open Source Definition (OSD)
+
+I have prepared a full analysis of the license's conformance with each of
+the ten OSD criteria, which is available in the repository.
+
+The key point I would like to highlight is OSD Section 6 (No Discrimination
+Against Fields of Endeavor). This license does not restrict any field of
+endeavor. All fields -- including business, research, education, and
+non-profit -- are permitted to use the software. The additional permission
+is a relaxation of obligations for non-commercial use, not a restriction on
+commercial use. Commercial use is fully permitted; it merely carries the
+same copyleft obligations that AGPLv3 already imposes.
+
+Legal Review Status
+
+This license has not yet been reviewed by independent legal counsel. It was
+drafted based on the existing and OSI-approved AGPLv3 text, with the
+additional permission structured to comply with AGPLv3 Section 7. I am
+seeking community feedback to refine and validate the license before formal
+submission.
+
+Repository
+
+The complete license text and supporting documentation are available at:
+
+  https://github.com/OpenReciprocal/AGPL-3.0-with-NonCommercial-Exception
+
+The repository contains:
+  - Full license text (LICENSE)
+  - README with core rules and quick reference
+  - FAQ
+  - OSI approval rationale and OSD conformance analysis
+  - Compatibility matrix
+
+Questions for the Community
+
+  1. Does the non-commercial exemption as defined in the additional
+     permission raise any concerns regarding OSD Section 6 (No
+     Discrimination Against Fields of Endeavor)?
+
+  2. Are the definitions of "Non-Commercial Purposes" and "Commercial
+     Purposes" sufficiently clear and enforceable?
+
+  3. Are there any compatibility issues with other OSI-approved licenses
+     that I may have overlooked?
+
+  4. Does the additional permission, as drafted pursuant to AGPLv3
+     Section 7, properly maintain the integrity of the AGPLv3 while
+     adding the intended exemption?
+
+I welcome any feedback, questions, or suggestions for improvement. Thank
+you for your time and consideration.
+
+Best regards,
+
+OpenReciprocal
+https://github.com/OpenReciprocal
+lemonhub.io at icloud.com
+
+From stefano at maffulli.net  Mon Aug  3 13:00:35 2026
+From: stefano at maffulli.net (Stefano Maffulli)
+Date: Mon, 3 Aug 2026 15:00:35 +0200
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+Message-ID: <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+
+On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>    1. Does the non-commercial exemption as defined in the additional
+>       permission raise any concerns regarding OSD Section 6 (No
+>       Discrimination Against Fields of Endeavor)?
+
+Yes, unequivocally. It's stated in 
+https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+
+I haven't processed the other questions.
+
+/stef
+
+
+From forums at david-woolley.me.uk  Mon Aug  3 13:43:13 2026
+From: forums at david-woolley.me.uk (David Woolley)
+Date: Mon, 03 Aug 2026 14:43:13 +0100
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+	 <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+Message-ID: 
+ <44c6ca88361794a84516d0c59481b56fc014f3db.camel@david-woolley.me.uk>
+
+On Mon, 2026-08-03 at 15:00 +0200, Stefano Maffulli wrote:
+> On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+> >    1. Does the non-commercial exemption as defined in the
+> > additional
+> >       permission raise any concerns regarding OSD Section 6 (No
+> >       Discrimination Against Fields of Endeavor)?
+> 
+> Yes, unequivocally. It's stated in 
+> https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+> 
+
+That was my immediate reaction, but thinking about it, the GPL V2 is
+more nuanced. Whilst it requires non-commercial users to provide the
+source code, it allows them an extra way of doing so:
+
+"c) Accompany it with the information you received as to the offer to
+distribute corresponding source code. (This alternative is allowed only
+for noncommercial distribution and only if you received the program in
+object code or executable form with such an offer, in accord with
+Subsection b above.)"
+
+Also it is generally accepted that distribution within an organisation
+is not to its employees, but to itself, as a corporate person, so there
+is no real distribution, and there is no need to provide source code.
+
+I haven't analyzed the Affero licence in respect of these cases.
+
+From lists.osi-license-discuss at kevin.km6g.us  Mon Aug  3 13:49:05 2026
+From: lists.osi-license-discuss at kevin.km6g.us (Kevin P. Fleming)
+Date: Mon, 03 Aug 2026 09:49:05 -0400
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0
+ with NonCommercial Exception
+In-Reply-To: <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+Message-ID: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+
+On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+> On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>>    1. Does the non-commercial exemption as defined in the additional
+>>       permission raise any concerns regarding OSD Section 6 (No
+>>       Discrimination Against Fields of Endeavor)?
+>
+> Yes, unequivocally. It's stated in 
+> https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+>
+> I haven't processed the other questions.
+
+That was my additional reaction too, but I'm willing to consider that 'additional permissions' may be acceptable on a field-of-endeavor basis where 'fewer permissions' are not, as long as the baseline set of permissions would otherwise be compatible with the OSD.
+
+From mccoy at lexpan.law  Mon Aug  3 14:47:23 2026
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Mon, 3 Aug 2026 07:47:23 -0700
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+ <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+Message-ID: <a066c336-2424-41a9-90f2-f8566b0bab9b@lexpan.law>
+
+I general, OSI doesn't approve partial licenses or add-ons to existing 
+licenses. Although this is presented as a complete license 
+(AGPL+additional permission) I think this one falls within that 
+prohibition. Specifically since AGPL (as well as the other v3 *GPLs) do 
+allow for additional permissions, this seems like it is simply availing 
+itself of that option to tack some customized terms to an approved license.
+So I think this probably is not approvable for that reason, but worth a 
+discussion on the board to see if others differ on that point.
+
+FWIW, there are lots of additional permissions floating around (most 
+famously, with the kernel) and those haven't ever successfully gone 
+through the approval process AFAIK.
+
+On 8/3/2026 6:49 AM, Kevin P. Fleming via License-discuss wrote:
+> On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+>> On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>>>     1. Does the non-commercial exemption as defined in the additional
+>>>        permission raise any concerns regarding OSD Section 6 (No
+>>>        Discrimination Against Fields of Endeavor)?
+>> Yes, unequivocally. It's stated in
+>> https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+>>
+>> I haven't processed the other questions.
+> That was my additional reaction too, but I'm willing to consider that 'additional permissions' may be acceptable on a field-of-endeavor basis where 'fewer permissions' are not, as long as the baseline set of permissions would otherwise be compatible with the OSD.
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+
+From bkuhn at ebb.org  Mon Aug  3 17:06:00 2026
+From: bkuhn at ebb.org (Bradley =?iso-8859-1?Q?M=2E_K=FChn?=)
+Date: Mon, 3 Aug 2026 10:06:00 -0700
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with
+ NonCommercial Exception
+In-Reply-To: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <a066c336-2424-41a9-90f2-f8566b0bab9b@lexpan.law>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+Message-ID: <anDKeM9oXs-5Wt0D@ebb.org>
+
+Greetings, Shao!  I'm the inventor of the Affero clause and a
+co-author of AGPLv1 and AGPLv3.  I have some relevant expertise and
+prior work to share that relates directly to your inquiry.
+
+Shao Kai via License-discuss wrote:
+> This license is a composite of the standard AGPLv3 (unmodified) and
+> an additional permission granted pursuant to AGPLv3 Section 7. The
+> additional permission exempts non-commercial use from the source
+> code disclosure obligations set forth in AGPLv3 Sections 5 and 13.
+
+Any such term (however drafted) is *not* an “additional permission”.
+This is prima facie obvious — as what you propose specifically
+*restricts* the rights of downstream users (as opposed to *granting*
+them specific permissions for something that AGPLv3 prohibits).
+
+What you propose is called a “further restriction” in the AGPLv3.
+Specifically, AGPLv3§7¶4 states:
+>> All other non-permissive additional terms are considered "further
+>> restrictions" within the meaning of section 10. If the Program as
+>> you received it, or any part of it, contains a notice stating that
+>> it is governed by this License along with a term that is a further
+>> restriction, you may remove that term. If a license document
+>> contains a further restriction but permits relicensing or
+>> conveying under this License, you may add to a covered work
+>> material governed by the terms of that license document, provided
+>> that the further restriction does not survive such relicensing or
+>> conveying.
+
+Thus, your restriction text will create a giant, time-consuming NOOP
+for your users to wade through and get the right answer.  When they
+read the text carefully, they'll realize they can just remove the
+further restriction and continue to operate under the plain AGPLv3.
+
+What's more, this particular “further restriction” that you're
+promulgating actually harms the community you're trying to help (the
+non-commercial users) — because if they *aren't* sufficiently
+observant to the full text of your license (i.e., “AGPLv3 + your
+further restriction”), they'll *incorrectly think* they can
+redistributed and/or deploy the system without provision of source
+code — only to have one of their users read the license more
+carefully and make a world of pain for them — which will likely
+blowback to you, as the original drafter and promulgator.
+
+Meanwhile, even if you change approaches and successfully build a
+license like this (more on that below), you'll become a pariah in the
+FOSS community like MongoDB did when they made the SS Public License.
+(Past license-review list discussion on their SS Public License is here:
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003815.html
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003837.html
+)
+
+SS Public License is not a FOSS license, but it continues to exist
+without ongoing legal and political pain (for MongoDB) *because*
+Elliot drafted an *entirely different* license and merely reused most
+of APGLv3's text in their his own SS Public License.
+
+If you insist on doing a non-FOSS license like you propose, you'll
+need to follow Elliot (Smith) Horowitz's model and roll your own.
+
+Finally, here are a few links to work/writing I've done regarding
+AGPLv3§7¶4 that you may find helpful. The definitive one is …
+https://sfconservancy.org/blog/2026/apr/16/badgeware-onlyoffice-nextcloud-affero-gpl/
+
+… but these explain some historical context and past similar situations:
+https://sfconservancy.org/blog/2018/aug/22/commons-clause/
+https://sfconservancy.org/blog/2022/mar/30/neo4j-v-purethink-open-source-affero-gpl/
+https://sfconservancy.org/news/2023/feb/09/kuhn-neo4j-purethink-expert-report/
+
+ * * *
+
+BTW, I am sad (but not surprised) that the folks involved with OSI
+leadership (past and present) did not point out this *primary*
+fundamental problem with your proposal.  The responses I see
+elsewhere in this thread are of the “form over function” variety.
+
+The most relevant point here is: Shao's proposal yields a license
+that *does* meet the OSD because the “further restriction” is
+removable.  To implicitly focus on the discussion on the esoteric
+question of “hypothetically speaking, if AGPLv3§7¶4 didn't exist,
+would this meet the OSD and/or would OSI even evaluate it?” is 🙄.
+
+Speaking as co-author of AGPLv3, I take this opportunity to (yet)
+again request that the (past and present) OSI leadership stop
+ignoring the AGPLv3§7¶4 elephant in the room when issues like this
+arise.  While I suspect no one consciously intended to mislead Shao
+away from the *real issue*, the cagey responses from OSI-affiliated
+folks *do* subtly give the impression that “it *is* possible to
+construct an AGPLv3-based non-FOSS license”.  Intentional or not,
+that's an unfriendly act toward AGPLv3 (and copyleft generally).
+
+Furthermore, as Perry McCoy Smith (who is the occupant of one of
+OSI's Board seats) pointed out: OSI historically had historically
+*not* taken positions about license with add-ons.  Yet, OSI *did*
+take a position on Neo4j's “further restrictions” manipulations and
+then doubled-down on it when errors were pointed out.  This is an
+inconsistency in OSI's rhetoric that appears to now be resurfacing.
+If not corrected, it will probably continue to harm the AGPLv3 and
+its adoption.
+--
+     -- bkühn — he/them — On Fediverse (via Mastodon): https://fedi.copyleft.org/@bkuhn
+
+From lemonhub.io at icloud.com  Mon Aug  3 17:30:19 2026
+From: lemonhub.io at icloud.com (Shao Kai)
+Date: Tue, 4 Aug 2026 01:30:19 +0800
+Subject: [License-discuss] Retracting: For Discussion: GNU Affero General
+ Public License v3.0 with NonCommercial Exception
+Message-ID: <1D00EEDF-9779-4B8B-B0EB-87F0021D2A88@icloud.com>
+
+I am retracting my proposal for the GNU Affero General Public License v3.0
+with NonCommercial Exception.
+
+I would like to thank Bradley M. Kuhn for his detailed and insightful
+response, which clarified the distinction between "additional permissions"
+and "further restrictions" under AGPLv3 Section 7 Paragraph 4. I also
+thank McCoy Smith for his response regarding OSI's policy on approving
+"add-ons" to existing licenses. My apologies for the delayed reply — I
+only just discovered that the list replies had been filtered into my spam
+folder.
+
+These responses have made it clear that the current proposal is not viable
+within the AGPLv3 framework and would not be approvable by OSI.
+
+I will take the time to read the materials provided and reconsider the
+overall approach.
+
+Thank you to everyone who took the time to review and respond.
+
+Best regards,
+
+OpenReciprocal
+https://github.com/OpenReciprocal
+
+From andrewjskatz at gmail.com  Mon Aug  3 19:23:20 2026
+From: andrewjskatz at gmail.com (Andrew Katz)
+Date: Mon, 3 Aug 2026 20:23:20 +0100
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+References: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+Message-ID: <DD5EDB3B-51A9-48E7-A077-9987525ECDB7@gmail.com>
+
+IMV an additional permission, even if NC limited, does not prevent the licence from being open source. 
+
+A quick thought experiment: code is dual licensed under GPL and CC-BY-NC. Is it open source? Yes, clearly, because a recipient can use it (etc) under GPL. The addition of another optional licence cannot act as an additional restriction under the GPL. Of course if the code is modified and redistributed under the NC licence, that is not open source, but there’s no contradiction there. 
+
+This proposal is essentially for a dual licence under an open source licence and another restrictive licence. 
+
+Best
+
+Andrew
+
+
+
+Andrew Katz
++44 7970 835001
+I'm emailing from my smartphone, so please excuse terseness!
+
+
+> On 3 Aug 2026, at 14:51, Kevin P. Fleming via License-discuss <license-discuss at lists.opensource.org> wrote:
+> 
+> ﻿On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+>>> On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>>>   1. Does the non-commercial exemption as defined in the additional
+>>>      permission raise any concerns regarding OSD Section 6 (No
+>>>      Discrimination Against Fields of Endeavor)?
+>> 
+>> Yes, unequivocally. It's stated in
+>> https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+>> 
+>> I haven't processed the other questions.
+> 
+> That was my additional reaction too, but I'm willing to consider that 'additional permissions' may be acceptable on a field-of-endeavor basis where 'fewer permissions' are not, as long as the baseline set of permissions would otherwise be compatible with the OSD.
+> 
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+> 
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+
+From bkuhn at ebb.org  Mon Aug  3 19:44:43 2026
+From: bkuhn at ebb.org (Bradley =?iso-8859-1?Q?M=2E_K=FChn?=)
+Date: Mon, 3 Aug 2026 12:44:43 -0700
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <DD5EDB3B-51A9-48E7-A077-9987525ECDB7@gmail.com>
+References: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+ <DD5EDB3B-51A9-48E7-A077-9987525ECDB7@gmail.com>
+Message-ID: <anDvqxYSA4gW9ZvE@ebb.org>
+
+Andrew Katz wrote about 20 minutes ago:
+> This proposal is essentially for a dual licence under an open
+> source licence and another restrictive licence.
+
+I think you've misunderstood the proposal.  (Note that the initial
+email in this thread wasn't self-contained; it linked to a draft.)
+
+I do agree with you that a meta-license-style that offers permission
+under “EITHER AGPLv3 OR SomeWeirdNewThing” is a straightforward
+situation.  But the situation as proposed is more complex.
+
+Anyway, the dual license you mention and what Shao proposed *are
+both* FOSS licenses …
+> IMV an additional permission, even if NC limited, does not prevent
+> the licence from being open source.
+… but for very different reasons, and the reason you state does not
+apply to Shao's (now-withdrawn) proposal.
+
+That proposal remains FOSS license specifically because AGPLv3
+permits removal of the weird new terms by anyone (and everyone) in
+the distribution chain.  They may operate under plain AGPLv3 (which
+mandates provision of Corresponding Source).  The whole distribution
+chain remains a FOSS one, because the removal can be done by anyone
+at any time and they can then demand Corresponding Source from the
+entity that Conveyed/deployed it to/at them.
+
+By contrast, “EITHER AGPLv3 or SomeWeirdNewThing” is a FOSS license
+because it grants two separate lines of permissions, and downstream
+recipient/user may choose either.  If they choses AGPLv3, then
+SomeWeirdNewThing goes away entirely throughout their distribution
+chain.  If they chooses SomeWeirdNewThing that clearly isn't FOSS,
+then that whole distribution chain is now a non-FOSS distribution
+chain.  IOW, there is *no* copyleft guarantee with this structure.
+One might as well just release it under MIT license.
+--
+     -- bkühn — he/them — On Fediverse (via Mastodon): https://fedi.copyleft.org/@bkuhn
+
+From mccoy at lexpan.law  Mon Aug  3 20:57:00 2026
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Mon, 3 Aug 2026 13:57:00 -0700
+Subject: [License-discuss] Retracting: For Discussion: GNU Affero General
+ Public License v3.0 with NonCommercial Exception
+In-Reply-To: <1D00EEDF-9779-4B8B-B0EB-87F0021D2A88@icloud.com>
+References: <1D00EEDF-9779-4B8B-B0EB-87F0021D2A88@icloud.com>
+Message-ID: <4d173627-7e96-48a0-8706-9a8cd0ad4706@lexpan.law>
+
+Thank you for indicating retraction.
+
+Just FYI: this list "license-discuss" is for discussion of licenses, not 
+for getting licenses approved. That list is "license-review." If this 
+had been on "license-review" I would have asked that the discussion be 
+shut down after retraction, but since this is a discussion thread it can 
+continue (although might end naturally as being essentially moot).
+
+On 8/3/2026 10:30 AM, Shao Kai via License-discuss wrote:
+> I am retracting my proposal for the GNU Affero General Public License v3.0
+> with NonCommercial Exception.
+>
+> I would like to thank Bradley M. Kuhn for his detailed and insightful
+> response, which clarified the distinction between "additional permissions"
+> and "further restrictions" under AGPLv3 Section 7 Paragraph 4. I also
+> thank McCoy Smith for his response regarding OSI's policy on approving
+> "add-ons" to existing licenses. My apologies for the delayed reply — I
+> only just discovered that the list replies had been filtered into my spam
+> folder.
+>
+> These responses have made it clear that the current proposal is not viable
+> within the AGPLv3 framework and would not be approvable by OSI.
+>
+> I will take the time to read the materials provided and reconsider the
+> overall approach.
+>
+> Thank you to everyone who took the time to review and respond.
+>
+> Best regards,
+>
+> OpenReciprocal
+> https://github.com/OpenReciprocal
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+
+From henrik.ingo at gmail.com  Wed Aug  5 09:47:21 2026
+From: henrik.ingo at gmail.com (Henrik Ingo)
+Date: Wed, 5 Aug 2026 12:47:21 +0300
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+ <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+Message-ID: 
+ <CAKHyketrRU8a9exZMy-riGqgij1uyt5t--p0G8XZEByMXDR-RA@mail.gmail.com>
+
+On Mon, Aug 3, 2026 at 4:51 PM Kevin P. Fleming via License-discuss <
+license-discuss at lists.opensource.org> wrote:
+
+> On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+> > On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+> >>    1. Does the non-commercial exemption as defined in the additional
+> >>       permission raise any concerns regarding OSD Section 6 (No
+> >>       Discrimination Against Fields of Endeavor)?
+> >
+> > Yes, unequivocally. It's stated in
+> > https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+> >
+> > I haven't processed the other questions.
+>
+> That was my additional reaction too, but I'm willing to consider that
+> 'additional permissions' may be acceptable on a field-of-endeavor basis
+> where 'fewer permissions' are not, as long as the baseline set of
+> permissions would otherwise be compatible with the OSD.
+>
+
+Giving more permissions to someone is the same as giving less permissions
+to someone else. The typical use of additional permissions ought to be such
+that they apply to all users equally.
+
+Also the specific exception, both wrt the group and the obligation being
+exempted here, is targeting such fundamental and well understood topics,
+that I almost assume this is more of a fun legal crossword puzzle than an
+actually serious proposal. (Because it is clever, I'll admit as much.)
+
+So, from an OSI point of view, it's kind of well established that treating
+commercial and non-commercial software differently is not possible for an
+open source license. There isn't much to add here.
+
+But perhaps more important in this case is to understand that the proposed
+additional permission is invalid and ineffective: you cannot use agplv3 as
+a baseline for this purpose. The key is to understand that the requirement
+to distribute source code is not some onerous burden you can buy your way
+out of, rather it is a fundamental right of the *recipient* of the license.
+In fact, section 7 says exactly this:
+
+
+
+
+
+*" All other non-permissive additional terms are considered
+"furtherrestrictions" within the meaning of section 10.  If the Program as
+youreceived it, or any part of it, contains a notice stating that it
+isgoverned by this License along with a term that is a furtherrestriction,
+you may remove that term."*
+
+And to be clear, the proposed "additional permission" here is actually a
+restriction of the rights of the recipient, so it is a "further
+restriction". Section 10 is about the rights of the recipient, and starts
+with the right to remove such additional restrictions, which leads to a
+situation where you have now distributed software using the standard
+unmodified agplv3 to a recipient which is going to exercise their right to
+demand from you a copy of the corresponding source.
+
+So probably shouldn't recommend this idea to anyone who didn't want to
+publish their source code.
+
+henrik
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260805/7ead222f/attachment.htm>
+
+From pamela at chesteklegal.com  Thu Aug  6 04:41:23 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Wed, 5 Aug 2026 21:41:23 -0700
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <DD5EDB3B-51A9-48E7-A077-9987525ECDB7@gmail.com>
+References: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+ <DD5EDB3B-51A9-48E7-A077-9987525ECDB7@gmail.com>
+Message-ID: <90128601-b064-413a-a2ae-22604314e4c4@chesteklegal.com>
+
+Dear Shao Kai,
+
+I agree with Andrew's take on it, which is that in operation it is 
+effectively two licenses. It is the AGPL with an additional, 
+conceptually acceptable, permission, which is to be relieved of the 
+obligation to provide source code for some uses. But anyone downstream 
+can remove the additional permission, and it then becomes a standard 
+AGPL. I don't think the fact that it discriminates in favor of a group 
+in some situations means it no longer meets the OSD -- the GPL licenses 
+themselves have different compliance obligations for noncommercial uses, 
+in the AGPLv3 in Section 6(c).
+
+I say it's conceptually acceptable, but a limitation tied to 
+commerciality is very difficult to define and even more difficult when 
+you're trying to add it to an existing license. Your terms introduce 
+ambiguity because you have contradicted some of the terms of the 
+AGPL. The AGPL says in Section 2 "This License explicitly affirms your 
+unlimited permission to run the unmodified Program." However, you may be 
+taking away some of that unlimited permission with your definition of 
+"Non-Commercial Purposes" where you define it as "(b) internal 
+deployment or service delivery by a legally registered 
+non-profit organization, educational institution, or government agency, 
+provided that such use is in furtherance of the organization's 
+charitable, educational, or public-service mission as defined in its 
+governing documents." Internal deployment of AGPL-licensed materials has 
+no compliance obligations for anyone, commercial or non-commercial, but 
+you've said it's only allowed for a "legally registered 
+non-profit organization, educational institution, or government agency" 
+(consistent with their non-profit mission). Should I interpret this to 
+mean that a commercial company using it internally will have to provide 
+the source code, even though that's not required under the AGPL?
+
+Similarly, "Commercial Purposes" prohibit "providing the Software or any 
+Derivative Work thereof as a backend component of a fee-based online 
+service (including but not limited to SaaS, PaaS, API services, or 
+backend engines) to third parties." A "backend" component may simply be 
+running the unmodified Program, which the AGPL allows without any source 
+code obligation, but your addition seems to say it will have a source 
+code obligation. The section on "Commercial Purposes" is also 
+problematic in another way -- I assume it's meant to be clarification of 
+what is NOT Non-Commercial Purposes, but it would be better to call it 
+that, rather than introducing a new defined term that is not used 
+as-such in the document. You've set up two separate buckets that will 
+have a gap between them, creating ambiguity.
+
+You also prohibit " providing fee-based technical support, consulting, 
+implementation, customization, or training services that involve 
+modification, copying, or distribution of the Software or any Derivative 
+Work, unless such services do not involve any modification, copying, or 
+distribution of the Software." It would not be an infringement of 
+copyright for someone to get paid to provide consulting, implementation, 
+customization or training (since the AGPL allows all of those 
+activities) and it's an unresolved question, discussed at length with 
+respect to the SSPL, whether trying to extend rights arising from 
+copyright to non-copyright areas is appropriate for open source 
+licenses. The AGPL, which only has the source code obligation for 
+modified code, is an example of trying to avoid overreach, so it's 
+interesting that of all licenses you've added this to the AGPL.
+
+In your section 4 "Attribution Obligation" you require a "valid URL 
+pointing to the original source code repository of the Software." This 
+doesn't jump out at me as an OSD problem (although it is a practical 
+problem, 
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-July/006117.html), 
+but it looks to me like an AGPL problem because a url is not an 
+Additional Permission that you can add under Section 7.
+
+So conceptually you are probably ok under the OSD (except for the 
+undecided question about overextension), but there are other traps you 
+also have to also look out for.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+
+On 8/3/2026 12:23 PM, Andrew Katz wrote:
+> IMV an additional permission, even if NC limited, does not prevent the licence from being open source.
+>
+> A quick thought experiment: code is dual licensed under GPL and CC-BY-NC. Is it open source? Yes, clearly, because a recipient can use it (etc) under GPL. The addition of another optional licence cannot act as an additional restriction under the GPL. Of course if the code is modified and redistributed under the NC licence, that is not open source, but there’s no contradiction there.
+>
+> This proposal is essentially for a dual licence under an open source licence and another restrictive licence.
+>
+> Best
+>
+> Andrew
+>
+>
+>
+> Andrew Katz
+> +44 7970 835001
+> I'm emailing from my smartphone, so please excuse terseness!
+>
+>
+>> On 3 Aug 2026, at 14:51, Kevin P. Fleming via License-discuss <license-discuss at lists.opensource.org> wrote:
+>>
+>> ﻿On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+>>>> On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>>>>    1. Does the non-commercial exemption as defined in the additional
+>>>>       permission raise any concerns regarding OSD Section 6 (No
+>>>>       Discrimination Against Fields of Endeavor)?
+>>> Yes, unequivocally. It's stated in
+>>> https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+>>>
+>>> I haven't processed the other questions.
+>> That was my additional reaction too, but I'm willing to consider that 'additional permissions' may be acceptable on a field-of-endeavor basis where 'fewer permissions' are not, as long as the baseline set of permissions would otherwise be compatible with the OSD.
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-discuss mailing list
+>> License-discuss at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+
+From bruce at perens.com  Thu Aug  6 17:48:31 2026
+From: bruce at perens.com (Bruce Perens)
+Date: Thu, 6 Aug 2026 11:48:31 -0600
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+ <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+Message-ID: 
+ <CAK2MWOtDOTLmLjKEOdrr3VVFwbMBKRJyP99M0G6bsQ+jTx+7kQ@mail.gmail.com>
+
+The field-of-endeavor terms of the OSDs seem to be the ones that people
+have the most problems with, which is ironic since the goal is
+anti-discrimination. I wrote this term into the OSD not only in response to
+the various freeware licenses that restricted commercial use, but
+specifically because of my experience with the license of Berkeley SPICE at
+the time. This license restricted use of this electronic circuit simulation
+program by the Police of South Africa. This was an "ethical" license, like
+all of the so-called "ethical" licenses to follow it, and like them was
+both impossible of enforcement (because of a problem in lawsuits against
+sovereign powers that even some of the most prominent lawyers associated
+with OSI at the time did not seem to understand) and problematic in its
+discrimination, especially because by the time we wanted to put SPICE in
+Debian the police of South Africa were 50% black and Apartheid had been
+defeated for white a while, yet the license term stood! I wrote to a
+license executive at University of California and got no help, obviously I
+have better contacts there today and they know what Open Source is now :-)
+But the nature of inappropriate "legacy discrimination" in well-meaning
+licenses that just got stale, and the potential for pro-life and pro-choice
+licenses led me to think that Debian (and then Open Source) should be a
+neutral ground where people of different opinions could put them aside to
+make great software. The sentiment stands today.
+
+I don't think discriminatory release fromn terms, rather than imposition of
+extra ones, would be that harmful, but we have had 30 years of Open Source
+without even much (if any) discussion of a need for it, so I doubt it's
+necessary. We have always had an approved way of doing it, which is to use
+two licenses and give the user a choice, the discriminatory license not
+being OSI certified, and the non-discriminatory license in this case
+already is.
+
+    Thanks
+
+    Bruce
+
+On Mon, Aug 3, 2026 at 7:52 AM Kevin P. Fleming via License-discuss <
+license-discuss at lists.opensource.org> wrote:
+
+> On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+> > On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+> >>    1. Does the non-commercial exemption as defined in the additional
+> >>       permission raise any concerns regarding OSD Section 6 (No
+> >>       Discrimination Against Fields of Endeavor)?
+> >
+> > Yes, unequivocally. It's stated in
+> > https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+> >
+> > I haven't processed the other questions.
+>
+> That was my additional reaction too, but I'm willing to consider that
+> 'additional permissions' may be acceptable on a field-of-endeavor basis
+> where 'fewer permissions' are not, as long as the baseline set of
+> permissions would otherwise be compatible with the OSD.
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Official statements by the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+>
+
+
+-- 
+Bruce Perens K6BP
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260806/0f3f31f8/attachment.htm>
+
+From pamela at chesteklegal.com  Thu Aug  6 22:59:33 2026
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Thu, 6 Aug 2026 15:59:33 -0700
+Subject: [License-discuss] For Discussion: GNU Affero General Public
+ License v3.0 with NonCommercial Exception
+In-Reply-To: 
+ <CAK2MWOtDOTLmLjKEOdrr3VVFwbMBKRJyP99M0G6bsQ+jTx+7kQ@mail.gmail.com>
+References: <2815EA33-F655-445F-B8E2-AAA256F40973@icloud.com>
+ <d8aa1006-97d7-4694-b1ea-73bbcb4112d1@maffulli.net>
+ <3d441507-2632-498e-9306-390d1284c40e@app.fastmail.com>
+ <CAK2MWOtDOTLmLjKEOdrr3VVFwbMBKRJyP99M0G6bsQ+jTx+7kQ@mail.gmail.com>
+Message-ID: <8e786451-7b9d-4959-9d03-d50eb9937b3e@chesteklegal.com>
+
+It is an interesting thought experiment about what the reaction would be 
+if the latitude was given for something offensive, like scammers, rather 
+than a group that we are generally sympathetic too.
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+4641 Post St.
+Unit 4316
+El Dorado Hills, CA 95762
++1 919-800-8033
+pamela at chesteklegal.com
+www.chesteklegal.com
+
+
+On 8/6/2026 10:48 AM, Bruce Perens via License-discuss wrote:
+> The field-of-endeavor terms of the OSDs seem to be the ones that 
+> people have the most problems with, which is ironic since the goal is 
+> anti-discrimination. I wrote this term into the OSD not only in 
+> response to the various freeware licenses that restricted commercial 
+> use, but specifically because of my experience with the license of 
+> Berkeley SPICE at the time. This license restricted use of this 
+> electronic circuit simulation program by the Police of South Africa. 
+> This was an "ethical" license, like all of the so-called "ethical" 
+> licenses to follow it, and like them was both impossible of 
+> enforcement (because of a problem in lawsuits against sovereign powers 
+> that even some of the most prominent lawyers associated with OSI at 
+> the time did not seem to understand) and problematic in its 
+> discrimination, especially because by the time we wanted to put SPICE 
+> in Debian the police of South Africa were 50% black and Apartheid had 
+> been defeated for white a while, yet the license term stood! I wrote 
+> to a license executive at University of California and got no help, 
+> obviously I have better contacts there today and they know what Open 
+> Source is now :-) But the nature of inappropriate "legacy 
+> discrimination" in well-meaning licenses that just got stale, and the 
+> potential for pro-life and pro-choice licenses led me to think that 
+> Debian (and then Open Source) should be a neutral ground where people 
+> of different opinions could put them aside to make great software. The 
+> sentiment stands today.
+>
+> I don't think discriminatory release fromn terms, rather than 
+> imposition of extra ones, would be that harmful, but we have had 30 
+> years of Open Source without even much (if any) discussion of a need 
+> for it, so I doubt it's necessary. We have always had an approved way 
+> of doing it, which is to use two licenses and give the user a choice, 
+> the discriminatory license not being OSI certified, and the 
+> non-discriminatory license in this case already is.
+>
+>     Thanks
+>
+>     Bruce
+>
+> On Mon, Aug 3, 2026 at 7:52 AM Kevin P. Fleming via License-discuss 
+> <license-discuss at lists.opensource.org> wrote:
+>
+>     On Mon, Aug 3, 2026, at 09:00, Stefano Maffulli wrote:
+>     > On 8/2/26 18:21, Shao Kai via License-discuss wrote:
+>     >>    1. Does the non-commercial exemption as defined in the
+>     additional
+>     >>       permission raise any concerns regarding OSD Section 6 (No
+>     >>       Discrimination Against Fields of Endeavor)?
+>     >
+>     > Yes, unequivocally. It's stated in
+>     >
+>     https://opensource.org/licenses/common-reasons-for-rejection-of-licenses
+>     >
+>     > I haven't processed the other questions.
+>
+>     That was my additional reaction too, but I'm willing to consider
+>     that 'additional permissions' may be acceptable on a
+>     field-of-endeavor basis where 'fewer permissions' are not, as long
+>     as the baseline set of permissions would otherwise be compatible
+>     with the OSD.
+>
+>     _______________________________________________
+>     The opinions expressed in this email are those of the sender and
+>     not necessarily those of the Open Source Initiative. Official
+>     statements by the Open Source Initiative will be sent from an
+>     opensource.org <http://opensource.org> email address.
+>
+>     License-discuss mailing list
+>     License-discuss at lists.opensource.org
+>     http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+>
+>
+>
+> -- 
+> Bruce Perens K6BP
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Official statements by the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-discuss mailing list
+> License-discuss at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260806/3e318efd/attachment-0001.htm>
+
