@@ -703,7 +703,7 @@ def run(ctx):
             #   1 つ入れば、別の採用者は本文を書き換えないと使えない（基準 1 の *"without changing
             #   the terms"* が崩れる）が、上の型はどれも当たらない。"a repository" のような不定の語は
             #   1.0 から 1.6 草案まで定義（Contribution）に在り、固有ではないので数えない。前書き
-            #   （最初の区切りの線より上。1.1 / 1.2 / 1.6 草案は "this repository" を前書きに持つ）は
+            #   （最初の区切りの線より上。1.1 / 1.2 / 1.5 / 1.6 草案は "this repository" を前書きに持つ）は
             #   条文ではないと本文が自分で書くので、この型だけは区切りの線より下に当てる。
             (r"\b(?:this|our)\s+(?:repository|repo|project|website|web\s+site|site|package|program|software|product|codebase)\b", "指示語"),
         ]
