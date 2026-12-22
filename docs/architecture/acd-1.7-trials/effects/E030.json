@@ -1,0 +1,10 @@
+{
+  "id": "E030",
+  "section": "2.2",
+  "question": "素材の利用を既知の方式だけに限定しない",
+  "scenario": "将来初めて実用化された解析用途に対して、許諾目的の文を読む。",
+  "expect": "手段の新しさとは別に、用途自体が未知だった場合も目的文がカバーする。第三者の権利までは含まない。",
+  "retain": "every use, known or unknown",
+  "variant": "every use, whether known or unknown",
+  "fault": "only uses known at dedication"
+}
