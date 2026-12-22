@@ -18,7 +18,7 @@
 #   "License Committee Report for August 2007").
 # 2026-11-16: split by the year the conversation began, before the 1,000-line ceiling (Check 365). This file holds
 #   conversations begun before 2010; THREAD-CANDIDATES-2010.txt holds 2010 onward. --pin writes both (candidate_rows reads both).
-# census-definition: 29965db7d5427ac3 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
+# census-definition: c3b03272e0d4ad72 (census_decision_statements.py の候補の定義。変えたら --pin で回し直す)
 # census-input-sha256: a6ec8c86df16cadc187edf55714436e7e347230daf4c34457f2526b5d724cb52
 1999-04-14	Copyright
 1999-04-14	Get ready....
@@ -112,6 +112,8 @@
 2001-03-20	Apache vs. BSD licenses
 2001-04-04	APSL 1.2
 2001-04-12	Certification Mark: OSI Certified
+2001-04-17	namespace protection compatible with the OSD?
+2001-04-20	copyrightable APIs?
 2001-04-22	tomsrtbt license, take 4
 2001-06-17	SUN Binary Code License
 2001-06-21	Copyright & License Questions
@@ -132,6 +134,7 @@
 2001-09-25	click, click, boom
 2001-09-27	forums
 2001-09-28	News. was[Re: forums]
+2001-10-13	Is inherited class a derivative work?
 2001-10-18	fileset without makefiles Open Source?!
 2001-10-30	Article on open-source licenses (and the OSI)
 2001-10-30	Intel's proposed BSD + Patent License
