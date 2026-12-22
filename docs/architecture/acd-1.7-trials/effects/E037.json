@@ -1,0 +1,10 @@
+{
+  "id": "E037",
+  "section": "2.4",
+  "question": "再許諾と譲渡の独立性を保持する",
+  "scenario": "利用者が事業を譲渡し、従来のライセンスを新会社に移す想定で読む。",
+  "expect": "再許諾とは別に移転可能性が残ること。譲受人の直接の許諾経路とも区別する。",
+  "retain": "sublicensable, and transferable",
+  "variant": "transferable, and sublicensable",
+  "fault": "sublicensable, but not transferable"
+}
