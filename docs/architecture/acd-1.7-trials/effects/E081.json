@@ -1,0 +1,10 @@
+{
+  "id": "E081",
+  "section": "7.1",
+  "question": "沈黙で既に利用できる複製の権限を縮めない",
+  "scenario": "何年も権利行使がなく、公開者と連絡が取れない既存の複製を受け取った。",
+  "expect": "不行使や時間の経過だけで与えられた範囲を狭めない。冒頭の否定がどの動詞に掛かるか確認する。",
+  "retain": "silence, delay or non-enforcement by the Dedicator narrows",
+  "variant": "delay, silence or non-enforcement by the Dedicator narrows",
+  "fault": "silence, delay or non-enforcement by the Dedicator preserves"
+}
