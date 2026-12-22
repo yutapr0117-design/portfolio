@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-venue.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-22
 reachable-via: ACD-1.0.reviewer-positions.md
 canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの審査者の立場) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.against.md
 ---
@@ -196,7 +196,7 @@ Endeavor clause. **I wrote that clause.**"* ——ACD-1.0 §4.3 / §10.1 は利�
 | 57 | Bruce Perens | あり |
 | 27 | McCoy Smith | あり |
 | 25 | Josh Berkus | あり |
-| 25 | Pamela Chestek（2025-03 まで Licensing Committee 委員長・以後委員）| あり |
+| 25 | Pamela Chestek（2025-03 まで Licensing Committee 委員長・以後委員・境目は reviewer-positions §1.60）| あり |
 | 15 | David Woolley | あり |
 | 11 | Kevin P. Fleming | あり |
 | **11** | **Roland Turner** | **🔴 無し** |
