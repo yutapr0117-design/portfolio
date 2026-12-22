@@ -1,0 +1,10 @@
+{
+  "id": "E035",
+  "section": "2.3",
+  "question": "派生物の特許上の取扱いを無改変版に閉じない",
+  "scenario": "機能を残したまま別言語に移植し、元作品由来の機能だけが請求項に関係する。",
+  "expect": "派生した素材も(a)の入口に残す。追加しただけの機能は別途原因を特定する。",
+  "retain": "as to the Work or anything derived from it",
+  "variant": "for the Work or anything derived from it",
+  "fault": "as to the unmodified Work alone"
+}
