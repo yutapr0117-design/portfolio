@@ -1,15 +1,15 @@
 ---
 file: .github/scripts/checks_license_surfaces.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
-canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース) / LICENSES/FROZEN.md
+last-updated: 2026-12-23
+canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
 # .github/scripts/checks_license_surfaces.py
 
 ## What
 
-ライセンスの機械可読面と凍結を守る Check 群: **444**（ライセンス宣言の cross-surface coherence）/ **445**（SPDX 提出用 XML の同期）/ **451**（機械可読記述子と条文）/ **452**（提出準備マーカー）/ **453**（凍結中の提出物の sha256）。
+ライセンスの機械可読面を守る Check 群: **445**（SPDX 提出用 XML の同期）/ **451**（機械可読記述子と条文）/ **452**（提出準備マーカー）。444 は 2026-11-08 に `checks_license_declaration.py` へ、453（凍結中の提出物の sha256）と 490（確定した本文）は 2026-12-23 に `checks_license_freeze.py` へ分けた。
 
 ## Why
 
@@ -31,13 +31,7 @@ Check 451 / 451d は `loads_descriptor` で記述子を読む。同じ object �
 
 ## Constraints
 
-Check 453cは草案の再投稿の選択も10個の一時ファイルで検査する。記録の順序が変わっても最新の投稿から30日を数え、別の節のURLを借りず、不正または曖昧な投稿記録を古い記録で代用しない。
-
-- Check 490 の節数導出は、CLAUSE-MAP が無い版は直前の節数を使う。不正な既存表は490cの誤りを残し、対応先がすべて `—` の表も検査を落とさず節の不足として照合する。
-- Check 453 / 453d は `_lib_freeze_data.freeze_rows` が読む一意で完了した表を使う。表外の pin で欠落を補わず、重複表・未完了表・不正行を拒否する。13条件の合成対照を Check 453 で実行し、次版の正当な追記も維持する。
-#5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
-
-Check 453c は `submission_gate.clock_selftest_errors()` の10条件も実行する。同一瞬間にUTCとJSTで日付が異なっても、提出と確定の入口が既定UTCで同じ待期・未来日付を判定し、明示 `today` は保持する。一時資料とmock時計だけを使い、正式な固定資料や読みを扱わない。
+- 2026-12-23: 453（凍結中の提出物）と 490（確定した本文）は `checks_license_freeze.py` へ移した。その 2 つの Constraints も向こうの写しへ移した。
 
 - 適用する版は `LICENSE` の 2 行（SPDX 識別子と `Full text:`）から導出する。版の決め打ちを足さない。
 - 445 は存在する各版の XML を同じ版の本文と照合する。識別子は適用宣言でなく出典の本文から導出する。不一致の案内は、凍結物の上書きを求めず、版の指定と生成器の確認を促す。

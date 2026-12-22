@@ -114,7 +114,8 @@ CHECK_SOURCE_FILES: list = [
     ROOT / ".github" / "scripts" / "checks_residual_coherence.py",  # split: residual project/Speakable/route + theme-color/sitemap/manifest (146-148/304-309)
     ROOT / ".github" / "scripts" / "checks_seo_baseline.py",  # split: SEO/AIO date-ISO + URL-resolution + HTTPS/meta baseline (181-189 minus 187)
     ROOT / ".github" / "scripts" / "checks_aio_config.py",  # split: AIO entity/crawler identity + CI/config governance (62-69)
-    ROOT / ".github" / "scripts" / "checks_license_surfaces.py",  # split: ライセンスの提出物と凍結 (445/451/452/453/490)
+    ROOT / ".github" / "scripts" / "checks_license_surfaces.py",  # split: ライセンスの提出物 (445/451/452・453/490 は 2026-12-23 に freeze へ)
+    ROOT / ".github" / "scripts" / "checks_license_freeze.py",  # split 2026-12-23: 凍結と確定 (453/490・surfaces から)
     ROOT / ".github" / "scripts" / "checks_license_declaration.py",  # split 2026-11-08: ライセンス宣言の cross-surface coherence (444)
     ROOT / ".github" / "scripts" / "checks_governance_sync.py",  # split: AIO/AI2AI/llms freshness & governance sync (21-27)
     ROOT / ".github" / "scripts" / "checks_license_gate.py",  # split: 出す版を替える前の門の固定 (504)
@@ -425,6 +426,8 @@ _checks_aio_config.run(_ctx)
 # 445/451/452/453/490 は 2026-10-26 に、444 は 2026-11-08 に分離 (それぞれ元の file が advisory を超えた)
 import checks_license_surfaces as _checks_license_surfaces
 _checks_license_surfaces.run(_ctx)
+import checks_license_freeze as _checks_license_freeze  # 2026-12-23 に surfaces から分けた (453/490)・出力の順を保つため直後に置く
+_checks_license_freeze.run(_ctx)
 import checks_license_declaration as _checks_license_declaration
 _checks_license_declaration.run(_ctx)
 
