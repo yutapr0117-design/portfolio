@@ -1,0 +1,42 @@
+Source: OSI license-review public archive, 2015-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-22)
+Source-copy-mtimes-UTC: license-review-2015-September.txt=2026-10-24T12:28:17Z
+Messages: 1 selected from 67 subject-filter matches.
+Subject-filter: literal "OSET Public License"
+Selected-subjects: ["Submission of OSET Public License for Approval"]
+Senders: Meeker, Heather J.
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From hmeeker at omm.com  Mon Sep  7 18:01:19 2015
+From: hmeeker at omm.com (Meeker, Heather J.)
+Date: Mon, 7 Sep 2015 18:01:19 +0000
+Subject: [License-review] Submission of OSET Public License for Approval
+In-Reply-To: <55E8C24B.6010908@postgresql.org>
+References: <588CF6CE14FFAB47AF5CEC6660C350764F25A535@USHTMB1X.firm.omm.com>
+ <55E7581A.2030304@postgresql.org>
+ <588CF6CE14FFAB47AF5CEC6660C350764F25E43E@USHTMB1X.firm.omm.com>
+ <55E8C24B.6010908@postgresql.org>
+Message-ID: <588CF6CE14FFAB47AF5CEC6660C350764F264EFE@USHTMB1X.firm.omm.com>
+
+I was sidetracked because Section 4 is, for the most part, already in MPL 2.0 (whereas 3.5B is the new language we added).  In Section 4, we added "national security or necessity of public interest" to "statute, judicial order, or regulation."  So if there is a concern generally with this mechanism, it also exists for MPL 2.0.  If there is a difference, it would be a matter of national security or necessity of public interest that is not embodied in any law.  I would expect that to be rare, but the clarification was important to our constituency.  
+
+-----Original Message-----
+From: Josh Berkus [mailto:josh at postgresql.org] 
+Sent: Thursday, September 03, 2015 2:58 PM
+To: Meeker, Heather J.; License submissions for OSI review
+Cc: Gregory Miller; John Sebes; christine at osetfoundation.org
+Subject: Re: [License-review] Submission of OSET Public License for Approval
+
+On 09/03/2015 02:49 PM, Meeker, Heather J. wrote:
+> 2. Ability to adjust terms downstream
+> This provision says you can "place additional conditions on the right granted" and that would not include additional grants of rights or waiver of conditions.  That distinction may sound like a legal technicality, but in open source licensing there is an important difference between license conditions -- which narrow a grant of rights -- and granting additional rights or removing conditions.  For example, in most copyleft licenses, you cannot place additional conditions on the exercise of the license at all, or remove any condition.   Our variation is actually very narrow -- only as required by law.  I take your point that states can pass crazy laws.  But if a law says a state can't use the software for elections except with restriction X, and the license (such as GPL) says you can't impose restriction X, then the state cannot use the software at all, and we are trying to avoid this result.
+
+Um ... no?
+
+I'm talking about clause 4, 4. Inability to Comply Due to Statue or
+Regulation.  This quite clearly allows recipients to waive some or all
+of the license provisions.
+
+--Josh Berkus
+
