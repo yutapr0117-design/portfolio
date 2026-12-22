@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_spdx_license_xml.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-22
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.spdx.xml / .github/scripts/generate_status.py
 ---
 
@@ -40,7 +40,7 @@ SPDX への収録が受理されると提出者は **XML とテストテキス�
 
 - **現行生成器は本文に `<optional>` / `<alt>` を置かない。** 本文をそのまま再符号化する実装方針であり、
   SPDX の照合規則を §16.4 が禁じるという意味ではない。照合用タグは表記の識別を定め、改変本文の頒布を許可しない。
-  Work に添える通知の Full text URL には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
+  Work に添える通知の Full text URL と、角括弧の空欄（1.6 草案の 10.1 の名と日付・2026-12-22・issue 10588）には `<alt>` を使う。公式根拠は `docs/architecture/acd-license-rationale.md` §9。
 - **preamble を落とさない。** 現行生成器はこれも含めて保存する。SPDX の照合は定められた非実質的な差を扱い、ファイル全体の byte 一致を求めるものではない。
 - **ライセンス本文には `<optional>` / `<alt>` によるマッチング緩和を使わない。** ACD-1.0 §16.4 が
 
