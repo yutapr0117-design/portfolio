@@ -228,3 +228,9 @@ fb31f23663b3e3b2
 fde75d9497c083c7
 fe9ad59085364573
 ffb8f6c1a01f4040
+# 我々の文（REVIEWERS.md の "The new language" の節の見出しと右の列・CHANGES-ACD-1.6-FROM-1.0.txt の項 8）。
+#   SUBMISSION-MATERIALS-DEVICES.md の「"The new language" の 3 行」の節が 1.6 草案への当て直しのために引く（2026-12-22・issue 10493）
+own: The new language, next to the nearest approved text
+own: Nothing, in this sentence alone — 0BSD is as unconditional
+own: ACD-1.4 uses the Directive's own verbs
+own: Narrower in express words for recipients; the effect is likely kept.
