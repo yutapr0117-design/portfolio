@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-21
+last-updated: 2026-12-22
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -38,6 +38,29 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 ### O27
 
 **§1.3 (§1.2 in 1.0) also puts many kinds of material under one text.** The harm he names needs a clause that some of the material cannot justify; ACD's material-specific clauses only remove duties or add permissions (§1.125). That is our reading, and the steward's defence he was answering is not a committee finding. The chair said in 2024 that the area *"needs room to develop"*, which may not happen if OSI dictates *"whether that is a single license for all components or separate licenses"*. His objection is later
+
+### O33
+
+*(Written 2026-12-22 for this row (issue 10584), not moved from the map under agenda 106; the cell in the map is cut from it. Clause numbers in this entry are those of the 1.6 draft (main 8976ec2), not ACD-1.4.)* **Lands on the version to be submitted: the phrase is there eight times, and each place has to be answered.** Chestek wrote of PUWL that [*"The phrase "to the fullest extent permitted by applicable law" is surplusage too; it goes without saying that's the extent to which it can be enforced."*](rounds/2025-10-license-discuss-puwl-chestek-fullest-extent-surplusage-observed.txt#L42-L44) Counted below the dividing line of the 1.6 draft (whitespace collapsed, case ignored), *to the fullest extent the law permits* appears eight times, in one form. What each one limits, and whether Section 2.7 of the draft already reaches it:
+
+| Place in the 1.6 draft | What the phrase limits | In Section 2.7's list? | Why it is there |
+| :-- | :-- | :-- | :-- |
+| Section 2.7 | Every surrender, grant, permission, waiver, consent, authorisation, withdrawal, disclaimer, limitation and covenant, each *"in its own right, cumulatively, for every jurisdiction"* | It is the list | The general clause; it makes each effect stand alone where another fails |
+| Section 5.3 | Estoppel of the Dedicator from saying the Dedication is revocable | No (estoppel is not a covenant: the covenant is the sentence before) | Agenda 108 (T170 (ii)), one form instead of several |
+| Section 7.2 | Binding successors, assignees and others who take a right | No | Same |
+| Section 7.4 | Reliance by a recipient, as intended beneficiary, on the covenants and undertakings | No | Same (T204 folded into it) |
+| Section 8.1 | The capitalised warranty disclaimer | **Yes** (*disclaimer*) | Agenda 94 (T236): where a business supplies the Work with goods or services, a disclaimer with no limit of its own can be read as void as a whole, or as a misleading representation (UK Consumer Rights Act 2015 ss 31 and 47; Australian Consumer Law ss 64 and 29(1)(m)); Section 2.7 is far from the clause |
+| Section 8.2 | The capitalised limitation of liability | **Yes** (*limitation*) | Present, in another wording, since ACD-1.0 (its Section 14.1); agenda 108 kept it in the one form |
+| Section 10.2 | The Dedicator's adoption of a notice as signature | No | Agenda 108 (T170 (ii)) |
+| Section 10.4 | A contributor's adoption of the notice and the submission as signature | No | Same |
+
+Two other phrases do a different job and are not counted: Section 4.2 (*"So far as the law requires acceptance"*, a condition on whether acceptance is needed at all) and Section 9.2 (*"where lawful"*, a condition on where reformation is allowed). The moral-rights waiver Chestek was reading has no qualifier in the 1.6 draft (Section 2.6).
+
+**What approved licences do.** A byte copy of 56 approved texts as SPDX holds them, counted by script on 2026-12-09 ([the copy and the counts](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L70-L109)): 22 of the 56 limit a provision by what the law permits, 33 times in all, **at most three times and in at most two forms in one text**, each at the provision it limits; none gathers the limit in one general clause. GPL-3.0 places it at the warranty disclaimer ([Section 15](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L44-L44)) and at the limitation of liability ([Section 16](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L48-L48)), GPL-2.0 in the same two places — **where Sections 8.1 and 8.2 of the draft put it.** That answers the two places Section 2.7 already reaches: approved text keeps the limit at the disclaimer even though it would go without saying.
+
+**What does not go away, at the same weight.** (1) Eight is outside the range of the 56: the highest count there is three, and GPL-3.0, whose length (5,644 words) is the cap the 1.6 draft is held to, has two. (2) Section 2.7 is a general clause carrying the phrase, a form none of the 56 uses, and the phrase is then repeated at two places that Section 2.7's own list names. Read by Chestek's rule (*"every word is necessary and meaningful"*, 2026-06-08), a reviewer can ask what Section 2.7's phrase adds where the clause itself carries one, or what the phrase at Sections 8.1 and 8.2 adds where Section 2.7 applies; our answer is consumer law at the clause, not a difference in effect. (3) The reasons for the four places outside Section 2.7's list (estoppel, binding, reliance, signature) are ours, written in the trial drafts; no reviewer has accepted them. (4) The 56 are not all 141 approved licences, and a text with more occurrences may be among the rest.
+
+**This entry does not establish** that eight occurrences will be accepted, or that the objection will not be raised. ACD-1.4, the frozen text, has the phrase nine times (`ACD-1.0.against-2.md` #337); the answers above are for the 1.6 draft, which is not the version yet submitted.
 
 ### O34
 
