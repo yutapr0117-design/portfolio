@@ -267,6 +267,8 @@ def existing_local_sources_506(root, paragraph):
     A local path must name a file inside LICENSES/rounds. This does not read
     its contents or establish that it supports the case cited in the paragraph.
     """
+    directory = (root / "LICENSES" / "rounds").resolve()  # 呼び出しごとに 1 度 (2026-12-23・機械層: 一致ごとに解いていた)
+
     def keep(match):
         value = match.group(0)
         if not value.startswith("rounds/"):
@@ -275,7 +277,6 @@ def existing_local_sources_506(root, paragraph):
         # inside it. Sentence punctuation is not part of a snapshot filename.
         local = value.rstrip(".")
         try:
-            directory = (root / "LICENSES" / "rounds").resolve()
             path = (root / "LICENSES" / local).resolve(strict=True)
             if path.is_relative_to(directory) and path.is_file():
                 return value

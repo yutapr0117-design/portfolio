@@ -66,9 +66,14 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
     ]
     border = {"2003-05", "2003-06", "2003-07", "2003-08", "2003-09", "2003-10", "2003-11", "2003-12", "2004-01",
               "2019-02", "2019-03", "2019-04", "2019-05", "2025-03", "2026-01", "2026-02"}
+    # どの型も名 (?P<n>) と日付 (?P<d>) を持つので、どちらかが無い行は型に当たらない —— 先に飛ばす (2026-12-23・機械層: 505 は
+    #   quotation の module の時間の 5 分の 1 で、行の大半は名も日付も持たない)
+    has_name, has_day = re.compile(name), re.compile(r"(?:19|20)\d\d-\d\d")
     n, bad = 0, []
     for f in files:
         for i, ln in enumerate(f.read_text(encoding="utf-8").split("\n"), 1):
+            if not (has_name.search(ln) and has_day.search(ln)):
+                continue
             for m in (m for p in forms for m in p.finditer(ln)):
                 if ln[:m.start()].endswith("「") and "」" in ln[m.end():m.end() + 12]:
                     continue
