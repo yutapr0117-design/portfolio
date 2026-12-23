@@ -109,6 +109,18 @@ _MUTATIONS_TAIL += [{
     "replace": "            if False:\n",
     "check": CHECK,
 }]
+_MUTATIONS_TAIL += [
+    {"name": "Check 489: discourse_posts の load_post で、題の写し (/t/<topic>.json) の sha256 と .topic.retrieved の照らしを外す —— 取得の後に変わった題を受領文の Topic: に写す (2026-12-23・採掘の対照)。discourse_posts.py --self-test の「取得の後に変わった題の写し」で鳴る",
+     "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+     "find": 'if hashlib.sha256(tdata).hexdigest() != trec.get("sha256") or json.loads(tdata).get("id") != topic:',
+     "replace": 'if json.loads(tdata).get("id") != topic:',
+     "check": CHECK},
+    {"name": "Check 489: discourse_posts の load_post で、題の写しの id と topic の番号の照らしを外す —— 別の topic の題を受領文の Topic: に写す (2026-12-23・採掘の対照)。discourse_posts.py --self-test の「別の topic の題の写し」で鳴る",
+     "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+     "find": 'if hashlib.sha256(tdata).hexdigest() != trec.get("sha256") or json.loads(tdata).get("id") != topic:',
+     "replace": 'if hashlib.sha256(tdata).hexdigest() != trec.get("sha256"):',
+     "check": CHECK},
+]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
             "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",

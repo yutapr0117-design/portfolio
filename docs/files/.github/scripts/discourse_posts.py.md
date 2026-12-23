@@ -49,3 +49,5 @@ OSI の Discourse（discuss.opensource.org）の投稿を扱う手回しの道�
 
 - **監査人**: 受領文の各投稿は頭の URL で確かめられる。Raw-SHA256 は `/raw` の応答の sha256 である。
 - **新卒**: `fetch` → `round --dry-run` → `round` の順に回す。topic ごとに 1 本の受領文にする（月は最初の投稿の created_at）。
+
+- 2026-12-23（採掘の対照）: 自己検査に 2 件を足した。load_post は、取得の後に変わった題の写し（`.topic.json` の sha256 が `.topic.retrieved` と違う）と、別の topic の題の写し（id が違う）を通さない。採掘が load_post のこの照らしを `if False:` にしたとき、前の自己検査は 38 passed のまま通った。sha256 の照らしと id の照らしを片方ずつ外す mutation を 2 本、Check 489 の名で登録した。
