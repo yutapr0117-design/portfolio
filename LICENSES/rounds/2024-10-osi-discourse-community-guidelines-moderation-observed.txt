@@ -1,0 +1,206 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 664/1, 664/2, 664/3, 664/4, 664/5, 664/6, 664/7, 664/8, 664/9, 664/10, 664/11 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 664/1=2026-12-23T10:50:52Z, 664/2=2026-12-23T10:51:10Z, 664/3=2026-12-23T10:51:27Z, 664/4=2026-12-23T10:51:44Z, 664/5=2026-12-23T10:52:02Z, 664/6=2026-12-23T10:52:19Z, 664/7=2026-12-23T10:52:36Z, 664/8=2026-12-23T10:52:54Z, 664/9=2026-12-23T10:53:11Z, 664/10=2026-12-23T10:53:29Z, 664/11=2026-12-23T10:53:46Z
+Raw-SHA256: 664/1=ecb7ea50ea771dc65ee7cf73ef465b5f7327e18776397253887b606d273d3994, 664/2=d4da6d1cc49cf4af2f83bef3c9c00306c2b47b96591dadab332021bf54601b7c, 664/3=c170549c3b6b84a10608473edd7cd5d2f03f2e6c680d2c5d9578970dcfe23a26, 664/4=41982ec10a4194e9ba2c9fc770005b576d9d114e79154a16361a1d1fa8659f13, 664/5=c3d72fc7e81c909373088c33a38fe5a777432a1beecb4b1acb42800fa2233400, 664/6=b0fac93607e1b04d742df21da23f86e352fb096e4086e75730f435a47fb3d57d, 664/7=f5968ce12863547a7ff768886efa346ac69d8b619050a796085b11714d35439b, 664/8=83cf9b0b225697400f176b760a83ced3eb674cc43a16158bff2387543859d22a, 664/9=c4d07fb19f09bac0db71da13f2c305b2c1583d1d22b72e81d5e2c138baca88ee, 664/10=ce581cfeba4220d34fb15f4f109c02ff5e7b9363a37bda5db0a6ecf336e8fe2a, 664/11=040c4999c5e9201013f9901770c37c371edfc6e4de3e019f052fceec83add68c
+Messages: 11 posts selected by topic/post number.
+Senders: Nick Vidal (nick), Kjetil Kjernsmo (kjetilk), Stefano Zacchiroli (zack), Mark Dingemanse (Mark), Gerardo Lisboa (gvlx), Cora Papadakis (cora), anon18632855, Shuji Sado (佐渡 秀治) (shujisado), José Pereira (jose.antonio), Mo Zhou (Debian) (lumin)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 664/1 -----
+From: nick (Nick Vidal)
+Date: 2024-10-11T13:23:41.250Z
+Version: 2 (updated 2024-10-14T12:39:13.674Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/1
+
+Dear forum members,
+
+We’d like to remind everyone of the importance of following our [community guidelines](https://discuss.opensource.org/faq) to ensure our forum remains a welcoming and productive space for all participants.
+
+**Key points to keep in mind:**
+
+1. **Give space for others**: We encourage everyone to contribute, but it’s equally important to allow others the opportunity to share their perspectives. Please be mindful of the frequency of your posts so that everyone has a chance to participate.
+
+2. **Avoid repeating arguments**: To keep discussions fresh and engaging, please refrain from repeating the same points or arguments. Let’s focus on moving the conversation forward by bringing new ideas or perspectives.
+
+3. **Limit creating new topics**: Before starting a new topic, please ensure that it’s necessary and that the subject hasn’t already been covered in an existing thread. Consolidating discussions helps everyone stay organized and focused.
+
+### Moderation Notice
+
+Please take a moment to review our [community guidelines](https://discuss.opensource.org/faq) and keep them in mind while participating. Repetitive posting, unnecessary topic creation, or failure to follow guidelines may result in actions being taken by the moderation team.
+
+Thank you for your understanding and support!
+----- post 664/2 -----
+From: kjetilk (Kjetil Kjernsmo)
+Date: 2024-10-11T13:51:15.908Z
+Version: 1 (updated 2024-10-11T13:51:15.908Z)
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/2
+
+Thank you for the reminder, @nick! 
+
+I agree that this forum is now hard to follow, and the arguments over data are now across a large number of threads. I have myself been in a position where addressing concerns becomes unwieldy. It is hard.
+
+I have also heard OSI lament that discussions are moving elsewhere, to LinkedIn and so on, which is rightly a concern of OSI. I don't mind OSI trying to direct the conversation into a particular forum, and recognize that the OSI must ensure that the forum is functioning well.
+
+However, I have noticed that OSI people aren't engaging that much in this forum anymore, for the most part, OSI seems to respond in blog posts. The level of engagement from OSI is [quite visible in the usage statistics](https://discuss.opensource.org/u?order=posts_read). That too, would be a force that drive people away from the forums, probably at least as much as the proliferation of topics and the move to LinkedIn. People get frustrated and forums start deteriorating when they are not where discussions occur.
+
+I certainly share most of the concerns that @Shamar listed in [List of unaddressed issues of OSAID RC1](https://discuss.opensource.org/t/list-of-unaddressed-issues-of-osaid-rc1/650), and would love to see OSI address them one-by-one. That, I believe would be very helpful and move a substantive discussion forward. I would also like to see OSI respond to @quaid 's [proposal](https://discuss.opensource.org/t/proposal-to-achieve-consensus-for-the-1-0-release/653). Without such engagement, I fear appeals to community guidelines are moot, and more importantly, much of the community will be alienated if the RC is approved on Oct 28th.
+----- post 664/3 -----
+From: zack (Stefano Zacchiroli)
+Date: 2024-10-11T14:11:52.582Z
+Version: 1 (updated 2024-10-11T14:11:52.582Z)
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/3
+
+I have found the forums completely unbearable the past few weeks: the very same arguments, no matter how good they are, are reposted tens of times, by the very same 2-3 people.
+
+I understand your requests, @kjetilk, and find most of them to be reasonable in terms of accountability. But I don't think that the lack of answers on those points justifies the previously described behavior. In fact, I consider that nothing could possibly justify it.
+
+(And note that I even *agree* myself with a number of the critiques raised against OSAID RC1, but I never dared flooding the forum with my arguments/counter-arguments. Posting them once should be enough, in any civil debate.)
+
+My 0.02€, as a mere volunteer participant in the OSAID process.
+----- post 664/4 -----
+From: Mark (Mark Dingemanse)
+Date: 2024-10-11T14:35:37.886Z
+Version: 2 (updated 2024-10-12T12:01:21.449Z)
+In-reply-to: 664/3
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/4
+
+I've found the forums interesting and lively over the past few weeks, with quite a few reveals and unexpected developments playing out. 
+
+I see the community putting forward constructive and substantive proposals, carrying out critical analyses, sharing relevant material from beyond the forums, and engaging in respectful dialogue.
+
+I share @kjetilk's diagnosis that some degree of repetitiveness in the most recent week or two may be the result of issues not clearly being responded to, except perhaps obliquely in posts on the OSI blog.
+
+With regard to the very helpful [open issues thread](https://discuss.opensource.org/t/list-of-unaddressed-issues-of-osaid-rc1/650/4), for instance, I found the absence of OSI engagement or acknowledgement remarkable.
+
+The main (again oblique) response to this I see is in @nick's admonition, above, to "focus on moving the conversation forward by bringing new ideas or perspectives."
+
+But that is not moving the conversation forward — it is changing the topic. 
+
+Perhaps the persistence of the can of worms that is data sharing is not to the liking of those who want to rush to a release, but it won't be gone just by looking away.
+----- post 664/5 -----
+From: kjetilk (Kjetil Kjernsmo)
+Date: 2024-10-11T14:58:02.922Z
+Version: 1 (updated 2024-10-11T14:58:02.922Z)
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/5
+
+Also having limited time, I found it both unbearable and interesting :slight_smile: 
+
+I don't want to provoke further metadiscussions, but I find that things go this way whenever you have an open discussion where people feel unheard. It could be a law of the information space (and we've not even near Godwin's probability yet).
+
+I think the way to go once that happens is not to try to limit the conversation, but to restructure the manner of the conversation. For example, get the open problems into issues, progress them across a Kanban board, direct the conversation so that everyone discuss the same problems at the same time in a predictable manner so that also those who do not have much time know how to prioritize their time. Discourse, however shiny it is, just cannot support conversations of such complexity as we have here.
+----- post 664/6 -----
+From: gvlx (Gerardo Lisboa)
+Date: 2024-10-11T16:27:46.740Z
+Version: 1 (updated 2024-10-11T16:27:46.740Z)
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/6
+
+We might be reaching the limits the interaction in a forum allows.
+
+I would prefer to run the OSAiD documents from a git repo, and address each question as an issue, where the discussion would be more specific.
+
+A few of pending issues are better addressed by providing real life examples and hypothetical scenarios, and allowing them to be analyzed in detail.
+
+Others are a mainly a question of prose and clarification.
+
+@quaid has already [provided a base repo](https://github.com/quaid/OSAID-WIP) (thank you), we could be working on it, if the OSI board is also a participant.
+
+
+What do you think?
+----- post 664/7 -----
+From: cora (Cora Papadakis)
+Date: 2024-10-11T17:55:17.271Z
+Version: 1 (updated 2024-10-11T17:55:17.271Z)
+In-reply-to: 664/3
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/7
+
+[quote="zack, post:3, topic:664"]
+And note that I even *agree* myself with a number of the critiques raised against OSAID RC1, but I never dared flooding the forum with my arguments/counter-arguments. Posting them once should be enough, in any civil debate.
+[/quote]
+
+For sure, it should be enough.
+
+But what if it isn't?
+What do you do if your interlocutor simply ignores the problems you point out, even though you know they will cause harm to many people?
+----- post 664/8 -----
+From: anon18632855
+Date: 2024-10-11T20:36:46.451Z
+Version: 1 (updated 2024-10-11T20:36:46.451Z)
+In-reply-to: 664/3
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/8
+
+[quote="zack, post:3, topic:664"]
+Posting them once should be enough, in any civil debate.
+[/quote]
+
+Agreed, and while that's often true for academia, this is a one-sided "debate" with showstopper issues being bureaucratically recorded only to be ignored, I'm told due to lack of authority. Different people naturally react differently to being ignored: some trust the process and sit on the sidelines after saying their piece, others feel it important to hold the line on principle, while many have simply given up and wandered off.
+
+It occurs to me the OSI has never actually done anything like this before as the original OSD was a rebadged verbatim copy of the DFSG published the year prior to its incorporation. Rather than codify requirements to protect the four essential freedoms for AI by consensus, they've contracted it out to an experimental "co-design" process that embarked on the impossible mission of defining something (anything) "open" that would satisfy the most diverse audience possible — which often does produce better results but was not at all what was required here and now constitutes a sunk cost.
+
+As at today, [OSI Finalizes a ‘Humble’ First Definition of Open Source AI](https://thenewstack.io/osi-finalizes-a-humble-first-definition-of-open-source-ai/) which totally redefines what "Open Source" means for everyone just as AI eats software, abdicates responsibility for risk to governments despite myriad showstopper issues, and shifts focus to "only bug fixes" despite not actually fixing any bugs (beyond dotting i's and crossing t's in the closed HackMD repo — [bikeshed painting](https://bikeshed.org/) if I've ever seen it).
+
+After the high-fives at ATO are done it'll be like the dog who caught the car, with a less-than-useless definition and a backlog of changes that could have been incorporated at any point this year continuing to be ignored. It won't be hyperactivity that kills this forum, but ineffectiveness. Maybe we have outgrown it and do need to move to a more traditional way of working and tracking outstanding issues, like an open Github repo that can be cloned and forked without gatekeepers. Perhaps the same can be (and has been) said of the OSI itself, and it should get back in its lane and focus on software.
+----- post 664/9 -----
+From: shujisado (Shuji Sado (佐渡 秀治))
+Date: 2024-10-12T00:06:42.683Z
+Version: 1 (updated 2024-10-12T00:06:42.683Z)
+In-reply-to: 664/8
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/9
+
+[quote="anon18632855, post:8, topic:664"]
+It occurs to me the OSI has never actually done anything like this before as the original OSD was a rebadged verbatim copy of the DFSG published the year prior to its incorporation. Rather than codify requirements to protect the four essential freedoms for AI by consensus, they’ve contracted it out to an experimental “co-design” process that embarked on the impossible mission of defining something (anything) “open” that would satisfy the most diverse audience possible — which often does produce better results but was not at all what was required here and now constitutes a sunk cost.
+[/quote]
+
+When the OSI first began using the OSD, which was essentially a copy of the DFSG, it was an oligarchic organization, unlike today. OSI was originally a campaign organization for the then-unknown term "Open Source," and I remember there were a few internal conflicts as well. However, the OSI of today is far more democratic compared to back then, and I believe it has been making significant efforts to gather input from a wide range of communities. It’s true that OSI has never undertaken something like the OSAID process before, but in the past year since I’ve been involved with OSAID, I believe the work done by OSI’s staff is more than worthy of praise.
+
+Let me use Debian as an example. Debian is one of the great examples of a large-scale, free and democratic organization successfully developing software, but it was also a place where terrible flame wars occurred, especially about 20 years ago. The significant delays in the Sarge release symbolize that era. At that time, many people who grew tired of the endless repetition of the same arguments in flame wars fled to the Ubuntu project. Ubuntu had a Code of Conduct, whereas in Debian, even discussions to create a CoC couldn’t make much progress.
+
+I feel that now is the time to move the discussion forward. We must avoid repeating what happened with the Debian project 20 years ago. Based on the collective input I’ve received from the AI/ML community that pursues freedom, OSPO representatives, legal experts, and the Open Source community, it seems that a majority believes the current draft's definition for access to training data is sufficient, at least in Japan. Furthermore, embedding small AI models into various software has already become commonplace, and I’ve heard requests for a swift definition of Open Source AI due to the legal challenges around license compliance. Personally, I’m not fixated on the timing of ATO, but I increasingly feel that an early release of version 1.0 is desired.
+
+The core of the Open Source AI Definition is the four freedoms. Everything else is secondary. If it becomes clear after the 1.0 release that these secondary aspects conflict with the four freedoms, we can simply prune those parts and, if necessary, graft on new elements. We will continue to make the necessary efforts to defend the four freedoms. As I’ve mentioned some times before, the current version of the OSD is 1.9. The release of 1.0 simply marks the beginning of a long journey.
+----- post 664/10 -----
+From: jose.antonio (José Pereira)
+Date: 2024-10-12T09:48:58.937Z
+Version: 2 (updated 2024-10-12T09:54:19.103Z)
+In-reply-to: 664/9
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/10
+
+[quote="shujisado, post:9, topic:664"]
+a majority believes the current draft’s definition for access to training data is sufficient, at least in Japan.
+[/quote]
+
+happy for you @shujisado.
+
+unfortunately, the current definition undermines at its foundation a European regulation designed to protect our society and democracy from the risks posed by artificial intelligence.
+
+and I'm not talking about fairy tales about existential risks, but concrete risks such as discrimination of minorities, unfair competition, misinformation, lack of accountability in case of damages etc.
+
+my Portugal is a small country compared to big and rich Japan.
+but the European Union has about four times the population of Japan.
+
+the OSI itself has been transparent with respect to the role of the AI Act in justifying and initiating the process that led to this definition. but as far as I have been able to observe as a lurker in recent months, the problems being discussed have been known from the beginning and have not been addressed or solved by the OSI.
+
+so, with all due respect, the urgency for Japanese companies to have a definition as long as it is, in the eyes of any European citizen comes second.
+
+I am astonished and embittered by the behavior of the OSI.
+and there are many who are here in Europe.
+----- post 664/11 -----
+From: lumin (Mo Zhou (Debian))
+Date: 2024-10-13T02:04:19.547Z
+Version: 1 (updated 2024-10-13T02:04:19.547Z)
+Topic: Respect the Community Guidelines or appropriate actions will be taken
+URL: https://discuss.opensource.org/t/respect-the-community-guidelines-or-appropriate-actions-will-be-taken/664/11
+
+It is well-motivated to maintain a good discussion environment. But in any sense please do not use the moderation to bypass the training data issue.
