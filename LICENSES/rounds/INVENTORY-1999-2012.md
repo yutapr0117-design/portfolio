@@ -100,11 +100,13 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-02 | `license-discuss` | **観測（Taylor 氏の 1 通・承認済みのほとんどは法的な助言を受けて書かれた）** | `2004-02-license-discuss-non-lawyers-taylor-legal-advice-observed.txt` |
 | 2004-02 | `license-discuss` | **観測（Taylor 氏の 1 通・法的に確かであることの代価としての長さ）** | `2004-02-license-discuss-simple-permissive-taylor-length-soundness-observed.txt` |
 | 2004-03 | `license-discuss` | **観測（Cowan 氏の 1 通・公の許諾は常に取り消せないものとして扱われてきた、撤回は期待に反し禁反言に当たる）** | `2004-03-license-discuss-must-read-cowan-irrevocable-expectation-observed.txt` |
+| 2004-03 | `license-discuss` | **観測（2004-03・Rosen 氏・OSL/AFL 2.1 の §10・特許の終了の条をその作品への主張だけに狭めた・特許を多く持つ会社は危険を測れない）** | `2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt` |
 | 2004-04 | `license-discuss` | **観測（委員会の報告 2004-04 v2・Nelson 氏・意見が足りないライセンスは勧告に至らない）** | `2004-04-license-discuss-committee-report-adaptive-insufficient-comments-observed.txt` |
 | 2008-11〜2012-03 | `license-review` / `license-discuss` | **観測（委員会報告 3 本と "license committee" から 10 通・条件を放棄しても承認は外れないという案、簡単な方がよいとは限らない、何でもしてよい式の差し戻し）** | `2008-to-2012-license-lists-committee-reports-observed.txt` |
 | 2008-11 | `license-review` | **観測（OFL 1.1・Perens 氏 2008-11-06・software を定めないことの危うさ）** | `2008-11-license-review-ofl-perens-software-not-defined-observed.txt` |
 | 2008-11 | `license-review` | **観測（SIL OFL 1.1 の審査から 1 通・Rosen 氏 2008-11-10・リンクを言うのは不要で効かない）** | `2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt` |
 | 2005-09 | `license-discuss` | **観測（OSL 3.0 / AFL 3.0 の提出から 3 通・改変版を許す第 16 条と steward、提出の件名の形）** | `2005-09-license-discuss-osl-afl-3-0-section-16-and-submission-form-observed.txt` |
+| 2005-09 | `license-discuss` | **観測（2005-09・Rosen 氏・OSL 3.0 の §16 の案・改変した本文は名前を使わず、承認まで open source と名乗らない）** | `2005-09-license-discuss-osl-30-section-16-rosen-modified-licence-name-observed.txt` |
 | 2011-04 | `license-discuss` | **観測（"Accidental Public License?" から 2 通・法務部門は既存の複雑さを一度学べばよい、新しく試されていないライセンスの限界費用）** | `2011-04-license-discuss-accidental-public-license-observed.txt` |
 | 2004-11・2007-12 | `license-discuss` / `license-review` | **観測（3 通・審査中に直すことへの法律家の受け止め、自動で新しい版へ移す条、曖昧でないライセンスと行数）** | `2004-11-and-2007-12-license-lists-rewriting-upgrade-and-length-observed.txt` |
 | 2004-11 | `license-discuss` | **観測（German Free Software License から 1 通・Nelson 氏 2004-11-26・言語の食い違いと英語の法律家のレビュー）** | `2004-11-license-discuss-gfsl-nelson-native-english-lawyer-observed.txt` |
@@ -154,7 +156,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2005-08 | `license-discuss` | **観測（OVPL の会話から 6 通・委員長の逐語の再利用の要求と、認証の要件は OSD に限るべきだという理事の反対）** | `2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt` |
 | 2005-08 | `license-discuss` | **観測（Rosen 氏の 1 通・受諾が無ければ bare license）** | `2005-08-license-discuss-bare-licenses-rosen-assent-observed.txt` |
 | 2005-08 | `license-discuss` | **観測（Rosen 氏 2005-08-25・許諾者は copyright holder でなくても自分の契約を執行できる・OSL 3.0 の草案）** | `2005-08-license-discuss-contracts-bare-licenses-rosen-licensor-not-copyright-holder-observed.txt` |
+| 2005-08 | `license-discuss` | **観測（2005-08・Rosen 氏・前の版は承認されたまま・新しい版を出すたびに前の版を deprecate する・推奨はしない）** | `2005-08-license-discuss-de-recommendation-rosen-earlier-versions-still-approved-observed.txt` |
 | 2002-08 | `license-discuss` | **観測（"A new "use" clause in the OSD" から 4 通・許される制限だけを列挙する OSD の条の案）** | `2002-08-license-discuss-osd-use-clause-observed.txt` |
+| 2002-08 | `license-discuss` | **観測（2002-08・Rosen 氏・特許の許諾は分野を限るので、使用の制限を広く禁じる OSD の条は特許の許諾を妨げる／UCITA 105(d) の契約でない通知）** | `2002-08-license-discuss-use-restrictions-ucita-rosen-patent-grants-field-of-use-observed.txt` |
 | 2012-03 | `license-review` / `license-discuss` | **観測（"CC0 incompliant with OSD on patents" から 5 通・著作権だけのライセンスは滑りやすい坂、放棄の効果を論じるのは時間の無駄）** | `2012-03-license-review-cc0-incompliant-patents-observed.txt` |
 | 2012-03 | `license-review` | **観測（Piana 氏の 1 通・沈黙のライセンスは禁反言に頼れるが、明示に外したライセンスは頼れない）** | `2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt` |
 | 2010-05〜06 | `license-review` / `license-discuss` | **観測（WebM: BSD と別の特許許諾・4 通）** | `2010-05-to-06-license-lists-webm-patent-grant-observed.txt` |

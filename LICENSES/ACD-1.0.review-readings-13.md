@@ -232,3 +232,56 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 2020-07-04 `<8be50daf-2b0d-748a-b9fb-3b246d35a93c@opensource.org>`
 
 頭だけ読んだ（読了に数えない）: 2002〜2007 の Rosen 氏の 6 本（OSL/AFL 2.1 §10・UCITA・OSL 3.0 と増殖・de-recommendation・AFL/OSL での受け入れ・AFL 3.0）、Prabhakar 氏の 3 本（Reusable Licenses・Certification・OSI Editors）、Nelson 氏の 3 本（spam の filter・LLGPL・2007-06-06 の理事会）、Masson 氏の 2 本（2019-12 の月の要約 2 つ）、Villa 氏 2010（MPL の互換の条）、Fogel 氏と Villa 氏 2011（MPL 2.0 RC2）、Kuhn 氏 2014（copyleft.org）、Rosen 氏 2019-02（server の会話）、Rosen 氏 2023-11（行動の注意への返事）。
+
+## 1.594 §1.593 が頭だけとした 19 本を読み切った —— ACD に当たる文は Rosen 氏の 4 通（2002〜2005）に在った。特許の終了の条は、特許を多く持つ会社が危険を測れないので、その作品への主張だけに狭められた（2004・署名は OSI の general counsel）。特許の許諾は分野を限るものなので、使用の制限を広く禁じる条は許諾を妨げる（2002）。前の版は承認されたままである（2005）。残りの 15 本に ACD に当たる新しい論点は無い
+
+**方法**: §1.593 の末に「頭だけ読んだ」と並べた 19 本を、引用の行を除いて全文で読んだ。ACD に当たる文を持つ 4 本（4 通）は、`add_round.py` で受領文を置いた。4 本とも、決める側の通は 1 通である（2005-09 の会話は、件名に *(part 2)* の付く続きが別の会話として在り、ここでは取っていない）。残りの 15 本は、節の末に 1 行ずつ書く。
+
+| 日付・誰（通に書かれた役） | 文 | ACD に当たる所 |
+|---|---|---|
+| 2002-08-08 Rosen 氏（役の署名なし） | OSD に使用の制限を広く禁じる条を足す案に対し、[*"Your proposal would prevent most patent grants in open source licenses, because patents are granted for *use*, and all patent grants I've seen so far are field-of-use restricted."*](rounds/2002-08-license-discuss-use-restrictions-ucita-rosen-patent-grants-field-of-use-observed.txt#L28-L30) | 特許の許諾の届きを限ることと OSD 6 |
+| 同じ通 | UCITA の 105(d)（知的財産の権利だけに基づき、契約の一部でない通知には当たらない）を [*"This late addition to UCITA is a whitewash and legally meaningless."*](rounds/2002-08-license-discuss-use-restrictions-ucita-rosen-patent-grants-field-of-use-observed.txt#L64-L64) と評し、承認された多くのライセンスは [*"unabashedly and unashamedly contracts"*](rounds/2002-08-license-discuss-use-restrictions-ucita-rosen-patent-grants-field-of-use-observed.txt#L74-L74) だと書く | 契約でない献呈という形 |
+| 2004-03-24 Rosen 氏（署名は [*"General counsel, Open Source Initiative"*](rounds/2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt#L118-L118)） | OSL/AFL 2.0 の §10（ソフトウェアに当たるどの特許で licensor を訴えても終了する）について、特許を持つ licensee にとって [*"That risk cannot easily be measured."*](rounds/2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt#L30-L30)、そういう会社は [*"given the uncertainty of the risk, not to accept this software under such licenses in the first place"*](rounds/2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt#L71-L72)。2.1 は、終了を [*"only if the licensee asserts a patent claim against this Original Work"*](rounds/2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt#L99-L100) に狭めた | B7（特許を持つ者が測れない危険は、受け取らない理由になる） |
+| 2005-08-15 Rosen 氏（OSI の役の署名なし） | 自分のライセンスの前の版について [*"Those earlier versions are still OSI approved, and software distributed under those licenses is still open source."*](rounds/2005-08-license-discuss-de-recommendation-rosen-earlier-versions-still-approved-observed.txt#L37-L39)。[*"I intend to deprecate earlier versions every time I release a new version."*](rounds/2005-08-license-discuss-de-recommendation-rosen-earlier-versions-still-approved-observed.txt#L61-L62) | 版を重ねる steward の前の版の扱い |
+| 2005-09-02 Rosen 氏（OSI の役の署名なし） | OSL 3.0 に §16 を足す案。人々は [*"merely amending a few words in an already-approved license would better suit"*](rounds/2005-09-license-discuss-osl-30-section-16-rosen-modified-licence-name-observed.txt#L24-L24) ときにも自分のライセンスを作る、と理由を書く。案の (iii) は [*"You may not claim that your original works are open source software"*](rounds/2005-09-license-discuss-osl-30-section-16-rosen-modified-licence-name-observed.txt#L57-L57)（改変した本文が OSI に承認されるまで） | 本文の改変と名前（16.4） |
+
+**読み。**
+- (1) **B7 と終了の条。** 2004 年の文は、特許を持つ者が受け取る側にいるときの話である。ACD-1.4 の §10.4 は *"No permission granted by this Dedication terminates under it, for any reason."* と書くので、ACD を受け取る者は、特許で誰かを訴えても許可を失わない。2004 年に狭めて減らした危険は、ACD の受け取る側には初めから無い。同じ理屈は、ACD では渡す側に当たる。特許を持つ Dedicator は、§8.4 の許諾がどの請求項に届くかを、適用する前に測れなければ、適用しない（register の B7）。1.4 の §8.4 は、届きを *"results, in whole or in part, from the content of the Work"* の特徴に限っている。Dedicator が測る対象は、自分の Work の内容である。
+- (2) **許諾の届きを限ること。** 2002 年の文は、承認されたライセンスの特許の許諾がどれも分野を限っていること、それを禁じれば特許の許諾そのものが書けなくなることを言う。ACD-1.4 の §8.1 と §8.4 が届きを限ること（§8.3）は、この線の上では OSD 6 の問題にならない。
+- (3) **契約でない形。** 2002 年の Rosen 氏は、契約でない通知という類型が法の文（UCITA の案）に書かれたことを、意味が無いと評した。承認された多くのライセンスは契約だ、とも書く。ACD は受け取る側の承諾を要しない献呈である。この文は、その形を OSI の法務の人が好まなかった記録として読める。§1.593 の Rosen 氏 2003（公有への献呈より契約）と同じ向きである。
+- (4) **前の版。** Rosen 氏は、前の版が承認されたままであると書いた。ACD では、どの版も承認されていない。出す版が承認されても、凍結した前の版（1.0〜1.5）は承認されない（§1.593 の Villa 氏の FAQ: 承認されるのは特定の字）。前の版を適用したままの利用者が残るかは、このリポジトリが適用する版を出す版へ切り替えるかで決まる。
+- (5) **16.4。** 改変した本文に名前を使わせない条は、2005 年の OSL 3.0 の案と同じ型である。ACD-1.4 の §16.4 は、名前と識別子を限るが、「承認されるまで open source と名乗らない」は書かない。
+
+**逆側。**
+1. 4 通のうち、OSI の役が署名に在るのは 2004 年の 1 通だけである。その 1 通も、自分のライセンスの改訂の説明で、OSI の決定ではない。
+2. 2004 年の文は、受け取る側の特許の危険についての文である。渡す側の届きに当てたのは我々の類推で、Rosen 氏は渡す側の届きを論じていない。B7 の費用が減るとも増えるとも、この文からは出ない。
+3. 2002 年の「分野を限る」は、その作品の実施に限る許諾を指す。ACD-1.4 の §8.4 は、Work を超えてモデルと出力に届く向きの許諾で、限り方の向きが違う。OSD 6 に当たらないことの根拠としては、間接である。
+4. UCITA は、通自身が「十分な数の州に採られれば」と書く段階の州法の案で、2002 年の評は、いまの法についての文ではない。2000 年の「ライセンスは契約か許可か」の会話（`rounds/` の 2000-03 の受領文）は、同じ問いに別の人が別の答えを書いている。
+5. 「前の版は承認されたまま」は、steward 自身の文である。OSI が版ごとに承認を持つことの根拠は、OSI の一覧の側に在り、この通には無い。
+6. OSL 3.0 の §16 は 2005-09-02 の時点の案である。承認された OSL 3.0 の字とは照らしていない。同じ月の続きの会話（*"Derivative Works of OSL 3.0 and AFL 3.0 [Section 16]"*）は、受領文が既に在る。
+
+**この節が establish しないこと**: ACD の §8.4 の届きを、特許を持つ Dedicator が実際に測れること。契約でない形が承認の妨げになること。残りの 15 本に、ここに書かなかった論点が無いこと（読んで、ACD に当たる文を見つけなかった、という記録である）。
+
+**反映**: B7 に Rosen 氏 2004 を 1 行（測れない特許の危険は受け取らない理由になる・ACD は終了の条を持たないので受け取る側には無く、渡す側の届きに同じ理屈が当たる・逆側に類推であること）→ ドシエ / `SUBMISSION-MATERIALS-DECIDERS.md` の 16.4 の項に OSL 3.0 の §16 の案（2005-09-02）を足すか → ドシエ / FAQ か ADOPTING に「前の版は承認されない・適用する版を出す版へ切り替える」→ ドシエと統合 / 2 通以下の読了の表（この節で 19 本を読了へ）→ 機械層 / 本文: なし。
+
+読んだ通（Message-ID）:
+- 2002-08-08 `<010e01c23ef9$55d2eaa0$927ba8c0@ROSENGARDEN>`
+- 2004-03-24 `<028c01c41233$e571f7a0$927ba8c0@ROSENGARDEN>`
+- 2005-08-15 `<20050815213417.GA24725@mail26a.sbc-webhosting.com>`
+- 2005-09-02 `<20050902165219.GA9406@mail26d.sbc-webhosting.com>`
+
+読んで、ACD に当たる新しい論点を見つけなかった 15 本（受領文は置いていない）:
+- Prabhakar 氏 2005-03-03 "Reusable Licenses"（再利用できるライセンスの短い一覧と *Special Purpose Licenses* の案・3 つの基準の会話は `review-readings.md` §1.170）。
+- Prabhakar 氏 2005-09-06 "Certification"（3 つの基準が OSD の一部になったのかを Nelson 氏に尋ねる問い）。
+- Prabhakar 氏 2007-12-03 "Welcome to new OSI Editors!"（署名は *OSI Board Observer*・wiki の編集者の告知）。
+- Nelson 氏 2001-11-07（list の spam の filter の説明）。
+- Nelson 氏 2004-10-11 "LLGPL"（承認されていない前文つきの LGPL を open source と呼ぶことへの対処の問い）。
+- Nelson 氏 2007-05-30 "OSI board meeting 6/6"（6 月の理事会にかける 6 本の一覧・GAP は延期）。
+- Masson 氏 2019-12-02 の 2 本（2019-10 の両 list の月の要約・書いたのは Meshram 氏・二次の記録）。
+- Villa 氏 2010-12-06（MPL の互換の条・Mozilla の法務として）。
+- Fogel 氏 2011-11-16 と Villa 氏 2011-12-09（MPL 2.0 RC2 を見てほしいという依頼と、RC3 を見よという注）。
+- Kuhn 氏 2014-11-07（copyleft.org の開設の告知）。
+- Rosen 氏 2006-10-18（AFL で受け入れ OSL で出す会社の方針）。
+- Rosen 氏 2007-09-19 "AFL 3.0"（AFL 3.0 と GPLv3 の両立）。
+- Rosen 氏 2019-02-17（SSPL の会話を `license-discuss` へ移す呼びかけ）。
+- Rosen 氏 2023-11-01（list の行動の注意への返事・OSI の公式の立場の扱い）。
