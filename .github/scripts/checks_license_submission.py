@@ -101,6 +101,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (質問票は 2026-12-04 の議題 84 まで適用する版を基準にしていた)。
        **(472l・2026-11-06)** 入口ページと申請日の 1 枚が OSI の FAQ として引く文が、`rounds/` の FAQ の本文に在ること。
        承認されるべき理由の先頭に置いた出典なので、語を読みやすく動かすと審査者が最初に確かめて落ちる。
+       床は異なる引用の数で 6 (2026-12-23・出現の数は重複の書き方で動くので物差しにしない)。
        **(472q・2026-11-24・議題 25)** 提出側の面の frontmatter が、条番号の版 (`clause-numbers`) を提出対象と同じと名乗る。
        2026-12-23 (議題 146): 面に FAQ・FAQ-2・EXAMPLES・objection-map-reasoning を足し、`clause-numbers-role: record` の冊は宣言した凍結版で 472 / 472q を照らす。
        **(472m / 472n / 472o・2026-11-07)** 入口の表の語数 / 入口の引用 / 送る本文が述べる版 (`checks_license_references.py`)。
