@@ -271,7 +271,8 @@ in §B.0.
    `license-review`, run `python3 .github/scripts/submission_gate.py ACD-1.4` for the current
    `SUBMISSION-TARGET` and require exit 0; if the target changes, use that version. The gate
    checks the frozen text, attachment measurements, the recorded discussion period, and
-   unread/reflection state with archive freshness. Also complete `SUBMISSION-MATERIALS.md`
+   unread/reflection state with archive freshness (what counts as unread is in item 10 below).
+   Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
 2. The published copies resolve:
@@ -328,6 +329,13 @@ in §B.0.
    moderation, say so rather than counting the days from the attempt.
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
+    What the count covers changed on 2026-12-23 (agenda 152). Until then the candidates were only
+    conversations of three messages or more in which someone on the deciding side wrote 120 words
+    or more; they now also include conversations of one or two messages with as many words from
+    the deciding side (committee reports, charters and notices are of this kind). The gate stops on
+    an unread conversation of three messages or more, and on a shorter one that has the form of a
+    decision; the other short conversations are counted and reported until read, and do not stop
+    the gate. Both counts are in `AS-OF.md` (the two rows headed 未読スレッドの残り, in Japanese).
     Every reading must record where its finding went, or why nowhere, with none left "to be
     decided" (sections from 1.242 on, in a closing line; earlier ones, in a table still being
     built) (`REVISION-PROTOCOL.md` §3.6, row 6c). The owner set this on 2026-11-15: a

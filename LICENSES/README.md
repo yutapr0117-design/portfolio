@@ -157,7 +157,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 採掘の記録の続き（節 1.599 から） | [`ACD-1.0.review-readings-14.md`](ACD-1.0.review-readings-14.md) —— readings-13 が 150,000 B に近づいたので、越える前に 2026-12-23 に分けた |
 | 読んだスレッドの件名の一覧（AS-OF の未読数の元） | [`READ-THREADS.txt`](READ-THREADS.txt)（2009 年までの会話）と [`READ-THREADS-2010.txt`](READ-THREADS-2010.txt)（2010 年以後）—— 1 行 1 件名。会話の始まりの年で分ける（2026-11-16・`record_read.py` が書く file を選ぶ）。読んだら同じ commit で足す |
 | 古い節（§1.242 より前）の反映先の表 | [`REFLECTION-BACKFILL.md`](REFLECTION-BACKFILL.md) —— 1 節 1 行。提出のゲート 6c が求める「読んだ節がすべて反映されている」を、1,000 行の上限に当たらずに満たすため（2026-11-15） |
-| 読みの合成（未読 0 の後の全体） | [`READINGS-SYNTHESIS.md`](READINGS-SYNTHESIS.md) —— 読みの節 244 の反映先を、条文・register・入口に分けて数えた。本文を変える指摘は残っておらず、残るのは B1・B10・B2（2026-11-16） |
+| 読みの合成（未読 0 の後の全体） | [`READINGS-SYNTHESIS.md`](READINGS-SYNTHESIS.md) —— 読みの節 244 の反映先を、条文・register・入口に分けて数えた。本文を変える指摘は残っておらず、残るのは B1・B10・B2（2026-11-16）〔2026-12-23 補い: 題の「未読 0」は 3 通以上の会話の候補の数で、2 通以下の会話は母数の外だった（議題 152）〕 |
 | 未読数の母数になる候補のスレッドの一覧 | [`THREAD-CANDIDATES.txt`](THREAD-CANDIDATES.txt) —— 1 行 1 件名。一度候補になったら外さない。道具の `--pin` が足す |
 | 2 通以下の会話で決める側が長く書いたものの一覧（議題 152） | [`SMALL-THREAD-CANDIDATES.txt`](SMALL-THREAD-CANDIDATES.txt) —— 1 行 1 会話・決定の形に `D` の印。一度入ったら外さない。道具の `--pin` が足す |
 | **審査の場がどう働き、誰がそこで書いているか**（pre-review としての `license-discuss` / 沈黙の比較 / 書き手の記録 / moderator が引いた CoC） | [`ACD-1.0.review-venue.md`](ACD-1.0.review-venue.md) —— `reviewer-positions.md` から 2026-09-24 に切り出した（§1.67 以降・節番号は不変） |
