@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
-last-updated: 2026-12-04
+last-updated: 2026-12-23
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-CLARITY-TRIAL.md (直しの試作) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録)
 ---
@@ -19,7 +19,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-C
 **読み**: 新しい読み（法域 × 法理の席・統合が起こす）は、いまの草案で 1 回、門の前にもう 1 回。2 回目に 1 回目の結果を渡さない。門の読みとは別の起動で、門の読み手にこの台帳を渡さない。
 
 
-**冊（2026-12-13 から 4 冊）**: この本冊は開いている行・型・状態の語・範囲の規律・読みの回の表を持つ。状態が「残る」の行は `ACD-1.6-LEGAL-HOLES-REMAINING.md`、閉じた行は LH-60 まで `ACD-1.6-LEGAL-HOLES-CLOSED.md`・LH-61 から `ACD-1.6-LEGAL-HOLES-CLOSED-2.md` に在る（行の本文は移しただけで変えていない・Check 504 は 4 冊を合わせて数える）。
+**冊（2026-12-13 から 4 冊・2026-12-23 から 5 冊）**: この本冊は開いている行・型・状態の語・範囲の規律・読みの回の表を持つ。状態が「残る」の行は LH-140 まで `ACD-1.6-LEGAL-HOLES-REMAINING.md`・LH-141 から `ACD-1.6-LEGAL-HOLES-REMAINING-2.md`（議題 147・行は動かしていない）、閉じた行は LH-60 まで `ACD-1.6-LEGAL-HOLES-CLOSED.md`・LH-61 から `ACD-1.6-LEGAL-HOLES-CLOSED-2.md` に在る（行の本文は移しただけで変えていない・Check 504 は 5 冊を合わせて数える）。
 
 ## 読みの回（議題 98 —— 提出の門が照らす・ドシエ 2026-12-07）
 

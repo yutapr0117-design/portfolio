@@ -111,6 +111,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「閉じた隙の行はどこか」（束 L の続きの冊・2026-12-06） | [`ACD-1.6-LEGAL-HOLES-CLOSED.md`](ACD-1.6-LEGAL-HOLES-CLOSED.md) —— 状態が「閉じた」の行のうち LH-60 まで（本冊が byte の advisory を越えたので移した・Check 504 は 4 冊を合わせて数える） |
 | 「LH-61 からの閉じた行はどこか」（2026-12-13） | [`ACD-1.6-LEGAL-HOLES-CLOSED-2.md`](ACD-1.6-LEGAL-HOLES-CLOSED-2.md) —— 状態が「閉じた」の行のうち LH-61 から（閉じた冊が byte の ceiling の手前に来たので番号で割った） |
 | 「政策で残す・語で閉じない行はどこか」（2026-12-13） | [`ACD-1.6-LEGAL-HOLES-REMAINING.md`](ACD-1.6-LEGAL-HOLES-REMAINING.md) —— 状態が「残る」の行だけ（本冊が byte の advisory を越え、その大半が残る行だったので移した） |
+| 「LH-141 からの残る行はどこか」（2026-12-23） | [`ACD-1.6-LEGAL-HOLES-REMAINING-2.md`](ACD-1.6-LEGAL-HOLES-REMAINING-2.md) —— 状態が「残る」の行のうち LH-141 から（1 冊目が byte の advisory の手前に来たので、新しい行をここに置く・議題 147・行は動かしていない） |
 | 「1.6 草案が残した隙の一覧を英語で読みたい」（2026-12-15・議題 115 の A） | [`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md) —— 台帳の残る行を 1 行ずつ英語で（語数の上限で閉じない・決定で残す・各法の層）。確定の日の開示の一覧の下書きで、LH の番号で台帳と 1 対 1（Check 510）。法律家は読んでいない |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
 | 1.6 草案で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) |
