@@ -1,0 +1,27 @@
+Source: https://opensource.org/blog/four-new-open-source-licenses
+        (OSI blog, 2021-02-25, byline Pamela Chestek: Four new Open Source licenses)
+Retrieved: 2026-10-17 10:33:37 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 190,654 bytes,
+        sha256 252009d9fcd52d62957a33dbb8b002d928dd5a447f711ebee7923d816372e01c. The byte copy is fetch/2026-10-17/osi-posts/post_2021-02-25_four-new-open-source-licenses.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, related posts and footer are left out. No model was used.
+Kept: from the page's date line to the end of the article's last paragraph. The same text was posted again on 2021-03-01 as "Approved: Four New Open Source Licenses" (byline OSI Policy Team; https://opensource.org/blog/4newlicenses, in the same fetch); that copy is not kept here.
+
+----- begin extracted text -----
+February 25, 2021
+- News
+-
+Pamela Chestek
+Four new Open Source licenses
+As the steward of the Open Source Defintion, the Open Source Initiative has been designating licenses as “Open Source” for over 20 years. These licenses are the foundation of the Open Source Software ecosystem, ensuring that everyone can use, improve, and share software. When a license is approved, it is because the OSI believes that the license fosters collaboration and sharing for the benefit of everyone who participates in the ecosystem.
+The world has changed over the past 20 years, with software now used in new and even unimaginable ways. The OSI has seen that the familiar Open Source licenses are not always well-suited for these new situations. But license stewards have stepped up, submitting several new licenses for more expansive uses. The OSI was challenged to evaluate whether these new concepts in licensing would continue to advance sharing and collaboration and merit being referred to as “Open Source” licenses, ultimately approving some new special purpose licenses.
+Four new licenses
+First is the Cryptographic Autonomy License. This license is designed for distributed cryptographic applications. The challenge of this use case was that the existing Open Source licenses wouldn’t assure openness because it would be possible for one peer to impair the functioning of the network if there was no obligation to also share data with the other peers. So, in addition to being a strong copyleft license, the CAL also includes an obligation to provide third parties the permissions and materials needed to independently use and modify the software without that third party having a loss of data or capability.
+As more and more uses arise for peer-to-peer sharing using a cryptographic structure, it wouldn’t be surprising if more developers found themselves in need of a legal tool like the CAL. The community on License-Discuss and License-Review, OSI’s two mailing lists where proposed new Open Source licenses are discussed, asked many questions about this license. We hope that the resulting license is clear and easy to understand and that other Open Source practitioners will find it useful.
+Next, the European Organization for Nuclear Research, CERN, submitted the CERN Open Hardware Licence (OHL) family of licenses for consideration. All three of its licenses are primarily intended for open hardware, a field of open access that is similar to Open Source Software but with its own challenges and nuances. The line between hardware and software has blurred considerably, so applying separate hardware and software licenses has become more and more difficult. CERN undertook crafting a license that would ensure freedom for both hardware and software.
+The OSI probably would not have considered adding an open hardware license to its list of Open Source licenses back when it started, but the world has changed. So while the wording in the CERN licenses encompasses hardware concepts, it also meets all the qualifications to be approved by the OSI as an Open Source software license.
+The suite of CERN Open Hardware licenses includes a permissive license, a weak reciprocal license, and a strong reciprocal license. Most recently, the license has been adopted by an international research project that is building simple, easily replicable ventilators to use with COVID-19 patients.
+Learn more
+The CAL and CERN OHL licenses are special-purpose, and the OSI does not recommend their use outside the fields for which they were designed. But the OSI is eager to see whether these licenses will work as intended, fostering robust open ecosystems in these newer computing arenas.
+----- end extracted text -----
