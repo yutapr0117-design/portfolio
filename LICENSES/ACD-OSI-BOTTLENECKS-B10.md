@@ -213,6 +213,8 @@ Chestek 氏（委員長・2024-05-01・OSI の Discourse・Apple のサンプル
 
 **弱い材料（2024-04・topic 313・`review-readings-12.md` §1.588・採掘）**: Piana 氏（理事・2023-01 と 2025-06〜2026-06 の議事録の名簿に在る・2024-04 の名簿は確かめていない）は、OSAID の文書の条件について [*"I agree that CC-BY and CC-zero would qualify."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L119-L119) と書いた。CC0 は ACD と同じ献呈の形である。**逆側**: OSAID の文書の条件の議論の中の所見で、OSI が CC0 を承認したことを意味しない（CC0 の審査は取り下げで終わった・`ACD-1.0.review-precedents.md` §1.138）。同じ通で同氏は [*"I would not put it as a hard requirement."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L121-L121) とも書いたが、これも OSAID の文書に限った文と読めば、ACD の審査の要否とは関わらない。
 
+**物差しの語（OSI の審査手順の頁の目的・`review-readings-13.md` §1.590・採掘）**: いまの頁（Last modified 2024-03-13）は、目的の 1 つに [*"Discourage duplicative and poorly written licenses and those with unexpected requirements"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) を挙げる。旧い頁（OSI のサイトの archive・2023-03 の写し）の同じ目的は [*"Discourage vanity and duplicative Licenses"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L28-L28) で、「予期しない要件」の語を持たなかった。審査者は、モデルと出力に及ぶ ACD の射程を、この語で量りうる。**有利**: ACD は受け取る人に要件を課さない。ACD-1.4 §2.6 の識別の約束も、Dedicator を縛り *"imposes nothing upon You"* と書く。**逆側**: この語が ACD に向けられた記録は無い。これは物差しの指摘で、当たるかの判定ではない（§1.590 の逆側 5）。また、「要件」を受け取る人の義務に限らずに読み、許諾の届く範囲の広さや、Dedicator の約束（識別・特許）を「予期しない」と量る審査者もありうる。
+
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
 **§6 が扱う問いは仮想ではない。** ハンブルク上級地方裁判所 第 5 民事部は 2025-12-10 に
