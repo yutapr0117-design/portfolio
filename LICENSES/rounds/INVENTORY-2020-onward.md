@@ -77,6 +77,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05 | `license-review` | **観測（Better Attribution License から Smith 氏の 1 通・使うプロジェクトが無いならこのライセンスの需要は何か・2025-05-13）** | `2025-05-license-review-better-attribution-smith-no-identified-project-demand-observed.txt` |
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Piana 氏の 1 通・出力を支配する条件は著作権の届く所を越えて行き過ぎ・2025-05-16）** | `2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt` |
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Chestek 氏の 1 通・米国法は契約の成立を寛く認めうる・2025-05-18）** | `2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt` |
+| 2025-05 | `license-review` | **観測（ModelGo の審査から 1 通・Smith 氏 2025-05-14・特許の主張による終了が広すぎるか）** | `2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-11 | `license-discuss` | **観測（license-discuss 2023-11 から 1 通・Moderators）** | `2023-11-license-discuss-moderators-conduct-reminder-official-positions-observed.txt` |
 | 2023-11 | `license-review` | **観測（Zeppelin・Chestek 氏 2023-11-06・contributions を使って定めない）** | `2023-11-license-review-zeppelin-chestek-contributions-not-defined-observed.txt` |
@@ -364,6 +365,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-09-19 | （リスト外）| **第三者 AI レポート② 敵対的検証 → 受領** | **前提に事実誤りがある** ——解析対象を `against.md` と取り違えている（`against.md` #158）|
 | 2026-09-19 | （リスト外）| **第三者 AI レポート③ 好意的検証 → 受領** | **「クレヨン・ライセンス」の語を運んできた** ——アーカイブで実在を確認し、委員長の発言に到達した（`review-labels.md` §1.98）|
 | 2026-09-22 | （リスト外）| **ACD-1.2 草案への外部レビュー（OSI 承認準備）→ 受領** | オーナー経由。**渡されたレビュー対象が現行 `ACD-1.2-DRAFT.txt` と sha256 一致**（`1356b2b0…`）—— **この評は現行の byte に当たっている**（09-20 の 3 件は PDF 抽出で、`against.md` #167 の破損ヘッダを含む版を読んでいた）。**確定した実欠陥 1 件**: 冒頭が「1.1 と同一」と述べたまま下に 9 件の変更が並んでいた（`against.md` #207・**4 日間偽で、09-20 の 3 件は報告していない**）。**5 条の指摘のうち §6.2 / §6.3 は、勧める分離が既に本文にある** |
+| 2026-09 | `license-review` | **観測（ModelGo の審査から 1 通・提出者 Duan 氏 2026-09-23・終了の引き金を狭めた改訂）** | `2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt` |
+| 2026-09 | `license-review` | **観測（ModelGo の審査から 1 通・Smith 氏 2026-09-23・終了の条の改訂が最後の懸念に答えうる）** | `2026-09-license-review-modelgo-smith-revision-may-address-last-concern-observed.txt` |
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（1/15 部）** | **理事会が承認の際に準拠法条項について自分の立場を述べている** —— *"it does not believe that **choice of law provisions are necessary or advisable** in open source licenses"*（2023-03-18）。**ACD-1.0 §15.7 は置いていない**（#254）。**法律事務所が起草に同伴した提出でも承認まで 11 か月・3 版**を要し、Kuhn 氏が vanity の 2 段判定を述べている（#255） |
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（2/15 部）** | **同じ束の 2/15 部。** 本文は無改変で、15 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（3/15 部）** | **同じ束の 3/15 部。** 本文は無改変で、15 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
@@ -608,6 +611,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-22 | SPDX の licenses.json（commit cc4fe1ac） | **観測（決める側が定めの無い語を問うた 13 の提出の帰結 —— 承認済みは CAL-1.0 と OFL-1.1 の 2 つ・ほかは項が無い・CAL-1.0 の Access と User Data の定めの行を byte のまま・§1.575）** | `2026-12-22-spdx-license-list-undefined-term-submissions-outcome-snapshot.txt` |
 | 2026-12-22 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本） | **観測（語 reasonable の使い方 —— 使う本 65・出現 221・受け手の義務や条件の程度 R 50 本・許諾や範囲や読みの基準 S 16 本・許諾者や権利者や裁判所や steward の側 L 40 本のスクリプトの数え・Sleepycat・LPPL-1.3c・MPL-1.0・GPL-2.0・Apache-2.0・GPL-3.0・EUPL-1.1 の行と、比べのための EUPL-1.0 の行を byte のまま・review-readings-11 §1.577）** | `2026-12-22-approved-licences-reasonable-standard-spdx-snapshot.txt` |
 | 2026-12-22 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本） | **観測（通知の言明と置き場所 —— 権利者や許諾者が置いた通知の言明で適用を決める 8 本・通知で作品を示す 2 本・書面での名指し 2 本・「ほかのどの手段でも」の表明 1 本・受け手が探すと見込まれる場所 16 本のスクリプトの数え・GPL-2.0・LGPL-2.1・QPL-1.0・RPSL-1.0・Apache-2.0・EUPL-1.2・MPL-2.0 の行を byte のまま・1.6 §10.2 の試作の前例）** | `2026-12-22-approved-licences-notice-statement-and-placement-spdx-snapshot.txt` |
+| 2026-12-23 | WIPO / Cornell LII（ベルヌ条約） | **観測（ベルヌ条約 2 条 3 項・5 項・WebFetch の逐語の片は各項の頭の 125 字まで・残りは注で言い換え・バイト単位の写しではない）** | `2026-12-23-berne-art-2-3-2-5-derivative-works-collections-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |
