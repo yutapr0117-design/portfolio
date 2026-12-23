@@ -14,6 +14,10 @@
 
 - [`CONTRAST.md`](CONTRAST.md) —— Codex の比較表を byte のまま置いた (対照案 206〜310 の読む順と、既存の 6 ライセンスで足りる場合の検証・PR 10580・issue 10579)。1.6 草案に対する比較で、議題 141 の組が採られれば下敷きは変わる。採否の物差しは下の各案と同じ。
 
+- [`DOC-CHECKS.md`](DOC-CHECKS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
+- [`DOCCHECKS.md`](DOCCHECKS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
 - [`EFFECTS.md`](EFFECTS.md) —— Codex の反例検査（`effects/E*.json` を `check_boundaries.py --effects` が読む）の説明・限り・照らした範囲と、1.7 の予行で `retain` が切れる 36 本（2026-12-22 の束・E001〜E088）と 3 本（2026-12-23 の束・E089〜E100）（統合が書いた）。1.6 草案に対する照らしで、議題 141 が採られれば `retain` を 1.7 の語へ当て直す。
 
 - [`FIX-FORMS.md`](FIX-FORMS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
