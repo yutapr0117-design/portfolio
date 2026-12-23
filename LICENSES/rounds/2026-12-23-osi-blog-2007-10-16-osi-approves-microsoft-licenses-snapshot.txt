@@ -1,0 +1,20 @@
+Source: https://opensource.org/blog/osi-approves-microsoft-licenses
+        (OSI blog, 2007-10-16, category Press Releases, byline OSI Policy Team; written in the first person, the writer is not named: OSI Approves Microsoft Licenses)
+Retrieved: 2026-10-17 10:34:33 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 187,625 bytes,
+        sha256 be3bc75d4e80fd5171b86732504bf1230363e1c3f84c6a4ea14403231d48dfe6. The byte copy is fetch/2026-10-17/osi-posts/post_2007-10-16_osi-approves-microsoft-licenses.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, related posts and footer are left out. No model was used.
+Kept: from the page's date line to the end of the article's last paragraph.
+
+----- begin extracted text -----
+October 16, 2007
+- Press Releases
+-
+OSI Policy Team
+OSI Approves Microsoft Licenses
+I submitted this to slashdot, and put it on my open source blog.
+In a board meeting held October 10th, and announced today, the Open Source Initiative approved two of Microsoft’s software licenses: the Microsoft Reciprocal License and the Microsoft Public License. These licenses are refreshingly short and clean, compared to, say, the GPLv3 and the Sun CDDL. Like Larry Rosen’s pair of licenses (the Academic Free License and Open Software License), they share a patent peace clause, a no-trademark-license clause, and they differ between each other only in the essential clause of reciprocation.
+Of course, Microsoft is not widely trusted in the Open Source world, and their motives have been called into question during the approval discussions. How can they be attacking Open Source projects on one hand, and seeking not only to use open source methods, but use of the OSI Approved Open Source trademark? Nobody knows for sure except for Microsoft. But if you are confident that Open Source is the best way to develop software (as we at the Open Source Initiative are), then you can see why Microsoft would both attack Open Source and seek to use it at the same time. It is both their salvation and their enemy.
+----- end extracted text -----
