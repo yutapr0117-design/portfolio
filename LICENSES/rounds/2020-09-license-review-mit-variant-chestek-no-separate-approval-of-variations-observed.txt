@@ -1,0 +1,81 @@
+Source: OSI license-review public archive, 2020-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2020-September.txt=2026-10-24T12:27:50Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "License Review Submission"
+Selected-subjects: ["License Review Submission"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Sun Sep  6 16:48:02 2020
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Sun, 6 Sep 2020 12:48:02 -0400
+Subject: [License-review] License Review Submission
+In-Reply-To: <CABi8zPE0R0GENp_yeEn4i+kiHtN=uh9X4VQkQdG1Nz5p=OBYNw@mail.gmail.com>
+References: <CABi8zPE0R0GENp_yeEn4i+kiHtN=uh9X4VQkQdG1Nz5p=OBYNw@mail.gmail.com>
+Message-ID: <2e5b403f-a00f-661b-5f41-a612b71adcf7@opensource.org>
+
+Hi,
+
+I'm not sure what happened to the original email. It was sent to the 
+license-review list but held in moderation since it was a new sender, 
+but it doesn't appear in the moderation queue for approval. However, 
+your submission appears to be just the MIT License. Is there any 
+difference I'm missing, other than substituting "My Stuudio" for the 
+word "Software" in the parentheses (which incidentally makes the later 
+reference to capitalized "Software" a bit confusing)?
+
+If it is the MIT License, there is nothing to approve. We do not 
+separately approve minor variations of a license, particularly one that 
+hard codes a specific software program into the license.
+
+If I am correct, I would appreciate a follow up email formally 
+withdrawing the license for purposes of closing the file.
+
+Thanks,
+Pam
+
+
+Pamela Chestek
+Chair, License Review Committee
+Open Source Initiative
+
+On 9/2/2020 10:23 AM, MyStuudio Co wrote:
+>
+> Hello,
+>
+> I am submitting my license?for my website, *mystuudio.com 
+> <http://mystuudio.com>*. Please let me know if you need any more 
+> information from me.
+>
+> Thanks!
+>
+> MyStuudio
+>
+> Copyright <2020> <MyStuddio, LLC>
+>
+> Permission is hereby granted, free of charge, to any person obtaining 
+> a copy of this software and associated documentation files 
+> ("MyStuudio"), to deal in the Software without restriction, including 
+> without limitation the rights to use, copy, modify, merge, publish, 
+> distribute, sublicense, and/or sell copies of the Software, and to 
+> permit persons to whom the Software is furnished to do so, subject to 
+> the following conditions:
+>
+> The above copyright notice and this permission notice shall be 
+> included in all copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, 
+> EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF 
+> MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. 
+> IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY 
+> CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+> TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+> SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+>
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20200906/37fe9b53/attachment.html>
+
