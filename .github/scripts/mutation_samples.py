@@ -406,6 +406,20 @@ _MUTATIONS_TAIL.append({
     "replace": "the mean (9",
     "check": CHECK,
 })
+_MUTATIONS_TAIL += [
+    {"name": "Check 453d: 入口の凍結の段に古い版の数の「All five are pinned by SHA-256」を足す —— 1.5 の確定で表の後の文が five のまま"
+             "19 日残った形 (議題 149 (f)・2026-12-23)。錨は版で動かない段の頭 (数の語に anchor すると確定で orphan になる)",
+     "file": ROOT / "LICENSES" / "REVIEWERS.md",
+     "find": "**No frozen text moves.**", "replace": "**No frozen text moves.** All five are pinned by SHA-256.", "check": CHECK},
+    {"name": "Check 453d: 入口の「All <N> are pinned by SHA-256」の文を消す —— 数える文が無くなっても黙らないこと (議題 149 (f)・2026-12-23)",
+     "file": ROOT / "LICENSES" / "REVIEWERS.md",
+     "find": "are pinned by SHA-256", "replace": "are kept by SHA-256", "check": CHECK},
+    {"name": "Check 453d: 入口の凍結本文の表から 1.0 の行を読めなくする (行頭の名の印を外す) —— 確定で表に新しい版の行を足し忘れた形と"
+             "同じく、表の行が FREEZE-DATA の凍結本文より少ない (札「凍結本文の表の行」・2026-12-23)",
+     "file": ROOT / "LICENSES" / "REVIEWERS.md",
+     "find": "| [`ACD-1.0.txt`](ACD-1.0.txt) | **The text posted to `license-discuss` on 2026-08-26.**",
+     "replace": "| [ACD-1.0.txt](ACD-1.0.txt) | **The text posted to `license-discuss` on 2026-08-26.**", "check": CHECK},
+]
 _MUTATIONS_TAIL.append({
     "name": "Check 507: safe_merge の確定の予行の止めで --reland を止める分岐を外す —— 予行の赤の PR を載せ直して元の PR を閉じる形"
             " (2026-12-14・#8861 が #8862 へ載せ直された。command_mode_errors の rehearsal の例が落ちる)",

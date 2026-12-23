@@ -387,9 +387,9 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
         # 入口の文は「(re-run」と日付の間で改行している。空白 1 つに固定した旧い式は当たらず、1.5 の確定 (12-04) で
         #   「15 file を 2026-11-23 に回した」(その日は 12 file) が残った (issue 12447)。間の空白はそのまま保つ
         (L / name).write_text(re.sub(r"\(re-run(\s+)\d{4}-\d{2}-\d{2},", rf"(re-run\g<1>{date},", text), encoding="utf-8")
-    # 入口の凍結本文の表に新しい版の行を足すのは人 (説明の文は機械で決まらない)。表の行の照らしは機械層の続きの PR が札つきの check() で持つ (PR 12448 の統合の頼み)
+    # 入口の凍結本文の表に新しい版の行を足すのは人 (説明の文は機械で決まらない)。表の行は Check 453d (凍結本文の表の行) が照らし、確定の直後のその RED は予行の EXPECTED_BRANCH が予期する (議題 149)
     if f"| [`ACD-{v}.txt`](ACD-{v}.txt) |" not in (L / "REVIEWERS.md").read_text(encoding="utf-8"):
-        print(f"TODO: REVIEWERS.md の「There are {tword} frozen texts」の表に ACD-{v}.txt の行を足す (表の行の照らしは札つきの別の check())")
+        print(f"TODO: REVIEWERS.md の「There are {tword} frozen texts」の表に ACD-{v}.txt の行を足す (Check 453d (凍結本文の表の行) が照らす)")
     # 入口の「ドシエ全体は N 語・本文の M 倍」も機械で決まる。確定で増える file (凍結本文・次の草案・CHANGELIST・
     #   記述子・SPDX XML) で約 1 万語増え、Check 472m の 10% の幅を越えていた (2026-11-09 の予行)。
     rv = L / "REVIEWERS.md"
