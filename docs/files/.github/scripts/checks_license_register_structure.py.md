@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_register_structure.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/checks_license_self_reporting.py (自己申告した「数」を守る側) / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -68,3 +68,5 @@ Check 491 の `objection_map_progress` は、反論一覧の `last caught up at 
 - **第三者**: ここは内部の品質機構で、ライセンスの法的意味には関与しない。
 
 - 2026-12-23（機械層・489 の重い行の削り）: 469 (c) の文字列リテラルの読み `_lits469c` を、中身を鍵に module の `_LITS469C` に覚える。`run` を 13 回呼ぶ `--self-test-objection-progress` では、76 本の scripts を毎回 token に割るのが `run` の時間の 3 分の 2 だった。consistency の 1 回では変わらない。自己検査は、self_reporting の篩と合わせて手元で 10.1 → 8.3 秒になった。旧と新の `run` の結果は実の木で同じ。
+
+- 2026-12-23（機械層・自己検査の遅さ）: `--self-test-objection-progress` は、入口（checks_license_entry）の 2 回の run で 472n の引用の照合（`verify_dossier_quotations.load_sources` と `present`）を覚えて、2 度目を省く。load_sources は `open()` で読むので、自己検査の `Path.read_text` の差し替えの外にあり、objection-map の中身に依らない。present は (引用, 同じ blob) の純関数。CI の 489 で最も重い行（4 並列で 15 秒）で、手元では 8.1 → 5.5 秒。出力（全 case の観測の JSON）は旧と byte で同じ。
