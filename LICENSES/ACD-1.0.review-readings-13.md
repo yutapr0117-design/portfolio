@@ -439,3 +439,79 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt`
 
 読んで、写しを置かなかった記事（ACD に当たる新しい論点を見つけなかった）: 2007-09-07 の GPLv3 と LGPLv3 の承認（謝辞）、2010-02-03 の記事（書き手が Public Domain Manifesto に署名したと書く 1 文だけ・§1.599 の末で「測れていない」とした記事）、2016-04-01 の理事を退く人の回顧（会員と sponsor の制度）、2016-09-21 の連邦のソースコードの方針（OSI の一覧を標準として示した）、2019-05-14 の理事会の記事（会長の交代・審査の手順の改善に取り組んでいると 1 文）、2025-10-08 の newsletter（事務局長の交代・暫定の事務局長）、2026-04-23 の新しい事務局長の挨拶（OSAID の作業を続ける・小さな組織の制約）。まだ読んでいない: 2024 年の年末のまとめ、ClearlyDefined の残り、標準必須特許の記事。
+
+## 1.601 理事会の議事録のうち、ライセンスの決定の行が冊に字で引かれていなかった 2017〜2023 年の 9 本を読んだ —— 「改訂の回が多すぎた」は、2018 年の対面の手順の案に却下の理由として一度書かれ、list に出た版にも採られた版にも無い。理事会は 2017 年に、承認しない理由を「OSD に合わない・起草が悪い（曖昧）・増殖」の 3 つと書き、CC0 について「公有の位置づけは多くの法域で定まっていない」「特許の許諾を明示で除くことが論争になった」と書いた
+
+**方法**: 2026-10-17 の掘削の `minutes/` 286 本から、h2t で本文を取り出し、*licen[cs]* を含む 40 字以上の行（1,856 行）を、`git ls-files LICENSES` の .md と .txt 全部の 6 語連鎖に当てた（2026-12-23・scratch の script・モデルなし）。一致が 0 で、決定の語（approv・reject・motion・resolv・defer・table・vote・unanim・pass）を持つ行は 213 行で、109 本の議事録に在った。この節は、そのうち 2017 年以後の 65 行（33 本の頁・うち 2 組は同じ回の議事録が 2 つの頁で在る）を、行の前後ごと読んだ。新しい字を持つ 9 本は、議事録の頁の全体を写しとして置いた（タグを外しただけで、モデルを通していない）。2005〜2016 年の 148 行は読んでいない（議題 155）。
+
+**物差しの対照（65 行を読んで分けた）。**
+
+| 分け | 行の数 | 中身 |
+|---|---|---|
+| 字も中身も冊に無かった | 13 | 下の表の行（2017-01 の却下の是非と理由・2018 年秋の案・2019 年の任命と決議・2019-06 の理由書・2021-09 の JAM・2023-10 の ICU など） |
+| 採られなかった案 | 2 | 6 か月で採決する案（2017-01）・却下の箇条の「改訂の回が多すぎた」（2018 年秋） |
+| 中身は既に冊に在る（字が違うだけ） | 26 | NOSA の決議（`ACD-1.0.against.md` の 183 番）・Mulan OWL と YATeam（`ACD-1.0.against-2.md` の 237 番ほか）・CAL・EUPL 1.2・EPL 2.0・BSD+Patent・UCL・CERN OHL・Ritchey・Setup Tooling・手順の採択（§1.590）など。うち 3 行（OLFL・MAPOD4D・W3C 2024）は、対象は冊に在るが細部が新しい |
+| 議事の題・運営・加盟団体の申請の行 | 24 | 「Legal Topics」の題だけの行、加盟団体の申請書の「OSI 承認のライセンスを使っている」の行、同じ行の再掲 |
+
+6 語連鎖の物差しは、65 行のうち 50 行（77%）で「未読」と出したが、読む物は無かった。行の数は、読む量の目安にならない。
+
+この率を、ほかの年に当てはめる根拠は弱い。65 行が在る 33 頁のうち、冊か受領文が URL で引いている頁は 4 つだけである（2018 年秋・2019 年春・2019 年秋の対面と、2020-01 の回）。その 4 頁の行は 12 行で、「既に在る」に分けたのは 2 行だった（新しい 5・採られなかった案 1・題や運営 4）。「既に在る」26 行のうち 24 行は、冊が議事録を開いていない回の行である。中身が冊に在ったのは、同じ決定が list の通（委員会の報告・決定の告知・理由書）から冊に入っていたからで、議事録を読んでいたからではない。`ACD-1.0.board-decisions.md` が全文を開いたと書く 36 回の一覧は、冊に日付の形で残っていない。ここでは URL の引用を代わりの目印にした。2005〜2016 年は、委員会の報告が list に出ていた年（§1.592）と、出ていない年とで率が変わるはずで、読むまで「読んでいない」を既定にする（議題 155 の条件）。
+
+| 日付 | 文 | ACD に当たる所 |
+|---|---|---|
+| 2017-01-11 | [*"Preliminary: Should OSI board ever formally “reject” a license (vs. inaction from failure to approve)? OSI tradition/policy unclear."*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L67-L67) | 却下という帰結が在るか |
+| 同じ回 | [*"Current reasons for not accepting (“rejecting”)"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L71-L71) として [*"Not OSD compliant"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L72-L72)・[*"Poorly drafted (ambiguous)"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L73-L73)・[*"License proliferation"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L74-L74) | 承認しない理由の、理事会自身の列挙（B1・B10） |
+| 同じ回 | 6 か月で採決する案は [*"Will not enact the above, but it was agreed that the OSI will commit to provide a status update within 6 months."*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L70-L70) | 決定の期限 |
+| 同じ回 | NOSA 2.0 について、1 人の理事の見方（[*"in no way a ‘consensus view’"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L85-L85)）として [*"NASA lawyer was never amenable to revising."*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L85-L85) | 直しに応じること |
+| 2017-04（春の対面） | CC0 の項に [*"Status of public domain is undefined in many jurisdictions"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L185-L185) と [*"Explicit restriction on patent license raised controversy on license-review"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L186-L186) | 公有への献呈と特許（ACD の gap の 2 つ） |
+| 同じ回 | [*"Create list of controversies that would lead the Board to decline to approve if unresolved on the list"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L190-L190) —— 挙がるのは [*"Patent language"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L191-L191)・[*"Asymmetric terms"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L192-L192)・[*"Extensibility of terms"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L193-L193) | OSD の外で承認を控える論点（B7・§8.4 の特許の文） |
+| 2018-11（秋の対面） | [*"Proposed rejections (do we want to have formal rejections at all):"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L187-L187)。Convertible FSL は [*"Decision: “Withhold approval pending redrafting”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L190-L190) | 却下の代わりの保留 |
+| 同じ回 | 手順の案の却下の箇条 [*"Reject if Board believes license cannot be remedied to guarantee software freedom and/or discussion rejects license for material reasons and/or the license is technically inadequate (e.g. poorly drafted, duplicative etc) and/or too many revision cycles have been needed"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L225-L225) | 改訂の回・起草の質・重複 |
+| 同じ回 | 同じ案の保留の箇条 [*"Withhold approval if rework is required and submitter appears willing & able to remedy"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L226-L226) | 直す意思と力 |
+| 同じ回 | 0BSD の改名について [*"Explain rationale for the decision and use as precedent, rather than make a formal “policy statement”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L207-L207) | 理由を前例として残すやり方 |
+| 2019-01-10 | [*"Motion (Richard): Approve license review process as formally adopted policy and published document."*](rounds/2026-12-23-osi-board-minutes-2019-01-10-snapshot.txt#L129-L129)（[*"Vote: 9 Yes; 0 No; 0 Abstain."*](rounds/2026-12-23-osi-board-minutes-2019-01-10-snapshot.txt#L132-L132)） | 手順の採択 |
+| 2019 年春（対面） | 審査は [*"understood by many as the OSI Board’s main activity, however the work is actually delegated to the License Review Committee."*](rounds/2026-12-23-osi-board-minutes-2019-spring-f2f-snapshot.txt#L162-L162)。委員会は [*"No delegated Board powers, Committee to prepare recommendations to the Board on license approvals and process"*](rounds/2026-12-23-osi-board-minutes-2019-spring-f2f-snapshot.txt#L189-L189) | 誰が決めるか |
+| 2019-11（秋の対面） | [*"RESOLVED: While some licenses may apepar obviously inappropriate, trolling efforts, etc., the board agreed it should evluate each licese submitted for review."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L288-L288)（綴りは原文のまま） | 出したものは評価される |
+| 同じ回 | CAL は [*"As currently submitted the CAL license would not be approved. The License committee will message to the list to explain what the board belives is appropraite scope, and seek modifications to address the Board’s concenrs."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L267-L267)（綴りは原文のまま） | 範囲を説明して直しを求めるやり方 |
+| 同じ回 | 方針の文の案 [*"It is the OSI’s postion that a user of a software under an open source license must be able to run software without any obligation to the software author or other users."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L270-L270)（綴りは原文のまま） | 条件を持たないこと |
+| 同じ回 | 委員会の報告 [*"Receive 0 – 2 license review requests per month"*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L264-L264)、理事会は [*"The board recognized there are issues around communications and consistancy in previous decisions, rationale for decisions, tracking processes, archiving, etc."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L289-L289)（綴りは原文のまま） | 審査の量と、過去の決定の一貫性 |
+| 2023-03-17 | OLFL について [*"multiple individuals in the license review committee objected to the v1.2 draft, and that those objections were resolved in the v1.3 draft."*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L31-L31)。承認は [*"in the special purpose category of licenses"*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32-L32) | 審査の中の改訂で異議が解けた例・特別目的のカテゴリ |
+| 同じ回 | [*"Stef suggests that the License Committee draft guidance regarding choice-of-law clauses for publication on the website."*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L33-L33) | 準拠法の条 |
+| 2023-05-19 | MAPOD4D は [*"The committee has provided markup to the license proposer, who has not responded since January. No Board vote is required at this time. The board also notes that the License Review Process should be amended to clarify that an offramp exists for license proposals that are withdrawn by default."*](rounds/2026-12-23-osi-board-minutes-2023-05-19-snapshot.txt#L40-L40) | 答えない提出の扱い（B14） |
+| 2023-10-20 | [*"Pam introduces a discussion of the ICU License, noting that it is a minor variance of the MIT license and that the License Committee recommends its approval. Pamela moves to approve the ICU License. Josh seconds. All present approve."*](rounds/2026-12-23-osi-board-minutes-2023-10-20-snapshot.txt#L33-L33) | 小さな変種の承認 |
+
+**読み。**
+- (1) **改訂の回。** 「改訂の回が多すぎた」は、2018 年 11 月の対面の手順の案の、却下の箇条に在る。その回の議決（9 対 0）は、個別の 3 本についてのもので、手順の案には議決が無い。3 週間後に list へ出た版（2018-12-07）の却下の箇条は、実質でない理由の例として起草の悪さと重複だけを挙げる。全 508 か月の写しに *revision cycle* の語は無い（grep・大小文字を無視）。2019-01-10 に採られた手順（`rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` の却下の箇条）にも、いまの頁にも無い。採られた手順は、逆に改訂を手順の内に置いた（直す意思と力があれば保留・改訂版は 30 日で決定の日）。2023 年の OLFL は、v1.2 への異議が v1.3 で解けて承認された。ACD が出すのは、確定した 1 つの版である。
+- (2) **承認しない理由の列挙。** 2017 年の理事会は、承認しない理由を 3 つ書いた。OSD に合わないこと、起草が悪い（曖昧な）こと、増殖である。2019 年に採られた手順は、後の 2 つを「実質でない理由」（起草の悪さ・重複）にまとめた。ACD が OSD の外で問われるのは、この 2 つである（register の B1 と B10）。
+- (3) **CC0 と ACD の gap。** 2017 年春の議事録は、CC0 の項に 2 行を書く。公有の位置づけが多くの法域で定まっていないこと、特許の許諾を明示で除くことが list で論争になったことである。ACD-1.4 は、献呈が働かない法域のための許諾を §4 に持ち（§4.4 は *"granted independently of Section 3, and not as a fallback for it"*）、特許の許諾を §8 に明示する。ACD が gap と呼ぶ 2 つは、理事会が CC0 について自分で書いた 2 つと同じである。
+- (4) **OSD の外の論点。** 同じ回は、list で解けなければ承認を控える論点の一覧を作ると書き、特許の文・非対称の条・条の拡張可能性を挙げた。ACD の §8.4 は、ほかの承認済みライセンスに無い形の特許の文である（B7）。この一覧の 1 つ目に当たる。
+- (5) **決める仕組み。** 委員会は理事会の権限を持たず、勧告を用意する（2019 年春・2020-05）。理事会は、出されたライセンスを 1 つずつ評価すると決議した（2019 年秋）。答えの無い提出は、取り下げと扱う出口を手順に書くべきだとされた（2023-05）。出した後に答えられることは、手順の前提である（§1.592 の MindTree・§1.600 の 2007 年の告知と同じ線）。
+- (6) **条件を持たないこと。** 2019 年秋の方針の文の案は、利用者が作者や他の利用者への義務なしにソフトウェアを走らせられることを、OSI の立場として書く。ACD は条件を持たない。
+- (7) **変種。** ICU License は、MIT の小さな変種として承認された（2023）。2020 年の委員長の「小さな変種は別に承認しない」（§1.595）とは、向きが違う。議事録は理由もカテゴリも書かない。変種の扱いは、一様ではない。
+
+**逆側。**
+1. 「改訂の回が多すぎた」は採られなかったが、理事会が却下の理由の候補として書いた記録ではある。同じ回は L0-R を個別に扱い、L0-R は多くの改訂の末に決定が出なかった（`ACD-1.0.against-2.md` の 249 番）。ACD は 1.0 を `license-discuss` に出し、出す版は 1.7 か 1.8 になる。審査者が版の数を数えることは、ありうる。
+2. 2017 年の「承認しない理由」は、議論の覚え書きの箇条である。採られた基準ではない。3 つ目の増殖は、2023 年の手順の改定でカテゴリごと外された（§1.591）。
+3. CC0 の 2 行は、誰の発言かも、何のための項かも書かれていない。公有の位置づけが未定だという指摘は、献呈という形そのものへの懸念でもある。ACD の §3.1 は、同じ形を持つ。許諾を別に持つことで足りるかは、この議事録からは出ない。
+4. 論点の一覧（特許の文など）が実際に作られたかは、読んだ議事録に無い。
+5. 方針の文の案（User Freedom）は、採られていない。同じ段の別の案には、懸念が並ぶ。
+6. 2019 年秋の「1 つずつ評価する」は、評価の約束で、承認の約束ではない。同じ回の報告は、審査の請求を月に 0〜2 件と書く。審査者の時間は限られている。
+7. 2023-05 の議事録は、過去の承認のいくつかはいま出されれば承認されない、という合意を書く（冊が既に引く）。古い承認を前例として引くことの重さは、その分だけ軽い。
+8. この節が読んだのは 2017 年以後だけである。2005〜2016 年の 148 行には、同じ割合なら 30 行ほどの新しい字が在る見込みだが、読んでいない。
+
+**この節が establish しないこと**: 版を重ねたことが審査で問われないこと。ACD の特許の文が「論争」に数えられること、または数えられないこと。2017 年の箇条が、いまの理事会の見方であること。
+
+**反映**: B10 に、2017 年春の対面の CC0 の 2 行（公有の位置づけは多くの法域で定まっていない・特許の許諾を明示で除くことが論争になった）と ACD-1.4 の §4・§8 の対応を、逆側（同じ回が、list で解けなければ承認を控える論点の 1 つ目に特許の文を挙げた・ACD の §8.4 は新しい形の特許の文・CC0 の 2 行は誰の発言か書かれていない）と同じ行で → ドシエ（入口の主張を変えるなら合議） / 議題 136 の逆側（出す版を 1.7 か 1.8 にする計画）に「改訂の回」の経緯（採られなかった・ただし候補として書かれた）→ 統合 / B14 と REVISION-PROTOCOL に、答えない提出の出口（2023-05）→ ドシエ / 議事録の行の固定の一覧と、物差しの直し（77% が偽の未読）→ 機械層（議題 155）/ 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2019-01-10-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2019-spring-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2023-05-19-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2023-10-20-snapshot.txt`
+
+読んで、写しを置かなかった議事録（2017 年以後・決定の行が在った残りの 24 本の頁）: 2017-03-29（非対称の条の問いの持ち越し）、2017-07-13 と 2017-08-10（EUPL 1.2 と EPL 2.0 の承認）、2017 年秋の対面（NOSA の決議・冊が既に引く）、2018-10-11（委員長が時間を取れていない・審査の事務の人を雇う・C-FSL は合意に達していない）、2018-12-13、2019-02-14、2019-04-11、2019-06-14（委員会は承認ごとに理由書を出すと決めた・LBNL BSD を legacy で承認）、2019-08-16（CAL 1.0 の承認を保留）、2020-01 と 2020-03 の回（どちらも、同じ中身の頁が 2 つの名で在る）、2020-05-11（手順を見直す作業部会の提案を委員長に認めた・10 対 0）、2020-06-12、2020-10-16、2021-05-21・2021-06-25・2021-09-17（YATeam・Ritchey の不承認、ZPL 2.1 と JAM の承認）、2022-06-17、2023-09-15（Mulan OWL と YATeam の却下・冊が既に引く）、2024-08-16（W3C は同じライセンス・Setup Tooling の却下）、2025-03-21。新しい字を持つものは、次の節で写しを置く。
