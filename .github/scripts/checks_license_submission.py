@@ -102,6 +102,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **(472l・2026-11-06)** 入口ページと申請日の 1 枚が OSI の FAQ として引く文が、`rounds/` の FAQ の本文に在ること。
        承認されるべき理由の先頭に置いた出典なので、語を読みやすく動かすと審査者が最初に確かめて落ちる。
        **(472q・2026-11-24・議題 25)** 提出側の面の frontmatter が、条番号の版 (`clause-numbers`) を提出対象と同じと名乗る。
+       2026-12-23 (議題 146): 面に FAQ・FAQ-2・EXAMPLES・objection-map-reasoning を足し、`clause-numbers-role: record` の冊は宣言した凍結版で 472 / 472q を照らす。
        **(472m / 472n / 472o・2026-11-07)** 入口の表の語数 / 入口の引用 / 送る本文が述べる版 (`checks_license_references.py`)。
        **(472k・2026-11-06)** `objection-map.md` が引く §2〜§16 の条が提出対象に在ること。472 はどれかの版に在る番号しか
        見ないので、どの版にも無い番号は黙って通っていた。§1.x はドシエの節と同じ形なので対象外。
@@ -278,8 +279,16 @@ def run(ctx):
                 #     (2) 版に中立な入口・索引の面 —— どの版が対象でも対象版を指すべき
                 #   **版名を持つ他版の file は自然に外れる** —— `ACD-1.1-CHANGELIST.md` が
                 #   1.1 の条を引くのは正しく、対象版で照合したら誤検出になる。
+                #   2026-12-23 (議題 146): clause-numbers を宣言して審査者が出す版と並べて読む 4 冊 (FAQ・FAQ-2・EXAMPLES・
+                #   objection-map-reasoning) を足した —— 足す前は出す版を替えても 1.4 の宣言のまま緑で残った。
                 _neutral472 = ("REVIEWERS.md", "REVIEWERS-RECORD.md", "READY-TO-SUBMIT.md", "QUESTION-INDEX.md",
-                               "ACD-1.0.objection-map.md")
+                               "ACD-1.0.objection-map.md", "FAQ.md", "FAQ-2.md", "EXAMPLES.md", "ACD-1.0.objection-map-reasoning.md")
+                # 記録の冊 (議題 146 の B・frontmatter の clause-numbers-role: record) は宣言した凍結版で照らす (face_numbering の docstring)
+                from _lib_applied_clause_refs import face_numbering as _face_num472
+
+                def _have_of472(_v):
+                    _t = (ROOT / "LICENSES" / f"ACD-{_v}.txt").read_text(encoding="utf-8")
+                    return set(re.findall(r"^  (\d+\.\d+) ", _t.split(_sep472, 1)[1] if _sep472 in _t else _t, re.M))
                 _faces472 = sorted(
                     {_q.name for _q in (ROOT / "LICENSES").glob("ACD-1.0.submission*.md")} | {_q.name for _q in (ROOT / "LICENSES").glob(f"{_ver472}.*.md")} |
                     {_n for _n in _neutral472 if (ROOT / "LICENSES" / _n).exists()})
@@ -294,13 +303,15 @@ def run(ctx):
                     #   翻訳」のように版を名乗って 1.0 の条を引く記録まで RED になり、§ を外して逃れる (検査を黙らせる) 向きに働く。
                     #   直前 30 字に提出対象でない版の名 (ACD-1.0・1.0 の・in 1.0・1.0's・(1.0)) が在る引用だけを外す。版の無い引用は今どおり
                     _tv472 = _ver472.split("-", 1)[1]
+                    _fv472, _fwhy472 = _face_num472(_tx472, _tv472, ROOT / "LICENSES")
+                    _hv472 = _have472 if _fv472 == _tv472 else _have_of472(_fv472)
                     _miss = sorted({_m472v.group(1) for _m472v in re.finditer(r"§\s?(\d{1,2}\.\d{1,2})(?!\d)", _tx472)
-                                    if _m472v.group(1) in _universe472 and _m472v.group(1) not in _have472
-                                    and not any(_v != _tv472 for _v in re.findall(
+                                    if _m472v.group(1) in _universe472 and _m472v.group(1) not in _hv472
+                                    and not any(_v != _fv472 for _v in re.findall(
                                         r"(?:ACD-|\bin |\()(1\.\d)\b|\b(1\.\d)(?: ?の|'s)",
                                         _tx472[max(0, _m472v.start() - 30):_m472v.start()]) for _v in _v if _v)
                                     # 番号の直後に版を名乗る形 ("§15.8 in ACD-1.0"・"§15.2 of 1.0") も外す (2026-11-24)
-                                    and not any(_v != _tv472 for _v in re.findall(
+                                    and not any(_v != _fv472 for _v in re.findall(
                                         r"^\S*\s+(?:in|of)\s+(?:ACD-)?(1\.\d)\b",
                                         _tx472[_m472v.end():_m472v.end() + 20]))})
                     # [FIX 2026-11-08] 後の版の条番号はどれも 1.0 の部分集合なので、提出対象が 1.0 の間は
@@ -320,7 +331,7 @@ def run(ctx):
                             continue
                         _miss.append(f"{_c472} (どの版にも無い)")
                     if _miss:
-                        _bad472.append(f"{_rel472}: {_miss}")
+                        _bad472.append(f"{_rel472}{f' (記録・ACD-{_fv472})' if _fwhy472 == 'record' else ''}: {_miss}")
                 _cls472 = sorted((ROOT / "LICENSES").glob("ACD-*-CHANGELIST.md"),
                                  key=lambda _p: [int(_x) for _x in re.findall(r"\d+", _p.name)])
                 _latest_cl472 = _cls472[-1].name if _cls472 else "ACD-<版>-CHANGELIST.md"
@@ -350,7 +361,10 @@ def run(ctx):
                 for _rel in _qf472q:
                     _fm472q = re.match(r"---\n(.*?)\n---\n", (ROOT / "LICENSES" / _rel).read_text(encoding="utf-8"), re.S)
                     _cn472q = re.search(r"(?m)^clause-numbers:\s*(\S+)\s*$", _fm472q.group(1)) if _fm472q else None
-                    if not _cn472q or _cn472q.group(1) != _ver472:
+                    _fwhy472q = _face_num472((ROOT / "LICENSES" / _rel).read_text(encoding="utf-8"), _ver472.split("-", 1)[1], ROOT / "LICENSES")[1]
+                    if _fwhy472q.startswith("record の宣言"):  # 記録の冊が凍結していない版を名乗る (番号が動く)
+                        _bad472q.append(f"{_rel}: {_fwhy472q}")
+                    elif _fwhy472q != "record" and (not _cn472q or _cn472q.group(1) != _ver472):
                         _bad472q.append(f"{_rel}: {_cn472q.group(1) if _cn472q else '無い'}")
                 # 1.5 草案が在っても、申請する 1.4 の行を検証対象から外さない。
                 # 草案の計測は 468ac / section19 のまま、ここでは SUBMISSION-TARGET の版を読む。

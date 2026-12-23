@@ -29,6 +29,8 @@ consistency の中で回る（`check_rows(ROOT)`）。単独では `python3 -c "
 
 ## Change impact
 
+`face_numbering`（2026-12-23・議題 146）は Check 472 / 472q が面の版を名乗らない § を照らす版を決める（既定は出す版、`clause-numbers-role: record` の冊は宣言した凍結版）。説明と対照は `docs/files/.github/scripts/checks_license_submission.py.md`。
+
 適用の面の一覧は確定の道具の APPLIED の面と同じものを持つ（別に増えたら両方を足す）。確定の予行の EXPECTED に 508 を載せた（確定の直後に赤くなりうる・対応は人が逐条で引く）。
 
 ## Audience-specific notes
