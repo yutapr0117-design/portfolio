@@ -15,6 +15,11 @@
 使い方 (CI では回さない):
     python3 .github/scripts/renumber_refs.py 1.4 1.5 LICENSES/ADOPTING.md …          # 分類と下書き
     python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md …  # one だけを書き換える
+    python3 .github/scripts/renumber_refs.py 1.4 1.5 --list-versioned LICENSES/ADOPTING.md …  # 1.4 を名乗る versioned の行も並べる
+**--list-versioned (2026-12-23・ドシエの依頼)**: versioned は数えるだけで行を出さなかった。出す版を替える日、変更前の版を名乗る
+引用 (「ACD-1.4 の §8.4」) は動かさないのが正しいが、その版の条を名乗ったままでよいかは文ごとに読む (議題 146 の A の冊で 1.4 を
+名乗る versioned は 446)。many / gone と同じ形で、変更前の版 (previous) を名乗る行だけを並べる。名乗る版は参照の手前で最も近い
+名乗り (versioned_rows)。分類と終了コードは変えない。
 同一ファイルはパス表記・symlink・hardlink が異なっても一度だけ処理する。別のファイルなら同じ内容でも両方を処理する。
 終了コード: many か gone が残れば 1、無ければ 0、対応表又は入力集合を確認できなければ 2。
 全入力文書を UTF-8 として読んでから分類・保存する。後の文書を読めないときは、前の文書も書き換えない。
@@ -245,6 +250,30 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     return ("one", uniq) if len(uniq) == 1 else ("many", uniq)
 
 
+def named_version(text: str, m: re.Match) -> str | None:
+    """versioned と分類した参照が名乗る版。参照の後ろの「of ACD-1.N」「(ACD-1.N」を先に見て、無ければ同じ文の手前で最も近い名乗り。
+
+    >>> t = "ACD-1.0 to ACD-1.4 §8.4 applies; §2.7 of ACD-1.0 does not."
+    >>> [named_version(t, x) for x in REF.finditer(t)]
+    ['1.4', '1.0']
+    """
+    after = re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)(1\.\d+)\b", text[m.end():], re.I)
+    if after:
+        return after.group(1)
+    start = max([x.end() for x in BREAK.finditer(text[:m.start()])] + [0])
+    before = list(VERSION.finditer(text[start:m.start()]))
+    return before[-1].group(0).removeprefix("ACD-") if before else None
+
+
+def versioned_rows(text: str, cmap: dict[str, list[str]]) -> list[tuple[int, str | None, str]]:
+    """versioned と分類した参照の (行, 名乗る版, 参照)。rewrite と同じ分類を使う (--list-versioned)。"""
+    skip, rows = spans_to_skip(text), []
+    for m in REF.finditer(text):
+        if classify(text, m, cmap, skip)[0] == "versioned":
+            rows.append((text.count("\n", 0, m.start()) + 1, named_version(text, m), m.group(0)))
+    return rows
+
+
 def rewrite(text: str, cmap: dict[str, list[str]]) -> tuple[str, Counter, list[tuple[int, str, str]]]:
     """折り返しを文脈の境界にせず、引用・版つき参照・複合参照をまとめて保護する。"""
     n, edits, unresolved = Counter(), [], []
@@ -290,6 +319,10 @@ def rewrite_regressions() -> list[str]:
             bad.append(text)
     if rewrite("§5.2(c)", cmap)[1]["gone"] != 1:
         bad.append("empty subclause mapping must remain gone")
+    # --list-versioned: 名乗る版は最も近い名乗り。後ろの「of ACD-1.N」が先 (2026-12-23)
+    got = versioned_rows("ACD-1.0 to ACD-1.4 §8.4 applies; §2.7 of ACD-1.0 does not.\n§2.7 applies.", cmap)
+    if got != [(1, "1.4", "§8.4"), (1, "1.0", "§2.7")]:
+        bad.append(f"versioned_rows: {got}")
     return bad
 
 
@@ -348,12 +381,17 @@ def fences_selftest() -> int:
     return int(bool(bad))
 
 
-def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = None) -> Counter:
+def run(path: Path, cmap: dict[str, list[str]], apply: bool, text: str | None = None,
+        list_versioned: str | None = None) -> Counter:
     if text is None:
         text = path.read_text(encoding="utf-8")
     out, n, unresolved = rewrite(text, cmap)
     for line, kind, ref in unresolved:
         print(f"  {path.name}:{line} [{kind}] {ref} (対応表と文の両方を読んで決める)")
+    if list_versioned:
+        for line, version, ref in versioned_rows(text, cmap):
+            if version == list_versioned:
+                print(f"  {path.name}:{line} [versioned {version}] {ref} (その版の条を名乗ったままでよいかを文で読む)")
     if apply and n["one"]:
         path.write_text(out, encoding="utf-8")
     print(f"{path.name}: one {n['one']}{' (書き換えた)' if apply and n['one'] else ''}・many {n['many']}・gone {n['gone']}・"
@@ -370,6 +408,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("current", help="対応表の変更後の版")
     parser.add_argument("files", nargs="+", help="分類又は書換えの対象文書")
     parser.add_argument("--apply", action="store_true", help="one に分類した参照を書き換える")
+    parser.add_argument("--list-versioned", action="store_true",
+                        help="変更前の版を名乗る versioned の参照も many / gone と同じ形で並べる (分類と終了コードは変えない)")
     try:
         options = parser.parse_intermixed_args(argv)
     except SystemExit as exc:
@@ -382,7 +422,7 @@ def main(argv: list[str]) -> int:
         print(f"STOP: 入力ファイルの集合を確かめられない／入力文書をすべて読めないため書換えを開始しない: {exc}", file=sys.stderr)
         return 2
     for path, text in inputs:
-        total += run(path, cmap, options.apply, text)
+        total += run(path, cmap, options.apply, text, options.previous if options.list_versioned else None)
     print(f"合計: one {total['one']}・many {total['many']}・gone {total['gone']}・versioned {total['versioned']}・quoted {total['quoted']}")
     return 1 if total["many"] or total["gone"] else 0
 

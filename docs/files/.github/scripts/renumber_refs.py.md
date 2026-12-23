@@ -79,3 +79,5 @@ python3 .github/scripts/renumber_refs.py 1.4 1.5 --apply LICENSES/ADOPTING.md
 
 - `.github/scripts/clause_ref_lint.py`（版を名乗らない曖昧な条番号）
 - `.github/scripts/moved_clauses.py`（判定した後に動いた条）
+
+- 2026-12-23（ドシエの依頼）: `--list-versioned` を足した。変更前の版（previous）を名乗る versioned の引用を、many / gone と同じ形（`冊:行 [versioned 1.4] §…`）で並べる。名乗る版は `named_version`（後ろの「of ACD-1.N」「(ACD-1.N」が先、無ければ同じ文の手前で最も近い名乗り）。分類と終了コードは変えない。照らしは `rewrite_regressions`（Check 472 が BLOCKING で回す）の 1 例: 「ACD-1.0 to ACD-1.4 §8.4」は 1.4、「§2.7 of ACD-1.0」は 1.0。LICENSES の全冊で、`versioned_rows` の行数は分類の versioned の数と一致し、名乗る版が取れない行は 0（2026-12-23 の main・1.4 を名乗るのは 1,880）。
