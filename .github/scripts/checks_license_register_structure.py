@@ -60,6 +60,9 @@ def objection_map_progress(text, register_ids):
     return (values[0] if values and not problems else None), problems
 
 
+# 469 (c) の文字列リテラルの読み (_lits469c) を中身で覚える。中身が同じなら token も同じ (2026-12-23・機械層)
+_LITS469C: dict = {}
+
 def run(ctx):
     check = ctx.check
     errors, warnings = ctx.errors, ctx.warnings
@@ -255,7 +258,11 @@ def run(ctx):
 
     def _lits469c(_t):
         """[(行番号, 文字列リテラルの中身)]。コメントは token にならないので数えない。
-        3.12 の f-string は FSTRING_START の直後の FSTRING_MIDDLE が先頭になる。"""
+        3.12 の f-string は FSTRING_START の直後の FSTRING_MIDDLE が先頭になる。
+        中身だけで決まるので、同じ中身は 1 度だけ token に割る (_LITS469C・2026-12-23・機械層): run を 13 回呼ぶ 489 の
+        --self-test-objection-progress で、76 本の scripts を毎回割るのが run の時間の 3 分の 2 だった。"""
+        if _t in _LITS469C:
+            return _LITS469C[_t]
         _out, _prev = [], None
         try:
             for _tk in tokenize.generate_tokens(io.StringIO(_t).readline):
@@ -267,6 +274,7 @@ def run(ctx):
                 _prev = _tk
         except (tokenize.TokenError, SyntaxError):
             pass
+        _LITS469C[_t] = _out
         return _out
 
     _lit469c = [_lits469c(_t) for _t in _txt469c]
