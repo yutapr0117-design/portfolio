@@ -1,0 +1,51 @@
+Source: OSI license-discuss public archive, 2005-March.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2005-March.txt=2026-11-07T05:15:58Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "new OSD rule proposal: no trademarked names"
+Selected-subjects: ["new OSD rule proposal: no trademarked names"]
+Senders: Brian Behlendorf
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From brian at collab.net  Thu Mar 10 01:01:44 2005
+From: brian at collab.net (Brian Behlendorf)
+Date: Wed, 9 Mar 2005 17:01:44 -0800 (PST)
+Subject: new OSD rule proposal: no trademarked names 
+In-Reply-To: <422F459E.1010408@mibsoftware.com>
+References: <D2253AA6AF6B7144A2CE94870C47CACF505964@cceexcsp04.americas.cpqcorp.net>
+ <422F459E.1010408@mibsoftware.com>
+Message-ID: <20050309162225.N6613@paz.hyperreal.org>
+
+
+Here's a proposed new rule that might lead to fewer licenses while 
+being much easier to evaluate objectively than the other proposed 
+additions:
+
+
+"The name of the license may not include a the name of an individual, 
+corporation, or other trademark."
+
+
+With existing licenses grandfathered in, of course.  I believe some of the 
+reasons why company X shows up and proposes the "Company_X License" is 
+they mistake open sourcing as a PR gambit and believe releasing under the 
+"Company_Y Public License" is expected, or even required.  Most are 
+probably used to certification processes where the *company* is validated, 
+not an abstract (and intended to be re-used) device like an OS license. 
+This rule makes the point, will implicitly cause people to consider 
+existing ones rather than new ones, and may help spur some people into 
+templatizing the existing licenses that violate this rule.  Heck, we might 
+even see the names of licenses reflect something about their intent.
+
+Does this prevent us from avoiding namespace clashes, two licenses wanting 
+to use the same title?  Hmm.
+
+Would Apache adopt a different name for its license?  Perhaps.  Perhaps 
+the fact that there would be reluctance shows that license vanity isn't 
+the sole domain of corporations.  :)
+
+ 	Brian
+
+
+

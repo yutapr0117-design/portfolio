@@ -1,0 +1,56 @@
+Source: OSI license-discuss public archive, 2005-September.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2005-September.txt=2026-11-07T05:15:17Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Covenenant in OASIS"
+Selected-subjects: ["Sun's Covenenant in OASIS"]
+Senders: Lawrence Rosen
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Thu Sep 29 22:10:09 2005
+From: lrosen at rosenlaw.com (Lawrence Rosen)
+Date: Thu, 29 Sep 2005 15:10:09 -0700
+Subject: Sun's Covenenant in OASIS
+Message-ID: <20050929181012.GA92948@mail26b.sbc-webhosting.com>
+
+To various lists:
+
+In a welcome move toward open software standards in OASIS, Sun Microsystems
+has covenanted not to enforce its patents against implementations of the
+Open Document Format for Office Applications (OpenDocument) specification.
+[See http://www.oasis-open.org/committees/office/ipr.php.]
+
+This is a good thing because it allows the development of free and open
+source implementations of office applications without fear of patent
+infringement claims by Sun.
+
+Most important, because this is from Sun, a company that plays an important
+leadership role in many standards organizations, this is an example for
+other OASIS member companies to follow. It proves once and for all that
+patent holders in OASIS working groups can find reasonable ways to allow
+their patents to be implemented for software standards without demanding
+royalties or imposing burdens of license execution and restrictions on
+sublicensing.
+
+I hope that other patent holders will do the same for the OASIS standards to
+which they contribute.  
+
+If they follow this lead, we will no longer have the spectres of patent
+infringement lawsuits and RAND-type licensing for software applications that
+implement OASIS standards. Both open source and proprietary software can
+thrive in that environment.
+
+/Larry Rosen
+
+Lawrence Rosen
+Rosenlaw & Einschlag, technology law offices (www.rosenlaw.com)
+3001 King Ranch Road, Ukiah, CA 95482
+707-485-1242  *  fax: 707-485-1243
+Author of "Open Source Licensing: Software Freedom and 
+   Intellectual Property Law" (Prentice Hall 2004) 
+   [Available also at www.rosenlaw.com/oslbook.htm]
+ 
+
+
+
