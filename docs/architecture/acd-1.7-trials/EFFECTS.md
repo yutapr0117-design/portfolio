@@ -12,7 +12,7 @@
 
 - `fault` は Codex が「効果を変える」と書いた言い換えで、それが本当に効果を変えるかは誰も読んでいない。`expect` の文も Codex の読みである。
 - 同じ型の照らしを 2 本の道具に分けない（境界テストの `check_boundaries.py` が E 系も読む・`BOUNDARIES.md`）。道具は `.github/scripts` の外に在り、CI の判定に入らない。
-- 数の権威は `ls effects/`。1.7 を開く日の照らしは `--effects --expect <その日の数>`（束ねた日は 88）。
+- 数の権威は `ls effects/`。1.7 を開く日の照らしは `--effects --expect <その日の数>`（束ねた日は 88 = main に在った 4 本 + この束の PR 84 本）。数えるのは file が main に入った E だけで、issue だけが在って PR（file）の無い E089（issue 11755・束ねた日）は数えない —— `--expect` の値と食い違わせないため。PR が来たら次の束へ入れ、そのときに数を足す。
 
 ## 照らした範囲
 
