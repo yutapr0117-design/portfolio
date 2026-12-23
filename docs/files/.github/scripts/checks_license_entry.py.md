@@ -58,3 +58,5 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 
 - `.github/scripts/checks_license_references.py`
 - `.github/scripts/checks_license_submission.py`
+
+- 2026-12-23（機械層・統合の依頼 (A)）: 472l の床を、引用の出現の数（≥ 8）から、正規化した異なる引用の数（≥ 6）へ替えた。出現の数は同じ文を 2 度書くと増え、重複を消すと減るので、被覆の物差しにならない（REVIEWERS-RECORD と材料表が同じ 2 文を引き、材料表の中でも 1 文が 2 度 —— 出現 9・異なる 6）。床の由来は、導入（ade84176e）の 3 から e6534db25 で 8 へ。いまの main は 6 で緑。mutation 1 本（REVIEWERS-RECORD の固有の 1 文の引用の印を外す）は、新しい床では RED、旧い床では 8 ≥ 8 で黙って通った。
