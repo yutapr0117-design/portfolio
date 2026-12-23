@@ -40,6 +40,9 @@
   (u) 1 つの句の中の "X and Y or Z" —— 区切りの無い句で and と or が混ざると、(X and Y) or Z と X and (Y or Z) に割れる
       (2026-12-17・Hermes の issue 8995: PR 8969 の 10.1 *name and version or the identifier* で、識別子だけの通知が適用の道から
       外れる読みが立った)。限定詞・否定・動詞・助動詞を含む中の項、whether / either / both の後、Z が前置詞のものは数えない。
+  (v) 直列のカンマの無い列の最後の項の中の "with X and Y" —— Y が列の項か前置詞の目的語かで割れる (2026-12-23・議題 125 の週次の
+      数え直し: Codex の 1.7 試案を 1.6 草案へ 1 本ずつ当て、§2.6 の *combination with other material and model training* を
+      見つけた)。判定は _lib_ambiguity_types.list_tail_absorption_hits。
 
 **--law** (2026-11-16・50 の方法の (a)): 条ごとに「法に頼る句」(to the extent / applicable law / where … permits /
 in a jurisdiction / held invalid / takes effect / is not / does not …) を抜き、5 人の帯 (1c §1〜4・30 §5〜7・50 §8〜10・
@@ -67,7 +70,7 @@ from moved_clauses import clauses, working_draft  # noqa: E402
 from scan_draft_terms import GROUP, reference_targets  # noqa: E402
 # 型 (k) の免責の条の 2 関数は _lib_ambiguity_types.py へ移した (2026-12-23・832 行が advisory 875 の手前で、議題 125 の型 (v) を
 #   足す前に分けた・本文は 1 字も変えていない)。Check 468ab と measure_pr_tree はこの module の名で読むので、ここから出し直す
-from _lib_ambiguity_types import limiter_gaps, limiter_general_only  # noqa: E402,F401
+from _lib_ambiguity_types import limiter_gaps, limiter_general_only, list_tail_absorption_hits  # noqa: E402,F401
 
 RULE = "-" * 80
 # 定義語ではないが大文字で書く語 (固有名・見出しの語・文書の語)
@@ -595,6 +598,9 @@ def main(argv: list[str]) -> int:
     # (u) 1 つの句の中の X and Y or Z (読む候補・2026-12-17 Hermes #8995)
     for k, c in mixed_coordination_hits(flat):
         found["u"].append(f"§{k}: 「{c[:140]}」 —— (X and Y) or Z か X and (Y or Z) か")
+    # (v) 直列のカンマの無い列の最後の項の吸い込み (2026-12-23・議題 125 の週次)
+    for k, c in list_tail_absorption_hits(flat):
+        found["v"].append(f"§{k}: 「{c[:140]}」 —— 最後の Y は列の項か、前置詞の目的語か")
     # (c) 使われない定義
     for t, k in terms.items():
         uses = [c for c, v in flat.items() if c != k and re.search(r"\b" + re.escape(t) + r"s?\b", v)]
@@ -623,7 +629,8 @@ def main(argv: list[str]) -> int:
              "s": "互いを例外として名指す 2 つの条 (except / other than as / unless … Section N.M の輪)",
              "t": "免責の例外の行為の型に当たらない肯定の約束 (will identify ほか —— 不作為の違反は免責の内に残る)",
              "r": "否定の条件が \"X or Y\" に掛かる (両方か片方か)",
-             "u": "1 つの句の中の \"X and Y or Z\" —— (X and Y) or Z か X and (Y or Z) か"}
+             "u": "1 つの句の中の \"X and Y or Z\" —— (X and Y) or Z か X and (Y or Z) か",
+             "v": "直列のカンマの無い列の最後の項の \"with X and Y\" —— Y は列の項か前置詞の目的語か"}
     for typ, name in names.items():
         xs = found.get(typ, [])
         print(f"\n## ({typ}) {name}: {len(xs)}")

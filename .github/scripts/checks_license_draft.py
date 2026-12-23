@@ -121,6 +121,10 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        の (u)・議題 125・2026-12-17）—— Codex の短縮 PR 8969 が 10.1 を *name and version or the identifier* へ詰め、識別子だけの通知が
        適用の道から外れる読みが立った（Hermes の issue 8995）。凍結版 1.0〜1.5 と 1.6 草案は 0 件なので、鳴るのは 0 から増えたときだけ。
        1 週の全数を issue 9004 で「割れた / 効果は同じ / 誤検出」に分けてから BLOCKING を決める。 (ADVISORY)
+       **468ao は、草案の列の最後の項に、列の項とも前置詞の目的語とも読める *with X and Y* が無いことを見る**（scan_draft_ambiguity の
+       (v)・議題 125 の週次・2026-12-23）—— Codex の 1.7 試案 540 本を 1.6 草案へ 1 本ずつ当てると 2 件の新しい当たりが出て、いまの
+       1.6 草案の §2.6 *combination with other material and model training* にも 1 件ある。凍結版 1.0〜1.5 は 0 件。直さないと決めた
+       当たりは _lib_draft_advisory_checks.LIST_TAIL_REASONS に理由を書き、直したら消す（消し忘れも鳴る）。 (ADVISORY)
 """
 import json
 import re
@@ -354,6 +358,7 @@ def run(ctx):
         _adv468.run_ur_trials(check, _dr468)  # 468al (ADVISORY・2026-12-13・ドシエの #8803)
         _adv468.run_review_shift(check, _dr468)  # 468am (ADVISORY・2026-12-13・本文の頼み・#8826 の 1 つずれ)
         _adv468.run_mixed_coordination(check, _flat468ab)  # 468an (ADVISORY・2026-12-17・議題 125・issue 9004)
+        _adv468.run_list_tail(check, _flat468ab)  # 468ao (ADVISORY・2026-12-23・議題 125 の週次・型 (v))
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ

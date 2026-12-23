@@ -30,3 +30,4 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の枝) / .git
 ## Audience-specific notes
 
 - **機械層**: 468 系の ADVISORY の枝を足すときはここへ。
+- 2026-12-23（機械層）: Check 468ao（ADVISORY・型 (v)）の `run_list_tail` と理由の表 `LIST_TAIL_REASONS` を足した。直さないと決めた当たりは表に理由を書き、直したら行を消す（当たらなくなった行も鳴る）。いまは §2.6 の 1 行（1.6 は門の pin の下・1.7 草案で直す）。
