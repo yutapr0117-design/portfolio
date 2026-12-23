@@ -193,7 +193,7 @@ def tools489(draft_version: str) -> tuple:
         (["quote_clause_binding.py", "--self-test"], r"quote-clause binding self-test: 26 passed / 26"),
         (["retire_freeze_orphans.py", "--self-test"], r"retire self-test: 7 passed / 7"),
         (["prepare_effect_reading.py", "--self-test"], r"effect-reading self-test: 9 passed / 9"),
-        (["_lib_defer489.py", "--self-test"], r"defer489 self-test: 44 passed / 44"),
+        (["_lib_defer489.py", "--self-test"], r"defer489 self-test: 45 passed / 45"),
         (["fetch_osi_watch.py", "--self-test-weekly"], r"weekly pages self-test: 5 passed"),
     )
 
@@ -266,7 +266,9 @@ def run_rows(rows, root, scripts, workers: int | None = None):
 
     並列の混みで伸びた行の扱い (統合の条件「489d の閾値は並列の混みで揺れない形に」): 上限で時間切れになった行と、SLOW_SECONDS を
     越えた行は、全部が終わった後に 1 本だけで回し直す。時間切れは 1 本だけでも上限を越えたときだけ失敗にし、489d は 1 本の時間で鳴らす。
-    workers は CHECK489_WORKERS (1 で直列) か CPU の数。返り値は (失敗の文, 遅い行の文, 経過の秒, workers)。
+    workers は CHECK489_WORKERS (1 で直列) か CPU の数。返り値は (失敗の文, 遅い行の文, 経過の秒, workers, 重い順の 5 行)。
+    重い順の 5 行 (2026-12-23・機械層): 並列のときの (秒, 行)。CI の consistency の 113 秒のうち 54 秒がこの表で (CHECK_TIMING の初めての
+    内訳)、手元の直列の秒は CI の並列の秒と順が違うので、どの行を削るかは CI の log のこの数で決める。
     """
     import os
     import re
@@ -305,4 +307,5 @@ def run_rows(rows, root, scripts, workers: int | None = None):
         elif r.returncode != 0 or not re.search(want, r.stdout):
             # どの対照が落ちたかを読めるように、失敗を名指す行を拾う (2026-12-03・統合の観測: 末尾 160 字では読めなかった)
             bad.append(f"{' '.join(args)}: rc={r.returncode} {failure_excerpt(r.stdout, r.stderr)!r}")
-    return bad, slow, time.monotonic() - t0, workers
+    top = sorted(((seconds, " ".join(args)) for (args, _w), (_r, seconds) in zip(rows, results)), reverse=True)[:5]
+    return bad, slow, time.monotonic() - t0, workers, top
