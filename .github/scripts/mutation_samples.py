@@ -73,6 +73,35 @@ _MUTATIONS_TAIL += [{
     "check": CHECK,
 }]
 
+_MUTATIONS_TAIL += [{
+    "name": "Check 489: discourse_posts.load_post の sha256 の照らしを外す —— 取得の後に手で直した写しが受領文になり、"
+            "Raw-SHA256 が直した後の byte を名乗る (2026-12-23・機械層 b4c023・採掘の依頼の Discourse の道具)",
+    "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+    "find": "    if hashlib.sha256(raw).hexdigest() != got.get(\"raw_sha256\"):\n",
+    "replace": "    if False:\n",
+    "check": CHECK,
+}, {
+    "name": "Check 489: discourse_posts.latest_posts の投稿者の照らしを外す —— user_actions の 1 ページ目に混ざる他人の投稿を、"
+            "見張る決める側の人の新しい投稿と名指す (2026-12-23・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+    "find": "            if (a.get(\"acting_username\") or a.get(\"username\") or \"\").lower() == username.lower() and a.get(\"action_type\") in (4, 5)]\n",
+    "replace": "            if a.get(\"action_type\") in (4, 5)]\n",
+    "check": CHECK,
+}, {
+    "name": "Check 489: discourse_posts.round_problems の raw の照らしを外す —— 置いた後に書き換えた受領文を、頭の Raw-SHA256 と"
+            "合うと読む (2026-12-23・機械層 b4c023。doctest が落ち、--self-test が doctest を数えるので 489 が拾う。512 は ADVISORY)",
+    "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+    "find": "        if hashlib.sha256(raw).hexdigest() != want[seen[i]]:\n",
+    "replace": "        if False:\n",
+    "check": CHECK,
+}, {
+    "name": "Check 489: discourse_posts.topic_post_numbers の上限を外す —— 大きな topic を丸ごと取りに行き、1 並列・8 秒の間隔で"
+            "数百本を叩く (2026-12-23・機械層 b4c023・採掘の依頼「20 本を超える topic は止める上限」)",
+    "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+    "find": "    if len(stream) > limit:\n",
+    "replace": "    if False:\n",
+    "check": CHECK,
+}]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
             "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",
