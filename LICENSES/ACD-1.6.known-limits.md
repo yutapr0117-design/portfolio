@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.6.known-limits.md
 audience: OSI license-review participants, adopters, 監査人, ai
 last-updated: 2026-12-22
 reachable-via: README.md
-canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
+canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING-2.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
 ---
 
 # ACD-1.6: known limits (draft)
