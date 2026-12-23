@@ -41,6 +41,7 @@
 """
 from __future__ import annotations
 
+import functools
 import re
 import sys
 from pathlib import Path
@@ -533,8 +534,24 @@ def reflection_target(section: str, body: str, others: dict[str, str]) -> str | 
     field = m.group(1).strip() if m else ""
     if not field or field.startswith("なし"):
         return None
-    cite = re.compile(r"(?<![\d.])" + re.escape(section) + r"(?!\d)")
-    return None if any(cite.search(t) for t in others.values()) else field
+    return None if any(section in _cited_numbers(t) for t in others.values()) else field
+
+
+_NUMBER = re.compile(r"(?<![\d.])1\.\d+")
+
+
+@functools.lru_cache(maxsize=None)
+def _cited_numbers(text: str) -> frozenset[str]:
+    r"""text が書く「1.N」の番号の集合 (2026-12-23・機械層)。節ごとに正規表現を作って全冊を探し直す形 (188 節 × 約 500 冊) が
+    list_open_items の 1 回の約 8 秒だった。冊ごとに 1 回だけ数を集めて集合で引く。
+
+    元の照らし `(?<![\d.])1\.300(?!\d)` と同じ所に当たる: 番号の前が数字でも点でもない所から、1. と数字の続きを最後まで取る
+    (数字を全部取るので、後ろが数字でないことは保たれる)。前の番号に重なる所は、その前が数字か点なので元の照らしも当たらない。
+
+    >>> sorted(_cited_numbers("§1.300 と 1.3001、21.300、1.1.300、(1.300)"))
+    ['1.1', '1.300', '1.3001']
+    """
+    return frozenset(_NUMBER.findall(text))
 
 
 def reflection_items() -> list[tuple[str, str, str, str]]:
