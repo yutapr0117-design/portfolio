@@ -22,7 +22,7 @@
 
 - [`FIX-FORMS.md`](FIX-FORMS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
 
-- [`LEDGER-PAIRS.md`](LEDGER-PAIRS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+- [`LEDGER-PAIRS.md`](LEDGER-PAIRS.md) —— Codex の台帳照合の索引（L999・byte のまま受けた）。記録は `ledger-pairs/L*.md` の 100 本で、`check_ledger_pairs.py`（L000）が読む（2026-12-23 の 2 本の束）。台帳（LEGAL-HOLES の冊）の開いた行ごとに、その行に関わる案の組を 1.6 草案へ当てた比較で、採否でも外向きの冊へ写す文でもない（B14）。pin は 1.6 草案と台帳の blob なので、1.7 の GATE-PIN の後に取り直す。
 
 - [`READING-PAIRS.md`](READING-PAIRS.md) —— Codex の事例比較（`reading-pairs/F*.md`・F001〜F100 の 100 本・2026-12-22 と 12-23 の束・統合が書いた）の説明・限り・照らした範囲。F の「英文の回答候補」は送る文でも下書きでもない（B14）—— 提出の材料への道は議題 145 の §1d だけ。
 
