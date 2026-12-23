@@ -405,10 +405,11 @@ MUTATIONS_ARCHIVE7 = [
     {
     "name": "Check 460 (x): B3 の見出しが述べる「いまの草案の題名からの語数」の先頭に 1 を足す —— 草案の長さを述べる外向きの行は、"
             "SUBMISSION-MATERIALS が「Check 468 が照合する」と書いていたのに誰も見ていなかった (2026-11-15)。anchor に数を含めないのは、"
-            "草案を動かすたびに anchor が外れないため",
+            "草案を動かすたびに anchor が外れないため。anchor に開き括弧を含めないのは (2026-12-23・機械層 b4c023・本文の予行 rh1223m)、"
+            "確定の後に直前の版の句が括弧の先頭に来るとは限らないため —— 並びに依らず、句が在れば当たる",
     "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
-    "find": f"（**確定した ACD-{PREVIOUS_VER} は題名から ",
-    "replace": f"（**確定した ACD-{PREVIOUS_VER} は題名から 1",
+    "find": f"**確定した ACD-{PREVIOUS_VER} は題名から ",
+    "replace": f"**確定した ACD-{PREVIOUS_VER} は題名から 1",
     "check": CHECK,
 },
     {
