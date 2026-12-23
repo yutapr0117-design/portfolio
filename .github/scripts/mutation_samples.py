@@ -471,6 +471,22 @@ _MUTATIONS_TAIL.append({
     "replace": "These terms apply to this repository. END OF TERMS",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 台帳の続きの冊の家族から REMAINING-<N> を外す —— 議題 147 の 5 冊目 (REMAINING-2) の行の置き場を照らさず、"
+            "閉じた行や番号の重なりが残る冊に入っても黙る形 (2026-12-23・議題 147・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "if (f := re.fullmatch(r\"(REMAINING|CLOSED)(?:-\\d+)?\", n))}",
+    "replace": "if (f := re.fullmatch(r\"(REMAINING(?!-)|CLOSED)(?:-\\d+)?\", n))}",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 498: 入口と法律家への問いの「names the N files」の数の語を続きの冊の数と比べない形 —— 議題 147 で 5 冊目を足した日に "
+            "2 冊が \"three\" のまま残っても黙る (2026-12-23・機械層 b4c023)。498 (n) の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "checks_license_stated_counts.py",
+    "find": "    if n != len(volumes):\n",
+    "replace": "    if False:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
