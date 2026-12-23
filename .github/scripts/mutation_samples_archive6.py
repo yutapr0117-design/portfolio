@@ -844,7 +844,8 @@ MUTATIONS_ARCHIVE6 = [
 },
     {
     "name": "Check 476c: 材料表の 2 か所目の「承認済みライセンスは、141 本のうち」を 140 本にする —— search は最初の 1 か所しか見ず、繰り返しの側が古いまま残った",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    # 2026-12-23 (ドシエ・#12396): 親の §1c を 1 字も変えずに分冊 -CASE へ移したので、錨の在る冊へ付け替えた (的の Check は分冊も読む)
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-CASE.md",
     "find": "承認済みライセンスは、141 本のうち 0 本である",
     "replace": "承認済みライセンスは、140 本のうち 0 本である",
 },

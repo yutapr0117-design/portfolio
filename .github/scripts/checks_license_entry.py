@@ -425,12 +425,20 @@ def _self_test() -> int:
         if key not in found:
             found[key] = real_present(quote, blob)
         return found[key]
+    # 固定した前の consumer の 472l は材料を親の 1 冊 (SUBMISSION-MATERIALS.md) だけから読む。2026-12-23 に親の §1c (OSI の
+    #   FAQ の段) を分冊 -CASE へ移したので、前の側には移す前の 1 冊の形 (親 + CASE) で渡す —— 渡さないと前の側だけ 472l が
+    #   件数の 8 を割り、472o の対照が 472l の偽の False で落ちる (#12396 の Check 489)。今の側は glob で両方を読む
+    materials_path = root / "LICENSES" / "SUBMISSION-MATERIALS.md"
+    materials_case_path = root / "LICENSES" / "SUBMISSION-MATERIALS-CASE.md"
+    reading = [None]
     for name, sentence, expected_before, expected_after in consumer_cases:
         changed = original.replace(marker, sentence + "\n\n" + marker, 1) if sentence else original
 
         def substituted_read(path, *args, **kwargs):
             if path == submission_path:
                 return changed
+            if path == materials_path and reading[0] == "before" and materials_case_path.exists():
+                return read_text(path, *args, **kwargs) + "\n" + read_text(materials_case_path, *args, **kwargs)
             return read_text(path, *args, **kwargs)
 
         for mode, consumer, expected in (("before", before.run, expected_before), ("after", run, expected_after)):
@@ -443,6 +451,7 @@ def _self_test() -> int:
                         raise AssertionError(f"duplicate consumer check: {label}")
                     outcomes[label] = bool(condition)
 
+            reading[0] = mode
             with patch.object(Path, "read_text", substituted_read), patch.object(vdq, "load_sources", load_once), \
                     patch.object(vdq, "present", present_once):
                 consumer(SimpleNamespace(ROOT=root, check=check))
