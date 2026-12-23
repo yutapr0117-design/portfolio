@@ -1,0 +1,118 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1333/1, 1333/2, 1333/3, 1333/4, 1333/5 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1333/1=2026-12-23T07:22:50Z, 1333/2=2026-12-23T07:23:08Z, 1333/3=2026-12-23T07:23:25Z, 1333/4=2026-12-23T07:23:42Z, 1333/5=2026-12-23T07:24:00Z
+Raw-SHA256: 1333/1=d54c3339d3bd517bd1b769aeb0f78c0456eedd616cab31c2ba453c048198044f, 1333/2=1e4459ddf4db00df77a4a132d8370f8a1e950fdaa148562259f6f1dd35eb5e69, 1333/3=62a9fa7afd846644dfe4a198d0a48056bf70028c16d4da0662a0288d540aa23d, 1333/4=59a4324153042327eed8a88eb51d23afc390455df5d5459074106db449b93297, 1333/5=71356d67edfb7df0a4234c0f391f52cbe2d420ed8ee107ddd0b87491e1a439b7
+Messages: 5 posts selected by topic/post number.
+Senders: jberkus (jberkus), Shuji Sado (佐渡 秀治) (shujisado), Amelia Luna (EMUCoupon)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1333/1 -----
+From: jberkus (jberkus)
+Date: 2025-12-08T23:19:58.247Z
+Version: 1 (updated 2025-12-08T23:19:58.247Z)
+Topic: Distillation and OSS Licensing
+URL: https://discuss.opensource.org/t/distillation-and-oss-licensing/1333/1
+
+A point of OSD and OSS Licensing came up recently in discussion of a proposed OSS Model License that I’d love to discuss here at greater length.  Specifically, this concerns attempts to enforce application of license terms to [model distillation](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/distillation-turning-smaller-models-into-high-performance-cost-effective-solutio/4355029).
+
+Here is a sample clause from a draft license:
+
+*"Derivative Materials" means all improvements, modifications or derivative works to the 
+Licensed Material or any part thereof, which are created or developed by You (either by 
+Yourself or jointly with other third parties), including any derivative model developed by 
+transferring patterns of weights, parameters, activations and/or Output from the Model, such as 
+through distillation methods or synthetic data generation techniques, in order to replicate, 
+approximate, or otherwise achieve functional behavior that is similar to the Model.* 
+
+This kind of clause is understandable because of the [practice of distillation,](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/distillation-turning-smaller-models-into-high-performance-cost-effective-solutio/4355029) for example the [creation of DeepSeek by training it on ChatGPT](https://www.forbes.com/sites/johnwerner/2025/01/30/did-deepseek-copy-off-of-openai-and-what-is-distillation/).  This is a concern for model licensing, since distillation is even being offered as a service these days. This can be regarded by the model owner as a type of copying, although legally it may not be copying. 
+
+This clause raises two questions for the concept of a copyleft license for models: 
+
+1. Is this type of clause a violation of the OSD, if the clause does not prohibit distillation, but makes it subject to the conditions of the otherwise-OSS license?  Does it violate OSD9 or OSD6 somehow?
+
+2. In copyright law, does a clause like this have any possible effect? Or is it cancelled out by the same kinds of precedents that allow LLMs to be trained on copyrighted material while ignoring license conditions? 
+
+The [OpenMDW license](https://openmdw.ai/license) does not apply any conditions to model output. However, OpenMDW is also designed as a permissive license, applying minimal conditions to any use of the software.
+----- post 1333/2 -----
+From: shujisado (Shuji Sado (佐渡 秀治))
+Date: 2025-12-10T15:41:19.856Z
+Version: 1 (updated 2025-12-10T15:41:19.856Z)
+Topic: Distillation and OSS Licensing
+URL: https://discuss.opensource.org/t/distillation-and-oss-licensing/1333/2
+
+I think this is a very thorny issue. To begin with, I do not think there is anything like a global consensus on it at this point.
+
+[quote="jberkus, post:1, topic:1333"]
+* Is this type of clause a violation of the OSD, if the clause does not prohibit distillation, but makes it subject to the conditions of the otherwise-OSS license? Does it violate OSD9 or OSD6 somehow?
+[/quote]
+
+From my perspective, defining models that are technically dependent on the original model’s weights, activations, or outputs as “a kind of derivative work,” and then imposing copyleft obligations only on those models, is not something that can be said to be an Open Source Definition violation straight away. As long as we are talking purely about a copyleft requirement such as “if you distribute the derivative, you must use the same license,” the situations in which OSD #6 or #9 become directly problematic seem rather limited.
+
+That said, the scope of “technical dependence” is exactly where interpretations are likely to diverge between jurisdictions, and this is what makes the issue so tricky. How far one goes in treating something as “reliant on the original model” is entangled with copyright doctrines on derivative works and substantial reliance.
+
+[quote="jberkus, post:1, topic:1333"]
+* In copyright law, does a clause like this have any possible effect? Or is it cancelled out by the same kinds of precedents that allow LLMs to be trained on copyrighted material while ignoring license conditions?
+[/quote]
+
+Looking only from the copyright-law angle, there is fair use in the United States, and TDM exceptions in the EU and Japan, and the act of training itself can potentially be justified within those frameworks. On the other hand, for users who download and use the model, there is at least room to argue that, if the license is treated as a contract, they incur an obligation “to use it in accordance with those conditions.”
+
+In other words, for users who actually receive the model artifact and the license text, I think there is some significance in imposing a duty such as “if you distribute a distilled model, you must release it under the same license.”
+
+By contrast, the situation is different in cases where someone performs distillation only via API calls or by scraping publicly available outputs. Such users may well never have accessed the model artifact or the license at all, and in that case one has to conclude that there is no agreement to the license in the first place, so the contractual terms simply do not reach them. Even if we assume that the clause is valid in principle, the practical cost of proving that “this smaller model is in fact a distillation of that specific model” is very high, so I am quite skeptical about how strong a deterrent effect it can actually have.
+----- post 1333/3 -----
+From: jberkus (jberkus)
+Date: 2025-12-10T23:47:24.127Z
+Version: 1 (updated 2025-12-10T23:47:24.127Z)
+In-reply-to: 1333/2
+Topic: Distillation and OSS Licensing
+URL: https://discuss.opensource.org/t/distillation-and-oss-licensing/1333/3
+
+[quote="shujisado, post:2, topic:1333"]
+In other words, for users who actually receive the model artifact and the license text, I think there is some significance in imposing a duty such as “if you distribute a distilled model, you must release it under the same license.”
+
+[/quote]
+
+So you’re saying that the license under which the model was used could apply to use of the model’s output, even though the output itself might not be copyrightable?
+
+That seems reasonable in the context of models, but that brings us back into possible OSD9 violation.  Consider, for example, a piece of graphics design software that asserted licensing conditions over and image created with it.  We would not accept that as OSS.
+----- post 1333/4 -----
+From: shujisado (Shuji Sado (佐渡 秀治))
+Date: 2025-12-11T11:31:29.445Z
+Version: 1 (updated 2025-12-11T11:31:29.445Z)
+In-reply-to: 1333/3
+Topic: Distillation and OSS Licensing
+URL: https://discuss.opensource.org/t/distillation-and-oss-licensing/1333/4
+
+I think there is a slight misunderstanding of what I was trying to say.
+
+When I wrote:
+[quote="jberkus, post:3, topic:1333"]
+[quote="shujisado, post:2, topic:1333"]
+In other words, for users who actually receive the model artifact and the license text, I think there is some significance in imposing a duty such as “if you distribute a distilled model, you must release it under the same license.”
+[/quote]
+[/quote]
+
+I did not mean that the license would automatically attach to any and all uses of individual outputs. I was trying to describe a much narrower situation:
+
+* There is a user who has actually downloaded the model artifact under a license,
+* that license defines certain "Derivative Materials" in contractual terms, and
+* among those, it includes "a new model created by using this model's weights or outputs for distillation"
+* and then it says "if you distribute that particular kind of model, you must do so under the same license."
+
+In other words, the obligation is not arising because each output is copyrightable. It is arising, if at all, because the user has agreed by contract that "if I use this model in this particular way and then distribute the resulting model artifact, I will follow these conditions."
+
+That feels different to me from the classic example of graphics software claiming licensing control over normal images created with it. In that graphics example, the tool is trying to control the user's own creative works in general. In the distillation case, the license is trying to control a specific new model that is technically and statistically dependent on the licensed model, and only where the user has explicitly accepted that condition when downloading the original model.
+
+Whether such a clause should be considered compatible with the OSD is exactly the hard question, and I agree that OSD#9 is the place where the tension shows up. My point was only that, in legal terms, there is at least a colorable argument that this is a contractual obligation about a particular class of derivative models, not a general attempt to impose licensing conditions on arbitrary uses of uncopyrightable outputs.
+----- post 1333/5 -----
+From: EMUCoupon (Amelia Luna)
+Date: 2025-12-25T10:27:13.290Z
+Version: 1 (updated 2025-12-25T10:27:13.290Z)
+Topic: Distillation and OSS Licensing
+URL: https://discuss.opensource.org/t/distillation-and-oss-licensing/1333/5
+
+This is a tricky area where open source principles and ML practices don’t fully align yet. From an OSD perspective, it likely doesn’t violate OSD6, but OSD9 is where things become less clear especially if copyleft obligations are being applied to models created through behavior learning rather than direct copying.
+
+Legally, enforceability is also uncertain. Copyright law doesn’t clearly treat distillation as creating a derivative work, which is why training on copyrighted material typically doesn’t carry over license terms. That uncertainty is probably why permissive licenses like OpenMDW avoid placing conditions on model outputs.
