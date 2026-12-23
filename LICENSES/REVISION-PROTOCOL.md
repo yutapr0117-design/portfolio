@@ -425,6 +425,14 @@ ACD-1.0 向けの完成メールから、提出対象 ACD-1.4 の事実と根拠
    答えの前提にしない。見出しと罫線で整えた形は噛み合いを示さない。**逆側**: その通の却下の理由は
    中身で、返信の形や起草の手段ではない。
 
+9. **同じ論を繰り返さない。投稿の頻度を抑える**（2026-12-23 追加・`ACD-1.0.review-readings-13.md` §1.589）。根拠は、
+   Vidal 氏（事務局・moderator）が 2024-10-11 に OSI の Discourse で出した moderation の告知 [*"please refrain from repeating the same points or arguments"*](rounds/2024-10-osi-discourse-community-guidelines-moderation-observed.txt#L27-L27) と
+   [*"Repetitive posting, unnecessary topic creation, or failure to follow guidelines may result in actions being taken by the moderation team."*](rounds/2024-10-osi-discourse-community-guidelines-moderation-observed.txt#L33-L33)。`license-review` でも、Phipps 氏が moderator として 2019 年に
+   1 日 2〜3 通を超えないことを目安に挙げた（`ACD-OSI-BOTTLENECKS-POSTING.md` の 2026-12-22 の段・§1.571）。同じ論を言い直したく
+   なったら、先に答えていない点が無いかを見る —— 同じ topic で Dingemanse 氏は [*"some degree of repetitiveness in the most recent week or two may be the result of issues not clearly being responded to"*](rounds/2024-10-osi-discourse-community-guidelines-moderation-observed.txt#L78-L78) と書いた（Kjernsmo 氏と同じ診断）。
+   **逆側**: 664 の根拠は量で、書き手が AI かには触れない（ゲート 0 の基準とは別で、ゲート 0 を支えも緩めもしない）。
+   量の物差しは答えの無い論点を黙らせる道具にもなりうる、という読みが同じ場所に在る（Zhou 氏 [*"please do not use the moderation to bypass the training data issue."*](rounds/2024-10-osi-discourse-community-guidelines-moderation-observed.txt#L206-L206)）。
+
 ### この規律が守るもの
 
 **時間の希少な参加者を失わないこと。** 引用の最後の一文が理由をすべて述べている ——
