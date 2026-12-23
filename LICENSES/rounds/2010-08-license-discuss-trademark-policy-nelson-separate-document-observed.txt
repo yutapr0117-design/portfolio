@@ -1,0 +1,58 @@
+Source: OSI license-discuss public archive, 2010-August.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2010-August.txt=2026-11-07T05:10:01Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Trademark policies and licenses"
+Selected-subjects: ["Trademark policies and licenses"]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Sun Aug  8 01:58:51 2010
+From: nelson at crynwr.com (Russ Nelson)
+Date: Sat, 7 Aug 2010 21:58:51 -0400
+Subject: Trademark policies and licenses
+In-Reply-To: <1279659447.25366.17.camel@ubuntu-desktop.SSG5-Serial>
+References: <1279659447.25366.17.camel@ubuntu-desktop.SSG5-Serial>
+Message-ID: <19550.3931.879744.722472@desk.crynwr.com>
+
+Tony Yarusso writes:
+ > Hi, I'm trying to figure out what the usual / proper way of referencing
+ > a trademark policy is.  In short, we have a trademark policy similar to
+ > Ubuntu or Mozilla saying that people can use the term "Nagios" for
+ > add-ons built for our software and community advocacy, and a license
+ > that allows people to build derivatives of part of it (we have both an
+ > OSS and commercial version now), but don't want the term "Nagios" used
+ > for forks resulting from that license.
+
+Maybe we need to have an Open Source Trademark Definition?  :-)
+
+ > The question then is, how do we tell people about that trademark
+ > policy?  Should it be placed in the license itself (and would that
+ > nullify the OSI approval and/or compatibilities of the license),
+ > just placed online and hope that somehow people magically decide to
+ > Google for it, or something else?
+
+Oh, there's no problem putting your trademark policy into a separate
+license, and there's no problem mentioning it in the preamble to your
+license, or your README, or wherever it is that you tell people that
+they can have a copyright license if they comply with the contents of
+the file called "LICENSE".
+
+ > Legally speaking the combination of an OSI-approved license and our
+ > trademark policy appear to accomplish what we want, but we seem to
+ > be having difficulty getting people to actually *read* / care about
+ > our trademark policy currently.  What would you recommend?
+
+Well, you kinda don't have to make sure that they read it.  Without
+entering into a contract with you, they have no license to use your
+trademark other than the usual ways in which you can use a trademark
+without permission.
+
+-- 
+--my blog is at    http://blog.russnelson.com
+Crynwr supports open source software
+521 Pleasant Valley Rd. | +1 315-600-8815
+Potsdam, NY 13676-3213  |     Sheepdog       
+
+

@@ -1,0 +1,41 @@
+Source: OSI license-review public archive, 2009-January.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2009-January.txt=2026-11-07T05:07:05Z
+Messages: 1 selected from 6 subject-filter matches.
+Subject-filter: literal "recent submissions merit no action"
+Selected-subjects: ["recent submissions merit no action"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From bruce at perens.com  Wed Jan 21 04:47:55 2009
+From: bruce at perens.com (Bruce Perens)
+Date: Tue, 20 Jan 2009 20:47:55 -0800
+Subject: recent submissions merit no action
+In-Reply-To: <4976A32A.20303@gatech.edu>
+References: <32A0293C-F7A0-401E-9F43-B18412CE110B@zooko.com>	<803A6C7A-BEF1-4FE5-9F43-8D09C6A266BD@zooko.com>	<4945D81C.6020600@perens.com>	<8753473FE8264592B95D637BC2F94D34@LROSENTOSHIBA>	<D2C6CF08-8E84-4190-B07B-2189F7629F0A@zooko.com>	<49473F92.6020003@gatech.edu>	<E1D892E2-2388-44F1-8354-ACC8777295C5@zooko.com>	<494C809B.7000007@perens.com>	<B53C3280-0A31-4978-BF5D-77A89367408F@zooko.com>	<494D5655.4040201@perens.com>	<1DCA067C-45D6-494A-BAC9-C430175092E9@zooko.com>	<E48A8931-394F-4357-9F1B-F6FF6EEEF217@zooko.com> <18806.40934.286136.330314@desk.crynwr.com> <4976A32A.20303@gatech.edu>
+Message-ID: <4976A8FB.8030502@perens.com>
+
+Matt,
+
+IMO nothing submitted recently merits quick action, or indeed any action.
+
+The most recent submission is harmless because it is only submitted for 
+legacy approval, but would encourage its submitters to avoid the IMO 
+necessary work of switching to a more common license.
+Zooko's license IMO doesn't have sufficient redeeming value to merit 
+increasing license proliferation and may well be considered frivolous.
+The font license needs to be re-done by an attorney who can apply the 
+concept of creation of an aggregate or derivative work to the problem 
+sentence, which mentions "use" where it means one of those and does not 
+parse correctly.
+
+IMO, OSI should simply state that their decision is that it would be 
+least harmful for them to take no action regarding these submissions, 
+and table them.
+
+    Thanks
+
+    Bruce
+
+

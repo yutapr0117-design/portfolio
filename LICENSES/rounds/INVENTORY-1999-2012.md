@@ -26,8 +26,11 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
 | 2009-11 | `license-review` | **観測（BlackBox の審査・Cowan 氏 1 通・Sleepycat with the redundancies removed）** | `2009-11-license-review-blackbox-cowan-sleepycat-redundancies-removed-observed.txt` |
 | 2009-11 | `license-review` | **観測（委員会の報告 2009-11・Nelson 氏・汎用でないので差し戻し・法務が検討しないので不承認・理事会が全会一致で承認）** | `2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt` |
+| 2009-11 | `license-review` | **観測（2009-11・Nelson 氏・BlackBox —— 当事者の名を書いたライセンスは再利用できず、承認は誤りだったと言いうる・再利用できる形で出し直しを）** | `2009-11-license-review-blackbox-nelson-named-parties-not-reusable-observed.txt` |
+| 2010-03 | `license-discuss` | **観測（2010-03・Villa 氏・MPL の改定 —— より汎用に・増殖を減らす・終わったら古い版の deprecate を OSI に求める）** | `2010-03-license-discuss-updating-mpl-villa-deprecate-old-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（2007 年 8 月分の委員会報告と理事会の対応・オープンソースハードウェアを範囲に入れた答えを含む 4 通）** | `2007-09-license-discuss-committee-report-august-and-board-remit-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（派生物の著作権の範囲から Rosen 氏の 1 通・再許諾と直接の許諾・2007-09-28）** | `2007-09-license-discuss-derivative-scope-rosen-sublicensing-or-direct-same-result-observed.txt` |
+| 2007-09 | `license-discuss` | **観測（2007-09・DiBona 氏・OSI の役割 —— OSI は法的な適用可能性を確かめられない・作り手を信頼できないライセンスは採られない）** | `2007-09-license-discuss-role-of-osi-dibona-legal-applicability-observed.txt` |
 | 2004-01 / 2019-10 / 2026-09 | `license-discuss` / `license-review` | **観測（禁反言と bare license・Rosen 氏、本文の外の説明・Chestek 氏の 3 通）** | `2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt` |
 | 2004-06 / 2004-08 / 2009-11 | `license-discuss` / `license-review` | **観測（ECL の 2004 年の審査から 4 通と、2009 年 12 月分の委員会報告）** | `2004-to-2009-license-lists-ecl-and-committee-report-december-2009-observed.txt` |
 | 2008-11 | `license-review` | **観測（SIL Open Font License 1.1 の審査から 5 通・フォントをソフトウェアとして扱う読み、ハードウェアについての当時の扱い）** | `2008-11-license-review-sil-open-font-license-observed.txt` |
@@ -120,6 +123,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-06 | `license-discuss` | **観測（ライセンスの頁の再編の議論から 1 通・open source でも OSI に承認されない理由 3 つ）** | `2012-06-license-discuss-open-source-but-not-osi-approved-observed.txt` |
 | 2005-12〜2007-10 | `license-discuss` | **観測（Microsoft Community License と Reciprocal License の審査から 13 通・弁護士が指摘し提出者が認めた曖昧さが、本文を変えないまま承認された）** | `2005-12-to-2007-10-license-discuss-ms-cl-and-ms-rl-observed.txt` |
 | 2005-12 | `license-discuss` | **観測（委員会の報告 2005-12・Nelson 氏・別の契約を要する条と技術を名指す同意で却下の勧告）** | `2005-12-license-discuss-committee-report-mindtree-osd7-osd10-observed.txt` |
+| 2006-01 | `license-discuss` | **観測（2006-01・Rosen 氏・仕様の条件 —— 特許の許諾を明示しない条は雑・著作権と特許の権利を全部挙げよ）** | `2006-01-license-discuss-sdo-spec-rosen-explicit-patent-grant-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（"Question on OSD #5" から 3 通・合衆国の取り戻しの規定があるので本当に perpetual なライセンスは無い）** | `2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（Nelson 氏・承認はどれも費用を課す・1 通）** | `2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt` |
 | 2007-12 | `license-discuss` | **観測（Nelson 氏・保証の否認と契約・1 通）** | `2007-12-license-discuss-nelson-warranty-contract-observed.txt` |
@@ -133,6 +137,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2008-02 | `license-discuss` | **観測（Nelson 氏・約束は見知らぬ者の間に成り立つか・1 通）** | `2008-02-license-discuss-nelson-covenant-strangers-observed.txt` |
 | 2009-01〜02 | `license-review` | **観測（caGrid License の legacy approval の求めから 5 通・数百の配備は広い分類に足りない）** | `2009-01-license-review-cagrid-legacy-approval-observed.txt` |
 | 2009-01 | `license-review` | **観測（EUPL の提出者の 1 通・2008-05-13 に改訂草案 1.1 を出した経緯）** | `2009-01-license-review-eupl-status-schmitz-revised-draft-1-1-observed.txt` |
+| 2009-01 | `license-review` | **観測（2009-01・Perens 氏・最近の提出はどれも対応に値しない —— 増殖を増やす価値が無い・フォントのライセンスは法律家が書き直すべき・何もせず棚上げを）** | `2009-01-license-review-recent-submissions-no-action-perens-observed.txt` |
 | 2011-05〜08 | `license-review` | **観測（Python のライセンスの改訂の承認の求めから 3 通・先例は参考であって拘束しない、古い版を非推奨にしても効かない）** | `2011-05-to-08-license-review-python-license-changes-observed.txt` |
 | 2008-10 | `license-review` | **観測（AFL に論文の引用の義務を足したいという問いから 5 通・承認済みに似た条が在ることは新しい条を正当化しない）** | `2008-10-license-review-afl-citation-and-old-mistakes-observed.txt` |
 | 2007-08 | `license-discuss` | **観測（"Groklaw's OSI item" から 2 通・OSI は認証を取り消したことがない、提出者の素性で差別も優遇もしない）** | `2007-08-license-discuss-groklaw-certification-not-pulled-observed.txt` |
@@ -163,6 +168,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-03 | `license-review` | **観測（Piana 氏の 1 通・沈黙のライセンスは禁反言に頼れるが、明示に外したライセンスは頼れない）** | `2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt` |
 | 2010-05〜06 | `license-review` / `license-discuss` | **観測（WebM: BSD と別の特許許諾・4 通）** | `2010-05-to-06-license-lists-webm-patent-grant-observed.txt` |
 | 2010-06 | `license-discuss` | **観測（Nelson 氏・オープンデータの定義・1 通）** | `2010-06-license-discuss-nelson-open-data-definition-observed.txt` |
+| 2010-08 | `license-discuss` | **観測（2010-08・Nelson 氏・商標の方針は別のライセンスや README に書いてよい・契約なしに商標の許諾は無い）** | `2010-08-license-discuss-trademark-policy-nelson-separate-document-observed.txt` |
 | 2010-09 | `license-review` | **観測（SSCL の審査から Nelson 氏の 1 通・短さへの反論）** | `2010-09-license-review-sscl-nelson-words-for-a-reason-observed.txt` |
 | 2010-10 | `license-review` | **観測（Phipps 氏の 1 通・特定の相手への通知を条件にすると、相手が消えれば許諾が使えなくなり OSD に合わない）** | `2010-10-license-review-netx-phipps-unreachable-observed.txt` |
 | 2010-10 | `license-review` | **観測（Perens 氏の 1 通・最善は承認済みのライセンスを使うこと）** | `2010-10-license-review-netx-perens-approved-license-observed.txt` |
@@ -171,6 +177,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2010-11 | `license-review` | **観測（Perens 氏の 1 通・追加の許可は本文の外で、ライセンスは不変に）** | `2010-11-license-review-mpl2-s11-perens-invariant-observed.txt` |
 | 2010-11 | `license-review` | **観測（MPL 2 の案の議論から 1 通・Rosen 氏 2010-11-24・11 条の許しはまったく不要）** | `2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt` |
 | 2010-11 | `license-review` | **観測（MPL 2 Alpha 3 の早期の審査から 1 通・Villa 氏 2010-11-18・誰も OSD の適否を言っていない）** | `2010-11-license-review-mpl2-alpha3-villa-no-one-said-osd-compliant-observed.txt` |
+| 2010-11 | `license-review` | **観測（2010-11・Phipps 氏・使用の測り —— 「広く使われている」は選ぶ物差しで変わる・file の数は役に立たない）** | `2010-11-license-review-licence-usage-data-phipps-metric-observed.txt` |
 | 2012〜2020 | `license-review` | **観測（特許を扱う新しい permissive の必要性と、増殖の分類の現状・4 通）** | `2012-to-2020-license-review-need-and-proliferation-categories-cited-observed.txt` |
 | 2002-11〜12 | `license-discuss` | **観測（寄与者の特許の許諾が派生物まで届くか・3 通）** | `2002-11-to-12-license-discuss-mpl-patent-grants-on-derivatives-observed.txt` |
 | 2003-01 | `license-discuss` | **観測（"\"Derivative Work\" for Software Defined" から 1 通・Rosen 氏 2003-01-14）** | `2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt` |

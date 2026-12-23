@@ -1,0 +1,60 @@
+Source: OSI license-discuss public archive, 2010-March.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2010-March.txt=2026-11-07T05:10:27Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "updating the MPL"
+Selected-subjects: ["updating the MPL"]
+Senders: Luis Villa
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From lvilla at mozilla.com  Wed Mar 10 17:44:44 2010
+From: lvilla at mozilla.com (Luis Villa)
+Date: Wed, 10 Mar 2010 09:44:44 -0800
+Subject: updating the MPL
+Message-ID: <4B97DA8C.8080708@mozilla.com>
+
+Hello, license-discuss!
+
+Earlier today Mozilla announced that we're launching a community
+process to update, simplify, and modernize the MPL. You can find more
+information about the process at http://mpl.mozilla.org/
+
+We've already been in contact with the OSI board, and plan to address 
+issues such as making the license more generic, reducing the need for 
+proliferation, working with MPL variants and asking OSI to deprecate the 
+old license once we're done.  We're fairly confident that the updated 
+version will continue to fulfill the requirements of the Open Source 
+Definition, but want to make sure this is the case and continues to be 
+the case. Your feedback on the MPL's compliance with the OSD would be a 
+great help here.
+
+We'd like to extend a particular welcome to the members of this list, 
+and make sure information about the process and participation fora are 
+easy to find. We will of course continue to monitor and participate in 
+license-discuss list for comments/thoughts regarding the MPL update 
+process, though we're hoping we can aggregate many comments through our 
+own tools:
+
+     * co-ment for comments on the issues, text, etc. The more that can
+be done via co-ment the better, given our limited bandwidth for reading
+and discussion. Available at http://mpl.mozilla.org/participate/comment/
+
+     * mpl-update mailing list for discussion of the process and
+important announcements like new drafts, information at:
+http://www.mozilla.org/community/developer-forums.html#governance-mpl-update
+
+Please feel free to join the process through any of these tools, or to
+contact me directly if there is a topic that doesn't seem to fit in
+either of those tools.
+
+Thanks- look forward to working with you-
+Luis (on behalf of Mitchell, Gerv, and Harvey)
+
+-- 
+Luis Villa, Mozilla Legal
+work email: lvilla at mozilla.com (preferred)
+work phone: 650-903-0800 x327
+personal: http://tieguy.org/about/
+
+
