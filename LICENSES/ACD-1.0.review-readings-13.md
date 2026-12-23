@@ -405,3 +405,86 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 2009-11-26 `<19214.57563.837872.135290@desk.crynwr.com>`
 - 2010-11-23 `<AANLkTi=533XjjftV14mAMQPJkTd4RQaEQ3JbzxZ0rf4X@mail.gmail.com>`
 - 2010-11-23 `<8CDCD521-CE2D-4AED-AA8C-012757AD2510@gmail.com>`
+
+## 1.597 2 通以下の会話の 2011〜2017 の帯（決定の形でない 29 本）を読んだ —— Fontana 氏は 2017 年に、第三者の権利の侵害を理由に許諾を失わせる条を「許諾を無意味にする」と退け、OSD の条を名指さなかった。Villa 氏の同じ年の通には、ドシエが引いていない「起草は法律家の関与か公開の起草で直せる」の文が在る（2026-12-23）
+
+**方法**: 議題 152 の条件 (f) の割り（2 通以下の会話のうち、決定の形でない 130 本を年の帯で分ける）の、2011〜2017 の帯である。`census_decision_statements.py threads` の 3 つ目の出力（`small-decider.json`・2026-12-23 の `~/osi-archive-cache`）から、`decision_form` が false で、始まりが 2011〜2017 年の行を取ると 29 本だった（決める側の語は計 7,318）。道具の `conversations`・`is_decider`・`own_text` で、29 本の全部の通を取り出して通読した（決める側でない通も読んだ）。
+- 読了に数えるのは、下の「読んだ通」の Message-ID である。2 通以下の会話は READ-THREADS の一覧にまだ無いので、`record_read.py` は使っていない。
+- 「2 通以下」は、件名で分けた会話の数である。29 本のうち 4 本の通は、続きが別の件名の 3 通以上の会話に在り、既に受領文が在った（Villa 氏 2017-01-09・Smith 氏 2017-07-31・Villa 氏 2013-03-05・Perens 氏 2012-02-20）。その 4 本は、在りかを書くだけにした。
+- 受領文は、引用する 2 本を `add_round.py` で置いた。
+
+| 文 | 誰が・いつ（役は通の署名に在るものだけ） | ACD への当たり方 |
+| :-- | :-- | :-- |
+| [*"7b however is the first instance I can recall seeing of a putative open source license attempting to police third-party infringement."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L33-L35)・[*"if you can lose your license on the pretext that by exercising the open source license grants you failed to cease some form of third-party infringement, then the open source license grant (and therefore everything the OSD is supposed to guarantee) is sort of meaningless."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L44-L48)（ESA-PL の 7 条 b・第三者の権利の侵害を知った利用者は使用をやめよ、という条） | Richard Fontana 氏 2017-04-06（通に役の記載なし） | **B10 の側の有利な材料**。ACD-1.4 の §10.4 は *"No permission granted by this Dedication terminates under it, for any reason."* と書き、条件を 1 つも付けない。利用者が許諾を失う場面が、本文の上に無い |
+| [*"I personally see 7b as a violation of the OSD, although it would take some argument about which specific clause it violates (I'm thinking 1, 6 or 9)."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L101-L103) | Josh Berkus 氏 2017-04-06（通に役の記載なし） | 同じ向き。ただし、どの条に反するかは「議論が要る」と書いた。反対は、条の特定より先に立っている |
+| [*"I am forced to make my software capable of displaying the notice."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L67-L67)（ESA-PL の 4.4 条・NOTICE の表示を改変後も保たせる条。2007 年ごろの badgeware の論点と同じ型、と氏は書く） | Fontana 氏 2017-04-06 | **有利**。ACD-1.4 の §10.3 は、帰属や引用の求めを *"a request and not a condition"* と書く。表示を保たせる条を持たない |
+| [*"Each of these have at least some fixes available (e.g., could address drafting by requiring professional legal involvement and/or a public drafting process)."*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-9of23.txt#L589-L591)（通は既に受領文に在る。`review-outcomes.md` §1.118 と `against-2.md` は、同じ通の前の 2 文を引き、この文を引いていない） | Luis Villa 氏 2017-01-09（通に役の記載なし。2013-03-05 の自分の通では、ライセンス委員会の新しい chair と書いている） | **B1。有利と不利が 1 文に在る**。不利: 起草の質を直す道として、氏が最初に挙げたのは法律家の関与である。ACD には法律家がいない。有利: 氏はこれを規則でなく仮の案として書き、もう 1 つの道に公開の起草を並べた。ACD の起草の記録（試作・反例・errata・版ごとの差）は、すべて公開のリポジトリに在る |
+| [*"There is a patent license for the FOSS work as distributed and its derivative works."*](rounds/2014-05-license-discuss-rosen-how-licenses-treat-patents-five-alternatives-observed.txt#L33-L33)（特許の扱いの 5 つの型の 3 つ目）・[*"Given this wide assortment of alternatives, do you expect OSI to bless any one in particular?"*](rounds/2014-05-license-discuss-rosen-how-licenses-treat-patents-five-alternatives-observed.txt#L61-L61) | Lawrence Rosen 氏 2014-05-04（署名は Rosenlaw & Einschlag） | ACD-1.4 の §8.1 は 3 つ目の型に当たる（*"the Work or anything derived from it"*・侵害が Work に含まれる主題から生じる場合に限る）。氏の問いは、OSI が特許の扱いの型を 1 つに決めていない、という前提で書かれている |
+| [*"The issue appears to be whether there is a difference for OSI purposes between licenses that withhold patent rights and those which are silent"*](rounds/2014-05-license-discuss-rosen-how-licenses-treat-patents-five-alternatives-observed.txt#L123-L124) | John Cowan 氏 2014-05-05（決める側の一覧の外） | 論点の整理として置く。ACD は、黙るのでも留保するのでもなく、明示の特許の許諾を持つ（ACD-1.4 の §8.1） |
+
+**読み。**
+- (1) **条件で許諾を失わせる条への反対は、OSD の条を名指さずに立った。** Fontana 氏は、「OSD のどの条に反するのか」という返しを自分で先に置き、条を挙げずに「許諾が無意味になる」と答えた。Berkus 氏は条の候補を 3 つ挙げたが、どれかを決めていない。ACD は条件も終了も持たないので、同じ形の指摘は当たらない。これは B10 の「条件も終了条項も無い特許の許諾」の側の材料である。
+- (2) **同じ読み方は、ACD の不利にも向く。** 決める側は、OSD の条への当てはめより先に、許諾が実質的に保証されるかを問うことがある。ACD への指摘に「OSD のどの条に反するか」と返しても、答えにならない。想定問答は、条への当てはめと、実質の問いへの答えの両方を持つ必要がある。
+- (3) **B1。** Villa 氏の文は、起草の質を上げる道を 2 つ並べる: 法律家の関与と、公開の起草である。氏は続けて、どの道も OSI が「OSD に合うライセンスの中に優劣がある」と言うことを要する、と書き、OSI にその意思が見えなければ論じない、とした。法律家の関与は、ここでも規則ではない（提出の要件から外れたのは 2007 年 12 月・`review-rules.md` §1.141）。
+- (4) **特許の型。** Rosen 氏の 5 つの型で言えば、ACD-1.4 の §8.1 は「配られた作品とその派生物」の型で、§8.4 がモデルと出力へ伸ばす。伸びの部分は 5 つの型のどれにも無い（B7・B10 の取引の所）。
+
+**逆側。**
+1. ESA-PL の 2 通は、提出への指摘であって帰結ではない。7 条 b がその後どう扱われたかは、この 2 通からは分からない（ESA-PL のその後の記録は `review-readings-2.md` §1.248 と、2026 年の再提出の受領文に在る）。
+2. Fontana 氏の指摘は、利用者に義務を課して許諾を失わせる条に向けたものである。「条件が無ければ承認される」とは言っていない。ACD の条件の無さは、OSD 5・6 の側では有利でも、B7（特許を持つ採用者の費用）の側では費用になる。
+3. Villa 氏の文は、2017 年の 1 人の整理である。いまの頁の基準（2023 年〜）は、明瞭さと、既存のライセンスが埋めていない gap を書いている（§1.591）。氏の「公開の起草」は、MPL 2.0 や GPLv3 のような、外の人が加わる起草を指すと読むのが自然である。ACD の記録は公開だが、外の人の参加は 0 である。公開の記録が在ることを、氏の言う公開の起草と同じだとは書けない。
+4. Rosen 氏の問いは修辞で、OSI の方針の記述ではない。2014 年の通であり、氏はこの通で OSI の役を名乗っていない。
+5. 29 本の内訳は、表に引いた会話が 3 本（うち 1 本は既に受領文が在った）、既に読まれていた会話が 3 本、論点を見つけなかった会話が 23 本である。「論点が無い」は本文（27cebe）の判じで、別の読み手が拾う点が残りうる。
+
+**この節が establish しないこと**: ESA-PL の 7 条 b が承認の可否を決めたか。いまの委員会が、条件で許諾を失わせる条をどう扱うか。Villa 氏の言う公開の起草に、単独の steward の公開の記録が当たるか。2 通以下の会話の残りの帯（1999〜2005・2006〜2010・2018〜2026）に ACD に当たる論点が無いこと。
+
+**反映**: B10 の有利な材料に Fontana 氏 2017-04-06（条件で許諾を失えるなら許諾は無意味・逆側 2 を同じ行に）→ ドシエ / `review-outcomes.md` §1.118 の Villa 氏の引用に 3 つ目の文（法律家の関与か公開の起草・逆側 3 を同じ場所に）→ ドシエ / 想定問答に「OSD のどの条に反するかと返さない」（読み (2)）→ ドシエ / 2 通以下の会話の読了の置き場 → 機械層（2 本目の PR）/ 本文: なし。
+
+読んだ通（Message-ID）:
+- 2011-03-31 Rosen 氏 `<025901cbefd9$ed0b8d10$c722a730$@com>`
+- 2011-06-06 Fogel 氏 `<87tyc2wsq4.fsf@kslab.red-bean.com>`
+- 2011-08-10 Fogel 氏 `<8762m5clk8.fsf@red-bean.com>`
+- 2011-10-31 Fogel 氏 `<87d3ddvg06.fsf@red-bean.com>`
+- 2011-11-02 Fogel 氏 `<87aa8fqb5i.fsf@red-bean.com>`
+- 2011-12-09 Villa 氏 `<CAFPTOkUE5R_mLzdXwE9MPUuTTUapGMasauoJBvyt2CPCOkpjCA@mail.gmail.com>`
+- 2012-02-20 Perens 氏 `<4F429301.8080806@perens.com>`
+- 2012-02-27 Fogel 氏 `<8762es67oo.fsf_-_@floss.red-bean.com>`
+- 2012-07-10 Perens 氏 `<4FFC7958.4030401@perens.com>`
+- 2012-09-06 Perens 氏 `<50491FB9.2040406@perens.com>`
+- 2012-09-25 Perens 氏 `<5061F9BE.6000600@perens.com>`
+- 2012-12-04 Villa 氏 `<CAFPTOkUcBRqz45oWTvxO9OYk2Eed3ksMt5W9KsGX-VTOK1kxSw@mail.gmail.com>`
+- 2013-03-05 Villa 氏 `<CAFPTOkUDCFOnt7sPY_8SCkaJDo=SguxEazDC53+rzdosVO2mRQ@mail.gmail.com>`
+- 2013-03-06 Fogel 氏 `<87y5e0uzwa.fsf@kwarm.red-bean.com>`
+- 2013-11-15 Rosen 氏 `<03c401cee22f$7d444710$77ccd530$@rosenlaw.com>`
+- 2014-04-05 Masson 氏 `<534013E7.6010809@opensource.org>`
+- 2014-04-05 Fontana 氏 `<20140405112426.02c18ea1@riley>`
+- 2014-05-04 Rosen 氏 `<001901cf6816$a3be7150$eb3b53f0$@rosenlaw.com>`
+- 2014-10-20 Masson 氏 `<54454FC5.9060909@opensource.org>`
+- 2014-10-20 Rosen 氏 `<02c201cfec95$b486a940$1d93fbc0$@rosenlaw.com>`
+- 2015-05-14 Rosen 氏 `<02cc01d08e6b$7988d5c0$6c9a8140$@rosenlaw.com>`
+- 2015-09-11 Rosen 氏 `<01a701d0eceb$e50600f0$af1202d0$@rosenlaw.com>`
+- 2015-12-03 Rosen 氏 `<08ae01d12e14$87691710$963b4530$@rosenlaw.com>`
+- 2015-12-23 Zacchiroli 氏 `<20151223170729.GA28776@upsilon.cc>`
+- 2017-01-09 Villa 氏 `<CAFjZtRe2dmNFAFTuPLHKGoNUcQXhqfGveKdnJ08O_X32HZXhhA@mail.gmail.com>`
+- 2017-01-10 Villa 氏 `<CAFjZtReyCJSNShNcCYQjnJVZFBo7wcLJBXE-fjTNeMPQVSwMVg@mail.gmail.com>`
+- 2017-01-18 Rosen 氏 `<03a401d271ce$de41edb0$9ac5c910$@rosenlaw.com>`
+- 2017-02-27 Rosen 氏 `<053e01d29140$4e257da0$ea7078e0$@rosenlaw.com>`
+- 2017-04-06 Fontana 氏 `<1491488219.998429.936303288.5CD654C2@webmail.messagingengine.com>`
+- 2017-04-06 Berkus 氏 `<0842ef71-bc38-802d-c48e-71c859daa564@postgresql.org>`
+- 2017-07-31 Smith 氏 `<2D52F7EE739F8542A700CAB96276B519344E9C68@FMSMSX108.amr.corp.intel.com>`
+- 2017-12-13 Masson 氏 `<1513176948.24304.103.camel@opensource.org>`
+- 2017-12-13 Masson 氏 `<1513176083.24304.99.camel@opensource.org>`（同じ件名の 2018-02-04 の再送 `<1517771301.13946.62.camel@opensource.org>` も）
+
+既に受領文が在った通（続きが 3 通以上の会話に在る）:
+- Villa 氏 2017-01-09 "on OSI review/rejection": `rounds/2013-06-license-review-nosa-2-0-limbo-observed-9of23.txt`（読みは `review-outcomes.md` §1.118。この節は 3 つ目の文を足した）。
+- Smith 氏 2017-07-31（Hooyami 1.1）: `rounds/2017-07-license-review-hooyami-smith-what-problem-this-formulation-solves-observed.txt`（読みは `review-readings-11.md` §1.569）。
+- Villa 氏 2013-03-05 と Fogel 氏 2013-03-06（CeCILL 2.1 の再開）: `rounds/2013-03-license-review-cecill-2-1-restart-observed.txt`（読みは `review-readings.md` §1.176）。
+- Perens 氏 2012-02-20 "estoppel explained": 読みは `review-readings-6.md` §1.466（献呈だけでは禁反言が立たないかもしれない・明示の語を足せば届く法域が増える）。
+
+論点を見つけなかった会話（何の通か）:
+- Rosen 氏 2011-03-31 "Why use a CLA?": 寄与の時の約束は寄与に結び、完成した仕様では全体に及ぶ、という OWF の 2 つの合意の説明。ACD-1.6 草案の 2.3 の末の文は、寄与の特許の許諾を、寄与が入った時の素材との組み合わせに限る。同じ向きで、新しい論点は無い。
+- Fogel 氏 2011-06-06（Python と PSF のライセンスの名）・2011-10-31（Python のライセンスの改訂の日程）・2011-11-02（FAQ の項への直リンク）・2011-08-10（list の移行）・2012-02-27（list の礼節）。
+- Villa 氏 2011-12-09（使われなくなった MPL 系 4 つを「自主的に退いた」一覧へ移すか）・2012-12-04（会員制）・2017-01-10（opensource.org/licenses の「よく使われる」一覧の書き方）。
+- Perens 氏 2012-07-10（Wikipedia などの知識と例のコードを使えるか・弁護士ではないと断って答えた）・2012-09-06（本に載せるソフトウェアと GPL）・2012-09-25（Symisc の提出・Sleepycat の本文そのものに著作権が在るかを先に問うべき、と書いた）。
+- Rosen 氏 2013-11-15 と 2015-12-03（PLI の講座の案内）・2014-10-20（種子のライセンス）・2015-05-14（Apache の寄与の著作権と NOTICE）・2015-09-11（州の主権免除と著作権・CRCA）・2017-01-18（NOTICE の file の書き方）・2017-02-27（連邦官報の手続き）。
+- Masson 氏 2014-04-05（ドイツ語の資料の案内・Fontana 氏が OSLiC を足した）・2014-10-20（種子の問い合わせの転送）・2017-12-13 の 2 通（list の新しいアドレス）。
+- Zacchiroli 氏 2015-12-23（古いアーカイブの取り込み・2011-10〜2015-12 の通の URL が変わった）。
