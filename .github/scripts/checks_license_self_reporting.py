@@ -432,7 +432,12 @@ def _run(ctx):
             #   綴りのうち一般形の「N 件のうち」だけはそこで数えない (実測 12 件がすべて外の件数・ドシエの規模ではない)
             for _fm in sorted(_mir460.rglob("*.md")):
                 _inr460h = _fm.is_relative_to(_mir460 / "rounds")
-                for _n, _ln in enumerate(_fm.read_text(encoding="utf-8").splitlines(), 1):
+                _tx460h = _fm.read_text(encoding="utf-8")
+                # 全文に 1 つも当たらない file は行に割らない (2026-12-23・機械層・489 の重い行の削り): 型は錨も前後の読みも持たないので、
+                #   ある行に当たるなら全文の同じ位置にも当たる。当たらない file を飛ばしても結果は変わらない (_run の 3 分の 1 がこの行ごとの照合だった)
+                if not _pat460h.search(_tx460h):
+                    continue
+                for _n, _ln in enumerate(_tx460h.splitlines(), 1):
                     _hit = next((_h for _h in _pat460h.finditer(_ln)
                                  if not (_inr460h and re.fullmatch(r"[0-9]+\s*件のうち", _h.group(0)))), None)
                     if _hit:
@@ -537,6 +542,10 @@ def _run(ctx):
                 (ROOT / "docs" / "files" / "LICENSES").rglob("*.md"))
             for _fk in _scope_k:
                 for _n, _ln in enumerate(_fk.read_text(encoding="utf-8").splitlines(), 1):
+                    # 「#」も「E」も無い行は 2 つの型のどちらにも当たらない (URL を消しても字は増えない)。行の多くは日本語で
+                    #   どちらも持たないので、URL の置換と 2 回の finditer を飛ばす (2026-12-23・機械層)
+                    if "#" not in _ln and "E" not in _ln:
+                        continue
                     _ln = URL_REFERENCE.sub("", _ln)
                     for _m in re.finditer(r"(?<![/&])(?<![\w/])#(\d{1,4})\b|(?<=[A-Za-z])#(\d{1,4})\b", _ln):
                         if _m.group(2):  # [2026-11-08] PR#2040 の形 (face が禁じる当の形) も読む
