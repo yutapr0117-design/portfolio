@@ -2,7 +2,7 @@
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
 last-updated: 2026-12-22
-canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.6-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
+canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.6-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
 ---
 
 # license-review へ出すときの材料 —— 承認済みに無い仕掛けと、本文が述べる理由（`SUBMISSION-MATERIALS.md` §1c の分冊）
