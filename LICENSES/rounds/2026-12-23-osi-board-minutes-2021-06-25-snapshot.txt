@@ -1,0 +1,72 @@
+Source: https://opensource.org/meeting-minutes/2021-06-25
+        (OSI board minutes page: 2021-06-25; posted June 25, 2021, byline assistant)
+Retrieved: 2026-10-17 08:55:29 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 187,567 bytes,
+        sha256 76b3b491a220592a7d3171576fe9b1ea41fd65ce88a39d5b607b05bb6a53f7b2. The byte copy is fetch/2026-10-17/minutes/minutes_2021-06-25.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+June 25, 2021
+-
+assistant
+2021-06-25
+Live Meeting Notes: June 25th, 2021
+Call in information:
+- To join the video meeting, click this link: https://meet.google.com/ttb-aamd-ymi
+Quorum
+Quorum reached and meeting called to order at 15:02 UTC.
+Attendees
+Board Members
+Chris Lamb
+Deborah Bryant
+Faidon Liambotis
+Italo Vignoli
+Josh Simmons
+Megan Byrd-Sanicky
+Tracy Hinds
+Hong Phuc Dang (as of 15:15 UTC)
+Pamela Chestek (as of 15:15 UTC)
+Guests
+Deb Nicholson
+Joe Murray (16:30 UTC – … UTC)
+Expected, but Not Present
+Regrets
+Josh mentioned to approve, Chris second
+Approve minutes from last time (2 minutes)
+https://wiki.opensource.org/bin/Main/OSI%20Board%20of%20Directors/Board%20Meeting%20Notes/May%2021st%2C%202021%20Draft%20Minutes/
+Vote: yes; 5 no;abstain 2
+Agenda
+Staffing update (Megan) 10 minutes
+– 185 applications!
+– We screened, Deb B. created a rubric for scoring
+– We had 3 final round candidates to interview
+– One has dropped out and we interviewed the other two
+– But one candidate really stood out as far as context and vision
+– We have one more conversation to hold and then will decide about making an offer
+Fundraising update (Tracy & Deb) 5 minutes
+– Going well, sponsor page is being updated
+VOTE: Legacy Approval: Zope Public License v2.1 (Pam) 5 minutes
+https://docs.google.com/document/d/13ruFyk_hCUAkEEupbT8pTLe-nuQPpLZcH70U13-wuuM/edit
+This is now a reusable license and the old one is deprecated
+Chris moves that it is the opinion of the OSI that the Zope Public License (ZPL) Version 2.1 conforms to the OSD and assures software freedom and that the license be approved as an Open Source Initiative Certified license in the category of Licenses That Are Redundant With More Popular Licenses. Further, the Zope Public License Version 2.0 will be moved to the Superseded Licenses category.
+Pam seconds
+Motion unanimously carried.
+VOTE: Ritchey Permissive License v11 (Pam) 5 minutes
+https://docs.google.com/document/d/1Ib_7QUqv-ehFdV2HZZkWMjRm7sJimuz04txfn2DkI6I/edit
+Deb moves, Resolved that it is the opinion of the OSI that the Ritchey Permissive License v11 does not conform to the OSD and assure software freedom and the license is therefore not approved as an Open Source Initiative Certified license.
+Pam seconds
+Motion carries unanimously.
+Are there ways for us to better highlight how supportive our process is?
+Better tooling might help
+BREAK (25 minutes for reading and bio, etc.)
+Election Update discussion – document coming (20 minutes)
+Josh set some context for the discussion and then we will hear from the Oversight Committee
+Time for Q&A with our consultant (30 minutes)
+Next Board Meeting
+The next OSI board meeting is scheduled for… July 16th
+Our next face to face will be scheduled after new ED is onboard
+Meeting adjourned at… 16:15 UTC
+----- end extracted text -----

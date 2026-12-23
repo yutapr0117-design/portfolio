@@ -1,0 +1,108 @@
+Source: https://opensource.org/meeting-minutes/2021-09-17
+        (OSI board minutes page: 2021-09-17; posted September 17, 2021, byline assistant)
+Retrieved: 2026-10-17 08:55:35 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 188,648 bytes,
+        sha256 65e88a7461496aa7248d544e55fc002b21ac0ee191ddd2c6d2810600bbec147d. The byte copy is fetch/2026-10-17/minutes/minutes_2021-09-17.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+September 17, 2021
+-
+assistant
+2021-09-17
+Live Meeting Notes: September 17th, 2021
+Call in information:
+- To join the video meeting, click this link: https://meet.google.com/ttb-aamd-ymi
+Quorum
+Quorum reached and meeting called to order at 15:05 UTC.
+Attendees
+Board Members
+Catharina Maracke
+Pam Chestek
+Italo Vignoli
+Tracy Hinds
+Megan Byrd-Sanicki
+Thierry Carrez
+Aeva Black
+Josh Simmons
+Guests
+Deb Nicholson
+Stefano Maffulli
+Expected, but Not Present
+Deb Bryant
+Regrets
+Hong Phuc
+Agenda
+Approve last month’s minutes
+Motion (Josh): Approve the minutes of the election result meeting.
+Second (Italo).
+Discussion: None.
+Vote: 3 Yes; 0 No; 5 Abstain.
+Motion (Aeva): Approve the second half of the meeting minutes August 25th.
+Second (Catharina).
+Discussion: None
+Vote: 7 Yes; 0 No; 1 Abstain.
+- Fundraising update & how the board can help, 10 minutes Betsy & Stef
+- Aeva offered some help with their contacts
+- Adding new free tier to individual membership
+- What to expect on the agendas for our regular monthly meetings, 5 minutes Deb Bryant
+- Any questions on the monthly finance update? 3 minutes Tracy
+- Pam does an overview of License Discuss, 20 minutes including Q&A
+BREAK
+- Vote on JAM License Committee Recommendation, Pam 5 minutes
+Motion (Aeva): to accept the license review committee’s recommendation to approve JAM license.
+Second (Thierry).
+Discussion:
+Vote: 8 Yes; 0 No; 0 Abstain.
+- Officer Elections, see supplemental note from, Josh Simmons 20 minutes
+- Nominations
+- Chair – Josh
+- Vice Chair – Megan
+- Treasurer/CFO – Tracy
+- Assistant Treasurer – Catharina
+- Secretary – Thierry
+- Assistant Secretary – Aeva
+Motion (Josh): Approve this slate?
+Second (Aeva).
+Discussion:
+Vote: 8 Yes; 0 No; 0 Abstain.
+- Board appointments, discussion of approach, Josh Simmons 20 minutes
+- Talk about experience/perspective gaps
+- Open Data/Open Science, Geographical, esp. southern hemisphere
+- More lawyers, build bridges with other orgs
+- Brainstorm names (please keep this process confidential!)
+- Vetting
+- Chair will reach out to confirm availability
+- Vote at next month’s meeting
+- Committees discussion, Megan Byrd-Sanicki 10 minutes
+- History of committees on this board, as we shift ops to staff we are generally closing committees rather than creating new ones
+- Current Committees
+- Finance (Chaired by Tracy)
+- Current membership: Tracy, Josh
+- New members: Catharina, Thierry
+- License (Chaired by Pam)
+- Current membership: Pam, Hong Phuc Dang
+- New members: Aeva, Catharina
+- Standards (Chaired by Pam)
+- Current membership: Pam, Deb Bryant, Josh
+- New members: Aeva
+- Exiting: Josh
+- Catharina interested but not committing yet
+- Staffing (Chaired by Megan)
+- Current membership: Megan, Tracy, Josh, Deb Bryant, Italo, Hong Phuc
+- Not seeking new members, committee slated to wind down by end of year.
+Additional Materials: September Standards Update
+Invited guest: Betsy Waliszewski
+NEXT TIME: Invite Clearly Defined to talk about their work for the year, offer ways to find more info, etc., 10 minutes
+Next Board Meeting
+The next OSI board meeting is scheduled for..October 15th
+Meeting adjourned at… 16:56 UTC
+Motions
+Motion (): Approve and post the meeting minutes of __________ .
+Second ().
+Discussion:
+Vote: 0 Yes; 0 No; 0 Abstain.
+----- end extracted text -----
