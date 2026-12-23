@@ -75,7 +75,9 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
         code = check.group(1) if check else ""
         repair = ((code, rel, mutation["find"]) in {
             ("444m", "LICENSES/REVIEWERS.md", f"({applied} is the one this repository applies)"),
-            ("460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", f"（**確定した {applied} は題名から "),
+            # 錨は開き括弧を持たない (2026-12-24: mutation の錨から括弧を外した PR 13538 が、ここの字を直さず、確定の直後の 460 (x) が
+            #   修復の群から一覧の外へ落ちて、main の予行が STOP で赤くなった)。錨の字は mutation_samples の 460 (x) と同じ字にする
+            ("460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", f"**確定した {applied} は題名から "),
         } or (code == "464b" and rel == f"LICENSES/{applied}.clause-reference.md" and not path.exists()))
         kind = "retire" if code in retired.get(rel, set()) else "repair" if repair else "unexpected"
         groups[kind].append(mutation["name"])
@@ -108,7 +110,7 @@ def freeze_orphan_selftest_errors() -> list[str]:
         ("next-gate", "504", "LICENSES/ACD-1.6-GATE.md", "missing", None, "retire"),
         ("next-reference", "468y", "LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md", "missing", None, "retire"),
         ("reviewers", "444m", "LICENSES/REVIEWERS.md", "(ACD-1.5 is the one this repository applies)", "", "repair"),
-        ("b3", "460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", "（**確定した ACD-1.5 は題名から ", "", "repair"),
+        ("b3", "460 (x)", "LICENSES/ACD-OSI-BOTTLENECKS.md", "**確定した ACD-1.5 は題名から ", "", "repair"),
         ("applied-reference", "464b", "LICENSES/ACD-1.5.clause-reference.md", "missing", None, "repair"),
         ("unrelated-license", "444", "LICENSE", "missing", "Present licence.", "unexpected"),
         ("older-list", "468x", "LICENSES/ACD-1.5-CHANGELIST.md", "missing", "", "unexpected"),

@@ -57,3 +57,4 @@ CHANGELIST の逐語の付録は、確定直前に予行の tree から読んだ
 - **監査人**: 確定後の verify と behavior e2e は 2026-11-06〜07 に手で 1 回測った（verify exit 0、495 件通過）。週次の job が見るのは consistency までである。
 
 - 2026-12-23（機械層・議題 149）: Check 453d に札つきの面「凍結本文の表の行」（BLOCKING）を足した。入口の「There are <N> frozen texts」の直後の表の行の本文の名を、FREEZE-DATA の凍結本文と照らす。確定の道具は表に行を足さないので、確定の直後のこの RED は、`rehearse_version_freeze.py` の `EXPECTED_BRANCH`（`"453d": "凍結本文の表の行"`）が札で予期する。札の無い 453d（pin の数・列挙・版の数の語）は finish() が直すので、一覧の外のまま。
+- 2026-12-24（機械層）: 修復の群の 460 (x) の錨の字から開き括弧を外した（mutation の錨を直した PR 13538 と同じ字に）。直す前は、確定の直後の 460 (x) が一覧の外へ落ち、main の予行が STOP で赤かった。自己検査の見本 2 行も同じ字に。
