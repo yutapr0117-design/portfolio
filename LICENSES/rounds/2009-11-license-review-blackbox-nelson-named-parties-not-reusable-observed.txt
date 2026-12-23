@@ -1,0 +1,48 @@
+Source: OSI license-review public archive, 2009-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2009-November.txt=2026-11-07T05:06:20Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "Summarizing discussion for"
+Selected-subjects: ["Summarizing discussion for \"BlackBox Component Builder Open Source License\""]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Thu Nov 26 20:11:07 2009
+From: nelson at crynwr.com (Russ Nelson)
+Date: Thu, 26 Nov 2009 15:11:07 -0500
+Subject: Summarizing discussion for "BlackBox Component Builder Open Source License"
+In-Reply-To: <1B6C0C71A8E4C947A73CE5F8A562C0DA0BC08D0A@mail2.zuv.uni-muenchen.de>
+References: <1B6C0C71A8E4C947A73CE5F8A562C0DA0BC08D0A@mail2.zuv.uni-muenchen.de>
+Message-ID: <19214.57563.837872.135290@desk.crynwr.com>
+
+Treutwein Bernhard writes:
+ > The only addition to the sleepy cat license ist number 4 which prohibits
+ > promotion by owner name of derived products:
+
+There are a bunch of licenses which are more-or-less reuseless to the
+community because they name certain parties in the license.  Arguably
+it was a mistake to approve them as such.  The Sleepycat license is
+one of them.  Equally arguably, it would be a mistake to approve any
+more such.  Yours would be one of them.  Please resubmit it in a form
+which benefits the rest of the community by allowing reuse.
+
+The Sleepycat license is unnecessarily complicated, with its three
+licensing parties and nearly identical (or ARE they identical, hmmm?) 
+terms.  If we were going to approve it again, we would ask them to
+submit it in a simpler form that doesn't duplicate identical licensing
+terms.  Kinda more like yours, only with term #3 optional.  Then the
+Sleepycat license would devolve into three invocations of the BBCBOSL,
+one for Sleepycat Software, one for Berkeley, and one for Harvard, the
+latter two with term #3 not chosen.
+
+Maybe you could rename it to take out the "OS" part?  Then it would be
+BBCBL.  Less of a mouthful, but then ahhh, you are German, aren't you?  :)
+
+-- 
+--my blog is at    http://blog.russnelson.com
+Crynwr supports open source software
+521 Pleasant Valley Rd. | +1 315-323-1241    
+Potsdam, NY 13676-3213  |     Sheepdog       
+
+
