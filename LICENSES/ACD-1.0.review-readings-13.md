@@ -69,6 +69,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 2023-03-22: 旧いサイトの写し。写しの元はすでに archive の host だったので、この日に本サイトの頁が何と書いていたかは言えない。
 - 2023-06: [*"In June 2023, the License Review Working Group completed its work revising the license review process."*](rounds/2024-02-license-review-chestek-working-group-completed-june-2023-observed.txt#L19-L20)（Chestek 氏・2024-02-25・署名は *Chair, License Review Committee*）。
 - 2023-09-13: 委員会の Mulan の理由書は、まだ旧い頁の型の期限で書いている（[*"Decision date: due no later than the first Board meeting after April 20,"*](rounds/2023-02-license-review-mulanowl-open-works-observed-3of11.txt#L117-L117)）。
+- 2023-09-26〔2026-12-23 補い（採掘）〕: OSI の告知が [*"The updated license review process is now live and below are the most important changes."*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L25-L25) と書いた（§1.591）。理事会は 2023-06-16 に作業部会の案を修正つきで承認していた。新しい手順が有効になったと OSI が告げたのは、遅くとも 2023-09-26 である。ただし告知が挙げる要件の 1 つ（他の人が使いうる例）はいまの頁に無いので、告知の日の頁がいまの頁と同じ文だったとは言えない。上の Mulan の理由書の日付は、この告知の 13 日前である。
 - 遅くとも 2024-03-13: いまの頁の Last modified。いまの文がいつ本サイトに出たかは、この記録からは決まらない。
 
 **読み。**
@@ -87,3 +88,39 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと**: 2007-12 の改定の前後の頁の文（取れなかった）。いまの文が本サイトに出た日。4 つの決定のうち Withhold が実際に使われたか（Mulan の理由書の見出しは *"Reasons for withholding approval"* だが、2023-09-15 の理事会の動議は reject で、冊の「不承認」は正しい。10-17 の掘削の議事録の写しで確かめた）。
 
 **反映**: 記録の訂正と補いはこの PR に入れた（`review-corpus.md` §1.72 に〔訂正〕、`review-rules.md` §1.141・§1.82・§1.102 に〔補い〕）/ 提出の材料の待ちの見込み・出してから直す道（読み (1)(2)）→ ドシエ / 「予期しない要件」の物差し（読み (4)・逆側 5）→ ドシエ（B10・B15 の注として）/ 作業部会の勧告の本文（2023）を読む → 採掘の次 / 本文: なし。
+
+## 1.591 作業部会の勧告（2023-01-26）・理事会の承認（2023-06-16）・事務局長の告知（2023-09-26）を読んだ —— 手順を変えた理由として書かれているのは「審査の list の役割がわかりにくい」と「増殖のカテゴリはもう要らない」の 2 つ。新しいライセンスに「他の人が使いうる例」を求める項は、勧告と告知に在り、いまの頁に無い
+
+**方法**: §1.590 の続き。冊は 3 本とも読んでいなかった（slug と題で `git grep` すると、外部の報告と list の通が URL を引くだけだった）。10-17 の掘削（Mac の監視セッション portfolio-66・branch `claude/osi-oct-fetch-raw`・`fetch/2026-10-17/MANIFEST.md` に URL・HTTP 200・byte 数・sha256・取得時刻が在る）の byte の写しから、本文をモデルを通さずに取り出して 3 本の写しにした。
+- 勧告: `rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt`（OSI の blog・byline は Pamela Chestek 氏）
+- 理事会の承認: `rounds/2026-12-23-osi-board-minutes-2023-06-16-snapshot.txt`
+- 告知: `rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt`（OSI の blog・byline は Stefano Maffulli 氏）
+
+いまの頁は、12-23 03:40 UTC の週次の取得（content-sha256 は 12-05 と同じ）で語を当てた。
+
+| 文 | 誰が・いつ | 向き |
+| :-- | :-- | :-- |
+| [*"We have received feedback that it is very difficult to navigate the review process because it is not clear the role of the license-review email list and its relationship to the OSI."*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L28-L28) | 勧告・2023-01-26 | 手順を変えた理由の 1 つ目。告知も [*"focusing on the difficulty in navigating the review process"*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L27-L27) と書く |
+| [*"was very beneficial when it was adopted but is no longer needed for the purpose"*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L55-L55) | 勧告・2023-01-26（増殖を防ぐカテゴリについて） | 理由の 2 つ目。§1.590 の表の 6 行目（増殖カテゴリの特定が目的から外れた）の理由の文に当たる |
+| [*"Provide examples of others’ potential use of the license to demonstrate that it is not a license that is uniquely usable only by the license submitter."*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L40-L40) | 勧告・2023-01-26（新しいライセンスの提出者に） | 新しいライセンスの提出者に、他の人が使いうる例を求める |
+| [*"Minor edits were made to the definition of Legacy. Catharina moved to approve the proposal as amended."*](rounds/2026-12-23-osi-board-minutes-2023-06-16-snapshot.txt#L22-L22) | 理事会・2023-06-16 | 理事会の承認。議事録の文に理由は無い。修正として書かれているのは Legacy の定義だけ |
+| [*"The updated license review process is now live and below are the most important changes."*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L25-L25) | 告知・2023-09-26 | いまの手順は遅くとも 2023-09-26 に有効だった、と OSI が告げた |
+| [*"provide examples of others’ potential use of the license to demonstrate that it is not a license that is uniquely usable only by the license submitter"*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L29-L29) | 告知・2023-09-26 | 告知は、この要件を有効になった手順の変更として挙げる |
+| [*"Recognizing that holding conversations over email is uncomfortable for all actors, we’re designing a better system."*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L36-L36) | 告知・2023-09-26 | 審査の場を email の外へ移す予告。§1.588 の Maffulli 氏の 2024-04 の予告と同じ向き |
+
+**何が変わったか（いまの頁との照合）**（写しは `rounds/2026-09-14-osi-normative-pages-snapshot.txt`。12-23 03:40 UTC の週次の取得も Last modified は同じ 2024-03-13）: 勧告が新しいライセンスの提出者に求めた 4 項のうち、最初の 3 項はいまの頁に逐語で在る（[*"Describe what gap not filled by currently existing licenses that the new license will fill."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)、[*"Compare it to and contrast it with the most similar OSI-approved license(s)."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)、[*"Describe any legal review the license has been through, including whether it was drafted by a lawyer."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)。勧告の同じ 3 項は [*"Describe what gap not filled by currently existing licenses that the new license will fill."*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L37-L39) で始まる 3 項）。4 項目の「他の人が使いうる例」だけが無い（*"potential use"*・*"uniquely usable"*・*"examples of others"* は 0 件）。勧告の *"Preferred"* の区分も 0 件だった。Legacy の定義も勧告と逐語で同じである（[*"A “legacy” license is one that has been in use for at least five years by more than twenty projects maintained by different unrelated entities."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)）。告知はこれを *"a number of different unaffiliated entities"* と言い換えている。理事会が加えた Legacy の定義の「軽い修正」がどれかは、勧告といまの頁のこの文を比べても見えない。承認の基準の側には、どの licensor も文を変えずに使えるという *"reusable"* の基準が在る（`review-rules.md` §1.70）。これは本文の形の基準で、提出者に例を示させる要件ではない。
+
+**読み。**
+- (1) **なぜ: 手順を変えた理由の文は在る。ただし手順全体についての理由で、個々の削除の理由ではない。理事会の議事録は、採った理由を書いていない。** 勧告と告知が挙げるのは、審査の list の役割がわかりにくいことと、増殖を防ぐカテゴリが要らなくなったことである。§1.590 の Withhold・条件つきの承認・「次の理事会までに」の期限を外した理由は、3 本のどれにも無い。§1.590 の逆側 1 と、§1.141 の「外した理由の文は見つかっていない」は、そのまま残る。
+- (2) **§1.590 の時期の幅が狭まる。** 勧告（2023-01-26・議論を 4 か月開くと書いた）→ 理事会の承認（2023-06-16・"as amended"）→ 告知（2023-09-26・"now live"）→ いまの頁の Last modified（2024-03-13）。2023-09-13 の Mulan の理由書が旧い型の期限で書かれているのは、"now live" の告知の 13 日前にあたる。
+- (3) **B2（利用者は 1 件）について。** 「他の人が使いうる例」は、いまの頁の要件ではない。ただし、OSI 自身が「いま有効な手順」の変更として告知した文には在る。審査者が求めることはありうるので、`submission-reference.md` §4b がこの問いに答えている（本文の形の証拠と、使いうる人）のは残すのが安全である。§4b の *"OSI's review process asks a submitter to show …"* の出典は、いまの頁ではなく告知と勧告である（ドシエへ）。
+
+**逆側。**
+1. 告知と勧告の「他の人が使いうる例」が、いまの頁に無い理由は分からない。頁が後で外したのか（2024-03-13 の改定の中身は見ていない）、頁に初めから入らなかったのかも分からない。いまの頁を権威とすれば要件ではなく、告知を権威とすれば要件である。どちらを取るかは我々には決められない。
+2. 勧告の理由は書き手（作業部会）の説明である。理事会の議事録は採った理由を書いていない。告知は *"you can read more at the License Review Working Group wiki"* と書くが、その wiki（討議の記録・link 先は `wiki.opensource.org/bin/Working-Groups-Incubator-Projects/Recommendation-License-Review-Process`）は読んでいない。`PEER-REVIEW-WATCH.md` の 2026-09-20 の段は、`wiki.opensource.org` がもう OSI の内容を返さないと書いている。個々の削除の理由は、そこに在ったかもしれない。
+3. 2023-09-26 の告知の書き手 Maffulli 氏は、その後 OSI を離れた。告知は、その時点の OSI の説明である。
+4. 勧告の 3 つの区分（Rejected・Approved・Preferred）のうち Preferred は、いまの頁に無い。採られなかったのか、まだなのかは分からない。理事会の 2025-07-18 の第 3 の帰結（`review-rules.md` §1.102 の段）との関係も、この 3 本からは言えない。
+
+**この節が establish しないこと**: いまの頁に「例」の要件が無いことが、それを外す決定があったことを意味すること。審査者が実際に例を求めるか。Withhold などを外した理由。
+
+**反映**: `submission-reference.md` §4b の出典の書き方（いまの頁ではなく 2023-09-26 の告知と 2023-01-26 の勧告・いまの頁には無い）→ ドシエ / B2 の注（例の要件はいまの頁に無いが告知に在る・答えは残す）→ ドシエ / §1.590 の時期の幅（遅くとも 2023-09-26 に有効と OSI が告げた）→ この PR で §1.590 に〔補い〕/ 作業部会の wiki（討議の記録）を読む → 採掘の次 / 本文: なし。
