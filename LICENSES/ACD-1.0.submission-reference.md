@@ -640,6 +640,10 @@ it is absent (`ACD-1.0.review-readings-13.md` §1.591). It is answered here anyw
 statement, and a reviewer may still ask. Richard Fontana, reviewing another licence in 2019, judged it unlikely that it [*"would see any adoption by any other licensors (perhaps not itself a reason for nonapproval but I think worth thinking about)"*](rounds/2019-04-license-review-cal-approval-observed-9of61.txt#L24-L26)
 (`ACD-1.0.against-2.md` #349). Two kinds of evidence are offered: what the text structurally is, and who
 else would plausibly reach for it.
+*(Corrected 2026-12-23: this paragraph began "OSI's review process asks a submitter to show that a new licence is
+not uniquely usable only by the submitter", which attributed the item to the current process page. The item is in
+OSI's 2023 announcement and the Working Group's recommendation, not in that page; `ACD-1.0.review-readings-13.md`
+§1.591, whose reading (3) quotes the earlier sentence.)*
 
 **Structural evidence (verifiable in one command each).**
 
