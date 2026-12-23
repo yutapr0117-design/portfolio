@@ -12,6 +12,31 @@ canonical-ref: LICENSES/ACD-1.1-SELF-AUDIT.md (the newer sections §3n and after
 **節の本文は無改変で、節番号も動かしていない。** 既存の `ACD-1.1-SELF-AUDIT.md` §3e〜§3m の参照は、元の file に残した移転先の見出しから 1 ホップでここへ辿れる。
 以下の節の中の `ACD-1.1-SELF-AUDIT.md` は、切り出す前の同じ file を指す。
 
+## 当て直しの表（4）—— §3e〜§3m と §3k-2 の閉じ方の語が 1.6 草案に残るか（2026-12-23・Claude Duet・issue 12423）
+
+`ACD-1.1-SELF-AUDIT.md` の「当て直しの表」（1）〜（3）と同じ方法で、草案 main（`77e6606`）の現物の語に当てた（行を連ねた本文を空白で 1 行にして grep し、条番号は草案の行の頭で確かめた）。1.4 の条から 1.5 の条への行き先は `CLAUSE-MAP-1.4-1.5.tsv` で引き、凍結した 1.5 の語も同じ形で見た。下の節は 1.1〜1.4 の条番号で閉じ方を書いている。
+
+| 節 | 閉じた版と閉じ方の語 | いまの 1.6 草案の語 | 1.6 で |
+| :-- | :-- | :-- | :-- |
+| §3e (1) | 1.1 草案。§4.6 の要約に *"on the terms Section 5.3 states"* | 1.4 §4.6 の行き先は 2.4・4.2・4.3・7.4（`CLAUSE-MAP-1.4-1.5.tsv`）。2.4 *"Each person holds these licences directly from the Dedicator, whoever supplied Covered Material"*、4.2 *"You need not know of or accept this Dedication"*、7.4 *"may rely on every covenant and undertaking in this Dedication as an intended beneficiary, to the fullest extent the law permits"* | 閉じたまま。形が変わった —— 3 つの理由を 1 文に並べる要約の条が無くなり、限定（*to the fullest extent the law permits*）は 7.4 が自分の文に持つ。要約が古くなる形は、要約の条が無いので起こらない |
+| §3e (2) | 1.1 草案。§16.4 に Steward の例外 | 10.5(c) *"a new version that the Steward publishes under a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has borne"* | 閉じたまま。形が変わった（禁止の中の例外から、改変したテキストに当たらないものの列へ） |
+| §3e (3) | 1.1 草案。§16.5 が Steward を機能で定義 | 10.6 *"the person who first published this text under its name and identifier or, after assignment, the last assignee of that role from its holder"* | 閉じたまま。節が揃えないと決めた 2 つの語（Steward と authors）は 10.6 と 10.7 *"which the authors of this text give"* に残る。10.6 の代名詞は下の §3m (3) の行 |
+| §3e（もう 1 件） | 1.1 草案。§16.5 の *"They are not terms"* の先行詞 | 10.7 *"Sections 10.5 and 10.6 concern this text as a document. They are not terms of the Work"* | 閉じたまま（*They* は直前の文の主語） |
+| §3f | 1.1 草案（E20）。§15.1 に *"in respect of the Work"* | 9.1 *"As to Covered Material, this Dedication is to be construed …"*・*"Among possible readings as to Covered Material …"*。10.5 は *this text* についての条で、10.7 は 10.5 と 10.6 を Work の条ではないと言う | 閉じたまま。形が変わった（Work から Covered Material へ。1.5 で Result にも広げた・`CLAUSE-MAP-1.4-1.5.tsv` の 15.1 の行）。節の掃引が「望ましい向き」として残した §2.3（何をしても許しを失わない）は 4.1 第 2 文 *"No permission given here terminates or narrows, under this Dedication, for any reason"* が受け、Covered Material の限定を持たないので 10.5 の許しにも及ぶ（節の判断と同じ向き） |
+| §3g | 1.1 草案（E21）。§7.2 に *"so far as the Covered Rights of the Dedicator are concerned (Section 2.7)"* | 2.2 *"The Dedicator grants You a licence to exercise all Covered Rights … extract, re-utilise …"*、1.6 *"Covered Rights include … sui generis database rights, rights against unfair extraction"*。*contents of the Work* は 0 件 | 閉じたまま。形が変わった —— 別の条の許諾が無くなり、*extract, re-utilise* は Covered Rights に掛かる許しの列に入った（`CLAUSE-MAP-1.4-1.5.tsv` の 7.1・7.2 の行）。主体と境界を述べない許しの文は残っていない |
+| §3h | 1.1 確定の日。入口ページの見出しを版に依らない形にし、「どちらのテキストか」の節 | 本文の外。`REVIEWERS.md` は *"# Reviewing ACD — start here"* と *"## Which text you are looking at"* を持つ | 閉じたまま（入口の形は保たれている）。その節が 1.6 の確定の日に古くならないかは、確定の日の当て（§3k-2 の規律）に入れる |
+| §3i | 1.1 草案。E6 の「狭めない」を 3 つの scenario で支えた | 2.3(b) *"where the infringing feature is one that the Work teaches or embodies, that is extracted from its content, or that is learned from its content …"*、続く *"A feature is not learned or extracted from the Work merely because the Work was processed"* | **節の結論が 1.6 では成り立たない。** scenario 1（データセットと訓練方法の特許）は、方法をデータセットが教えも具えもしないので 2.3(b) の外。scenario 2（推論の技法）は Work がその技法を教えるか具えるときだけ届く。scenario 3（出力形式の仕様書）は *teaches* で届く。凍結した 1.3 の §8.4 は Computational Use が侵害する請求項に原因を問わず届いたので 3 つとも届いた。1.4 の §8.4 が *"results, in whole or in part, from the content of the Work"* を足して scenario 1 が外れ、1.5 の 2.3(b) が部分の因果を外した。errata E6 の 2026-12-04 追記と開示の一覧（`ACD-1.6.known-limits.md` §2 の 9・LH-54）が向きを書き、`QUESTIONS-FOR-COUNSEL.md` が 1.4 について訓練方法の特許の読みを書く。§3i の 3 つの scenario を 1.4 以後の語へ当てた記録は無かった（節に注を足した） |
+| §3j・§3k | 測定（1.2 草案で 17.7 / 千語） | —— | 1.4・1.5・1.6 草案で測り直した（`ACD-1.1-SELF-AUDIT.md` §3zk・issue 11904） |
+| §3l の E | 閉じていない（起草では閉じない） | 7.2 の *"to the fullest extent the law permits"* と 7.5・7.6 | 割れた。節の 2026-12-22 注（issue 11454）のとおり、譲受人などの相手には別の形の約束が在り、相続人の側の残りは開示の一覧が書く |
+| §3m (1) | 1.2 草案（E27）。§2.2 の限定を前へ | 7.1 *"This Dedication is made irrevocably."* が独立の文で、*"for any copy of the Work made available"* は次の文の *narrows what it gives* だけに掛かる（凍結した 1.5 の 7.1 も同じ形） | 閉じたまま。形が変わった（文を分けたので、限定が撤回できないことに掛かる読みが無い） |
+| §3m (2) | 1.2 草案（E27）。§5.2(a) を *"invoke against You any law"* へ | 5.2 *"or to invoke against You any law concerning the circumvention of such a measure"* | 閉じたまま（1.2 の語と同じ・1.5 も同じ） |
+| §3m (3) | 1.2 草案（E27）。§16.5 の 2 つ目の *it* を *that role* へ（+1 語）。1.4 §16.5 まで *"by the person or entity then holding that role"* | 凍結した 1.5 の 10.6 *"under the name and identifier it bears … last assigned by its holder"*、1.6 の 10.6 *"under its name and identifier … from its holder"* | **閉じ方が 1.5 で外れた。** 1 文の中の 2 つの代名詞が別のもの（*this text* と *that role*）を指す形が、1.5 の書き直しで戻り、1.6 の T424（`ACD-1.6-SIXTH-CLARITY-TRIAL.md` §258・-6 語）も同じ形を保つ。`ACD-1.6-UNIQUE-READING.md` は 10.6 を「一意」と読み、2 つの先行詞の形を名指している。E27 自身が「効果は変わらない」と書いた形なので効果の差は無い。1.5 と 1.6 の記録（試作・CHANGELIST・errata）には E27 との突き合わせが無かった。直す形の案は本文役へ（下の注） |
+| §3k-2 | 1.2 の確定の前。草案の自己記述と実 diff を手で突き合わせた | —— | 同じ形が 1.6 で 2 度出た。(i) 冒頭の「足した条は 1.13 の 1 つ」（7.5・7.6 が漏れ・issue 12415、本文役が確定の PR の最初の commit で直すと決めた）。(ii) `CHANGES-ACD-1.6-FROM-1.5.txt` が 7.5 を「7.2 の末の文から移した」と書くが、それは 1.6 草案の中での移動で、1.5 に *security interest* の語は無い（`CLAUSE-MAP-1.5-1.6.tsv` の頭の注が記録）。節の規律（次に版を切るときに手で 1 回）は 1.6 の確定の日にまだ果たされていない |
+
+**§3m (3) を直す形の案（本文役が門の読みの後に決める・この PR は草案に触らない）**: (a) *"from its holder"* → *"from the holder"*（±0 語。先行詞を定冠詞に預ける）。(b) → *"from that role's holder"*（+1 語。E27 の 1.2 の形に最も近い）。(c) 直さず、E27 の行に「1.5 で外れ、効果は変わらないので戻さない」と記録する（±0 語）。語数の上限（5,644 語・Check 498 (m)）の余白はどれでも足りる。1.7 の短縮案 200（`docs/architecture/acd-1.7-trials/200-steward-chain.md`）は *"the role's last assignee from its holder"* で、同じ 2 つの *its* を保つ。
+
+**逆側**: (1) §3i の行は「狭めたのが誤り」と言わない —— 1.5 は特許を持つ採用者の費用（B10）を下げるために狭め、開示の一覧が向きを書いている。言っているのは、§3i の結論を読んだ審査者が scenario 1 も届くと受け取ることである。(2) §3m (3) は E27 が自分で「低〜中」とした形で、UNIQUE-READING の一意の判定を覆す読みはこの表に無い。(3) 上の表（1）〜（3）と同じく、語が残ることは欠陥が閉じたことの証明ではなく、法廷の読みでも法律家の読みでもない。
+
 
 ## 3e. この草案が自分で持ち込んだ欠陥（2026-09-17）
 
@@ -341,6 +366,8 @@ Work を使って作られたモデルがたまたまそれを侵害する場合
 
 **今は狭めない。** 狭めれば scenario 1 と 2 が落ち、**gap が縮む**（B10）。
 **だが「採用の費用」として記録する** ——**これまで §8.4 の費用欄は空だった。**
+
+**2026-12-23 注（1.4 以後の語への当て・Claude Duet・issue 12423。上の段落は当時の読みの記録として残す）**: 上の「今は狭めない」は 1.1〜1.3 の §8.4 についての決定で、その後の版は狭めた。1.4 の §8.4 は請求項を、侵害する特徴が Work の内容から（一部でも）生じる場合に限り、1.5 と 1.6 草案の 2.3(b) は、特徴を Work が教える・具える・内容から取った・学んだものに限る。この語では scenario 1 は届かず、scenario 2 は Work がその技法を教えるか具えるときだけ届き、scenario 3 は届く。上で「狭めれば scenario 1 と 2 が落ち、gap が縮む」と書いた費用を、1.4 以後の版は B10（特許を持つ採用者の費用）を下げるために払った。向きは errata E6 の 2026-12-04 追記と `ACD-1.6.known-limits.md` §2 の 9 が書く。行ごとの当ては上の「当て直しの表（4）」の §3i の行。
 
 ## 3j. 条文の相互参照の深さを測った（2026-09-19）—— 否決の理由が「起草の不明瞭さ」である以上、これは測るべき量である
 
