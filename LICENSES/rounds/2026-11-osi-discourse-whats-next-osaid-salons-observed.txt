@@ -1,0 +1,151 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1458/1, 1458/2, 1458/3, 1458/4, 1458/5 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1458/1=2026-12-23T09:31:39Z, 1458/2=2026-12-23T09:31:56Z, 1458/3=2026-12-23T09:32:13Z, 1458/4=2026-12-23T09:32:31Z, 1458/5=2026-12-23T09:32:48Z
+Raw-SHA256: 1458/1=5ec0ce1259f244d75ff081d8465ce3a71c66d4fa236b084c311878590a4f6476, 1458/2=4343d8ff0d753e7fb6a2e08562ab41fb47a548d158b47eed1bdbdb3b84587aa7, 1458/3=33fc3215d25be295025f07ffecde2508f6b3df0f2a9d0c477d21ca497a18e39e, 1458/4=90b9f7e90066af7c692f4eb2bccdf889d28b79b03bdf2ba1440cfaf98bd8c543, 1458/5=8fa78ed2aeb56fcd344340d794ed11ca94ac66a8bb90305391a62c007255562f
+Messages: 5 posts selected by topic/post number.
+Senders: Gabriel Toscano (gabrieltoscano), Ruth Suehle (suehle), Alex Beaver (abvr), Shuji Sado (佐渡 秀治) (shujisado), Hoyt Dwyer (hoyt-dwyer)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1458/1 -----
+From: gabrieltoscano (Gabriel Toscano)
+Date: 2026-11-10T17:59:01.318Z
+Version: 4 (updated 2026-11-10T18:08:35.985Z)
+Role-at-retrieval: staff, moderator
+Topic: What’s next for OSAID 1.0: The First Open Source AI Salons
+URL: https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458/1
+
+<small>See blog post at:			https://opensource.org/blog/open-source-ai-salons-shaping-the-osaid-together
+</small>
+When OSI released the Open Source AI Definition in 2024, we called it version 1.0 for a reason. We knew that AI technology and the way models are developed and shared would continue to evolve, and that we would need to revisit the definition as the ecosystem matured.
+
+Two years later, the growing popularity of [open-weight models](https://opensource.org/blog/open-weights-are-good-open-source-is-better), new [regulations affecting Open Source](https://opensource.org/blog/eu-ai-act-and-cra-timelines-and-resources), and changing approaches to [sharing AI models](https://opensource.org/blog/the-ai-era-arcs-toward-openness) are raising important questions about how the OSAID is understood and applied. The Open Source AI Salons, together with OSI's research and policy work, are helping us explore those questions with the community.
+
+At this juncture, OSI wants to understand if, or how, to update the Open Source AI Definition (OSAID). For the first Open Source AI Salons in Raleigh and Barcelona we sought to refine our agenda and ensure that we are asking the right questions.
+
+### Key Takeaways: Four Insights and Questions by the Community
+
+* At this time, applying the OSAID to assess an AI model is difficult. For software, OSI serves as the arbiter of Open Source licenses, but no equivalent mechanism exists for AI. What would make the OSAID easier to apply? Could supplementary guidance be sufficient, or are new or modified requirements needed?
+
+* Ideally, more models would share full training datasets under terms that allow for their use, study, sharing and modification. What technical and non-technical barriers prevent more dataset sharing? How should the Open Source Community engage with Open Data and Open Science communities to understand practices, needs and expectations for openness in AI?
+
+* The adoption and utility of Open Weight models introduces new options for using, studying, sharing and modifying models in ways that meet a wide variety of needs. However, “Open Weights” has no clear definition, and the norms around what is shared and under what terms are unclear. What is the role of Open Weights in relation to Open Source AI? Is there a need for gradients or a taxonomy of openness that encompasses Open Weights as a way to move toward OSAID compliance?
+
+* A growing number of AI models are modified versions of others. There are concerns that the lineage of models makes it difficult to understand if and how different licensing and distribution terms apply downstream. What mechanisms, standards, and technologies exist for tracking provenance, benchmarks, and other metrics, so that the freedoms to use, study, share, and modify can be guaranteed?
+
+### The Raleigh Open Source AI Salon
+
+Held in partnership with Duke University, the inaugural Open Source AI Salon in Raleigh followed the [All Things Open 2026 conference](https://2026.allthingsopen.org/), building on the expertise and community already gathered. The discussion focused on the practical application of the OSAID, defining the problem space, and taking stock of what the OSAID settles and what it leaves unresolved. A significant portion of the conversation covered the differences between open weights and Open Source, questioning if there is a need for a taxonomy of openness. In practice, this could preserve the need to have a single, binary definition of Open Source AI while allowing model developers and deployers to understand where they stand in relation to the OSAID and “walk up” the ladder to compliance.
+
+Other topics included the need to provide machine-readable metadata about how a model is shared to promote decision-making at a scale and at a speed sufficient to meet governance demands. Participants noted the need for information on use restrictions, provenance, and specifics on what is shared and under what terms including, but not limited to, licenses.
+
+The discussions also emphasized a need to work with other communities of openness like open science, open data, and open educational resources. Participants expressed that the traditional software community’s understanding of the four freedoms may not translate into other communities that AI now includes.
+
+### The Barcelona Open Source AI Salon
+
+In Barcelona, our attention focused specifically on the data issue. The Salon was part of the annual [Open Technology Research Symposium](https://symposium.opentechresearch.org/), led by [Open Forum Europe](https://openforumeurope.org/) in partnership with OSI and the [Open Knowledge Foundation](https://okfn.org/en/), and preceded [Mozilla Festival](https://www.mozillafoundation.org/en/festival/). The goal was to better understand how to unravel the tensions between openness and transparency, privacy, provenance, and fairness.
+
+Participants made it clear that there is little agreement around what constitutes “open data,” and stressed pressures disincentivizing sharing despite willingness to share data. On one side, there is general consensus about the benefits of access to data for transparency, modifiability, and the study of models. At the same time, privacy concerns, resource constraints, lack of data provenance expertise, and the potential for mishandling data downstream are significant barriers to sharing data more openly.
+
+Additionally, some echoed the need to provide guidance *around* the OSAID that equips a diverse set of stakeholders to apply the definition. While disagreements remained on whether gradients of openness are warranted or desirable, participants expressed a clear need to make distinguishing between Open Source AI and open weights models easier.
+----- post 1458/2 -----
+From: suehle (Ruth Suehle)
+Date: 2026-11-10T21:26:47.278Z
+Version: 1 (updated 2026-11-10T21:26:47.278Z)
+Topic: What’s next for OSAID 1.0: The First Open Source AI Salons
+URL: https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458/2
+
+One of the things I've thought most about since the Raleigh Salon was the question someone asked: "Is it more important for the definition to be *right* or to be *relevant*?"
+
+I don't think it's impossible to be both. But it is a question worth reflecting on as we go through this work. I suspect we all want it to be *right*, of course. But if the result is a definition that no one can meet, what have we created? I also remind myself the much of the work for the original OSD was not just about being right, but also about relevance, so this is not unprecedented for the open source community.
+----- post 1458/3 -----
+From: abvr (Alex Beaver)
+Date: 2026-11-10T22:43:26.698Z
+Version: 2 (updated 2026-11-10T22:46:24.562Z)
+In-reply-to: 1458/2
+Topic: What’s next for OSAID 1.0: The First Open Source AI Salons
+URL: https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458/3
+
+I think there are two different questions: what Open Source AI should be and what the pathway is to get there. Unfortunately, I don't think the OSAID is relevant right now. I think a lot of people get confused about the difference between *OpenAI* and *open-weight AI*, let alone the level of granularity in the Raleigh salon discussion. This isn't to say the OSI should capitulate just because it isn't achievable; instead, I think we need a different rollout.
+
+I really like what the SAE did with autonomy, having levels 0-5. At some point, a car becomes "self-driving." But by separating it into levels and communicating what changed at each level, it laid out a pathway to achieve that "self-driving" description. It sounds like the French policy was headed in the same direction, but formalizing the levels so regulatory bodies can communicate would be very helpful (the near-universal adoption of the SAE definitions has significantly helped autonomy navigate the regulatory hurdles). Also, I think a longer process with smaller changes would make buy-in easier. Where Open Source (from a trademark perspective) fits on that spectrum, I don't have a particular opinion.
+
+Over the coming years, there are going to be two big battles: 1. freedom to use models (output) and 2. right to access the source datasets (input). Both will face serious pushback. AI safety/alignment advocates (who are a vocal force in the major labs) want to restrict how models are used. Privacy teams and IP rights holders will push back if raw data is published. Going full-send on both without a ramp will end badly, and OSAID won't matter in that scenario.
+
+A similar ramp for Open (weight/model/source/etc.) models would be a lot more helpful for getting stakeholders onboard. It would make it easier to build material around
+
+1. This is the current state of our models
+2. This is the gap that we don't have by being at the next level
+3. This is why we care about that gap
+4. This is what we need to close that gap
+
+
+That could then be targeted to anyone (corporate leadership, AI labs, regulators, integrators, etc.). As someone who has been following the OSAID for a long time (and has been to multiple salons), I didn't really understand the difference between Open Source and open weight until the salon. I still don't think that I could explain to vendors or senior leadership why they should care about the difference.
+
+So, I agree with Ruth's point: whether it is relevant or right isn't necessarily the same thing. From a relevance perspective, defining the spectrum and then drawing the line is the right path.
+----- post 1458/4 -----
+From: shujisado (Shuji Sado (佐渡 秀治))
+Date: 2026-11-11T09:08:57.587Z
+Version: 1 (updated 2026-11-11T09:08:57.587Z)
+Topic: What’s next for OSAID 1.0: The First Open Source AI Salons
+URL: https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458/4
+
+I participated in the development of OSAID 1.0 only remotely, from far away in Japan, but I remember just how difficult the process was.
+
+At the time, some companies in the machine learning community argued that the requirements were too demanding. On the other hand, members of the traditional free and open source software community strongly criticized the definition for potentially undermining the freedoms that the term "Open Source" has historically guaranteed. The Data Information requirement in OSAID was, in my view, one of the outcomes of trying to reconcile these opposing positions.
+
+I still believe that OSAID 1.0 strikes a reasonable balance in establishing the minimum requirements necessary to preserve the four freedoms that OSI has long considered fundamental, specifically in the context of AI models.
+
+In Japan, for example, we have LLM-jp, a national research initiative led by the National Institute of Informatics (NII). With the release of LLM-jp-4 in April 2026, the project explicitly took OSAID into account when collecting and preparing its training data, and has been making its models, training code, and corpora available. These resources also provide a foundation on which companies can conduct additional training and develop models tailored to their own needs.
+
+Whether every component fully satisfies OSAID 1.0 requires a more detailed assessment. Nevertheless, this is a concrete example of OSAID influencing real-world AI development and beginning to serve its intended purpose of enabling the four freedoms.
+
+Personally, I do not believe that major changes to the current definition are necessary, and I strongly believe that we must preserve a binary standard for determining whether an AI system qualifies as Open Source AI. That said, I am certainly open to discussing refinements, particularly clarifications to the Data Information requirements and ways to simplify the associated documentation without weakening the underlying freedoms.
+
+With that in mind, I would like to raise two concerns about the discussions described in this post.
+
+### 1. How does this discussion relate to the G7 agreement?
+
+Just six months ago, on May 29, 2026, the G7 Digital and Technology Ministers met in France and agreed on a common reference framework for AI openness, developed with the involvement of OSI itself.
+
+https://g7.utoronto.ca/ict/260529-vision.html
+
+The document distinguishes four categories:
+
+* Open Source AI with Open Data
+* Open Source AI
+* Open Weights AI
+* Weights Available AI
+
+The criteria for Open Source AI largely follow OSAID, as OSI itself has acknowledged.
+
+Of course, the G7 document is non-binding and is not identical to OSAID 1.0. I also recognize that describing AI openness as a spectrum is not inherently incompatible with maintaining a binary distinction between what qualifies as Open Source AI and what does not.
+
+However, OSI has only recently helped establish this shared understanding among G7 governments. How does OSI intend to reconcile that achievement with the current discussions about revisiting OSAID?
+
+I would very much welcome further discussions that build upon the foundation OSI has already established, particularly now that this foundation is beginning to gain international recognition. But if the intention is to reconsider that foundation itself, shouldn't OSI first explain clearly why such reconsideration is necessary?
+
+### 2. Please keep the distinction between training data and Data Information clear.
+
+The Barcelona discussions highlighted the difficulties of releasing training datasets because of privacy, fairness, and other concerns.
+
+However, these were precisely among the issues we considered during the development of OSAID 1.0. That is why the final definition does not require the complete release of training datasets. Instead, it requires Data Information, together with training code and other essential components, as part of the framework intended to secure the four freedoms.
+
+Of course, efforts to make more training data openly available should be welcomed and encouraged. But the question of how to promote greater data availability should be distinguished from the question of what is required for an AI system to qualify as Open Source.
+
+If we are going to revisit issues that were already extensively debated in 2024, I believe we should first identify exactly what was inadequate about the conclusions reached at that time, and why those shortcomings cannot be addressed through supplementary guidance. We should build upon the work already done rather than restart the discussion from the beginning.
+
+OSAID 1.0 does not have to be a perfect or immutable definition. However, there are already people and organizations developing, releasing, and adopting AI systems in reliance on it. I hope OSI will give due consideration to those who have begun building on the definition and to the importance of maintaining its stability and credibility.
+----- post 1458/5 -----
+From: hoyt-dwyer (Hoyt Dwyer)
+Date: 2026-12-02T16:42:06.111Z
+Version: 1 (updated 2026-12-02T16:42:06.111Z)
+Topic: What’s next for OSAID 1.0: The First Open Source AI Salons
+URL: https://discuss.opensource.org/t/what-s-next-for-osaid-1-0-the-first-open-source-ai-salons/1458/5
+
+I'm Hoyt Dwyer, a writer and director in Atlanta. I'm joining OSI as an individual member. I don't speak for any studio or company. I'm here as a filmmaker.
+
+I spent the past year showrunning a generative AI animated series, and I keep running into the same gap this thread is circling. In production, people say "open" when they mean "the weights are downloadable." That is not the same thing as Open Source AI. When you're choosing a model for a show, you need to know where the weights came from, what the training data situation actually is, and what you're allowed to do downstream. Provenance and lineage are not abstract for us. They show up in tool selection, in rights questions, and in what you can honestly put on a credit roll.
+
+I also care about the Data Information requirement. I understand why full training sets often can't be released. From my side of the work, though, a definition that filmmakers and other makers can't actually apply is going to lose the room. If I can help by describing what these choices look like in a writers' room and an edit bay, I'm happy to.

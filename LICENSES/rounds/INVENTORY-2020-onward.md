@@ -509,6 +509,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-05 | `discuss.opensource.org` | **観測（Discourse 349 から 4 投稿・Maffulli 氏・Zacchiroli 氏・Berkus 氏 2024-05〜07・審査する側としての OSI と委員会の範囲）** | `2024-05-osi-discourse-certify-open-source-ai-observed.txt` |
 | 2026-11-07 | 一次資料（OSI のサイト）| **記事 *Public Domain Is Not Open Source*（2017-07-28・署名 OSI Policy Team）→ スナップショット** | *"A solution would be"*、放棄できる法域では放棄し、できない法域のために許諾を与える形。CC0 が止まった理由は特許の議論だと述べ、結びは MIT を勧める（`board-decisions.md` §2f）|
 | 2026-11-07 | 一次資料（OSI のサイト）| **McCoy Smith 氏の記事 *Patents and Open Source*（2025-12-04）→ スナップショット** | *"(with or without defensive termination provisions)"* と、CC0 の特許の除外への懸念を述べる。同じ記事は Apache-2.0 の防御的終了を肯定する |
+| 2026-11 | `discuss.opensource.org` | topic 1458 の全 5 投稿（Toscano 氏の記事の転載（version 4・2026-11-10T18:08 から同じ）・Suehle 氏「right or relevant」・Beaver 氏・Sado 氏・Dwyer 氏 12-02）。 | `2026-11-osi-discourse-whats-next-osaid-salons-observed.txt` |
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |
 | 2026-03 | `license-discuss` | **観測（AI-MIT から Phipps 氏の 1 通・名の MIT が機関との関係を示唆する・2026-03-13）** | `2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt` |
 | 2026-03 | `license-review` | **観測（AI-MIT から Chestek 氏の 1 通・添付で出す、リンクには頼れない・2026-03-12）** | `2026-03-license-review-ai-mit-chestek-attach-the-text-observed.txt` |
