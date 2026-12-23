@@ -1,0 +1,73 @@
+Source: OSI license-review public archive, 2010-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2010-November.txt=2026-11-07T05:05:15Z
+Messages: 1 selected from 21 subject-filter matches.
+Subject-filter: literal "Mozilla Public License 2 Alpha 3"
+Selected-subjects: ["Mozilla Public License 2 Alpha 3; request for early review prior to formal submission for approval"]
+Senders: Luis Villa
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lvilla at mozilla.com  Thu Nov 18 18:34:05 2010
+From: lvilla at mozilla.com (Luis Villa)
+Date: Thu, 18 Nov 2010 10:34:05 -0800
+Subject: Mozilla Public License 2 Alpha 3; request for early review prior
+ to formal submission for approval
+In-Reply-To: <4CE56F74.6050109@postgresql.org>
+References: <4CC05701.20506@mozilla.com> <4CE56C3B.6060402@mozilla.com> <4CE56F74.6050109@postgresql.org>
+Message-ID: <4CE5719D.5030209@mozilla.com>
+
+On 11/18/10 10:24 AM, Josh Berkus wrote:
+>
+>> Hello, license-review- We're beginning to finalize Beta 1 of the
+>> license. Now would be a very good time for anyone with OSI-related
+>>  concerns to raise them, either here, via private communication
+>> with me, or on our mailing list at
+>> http://www.mozilla.org/community/developer-forums.html#governance-mpl-update
+>
+>>
+>>
+>>
+> For the non-attorneys, is there a summary somewhere of what changed
+> and why?
+
+There are three summaries, discussing the changes in each Alpha.
+
+http://mpl.mozilla.org/wp-content/uploads/2010/07/MPL-2-Alpha-One-Discussion-And-Annotated-Markup.pdf
+http://mpl.mozilla.org/wp-content/uploads/2010/09/MPL-2-Alpha-Two-Discussion-And-Annotated-Markup.pdf
+http://mpl.mozilla.org/wp-content/uploads/2010/10/MPL-2-Alpha-Three-Discussion-And-Annotated-Markup.pdf
+
+If it would be helpful for OSI, I can create a master redline from 1.1
+that incorporates all changes and commentaries into a single document, 
+but that will be a few days.
+
+Note that the license has gotten about 40% shorter, so it should be 
+easier to read and understand than prior versions.
+
+> In general, I tend to feel that Mozilla.com has probably already had
+> more eyeballs on this than OSI can provide, and would leave it to the
+> attorneys to spot minor textual errors.
+
+We've gotten a lot of private feedback, which is reflected in the
+various drafts, so we're not short of legal advice, generally.
+
+However, we've received no specific commentary on OSI/OSD compliance, 
+aside from a single conversation very early on with the OSI board. We've 
+tried to reflect that conversation in the drafts, and have notified 
+license-discuss and the board of all previous drafts since then, but no 
+one from OSI or OSI's community has said "this looks OSD-compliant", 
+"this looks like a problem from OSI's perspective", etc. That is the 
+specific feedback we'd like from this group (though obviously we won't 
+say no to other feedback if anyone here has it :)
+
+Hope that helps clarify-
+Luis
+
+
+-- 
+Luis Villa, Mozilla Legal
+work email: lvilla at mozilla.com (preferred)
+work phone: 650-903-0800 x327
+personal: http://tieguy.org/about/
+
+
