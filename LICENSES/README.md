@@ -153,6 +153,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 採掘の記録の続き（節 1.551 から） | [`ACD-1.0.review-readings-10.md`](ACD-1.0.review-readings-10.md) —— readings-9 が byte の advisory（160,000 B）を越えるので 2026-12-17 に分けた |
 | 採掘の記録の続き（節 1.569 から） | [`ACD-1.0.review-readings-11.md`](ACD-1.0.review-readings-11.md) —— readings-10 が byte の advisory（160,000 B）を越えたので 2026-12-22 に分けた |
 | 採掘の記録の続き（節 1.579 から） | [`ACD-1.0.review-readings-12.md`](ACD-1.0.review-readings-12.md) —— readings-11 が byte の advisory（160,000 B）に近づいたので、越える前に 2026-12-22 に分けた |
+| 採掘の記録の続き（節 1.589 から） | [`ACD-1.0.review-readings-13.md`](ACD-1.0.review-readings-13.md) —— readings-12 が 150,000 B に近づいたので、越える前に 2026-12-23 に分けた |
 | 読んだスレッドの件名の一覧（AS-OF の未読数の元） | [`READ-THREADS.txt`](READ-THREADS.txt)（2009 年までの会話）と [`READ-THREADS-2010.txt`](READ-THREADS-2010.txt)（2010 年以後）—— 1 行 1 件名。会話の始まりの年で分ける（2026-11-16・`record_read.py` が書く file を選ぶ）。読んだら同じ commit で足す |
 | 古い節（§1.242 より前）の反映先の表 | [`REFLECTION-BACKFILL.md`](REFLECTION-BACKFILL.md) —— 1 節 1 行。提出のゲート 6c が求める「読んだ節がすべて反映されている」を、1,000 行の上限に当たらずに満たすため（2026-11-15） |
 | 読みの合成（未読 0 の後の全体） | [`READINGS-SYNTHESIS.md`](READINGS-SYNTHESIS.md) —— 読みの節 244 の反映先を、条文・register・入口に分けて数えた。本文を変える指摘は残っておらず、残るのは B1・B10・B2（2026-11-16） |
