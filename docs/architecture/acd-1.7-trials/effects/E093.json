@@ -1,0 +1,10 @@
+{
+  "id": "E093",
+  "section": "9.1",
+  "question": "許可の広さと利用者の義務の軽さを両立する",
+  "scenario": "二つの読みが同じ権限を与えるが一方だけが追加作業を課す場合を置く。",
+  "expect": "本文が許す範囲で義務の軽い読みを保つ。解釈則の対象外にまで結論を広げない。",
+  "retain": "impose the least obligation upon You",
+  "variant": "impose the smallest obligation upon You",
+  "fault": "impose the greatest obligation upon You"
+}
