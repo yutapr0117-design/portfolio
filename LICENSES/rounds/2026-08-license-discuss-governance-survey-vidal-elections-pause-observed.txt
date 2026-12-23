@@ -1,0 +1,50 @@
+Source: OSI license-discuss public archive, 2026-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2026-August.txt=2026-10-24T12:25:13Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "OSI Governance Survey"
+Selected-subjects: ["OSI Governance Survey"]
+Senders: Nick Vidal
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nick.vidal at opensource.org  Fri Aug 21 12:32:36 2026
+From: nick.vidal at opensource.org (Nick Vidal)
+Date: Fri, 21 Aug 2026 09:32:36 -0300
+Subject: [License-discuss] OSI Governance Survey
+Message-ID: 
+ <CAFifBTrupkSR6qgjcsP_zWMC6_DZfaFFH4EufaBkHLGAnc-FZQ@mail.gmail.com>
+
+Hi everyone,
+
+We would like to invite the Open Source community to participate in the OSI
+Governance Survey and help inform the future of OSI’s governance. The
+survey is an opportunity for community members and stakeholders to share
+their perspectives on how OSI’s Board of Directors should be selected and
+seated.
+
+The Open Source Initiative (OSI) is a 501(c)(3) non-profit public benefit
+organization. Its Board of Directors owes primary legal and fiduciary
+duties to the organization and its mission to ensure strategic alignment,
+financial integrity, and legal compliance in stewarding the Open Source
+Definition (OSD) and educating/supporting/advocating for the ecosystem.
+
+The OSI Board has created a Governance Working Group to evaluate how
+directors are selected and seated. Following an elections pause in early
+2026, this study will inform recommendations presented to the full board in
+September 2026 to ensure an engaged, representative, and effective
+governing body that works in partnership with the staff of OSI to fulfill
+the mission and vision of OSI.
+
+Your input is vital. Individual responses will remain confidential to the
+working group unless specifically and explicitly requested to be shared,
+and data will be analyzed across stakeholder categories.
+
+Take the OSI Governance Survey: https://opensource.org/osi-governance-survey
+
+Thanks,
+Nick
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20260821/e3b06349/attachment.htm>
+

@@ -105,6 +105,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-10 | `license-review` | **観測（SSPL から Piana 氏の 1 通・権威への偏りを避けるため二重盲検で読むべきかと問う・2018-10-17）** | `2018-10-license-review-sspl-piana-double-blind-authority-bias-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL から Villa 氏の 1 通・主観的な「良い起草」の要件の代わりに公の過程を・2018-10-17）** | `2018-10-license-review-sspl-villa-public-process-instead-of-good-drafting-observed.txt` |
 | 2018-10 | `license-review` | **観測（SSPL v1 の審査から 1 通・Fontana 氏 2018-10-16・Aggregate の段と 13 条の衝突）** | `2018-10-license-review-sspl-fontana-aggregate-conflict-section-13-observed.txt` |
+| 2018-10 | `license-review` | **観測（2018-10・Kuhn 氏・2007 年ごろ OSI は使われていないライセンスを受けたがらず、steward 自身の提出は疑われた／いまの頁は逆で、確立した steward を前提にしている）** | `2018-10-license-review-agpl-history-kuhn-steward-submissions-not-in-use-observed.txt` |
 | 2019-06 | `license-discuss` | **観測（"Copyright on APIs" から 2 通・在るか分からない権利を主張すること、名指すことが権利の拡張の例になること）** | `2019-06-license-discuss-api-copyright-claiming-rights-observed.txt` |
 | 2019-06 | `license-review` | **観測（LBNL BSD の審査から 1 通・Chestek 氏 2019-06-07・受け入れの許諾が外へ出す許諾より広くても自由と両立）** | `2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt` |
 | 2019-07 | `license-discuss` | Villa 氏 2019-07-02 | `2019-07-license-discuss-how-global-villa-2019-observed.txt` |
@@ -116,6 +117,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-08 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・Smith 氏が本文に drafting/ambiguity issues があると書いた）** | `2019-08-license-review-openldap-legacy-smith-drafting-ambiguity-observed.txt` |
 | 2019-08 | `license-review` | **観測（2019-08・Perens 氏・使われていない CPAL 1.0 の退役を steward でない者が求めた・2 通）** | `2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt` |
 | 2019-09 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・理事会が全会一致で承認した）** | `2019-09-license-review-openldap-legacy-chestek-approved-unanimous-observed.txt` |
+| 2019-10 | `license-review` | **観測（2019-10・Perens 氏・ESA-PL Weak・提出者は法律家へ戻して直すことを渋った・害は提出者の側に多い）** | `2019-10-license-review-esa-pl-weak-perens-submitter-loath-to-fix-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |
 | 2019-05 | `license-review` | **観測（LBNL BSD の旧来の承認から 1 通・Fontana 氏 2019-05-17・起草の基準は今のほうが高い）** | `2019-05-license-review-lbnl-fontana-higher-drafting-standards-observed.txt` |
 | 2014-09 | `license-review` | **観測（"Sublicensing" から 4 通・再許諾で約束は落ちる、FOSS は直接の許諾、再許諾を許す理由を示せ）** | `2014-09-license-review-sublicensing-privity-observed.txt` |
@@ -132,6 +134,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |
 | 2018-11 | `license-review` | **観測（libpng 2.0 から Perens 氏の 1 通・提出者には法律家が要る・2018-11-05）** | `2018-11-license-review-libpng-perens-submitter-needs-lawyer-observed.txt` |
 | 2018-11 | `license-review` | **観測（0BSD から Fontana 氏の 1 通・同じ本文に複数の名がある混乱を避けるため理事会が改名した・2018-11-14）** | `2018-11-license-review-zero-bsd-fontana-board-renamed-one-text-one-name-observed.txt` |
+| 2018-11 | `license-discuss` | **観測（2018-11・Kuhn 氏・steward が信頼に足るか・1 人と 1 社は community ではない）** | `2018-11-license-discuss-upgrade-clauses-kuhn-trusted-steward-observed.txt` |
 | 2017-01〜04 | `license-discuss` | **観測（人気の一覧の作り方の提案と返信・3 通）** | `2017-01-to-04-license-discuss-systematic-approach-popular-licenses-observed.txt` |
 | 2017-01 | `license-review` | **観測（NOSA 2.0 から Smith 氏の 1 通・明示の特許の許諾・2017-01-09）** | `2017-01-license-review-nosa-2-0-smith-express-patent-license-new-licenses-observed.txt` |
 | 2016-08〜2017-03 | `license-discuss` | **観測（ARL OSL の議論から引いた 21 通・1/2 部）** | `2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt` |
@@ -238,6 +241,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-11 | `license-review` | **観測（Berkus 氏の 1 通・承認済みに無いことを複数するライセンスの審査は速くも簡単でもない）** | `2017-11-license-review-l0r-berkus-novel-not-fast-observed.txt` |
 | 2017-11 | `license-review`（観測）| **Unicode の 2 つの承認 16 通（2018 legacy / 2023 v3） → 観測保存（2/3 部）** | **同じ束の 2/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2017-11 | `license-review`（観測）| **Unicode の 2 つの承認 16 通（2018 legacy / 2023 v3） → 観測保存（3/3 部）** | **同じ束の 3/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
+| 2018-03 | `license-review` | **観測（2018-03・Perens 氏・ESA-PL Strong の字の弱さは不承認の理由ではない）** | `2018-03-license-review-esa-pl-strong-perens-not-reason-to-disapprove-observed.txt` |
 | 2019-05 | `license-review`（観測）| **Master-Console's Open-Source Definitive License の取り下げ 15 通 → 観測保存（1/2 部）** | **非弁護士の起草に対する記録上いちばん鋭い警告** —— Perens 氏 *"**Jacobsen v. Katzer** ... **tens of thousands of dollars in losses and five years of hardship in court** ... an **active disservice to the programmers of the world** ... **So, please get a lawyer to write a license for you.**"*。**そして委員長が示した経路（取り下げ → license-discuss → 再提出）は、我々がいま辿っている経路そのもの**（#262） |
 | 2019-05 | `license-review`（観測）| **Master-Console's Open-Source Definitive License の取り下げ 15 通 → 観測保存（2/2 部）** | **同じ束の 2/2 部。** 本文は無改変で、2 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2019-05 | `license-discuss` | **観測（License licenses から Masson 氏の 1 通・承認済みのライセンスの本文自体の著作権・ライセンス・連絡先を集める・2019-05-30）** | `2019-05-license-discuss-license-licenses-masson-copyright-license-contact-observed.txt` |

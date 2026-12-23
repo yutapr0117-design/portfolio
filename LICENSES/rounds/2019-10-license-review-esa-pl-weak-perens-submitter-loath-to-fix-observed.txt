@@ -1,0 +1,34 @@
+Source: OSI license-review public archive, 2019-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2019-October.txt=2026-10-24T12:28:27Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "ESA-PL Weak 2.3"
+Selected-subjects: ["ESA-PL Weak 2.3"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From bruce at perens.com  Wed Oct 30 03:40:00 2019
+From: bruce at perens.com (Bruce Perens)
+Date: Tue, 29 Oct 2019 20:40:00 -0700
+Subject: [License-review] ESA-PL Weak 2.3
+In-Reply-To: <6bbabd9b-ed33-a059-3073-4c27576145ca@chesteklegal.com>
+References: <CAK2MWOveKdBSxY7cN5wjqVXj3f-2-9WwewwkZOXa7RxKxRcBBw@mail.gmail.com>
+ <0cbc0599-b884-c2c7-300a-6da28b74e6f6@tcilaw.de>
+ <6bbabd9b-ed33-a059-3073-4c27576145ca@chesteklegal.com>
+Message-ID: <CAK2MWOsPBDAWaxXw48-DxhfXXWFKyLO6_WaBTknA6M7puM6Hxw@mail.gmail.com>
+
+Still the same criticism I had a long time ago. There are *obvious*
+problems with the text, and the submitter has been loath to go back to the
+lawyers to fix them. And most of them seem to be more harmful to ESA than
+otherwise. I don't have a really good reason to keep ESA from shooting
+themselves in the foot, and perhaps OSI doesn't have one either. But no
+surprise that anyone concerned with moving this proposal forward fell
+asleep at the wheel.
+
+-- 
+Bruce Perens - Partner, OSS.Capital.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20191029/57ed3ab5/attachment.html>
+

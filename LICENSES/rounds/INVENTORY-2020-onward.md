@@ -338,6 +338,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-08 | `license-discuss` | **観測（AGPLv3 with NonCommercial Exception の議論・14 通・2026-08-03〜06・census の URL の盲点で候補の外だった）** | `2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW-1.1 の審査・委員長 McCoy Smith 氏 2026-08-28 の 1 通・AI 向けのライセンスは OSD と OSAID の両方で評価する）** | `2026-08-license-review-openmdw-smith-ai-licenses-osd-and-osaid-observed.txt` |
 | 2026-08 | `license-review` | **観測（OpenMDW-1.1 の審査・Fontana 氏 2026-08-29 の 1 通・Model Materials の種類としての広さと終了の条の届く範囲）** | `2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt` |
+| 2026-08 | `license-discuss` | **観測（2026-08・Vidal 氏・理事の選び方の調査・2026 年の初めに選挙を止め、9 月に理事会へ勧告）** | `2026-08-license-discuss-governance-survey-vidal-elections-pause-observed.txt` |
 | 2026-09-14 | **OSI / REUSE の規範ページ 5 件** | 一次資料 → 自己取得 | **我々が「基準」として引いているページの、その日の姿。** review-process / 拒否理由 / OSD / OSAID / REUSE 3.3。**敵対的検証で見つかった第 3 の source class** —— アーカイブを全部取っても出てこず、**予告なく変わる**（理事会が 2 度公表を指示した項目は、この時点でまだ入っていない）。分析は `AUDIT-LEDGER.md` §6 |
 | 2026-09-14 | **リスト外**（Perplexity）| レビュー → オーナー経由で受領 | **1.1 草案本文への、初めての実質的な外部レビュー。** 出自は AI レビューで、**リスト参加者でも弁護士でもなく、公開アーカイブにも無い** ——**B1 を動かさない。** **唯一の改変**: 本文中の presigned URL が AWS の資格情報を含んでいたため query string のみ伏せた（**理由は file の header に明記**。無改変規約と、資格情報を公開しない義務が衝突し、**他者を守る側を採った**）。分解は `ACD-1.0.discussion-log.md`「ラウンド 0」|
 | 2026-09-13 | **OSI 理事会議事録**（`opensource.org/meeting-minutes/`）| 一次資料 → 自己取得 | **公開されている全 12 回**（2025-06-20〜2026-06-29）を**選別せずに**保存。決定の在る回だけを選ぶと、選んだこと自体を読者が検証できない。**index ページ自身が「under construction / 見つからなければ wiki を見よ」と述べており、公開分は不完全**（最古が 2025-06-20・最新が 2026-06-29）。分析は `ACD-1.0.review-corpus.md` §1.83 |
@@ -418,6 +419,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2023-08 | `license-review` | **観測（Mulan OWLs から Smith 氏の 1 通・CERN のライセンスはハードウェア向けで OSI はソフトウェアに限られない・2023-08-11）** | `2023-08-license-review-mulan-owl-smith-cern-hardware-not-only-software-observed.txt` |
 | 2023-08 | `license-review` | **観測（Open Constitution License・Piana 氏 2023-08-17・authenticated authorization が定められた語でない）** | `2023-08-license-review-open-constitution-piana-not-defined-term-observed.txt` |
 | 2023-08 | `license-review` | **観測（Open Constitution License v1 の提出から 1 通・Berkus 氏 2023-08-17・注記が本文の別の所と食い違う）** | `2023-08-license-review-open-constitution-berkus-callouts-contradict-observed.txt` |
+| 2023-08 | `license-review` | **観測（2023-08・Piana 氏・内容のライセンスを承認できないのは内容のライセンスだからではなく、ソフトウェアに当てにくいから・CC0 に特許の除外が無ければ、の但し書き）** | `2023-08-license-review-mulan-owl-status-piana-content-licences-software-scope-observed.txt` |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（2/11 部）** | **同じスレッドの 2/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（3/11 部）** | **同じスレッドの 3/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2023-02 | `license-review`（観測）| **Mulan Open Works Licenses 4 本の承認審査 14 通 → 観測保存（4/11 部）** | **同じスレッドの 4/11 部。** 本文は無改変で、11 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
@@ -456,6 +458,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-08 | `license-discuss` | **観測（Brasseur 氏・SPDX と OSI の手続きは並行・1 通・2020-08-25）** | `2020-08-license-discuss-license-review-process-brasseur-spdx-parallel-observed.txt` |
 | 2020-08 | `license-discuss` | **観測（Smith 氏の 1 通・提出者と法的な審査の人に実名を・2020-08-25）** | `2020-08-license-discuss-license-review-process-smith-name-legal-reviewer-observed.txt` |
 | 2020-08 | `license-discuss` | **観測（Improvement to the License-Review Process・McCoy Smith 氏 2020-08-25 の 3 通・提出者の身元と法律家の名、資格の壁ではないこと、偽の SPDX の識別子）** | `2020-08-license-discuss-license-review-process-smith-submitter-identity-phony-spdx-observed.txt` |
+| 2020-08 | `license-discuss` | **観測（2020-08・Rosen 氏・特許は OWFa 1.0 の取り消せない約束で・Granted Claims は仕様が詳しく書く機能に限る）** | `2020-08-license-discuss-owfa-rosen-irrevocable-promise-granted-claims-observed.txt` |
+| 2020-09 | `license-review` | **観測（2020-09・Chestek 氏・小さな変種は別に承認しない・特定のソフトウェアの名を書き込んだものは特に）** | `2020-09-license-review-mit-variant-chestek-no-separate-approval-of-variations-observed.txt` |
 | 2020-10 | `license-review` | **観測（Brasseur 氏の 1 通・リストの参加者は相談すべき法律家の代わりを務めない）** | `2020-10-license-review-digest95-brasseur-consult-lawyer-observed.txt` |
 | 2020-10 | `license-review` | **観測（Anti-IP License から Smith 氏の 1 通・source code と OSD 2）** | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` |
 | 2020-10 | `license-review` | **観測（2020-10 の提出・委員長の 2 通・加入の勧めと取り下げ）** | `2020-10-license-review-calcium-bsd2-chair-join-the-list-withdrawn-observed.txt` |
@@ -475,6 +479,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-03 | `license-review` | **観測（OSSNL の審査から Nelson 氏の 1 通・法律家の起草と、未承認のライセンスで open source と称する危険・2020-03-28）** | `2020-03-license-review-ossnl-nelson-attorneys-unapproved-claim-risk-observed.txt` |
 | 2020-03 | `license-review` | **観測（PHP License 3.01 から Nelson 氏の 1 通・1 作品だけが使い新しい版に替わったライセンスは既定で非推奨・2020-03-05）** | `2020-03-license-review-php-legacy-nelson-single-work-obsoleted-deprecated-observed.txt` |
 | 2020-03 | `license-review` | **観測（OSSNL から Smith 氏の 1 通・法律家を雇わなければならないと言うのか・2020-03-27）** | `2020-03-license-review-ossnl-smith-must-lawyer-be-retained-observed.txt` |
+| 2020-03 | `license-discuss` | **観測（2020-03・Phipps 氏・moderator の告知・私信で警告 → moderation → 一時の停止）** | `2020-03-license-discuss-moderator-message-phipps-warn-moderate-suspend-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Atkinson 氏の 1 通・前文は役に立つが、調子は中立でも足りる）** | `2020-12-license-discuss-invariant-manifestos-atkinson-preamble-observed.txt` |
 | 2020-12 | `license-discuss` | **観測（Chestek 氏の 1 通・法的な文書に拘束しない部分は無い、前文は意図の解釈に使われる）** | `2020-12-license-discuss-invariant-manifestos-chestek-no-non-binding-observed.txt` |
 | 2020-12 | `license-review` | **観測（OIN License から Brasseur 氏の 1 通・文言は直しやすい・取り下げて再提出・2020-12-27）** | `2020-12-license-review-oin-brasseur-wording-easy-to-alter-resubmit-observed.txt` |

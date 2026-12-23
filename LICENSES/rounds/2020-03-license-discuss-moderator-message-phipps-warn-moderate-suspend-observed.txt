@@ -1,0 +1,38 @@
+Source: OSI license-discuss public archive, 2020-March.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2020-March.txt=2026-10-24T12:26:17Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Moderator Message"
+Selected-subjects: ["Moderator Message"]
+Senders: Simon Phipps
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From simon.phipps at opensource.org  Wed Mar 18 16:26:22 2020
+From: simon.phipps at opensource.org (Simon Phipps)
+Date: Wed, 18 Mar 2020 16:26:22 +0000
+Subject: [License-discuss] Moderator Message
+Message-ID: <CANDKxoUo3YjuWeu=uHu3KuJSwj=_XKvjemeCRw_XYmvmXTkqTQ@mail.gmail.com>
+
+The moderators are sadly once again having to intervene on the list to
+maintain an environment where everyone can bring their views without fear
+of being harassed. All views on licensing from all parts so the community
+of open source and free software communities pay be expressed here when
+they are expressed appropriately.
+
+Please note that attempting to chill participation on this list is a breach
+of our terms of participation and will not be tolerated. If you do, you
+will be warned privately and your address will be placed on moderation. If
+you persist, your access to OSI's resource will be temporarily suspended.
+
+We all have enough stress in our lives at the moment. Please be kind.
+
+Thanks!
+
+Simon
+-- 
+Simon Phipps*, Board Director, The Open Source Initiative*
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/attachments/20200318/0dab5970/attachment.html>
+
