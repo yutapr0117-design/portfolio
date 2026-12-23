@@ -323,6 +323,8 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-11-16 に足した —— 承認された OSL の起草者は、読み手を法律家と置き、企業の弁護士の審査を経ていた（`review-readings-6.md` §1.456・portfolio-9b）。** Lawrence Rosen 氏 2002-11-06 [*"But the real reader of an open source license is another lawyer who is going to advise his client what that word means."*](rounds/2002-11-license-discuss-afl-osl-rosen-real-reader-observed.txt#L37-L39)、*"I'm using language from the Copyright Act on purpose."*、同じ通の追伸で *"The license has been submitted to several companies' attorneys for review"*。ACD は "Covered Rights" などの自前の定義語で書かれ、弁護士の審査を経ていない。**逆側**: 同じ起草者は、承認は法的な祝福ではないとも書いた（`review-readings-6.md` §1.454）—— 法律家の起草は承認の要件ではない。
 
+**2026-12-23 に足した —— 法の問いに提出の側の法務が答えないとき、委員会は without prejudice の不承認を勧め、理事会が承認した（2009・`review-readings-13.md` §1.592・採掘）。** Nelson 氏の 2009-11-11 の報告は、TVA Open Source License について [*"Commentators had questions, but legal staff unwillint to review"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L52-L52)（*unwillint* の綴りは原文のまま）と書き、[*"Recommend: no approval without prejudice"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L53-L53) と勧めた。理事会は同じ日に勧告を承認した（[*"The recommendations are approved unanimously."*](rounds/2026-12-23-osi-board-minutes-2009-11-11-snapshot.txt#L132-L132)）。**B1 に効く向き**: 審査者の法の問いに、法の検討で答えられない提出は、欠陥の指摘が無くても承認に進まなかった。ACD は独立した法的レビューを持たず、問いにはオーナーが自分の言葉で答える。**逆側**: 論点は政府の作品の著作権（17 USC 105）という特定の問いで、ACD の B1 と同じ型とは限らない（§1.592 の逆側 4）。*without prejudice* は出し直しを妨げない。いまとは違う手順の下の記録である。
+
 ### B2（実使用 1 件）——**作れない。制御できるのは discoverability だけ**
 
 **採用は捏造できない。** 存在しない採用を書けば、それは提出の失格事由であって弱点ではない
