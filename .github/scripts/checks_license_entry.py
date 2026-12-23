@@ -183,10 +183,14 @@ def run(ctx):
     for _sm472l in sorted((ROOT / "LICENSES").glob("SUBMISSION-MATERIALS*.md")):  # 材料表と分冊 (2026-12-23: §1c の FAQ の段を -CASE へ移した)
         _quotes472l += [(_sm472l.name, _q) for _q in re.findall(r'(?<!OSAID の )FAQ[^*"]{0,60}\*"([^"]{10,})"\*', _sm472l.read_text(encoding="utf-8"))]
     _miss472l = [f"{_f}: {_q[:60]}" for _f, _q in _quotes472l if _n472l(_q).rstrip(".,") not in _src472l]
+    # 床は異なる引用の数で数える (2026-12-23・統合の依頼・(A)): 出現の数は同じ文を 2 度書くと増え、重複を消すと減るので被覆の物差しに
+    #   ならない (REVIEWERS-RECORD と材料表が同じ 2 文を引き、材料表の中でも 1 文が 2 度 —— 出現 9・異なる 6)。床の由来は導入
+    #   (ade84176e) の 3 → e6534db25 の 8 (出現)。異なる引用で 6 (いまの値): 異なる 1 文が消えると RED、重複の整理では鳴らない
+    _uniq472l = {_n472l(_q).rstrip(".,") for _f, _q in _quotes472l}
     check(
-        len(_quotes472l) >= 8 and not _miss472l,
-        f"Check 472l: OSI の FAQ として引く {len(_quotes472l)} 件が rounds/ の本文に在る",
-        (f"Check 472l: OSI の FAQ として引く文が保存した本文と違う: {_miss472l or '引用か本文が見つからない'}。"
+        len(_uniq472l) >= 6 and not _miss472l,
+        f"Check 472l: OSI の FAQ として引く異なる {len(_uniq472l)} 文 (出現 {len(_quotes472l)}) が rounds/ の本文に在る",
+        (f"Check 472l: OSI の FAQ として引く文が保存した本文と違う: {_miss472l or f'異なる引用が {len(_uniq472l)} 文で床の 6 を割った (引用の印 *\"…\"* を外したか、引用か本文が見つからない)'}。"
          "承認されるべき理由の先頭に置いた出典なので、語を動かさない。REVIEWERS.md の表は「FAQ」の語を含む行の"
          "引用をすべて FAQ の写しに当てるので、FAQ 以外の出典の引用を足すなら行を分けよ"),
         blocking=True,
