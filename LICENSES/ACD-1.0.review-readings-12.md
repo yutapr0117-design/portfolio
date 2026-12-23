@@ -356,7 +356,7 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 
 **この節が establish しないこと。** EF の一連の提出が AI で作られたこと（Vidal 氏は *possibly* と書いた）。moderation で留めた通が後でリストへ出るか。EF-Nitrogen と PMP-SBsSL の審査の帰結。Vidal 氏がオーナーに返信するか、その中身。
 
-**反映**: B14（事務局が一連の提出を moderation で留めた・委員の「human in the loop が無いかもしれない」と議論の後回し —— ドシエへ。統合の日次の便でドシエに頼みが出ている）/ against（不利な事実の候補: 決める側が「AI が作ったかもしれない一連の提出」を留め、人がいないかもしれないとして議論を後回しにした。逆側 1 の Phipps 氏の順と分岐 B の向きの違いも —— ドシエへ）/ 入口（指摘にはスレッドでオーナーが自分の言葉で答える、の想定問答 —— ドシエへ）。本文へは なし（条文に当たる新しい論点は無い）。
+**反映**: B14（事務局が一連の提出を moderation で留めた・委員の「human in the loop が無いかもしれない」と議論の後回し —— ドシエへ。統合の日次の便でドシエに頼みが出ている）/ against（不利な事実の候補: 決める側が「AI が作ったかもしれない一連の提出」を留め、人がいないかもしれないとして議論を後回しにした。逆側 1 の Phipps 氏の順と分岐 B の向きの違いも —— ドシエへ）/ 入口（指摘にはスレッドでオーナーが自分の言葉で答える、の想定問答 —— ドシエへ）。本文へは なし（条文に当たる新しい論点は無い）。〔2026-12-23 補い（採掘）: B14 は `ACD-OSI-BOTTLENECKS-POSTING.md` の 2026-12-23 の節に、against は `ACD-1.0.against-2.md` #356 と反論の地図の O104 に入った。入口の「スレッドでオーナーが自分の言葉で答える」は、`REVIEWERS.md` の Who answers your questions の段が既に持つので、ドシエは足していない。〕
 
 ## 1.585 決める側が「license-review の前に license-discuss へ」と言った 15 通の物差し —— 日数を挙げたのは 1 通（Chestek 氏 2026-01-23 の 30 日）で、6 通は議論の中身（熟した・合意・より多様な議論・作り直し）を挙げた。discuss で反応が無いまま review へ移って承認された先例は MPL 2.0 で、委員会は MIT-0 の承認の理由に「どちらのリストでも実質的な異議は出なかった」と書いた。いまの委員長は discuss を「使う人もいる」任意の場と書いた（2026-12-23）
 
@@ -405,7 +405,7 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 
 **この節が establish しないこと。** 決める側が、返信の無い discuss の後の review の提出をどう扱うか（直接の文は MPL の 1 例で、新しいライセンスの例は無い）。2008〜2017 年に discuss を先にの勧めが本当に無かったか（型の外の言い方を数えていない）。
 
-**反映**: B14 と入口（discuss を先にの勧めは 2026 年に増えている・中身の物差しが多数で日数は 1 通・いまの委員長は discuss を任意の場と書いた（§1.512）—— ドシエへ）/ against（逆側 3 と、6b の 30 日が少数側の物差しであること。§1.584 の反映でドシエが against-2 に足す行と組で —— ドシエへ）。本文へは なし。
+**反映**: B14 と入口（discuss を先にの勧めは 2026 年に増えている・中身の物差しが多数で日数は 1 通・いまの委員長は discuss を任意の場と書いた（§1.512）—— ドシエへ）/ against（逆側 3 と、6b の 30 日が少数側の物差しであること。§1.584 の反映でドシエが against-2 に足す行と組で〔2026-12-23 補い（採掘）: その行は `ACD-1.0.against-2.md` #356。B14 は `ACD-OSI-BOTTLENECKS-POSTING.md` の 2026-12-23 の節に、6b の 30 日の根拠には 15 通のうち日数が 1 通であることが `REVISION-PROTOCOL.md` の 6b の行に入った（ドシエ）。〕 —— ドシエへ）。本文へは なし。
 
 ## 1.586 提出者の応答 —— process ページは「提出者は `license-review` に加入し、問いに注意深く応答する。応答しなければ却下の危険が高い」と書き、決める側は応答の場（リスト全体へ・購読して読む）と的（主な異論そのものへ）を求めた。私信だけで返した匿名の提出（Blue Oak・2022）は取り下げとみなされ、同じライセンスは起草者の 1 人が出し直して 2024 年に承認された
 
@@ -413,7 +413,7 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 
 **方法**: census（`census_decision_statements.py`・全 508 か月・決める側の名簿）の、引用でない本人の文を文ごとに割り、2 つの型で拾った —— (1) 応答の評価（*responsive・addressed the concerns・good faith・willing to make changes* など）、(2) 応答の欠け（*respond only directly to me・not on all the points・non responsive・have not responded* など）。(1) が 39 通、(2) が 27 通に当たった。手で読み、**提出者の応答の場か的を述べた通**だけを残した。非応答だけを述べる通（Fontana 氏 2017-07、Chestek 氏 2021 YOS・2024 Zeppelin・2025 Accountable Resolver、Berkus 氏 2025-12 Orivex・2026-01 QmDeve ほか）は理事会の議決の節が受け持つので、ここでは数えない。提出者でない参加者への文（Perens 氏 2018-03-02 の NOSA 2.0 への *larger concerns* は擁護した参加者へ、Chestek 氏 2019-12-10 の CAL への問いは異論を述べた参加者へ）と、提出の側が OSI の応答に感謝した文（Villa 氏 2012-01-03・MPL 2.0）も外した。
 
-**規範 —— process ページ**（2026-09-14 の写し）: [*"The person submitting the license must join the license-review mailing list"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)、続けて [*"The license submitter should be attentive and responsive to those questions. If they are not, we will assume that they are not interested in participating in the process and the license will be at high risk of rejection."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)。〔この頁は週次の取得の対象だが、2026-12-05 の後に取られていない（機械層が 2026-12-23 に見つけた）。いまの文は確かめていない。〕
+**規範 —— process ページ**（2026-09-14 の写し）: [*"The person submitting the license must join the license-review mailing list"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)、続けて [*"The license submitter should be attentive and responsive to those questions. If they are not, we will assume that they are not interested in participating in the process and the license will be at high risk of rejection."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)。〔この頁は週次の取得の対象だが、2026-12-05 の後に取られていない（機械層が 2026-12-23 に見つけた）。いまの文は確かめていない。〕〔2026-12-23 補い（採掘）: 統合が 2026-12-23 03:40 UTC に週次の取得（`fetch_osi_watch.py --weekly-pages`・`~/osi-fetch/watch/weekly/2026-12-23/`）を回した。頁の本文の content-sha256 は 12-05 の取得と同じ（f4d95518…）で、頁の最終更新は 2024-03-13。上の 2 文はその取得の本文にいまも在る。〕
 
 **応答の場 —— リストに居て、リスト全体へ返す（3 通）**:
 
@@ -445,7 +445,7 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 **逆側（同じ重さで）。**
 1. B14 の線でオーナー 1 人が返信を書くので、返信は遅れうる（0c の逆側）。Blue Oak は 57 日で取り下げとみなされた。どれだけの日数で非応答とされるかの文は、process ページにも理事会の議決にも無い。2022 年の 57 日は 1 例で、物差しではない。
 2. SSPL の教えは、意図そのものが異論の的なら、改訂は応答にならないことである（Perens 氏 *"never could be without discarding its intent"*）。ACD の主な異論が意図の側（モデルと出力への伸び・B10）に来れば、条を直しても応答にならず、意図を述べ直すことになる。そのときの応答は「直す」ではなく「なぜそうするか」で、それが受け入れられる保証は無い。
-3. OZPLB は承認の勧告を受けたが、いま SPDX の一覧（745 の ID）に OZPLB は無い。応答が勧告を得ても、承認と一覧への登載までは記録からは追えない。ACE の却下の勧告も、提出者が反論しなかったことと、Dixon 氏の内容の指摘の両方による。
+3. OZPLB は承認の勧告を受けたが、いま SPDX の一覧（745 の ID）に OZPLB は無い。応答が勧告を得ても、承認と一覧への登載までは記録からは追えない。ACE の却下の勧告も、提出者が反論しなかったことと、Dixon 氏の内容の指摘の両方による。〔2026-12-23 補い（採掘）: OSI 自身の一覧でも同じ —— 統合の日次の取得（2026-12-23・`~/osi-fetch/watch/2026-12-23/oso_api_licenses.json`・opensource.org の api/licenses・126 項）に OZPLB の項は無い。ただしこの一覧は承認済みの全部ではない —— SPDX（同じ日の既定ブランチ）が OSI 承認とする AFL-1.1〜2.1・APSL-1.0〜1.2・OSL-2.0 の項が無い（どれも後の版の項は在る）。だから OSI の一覧に無いことは SPDX の側を支える材料で、単独の証拠にはならない。同じ一覧で Blue Oak は submission_date 2023-11-09・approval_date 2024-01-19。〕
 4. Simmons 氏の文は議論の態度への評価で、承認の理由に書かれた文ではない。CAL の承認は 4 つの版の改訂による（§1.521）。
 5. 2020-10 の提出は承認済みの BSD と同じ本文で、加入の勧めは取り下げの理由ではない。購読の欠けが帰結を変えた例ではない。
 6. 数は型で拾った下限で、型の外の言い方（*please reply on the list* など）を数えていない。オーナーがいま `license-review` に加入しているかは、このリポジトリに記録が無く、ここでは何も言わない。
