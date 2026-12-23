@@ -734,7 +734,12 @@ def run(ctx):
         _say444m = re.compile(r"(?i)\b(?:this|the) repository (?:applies|has applied)|(?:applied|applies) to this repository|適用している|適用中")
         _id444m = re.compile(r"ACD-\d+\.\d+(?![.\w-]*\.md)|(?<![\w§.])1\.\d+(?=\s*を適用)")
         _stale444m, _free444m, _exm444m = [], [], []
-        for _f444m in [ROOT / "LICENSES" / _n for _n in _faces444m if "against" not in _n and "discussion-log" not in _n]:
+        # 2026-12-23 (Claude Duet): FACES は議題 146 で Check 472 の面に足した 3 冊 (EXAMPLES・FAQ-2・objection-map-reasoning) を持たず、
+        #   EXAMPLES.md の "ACD-1.4, the version this repository applies" が 1.5 の適用 (2026-12-04) の後も 19 日緑で残った。
+        #   FACES は measure_quote_drift / measure_citation_drift の計測と共有なので、この Check の中だけで足す
+        _extra444m = ("EXAMPLES.md", "FAQ-2.md", "ACD-1.0.objection-map-reasoning.md")
+        for _f444m in [ROOT / "LICENSES" / _n for _n in list(_faces444m) + [_x for _x in _extra444m if _x not in _faces444m]
+                       if "against" not in _n and "discussion-log" not in _n and (ROOT / "LICENSES" / _n).exists()]:
             # 段落 (表の行は 1 行ずつ) を単位にし、版は主張と同じ文の中で最も近いものを見る (2026-11-08: 行の
             #   70 字の窓は、折り返した段落の前の行の版を見ず、版の無い主張は黙って通っていた・aa の提案)
             _para444m, _buf444m = [], []
