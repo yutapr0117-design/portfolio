@@ -280,3 +280,50 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2021-09-17-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2024-08-16-snapshot.txt`
+
+## 1.604 CC0 の審査の後の理事会（2012〜2013 年の議事録 6 頁）—— 理事会は 2012-05 に「OSD は CC0 の過程で出た懸念に答えていない」と書き、方針を変えるなら正式に記録して公表する形で、とした。2013 年には、増殖を禁じる書かれた規則が無いまま承認が遅れた例（CeCILL）と、ライセンスの無いコードの問題を論じた
+
+**方法**: §1.602 の逆側 8 で「行を読んだだけで、頁の全体は読んでいない」と書いた 2012〜2016 年の議事録を、語（*public domain*・*CC0*・*proliferation*・*categor*・*deprecat*・*retire*）で当て直した。当たった行のうち、冊に字が無かった 6 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方）。2012-03-07 の頁（CC0 の帰結）と 2015-10-14 の頁（Free Public License）は、冊が既に引いているので置いていない。
+
+| 日付 | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|
+| 2012-05-20（対面） | [*"General discussion of how OSD doesn’t address the concerns that came up in the CC0 process."*](rounds/2026-12-23-osi-board-minutes-2012-05-20-f2f-snapshot.txt#L64-L64) | CC0 が残した問い（公有への献呈と特許を、OSD がどう扱うか） |
+| 同じ回 | [*"If License Review policies are going to be reiterated or changed, this should happen in a more formal and clearly recorded and publicized way."*](rounds/2026-12-23-osi-board-minutes-2012-05-20-f2f-snapshot.txt#L65-L65) | 方針の変更は、記録して公表する形で |
+| 2012-11-10 | [*"Mr. Milinkovich pointed out that corporate members care most about OSD and license certification process. The more secure, transparent, responsive, and better governed that process is, the more willing they’ll be to support us."*](rounds/2026-12-23-osi-board-minutes-2012-11-10-snapshot.txt#L40-L40) | 承認の手順の確かさ |
+| 同じ回 | 理事会の委員会と作業部会を分ける例として [*"final approval of a license"*](rounds/2026-12-23-osi-board-minutes-2012-11-10-snapshot.txt#L63-L63) | 最終の承認は理事会の側 |
+| 2012-12-05 | [*"Mr. Phipps had a conversation with GitHub after Mr. Milinkovich approached them about the problem of unlicensed code on their platform."*](rounds/2026-12-23-osi-board-minutes-2012-12-05-snapshot.txt#L72-L72)。同じ発言で [*"the license proliferation report is out of date since it doesn’t cover a number of modern licenses that should be included, such as MPL 2."*](rounds/2026-12-23-osi-board-minutes-2012-12-05-snapshot.txt#L72-L72) | ライセンスの無いコード・増殖の報告の古さ |
+| 2013-01-02 | [*"Mr. Phipps believes that it’s partly generational. There is a new generation of open source developers that doesn’t care about licensing agreements."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98)。[*"Our FAQ currently assumes that you want to use a license but it never says why you should license your code."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98) | 条件を付けずに出したい作者の層 |
+| 2013-03-06 | [*"process for discussion of revision of license-review process, including formalizing proliferation criteria, updating OSD, and simplification of license categories."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L72-L72) | 手順の改定（増殖の基準・OSD・カテゴリ）が 2013 年の議題だった |
+| 同じ回 | [*"Mr. Michlmayr said that he’d first like to see the publication of a license committee report, as had been done in the past. This would give the community (i.e. license-review) a chance to comment formally before the board makes a vote."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L76-L76) | 委員会の報告を先に公開して、list が意見を言える形 |
+| 同じ回 | Open Data Definition の支持について [*"Ms. Bryant asked whether endorsing the Open Data Definition would set a precedent and lead to requests for endorsement from other organizations and efforts, such as Open Science and Open Hardware."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L75-L75) | ソフトウェアの外へ出ることへの慎重さ |
+| 2013-05-01 | CeCILL 2.1 について [*"Villa said that part of the reason CeCILL hasn't been approved in the past is that it feels like a violation of our proliferation report."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L73-L73) | 増殖が、書かれた規則なしに承認を遅らせた |
+| 同じ回 | [*"Phipps expressed his opinion that CeCILL was not duplicative when it was first introduced. It was the only license that was enforceable in French courts."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L76-L76) | 重複でないことの理由が、法域で働くことだった |
+| 同じ回 | [*"Villa mentions his long-term plan to make the categories obsolete and move to an evidence-based system."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L77-L77) | カテゴリの廃止（2023 年に実現・§1.591） |
+
+**読み。**
+- (1) **CC0 が残した問い。** CC0 の審査の 3 か月後、理事会は、OSD が CC0 の過程で出た懸念に答えていないと書いた。§1.602 の 2012-04 の文（委員会の担当は CC0 の結果に自信が無い）、§1.601 の 2017 年春の 2 行（公有の位置づけ・特許の除外）と合わせると、理事会は 5 年のあいだ、公有への献呈と特許をどう扱うかを、解けていない問いとして持っていた。ACD-1.4 は、献呈に許諾を並べ（§4）、特許の許諾を明示する（§8）。その問いに、本文の側から答えを出す形である。
+- (2) **方針は記録して公表する。** 理事会は、審査の方針を言い直すか変えるなら、正式に記録して公表する形で、とした。ACD の審査で、頁に無い基準（たとえば使われていること）が持ち出されたら、頁の字に当てて尋ねる根拠になる。逆に、予告されたルールの改定が頁に出れば、それが基準である。
+- (3) **増殖は、書かれた規則ではなかった。** CeCILL 2.1 は、OSD に合うのに、増殖の報告に反するように感じられて承認が遅れた。2013 年の委員会の担当は、書かれた規則が無いと認めて承認を提案し、通った。同じ人は、増殖の基準を正式にすることを議題に挙げた（2013-03）。10 年後の改定は、増殖のカテゴリを外した（§1.591）。register の B10（新しいライセンスを承認するだけの gap）は、書かれた規則としては「gap を説明する」「比べる」の 2 項だけになっている。
+- (4) **法域で働くこと。** CeCILL が重複でないとされた理由は、フランスの裁判所で執行できる唯一のライセンスだったことである。ACD の、献呈が働かない法域のための許諾（§4）と、法域ごとの読み（`ACD-1.0.jurisdictions.md`）は、同じ型の理由になる。
+- (5) **ライセンスの無いコード。** 2012〜2013 年の理事会は、ライセンスを付けずに公開する開発者の増加を問題と見た。条件を何も付けたくない作者に、OSI が勧められる承認済みの字は少ない。ACD は、その層に向く。
+- (6) **ソフトウェアの外。** Open Data Definition を支持すると前例になる、という懸念が出た。ソフトウェアの外の定義や対象へ出ることに、理事会は 2013 年から慎重だった（§1.595 の Mulan OWL の線）。
+
+**逆側。**
+1. 2012-05 の 1 行は、「懸念」の中身を書かない。OSD が答えていないのは、特許の除外かもしれず、公有という形かもしれず、審査のやり方かもしれない。ACD が答えになる、というのは我々の読みである。
+2. 「記録して公表する形で」は、理事会の中の合意の箇条で、審査者を縛る規則ではない。頁に無い懸念を審査者が述べることは、止められない（2017 年春の理事会は、OSD の外で承認を控える論点の一覧を作ると書いた・§1.601）。
+3. CeCILL 2.1 は、list で審査されて OSD に合うとされ（同じ段）、法域の理由（フランスの裁判所）が在った。「書かれた規則が無い」ことが効いたのは、その 2 つが揃っていたからである。ACD は、まだ審査を受けていない。
+4. 増殖のカテゴリは外れたが、「比べる」「gap」の項は残る。増殖の懸念が、審査者の判断から消えたとは言えない（§1.602 の 2012-02 の担当は、増殖を励ましたくないので議論に加わらなかった）。
+5. ライセンスの無いコードへの理事会の答えは、「ライセンスを付ける理由を FAQ に書く」だった。条件の無い新しい字を用意する、ではない。
+6. 6 頁は、語で当てた行から選んだ。語を持たない判断は拾えていない。
+
+**この節が establish しないこと**: OSD が CC0 の懸念にいまも答えていないこと（2012 年の 1 行である）。ACD がその答えとして受け取られること。増殖が審査で問われないこと。
+
+**反映**: B10 に、2012-05-20 の 1 行（OSD は CC0 の過程で出た懸念に答えていない）を、§1.601 の 2017 年春の 2 行・§1.602 の 2012-04 の文と同じ行に（逆側 1 つき）→ ドシエ / B10 に CeCILL 2.1 の経緯（増殖の報告に反するように感じられたが書かれた規則は無い・逆側 3 つき）→ ドシエ / 入口の承認されるべき理由の「法域」の項に、CeCILL が重複でないとされた理由（フランスの裁判所で執行できる）→ ドシエ / REVISION-PROTOCOL に「方針の変更は記録して公表する形で」（2012-05-20・逆側 2 つき）→ 統合 / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-23-osi-board-minutes-2012-05-20-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2012-11-10-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2012-12-05-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt`
