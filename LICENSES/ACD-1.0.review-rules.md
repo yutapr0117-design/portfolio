@@ -267,6 +267,8 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 > would like to change the language of the license, **the current version of the license should be
 > withdrawn from review and an updated version submitted**."*
 
+〔2026-12-23 補い（採掘）: 旧い頁（2023-03 の写し）は、条件つきの承認と、直す意思のある提出者のための Withhold approval を持っていた。いまの頁にはどちらも無いので、出してから直す道は取り下げと出し直しだけである —— `review-readings-13.md` §1.590〕
+
 **これは 2 つのことを変える。**
 
 **(1) 正式審査中の本文を動かさない義務と、独自の永久凍結を区別する。** 原文は審査されている
@@ -434,7 +436,7 @@ duplicative and not used by a project"*・`board-decisions.md` §2）を、**こ
 **つまり、その状態に置かれた提出は、外からは 1 件も見えない。**
 **§3 が記録する「14 か月公表されていない」は、process ページだけの話ではなかった** ——
 **機械可読な面にも出ていない。**
-**⚠ これが establish するのは「公開面に無い」ことだけで、「その状態が使われていない」ことではない。**
+**⚠ これが establish するのは「公開面に無い」ことだけで、「その状態が使われていない」ことではない。**〔2026-12-23 補い（採掘）: 旧い手順の頁（2023-03 の写し）は、4 つの決定の 1 つに Withhold approval を挙げていた。要件は「直す必要があり、提出者が直す意思を持つ」ことで、理事会の 2025-07-18 の第 3 の帰結（重複して使われていなければ not approved に留まる）とは別の状態である。いまの頁には無い —— `review-readings-13.md` §1.590〕
 
 ### この source が establish しないこと
 
@@ -550,7 +552,7 @@ and updating it **requires approval from the project manager**"* として**も�
 
 ## 1.141 法律家の分析は手順の要件だった —— 2007 年 12 月に外れ、いまは開示である（2026-11-07）
 
-提出の手順は 2007 年まで、免許を持つ法律家の分析を求めていた。同年 12 月の改定で要件は外れ、以後の手順はレビューの有無を述べさせている。要件へ戻す意見は続いたが、手順の語は戻っていない。旧い手順のページは手元に無いので、提出者がリストに引いた文から復元した（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt`）。
+提出の手順は 2007 年まで、免許を持つ法律家の分析を求めていた。同年 12 月の改定で要件は外れ、以後の手順はレビューの有無を述べさせている。要件へ戻す意見は続いたが、手順の語は戻っていない。旧い手順のページは手元に無いので、提出者がリストに引いた文から復元した（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt`）。〔2026-12-23 補い（採掘）: 2023-03 の旧い頁（2014-03 の Villa 氏の語を持つ版）は `rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` が持つ。2007 年の版は web.archive.org にしか無く、取得の経路が拒否するので、まだ手元に無い。理由の文は 2023-03 の頁にも無い —— `review-readings-13.md` §1.590〕
 
 | 時期 | 手順の語 | 誰の文か |
 | :-- | :-- | :-- |

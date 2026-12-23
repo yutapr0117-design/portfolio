@@ -50,3 +50,40 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと**: 行動規範のページが改定されていないこと。664 の告知と §1.584 の文が同じ規則に基づくこと。決める側に献呈の形への文が Discourse に無いこと（抜き出しで見た範囲の外）。
 
 **反映**: B14（664/1 を、B14 の通知とは基準が別の量の物差しとして。逆側 1・3・4 と一緒に —— ドシエへ）/ B13・送る文の規律（オーナーの投稿を少なく保ち、同じ論を繰り返さない —— REVISION-PROTOCOL のゲート 0 の注として、逆側 3 と一緒に —— ドシエへ）/ 引き金 (a) の見張り（Discourse の層には 2026-12-23 の時点で議論が無い。ページの改定は日次が見る —— 統合へ）/ 本文へは なし。
+
+## 1.590 旧い手順の頁（OSI のサイトの archive・2023-03）を読んだ —— 2019-01 に理事会が採った 4 つの決定（Withhold approval を含む）、条件つきの承認、「次の理事会までに」という期限は、いまの頁に無い。作業部会は手順の改定を 2023-06 に終えた（委員長の文）。2007-12 の改定の前後の版は取れない
+
+**方法**: `review-rules.md` §1.141 は「旧い手順のページは手元に無い」と書いている。10-17 の掘削の CDX（`~/osi-fetch/fetch/2026-10-17/wayback/cdx_opensource_org_approval.json`・`/approval` の 384 版）から、2007-12-12 の改定の前後の 2 版（2007-11-11 20:54・2007-12-18 01:46）を web-fetch の agent で読もうとした。2026-12-23 11:0x UTC に取得の道具は web.archive.org を受け付けなかった（*unable to fetch from web.archive.org*・2026-11-27 にも同じ拒否が `census_board_self_identification.py` の docstring に在る）。回り道はしていない。代わりに、OSI 自身の GitHub の repo `OpenSourceOrg/osi_website_archive`（説明は *Archive of OSI's website (March 2023)*・commit は 1 本・2023-03-27・Nick Vidal 氏）の `approval.html` を `gh api` で byte のまま 1 本取り（11:14 UTC）、本文を `rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` に置いた。HTML 自身が、2023-03-22 10:55 GMT に `archive.opensource.org/approval` から HTTrack で写したと書いている。いまの頁は `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の写しで比べた（12-23 03:40 UTC の週次の取得でも content-sha256 は同じ・Last modified は 2024-03-13 のまま）。改定の時期を探して、2023〜2024 の両リストの決める側の人の通を「process」の語で全部当て、委員長の 1 通を受領文にした（`rounds/2024-02-license-review-chestek-working-group-completed-june-2023-observed.txt`）。
+
+| 旧い頁（2023-03-22 の写し） | いまの頁（2026-09-14 の写し） | 向き |
+| :-- | :-- | :-- |
+| [*"No later than the next available Board meeting after the Decision Date, the OSI will select one of four possible decisions:"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L62-L62) | [*"The License Committee observes the ongoing discussion to determine whether it has reached a conclusion and whether there is consensus on approving or rejecting the license."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) / [*"This process may require that the Decision Day be further extended."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | 決める時期が、次の理事会から合意の判定へ移った。いまの頁に Board meeting の語は無い |
+| [*"Withhold approval, if (a) the OSI determines that approval would require reworking the license and (b) the license submitter appears willing and able to revise the license constructively."*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L66-L66) | [*"If the license submitter would like to change the language of the license, the current version of the license should be withdrawn from review and an updated version submitted."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | 直す意思のある提出者のための「保留」の決定は頁から消えた。直すなら取り下げて出し直す（§1.82） |
+| [*"A license may be approved on the condition that a change be made, but in general a license requiring changes will have to be resubmitted."*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L64-L64) | [*"However, a license cannot be changed while it is being considered."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | 条件つきの承認は、旧い頁でも例外で、いまの頁には無い |
+| [*"Has appropriate standing: License Steward"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L43-L43) | [*"Anyone, but the License Steward is preferred."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | 新しいライセンスを出せる人が広がり、いまは自然人であることを求める。オーナーは steward で自然人なので、どちらの頁でも満たす |
+| [*"Legal review: Describe any legal review the license has been through, and provide results of any legal analysis if available"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L47-L47) | [*"Describe any legal review the license has been through, including whether it was drafted by a lawyer."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | §1.141 の表の 2014-03-13 の Villa 氏の語が、2023-03 の写しの頁にも在った。いまの語は「法律家が起草したか」を足した |
+| [*"Discourage vanity and duplicative Licenses"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L28-L28) / [*"Identify appropriate License Proliferation Category"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L27-L27) | [*"Discourage duplicative and poorly written licenses and those with unexpected requirements"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) | 目的に「予期しない要件」が足され、増殖カテゴリの特定が目的から外れた |
+
+**時期**（どれも幅で書く。写しの日付は、その時に頁がその形だったことしか言わない）:
+- 2019-01-18: Fontana 氏が 4 つの決定を持つ手順を出した（[*"On the Decision Date, the OSI will announce one of four possible decisions:"*](rounds/2019-01-license-discuss-decision-process-fontana-adopted-refined-observed.txt#L45-L45)）。その案の承認は、議論から合意が現れていることと、OSI が OSD への適合を認めることの両方を要件にしていた（同じ受領文の L50〜L53）。旧い頁では承認の要件が「議論を考慮したうえで OSI が認める」になり、期限が「次の理事会までに」になっている。どこで磨かれたかは、この 2 つの写しからは分からない。
+- 2023-03-22: 旧いサイトの写し。写しの元はすでに archive の host だったので、この日に本サイトの頁が何と書いていたかは言えない。
+- 2023-06: [*"In June 2023, the License Review Working Group completed its work revising the license review process."*](rounds/2024-02-license-review-chestek-working-group-completed-june-2023-observed.txt#L19-L20)（Chestek 氏・2024-02-25・署名は *Chair, License Review Committee*）。
+- 2023-09-13: 委員会の Mulan の理由書は、まだ旧い頁の型の期限で書いている（[*"Decision date: due no later than the first Board meeting after April 20,"*](rounds/2023-02-license-review-mulanowl-open-works-observed-3of11.txt#L117-L117)）。
+- 遅くとも 2024-03-13: いまの頁の Last modified。いまの文がいつ本サイトに出たかは、この記録からは決まらない。
+
+**読み。**
+- (1) 出してから直す道は、いまの頁には 1 つしか無い（取り下げて出し直す）。旧い頁の条件つきの承認と Withhold は、いまの審査に当てはめない。出す版を先に確定する、という計画の順は、いまの頁と合う。
+- (2) 待ちの見込みは、いまの頁の語で書く。旧い頁の「次の理事会までに」は、いまの規則ではない。`review-corpus.md` §1.72 がその型の句を「process ページの」語としていたのは誤りなので、同じ PR で〔訂正〕を付けた。
+- (3) いまの頁は「法律家が起草したか」を述べさせる。ACD の答えは B1 の開示（法律家の起草ではない）であり、旧い頁の「分析の結果を出す」より答えやすい問いになった。
+- (4) 「予期しない要件」は、いまの頁の目的の語である。審査者が、モデルと出力に及ぶ ACD の射程をこの語で量りうる（B10・B15）。
+
+**逆側。**
+1. 頁の差は、頁の上で何が変わったかであって、なぜ変えたかではない。理由の文は、旧い頁にも、いまの頁にも、委員長の 2024-02-25 の通にも無い。§1.141 の「外した理由の文は見つかっていない」は 2007 年の改定について、そのまま残る。作業部会の勧告の本文は読んでいない。理由はそこに在るかもしれない。
+2. 旧い頁の写しは、移した後の旧いサイトのものである。2023-03 の時点で OSI が適用していた規則とは言えない。
+3. 頁の語と実務の語は、同時には移っていない。2023-09 の委員会はまだ旧い型の期限を書いた。いまの審査でも、委員会が旧い型の語を使うことはありうる。
+4. Withhold が頁から消えたことは、直す意思のある提出者に猶予が無いことを意味しない。いまの頁でも、委員会は *"ask for further discussion"* ができ、Decision Day は延びうる。
+5. 「予期しない要件」の語が ACD に向けられた記録は無い。(4) は審査者が使いうる物差しの指摘で、当たるかの判定ではない。
+
+**この節が establish しないこと**: 2007-12 の改定の前後の頁の文（取れなかった）。いまの文が本サイトに出た日。4 つの決定のうち Withhold が実際に使われたか（Mulan の理由書の見出しは *"Reasons for withholding approval"* だが、2023-09-15 の理事会の動議は reject で、冊の「不承認」は正しい。10-17 の掘削の議事録の写しで確かめた）。
+
+**反映**: 記録の訂正と補いはこの PR に入れた（`review-corpus.md` §1.72 に〔訂正〕、`review-rules.md` §1.141・§1.82・§1.102 に〔補い〕）/ 提出の材料の待ちの見込み・出してから直す道（読み (1)(2)）→ ドシエ / 「予期しない要件」の物差し（読み (4)・逆側 5）→ ドシエ（B10・B15 の注として）/ 作業部会の勧告の本文（2023）を読む → 採掘の次 / 本文: なし。

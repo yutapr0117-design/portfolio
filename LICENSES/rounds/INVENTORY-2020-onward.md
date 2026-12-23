@@ -88,6 +88,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Smith 氏 2024-01-29・法律家のレビューは提出の要件）** | `2024-01-license-discuss-sadl-smith-legal-review-requirement-observed.txt` |
 | 2024-02 | `license-review` | **観測（license-review 2024-02 の Zeppelin から 1 通・Chestek 氏 2024-02-25・contribution が定義されていない）** | `2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt` |
 | 2024-02 | `license-discuss` | **観測（Anu Initiative の議論・Chestek 氏 2024-02-06 の 1 通・提出者を尊厳と敬意をもって扱う、偽装の提出は行動規範の違反）** | `2024-02-license-discuss-anu-chestek-dignity-respect-vaccine-coc-ban-observed.txt` |
+| 2024-02 | `license-review` | **観測（Volunteers for tagging licenses・Chestek 氏 2024-02-25・作業部会は 2023-06 に手順の改定を終えた）** | `2024-02-license-review-chestek-working-group-completed-june-2023-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（license-discuss 2024-01 の SADL から 1 通・Berkus 氏 2024-01-29・AI/ML の条件は強制できないだろう・版の権威）** | `2024-01-license-discuss-sadl-berkus-ai-ml-clause-unenforceable-version-authority-observed.txt` |
 | 2024-01 | `license-discuss` | **観測（SADL への意見の求めから 1 通・Perens 氏 2024-01-29・法律家の作ったライセンス・献呈）** | `2024-01-license-discuss-sadl-perens-legal-professional-observed.txt` |
 | 2024-11 | `license-discuss` | **観測（学術医療機関が特許の許諾を狭める案・3 通）** | `2024-11-license-discuss-academic-medical-center-patents-observed.txt` |
@@ -630,6 +631,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-22 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本） | **観測（語 reasonable の使い方 —— 使う本 65・出現 221・受け手の義務や条件の程度 R 50 本・許諾や範囲や読みの基準 S 16 本・許諾者や権利者や裁判所や steward の側 L 40 本のスクリプトの数え・Sleepycat・LPPL-1.3c・MPL-1.0・GPL-2.0・Apache-2.0・GPL-3.0・EUPL-1.1 の行と、比べのための EUPL-1.0 の行を byte のまま・review-readings-11 §1.577）** | `2026-12-22-approved-licences-reasonable-standard-spdx-snapshot.txt` |
 | 2026-12-22 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本） | **観測（通知の言明と置き場所 —— 権利者や許諾者が置いた通知の言明で適用を決める 8 本・通知で作品を示す 2 本・書面での名指し 2 本・「ほかのどの手段でも」の表明 1 本・受け手が探すと見込まれる場所 16 本のスクリプトの数え・GPL-2.0・LGPL-2.1・QPL-1.0・RPSL-1.0・Apache-2.0・EUPL-1.2・MPL-2.0 の行を byte のまま・1.6 §10.2 の試作の前例）** | `2026-12-22-approved-licences-notice-statement-and-placement-spdx-snapshot.txt` |
 | 2026-12-23 | WIPO / Cornell LII（ベルヌ条約） | **観測（ベルヌ条約 2 条 3 項・5 項・WebFetch の逐語の片は各項の頭の 125 字まで・残りは注で言い換え・バイト単位の写しではない）** | `2026-12-23-berne-art-2-3-2-5-derivative-works-collections-snapshot.txt` |
+| 2026-12-23 | OSI 自身の GitHub の repo（osi_website_archive） | **観測（旧い手順の頁 approval.html・OSI が 2023-03-22 に HTTrack で写した旧いサイトの頁・gh api で byte のまま取り、タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |

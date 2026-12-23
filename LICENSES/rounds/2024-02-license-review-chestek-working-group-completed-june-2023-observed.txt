@@ -1,0 +1,48 @@
+Source: OSI license-review public archive, 2024-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2024-February.txt=2026-10-24T12:27:22Z
+Messages: 1 selected from 6 subject-filter matches.
+Subject-filter: literal "Volunteers for tagging licenses"
+Selected-subjects: ["Volunteers for tagging licenses"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Sun Feb 25 21:20:11 2024
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Sun, 25 Feb 2024 16:20:11 -0500
+Subject: [License-review] Volunteers for tagging licenses
+Message-ID: <4aa19bf6-a29a-455f-9857-1985da0aab23@opensource.org>
+
+Hi all,
+
+In June 2023, the License Review Working Group completed its work 
+revising the license review process. There was an outstanding task that 
+grew out of the Working Group, which was to create tags for the approved 
+licenses that could be used as an aid in filtering approved licenses for 
+their characteristics.
+
+There are two stages to this task. The first stage is to create a list 
+of tags to be attached to licenses. There is already a preliminary list 
+<https://docs.google.com/document/d/1svyrUgE6xwzaNO4xnhTT0-pHPblwBm__BArtttkQWxk/edit?usp=sharing>, 
+so we should be able to complete this task in a fairly short period of time.
+
+The second stage is to add the tags to the existing licenses. I would 
+like to have as many people as possible willing to assist in this task. 
+There are over 100 licenses and I would like to have each license 
+reviewed by two people, a primary reviewer and verifier. You do not have 
+to be a lawyer to participate, only comfortable reading and 
+understanding open source licenses.
+
+If you are interested in helping with this task, please respond to me 
+only (to save spamming everyone).
+
+Thanks,
+
+Pam Chestek
+Chair, License Review Committee
+Open Source Initiative
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20240225/a95b5412/attachment.html>
+
