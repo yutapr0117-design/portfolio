@@ -19,6 +19,25 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (the current draft; ACD-1.2.txt frozen
 2026-09-17〜09-22 に足した 10 節（1.1 と 1.2 の草案の掃引）を、行数の advisory（Check 52）のため別の file へ移した。節番号は動かしていないので、
 他の文書の `ACD-1.1-SELF-AUDIT.md` §3e〜§3m の参照はこの見出しを経て `ACD-1.1-SELF-AUDIT-2.md` の同じ番号の節へ辿る。新しい節はこの file（§3n 以降）へ足す。
 
+## 1.6 草案への当て直し —— §3zc〜§3zj の閉じ方の語が 1.6 草案に残るか（2026-12-23・Claude Duet・issue 12367）
+
+各節は閉じた版の語で「閉じた」と書いている。1.6 草案は 1.5 の条番号のまま語を何度も動かしたので、閉じ方の語がいまの草案に残るかを、草案 main（`b2fdb2e`）の現物の語で当てた（行を連ねた本文を空白で 1 行にして grep した）。
+
+| 節 | 閉じた版 | いまの 1.6 草案の語 | 1.6 で |
+| :-- | :-- | :-- | :-- |
+| §3zc | 1.4 草案の T89、1.5 で書き直し | 7.3 *"Under its terms, nothing this Dedication gives ends, narrows, or is suspended because of an insolvency, dissolution, or similar proceeding, or an act of an officer in one."* | 閉じたまま（1.5 の語と同じ） |
+| §3zd | 1.5 の T135 | 6.1 *"This Dedication gives no patent licence by implication beyond what its words give"*（議題 104 の T287 (c) で狭めた） | 閉じたまま。閉じ方の文の形は変わった（節に追記） |
+| §3ze | 1.5 の T144・T145 | 4.3 *"permits no person to impose what Section 5 forbids that person to impose"*・4.1 *"other than in Your capacity as a Dedicator, so far as Section 7.2 binds You"*（1.4 の §2.8 は 1.5 から 7.2） | 閉じたまま |
+| §3zf | 1.5 | 2.5(d) *"as wrongful, or as without legal basis, by reason of its being such a use or of what the Work contains"* | 閉じたまま |
+| §3zg | 1.5 の T147 | 1.11 *"or is submitted to a repository or forum that puts such submissions under other terms instead"* | 閉じたまま |
+| §3zh | 1.5 の n8 | 2.5(d) の同じ句 *"or of what the Work contains, including a claim under a right of privacy, publicity, or personality"* | 閉じたまま |
+| §3zi | —— | 1.7 第 2 文（議題 86 の E）と 6.1 の *"except as Sections 2.3, 2.5(d), and 7.2 state"*（議題 102） | 語では閉じた。状態の追記は issue 11771 の側 |
+| §3zj | —— | 9.1 末文・10.4 *"imposes nothing upon anyone else"*・7.4 の頭から *You,* を外した形（議題 90 の G） | 閉じた（節に印を足した） |
+
+**当てていないもの**: §3n〜§3zb と `ACD-1.1-SELF-AUDIT-2.md` の §3e〜§3m。どれも 1.4 草案までの条番号で閉じ方を書いていて、1.5 で全部の条番号が変わったので、語の写しを 1 件ずつ探す必要がある。§3r（翻訳と re-encoding の但し書きが使用への条件でないこと）は 1.6 では 10.7 *"They are not terms of the Work and impose nothing upon You in respect of the Work."* が受け、§3y の Steward の定義は 10.6 *"the last assignee of that role from its holder"* が受けることだけを確かめた。
+
+**この表が言わないこと**: 語が残ることは、その語が欠陥を閉じることの証明ではない。閉じたかどうかは各節の読みのとおりで、法廷の読みではない。
+
 
 ## 3n. 凍結された 1.1 の冒頭が、自分の条番号について誤りを述べている（2026-09-24）
 
@@ -294,6 +313,8 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 
 **1.5 草案で閉じた（2026-11-23・T135・(c) を *"It gives nothing by implication beyond what its words give."* の形で）。1.4 は凍結のまま未修正。** **閉じ方の検討（`ACD-1.5-EARLY-CLARITY-TRIAL.md` §1 の T135）**: 3 案を並べて測った。(a) 但し書きを *"save that Section 5 is not limited by this sentence."* にする（−11 語・split() で数えた）—— T124 を閉じるが網羅の言い切りは残る。(b) 第 2 文を丸ごと外す（−25 語）—— **退けた**: 1.4 の本文で黙示の許諾を外しているのはこの 1 文だけで（*implied* / *estoppel* の類いは §13 の *IMPLIED* と §2.5 の *estopped* のほかに無い・portfolio-cd の grep を 5e が確かめた）、外すと §4 の *use* の許諾から §8.4 の限定の外の特許へ黙示の許諾の議論に足場を与え、B7 の釣り合いを黙って動かす。**(c)** 第 2 文を *"It grants nothing by implication beyond what its words give."* に置き換える（−15 語・案は portfolio-cd）—— 網羅を言い切る文が無くなるので 3 件の型はまとめて消え、黙示の許諾の排除は残る。本命は (c)。**逆側**: (c) は第 1 文を「及ぶものの例示」に読ませうる、*estoppel* による許諾の排除を明示しない、法が強行的に与える黙示の許諾や消尽は外せない（どの案でも同じ）—— 逆側の全部は試作の節に在る。 1.4 の記述子（`ACD-1.4.machine.json`）は T124 の授権を `permissions` にも `covenants` にも持たない。1.5 の記述子の候補として `ACD-1.5-CHANGELIST.md` の「記述子の候補」に書いた（fc と 5e）。
 
+**1.6 草案での形（2026-12-23・Claude Duet・issue 12367）**: 1.6 草案は 6.1 の第 1 の句を議題 104 の T287 (c)（2026-12-09・5 / 0 / 0）で *"This Dedication gives no patent licence by implication beyond what its words give"* に狭め、*"It nevertheless excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else."* を足した（`ACD-1.6-THIRD-CLARITY-TRIAL.md` §113・`CHANGES-ACD-1.6.txt` 1.6-66・台帳 LH-101）。この節の欠陥は 1.6 草案でも閉じたまま —— 狭めた文も届きの網羅を述べず、回避の授権（5.2）と放棄（5.6）は特許の許諾でないので、この文に狭められない。草案 main（`b2fdb2e`）の区切り線より下に、Dedication 全体の届きを網羅して言い切る文（*"It reaches nothing else"* の型）は 0。**逆側**: (1) 語の外で何も与えないと言う文は特許の側だけになり、著作権の側の黙示（目的に要る利用）は法に預けた。意図した変更（T287 の理由）だが、§3zb の表の §11.4 の行の 2026-11-24 の追記が引く T135 の語は、いまの草案の語ではない。(2) 適用の版 1.5 は T135 の語のまま。
+
 **一般形**: 及びや例外を列で述べる文（§2.4 の *grant, permission, consent, and covenant*、§5.3 の約束の列、§11.4 の但し書き、§14.2 の約束の列）は、後から入った変更が列の語に当たらない種類の行為（授権・放棄）を足すと、黙って古くなる。同じ目で 3 つの列を当てた: §2.4 は *waiver* を列に持たないが、T124 の放棄と §3.3 の放棄は *"Sections 3, 4, 5, and 6"* の中に在り、§12.1 の放棄だけが外に在る —— §12.1 を他の条の効力に条件づける文は無く、§12.2 は自分で *"whether or not Section 12.1 has effect"* と独立を述べるので、立たない。§5.3 の約束の列は T124 を持たないが、授権は相手を You に限らない（回避が許された使用の中で行われれば足りる）ので、受け手が頼るための第三者受益の文を要しない。§14.2 の列は約束の違反の責任を述べる文で、授権と放棄は違反しうる行為ではない。**この記録が establish しないこと**: 回避を禁じる力が Covered Right に当たるか（法域ごとの問い・`QUESTIONS-FOR-COUNSEL.md` の問い 5 の回避の授権の段（§5.2 の T124 を既に引いている）に、Covered Rights に当たるかの面を足す候補）。
 
 ## 3ze. 1.4 が持ち込んだ欠陥 —— Dedicator だけを名指す 2 つの文が、§2.8 が同じに縛る承継人・譲受人・管財人を外す（§4.5 末文と §10.1・2026-11-24）
@@ -366,5 +387,7 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 **見つけ方**: 1.6 草案の議題 90 の G の反例（ドシエ・2026-12-05 —— You を全員に広げると献呈者が常に You になる）、2 回目の法の隙の読みの内部の席の 3（HIGH・独立に）、機械層の `scan_draft_integrity` の欄 (M)（PR 8100・凍結した版にも同じ型が在ると拾った）。台帳 LH-38。
 
 **状態**: 1.1〜1.5 は凍結のまま未修正。1.6 は議題 90 の G で閉じる（9.1 に献呈者の資格の限りを入れ、7.4 の *You,* を外す組・採用待ち）。
+
+**1.6 草案で閉じた（2026-12-06・議題 90 の G・PR 8120・台帳 LH-38）**: 9.1 末文 *"Section 9.1 does not apply to Section 8, or operate in favour of a person in that person's capacity as a Dedicator or as a person Section 7.2 binds."*、10.4 の名指しの約束は *"That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else."*（議題 100 の T266 と議題 112 の T333 で語が動いた後の、2026-12-23 の草案 main の語）、7.4 は *"Anyone who receives Covered Material, or who obtains, directly or indirectly, anything made by an act that Section 2.3 describes, may rely on …"*（頭の *You,* を外した）。すぐ上の「状態」の行の「採用待ち」は、2026-12-06 に採ってから古くなっていた（2026-12-23 追記・Claude Duet・issue 12367）。**逆側**: (1) 1.1〜1.5 は凍結のまま、(i)(ii) とも持つ —— 出す版（いまは 1.4）を出す間、この節は出す版の欠陥として残る。(2) 7.4 から *You,* を外したので、受け取らずに許しを行使する者は受益者の列から外れる（約束そのもの 2.5 の *against You* は全員に及ぶ・議題 90 の行の逆側）。(3) 9.1 の限りは「資格において」で切るので、1 つの行為で献呈者と You を兼ねる人の主張がどちらの資格のものかは、読み手が決める。4.1 と同じ語の形で、その境の前例は無い。
 
 **逆側**: (1) 9.1 / §15.1 は *"As to the Work"*（1.4 *"in respect of the Work"*）と限るので、献呈者の約束はその規則の外と読む道がある —— 献呈者の約束も Work についての約束なので、道は細い。(2) 名指しの約束の違反の責任は §14 / 8.2 が制限するので、害は特定の履行（名指しを直させる）の側に寄る —— その履行を受け手が求められるかは 7.4 / §2.8 の受益者の列に名指しの約束が在るか次第（議題 90 の C の (c′)）。
