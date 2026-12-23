@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-02
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -264,6 +264,21 @@ duplicative was sufficient to delay and push for improvements, but not (ultimate
 **3 年半の留め置きは否決より悪くなりうる**（時計は進み、B2 は改善せず、凍結は解けない）。
 **そして氏は「特許許諾」を OSD が曖昧な例として名指ししている** ——
 **#238 が「沈黙は許されるのは運用であって規則ではない」と書いた当のことである。**
+
+**同じ通の続き（2026-12-23 追記・`review-readings-13.md` §1.597 の反映・B1・両側）**: 上の 2 文はこの通の前半で、
+氏は続けて、曖昧な理由のそれぞれに直し方が在ると書いた ——
+[*"Each of these have at least some fixes available (e.g., could address drafting by requiring professional legal involvement and/or a public drafting process). But ultimately any fixes must involve OSI saying "some OSD-compliant licenses are better than others", so unless the org indicates there is some stomach for that, I won't waste much time discussing the other fixes."*](rounds/2013-06-license-review-nosa-2-0-limbo-observed-9of23.txt#L589-L594)
+（この節と `against-2.md` は前の 2 文だけを引き、この文を引いていなかった）。
+**不利**: 起草の質を上げる道として、氏が最初に挙げたのは**法律家の関与**である。ACD には法律家がいない（B1）。
+**有利**: 氏はこれを規則でなく仮の案として書き（*"e.g."*）、もう 1 つの道に**公開の起草**を並べた。
+ACD の起草の記録（試作・反例・errata・版ごとの差）は、すべて公開のリポジトリに在る。
+法律家の関与は、ここでも規則ではない（提出の要件から外れたのは 2007 年 12 月・`review-rules.md` §1.141）。
+**逆側**: (1) 2017 年の 1 人の整理であり、いまの頁の基準（2023 年〜）は明瞭さと、既存のライセンスが埋めていない
+gap を書いている（`review-readings-13.md` §1.591）。(2) 氏の「公開の起草」は、MPL 2.0 や GPLv3 のような、
+外の人が加わる起草を指すと読むのが自然である。ACD の記録は公開だが、**外の人の参加は 0 である**。
+公開の記録が在ることを、氏の言う公開の起草と同じだとは書けない（§1.597 の逆側 3）。
+(3) 氏は直し方を論じる前提に「OSI が OSD に合うライセンスの中に優劣があると言うこと」を置き、
+その意思が見えなければ論じない、とした —— 直し方は手順ではなく、氏の仮定の上の案である。
 
 ### 公有化に著作権ライセンスを当てることの法的危険
 
