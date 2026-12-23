@@ -1,0 +1,10 @@
+{
+  "id": "E091",
+  "section": "8.2",
+  "question": "責任制限の例外を再び制限の対象にしない",
+  "scenario": "同じ損害について通常の不具合と例外に挙げた重大な行為を分けて考える。",
+  "expect": "後続の(a)〜(c)が制限を受けない側の列挙であることを維持する。責任自体の成立まで判断しない。",
+  "retain": "Section 8.2 does not limit:",
+  "variant": "Section 8.2 leaves the following unlimited by this Section:",
+  "fault": "Section 8.2 also limits:"
+}
