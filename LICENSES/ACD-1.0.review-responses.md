@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-22
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -454,6 +454,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.0〜1.4 は凍結済み。現在の次版草案は `LICENSES/README.md` の「次版の草案」行で確かめる。2026-11-30 訂正: ここには「次版は 1.2」が残っていた）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
 5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）は、その時の実務の記録として公開規則と併記する（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
 6. **敵対的な読みに感謝する。** 本ドシエの想定問答の多くは、起草時に「敵対的承継人 / 被告側弁護士 / 翻訳者 / 機械」のレンズで自分に対して行った攻撃の再演であり、外部から同じことをしてもらえるのは得である。
+7. **「OSD のどの条に反するのか」と返さない（2026-12-23・`review-readings-13.md` §1.597 の読み (2)）。** 決める側は、OSD の条への当てはめより先に、許諾が実質的に保証されるかを問うことがある。Fontana 氏は 2017-04-06、ESA-PL の 7 条 b（第三者の権利の侵害を知った利用者は使用をやめよ、という条）に対して、「どの条に反するのか」という返しを自分で先に置き、条を挙げずに *"the open source license grant (and therefore everything the OSD is supposed to guarantee) is sort of meaningless"* と答えた（[受領文](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L44-L48)）。同じ日に Berkus 氏は条の候補を 3 つ（1・6・9）挙げ、どれとも決めなかった。ゆえに ACD への指摘に条の特定を求め返しても答えにならない。答えは、§3 の逐条（条への当てはめ）と、指摘が問う実質（その場面で利用者の許しが本当に残るか）の両方で返す。実質の答えは本文の文で示す —— 出す版の ACD-1.4 §10.4（*"No permission granted by this Dedication terminates under it, for any reason."*）、次版の草案では §4.1 の同じ趣旨の文。**逆側**: (i) 本文が答えない実質の問いには、条を挙げて逃げず、答えないことを認める（上の 3）。(ii) Fontana 氏の指摘は、利用者に義務を課して許諾を失わせる条に向けたもので、「条件が無ければ承認される」とは言っていない。ACD の条件の無さは OSD 5・6 の側で有利でも、B7（特許を持つ採用者の費用）の側では費用になる（§1.597 の逆側 2）。(iii) 2 通は ESA-PL の提出への指摘であって帰結ではなく、いまの委員会が同じ形の問いを立てるかは確立しない。
 
 ---
 
