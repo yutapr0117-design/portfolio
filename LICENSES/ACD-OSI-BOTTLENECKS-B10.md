@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-23
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -206,6 +206,10 @@ Smith 氏 2017-01-09（NOSA 2.0・脚注）[*"I believe as a matter of practice,
 ### 2026-12-17 —— 特許を否む・差し控えるライセンスは承認しない、が委員会の周りの方針として 3 度書かれた（`review-readings-9.md` §1.550 項 1・項 5）
 
 Smith 氏 2023-01-16（MAPOD4D）[*"Given that I believe it is the policy of OSI to deny approval of licenses that purport to disclaim grants of at least patent licenses (expressly and impliedly), this also seems a fatal flaw"*](rounds/2023-01-license-review-mapod4d-smith-policy-deny-patent-disclaim-observed.txt#L59-L59)、Chestek 氏 2024-10-01（当時の委員長）[*"IIRC the BSD-Clear license is not an OSI-approved license specifically because it is meant to withhold patent rights."*](rounds/2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt#L44-L45)、同じ日の Phipps 氏も同じ向き。**有利**: ACD は明示の特許の許諾を持ち、CC0 が特許を外した点との差（この冊の差の 1 本目）に決める側の方針の記録が付く。**逆側**: どれも「否む」ライセンスへの文で、許諾の広さを測る基準ではない。ACD の許諾は献呈者が持つか支配する請求項に限る（承認済みの許諾も同じ）。**もう 1 つの不利**: Berkus 氏 2024-09-11（AI への審査の適応のスレッド）はモデルの重みの条件が OSD に合うかについて [*"whether or not we'll need to argue out OSD interpretation in a new context."*](rounds/2024-09-license-review-ai-process-berkus-model-weights-osd-interpretation-observed.txt#L40-L41) と書き *"We usually do."* と続けた —— モデルと出力に届く ACD は、審査で OSD の読みを新しい文脈で論じさせうる（2024 年の 1 人の見通し。ACD は条件を課さないので、論じられるのは届く範囲で制限ではない）。
+
+### 2026-12-23 —— 著作権だけの許諾はモデルに足りないかもしれない（委員長・2024）と、OSD は上限を置かない（2025）（`review-readings-12.md` §1.587・採掘）
+
+Chestek 氏（委員長・2024-05-01・OSI の Discourse・Apple のサンプルコードのライセンスについて）[*"The grant of only a copyright license for an AI model may not be enough to assure all the necessary freedoms."*](rounds/2024-04-osi-discourse-apple-sample-code-license-observed.txt#L73-L73)、[*"So if the model is protectable by some other regime (contract, database rights, or perhaps newly created rights in models), a grant of a copyright license only isn't going to ensure that the model is fully available as required by an open source license."*](rounds/2024-04-osi-discourse-apple-sample-code-license-observed.txt#L75-L75)。Smith 氏（2025-03-04・委員長になる前）[*"The OSD defines the minimum conditions for a software license to be considered open source, but does not set the upper bound of where such a license could go (as long as that upper bound doesn't itself violate the OSD)."*](rounds/2025-03-osi-discourse-osaid-opinions-observed.txt#L19-L19)。**有利**: Chestek 氏が挙げた著作権の外の 3 つは、ACD-1.4 が字で扱う —— データベース権と後に生じる権利は §1.5 の Covered Rights（*"sui generis database rights, rights against unfair extraction, and any right of similar effect, whether or not presently known and whether or not presently subsisting"*）、契約は §5.2(b)（*"impose by contract, terms of service, acceptable-use policy"* … *"an obligation in respect of the Work"* をしない約束）。Smith 氏の文は、下限を越えて与える ACD の形がそれだけで OSD に反しないことを支える。**逆側**: 318/2 は委員長の時の所見（*"may not be enough"*）で、承認の基準の言明ではなく、そのライセンスは提出されていない。855/7 は OSAID の「開かれ具合」の文脈で、献呈型を論じたものではない。どちらの文も、著作権の外の権利まで手放すことが新しいライセンスに要る差になるか（B10 の必要の問い）は述べていない。
 
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
