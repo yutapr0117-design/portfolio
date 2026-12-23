@@ -1,0 +1,104 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 349/1, 349/2, 349/10, 349/11 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 349/1=2026-12-23T07:46:05Z, 349/2=2026-12-23T07:46:22Z, 349/10=2026-12-23T07:46:39Z, 349/11=2026-12-23T07:46:57Z
+Raw-SHA256: 349/1=3cee209e8d4d2b0c382ef6bf7e812e91f46ce044618eefdbcc3fc56b3e1e469d, 349/2=e339082dae7fe00f198b32d5972c8bf540f07c105d1aa73075d9b5c98b0ba1e7, 349/10=8c364adb69a25d78e42efe0b19bf152e6f33877565d28def69c0bb8a2c4efdbb, 349/11=34ece6d7673d15fd810dc330469b1952d18af9128c7c5c6c6d5a143aee4741df
+Messages: 4 posts selected by topic/post number.
+Senders: Stefano Maffulli (stefano), Stefano Zacchiroli (zack), jberkus (jberkus)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 349/1 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-05-18T15:48:55.273Z
+Version: 1 (updated 2024-05-18T15:49:49.505Z)
+Topic: Why and how to certify Open Source AI
+URL: https://discuss.opensource.org/t/why-and-how-to-certify-open-source-ai/349/1
+
+[quote="juliaferraioli, post:1, topic:347"]
+### Establish a certification process
+
+Establish a certification process (and certification mark) for AI systems looking to be called Open Source AI. This ensures that a defensible position can be reached when (not if) vendors continue to refer to their offerings as “Open Source AI”. This process complements the OSAID, but would need to launch at the same time as version 1.0.
+[/quote]
+
+This is important and deserves its own separate thread. The question of certification was raised also by @fontana in the thread https://discuss.opensource.org/t/is-the-definition-of-ai-system-by-the-oecd-too-broad/156/11?u=stefano. I think now we have more elements to continue that conversation.
+
+There are many questions that need to be answered and I'd like to hear what people think.
+
+* who exactly needs a certification that an AI system is Open Source AI?
+* who is going to use such certification? Is anyone of the groups deploying open foundation models today  thinking that they could use one? For what purpose?
+* who is going to consume the information carried by the certification, why and how?
+
+These are the first ones that pop to my mind.
+----- post 349/2 -----
+From: zack (Stefano Zacchiroli)
+Date: 2024-05-19T16:09:30.552Z
+Version: 1 (updated 2024-05-19T16:09:30.552Z)
+Topic: Why and how to certify Open Source AI
+URL: https://discuss.opensource.org/t/why-and-how-to-certify-open-source-ai/349/2
+
+Thanks for splitting the thread, it is indeed an important separate discussion.
+
+I think the need from "certifying" an AI system as OSAID compliant or not will emerge primarily from the following situation. The definition is not, and will never be, completely unambiguous. In OSAID 0.0.8 we have the "sufficiently", "substantially equivalent", etc. expressions mentioned in the parent post. Even with the proposed changes, we have "high quality equivalent synthetic dataset". And no matter how hard we try, there will always be margins for different interpretations.
+
+As soon as two parties will disagree on the OSAID compliance of a system, people will want a judge of sorts. For the OSD, OSI has been such a judge, via the license-review process. (Which was quantitatively easier to manage, because there were way fewer *licenses* than software products under such licenses. With OSAID we're potentially looking at one judgment call *per system*…)
+
+OSI will certainly be the first actor the community will turn to for such judgment calls.
+----- post 349/10 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-06-26T10:20:05.783Z
+Version: 1 (updated 2024-06-26T10:21:24.725Z)
+In-reply-to: 349/2
+Topic: Why and how to certify Open Source AI
+URL: https://discuss.opensource.org/t/why-and-how-to-certify-open-source-ai/349/10
+
+Let's put more thoughts in this thread since there were some news last week that may inform the conversation.
+
+[quote="zack, post:2, topic:349"]
+I think the need from “certifying” an AI system as OSAID compliant or not will emerge primarily from the following situation. The definition is not, and will never be, completely unambiguous.
+[/quote]
+
+The concept of "preferred form to make modifications" in the OSAID leaves some space to interpretation but so does the OSD and the Free Software Definition, both have been object of furious debates to interpret corner cases (if interested, read the debates that [CAL](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2019-December/004455.html) generated, spanning many months).
+
+In practice and for the examples we've seen so far, it's fairly easy to spot an Open Source AI by generalizing the examples of Pythia, OLMo, LLM360 and BigScience's models (if they change their licenses.)
+
+By looking at the results of the validation and @amcasari's [comment](https://discuss.opensource.org/t/initial-report-on-definition-validation/368/5?u=stefano) the issue is not much in the ambiguous terms on the Definition and understanding what the preferred form to make modifications is. The issue seems to be more in the Checklist below, and how difficult it is to find the required components for someone that is not the original developer.
+
+This problem is felt also by the Linux Foundation, which the Checklist is based on. 
+
+To address it, the LF released last week the MOF Tool https://mot.isitopen.ai/. This tool allows the original developers of AI systems to add links to the components of their systems and their licenses. @lf_matt_white can explain better how that works internally. This has the potential of becoming an industry standard, given the size of the LF.
+
+We already adapted the Model Openness Framework to the Open Source AI Definition, so I can imagine that the OSAID compliance could become an overlay of the MOF, displayed on the tool or somewhere else where it matters.
+
+Does anybody want to play with the MOF tool and the OSAID? I'm happy to provide support.
+
+But there could also be other frameworks (like [Mozilla's model](https://assets.mofoprod.net/network/documents/Towards_a_Framework_for_Openness_in_Foundation_Models.pdf)), too like @amcasari asked https://discuss.opensource.org/t/concerns-and-feedback-on-anchoring-on-the-model-openness-framework/393. 
+
+[quote="zack, post:2, topic:349"]
+As soon as two parties will disagree on the OSAID compliance of a system, people will want a judge of sorts.
+[/quote]
+
+That's to be expected but we don't know what the future of AI looks like... Today I can see one reason for a model to show compliance to the Open Source AI Definition:
+
+[quote="Mark, post:5, topic:349"]
+I think the issue of certification may also come up in relation to the EU AI Act. After all, this act puts legal weight on the term “open source” *and* provides open source systems with certain exemptions
+[/quote]
+
+This! One of the reason for OSI to start this process is exactly to be able to offer a reference for policy makers, one Definition supported by a large variety of interest groups and maintained by a neutral group. Hopefully we'll get one on time.
+
+On licenses:
+[quote="Alek_Tarkowski, post:6, topic:349"]
+The conversation on this forum has focused on issues related to systems and their compliance with OSAID. I think that all this points to the need to reach consensus on licenses themselves.
+[/quote]
+
+I tend to agree: the OSI License Committee hasn't been asked if they intend to start evaluating licenses for data and datasets, for documentation and ultimately terms/covenants/agreements/contracts for model parameters. We should ask them to do now... Anybody wants to open a separate thread?
+----- post 349/11 -----
+From: jberkus (jberkus)
+Date: 2024-07-11T22:58:28.723Z
+Version: 1 (updated 2024-07-11T22:58:28.723Z)
+Topic: Why and how to certify Open Source AI
+URL: https://discuss.opensource.org/t/why-and-how-to-certify-open-source-ai/349/11
+
+My real concern here is the required resources to certify systems.  We're talking about two orders of magnitude expansion of the labor requirement to certify something, or not.  As a parallel, I was involved in certifying systems for TPC benchmarks once upon a time, and that took 10-30 hours *per system*, and most of those were just 2-10 machines, not the kind of scale we're dealing with for LLMs.  We'd be talking about weeks of work for each system.
+
+This is not something we can do with a volunteer committee like License Review.

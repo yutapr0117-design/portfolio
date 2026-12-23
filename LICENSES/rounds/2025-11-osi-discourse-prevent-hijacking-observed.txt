@@ -1,0 +1,50 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1321/1, 1321/2 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1321/1=2026-12-23T07:49:16Z, 1321/2=2026-12-23T07:49:33Z
+Raw-SHA256: 1321/1=9025fad8399406f1cbb783a8b822b77a413fe869fdeaa63aac6f045b5e2170e0, 1321/2=d16d3da34f8e0e536424619b3cfc5ff0e8f319701223bb729c8ae66e57f41c95
+Messages: 2 posts selected by topic/post number.
+Senders: anon77243634, Nick Vidal (nick)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1321/1 -----
+From: anon77243634
+Date: 2025-11-07T10:13:15.677Z
+Version: 3 (updated 2025-11-07T13:44:30.484Z)
+Topic: Opensource Licensing: Prevent hijacking
+URL: https://discuss.opensource.org/t/opensource-licensing-prevent-hijacking/1321/1
+
+Hello everyone,
+
+I am using MIT for my foss projects, but I want to add a few things:
+
+* any fork should credit all of the contributors, and must not change authors of commits
+* forks must not leave the fork network if they dont add anything
+* forks outside of fork network must not use the original Repo name
+
+I want to add these terms to prevent people copying my Repo without forking, then changing the author of all commits and lastly claiming it is their work and using the original name. (Has happened to me)
+
+Is this possible, whilst still
+preserving the opensource principles?
+
+Thanks in advance!
+----- post 1321/2 -----
+From: nick (Nick Vidal)
+Date: 2025-11-07T13:52:46.861Z
+Version: 1 (updated 2025-11-07T13:52:46.861Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: Opensource Licensing: Prevent hijacking
+URL: https://discuss.opensource.org/t/opensource-licensing-prevent-hijacking/1321/2
+
+Hi @anon77243634, thank you for your questions.
+
+While I’m not a lawyer, I believe the only way to protect your project name (or Brand) would be through trademarks (not through Open Source licenses). 
+
+As for given credit to contributors (or attribution) this is very much aligned with Open Source principles.
+
+Since you are using the [MIT license](https://opensource.org/license/mit), you may add an attribution notice or a list of original contributors.
+
+A license like [Apache 2.0](https://opensource.org/license/apache-2-0) might be a better fit because it explicitly states that one must respect attribution (and trademarks, among other things).
+
+While I’m sympathetic to your frustration with people who copy your project and claim it as their own work (that’s definitely a no-no), please note that restricting distribution (or forks) of your project does not meet the [Open Source Definition](https://opensource.org/osd). So the solution is not to limit forking, but to ensure proper attribution and protect your project name via trademark.

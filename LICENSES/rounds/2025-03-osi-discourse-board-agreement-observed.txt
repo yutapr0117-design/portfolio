@@ -1,0 +1,56 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 856/1, 856/2, 856/3 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 856/1=2026-12-23T07:47:14Z, 856/2=2026-12-23T07:47:31Z, 856/3=2026-12-23T07:47:49Z
+Raw-SHA256: 856/1=cd84dd94823f50d9cd4da3955436d005540008bf13d7475d872707e17e20531b, 856/2=6c40486f7f146f110d1825e4430fca92815aebce2aa5f4cd6df9a3bbb07cdc54, 856/3=02572c26a4206bc837fde0a1ca5880d9c16cb6cfa7de0430421d0af7777bef24
+Messages: 3 posts selected by topic/post number.
+Senders: Thierry Carrez (ttx), Richard Fontana (fontana), Pamela Chestek (pchestek)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 856/1 -----
+From: ttx (Thierry Carrez)
+Date: 2025-03-03T10:33:15.572Z
+Version: 2 (updated 2025-03-04T09:04:13.128Z)
+Topic: What do you think of the Board Agreement?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-board-agreement/856/1
+
+Welcome all! Looking forward to working with you.
+
+Regarding @fontana's "four planks", I had two questions:
+
+- What do you think repealing the OSAID would achieve, beyond leaving even more free ground for Meta to run with their "open source AI" ads? If you think it is currently missing the mark, isn't evolving it a better strategy?
+
+- The idea that a functioning board should disagree in private but support the group-voted decisions in public (what you call the "code of silence") has been standard practice in a lot of non-profit boards I've been involved in. In a staff-driven organization, the board is there to provide oversight and strategic guidance to the organization staff. How is publicly complaining about voted decisions going to help the staff? How is that not going to hurt the organization you have a fiduciary duty to care for?
+----- post 856/2 -----
+From: fontana (Richard Fontana)
+Date: 2025-03-03T16:15:29.266Z
+Version: 1 (updated 2025-03-04T09:04:13.131Z)
+In-reply-to: 856/1
+Topic: What do you think of the Board Agreement?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-board-agreement/856/2
+
+> The idea that a functioning board should disagree in private but support the group-voted decisions in public (what you call the “code of silence”) has been standard practice in a lot of non-profit boards I’ve been involved in. In a staff-driven organization, the board is there to provide oversight and strategic guidance to the organization staff. How is publicly complaining about voted decisions going to help the staff? How is that not going to hurt the organization you have a fiduciary duty to care for?
+
+To be clear, the Platform calls for this provision to "be reformulated with less sweeping and more conventional language". I know you have more experience with nonprofit boards than I do, but based on my research and discussion with some people experienced specifically in FOSS nonprofits, I do not think the language used here is commonly found in board agreements. Part of the concern is that it is too vague and overbroad. 
+
+For example, suppose the OSI adopts another plank of the Platform, the long overdue adoption of a process for review of previously-approved licenses. The board agreement implies that board members cannot participate in this review other than possibly in an obstructionist way, because board members are self-barred from publicly admitting to the possibility that any past decision of the OSI board was in error. 
+
+It ought to be possible for a board member to publicly express respectful dissent as to some issue that has been decided by the board without that taking the form of "complaining". I don't see why the choice has to be between putting on a false show of public unanimity or resigning - and resignation over a policy disagreement itself has costs for the organization and its staff.  
+
+I refer readers to the [Platform](https://codeberg.org/OSI-Reform-Platform/platform#item-3-remove-code-of-silence-from-board-member-agreement) which provides a number of reasons for the call for a reformulation of this one element of the board member agreement.
+----- post 856/3 -----
+From: pchestek (Pamela Chestek)
+Date: 2025-03-03T16:54:02.366Z
+Version: 1 (updated 2025-03-04T09:04:13.133Z)
+In-reply-to: 856/2
+Topic: What do you think of the Board Agreement?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-board-agreement/856/3
+
+Richard,
+
+If your intention is to reformulate, then perhaps you should use less inflammatory language than "remove code of silence" as your plank. 
+
+You hypothetical is also not possible. The board agreement says "Disagree during Board deliberation but support publicly all Board decisions, especially those that do not have unanimous consent." There is no "Board decision" when discussion of licenses is occurring on license-review, so there is no "Board decision" to disagree with. If, however, you disagreed with the Board's vote on whether or not to approve a license, that is the point in time when you would have to refrain from publicly disagreeing with the Board decision. 
+
+I might also suggest that you assume good intent and compassion are behind everything the Board does. No one will try to "gotcha" on technicalities.

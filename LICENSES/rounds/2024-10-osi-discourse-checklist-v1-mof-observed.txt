@@ -1,0 +1,83 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 677/1, 677/3 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 677/1=2026-12-23T07:45:30Z, 677/3=2026-12-23T07:45:47Z
+Raw-SHA256: 677/1=33b96a83afdd663a42ae8ba4de281d5941a48caddaa2389334ede05056246341, 677/3=428e77effd422cadf180acd83e9dfb7402770ee4b57f123374579cfa004d95e2
+Messages: 2 posts selected by topic/post number.
+Senders: Stefano Maffulli (stefano)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 677/1 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-10-15T09:30:57.719Z
+Version: 2 (updated 2024-10-15T09:36:05.663Z)
+Topic: Moving the Checklist to v1.0, MOF and Mozilla' Framework
+URL: https://discuss.opensource.org/t/moving-the-checklist-to-v1-0-mof-and-mozilla-framework/677/1
+
+Following up to @amcasari's nudge https://discuss.opensource.org/t/concerns-and-feedback-on-anchoring-on-the-model-openness-framework/393/, we've been thinking how to integrate the Checklist with Mozilla's [Framework for Openness in Foundation Models](https://assets.mofoprod.net/network/documents/Towards_a_Framework_for_Openness_in_Foundation_Models.pdf) (Framework)
+
+This framework is in the same family of Linux Foundation's [Model Openness Framework (MOF)](http://isitopen.ai)[^1]. The MOF focuses on deep learning artifacts, and Mozilla's refers to "foundation models". It makes sense to start from these as they're the most prominent technologies in regulator's eyes.
+
+The Mozilla Framework is separated into two main areas: the *Tech Stack* and the *Attributes* of foundation models. The OSAID covers the Model Components of the tech stack and from the Attributes it covers Documentation and Licensing. The other pieces (infrastructure, product/ux, safeguards) are out of scope for the Open Source AI Definition.
+
+![|668x757.5016400123728](upload://c23hto1D7V8yzNj3q1kBCB4Llkn.jpeg)
+
+## The Model Components
+
+The Model Components uses the same structure of the OSAID to identify the three main artifacts of an AI system, except it uses the term Model Weights while the OSAID uses the term "Parameters."
+
+Reading the OSAID RC1, the components required to comply seem to be:
+
+* Code
+  * Data (pre)-processing code
+  * Inference code
+  * Training code
+  * Supporting libraries
+  * Model architecture
+* Datasets
+  * Basically all of them
+* Model weights
+  * Basically all of them
+
+The Framework doesn’t distinguish datasets based on their legal qualities, though, so we must look at the Attributes and Licensing boxes too.
+
+### The Attributes and Licensing
+
+If the datasets contain *Obtainable* and *Unshareable non-public* data, then the role of the elements in the Attributes Documentation becomes important to evaluate if one has the *preferred form to make modifications*: the content of the whole *Documentation* box needs to be detailed.
+
+How detailed? This is an area that will need to be clarified over time by practice.  Hopefully standards will be developed, just like the meaning of "preferred form to make modifications" to software evolved since the 80s. 
+
+Finally, the OSAID imposes Licensing requirements. All components need to be released with OSI-approved terms.
+
+## What’s the relationship between Framework for Openness and the Model Openness Framework?
+
+Both seem suitable frameworks to interpret the Open Source AI Definition. Maybe there is a way to adapt the Checklist to use terminology borrowed from both frameworks. Any volunteers?
+
+For reference, the list of components according to the MOF:
+![|997x598](upload://6Rn9WEEVEzoqFCaRm1IAk5bgLv1.png)
+
+[^1]: *If you thought of Life of Brian put a like here*
+----- post 677/3 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-10-17T09:40:15.426Z
+Version: 1 (updated 2024-10-17T09:40:15.426Z)
+In-reply-to: 677/2
+Topic: Moving the Checklist to v1.0, MOF and Mozilla' Framework
+URL: https://discuss.opensource.org/t/moving-the-checklist-to-v1-0-mof-and-mozilla-framework/677/3
+
+[quote="shujisado, post:2, topic:677"]
+I believe it’s time for OSI to provide some guidance on how to position open data licenses such as the Linux Foundation’s Community Data License Agreement (CDLA), ODC-By, and CC 4.0. Should they be treated as OSD-compliant licenses? Or should we encourage them to submit applications to the Open Data license review process for approval as OSI-approved licenses? I think we should start addressing this issue soon.
+[/quote]
+
+this is a very good point. There was a short [discussion on license-review](http://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-September/005510.html) and there seems to be consensus that the OSI should and can review those licenses/legal terms. I guess it's just a matter of starting with a trial run.
+
+[quote="shujisado, post:2, topic:677"]
+If we are going to create a checklist based on this, it would be a “Checklist for Foundation Models.” So, wouldn’t it be better to rename the checklist to “Foundation Model Checklist”?
+[/quote]
+
+You touch on an important point: the original plan was to have a general purpose Checklist to apply to any machine learning system. Something like a guidebook that deployers and users of AI could use to understand if a system provides the 'preferred form to make modifications.' I don't think we can have such general-purpose guidebook, not yet, at least.
+
+Correctly, @amcasari noticed that the MOF is really tied to the needs of the LF's GenAI & Data foundation, it's not a general purpose framework for all machine learning.
+
+I wonder if it makes sense to consider the checklist more like a "how to map OSAID to MOF" and "how to map OSAID to Mozilla Framework". Such document is going to serve the purpose of anchoring the principles stated in the OSAID to references that are used in practice, in a very practical manner. Also, that leaves open the door for further expansion of these "howto" to become more a general guidebook that we envisioned at the beginning. What do you think?

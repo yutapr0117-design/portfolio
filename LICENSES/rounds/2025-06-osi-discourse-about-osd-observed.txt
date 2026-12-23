@@ -1,0 +1,39 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1143/1, 1143/2 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1143/1=2026-12-23T07:49:51Z, 1143/2=2026-12-23T07:50:08Z
+Raw-SHA256: 1143/1=9bb57f6e381d03564fa55f0030e278f7b8d5f3c9eca963a885f5087a62b9e3bb, 1143/2=b4ad1c20d944a5ec8131769f0360ef51758af564c9a553dd6077fb56993810df
+Messages: 2 posts selected by topic/post number.
+Senders: Bruno Abad (Abad), Nick Vidal (nick)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1143/1 -----
+From: Abad (Bruno Abad)
+Date: 2025-06-04T14:33:54.232Z
+Version: 1 (updated 2025-06-04T14:33:54.232Z)
+Topic: About the open-source definition
+URL: https://discuss.opensource.org/t/about-the-open-source-definition/1143/1
+
+Hello, I am a student doing a research project about FOSS and I have a question regarding the definition of open-source that is on the official website (https://opensource.org/osd). In section 2."Source Code" it is stated that for a program to be considered open-source the source code must be publicly available. However, if a program is written in assembly for example, would it be impossible for it to be considered FOSS, given that it has no source code? Even if the developer publishes it under one of the approved licenses and thoroughly documents it. I imagine that is not the case, then, is assembly an exception to section 2, or is it considered "source code" perhaps?
+----- post 1143/2 -----
+From: nick (Nick Vidal)
+Date: 2025-06-04T17:12:12.922Z
+Version: 1 (updated 2025-06-04T17:12:37.464Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: About the open-source definition
+URL: https://discuss.opensource.org/t/about-the-open-source-definition/1143/2
+
+Hi @Abad, thank you for your great question!
+
+[quote="Abad, post:1, topic:1143"]
+In section 2 “Source Code” it is stated that for a program to be considered open-source the source code must be publicly available.
+[/quote]
+
+Section 2 also highlights that "the source code must be the preferred form in which a programmer would modify the program."
+
+If assembly is the preferred form to modify the program, then that qualifies as source code. It's perfectly possible that that might be the case, as assembly is a popular low-level language used to access the hardware directly.
+
+However, section 2 states "Deliberately obfuscated source code is not allowed. Intermediate forms such as the output of a preprocessor or translator are not allowed.'
+
+What that means is that a program that was initially developed using high-level language and converted to assembly to deliberately obfuscate its source code would not comply with Section 2 of the OSD, and thus would not be considered to be Open Source.
