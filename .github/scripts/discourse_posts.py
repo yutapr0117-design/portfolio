@@ -584,6 +584,25 @@ def self_test() -> int:
         except ValueError as e:
             if "取得の後に変わった" not in str(e):
                 bad.append(f"load_post: {e}")
+        # 題の写し (/t/<topic>.json) の照らし: 取得の後に変わった写しと、別の topic の写しを通さない (2026-12-23・採掘の対照 ——
+        #   load_post のこの照らしを外しても、前の自己検査は 38 passed のままだった)
+        (store / "318-2.md").write_bytes(raw)
+        tj, tr = store / "318.topic.json", store / "318.topic.retrieved"
+        tdata, trec = tj.read_bytes(), tr.read_text(encoding="utf-8")
+        other = json.dumps({**json.loads(tdata), "id": 319}).encode()
+        for label, data, rec in (
+                ("取得の後に変わった題の写し", tdata.replace(b"Early thoughts", b"Late thoughts"), trec),
+                ("別の topic の題の写し", other, json.dumps({**json.loads(trec), "sha256": hashlib.sha256(other).hexdigest()}))):
+            tj.write_bytes(data)
+            tr.write_text(rec, encoding="utf-8")
+            try:
+                load_post(store, 318, 2)
+                bad.append(f"load_post: {label}を通した")
+            except ValueError as e:
+                if "別の topic の写し" not in str(e):
+                    bad.append(f"load_post: {label}: {e}")
+        tj.write_bytes(tdata)
+        tr.write_text(trec, encoding="utf-8")
         users = {f"{HOST}/user_actions.json?username=nick&filter=4%2C5": json.dumps({"user_actions": [
             {"acting_username": "nick", "action_type": 5, "created_at": "2026-12-01T00:00:00Z", "topic_id": 9, "post_number": 3, "title": "Old"}]}).encode(),
             f"{HOST}/user_actions.json?username=LuisVilla&filter=4%2C5": 404}
@@ -607,8 +626,8 @@ def self_test() -> int:
             bad.append("watch: 既定で回した日に、外した 3 人の理由を出さない")
         if "⚠ 決める側の新しい投稿 1 本" not in out2.getvalue() or "Not nick" in out2.getvalue():
             bad.append("watch: 新しい投稿を 1 本だけ名指ししない (他人の投稿を数えた、または見落とした)")
-    own = [b for b in bad if not b.startswith("doctest ")]  # 下の 11 の照らし (doctest の失敗は doctest の数で数える)
-    print(f"discourse self-test: {tested.attempted - tested.failed + 11 - len(own)} passed" + (f" / failed: {bad}" if bad else ""))
+    own = [b for b in bad if not b.startswith("doctest ")]  # 下の 13 の照らし (doctest の失敗は doctest の数で数える)
+    print(f"discourse self-test: {tested.attempted - tested.failed + 13 - len(own)} passed" + (f" / failed: {bad}" if bad else ""))
     return 1 if bad else 0
 
 
