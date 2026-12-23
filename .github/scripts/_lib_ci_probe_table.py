@@ -85,7 +85,7 @@ def tools489(draft_version: str) -> tuple:
         (["measure_list_verbosity.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["measure_list_verbosity.py", "--self-test-density"], r"density self-test: 6 passed / 6"),
         (["_lib_sentence_occurrences.py", "--self-test"], r"self-test: [1-9]\d* passed"),
-        (["_lib_dossier.py", "--self-test-draft-quotes"], r"self-test: 119/119 draft quote checks passed"),
+        (["_lib_dossier.py", "--self-test-draft-quotes"], r"self-test: 121/121 draft quote checks passed"),
         (["checks_license_corpus.py", "--self-test-public-equivalent"], r"public-equivalent self-test: [1-9]\d* passed"),
         (["_lib_license_tables.py", "--self-test"], r"self-test: 14/14 table shape checks passed"),
         (["sync_stated_counts.py", "--self-test-inputs"], r"count input self-test: 19 passed / 19"),

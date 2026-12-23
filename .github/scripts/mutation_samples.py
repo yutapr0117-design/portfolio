@@ -109,6 +109,19 @@ _MUTATIONS_TAIL += [{
     "replace": "            if False:\n",
     "check": CHECK,
 }]
+
+_MUTATIONS_TAIL += [
+    {"name": "Check 489: 草案の歴史の読み (git cat-file --batch) で、commit に file が無いのを止め (RuntimeError) に変える —— 窓より前の commit の草案が無い日の照合が全部止まる (2026-12-23・機械層)。_lib_dossier.py --self-test-draft-quotes の「file absent at commit」で鳴る",
+     "file": ROOT / ".github" / "scripts" / "verify_dossier_attribution.py",
+     "find": 'if kind == "missing":\n            return ""',
+     "replace": 'if kind == "missing":\n            raise RuntimeError("missing")',
+     "check": CHECK},
+    {"name": "Check 489: 草案の歴史の読みで、commit そのものを読めない (無い・短い sha が曖昧) のを止めず、file が無い「無い」へ混ぜる —— 打ち間違えた commit の印を「その commit に引用が無い」と読む (2026-12-23・機械層)。_lib_dossier.py --self-test-draft-quotes の「unknown commit」で鳴る",
+     "file": ROOT / ".github" / "scripts" / "verify_dossier_attribution.py",
+     "find": 'if kind != "commit":',
+     "replace": 'if kind not in ("commit", "missing"):',
+     "check": CHECK},
+]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
             "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",
