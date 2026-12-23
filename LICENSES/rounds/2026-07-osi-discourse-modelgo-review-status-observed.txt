@@ -1,0 +1,35 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1441/1 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1441/1=2026-12-23T07:29:30Z
+Raw-SHA256: 1441/1=e90dfeccadb9c474ad10a27eb0a006daa047cc49897e7e816ec54f56c9d299ca
+Messages: 1 posts selected by topic/post number.
+Senders: Moming Duan (Moming)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1441/1 -----
+From: Moming (Moming Duan)
+Date: 2026-07-28T08:51:00.351Z
+Version: 1 (updated 2026-07-28T08:51:00.351Z)
+Topic: Question about the ModelGo license review status
+URL: https://discuss.opensource.org/t/question-about-the-modelgo-license-review-status/1441/1
+
+Hi everyone,
+
+I wanted to ask about the current status of the ModelGo license review. The latest resubmission thread is here:
+
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html
+
+
+Since then, I have sent a few follow-up emails asking whether there were still open concerns or any next steps, including on Jan 27, May 26, and most recently on July 26, 2026:
+
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-July/006124.html
+
+
+I have not seen any replies so far, so I wanted to check here in case the emails were missed, held for moderation, or possibly treated as spam. If they did reach the list normally, it would be helpful to know that too.
+
+I understand that license review can take time, especially for something new like model licensing. I also understand that the OSI community and review team are busy, and I really appreciate the feedback that has already been given. At the same time, the review has been quiet for quite a while, so I would be grateful for any update on whether MG0-2.0 and MG-BY-2.0 are still under review, and whether there are any remaining issues I should address.
+
+Thanks,
+Moming

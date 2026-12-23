@@ -1,0 +1,75 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 855/7, 855/12, 855/13, 855/14 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 855/7=2026-12-23T07:48:06Z, 855/12=2026-12-23T07:48:24Z, 855/13=2026-12-23T07:48:41Z, 855/14=2026-12-23T07:48:59Z
+Raw-SHA256: 855/7=71effb4fc73890ceb1ed3f93d7dfaf92f931170dde884aa5d81c73ba886bb0ce, 855/12=6bd1164cfc73175909ec781b1a5243e779b9f36e56fe60182ee1509be48e8552, 855/13=5e6b39f43bd5ee7f747288fdf54fa536f4a348743fa2d28a4663dda38bdd26a2, 855/14=dee65b329e74e83f89e742a0ed26e2e9d87707d474c5cddc508ea9048b946112
+Messages: 4 posts selected by topic/post number.
+Senders: McCoy Smith (McCoy_Smith), Stefano Zacchiroli (zack), Richard Fontana (fontana)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 855/7 -----
+From: McCoy_Smith (McCoy Smith)
+Date: 2025-03-04T15:55:09.306Z
+Version: 1 (updated 2025-03-04T15:55:09.306Z)
+In-reply-to: 855/6
+Topic: What do you think of the Open Source AI Definition?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-open-source-ai-definition/855/7
+
+I'm not sure I understand this framework. The OSD defines the minimum conditions for a software license to be considered open source, but does not set the upper bound of where such a license could go (as long as that upper bound doesn't itself violate the OSD). Thus, both Apache & GPL (and by extension LGPL) are OSD compliant, although GPL & LGPL are arguably more "open" than Apache. They all fit within the framework.
+If you want a more "open" AI, you can license it as such as long as it satisfies the OSAID, even if other licenses that also satisify the OSAID are less "open." So, you could have the "Apache AI" license and the "GPL AI" (or "LGPL AI") licenses coexist within the OSAID framework. You don't need to change the OSAID for that to happen.
+----- post 855/12 -----
+From: zack (Stefano Zacchiroli)
+Date: 2025-03-06T10:56:10.765Z
+Version: 1 (updated 2025-03-06T10:58:38.885Z)
+In-reply-to: 855/4
+Topic: What do you think of the Open Source AI Definition?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-open-source-ai-definition/855/12
+
+[quote="fontana, post:4, topic:855"]
+The best way to combat this with respect to regulators, in a world without the OSAID, is to fall back on the OSD and what the community has demonstrably understood open source to mean (with respect to licensing) for ~27 years, or more if we look beyond the “open source” label. Licenses with acceptable use policies, licenses that prohibit use by persons in the EU, licenses that require special licenses to be agreed for certain categories of users – these are not open source licenses, therefore obviously the stuff they cover can’t be called open source.
+[/quote]
+
+Just to make sure I'm understanding this correctly: in a world where OSAID does not exist, OSI could have said to the EU that Llama models are not open source because the license on their weights is not OSD-compliant, correct? (I agree with this.)
+
+But it also means that people would have been able to call "open source" models that have a OSD-compliant license *on their weights*, but at the same time have neither an open training dataset available (something that OSAID allows, to some extent) nor open training pipeline, inference code, etc. (something that OSAID forbids). Still correct?
+
+To be clear: it is a fair policy position, but it has *both* advantages and disadvantages for user freedoms into the AI space w.r.t. the status quo. (Assuming that policy regulators are going to take OSAID as "the" definition of open source AI, which is also unsettled yet.)
+----- post 855/13 -----
+From: fontana (Richard Fontana)
+Date: 2025-03-06T15:18:33.807Z
+Version: 1 (updated 2025-03-06T15:18:33.807Z)
+In-reply-to: 855/12
+Topic: What do you think of the Open Source AI Definition?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-open-source-ai-definition/855/13
+
+[quote="zack, post:12, topic:855"]
+Just to make sure I’m understanding this correctly: in a world where OSAID does not exist, OSI could have said to the EU that Llama models are not open source because the license on their weights is not OSD-compliant, correct? (I agree with this.)
+[/quote]
+
+Yes. "Whatever "open source AI" means, we *know* at least it can't mean using one of these licenses that clearly violates OSD 5/6."  
+
+[quote="zack, post:12, topic:855"]
+But it also means that people would have been able to call “open source” models that have a OSD-compliant license *on their weights*, but at the same time have neither an open training dataset available (something that OSAID allows, to some extent) nor open training pipeline, inference code, etc. (something that OSAID forbids). Still correct?
+[/quote]
+
+Well they are already able to call all sorts of models under all sorts of licensing terms and having all sorts of distribution characteristics "open source", because they've been doing this without regard to the OSI or the existence of the OSAID. As far as I can tell, OSI hasn't been publicly criticizing the pattern you refer to (to oversimplify, because there's actually quite a range of behavior here, the "open weights" use of "open source"). 
+
+I must take issue however with your suggestion that the OSAID forbids the lack of an "open training pipeline" etc. because one of my major criticisms of the OSAID is that it is quite unclear or muddled on this point and it is also not clear that the handful of models it suggests are *possibly* compliant with the OSD actually do meet the OSAID's requirements under what I assume is the intended reading.
+----- post 855/14 -----
+From: zack (Stefano Zacchiroli)
+Date: 2025-03-06T16:27:02.289Z
+Version: 1 (updated 2025-03-06T16:28:25.970Z)
+In-reply-to: 855/13
+Topic: What do you think of the Open Source AI Definition?
+URL: https://discuss.opensource.org/t/what-do-you-think-of-the-open-source-ai-definition/855/14
+
+[quote="fontana, post:13, topic:855"]
+I must take issue however with your suggestion that the OSAID forbids the lack of an “open training pipeline” etc. because one of my major criticisms of the OSAID is that it is quite unclear or muddled on this point and it is also not clear that the handful of models it suggests are *possibly* compliant with the OSD actually do meet the OSAID’s requirements under what I assume is the intended reading.
+[/quote]
+
+OK, fair. (About those possibly compliant models, my take is that we'll see how their review will pan out, pretty much as it happened on license-discuss over many decades for OSD and possibly compliant licenses. But I'd like to stress a more important point below.)
+
+Without OSAID (notwithstanding all its flaws), people would be able to call "open source"—*with OSI approval*—AI models that *only* distribute weights and inference code, provided that they are available under an OSD-compliant license. That means that it would be possible to distribute "open source" models without releasing training datasets, which was one of the main reasons to criticize OSAID by many (myself included). 
+
+Am I reading correctly that your position is that such a situation would have been preferable to the status quo? (My anticipated apologies if not.)

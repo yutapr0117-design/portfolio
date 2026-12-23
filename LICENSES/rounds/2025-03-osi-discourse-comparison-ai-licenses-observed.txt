@@ -1,0 +1,97 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 921/1, 921/2, 921/3, 921/4, 921/5, 921/6, 921/7, 921/8 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 921/1=2026-12-23T07:27:11Z, 921/2=2026-12-23T07:27:29Z, 921/3=2026-12-23T07:27:46Z, 921/4=2026-12-23T07:28:03Z, 921/5=2026-12-23T07:28:21Z, 921/6=2026-12-23T07:28:38Z, 921/7=2026-12-23T07:28:55Z, 921/8=2026-12-23T07:29:13Z
+Raw-SHA256: 921/1=dde9506145331ddc9179e6099384d4b18f67cd8f8e6b49b3611c60ad3366855e, 921/2=ae460d9de4da8bbcaf96b0846ff610d5ee2c705fb02f5e83045239314a52da49, 921/3=908d484011646fb5b3acd0ae151c3f143586e05db2d291d5c9d0007e2c31fed3, 921/4=9d78c32dd0a5b9c807a65d315d8b51b990bc4fdacf47ee44c6bbc3b0c9e9ab9c, 921/5=e023f0921cedf42624ede86a8fc993408f216f30b3d3a1b990348b471f403040, 921/6=96d251df675fe921a815de9e41d266f3cae23db365050403de903910969b75e7, 921/7=50621eddf914ca6492e97700df0d64bf6f56254095994a78d684104893c3ecf8, 921/8=e9041e2d50fe5fa23f143d54d93c587dd8342c74abb174f773f5e1a8987026e5
+Messages: 8 posts selected by topic/post number.
+Senders: Ron Herardian (rherardi), Nick Vidal (nick), McCoy Smith (McCoy_Smith), Stefano Maffulli (stefano)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 921/1 -----
+From: rherardi (Ron Herardian)
+Date: 2025-03-14T17:02:51.499Z
+Version: 2 (updated 2025-03-17T10:22:51.245Z)
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/1
+
+For each open source AI license evaluated by OSI, which license criteria were either met or not met? How do licenses evaluated so far compare?
+
+For context, the Linux Foundation Model Openness Tool (https://isitopen.ai/) indicates what model components are open or not open.
+
+Is there a point-by-point way to to understand how open source AI licenses compare based on OSI's criteria?
+----- post 921/2 -----
+From: nick (Nick Vidal)
+Date: 2025-03-14T18:07:42.994Z
+Version: 3 (updated 2025-03-14T18:31:26.583Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/2
+
+While there are some discussions about new licenses being created specifically for Open Source AI, the OSAID provides a [checklist](https://opensource.org/ai/checklist) to identify what components are required to exercise the basic freedoms of Open Source AI.
+
+Each required component should either be made available under an already existing [OSI-Approved license](https://opensource.org/licenses) or an OSI-Approved term. [OSI-Approved term](https://opensource.org/ai/faq#why-will-parameters-be-available-under-osi-approved-terms-but-the-code-will-be-under-osi-approved-licenses-are-you-going-to-allow-restrictions-on-the-terms-for-models) means that the OSI will review licenses and agreements to ensure that all materials are available under terms that conform with the [Open Source Definition](https://opensource.org/osd).
+----- post 921/3 -----
+From: rherardi (Ron Herardian)
+Date: 2025-03-14T19:41:02.739Z
+Version: 1 (updated 2025-03-14T19:41:02.739Z)
+In-reply-to: 921/2
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/3
+
+Thanks for the links Nick. Is there a detailed breakdown of each license evaluation, e.g., findings or deliberations leading up to approval decisions?
+----- post 921/4 -----
+From: nick (Nick Vidal)
+Date: 2025-03-14T20:02:47.430Z
+Version: 1 (updated 2025-03-14T20:03:15.592Z)
+Role-at-retrieval: staff, moderator, admin
+In-reply-to: 921/3
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/4
+
+As of now, new licenses and terms are being evaluated following the standard [OSI License Review Process](https://opensource.org/licenses/review-process).
+----- post 921/5 -----
+From: rherardi (Ron Herardian)
+Date: 2025-03-15T01:25:54.868Z
+Version: 1 (updated 2025-03-15T01:25:54.868Z)
+In-reply-to: 921/4
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/5
+
+Thanks Nick. It sounds like specific details of each license evaluation, including evaluation of licenses that were not approved, are not available. Is that correct?
+----- post 921/6 -----
+From: McCoy_Smith (McCoy Smith)
+Date: 2025-03-15T16:00:01.645Z
+Version: 1 (updated 2025-03-15T16:00:01.645Z)
+In-reply-to: 921/5
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/6
+
+Everything that is submitted for approval, whether approved or not, can be seen in the archives (which unfortunately aren't indexed by license).
+https://lists.opensource.org/pipermail/license-review_lists.opensource.org/
+I think the issue is that because the OSAID is so new, there might be only one license ever submitted for approval against it.
+----- post 921/7 -----
+From: stefano (Stefano Maffulli)
+Date: 2025-03-17T10:22:32.645Z
+Version: 1 (updated 2025-03-17T10:22:32.645Z)
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/7
+
+[quote="rherardi, post:1, topic:921"]
+For context, the Linux Foundation Model Openness Tool (https://isitopen.ai/) indicates what model components are open or not open.
+[/quote]
+
+I'm confused: You asked about licenses but mentioned the MOT for context. The MOT is a tool to *for evaluating and classifying the completeness and openness of machine learning models*. They don't evaluate licenses.
+
+Can you please clarify what you're trying to achieve? Maybe describing your use case may help us offer more precise suggestions.
+----- post 921/8 -----
+From: nick (Nick Vidal)
+Date: 2025-03-17T14:38:56.400Z
+Version: 1 (updated 2025-03-17T14:38:56.400Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: Comparison of open source AI licenses
+URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/8
+
+I found this [presentation](https://static.sched.com/hosted_files/lfms24/a3/2024%20Legal%20Summit%20-%20MOF%20%26%20OpenMDW.pdf?_gl=1*isf2xo*_gcl_au*Njg4MDI0MzAzLjE3NDIyMjExOTU.*FPAU*Njg4MDI0MzAzLjE3NDIyMjExOTU.) from @lf_matt_white which does present a comparison of 4 licenses (MIT, Apache 2.0, OpenRAIL-M, and OpenMDW) and how well they are suited for Open Source AI.
+
+![Screenshot from 2025-03-17 11-38-15|690x384](upload://v0t91bRWSaPTZbfx4NagIRkp5pP.png)

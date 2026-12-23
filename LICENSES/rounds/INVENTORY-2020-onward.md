@@ -79,6 +79,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Piana 氏の 1 通・出力を支配する条件は著作権の届く所を越えて行き過ぎ・2025-05-16）** | `2025-05-license-review-modelgo-revised-piana-output-control-overreaching-observed.txt` |
 | 2025-05 | `license-review` | **観測（改訂 ModelGo から Chestek 氏の 1 通・米国法は契約の成立を寛く認めうる・2025-05-18）** | `2025-05-license-review-modelgo-revised-chestek-us-law-generous-contract-formation-observed.txt` |
 | 2025-05 | `license-review` | **観測（ModelGo の審査から 1 通・Smith 氏 2025-05-14・特許の主張による終了が広すぎるか）** | `2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt` |
+| 2025-06 | `discuss.opensource.org` | **観測（Discourse 1151・1152・Vidal 氏 2025-06-09・リストの月次の要約を AI で作る試み）** | `2025-06-osi-discourse-ai-generated-list-summaries-observed.txt` |
+| 2025-06 | `discuss.opensource.org` | **観測（Discourse 1143 の全 2 投稿・Vidal 氏 2025-06-04・OSD 2 の preferred form と中間形）** | `2025-06-osi-discourse-about-osd-observed.txt` |
 | 2023-11〜2024-01 | `license-review` | **観測（Blue Oak の審査から承認の告知まで・6 通）** | `2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` |
 | 2023-11 | `license-discuss` | **観測（license-discuss 2023-11 から 1 通・Moderators）** | `2023-11-license-discuss-moderators-conduct-reminder-official-positions-observed.txt` |
 | 2023-11 | `license-review` | **観測（Zeppelin・Chestek 氏 2023-11-06・contributions を使って定めない）** | `2023-11-license-review-zeppelin-chestek-contributions-not-defined-observed.txt` |
@@ -285,6 +287,9 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-03 | `license-review` | **観測（MGB 1.0 から Phipps 氏の 1 通・変えた所を簡潔に示してほしい・2025-03-03）** | `2025-03-license-review-mgb-phipps-concisely-highlight-changes-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 から Chestek 氏の 1 通・言わなくても真であることを言う値が分からない・2025-03-06）** | `2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt` |
 | 2025-03 | `license-review` | **観測（MGB 1.0 から Berkus 氏の 1 通・新しいライセンスを汎用で再利用できる形へ導く・2025-03-13）** | `2025-03-license-review-mgb-berkus-guide-toward-generic-reusable-observed.txt` |
+| 2025-03 | `discuss.opensource.org` | **観測（Discourse 921 の全 8 投稿・Vidal 氏・Smith 氏 2025-03-14〜17・AI の新しい許諾も通常の審査で評価する）** | `2025-03-osi-discourse-comparison-ai-licenses-observed.txt` |
+| 2025-03 | `discuss.opensource.org` | **観測（Discourse 856 の 1〜3・Fontana 氏・Chestek 氏 2025-03-03・license-review の議論は理事会の決定ではない）** | `2025-03-osi-discourse-board-agreement-observed.txt` |
+| 2025-03 | `discuss.opensource.org` | **観測（Discourse 855 から 4 投稿・Smith 氏・Zacchiroli 氏・Fontana 氏 2025-03-04〜06・OSD は下限で上限ではない）** | `2025-03-osi-discourse-osaid-opinions-observed.txt` |
 | 2022-07 | Fedora legal list / LWN / BleepingComputer / Fedora のデータ | **観測（CC0 をコードから外した判断と、いまのデータ）** | 最初の 1 通は取得できず、LWN と BleepingComputer の引用で置いた。`2022-07-fedora-legal-cc0-classification-observed.txt` |
 | 2022-09 | `license-discuss` | **観測（license-discuss 2022-09 から Chestek 氏の 1 通・通知の保持の義務は契約上・1202 条は知って行う除去だけ）** | `2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt` |
 | 2022-09 | `license-discuss` | **観測（LinShare の帰属の通知の議論から 1 通・Chestek 氏 2022-09-22・字面で適合しない条は強制できなくても承認しない）** | `2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt` |
@@ -428,6 +433,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-discuss` | **観測（license-discuss 2025-10 の PUWL から 1 通・Chestek 氏 2025-10-06 14:09・fullest extent の句は冗長）** | `2025-10-license-discuss-puwl-chestek-fullest-extent-surplusage-observed.txt` |
 | 2025-11 | `license-discuss` | **観測（TERO-GL から Smith 氏の 1 通・特許の明示の否定と OSD 1・7）** | `2025-11-license-discuss-tero-gl-smith-denies-patent-rights-osd-1-7-observed.txt` |
 | 2025-11 | `license-discuss` | **観測（TERO-GL から Phipps 氏の 1 通・許諾者との関係を避けられないなら open source でない・2025-11-06）** | `2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt` |
+| 2025-11 | `discuss.opensource.org` | **観測（Discourse 1321 の全 2 投稿・Vidal 氏 2025-11-07・名は商標で守る・配布の制限は OSD に合わない）** | `2025-11-osi-discourse-prevent-hijacking-observed.txt` |
 | 2025-10 | `license-review` | **観測（Orivex OSN-1.0 の審査から Chestek 氏の 1 通・拘束しない節と特許の語）** | `2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（PUWL の議論から 1 通・Chestek 氏 2025-10-16・ChatGPT の文の目的は何か）** | `2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（PUWL の草案から 4 通・人格権は放棄＋不行使の約束＋虚偽の著者表示の除外＋可分、特許の許諾は CC0 との違い）** | `2025-10-license-discuss-puwl-moral-rights-observed.txt` |
@@ -443,6 +449,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-06 | `license-review` | **観測（Linkumori から Piana 氏の 1 通・誰の何か、理論上の試みか実際に使われるか・2026-06-17）** | `2026-06-license-review-linkumori-piana-who-and-is-it-used-observed.txt` |
 | 2026-06 | `license-discuss` | **観測（Linkumori・Chestek 氏 2026-06-21・Apache の owner を holder に変えた理由と、非独占の被許諾者は holder か）** | `2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt` |
 | 2026-06 | `license-discuss` | **観測（Linkumori・Fontana 氏 2026-06-22・copyright holder は owner と同義の広く使われる語）** | `2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt` |
+| 2026-07 | `discuss.opensource.org` | **観測（Discourse 1441・ModelGo の提出者 Duan 氏 2026-07-28・リストの催促 3 回に返事が無いと尋ねた・返信 0）** | `2026-07-osi-discourse-modelgo-review-status-observed.txt` |
 | 2020-08-04 | `license-review`（観測）| **委員会の MIT-0 の勧告と Rationale Document → 観測保存** | *"this is not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"*。理事会はこの勧告どおり承認した（`board-decisions.md` §2d）|
 | 2020-08 | `license-discuss` | **観測（Brasseur 氏・SPDX と OSI の手続きは並行・1 通・2020-08-25）** | `2020-08-license-discuss-license-review-process-brasseur-spdx-parallel-observed.txt` |
 | 2020-08 | `license-discuss` | **観測（Smith 氏の 1 通・提出者と法的な審査の人に実名を・2020-08-25）** | `2020-08-license-discuss-license-review-process-smith-name-legal-reviewer-observed.txt` |
@@ -492,10 +499,14 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-09 | `license-review` | **観測（OSPL の委員会の勧告と理由書 1 通・unacceptably difficult to apply）** | `2024-09-license-review-ospl-committee-rationale-difficult-to-apply-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（OSD6 の問いから Perens 氏の 1 通・承認済みを選び商標は別の文書へ・2024-10-05）** | `2024-10-license-discuss-osd6-perens-trademark-policy-separate-document-observed.txt` |
 | 2024-10 | `license-discuss` | **観測（chewkeanho の事前の議論から Chestek 氏の 1 通・BSD-Clear は特許を留保するので承認されていない・2024-10-01）** | `2024-10-license-discuss-chewkeanho-chestek-bsd-clear-withholds-patent-observed.txt` |
+| 2024-10 | `discuss.opensource.org` | **観測（Discourse 638 から 8 投稿・Maffulli 氏・Vidal 氏 2024-10-07〜08・開示した AI の出力の投稿への応答）** | `2024-10-osi-discourse-documentation-autogenerated-observed.txt` |
+| 2024-10 | `discuss.opensource.org` | **観測（Discourse 677 から 2 投稿・Maffulli 氏 2024-10-17・データの許諾も審査できるという合意）** | `2024-10-osi-discourse-checklist-v1-mof-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Blue Oak についての Perens 氏の 1 通・法律家の新しい permissive も採用されず承認済みの数を増やしただけ）** | `2024-03-license-discuss-blue-oak-reinvention-observed.txt` |
 | 2024-07 | `license-review` | **観測（2024-07〜09 の `license-review` から 2 通・承認が今要るかの問いと、正式な提出）** | `2024-07-license-review-cddl-11-chestek-current-need-observed.txt` |
 | 2024-08 | `license-discuss` | **観測（Fontana 氏の 1 通・OSI は識別子ではなくライセンスを承認する）** | `2024-08-license-discuss-gplv2-spdx-fontana-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Ombredanne 氏の 1 通・本文の URL は古びた、本文は直さず SPDX の札を使え）** | `2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt` |
+| 2024-04 | `discuss.opensource.org` | **観測（Discourse 318 の全 3 投稿・Chestek 氏 2024-05-01・著作権だけの許諾はモデルに足りないかもしれない）** | `2024-04-osi-discourse-apple-sample-code-license-observed.txt` |
+| 2024-05 | `discuss.opensource.org` | **観測（Discourse 349 から 4 投稿・Maffulli 氏・Zacchiroli 氏・Berkus 氏 2024-05〜07・審査する側としての OSI と委員会の範囲）** | `2024-05-osi-discourse-certify-open-source-ai-observed.txt` |
 | 2026-11-07 | 一次資料（OSI のサイト）| **記事 *Public Domain Is Not Open Source*（2017-07-28・署名 OSI Policy Team）→ スナップショット** | *"A solution would be"*、放棄できる法域では放棄し、できない法域のために許諾を与える形。CC0 が止まった理由は特許の議論だと述べ、結びは MIT を勧める（`board-decisions.md` §2f）|
 | 2026-11-07 | 一次資料（OSI のサイト）| **McCoy Smith 氏の記事 *Patents and Open Source*（2025-12-04）→ スナップショット** | *"(with or without defensive termination provisions)"* と、CC0 の特許の除外への懸念を述べる。同じ記事は Apache-2.0 の防御的終了を肯定する |
 | 2026-03〜04 | `license-review` | **観測（2 つの提出への最初の返信 2 通・元のライセンスとの差、使う（使うと表明する）プロジェクト、手順の項目、何を達成したいか）** | `2026-03-to-04-license-review-first-questions-observed.txt` |

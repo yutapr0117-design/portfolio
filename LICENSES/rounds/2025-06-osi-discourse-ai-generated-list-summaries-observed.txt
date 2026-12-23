@@ -1,0 +1,182 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 1151/1, 1152/1 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 1151/1=2026-12-23T07:29:47Z, 1152/1=2026-12-23T07:30:05Z
+Raw-SHA256: 1151/1=e29ca78c7fea3aebe7b95f9941a7c21073bb79c91f3af549ceedda8e9c7ef5d4, 1152/1=ec82fe4e3f51e66b491771619bd7314e9fba9c6767f714c5b6c8573f06e74488
+Messages: 2 posts selected by topic/post number.
+Senders: Nick Vidal (nick)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 1151/1 -----
+From: nick (Nick Vidal)
+Date: 2025-06-09T20:13:33.515Z
+Version: 1 (updated 2025-06-09T20:13:33.515Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: May 2025 license-review summary
+URL: https://discuss.opensource.org/t/may-2025-license-review-summary/1151/1
+
+Hi everyone,
+
+We are experimenting with providing a summary of both [license-review](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org) and [license-discuss](https://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org) mailing lists using AI.
+
+Here is a summary of the [May 2025](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-May/thread.html) discussions on the OSI **license-review** mailing list:
+
+---
+
+### 1. CDDL 1.1 Proposed as Legacy License
+
+Submitted by: Brian Warner (Fidelity Investments)
+Summary:
+
+* Brian proposed adding Common Development and Distribution License (CDDL) 1.1 to OSI’s legacy licenses list.
+
+* It is largely identical to CDDL 1.0 with minor changes:
+
+  * Oracle named as the license steward instead of Sun.
+
+  * Adds section 6.3, adjusting the patent clause around pre-litigation settlements.
+
+  * Removes "LOST PROFITS" from limitation of liability.
+
+  * Adds California venue choice for legal disputes.
+* Motivation: Completeness and historic use in Java projects.
+
+* Fedora and SPDX already track this version.
+
+---
+
+### 2. WordNet License Legacy Status Discussion
+
+Discussion Between: McCoy Smith and Josh Berkus
+Summary:
+
+* McCoy argued the WordNet license imposes obligations even on internal use, violating “Freedom Zero.”
+
+* Josh questioned whether requiring license inclusion for internal distribution truly violates Freedom Zero.
+
+* McCoy responded that even small impositions on internal use may violate that principle, though interpretations vary.
+
+---
+
+### 3. The Better Attribution License (BAL)
+
+Submitted by: Lucy Ada Randall
+Summary:
+
+* A simple, copyleft license meant to preserve attribution in cases where version control is not available.
+
+* Based loosely on the Artistic License.
+
+* Allows free modification and redistribution but requires source and metadata availability, and attribution.
+
+Responses:
+
+* Josh Berkus thanked Lucy and linked to prior discussion.
+
+* McCoy Smith critiqued:
+
+  * Ambiguity in terms like “undue hassle” and “self-perceived optimizations.”
+
+  * The requirement to distribute both original and modified source.
+
+  * Lack of clarity about its necessity over existing licenses.
+
+  * Unclear if it meets submission criteria.
+
+---
+
+### 4. ModelGo Licenses (Zero, Attribution, Attribution-OpenSource)
+
+Submitted by: Moming Duan
+Context:
+A suite of model-specific licenses aimed at addressing gaps in current licensing for AI models.
+
+Licenses Submitted:
+
+* ModelGo Zero License (MG0-2.0): Very permissive, only requires keeping the license attached.
+
+* ModelGo Attribution License (MG-BY-2.0): Adds attribution requirement.
+
+* ModelGo Attribution-OpenSource License (MG-BY-OS-2.0): Adds obligation to release source code.
+
+Rationale:
+
+* Existing licenses (e.g., Apache 2.0, CC licenses, OpenRAIL, Meta’s licenses) do not adequately address model-specific use cases such as distillation, remote access, and knowledge transfer.
+
+* Aims to provide clarity and enforceability for model distribution and reuse.
+
+Feedback:
+
+* Carlo Piana: Still sees conflict with OSD regarding restrictions on use/output.
+
+* McCoy Smith:
+
+  * Concerned the term "Zero" is misleading if conditions (e.g., license retention) apply.
+
+  * Criticized narrow license grant language that omits full U.S. and international IP rights.
+
+  * Warned that the patent termination clause may be too broad and deter adoption.
+
+---
+----- post 1152/1 -----
+From: nick (Nick Vidal)
+Date: 2025-06-09T20:15:19.197Z
+Version: 1 (updated 2025-06-09T20:15:19.197Z)
+Role-at-retrieval: staff, moderator, admin
+Topic: May 2025 license-discuss summary
+URL: https://discuss.opensource.org/t/may-2025-license-discuss-summary/1152/1
+
+Hi everyone,
+
+We are experimenting with providing a summary of both [license-review](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org) and [license-discuss](https://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org) mailing lists using AI.
+
+Here is a summary of the [May 2025](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2025-May/thread.html) discussion on the OSI **License-Discuss** mailing list regarding the Privative-Friendly Source-Shared License (PFSSL) v1.0:
+
+---
+
+### 1. License Submission
+
+* Rafael Senties Martinelli submitted the PFSSL v1.0 for OSI review and approval.
+
+* The PFSSL aims to be a middle ground between permissive licenses (like MIT/BSD) and strong copyleft licenses (like LGPL/AGPL).
+
+* Key goals:
+
+  * Compatibility with proprietary software (i.e., non-infective).
+
+  * Requires source code availability, clear attribution, and network-use provisions.
+* No projects currently use the license, but Rafael plans to apply it to his own software.
+
+### 2. License Structure and Clauses
+
+* The full license text was included, emphasizing:
+
+  * Linking with both open and closed-source software is allowed.
+
+  * Mandatory source code disclosure when distributing modified versions or deploying the software over a network.
+
+  * Header file use in proprietary software is allowed, except for logic-heavy code.
+
+  * Strong requirements for attribution, modification notices, and differentiation between original and modified versions.
+
+  * Includes a fallback mechanism for source availability if the original distribution location becomes unavailable.
+
+  * Integrity clause forbids modifying the license text itself.
+
+### 3. Community Feedback
+
+* Kevin P. Fleming advised Rafael to follow OSI's formal license-review process, which includes:
+
+  * Sending the request to the correct mailing list (license-review).
+
+  * Explaining the legal gap PFSSL fills.
+
+  * Comparing it with existing OSI-approved licenses.
+
+  * Disclosing whether it was reviewed or drafted by legal counsel.
+* Josh Berkus asked whether the license was based on existing license texts, noting similarities. Rafael responded that while the PFSSL is not a derivative of any specific license, it draws inspiration from MIT, MPL, GPL, and Apache, aiming for clarity and accessibility.
+
+---
+Conclusion:
+The PFSSL v1.0 sparked initial interest but did not proceed far in the approval process due to missing procedural requirements. The OSI community emphasized the need for formal comparative analysis and clarity on legal authorship before the license could be seriously considered.
