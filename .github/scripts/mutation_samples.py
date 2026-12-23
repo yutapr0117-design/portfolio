@@ -511,6 +511,13 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL += [
+    {"name": "Check 489: probe_draft_scanners が一時の木へ写す一覧を 4 つの根だけへ戻す —— scan_draft_ambiguity が読み込みの時に import する _lib_ambiguity_types.py を写さず、一時の木で import に失敗する (2026-12-23・機械層: 型 (k) を分けたときに踏んだ)。489 の probe_draft_scanners.py の行で鳴る",
+     "file": ROOT / ".github" / "scripts" / "probe_draft_scanners.py",
+     "find": "for name in sorted(load_time_closure(roots, source)):",
+     "replace": "for name in sorted(roots):",
+     "check": CHECK},
+]
 _MUTATIONS_TAIL.append({
     "name": "Check 471n: 行き先の §N.M を 1.6 草案の条の集合に当てなくする —— 草案の条の番号が動いた後に、議題 140 の表の行き先が古いまま"
             "緑で残る形 (2026-12-21・機械層 b4c023)。doctest の「§1.11 が 1.6 草案に無い」の例が外れて 471n が鳴る。表の file は版の名を"

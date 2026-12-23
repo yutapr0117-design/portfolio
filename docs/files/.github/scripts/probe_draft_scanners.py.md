@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/probe_draft_scanners.py
 audience: ai, human, 監査人
-last-updated: 2026-11-30
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/scan_draft_terms.py / .github/scripts/scan_draft_ambiguity.py / .github/scripts/moved_clauses.py
 ---
 
@@ -31,3 +31,6 @@ terms は辞書順の最初の未凍結草案、ambiguity は凍結 pointer も�
 
 - 後任: 別の草案を読む場合は本文のパスを明示する。版やファイルの長さから自動選択しない。
 - 監査人: 失敗時に候補表が出ず、標準エラーへ診断が出ることも検査している。
+
+- 2026-12-23（機械層）: 一時の木へ写す一覧を、4 つの根の名の一覧から、`_lib_load_imports.load_time_closure` の閉包（根と、それらが読み込みの時に import する局所の lib）に替えた。scan_draft_ambiguity の型 (k) を `_lib_ambiguity_types.py` へ分けた直後、名の一覧が lib を持たず、一時の木で import に失敗した（Traceback）。閉包は在らない根を黙って落とすので、根が在ることを先に確かめる。根だけへ戻す mutation を Check 489 の名で登録した。
+- 2026-12-23（同じ日・機械層）: 失敗の文に子の Traceback が在るときは、最後の行（例外）だけを出す。丸ごと出すと Check 489 の RED の文に `Traceback (most recent call last)` が載り、mutation_probe が正しい RED を CRASHED と数えた（写す一覧を根だけへ戻す mutation で踏んだ）。いまの失敗の文は `output="Traceback … ModuleNotFoundError: No module named '_lib_ambiguity_types'"` の形で、原因の lib を名指す。
