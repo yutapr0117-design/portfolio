@@ -1,0 +1,10 @@
+{
+  "id": "E096",
+  "section": "9.3",
+  "question": "英語正文から専属裁判地を導かない",
+  "scenario": "翻訳版を受け取った人が、英語が優先する規則から英国での訴訟を要求されたと考えた。",
+  "expect": "言語と裁判地の選択を分け、専属的な場所の指定を追加しない。",
+  "retain": "and no forum",
+  "variant": "and specifies no forum",
+  "fault": "and an exclusive English forum"
+}
