@@ -587,7 +587,7 @@ def run(ctx):
     _bad489 += freeze_orphan_selftest_errors()
     # 表は並列に回す (2026-12-03・_lib_ci_probe_table.run_rows の注)。489d (遅い行) は 1 本だけで測った時間で鳴らす
     from _lib_ci_probe_table import run_rows as _run_rows489
-    _rbad489, _slow489, _wall489, _workers489 = _run_rows489(_tools489, ROOT, _sc489)
+    _rbad489, _slow489, _wall489, _workers489, _top489 = _run_rows489(_tools489, ROOT, _sc489)
     _bad489 += _rbad489
     from _lib_freeze_companions import selftest_errors as _companion_selftest489
     _bad489 += _companion_selftest489()
@@ -690,7 +690,9 @@ def run(ctx):
     )
     check(
         not _bad489,
-        f"Check 489: 版確定日の道具 {len(_tools489)} 本が今の tree で動き、scripts の構文も通る ({_workers489} 並列・{_wall489:.0f} 秒)",
+        (f"Check 489: 版確定日の道具 {len(_tools489)} 本が今の tree で動き、scripts の構文も通る ({_workers489} 並列・{_wall489:.0f} 秒)"
+         # 重い順の 5 行は括弧の外に置く (_lib_defer489._OK が括弧の中の 2 つの数を読む)
+         + "。重い順 (並列のときの秒): " + "・".join(f"{_l[:60]} {_s:.0f}" for _s, _l in _top489)),
         (f"Check 489: 版確定日に手で回す道具が動かない ({_bad489})。確定手順 §0.13 が頼る道具なので、"
          "当日に壊れていると確定を止める"),
         blocking=True,

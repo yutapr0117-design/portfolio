@@ -34,7 +34,7 @@ safe_merge が、PR を main に重ねて回した consistency の赤を調べ�
 
 ## How to verify
 
-`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 44 件・2026-12-23 に GUARD_FILES の 1 件を足した・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 17 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
+`python3 .github/scripts/_lib_defer489.py --self-test`（doctest 45 件・2026-12-23 に GUARD_FILES の 1 件と、489 の OK の行の括弧の外に重い順の 5 行が続く形を読む 1 件を足した・Check 489 の表に登録）。2026-12-20 に手で当てた mutation 17 件は、それぞれ名指しした関数の doctest で落ちる。内訳は次のとおり。
 
 - 条件: 他の ERROR・時間切れでない項・本体を触る PR・SHA・success・本数・30 秒の境。
 - 古い success へ遡る・実行中の run を success と読む（`pick_run`）。

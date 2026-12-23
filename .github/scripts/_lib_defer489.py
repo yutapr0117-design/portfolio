@@ -145,6 +145,8 @@ def ci_489_line(log: str) -> tuple[int, int, int] | None:
 
     >>> ci_489_line("x\\n2026-12-20T07:28:37Z OK: Check 489: 版確定日の道具 170 本が今の tree で動き、scripts の構文も通る (4 並列・45 秒)\\n")
     (170, 4, 45)
+    >>> ci_489_line("OK: Check 489: 版確定日の道具 174 本が今の tree で動き、scripts の構文も通る (4 並列・54 秒)。重い順 (並列のときの秒): a.py --self-test 12\\n")
+    (174, 4, 54)
     >>> ci_489_line("ERROR: Check 489: …") is None
     True
     """

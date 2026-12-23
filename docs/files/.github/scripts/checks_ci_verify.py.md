@@ -301,3 +301,5 @@ Check 489 は probe_scope の doctest も回し、実在する全 Check module �
 Check 489 は mutation 退避ツールの `--self-test` も実行し、コメントを実行される mutation と誤認したり、合法な文字列・要素の境界で保全を壊す退行を止める。
 
 - **2026-12-22**: Check 489 に `_lib_census_mail` の doctest（25 件・20 件未満か失敗で赤）を足した。census から移した doctest が 489 から外れないため。
+
+- 2026-12-23（機械層）: 489 の OK の行の末に「重い順 (並列のときの秒): …」を出す（`run_rows` の 5 つ目の返り値）。CI の log で、次に削る行を選ぶため。括弧の中の「N 並列・M 秒」は動かさない（`_lib_defer489` が読む）。

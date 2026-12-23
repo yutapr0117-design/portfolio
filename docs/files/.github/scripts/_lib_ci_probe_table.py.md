@@ -36,3 +36,5 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 
 ### For third parties (監査人 / 採用担当 / 学術研究者)
 提出の材料を作る道具が当日に動くことを、宣言でなく毎回の実行で確かめている一覧。
+
+- 2026-12-23（機械層・#12374 の CHECK_TIMING の初めての内訳を受けて）: `run_rows` は 5 つ目に、並列のときの重い順の 5 行（秒, 行）を返す。CI の consistency の 113 秒のうち 54 秒がこの表で、手元の直列の秒は CI の並列の秒と順が違う。どの行を削るかは、CI の log の 489 の OK の行の末に出るこの数で決める。数は括弧の外に置く（`_lib_defer489._OK` が括弧の中の 2 つの数を読む・doctest で照らす）。
