@@ -326,7 +326,8 @@ MUTATIONS_ARCHIVE7 = [
     "name": "Check 472n: 申請日の 1 枚が引く草案の句 (§5.2 の \"that the Dedicator itself makes or makes available\") を草案から消す —— "
     # 2026-11-24 (fc・ライセンスの mutation 256 件の全数の当て直しで MISSED): 1.4 の確定と提出対象の切り替えで前提が外れたので付け替えた
             "旧版の manifest は本文で確かめた引用の hash も残すので、草案が句を失っても引用を解決し続けた (2026-11-12)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    # 2026-12-23 (ドシエ・#12396): 親の §1c を 1 字も変えずに分冊 -CASE へ移したので、錨の在る冊へ付け替えた (的の Check は分冊も読む)
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-CASE.md",
     "find": "*\"that the Dedicator itself makes or makes available\"*",
     "replace": "*\"that the Dedicator itself makes or distributes\"*",
     "check": CHECK,
@@ -533,7 +534,8 @@ MUTATIONS_ARCHIVE7 = [
     {
     "name": "Check 501b: 床 (70) の下の節の行き先から文書の名を外す —— 「§1.45」だけでは comparison の §1.45 とも読め、"
             "別の文書の同じ番号で照合が偽の緑になる (2026-11-15・30 の指摘)",
-    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
+    # 2026-12-23 (ドシエ・#12396): 親の §1c を 1 字も変えずに分冊 -CASE へ移したので、錨の在る冊へ付け替えた (的の Check は分冊も読む)
+    "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS-CASE.md",
     "find": "（`review-precedents.md` §1.45）",
     "replace": "（§1.45）",
     "check": CHECK,
