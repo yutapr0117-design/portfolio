@@ -22,6 +22,8 @@
 
 - [`FIX-FORMS.md`](FIX-FORMS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
 
+- [`LEDGER-PAIRS.md`](LEDGER-PAIRS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
 - [`READING-PAIRS.md`](READING-PAIRS.md) —— Codex の事例比較（`reading-pairs/F*.md`・F001〜F100 の 100 本・2026-12-22 と 12-23 の束・統合が書いた）の説明・限り・照らした範囲。F の「英文の回答候補」は送る文でも下書きでもない（B14）—— 提出の材料への道は議題 145 の §1d だけ。
 
 - [`RECAST-COMPARISON.md`](RECAST-COMPARISON.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
