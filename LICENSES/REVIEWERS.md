@@ -167,7 +167,7 @@ difference. The question is being asked now, and a 2017 precedent may weigh less
 
 **No frozen text moves.** A defect found in a frozen text is recorded in the errata or the self-audit and
 repaired only in a later version. The errata also contain some regressions introduced by successors
-(E24, E25 and E34); each entry identifies the affected versions. **If ACD-1.4 is submitted, it will not be changed while it is under review:** a later version would come only by withdrawing 1.4 and resubmitting, after the review comments have been gathered so that the changes come together — the review-process page's rule that a licence cannot be changed while it is being considered, as Pamela Chestek applied it to another submitter on `license-review`, 2026-03-15 (`ACD-1.0.review-readings-6.md` §1.471). All five are pinned by SHA-256 in
+(E24, E25 and E34); each entry identifies the affected versions. **If ACD-1.4 is submitted, it will not be changed while it is under review:** a later version would come only by withdrawing 1.4 and resubmitting, after the review comments have been gathered so that the changes come together — the review-process page's rule that a licence cannot be changed while it is being considered, as Pamela Chestek applied it to another submitter on `license-review`, 2026-03-15 (`ACD-1.0.review-readings-6.md` §1.471). All six are pinned by SHA-256 in
 [`FROZEN.md`](FROZEN.md) and checked in CI; the command to verify that is below.
 
 **Full change records, by version.** 1.0 → 1.1: the header of [`ACD-1.1.txt`](ACD-1.1.txt) and the entries of
@@ -438,7 +438,7 @@ posted to the mailing list: changing both a file and its expected digest can sti
 For a historical comparison, use a trusted digest or attachment retained separately from the
 previously reviewed record. The attachment check above also distinguishes the attached body
 from the complete repository file. The local check prints `OK` for all fifteen files (re-run
-2026-11-23, together with the three counts above: 0, 1 and 16).
+2026-12-23, together with the three counts above: 0, 1 and 16).
 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
