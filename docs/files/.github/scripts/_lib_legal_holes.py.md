@@ -48,3 +48,5 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 - 2026-12-22: `ledger_version` —— 作業場の版（凍結していない草案）が自分の台帳を持たなければ、凍結した直前の版の台帳を引き継ぐ（1.7 の台帳の形 (i)・5 人の票）。`ledger_path` / `ledger_paths` がこれを通るので、504・510・_lib_gate_pin（台帳の有無を名の直読みから ledger_paths へ替えた）が開く日に黙らない。
 
 - 2026-12-22: 状態の語の形に議題 142 (d) の「閉じた（…・1.7 草案・§N / TN）」を足した（閉じ方の語を残し、版と試作の節と T を後ろに足す）。形の判定を `state_ok` に分け、その doctest を自己検査に入れた（29 → 30）。1.6 の台帳 4 冊の 139 行は全部そのまま通る。
+
+- 2026-12-23（議題 147）: `misplaced_rows` が続きの冊を家族（REMAINING / REMAINING-<N> は「残る」、CLOSED / CLOSED-<N> は「閉じた」）で読む。以前は REMAINING を名で引き、5 冊目 REMAINING-2 を足すとその冊の行の置き場を照らさなかった。番号の範囲の重なりは同じ家族の中で見て、置き場の違う「残る」の行は番号で冊を名指す（上端がその番号以上の最初の冊）。doctest に REMAINING-2 の例を足した（自己検査の misplaced_rows の doctest が回す）。いまの 4 冊の結果は変わらない（[] のまま）。

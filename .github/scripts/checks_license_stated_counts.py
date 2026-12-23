@@ -23,6 +23,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (2026-11-15・9b。50 が「増えた語の大半」の 263 ≠ 148 + 118 に気付いた) /
        (m) 作業中の草案の語数 (size()) が CHANGELIST の冊の印 <!-- WORD-CAP: ACD-<版> N --> を超えないこと —— 印が無ければ ADVISORY
        で名指す (2026-12-13・議題 114・オーナーの依頼 issue 8820・材料は Claude Duet の #8821) /
+       (n) REVIEWERS と QUESTIONS-FOR-COUNSEL の英文 "names the N files that hold the rows left as they are (…) and the closed rows (…)"
+       の数の語が台帳の続きの冊の数 (ledger_paths) に、名指す冊の集合が実在の続きの冊に一致し、REMAINING の冊は「残る」の括弧に、
+       CLOSED の冊は「閉じた」の括弧に在ること (2026-12-23・議題 147 の下ごしらえ・機械層。5 冊目を足す日に "three" が残る形) /
        (i) AS-OF の「答えていない問い」の行の「**N 件**」が、状態の欄の「**Q1**」「**Q2**」… の数と
        一致し、番号が 1 から N まで欠けず、各件が「；」で終わり、届いた日・`rounds/<file>`（実在）・§（私信の stub を
        指す件は § を書かず「—」）と、
@@ -162,6 +165,49 @@ def redline_count_selftest_errors():
     cases += [("empty source", claim, "", True), ("missing header", claim, source.split("\n", 1)[1], True)]
     return [f"redline count self-test {name}" for name, text, redline, want_bad in cases
             if bool(redline_count_problems(text, redline)) != want_bad]
+
+
+
+_LEDGER_VOLS = re.compile(r"names the (\w+) files that hold the rows left as they are \((.*?)\) and the closed rows \((.*?)\)\)", re.S)
+_LEDGER_NAME = re.compile(r"ACD-\d+\.\d+-LEGAL-HOLES-[A-Z]+(?:-\d+)?\.md")
+
+
+def ledger_volume_problems(body: str, volumes) -> list[str]:
+    r"""(n) 英文が「台帳の頭が名指す続きの冊」を数と名で述べる文 (2026-12-23・議題 147 の下ごしらえ・機械層)。数の語が続きの冊の数に、
+    名指した冊の集合が実在の続きの冊に一致し、REMAINING の冊は「残る」の括弧に、CLOSED の冊は「閉じた」の括弧に在ること。
+    文が読めなければ問題 1 つ (言い換えて黙る形を残さない)。volumes は本冊を除く続きの冊の名。
+
+    >>> v = ["ACD-9.6-LEGAL-HOLES-CLOSED.md", "ACD-9.6-LEGAL-HOLES-REMAINING.md"]
+    >>> s = ("names the two files that hold the rows left as they are ([`ACD-9.6-LEGAL-HOLES-REMAINING.md`](a)) and the closed rows "
+    ...      "([`ACD-9.6-LEGAL-HOLES-CLOSED.md`](b))), where")
+    >>> ledger_volume_problems(s, v)
+    []
+    >>> ledger_volume_problems(s.replace("two", "three"), v)
+    ['数の語 three = 3 / 続きの冊 2']
+    >>> ledger_volume_problems(s, v + ["ACD-9.6-LEGAL-HOLES-REMAINING-2.md"])
+    ['数の語 two = 2 / 続きの冊 3', "名指さない続きの冊: ['ACD-9.6-LEGAL-HOLES-REMAINING-2.md']"]
+    >>> ledger_volume_problems(s.replace("REMAINING.md`](a)", "CLOSED.md`](a)").replace("CLOSED.md`](b)", "REMAINING.md`](b)"), v)
+    ["「残る」の括弧に REMAINING でない冊: ['ACD-9.6-LEGAL-HOLES-CLOSED.md']", "「閉じた」の括弧に CLOSED でない冊: ['ACD-9.6-LEGAL-HOLES-REMAINING.md']"]
+    >>> ledger_volume_problems("its head names the files", v)
+    ['"names the N files that hold the rows left as they are (…) and the closed rows (…)" が読めない']
+    """
+    m = _LEDGER_VOLS.search(body)
+    if not m:
+        return ['"names the N files that hold the rows left as they are (…) and the closed rows (…)" が読めない']
+    out = []
+    n = int(m.group(1)) if m.group(1).isdigit() else _NUM_WORDS.get(m.group(1).lower())
+    if n != len(volumes):
+        out.append(f"数の語 {m.group(1)} = {n} / 続きの冊 {len(volumes)}")
+    left, closed = set(_LEDGER_NAME.findall(m.group(2))), set(_LEDGER_NAME.findall(m.group(3)))
+    if sorted(set(volumes) - left - closed):
+        out.append(f"名指さない続きの冊: {sorted(set(volumes) - left - closed)}")
+    if sorted((left | closed) - set(volumes)):
+        out.append(f"在らない冊を名指す: {sorted((left | closed) - set(volumes))}")
+    if [x for x in left if "-REMAINING" not in x]:
+        out.append(f"「残る」の括弧に REMAINING でない冊: {sorted(x for x in left if '-REMAINING' not in x)}")
+    if [x for x in closed if "-CLOSED" not in x]:
+        out.append(f"「閉じた」の括弧に CLOSED でない冊: {sorted(x for x in closed if '-CLOSED' not in x)}")
+    return out
 
 
 def run(ctx):
@@ -496,6 +542,23 @@ def run(ctx):
             bad += [f"(l) {_f_l.name}: {_m_l.group(1)}: {problem}"
                     for problem in redline_count_problems(_claim_l, text(_rl))]
 
+    # (n) 入口と法律家への問いの英文が「台帳の頭が名指す続きの冊」を数と名で述べる文 (2026-12-23・議題 147 の下ごしらえ・機械層):
+    #   "names the three files that hold the rows left as they are (REMAINING) and the closed rows (CLOSED, CLOSED-2)" は手で書いた数で、
+    #   続きの冊を足す日 (議題 147 の REMAINING-2) に 2 冊とも "four" へ直し忘れると、審査者が開く入口が冊を 1 つ隠す。版は文が名指す冊の名から取る
+    import _lib_legal_holes as _lh_n
+    bad += [f"(n) self-test: doctest {_f_n} 件が外れた" for _f_n in
+            [__import__("doctest").DocTestRunner(verbose=False).run(_t_n, out=lambda _x: None).failed
+             for _t_n in __import__("doctest").DocTestFinder().find(ledger_volume_problems, "ledger_volume_problems",
+                                                                    globs={"ledger_volume_problems": ledger_volume_problems})] if _f_n]
+    for _f_n in ("REVIEWERS.md", "QUESTIONS-FOR-COUNSEL.md"):
+        _body_n = text(L / _f_n)
+        _vers_n = sorted(set(re.findall(r"ACD-(\d+\.\d+)-LEGAL-HOLES-", _body_n)))
+        if len(_vers_n) != 1:
+            bad.append(f"(n) {_f_n}: 台帳の続きの冊の版が 1 つに決まらない: {_vers_n}")
+            continue
+        _vols_n = [_p.name for _p in _lh_n.ledger_paths(L, _vers_n[0])[1:]]
+        bad += [f"(n) {_f_n}: {_x_n}" for _x_n in ledger_volume_problems(_body_n, _vols_n)]
+
     # (j2) 英文の理由の 1 枚 (REASONS-1.0-TO-1.4.md・議題 62) の項が 1.1〜1.4 の変更一覧の和と 1 対 1 (2026-12-03・機械層)。
     #   1.1 の箇条は凍結した歴史の hash で、1.2〜1.4 は各 CHANGELIST の付録で照らす。ADVISORY (BLOCKING は 1 週見てから合議)
     import doctest as _dt_j2
@@ -512,7 +575,7 @@ def run(ctx):
 
     check(
         not bad,
-        "Check 498: 自己申告の文の 2 つ目の数と繰り返しが実測と一致 (errata / comparison / faq mirror / §4c / register / 逐条 / 分冊 / 未読スレッドの和と一覧 / 答えていない問いの件数 / 1.0 からの変化の数 / 語数の内訳 / redline を数えた文)",
+        "Check 498: 自己申告の文の 2 つ目の数と繰り返しが実測と一致 (errata / comparison / faq mirror / §4c / register / 逐条 / 分冊 / 未読スレッドの和と一覧 / 答えていない問いの件数 / 1.0 からの変化の数 / 語数の内訳 / redline を数えた文 / 台帳の続きの冊の数と名)",
         (f"Check 498: 自己申告の文の 2 つ目の数が実測と合わない: {bad}。1 つ目の数 (Check 460) だけを直すと、"
          "同じ文の 2 つ目と隣の繰り返しが偽のまま残る"),
         blocking=True,

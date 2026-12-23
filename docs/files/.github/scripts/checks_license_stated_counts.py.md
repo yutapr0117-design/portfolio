@@ -58,6 +58,8 @@ Check 498(h2) は取得日の下限と未来日付の拒否を、`archive_cache_
 
 - 対象の文を言い換えたら、この module の正規表現を同じ commit で直す
 
+- 2026-12-23: 498 (n) —— 入口と法律家への問いの "names the N files …" の数の語と名指す冊を、台帳の続きの冊（`_lib_legal_holes.ledger_paths`）と照らす（`ledger_volume_problems`・doctest 5 例は 498 の中で回す）。冊を足す PR は 2 冊の文を同じ PR で直す。
+
 ## Audience-specific notes
 
 ### For AI agents

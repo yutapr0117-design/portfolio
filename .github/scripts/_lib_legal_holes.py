@@ -110,18 +110,32 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED-2.md").write_text(h + r(7, "閉じた（x）") + r(8, "残る（x）"))
     ...     misplaced_rows(L, "9.6")
     ['LH-2 (本冊・閉じた → CLOSED へ)', 'LH-8 (CLOSED-2・残る → REMAINING へ)', 'CLOSED と CLOSED-2 の番号の範囲が重なる (LH-9 ≥ LH-7)']
+
+    残る行の続きの冊 REMAINING-<N> (議題 147・2026-12-23) も CLOSED と同じ形で読む: 「残る」の行だけを持ち、冊どうしの番号の範囲が
+    冊の順に重ならず、置き場の違う「残る」の行は番号で冊を名指す。
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(12, "残る（語で閉じない）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(h + r(3, "残る（政策で残す）") + r(11, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(10, "残る（x）") + r(13, "閉じた（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
+    ...     misplaced_rows(L, "9.6")
+    ['LH-12 (本冊・残る → REMAINING-2 へ)', 'LH-13 (REMAINING-2・閉じた → CLOSED（最後の CLOSED の冊・範囲を広げる） へ)', 'REMAINING と REMAINING-2 の番号の範囲が重なる (LH-11 ≥ LH-10)']
     """
     vols = ledger_paths(licenses, version)
     if len(vols) < 2:
         return []
     base = f"ACD-{version}-LEGAL-HOLES"
     name = {p: (p.stem[len(base) + 1:] if p.stem != base else "") for p in vols}
-    split = any(n == "REMAINING" for n in name.values()) and any(re.fullmatch(r"CLOSED(?:-\d+)?", n) for n in name.values())
-    want = {"REMAINING": "残る"}
+    # 続きの冊の家族 (2026-12-23・議題 147): REMAINING / REMAINING-<N> は「残る」、CLOSED / CLOSED-<N> は「閉じた」の行だけを持つ。
+    #   以前は REMAINING を名で引き (want = {"REMAINING": "残る"})、REMAINING-2 を足すとその冊の行の置き場を照らさなかった
+    family = {n: f.group(1) for n in name.values() if (f := re.fullmatch(r"(REMAINING|CLOSED)(?:-\d+)?", n))}
+    split = "REMAINING" in family.values() and "CLOSED" in family.values()
+    want = {"REMAINING": "残る", "CLOSED": "閉じた"}
     out, ranges, bad = [], [], []
     for p in vols:
         n = name[p]
-        need = ("開いている" if split else None) if n == "" else want.get(n) or ("閉じた" if re.fullmatch(r"CLOSED(?:-\d+)?", n) else None)
+        need = ("開いている" if split else None) if n == "" else want.get(family.get(n, ""))
         nums = []
         for row in rows(p.read_text(encoding="utf-8")):
             if "_bad" in row:
@@ -130,29 +144,37 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
             m = re.match(r"LH-(\d+)", row.get("LH", ""))
             if need and not st.startswith(need):
                 bad.append((row.get("LH", "?"), int(m.group(1)) if m else 0, n or "本冊", st[:st.find("（")] if "（" in st else st[:6]))
-            elif m and n.startswith("CLOSED"):
+            elif m and n in family:
                 nums.append(int(m.group(1)))
-        if n.startswith("CLOSED") and nums:
-            ranges.append((int(n[7:] or 1), n, min(nums), max(nums)))
+        if n in family and nums:
+            ranges.append((family[n], int(n[len(family[n]) + 1:] or 1), n, min(nums), max(nums)))
     ranges.sort()
-    closed = [r[1] for r in ranges] or sorted((x for x in name.values() if x.startswith("CLOSED")), key=lambda x: int(x[7:] or 1))
+
+    def books(fam: str) -> list[str]:
+        return [r[2] for r in ranges if r[0] == fam] or sorted((x for x, f in family.items() if f == fam),
+                                                                key=lambda x: int(x[len(fam) + 1:] or 1))
+
+    def by_number(fam: str, num: int) -> str:
+        # 上端がその番号以上の最初の冊、どの上端も越えるなら最後の冊 (範囲を広げる)
+        fr = [r for r in ranges if r[0] == fam]
+        for _, _, c, _, cmax in fr:
+            if num <= cmax:
+                return c
+        last = books(fam)[-1]
+        return f"{last}（最後の {fam} の冊・範囲を広げる）" if fam == "CLOSED" and fr and num > fr[-1][4] else last
 
     def dest(num: int, st: str) -> str:
         # 行き先 (2026-12-13・ドシエの頼み): 閉じた行は、上端がその番号以上の最初の CLOSED の冊 (無ければ最後の冊へ・範囲を広げる)
         if st.startswith("開いている"):
             return "本冊"
         if st.startswith("残る"):
-            return "REMAINING" if "REMAINING" in name.values() else "本冊"
-        if st.startswith("閉じた") and closed:
-            for _, c, _, cmax in ranges:
-                if num <= cmax:
-                    return c
-            return f"{closed[-1]}（最後の CLOSED の冊・範囲を広げる）" if ranges and num > ranges[-1][3] else closed[-1]
+            return by_number("REMAINING", num) if books("REMAINING") else "本冊"
+        if st.startswith("閉じた") and books("CLOSED"):
+            return by_number("CLOSED", num)
         return "?"
     out += [f"{lh} ({book}・{st} → {dest(num, st)} へ)" for lh, num, book, st in bad]
-    ranges.sort()
-    for (_, a, _, amax), (_, b, bmin, _) in zip(ranges, ranges[1:]):
-        if amax >= bmin:
+    for (fa, _, a, _, amax), (fb, _, b, bmin, _) in zip(ranges, ranges[1:]):
+        if fa == fb and amax >= bmin:
             out.append(f"{a} と {b} の番号の範囲が重なる (LH-{amax} ≥ LH-{bmin})")
     return out
 
