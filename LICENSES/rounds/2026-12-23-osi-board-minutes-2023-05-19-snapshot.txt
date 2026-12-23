@@ -1,0 +1,42 @@
+Source: https://opensource.org/meeting-minutes/2023-05-19
+        (OSI board minutes page: 2023-05-19; posted May 19, 2023, byline assistant)
+Retrieved: 2026-10-17 08:56:12 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 186,353 bytes,
+        sha256 d9ae0a22c678b41643d2933acf98b31439b468521785f301dcc81740e056f3dc. The byte copy is fetch/2026-10-17/minutes/minutes_2023-05-19.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+May 19, 2023
+-
+assistant
+2023-05-19
+May 19, 2023
+Board Members Catharina Maracke, Pamela Chestek, Justin Colannino, Carlo Piana, Anne-Marie Scott, Aeva Black, Josh Berkus, Thierry Carrez, Tracy Hinds,  Amanda Brock
+Regrets None
+Guests Stefano Maffulli
+Quorum reached at 08:03
+Notes
+Catharina introduces Anne-Marie to the Board.
+Updates from Gothenburg discussion
+Carlo, Catharina, Justin, and Pam were present. Conversation & fishbowl sessions were held under Chatham-House Rule, were generally productive, and arrived at consensus that a few historical license approvals would not be approved if submitted today. A proposal was put forward to allow re-submission of historical licenses to trigger review. The board discussed potential review processes.
+Discussion of the Questionable License Working Group (QLWG)
+Josh Berkus presents a draft proposal with three discrete steps to develop the review process. The board discusses, and agrees that we should communicate publicly that we are undertaking a review process.
+Pamela departs at 08:57
+Operational Update
+- Financial update: Currently ahead of revenue goals, with 7 months of operating reserves.
+- License update project: Intern (Giulia) has completed review of accessible emails and wiki.
+- Events plan: continuation of the Deep Dive AI underway. Next step is to attempt to define what an open source AI license looks like. Anticipating in-person event during ATO in October.
+- Website: phase two completed. There is also an opportunity for the OSI to inherit opensource.com content & supports its community of authors, as RedHat layoffs have affected its maintenance.
+New Business
+The board discusses the “Principles For Safer Developer Ecosystem” proposal from GitHub. Justin recuses himself from this discussion. Aeva raises concerns about the implications of this proposal and asks the Board to consider its priority relative to other priorities, relative to the effort required, and in the context of our Mission.
+Deb Bryant joins at 09:10, and presents an update from the Policy and Standards Committee, and presents the launch plans for the Open Policy Alliance. The Board discusses.
+Deb and Amanda depart at 09:44.
+Stef presents a request from the Eleuther AI Institute to join the Affiliate Network. Josh moves to approve the Eleuther AI Institute. Justin seconds. 7 approve. Aeva abstains. Pam and Amanda are absent. The motion passes by majority vote.
+Stef presents that the OSSI (Open Source Software Institute) has gone dormant and lost their non-profit status. The board defers the discussion.
+Catharina moves to approve the minutes from March. Josh seconds. Anne-Marie abstains. All others present approve.
+The board is made aware of the License Review Committee’s discussion regarding the MAPOD4D license. The committee has provided markup to the license proposer, who has not responded since January. No Board vote is required at this time. The board also notes that the License Review Process should be amended to clarify that an offramp exists for license proposals that are withdrawn by default.
+Meeting adjourns at 09:58
+----- end extracted text -----
