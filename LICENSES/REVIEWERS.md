@@ -204,7 +204,16 @@ this guide neither records legal review nor changes the posting status or submis
 **Clause numbers do not transfer cleanly between 1.0 and its successors, and this matters when you read the
 analysis in this directory, much of which was written against 1.0; this page cites ACD-1.4.** Measured, not assumed:
 
-- **§2 to §14 — every clause number names the same subject in both texts, but several of those clauses were
+- **From 1.4 to 1.5 the numbering changed again, almost everywhere.** ACD-1.5, which the root
+  [`LICENSE`](../LICENSE) applies, puts ACD-1.4's 80 clauses into 52; only §1.1 and §1.10 keep their numbers,
+  so a section number from this page, looked up in the applied text, usually lands on a different clause.
+  Two ACD-1.4 clauses have no ACD-1.5 place at all: §6.5 (that Section 6 operates on its own footing, with the
+  reasons for saying so) and §8.3 (that nothing reserves a patent claim as to the acts §§8.1 and 8.4
+  describe; in ACD-1.5 the reach of the patent licence is set by §2.3). The 1.6 draft keeps every ACD-1.5
+  number and adds clauses. [`CLAUSE-MAP-1.4-1.5.tsv`](CLAUSE-MAP-1.4-1.5.tsv) and
+  [`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv) give the place of each clause, with notes in Japanese;
+  a place is not a promise of the same effect. The bullets below compare 1.0 with its successors up to 1.4.
+- **§2 to §14 — every clause number names the same subject in 1.0 and 1.4, but several of those clauses were
   substantially rewritten**, among them §2.2, §2.6, §2.8, §2.9, §5.3, §8.4, §8.6, §12.2 and §14.2. A sentence quoted from
   one version is therefore no evidence of the other; [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows each change.
 - **§1's definitions were reordered, so four of them changed number.** Matched by defined term:
