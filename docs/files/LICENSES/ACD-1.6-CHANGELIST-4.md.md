@@ -1,15 +1,15 @@
 ---
 file: LICENSES/ACD-1.6-CHANGELIST-4.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-17
-canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-3.md / LICENSES/README.md
+last-updated: 2026-12-23
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-3.md / LICENSES/ACD-1.6-CHANGELIST-5.md / LICENSES/README.md
 ---
 
 # LICENSES/ACD-1.6-CHANGELIST-4.md
 
 ## What
 
-1.6 の CHANGELIST の 4 冊目。合議の記録の議題 117 からの行の置き場。議題 117〜129 の 13 行は 3 冊目から 1 字も変えずに移した（2026-12-17）。新しい決定の行はここの表の末へ足す。議題 104〜116 と頭の節「束 L の語数と隙の重さ」は 3 冊目、議題 68〜103 は 2 冊目。
+1.6 の CHANGELIST の 4 冊目。合議の記録の議題 117 からの行の置き場。議題 117〜129 の 13 行は 3 冊目から 1 字も変えずに移した（2026-12-17）。議題 148 までの決定の行が在る（議題 149 からは 5 冊目・2026-12-23）。議題 104〜116 と頭の節「束 L の語数と隙の重さ」は 3 冊目、議題 68〜103 は 2 冊目。
 
 ## Why
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-3.md
 
 ## How (usage)
 
-議題 117 からの決定を引くときはこの冊を名指す。新しい議題の行はこの冊の表の末へ足す。
+議題 117〜148 の決定を引くときはこの冊を名指す。新しい議題の行は 5 冊目の表の末へ足す（この冊は advisory の手前で、以後は育たない）。
 
 ## Constraints
 
@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.6-CHANGELIST-3.md
 
 ## Change impact
 
-元の冊の合議の記録の節の冒頭と、3 冊目の冒頭がこの冊を指す。`LICENSES/README.md` の索引に 1 行。
+元の冊の合議の記録の節の冒頭と、3 冊目・5 冊目の冒頭がこの冊を指す。`LICENSES/README.md` の索引に 1 行。
 
 ## Audience-specific notes
 
