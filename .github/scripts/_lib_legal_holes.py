@@ -112,13 +112,15 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ['LH-2 (本冊・閉じた → CLOSED へ)', 'LH-8 (CLOSED-2・残る → REMAINING へ)', 'CLOSED と CLOSED-2 の番号の範囲が重なる (LH-9 ≥ LH-7)']
 
     残る行の続きの冊 REMAINING-<N> (議題 147・2026-12-23) も「残る」の行だけを持つ。番号の範囲は**片側だけ**照らす (決定の条件 (a)):
-    続きの冊が在るとき、前の冊の頭 (表より前) の「LH-<n> から後は …」の行が境で、前の冊の行は n より小さい。後の冊には下限を置かない
+    続きの冊が在るとき、前の冊の頭 (表より前) の「LH-<n> から後は … `<次の冊の file 名>`」の行が境で、前の冊の行は n より小さい。
+    境の行は次の冊の file 名を名指す行だけを読み、同じ冊へ番号の違う境が 2 つ在れば止める (本文の注・2026-12-23: 最初の
+    「LH-<n> から後は」を拾う読みは、頭の別の文の同じ句を先に読んで偽の RED になる)。後の冊には下限を置かない
     (1.7 を開いた後に語の変わった LH-140 以下の行が「開いている」から「残る」へ戻っても、満ちた REMAINING でなく最後の冊へ置ける)。
     置き場の違う「残る」の行の行き先は、最後の REMAINING の冊 (0 行でも)。境の行が無ければそれを名指す。
     >>> with tempfile.TemporaryDirectory() as td:
     ...     L = Path(td)
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(5, "残る（語で閉じない）"))
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("LH-11 から後は REMAINING-2\n" + h + r(3, "残る（政策で残す）") + r(12, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("LH-11 から後は `ACD-9.6-LEGAL-HOLES-REMAINING-2.md`\n" + h + r(3, "残る（政策で残す）") + r(12, "残る（x）"))
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(2, "残る（x）") + r(11, "残る（x）") + r(13, "閉じた（x）"))
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
     ...     misplaced_rows(L, "9.6")
@@ -130,7 +132,19 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h)
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
     ...     misplaced_rows(L, "9.6")
-    ['LH-5 (本冊・残る → REMAINING-2 へ)', 'REMAINING の頭に境の行「LH-<n> から後は …」が無い (続きの冊 REMAINING-2 が在る)']
+    ['LH-5 (本冊・残る → REMAINING-2 へ)', 'REMAINING の頭に、続きの冊 REMAINING-2 を名指す境の行「LH-<n> から後は … `ACD-9.6-LEGAL-HOLES-REMAINING-2.md`」が無い']
+
+    頭の別の文の「LH-<n> から後は」(冊を名指さない) は境に読まない。同じ冊へ番号の違う境が 2 つ在れば止める:
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている"))
+    ...     edge = "LH-11 から後は `ACD-9.6-LEGAL-HOLES-REMAINING-2.md`\n"
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("経緯: LH-4 から後は語が変わった。\n" + edge + h + r(3, "残る（x）") + r(10, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(12, "残る（x）"))
+    ...     first = misplaced_rows(L, "9.6")
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(edge + edge.replace("LH-11", "LH-9") + h + r(3, "残る（x）"))
+    ...     first, misplaced_rows(L, "9.6")
+    ([], ['REMAINING の頭に、続きの冊 REMAINING-2 への境の行が 2 つ在り番号が違う (LH-9・LH-11)。1 つにする'])
     """
     vols = ledger_paths(licenses, version)
     if len(vols) < 2:
@@ -160,8 +174,9 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
             ranges.append((family[n], int(n[len(family[n]) + 1:] or 1), n, min(nums), max(nums)))
         if family.get(n) == "REMAINING":
             head = p.read_text(encoding="utf-8").split("\n| LH |", 1)[0]
-            edge = re.search(r"LH-(\d+) から後は", head)
-            remaining.append((int(n[len("REMAINING") + 1:] or 1), n, nums, int(edge.group(1)) if edge else None))
+            # 境の行は次の冊の file 名を名指す行だけ (2026-12-23・本文の注): 句だけを拾うと、頭の別の文の同じ句を先に読む
+            edges = re.findall(r"LH-(\d+) から後は[^\n]*?" + re.escape(base) + r"-(REMAINING-\d+)\.md", head)
+            remaining.append((int(n[len("REMAINING") + 1:] or 1), n, nums, edges))
     ranges.sort()
     remaining.sort()
 
@@ -193,9 +208,13 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
         if fa == fb == "CLOSED" and amax >= bmin:
             out.append(f"{a} と {b} の番号の範囲が重なる (LH-{amax} ≥ LH-{bmin})")
     # REMAINING の家族は片側だけ: 前の冊の行は、その頭の境「LH-<n> から後は …」より小さい (後の冊に下限は無い)
-    for (_, a, nums, edge), (_, b, _, _) in zip(remaining, remaining[1:]):
-        if edge is None:
-            out.append(f"{a} の頭に境の行「LH-<n> から後は …」が無い (続きの冊 {b} が在る)")
+    for (_, a, nums, edges), (_, b, _, _) in zip(remaining, remaining[1:]):
+        named = sorted({int(x) for x, book in edges if book == b})
+        edge = named[0] if len(named) == 1 else None
+        if not named:
+            out.append(f"{a} の頭に、続きの冊 {b} を名指す境の行「LH-<n> から後は … `{base}-{b}.md`」が無い")
+        elif edge is None:
+            out.append(f"{a} の頭に、続きの冊 {b} への境の行が {len(named)} つ在り番号が違う ({'・'.join(f'LH-{x}' for x in named)})。1 つにする")
         elif [x for x in nums if x >= edge]:
             over = "・".join(f"LH-{x}" for x in sorted(x for x in nums if x >= edge))
             out.append(f"{a} の境 (LH-{edge} から後は次の冊) を越える行: {over} (→ {remaining[-1][1]} へ)")
