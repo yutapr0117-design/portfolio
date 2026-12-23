@@ -123,6 +123,35 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
 _DECL = re.compile(r"Clause numbers are those of \*\*ACD-(\d+\.\d+)\*\*|^clause-numbers:\s*(?:ACD-)?(\d+\.\d+)", re.M)
 
 
+def face_numbering(text: str, target: str, lic: Path) -> tuple[str, str]:
+    r"""Check 472 / 472q が面の版を名乗らない § を照らす版と、その理由 (議題 146・2026-12-23・機械層)。
+
+    既定は出す版 (SUBMISSION-TARGET)。frontmatter が `clause-numbers-role: record` を持ち、`clause-numbers:` が凍結した版
+    (LICENSES/ACD-x.y.txt が在る) を名乗る冊は「歴史の記録の冊」(議題 146 の B) で、その版で照らす —— 出す版を替えても
+    付け替えない冊を、472 の面から外さずに (番号の打ち間違いの照らしを残したまま) 置いておける。凍結していない版
+    (草案) を名乗る記録は認めない (番号が動く)。返り値は (版, "target" | "record" | 認めない理由)。
+
+    >>> import tempfile
+    >>> d = Path(tempfile.mkdtemp())
+    >>> _ = (d / "ACD-9.4.txt").write_text("x", encoding="utf-8")
+    >>> face_numbering("---\nclause-numbers: ACD-9.4\n---\n", "9.6", d)
+    ('9.6', 'target')
+    >>> face_numbering("---\nclause-numbers: ACD-9.4\nclause-numbers-role: record\n---\n", "9.6", d)
+    ('9.4', 'record')
+    >>> face_numbering("---\nclause-numbers: ACD-9.5\nclause-numbers-role: record\n---\n", "9.6", d)
+    ('9.6', 'record の宣言 ACD-9.5 は凍結した版でない')
+    >>> face_numbering("clause-numbers-role: record\n", "9.6", d)
+    ('9.6', 'target')
+    """
+    fm = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    if not fm or not re.search(r"(?m)^clause-numbers-role:\s*record\s*$", fm.group(1)):
+        return target, "target"
+    m = re.search(r"(?m)^clause-numbers:\s*ACD-(\d+\.\d+)\s*$", fm.group(1))
+    if not m or not (lic / f"ACD-{m.group(1)}.txt").is_file():
+        return target, f"record の宣言 {('ACD-' + m.group(1)) if m else '(版が無い)'} は凍結した版でない"
+    return m.group(1), "record"
+
+
 def declaration_fit(lic: Path, names) -> list[str]:
     """冊の冒頭の宣言 (Clause numbers are those of **ACD-x.y** / clause-numbers:) の版で版を名乗らない § を照らした外れが、ほかの確定した版で
     照らした外れの最小より明らかに多い冊 (外れ > 2 × 最小 + 5)。宣言と本文の番号がずれた形 (2026-12-04・議題 84: 1.5 の確定で QFC の宣言

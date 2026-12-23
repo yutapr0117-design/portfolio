@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -52,6 +52,8 @@ Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条
 - Check 472i は `_lib_reviewer_languages.file_entries` で入口の 2 表の File 欄を読み、複数リンクの末尾も言語の照合へ含める。説明欄のリンクは追加対象にせず、見出し・区切り・コード例は数えない。空の言語欄や参照先の欠落を、他の行が下限を満たすことで見逃さない。English / Japanese の 30% と Mixed の 10〜90% の閾値は維持する。File 欄の 10 対照を同じ Check で実行する。
 
 Check 472q は frontmatter の版とともに、`SUBMISSION-TARGET` が指す版の `UNIQUE-READING` の行の語法・根拠の記載形式を検証する。新しい草案がある場合も現申請版の台帳を読み、欠落・空の §19・必須の `根拠:` の欠損・分類ごとの根拠の記載不足を止める。法的根拠の意味や正しさの判定、草案の計測件数や未解決項目の変更をする処理ではない。
+
+**2026-12-23（議題 146・機械層）**: 472 / 472q の面に、clause-numbers を宣言して審査者が出す版と並べて読む 4 冊（`FAQ.md`・`FAQ-2.md`・`EXAMPLES.md`・`ACD-1.0.objection-map-reasoning.md`）を足した（472 は 10 → 14 面・472q は 8 → 12 面。足す前は、出す版を替えても 1.4 の宣言のまま緑で残った）。あわせて「歴史の記録の冊」（議題 146 の B）の書き分けを入れた: frontmatter に `clause-numbers-role: record` を持ち、`clause-numbers:` が凍結した版を名乗る冊は、472 の条の実在と 472q の宣言の照らしを、出す版でなく宣言した版で行う（`_lib_applied_clause_refs.face_numbering`）。面から外さないので、記録の冊の番号の打ち間違いは引き続き止まる。`clause-numbers:` の値は変えないので、宣言を読むほかの 5 つの読み手（470d・508・quote_clause_binding・screen_pr_diff・declaration_fit）はそのまま。草案（凍結していない版）を名乗る記録は 472q が止める（番号が動く）。どの冊を記録にするかはドシエが冊ごとに決め、frontmatter に 1 行を足す。確かめた対照（写しを書き換えて戻した）: 新しい面の FAQ.md に 1.4 に無い §15.7 → 472 が FAQ.md を名指して RED。出す版を 1.5 にすると、役の無い REVIEWERS-RECORD は 472 と 472q に並び、`record` を名乗ると並ばない。`record` で `ACD-1.6`（草案）を名乗ると 472q が「凍結した版でない」で RED。
 
 - Check 463 / 463b の材料表では、必須項目に対応する行を一つにする。同じ答えを含む重複も、空欄を含む重複も、読み手にどの行を使わせるか曖昧になるので停止する。和文の行は辞書へ畳まずに保持し、既存の項目の照合条件で数える。任意の別項目や gap (a)/(b)/(c) の補足行を一律に禁止しない。
 - `requirement_row_failures()` の8対照を毎回実行する。既存の行の有無・事実欄の条件と分けて一意性を確かめ、事実の正しさや法的レビューの質を認定しない。
