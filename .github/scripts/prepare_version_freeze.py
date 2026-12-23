@@ -372,12 +372,21 @@ def finish(v: str, prev: str, nxt: str, date: str, clauses: int) -> None:
     """機械で決まる残りを片付ける。文を読むもの (Check 444m) は人に残す。"""
     from checks_license_self_reporting import _NUM_WORDS
 
-    pins = len(re.findall(r"(?m)^[0-9a-f]{64}  \S+", (L / "FROZEN.md").read_text(encoding="utf-8")))
+    frozen = (L / "FROZEN.md").read_text(encoding="utf-8")
+    pins = len(re.findall(r"(?m)^[0-9a-f]{64}  \S+", frozen))
     word = next(w for w, n in _NUM_WORDS.items() if n == pins)
+    # 凍結した版の数 (本文の file の数) も機械で決まる。1.5 の確定で表の頭の「six frozen texts」は手で直り、表の後の
+    #   「All five are pinned」は残った (issue 12447)。Check 453d が両方の語を FREEZE-DATA の本文の数と照らす
+    texts = len(re.findall(r"(?m)^[0-9a-f]{64}  LICENSES/ACD-\d+\.\d+\.txt$", frozen))
+    tword = next(w for w, n in _NUM_WORDS.items() if n == texts)
     for name in ("REVIEWERS.md", "ACD-1.0.errata.md"):
         text = re.sub(r"\d+× OK", f"{pins}× OK", (L / name).read_text(encoding="utf-8"))
         text = re.sub(r"(pins the SHA-256 of|prints `OK` for all) [a-z-]+ files", rf"\1 {word} files", text)
-        (L / name).write_text(re.sub(r"\(re-run \d{4}-\d{2}-\d{2},", f"(re-run {date},", text), encoding="utf-8")
+        text = re.sub(r"(There are )[a-z-]+( frozen texts)", rf"\g<1>{tword}\g<2>", text)
+        text = re.sub(r"\bAll [a-z-]+ are pinned by SHA-256", f"All {tword} are pinned by SHA-256", text)
+        # 入口の文は「(re-run」と日付の間で改行している。空白 1 つに固定した旧い式は当たらず、1.5 の確定 (12-04) で
+        #   「15 file を 2026-11-23 に回した」(その日は 12 file) が残った (issue 12447)。間の空白はそのまま保つ
+        (L / name).write_text(re.sub(r"\(re-run(\s+)\d{4}-\d{2}-\d{2},", rf"(re-run\g<1>{date},", text), encoding="utf-8")
     # 入口の「ドシエ全体は N 語・本文の M 倍」も機械で決まる。確定で増える file (凍結本文・次の草案・CHANGELIST・
     #   記述子・SPDX XML) で約 1 万語増え、Check 472m の 10% の幅を越えていた (2026-11-09 の予行)。
     rv = L / "REVIEWERS.md"

@@ -210,8 +210,23 @@ def run(ctx):
                 _bad453d.append(f"列挙に無い {sorted(_pins453d - _listed453d)} / FREEZE-DATA に無い {sorted(_listed453d - _pins453d)}")
             elif not _listed453d and "FREEZE-DATA" not in _m453d.group(2):
                 _bad453d.append("段落が file を列挙せず、FREEZE-DATA も指していない (数の出どころが読めない)")
-        check(not _bad453d, f"Check 453d: 入口が述べる pin の数と列挙が FREEZE-DATA の {len(_pins453d)} 件と一致",
-              f"Check 453d: {_bad453d}。確定の道具は数の語だけを置換するので、確定の日に列挙へ新しい版の file を足す", blocking=True)
+        # 版の数 (2026-12-23・issue 12447): 入口の「Which text you are looking at」は凍結した版を 2 か所で数える ——
+        #   表の頭の「There are <N> frozen texts」と表の後の「All <N> are pinned by SHA-256」。1.5 の確定で前者は手で
+        #   six に直り、後者は five のまま 19 日残った (確定の道具は file の数の語しか直していなかった)。両方を FREEZE-DATA
+        #   の本文 (ACD-x.y.txt) の数に縛る。どちらかが無くなったら RED (数える文を消すと黙る形にしない)
+        _texts453d = sum(1 for _name in _pins453d if re.fullmatch(r"ACD-\d+\.\d+\.txt", _name))
+        for _label453d, _pat453d in (("There are <N> frozen texts", r"There are ([a-z-]+|\d+) frozen texts"),
+                                     ("All <N> are pinned by SHA-256", r"\bAll ([a-z-]+|\d+) are pinned by SHA-256")):
+            _hits453d = re.findall(_pat453d, _rvt453d)
+            if not _hits453d:
+                _bad453d.append(f"REVIEWERS.md に「{_label453d}」が見つからない (凍結した版の数を述べる文)")
+            for _raw453d in _hits453d:
+                _got453d = int(_raw453d) if _raw453d.isdigit() else _nw453d.get(_raw453d)
+                if _got453d != _texts453d:
+                    _bad453d.append(f"「{_label453d}」の {_raw453d} / FREEZE-DATA の凍結本文 {_texts453d} 版")
+        check(not _bad453d, f"Check 453d: 入口が述べる pin の数と列挙が FREEZE-DATA の {len(_pins453d)} 件と、凍結した版の数の語が {_texts453d} 版と一致",
+              f"Check 453d: {_bad453d}。確定の道具は数の語だけを置換するので、確定の日に列挙へ新しい版の file を足す"
+              "（版の数の語は prepare_version_freeze.py の finish() が書き直す）", blocking=True)
 
     # ── 490. 確定した本文が、確定の作業で壊れていないこと (BLOCKING) ──────────────────
     # 版の確定は、草案の冒頭を差し替えて本文を別の file へ移す手作業である。Check 468 は草案しか見ず、
