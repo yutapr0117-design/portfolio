@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-24
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZ
 
 ## What
 
-凍結済みの版 (`ACD-1.4` など) を license-review へ出す日に、段 6b (license-discuss に届いてから 30 日) と 6c (未読 0・反映・写しの鮮度) を確かめる。6b は `FROZEN.md` の `<!-- POSTED-VERSION: ACD-x.y <届いた日> <公開アーカイブの URL> -->` から数え、拒否の道 (`POSTING-REJECTED` と `STAGE-6B-DECISION proceed`) も読む。6c は `prepare_version_freeze.gate_6c` をそのまま使う。何も書き換えない。`posted_problems` は Check 453c が毎回使う。
+凍結済みの版 (`ACD-1.4` など) を license-review へ出す日に、段 6b (license-discuss に届いてから 30 日) と 6c (未読 0・反映・写しの鮮度) を確かめる。6b は `FROZEN.md` の `<!-- POSTED-VERSION: ACD-x.y <届いた日> <公開アーカイブの URL> -->` から数え、拒否の道 (`POSTING-REJECTED` と `STAGE-6B-DECISION proceed`) も読む。6c は `prepare_version_freeze.gate_6c` をそのまま使う。適用の版との食い違いは知らせるだけ (`NOTE:`)。何も書き換えない。`posted_problems` は Check 453c が毎回使う。
 
 ## Why
 
@@ -39,6 +39,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 複数の `STAGE-6B-DECISION` を先頭の一件だけで判断しない。過去の判断を記録する場合も、有効な marker は一つにする。
 未来の日付・存在しない日付・未在庫の stub は、証拠が整ったこととして通さない。
 投稿 marker の不正な日付・形も、例外で落ちたり黙って無視したりせず停止理由として返す。
+
+出す版と、このリポジトリが適用している版 (root の `LICENSE` の SPDX tag・`_lib_applied_license` が読む) が違うとき、または一意に読めないときは `NOTE:` の 1 行を出す (2026-12-24・issue 13570)。終了コードは変えない —— 止める項目にするかは合議で決める。承認は特定の字に付くので、違う日に「使っているプロジェクトは 1 件」と書けば、承認を求める字については偽になる (`REVISION-PROTOCOL.md` §2 の 2026-12-23 の追記・register の B2)。
 
 ## Change impact
 
