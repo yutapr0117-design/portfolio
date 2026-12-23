@@ -158,6 +158,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2010-11 | `license-review` | **観測（Villa 氏の 1 通・OSI と同時に FSF にも一覧への掲載を求めている）** | `2010-11-license-review-mpl2-s11-villa-fsf-too-observed.txt` |
 | 2010-11 | `license-review` | **観測（Perens 氏の 1 通・追加の許可は本文の外で、ライセンスは不変に）** | `2010-11-license-review-mpl2-s11-perens-invariant-observed.txt` |
 | 2010-11 | `license-review` | **観測（MPL 2 の案の議論から 1 通・Rosen 氏 2010-11-24・11 条の許しはまったく不要）** | `2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt` |
+| 2010-11 | `license-review` | **観測（MPL 2 Alpha 3 の早期の審査から 1 通・Villa 氏 2010-11-18・誰も OSD の適否を言っていない）** | `2010-11-license-review-mpl2-alpha3-villa-no-one-said-osd-compliant-observed.txt` |
 | 2012〜2020 | `license-review` | **観測（特許を扱う新しい permissive の必要性と、増殖の分類の現状・4 通）** | `2012-to-2020-license-review-need-and-proliferation-categories-cited-observed.txt` |
 | 2002-11〜12 | `license-discuss` | **観測（寄与者の特許の許諾が派生物まで届くか・3 通）** | `2002-11-to-12-license-discuss-mpl-patent-grants-on-derivatives-observed.txt` |
 | 2003-01 | `license-discuss` | **観測（"\"Derivative Work\" for Software Defined" から 1 通・Rosen 氏 2003-01-14）** | `2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt` |
@@ -170,6 +171,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の許諾と、その後の派生物・1 通・2002-11-18）** | `2002-11-license-discuss-mpl-2-2-patent-derivative-behlendorf-observed.txt` |
 | 2002-11 | `license-discuss` | **観測（Behlendorf 氏・寄与者の特許の再許諾の権限を project に渡す特許権者は少ない・1 通・2002-11-21）** | `2002-11-license-discuss-royalty-free-patent-policies-behlendorf-sublicense-not-their-own-observed.txt` |
 | 2010-10-07 | Schmitz 氏（EUPL の起草者） | **観測（netX の審査・一般的な免責は欧州で不当とされ、EUPL は故意と自然人への損害を除外しない理由・Wilson 氏の問いの引用つき）** | `2010-10-license-review-netx-schmitz-liability-exclusion-observed.txt` |
+| 2010-10 | `license-review` | **観測（MPL 2 Alpha 3 の早期の審査の求めから 1 通・Villa 氏 2010-10-21・discuss の Alpha 2 は議論を生まなかった）** | `2010-10-license-review-mpl2-alpha3-villa-discuss-no-discussion-early-review-observed.txt` |
 | 2003-03 | `license-discuss` | **観測（Public Domain を一覧に載せる求め・5 通）** | `2003-03-license-discuss-public-domain-on-the-list-observed.txt` |
 | 2003-03 | `license-discuss` | **観測（AFL と GPL の両立から Behlendorf 氏の 1 通・商標は条件でなく「念押し」なら追加の制限ではない・2003-03-11）** | `2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・既に与えた許諾が取り消せないかは明らかでない）** | `2003-05-license-discuss-language-question-cowan-irrevocable-observed.txt` |
@@ -200,6 +202,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2012-01 | `license-review` | **観測（four corners と PD/CC0 のスレッドから Fogel 氏の 1 通・PD dedication の語・2012-01-02）** | `2012-01-license-review-four-corners-fogel-pd-dedication-not-license-observed.txt` |
 | 2012-01 | `license-review` | **観測（CC0 の話題から Perens 氏の 1 通・他人が出さず作者の提出を待つと決めた先例・2012-01-02）** | `2012-01-license-review-four-corners-perens-wait-for-the-steward-to-submit-observed.txt` |
 | 2012-01 | `license-review` | **観測（CC0 の話題から Perens 氏の 1 通・crayon license は法律家でない人の試作でなく目標の一覧として論じよ・2012-01-03）** | `2012-01-license-review-four-corners-perens-crayon-prototype-by-non-legal-professional-observed.txt` |
+| 2012-01 | `license-review` | **観測（MPL 2.0 の公開から 1 通・Fogel 氏 2012-01-03・OSI が承認した）** | `2012-01-license-review-mpl2-fogel-osi-approved-mpl-2-0-observed.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 1/2 部）** | 票数そのものが証拠なのでスレッドを全部置いた（規則 6）。`2012-03-license-review-cc0-straw-poll-observed-1of2.txt` |
 | 2012-03 | `license-review` | **観測（CC0 の意向調査・全 25 通・2 分割の 2/2 部）** | 同じ束の 2/2 部。`2012-03-license-review-cc0-straw-poll-observed-2of2.txt` |
 | 2010-04 / 2017-04〜05 | `license-review` | **観測（我々の類型の提出 2 件・全 10 通・2 分割の 1/2 部）** | **全期間 census（199 か月）が挙げた 27 件のうち、ドシエ未言及だった 2 件。** **(B) の最初の実質返信は Fontana 氏の *"Do you see anything distinctive about your license relative to FPL/0BSD?"*** ——**Landley 氏が後に我々へ向けたのと同じ問いが 9 年前に在った**。**そして McCoy 氏が試験を言葉にしている** —— *"the wording they use in CC0 is **much more comprehensive** … The language you use is **quite brief**"*。**当てた結果は 5 要素中 4 つ被覆・1 つ未対応**（`review-doctrine.md` §1.129）。**(A) は我々の類型で返信ゼロの 1 例。** |
