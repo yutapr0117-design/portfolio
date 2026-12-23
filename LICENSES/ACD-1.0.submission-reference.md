@@ -633,8 +633,12 @@ than re-argued.
 
 ### 4b. That the licence is not usable only by me
 
-OSI's review process asks a submitter to show that a new licence is **not uniquely usable only
-by the submitter**. Two kinds of evidence are offered: what the text structurally is, and who
+OSI's announcement that its revised review process was live (2023-09-26) said that the submitter of a new licence
+would be asked to [*"provide examples of others’ potential use of the license to demonstrate that it is not a license that is uniquely usable only by the license submitter"*](rounds/2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt#L29-L29), as the License Review Working Group had recommended ([*"Provide examples of others’ potential use of the license to demonstrate that it is not a license that is uniquely usable only by the license submitter."*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L40-L40), 2023-01-26).
+**The current process page (last modified 2024-03-13) does not list this item**, and no record we have read says why
+it is absent (`ACD-1.0.review-readings-13.md` §1.591). It is answered here anyway: the announcement is OSI's own
+statement, and a reviewer may still ask. Richard Fontana, reviewing another licence in 2019, judged it unlikely that it [*"would see any adoption by any other licensors (perhaps not itself a reason for nonapproval but I think worth thinking about)"*](rounds/2019-04-license-review-cal-approval-observed-9of61.txt#L24-L26)
+(`ACD-1.0.against-2.md` #349). Two kinds of evidence are offered: what the text structurally is, and who
 else would plausibly reach for it.
 
 **Structural evidence (verifiable in one command each).**
