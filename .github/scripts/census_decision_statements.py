@@ -587,7 +587,7 @@ def threads(out):
     _zero = zero_hit_names(x[2] for cs in convs.values() for _s, _e, g in cs for x in g)
     print(f"名簿の名で決める側の From に 1 通も当たらない名 {len(_zero)} (既知の 0 の {len(KNOWN_ZERO_NAMES)} 名を除く)"
           + (f": {_zero} —— 表示名の書き方の違いで照らし損ねていないか、写しの From を grep して DECIDER_ADDRS か注を足す" if _zero else ""))
-    rows, topical = [], []
+    rows, topical, small = [], [], []
     for key, cs in convs.items():
         for start, _end, g in cs:
             seen, n, words, hits, topic, unquoted = set(), 0, 0, 0, 0, []
@@ -628,6 +628,12 @@ def threads(out):
                 rows.append(row)
             elif n >= 3 and topic >= TOPIC_MIN:
                 topical.append(row)
+            elif n < CANDIDATE_MIN[0] and words >= CANDIDATE_MIN[1]:
+                # 通の少ない会話で決める側が長く書いたもの (2026-12-23・採掘の依頼・機械層): 委員会の報告・憲章・作業部会の創設は
+                #   1〜2 通で終わり、候補 (3 通以上) にも unquoted-decider / topic-outside (どちらも 3 通以上の会話の中) にも出なかった。
+                #   点は決める側の通の B_TOPICS の語の当たりの和 (unquoted-decider の順位表と同じ数え方)
+                row["b_points"] = sum(sum(b_topic_counts(x[4]).values()) for x in g if is_decider(x[2]))
+                small.append(row)
     # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
     #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
     def to_conv(key, date):
@@ -695,6 +701,14 @@ def threads(out):
           f"（未読 {sum(1 for r in topic_out if not is_read(r))} 件・母数に入れない）: {out}.topic-outside.json")
     for r in (r for r in topic_out if not is_read(r)):
         print(f"  話題・未読: {r['start']}\t{r['title']}  (通 {r['messages']}・話題の語 {r['topic_hits']}・決める側の語 {r['decider_words']})")
+    # 通の少ない会話 (2 通以下・決める側の語が CANDIDATE_MIN[1] 以上) は母数に入れない (2026-12-23・ゲート 6c の母数を変えるかは
+    #   合議で決める)。並びは決定の形が先、次に点の降順、日付 (決定的)。「READ-THREADS に無い」は未読の証明ではない
+    #   (11-15 の LOG は 2 通の会話を READ-THREADS に足さないと決めた)
+    small_out = sorted(small, key=lambda r: (not r["decision_form"], -r["b_points"], r["start"], r["key"]))
+    json.dump(small_out, open(str(out) + ".small-decider.json", "w"), ensure_ascii=False, indent=0)
+    print(f"{CANDIDATE_MIN[0] - 1} 通以下で決める側が {CANDIDATE_MIN[1]} 語以上書いた会話 {len(small_out)} 件（決定の形 "
+          f"{sum(1 for r in small_out if r['decision_form'])}・ドシエの 8 語の一致 0 が {sum(1 for r in small_out if r['dossier_hits'] == 0)}"
+          f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}・母数に入れない）: {out}.small-decider.json")
     print(f"いまの語では候補でないが一覧に在る（{len(kept)} 件・うち未読 {sum(1 for r in kept if not is_read(r))} 件）")
     # そのうち未読の会話の名も出す (portfolio-00 の依頼・2026-11-11): ドシエが引用するほど語の当たりが増え、未読の
     #   会話が「候補の外・一覧に在る」へ移る。母数は一覧で固定されるので数は動かないが、どれが移ったかを AS-OF に
