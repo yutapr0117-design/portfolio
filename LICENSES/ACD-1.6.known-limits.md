@@ -72,7 +72,7 @@ None at present: the three gaps first left here for the word limit were closed i
 
 6. _One subject in several sections_ (Sections 5.4(a), 6.2 and others; LH-25). Groups of sections address one subject (personality and privacy, irrevocability, the law's limits, liability, patents), so a reviewer could argue subtle contradictions; Sections 5.4(a) and 6.2, for example, use two expressions for names. The groups are not merged into one place (agenda 109). Other side: earlier audits raised this three times.
 
-7. _Lower-case "work"_ (whole text; LH-49). Lower-case words spelled like defined terms (Work, Reservation) leave the reader to decide which meaning applies. One use in Section 2.6 was reworded; the remaining six uses of *work* are kept because each has a different, general meaning (agenda 108).
+7. _Lower-case "work"_ (whole text; LH-49). Lower-case words spelled like defined terms (Work, Reservation) leave the reader to decide which meaning applies. One use in Section 2.6 was reworded; the remaining seven uses of *work* (Sections 2.2 and 6.3, and five in the example notice, one of which, *No conditions are imposed on the work*, came in with agenda 123) are kept because each has a different, general meaning (agenda 108).
 
 8. _Derivative and collective works_ (Section 2.2; LH-52). Section 2.2 lists making derivative and collective works but lets a recipient distribute *"the Work and any adaptation of it"*, without saying whether those count as adaptations (errata E94). The four modification words and the one distribution word are deliberately left unchanged (agenda 34).
 
