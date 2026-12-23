@@ -30,6 +30,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-06 | `license-discuss` | **観測（license-discuss 2026-06 の Linkumori から 1 通・Vidal 氏 2026-06-23・十分に練ってから戻せ）** | `2026-06-license-discuss-linkumori-vidal-thoroughly-developed-observed.txt` |
 | 2025-12 | `license-discuss` | **観測（"Total Reciprocity Public License (TRPL v1.0)" から 3 通・出力を派生物とみなす条は使用の制限か、ライセンスが法の語を作り直すこと）** | `2025-12-license-discuss-trpl-functional-output-observed.txt` |
 | 2025-12 | `license-discuss` | **観測（同じ会話から 2 通・同じ誤解がほぼ月に一度来ること、出力への条件は契約でしか働かず同意した者しか縛らないこと）** | `2025-12-license-discuss-trpl-once-a-month-and-contract-observed.txt` |
+| 2025-12 | `discuss.opensource.org` | **観測（Discourse 1333「Distillation and OSS Licensing」の全 5 投稿・Berkus 氏・Sado 氏 2025-12-08〜25・蒸留と OSD 9）** | `2025-12-osi-discourse-distillation-oss-licensing-observed.txt` |
 | 2025-07〜10 | `license-review` | **観測（PPPL BSD-3 の提出から 4 通・名前だけが違う同じライセンスは承認しない、著作権者の表示はライセンスの外に置く、名は steward が決める）** | `2025-07-to-10-license-review-pppl-same-license-new-name-observed.txt` |
 | 2025-07 | `license-review` | **観測（The Better Attribution License の審査から 1 通・Chestek 氏 2025-07-19・起草の型）** | `2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt` |
 | 2025-07 | `license-review` | **観測（BSD-3-Clause-Open-MPI から Chestek 氏の 1 通・異議は無く、いま使われてもいる・2025-07-13）** | `2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt` |
