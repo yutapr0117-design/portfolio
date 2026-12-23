@@ -26,6 +26,7 @@ from pathlib import Path
 # ゆえ無影響だが、ローカル自走の調査時間を浪費する。以降の import で .pyc を一切書かせないことで「今後 .pyc が生成されない ⟹ stale 化しえない」を構造的に保証する。
 sys.dont_write_bytecode = True
 import probe_scope  # noqa: E402,F401 —— mutation-probe 専用 (CHECK_ONLY_MODULE が無ければ何もしない)
+import consistency_timing  # noqa: E402,F401 —— CHECK_TIMING=1 のときだけ module ごとの run の所要を測り、終わりに上位を 1 行出す (CI の step だけが立てる)
 
 # 純 I/O helper は sibling module `_lib_io.py` に抽出 (check-repository-consistency-
 # map.md §4 で予告された helper-first 抽出の第一歩)。sibling import は Python が

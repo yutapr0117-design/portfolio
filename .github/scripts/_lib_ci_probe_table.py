@@ -22,6 +22,7 @@ def tools489(draft_version: str) -> tuple:
         (["check_deployed_freshness.py", "--dossier-self-test"], r"dossier reachability self-test: [1-9]\d* passed"),
         (["scan_draft_terms.py", "--self-test-spelling"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["_lib_legal_holes.py", "--self-test"], r"legal-holes self-test: 30 passed / 30"),
+        (["consistency_timing.py", "--self-test"], r"consistency-timing self-test: 2 passed / 0 failed"),
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 25 passed / 25"),
         (["measure_trial.py", "--self-test"], r"measure-trial self-test: 9 passed / 9"),
         (["touch_last_updated.py", "--self-test"], r"touch-last-updated self-test: 7 passed / 7"),
