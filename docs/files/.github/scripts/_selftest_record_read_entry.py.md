@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_selftest_record_read_entry.py
 audience: ai, human, 監査人
-last-updated: 2026-12-21
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/record_read.py / .github/scripts/checks_ci_verify.py (Check 489)
 ---
 
@@ -38,3 +38,5 @@ CLI の保存先・記録書式を変えるときは、拒否時の全記録と 
 ## scripts の写し（2026-12-21）
 
 `.github/scripts` は最初に 1 回だけ一時 dir へ写します。各ケースは、その写しから hard link でつなぎます（張れない file system では写します）。19 ケースが毎回 270 file を写していて、遅い Mac の profile では 89 秒のうち 20 秒が写しでした。link 先は写しの写しなので、道具が file を書いても repo は変わりません。hard link は symlink と違い、`Path(__file__).resolve()` はケースの dir を指したままです。
+
+- 2026-12-23（機械層・自己検査の遅さ）: scripts を 1 回だけ写し、20 のケースが同じ一時の木を使う。ケースの前に、`.github` の外（LICENSES・docs・cache・.git）を全部消すので、各ケースは新しい木と同じ形から始まる。前はケースごとに 300 file の hard link を張って消していて、7.3 秒のうち sys の 2.3 秒がそれだった（7.31 → 5.00 秒）。道具は PYTHONDONTWRITEBYTECODE=1 で回り scripts を書かない。それを前提にせず、全ケースの後に `.github` の指紋が写した時と同じことを確かめ、違えば失敗の行を足す。旧と新の `--json` の結果は、一時の path を伏せると同じ（20 / 20）。使い回しの消し方を壊す形は、次のケースの mkdir が FileExistsError で落ちるので黙らない。指紋の照らしは、いまの道具が scripts を書かないので RED を実測できず、mutation は登録していない。
