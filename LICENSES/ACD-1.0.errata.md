@@ -20,7 +20,8 @@ frozen" reads as a discipline rather than as a way of not answering.
 for example, record words removed in 1.1 that are present in 1.0. They are regressions in the
 successor, not unrepaired defects in 1.0. A frozen text stays unchanged; that does not mean every
 entry applies to it. Read each row's affected version and status before attributing a defect or
-its repair to a particular text.
+its repair to a particular text. No entry is numbered 84: the row after E83 was numbered
+E85 on 2026-11-15, and no entry was withdrawn, so the numbers run one past the count.
 
 ## Why nothing is fixed
 
