@@ -33,7 +33,17 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        見ない (外部取得が要る・CI は取らない)。**限り** (議題 150 の逆側): 一致するのは取った byte と置いた byte であって、正しい
        投稿か (誤字の無い転記か・別の topic を取っていないか) ではない —— 照らすのは投稿の番号の並びと各本文の sha だけ。
        読みの規則 (round_problems の本文の切り出し・newline="") を変える PR では、この Check がその PR で全部の受領文を照らす
-       ので、一斉の赤はその PR の CI に出る。書き手 (round_text) の正規化を変えても、置いた受領文には効かない
+       ので、一斉の赤はその PR の CI に出る。書き手 (round_text) の正規化を変えても、置いた受領文には効かない。
+       **枠** (議題 150 の条件 (c)): round_problems は既に置いた受領文の枠 (頭の欄・`----- begin verbatim -----`・
+       `----- post T/N -----`・投稿の頭の欄・空行・終わりの LF) を読み続ける。枠を変えるなら旧い枠も読む (頭に枠の版を足す)。
+       実物の枠を写した固定の見本 `DISCOURSE_FRAME_SAMPLE` が self-test にあり、旧い枠を読めなくした PR はその段で名指しで赤くなる。
+       頭の Source の posts の一覧・投稿の印・各投稿の URL の /T/N が同じ投稿を指すことも照らす (任意の点・題も URL も揃った
+       取り違えは残る)。
+       **覆う範囲** (採掘の条件 (c)): Raw-SHA256 は投稿の本文だけを覆い、頭の欄 (受領文の頭・投稿の頭) は覆わない —— 頭の欄の
+       指し先の誤りは〔訂正〕の印で直せる。本文は直さない。
+       **取得の道具の読み方を変える PR** (採掘の条件 (d)): round と fetch の読み方を変える PR は、同じ PR で既存の受領文を round で
+       置き直すか、473e の緑を示す。hash を手で書き換えて黙らせない。取り直しは新しい受領文の名で置き、古い受領文は消さず
+       書き換えない (ドシエの条件 (c)・#Lnn で引く冊が在る)
 """
 import re
 
@@ -85,6 +95,31 @@ def law_snapshot_selftest_errors() -> list[str]:
 
 
 DISCOURSE_SOURCE = "Source: OSI Discourse forum (discuss.opensource.org)"
+# 実物の受領文 (2025-03-osi-discourse-board-agreement-observed.txt・2026-12-23 の取得) の枠を写した固定の見本 (議題 150 の条件 (c))。
+#   投稿を 856/1 の 1 本に、本文をその 1 行目に縮めた (sha はその 1 行の sha)。枠 (頭の欄・区切り・投稿の印・投稿の頭の欄・空行・
+#   終わりの LF) は実物の byte のまま。round_text で作らない —— 書き手と読み手を同じ PR で変えても、置いた受領文の枠を読めなく
+#   なれば、この見本が self-test で先に赤くなる
+DISCOURSE_FRAME_SAMPLE = "\n".join((
+    'Source: OSI Discourse forum (discuss.opensource.org), posts 856/1 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)',
+    'Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)',
+    'Retrieved-UTC: 856/1=2026-12-23T07:47:14Z',
+    'Raw-SHA256: 856/1=b6f592062d1ece1c268f681798d3ec7076a4fd5d5f55dc7e2dfc120f4a8fa434',
+    'Messages: 1 posts selected by topic/post number.',
+    'Senders: Thierry Carrez (ttx)',
+    "Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.",
+    'Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.',
+    '',
+    '----- begin verbatim -----',
+    '----- post 856/1 -----',
+    'From: ttx (Thierry Carrez)',
+    'Date: 2025-03-03T10:33:15.572Z',
+    'Version: 2 (updated 2025-03-04T09:04:13.128Z)',
+    'Topic: What do you think of the Board Agreement?',
+    'URL: https://discuss.opensource.org/t/what-do-you-think-of-the-board-agreement/856/1',
+    '',
+    'Welcome all! Looking forward to working with you.',
+    '',
+))
 
 
 def read_round(path) -> str:
@@ -103,8 +138,44 @@ def discourse_round_problems(rounds) -> tuple[int, list[str]]:
                 found.add(path)
     problems = []
     for path in sorted(found):
-        problems.extend(f"{path.name}: {issue}" for issue in round_problems(read_round(path)))
+        text = read_round(path)
+        problems.extend(f"{path.name}: {issue}" for issue in round_problems(text) + discourse_frame_problems(text))
     return len(found), problems
+
+
+def discourse_frame_problems(text: str) -> list[str]:
+    """頭の Source の posts の一覧・本文の投稿の印・各投稿の頭の URL の /T/N が、同じ投稿を同じ順に指すこと (議題 150 の任意の点)。
+
+    取り違え (別の投稿の頭や本文を置いた) の一部が安く取れる。題も URL も揃った取り違えは残る (正しい投稿かは見ない)。
+    区切りが 1 つでない受領文は round_problems が名指すので、ここは何も言わない。
+
+    >>> from discourse_posts import RULE
+    >>> ok = "Source: OSI Discourse forum (discuss.opensource.org), posts 5/1 (body: x)\\n" + RULE + "----- post 5/1 -----\\nURL: https://discuss.opensource.org/t/a/5/1\\n\\nB\\n"
+    >>> discourse_frame_problems(ok)
+    []
+    >>> discourse_frame_problems(ok.replace("/t/a/5/1", "/t/a/5/2"))
+    ['5/1: 投稿の頭の URL が同じ投稿を指さない (URL: https://discuss.opensource.org/t/a/5/2)']
+    >>> discourse_frame_problems(ok.replace("posts 5/1 (", "posts 5/2 ("))
+    ['頭の Source の posts [(5, 2)] と本文の投稿 [(5, 1)] が違う']
+    """
+    from discourse_posts import POST_RULE, RULE
+    if text.count(RULE) != 1:
+        return []
+    head, body = text.split(RULE, 1)
+    source = re.match(r"Source: OSI Discourse forum \(discuss\.opensource\.org\), posts ([\d/, ]+?) \(", head)
+    if not source:
+        return ["頭の Source に posts の一覧が無い"]
+    listed = [tuple(int(x) for x in pair.split("/")) for pair in re.findall(r"\d+/\d+", source.group(1))]
+    marks = list(POST_RULE.finditer(body))
+    seen = [(int(m.group(1)), int(m.group(2))) for m in marks]
+    bad = [] if listed == seen else [f"頭の Source の posts {listed} と本文の投稿 {seen} が違う"]
+    for i, mark in enumerate(marks):
+        header = body[mark.end():marks[i + 1].start() if i + 1 < len(marks) else len(body)].split("\n\n", 1)[0]
+        url = re.search(r"^URL: https://discuss\.opensource\.org/t/[^\s/]+/(\d+)/(\d+)$", header, re.M)
+        if not url or (int(url.group(1)), int(url.group(2))) != seen[i]:
+            shown = url.group(0) if url else next((ln for ln in header.split("\n") if ln.startswith("URL:")), "URL の行が無い")
+            bad.append(f"{seen[i][0]}/{seen[i][1]}: 投稿の頭の URL が同じ投稿を指さない ({shown})")
+    return bad
 
 
 def discourse_round_selftest_errors() -> list[str]:
@@ -119,6 +190,12 @@ def discourse_round_selftest_errors() -> list[str]:
     got = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(raw).hexdigest(), "topic_title": "T"}
     text = round_text([(1, 2, raw, meta, got)], "Observed.", "2026-12-23")
     bad = []
+    from discourse_posts import round_problems
+    if round_problems(DISCOURSE_FRAME_SAMPLE) + discourse_frame_problems(DISCOURSE_FRAME_SAMPLE):
+        bad.append("Discourse の受領文の self-test: 実物の枠を写した固定の見本を読めない (受領文の枠を変えたなら、旧い枠も読む"
+                   f" —— 置いた受領文は枠を変えない): {round_problems(DISCOURSE_FRAME_SAMPLE) + discourse_frame_problems(DISCOURSE_FRAME_SAMPLE)}")
+    if not discourse_frame_problems(DISCOURSE_FRAME_SAMPLE.replace("/856/1\n", "/856/2\n")):
+        bad.append("Discourse の受領文の self-test: 投稿の頭の URL が別の投稿を指しても拾わない")
     with tempfile.TemporaryDirectory() as tmp:
         rounds = Path(tmp)
         (rounds / "2026-12-osi-discourse-sample-observed.txt").write_bytes(text.encode("utf-8"))
@@ -129,6 +206,12 @@ def discourse_round_selftest_errors() -> list[str]:
         count, problems = discourse_round_problems(rounds)
         if count != 2 or [p.split(":", 1)[0] for p in problems] != ["2026-12-renamed.txt"]:
             bad.append(f"Discourse の受領文の self-test: 名を替えて書き換えた受領文を拾わない ({count}, {problems})")
+        # 空白だけの書き換え (2 行を 1 行に繋ぐ) も本文の書き換えとして拾う (2026-12-23・議題 150 のドシエの頼み)
+        (rounds / "2026-12-renamed.txt").unlink()
+        (rounds / "2026-12-osi-discourse-joined-observed.txt").write_bytes(text.replace("Line one\r\nLine two", "Line one Line two").encode("utf-8"))
+        count, problems = discourse_round_problems(rounds)
+        if count != 2 or [p.split(":", 1)[0] for p in problems] != ["2026-12-osi-discourse-joined-observed.txt"]:
+            bad.append(f"Discourse の受領文の self-test: 2 行を 1 行に繋いだ (空白だけの) 書き換えを拾わない ({count}, {problems})")
     return bad
 
 
@@ -462,7 +545,9 @@ def run(ctx):
         (f"Check 473e: {_bad473e}。rounds/ の受領文は本文を直さない (rounds/README.md)。Discourse の投稿は後から直せるので、"
          "置いた本文が取得の時点の byte でなくなると、決める側の逐語がいつの文かを確かめられない。**直し方**: 誤字や取り違えの "
          "訂正は受領文を直さず、分析の側 (読みの冊の節) に書く。取り直すなら discourse_posts.py fetch --refetch で取り、"
-         "discourse_posts.py round で新しい受領文を置く (議題 150 の条件 (a))"),
+         "discourse_posts.py round で新しい受領文の名で置く。古い受領文は消さず書き換えない (#Lnn で引く冊が在る)。"
+         "取得の道具 (round と fetch) の読み方を変えた PR なら、同じ PR で既存の受領文を round で置き直すか 473e の緑を示す。"
+         "hash を手で書き換えて黙らせない (議題 150)"),
         blocking=True,
     )
 

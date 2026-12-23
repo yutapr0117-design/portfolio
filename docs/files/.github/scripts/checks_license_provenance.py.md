@@ -55,3 +55,5 @@ Check 473b は、主要4面に目的の出所が在ることに加え、旧 `Pro
 
 - 2026-12-23: **Check 473e（BLOCKING）** を足した。Discourse の受領文（`discourse_posts.py round` が置く）の各投稿の本文が、ヘッダの Raw-SHA256 と一致することを見る。受領文は名の型（`*-osi-discourse-*-observed.txt`）と、頭の `Source: OSI Discourse forum` の和で拾う。読みは `read_round`（newline=""）で、既定の読みだと CRLF が LF に替わって合わなくなる。0 本なら RED。自己検査（`discourse_round_selftest_errors`）は、本物の `round_text` で作った CRLF の受領文と、名を替えて書き換えた受領文を一時の rounds/ に置く。改行の読み・頭の Source での拾い・round_problems の当てを外す mutation を 3 本登録した。
 - 2026-12-23（議題 150 の条件）: RED の文に直し方（訂正は分析の側に書く・取り直すなら fetch --refetch → round）を書いた。docstring に、編集された投稿（版 2 以上）は取った日の版の本文で照らすことと、照らす限り（一致するのは取った byte と置いた byte で、正しい投稿かではない・読みの規則を変える PR はその PR の CI で全受領文が照らされる）を書いた。
+- 2026-12-23（議題 150 の条件 (c) と任意の点）: 実物の受領文の枠を写した固定の見本 `DISCOURSE_FRAME_SAMPLE` を self-test に置いた（旧い枠を読めなくした PR が名指しで赤くなる）。`discourse_frame_problems` で、頭の Source の posts の一覧・投稿の印・各投稿の URL の /T/N が同じ投稿を指すことを照らす（doctest 3 例・mutation 1 本）。
+- 2026-12-23（議題 150 の決定・5 / 0 / 0）: ドシエの条件（取り直しは新しい受領文の名で・古い受領文は消さず書き換えない）と採掘の条件（Raw-SHA256 は本文だけを覆い頭の欄は覆わない・取得の道具の読み方を変える PR は同じ PR で置き直すか 473e の緑を示す・hash を手で書き換えない）を docstring と RED の文に書いた。self-test に空白だけの書き換え（2 行を 1 行に繋ぐ）の例を足した（ドシエの頼み）。
