@@ -14,9 +14,9 @@
 
 - [`CONTRAST.md`](CONTRAST.md) —— Codex の比較表を byte のまま置いた (対照案 206〜310 の読む順と、既存の 6 ライセンスで足りる場合の検証・PR 10580・issue 10579)。1.6 草案に対する比較で、議題 141 の組が採られれば下敷きは変わる。採否の物差しは下の各案と同じ。
 
-- [`DOC-CHECKS.md`](DOC-CHECKS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+- [`DOC-CHECKS.md`](DOC-CHECKS.md) —— Codex が自分で書いた説明照合の索引と併用比較（D104・byte のまま受けた）。受け方の説明は下の `DOCCHECKS.md`。
 
-- [`DOCCHECKS.md`](DOCCHECKS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+- [`DOCCHECKS.md`](DOCCHECKS.md) —— Codex の説明照合（`docchecks/D*.md` を `check_docclaims.py` が読む・D001〜D103 の 103 本と道具・2026-12-23 の 2 本の束・統合が書いた）の説明・限り・照らした範囲。D の「英語の検討案」は外向きの冊へ写す文でも下書きでもない（B14）—— 外向きの冊を変える道は議題 146 の付け替えと持ち主の PR だけ。pin は外向きの冊の blob なので、付け替えの後に取り直す（2026-12-23 に ADOPTING が動き、既定の実行は source drift で止まる）。
 
 - [`EFFECTS.md`](EFFECTS.md) —— Codex の反例検査（`effects/E*.json` を `check_boundaries.py --effects` が読む）の説明・限り・照らした範囲と、1.7 の予行で `retain` が切れる 36 本（2026-12-22 の束・E001〜E088）と 3 本（2026-12-23 の束・E089〜E100）（統合が書いた）。1.6 草案に対する照らしで、議題 141 が採られれば `retain` を 1.7 の語へ当て直す。
 
