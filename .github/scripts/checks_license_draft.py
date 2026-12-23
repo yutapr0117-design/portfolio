@@ -124,7 +124,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **468ao は、草案の列の最後の項に、列の項とも前置詞の目的語とも読める *with X and Y* が無いことを見る**（scan_draft_ambiguity の
        (v)・議題 125 の週次・2026-12-23）—— Codex の 1.7 試案 540 本を 1.6 草案へ 1 本ずつ当てると 2 件の新しい当たりが出て、いまの
        1.6 草案の §2.6 *combination with other material and model training* にも 1 件ある。凍結版 1.0〜1.5 は 0 件。直さないと決めた
-       当たりは _lib_draft_advisory_checks.LIST_TAIL_REASONS に理由を書き、直したら消す（消し忘れも鳴る）。 (ADVISORY)
+       当たりは _lib_draft_advisory_checks.LIST_TAIL_REASONS に理由を書き、直したら消す（消し忘れも鳴る）。審査の場でも列の区切りの
+       読みは論点になった（CAL 2019・OpenMDW 2026 の McCoy Smith 氏・表の上の注）。議題 151 で 5 / 0 / 0。 (ADVISORY)
 """
 import json
 import re
