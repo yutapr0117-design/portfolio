@@ -1,0 +1,107 @@
+Source: OSI license-review public archive, 2017-April.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2017-April.txt=2026-10-24T12:27:04Z
+Messages: 2 selected from 2 subject-filter matches.
+Subject-filter: literal "ESA-PL: two issues"
+Selected-subjects: ["ESA-PL: two issues"]
+Senders: Richard Fontana, Josh berkus
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From fontana at sharpeleven.org  Thu Apr  6 14:16:59 2017
+From: fontana at sharpeleven.org (Richard Fontana)
+Date: Thu, 06 Apr 2017 10:16:59 -0400
+Subject: [License-review] ESA-PL: two issues
+Message-ID: <1491488219.998429.936303288.5CD654C2@webmail.messagingengine.com>
+
+As promised last week, here are two concerns I have with the ESA-PL
+(reference: 
+
+First,  section 7 says:
+
+"If You have knowledge that exercising rights granted by this License
+infringes third party's intellectual property rights, including without
+limitation copyright and patent rights, You must:
+(a) take reasonable steps (such as notifying appropriate mailing lists
+or newsgroups) to inform ESA and those who received the Software about
+the infringement; and
+(b) cease infringing uses of the Software until You have been granted or
+have otherwise acquired the respective rights or modified the Software
+so that the Modification is non-infringing."
+
+7a itself is questionable but there is some precedent for open source
+licenses with similar provisions. 7b however is the first instance I can
+recall seeing of a putative open source license attempting to police
+third-party infringement. I am concerned that there could be situations
+where the most appropriate thing for a licensee to do is to continue
+activity that might be considered infringing and where it would be
+unjustifiable for such activity to be a basis for losing the ESA-PL
+license grant.  The provision also seems to assume that whether
+infringement occurs or not is something that will be clear cut; in most
+cases it probably won't be. 
+
+If the response to this is 'OK but what provision of the OSD does that
+violate', well, if you can lose your license on the pretext that by
+exercising the open source license grants you failed to cease some form
+of third-party infringement, then the open source license grant (and
+therefore everything the OSD is supposed to guarantee) is sort of
+meaningless. 
+
+Second, section 4.4 says:
+
+"4.4 The Software may include a "NOTICE" text file containing general
+notices. Any Contributor can create such a NOTICE file or add notices to
+it, alongside or as an addendum to the original text, provided that such
+notices cannot be construed as modifying the License. If the Software
+displays all or part of the notice file (e.g. in an "About" or "Release
+Notes" window), Your Modifications must retain such display. However, if
+the Software does not display such notice, You do not need to make it do
+so."
+
+The second part of this is is reminiscent of the widely-ignored GPLv2
+2(c). The problem I see here is one that was raised by the OSI community
+back in ~2007 during the badgeware crisis. What if the 'Software'
+displays the notice file, but my Modifications are not susceptible to
+displaying the notice (e.g. I have copied some code from the original in
+a noninteractive program)? Either I can't comply with this provision or
+I am forced to make my software capable of displaying the notice.  This
+problem does not exist in GPLv2 (or the counterpart 'Appropriate Legal
+Notices' provision of GPLv3). (I am not suggesting that ESA-PL is a
+badgeware license, but that this provision raises some problems that
+also existed historically in some badgeware licenses.)
+
+Richard
+
+
+
+From josh at postgresql.org  Thu Apr  6 19:44:56 2017
+From: josh at postgresql.org (Josh berkus)
+Date: Thu, 6 Apr 2017 12:44:56 -0700
+Subject: [License-review] ESA-PL: two issues
+In-Reply-To: <1491488219.998429.936303288.5CD654C2@webmail.messagingengine.com>
+References: <1491488219.998429.936303288.5CD654C2@webmail.messagingengine.com>
+Message-ID: <0842ef71-bc38-802d-c48e-71c859daa564@postgresql.org>
+
+On 04/06/2017 07:16 AM, Richard Fontana wrote:
+> 7b however is the first instance I can
+> recall seeing of a putative open source license attempting to police
+> third-party infringement. I am concerned that there could be situations
+> where the most appropriate thing for a licensee to do is to continue
+> activity that might be considered infringing and where it would be
+> unjustifiable for such activity to be a basis for losing the ESA-PL
+> license grant.  The provision also seems to assume that whether
+> infringement occurs or not is something that will be clear cut; in most
+> cases it probably won't be. 
+
+Also, in many cases, it won't be possible to cease the infringing use of
+the software without ceasing use of the software entirely.  And 7b
+doesn't make any distinction between upstream infringement and
+downstream infringement, which are really different cases.
+
+I personally see 7b as a violation of the OSD, although it would take
+some argument about which specific clause it violates (I'm thinking 1, 6
+or 9).
+
+--Josh Berkus
+
+
