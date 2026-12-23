@@ -149,10 +149,21 @@ def run_mixed_coordination(check, _flat468ab) -> None:
 
 
 # 型 (v) の当たりのうち、いまの作業中の版では直さないと決めたもの (節, 当たりの句) → 理由。直したら行を消す (消し忘れは鳴る)。
-#   1.6 草案は門の pin の下 (ACD-1.6-GATE.md・2026-12-18 から 7 日) で、本文を直すと 7 日が初めからになる (2026-12-23・統合)
+#   鍵は条の字 (節と当たりの句) で、版の名を持たない —— 次版の草案は前の版の byte の写しで開くので、開く PR でも同じ鍵で合い、
+#   行を写す手順は要らない (議題 151 の統合の条件 (a))。行には出口を 2 つ書く: 次版の草案で直す / 直さないなら、どちらに読んでも
+#   効果が同じことを issue 9004 の形で記録して閉じる (同 (b))。1.6 草案は門の pin の下 (ACD-1.6-GATE.md・2026-12-18 から 7 日) で、
+#   本文を直すと 7 日が初めからになるので直さない (同 (c))
+#   なぜ ADVISORY に値するか (議題 151 の採掘の条件 (d)): 審査の場で、列の区切りの読みの割れが論点になった記録が 2 つある。
+#   - rounds/2019-04-license-review-cal-approval-observed-7of61.txt L110〜L126: Fontana 氏が CAL の Modified Work の列を 2 通りに
+#     読んだ (前置詞句がどの項に掛かるか)。L187: McCoy Smith 氏が Oxford comma を使う機会だと返した。
+#   - rounds/2026-08-license-review-openmdw-fontana-exhaustion-implied-license-vary-observed.txt L62: McCoy Smith 氏 (2026-08-13・
+#     委員長の在任の範囲は _lib_chair_terms) が、", and" の後ろが前の句に掛かるかを "the Oxford comma debate" として問うた
+#     (Fontana 氏の返信が引く)。
+#   逆側: どちらも問いか勧めで、審査の結論 (承認・却下の理由) にはなっていない。割れが効果を変えるかは場面ごとに読む
 LIST_TAIL_REASONS = {
     ("2.6", "modification, translation, combination with other material and model training"):
-        "1.6 は門の pin の下・1.7 草案で直す (直列のカンマを戻すか、列の項を並べ替える)",
+        "1.6 は門の pin の下。出口は 2 つ: 1.7 草案で直す (直列のカンマを戻すか、列の項を並べ替える・どちらも語数 +0) / 直さないなら、"
+        "model training を例の 5 つ目と読んでも combination with の目的語と読んでも効果が同じことを記録して閉じる",
 }
 
 
