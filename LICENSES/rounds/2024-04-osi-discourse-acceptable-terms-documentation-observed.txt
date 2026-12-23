@@ -1,0 +1,181 @@
+Source: OSI Discourse forum (discuss.opensource.org), posts 313/1, 313/2, 313/3, 313/4, 313/5, 313/6, 313/7, 313/8 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)
+Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)
+Retrieved-UTC: 313/1=2026-12-23T10:36:53Z, 313/2=2026-12-23T10:37:10Z, 313/3=2026-12-23T10:37:28Z, 313/4=2026-12-23T10:37:45Z, 313/5=2026-12-23T10:38:02Z, 313/6=2026-12-23T10:35:14Z, 313/7=2026-12-23T10:38:20Z, 313/8=2026-12-23T10:38:37Z
+Raw-SHA256: 313/1=56f4ba07820c679be2a6032b0ce45246737d0250f4e2ec0c3baf4d7c7b5896c3, 313/2=4a33cde130c5d0914fe2558dabc7661c4b68589a26a8533c297a5efe74b10269, 313/3=2686f9bee05ab093c960d8a004a73955bb8a5e78d2a64fc3d7fe714146ba838e, 313/4=e0ac99339f257fa45e988c573af3369d6be8bc22872c7aeca2a4d6bca6b62e75, 313/5=0eebc17309700effa9a4ec037dd1d7e429ffb217d9380a763e93c7436e2db247, 313/6=ee9dbc5a1ceb510b4a9d9e89b994ad0ce1d0bab77343acbf645ddd9b1da2ec49, 313/7=b894d5ac12cd4803e77def1cedcc15b30e98e5116428a77a22d4139e62e137cb, 313/8=95e64e1ebda195b43a9c32c6eee84ce2c67a8f120bbf6db183a81986513e0616
+Messages: 8 posts selected by topic/post number.
+Senders: Stefano Maffulli (stefano), Matija Šuklje (hook), Carlo Piana (Kappa), Simon Phipps (webmink), Shuji Sado (佐渡 秀治) (shujisado), Kabir Veitas (kabir.kbr)
+Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.
+Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.
+
+----- begin verbatim -----
+----- post 313/1 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-04-23T14:56:15.251Z
+Version: 1 (updated 2024-04-23T14:56:15.251Z)
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/1
+
+The table in the [checklist](https://hackmd.io/i7aIMKLHQc6Vx6Rh7m1w8g?both#Table-of-default-required-components) contains a column that refers to the acceptable legal framework for each of the components.
+
+A [comment](https://hackmd.io/i7aIMKLHQc6Vx6Rh7m1w8g?comment=e0c9ecd8-7d56-4682-928c-dfc4fd18a5df&) from @hook and a discussion at the in-person workshop last week highlighted that the term used in the draft is not appropriate.
+
+I think that for code components we can easily require to be made available under an `OSI Approved License`.
+
+For model parameters, since the legal regimes are less clear, the recommendation from the workgroup in Gothenburg settled on the term `Available under OSD-conformant terms` which implies that the terms will have to be reviewed under the lens of the Open Source Definition... An exercise to start soon (stay tuned.)
+
+The issue is with the **documentation** for the components in the class of **Data transparency**: There is no formal definition of "open documentation" and the OSI hasn't reviewed licenses popular for documentation, like CC-BY. Some of these licenses would comply with the Open Source Definition though, so as @zack [suggested](https://discuss.opensource.org/t/report-of-working-group-document-review/292/3?u=stefano) before, we should be able to use a term like  `OSD-compliant` or `OSD-compatible`
+
+## What wording would you prefer to accompany the requirements for documentation about the data?
+
+[poll type=regular results=always public=true chartType=bar]
+* Available under OSD-compliant license
+* Available under OSD-compatible license
+[/poll]
+----- post 313/2 -----
+From: hook (Matija Šuklje)
+Date: 2024-04-24T08:06:20.415Z
+Version: 3 (updated 2024-04-24T09:15:32.806Z)
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/2
+
+# Documentation license
+
+[quote="stefano, post:1, topic:313"]
+The issue is with the **documentation** for the components in the class of **Data transparency**: There is no formal definition of “open documentation” and the OSI hasn’t reviewed licenses popular for documentation, like CC-BY. Some of these licenses would comply with the Open Source Definition though, so as @zack [suggested](https://discuss.opensource.org/t/report-of-working-group-document-review/292/3) before, we should be able to use a term like `OSD-compliant` or `OSD-compatible`
+[/quote]
+
+I have concerns about both options:
+
+- _OSD-compliant_ would mean that documentation would need to be under a license that fulfils all ten OSD criteria, and many of those are quite software-specific. This could be tricky, there is a reason why OSI hasn’t approved (m)any non-software licenses thus far.
+- as for _OSD-compatible_, it seems a bit ambiguous what that even means. So many proprietary licenses are compatible with so many (non-copyleft) OSD-compliant licenses, that I fear this means almost nothing. (Well, not exactly nothing, as it does mean the documentation license cannot remove the FOSS’ness of the code license, at least.)
+
+Open Knowledge Foundation (OKFN) has their own “Open Definition”, which is perhaps the best drafted definition of open data and open content I’ve seen so far:
+
+https://opendefinition.org
+
+(There is also the [Definition of Free Cultural Works](https://freedomdefined.org/), based on the 4 freedoms, which used to have quite some traction back in the day, but I haven’t followed its development in ages, to see how it fares nowadays. It seems the definition has not changed much in almost a decade.)
+
+:bulb: As such, **I propose to adopt _The Open Definition_ from OKFN** for non-code stuff.
+
+# Code license :wrench: :arrow_right: :gear: :gear:
+
+[quote="stefano, post:1, topic:313"]
+I think that for code components we can easily require to be made available under an `OSI Approved License`.
+[/quote]
+
+A further complication is whether (for code) we’d also consider licenses that are tagged as:
+
+- non-reusable
+- redundant
+- superseded
+- voluntarily retired
+- …
+
+These are technically OSI-approved, just that OSI suggest not to use them.
+
+The new tagging/classification of licenses is a great thing, but it does have consequences, and allows for more finer-tuned policies.
+----- post 313/3 -----
+From: stefano (Stefano Maffulli)
+Date: 2024-04-24T10:09:12.980Z
+Version: 1 (updated 2024-04-24T10:09:12.980Z)
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/3
+
+The main difference I see between the terms `OSD-compliant` and `OSD-compatible` is that `compliant` is a legally charged term, it feels more strict and in my mind, leads to a strict evaluation and approval process. `Compatible` suggests a lightweight review that anyone can do, it doesn't lead necessarily to requiring a new list of approved licenses. I may be wrong :slight_smile: 
+
+[quote="hook, post:2, topic:313"]
+* *OSD-compliant* would mean that documentation would need to be under a license that fulfils all ten OSD criteria, and many of those are quite software-specific. This could be tricky, there is a reason why OSI hasn’t approved (m)any non-software licenses thus far.
+[/quote]
+
+It would be tricky but possible, right? OSI could create a special category of licenses for documentation only: we have the infrastructure and also the time to get the board to approve this by October. @pchestek @Kappa What do you think? If we say `documentation of Open Source AI needs to be available with OSD-compliant terms`, do we need to create a special category of OSI Approved Licenses for documentation? 
+
+[quote="hook, post:2, topic:313"]
+* as for *OSD-compatible*, it seems a bit ambiguous what that even means. So many proprietary licenses are compatible with so many (non-copyleft) OSD-compliant licenses, that I fear this means almost nothing. (Well, not exactly nothing, as it does mean the documentation license cannot remove the FOSS’ness of the code license, at least.)
+[/quote]
+
+I'm reading the words `OSD-compatible` differently. To me that means `compatible with the points of the Open Source Definition` not compatible with existing licenses. In practice, this would mean that a system with documentation shared with CC-BY would pass while one using CC-BY-NC wouldn't. 
+
+[quote="hook, post:2, topic:313"]
+Open Knowledge Foundation (OKFN) has their own “Open Definition”, which is perhaps the best drafted definition of open data and open content I’ve seen so far:
+[/quote]
+
+I agree with you, that'd be a good definition. But the OKFN is currently reviewing the Open Definition, and judging the [first round of comments](https://blog.okfn.org/2023/06/26/debriefing-the-open-definition-workshop-at-rightscon/), it makes me wonder if the principles of open will survive the review.
+
+[quote="hook, post:2, topic:313"]
+A further complication is whether (for code) we’d also consider licenses that are tagged as:
+[/quote]
+
+Maybe it's a complication, I'm not sure. In any case, I think this is not an issue worth analyzing now because it applies also to "classic" software.
+----- post 313/4 -----
+From: Kappa (Carlo Piana)
+Date: 2024-04-24T10:31:41.092Z
+Version: 1 (updated 2024-04-24T10:32:37.242Z)
+In-reply-to: 313/3
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/4
+
+I would start with what we want to achieve. We need that the documentation is complete and accurate, this is a technical requirement. We need that the documentation be readable, therefore needs to be in an open format that anyone has the permission to build something to read and modify (sorry to belatedly bring this up). We need that the documentation is free from restrictions that would limits its circulation, including by requiring seeking additional permission or requiring royalties or requiring audited distribution or the likes. 
+
+The scope of the license is therefore quite limited, and I agree that CC-BY and CC-zero would qualify. CC-BY-SA would also qualify. NC and ND would  **not** qualify. BY would also require that there are no DRMs or other technical restrictions, but as long as they are not imposed technically, I don't see this as a requirement.
+
+For the time being I do not see the need to be ultra-specific of what open means. While the requirements above seem all relevant, there might be other. Do we need to vet those licenses? I would regard this as a good service that OSI could implement to remove any doubts, but at the same time I would not put it as a hard requirement.
+
+[sorry for the bad English, I am pressed to complete other things and can't re-edit much]
+----- post 313/5 -----
+From: hook (Matija Šuklje)
+Date: 2024-04-25T05:45:12.439Z
+Version: 1 (updated 2024-04-25T05:45:12.439Z)
+In-reply-to: 313/3
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/5
+
+[quote="stefano, post:3, topic:313"]
+[quote="hook, post:2, topic:313"]
+Open Knowledge Foundation (OKFN) has their own “Open Definition”, which is perhaps the best drafted definition of open data and open content I’ve seen so far:
+[/quote]
+
+I agree with you, that’d be a good definition. But the OKFN is currently reviewing the Open Definition, and judging the [first round of comments](https://blog.okfn.org/2023/06/26/debriefing-the-open-definition-workshop-at-rightscon/), it makes me wonder if the principles of open will survive the review.
+[/quote]
+
+There is always the option to refer to the specific version of the definition. And we can bump the reference to a newer version, if the newer version is better (or at least not worse); while staying with the current version of OKFN definition, if their definition does not move in line with our needs.
+
+That is also how we do it in REUSE.software (and I’ve seen it elsewhere too as a good practice) – we refer to a specific SPDX spec version. Since the recently released SPDX 3.0 does not include (yet) file-based tags anymore, REUSE spec is still fine.
+----- post 313/6 -----
+From: webmink (Simon Phipps)
+Date: 2024-04-25T22:26:50.033Z
+Version: 1 (updated 2024-04-25T22:26:50.033Z)
+Role-at-retrieval: staff, moderator, admin
+In-reply-to: 313/3
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/6
+
+[quote="stefano, post:3, topic:313"]
+`Compatible` suggests a lightweight review that anyone can do,
+[/quote]
+
+Small aside: I suggest that open source succeeded because in the first instance _no-one_ needs to perform a review of OSI-approved licenses; rather there is a single public review and then a steward memorialises the result. Any approach that expects multiple opinions will be one where no-one actually decides...
+----- post 313/7 -----
+From: shujisado (Shuji Sado (佐渡 秀治))
+Date: 2024-05-02T10:20:57.350Z
+Version: 1 (updated 2024-05-02T10:20:57.350Z)
+In-reply-to: 313/3
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/7
+
+[quote="stefano, post:3, topic:313"]
+OSI could create a special category of licenses for documentation only: we have the infrastructure and also the time to get the board to approve this by October.
+[/quote]
+
+If OSI were to do this work, I would prefer the term OSD-compliant.
+The term compatible is ambiguous. Especially for non-English speaking people like us, the term could be interpreted in an expansive way. The criteria should be clearly stated.
+----- post 313/8 -----
+From: kabir.kbr (Kabir Veitas)
+Date: 2024-07-12T17:48:49.390Z
+Version: 2 (updated 2024-07-13T09:38:11.773Z)
+In-reply-to: 313/7
+Topic: How to describe the acceptable terms to receive documentation?
+URL: https://discuss.opensource.org/t/how-to-describe-the-acceptable-terms-to-receive-documentation/313/8
+
+I voted for OSD-compatible precisely because it is open for interpretation and more inclusive. Open Source by its nature cannot be enforced; My take is that OSS succeeded not because anybody is forcing closed-source corporations to join the community, but because it is beneficial from a more or less narrow profit-making perspective. I think that enforcing legal compliance (especially in the start) would have opposite to desired effect.
+
+E.g. the only reason (i suggest) some companies have  open sourced their LLMs a is because they wanted to compete with other ones ahead of them...

@@ -506,6 +506,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2024-08 | `license-discuss` | **観測（Fontana 氏の 1 通・OSI は識別子ではなくライセンスを承認する）** | `2024-08-license-discuss-gplv2-spdx-fontana-observed.txt` |
 | 2024-03 | `license-discuss` | **観測（Ombredanne 氏の 1 通・本文の URL は古びた、本文は直さず SPDX の札を使え）** | `2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt` |
 | 2024-04 | `discuss.opensource.org` | **観測（Discourse 318 の全 3 投稿・Chestek 氏 2024-05-01・著作権だけの許諾はモデルに足りないかもしれない）** | `2024-04-osi-discourse-apple-sample-code-license-observed.txt` |
+| 2024-04 | `discuss.opensource.org` | topic 313 の全 8 投稿（Maffulli 氏「reviewed under the lens of the Open Source Definition」・同氏「a special category of licenses for documentation only」・Piana 氏・Phipps 氏「a single public review」・Šuklje 氏・Sado 氏・Veitas 氏）。 | `2024-04-osi-discourse-acceptable-terms-documentation-observed.txt` |
 | 2024-05 | `discuss.opensource.org` | **観測（Discourse 349 から 4 投稿・Maffulli 氏・Zacchiroli 氏・Berkus 氏 2024-05〜07・審査する側としての OSI と委員会の範囲）** | `2024-05-osi-discourse-certify-open-source-ai-observed.txt` |
 | 2026-11-07 | 一次資料（OSI のサイト）| **記事 *Public Domain Is Not Open Source*（2017-07-28・署名 OSI Policy Team）→ スナップショット** | *"A solution would be"*、放棄できる法域では放棄し、できない法域のために許諾を与える形。CC0 が止まった理由は特許の議論だと述べ、結びは MIT を勧める（`board-decisions.md` §2f）|
 | 2026-11-07 | 一次資料（OSI のサイト）| **McCoy Smith 氏の記事 *Patents and Open Source*（2025-12-04）→ スナップショット** | *"(with or without defensive termination provisions)"* と、CC0 の特許の除外への懸念を述べる。同じ記事は Apache-2.0 の防御的終了を肯定する |

@@ -523,3 +523,44 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 **この節が establish しないこと。** 事務局の頼み（638/16）が Discourse や `license-review` の規則であること。出力に放棄や約束を及ぼす献呈型について、決める側がどう読むか。B15 の流れが理事会の方針であること。1441/1 に返事が無い理由。
 
 **反映**: B14（638/13・638/16 を、2026-09-09 の moderator の通知より前の同じ向きの記録として。逆側 1・2 と一緒に —— ドシエへ）/ against-2 #357（1333/3 の「出力に条件を付けるソフトは OSS と認めない」と、逆側 3 —— ドシエへ）/ B10（318/2 と 855/7 を有利な側の材料として。逆側 4 と一緒に —— ドシエへ）/ B15（349/10 → 677/3 → 921/4 の流れ。逆側 5 —— ドシエへ）/ `PEER-REVIEW-WATCH.md` の ModelGo の行（1441/1 —— ドシエへ）/ 見張り（`discourse_posts.py watch` の既定の 12 人を日次に足すか —— 統合へ）。本文へは なし。
+
+## 1.588 OSI の Discourse の topic 313（2024-04）—— 事務局長はモデルの重みに「OSD に合う terms」と書き、OSD のレンズで審査するとした。後の checklist の *"OSI-approved terms"* より前の段で、文書の承認の区分も提案された（Phipps 氏「単一の公の審査」）
+
+**問い**: §1.587 の B15 の流れ（349/10 → 677/3 → 921/4）より前に、事務局と決める側の人は、ソフトウェアでない material の許諾を OSI が審査することをどう書いていたか。
+
+**方法**: §1.587 の逆側 8 は、Phipps・Randal・Villa の 3 人の一覧が取れない（profile が隠れている）と書いた。2026-12-23 に、web-fetch の agent が Discourse の検索（`search.json?q=@<username> order:latest`）を 1 人ずつ回した（どれも HTTP 200・1 頁）。投稿は Villa 氏 1・Phipps 氏 5・Randal 氏 1 の 7 件だった。そのうち Phipps 氏の 313/6 が、書籍に 0 件の topic への返事だった（題の slug と逐語の 3 句を `LICENSES/` と `docs/` で grep して 0）。topic の全 8 投稿を `discourse_posts.py` で取り、受領文にした（[`2024-04-osi-discourse-acceptable-terms-documentation-observed.txt`](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt)）。Randal 氏の 531/10 と Villa 氏の 368/21 も全文を読んだが、どちらもライセンスの審査に触れない。Phipps 氏の残りの 4 件は、検索の抜き出しだけで見た。検索は利用者の全部の投稿を返す保証が無い。
+
+**読み方の注**: 役は書籍の記録で書く（受領文の Role-at-retrieval は取得の日の旗）。
+- Maffulli 氏は 2024 年の事務局長。
+- Piana 氏は理事（2023-01-20 と 2025-06〜2026-06 の議事録の名簿に在る。2024-04 の名簿は確かめていない）。
+- Phipps 氏は 2014 年の会長で、書籍は 2024-04 の役を記録していない（取得の日の旗は staff・moderator・admin）。
+- Šuklje 氏・Sado 氏・Veitas 氏は、census の決める側ではない。
+- 313/2 と 313/8 は version 2 以上なので、取った日の版を引く。
+
+| 書き手（役・日付・投稿） | 原文 | この節の読み |
+| :-- | :-- | :-- |
+| Maffulli 氏（事務局長・2024-04-23・313/1） | [*"the recommendation from the workgroup in Gothenburg settled on the term `Available under OSD-conformant terms` which implies that the terms will have to be reviewed under the lens of the Open Source Definition"*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L24-L24) / [*"An exercise to start soon"*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L24-L24) | モデルの重みの terms を OSD のレンズで審査する作業の予告。コードは OSI Approved License で足りるとする（L22） |
+| 同氏（313/1） | [*"the OSI hasn't reviewed licenses popular for documentation, like CC-BY"*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L26-L26) | 文書のライセンスは OSI が審査していない、という事実の言明 |
+| Šuklje 氏（2024-04-24・313/2・取った日の版） | [*"there is a reason why OSI hasn’t approved (m)any non-software licenses thus far."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L49-L49) | ソフトウェアでないライセンスがほとんど承認されていないのには理由がある、とする |
+| Maffulli 氏（2024-04-24・313/3） | [*"OSI could create a special category of licenses for documentation only: we have the infrastructure and also the time to get the board to approve this by October."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L90-L90) | 文書のための承認の区分の案。決定ではない |
+| Piana 氏（理事・2024-04-24・313/4） | [*"I agree that CC-BY and CC-zero would qualify."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L119-L119) / [*"Do we need to vet those licenses? I would regard this as a good service that OSI could implement to remove any doubts, but at the same time I would not put it as a hard requirement."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L121-L121) | 文書には CC0 も合う。審査は良いサービスだが、必須の条件ではない |
+| Phipps 氏（2024-04-25・313/6・313/3 への返事） | [*"open source succeeded because in the first instance _no-one_ needs to perform a review of OSI-approved licenses; rather there is a single public review and then a steward memorialises the result."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L156-L156) / [*"Any approach that expects multiple opinions will be one where no-one actually decides..."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L156-L156) | 承認の値打ちは、利用者が自分で審査しなくてよいことにある |
+| Sado 氏（2024-05-02・313/7） | [*"If OSI were to do this work, I would prefer the term OSD-compliant."*](rounds/2024-04-osi-discourse-acceptable-terms-documentation-observed.txt#L169-L169) | 区分を作るなら厳しい語を、とする |
+
+**読み。**
+- (B15) 2024-04 の事務局長の文は、モデルの重みの terms を OSD のレンズで審査する作業を予告した。`ACD-1.0.dig-2026-09.md` §1.95 が読んだ checklist は、モデルの重みと文書に *"OSI-approved terms"* と書き、脚注で OSI が licenses and agreements を審査するとする。313 の言い方は、この語より前の段である（我々の読み。語が替わった経緯の記録は読んでいない）。ACD がモデルの重みと文書を対象に含めて `license-review` へ出す道は、OSI 自身が 2024 年に予告した作業の上に在る。
+- (B10・有利な側) 理事の Piana 氏は、文書には CC0 も合うと書いた。CC0 は ACD と同じ献呈の形である。
+- (承認の値打ち) Phipps 氏の文は、承認が利用者の審査を不要にすることに値打ちを置く。ACD が承認を求める理由（利用者が ACD の本文を自分で読み解かなくてよいこと）と合う。
+- (B15・不利な側) Šuklje 氏は、ソフトウェアでないライセンスがほとんど承認されていないのには理由があると書いた。ACD の対象は、モデル・データ・文書を含む。
+
+**逆側（同じ重さで）。**
+1. 313 の文はどれも案と所見で、委員会や理事会の決定の記録ではない。文書の区分が作られたかは、書籍に記録が無い（*"special category of licenses for documentation"* を `LICENSES/` と `docs/` で grep して 0）。
+2. Piana 氏の「CC0 も合う」は、OSAID の文書の条件の議論の中の所見で、OSI が CC0 を承認したことを意味しない。CC0 の審査は取り下げで終わった（`ACD-1.0.review-precedents.md` §1.138）。
+3. 同氏は審査を「必須の条件ではない」と書いた。これを OSAID の文書に限った文と読めば、ACD の審査の要否とは関わらない。
+4. Phipps 氏の「単一の公の審査」は、審査を受けたライセンスについての文である。ソフトウェアでない material へ審査を広げることへの賛否は書いていない。2024-04 の役も書籍で確かめていない。
+5. Maffulli 氏はその後 OSI を離れた（§1.587 の読み方の注）。事務局長の予告が後の事務局を縛る記録は無い。
+6. 2 か月後の 349/10（2024-06）で、同氏は委員会に尋ねていないと書いた（§1.587）。313 の予告から 2 か月経っても、委員会への問いはまだだった。
+
+**この節が establish しないこと**: OSI がモデルの重みや文書の terms を審査する区分を作ったこと。313 の言い方が checklist の語の直接の由来であること。ACD の承認。
+
+**反映**: B15（313/1 と 313/3 を §1.587 の流れの前の段として、逆側 1・5・6 と一緒に —— ドシエへ）/ B10（313/4 の「CC0 も合う」を有利な側の材料として、逆側 2・3 と一緒に —— ドシエへ）/ 入口の承認の値打ちの段（313/6 を、逆側 4 と一緒に —— ドシエへ）/ 本文へは なし（ACD の本文の語は変えない）。
