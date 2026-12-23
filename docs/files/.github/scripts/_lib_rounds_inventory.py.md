@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_rounds_inventory.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-23
 canonical-ref: LICENSES/rounds/README.md (在庫の入口) / LICENSES/rounds/INVENTORY-*.md (分冊)
 ---
 
@@ -59,3 +59,5 @@ insert_row(ROUNDS, "2008-03", "| 2008-03 | `license-review` | … | `….txt` |"
 ## Audience-specific notes
 
 - **実装者**: 新しい帯を足すときは `BANDS` の最後の帯を閉じ、新しい分冊と mirror と LICENSES/README.md の索引の行を足す。
+
+- 2026-12-23（採掘の見つけ）: `insert_row` が同じ受領文の行かどうかを照らすのは、最後の列（中身）の名だけになった。3 つの道具（add_round・add_law_snapshot・discourse_posts）は、そこに受領文の名だけを置く。前は行の全部の列から「拡張子を持つ名」を拾っていたので、venue の `discuss.opensource.org` を file 名と読んだ。そのため discourse_posts の round は、同じ venue の 2 本目から必ず止まった。相手 / 向きの列が引く文書の名（`board-decisions.md` など）も同じ型で止めていた。自己検査に「点を持つ venue と引いた文書の名では止めない」場面を足し、直しを外す mutation（Check 465）を登録した。

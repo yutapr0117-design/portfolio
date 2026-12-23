@@ -146,7 +146,11 @@ def insert_row(rounds: Path, key: str, row: str, date_re: str = r"\d{4}-\d{2}(?:
     have = all_text(rounds) if rounds.exists() else ""
     # 照らすのは受領文の file 名 (拡張子を持つ名) だけ —— 行の 2 列目の `license-review` (リストの名) まで照らすと、同じリストの行が
     #   在庫表に 1 つでも在れば必ず止まった (2026-12-08・採掘: add_round が全部止まった)
-    dup = [n for n in re.findall(r"`([^`/\s]+\.[A-Za-z0-9]+)`", row) if f"`{n}`" in have]
+    # 照らす列は最後の列 (中身・3 つの道具が受領文の名だけを置く) に限る (2026-12-23・採掘: discourse_posts の 2 本目から止まった) ——
+    #   「拡張子を持つ名」だけでは venue の `discuss.opensource.org` を file 名と読み、同じ venue の 2 本目から必ず止まる。相手 / 向きの
+    #   列が引く `board-decisions.md` のような文書の名も同じ型で止める
+    last = re.split(r"(?<!\\)\|", row.replace("\\\\", ""))[-2]
+    dup = [n for n in re.findall(r"`([^`/\s]+\.[A-Za-z0-9]+)`", last) if f"`{n}`" in have]
     if dup:
         raise ValueError(f"在庫表に同じ受領文の行が既に在る: {dup} —— 作り直すなら、前の行を `git restore --staged --worktree <分冊>` で戻してから")
     path = band_file(rounds, key)
@@ -223,6 +227,13 @@ def self_test() -> list[str]:
             insert_row(rounds, "2026-11", lists)
         except ValueError as exc:
             bad.append(f"a row naming the same list but another file was refused: {exc}")
+        # venue に点を持つ名 (`discuss.opensource.org`) と、相手 / 向きの列が引く文書の名は、受領文の名ではない (2026-12-23)
+        venue = "| 2026-11 | `discuss.opensource.org` | 経緯は `board-decisions.md` | `first.txt` |"
+        path.write_text(original + venue + "\n", encoding="utf-8")
+        try:
+            insert_row(rounds, "2026-11", venue.replace("`first.txt`", "`second.txt`"))
+        except ValueError as exc:
+            bad.append(f"a row naming the same dotted venue or a cited document but another file was refused: {exc}")
         path.write_text(original + row + "\n", encoding="utf-8")
         try:  # 同じ受領文の 2 度目の行は足さない (2026-12-07)
             insert_row(rounds, "2026-11", row)
