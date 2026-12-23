@@ -178,6 +178,7 @@ def gate_6c() -> list[str]:
     オーナーの前提 (2026-11-15)「OSI スレッドに未読が有り、未反映で本申請なんて出せないでしょ。全て読んで反映してこそ、
     出せるクオリティになるはずです。」。確定 (この道具) は提出する版を作る手順なので、満たさなければ止まる。数え方は
     Check 498 (h) と Check 501 / 501b と同じ関数。**逆側** (6c の行と同じ): census の候補の外は未読 0 に入らない。
+    2 通以下の会話は、決定の形の未読だけで止める (議題 152)。決定の形の判じを誤った会話は門の外へ落ちる。
     """
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from _lib_dossier import BACKFILL_PENDING, backfill_table_misses, reflect_field_misses
@@ -194,6 +195,10 @@ def gate_6c() -> list[str]:
     read = {(k, d) for k, d, _t in read_rows(L)} & cand
     if len(cand) - len(read):
         out.append(f"未読のスレッドが {len(cand) - len(read)} 本ある (候補 {len(cand)} 本のうち {len(read)} 本を読んだ)")
+    # 2 通以下の会話 (議題 152・2026-12-23): 母数は決める側の通を含む会話の全部。門で止めるのは決定の形の会話まで ——
+    #   残りは Check 498 (h) の ADVISORY が読み切るまで数えて出す (読む価値の低い通の残りで提出を止めない・本文の条件 (d))
+    from _lib_census_small import gate_problems as _small_gate
+    out += _small_gate(L)
     # 読了の後に届いた通 (2026-12-07): 読んだ会話に、READ-THREADS の 3 列目 (どの通まで読んだか) より後の通が在れば未読と同じに止める
     import census_decision_statements as _cds
     from census_decision_statements import conversations, late_after_read

@@ -187,6 +187,36 @@ def small_counts(licenses=None) -> tuple[int, int, int, int]:
     return len(rows), len(set(rows) & read), len(form), len(form & read)
 
 
+def gate_problems(licenses=None) -> list[str]:
+    r"""提出のゲート 6c の 2 通以下の分 (議題 152 の本文の条件 (d)): 固定の一覧が読めて、決定の形の会話に未読が無いこと。
+    決定の形でない会話の未読は止めない (Check 498 (h) の ADVISORY が、読み切るまで数えて出す)。
+
+    >>> import pathlib, tempfile
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = pathlib.Path(td)
+    ...     _ = (L / SMALL_FILE).write_text(SMALL_HEAD + SMALL_FP_LINE + small_fingerprint() + " (x)\n2004-05-05\tD\tLicense Committee Report for May 2004\n2005-01-01\t-\tSome other subject line\n", encoding="utf-8")
+    ...     _ = (L / "READ-THREADS.txt").write_text("2005-01-01\tSome other subject line\n", encoding="utf-8")
+    ...     a = gate_problems(L)
+    ...     _ = (L / "READ-THREADS.txt").write_text("2004-05-05\tLicense Committee Report for May 2004\n", encoding="utf-8")
+    ...     b = gate_problems(L)
+    ...     (L / SMALL_FILE).unlink()
+    ...     c = gate_problems(L)
+    >>> a
+    ['2 通以下の会話のうち、決定の形の未読が 1 本ある (決定の形 1 本のうち 0 本を読んだ・SMALL-THREAD-CANDIDATES.txt の D の行)']
+    >>> b, c
+    ([], ['2 通以下の会話の一覧を検証できない: SMALL-THREAD-CANDIDATES.txt が無い (census_decision_statements.py threads <out> --pin で作る)'])
+    """
+    base = licenses or (_host().REPO / "LICENSES")
+    bad = small_file_problems(base)
+    if bad:
+        return [f"2 通以下の会話の一覧を検証できない: {x}" for x in bad]
+    _n, _r, form, form_read = small_counts(base)
+    if form - form_read:
+        return [f"2 通以下の会話のうち、決定の形の未読が {form - form_read} 本ある (決定の形 {form} 本のうち {form_read} 本を読んだ・"
+                f"{SMALL_FILE} の D の行)"]
+    return []
+
+
 def as_of_sentence(counts: tuple[int, int, int, int]) -> str:
     """AS-OF の行の数の文 (Check 498 (h) が同じ形で読む)。
 

@@ -367,6 +367,13 @@ def run(ctx):
     #   門 (gate_6c) で止めるのは決定の形まで (議題 152 の本文の条件 (d))
     from _lib_census_small import as_of_problems as _small_asof, small_counts as _small_counts, small_file_problems as _small_file
     bad.extend(f"(h) {issue}" for issue in _small_asof(L))
+    # 門への配線 (2026-12-24): gate_6c は写しの在る手元でしか回らないので、CI は「門が 2 通以下の決定の形を見る関数を呼ぶ」ことだけを
+    #   照らす (外向きの段 10 が「門は決定の形の未読で止まる」と書く —— 配線が外れると、その文が黙って嘘になる)。呼んだ先の
+    #   判定は _lib_census_small.gate_problems の doctest (Check 489 の表) が守る
+    import inspect as _inspect498
+    import _lib_freeze_gates as _gates498
+    if "_small_gate(L)" not in _inspect498.getsource(_gates498.gate_6c):
+        bad.append("(h) 提出のゲート 6c (_lib_freeze_gates.gate_6c) が、2 通以下の決定の形の未読 (_lib_census_small.gate_problems) を見ていない")
     _n498s, _r498s, _fn498s, _fr498s = _small_counts(L)
     if _n498s:
         check(_n498s == _r498s, "Check 498 (h) (ADVISORY): 2 通以下の会話 (SMALL-THREAD-CANDIDATES) の未読は 0",

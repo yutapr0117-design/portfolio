@@ -37,3 +37,4 @@ role: freeze-gate library; imports: prepare_version_freeze (host names), pathlib
 
 ### For third parties (監査人 / 採用担当 / 学術研究者)
 提出の前提（公開の議論を待つ期間・未読のスレッドが無いこと）を宣言でなく機械で確かめる関数が、本文の凍結の手続きと分かれて読めることの証拠。
+- 2026-12-24（機械層・議題 152）: `gate_6c` が、2 通以下の会話のうち決定の形の未読で止まる（`_lib_census_small.gate_problems`）。決定の形でない会話の未読は止めない（Check 498 (h) の ADVISORY）。確定（`--not-for-submission`）は 6c を見ないので、止まらない。

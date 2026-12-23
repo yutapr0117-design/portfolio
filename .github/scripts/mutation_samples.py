@@ -538,6 +538,22 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 提出のゲート 6c の 2 通以下の分で、決定の形の未読を数えなくする —— 決定の形の会話を読まずに門を通る形 (議題 152・"
+            "2026-12-24・機械層 b4c023)。_lib_census_small の gate_problems の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_census_small.py",
+    "find": "    if form - form_read:\n",
+    "replace": "    if False:\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 498 (h): 提出のゲート 6c から、2 通以下の決定の形の未読を見る呼び出しを外す —— 外向きの段 10 の「門は決定の形の未読で"
+            "止まる」が黙って嘘になる形 (議題 152・2026-12-24)。gate_6c は CI で回らないので、配線の在否を 498 (h) が照らす",
+    "file": ROOT / ".github" / "scripts" / "_lib_freeze_gates.py",
+    "find": "    out += _small_gate(L)\n",
+    "replace": "",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 504b: 置き場の違う「残る」の行の行き先を最初の REMAINING の冊へ戻す —— 議題 147 の条件 (a) (片側の範囲) に反し、"
             "満ちた REMAINING を名指して 0 行の REMAINING-2 を行き先にしない形 (2026-12-23・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
