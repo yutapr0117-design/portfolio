@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-8.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-08
+last-updated: 2026-12-23
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-7.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -400,7 +400,7 @@ NOSA 2.0 の審査の写し（rounds/ の nosa の 23 分冊）の中に、ど�
 | [*"As has been suggested by members of both license-review and license-discuss, as well as in private feedback, please respect both the community's time and the license review process"*](rounds/2026-06-license-discuss-linkumori-vidal-thoroughly-developed-observed.txt#L36-L38) | Nick Vidal 氏 2026-06-23（license-discuss・Linkumori・opensource.org の差出人。2026-09-09 の通知は同じ差出人から *"OSI Moderators"* の署名で出ており、moderator の側の人と確かめた形で書く —— 議事録の名簿の外の役なので、日付は 2026-09-09） | 審査の手順とコミュニティの時間を尊重せよ |
 | [*"If the review process is not being properly understood and followed, it is difficult to expect the community to invest their time in a new submission. I encourage you to bring the license back for discussion only once you have thoroughly developed the proposal and are confident it is ready for meaningful review."*](rounds/2026-06-license-discuss-linkumori-vidal-thoroughly-developed-observed.txt#L39-L43) | 同じ通 | 提案を十分に練り、意味のある審査の準備ができたと確信してから戻せ |
 
-**ACD への当て。** (1) **出す時期と形（計画・B14）**: オーナーの計画（改善を重ねた 1.6 か 1.7 を 1 度で出す）は、Vidal 氏の「十分に練ってから戻せ」の向きである。1.5 を出さず、門の読みと前例の列で 1.6 を練ってから出す順は、この文に合う。計画の段 6b（確定した版の新しい語を `license-discuss` に 30 日置いてから出す・`SUBMISSION-MATERIALS.md` §0 の 1・`OSI-APPROVAL-PLAN.md` §4）とも直接に当たる。6b で list へ出すのは「確定した 1.6 か 1.7 の差」の 1 回で、束ごと・試作ごとの途中の語は出さない、の支えになる（統合の指摘）。(2) **出す前に揃えるもの**: Vidal 氏が名指したのは *review process* の理解と遵守で、OSI の審査の手順の頁（`rounds/` の snapshot と `review-rules.md`）を出す日に読み直すことが、同じ人の求めに当たる（議題 55 の「出す日に材料の SPDX の文を読み直す」と同じ形）。(3) **CoC の改定との関係**: 改定を予告した人と、この求めを書いた人が同じなので、改定の中身も「コミュニティの時間」と「手順の遵守」の向きに沿う見込みがある。ただし、改定の中身は未公開である（§1.522 の後の見張り）。
+**ACD への当て。** (1) **出す時期と形（計画・B14）**: オーナーの計画（改善を重ねた 1.6 か 1.7 を 1 度で出す）は、Vidal 氏の「十分に練ってから戻せ」の向きである。1.5 を出さず、門の読みと前例の列で 1.6 を練ってから出す順は、この文に合う。計画の段 6b（確定した版の新しい語を `license-discuss` に 30 日置いてから出す・`SUBMISSION-MATERIALS.md` §0 の 1・`OSI-APPROVAL-PLAN.md` §4）とも直接に当たる。6b で list へ出すのは「確定した 1.6 か 1.7 の差」の 1 回で、束ごと・試作ごとの途中の語は出さない、の支えになる（統合の指摘）。〔**2026-12-23 補い**: 2026-12-21 のオーナーの依頼（「次版の1.7か、1.8を出す想定です」）と議題 136 の (1)(2)（5 / 0 / 0）で、出す版は 1.7 か 1.8 になり、1.6 は門の合否に関わらず `--not-for-submission` で確定する（例外は同じ議題の統合の条件 (c)）。この当ての向き（練ってから 1 度で出す・6b で出す差は確定した版の 1 回）は変わらず、当てる版だけが「1.7 か 1.8」へ移る —— 1.6 を練る段が 1.7 を練る段へ 1 つ延びたことも、Vidal 氏の文の向きに沿う〕(2) **出す前に揃えるもの**: Vidal 氏が名指したのは *review process* の理解と遵守で、OSI の審査の手順の頁（`rounds/` の snapshot と `review-rules.md`）を出す日に読み直すことが、同じ人の求めに当たる（議題 55 の「出す日に材料の SPDX の文を読み直す」と同じ形）。(3) **CoC の改定との関係**: 改定を予告した人と、この求めを書いた人が同じなので、改定の中身も「コミュニティの時間」と「手順の遵守」の向きに沿う見込みがある。ただし、改定の中身は未公開である（§1.522 の後の見張り）。
 
 **逆側。** (1) この通は、短い期間に版と投稿を重ねた提出者への叱責である。ACD の側も 1.0〜1.5 の版を重ね、`license-discuss` への投稿のうち少なくとも 3 通が moderation で拒否された（`FROZEN.md` の POSTING-NOTE）。審査者からは、同じ型と読まれうる。段 6b の投稿そのものも、1.0 の投稿と moderation の拒否の記録の後なので、「また来た」と読まれうる。(2) *"private feedback"* は、公開の記録に無い意見があることを示す。我々には読めない。(3) この通には役の署名が無い。moderator の側と書くのは、同じ差出人の 2026-09-09 の通知の署名（*"OSI Moderators"*）に依る。議事録の名簿の外の役で、06-23 の時点の役は確かめていない。
 
