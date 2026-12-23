@@ -266,6 +266,31 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
     return out
 
 
+def applied_version_note(version: str, licence_text: str) -> str:
+    r"""出す版と、このリポジトリが適用している版 (root の LICENSE) が違うときに知らせる文。同じなら空。
+
+    知らせるだけで止めない (2026-12-24・issue 13570): 承認は特定の字に付くので、版が違う日に提出の文面が「使っている
+    プロジェクトは 1 件」(register の B2) と書けば、承認を求める字については偽になる (REVISION-PROTOCOL §2 の 2026-12-23 の追記)。
+    止めるかどうかは合議で決めることなので、終了コードは変えない。
+
+    >>> tag = 'SPDX-License-Identifier: LicenseRef-ACD-1.5\n'
+    >>> applied_version_note('ACD-1.5', tag)
+    ''
+    >>> 'ACD-1.5 で、出す版 ACD-1.4 と違う' in applied_version_note('ACD-1.4', tag)
+    True
+    >>> '読めない' in applied_version_note('ACD-1.4', tag + tag)
+    True
+    """
+    from _lib_applied_license import applied_acd_match
+    match = applied_acd_match(licence_text)
+    if not match:
+        return "適用の版: root の LICENSE から適用している版を一意に読めない —— 出す版と同じかを手で確かめる"
+    if match[1] == version:
+        return ""
+    return (f"適用の版: このリポジトリが適用しているのは {match[1]} で、出す版 {version} と違う —— 出す版をこのリポジトリが使っていると"
+            "書かない (承認を求める字の利用者の数に、このリポジトリを入れない)。揃えるのは確定の日の適用 (REVISION-PROTOCOL §2)")
+
+
 def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
     """議題 98 (2026-12-08・オーナー「法的なツッコミどころを潰し尽くした上で … 本申請に出します」): 議題 92 の「潰し尽くした」 ——
     その版の台帳の開いている行 0・写しで確かめた最後の 2 回の読みが新しい HIGH・MEDIUM 0・その 2 回が提出する本文 (区切り線より下の
@@ -385,6 +410,10 @@ def main(argv: list[str]) -> int:
     problems = gate(argv[0])
     for p in problems:
         print(f"STOP: {p}")
+    licence = ROOT / "LICENSE"
+    note = applied_version_note(argv[0], licence.read_text(encoding="utf-8") if licence.is_file() else "")
+    if note:
+        print(f"NOTE: {note}")
     if not problems:
         print(f"OK: {argv[0]} は段 6b (30 日の窓または拒否の道) と 6c (未読 0・反映・写しの鮮度) を満たす。提出の文面はオーナーが書く (B14)")
     return 1 if problems else 0
