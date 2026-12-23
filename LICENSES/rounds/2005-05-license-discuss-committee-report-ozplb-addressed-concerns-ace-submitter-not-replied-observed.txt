@@ -1,0 +1,75 @@
+Source: OSI license-discuss public archive, 2005-May.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2005-May.txt=2026-11-07T05:15:44Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "License Committee Report for May 2004"
+Selected-subjects: ["License Committee Report for May 2004"]
+Senders: Russell Nelson
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Thu May  5 18:58:23 2005
+From: nelson at crynwr.com (Russell Nelson)
+Date: Thu, 5 May 2005 14:58:23 -0400
+Subject: License Committee Report for May 2004
+Message-ID: <17018.27855.41267.114855@desk.crynwr.com>
+
+I'm the chair of the license approval committee.  This is my report
+for the current set of licenses under discussion.  If anybody
+disagrees with my assessment of the committee's conclusions, say so
+promptly.
+
+The first order of business for the committee is to accept nominations
+(self nominations encouraged) for committee membership.  A requirement
+for committee membership is a thumbs up / thumbs down on every license
+submission.  I recognize that some people already do this.  Such
+people would make good nominees.  On to the licenses....
+
+Title: Fair License
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:9784:hhkgifnkgiiejnigaakm
+License: in the submission
+Comments: administrivial change (removal of URL).
+Recommend: approval
+
+Title: oxGLODE
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:9769:200503:mobnofemphjfnplghkjm
+License: there is no license submitted
+Comments: Ernie pointed out that he needs to submit a license
+    http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:9771:mobnofemphjfnplghkjm
+Recommend: rejection
+
+The ACE License is a hard case because on the face of it, the license
+intends to be open source.  And yet it's duplicative and not clearly
+written, and even a lawyer says that it doesn't say what it means.  On
+the other hand, the submittor is not the licensor, so getting the
+license changed may start at impossible and get harder from there.
+
+Title: ACE License
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:9551:200502:oaoffccikahegfoebbbi
+License: in the submission
+Comments: Rod Dixon recommends rejection:
+    http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:9557:200502:oaoffccikahegfoebbbi
+    because any licensee can distribute the original under a
+    proprietary license.  The submittor, Ken Sedgwick, has not replied
+    to dispute this recommendation.
+Recommend: rejection
+
+Australia needs different warranty disclaimer wording.  This is a huge
+nasty ball of wax.  How many different warranty disclaimers are there
+in different countries??
+
+Title: OZPLB Licence
+ReSubmission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:9498:200502:ibddhmkdckpieiodmcjd
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:8849:200410:jneejnfcgpacdjcfbokf
+License: In the submission, as proposed.  Existing license is http://nicta.com.au/ozplb_licence.cfm
+Comments: no comments on the resubmission.  They addressed the
+    concerns expressed in the previous submission.
+Recommend: approval
+
+-- 
+--My blog is at     blog.russnelson.com         | The free market is the only
+Crynwr sells support for free software  | PGPok | mechanism that has ever been
+521 Pleasant Valley Rd. | +1 315-323-1241 cell  | discovered for achieving
+Potsdam, NY 13676-3213  | +1 212-202-2318 VOIP  | participatory democracy. -MF
+
+

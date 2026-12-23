@@ -1,0 +1,311 @@
+Source: OSI license-review public archive, 2022-May.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2022-May.txt=2026-10-24T12:26:53Z
+Messages: 5 selected from 5 subject-filter matches.
+Subject-filter: literal "Approval: Blue Oak Model License 1.0.0"
+Selected-subjects: ["Approval: Blue Oak Model License 1.0.0"]
+Senders: Pamela Chestek, Simon Phipps, Josh Berkus, McCoy Smith
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Fri May 13 02:08:35 2022
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Thu, 12 May 2022 22:08:35 -0400
+Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+In-Reply-To: <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+References: <Rz9dxE0wU_zYoPWQ7IO2Xq7VFRa76Y81robxtO0xYZJAAiljhN0MhjHC6qUaxryiCGSAxdv1NAKypMIwkPlEjWImbZT9Cp2ksjCM0gA-lw4=@protonmail.com>
+ <_fbq7Phxgfv3lW1mn4G1vzehuHJmX8aS3cpIrook4NeE46mIbAvWw44OMT0K0apzCs8adubYV3gFW7oMPpP78LydyJaFa8kqXVC3JGNrEQ0=@protonmail.com>
+ <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+Message-ID: <c242c7f0-e102-49ed-6f33-553a450ec2e5@chesteklegal.com>
+
+No comments from anyone?
+
+Do we assume that this license was constructively withdrawn because the 
+license submitter didn't provide the information required?
+
+Pam
+
+Pamela S. Chestek
+Chestek Legal
+PO Box 2492
+Raleigh, NC 27602
+pamela at chesteklegal.com
++1 919-800-8033
+
+On 3/20/2022 10:45 PM, McCoy Smith wrote:
+> You've only included a copy of the license text, but have not completed the other questions that you're supposed to complete when submitting a license for approval, which can be found here:
+>
+> https://opensource.org/approval
+>
+> Rationale: Clearly state rationale for a new license
+> Distinguish: Compare to and contrast with the most similar OSI-approved license(s)
+> Legal review: Describe any legal review the license has been through, and provide results of any legal analysis if available
+> Proliferation category: Recommend which license proliferation category is appropriate
+>
+> [FWIW, I think the Legal Review has been done already by the Blue Oak Council, which is composed of 3 lawyers, Kyle Mitchell, Heather Meeker & Luis Villa. Are you submitting on behalf of them?]
+>
+> I think any review of this license should be suspended at least until those questions are answered.
+>
+>> -----Original Message-----
+>> From: License-review <license-review-bounces at lists.opensource.org> On
+>> Behalf Of MrRawes via License-review
+>> Sent: Saturday, March 19, 2022 2:17 PM
+>> To: license-review at lists.opensource.org
+>> Cc: MrRawes <MrRawes at protonmail.com>
+>> Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+>>
+>> Approval request for "Blue Oak Model License 1.0.0"
+>> https://blueoakcouncil.org/license/1.0.0
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+
+From simon at webmink.com  Fri May 13 08:21:53 2022
+From: simon at webmink.com (Simon Phipps)
+Date: Fri, 13 May 2022 09:21:53 +0100
+Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+In-Reply-To: <c242c7f0-e102-49ed-6f33-553a450ec2e5@chesteklegal.com>
+References: <Rz9dxE0wU_zYoPWQ7IO2Xq7VFRa76Y81robxtO0xYZJAAiljhN0MhjHC6qUaxryiCGSAxdv1NAKypMIwkPlEjWImbZT9Cp2ksjCM0gA-lw4=@protonmail.com>
+ <_fbq7Phxgfv3lW1mn4G1vzehuHJmX8aS3cpIrook4NeE46mIbAvWw44OMT0K0apzCs8adubYV3gFW7oMPpP78LydyJaFa8kqXVC3JGNrEQ0=@protonmail.com>
+ <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+ <c242c7f0-e102-49ed-6f33-553a450ec2e5@chesteklegal.com>
+Message-ID: <CAA4ffp_n1mL--EM0trAi5NW0dJbfSm7Z36XT+1p8vu+kM5AxPQ@mail.gmail.com>
+
+I think that is a fair conclusion - the anonymous submitter remains absent.
+
+Cheers
+
+Simon
+(in a personal capacity)
+
+On Fri, May 13, 2022 at 3:09 AM Pamela Chestek <pamela at chesteklegal.com>
+wrote:
+
+> No comments from anyone?
+>
+> Do we assume that this license was constructively withdrawn because the
+> license submitter didn't provide the information required?
+>
+> Pam
+>
+> Pamela S. Chestek
+> Chestek Legal
+> PO Box 2492
+> Raleigh, NC 27602
+> pamela at chesteklegal.com
+> +1 919-800-8033
+>
+> On 3/20/2022 10:45 PM, McCoy Smith wrote:
+> > You've only included a copy of the license text, but have not completed
+> the other questions that you're supposed to complete when submitting a
+> license for approval, which can be found here:
+> >
+> > https://opensource.org/approval
+> >
+> > Rationale: Clearly state rationale for a new license
+> > Distinguish: Compare to and contrast with the most similar OSI-approved
+> license(s)
+> > Legal review: Describe any legal review the license has been through,
+> and provide results of any legal analysis if available
+> > Proliferation category: Recommend which license proliferation category
+> is appropriate
+> >
+> > [FWIW, I think the Legal Review has been done already by the Blue Oak
+> Council, which is composed of 3 lawyers, Kyle Mitchell, Heather Meeker &
+> Luis Villa. Are you submitting on behalf of them?]
+> >
+> > I think any review of this license should be suspended at least until
+> those questions are answered.
+> >
+> >> -----Original Message-----
+> >> From: License-review <license-review-bounces at lists.opensource.org> On
+> >> Behalf Of MrRawes via License-review
+> >> Sent: Saturday, March 19, 2022 2:17 PM
+> >> To: license-review at lists.opensource.org
+> >> Cc: MrRawes <MrRawes at protonmail.com>
+> >> Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+> >>
+> >> Approval request for "Blue Oak Model License 1.0.0"
+> >> https://blueoakcouncil.org/license/1.0.0
+> >
+> > _______________________________________________
+> > The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+> >
+> > License-review mailing list
+> > License-review at lists.opensource.org
+> >
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+
+
+-- 
+*Simon Phipps*
+*Office:* +1 (415) 683-7660 *or* +44 (238) 098 7027
+*Signal/Mobile*:  +44 774 776 2816
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20220513/15c8f342/attachment.html>
+
+From josh at berkus.org  Fri May 13 08:47:52 2022
+From: josh at berkus.org (Josh Berkus)
+Date: Fri, 13 May 2022 10:47:52 +0200
+Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+In-Reply-To: <c242c7f0-e102-49ed-6f33-553a450ec2e5@chesteklegal.com>
+References: <Rz9dxE0wU_zYoPWQ7IO2Xq7VFRa76Y81robxtO0xYZJAAiljhN0MhjHC6qUaxryiCGSAxdv1NAKypMIwkPlEjWImbZT9Cp2ksjCM0gA-lw4=@protonmail.com>
+ <_fbq7Phxgfv3lW1mn4G1vzehuHJmX8aS3cpIrook4NeE46mIbAvWw44OMT0K0apzCs8adubYV3gFW7oMPpP78LydyJaFa8kqXVC3JGNrEQ0=@protonmail.com>
+ <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+ <c242c7f0-e102-49ed-6f33-553a450ec2e5@chesteklegal.com>
+Message-ID: <9b3417a7-106e-2cbb-5d4c-7bad80d9aa92@berkus.org>
+
+On 5/13/22 04:08, Pamela Chestek wrote:
+> Do we assume that this license was constructively withdrawn because the 
+> license submitter didn't provide the information required?
+
++1
+
+-- 
+Josh Berkus
+
+
+From pamela.chestek at opensource.org  Mon May 16 13:38:22 2022
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Mon, 16 May 2022 09:38:22 -0400
+Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+In-Reply-To: <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+References: <Rz9dxE0wU_zYoPWQ7IO2Xq7VFRa76Y81robxtO0xYZJAAiljhN0MhjHC6qUaxryiCGSAxdv1NAKypMIwkPlEjWImbZT9Cp2ksjCM0gA-lw4=@protonmail.com>
+ <_fbq7Phxgfv3lW1mn4G1vzehuHJmX8aS3cpIrook4NeE46mIbAvWw44OMT0K0apzCs8adubYV3gFW7oMPpP78LydyJaFa8kqXVC3JGNrEQ0=@protonmail.com>
+ <0f6601d83ccd$c8687200$59395600$@lexpan.law>
+Message-ID: <a2947181-7350-38c7-7247-966d8d7126d0@opensource.org>
+
+Dear Mr. Rawes,
+
+Since you have not responded to this email pointing out that further 
+information is require for a license submission, we will assume that you 
+have lost interest in having the license considered. In that case, the 
+OSI will consider it withdrawn. If that is not your intention, please 
+respond to this email with the missing information.
+
+Best regards,
+
+Pamela Chestek
+Chair, License Committee
+Open Source Initiative
+
+On 3/20/2022 10:45 PM, McCoy Smith wrote:
+> You've only included a copy of the license text, but have not completed the other questions that you're supposed to complete when submitting a license for approval, which can be found here:
+>
+> https://opensource.org/approval
+>
+> Rationale: Clearly state rationale for a new license
+> Distinguish: Compare to and contrast with the most similar OSI-approved license(s)
+> Legal review: Describe any legal review the license has been through, and provide results of any legal analysis if available
+> Proliferation category: Recommend which license proliferation category is appropriate
+>
+> [FWIW, I think the Legal Review has been done already by the Blue Oak Council, which is composed of 3 lawyers, Kyle Mitchell, Heather Meeker & Luis Villa. Are you submitting on behalf of them?]
+>
+> I think any review of this license should be suspended at least until those questions are answered.
+>
+>> -----Original Message-----
+>> From: License-review <license-review-bounces at lists.opensource.org> On
+>> Behalf Of MrRawes via License-review
+>> Sent: Saturday, March 19, 2022 2:17 PM
+>> To: license-review at lists.opensource.org
+>> Cc: MrRawes <MrRawes at protonmail.com>
+>> Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+>>
+>> Approval request for "Blue Oak Model License 1.0.0"
+>> https://blueoakcouncil.org/license/1.0.0
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+
+
+From mccoy at lexpan.law  Mon May 16 18:28:30 2022
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Mon, 16 May 2022 11:28:30 -0700
+Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+In-Reply-To: <a2947181-7350-38c7-7247-966d8d7126d0@opensource.org>
+References: <a2947181-7350-38c7-7247-966d8d7126d0@opensource.org>
+Message-ID: <230F140D-29F3-4B95-B1FE-4EB332718897@lexpan.law>
+
+For some reason, submitter did respond recently, but only directly to me (and not on all the points I raised).
+
+Since I think responses need to go to the whole list for consideration, I?d suggest submitter respond to the whole list or be deemed non responsive.
+
+> On May 16, 2022, at 6:39 AM, Pamela Chestek <pamela.chestek at opensource.org> wrote:
+> 
+> ?Dear Mr. Rawes,
+> 
+> Since you have not responded to this email pointing out that further information is require for a license submission, we will assume that you have lost interest in having the license considered. In that case, the OSI will consider it withdrawn. If that is not your intention, please respond to this email with the missing information.
+> 
+> Best regards,
+> 
+> Pamela Chestek
+> Chair, License Committee
+> Open Source Initiative
+> 
+>> On 3/20/2022 10:45 PM, McCoy Smith wrote:
+>> You've only included a copy of the license text, but have not completed the other questions that you're supposed to complete when submitting a license for approval, which can be found here:
+>> 
+>> https://opensource.org/approval
+>> 
+>> Rationale: Clearly state rationale for a new license
+>> Distinguish: Compare to and contrast with the most similar OSI-approved license(s)
+>> Legal review: Describe any legal review the license has been through, and provide results of any legal analysis if available
+>> Proliferation category: Recommend which license proliferation category is appropriate
+>> 
+>> [FWIW, I think the Legal Review has been done already by the Blue Oak Council, which is composed of 3 lawyers, Kyle Mitchell, Heather Meeker & Luis Villa. Are you submitting on behalf of them?]
+>> 
+>> I think any review of this license should be suspended at least until those questions are answered.
+>> 
+>>> -----Original Message-----
+>>> From: License-review <license-review-bounces at lists.opensource.org> On
+>>> Behalf Of MrRawes via License-review
+>>> Sent: Saturday, March 19, 2022 2:17 PM
+>>> To: license-review at lists.opensource.org
+>>> Cc: MrRawes <MrRawes at protonmail.com>
+>>> Subject: [License-review] Approval: Blue Oak Model License 1.0.0
+>>> 
+>>> Approval request for "Blue Oak Model License 1.0.0"
+>>> https://blueoakcouncil.org/license/1.0.0
+>> 
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>> 
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+> 
+> 
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+> 
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+

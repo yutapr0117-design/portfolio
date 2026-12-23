@@ -64,6 +64,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-08 | `license-discuss` | **観測（Fontana 氏・CC0 は権利の帰属を前提にする・1 通・2017-08-28）** | `2017-08-license-discuss-nosa-copyfraud-fontana-cc0-observed.txt` |
 | 2019-02 | `license-review` | **観測（"For Approval: Twente License" から 4 通・プライバシーと人権の条件を利用に課して OSD 6 で退けられた）** | `2019-02-license-review-twente-license-observed.txt` |
 | 2019-02 | `license-review` | **観測（技術的な議論の話題から Phipps 氏の 1 通・審査するのはライセンスで提出者ではない・2019-02-06）** | `2019-02-license-review-encouraging-discussion-phipps-license-not-submitter-observed.txt` |
+| 2019-02 | `license-review` | **観測（Perens 氏 2019-02-16・SSPL v2 の定義の改善は異論への応答でない）** | `2019-02-license-review-sspl-v2-perens-refining-definition-not-responsive-to-objections-observed.txt` |
+| 2019-02 | `license-review` | **観測（Perens 氏 2019-02-17・小さな論点の解決は主な異論への応答でない）** | `2019-02-license-review-sspl-v2-perens-resolving-lesser-issues-not-responsive-observed.txt` |
 | 2015-07〜08 | `license-review` | **観測（"Request for approval of the Non-Coercive Copyleft Licence (NCCL) 1.0" から 4 通・本文を添えずに配ることへの懸念、同意を求めない形、誰も賛成せず 18 日で「却下」）** | `2015-07-and-08-license-review-nccl-observed.txt` |
 | 2015-07 | `license-review` | **観測（TOPPERS から Phipps 氏の 1 通・一般の用途・汎用の形・2015-07-09）** | `2015-07-license-review-toppers-phipps-general-use-genericised-observed.txt` |
 | 2017-04・2019-08 | `license-review` / `license-discuss` | **観測（BSD+Patent の承認の告知と "Fact-gathering on OSI-approved licenses" から 5 通・分類は当面「特別な目的」、承認しない処分は却下に等しいと言え、CC0 の取り下げを「却下」と呼んだ委員）** | `2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt` |
