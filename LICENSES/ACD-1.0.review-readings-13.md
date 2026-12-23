@@ -340,3 +340,68 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 読んで、受領文を置かなかった 26 本（件名・年・ひとこと）:
 - 既に冊か `rounds/` に通が在る 13 本: ESA-PL の再提出（Perens 氏 2018-03）・"How global do licenses have to be?"（Villa 氏 2019-07）・ESA Permissive PL 2.3（Chestek 氏と Berkus 氏 2019）・GDPR/CCPA and CAL（Rosen 氏 2020-02）・Member conduct（Chestek 氏 2020-02）・"Legal use of software"（Rosen 氏 2021-02）・"Reply to Issue 7"（Chestek 氏 2022-03）・Digest Vol 108 Issue 8（Smith 氏 2022-03）・Governing law（Piana 氏 2023-01）・Digest Vol 137 Issue 7（Smith 氏 2025-02）・ModelGo Zero 2.0（Smith 氏 2025-12）・OTPL（Berkus 氏 2026-06）・Milenium 1.1（Smith 氏 2026-05）。
 - ACD に当たる新しい論点を見つけなかった 13 本: AGPL の "loopholes"（Kuhn 氏 2018-11・派生の範囲は裁判所が決める）・list の移し方（Kuhn 氏 2018-10）・GUI と proprietary の library（Perens 氏 2019-05）・Discourse email（Rosen 氏 2019-06）・Fair Use（Rosen 氏 2019-08・裁判所は OSI の意見を引いたことが無い）・ESA-PL Weak 2.3 の Chestek 氏の問い（2019-10・ESA の字についての問い）・FRAND の 2 本（Rosen 氏 2019-12・2020-08 の判決の紹介）・月の要約 2 本（Masson 氏 2019-12・2020-04・二次の記録）・"A wild co-founder appears"（Raymond 氏 2020-02）・"Request from OSI GM"（Masson 氏 2020-02・両 list）・"The value of open source"（Rosen 氏と Perens 氏 2020-07）・"OSAID requires the training data"（Maffulli 氏 2025-02・OSAID の読みの訂正で、list の主題の外と本人が書く）。
+
+## 1.596 2 通以下の会話にある決める側の通のうち、決定の形でない 2006〜2010 年の帯を読み切った（22 本・23 通）—— 「当事者の名を書いたライセンスは再利用できず、承認は誤りだったと言いうる」（Nelson 氏 2009）と「OSI は法的な適用可能性を確かめられない」（DiBona 氏 2007）は有利な向き、「増殖を増やす価値が無い」「法律家が書き直すべき」「何もせず棚上げを」（Perens 氏 2009）は不利な向きで、どれも冊に 0 件だった
+
+**方法**: 議題 152 の条件 (f) の帯の 1 つ。`census_decision_statements.py threads` の 3 つ目の出力（`small-decider.json`・2026-12-23・`~/osi-archive-cache`・その出力を足した PR 13210 の後の main の道具）から、`decision_form` が false で会話の始まりが 2006〜2010 年の行を取ると 22 本になる（決める側の通は 23 通・決める側の語は道具の数えで 5,328）。22 本の決める側の通を全部読んだ。ACD に当たる文を持つ 7 本は `add_round.py` で受領文を置き、通が既に rounds/ に在った 2 本はその行を指す。残りは「論点なし」を 1 行ずつ書く。字が冊に無いことは、引いた句を `LICENSES/` の rounds/ の外に grep して確かめた。発言者の役は、通に書かれたものだけを書く（§1.593 と同じ）。
+
+| 日付・誰（通に書かれた役） | 文 | ACD に当たる所 |
+|---|---|---|
+| 2006-01-26 Rosen 氏（署名は法律事務所・OSI の役の署名なし） | 仕様の利用条件について、特許を持つ者が [*"they are not explicitly granting you a patent license to make, use, sell, have made, offer for sale, or import software"*](rounds/2006-01-license-discuss-sdo-spec-rosen-explicit-patent-grant-observed.txt#L59-L61)。[*"That's another reason why I think the license terms you quoted are sloppy."*](rounds/2006-01-license-discuss-sdo-spec-rosen-explicit-patent-grant-observed.txt#L62-L62) 標準化団体は [*"list in their licenses all the rights associated with copyrights and patents"*](rounds/2006-01-license-discuss-sdo-spec-rosen-explicit-patent-grant-observed.txt#L70-L71) べきだとした | 特許の許諾を明示しない条は雑だという向き。ACD は特許の許諾を本文に明示する |
+| 2007-09-19 DiBona 氏（署名は *Open Source Programs Manager, Google Inc.*・OSI の役の署名なし） | OSI が確かめるのは、ライセンスが開発者の意図を [*"the licenses that go through license-discuss adequately describe that meaning."*](rounds/2007-09-license-discuss-role-of-osi-dibona-legal-applicability-observed.txt#L51-L52) まで。[*"I'm not sure that OSI can confirm legal applicability anymore than they can confirm whether they are a contract vs a license at a."*](rounds/2007-09-license-discuss-role-of-osi-dibona-legal-applicability-observed.txt#L52-L53) 採用については [*"if you don't trust the creator of the license, why would developer adopt it?"*](rounds/2007-09-license-discuss-role-of-osi-dibona-legal-applicability-observed.txt#L58-L59) | B1（OSI は法的な有効性を保証する場でない、という向き）と B2（作り手への信頼が採用を決める） |
+| 2007-12-12 Prabhakar 氏（*OSI Board Observer / License Discuss Moderator*） | 再編の告知。[*"the license approval process has been dramatically revised"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt#L122-L123)、審査は `license-review` へ移り、`license-discuss` は [*"we have redefined the purpose of license-discuss as driving content for the new (albeit rudimentary) Open Source Licensing FAQ"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-1of5.txt#L142-L144) | 2 つの list の役割が分かれた日の一次資料（2007-12 の手順の改定・§1.590 が「前後の版は取れない」とした改定の告知） |
+| 2009-01-20 Perens 氏（役の署名なし） | [*"IMO nothing submitted recently merits quick action, or indeed any action."*](rounds/2009-01-license-review-recent-submissions-no-action-perens-observed.txt#L21-L21) 1 つは [*"doesn't have sufficient redeeming value to merit increasing license proliferation and may well be considered frivolous."*](rounds/2009-01-license-review-recent-submissions-no-action-perens-observed.txt#L26-L27) フォントのライセンスは [*"The font license needs to be re-done by an attorney who can apply the concept of creation of an aggregate or derivative work to the problem sentence"*](rounds/2009-01-license-review-recent-submissions-no-action-perens-observed.txt#L28-L30)。結論は [*"it would be least harmful for them to take no action regarding these submissions, and table them."*](rounds/2009-01-license-review-recent-submissions-no-action-perens-observed.txt#L33-L35) | 増殖（新しいライセンスに「増やすだけの価値」を求める）と B1（条の字が解釈できないとき、法律家の書き直しを求める）。「何もせず棚上げ」という帰結の型 |
+| 2009-02-16 Tiemann 氏（アドレスは opensource.org・役の署名なし） | IPA フォントの審査で、SIL の審査の時の議論として [*"font files in general don't fit the kind of protective rubric established for things like books or software programs."*](rounds/2009-02-license-review-ipa-font-license-observed-1of3.txt#L463-L465) | B15（ソフトウェアでない対象を OSD に当てるときの問い）。通は既に rounds/ に在り、この文は冊に 0 件だった |
+| 2009-11-26 Nelson 氏（役の署名なし） | [*"There are a bunch of licenses which are more-or-less reuseless to the community because they name certain parties in the license."*](rounds/2009-11-license-review-blackbox-nelson-named-parties-not-reusable-observed.txt#L23-L24) [*"Arguably it was a mistake to approve them as such."*](rounds/2009-11-license-review-blackbox-nelson-named-parties-not-reusable-observed.txt#L24-L25) [*"Equally arguably, it would be a mistake to approve any more such."*](rounds/2009-11-license-review-blackbox-nelson-named-parties-not-reusable-observed.txt#L26-L27) [*"Please resubmit it in a form which benefits the rest of the community by allowing reuse."*](rounds/2009-11-license-review-blackbox-nelson-named-parties-not-reusable-observed.txt#L27-L28) | 「汎用であること」。§1.592 の 2009-11 の委員会の報告（PostgreSQL・汎用でないので差し戻し）と同じ月の、同じ人の文。ACD は当事者の名を本文に書かない |
+| 2010-03-10 Villa 氏（署名は *Mozilla Legal*・OSI の役の署名なし） | MPL の改定の告知。理事会と話した項目は [*"making the license more generic, reducing the need for proliferation, working with MPL variants and asking OSI to deprecate the old license once we're done"*](rounds/2010-03-license-discuss-updating-mpl-villa-deprecate-old-observed.txt#L24-L26) | 版の扱い（新しい版が出たら古い版の deprecate を steward が求める）。§1.594 の Rosen 氏 2005-08 と同じ向き |
+| 2010-08-07 Nelson 氏（役の署名なし） | 商標の方針は [*"there's no problem putting your trademark policy into a separate license"*](rounds/2010-08-license-discuss-trademark-policy-nelson-separate-document-observed.txt#L36-L37)。[*"Without entering into a contract with you, they have no license to use your trademark other than the usual ways in which you can use a trademark without permission."*](rounds/2010-08-license-discuss-trademark-policy-nelson-separate-document-observed.txt#L47-L50) | 商標を許諾の外に置く形（ACD も商標を許諾の外に置く）は問題にされていない |
+| 2010-11-23 Phipps 氏（役の署名なし・Villa 氏の問いへの答え） | 「広く使われている」の測りについて [*"Within any given community, certain licenses are highly important and yet the same licence may be disregarded in other communities."*](rounds/2010-11-license-review-licence-usage-data-phipps-metric-observed.txt#L38-L38) [*"Sheer volume of files licensed isn't a very useful guide"*](rounds/2010-11-license-review-licence-usage-data-phipps-metric-observed.txt#L38-L38) | B2（使用の測り方は 1 つでない） |
+
+**論点なし（読んだ・ACD に当たる文は無い）**: 2006-01-27 Rosen 氏 "Attribution Notices"（Debian の帰属表示の問いと SugarCRM の Exhibit B への言及だけ）／2006-04-22 Coar 氏 "Clarifying the membership initiative"（会員制の案の募集）／2007-07-13 Tiemann 氏 "OSI Board digging out of administrative hole"（理事会が承認の議題まで進めなかったことの詫び・議事録の整理）／2007-08-22 Cooper 氏（編み物の記事への反論）／2007-09-28 Rosen 氏 "Scope of copyright on compliations and derivative works"（17 U.S.C. 103 条の引用・編集著作物と二次的著作物の著作権は足した部分だけに及ぶ）／2007-10-16 Rosen 氏 "AFL source code obligation"（AFL と OSL の 3 条の読み）／2007-10-21 Rosen 氏（IETF の IPR の作業部会への案内）／2007-11-29・2007-12-05 Prabhakar 氏（編集委員と wiki の運営）／2008-02-11 Prabhakar 氏（GPL の執行可能性の話題を list の外へ）／2010-09-07 Villa 氏（MPL 2 の Alpha 2 の告知）／2010-09-27 Rosen 氏（OWF の CLA と OWFa の告知）。2008-06-03 Perens 氏 "Request - University Jaume I License." は §1.593 が読んだ通で、ここでは数えるだけにする。2010-11-23 の Villa 氏の 1 通は問い（使用のデータはどこに在るか）だけである。
+
+**読み。**
+- (1) **汎用であること（有利な向き）。** Nelson 氏は、当事者の名を書いたライセンスを承認したのは誤りだったと言いうる、同じものをこれ以上承認するのも誤りだろう、と書いた。§1.592 の委員会の報告（同じ月・PostgreSQL は汎用でないので差し戻し）と合わせると、2009 年の委員会は「他の人がそのまま使える字であること」を承認の前提に置いていた。ACD の本文は Dedicator と You で書かれ、当事者の名を持たない。
+- (2) **B1。** 向きは 2 つある。DiBona 氏は、OSI が確かめるのはライセンスが意図を記述しているかまでで、法的な適用可能性は確かめられないと書いた。Perens 氏は、条の字が解釈できない提出に、法律家による書き直しを求めた。前者は「法律家のレビューは OSI の要件でない」の側、後者は「字が読めないなら法律家を」の側である。ACD に法律家はいない。
+- (3) **増殖。** Perens 氏の「増殖を増やすだけの価値」は、§1.593 の 2000〜2008 年の向きの続きである。帰結として挙げたのは却下でなく「何もしないで棚上げ」だった。
+- (4) **版。** Villa 氏は、MPL の改定が終わったら古い版の deprecate を OSI に求めると書いた。steward が版を重ねるとき、古い版をどう扱うかを OSI に求めるのは steward の側である。
+- (5) **B2。** Phipps 氏は、file の数は使用の測りとして役に立たないと書き、共同体ごとの重要さを挙げた。DiBona 氏は、採用は作り手への信頼で決まると書いた。ACD の使用はこのリポジトリ 1 件で、作り手は無名である。
+- (6) **B15。** Tiemann 氏は、フォントの file が書籍やソフトウェアのための枠に合わないという SIL の審査の時の議論を引いた。ソフトウェアでない対象を OSD に当てるときの問いは、2009 年の審査に既に在った。
+
+**逆側。**
+1. 通に OSI の役が書かれているのは Prabhakar 氏（Board Observer・list の moderator）だけである。Tiemann 氏は opensource.org のアドレスで書き、Prabhakar 氏の告知は同氏を *our President* と書く。Nelson 氏・Perens 氏・DiBona 氏・Phipps 氏・Rosen 氏・Villa 氏の通に OSI の役の署名は無い。census の決める側の一覧は名前で照らすので、発言の時に決める側だったことはこの一覧から出ない。
+2. Nelson 氏の文は *Arguably* と *Equally arguably* で留保している。Sleepycat は SPDX の一覧（licenseListVersion 4103e93）でいまも承認済みで（[Sleepycat の行](rounds/2026-12-22-approved-licences-reasonable-standard-spdx-snapshot.txt#L122-L122)）、当事者の名を持つライセンスが承認から外された記録は読んでいない。「汎用である」ことは ACD に有利だが、それだけで承認の理由にはならない。
+3. DiBona 氏の通は、本人が *hugely random* と書く私見で、OSI の方針の文ではない。同じ通の「作り手を信頼できないライセンスは採られない」は ACD に不利な向きである。有利な 1 文だけを引くと選り好みになる。
+4. Perens 氏の通は *IMO* を 4 回書き、宛名は *Matt* である。理事会がこの通のとおりに決めたかは、この会話からは出ない。名指された 3 つの提出のその後の帰結は、この帯では読んでいない。
+5. Perens 氏の会話は、同じ月に件名を変えて続いた（*"TGPPL, deterring licence proliferation by withholding the stamp of OSD-conformance (was: recent submissions …)"*・5 通）。続きの会話は READ-THREADS に在り、rounds/ に通が在る。この 1 通は「2 通以下の会話」に見えるが、続きを持つ（§1.593 の逆側 8 と同じ形）。
+6. Villa 氏は 2010 年には Mozilla の法務として書いている（steward の側）。OSI が古い版の deprecate を求めたのではない。
+7. Rosen 氏 2006 は標準の仕様の利用条件についての文で、ライセンスの審査の文ではない。
+8. 「論点なし」は、ACD に当たる文が無いという統合の読みである。運営の通（会員制・編集委員・list の再編）は、OSI の手順の歴史としては材料になりうる。
+
+**この節が establish しないこと**: 当事者の名を持たないことが承認の理由になること。OSI が法的な有効性を見ないこと（審査では条の字の解釈が繰り返し問われる）。2009 年の「棚上げ」が今の手順に在ること。この帯の 22 本に、統合が見落とした論点が無いこと。
+
+**反映**: B1 に 2 つの向き（DiBona 氏 2007・OSI は法的な適用可能性を確かめられない／Perens 氏 2009・字が解釈できないなら法律家の書き直しを）→ ドシエ / 「汎用であること」に Nelson 氏 2009 を §1.592 の PostgreSQL の差し戻しと並べる（`review-rules.md` か EXTERNAL の該当の行・逆側 2 を同じ場所に）→ ドシエ / B2 に Phipps 氏 2010（file の数は測りにならない）→ ドシエ / B15 に Tiemann 氏 2009（フォントは書籍やソフトウェアの枠に合わないという議論）→ ドシエ / `REVISION-PROTOCOL.md` の確定手順 (5) の根拠に Villa 氏 2010（古い版の deprecate は steward が求める）を §1.593 の Villa 氏 2013 と一緒に → 統合 / 2 通以下の会話の読了の表（読了 22 本）→ 機械層 / 本文: なし。
+
+読んだ通（Message-ID）:
+- 2006-01-26 `<20060126230540.GA82079@mail26d.sbc-webhosting.com>`
+- 2006-01-27 `<20060127133055.GA85573@mail26a.sbc-webhosting.com>`
+- 2006-04-22 `<444A4B3D.70500@Golux.Com>`
+- 2007-07-13 `<4697AB40.8050706@opensource.org>`
+- 2007-08-22 `<709004D8-71C2-4C2C-8525-85216DFD934F@gmail.com>`
+- 2007-09-19 `<7d9492d90709190830m5e3edf2i34b4762bfb24979c@mail.gmail.com>`
+- 2007-09-28 `<015b01c80200$af7cb3e0$6401a8c0@LROSENTOSHIBA>`
+- 2007-10-16 `<02c301c81051$9bca4920$6401a8c0@LROSENTOSHIBA>`
+- 2007-10-21 `<049e01c81409$f2e64ea0$6401a8c0@LROSENTOSHIBA>`
+- 2007-11-29 `<5F6EEB09-2CFC-484D-90F1-2B061E5D45F0@gmail.com>`
+- 2007-12-05 `<41676F30-7229-4EBB-AF4F-83DD29DEAD1A@gmail.com>`
+- 2007-12-12 `<D9A557F7-E8E6-49FC-A8E4-DA7283D458D3@gmail.com>`
+- 2008-02-11 `<3F2A72FC-5EA1-4CED-9B08-12A24D5807EC@gmail.com>`
+- 2010-03-10 `<4B97DA8C.8080708@mozilla.com>`
+- 2010-08-07 `<19550.3931.879744.722472@desk.crynwr.com>`
+- 2010-09-07 `<4C864564.3070805@mozilla.com>`
+- 2010-09-27 `<037001cb5e65$4aae35f0$e00aa1d0$@com>`
+- 2008-06-03 `<484500E2.7010301@perens.com>`
+- 2009-01-20 `<4976A8FB.8030502@perens.com>`
+- 2009-02-16 `<6cca531e0902161756q46349974h9a41eb08cbdffa4@mail.gmail.com>`
+- 2009-11-26 `<19214.57563.837872.135290@desk.crynwr.com>`
+- 2010-11-23 `<AANLkTi=533XjjftV14mAMQPJkTd4RQaEQ3JbzxZ0rf4X@mail.gmail.com>`
+- 2010-11-23 `<8CDCD521-CE2D-4AED-AA8C-012757AD2510@gmail.com>`
