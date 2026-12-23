@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-21
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -171,6 +171,10 @@ embedding / output にまで特許許諾を及ぼす。** 射程はこの発言�
 ### 2026-12-22 —— B10 に足した材料（§1.566・register の行から移した）
 
 **2026-12-22（`review-readings-10.md` §1.566・採掘・両側）**: AGPLv3 with NonCommercial Exception の会話（`license-discuss` 2026-08）で、Chestek 氏 2026-08-05 は [*"it's an unresolved question, discussed at length with respect to the SSPL, whether trying to extend rights arising from copyright to non-copyright areas is appropriate for open source licenses."*](rounds/2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt#L694-L697) と書いた。問うのは著作権の外へ伸ばす**条件**で、条件を課さない ACD には直に当たらない。ただ、1.4 の §8.4 の特許の許諾がモデルとその出力へ伸びることを、審査者が同じ「著作権の外への伸び」の箱に入れて読む余地はある（上の「モデルと出力への伸び」と同じ所）。Perens 氏 2026-08-06 は、集団を条件から解く区別について [*"we have had 30 years of Open Source without even much (if any) discussion of a need for it, so I doubt it's necessary."*](rounds/2026-08-license-discuss-agplv3-noncommercial-exception-discussion-observed.txt#L803-L807) と書いた。必要が議論されてこなかったことで新しい形を量る物差しで、B10 の問い（残る gap が新しいライセンスに足りるか）と同じ型である。**逆側**: どちらも NonCommercial の例外についての文で、ACD を論じたものではない。Chestek 氏の文は「未解決の問い」と言うだけで、伸びを退けるとは述べていない。
+
+### 2026-12-23 —— B10 に足した材料（§1.597・`review-readings-13.md` の反映）
+
+**2026-12-23（`review-readings-13.md` §1.597・両側）**: 条件で許諾を失わせる条への反対が、OSD の条を名指さずに立った前例が在る。Richard Fontana 氏（2017-04-06・通に役の記載なし）は ESA-PL の 7 条 b（第三者の権利の侵害を知った利用者は使用をやめよ、という条）を [*"the first instance I can recall seeing of a putative open source license attempting to police third-party infringement."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L33-L35) と呼び、「OSD のどの条に反するか」という返しを自分で先に置いたうえで、[*"if you can lose your license on the pretext that by exercising the open source license grants you failed to cease some form of third-party infringement, then the open source license grant (and therefore everything the OSD is supposed to guarantee) is sort of meaningless."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L44-L48) と答えた。同じ日に Josh Berkus 氏は [*"I personally see 7b as a violation of the OSD, although it would take some argument about which specific clause it violates (I'm thinking 1, 6 or 9)."*](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L101-L103) と書いた。ACD-1.4 §10.4 は *"No permission granted by this Dedication terminates under it, for any reason."* と書き、Work について条件を 1 つも付けないので、利用者が許諾を失う場面が本文の上に無い —— B10 の「条件も終了の条も無い許諾」の側の有利な材料である。**逆側**: (1) 2 通は提出への指摘で帰結ではなく、7 条 b がその後どう扱われたかはこの 2 通から分からない（§1.597 の逆側 1）。(2) Fontana 氏の文は、利用者に義務を課して許諾を失わせる条に向けたもので、「条件が無ければ承認される」とは言っていない。ACD の条件の無さは OSD 5・6 の側では有利でも、B7（特許を持つ採用者の費用）の側では費用になる（§1.597 の逆側 2）。(3) 同じ読み方は ACD の不利にも向く —— 決める側は OSD の条への当てはめより先に許諾が実質的に保証されるかを問うことがあるので、ACD への指摘に「OSD のどの条に反するか」と返しても答えにならない（§1.597 の読み (2)。想定問答への反映は別の便）。
 
 ## B11 —— SPDX 未登録と REUSE 命名。**開示は行き渡っている。動かさない理由の方が重い**
 
