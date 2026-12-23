@@ -511,6 +511,21 @@ _MUTATIONS_TAIL.append({
     "replace": "            return remaining[0][1] if remaining else \"本冊\"\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL += [{
+    "name": "Check 504b: 境の行の読みが行をまたぐ ([^\\n]*? → [\\s\\S]*?) —— 頭の別の文「LH-4 から後は語が変わった」から次の行の冊の名まで"
+            "1 つに読み、境を LH-4 と取って偽の RED を出す形 (2026-12-23・本文の注・機械層 b4c023)。misplaced_rows の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "            edges = re.findall(r\"LH-(\\d+) から後は[^\\n]*?\" + re.escape(base)",
+    "replace": "            edges = re.findall(r\"LH-(\\d+) から後は[\\s\\S]*?\" + re.escape(base)",
+    "check": CHECK,
+}, {
+    "name": "Check 504b: 同じ冊へ番号の違う境が 2 つ在っても最初の 1 つを使う —— どちらが境かを黙って選ぶ形 (2026-12-23・機械層 b4c023)。"
+            "misplaced_rows の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "        edge = named[0] if len(named) == 1 else None\n",
+    "replace": "        edge = named[0]\n",
+    "check": CHECK,
+}]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: fetch_osi_watch の週次の古さが、取り始めて落ちた日 (summary.json の無い dir) も取った日と数える形 —— 週次が落ち続けても"
             "日次が「取っていない」と知らせない (2026-12-23・機械層 b4c023・採掘の指摘)。489 が回す --self-test-weekly の doctest が外れて鳴る",

@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_legal_holes.py
 audience: ai, human, auditors
-last-updated: 2026-12-04
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY の枝) / LICENSES/ACD-1.6-DRAFT.txt (照らす草案)
 ---
 
@@ -52,3 +52,5 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 - 2026-12-23（議題 147）: `misplaced_rows` が続きの冊を家族（REMAINING / REMAINING-<N> は「残る」、CLOSED / CLOSED-<N> は「閉じた」）で読む。以前は REMAINING を名で引き、5 冊目 REMAINING-2 を足すとその冊の行の置き場を照らさなかった。番号の範囲の重なりは同じ家族の中で見て、置き場の違う「残る」の行は番号で冊を名指す（上端がその番号以上の最初の冊）。doctest に REMAINING-2 の例を足した（自己検査の misplaced_rows の doctest が回す）。いまの 4 冊の結果は変わらない（[] のまま）。
 
 - 2026-12-23（議題 147 の条件 (a)・#12370 の追い）: REMAINING の家族の番号の範囲は**片側だけ**照らす。続きの冊が在るとき、前の冊の頭（表より前）の「LH-<n> から後は …」の行が境で、前の冊の行は n より小さい。後の冊に下限は無い（1.7 を開いた後に「開いている」から「残る」へ戻った LH-140 以下の行を、満ちた REMAINING でなく最後の冊へ置ける）。置き場の違う「残る」の行の行き先は最後の REMAINING の冊（0 行でも）。境の行が無ければ名指す。両側の重なりの照らしは CLOSED の家族だけに残した（#12370 は REMAINING も両側で照らしていて、決定の条件と食い違った —— 本文の指摘）。
+
+- 2026-12-23（機械層・本文の注）: REMAINING の境の行は、次の冊の file 名（`ACD-<版>-LEGAL-HOLES-REMAINING-<N>.md`）を同じ行に名指すものだけを読む。それまでの読みは頭の最初の「LH-<n> から後は」を拾ったので、頭の別の文（経緯の段など）に同じ句があれば、それを境に読んで偽の RED になった。同じ冊へ番号の違う境が 2 つ在れば、どちらを境にするかを黙って選ばずに止める。実の冊（1.6）の境は LH-141 → REMAINING-2 のままで、照らしの結果は 0 件で変わらない。mutation 2 本（行をまたぐ読み・2 つの境の最初を使う）は、どちらも 504b が misplaced_rows の doctest で拾う。
