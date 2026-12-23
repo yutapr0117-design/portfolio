@@ -51,11 +51,11 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
                 or re.match(r"ACD-\d+\.\d+[.-]", p.name)):
             continue
         n = section_refs_470d(p.read_text(encoding="utf-8"))
-        if n >= 10:
+        if n >= UNDECLARED_FACE_LINE470D:
             undecl.append(f"{p.name} ({n})")
     check(not undecl,
-          "Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を 10 以上引く冊 (名に版を持たない) は、すべて clause-numbers を宣言するか理由の表に在る",
-          (f"Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を 10 以上引くのに clause-numbers の宣言も理由も無い冊 {len(undecl)}: {undecl}。"
+          f"Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を {UNDECLARED_FACE_LINE470D} 以上引く冊 (名に版を持たない) は、すべて clause-numbers を宣言するか理由の表に在る",
+          (f"Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を {UNDECLARED_FACE_LINE470D} 以上引くのに clause-numbers の宣言も理由も無い冊 {len(undecl)}: {undecl}。"
            "条の番号の読み方を冒頭で宣言する (clause-numbers: ACD-x.y・記録なら clause-numbers-role: record も) か、"
            "_lib_quotation_faces._UNDECLARED_FACE_REASONS470D に理由を書いて外す"),
           blocking=False)
@@ -188,13 +188,14 @@ def declaration_boundary_selftest_errors():
         runner.run(test, out=lambda _x: None)
     if runner.failures:
         bad.append("470d の §N.M の数え (section_refs_470d) の doctest が外れた")
-    refs = "§2.1 と §7.2(b) " * 5
+    refs = "§2.1 と §7.2(b) " * 5  # 線 (UNDECLARED_FACE_LINE470D) の上
     for label, name, text, wanted in (("宣言の無い面", "face.md", refs, True),
                                        ("宣言した面", "face.md", "---\nclause-numbers: ACD-1.4\n---\n" + refs, False),
                                        ("版を名に持つ面", "ACD-9.4.face.md", refs, False),
                                        ("理由の表の冊", "reasoned-face.md", refs, False),
                                        ("採掘の節だけの面", "face.md", "§1.565 " * 10, False),
-                                       ("9 件の面", "face.md", "§2.1 " * 9, False)):
+                                       ("1 件の面", "face.md", "§2.1 だけ", True),
+                                       ("0 件の面", "face.md", "条を引かない", False)):
         with tempfile.TemporaryDirectory() as directory:
             licenses = Path(directory) / "LICENSES"
             licenses.mkdir()
@@ -220,7 +221,16 @@ _RECORD470D = re.compile(r"readings|review-(?!responses)|reviewer-|board-decisio
 # 型に当たらない記録 (理由つき・470d の逆側)。jurisdictions と comparison は 1.0 と 1.4 の番号が混ざる冊で、面に入れるかは議題 43 で数えて決める
 # 面に在るのに clause-numbers を宣言しない冊の理由 (470d の ADVISORY・宣言の無い面・議題 148)。冊の名 → 理由。初期値はドシエが冊ごとに決め、
 #   議題 146 の付け替えの A の冊 (〔補い〕込み) を「記録」に入れない (入れると ADVISORY がその冊について黙る)
-_UNDECLARED_FACE_REASONS470D = {}
+# 線 (2026-12-23・議題 148 の条件 (b)・ドシエの判断): 1。A の SUBMISSION-MATERIALS-DECIDERS は 6 か所とも「ACD-1.4 の §」なのに 10 では
+#   名指されなかった。1 にして増える冊は ACD-OSI-BOTTLENECKS-POSTING (1 か所) だけで、それは理由の表に入れる
+UNDECLARED_FACE_LINE470D = 1
+# 初期値はドシエが 3 群に振り分けた (2026-12-23・道具 acd-compact/34-agenda148-reasons-1223.py): 群 1 (名に版を持つ記録) は名の型で
+#   外れるので表に入れない (ACD-1.6-CLAUSE-REFERENCE-DRAFT も ACD-1.6- で外れる)。群 2 (版をまたぐ記録) だけを入れる。群 3 (議題 146 の A・
+#   9 冊) は入れない —— 宣言するまで作業の一覧に出る。表に入る A の冊は 0 (ドシエが A の 20 冊と照らした)
+_BOTTLENECKS_REASON470D = "1.0〜1.6 草案の条を行ごとに版を名乗って引く記録。出す版の番号へ付け替えない (議題 146 の B)"
+_UNDECLARED_FACE_REASONS470D = {name: _BOTTLENECKS_REASON470D for name in (
+    "ACD-OSI-BOTTLENECKS.md", "ACD-OSI-BOTTLENECKS-B3.md", "ACD-OSI-BOTTLENECKS-B6.md", "ACD-OSI-BOTTLENECKS-B8.md",
+    "ACD-OSI-BOTTLENECKS-B10.md", "ACD-OSI-BOTTLENECKS-EXTERNAL.md", "ACD-OSI-BOTTLENECKS-POSTING.md")}
 _NOT_OUTWARD470D = {
     "ACD-1.0.discussion-log.md": "license-discuss から license-review への橋渡しの議論ログ (記録)",
     "ACD-1.4-RESEARCH-RECORDS.md": "1.4 の作業で外部資料を当てた記録 (audience は実装者と監査人)",
