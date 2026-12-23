@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -200,7 +200,7 @@ Los Alamos / ESA-PL / Milenium / BOS / PSF-2.0 / CompanioNation / NIST / UPD）�
 （**OSI 理事、そして 2026-02 頃から License Committee 委員長**。当該メールは *"[on behalf of the Licensing Committee]"* と付している。
 **2026-09-22 にここを「委員長は Pamela Chestek 氏であり、McCoy 氏ではない」と訂正したが、その訂正のほうが誤りだった** —— 議事録 2026-02-20 が Berkus 氏の委員長職を過去形で労い同じ回で McCoy 氏が委員会の状況を報告し、2026-03-20 に *"McCoy reports for the Licensing Committee"*。2026-10-17 に再訂正・#186 の訂正注記）の
 *"We work on a **two-month review cycle**"*（2026-08-28）と、process ページの
-*"Decision date: due no later than the first Board meeting after \<提出 + 60 日\>"*。
+*"Decision date: due no later than the first Board meeting after \<提出 + 60 日\>"*。〔2026-12-23 訂正（採掘）: この句は process ページの語ではなく、委員会の理由書の書式の語である（例: Mulan の理由書 2023-09-13・`rounds/2023-02-license-review-mulanowl-open-works-observed-3of11.txt` の 117 行）。旧い process 頁（2023-03 の写し）は [*"No later than the next available Board meeting after the Decision Date"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L62-L62) と書き、いまの頁に Board meeting の語は無い —— `review-readings-13.md` §1.590〕
 **どちらも規則であって実績ではない。**
 
 **方法**（2026-09-11）: `license-review` 2024-01〜2026-09 の 804 通を**件名で正規化してスレッドに束ね**、
