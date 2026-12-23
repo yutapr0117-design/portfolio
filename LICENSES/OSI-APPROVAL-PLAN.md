@@ -56,7 +56,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 4. **承認済みの全部が持たない効果を、本文で示せる。** 作品を超える特許許諾を、条件が無く、許諾した者がその許諾の下で終了できない形で与えるものは 141 本中 0 本で、ACD は §8.4 + §8.2 でそれを与える（B10・基準 7）。
 5. **決める側の言葉が、この提出を門前払いにしていない。** 委員会の理由書は、審査対象の基準を *"written such that they can be used for software"* と述べ（CERN-OHL・2021・`board-decisions.md` §2e）、委員長は AI 向けの文書について、OSI が 1 本か複数かを決めないと述べた（2024・§2g）。理由書は使われていないことを *"not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"* と述べた（MIT-0・2020・`board-decisions.md` §2d）。理事会は *"a license should be rejected only if it violates the OSD"* と述べ（2025-07-18）、委員長（当時）は法的レビューについて *"we do not require review by a lawyer, only recommend it. That is not a blocker."* と述べた（2024-12）。同じスレッドで逆を述べた Piana 氏は同じ日に撤回した（#127）。「重複」は承認の区分としても存在する（MIT-CMU は *Redundant with More Popular* として承認）。
 
-理由の全文と、OSD 10 条・基準 8 条を本文で 1 つずつ通した表は `SUBMISSION-MATERIALS.md` §1c に在る。
+理由の全文と、OSD 10 条・基準 8 条を本文で 1 つずつ通した表は `SUBMISSION-MATERIALS-CASE.md` の §1c に在る（2026-12-23 に `SUBMISSION-MATERIALS.md` から移した）。
 
 **これは確率の主張ではない。** 決めるのは委員会の勧告と理事会の決議で、我々が決められるのは出すものの質である。
 

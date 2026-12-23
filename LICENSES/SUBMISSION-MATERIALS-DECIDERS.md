@@ -2,7 +2,7 @@
 file: LICENSES/SUBMISSION-MATERIALS-DECIDERS.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
 last-updated: 2026-12-21
-canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §1c（承認すべき理由）/ LICENSES/ACD-1.0.review-readings-10.md（§1.551・§1.552・§1.555・§1.556 —— 引用の出どころ）/ LICENSES/rounds/（逐語）
+canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.0.review-readings-10.md（§1.551・§1.552・§1.555・§1.556 —— 引用の出どころ）/ LICENSES/rounds/（逐語）
 ---
 
 # license-review へ出すときの材料 —— 決める側の文に当てた有利な側（`SUBMISSION-MATERIALS.md` §1c の分冊）

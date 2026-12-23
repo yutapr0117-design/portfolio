@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REFLECTION-BACKFILL.md
 audience: 監査人, ai, OSI license-review / license-discuss participants
-last-updated: 2026-11-29
+last-updated: 2026-12-23
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/REVISION-PROTOCOL.md (§3.6 の 6c)
 ---
@@ -66,30 +66,30 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 1.181 | B2（`ACD-OSI-BOTTLENECKS.md` の B2 の行・`ACD-OSI-BOTTLENECKS-EXTERNAL.md` の B2 の節）/ against #322 / 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.182 | against #323（理事会が却下するもの・2007 年の分類）/ 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.183 | against #262・#320（個人の起草者に示された順序と、法律家を最後に置くこと） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
-| 1.184 | B4 と B10（`ACD-OSI-BOTTLENECKS.md` の B4・B10 の行と英語の索引）/ 入口（`REVIEWERS.md`・`SUBMISSION-MATERIALS.md` §1c と §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
+| 1.184 | B4 と B10（`ACD-OSI-BOTTLENECKS.md` の B4・B10 の行と英語の索引）/ 入口（`REVIEWERS.md`・`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した）と `SUBMISSION-MATERIALS.md` §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.185 | B2（`ACD-OSI-BOTTLENECKS.md` の B2 の行）/ against #289・#322 / 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.186 | against #262（弁護士は要るか）/ 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.187 | against #257（list の沈黙は読んだ印ではない）/ 入口（`REVISION-PROTOCOL.md` 分岐 B・`OSI-APPROVAL-PLAN.md` 3.8） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.188 | 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2 の先に名指す反論・利用者の数は承認の理由にならない）。against には行を立てていない（使用の論点は B2 と #322 が持つ） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
-| 1.189 | 入口（`SUBMISSION-MATERIALS.md` の OSD 10 条の表・ACD は利用に条件を課さない）。不利な事実ではないので against には行を立てていない | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
+| 1.189 | 入口（`SUBMISSION-MATERIALS-CASE.md` の OSD 10 条の表（2026-12-23 に親の §1c から移した）・ACD は利用に条件を課さない）。不利な事実ではないので against には行を立てていない | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.190 | against #321（本文を添えずに配ることへの懸念）/ 入口（`SUBMISSION-MATERIALS.md` §0 と §2・OSD 10 条の表、`FAQ-2.md` A24） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | 1.191 | errata E79（§2.8 の第 2 文・譲受人への効力）/ against #41・#152・#324 / 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2・`ACD-1.0.review-responses-clauses.md` §2・`ACD-1.0.jurisdictions.md` 5d） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
-| 1.192 | 入口（`SUBMISSION-MATERIALS.md` §1c の新規ライセンスの基準 4 の行・法律家を入れるよう勧めた提出と、何でもしてよい式の差し戻し）。B1 と B3 の不利な面として読んだが、register には行を立てていない（法律家の不在は B1 が、短さの論点は B3 が既に持つ） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.192 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の新規ライセンスの基準 4 の行・法律家を入れるよう勧めた提出と、何でもしてよい式の差し戻し）。B1 と B3 の不利な面として読んだが、register には行を立てていない（法律家の不在は B1 が、短さの論点は B3 が既に持つ） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.193 | against #239・#248 / 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2 の「出力に触れるのは曖昧さを生む」の行と §3） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
-| 1.194 | 入口（`SUBMISSION-MATERIALS.md` §1c の OSD 2 の行・配られる物が source の形かは ACD を何に付けるかで決まり、重みの問いは B15 の側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
-| 1.195 | 入口（`SUBMISSION-MATERIALS.md` §1c の新規ライセンスの基準 3 と 7 の行・Randal 氏の変更を求める 2 つの場合と独自の価値、Perens 氏の「3 つだけ」を不利な面として） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.194 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の OSD 2 の行・配られる物が source の形かは ACD を何に付けるかで決まり、重みの問いは B15 の側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.195 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の新規ライセンスの基準 3 と 7 の行・Randal 氏の変更を求める 2 つの場合と独自の価値、Perens 氏の「3 つだけ」を不利な面として） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.196 | 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2 の「解釈の規則に頼る時点で負けている」の行） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | 1.197 | 入口（`SUBMISSION-MATERIALS.md` §1c の基準 3 の行に Rosen 氏の「意図を明確に」、OSD 2 の行の逆側に Nelson 氏の承認の効き目）。moderation の先例は B14 の行が moderator の 2026-09-09 の宣言で持つので、ここからは引いていない | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.198 | 入口（`SUBMISSION-MATERIALS.md` §0d の材料の表の「新しい語と、最も近い承認済みの文」の行・委員長の逐語の再利用） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
-| 1.199 | 入口（`SUBMISSION-MATERIALS.md` §1c の基準 7 の行・承認済みのライセンスが OSD の明示しないことを整えてよい、ただし挙げた例は許す側の明示） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.199 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の基準 7 の行・承認済みのライセンスが OSD の明示しないことを整えてよい、ただし挙げた例は許す側の明示） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.200 | 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2 の「出力に触れるのは曖昧さを生む」の行・「在るなら」の形と、その逆側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.201 | 入口（`SUBMISSION-MATERIALS.md` §1 の「使うと表明しているプロジェクト」の行の逆側・委員会の理由書は使用を基準にしない） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | 1.202 | B13（`ACD-OSI-BOTTLENECKS.md` の B13 の行）/ 入口（`ACD-1.4.clause-reference.md` の §1.7 の行）。§1.7 の定義の試作は `ACD-1.4-SECOND-CLARITY-TRIAL.md` の (2) が起点にした | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | 1.203 | THIRD（§2.6 の識別の形・T69）/ B1・B10（`ACD-OSI-BOTTLENECKS.md` の行）/ 入口（`ACD-1.4-CHANGELIST.md` の §2.6 の行） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
-| 1.204 | 入口（`SUBMISSION-MATERIALS.md` §1c の OSD 10 の行・CNRI の審査での Fontana 氏と Chestek 氏の読みと、§2.3 の差は問いを 1 つ減らす差という逆側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.204 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の OSD 10 の行・CNRI の審査での Fontana 氏と Chestek 氏の読みと、§2.3 の差は問いを 1 つ減らす差という逆側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.205 | against #325 / B1・B10・B13（`ACD-OSI-BOTTLENECKS.md`・`ACD-OSI-BOTTLENECKS-B10.md`）/ 入口（`SUBMISSION-MATERIALS.md` §0d・`OSI-APPROVAL-PLAN.md` の段 6b・`ACD-1.0.board-decisions.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | 1.206 | B14（`ACD-OSI-BOTTLENECKS.md` の B14 の行）/ 入口（`REVISION-PROTOCOL.md` §3.6 の 6b・`SUBMISSION-MATERIALS.md` の 0b と §0d・`ACD-1.0.submission.md` §D・`OSI-APPROVAL-PLAN.md` の段 6b） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
-| 1.207 | 入口（`SUBMISSION-MATERIALS.md` §1c の新規ライセンスの基準 7 の行・§9 は既存のライセンスも及ばないだけで足りるので gap の理由に数えない） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| 1.207 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の新規ライセンスの基準 7 の行・§9 は既存のライセンスも及ばないだけで足りるので gap の理由に数えない） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | 1.208 | 1c（`ACD-1.4.clause-reference.md` の §4.1・§8.1 の行・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.38 の sublicensable）/ 入口（`REVISION-PROTOCOL.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.209 | 1c（`ACD-1.4-THIRD-CLARITY-TRIAL.md` の冒頭の規則 (4)・明晰さの試作の根拠）/ B1・B3・B10・B13（同じ節の読みが register の各項目の材料） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.210 | B1 / B14 / B2（`ACD-OSI-BOTTLENECKS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
@@ -116,8 +116,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | `ACD-1.0.reviewer-positions.md` 1.61 | against #110・#114 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.64 | against #113 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.65 | against #114（この節は #114 を書いた経緯と、その訂正の記録で、結論は #114 の行が持つ） | #114 の行が前文と条文の食い違いを記録していることを読んで確かめた。#114 は番号で引いていない（2026-11-15・portfolio-30） |
-| `ACD-1.0.reviewer-positions.md` 1.140 | B1・B6 / against #291・#292 / 入口（`SUBMISSION-MATERIALS.md` §1c） | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
-| `ACD-1.0.reviewer-positions.md` 1.142 | 入口（`SUBMISSION-MATERIALS.md` §1c） | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
+| `ACD-1.0.reviewer-positions.md` 1.140 | B1・B6 / against #291・#292 / 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した）） | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
+| `ACD-1.0.reviewer-positions.md` 1.142 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した）） | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.147 | against #309 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.155 | errata E72 / against #314 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.156 | against #315 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
@@ -125,12 +125,12 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | `ACD-1.0.reviewer-positions.md` 1.158 | against #313 | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.reviewer-positions.md` 1.159 | 入口（`QUESTIONS-FOR-PRACTITIONERS.md` の問い 2） | 反映先の文書が、この文書の名を挙げてこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-30） |
 | `ACD-1.0.objection-map.md` 1.62 | 入口（この節そのものが入口の面で、審査者が当たる反論の一覧である） | `objection-map.md` が `REVIEWERS.md` から入口として引かれていることを確かめた（2026-11-15・portfolio-30） |
-| `ACD-1.0.review-precedents.md` 1.45 | 入口（`SUBMISSION-MATERIALS.md` §1c の新規ライセンスの基準 7 の行・AI-MIT が受けた 3 つの反論は条件を課さない ACD では発火しない、と逆側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
+| `ACD-1.0.review-precedents.md` 1.45 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の新規ライセンスの基準 7 の行・AI-MIT が受けた 3 つの反論は条件を課さない ACD では発火しない、と逆側） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.46 | against #99 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.47 | 1c（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.40・§2.2 の撤回不能の語） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.48 | against #87・#102（Modified 0BSD の却下と、Landley 氏の「権利はそれぞれ別の物」） | 反映先の行が同じ会話（日付と発言者）を引いていることを確かめた。行は節の番号を引いていない（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.51 | against #271 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
-| `ACD-1.0.review-precedents.md` 1.53 | 入口（`SUBMISSION-MATERIALS.md` §1c の新規ライセンスの基準 2 の行・撤回不能と自動終了の同居）/ against #114・#149（PUWL の同じ会話） | 入口はこの PR で節の番号を書き grep で確かめた。against の 2 行は同じ会話を引くが節の番号は引いていない（2026-11-15・portfolio-50） |
+| `ACD-1.0.review-precedents.md` 1.53 | 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した） の新規ライセンスの基準 2 の行・撤回不能と自動終了の同居）/ against #114・#149（PUWL の同じ会話） | 入口はこの PR で節の番号を書き grep で確かめた。against の 2 行は同じ会話を引くが節の番号は引いていない（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.54 | against #105（AIAL v2 への Chestek 氏の「1 つの文書で 3 つのこと」） | 反映先の行が同じ会話（日付と発言者）を引いていることを確かめた。行は節の番号を引いていない（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.57 | 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2・`ACD-1.0.submission.md` の B.0） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.63 | against #112 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
@@ -140,7 +140,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | `ACD-1.0.review-precedents.md` 1.115 | against #253 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.131 | against #243・#280 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-precedents.md` 1.132 | against #243 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
-| `ACD-1.0.review-precedents.md` 1.138 | B3・B4・B6（`ACD-OSI-BOTTLENECKS.md`・`ACD-OSI-BOTTLENECKS-EXTERNAL.md`）/ against #288 / 入口（`SUBMISSION-MATERIALS.md` §1c・`OSI-APPROVAL-PLAN.md` §2・`ACD-1.0.review-responses.md` Q2）/ 1c（`ACD-1.4-CHANGELIST.md`・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §13.7） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
+| `ACD-1.0.review-precedents.md` 1.138 | B3・B4・B6（`ACD-OSI-BOTTLENECKS.md`・`ACD-OSI-BOTTLENECKS-EXTERNAL.md`）/ against #288 / 入口（`SUBMISSION-MATERIALS-CASE.md` §1c（2026-12-23 に親から移した）・`OSI-APPROVAL-PLAN.md` §2・`ACD-1.0.review-responses.md` Q2）/ 1c（`ACD-1.4-CHANGELIST.md`・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §13.7） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-labels.md` 1.98 | against #157・#164 / B1（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` の 2026-09-19 の節）。`ACD-1.1-SELF-AUDIT.md` §3l も引く | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-labels.md` 1.99 | against #160・#161・#164・#208 / 入口（`ACD-1.0.review-responses-meta.md` Q32c） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
 | `ACD-1.0.review-corpus.md` 1.67 | against #127・#186・#188 / B1・B2（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` の B1 + B2 の節・`ACD-OSI-BOTTLENECKS.md` の 2026-09-11 の節） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-50） |
