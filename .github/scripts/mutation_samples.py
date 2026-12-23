@@ -610,6 +610,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 表の道具へ CHECK489_OFFLINE を渡さなくする —— list_open_items の本体が手元の consistency の 1 回ごとに GitHub の"
+            " API を 4 回呼ぶ形へ黙って戻る (2026-12-23・機械層 b4c023)。本体の行の正規表現が「Check 489 の中では gh を呼ばない」の行を求めて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_ci_probe_table.py",
+    "find": '"PYTHONDONTWRITEBYTECODE": "1", "CHECK489_OFFLINE": "1"}',
+    "replace": '"PYTHONDONTWRITEBYTECODE": "1"}',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 472l: 入口の記録の頁の FAQ の固有の 1 文 (\"we don't know how or whether…\") を引用の印から外す —— 異なる引用が 6 → 5 に減る。"
             "出現で数えた旧い床 (9 → 8 ≥ 8) は黙って通した (2026-12-23・機械層 b4c023・統合の依頼 (A))",
     "file": ROOT / "LICENSES" / "REVIEWERS-RECORD.md",
