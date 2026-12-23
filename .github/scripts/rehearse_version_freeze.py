@@ -40,7 +40,9 @@ ROOT = Path(__file__).resolve().parents[2]
 EXPECTED = {"362", "444m", "460", "508"}
 # 枝だけを一覧に入れる Check (議題 83・2026-12-05): 470 の「引用と条の結び」は確定で条番号が動くと最初に読む冊の行が外れうる —— 人が直す。
 #   470 のほかの枝 (読みの冊・逐語の引用ほか) は一覧の外のまま (番号ごと入れると 470 の全部を黙らせる)
-EXPECTED_BRANCH = {"470": "引用と条の結び"}
+# 453d の「凍結本文の表の行」(2026-12-23・議題 149): 確定の道具は入口の凍結本文の表に新しい版の行を足さない (説明の文は人が書く・
+#   finish() は TODO を出す)。札の無い 453d (pin の数・列挙・版の数の語) は finish() が直すので、一覧の外のまま
+EXPECTED_BRANCH = {"470": "引用と条の結び", "453d": "凍結本文の表の行"}
 # 362 は番号が同じまま別の mutation の anchor でも RED になるので、orphan の数が確定の道具の一覧の数と同じかを見る。
 #   2026-11-08 の予行で、Check 496 の mutation が空の次版 CHANGELIST を指して 362 に加わっていたが、番号では見えなかった。
 
@@ -332,6 +334,10 @@ def branch_expected(out: str, red: set[str]) -> set[str]:
     >>> sorted(branch_expected("ERROR: Check 470 (引用と条の結び・最初に読む冊): x\nERROR: Check 470: 読みの冊 y\n", {"470"}))
     []
     >>> sorted(branch_expected("ERROR: Check 470 (読みの冊の行): y\n", {"470"}))
+    []
+    >>> sorted(branch_expected("ERROR: Check 453d (凍結本文の表の行): x\n", {"453d"}))
+    ['453d']
+    >>> sorted(branch_expected("ERROR: Check 453d (凍結本文の表の行): x\nERROR: Check 453d: ['five / 6 版']\n", {"453d"}))
     []
     """
     labeled = re.findall(r"^(?:ERROR: |  ::error::)Check (\S+?)(?: \(([^)]*)\))?:", out, re.M)

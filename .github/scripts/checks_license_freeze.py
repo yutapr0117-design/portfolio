@@ -227,6 +227,33 @@ def run(ctx):
         check(not _bad453d, f"Check 453d: 入口が述べる pin の数と列挙が FREEZE-DATA の {len(_pins453d)} 件と、凍結した版の数の語が {_texts453d} 版と一致",
               f"Check 453d: {_bad453d}。確定の道具は数の語だけを置換するので、確定の日に列挙へ新しい版の file を足す"
               "（版の数の語は prepare_version_freeze.py の finish() が書き直す）", blocking=True)
+        # 表の行 (2026-12-23・議題 149・機械層): 確定の道具は数の語を直すが、「There are <N> frozen texts」の直後の表に
+        #   新しい版の行は足さない (12-04 は 1.5 の行を手で足した・finish() は TODO を出すだけ)。語だけが seven になり表が 6 行の
+        #   ままでも上の照らしは緑なので、表の行の本文の名を FREEZE-DATA の凍結本文の名と照らす。**札つきの別の check() にする**:
+        #   確定の直後は人が行を足すまで必ず RED で、rehearse_version_freeze.py の EXPECTED_BRANCH が札「凍結本文の表の行」で
+        #   この RED だけを予期した RED に数える (札の無い数の語の面の RED は予期しない RED のまま)。範囲はその段の後の最初の表
+        #   (次の空行まで) —— 同じ file の語数の表にも「| [`ACD-1.4.txt`](ACD-1.4.txt) |」の行が在り、全体を数えると拾いすぎる。
+        #   表の書式 (行頭の「| [`ACD-x.y.txt`](…) |」) に依るので、表の形を変えたらこの面も直す
+        _names453d = {_name for _name in _pins453d if re.fullmatch(r"ACD-\d+\.\d+\.txt", _name)}
+        _rowbad453d, _rows453d = [], []
+        _head453d = re.search(r"There are (?:[a-z-]+|\d+) frozen texts[^\n]*\n", _rvt453d)
+        if not _head453d:
+            _rowbad453d.append("「There are <N> frozen texts」の段が見つからない (表の位置が読めない)")
+        else:
+            for _line453d in _rvt453d[_head453d.end():].lstrip("\n").split("\n"):
+                if not _line453d.strip():
+                    break
+                _rm453d = re.match(r"\| \[`(ACD-\d+\.\d+\.txt)`\]", _line453d)
+                if _rm453d:
+                    _rows453d.append(_rm453d.group(1))
+            if not _rows453d:
+                _rowbad453d.append("「There are <N> frozen texts」の後に凍結本文の表の行が読めない (表の書式が変わったら面も直す)")
+            elif sorted(_rows453d) != sorted(_names453d):
+                _rowbad453d.append(f"表の行 {sorted(_rows453d)} / FREEZE-DATA の凍結本文 {sorted(_names453d)}")
+        check(not _rowbad453d,
+              f"Check 453d (凍結本文の表の行): 入口の凍結本文の表の {len(_rows453d)} 行が FREEZE-DATA の凍結本文 {len(_names453d)} 版と一致",
+              f"Check 453d (凍結本文の表の行): {_rowbad453d}。確定の PR で新しい版の行を表に足す (確定の道具は TODO を出すだけ・"
+              "確定の直後のこの RED は予行が予期する)", blocking=True)
 
     # ── 490. 確定した本文が、確定の作業で壊れていないこと (BLOCKING) ──────────────────
     # 版の確定は、草案の冒頭を差し替えて本文を別の file へ移す手作業である。Check 468 は草案しか見ず、

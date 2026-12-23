@@ -35,3 +35,5 @@ Check 453c は `submission_gate.clock_selftest_errors()` の10条件も実行す
 
 - **ai**: sha256 を書き換えて 453 を黙らせない。本文の欠陥は errata に記録して次版の草案で直す（CLAUDE.md §7）。
 - **監査人**: 453 の対象の集合と行数も pin してあるので、対象を外す形の実質的な解除も RED になる。
+
+- 2026-12-23（機械層・議題 149）: Check 453d に札つきの面「凍結本文の表の行」（BLOCKING）を足した。入口の「There are <N> frozen texts」の直後の表の行の本文の名を、FREEZE-DATA の凍結本文と照らす。確定の道具は表に行を足さないので、確定の直後のこの RED は、`rehearse_version_freeze.py` の `EXPECTED_BRANCH`（`"453d": "凍結本文の表の行"`）が札で予期する。札の無い 453d（pin の数・列挙・版の数の語）は finish() が直すので、一覧の外のまま。
