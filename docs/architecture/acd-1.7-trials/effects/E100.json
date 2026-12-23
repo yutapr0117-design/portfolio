@@ -1,0 +1,10 @@
+{
+  "id": "E100",
+  "section": "10.5",
+  "question": "翻訳を未変更扱いにするための表示要件を落とさない",
+  "scenario": "翻訳との表示がなく、現地語が優先すると断言する訳文だけを配る。",
+  "expect": "未変更扱いの翻訳の条件に翻訳である表示と英語優先の明記をともに残す。作品の再配布条件にはしない。",
+  "retain": "a translation identified as such and stating that the English text prevails",
+  "variant": "a translation marked as such and stating that the English text prevails",
+  "fault": "an unmarked translation claiming priority over the English text"
+}
