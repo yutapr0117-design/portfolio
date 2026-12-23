@@ -488,3 +488,55 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - Rosen 氏 2013-11-15 と 2015-12-03（PLI の講座の案内）・2014-10-20（種子のライセンス）・2015-05-14（Apache の寄与の著作権と NOTICE）・2015-09-11（州の主権免除と著作権・CRCA）・2017-01-18（NOTICE の file の書き方）・2017-02-27（連邦官報の手続き）。
 - Masson 氏 2014-04-05（ドイツ語の資料の案内・Fontana 氏が OSLiC を足した）・2014-10-20（種子の問い合わせの転送）・2017-12-13 の 2 通（list の新しいアドレス）。
 - Zacchiroli 氏 2015-12-23（古いアーカイブの取り込み・2011-10〜2015-12 の通の URL が変わった）。
+
+## 1.598 2 通以下の会話のうち、決定の形でない 1999〜2005 の帯の 46 本を読んだ（議題 152 (f)・ドシエ）—— 承認された OSL の提出文は、任意の著作物・licensor からの直接の許諾・具現した請求項だけの特許を特徴に挙げていた。語の曖昧さは licensor の危険に（Rosen 氏 2002）、掲示だけで投稿物の権利は移らない（同 2004）、ライセンスの名に個人・会社の名を入れない規則の案（Behlendorf 氏 2005）は、冊に 0 件だった
+
+**問い**: 議題 152 で母数に足した「2 通以下で、決める側が 120 語以上書いた会話」のうち、決定の形でない 1999〜2005 年の帯に、ACD の論点に当たる決める側の文は在るか。
+
+**方法**: 2026-12-23 に `census_decision_statements.py threads` を固定なし（`--pin` なし）で回し、`small-decider.json` の `decision_form` が false で、会話の始まりが 1999〜2005 年の 46 本を取った（採掘の割りの 45 本との差の 1 本は、採掘が決定の形の側で読んだ de-recommendation の会話・機械層）。本文は `read_thread.py --max-words 2500` で 1 本ずつ出して読んだ（出した本文は約 18,500 語）。46 本のうち 2 本は、決める側の人が他人の文を載せた通なので、頭だけを読んだ（2003-05 "Enforcing the DMCA Internationally" は Rosen 氏が転載した記事、2003-06 "FOR APPROVAL: ANONYMOUS.1 License" は Nelson 氏が載せた匿名の提出者の文）。2 本は通が既に `rounds/` に在った（2000-11 の Perens 氏の OSD 7・2004-09 の Nelson 氏の Academic Citing License）。ACD に当たる文を持つ 9 本は、`add_round.py` で受領文を置いた。発言者の役は、通に書かれたものだけを書く。
+
+| 日付・誰（通に書かれた役） | 文 | ACD に当たる所 |
+|---|---|---|
+| 1999-05-26 Perens 氏（役の署名なし） | [*""public domain" code has had its copyright abandoned, and anyone can treat that code as if they own it"*](rounds/1999-05-license-discuss-perens-public-domain-copyright-abandoned-observed.txt#L39-L40) | 献呈の形（B10）。ライセンスの無いオープンソースの 1 つの類として public domain を挙げた |
+| 2002-07-28 Rosen 氏（役の署名なし・OSL 1.0 の提出文） | [*"This license applies to any original work of authorship"*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L28-L28)（続けて software・documentation・music・art を挙げる） | 主題（B15）。後に承認された OSL（`review-readings-6.md` §1.456）は、提出の時からソフトウェアに限らない対象を特徴に挙げていた |
+| 同 | 特許の許諾は [*"only to claims that are embodied in the Original Work"*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L45-L45) | B7・B10。ACD-1.4 §8.1（*subject matter contained in the Work*）と同じ型の限り。§8.4 はこれより先へ届く |
+| 同 | [*"rights come directly from the licensor"*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L47-L47)。1 年後の OSL 2.0 は [*"have been made sublicenseable"*](rounds/2003-06-license-discuss-osl-2-0-sublicensable-warranty-of-provenance-observed.txt#L31-L31) に替え、理由を [*"necessary licenses from one source"*](rounds/2003-06-license-discuss-osl-2-0-sublicensable-warranty-of-provenance-observed.txt#L33-L33) と書いた（署名は [*"General counsel, Open Source Initiative"*](rounds/2003-06-license-discuss-osl-2-0-sublicensable-warranty-of-provenance-observed.txt#L69-L69)） | 許諾の経路。ACD-1.4 §4.1 は *sublicensable* を持つ。起草者は 1 年で、直接だけの形から sublicense できる形へ移った |
+| 同 | [*"This license is copyright by me to prevent others from"*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L90-L90)（改変して公衆を混乱させないため、と続く） | ACD-1.4 §16.4（改変した本文は同じ名で配れない）と同じ目的 |
+| 2002-10-29 Rosen 氏（役の署名なし） | [*"I think the ambiguity of this term should be at the risk of the Licensor"*](rounds/2002-10-license-discuss-rosen-ambiguity-at-risk-of-licensor-observed.txt#L33-L33) | **有利**。ACD-1.4 §15.1（*the reading that grants more to You prevails*）と同じ向き |
+| 同 | 「この版か後の版」と読ませるには自分を信じてもらう要がある、[*"I don't deserve that trust."*](rounds/2002-10-license-discuss-rosen-ambiguity-at-risk-of-licensor-observed.txt#L31-L31) | 版の名指し。ACD-1.4 §16.2 は名と版で名指し、「後の版」の語を持たない |
+| 2003-06-28 Rosen 氏（OSI の general counsel の署名・OSL 2.0） | [*"3. The Warranty (section 7) now includes a more-clearly stated"*](rounds/2003-06-license-discuss-osl-2-0-sublicensable-warranty-of-provenance-observed.txt#L44-L44)（来歴の保証） | **不利な向き**。起草者は、licensor が来歴を保証するのが筋だとした。ACD は来歴を保証しない |
+| 2004-04-15 Prabhakar 氏（役の署名なし・*IANAL*） | [*"I think the reason there's few opinions is that it is so darn"*](rounds/2004-04-license-discuss-prabhakar-adaptive-too-complicated-few-opinions-observed.txt#L34-L34)（complicated）。提出者に [*"- which clauses are relevant to OSI certification"*](rounds/2004-04-license-discuss-prabhakar-adaptive-too-complicated-few-opinions-observed.txt#L39-L39)・[*"- which clauses are different from existing OSI licenses"*](rounds/2004-04-license-discuss-prabhakar-adaptive-too-complicated-few-opinions-observed.txt#L40-L40)・[*"- the patent philosophy"*](rounds/2004-04-license-discuss-prabhakar-adaptive-too-complicated-few-opinions-observed.txt#L41-L41) の要約を求めた | 長さ（B3）と沈黙。複雑な提出には意見が付かない、と読まれた。求めた 3 つは、いまの頁の gap・compare の項に近い |
+| 2004-09-10 Rosen 氏（役の署名なし・法的助言ではないと書く） | サイトの掲示で投稿物を自分の財産にするという条項について [*"Do I think he'll be able to enforce an implied and unexecuted IP assignment"*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L33-L33)（*like that one? No.* と続く）。投稿で非独占の許諾を与えるという掲示には [*"Such a notice is probably not even needed."*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L53-L53) | ACD-1.4 §2.6（寄与は、提出の時に別のことを述べない限り Dedication の下に入る）。掲示だけの**譲渡**は執行できないと見る一方、掲示による**非独占の許諾**は要らないくらいだとした |
+| 2004-09-28 Rosen 氏（役の署名なし） | 広い特許の終了の条を外した理由は [*"Because big companies that own patents refused to accept software under such"*](rounds/2004-09-license-discuss-rosen-patent-holders-define-scope-of-risk-observed.txt#L23-L23)。直した条は [*"they can define the scope of the risk to their patent portfolios"*](rounds/2004-09-license-discuss-rosen-patent-holders-define-scope-of-risk-observed.txt#L32-L32) ので受け入れられる | B7。特許を持つ者は、危険の範囲を定められる条を受ける |
+| 2004-09-21 Nelson 氏（既に在る受領文） | [*"A journal article is not a derived work."*](rounds/2004-09-license-discuss-academic-citing-license-observed-1of3.txt#L11-L11)、[*"Restrictions on use won't fly."*](rounds/2004-09-license-discuss-academic-citing-license-observed-1of3.txt#L23-L23) | ソフトウェアを使って作ったものは派生物でなく、使用への制限は通らない。ACD は使用に条件を置かない |
+| 2005-03-09 Behlendorf 氏（役の署名なし） | OSD の規則の案 [*""The name of the license may not include a the name of an individual,"*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L26-L26) [*"corporation, or other trademark.""*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L27-L27)。ライセンスは [*"not an abstract (and intended to be re-used) device like an OS license."*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L35-L35) | `submission-reference.md` §4b（提出者だけが使えるものでないこと）。ACD の名は個人・会社・商標の名を持たない |
+| 2005-09-29 Rosen 氏（役の署名なし） | Sun は OpenDocument の実装に対して [*"has covenanted not to enforce its patents against implementations of the"*](rounds/2005-09-license-discuss-rosen-sun-covenant-not-to-enforce-observed.txt#L20-L20)。これは [*"royalties or imposing burdens of license execution and restrictions on"*](rounds/2005-09-license-discuss-rosen-sun-covenant-not-to-enforce-observed.txt#L33-L33)（sublicensing）なしに実装を許す道だとした | 不行使の誓約という形。ACD-1.4 §5.1 は *covenants not to assert* を持つ |
+
+**論点を節に立てなかった 35 本**（読んだ。ACD の新しい論点は無かった）:
+- リストの運営（8 本）: What may or may not be appropriate for this list（1999-04・Behlendorf 氏は自分を OSI の理事と書き、流量を低く保つよう求めた —— `REVISION-PROTOCOL.md` §3.7 と同じ向き）・administrivia: dns unavailable・spam on license-discuss・OSI announcements list announcement・license-discuss administrivia・Announcing a new email list（増殖委員会の list）・I'd love a change of topic・OT: Governance and responsibility。
+- 標準と特許（6 本）: Open Standards: Principles and Practice・Microsoft Office 2003 XML Schemas・A Call to Action in OASIS・No RAND in OASIS・Enforcing the DMCA Internationally（転載）・OSL/AFL version 2.1 submitted for approval（終了の条を、Original Work の侵害の主張に限った）。
+- 利用者の問いへの答え（12 本）: derivation・Do Corporations Have Ethics?・How hard would it be to change the NASM license・an interesting reversal・University of Illinois/NCSA Open Source License・scalable click-through・Differences between LGPL and SISSL ?・Express and implied warranties in software licenses・discuss: No Warranty License (round 2).・Warranty・Will we be sued?・License question: Open Software License 2.1。
+- 組織と手順（9 本）: FOR APPROVAL: ANONYMOUS.1 License（匿名の提出を委員長が載せた）・Dual license review・FS a subset of OS?・y'all are an official committee now.（2005-03・リストを理事でない人を含む OSI の委員会にした）・Drafting law・OSI Board Meetings（2005-08・理事会は月に 1 度）・MySQL and TrollTech dual-license model and asymetry.・de-recomendation of Larry Rosen's licenses/clarify web site（2005-08・Rosen 氏は、前の版も承認されたままだと書いた）・License Proliferation and OSL 3.0 (part 2)（2005-09・Rosen 氏は、OSL 3.0 の語を別の名のライセンスで使ってよいと書いた —— ACD-1.4 §16.4 と同じ向き）。
+
+**読み。**
+- (1) **主題（B15）**。承認された OSL は、提出文で「任意の著作物」に当たることを特徴に挙げた。ソフトウェアに限らない対象を名指すことは、2002 年の提出では妨げにならなかった。
+- (2) **読み方の規則**。語の曖昧さを licensor の危険に置く、という Rosen 氏の文は、ACD-1.4 §15.1 が条文にしたものと同じ向きである。冊はこの文を持っていなかった。
+- (3) **寄与と掲示**。2004 年の Rosen 氏は、掲示だけの譲渡と、掲示による非独占の許諾を分けた。ACD-1.4 §2.6 は提出で Dedication の下に入るとするが、Dedication は許諾だけでなく放棄と約束を含む。許諾の部分は後者に、放棄の部分は前者に近い（我々の読み）。開示の一覧の「掲示でみなす寄与」の行に当たる材料である。
+- (4) **特許（B7）**。特許を持つ者が受け取るかは、危険の範囲を定められるかで決まる、と起草者が書いた。ACD は終了の条を持たないので、範囲を決めるのは許諾の届きの字だけである。
+- (5) **名（§4b）**。ライセンスの名に個人・会社の名を入れない、という案は、ライセンスを再利用のための道具と見る。ACD の名と本文は、採用者の名を持たない。
+- (6) **形**。不行使の誓約を、締結の負担の無い道として歓迎する文が在った。ACD は放棄・許諾・誓約を並べる。
+
+**逆側。**
+1. どれも 1999〜2005 年の文で、いまの手順の前である。Rosen 氏の文の多くは、自分のライセンスの提出文か、自分の見方である。委員会の決定ではない。役の署名が在るのは 2003-06 の 1 通だけである。
+2. OSL の「任意の著作物」は、提出者が挙げた特徴である。OSI がそれを量って承認した記録は、この帯には無い。B15 の今の論点はモデルとデータで、音楽や美術ではない。
+3. Rosen 氏は 1 年で、licensor からの直接の許諾（1.0）を sublicense できる形（2.0）へ替えた。直接だけの形は、起草者自身が不便と見た。ACD-1.4 は §4.1 で両方を持つが、1.5 以降の形はこの節では当てていない。
+4. 来歴の保証を licensor が負うべきだ、という文は ACD に不利である。ただし OSL の保証は起草者の選んだ特徴で、承認済みのライセンスの多くは持たず、要件になった記録も無い。
+5. 2004-09-10 の文は、法的助言ではないと本人が書いた一般の答えである。非独占の許諾についての「要らないくらい」は、頼まれずに送られた情報を使うことについての文で、権利の放棄を掲示でみなすことには触れていない。(3) の読みは、ACD に有利な半分だけを取れない。
+6. Behlendorf 氏の規則は案で、採られていない。同じ会話の返信は、既存の良い名（BSD・GNU・Apache）も名を含むと反対した。
+7. Sun の誓約は、標準の実装についての会社の約束である。誓約の形の文書を OSI が承認するかは、この文からは出ない。
+8. Perens 氏 1999 の「著作権を放棄した」は、利用者への短い答えで、放棄が法の上で成り立つ法域を限っていない。献呈の形への決める側の後の発言（CC0 の審査・2020 の Unlicense の承認）は別の節に在る。
+9. 46 本は、道具が「決める側が 120 語以上」で拾った会話である。それより短い通と、名簿に無い人の通は、この帯の外に在る。2 本は頭だけを読んだ（方法）。
+
+**この節が establish しないこと**: いまの OSI が上のどの文にも従うこと。OSL の承認が「任意の著作物」を理由にしたこと。ACD-1.5 以降の条が、ここで当てた 1.4 の条と同じ効果を持つこと。35 本に、別の読み手が ACD の論点を見つけないこと。
+
+**反映**: B15 の冊に OSL 1.0 の「任意の著作物」（弱い材料・逆側 2 と一緒に）→ ドシエ / `submission-reference.md` §4b の材料に Behlendorf 氏 2005 の名の規則の案（逆側 6 と一緒に）→ ドシエ / B7 に Rosen 氏 2004-09-28（危険の範囲）→ ドシエ（§1.594 の Rosen 氏 2004-03-24 と同じ段に）/ 開示の一覧の「掲示でみなす寄与」の行への注（Rosen 氏 2004-09-10・両側）→ ドシエ（REMAINING-2 の注の節・議題 154）/ `ACD-1.4.clause-reference-2.md` の 15.1 の行に Rosen 氏 2002-10-29 → ドシエ / 2 通以下の会話の読了の表（この帯は 46 本・全部を読み、2 本は頭だけ）→ 機械層 / 本文: なし。
