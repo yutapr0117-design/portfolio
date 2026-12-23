@@ -362,12 +362,25 @@ def run(ctx):
                   f"Check 498 (h) (ADVISORY): 候補の未読が {_k498h} 本ある。提出のゲート 6c (未読 0・全て反映) を満たしていない。"
                   "読んで record_read.py で記録する (オーナー: 「全て読んで反映してこそ、出せるクオリティ」)", blocking=False)
 
+    # (h) の続き —— 2 通以下の会話 (議題 152・2026-12-23): 母数は固定の一覧 SMALL-THREAD-CANDIDATES.txt、読了は READ-THREADS との積。
+    #   AS-OF の行の数を一覧と読了から導いて照らし (アーカイブ無しに再現できる)、未読は読み切るまで ADVISORY で鳴らす。
+    #   門 (gate_6c) で止めるのは決定の形まで (議題 152 の本文の条件 (d))
+    from _lib_census_small import as_of_problems as _small_asof, small_counts as _small_counts, small_file_problems as _small_file
+    bad.extend(f"(h) {issue}" for issue in _small_asof(L))
+    _n498s, _r498s, _fn498s, _fr498s = _small_counts(L)
+    if _n498s:
+        check(_n498s == _r498s, "Check 498 (h) (ADVISORY): 2 通以下の会話 (SMALL-THREAD-CANDIDATES) の未読は 0",
+              f"Check 498 (h) (ADVISORY): 2 通以下の会話の未読が {_n498s - _r498s} 本ある (うち決定の形 {_fn498s - _fr498s} 本 —— 提出の"
+              "ゲート 6c が止めるのは決定の形まで)。読んで record_read.py で記録し、`_lib_census_small.py --apply` で AS-OF の数を"
+              "書き直す (議題 152: 読み切るまで鳴らす)", blocking=False)
+
     # (h2) 候補の一覧が、いまの census の定義で作られたこと (2026-11-23・BLOCKING): 一覧は --pin でだけ書き直されるので、
     #   決める側の照合 (DECIDERS) や閾値を変えて --pin を回さなければ、gate_6c と (h) は古い定義の一覧を読み「未読 0」を返し
     #   続ける (6d の指摘・「無いと黙る」gate と同じ形)。11-23 に d7 が、表示名が小文字・アドレスだけ・MIME 符号化の決める側の
     #   通 約 224 通が照合から落ちていたのを見つけ、直すと候補が 19 本増えた
     from census_decision_statements import inventory_selftest_errors, reading_inventory_problems
     bad += [f"(h2) {problem}" for problem in reading_inventory_problems(L) + inventory_selftest_errors()]
+    bad += [f"(h2) {problem}" for problem in _small_file(L)]  # 2 通以下の会話の固定の一覧も、いまの定義で作られたこと (議題 152 (f))
 
     from prepare_version_freeze import month404_history_selftest_errors
     bad += [f"(h2) {problem}" for problem in month404_history_selftest_errors()]
