@@ -155,10 +155,18 @@ _MUTATIONS_TAIL += [
      "check": CHECK},
     {"name": "Check 473e: 拾った Discourse の受領文に round_problems を当てない —— 置いた後に直した投稿の本文を通す (2026-12-23・機械層)。473e の自己検査の書き換えた受領文で鳴る",
      "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
-     "find": '        problems.extend(f"{path.name}: {issue}" for issue in round_problems(read_round(path)))',
-     "replace": '        problems.extend([])',
+     "find": 'for issue in round_problems(text) + discourse_frame_problems(text))',
+     "replace": 'for issue in discourse_frame_problems(text))',
      "check": CHECK},
 ]
+_MUTATIONS_TAIL.append({
+    "name": "Check 473e: 投稿の頭の URL の /T/N を投稿の印と照らさない (URL の行が在るかだけを見る) —— 別の投稿の頭を置いた受領文を"
+            "通す (議題 150 の任意の点・2026-12-23・self-test の「URL が別の投稿を指しても拾わない」が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
+    "find": "if not url or (int(url.group(1)), int(url.group(2))) != seen[i]:",
+    "replace": "if not url:",
+    "check": CHECK,
+})
 _MUTATIONS_TAIL.append({
     "name": "Check 489: 確定の道具が 2 つ目の差の一覧を付録へ写さない形へ —— 1.0 からの差の別 file (議題 80) が確定の日に作業中の一覧のまま残り、"
             "凍結した版の記録から落ちる (2026-12-04・議題 80 の条件)",
