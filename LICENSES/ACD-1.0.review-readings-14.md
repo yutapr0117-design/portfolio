@@ -54,3 +54,57 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-blog-2025-02-18-metas-llama-license-still-not-open-source-snapshot.txt`
 
 まだ読んでいない（掘削に在り、本文の 8 語連鎖が冊と受領文に 0 件・2026-12-23 に測った）: 2007 年の承認の告知 3 本（GPLv3 と LGPLv3・Microsoft の 2 本）、2008-12 の Callaway 氏の文の紹介、2011-03 の理事会の報告、2012-01 の MPL 2.0 の告知、2013-03 の "2012 licensing in review"、2016 年の 2 本（理事を退く人の記事・連邦のソースコードの方針）、2019-05 の理事会の記事、2022-03 の理事会の役割の記事、2023-03 の承認済みライセンスの登録簿の記事、2024 年の年末のまとめ、2025-10 の "A season of change at OSI"、2026-04 の新しい事務局長の挨拶。次の節で読む。slug は 0 件でも文が既に引かれている記事（2008 年の "too simple licenses" と増殖の記事、2017 年の "Why OSI license approval matters"、2019-05 の list の見直し、2023-10 の criteria review）は、ここに数えない。2010 年の Public Domain Manifesto の記事は、本文を取り出せず、測れていない。
+
+## 1.600 OSI の記事の続き 8 本（2007〜2023・10-17 の掘削の byte の写しから）—— 2007 年の Microsoft のライセンスの承認の告知は、承認の理由を「OSD の 10 の基準を満たすという、圧倒的だが全会一致ではない合意」と書き、提出者は問いに答え、特別な扱いを求めも受けもしなかったと書く。同じ承認の記事は、短く整っていることを良いこととして書いた。2013 年の委員会は、特許の許諾を持たないライセンスの位置づけの議論を始めていた
+
+**方法**: §1.599 の末に「まだ読んでいない」と並べた記事（本文の 8 語連鎖が冊と受領文に 0 件）を、掘削の byte の写しから読んだ。ACD に当たる文を持つ 8 本は、本文を写しとして置いた（§1.599 と同じ作り方）。2013 年までの記事の byline は、どれも *OSI Policy Team* か無記名で、サイトの移行の後の表示である。書き手は、本文の中の自称だけを書く。残りは、読んで論点なしとして節の末に 1 行ずつ書く。
+
+| 日付・区分・書き手 | 文 | ACD に当たる所 |
+|---|---|---|
+| 2007-10（頁の作成は 10-15・本文の日付は 10-12・無記名） | [*"Acting on the advice of the License Approval Chair, the OSI Board today approved the Microsoft Public License (Ms-PL) and the Microsoft Reciprocal License (Ms-RL). The decision to approve was informed by the overwhelming (though not unanimous) consensus from the open source community that these licenses satisfied the 10 criteria of the Open Source definition, and should therefore be approved."*](rounds/2026-12-23-osi-page-2007-10-15-osi-approves-microsoft-license-submissions-snapshot.txt#L15-L15) | 承認の基準と合意の形 |
+| 同じ頁 | [*"The community raised questions that Microsoft (and others) answered; they raised issues that, when germane to the licenses in question, Microsoft addressed."*](rounds/2026-12-23-osi-page-2007-10-15-osi-approves-microsoft-license-submissions-snapshot.txt#L16-L16) | 問いに答えること（B14）・germane な指摘 |
+| 同じ頁 | [*"Every approval that OSI issues represents our community’s demand for more open-source code"*](rounds/2026-12-23-osi-page-2007-10-15-osi-approves-microsoft-license-submissions-snapshot.txt#L18-L18) | 承認の意味と使う人（B2） |
+| 2007-10-16・Press Releases・一人称（名乗らない） | [*"These licenses are refreshingly short and clean, compared to, say, the GPLv3 and the Sun CDDL."*](rounds/2026-12-23-osi-blog-2007-10-16-osi-approves-microsoft-licenses-snapshot.txt#L18-L18) | 本文の長さ |
+| 2008-12-22・Archived posts by the Board・Cygnus Support の共同創業者を名乗る一人称 | [*"the Open Source Initiative’s efforts to encourage companies to actively develop licenses that they could love and that their users could love has created the kind of choice that helped make Open Source a mainstream software concept. (Some who favor limits to license proliferation think we did too good a job."*](rounds/2026-12-23-osi-blog-2008-12-22-callaway-rants-about-licensing-snapshot.txt#L30-L30) | 増殖（B10） |
+| 2011-03-17・Archived posts by the Board・一人称（名乗らない） | 退く 2 人の理事について [*"Russ leading the license review activity"*](rounds/2026-12-23-osi-blog-2011-03-17-board-meeting-report-snapshot.txt#L17-L17) | §1.592 の報告の書き手の役 |
+| 2013-03-30・Archived posts by the Board・[*"my new hat as chair of the License Committee"*](rounds/2026-12-23-osi-blog-2013-03-30-osi-licensing-a-year-in-review-snapshot.txt#L17-L17) を名乗る一人称 | 始めたが終わっていない仕事として [*"Opened discussion of the status of licenses without patent grants in the modern licensing world."*](rounds/2026-12-23-osi-blog-2013-03-30-osi-licensing-a-year-in-review-snapshot.txt#L24-L24) と [*"We’re looking into objective analysis of license popularity"*](rounds/2026-12-23-osi-blog-2013-03-30-osi-licensing-a-year-in-review-snapshot.txt#L26-L26) | 特許の許諾（gap）・使用の測り（B2） |
+| 2012-01-09・Press Releases・一人称（名乗らない） | MPL 2.0 について [*"Drafting and reviewing the license has been a very open process"*](rounds/2026-12-23-osi-blog-2012-01-09-mozilla-releases-osi-approved-mplv2-snapshot.txt#L18-L18)、起草の側は [*"approach the Open Source Initiative early, accepting input from the License Review group and obtaining the Board’s approval easily"*](rounds/2026-12-23-osi-blog-2012-01-09-mozilla-releases-osi-approved-mplv2-snapshot.txt#L18-L18) | 公開の起草・出す前に見せること |
+| 2022-03-10・News・OSI | 2022 年の目標の 1 つに [*"Modernize how we publish, discuss and review open source licenses"*](rounds/2026-12-23-osi-blog-2022-03-10-modern-function-and-role-of-the-osi-board-snapshot.txt#L27-L27)。理事会は [*"Be disciplined about continuing to be an advisory board and avoid shifting back into a working board"*](rounds/2026-12-23-osi-blog-2022-03-10-modern-function-and-role-of-the-osi-board-snapshot.txt#L21-L21) | 審査の場と規則の見直し・誰が決めるか |
+| 2023-03-30・News・Stefano Maffulli 氏 | 登録簿がライセンスごとに持つ項目に [*"License contact – name of person who submitted the license for approval"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L27-L27)、[*"License steward – name of person or entity that drafted the license"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L28-L28)、[*"Date an approved license was voluntarily retired or license steward reported it was superseded"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L29-L29) | 提出の材料が持つべき項目・steward の定義 |
+
+**読み。**
+- (1) **承認の基準の書き方。** 2007 年の告知は、承認の理由を OSD の 10 の基準を満たすという合意に置き、合意は全会一致でなくてよいと書いた。指摘は *germane*（そのライセンスに関わるもの）に限って提出者が対処した、とも書く。ACD への問いのうち、OSD に関わらないもの（書き手が AI であること、提出者が個人であること）は、この書き方では承認の理由の外に在る。
+- (2) **答えること。** 告知は、提出者が問いに答えたことを、承認の経緯として書く。§1.592 の MindTree（答えなかったことが却下の勧告の理由に書かれた）の裏側である。B14 の下で、答える文はオーナーが自分の言葉で書く。
+- (3) **同じ扱い。** 告知は、open source の側と摩擦のあった提出者が、公開された手順のとおりに出し、特別な扱いを求めも受けもしなかったと書く（*"didn’t ask for special treatment, and didn’t receive any"*・同じ頁の同じ段）。提出者が誰かで手順を変えない、という OSI 自身の文である。
+- (4) **長さ。** 同じ承認についての記事は、短く整っていることを GPLv3 や CDDL と比べて良いこととして書いた。ACD の本文は長い。語数に上限を置き、効果を変えずに短くするという議題 114 と議題 116 の決定は、この向きに沿う。
+- (5) **特許の許諾。** 2013 年の委員会は、特許の許諾を持たないライセンスの位置づけを論じ始めた。ACD が gap の 1 つに数える「公有への献呈は特許を明示で除くか黙る」は、委員会が 10 年以上前に課題として挙げた種類の問いである。
+- (6) **役。** 2011 年の報告は、Nelson 氏が 10 年のあいだ審査を率いたと書く。2007-10 の告知は、同じ回の理事会に License Approval Chair の助言が在ったと書く。§1.592 の表の補い（2007-10 の報告の通には委員長の自称が無い）に、OSI の側の文が 2 つ加わる。ただし、どちらも Nelson 氏を chair と名指してはいない。
+- (7) **早く、公開で。** MPL 2.0 の記事は、公開の場での起草と改訂、早い段階で OSI に近づいたことを、容易な承認の経緯として書く。§1.595 の Kuhn 氏 2018（SSPL は草案の段階で OSI の誰にも見せられなかった）の裏側である。ACD は、1.0 を `license-discuss` へ出し、以後の草案を公開で改訂している。
+- (8) **場と規則の見直しは続いている。** 審査のやり方の見直しは、2019 年の記事、2020 年の理事会の署名の告知（§1.599）、2022 年の目標、2023 年の作業部会の勧告（§1.591）と続く。オーナーが待っているルールの改定は、少なくとも 7 年続く線の上に在る。2022 年の記事は、理事会が助言の理事会へ移ったとも書く。審査の実務を誰が担うかは、理事の顔ぶれだけでは決まらない。
+- (9) **登録簿の項目。** OSI は、steward を「ライセンスを起草した人か組織」、連絡先を「承認のために出した人」と書いた。個人が steward であることは、この定義の内に在る。提出の材料は、名・版・SPDX の識別子・steward・連絡先を、この項目の形で出せるようにしておく。
+
+**逆側。**
+1. 2007 年の頁は、2022-09-07 に最後に変更されたと書いている。字が 2007 年のままかは、この写しからは出ない。告知は広報の文で、議決の記録ではない。
+2. 「OSD を満たすという合意」が承認の理由だったのは 2007 年の書き方である。いまの頁は、OSD への適合に加えて、新しいライセンスの提出者に、gap の説明・既存のライセンスとの比べ・法的レビューの記述を求める（§1.591）。OSD の外の問いは理由にならない、とは言えない。2022 年の Smith 氏は、提出の問い（法的レビューの有無を含む）に答えるまで応じないよう list に勧めた（§1.595 の末の一覧の通）。
+3. Microsoft は、法務を持つ会社で、問いに自分で答えた。「特別な扱いは無かった」は、不利な扱いをしなかったという文で、初めての個人に同じ忍耐が向くことの記録ではない。
+4. 「短く整っている」は、名乗らない一人称の感想である。承認の基準ではない。同じ文が比べた GPLv3 と CDDL は、どちらも承認されている。長さが承認を妨げた記録は、この記事には無い。
+5. 2013 年の「議論を始めた」は、結論の無い課題の一覧である。特許の許諾を持たないライセンスを OSI がどう位置づけたかは、この記事からは出ない。
+6. 2008 年の記事は、会社が自分のライセンスを作ることを良いこととして書く。同じ年の 8 月の記事（"OSI and license proliferation"・冊が既に引く）と、2005 年の増殖委員会（§1.593）は、逆の向きである。理事の間でも見方が分かれていた記録として読む。
+7. MPL 2.0 は、広く使われたライセンスの新しい版で、組織の steward が在った。「早く近づけば容易に承認される」ことの前例としては、ACD と条件が違いすぎる。
+8. 登録簿の記事は、作業を始めるという告知である。「person or entity」の語は、個人の steward が受け入れられることを約束しない。
+
+**この節が establish しないこと**: いまの OSI が OSD への適合だけで判じること。個人の提出者が同じ扱いを受けること。長さが問われないこと。Nelson 氏が 2007-10 に委員長だったこと（前後の報告の自称と、この 2 つの文からの読みである）。
+
+**反映**: against の長さの行に 2007-10-16 の文（短く整っていることを良いこととして書く・逆側 4 つき）→ ドシエ / 入口の承認されるべき理由に「合意は全会一致でなくてよい」と「提出者が誰かで手順を変えない」（逆側 2・3 つき）→ ドシエ / `REVISION-PROTOCOL.md` の「答えること」の段（MindTree の前例の隣）に、2007 年の告知の「問いに答え、germane な指摘に対処した」を対として 1 行 → ドシエ / §1.592 の Nelson 氏の補いへの指し先 → この節が持つ / 本文: なし。
+
+読んだ記事（写し）:
+- `rounds/2026-12-23-osi-page-2007-10-15-osi-approves-microsoft-license-submissions-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2007-10-16-osi-approves-microsoft-licenses-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2008-12-22-callaway-rants-about-licensing-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2011-03-17-board-meeting-report-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2013-03-30-osi-licensing-a-year-in-review-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2012-01-09-mozilla-releases-osi-approved-mplv2-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2022-03-10-modern-function-and-role-of-the-osi-board-snapshot.txt`
+- `rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt`
+
+読んで、写しを置かなかった記事（ACD に当たる新しい論点を見つけなかった）: 2007-09-07 の GPLv3 と LGPLv3 の承認（謝辞）、2010-02-03 の記事（書き手が Public Domain Manifesto に署名したと書く 1 文だけ・§1.599 の末で「測れていない」とした記事）、2016-04-01 の理事を退く人の回顧（会員と sponsor の制度）、2016-09-21 の連邦のソースコードの方針（OSI の一覧を標準として示した）、2019-05-14 の理事会の記事（会長の交代・審査の手順の改善に取り組んでいると 1 文）、2025-10-08 の newsletter（事務局長の交代・暫定の事務局長）、2026-04-23 の新しい事務局長の挨拶（OSAID の作業を続ける・小さな組織の制約）。まだ読んでいない: 2024 年の年末のまとめ、ClearlyDefined の残り、標準必須特許の記事。

@@ -1,0 +1,31 @@
+Source: https://opensource.org/blog/2012-licensing-in-review
+        (OSI blog, 2013-03-30, category Archived posts by the Board, byline OSI Policy Team; written in the first person by someone who says he is the new chair of the License Committee: OSI Licensing - a year in review)
+Retrieved: 2026-10-17 10:33:20 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 190,012 bytes,
+        sha256 41030bfc1e5452b8e5cce4fa312288d013092e30cd6eb14dbf3077d1be851cae. The byte copy is fetch/2026-10-17/osi-posts/post_2013-03-30_2012-licensing-in-review.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, related posts and footer are left out. No model was used.
+Kept: from the page's date line to the end of the article's closing list.
+
+----- begin extracted text -----
+March 30, 2013
+- Archived posts by the Board
+-
+OSI Policy Team
+OSI Licensing – a year in review
+Since it has been roughly one year since the newest board members were chosen, I’d like to put on my new hat as chair of the License Committee and recap some license committee highlights from this past year.
+Some things that got done:
+- Revised the opensource.org/licenses landing page to make it more useful to visitors who are not familiar with open source.
+- Reorganized and revised the FAQ, which now has categories and a few improved questions.
+- Handled a stream of license submissions, including AROS, MOSL, “No Nonsense“, and CeCILL. The new EUPL is in the pipeline as well.
+- Adopted a beta Code of Conduct for license-discuss/license-review. This was drafted with the intent that it will eventually be a CoC for all of OSI, but it is still being formally beta-tested in the license committee community.
+Some important projects have also been started or discussed, but are still incomplete:
+- Opened discussion of the status of licenses without patent grants in the modern licensing world.
+- Improved the presentation of existing licenses. This started with removing comments that were confusing to visitors. There are still open suggestions to present plain text licenses, and update the template BSD/MIT licenses, as well as some other ideas – help still wanted!
+- We’re looking into objective analysis of license popularity, and a “license chooser” project. Both are huge projects. They do have some momentum, but even if they are at all workable, they are still a long way out. Please contact Luis Villa or the list if you have thoughts or resources for either of these projects.
+I hope that this sounds like a pretty good year- it isn’t perfect but it felt like a good start to me, giving us some things we can build on for future years.
+If you think this kind of thing sounds useful for the broader open source community, you can help 🙂
+- Join license-discuss, or, if you’re more sensitive to mail traffic, but still want to help with the committee’s most important work, join license-review, which focuses on approving/rejecting proposed new licenses.
+- Become a member! Easier than joining license-discuss 😉 and provides both fiscal and moral support to the organization.
+----- end extracted text -----
