@@ -1,0 +1,10 @@
+{
+  "id": "E097",
+  "section": "10.1",
+  "question": "通知例にある日付を特定の固定値にしない",
+  "scenario": "別々の日に公開する二団体が同じ通知例を複写する。",
+  "expect": "どちらも実際の日付を記入でき、固定値のまま別作品へ持ち込まないこと。日付の記載自体を一律の成立条件とはしない。",
+  "retain": "released this work on [date]",
+  "variant": "released this work on [release date]",
+  "fault": "released this work on 1 January 2020"
+}
