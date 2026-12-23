@@ -409,6 +409,30 @@ def rounds_titles():
     return keys
 
 
+def message_id_key(raw: str) -> str:
+    """Message-ID の照らしの鍵: 山括弧の中 (無ければ全体) を、空白を除いて小文字にする。
+
+    >>> message_id_key(" <CAC1cPGw=abc@Mail.gmail.com>")
+    'cac1cpgw=abc@mail.gmail.com'
+    >>> message_id_key("abc@example.org")
+    'abc@example.org'
+    """
+    m = re.search(r"<([^<>]+)>", raw)
+    return "".join((m.group(1) if m else raw).split()).lower()
+
+
+def rounds_message_ids():
+    """rounds/ に逐語で置いた通の Message-ID (折り返した見出しもつなぐ)。件名の違う写しでも通を指せる (2026-12-23・採掘の
+    依頼: 決定の形の 2 通以下の会話のうち 10 本は、通が既に rounds/ に在った)。rounds_titles と同じく、読了には数えない。"""
+    keys = set()
+    for path in (REPO / "LICENSES" / "rounds").glob("*.txt"):
+        for m in re.finditer(r"^Message-ID:[ \t]*(.*(?:\n[ \t]+\S.*)*)", open(path, errors="replace").read(), re.M | re.I):
+            k = message_id_key(m.group(1))
+            if "@" in k:
+                keys.add(k)
+    return keys
+
+
 SUBMISSION = re.compile(r"for (?:legacy )?approval|\bapproval\b|submission|submitting", re.I)
 NO_REVIEW = re.compile(r"""(
  \bno\ (?:formal\ |professional\ |external\ )?legal\ (?:reviews?|advice|counsel|analys[ie]s)\b
@@ -588,6 +612,7 @@ def threads(out):
     print(f"名簿の名で決める側の From に 1 通も当たらない名 {len(_zero)} (既知の 0 の {len(KNOWN_ZERO_NAMES)} 名を除く)"
           + (f": {_zero} —— 表示名の書き方の違いで照らし損ねていないか、写しの From を grep して DECIDER_ADDRS か注を足す" if _zero else ""))
     rows, topical, small = [], [], []
+    in_rounds_ids = rounds_message_ids()
     for key, cs in convs.items():
         for start, _end, g in cs:
             seen, n, words, hits, topic, unquoted = set(), 0, 0, 0, 0, []
@@ -633,6 +658,10 @@ def threads(out):
                 #   1〜2 通で終わり、候補 (3 通以上) にも unquoted-decider / topic-outside (どちらも 3 通以上の会話の中) にも出なかった。
                 #   点は決める側の通の B_TOPICS の語の当たりの和 (unquoted-decider の順位表と同じ数え方)
                 row["b_points"] = sum(sum(b_topic_counts(x[4]).values()) for x in g if is_decider(x[2]))
+                # 決める側の通のうち、Message-ID で rounds/ に在るもの (読了ではない・読む前に写しの在りかを見る材料)
+                _ids = [message_id_key(x[6] or "") for x in g if is_decider(x[2])]
+                row["decider_messages"] = len(_ids)
+                row["decider_in_rounds"] = sum(1 for _k in _ids if _k in in_rounds_ids)
                 small.append(row)
     # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
     #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
@@ -708,7 +737,9 @@ def threads(out):
     json.dump(small_out, open(str(out) + ".small-decider.json", "w"), ensure_ascii=False, indent=0)
     print(f"{CANDIDATE_MIN[0] - 1} 通以下で決める側が {CANDIDATE_MIN[1]} 語以上書いた会話 {len(small_out)} 件（決定の形 "
           f"{sum(1 for r in small_out if r['decision_form'])}・ドシエの 8 語の一致 0 が {sum(1 for r in small_out if r['dossier_hits'] == 0)}"
-          f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}・母数に入れない）: {out}.small-decider.json")
+          f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}"
+          f"・決める側の通が Message-ID で rounds/ に在る {sum(1 for r in small_out if r['decider_in_rounds'])}（読了には数えない）"
+          f"・母数に入れない）: {out}.small-decider.json")
     print(f"いまの語では候補でないが一覧に在る（{len(kept)} 件・うち未読 {sum(1 for r in kept if not is_read(r))} 件）")
     # そのうち未読の会話の名も出す (portfolio-00 の依頼・2026-11-11): ドシエが引用するほど語の当たりが増え、未読の
     #   会話が「候補の外・一覧に在る」へ移る。母数は一覧で固定されるので数は動かないが、どれが移ったかを AS-OF に
