@@ -111,16 +111,26 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ...     misplaced_rows(L, "9.6")
     ['LH-2 (本冊・閉じた → CLOSED へ)', 'LH-8 (CLOSED-2・残る → REMAINING へ)', 'CLOSED と CLOSED-2 の番号の範囲が重なる (LH-9 ≥ LH-7)']
 
-    残る行の続きの冊 REMAINING-<N> (議題 147・2026-12-23) も CLOSED と同じ形で読む: 「残る」の行だけを持ち、冊どうしの番号の範囲が
-    冊の順に重ならず、置き場の違う「残る」の行は番号で冊を名指す。
+    残る行の続きの冊 REMAINING-<N> (議題 147・2026-12-23) も「残る」の行だけを持つ。番号の範囲は**片側だけ**照らす (決定の条件 (a)):
+    続きの冊が在るとき、前の冊の頭 (表より前) の「LH-<n> から後は …」の行が境で、前の冊の行は n より小さい。後の冊には下限を置かない
+    (1.7 を開いた後に語の変わった LH-140 以下の行が「開いている」から「残る」へ戻っても、満ちた REMAINING でなく最後の冊へ置ける)。
+    置き場の違う「残る」の行の行き先は、最後の REMAINING の冊 (0 行でも)。境の行が無ければそれを名指す。
     >>> with tempfile.TemporaryDirectory() as td:
     ...     L = Path(td)
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(12, "残る（語で閉じない）"))
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(h + r(3, "残る（政策で残す）") + r(11, "残る（x）"))
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(10, "残る（x）") + r(13, "閉じた（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(5, "残る（語で閉じない）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("LH-11 から後は REMAINING-2\n" + h + r(3, "残る（政策で残す）") + r(12, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(2, "残る（x）") + r(11, "残る（x）") + r(13, "閉じた（x）"))
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
     ...     misplaced_rows(L, "9.6")
-    ['LH-12 (本冊・残る → REMAINING-2 へ)', 'LH-13 (REMAINING-2・閉じた → CLOSED（最後の CLOSED の冊・範囲を広げる） へ)', 'REMAINING と REMAINING-2 の番号の範囲が重なる (LH-11 ≥ LH-10)']
+    ['LH-5 (本冊・残る → REMAINING-2 へ)', 'LH-13 (REMAINING-2・閉じた → CLOSED（最後の CLOSED の冊・範囲を広げる） へ)', 'REMAINING の境 (LH-11 から後は次の冊) を越える行: LH-12 (→ REMAINING-2 へ)']
+    >>> with tempfile.TemporaryDirectory() as td:  # 0 行の REMAINING-2 も行き先・境の行が無ければ名指す
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている") + r(5, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(h + r(3, "残る（x）"))
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
+    ...     misplaced_rows(L, "9.6")
+    ['LH-5 (本冊・残る → REMAINING-2 へ)', 'REMAINING の頭に境の行「LH-<n> から後は …」が無い (続きの冊 REMAINING-2 が在る)']
     """
     vols = ledger_paths(licenses, version)
     if len(vols) < 2:
@@ -132,7 +142,7 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     family = {n: f.group(1) for n in name.values() if (f := re.fullmatch(r"(REMAINING|CLOSED)(?:-\d+)?", n))}
     split = "REMAINING" in family.values() and "CLOSED" in family.values()
     want = {"REMAINING": "残る", "CLOSED": "閉じた"}
-    out, ranges, bad = [], [], []
+    out, ranges, bad, remaining = [], [], [], []
     for p in vols:
         n = name[p]
         need = ("開いている" if split else None) if n == "" else want.get(family.get(n, ""))
@@ -148,7 +158,12 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
                 nums.append(int(m.group(1)))
         if n in family and nums:
             ranges.append((family[n], int(n[len(family[n]) + 1:] or 1), n, min(nums), max(nums)))
+        if family.get(n) == "REMAINING":
+            head = p.read_text(encoding="utf-8").split("\n| LH |", 1)[0]
+            edge = re.search(r"LH-(\d+) から後は", head)
+            remaining.append((int(n[len("REMAINING") + 1:] or 1), n, nums, int(edge.group(1)) if edge else None))
     ranges.sort()
+    remaining.sort()
 
     def books(fam: str) -> list[str]:
         return [r[2] for r in ranges if r[0] == fam] or sorted((x for x, f in family.items() if f == fam),
@@ -168,14 +183,22 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
         if st.startswith("開いている"):
             return "本冊"
         if st.startswith("残る"):
-            return by_number("REMAINING", num) if books("REMAINING") else "本冊"
+            # 最後の REMAINING の冊 (0 行でも・片側の範囲・議題 147 の条件 (a))
+            return remaining[-1][1] if remaining else "本冊"
         if st.startswith("閉じた") and books("CLOSED"):
             return by_number("CLOSED", num)
         return "?"
     out += [f"{lh} ({book}・{st} → {dest(num, st)} へ)" for lh, num, book, st in bad]
     for (fa, _, a, _, amax), (fb, _, b, bmin, _) in zip(ranges, ranges[1:]):
-        if fa == fb and amax >= bmin:
+        if fa == fb == "CLOSED" and amax >= bmin:
             out.append(f"{a} と {b} の番号の範囲が重なる (LH-{amax} ≥ LH-{bmin})")
+    # REMAINING の家族は片側だけ: 前の冊の行は、その頭の境「LH-<n> から後は …」より小さい (後の冊に下限は無い)
+    for (_, a, nums, edge), (_, b, _, _) in zip(remaining, remaining[1:]):
+        if edge is None:
+            out.append(f"{a} の頭に境の行「LH-<n> から後は …」が無い (続きの冊 {b} が在る)")
+        elif [x for x in nums if x >= edge]:
+            over = "・".join(f"LH-{x}" for x in sorted(x for x in nums if x >= edge))
+            out.append(f"{a} の境 (LH-{edge} から後は次の冊) を越える行: {over} (→ {remaining[-1][1]} へ)")
     return out
 
 
