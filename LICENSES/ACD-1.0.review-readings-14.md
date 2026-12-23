@@ -238,3 +238,45 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2016-fall-f2f-snapshot.txt`
+
+## 1.603 §1.601 が写しを置かなかった理事会の議事録 6 頁（2018〜2024）—— 委員会は 2019 年に、承認ごとに理由書を出すと決めた。理事会は 2020-05 に、手順を見直す作業部会の提案を委員長に認めた。2018 年の委員長は時間を取れておらず、2021 年の理事会は、手順の支えをもっと見えるようにできないかと問うた
+
+**方法**: §1.601 の末に「新しい字を持つものは、次の節で写しを置く」と書いた頁のうち、ACD に当たる字を持つ 6 頁を、§1.601 と同じ作り方で写しにした。行は §1.601 の測りで拾った行と、その前後である。議事録は発言を要約の形で書く。
+
+| 日付 | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|
+| 2018-10-11 | [*"Richard is nominally chairing this but has had very little time for it"*](rounds/2026-12-23-osi-board-minutes-2018-10-11-snapshot.txt#L84-L84)。続けて [*"Motion: Retain services of a person for up to $500/month for license review administrator (Patrick)"*](rounds/2026-12-23-osi-board-minutes-2018-10-11-snapshot.txt#L89-L89) | 審査を担う人の時間 |
+| 同じ回 | [*"Discussion of “For Approval: Convertible Free Software License, Version 1.1 (C-FSL v1.1)” has not reached a positive consensus at this point"*](rounds/2026-12-23-osi-board-minutes-2018-10-11-snapshot.txt#L103-L103) | 合意に達しない提出の扱い（翌月に「書き直しまで保留」・§1.601） |
+| 2019-06-14 | [*"Pam explained that the Licensing Committee had decided to issue a rationale document with each license approval, and since CAL would be the first approval with a substantial rationale document the Committee sought the Board’s consent before proceeding."*](rounds/2026-12-23-osi-board-minutes-2019-06-14-snapshot.txt#L91-L91) | 承認には理由書が付く |
+| 2020-05-11 | [*"Authorize Pam to move forward with a proposal for a working group to review of the License Review Process."*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L229-L229)（[*"Vote: Yes 10, No 0, Abstain 0"*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L232-L232)） | 手順の見直しの始まり（§1.593 の 2020-07 の設置の文の元） |
+| 同じ回 | [*"Continue the License committee with Pam (Chair), Elana, Chris, Hong Phuc, Patrick as members and no delegated board powers."*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L378-L378) | 委員会は勧告を用意し、決めるのは理事会 |
+| 2021-06-25 | Ritchey について [*"Resolved that it is the opinion of the OSI that the Ritchey Permissive License v11 does not conform to the OSD and assure software freedom and the license is therefore not approved as an Open Source Initiative Certified license."*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L59-L59) | 不承認の決議の型（OSD と software freedom） |
+| 同じ回 | ZPL 2.1 について [*"This is now a reusable license and the old one is deprecated"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L53-L53)。続けて [*"Are there ways for us to better highlight how supportive our process is?"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L62-L62) | 再利用できる形への直しで承認・手順の見え方 |
+| 2021-09-17 | [*"to accept the license review committee’s recommendation to approve JAM license."*](rounds/2026-12-23-osi-board-minutes-2021-09-17-snapshot.txt#L56-L56) | 委員会の勧告を受け入れる形 |
+| 2024-08-16 | [*"Vote was taken on W3C license as being the same license, with alternate copyright holders: Pam propose. Carlo seconded. No objections."*](rounds/2026-12-23-osi-board-minutes-2024-08-16-snapshot.txt#L26-L26) | 字が同じで著作権者だけが違うライセンス |
+
+**読み。**
+- (1) **理由書。** 2019 年から、委員会は承認ごとに理由書を出す。ACD が承認に進むなら、理由書に書ける形で、OSD への適合と、既存のライセンスとの差（gap）を出しておく必要がある。提出の材料（`SUBMISSION-MATERIALS.md`）は、その下書きになる形で作る。
+- (2) **審査を担う人の時間。** 2018 年の委員長は時間を取れておらず、理事会は事務の人を雇った。§1.601 の 2019 年秋の報告は、審査の請求を月に 0〜2 件と書く。少ない件数でも、読む人の時間は足りていなかった。長い本文と大きな材料は、この制約に当たる（議題 114・議題 116 の、効果を変えずに短くするという決定と同じ向き）。
+- (3) **手順の見直しの鎖。** 2018-11 の案（§1.601）、2019-01 の採択、2020-05 の作業部会の議決、2020-07 の設置（§1.593）、2023 年の勧告と改定（§1.591）と続く。オーナーが待っているルールの改定は、この鎖の次の輪である。
+- (4) **再利用できる形。** ZPL 2.1 は、再利用できる形に直して承認された。§1.596 の Nelson 氏 2009（当事者の名を書いたライセンスは再利用できない）の、理事会の側の続きである。ACD の本文は、当事者の名を持たない。
+- (5) **同じ字。** W3C の 2024 年の件は、字が同じで著作権者だけが違うものを「同じライセンス」として扱った。§1.595 の委員長の文（小さな変種は別に承認しない）と、§1.601 の ICU（MIT の小さな変種を承認）の間に在る例である。
+
+**逆側。**
+1. 理由書を出すという決定は、承認のときの慣行である。不承認や保留に理由書が付くとは、この議事録は書かない（2021 年の Ritchey の不承認は、決議の 1 文だけである）。
+2. 「時間を取れていない」は 2018 年の 1 人の委員長についての行で、いまの委員会の状態ではない。
+3. 2020-05 の議決の前の議論は、非公開の会で行われ、書かれていない。作業部会が何を直すつもりだったかは、2020-07 の設置の文（§1.593）に在る。
+4. 「手順の支えを見えるようにできないか」は、問いの 1 行で、答えは「道具がよくなれば」の 1 行だけである。
+5. JAM と W3C の行は、理由を書かない。ACD に当たる読みは、我々が並べたものである。
+
+**この節が establish しないこと**: ACD の審査に理由書が付くこと。審査者の時間が足りないことが、長い提出の不利になること（そう読めるだけである）。
+
+**反映**: B14 と REVISION-PROTOCOL に、手順の見直しの鎖（2018-11 → 2019-01 → 2020-05 → 2020-07 → 2023）を 1 行で → 統合（PEER-REVIEW-WATCH の観測の対象と一緒に）/ 入口の提出の材料の作り方に「理由書に書ける形」（2019-06-14）→ ドシエ / against の長さの行に、審査を担う人の時間（2018-10-11・逆側 2 つき）→ ドシエ / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-23-osi-board-minutes-2018-10-11-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2019-06-14-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2021-09-17-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2024-08-16-snapshot.txt`

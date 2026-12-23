@@ -1,0 +1,533 @@
+Source: https://opensource.org/meeting-minutes/2020-05-11
+        (OSI board minutes page: 2020-05-11; posted May 11, 2020, byline assistant)
+Retrieved: 2026-10-17 08:55:00 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 238,922 bytes,
+        sha256 69909ebf1791f516267e4a29def49473331458b03e1996d162ea67aa20f3d75f. The byte copy is fetch/2026-10-17/minutes/minutes_2020-05-11.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+May 11, 2020
+-
+assistant
+2020-05-11
+Meeting called to order (quorum):
+- May 11, 2020, 15:09 GMT.
+Attendees
+Board Members
+- Patrick Masson
+- Elana Hashman
+- Josh Simmons
+- Chris Lamb
+- Hong Phuc Dang
+- Pam Chestek
+- Deb Bryant
+- Italo Vignoli
+- Megan Byrd-Sanicki
+- Tracy Hinds (since 15:25)
+- Faidon Liambotis (since 16:05 UTC)
+Guests
+- Tuesday, May 12, 12:30 – 1:00 EDT Carol, ClearlyDefined
+- Wednesday, May 13, 11:30  – 12:00 EDT Simon, Standards work
+- Wednesday, May 13, 11:00  – 11:30 EDT Phyllis
+Officer Reports
+Secretary’s Report (Patrick)
+- Motion (Patrick): Approve Board meeting minutes of April 10, 2020 and post to wiki.
+https://wiki.opensource.org/bin/Main/OSI+Board+of+Directors/Board+Meeting+Notes/20200410_Board_Minutes
+Second (Chris).
+Discussion: Formatting was lost when transcribed to xwiki. Pam modified.
+Vote: Yes 7, ; No, 0; Abstain, 1.
+Treasurer’s Report (Hong)
+- Monthly Financial Report, see Appendix A
+- All monthly reports are available on the OSI Financial Statements’ wiki page at, https://wiki.opensource.org/bin/Operations/Financial+Statements
+- 2020 Budget: https://docs.google.com/spreadsheets/d/1a9GyqThpH1ebXM01qEvUdipL0tvWtsFeyq3E7-Q2jOE/
+- Renewing, Engineering ($6,000); New, Bloomberg ($25,000 to ClearlyDefined, minus $2,500 administrative fee to OSI); new lead SAP ($30,000 x3)
+- Open Source Technology Management. Winter Semester ($1,131.20)
+- Zenefits, reduced cost $360, added HR support/services.
+President’s Report (Josh)
+- https://bit.ly/2znxNOU
+General Manager Report
+See Apendix B below.
+Monthly Report
+- Full report, see Appendix B, https://bit.ly/2WEfWLF
+- European Commission, “What is Open Source”
+- L-R and L-D Technical Writer contracted and reports published.
+- Conflict of Interest declarations.
+- D&O insurance: application to CIMA (same provided as PSF) submitted.
+- 22K from PPP, necessitates return of 2K from SBA
+- Capacity and resources now affecting communications, fundraising, community.
+- Open Development Director position
+- Operations Assistant
+- Controller, weekly meetings.
+- New Kind Branding and Marketing In-Kind Sponsorship
+- https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/NewKindProposal.pdf
+- New OSI Prospectus completed
+- https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/2020PerspectusTemplate.pdf
+- OSIdeas
+- https://docs.google.com/document/d/1j-9xrJOQ415Nw6_4EuV_dAzRmj8gwtRXaJ2XiIJ_VsE/edit
+- State of The Source
+- https://docs.google.com/document/d/1cgR3ggwuPbfD8jAmG5Kc3xBwIRMDdsnY_UHjCDrHtHU/edit#heading=h.t4yx77rbbs5v
+- Sustain, and FLOSS for Science Podcasts
+- Certification marks: Use of OSI Approved Open Source License for Github README files.
+- Comunications
+- 5 blog posts (18,012 reads)
+- 11 CiviCRM Mailings (5892 total opens, 962 click-through: 16.3%)
+- 8 Mailman posts, 39 inqueries
+- LinkedIn (Italo)
+- 340 Tweets, 1.3M impressions (43K/day), 0.6 Engagement, 1.8K (59/day) Link Clicks, 720 Retreats
+- Conferences
+- All Things Open: OSTM course
+- Educause conference: OSTM course, OSPO in EDU
+- OSCON, Impact XM
+- Memberships
+- April new, 13; renew, 31; YTD new, 201; renew, 152; total 353; Current 649
+Operations
+- GM (Masson) Activity Log: https://wiki.opensource.org/bin/XWiki/Masson_work
+Board Topics
+Board Action Items
+- A list of open issues assigned to the board and/or board directors with current items and status:
+- https://docs.google.com/spreadsheets/d/1YUWUlRqcPGqxRXwAUwpYI8Pmf3SDDlHZZHwsJjPobXA/edit#gid=0
+Open Agenda Review
+Officer Elections – Patrick
+- Nominations:
+- President: Josh
+- Vice President: Hong
+- CFO: Tracy
+- Asst. Treasurer: Megan
+- Secretary: Patrick
+- Asst. Secretary: Chris
+- MOTION (Patrick): Accept the slate of condidates as offered.
+Second (Deb)
+Discussion: Thank you to all for your comitment and leadership
+Vote: Vote 10, No 0, Abstain 0
+Organizational Development Report and Review – Josh, Patrick, and Tracy
+https://docs.google.com/presentation/d/1ipOooUdfRucELTvOYDA-HanaPGN4PAGKJgrrs9_UDlM/
+- First half of presentation outlines the current state of the OSI.
+- Maturity initiatives describe things completed and things in flight that need continuned attention.
+- Operational capacity: understand the OSI need to continue the operational pah (policies, practices) and capacity (bandwidth to achieve goals and run org.)
+- Better leverage volunteers.
+- Advisory boards
+- Improve processes
+- Representation initiatives should be a top level prioity.
+- New Initiatives
+- Sensitive to limits in operational capacity, however these are initaitives are focused on board/committee work.
+- Question: What are we letting goof to free space for new initiatives?
+- A broader discussion is needed to communicate the workload and an honest assesement on priorities. OSI has been over-subscribed and also limited in resources.
+- Comment: Suggestion to review new initiatives so that a full assessment can be done of all, and GM can be directed in priorities.
+- Refining the way we work (see slide 25)
+- Embrace committees, who should focus on, develop, and deliver policy for boad approval. Reduce the level of all-board business required of the board and directors.
+- Developing and communicating institutional knowledge; trust issues across board and with staff. Committee meetings and committee chair regular meetings, regular chair and gm meetings, regular (monthly) reports to board via board meeting.
+- Use OSI mailing lists for commnications: transparency, archive, continuity.
+- Committees should include charters, agenda and reposity of artifacts so they are discoverable and of reference for future committees/board.
+- Spend time to establish expecations/roles for officer, committees, etc. helps ensure continuity acoss committees/boards.
+- Vision (see slide 26)
+- Clear on mission, murky on “vision.”
+- Scope of OSI? License review only, more…?
+- Delivering on vision? Can we be more effective?
+- Best positions to evaluate our programs and activities if we understand our vision (mission).
+- Proposal to charge committees for defining vision for their remit, collect and review, use as a benchmark to develop shared vision that can then be used to align committee visions and OSI operations.
+- Stakeholders (See slide 27)
+- Do we understand what our stakeholder need/want/value from OSI.
+- Review will help us align our work with community.
+- Role of advisory boards? Are advisory boards a way to better engage our constiuents?
+- These would be “advisory” for collecting and understanding community issues interests
+- Working groups generate an output.
+- How should the OSI enage? Surveys? Interviews?
+- Program evaluation (see slide 28)
+- Oversubscribed in our programs and operations
+- Committees should review current programs and commitments (operations), provide a benchmark (level of maturity) using CMM.
+- Once committees have submitted assessments, board will review and define changes/capacity/onging efforts in line with capacity.
+- Longterm planning (Slide 28)
+- Multi-year strategy developed through 1/2 day session: follow-up with dedicated time for planning.
+- Should help with fundraising, mission, advocacy.
+- Review of timeline for undertaking proposed approach (slide 30).
+- Question: Should we engage with a facilitator to help direct this work (organizational and board development).
+- Question: Status of facilitator (similar to Drupal’s approach).
+- Current approach was to present facilitator proposal to Standing, staffing, and financial.
+- There may not be board-wide awareness of current plan or board vision (i.e. faciliating the above)
+- Comment: The transition of the board has swung from a fully working baord to governing, so a scope of work for this engagement is critical to level set both the baord and the work.
+- Question: Reviewing new initiatives… what is our focus? What actions from the board are needed? What boad comments/outputs are expected from the board.
+- This is an attempt to frame and the direction moving forward and the work for a possible facilitator.
+- Comment: we should include the resource allocations associated with programs to understand actual committment.
+- Comment: Develop a methodology for assessing ourselves, and prioritize. Thinks proposed is a disciplined approach. Looking forwad to next steps.
+- TODO Standing Committee: Meet to define next steps on “vision” (2020 and Beyond) work and present to board.
+- QUESTION: Is there time for board review?
+- Each committee will be tasked to review each program and submit results to full board.
+- Process will be presented to committees on process.
+- QUESTION: Do we need an educational committee?
+- Agree this is not currently defined. Should be clear on committee’s scope of “review.”
+- QUESTION: We need to understand role of committee, “oversight”? “review”? “policy”?
+- We need to define the scope of authority of the committees and the roles of (board/committee) members.
+- TO DO: Send out an email to committees on next steps on program evaluation
+Additional discussions by Patrick (unplanned agenda items)
+- Program-based Budget
+- Clarifies the resources we have available for program areas, helps us understand when an initiative is in scope
+- Procurement policy: https://wiki.opensource.org/bin/Operations/RequestForProposals
+- Performance review
+- Based on SUNY’s practices (model)
+- Evaluate performance against annual plan
+- https://docs.google.com/document/d/1cxFMEPFUwgaFnK-a7IHQS2dbYN8bITmDPVFo0tEPEIc/edit
+- Questions: What is the process, what is the timeline, who is involved?
+- Thanks chris!
+- Comment: Suggestion for board to review proposed Perf. review. But ex. session for review may not be best use of time now.
+Committee Chartering, Review, and Assignments (https://opensource.org/organization) – Patrick & Josh
+https://docs.google.com/document/d/1ibdiZzxUXTYH_b-O7eNPUKDgr5PwRPHjxIVyGM8GamY/
+- Charter Fin. and Comms committee.
+- QUESTION: Should we first define the “scope of authority” for each committee?
+- COMMENT: Define scope of authority for each committee, then charter committees. (Tabled to Wednesday).
+Executive Session
+- GM Performance Review
+- https://docs.google.com/document/d/1cxFMEPFUwgaFnK-a7IHQS2dbYN8bITmDPVFo0tEPEIc/edit
+Motion (Patrick): recess meeting until Tuesday, May 12, 2020, 15:00 GMT
+Second (Italo).
+Discussion: None
+Vote: Yes, 10; No, 0; Abstain, 0.
+Meeting in recess, Monday, May 11, 2020, 17:10 GMT
+Meeting reconvened, Tuesday, May 12, 2020, 15:00 GMT
+Attendees
+- Patrick Masson
+- Elana Hashman
+- Josh Simmons
+- Chris Lamb
+- Hong Phuc Dang
+- Italo Vignoli
+- Megan Byrd-Sanicki
+- Tracy Hinds
+- Deb Bryant (arrive 15:15)
+- Pam Chestek (arrived 15:20)
+- Faidon Liambotis (arrived 16:05 UTC, left 17:08)
+Tuesday
+“Introducing” a Crisis Management Strategy and Manual – Italo
+- Background: Prior issues with License-Review membership management were unclear with the general public. It is difficult to find official communications on topics from the OSI, while other comments/opinons are common. This is not to criticize the OSI or its abilities around “crisis management.” However we should understand that the critical messages will always be present, and the speculation will grow as any messages are created and read.
+- Understand the need for a more comprehensive code of conduct (CoC).
+- Suggest developing standard responses to common criticims of open source software in general and the OSI operations, decisions.
+- Use existing models and experience as references. For example point to successful businesses that have used OSI Approved Open Souce Licenses to counter critisims of OSI, OSD, OSI License Review, etc.
+- Need to be prepared for negative comments.
+- Can use prior issues as a model for developing messaging.
+- Should be proactive in our messaging when anticipating conflict with OSI positions, activities, etc.
+- QUESTION: Should Italo begin the process for developing a communications plan / crisis management policy, practices , process.
+- TODO: Patrick to send Italo links to mailing lists around prior issues.
+- Typically a communications manual is developed to define policy, practices , process.
+- TODO: Italo to share general resources with Board to help explain scope, approach, practices, etc.
+- COMMENT: OSI should identify areas that need specific help / additional resources to address public perceptions.
+- The communications job description and scope of work have been reviewed and a consultant (agency) is prefered.
+- Agency has broader resources (language)
+- An agency can also monitor current themes, converstations, opinons, emerging issues, topics, etc.
+- A technical and strategic writer is also something the OSI should consider.
+- Some examples of public perception has been collected on the OSI LinkedIn page.
+Changes to Open Source License Approval Categories – Pam
+- Motion (Pam): Enter Executive Session (15:32 GMT.)
+Second (Patrick)
+Discussion: None
+Vote: Yes 10, No 0, Abstain 0
+- Motion (Pam): Exit Executive Session (15:59 GMT.)
+Second (Patrick)
+Discussion: None
+Vote:  Yes 10, No 0, Abstain 0
+- Montion (Pam): Authorize Pam to move forward with a proposal for a working group to review of the License Review Process.
+Second (Patrick)
+Discussion: None
+Vote: Yes 10, No 0, Abstain 0
+Open RFPs, and Positions – Patrick
+- Positions to backfill Nick:
+- Background: Nick stepping down for Director of Development
+- Patrick sent out job role / scope of work
+- Compensation for Nick previously based on commission (5% for renewals / 10% for new contacts)
+- Noted that there was more effort involved regarding business development to further the mission of the organization generally (eg. conference attendance)
+- “Either/or” contracted or via payroll, due to difference audiences for the roles
+- Potential issues with hiring contractor in California (Phyllis)
+- Funding has been modelled for worst-case and others in the prospect of reduced budget.
+- Some potential concern with optics of using commission model.
+- Option #1: Fundraising Consultant
+- https://wiki.opensource.org/bin/Main/OSI+Operations/OSI+Staff/FundraisingConsultantRFP
+- Option #2: Director of Sustainability
+- https://wiki.opensource.org/bin/Main/OSI+Operations/OSI+Staff/DirectorSustainability
+- L-R Management Tools (
+- https://wiki.opensource.org/bin/LicenseReviewToolRequirements/
+- Motion (Pam): to move forward with advertising for the above-listed roles.
+Seconded (Elana)
+Discussion: Per the procurement process, the next step is to “Collect recommendations for qualified candidates (consultants, service-providers, vendors, etc.)”
+Vote:  Yes 11, No 0, Abstain 0.
+ClearlyDefined (Carol)
+- Carol joined X+1:32
+- Introduction to ClearlyDefined <https://clearlydefined.io/>
+- Neutral tool to collate data on licensing from open source projects re. compliance
+- OSI houses money for the project to pay contractors due to disconnect between vision and engineering resources
+- Call for Directors to publicize the project if possible
+- Question re. graduation fron incubator status; project is relatively mature. No objection from ClearlyDefined on change of status, but also happy with status quo with the retention of the fiscal assistance.
+- Seving as fiscal agent is importat
+- Contracting work etc.
+- Question: Is the fiscal rate approriate.
+- Carol, agreed the rate is on par with other fiscal sponsorship programs.
+Snowdrift Report (Elana)
+- https://drive.google.com/file/d/1fMD3Oh8zDmF_oH13suJvW9Ov1dF9aDTA/view?usp=sharing
+- Joined in 2015, Allison Randal was board sponsor initially
+- When Allison left they lost sponsor
+- Beginning in Dec. 2019 Elana took over.
+- After loss of funding, progress has been inconsistent.
+- Have focused on launching project with a goal to become an independent non-profit.
+- Primary work has been to define “graduation” criteria, or assess if continued work is possible.
+- Elana has requested the creation of bylaws (currently have guiding principles), 2020 plans/goals (board formation, advisory boards, etc.), and shared specific requests of OSI (lawyer to help draft bylaws, non-profit incorporation–ideally a co-op. Grant writing, sponsorship leads.)
+- Elana gave Snowdrift a one year deadline/timeline to resolve open issues, with mid-year check-in.
+- QUESTIONS:
+- Is this approach appropriate?
+- What resources can we provide?
+- What is the goal of the incubator projects?
+- There are background documents on history of incubator projects: https://wiki.opensource.org/bin/Main/Open+Source+Initiative+Working+Groups/Characteristics+of+OSI+Working+Groups/
+- QUESTION: Does this project have a future with the OSI?
+- Do we have the guidelines and criteria in place to make these decisions, and how we can help.
+- TODO: Patrick to follow up with DLA Piper around scope of services we can provide.
+- TODO: Elana to share incubator project criteria and set expectations around the resources OSI can provide.
+- TODO: Elana to set deadline for revisiting incubation in 6 months (September 2020) rather than 12 (March 2021).
+Incubator Program Discussion – Tracy
+- https://wiki.opensource.org/bin/Main/Open+Source+Initiative+Working+Groups/
+- QUESTION: Apply discovery around snowdrift to inform future Incubator efforts/program as well as Snowdrift.
+- TODO: Elana to develop assessment of of incubator project program.
+- Link provided to historical documentation to help understand current status. https://wiki.opensource.org/bin/Main/Open+Source+Initiative+Working+Groups/
+- Need to identify the current “owner” of the incubator program.
+- Agree there should be a resolution
+- RESOLVED: The board would like a six month timeline for graduation and to share a list of operational resources.
+- Motion (Josh): Recess until to Weds. May 13 2020 15:00 GMT
+Second (Patrick)
+Discussion: Per the procurement process, the next step is to “Collect recommendations for qualified candidates (consultants, service-providers, vendors, etc.)”
+Vote:  Yes 11, No 0, Abstain 0.
+Motion (Patrick): recess meeting until Wednesday, May 13, 2020, 15:00 GMT
+Second (Italo).
+Discussion: None
+Vote: Yes, 10; No, 0; Abstain, 0.
+Meeting in recess, Tuesday, May 12, 2020, 17:25 GMT
+Meeting reconvened, Wednesday, May 13, 2020, 15:00 GMT
+Attendees
+- Patrick Masson
+- Elana Hashman
+- Josh Simmons
+- Chris Lamb
+- Hong Phuc Dang
+- Italo Vignoli
+- Megan Byrd-Sanicki
+- Tracy Hinds
+- Deb Bryant
+- Pam Chestek
+- Faidon Liambotis
+- Phyliss Dobbs (guest, 0.1-0.5)
+- Simon Phipps (guest, 0.5 -> )
+Controller’s Report (Phyllis Dobbs, OSI Controller)
+- [Phyllis leading via screen sharing, also shared via Google Doc “OSI Budget_2020”]
+- P&L Detail tab
+- Top-line revenue can be misleading, as some funds are running through our balance sheet but are not “ours”.
+- Budget decrease ($250 decline) due to ClearlyDefined funding.
+- Using a conservative approach for both individual and corporate sponsorship to pandemic: projecting 163K
+- $30,000 of 2019 revenue based on admin fees for fiscal sponsorship
+- $2K increase in [?]
+- Discussion re. comparison of a .25 FTE staff re. renumeration based on commission
+- Revenue via ClearlyDefined commission may approximate previous year(s); Bloomberg money received, but others possible
+- Travel & entertainment reduced this year (eg. this meeting not happening in person)
+- Negative net income appears high, but like top-line revenue can be misleading due to balances that are “not ours” fluctuating (esp. ClearlyDefined)
+- Programme areas tabs (eg. Advocacy & Awareness, Education, etc)
+- Some missing values and, for example, “State of the Source” does not have any directed giving (see wider discussion re. directed giving) so will appear as having zero income.
+- Assuming “a little travel later in the year” but conference budget lowered.
+- Question re. zero revenue associated of State of the Source conference given that they will very likely have sponsors. This is being handled in the general “Fundraising”. Related question re whether we are or will seek said sponsorhips; yes.
+- Overview given of “Licensing and Policy” re. revenue and costs. Has been adjusted post-Covid travel situation.
+- Question re. potential revenue from Standards work; sponsors not being targeted in a dedicated sense and/or invoices pending, but may result in revenue.
+- Question re. directed giving; prefer to reach out to sponsors and address many areas of OSI’s activities to avoid this. Targetted giving is problematic as funds do not have freedom in light of OSI’s changing priorities, but this may not be ideal from sponsors’ points of view.
+- Discussion re. healthy cash reserves – budget documents five months of runway [possibly to be re-raised in next section]
+Standards and CONSUL (Simon Phipps)
+- Simon joined ~0.5, sharing presentation slides “Advocating For Open Source In The Standards World”:
+- Standards report: https://docs.google.com/presentation/d/1iQlZXyTyz-5r1pxEBCMIZ7XFumzftjOV_88YjLRb0yo/edit#slide=id.g777e97eaac_0_11
+- Context: Framework is to bridge a gap between the ‘standards’ world and the rest of the Open Source community given that OSD/OSI did not restrict patents, thus making it essentially not possible to freely implement some obstensibly ‘open’ technologies.
+- Some sponsors (Cisco, Juniper) joined on the basis that we would work on standards, but not as directed funds. OSI “should not be lobbying”, but potential sponsors approached on the basis that OSI would be doing such work.
+- Discussion on standards bodies. ETSI engagement due combination of trouble and ETSI’s influence on EU policy. ISO engagement due to telecom industry players attempting to create a “negative perspective of open source”.
+- Discussion on other open standards co=operation with other organisations (IEEE, OASIS, FSFE, Open Forum Europe)
+- OSI’s Standards Working Group overview. Distinct from OSI’s Standards Committee. Intended for mechanism for affiliates to engage. Dicussion re problematic external organisations sponsoring to bolster their image.
+- Question re. involvement with ECMA. Some capacity to engage given running down of ETSI, no specific problem areas mentioned.
+- Many other standards groups are engaged with an eye on OSI’s interests via our affiliates and member projects (IEEE)
+- CONSUL: https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/CONSUL.txt
+- Three options: withdraw, serve on advisory board, or serve as a director on the CONSUL board.
+- TODO (Board): CONSUL status and representantion to be determined through Board list discussion.
+- BIO BREAK
+Roles (Josh)
+https://docs.google.com/presentation/d/1ipOooUdfRucELTvOYDA-HanaPGN4PAGKJgrrs9_UDlM/edit#slide=id.g851c5786c7_3_16
+- Draft of roles presented to board for consideration and agreement.
+- Board wears various hats (roles) based on work undertaken, from director to volunteer.
+- Board directors serve in governance and policy setting organization.
+- Recognizing we are in a transition period from “working” to “governance” board.
+- Distinction between governance role as board member and volunteet working on a project or for a program.
+- Also consider vehicles we have to achieve goals, undertake activities: committees, working groups, advisory boards.
+- Contined work is expected to refine and confirm these roles and expectations.
+Committee Discussion
+- Committee Chartering, Review, and Assignments https://opensource.org/organization – Patrick & Josh
+https://docs.google.com/document/d/1ibdiZzxUXTYH_b-O7eNPUKDgr5PwRPHjxIVyGM8GamY/
+- Chartering Finance Committee
+- Motion (Josh): Charter the Finance Committee per the charter drafted with the following members, Tracy (Chair, CFO/Treasurer), Megan (Asst. Treasurer), Deb, Josh, Patrick (GM), Phyllis (Controller)
+Second (Faidon).
+Discussion: Per bylaws Phyllis may be a voting member.
+Vote: Yes, 11; No, 0; Abstain, 0.
+- Chartering Communications Committee
+- Motion (Josh): Charter the Communications Committee per the charter drafted with the following members, Italo (Chair), Hong Phuc, Josh, Patrick (GM)
+Second (Tracy).
+Discussion: Review of charter and participation.
+Vote: Yes, 11; No, 0; Abstain, 0.
+- Committee membership and assignments
+- Standards Committee
+Motion (Josh): Continue the Standards committee with Pam (Chair), Josh, Deb, Italo, Patrick as members and delegated board powers: to devise and promulgate Board position on topics relating to standards.
+Second (Elana).Discussion:
+Vote: Yes, 11; No, 0; Abstain, 0.
+- License Committee
+- Motion (Josh): Continue the License committee with Pam (Chair), Elana, Chris, Hong Phuc, Patrick as members and no delegated board powers.
+- Second (Deb).
+Discussion: Committee to prepare recommendations to the Board on license approvals and process.
+Vote: Yes, 11; No, 0; Abstain, 0.
+- Staffing Committee
+- Motion (Josh): Continue the Staffing committee with Megan (Chair), Josh, Deb, Tracy, Faidon, Hong Phuc, Patrick as members and no delegated board powers.
+- Second (Chris).
+Discussion: Committee tasked with determining staffing needs, standardizing hiring processes, ensuring OSI has all requisite policies and resources in place to support Staff, and, when necessary, coordinate the process of hiring a Head of Staff.
+Vote: Yes, 11; No, 0; Abstain, 0.
+- Membership Committee
+- Motion (Josh): Continue the Membership committee with Elana (Chair), Hong Phuc, Italo, Patrick as members and no delegated board powers.
+- Second (Elana).
+Discussion: To cover both Affiliate and Individual members. Responsibility for devising and supervising strategy to increase membership and to deliver value to members.
+COMMENT is there work for the membership commitee? Most work is volunteer realted to taks, verus policy.
+Vote: Yes, 11; No, 0; Abstain, 0.
+Committee Reports
+Financial Committee
+- None provided
+License Review Committee
+- Motion (Pam): That the The PHP License, version 3.01 be approved as an Open Source Initiative Approved License in the Non-Reusable Licenses category of licenses. The OSI-Approved PHP License version 3.00 shall be moved to the “superseded” category of licenses.
+Second (Chris).
+Discussion:
+Vote: Yes, 11; No, 0; Abstain, 0.
+Membership Committee
+- Summary report from 2019 to be presented by Chair (Elana)
+- COMMENT: Interested in working with all affiliates to adopt open source software in their operations.
+Affiliate Membership Applications
+- See Appendix D – Affiliate Member Applications and Review
+- Motion (Patrick): Approve Affiliate Membership of OASIS
+Second (Italo).
+Discussion: Patrick has reviewed the supporting documenation and confirm they meet our requirements.
+Vote: Yes, 11; No, 0; Abstain, 0.
+Staffing Committee
+- Reaching us
+- Email us anytime at [email protected]
+- Shared Google Drive at https://drive.google.com/drive/folders/0APRJ853X2X_TUk9PVA
+- Rolling agenda and minutes doc at https://docs.google.com/document/d/1E-xM4OQiaAqu3GLxxPCddbcjTwUgnamzxVcYiAVLsdE/edit#
+- Since Fall 2019 F2F, we have:
+- Aligned on the roles we need to hire for.
+- Prioritized those roles.
+- Made progress on HR policies and other supporting concerns.
+- Implemented performance reviews for staff reporting to Patrick.
+- Begun developing performance review process for Patrick.
+- Realigned our approach to hiring with the new procurement process.
+- Established job descriptions and salary requirements for the next roles that need to be filled.
+- Current Status
+- Communications and Community Manager job descriptions are done, salary requirements estimated, now finishing Scope of Work docs and will send to board for review and approval at June meeting.
+- Performance review process in development for Patrick, committee will take board feedback during May meeting and present a full proposal for approval in June.
+- Once performance review process is underway for Patrick, will develop process for evaluating contractors and the board as well.
+- Starting a dialog about prioritization, communication, and setting expectations, deliverable is unclear but will no doubt come to full board for consideration at some point.
+Standards Committee
+- https://docs.google.com/presentation/d/1iQlZXyTyz-5r1pxEBCMIZ7XFumzftjOV_88YjLRb0yo/edit?usp=drivesdk
+Standing Committee
+- None provided
+Incubator Reports
+Snowdrift
+- Presented by Elana
+- See Appendix C
+Next Board Meeting
+The next OSI board meeting is scheduled for. June 12, 2020
+Motion (Patrick): Adjourn meeting
+Second (Italo).
+Discussion: None
+Vote: Yes, 10; No, 0; Abstain, 0.
+Meeting Adjourned
+Appendix A – Treasurer’s Report
+Treasurer’s Report For the Month Ending: April 30, 2020
+- All monthly reports are available on the OSI Financial Statements’ wiki page at, https://wiki.opensource.org/bin/Operations/Financial+Statements
+Total Assets at Beginning of Period 04/01/20: $321,747
+- Revenue or Sources of Funds
+- Contributions $344
+- Commissions $0
+- Memberships $1,000
+- Interest $2
+- Commissions $0
+- Total Revenue or Sources of Funds $1,346
+Expenses or Uses of Funds
+- Compensation $11,174
+- Insurance Expense $51
+- Internet Expenses $3,183
+- Legal & Professional Fees $6,907
+- Office Expenses $39
+- Travel & Entertainment $65
+- Other Expenses -$518
+- Total Expenses or Uses of Funds $20,900
+Change in Accounts Receivable $26,131
+Change in Accounts Payable -$1,895
+Other $2,215 Prior period expenses rec’d in April 2020
+Total Assets at End of Period 04/30/20: $328,644
+Appendix B – General Manager’s Report
+- https://bit.ly/2WEfWLF
+Appendix C- Working Group and Incubator Reports
+ClearlyDefined
+- See above.
+FLOSS Desktops
+- None provided.
+Open Source and Standards
+- See above.
+Open Source Technology Management
+- None Provided
+Snowdrift
+- See above.
+Appendix D – Affiliate Member Applications and Review
+Affiliate Member Application (Non-Profit or User Community?): Codeuino​ (http://codeuino.org)
+- Signed Affiliate Agreement: https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/Codeuino%E2%80%8B_AffiliateAgreement2020.pdf
+Qualifications: https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/Codeuino%E2%80%8B_Affiliate_Cover_Letter.pdf
+- Founding documentation formalizing organization, e.g. by-laws
+X None provided. Codeuino stated, “We don’t have our Governance setup yet. Only submitted references to Code of Conduct (http://codeuino.org/codeofconduct) and “Join us” (http://codeuino.org/joinus).
+X In addition, Codeuino refers to itself as a non-profit:
+- “Codeuino is a volunteer-driven non-profit, open-source, social networking organization” (Codeuino Affiliate Cover Letter)
+- “Codeuino is a Non-Profit Open Source Social Networking organisation” (http://codeuino.org/about)The OSI has not been provided an evidence that Codeuino is a non-profit. While non-profit status is not required for affiliate membership, e.g. “User Communities.” the use of the term is could be misleading to visitors and contributors. Codeuino also has Open Collective account where they describe themselves as, “a volunteer-driven non-profit open source Social networking organisation.”
+- Association memberships, partnerships, etc. (if applicable) with international, national, professional and/or affiliated organizations.
+X Codeuino includes Women Who Code Delhi as a partner (https://drive.google.com/file/d/1QRMEQBGWqdxTlGEXlsvdSwePdts7Qyf8/view), but only provide a solicitation from Women Who Code Delhi for support as evidence.
+X Codeuino includes a partnership reference to JetBrains (https://drive.google.com/file/d/1ZdKYqitBkJgAc4xyqtT8yCRcgTM1Xr58/view), however the reference document is actually a license to use JetBrains (ironically JetBrains’ use of the label “Open Source” does not align with the OSI’s as it does not allow commercial use.).
+X Codeuino includes a reference to DigitalOcean as a partnership (https://drive.google.com/file/d/1yux33PpTB4NYcTFinWxItHd2jAujaMCt/view), which provides a one-year hosting contribution.
+✓ Codeuino provided mentorship to students as part of Terasology’s Google Summer of Code and Google Code-in (https://drive.google.com/file/d/1FvN08Pz-jPthFk_22irfW4SnQZUBoQM_/view).
+? Codeuino includes Open Collective as a partner (https://opencollective.com/donut), however is identified on the Open Collective site as a non-profit.
+- Mission statement describing purpose and goals.
+X The mission statement provided appears to be written specifically for the application and there is no evidence that the same mission statement is available publically on the Codeuino website or documentation.
+- Publically available release of events/activities, e.g. meetings, conferences, etc.
+X Rather than providing evidence for events and activities, Codeuino has provided information related to “products or services” which is a requirement for non-profit organizations (https://opensource.org/AffiliateRequirements#npo), not user communities.
+- Documented approach for participation by the public.
+X Codeuino identifies itself as a non-profit, “Codeuino is a non-profit organization” potentially misleading those who visit the site to join.
+X The Join Us page (http://codeuino.org/joinus) includes, “to create, develop, design and make things” and references “projects,” for example, “what software is officially part of the project, and acts as an official face of the Codeuino Project.” This is more in line with the affiliate requirements of a non-profit, not a user community.
+X Codeuino refers to itself as “a foundation” (http://codeuino.org/joinus). As previously noted, Codeuino does not have any of the required documentation to support that statement.
+An active community:
+- Methods for current and interested individuals/organizations to join and participate in your community.
+✓ Codeuino provides multiple channels to communicate and contribute.
+- Active participation from multiple contributors, i.e. individuals and organizations other than founders (contributions may be other than programming/technology)
+? Codeuino has over 700 members on Slack, 45+ GitHub committers, and multiple Open Collective contributions. These all seem to be associated with the development of Donut, a software application, not user community activities (again highlighting that Codeuino may not be qualified for either affiliate type membership.
+- References from other open source projects, ideally a current OSI Affiliate Member.
+Affiliate Member Application (Non-Profit):OASIS (https://www.oasis-open.org)
+- Signed Affiliate Agreement (https://wiki.opensource.org/bin/download/Main/OSI+Board+of+Directors/Board+Meeting+Notes/2020SF2FAgenda/OASIS_AffiliateAgreement2019.pdf )
+Qualifications
+- Currently recognized as a (or application submitted for) non-profit / not-for-profit (or equivalent) by the national government were organized.
+✓ Currently a non-profit (EIN)
+- Mission statement describing purpose and goals.
+✓The purpose of the organization is included in the bylaws: https://www.oasis-open.org/policies-guidelines/bylaws
+- Documentation formalizing organization, e.g. by-laws.
+✓ OASIS Bylaws of 13 September 2010, available at, https://www.oasis-open.org/policies-guidelines/bylaws
+- Publicly available release of a product(s) or service(s).
+✓ OASIS standards and specifications available at, https://www.oasis-open.org/standards
+- Use of an OSI approved open source license (software development projects only).
+✓ Several projects include requirements for the use of OSI Approved Open Source Licenses:
+Policies exist for “contributions to each TC OASIS Open Repository are subject to a declared “Applicable License,” selected from the list of licenses identified below.” which includes BSD-3-Clause License, MIT License, Apache License v 2.0, Eclipse Public License v 1.0 https://www.oasis-open.org/resources/open-repositories/licenses.
+Licenses examined on the OASIS GitHub site all included OSI Approved Open Source Licenses https://github.com/oasis-open
+- Documented approach for participation by the public.
+✓ Membership infomration: https://www.oasis-open.org/join
+- An active community:
+- Methods for current and interested individuals/organizations to join and participate in your community
+✓ How to join a technical committee: https://www.oasis-open.org/committees/join✓ Open projects: https://oasis-open-projects.org/projects/✓ Technical Advisory Groups to ISO: https://www.oasis-open.org/tags✓ Mailing lists: https://lists.oasis-open.org/archives/
+- Active participation from multiple contributors, i.e. individuals and organizations other than founders (contributions may be other than programming/technology)
+✓ Members: https://www.oasis-open.org/member-roster✓ Multiple participants in working groups, technical committes, mailing lists, software development projects, etc.
+- References from other open source projects, ideally a current OSI Affiliate Member.
+✓ Patrick Masson, Simon Phipps, Josh Simmons,
+----- end extracted text -----
