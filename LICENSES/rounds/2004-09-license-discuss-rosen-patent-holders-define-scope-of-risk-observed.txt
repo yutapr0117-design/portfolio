@@ -1,0 +1,48 @@
+Source: OSI license-discuss public archive, 2004-September.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2004-September.txt=2026-10-24T12:26:10Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "AFL termination for patent action mutuality"
+Selected-subjects: ["AFL termination for patent action mutuality"]
+Senders: Lawrence Rosen
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Wed Sep 29 01:52:23 2004
+From: lrosen at rosenlaw.com (Lawrence Rosen)
+Date: Tue, 28 Sep 2004 18:52:23 -0700
+Subject: AFL termination for patent action mutuality
+In-Reply-To: <200409290336.45389.marcus.sundman@iki.fi>
+Message-ID: <01c501c4a5c6$f7aa5760$9e7ba8c0@Rosenlaw>
+
+Marcus Sundman asked:
+> Why did you remove the mutuality from the "termination for patent action"
+> clause in the AFL? I've searched the web for hours but I can't find any
+> discussion about it.
+
+Because big companies that own patents refused to accept software under such
+a license. Open source contributors who used that license would only be
+harming the prospects for acceptance of their software.
+
+Two later versions of the patent termination provision in the OSL/AFL are
+discussed at length in Chapter 9 of my book. [See "Open Source Licensing:
+Software Freedom and Intellectual Property Law" (Prentice Hall 2004),
+available from Amazon.com, Barnes & Noble and other places.] Section 10 of
+OSL/AFL version 2.1 is now acceptable to patent holding companies because
+they can define the scope of the risk to their patent portfolios when
+in-licensing software under these licenses. 
+
+Regards,
+
+/Larry Rosen
+
+cc: license-discuss at opensource.org
+
+Lawrence Rosen 
+Rosenlaw & Einschlag, technology law offices (www.rosenlaw.com)
+3001 King Ranch Road, Ukiah, CA 95482 
+707-485-1242 * fax: 707-485-1243 
+email: lrosen at rosenlaw.com 
+
+
+

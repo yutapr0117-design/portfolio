@@ -1,0 +1,46 @@
+Source: OSI license-discuss public archive, 1999-May.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-1999-May.txt=2026-11-07T05:23:24Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "New to open source - Building a product"
+Selected-subjects: ["New to open source - Building a product"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at va.debian.org  Wed May 26 19:48:28 1999
+From: bruce at va.debian.org (Bruce Perens)
+Date: Wed, 26 May 1999 12:48:28 -0700
+Subject: New to open source - Building a product
+Message-ID: <E10mjfA-00021t-00@va.debian.org>
+
+From: "Wysocki, Andy" <AWysocki at hillsstores.com>
+> Can I sell the code I wrote and ship the code and source for the H323 stack?
+
+This depends on what license the stack has - you didn't mention it.
+
+It's possible for you to sell any Open Source program, though your income
+might be limited because the people you sell it to can give it away. It's
+also possible for you to sell a non-Open-Source program with some Open Source
+components, depending on what license those components have. For example, the
+LGPL, BSD, APSL, and Netscape licenses would allow it, the GPL would not.
+
+> Could I use the OpenSource logo for the h323 stack or does the whole product
+> have to be opensource??
+
+I doubt you'd be allowed to use the Open Source trademark for a product with
+non-Open-Source components.
+
+> I understand I can build a product that runs on Linux and charge for it, but
+> how about a product that is compiled and built out of licensed code and
+> OpenSource code?
+
+"Licensed" is the wrong word, use "proprietary". Most Open Source code has a
+license, except in one case: "public domain" code has had its copyright
+abandoned, and anyone can treat that code as if they own it.
+
+	Thanks
+
+	Bruce
+
+

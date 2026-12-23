@@ -12,6 +12,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 日付 | venue | 相手 / 向き | 中身 |
 |---|---|---|---|
 | 1999-05 | `license-discuss` | **観測（新しいライセンスの審査から Perens 氏の 1 通・OSI は増殖をできるだけ抑えるべき・1999-05-07）** | `1999-05-license-discuss-perens-discourage-license-proliferation-observed.txt` |
+| 1999-05 | `license-discuss` | **観測（Perens 氏 1999-05-26・1 通・public domain のコードは著作権を放棄したもの）** | `1999-05-license-discuss-perens-public-domain-copyright-abandoned-observed.txt` |
 | 2009-03-04 | OSI 理事会の公式議事録 | **観測（最終動議の短い抜粋）** | `2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt`。委員会の推奨と最終動議を区別する（`board-decisions.md` §8.1） |
 | 2002〜2005 | `license-discuss` | **観測（著作権を伴わない特許の許諾と、標準の特許方針・3 通）** | `2002-to-2005-license-discuss-standalone-patent-licences-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC0 の審査から、特許について述べた 7 通）** | `2012-02-license-review-cc0-submission-patent-statements-observed.txt` |
@@ -21,6 +22,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2005-09 | `license-discuss` | **観測（2005 年 9 月の委員会報告・改訂版・理事会の対応と返信。3 つの基準をめぐる 9 通）** | `2005-09-license-discuss-committee-report-three-criteria-observed.txt` |
 | 2009-01 / 2012-02 | `license-review` | **観測（CC0 の審査の手続きの枝と TGPPL の枝から 4 通）** | `2009-to-2012-license-review-cc0-process-and-tgppl-branches-observed.txt` |
 | 2005-03 | `license-discuss` | **観測（委員長が 3 つの基準を提案したスレッドから 11 通）** | `2005-03-license-discuss-three-proposed-osd-terms-observed.txt` |
+| 2005-03 | `license-discuss` | **観測（Behlendorf 氏 2005-03-09・1 通・ライセンスの名に個人・会社の名を入れない規則の案）** | `2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt` |
 | 2007-07〜08 | `license-discuss` | **観測（2007 年 7 月の委員会報告と、承認の手続きをめぐる枝から 6 通）** | `2007-07-to-08-license-discuss-committee-report-and-approval-process-observed.txt` |
 | 2009-09〜11 | `license-review` | **観測（2009 年 9 月の委員会報告と Falcon の審査から 6 通）** | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` |
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
@@ -98,6 +100,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2000-08 | `license-discuss` | **観測（OpenMotif の議論から 1 通・Behlendorf 氏 2000-08-20・強制できない条は OSD に反しない限り適合に関係しない）** | `2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt` |
 | 2000-08 | `license-discuss` | **観測（2000-08・Rosen 氏・提出の一覧・既存のライセンスとの差を示すか既存のものを使え）** | `2000-08-license-discuss-list-of-licenses-rosen-just-use-existing-observed.txt` |
 | 2002-10〜11 | `license-discuss` | **観測（"a proposed change to the OSD" から 12 通・委員長の「使用と改変を制限しない」案、受け入れの手順と免責をめぐる委員長と弁護士の対立）** | `2002-10-license-discuss-proposed-osd-change-use-and-click-wrap-observed.txt` |
+| 2002-10 | `license-discuss` | **観測（Rosen 氏 2002-10-29・1 通・語の曖昧さは licensor の危険に・後の版への信頼）** | `2002-10-license-discuss-rosen-ambiguity-at-risk-of-licensor-observed.txt` |
 | 2004-02〜2005-02 | `license-discuss` | **観測（委員会報告 3 本と返信から 9 通・似たライセンスは「改善でない」が「望めば承認する」、使う人への引用の要求は使用の制限）** | `2004-license-discuss-committee-reports-observed.txt` |
 | 2004-02 | `license-discuss` | **観測（Rousskov 氏の 1 通・長いライセンスは使う人を遠ざける）** | `2004-02-license-discuss-non-lawyers-rousskov-100-page-observed.txt` |
 | 2004-02 | `license-discuss` | **観測（Taylor 氏の 1 通・承認済みのほとんどは法的な助言を受けて書かれた）** | `2004-02-license-discuss-non-lawyers-taylor-legal-advice-observed.txt` |
@@ -105,11 +108,13 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-03 | `license-discuss` | **観測（Cowan 氏の 1 通・公の許諾は常に取り消せないものとして扱われてきた、撤回は期待に反し禁反言に当たる）** | `2004-03-license-discuss-must-read-cowan-irrevocable-expectation-observed.txt` |
 | 2004-03 | `license-discuss` | **観測（2004-03・Rosen 氏・OSL/AFL 2.1 の §10・特許の終了の条をその作品への主張だけに狭めた・特許を多く持つ会社は危険を測れない）** | `2004-03-license-discuss-osl-afl-21-section-10-rosen-patent-termination-narrowed-observed.txt` |
 | 2004-04 | `license-discuss` | **観測（委員会の報告 2004-04 v2・Nelson 氏・意見が足りないライセンスは勧告に至らない）** | `2004-04-license-discuss-committee-report-adaptive-insufficient-comments-observed.txt` |
+| 2004-04 | `license-discuss` | **観測（Prabhakar 氏 2004-04-15・1 通・意見が少ないのは複雑すぎるから・提出者に求める 3 つの要約）** | `2004-04-license-discuss-prabhakar-adaptive-too-complicated-few-opinions-observed.txt` |
 | 2008-11〜2012-03 | `license-review` / `license-discuss` | **観測（委員会報告 3 本と "license committee" から 10 通・条件を放棄しても承認は外れないという案、簡単な方がよいとは限らない、何でもしてよい式の差し戻し）** | `2008-to-2012-license-lists-committee-reports-observed.txt` |
 | 2008-11 | `license-review` | **観測（OFL 1.1・Perens 氏 2008-11-06・software を定めないことの危うさ）** | `2008-11-license-review-ofl-perens-software-not-defined-observed.txt` |
 | 2008-11 | `license-review` | **観測（SIL OFL 1.1 の審査から 1 通・Rosen 氏 2008-11-10・リンクを言うのは不要で効かない）** | `2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt` |
 | 2005-09 | `license-discuss` | **観測（OSL 3.0 / AFL 3.0 の提出から 3 通・改変版を許す第 16 条と steward、提出の件名の形）** | `2005-09-license-discuss-osl-afl-3-0-section-16-and-submission-form-observed.txt` |
 | 2005-09 | `license-discuss` | **観測（2005-09・Rosen 氏・OSL 3.0 の §16 の案・改変した本文は名前を使わず、承認まで open source と名乗らない）** | `2005-09-license-discuss-osl-30-section-16-rosen-modified-licence-name-observed.txt` |
+| 2005-09 | `license-discuss` | **観測（Rosen 氏 2005-09-29・1 通・Sun の特許の不行使の誓約を歓迎）** | `2005-09-license-discuss-rosen-sun-covenant-not-to-enforce-observed.txt` |
 | 2011-04 | `license-discuss` | **観測（"Accidental Public License?" から 2 通・法務部門は既存の複雑さを一度学べばよい、新しく試されていないライセンスの限界費用）** | `2011-04-license-discuss-accidental-public-license-observed.txt` |
 | 2004-11・2007-12 | `license-discuss` / `license-review` | **観測（3 通・審査中に直すことへの法律家の受け止め、自動で新しい版へ移す条、曖昧でないライセンスと行数）** | `2004-11-and-2007-12-license-lists-rewriting-upgrade-and-length-observed.txt` |
 | 2004-11 | `license-discuss` | **観測（German Free Software License から 1 通・Nelson 氏 2004-11-26・言語の食い違いと英語の法律家のレビュー）** | `2004-11-license-discuss-gfsl-nelson-native-english-lawyer-observed.txt` |
@@ -196,6 +201,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・既に与えた許諾が取り消せないかは明らかでない）** | `2003-05-license-discuss-language-question-cowan-irrevocable-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・許諾の維持を目的とする法人に移せば取り消せない）** | `2003-05-license-discuss-language-question-cowan-corporation-observed.txt` |
 | 2003-05 | `license-discuss` | **観測（Cowan 氏の 1 通・取り消せないと書いても自分への約束で拘束しない）** | `2003-05-license-discuss-language-question-cowan-promise-observed.txt` |
+| 2003-06 | `license-discuss` | **観測（Rosen 氏 2003-06-28・1 通・OSL 2.0: sublicense できる形へ・来歴の保証）** | `2003-06-license-discuss-osl-2-0-sublicensable-warranty-of-provenance-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC0 が特許を除いた理由と大学の事情・6 通）** | `2012-02-license-review-cc0-patents-and-universities-observed.txt` |
 | 2012-02 | `license-review` | **観測（CC への特許の相談・4 通）** | `2012-02-license-review-cc0-patent-consultation-observed.txt` |
 | 2011-09 | `license-discuss` | **観測（Can OSI specify that public domain is open source?・4 通）** | `2011-09-license-discuss-can-osi-specify-public-domain-observed.txt` |
@@ -250,6 +256,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2002-03 | `license-discuss` | **観測（"OSD modification regarding what license can require of user" から 1 通・Perens 氏 2002-03-13）** | `2002-03-license-discuss-osd-modification-perens-not-no-use-observed.txt` |
 | 2002-03 | `license-discuss` | **観測（"OSD modification regarding what license can require of user" から 1 通・Nelson 氏 2002-03-16）** | `2002-03-license-discuss-osd-modification-nelson-use-restricted-observed.txt` |
 | 2002-06 | `license-discuss` | **観測（AFL から Rosen 氏の 1 通・ライセンスの本文に著作権を主張するのは版の管理のため・2002-06-25）** | `2002-06-license-discuss-afl-rosen-copyright-in-license-text-version-control-observed.txt` |
+| 2002-07 | `license-discuss` | **観測（Rosen 氏 2002-07-28・1 通・OSL 1.0 の提出: 任意の著作物・特許は具現した請求項だけ・licensor から直接）** | `2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt` |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（2of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（3of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
 | 2001-11 | `license-discuss`（観測）| **Intel's proposed BSD + Patent License → 観測保存（4of4 部）** | **特許許諾を GPL の OS に条件づけた 2001 年版が OSD 3 / 6 / 8 で争われ、承認されなかった。** 2016 年の無条件版は承認されている（`2016-01-...` を参照）。**ACD §8.2 が無条件・終了不能である理由に当たる。** |
@@ -298,6 +305,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-09 | `license-discuss`（観測）| **Academic Citing License の相談 36 通 → 観測保存（1/3 部）** | **「使用の制限は OSD に無い」ことをリストが自分で認めている場所** —— Prodromou 氏 *"It'd be more accurate to say **'no restrictions on use not covered by copyright law.'**"*。**そして我々の類型についての知覚が記録されている** —— Moen 氏の 800 件の audit で *"'public domain' did indeed comprise an **overwhelming majority of those with serious licensing problems**"*、逆側に Cowan 氏 *"they aren't licensed at all. **But they are clearly Open Source.**"*（#250 / #251） |
 | 2004-09 | `license-discuss`（観測）| **Academic Citing License の相談 36 通 → 観測保存（2/3 部）** | **同じ束の 2/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2004-09 | `license-discuss`（観測）| **Academic Citing License の相談 36 通 → 観測保存（3/3 部）** | **同じ束の 3/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
+| 2004-09 | `license-discuss` | **観測（Rosen 氏 2004-09-10・1 通・掲示だけで投稿物の権利は移らない）** | `2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt` |
+| 2004-09 | `license-discuss` | **観測（Rosen 氏 2004-09-28・1 通・特許を持つ会社は危険の範囲が定まれば受ける）** | `2004-09-license-discuss-rosen-patent-holders-define-scope-of-risk-observed.txt` |
 | 2009-02 | `license-review`（観測）| **IPA Font License v1.0 の承認審査 41 通（2025-09 の後日談を含む） → 観測保存（1/3 部）** | **`review-precedents.md` §1.105 が「記録に在る唯一の日本発の提出」と述べていたのは誤りで、これが 2 件目である —— しかも承認されている**（#242）。提出者は **Mori Hamada & Matsumoto の弁護士**が**IPA を代理**しており、**成功した日本の先例には弁護士が付いていた**。**Swiger 氏は "Non-reusable licenses" カテゴリへの収容を勧めたうえで承認を推している** ——**再利用の見込みの無さは却下ではなく分類で処理された** |
 | 2009-03 | `license-review` | **観測（Perens 氏・本気のライセンスは法律家の審査を経る・1 通）** | `2009-03-license-review-perens-serious-licence-legal-review-observed.txt` |
 | 2009-03 | `license-review` | **観測（"Revised License Committee Report for March 2009" から 1 通・Nelson 氏 2009-03-19・WTFPL・ライセンスにできる 3 つのこと）** | `2009-03-license-review-wtfpl-nelson-three-things-a-license-can-do-observed.txt` |
