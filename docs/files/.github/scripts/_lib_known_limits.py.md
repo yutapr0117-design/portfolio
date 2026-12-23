@@ -30,3 +30,4 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 510) / .github/scri
 ## Audience-specific notes
 
 - **ドシエ**: 一覧の下書きを置くときは、各行に台帳の LH の番号を 1 度だけ書く。
+- 2026-12-23（機械層・議題 154）: 「残る行と 1 対 1」の文に、続きの冊に注の在る残る行の番号を添える。開示の一覧は行から作るので、注だけでは外向きへ流れない —— 番号を出して、一覧の項を読み直させる。

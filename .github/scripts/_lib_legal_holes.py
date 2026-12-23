@@ -80,6 +80,59 @@ def ledger_text(licenses: Path, version: str) -> str:
     return "\n".join(p.read_text(encoding="utf-8") for p in ledger_paths(licenses, version))
 
 
+def ledger_notes(licenses: Path, version: str) -> tuple[list[int], list[str]]:
+    r"""続きの冊に置いた「前の冊の行への注」(議題 154・2026-12-23): (注の在る LH の番号, 照らしの外れ)。
+
+    1 冊目の残る行の冊が byte の advisory の手前に来て、既存の行への訂正・当て直しの注を行の中に足せなくなった。注は続きの冊の
+    節に「**LH-<n> への注（<日付>・<書いた人>）**」で始まる段落で置き、節の頭の「**注の在る LH**: …」の 1 行がその番号を並べる。
+    注が行から離れるので、行だけを読む人は訂正を見落とす —— 道具が「注あり」と出すための読み口。照らすのは 3 つ:
+    一覧の行に在るのに注の段落が無い番号・注の段落が在るのに一覧に無い番号・台帳に行の無い番号への注。
+    注を表の行 (行頭が「| LH-」) にした形は、rows が行として読み、duplicate_rows と列の数の照らしが拾う。
+
+    >>> import tempfile
+    >>> h = "| LH | 型 | 条 | 隙 | 発見元 | 法域 | 一次の法源 | 案 | 状態 |\n|---|---|---|---|---|---|---|---|---|\n"
+    >>> r = lambda n: f"| LH-{n} | L1 | 1.1 | x | y | 全般 | — | — | 残る（政策で残す） |\n"
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h)
+    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(h + r(3) + r(5))
+    ...     two = L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md"
+    ...     _ = two.write_text("**注の在る LH**: （まだ無い）\n\n" + h + r(11))
+    ...     a = ledger_notes(L, "9.6")
+    ...     _ = two.write_text("**注の在る LH**: LH-3・LH-5\n\n**LH-3 への注（2026-12-23・ドシエ）** 〔訂正〕x。LH-5 も同じ型。\n\n**LH-9 への注（2026-12-24・採掘）** y。\n\n" + h + r(11))
+    ...     b = ledger_notes(L, "9.6")
+    >>> a
+    ([], [])
+    >>> b
+    ([3, 9], ['注の一覧に在るのに注の段落が無い: LH-5 (ACD-9.6-LEGAL-HOLES-REMAINING-2.md)', '注の段落が在るのに「注の在る LH」の一覧に無い: LH-9 (ACD-9.6-LEGAL-HOLES-REMAINING-2.md)', '台帳に行の無い LH への注: LH-9 (ACD-9.6-LEGAL-HOLES-REMAINING-2.md)'])
+    """
+    known = {int(m.group(1)) for r in rows(ledger_text(licenses, version)) if (m := re.match(r"LH-(\d+)", r.get("LH", "")))}
+    noted: set[int] = set()
+    out: list[str] = []
+    for p in ledger_paths(licenses, version):
+        text = p.read_text(encoding="utf-8")
+        index = re.findall(r"(?m)^\*\*注の在る LH\*\*[:：][ \t]*(.*)$", text)
+        heads = [int(n) for n in re.findall(r"(?m)^\*\*LH-(\d+) への注（", text)]
+        if len(index) > 1:
+            out.append(f"「注の在る LH」の行が {len(index)} つ在る ({p.name})")
+        listed = sorted({n for cell in index for n in lh_ids(cell)})
+        out += [f"注の一覧に在るのに注の段落が無い: LH-{n} ({p.name})" for n in listed if n not in heads]
+        out += [f"注の段落が在るのに「注の在る LH」の一覧に無い: LH-{n} ({p.name})" for n in sorted(set(heads)) if n not in listed]
+        out += [f"台帳に行の無い LH への注: LH-{n} ({p.name})" for n in sorted(set(heads)) if n not in known]
+        noted |= set(heads)
+    return sorted(noted), out
+
+
+def note_mark(label: str, noted) -> str:
+    """LH の札に「注あり」を添える (注が続きの冊に在る行・議題 154)。札は "LH-<n>" で始まる字、noted は番号の集まり。
+
+    >>> note_mark("LH-54", [54]), note_mark("LH-5", [54]), note_mark("§2.6", [54])
+    ('LH-54（注あり）', 'LH-5', '§2.6')
+    """
+    m = re.match(r"LH-(\d+)", label)
+    return label + "（注あり）" if m and int(m.group(1)) in set(noted) else label
+
+
 def duplicate_rows(licenses: Path, version: str) -> list[str]:
     """2 冊以上に在る LH の番号 (閉じた行を移したのに本冊から消し忘れた形)。"""
     seen: dict[str, str] = {}
@@ -666,10 +719,14 @@ def advisory(root: Path) -> tuple[bool, str]:
     errs += duplicate_rows(L, v)
     errs += [f"置き場所の違う行 {x}" for x in misplaced_rows(L, v)]  # 2026-12-13・4 冊への分冊
     errs += [f"閉じた根拠の引用が草案に無い {x}" for x in closed_basis_missing(text, cl)]
+    noted, note_errs = ledger_notes(L, v)  # 続きの冊に置いた前の冊の行への注 (議題 154・2026-12-23)
+    errs += note_errs
     unc = uncovered_law_clauses(cl, text)
     nxt = no_next_step(text)
     head = (f"ACD-{v} の台帳" + (f"（{len(vols)} 冊）" if len(vols) > 1 else "") + f": {summary(text)}・法に預けた条のうち L4 の行が覆わない条 {len(unc)}" + (f" {unc}" if unc else "")
             + f"・次の手の無い開いている行 {len(nxt)}" + (f" {nxt}" if nxt else ""))
+    if noted:
+        head += f"・続きの冊に注の在る行 {len(noted)} " + "・".join(f"LH-{n}" for n in noted)
     byday, nodate = rows_by_reading(text)
     head += "・読みごとの新しい行 " + " / ".join(f"{d}: {n}" for d, n in byday.items()) + f"（発見元に日付の無い行 {len(nodate)}）"
     errs += round_table_problems(text)
@@ -809,6 +866,12 @@ def selftest_errors() -> list[str]:
         _g.run(_t, out=lambda s: None)
     if _g.failures or not _g.tries:
         errs.append("state_ok の doctest が外れた (状態の語の形・1.7 草案・§N / TN)")
+    _h = doctest.DocTestRunner(verbose=False)  # 続きの冊に置いた前の冊の行への注 (議題 154・2026-12-23)
+    for _fn in (ledger_notes, note_mark):
+        for _t in doctest.DocTestFinder().find(_fn, _fn.__name__, globs={_fn.__name__: _fn, "Path": Path}):
+            _h.run(_t, out=lambda s: None)
+    if _h.failures or _h.tries < 4:
+        errs.append("ledger_notes / note_mark の doctest が外れた (続きの冊の注・議題 154)")
     return errs
 
 
