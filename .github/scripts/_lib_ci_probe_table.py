@@ -43,7 +43,9 @@ def tools489(draft_version: str) -> tuple:
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
         # 本体を最後まで回す (2026-12-09・統合の指摘): self-test だけでは、写しのヘッダの新しい形 (Applied to の `;`) で本体が
         #   ValueError で落ちても緑のままで、全部の改善項目の一覧が 3 日黙って落ちていた (4557bbf41 から)
-        (["list_open_items.py"], r"(?m)^# ACD の開いている項目（list_open_items.py の出力"),
+        #   本体は GitHub を呼ばない (2026-12-23・機械層): run_rows が CHECK489_OFFLINE を渡し、一覧の gh の行は「数えていない」になる。
+        #   env が子に届かなくなると、手元の 1 回ごとに API を 4 回呼ぶ形に黙って戻るので、その行まで照らす
+        (["list_open_items.py"], r"(?ms)^# ACD の開いている項目（list_open_items.py の出力.*Check 489 の中では gh を呼ばない"),
         (["measure_law_coverage.py"], r"(?m)^# 提出対象のどの条にも当たっていない法令・判例の写し \d+"),
         (["make_redline.py", "--identity-self-test"], r"redline identity self-test: [1-9]\d* passed"),
         (["make_redline.py", "--change-items-self-test"], r"redline change items self-test: [1-9]\d* passed"),
@@ -278,7 +280,9 @@ def run_rows(rows, root, scripts, workers: int | None = None):
     import time
     from concurrent.futures import ThreadPoolExecutor
 
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    # CHECK489_OFFLINE (2026-12-23・機械層): 表の道具は GitHub などの網を呼ばない (list_open_items の本体が手元の 1 回ごとに
+    #   API を 4 回呼んでいた)。CI には gh の認証が無いので、手元と CI で同じ道を通す形でもある
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "CHECK489_OFFLINE": "1"}
     if os.environ.get("CHECK489_TARGET"):  # mutation-probe の速い経路だけ (rows_for_target・空なら全部の行)
         rows = rows_for_target(rows, scripts, os.environ["CHECK489_TARGET"]) or rows
 
