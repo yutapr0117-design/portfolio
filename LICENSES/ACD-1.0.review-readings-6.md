@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-19
+last-updated: 2026-12-23
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -124,6 +124,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **逆側。** Rosen 氏の「念のため」の条は 1 文で、ACD の §6 は 5 つの項（1.4 草案）である。明文化の量は比べられていない。また、前文への懸念と FAQ を集める案は起草者自身の判断で、OSI の基準ではない。FAQ を計画した事実は、本文の欠陥を外部の説明で治せることも、ACD の資料の量が適切であることも示さない（`against.md` #124）。
 
 **この節が establish しないこと。** AFL 1.2 と OSL 1.1 がこの会話の後に承認されたかは、この会話の範囲では確かめていない（§1.240 は OSL と AFL の複数の版が承認されたと Rosen 氏 2013 が書いたことを記録している）。
+
+**〔訂正 2026-12-24〕見出し・読み・反映の行の「承認された OSL 1.1」は「承認を求めた OSL 1.1」と読む。** SPDX 4103e93 の承認 141 本（`gap-census.md`）に OSL-1.0・2.0・2.1・3.0 は在り 1.1 は無く、11-04 の OSI の頁との差 8 本にも無い。**限り**: 2002 年に承認され後に外れた可能性は消せない。表の当たり方（起草者の立場に依る）は変えない。
 
 **反映**: B13（承認されたライセンスの起草者が、要らないと思う条を念のため明文で足した —— §6.5 の明文化の先例・30 へ）/ against #124（Rosen 氏の前文への懸念を外部 FAQ の拒否へ広げない。同じ通の FAQ 計画を含め、本文と外部説明の役割を区別する）/ 1c（§15.3 の「定めない」と OSL の「国に中立」の違いを、逐条の §15.3 の逆側に足す候補）。本文は変えない。
 
