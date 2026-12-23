@@ -28,6 +28,12 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        置いた後に本文を直すと、決める側の発言の逐語がいつの文かを確かめられなくなる (Discourse の投稿は後から直せる・版 2 以上
        がある)。受領文は名の型 (`*-osi-discourse-*-observed.txt`) と頭の `Source: OSI Discourse forum` の和で拾い、改行を
        byte のまま読む (newline="")。直すなら取り直して新しい受領文を置く。
+       **編集された投稿 (版 2 以上) は、取った日の版の本文で照らす** (議題 150 の条件 (b)・2026-12-23): ヘッダの Raw-SHA256 は
+       Retrieved-UTC の時点の /raw の byte の sha で、その後に投稿が直されても受領文は古い版のまま一致する。今の版との一致は
+       見ない (外部取得が要る・CI は取らない)。**限り** (議題 150 の逆側): 一致するのは取った byte と置いた byte であって、正しい
+       投稿か (誤字の無い転記か・別の topic を取っていないか) ではない —— 照らすのは投稿の番号の並びと各本文の sha だけ。
+       読みの規則 (round_problems の本文の切り出し・newline="") を変える PR では、この Check がその PR で全部の受領文を照らす
+       ので、一斉の赤はその PR の CI に出る。書き手 (round_text) の正規化を変えても、置いた受領文には効かない
 """
 import re
 
@@ -454,8 +460,9 @@ def run(ctx):
         not _bad473e,
         f"Check 473e: Discourse の受領文 {_n473e} 本の各投稿の本文が、ヘッダの Raw-SHA256 と一致",
         (f"Check 473e: {_bad473e}。rounds/ の受領文は本文を直さない (rounds/README.md)。Discourse の投稿は後から直せるので、"
-         "置いた本文が取得の時点の byte でなくなると、決める側の逐語がいつの文かを確かめられない。直すなら "
-         "discourse_posts.py fetch --refetch で取り直し、round で新しい受領文を置く"),
+         "置いた本文が取得の時点の byte でなくなると、決める側の逐語がいつの文かを確かめられない。**直し方**: 誤字や取り違えの "
+         "訂正は受領文を直さず、分析の側 (読みの冊の節) に書く。取り直すなら discourse_posts.py fetch --refetch で取り、"
+         "discourse_posts.py round で新しい受領文を置く (議題 150 の条件 (a))"),
         blocking=True,
     )
 
