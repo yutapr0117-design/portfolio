@@ -170,6 +170,7 @@ license-review に実際に投稿しており、その投稿と返信をアー�
 | 2025-02 | MG0-2.0 を license-review へ提出（提出者 Moming Duan・NUS） |
 | 2025-12 | **3 回目の再提出** |
 | 2026-01-27 / 05-26 / 07-26 | 提出者からフォローアップ（3 回）|
+| 2026-07-28 | 提出者が OSI の Discourse で、リストの催促が届いているかを尋ねた（1441/1・[*"I wanted to check here in case the emails were missed, held for moderation, or possibly treated as spam."*](rounds/2026-07-osi-discourse-modelgo-review-status-observed.txt#L30-L30)）。topic の投稿はこれだけで、2026-12-23 に取った時点で返事は無い（`review-readings-12.md` §1.587）。返事が無い理由は分からず、我々の投稿が moderation で拒否された件と同じ型と読む根拠は無い |
 | 2026-09 時点 | **いずれにも返信なし。** 提出者自身が「審査は静かな状態が続いている」と書いている |
 
 **つまり約 19 か月・3 回の再提出を経て、直近 8 か月は沈黙している。** 提出者は「モデル
