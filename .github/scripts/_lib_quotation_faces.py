@@ -29,11 +29,12 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
           blocking=True)
     # 470d の逆側 (ADVISORY・議題 42 の 72 の条件・470d の名で出す —— ADVISORY は mutation で捕捉を測れないので枝番を分けない): 宣言も面への載りも無いまま §N.M を 10 以上引く冊を数えて出す。作業記録は名の型で外し、
     #   型に当たらない記録は _NOT_OUTWARD470D に理由つきで外す。残りは「外向きなら宣言して面へ・記録なら理由を書いて外す」の候補
+    part1 = part1_max_470d(L)
     cands = []
     for p in sorted(L.glob("*.md")):
         if p.name in faces or p.name in declared or p.name in _NOT_OUTWARD470D or _RECORD470D.search(p.name):
             continue
-        n = section_refs_470d(p.read_text(encoding="utf-8"))
+        n = section_refs_470d(p.read_text(encoding="utf-8"), part1)
         if n >= 10:
             cands.append(f"{p.name} ({n})")
     check(not cands,
@@ -50,7 +51,7 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
         if (p.name not in faces or p.name in declared or p.name in _UNDECLARED_FACE_REASONS470D
                 or re.match(r"ACD-\d+\.\d+[.-]", p.name)):
             continue
-        n = section_refs_470d(p.read_text(encoding="utf-8"))
+        n = section_refs_470d(p.read_text(encoding="utf-8"), part1)
         if n >= UNDECLARED_FACE_LINE470D:
             undecl.append(f"{p.name} ({n})")
     check(not undecl,
@@ -61,16 +62,28 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
           blocking=False)
 
 
-def section_refs_470d(text: str) -> int:
+def part1_max_470d(L) -> int | None:
+    """どの版の本文 (ACD-1.N.txt・草案も) にも在る §1 の条の番号の最大 (1.0 / 1.4 は 1.10・1.6 草案は 1.13)。本文が 1 つも読めなければ None
+    (数えから何も外さない —— 名指す側へ倒す)。"""
+    nums = [int(x) for t in L.glob("ACD-1.*.txt") for x in re.findall(r"(?m)^\s*1\.(\d{1,2})\s", t.read_text(encoding="utf-8"))]
+    return max(nums) if nums else None
+
+
+def section_refs_470d(text: str, part1: int | None = None) -> int:
     r"""470d の 2 つの ADVISORY が数える条の参照 §N.M の数。§1.NNN (採掘の記録の節の番号・§1.565 の形) は条でないので数えない
     (2026-12-23・議題 148 の (a)・採掘の条件: 旧い型 (?![\d.]\d) は §1.565 の頭の §1.56 を条と数えていた)。§N.M.K (節の中の小節) も数えない。
+    採掘の節は 2 桁 (§1.46) でも引かれるので、part1 (どの版の §1 の最大・part1_max_470d) を渡せば §1.M で M がそれより大きいものも外す
+    (2026-12-23・採掘の注: 線を 1 にしたので、§1.46 だけを引く冊が名指されないように)。
 
     >>> section_refs_470d("§2.1 と § 7.2(b)、§10.4 は条")
     3
     >>> section_refs_470d("§1.565 は採掘の節、§2.1.3 は小節、§1.7 は条")
     1
+    >>> section_refs_470d("§1.46 は採掘の節、§1.13 は条", part1=13), section_refs_470d("§1.46 と §1.13", part1=None)
+    (1, 2)
     """
-    return len(re.findall(r"§\s?\d{1,2}\.\d{1,2}(?!\d|\.\d)", text))
+    refs = re.findall(r"§\s?(\d{1,2})\.(\d{1,2})(?!\d|\.\d)", text)
+    return sum(1 for a, b in refs if part1 is None or a != "1" or int(b) <= part1)
 
 
 def row_versions_470c(row: str, bodies: dict) -> set:
