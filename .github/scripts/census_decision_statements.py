@@ -698,7 +698,12 @@ def threads(out):
                 row["decider_in_rounds"] = sum(1 for _i, _b in dec if message_id_key(_i or "") in in_rounds_ids)
                 # 件名を変えて続いた会話 (採掘の照らし): "Question and review (Was: Re: <この行の件名>)" の形で続くと、頭の 2 通が
                 #   「2 通以下の会話」に見える。続きを読んでも頭は読んだことにならないので、外さずに続きの会話の key を付ける
-                row["continued_as"] = sorted(k for k in was_map.get(key, ()) if k in convs)
+                #   続きは、この行の始まり以後に始まる会話だけ (採掘の照らし・2026-12-23): "ModelGo Zero License, Version 2.0" の
+                #   2025-12 の 1 通は、10 か月前に件名を変えて分かれた会話を「続き」と指していた
+                row["continued_as"] = sorted(k for k in was_map.get(key, ()) if any(c[0] >= start for c in convs.get(k, ())))
+                # 同じ件名の前の会話 (3 通以上) の遅い尾: 間が GAP_DAYS を越えて 1〜2 通の会話に切れた返信。頭ではないので別の印にする
+                row["tail_of"] = max((c[0] for c in cs if c[0] < start and len({message_key(x[2], x[1], x[4], x[6]) for x in c[2]})
+                                      >= CANDIDATE_MIN[0]), default="")
                 small.append(row)
     # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
     #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
@@ -777,6 +782,7 @@ def threads(out):
           f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}"
           f"・決める側の通が Message-ID で rounds/ に在る {sum(1 for r in small_out if r['decider_in_rounds'])}（読了には数えない）"
           f"・件名を変えて続いた会話の頭 {sum(1 for r in small_out if r['continued_as'])}（外さない・続きを読んでも頭は未読）"
+          f"・同じ件名の前の会話（{CANDIDATE_MIN[0]} 通以上）の遅い尾 {sum(1 for r in small_out if r['tail_of'])}"
           f"・母数に入れない）: {out}.small-decider.json")
     print(f"いまの語では候補でないが一覧に在る（{len(kept)} 件・うち未読 {sum(1 for r in kept if not is_read(r))} 件）")
     # そのうち未読の会話の名も出す (portfolio-00 の依頼・2026-11-11): ドシエが引用するほど語の当たりが増え、未読の
