@@ -184,3 +184,57 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-board-minutes-2023-10-20-snapshot.txt`
 
 読んで、写しを置かなかった議事録（2017 年以後・決定の行が在った残りの 24 本の頁）: 2017-03-29（非対称の条の問いの持ち越し）、2017-07-13 と 2017-08-10（EUPL 1.2 と EPL 2.0 の承認）、2017 年秋の対面（NOSA の決議・冊が既に引く）、2018-10-11（委員長が時間を取れていない・審査の事務の人を雇う・C-FSL は合意に達していない）、2018-12-13、2019-02-14、2019-04-11、2019-06-14（委員会は承認ごとに理由書を出すと決めた・LBNL BSD を legacy で承認）、2019-08-16（CAL 1.0 の承認を保留）、2020-01 と 2020-03 の回（どちらも、同じ中身の頁が 2 つの名で在る）、2020-05-11（手順を見直す作業部会の提案を委員長に認めた・10 対 0）、2020-06-12、2020-10-16、2021-05-21・2021-06-25・2021-09-17（YATeam・Ritchey の不承認、ZPL 2.1 と JAM の承認）、2022-06-17、2023-09-15（Mulan OWL と YATeam の却下・冊が既に引く）、2024-08-16（W3C は同じライセンス・Setup Tooling の却下）、2025-03-21。新しい字を持つものは、次の節で写しを置く。
+
+## 1.602 理事会の議事録の 2010〜2016 年の帯を読んだ（写し 8 頁）—— 理事会は 2015 年に「審査でライセンスが使われているかを見るべきか」「使われていないライセンスを保護観察に置くか」を問い、決めなかった。2011 年の会長は、list の議論が足りなければ提出者が人を招く、OSI は代わりに押さない、と述べた。2012 年の委員会の担当は、CC0 の結果に自信が無いと書いた
+
+**方法**: §1.601 と同じ測りの、2010〜2016 年の分（決定の語を持ち、冊と受領文の 6 語連鎖に一致が 0 の行 54 行）を、行の前後ごと読んだ。新しい字を持つ 8 頁は、頁の全体を写しとして置いた（§1.601 と同じ作り方）。議事録は発言を要約の形で書く。引用は議事録の字で、発言者の字ではない。役は、議事録が書く形（*Mr.*・*Ms.* と姓、委員会の名）だけを書く。
+
+| 日付 | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|
+| 2015-09-09 | eCos の legacy の承認の段に [*"Should the OSI include in their evaluations the status of the lciense, i.e. is it in use?"*](rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt#L52-L52)（綴りは原文のまま）、[*"Ideally licenses submitted should be those actually under consideration for actual software."*](rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt#L54-L54)、[*"Is there merit to putting unused licenses on probation?"*](rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt#L55-L55) | B2（使用を審査に入れるか） |
+| 同じ段 | [*"Some concern was expressed about how such an approach might cultivate use of non-OSI approved licenses."*](rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt#L53-L53) | B2 の逆側（使用を求めると、未承認のライセンスの使用を育てる） |
+| 2011-05-04 | 承認の手順について会長の Tiemann 氏: [*"If there is not, the submitters of the license should invite more people to comment. We don't push on their behalf since we don't want to support license proliferation and we don't want to add more licenses without a strong community consensus."*](rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt#L85-L85) | list が静かなとき（B2・B14） |
+| 同じ回 | [*"the license committee has been very informally defined as everyone who participates on the mailing lists"*](rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt#L85-L85) | 誰が「委員会」か |
+| 2012-04-04 | 委員会の担当の Fogel 氏の報告: [*"Added agenda item for face-to-face meeting to talk about how we do license review, spurred by CC0 result (in which I do not have confidence)."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L76-L76) | CC0 の審査の結果の重さ |
+| 同じ回 | [*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) | B1（list に法律家が少ない） |
+| 同じ回 | [*"New FAQ entries on public domain and CC0, due to increasing frequency of inquiries."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L72-L72) | 公有への需要 |
+| 同じ回 | [*"iSEEEULA 1.0 submitted and rejected pretty quickly (it’s not really a license, and the submitters never answered why an existing license wouldn’t do)"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L74-L74) | B10（既存のライセンスで足りない理由に答えること） |
+| 2012-02-01 | Fogel 氏の報告: [*"For the most part, I’m not participating, except to help Clark through the moderation queue, because I don’t want to encourage license proliferation."*](rounds/2026-12-23-osi-board-minutes-2012-02-01-snapshot.txt#L76-L76) | 決める側が新しいライセンスの議論に加わらない理由 |
+| 2011-06-08 | Python の一連のライセンスへの答え: [*"we could approve them as-is, but we'd like to suggest some improvements, both to avoid license proliferation and to avoid certain unnecessary complexities in one of the proposed licenses."*](rounds/2026-12-23-osi-board-minutes-2011-06-08-snapshot.txt#L93-L93) | 承認できても直しを勧める（増殖・複雑さ） |
+| 2011-11-12（対面） | いまなら承認されないだろう承認済みのライセンスについて [*"Mr. Radcliffe expressed that this is dangerous because OSI’s list of approved licenses is often referred to in contracts."*](rounds/2026-12-23-osi-board-minutes-2011-11-12-f2f-snapshot.txt#L80-L80) | 承認は取り下げにくい |
+| 2010-02-27（対面） | [*"Mr. Nelson mentioned that when a license has no constituency and no one to defend it (the license), it should be deprecated. But Mr. Phipps mentions that's hard to do especially when it cannot be established whether it is being used or not."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L60-L60) | 擁護する人と使用（B2） |
+| 同じ回 | [*"Mr. Phipps made a counterpoint that the licensing committee is primarily a US focused committee today."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L122-L122)。行動の項に [*"Having a license committee of lawyers if needed"*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L129-L129) | 委員会の構成（法域・法律家） |
+| 2016 年秋（対面） | code.gov についての文の案 [*"“The OSI cannot recommend the software distributed at code.gov as we cannot assume the open source software development community that the licenses attached guarantee software freedom.”"*](rounds/2026-12-23-osi-board-minutes-2016-fall-f2f-snapshot.txt#L83-L83)（語の誤りは原文のまま） | 承認されていない形で出されたソフトウェアの扱い |
+
+**読み。**
+- (1) **B2 —— 使用を審査に入れるかは、理事会が問うて決めなかった問いである。** 2015 年の議事録は、審査でライセンスが使われているかを見るべきか、出すのは実際のソフトウェアに使うつもりのものであるべきではないか、使われていないライセンスを保護観察に置くか、と並べる。同じ段に、そうすると未承認のライセンスの使用を育てる、という懸念が在る。その回の議決は eCos の承認だけで、この問いへの議決は無い。続く 5 回の議事録（2015-10 から 2016-02）に、*probation* も *unused* も出ない。8 年後の勧告は、新しいライセンスに「他の人が使いうる例」を求めた（§1.591）。求めたのは使われていることではなく、使いうることである。いまの頁は、その項も持たない。ACD の利用者はこのリポジトリ 1 件である。使用を要件にしないことには、理事会の中に理由が在った。新しいライセンスは、承認の前には使われにくい。
+- (2) **list が静かなとき。** 2011 年の会長は、list の議論が足りなければ提出者がもっと人を招く、と手順を述べた。OSI は代わりに押さない。理由は、増殖を支えたくないことと、強い合意なしにライセンスを足したくないことである。ACD の 1.0 への返信は、アーカイブに無い。この記録に従えば、次の一手は提出者の側に在る。招くのは Steward であるオーナーで、B14 の下では、招く文もオーナーが自分の言葉で書く。
+- (3) **CC0 の結果は、決める側の中で揺れていた。** CC0 の審査（`review-precedents.md` §1.138）の直後、委員会の担当は、その結果に自信が無いと理事会へ書き、list に加わる法律家が少ないこと、専門家の助けが在れば結果は同じだったか、と問うた。同じ報告は、問い合わせが増えたので公有と CC0 の FAQ を足した、と書く。5 年後の議事録（§1.601 の 2017 年春）は、CC0 の項に、公有の位置づけと特許の除外の 2 行を書く。CC0 が承認に至らなかったことを、公有に近い形への OSI の定まった答えとして読むのは強すぎる。
+- (4) **B10 —— 既存のライセンスで足りない理由。** 2012 年に、提出が早く却下された理由の 1 つは、既存のライセンスで足りない理由に提出者が答えなかったことだった。いまの頁の「gap を説明する」「比べる」の項（§1.591）の、理事会の議事録に在る古い形である。同じ年の担当は、新しい permissive の議論に、増殖を励ましたくないので加わらなかった。ACD への沈黙には、この向きの沈黙が含まれうる。
+- (5) **承認できても、直しを勧める。** 2011 年の Python の件は、そのまま承認できる提出に、増殖と不要な複雑さを避ける直しを勧めた。審査は、合否だけでなく、短くする・既存のものへ寄せる、という向きの助言を含む。
+- (6) **委員会の構成。** 2010 年の理事は、委員会が主に米国の人だと述べた。行動の項には、要るなら法律家の委員会を、と在る。ACD は、複数の法域の読みを自分で用意している（`ACD-1.0.jurisdictions.md`）。審査の側に米国の外の法の読み手が少ないなら、その材料は読まれにくいが、足りない所を埋める材料でもある。
+- (7) **承認の外に在るソフトウェア。** 2016 年の文の案は、ライセンスが software freedom を保証すると請け合えないソフトウェアを、OSI は勧められないと書く。連邦政府の作品には、著作権が無く公有に在るものが多い。承認された字を持たない公有の作品を、OSI は「勧められない」側に置いた。ACD が承認を求める理由（献呈された作品が、承認された字の下に在ると言えること）に当たる。
+
+**逆側。**
+1. 2015 年の 3 つの問いは、eCos という使われているライセンスを legacy で承認する段に在る。新しいライセンスの審査についての問いとは限らない。問いを立てたのが誰かも、議事録は書かない。
+2. 「使用を求めると未承認のライセンスの使用を育てる」は懸念として書かれただけで、理事会がそれを理由に使用を要件から外した、という記録ではない。§1.592 の 2007 年の委員会の報告は、使われていないことを却下の勧告の理由に書いた。
+3. 2011 年の会長の文は、強い合意なしにライセンスを足したくない、とも言う。招いても人が来なければ、合意は無い。この文は、ACD に手順を示すと同時に、越えるべき線（強い合意）も示す。15 年前の手順の説明で、いまの頁は「合意」をこの形では書いていない。
+4. Fogel 氏の「自信が無い」は、結果のどこに自信が無いのかを書いていない。同氏は 1 か月前の理事会に、4a 条を理由に不承認を勧めると報告し、[*"We could just take no action, since Creative Commons withdrew the application after seeing the problems with 4a."*](rounds/2012-03-07-osi-board-minutes-cc0-outcome-observed.txt#L6-L6) とも書いた。自分の勧めた帰結への疑いとは読めるが、承認すべきだったという意味とは限らない。CC0 は、提出者の取り下げで終わった。理事会が却下を議決した記録は、この写しには無い。
+5. iSEEEULA は、議事録が「実はライセンスではない」と書く提出である。却下の理由を、答えなかったことだけに置くのは選り好みになる。
+6. 2010 年の「主に米国の人」は、2010 年の委員会についての 1 人の理事の発言である。いまの委員会の構成は、この議事録からは出ない。
+7. code.gov の文は案で、選挙のため保留と続く。採られた立場ではない。公有の作品についての文だ、というのは我々の読みで、議事録は「付いているライセンス」としか書かない。
+8. 54 行のうち、写しを置いたのは 8 頁の行である。残りの頁（2010-01・2010-02・2011-11-02・2011-12・2012-01・2012-03・2012-11・2013 年の 3 回・2014 年の 2 回・2015-06・2015 年秋・2016 年の 3 回）は、行を読んだだけで、頁の全体は読んでいない。
+
+**この節が establish しないこと**: いまの理事会が使用を審査に入れないこと。人を招けば合意が得られること。CC0 がいま出されれば承認されること。OSI が公有の作品を勧めないという立場を採ったこと。
+
+**反映**: B2 に、2015-09-09 の 3 つの問いと、同じ段の懸念と、議決が無かったこと・後の 5 回に続きが無いこと・2023 年の勧告は「使いうる例」だったことを 1 つの行で → ドシエ / B14 と `PEER-REVIEW-WATCH.md` に 2011-05-04 の会長の文（list が静かなら提出者が人を招く・逆側は「強い合意」）→ ドシエ、オーナーにしかできない行為の一覧（`list_open_items.py`）に「人を招く」→ 統合 / `review-precedents.md` §1.138 と against の CC0 の行に 2012-04-04 の Fogel 氏の 2 文（逆側 4 つき）→ ドシエ / B10 に iSEEEULA の行（逆側 5 つき）→ ドシエ / B1 に「list に法律家が少ない」（2012）と「要るなら法律家の委員会」（2010）→ ドシエ / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2011-06-08-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2011-11-12-f2f-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2012-02-01-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt`
+- `rounds/2026-12-23-osi-board-minutes-2016-fall-f2f-snapshot.txt`
