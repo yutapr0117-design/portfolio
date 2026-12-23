@@ -25,9 +25,11 @@
 store の既定は `~/osi-fetch/discourse` (環境変数 DISCOURSE_STORE で替えられる)。UA は日次 (fetch_osi_watch.UA) と同じ。
 
 **受領文の形**: 頭は Source・Retrieved・Retrieved-UTC・Raw-SHA256・Messages・Senders・Per-post-header・Position。
-`----- begin verbatim -----` の下は投稿ごとに `----- post <topic>/<post> -----`、From・Date・Topic・URL の 4 行、空行、
-`/raw` の応答を byte のまま、改行 1 つ。4 行は JSON の値 (username と name・created_at・topic_title・投稿の URL) を変えずに
-写したもの。`[quote="…"]…[/quote]` は raw のまま残す (本人の文だけを読むときは discourse_own_text が剥がす)。
+`----- begin verbatim -----` の下は投稿ごとに `----- post <topic>/<post> -----`、頭の行 (From・Date・Version・Role・
+In-reply-to・Topic・URL)、空行、`/raw` の応答を byte のまま、改行 1 つ。頭の行は JSON の値を変えずに写したもの: by_number の
+username と name・created_at・version と updated_at・staff / moderator / admin のうち真のもの・reply_to_post_number・post_url
+(HOST を前に付ける)、題は `/t/<topic>.json` の title (by_number の JSON は topic_title を持たない・採掘が本物で確かめた
+2026-12-23)。Role と In-reply-to は値の在るときだけ書く。版 (Version) が 2 以上の投稿は、取った日の文が created_at の文ではない。`[quote="…"]…[/quote]` は raw のまま残す (本人の文だけを読むときは discourse_own_text が剥がす)。
 `round_problems` は受領文から各投稿の raw を取り出し、頭の Raw-SHA256 と照らす (置いた後の書き換えを見つける)。
 
 **しないこと**: 投稿の帰属の照合 (verify_dossier_attribution は mbox の cache の通しか見ない) へ Discourse を繋ぐのは別の増分。
@@ -60,6 +62,7 @@ RULE = "----- begin verbatim -----\n"
 POST_RULE = re.compile(r"^----- post (\d+)/(\d+) -----\n", re.M)
 # 見張りの既定 (2026-12-23・採掘が directory から拾った決める側の username)。user_actions が 404 を返す利用者 (LuisVilla・
 #   webmink・arandal ・profile が隠れている) は毎日「取れない」を出すだけなので既定に入れない。topic の側から拾う
+HIDDEN_PROFILES = ("LuisVilla", "webmink", "arandal")  # user_actions が 404 (2026-12-23・採掘の当て)
 DEFAULT_WATCH = ("nick", "McCoy_Smith", "pchestek", "fontana", "jberkus", "Kappa", "zack", "stefano", "masson",
                  "gblondelle", "ttx", "suehle")
 
@@ -167,17 +170,26 @@ def get(url: str, opener=None) -> bytes:
 def post_meta_problem(meta: dict, topic: int, post: int) -> str | None:
     """JSON が頼んだ投稿のものか (転送や番号の取り違えで別の投稿を写さない)。
 
-    >>> post_meta_problem({"topic_id": 1333, "post_number": 1, "username": "u", "created_at": "2025-12-10T00:00:00Z"}, 1333, 1)
+    >>> post_meta_problem({"topic_id": 1333, "post_number": 1, "username": "u", "created_at": "2025-12-10T00:00:00Z",
+    ...                    "post_url": "/t/x/1333/1"}, 1333, 1)
     >>> post_meta_problem({"topic_id": 1333, "post_number": 2, "username": "u", "created_at": "x"}, 1333, 1)
     'JSON が別の投稿 1333/2 を返した (頼んだのは 1333/1)'
     >>> post_meta_problem({"topic_id": 1333, "post_number": 1}, 1333, 1)
-    'JSON に username / created_at が無い'
+    'JSON に username / created_at / post_url が無い'
     """
     if (meta.get("topic_id"), meta.get("post_number")) != (topic, post):
         return f"JSON が別の投稿 {meta.get('topic_id')}/{meta.get('post_number')} を返した (頼んだのは {topic}/{post})"
-    if not meta.get("username") or not meta.get("created_at"):
-        return "JSON に username / created_at が無い"
+    if not meta.get("username") or not meta.get("created_at") or not meta.get("post_url"):
+        return "JSON に username / created_at / post_url が無い"
     return None
+
+
+def topic_record(store: Path, topic: int, data: bytes, at: str) -> None:
+    """`/t/<topic>.json` の写しと、取得の時刻・sha256 を置く (題の出所)。"""
+    (store / f"{topic}.topic.json").write_bytes(data)
+    (store / f"{topic}.topic.retrieved").write_text(json.dumps({
+        "url": f"{HOST}/t/{topic}.json", "retrieved_utc": at, "sha256": hashlib.sha256(data).hexdigest()},
+        ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
 def fetch(targets: list[tuple[int, int | None]], store: Path, refetch: bool = False, opener=None, sleep=time.sleep) -> int:
@@ -190,6 +202,7 @@ def fetch(targets: list[tuple[int, int | None]], store: Path, refetch: bool = Fa
         calls[0] += 1
         return get(url, opener)
     posts: list[tuple[int, int]] = []
+    titled: set[int] = set()
     for topic, post in targets:
         if post is not None:
             posts.append((topic, post))
@@ -203,9 +216,26 @@ def fetch(targets: list[tuple[int, int | None]], store: Path, refetch: bool = Fa
         except (urllib.error.URLError, OSError, ValueError) as e:
             print(f"STOP: topic {topic} を丸ごと取れない ({type(e).__name__}: {e})。何も取らずに止まる")
             return 1
-        (store / f"{topic}.topic.json").write_bytes(data)
+        topic_record(store, topic, data, now_utc())
+        titled.add(topic)
         print(f"topic {topic}: {len(numbers)} 本を取る" + (f" (小さな操作の記録 {skipped} は外す)" if skipped else ""))
         posts += [(topic, n) for n in numbers if (topic, n) not in posts]
+    # 題は /t/<topic>.json から (by_number の JSON は topic_title を持たない)。topic ごとに 1 回。題を取るだけなら本数の上限で止めない
+    for topic in dict.fromkeys(t for t, _p in posts):
+        if topic in titled or (not refetch and all((store / f"{topic}.topic.{x}").exists() for x in ("json", "retrieved"))):
+            continue
+        try:
+            data = paced(f"{HOST}/t/{topic}.json")
+            if json.loads(data).get("id") != topic or not json.loads(data).get("title"):
+                raise ValueError(f"/t/{topic}.json が別の topic を返したか、題が無い")
+        except RateLimited as e:
+            print(f"STOP: HTTP 429 ({e})。投稿を取らずに止まる。間隔を空けて回し直す")
+            return 3
+        except (urllib.error.URLError, OSError, ValueError) as e:
+            print(f"STOP: topic {topic} の題を取れない ({type(e).__name__}: {e})。投稿を取らずに止まる")
+            return 1
+        topic_record(store, topic, data, now_utc())
+        print(f"topic {topic}: 題「{json.loads(data)['title']}」")
     failed = []
     for topic, post in posts:
         stem = store / f"{topic}-{post}"
@@ -220,6 +250,9 @@ def fetch(targets: list[tuple[int, int | None]], store: Path, refetch: bool = Fa
             problem = post_meta_problem(json.loads(data), topic, post)
             if problem:
                 raise ValueError(problem)
+            # JSON の raw と /raw の応答は同じ版の同じ byte のはず (採掘が 318/2 で 1,519 byte の一致を見た)。違えば取り違えか版の変わり目
+            if "raw" in json.loads(data) and json.loads(data)["raw"].encode("utf-8") != raw:
+                raise ValueError("JSON の raw と /raw の応答が違う (取り違えか、2 本の取得のあいだに直された)")
         except RateLimited as e:
             print(f"STOP: HTTP 429 ({e})。残りの {len(posts) - posts.index((topic, post))} 本を取らずに止まる。間隔を空けて回し直す")
             return 3
@@ -251,6 +284,13 @@ def load_post(store: Path, topic: int, post: int) -> tuple[bytes, dict, dict]:
     problem = post_meta_problem(meta, topic, post)
     if problem:
         raise ValueError(f"{stem}.json: {problem}")
+    tj, tr = store / f"{topic}.topic.json", store / f"{topic}.topic.retrieved"
+    if not (tj.exists() and tr.exists()):
+        raise ValueError(f"題の写しが無い (先に fetch {topic}/{post} を回すと /t/{topic}.json だけを取る): {tj}")
+    tdata, trec = tj.read_bytes(), json.loads(tr.read_text(encoding="utf-8"))
+    if hashlib.sha256(tdata).hexdigest() != trec.get("sha256") or json.loads(tdata).get("id") != topic:
+        raise ValueError(f"{tj} が取得の後に変わったか、別の topic の写し")
+    got = {**got, "topic_title": json.loads(tdata)["title"], "topic_retrieved_utc": trec["retrieved_utc"]}
     return raw, meta, got
 
 
@@ -269,17 +309,22 @@ def round_text(items: list[tuple[int, int, bytes, dict, dict]], position: str, t
             f"Raw-SHA256: {', '.join(f'{t}/{p}=' + g['raw_sha256'] for t, p, _r, _m, g in items)}\n"
             f"Messages: {len(items)} posts selected by topic/post number.\n"
             f"Senders: {', '.join(senders)}\n"
-            "Per-post-header: From / Date / Topic / URL copy the JSON fields username (name, when present), created_at, topic_title "
-            "(topic_slug when the title is absent) and the post URL unchanged. The text after the blank line is the /raw "
-            "response byte for byte, followed by one LF.\n"
+            "Per-post-header: From / Date / Version / Role / In-reply-to / URL copy the post JSON fields username (name, when present), "
+            "created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url "
+            "(prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role and In-reply-to appear only when "
+            "the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank "
+            "line is the /raw response byte for byte, followed by one LF.\n"
             f"Position: {position}\n\n" + RULE)
     parts = []
-    for topic, post, raw, meta, _g in items:
-        title = meta.get("topic_title")
+    for topic, post, raw, meta, got in items:
+        roles = [r for r in ("staff", "moderator", "admin") if meta.get(r) is True]
         parts.append(f"----- post {topic}/{post} -----\n"
                      f"From: {meta['username']}" + (f" ({meta['name']})" if meta.get("name") else "") + f"\nDate: {meta['created_at']}\n"
-                     + (f"Topic: {title}\n" if title else f"Topic-slug: {meta.get('topic_slug', '')}\n")
-                     + f"URL: {HOST}/t/{meta.get('topic_slug') or '-'}/{topic}/{post}\n\n"
+                     + (f"Version: {meta['version']} (updated {meta.get('updated_at')})\n" if meta.get("version") is not None else "")
+                     + (f"Role: {', '.join(roles)}\n" if roles else "")
+                     + (f"In-reply-to: {topic}/{meta['reply_to_post_number']}\n" if meta.get("reply_to_post_number") else "")
+                     + f"Topic: {got['topic_title']}\n"
+                     + f"URL: {HOST}{meta['post_url']}\n\n"
                      + raw.decode("utf-8") + "\n")
     return head + "".join(parts)
 
@@ -287,11 +332,12 @@ def round_text(items: list[tuple[int, int, bytes, dict, dict]], position: str, t
 def round_problems(text: str) -> list[str]:
     r"""受領文から各投稿の raw を取り出し、頭の Raw-SHA256 と照らす。置いた後の書き換えと、投稿の欠け・重ねを見つける。
 
-    >>> meta = {"username": "u", "name": "U", "created_at": "2025-12-10T00:00:00Z", "topic_title": "T", "topic_slug": "t"}
-    >>> got = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(b"Body [quote] x").hexdigest()}
+    >>> meta = {"username": "u", "name": "U", "created_at": "2025-12-10T00:00:00Z", "post_url": "/t/t/1/2", "version": 1,
+    ...         "updated_at": "2025-12-10T00:00:00Z", "staff": True, "moderator": False, "reply_to_post_number": 1}
+    >>> got = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(b"Body [quote] x").hexdigest(), "topic_title": "T"}
     >>> text = round_text([(1, 2, b"Body [quote] x", meta, got)], "Observed.", "2026-12-23")
-    >>> round_problems(text)
-    []
+    >>> round_problems(text), text.split(RULE)[1].split("\n\n")[0].split("\n")[1:]
+    ([], ['From: u (U)', 'Date: 2025-12-10T00:00:00Z', 'Version: 1 (updated 2025-12-10T00:00:00Z)', 'Role: staff', 'In-reply-to: 1/1', 'Topic: T', 'URL: https://discuss.opensource.org/t/t/1/2'])
     >>> round_problems(text.replace("Body [quote] x", "Body [quote] y"))
     ['1/2: raw の sha256 が頭の Raw-SHA256 と違う']
     >>> round_problems(text.replace("----- post 1/2 -----", "----- post 1/3 -----"))
@@ -300,7 +346,7 @@ def round_problems(text: str) -> list[str]:
     CRLF と末尾の改行は byte のまま残る (受領文を読むときは newline="" で読む。既定の読みは CRLF を LF に替えて合わなくなる):
 
     >>> crlf = b"Line one\r\nLine two\r\n"
-    >>> got2 = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(crlf).hexdigest()}
+    >>> got2 = {**got, "raw_sha256": hashlib.sha256(crlf).hexdigest()}
     >>> text2 = round_text([(1, 2, crlf, meta, got2)], "Observed.", "2026-12-23")
     >>> round_problems(text2), "Line two\r\n\n" in text2.split(RULE)[1]
     ([], True)
@@ -371,6 +417,9 @@ def write_round(argv: list[str]) -> int:
     months = sorted({m["created_at"][:7] for *_x, m, _g in items})
     if len(months) > 1:  # 採掘の運用は topic ごとに 1 本 (2026-12-23)。月がまたがるなら名の月は最初の投稿の月だと知らせる
         print(f"注: 投稿の月が {', '.join(months)} にまたがる。file 名の月は最初の投稿の {mm}")
+    edited = [f"{t}/{p} (version {m['version']}・updated {m.get('updated_at')})" for t, p, _r, m, _g in items if (m.get("version") or 1) > 1]
+    if edited:  # /raw は最新の版を返す。日付つきで引くと、取った日の文を created_at の日の文と誤る (採掘・2026-12-23)
+        print(f"注: 投稿の後に直された版がある: {', '.join(edited)}。引くときは「取った日の版」と書く")
     out = ROUNDS / f"{mm}-osi-discourse-{o.slug}-observed.txt"
     mirror = ROOT / "docs" / "files" / f"{out.relative_to(ROOT)}.md"
     from add_round import new_output_problem
@@ -392,7 +441,7 @@ def write_round(argv: list[str]) -> int:
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n{o.what}\n\n## Why\n\n{o.why}\n\n"
            f"## How\n\n`discourse_posts.py fetch` が discuss.opensource.org の `/raw/<topic>/<post>` と `/posts/by_number/<topic>/<post>.json` を"
-           f"取り、`discourse_posts.py round` が {today} に置いた。投稿ごとの From・Date・Topic・URL の 4 行は JSON の値の写しで、"
+           f"取り、`discourse_posts.py round` が {today} に置いた。投稿ごとの頭の行 (From・Date・Version・Role・In-reply-to・Topic・URL) は JSON の値の写しで、"
            "その下は `/raw` の応答を byte のまま置いた。頭の Raw-SHA256 と本文の照合は `round_problems` が行う。\n\n"
            "## Constraints\n\n無改変保存の場所なので本文を直さない（`rounds/README.md`）。`[quote=…]` の中は引かれた他人の文で、"
            "投稿者の文ではない。\n\n## Change impact\n\nこのファイルの投稿を引く節を直すときは、引用が本文に在るかを確かめる。\n\n"
@@ -464,6 +513,8 @@ def watch(users: list[str], store: Path, opener=None, sleep=time.sleep) -> int:
     print("\n".join(lines))
     if unreadable:
         print(f"取れない: {', '.join(unreadable)} (404 は profile が隠れている。topic の側から拾う)")
+    if list(users) == list(DEFAULT_WATCH):  # 「なぜ見ていない」に答える (統合の依頼・2026-12-23)
+        print(f"既定に入れていない: {'・'.join(HIDDEN_PROFILES)} (user_actions が 404・profile が隠れている。topic の側から拾う)")
     base_path.write_text(json.dumps(base, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return 0
 
@@ -487,28 +538,31 @@ def self_test() -> int:
             return io.BytesIO(value)
         return opener
 
-    meta = {"topic_id": 318, "post_number": 2, "username": "pchestek", "name": "Pamela Chestek",
-            "created_at": "2024-05-01T12:00:00.000Z", "topic_title": "Early thoughts", "topic_slug": "early-thoughts"}
     raw = '[quote="stefano, post:1, topic:318"]\nQ?\n[/quote]\nThe grant of only a copyright license may not be enough'.encode()
+    meta = {"topic_id": 318, "post_number": 2, "username": "pchestek", "name": "Pamela Chestek", "raw": raw.decode(),
+            "created_at": "2024-05-01T12:00:00.000Z", "topic_slug": "early-thoughts", "post_url": "/t/early-thoughts/318/2",
+            "version": 2, "updated_at": "2024-05-02T00:00:00.000Z", "staff": False, "moderator": False, "admin": False}
     responses = {f"{HOST}/raw/318/2": raw, f"{HOST}/posts/by_number/318/2.json": json.dumps(meta).encode(),
+                 f"{HOST}/t/318.json": json.dumps({"id": 318, "title": "Early thoughts on Apple sample code license"}).encode(),
                  f"{HOST}/raw/318/3": b"x", f"{HOST}/posts/by_number/318/3.json": json.dumps({**meta, "post_number": 9}).encode(),
-                 f"{HOST}/raw/1/1": 429}
+                 f"{HOST}/raw/318/4": b"other", f"{HOST}/posts/by_number/318/4.json": json.dumps({**meta, "post_number": 4}).encode(),
+                 f"{HOST}/t/1.json": json.dumps({"id": 1, "title": "x"}).encode(), f"{HOST}/raw/1/1": 429}
     sleeps = []
     with tempfile.TemporaryDirectory() as d, patch("sys.stdout", io.StringIO()):
         store = Path(d)
-        rc = fetch([(318, 2), (318, 3)], store, opener=opener_for(responses), sleep=sleeps.append)
-        if rc != 1 or not (store / "318-2.md").exists() or (store / "318-3.md").exists():
-            bad.append(f"fetch: 別の投稿を返した JSON を写した、または正しい投稿を落とした (rc={rc})")
-        if sleeps != [GAP_SECONDS] * 3:
+        rc = fetch([(318, 2), (318, 3), (318, 4)], store, opener=opener_for(responses), sleep=sleeps.append)
+        if rc != 1 or not (store / "318-2.md").exists() or (store / "318-3.md").exists() or (store / "318-4.md").exists():
+            bad.append(f"fetch: 別の投稿を返した JSON か、raw の合わない投稿を写した、または正しい投稿を落とした (rc={rc})")
+        if sleeps != [GAP_SECONDS] * 6:
             bad.append(f"fetch: 間隔が {sleeps} (取得の間ごとに {GAP_SECONDS} 秒)")
         if fetch([(1, 1)], store, opener=opener_for(responses), sleep=lambda s: None) != 3:
             bad.append("fetch: 429 で止まらない")
-        topic = {"id": 677, "post_stream": {"stream": [71, 72, 73], "posts": [
+        topic = {"id": 677, "title": "Whole topic", "post_stream": {"stream": [71, 72, 73], "posts": [
             {"id": 71, "post_number": 1, "post_type": 1}, {"id": 72, "post_number": 2, "post_type": 3}, {"id": 73, "post_number": 3, "post_type": 1}]}}
         responses[f"{HOST}/t/677.json"] = json.dumps(topic).encode()
         for n in (1, 3):
             responses[f"{HOST}/raw/677/{n}"] = b"post %d" % n
-            responses[f"{HOST}/posts/by_number/677/{n}.json"] = json.dumps({**meta, "topic_id": 677, "post_number": n}).encode()
+            responses[f"{HOST}/posts/by_number/677/{n}.json"] = json.dumps({**meta, "topic_id": 677, "post_number": n, "raw": f"post {n}"}).encode()
         sleeps.clear()
         rc = fetch([(677, None)], store, opener=opener_for(responses), sleep=sleeps.append)
         if rc != 0 or not (store / "677-3.md").exists() or (store / "677-2.md").exists() or sleeps != [GAP_SECONDS] * 4:
@@ -516,8 +570,10 @@ def self_test() -> int:
         try:
             items = [(318, 2, *load_post(store, 318, 2))]
             text = round_text(items, "Observed.", "2026-12-23")
-            if round_problems(text) or "The grant of only a copyright license may not be enough\n" not in text:
-                bad.append("round: 作った受領文が照合に合わないか、raw が無い")
+            if round_problems(text) or "The grant of only a copyright license may not be enough\n" not in text \
+                    or "Topic: Early thoughts on Apple sample code license\n" not in text or "Version: 2 (updated" not in text \
+                    or "Role:" in text or f"URL: {HOST}/t/early-thoughts/318/2\n" not in text:
+                bad.append("round: 作った受領文が照合に合わないか、raw・題 (/t の title)・版・URL (post_url) が違う、または偽の Role を書いた")
             if discourse_own_text(raw.decode()).strip() != "The grant of only a copyright license may not be enough":
                 bad.append("own_text: quote を剥がさない")
             (store / "318-2.md").write_bytes(raw + b" edited")
@@ -541,10 +597,16 @@ def self_test() -> int:
             watch(["nick", "LuisVilla"], store, opener=opener_for(users), sleep=lambda s: None)
         if "baseline を作った" not in out.getvalue() or "LuisVilla (404)" not in out.getvalue():
             bad.append("watch: 初回の baseline か 404 の知らせが無い")
+        out3 = io.StringIO()
+        defaults = {f"{HOST}/user_actions.json?username={u}&filter=4%2C5": json.dumps({"user_actions": []}).encode() for u in DEFAULT_WATCH}
+        with patch("sys.stdout", out3):
+            watch(list(DEFAULT_WATCH), store, opener=opener_for(defaults), sleep=lambda s: None)
+        if "既定に入れていない: LuisVilla・webmink・arandal" not in out3.getvalue():
+            bad.append("watch: 既定で回した日に、外した 3 人の理由を出さない")
         if "⚠ 決める側の新しい投稿 1 本" not in out2.getvalue() or "Not nick" in out2.getvalue():
             bad.append("watch: 新しい投稿を 1 本だけ名指ししない (他人の投稿を数えた、または見落とした)")
-    own = [b for b in bad if not b.startswith("doctest ")]  # 下の 10 の照らし (doctest の失敗は doctest の数で数える)
-    print(f"discourse self-test: {tested.attempted - tested.failed + 10 - len(own)} passed" + (f" / failed: {bad}" if bad else ""))
+    own = [b for b in bad if not b.startswith("doctest ")]  # 下の 11 の照らし (doctest の失敗は doctest の数で数える)
+    print(f"discourse self-test: {tested.attempted - tested.failed + 11 - len(own)} passed" + (f" / failed: {bad}" if bad else ""))
     return 1 if bad else 0
 
 

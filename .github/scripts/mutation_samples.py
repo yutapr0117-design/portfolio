@@ -101,6 +101,13 @@ _MUTATIONS_TAIL += [{
     "find": "    if len(stream) > limit:\n",
     "replace": "    if False:\n",
     "check": CHECK,
+}, {
+    "name": "Check 489: discourse_posts.fetch の JSON の raw と /raw の応答の照らしを外す —— 取り違えた投稿や、2 本の取得のあいだに"
+            "直された投稿を、頭の行と本文が別の版のまま写す (2026-12-23・採掘が本物の 318/2 で 1,519 byte の一致を見た照らし)",
+    "file": ROOT / ".github" / "scripts" / "discourse_posts.py",
+    "find": "            if \"raw\" in json.loads(data) and json.loads(data)[\"raw\"].encode(\"utf-8\") != raw:\n",
+    "replace": "            if False:\n",
+    "check": CHECK,
 }]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"

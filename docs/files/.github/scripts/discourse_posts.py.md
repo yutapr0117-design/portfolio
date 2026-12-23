@@ -15,7 +15,9 @@ OSI の Discourse（discuss.opensource.org）の投稿を扱う手回しの道�
 2. `round --slug … --position … --what … --why … --row … <topic>/<post> …`: 手元の写しから `LICENSES/rounds/<YYYY-MM>-osi-discourse-<slug>-observed.txt` と mirror を作り、在庫表の 1 行を足し、`git add` と `sync_stated_counts.py --apply` まで回す。`add_round.py` と同じ一式で、`--dry-run` は何も書かない。
 3. `watch [user,…]`: `user_actions.json?username=U&filter=4,5` の 1 ページ目だけを読み、利用者ごとの最新の投稿の時刻・topic・題を出す。`users-baseline.json` より新しい投稿は先頭に名指しで出す。本文は取らない。
 
-受領文の頭は Source・Retrieved・Retrieved-UTC・Raw-SHA256・Messages・Senders・Per-post-header・Position。`----- begin verbatim -----` の下は投稿ごとに、`----- post <topic>/<post> -----`、From・Date・Topic・URL の 4 行（JSON の値の写し）、空行、`/raw` の応答を byte のまま、改行 1 つ、の順に並ぶ。`round_problems` は各投稿の raw を取り出し、頭の Raw-SHA256 と照らす。
+受領文の頭は Source・Retrieved・Retrieved-UTC・Raw-SHA256・Messages・Senders・Per-post-header・Position。`----- begin verbatim -----` の下は投稿ごとに、`----- post <topic>/<post> -----`、頭の行、空行、`/raw` の応答を byte のまま、改行 1 つ、の順に並ぶ。頭の行は次の順で、どれも JSON の値の写し: From（username と name）・Date（created_at）・Version（version と updated_at）・Role（staff / moderator / admin のうち真のもの。無ければ行を書かない）・In-reply-to（reply_to_post_number。無ければ行を書かない）・Topic（`/t/<topic>.json` の title）・URL（post_url の前に HOST）。`round_problems` は各投稿の raw を取り出し、頭の Raw-SHA256 と照らす。
+
+**本物で確かめた事実（採掘・2026-12-23・318/2）**: by_number の JSON は `topic_title` を持たない（None）。題は `/t/<id>.json` の title から取る（topic ごとに 1 回。`<topic>.topic.json` と `.topic.retrieved` に置く。題を取るだけなら 20 本の上限で止めない）。JSON の `raw` は `/raw` の応答と byte で同じなので、fetch はこの一致を照らし、違えば写さない。`version` が 2 以上の投稿は、`/raw` が最新の版を返すので、取った日の文が created_at の日の文ではない（round が注を出す）。Role は B14 の読み（事務局として書いたか）のために置く。
 
 ## Why
 
@@ -29,8 +31,8 @@ OSI の Discourse（discuss.opensource.org）の投稿を扱う手回しの道�
 - 受領文は `newline=""` で書く。raw の CRLF と末尾の改行の有無は byte のまま残る。読む側も `newline=""` で読まないと、CRLF が LF に替わって Raw-SHA256 と合わなくなる（doctest に対照がある）。
 - `load_post` は、写しの sha256 が `.retrieved` と違えば止まる（取得の後の手直しを受領文にしない）。
 - `discourse_own_text` は `[quote=…]…[/quote]`（入れ子も）と `>` の引用行を外す。`census` の `own_text` の Discourse 版。
-- 見張りの既定は採掘が directory から拾った決める側の username 12 人。user_actions が 404 を返す利用者（LuisVilla・webmink・arandal。profile が隠れている）は毎日「取れない」を出すだけなので、既定に入れていない。
-- `--self-test`（Check 489 の表の行）は、偽の応答と一時の dir で次を確かめる: 別の投稿を返した JSON を写さないこと、間隔、429 で止まること、受領文の照合、quote の剥がし、取得の後の手直しを止めること、見張りの初回の baseline・404・他人の投稿を数えないこと、topic を丸ごと取って小さな操作の記録を外すこと。doctest は Check 512 も回す。
+- 見張りの既定は採掘が directory から拾った決める側の username 12 人（Vidal 氏の nick・現委員長の McCoy_Smith・Chestek 氏の pchestek を含む）。user_actions が 404 を返す利用者（`HIDDEN_PROFILES`: LuisVilla・webmink・arandal。profile が隠れている）は毎日「取れない」を出すだけなので、既定に入れていない。既定で回した日は、その理由を出力の末尾に 1 行出す（統合の依頼: 後で「なぜ見ていない」と聞かれる）。
+- `--self-test`（Check 489 の表の行）は、偽の応答と一時の dir で次を確かめる: 別の投稿を返した JSON を写さないこと、間隔、429 で止まること、受領文の照合、quote の剥がし、取得の後の手直しを止めること、見張りの初回の baseline・404・他人の投稿を数えないこと、topic を丸ごと取って小さな操作の記録を外すこと、raw の合わない JSON を写さないこと、題・版・URL・Role の行、既定で回した日に外した 3 人の理由を出すこと。doctest は Check 512 も回す。
 
 ## Constraints
 
