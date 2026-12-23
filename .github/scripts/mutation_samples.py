@@ -164,6 +164,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 470d の §N.M の数えが 2 桁の §1.M (採掘の節) を外さない形 —— 線を 1 にした宣言の無い面の ADVISORY が §1.46 だけを"
+            "引く冊を名指す (2026-12-23・機械層 b4c023・採掘の注)。489 が回す宣言の境の自己検査の数えの doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
+    "find": "if part1 is None or a != \"1\" or int(b) <= part1)",
+    "replace": "if True)",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: 470d の宣言の無い面の ADVISORY が名に版を持つ冊を外さない形 —— 版の名でその版の番号を名乗る冊 (ACD-1.4.clause-reference など) "
             "まで「宣言が無い」と名指し、候補が理由の表の外で膨らむ (2026-12-23・議題 148・機械層 b4c023)。489 が回す宣言の境の自己検査の「版を名に持つ面」が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",

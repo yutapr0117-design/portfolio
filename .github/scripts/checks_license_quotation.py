@@ -98,7 +98,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        470c 323 件・506 30 件で緑)。残る 2 冊 (jurisdictions・comparison) は 1.0 と 1.4 の番号が混ざり、面に入れるかは議題 43 で決める。
        **宣言の無い面 (ADVISORY・2026-12-23・議題 148)**: 逆側は面を外し 508 は宣言の在る冊しか見ないので、面に在り §N.M を線 (1・ドシエ) 以上引くのに
        clause-numbers を宣言しない冊 (名に版を持つ ACD-1.N.* と理由の表 _UNDECLARED_FACE_REASONS470D を除く) を名指す。§1.NNN (採掘の節) と
-       §N.M.K は条と数えない (section_refs_470d・逆側も同じ数え)。理由の表はドシエの群 2 (BOTTLENECKS の 7 冊・版をまたぐ記録) を持ち、導入の日に
+       §N.M.K と、どの版の §1 の最大より大きい §1.M (2 桁の採掘の節) は条と数えない (section_refs_470d・逆側も同じ数え)。理由の表はドシエの群 2 (BOTTLENECKS の 7 冊・版をまたぐ記録) を持ち、導入の日に
        名指すのは群 3 (議題 146 の A) の 9 冊。BLOCKING にするかは出す版を替えた日の後の別の議題。
 
   505. **委員長でなかった時期の発言者を「委員長」「chair」と書かないこと** (BLOCKING・2026-11-25・議題 33):

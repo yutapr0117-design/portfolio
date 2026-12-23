@@ -45,7 +45,7 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 切り出した時点では、470d・506 の出力は前後で同一だった。今回の変更は、出典の文字列を発見しても HTTP(S) のホストが無い場合などを成功扱いしない。自己対照は現行資料の結果（ADVISORYを含む）を旧判定と比較し、実資料には書き込まない。
 切り出した時点では、470d・470d (ADVISORY)・506・506 (ADVISORY) の出力の行は分ける前後で同一だった（2026-11-30）。その後の同日の修正は、別見出しの出典を借りる誤成功を止める。修正時の実資料38冊・引用66件は、両ADVISORYを含む結果の全体が旧実装と一致した。段落の境界を変えるときは30対照と、実際の検査結果を確認する。
 
-2026-12-23（議題 148）: 470d に ADVISORY「宣言の無い面」と `section_refs_470d`（§N.M の数え・§1.NNN と §N.M.K を数えない）を足した。線は `UNDECLARED_FACE_LINE470D` = 1（ドシエの判断・A の SUBMISSION-MATERIALS-DECIDERS は 6 か所で 10 に届かなかった）。理由の表 `_UNDECLARED_FACE_REASONS470D` はドシエの群 2（BOTTLENECKS の 7 冊）を持ち、群 1（名に版を持つ記録）は名の型で外れ、群 3（A の 9 冊）は入れない。逆側の ADVISORY も同じ数えに替えた（数えは減るだけで、いまの候補 0 は変わらない）。`declaration_boundary_selftest_errors` に 7 例（宣言なし・宣言あり・版の名・理由の表・§1.NNN だけ・1 件・0 件）と数えの doctest を足した（489 で回る）。
+2026-12-23（議題 148）: 470d に ADVISORY「宣言の無い面」と `section_refs_470d`（§N.M の数え・§1.NNN と §N.M.K を数えない）を足した。2 桁の §1.46 の形（採掘の節）は、`part1_max_470d` がどの版の本文（`ACD-1.*.txt`・草案も）から読む §1 の最大より大きければ外す（本文が読めなければ何も外さない）。線は `UNDECLARED_FACE_LINE470D` = 1（ドシエの判断・A の SUBMISSION-MATERIALS-DECIDERS は 6 か所で 10 に届かなかった）。理由の表 `_UNDECLARED_FACE_REASONS470D` はドシエの群 2（BOTTLENECKS の 7 冊）を持ち、群 1（名に版を持つ記録）は名の型で外れ、群 3（A の 9 冊）は入れない。逆側の ADVISORY も同じ数えに替えた（数えは減るだけで、いまの候補 0 は変わらない）。`declaration_boundary_selftest_errors` に 7 例（宣言なし・宣言あり・版の名・理由の表・§1.NNN だけ・1 件・0 件）と数えの doctest を足した（489 で回る）。
 
 ## Audience-specific notes
 
