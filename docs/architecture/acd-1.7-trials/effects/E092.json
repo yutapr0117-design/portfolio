@@ -1,0 +1,10 @@
+{
+  "id": "E092",
+  "section": "8.2",
+  "question": "法が要求する協力と任意の加勢を区別する",
+  "scenario": "法令に従う証言と、任意での請求支援を別々に当てる。",
+  "expect": "法定の要求がある場合の除外を維持する。任意での協力に例外を取り違えない。",
+  "retain": "other than as the law requires, authorising or assisting",
+  "variant": "except as required by law, authorising or assisting",
+  "fault": "only as the law requires, authorising or assisting"
+}
