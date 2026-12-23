@@ -330,3 +330,49 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 **この節が establish しないこと。** EF の一連の提出が AI で作られたこと（Vidal 氏は *possibly* と書いた）。moderation で留めた通が後でリストへ出るか。EF-Nitrogen と PMP-SBsSL の審査の帰結。Vidal 氏がオーナーに返信するか、その中身。
 
 **反映**: B14（事務局が一連の提出を moderation で留めた・委員の「human in the loop が無いかもしれない」と議論の後回し —— ドシエへ。統合の日次の便でドシエに頼みが出ている）/ against（不利な事実の候補: 決める側が「AI が作ったかもしれない一連の提出」を留め、人がいないかもしれないとして議論を後回しにした。逆側 1 の Phipps 氏の順と分岐 B の向きの違いも —— ドシエへ）/ 入口（指摘にはスレッドでオーナーが自分の言葉で答える、の想定問答 —— ドシエへ）。本文へは なし（条文に当たる新しい論点は無い）。
+
+## 1.585 決める側が「license-review の前に license-discuss へ」と言った 15 通の物差し —— 日数を挙げたのは 1 通（Chestek 氏 2026-01-23 の 30 日）で、6 通は議論の中身（熟した・合意・より多様な議論・作り直し）を挙げた。discuss で反応が無いまま review へ移って承認された先例は MPL 2.0 で、委員会は MIT-0 の承認の理由に「どちらのリストでも実質的な異議は出なかった」と書いた（2026-12-23）
+
+**問い**: §1.584 の逆側 1 は、Phipps 氏 2026-12-22 の「議論が適切な所まで達するまで review を試みない」を字のとおり読むと、返信 0 の discuss は達していない、と書いた。この物差しは決める側の運用か、1 人の勧めか。`REVISION-PROTOCOL.md` §3.6 の 6b が置く「少なくとも 30 日」（§1.206）とどちらが多いか。
+
+**方法**: census（`census_decision_statements.py`・全 508 か月・決める側の名簿）の、引用でない本人の文を文ごとに割り、*license-discuss*（綴りの揺れを含む）と、順・時・成熟の語（*first・before・prior to・until・days・weeks・withdraw・instead・ready・mature・consensus・feedback* など）の両方を含む文を拾った。62 通が当たった。62 通を手で分け、「licence や主題を review でなく discuss へ・review の前に discuss へ」と勧めた通を 15 通と数えた。残り 47 通は、discuss の運用や歴史の話、挨拶、2008 年より前の discuss が審査の場だった頃の通などである。型で拾った下限で、*discussion list* と書いて名を書かない通の一部は落ちうる。別に、送り手を問わず *license-discuss* と沈黙の語（*no response・no discussion・no one* など）を同じ文に持つ通を拾い（26 通）、discuss で反応が無かった後に review へ出た先例を探した。新しく置いた受領文は 3 本で（MPL 2 の Villa 氏 2 通・Fogel 氏 1 通）、ほかは既存の受領文の行を引く。
+
+**15 通を物差しで分けた**:
+
+| 物差し | 通 | 誰・いつ・何に |
+| :-- | --: | :-- |
+| 日数 | 1 | Chestek 氏 2026-01-23（Project Tick）[*"I suggest allowing at least 30 days for feedback on license-discuss before submitting to license-review."*](rounds/2026-01-license-review-project-tick-v2-chestek-30-days-hard-no-observed.txt#L22-L23) |
+| 議論の中身（熟す・合意・作り直し・多様な議論） | 6 | 理事会の手続きの案 2019-05-24（Chestek 氏が出した・moderator が十分に作られていないと見た提出は discuss へ移す）、Chestek 氏 2019-05-27（MCopdl・考えが受け入れられるかの反応を discuss で得る）、委員会 2019-06-27（CAL・[*"the license review committee recommends eliciting additional, more diverse discussion on these points on the license-discuss list prior to its resubmission."*](rounds/2019-04-license-review-cal-approval-observed-18of61.txt#L674-L677)）、Simmons 氏 2020-12-28（OIL・[*"Given the discussion here suggests we're a long way from consensus, you may find the License Discuss list to be a more appropriate forum."*](rounds/2020-12-license-review-oin-v2-simmons-license-discuss-more-appropriate-observed.txt#L36-L37)）、Chestek 氏 2022-07-06（Open Logistics・[*"to iterate on the license before formally submitting it."*](rounds/2022-04-license-review-open-logistics-license-observed-3of15.txt#L48-L49)）、Phipps 氏 2026-12-22（EF-Nitrogen・§1.584） |
+| 主題の場（新しい・広い・OSD そのもの） | 4 | Kuhn 氏 2018-10-17（SSPL・copyleft の広げ方の議論を discuss へ）、Rosen 氏 2019-02-17（サーバの事業モデルの広い要件）、Smith 氏 2019-12-11（COSL・OSD 5 と 6 に異論があるならその議論）、Chestek 氏 2026-03-15（AI-MIT・考えの新しさ） |
+| 順だけ（物差しを言わない） | 3 | Perens 氏 2018-10-24（SSPL）、Chestek 氏 2026-01-21（Project Tick）、Berkus 氏 2026-02-12 |
+| 法律家が先 | 1 | Brasseur 氏 2020-10-20（discuss へ移す前に、起草に慣れた法律家に見てもらう） |
+
+時期: 2018 年 2 通、2019 年 5 通、2020 年 2 通、2022 年 1 通、2026 年 5 通。`license-review` が始まった 2007-12 から 2017 年までは、この型では 0 通である。
+
+**手続きの文と運用**:
+- 2019-05-24 の理事会の案は、discuss での合意が review での合意を約束しないと書いた —— [*"Note that agreement on license-discuss does not guarantee agreement on license-review, as the audiences differ."*](rounds/2019-05-license-lists-review-process-cited-observed-1of2.txt#L54-L56)。
+- 審査中に同じ文を discuss で論じ始めると、取り下げと扱われた例がある（Chestek 氏 2019-05-29・MCopdl・[*"Since you started a discussion about this license on license-discuss, we are going to assume that you have withdrawn the submission from the OSI's consideration for now."*](rounds/2019-05-license-review-master-console-withdrawn-observed-2of2.txt#L431-L434)）。
+- 委員長は discuss の議論を、期日を切って review の勧めへつないだ（Smith 氏 2026-08-27・ModelGo・[*"For the commenters on license-discuss: Please give any final thoughts on these licenses before September 17 2026 so a recommendation can be provided to the Board at our September meeting."*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L70-L72)）。「熟した」は、ここでは委員長が日付で閉じている。
+
+**discuss で反応が無いまま review へ移った先例 —— MPL 2.0**:
+- Villa 氏（Mozilla の側）は 2010-10-21、Alpha 3 の早期の非公式な審査を `license-review` に求め、前の版について [*"submission of Alpha 2 to license-discuss created no discussion there"*](rounds/2010-10-license-review-mpl2-alpha3-villa-discuss-no-discussion-early-review-observed.txt#L86-L87) と書いた。
+- 2010-11-18 にも [*"have notified license-discuss and the board of all previous drafts since then, but no one from OSI or OSI's community has said"*](rounds/2010-11-license-review-mpl2-alpha3-villa-no-one-said-osd-compliant-observed.txt#L56-L58) と書き、OSD の適否の反応を求めた。
+- 早期の審査のスレッドでは、Berkus 氏が変更の要約を求め、Villa 氏が redline を添えた（`review-readings-6.md` の §1.472 の表）。MPL 2.0 は 2012-01 に承認された —— [*"And the OSI has approved MPL 2.0 as an open source license:"*](rounds/2012-01-license-review-mpl2-fogel-osi-approved-mpl-2-0-observed.txt#L28-L28)（Fogel 氏 2012-01-03）。
+
+**沈黙を理由の側に書いた委員会の文 —— MIT-0**: 委員会の勧め（Chestek 氏 2020-08-04・委員長）は、[*"The license was discussed on both the License-Discuss list and the License-Review list and no one raised a substantive objection to its approval."*](rounds/2020-08-04-license-review-mit0-committee-rationale-observed.txt#L48-L50) と書いた（この文は `objection-map-reasoning.md` が 0BSD と並べて既に引いている）。
+
+**読み。**
+- (Phipps 氏の物差しの位置) 「議論の中身」は 15 通のうち 6 通で、最も多い。日数は 1 通である。§1.584 の逆側 1 の読み（返信 0 は熟していない）は、Phipps 氏 1 人の勧めではなく、2019 年からの委員長・委員会の文と同じ線に在る。
+- (ACD に当てると) 6b の「少なくとも 30 日」は 15 通の物差しの少数側で、日数を満たしても中身の物差しは残る。ACD の 1.0 は discuss に置かれて返信が無く、出す版 1.4 は list に一度も出ていない（`against-2.md` #331）。
+- (有利な側) 中身の物差しを挙げた 6 通のうち、個別の提出への 5 通は、どれも提出に問題が指摘された後の勧めである —— CAL は委員会が論点の議論が多様な視点から足りていないと書いた勧めの中で、OIL は合意から遠い議論の後、Open Logistics と MCopdl は審査で指摘が出た後（MCopdl は Fontana 氏らの通の後）、Phipps 氏は指摘に答えない提出者へ。残る 1 通は 2019 年の理事会の手続きの案で、個別の提出への文ではない。指摘の無い提出に「discuss で熟すまで待て」と言った通は、この 15 通に無い。MPL 2.0 は discuss で反応が無いまま review へ移り、review のスレッドで議論が生まれて承認された。MIT-0 は、異議が出なかったことを承認の理由の側に書かれた。
+
+**逆側（同じ重さで）。**
+1. MPL は承認済みの MPL 1.1 の改訂で、Mozilla が出し、法律の部門と外部の弁護士に相談したと提出に書いた（同じ受領文）。ACD は新しいライセンスで、法律家は読んでおらず、使う人は 1 件である。MPL の先例は、反応の無い discuss の後に review へ移ることが咎められなかった例であって、新しいライセンスに同じ扱いがあることを示さない。
+2. MIT-0 は MIT の 1 文を消しただけの文で、0BSD という同じ変更の承認済みの先例を持っていた。「異議が出なかった」が理由の側に立ったのは、この近さと組である。
+3. 2026 年の 5 通は Chestek 氏 3 通・Berkus 氏・Phipps 氏の文で、discuss を先に、の勧めは 2026 年に増えている（5 通は 2019 年と並ぶ最多）。審査の場の運用が、いま discuss を前に置く向きに動いている読みが立つ。
+4. 中身の物差しの 6 通が「指摘の後」だったことは、指摘の無い提出に同じ物差しが当たらないことを意味しない。ACD が review へ出て指摘を受ければ、その時点でこの 6 通の型に入る。
+5. 数は型で拾った下限で、時期の数は通の数であって運用の強さではない。
+
+**この節が establish しないこと。** 決める側が、返信の無い discuss の後の review の提出をどう扱うか（直接の文は MPL の 1 例で、新しいライセンスの例は無い）。2008〜2017 年に discuss を先にの勧めが本当に無かったか（型の外の言い方を数えていない）。
+
+**反映**: B14 と入口（discuss を先にの勧めは 2026 年に増えている・中身の物差しが多数で日数は 1 通 —— ドシエへ）/ against（逆側 3 と、6b の 30 日が少数側の物差しであること。§1.584 の反映でドシエが against-2 に足す行と組で —— ドシエへ）。本文へは なし。

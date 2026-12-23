@@ -1,0 +1,39 @@
+Source: OSI license-review public archive, 2012-January.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2012-January.txt=2026-10-24T12:25:48Z
+Messages: 1 selected from 5 subject-filter matches.
+Subject-filter: literal "MPL 2.0 released"
+Selected-subjects: ["MPL 2.0 released, approved as an open source license by OSI."]
+Senders: Karl Fogel
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From kfogel at red-bean.com  Tue Jan  3 20:09:34 2012
+From: kfogel at red-bean.com (Karl Fogel)
+Date: Tue, 03 Jan 2012 15:09:34 -0500
+Subject: [License-review] MPL 2.0 released,
+	approved as an open source license by OSI.
+Message-ID: <877h18wnsx.fsf@kwarm.red-bean.com>
+
+In case anyone didn't see it this morning:
+
+The Mozilla Corporation has announced the Mozilla Public License 2.0:
+
+  http://mpl.mozilla.org/2012/01/03/announcing-mpl-2-0/
+
+Full license text is here:
+
+  http://www.mozilla.org/MPL/2.0/
+
+And the OSI has approved MPL 2.0 as an open source license:
+
+  http://www.opensource.org/licenses/MPL-2.0
+
+Congratulations to Mozilla and to Luis for what I know was a long and
+careful process -- and thanks to everyone here for taking the time to
+review the new license so thoroughly.
+
+Best,
+-Karl
+
+
