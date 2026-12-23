@@ -1,4 +1,4 @@
-"""checks_license_provenance.py — 来歴の開示の Check 群 (473 / 473b / 473c / 473d)
+"""checks_license_provenance.py — 来歴の開示の Check 群 (473 / 473b / 473c / 473d / 473e)
 
 2026-11-08 に checks_license_submission.py から切り出した。Check の監査で 473 / 473b を強めた結果、
 元の file が 914 行になり Check 52 の advisory 900 を超えた。来歴の開示 (誰が起草し、誰が方向を
@@ -23,6 +23,11 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
   473d. **法令の写し (add_law_snapshot.py) の本文が、ヘッダの Body-SHA256 と一致すること** (BLOCKING): rounds/ は
        本文を直さない場所で、写しの sha256 をヘッダに書いて置く (2026-11-20〜・5 人の分担で法令の一次資料を読む)。
        本文を後から直すと、§18 の行が引いた逐語がいつの文かを確かめられなくなる。直すなら新しい日付の写しを置く。
+  473e. **Discourse の受領文 (discourse_posts.py round) の各投稿の本文が、ヘッダの Raw-SHA256 と一致すること** (BLOCKING):
+       OSI の Discourse の投稿は、/raw の応答を byte のまま受領文に置き、投稿ごとの sha256 をヘッダに書く (2026-12-23〜)。
+       置いた後に本文を直すと、決める側の発言の逐語がいつの文かを確かめられなくなる (Discourse の投稿は後から直せる・版 2 以上
+       がある)。受領文は名の型 (`*-osi-discourse-*-observed.txt`) と頭の `Source: OSI Discourse forum` の和で拾い、改行を
+       byte のまま読む (newline="")。直すなら取り直して新しい受領文を置く。
 """
 import re
 
@@ -71,6 +76,54 @@ def law_snapshot_selftest_errors() -> list[str]:
         if not passed:
             problems.append(f"snapshot integrity self-test {name}: {result}")
     return problems
+
+
+DISCOURSE_SOURCE = "Source: OSI Discourse forum (discuss.opensource.org)"
+
+
+def read_round(path) -> str:
+    """受領文を byte のまま読む (newline="")。既定の読みは CRLF を LF に替えるので、raw の sha256 が合わなくなる。"""
+    with open(path, encoding="utf-8", newline="") as handle:
+        return handle.read()
+
+
+def discourse_round_problems(rounds) -> tuple[int, list[str]]:
+    """Discourse の受領文の数と、Raw-SHA256 に合わない投稿。名の型と頭の Source の和で拾う (名を替えた受領文も外さない)。"""
+    from discourse_posts import round_problems
+    found = set(rounds.glob("*-osi-discourse-*-observed.txt"))
+    for path in rounds.glob("*.txt"):
+        with open(path, encoding="utf-8", errors="replace", newline="") as handle:
+            if handle.read(len(DISCOURSE_SOURCE)) == DISCOURSE_SOURCE:
+                found.add(path)
+    problems = []
+    for path in sorted(found):
+        problems.extend(f"{path.name}: {issue}" for issue in round_problems(read_round(path)))
+    return len(found), problems
+
+
+def discourse_round_selftest_errors() -> list[str]:
+    """本物の round_text で作った受領文を一時の rounds/ に置き、CRLF・名を替えた受領文・書き換えを照らす。"""
+    import hashlib
+    import tempfile
+    from pathlib import Path
+    from discourse_posts import round_text
+    meta = {"username": "u", "name": "U", "created_at": "2025-12-10T00:00:00Z", "post_url": "/t/t/1/2", "version": 2,
+            "updated_at": "2025-12-11T00:00:00Z", "reply_to_post_number": 1}
+    raw = b"Line one\r\nLine two\r\n"
+    got = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(raw).hexdigest(), "topic_title": "T"}
+    text = round_text([(1, 2, raw, meta, got)], "Observed.", "2026-12-23")
+    bad = []
+    with tempfile.TemporaryDirectory() as tmp:
+        rounds = Path(tmp)
+        (rounds / "2026-12-osi-discourse-sample-observed.txt").write_bytes(text.encode("utf-8"))
+        (rounds / "2026-12-other-observed.txt").write_bytes(b"Source: a mailing list\nBody.\n")
+        if discourse_round_problems(rounds) != (1, []):
+            bad.append(f"Discourse の受領文の self-test: CRLF の本文を持つ正しい受領文に合わない {discourse_round_problems(rounds)}")
+        (rounds / "2026-12-renamed.txt").write_bytes(text.replace("Line two", "Line 2").encode("utf-8"))
+        count, problems = discourse_round_problems(rounds)
+        if count != 2 or [p.split(":", 1)[0] for p in problems] != ["2026-12-renamed.txt"]:
+            bad.append(f"Discourse の受領文の self-test: 名を替えて書き換えた受領文を拾わない ({count}, {problems})")
+    return bad
 
 
 def correction_units(text: str) -> list[str]:
@@ -389,6 +442,20 @@ def run(ctx):
         f"Check 473d: 法令の写し {_law473d} 本の本文が、ヘッダの Body-SHA256 と一致",
         (f"Check 473d: {_bad473d}。rounds/ の写しは本文を直さない (rounds/README.md)。§18 の行が引いた逐語がいつの文かを"
          "確かめられなくなるので、直すなら取り直して新しい日付の写しを add_law_snapshot.py で置く"),
+        blocking=True,
+    )
+
+    # ── 473e: Discourse の受領文の各投稿の本文が、ヘッダの Raw-SHA256 と一致すること (2026-12-23) ──────────────
+    #   0 本で緑にしない (2026-12-23 に採掘の 12 本が入ってから足した・rounds/ は受領文を消さない)。名の型が替わって 0 本に
+    #   見えるのは、Check が黙ったのであって受領文が無いのではない
+    _n473e, _bad473e = discourse_round_problems(ROOT / "LICENSES" / "rounds")
+    _bad473e = discourse_round_selftest_errors() + _bad473e + ([] if _n473e else ["Discourse の受領文が 1 本も見つからない"])
+    check(
+        not _bad473e,
+        f"Check 473e: Discourse の受領文 {_n473e} 本の各投稿の本文が、ヘッダの Raw-SHA256 と一致",
+        (f"Check 473e: {_bad473e}。rounds/ の受領文は本文を直さない (rounds/README.md)。Discourse の投稿は後から直せるので、"
+         "置いた本文が取得の時点の byte でなくなると、決める側の逐語がいつの文かを確かめられない。直すなら "
+         "discourse_posts.py fetch --refetch で取り直し、round で新しい受領文を置く"),
         blocking=True,
     )
 

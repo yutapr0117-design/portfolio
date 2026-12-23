@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_provenance.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/ACD-1.0.submission.md §E.1
 ---
 
@@ -52,3 +52,5 @@ Check 473b は、主要4面に目的の出所が在ることに加え、旧 `Pro
 
 ### For third parties (監査 / 採用 / 研究)
 - AI 起草の開示が、人間の関与を過小にも過大にも述べないことの機械強制
+
+- 2026-12-23: **Check 473e（BLOCKING）** を足した。Discourse の受領文（`discourse_posts.py round` が置く）の各投稿の本文が、ヘッダの Raw-SHA256 と一致することを見る。受領文は名の型（`*-osi-discourse-*-observed.txt`）と、頭の `Source: OSI Discourse forum` の和で拾う。読みは `read_round`（newline=""）で、既定の読みだと CRLF が LF に替わって合わなくなる。0 本なら RED。自己検査（`discourse_round_selftest_errors`）は、本物の `round_text` で作った CRLF の受領文と、名を替えて書き換えた受領文を一時の rounds/ に置く。改行の読み・頭の Source での拾い・round_problems の当てを外す mutation を 3 本登録した。

@@ -142,6 +142,23 @@ _MUTATIONS_TAIL.append({
     "replace": "| §10.2 of ACD-1.4: *\"This Dedication impo",
     "check": CHECK,  # 議題 83 (2026-12-05) から BLOCKING (最初に読む冊)
 })
+_MUTATIONS_TAIL += [
+    {"name": "Check 473e: Discourse の受領文を既定の改行の読み (newline の指定なし) で読む —— CRLF を LF に替え、正しい受領文の raw の sha256 が合わなくなる (2026-12-23・機械層)。473e の自己検査の CRLF の受領文で鳴る",
+     "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
+     "find": '    with open(path, encoding="utf-8", newline="") as handle:\n        return handle.read()',
+     "replace": '    with open(path, encoding="utf-8") as handle:\n        return handle.read()',
+     "check": CHECK},
+    {"name": "Check 473e: Discourse の受領文を名の型だけで拾い、頭の Source で拾わない —— 名を替えた受領文の書き換えを照らさない (2026-12-23・機械層)。473e の自己検査の名を替えた受領文で鳴る",
+     "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
+     "find": '            if handle.read(len(DISCOURSE_SOURCE)) == DISCOURSE_SOURCE:\n                found.add(path)',
+     "replace": '            if False:\n                found.add(path)',
+     "check": CHECK},
+    {"name": "Check 473e: 拾った Discourse の受領文に round_problems を当てない —— 置いた後に直した投稿の本文を通す (2026-12-23・機械層)。473e の自己検査の書き換えた受領文で鳴る",
+     "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
+     "find": '        problems.extend(f"{path.name}: {issue}" for issue in round_problems(read_round(path)))',
+     "replace": '        problems.extend([])',
+     "check": CHECK},
+]
 _MUTATIONS_TAIL.append({
     "name": "Check 489: 確定の道具が 2 つ目の差の一覧を付録へ写さない形へ —— 1.0 からの差の別 file (議題 80) が確定の日に作業中の一覧のまま残り、"
             "凍結した版の記録から落ちる (2026-12-04・議題 80 の条件)",
