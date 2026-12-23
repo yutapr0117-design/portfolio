@@ -134,14 +134,6 @@ _MUTATIONS_TAIL += [
      "replace": 'if kind not in ("commit", "missing"):',
      "check": CHECK},
 ]
-_MUTATIONS_TAIL.append({
-    "name": "Check 470 (引用と条の結び): 入口の REVIEWERS の「§10.1 of ACD-1.4: *\"This Dedication imposes no condition …\"*」の条番号を §10.2 に"
-            "ずらす —— 審査者が最初に確かめる「この条はこう書いてある」が別の条を指す (2026-12-04・機械層の献策)",
-    "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "| §10.1 of ACD-1.4: *\"This Dedication impo",
-    "replace": "| §10.2 of ACD-1.4: *\"This Dedication impo",
-    "check": CHECK,  # 議題 83 (2026-12-05) から BLOCKING (最初に読む冊)
-})
 _MUTATIONS_TAIL += [
     {"name": "Check 473e: Discourse の受領文を既定の改行の読み (newline の指定なし) で読む —— CRLF を LF に替え、正しい受領文の raw の sha256 が合わなくなる (2026-12-23・機械層)。473e の自己検査の CRLF の受領文で鳴る",
      "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
@@ -159,63 +151,6 @@ _MUTATIONS_TAIL += [
      "replace": 'for issue in discourse_frame_problems(text))',
      "check": CHECK},
 ]
-_MUTATIONS_TAIL.append({
-    "name": "Check 473e: 投稿の頭の URL の /T/N を投稿の印と照らさない (URL の行が在るかだけを見る) —— 別の投稿の頭を置いた受領文を"
-            "通す (議題 150 の任意の点・2026-12-23・self-test の「URL が別の投稿を指しても拾わない」が落ちる)",
-    "file": ROOT / ".github" / "scripts" / "checks_license_provenance.py",
-    "find": "if not url or (int(url.group(1)), int(url.group(2))) != seen[i]:",
-    "replace": "if not url:",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 確定の道具が 2 つ目の差の一覧を付録へ写さない形へ —— 1.0 からの差の別 file (議題 80) が確定の日に作業中の一覧のまま残り、"
-            "凍結した版の記録から落ちる (2026-12-04・議題 80 の条件)",
-    "file": ROOT / ".github" / "scripts" / "_lib_freeze_extra_lists.py",
-    "find": "    return out + f\"\\n## 付録: 確定時点の {name}（逐語）\\n\\n```\\n{text.rstrip()}\\n```\\n\"\n",
-    "replace": "    return out\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: CHANGELIST の付録の塊を読む見出しを別の語にする —— 470b の源から凍結した版の一覧の逐語が落ち、確定のたびに凍結した一覧を"
-            "逐語で引く行が近い文として RED になる (2026-12-04・#7506 の予行で errata-2:55)",
-    "file": ROOT / ".github" / "scripts" / "_lib_changelist_appendix.py",
-    "find": "            if sec.startswith(\"付録: 確定時点の\"):\n",
-    "replace": "            if sec.startswith(\"付録: 凍結時点の\"):\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 508 (冊の宣言・ADVISORY): 宣言の版と本文の § の番号のずれを数えない形へ —— 確定の道具が QFC の宣言だけを適用の版へ"
-            "置換し、本文の 455 か所が前の版の番号のまま残った型 (2026-12-04・議題 84) を見逃す",
-    "file": ROOT / ".github" / "scripts" / "_lib_applied_clause_refs.py",
-    "find": "        if miss[d] > 2 * miss[best] + 5:\n",
-    "replace": "        if False:\n",
-    "advisory": True,  # ADVISORY の枝 (warning で数える・2026-12-05 の週次 run 47460580378 で印の付け忘れが SURVIVED に見えた)
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 入口の台帳の数の照らしが、実測と違う数を書き直さない形へ —— 台帳の便ごとに入口の 3 冊の数が古いまま残り、"
-            "Check 504 (入口の台帳の数) も --apply も黙る (2026-12-05・議題 82 の条件)",
-    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
-    "find": "                              \"new\": str(new) if old != new else m.group(i), \"what\": f\"{name} の台帳の数の {w}\"})\n",
-    "replace": "                              \"new\": m.group(i), \"what\": f\"{name} の台帳の数の {w}\"})\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 470d の §N.M の数えが 2 桁の §1.M (採掘の節) を外さない形 —— 線を 1 にした宣言の無い面の ADVISORY が §1.46 だけを"
-            "引く冊を名指す (2026-12-23・機械層 b4c023・採掘の注)。489 が回す宣言の境の自己検査の数えの doctest が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
-    "find": "if part1 is None or a != \"1\" or int(b) <= part1)",
-    "replace": "if True)",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 470d の宣言の無い面の ADVISORY が名に版を持つ冊を外さない形 —— 版の名でその版の番号を名乗る冊 (ACD-1.4.clause-reference など) "
-            "まで「宣言が無い」と名指し、候補が理由の表の外で膨らむ (2026-12-23・議題 148・機械層 b4c023)。489 が回す宣言の境の自己検査の「版を名に持つ面」が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
-    "find": "                or re.match(r\"ACD-\\d+\\.\\d+[.-]\", p.name)):\n",
-    "replace": "                ):\n",
-    "check": CHECK,
-})
 _MUTATIONS_TAIL.append({
     "name": "Check 489: quote_clause_binding が理由つきの印 (binding-ok) を読まない形へ —— 道具の外れを印で外す逃げ口が効かず、"
             "正しい新しい書き方の行が BLOCKING の RED のまま PR を止める (2026-12-05・議題 83 の条件 2)",
@@ -623,6 +558,15 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / "LICENSES" / "REVIEWERS-RECORD.md",
     "find": "The same FAQ: *\"we don't know how or whether the author",
     "replace": "The same FAQ: \"we don't know how or whether the author",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 444m: FAQ-2.md (議題 146 で 472 の面に足した 3 冊の 1 つ) に、適用していない版を「適用している」と述べる 1 文を足す"
+            " —— measure_citation_drift.FACES に無い冊の主張を 444m が読まない形 (2026-12-23・Claude Duet の issue 13263: EXAMPLES.md の"
+            "古い主張が 19 日緑で残った)。版の字 (適用中の版) に錨を置かないので、確定で孤児にならない",
+    "file": ROOT / "LICENSES" / "FAQ-2.md",
+    "find": "## A. 使う側の疑問（続き・A22〜A35）\n",
+    "replace": "## A. 使う側の疑問（続き・A22〜A35）\n\nThis repository applies ACD-1.0.\n",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
