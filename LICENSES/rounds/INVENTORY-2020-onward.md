@@ -615,3 +615,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12 | `license-review` | **観測（EF-Nitrogen 1.0 の提出と Chestek 氏の返信・2 通・2026-12-20〜21）** | `2026-12-license-review-ef-nitrogen-1-0-submission-chestek-archive-observed.txt` |
 | 2026-12 | `license-review` | **観測（MITNCR 1.0 の提出・1 通・2026-12-20）** | `2026-12-license-review-mitncr-1-0-submission-observed.txt` |
 | 2026-12 | `license-review` | **観測（MITNCR 1.0 の審査・3 通・2026-12-21・OSD 5 と取り下げ）** | `2026-12-license-review-mitncr-1-0-osd5-withdrawn-observed.txt` |
+| 2026-12 | `license-review` | **観測（EF-Nitrogen 1.0 の審査・Sado 氏・Vidal 氏・Smith 氏・3 通・2026-12-22）** | `2026-12-license-review-ef-nitrogen-1-0-dec-22-sado-vidal-smith-observed.txt` |
+| 2026-12 | `license-review` | **観測（EF-Nitrogen 1.0 の審査・Phipps 氏・Chestek 氏・2 通・2026-12-22）** | `2026-12-license-review-ef-nitrogen-1-0-dec-22-phipps-chestek-observed.txt` |
