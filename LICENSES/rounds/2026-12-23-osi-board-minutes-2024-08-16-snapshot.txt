@@ -1,0 +1,29 @@
+Source: https://opensource.org/meeting-minutes/2024-08-16
+        (OSI board minutes page: 2024-08-16; posted August 16, 2024 by Stefano Maffulli)
+Retrieved: 2026-10-17 08:56:35 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 184,051 bytes,
+        sha256 112ca3d27fdbe99a1fc0ffaf9d2d75266e7a1d7e442fabbdd0e19b8a929758ec. The byte copy is fetch/2026-10-17/minutes/minutes_2024-08-16.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-23 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+August 16, 2024
+-
+Stefano Maffulli
+2024-08-16
+Board members Justin Colannino Josh Berkus Carlo Piana Tracy Hinds  Gael Blondelle Pamela Chestek Thierry Carrez Anne-Marie Scott Sayeed Choudhury Catharina Maracke Chris Aniszczyk
+Guests Stefano Maffulli
+Regrets None
+Quorum reached at 08:02
+Catharina moves to approve last month’s minutes. Thierry seconds. All others approve.
+Stef briefly shares the monthly financial report. Reserves are healthy and there are no questions. Stefano provides an update on staffing for both the EU and US Policy workload.
+Thanks expressed by a number of the Board to all who have contributed to v0.0.9 of OSAID.
+Stef provides an overview of the path and process to be used to achieve the public release of OSAID between August and October. The Board discussed the information that it requires in order to approve the final release at the October Board meeting.
+The Board entered executive session at 09:10
+The Board left executive session at 10:00
+Vote was taken on W3C license as being the same license, with alternate copyright holders: Pam propose. Carlo seconded. No objections.
+Vote was taken on rejection of the Setup Tooling License. Pam proposed. Carlo seconded. No objections.
+There was a short discussion on code of conduct revision. A proposal will be brought to the September meeting for discussion.
+----- end extracted text -----
