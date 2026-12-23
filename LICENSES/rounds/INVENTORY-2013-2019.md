@@ -56,10 +56,12 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-03 | `license-review` | **観測（license-review 2017-03 の BSD + Patent から 1 通・Smith 氏 2017-03-24・Apache/Eclipse の型）** | `2017-03-license-review-bsd-patent-smith-apache-eclipse-model-observed.txt` |
 | 2017-03 | `license-review` | **観測（BSD+Patent から Rosen 氏の 1 通・権利者から下流への直接の許諾と再許諾・2017-03-24）** | `2017-03-license-review-bsd-patent-rosen-direct-license-bypassing-sublicensing-observed.txt` |
 | 2017-03 | `license-review` | **観測（BSD + Patent License の審査から 1 通・Smith 氏 2017-03-13・不要でも明示を残す）** | `2017-03-license-review-bsd-patent-smith-explicit-even-if-unnecessary-observed.txt` |
+| 2017-03 | `license-review` | **観測（委員会の報告 2017-03・Fontana 氏・方針が決まるまで保留・提出者から独立した翻訳）** | `2017-03-license-review-committee-report-zentao-badgeware-policy-toppers-translation-observed.txt` |
 | 2016-06・2017-01 | `license-review` | **観測（"Approval request for ZENTAO PUBLIC LICENSE" から 4 通と 2017-01 の委員会報告の会話から 1 通・badgeware、中国語の正本、利用者の多さでは足りなかった提出）** | `2016-06-license-review-zentao-public-license-observed.txt` |
 | 2017-05・07 | `license-review` | **観測（"EUPL v1.2" から 2 通・International の分類の目的、全ての言語の版に及ぶ承認）** | `2017-05-and-07-license-review-eupl-1-2-observed.txt` |
 | 2017-07 | `license-review` | **観測（Piana 氏の 1 通・大文字の語が定義されていない）** | `2017-07-license-review-hooyami-piana-capitalised-undefined-observed.txt` |
 | 2017-07 | `license-review` | **観測（Hooyami License 1.1 の提出への返信から 1 通・Smith 氏 2017-07-31・この形は何を解くのか）** | `2017-07-license-review-hooyami-smith-what-problem-this-formulation-solves-observed.txt` |
+| 2017-07 | `license-review` | **観測（委員会の報告 2017-07・Fontana 氏・懸念が無くても 1 か月待つ・関わりを開示）** | `2017-07-license-review-committee-report-epl2-wait-zentao-hold-observed.txt` |
 | 2017-08 | `license-review` | **観測（Piana 氏の 1 通・contra proferentem は法域で違い、当たらないこともある）** | `2017-08-license-review-w3c-piana-contra-proferentem-observed.txt` |
 | 2017-08 | `license-discuss` | **観測（Fontana 氏・CC0 は権利の帰属を前提にする・1 通・2017-08-28）** | `2017-08-license-discuss-nosa-copyfraud-fontana-cc0-observed.txt` |
 | 2019-02 | `license-review` | **観測（"For Approval: Twente License" から 4 通・プライバシーと人権の条件を利用に課して OSD 6 で退けられた）** | `2019-02-license-review-twente-license-observed.txt` |

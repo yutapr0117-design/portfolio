@@ -1,0 +1,51 @@
+Source: OSI license-discuss public archive, 2005-December.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2005-December.txt=2026-10-24T12:26:41Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "License Committee Report for December 2005"
+Selected-subjects: ["License Committee Report for December 2005"]
+Senders: Russell Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Thu Dec  8 20:20:12 2005
+From: nelson at crynwr.com (Russell Nelson)
+Date: Thu, 8 Dec 2005 15:20:12 -0500
+Subject: License Committee Report for December 2005
+Message-ID: <17304.38268.350990.253898@desk.crynwr.com>
+
+I'm the chair of the license approval committee.  This is my report
+for the current set of licenses under discussion.  If anybody
+disagrees with my assessment of the committee's conclusions, say so
+promptly.
+
+Note: BCC'ed to the license submittors.
+
+--
+
+Title: MindTree Public License (MTPL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11139:200510:ecmngoaakbmlijlpoibm
+License: in the submission.
+Comments: Universal dislike.  Rick Moen points out that since
+    copyright assignment must be done via a separate contract, it
+    fails OSD#7 (Distribution of License).  By specifying a technology
+    ("By clicking on the I Agree button below"), it violates OSD#10
+    (License Must Be Technology-Neutral). 
+Recommend: rejection.
+
+--
+
+Title: OSL/AFL 3.0
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:10941:fhabfhkahidacabelfhh
+License: http://www.rosenlaw.com/OSL3.0.htm
+License: http://www.rosenlaw.com/AFL3.0.htm
+Comments: Rod Dixon recommends approval of both licenses
+Recommend: approval
+
+-- 
+--my blog is at     blog.russnelson.com         | A computer without Python is
+Crynwr sells support for free software  | PGPok | like a CPU without memory:
+521 Pleasant Valley Rd. | +1 315-323-1241       | it runs, but you can't do
+Potsdam, NY 13676-3213  |     Sheepdog          | anything useful with it.
+
+

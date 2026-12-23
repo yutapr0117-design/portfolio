@@ -1,0 +1,84 @@
+Source: OSI license-discuss public archive, 2007-October.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2007-October.txt=2026-11-07T05:12:58Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "License Committee Report for October 2007"
+Selected-subjects: ["License Committee Report for October 2007"]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Wed Oct 10 06:37:17 2007
+From: nelson at crynwr.com (Russ Nelson)
+Date: Wed, 10 Oct 2007 02:37:17 -0400
+Subject: License Committee Report for October 2007
+Message-ID: <18188.29469.602306.488920@desk.crynwr.com>
+
+Title: Microsoft Public License (Ms-PL)
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:14348:200710:bdokjnehbecmfhdjhble
+License: In the submission
+Comments: After the change in name from Microsoft Permissive License
+  to Microsoft Public License, the only two remaining concerns are 1)
+  that Microsoft should be careful not to "leak" the OSI branding over
+  to the Shared Source licenses, and 2) that Microsoft are still being a
+  bunch of poopy-heads (to which said poopy-heads have retorted that
+  even poopy-heads get to have their licenses judged by the process.)
+  The latter criticism is not taken very seriously.
+Recommend: approval
+
+--
+
+Title: Microsoft Reciprocal License (Ms-RL)
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:14349:200710:efahfbecjncnpokoaolp
+License: In the submission
+Comments: Philippe Verdy is concerned that he hasn't been granted
+  world-wide permission to use the "Microsoft" trademark in the name
+  "Microsoft Reciproocal License".  He hasn't been able to convince
+  anybody else that his concern is valid.
+Recommend: approval
+
+--
+
+Title: Boost Software License
+Non-Submission:
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:14120:200709:bakbhhjpafpgoioklknn
+License:
+  http://www.boost.org/LICENSE_1_0.txt
+Comments: The submittor specifically disclaims that he is requesting
+  approval according to the steps given by http://opensource.org/approval
+Recommend: no action
+
+--
+
+Title: Simplified BSD License
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:13962:epiemomifonkahmoahjh
+License: In the submission
+Comments: Zac Bowling suggests rejection:
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:13995:epiemomifonkahmoahjh
+  He also points to the FreeBSD license, which is identical except for
+  making reference to "FreeBSD" instead of "Copyright Holders"
+Recommend: approval of the license under both names with recognition
+  that they are the same license.
+
+--
+
+Title: Open Source Hardware License
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:12911:200707:jmkojcilhopeddgknmdj
+Withdrawn:
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:14085:200709:glnafboacibelpajkbhi
+Comments:
+  Submittor is using the MIT license, so there are currently no
+  active projects using the license.
+Recommend: rejection for lack of use.
+
+-- 
+--my blog is at    http://blog.russnelson.com   | People have strong opinions
+Crynwr sells support for free software  | PGPok | about economics even though
+521 Pleasant Valley Rd. | +1 315-323-1241       | they've never studied it.
+Potsdam, NY 13676-3213  |     Sheepdog          | Curious how that is!
+
+

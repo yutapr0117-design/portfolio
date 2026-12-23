@@ -1,0 +1,68 @@
+Source: OSI license-review public archive, 2009-November.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2009-November.txt=2026-11-07T05:06:20Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "License Committee Report for November 2009"
+Selected-subjects: ["License Committee Report for November 2009"]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Wed Nov 11 16:18:46 2009
+From: nelson at crynwr.com (Russ Nelson)
+Date: Wed, 11 Nov 2009 11:18:46 -0500
+Subject: License Committee Report for November 2009
+Message-ID: <19194.58342.630818.591795@desk.crynwr.com>
+
+I'm the chair of the license approval committee.  This is my report
+for the current set of licenses under discussion.  The OSI board will
+be meeting November 11.
+
+--
+
+Title: LaTeX Project Public License
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?17:mss:839:200909:nmnpkpkdlalddebkknll
+License: http://www.latex-project.org/lppl/
+Comments: Legacy approval, complicated license, but on that basis,
+  Bruce, Ernie, Chuck, John, Dag-Erling, and Michael all say yes;
+  nobody no.
+Recommend: approval
+
+--
+
+Title: BSD license (PostgreSQL variant)
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?17:mss:874:200909:kodinndfijkmchmflood
+License: In the submission
+Comments: License is not generic and the disclaimer doesn't cover the
+  PostgreSQL project submittors.
+Recommend: send it back for revision
+
+--
+
+Title: TVA Open Source License 
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?17:mss:855:200909:ocbonljbkalkbhkdbaml
+License: 
+  https://naspi.tva.com/PhasorMeasurementData/Documents/TVA%20Open%20Source%20Agreement.doc
+  https://naspi.tva.com/PhasorMeasurementData/Documents/TVA%20Open%20Source%20Agreement%20with%20tracking%20changes%20from%20NOSA%20source.doc
+  https://naspi.tva.com/PhasorMeasurementData/Documents/TVA%20Open%20Source%20Agreement.txt
+Comments: Not clear what their copyright status is in re 17 USC
+  105. Commentators had questions, but legal staff unwillint to review
+Recommend: no approval without prejudice
+
+--
+
+Title: Falcon Programming Language License
+Submission: 
+  http://crynwr.com/cgi-bin/ezmlm-cgi?17:mss:826:naokadpjdjicihdgloog
+License: http://www.falconpl.org/index.ftd?page_id=license_1_1
+Comments: Clearly OSD-compatible but ... it's the GPL with an added
+  freedom to embed the language interpreter creating a single work
+  without invoking the terms of the GPL.  If that were it, then we
+  could leave it there, but Giancarlo adds required attribution above
+  and beyond that required by the GPL.
+Recommend: Still inadequate discussion
+
+
