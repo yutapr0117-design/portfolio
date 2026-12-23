@@ -1,0 +1,67 @@
+Source: OSI license-review public archive, 2020-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2020-October.txt=2026-10-24T12:27:51Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "Shortness"
+Selected-subjects: ["Shortness"]
+Senders: Simon Phipps
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From simon at webmink.com  Fri Oct 16 16:33:24 2020
+From: simon at webmink.com (Simon Phipps)
+Date: Fri, 16 Oct 2020 17:33:24 +0100
+Subject: [License-review] Shortness
+In-Reply-To: <CAMkzgA6RP9W7r5SY73t-EDjvk_gwyDJwbU7dusnpUT1YPO2FhA@mail.gmail.com>
+References: <CAMkzgA6RP9W7r5SY73t-EDjvk_gwyDJwbU7dusnpUT1YPO2FhA@mail.gmail.com>
+Message-ID: <CAA4ffp-4e-pXZS+=Bswa0m6k0Hvr7jt06m8YZmiKiuHRkhVwkA@mail.gmail.com>
+
+While I appreciate your concern and generally agree with your view, the
+correspondent in question is not subscribed to the list so will not have
+seen any of our (consequently "internal") comments, which although concise
+are factual and respectful. Your reply was just the tone I felt should have
+been sent to him in moderation - many thanks.
+
+S.
+
+On Fri, Oct 16, 2020 at 5:22 PM Eric Schultz <eric at wwahammy.com> wrote:
+
+> I'm writing here because the members of THIS list need to hear it.
+>
+> Stop being so short with people. People are coming here because they value
+> our opinion, respect the OSI and, for the most part, want to do good by the
+> OSD. Contacting folks who are highly respected in the field of open source
+> licensing is undoubtedly intimidating enough. We should be trying to uplift
+> the members of our community who join us. I appreciate we're all busy but
+> there's really no excuse for how unwelcoming this list can be. Especially
+> given that I think we all understand how FOSS communities grow when they
+> are welcoming and nurturing.
+>
+> Eric
+>
+> --
+> Eric Schultz, Developer and FOSS Advocate
+> wwahammy.com
+> eric at wwahammy.com
+> @wwahammy
+> Pronouns: He/his/him
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+
+
+-- 
+*Simon Phipps*
+*Office:* +1 (415) 683-7660 *or* +44 (238) 098 7027
+*Signal/Mobile*:  +44 774 776 2816
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20201016/4683a19a/attachment-0001.html>
+

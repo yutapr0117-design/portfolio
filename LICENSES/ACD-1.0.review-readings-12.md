@@ -404,3 +404,50 @@ RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: 
 **この節が establish しないこと。** 決める側が、返信の無い discuss の後の review の提出をどう扱うか（直接の文は MPL の 1 例で、新しいライセンスの例は無い）。2008〜2017 年に discuss を先にの勧めが本当に無かったか（型の外の言い方を数えていない）。
 
 **反映**: B14 と入口（discuss を先にの勧めは 2026 年に増えている・中身の物差しが多数で日数は 1 通・いまの委員長は discuss を任意の場と書いた（§1.512）—— ドシエへ）/ against（逆側 3 と、6b の 30 日が少数側の物差しであること。§1.584 の反映でドシエが against-2 に足す行と組で —— ドシエへ）。本文へは なし。
+
+## 1.586 提出者の応答 —— process ページは「提出者は `license-review` に加入し、問いに注意深く応答する。応答しなければ却下の危険が高い」と書き、決める側は応答の場（リスト全体へ・購読して読む）と的（主な異論そのものへ）を求めた。私信だけで返した匿名の提出（Blue Oak・2022）は取り下げとみなされ、同じライセンスは起草者の 1 人が出し直して 2024 年に承認された
+
+**問い**: 本申請の後の往復で、決める側は提出者の応答に何を求めてきたか。非応答の扱い（理事会の 2026-05-22 の議決・`ACD-1.0.board-decisions.md` の 4 節）は既に在る。在らなかったのは、応答が「どこへ」「何に」向かうべきかの文と、その帰結である。
+
+**方法**: census（`census_decision_statements.py`・全 508 か月・決める側の名簿）の、引用でない本人の文を文ごとに割り、2 つの型で拾った —— (1) 応答の評価（*responsive・addressed the concerns・good faith・willing to make changes* など）、(2) 応答の欠け（*respond only directly to me・not on all the points・non responsive・have not responded* など）。(1) が 39 通、(2) が 27 通に当たった。手で読み、**提出者の応答の場か的を述べた通**だけを残した。非応答だけを述べる通（Fontana 氏 2017-07、Chestek 氏 2021 YOS・2024 Zeppelin・2025 Accountable Resolver、Berkus 氏 2025-12 Orivex・2026-01 QmDeve ほか）は理事会の議決の節が受け持つので、ここでは数えない。提出者でない参加者への文（Perens 氏 2018-03-02 の NOSA 2.0 への *larger concerns* は擁護した参加者へ、Chestek 氏 2019-12-10 の CAL への問いは異論を述べた参加者へ）と、提出の側が OSI の応答に感謝した文（Villa 氏 2012-01-03・MPL 2.0）も外した。
+
+**規範 —— process ページ**（2026-09-14 の写し）: [*"The person submitting the license must join the license-review mailing list"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)、続けて [*"The license submitter should be attentive and responsive to those questions. If they are not, we will assume that they are not interested in participating in the process and the license will be at high risk of rejection."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)。〔この頁は週次の取得の対象だが、2026-12-05 の後に取られていない（機械層が 2026-12-23 に見つけた）。いまの文は確かめていない。〕
+
+**応答の場 —— リストに居て、リスト全体へ返す（3 通）**:
+
+| 誰・いつ・何に | 文 | 帰結 |
+| :-- | :-- | :-- |
+| 委員長 Chestek 氏 2020-10-16（2 条項 BSD と同じ本文の提出） | [*"I suggest you join the license-review list, http://opensource.org/lists/, so you will be sure to receive all comments on your license."*](rounds/2020-10-license-review-calcium-bsd2-chair-join-the-list-withdrawn-observed.txt#L21-L23) | 承認済みの BSD と同じなので、10-19 に [*"I will mark you license request as withdrawn."*](rounds/2020-10-license-review-calcium-bsd2-chair-join-the-list-withdrawn-observed.txt#L126-L126) |
+| Phipps 氏 2020-10-16（同じ提出への短い返信を咎めた通への返事） | [*"the correspondent in question is not subscribed to the list so will not have seen any of our"*](rounds/2020-10-license-review-shortness-phipps-submitter-not-subscribed-comments-internal-observed.txt#L19-L21) コメント（Phipps 氏は「そのため内輪の」と括弧で書いた） | 同上 |
+| Smith 氏 2022-05-16（Blue Oak 1.0.0・匿名の提出者） | [*"For some reason, submitter did respond recently, but only directly to me (and not on all the points I raised)."*](rounds/2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt#L255-L255)、[*"responses need to go to the whole list for consideration"*](rounds/2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt#L257-L257) で、そうしないなら非応答とみなすよう勧めた | 同じ日の委員長の通 [*"we will assume that you have lost interest in having the license considered. In that case, the OSI will consider it withdrawn."*](rounds/2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt#L201-L204)。Smith 氏が提出の欠けた項目を挙げた 2022-03-20 の通（同じ受領文の引用の行 [*"On 3/20/2022 10:45 PM, McCoy Smith wrote:"*](rounds/2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt#L35-L35)）から 57 日。Phipps 氏 05-13 [*"the anonymous submitter remains absent."*](rounds/2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt#L80-L80) |
+
+同じ Blue Oak は、起草者の 1 人の Villa 氏が 2023-11-07 に出し直し（`rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt`）、2024-01-19 に承認された（`against.md` #84・OSI の機械可読な決定記録は `review-rules.md` §1.102）。2022 年に退いたのはライセンスではなく、応答の無い提出だった。
+
+**応答の的 —— 主な異論そのものへ（3 通）**:
+
+| 誰・いつ・何に | 文 | 帰結 |
+| :-- | :-- | :-- |
+| Perens 氏 2019-02-16（SSPL v2・提出者 Horowitz 氏へ） | [*"While you have made the definition of software as a service clearer, it doesn't appear that you've addressed the main problem with the license,"*](rounds/2019-02-license-review-sspl-v2-perens-refining-definition-not-responsive-to-objections-observed.txt#L23-L24)、定義を磨いたことについて [*"this was not responsive to the objections to the license."*](rounds/2019-02-license-review-sspl-v2-perens-refining-definition-not-responsive-to-objections-observed.txt#L45-L45) | SSPL は提出者が 2019-03-08 に取り下げた（`review-readings-11.md` の記録） |
+| Perens 氏 2019-02-17（同じ v2・擁護した参加者へ、提出者の改訂について） | [*"As far as I can tell, the submission never was compliant with the OSD and never could be without discarding its intent. Resolving lesser issues isn't really responsive to that."*](rounds/2019-02-license-review-sspl-v2-perens-resolving-lesser-issues-not-responsive-observed.txt#L25-L27) | 同上 |
+| Chestek 氏 2026-03-15（AI-MIT・§1.469） | [*"make sure they actually are responsive to the points raised and are workable solutions."*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L28-L29) | 同じ通で、この版は却下されるべきと書いた（§1.469） |
+
+**応答を勧告の理由に書いた側（2 通）**:
+- 委員長 Nelson 氏の委員会報告（2005-05-05・件名は May 2004）: OZPLB の再提出は [*"They addressed the concerns expressed in the previous submission."*](rounds/2005-05-license-discuss-committee-report-ozplb-addressed-concerns-ace-submitter-not-replied-observed.txt#L65-L66) として承認の勧告、ACE は [*"The submittor, Ken Sedgwick, has not replied to dispute this recommendation."*](rounds/2005-05-license-discuss-committee-report-ozplb-addressed-concerns-ace-submitter-not-replied-observed.txt#L53-L54) として却下の勧告（Dixon 氏の却下の勧め・誰でも元の物を独占の条件で配れる、への反論が無い）。
+- Simmons 氏 2020-01-01（CAL・理事・VP）: 審査の中の荒れた通に対して [*"Van's engaging the process and responding to criticism in good faith."*](rounds/2019-04-license-review-cal-approval-observed-46of61.txt#L706-L706) を、議論の手本として挙げた。CAL は 4 つの版を経て承認された（`review-readings-8.md` §1.521）。
+
+**読み。**
+- (要件の形) process ページは「加入する（must）」と「注意深く応答する（should）」の 2 つを書く。決める側の通は、これに具体の形を与えた: 場は購読したリストの全体で、私信の返事は応答に数えられなかった（Blue Oak 2022）。的は主な異論で、周辺を磨いても応答にならなかった（SSPL v2）。答えは指摘に噛み合い、実行できる案であること（AI-MIT）。
+- (有利な側) Blue Oak の 2 つの提出は、同じ本文が応答の無い提出では退き、起草者が出して往復した提出では承認された記録である。帰結を分けたのは本文ではなく応答だった。ACD の側には、指摘を点に分けて現行の草案に当てる手順（`REVISION-PROTOCOL.md` の 2026-09-14 の段・初の外部レビューを 15 点に分けた）と、直した箇所の errata と redline が在る。「全ての点に答える」を支える材料は揃っている。私信の扱いも、moderator の私信を根拠にリストで反論しない、とリポジトリの運用の文（ルートの `CLAUDE.md` §7 の B14 の段）が既に決めている —— リスト全体へ返す要件と同じ向きである。
+- (ACD に当てると) `SUBMISSION-MATERIALS.md` の §0（申請の日にやること）に、`license-review` への加入が無い。process ページは must と書く。0c は返信をオーナーが自分の言葉で書くことを決めたが、返信の場（リスト全体へ・私信で答えない）と的（主な異論から答える）は書いていない。
+
+**逆側（同じ重さで）。**
+1. B14 の線でオーナー 1 人が返信を書くので、返信は遅れうる（0c の逆側）。Blue Oak は 57 日で取り下げとみなされた。どれだけの日数で非応答とされるかの文は、process ページにも理事会の議決にも無い。2022 年の 57 日は 1 例で、物差しではない。
+2. SSPL の教えは、意図そのものが異論の的なら、改訂は応答にならないことである（Perens 氏 *"never could be without discarding its intent"*）。ACD の主な異論が意図の側（モデルと出力への伸び・B10）に来れば、条を直しても応答にならず、意図を述べ直すことになる。そのときの応答は「直す」ではなく「なぜそうするか」で、それが受け入れられる保証は無い。
+3. OZPLB は承認の勧告を受けたが、いま SPDX の一覧（745 の ID）に OZPLB は無い。応答が勧告を得ても、承認と一覧への登載までは記録からは追えない。ACE の却下の勧告も、提出者が反論しなかったことと、Dixon 氏の内容の指摘の両方による。
+4. Simmons 氏の文は議論の態度への評価で、承認の理由に書かれた文ではない。CAL の承認は 4 つの版の改訂による（§1.521）。
+5. 2020-10 の提出は承認済みの BSD と同じ本文で、加入の勧めは取り下げの理由ではない。購読の欠けが帰結を変えた例ではない。
+6. 数は型で拾った下限で、型の外の言い方（*please reply on the list* など）を数えていない。オーナーがいま `license-review` に加入しているかは、このリポジトリに記録が無く、ここでは何も言わない。
+
+**この節が establish しないこと。** 非応答とされる日数。私信の返事が応答に数えられない運用が、Blue Oak 2022 の 1 例を超えて決まりであること。応答の質が承認を左右すること（承認の理由に応答を書いたのは 2005 年の委員会報告だけで、帰結は追えない）。
+
+**反映**: 入口（`SUBMISSION-MATERIALS.md` の §0 に「提出の前に `license-review` に加入する（process ページの must）」を、0c に「返信はリスト全体へ・私信で答えない・主な異論から答える」を —— ドシエへ）/ B14（返信の遅れと非応答の扱い。日数の物差しが無いこと —— ドシエへ）/ against（逆側 2: 意図が異論の的のとき改訂は応答にならない —— ドシエへ）。本文へは なし。

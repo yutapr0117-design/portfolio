@@ -382,6 +382,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（13/15 部）** | **同じ束の 13/15 部。** 本文は無改変で、15 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（14/15 部）** | **同じ束の 14/15 部。** 本文は無改変で、15 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
 | 2022-04 | `license-review`（観測）| **Open Logistics License の承認審査 106 通（v1.1〜v1.3・2023-03 承認） → 観測保存（15/15 部）** | **同じ束の 15/15 部。** 本文は無改変で、15 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界**） |
+| 2022-05 | `license-review` | **観測（Blue Oak 2022 の匿名の提出・5 通・私信の返事は応答と数えられず、委員長がみなし取り下げ）** | `2022-05-license-review-blue-oak-anonymous-submitter-offlist-reply-deemed-withdrawn-observed.txt` |
 | 2020-12 | `license-review`（観測）| **ViraTrace Public Source License と GDPR × ライセンス条項 35 通 → 観測保存（1/6 部）** | **データ保護法とライセンスの境界について、Chief Privacy Officer の明確な一文** —— Turner 氏 *"data protection law ... is about ... organisations **in control of personal data** ... **software licensors are not part of the picture**"*。**§1.5 が Covered Rights にデータ保護を含めず §11.4 が "It reaches nothing else" と述べることの外からの裏づけ**（#256）。**McCoy Smith 氏の *"Freedom Zero ... inherently, part of the OSD"* も在る**（#248 / #251 の line） |
 | 2020-12 | `license-review` | **観測（OIN License の審査から 1 通・Chestek 氏 2020-12-26・効果の無い語は置くな）** | `2020-12-license-review-oin-chestek-non-operative-words-observed.txt` |
 | 2020-12 | `license-review` | **観測（Brasseur 氏の 1 通・SPDX は既存の団体との混同を避けて識別子を変えた）** | `2020-12-license-review-oin-brasseur-spdx-identifier-observed.txt` |
@@ -447,6 +448,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-08 | `license-discuss` | **観測（Improvement to the License-Review Process・McCoy Smith 氏 2020-08-25 の 3 通・提出者の身元と法律家の名、資格の壁ではないこと、偽の SPDX の識別子）** | `2020-08-license-discuss-license-review-process-smith-submitter-identity-phony-spdx-observed.txt` |
 | 2020-10 | `license-review` | **観測（Brasseur 氏の 1 通・リストの参加者は相談すべき法律家の代わりを務めない）** | `2020-10-license-review-digest95-brasseur-consult-lawyer-observed.txt` |
 | 2020-10 | `license-review` | **観測（Anti-IP License から Smith 氏の 1 通・source code と OSD 2）** | `2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt` |
+| 2020-10 | `license-review` | **観測（2020-10 の提出・委員長の 2 通・加入の勧めと取り下げ）** | `2020-10-license-review-calcium-bsd2-chair-join-the-list-withdrawn-observed.txt` |
+| 2020-10 | `license-review` | **観測（Phipps 氏 2020-10-16・提出者は購読しておらず、コメントは内輪のものになった）** | `2020-10-license-review-shortness-phipps-submitter-not-subscribed-comments-internal-observed.txt` |
 | 2020-11 | `license-review` | **観測（CERN-OHL v2 から Berkus 氏の 1 通・別の分野向けの語をソフトウェアに当てる難しさ・2020-11-19）** | `2020-11-license-review-cern-ohl-berkus-meant-for-hardware-can-use-software-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（委員長の Chestek 氏の 1 通・書いた本人が説明し、代理人はうまくいかなかった、直す意思が要る）** | `2020-02-license-discuss-authors-explain-not-proxies-observed.txt` |
 | 2020-02 | `license-discuss` | **観測（license-discuss 2020-02 から 1 通・Moderators）** | `2020-02-license-discuss-moderators-notice-board-aware-observed.txt` |

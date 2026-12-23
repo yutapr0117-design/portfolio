@@ -1,0 +1,262 @@
+Source: OSI license-review public archive, 2020-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2020-October.txt=2026-10-24T12:27:51Z
+Messages: 2 selected from 6 subject-filter matches.
+Subject-filter: literal "license review request"
+Selected-subjects: ["license review request"]
+Senders: Pamela Chestek
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From pamela.chestek at opensource.org  Fri Oct 16 12:21:56 2020
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Fri, 16 Oct 2020 08:21:56 -0400
+Subject: [License-review] license review request
+In-Reply-To: <SA0PR01MB64091D87175AA61C7A7AE7F093080@SA0PR01MB6409.prod.exchangelabs.com>
+References: <SA0PR01MB64091D87175AA61C7A7AE7F093080@SA0PR01MB6409.prod.exchangelabs.com>
+Message-ID: <16ac3801-920e-24a4-a940-2efa1114fb12@opensource.org>
+
+Dear Seung-Eon,
+
+I suggest you join the license-review list, 
+http://opensource.org/lists/, so you will be sure to receive all 
+comments on your license.
+
+Best regards,
+
+Pamela Chestek
+Chair, License Committee
+Open Source Initiative
+
+On 10/9/2020 4:15 PM, Seung-Eon Roh wrote:
+>
+> Dear,
+>
+> I?m writing to request an approval of open source license for a matlab 
+> code for neuroscience data analysis.
+>
+> *Submission type*: Approval
+>
+> *License name*: Calcium signal processing for neuroscience
+>
+> *License*:
+>
+> Copyright (c) 2020, Seung-Eon Roh
+>
+> All rights reserved.
+>
+> Redistribution and use in source and binary forms, with or without 
+> modification, are permitted provided that the following conditions are 
+> met:
+>
+> ??? * Redistributions of source code must retain the above copyright
+>
+> ????? notice, this list of conditions and the following disclaimer.
+>
+> ??? * Redistributions in binary form must reproduce the above copyright
+>
+> ????? notice, this list of conditions and the following disclaimer in
+>
+> ????? the documentation and/or other materials provided with the 
+> distribution
+>
+> THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
+> "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
+> LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR 
+> A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT 
+> OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
+> SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT 
+> LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, 
+> DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY 
+> THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
+> (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE 
+> OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+>
+> *The link to public link for the code*:
+>
+> https://github.com/NeuRoh1/Calcium_signal_processing
+>
+> I?m enclosing a Matlab code which will be licensed for.
+>
+> --
+>
+> This licensing is intended to support the supplement documentation of 
+> matlab code for an article publication in eLife Journal. Please let me 
+> know if the request is in a good shape.
+>
+> Thanks,
+>
+> Seung-Eon Roh
+>
+> Post-doc researcher
+>
+> Department of Neuroscience
+>
+> Johns Hopkins University
+>
+> Baltimore, MD
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20201016/bd9b0acf/attachment.html>
+
+From pamela.chestek at opensource.org  Mon Oct 19 13:16:26 2020
+From: pamela.chestek at opensource.org (Pamela Chestek)
+Date: Mon, 19 Oct 2020 09:16:26 -0400
+Subject: [License-review] license review request
+In-Reply-To: <CAMkzgA6nDfU6unKyUREusqPt4mOf=bQi7_nOSEgjbD0dG0b_fw@mail.gmail.com>
+References: <SA0PR01MB64091D87175AA61C7A7AE7F093080@SA0PR01MB6409.prod.exchangelabs.com>
+ <CAMkzgA6nDfU6unKyUREusqPt4mOf=bQi7_nOSEgjbD0dG0b_fw@mail.gmail.com>
+Message-ID: <35514021-323d-bee1-81cd-92c1d6ef510a@opensource.org>
+
+Hi Seung-Eon,
+
+As others have said, this is the 2-clause BSD license, which is already 
+an OSI-approved license. You therefore can use the license for any 
+purpose where an open source license is required.
+
+I will mark you license request as withdrawn.
+
+Pam
+
+Pamela Chestek
+Chair, License Committee
+Open Source Initiative
+
+On 10/16/2020 12:14 PM, Eric Schultz wrote:
+> Seung-Eon,
+>
+> Thank you for intending to release your code under an open source 
+> license! Our entire community benefits from individuals like yourself.
+>
+> At first glance, your appears to be using the 2-clause BSD license. If 
+> you are submitting that license with your name as the copyright 
+> holder, I'm happy to let you know that you don't have to. Part of the 
+> power of the OSD and the licenses that meet its definition is that you 
+> don't have to ask anyone to release your code under an OSI license. 
+> You are welcome to apply any of the licenses verbatim, with only your 
+> name as the copyright holder added, and your users will receive the 
+> benefits that derive from the OSD. There's no need for you to ask 
+> anyone, including this list, to do so.
+>
+> While, from my first glance, you don't appear to be modifying the 
+> 2-clause BSD license, if you are, then you may have to submit that 
+> license to this list. Is that your intention?
+>
+> Thanks so much for the work you do and your (apparent) interest in 
+> user freedom,
+>
+> Eric
+>
+>
+> On Fri, Oct 9, 2020 at 3:15 PM Seung-Eon Roh <sroh3 at jhmi.edu 
+> <mailto:sroh3 at jhmi.edu>> wrote:
+>
+>     Dear,
+>
+>     I?m writing to request an approval of open source license for a
+>     matlab code for neuroscience data analysis.
+>
+>     *Submission type*: Approval
+>
+>     *License name*: Calcium signal processing for neuroscience
+>
+>     *License*:
+>
+>     Copyright (c) 2020, Seung-Eon Roh
+>
+>     All rights reserved.
+>
+>     Redistribution and use in source and binary forms, with or without
+>     modification, are permitted provided that the following conditions
+>     are met:
+>
+>     ??? * Redistributions of source code must retain the above copyright
+>
+>     ????? notice, this list of conditions and the following disclaimer.
+>
+>     ??? * Redistributions in binary form must reproduce the above
+>     copyright
+>
+>     ????? notice, this list of conditions and the following disclaimer in
+>
+>     ????? the documentation and/or other materials provided with the
+>     distribution
+>
+>     THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
+>     CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
+>     INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+>     MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+>     DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+>     BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+>     EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+>     TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+>     DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
+>     ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
+>     TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
+>     THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+>     SUCH DAMAGE.
+>
+>     *The link to public link for the code*:
+>
+>     https://github.com/NeuRoh1/Calcium_signal_processing
+>
+>     I?m enclosing a Matlab code which will be licensed for.
+>
+>     --
+>
+>     This licensing is intended to support the supplement documentation
+>     of matlab code for an article publication in eLife Journal. Please
+>     let me know if the request is in a good shape.
+>
+>     Thanks,
+>
+>     Seung-Eon Roh
+>
+>     Post-doc researcher
+>
+>     Department of Neuroscience
+>
+>     Johns Hopkins University
+>
+>     Baltimore, MD
+>
+>     _______________________________________________
+>     The opinions expressed in this email are those of the sender and
+>     not necessarily those of the Open Source Initiative. Communication
+>     from the Open Source Initiative will be sent from an
+>     opensource.org <http://opensource.org> email address.
+>
+>     License-review mailing list
+>     License-review at lists.opensource.org
+>     <mailto:License-review at lists.opensource.org>
+>     http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+>
+>
+> -- 
+> Eric Schultz, Developer and FOSS Advocate
+> wwahammy.com <http://wwahammy.com>
+> eric at wwahammy.com <mailto:eric at wwahammy.com>
+> @wwahammy
+> Pronouns: He/his/him
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20201019/09410fe6/attachment.html>
+

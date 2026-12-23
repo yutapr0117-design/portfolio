@@ -1,0 +1,95 @@
+Source: OSI license-review public archive, 2019-February.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2019-February.txt=2026-10-24T12:25:40Z
+Messages: 1 selected from 12 subject-filter matches.
+Subject-filter: literal "Approval: Server Side Public License, Version 2"
+Selected-subjects: ["Approval: Server Side Public License, Version 2 (SSPL v2)"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From bruce at perens.com  Sun Feb 17 19:00:02 2019
+From: bruce at perens.com (Bruce Perens)
+Date: Sun, 17 Feb 2019 11:00:02 -0800
+Subject: [License-review] Approval: Server Side Public License,
+ Version 2 (SSPL v2)
+In-Reply-To: <20190217181149.GK19075@dev.kemitchell.com>
+References: <CAJ6sj3eKuX=KkgA=_dqmSp_wUgRqG===dMQJexTgX4bF45ax+Q@mail.gmail.com>
+ <CAJ6sj3fo0DtLM9VTUoDM7++hXYOz7cdppADP0qSXOwFhnSA5FA@mail.gmail.com>
+ <CAK2MWOsyt0fky2v0eFJt+6MqH4ApUaQLFxpsRFML+hfXimZyzA@mail.gmail.com>
+ <20190217181149.GK19075@dev.kemitchell.com>
+Message-ID: <CAK2MWOt+Wm1Szib2w_8Dnz-YnfL4wTzk=UEnuWXU-y35xk79VQ@mail.gmail.com>
+
+Kyle,
+
+As far as I can tell, the submission never was compliant with the OSD and
+never could be without discarding its intent. Resolving lesser issues isn't
+really responsive to that. This is not an issue of my being a honcho, but
+of clearly stated rules in the OSD that the license intent very obviously
+came into conflict with. OSD #9: You don't encumber unrelated programs. OSD
+#6: You don't single out a particular type of business to be discriminated
+against in your license.
+
+As you are well aware, I am happy to cooperate with those other efforts to
+create license paradigms, as long as they don't call themselves "Open
+Source", but we should acknowledge that these are responding to company
+needs rather than the needs of users or public development communities.
+
+They address a different subject matter than Open Source, and don't belong
+under the Open Source umbrella. It is thus entirely correct that they
+happen elsewhere, that they choose their own distinctive brand, and that
+they avoid confusion between their paradigm and the Open Source / Free
+Software one.
+
+On Sun, Feb 17, 2019 at 10:09 AM Kyle Mitchell <kyle at kemitchell.com> wrote:
+
+> On 2019-02-16 22:02, Bruce Perens wrote:
+> > The language struck here is the main problem keeping the proposed license
+> > from being accepted as compliant with the Open Source Definition. I
+> believe
+> > that we objected to similar language in the first version, and am
+> confused
+> > as to why you felt the need to refine the definition of software as a
+> > service, since *this was not responsive to the objections to the
+> license.*
+>
+> Eliot's refinement is highly responsive to my primary
+> objection to both v1 and v2.  It wasn't mine alone.
+>
+> How Bruce's objection automatically becomes the main and
+> only objection, I am not given to know.  I fear Richard's
+> admirable stab at process reform brings no clarity there,
+> and muddies waters elsewhere, besides.  All of this calls
+> Luis' prior effort to mind.  With reformers like those, and
+> results like these, my doubts turn to the reformed.
+>
+> On first glance, the new section looks like an improvement.
+> It's speaking in terms more like those we've used to
+> describe intent and effect, which is a very good sign.  But
+> it takes well more than a day to assess changes like these,
+> in the crux of the license, in detail, especially when the
+> rest of the text runs this long.  If I have thoughts, Eliot
+> and Heather will have them, privately.  They can bring them
+> here if they like.
+>
+> As for me, I've lost confidence in this body's ability to
+> make rigorous decisions, or even facilitate focused debate,
+> on any remotely interesting new copyleft license.  At least
+> when certain old hands do not play authorial or consultative
+> parts.  So I've otherwise stopped responding, and focused my
+> efforts where collective time and talent have hope of
+> yielding practical results.  In that I am also not alone.
+>
+> --
+> Kyle Mitchell, attorney // Oakland // (510) 712 - 0933
+>
+> _______________________________________________
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20190217/d2dd3948/attachment.html>
+
