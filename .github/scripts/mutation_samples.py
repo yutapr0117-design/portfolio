@@ -495,6 +495,14 @@ _MUTATIONS_TAIL.append({
     "replace": "            return remaining[0][1] if remaining else \"本冊\"\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: fetch_osi_watch の週次の古さが、取り始めて落ちた日 (summary.json の無い dir) も取った日と数える形 —— 週次が落ち続けても"
+            "日次が「取っていない」と知らせない (2026-12-23・機械層 b4c023・採掘の指摘)。489 が回す --self-test-weekly の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "fetch_osi_watch.py",
+    "find": "if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", d.name) and (d / \"summary.json\").exists())",
+    "replace": "if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", d.name))",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
