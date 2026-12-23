@@ -632,9 +632,18 @@ def github_rows(issues: list[dict], prs: list[dict]) -> list[tuple[str, str, str
 
 def github_items() -> list[tuple[str, str, str, str]]:
     """GitHub の開いている issue と PR (オーナーの依頼「issue も PR も常に 0 に」・2026-12-10・採掘と機械層の提案)。gh が読めなければ、
-    0 と言わずに「数えていない」の 1 行を返す (無いと黙る gate にしない)。"""
+    0 と言わずに「数えていない」の 1 行を返す (無いと黙る gate にしない)。
+
+    Check 489 の中 (env CHECK489_OFFLINE=1) では gh を呼ばずに「数えていない」の 1 行を返す (2026-12-23・機械層): 489 は手元の
+    consistency の 1 回ごとに本体を回すので、GitHub の API を 4 回呼んでいた (issue と PR がどちらも 200 を越え、上限 2,000 で
+    取り直す)。手元で約 5.6 秒、5 人の手元の回数だけ API の上限を食う。CI は gh の認証が無く、もとから「数えていない」だった。
+    """
     import json
+    import os
     import subprocess
+    if os.environ.get("CHECK489_OFFLINE"):
+        return [("gh", "数えていない", "Check 489 の中では gh を呼ばない (CHECK489_OFFLINE) —— 0 とは言わない",
+                 "統合 (gh の在る手元で回す)")]
     try:
         rows, capped = [], []
         for kind, fields in (("issue", "number,title"), ("pr", "number,title,headRefName")):
@@ -764,9 +773,11 @@ def _self_test_legal_sources() -> None:
         ("restored", table_row, [a], []),
     ]
     # 無関係な一覧の供給元だけを空の対照にする。法源の読取り・検査・一覧・表示は実関数を通す。
+    #   github_items も空にする (2026-12-23・機械層): 7 つの場合のそれぞれで本体が gh を呼んでいた (一時の木は git の木でないので
+    #   すぐ落ちていただけ)
     empty_groups = {name: (lambda: []) for name in (
         "errata_items", "b_items", "gate_items", "asof_items", "synthesis_items", "pass_fail_items",
-        "owner_items", "question_items", "candidate_items")}
+        "owner_items", "question_items", "candidate_items", "github_items")}
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         lic = root / "LICENSES"
