@@ -179,3 +179,55 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - 2009-11-11 `<19194.58342.630818.591795@desk.crynwr.com>`
 - 2017-03-29 `<1490846131.299794.928181472.7050A018@webmail.messagingengine.com>`
 - 2017-07-09 `<20170709193722.GB13606@clifford.lan>`
+
+## 1.593 2 通以下の会話にある決める側の通のうち、委員会の報告以外の 10 本を読んだ（13 通・2000〜2020）—— 増殖を抑える向きは 2000 年から 2020 年まで続いた。2020 年に委員長は、その向きが適したライセンスの承認を妨げたかもしれないと書いたが、救いは使われているライセンスの側へ行った（2023 の Legacy）。法律家が見ていない文は開発者を害しうる（Perens 氏 2008・OSI を代表しないと明記）、公有への献呈より契約のライセンス（Rosen 氏 2003）も 0 件だった
+
+**方法**: §1.592 の決定の形の 49 本のうち、委員会の報告以外は 39 本。決める側の通の Message-ID を `LICENSES/` 全体（rounds/ の受領文と冊）に当てると、10 本は通が既に在った（The Scope of the OSD・Kuhn 氏 2018-11・Blue Oak・W3C 2024・Zeppelin・GDPR・2019-12 の要約・OSL 3.0 の 2 本・Ritchey の 1 通）。残りの 29 本のうち、ACD に当たる論点を持つ 10 本（13 通）を読み切り、`add_round.py` で受領文を置いた。残りの 19 本は頭を読んだだけなので、読了に数えない（件名は節の末に並べる）。発言者の役は、通の署名に書かれたものだけを書く。census の決める側の一覧は名前で照らし、年を見ない。
+
+| 日付・誰（通に書かれた役） | 文 | ACD に当たる所 |
+|---|---|---|
+| 2000-08-09 Rosen 氏（*Executive Director, OSI*） | [*"if your license is basically a copy of an already approved license with minor changes, you can save us work by identifying those changes. Alternatively, just use an existing license!"*](rounds/2000-08-license-discuss-list-of-licenses-rosen-just-use-existing-observed.txt#L34-L36) | いまの頁の「比べる」の項の、記録にある最も古い形 |
+| 2000-11-29 Rosen 氏（同） | 提出の多くは [*"offer little new to the open source community"*](rounds/2000-11-license-discuss-license-reviews-rosen-creative-thinking-observed.txt#L29-L29)。それでも [*"encourage creative thinking in licensing, just as it encourages creative thinking in software development"*](rounds/2000-11-license-discuss-license-reviews-rosen-creative-thinking-observed.txt#L34-L35) | 新しいライセンスに有利な、事務局長の文。2005 年の増殖委員会より前 |
+| 2003-09-02 Rosen 氏（役の署名なし） | 学術の著作は契約のライセンスで出すほうが [*"more effective than making a dedication to the"*](rounds/2003-09-license-discuss-sabo-bill-rosen-contract-over-public-domain-dedication-observed.txt#L36-L37) 公有。理由は [*"define the exact terms and conditions under which you are publishing"*](rounds/2003-09-license-discuss-sabo-bill-rosen-contract-over-public-domain-dedication-observed.txt#L38-L39) こと（帰属と改変の表示） | 献呈の形への不利な向き |
+| 2005-04-18 Majerus 氏（憲章に *Chair: Laura Majerus, OSI Director of Legal Affairs*） | 増殖委員会の憲章。目的は [*"The purpose of the Committee is to identify and lessen or remove issues caused by license proliferation."*](rounds/2005-04-license-discuss-lp-committee-charter-majerus-observed.txt#L33-L34)、方針は [*"The committee will never take action that requires a licensor to relicense his or her project."*](rounds/2005-04-license-discuss-lp-committee-charter-majerus-observed.txt#L36-L37) | 増殖を抑える向きの公式の始まり。承認済みのものは動かさない |
+| 2005-06-09 Majerus 氏（*OSI, Director of Legal Affairs*） | [*"convince people use a smaller subset of already approved licenses and to think twice before writing more licenses"*](rounds/2005-06-license-discuss-lp-committee-volunteers-majerus-think-twice-observed.txt#L48-L50)。層に分ける基準の 1 つは [*"we will be looking at the size of projects using the licenses"*](rounds/2005-06-license-discuss-lp-committee-volunteers-majerus-think-twice-observed.txt#L73-L74)。[*"Once we approve a license, it should stay approved."*](rounds/2005-06-license-discuss-lp-committee-volunteers-majerus-think-twice-observed.txt#L82-L83) | B2（使用の規模で層を分ける） |
+| 2008-06-03 Perens 氏（本人が [*"I don't speak for OSI"*](rounds/2008-06-license-review-jaume-i-perens-question-not-a-licence-observed.txt#L43-L43)） | [*"I feel your submission is best treated as a question about Open Source licensing rather than a license to be approved. If the OSI were to approve such casually submitted licenses, there would be harm to the community"*](rounds/2008-06-license-review-jaume-i-perens-question-not-a-licence-observed.txt#L35-L38)。同じ日の 2 通目に [*"I suspect that the two licenses you have shown us so far have not had the attention of a lawyer. The wording just doesn't seem clear and unambiguous."*](rounds/2008-06-license-review-jaume-i-perens-question-not-a-licence-observed.txt#L139-L141) | B1（法律家が見ていない文） |
+| 2013-07-08 Villa 氏（役の署名なし・OSI の FAQ を作ったと書く） | [*"it is not possible for OSI to approve every variation, so we cannot say if a specific variation is approved"*](rounds/2013-07-license-discuss-faq-slight-variations-villa-observed.txt#L44-L46) | 承認された字と使う字が同じであること |
+| 2016-06-24 Smith 氏（Intel のアドレス・OSI の役の署名なし） | Black Duck の一覧は CPAL を [*"doesn't list CPAL at all amongst the top 20, meaning it has less than 1% usage"*](rounds/2016-06-license-review-badgeware-history-smith-black-duck-measure-observed.txt#L20-L20)。ただし [*"many have criticized Black Duck's methodology in creating those sorts of charts"*](rounds/2016-06-license-review-badgeware-history-smith-black-duck-measure-observed.txt#L20-L20) | B2（使用の測り方） |
+| 2019-08-22 Perens 氏（署名は *Partner, OSS.Capital*） | steward のいない CPAL 1.0 の退役を、[*"in the name of removing useless and completely unused licenses from the set of approved licenses"*](rounds/2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt#L28-L29) 求めた。同じ日の 2 通目は [*"It was pointed out to me that Mulesoft was using the CPAL license"*](rounds/2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt#L56-L56) | 使われないことは承認を外す理由になるか |
+| 2020-07-04 Chestek 氏（*License Committee Chair*・同じ文を `license-review` にも送った） | [*"a combination of factors, including a) how licenses are selected for review, b) the desire to ensure that approved licenses meet a minimum standard of quality, and c) a desire to discourage license proliferation, may have prevented some suitable licenses from obtaining OSI approval"*](rounds/2020-07-license-discuss-license-list-wg-creation-chestek-observed.txt#L19-L23)。作業部会の仕事の 1 つは [*"Reevaluating the criteria for approving licenses, potentially setting different standards for licenses in use versus new licenses"*](rounds/2020-07-license-discuss-license-list-wg-creation-chestek-observed.txt#L31-L32) | B2・増殖。2023 の勧告に同じ句が在る（§1.591） |
+
+**読み。**
+- (1) **増殖と B2。** 増殖を抑える向きは、記録の上で 2000 年から 2020 年まで続いた（2000 年の「既存のものを使え」、2005 年の「書く前に二度考える」、2008 年の「軽く出されたものを承認すると害になる」）。2020 年の委員長の文は、その向きが適したライセンスを外したかもしれないと認めた。ただし、作業部会が挙げた見直しは「使われているライセンスと新しいライセンスで基準を分ける」で、2023 年の勧告に [*"Reevaluate the criteria for approving licenses, potentially setting different standards for licenses in use versus new licenses"*](rounds/2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt#L18-L18) と同じ句で残り、結果は Legacy（使われているライセンスの道）になった。使用者が 1 件の新しいライセンスには、この救いは届かない。
+- (2) **使用の測り。** 2005 年の委員会は、使っている project の規模で層を分けると書いた。いまの委員長の Smith 氏は、2016 年（Intel のアドレス）に Black Duck の一覧を「人気」の測りの 1 つとして使い、その方法への批判も同じ文に書いた。ACD の使用は、このリポジトリ 1 件である（B2）。
+- (3) **承認は残る。** 憲章は、ライセンスを付け直させる行動を取らないと書いた。Majerus 氏も、承認したものは承認のままにすると書いた。2019 年に、使われていないことを理由に steward でない人が退役を求めた CPAL 1.0 は、SPDX の一覧（licenseListVersion 4103e93）でいまも承認済みである（[写しの頭](rounds/2026-12-22-approved-licences-reasonable-standard-spdx-snapshot.txt#L5-L6)・[CPAL-1.0 の行](rounds/2026-12-22-approved-licences-reasonable-standard-spdx-snapshot.txt#L80-L80)）。`ACD-1.0.against.md` の 146 番・209 番（承認の取り消し）と同じ向きである。
+- (4) **B1。** 2008 年の Perens 氏は、法律家が見ていない文は、それに頼る開発者を害しうると書いた。2009 年の TVA（§1.592）と同じ向きである。ACD には法律家がいない。
+- (5) **献呈の形。** 2003 年の Rosen 氏は、公有への献呈より、条件を決められる契約のライセンスを勧めた。同じ人が 2007 年に「承認されたライセンスで出し、条件を放棄せよ」と書いたこと（`ACD-1.0.against-2.md` の 343 番）の、4 年前の同じ向きである。ACD は条件を持たない献呈である。
+- (6) **版。** 2013 年の FAQ（Villa 氏）は、変種が承認されているとは言えないとした。OSI が承認するのは特定の字である。このリポジトリが適用する版と、出す版を同じにする手順（`REVISION-PROTOCOL.md` の確定手順 (5)）は、この線に沿っている。
+
+**逆側。**
+1. 通に OSI の役が書かれているのは、Rosen 氏 2000（事務局長）、Majerus 氏 2005（法務の担当・委員長）、Chestek 氏 2020（委員長）だけである。Perens 氏は 2008 年に OSI を代表しないと書き、2019 年の署名にも OSI の役は無い。Rosen 氏 2003 と Villa 氏 2013 の通にも役の署名は無く、Smith 氏 2016 は Intel のアドレスで書いた。census の決める側の一覧は名前で照らすので、発言の時に決める側だったことは、この一覧からは出ない。
+2. 2020 年の委員長の文は、作業部会の任務を書いたもので、決定ではない。*may have* と留保もしている。
+3. 2000 年の「創意を」は 2005 年の増殖委員会より前の文で、その後の記録は厳しくなる向きである。有利な文としてこれだけを引くのは、選り好みになる。
+4. CPAL がいまも承認済みであることは、SPDX の旗から読んだ。OSI が退役の依頼に答えた記録は読んでいない。Perens 氏の 2 通目は、使われていないという前提を自分で揺らしている（Mulesoft が使っていた）。
+5. Rosen 氏 2003 は、学術の論文の帰属についての文で、ソフトウェアや OSD についての文ではない。OSI は 2020 年に Unlicense を承認した（`ACD-1.0.board-decisions.md` の冒頭の承認通知の例）。公有に近い形が承認されないとは言えない。
+6. Villa 氏の FAQ は、古い permissive ライセンスの数語の変種についての文で、steward が番号を付けた版の話ではない。
+7. 29 本のうち 19 本は頭を読んだだけである。
+
+**この節が establish しないこと**: いまの OSI が新しいライセンスに使われていることを求めること。法律家のレビューが要件であること。ACD が 2020 年の文の言う「適したライセンス」に当たること。19 本の頭だけ読んだ会話に、ACD に当たる論点が無いこと。
+
+**反映**: against に B1 の不利な記録を 1 行（Perens 氏 2008・法律家が見ていない文は開発者を害しうる・逆側に OSI を代表しないと明記）→ ドシエ / `against-2.md` の 343 番に Rosen 氏 2003 を〔補い〕（同じ人の 4 年前の同じ向き・逆側に 2020 の Unlicense の承認）→ ドシエ / B2 に 2020 の作業部会の設置の理由（増殖の懸念が適したライセンスを外したかもしれないと委員長が書き、救いは Legacy へ行った）→ ドシエ / REVISION-PROTOCOL の確定手順 (5) の根拠に Villa 氏 2013 の FAQ → 統合 / 2 通以下の会話の読了の表（読了 10 本・頭だけ 19 本）→ 機械層 / 本文: なし。
+
+読んだ通（Message-ID）:
+- 2000-08-09 `<NBBBJCFHGLLKGPOEPHKBOEMIDAAA.lrosen@rosenlaw.com>`
+- 2000-11-29 `<NEBBKPHBALKOGJFBOLJNGEGADAAA.lrosen@rosenlaw.com>`
+- 2003-09-02 `<02b201c371c8$5a8d8d90$927ba8c0@ROSENGARDEN>`
+- 2005-04-18 `<04520710CFD6EC44B7DFD2EA5436A713029A2B07@exchsvc01.firm.fenwick.llp>`・`<04520710CFD6EC44B7DFD2EA5436A713029A2B08@exchsvc01.firm.fenwick.llp>`
+- 2005-06-09 `<9C9C7BC90E5D2C4CB82929A838A6987402528F@SVCEXCH01.firm.fenwick.llp>`
+- 2008-06-03 `<484500E2.7010301@perens.com>`・`<4845A14E.5050504@perens.com>`
+- 2013-07-08 `<CAFPTOkWmC0Qap7hjLwZ0x2u2cMKAwExJgVKu4vbPARFbUjXQLQ@mail.gmail.com>`
+- 2016-06-24 `<2D52F7EE739F8542A700CAB96276B519340535E3@FMSMSX108.amr.corp.intel.com>`
+- 2019-08-22 `<CAK2MWOtQWG4rFgeg1FPBF0kRCx8eW2gqHk9+cb6oKNadB4Y+Dw@mail.gmail.com>`・`<CAK2MWOv8q-SjRM8OqG3n9Vv1DxRKLkLAaJjc8ZxNd3Ad6WfD9A@mail.gmail.com>`
+- 2020-07-04 `<8be50daf-2b0d-748a-b9fb-3b246d35a93c@opensource.org>`
+
+頭だけ読んだ（読了に数えない）: 2002〜2007 の Rosen 氏の 6 本（OSL/AFL 2.1 §10・UCITA・OSL 3.0 と増殖・de-recommendation・AFL/OSL での受け入れ・AFL 3.0）、Prabhakar 氏の 3 本（Reusable Licenses・Certification・OSI Editors）、Nelson 氏の 3 本（spam の filter・LLGPL・2007-06-06 の理事会）、Masson 氏の 2 本（2019-12 の月の要約 2 つ）、Villa 氏 2010（MPL の互換の条）、Fogel 氏と Villa 氏 2011（MPL 2.0 RC2）、Kuhn 氏 2014（copyleft.org）、Rosen 氏 2019-02（server の会話）、Rosen 氏 2023-11（行動の注意への返事）。

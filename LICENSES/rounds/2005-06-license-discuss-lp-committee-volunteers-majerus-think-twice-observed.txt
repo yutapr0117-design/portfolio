@@ -1,0 +1,118 @@
+Source: OSI license-discuss public archive, 2005-June.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2005-June.txt=2026-11-07T05:15:37Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "Last reminder: volunteers to help with the OSI license-proliferation"
+Selected-subjects: ["Last reminder: volunteers to help with the OSI license-proliferation committee"]
+Senders: Laura Majerus
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From LMajerus at fenwick.com  Thu Jun  9 21:49:55 2005
+From: LMajerus at fenwick.com (Laura Majerus)
+Date: Thu, 9 Jun 2005 14:49:55 -0700
+Subject: Last reminder: volunteers to help with the OSI license-proliferation committee
+Message-ID: <9C9C7BC90E5D2C4CB82929A838A6987402528F@SVCEXCH01.firm.fenwick.llp>
+
+
+All,
+
+I'd like to re-post this request for volunteers to help with the OSI
+license-proliferation committee.
+We've received a number of volunteers to help with committee work.
+Thanks for your patience in waiting to hear back.
+
+If anyone who has not already contacted me is interested in
+volunteering, please send me an email.  I'll be getting back in touch
+with you all soon.
+
+Laura Majerus
+OSI, Director of Legal Affairs
+---------------------------------------------------------
+
+[sent 4/18/05]
+
+I'm chair of the LP committee and we definitely want to have members
+(and input) from all kinds of people - developers, end users, business
+folk, non-US members, and so on.  This is an advisory committee to the
+OSI board. Its charter is to think about ways to chip away at the
+license proliferation issue from a variety of directions, and I'd love
+to get input from people about what type of actions we should be
+recommending to do that. I found the license proliferation discussion of
+a couple of weeks ago very helpful. (And I'm not sure we need to repeat
+that entire discussion again in response to this email.  Please.)
+
+We are starting on a tiering project, although I personally think that
+the term "deprecate" has non-techie meanings that make people
+unnecessarily nervous.  What we would like to do is try to open a
+discussion about what it would take to convince people use a smaller
+subset of already approved licenses and to think twice before writing
+more licenses. I personally don't envision that we would de-approve
+previously approved licenses to the point where the license couldn't be
+called Open Source.  That's a different thing from recommending that
+they not be used.  The purpose of the LP committee is to chip away at
+the proliferation situation from several different angles.  Tiering is
+one way to do this.  The license wizard discussed earlier is another.
+Hopefully the committee and this list will come up with more.
+
+Which licenses are in which groups?  At this point, we don't know. We
+would love it if more companies would follow Intel's lead when it
+recently asked that OSI no longer recommend its Intel Open Source
+License.  So far, no one except Intel has volunteered to have their
+license be "no longer recommended."
+
+
+The general idea is that the LP committee will (in this order):
+
+1) ask for volunteers to be on the LP committee. This committee needs to
+be relatively small or we will never get anything done. I anticipate
+asking for community input along the line.  Possibly we should move LP
+discussion to a separate email list.
+
+2) decide on criteria for tiering licenses.  One criterion that I know
+already is that we will be looking at the size of projects using the
+licenses.  Thus, my comment of a couple of days ago that we will never
+"un-recommend" the GPL.  It seems self-evident that the gpl gets put in
+the approved license tier based on its user base alone. I anticipate
+that the committee's criteria discussion will be sprightly!
+
+3) actually apply the criteria and tier the licenses into roughly three
+buckets: a) recommended b) OK and c) no longer recommended. Being in any
+of these buckets does NOT mean that a license is no longer open source
+or that it is somehow no longer approved by OSI.  Once we approve a
+license, it should stay approved.  We would just prefer that people use
+a smaller subset of licenses going forward.  We can't MAKE people use
+any specific license, of course.  People can continue to use
+"non-recommended" and "OK" licenses if they want.
+
+Again, I personally anticipate discussing with the various license
+stewards what actions we want to take with their licenses.  It seems
+like a bad idea to surprise people with this. No license steward should
+wake up one morning to find out that his license is in the "OK" bucket.
+
+
+4) Make recommendations to the OSI board about adopting the tiers we
+have come up with.
+
+Someone asked about the committee's formal charter.  I will post that to
+the list in a minute.
+
+Questions welcome, of course!
+
+Laura Majerus
+OSI, Director of Legal Affairs
+
+
+
+
+ATTENTION:
+The information contained in this message may be legally privileged
+and confidential.  It is intended to be read only by the individual
+or entity to whom it is addressed or by their designee. If the reader
+of this message is not the intended recipient, you are on notice that
+any distribution of this message, in any form, is strictly prohibited.
+If you have received this message in error, please immediately notify
+the sender and/or Fenwick & West LLP by telephone at (650) 988-8500
+and delete or destroy any copy of this message.
+
+

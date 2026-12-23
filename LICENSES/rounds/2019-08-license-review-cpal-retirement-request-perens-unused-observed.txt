@@ -1,0 +1,103 @@
+Source: OSI license-review public archive, 2019-August.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2019-August.txt=2026-10-24T12:28:23Z
+Messages: 2 selected from 2 subject-filter matches.
+Subject-filter: literal "Request for License Retirement: CPAL 1.0"
+Selected-subjects: ["Request for License Retirement: CPAL 1.0"]
+Senders: Bruce Perens
+Position: Not addressed to us. Observed. The messages are kept whole, including the passages they quote inline.
+
+----- begin verbatim -----
+From bruce at perens.com  Thu Aug 22 20:31:33 2019
+From: bruce at perens.com (Bruce Perens)
+Date: Thu, 22 Aug 2019 13:31:33 -0700
+Subject: [License-review] Request for License Retirement: CPAL 1.0
+Message-ID: <CAK2MWOtQWG4rFgeg1FPBF0kRCx8eW2gqHk9+cb6oKNadB4Y+Dw@mail.gmail.com>
+
+I am requesting retirement of CPAL 1.0
+
+It says on the OSI web site that a request for retirement can only be made
+by the license steward. However, the license steward was a business that
+does not appear to exist any longer. I see this information on
+Wikipedia: "On May 1, 2012, Socialtext was acquired by Bedford Funding, a
+$1.4 billion private equity firm that also owns Peoplefluent and the
+product was intergrated in its portfolio." I see various github
+repositories making use of the license with no changes more recent than 8
+years ago.
+
+Thus, I submit that in the name of removing useless and completely unused
+licenses from the set of approved licenses, other parties should be allowed
+to request the retirement of a license with no remaining steward.
+
+At this time, I can find no active use of the license at all, only
+historical use. And IMO it was a mistake for OSI to approve the license at
+all. It was very contentious at the time, received a lot of press, and in
+the aftermath, was completely useless. So, retirement for the purpose of
+cleaning up a mistake seems to be a good reason, too.
+
+    Thanks
+
+    Bruce
+
+-- 
+Bruce Perens - Partner, OSS.Capital.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20190822/a42dfd2a/attachment-0001.html>
+
+From bruce at perens.com  Thu Aug 22 23:33:03 2019
+From: bruce at perens.com (Bruce Perens)
+Date: Thu, 22 Aug 2019 16:33:03 -0700
+Subject: [License-review] Request for License Retirement: CPAL 1.0
+In-Reply-To: <CAK2MWOtQWG4rFgeg1FPBF0kRCx8eW2gqHk9+cb6oKNadB4Y+Dw@mail.gmail.com>
+References: <CAK2MWOtQWG4rFgeg1FPBF0kRCx8eW2gqHk9+cb6oKNadB4Y+Dw@mail.gmail.com>
+Message-ID: <CAK2MWOv8q-SjRM8OqG3n9Vv1DxRKLkLAaJjc8ZxNd3Ad6WfD9A@mail.gmail.com>
+
+It was pointed out to me that Mulesoft was using the CPAL license:
+https://www.mulesoft.com/cpal
+I seem to remember that they very loudly went to a not-quite-Open-Source
+license, but perhaps not for all of the modules named.
+
+    Thanks
+
+    Bruce
+
+
+On Thu, Aug 22, 2019 at 1:31 PM Bruce Perens <bruce at perens.com> wrote:
+
+> I am requesting retirement of CPAL 1.0
+>
+> It says on the OSI web site that a request for retirement can only be made
+> by the license steward. However, the license steward was a business that
+> does not appear to exist any longer. I see this information on
+> Wikipedia: "On May 1, 2012, Socialtext was acquired by Bedford Funding, a
+> $1.4 billion private equity firm that also owns Peoplefluent and the
+> product was intergrated in its portfolio." I see various github
+> repositories making use of the license with no changes more recent than 8
+> years ago.
+>
+> Thus, I submit that in the name of removing useless and completely unused
+> licenses from the set of approved licenses, other parties should be allowed
+> to request the retirement of a license with no remaining steward.
+>
+> At this time, I can find no active use of the license at all, only
+> historical use. And IMO it was a mistake for OSI to approve the license at
+> all. It was very contentious at the time, received a lot of press, and in
+> the aftermath, was completely useless. So, retirement for the purpose of
+> cleaning up a mistake seems to be a good reason, too.
+>
+>     Thanks
+>
+>     Bruce
+>
+> --
+> Bruce Perens - Partner, OSS.Capital.
+>
+
+
+-- 
+Bruce Perens - Partner, OSS.Capital.
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20190822/fe0f7d83/attachment-0001.html>
+
