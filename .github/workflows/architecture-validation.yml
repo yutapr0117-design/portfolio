@@ -194,7 +194,11 @@ jobs:
       # which drifts as Checks are added). v80+ CI hygiene: this is the SINGLE blocking
       # invocation of the script in this workflow (the historical step-30 duplicate
       # was removed). If new checks are added, they are picked up here automatically.
+      # CHECK_TIMING=1 (2026-12-23・機械層): 終わりに module ごとの run の所要の上位を 1 行出す (consistency_timing.py)。
+      # この step が PR の待ちの大半で、どこを削るかを log の数で選ぶため。判定は変えない
       - name: "BLOCKING: Repository consistency check (all canonical invariants)"
+        env:
+          CHECK_TIMING: "1"
         run: python3 .github/scripts/check_repository_consistency.py
 
       - name: Verify Async Font Loading (Core Web Vitals)
