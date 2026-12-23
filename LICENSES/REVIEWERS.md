@@ -207,8 +207,8 @@ analysis in this directory, much of which was written against 1.0; this page cit
 - **From 1.4 to 1.5 the numbering changed again, almost everywhere.** ACD-1.5, which the root
   [`LICENSE`](../LICENSE) applies, puts ACD-1.4's 80 clauses into 52; only §1.1 and §1.10 keep their numbers,
   so a section number from this page, looked up in the applied text, usually lands on a different clause.
-  Two ACD-1.4 clauses have no ACD-1.5 place at all: §6.5 (that Section 6 operates on its own footing, with the
-  reasons for saying so) and §8.3 (that nothing reserves a patent claim as to the acts §§8.1 and 8.4
+  Two ACD-1.4 clauses have no ACD-1.5 place at all: §6.5 (that Section 6 operates on its own footing and states
+  expressly what Sections 3 to 5 and 8 would permit anyway, with the reasons for stating it) and §8.3 (that nothing reserves a patent claim as to the acts §§8.1 and 8.4
   describe; in ACD-1.5 the reach of the patent licence is set by §2.3). The 1.6 draft keeps every ACD-1.5
   number and adds clauses. [`CLAUSE-MAP-1.4-1.5.tsv`](CLAUSE-MAP-1.4-1.5.tsv) and
   [`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv) give the place of each clause, with notes in Japanese;
