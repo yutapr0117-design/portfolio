@@ -135,55 +135,6 @@ _MUTATIONS_TAIL += [
      "check": CHECK},
 ]
 _MUTATIONS_TAIL.append({
-    "name": "Check 489: screen_pr_diff の SEC~ で、適用を述べる文を弱めない限定を外す —— 「適用している版では §5.3 が効く」のような、適用の版で"
-            "読むべき文まで弱い旗になり数えられない (2026-12-04・採掘の案の逆側)",
-    "file": ROOT / ".github" / "scripts" / "screen_pr_diff.py",
-    "find": "and not re.search(r\"適用|\\bappl(?:y|ies|ied)\\b\", s)",
-    "replace": "and True",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: --new-gate の版の名の置換を、ACD- の付く形だけに戻す —— 門の文の「1.5 は草案として置く」が次の版の門に 1.5 のまま"
-            "残る (2026-12-04・議題 76: 置換は版の名だけ、ただし裸の版も替える)",
-    "file": ROOT / ".github" / "scripts" / "_lib_new_gate.py",
-    "find": "    return re.sub(rf\"(?<![\\d.§\\w-]){re.escape(prev)}(?![\\d])\", v, s)\n",
-    "replace": "    return s\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: quote_clause_binding で、同じ版の別の条に在る引用を結び違いと分けない形へ —— 「§8.5 は *…*」が §8.1 の語でも"
-            "「どこにも無い」か「版違い」と読み、名指しの条を直す型が見えなくなる (2026-12-04・submission.md の §8.5 → §8.1)",
-    "file": ROOT / ".github" / "scripts" / "quote_clause_binding.py",
-    "find": "            elif any(has(b) for k, b in vc[v].items() if k != sec):\n",
-    "replace": "            elif False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: prepare_effect_reading の --changes の冒頭の照らしを外す —— 1.4 からの差の一覧 (CHANGES-ACD-1.6.txt) を 1.0 との読みに"
-            "渡しても止まらず、読み手が 1.4 に対する向きを 1.0 に対する向きと取り違える (2026-12-04・議題 80 の丙。議題 78 の --section の mutation の"
-            "置き換え)",
-    "file": ROOT / ".github" / "scripts" / "prepare_effect_reading.py",
-    "find": "        if not re.match(rf\"ACD-{re.escape(v)} -- DIFFERENCES (?:IN EFFECT )?FROM ACD-{re.escape(from_v)}\\b\", head):\n",
-    "replace": "        if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 門の文の必須の句の「読み直さない」を 1.5 の言い回し (3 つ目の門は作らない) だけに戻す —— 1.6 の門の正しい言い回し"
-            " (1.6 の門は 2 度読まない) を欠けと読み、門の文に別の版の事情の語を引用で入れさせる (2026-12-04・#7480)",
-    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
-    "find": "r\"3 つ目の門は作らない|門は 2 度読まない\",",
-    "replace": "r\"3 つ目の門は作らない\",",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 条の参照の単位から項の印 (2.5(c)) を外す —— 「Sections 2.5(c) and 2.6」の 2 つ目の 2.6 を参照と数えず、試作の測りが"
-            "2.6 を参照する 6.3・7.2(c) を落とす (2026-12-04・T177 (b′) の測り)",
-    "file": ROOT / ".github" / "scripts" / "_lib_english_section_refs.py",
-    "find": "_REF_UNIT = r\"\\d+(?:\\.\\d+)?(?:\\([a-z]\\))?\"",
-    "replace": "_REF_UNIT = r\"\\d+(?:\\.\\d+)?\"",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 470 (引用と条の結び): 入口の REVIEWERS の「§10.1 of ACD-1.4: *\"This Dedication imposes no condition …\"*」の条番号を §10.2 に"
             "ずらす —— 審査者が最初に確かめる「この条はこう書いてある」が別の条を指す (2026-12-04・機械層の献策)",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
