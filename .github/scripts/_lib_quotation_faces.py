@@ -33,7 +33,7 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
     for p in sorted(L.glob("*.md")):
         if p.name in faces or p.name in declared or p.name in _NOT_OUTWARD470D or _RECORD470D.search(p.name):
             continue
-        n = len(re.findall(r"§\s?\d{1,2}\.\d{1,2}(?![\d.]\d)", p.read_text(encoding="utf-8")))
+        n = section_refs_470d(p.read_text(encoding="utf-8"))
         if n >= 10:
             cands.append(f"{p.name} ({n})")
     check(not cands,
@@ -41,6 +41,36 @@ def declared_faces_470d(ROOT, check, _OUTWARD470B):
           (f"Check 470d (ADVISORY・逆側): §N.M を 10 以上引くのに clause-numbers の宣言も _OUTWARD470B への載りも無い冊: {cands}。"
            "審査者に条の番号で読ませる文書なら冒頭に clause-numbers を書いて面へ、作業記録なら _NOT_OUTWARD470D に理由を書いて外す"),
           blocking=False)
+    # 470d (ADVISORY・宣言の無い面) (2026-12-23・議題 148・機械層の発議): 逆側の ADVISORY は 470b の面を外し、508 は宣言の在る冊しか見ないので、
+    #   面に在るのに clause-numbers を宣言しない冊は、議題 146 の付け替えの A の冊 (ADOPTING ほか) でもどこにも拾われなかった。名に版を
+    #   持つ冊 (ACD-1.N.*・ACD-1.N-*) は名がその版の番号を名乗るので外す (Check 470 の版の地図)。理由の表 _UNDECLARED_FACE_REASONS470D
+    #   の初期値はドシエが冊ごとに決める。表が来るまでは候補を全部名指す (黙らせない)。BLOCKING にするかは替えた日の後の別の議題
+    undecl = []
+    for p in sorted(L.glob("*.md")):
+        if (p.name not in faces or p.name in declared or p.name in _UNDECLARED_FACE_REASONS470D
+                or re.match(r"ACD-\d+\.\d+[.-]", p.name)):
+            continue
+        n = section_refs_470d(p.read_text(encoding="utf-8"))
+        if n >= 10:
+            undecl.append(f"{p.name} ({n})")
+    check(not undecl,
+          "Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を 10 以上引く冊 (名に版を持たない) は、すべて clause-numbers を宣言するか理由の表に在る",
+          (f"Check 470d (ADVISORY・宣言の無い面): 面に在り §N.M を 10 以上引くのに clause-numbers の宣言も理由も無い冊 {len(undecl)}: {undecl}。"
+           "条の番号の読み方を冒頭で宣言する (clause-numbers: ACD-x.y・記録なら clause-numbers-role: record も) か、"
+           "_lib_quotation_faces._UNDECLARED_FACE_REASONS470D に理由を書いて外す"),
+          blocking=False)
+
+
+def section_refs_470d(text: str) -> int:
+    r"""470d の 2 つの ADVISORY が数える条の参照 §N.M の数。§1.NNN (採掘の記録の節の番号・§1.565 の形) は条でないので数えない
+    (2026-12-23・議題 148 の (a)・採掘の条件: 旧い型 (?![\d.]\d) は §1.565 の頭の §1.56 を条と数えていた)。§N.M.K (節の中の小節) も数えない。
+
+    >>> section_refs_470d("§2.1 と § 7.2(b)、§10.4 は条")
+    3
+    >>> section_refs_470d("§1.565 は採掘の節、§2.1.3 は小節、§1.7 は条")
+    1
+    """
+    return len(re.findall(r"§\s?\d{1,2}\.\d{1,2}(?!\d|\.\d)", text))
 
 
 def row_versions_470c(row: str, bodies: dict) -> set:
@@ -150,6 +180,35 @@ def declaration_boundary_selftest_errors():
             if (len(observed) != 1 or observed[0][0] != wanted
                     or (not wanted and "unlisted.md" not in observed[0][1])):
                 bad.append(f"470d front matter: {label}")
+    # 宣言の無い面の ADVISORY (議題 148・2026-12-23): 面に在り宣言の無い冊を名指し、宣言・版の名・理由の表・§1.NNN だけの冊は名指さない。
+    #   ADVISORY は週次 probe で捕捉を測りにくいので、ここ (489 の BLOCKING) で形を当てる
+    import doctest
+    runner = doctest.DocTestRunner(verbose=False)
+    for test in doctest.DocTestFinder().find(section_refs_470d, "section_refs_470d", globs={"section_refs_470d": section_refs_470d}):
+        runner.run(test, out=lambda _x: None)
+    if runner.failures:
+        bad.append("470d の §N.M の数え (section_refs_470d) の doctest が外れた")
+    refs = "§2.1 と §7.2(b) " * 5
+    for label, name, text, wanted in (("宣言の無い面", "face.md", refs, True),
+                                       ("宣言した面", "face.md", "---\nclause-numbers: ACD-1.4\n---\n" + refs, False),
+                                       ("版を名に持つ面", "ACD-9.4.face.md", refs, False),
+                                       ("理由の表の冊", "reasoned-face.md", refs, False),
+                                       ("採掘の節だけの面", "face.md", "§1.565 " * 10, False),
+                                       ("9 件の面", "face.md", "§2.1 " * 9, False)):
+        with tempfile.TemporaryDirectory() as directory:
+            licenses = Path(directory) / "LICENSES"
+            licenses.mkdir()
+            (licenses / "declared.md").write_text(base, encoding="utf-8")
+            (licenses / name).write_text(text, encoding="utf-8")
+            seen = []
+            _UNDECLARED_FACE_REASONS470D["reasoned-face.md"] = "自己検査の作り物"
+            try:
+                declared_faces_470d(Path(directory), lambda ok, good, error, blocking=True: seen.append((ok, error))
+                                    if "宣言の無い面" in good else None, ["declared.md", name])
+            finally:
+                del _UNDECLARED_FACE_REASONS470D["reasoned-face.md"]
+            if len(seen) != 1 or (not seen[0][0]) != wanted or (wanted and name not in seen[0][1]):
+                bad.append(f"470d 宣言の無い面: {label}")
     return bad
 
 
@@ -159,6 +218,9 @@ _RECORD470D = re.compile(r"readings|review-(?!responses)|reviewer-|board-decisio
                          r"|TRIAL|CHANGELIST|SELF-AUDIT|EFFECT-DIFF|UNIQUE-READING|TRIAGE|DRAFT|against|errata|BOTTLENECKS"
                          r"|READ-THREADS|AUDIT|OSI-EVENTS|PEER-REVIEW|BLIND|REFLECTION|AS-OF|FROZEN|README|PLAN|PROTOCOL|SYNTHESIS|LEGAL")
 # 型に当たらない記録 (理由つき・470d の逆側)。jurisdictions と comparison は 1.0 と 1.4 の番号が混ざる冊で、面に入れるかは議題 43 で数えて決める
+# 面に在るのに clause-numbers を宣言しない冊の理由 (470d の ADVISORY・宣言の無い面・議題 148)。冊の名 → 理由。初期値はドシエが冊ごとに決め、
+#   議題 146 の付け替えの A の冊 (〔補い〕込み) を「記録」に入れない (入れると ADVISORY がその冊について黙る)
+_UNDECLARED_FACE_REASONS470D = {}
 _NOT_OUTWARD470D = {
     "ACD-1.0.discussion-log.md": "license-discuss から license-review への橋渡しの議論ログ (記録)",
     "ACD-1.4-RESEARCH-RECORDS.md": "1.4 の作業で外部資料を当てた記録 (audience は実装者と監査人)",

@@ -96,6 +96,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        72 の条件)** が数える: §N.M を 10 以上引き、宣言も面への載りも無い冊。導入の日に 66 冊が当たり、59 冊は作業記録の名の型 (_RECORD470D)、
        3 冊は理由つきの表 (_NOT_OUTWARD470D) で外し、外向きの 2 冊 (QUESTIONS-FOR-PRACTITIONERS・ADOPTING) は面へ足した (470b 22 冊 1080 片・
        470c 323 件・506 30 件で緑)。残る 2 冊 (jurisdictions・comparison) は 1.0 と 1.4 の番号が混ざり、面に入れるかは議題 43 で決める。
+       **宣言の無い面 (ADVISORY・2026-12-23・議題 148)**: 逆側は面を外し 508 は宣言の在る冊しか見ないので、面に在り §N.M を 10 以上引くのに
+       clause-numbers を宣言しない冊 (名に版を持つ ACD-1.N.* と理由の表 _UNDECLARED_FACE_REASONS470D を除く) を名指す。§1.NNN (採掘の節) と
+       §N.M.K は条と数えない (section_refs_470d・逆側も同じ数え)。導入の日に 14 冊。BLOCKING にするかは理由の表を入れた後の別の議題。
 
   505. **委員長でなかった時期の発言者を「委員長」「chair」と書かないこと** (BLOCKING・2026-11-25・議題 33):
        決める側の誰が、どの資格で言ったかは重みを変える (against #186)。2026-10 に約 115 か所を直した型が、提出の材料 2 か所で再発した

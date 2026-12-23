@@ -164,6 +164,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 470d の宣言の無い面の ADVISORY が名に版を持つ冊を外さない形 —— 版の名でその版の番号を名乗る冊 (ACD-1.4.clause-reference など) "
+            "まで「宣言が無い」と名指し、候補が理由の表の外で膨らむ (2026-12-23・議題 148・機械層 b4c023)。489 が回す宣言の境の自己検査の「版を名に持つ面」が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_quotation_faces.py",
+    "find": "                or re.match(r\"ACD-\\d+\\.\\d+[.-]\", p.name)):\n",
+    "replace": "                ):\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: quote_clause_binding が理由つきの印 (binding-ok) を読まない形へ —— 道具の外れを印で外す逃げ口が効かず、"
             "正しい新しい書き方の行が BLOCKING の RED のまま PR を止める (2026-12-05・議題 83 の条件 2)",
     "file": ROOT / ".github" / "scripts" / "quote_clause_binding.py",
