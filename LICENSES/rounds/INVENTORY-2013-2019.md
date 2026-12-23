@@ -42,6 +42,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2015-10 | `license-discuss` | **観測（Moen 氏の 1 通・献呈が効かない所で働く許諾が CC0 を隙の無いものにし、その代わりに長くした）** | `2015-10-license-discuss-bsd3-moen-cc0-airtight-observed.txt` |
 | 2013-07〜08 | `license-discuss` | **観測（"Open source license chooser choosealicense.com launched." から 5 通・選択サイトを案内するか、偏り、「無名には理由がある」、増殖の何が悪いか）** | `2013-07-and-08-license-discuss-choosealicense-observed.txt` |
 | 2013-07 | `license-review` | **観測（CeCILL 2.1 の承認の知らせ 1 通・2013-07-08）** | `2013-07-license-review-cecill-2-1-villa-approved-published-observed.txt` |
+| 2013-07 | `license-discuss` | **観測（2013-07・Villa 氏・数語だけ違う変種の FAQ・変種ごとに出すことを勧める答えには関心が無い）** | `2013-07-license-discuss-faq-slight-variations-villa-observed.txt` |
 | 2013-03 | `license-review` | **観測（"CeCILL license V2.1 for Approval" の 2013 年の会話から 2 通・1 年止まった提出の再開と、委員長の謝罪）** | `2013-03-license-review-cecill-2-1-restart-observed.txt` |
 | 2013-03 | `license-discuss` | **観測（Villa 氏の 1 通・Fontana 氏の「Frameworx は急いで承認された」を引いて取り下げの手続きを問う）** | `2013-03-license-discuss-delisting-villa-opener-observed.txt` |
 | 2013-03 | `license-discuss` | **観測（Villa 氏の 1 通・起草の質の評価は主観的）** | `2013-03-license-discuss-delisting-villa-subjective-observed.txt` |
@@ -113,6 +114,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-08 | `license-discuss` | **観測（license-discuss 2019-08 から 1 通・Moderators）** | `2019-08-license-discuss-moderators-action-not-censor-technical-content-observed.txt` |
 | 2019-08 | `license-review` | **観測（CAL Beta 2 の審査・Phipps 氏 2019-08-23・moderator の量と長さの目安 —— 1 日に 2〜3 通を超えるのは例外）** | `2019-08-license-review-cal-beta2-phipps-moderator-volume-guideline-observed.txt` |
 | 2019-08 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・Smith 氏が本文に drafting/ambiguity issues があると書いた）** | `2019-08-license-review-openldap-legacy-smith-drafting-ambiguity-observed.txt` |
+| 2019-08 | `license-review` | **観測（2019-08・Perens 氏・使われていない CPAL 1.0 の退役を steward でない者が求めた・2 通）** | `2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt` |
 | 2019-09 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・理事会が全会一致で承認した）** | `2019-09-license-review-openldap-legacy-chestek-approved-unanimous-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |
 | 2019-05 | `license-review` | **観測（LBNL BSD の旧来の承認から 1 通・Fontana 氏 2019-05-17・起草の基準は今のほうが高い）** | `2019-05-license-review-lbnl-fontana-higher-drafting-standards-observed.txt` |
@@ -124,6 +126,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2013-08 | `license-discuss` | **観測（Rosen 氏の 1 通・OWFa の後継者を縛る約束、倒産法 365(n)、迂回しない約束）** | `2013-08-license-discuss-owfa-successors-bankruptcy-observed.txt` |
 | 2016-06 | `license-review` | **観測（Moritz30 の提出から 6 通・読めなければ適合しないと推定する、法律家への相談を要件にしない、長い語は効くために要る）** | `2016-06-license-review-moritz30-unclear-means-nonconformant-observed.txt` |
 | 2016-06 | `license-review` | **観測（Moritz30・Piana 氏 2016-06-07・5 条の新しいライセンスが定められていない）** | `2016-06-license-review-moritz30-piana-new-license-undefined-observed.txt` |
+| 2016-06 | `license-review` | **観測（2016-06・Smith 氏・Black Duck の上位一覧は「人気」の 1 つの測り・CPAL は 1% 未満）** | `2016-06-license-review-badgeware-history-smith-black-duck-measure-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React の別ファイルの特許許諾と、CC0 に添える特許の文言・4 通）** | `2016-12-license-discuss-react-patents-and-cc0-patent-language-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React のライセンスの会話から 1 通・Mitchell 氏 2016-12-02・すべての知的財産を名指すライセンスは無い）** | `2016-12-license-discuss-react-mitchell-all-ip-by-name-observed.txt` |
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |

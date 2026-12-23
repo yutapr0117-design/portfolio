@@ -1,0 +1,104 @@
+Source: OSI license-discuss public archive, 2000-August.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2000-August.txt=2026-11-07T05:21:51Z
+Messages: 1 selected from 2 subject-filter matches.
+Subject-filter: literal "List of Open Source Licenses"
+Selected-subjects: ["List of Open Source Licenses"]
+Senders: Lawrence E. Rosen
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From lrosen at rosenlaw.com  Thu Aug 10 01:03:06 2000
+From: lrosen at rosenlaw.com (Lawrence E. Rosen)
+Date: Wed, 9 Aug 2000 18:03:06 -0700
+Subject: List of Open Source Licenses
+Message-ID: <NBBBJCFHGLLKGPOEPHKBOEMIDAAA.lrosen@rosenlaw.com>
+
+To all OSI license reviewers:
+
+I have listed below all "open source" licenses that have been submitted to
+OSI for approval.  If you have submitted a license that does not appear on
+this list, please let me know.  I also list those licenses that have already
+been approved.
+
+You'll note that many of the licenses are simply entered as text within an
+email sent to the distribution list.  This is an awkward procedure that
+makes it easy for readers to lose track of your license.  (I'm also guilty
+of this; I submitted a license for approval that was hidden in email.)
+Those of you who have done this, please resubmit your license with a URL to
+the place where the license can be displayed with a browser; PDF or HTML
+formats generally work.
+
+Obviously the OSI board cannot review all these licenses immediately.  The
+license reviewers must set some priority.  We welcome suggestions on how to
+prioritize this list.  For example, if your license is basically a copy of
+an already approved license with minor changes, you can save us work by
+identifying those changes.  Alternatively, just use an existing license!
+
+Thanks for your cooperation and understanding as we clean up the license
+approval backlog.
+
+/Larry Rosen
+Executive Director, OSI
+650-366-3457
+lrosen at rosenlaw.com
+
+******************** LIST OF APPROVED LICENSES FOLLOWS
+
+* GNU General Public License:
+http://www.opensource.org/licenses/gpl-license.html
+* GNU Library or 'Lesser" Public License:
+http://www.opensource.org/licenses/lgpl-license.html
+* BSD License: http://www.opensource.org/licenses/bsd-license.html
+* MIT License: http://www.opensource.org/licenses/mit-license.html
+* Artistic License: http://www.opensource.org/licenses/artistic-license.html
+* Mozilla Public License v. 1.0: http://www.mozilla.org/MPL/MPL-1.0.html
+* Qt Public License: http://www.trolltech.com/products/download/freelicense/
+* IBM Public License v. 1.0:
+http://www.research.ibm.com/jikes/license/license3.htm
+* MITRE Collaborative Virtual Workspace (CVW) License:
+http://cvw.mitre.org/cvw/licenses/source/license.html
+* Ricoh Source Code Public License:
+http://www.risource.org/RPL/RPL-1.0A.shtml
+* Python License: http://www.python.org/doc/Copyright.html
+* zlib/libpng License: http://www.opensource.org/licenses/zlib-license.html
+* Apache Software License: http://www.apache.org/LICENSE
+
+******************** LIST OF SUBMITTED LICENSES FOLLOWS
+
+* Apple Public Source License: http://publicsource.apple.com/apsl
+* SGI OpenVault Public License:
+www.sgi.com/software/opensource/openvault/license.html
+* XML4C Distribution License Agreement: www.alphaworks.ibm.com/xml4c.nsf....
+* YAOSL (Foobar Softwware, Inc.): (in email on license-discuss)
+* MeepZor Consulting Public License: www.meepzor.com/packages/LICENSE.txt
+* XXX Public License: (in email on license-discuss)
+* GPL for Ftwalk: (in email on license-discuss)
+* XITE: not posted?
+* ATT Graphviz: not posted?
+* IBM Public License: (in email on license-discuss)
+* Zeratec Public License: (in email on license-discuss)
+* Larson CGM Generator Free Edition License: (in email on license-discuss)
+* ATT Source code Agreement Version 1.2D: (in email on license-discuss)
+* SOS Simple Open Source License: (in email on license-discuss)
+* Integrity Open Source License: (in email on license-discuss)
+* OpenDesk.com Public Source License: (in email on license-discuss)
+* 3dfx GLIDE Source Code General Public License: (in email on
+license-discuss)
+* WinGrid Free Public License: (in email on license-discuss)
+* Kennedy Open License (KOL): (in email on license-discuss)
+* Free World Licence [sic] V1: www.ross.net/fwl/version_1.shtml
+* Simple Public License v0.20: (in email on license-discuss)
+* Chebucto Suite License Agreement: (in email on license-discuss)
+* SGI Free Software License B: http://russnelson.com/SGIFreeSWLicB_1_1.html
+* Eiffel Forum License: (in email on license-discuss)
+* Sun Internet Standards Source License:
+http://openoffice.org/project/www/sissl_license.html
+* Jabber Open Source License: http://www.rosenlaw.com/html/Jabber.PDF
+* Design Science License: (in email on license-discuss)
+* Alternate Route Open Source License (AROSL): (in email on license-discuss)
+* Alternate Route Library Open Source License (ARLOSL): (in email on
+license-discuss)
+
+
+
