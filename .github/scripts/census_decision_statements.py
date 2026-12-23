@@ -421,6 +421,36 @@ def message_id_key(raw: str) -> str:
     return "".join((m.group(1) if m else raw).split()).lower()
 
 
+def subject_history(subject: str) -> str:
+    """件名が名指す旧い件名 (strip_subject_history が外す部分) を、返信・リストの印を除いて返す。無ければ ''。
+
+    >>> subject_history('Re: [License-review] Question and review (Was: Re: Request - University Jaume I License.)')
+    'Request - University Jaume I License.'
+    >>> subject_history('MS-PL/GPL compatibility, was Re: For Approval: Microsoft Permissive License')
+    'For Approval: Microsoft Permissive License'
+    >>> subject_history('New subject [Was: Old subject]'), subject_history('Why the licence was approved')
+    ('Old subject', '')
+    """
+    s = re.sub(r"^((\[[^\]]*\]|Re:|RE:|Fwd:|FW:|Aw:|AW:)\s*)+", "", decode_sender(subject))
+    m = re.search(r"(?:[\[(]\s*was\b\s*:?|\bwas\s*:|,\s*was\s+(?=(?:re|fwd?|aw)\s*:))(.*)$", s, re.I)
+    if not m or strip_subject_history(s) == s:
+        return ""
+    return subject_key(re.sub(r"[\])]\s*$", "", m.group(1)).strip())
+
+
+def renamed_conversations() -> dict:
+    """旧い件名の key → その件名を「was」で名指して続いた会話の key の集合 (写しをもう 1 回読む)。"""
+    out = collections.defaultdict(set)
+    for _f, head, _b in messages():
+        raw = field(head, "Subject")
+        old = subject_history(raw)
+        if old:
+            ok, nk = title_key(old), title_key(subject_key(raw))
+            if len(ok) >= 6 and ok != nk:
+                out[ok].add(nk)
+    return out
+
+
 def rounds_message_ids():
     """rounds/ に逐語で置いた通の Message-ID (折り返した見出しもつなぐ)。件名の違う写しでも通を指せる (2026-12-23・採掘の
     依頼: 決定の形の 2 通以下の会話のうち 10 本は、通が既に rounds/ に在った)。rounds_titles と同じく、読了には数えない。"""
@@ -613,9 +643,11 @@ def threads(out):
           + (f": {_zero} —— 表示名の書き方の違いで照らし損ねていないか、写しの From を grep して DECIDER_ADDRS か注を足す" if _zero else ""))
     rows, topical, small = [], [], []
     in_rounds_ids = rounds_message_ids()
+    was_map = renamed_conversations()
     for key, cs in convs.items():
         for start, _end, g in cs:
             seen, n, words, hits, topic, unquoted = set(), 0, 0, 0, 0, []
+            dec = []  # 重複を外した決める側の通 (Message-ID, 本文)。両方の list に送られた同じ通を 2 回数えない
             for _t, date, sender, title, body, fname, msgid in g:
                 identity = message_key(sender, date, body, msgid)
                 if identity in seen:
@@ -628,6 +660,7 @@ def threads(out):
                 topic += len(TOPIC.findall(text))
                 if is_decider(sender):
                     words += len(text.split())
+                    dec.append((msgid, body))
                     # 決める側の通で、その通単独ではドシエに 8 語連鎖が 1 つも無いもの (2026-11-15・2f / 30 の報告):
                     #   候補の閾値は会話全体の一致で見るので、ドシエが一部だけ引いた大きな会話 (license-review の ModelGo・
                     #   約 120 通) は候補の外に出て、残りの決める側の通がどの一覧にも出なかった。短い通 (40 語未満) は除く
@@ -657,11 +690,15 @@ def threads(out):
                 # 通の少ない会話で決める側が長く書いたもの (2026-12-23・採掘の依頼・機械層): 委員会の報告・憲章・作業部会の創設は
                 #   1〜2 通で終わり、候補 (3 通以上) にも unquoted-decider / topic-outside (どちらも 3 通以上の会話の中) にも出なかった。
                 #   点は決める側の通の B_TOPICS の語の当たりの和 (unquoted-decider の順位表と同じ数え方)
-                row["b_points"] = sum(sum(b_topic_counts(x[4]).values()) for x in g if is_decider(x[2]))
+                #   数えるのは重複を外した通 (dec) —— g をそのまま数えると、両方の list に送られた同じ通で decider_messages が
+                #   messages を超えた (採掘の照らし・8 本・"Creation of License List Working Group" は 1 通が 2 と出た)
+                row["b_points"] = sum(sum(b_topic_counts(_b).values()) for _i, _b in dec)
                 # 決める側の通のうち、Message-ID で rounds/ に在るもの (読了ではない・読む前に写しの在りかを見る材料)
-                _ids = [message_id_key(x[6] or "") for x in g if is_decider(x[2])]
-                row["decider_messages"] = len(_ids)
-                row["decider_in_rounds"] = sum(1 for _k in _ids if _k in in_rounds_ids)
+                row["decider_messages"] = len(dec)
+                row["decider_in_rounds"] = sum(1 for _i, _b in dec if message_id_key(_i or "") in in_rounds_ids)
+                # 件名を変えて続いた会話 (採掘の照らし): "Question and review (Was: Re: <この行の件名>)" の形で続くと、頭の 2 通が
+                #   「2 通以下の会話」に見える。続きを読んでも頭は読んだことにならないので、外さずに続きの会話の key を付ける
+                row["continued_as"] = sorted(k for k in was_map.get(key, ()) if k in convs)
                 small.append(row)
     # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
     #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
@@ -739,6 +776,7 @@ def threads(out):
           f"{sum(1 for r in small_out if r['decision_form'])}・ドシエの 8 語の一致 0 が {sum(1 for r in small_out if r['dossier_hits'] == 0)}"
           f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}"
           f"・決める側の通が Message-ID で rounds/ に在る {sum(1 for r in small_out if r['decider_in_rounds'])}（読了には数えない）"
+          f"・件名を変えて続いた会話の頭 {sum(1 for r in small_out if r['continued_as'])}（外さない・続きを読んでも頭は未読）"
           f"・母数に入れない）: {out}.small-decider.json")
     print(f"いまの語では候補でないが一覧に在る（{len(kept)} 件・うち未読 {sum(1 for r in kept if not is_read(r))} 件）")
     # そのうち未読の会話の名も出す (portfolio-00 の依頼・2026-11-11): ドシエが引用するほど語の当たりが増え、未読の
