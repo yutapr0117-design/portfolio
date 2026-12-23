@@ -1,0 +1,10 @@
+{
+  "id": "E095",
+  "section": "9.2",
+  "question": "ある法域の必要性だけから他の法域の許可を縮小しない",
+  "scenario": "二か国で同じ複製を配布し、片方でだけ限定が必要になった。",
+  "expect": "修正した法域の要求を他方へ自動的に持ち込まない。残る部分の効力も確認する。",
+  "retain": "Reformation narrows Your permissions only as that jurisdiction requires",
+  "variant": "Reformation narrows Your permissions only to the extent that jurisdiction requires",
+  "fault": "Reformation narrows Your permissions worldwide as any jurisdiction requires"
+}
