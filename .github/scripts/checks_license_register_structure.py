@@ -626,9 +626,28 @@ def _self_test_objection_progress():
     # are actual consumers too. A five-digit future ID keeps every word count
     # unchanged and must not be mistaken for an already-blocked counterexample.
     other_observations = []
+    # 入口の 472n の引用の照合 (load_sources と present) は 2 度の invoke で同じ答えを返す: load_sources は open() で読むので
+    #   fixture_read (Path.read_text の差し替え) の外で、objection-map の中身に依らない。present は (引用, 同じ blob) の純関数。
+    #   覚えて 2 度目を省く (2026-12-23・機械層: この自己検査は CI の 489 で最も重い行 (4 並列で 15 秒) で、entry の 2 回の
+    #   run が半分を占め、その 6 割が引用の照合だった)。覚えた blob は loaded が持ち続けるので id は使い回されない
+    import verify_dossier_quotations as vdq
+    real_load, real_present, loaded, found = vdq.load_sources, vdq.present, {}, {}
+
+    def load_once(root=".", cache=True):
+        key = (str(root), cache)
+        if key not in loaded:
+            loaded[key] = real_load(root, cache)
+        return loaded[key]
+
+    def present_once(quote, blob):
+        key = (quote, id(blob))
+        if key not in found:
+            found[key] = real_present(quote, blob)
+        return found[key]
     for module in (self_reporting, entry):
-        before = invoke(module, original, objection_map_progress)
-        after = invoke(module, future_text, objection_map_progress)
+        with patch.object(vdq, "load_sources", load_once), patch.object(vdq, "present", present_once):
+            before = invoke(module, original, objection_map_progress)
+            after = invoke(module, future_text, objection_map_progress)
         for label, observed in (("current", before), ("future-id", after)):
             observations, errors, _warnings = observed
             if errors or not observations or any(not ok and blocking for _, ok, blocking in observations):
