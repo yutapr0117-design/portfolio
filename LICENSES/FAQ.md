@@ -11,7 +11,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 ```
 本書の役割 : レビュアではなく **実際に使うかもしれない人**の疑問に答える
 本書の性質 : 非規範。齟齬があれば本文が勝つ。法的助言ではない
-当てる版   : ACD-1.4（root の LICENSE が名指し、ADOPTING.md が勧める確定版）
+当てる版   : ACD-1.4（出す版。root の LICENSE は 2026-12-04 から ACD-1.5 を名指す。
+            どちらを選ぶかは ADOPTING.md の手順 2 が並べ、どちらも勧めない）
 関連       : 逐条は clause-reference / 族比較は comparison / 法域は jurisdictions /
             レビューの想定問答は review-responses{,-clauses,-meta}
 ```
