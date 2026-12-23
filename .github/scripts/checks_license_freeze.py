@@ -224,7 +224,27 @@ def run(ctx):
                 _got453d = int(_raw453d) if _raw453d.isdigit() else _nw453d.get(_raw453d)
                 if _got453d != _texts453d:
                     _bad453d.append(f"「{_label453d}」の {_raw453d} / FREEZE-DATA の凍結本文 {_texts453d} 版")
-        check(not _bad453d, f"Check 453d: 入口が述べる pin の数と列挙が FREEZE-DATA の {len(_pins453d)} 件と、凍結した版の数の語が {_texts453d} 版と一致",
+        # 表の行 (2026-12-23・PR 12448 の本文役の照らし): 確定の道具は語を直すが、「There are <N> frozen texts」の直後の
+        #   表に新しい版の行は足さない (12-04 は 1.5 の行を手で足した)。語だけが seven になり表が 6 行のままでも上の照らしは
+        #   緑なので、表の行の本文の名を FREEZE-DATA の凍結本文の名と照らす。範囲はその段の後の最初の表 (次の空行まで)
+        #   に限る —— 同じ file の語数の表にも「| [`ACD-1.4.txt`](ACD-1.4.txt) |」の行が在り、全体を数えると拾いすぎる。
+        #   表の書式 (行頭の「| [`ACD-x.y.txt`](…) |」) に依るので、表の形を変えたらこの面も直す
+        _names453d = {_name for _name in _pins453d if re.fullmatch(r"ACD-\d+\.\d+\.txt", _name)}
+        _head453d = re.search(r"There are (?:[a-z-]+|\d+) frozen texts[^\n]*\n", _rvt453d)
+        if _head453d:
+            _rows453d = []
+            for _line453d in _rvt453d[_head453d.end():].lstrip("\n").split("\n"):
+                if not _line453d.strip():
+                    break
+                _rm453d = re.match(r"\| \[`(ACD-\d+\.\d+\.txt)`\]", _line453d)
+                if _rm453d:
+                    _rows453d.append(_rm453d.group(1))
+            if not _rows453d:
+                _bad453d.append("「There are <N> frozen texts」の後に凍結本文の表の行が読めない (表の書式が変わったら面も直す)")
+            elif sorted(_rows453d) != sorted(_names453d):
+                _bad453d.append(f"凍結本文の表の行 {sorted(_rows453d)} / FREEZE-DATA の凍結本文 {sorted(_names453d)} "
+                                "(確定の PR で新しい版の行を表に足す)")
+        check(not _bad453d, f"Check 453d: 入口が述べる pin の数と列挙が FREEZE-DATA の {len(_pins453d)} 件と、凍結した版の数の語と表の行が {_texts453d} 版と一致",
               f"Check 453d: {_bad453d}。確定の道具は数の語だけを置換するので、確定の日に列挙へ新しい版の file を足す"
               "（版の数の語は prepare_version_freeze.py の finish() が書き直す）", blocking=True)
 
