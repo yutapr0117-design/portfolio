@@ -552,6 +552,7 @@
 | 806-personal.md | 806. ACD 1.7 短縮の検証 806 —— 1.5 人格的な権利の将来分を短い関係節にする | PR 12239 |
 | 807-inalienable.md | 807. ACD 1.7 短縮の検証 807 —— 1.5 譲渡不能だけを理由に除外できないことを短文化 | PR 12242 |
 | 808-territory.md | 808. ACD 1.7 短縮の検証 808 —— 1.6 権利取得時と地理的範囲を主語の近くにまとめる | PR 12246 |
+| （file 無し） | 809. ACD 1.7 短縮の検証 809 —— 1.6 隣接権の三対象を列挙の一群にまとめる。**PR が来なかった**（Codex は issue だけを 2026-12-23 01:05 UTC に出し、対の PR は来なかった）。前 *"rights in performances, recordings, and broadcasts,"* → 後 *"performance, recording and broadcast rights,"*。統合が `measure_trial_book.py --version 1.6` で当て、issue の自己申告（5,394 語・45 語超の文 25・最長 110）と一致した（条の数と順・参照先・小項目・§8.2・mutation の錨・468u / 468d の目印は不変）。issue が言う「E016 の照合語が外れる」は照らしていない。1.7 の作業場で採否を測るときは issue の本文を材料にする | issue 12254 |
 | 821-scope-purpose.md | 821. ACD 1.7 短縮の検証 821 —— 2.2 目的文の主語を戻して未知の利用を明記 | PR 12160 |
 | 822-snapshot.md | 822. ACD 1.7 短縮の検証 822 —— 2.3 初回収録と未収録の基準時を並べる | PR 12161 |
 | 823-duration.md | 823. ACD 1.7 短縮の検証 823 —— 2.4 延長と回復と復活を許諾期間の限定内に収める | PR 12157 |
