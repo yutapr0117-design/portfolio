@@ -18,9 +18,9 @@ ACD-1.6 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
       number and the identifiers that name it. LICENSES/CHANGES-ACD-1.6.txt
       lists the differences from ACD-1.4, the version to be submitted, including
       those that came in with ACD-1.5.
-    * Clause numbers follow ACD-1.5, not ACD-1.0, with one definition added
-      as Section 1.13 (Covered Material). Citations to an earlier version must
-      keep using that version's text.
+    * Clause numbers follow ACD-1.5, not ACD-1.0. Three clauses are added and
+      none is renumbered: Section 1.13 (Covered Material) and Sections 7.5 and
+      7.6. Citations to an earlier version must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.6-CHANGELIST.md.
 
   The changes from ACD-1.5, one entry per change with its word count, are in
