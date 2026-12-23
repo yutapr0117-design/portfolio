@@ -1,0 +1,10 @@
+{
+  "id": "E090",
+  "section": "8.1",
+  "question": "保守と防御の義務を新設しない",
+  "scenario": "公開先が消えた後に利用者が保守と訴訟対応を求める。",
+  "expect": "提供の継続とは別に、保守や防御を引き受ける文へ反転させない。",
+  "retain": "The Dedicator need not maintain, support or defend",
+  "variant": "The Dedicator is not required to maintain, support or defend",
+  "fault": "The Dedicator undertakes to maintain, support or defend"
+}
