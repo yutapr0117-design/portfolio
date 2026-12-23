@@ -38,7 +38,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        `----- post T/N -----`・投稿の頭の欄・空行・終わりの LF) を読み続ける。枠を変えるなら旧い枠も読む (頭に枠の版を足す)。
        実物の枠を写した固定の見本 `DISCOURSE_FRAME_SAMPLE` が self-test にあり、旧い枠を読めなくした PR はその段で名指しで赤くなる。
        頭の Source の posts の一覧・投稿の印・各投稿の URL の /T/N が同じ投稿を指すことも照らす (任意の点・題も URL も揃った
-       取り違えは残る)。
+       取り違えは残る)。URL は `/t/<slug>/T/N` の T/N だけを見て、slug は見ない (採掘の対照・2026-12-23): 題を変えると slug が
+       変わるが、指す投稿は変わらない。slug だけの打ち間違いは通る (link は T で引かれる)。slug の無い短い形 (`/t/T/N`) が来たら
+       RED になる —— 道具の側の変化を知らせる向きで、黙るよりよい。
        **覆う範囲** (採掘の条件 (c)): Raw-SHA256 は投稿の本文だけを覆い、頭の欄 (受領文の頭・投稿の頭) は覆わない —— 頭の欄の
        指し先の誤りは〔訂正〕の印で直せる。本文は直さない。
        **取得の道具の読み方を変える PR** (採掘の条件 (d)): round と fetch の読み方を変える PR は、同じ PR で既存の受領文を round で
@@ -95,29 +97,43 @@ def law_snapshot_selftest_errors() -> list[str]:
 
 
 DISCOURSE_SOURCE = "Source: OSI Discourse forum (discuss.opensource.org)"
-# 実物の受領文 (2025-03-osi-discourse-board-agreement-observed.txt・2026-12-23 の取得) の枠を写した固定の見本 (議題 150 の条件 (c))。
-#   投稿を 856/1 の 1 本に、本文をその 1 行目に縮めた (sha はその 1 行の sha)。枠 (頭の欄・区切り・投稿の印・投稿の頭の欄・空行・
-#   終わりの LF) は実物の byte のまま。round_text で作らない —— 書き手と読み手を同じ PR で変えても、置いた受領文の枠を読めなく
-#   なれば、この見本が self-test で先に赤くなる
+# 実物の受領文 (2025-03-osi-discourse-comparison-ai-licenses-observed.txt・2026-12-23 の取得) の隣どうしの 2 投稿 (921/3 → 921/4) を
+#   写した固定の見本 (議題 150 の条件 (c)・2 投稿にしたのは本文の任意の点)。どちらの投稿も本文は 1 行で、縮めずに byte のまま写した
+#   (sha は実物の頭の値)。頭の欄は 2 投稿の分に絞った。2 投稿目は投稿の頭の 7 欄 (From・Date・Version・Role-at-retrieval・
+#   In-reply-to・Topic・URL) を全部持ち、投稿と投稿の境 (本文の末の LF の後に次の投稿の印) も 1 つ入る。round_text で作らない ——
+#   書き手と読み手を同じ PR で変えても、置いた受領文の枠を読めなくなれば、この見本が self-test で先に赤くなる。いまの読み手は
+#   投稿の頭を最初の空行まで丸ごと飛ばすので、欄を 1 つ落としても赤くならない (だから mutation は置かない)。頭を欄ごとに読む
+#   読み手を入れるときは、この見本が旧い欄の並びの証人になる
 DISCOURSE_FRAME_SAMPLE = "\n".join((
-    'Source: OSI Discourse forum (discuss.opensource.org), posts 856/1 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)',
+    'Source: OSI Discourse forum (discuss.opensource.org), posts 921/3, 921/4 (body: https://discuss.opensource.org/raw/<topic>/<post>; header fields: https://discuss.opensource.org/posts/by_number/<topic>/<post>.json)',
     'Retrieved: 2026-12-23 (HTTP retrieval by discourse_posts.py fetch, UTC; read 2026-12-23)',
-    'Retrieved-UTC: 856/1=2026-12-23T07:47:14Z',
-    'Raw-SHA256: 856/1=b6f592062d1ece1c268f681798d3ec7076a4fd5d5f55dc7e2dfc120f4a8fa434',
-    'Messages: 1 posts selected by topic/post number.',
-    'Senders: Thierry Carrez (ttx)',
+    'Retrieved-UTC: 921/3=2026-12-23T07:27:46Z, 921/4=2026-12-23T07:28:03Z',
+    'Raw-SHA256: 921/3=908d484011646fb5b3acd0ae151c3f143586e05db2d291d5c9d0007e2c31fed3, 921/4=9d78c32dd0a5b9c807a65d315d8b51b990bc4fdacf47ee44c6bbc3b0c9e9ab9c',
+    'Messages: 2 posts selected by topic/post number.',
+    'Senders: Ron Herardian (rherardi), Nick Vidal (nick)',
     "Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url (prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank line is the /raw response byte for byte, followed by one LF.",
     'Position: Not addressed to us. Observed on the OSI forum (discuss.opensource.org). Each post is kept whole as /raw served it.',
     '',
     '----- begin verbatim -----',
-    '----- post 856/1 -----',
-    'From: ttx (Thierry Carrez)',
-    'Date: 2025-03-03T10:33:15.572Z',
-    'Version: 2 (updated 2025-03-04T09:04:13.128Z)',
-    'Topic: What do you think of the Board Agreement?',
-    'URL: https://discuss.opensource.org/t/what-do-you-think-of-the-board-agreement/856/1',
+    '----- post 921/3 -----',
+    'From: rherardi (Ron Herardian)',
+    'Date: 2025-03-14T19:41:02.739Z',
+    'Version: 1 (updated 2025-03-14T19:41:02.739Z)',
+    'In-reply-to: 921/2',
+    'Topic: Comparison of open source AI licenses',
+    'URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/3',
     '',
-    'Welcome all! Looking forward to working with you.',
+    'Thanks for the links Nick. Is there a detailed breakdown of each license evaluation, e.g., findings or deliberations leading up to approval decisions?',
+    '----- post 921/4 -----',
+    'From: nick (Nick Vidal)',
+    'Date: 2025-03-14T20:02:47.430Z',
+    'Version: 1 (updated 2025-03-14T20:03:15.592Z)',
+    'Role-at-retrieval: staff, moderator, admin',
+    'In-reply-to: 921/3',
+    'Topic: Comparison of open source AI licenses',
+    'URL: https://discuss.opensource.org/t/comparison-of-open-source-ai-licenses/921/4',
+    '',
+    'As of now, new licenses and terms are being evaluated following the standard [OSI License Review Process](https://opensource.org/licenses/review-process).',
     '',
 ))
 
@@ -194,7 +210,7 @@ def discourse_round_selftest_errors() -> list[str]:
     if round_problems(DISCOURSE_FRAME_SAMPLE) + discourse_frame_problems(DISCOURSE_FRAME_SAMPLE):
         bad.append("Discourse の受領文の self-test: 実物の枠を写した固定の見本を読めない (受領文の枠を変えたなら、旧い枠も読む"
                    f" —— 置いた受領文は枠を変えない): {round_problems(DISCOURSE_FRAME_SAMPLE) + discourse_frame_problems(DISCOURSE_FRAME_SAMPLE)}")
-    if not discourse_frame_problems(DISCOURSE_FRAME_SAMPLE.replace("/856/1\n", "/856/2\n")):
+    if not discourse_frame_problems(DISCOURSE_FRAME_SAMPLE.replace("/921/3\n", "/921/5\n")):
         bad.append("Discourse の受領文の self-test: 投稿の頭の URL が別の投稿を指しても拾わない")
     with tempfile.TemporaryDirectory() as tmp:
         rounds = Path(tmp)
