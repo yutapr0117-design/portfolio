@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-SELF-AUDIT-2.md
-audience: a future drafter (the current draft is 1.5), OSI license-review participants, licence reviewers
-last-updated: 2026-12-22
+audience: a future drafter (the current draft is the one the 「次版の草案」 row of `LICENSES/README.md` names), OSI license-review participants, licence reviewers
+last-updated: 2026-12-23
 reachable-via: ACD-1.1-SELF-AUDIT.md
 canonical-ref: LICENSES/ACD-1.1-SELF-AUDIT.md (the newer sections §3n and after) / LICENSES/ACD-1.1.txt (frozen 2026-09-17) / LICENSES/ACD-1.2.txt (frozen 2026-10-17)
 ---
