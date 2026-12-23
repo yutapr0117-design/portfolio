@@ -7,6 +7,9 @@
 - `limiter_gaps`: 責任を外す条が、同じ節のどの条も例外として名指していない Dedicator の約束の条 (Check 468ab が 0 を保つ)。
 - `limiter_general_only`: 一般の文 (*Section N does not limit an order to perform a covenant or undertaking*) だけが閉じている
   約束の条。
+- `list_tail_absorption_hits`: 型 (v)。直列のカンマの無い列の最後の項の中の *X and Y* / *X or Y* が、列の項にも前置詞の
+  目的語にも読める所 (2026-12-23・議題 125 の週次の数え直しで足した。読み込みの時は `re` だけに依り、限定詞の語の型は
+  scan_draft_ambiguity から呼ぶ時に読む)。
 
 読む側 (Check 468ab・measure_pr_tree・scan_draft_ambiguity の main) は scan_draft_ambiguity の名で読む —— あちらが同じ名で
 出し直す。依るのは `re` だけ。型を移すときは、scan_draft_ambiguity の出し直しの行と、一時の木へ写す道具 (probe_draft_scanners は
@@ -213,4 +216,62 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
         if open_:
             m = re.search(r"arising out of this dedication[^,.]*|this dedication", flat[lk], re.I)
             out.append((lk, m.group(0)[:60], open_))
+    return out
+
+
+_LIST_PREPS = "for|to|by|of|under|in|on|with|from|at|as|through|without|about|over|into|within"
+_LIST_WORD = r"[\w'’-]+"
+
+
+def list_tail_absorption_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
+    r"""(v) 直列のカンマ (Oxford comma) の無い列 *A, B, C with X and Y* の最後の項の中の *X and Y* —— Y が列の 4 つ目の項か、
+    前置詞 (with ほか) の目的語の 2 つ目かで割れる (2026-12-23・Codex の 1.7 試案 540 本を 1.6 草案へ 1 本ずつ当てて数えた)。
+
+    最後の項が and / or で始まる (直列のカンマで閉じた) 列、最後の項が前置詞で始まる副詞句 (*, foreseen or not, by You …*)、
+    between / both / either / whether / neither の後、X が限定詞の語 (any present or future)、Y が前置詞を繰り返す (or for Z)、
+    最後の項が 12 語を越える長い節、条番号の列、挿入句 (*, where lawful,*)、直前の項が前置詞句のものは数えない。
+
+    >>> list_tail_absorption_hits({"2.6": "Examples include omitting the author's name, modification, translation, combination with other material and model training."})
+    [('2.6', 'modification, translation, combination with other material and model training')]
+    >>> list_tail_absorption_hits({"2.6": "Examples include omitting the author's name, modification, translation, combination with other material, and model training."})
+    []
+    >>> list_tail_absorption_hits({"8.1": "every loss, foreseen or not, by You or anyone"})
+    []
+    >>> list_tail_absorption_hits({"1.10": "copying, adapting, use for any present or future purpose"})
+    []
+    >>> list_tail_absorption_hits({"3.1": "Sections 2, 4, as to Sections 3 to 8 and Section 12"})
+    []
+    """
+    from scan_draft_ambiguity import _GROUPING_WORD
+    out = []
+    for k, v in flat.items():
+        # 条の終わりの句点でも切る (切らないと、条の最後の文の当たりが句点を連れて理由の表の鍵と合わない)
+        for sent in re.split(r'[;:()"“”]\s*|\.(?!\d)(?:\s+|$)', " ".join(v.split())):
+            parts = [p.strip() for p in sent.split(",")]
+            if len(parts) < 3:
+                continue
+            last = parts[-1]
+            if re.match(r"(?:and|or)\b", last, re.I):  # 直列のカンマ (A, B, or C) は閉じている
+                continue
+            if re.match(rf"(?:{_LIST_PREPS})\b", last, re.I):
+                continue  # 最後の部分が前置詞で始まるなら、名詞の列の項ではなく副詞句 (*, foreseen or not, by You or anyone …*)
+            m = re.search(rf"\b(?:{_LIST_PREPS})\s+((?:{_LIST_WORD}\s+){{0,2}}?{_LIST_WORD})\s+(and|or)\s+"
+                          rf"({_LIST_WORD}(?:\s+{_LIST_WORD}){{0,4}})", last, re.I)
+            if not m:
+                continue
+            if re.search(r"\b(?:between|both|either|whether|neither)\b", last[:m.end()], re.I):
+                continue
+            x, _conj, y = m.groups()
+            if len(last.split()) > 12 or re.match(r"\d", x):
+                continue  # 列の項は短い名詞句 (長い節の等位・*Sections 3 to 8 and Section 12* の数は列の吸い込みではない)
+            if _GROUPING_WORD.match(x) or re.match(rf"(?:{_LIST_PREPS})\b", y, re.I):
+                continue  # 限定詞が X と Y をまとめる (any present or future) / Y が前置詞を繰り返す (or for Z)
+            prev = parts[-2]
+            if not 1 <= len(prev.split()) <= 6:
+                continue  # 直前の項が短い名詞句でなければ列でない (列の最初の項は頭の語を含んで長くてよい)
+            if re.match(r"(?:(?:and|or)\s+)?(?:\d|Sections?\b)|(?:where|when|if|unless|as|which|who|that)\b", prev, re.I):
+                continue  # 条番号の列・挿入句 (*, where lawful,*) は名詞の列でない
+            if re.match(rf"(?:{_LIST_PREPS})\b", prev, re.I):
+                continue  # 列の項が前置詞句なら、名詞の Y は列の項になれない
+            out.append((k, (", ".join(parts[-3:]))[-160:]))
     return out

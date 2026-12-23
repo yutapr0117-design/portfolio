@@ -72,3 +72,4 @@ canonical-ref: LICENSES/ACD-1.4-DRAFT.txt / .github/scripts/scan_draft_terms.py
 - **--split（2026-11-18・オーナーの依頼「法的解釈が一意に定まるように」）**: 本文の語が 2 通りに読める候補を 5 人の帯に分けて出す。(p) 代名詞 it / its の前に先行詞の候補が 2 つ以上ある文、(m) 3 項以上の列挙の後ろの修飾（resulting from / in respect of / that / which / held by …・大文字小文字を問わない）が最後の項だけか全体かで割れる所。2026-11-18 の草案で 41 件（§14.1 の "… OR PERSONAL INJURY THAT APPLICABLE LAW DOES NOT PERMIT TO BE EXCLUDED" を含む）。THIRD §19 の入力で、立つかは各帯の人が決める。
 
 - 2026-12-23（機械層）: 型 (k) の免責の条の 2 関数（`limiter_gaps`・`limiter_general_only`・199 行）を、本文を 1 字も変えずに `_lib_ambiguity_types.py` へ移した。832 行が advisory 875 の手前に来て、議題 125 の型 (v) を足す前に、予算の表が決めていた形（予算を上げず、型ごとの関数を `_lib_ambiguity_types.py` へ移し re-export する）で分けた。同じ名をこの file が出し直すので、Check 468ab と measure_pr_tree の読みは変わらない。引数なし・`--law`・`--split` の出力は旧と byte で同じ。636 行になった。
+- 2026-12-23（機械層）: 型 (v)（直列のカンマの無い列の最後の項の *with X and Y*）を足した。判定は `_lib_ambiguity_types.list_tail_absorption_hits` で、ここは同じ名で出し直し、出力の (v) の段を持つ。

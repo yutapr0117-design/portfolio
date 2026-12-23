@@ -37,3 +37,4 @@ canonical-ref: .github/scripts/scan_draft_ambiguity.py
 
 - **監査人**: 移した 2 関数の本文は AST の区間で旧と一致する。`scan_draft_ambiguity.py` の旧と新の差は、削除 199 行と出し直しの 3 行だけ。3 つの読みの出力は byte で同じ。probe は旧と新の道具の両方で 76 passed。
 - **AI**: 次の型を足して `scan_draft_ambiguity.py` が再び advisory に近づいたら、予算を上げずに、型ごとの関数（doctest つきの判定）をここへ移す。
+- 2026-12-23（機械層・議題 125 の週次）: 型 (v) の `list_tail_absorption_hits` を足した。直列のカンマの無い列の最後の項の *with X and Y* が、列の項にも前置詞の目的語にも読める所を出す（doctest 5 例）。読み込みの時は `re` だけに依り、限定詞の語の型（`_GROUPING_WORD`）は呼ぶ時に scan_draft_ambiguity から読む（読み込みの時に読むと import が輪になる）。凍結版 1.0〜1.5 は 0 件、1.6 草案は §2.6 の 1 件。

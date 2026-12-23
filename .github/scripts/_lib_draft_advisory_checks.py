@@ -147,6 +147,34 @@ def run_mixed_coordination(check, _flat468ab) -> None:
     )
 
 
+
+# 型 (v) の当たりのうち、いまの作業中の版では直さないと決めたもの (節, 当たりの句) → 理由。直したら行を消す (消し忘れは鳴る)。
+#   1.6 草案は門の pin の下 (ACD-1.6-GATE.md・2026-12-18 から 7 日) で、本文を直すと 7 日が初めからになる (2026-12-23・統合)
+LIST_TAIL_REASONS = {
+    ("2.6", "modification, translation, combination with other material and model training"):
+        "1.6 は門の pin の下・1.7 草案で直す (直列のカンマを戻すか、列の項を並べ替える)",
+}
+
+
+def run_list_tail(check, _flat468ab) -> None:
+    """Check 468ao (ADVISORY): 草案の列の最後の項に、列の項とも前置詞の目的語とも読める *with X and Y* が無い (型 (v)・議題 125)。"""
+    from scan_draft_ambiguity import list_tail_absorption_hits
+    ctl = (list_tail_absorption_hits({"2.6": "omitting the name, modification, translation, combination with other material and model training"}) != []
+           and list_tail_absorption_hits({"2.6": "omitting the name, modification, translation, combination with other material, and model training"}) == [])
+    hits = list_tail_absorption_hits(_flat468ab)
+    open_ = [h for h in hits if h not in LIST_TAIL_REASONS]
+    stale = [r for r in LIST_TAIL_REASONS if r not in hits]
+    check(
+        ctl and not open_ and not stale,
+        f"Check 468ao: 草案の列の最後の項に、列の項とも前置詞の目的語とも読める *with X and Y* は無い"
+        + (f" (理由の表に {len(hits)} 件: {[k for k, _h in hits]})" if hits else ""),
+        ("Check 468ao (ADVISORY): 自己対照が通らない —— list_tail_absorption_hits の読み方が壊れた" if not ctl else
+         f"Check 468ao (ADVISORY): 理由の無い当たり {[(k, h[-70:]) for k, h in open_[:4]]} / 当たらなくなった理由の行 "
+         f"{[k for k, _h in stale]} —— 直列のカンマを戻すか、どちらに読んでも効果が同じことを確かめて issue 9004 に記録し、"
+         "直さないなら _lib_draft_advisory_checks.LIST_TAIL_REASONS に理由を書く。直したら理由の行を消す (議題 125)"),
+        blocking=False,
+    )
+
 def run_purpose(check, _flat468ab) -> None:
     """Check 468ak (ADVISORY): 献呈の目的を言い切る句が 1 つの条だけに在る (scan_draft_ambiguity の (x))。自己対照つき。"""
     from scan_draft_ambiguity import purpose_declarations

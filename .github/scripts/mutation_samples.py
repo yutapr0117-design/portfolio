@@ -484,6 +484,16 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 468ao: 草案 2.6 の列に直列のカンマを戻す (*combination with other material and model training* → *…material, and"
+            " model training*) のに、理由の表 (LIST_TAIL_REASONS) の行を消さない —— 直した当たりの免除が黙って残る形 (2026-12-23・"
+            "議題 125 の週次。1.7 草案で直したら理由の行と一緒にこの mutation も退役する)",
+    "file": CURRENT_DRAFT,
+    "find": "combination with other material and model",
+    "replace": "combination with other material, and model",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 511: 写しの在る法源 (17 U.S.C. 201 条・11-19 の写し) について「写しは rounds/ に無い」の句を、印を付けずに冊へ 1 つ足す"
             " —— 訂正の型の古い句が入る形 (2026-12-20・統合との合意の条件 (3)。道具の候補に出て 511 の warning が名指す)",
     "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
