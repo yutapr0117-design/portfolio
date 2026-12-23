@@ -25,11 +25,12 @@
 store の既定は `~/osi-fetch/discourse` (環境変数 DISCOURSE_STORE で替えられる)。UA は日次 (fetch_osi_watch.UA) と同じ。
 
 **受領文の形**: 頭は Source・Retrieved・Retrieved-UTC・Raw-SHA256・Messages・Senders・Per-post-header・Position。
-`----- begin verbatim -----` の下は投稿ごとに `----- post <topic>/<post> -----`、頭の行 (From・Date・Version・Role・
-In-reply-to・Topic・URL)、空行、`/raw` の応答を byte のまま、改行 1 つ。頭の行は JSON の値を変えずに写したもの: by_number の
+`----- begin verbatim -----` の下は投稿ごとに `----- post <topic>/<post> -----`、頭の行 (From・Date・Version・
+Role-at-retrieval・In-reply-to・Topic・URL)、空行、`/raw` の応答を byte のまま、改行 1 つ。頭の行は JSON の値を変えずに写したもの: by_number の
 username と name・created_at・version と updated_at・staff / moderator / admin のうち真のもの・reply_to_post_number・post_url
 (HOST を前に付ける)、題は `/t/<topic>.json` の title (by_number の JSON は topic_title を持たない・採掘が本物で確かめた
-2026-12-23)。Role と In-reply-to は値の在るときだけ書く。版 (Version) が 2 以上の投稿は、取った日の文が created_at の文ではない。`[quote="…"]…[/quote]` は raw のまま残す (本人の文だけを読むときは discourse_own_text が剥がす)。
+2026-12-23)。Role-at-retrieval と In-reply-to は値の在るときだけ書く。staff / moderator / admin は**取得の時点の旗**で、投稿の時点の役
+ではない (採掘・2026-12-23: 2024-10 に事務局長だった Maffulli 氏の旗は、OSI を離れたいま 3 つとも false で返った)。版 (Version) が 2 以上の投稿は、取った日の文が created_at の文ではない。`[quote="…"]…[/quote]` は raw のまま残す (本人の文だけを読むときは discourse_own_text が剥がす)。
 `round_problems` は受領文から各投稿の raw を取り出し、頭の Raw-SHA256 と照らす (置いた後の書き換えを見つける)。
 
 **しないこと**: 投稿の帰属の照合 (verify_dossier_attribution は mbox の cache の通しか見ない) へ Discourse を繋ぐのは別の増分。
@@ -309,9 +310,10 @@ def round_text(items: list[tuple[int, int, bytes, dict, dict]], position: str, t
             f"Raw-SHA256: {', '.join(f'{t}/{p}=' + g['raw_sha256'] for t, p, _r, _m, g in items)}\n"
             f"Messages: {len(items)} posts selected by topic/post number.\n"
             f"Senders: {', '.join(senders)}\n"
-            "Per-post-header: From / Date / Version / Role / In-reply-to / URL copy the post JSON fields username (name, when present), "
+            "Per-post-header: From / Date / Version / Role-at-retrieval / In-reply-to / URL copy the post JSON fields username (name, when present), "
             "created_at, version (updated_at), the true ones of staff / moderator / admin, reply_to_post_number and post_url "
-            "(prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role and In-reply-to appear only when "
+            "(prefixed with the host) unchanged; Topic copies the title of /t/<topic>.json. Role-at-retrieval gives the flags as "
+            "served on the retrieval date, not the poster's role when posting. Role-at-retrieval and In-reply-to appear only when "
             "the JSON has a value. A Version above 1 means the /raw text was edited after created_at. The text after the blank "
             "line is the /raw response byte for byte, followed by one LF.\n"
             f"Position: {position}\n\n" + RULE)
@@ -321,7 +323,7 @@ def round_text(items: list[tuple[int, int, bytes, dict, dict]], position: str, t
         parts.append(f"----- post {topic}/{post} -----\n"
                      f"From: {meta['username']}" + (f" ({meta['name']})" if meta.get("name") else "") + f"\nDate: {meta['created_at']}\n"
                      + (f"Version: {meta['version']} (updated {meta.get('updated_at')})\n" if meta.get("version") is not None else "")
-                     + (f"Role: {', '.join(roles)}\n" if roles else "")
+                     + (f"Role-at-retrieval: {', '.join(roles)}\n" if roles else "")
                      + (f"In-reply-to: {topic}/{meta['reply_to_post_number']}\n" if meta.get("reply_to_post_number") else "")
                      + f"Topic: {got['topic_title']}\n"
                      + f"URL: {HOST}{meta['post_url']}\n\n"
@@ -337,7 +339,7 @@ def round_problems(text: str) -> list[str]:
     >>> got = {"raw_retrieved_utc": "2026-12-23T00:00:00Z", "raw_sha256": hashlib.sha256(b"Body [quote] x").hexdigest(), "topic_title": "T"}
     >>> text = round_text([(1, 2, b"Body [quote] x", meta, got)], "Observed.", "2026-12-23")
     >>> round_problems(text), text.split(RULE)[1].split("\n\n")[0].split("\n")[1:]
-    ([], ['From: u (U)', 'Date: 2025-12-10T00:00:00Z', 'Version: 1 (updated 2025-12-10T00:00:00Z)', 'Role: staff', 'In-reply-to: 1/1', 'Topic: T', 'URL: https://discuss.opensource.org/t/t/1/2'])
+    ([], ['From: u (U)', 'Date: 2025-12-10T00:00:00Z', 'Version: 1 (updated 2025-12-10T00:00:00Z)', 'Role-at-retrieval: staff', 'In-reply-to: 1/1', 'Topic: T', 'URL: https://discuss.opensource.org/t/t/1/2'])
     >>> round_problems(text.replace("Body [quote] x", "Body [quote] y"))
     ['1/2: raw の sha256 が頭の Raw-SHA256 と違う']
     >>> round_problems(text.replace("----- post 1/2 -----", "----- post 1/3 -----"))
@@ -441,7 +443,7 @@ def write_round(argv: list[str]) -> int:
     doc = (f"---\nfile: {rel}\naudience: ai, human (新卒), 監査人, 第三者全般\nlast-updated: {today}\n"
            f"canonical-ref: LICENSES/rounds/README.md (置き方の規約)\n---\n\n# {rel}\n\n## What\n\n{o.what}\n\n## Why\n\n{o.why}\n\n"
            f"## How\n\n`discourse_posts.py fetch` が discuss.opensource.org の `/raw/<topic>/<post>` と `/posts/by_number/<topic>/<post>.json` を"
-           f"取り、`discourse_posts.py round` が {today} に置いた。投稿ごとの頭の行 (From・Date・Version・Role・In-reply-to・Topic・URL) は JSON の値の写しで、"
+           f"取り、`discourse_posts.py round` が {today} に置いた。投稿ごとの頭の行 (From・Date・Version・Role-at-retrieval・In-reply-to・Topic・URL) は JSON の値の写しで、"
            "その下は `/raw` の応答を byte のまま置いた。頭の Raw-SHA256 と本文の照合は `round_problems` が行う。\n\n"
            "## Constraints\n\n無改変保存の場所なので本文を直さない（`rounds/README.md`）。`[quote=…]` の中は引かれた他人の文で、"
            "投稿者の文ではない。\n\n## Change impact\n\nこのファイルの投稿を引く節を直すときは、引用が本文に在るかを確かめる。\n\n"
@@ -572,7 +574,7 @@ def self_test() -> int:
             text = round_text(items, "Observed.", "2026-12-23")
             if round_problems(text) or "The grant of only a copyright license may not be enough\n" not in text \
                     or "Topic: Early thoughts on Apple sample code license\n" not in text or "Version: 2 (updated" not in text \
-                    or "Role:" in text or f"URL: {HOST}/t/early-thoughts/318/2\n" not in text:
+                    or "Role-at-retrieval:" in text or f"URL: {HOST}/t/early-thoughts/318/2\n" not in text:
                 bad.append("round: 作った受領文が照合に合わないか、raw・題 (/t の title)・版・URL (post_url) が違う、または偽の Role を書いた")
             if discourse_own_text(raw.decode()).strip() != "The grant of only a copyright license may not be enough":
                 bad.append("own_text: quote を剥がさない")
