@@ -31,3 +31,4 @@ Check 498 (h)（AS-OF の行の数・未読の ADVISORY）と (h2)（一覧の�
 
 - **AI**: 一覧を作り直すのは写しの在る Mac だけ（`DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache … threads <out> --pin`）。読了を足した後は `--apply` で AS-OF の数を揃える。
 - **監査人**: 決定の形の定義と閾値は census_decision_statements.py（`DECISION`・`CANDIDATE_MIN`）に在る。
+- 2026-12-24（機械層・議題 152）: `gate_problems`（提出のゲート 6c の 2 通以下の分: 一覧が読めて、決定の形の未読が無いこと・doctest）を足した。self-test は 12 例。
