@@ -1,0 +1,459 @@
+Source: OSI license-review public archive, 2026-December.txt
+Retrieved: 2026-12-23 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-review-2026-December.txt=2026-12-23T00:51:14Z
+Messages: 3 selected from 8 subject-filter matches.
+Subject-filter: literal "EF-Nitrogen"
+Selected-subjects: ["Request for approval: EF-Nitrogen 1.0"]
+Senders: McCoy Smith, Shuji Sado, Nick Vidal
+Position: Not addressed to us. Observed. The messages are kept whole.
+
+----- begin verbatim -----
+From mccoy at lexpan.law  Tue Dec 22 02:40:12 2026
+From: mccoy at lexpan.law (McCoy Smith)
+Date: Mon, 21 Dec 2026 18:40:12 -0800
+Subject: [License-review] Request for approval: EF-Nitrogen 1.0
+In-Reply-To: <4ac6ff14-d6fb-4af4-aa53-478d73f4af3c@chesteklegal.com>
+References: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+ <4ac6ff14-d6fb-4af4-aa53-478d73f4af3c@chesteklegal.com>
+Message-ID: <d79a2fbd-1610-41c1-9dbe-5d0cb0669d22@lexpan.law>
+
+they aren't in the archives.
+
+On 12/21/2026 3:06 PM, Pamela Chestek wrote:
+>
+> I don't see a submission of EF-Carbon 1.0 or EF-Helium 1.0 in the 
+> archives - can anyone confirm whether they were received by the list?
+>
+> Pam
+>
+> Pamela S. Chestek
+> Chestek Legal
+> 4641 Post St.
+> Unit 4316
+> El Dorado Hills, CA 95762
+> +1 919-800-8033
+> pamela at chesteklegal.com
+> www.chesteklegal.com
+>
+>
+> On 12/20/2026 5:54 AM, Canonique Licensing via License-review wrote:
+>> Hello License Review list, I am submitting the Elemental Formation 
+>> Nitrogen License, Version 1.0 (EF-Nitrogen 1.0), for review as a new 
+>> license. Submitter: Maximilian Wolff, for Canonique, the license 
+>> steward of the Elemental Formation (EF) Licenses. Contact: 
+>> license at canonique.co Relation to earlier work: EF-Nitrogen 1.0 is a 
+>> new license. It is built on EF-Carbon 1.0, which I submitted to this 
+>> list on 2026-12-20 together with EF-Helium 1.0, and it keeps 
+>> EF-Carbon's grant, notice conditions, contributor patent grant with 
+>> patent retaliation, non-endorsement clause and disclaimers. It adds 
+>> one section, a weak copyleft for modified versions (Section 4), and 
+>> the definitions that section needs. It already follows the points 
+>> raised here on PMP-SBsSL 1.1: the name refers neither to another 
+>> license family nor to the steward, and the text names no steward. 
+>> Purpose and gap: EF-Nitrogen is a file-level weak copyleft. When 
+>> someone changes the Software or adds files to it, the changed and 
+>> added files ("Covered Files") must stay under EF-Nitrogen and their 
+>> source must be offered, whether the modified version is distributed, 
+>> its source is shared outside the licensee's organization, or it is 
+>> made available to the public over a network. The unmodified Original 
+>> Work is not under copyleft: it may be redistributed, with or without 
+>> its source, under the notice conditions alone. Works that use the 
+>> Software unchanged as a dependency, by linking or through a package 
+>> manager, are Separate Works and are not affected. I recognize the 
+>> overlap with approved licenses and ask the review to assess whether 
+>> this combination is a distinct, useful option: - MPL-2.0 is also 
+>> file-level, but a new file added to the covered software may stay 
+>> proprietary; under EF-Nitrogen, files added as part of the Software 
+>> are covered. MPL-2.0 has no network trigger. - LGPL-2.1 and LGPL-3.0 
+>> draw the line at the library and its relinking, through a longer text 
+>> built on the GPL; EF-Nitrogen draws it at the files of the Software 
+>> and states the dependency carve-out directly (Section 4(b) and the 
+>> Separate Work definition). - EUPL-1.2 covers derivative works as a 
+>> whole and includes communication to the public over a network; 
+>> EF-Nitrogen limits the copyleft to the Covered Files and exempts the 
+>> unmodified Original Work. - CDDL-1.1 is the closest in structure 
+>> (per-file modifications, a 30-day cure), but it has no network 
+>> trigger and keeps a venue clause; EF-Nitrogen has neither a venue 
+>> clause nor a choice-of-law clause. Points written to stay within the 
+>> OSD: - Section 4(e) states that nothing requires disclosing the 
+>> source of a Separate Work or of any file that is not a Covered File, 
+>> and that the license places no condition on other software 
+>> distributed along with the Software, including on the same medium or 
+>> in the same package (OSD 9). - The network trigger applies only to 
+>> making a Derivative Work available to persons outside the licensee's 
+>> organization; use within the organization triggers nothing (Section 
+>> 4(f)). The source may be offered in any manner reasonable for the 
+>> medium, and no technology, interface or act of acceptance is required 
+>> (Section 4(c), OSD 10). - Section 4(g) forbids further restrictions 
+>> on recipients; Section 4(h) ends rights only for the Derivative Work 
+>> concerned and reinstates them after a 30-day cure. OSD statement: I 
+>> affirm that EF-Nitrogen 1.0 meets OSD 3, 5, 6, and 9. It makes source 
+>> available and permits modification and derivative works; it does not 
+>> discriminate against persons, groups, or fields of endeavor; and its 
+>> terms apply to the licensed software rather than to other software 
+>> distributed with it. Adoption and identifiers: No software projects 
+>> currently use EF-Nitrogen 1.0. The unique license name is 
+>> "EF-Nitrogen 1.0." For source file headers and package metadata, 
+>> Canonique uses the project-specific SPDX LicenseRef identifiers 
+>> LicenseRef-EF-Nitrogen-1.0-only and 
+>> LicenseRef-EF-Nitrogen-1.0-or-later; these are not SPDX License List 
+>> identifiers. We plan to seek SPDX review after the OSI review. The 
+>> English (en-US) text is canonical; the French (fr-FR) text is a 
+>> convenience translation. Canonical URL: 
+>> https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt 
+>> Repository: https://github.com/Canonique/ef-nitrogen Legal drafting: 
+>> A lawyer assisted me; I wrote the license text. It has not received a 
+>> separate formal legal review. The canonical plain-text license is 
+>> attached. Regards, Maximilian Wolff for Canonique, license steward of 
+>> the Elemental Formation Licenses license at canonique.co
+>>
+>>
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261221/b06dc67e/attachment-0001.htm>
+
+From shujisado at gmail.com  Tue Dec 22 08:38:16 2026
+From: shujisado at gmail.com (Shuji Sado)
+Date: Tue, 22 Dec 2026 17:38:16 +0900
+Subject: [License-review] Request for approval: EF-Nitrogen 1.0
+In-Reply-To: <d79a2fbd-1610-41c1-9dbe-5d0cb0669d22@lexpan.law>
+References: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+ <4ac6ff14-d6fb-4af4-aa53-478d73f4af3c@chesteklegal.com>
+ <d79a2fbd-1610-41c1-9dbe-5d0cb0669d22@lexpan.law>
+Message-ID: 
+ <CAAvo7O4eYW=EP0FKY7s9R-aKtX7uXjD=ifKQZsY8K=0Us4uxeQ@mail.gmail.com>
+
+Hi,
+
+Although the email addresses differ, the name given in both submissions is
+the same, so I assume that EF-Nitrogen and PMP-SBsSL were submitted by the
+same person. I have not received the submissions for EF-Carbon and
+EF-Helium either. It would appear that the submitter has prepared four
+different licenses.
+
+Several issues have already been raised regarding PMP-SBsSL, but we have
+yet to see any response from the submitter. I find it somewhat puzzling
+that, rather than responding to those comments, the submitter has
+incorporated some of our feedback into another license and submitted it for
+review.
+
+
+2026/12/22 11:41 McCoy Smith <mccoy at lexpan.law>:
+
+> they aren't in the archives.
+> On 12/21/2026 3:06 PM, Pamela Chestek wrote:
+>
+> I don't see a submission of EF-Carbon 1.0 or EF-Helium 1.0 in the archives
+> - can anyone confirm whether they were received by the list?
+>
+> Pam
+> Pamela S. Chestek
+> Chestek Legal
+> 4641 Post St.
+> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+> Unit 4316
+> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+> El Dorado Hills, CA 95762
+> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+> +1 919-800-8033 <(919)%20800-8033>
+> pamela at chesteklegal.com
+> www.chesteklegal.com
+>
+>
+> On 12/20/2026 5:54 AM, Canonique Licensing via License-review wrote:
+>
+> Hello License Review list, I am submitting the Elemental Formation
+> Nitrogen License, Version 1.0 (EF-Nitrogen 1.0), for review as a new
+> license. Submitter: Maximilian Wolff, for Canonique, the license steward of
+> the Elemental Formation (EF) Licenses. Contact: license at canonique.co
+> Relation to earlier work: EF-Nitrogen 1.0 is a new license. It is built on
+> EF-Carbon 1.0, which I submitted to this list on 2026-12-20 together with
+> EF-Helium 1.0, and it keeps EF-Carbon's grant, notice conditions,
+> contributor patent grant with patent retaliation, non-endorsement clause
+> and disclaimers. It adds one section, a weak copyleft for modified versions
+> (Section 4), and the definitions that section needs. It already follows the
+> points raised here on PMP-SBsSL 1.1: the name refers neither to another
+> license family nor to the steward, and the text names no steward. Purpose
+> and gap: EF-Nitrogen is a file-level weak copyleft. When someone changes
+> the Software or adds files to it, the changed and added files ("Covered
+> Files") must stay under EF-Nitrogen and their source must be offered,
+> whether the modified version is distributed, its source is shared outside
+> the licensee's organization, or it is made available to the public over a
+> network. The unmodified Original Work is not under copyleft: it may be
+> redistributed, with or without its source, under the notice conditions
+> alone. Works that use the Software unchanged as a dependency, by linking or
+> through a package manager, are Separate Works and are not affected. I
+> recognize the overlap with approved licenses and ask the review to assess
+> whether this combination is a distinct, useful option: - MPL-2.0 is also
+> file-level, but a new file added to the covered software may stay
+> proprietary; under EF-Nitrogen, files added as part of the Software are
+> covered. MPL-2.0 has no network trigger. - LGPL-2.1 and LGPL-3.0 draw the
+> line at the library and its relinking, through a longer text built on the
+> GPL; EF-Nitrogen draws it at the files of the Software and states the
+> dependency carve-out directly (Section 4(b) and the Separate Work
+> definition). - EUPL-1.2 covers derivative works as a whole and includes
+> communication to the public over a network; EF-Nitrogen limits the copyleft
+> to the Covered Files and exempts the unmodified Original Work. - CDDL-1.1
+> is the closest in structure (per-file modifications, a 30-day cure), but it
+> has no network trigger and keeps a venue clause; EF-Nitrogen has neither a
+> venue clause nor a choice-of-law clause. Points written to stay within the
+> OSD: - Section 4(e) states that nothing requires disclosing the source of a
+> Separate Work or of any file that is not a Covered File, and that the
+> license places no condition on other software distributed along with the
+> Software, including on the same medium or in the same package (OSD 9). -
+> The network trigger applies only to making a Derivative Work available to
+> persons outside the licensee's organization; use within the organization
+> triggers nothing (Section 4(f)). The source may be offered in any manner
+> reasonable for the medium, and no technology, interface or act of
+> acceptance is required (Section 4(c), OSD 10). - Section 4(g) forbids
+> further restrictions on recipients; Section 4(h) ends rights only for the
+> Derivative Work concerned and reinstates them after a 30-day cure. OSD
+> statement: I affirm that EF-Nitrogen 1.0 meets OSD 3, 5, 6, and 9. It makes
+> source available and permits modification and derivative works; it does not
+> discriminate against persons, groups, or fields of endeavor; and its terms
+> apply to the licensed software rather than to other software distributed
+> with it. Adoption and identifiers: No software projects currently use
+> EF-Nitrogen 1.0. The unique license name is "EF-Nitrogen 1.0." For source
+> file headers and package metadata, Canonique uses the project-specific SPDX
+> LicenseRef identifiers LicenseRef-EF-Nitrogen-1.0-only and
+> LicenseRef-EF-Nitrogen-1.0-or-later; these are not SPDX License List
+> identifiers. We plan to seek SPDX review after the OSI review. The English
+> (en-US) text is canonical; the French (fr-FR) text is a convenience
+> translation. Canonical URL:
+> https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt
+> Repository: https://github.com/Canonique/ef-nitrogen Legal drafting: A
+> lawyer assisted me; I wrote the license text. It has not received a
+> separate formal legal review. The canonical plain-text license is attached.
+> Regards, Maximilian Wolff for Canonique, license steward of the Elemental
+> Formation Licenses license at canonique.co
+>
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing listLicense-review at lists.opensource.orghttp://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing listLicense-review at lists.opensource.orghttp://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+
+
+-- 
+Shuji Sado
+Chairman, Open Source Group Japan
+https://opensource.jp/
+English blog: https://shujisado.org/
+Japanese blog: https://shujisado.com/
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261222/f45df975/attachment-0001.htm>
+
+From nick.vidal at opensource.org  Tue Dec 22 10:20:06 2026
+From: nick.vidal at opensource.org (Nick Vidal)
+Date: Tue, 22 Dec 2026 07:20:06 -0300
+Subject: [License-review] Request for approval: EF-Nitrogen 1.0
+In-Reply-To: 
+ <CAAvo7O4eYW=EP0FKY7s9R-aKtX7uXjD=ifKQZsY8K=0Us4uxeQ@mail.gmail.com>
+References: <7ZJCQT.YO4VEAW3XGHX2@canonique.co>
+ <4ac6ff14-d6fb-4af4-aa53-478d73f4af3c@chesteklegal.com>
+ <d79a2fbd-1610-41c1-9dbe-5d0cb0669d22@lexpan.law>
+ <CAAvo7O4eYW=EP0FKY7s9R-aKtX7uXjD=ifKQZsY8K=0Us4uxeQ@mail.gmail.com>
+Message-ID: 
+ <CAFifBTocWbxC344Xr5zUQeFpi+_cy-v0=_p3HYTzxmfvsaE_5w@mail.gmail.com>
+
+Hi everyone,
+
+Besides EF-Nitrogen 1.0, it appears the submitter has sent various other
+licenses in sequence, including EF-Silicon 1.0, EF-Helium 1.0, EF-Carbon
+1.0, in addition to PMP-SBsSL (as pointed out by Shuji-san). These other
+licenses were held in moderation to avoid flooding the list. We have yet to
+hear a response from the submitter regarding the feedback they
+received for PMP-SBsSL.
+Additionally, their GitHub account contains well over 20 licenses, which
+possibly were AI generated. Finally, I'm not sure if a lawyer has actually
+assisted in drafting these licenses, as stated by the submitter.
+
+Kind regards,
+Nick
+
+
+On Tue, Dec 22, 2026 at 5:39 AM Shuji Sado <shujisado at gmail.com> wrote:
+
+> Hi,
+>
+> Although the email addresses differ, the name given in both submissions is
+> the same, so I assume that EF-Nitrogen and PMP-SBsSL were submitted by the
+> same person. I have not received the submissions for EF-Carbon and
+> EF-Helium either. It would appear that the submitter has prepared four
+> different licenses.
+>
+> Several issues have already been raised regarding PMP-SBsSL, but we have
+> yet to see any response from the submitter. I find it somewhat puzzling
+> that, rather than responding to those comments, the submitter has
+> incorporated some of our feedback into another license and submitted it for
+> review.
+>
+>
+> 2026/12/22 11:41 McCoy Smith <mccoy at lexpan.law>:
+>
+>> they aren't in the archives.
+>> On 12/21/2026 3:06 PM, Pamela Chestek wrote:
+>>
+>> I don't see a submission of EF-Carbon 1.0 or EF-Helium 1.0 in the
+>> archives - can anyone confirm whether they were received by the list?
+>>
+>> Pam
+>> Pamela S. Chestek
+>> Chestek Legal
+>> 4641 Post St.
+>> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+>> Unit 4316
+>> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+>> El Dorado Hills, CA 95762
+>> <https://www.google.com/maps/search/4641+Post+St.+%0D%0A++++++++Unit+4316+%0D%0A++++++++El+Dorado+Hills,+CA+95762?entry=gmail&source=g>
+>> +1 919-800-8033 <(919)%20800-8033>
+>> pamela at chesteklegal.com
+>> www.chesteklegal.com
+>>
+>>
+>> On 12/20/2026 5:54 AM, Canonique Licensing via License-review wrote:
+>>
+>> Hello License Review list, I am submitting the Elemental Formation
+>> Nitrogen License, Version 1.0 (EF-Nitrogen 1.0), for review as a new
+>> license. Submitter: Maximilian Wolff, for Canonique, the license steward of
+>> the Elemental Formation (EF) Licenses. Contact: license at canonique.co
+>> Relation to earlier work: EF-Nitrogen 1.0 is a new license. It is built on
+>> EF-Carbon 1.0, which I submitted to this list on 2026-12-20 together with
+>> EF-Helium 1.0, and it keeps EF-Carbon's grant, notice conditions,
+>> contributor patent grant with patent retaliation, non-endorsement clause
+>> and disclaimers. It adds one section, a weak copyleft for modified versions
+>> (Section 4), and the definitions that section needs. It already follows the
+>> points raised here on PMP-SBsSL 1.1: the name refers neither to another
+>> license family nor to the steward, and the text names no steward. Purpose
+>> and gap: EF-Nitrogen is a file-level weak copyleft. When someone changes
+>> the Software or adds files to it, the changed and added files ("Covered
+>> Files") must stay under EF-Nitrogen and their source must be offered,
+>> whether the modified version is distributed, its source is shared outside
+>> the licensee's organization, or it is made available to the public over a
+>> network. The unmodified Original Work is not under copyleft: it may be
+>> redistributed, with or without its source, under the notice conditions
+>> alone. Works that use the Software unchanged as a dependency, by linking or
+>> through a package manager, are Separate Works and are not affected. I
+>> recognize the overlap with approved licenses and ask the review to assess
+>> whether this combination is a distinct, useful option: - MPL-2.0 is also
+>> file-level, but a new file added to the covered software may stay
+>> proprietary; under EF-Nitrogen, files added as part of the Software are
+>> covered. MPL-2.0 has no network trigger. - LGPL-2.1 and LGPL-3.0 draw the
+>> line at the library and its relinking, through a longer text built on the
+>> GPL; EF-Nitrogen draws it at the files of the Software and states the
+>> dependency carve-out directly (Section 4(b) and the Separate Work
+>> definition). - EUPL-1.2 covers derivative works as a whole and includes
+>> communication to the public over a network; EF-Nitrogen limits the copyleft
+>> to the Covered Files and exempts the unmodified Original Work. - CDDL-1.1
+>> is the closest in structure (per-file modifications, a 30-day cure), but it
+>> has no network trigger and keeps a venue clause; EF-Nitrogen has neither a
+>> venue clause nor a choice-of-law clause. Points written to stay within the
+>> OSD: - Section 4(e) states that nothing requires disclosing the source of a
+>> Separate Work or of any file that is not a Covered File, and that the
+>> license places no condition on other software distributed along with the
+>> Software, including on the same medium or in the same package (OSD 9). -
+>> The network trigger applies only to making a Derivative Work available to
+>> persons outside the licensee's organization; use within the organization
+>> triggers nothing (Section 4(f)). The source may be offered in any manner
+>> reasonable for the medium, and no technology, interface or act of
+>> acceptance is required (Section 4(c), OSD 10). - Section 4(g) forbids
+>> further restrictions on recipients; Section 4(h) ends rights only for the
+>> Derivative Work concerned and reinstates them after a 30-day cure. OSD
+>> statement: I affirm that EF-Nitrogen 1.0 meets OSD 3, 5, 6, and 9. It makes
+>> source available and permits modification and derivative works; it does not
+>> discriminate against persons, groups, or fields of endeavor; and its terms
+>> apply to the licensed software rather than to other software distributed
+>> with it. Adoption and identifiers: No software projects currently use
+>> EF-Nitrogen 1.0. The unique license name is "EF-Nitrogen 1.0." For source
+>> file headers and package metadata, Canonique uses the project-specific SPDX
+>> LicenseRef identifiers LicenseRef-EF-Nitrogen-1.0-only and
+>> LicenseRef-EF-Nitrogen-1.0-or-later; these are not SPDX License List
+>> identifiers. We plan to seek SPDX review after the OSI review. The English
+>> (en-US) text is canonical; the French (fr-FR) text is a convenience
+>> translation. Canonical URL:
+>> https://storage.canonique.co/licenses/ef-nitrogen/1.0/LICENSE-1.0.txt
+>> Repository: https://github.com/Canonique/ef-nitrogen Legal drafting: A
+>> lawyer assisted me; I wrote the license text. It has not received a
+>> separate formal legal review. The canonical plain-text license is attached.
+>> Regards, Maximilian Wolff for Canonique, license steward of the Elemental
+>> Formation Licenses license at canonique.co
+>>
+>>
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing listLicense-review at lists.opensource.orghttp://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>>
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not necessarily those of the Open Source Initiative. Communication from the Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing listLicense-review at lists.opensource.orghttp://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>>
+>> _______________________________________________
+>> The opinions expressed in this email are those of the sender and not
+>> necessarily those of the Open Source Initiative. Communication from the
+>> Open Source Initiative will be sent from an opensource.org email address.
+>>
+>> License-review mailing list
+>> License-review at lists.opensource.org
+>>
+>> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>>
+>
+>
+> --
+> Shuji Sado
+> Chairman, Open Source Group Japan
+> https://opensource.jp/
+> English blog: https://shujisado.org/
+> Japanese blog: https://shujisado.com/
+>
+> _______________________________________________
+> The opinions expressed in this email are those of the sender and not
+> necessarily those of the Open Source Initiative. Communication from the
+> Open Source Initiative will be sent from an opensource.org email address.
+>
+> License-review mailing list
+> License-review at lists.opensource.org
+>
+> http://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org
+>
+-------------- next part --------------
+An HTML attachment was scrubbed...
+URL: <http://lists.opensource.org/pipermail/license-review_lists.opensource.org/attachments/20261222/28cc6d05/attachment-0001.htm>
+
