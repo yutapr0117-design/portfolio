@@ -34,7 +34,7 @@ canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (the current draft; ACD-1.2.txt frozen
 | §3zi | —— | 1.7 第 2 文（議題 86 の E）と 6.1 の *"except as Sections 2.3, 2.5(d), and 7.2 state"*（議題 102） | 語では閉じた。状態の追記は issue 11771 の側 |
 | §3zj | —— | 9.1 末文・10.4 *"imposes nothing upon anyone else"*・7.4 の頭から *You,* を外した形（議題 90 の G） | 閉じた（節に印を足した） |
 
-**当てていないもの**: §3n〜§3zb と `ACD-1.1-SELF-AUDIT-2.md` の §3e〜§3m〔2026-12-23 13:17 回（issue 12406）: §3s〜§3zb は下の「当て直しの表（2）」で当てた。残るのは §3n〜§3r と SELF-AUDIT-2 の §3e〜§3m〕〔2026-12-23 14:17 回（issue 12415）: §3n〜§3r は下の「当て直しの表（3）」で当てた。残るのは SELF-AUDIT-2 の §3e〜§3m〕。どれも 1.4 草案までの条番号で閉じ方を書いていて、1.5 で全部の条番号が変わったので、語の写しを 1 件ずつ探す必要がある。§3r（翻訳と re-encoding の但し書きが使用への条件でないこと）は 1.6 では 10.7 *"They are not terms of the Work and impose nothing upon You in respect of the Work."* が受け、§3y の Steward の定義は 10.6 *"the last assignee of that role from its holder"* が受けることだけを確かめた。
+**当てていないもの**: §3n〜§3zb と `ACD-1.1-SELF-AUDIT-2.md` の §3e〜§3m〔2026-12-23 13:17 回（issue 12406）: §3s〜§3zb は下の「当て直しの表（2）」で当てた。残るのは §3n〜§3r と SELF-AUDIT-2 の §3e〜§3m〕〔2026-12-23 14:17 回（issue 12415）: §3n〜§3r は下の「当て直しの表（3）」で当てた。残るのは SELF-AUDIT-2 の §3e〜§3m〕〔2026-12-23 15:17 回（issue 12423）: SELF-AUDIT-2 の §3e〜§3m と §3k-2 は、その file の冒頭の「当て直しの表（4）」で当てた。これで当てていない節は無い。2 か所で節の記述が 1.6 では成り立たない —— §3i の scenario 1 と、E27 の 3 つ目の閉じ方（10.6 の 2 つの代名詞）〕。どれも 1.4 草案までの条番号で閉じ方を書いていて、1.5 で全部の条番号が変わったので、語の写しを 1 件ずつ探す必要がある。§3r（翻訳と re-encoding の但し書きが使用への条件でないこと）は 1.6 では 10.7 *"They are not terms of the Work and impose nothing upon You in respect of the Work."* が受け、§3y の Steward の定義は 10.6 *"the last assignee of that role from its holder"* が受けることだけを確かめた。
 
 **この表が言わないこと**: 語が残ることは、その語が欠陥を閉じることの証明ではない。閉じたかどうかは各節の読みのとおりで、法廷の読みではない。
 
