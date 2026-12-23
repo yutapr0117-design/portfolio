@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-16
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -76,10 +76,10 @@ discussion is visibly accounted for rather than repeated.
 | Licence steward | Yuta Yokoi (横井雄太) |
 | Canonical text | **Attached to the message as plain text: the part of `LICENSES/ACD-1.4.txt` below the line of 80 hyphens, which the file's header names as the end of its description** (674 lines, 5,879 words, SHA-256 `ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f`). OSI's process asks for "a copy of the license as an attachment in simple text format", and a reviewer's first response to a 2026 submission that gave only a repository link was *"we need a version that isn't subject to dynamic changes to evaluate"*. The published copy is at `https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`; it also carries the header, so its own SHA-256 is the one `LICENSES/FROZEN.md` pins. **A reviewer can confirm the attachment is that text**: `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.4.txt \| shasum -a 256` reproduces the value above, and `grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md \| shasum -a 256 -c` checks the file |
 | SPDX XML | `https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.spdx.xml` |
-| Project using it | `https://yutapr0117-design.github.io/portfolio/` (source: `https://github.com/yutapr0117-design/portfolio`) |
+| Project using it | **None applies ACD-1.4 now.** The steward's own repository, `https://yutapr0117-design.github.io/portfolio/` (source: `https://github.com/yutapr0117-design/portfolio`), applied it from 2026-11-23 to 2026-12-04 and has applied ACD-1.5 since (root `LICENSE`). The plan is to apply the version submitted here on the day it is fixed (`REVISION-PROTOCOL.md` §2); read the root `LICENSE` on the day of sending and state what it names *(2026-12-24: this row named the repository as using ACD-1.4 for 20 days after it had stopped.)* |
 | OSI-approved | Not yet (this submission) |
 | Reusable by others | Yes — Section 16.3 states it is not specific to any project, person, organisation, jurisdiction, or field |
-| Submission category | **New License.** OSI's process defines a *Legacy License* as one "in use for at least five years by more than twenty projects maintained by different unrelated entities". ACD-1.4 meets none of the three: it was drafted in 2026, has one adopter, and that adopter is the steward. **This is the harder track and it is the correct one** (§4a) |
+| Submission category | **New License.** OSI's process defines a *Legacy License* as one "in use for at least five years by more than twenty projects maintained by different unrelated entities". ACD-1.4 meets none of the three: it was drafted in 2026, and the only project that has applied it is the steward's own (until 2026-12-04). **This is the harder track and it is the correct one** (§4a) |
 | SPDX identifier | **Not registered.** `LicenseRef-ACD-1.4` is the conforming expression until it is (§16.1 of ACD-1.4 names it; errata E1 records the 1.0 history) *(2026-11-29: matched to the ACD-1.4 text.)* |
 | ScanCode identifier | **None.** No ScanCode LicenseDB entry has been requested or created. Recorded here because OSI's process asks for "unique identifiers from other projects (SPDX, ScanCode)" and the honest answer to both is that there are none yet |
 | Proposed tags | **None proposed.** The [OSI process](https://opensource.org/licenses/review-process) asks for proposed tags when available; its License Tagging section says that the list of tags is not yet available (checked 2026-11-30). The proposed-tags item sits in the legacy-request requirements, which the New License requirements incorporate; it is separate from proliferation categories. The process states no minimum adopter count for proposing a tag. Re-check the available tags on submission day |
@@ -99,7 +99,8 @@ Short Identifier:               ACD-1.4
 Copyleft:                       No
 Legacy or New:                  New License
 Drafted By Lawyer:              No
-Approved or Used by Projects:   One — the submitter's own repository
+Approved or Used by Projects:   One — the submitter's own repository, from 2026-11-23 to
+                                2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
 Steward:                        Yuta Yokoi (横井雄太)
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
@@ -109,7 +110,7 @@ Proposed Tags:                  None
 ```
 
 **Two limitations are disclosed in that block:** no lawyer drafted or reviewed the licence,
-and the only project using it is the submitter's own. They are reasons to prepare substantive
+and no project applies this version now: the only one that has is the submitter's own. They are reasons to prepare substantive
 answers, not a prediction that reviewers will focus on those two lines or overlook other issues.
 
 ### A.1 Affirmation of OSD compliance — the owner's to make
@@ -153,7 +154,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**2,539 words**, measured 2026-12-22 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**2,630 words**, measured 2026-12-24 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when he writes his own message to `license-review` in his own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -161,7 +162,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 - No lawyer has drafted or reviewed ACD-1.4, or any earlier version.
 - The process has not required a lawyer's analysis since December 2007 (`review-rules.md` §1.141). The legal holes and contradictions we found ourselves in the next draft are kept in a ledger in this repository (in Japanese), with the rule for closing each. Every gap that the ACD-1.6 draft leaves as it is, for the word limit, by a recorded decision or because the law decides, is listed in English, one entry per ledger row, in `LICENSES/ACD-1.6.known-limits.md` (decision 115 A of the five; matched to the ledger by Check 510). No lawyer has read the ledger or the list either, and we found no earlier submission that attached such a list; that is not a rule against it.
-- One project applies it: this repository (`https://github.com/yutapr0117-design/portfolio`).
+- No project applies ACD-1.4 now. The only one that has is this repository (`https://github.com/yutapr0117-design/portfolio`), from 2026-11-23 to 2026-12-04; since then it applies a later version, a different text (named in the root `LICENSE` and in §A). What it released under ACD-1.4 in that period stays dedicated under ACD-1.4 (§2.2). We know of no independent project that applies any version. On the day, compare the root `LICENSE` with the version submitted: "one project uses it" is true only if they match.
 - The licence text and the material in this directory were drafted by an AI agent under the owner's standing delegation; the owner set the goal and the direction and did not write the clauses. The owner read ACD-1.0 in full before posting it on 2026-08-26; whether to say the same of ACD-1.4 is for the owner to state.
 - The other side, on the record: Richard Fontana, 2026-03-15, *"I'm not sure the possibility that any part of this license is AI-generated matters though."*; Josh Berkus, 2026-03-17, *"There is no requirement that the license be copyrightable."* The list moderators announced on 2026-09-09 that posts suspected of being written wholly or mostly by AI would be rejected (`review-responses-meta.md`).
 
@@ -175,7 +176,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 | Legacy or new | New |
 | An affirmation, in the submitter's own words, that the licence complies with the Open Source Definition, naming OSD 3, 5, 6 and 9 | The clauses behind it are in section 3 below; the affirmation itself is the owner's to make |
 | Any legal review, including whether a lawyer drafted it | None. No lawyer has drafted or reviewed any version |
-| Projects that use it | One — `https://github.com/yutapr0117-design/portfolio` |
+| Projects that use it | None now. `https://github.com/yutapr0117-design/portfolio` applied it from 2026-11-23 to 2026-12-04 and has applied a later version since |
 | Steward and contact | The owner (name and e-mail address as published on the repository) |
 | Review by Debian, the FSF or Fedora | None |
 | SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
@@ -203,7 +204,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Nearest approach: CERN-OHL-P-2.0's patent licence (its §6.1) reaches Products, and its §1.4 defines a Product as what arises *"from the use, application or processing of Covered Source"*, which can be read to reach a model. It does not name models, and it has conditions (`ACD-OSI-BOTTLENECKS-B10.md`, `ACD-1.0.gap-measurements.md`).
 - Nearest approved licences: in effect, the Unlicense, MIT-0 and 0BSD (and CC0, which is not approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, each differing by one kind of condition; why each does not fit, CC0 included, is in `ACD-1.0.comparison.md`.
 - Derived from: no licence was taken as a base. Measured on 2026-09-14, for the text first posted to `license-discuss`, against the 149 OSI-approved texts on the SPDX list, it shares seven 8-word runs in all, each a standard formula (`submission-reference.md`, eight-word overlap); the version submitted has not been re-measured, so re-measure on the day. Its cost: `ACD-1.0.against.md` #184. (The third of the three things Bruce Perens listed for a serious submission, 2010-04-05: `review-readings-10.md` §1.554 item 1.)
-- Who it is for: an author who wants a work to be learned from, by machines and people, keeping nothing back and with a patent licence that reaches models and outputs (the preamble and §8.4 of ACD-1.4). The one project that applies it is this repository. (Asked of a submitter by Josh Berkus before a vote, 2023-01-26: `review-readings-10.md` §1.554 item 1.)
+- Who it is for: an author who wants a work to be learned from, by machines and people, keeping nothing back and with a patent licence that reaches models and outputs (the preamble and §8.4 of ACD-1.4). The one project that has applied it is this repository, until 2026-12-04 (item 1). (Asked of a submitter by Josh Berkus before a vote, 2023-01-26: `review-readings-10.md` §1.554 item 1.)
 
 **5. History on these lists**
 

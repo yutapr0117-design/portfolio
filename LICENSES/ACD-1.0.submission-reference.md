@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -829,8 +829,10 @@ verified once is not a property that stays true.
   than let the committee discover it. Section 12 in particular depends on the position of
   moral rights under Japanese law (Copyright Act Articles 59 and 60), and I would welcome
   the committee's scrutiny of the two-step structure I have used there.
-- **Evidence of use.** At the time of submission the licence is applied to one substantial
-  repository. I make no claim of wider adoption.
+- **Evidence of use.** One repository, the steward's own, has applied ACD-1.4, from 2026-11-23 to
+  2026-12-04; it applies ACD-1.5 since, so no project applies ACD-1.4 now. I make no claim of wider
+  adoption. *(2026-12-24: this said that at the time of submission the licence is applied to one
+  repository. That is true only if the version submitted is the one the root `LICENSE` names that day.)*
 - **Provenance of the drafting.** Another AI told me that creating a custom licence was
   possible; **I then said that I wanted a licence of my own and that it should aim at external
   approval.** I did not write a legal specification and I did not supply a list of legal
