@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_dossier.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の register) / docs/architecture/file-size-budget.md (Check 495 のバイトの予算)
 ---
 
@@ -58,6 +58,9 @@ rows = re.findall(r"^\| \d+ \|", against_text(ROOT / "LICENSES"), re.M)
 
 - 一覧の順は #N の順と同じにする（#N の参照の解決は番号で行う）。
 - `startswith("ACD-1.0.against")` で名前を見ている所（472e の除外・`find_quote_retractions.py`）は、2 つ目の file 名がその接頭辞を持つ限りそのまま働く。
+
+
+**速さ（2026-12-23・機械層）**: `reflection_line_bs` に `scopes`（`b_scopes(lines)` を 1 回だけ求めた列）を渡せるようにし、`_reflect_targets` は BOTTLENECKS の冊ごとに行と所属を 1 回だけ求める（`_b_index`・lru_cache）。`b_scopes` は行を前から順にたどり、i 行目の所属は `lines[:i + 1]` だけで決まるので、`scopes[i]` は行ごとに先頭から求め直した値と同じ。行ごとに求め直す形は file の行数の 2 乗で、`backfill_table_misses` の 1 回が 2.06 → 0.55 秒になった（結果は旧と一致・表の 200 行・RED 0・未定 0）。`scopes` を渡さない呼び方（`suggest_reflection.py`）は今までどおり。
 
 ## Change impact
 

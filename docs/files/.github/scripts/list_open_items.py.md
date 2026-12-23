@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/list_open_items.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-21
+last-updated: 2026-12-23
 canonical-ref: LICENSES/ACD-1.0.against.md / LICENSES/ACD-1.0.against-2.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-OSI-BOTTLENECKS.md / .github/scripts/prepare_version_freeze.py
 ---
 
@@ -68,6 +68,9 @@ errata は `prepare_version_freeze.errata_closures` の共通判定を受ける�
   新しい回答ラベルを導入する場合は読み方と対照を合わせる。
 - 合否の一覧は明示された書き出しの抽出で、散文全体・任意の否定・履歴全体の現在状態を意味解析しない。未審査を不合格と認定せず、
   外部の合否も判断しない。register の一般区分と合否の一覧は別の入口で、同じ行が両方に載ることがある。
+
+
+**速さ（2026-12-23・機械層）**: `reflection_items` の「ほかの冊が節の番号を引いているか」は、節ごとに正規表現を作って全冊を探し直していた（393 節 × 163 冊・1 回 約 7.5 秒）。冊ごとに 1 回だけ「1.N」の番号の集合を集め（`_cited_numbers`・lru_cache）、集合で引く形にした（0.15 秒）。元の照らし `(?<![\d.])1\.N(?!\d)` と同じ所に当たる —— 全節 × 全冊の当たりを元の正規表現と突き合わせて食い違い 0。あわせて `_lib_dossier._reflect_targets` の B の所属を file ごとに 1 回だけ求める形にした（backfill 2.06 → 0.55 秒）。道具の全体は 20.4 → 8.2 秒（残りは gh の取得）、出力は main と 882 行とも同じ。
 
 ## Change impact
 

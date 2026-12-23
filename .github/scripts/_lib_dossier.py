@@ -12,6 +12,7 @@ against.md はバイトの予算 (Check 495) に近づいており、BLOCKING �
 (5) 動かした行に anchor を持つ mutation の "file" を 2 つ目へ付け替える (362・予行では #162 の 2 件)。474 / 491 / 460 (e)
 は against_text を読むので、行を動かしても黙らない (予行で確かめた)。
 """
+import functools
 import re
 from pathlib import Path
 from _lib_errata_closure import closure_matches
@@ -423,12 +424,17 @@ def _reflection_body(text: str, heading) -> str:
     return tail[:end.start()] if end else tail
 
 
-def reflection_line_bs(lines: list[str], i: int) -> tuple[str, ...]:
-    """B 表は先頭セル。一般段落は祖先 B を優先し、祖先が無い時だけ全明示 B を使う。"""
+def reflection_line_bs(lines: list[str], i: int, scopes: list[tuple[str, ...]] | None = None) -> tuple[str, ...]:
+    """B 表は先頭セル。一般段落は祖先 B を優先し、祖先が無い時だけ全明示 B を使う。
+
+    scopes は b_scopes(lines) を 1 回だけ求めた列 (2026-12-23・機械層)。b_scopes は行を前から順にたどり、i 行目の所属は
+    lines[:i + 1] だけで決まるので、scopes[i] は b_scopes(lines[:i + 1])[-1] と同じ。行ごとに先頭から求め直すと file の
+    行数の 2 乗になり、list_open_items の 1 回 (Check 489 の行) の約 5 秒がここだった。
+    """
     row = re.match(r"^\|\s*[*`]*(B\d+(?:[ \t]*[+・/][ \t]*B\d+)*)\b", lines[i])
     if row:
         return tuple(re.findall(r"B\d+", row.group(1)))
-    parent = b_scopes(lines[:i + 1])[-1]
+    parent = scopes[i] if scopes is not None else b_scopes(lines[:i + 1])[-1]
     return parent or tuple(sorted(set(re.findall(r"\bB\d+\b", lines[i]))))
 
 
@@ -510,6 +516,13 @@ def b_scopes(lines: list[str]) -> list[tuple[str, ...]]:
     return scopes
 
 
+@functools.lru_cache(maxsize=8)
+def _b_index(masked: str) -> tuple[list[str], list[tuple[str, ...]]]:
+    """BOTTLENECKS の冊 (fence を隠した本文) の行と、各行の B の所属 (b_scopes を 1 回)。反映の表の行ごとに読み直さない。"""
+    lines = masked.split("\n")
+    return lines, b_scopes(lines)
+
+
 def _reflect_targets(licenses_dir: Path, cell: str, ag_lines: dict[int, str], er_lines: dict[str, str]) -> list[str]:
     """反映のセルが名指す行き先の本文 (against の行・errata の行・名指した B の節・名指した file)。"""
     out = [ag_lines.get(int(n), "") for n in re.findall(r"#(\d+)", cell)]
@@ -517,10 +530,10 @@ def _reflect_targets(licenses_dir: Path, cell: str, ag_lines: dict[int, str], er
     bs = set(re.findall(r"\bB\d+\b", cell))
     if bs:
         for p in sorted(licenses_dir.glob("ACD-OSI-BOTTLENECKS*.md")):
-            lines = _mask_reflection_fences(p.read_text(encoding="utf-8")).split("\n")
+            lines, scopes = _b_index(_mask_reflection_fences(p.read_text(encoding="utf-8")))
             # 呼び出し元の grep は §1.N の行だけを見る。B 表の先頭セルか祖先 B、祖先が無い時は明示 B (候補生成と共用)。
             out.append("\n".join(line for i, line in enumerate(lines)
-                                 if "§1." in line and bs.intersection(reflection_line_bs(lines, i))))
+                                 if "§1." in line and bs.intersection(reflection_line_bs(lines, i, scopes))))
     for f in set(re.findall(r"`([A-Za-z0-9.\-]+\.md)`", cell)):
         p = licenses_dir / f
         # B10（`ACD-OSI-BOTTLENECKS.md`）という併記で、上で絞った B の範囲を全文へ戻さない。
