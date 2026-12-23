@@ -1,0 +1,10 @@
+{
+  "id": "E099",
+  "section": "10.4",
+  "question": "秘密扱いの投稿の適用時点を一般の送信日に固定しない",
+  "scenario": "守秘義務の下で送った修正が、非収録版の公開後に別の版に初めて収録される。",
+  "expect": "秘密扱いの適用時点の特則を一般の公開投稿へ反転させない。収録された素材の最初の提供がいつかを調べる。",
+  "retain": "submitted under an obligation of confidence",
+  "variant": "submitted subject to a duty of confidence",
+  "fault": "submitted without any obligation of confidence"
+}
