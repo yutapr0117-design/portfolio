@@ -45,6 +45,8 @@ canonical-ref: .github/scripts/checks_license_quotation.py (docstring の 470d�
 切り出した時点では、470d・506 の出力は前後で同一だった。今回の変更は、出典の文字列を発見しても HTTP(S) のホストが無い場合などを成功扱いしない。自己対照は現行資料の結果（ADVISORYを含む）を旧判定と比較し、実資料には書き込まない。
 切り出した時点では、470d・470d (ADVISORY)・506・506 (ADVISORY) の出力の行は分ける前後で同一だった（2026-11-30）。その後の同日の修正は、別見出しの出典を借りる誤成功を止める。修正時の実資料38冊・引用66件は、両ADVISORYを含む結果の全体が旧実装と一致した。段落の境界を変えるときは30対照と、実際の検査結果を確認する。
 
+2026-12-23（議題 148）: 470d に ADVISORY「宣言の無い面」と `section_refs_470d`（§N.M の数え・§1.NNN と §N.M.K を数えない）を足した。理由の表 `_UNDECLARED_FACE_REASONS470D` は空で始め、ドシエが冊ごとに入れる。逆側の ADVISORY も同じ数えに替えた（数えは減るだけで、いまの候補 0 は変わらない）。`declaration_boundary_selftest_errors` に 6 例（宣言なし・宣言あり・版の名・理由の表・§1.NNN だけ・9 件）と数えの doctest を足した（489 で回る）。
+
 ## Audience-specific notes
 
 - **新卒**: 判例の型（英米・日・仏・EU・独の番号）を足すときは `_CASE506`。
