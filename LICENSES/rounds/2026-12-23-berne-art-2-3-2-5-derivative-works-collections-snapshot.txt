@@ -1,0 +1,21 @@
+Source: https://www.law.cornell.edu/treaties/berne/2.html
+        https://www.wipo.int/wipolex/en/text/283698
+Law: Berne Convention for the Protection of Literary and Artistic Works (Paris Act 1971, as amended 1979)
+Articles: Article 2(3), Article 2(5) (2 sections below; 2 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-23 00:14:00 UTC by portfolio-94cc（採掘）, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 96ad873d9cca249ed4114c2686590b11104baea4ebce0b1a142f2d2dc49d9aa3 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 2.2, 4.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Berne Convention (Paris Act 1971, as amended 1979) Article 2(3) (Derivative works) =====
+"(3) Translations, adaptations, arrangements of music and other alterations of a literary or artistic work shall be protected"
+（注）逐語の片はここで切れる。取得の道具が、出所が事前承認の一覧に無いとして、逐語の引用を 125 字に限った。分けて取り直すことはしていない。続きは道具の言い換えによる: 原作の著作権を害することなく、原作物として保護される。WIPO の頁（2 つ目の Source）も、同じ語の頭を返した（"Translations, adaptations, arrangements of music and other alterations of a literary or artistic work shall be protected"）。
+===== Berne Convention (Paris Act 1971, as amended 1979) Article 2(5) (Collections) =====
+"(5) Collections of literary or artistic works such as encyclopaedias and anthologies which, by reason of the selection and"
+（注）逐語の片はここで切れる（同じ 125 字の限り）。続きは道具の言い換えによる: 内容の選択と配列によって知的創作物となる集合物は、それとして保護され、その集合物を構成する各著作物の著作権を害さない。WIPO の頁も、同じ語の頭を返した。
+（注）条の見出しは、Cornell LII の頁では "Article 2"、WIPO の頁では "Article 2" の下の "Protected Works:" と小見出しの列（3. Derivative works・5. Collections）。上の区切りの括弧の名は WIPO の小見出しから取った。
+（注）取得の時刻は分の単位の近い値である。2 本の取得の直後に date -u で 2026-12-23 00:16:01 UTC を確かめ、Cornell LII の取得はその数分前だった。

@@ -234,3 +234,67 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 この節は、強制できない文が承認を止めることも、止めないことも establish しない。分かるのは、決める側の言明が上の形に収まることと、強制できないと言われて承認された 2 つが、問われた文を残したことである。
 
 **反映**: なし（本文: 1.4 の §4.4 と 1.6 草案の §2.7 が既に許諾を献呈から独立させ、§8 は法の許す限りに置き、§4.1 は条件を課さない。ドシエ: Behlendorf 氏 2000 年と Chestek 氏 2022 年の言明を `ACD-1.0.reviewer-positions.md` や objection-map に足すかは、ドシエの判断で、便で送る。逆側 1 は束 L の L4 が持つ）。
+
+## 1.582 決める側が「広すぎる・行き過ぎ」と言ったのは、使う側に課す義務・相互の義務の及ぶ範囲・特許の終了の引き金で、許諾の広さではなかった（35 通）。承認された RPSL と CeCILL 2.1 は問われた文を残し、ModelGo は終了の引き金を狭めた。1.6 草案は使う側に義務を課さず、終了の条を持たない（2026-12-23）
+
+**方法**: §1.534 の型の最後（「広すぎる」20 行）について、§1.581 と同じ読み方で、両 list の全期間の census の決める側の差出人の、引用でない文を見た。次の型と、同じ文の中に条やライセンスを指す語（§1.581 の語に *definition*・*scope*・*termination*・*language*・*paragraph* を足した）を持つ通は 35 通だった。
+
+```
+\b(overbroad|over-broad|overly[ -]broad|too broad|too wide|excessively broad|unduly broad|so broad|very broad|extremely broad|incredibly broad|broader than (?:necessary|needed|required|intended|the|it)|overreach\w*|over-reach\w*|sweeping)\b
+```
+
+| 分類 | 通 |
+| :-- | --: |
+| 提出か議論のライセンスの条や定義が広すぎる・行き過ぎだ、という判断 | 20 |
+| 広さを述べただけか、広さを許した文 | 7 |
+| 一般の言明 | 6 |
+| 他人の文・法の読みについての文 | 2 |
+
+境界の 2 通は最後の行に置いた。Smith 氏 2017-04-14（Modified MIT の提案）で型に当たった *overly broad phrase* は提出者の文で、Smith 氏はその下の自分の返事で逆を書いた: [*"You might want to update the draft to include that if that is intended"*](rounds/2017-04-license-review-pd-type-submissions-observed-1of2.txt#L483-L483)（*for any purpose* を意図するなら本文に入れるように）。Chestek 氏 2026-08-30（OpenMDW）の *overreach* は、提出者の法律の読みについての文である。
+
+**判断の 20 通が向いた先**:
+
+| 向いた先 | 通 | 例 |
+| :-- | --: | :-- |
+| 使う側に課す義務・約束 | 2 | TOPPERS の補償（Fontana 氏 2015-09-02 [*"I wouldn't expect to see something so broad in"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L37-L37) [*"an open source license, even though admittedly I can't give you a"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L38-L38)）、CeCILL 2.1 の 6.4 の約束（Fogel 氏 2012-04-02・Phipps 氏の返信の引用 [*"This is very broad, and (in English) will apply to trademark rights"*](rounds/2012-04-to-05-license-review-cecill-2-1-observed.txt#L30-L30)） |
+| 相互の義務・開示の及ぶ範囲 | 8 | SSPL（Perens 氏 2018 [*"Well, we have sufficient reason to reject the SSPL not counting OSD #9, simply because the overreach is so large that it's not honestly an Open Source license."*](rounds/2018-10-license-review-osd9-written-for-another-time-observed.txt#L103-L103)・Rosen 氏 2 通）、CAL（Perens 氏 2 通・Masson 氏のまとめ 1 通）、TRPL（Perens 氏）、ModelGo の *do no harm*（Piana 氏 2025） |
+| 特許の終了の引き金・グラントバック | 9 | ModelGo（Smith 氏 2025-05-14 [*"Derivative Works. There's a long-standing debate about whether that sort"*](rounds/2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt#L55-L55) [*"of termination is overbroad, particularly as it prevents the assertion"*](rounds/2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt#L56-L56)・同じ文の通が 3 つの ModelGo に 1 通ずつと 2026-09-07 の 1 通）、OpenMDW（Smith 氏 2 通・Fontana 氏 1 通）、React（Fontana 氏 2016）、RPSL の 3 条（Rosen 氏 2002-08） |
+| 定義が他のプログラムを取り込む | 1 | RPSL の *Externally Deploy*（Rosen 氏 2002-11） |
+
+RPSL の 3 条の通（2002-08）は、派生物の定義の広さも挙げた: [*"These may make the definition so broad as to bring under its scope the"*](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L65-L65)。この通は特許の行に数えた。
+
+**許諾の広さについて**: 広さを許した文は、許諾の側に在る。Chestek 氏 2019-06-07（LBNL BSD の承認の注）: [*"BSD license. The paragraph grants a default inbound license that, while"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L43-L43) [*"broader than the outbound grant, is consistent with software freedom. We"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L44-L44)。判断の 20 通のうち、使う側に与える許諾の広さを問題にした通は 0 である。
+
+**帰結**:
+
+| ライセンス | 帰結 |
+| :-- | :-- |
+| RPSL 1.0（2002〜03） | 承認。SPDX の写しは 3 条 *Your Grants*（51 行）と *Externally Deploy* の定義（19 行）を残す |
+| CeCILL 2.1（2012） | 承認。SPDX の写しの 6.4 は *The Licensee undertakes not to directly or indirectly infringe the*（342 行）を残す |
+| ModelGo（2025〜26） | 提出者が終了の条を替えた。Duan 氏 2026-09-23 [*"License. For patent litigation, it removes Derivative Materials as a"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L144-L144) [*"trigger, applies regardless of who is sued, and ends only the patent"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L145-L145)。同じ日に Smith 氏が [*"patent assertion termination clauses, and may address what may be the"*](rounds/2026-09-license-review-modelgo-smith-revision-may-address-last-concern-observed.txt#L43-L43) [*"last concern that has been expressed on this particular license."*](rounds/2026-09-license-review-modelgo-smith-revision-may-address-last-concern-observed.txt#L44-L44)。2026-10-25 に提出者が決定を尋ね、12-21 までの写しに決定は無い |
+| CAL（2019〜20） | 承認（CAL-1.0）。SPDX の写しは利用者のデータの定義（171 行）と 4.2.1 *No Withholding User Data*（178 行）を持つ |
+| SSPL（2018〜19） | 提出者が取り下げた（Horowitz 氏 2019-03-08・`ACD-1.0.review-readings-11.md` の記録） |
+| TOPPERS（2015） | 承認されていない。2017-03 の `license-review` の状況の報告でも、独立した翻訳を待つとして止まっている（写しの `license-review-2017-March.txt` の TOPPERS の段） |
+| OpenMDW（2026） | 12-21 までの写しに決定は無い |
+
+**ACD への当て**（区切り線より下）:
+
+- **使う側に課す義務**: 1.6 草案で *You must*・*You shall*・*You covenant* は 0 回、*indemn* は 0 回である。§4.1 は *This Dedication imposes no condition, obligation, or restriction upon You*（300 行）と書く。ただし例外は 3 つ在る。You が献呈者になるとき、§7.2 が You を縛る範囲、§8 の言うとき。1.4 でも同じ 4 語は 0 回である。
+- **終了の引き金**: 1.6 草案の *terminat* は 1 回で、§4.1 の *No permission given here terminates or narrows, under this Dedication, for any reason, including litigation by You against anyone.*（302〜304 行）である。1.4 は §10.4 の *No permission granted by this Dedication terminates under it, for any reason.*（487〜488 行）。ModelGo と OpenMDW で問われた引き金そのものが無い。
+- **受け入れの許諾**: 1.4 の §2.6 は、寄与をこの Dedication の下に置き、寄与した人をその寄与の献呈者にする（168 行・申し出があれば別）。受け入れと外へ出す許諾は同じで、Chestek 氏が両立すると書いた LBNL の形（受け入れの方が広い）より狭い。
+- **許諾の広さ**: 1.6 草案の §2.2 は *for any purpose whatsoever*（172 行）と *every use, known or unknown*（179 行）を持つ。決める側の文は、この向きの広さを問題にしていない。Smith 氏 2017 は、*for any purpose* を意図するなら本文に入れるよう勧めた。
+
+**読み**: 決める側の「広すぎる」は、使う側に及ぶもの（義務・約束・相互の義務の範囲・特許の主張による終了）に向いていた。許諾の広さには向いていなかった。ACD は使う側に義務を課さず、終了を持たないので、この型の対象を持たない。
+
+**逆側**:
+
+1. 献呈者の側の広さを論じた決める側の通は、この型の中に無い。沈黙は支持ではない。1.6 草案の §2.5(d) の *any other claim, known or unknown*（255 行）は献呈者が手放す範囲で、法域によっては効き目が限られうる。これは台帳の LH-15 が持つ。
+2. Chestek 氏の LBNL の注は、続けて [*"would not encourage others to copy this mechanism or to treat its"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L45-L45) [*"approval as precedential."*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L46-L46) と書いた。広い受け入れの許諾を前例にしない、という言明で、ACD の §2.6 を支える前例としては使えない。ACD の §2.6 は受け入れと外へ出す許諾が同じ、という事実だけを書いた。
+3. Fontana 氏は TOPPERS の補償について、OSD に基づく議論は示せないと自分で書いた（同じ通の 38〜39 行）。「広すぎる」は OSD の条の判断ではなく、オープンソースのライセンスに期待される形の判断である。
+4. 特許の終了を持たないことは、献呈者が特許の主張による防御を手放すことでもある。Smith 氏 2025-05-14 は、狭い終了の条が好まれる理由を特許を持つ人の許諾のしやすさに置いた。献呈者になろうとする人にとっての重さは、承認の基準とは別の、採用の問題として残る。
+5. Masson 氏のまとめ（2020-04）は、会議で出た他人の発言の要約を決める側の文として数えた。型で拾った数なので下限で、*sweeping* などの語を外せば数は動く。
+6. 帰結は時間の順だけで、「広すぎる」と言われたことが帰結を決めたとは言えない。
+
+この節は、ACD の許諾の広さが承認を妨げないことを establish しない。分かるのは、決める側の「広すぎる」が向いた先と、その先の条が 1.4 にも 1.6 草案にも無いことである。
+
+**反映**: なし（本文: 1.4 の §10.4 と 1.6 草案の §4.1 が、義務も終了も持たないことを既に書いている。逆側 1 は LH-15 が持つ。逆側 2 の LBNL の注を `ACD-1.0.against-2.md` に足すかは、ドシエの判断で、便で送る）。
