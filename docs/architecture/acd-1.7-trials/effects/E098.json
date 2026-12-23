@@ -1,0 +1,10 @@
+{
+  "id": "E098",
+  "section": "10.2",
+  "question": "他人の通知の転送だけで献呈を成立させない",
+  "scenario": "原作者の通知を残したままミラーを提供し、自分の適用を示す文を一切加えない。",
+  "expect": "単なる転送・記録から自動適用を導かない。合理的な受領者が適用と理解する場合は別に調べる。",
+  "retain": "Neither passing on or recording another person's notice with the material it applies to, nor mentioning this Dedication, applies it",
+  "variant": "Neither forwarding or recording another person's notice with the material it covers, nor mentioning this Dedication, applies it",
+  "fault": "Forwarding another person's notice or merely mentioning this Dedication applies it"
+}
