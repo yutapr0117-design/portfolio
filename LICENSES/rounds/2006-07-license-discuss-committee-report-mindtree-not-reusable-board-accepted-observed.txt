@@ -1,0 +1,145 @@
+Source: OSI license-discuss public archive, 2006-July.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2006-July.txt=2026-10-24T12:25:54Z
+Messages: 2 selected from 2 subject-filter matches.
+Subject-filter: literal "License Committee Report for July 2006"
+Selected-subjects: ["License Committee Report for July 2006"]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Tue Jul 11 16:25:24 2006
+From: nelson at crynwr.com (Russ Nelson)
+Date: Tue, 11 Jul 2006 12:25:24 -0400
+Subject: License Committee Report for July 2006
+Message-ID: <17587.53492.348566.619779@desk.crynwr.com>
+
+I'm the chair of the license approval committee.  This is my report
+for the current set of licenses under discussion.  If anybody
+disagrees with my assessment of the committee's conclusions, say so
+promptly.
+
+--
+
+Title: MindTree Public License (MTPL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11428
+License: in the submission.
+Comments:
+  The submittor has not replied to substantive comments.
+  The license is not reusable.
+Recommend: rejection.
+
+--
+
+Title: Microsoft Community License (MS-CL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11321
+License: in the submission.
+Withdrawn: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11339
+Comments:
+  The submittor has withdrawn the license submission.
+Recommend: no action
+
+--
+
+Title: Microsoft Permissive License (MS-PL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11326
+License: in the submission.
+Withdrawn: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11339
+Comments:
+  The submittor has withdrawn the license submission.
+Recommend: no action
+
+--
+
+Title: TrueCrypt Collective License Version 2.0 (TCCL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11566
+License: in the submission.
+Comments:
+  The license is not reusable.
+Recommend: deferral due to insufficient time for consideration
+
+--
+
+Title: Broad Institute Public License (BIPL)
+Submission: unfortunately mis-addressed to license-approval
+Comments:
+  I've asked the submittor to re-submit to the correct address.
+Recommend: deferral
+
+-- 
+--my blog is at    http://blog.russnelson.com   | When immigration is
+Crynwr sells support for free software  | PGPok | outlawed, only criminals
+521 Pleasant Valley Rd. | +1 315-323-1241       | will immigrate.  Illegal
+Potsdam, NY 13676-3213  |     Sheepdog          | immigration causes crime.
+
+
+From nelson at crynwr.com  Thu Jul 13 18:40:08 2006
+From: nelson at crynwr.com (Russ Nelson)
+Date: Thu, 13 Jul 2006 14:40:08 -0400
+Subject: License Committee Report for July 2006
+In-Reply-To: <17587.53492.348566.619779@desk.crynwr.com>
+References: <17587.53492.348566.619779@desk.crynwr.com>
+Message-ID: <17590.37768.241834.971527@desk.crynwr.com>
+
+The board voted to accept these recommendations on 7/12.
+
+Russ Nelson writes:
+ > I'm the chair of the license approval committee.  This is my report
+ > for the current set of licenses under discussion.  If anybody
+ > disagrees with my assessment of the committee's conclusions, say so
+ > promptly.
+ > 
+ > --
+ > 
+ > Title: MindTree Public License (MTPL)
+ > Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11428
+ > License: in the submission.
+ > Comments:
+ >   The submittor has not replied to substantive comments.
+ >   The license is not reusable.
+ > Recommend: rejection.
+ > 
+ > --
+ > 
+ > Title: Microsoft Community License (MS-CL)
+ > Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11321
+ > License: in the submission.
+ > Withdrawn: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11339
+ > Comments:
+ >   The submittor has withdrawn the license submission.
+ > Recommend: no action
+ > 
+ > --
+ > 
+ > Title: Microsoft Permissive License (MS-PL)
+ > Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11326
+ > License: in the submission.
+ > Withdrawn: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11339
+ > Comments:
+ >   The submittor has withdrawn the license submission.
+ > Recommend: no action
+ > 
+ > --
+ > 
+ > Title: TrueCrypt Collective License Version 2.0 (TCCL)
+ > Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11566
+ > License: in the submission.
+ > Comments:
+ >   The license is not reusable.
+ > Recommend: deferral due to insufficient time for consideration
+ > 
+ > --
+ > 
+ > Title: Broad Institute Public License (BIPL)
+ > Submission: unfortunately mis-addressed to license-approval
+ > Comments:
+ >   I've asked the submittor to re-submit to the correct address.
+ > Recommend: deferral
+ > 
+ > -- 
+ > --my blog is at    http://blog.russnelson.com   | When immigration is
+ > Crynwr sells support for free software  | PGPok | outlawed, only criminals
+ > 521 Pleasant Valley Rd. | +1 315-323-1241       | will immigrate.  Illegal
+ > Potsdam, NY 13676-3213  |     Sheepdog          | immigration causes crime.
+
+

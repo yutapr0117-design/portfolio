@@ -635,6 +635,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-23 | opensource.org（blog・2026-10-17 の掘削の byte の写し） | **観測（作業部会の勧告 2023-01-26・Chestek 氏の byline・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-blog-2023-01-26-license-review-wg-recommendations-snapshot.txt` |
 | 2026-12-23 | opensource.org（blog・2026-10-17 の掘削の byte の写し） | **観測（新しい手順が有効になった告知 2023-09-26・Maffulli 氏の byline・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-blog-2023-09-26-how-the-osi-checks-new-licenses-snapshot.txt` |
 | 2026-12-23 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2023-06-16・作業部会の案を修正つきで承認・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-board-minutes-2023-06-16-snapshot.txt` |
+| 2026-12-23 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2006-07-12・委員会の報告を全会一致で受け入れた・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt` |
+| 2026-12-23 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2006-12-13・提出者が TCCL を外したので却下は要らなくなった・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-board-minutes-2006-12-13-snapshot.txt` |
+| 2026-12-23 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2007-10-10・OSHW の採決を提出者との話し合いまで延ばした・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-board-minutes-2007-10-10-snapshot.txt` |
+| 2026-12-23 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2009-11-11・委員会の勧告を全会一致で承認した・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-23-osi-board-minutes-2009-11-11-snapshot.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・7 通・2026-12-15）** | `2026-12-license-review-pmp-sbssl-1-1-review-observed.txt` |
 | 2026-12 | `license-review` | **観測（PMP-SBsSL 1.1 の審査・2026-12-17 の 7 通・OSD 2 と Object form・ライセンスの名と本文のブランド・法律家の確認・人格権）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt` |
 | 2026-12 | `license-review` | **観測（license-review 2026-12-18 の 2 通・PMP-SBsSL 1.1 の審査の続き）** | `2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt` |

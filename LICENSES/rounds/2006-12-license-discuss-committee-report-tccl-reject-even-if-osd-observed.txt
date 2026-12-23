@@ -1,0 +1,79 @@
+Source: OSI license-discuss public archive, 2006-December.txt
+Retrieved: 2026-11-07 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-23)
+Source-copy-mtimes-UTC: license-discuss-2006-December.txt=2026-11-07T05:13:59Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "License Committee Report for December 2006"
+Selected-subjects: ["License Committee Report for December 2006"]
+Senders: Russ Nelson
+Position: Not addressed to us. Observed. The message is kept whole, including the passages it quotes inline.
+
+----- begin verbatim -----
+From nelson at crynwr.com  Mon Dec  4 21:30:31 2006
+From: nelson at crynwr.com (Russ Nelson)
+Date: Mon, 4 Dec 2006 16:30:31 -0500
+Subject: License Committee Report for December 2006
+Message-ID: <17780.37751.585813.876356@desk.crynwr.com>
+
+I'm the chair of the license approval committee.  This is my report
+for the current set of licenses under discussion.  If anybody
+disagrees with my assessment of the committee's conclusions, say so
+promptly.
+
+--
+
+Title: TrueCrypt Collective License Version 2.0 (TCCL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11566
+License: in the submission.
+Comments:
+  License is not reusable.
+  Andrew Wilson pointed out in:
+  http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:11592:himkmlobekloaacndpbj
+  that they could use an already-approved license for their original code.
+  All commentators suggest that the licenses should be submitted
+  separately.  Submittor insists that a collective work may not comply
+  with the OSD even if its individual licenses are compliant.
+Recommend: reject even though the license may comply with the OSD.
+Notes:
+  This license opens up the door for OSI to approve a named license
+  which consists of a combination of other licenses.  Do the Apache
+  License and the GPL really conflict?  Submittor's solution would be
+  to submit the "Apache GPL Collective License" and see if we approve
+  it.  Repeat for all interesting combinations of licenses.
+
+--
+
+Title: WhizbangApplicationCompany Public License 1.0
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11886:200611:cngkioiapdjcckbghgef
+Withdraw: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11824:200611:cngkioiapdjcckbghgef
+Recommend: no action needed
+
+--
+
+Title: Generic Attribution Provision
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11896:200611:jfkjkakegkfbihlhcbbn
+License: in the submission; also here:
+License: https://www.socialtext.net/stoss/index.cgi?attribution%20memo
+Recommend: deferral for more consideration.
+
+--
+
+Title: Broad Institute Public License (BIPL)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:11769:jfeolmbpmicmlbokanom
+License: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11769:jfeolmbpmicmlbokanom
+Recommend: deferral because the last message from MIT counsel suggests
+    that they will resubmit a revised license.
+
+--
+
+Title: BSD License (with express disclaimer of noninfringement added)
+Submission: http://crynwr.com/cgi-bin/ezmlm-cgi?3:mss:11640:mdnmlhdanbkknefakhik
+Withdraw: http://crynwr.com/cgi-bin/ezmlm-cgi?3:msp:11647:poncigdglniokfgbnehn
+Recommend: No action needed because they are using BSD license.
+
+-- 
+--my blog is at    http://blog.russnelson.com   | You can do any damn thing
+Crynwr sells support for free software  | PGPok | you want, as long as you
+521 Pleasant Valley Rd. | +1 315-323-1241       | don't expect somebody else
+Potsdam, NY 13676-3213  |     Sheepdog          | to pick up the pieces.
+
+

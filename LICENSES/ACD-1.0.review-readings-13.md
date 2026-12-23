@@ -124,3 +124,58 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **この節が establish しないこと**: いまの頁に「例」の要件が無いことが、それを外す決定があったことを意味すること。審査者が実際に例を求めるか。Withhold などを外した理由。
 
 **反映**: `submission-reference.md` §4b の出典の書き方（いまの頁ではなく 2023-09-26 の告知と 2023-01-26 の勧告・いまの頁には無い）→ ドシエ / B2 の注（例の要件はいまの頁に無いが告知に在る・答えは残す）→ ドシエ / §1.590 の時期の幅（遅くとも 2023-09-26 に有効と OSI が告げた）→ この PR で §1.590 に〔補い〕/ 作業部会の wiki（討議の記録）を読む → 採掘の次 / 本文: なし。
+
+## 1.592 委員会の報告は 1 通の会話で出ていて、census のどの一覧にも入っていなかった（8 本・9 通・2004〜2017）—— 委員会は「使われていない」ことを理由に却下を勧めたことがある（2007-10・OSHW）が、理事会は採らずに延ばした。「指摘に答えない」「再利用できない」は却下の勧告の理由になり（2006・理事会が受け入れた）、「汎用でない」は差し戻し、「提出側の法務が検討しない」は without prejudice の不承認になった（2009・理事会が全会一致で承認した）
+
+**方法**: census（`census_decision_statements.py threads`）の候補は 3 通以上の会話に限る（`CANDIDATE_MIN = (3, 120)`）。未引用の決める側の通の一覧（`unquoted-decider`）も、3 通以上の会話の中だけを見る。そのため、2 通以下の会話にある決める側の通は、どの一覧にも出ない。道具の関数（`conversations`・`is_decider`・`own_text`・`grams`）をそのまま使って数えると、2026-12-23 の `~/osi-archive-cache` で次のとおりだった。
+- 2 通以下で、決める側が 120 語以上書いた会話は 179 本。
+- そのうち、決める側の通がドシエと 8 語連鎖で 1 つも一致しない会話は 137 本。
+- 決定の形（勧告・承認・却下などの語）を持つ会話は 49 本。
+
+この節は、49 本のうち件名が委員会の報告である 10 本（決める側の通 11 通）を読んだ。
+- 2005-05 の報告は既に受領文が在り（`rounds/2005-05-license-discuss-committee-report-ozplb-addressed-concerns-ace-submitter-not-replied-observed.txt`）、2009-03 の報告は理事会の議事録で読まれている（`board-decisions.md` §8.1）。
+- 残りの 8 本・9 通の受領文を `add_round.py` で置いた。
+- 同じ月の理事会の扱いは、10-17 の掘削の byte の写しから議事録 4 本を取り出して置いた（§1.591 と同じ手順・モデルを通していない）。
+- 3 通以上の会話に在る報告は、未引用の一覧に入り、§1.551〜§1.555 で読まれている。
+
+| 文 | 誰が・いつ | 理事会の扱い | ACD への当たり方 |
+| :-- | :-- | :-- | :-- |
+| [*"Submittor is using the MIT license, so there are currently no active projects using the license."*](rounds/2007-10-license-discuss-committee-report-oshw-lack-of-use-observed.txt#L74-L75)・[*"Recommend: rejection for lack of use."*](rounds/2007-10-license-discuss-committee-report-oshw-lack-of-use-observed.txt#L76-L76)（Open Source Hardware License・提出は取り下げ） | Russ Nelson 氏（委員長）2007-10-10 | 採らなかった: [*"Submitter has decided to use a different license. Vote deferred pending discussion with submitter."*](rounds/2026-12-23-osi-board-minutes-2007-10-10-snapshot.txt#L49-L49) | **B2 の不利な記録**。使われていないことが、委員会の却下の勧告の理由に書かれた |
+| [*"The submittor has not replied to substantive comments."*](rounds/2006-07-license-discuss-committee-report-mindtree-not-reusable-board-accepted-observed.txt#L28-L28)・[*"The license is not reusable."*](rounds/2006-07-license-discuss-committee-report-mindtree-not-reusable-board-accepted-observed.txt#L29-L29)（MindTree Public License・却下の勧告） | Nelson 氏 2006-07-11 | 受け入れた: [*"Mr. Nelson motions that we accept the License Committee report for July 11, 2006, Mr. Tiemann seconds. Passed unanimously."*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L182-L182)（議事録の要約は [*"not reusable, not responsive to comments"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L178-L178)） | 指摘に答えないことが、却下の勧告の理由の 1 つに書かれた。B14 の下では、答える文はオーナーが自分の言葉で書く |
+| [*"Recommend: reject even though the license may comply with the OSD."*](rounds/2006-12-license-discuss-committee-report-tccl-reject-even-if-osd-observed.txt#L35-L35)（TrueCrypt Collective License・理由は [*"License is not reusable."*](rounds/2006-12-license-discuss-committee-report-tccl-reject-even-if-osd-observed.txt#L28-L28)） | Nelson 氏 2006-12-04 | 採決しなかった: [*"TrueCrypt has removed its license. The one action we might have taken is to reject the TrueCrypt license, which is now unnecessary."*](rounds/2026-12-23-osi-board-minutes-2006-12-13-snapshot.txt#L25-L25) | OSD に合いうることと、承認されることは別、という記録。再利用できることは ACD の有利な側（`submission-reference.md` §4b の構造の証拠） |
+| [*"Comments: License is not generic and the disclaimer doesn't cover the"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L38-L38)・[*"Recommend: send it back for revision"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L40-L40)（PostgreSQL の BSD） | Nelson 氏 2009-11-11 | 承認した: [*"The recommendations are approved unanimously."*](rounds/2026-12-23-osi-board-minutes-2009-11-11-snapshot.txt#L132-L132) | 汎用でないことは差し戻しの理由になった。ACD は名前も project も持たない（§4b） |
+| [*"Commentators had questions, but legal staff unwillint to review"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L52-L52)・[*"Recommend: no approval without prejudice"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L53-L53)（TVA Open Source License・論点は 17 USC 105 の下での著作権の有無） | Nelson 氏 2009-11-11 | 同じ回に承認した | **B1 の不利な向き**。法の問いに提出側の法務が答えないとき、不承認（without prejudice）になった |
+| [*"Recommend: Still inadequate discussion"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L66-L66)（Falcon）・[*"have STILL not been sufficient comments on the Adaptive Public"*](rounds/2004-04-license-discuss-committee-report-adaptive-insufficient-comments-observed.txt#L21-L21)（2004） | Nelson 氏 2009-11-11・2004-04-14 | — | 意見が足りないと、勧告そのものが出なかった。沈黙は承認にも却下にも数えられない |
+| [*"copyright assignment must be done via a separate contract, it"*](rounds/2005-12-license-discuss-committee-report-mindtree-osd7-osd10-observed.txt#L30-L30)（MindTree・だから OSD 7 に反し、クリックの同意は OSD 10 に反する、と続ける） | Nelson 氏 2005-12-08 | — | **有利**。ACD-1.4 §2.3 は受け取る人の同意の行為を要さず、§2.6 は *"requires no separate instrument, assignment, or"* と書く |
+| [*"We continue to hold off on acting on this license submission until OSI"*](rounds/2017-07-license-review-committee-report-epl2-wait-zentao-hold-observed.txt#L41-L41)（Zentao・badgeware を一律に不可とするかの方針を待つ） | Richard Fontana 氏（委員長）2017-07-09（2017-03-29 も同じ向き） | — | 方針が決まるまで、審査中の提出を止めた例。OSI の予告したルールの改定を待ってから出す、というオーナーの順と同じ向き |
+| [*"wait another month or so before recommending a vote by the OSI to"*](rounds/2017-07-license-review-committee-report-epl2-wait-zentao-hold-observed.txt#L82-L82)（EPL 2.0・懸念は出ていない） | Fontana 氏 2017-07-09 | — | 懸念が無くても、意見のためにもう 1 か月待った。委員長は、提出した組織と自分との関わりを同じ報告で書いた |
+
+**読み。**
+- (1) **B2。** 「使われていない」は、委員会が却下を勧める理由に書かれたことがある。ただし理事会は採らず、提出者が別のライセンスを使うことにしたとして延ばした。提出者自身も使っていなかった例である。ACD は、このリポジトリ 1 件で使われている。いまの頁は、新しいライセンスに使われていることを求めていない（使われていることは Legacy の定義の側にあり、5 年以上・関係の無い 20 を超える project で使われているライセンスを Legacy と呼ぶ）。2023 の告知には「他の人が使いうる例」が在った（§1.591）。
+- (2) **答えること。** 指摘に答えないことは、却下の勧告の理由の 1 つに書かれ、理事会はその報告を受け入れた（MindTree・2006）。2017 の ESA-PL でも、委員長は提出者が答えていないと書いた。出した後に、実質的な指摘へ期間内に答えられることは、出す準備の条件である。B14 の下では、答えるのはオーナーである。
+- (3) **再利用できること・汎用であること。** どちらも 2006 年と 2009 年に、却下や差し戻しの理由になった。ACD の構造の証拠（§4b）は、この型の問いへの答えになる。
+- (4) **B1。** 法の問いに提出側が答えないと、不承認（without prejudice）になった（TVA・2009）。ACD には法律家がいない。問いに答える文を誰が書くかは、B14 と同じ線の上にある。
+- (5) **待つこと。** 意見が足りないと勧告は出ず（2004・2009）、懸念が無くても 1 か月待つことがあり（2017）、方針が決まるまで止めたこともある（2017・Zentao）。ルールの改定の前に出さない、というオーナーの順は、この記録と同じ向きである。
+
+**逆側。**
+1. どれも 2004〜2017 年の、いまとは違う手順の下の記録である（委員長が報告に勧告を書き、理事会が月ごとに採決した）。いまの頁の手順では、委員会が合意を判じ、理事会が勧告を採決する（§1.590）。
+2. OSHW の勧告は、理事会が採らなかった勧告である。そのため、「使われていないと却下される」の前例としては弱い。同じ年の 7 月の報告は、OSI がハードウェアを扱うかにも合意が無いと書いていた（`review-readings.md` の Nelson 氏 2007-07-23 の行）。「使われていない」だけが理由だったとは言えない。
+3. MindTree の却下には、OSD 7・OSD 10（2005-12）、再利用できないこと、答えないこと、の複数の理由があった。答えないことだけで却下されるとは言えない。
+4. TVA の論点は、政府の作品の著作権（17 USC 105）という特定の問いだった。ACD の B1（独立した法的レビューが無い）と同じ型とは限らない。
+5. `review-readings-11.md` §1.569 は「Fontana 氏 2017 の 2 通」を新しい論点の無い通に数えた。§1.569 の一覧は道具の作り方から 3 通以上の会話の通なので、ここの 2 本（1 通の会話）とは別の通と読む。ただし §1.569 は Message-ID を書いていないので、照らせない。
+6. 179 本のうち、この節が読んだのは委員会の報告の 10 本だけである。増殖委員会の憲章（2005）、作業部会の創設（2020-07-04・Chestek 氏）、理事会の告知などは未読である。
+
+**この節が establish しないこと**: いまの OSI が「使われていない」ことを理由に却下するか。答えないことだけで却下されるか。179 本のうち読んでいない通に、ACD に当たる新しい論点が無いこと。
+
+**反映**: `against` に B2 の不利な記録を 1 行（2007-10 の「lack of use」の勧告・理事会は採らず延期という逆側を同じ行に）→ ドシエ / REVISION-PROTOCOL か B14 に「出した後に実質的な指摘へ答えられること」の前例（MindTree・2006・理事会が受け入れた）→ ドシエ / B1 に TVA（2009・法務が検討しないので without prejudice の不承認）→ ドシエ / census の 3 つ目の出力（2 通以下の会話）→ 機械層（着手の予定）、読了の置き場と 6c に入れるか → 合議（機械層が発議）/ AS-OF の「未読スレッドの残り」の定義の文（3 通以上の会話の数）→ 統合 / 本文: なし。
+
+読んだ通（Message-ID）:
+- 2004-04-14 `<16510.230.296864.976319@desk.crynwr.com>`
+- 2005-12-08 `<17304.38268.350990.253898@desk.crynwr.com>`
+- 2006-07-11 `<17587.53492.348566.619779@desk.crynwr.com>`
+- 2006-07-13 `<17590.37768.241834.971527@desk.crynwr.com>`
+- 2006-12-04 `<17780.37751.585813.876356@desk.crynwr.com>`
+- 2007-10-10 `<18188.29469.602306.488920@desk.crynwr.com>`
+- 2009-11-11 `<19194.58342.630818.591795@desk.crynwr.com>`
+- 2017-03-29 `<1490846131.299794.928181472.7050A018@webmail.messagingengine.com>`
+- 2017-07-09 `<20170709193722.GB13606@clifford.lan>`

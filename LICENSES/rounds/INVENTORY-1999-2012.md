@@ -25,6 +25,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2009-09〜11 | `license-review` | **観測（2009 年 9 月の委員会報告と Falcon の審査から 6 通）** | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` |
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
 | 2009-11 | `license-review` | **観測（BlackBox の審査・Cowan 氏 1 通・Sleepycat with the redundancies removed）** | `2009-11-license-review-blackbox-cowan-sleepycat-redundancies-removed-observed.txt` |
+| 2009-11 | `license-review` | **観測（委員会の報告 2009-11・Nelson 氏・汎用でないので差し戻し・法務が検討しないので不承認・理事会が全会一致で承認）** | `2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（2007 年 8 月分の委員会報告と理事会の対応・オープンソースハードウェアを範囲に入れた答えを含む 4 通）** | `2007-09-license-discuss-committee-report-august-and-board-remit-observed.txt` |
 | 2007-09 | `license-discuss` | **観測（派生物の著作権の範囲から Rosen 氏の 1 通・再許諾と直接の許諾・2007-09-28）** | `2007-09-license-discuss-derivative-scope-rosen-sublicensing-or-direct-same-result-observed.txt` |
 | 2004-01 / 2019-10 / 2026-09 | `license-discuss` / `license-review` | **観測（禁反言と bare license・Rosen 氏、本文の外の説明・Chestek 氏の 3 通）** | `2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt` |
@@ -96,6 +97,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2004-02 | `license-discuss` | **観測（Taylor 氏の 1 通・承認済みのほとんどは法的な助言を受けて書かれた）** | `2004-02-license-discuss-non-lawyers-taylor-legal-advice-observed.txt` |
 | 2004-02 | `license-discuss` | **観測（Taylor 氏の 1 通・法的に確かであることの代価としての長さ）** | `2004-02-license-discuss-simple-permissive-taylor-length-soundness-observed.txt` |
 | 2004-03 | `license-discuss` | **観測（Cowan 氏の 1 通・公の許諾は常に取り消せないものとして扱われてきた、撤回は期待に反し禁反言に当たる）** | `2004-03-license-discuss-must-read-cowan-irrevocable-expectation-observed.txt` |
+| 2004-04 | `license-discuss` | **観測（委員会の報告 2004-04 v2・Nelson 氏・意見が足りないライセンスは勧告に至らない）** | `2004-04-license-discuss-committee-report-adaptive-insufficient-comments-observed.txt` |
 | 2008-11〜2012-03 | `license-review` / `license-discuss` | **観測（委員会報告 3 本と "license committee" から 10 通・条件を放棄しても承認は外れないという案、簡単な方がよいとは限らない、何でもしてよい式の差し戻し）** | `2008-to-2012-license-lists-committee-reports-observed.txt` |
 | 2008-11 | `license-review` | **観測（OFL 1.1・Perens 氏 2008-11-06・software を定めないことの危うさ）** | `2008-11-license-review-ofl-perens-software-not-defined-observed.txt` |
 | 2008-11 | `license-review` | **観測（SIL OFL 1.1 の審査から 1 通・Rosen 氏 2008-11-10・リンクを言うのは不要で効かない）** | `2008-11-license-review-ofl-rosen-linking-unnecessary-ineffective-observed.txt` |
@@ -109,8 +111,10 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2003-07 | `license-discuss` | **観測（Taylor 氏の 1 通・新しいライセンスの前に、既存のどれも合わない理由をリストに説明せよ）** | `2003-07-license-discuss-license-idea-taylor-first-step-observed.txt` |
 | 2007-10 | `license-discuss` | **観測（"For Approval: Microsoft Public License" から 2 通・残る異議は「また 1 つのライセンス」と「Microsoft だ」、ライセンスか提出者か）** | `2007-10-license-discuss-ms-pl-remaining-objections-observed.txt` |
 | 2007-10 | `license-discuss` | **観測（PostgreSQL Variant から Rosen 氏の 1 通・共同体が自分で頼めるのになぜ他人が出すのか・2007-10-10）** | `2007-10-license-discuss-postgresql-variant-rosen-community-can-ask-for-itself-observed.txt` |
+| 2007-10 | `license-discuss` | **観測（委員会の報告 2007-10・Nelson 氏・OSHW は使われていないので却下の勧告・理事会は採らず延期）** | `2007-10-license-discuss-committee-report-oshw-lack-of-use-observed.txt` |
 | 2012-06 | `license-discuss` | **観測（ライセンスの頁の再編の議論から 1 通・open source でも OSI に承認されない理由 3 つ）** | `2012-06-license-discuss-open-source-but-not-osi-approved-observed.txt` |
 | 2005-12〜2007-10 | `license-discuss` | **観測（Microsoft Community License と Reciprocal License の審査から 13 通・弁護士が指摘し提出者が認めた曖昧さが、本文を変えないまま承認された）** | `2005-12-to-2007-10-license-discuss-ms-cl-and-ms-rl-observed.txt` |
+| 2005-12 | `license-discuss` | **観測（委員会の報告 2005-12・Nelson 氏・別の契約を要する条と技術を名指す同意で却下の勧告）** | `2005-12-license-discuss-committee-report-mindtree-osd7-osd10-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（"Question on OSD #5" から 3 通・合衆国の取り戻しの規定があるので本当に perpetual なライセンスは無い）** | `2007-11-license-discuss-question-on-osd-5-perpetual-observed.txt` |
 | 2007-11 | `license-discuss` | **観測（Nelson 氏・承認はどれも費用を課す・1 通）** | `2007-11-license-discuss-nelson-every-licence-a-cost-observed.txt` |
 | 2007-12 | `license-discuss` | **観測（Nelson 氏・保証の否認と契約・1 通）** | `2007-12-license-discuss-nelson-warranty-contract-observed.txt` |
@@ -286,6 +290,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2006-07 | `license-discuss`（観測）| **Broad Institute Public License（BIPL）の承認審査 28 通 → 観測保存（1/3 部）** | **特許について、我々に有利な発言と不利な発言が同じスレッドに在る。** Rosen 氏 *"many people hope that the old BSD- and MIT-style licenses have 'implicit patent licenses,' but that's **a thin reed** ... All modern, professionally-written open source licenses ... contain explicit patent grants."* に対し、提出者側弁護士 Rivard 氏 *"The requirements for OSI certification do not include a requirement that the originator of the software offer a license to originator owned patents."*（#236 の 4 人に続く 5 人目）。**Unlicense 先例への依拠に当たるもの**も在る —— Dillard 氏 *"there are some previously approved licenses that would not be approved if submitted today"*（#238 / #239） |
 | 2006-07 | `license-discuss`（観測）| **Broad Institute Public License（BIPL）の承認審査 28 通 → 観測保存（2/3 部）** | **同じスレッドの 2/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
 | 2006-07 | `license-discuss`（観測）| **Broad Institute Public License（BIPL）の承認審査 28 通 → 観測保存（3/3 部）** | **同じスレッドの 3/3 部。** 本文は無改変で、3 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
+| 2006-07 | `license-discuss` | **観測（委員会の報告 2006-07・Nelson 氏・2 通・MindTree は再利用できず指摘に答えないので却下・理事会が受け入れた）** | `2006-07-license-discuss-committee-report-mindtree-not-reusable-board-accepted-observed.txt` |
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（1/6 部）** | **Rosen 氏の、特許条項そのものに向けられた proliferation 反対** —— *"I don't think there's much enthusiasm to come up with yet another way to say these things about patents."* **ACD-1.0 §8.4 は「特許について言う、もう一つの言い方」そのものである**（#239） |
 | 2006-11 | `license-discuss` | **観測（Tiemann 氏・表示は偽らないことが芯・1 通）** | `2006-11-license-discuss-tiemann-attribution-misrepresented-observed.txt` |
 | 2006-11 | `license-discuss`（観測）| **Biological Open Source（BiOS）の非ソフトウェア特許ライセンス相談 11 通 → 観測保存（2/6 部）** | **同じスレッドの 2/6 部。** 本文は無改変で、6 部を順に結合すれば元の連続に byte 単位で戻る（**分割は行境界** —— 単一メッセージが Check 365 の 1,000 行上限を超えるため） |
@@ -296,3 +301,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2006-11 | `license-discuss` | **観測（ZDNet の記事のスレッドから Tiemann 氏の 1 通・OSD を満たすかは承認の手続きで知る・2006-11-27）** | `2006-11-license-discuss-zdnet-attribution-tiemann-only-way-to-know-osd-observed.txt` |
 | 2006-11 | `license-discuss` | **観測（Whizbang から Nelson 氏の 1 通・誰も使う予定が無いライセンスを承認する意味は何か・2006-11-18）** | `2006-11-license-discuss-whizbang-nelson-nobody-planning-to-use-observed.txt` |
 | 2006-11 | `license-discuss` | **観測（Whizbang から Cooper 氏の 1 通・実際に使う人と組めば論点を解ける見込みが高い・2006-11-18）** | `2006-11-license-discuss-whizbang-cooper-actual-user-works-with-osi-observed.txt` |
+| 2006-12 | `license-discuss` | **観測（委員会の報告 2006-12・Nelson 氏・TCCL は OSD に合いうるが再利用できないので却下の勧告）** | `2006-12-license-discuss-committee-report-tccl-reject-even-if-osd-observed.txt` |
