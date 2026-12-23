@@ -63,3 +63,5 @@ LICENSES/*.md を読むだけで、書き換えない。
 - `.github/scripts/add_law_snapshot.py`（判例・法令の写しを置く）
 
 - **2026-12-22**: 470c の本体（`row_versions_470c`・`target_version_470c`）も `checks_license_quotation.py` から移した（名から頭の `_` を外し、面の一覧を引数にしただけ）。470 の出力は main と同じ。mutation「Check 470c: 採用者の入口…」と「Check 470c: errata の E23…」（`row_versions_470c` の枝）を手で当てて、どちらも 470c が赤になる。
+
+- 2026-12-23（機械層）: `existing_local_sources_506` の rounds/ の dir の `resolve()` を、一致ごとから呼び出しごとの 1 度にした（結果は同じ）。
