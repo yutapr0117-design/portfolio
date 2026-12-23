@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.7-trials/EFFECTS.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-22
+last-updated: 2026-12-23
 canonical-ref: docs/architecture/acd-1.7-trials/check_boundaries.py / docs/architecture/acd-1.7-trials/effects/ / LICENSES/ACD-1.6-CHANGELIST-4.md (議題 137)
 ---
 
