@@ -326,6 +326,13 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 465: rounds/ の在庫の同じ受領文の照らしを行の全部の列へ戻す —— venue の `discuss.opensource.org` を file 名と読み、同じ venue の 2 本目から必ず止まる (2026-12-23・採掘の見つけ・discourse_posts の round)。Check 465 が回す _lib_rounds_inventory.self_test の点を持つ venue の場面で鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_rounds_inventory.py",
+    "find": 'dup = [n for n in re.findall(r"`([^`/\\s]+\\.[A-Za-z0-9]+)`", last) if f"`{n}`" in have]',
+    "replace": 'dup = [n for n in re.findall(r"`([^`/\\s]+\\.[A-Za-z0-9]+)`", row) if f"`{n}`" in have]',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: pdf_text の --per-font が /Contents の間接の配列を辿らない形へ戻す —— 配列の object を stream として引いて頁の本文が空になる (2026-12-11・issue 8430・豪 ACL の第 4 巻の PDF 2.0)。pdf_text の self-test の間接の配列の場面で鳴る",
     "file": ROOT / ".github" / "scripts" / "pdf_text.py",
     "find": 'content = b"\\n".join(ctx.decoded.get(n, b"") for n in ctx.content_refs(page))',
