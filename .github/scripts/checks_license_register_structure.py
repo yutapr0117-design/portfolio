@@ -640,7 +640,11 @@ def _self_test_objection_progress():
         return loaded[key]
 
     def present_once(quote, blob):
-        key = (quote, id(blob))
+        # 覚えるのは loaded が持つ blob だけ (2026-12-23・採掘の指摘): id が使い回されないのは blob が loaded に残るから。一時の blob
+        #   (at_provenance の present(quote, norm(r.stdout)) のような) は解放の後に同じ id を次の文字列が取りうるので、覚えずに渡す
+        if not any(blob is b for b in loaded.values()):
+            return real_present(quote, blob)
+        key = (quote, id(blob))   # blob は loaded が持ち続けるので id は使い回されない
         if key not in found:
             found[key] = real_present(quote, blob)
         return found[key]
