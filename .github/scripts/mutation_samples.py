@@ -514,6 +514,30 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 498 (h): AS-OF の「2 通以下の会話」の行の母数の頭に 9 を足す —— 一覧と読了から導いた数と食い違う数を書く形 (議題 152・"
+            "2026-12-23・機械層 b4c023)。錨は行の文の頭で、数そのものではない (読了が進んでも孤児にならない)",
+    "file": ROOT / "LICENSES" / "AS-OF.md",
+    "find": "**2 通以下の会話 ",
+    "replace": "**2 通以下の会話 9",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 498 (h2): 2 通以下の会話の固定の一覧の定義の指紋を崩す —— 定義を変えて --pin を回さずに古い一覧を読み続ける形"
+            " (議題 152 の機械層の条件 (f)・2026-12-23)",
+    "file": ROOT / "LICENSES" / "SMALL-THREAD-CANDIDATES.txt",
+    "find": "# small-definition: ",
+    "replace": "# small-definition: 0",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 2 通以下の会話の固定の一覧で、一度付いた決定の形の印 D を新しい数えの印で上書きする —— 型を変えて数え直すと門の"
+            "母数 (決定の形) が縮む形 (議題 152・2026-12-23)。_lib_census_small の merge_small の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_census_small.py",
+    "find": 'flags[key] = "D" if "D" in (flag, flags.get(key)) else "-"',
+    "replace": "flags[key] = flag",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 504b: 置き場の違う「残る」の行の行き先を最初の REMAINING の冊へ戻す —— 議題 147 の条件 (a) (片側の範囲) に反し、"
             "満ちた REMAINING を名指して 0 行の REMAINING-2 を行き先にしない形 (2026-12-23・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",

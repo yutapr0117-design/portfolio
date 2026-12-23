@@ -409,58 +409,10 @@ def rounds_titles():
     return keys
 
 
-def message_id_key(raw: str) -> str:
-    """Message-ID の照らしの鍵: 山括弧の中 (無ければ全体) を、空白を除いて小文字にする。
-
-    >>> message_id_key(" <CAC1cPGw=abc@Mail.gmail.com>")
-    'cac1cpgw=abc@mail.gmail.com'
-    >>> message_id_key("abc@example.org")
-    'abc@example.org'
-    """
-    m = re.search(r"<([^<>]+)>", raw)
-    return "".join((m.group(1) if m else raw).split()).lower()
-
-
-def subject_history(subject: str) -> str:
-    """件名が名指す旧い件名 (strip_subject_history が外す部分) を、返信・リストの印を除いて返す。無ければ ''。
-
-    >>> subject_history('Re: [License-review] Question and review (Was: Re: Request - University Jaume I License.)')
-    'Request - University Jaume I License.'
-    >>> subject_history('MS-PL/GPL compatibility, was Re: For Approval: Microsoft Permissive License')
-    'For Approval: Microsoft Permissive License'
-    >>> subject_history('New subject [Was: Old subject]'), subject_history('Why the licence was approved')
-    ('Old subject', '')
-    """
-    s = re.sub(r"^((\[[^\]]*\]|Re:|RE:|Fwd:|FW:|Aw:|AW:)\s*)+", "", decode_sender(subject))
-    m = re.search(r"(?:[\[(]\s*was\b\s*:?|\bwas\s*:|,\s*was\s+(?=(?:re|fwd?|aw)\s*:))(.*)$", s, re.I)
-    if not m or strip_subject_history(s) == s:
-        return ""
-    return subject_key(re.sub(r"[\])]\s*$", "", m.group(1)).strip())
-
-
-def renamed_conversations() -> dict:
-    """旧い件名の key → その件名を「was」で名指して続いた会話の key の集合 (写しをもう 1 回読む)。"""
-    out = collections.defaultdict(set)
-    for _f, head, _b in messages():
-        raw = field(head, "Subject")
-        old = subject_history(raw)
-        if old:
-            ok, nk = title_key(old), title_key(subject_key(raw))
-            if len(ok) >= 6 and ok != nk:
-                out[ok].add(nk)
-    return out
-
-
-def rounds_message_ids():
-    """rounds/ に逐語で置いた通の Message-ID (折り返した見出しもつなぐ)。件名の違う写しでも通を指せる (2026-12-23・採掘の
-    依頼: 決定の形の 2 通以下の会話のうち 10 本は、通が既に rounds/ に在った)。rounds_titles と同じく、読了には数えない。"""
-    keys = set()
-    for path in (REPO / "LICENSES" / "rounds").glob("*.txt"):
-        for m in re.finditer(r"^Message-ID:[ \t]*(.*(?:\n[ \t]+\S.*)*)", open(path, errors="replace").read(), re.M | re.I):
-            k = message_id_key(m.group(1))
-            if "@" in k:
-                keys.add(k)
-    return keys
+# 通の少ない会話の helper (Message-ID の鍵・件名の続き・rounds/ の索引) と固定の一覧は _lib_census_small.py へ移した
+#   (2026-12-23・議題 152・899 行が advisory 950 の手前)。同じ名で re-export する
+from _lib_census_small import (message_id_key, renamed_conversations, rounds_message_ids, small_counts,  # noqa: E402,F401
+                               small_file_problems, small_fingerprint, small_rows, subject_history, write_small)
 
 
 SUBMISSION = re.compile(r"for (?:legacy )?approval|\bapproval\b|submission|submitting", re.I)
@@ -777,6 +729,13 @@ def threads(out):
     #   (11-15 の LOG は 2 通の会話を READ-THREADS に足さないと決めた)
     small_out = sorted(small, key=lambda r: (not r["decision_form"], -r["b_points"], r["start"], r["key"]))
     json.dump(small_out, open(str(out) + ".small-decider.json", "w"), ensure_ascii=False, indent=0)
+    # 固定の一覧 (議題 152): 一度入った会話は外さない。--pin のときだけ書く (候補の一覧と同じ)
+    if "--pin" in sys.argv:
+        _n_small, _added_small = write_small(small_out, REPO / "LICENSES")
+        print(f"SMALL-THREAD-CANDIDATES.txt: {_n_small} 行（今回足した {_added_small}）")
+    _c = small_counts(REPO / "LICENSES")
+    print(f"固定の一覧の 2 通以下の会話 {_c[0]} 本のうち {_c[1]} 本を読んだ（決定の形 {_c[2]} 本のうち {_c[3]} 本）・"
+          f"いまの出力に在って一覧に無い {sum(1 for r in small_out if (r['key'], r['start']) not in {(k, d) for k, d, _t, _f in small_rows(REPO / 'LICENSES')})} 本")
     print(f"{CANDIDATE_MIN[0] - 1} 通以下で決める側が {CANDIDATE_MIN[1]} 語以上書いた会話 {len(small_out)} 件（決定の形 "
           f"{sum(1 for r in small_out if r['decision_form'])}・ドシエの 8 語の一致 0 が {sum(1 for r in small_out if r['dossier_hits'] == 0)}"
           f"・READ-THREADS に無い {sum(1 for r in small_out if not is_read(r))}"
