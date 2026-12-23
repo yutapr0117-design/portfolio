@@ -28,27 +28,54 @@ def _history(root, *args):
     return result.stdout
 
 
-def _historical_file(root, commit, path):
-    # 窓より前の commit では草案がまだ無いことがある。存在しない file と取得失敗は分ける。
-    if not _history(root, "ls-tree", "--name-only", commit, "--", path).strip():
-        return ""
-    return _history(root, "show", f"{commit}:{path}")
+class _HistoricalFiles:
+    """commit の file の中身を、1 本の `git cat-file --batch` の子プロセスで読む (2026-12-23・機械層)。
 
+    前は file ごとに `git ls-tree` と `git show` の 2 本を起こしていた (確定の予行の --report 1.6 で 328 本・道具の時間の 3/4)。
+    分け方は前と同じ: commit を読めない (無い・短い sha が曖昧) のは止める (RuntimeError)、commit に file が無いのは "" (窓より前の
+    commit では草案がまだ無い)。中身は `subprocess.run(text=True)` と同じ既定の文字コードと改行の読み (universal newlines) で返す。
+    """
 
-def _history(root, *args):
-    """履歴コマンドの失敗を、履歴が無いという空の成功へ変えない。"""
-    import subprocess
-    result = subprocess.run(["git", "-C", root, *args], capture_output=True, text=True)
-    if result.returncode:
-        raise RuntimeError(f"git {args[0]} に失敗: {result.stderr.strip()}")
-    return result.stdout
+    def __init__(self, root):
+        import subprocess
+        self._process = subprocess.Popen(["git", "-C", root, "cat-file", "--batch"], stdin=subprocess.PIPE,
+                                         stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 
+    def _object(self, name):
+        if "\n" in name:
+            raise RuntimeError(f"git cat-file に渡せない名前: {name!r}")
+        self._process.stdin.write(name.encode("utf-8") + b"\n")
+        self._process.stdin.flush()
+        header = self._process.stdout.readline().split()
+        if len(header) == 2 and header[1] in (b"missing", b"ambiguous"):
+            return header[1].decode(), b""
+        if len(header) != 3:
+            self._process.kill()
+            raise RuntimeError(f"git cat-file に失敗: {self._process.stderr.read().decode(errors='replace').strip()}")
+        data = self._process.stdout.read(int(header[2]))
+        self._process.stdout.read(1)  # 中身の後の LF
+        return header[1].decode(), data
 
-def _historical_file(root, commit, path):
-    # 窓より前の commit では草案がまだ無いことがある。存在しない file と取得失敗は分ける。
-    if not _history(root, "ls-tree", "--name-only", commit, "--", path).strip():
-        return ""
-    return _history(root, "show", f"{commit}:{path}")
+    def read(self, commit, path):
+        import io
+        kind, _ = self._object(f"{commit}^{{commit}}")
+        if kind != "commit":
+            raise RuntimeError(f"git cat-file に失敗: commit {commit} を読めない ({kind})")
+        kind, data = self._object(f"{commit}:{path}")
+        if kind == "missing":
+            return ""
+        if kind != "blob":
+            raise RuntimeError(f"git cat-file に失敗: {commit}:{path} が file でない ({kind})")
+        return io.TextIOWrapper(io.BytesIO(data)).read()
+
+    def close(self):
+        try:
+            self._process.stdin.close()
+        except OSError:  # 途中で止めた子プロセス (kill) の stdin は閉じられないことがある。元の止めの理由を隠さない
+            pass
+        self._process.wait()
+        self._process.stdout.close()
+        self._process.stderr.close()
 
 
 def drafts(root="."):
@@ -75,7 +102,6 @@ def _drafts(root="."):
     LICENSES/ACD-N.M-DRAFT.txt (区切り線より下)。版は印の頭の「N.M draft」から、無ければ同じ段落の前 200 字の「N.M draft」から取る。
     返り値: 0 (全部在る) / 1 (在らない引用が在る) / 2 (履歴を読めない —— 浅い clone では止まる)。
     """
-    import datetime
     rx = re.compile(r"(?:(?<![\d.])(\d+\.\d+) draft )?as adopted on ([0-9][^\s,.;:。・()（）\[\]*`\"“”']*)")
     shallow = _history(root, "rev-parse", "--is-shallow-repository").strip()
     if shallow not in {"true", "false"}:
@@ -92,6 +118,16 @@ def _drafts(root="."):
                 cnt += bool(ms and (ms[-1].group(1) or re.findall(r"(?<![\d.])(\d+\.\d+) draft", text[max(0, at - 320):at])))
         print(f"STOP: 浅い clone で履歴を読めない —— 印つきの引用 {cnt} 件を照らせなかった (--drafts は履歴のある clone で回す)")
         return 2
+    files = _HistoricalFiles(root)
+    try:
+        return _drafts_read(root, rx, files)
+    finally:
+        files.close()
+
+
+def _drafts_read(root, rx, files):
+    """_drafts の照合の本体 (履歴の file は files が 1 本の子プロセスで読む)。"""
+    import datetime
     cache, n, miss = {}, 0, []
     for f in sorted(glob.glob(f"{root}/LICENSES/*.md")):
         text = open(f, encoding="utf-8").read()
@@ -120,7 +156,7 @@ def _drafts(root="."):
                 c0 = _history(root, "rev-list", "-1", f"--before={start}", "HEAD").strip()
                 bodies = []
                 for c in ([c0] if c0 else []) + cs:
-                    b = _historical_file(root, c, path)
+                    b = files.read(c, path)
                     if b:
                         bodies.append(norm(b.split("-" * 80, 1)[-1]))
                 cache[(ver, day)] = (f"{len(bodies)} 版", bodies)
@@ -140,7 +176,7 @@ def _drafts(root="."):
             m = pin.search(text[max(0, at - 80):at + len(raw) + 80])
             if not m:
                 continue
-            body = _historical_file(root, m.group(2), f"LICENSES/{m.group(1)}")
+            body = files.read(m.group(2), f"LICENSES/{m.group(1)}")
             ok = bool(body) and _historical_quote_present(raw, body)
             pn += 1
             print(f"  [{'在る' if ok else '無い'}] {os.path.relpath(f, root)} {m.group(1)}@{m.group(2)} ← {norm(raw)[:80]!r}")
@@ -200,6 +236,18 @@ def historical_draft_quote_selftest() -> tuple[int, list[str]]:
                 count += 1
                 if status != (0 if expected else 1) or output.getvalue().count("[在る]" if expected else "[無い]") != 1:
                     failed.append(f"{mode} {label}: exit={status}, {output.getvalue()!r}")
+        # commit に file が無い (窓より前の commit の草案) のは「無い」(1)、commit そのものを読めないのは止め (2)。2 つを混ぜない
+        #   (2026-12-23・履歴の読みを 1 本の git cat-file --batch に替えたとき足した —— 前の ls-tree + show と同じ分け方であることの対照)
+        for label, prefix, want_status, want_mark in (
+                ("file absent at commit", f"`LICENSES/ACD-9.8-DRAFT.txt@{commit}`", 1, "[無い]"),
+                ("unknown commit", "`LICENSES/ACD-9.9-DRAFT.txt@0000000`", 2, "STOP:")):
+            (root / "LICENSES/fixture.md").write_text(f'{prefix} *"No restrictions"*\n', encoding="utf-8")
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                status = drafts(str(root))
+            count += 1
+            if status != want_status or output.getvalue().count(want_mark) != 1:
+                failed.append(f"commit {label}: exit={status}, {output.getvalue()!r}")
     return count, failed
 
 

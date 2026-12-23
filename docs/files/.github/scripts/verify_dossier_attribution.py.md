@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_attribution.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-23
 canonical-ref: .github/scripts/verify_dossier_quotations.py (入口 —— --attribution / --drafts はこちらから呼ぶ)
 ---
 
@@ -63,3 +63,5 @@ MIME宣言のある取得本文は`decoded_mail_body`で復号してから本人
 
 - `.github/scripts/verify_dossier_quotations.py`
 - `.github/scripts/prepare_version_freeze.py`（`--report` の末で `--drafts`）
+
+- 2026-12-23（機械層・道具の遅さ）: `--drafts` は、履歴の file を 1 本の `git cat-file --batch` の子プロセス（`_HistoricalFiles`）で読む。前は file ごとに `git ls-tree` と `git show` の 2 本を起こしていた（`prepare_version_freeze.py --report 1.6` で 328 本・道具の時間の 3/4）。分け方は前と同じで、commit を読めない（無い・短い sha が曖昧）のは止め（2）、commit に file が無いのは「無い」（1）。中身は `subprocess.run(text=True)` と同じ既定の文字コードと改行の読みで返す。同じ定義が 2 度書かれていた `_history` と `_historical_file` は 1 つにした（後の定義が前を黙って上書きしていた）。旧と新で `--report 1.6` の出力（stdout と stderr）が byte で同じことを確かめ、時間は 8.3 → 2.2 秒になった。`--rehearsal` は `drafts` を呼ばない。使い捨ての worktree 2 つで回すと出力は byte で同じで、木の差は走らせた時刻（generated_at と binary の日付の欄）とそこから導く digest だけが違った。自己検査に 2 件（file absent at commit → 1、unknown commit → 2）を足し、それぞれを外す mutation を登録した。浅い clone（CI）では `--drafts` が履歴の前に止まるので、CI の 489 の時間は変わらない。速くなるのは、手元の 489 と確定の日の `--report`。
