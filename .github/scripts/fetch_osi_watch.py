@@ -187,6 +187,28 @@ WEEKLY = (("oso_review-process.html", "https://opensource.org/licenses/review-pr
 SNAPSHOT_0914 = "LICENSES/rounds/2026-09-14-osi-normative-pages-snapshot.txt"
 
 
+def weekly_stale_days(root: pathlib.Path, now: datetime.datetime) -> int | None:
+    """週 1 回の 2 頁を最後に取り終えた日 (root/weekly/YYYY-MM-DD に summary.json が在る最新の日) から now までの日数。一度も無ければ None。
+
+    2026-12-23 (機械層・採掘の指摘から): 週次は 12-05 に 1 回回ったきりで 18 日止まっていた。日次の実行がこれを読んで知らせる
+    (黙って止まる型を閉じる)。取り始めて落ちた日 (summary.json の無い日の dir) は数えない。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     r = pathlib.Path(td)
+    ...     for d in ("2026-12-05", "2026-12-20"):
+    ...         (r / "weekly" / d).mkdir(parents=True)
+    ...     _ = (r / "weekly" / "2026-12-05" / "summary.json").write_text("{}")
+    ...     got = (weekly_stale_days(r, datetime.datetime(2026, 12, 23, 9, tzinfo=JST)),
+    ...            weekly_stale_days(r / "none", datetime.datetime(2026, 12, 23, tzinfo=JST)))
+    >>> got
+    (18, None)
+    """
+    days = sorted(d.name for d in (root / "weekly").glob("????-??-??")
+                  if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d.name) and (d / "summary.json").exists())
+    return (now.date() - datetime.date.fromisoformat(days[-1])).days if days else None
+
+
 def snapshot_last_modified(text: str) -> dict[str, str]:
     r"""09-14 の写しの節ごとの URL と、頁が自分で名乗る最終更新日 (初回の比べの相手)。
 
@@ -315,6 +337,11 @@ def main() -> int:
         print("⚠ OSI の Discourse の最新の題を取れなかった —— 取れなかったことは告知が無い証拠ではない")
     if options.weekly_pages:
         weekly_report(changed, good, base)
+    else:
+        _stale = weekly_stale_days(root, now)
+        if _stale is None or _stale > 7:
+            print(f"⚠ 審査の手順の 2 頁 (--weekly-pages・議題 72) を{' 一度も' if _stale is None else f' {_stale} 日'}取っていない —— 週 1 回、"
+                  "日次の後に python3 .github/scripts/fetch_osi_watch.py --weekly-pages (1 並列・日次と baseline は別)")
     print("取得", now.strftime("%Y-%m-%d %H:%M JST"), "保存先", day)
     for name, value in current.items():
         print(f"  {name}: {value}")

@@ -57,3 +57,5 @@ python3 .github/scripts/fetch_osi_watch.py <保存先>
 - **監査人**: `baseline.json` は取得できた値だけで更新する。失敗した日の値で基準を上書きしない。
 
 `python3 -m doctest .github/scripts/fetch_osi_watch.py` で、今月の未取得404と、先月・通常ページ・以前の成功後の404・500を対照できる。
+
+- 2026-12-23（機械層・採掘の指摘から）: 週次の 2 頁（`--weekly-pages`・議題 72）は 12-05 に 1 回回ったきりで、18 日止まっていた。日次の実行が `weekly_stale_days`（`weekly/YYYY-MM-DD` に summary.json が在る最新の日からの日数・取り始めて落ちた日は数えない）を読み、8 日以上か一度も無ければ「⚠ 審査の手順の 2 頁を N 日取っていない」と出す。取得そのものは足さない（日次の 6 頁はそのまま・10-28 の遮断の型）。doctest 1 件（`--self-test-weekly` が回す）と mutation 1 本。
