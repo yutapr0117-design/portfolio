@@ -15,6 +15,13 @@ from pathlib import Path
 
 def main() -> int:
     source = Path(__file__).resolve().parent
+    sys.path.insert(0, str(source))
+    from _lib_load_imports import load_time_closure
+    roots = ('scan_draft_terms.py', 'scan_draft_ambiguity.py', 'moved_clauses.py', 'measure_clause_overlap.py')
+    missing = [name for name in roots if not (source / name).is_file()]  # 閉包は在らない根を黙って落とすので、根はここで確かめる
+    if missing:
+        print(f"self-test: the scanners to copy are missing: {missing}")
+        return 1
     valid = ('Synthetic fixture\n' + '-' * 80 + '\n1. TERMS\n'
              '  1.1  "Work" means this fixture.\n'
              '  1.2  The Dedicator may use the work under applicable law.\n'
@@ -61,8 +68,9 @@ def main() -> int:
             lic = root / 'LICENSES'
             lic.mkdir()
             # Copy actual scanner/parser code, not substitute output or mocked candidate detection.
-            for name in ('scan_draft_terms.py', 'scan_draft_ambiguity.py',
-                         'moved_clauses.py', 'measure_clause_overlap.py'):
+            # 写すのは 4 つの根と、それらが読み込みの時に import する局所の lib の閉包 (2026-12-23・機械層: scan_draft_ambiguity の
+            #   型 (k) を _lib_ambiguity_types.py へ分けたとき、名の一覧が lib を持たず、一時の木で import に失敗した)
+            for name in sorted(load_time_closure(roots, source)):
                 shutil.copyfile(source / name, scripts / name)
             for name, content in files.items():
                 (lic / name).write_bytes(content if isinstance(content, bytes) else content.encode('utf-8'))
@@ -84,8 +92,13 @@ def main() -> int:
                         ok = ok and (('混在なし' in result.stdout) if name == 'scan_draft_terms.py'
                                      else not any(line.startswith('- ') for line in result.stdout.splitlines()))
                 if not ok:
+                    shown = result.stderr or result.stdout
+                    # 子の Traceback は最後の行 (例外) だけを出す (2026-12-23): 丸ごと出すと、Check 489 の RED の文に
+                    #   "Traceback (most recent call last)" が載り、mutation_probe が正しい RED を CRASHED と数えた
+                    if 'Traceback (most recent call last)' in shown:
+                        shown = 'Traceback … ' + shown.strip().splitlines()[-1]
                     failures.append(f'{label}/{name}/{flags}: rc={result.returncode}, '
-                                    f'output={(result.stderr or result.stdout)[:180]!r}')
+                                    f'output={shown[:180]!r}')
     if failures:
         print('\n'.join(failures), file=sys.stderr)
         return 1
