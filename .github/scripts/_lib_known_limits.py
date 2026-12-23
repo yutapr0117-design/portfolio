@@ -79,7 +79,11 @@ def problems(licenses: Path, version: str, required: bool) -> tuple[list[str], s
         out.append(f"{path.name} が名指すのに残る行でない: " + "・".join(extra))
     if dup:
         out.append(f"{path.name} が 2 度以上名指す: " + "・".join(dup))
-    return out, f"{path.name} は台帳の残る行 {len(rest)} と 1 対 1"
+    # 続きの冊に注の在る残る行 (議題 154): 開示の一覧は行から作るので、注だけでは外向きへ流れない。番号を出して読み直させる
+    from _lib_legal_holes import ledger_notes
+    noted = [f"LH-{n}" for n in ledger_notes(licenses, version)[0] if f"LH-{n}" in rest]
+    return out, f"{path.name} は台帳の残る行 {len(rest)} と 1 対 1" + (
+        f"（うち続きの冊に注の在る行 {len(noted)}: {'・'.join(noted)} —— 注が行の記述を変えるなら一覧の項も読み直す）" if noted else "")
 
 
 def freeze_step(licenses: Path, version: str) -> bool:

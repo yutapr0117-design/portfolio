@@ -545,6 +545,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 台帳の続きの冊の注 (議題 154) で、注の段落が在るのに「注の在る LH」の一覧に無い番号を照らさなくする —— 一覧を"
+            "読む道具 (注あり) から注が黙って落ちる形 (2026-12-23・機械層 b4c023)。_lib_legal_holes の self-test が回す ledger_notes の"
+            " doctest が外れて 30 → 29 になり、489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "for n in sorted(set(heads)) if n not in listed]",
+    "replace": "for n in sorted(set(heads)) if False]",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: 表の道具へ CHECK489_OFFLINE を渡さなくする —— list_open_items の本体が手元の consistency の 1 回ごとに GitHub の"
             " API を 4 回呼ぶ形へ黙って戻る (2026-12-23・機械層 b4c023)。本体の行の正規表現が「Check 489 の中では gh を呼ばない」の行を求めて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_ci_probe_table.py",

@@ -576,13 +576,14 @@ def closed_basis_items() -> list[tuple[str, str, str, str]]:
     """台帳の「閉じた」行のうち、根拠の引用 (「**根拠**:」の後の *"…"*) が作業中の草案に無い行 (Check 504 の ADVISORY の枝と同じ数え方・
     2026-12-13・統合とドシエ): 採用の PR は台帳の便を後に回すので、便が来ないと外れが残る —— heartbeat の 1 回の一覧で見えるように。"""
     from moved_clauses import clauses, working_draft
-    from _lib_legal_holes import closed_basis_missing_frags, ledger_text
+    from _lib_legal_holes import closed_basis_missing_frags, ledger_notes, ledger_text, note_mark
     draft = working_draft()
     ver = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name).group(1)
     missing = closed_basis_missing_frags(ledger_text(L, ver), clauses(draft.read_text(encoding="utf-8")))
     gone = gone_in(missing, draft)
-    return [(lh, "閉じた根拠の引用が草案に無い", f"*{frags[0][:70]}* —— {gone.get(lh, '経緯不明')}", "ドシエ (根拠の引用を採用の語へ当て直す)")
-            for lh, frags in missing]
+    noted = ledger_notes(L, ver)[0]  # 注が続きの冊に在る行は「注あり」と出す (議題 154: 行だけを読む人が訂正を見落とさないように)
+    return [(note_mark(lh, noted), "閉じた根拠の引用が草案に無い", f"*{frags[0][:70]}* —— {gone.get(lh, '経緯不明')}",
+             "ドシエ (根拠の引用を採用の語へ当て直す)") for lh, frags in missing]
 
 
 def gone_in(missing: list[tuple[str, list[str]]], draft: Path, limit: int = 600) -> dict[str, str]:

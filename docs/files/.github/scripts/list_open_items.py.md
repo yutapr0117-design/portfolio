@@ -86,3 +86,4 @@ errata は `prepare_version_freeze.errata_closures` の共通判定を受ける�
 
 2026-12-10: 「GitHub で開いている issue と PR」の節を足した（オーナーの依頼「issue も PR も常に 0 に」・採掘と機械層の提案）。gh で open の issue と PR を読み、担当の候補は issue は統合（閉じる PR に `Closes #N`）、PR は branch の頭。gh が無いか認証が無い所（CI）では「数えていない」の 1 行を出し、0 とは言わない。
 - 2026-12-23（機械層）: env `CHECK489_OFFLINE` が在るとき、`github_items` は gh を呼ばずに「数えていない（Check 489 の中では gh を呼ばない）」の 1 行を返す。489 は手元の consistency の 1 回ごとに本体を回し、issue と PR がどちらも 200 を越えて上限 2,000 で取り直すので、GitHub の API を 4 回（約 5.6 秒）呼んでいた。`_self_test_legal_sources` は 7 つの場合のそれぞれで本体が gh を呼んでいたので、`github_items` も空の対照にした（偽の gh で数えて 8 回 → 0 回）。
+- 2026-12-23（機械層・議題 154）: 台帳の閉じた行の一覧（closed_basis_items）で、注が続きの冊に在る LH の札に「（注あり）」を添える。
