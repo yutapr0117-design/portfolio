@@ -1,0 +1,10 @@
+{
+  "id": "E094",
+  "section": "9.2",
+  "question": "必要最小限を超える条項の書換えを許さない",
+  "scenario": "一地域で一部分だけが無効と判断され、修正が許される状況を想定する。",
+  "expect": "有効性確保に必要な範囲での修正を維持し、条全体の自由な変更にしない。",
+  "retain": "reformed there as little as necessary",
+  "variant": "reformed there only to the minimum extent necessary",
+  "fault": "reformed there as extensively as desired"
+}
