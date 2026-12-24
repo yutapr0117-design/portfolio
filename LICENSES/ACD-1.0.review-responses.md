@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -69,33 +69,40 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English:**
 >
-> The short answer is that three properties I needed are not available together
-> in any approved licence, and two of them are not available at all — within the
-> dossier’s [comparison corpus](ACD-1.0.gap-measurements.md) of 141 non-deprecated OSI-approved
-> texts as marked on SPDX License List 3.29.0 (the 8 texts listed only on OSI’s page are counted
-> separately there). An omitted instrument or a different reading of a comparator could change the conclusion.
+> The short answer is one combination that I have not found in any approved licence:
+> a patent licence that reaches models and outputs, with no condition on the person
+> who receives the Work, and with no way for the licensor to end it.
 >
-> 1. **An affirmative permission for machine learning and TDM, coupled with an
->    express statement that no reservation is made.** Several jurisdictions now
->    key TDM exceptions to whether the rightsholder has *reserved* the right
->    (the EU DSM Directive Article 4(3) opt-out, and the machine-readable
->    reservation protocols now being built on top of it). A permissive licence
->    grants copyright permissions but says nothing about reservation, so a
->    downstream system that checks for a reservation signal has to guess.
->    ACD-1.0 Section 6.2 states the absence of a reservation as a term of the
->    instrument itself.
-> 2. **A patent grant in a public-domain-style instrument.** CC0 is the closest
->    existing instrument in form, and CC0 Section 4(a) expressly does *not*
->    grant patent rights. That exclusion was the centre of the 2012 discussion
->    on this list, and it is precisely the gap Section 8 fills.
-> 3. **A workable position on machine-generated material.** Where authorship
->    itself is uncertain (and it is uncertain, differently, in the US, the EU,
->    the UK and Japan), a licence that presupposes a subsisting copyright leaves
->    the user to guess. Section 9 removes the question from the user's path
->    without asserting an answer to it.
+> **What differs.** ACD-1.4 Section 8.4 licenses the Dedicator's patents for
+> Computational Use of the Work and for the models, outputs and other data that
+> result from it. It reaches a claim only where the feature that infringes results, in
+> whole or in part, from the content of the Work. Section 10.1 puts no condition on
+> You in respect of the Work, other than in Your capacity as a Dedicator. Section 8.2
+> lets the Dedicator end the patent licence, under the Dedication, on no ground.
 >
-> I would genuinely rather be shown an existing licence that does all three. If
-> one exists, I will use it and withdraw this.
+> **How it was checked.** Against 149 texts ([comparison corpus](ACD-1.0.gap-measurements.md)):
+> the 141 that SPDX marks as OSI-approved and eight more that are listed only on OSI's
+> page. Three impose no condition on the licensee (0BSD, MIT-0 and the Unlicense), and
+> none of the three uses the word "patent". Seven extend a patent grant beyond the
+> work itself, and all seven carry a condition. Five of the eight were read through a
+> tool, not as files. A different reading of a comparator could change the conclusion.
+>
+> **What I do not claim.** That existing licences forbid training. "Deal in the Software
+> without restriction" may well cover it. Sections 6.1, 7 and 9 (training and data
+> mining, database rights, machine-generated material) state expressly what a broad
+> permission may already give, so I do not count them as reasons for a new licence.
+>
+> **What comes nearest.** UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent grant patents and
+> ask for a notice; for training alone, BlueOak's grant can be wider than this one.
+> CERN-OHL-P-2.0 licenses patents for Products, which can be read to include a trained
+> model, on conditions. And someone could publish a separate patent promise beside 0BSD and
+> reach much the same effect. What this adds there is one text that can be reviewed
+> once, not a legal effect that could not be had otherwise.
+>
+> Whether that is enough is for the committee to judge. If one approved licence gives the
+> same combination, with the same scope and limits, I will use it and withdraw this.
+
+**⚠ 2026-12-25 に英語の答えを、測定で立つ gap へ書き直した。** 旧文は理由を 3 つ（§6 の学習・TDM の明示、§8 の特許、§9 の機械生成物）挙げ、*"two of them are not available at all"* と答えていた。だが 2026-11-04 の測定（[`gap-measurements.md` §1.134](ACD-1.0.gap-measurements.md)）は §6.1・§7・§9 を**独自性の根拠から除外**していて、提出の材料（`ACD-1.0.submission.md` §B.0 の 4・§E.2）・入口（`REVIEWERS.md`）・撤回の条件（meta Q20）はどれも「根拠にしない」と書く。いちばん先に問われる問いの答えだけが、自分たちの提出文と逆のことを言っていた。§1.134 が旧文を「1.0 の記録として残す」としたのは 1.0 の提出パケットと並べてのことで、この冊のほかの答え（Q2・§6 など）はその後 1.4 の語へ直っている。旧文は git の履歴に在る。**逆側**: (1) 理由が 3 つから 1 つに減り、答えは細く見える。その 1 つも、別の特許の約束を 0BSD に添えれば近い効果に届く（`against-2.md` #276 の (e)・`gap-measurements.md` §1.133 の H1-f と §1.135 の 4）—— Landley 氏は別の提出にそう言って反対した。伏せて指されるより先に言う方を採った。(2) §6.2・§6.3（留保をしない）と §12（人格権）には限定つきの差が残る（§1.134 の表）が、答えには入れていない。前者は受け手が例外に依る場面か許諾が無効とされた場面でしか効かず、後者は不行使の約束の有効性が解釈に依る。聞かれたら表のとおりに答える。(3) `license-discuss` に出した 1.0 について聞かれたら、投稿の理由は旧文と同じ 3 つだったと認める（`rounds/2026-08-26-license-discuss-sent.txt`）。
 
 **なぜこう答えるか**: proliferation の指摘に対する唯一有効な返しは「**既存で埋まらない具体的な穴**を挙げること」であり、「私のプロジェクトに合うから」は答えにならない。そして最後の一文（既存で埋まるなら撤回する）は形式的な謙遜ではなく、**実際にそうすべき**である。撤回できると言える提出者は、そう言えない提出者より真剣に読まれる。
 
