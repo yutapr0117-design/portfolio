@@ -63,9 +63,12 @@ decide what is worth translating, and gives you the commands to check the claims
   give, so **they are not grounds of uniqueness** (§1.134).
 - **Nearest approved licences.** Closest in effect to the Unlicense, MIT-0 and 0BSD (and to CC0,
   which is **not** OSI-approved), and in patent terms to UPL-1.0, BlueOak-1.0.0 and
-  BSD-2-Clause-Patent, which already combine a permissive grant with an express patent grant under
-  one notice condition — **against those three it adds less**: the one difference established is that
-  ACD has no such condition ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133).
+  BSD-2-Clause-Patent, which already combine a permissive grant with an express patent grant. Each
+  asks for a notice, and BlueOak also says that [*"to receive this license, you must agree to its
+  rules"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339). **Against those three ACD adds less**: no such condition (§10.1), and a grant that names
+  the models and outputs made from the Work (§8.4). **In one respect BlueOak gives more**: its patent
+  grant covers *"everything with this software"* with no causal limit, so for the act of training
+  alone ACD shows no advantage ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
 - **The three weaknesses, first.** **No lawyer has read it**; **it has one adopter — this
   repository**; and **it is long**: its terms run longer than GPL-3.0's, a length a Committee
   member has held, with other faults, against another licence. None is repaired here. The first two are not published
