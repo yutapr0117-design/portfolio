@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -21,61 +21,38 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 ### Q10. これは LLM に書かせたライセンスではないのか
 
-**この指摘はほぼ確実に来る。しかも実態は指摘より踏み込んでいる。** リポジトリが公然と「AI が実装し、人間は制御と監査のみ」と述べているとおり、**本文は AI が主体となって起草した**。**人間は条文を書いておらず、法的構造の具体化も AI が担った。****ただし、ライセンスを持つという判断と、その上位の方向づけは人間のものである** —— steward 本人の言葉（2026-09-14・`rounds/2026-09-15-offlist-nick-vidal-round3.txt`）: *"Another AI told me about custom licenses and the possibility of creating one. **I then told the AI that I wanted my own license to aim for external approval.** I did not begin by writing a detailed legal specification myself. I did not provide a large list of initial legal requirements. **I gave the goal, and the AI generated and developed the license** inside the same delegated operating model used by the repository."*（太字は我々） **したがって順序は 3 段である** —— **人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走による発展・一般化。****`ACD-1.0` という名称・一般化された成果物・提出パケット・レビュー基盤は 3 段目で形になったもので、人間がその具体的な状態を後から認識したのはそちらである**（`against.md` #216）。**人間はリポジトリを見ていない**（自走運用ゆえ、届くのは要約であってファイルではない）。**ただしライセンスは例外で、送付前に全文を読んで理解している。** 人間がしたのは —— **自分の作品に適用されていることを受け入れ、残すと決め、読み、助言に従って出し、責任を引き受けた**ことである。**読んでいないものを出したのではなく、書いていないものを出した。****隠す選択肢は存在しない**（隠して発覚した時点で、議論はテキストの是非を離れる）。
+**この指摘はほぼ確実に来る。しかも実態は指摘より踏み込んでいる。** リポジトリが公然と「AI が実装し、人間は制御と監査のみ」と述べているとおり、**本文は AI が主体となって起草した**。**人間は条文を書いておらず、法的構造の具体化も AI が担った。****ただし、ライセンスを持つという判断と、その上位の方向づけは人間のものである** —— steward 本人の言葉（2026-09-14・`rounds/2026-09-15-offlist-nick-vidal-round3.txt`）: *"Another AI told me about custom licenses and the possibility of creating one. **I then told the AI that I wanted my own license to aim for external approval.** I did not begin by writing a detailed legal specification myself. I did not provide a large list of initial legal requirements. **I gave the goal, and the AI generated and developed the license** inside the same delegated operating model used by the repository."*（太字は我々） **したがって順序は 3 段である** —— **人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走による発展・一般化。****`ACD-1.0` という名称・一般化された成果物・提出パケット・レビュー基盤は 3 段目で形になったもので、人間がその具体的な状態を後から認識したのはそちらである**（`against.md` #216）。**人間はリポジトリを見ていない**（自走運用ゆえ、届くのは要約であってファイルではない）。**ただしライセンスは例外で、1.0 は送付前（2026-08-26）に全文を読んで理解している。**（出す版 1.4 については本人が提出のときに述べる・合議 議題 10。2026-12-25 訂正: 旧文は版を言わず、下の英文は AI の書いた一人称で同じことを述べていた。一人称は議題 30 により事実の文へ替えた） 人間がしたのは —— **自分の作品に適用されていることを受け入れ、残すと決め、読み、助言に従って出し、責任を引き受けた**ことである。**読んでいないものを出したのではなく、書いていないものを出した。****隠す選択肢は存在しない**（隠して発覚した時点で、議論はテキストの是非を離れる）。
 
 > **English:**
 >
-> Yes, and the answer has three stages rather than one. **I decided to have a licence of
-> my own and said that it should aim at external approval; I gave the goal and the
-> top-level direction.** I did not write a legal specification and I did not supply a list
-> of legal requirements. **An AI agent generated the concrete legal design and the text
-> and developed it further under my standing delegation.** **The name ACD-1.0, the
-> generalised instrument, this packet and the review apparatus took shape during that
-> delegated work, and I came to know their concrete state afterwards.**
+> Yes, and the answer has three stages rather than one. **The owner decided to have a licence of their
+> own and said that it should aim at external approval; they gave the goal and the top-level
+> direction.** They did not write a legal specification or supply a list of legal requirements. **An AI
+> agent generated the concrete legal design and the text and developed it further under a standing
+> delegation.** **The name ACD-1.0, the generalised instrument, the submission material and the review
+> apparatus took shape during that delegated work, and the owner came to know their concrete state
+> afterwards.** So the decision to have a licence, and the direction it should take, are the owner's;
+> the concrete legal design and every clause are the agent's.
 >
-> **So the decision to have a licence, and the direction it should take, are mine; the
-> concrete legal design and every clause are the agent's.** I did not write any of them.
+> **What the owner has read.** The project runs autonomously, and what reaches the owner is a summary,
+> not the files. The licence was an exception for ACD-1.0: the owner read it in full and understood it
+> before posting it on 2026-08-26. **That is not a statement about ACD-1.4, the version to be
+> submitted.** Whether the owner has read ACD-1.4 in full is for them to state when they submit it;
+> this answer does not state it for them.
 >
-> I should be precise about what I did and did not read. **I do not review the repository**
-> — the project runs autonomously and what reaches me is a summary, not the files. **The
-> licence is the exception: I read it in full and understood it before sending it here.**
-> I am not asking you to review something I have not read; I am telling you I did not
-> write it.
+> The licence is applied to the owner's work. The owner decided to keep it, is the Dedicator and the
+> steward, and answers for it, without having written its clauses.
 >
-> What is mine is this: the goal and the top-level direction were mine, the licence is
-> applied to **my** work, I decided to keep it, I read it, I brought it here, and I answer
-> for it. I am the Dedicator and the steward — **but I did not write its clauses**, and I
-> would be misrepresenting it if I let you think otherwise.
->
-> If the provenance makes you weigh the text more sceptically, that is the correct
-> response. Mechanical checks make some structural claims reproducible; their
-> scope is stated below, and they do not verify every claim in the text.
->
-> The project says publicly that it operates this way — implementation runs without
-> human intervention and the human role is direction and audit — so this is not a
-> disclosure I could withhold even if I wanted to. I would rather state it in my
-> first message than have someone find it in the repository.
->
-> I am aware this makes the text harder to trust, not easier, and I am not asking
-> for the benefit of the doubt.
->
-> I do not offer that as a defence, and I am aware of the specific failure modes:
-> confidently invented doctrine, misattributed authority, and text that reads
-> like law without doing legal work. Here is what I actually did about them, all
-> of which you can check:
+> If the provenance makes a reviewer weigh the text more sceptically, that is the correct response. The
+> known failure modes of machine-drafted legal text are confidently invented doctrine, misattributed
+> authority, and text that reads like law without doing legal work. What was done about them can be
+> checked:
 >
 > - **The text cites exactly one external instrument** — Article 4(3) of
 >   Directive (EU) 2019/790, in Section 1.10 — and it cites it for what it says.
->   I kept citation to a minimum precisely because invented or mis-stated
->   authority is the characteristic failure of machine-drafted legal text, and
->   the safest way to avoid it is not to rely on it.
-> Because no human wrote the text, the mechanically checkable properties below carry
-> more of the weight than they would otherwise. They are not a substitute for the
-> reasoning being sound; they are what can be verified without taking my word.
->
 > - **CI enforces specified structural checks, with a stated scope.** Check 441
 >   tests clause-number continuity, resolves the internal references its parser
->   recognises, checks use of the Section 1 defined terms (ten in ACD-1.0), and
+>   recognises, checks use of the Section 1 defined terms (ten in ACD-1.0 and in ACD-1.4), and
 >   scans for non-ASCII bytes. Its recipient-obligation check searches seven
 >   listed constructions; its project-specific-content check also searches a
 >   listed set of patterns. A passing result establishes those tests, not the
@@ -86,15 +63,13 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > - **The text was read adversarially, on purpose, from positions that want it to
 >   fail**: a hostile successor looking for a way back in, a translator looking
 >   for ambiguity, defence counsel looking for a hole, a machine consuming the
->   identifier, and a reader coming to it cold, both forwards and backwards.
-> - **No lawyer has reviewed it,** and I say so before being asked.
+>   identifier, and a reader coming to it cold. The readers were AI agents.
+> - **No lawyer has reviewed it.**
 >
-> What I cannot claim is that the reasoning is sound. That is the question I am
-> here to have answered, and it is not one that better tooling can settle. If the
-> conclusion of this review is that the text reads well and does not work, that
-> is a useful result and I will take it.
+> None of this shows that the reasoning is sound. That is the question a review is asked to answer, and
+> better tooling cannot settle it.
 
-**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 「読めるが機能しない、という結論なら受け入れる」は、この提出の目的（承認ではなくレビュー結果）と完全に整合する。
+**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 推論が正しいことは示せないと述べ、そこを審査の問いとして渡す（2026-12-25: 「機能しないという結論なら受け入れる」の英文は、本人が言っていない態度の表明だったので外した）。
 
 ### Q11. 「AI に学習させてよい」と積極的に述べるのは倫理的にどうなのか
 
@@ -422,13 +397,13 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 
 | 項目 | 公開規則での位置づけと、本件の状態 |
 |---|---|
-| **既にそれを使っているプロジェクト** | 使用するプロジェクトを示すことは必要。本件は **このリポジトリ 1 件のみ**と示せる。新規ライセンスについて最低件数を定める要件ではないが、採用実績の薄さは残る（`against.md` #4・B2） |
+| **既にそれを使っているプロジェクト** | 使用するプロジェクトを示すことは必要。出す版は 1.4 で、**1.4 を使うプロジェクトは、いまは 0 件**（このリポジトリは 2026-11-23〜12-04 に使い、その後は 1.5 に替えた）と示せる。新規ライセンスについて最低件数を定める要件ではないが、採用実績の薄さは残る（`against.md` #4・B2） |
 | **SPDX 等の識別子** | 存在する場合に示す項目（*if any exist*）。**SPDX 未登録**はそのまま開示するが、未登録だけで OSI の提出要件を満たさないとは言えない。SPDX 側の収録基準は別で、Q32c-2 に現在の読みがある |
 | **外部からの承認・支持** | 他団体の承認は、役立つ追加情報の例として挙げられている。**本件には無く、institutional steward も無い**（`against.md` #10）。これは信用や採用の弱点であって、公開規則が必須とする endorsement の欠落ではない |
 | **gap・最近似との比較・法的レビューの説明** | 新規ライセンスの提出に必要。`submission-reference.md` §1 / §2 / §5 に材料があり、法的レビューは **無い**と説明する。その説明を用意したことは、gap の十分性や法的健全性が認められたことを意味しない |
 | **義務が受領者を拘束する仕組みの説明** | 個別の審査で論点になりうる。ACD は受領者の利用に条件を課さないが、Dedicator の約束が法の下で効くかは別に残る。「受領者への義務が無い」だけで法的な仕組み全体の説明が不要になるわけではない（`QUESTIONS-FOR-COUNSEL.md`） |
 
-**他の提出で求められた形では 3 つ満たしていない**（採用 1 件・SPDX 未登録・外部の支持なし）。公開規則の必須項目の欠落ではないが、そう言い換えて弱めない（議題 54）。**2026-11-30 訂正:** 旧表は上の 3 つの不利な事実を「提出要件を 3 つ満たしていない」と数えていた。必要な情報を示すこと、任意の補強資料が無いこと、審査で弱点になりうることは別である。採用が 1 件、SPDX 未登録、外部の支持が無いという事実は変わらず、再利用可能性を示しても採用実績の代わりにはならない。実際に提出できるかの手順とゲートは `SUBMISSION-MATERIALS.md` に従う。
+**他の提出で求められた形では 3 つ満たしていない**（採用なし・SPDX 未登録・外部の支持なし。2026-12-25 訂正: 旧文は「採用 1 件」で、1.5 を適用するこのリポジトリを数えていた）。公開規則の必須項目の欠落ではないが、そう言い換えて弱めない（議題 54）。**2026-11-30 訂正:** 旧表は上の 3 つの不利な事実を「提出要件を 3 つ満たしていない」と数えていた。必要な情報を示すこと、任意の補強資料が無いこと、審査で弱点になりうることは別である。採用が 1 件、SPDX 未登録、外部の支持が無いという事実は変わらず、再利用可能性を示しても採用実績の代わりにはならない。実際に提出できるかの手順とゲートは `SUBMISSION-MATERIALS.md` に従う。
 
 ### Q32c. 名称について（"Autonomous Commons" は誤解を招かないか）
 
