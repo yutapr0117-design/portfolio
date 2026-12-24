@@ -32,6 +32,7 @@
 2011-03-12	Administrivia	2011-03-14T18:26Z
 2011-03-24	Request for Approval -- Chicken Dance License	2011-03-26T00:33Z
 2011-03-31	Announcing OWFa and CLA 1.0	2011-04-02T08:04Z
+2011-03-31	Why use a CLA?	2011-03-31T19:29Z
 2011-04-06	Accidental Public License?	2011-04-07T08:10Z
 2011-04-07	Looking for OSI approval of license	2011-04-07T22:07Z
 2011-04-11	Pending OSI License Committee work?	2011-04-12T18:38Z
@@ -46,16 +47,20 @@
 2011-05-24	FOR APPROVAL - Python License Changes	2011-05-26T23:02Z
 2011-06-03	Cecill License	2011-06-08T09:38Z
 2011-06-05	My mail about Python licensing did not go through?	2011-06-06T04:14Z
+2011-06-06	Naming of the Python vs PSF licenses.	2011-06-06T21:33Z
 2011-06-07	The Python licensing situation.	2011-08-28T05:59Z
 2011-07-28	IP Clearance	2011-07-29T03:18Z
 2011-07-29	Which DUAL Licence should I choose.	2011-08-17T08:40Z
 2011-08-08	commercial distribution	2011-08-11T08:06Z
+2011-08-10	OSI license@ lists upgrade this Friday (addresses not changing).	2011-08-10T15:50Z
 2011-08-15	MPL RC1 posted to license-review	2011-08-15T17:13Z
 2011-08-15	Which list?	2011-08-15T16:04Z
 2011-08-16	Terekhov	2011-08-16T16:50Z
 2011-08-28	FOR APPROVAL - Python License Changes	2011-09-02T17:39Z
 2011-09-07	Can OSI specify that public domain is open source?	2011-09-08T07:40Z
 2011-09-07	EPICS Open License (U.S. gov't DOE / ANL project).	2011-09-08T05:07Z
+2011-10-31	Python licensing changes: status inquiry & OSI schedule.	2011-10-31T06:20Z
+2011-11-02	All OSI FAQ items are now directly targetable.	2011-11-02T06:41Z
 2011-11-16	Mozilla Public License 2.0, Release Candidate 2.	2011-12-09T15:32Z
 2011-11-23	TCPDF license: LGPLv3 + a special clause: is this still considered "Open Source"?	2012-02-01T23:36Z
 2011-12-09	Updating the License List	2011-12-09T15:08Z
@@ -75,11 +80,13 @@
 2012-02-17	Section 203(a) copyright recapture	2012-02-18T05:22Z
 2012-02-17	Submitting CC0 for OSI approval	2012-02-21T20:17Z
 2012-02-19	Request for consultation with CC on patent issue	2012-02-22T08:24Z
+2012-02-20	estoppel explained	2012-02-20T18:37Z
 2012-02-21	Logo for an (O)pen (S)ource (Li)cense (C)ompendium	2012-02-27T11:09Z
 2012-02-22	CC0 decision process, waiting for CC response, etc.	2012-02-24T21:50Z
 2012-02-24	CC withdrawl of CC0 from OSI process	2012-03-02T20:11Z
 2012-02-26	What would be necessary to consider the unlicense?	2012-02-27T02:05Z
 2012-02-27	CeCILL license V2.1 for Approval	2012-05-21T17:37Z
+2012-02-27	Keep it civil, folks (and I'll try to make this mail civil).	2012-02-27T07:45Z
 2012-03-01	avoid gray areas?	2012-03-09T00:57Z
 2012-03-02	Linking question	2012-03-03T09:24Z
 2012-03-02	combining GPL and proprietary software -	2012-03-02T20:04Z
@@ -98,19 +105,23 @@
 2012-06-05	Alternative Proposal: The OSI licensing pages	2012-06-06T09:37Z
 2012-06-08	Request for Approval of NO NONSENSE OPEN SOURCE LICENSE	2012-06-08T18:49Z
 2012-07-02	GPL linking exceptions	2012-07-10T00:28Z
+2012-07-10	Is it possible to use code or knowledge from Manuals/Wiki/Blog/Resonal pages?	2012-07-10T18:50Z
 2012-07-24	Legacy Approval: APL AROS Public License.	2012-08-14T16:04Z
 2012-08-01	New source license	2012-08-01T17:23Z
 2012-08-06	Idea for time-dependent license, need comments	2012-09-26T08:27Z
 2012-08-14	Can copyrights be abandoned to the public domain?	2012-08-19T11:05Z
 2012-09-02	relationship between opensource code and the copyrighted works it produces?	2012-09-09T07:13Z
 2012-09-04	plain text license versions?	2012-09-11T01:43Z
+2012-09-06	licenses and software in books	2012-09-06T22:23Z
 2012-09-23	Request for Approval : Modular Open-source Software License (MOSL)	2012-09-29T00:51Z
+2012-09-25	Request for Approval: Symisc Public License (SPL)	2012-09-25T18:36Z
 2012-10-03	License Stewards	2012-10-05T22:09Z
 2012-11-11	proposal to revise and slightly reorganize the OSI licensing page [revisited]	2012-11-12T21:10Z
 2012-11-12	objective criteria for license evaluation	2012-12-27T17:46Z
 2012-11-12	The alphabetical list	2012-11-13T03:52Z
 2012-11-26	Boilerplate license text for permissive licenses?	2013-01-01T23:14Z
 2012-11-28	Organizing the FAQ into categories.	2012-12-08T03:02Z
+2012-12-04	membership [OT]	2012-12-05T03:13Z
 2012-12-06	Making the PHP FAQ generic	2012-12-07T22:25Z
 2012-12-17	License which requires watermarking? (Attribution Provision)	2013-01-03T12:19Z
 2013-01-02	Published revised opensource.org/licenses page	2013-01-06T17:17Z
@@ -121,6 +132,7 @@
 2013-02-14	OSI and SPDX license list	2013-02-15T11:43Z
 2013-03-05	call for volunteers: getting rid of comments on OSI licenses	2013-04-24T15:09Z
 2013-03-05	CeCILL license V2.1 for Approval	2013-03-05T15:52Z
+2013-03-05	Revisiting: CeCILL license V2.1 for Approval	2013-03-06T18:49Z
 2013-03-06	FAQ entry for slight variations in licenses?	2013-03-09T16:10Z
 2013-03-06	License Committee Report - 2013-03-06	2013-03-11T19:33Z
 2013-03-06	what would de-listing of licenses look like?	2013-03-12T01:56Z
@@ -156,20 +168,24 @@
 2013-11-06	license information improvement project - now with a mockup!	2013-11-08T15:09Z
 2013-11-10	FAQ suggestion	2014-01-20T19:04Z
 2013-11-13	Proposal to revise (and move?) the CC0 FAQ	2013-11-14T22:43Z
+2013-11-15	PLI Open Source and Free Software 2013 -- SF/web on December 11	2013-11-15T18:21Z
 2013-11-17	Continued discussion of the Scripting FSL	2013-11-20T17:53Z
 2013-11-18	Old submissions	2013-11-21T14:42Z
 2013-11-22	Issue on licenses pages	2013-11-28T00:16Z
 2013-12-18	Machine readable source of OSI approved licenses?	2014-02-26T17:14Z
 2013-12-28	changing wiki.os.o to xwiki	2014-01-02T20:55Z
 2014-02-23	compliance resources	2014-03-07T00:09Z
+2014-04-05	Contact to a german site	2014-04-05T15:24Z
 2014-04-10	Request for Approval of Universal Permissive License (UPL)	2014-09-20T17:39Z
 2014-04-27	FAQ entry (and potential website page?) on "why standard licenses"?	2014-04-30T13:33Z
 2014-05-02	Can OSI take stance that U.S. public domain is open source?	2014-05-05T16:44Z
+2014-05-04	How licenses treat patents	2014-05-05T05:34Z
 2014-05-06	CityWhisk Request for Approval of Apache 2.0 OSI License	2014-05-06T16:59Z
 2014-08-29	For Legacy Approval: eCos License version 2.0	2014-09-13T13:58Z
 2014-09-11	Sublicensing	2014-09-18T21:19Z
 2014-09-12	License compatibility for FOSS aggregations	2014-09-23T17:02Z
 2014-09-15	GPL exceptions, eCos, and wxwindows	2014-09-23T07:42Z
+2014-10-20	OS license for seeds (!)	2014-10-20T18:43Z
 2014-11-07	Conservancy & FSF announce copyleft.org	2014-11-07T20:40Z
 2014-11-14	Why CAVO Recommends GPLv3	2014-11-17T15:24Z
 2014-12-01	Wikipedia Content	2014-12-02T01:52Z
@@ -182,6 +198,7 @@
 2015-03-30	Shortest copyleft licence	2015-04-06T00:11Z
 2015-04-07	Strong and weak copyleft	2015-04-10T19:01Z
 2015-05-01	License question	2015-05-03T21:02Z
+2015-05-14	3rd Party License policy, the board, and the term "FREE"	2015-05-14T17:29Z
 2015-05-20	Proposal: Apache Third Party License Policy	2015-05-29T18:11Z
 2015-05-21	Disclosure of patents by Apache projects	2015-05-28T02:39Z
 2015-05-26	SF - LAFCO open source voting draft	2015-05-27T16:39Z
@@ -194,6 +211,7 @@
 2015-09-01	Submission of OSET Public License for Approval]	2015-09-12T01:53Z
 2015-09-09	OSET Foundation	2015-09-12T02:35Z
 2015-09-10	Discussing proposed new licenses	2015-09-11T16:59Z
+2015-09-11	An aside about CRCA and open source licenses	2015-09-12T02:55Z
 2015-09-15	-- National Security and Public Policy (3.5B and 4)	2015-09-17T19:47Z
 2015-09-17	Sovereign Immunity	2015-09-18T01:36Z
 2015-09-28	GPLv3 for elections software	2015-09-29T17:49Z
@@ -201,7 +219,9 @@
 2015-10-14	OSET Public License	2015-12-06T17:10Z
 2015-10-20	Short permissive no attribution required open source license	2015-10-21T23:09Z
 2015-12-03	Orphan Works: Summary of proposed 17 USC 514	2015-12-07T20:44Z
+2015-12-03	PLI Open Source and Free Software 2015 on 12/16	2015-12-03T21:49Z
 2015-12-11	CDDL 1.0 vs. 1.1	2015-12-11T15:59Z
+2015-12-23	old list archives imported	2015-12-23T17:07Z
 2016-01-13	Approval: BSD + Patent License	2016-01-27T00:53Z
 2016-01-18	AFL/OSL/NOSL 3.0	2016-01-20T20:16Z
 2016-01-30	Words that don't mean derivative work	2016-02-03T17:19Z
@@ -226,21 +246,29 @@
 2017-01-04	Groups/Communities	2017-01-05T19:15Z
 2017-01-05	Is the OBM License OSD compatible?	2017-01-06T17:35Z
 2017-01-08	License Committee Report - January 2017	2017-02-09T02:03Z
+2017-01-09	on OSI review/rejection	2017-01-09T22:33Z
 2017-01-10	notes on a systematic approach to "popular" licenses	2017-04-09T21:54Z
+2017-01-10	list currently on opensource.org/licenses	2017-01-10T22:34Z
 2017-01-18	Yet another question about using libraries with different licensed in OSS	2017-01-18T22:45Z
+2017-01-18	More information about NOTICE files	2017-01-18T21:07Z
 2017-02-15	OSI equivalent	2017-02-16T17:29Z
+2017-02-27	The Federal Register Process	2017-02-28T00:04Z
 2017-02-28	Possible alternative	2017-03-20T14:18Z
 2017-03-06	patent rights and the OSD	2017-03-28T14:44Z
 2017-03-08	code.mil update	2017-03-10T11:36Z
 2017-03-29	License Committee Report, March 2017	2017-03-30T03:55Z
 2017-04-05	New license approvals	2017-04-20T16:24Z
+2017-04-06	ESA-PL: two issues	2017-04-06T19:44Z
 2017-05-30	EUPL v1.2	2017-07-13T17:14Z
 2017-06-10	FreeAndFair license	2017-06-21T20:32Z
 2017-06-21	Moderator Advice	2017-06-21T21:27Z
 2017-07-09	License Committee Report - July 2017	2017-07-09T19:37Z
 2017-07-27	Hooyami License Version 1.0 for Approval	2017-07-27T19:59Z
+2017-07-29	Hooyami License Version 1.1 for Approval	2017-07-31T21:10Z
 2017-09-14	New Exhibit A for EPLv2	2017-09-15T22:17Z
 2017-11-07	I've been asked to license my open source project CC0	2017-11-10T10:22Z
+2017-12-13	OSI's License-Discuss Mailing List	2018-02-04T19:08Z
+2017-12-13	license-review Mailing List	2017-12-13T14:55Z
 2018-03-02	ESA Permissive PL 2.3	2018-06-12T22:27Z
 2018-03-02	ESA-PL Weak 2.3	2018-06-21T20:38Z
 2018-03-02	ESA-PL Strong 2.3	2018-05-06T13:47Z
