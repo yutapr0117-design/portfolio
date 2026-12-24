@@ -3,7 +3,7 @@ checks_license_entry.py — 審査者が最初に開く入口の面 (入口・�
 (extracted from checks_license_references.py — check.py split track・category "entry faces")。
 
 **なぜ切り出したか (2026-11-26・df)**: checks_license_references.py が advisory (600) を越えた (678 行)。残る側は「参照は解決する」
-の 1 つの invariant (471・492〜496) を持ち、ここは Check 472 の下位部 (472l〜472p) —— 入口の面の引用・語数・送る本文の版・
+の 1 つの invariant (471・492〜496) を持ち、ここは Check 472 の下位部 (472l〜472p・472r) —— 入口の面の引用・語数・送る本文の版・
 添付の欄 —— だけを持つ。472 の本体は checks_license_submission.py に在り、900 行に近いので下位部をこちらへ置いていた。
 本文は無改変で移した (行の中身は byte で同じ・字下げも同じ)。
 
@@ -266,6 +266,22 @@ def run(ctx):
          "`DOSSIER_ARCHIVE_CACHE=<cache> python3 .github/scripts/verify_dossier_quotations.py --record-entry` で原文に当てよ。"
          "我々自身の文なら entry_quotes_verified.txt に own: の行を足す"),
         blocking=True,
+    )
+
+    # 472r — 入口の面の引用のうち、モデルを通した片にしか当たらないもの (2026-12-24・ADVISORY・採掘の問いとドシエの指摘から)。
+    #   472n は、引用の字が rounds/ のどこかに在れば解決と数え、写しの取り方を区別しない。取得の道具がモデルを通して返した片
+    #   (写しの頭の Form の行が *through a model* を持つ) だけが裏付けの引用は、byte で照らした引用と同じ重さではない。
+    #   字が違うとは言わない。増えたら知らせ、取り直して手元抽出か byte の写しを置く道を促す (制限をかける頁では取れないことがある)
+    from _lib_snapshot_forms import MODEL_ONLY_CEILING as _ceil472r, model_only_quotes as _only472r
+    _n472r, _rows472r = _only472r(str(ROOT))
+    check(
+        _n472r >= 100 and len(_rows472r) <= _ceil472r,
+        f"Check 472r (ADVISORY): 入口の面の引用 {_n472r} 件のうち、モデルを通した片にしか当たらないものは {len(_rows472r)} 件 (上限 {_ceil472r})",
+        (f"Check 472r (ADVISORY): 入口の面の引用のうち、モデルを通した片 (写しの頭の Form が *through a model*) にしか当たらないものが "
+         f"{len(_rows472r)} 件で、上限 {_ceil472r} を越えた: {[f'{_l}: {_q[:40]}' for _l, _q, _s in _rows472r][:6]}。"
+         "一覧は `python3 .github/scripts/_lib_snapshot_forms.py`。元の頁を取り直して、手元抽出 (PDF の text 層・モデルなし) か byte の写しを"
+         "rounds/ に足す。取れない出所 (制限・閉じた頁) なら、取れなかった日と理由を記録して上限を上げる (黙って上げない)"),
+        blocking=False,
     )
 
     # 472o — 送る本文が述べる ACD の版が、提出対象であること (2026-11-07)。472f は欄の 16 箇所しか見ず、切り替えた日に

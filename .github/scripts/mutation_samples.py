@@ -498,6 +498,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 写しの取り方の読み分けで、モデルを通した片を手元抽出と読む —— 入口の引用の裏付けがモデルを通した片だけでも数えなくなる形"
+            " (Check 472r の物差し・2026-12-24・機械層 b4c023)。_lib_snapshot_forms の form_kind の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_snapshot_forms.py",
+    "find": 'return "model" if re.search(r"through a model", flat) else "local"',
+    "replace": 'return "local"',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 504b: 置き場の違う「残る」の行の行き先を最初の REMAINING の冊へ戻す —— 議題 147 の条件 (a) (片側の範囲) に反し、"
             "満ちた REMAINING を名指して 0 行の REMAINING-2 を行き先にしない形 (2026-12-23・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
