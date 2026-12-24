@@ -4,17 +4,22 @@
 2010-01-19	updating the GPL's status in http://www.opensource.org/licenses/category ?	2010-01-21T20:20Z
 2010-02-25	Licensing question	2010-03-17T17:47Z
 2010-03-04	Open Source Decision Models	2010-03-06T02:24Z
+2010-03-10	updating the MPL	2010-03-10T17:44Z
 2010-04-02	What does "new" mean in Section 1.9 (b) of the MPL v 1.1.?	2010-04-05T16:56Z
 2010-05-25	WebM license third-party submission	2010-05-28T21:30Z
 2010-06-01	License Committee Report for June 2010	2010-06-03T01:45Z
 2010-06-04	WebM license resolution.	2010-06-08T15:54Z
 2010-06-29	For Approval: SSCL	2010-09-08T16:19Z
 2010-06-29	Open Data Definition at OSCON	2010-06-30T04:41Z
+2010-07-20	Trademark policies and licenses	2010-08-08T01:58Z
 2010-09-04	ARToolKit	2010-09-05T11:32Z
+2010-09-07	MPL 2 Alpha 2 released- OSI compatibility feedback wanted	2010-09-07T14:00Z
 2010-09-20	GPL Issue	2010-09-29T14:38Z
+2010-09-27	Introducing OWFa and CLA 1.0	2010-09-27T16:59Z
 2010-10-06	For Approval: The netX Public Lisense (in plain text)	2010-10-31T21:36Z
 2010-10-24	Legacy Approval - CodeIgniter License Agreement	2010-10-25T16:01Z
 2010-11-22	MPL 2 section 11	2010-12-01T10:19Z
+2010-11-23	data on license usage	2010-11-23T16:50Z
 2010-11-25	Do Whatever You Want To With It Public License Approval	2010-11-30T11:50Z
 2010-12-01	Defenestrating the GPL	2010-12-02T02:28Z
 2010-12-01	OT Discussions	2010-12-01T20:33Z
