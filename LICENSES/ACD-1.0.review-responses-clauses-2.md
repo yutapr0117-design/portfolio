@@ -164,44 +164,59 @@ of copyright** or words of the same purport **that such person knows to be false
 
 > **English:**
 >
-> **The asymmetry is real and I state it first.** Sections 13 and 14 protect the Dedicator and
-> nobody else. Every other asymmetry in this text runs the other way — Section 3 gives up rights,
-> Section 4 grants them unconditionally and independently of Section 3, Section 8 grants patent
-> rights, Section 12 gives up the enforcement of moral rights, and Sections 10.1 and 10.4 mean
-> the recipient is asked for nothing and can lose nothing. **The disclaimers are the main place
-> where the instrument keeps something for the person applying it.** One exception (ACD-1.4 only; 1.0 §14.2 has none): §14.2
-> expressly preserves liability for asserting a claim or exercising a right in breach of the
-> covenants it lists, and a reviewer assessing the allocation of risk should read it alongside the disclaimer.
+> **The asymmetry is real.** Sections 13 and 14 of ACD-1.4 protect the Dedicator and nobody else. A
+> person who applies the Dedication to changes of their own becomes a Dedicator as to those changes
+> (§1.4, §16.3) and is protected as one. A person who only passes the Work on is not protected. That
+> person may add a disclaimer of their own (§4.5); where they add none, the law of each place decides
+> what they answer for. Most other one-sided provisions run against the Dedicator: §3 gives up
+> rights, §§4 and 8 grant them, §12 gives up the enforcement of moral rights, and under §§10.1 and
+> 10.4 a recipient is asked for nothing in respect of the Work and can lose no permission under the
+> Dedication. The other thing kept on the grantor's side is §16.4, which reserves the name and the
+> identifier, on a modified text, to the Steward. Section 14.2 limits the protection: it leaves in
+> place the Dedicator's liability for asserting a claim, or exercising a right, in breach of the
+> covenants it lists.
 >
-> **Why I do not think the requirement reaches them.** The requirement, in the one application of it that we read, was about the **allocation of the rights the licence deals in**; one application cannot establish the full scope of the Committee’s criterion. The
-> application I have read (ModelGo Attribution 2.0, 2026-09-22) concerned a termination that
-> fired on claims against the Licensor but not on claims against a licensee, so one class of
-> participant could be sued without consequence and another could not. (The next day its steward
-> replaced the clause with one that applies [*"regardless of who is sued"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L145); in the exchange we read nobody applied the criterion to its disclaimers, which is silence and not a ruling.) **ACD-1.0 has no class
-> structure of that kind**: there is no condition (§10.1) and no termination (§10.4), so there
-> is no position for anyone to hold that another does not.
+> **Approved licences do not all have this form.** Until 2026-12-25 this answer said that every
+> approved licence carries the same disclaimers. That was wrong. Of the 141 OSI-approved licences on
+> the SPDX list, 2 have no disclaimer clause (Multics and NGPL), 81 protect only the authors or rights
+> holders, 18 protect contributors as the licence defines them, and 40 also name people who distribute
+> or modify. Among the 62 of 1,500 words or more, which is the group ACD-1.4 belongs to by length, 39
+> name them (31 counted strictly), so on this point ACD is with the minority of 23. GPL-3.0, for
+> example, extends its limit of liability to "ANY OTHER PARTY WHO MODIFIES AND/OR CONVEYS THE PROGRAM
+> AS PERMITTED ABOVE" (section 16). The counts are a model's reading of the SPDX texts, made on 2026-12-17
+> ([`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`](APPROVED-LICENCES-DISCLAIMER-PARTIES.md)). Carlo Piana
+> made the same contrast about another licence, in his personal capacity, on 2024-04-20:
+> [*"the disclaimer only benefits copyright holders and not all who distribute"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L616).
+> He added that it was [*"not meant to raise any objection"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L618).
 >
-> **What I will not offer as an argument.** That every approved licence carries the same
-> disclaimers is true and I do not rely on it. "Everyone does it" is the form of argument this
-> dossier refuses elsewhere, and a reviewer is entitled to ask whether a licence that gives up
-> everything else should also give up the warranty disclaimer. **My answer is that a disclaimer
-> of warranty is not an allocation of the rights being granted; it is a statement that nothing is
-> promised about them, and a recipient who is promised nothing has lost nothing they were given.**
-> *Converse (§13.2):* Section 13.2 disclaims warranties about title, third-party infringement and
-> effectiveness, and those matters can affect the recipient’s practical risk even where the grant
-> is broad; the comparison turns on the particular assurance disclaimed and the protection the
-> recipient would otherwise have.
-> If the Committee reads the requirement more widely, I would rather be told than guess.
+> **Why the requirement is thought not to reach them, and how far that goes.** In the one application
+> read for this dossier (ModelGo Attribution 2.0, 2026-09-22), the requirement was about the **rights
+> the licence deals in**: a termination fired on claims against the Licensor and not on claims against
+> a licensee. (The next day its steward
+> replaced the clause with one that applies [*"regardless of who is sued"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L145).)
+> ACD-1.4 has no condition on a recipient in respect of the Work (§10.1) and no termination (§10.4), so
+> no recipient's permission depends on whom they sue. A disclaimer does not allocate the rights
+> granted. It says that nothing is promised about them, and a recipient who is promised nothing has
+> lost nothing they were given.
+>
+> **What this does not show.** Nobody in that exchange, as read, applied the requirement to a
+> disclaimer; that is silence and not a ruling. Eleven of the 62 longer licences protect only the
+> rights holder and are approved, but the [published process](https://opensource.org/licenses/review-process)
+> says that earlier approval of similar terms does not bind OSI, and the requirement is written for new
+> licences. A reviewer may also ask why a text that gives up everything else keeps this. Section 13.2
+> disclaims warranties about title, third-party infringement and effectiveness, and those matters can
+> affect a recipient's practical risk even where the grant is broad.
 
-**日本語（要旨）**: **非対称は実在し、それを先に自分で言う。** §13 / §14 は Dedicator の側にしか
-利益が無く、**本文の中で主にここが「適用する側が手元に残しているもの」**である。
-**基準が当たらないと考える理由は、委員会が実際に当てた形にある** —— 2026-09-22 の適用
-（`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も
-無いため**当事者の類型がそもそも立たない**。
-**⚠ 依拠しない論法を明記する** —— 「承認済みのすべてが同じ免責を持つ」は真だが**「皆やっている」型**で、
-本ドシエが他所で信用しない形である。**答えは「免責は許諾する権利の配分ではない」**
-（何も約束されていない受領者は、与えられたものを失っていない）。
-**委員会がより広く読むなら、推測するより言われたい。**
+**日本語（要旨・2026-12-25 に出す版 1.4 の語と実測へ書き直した）**: **非対称は実在する。** §13 / §14 が守るのは Dedicator だけで、
+自分の変更に ACD を当てた人はその変更の Dedicator として守られ、**渡すだけの人は守られない**（自分の否認は §4.5 で足せる）。
+**旧文の「承認済みのすべてが同じ免責を持つ」は誤りだった** —— 冊は「真だが依拠しない」と書いていたが、2026-12-17 の実測
+（`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`・モデルの読み）では、否認の無いものが 2 本、配る者や改変者まで名指して守るものが 40 本あり、
+長い側 62 本では 39 本がそうで、**ACD は少数派の 23 本の側**である（`against.md` #353 は 1.6 草案の番号で同じ事実を記録している）。
+Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添える）も同じ所を突く。
+**基準が当たらないと考える理由は、当てられた形にある** —— 2026-09-22 の適用
+（`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も無い。
+**この答えが示さないこと**: 免責にこの基準を当てた判断は見つかっていないだけで、当たらないと決まったのではない。承認済みの前例は OSI を縛らない。
+一人称の文は、合議 議題 30 により事実の文へ替えた。
 
 **Q. 再頒布時に本文を同梱する義務が無いなら、§13 / §14 の免責はどこまで実効的なのか。下流の受領者は、免責を見ないまま作品を受け取ることになるのでは。**
 
