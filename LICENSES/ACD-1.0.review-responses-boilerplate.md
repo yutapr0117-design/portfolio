@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -400,8 +400,14 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 > **English:**
 >
-> Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded, so the section does not assert an exclusion that is void in a jurisdiction that will not permit it. Section 14.2 describes the intended treatment if applicable law prevents an exclusion. Subject to §14.1, the limitation goes only as far as the law permits. Its final sentence also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
+> Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded. Section 14.2 describes the intended treatment if applicable law prevents an exclusion: subject to §14.1, the limitation goes only as far as the law permits. That is what the text asks for. Whether a court trims the limitation or drops it is for the law that applies. The final sentence of Section 14.2 also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
+>
+> Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. That Act does not reach someone who applies the text outside any business. Whether either rule reaches a public dedication at all is not settled, and no lawyer has checked these readings.
+>
+> If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. The 1.6 draft (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because the draft still excludes all liability for ordinary negligence other than for death or personal injury.
+
+**なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L62-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、残る責任を名指す書き方を法域ごとのライセンスの理由に挙げる。§14.1 と 1.6 草案の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**1.6 草案と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
 
 ### Q31. 日本法固有の論点（**Dedicator（適用者）の所在地**であるため必ず問われる）
 
