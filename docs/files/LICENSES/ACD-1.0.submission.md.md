@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -33,6 +33,9 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 ## 投稿の材料への入口
 
 §E.0 は venue と目的を確認する材料で、完成した一人称の投稿文を置かない。
+§E.1（起草の来歴）も 2026-12-25 から三人称の事実の箇条である。それまでは AI がオーナーの声で書いた
+完成した段落が残り、§E.0 と議題 3b（2026-11-23）に食い違っていた。オーナー本人の言葉は、日付のある
+引用（`ACD-1.0.against.md` #216）だけを置く。
 Q21 と README の案内も、オーナーが材料を読んで自分の言葉で書く役割へそろえる。
 
 §E.2 の撤回条件は現在の §B.0 の 4 の組合せと射程に結び、旧「section 1 の 3 つ」を条件として残さない。

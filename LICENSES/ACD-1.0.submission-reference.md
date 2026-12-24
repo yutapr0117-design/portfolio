@@ -829,37 +829,28 @@ verified once is not a property that stays true.
 
 ### 5. Honest disclosures
 
-- **Legal review.** The text has not been reviewed by counsel. I state this plainly rather
-  than let the committee discover it. Section 12 in particular depends on the position of
-  moral rights under Japanese law (Copyright Act Articles 59 and 60), and I would welcome
-  the committee's scrutiny of the two-step structure I have used there.
+*(Facts in the third person since 2026-12-25. Until then these entries were written by the AI in the
+owner's voice; what the owner says to the committee is written by the owner.)*
+
+- **Legal review.** None: no lawyer has drafted or reviewed the text. Section 12 in particular depends
+  on the position of moral rights under Japanese law (Copyright Act Articles 59 and 60), and its
+  two-step structure is a point where a reviewer's scrutiny would help.
 - **Evidence of use.** One repository, the steward's own, has applied ACD-1.4, from 2026-11-23 to
-  2026-12-04; it applies ACD-1.5 since, so no project applies ACD-1.4 now. I make no claim of wider
-  adoption. *(2026-12-24: this said that at the time of submission the licence is applied to one
+  2026-12-04; it applies ACD-1.5 since, so no project applies ACD-1.4 now, and no wider adoption is
+  claimed. *(2026-12-24: this said that at the time of submission the licence is applied to one
   repository. That is true only if the version submitted is the one the root `LICENSE` names that day.)*
-- **Provenance of the drafting.** Another AI told me that creating a custom licence was
-  possible; **I then said that I wanted a licence of my own and that it should aim at external
-  approval.** I did not write a legal specification and I did not supply a list of legal
-  requirements: **I gave the goal and the top-level direction**, and the AI generated the
-  concrete legal design and the text and developed it further under the standing delegation this
-  repository runs on. **The name ACD-1.0, the generalised instrument, the submission packet and
-  the review apparatus took shape during that delegated work, and I came to know their concrete
-  state afterwards.** It is applied to **my** work. **I do not review the repository**; what
-  reaches me is a summary, not the files. **The recorded full reading concerns ACD-1.0 before its posting on 2026-08-26.
-  Whether the owner has read and understood ACD-1.4 is for the owner to state separately,
-  as §B.0 records; the earlier reading does not establish that fact for the current target.** I am the Dedicator and the steward and I answer for it;
-  **I did not write its clauses.** The text cites exactly one external instrument
-  (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately, because invented or
-  misattributed authority is the characteristic failure of machine-drafted legal text. CI checks enumerated structural properties: numbering, reference targets, use of
-  defined terms, and listed obligation-imposing and project-specific constructions.
-  The measurements in §4c state their versions and scope. Passing these checks does not
-  establish the absence of every possible obligation, project dependency, or drafting defect.
-  **It does not establish that the reasoning is sound**, which remains a question for review. A fuller statement is in section E.1.
+- **Provenance of the drafting.** The owner decided to have a licence of their own and said that it
+  should aim at external approval; they gave the goal and the top-level direction, and did not
+  write any clause. An AI agent generated the concrete legal design and the text. The recorded full reading by
+  the owner is of ACD-1.0, before it was posted on 2026-08-26, not of ACD-1.4. The full list of facts, with
+  the owner's own words and what the CI checks do and do not establish, is in
+  [`ACD-1.0.submission.md` §E.1](ACD-1.0.submission.md#e1-provenance-of-the-drafting).
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
-  (Section 3). I am aware of the committee's history with dedication-shaped instruments.
+  (Section 3). How earlier dedication-shaped instruments were received is recorded in
+  `ACD-1.0.comparison.md` §1.4 (CC0, withdrawn) and `ACD-1.0.review-precedents.md` §1.57 (the Unlicense, approved over objections).
   Section 4 is a licence granted **independently** of Section 3 and expressly does not
-  depend on Section 3 being ineffective (2.4, 4.4). Section 4 is granted *"whether or not Section 3 is effective"* (ACD-1.4 §4.4; the words "redundant but not void" were in 1.0 and were removed in 1.1) *(2026-11-27: matched to the ACD-1.4 text.)*. The licence is therefore
-  a licence in its own right, and is what I ask the committee to review.
+  depend on Section 3 being ineffective (2.4, 4.4). Section 4 is granted *"whether or not Section 3 is effective"* (ACD-1.4 §4.4; the words "redundant but not void" were in 1.0 and were removed in 1.1) *(2026-11-27: matched to the ACD-1.4 text.)*. The licence is
+  therefore a licence in its own right, and can be reviewed as one.
 
 以上は審査者向けの参考資料であり、送信するメールではない。
 
