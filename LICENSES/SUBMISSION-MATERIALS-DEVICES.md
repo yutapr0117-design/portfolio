@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.6-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
 ---
 
@@ -55,7 +55,7 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 | 基準 3（曖昧さ） | §15.1 *"the reading that grants more to You prevails"* | 1.6 草案 §9.1 *"Among possible readings as to Covered Material, the one giving You more prevails."* | —— | 言える。Work から Covered Material（派生物と Result）まで広がった | 引く文を 9.1 へ。「§15.1 が届かない 2 か所」の注は 9.1 の末文 *"Section 9.1 does not apply to Section 8"* の除外と合わせて書き直す | 9.1 は Dedicator としての人と 7.2 が縛る人には働かない |
 | 基準 8（完全なテキスト） | §1.1 *"comprising Sections 1 to 16"* | 1.6 草案 §1.1 *"means this document's Sections 1 to 10"* | —— | 言える | 引く文と節の数を 1.1 へ | —— |
 
-**基準 2・4・5・6・7 の行**は条番号だけを引き逐語を持たないので、替える日に番号を替える（例: §10.1 → 4.1、§10.4 → 4.1 第 2 文、§2.6 → 10.4、§5 → 2.5 と 5、§8.6 → 2.5(b)）。基準 4 の行の「E95 は 1.5 でのみ修正」は、1.6 草案の 2.3 の末の段（議題 119・122・124）で答える形へ替える（`against-2.md` #334 の追記）。
+**基準 2・4・5・6・7 の行**は条番号だけを引き逐語を持たないので、替える日に番号を替える（例: §10.1 → 4.1、§10.4 → 4.1 第 2 文、§2.6 → 10.4、§5 → 2.5 と 5、§8.6 → 2.5(b)）。基準 3・4 の行の「1.4 に残る 8 行の割れ」は 1.4 だけの一覧なので、替える日に出す版の割れの一覧（`ACD-1.6.known-limits.md` にあたるもの）から書き直す。そのうち E95 は、1.6 草案の 2.3 の末の段（議題 119・122・124）で答える形へ替える（`against-2.md` #334 の追記）。
 
 **この表が establish しないこと。** 1.7 か 1.8 の本文（替える日にこの表を当て直す）。1.6 草案の語で理由が通ること（理由が言えるかを述べただけで、通るかは OSI の判断）。上の表の「承認済みとの比較」の数が 1.6 の語でも同じこと（測り直していない）。
 
