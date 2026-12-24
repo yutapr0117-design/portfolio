@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -39,8 +39,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English (ACD-1.4, with the 1.6 draft where it differs):**
 >
-> ACD-1.4 never uses *holder* as a noun. It uses the verb, in the definitions of
-> Dedicator (§1.4) and Covered Rights (§1.5), and on the patent side it says
+> For the rights it passes on, ACD-1.4 uses the verb, not the noun: *holds*, in the
+> definitions of Dedicator (§1.4) and Covered Rights (§1.5), and on the patent side
 > *"owned or controlled by the Dedicator"* (§8.1). Two answers follow.
 >
 > First, on any reading the true owner loses nothing: ACD-1.4 §11.4 grants no
@@ -51,13 +51,29 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > is not settled by the words of 1.4. On one reading the recipient receives a
 > sublicence of what that licensee may grant; on the other, nothing from that
 > person. ACD discloses that rather than arguing it away (`against-2.md` #342). The
-> 1.6 draft settles it: its Section 2.2 ends *"As to a Covered Right the
+> 1.6 draft settles it for the licence: its Section 2.2 ends *"As to a Covered Right the
 > Dedicator has under a licence, the licence in Section 2.2 reaches only what
 > … the Dedicator may grant without breaching an obligation to, or incurring a
 > payment to, another person"*, and its Section 2.1 says *"Neither reaches a
 > right the Dedicator has under a licence"*. So in that draft a licensee is
 > treated as having a right in the Work, and what passes is limited to what it
 > may grant without breach.
+>
+> The noun does appear, and neither text defines it. ACD-1.4 says *rightsholder*
+> three times (§1.10, §6.2, §6.3), each time for a person who makes a text-and-data-mining
+> Reservation. No answer to the question changes what the Dedicator gives there: §6.2
+> says that, so far as the Dedicator's own rights are concerned, no signal is to be read
+> as a Reservation, *"whatever its form and whoever placed it there"*, and §6.3 leaves
+> another person's rights to that person.
+>
+> In the 1.6 draft the noun does decide something, and there the question is open.
+> Section 2.1 keeps a co-owner's share out of the surrender *"until every other holder
+> of that right has applied this Dedication to its share or is bound by it under
+> Section 7.2"*. If a licensee is a holder, a licensee who does neither keeps that
+> share out. The licence of Section 2.2 stands on either reading; what is
+> split is whether the share is also placed in the public domain. The draft's list of
+> known limits says so (`ACD-1.6.known-limits.md`, Section 2, item 22), and the fix
+> recorded for the next version is *co-owner* in both places.
 >
 > On the second half of the question, consistency: ACD-1.4 says *holds* for
 > rights on the copyright side and *owned or controlled* for the Dedicator's
@@ -66,11 +82,13 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > And §1.4 says *holds or may hold* of patent claims too, while §8.5 says *owns
 > or controls*, so the two words meet on the patent side; §8.5 sets the effect.
 
-**有利な材料（決める側の文）**: 同じスレッドで翌日、Fontana 氏（`against-2.md` #355 が委員会の前の委員長と書く人）が答えた —— [*"it seems "copyright holder" is a fairly widely used alternative to "copyright owner" (the terms seem to be synonymous when looking at evidence of existing use) including in some governmental materials."*](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L30-L33)、FOSS の文書では *holder* の方が好まれるという観察も書く（同じ受領文の L33〜L37）。委員の 1 人は *holder* を *owner* と同義の通用語として読んでいる —— 2 人の読みが割れた記録で、帰結（決定）ではない。この返信は `against-2.md` #342 の行がまだ引いていない（#342 の行は PR 10978 の載せ直しを待つので、この回は触らない。次の回の持ち越し）。
+**有利な材料（決める側の文）**: 同じスレッドで翌日、Fontana 氏（`against-2.md` #355 が委員会の前の委員長と書く人）が答えた —— [*"it seems "copyright holder" is a fairly widely used alternative to "copyright owner" (the terms seem to be synonymous when looking at evidence of existing use) including in some governmental materials."*](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L30-L33)、FOSS の文書では *holder* の方が好まれるという観察も書く（同じ受領文の L33〜L37）。委員の 1 人は *holder* を *owner* と同義の通用語として読んでいる —— 2 人の読みが割れた記録で、帰結（決定）ではない。この返信は `against-2.md` #342 の行も引く（2026-12-22 から。〔2026-12-24 直し: 旧文は「まだ引いていない」〕）。
 
-**不利な材料・逆側**: (1) Fontana 氏の同じ通は、提出者がこの指摘を受けて文を一貫して *"copyright owner"* へ直したと書く（[同じ受領文の L28〜L30](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L28-L30) *"the submitter has apparently revised the license to consistently use "copyright owner""*）—— 問われた側は語を替えた。ACD は替えていない。(2) Chestek 氏の後半の指摘（一貫しない語は違いの議論を生む）は、ACD の *hold* と *own/control* の 2 つの動詞にそのまま当たる。1.4 の起草の記録に 2 つを分けた理由を書いた所は見つからず、§8.5 の定義は *controlled* が何かを言うだけで違いが意図だとは言わない —— だから英文は意図を言わず、語の使い方だけを書く（1.6 草案の分け方は議題 126・130 が決めた —— #342 の行・台帳 LH-134 —— ので、意図を言えるのは 1.6 に限る）。しかも本文自身が動詞を混ぜる: 1.4 §1.4 は Dedicator を特許の請求項についても *"holds or may hold"* で定め（1.3 で E35 を直したときに入った・`ACD-1.0.review-readings-11.md` §1.573）、1.4 §8.5 は他人の特許の請求項を *"claim held by another person"* と書き（特許の側でも *held*）、1.4 §5.2（L300・L304）と §11.4 も他人の権利を *held* で言う。1.6 草案 Section 2.5(d) は *"a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* で、*hold* と *control* の 3 つ目の組み合わせになる。*hold* そのものはどの版も定義しない —— Chestek 氏の前半の問いは、定義の無い側の語に当たる。（2026-12-22 直し: 最初の版の英文は「違いは意図したもの」と書いていた。出所が無いというドシエ（5c09fc）の照らしで直した。）(3) **1.6 草案は名詞の *holder* を 4 回使う**（1.4 は 0 回 —— 空白区切りで数えた・2026-12-22）: Section 2.1 *"if surrender would pass that share to another holder"* と *"until every other holder of that right has applied this Dedication to its share"*、Section 5.2 *"a holder of a right in it"*、Section 10.6 *"the last assignee of that role from its holder"*。上の英文が言うとおり 1.6 草案の Section 2.2 は「ライセンスの下で持つ Covered Right」を認めるので、草案自身の語では非独占のライセンシーも「right を持つ者」に当たる。すると Section 2.1 の *"every other holder of that right"* が共有者だけを言うのか、その権利の下のライセンシーまで言うのかは語だけでは決まらない（我々の読み）。広く読めば、共有の持分の除外が終わる時が遅れる。文脈（法が持分を移す先は他の共有者 —— 台帳 LH-68・LH-108）は共有者を指し、Section 2.2 の許諾は除外の間も立つ（LH-108 の「実害は公有にする目的が果たせないことだけ」）ので、受け手の側の実害は小さい。これは 1.6 草案の文で、出す版 1.4 には無い。1.6 の本文は門の読みのために動かさない（`ACD-1.6.known-limits.md` §2 の項 21 と同じ扱い）ので、1.7 の作業場の候補として本文の役と台帳へ渡す（issue 10984 の持ち越し）。
+**不利な材料・逆側**: (1) Fontana 氏の同じ通は、提出者がこの指摘を受けて文を一貫して *"copyright owner"* へ直したと書く（[同じ受領文の L28〜L30](rounds/2026-06-license-discuss-linkumori-fontana-holder-widely-used-synonym-observed.txt#L28-L30) *"the submitter has apparently revised the license to consistently use "copyright owner""*）—— 問われた側は語を替えた。ACD は替えていない。(2) Chestek 氏の後半の指摘（一貫しない語は違いの議論を生む）は、ACD の *hold* と *own/control* の 2 つの動詞にそのまま当たる。1.4 の起草の記録に 2 つを分けた理由を書いた所は見つからず、§8.5 の定義は *controlled* が何かを言うだけで違いが意図だとは言わない —— だから英文は意図を言わず、語の使い方だけを書く（1.6 草案の分け方は議題 126・130 が決めた —— #342 の行・台帳 LH-134 —— ので、意図を言えるのは 1.6 に限る）。しかも本文自身が動詞を混ぜる: 1.4 §1.4 は Dedicator を特許の請求項についても *"holds or may hold"* で定め（1.3 で E35 を直したときに入った・`ACD-1.0.review-readings-11.md` §1.573）、1.4 §8.5 は他人の特許の請求項を *"claim held by another person"* と書き（特許の側でも *held*）、1.4 §5.2（L300・L304）と §11.4 も他人の権利を *held* で言う。1.6 草案 Section 2.5(d) は *"a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* で、*hold* と *control* の 3 つ目の組み合わせになる。*hold* そのものはどの版も定義しない —— Chestek 氏の前半の問いは、定義の無い側の語に当たる。（2026-12-22 直し: 最初の版の英文は「違いは意図したもの」と書いていた。出所が無いというドシエ（5c09fc）の照らしで直した。）(3) **1.6 草案は名詞の *holder* を 4 回使う**（1.4 は単独の *holder* が 0 回 —— 空白区切りで数えた・2026-12-22。ただし複合語の *rightsholder* が §1.10・§6.2・§6.3 に 1 回ずつ在る。1.6 草案は 1.10 に 1 回）: Section 2.1 *"if surrender would pass that share to another holder"* と *"until every other holder of that right has applied this Dedication to its share"*、Section 5.2 *"a holder of a right in it"*、Section 10.6 *"the last assignee of that role from its holder"*。上の英文が言うとおり 1.6 草案の Section 2.2 は「ライセンスの下で持つ Covered Right」を認めるので、草案自身の語では非独占のライセンシーも「right を持つ者」に当たる。すると Section 2.1 の *"every other holder of that right"* が共有者だけを言うのか、その権利の下のライセンシーまで言うのかは語だけでは決まらない（我々の読み）。広く読めば、共有の持分の除外が終わる時が遅れる。文脈（法が持分を移す先は他の共有者 —— 台帳 LH-68・LH-108）は共有者を指し、Section 2.2 の許諾は除外の間も立つ（LH-108 の「実害は公有にする目的が果たせないことだけ」）ので、受け手の側の実害は小さい。これは 1.6 草案の文で、出す版 1.4 には無い。1.6 の本文は門の読みのために動かさない（`ACD-1.6.known-limits.md` §2 の項 21 と同じ扱い）ので、1.7 の作業場の候補として本文の役と台帳へ渡す（issue 10984 の持ち越し）。〔2026-12-24 補い: 渡した先は台帳 LH-140 と `ACD-1.6.known-limits.md` §2 の 22（issue 11750）。直しの案は 2 か所を *co-owner* にする形で、次の版で採る〕
 
-**合否**: 審査者が *holder* を問えば、1.4 については #342 の開示と §11.4、1.6 草案については Section 2.2 と 2.1 の末文を指し、Fontana 氏の同義の読みを決める側の材料として添える。(3) の Section 2.1 の名詞は、台帳の行になるまで開いている。問われないことは合格に数えない。
+**合否**: 審査者が *holder* を問えば、1.4 については #342 の開示と §11.4、1.6 草案については Section 2.2 と 2.1 の末文を指し、Fontana 氏の同義の読みを決める側の材料として添える。(3) の Section 2.1 の名詞は、台帳 LH-140 と開示の一覧 §2 の 22 を指し、開いていると答える。問われないことは合格に数えない。
+
+**2026-12-24 直し（この答えの英文）**: 旧文は *"never uses holder as a noun"* と言い、1.6 草案が問いを *"settles it"* と書いていた。1 つ目は、本文を *holder* で検索すれば *rightsholder* が 3 回出るので、そのまま返せば最初の確認で崩れた。2 つ目は 2.2 の許諾についてだけ真で、2.1 の名詞の割れを、同じ問答の日本語の段と開示の一覧が述べているのに英文が落としていた。**逆側**: 答えは長くなり、1.6 草案に開いた割れが在ることを自分から先に言う。それでも、問うた委員は語の不揃いを見つける読み方をしているので、先に言う方を取る。
 
 ---
 
