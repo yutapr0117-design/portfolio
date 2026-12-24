@@ -1,0 +1,194 @@
+Source: Open Source Initiative, https://opensource.org/licenses (the list of approved licences), and five licence pages
+        on the same site, named with each part below.
+Retrieved: 2026-12-24 between 14:55 and 15:10 UTC by the dossier session (5c09fc), with the WebFetch tool, one request per
+        page, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. The roster is the list of names and identifiers
+        that the tool returned for the page's table; the pieces for the five pages are passages it returned as verbatim
+        quotes of at most 125 characters. Counts ("126 entries", how often a word occurs) were made by the tool, not by a
+        script over the page's bytes. Re-fetch and compare before relying on the exact wording, and do not assume that
+        nothing lies between two quotes.
+
+WHY THIS FILE EXISTS. The dossier counts approved licences on the 141 texts that SPDX marks OSI-approved and not
+deprecated (ACD-1.0.gap-measurements.md 1.133). OSI's own page is a different list. Compared by script on 2026-12-24 with
+SPDX's licenses.json at commit 8ef412df51e71cd92dafdf837676973375627222 (154 marked, 141 not deprecated): eight entries
+of this roster are outside the 141 (MIT-CMU, NIST-Software, eCos-2.0, GPL-1.0, wxWindows, and the three with no
+identifier shown), and 23 of the 141 identifiers are not on this roster (AFL-1.1, AFL-1.2, AFL-2.0, AFL-2.1,
+AGPL-3.0-or-later, ALGLIB-Documentation, APSL-1.0, APSL-1.1, APSL-1.2, Artistic-1.0-cl8, BSD-ask-to-endorse,
+CAL-1.0-Combined-Work-Exception, GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.0-or-later, LGPL-2.1-or-later,
+LGPL-3.0-or-later, MIT-Modern-Variant, MPL-2.0-no-copyleft-exception, OFL-1.1-RFN, OFL-1.1-no-RFN, OSL-2.0, W3C).
+The comparison ignored case and read the page's GPL-1.0, GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.0, LGPL-2.1 and LGPL-3.0 as
+SPDX's "-only" identifiers. Compared character for character, a ninth entry seems to be outside: the page shows NOKIA
+where SPDX has Nokia. Three of the eight have SPDX texts, kept in
+rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt; for the other five the
+pieces below are all this repository holds.
+
+WHAT THIS FILE IS NOT. It is not OSI's list as bytes, not a complete copy of any licence, and not a reading of them.
+ModelGo and OpenMDW were looked for on the roster and are not on it.
+
+===== Part 1. The roster of https://opensource.org/licenses as the tool returned it (126 entries, in page order; name | identifier shown, or "-" where none was shown) =====
+1. 1-clause BSD License | BSD-1-Clause
+2. Academic Free License v. 3.0 | AFL-3.0
+3. Adaptive Public License 1.0 | APL-1.0
+4. Apache License, Version 2.0 | Apache-2.0
+5. Apache Software License, version 1.1 | Apache-1.1
+6. Apple Public Source License 2.0 | APSL-2.0
+7. Artistic License (Perl) 1.0 | Artistic-1.0-Perl
+8. Artistic License 1.0 | Artistic-1.0
+9. Artistic License 2.0 | Artistic-2.0
+10. Attribution Assurance License | AAL
+11. Blue Oak Model License | BlueOak-1.0.0
+12. Boost Software License 1.0 | BSL-1.0
+13. BSD+Patent | BSD-2-Clause-Patent
+14. BSD-3-Clause-Open-MPI | BSD-3-Clause-Open-MPI
+15. Cea Cnrs Inria Logiciel Libre License, version 2.1 | CECILL-2.1
+16. CERN Open Hardware Licence Version 2 – Permissive | CERN-OHL-P-2.0
+17. CERN Open Hardware Licence Version 2 – Strongly Reciprocal | CERN-OHL-S-2.0
+18. CERN Open Hardware Licence Version 2 – Weakly Reciprocal | CERN-OHL-W-2.0
+19. CMU License | MIT-CMU
+20. CNRI Python Open Source GPL Compatible License Agreement | CNRI-Python-GPL-Compatible
+21. COMMON DEVELOPMENT AND DISTRIBUTION LICENSE (CDDL) | CDDL-1.1
+22. Common Development and Distribution License 1.0 | CDDL-1.0
+23. Common Public Attribution License Version 1.0 | CPAL-1.0
+24. Common Public License Version 1.0 | CPL-1.0
+25. Computer Associates Trusted Open Source License 1.1 | CATOSL-1.1
+26. Cryptographic Autonomy License | CAL-1.0
+27. CUA Office Public License | CUA-OPL-1.0
+28. curl License | curl
+29. Eclipse Public License -v 1.0 | EPL-1.0
+30. Eclipse Public License version 2.0 | EPL-2.0
+31. eCos License version 2.0 | eCos-2.0
+32. Educational Community License, Version 1.0 | ECL-1.0
+33. Educational Community License, Version 2.0 | ECL-2.0
+34. Eiffel Forum License, version 1 | EFL-1.0
+35. Eiffel Forum License, Version 2 | EFL-2.0
+36. Entessa Public License Version. 1.0 | Entessa
+37. EU DataGrid Software License | EUDatagrid
+38. European Union Public Licence, version 1.2 | EUPL-1.2
+39. Fair License | Fair
+40. Frameworx License 1.0 | Frameworx-1.0
+41. GNU Affero General Public License version 3 | AGPL-3.0
+42. GNU General Public License version 2 | GPL-2.0
+43. GNU General Public License version 3 | GPL-3.0
+44. GNU General Public License, version 1 | GPL-1.0
+45. GNU Lesser General Public License version 2.1 | LGPL-2.1
+46. GNU Lesser General Public License version 3 | LGPL-3.0
+47. GNU Library General Public License version 2 | LGPL-2.0
+48. Historical Permission Notice and Disclaimer | HPND
+49. IBM Public License Version 1.0 | IPL-1.0
+50. ICU License | ICU
+51. Intel Open Source License | Intel
+52. IPA Font License | IPA
+53. ISC License | ISC
+54. Jabber Open Source License | -
+55. JAM License | Jam
+56. LaTeX Project Public License, Version 1.3c | LPPL-1.3c
+57. Lawrence Berkeley National Labs BSD Variant License | BSD-3-Clause-LBNL
+58. Licence Libre du Québec – Permissive version 1.1 | LiLiQ-P-1.1
+59. Licence Libre du Québec – Réciprocité forte version 1.1 | LiLiQ-Rplus-1.1
+60. Licence Libre du Québec – Réciprocité version 1.1 | LiLiQ-R-1.1
+61. Los Alamos National Labs BSD-3 Variant | -
+62. Lucent Public License Version 1.02 | LPL-1.02
+63. Lucent Public License, Plan 9, version 1.0 | LPL-1.0
+64. Microsoft Public License | MS-PL
+65. Microsoft Reciprocal License | MS-RL
+66. MirOS Licence | MirOS
+67. MIT No Attribution License | MIT-0
+68. MITRE Collaborative Virtual Workspace License | -
+69. Motosoto Open Source License | Motosoto
+70. Mozilla Public License 1.1 | MPL-1.1
+71. Mozilla Public License 2.0 | MPL-2.0
+72. Mozilla Public License, version 1.0 | MPL-1.0
+73. Mulan Permissive Software License v2 | MulanPSL-2.0
+74. Multics License | Multics
+75. NASA Open Source Agreement v1.3 | NASA-1.3
+76. NAUMEN Public License | Naumen
+77. NIST Software License | NIST-Software
+78. Nokia Open Source License Version 1.0a | NOKIA
+79. Non-Profit Open Software License version 3.0 | NPOSL-3.0
+80. NTP License | NTP
+81. Open Group Test Suite License | OGTSL
+82. Open Logistics Foundation License v1.3 | OLFL-1.3
+83. Open Software License 2.1 | OSL-2.1
+84. Open Software License, version 1.0 | OSL-1.0
+85. OpenLDAP Public License Version 2.8 | OLDAP-2.8
+86. OSC License 1.0 | OSC-1.0
+87. OSET Public License version 2.1 | OSET-PL-2.1
+88. PHP License 3.0 | PHP-3.0
+89. PHP License 3.01 | PHP-3.01
+90. Python License 2.0.1 | Python-2.0.1
+91. Python License, Version 2 | Python-2.0
+92. RealNetworks Public Source License Version 1.0 | RPSL-1.0
+93. Reciprocal Public License 1.5 | RPL-1.5
+94. Reciprocal Public License, version 1.1 | RPL-1.1
+95. SIL OPEN FONT LICENSE | OFL-1.1
+96. Simple Public License | SimPL-2.0
+97. Sun Industry Standards Source License | SISSL
+98. Sun Public License, Version 1.0 | SPL-1.0
+99. The 2-Clause BSD License | BSD-2-Clause
+100. The 3-Clause BSD License | BSD-3-Clause
+101. The CNRI portion of the multi-part Python License | CNRI-Python
+102. The European Union Public License, version 1.1 | EUPL-1.1
+103. The MIT License | MIT
+104. The Nethack General Public License | NGPL
+105. The OCLC Research Public License 2.0 License | OCLC-2.0
+106. The Open Software License 3.0 | OSL-3.0
+107. The PostgreSQL License | PostgreSQL
+108. The Q Public License Version | QPL-1.0
+109. The Ricoh Source Code Public License | RSCPL
+110. The Sleepycat License | Sleepycat
+111. The Sybase Open Source Licence | Watcom-1.0
+112. The Universal Permissive License Version 1.0 | UPL-1.0
+113. The University of Illinois/NCSA Open Source License | NCSA
+114. The Unlicense | Unlicense
+115. The Vovida Software License v. 1.0 | VSL-1.0
+116. The W3C® Software and Document license | W3C-20150513
+117. The wxWindows Library Licence | wxWindows
+118. The X.Net, Inc. License | Xnet
+119. The zlib/libpng License | Zlib
+120. UNICODE LICENSE V3 | Unicode-3.0
+121. Unicode, Inc. License Agreement – Data Files and Software | Unicode-DFS-2016
+122. Upstream Compatibility License v1.0 | UCL-1.0
+123. WordNet | WordNet
+124. Zero-Clause BSD | 0BSD
+125. Zope Public License 2.0 | ZPL-2.0
+126. Zope Public License 2.1 | ZPL-2.1
+
+===== Part 2. Jabber Open Source License, Version 1.0 (https://opensource.org/license/jabberpl) =====
+(Note) Page notes: "Voluntarily retired"; "(Jabber has ceased to use or recommend this license)". The tool counted the word "patent" 12 times.
+Preamble, point 7: "If you assert any patent claims against the Licensor relating to the Licensed Product"
+Section 1(b) (and again Section 2, item 2): "Under claims of patents now or hereafter owned or controlled by Contributor"
+Section 3: "No patent license is granted separate from the Licensed Product"
+Section 4(a): "You must include a copy of this License with every copy of the Modifications you distribute."
+Section 4(b): "You must make available, under the terms of this License, the Source Code of the Licensed Product"
+Section 4(c): "You may not modify or delete any preexisting copyright notices in the Licensed Product."
+Section 4(e): "You must duplicate the notice contained in Exhibit A (the "Notice") in each file of the Source Code of any copy you distribute of the Licensed Product."
+Section 9(a): "This license and the rights granted hereunder will terminate automatically if you fail to comply with the terms herein"
+Section 9(b): "If you initiate litigation by asserting a patent infringement claim (excluding declaratory judgment actions)"
+
+===== Part 3. MITRE Collaborative Virtual Workspace License (https://opensource.org/license/cvw) =====
+(Note) Page note: "(MITRE has ceased to use or recommend this license)". The tool read the first 39,957 of 54,393 characters verbatim; the Mozilla text after its Section 2.2 was not read verbatim. In the part read, the word "patent" is not in the CVW terms (General Sections 1 to 6); it is in the GPL and Mozilla texts the page reproduces.
+General Section 1: "Redistribution of the CVW software or derived works must reproduce MITRE's copyright designation and this License"
+General Section 5: "Downloaders of the CVW software may choose to have their access to and use of the CVW software governed under"
+General Section 5, continued: "either the GNU General Public License (Version 2) or the Mozilla License (Version 1.0)."
+Mozilla text, Section 2.1(b): "under patents now or hereafter owned or controlled by Initial Developer, to make, have made, use and sell"
+Mozilla text, Section 2.1(b), continued: "but solely to the extent that any such patent is reasonably necessary to enable You to Utilize the Original Code"
+
+===== Part 4. Los Alamos National Labs BSD-3 Variant (https://opensource.org/license/los-alamos-national-labs-bsd-3-variant) =====
+(Note) Page notes: submitted June 26, 2024; approved September 20, 2024; category label "Non-Reusable". The tool found the word "patent" 0 times and no sentence on termination.
+Condition 1: "Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer."
+Condition 2: "Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the"
+Condition 3: "Neither the name of Los Alamos National Security, LLC, Los Alamos National Laboratory, LANL, the U.S. Government, nor the names of its"
+After the conditions: "If software is modified to produce derivative works, such modified software should be clearly marked, so as not to confuse it"
+
+===== Part 5. eCos License version 2.0 (https://opensource.org/license/ecos-2-0) =====
+(Note) Page notes: submitted August 29, 2014; approved September 9, 2015; SPDX short identifier eCos-2.0; category label "Non-Reusable". The tool found the word "patent" 0 times.
+"eCos is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License"
+" as published by the Free Software Foundation; either version 2 or (at your option) any later version."
+"As a special exception, if other files instantiate templates or use macros or inline functions from this file, or you"
+"However the source code for this file must still be made available in accordance with section (3) of the GNU General"
+
+===== Part 6. The wxWindows Library Licence (https://opensource.org/license/wxwindows) =====
+(Note) Page notes: submitted October 22, 2002; no approval date shown; SPDX short identifier wxWindows; category label "Non-Reusable". The tool found the word "patent" 0 times.
+"This library is free software; you can redistribute it and/or modify it under the terms of the GNU Library General Public"
+"Licence as published by the Free Software Foundation; either version 2 of the Licence, or (at your option) any later version."
+EXCEPTION NOTICE, item 2: "The exception is that you may use, copy, link, modify and distribute under the user's own terms, binary object code versions"
