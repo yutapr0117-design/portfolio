@@ -13,6 +13,8 @@ canonical-ref: docs/architecture/acd-1.7-trials/README.md / LICENSES/ACD-1.6-CHA
 
 ## Why
 
+OpenAI Codex が生成した未採用の比較案で、人も法律家も起草していない。提出する本文 (どの版の ACD) の一部ではなく、1.7 は確定していない。議題 137 で形を変えずに材料として受けた。採否は 1.7 の作業場が議題 136 の物差しで決める。
+
 写しを一切渡さない有料サポート。もう一例は、媒体代と利用許諾料を分けた請求。
 
 ## How
