@@ -408,3 +408,50 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2008-07-27-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt`
+
+## 1.607 理事会の議事録の 2005〜2006 年の帯を読んだ（議題 155・ドシエ・写し 5 頁）—— 理事会は 2005 年に、不明確な語の説明が得られなかった提出と、助言に答えなかった提出を却下した。却下された CeCILL は、8 年後に 2.1 が承認された。2006 年の委員長は、新しいライセンスは望まれていないと公衆が知ったので提出が無い、と報告した
+
+**問い**: 議題 155 の固定の一覧のうち、2005〜2006 年の理事会の議事録の決定の行に、ACD の論点（明確さ・答えること・増殖・steward）に当たる字は在るか。
+
+**方法**: 採掘が置いた未一致の行の一覧（`minutes-2005-2006-unmatched.txt`・12 頁・42 行。10-17 の掘削の議事録を字にし、*licen[cs]* と決定の語を持ち、冊に 6 語連鎖の無い行）を出発点にした。2026-12-24 に、12 頁のうちライセンスの決定か審査の手順を扱う 8 頁（2005-07-15・2005-08-03・2005-09-12・2005-11-09・2006-01-06・2006-02-08・2006-04-12・2006-08-09）を、掘削の byte の写しから字にして、ライセンスと採決の行を全部読んだ。ACD に当たる字を持つ 5 頁を、頁の全体の写しとして置いた（取り出しは `h2t.py`・モデルを通さない）。残りの 4 頁（2005-07-12・2005-07-13・2006-06-06・2006-10-11）は、一覧の行だけを読んだ（商標の図案・委員会を作る決議の定型・続きの確認）。要の句は、冊と `rounds/` の全部に空白を均して当て、0 件を確かめた。2005-09-12 の頁の「3 つの追加の基準」の段だけは、`ACD-1.0.board-decisions.md` §8.7 が既に引いている。
+
+| 日付 | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|
+| 2005-09-12 | CeCILL について [*"Mr. Nelson moves to reject because explanation of unclear terms were not clarified"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L78-L78)（その前の行は、Intel の人が説明を求めて得られなかった、と書く） | 明確さ（B3・B13）と、問いに答えること |
+| 同じ回 | Open-Realty について [*"not reusable, author was advised but has not replied"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L79-L79)。却下の動議の理由は [*"the inconsistency between the license we have and the one the author is apparently using now"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L80-L80) | 答えない提出・出した字と使っている字の一致 |
+| 同じ回 | ACE について [*"duplicative, non-reuseable, was submitted before the extra criteria were created"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L63-L63)（延期）。OZPBL は [*"has been in the queue for a long time (10 months)"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L67-L67)（承認） | 新しい基準を、前に出された提出へ当てるか・待ちの長さ |
+| 2005-07-15 | 増殖委員会について [*"Plan to tell all members of committee that they can’t vote in favor of their own license"*](rounds/2026-12-24-osi-board-minutes-2005-07-15-snapshot.txt#L36-L36) | 利害の開示（`REVISION-PROTOCOL.md` §3.7 の規則 7） |
+| 同じ回 | [*"Mr. Radcliffe feels OSI has been too passive on this issue."*](rounds/2026-12-24-osi-board-minutes-2005-07-15-snapshot.txt#L41-L41)（型のライセンスを書いて押し、「所有」は中立の steward に置く、と続く） | steward が誰か（against の 10 番） |
+| 2005-11-09 | OVPL について [*"The OSI will tell them that their license violates the anti-discrimination term."*](rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt#L51-L51) | OSD の条による却下の例 |
+| 同じ回 | [*"Ms. Cooper suggests that a lawyer on the board will disrupt"*](rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt#L45-L45)（「我々は法律家ではないので法的助言をしない」という作りを乱す、と続く） | B1（OSI は法的助言をしない） |
+| 2006-01-06 | 保留の OSL 3.0 について [*"explicit copyright and inability to add warranty"*](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L66-L66)。論点は [*"What statement does the OSI need to make to users of existing license"*](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L68-L68) | 本文の著作権と改変（16.4）・前の版の扱い |
+| 2006-04-12 | [*"the Public seems now to know that new licenses are not desired"*](rounds/2026-12-24-osi-board-minutes-2006-04-12-snapshot.txt#L68-L68)（だから理事会が扱う新しい提出が無い、と続く） | 増殖（B10）・提出そのものへの向き |
+
+**読み。**
+- (1) **明確さと答えること**。2005 年の理事会は、語が不明確で説明が得られなかった提出を却下した。助言に答えなかった提出も却下した。MindTree（2005-12 と 2006-07 の委員会の報告・§1.592）より前の、同じ型の記録である。その 2 本の報告の間の 2006-01-06 の議事録は、MindTree を保留の 3 本の 1 つに挙げ、[*"This license has received general objections on the license-discuss mailing list."*](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L65-L65) と書く。ACD では、語への問いに答えるのはオーナーである。
+- (2) **却下は終わりではなかった**。2005 年に却下された CeCILL は、2013 年に 2.1 が承認された（§1.604）。「不明確」で退けられた提出が、版を改めて通った例である。
+- (3) **新しい基準と前の提出**。ACE は、追加の基準ができる前に出された提出として延期された。規則が動くときに、前に出された提出をどう扱うかを理事会が気にした記録である。OSI の予告したルールの改定を待ってから出す、というオーナーの順は、この問いを起こさない。
+- (4) **増殖の空気**。2006 年の委員長は、新しいライセンスは望まれていないと公衆が知った、と報告した。同じ文は、出さずに open source と名乗る作者が出ることへの懸念を並べる。
+- (5) **steward**。2005 年の法務の担当は、型のライセンスの「所有」を中立の steward（Creative Commons か OSI）に置く案を出した。ACD の Steward は個人である。
+- (6) **本文の著作権**。OSL 3.0 は、作者が本文に明示の著作権を持つことが保留の理由に挙がった。ACD-1.4 の §16.4 は、本文の写しを誰にも許し、改変した本文には別の名を求める。
+
+**逆側。**
+1. どれも 20 年前の、いまとは違う手順の下の記録である（理事会が月ごとに 1 本ずつ採決した）。いまの手順は、委員会が合意を判じて勧告する（§1.590）。
+2. CeCILL の却下の理由は 1 行で、どの語が不明確だったかは書かれていない。2013 年の承認は 2.1 という別の字についてで、2005 年の却下が誤りだったという記録ではない。8 年かかった、とも読める。
+3. Open-Realty の却下の動議は、「答えない」ではなく「出した字と作者が使っている字の不一致」を理由にした。見出しの行（*has not replied*）と動議の理由は別である。
+4. OZPBL の 10 か月は、待たされた提出が承認された例であって、待てば通るという記録ではない。同じ回に 3 本が却下されている（oxGLODE・CeCILL・Open-Realty）。
+5. 2006 年の「望まれていない」は、委員長の 1 文の報告である。その後も新しいライセンスは承認されている（2007 年の Microsoft の 2 本・§1.600）。
+6. Radcliffe 氏の案は 1 人の発言で、同じ行は、前の法務の担当が OSL / AFL で同じことを試みた、と続く。採られた方針ではない。
+7. OSL 3.0 の保留の理由は 2 つ並んでいて（明示の著作権・保証を足せないこと）、どちらが重かったかは書かれていない。OSL 3.0 と AFL 3.0 は、いまの承認済みの一覧に在る（`rounds/2026-12-05-approved-licences-no-lapse-for-non-exercise-cecill-4-2-spdx-snapshot.txt` の表の `OSL-3.0`・`AFL-3.0` の行）。承認の日はこの節では確かめていない。
+8. 12 頁のうち 4 頁は、一覧の行だけを読んだ。一覧は語で当てた行なので、語を持たない判断は拾えていない（議題 155 の逆側と同じ）。
+
+**この節が establish しないこと**: いまの理事会が、不明確な語を理由に却下すること。答えの遅れが却下の理由になること。個人の steward が退けられること。読んでいない行に、ACD に当たる字が無いこと。
+
+**反映**: B3・B13 に、2005 年の CeCILL の却下（不明確な語・説明が得られない）と 2013 年の承認を 1 行で（逆側 2 つき）→ ドシエ / `REVISION-PROTOCOL.md` §3.8 の「答えること」の段に Open-Realty（逆側 3 つき）→ ドシエ / against の 10 番（steward は個人）に Radcliffe 氏 2005 の案（逆側 6 つき）→ ドシエ / `ACD-1.0.board-decisions.md` §8.7 に、同じ回の 9 本の採決（3 つの基準が実際に当てられた形）への指し先 → ドシエ / 議事録の行の読了の記録 → 機械層（議題 155 の固定の一覧）/ 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2005-07-15-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2006-04-12-snapshot.txt`
