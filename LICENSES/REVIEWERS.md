@@ -54,9 +54,9 @@ decide what is worth translating, and gives you the commands to check the claims
   *extraction* and *re-utilisation*.
   **(i) and (ii) differ in effect; (iii) differs in what is stated, not in what an
   unrestricted permission may already reach.**
-- **Measured over the whole approved list.** Of the **141 licences
-  SPDX marked OSI-approved, non-deprecated on 2026-09-19, exactly three impose no condition on the licensee** —
-  **0BSD, MIT-0 and the Unlicense** — and **none of those three contains the word** *patent*. Seven extend a patent grant beyond the work itself, and **all seven carry a condition**
+- **Measured over every approved text.** Of the **141 licences
+  SPDX marks OSI-approved, exactly three impose no condition on the licensee** —
+  **0BSD, MIT-0 and the Unlicense** — and **none says** *patent*. Seven extend a patent grant beyond the work itself, and **all seven carry a condition**. Eight more, only on OSI's page, change nothing
   ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.97, §1.133).
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
   Software without restriction"* may well reach these rights. §6.1, §7 and §9 state expressly what a broad permission may already
