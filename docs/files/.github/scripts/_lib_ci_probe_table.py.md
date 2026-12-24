@@ -41,3 +41,4 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 - 2026-12-23（機械層）: `run_rows` が表の道具へ `CHECK489_OFFLINE=1` を渡す（表の道具は網を呼ばない・手元と CI で同じ道を通す）。list_open_items の本体の行の正規表現は「Check 489 の中では gh を呼ばない」の行まで求める（env が子に届かなくなれば鳴る・mutation 1 本）。
 - 2026-12-23（機械層・議題 152）: 表に `_lib_census_small.py --self-test`（doctest 8 例）を足した。
 - 2026-12-24（機械層）: 表に `record_small_reads.py --self-test`（doctest 5 例）を足した。
+- 2026-12-24（機械層・議題 157）: 表に `index_received_items.py --self-test`（分け方の doctest 9 例）を足した。
