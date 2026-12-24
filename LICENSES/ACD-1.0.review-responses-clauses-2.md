@@ -272,10 +272,13 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 > it generalises: **wherever a licence grants over set A and reacts over set B, the difference
 > between A and B has to be explicable.**
 >
-> ACD-1.0 does not have the asymmetry, because it has no B. §10.4 states that "No permission
-> granted by this Dedication terminates for any reason. This Dedication contains no termination
-> provision and no revival provision, because it contains nothing that You could breach." §8.2
-> says that the patent licences are not terminable by the Dedicator on any ground, and adds that "its absence is deliberate."
+> ACD-1.4 does not have the asymmetry, because it has no B. §10.4 states: "No permission
+> granted by this Dedication terminates under it, for any reason. This Dedication, in respect of
+> the Work, contains no termination provision and no revival provision, because it attaches no
+> condition to any permission in respect of the Work." §8.2 says that the patent licences "are
+> not terminable by the Dedicator under this Dedication on any ground", and that "This
+> Dedication contains no patent retaliation provision." What the law itself can end, in spite of
+> those words, is set out in [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §8.
 >
 > The design cost is real and is stated elsewhere: **no defensive termination** means a recipient
 > who sues the Dedicator retains the permissions ACD already granted, and many reviewers regard defensive termination as a
