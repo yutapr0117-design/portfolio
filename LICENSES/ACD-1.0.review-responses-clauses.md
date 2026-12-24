@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -322,52 +322,47 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 **Q. §8.4 は §8.1 の「作品に含まれる主題に起因する場合」という但し書きを意図的に外している。つまり作品と無関係なクレームまで及ぶのではないか。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> The observation is correct and the clause says so itself: "The proviso in Section 8.1 as to
-> subject matter contained in the Work is deliberately absent from this Section: a model is not
-> subject matter contained in the Work, so importing that proviso would restore the exposure this
-> Section exists to remove."
+> No, but it does reach further than Section 8.1, and the clause says so: "The proviso in
+> Section 8.1 as to subject matter contained in the Work is deliberately absent from Section 8.4."
+> In ACD-1.4 a different limit stands in its place. Four things bound the grant:
 >
-> **So the reach is genuinely wider, and here is what actually bounds it.** Two limits remain and
-> a third does not exist:
+> - **Whose claims.** Only claims the Dedicator "owns or controls, now or in future" (Section 8.5).
+> - **Which acts.** Putting the Work to Computational Use, and dealing in a model, output or other
+>   data "resulting from Computational Use of the Work".
+> - **Which feature.** Section 8.4 "reaches a claim only where the feature that infringes it
+>   results, in whole or in part, from the content of the Work". A feature the Work "teaches or
+>   embodies" is taken so to result.
+> - **Added features.** "Section 8.1 alone governs a feature added to the Work, by whatever means."
 >
-> - **Ownership.** §8.5 applies §2.7: only claims "the Dedicator owns or controls". A claim held
->   by anyone else is untouched, whatever its subject matter.
-> - **Causation.** The claim must be one "that would be infringed by Computational Use of the
->   Work" or by making, using or transferring a model or output "resulting from that use". A
->   patent that has nothing to do with processing this Work, or with anything produced by
->   processing it, is not within the words.
-> - **What is gone:** the requirement that the infringement trace to subject matter *contained
->   in the Work*. That is the deliberate widening. A claim reading on a training technique, or on
->   a property of the resulting model, is reachable even though the technique is not in the Work.
->   *(Version note, 2026-11-04: this describes 1.0. In 1.1 to 1.3 the limit reads two ways (#282). In the 1.4 draft such a claim is reached only where the infringing feature results, in whole or in part, from the content of the Work, or the Work teaches or embodies it.)*
+> So a patent on a training technique is not licensed merely because the technique was used to
+> process the Work. It is licensed, for the acts listed, if the Work teaches that technique.
+> What remains wider than Section 8.1 is this: a model may have an infringing feature that is not
+> contained in the Work, but came in part from its content. Section 8.4 reaches it.
 >
-> **This is the price of the design, and I would rather state it than let it be discovered.** A
-> Dedicator with a patent portfolio who applies ACD-1.0 to a dataset may be licensing claims that
-> read on downstream model-building, not merely on the dataset. `ACD-1.0.against.md` #16 records
-> this as a cost: an organisation that wants to keep its patents cannot use this instrument.
+> **What this costs.** A Dedicator who applies ACD-1.4 to a paper explaining its patented method
+> licenses that method in whatever a model trained on the paper produces. No quantity of use is
+> required. A patent holder unwilling to give that should not apply ACD to that paper
+> (`ACD-1.0.against.md` #16).
 >
-> **Why the narrower drafting was rejected.** Keeping the proviso would mean the patent grant
-> stops at the Work while §6 permits computational use of it — the exact split §8.3 says must be
-> rejected. A permission that is safe under copyright and exposed under patent is not a
-> permission anyone can rely on. Narrowing §8.4 would be coherent drafting for a different
-> instrument; for this one it would reintroduce the hole the section exists to close.
+> **Where this sits among what reviewers have refused.** Josh Berkus wrote in 2019 that a patent
+> grant [*"cannot include carte blanche grants to any patent"*](rounds/2019-04-license-review-cal-approval-observed-37of61.txt#L744-L746) *"affecting the software regardless of modifications"*. In 2025 Pamela
+> Chestek refused the opposite, wording that [*"withholds the patent license the moment a change is made"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L120-L124).
+> Section 8.4 does neither: it follows a feature to its source. That is our reading. Neither was
+> writing about models or about ACD, and we have found no one close to a decision who supported
+> a patent grant reaching a model or its output (`ACD-1.0.against-2.md` #305).
 >
-> **The remaining honest gap.** A reviewer may say the widening is broader than necessary — that
-> the section could reach claims infringed by the *use of the Work in training* without also
-> reaching claims infringed by *any output*. That is a real drafting question and I do not have a
-> conclusive answer to it. It is recorded as a 1.1 candidate in `ACD-1.0.errata.md` rather than
-> defended here.
+> **What stays open.** The text does not say how to prove that a feature came from the Work's
+> content. Whether a court would read Section 8.4 as a separate test, or as Section 8.1's limit
+> removed and then put back, is a question for counsel (`QUESTIONS-FOR-COUNSEL.md` 2(f)). No lawyer
+> has read this answer.
 
-**なぜこの問答を足すか**: 既存の Q は「**なぜ §8.4 が必要か**」を述べていたが、**攻撃面は
-そこではない** —— §8.4 が §8.1 の但し書きを**明示的に外している**ことである。条文が自分で
-「deliberately absent」と書いているので、審査者は必ずそこを読む。
+**なぜこう答えるか**: 条文が自分で *"deliberately absent"* と書くので、審査者は必ずそこを読む。必要性の説明は射程の説明の代わりにならないので、残る限りを 4 つ並べ、広さの費用を負う人（特許を持つ採用者）を名指す。
 
-**必要性の説明は、射程の説明の代わりにならない。** 何が残る制限で（保有・因果）、何が
-消えた制限か（作品に含まれる主題への遡及）を分けて述べ、**その広さが誰にとってのコストか**
-（特許を持つ採用者）を名指しする。そのうえで**答えを持たない部分**（出力にまで及ぶ必要が
-本当にあるか）は 1.1 候補として残し、ここで弁護しない。
+**逆側**: (1) 「一部でも」（*in part*）と「量を問わない」が並ぶので、4 つの限りの中でも許諾は広い。(2) 特徴が Work の内容から来たことの立証は受領者の側に残りうる。(3) 1.5 と 1.6 草案は「一部でも」に当たる語を持たず、教える・具える・取り出した・学んだ、の列に替えた（狭くなる所と広くなる所が在る・[errata E6](ACD-1.0.errata.md) の 2026-12-23 の訂正）。出す版がこの語を持つのは 1.4 の間だけである。
+
+**2026-12-25 訂正**: この答えは 1.0 の語で書かれ、出す版 1.4 に無い文を根拠にしていた。直したのは 3 つ。(i) 「学習の技法やモデルの性質の請求項にも届く」は 1.0 の読みで、1.4 では特徴が Work の内容から生じたときに限る（旧答えは版の注 1 行でだけ述べていた）。(ii) 但し書きを残さない理由に §8.3 の「退けるべき読み」を挙げていたが、その文は 1.4 に無い。(iii) 「出力にまで及ぶ必要は 1.1 の候補として残す」と書いていたが、E6 は 2026-09-11 に、検証したうえで狭めないと決めている。1.0 の §8.4 は侵害の原因を問わず、*"resulting from that use"* のモデルと出力に届く。1.1〜1.3 の読みは割れている（`against-2.md` #282）。
 
 **Q. ACD-1.4 §8.4 の因果の限定は、具体的な場面で何を答えるのか。判定基準が定義されていない。**
 
