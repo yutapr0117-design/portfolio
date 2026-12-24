@@ -9,15 +9,15 @@
   - 元: main `ba4de9d4c` の `LICENSES/ACD-1.6-DRAFT.txt`。区切り線より下の sha256（空白を畳む・`moved_clauses.body_sha`）は `aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6` で、`ACD-1.6-GATE.md` の GATE-PIN の body-sha256 と同じ。
   - 当てた組: 91（G1 19・G2 13・G3 28・G4 31。一覧の 1 項が 2 組以上を持つことがあるので、一覧の項は 83）。道具の出力: 19 組を当てた: 5395 -> 5348 (-47) / 13 組を当てた: 5348 -> 5317 (-31) / 28 組を当てた: 5317 -> 5263 (-54) / 31 組を当てた: 5263 -> 5196 (-67)。
   - 語数: 5,196（1.6 草案は 5,395。`prepare_version_freeze.size` と同じ空白区切り・2026-12-24）。条は 55（1.6 草案と同じ番号の並び）。
-  - この全文の区切り線より下の sha256（同じ数え）: `e57b22dc197d68e5b5195130e9733d258c2c9bcbe9961982fb9589db9843d041`。
-- **組のほかに変えた字は 1 つ**: 本文の中の版の名（ACD-1.6 → ACD-1.7）。10.1 の通知の例が要るためである。
+  - この全文の区切り線より下の sha256（同じ数え）: `92753057edfc97ec482cd430d37cadb108b2310509b50236451a36315f82dba2`。
+- **組のほかに変えた字は、版の名だけ**: 識別子（ACD-1.6 → ACD-1.7）、題の *Version 1.6* → *Version 1.7*、10.1 の通知の例の *Autonomous Commons Dedication 1.6* → *1.7*。確定の道具が 1.7 草案を開く時と同じ置き換えである。〔2026-12-24 訂正: 最初に置いた形は識別子だけを替えていて、題と通知の例の長い名が 1.6 のまま残っていた。作り直して、sha256 も書き直した。〕
 - **採決の前に動議を直した 3 件が入っている**: (1) 1.7 の冊 §293（T459）の組 2 の前半を 1.6 の形へ戻した（射程照合 S195）。(2) Codex 134 を、並べ替えた直しの形（§418・T583）に替えた（議題 151 の条件 (d)）。(3) 射程照合 S200 の 5.1 の形は採っていない（Issue 13191）。
 - **逆側**: 起草は AI で、法律家は読んでいない。効果が 1.6 草案と同じかは、組ごとに反例の担当が読んだ範囲でしか確かめていない。この全文を 1 本として読んだ門の読みは無い。門の読み手（1.6 を読む席）には、この file を渡さない。
 - **どこから指すか**: 外向きの入口（`LICENSES/REVIEWERS.md`・`SUBMISSION-MATERIALS*.md` ほか）からは指さない。指すのは、この dir の `README.md` と、集大成の索引だけである。
 
 ```text
                       Autonomous Commons Dedication
-                              Version 1.6
+                              Version 1.7
 
 Short identifier: ACD-1.7
 
@@ -499,7 +499,7 @@ Short identifier: ACD-1.7
        "ACD-1.7" or "LicenseRef-ACD-1.7", for example:
 
            [Name or pseudonym] released this work on [date] under the Autonomous
-           Commons Dedication 1.6 (ACD-1.7). No rights in this work are
+           Commons Dedication 1.7 (ACD-1.7). No rights in this work are
            reserved. The work carries no conditions. No trademark or other name,
            privacy, publicity, personality or data protection rights are granted
            (Section 6, though Section 2.5(d) covenants not to assert some claims
