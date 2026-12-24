@@ -665,6 +665,8 @@ B13（理解コスト = readability）は、偶然 3 つなのではない。** 
 
 **この追記が establish しないこと。** 声明の本文は list の参加者の写しで読み、OSI のウェブログの原本は開いていない。
 
+**同じ回の採決（2026-12-24 に足した・`ACD-1.0.review-readings-14.md` §1.607）。** 3 つの基準を論じた 2005-09-12 の回は、続けて 9 本を採決した。承認 2・却下 3・延期 4 である。ACE は [*"duplicative, non-reuseable, was submitted before the extra criteria were created"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L63-L63) として延期され、OZPBL は [*"has been in the queue for a long time (10 months)"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L67-L67) として承認された。基準は、その日のうちに個々の提出へ当てられている。**逆側**: 基準ができる前に出された提出は、却下ではなく延期にとどめられた。重複と再利用できないことを挙げられた ACE がその後どうなったかは、この頁からは出ない。
+
 ### 8.8 「非増殖の成文規則は無い」は、2013 年に委員長が述べている
 
 > Villa said that part of the reason CeCILL hasn't been approved in the past is that it feels like a
