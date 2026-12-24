@@ -493,7 +493,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **問い**: 議題 152 で母数に足した「2 通以下で、決める側が 120 語以上書いた会話」のうち、決定の形でない 1999〜2005 年の帯に、ACD の論点に当たる決める側の文は在るか。
 
-**方法**: 2026-12-23 に `census_decision_statements.py threads` を固定なし（`--pin` なし）で回し、`small-decider.json` の `decision_form` が false で、会話の始まりが 1999〜2005 年の 46 本を取った（採掘の割りの 45 本との差の 1 本は、採掘が決定の形の側で読んだ de-recommendation の会話・機械層）。本文は `read_thread.py --max-words 2500` で 1 本ずつ出して読んだ（出した本文は約 18,500 語）。46 本のうち 2 本は、決める側の人が他人の文を載せた通なので、頭だけを読んだ（2003-05 "Enforcing the DMCA Internationally" は Rosen 氏が転載した記事、2003-06 "FOR APPROVAL: ANONYMOUS.1 License" は Nelson 氏が載せた匿名の提出者の文）。2 本は通が既に `rounds/` に在った（2000-11 の Perens 氏の OSD 7・2004-09 の Nelson 氏の Academic Citing License）。ACD に当たる文を持つ 9 本は、`add_round.py` で受領文を置いた。発言者の役は、通に書かれたものだけを書く。
+**方法**: 2026-12-23 に `census_decision_statements.py threads` を固定なし（`--pin` なし）で回し、`small-decider.json` の `decision_form` が false で、会話の始まりが 1999〜2005 年の 46 本を取った（採掘の割りの 45 本との差の 1 本は、採掘が決定の形の側で読んだ de-recommendation の会話・機械層）。本文は `read_thread.py --max-words 2500` で 1 本ずつ出して読んだ（出した本文は約 18,500 語）。46 本のうち 2 本は、決める側の人が他人の文を載せた通なので、頭だけを読んだ（2003-05 "Enforcing the DMCA Internationally" は Rosen 氏が転載した記事、2003-06 "FOR APPROVAL: ANONYMOUS.1 License" は Nelson 氏が載せた匿名の提出者の文）。〔2026-12-24 補い（ドシエ）: 頭だけを読んだ 2 本は、同じ日に全文を読んだ。前者は法学生の記事の転載（DMCA と米星の自由貿易協定）、後者は匿名の提出者の説明とライセンスの全文で、どちらにも決める側自身の文は無く、ACD の論点も無かった。読了は 46 本の全部である〕2 本は通が既に `rounds/` に在った（2000-11 の Perens 氏の OSD 7・2004-09 の Nelson 氏の Academic Citing License）。ACD に当たる文を持つ 9 本は、`add_round.py` で受領文を置いた。発言者の役は、通に書かれたものだけを書く。
 
 | 日付・誰（通に書かれた役） | 文 | ACD に当たる所 |
 |---|---|---|
