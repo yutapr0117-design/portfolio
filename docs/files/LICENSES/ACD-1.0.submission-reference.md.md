@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -60,3 +60,8 @@ OSI 自身の却下理由リスト（§3c）／意図的な不在（§4）／ど
 ## 2026-11-30 — 免責の書体と法的な顕著性
 
 大文字の箇所という観察と、法的な conspicuousness の充足の評価を分けた。Washington RCW 62A.1-201(b)(10) の事情全体・合理的な読み手・裁判所の判断という基準を参照し、適用法と実際の表示が未評価であることを明示する。凍結した ACD 本文は変えない。
+
+## 2026-12-25 — §5 の開示を三人称の事実へ
+
+§5 の 4 項は AI がオーナーの声で書いた一人称の文だった。事実は残して三人称へ直し、来歴の全体は
+`ACD-1.0.submission.md` §E.1 の 1 か所に置いて、ここからはそこを指す。

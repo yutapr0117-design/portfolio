@@ -391,34 +391,44 @@ the checks before a formal submission. No completed first-person paragraph is su
 
 ### E.1 Provenance of the drafting
 
-- **Provenance of the drafting.** Another AI told me that creating a custom licence was
-  possible; **I then said that I wanted a licence of my own and that it should aim at external
-  approval.** I did not write a legal specification and I did not supply a list of legal
-  requirements: **I gave the goal and the top-level direction**, and the AI generated the
-  concrete legal design and the text and developed it further under the standing delegation this
-  repository runs on. **The name ACD-1.0, the generalised instrument, the submission packet and
-  the review apparatus took shape during that delegated work, and I came to know their concrete
-  state afterwards.** It is applied to **my** work. **I do not review the repository**; what
-  reaches me is a summary, not the files. **The recorded full reading concerns ACD-1.0 before its posting on 2026-08-26.
-  Whether the owner has read and understood ACD-1.4 is for the owner to state separately,
-  as §B.0 records; the earlier reading does not establish that fact for the current target.** I am the Dedicator and the steward and I answer for it;
-  **I did not write its clauses.** The project states publicly that it
-  operates this way — the human role is direction and audit, not implementation. The text cites exactly one external
-  instrument (Article 4(3) of Directive (EU) 2019/790, in Section 1.10), deliberately,
-  because invented or misattributed authority is the characteristic failure of
-  machine-drafted legal text. CI checks enumerated structural properties, including numbering, reference targets,
-  use of defined terms, and listed obligation-imposing and project-specific constructions.
-  A passing result establishes those checks for their stated inputs; it does not establish
-  the absence of every possible obligation, project dependency, or drafting defect.
-  The version-specific measurements and their limits are in
-  `ACD-1.0.submission-reference.md` §4c. Whether the reasoning is sound remains a question for review.
+> **Facts, not a statement to paste (2026-12-25).** Until this date the section was a finished
+> paragraph in the owner's voice, written by the AI, directly under §E.0, which says that no completed
+> first-person paragraph is supplied. Decision 3b of the five (2026-11-23) had replaced the letter
+> in section B with facts; this paragraph was missed. It is kept in the history of this file and
+> is not to be sent. **The owner states their own part in their own words** (B14, gate 0 of
+> `REVISION-PROTOCOL.md`), and confirms before sending that each fact about them still holds.
 
-> **送る文ではない注記（2026-11-11）。** 起草に使ったモデルの名前（Anthropic の Claude。
+- **Provenance of the drafting.** The owner decided to have a licence of their own and said that it
+  should aim at external approval; they gave the goal and the top-level direction. They did not write a
+  legal specification, did not supply a list of legal requirements, and did not write any clause. An AI
+  agent generated the concrete legal design and the text and developed it further under the
+  owner's standing delegation. The name ACD-1.0, the generalised instrument, the submission
+  material and the review apparatus took shape during that delegated work, and the owner came to know
+  their concrete state afterwards.
+- **What the owner has said about it, in their own words** (2026-09-14, quoted in
+  `ACD-1.0.against.md` #216): *"Another AI told me about custom licenses and the possibility of
+  creating one."* *"I then told the AI that I wanted my own license to aim for external approval."* …
+  *"I gave the goal, and the AI generated and developed the license"*.
+- **What the owner has read.** The recorded full reading is of ACD-1.0, before it was posted on
+  2026-08-26. No full reading of ACD-1.4 by the owner is recorded here; whether there has been one is
+  for the owner to state (§B.0, item 1). The record also says that the owner does not review the
+  repository and receives summaries rather than the files.
+- **Who answers for it.** The owner is the Dedicator and the steward, applies the licence to their own
+  work and answers for it. The project states publicly that it operates this way: the human role is
+  direction and audit, not implementation.
+- **What a reader can check.** The text cites one external legal instrument, Article 4(3) of Directive
+  (EU) 2019/790, in §1.10; misattributed authority is a known failure of machine-drafted
+  legal text. CI checks enumerated structural properties, including numbering, reference targets,
+  use of defined terms, and listed obligation-imposing and project-specific constructions. A pass
+  establishes those checks for their stated inputs, not the absence of every obligation, project
+  dependency or drafting defect. The measurements and their limits are in
+  `ACD-1.0.submission-reference.md` §4c. Whether the reasoning is sound is a question for review.
+
+> **モデルの名前（2026-11-11 の注記・2026-12-25 に E.1 の新しい形へ合わせた）。** 起草に使ったモデルの名前（Anthropic の Claude。
 > Claude Code で動かした）と、名前を出す理由（モデルの作り手はモデルを訓練し、§6.4 と §8.4
 > はそうする者に有利に働く）は、`REVIEWERS.md` の Disclosures と `SUBMISSION-MATERIALS.md`
-> §1 に在る（`ACD-1.0.against.md` #319）。上の E.1 は AI が書いた材料であって、送る本文は
-> オーナーの言葉で書く。そこでモデルの名前を述べるかはオーナーが決める（B14）。述べない場合も
-> 上の 2 か所の開示は残るので、入口から辿る読み手には届く。
+> §1 に在る（`ACD-1.0.against.md` #319）。送る本文でモデルの名前を述べるかはオーナーが決める（B14）。
+> 述べない場合も上の 2 か所の開示は残るので、入口から辿る読み手には届く。
 
 ### E.2 What would cause the submission to be withdrawn
 
