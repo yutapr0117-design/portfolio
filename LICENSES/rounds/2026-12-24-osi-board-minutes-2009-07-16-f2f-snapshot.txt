@@ -1,0 +1,77 @@
+Source: https://opensource.org/meeting-minutes/minutes20090716
+        (OSI board minutes page: Thursday, July 16th, 2009 (face-to-face); posted October 23, 2009, byline alolita)
+Retrieved: 2026-10-17 08:59:50 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 188,503 bytes,
+        sha256 3a10299598efb7e30fdfb21ae6ed7dda05e2512b125cf2cb0c2399b23306799f. The byte copy is fetch/2026-10-17/minutes/minutes_minutes20090716.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-24 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+October 23, 2009
+-
+alolita
+Thursday, July 16th, 2009 (face-to-face)
+OSI Board Face-to-Face Meeting
+Palo Alto, California
+Day 1: July 16, 2009
+Meeting start time 09:00 PT. Meeting called to order at 14:00 PT. Quorum at 15:15 PT.
+Attendees
+Board Members
+- Mr. Michael Tiemann, President
+- Ms. Danese Cooper, Treasurer (joined at 14:00)
+- Ms. Alolita Sharma, Secretary
+- Mr. Russell Nelson, Director (joined at 15:15)
+- Mr. Andrew Oliver, Director (via phone for some discussions)
+Board Observers and Guests
+- Mr. Simon Phipps, Invited Guest
+Expected, but Not Present
+- Mr. Bdale Garbee, Board Observer
+- Mr. Ernest Prabhakar, Board Observer
+- Mr. Merrill Freund (Schwartz Communications)
+- Mr. Karl Fogel, Invited Guest
+Sent Regrets
+- Mr. Ken Coar, Director
+- Mr. Rishab Aiyer Ghosh, Director
+- Mr. Harshad Gune, Director
+- Ms. Nnenna Nwakanma, Director
+- Mr. Martin Michlmayr, Director
+- Mr. Zak Greant, Board Observer
+- Mr. Mark Radcliffe, General Counsel
+Agenda
+- Strategy discussion on membership reboot
+- Open Source For America
+- OSI-FSF cooperation
+- Board participation/lack thereof
+- New OSI board observer appointment
+- Microsoft meeting with OSI
+- OSI public meeting at OSCON
+- OSI Infrastructure for website and mailing lists
+- Open Data, Open Core: issues or opportunities
+Detail
+- Strategy discussion on membership reboot
+Discussion included debate on
+* Executive vs. Fiduciary duties and board roles
+* The OSI today envisions project based board roles on licensing, advocacy, policy, education etc. These roles can be fulfilled as open source projects via committees. Each committee can be chaired by a board member with an active membership. The OSI has a structure in place today compliant with its charter. Mr. Tiemann made a motion to formally declare the five committees as discussed at the FOSDEM face to face and to retire or merge old or unused committee such as Women In Open Source, Open Standards. Ms. Cooper seconded. Motion passed unanimously.
+* How to gain traction with a face to face community to form a healthy membership structure is a top priority for the OSI today. A seed committee known as the governance committee is to be formed to put together a proposal for OSI membership. This committee will be headed by board member Andy Oliver and will initially include Josh Berkus, Simon Phipps and Danese Cooper as committee members. Other possible candidates for the committee include Karl Fogel, Zak Greant, Mitchell Baker and Bradley Kuhn as a process expert advisor. The “co-ment” tool will be evaluated for tracking the membership discussion process. The board will be presented a draft of membership proposal from the governance committee before review by the public.
+* Serial diplomacy is important. We need positive agents to make membership successful.
+* Mr. Tiemann emphasized that the board needs to play a more active role for communications and fundraising. The Donate to OSI page on the website needs to be more prominent as well as user friendly. Ms. Sharma will work on making the Donate to OSI page more prominent and easy to read. Ms. Cooper will setup another PayPal account.
+- Open Source for America
+Mr. Tiemann and Ms. Cooper were invited to join the Open Source for America on behalf of the OSI. Both have accepted. Mr. Oliver raised an objection that the board was not consulted ahead of the decision.
+- FSF-OSI cooperation
+Peter Brown of the FSF is interested in working with the OSI on joint initiatives. The OSI will map out initiatives to the FSF and follow-up.
+- Board participation/lack thereof
+The OSI has been plagued by lack of participation by some board members. Board participation is essential for the health of the organization and perhaps it is time to recruit other enthusiastic open source community members who can be more active board members.
+- New OSI board observer appointment
+Mr. Tiemann recommends that Mr. Simon Phipps be appointed to serve as an OSI board observer.
+- Microsoft and OSI
+Microsoft will meet with the OSI on July 24. Mr. Tiemann will be unable to attend.
+- OSI’s public session at OSCON
+OSI’s public session is scheduled for Thursday, July 23 from 12:20 to 13:35 (1 hour 15 minutes) in Ballroom A7. The room has a seating capacity of 130 people. We need to finalize the agenda for the public meeting. Mr. Tiemann suggests the session be used for a public discussion on membership strategies for the OSI.
+- OSI Infrastructure for website and mailing lists
+Mr. Nelson has updated the board mailing list to include only current board members and board observers. He has also sent out a reminder to OSI alumni who have to elect to stay subscribed to the board list.
+- Open Data, Open Core issues or opportunities
+Mr. Tiemann reports that Jordan Hatcher of Netherlands, a lawyer consultant is very interested in open data and creating a license to protect collections of data. Mr. Tiemann also reports that the scientific community is also interested in the effort (CC-BY-SA). Topics under discussion include the four freedoms (FSF nomenclature) vs. the OSD; royalty-free vs. open data vs. data liberty with responsibility.
+Meeting Adjourned at 18:00 PDT.
+----- end extracted text -----

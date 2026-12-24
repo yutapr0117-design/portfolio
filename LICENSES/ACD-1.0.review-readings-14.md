@@ -392,7 +392,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 1. 会長の報告の文は、1 人の理事の考えとして書かれている（*I think*）。採決も、後の手順の文への取り込みも、読んだ頁には無い。同じ回に承認された IPA Font License と SIL Open Font License について、報告は共同体の支持を理由に挙げていない。2023 年の勧告が新しいライセンスに求めたのは「他の人が使いうる例」だった（§1.591）。
 2. caGrid の延期は、却下ではない。延期の後にどうなったかは、この頁からは出ない。議論が無いことが延期の理由だったとも、報告は書いていない（評と勧告が並ぶだけである）。
 3. 2007-07 の動議が通らなかったことは、理事会が OSD のほかの基準を採ったことを意味しない。採決の後に決まったのは、裁量の境界についての案を Nelson 氏が出す、までである。2019 年より後の手順は、理由書を出す形に変わっている（§1.603）。
-4. 2008 年の 2 層の案（推奨と適合）は、委員会を作る動議が通っただけで、2 層の一覧が採られたかは、読んだ頁には無い。「先の必要に答えるライセンスを優先しうる」は提案の字で、決定ではない。
+4. 2008 年の 2 層の案（推奨と適合）は、委員会を作る動議が通っただけで、2 層の一覧が採られたかは、読んだ頁には無い。〔2026-12-24 補い（採掘）: 続きの頁を読んだ。2008-11-12 の議事録は、少数のライセンスの使用をどう促すかに合意がまだ無いと書く（この冊の §1.608）。〕「先の必要に答えるライセンスを優先しうる」は提案の字で、決定ではない。
 5. 8 頁は、語で当てた行から選んだ。2007〜2009 年の残りの頁に、反対の向きの字が在りうる。
 
 **この節が establish しないこと**: 理事会が支持の共同体を承認の条件にしていること。議論の無い提出が必ず延期になること。ACD が「先の必要に答えるライセンス」として優先されること。
@@ -455,3 +455,39 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2006-04-12-snapshot.txt`
+
+## 1.608 理事会の議事録の 2008-09〜2009-12 の 4 頁（§1.606 の続き）—— 2 層に分ける案は、4 か月後に「合意が無い・選ぶことをためらう人がいる」と報告された。同じ年に、独自のことをしていないライセンスが「承認するが勧めない」とされた
+
+**方法**: §1.606 の逆側 4（2 層の一覧が採られたかは読んだ頁に無い）を確かめるため、2008-09 より後の議事録を *proliferation*・*tier*・*recommend* で当て直した。冊に字が無かった行を持つ 4 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方・取り出しは 2026-12-24）。2009 年のほかの頁（03-04・05-06・06-10・09-02・10-14）は、同じ語で行を見ただけで、頁の全体は読んでいない。
+
+| 日付 | 何の行か | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|---|
+| 2008-11-12 | 増殖の計画の報告 | [*"Update on License Proliferation project: No consensus yet on how to encourage the use of a small set of licenses. Some are reluctant to pick and choose."*](rounds/2026-12-24-osi-board-minutes-2008-11-12-snapshot.txt#L75-L75) | 2 層の案の行方（§1.606 の逆側 4） |
+| 2008-09-10 | 委員会の報告・MirOS | [*"MirOS License is clearly OSD compliant and should be approved, although it won’t be a recommended license due to not doing anything unique."*](rounds/2026-12-24-osi-board-minutes-2008-09-10-snapshot.txt#L59-L59) | 独自でないライセンスの扱い（B10） |
+| 同じ回 | 増殖の委員会 | [*"the newly formed License Proliferation Committee headed by Mr. Nelson to review and make recommendations back to the Board"*](rounds/2026-12-24-osi-board-minutes-2008-09-10-snapshot.txt#L64-L64) | 同じ |
+| 2008-11-12 | UOML License 1.2 | [*"Mr. Nelson recommends that we make a clear statement that limiting field of use is not OSD-compliant."*](rounds/2026-12-24-osi-board-minutes-2008-11-12-snapshot.txt#L70-L70) と [*"Rejection: Conditional open source distribution is possible under OSD, although all paths must lead to open source distribution."*](rounds/2026-12-24-osi-board-minutes-2008-11-12-snapshot.txt#L71-L71) | 用途の限定と条件つきの配布 |
+| 2009-12-02 | 委員会の報告・Nelson 氏の案 | [*"Proposition #1: that we turn all approved licenses into generic templates even if submitted as party-specific licenses."*](rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt#L78-L78)。[*"Note that Proposition #1 is of Mr. Nelson’s own invention and has not been discussed on the mailing list."*](rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt#L79-L79) | 汎用であること |
+| 同じ回 | 動議 | [*"The first change is re: the PostgreSQL license which is currently under discussion. The board would like to know if it can use the MIT license instead."*](rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt#L98-L98) | 既存のライセンスで足りるか、という問い（B10） |
+| 2009-07-16（対面） | Tiemann 氏の報告 | [*"Jordan Hatcher of Netherlands, a lawyer consultant is very interested in open data and creating a license to protect collections of data."*](rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt#L75-L75) 論点として [*"the four freedoms (FSF nomenclature) vs. the OSD; royalty-free vs. open data vs. data liberty with responsibility"*](rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt#L75-L75) | データのライセンス（B15） |
+
+**読み。**
+- (1) **2 層の案は、読んだ範囲では採られていない。** 2008-07-27 に委員会を作る動議が全会一致で通り（§1.606）、期限は 2008-10 だった。2008-10-01 の議事録は改めた案を次の回に出すと書き、2008-11-12 は、少数のライセンスの使用をどう促すかに合意がまだ無く、選ぶことをためらう人がいる、と書く。2008-12-10 は状況の報告が在ったとだけ書く。OSI が承認済みのライセンスを「勧める／勧めない」に分けて公に示す仕組みは、ここでは決まらなかった。
+- (2) **独自でないことは、承認しない理由にも、承認して勧めない理由にもなった。** 2008-05 は似かたを理由に 1 本を却下し 2 本を差し戻した（§1.606）。2008-09 の MirOS は、OSD に合うので承認すべきだが、独自のことをしていないので勧めるライセンスにはならない、とされた。2009-12 の理事会は、PostgreSQL の提出者に MIT で足りないかを問うた。3 つとも、問いは同じである: 既存のものと何が違うか。ACD は、この問いに答えを持つ（学習への明示の許諾・条件と終了の無い特許の許諾・献呈が働かない法域のための許諾）。
+- (3) **データのライセンスは、2009 年に理事会の議題に在った。** 対面の会合で、データの集まりを守るライセンスを作る話と、OSD と四つの自由・open data の関係が、論点として記録された。決定は無い。
+
+**逆側。**
+1. 「合意が無い」は 2008-11 の時点の報告である。承認済みのライセンスの分類は、2024 年の理事会でも動議になっている（`ACD-1.0.board-decisions.md` の 8.10 の項）。2008 年の案がその後どうなったかを、この節は追っていない。読んだのは 2008-09〜12 の 4 回だけである。
+2. MirOS は、既存の許諾の小さな変形で、短い。ACD は長く、新しい仕組みを持つ。「OSD に合えば承認し、勧めないだけ」が、新しい仕組みを持つライセンスにも当たるとは、この行からは言えない。同じ回の報告は、OSD に合わない 2 本を却下としている。
+3. 「何が違うか」に答えを持つことは、その答えが受け入れられることを意味しない。2009-12 の報告は、OSD に合うと認めた Falcon のライセンスを、LGPL と十分に違わないとして承認しないと勧めた（`ACD-1.0.against-2.md` の 302 番と `ACD-1.0.review-readings.md` の Falcon の追記が引く）。
+4. 2009-07 のデータのライセンスの行は、1 人の法律家の関心の報告で、OSI がデータのライセンスを審査の対象にすると決めた記録ではない。
+5. 4 頁は、語で当てた行から選んだ。
+
+**この節が establish しないこと**: OSI が「勧めるライセンス」の仕組みを持たないこと（いまの頁の分類は読んでいない）。ACD の挙げる違いが十分と認められること。
+
+**反映**: §1.606 の逆側 4 に〔補い〕（2008-11-12 の行）→ 採掘（この節と同じ PR）/ B10 に、2008 年の 3 つの扱い（似かたで却下・承認するが勧めない・MIT で足りないかの問い）を 1 行で（逆側 2・3 つき）→ ドシエ / B15 に、2009-07-16 のデータのライセンスの行（逆側 4 つき）→ ドシエ / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2008-09-10-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2008-11-12-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt`
