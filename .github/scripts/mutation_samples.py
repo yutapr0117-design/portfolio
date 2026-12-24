@@ -365,6 +365,15 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 468ap: 主表が名指す試作の冊の節が冊に無くても数えなくする —— 下書きの節を冊へ移し忘れても緑のままの形 (本文の予行で"
+            "見つかった・2026-12-24)。自己対照 (冊に無い §412 を名指した主表) が外れて鳴る。錨は lib の字で、版にも草案にも依らない",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_advisory_checks.py",
+    "find": "                    if n not in have:\n",
+    "replace": "                    if False:\n",
+    "check": CHECK,
+    "advisory": True,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 511: 写しの在る法源 (17 U.S.C. 201 条・11-19 の写し) について「写しは rounds/ に無い」の句を、印を付けずに冊へ 1 つ足す"
             " —— 訂正の型の古い句が入る形 (2026-12-20・統合との合意の条件 (3)。道具の候補に出て 511 の warning が名指す)",
     "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",

@@ -186,6 +186,86 @@ def run_list_tail(check, _flat468ab) -> None:
         blocking=False,
     )
 
+NAMED_SECTION = re.compile(r"((?:\d+\.\d+ の|\d+ 冊目の?|試作の)冊?)\s*((?:§\d+(?:〜§?\d+)?)(?:\s*[・、]\s*§\d+(?:〜§?\d+)?)*)")
+MAIN_TABLE_HEAD = "| 対象 | 何を変えるか | なぜ | 費用（語） | 状態 |"
+
+
+def named_sections_missing(licenses, version: str) -> tuple[int, list[str]]:
+    r"""作業版の CHANGELIST の主表が「…の冊 §N」と名指す節のうち、試作の冊に見出し (`## N. `) の無いもの: (名指した節の数, 無い節)。
+
+    本文の予行 (2026-12-24) で、主表が「1.7 の冊 §412」と名指すのに、冊に `## 412.` が無かった (下書きを冊へ移す段を回していなかった)。
+    草案・ドシエ・参照の Check はどれも緑のままだった。向きは片方向 (主表 → 冊): 冊に在って主表に無い節は、採らなかった試作で正しい。
+    版を名指す形 (「N.M の冊」) はその版の冊の家族 (`ACD-N.M-*CLARITY-TRIAL*.md`) に当て、版を名指さない形 (「7 冊目の」「試作の冊」) は、
+    作業版と直前の版の家族に当てる (節の番号は版をまたいで続く)。範囲 (`§262〜§276`) と「・」の列も 1 つずつ開く。
+
+    >>> import tempfile
+    >>> from pathlib import Path
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     _ = (L / "ACD-9.7-CHANGELIST.md").write_text(MAIN_TABLE_HEAD + "\n|---|---|---|---|---|\n| 2.1 | x | 9.7 の冊 §412（発議 5） | 0 | 入った |\n"
+    ...                                                 "| 7.2 | y | 7 冊目の §262〜§264・§281 | −3 | 入った |\n| 9.9 | z | 理由だけ | 0 | 入った |\n\n表の外の 9.7 の冊 §999\n")
+    ...     _ = (L / "ACD-9.6-SEVENTH-CLARITY-TRIAL.md").write_text("## 262. a\n\n## 263. b\n\n## 281. c\n")
+    ...     _ = (L / "ACD-9.7-FIRST-CLARITY-TRIAL.md").write_text("## 292. d\n")
+    ...     a = named_sections_missing(L, "9.7")
+    ...     _ = (L / "ACD-9.7-FIRST-CLARITY-TRIAL.md").write_text("## 292. d\n\n## 412. e\n\n## 264. f\n")
+    ...     b = named_sections_missing(L, "9.7")
+    >>> a
+    (5, ['9.7 の冊 §412', '7 冊目の §264'])
+    >>> b
+    (5, [])
+    """
+    path = licenses / f"ACD-{version}-CHANGELIST.md"
+    if not path.exists():
+        return 0, []
+    text = path.read_text(encoding="utf-8")
+    at = text.find(MAIN_TABLE_HEAD)
+    if at < 0:
+        return 0, []
+    rows = [ln for ln in text[at:].split("\n\n", 1)[0].splitlines()[2:] if ln.startswith("|")]
+
+    def heads(ver: str) -> set[int]:
+        return {int(n) for f in licenses.glob(f"ACD-{ver}-*CLARITY-TRIAL*.md") for n in re.findall(r"(?m)^## (\d+)\. ", f.read_text(encoding="utf-8"))}
+
+    major, minor = version.split(".")
+    own = heads(version) | (heads(f"{major}.{int(minor) - 1}") if int(minor) > 0 else set())
+    named, miss = 0, []
+    for row in rows:
+        for m in NAMED_SECTION.finditer(row):
+            ver = re.match(r"(\d+\.\d+) の", m.group(1))
+            have = heads(ver.group(1)) if ver else own
+            for lo, hi in re.findall(r"§(\d+)(?:〜§?(\d+))?", m.group(2)):
+                for n in range(int(lo), int(hi or lo) + 1):
+                    named += 1
+                    if n not in have:
+                        miss.append(f"{m.group(1)} §{n}")
+    return named, miss
+
+
+def run_named_sections(check, draft) -> None:
+    """Check 468ap (ADVISORY): 作業版の CHANGELIST の主表が名指す試作の冊の節が、冊に見出しで在る (本文の依頼・2026-12-24)。"""
+    import tempfile
+    from pathlib import Path
+    with tempfile.TemporaryDirectory() as td:  # 自己対照: 冊に無い節を名指した主表で鳴り、在れば鳴らない (読み方が壊れて黙る形を止める)
+        tmp = Path(td)
+        (tmp / "ACD-9.7-CHANGELIST.md").write_text(MAIN_TABLE_HEAD + "\n|---|---|---|---|---|\n| 2.1 | x | 9.7 の冊 §412 | 0 | 入った |\n"
+                                                   "| 7.2 | y | 7 冊目の §262〜§263 | 0 | 入った |\n", encoding="utf-8")
+        (tmp / "ACD-9.6-SEVENTH-CLARITY-TRIAL.md").write_text("## 262. a\n\n## 263. b\n", encoding="utf-8")
+        (tmp / "ACD-9.7-FIRST-CLARITY-TRIAL.md").write_text("## 292. d\n", encoding="utf-8")
+        ctl = named_sections_missing(tmp, "9.7") == (3, ["9.7 の冊 §412"])
+        (tmp / "ACD-9.7-FIRST-CLARITY-TRIAL.md").write_text("## 412. e\n", encoding="utf-8")
+        ctl = ctl and named_sections_missing(tmp, "9.7") == (3, [])
+    version = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name).group(1)
+    named, miss = named_sections_missing(draft.parent, version)
+    check(
+        ctl and not miss,
+        f"Check 468ap: ACD-{version}-CHANGELIST.md の主表が名指す試作の冊の節 {named} 個は、どれも冊に見出しで在る",
+        ("Check 468ap (ADVISORY): 自己対照が通らない —— named_sections_missing の読み方が壊れた" if not ctl else
+         f"Check 468ap (ADVISORY): 主表が名指すのに、試作の冊に見出し (`## N. `) の無い節 {len(miss)} 個: {miss[:8]}。"
+         "下書きの節を冊へ移す段を回したか、番号を打ち間違えていないかを見る (冊に在って主表に無い節は、採らなかった試作なので鳴らさない)"),
+        blocking=False,
+    )
+
+
 def run_purpose(check, _flat468ab) -> None:
     """Check 468ak (ADVISORY): 献呈の目的を言い切る句が 1 つの条だけに在る (scan_draft_ambiguity の (x))。自己対照つき。"""
     from scan_draft_ambiguity import purpose_declarations
