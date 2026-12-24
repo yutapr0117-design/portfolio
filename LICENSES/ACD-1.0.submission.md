@@ -396,17 +396,16 @@ the checks before a formal submission. No completed first-person paragraph is su
 > is not to be sent. **The owner states their own part in their own words** (B14, gate 0 of
 > `REVISION-PROTOCOL.md`), and confirms before sending that each fact about them still holds.
 
-- **Provenance of the drafting.** The owner decided to have a licence of their own and said that it
-  should aim at external approval; they gave the goal and the top-level direction. They did not write a
-  legal specification, did not supply a list of legal requirements, and did not write any clause. An AI
-  agent generated the concrete legal design and the text and developed it further under the
-  owner's standing delegation. The name ACD-1.0, the generalised instrument, the submission
+- **Provenance of the drafting.** Another AI had told the owner that a custom licence was possible. The
+  owner then decided to have a licence of their own and said that it should aim at external approval; they
+  gave the goal and the top-level direction. They did not write a legal specification, did not supply a
+  list of legal requirements, and did not write any clause. An AI agent generated the concrete legal
+  design and the text and developed it further under the owner's standing delegation. The name ACD-1.0, the generalised instrument, the submission
   material and the review apparatus took shape during that delegated work, and the owner came to know
   their concrete state afterwards.
-- **What the owner has said about it, in their own words** (2026-09-14, quoted in
-  `ACD-1.0.against.md` #216): *"Another AI told me about custom licenses and the possibility of
-  creating one."* *"I then told the AI that I wanted my own license to aim for external approval."* …
-  *"I gave the goal, and the AI generated and developed the license"*.
+- **Where the owner's own account is.** In a message of 2026-09-14 whose sentences on this point are
+  quoted in `ACD-1.0.against.md` #216. The message was private correspondence and its text was
+  withdrawn from the files here, so the quotation cannot be checked against a file a reviewer can open.
 - **What the owner has read.** The recorded full reading is of ACD-1.0, before it was posted on
   2026-08-26. No full reading of ACD-1.4 by the owner is recorded here; whether there has been one is
   for the owner to state (§B.0, item 1). The record also says that the owner does not review the
