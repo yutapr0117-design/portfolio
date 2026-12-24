@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-PRACTITIONERS.md
 audience: a person who builds machine-learning systems, asked to read ACD's machine-learning clauses; the steward, when asking one
-last-updated: 2026-12-03
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (the successor draft) / LICENSES/ACD-1.4.txt (the latest fixed text, applied to this repository) / LICENSES/QUESTIONS-FOR-COUNSEL.md (the same page for a lawyer)
 ---
 
@@ -66,7 +66,10 @@ there a word that would cover them without reaching things that are not artefact
 other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. A physical product made from an
 output is left out on purpose, to avoid suggesting that manufacture is licensed merely because the design came from an output. The particular claim, the infringing feature and the Dedicator’s ownership or control must still be assessed (§§8.4–8.5).
 *"artefact"* was tried first and dropped for that reason. **What remains:** is there an artefact of
-processing in your work that is neither data nor an output?
+processing in your work that is neither data nor an output? For an agent, answer for each part: the
+model, the prompts and configuration, and any tool code that was generated. §1.3 names *"source code,
+object code, documentation, data, metadata"* separately, so say whether you would call generated code
+data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
