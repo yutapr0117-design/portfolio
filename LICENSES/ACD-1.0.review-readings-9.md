@@ -199,7 +199,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** PMP-SBsSL の結論（12-15 の時点で審査は始まったばかり）。Chestek 氏の「事業体の名」の規則の出典。Piana 氏の人格権の読みがイタリア法の外でも同じか（本人は *"where they exist"* と限る）。ACD の同意の重ねが審査で足りると読まれること。
 
-**反映**: 入口・提出の材料（CC0 との比べ —— REVIEWERS は既に `comparison.md` を指す。B.0 は CC0 の名だけで冊を指していなかったので、ドシエが PR 8984 で *Nearest approved licences* の行に冊を足した）/ なし（人格権は 2.6・2.7 と開示の一覧の LH-6 が既に持つ・名は当たらない）/ 議題 116 の材料（Chestek 氏の specificity —— 本文と統合へ）。
+**反映**: 入口・提出の材料（CC0 との比べ —— REVIEWERS は既に `comparison.md` を指す。B.0 は CC0 の名だけで冊を指していなかったので、ドシエが PR 8984 で *Nearest approved licences* の行に冊を足した）/ 人格権: `ACD-OSI-BOTTLENECKS-B8.md` の不利な側の表・`ACD-1.0.objection-map.md` の O12・想定問答 §12.1 の答えの注（§1.543・2026-12-25・Claude Duet。それまでは「2.6・2.7 と開示の一覧の LH-6 が既に持つ」として反映なしだったが、審査者が見る 3 面には無かった）/ なし（名は当たらない）/ 議題 116 の材料（Chestek 氏の specificity —— 本文と統合へ）。
 
 ## 1.544 決める側の未引用の通（census の順位表・点 ≥ 5 の 39 通）—— Chestek 氏（2026-06）の「holder とは何か」は ACD の *hold* に当たる。Behlendorf 氏（2002）は Apache 2.0 の起草中に、寄与者の特許の許諾が後の派生物へ広がる懸念を書いた（1.6 草案 2.3 の時点の限りの理由）。Rosen 氏（2007）は公有の献呈より「承認済みライセンス + 条件の放棄」を勧めた（B10 の逆側）（2026-12-17）
 

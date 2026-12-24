@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -33,7 +33,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 > This is the section where I would most welcome correction, and I have flagged
 > it as unreviewed by counsel.
 
-*(Dossier note, 2026-12-19 — not part of the answer above.)* On `license-review` (2026-12-18, PMP-SBsSL 1.1) Shuji Sado wrote that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
+*(Dossier note, 2026-12-19; extended 2026-12-25 — not part of the answer above.)* The question came up on `license-review` in December 2026, on another no-attribution licence with a moral-rights clause (PMP-SBsSL 1.1). Carlo Piana, writing in a personal capacity and as a practitioner of Italian law, said that moral rights, where they exist, are as far as he can tell all non-waivable, and called this [*"one of the stumbling points of all PD dedication deeds"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251) (2026-12-15). That lands on §12.1; ACD-1.4 does not rest on §12.1 alone, because §12.2 is given *"whether or not Section 12.1 has effect there"*. Pamela Chestek then asked [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) (2026-12-17). On 2026-12-18 Shuji Sado replied that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
 
 **Q. §12.4 が遺族・遺言執行者まで拘束すると言うのは無理では。**
 

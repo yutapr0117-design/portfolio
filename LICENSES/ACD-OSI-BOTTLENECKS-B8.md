@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B8.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-25
 reachable-via: ACD-OSI-BOTTLENECKS.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical・切り出し元)
 ---
@@ -15,13 +15,16 @@ B8 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 **この項目が難しいのは、賛否が割れているからではなく、賛否が同じ条項の別の面を見ているからである。**
 
-**不利な側（3 件・いずれも一次資料）**
+**不利な側（4 件・いずれも一次資料）**
 
 | 発言 | どこに当たるか |
 |---|---|
 | Carlo Piana 氏 *"these are **not licensable**, so anything the license says one way or the other, nothing changes"*（`license-review` 2023-11・#104）| **§12.1（放棄）に当たる。** ただし §12.2（不行使の合意）は**約束**であって許諾ではないので、同じ反論では倒れない（1.0〜1.3 の §12.2。1.4 の §12.2 は約束に同意を足した —— 同意も許諾ではなく、侵害の成否を消す方向に働く） |
 | Pamela Chestek 氏が、ある提出（Linkumori）が最初に掲げた目的（Web での帰属表示）から人格権・二次ライセンスの条へ広がったことを [*"substantial mission creep"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L33-L36) と名指し（`license-discuss` 2026-06-23・#6）| **人格権の条を持つこと自体を一般に退けた文ではない**（2026-12-04 に写しに当てて直した。旧文は「人格権まで手を伸ばすのは範囲外だ、という筋・§12 全体に当たる」）—— 指したのは、提出者の言った目的から条が広がること。ACD は 1.0 から人格権の放棄と約束を持つので、§12 全体にそのまま当たるとは読めない。**当たるのは、1.5 が人格の約束を Result と間接の受け手へ広げた所（1.5 の 2.5(d)・1.8・7.2(c)）の型** —— 目的の内か外かを審査者が問う。同じ通は [*"It is now 3888 words, longer than the GPLv3. It is excessively wordy and proscriptive. These qualities mean that no one other than you will ever use this license"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L38) と長さと採用の見込み（B3・B2）に、[*"Please do not ask for review until you have finalized your work."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L26) と改訂の続く提出にも当たる |
+| Carlo Piana 氏 [*"This is one of the stumbling points of all PD dedication deeds."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251)（`license-review` 2026-12-15・PMP-SBsSL 1.1・個人の資格と自分で書く・§1.543。人格権は在る所ではどこでも放棄も譲渡もできない、と書いた直後の文。イタリア法の実務家として述べ、同じ通で「ソフトウェアに人格権は無いというのが自分の見方だが、広く受け入れられてはいない」とも書く）| **§12.1（放棄）に当たり、献呈という型を名指す**ので、上の 2023-11 の文より ACD に近い。答えは §12.2（不行使の約束と同意・§12.1 が効くかに依らず全法域で与える）。**答えにならない所**: 同氏は帰属を許諾の条件として書くべきだとも言う。ACD は条件を置かないので、その道は取れない |
 | **法域による非対称**（#118・2026-09-09 に自分で発見）| **§12.5 に当たる。** 虚偽の帰属に対抗する利益は、放棄が有効な法域では放棄され、**放棄不能な法域でだけ残る** ——「一貫していない」と読まれうる（1.0 の §12.5 は約束だけを §11.3 の外に置いた。1.4 の §12.5 は放棄・約束・同意のどれもが §11.3 の行為に及ばないとし、利益は 3 つを通して残る —— この非対称は 1.4 で閉じた） |
+
+**2026-12-25 追記 —— 有利な側に、委員の問いが 1 つ在る。** Chestek 氏は 2026-12-17（PMP-SBsSL 1.1）に、Piana 氏と Sado 氏の「放棄できない」を受けて [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) と書き、放棄できない国でその条が害になるのかも問うた（§1.557）。§12 の形（できる所では放棄・どこでも約束と同意）が問われている形である。**逆側**: 問いであって意見ではない。Sado 氏の 12-18 の答えは害を見ないとしたが、日本の同意は *particular uses* についてだと書いた（§1.559）。審査の帰結は記録に無い。
 
 **有利な側（1 件・そして重い）**
 
