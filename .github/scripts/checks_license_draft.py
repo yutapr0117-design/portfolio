@@ -126,6 +126,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        1.6 草案の §2.6 *combination with other material and model training* にも 1 件ある。凍結版 1.0〜1.5 は 0 件。直さないと決めた
        当たりは _lib_draft_advisory_checks.LIST_TAIL_REASONS に理由を書き、直したら消す（消し忘れも鳴る）。審査の場でも列の区切りの
        読みは論点になった（CAL 2019・OpenMDW 2026 の McCoy Smith 氏・表の上の注）。議題 151 で 5 / 0 / 0。 (ADVISORY)
+       **468ap は、作業版の CHANGELIST の主表が「…の冊 §N」と名指す試作の節が、冊に見出し（`## N. `）で在ることを見る**（本文の依頼・
+       2026-12-24）—— 本文の予行で、主表が「1.7 の冊 §412」と名指すのに冊に `## 412.` が無く、どの Check も緑のままだった。向きは
+       片方向（主表 → 冊）。いまの 1.6 の主表は 25 個を名指し、全部在る。 (ADVISORY)
 """
 import json
 import re
@@ -360,6 +363,7 @@ def run(ctx):
         _adv468.run_review_shift(check, _dr468)  # 468am (ADVISORY・2026-12-13・本文の頼み・#8826 の 1 つずれ)
         _adv468.run_mixed_coordination(check, _flat468ab)  # 468an (ADVISORY・2026-12-17・議題 125・issue 9004)
         _adv468.run_list_tail(check, _flat468ab)  # 468ao (ADVISORY・2026-12-23・議題 125 の週次・型 (v))
+        _adv468.run_named_sections(check, _dr468)  # 468ap (ADVISORY・2026-12-25・本文の依頼: 主表が名指す冊の節)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ
