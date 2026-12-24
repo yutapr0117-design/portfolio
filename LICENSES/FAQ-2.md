@@ -127,7 +127,7 @@ Maine の例は、主に個人・家族・家庭用に使用・購入される�
 縮めずに条項ごと外す所では、免責が全体として働かないことがありうる。** 旧文は「§14.2 により条項全体が倒れるのではなく、
 その責任だけが法の認める範囲に戻る」と言い切り、この場合を落としていた。
 
-- **ドイツ（ACD が約款と読まれた場合）**: BGB 306 条 2 項は、無効な約款の条項の代わりを法律の規定に求める（[写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)）。§14 が落ちれば、責任は法律の規定で決まる。贈与と読まれれば、521 条が故意と重過失に限る余地がある。
+- **ドイツ（ACD が約款と読まれた場合）**: BGB 306 条 2 項は、無効な約款の条項の代わりを法律の規定に求める（[写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)）。§14 が落ちれば、責任は法律の規定で決まる。贈与と読まれれば、521 条（贈与者は *"nur Vorsatz und grobe Fahrlässigkeit"* だけを負う —— [写し](rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt#L36)・byte の写しではなく、取得の道具がモデルを通して返した字）が故意と重過失に限る余地がある。一方的な公開の許諾が贈与に当たるかは、法律家への問いである（`QUESTIONS-FOR-COUNSEL.md` の問い 9）。
 - **日本（事業者が消費者に向けて適用し、消費者契約に当たる場合）**: 消費者契約法 8 条 3 項は、一部免除の条項のうち *「重大な過失を除く過失による行為にのみ適用されることを明らかにしていないもの」* を無効とする（[写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)）。§14.1 は故意・重過失を名指して外すが、「適用法が排除を認めない場合に」という条件が付くので、明らかにしていないと読まれる余地が残る。事業の外で適用する個人には、この法律は当たらない（2 条 2 項・3 項）。
 - **OSI のリストでの指摘**: Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として *"the clause isn't effective in the same way in some countries and would instead be ignored altogether, leading to liability for everything"* と書いた（[写し](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L61-L63)）。
 
