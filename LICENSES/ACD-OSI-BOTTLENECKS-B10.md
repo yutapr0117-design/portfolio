@@ -215,6 +215,10 @@ Chestek 氏（委員長・2024-05-01・OSI の Discourse・Apple のサンプル
 
 **物差しの語（OSI の審査手順の頁の目的・`review-readings-13.md` §1.590・採掘）**: いまの頁（Last modified 2024-03-13）は、目的の 1 つに [*"Discourage duplicative and poorly written licenses and those with unexpected requirements"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) を挙げる。旧い頁（OSI のサイトの archive・2023-03 の写し）の同じ目的は [*"Discourage vanity and duplicative Licenses"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L28-L28) で、「予期しない要件」の語を持たなかった。審査者は、モデルと出力に及ぶ ACD の射程を、この語で量りうる。**有利**: ACD は受け取る人に要件を課さない。ACD-1.4 §2.6 の識別の約束も、Dedicator を縛り *"imposes nothing upon You"* と書く。**逆側**: この語が ACD に向けられた記録は無い。これは物差しの指摘で、当たるかの判定ではない（§1.590 の逆側 5）。また、「要件」を受け取る人の義務に限らずに読み、許諾の届く範囲の広さや、Dedicator の約束（識別・特許）を「予期しない」と量る審査者もありうる。
 
+### 2026-12-24 —— OSI は 2021 年に、慣れたライセンスが新しい状況に合わないことがあると書き、特別目的のライセンスを承認した（`ACD-1.0.review-readings-14.md` §1.599・採掘・両側）
+
+当時の委員長の Chestek 氏の名で出た告知（2021-02-25）は [*"The OSI has seen that the familiar Open Source licenses are not always well-suited for these new situations. But license stewards have stepped up, submitting several new licenses for more expansive uses."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L18-L18) と書き、結びに [*"ultimately approving some new special purpose licenses"*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L18-L18) と書いた。B10 の問い（新しいライセンスを承認するだけの gap が在るか）に、OSI 自身が「在りうる」と答えた例である。**逆側（同じ重さ）**: 承認の後に書かれた説明である。CAL は版を重ねて承認され、CERN は組織の steward で、告知の時点で使う project が在った。ACD にはどちらも無い（B1・B2）。「新しい状況」を言えば承認される、という前例ではない。同じ記事は [*"The CAL and CERN OHL licenses are special-purpose, and the OSI does not recommend their use outside the fields for which they were designed."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L26-L26) とも書く —— 承認と推奨は別である。
+
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
 **§6 が扱う問いは仮想ではない。** ハンブルク上級地方裁判所 第 5 民事部は 2025-12-10 に
