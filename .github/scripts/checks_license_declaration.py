@@ -663,7 +663,7 @@ def run(ctx):
             if not _ptr444l:
                 _bad444.append(f"444l: {_spdx444} を確定した日が草案の pointer から読めない")
             else:
-                for _f444l in ("README.md", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt", "robots.txt", "sitemap.xml"):
+                for _f444l in ("README.md", "llms.txt", "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt", "robots.txt", "sitemap.xml", "REUSE.toml"):  # REUSE は 2026-12-24 から
                     for _l444l in (ROOT / _f444l).read_text(encoding="utf-8").splitlines():
                         if _spdx444 in _l444l:
                             _bad444 += [f"444l: {_f444l} が {_spdx444} の隣で {_d or _e} と述べる / 確定は {_ptr444l.group(1)}"
@@ -758,7 +758,10 @@ def run(ctx):
                     if re.search(r"(?i)\bnot\s*$", _p444m[_st:_m444m.start()].replace("*", "").rstrip() + " ") or \
                             re.search(r"(?i)\bnot\b[^.]{0,12}$", _p444m[_st:_m444m.start()].replace("*", "")):
                         continue  # 否定文 ("is **not** applied to this repository") は主張ではない
-                    if _m444m.group(0).startswith("適用") and "このリポジトリ" not in _sent:
+                    # 「適用中の版 [`ACD-1.4.txt`]」「適用中の ACD-1.4 の」は版を直に名指すので、「このリポジトリ」が無くても主張と読む
+                    #   (2026-12-24・Claude Duet: README の目的別の表の先頭と読み順が、1.5 の適用の後も 20 日 1.4 を名指して緑だった)
+                    _direct444m = re.match(r"適用中の(?:版)?[ \[`*]*ACD-\d", _p444m[_m444m.start():])
+                    if _m444m.group(0).startswith("適用") and "このリポジトリ" not in _sent and not _direct444m:
                         continue  # 日本語は「このリポジトリ」の文だけを主張と読む (FAQ の「全貢献者が適用している」は別の意味)
                     _hit444m = min((_i for _i in _id444m.finditer(_p444m) if _st <= _i.start() < _en),
                                    key=lambda _i: abs(_i.start() - _m444m.start()), default=None)
