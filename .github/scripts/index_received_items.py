@@ -18,6 +18,7 @@ CI は gh の認証を持たないので、CI が回すのは `--self-test` (分
   python3 .github/scripts/index_received_items.py --fetch <dir>              # prs.json と issues.json を取る (約 1 分)
   python3 .github/scripts/index_received_items.py <dir>                      # 波ごとの表 (markdown) と漏れを出す
   python3 .github/scripts/index_received_items.py <dir> --items <out.tsv>    # 1 件ずつの一覧 (番号・種類・波・状態) も書く
+  python3 .github/scripts/index_received_items.py --destinations <dir> <波の名の一部> [...]   # merge されずに閉じた PR の行き先の表 (網・Mac だけ)
   python3 .github/scripts/index_received_items.py --self-test
 """
 from __future__ import annotations
@@ -180,6 +181,80 @@ def table(waves: dict[str, dict]) -> str:
     return "\n".join(rows)
 
 
+# merge されずに閉じた PR の、閉じたときの最後のコメントの字の型 (順に当て、最初に合った型)。「merge されなかった = 採られなかった」ではない
+#   (ドシエの指摘・2026-12-24): 束で受けた・台帳の行に取り込んだ・議題へ送った、を閉じのコメントが書いている
+DESTINATIONS: list[tuple[str, str]] = [
+    # 狭い型を先に当てる: 「台帳の行に取り込んだ」は「取り込んだ」の字も持つので、台帳を main より前に置く (doctest が順の偏りを見つけた)
+    ("台帳・冊の行に取り込んだ", r"台帳|行に取り込|出所の番号|LH-\d+"),
+    ("束か別の PR で main に入った", r"採ったので|束|に入りました|に入った|で main に|cherry-pick|載せ直し|取り込みました|取り込んだ|取り込み、|引き取|merge された|に載せた"
+                                     r"|landed on main|[Cc]losed in favou?r of #|[Ss]uperseded|relanded|adopted there"),
+    ("材料として受けた", r"材料として"),
+    ("隙でない・既に在る", r"隙でない|既に在|既に同じ|もう在|重複|同じ形|already"),
+    ("採らない (理由つき)", r"採らない|採りません|退け|見送"),
+    ("issue・議題へ送った", r"議題 \d+|issue \d+|#\d+ で"),
+]
+
+
+def destination(comment: str) -> str:
+    """閉じのコメントの字から、行き先の型。字の当てであって、読んだ結果ではない。
+
+    >>> destination("採掘の束 PR 6567 で main に入りました。"), destination("台帳の LH-93 の出所の欄に取り込んだ")
+    ('束か別の PR で main に入った', '台帳・冊の行に取り込んだ')
+    >>> destination("Closed in favour of #4520 (the body-text owner's decision)"), destination("隙でない・2.5(a)")
+    ('束か別の PR で main に入った', '隙でない・既に在る')
+    >>> destination(""), destination("Thanks.")
+    ('コメントなし', '型に当たらない')
+    """
+    for name, pattern in DESTINATIONS:
+        if re.search(pattern, comment):
+            return name
+    return "型に当たらない" if comment.strip() else "コメントなし"
+
+
+def last_comments(numbers: list[int], cache: dict[int, str]) -> dict[int, str]:
+    """PR の最後のコメントを gh の GraphQL で 40 本ずつ取る (cache に在る番号は取らない)。網が要る。"""
+    need = sorted(n for n in numbers if n not in cache)
+    owner, name = REPO.split("/")
+    for i in range(0, len(need), 40):
+        chunk = need[i:i + 40]
+        fields = " ".join(f"p{n}: pullRequest(number: {n}) {{ comments(last: 1) {{ nodes {{ body }} }} }}" for n in chunk)
+        cp = subprocess.run(["gh", "api", "graphql", "-f", f'query=query {{ repository(owner: "{owner}", name: "{name}") {{ {fields} }} }}'],
+                            capture_output=True, text=True)
+        if cp.returncode != 0:
+            raise SystemExit(f"STOP: gh が落ちた: {cp.stderr.strip()[:200]}")
+        data = json.loads(cp.stdout)["data"]["repository"]
+        for n in chunk:
+            nodes = (data.get(f"p{n}") or {}).get("comments", {}).get("nodes", [])
+            cache[n] = nodes[0]["body"] if nodes else ""
+    return cache
+
+
+def destinations_table(src: Path, wanted: list[str]) -> str:
+    """名に wanted のどれかを含む波の、merge されずに閉じた PR を、最後のコメントの型で数えた表。コメントは <src>/last-comments.json に置く。"""
+    prs = json.loads((src / "prs.json").read_text(encoding="utf-8"))
+    cache_path = src / "last-comments.json"
+    cache = {int(k): v for k, v in json.loads(cache_path.read_text(encoding="utf-8")).items()} if cache_path.exists() else {}
+    by_wave: dict[str, list[int]] = {}
+    for p in prs:
+        wave = wave_of("pr", p.get("headRefName", ""), p.get("title", ""))
+        if p["state"] == "CLOSED" and any(w in wave for w in wanted):
+            by_wave.setdefault(wave, []).append(p["number"])
+    last_comments([n for ns in by_wave.values() for n in ns], cache)
+    cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    cols = [name for name, _p in DESTINATIONS] + ["型に当たらない", "コメントなし"]
+    rows = ["| 波 | 閉じた PR | " + " | ".join(cols) + " |", "| :-- | --: | " + " | ".join("--:" for _c in cols) + " |"]
+    total = dict.fromkeys(cols, 0)
+    for wave, ns in by_wave.items():
+        count = {c: 0 for c in cols}
+        for n in ns:
+            count[destination(cache[n])] += 1
+        for c in cols:
+            total[c] += count[c]
+        rows.append(f"| {wave} | {len(ns)} | " + " | ".join(str(count[c]) for c in cols) + " |")
+    rows.append(f"| **計** | {sum(len(ns) for ns in by_wave.values())} | " + " | ".join(str(total[c]) for c in cols) + " |")
+    return "\n".join(rows)
+
+
 def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in argv):
         print(__doc__)
@@ -199,6 +274,9 @@ def main(argv: list[str]) -> int:
                 return 1
             (out / ("prs.json" if kind == "pr" else "issues.json")).write_text(cp.stdout, encoding="utf-8")
             print(f"{kind}: {len(json.loads(cp.stdout))} 件")
+        return 0
+    if len(argv) >= 3 and argv[0] == "--destinations":
+        print(destinations_table(Path(argv[1]), argv[2:]))
         return 0
     items_out = None
     if "--items" in argv:
