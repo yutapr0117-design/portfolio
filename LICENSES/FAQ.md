@@ -507,9 +507,14 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 
 ### B3. SPDX にはいつ出すのか
 
-**実使用が増えてから。** SPDX は「相当程度の実使用」を求めるが、現在の使用実績は本リポジトリ
-1 件である。**満たしていないものを出さない**という判断であって、順序の都合ではない。
-2026-10-27 に改められた SPDX の収録指針は、起草者だけ・個人のプロジェクトだけの利用を実使用に含めないと明記した（1 件または少数の重要なプロジェクトでの利用は数える・写しは `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt`）。一方、OSI が承認したライセンスは SPDX の審査を経ずに収録される（fast-track）。理由と逆側は `READY-TO-SUBMIT.md` の SPDX の段。
+**OSI が 1 つの版を承認したとき、または起草者以外の実使用が示せるようになったとき。** 2026-10-27 に改められた SPDX の収録指針は、起草者だけ・個人のプロジェクトだけの利用を実使用に含めない（[写しの 56 行](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56)）。ACD のどの版も、適用したのは steward 自身のこのリポジトリだけなので、いまは満たさない。**足りないのは件数ではなく、誰が使っているかである** —— 1 件または少数の重要なプロジェクトでの利用は数えられる。一方、OSI が承認したライセンスは SPDX の審査を経ずに収録される（fast-track・[30 行](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L30-L30)）。OSI が承認しなければ、ほかのライセンスと同じ指針で見られる（31 行）。
+
+> **English:** When OSI approves a version, or when someone other than its drafter uses ACD in earnest.
+> SPDX's guidelines (rewritten in October 2026) do not count a licence used only by its drafter, and
+> the only project we know of that has applied any version of ACD is the steward's own. SPDX lists an OSI-approved
+> licence without applying those guidelines.
+
+理由と逆側は `READY-TO-SUBMIT.md` の SPDX の段。
 
 ### B4. 次の版はいつ作るのか
 
