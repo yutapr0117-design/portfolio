@@ -114,3 +114,5 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 ### 2026-12-24 —— B15 に足した材料（§1.598・ドシエ・両側）
 
 **弱い材料（`ACD-1.0.review-readings-13.md` §1.598）**: 後に承認された OSL の最初の提出文（Lawrence Rosen 氏・2002-07-28・役の署名なし）は、特徴の 1 つ目に [*"This license applies to any original work of authorship"*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L28-L28) を挙げ、ソフトウェア・文書・音楽・美術を並べた。ソフトウェアに限らない対象を名指すことは、2002 年の提出では妨げにならなかった。**逆側**: 「任意の著作物」は提出者が挙げた特徴で、OSI がそれを量って承認した記録は、読んだ帯には無い。B15 のいまの論点はモデルとデータで、音楽や美術ではない。2002 年の手順の下の記録である。
+
+**2026-12-24 に足した —— 「OSD に合えば承認」は、理事会が再確認しなかった立場である（`ACD-1.0.review-readings-14.md` §1.606・採掘）。** 2007-07-11 の動議（OSD への適合だけで審査するという立場の再確認）は通らず、翌月の議題は [*"Discussion about the inherent tension between approval of all licenses that match the OSD and desire to reduce overall number of licenses."*](rounds/2026-12-24-osi-board-minutes-2007-08-08-snapshot.txt#L47-L47) を論じた。B15（OSD がソフトウェアの外の対象にどう当たるか）で ACD が「OSD の各条に合う」と示しても、それだけで承認が決まるとは、この記録からは言えない。**逆側**: 2007 年の記録で、いまの手順は理由書を出す形である。否決の後に別の基準が採られた記録は、読んだ頁には無い。
