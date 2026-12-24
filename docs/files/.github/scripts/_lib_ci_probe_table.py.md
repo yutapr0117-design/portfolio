@@ -42,3 +42,4 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 - 2026-12-23（機械層・議題 152）: 表に `_lib_census_small.py --self-test`（doctest 8 例）を足した。
 - 2026-12-24（機械層）: 表に `record_small_reads.py --self-test`（doctest 5 例）を足した。
 - 2026-12-24（機械層・議題 157）: 表に `index_received_items.py --self-test`（分け方の doctest 9 例）を足した。
+- 2026-12-24（機械層）: 表に `_lib_snapshot_forms.py --self-test`（doctest 5 例）を足した。

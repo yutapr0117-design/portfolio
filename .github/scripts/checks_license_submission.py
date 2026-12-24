@@ -103,6 +103,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        承認されるべき理由の先頭に置いた出典なので、語を読みやすく動かすと審査者が最初に確かめて落ちる。
        床は異なる引用の数で 6 (2026-12-23・出現の数は重複の書き方で動くので物差しにしない)。
        **(472q・2026-11-24・議題 25)** 提出側の面の frontmatter が、条番号の版 (`clause-numbers`) を提出対象と同じと名乗る。
+       **(472r・2026-12-24・ADVISORY・本体は checks_license_entry.py)** 入口の面の引用のうち、モデルを通した片 (写しの頭の Form が
+       *through a model*) にしか当たらないものを数え、上限 (`_lib_snapshot_forms.MODEL_ONLY_CEILING`) を越えたら知らせる。
        2026-12-23 (議題 146): 面に FAQ・FAQ-2・EXAMPLES・objection-map-reasoning を足し、`clause-numbers-role: record` の冊は宣言した凍結版で 472 / 472q を照らす。
        **(472m / 472n / 472o・2026-11-07)** 入口の表の語数 / 入口の引用 / 送る本文が述べる版 (`checks_license_references.py`)。
        **(472k・2026-11-06)** `objection-map.md` が引く §2〜§16 の条が提出対象に在ること。472 はどれかの版に在る番号しか

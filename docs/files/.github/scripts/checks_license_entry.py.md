@@ -62,3 +62,4 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 - 2026-12-23（機械層・統合の依頼 (A)）: 472l の床を、引用の出現の数（≥ 8）から、正規化した異なる引用の数（≥ 6）へ替えた。出現の数は同じ文を 2 度書くと増え、重複を消すと減るので、被覆の物差しにならない（REVIEWERS-RECORD と材料表が同じ 2 文を引き、材料表の中でも 1 文が 2 度 —— 出現 9・異なる 6）。床の由来は、導入（ade84176e）の 3 から e6534db25 で 8 へ。いまの main は 6 で緑。mutation 1 本（REVIEWERS-RECORD の固有の 1 文の引用の印を外す）は、新しい床では RED、旧い床では 8 ≥ 8 で黙って通った。
 
 - 2026-12-23（採掘の指摘）: 自己検査の引用の照合の覚え（`present_once`）は、blob が `loaded`（`load_sources` の覚え）の持つものに限って覚え、ほかは本物の `present` へ渡す。鍵の `id(blob)` が使い回されないのは、blob が `loaded` に残るからである。一時の blob（`at_provenance` の `present(quote, norm(r.stdout))` など）は、解放の後に同じ id を次の文字列が取りうる。いまはその道が自己検査を通らないので、出力は旧と byte で同じ。将来の罠を閉じる直し。
+- 2026-12-24（機械層）: Check 472r（ADVISORY）—— 入口の面の引用のうち、モデルを通した片にしか当たらないものを数え、上限（24）を越えたら知らせる。本体は `_lib_snapshot_forms.py`。
