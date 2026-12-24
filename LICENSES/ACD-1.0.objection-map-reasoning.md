@@ -116,7 +116,7 @@ Two other phrases do a different job and are not counted: Section 4.2 (*"So far 
 
 ### O72
 
-**Lands in part.** No law gives a separate right in training; ACD-1.4 §6.1 names Computational Use because, where no text-and-data-mining exception applies, training involves reproduction and extraction that copyright and database rights reach. Naming it can still be read as implying that a separate permission is needed, and the answer belongs in the clause-by-clause notes and the FAQ rather than in the licence; the answer is now in the row for Section 2.2 of [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) (in Japanese)
+**Lands in part.** No law gives a separate right in training; ACD-1.4 §6.1 names Computational Use because, where no text-and-data-mining exception applies, training involves reproduction and extraction that copyright and database rights reach. Naming it can still be read as implying that a separate permission is needed, and the answer belongs in the clause-by-clause notes and the FAQ rather than in the licence; the answer for ACD-1.4 is in English in [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), and in short in FAQ A8 (both added 2026-12-24; until then it stood only in Japanese, in the row for Section 2.2 of [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md))
 
 ### O87
 

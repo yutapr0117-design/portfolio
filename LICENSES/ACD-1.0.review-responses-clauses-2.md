@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -127,6 +127,38 @@ of copyright** or words of the same purport **that such person knows to be false
 > that choice.
 
 **なぜこう答えるか**: 本文はどちらの前提も述べないように書いてある。それでも、明示の許可が集まると規範に見える、という同氏の懸念は、条文の外の問題で本文には答えられない。§6 を明示にした理由（自動の読み手、DSM 指令 4 条 3 項の留保の問い）と、その理由の代償をこの警告として同じ場所に置く（`review-responses.md` A4、`against.md` #132・#133）。portfolio-aa が審査者の問いを当てて残った 1 件である。
+
+**Q. 学習に別の許しが要るのは、どの知的財産の制度の下か。学習を名指すことは、許しが要ると言うことにならないか。（2026-12-24 追加・`objection-map.md` O72・`against-2.md` #360）**
+
+問いの元は McCoy Smith 氏（委員長・2026-01〜）が 2026-12-07 に、別の提出（AIDL-1.0）の「学習の利用には明示の許しが要る」という説明へ向けた一文である —— [*"Under what intellectual property regime is a separate permission needed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L83-L83)。
+
+> **English (ACD-1.4):**
+>
+> ACD does not say that training needs a permission, and we know of no law that gives a separate
+> right called "training". What some laws give is a right over acts that training can involve:
+> making copies (in the United States, 17 U.S.C. 106, which is subject to sections 107 through 122,
+> fair use among them), and extraction from a protected database (in the EU). Whether those acts are
+> excused differs from law to law. Article 4 of Directive (EU) 2019/790 excuses them for text and data
+> mining, on condition that the rightsholder has not expressly reserved the use. Japan's Copyright Act
+> Article 30-4 excuses use for information analysis, unless it would unreasonably prejudice the
+> copyright owner's interests. Section 29A of the United Kingdom's 1988 Act excuses it only for
+> non-commercial research.
+>
+> Where the law already lets You train on the Work, You need nothing from ACD, and ACD takes nothing
+> away: Section 10.1 puts no restriction on You in respect of the Work. Where the law would ask for a
+> permission, Section 4.1 already gives it for any purpose, and Section 6.1 says so in words. Section
+> 6.5 admits this: Section 6 "states expressly what Sections 3 to 5 and 8 would in any event permit".
+> The Preamble gives the reason for saying it: "silence is not refusal, but neither is it permission
+> that an automated system can rely on".
+>
+> One part does not depend on this question. An exception to copyright or database rights is not a
+> patent licence, so the grant in Section 8.4 does work that no text-and-data-mining exception does.
+>
+> The cost stays. A reader can still take an express permission as a sign that one is needed, and the
+> text cannot prevent that. If it becomes settled that no permission is needed anywhere, what Section 6
+> adds is only clarity, and that weakens this part of the gap we claim.
+
+**なぜこう答えるか**: 問いは「どの制度の下で」と聞いているので、制度の名と条で答え、「許しが要る」とは言わない。条文の語は写しに当てた（`rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`・`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`・`rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`・`rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt`）。米国の fair use が学習に当たるかの判決は写しが無いので、当たるとも当たらないとも書かない。学習の写しは侵害でないという善意の議論が在ることは `against.md` #132 が記録している。**逆側**: 最後の段は、我々の gap の一部が法の動きで縮みうることを自分から述べる。氏の問いは別の提出への問いで、ACD への発言ではない。
 
 **Q. §13 / §14 は Dedicator の側にしか利益が無い。公表されている新規ライセンスの基準は「licensor を構造的に優位に置く条項を持たない」と述べているが、これは当たらないのか。（2026-09-27 追加）**
 
