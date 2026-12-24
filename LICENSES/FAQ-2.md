@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-04 から ACD-1.5 を適用し、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -105,7 +105,7 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 
 | 法域 | 制限されうる部分 |
 |---|---|
-| 日本 | 消費者契約法 8 条は、事業者の債務不履行・不法行為による損害賠償責任を**全部免除する**条項を無効とする（一部免除は故意・重過失で無効）。**ただし前提として「消費者契約」＝事業者と消費者の契約である必要がある** |
+| 日本 | 消費者契約法 8 条は、事業者の債務不履行・不法行為による損害賠償責任を**全部免除する**条項を無効とする（一部免除は故意・重過失で無効。3 項は、軽過失にだけ当たると明らかにしていない一部免除も無効とする —— 下の「Dedicator にとっての帰結」）。**ただし前提として「消費者契約」＝事業者と消費者の契約である必要がある** |
 | EU | 不公正条項指令（93/13/EEC）が消費者契約の不当条項を拘束力なしとする。人身損害の責任排除は多くの国で無効 |
 | ドイツ | BGB §309（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`） が約款による責任排除を強く制限し、故意・重過失は免責できない |
 | 米国 | UCC は州ごとに制定され、"AS IS" の語があっても黙示保証自体を排除できない取引がある。例えば [Maine の制定法 11 M.R.S. §2-316(5)](https://legislature.maine.gov/statutes/11/title11sec2-316.html) は、消費者向け物品・サービスの売買について、商品性・特定目的適合性の黙示保証とその救済の排除・変更を認めない。州差は consequential damages の制限だけではない |
@@ -121,9 +121,21 @@ Maine の例は、主に個人・家族・家庭用に使用・購入される�
 無保証条項や免責が効かない範囲では、適用法が認める保証・責任・救済が残りうる。重要な
 用途では自分でも検証することが有用だが、それは残る法的保護を放棄することではない。
 
-**逆に、Dedicator にとっての帰結。** 一部の法域で免責が制限されても、§14.2 により条項全体が
-倒れるのではなく、その責任だけが法の認める範囲に戻る。これは §15 の可分性（severability）と
-同じ考え方で、**一部が効かない法域でも、その条項は最小限に改められるか、その法域でだけ切り離され、残りは効き続ける**ように組んである（§15.2）。
+**逆に、Dedicator にとっての帰結（2026-12-24 訂正）。** §14.2 と §15.2 は、免責の一部が法に反しても残りが
+効き続けるように**書いてある** —— §14.2 は排除できない責任を法の許す限度まで縮め、§15.2 は無効な条項を最小限に
+改めるか、その法域でだけ切り離す。**ただし、無効な条項を縮めて残すかどうかを決めるのは法域の法で、本文ではない。
+縮めずに条項ごと外す所では、免責が全体として働かないことがありうる。** 旧文は「§14.2 により条項全体が倒れるのではなく、
+その責任だけが法の認める範囲に戻る」と言い切り、この場合を落としていた。
+
+- **ドイツ（ACD が約款と読まれた場合）**: BGB 306 条 2 項は、無効な約款の条項の代わりを法律の規定に求める（[写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)）。§14 が落ちれば、責任は法律の規定で決まる。贈与と読まれれば、521 条が故意と重過失に限る余地がある。
+- **日本（事業者が消費者に向けて適用し、消費者契約に当たる場合）**: 消費者契約法 8 条 3 項は、一部免除の条項のうち *「重大な過失を除く過失による行為にのみ適用されることを明らかにしていないもの」* を無効とする（[写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)）。§14.1 は故意・重過失を名指して外すが、「適用法が排除を認めない場合に」という条件が付くので、明らかにしていないと読まれる余地が残る。事業の外で適用する個人には、この法律は当たらない（2 条 2 項・3 項）。
+- **OSI のリストでの指摘**: Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として *"the clause isn't effective in the same way in some countries and would instead be ignored altogether, leading to liability for everything"* と書いた（[写し](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L61-L63)）。
+
+**変わらないもの**: §4・§8 の許しは §14 に依存しないので、免責が落ちても受領者の自由は減らない。負担は Dedicator に寄る。
+**小さくしてある分**: 1.4 の §14.1 は故意・重過失・死亡・人身傷害を名指して外すので、裸の「法の許す限り」だけの条項より
+耐えると我々は読む（1.0〜1.3 には無い）。1.6 草案の 8.2(a) は、この種の責任を条件なしに外している。
+**確立していないこと**: ACD が約款や消費者契約に当たるか、どの法域で §14 のどこまでが残るか。法律家は読んでいない
+（[`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) の問い 9・[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3）。事業として適用する人は、ここを自国の法律家に確かめる。
 
 **Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 

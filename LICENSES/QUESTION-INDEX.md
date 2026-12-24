@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, and ACD-1.5 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -102,7 +102,7 @@ Filename links open the referenced document; the section, question and register 
 | Moral rights in France? | [`jurisdictions.md`](ACD-1.0.jurisdictions.md) §4; §12 has two layers, not a single waiver — the §12.1 waiver, and §12.2's covenant and consent, given for every jurisdiction whether or not §12.1 has effect there |
 | Does it warrant that it works? | **No** — §13.2 says so expressly. [`against.md`](ACD-1.0.against.md) #26 |
 | What if the Dedicator dies, or the rights are sold? | §2.8 binds successors and transferees in respect of the Work, to the fullest extent the law permits; §12.4 makes §12.2's covenant and consent bind those persons and anyone entitled to exercise or enforce Moral Rights in the Work after the Dedicator's death, subject to the same limit — the two clauses may name different people. ACD-1.5, which this repository applies, also binds a later exclusive licensee (Section 7.2(b); errata E103), and its Section 1.3 makes no successor a Dedicator as to patents it holds of its own (E98). [`faq.md`](FAQ.md) A27 |
-| Consumer-protection law? | [`faq.md`](FAQ.md) A24 — some of §13/§14 may not survive contact with it; §14.1 is given to the fullest extent permitted by applicable law and §14.2 keeps the rest of §14 where a liability cannot be excluded, while §13 has no such words of its own and relies on §15.2 (reform, or severance as to that jurisdiction only) |
+| Consumer-protection law? | [`faq.md`](FAQ.md) A24 — some of §13/§14 may not survive contact with it; §14.1 is given to the fullest extent permitted by applicable law and §14.2 is written to keep the rest of §14 where a liability cannot be excluded. Whether an invalid limitation is trimmed or dropped is for the law, not the text: where it is dropped (Germany, if ACD is read as standard terms: BGB §306(2)), §14 may not protect the Dedicator at all, and Japan's Consumer Contract Act Article 8(3) voids a partial exclusion that does not make clear it covers only ordinary negligence ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md), question 9). The licences of §4 and §8 do not depend on §14. §13 has no such words of its own and relies on §15.2 (reform, or severance as to that jurisdiction only) |
 | Does this licence make anyone else give up a claim? | **No, and §11.4 says so in terms.** It reaches the Dedicator's Covered Rights, the §8 patent claims and §12 moral rights, and *"It reaches nothing else"* (save that the §5 covenants are promises about the Dedicator's own conduct), and grants no permission under any right held by another person; §2.7 leaves independently held rights untouched — someone who later takes a right from the Dedicator is a different case (§2.8). (1.0's "reaches nothing else" was unqualified while §16 reaches the licence text itself — [`errata.md`](ACD-1.0.errata.md) E44; 1.4 adds *"in respect of the Work"*.) [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §11 — with the honest carve-out that §13/§14 *are* a contractual disclaimer, of the ordinary kind |
 ## Using it
 
