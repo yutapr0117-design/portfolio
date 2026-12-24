@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-12-21
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -143,9 +143,9 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 ここに書かれた要求項目・開示・比較の枠組みは版が変わっても使えるが、
 **版数・gap の記述・既知欠陥の一覧は改訂版のものへ差し替える。**
 
-**SPDX を見送ったのは意図的である。** SPDX は「相当程度の実使用」を求めるが、現在の使用実績は
-本リポジトリ 1 件で、その条件を満たしていない。**満たしていないものを出さない**という判断で
-あって、順序の都合ではない。上の「残る弱点」2 と同じ事実を、提出側の行動として反映した形。
+**SPDX を見送ったのは意図的である。** SPDX の収録指針は、起草者だけの利用を実使用に数えない。
+ACD のどの版も、適用したのは steward 自身のこのリポジトリだけなので、その条件を満たしていない。
+**満たしていないものを出さない**という判断である。OSI の承認が先に来れば、この条件は問われない（下の段）。上の「残る弱点」2 と同じ事実を、提出側の行動として反映した形。
 
 **2026-10-27 の改定で分かったこと**（spdx/license-list-XML PR 3078・写しは `rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` の Part 1 と Part 2）:
 *"Substantial use would NOT include licenses used: only in personal projects or projects not likely to be encountered in the software supply chain; only by the license drafter; or for projects that do not (yet) have significant usage."* —— ACD の今の位置そのものである。旧文の [*"definitive plans for the license to be used in one or a few significant projects"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L112)（新しいライセンスの道・`against.md` #78 が頼った）は消えた。ただし *"one or a few significant projects"* での利用は今も実使用に数えられるので、件数だけの条件ではない。前提に [*"The license has been finalized and will not be revised any further"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L24) が足され、版を出し続ける ACD には別の論点になる（#296）。**逆側（有利）**: OSI が承認したライセンスは、この指針の審査を経ずに収録される fast-track の道に在る（[*"If a license is submitted to and approved by the OSI, then SPDX does not need to review it"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L30)）。SPDX へ別に出す前に OSI の承認が先に来れば、実使用の条件は問われない。

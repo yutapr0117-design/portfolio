@@ -46,7 +46,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 |---|---|
 | **Sent** | **OSI `license-discuss`** — posted, awaiting reaction. This is OSI's *general discussion* list, **not the venue for an approval request**. The steward posted there to find out whether the instrument should exist at all, before asking anyone to approve it. |
 | **Not sent** | **OSI `license-review`** — the venue that actually starts an approval request. **Section B below is written for that step and has not been sent.** |
-| **Not sent** | SPDX License List. SPDX asks for substantial real-world use; this text has one user. **Not meeting the condition is the reason, not the ordering** — section C below stays unsent until that changes. |
+| **Not sent** | SPDX License List. SPDX's guidelines, rewritten in October 2026, do not count a licence used [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56), and the only project we know of that has applied any version is the steward's own. **Not meeting the condition is the reason.** Section C below stays unsent until that changes, or until OSI approves a version: SPDX lists an OSI-approved licence [without applying these guidelines](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L30-L30). |
 | **Text** | Frozen. `LICENSES/FROZEN.md` records the freeze and CI pins the sha256 of the three submitted artefacts. A sound criticism received during review is answered with *"that is right, and ACD-1.1 will do X"* — not by editing the text under review. |
 
 **Section E below lists disclosures that section B does not contain.** They apply to whatever
@@ -255,6 +255,14 @@ Submit via https://tools.spdx.org/app/submit_new_license/ (preferred) or the
 the fields below are the facts it needs (decision 3b of the five, 2026-11-23, extended to this
 section). Evidence of use, the comparison with listed licences and the steward's position are
 in §B.0.
+
+**When this section would be used** (SPDX's guidelines as of October 2026, [our copy](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L18-L69)).
+(1) After OSI approves a version: SPDX adds it without its own review, so, as we read it, the request
+has to show the approval, not the use. (2) Without approval: only once ACD is used by someone other than its drafter, in
+many projects or in one or a few significant ones. Either way the text must be one that
+[*"has been finalized and will not be revised any further"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L24-L24). ACD-1.4 is fixed and a new
+version gets a new identifier (§16.4), but a reviewer who sees later versions being drafted may ask why
+this one should be listed.
 
 | Field | Value |
 | :-- | :-- |
