@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4-SECOND-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.4-CLARITY-TRIAL.md (§1〜§9・規則はそちらに従う) / LICENSES/ACD-1.4.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.4-CHANGELIST.md (採用した変更の記録先)
 ---
 
@@ -379,6 +379,8 @@ workflow は 1 件ずつ 1 文足す案（計 +56 語）を出したが、§16.2
 *§14.16（T35: §1.9 の語順（0 語）…）は 2026-12-02 に [`ACD-1.4-CLOSED-CLARITY-TRIAL.md`](ACD-1.4-CLOSED-CLARITY-TRIAL.md) へ無改変で移した（この冊が行数の予算 1,000 に近づいたため・外の冊から名指されていない節だけを移した）。*
 
 ### 14.17 AI の語の流動と、*model … or output* の列挙（変えない）
+
+**⚠ この判断は替わった（2026-12-24 に指し先を足した）**: 2026-11-18 の T95（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.30）が 3 か所に *or other data* を足し、確定した ACD-1.4 はその形である。下の「変えない理由」(1)（受け皿を足すと *output* が狭く読まれる）について、T95 の反例の段は、*output* が「データとしての出力」に絞られることを、意図に合う狭まりとして記録している。
 
 **問い**（bb が ModelGo v2 の審査から持ってきた・2026-11-08）: Chestek 氏は ModelGo の 2 回目の再提出に対して *"One thing to worry about is that the vocabulary for AI is fluid and constantly changing. You might not consider an "agent" a "model" at the moment, but might it take on more model-like characteristics in the future?"* と述べた（`license-review` 2025-12-06・アーカイブの 2025-December で逐語を確かめた）。ACD への発言ではない。§1.7・§6.4・§8.4 は *"model, parameter set, weight, embedding, or output"* と列挙し、*model* は定義語ではない。エージェント（モデルとツールとプロンプトの組）、検索用の索引、tokenizer が列挙のどれかに入るかは語で決まらない、という指摘である。
 

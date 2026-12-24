@@ -254,6 +254,20 @@ output は、この Dedication によっても Dedicator のいかなる Covered
   - **この記録は §6.4 を支持するだけである。** §9（機械生成物に権利が存在すると前提しない）や
     §4.4（§3 と独立の許諾）といった、**本 instrument に固有の争点には何も述べていない。**
 
+#### AI の語が変わっても、§1.7・§6.4・§8.4 の列は足りるか（Chestek 氏 2025-12-06・2026-12-24 追加）
+
+> **English (ACD-1.4):**
+>
+> Reviewing another licence, Pamela Chestek warned that [*"the vocabulary for AI is fluid and"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L82-L83) *"constantly changing"*, and asked whether what is called an agent today might come to look like a model. ACD-1.4 uses the list *"model, parameter set, weight, embedding, output, or other data"* in three places (§1.7, §6.4, §8.4), so the warning reaches it. Three things limit the harm.
+>
+> 1. **A word that proves too narrow puts no duty on anyone.** She was reading a definition that decided what a licensor could control ([*"the attempt to"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L25-L26) *"control Output at all is not justified"*). In ACD-1.4 the list only says how far a permission or a promise goes, and §10.1 imposes no condition on You in respect of the Work, other than in Your capacity as a Dedicator.
+> 2. **The copyright licence does not depend on the list.** §4.1 licenses *"all Covered Rights in the Work for any purpose whatsoever"*. In the same thread she called [*"tying a license scope to the exclusive"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L33-L35) *"rights of authors"* the sounder approach, as against defining it by the type or purpose of a change.
+> 3. **The list ends in general words.** ACD-1.0 to 1.3 stopped at *output*. ACD-1.4 adds *other data*, so an adapter, a quantised checkpoint or a vector index is covered whatever it comes to be called, if it results from processing the Work. (§8.4 asks one thing more: the infringing feature must result, in whole or in part, from the content of the Work.)
+>
+> **What stays open.** The patent licence for models and outputs (§8.4) does depend on the list. An agent is usually a model together with code and tools. Generated code can be an *output*; whether it is also *data* is not settled, because §1.3 names *"source code, object code, documentation, data, metadata"* one by one, and a reader may say that code and data are different things in this text. §15.1 prefers the reading that grants more, but only among readings the words allow. The definition of *Result* in ACD-1.5 and the 1.6 draft (Section 1.8) ends in the same words, so it does not settle the point. No lawyer has read this answer.
+
+**逆側**: (1) *other data* は §8.4 の特許の許諾を、名指さないデータの産物へ広げる（B7 の費用）。(2) 出力の設計図から作った物理の物は、意図して外してある（T95）。(3) 氏の文はどれも別のライセンスへの個人の発言で、ACD を読んだものではない。(4) §4.1 は氏が「より確か」と呼んだ形に合うが、§8.4 は侵害する特徴の原因で射程を決めるので、その形ではない。
+
 ### §8 PATENTS
 
 **Q. 特許報復条項（defensive termination）がない。Apache-2.0 §3 を持たないのは弱点では。**
