@@ -72,7 +72,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > follow the rights when they change hands — for the licence, the patent grant and the
 > machine-learning statement, not only for the dedication (the Unlicense and CC0 already say their
 > dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8 in ACD-1.0; ACD-1.4's §2.8 binds them, to the fullest extent the law permits, to the whole Dedication in
-> respect of the Work, Section 6 included). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences.
+> respect of the Work, Section 6 included). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences. Moral rights are not offered as a reason of their own: a shorter no-notice licence built around them, PMP-SBsSL 1.1, has been in review since 2026-12-15 ([`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) 1f sets the two side by side), and the approved EUPL already waives them.
 >
 > **When the approved alternatives are the better choice — which is most of the time.** If the
 > work is ordinary software, if the author holds no patents, if no text-and-data-mining opt-out

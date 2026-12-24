@@ -124,6 +124,32 @@ separate instrument when two others are already in flight for the neighbouring o
 judgement for the list. `ACD-1.0.comparison.md` §1.5 sets out the full comparison, and
 `ACD-1.0.against.md` #28–#31 record what this comparison costs our case.
 
+### 1f. A shorter no-notice licence, offered for its moral-rights clause, is also before this list
+
+**PMP-SBsSL 1.1** went to `license-review` on 2026-12-15. It is the nearest text now in review on ACD's no-condition side, so a reviewer who followed that thread may ask what ACD adds to it. It is not approved, and in our copy of the archive (last fetched 2026-12-24 00:01 UTC) no decision on it appears; the comparison with approved licences is part 2 below.
+
+| | PMP-SBsSL 1.1 (as submitted) | ACD-1.4 |
+|---|---|---|
+| Stated gap | [*"a simple no-attribution license with explicit, narrowly limited treatment of moral rights across jurisdictions"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L33-L35) | the combination in part 1 above; moral rights are not one of the reasons given |
+| Conditions on a recipient | none on notices, licence text or stating changes | none in respect of the Work, other than as a Dedicator (§10.1) |
+| Moral rights | waiver; where that is not effective, an authorisation to exercise and a promise not to assert, [*"solely to the limited extent strictly necessary"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L94) | waiver (§12.1); a covenant and a consent to *"any act"*, in every jurisdiction (§12.2); not for false attribution (§12.5) |
+| Patents; machine learning; database rights; successors | not named | §8; §6; §7; §2.8 |
+| Length (whitespace-separated words, title to last clause) | 569 | 5,879 |
+| Legal help stated | [*"A lawyer assisted me"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L61); no separate formal review | none (part 5 below) |
+
+**What this takes away from our case.** Moral rights cannot carry the argument for ACD. PMP-SBsSL covers them in one paragraph, and an approved licence, EUPL, already waives them (part 2). The steward of PMP-SBsSL asked the list whether its moral-rights clause [*"provides a meaningful gap"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L39); in the messages we hold, nobody has answered yes. If moral rights are all an author needs, ACD is ten times the reading for the same end.
+
+**What is left** is the combination in part 1: a patent grant that names models and outputs and has no condition (§§8.2, 8.4), and a statement on text and data mining made by the Dedicator (§6). PMP-SBsSL names neither. That is absence of words, not proof of absence of effect: its grant is *"for any purpose"*, which may well cover training, and Pamela Chestek wrote in the same thread that where a licence is silent on patents [*"it is a rationale belief that there is an implied license"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L190).
+
+**What reviewers said there that lands on ACD too, or harder.**
+
+- **Detail as a risk.** Chestek: [*"Sometimes specificity causes more problems than it solves."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L314) ACD is the longer and more specific text.
+- **Object code named in the terms.** McCoy Smith read that as an OSD 2 problem; Richard Fontana and Chestek disagreed. ACD-1.4 §§1.3 and 4.2 name it as well (`against-2.md` #355).
+- **Breadth of the moral-rights consent.** Shuji Sado wrote that under Japanese law an author [*"can consent to particular uses of a work"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26). PMP-SBsSL's *"strictly necessary"* is nearer to that than the *"any act"* of ACD-1.4 §12.2. ACD also gives the covenant not to exercise, which he treats as a separate route.
+- **A comparison with CC0 was asked for on the first day** ([Kevin P. Fleming](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L129)). Ours is in [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) §1.4.
+
+Two objections raised there do not reach ACD-1.4: neither its name nor its terms carry a company or project brand, and it has no "or any later version" clause for a steward to control. No lawyer has checked this comparison.
+
 ### 1c. Section 6 is a statement about my own rights, not a policy position
 
 Raised here because the same ground is being contested in another review as this is written, and
