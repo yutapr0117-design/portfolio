@@ -130,7 +130,7 @@ of copyright** or words of the same purport **that such person knows to be false
 
 **Q. 学習に別の許しが要るのは、どの知的財産の制度の下か。学習を名指すことは、許しが要ると言うことにならないか。（2026-12-24 追加・`objection-map.md` O72・`against-2.md` #360）**
 
-問いの元は McCoy Smith 氏（委員長・2026-01〜）が 2026-12-07 に、別の提出（AIDL-1.0）の「学習の利用には明示の許しが要る」という説明へ向けた一文である —— [*"Under what intellectual property regime is a separate permission needed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L83-L83)。
+問いの元は McCoy Smith 氏（委員長 —— OSI の 2026-11-24 の頁が *Chair of OSI’s License Committee* と書く。「2026-01〜」という始まりの月は我々の読み・`ACD-1.0.reviewer-positions.md` の 2026-12-22 の補い）が 2026-12-07 に、別の提出（AIDL-1.0）の「学習の利用には明示の許しが要る」という説明へ向けた一文である —— [*"Under what intellectual property regime is a separate permission needed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L83-L83)。
 
 > **English (ACD-1.4):**
 >
