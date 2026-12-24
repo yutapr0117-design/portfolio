@@ -327,3 +327,37 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt`
 - `rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt`
+
+## 1.605 CC0 の審査の前の理事会（2010-12・2011-09・2012-01 の議事録 3 頁）—— 委員会の担当は 2011-09 に、公有についての OSI の立場をもっとよく表す必要があり、list の議論は公有が込み入っていることを示す、と報告した。OSD を改める案は 2010-12 に合意が無かった
+
+**方法**: 2010〜2011 年と 2014〜2016 年の議事録を、§1.604 とは別の語（*public domain*・*lawyer*・*consensus*・*criteria*・*complex*）で当て直した。冊に字が無かった 3 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方・取り出しは 2026-12-24）。§1.602 が写しを置いた 2010-02-27 の頁からも 1 行を引く。
+
+| 日付 | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|
+| 2011-09-14 | 委員会の担当の報告: [*"Express our position on Public Domain better (http://projects.opensource.org/redmine/issues/22). The discussion on the mailing list shows that public domain is complicated. We should at least improve our FAQ item on public domain."*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L81-L81) | 公有への献呈という形（B10・B15） |
+| 同じ報告 | EPICS のライセンスについて [*"They require a new license because the Department of Energy requires a special clause to be in the license and no other open source license contains this clause."*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L82-L82) | 新しいライセンスが要る理由の型（既存のものに無い条） |
+| 同じ報告 | [*"Recommend Mozilla Public License draft for conditional approval"*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L80-L80) | 条件つきの承認という帰結 |
+| 2012-01-09 | [*"He revived discussions around CC0 / Public Domain, in response to Luis Villa."*](rounds/2026-12-24-osi-board-minutes-2012-01-09-snapshot.txt#L77-L77) | CC0 の審査の始まり |
+| 2010-12-01 | [*"Mr. Tiemann highlighted the proposal to amend the OSD. This proposal is still under discussion. There is no consensus in the discussion yet."*](rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt#L72-L72) | OSD は動かしにくい |
+| 2010-02-27（対面） | [*"Ms. Cooper reported that it is very tough to get pro-bono lawyers even for the OSI."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L126-L126) | B1（法律家の助けを得る難しさ） |
+
+**読み。**
+- (1) **公有についての理事会の字は、6 つの時点でつながる。** 2011-09（立場をもっとよく表す・公有は込み入っている）、2012-01（CC0 と公有の議論を再び起こした）、2012-03（CC0 の帰結・`rounds/2012-03-07-osi-board-minutes-cc0-outcome-observed.txt`）、2012-04（公有と CC0 の FAQ を足した・担当は結果に自信が無い・§1.602）、2012-05（OSD は CC0 の過程で出た懸念に答えていない・§1.604）、2017 年春（公有の位置づけは多くの法域で未定・特許の除外が論争・§1.601）。この 6 つの字は、公有への献呈を「open source ではない」とは書かない。書くのは、込み入っている、答えが出ていない、である（2009 年の WTFPL の件で委員会の報告が書いた理由は、`ACD-1.0.board-decisions.md` の §8.1 に在る）。
+- (2) **新しいライセンスが要る理由。** EPICS の件は、既存のどのライセンスにも無い条が要る、という理由を、新しいライセンスが要る理由として報告に書いた。ACD が挙げる理由（学習への明示の許諾・条件と終了の無い特許の許諾・献呈が働かない法域のための許諾）は、同じ型である。
+- (3) **B1。** 2010 年の理事は、OSI でさえ無償の法律家を得るのは難しいと述べた。ACD に法律家がいないことは、OSI の側も知っている種類の制約である。
+- (4) **OSD は動かない。** OSD を改める案は 2010 年に合意が無く、2013 年の議題（§1.604）にも「OSD の更新」が在る。その後に改正が行われた記録は、読んだ頁には無い。ACD は、OSD のいまの字に合う形で出すしかない。
+
+**逆側。**
+1. 「込み入っている」は、公有への献呈に不利な字でもある。理事会が 6 年のあいだ答えを出さなかったことは、慎重さの記録であって、受け入れる用意の記録ではない。CC0 は承認に至っていない。条件の無い形についてのその後の前進は、2015 年の Free Public License と 2020 年の Unlicense の承認である（`ACD-1.0.board-decisions.md`）。
+2. EPICS の理由は、政府の機関が条を求めている、という外からの要請だった。ACD の理由は、Steward が自分で挙げた gap である。同じ型でも、重さは違う。EPICS が承認されたかは、この頁からは出ない。
+3. 無償の法律家が得にくいことは、法的レビューを求めないことの理由にはならない。いまの頁は、法的レビューの有無を書くよう求める（§1.591）。
+4. 3 頁は、語で当てた行から選んだ。
+
+**この節が establish しないこと**: 理事会が公有への献呈を受け入れる向きに在ること。EPICS の型の理由が ACD に通ること。
+
+**反映**: B10 に、公有についての理事会の 6 つの時点を 1 行で（2011-09・2012-01・2012-03・2012-04・2012-05・2017 年春・逆側 1 つき —— §1.604 の反映の 1 つ目と同じ行に）→ ドシエ / B1 に、OSI でさえ無償の法律家を得にくい（2010-02-27・逆側 3 つき）→ ドシエ / 入口の承認されるべき理由の gap の項に、EPICS の「既存のどのライセンスにも無い条」の型（逆側 2 つき）→ ドシエ / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2012-01-09-snapshot.txt`
