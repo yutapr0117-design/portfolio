@@ -842,9 +842,10 @@ owner's voice; what the owner says to the committee is written by the owner.)*
 - **Provenance of the drafting.** The owner decided to have a licence of their own and said that it
   should aim at external approval; they gave the goal and the top-level direction, and did not
   write any clause. An AI agent generated the concrete legal design and the text. The recorded full reading by
-  the owner is of ACD-1.0, before it was posted on 2026-08-26, not of ACD-1.4. The full list of facts, with
-  the owner's own words and what the CI checks do and do not establish, is in
-  [`ACD-1.0.submission.md` §E.1](ACD-1.0.submission.md#e1-provenance-of-the-drafting).
+  the owner is of ACD-1.0, before it was posted on 2026-08-26, not of ACD-1.4.
+  A fuller statement is in section E.1. That section, in
+  [`ACD-1.0.submission.md`](ACD-1.0.submission.md#e1-provenance-of-the-drafting), also says where the
+  owner's own account is and what the CI checks do and do not establish.
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
   (Section 3). How earlier dedication-shaped instruments were received is recorded in
   `ACD-1.0.comparison.md` §1.4 (CC0, withdrawn) and `ACD-1.0.review-precedents.md` §1.57 (the Unlicense, approved over objections).
