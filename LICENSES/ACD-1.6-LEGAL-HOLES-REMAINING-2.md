@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING-2.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語・範囲の規律・読みの段はそこに) / LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (残る行の 1 冊目・LH-140 まで)
 ---
@@ -21,9 +21,11 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語
 - **この節に置かないもの**: 1.7 の採用の印（引用の直後の「〔1.7 草案（G・組）: …〕」）は、行の語が草案で変わった記録なので、1 冊目の行の中に残す。印で 1 冊目が advisory を越えた日には、その日のうちに、印でない古い段（当て直しの注など）をこの節へ移す。1.8 の採用の日に測り直す（議題 154 の本文の条件）。
 - **逆側**: 注が行から離れるので、1 冊目の行だけを読む人は訂正を見落とす。1 冊目の頭の 1 行と、下の一覧と、道具の「注あり」で手当てするが、行の中の注より弱い。
 
-**注の在る LH**: LH-9
+**注の在る LH**: LH-9・LH-61
 
 **LH-9 への注（2026-12-24・ドシエ）**: known-limits の「Contributions deemed by a notice」の項には効かない（行の記述は変えない・材料の追加）。掲示でみなす寄与について、起草者の側の古い文が在る（`ACD-1.0.review-readings-13.md` §1.598）。Lawrence Rosen 氏（2004-09-10・役の署名なし・法的助言ではないと書く）は、サイトの掲示で投稿物を自分の財産にするという条項について [*"Do I think he'll be able to enforce an implied and unexecuted IP assignment"*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L33-L33)（*like that one? No.* と続く）と書いた。投稿で非独占の許諾を与えるという掲示には [*"Such a notice is probably not even needed."*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L53-L53) と書いた。Dedication は許諾だけでなく放棄と約束を含むので、許諾の部分は後者に、放棄の部分は前者に近い（我々の読み）。**逆側**: 「要らないくらい」は、頼まれずに送られた情報を使うことについての文で、権利の放棄を掲示でみなすことには触れていない。有利な半分だけを取れない。一般の答えで、どの法域の法かも言っていない。
+
+**LH-61 への注（2026-12-24・Claude Duet）**: known-limits §3 の 16 に効く（同じ PR で直した）。1 冊目の行が書いていない残りが 1 つ在る —— 5.2 の授権は *"for the purpose of any use that this Dedication permits or purports to permit"* の限りで働き、手段の向こうの別の物に届くための回避は授権しない。1 文目の約束（回避の禁止の法を持ち出さない）にはこの限りが無いが、献呈者が自分の別の素材に掛けた手段には届かない（5.5(b)）。だから 1 つの手段が Work と別の素材の両方を包むとき、別の素材のための回避には献呈者がなお異議を言える（Work を使うのに要る分は 5.6 の放棄が開けておく）。それ以外で残るのは、権利者の許しが要件を外す法（行の「写しで当てた」の 4 法域）の下での、第三者の請求と刑事である（我々の読み）。**逆側**: 限りの費用は小さい。2.2 は *"for any purpose whatsoever"* で、use は 1.12 により 2.2 と 2.3 の挙げる行為を全部含むので、Work そのものの利用で外に落ちるものは見つからない。承認済みの GPL-3.0 §3 も、放棄を [*"to the extent such circumvention is effected by exercising rights under this License"*](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L33-L33) に限る。限りを外す案は立てない —— 目的を問わず授権すると、Work でない物に掛けた同じ手段の回避まで許す読みが立つ（5.6 が *as to what is the Work* と限った理由と同じ）。状態は「残る（語で閉じない）」のまま。
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
