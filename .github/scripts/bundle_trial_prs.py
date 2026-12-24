@@ -255,6 +255,59 @@ def readme_text(rows: list[tuple[str, str, str]], date: str, sides: list[str] = 
 """
 
 
+def merge_readme(old: str, rows: list[tuple[str, str, str]], date: str, sides: list[str] = ()) -> str:
+    r"""既に在る README へ、一覧の表に無い file の行と、上の段に無い番号の無い file の行だけを足す。既に在る行は 1 字も触らない。
+
+    作り直す形 (readme_text) は、手で足した注を消した (2026-12-23・統合: 701 の「台帳照合だが…」・801 / 802 の反例の注・809 の
+    「PR が来なかった」の行が、局所照合の束の README の commit で消えた)。表が無い README (初めての束) は readme_text で作る。
+    新しい行は、名の順でそれより後の最初の file の行の前へ差し込む (file の名で始まらない行 —— 「（file 無し）」など —— は動かさない)。
+    末の「表は最後に束ねた日 (…) の値」の日付だけは直す。
+
+    >>> old = ("# t\n\n- [`C.md`](C.md) —— 手の注つき。\n\n| file | 題 | 出所 |\n| :-- | :-- | :-- |\n| 001-a.md | 1. 題（手の注） | 前の束 |\n"
+    ...        "| 003-c.md | 3. 題 | PR 9 |\n| （file 無し） | 809. PR が来なかった | — |\n\n表は最後に束ねた日 (2026-12-22) の値。権威は dir の中身 (`ls`)。\n")
+    >>> new = merge_readme(old, [("001-a.md", "1. 題", "PR 5"), ("002-b.md", "2. 題", "PR 7"), ("004-d.md", "4. 題", "PR 8")], "2026-12-24",
+    ...                    ["- [`C.md`](C.md) —— 作り直した行。", "- [`D.md`](D.md) —— 新しい行。"])
+    >>> print(new)
+    # t
+    <BLANKLINE>
+    - [`C.md`](C.md) —— 手の注つき。
+    <BLANKLINE>
+    - [`D.md`](D.md) —— 新しい行。
+    <BLANKLINE>
+    | file | 題 | 出所 |
+    | :-- | :-- | :-- |
+    | 001-a.md | 1. 題（手の注） | 前の束 |
+    | 002-b.md | 2. 題 | PR 7 |
+    | 003-c.md | 3. 題 | PR 9 |
+    | （file 無し） | 809. PR が来なかった | — |
+    | 004-d.md | 4. 題 | PR 8 |
+    <BLANKLINE>
+    表は最後に束ねた日 (2026-12-24) の値。権威は dir の中身 (`ls`)。
+    <BLANKLINE>
+    >>> merge_readme("# 表の無い README\n", [("001-a.md", "1. 題", "PR 5")], "2026-12-24").startswith("# acd-1.7-trials")
+    True
+    """
+    head = "| file | 題 | 出所 |\n| :-- | :-- | :-- |\n"
+    if head not in old:
+        return readme_text(rows, date, sides)
+    top, rest = old.split(head, 1)
+    lines = rest.split("\n")
+    end = next((i for i, ln in enumerate(lines) if not ln.startswith("|")), len(lines))
+    table, tail = lines[:end], lines[end:]
+    have = {m.group(1) for ln in table if (m := re.match(r"\| (\S+\.md) \|", ln))}
+    for name, title, src in sorted(rows):
+        if name in have:
+            continue
+        at = next((i for i, ln in enumerate(table) if (m := re.match(r"\| (\S+\.md) \|", ln)) and m.group(1) > name), len(table))
+        table.insert(at, f"| {name} | {title} | {src} |")
+    linked = set(re.findall(r"(?m)^- \[`([^`/]+\.md)`\]", top))
+    add = [ln for ln in sides if (m := re.match(r"- \[`([^`/]+\.md)`\]", ln)) and m.group(1) not in linked]
+    if add:
+        top = top.rstrip("\n") + "\n" + "".join(f"\n{ln}\n" for ln in add) + "\n"
+    out = top + head + "\n".join(table + tail)
+    return re.sub(r"表は最後に束ねた日 \(\d{4}-\d{2}-\d{2}\) の値", f"表は最後に束ねた日 ({date}) の値", out)
+
+
 def spans(text: str, draft: str) -> list[tuple[int, int]]:
     r"""案の「前 *"…"*」の、草案 (空白と ’ を均す) の中の位置。草案に無いか 2 回以上在る句は位置にしない (重なりを言えない)。
 
@@ -471,7 +524,8 @@ def main(argv: list[str]) -> int:
                                   "--select", sec.group(1) if sec else "1"], capture_output=True, text=True, cwd=ROOT)
             measured.append((p.name, self_report(text), tool_report(out.stdout + out.stderr)))
     readme = ROOT / D / "README.md"
-    readme.write_text(readme_text(rows, date, side_lines), encoding="utf-8")
+    # 既に在る README は作り直さない (手で足した注を消さない・2026-12-24): 無い file の行だけを足す
+    readme.write_text(merge_readme(old_readme, rows, date, side_lines), encoding="utf-8")
     rm = ROOT / "docs" / "files" / (D + "/README.md.md")
     if not rm.exists():
         rm.write_text(mirror_text(f"{D}/README.md", "Codex の 1.7 向けの比較案の dir の入口。未採用であること・受け方 (議題 137)・file の一覧を書く。",
