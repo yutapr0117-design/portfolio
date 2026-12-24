@@ -52,4 +52,8 @@ class OSDTests(unittest.TestCase):
 
 
 if __name__ == '__main__':
+    # -h / --help で止まる (Check 456b・統合 57dc47 が束で足した・元の PR の字ではない)
+    if '-h' in sys.argv[1:] or '--help' in sys.argv[1:]:
+        print(__doc__)
+        raise SystemExit(0)
     unittest.main()
