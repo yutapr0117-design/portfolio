@@ -1,7 +1,7 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ここが入口）
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシエの分析対象) / LICENSES/ACD-1.4.txt (出す版・2026-11-23〜12-04 はこのリポジトリに適用) / LICENSES/ACD-1.5.txt (このリポジトリが 2026-12-04 から適用している本文・1.4 を少ない語で書き直した版・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース)
 ---
 
@@ -28,7 +28,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 
 | 知りたいこと | 見る場所 |
 |---|---|
-| **条文そのもの** | 議論された版 [`ACD-1.0.txt`](ACD-1.0.txt) / 適用中の版 [`ACD-1.4.txt`](ACD-1.4.txt)（版の一覧は下の表） |
+| **条文そのもの** | 議論された版 [`ACD-1.0.txt`](ACD-1.0.txt) / 出す版 [`ACD-1.4.txt`](ACD-1.4.txt) / 適用中の版 [`ACD-1.5.txt`](ACD-1.5.txt)（2026-12-04 から。版の一覧は下の表） |
 | この条項は何のためにあるのか（**全 82 条**） | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) |
 | ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16） |
 | 「**1.4 と 1.5 の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
@@ -193,7 +193,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 
 1. [`FAQ.md`](FAQ.md) の A 節（**「使わないほうがよい」場合もそう書いてある**）
 2. [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) §6 の 3 つの判断基準
-3. 適用中の ACD-1.4 の条項は [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）と [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16）で引き、[`ACD-1.4.txt`](ACD-1.4.txt) に当てる。1.0 の通知が付いた素材を検討する場合は [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) と [`ACD-1.0.txt`](ACD-1.0.txt) を使う
+3. 適用中の ACD-1.5 の条項は [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) で引き、[`ACD-1.5.txt`](ACD-1.5.txt) に当てる。出す版の ACD-1.4 は条番号が違うので、[`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）と [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16）で引き、[`ACD-1.4.txt`](ACD-1.4.txt) に当てる（対応は [`CLAUSE-MAP-1.4-1.5.tsv`](CLAUSE-MAP-1.4-1.5.tsv)）。1.0 の通知が付いた素材を検討する場合は [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) と [`ACD-1.0.txt`](ACD-1.0.txt) を使う
 
 ### レビューする人 / 批判したい人
 
