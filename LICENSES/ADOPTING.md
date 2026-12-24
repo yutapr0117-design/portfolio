@@ -14,8 +14,20 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 ## What you cannot get back
 
 - **The text gives you no way to take it back.** Nothing in it lets you end the surrender in §3 or
-  the licence in §4.1, and what you have given stays given (§2.2). In the United States, 17 U.S.C.
-  §203 may still reach the licence ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §5a).
+  the licence in §4.1, and what you have given stays given (§2.2). The law may still leave an author a way
+  out, and no wording removes it. Do not plan on one: each has its own conditions. In the United States, 17 U.S.C.
+  §203 may let you end the licence in a five-year window that opens thirty-five years after the grant,
+  unless the work was made for hire ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §5a). In
+  Germany, an author whose convictions have changed may recall a right of use, and cannot waive that in
+  advance; the recall takes effect once the author has covered the holder's expenses or given security
+  for them, or once the holder lets three months pass without stating them (UrhG §42). A German author
+  may also revoke a grant for types of use that were unknown when it was made (UrhG §31a); training a
+  model is a known one. Neither section says whether it reaches a free licence offered to everyone. In
+  France, the author of software cannot use the right to withdraw a work, unless a term more favourable
+  to the author says so (CPI L121-7); for other works that right may apply. These rules concern any
+  licence an author grants, so an approved one such as MIT meets them too. The copies we read are listed
+  under [FAQ A9](FAQ.md); other countries' rules on unknown types of use are in
+  [`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md) §3 item 5.
   If the law treats the act as a gift, Germany lets a donor revoke it against a recipient guilty of
   gross ingratitude, a right that cannot be waived in advance. France distinguishes failure of a gift's
   conditions, ingratitude and the birth of children, subject to further requirements (Civil Code
@@ -26,8 +38,9 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   published text as a writing ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) question 9). Whether
   a public ACD notice is that writing, and which rights have been granted through completed
   performance (in particular a licence of patent claims acquired later, §8.1), remain unsettled;
-  receipt of a copy alone does not answer those questions. Either
-  way it reaches that recipient only, and no lawyer has checked how it applies here.
+  receipt of a copy alone does not answer those questions. A gift
+  revoked in any of these ways is revoked against that recipient only. No lawyer has checked how any
+  rule in this item applies here.
 - **You give up credit.** Nobody has to keep your name or any notice (§10.2). If they keep a notice that came with the work, ACD-1.4 §11.3 says that doing so does not represent that you endorsed their version. You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
