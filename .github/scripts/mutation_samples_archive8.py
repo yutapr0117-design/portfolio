@@ -417,4 +417,69 @@ MUTATIONS_ARCHIVE8 = [
     "replace": "                ):\n",
     "check": CHECK,
 },
+
+    {
+    "name": "Check 489: quote_clause_binding が理由つきの印 (binding-ok) を読まない形へ —— 道具の外れを印で外す逃げ口が効かず、"
+            "正しい新しい書き方の行が BLOCKING の RED のまま PR を止める (2026-12-05・議題 83 の条件 2)",
+    "file": ROOT / ".github" / "scripts" / "quote_clause_binding.py",
+    "find": "    return any(MARK.search(lines[j]) for j in (i - 1, i) if 0 <= j < len(lines))\n",
+    "replace": "    return False\n",
+    "check": CHECK,
+},
+    {
+    "name": "Check 453: FREEZE-DATA の行の形から確定時点の付録の冊 (-CHANGELIST-APPENDIX.md) を外す —— 確定の道具が pin した付録の冊の行で"
+            "凍結の表が読めなくなり、確定の日に凍結の照らし全体が止まる (2026-12-05・議題 91 の条件 1)",
+    "file": ROOT / ".github" / "scripts" / "_lib_freeze_data.py",
+    "find": "(?:\\.(?:txt|spdx\\.xml|machine\\.json)|-CHANGELIST-APPENDIX\\.md))\", line)",
+    "replace": "(?:\\.(?:txt|spdx\\.xml|machine\\.json)))\", line)",
+    "check": CHECK,
+},
+    {
+    "name": "Check 504b: 確定の予行が、凍結の冒頭と一覧の pointer が付録の冊を名指すかを見ない形へ —— 道具の文の型が古い CHANGELIST の付録を"
+            "名指したまま確定しても予行が通る (2026-12-05・議題 91 の条件 2)",
+    "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
+    "find": "        if named.exists() and volume not in \" \".join(named.read_text(encoding=\"utf-8\").split()):\n",
+    "replace": "        if False:\n",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ab: 草案の §8.2(c) の留保の肢が名指す 3.1 を 5.3 に替える —— §7.4 が約束と名指す §3.1 (将来の留保をしない) の違反まで §8.2 が"
+            "免責する形になる。主語の型で 3.1 を拾えないので、#7947 の前は黙った (2026-12-06・議題 90 の D)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
+    "find": "covenant in Section 3.1, 5.1, or 7.5",  # 議題 116 の T368 (c) (2026-12-14・約束の違反の列へ移った・362 のため 1 行の句)
+    "replace": "covenant in Section 5.3, 5.1, or 7.5",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ae: 1.0 からの差の一覧から項 1.6-55 の名指しを外す —— 「every item」と言いながら CHANGES の 1 項を名指さない形へ "
+            "(2026-12-08・議題 90 の後の採用で 20 項・議題 97 の後で 24 項が漏れていた型)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "Dedicator controls it (item 1.6-55).",
+    "replace": "Dedicator controls it (item 1.6-5).",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ae: 1.0 からの差の一覧から、ITEMS の冊へ移した項 1.5-36 の名指しを外す —— 項の集合を元の冊だけで組むと、移した項の"
+            "名指しが消えても緑のまま (2026-12-09・議題 107 の分冊)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "(items 1.5-36 and 1.6-8)",
+    "replace": "(item 1.6-8)",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ae: (逆向き) 1.0 からの差の一覧に CHANGES に無い番号 1.6-999 の名指しを足す —— 項を消したか振り直したのに"
+            "古い番号が残る形 (2026-12-08)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": "Dedicator controls it (item 1.6-55).",
+    "replace": "Dedicator controls it (item 1.6-55, 1.6-999).",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468: 変更の一覧の案内の行が無い冊を名指す —— merge_from_lists は案内の行を残すだけなので、冊の名を打ち間違えると冒頭の 1.5 からの"
+            "変更が黙って草案の冒頭から落ちる (2026-12-09・議題 107 の道具の後・機械層)",
+    "file": CURRENT_CHANGES,
+    "find": f"  (The changes from ACD-{PREVIOUS_VER} are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-{PREVIOUS_VER}.txt.)\n",
+    "replace": f"  (The changes from ACD-0.9 are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-0.9.txt.)\n",
+    "check": CHECK,
+},
 ]
