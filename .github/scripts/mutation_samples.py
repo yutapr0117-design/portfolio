@@ -523,6 +523,31 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 作成した AI の名の型で、役の名を ref なしでも数える —— 「統合された」の「統合」に当たり、名の無い file が 0 に見える形"
+            " (Check 98b の物差し・2026-12-24・機械層 b4c023・最初の測りで実際に起きた)。_lib_authoring_ai の authoring_ai の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
+    "find": 'r"|((?:本文|機械層|統合|ドシエ|採掘)[ （(](?:27cebe|b4c023|57dc47|5c09fc|94cc3c))"',
+    "replace": 'r"|((?:本文|機械層|統合|ドシエ|採掘))"',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 束ねる道具が作る写しの文から、作成した AI の名を落とす —— 取り込んだ file の写しが誰の作成かを言わなくなる形"
+            " (オーナーの依頼 2026-12-24・機械層 b4c023)。bundle_trial_prs の sweep_what の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
+    "find": 'head = f"作成: {author}。" if author else',
+    "replace": 'head = "" if author else',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
+            "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
+    "find": "            if os.path.isfile(mirror):\n",
+    "replace": "            if False:\n",
+    "check": CHECK,
+    "advisory": True,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 504b: 置き場の違う「残る」の行の行き先を最初の REMAINING の冊へ戻す —— 議題 147 の条件 (a) (片側の範囲) に反し、"
             "満ちた REMAINING を名指して 0 行の REMAINING-2 を行き先にしない形 (2026-12-23・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",

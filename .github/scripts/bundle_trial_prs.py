@@ -37,6 +37,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from _lib_authoring_ai import authoring_ai
+
 ROOT = Path(__file__).resolve().parents[2]
 D = "docs/architecture/acd-1.7-trials"
 SELF = re.compile(r"単独で\s*([\d,]+)\s*語.*?45\s*語超の文は\s*(\d+)、最長\s*(\d+)\s*語", re.S)
@@ -308,21 +310,27 @@ def merge_readme(old: str, rows: list[tuple[str, str, str]], date: str, sides: l
     return re.sub(r"表は最後に束ねた日 \(\d{4}-\d{2}-\d{2}\) の値", f"表は最後に束ねた日 ({date}) の値", out)
 
 
-def sweep_what(rel: str) -> str:
-    """下の階の file と道具の、写しの「What」の 1 文 (束が運んだ file のうち、Codex が写しを付けなかったもの)。
+def sweep_what(rel: str, author: str = "") -> str:
+    """下の階の file と道具の、写しの「What」の 1 文 (束が運んだ file のうち、出した AI が写しを付けなかったもの)。
 
-    >>> sweep_what("docs/architecture/acd-1.7-trials/reading-shift/QZ17-0011.json")
-    'Codex の記録 (reading-shift/ の 1 件・json)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
-    >>> sweep_what("docs/architecture/acd-1.7-trials/check_quote_options.py")
-    'Codex の道具 (check_quote_options.py)。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。'
-    >>> sweep_what("docs/architecture/acd-1.7-trials/cq17-review/notes.md")
-    'Codex の記録 (cq17-review/ の 1 件・md)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
+    author は file が名乗る作成した AI の名 (`_lib_authoring_ai.authoring_ai`)。2026-12-24 までは「Codex の」と決め打ちで、
+    Muse や Duet の file でも Codex と書いた。file が名乗らないときは、名が無いことをそのまま書く (Check 98b が拾う)。
+
+    >>> sweep_what("docs/architecture/acd-1.7-trials/reading-shift/QZ17-0011.json", "OpenAI Codex")
+    '作成: OpenAI Codex。記録 (reading-shift/ の 1 件・json)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
+    >>> sweep_what("docs/architecture/acd-1.7-trials/check_quote_options.py", "OpenAI Codex")
+    '作成: OpenAI Codex。道具 (check_quote_options.py)。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。'
+    >>> sweep_what("docs/architecture/acd-1.7-trials/cq17-review/notes.md", "Claude Duet")
+    '作成: Claude Duet。記録 (cq17-review/ の 1 件・md)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
+    >>> sweep_what("docs/architecture/acd-1.7-trials/effects/E001.json")
+    '作成した者は file に書かれていない (束の PR の本文を見る)。記録 (effects/ の 1 件・json)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
     """
+    head = f"作成: {author}。" if author else "作成した者は file に書かれていない (束の PR の本文を見る)。"
     inner = rel[len(D) + 1:]
     if inner.endswith(".py"):
-        return f"Codex の道具 ({inner})。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。"
+        return f"{head}道具 ({inner})。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。"
     sub, _sep, name = inner.rpartition("/")
-    return f"Codex の記録 ({sub + '/' if sub else ''} の 1 件・{name.rsplit('.', 1)[-1]})。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。"
+    return f"{head}記録 ({sub + '/' if sub else ''} の 1 件・{name.rsplit('.', 1)[-1]})。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。"
 
 
 def sweep_mirrors(date: str) -> list[str]:
@@ -339,7 +347,8 @@ def sweep_mirrors(date: str) -> list[str]:
         if mirror.exists() or rel == f"{D}/README.md":  # README の写しは、下で専用の文で作る
             continue
         mirror.parent.mkdir(parents=True, exist_ok=True)
-        mirror.write_text(mirror_text(rel, sweep_what(rel), date), encoding="utf-8")
+        author = authoring_ai(path.read_text(encoding="utf-8", errors="replace"))  # file が名乗る名 (無ければ空 → 98b が拾う)
+        mirror.write_text(mirror_text(rel, sweep_what(rel, author), date), encoding="utf-8")
         made.append(str(mirror.relative_to(ROOT)))
     return made
 

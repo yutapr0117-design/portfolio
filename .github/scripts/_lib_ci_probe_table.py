@@ -108,6 +108,8 @@ def tools489(draft_version: str) -> tuple:
         (["census_board_minutes.py", "--self-test"], r"census-board-minutes self-test: 7 passed / 7"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 16 passed / 16"),
         (["_lib_snapshot_forms.py", "--self-test"], r"snapshot-forms self-test: 5 passed / 5"),
+        (["_lib_authoring_ai.py", "--self-test"], r"authoring-ai self-test: 15 passed / 15"),
+        (["bundle_trial_prs.py", "--self-test"], r"bundle-trial-prs self-test: ([1-9]\d*) passed / \1"),
         (["read_thread.py", "--self-test-signature"], r"signature self-test: 6 passed / 6"),
         (["check_archive_groups.py"], r"archive-group-controls: 8/8 passed"),
         (["census_board_self_identification.py", "--self-test-inputs"], r"archive-input self-test: 12 passed / 12"),
