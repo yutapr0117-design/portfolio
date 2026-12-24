@@ -730,6 +730,8 @@ CC0 / Unlicense / 0BSD のどれも含まないので、**#87 の走査では原
 | **我々の冒頭メッセージ** | **39,483 B —— 中央値の 11.6 倍。全 68 スレッド中 2 番目に大きい** |
 | **最大の冒頭メッセージ** | **48,559 B（Project Tick・2026-01-21）→ 返信 11 通** |
 
+
+**2026-12-24 補い（`ACD-1.0.review-readings-14.md` §1.602）**: 沈黙のときに誰が動くかについて、決める側の古い文が 1 つ在る。2011-05-04 の理事会の議事録で、当時の会長は [*"If there is not, the submitters of the license should invite more people to comment. We don't push on their behalf since we don't want to support license proliferation and we don't want to add more licenses without a strong community consensus."*](rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt#L85-L85) と述べた。沈黙の基準率（上）は「沈黙は珍しくない」までを言い、この文は「沈黙を解くのは提出者」と言う。逆側と、招く文を誰が書くかは `ACD-OSI-BOTTLENECKS-POSTING.md` の 2026-12-24 の節。
 ### これが establish すること
 
 1. **返信ゼロはこのリストで珍しくない。** ライセンスを持ち込んだスレッドの **7 件に 1 件**が
