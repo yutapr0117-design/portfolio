@@ -378,8 +378,8 @@ def run(ctx):
     if _n498s:
         check(_n498s == _r498s, "Check 498 (h) (ADVISORY): 2 通以下の会話 (SMALL-THREAD-CANDIDATES) の未読は 0",
               f"Check 498 (h) (ADVISORY): 2 通以下の会話の未読が {_n498s - _r498s} 本ある (うち決定の形 {_fn498s - _fr498s} 本 —— 提出の"
-              "ゲート 6c が止めるのは決定の形まで)。読んで record_read.py で記録し、`_lib_census_small.py --apply` で AS-OF の数を"
-              "書き直す (議題 152: 読み切るまで鳴らす)", blocking=False)
+              "ゲート 6c が止めるのは決定の形まで)。読んだ会話は、節ごとの表から record_small_reads.py でまとめて READ-THREADS へ"
+              "写す (1 本ずつなら record_read.py と `_lib_census_small.py --apply`)。議題 152: 読み切るまで鳴らす", blocking=False)
 
     # (h2) 候補の一覧が、いまの census の定義で作られたこと (2026-11-23・BLOCKING): 一覧は --pin でだけ書き直されるので、
     #   決める側の照合 (DECIDERS) や閾値を変えて --pin を回さなければ、gate_6c と (h) は古い定義の一覧を読み「未読 0」を返し
