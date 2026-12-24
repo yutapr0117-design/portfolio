@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B3.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-04
+last-updated: 2026-12-24
 reachable-via: ACD-OSI-BOTTLENECKS.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical・切り出し元)
 ---
@@ -113,3 +113,5 @@ gap 部 1,041 語を削れば届くが、**それは B10（新規性の根拠が
 **2026-12-02 に足した —— 短さそのものは価値ではない、という 2007 年の逆側の材料（`review-readings-8.md` §1.516・portfolio-7ffc）。** Lawrence Rosen 氏 2007-12-28（`license-review`・5 行未満の寛容型 "Æsthetic Permissive License" の提出へ・理事でも顧問でもない —— 2008-03-12 の理事会の議事録に名が無い。委員会の役は議事録では分からない）[*"What about all the other IP rights that might be embodied in a work?"*](rounds/2007-12-license-review-aesthetic-permissive-rosen-too-simple-observed.txt#L27-L27) / [*"A license can be so simple as to be worthless."*](rounds/2007-12-license-review-aesthetic-permissive-rosen-too-simple-observed.txt#L29-L29) —— 短い本文が何に答えないか（著作権の外の知財・*instrument* の語・保存の場所）を並べた。この問いに答える ACD-1.4 の節（§7 のデータベース権・§8 の特許・§12 の人格権）は合わせて 948 語（85・571・292）で、1.4 の 5,879 語（register の B3 の行）の約 16% にとどまる —— **1.4 の長さの多くは、この 3 節の外に在る**（条の見出しから次の条の見出しまでを python の split で数えた・2026-12-03）。Rosen 氏の発言から、これらに必要な語数までは導けない。**逆側**: (1) 5 行未満の本文への 2007 年の個人の文で、ACD の長さを支持した文ではなく、委員会の決定でもない。同じ会話で採用を先に問うた Nelson 氏は当時の委員長だった（`ACD-1.0.against.md` #4）—— 有利な面の Rosen 氏より、不利な面の側が決める側に近い。(2) 長すぎないことは示さない —— 条ごとの必要は別に示す（`ACD-1.0.against.md` #6 に運んだ同じ会話の文）。(3) B3 の不利（ACD-1.4 は GPL-3.0 より長い）はそのまま残る。
 
 **2026-12-17 に足した —— 最近の審査で短さと要件の分かりやすさが評価として書かれた（`review-readings-9.md` §1.548 項 12）。** Berkus 氏 2026-04-17（CNPL・本人は開発者として書いている）[*"speaking as a developer, the requirements to comply with this license seem clear."*](rounds/2026-04-license-review-cnpl-berkus-clear-requirements-short-observed.txt#L29-L30)、短さについて [*"but if there is it's not as short as yours."*](rounds/2026-04-license-review-cnpl-berkus-clear-requirements-short-observed.txt#L34-L34)。**不利**: 短さは決める側が口にする評価で、ACD-1.4 は 5,879 語。**有利**: 従う要件の分かりやすさは、条件をほぼ持たない ACD に当たる。**逆側**: 同じ通の前半は既存のライセンスで足りるかもしれないという疑い（B10）で、本人は開発者として書いている。1.6 草案の語数を減らす作業（議題 114・116・123）は同じ向き。
+
+**理事会は 2005 年に、不明確な語の説明が得られなかった提出を却下した（`ACD-1.0.review-readings-14.md` §1.607・両側）**: 2005-09-12 の議事録は、CeCILL について [*"Mr. Nelson moves to reject because explanation of unclear terms were not clarified"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L78-L78) と記す。明確さ（B3・B13）は、OSD の条とは別に、却下の理由として実際に使われたことがある。その CeCILL は、2013 年に 2.1 が承認された（§1.604）。不明確で退けられた提出が、版を改めて通った例である。**逆側**: どの語が不明確だったかは 1 行の記録からは出ない。2013 年の承認は別の字についてで、8 年かかった。20 年前の、理事会が月ごとに採決した手順の下の記録である。
