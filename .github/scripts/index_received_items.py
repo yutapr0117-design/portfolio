@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""index_received_items.py — 来た issue と PR の全部を「波」に分け、波ごとの数の表と、どの波にも入らない番号 (漏れ) を出す。
+
+2026-12-24 のオーナーの依頼「IssueとPR消化を終え、その上で全Issueと全PRの集大成の1.7草案や1.7試案の作成を」と、議題 157 (5 / 0 / 0・甲)
+の集大成の索引の、数の側。1 行 1 件にすると 14,784 行 (12-24 の PR 12,080・issue 2,704) で冊に置けないので、冊の索引は波ごとの行にし、
+1 件ずつの対応はこの道具が GitHub から作り直す (冊に置かない)。
+
+- **波**: branch の頭 (PR) か題の頭 (issue) で決める。分け方の表は下の `WAVES` (順に当て、最初に合った波)。
+  外から来た材料 (Codex・ChatGPT・Hermes・Claude Duet・review の波) は波ごとに、5 人と前の 5 人の増分・サイトの増分・依存の更新は
+  それぞれ 1 つの波にまとめる。
+- **漏れ**: どの波にも入らない番号。0 でなければ、分け方の表に行を足すか、その番号の出どころを確かめる (黙って「その他」に入れない)。
+- **行き先** (束の PR 番号・採った組・1.8 へ・採らない) は、この道具は持たない。冊の索引の行に統合・本文・ドシエが書く。
+
+入力は `gh pr list / gh issue list --state all --json …` の出力 (json)。`--fetch <dir>` は gh で取って <dir> に置く (網・Mac だけ)。
+CI は gh の認証を持たないので、CI が回すのは `--self-test` (分け方の対照) だけ。
+
+使い方:
+  python3 .github/scripts/index_received_items.py --fetch <dir>              # prs.json と issues.json を取る (約 1 分)
+  python3 .github/scripts/index_received_items.py <dir>                      # 波ごとの表 (markdown) と漏れを出す
+  python3 .github/scripts/index_received_items.py <dir> --items <out.tsv>    # 1 件ずつの一覧 (番号・種類・波・状態) も書く
+  python3 .github/scripts/index_received_items.py --self-test
+"""
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = "yutapr0117-design/portfolio"
+# (波の名, 出した者, PR の branch の型, issue の題の型)。順に当て、最初に合った波。型が None の欄はその種類に当てない。
+WAVES: list[tuple[str, str, str | None, str | None]] = [
+    ("Codex 1.7 参照移行 (routes)", "OpenAI Codex", r"codex/acd17-routes", r"(?:\[Codex\] )?ACD 1\.7 参照移行"),
+    ("Codex 1.7 変更追跡 (carry)", "OpenAI Codex", r"codex/acd17-carry", r"(?:\[Codex\] )?ACD 1\.7 変更追跡"),
+    ("Codex 1.7 事例比較 (facts)", "OpenAI Codex", r"codex/acd17-facts", r"(?:\[Codex\] )?ACD 1\.7 事例比較"),
+    ("Codex 1.7 の照合と試案 (codex/acd17-*)", "OpenAI Codex", r"codex/acd17-", r"\[Codex\] ACD 1\.7"),
+    ("Codex 1.7 局所照合 (reword-probe)", "OpenAI Codex", r"acd17/reword-probe", r"ACD 1\.7 言換検証 V\d+（局所照合）|ACD 1\.7 局所照合"),
+    ("Codex 1.7 言換検証 (reword)", "OpenAI Codex", r"acd17/reword", r"ACD 1\.7 言換検証"),
+    ("Codex 1.7 射程照合 (scope)", "OpenAI Codex", r"acd17/scope", r"ACD 1\.7 射程照合"),
+    ("Codex 1.7 のほかの照合 (acd17/*)", "OpenAI Codex", r"acd17/", r"ACD 1\.7 "),
+    ("Codex のほかの PR (codex/*)", "OpenAI Codex", r"codex/", r"\[Codex\]"),
+    ("1.6 の法的な読み (acd16-*)", "外の AI", r"acd16", r"\[?ACD 1\.6\]? "),
+    ("ChatGPT の提案 (chatgpt/*)", "ChatGPT", r"chatgpt", r"\[ChatGPT\]"),
+    ("審査の前例の読み (review/*)", "外の AI", r"review/", None),
+    ("品質・監査・承認の読み (acd-quality*・acd-audit・acd-approval*・faq-*)", "外の AI", r"acd-quality|acd-audit|acd-approval|faq-", None),
+    ("道具と冊の直し (2026-11-30〜12-02・英語の題・10 本ずつの 16 組)", "外の AI",
+     r"(?:osd-review|review-evidence|descriptor-faq|reviewers-dec01[a-z]?|reproduce-acd|patent-census|lexical-evidence|clause-review|safe-renumber|"
+     r"redline-review|draft-review|review-record|counsel-questions|practitioner-review|precedent-record|record-clauses)-", None),
+    ("ACD の読みと直し (acd/*・acd-*)", "外の AI", r"acd[-/]", r"docs\(acd\)|ACD"),
+    ("Hermes", "Hermes", r"hermes/", r"\[Hermes作成\]"),
+    ("Muse", "Muse", r"muse/|meetup/", r"\[Muse\]"),
+    ("Claude Duet", "Claude Duet", r"claude/duet|claude/project-thread", r"\[Claude Duet\]"),
+    ("依存の更新 (dependabot)", "dependabot", r"dependabot/", None),
+    ("合議の議題 (issue)", "5 人", None, r"\[?議題"),
+    ("法域の写しの頼み (issue)", "外の AI", None, r"[^:：]{1,16}法[:：] jurisdictions"),
+    ("道具が立てた issue (週次の mutation-probe)", "CI", None, r"週次 mutation-probe"),
+    ("5 人の持ち越しと道具の不具合 (issue)", "5 人", None, r"道具の不具合|持ち越し"),
+    ("サイトと検査の増分 (2026-08-24 の ACD より前の型)", "Claude (orchestrated)",
+     r"(?:check|probe|test|refactor|audit|chore|feat|fix|perf|ci|a11y|seo|style|build)[-/]", None),
+    ("5 人と前の 5 人の増分 (役の名・docs・licenses・claude/*)", "Claude (5 人)",
+     r"(?:docs|licenses?|claude|integ|[0-9a-f]{2,6}|bundle|update|snapshot|baseline|dossier|dig|honbun|handoff|playwright-baseline|checks)[-/]", None),
+]
+
+
+SITE_WAVE = "サイトと検査の増分 (2026-08-24 の ACD より前の型)"
+ACD_START = "2026-08-24"  # ACD-1.0 を置いた日。これより前の PR は全部サイトと検査の増分
+
+
+def wave_of(kind: str, branch: str, title: str) -> str:
+    """1 件の波の名。どの波にも入らなければ ''。
+
+    >>> wave_of("pr", "codex/acd17-routes-r012", "x"), wave_of("pr", "acd17/reword-probe-v418-979e46b", "x")
+    ('Codex 1.7 参照移行 (routes)', 'Codex 1.7 局所照合 (reword-probe)')
+    >>> wave_of("pr", "acd17/reword-v110-da6c253", "x"), wave_of("issue", "", "ACD 1.7 射程照合 S012｜…")
+    ('Codex 1.7 言換検証 (reword)', 'Codex 1.7 射程照合 (scope)')
+    >>> wave_of("pr", "b4c/census-small-reference-1224", "feat(census): …"), wave_of("pr", "fix/pomodoro-reset-silent", "fix(pomodoro)")
+    ('5 人と前の 5 人の増分 (役の名・docs・licenses・claude/*)', 'サイトと検査の増分 (2026-08-24 の ACD より前の型)')
+    >>> wave_of("pr", "claude/duet-examples-applied-version-2217", "[Claude Duet] …"), wave_of("pr", "claude/bb-errata-e52", "docs")
+    ('Claude Duet', '5 人と前の 5 人の増分 (役の名・docs・licenses・claude/*)')
+    >>> wave_of("issue", "", "[議題 152] …"), wave_of("issue", "", "何でもない題"), wave_of("pr", "zzzzzzzz", "x")
+    ('合議の議題 (issue)', '', '')
+    """
+    for name, _who, branch_re, title_re in WAVES:
+        pattern = branch_re if kind == "pr" else title_re
+        if pattern and re.match(pattern, branch if kind == "pr" else title):
+            return name
+    return ""
+
+
+def ranges(numbers: list[int], limit: int = 6) -> str:
+    """番号の集まりを範囲の字にする (多ければ頭と末だけ)。
+
+    >>> ranges([5, 1, 2, 3, 9]), ranges([])
+    ('1–3・5・9', '—')
+    >>> ranges(list(range(1, 40, 2)))
+    '1・3・5 … 35・37・39（20 個の範囲）'
+    """
+    if not numbers:
+        return "—"
+    out, start, prev = [], None, None
+    for n in sorted(numbers):
+        if start is None:
+            start = prev = n
+        elif n == prev + 1:
+            prev = n
+        else:
+            out.append((start, prev))
+            start = prev = n
+    out.append((start, prev))
+    text = [f"{a}" if a == b else f"{a}–{b}" for a, b in out]
+    return "・".join(text) if len(text) <= limit else "・".join(text[:3]) + " … " + "・".join(text[-3:]) + f"（{len(text)} 個の範囲）"
+
+
+def index(prs: list[dict], issues: list[dict]) -> tuple[dict[str, dict], list[tuple[str, int, str]]]:
+    """波ごとの数と、どの波にも入らない (種類, 番号, branch か題)。
+
+    >>> w, miss = index([{"number": 3, "headRefName": "acd17/scope-s001", "title": "t", "state": "CLOSED", "createdAt": "2026-12-23T01:00:00Z"},
+    ...                  {"number": 9, "headRefName": "zzzzzzzz", "title": "t", "state": "OPEN", "createdAt": "2026-12-24T01:00:00Z"}],
+    ...                 [{"number": 4, "title": "ACD 1.7 射程照合 S001｜x", "state": "OPEN", "createdAt": "2026-12-23T00:59:00Z"}])
+    >>> w["Codex 1.7 射程照合 (scope)"]["pr"], w["Codex 1.7 射程照合 (scope)"]["issue"], miss
+    ({'MERGED': 0, 'CLOSED': 1, 'OPEN': 0}, {'CLOSED': 0, 'OPEN': 1}, [('pr', 9, 'zzzzzzzz')])
+    """
+    waves = {name: {"who": who, "pr": {"MERGED": 0, "CLOSED": 0, "OPEN": 0}, "issue": {"CLOSED": 0, "OPEN": 0}, "numbers": [], "dates": []}
+             for name, who, _b, _t in WAVES}
+    miss = []
+    for kind, items in (("pr", prs), ("issue", issues)):
+        for it in items:
+            name = wave_of(kind, it.get("headRefName", ""), it.get("title", ""))
+            if not name and kind == "pr" and it["createdAt"][:10] < ACD_START:
+                name = SITE_WAVE  # ACD の前の PR は、branch の型が決まっていなかった (機能の名で切っていた) —— 日付で分ける
+            if not name:
+                miss.append((kind, it["number"], (it.get("headRefName") or it.get("title", ""))[:60]))
+                continue
+            w = waves[name]
+            w[kind][it["state"]] = w[kind].get(it["state"], 0) + 1
+            w["numbers"].append(it["number"])
+            w["dates"].append(it["createdAt"][:10])
+    return waves, miss
+
+
+def table(waves: dict[str, dict]) -> str:
+    """冊の索引の表 (行き先の欄は空 —— 統合・本文・ドシエが書く)。"""
+    rows = ["| 波 | 出した者 | 期間 | PR（merged / closed / open） | issue（closed / open） | 番号の範囲 | 束の PR・行き先 |",
+            "| :-- | :-- | :-- | :-- | :-- | :-- | :-- |"]
+    for name, w in waves.items():
+        if not w["numbers"]:
+            continue
+        p, i = w["pr"], w["issue"]
+        rows.append(f"| {name} | {w['who']} | {min(w['dates'])}〜{max(w['dates'])} | {sum(p.values())}（{p['MERGED']} / {p['CLOSED']} / {p['OPEN']}） | "
+                    f"{sum(i.values())}（{i['CLOSED']} / {i['OPEN']}） | {ranges(w['numbers'])} |  |")
+    return "\n".join(rows)
+
+
+def main(argv: list[str]) -> int:
+    if any(a in ("-h", "--help") for a in argv):
+        print(__doc__)
+        return 0
+    if argv == ["--self-test"]:
+        import doctest
+        res = doctest.testmod(sys.modules[__name__])
+        print(f"index-received-items self-test: {res.attempted - res.failed} passed / {res.attempted}")
+        return 1 if res.failed else 0
+    if len(argv) == 2 and argv[0] == "--fetch":
+        out = Path(argv[1])
+        out.mkdir(parents=True, exist_ok=True)
+        for kind, fields in (("pr", "number,headRefName,state,title,createdAt,mergedAt,closedAt"), ("issue", "number,state,title,createdAt,closedAt")):
+            cp = subprocess.run(["gh", kind, "list", "-R", REPO, "--state", "all", "--limit", "50000", "--json", fields], capture_output=True, text=True)
+            if cp.returncode != 0:
+                print(f"STOP: gh {kind} list が落ちた: {cp.stderr.strip()[:200]}")
+                return 1
+            (out / ("prs.json" if kind == "pr" else "issues.json")).write_text(cp.stdout, encoding="utf-8")
+            print(f"{kind}: {len(json.loads(cp.stdout))} 件")
+        return 0
+    items_out = None
+    if "--items" in argv:
+        i = argv.index("--items")
+        items_out, argv = Path(argv[i + 1]), argv[:i] + argv[i + 2:]
+    if len(argv) != 1:
+        print(__doc__)
+        return 2
+    src = Path(argv[0])
+    prs = json.loads((src / "prs.json").read_text(encoding="utf-8"))
+    issues = json.loads((src / "issues.json").read_text(encoding="utf-8"))
+    waves, miss = index(prs, issues)
+    print(f"来た PR {len(prs)} 本・issue {len(issues)} 件（取得の file: {src}）。波に入った {sum(len(w['numbers']) for w in waves.values())} 件・どの波にも入らない {len(miss)} 件\n")
+    print(table(waves))
+    if miss:
+        print(f"\nどの波にも入らない {len(miss)} 件（分け方の表に行を足すか、出どころを確かめる）:")
+        for kind, n, what in miss[:40]:
+            print(f"  {kind} #{n} {what}")
+    if items_out:
+        lines = [f"{it['number']}\t{kind}\t{wave_of(kind, it.get('headRefName', ''), it.get('title', '')) or '(どの波にも入らない)'}\t{it['state']}"
+                 for kind, items in (("pr", prs), ("issue", issues)) for it in items]
+        items_out.write_text("番号\t種類\t波\t状態\n" + "\n".join(sorted(lines, key=lambda ln: int(ln.split("\t")[0]))) + "\n", encoding="utf-8")
+        print(f"\n1 件ずつの一覧: {items_out}（{len(lines)} 行）")
+    return 1 if miss else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
