@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-04 から ACD-1.5 を適用し、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -158,8 +158,25 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > representatives and transferees, to the fullest extent the law permits. Section 2.9 says that
 > nothing in the Dedication is, under its terms, conditioned on, suspended by, or revived by an
 > insolvency or similar proceeding, and treats an officer in one as a transferee.
+>
+> **Where the law may still let the author end it (added 2026-12-24).** The text cannot remove these
+> rights. This is our reading, and no lawyer has checked how they apply to a free licence offered to everyone.
+>
+> - *United States*: the author may terminate a licence in a five-year window that opens thirty-five
+>   years after the grant, whatever was agreed. Works made for hire are outside this (17 U.S.C. §203).
+> - *Germany*: an author whose convictions have changed may recall a right of use, and cannot waive that
+>   in advance. The recall takes effect once the author has covered the holder's expenses, or once the
+>   holder lets three months pass without stating them (UrhG §42). An author may also revoke a grant for
+>   types of use that were unknown when it was made (UrhG §31a). Uses known at that time, training
+>   included, are outside §31a.
+> - *France*: the author of software cannot use the right to withdraw a work, unless a term more
+>   favourable to the author says so (CPI L121-7). For other works that right (L121-4) may apply.
+> - *If the law treats the act as a gift*: Germany and France let the donor revoke it against a
+>   recipient guilty of gross ingratitude. That reaches the one recipient, not everyone.
+>
+> The first three concern any licence an author grants, so an approved licence such as MIT meets them too.
 
-**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（`ACD-1.0.jurisdictions.md` §5a）。
+**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。§2.2 の「撤回不能」は本文が撤回の道を置かないという意味で、法が著作者に与える権利までは消せない。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（`ACD-1.0.jurisdictions.md` §5a）。ドイツの 42 条（確信の変化による撤回）は事前に放棄できないが、相手の費用を償うなどの条件が付く。31a 条の撤回は、適用の時に知られていなかった種類の利用だけに及ぶ。フランスでは、ソフトウェアの著作者は撤回の権利を行使できない（L121-7。著作者に有利な別段の定めが在れば別）。ソフトウェアでない作品には L121-4 の撤回の権利が残りうる（L121-4 の条文は写しに当てていない）。贈与と読まれたときの忘恩による撤回は、その相手 1 人にだけ及ぶ（`ADOPTING.md` の「What you cannot get back」）。写し: `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt`・`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-bgb-530-533-327-urhg-31a-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。**逆側**: 42 条と 31a 条が、誰にでも無償の許諾に及ぶかは条文が答えない（`ACD-1.0.jurisdictions-2.md` のドイツの段）。
 
 *前の版*: 1.0 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§2.5 の禁反言が列の外にあった（errata E49）。1.0 の §2.9 は *"fully performed"* として「未履行でない」と言い切っていた（1.1 で外れた・errata E5・E30）。
 
@@ -212,7 +229,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 >   2.3 and 4.1 do not require them to obtain a new copy or accept the new licence.
 >   This does not dedicate another person's rights (Section 2.7), erase obligations owed to
 >   that person, or decide the separate question about accrued claims below.
-> - **Applying this is irrevocable** (Section 2.2), and Section 2.5 says the Dedicator will
+> - **The text gives you no way to take this back** (Section 2.2; A9 lists the few rights the law may
+>   still give an author), and Section 2.5 says the Dedicator will
 >   not argue that, for want of consideration or formality, it is revocable or ineffective. If you are not certain, do not apply it yet.
 > - **Applying this may also give up claims for earlier uses.** Section 3.2 makes the surrender in Section 3.1, and any waiver under Section 3.3, for the full term, and has it include
 >   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
@@ -335,14 +353,15 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A19. ACD の版を「廃止」できるのか
 
-**適用済みの作品については、できない。** §2.2 が撤回不能と定め、§2.5 が「約因や方式を欠くことを理由に、撤回できる・効かないとは主張しない」と約束している（2026-11-29 に 1.4 の本文に当てて直した）。**すでに配られたものは戻らない。**
+**適用済みの作品については、本文の下ではできない。** §2.2 が撤回不能と定め、§2.5 が「約因や方式を欠くことを理由に、撤回できる・効かないとは主張しない」と約束している（2026-11-29 に 1.4 の本文に当てて直した）。**すでに配られたものは、版の廃止では戻らない。** 法が著作者に撤回を許しうる場面は別に在る（A9）。
 
 > **English:** Deprecation, if it ever happens, can only mean "stop recommending it for new
 > works". It cannot mean withdrawal: Section 2.2 makes the Dedication irrevocable, and under Section 2.5 the Dedicator promises
 > not to argue that, for want of consideration or formality, it is revocable or ineffective, and is estopped from it
 > to the extent the law gives that principle effect. Under Section 16.4 each name and identifier continues to denote one
 > fixed text, so a successor is a new version under a new identifier, not a replacement of this
-> one; a notice that names ACD-1.4 keeps naming ACD-1.4.
+> one; a notice that names ACD-1.4 keeps naming ACD-1.4. The law may still let an author end a grant
+> in a few cases, which A9 lists; deprecating a version is not one of them.
 
 **これは cost として認めている**（想定問答 boilerplate 分冊 Q32）。後から静かに直せない代わりに、**識別子が指すものが動かない**という性質を得ている。
 
