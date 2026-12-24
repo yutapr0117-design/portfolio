@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -579,9 +579,9 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > **Where ACD-1.0 differs, and it is not only in its favour.**
 >
 > 1. **ACD-1.0 imposes no condition at all.** OpenMDW requires the agreement and notices to be
->    retained; MG-BY requires attribution and a modification notice. Whether "no condition" is
+>    retained; MG-BY requires attribution and a modification notice. **MG0-2.0 does not differ here:** McCoy Smith described it as having [*"no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07), and the one limit we found in it is point 4 below. Whether "no condition" is
 >    better depends on the adopter, not on the instrument.
-> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY have the scoped triggers above. ACD-1.0 §8.2
+> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY have the scoped triggers above; MG0-2.0 [has none](rounds/2026-09-24-license-review-modelgo-final-call-observed-3of3.txt#L244), so this too is shared with it. ACD-1.0 §8.2
 >    declines that expressly. This is a deliberate difference — a termination trigger is a
 >    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
 > 3. **ModelGo excludes models developed by transferring patterns from Output from its
