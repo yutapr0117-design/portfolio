@@ -84,6 +84,8 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > not show §8.4 matters to an implementation, which would need a claim the Dedicator owns or controls, an act it would cover, and an
 > infringing feature that results from the content of the Work.
 >
+> **The nearest on the patent side (added 2026-12-24; section numbers are ACD-1.4's).** The table above leaves out the three approved licences that a reviewer is likely to name first if the question is patents: UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent. All three are permissive and grant patents expressly, and each asks for a notice; BlueOak-1.0.0 also asks the recipient to agree to its rules. Their clauses are set side by side in [`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) §2, with CERN-OHL-P-2.0, whose grant comes nearest to reaching a model. **Where they give more than ACD-1.4:** BlueOak's patent grant covers everything done *"with this software"* and has no causal limit, so a claim on a training technique that the recipient chose is inside it, while §8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work. BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 does not name (errata E95). A UPL licensor may be able to list a model among its Larger Works. **What is left, stated narrowly,** is two things together: no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1), and a grant that names models and outputs (§8.4). For the act of training alone, the patent grant shows no advantage for ACD ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135, in Japanese). **An author who holds patents, wants an express grant and does not mind a notice should use one of these three.** A reviewer who thinks one notice is not a burden worth a new licence has answered the question against us, and that is a fair answer. No lawyer has checked this reading.
+>
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
 > `license-discuss`. Rob Landley's reply put the category argument in a frame this document had
@@ -511,11 +513,7 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 §1.49 人格権 / §1.50 著作権だけでは足りない）は [`ACD-1.0.review-precedents.md`](ACD-1.0.review-precedents.md)
 に移動した**（2026-09-08）。**節番号は変えていない**ので、既存の `§1.4x` 参照はそのまま解決する。
 
-**なぜ分けたか**: 本書は「既存ライセンスと ACD-1.0 を条項で比べる」文書で、移した側は
-「**審査の記録から何が言われたかを読み取る**」文書である。**読者も用途も違う**（前者は
-「どれを選ぶべきか」を知りたい人、後者は「この提出は何を言われるか」を知りたい人）。
-同じ file に置き続けると、2026-09-08 に advisory 予算（900 行）を越えた時点で
-**分けるか黙らせるかの二択**になる —— 予算はそのために在る。
+**なぜ分けたか**: 本書は「既存ライセンスと ACD-1.0 を条項で比べる」文書で、移した側は「**審査の記録から何が言われたかを読み取る**」文書である。**読者も用途も違う**（前者は「どれを選ぶべきか」を知りたい人、後者は「この提出は何を言われるか」を知りたい人）。同じ file に置き続けると、2026-09-08 に advisory 予算（900 行）を越えた時点で**分けるか黙らせるかの二択**になる —— 予算はそのために在る。
 
 ## 1.5 AI-native な同時代 instrument（OSI 審査中・2026-09 時点）
 

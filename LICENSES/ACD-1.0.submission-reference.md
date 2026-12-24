@@ -489,7 +489,9 @@ made from the work, with no condition (CERN-OHL-P-2.0 §4 conditions conveying a
 **Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
 BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
 not one of these?" — and until 2026-09-25 this section did not answer it.** All three are
-approved, all three grant patents expressly, and each carries exactly one kind of condition:
+approved, all three grant patents expressly, and each asks for a notice (BlueOak-1.0.0 also asks the
+recipient to agree to its rules, in its *Acceptance* section; corrected 2026-12-24, this said each
+carries exactly one kind of condition):
 
 | | Condition | Patent grant reaches | Also |
 |---|---|---|---|
