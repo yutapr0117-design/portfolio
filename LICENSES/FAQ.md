@@ -142,6 +142,14 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲（適用者の Covered Rights について、法が許す限り）を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
 
+> **Does this mean that training needs permission?** No. ACD takes no position on that. In some
+> places the law already allows it, and then You need nothing from ACD (Section 10.1 puts no
+> restriction on You in respect of the Work). Where the law would ask for a permission, Sections 4.1
+> and 6.1 give the Dedicator's. The fuller answer, law by law, is in
+> [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md).
+
+**学習に許しが要ると言っているのか**: いいえ。要るかどうかは法域の法が決め、ACD は立場をとらない。要らない所では ACD に頼る必要が無く、要る所では §4.1 と §6.1 が Dedicator の許しを与える。
+
 **届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身が持つプライバシー・パブリシティ・人格の権利の主張には、許された使い方について §5.2(d) の約束が及ぶ —— §11.3 の虚偽の言明と表示は除く）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たなかった（**A6** の「前の版」）。
