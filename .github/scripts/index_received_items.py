@@ -31,10 +31,10 @@ from pathlib import Path
 REPO = "yutapr0117-design/portfolio"
 # (波の名, 出した者, PR の branch の型, issue の題の型)。順に当て、最初に合った波。型が None の欄はその種類に当てない。
 WAVES: list[tuple[str, str, str | None, str | None]] = [
-    ("Codex 1.7 参照移行 (routes)", "OpenAI Codex", r"codex/acd17-routes", r"(?:\[Codex\] )?ACD 1\.7 参照移行"),
-    ("Codex 1.7 変更追跡 (carry)", "OpenAI Codex", r"codex/acd17-carry", r"(?:\[Codex\] )?ACD 1\.7 変更追跡"),
-    ("Codex 1.7 事例比較 (facts)", "OpenAI Codex", r"codex/acd17-facts", r"(?:\[Codex\] )?ACD 1\.7 事例比較"),
-    ("Codex 1.7 の照合と試案 (codex/acd17-*)", "OpenAI Codex", r"codex/acd17-", r"\[Codex\] ACD 1\.7"),
+    ("Codex 1.7 参照移行 R", "OpenAI Codex", None, r"(?:\[Codex\] )?ACD 1\.7 参照移行"),
+    ("Codex 1.7 変更追跡 J", "OpenAI Codex", None, r"(?:\[Codex\] )?ACD 1\.7 変更追跡"),
+    ("Codex 1.7 事例比較 F", "OpenAI Codex", None, r"(?:\[Codex\] )?ACD 1\.7 事例比較"),
+    ("Codex 1.7 の issue (題に [Codex] ACD 1.7)", "OpenAI Codex", None, r"\[Codex\] ACD 1\.7"),
     ("Codex 1.7 局所照合 (reword-probe)", "OpenAI Codex", r"acd17/reword-probe", r"ACD 1\.7 言換検証 V\d+（局所照合）|ACD 1\.7 局所照合"),
     ("Codex 1.7 言換検証 (reword)", "OpenAI Codex", r"acd17/reword", r"ACD 1\.7 言換検証"),
     ("Codex 1.7 射程照合 (scope)", "OpenAI Codex", r"acd17/scope", r"ACD 1\.7 射程照合"),
@@ -67,11 +67,37 @@ SITE_WAVE = "サイトと検査の増分 (2026-08-24 の ACD より前の型)"
 ACD_START = "2026-08-24"  # ACD-1.0 を置いた日。これより前の PR は全部サイトと検査の増分
 
 
+# codex/acd17-<型> の型 → 波の名 (2026-12-24: 型が 48 に増え、1 つの波「照合と試案」に 1,229 本をまとめていた)。表に無い型は「ほかの型」
+CODEX_KINDS = {
+    "routes": "参照移行 R", "carry": "変更追跡 J", "facts": "事例比較 F", "joint": "併読 W", "lineage": "三版比較 Y", "ledger-context": "台帳の文脈 K",
+    "doccheck": "説明照合 D", "contrast": "対照案", "trim": "短縮案", "migrate": "照合移行 M", "ledger-pair": "台帳照合 L", "reading": "読解案",
+    "effects": "反例検査 E", "recast": "英文再構成", "check": "境界テスト B", "test": "境界テスト B", "proof": "審査検証", "compact": "短縮の検証",
+}
+
+
+def codex_wave(branch: str) -> str:
+    """codex/acd17-<型>… の波の名。型は表の鍵のうち最も長く合うもの。codex/acd17-<数字> は初回の試案。
+
+    >>> codex_wave("codex/acd17-ledger-context-k079"), codex_wave("codex/acd17-carry-jh174-873dfe7"), codex_wave("codex/acd17-055-x")
+    ('Codex 1.7 台帳の文脈 K', 'Codex 1.7 変更追跡 J', 'Codex 1.7 試案 (初回)')
+    >>> codex_wave("codex/acd17-axgrid"), codex_wave("claude/x")
+    ('Codex 1.7 ほかの型 (codex/acd17-*)', '')
+    """
+    m = re.match(r"codex/acd17(?:-(.*))?$", branch)
+    if not m:
+        return ""
+    rest = m.group(1) or ""
+    if not rest or rest[0].isdigit():
+        return "Codex 1.7 試案 (初回)"
+    hit = max((k for k in CODEX_KINDS if rest == k or rest.startswith(k + "-")), key=len, default=None)
+    return f"Codex 1.7 {CODEX_KINDS[hit]}" if hit else "Codex 1.7 ほかの型 (codex/acd17-*)"
+
+
 def wave_of(kind: str, branch: str, title: str) -> str:
     """1 件の波の名。どの波にも入らなければ ''。
 
     >>> wave_of("pr", "codex/acd17-routes-r012", "x"), wave_of("pr", "acd17/reword-probe-v418-979e46b", "x")
-    ('Codex 1.7 参照移行 (routes)', 'Codex 1.7 局所照合 (reword-probe)')
+    ('Codex 1.7 参照移行 R', 'Codex 1.7 局所照合 (reword-probe)')
     >>> wave_of("pr", "acd17/reword-v110-da6c253", "x"), wave_of("issue", "", "ACD 1.7 射程照合 S012｜…")
     ('Codex 1.7 言換検証 (reword)', 'Codex 1.7 射程照合 (scope)')
     >>> wave_of("pr", "b4c/census-small-reference-1224", "feat(census): …"), wave_of("pr", "fix/pomodoro-reset-silent", "fix(pomodoro)")
@@ -81,6 +107,8 @@ def wave_of(kind: str, branch: str, title: str) -> str:
     >>> wave_of("issue", "", "[議題 152] …"), wave_of("issue", "", "何でもない題"), wave_of("pr", "zzzzzzzz", "x")
     ('合議の議題 (issue)', '', '')
     """
+    if kind == "pr" and codex_wave(branch):
+        return codex_wave(branch)
     for name, _who, branch_re, title_re in WAVES:
         pattern = branch_re if kind == "pr" else title_re
         if pattern and re.match(pattern, branch if kind == "pr" else title):
@@ -121,8 +149,8 @@ def index(prs: list[dict], issues: list[dict]) -> tuple[dict[str, dict], list[tu
     >>> w["Codex 1.7 射程照合 (scope)"]["pr"], w["Codex 1.7 射程照合 (scope)"]["issue"], miss
     ({'MERGED': 0, 'CLOSED': 1, 'OPEN': 0}, {'CLOSED': 0, 'OPEN': 1}, [('pr', 9, 'zzzzzzzz')])
     """
-    waves = {name: {"who": who, "pr": {"MERGED": 0, "CLOSED": 0, "OPEN": 0}, "issue": {"CLOSED": 0, "OPEN": 0}, "numbers": [], "dates": []}
-             for name, who, _b, _t in WAVES}
+    blank = lambda who: {"who": who, "pr": {"MERGED": 0, "CLOSED": 0, "OPEN": 0}, "issue": {"CLOSED": 0, "OPEN": 0}, "numbers": [], "dates": []}
+    waves = {name: blank(who) for name, who, _b, _t in WAVES}
     miss = []
     for kind, items in (("pr", prs), ("issue", issues)):
         for it in items:
@@ -132,7 +160,7 @@ def index(prs: list[dict], issues: list[dict]) -> tuple[dict[str, dict], list[tu
             if not name:
                 miss.append((kind, it["number"], (it.get("headRefName") or it.get("title", ""))[:60]))
                 continue
-            w = waves[name]
+            w = waves.setdefault(name, blank("OpenAI Codex"))  # codex_wave の名は表に無い (型から作る)
             w[kind][it["state"]] = w[kind].get(it["state"], 0) + 1
             w["numbers"].append(it["number"])
             w["dates"].append(it["createdAt"][:10])
