@@ -1,0 +1,63 @@
+Source: https://opensource.org/meeting-minutes/minutes20070808
+        (OSI board minutes page: OSI Board Meeting Minutes, Wednesday, August 8, 2007; posted March 1, 2008, byline acoliver)
+Retrieved: 2026-10-17 08:58:41 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 187,018 bytes,
+        sha256 111cf2e932d8b3ccb282c952237d91bac7bed7fb7f8eb87e812fd277ad4f930b. The byte copy is fetch/2026-10-17/minutes/minutes_minutes20070808.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-24 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+March 1, 2008
+-
+acoliver
+OSI Board Meeting Minutes, Wednesday, August 8, 2007
+Attendance:
+* Mr. Ken Coar, Director
+* Ms. Danese Cooper, Director and Secretary / Treasurer
+* Mr. Rishab Aiyer Ghosh, Director
+* Mr. Russell Nelson, Director
+* Mr. Michael Tiemann, Director, President and Fundraising Chair
+* Mr. Bruno Souza, Director
+* Mr. Russ Nelson, Director
+* Mr. Ernest Prabhakar, Board Observer
+Meeting called to order 8:08 PDT with a quorum of Mr. Tiemann, Ms. Cooper, Mr. Coar, Mr. Ghosh; Mr. Prabhakar joined 8:12am PDT as Observer; Mr. Souza and Mr. Nelson joined at 8:15am PDT
+Agenda:
+1) President’s Report
+* Mr. Tiemann summarized our activities at OSCON. Discussion about need to develop working modalities that increase our effectiveness as an organization.
+* Discussion of setup of [email protected]
+2) Committee Reports
+* a) Treasury Report
+Report on current bank account and tee-shirt sales.
+* b) Fundraising Report
+Discussion of expected funds raised.
+* c) Secretary’s Report
+Discussion of process of reviewing minutes and publishing them. Set up working meeting Wednesday the 15th noon-2:00pm PDT via IRC.
+* d) License Approval Report
+Licenses pending not yet sufficiently discussed (so no votes pending). Discussion of process of retiring licenses.
+* e) Membership Report
+Mr. Souza directed to contact Mr. Andy Oliver, who is interested in volunteering to increase transparency of OSI. Suggestion that OSI spend energy on Software Freedom Day to promote OSI. Mr. Souza will investigate.
+* f) Open Standards Requirements Report
+Discussion of whether we can forward this issue any further without an available Chair. Process of ISO Fast-tracking of OOXML keeps this issue in public eye without additional effort on our part.
+3) Old Business
+* a) Proliferation
+Discussion of current state of Proliferation Categories. Mr. Tiemann proposed a “As Yet Uncategorized” bin for new licenses. Mr. Nelson will review the archive to determine retirement status of existing licenses.
+* b) Serving Two Masters Discussion
+Discussion about the inherent tension between approval of all licenses that match the OSD and desire to reduce overall number of licenses. Suggestion of pulling both discussions into one public discussion. Mr. Prabhakar will draft language for a motion to be voted at the August 15th meeting.
+* c) Terms of Use / Trademark Usage Guidelines
+Discussion of term of “Open Source” trademark eligibility.
+4) New Business
+* a) Executive Director discussion
+Discussion about idea of hiring an Executive Director as an independent consultant rather than an employee and aspects of the draft job description. Mr. Prabhakar and Mr. Coar volunteered to work on a Statement of Work for an Executive Director.
+* b) Adding Board Observers
+Discussion of possible inclusion of Andy Oliver as a formal Board Observer. Board Observers are invited by the President. Mr. Tiemann will invite Mr. Oliver to join the next board meeting.
+* c) Website Mirrors, Pagecounts, etc
+Discussion of delinquent page count issue. Mr. Mallet (our webmaster) is working on it.
+Discussion of translations issue. Ms. Cooper will work with Mr. Asay to institute an Alfresco-based solution to the problem. Ms. Cooper will respond to current Polish translation team request with this information.
+* d) MSFT open source submission PR
+Discussion of need to find PR resource to be prepared for increased interest in OSI if and when MSFT submits their license. Mr. Tiemann will approach Linux Foundation and OSAIA and Ms. Cooper will look for PR consultant.
+* e) Shareholder proposal from Jonas Kron
+Discussion of proposal received today in email. Item will be discussed at next regular board meeting September 5th
+Mr. Tiemann moved that we adjourn the meeting, seconded by Mr. Coar. Passed by general consent. Meeting adjourned 9:57pm PDT.
+----- end extracted text -----
