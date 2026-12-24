@@ -82,15 +82,23 @@ def classify_effect(c, parts):
 
 
 def replay_effect(c, text):
-    """retain → fault を条の中で置き換えて ADVERSE、retain → variant で MATCH になることを確かめる。"""
+    """Replay from the wording actually matched, preferring retain if both match."""
     import measure_trial as trial
     from measure_trial_book import word_delta
+    segment = clauses(text).get(c["section"], "")
+    if classify_effect(c, {c["section"]: segment}) != "MATCH":
+        raise ValueError("cannot replay unmatched effect " + c["id"])
+    source = "retain" if segment.count(c["retain"]) == 1 else "variant"
+    controls = [("fault", "ADVERSE")]
+    if "variant" in c:
+        controls.append(("variant" if source == "retain" else "retain", "MATCH"))
     out = {}
-    for new, expect in [(c["fault"], "ADVERSE")] + ([(c["variant"], "MATCH")] if "variant" in c else []):
-        variant, problems = trial.apply_edits(text, [{"clause": c["section"], "old": c["retain"], "new": new}])
+    for target, expect in controls:
+        edit = {"clause": c["section"], "old": c[source], "new": c[target]}
+        variant, problems = trial.apply_edits(text, [edit])
         if problems or classify_effect(c, clauses(variant)) != expect:
             raise ValueError(f"control failed ({expect}): " + repr(problems))
-        out["fault words" if expect == "ADVERSE" else "variant words"] = word_delta(text, variant)
+        out[target + " words"] = word_delta(text, variant)
     return out
 
 
@@ -155,6 +163,11 @@ def self_test():
                       ("may sell or may sell", "REVIEW-TEXT"), ("", "REVIEW-TEXT"), ("might sell", "REVIEW-TEXT")]:
         if classify_effect(e, {"1.1": a}) != expect:
             raise ValueError("effect " + expect)
+    from moved_clauses import RULE
+    sample = "Trial\n" + RULE + "\n  1.1  can sell\n\nEND OF TERMS\n"
+    reverse = replay_effect(dict(e, retain="is entitled to sell"), sample)
+    if reverse != {"fault words": 2, "retain words": 2}:
+        raise ValueError("variant-only replay " + repr(reverse))
     no_variant = {k: v for k, v in e.items() if k != "variant"}
     if classify_effect(no_variant, {"1.1": "can sell"}) != "REVIEW-TEXT":
         raise ValueError("an unregistered variant was accepted")
