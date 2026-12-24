@@ -308,6 +308,42 @@ def merge_readme(old: str, rows: list[tuple[str, str, str]], date: str, sides: l
     return re.sub(r"表は最後に束ねた日 \(\d{4}-\d{2}-\d{2}\) の値", f"表は最後に束ねた日 ({date}) の値", out)
 
 
+def sweep_what(rel: str) -> str:
+    """下の階の file と道具の、写しの「What」の 1 文 (束が運んだ file のうち、Codex が写しを付けなかったもの)。
+
+    >>> sweep_what("docs/architecture/acd-1.7-trials/reading-shift/QZ17-0011.json")
+    'Codex の記録 (reading-shift/ の 1 件・json)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
+    >>> sweep_what("docs/architecture/acd-1.7-trials/check_quote_options.py")
+    'Codex の道具 (check_quote_options.py)。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。'
+    >>> sweep_what("docs/architecture/acd-1.7-trials/cq17-review/notes.md")
+    'Codex の記録 (cq17-review/ の 1 件・md)。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。'
+    """
+    inner = rel[len(D) + 1:]
+    if inner.endswith(".py"):
+        return f"Codex の道具 ({inner})。同じ dir の記録を読んで照らす。repo の Check は呼ばない —— 回すときは `python3 -I` で。"
+    sub, _sep, name = inner.rpartition("/")
+    return f"Codex の記録 ({sub + '/' if sub else ''} の 1 件・{name.rsplit('.', 1)[-1]})。形を変えずに受けた。読み方は dir の README と、同じ波の道具が持つ。"
+
+
+def sweep_mirrors(date: str) -> list[str]:
+    """dir の全部の file (下の階を含む・.py や .json も) のうち、docs/files の写しの無いものだけに写しを作る。作った写しの path を返す。
+
+    2026-12-24 (統合の指摘): 道具は dir の直下の *.md の写しだけを作っていた。Codex が写しを付けなかった波 (QZ の記録 10 本と
+    check_quote_options.py) で、束の CI が docs の写しの Check で赤くなり、統合が手で足した。既に在る写しは触らない。"""
+    made = []
+    for path in sorted((ROOT / D).rglob("*")):
+        if not path.is_file() or "__pycache__" in path.parts:
+            continue
+        rel = str(path.relative_to(ROOT))
+        mirror = ROOT / "docs" / "files" / (rel + ".md")
+        if mirror.exists() or rel == f"{D}/README.md":  # README の写しは、下で専用の文で作る
+            continue
+        mirror.parent.mkdir(parents=True, exist_ok=True)
+        mirror.write_text(mirror_text(rel, sweep_what(rel), date), encoding="utf-8")
+        made.append(str(mirror.relative_to(ROOT)))
+    return made
+
+
 def spans(text: str, draft: str) -> list[tuple[int, int]]:
     r"""案の「前 *"…"*」の、草案 (空白と ’ を均す) の中の位置。草案に無いか 2 回以上在る句は位置にしない (重なりを言えない)。
 
@@ -523,6 +559,9 @@ def main(argv: list[str]) -> int:
             out = subprocess.run([sys.executable, str(ROOT / ".github/scripts/measure_trial_book.py"), rel, "--version", "1.6",
                                   "--select", sec.group(1) if sec else "1"], capture_output=True, text=True, cwd=ROOT)
             measured.append((p.name, self_report(text), tool_report(out.stdout + out.stderr)))
+    swept = sweep_mirrors(date)  # 直下の *.md の外 (下の階・道具) の、写しの無い file
+    if swept:
+        print(f"写しの無かった file に写しを作った: {len(swept)} 個 (例 {swept[0]})")
     readme = ROOT / D / "README.md"
     # 既に在る README は作り直さない (手で足した注を消さない・2026-12-24): 無い file の行だけを足す
     readme.write_text(merge_readme(old_readme, rows, date, side_lines), encoding="utf-8")
