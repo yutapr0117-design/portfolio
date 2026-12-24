@@ -61,12 +61,12 @@ decide what is worth translating, and gives you the commands to check the claims
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
   Software without restriction"* may well reach these rights. §6.1, §7 and §9 state expressly what a broad permission may already
   give, so **they are not grounds of uniqueness** (§1.134).
-- **Nearest approved licences.** Closest in effect to the Unlicense, MIT-0 and 0BSD (and to CC0,
-  which is **not** OSI-approved), and in patent terms to UPL-1.0, BlueOak-1.0.0 and
-  BSD-2-Clause-Patent, which grant patents but ask for a notice (BlueOak also asks for
+- **Nearest approved licences.** In effect, the Unlicense, MIT-0 and 0BSD (and CC0,
+  which is **not** OSI-approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and
+  BSD-2-Clause-Patent, which grant patents but ask for a notice (BlueOak also
   [agreement to its rules](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339)).
-  **Against those three it adds less**: no such terms, and a grant naming models and outputs (§8.4);
-  for training alone, BlueOak's can be wider ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
+  **Against those ACD adds less**: no such terms, and a grant naming models and outputs (§8.4);
+  for training alone BlueOak's can be wider ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
 - **The three weaknesses, first.** **No lawyer has read it**; **it has one adopter — this
   repository**; and **it is long**: its terms run longer than GPL-3.0's, a length a Committee
   member has held, with other faults, against another licence. None is repaired here. The first two are not published
