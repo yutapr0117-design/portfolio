@@ -491,3 +491,37 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2008-11-12-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt`
+
+## 1.609 理事会の議事録の 2014 年と 2016 年を当てた（掘削の 26 頁・写し 3 頁）—— ライセンスの決定の字は少ない。2016-01 に、既存の型と似たケベックの 3 本が「フランス語の原文のライセンスを持つため」という理由で 8 対 0 で承認された
+
+**方法**: §1.602 の逆側は、2014 年の 2 回と 2016 年の 3 回を「行を読んだだけで、頁の全体は読んでいない」と書いた。その 2 年を全部の頁に広げた。10-17 の掘削の議事録のうち file 名が 2014 と 2016 の 26 頁（同じ回の重複の頁 3 組を含む）を字にし、*licen[cs]*・*OSD*・*public domain*・*approv*・*reject*・*legacy*・*prolif*・*steward*・*patent*・*CC0*・*copyleft* のどれかを持つ 50 字以上の行のうち、冊に 6 語連鎖が無い行を全部読んだ（2026-12-24）。大半は、議事録の承認・加盟団体の承認・作業部会・予算の行だった。ライセンスの審査に関わる行を持つ 3 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方）。2016 年秋の対面の頁は §1.602 が既に置いている。語を持たない行は読んでいない。
+
+| 日付 | 何の行か | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|---|
+| 2016-01-13 | 法務の題目・ケベックの 3 本 | [*"Three licenses submitted by Gov of Quebec."*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L76-L76)、[*"Similar, permissive, weak copyleft, strong copyleft"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L77-L77)、[*"Primary reason for submission was to provide native French language licenses"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L78-L78) | 既存の型と似たライセンスが要る理由（B10・法域と言語） |
+| 同じ回 | 同じ段 | [*"Should include in any communications we should point out that this is an “International” license"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L79-L79) | 承認の後の置き場（分類） |
+| 同じ回 | 動議と採決 | [*"Motion (Richard): Approve the three Quebec Licenses as submitted."*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L93-L93)、[*"Vote: 8 Yes; 0 No; 0 Abstain."*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L96-L96) | 帰結 |
+| 2016-04-21・22（対面） | Popular License の頁 | [*"What is our process for reviewing license categories?"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L251-L251) と [*"ACTION: add list of projects that use each license"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L254-L254) | 分類の見直しと、使っているプロジェクトの一覧（B2） |
+| 同じ回 | 価値の提案の段 | [*"This is an expansion from the OSI’s original mission as the canonical license steward."*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L72-L72) | OSI が自分の役をどう書いたか |
+| 2016-06-08 | 新しい企画への方針 | [*"The board has been consistent in our neutrality (e.g. licenses)"*](rounds/2026-12-24-osi-board-minutes-2016-06-08-snapshot.txt#L52-L52) | ライセンスの間での中立 |
+
+**読み。**
+- (1) **この 2 年の理事会の議事録に、ライセンスの承認の基準を論じた行はほとんど無い。** 2014 年は 14 頁（同じ回の重複の頁 2 組を含む）で、ライセンスの審査に触れるのは、MIT に近く見える新しい提出が 1 本届いた（2014-03）、NASA のライセンスの状態を 1 人が尋ねた（2014-08）、の 2 行ほどである。審査の中身は list と委員会の側に在り、理事会の記録には結果だけが出る。
+- (2) **ケベックの 3 本は、既存の型と似ていると書かれたうえで承認された。** 説明は、3 本が permissive・弱い copyleft・強い copyleft に似ていること、提出の主な理由がフランス語の原文のライセンスを持つことだったこと、を並べる。採決は 8 対 0 だった。§1.604 の CeCILL（フランスの裁判所で執行できることが、重複でない理由として述べられた）と同じ線で、言語と法域は、既存の型と似たライセンスを新しく承認する理由として通ったことがある。ACD が挙げる理由のうち、献呈が働かない法域のための許諾は、この線に在る（入口が gap として挙げる 3 つには入っていない —— §1.605 の補い）。
+- (3) **使っているプロジェクトの一覧。** 2016 年春の対面は、Popular の頁の見直しの中で、各ライセンスを使うプロジェクトの一覧を足すという行動の項を書いた。承認済みのライセンスについての項で、審査の要件ではない。ACD を使うのはこのリポジトリ 1 件である。
+
+**逆側。**
+1. ケベックの 3 本の提出者は州政府で、公の機関が自分の言語で出すライセンスだった。個人の steward が法域を理由に出す提出に、同じ扱いが向くとは、この行からは言えない。
+2. 3 本は「International」の分類に置くと書かれている。承認はされても、広く勧める置き場ではない。同じ分類に置かれる見込みは、ACD にとって有利とも不利とも読める。
+3. 説明の「似ている」は、既存の型に対応する 3 本という意味で、重複を問題にした行ではないかもしれない。審査の議論（list の側）でどう扱われたかは、`ACD-1.0.review-readings-10.md` が Phipps 氏 2015-09-24 の通を引いている所までしか読んでいない。
+4. 「中立」（2016-06）は、別の企画（統治の型を勧めない）についての文の中の例で、ライセンスの審査の方針を述べた行ではない。「canonical license steward」も、会員の企画の段の 1 行である。
+5. 26 頁は語で当てた行から読んだ。語を持たない行に、ACD に当たる字が在りうる。
+
+**この節が establish しないこと**: 法域や言語を理由にすれば、既存の型と似たライセンスが承認されること。理事会が使用の一覧を審査に使うこと。2014 年と 2016 年の議事録に、ほかに ACD に当たる字が無いこと。
+
+**反映**: B10 の法域の段（§1.604 の CeCILL の行の隣）に、2016-01-13 のケベックの 3 本（似ていると書かれたうえで、フランス語の原文を理由に 8 対 0 で承認・逆側 1〜3 つき）→ ドシエ / B2 に、2016 年春の「使うプロジェクトの一覧を足す」（承認済みのライセンスについての項で審査の要件ではない、と同じ行に）→ ドシエ / 議事録の読了の記録（2014・2016 年の 26 頁を語で当てた・写しは 3 頁）→ 機械層（議題 155 の固定の一覧）/ 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2016-06-08-snapshot.txt`
