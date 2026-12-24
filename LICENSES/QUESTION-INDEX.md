@@ -8,7 +8,7 @@ canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md
 
 # If you were going to ask — where the answer already is
 
-There are **477** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **478** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -85,6 +85,7 @@ Filename links open the referenced document; the section, question and register 
 
 | Question | Where |
 |---|---|
+| Under what law does training need a separate permission? Doesn't naming it imply that it does? (asked of another licence on `license-review`, 2026-12-07) | **ACD does not say it does.** We know of no separate right in training; copyright and database rights reach acts it can involve, and the exceptions differ by law. Where none is needed, ACD takes nothing away (§10.1); where one is, §4.1 and §6.1 give the Dedicator's. A reader can still take the express words as a sign that one is needed, and that cost stays. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), [`against-2.md`](ACD-1.0.against-2.md) #360 |
 | Is §6 a policy position about AI training? | **No** — it grants, and states the Dedicator's own position on its own rights (§6.1, §6.2), and operates on its own footing (§6.5). [`submission-reference.md`](ACD-1.0.submission-reference.md) §1c |
 | Does it purport to defeat someone else's TDM reservation? | No. §6.2 is limited to the Dedicator's rights; §6.3 handles others' within §2.7. [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §6 |
 | Has the question §6.2 turns on actually been litigated? | Yes — HansOLG 5 U 104/24 (10 Dec 2025), on attribution of an agency's reservation and on machine-readable form; **not final, and read from the court's press release** (an official full text can be requested; we have not requested it). [`jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) §9a (9) / [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §6 |
