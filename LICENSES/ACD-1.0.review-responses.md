@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -288,26 +288,26 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> No lawyer has reviewed this text. I say that first because it changes how the
-> rest should be read. **I decided to have a licence of my own and said it
-> should aim at external approval; I gave the goal and the top-level direction, and an AI agent
-> generated the concrete legal design and the text under my standing delegation** (see the
-> provenance disclosure; I did not write a legal specification or supply a list of legal
-> requirements, and the name ACD-1.0, the generalised instrument and the submission material
-> took shape during that delegated work, whose concrete state I came to know afterwards).
-> **I do not review the repository** — what reaches me is a summary, not the files —
-> **but the licence is the exception: I read it in full and understood it before sending.**
-> I am the Dedicator and the steward: I decided to keep it, it is applied to my work, I read
-> it, I acted on that advice, and I answer for it. It was checked mechanically against the published criteria
-> rather than against professional judgement. Section 12
-> (moral rights) is the place where that matters most, because it turns on
-> Japanese law — Article 59 of the Japanese Copyright Act makes moral rights
-> personal to the author and inalienable — and on how a court would treat a
-> covenant not to exercise them. I would value a correction there more than
-> anywhere else in the document.
+> No lawyer has drafted or reviewed ACD-1.4, or any earlier version. The owner decided to have a
+> licence of their own and said it should aim at external approval; they gave the goal and the
+> top-level direction. An AI agent generated the concrete legal design and the text under a standing
+> delegation. The owner did not write a legal specification, supply a list of legal requirements, or
+> write the clauses.
+>
+> The owner read ACD-1.0 in full and understood it before posting it on 2026-08-26. That is not a
+> statement about ACD-1.4, the version to be submitted. Whether the owner has read ACD-1.4 in full is
+> for them to state when they submit it; this answer does not state it for them. The owner is the
+> Dedicator and the steward and answers for the text.
+>
+> The text was checked mechanically against the published criteria, which is no substitute for
+> professional judgement. Section 12 (moral rights) is where that matters most, because it turns on
+> Japanese law — Article 59 of the Japanese Copyright Act makes moral rights personal to the author
+> and inalienable — and on how a court would treat a covenant not to exercise them.
 
 **なぜここで起草の出自に触れるか**: A1 は「先に自分から述べる」節であり、**同じ節の中で
 起草主体を曖昧にしたら意味が無い**。詳細は `ACD-1.0.review-responses-meta.md` Q10。
+
+**2026-12-25 訂正**: 英文は、AI の書いた一人称で「ライセンスは例外で、送る前に全文を読んで理解した」と、版を言わずに述べていた。記録に在る読了は 1.0（2026-08-26 の投稿の前）だけで、出す版 1.4 については本人が提出のときに述べる（合議 議題 10・2026-11-24。入口 `REVIEWERS.md` はその日に直したが、この答えが漏れていた）。一人称は議題 30 により事実の文へ替えた。
 
 **是正の経緯（隠さず残す）**: 初版は「The drafting is my own」と書いており、**Q10 と正面から
 食い違っていた**。横断監査で見つけて「under my direction（私の指示で）」へ直したが、
@@ -315,21 +315,27 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 「**AI が自律的に起草し、人間は書いても逐条で指示してもいない**」という事実へ揃えた。
 **弱める方向の言い換えも矛盾である。** 三度目でさらに踏み込んだ —— **「ライセンスを作る」という判断自体、人間は出していない**（AI が必要と判断して設計・起草し、人間は存在を後から知った）。**事実を弱めるほうへ丸めない。** 四度目でさらに判明した —— **「独自ライセンスとして申請せよ」という提案も別の AI から出ており、人間発ではない**。**是正のたびに人間の関与が減った**というこの経過自体が、**私の下書きが実態より人間の主体性を高く見積もる方向へ寄っていた**ことの記録である。五度目では**人間がリポジトリを見ていない**ことが判明し、**六度目でそれはライセンス以外の話**であり **メール送付時には全文を読んで理解している**と訂正された —— **今度は私が逆方向へ行き過ぎた**。**そして 2026-09-23 に 7 度目が来た —— 今度は過小の側で、しかも一次資料を手元に持ったままだった。** steward の 2026-09-14 の手紙は **2026-09-15 から `rounds/` に逐語で在り**、*"I then told the AI that I wanted my own license to aim for external approval … **I gave the goal, and the AI generated and developed the license**"*（太字は我々） と述べている。**「『ライセンスを作る』という判断自体、人間は出していない」は誤りだった**（`against.md` #216）。**上の 2 度目（「人間は起草に関与していない」）・3 度目・4 度目の記述は、この訂正によって否定されている** ——条文を書いていないのは真だが、**持つ判断と上位の方向づけは人間発である。歴史として残すが、事実として読まないこと。** **5 回は過大に、6 回目と 7 回目は過小に書いた**のだから、教訓は「一方向に偏る」ではなく、より単純に —— **人間が何をしたかを、確かめずに書いていた**。書けるのは **(a) 本人が述べたこと / (b) リポジトリに証跡があること**の 2 つだけで、どちらでもないなら**その文は書かない**（「した」とも「していない」とも書かない）。
 
-### A2. 実使用が 1 件しかない
+### A2. 出す版 ACD-1.4 を使っている所が、いまは無い
 
 > **English:**
 >
-> One project uses this: mine. I have not sought adopters, and I would rather
-> say that plainly than present a single repository as an ecosystem. The
-> steward's repository provides a verifiable example: its [root licence](../LICENSE)
-> identifies the version applied there. That establishes use by the steward; a
-> claim of independent adoption would need a separately identifiable third-party
-> project, version and application notice. SPDX's
-> October 2026 guidelines distinguish one significant project from use confined
-> to the drafter; the latter does not demonstrate substantial use. That is the
-> basis for deferring a separate SPDX request. If the committee's view is that
-> a licence with one user should not be reviewed at all until that changes,
-> that is a reasonable position and I will accept it.
+> No project applies ACD-1.4, the version to be submitted, now. The only one that has is the steward's
+> own repository, from 2026-11-23 to 2026-12-04. Since then its [root licence](../LICENSE) has named
+> ACD-1.5, which is a different text. What it released under ACD-1.4 in that period stays dedicated
+> under ACD-1.4 (§2.2). No independent project is known to apply any version. OSI asks a submitter to
+> identify the projects already using the licence, and for ACD-1.4 today the answer is none. "One
+> project uses it" is true only on a day when the root licence names the version submitted, and it is
+> then use by the steward, not independent adoption.
+>
+> The Committee's rationale for MIT-0 (2020) says of non-use that
+> [*"this is not a basis for rejection"*](rounds/2020-08-04-license-review-mit0-committee-rationale-observed.txt#L51)
+> that OSI has applied in the past. That describes past practice and is not a promise. SPDX's October
+> 2026 guidelines do not count use by the drafter alone, which is the basis for deferring a separate
+> SPDX request. If the Committee's view is that a licence nobody uses should not be reviewed until
+> that changes, the course decided in advance is to withdraw and return with use to show
+> ([`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q20).
+
+**2026-12-25 訂正**: 旧文は「1 つのプロジェクトが使っている」と答え、証拠にルートの `LICENSE` を指していた。その `LICENSE` は 2026-12-04 から ACD-1.5 を名乗るので、審査者が link を開くと出す版と違う版が出る。提出の材料（`ACD-1.0.submission.md` §B.0 の 1）は 0 件と書いている。
 
 ### A3. 長い
 
