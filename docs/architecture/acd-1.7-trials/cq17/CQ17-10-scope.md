@@ -1,6 +1,6 @@
 ## 10. ACD 1.7 比較 scope —— 10.2 通知の指定がない場合だけ同伴する素材へ戻す
 
-- 前 *"At the time Section 10.2 states, a notice that a Dedicator places applies this Dedication to the material it identifies, whether by its words, by its place in a comment within a file, by a file name that refers to other material, or by markers that delimit part of a file, and, if it identifies none, to the material it accompanies."* → 後 *"At the time Section 10.2 states, a Dedicator's notice applies this Dedication to the material it identifies, whether by its words, by its place in a comment within a file, by a filename referring to other material, or by markers delimiting part of a file. If none is identified, the notice applies this Dedication to the material it accompanies."*
+- 前 *"At the time Section 10.2 states, a notice that a Dedicator places applies this Dedication to the material it identifies, whether by its words, by its place in a comment within a file, by a file name that refers to other material, or by markers that delimit part of a file, and, if it identifies none, to the material it accompanies."* → 後 *"At the time Section 10.2 states, a Dedicator's notice applies this Dedication to the material it identifies, whether by its words, by its place in a comment within a file, by a filename referring to other material, or by markers delimiting part of a file. If that notice identifies none, it applies this Dedication to the material it accompanies."*
 
 [1.6草案 §10.2](https://github.com/yutapr0117-design/portfolio/blob/549c1842b14f7e744afd1bb1b5a44d78a97e060e/LICENSES/ACD-1.6-DRAFT.txt#L560) に対する未採用案。[新規基準1・3・5](https://opensource.org/licenses/review-process)を読む際の問い。
 
@@ -8,15 +8,15 @@
 
 ### 先行案 [887](https://github.com/yutapr0117-design/portfolio/blob/549c1842b14f7e744afd1bb1b5a44d78a97e060e/docs/architecture/acd-1.7-trials/887-fallback.md) との差
 
-案887にある未指定時の扱いに独立した文を与える。コメントの位置、別素材を指すファイル名、区間の標識という手掛かりを残す。
+[反例#16241](https://github.com/yutapr0117-design/portfolio/issues/16241)を受け、初稿の受動態を改めた。案887の未指定時の扱いを別文にし、特定する主体を that notice と明示。通知ごとに対象を決める。
 
 ### 読み比べ
 
 - 基本例　単一ファイルの一部分を標識で特定し、残りに独自コードを追加する。通知が対象を特定するので同伴物全体へ戻らない。
-- 対照　標識と他の特定手段をすべてなくし、本人が適用のために通知を添える。対象は同伴素材になる。受け取った通知を残しただけの例はLH-72で切り分ける。
-- 戻す条件　none が直前の標識だけを指す、又は狭い別ライセンスの優先や通知者の権限を上書きするなら戻す。
+- 対照　同じ献呈者が、範囲指定のない根の通知と、一部だけを指定する別のACD通知を同梱する。後者があっても前者は同伴素材を指す。別条件への置換は仮定しない。
+- 戻す条件　別の通知が特定しただけで根の通知が働かなくなる、none が標識だけを指す、又は狭い別条件の優先を消すなら戻す。
 
-検出用の誤り（採用しない）　後の句に一度だけある `If none is identified` を `If no markers are present` に替え、二例の判断がどこで変わるかを確認する。
+検出用の誤り（採用しない）　後の句に一度だけある `If that notice identifies none` を `If no notice identifies any material` に替え、二例の判断がどこで変わるかを確認する。
 
 ### 再測定
 
