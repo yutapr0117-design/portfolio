@@ -525,3 +525,33 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2016-06-08-snapshot.txt`
+
+## 1.610 理事会の議事録の 2010〜2013 年と 2015 年を全部の頁に広げた（掘削の 73 頁・写し 2 頁）—— 新しい字は少ない。2013 年の担当は分類を支える「客観的で再現できる人気の測り」を作ろうとし、2015 年の理事会はケベックの提出に、認証つきの英訳と「local」という新しい分類を挙げた
+
+**方法**: §1.602 の逆側 8 が「行を読んだだけで、頁の全体は読んでいない」と残した回を含め、10-17 の掘削の議事録のうち file 名が 2010〜2013 年と 2015 年の 73 頁を、§1.609 と同じ語（*licen[cs]*・*OSD*・*public domain*・*approv*・*reject*・*legacy*・*prolif*・*steward*・*patent*・*CC0*・*copyleft*）で当てた。50 字以上で、議事録の承認・加盟・予算の行を除き、冊に 6 語連鎖の無い行を全部読んだ（67 頁に 1 行以上・2026-12-24）。要の行の大半は、言い換えか別の切り方で既に冊に在った —— 2012-03-07 の CC0 の帰結の 4 行、2013-03-06 の CeCILL の「どの分類に置くか」、2013-05-01 の「増殖について具体的な規則を」は、`rounds/` の写しと節が既に持つ。冊に字が無かった行を持つ 2 頁を、頁の全体の写しとして置いた。
+
+| 日付 | 何の行か | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|---|
+| 2013-07-17 | Villa 氏の報告（Licensing） | [*"Objective license data: I have restarted the conversation with Dr. Daniel German about creating objective, replicable license popularity data to supplement the license categories"*](rounds/2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt#L69-L69) | 分類を支える測り（B2） |
+| 同じ報告 | CeCILL | [*"CeCILL approved and publish on the web site"*](rounds/2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt#L66-L66) | CeCILL 2.1 の帰結（§1.604 の続き） |
+| 2015-05-13・14（対面・パリ） | 法務の題目・ケベックのライセンス | [*"We need certified English language translations of the license in order to start the license review process."*](rounds/2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt#L172-L172) | 英語でない原文の審査の入口 |
+| 同じ回 | 同じ段 | [*"We will likely need to create a new category of “local” licenses."*](rounds/2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt#L173-L173) と [*"Their next step is to proceed to license-review."*](rounds/2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt#L174-L174) | 承認の後の置き場（§1.609 の 2016-01 の「International」の前の段） |
+
+**読み。**
+- (1) **この帯で、理事会の記録に残る新しい字はほとんど無い。** 2010〜2013 年と 2015 年の 73 頁のうち、ACD に当たる行で冊に無かったのは上の 4 つである。§1.601〜§1.609 と合わせて、掘削の議事録 286 頁の 2005〜2023 年の帯は、どの年も、語で当てた行を 1 度は読んだことになる（当てた語と行の長さの下限は節ごとに違う —— 各節の方法の段）。
+- (2) **使用の測り。** 2013 年の委員会の担当は、分類を補うために、客観的で再現できる人気の測りを作る話を研究者と再開した、と報告した。「広く使われている」という分類を、数で支えようとした記録である。2015 年の「審査で使用を見るべきか」（§1.602）、2016 年の「使うプロジェクトの一覧を足す」（§1.609）と同じ線の上に在る。ACD を使うのはこのリポジトリ 1 件である。
+- (3) **英語でない原文と、新しい分類。** 2015 年の理事会は、ケベックの 3 本について、審査を始めるには認証つきの英訳が要ること、「local」という新しい分類を作ることになりそうなこと、を記した。翌年の承認（§1.609）では、分類の名は「International」になっている。ACD の本文は英語で、日本語の説明は参考である（この点で ACD は逆の向きの問題を持たない）。
+
+**逆側。**
+1. 人気の測りは、承認済みのライセンスの分類のための話で、審査の要件として書かれた行ではない。その後に測りができたかは、読んだ頁には無い。
+2. 「local」の分類は見込みとして書かれ、実際の名は変わった。分類の話は、承認の可否とは別である（`ACD-1.0.board-decisions.md` の 8.10 の項）。
+3. 73 頁は語で当てた行から読んだ。語を持たない行と、50 字に満たない行は読んでいない。「読み終えた」は、この測りの範囲でのことである。
+4. 2024 年より後の議事録は、§1.601 と §1.603 が読んだ頁のほかは当てていない。
+
+**この節が establish しないこと**: 理事会が人気や使用を審査に使うこと。2010〜2015 年の議事録に、ほかに ACD に当たる字が無いこと。
+
+**反映**: B2 に、2013-07-17 の「客観的で再現できる人気の測り」を、2015 年の 3 つの問い・2016 年の一覧と同じ段に（逆側 1 つき）→ ドシエ / B10 の法域の段のケベックの行（§1.609）に、2015-05 の「認証つきの英訳」と「local」の見込みを前の段として 1 句 → ドシエ / 議事録の読了の記録（2010〜2013 年と 2015 年の 73 頁を語で当てた・写しは 2 頁）→ 機械層（議題 155 の固定の一覧）/ 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt`
