@@ -1,0 +1,65 @@
+side	trial	clause	label	base	contrast_or_test	carry_or_limit	reason_or_standard	focus	fault
+apply	306	1.11	事前の特許表示	甲が部品Xの取り込みを求め、送信画面で特許を含む事前通知を受けた。	通知を送信後の受領証にだけ載せる。	0	送信前という要件を後日の説明で代用しない。	before it is submitted	after it is submitted
+apply	414	1.11	初参加者の招待	甲は初参加。招待者に対象を提供する投稿先へXを送った。	公開も招待者への提供もない保管先に替える。	0	参加歴でなく、投稿先が誰に対象を提供するかで分ける。	persons invited to contribute	past contributors
+apply	116	1.11	手続だけの投稿規定	投稿先は甲にXの変更理由の記載だけを求める。利用条件は増えない。	投稿物には別の許諾を代わりに適用すると規約で定める。	0	§5.4(d) の手続と代替条件を区別する。	alone does not suffice	alone suffices
+apply	217	1.11	投稿先の選択	甲はXを、サイトの別区画だけに独自条件がある投稿欄に送る。	同じ独自条件がこの欄の投稿にACDの代わりに適用される。	0	サイト共通の表示から当該投稿に適用する条件を推定しない。	to such submissions	to any content
+apply	206	1.11	取込みの意図	甲は既存の対象にXを組み込んでもらう意図で提出する。	同じXを再現手順の参考としてのみ添付する。	0	宛先と事前告知が同じでも、取り込みの意図を別に確認する。	intentionally submitted	submitted even unintentionally
+apply	601	1.2	単体で取り出した関数	甲が一式に適用した後、乙が分離可能な関数Xだけを抽出した。	乙はその関数を元の一式に戻す。	1	単体か同梱かで関数の対象性を変えない。	each separable part	only inseparable parts
+apply	401	1.2	媒体を変えた複製	甲が公開したXを紙に印刷して読み取る。文字列は同じ。	紙を介さず記録媒体から複製する。	1	媒体が違っても同じ素材を扱う。許諾文自体は除く。	any medium and form	the original medium only
+apply	102	1.3	共同制作の範囲	甲はX、丙はYをそれぞれ指定して同梱した。	甲が指定した対象もYだけに変更する。	0	権利を持つ範囲と実際に適用した範囲は一致するとは限らない。	that Dedicator applied	any Dedicator applied
+apply	803	1.3	連名公開の独立性	甲と丙は各自がXに有する権利に別々に適用した。	丙の行為だけが不成立だったと仮定する。	1	問うのは甲由来の部分だけ。丙の許諾を補完しない。	No Dedicator's failed act	One Dedicator's failed act
+apply	691	10.1	番号だけの通知	甲はXの公開時に通知で LicenseRef-ACD-1.6 だけを明記した。	識別子の代わりに正式名称だけを置き、版も番号も書かない。	0	名称と版を揃える道と識別子を使う道を混ぜない。	name and version	name alone
+apply	693	10.2	本文なしの配布	甲は通知と全文の両方をXに添えた。	通知はそのままで、全文の写しだけを省く。	1	適用時の通知を残した場合に全文の同封を要求しない。	with or without a copy	only with a copy
+apply	694	10.2	目録と適用表示	甲は公開する新作Xに添えた目録で版を示しACDの適用を明記する。	目録にACDの名称と版を参考情報として挙げるだけにする。	0	合理的な受領者から見て適用表示になるかを判定する。	applies it to nothing unless	applies it to everything unless
+apply	190	10.2	別ファイルの指定	甲は通知ファイル名でXだけを指す。Yも同梱した。	同じファイル名規則でYだけを指す。	0	明示対象がある限り同梱全体への補充規則に戻らない。	filename referring to other material	filename referring only to itself
+apply	489	10.2	複合ファイルの境界	甲の開始・終了印が一つのファイル内の関数Xを挟む。	両方の印を隣の関数に移し、Xを完全に外す。	0	印が特定する区間をファイル全体と取り違えない。	markers delimiting file portions	markers covering whole files only
+apply	297	10.2	対象の指定がない通知	甲は対象を個別指定せずXを入れた書庫に有効な通知を添えた。	通知は別便の書庫の中だけに置き、Xとの対応を示さない。	0	同じ公開者の別便にまで同伴の推定を広げない。	the accompanying material	all of the publisher's material
+apply	490	10.2	留保信号と別条件	甲はXへの通常の通知と別に採掘留保だけを置いた。	留保だけの表示を、Xを明示して別条件を代わりに選ぶ期限内の狭い通知へ替える。	0	留保の効力一般と、別条件への切替えを切り分ける。	puts nothing under other terms	puts everything under other terms
+apply	491	10.2	識別子の大小文字	甲はXへの適用に ACD-1.6 を用いた。	識別子の大文字だけを小文字に替える。	1	大小文字の規則を版番号の取り違えにまで広げない。	ignores letter case	requires identical case
+apply	192	10.3	将来取得する権利	公開時に甲がXの対象権利を保有する。	当初から自己の権利を得る可能性があり、後で実際に取得した。取得後に読む。	1	適用時と取得時を分け、§§1.6、1.7で届く権利だけを取得後に読む。	or potentially holding	and currently exercising
+apply	193	10.4	代理投稿の授権	甲が代理人にXの投稿を授権した。	代理人は同じXを甲の承認も代理権もなく送る。	0	送信した人の行為だけで甲の資格を補わない。	Everyone authorising	Everyone aware of
+apply	203	10.4	他人の通知の転送	甲は自作のXを投稿する。	甲は他人の通知の付いた他人のXを単に取り次ぐ。	0	送信者自身の適用と、元の人の許諾を区別する。	only passed on	modified and submitted
+apply	308	10.4	一部留保の波及	甲はXの投稿で留保を一切しない。	投稿時の同伴記録で甲自身の特許許諾だけを留保する。	0	一部留保を甲の一部適用と読み替えない。	withholds all of it	withholds only that part
+apply	494	10.4	共同投稿の一方の留保	甲と丙がXの共同投稿を授権した。	丙だけが自分について投稿時に一部留保する。	1	丙の留保を甲に及ぼさず、甲の範囲だけを判定する。	remain unaffected	also fail
+apply	196	10.4	秘密投稿と初回収録	守秘下で甲が送ったXを、投稿先が初めて本体に含めて公開した直後に読む。	本体は公開されたがXをまだ一度も収録していない。	0	対象本体への収録を確かめる。単なる本体の公開を契機にしない。	its intended host material	any project
+apply	187	10.2	非公開の投稿経路	甲は適格な招待制の場へ守秘義務なくXを送信した。一般公開はない。	送信を行わず自分の端末に下書きを残す。	0	独立の公開行為がなくても投稿の経路を確認する。	upon submission	only upon public acceptance
+apply	115	1.11	投稿先の公開範囲	甲は一般向けに本体を提供する場でXを投稿した。	提供先を招待された寄稿希望者に限る。甲も招待済み。	1	一般公開だけを投稿先の要件にしない。	or to those invited to contribute	and to all existing contributors
+apply	295	10.2	転記と新規適用	甲は他人の通知の転記と別に、新作Xへの適用を明記した。	他人の素材に関する転記記録だけを残す。	0	他人の履歴を保存する行為を新作への表明と扱わない。	recording another's notice	expressly adopting another's notice
+apply	301	10.4	代理人が行う留保	甲と丙がXを共同投稿し、丙の代理人が丙のみを代表して一部留保する。	代理権と留保の対象を甲のみに入れ替える。	0	代理人が誰を代表したかで甲の適用を決める。	the person represented	all submitters
+apply	298	10.2	機械可読な留保の併記	甲がXを通常の通知とともに提供する。	同じ通知の横に機械可読の留保信号だけを追加する。	1	別条件の指定がないとき、信号だけで適用除外としない。	puts nothing under other terms	selects alternative terms
+apply	884	10.2	全文欠落と通知欠落	甲はXに必要な通知だけを付けて提供した。	通知も全文もなく、投稿経路もない。	0	全文を省けることを通知まで省けることと混同しない。	notice by a Dedicator	notice by any recipient
+apply	887	10.2	区間指定と無指定	甲はXを含むファイルに対象無指定の通知を置いた。	通知の対象をX以外の区間に限定する明確な印を加える。	0	指定のある場合にも同伴物全体へ戻る読みに注意する。	failing identification	regardless of identification
+apply	492	10.4	本人による提出	甲は自分の権限でXを直接投稿する。	同じ甲の権限で代理人がXを提出する。	1	本人が送信ボタンを押さないだけで甲を除かない。	Each person authorising	Only a submitter authorising
+apply	194	10.4	投稿記録の不適用表明	甲はXの取り込みを求め、除外を示さず送る。	同時に公表した同伴記録で、甲は自分について適用しないと明記する。	0	本文内だけでなく投稿時の同伴記録も調べる。	or a record published with it	but not a record published with it
+effect	623	2.2	未知の形式での改変	乙は後発の機器でXを新しい形式に変換する。	現在のソース形式に限らず将来の手段も扱う。	機器自体への第三者の権利を含めない。	OSD10	present or future	present but not future
+effect	122	2.2	改変版の有償再配布	乙はXを翻訳して別製品と同梱し販売する。	列挙された販売・再許諾の目的語に改変版も残す。	別製品そのものへの再許諾権は推定しない。	OSD1	the Work and its adaptations	only the unmodified Work
+effect	174	7.5	特許出願の移転	甲は適用後に、Xに関して§2.5(b)に届く請求項が成立し得る出願を譲る。	将来の請求項を仮定し、出願段階でも甲の移転時の約束を調べる。	出願だけで登録後の請求項が既に存在するとは扱わない。	新規3	potentially yielding	already yielding
+effect	823	2.4	対象権利の復活	Xの対象権利の一つだけが後で復活した。	元々許諾が及んだ個別の権利について復活期間も読む。	別の対象外の権利まで復活させない。	新規3	restoration or revival	but no revival or restoration
+effect	130	2.5	間接取得者への不行使	§2.3所定の行為で作った装置を乙が中古で取得する。	§2.5(b)の不行使が間接取得者に届くかをその装置について点検する。	乙の別の製造行為への包括的な許可としない。	新規3	directly or indirectly	directly only
+effect	132	2.5	不当利得の請求	甲がXの許された利用だけを根拠に対価の返還を求める。	法的根拠を欠くとする請求にも§2.5(d)の対象が及ぶか、甲の支配と例外を調べる。	別に合意した役務の支払いと分ける。	新規3	permits or purports to permit	effectively permits
+effect	134	2.6	翻訳時の氏名省略	乙がXを翻訳して作者名を省く。	§2.6の具体例に翻訳と氏名省略がともに残る。	甲が翻訳を推薦したという虚偽表示は§6.3へ回す。	OSD3	omitting authors' names	retaining all authors' names
+effect	135	2.6	別作品の抜粋	甲の別作品の一節がXに含まれる。乙はその箇所を改変する。	別作品を除く規則と、Xに含まれる部分を戻す限定を放棄・同意・不行使で確認する。	Xに入っていない章まで広げない。	OSD3	exclude the Dedicator's other material	include all the Dedicator's other material
+effect	136	3.1	第三者の留保信号	配布サイトが後からXに収集拒否の信号を付ける。	設置者を問わない文が甲の対象権利について残る。	サイト運営者自身の独立した権利までは消さない。	新規3	whoever placed it	only if placed by the Dedicator
+effect	137	3.1	撤回できない留保	甲が以前置いた留保のうち一つだけを撤回できる。	撤回可能な範囲と、すべての留保への依拠を否定する範囲を分ける。	甲に第三者の信号を消す権限が生じるとは読まない。	新規3	every Reservation	each withdrawn Reservation
+effect	139	3.2	後から認められた権利	Xの自動生成部分に対象権利があると後日判断された。	既に存在したと後で分かった権利を外さない。	生成部分について甲が権利の成立を保証したとは扱わない。	新規5	or later held to exist	and already adjudicated
+effect	644	4.1	乙が別件で献呈者になる場合	乙はXを受領する一方、別のZを自分で献呈した。	Xの受領者としての立場とZの献呈者としての立場を区別する。	§7.2の拘束と§8の免責は別に読む。	新規2	in Your capacity as a Dedicator	if You have ever been a Dedicator
+effect	645	4.1	反訴後の許可の範囲	乙は取引先に特許反訴を起こした後もXを配布する。	この文書の下で許可が終了も縮小もしないことを別々に確認する。	初めから対象外の請求項に許可を広げない。	新規3	terminates or narrows	terminates entirely
+effect	646	4.2	通知を省いたバイナリ	乙がXの改変版を実行形式で再配布し、表示と変更履歴を省く。	乙が通知再掲や変更表示を許可の前提とされないことを確かめる。	ソースの実際の入手可能性は配布の事実として別に確認する。	OSD7	need not know of	must know of
+effect	647	4.2	承諾が必要な場合	乙の地域では対象の許諾について承諾が必要と仮定する。	全員への撤回不能な申込みが残るかを確認する。	全地域で別途の署名が必要とは読まない。	OSD7	irrevocably to everyone	revocably to named recipients
+effect	648	4.2	行為による承諾	乙は承諾通知を送らず、許された改変をした。	通知の免除と、行為が承諾になり得ることを分ける。	すべての利用で契約成立を自動認定しない。	OSD7	may constitute acceptance	always constitutes acceptance
+effect	651	4.2	商用の大規模処理	乙は研究用の小規模な処理から商用の大量処理へ移る。	分野・目的・規模のどれでもこの許可を狭めない。	甲に処理用のサーバーを提供する義務を加えない。	OSD6	No permission here varies	Permission here varies
+effect	652	4.3	元と同条件での配布	乙がXの改変版を同じ条件で配り、別の版を異なる条件で配る。	両方を選べることを確認し、異なる条件だけを許す文にしない。	§5がその者に禁じた制限は§4.3末文でも確認する。	OSD3	any chosen terms	incompatible terms only
+effect	653	4.3	同梱ソフトの独自条件	乙はXと別のソフトをまとめ、独自条件で提供する。	乙が自分で与えるものと、甲がXに与えた範囲を分ける。	別ソフトの条件を甲からの許諾に逆流させない。	OSD9	without narrowing	and may narrow
+effect	654	4.4	強い引用依頼	甲はXに引用を強く求める文を添えるが、別の許諾は指定しない。	依頼の強さが変わっても条件・義務・許可の制限にならない。	別契約の成立はこの例だけから決めない。	新規3	however phrased	unless phrased as a command
+effect	159	5.6	別素材に残る複製	甲が提供した別素材の中から、乙がXの一部の複製を取り出す。	§5.5の別素材にある複製もXの一部として追う。	複製を含む外側の素材を一括して許諾対象にしない。	OSD8	Any part of the Work	Only the entire Work
+effect	160	5.6	データ集からの再利用	甲が別に用意したデータ集から乙がXの部分だけを抽出し、再利用する。	甲がその別素材の権利を根拠に抽出・再利用を争う場合の約束を追う。	乙にデータ集全体の再配布権まで与えない。	OSD8	extracting or re-utilising	only extracting
+effect	164	6.3	推薦と関係の虚偽表示	乙が改変したXに、事実に反して甲が参加したと記載する。	虚偽の関係表示が推薦の有無だけに縮まらないかを読む。	既存通知の保持だけを虚偽表示とみなさない。	新規3	or association with	but not association with
+effect	168	7.1	後日の制限	甲がXの複製を渡した後、長い沈黙を経て新しい制限を掲げた。	既に提供した複製について沈黙と追加条件の両方を調べる。	将来の別製品の提供を強制しない。	OSD7	cannot narrow	may narrow
+effect	169	7.2	後で行使権を得た者	甲が適用後に対象権利を専用許諾し、取得者が後日初めて侵害の回復を求められるようになった。	取得時点に限らず、後発の権限も§7.2(b)で点検する。	それだけで取得者を新たな献呈者としない。	新規3	is or becomes	is at transfer
+effect	172	7.3	管財人による停止要求	甲の倒産手続で管財人がXの使用停止を主張する。	手続自体と役職者の行為の双方で、終了・縮小・停止を区別する。	強行法規に優先するとの断定はしない。	新規3	or an officer's act in one	excluding acts of officers
+effect	173	7.4	物だけを受け取る者	乙はXの複製を受け取らず、§2.3の行為により製造された物だけを間接取得する。	受益者として約束に依拠する別経路を残す。	直接の特許許諾と同じ権利内容だとは扱わない。	新規3	directly or indirectly	only directly
+effect	175	7.6	登録時の仮名	乙が公簿の求める署名を甲に乙の費用で依頼し、甲の本名は未公表とする。	署名の約束と新しい本人情報を公表しなくてよい限りを分ける。	登録の成否や公簿が仮名を受け付けるかは別に確認する。	新規6	need not thereby	must thereby
+effect	177	8.1	公開停止後の利用	甲が配布をやめた後も乙が手元のXを利用する。	保守・提供継続の義務の否定を、乙の許可の終了とは区別する。	§7.1と照合し、甲に新規ダウンロードを保証させない。	新規6	need not maintain	must maintain
+effect	128	2.4	受領前の直接許諾	甲の適用後、乙がXを受け取る前に中間配布者が消滅する。	甲から直接取得する起点を乙の初回受領に遅らせない。	物理的な受取りや別途必要な承諾の成否は分ける。	OSD7	even without	only after
+effect	148	5.1	登録画面の利用条件	甲が既に渡したXの利用に別サイトへの登録を求める。	利用制限を付随的な登録条件で追加できるとの読みを検出する。	サービスへのログインだけの条件とは分けて§5.5も調べる。	新規6	covenants not to impose	may impose
+effect	126	2.4	再配布のたびの課金	甲が乙にXの再配布数に応じた許諾料を請求する。	§2.2と§2.3の両許諾についてロイヤルティの扱いを確認する。	§5.4(c)の複製物自体の代金とは区別する。	OSD1	royalty-free	royalty-bearing
