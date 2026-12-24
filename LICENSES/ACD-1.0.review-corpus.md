@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -497,6 +497,11 @@ portfolio-aa の指摘で、`submission-reference.md` の同じ主張も同日�
 **独立な 2 つの出典が同じ向きを指している** ——Perens 氏（2024-04・`license-discuss`）と
 **Chestek 委員長が「OSI は受け入れる」と述べた形**（2025-02・`license-review`・§1.67 R4）。
 **§8.1 はその向きに在り、§8.4 は意図して外へ出る。**
+**2026-12-24 追記（逆側・`errata-2.md` E89・E95）**: この 2 つだけを並べると、同じ Chestek 氏の後の文が落ちる。
+2025-10-23 に氏は、OSN の *"as delivered by the Licensor"* に限る許諾を、直に受け取った人だけへの許諾と読めるとして
+[*"That's not acceptable in an open source license."*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L45-L46) と書いた。§8.1 の *"as made available by the
+Dedicator"* は同じ形の語で、1.4 の答えは §1.6 と §4.6（受け手は誰でも自分の立場で You）である。R4 の形は
+*"alone or in combination with the preexisting software"* を含むが、§8.1 は寄与者の請求項についてその組み合わせを名指さない。
 
 ### 🔴 同じ人が、献呈そのものについて我々に不利なことも述べている
 
