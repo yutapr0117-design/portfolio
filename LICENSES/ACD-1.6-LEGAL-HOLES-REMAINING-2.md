@@ -21,7 +21,9 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語
 - **この節に置かないもの**: 1.7 の採用の印（引用の直後の「〔1.7 草案（G・組）: …〕」）は、行の語が草案で変わった記録なので、1 冊目の行の中に残す。印で 1 冊目が advisory を越えた日には、その日のうちに、印でない古い段（当て直しの注など）をこの節へ移す。1.8 の採用の日に測り直す（議題 154 の本文の条件）。
 - **逆側**: 注が行から離れるので、1 冊目の行だけを読む人は訂正を見落とす。1 冊目の頭の 1 行と、下の一覧と、道具の「注あり」で手当てするが、行の中の注より弱い。
 
-**注の在る LH**: （まだ無い）
+**注の在る LH**: LH-9
+
+**LH-9 への注（2026-12-24・ドシエ）**: known-limits の「Contributions deemed by a notice」の項には効かない（行の記述は変えない・材料の追加）。掲示でみなす寄与について、起草者の側の古い文が在る（`ACD-1.0.review-readings-13.md` §1.598）。Lawrence Rosen 氏（2004-09-10・役の署名なし・法的助言ではないと書く）は、サイトの掲示で投稿物を自分の財産にするという条項について [*"Do I think he'll be able to enforce an implied and unexecuted IP assignment"*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L33-L33)（*like that one? No.* と続く）と書いた。投稿で非独占の許諾を与えるという掲示には [*"Such a notice is probably not even needed."*](rounds/2004-09-license-discuss-rosen-ownership-not-transferred-by-disclosure-observed.txt#L53-L53) と書いた。Dedication は許諾だけでなく放棄と約束を含むので、許諾の部分は後者に、放棄の部分は前者に近い（我々の読み）。**逆側**: 「要らないくらい」は、頼まれずに送られた情報を使うことについての文で、権利の放棄を掲示でみなすことには触れていない。有利な半分だけを取れない。一般の答えで、どの法域の法かも言っていない。
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
