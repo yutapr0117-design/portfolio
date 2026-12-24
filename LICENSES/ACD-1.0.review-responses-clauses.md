@@ -448,45 +448,57 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 **残る問い**: 条文は個別の特徴がどの内容から生じたかの立証方法を定めない。多段の計算のどこまでが Work の Computational Use の結果かも、作例だけでは確定しない。外部レビュー（`ACD-1.0.discussion-log.md` ラウンド 0 #3）が求めた境界の説明は、現行本文の §§8.1・8.4・8.5 と、具体的な事実に当てて行う。許諾の射程を示すことと、特定の実装について法律家が結論を出すことを分ける。
 
-**Q. §8.2 は「Dedicator によって終了させられない」と限定するのに、§10.4 は「いかなる理由でも終了しない」と限定していない。どちらが本当なのか。**
+**Q. §8.2 は「Dedicator は終了させられない」、§10.4 は「いかなる理由でも終了しない」と言う。法律が許諾を終わらせる場合まで否定しているのか。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> Both, and the difference is not accidental — but the text does not explain it, so it is worth
-> setting out.
+> No. Both sentences are about termination **under the document**, and both say so. §8.2: the
+> patent licences "are not terminable by the Dedicator under this Dedication on any ground".
+> §10.4: "No permission granted by this Dedication terminates under it, for any reason."
 >
-> §10.4 is the general statement: "No permission granted by this Dedication terminates for any
-> reason. This Dedication contains no termination provision and no revival provision, because it
-> contains nothing that You could breach." That is unqualified because it is a statement about
-> **the document**: there is no clause anywhere that ends a permission, so nothing in the
-> instrument can terminate one.
+> **Why there are two.** §10.4 covers every permission. §8.2 repeats the point for the patent
+> licences, because that is where a reader expects a retaliation clause: Apache-2.0 §3 ends its
+> patent licence when the recipient files a patent claim over the Work. ACD has no such clause,
+> and §8.2 says so in that place.
 >
-> §8.2 addresses a different worry. Patent grants in widely-used licences commonly *are*
-> terminable — Apache-2.0 §3 ends the patent licence on the filing of a patent claim — so a
-> reader arriving at §8 expects to find a retaliation provision and needs to be told, in that
-> place, that there is none. Saying "not terminable **by the Dedicator** on any ground, including
-> the commencement of … patent litigation" names the actor the reader is worried about.
+> **What the law can still do, as we read it. No lawyer has checked this.**
 >
-> **Why the narrower wording is the honest one.** No licence can promise that a permission
-> survives every external event: a court can hold a provision ineffective, a statute can change,
-> a jurisdiction may not give effect to part of the instrument. §10.4 says the *document*
-> terminates nothing; §8.2 says the *Dedicator* cannot terminate. Neither claims that no
-> external force could ever disturb a permission, and §13.2 disclaims exactly that warranty —
-> it does not warrant "that any Section of this Dedication is effective in any jurisdiction".
+> - **United States, copyright.** Under 17 U.S.C. §203 an author, or the statutory successors,
+>   can end a licence during a five-year window that normally opens 35 years after the grant,
+>   by written notice in advance and [*"notwithstanding any agreement to the contrary"*](rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt#L18).
+>   A work made for hire is outside it. The section can reach the licence in §4. By its words
+>   ("transfer or license") it does not reach the surrender in §3, if that surrender is
+>   effective, which is itself unsettled. Whether the covenants in §5 would survive is open. It
+>   does not reach the patent licences in §8.
+> - **Germany and France, if a court treated the grant as a gift.** The donor may revoke a gift
+>   for serious misconduct by the recipient, against that recipient only (`errata-2.md` E86).
+> - **Anywhere.** A court may hold a section ineffective, and §13.2 does not warrant "that any
+>   Section of this Dedication is effective in any jurisdiction".
 >
-> If a reviewer reads §10.4 as promising more than that, the answer is that it does not, and the
-> narrower §8.2 is the better guide to what is actually being undertaken. The other side, stated
-> plainly: the 1.0 words "terminates for any reason" can be read as more than a statement about
-> the document, and ACD-1.4 narrowed them to "terminates under it, for any reason" (T81) for
-> that reason.
+> **ACD is not alone in this.** Apache-2.0 also calls its copyright licence "perpetual" and
+> "irrevocable", and the same statute applies to it. Lawrence Rosen, signing as OSI's general
+> counsel, answered the point for his own Open Software License on `license-discuss` in 2003:
+> the statutory escape [*"shouldn't prevent parties from saying "perpetual" when they honestly, sincerely, presently intend it to be forever."*](rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt#L33-L34)
+> *Converse, at the same weight:* he was defending his own drafting, not giving an OSI decision;
+> the correspondent he answered thought the bare word would mislead lay readers, and that
+> objection reaches the "irrevocable, perpetual" of ACD-1.4 §4.1 too.
+>
+> **Versions.** ACD-1.0 to 1.3 said "terminates for any reason" and "not terminable by the
+> Dedicator on any ground", without "under". Read as statements about the law, those were too
+> broad. ACD-1.4 corrected both (T81, T85; `errata-2.md` E86). ACD-1.0, the text posted to
+> `license-discuss`, still has the old words.
 
-**なぜこの問答を足すか**: 本文の自己言及的な主張 9 件を機械的に検証した副産物である。
-9 件はすべて真だった（「無い」と述べた条項は実際にどこにも無い）が、**同じ事柄を 2 箇所で
-述べていて限定語だけが違う**箇所が 1 つ見つかった。
-
+**なぜこの問答を足すか**: 本文の自己言及的な主張 9 件を機械的に検証した副産物で、同じ事柄を
+2 箇所で述べていて限定語だけが違う所が 1 つ見つかった（1.0〜1.3 の §8.2 と §10.4）。
 **同じことを 2 度述べる文書では、限定語の差が意味を持つ。** 審査者は必ず狭いほうを読んで
-「では広いほうは何なのか」と問う。**説明できるなら書いておく、説明できないなら直す** ——
-今回は説明できるので書いた（片方は文書についての言明、片方は行為者についての言明）。
+「では広いほうは何なのか」と問う。
+
+**2026-12-25 書き直し**: 旧答えは 1.0 の §10.4 と §8.2 の語（§10.4 の *"because it contains nothing that You could breach"* ほか）を引き、
+「差は意図したもの」と守っていた。1.4 は両方の条に *under* を足したので、守るべき差はもう無い。残る問いは
+「では法律は何ができるのか」で、旧答えはそれを「裁判所・法律の改正」とだけ書き、米国の法定の終了権
+（`ACD-1.0.jurisdictions.md` §5a）と贈与の撤回（E86）を名指していなかった。**逆側**: 名指せば、「撤回不能」が
+米国の §4 では 35 年後に破れうることが、この問答を読む審査者の目に先に入る。言われてから認めるより先に書く。
+§203 の適用の要件と、§3・§5 に届くかは、法律家が確かめていない。
 
 ### §9 MACHINE-GENERATED MATERIAL
 
