@@ -176,7 +176,8 @@ of copyright** or words of the same purport **that such person knows to be false
 > **Why I do not think the requirement reaches them.** The requirement, in the one application of it that we read, was about the **allocation of the rights the licence deals in**; one application cannot establish the full scope of the Committee’s criterion. The
 > application I have read (ModelGo Attribution 2.0, 2026-09-22) concerned a termination that
 > fired on claims against the Licensor but not on claims against a licensee, so one class of
-> participant could be sued without consequence and another could not. **ACD-1.0 has no class
+> participant could be sued without consequence and another could not. (The next day its steward
+> replaced the clause with one that applies [*"regardless of who is sued"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L145); in the exchange we read nobody applied the criterion to its disclaimers, which is silence and not a ruling.) **ACD-1.0 has no class
 > structure of that kind**: there is no condition (§10.1) and no termination (§10.4), so there
 > is no position for anyone to hold that another does not.
 >
