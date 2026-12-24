@@ -21,7 +21,13 @@ CQ17の11案を同じ1.6草案に当てて比較する。
 
 ## Constraints
 
-違う草案を比較するときは --candidate で句だけを探す。機械判定は同じ法的効果の確認を含まない。
+違う草案を比較するときは --candidate で句だけを探す。同じ条内で対象句以外が変わった場合も拾うには、元の1.6草案を保存し、次のように追加で渡す。候補だけを渡したときの句の出現数、CSV列、終了値の規則は変えない。
+
+```sh
+python3 -I -B docs/architecture/acd-1.7-trials/check_cq17.py --candidate "$candidate" --context-from "$original"
+```
+
+`original` は固定した1.6草案のパス、`candidate` は比較先のパス。対象条を空白正規化し、元の条又はその案だけを反映した条と一致しなければ `reread`（終了値1）へ送る。例えば§2.4の `They are irrevocable` を `They are revocable` に替えても、04の直接許諾の句は1回残る。従来の句だけの比較では before、条全体では reread となる。別の正当な変更が同じ条にあっても読み直しになる。別条の変化や法的効果の確認は含まない。
 
 ## Change impact
 

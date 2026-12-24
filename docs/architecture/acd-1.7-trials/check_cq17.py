@@ -141,9 +141,13 @@ def pair(mask, inputs):
         print(f"""- 前 *"{e['old']}"* → 後 *"{e['new']}"*""")
 
 
-def locate(text, candidate):
+def locate(text, candidate, context=None):
     """Only locate exact words. Never silently rebase onto rewritten terms."""
     data = clauses(candidate)
+    reference = None
+    if context is not None:
+        require(digest(context) == PIN, "context must be the original 1.6 draft")
+        reference = clauses(context)
     sections = mb.sections(text, 0, 10**6)
     require(sorted(i for i, _, _ in sections) == list(range(1, len(SECTIONS)+1)),
             "incomplete or duplicate trial set")
@@ -153,6 +157,13 @@ def locate(text, candidate):
         require(len(edits) == 1 and edits[0].get("clause") == k, f"wrong target {i}")
         hits = tuple(data.get(k, "").count(edits[0][side]) for side in ("old", "new"))
         state = {(1, 0): "before", (0, 1): "after"}.get(hits, "reread")
+        if reference is not None and state != "reread":
+            original = reference[k]
+            e = edits[0]
+            require(original.count(e["old"]) == 1, f"ambiguous reference for {i}")
+            expected = original if state == "before" else original.replace(e["old"], e["new"])
+            if data[k] != expected:
+                state = "reread"
         out.append((i, k, *hits, state))
     return out
 
@@ -164,10 +175,15 @@ def main():
     group.add_argument("--case", type=int, help="decimal subset number from 1 to 2047")
     group.add_argument("--pair", type=int, help="print one paired review draft")
     group.add_argument("--candidate", type=Path, help="only locate old/new phrases by clause")
+    parser.add_argument("--context-from", type=Path,
+                        help="with --candidate, compare whole target clauses to the pinned 1.6 draft")
     args = parser.parse_args()
+    if args.context_from and not args.candidate:
+        parser.error("--context-from requires --candidate")
     writer = csv.writer(sys.stdout, lineterminator="\n")
     if args.candidate:
-        found = locate(read_trials(args.book), args.candidate.read_text(encoding="utf-8"))
+        context = args.context_from.read_text(encoding="utf-8") if args.context_from else None
+        found = locate(read_trials(args.book), args.candidate.read_text(encoding="utf-8"), context)
         writer.writerow(("trial", "clause", "old_count", "new_count", "location"))
         writer.writerows(found)
         return int(any(row[-1] == "reread" for row in found))
