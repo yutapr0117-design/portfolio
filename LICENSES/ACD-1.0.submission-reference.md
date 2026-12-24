@@ -107,7 +107,7 @@ effect was itself questioned in OpenMDW's review, so the point is contested, not
 **Where ours differs.** ACD-1.4 imposes no condition upon a recipient in respect of the Work, other than in a recipient's capacity as a Dedicator (§10.1),
 where OpenMDW requires the agreement and notices to be retained and MG-BY requires attribution and
 a modification notice. ACD-1.4 has no patent retaliation (§8.2). OpenMDW-1.1 covers specified patent/copyright litigation with a response exception;
-MG-BY-2.0 §5 addresses specified patent actions against the Licensor. The triggers and primary texts are set out in
+MG-BY-2.0 §5, as replaced on 2026-09-23, addresses specified patent actions against anyone over the Licensed Materials. The triggers and primary texts are set out in
 [`ACD-1.0.comparison.md` §1.5](ACD-1.0.comparison.md). For ACD-1.4, the absence follows from the structure
 (§8.2: a retaliation provision would be a condition, and §10.1 admits none), but many reviewers regard defensive
 termination as a feature.
@@ -115,6 +115,8 @@ ModelGo’s definition excludes models developed by transferring patterns from O
 That exclusion is not a use prohibition. ACD-1.4 §8.4’s express patent permissions for
 computational results must be compared to ModelGo’s grants by the rights and acts they
 cover; the definitions alone do not establish which instrument is more permissive.
+
+**Neither of those two differences holds against MG0-2.0.** *(Added 2026-12-25; until then this part compared only OpenMDW and MG-BY.)* McCoy Smith called it [*"a -0 version of these licenses, with no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"*, its steward wrote that [*"MG0 has no obligations"*](rounds/2026-09-08-license-review-modelgo-duan-cites-us.txt#L42) and that it [*"does not contain a patent-assertion termination provision"*](rounds/2026-09-24-license-review-modelgo-final-call-observed-3of3.txt#L244), and it grants patent rights. An early draft did ask for a copy of the licence; that was removed. Our reading of its December 2025 text found one limit, on naming the Licensor in publicity without consent. So "unconditional, with patents, for the AI era" does not describe ACD alone among the texts under review. **What is left is the starting point.** MG0-2.0 is for someone releasing a model; training datasets are outside what it licenses, and models distilled from output are outside its derivatives. ACD-1.4 is for someone releasing any work, code or data included, and §8.4 licenses the Dedicator's patents for the models and outputs made from it. For releasing a model and nothing else, MG0-2.0 may well be enough, and a lawyer drafted it. If it is approved, the comparison in part 1 must be made again with it in the set.
 
 **The proliferation question this raises.** Not "is ACD-1.0 different from OpenMDW and ModelGo"
 — it is, in subject matter and in conditions. It is whether the adjacent question is worth a
