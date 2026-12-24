@@ -507,6 +507,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 議事録の道具が、出席・議題の印の行 (✓) をライセンスの行に数える —— 読む物の無い行で「一致 0」が膨らむ形"
+            " (議題 155・採掘の対照: 65 行のうち 24 行が議題・事務の行だった)。census_board_minutes の licence_lines の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "census_board_minutes.py",
+    "find": 'if ln.lstrip("- ").startswith(("✓", "✅")) or (ln.endswith(":") and len(ln) < 60):',
+    "replace": 'if ln.endswith(":") and len(ln) < 60:',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: 写しの取り方の読み分けで、モデルを通した片を手元抽出と読む —— 入口の引用の裏付けがモデルを通した片だけでも数えなくなる形"
             " (Check 472r の物差し・2026-12-24・機械層 b4c023)。_lib_snapshot_forms の form_kind の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_snapshot_forms.py",

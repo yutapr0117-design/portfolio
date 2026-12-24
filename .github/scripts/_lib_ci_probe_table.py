@@ -105,6 +105,7 @@ def tools489(draft_version: str) -> tuple:
         (["census_decision_statements.py", "--self-test-noreview"], r"noreview-conversation-self-test: [1-9]\d* passed"),
         (["_lib_census_small.py", "--self-test"], r"census-small self-test: 12 passed / 12"),
         (["record_small_reads.py", "--self-test"], r"record-small-reads self-test: 5 passed / 5"),
+        (["census_board_minutes.py", "--self-test"], r"census-board-minutes self-test: 7 passed / 7"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 16 passed / 16"),
         (["_lib_snapshot_forms.py", "--self-test"], r"snapshot-forms self-test: 5 passed / 5"),
         (["read_thread.py", "--self-test-signature"], r"signature self-test: 6 passed / 6"),
