@@ -1,7 +1,7 @@
 ---
 file: LICENSES/PEER-REVIEW-WATCH.md
 audience: 次のセッションの実装者（一次読者）
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.comparison.md §1.5 (比較の本体) / LICENSES/ACD-1.0.against.md #28-#31 (不利な材料) / LICENSES/REVISION-PROTOCOL.md (改訂サイクル)
 ---
 
@@ -118,7 +118,7 @@ license-review に実際に投稿しており、その投稿と返信をアー�
 | ModelGo 本文 | `github.com/Xtra-Computing/ModelGo` の `MGL/V2/*/LICENSE` | distillation 除外の扱い・trademark/publicity 条項 |
 | OSI Discuss | `discuss.opensource.org` の OpenMDW スレッド / AI ライセンス比較スレッド | reviewer の論点。**ACD へ最も還元しやすい層** |
 | license-review アーカイブ | `lists.opensource.org/pipermail/license-review_*` | 正式審査での指摘と提出者の応答 |
-| **既存大型ライセンスの steward** | fsf.org / apache.org / creativecommons.org | **ライセンス本文**の改訂（GPLv4・Apache の改訂・CC0 の再提出）。announce されれば `comparison.md` §1.3 は**書き直す** —— あの節は「彼らは本文を変えていない」という**反証可能な観測**の上に立っており、変わったら弁護せず書き換える |
+| **既存大型ライセンスの steward** | fsf.org / apache.org / creativecommons.org | **ライセンス本文**の改訂（GPLv4・Apache の改訂・CC0 の再提出）。announce されれば `comparison.md` §1.3 は**書き直す** —— あの節は「彼らは本文を変えていない」という**反証可能な観測**の上に立っており、変わったら弁護せず書き換える。**2026-12-24 に見直した**: 本文の改訂の告知は 3 者とも無い。Creative Commons は自分のライセンスの改訂を検討して選ばず、別の契約（CC signals）の公開の試験を 2027 年に予定する。その条項が出たら §1.3 と照らす |
 
 ## 3. ベースライン（2026-09-04 観測）
 

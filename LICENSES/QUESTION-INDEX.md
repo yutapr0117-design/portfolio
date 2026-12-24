@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-23
+last-updated: 2026-12-24
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, and ACD-1.5 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -36,7 +36,7 @@ Filename links open the referenced document; the section, question and register 
 | Other AI licences have been submitted and none approved — why would this one differ? | [`review-precedents.md`](ACD-1.0.review-precedents.md) §1.45 — **three objections to AI-MIT / AIAL-1.0, mapped clause by clause**. The dossier records submission on 12 March and withdrawal on 19 March 2026, seven calendar days apart; the section distinguishes those recorded dates from the source messages rechecked on 30 November. The former claim that it was withdrawn one day after submission was inconsistent with that record. The mapped objections do not fire here because ACD-1.0 removes conditions where the others add them. **What that does not establish** is also stated there |
 | Doesn't OpenMDW or ModelGo already do this? | [`comparison.md`](ACD-1.0.comparison.md) §1.5 — adjacent, not the same question; and where they are better than this one. [`against.md`](ACD-1.0.against.md) #28, #31 |
 | Suppose they do add AI terms — what is left? | [`comparison.md`](ACD-1.0.comparison.md) §1.35 — **four of seven distinguishing features would close**; three would not (it does not presume a right exists; it imposes no condition; computational use is defined once at the top rather than added at the edge). With the costs of that structure listed beside them |
-| Won't GPL or Apache just add AI terms in their next version? | [`comparison.md`](ACD-1.0.comparison.md) §1.3 — **checked**: FSF and ASF are responding through criteria and guidance, not licence text, and no GPLv4 is announced. **If that changes, the section gets rewritten, not defended** |
+| Won't GPL or Apache just add AI terms in their next version? | [`comparison.md`](ACD-1.0.comparison.md) §1.3 — **checked again 2026-12-24**: no change to the text of an existing licence is announced. The FSF and the ASF respond through criteria and guidance (a proposal for an Apache License 3.0 was rejected, recorded 2026-01-21); Creative Commons chose a separate contract over revising its licences. **If that changes, the section gets rewritten, not defended** |
 | Is this just licence proliferation? | The honest answer is that it is not obviously not. [`comparison.md`](ACD-1.0.comparison.md) §1 closing; [`against.md`](ACD-1.0.against.md) #28, #33. **§1.38 quotes the heuristic a reviewer actually applied in 2026-07** — "if in more than 25 years nobody thought of it … unless something new has come around (see the SaaS model, or extensive AI model usage)" — which speaks to the category, not to this instrument |
 
 ## Conformance

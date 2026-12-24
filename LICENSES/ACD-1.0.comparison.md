@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-20
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -160,18 +160,18 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 
 > **English:**
 >
-> **What the stewards of the incumbent licences are actually doing (checked 2026-09).**
+> **What the stewards of the incumbent licences are actually doing (checked 2026-09; checked again 2026-12-24).**
 >
 > | Steward | What they have done about AI | What they have not done |
 > |---|---|---|
-> | FSF | Announced work on **criteria for free machine learning applications**, taking the position that an ML application is not free unless its training data and processing scripts also respect the four freedoms; published analysis of code-generation tooling | **No announced GPLv4**, and no timeline. The GPL family's forward mechanism is the "or later" clause, which routes future terms through a version that does not yet exist |
-> | ASF | Published **generative-tooling guidance** for its projects, describing it as rapidly evolving; funded a Responsible AI initiative | **No announced amendment to the Apache License** for training or TDM |
-> | Creative Commons | Explored signalling approaches for AI preferences | CC0 remains as it was in 2012; the withdrawal was never reversed (this document's §1.4) |
+> | FSF | Announced work on **criteria for free machine learning applications**, taking the position that an ML application is not free unless its training data and processing scripts also respect the four freedoms; published analysis of code-generation tooling | **No announced GPLv4**, and no timeline (a web search on 2026-12-24 found none either). Asked about a GPLv4 at the 2025 GNU Tools Cauldron, Krzysztof Siewicz of the FSF's Licensing and Compliance Lab answered, as [LWN reported on 2025-10-14](https://lwn.net/Articles/1040888/), that no licence changes were under consideration and that the FSF was looking at the Free Software Definition first. The GPL family's forward mechanism is the "or later" clause, which routes future terms through a version that does not yet exist |
+> | ASF | Published **generative-tooling guidance** for its projects, describing it as rapidly evolving; funded a Responsible AI initiative | **No announced amendment to the Apache License** for training or TDM. The Legal Affairs report in the [Board minutes of 2026-01-21](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_01_21.html) says: *"Proposal for Updating Apache License 2.0 to Version 3.0 (brought by an outside contributor) has been rejected."* It gives no reason, and does not say whether the proposal was about AI |
+> | Creative Commons | Began with signals for AI preferences (2025); since 2026 it is developing *"a separate, contract-based legal tool"* for organisations that give bulk access to collections, with a public alpha planned for 2027 ([2026-11-16](https://creativecommons.org/2026/11/16/advancing-cc-signals-preparing-for-public-alpha-testing-in-2027/)) | **No revision of the CC licences**: it *"explored whether updating the CC licenses themselves, in the current paradigm, could provide a solution"* and chose new tools ([2026-04-23](https://creativecommons.org/2026/04/23/update-on-cc-signals-what-changed-and-why/)); the tool is to work *"without changing existing CC licenses"*. CC0 remains as it was in 2012; the withdrawal was never reversed (this document's §1.4) |
 >
-> **The pattern is consistent, and it is the answer to this objection.** The incumbent stewards
-> are addressing AI through **criteria, guidance and policy** rather than through licence text.
-> That is a defensible choice — arguably the better one for a steward with a large installed
-> base, since amending a licence in wide use imposes migration costs on everyone using it.
+> **What the three have in common, narrowed 2026-12-24.** None has announced a change to the text of an existing licence, and one looked at that route and took another. The FSF and the ASF work through **criteria, guidance and policy**; Creative Commons is writing **new legal text, as a separate contract**. (Until that day this paragraph said that all three worked through criteria, guidance and policy rather than licence text.)
+> Leaving the licences alone is a defensible choice — arguably the better one for a steward with a large installed base, since amending a licence in wide use imposes migration costs on everyone using it.
+> **The other side, at the same weight.** This answers "wait for the next version"; it does not show that ACD is the text to add. Creative Commons' tool goes the other way: it is to set terms (disclosing the collections used for training, giving source references) where ACD-1.4 §10.1 imposes none on a recipient in respect of the Work, and it rests on the view that *"copyright licensing alone cannot address every question AI raises"*. A reader who shares that view can say a grant without terms leaves out what the commons is asking for.
+> *(The pages were read through a tool that returns excerpts, not the page source; no copy is kept in `rounds/`.)*
 >
 > **Express wording and the effect of a general grant are different comparisons.**
 > The absence of the words "AI", "training" or "TDM" does not itself exclude those activities.
@@ -221,7 +221,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **What would falsify this section.** A concrete announcement from any of the three stewards of
 > licence-text changes addressing training, TDM reservation, or model outputs. If that happens,
-> this section should be rewritten rather than defended, and `PEER-REVIEW-WATCH.md` records the
+> this section should be rewritten rather than defended (Creative Commons' separate contract leaves its licences as they are, so on 2026-12-24 this had not happened), and `PEER-REVIEW-WATCH.md` records the
 > obligation to check.
 
 ## 1.35 取り込んだ後も残る差は何か（差別化とその代償）
