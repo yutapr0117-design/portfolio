@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -713,6 +713,34 @@ instrument で、`LICENSE` が「この作品に適用する」という宣言�
 - **承認の後に限っては、OSI の慣行より厳しい。** 実質でない errata を OSI の正本の直しとして頼む道が、記録の上では在る。どの errata が「実質でない」に当たるかの線引きは、我々の側でしていない。
 
 **逆側**: (1) 2013 年の時点で方針は無いとされ（*"I don't think we've ever had formal policies on any of these questions"*）、今の規則に書かれていない —— 「承認の後の誤字の直しも同じ名で受け入れられる」とまでは言えない。直した版と元の版が同じ名で並ぶことを、決める側は審査の中では問題にしてきた。(2) 2 通とも 10 年以上前で、2024〜2026 の決める側の発言は見つかっていない。(3) 誤字まで次版に回すと版の数が増え、Q37 の「前の識別子が増殖と数えられるか」の問いを重くする。
+
+### Q39. 1.0 から 102 日で 6 つの本文を凍結した。起草は終わっているのか
+
+**問いの出所**: ACD に向けて問われた記録は無い。Bradley M. Kuhn 氏が SSPL の審査で、版が 35 日で置き換わったことを手続き上の却下の理由に挙げた（`license-review` 2018-11-21・[*"after just 35 days of its existence"*](rounds/2018-11-license-review-kuhn-sspl-drafting-time-observed.txt#L29)・`against.md` #320・[`objection-map.md`](ACD-1.0.objection-map.md) O61）。
+
+| 版 | 凍結した日 | 前の版から | list に届いたか |
+|---|---|---|---|
+| 1.0 | 2026-08-24 | — | `license-discuss` に 2026-08-26 |
+| 1.1 | 2026-09-17 | 24 日 | 送ったが moderation で拒否された（#215）|
+| 1.2 | 2026-10-17 | 30 日 | 出していない |
+| 1.3 | 2026-10-25 | 8 日 | 出していない |
+| 1.4 | 2026-11-23 | 29 日 | 出していない |
+| 1.5 | 2026-12-04 | 11 日 | 出していない（提出しない適用の版）|
+
+> **English:**
+>
+> "Six texts were frozen in 102 days: 1.0 on 2026-08-24, then 1.1, 1.2, 1.3,
+> 1.4 and, on 2026-12-04, 1.5. Every interval is shorter than the 35 days
+> Bradley Kuhn counted against the SSPL. Drafting is not finished, and these
+> materials do not claim that it is. None of the six has been submitted to
+> `license-review`, and only the first reached `license-discuss`. What is
+> submitted will be one text, frozen before it is sent. A work already
+> dedicated under an earlier version stays under that version. That the
+> versions have stopped is something only time can show."
+
+**答え**: 日付と間隔を自分から先に言い、「起草は終わった」と言わない。SSPL と違う所は 2 つある。(1) 6 つのどれも `license-review` に出しておらず、審査者に版の差し替えを追わせていない。(2) 使っているのは起草者のリポジトリだけで、置き換えで条件が変わった第三者はいない（知る限り）。前の版の許諾はその版のまま残る（Q33）。
+
+**逆側**: (1) 間隔は 5 つとも 35 日より短く、最短は 8 日である。このリポジトリは 1.4 を 11 日で 1.5 に替えた。(2) この先も増える —— 1.6 は門の読みの後に提出しない版として凍結し、出すのは 1.7 か 1.8 である（議題 136）。(3) Kuhn 氏が求めたのは年単位の、共同体による検討である（*"should be counted in years, not days"*）。list に届いたのは 1.0 だけで、その後の 5 つを list の参加者が検討した記録は無い。使う人が少ないことは、違いであると同時に B2 の弱みである。(4) 版を重ねて承認された前例（CAL の 4 版・[`review-readings-8.md` §1.521](ACD-1.0.review-readings-8.md)）は、審査の中で審査者の求めに応えた改訂で、提出者は弁護士だった。ACD の改訂の大半は自分で見つけた欠陥に対するものである。
 
 ---
 
