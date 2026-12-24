@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md (1 表の要約) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -694,7 +694,7 @@ Berkus 氏 2020-04-23（MIT-0）: *"if there's nobody using it, we shouldn't app
 
 | 文 | §8 |
 |---|---|
-| Chestek 氏 2025-02-09 *"a license is granted for any potential infringement, no matter what the theory."* | §8.1 は *"would be infringed by"* で測る。一致 |
+| Chestek 氏 2025-02-09 [*"license is granted for any potential infringement, no matter what the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-2of6.txt#L175-L175) *"theory."* | **測り方は一致、語は一致しない（2026-12-24 訂正）。** 旧文は「§8.1 は *"would be infringed by"* で測る。一致」だったが、その語は 1.0〜1.3 のもので、出す版 1.4 に無い。1.4 の §8.1 も侵害で測るが（*"that those acts would infringe"*）、どの理論の侵害かを述べず、*"caused by subject matter contained in the Work as made available by the Dedicator"* に限る。*on any theory* は 1.5 と 1.6 草案の §2.3 が足した語。残る範囲と逆側は `SUBMISSION-MATERIALS-OBJECTIONS.md` の「どの理論でも」の行 |
 | 同 [*"The patent grant in a FOSS license must be for all possible uses of the code."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-2of6.txt#L183-L184)（問題にされた文言は作成と派生物の作成を扱いながら、ソフトウェアを実行するための許諾が読み取れなかった。ACD は §8.1 が make, use, sell 等を挙げ、§8.4 が Computational Use を別に挙げる） | §8.1 は作る・使う・売る等の全部を挙げる。一致 |
 | Chestek 氏 2025-09-19 *"New infringement is the only kind of patent claims that can be excluded in an open source license."* | §8.1 が外すのは Work の内容に原因が無い侵害だけで、これに当たる。ただし読みの確認が要る |
 | 同 *"withholds the patent license the moment a change is made to the software"* は *"unacceptable"* | §8.1 は派生物へ及ぶ。当たらない |
