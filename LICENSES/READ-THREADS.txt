@@ -425,12 +425,15 @@
 2005-12-08	License Committee Report for December 2005	2005-12-16T04:59Z
 2005-12-09	For Approval: Microsoft Community License	2005-12-12T03:02Z
 2006-01-19	Question Regarding GPL	2006-01-22T10:28Z
+2006-01-26	License for the Service Data Objects JavaDoc and Interface Definition files	2006-02-02T19:16Z
+2006-01-27	Attribution Notices	2006-01-27T19:10Z
 2006-02-14	Help in choosing appropriate open-source license...	2006-02-15T06:35Z
 2006-02-17	OSL 3.0: informing licensees of their rights	2006-03-02T23:14Z
 2006-03-11	Looking for license stewards	2006-03-11T12:52Z
 2006-04-15	Free Software Licenses not approved as Open Sourse License	2006-04-25T04:43Z
 2006-04-20	Open Source Initiative Certification for GPL 3.0]	2006-05-01T16:09Z
 2006-04-21	BitTorrent	2006-04-25T04:32Z
+2006-04-22	Clarifying the membership initiative	2006-04-22T15:26Z
 2006-04-24	Suggested addition to the open-source definition	2006-05-01T03:31Z
 2006-05-03	License issue with our customer]	2006-05-23T19:26Z
 2006-05-08	License Discussion for the Broad Institute Public License (BIPL)	2006-05-19T11:56Z
@@ -484,6 +487,7 @@
 2007-07-07	Do I need to inform my employer before contributing to an Open Source Project?	2007-07-07T22:00Z
 2007-07-07	why is taking open-source code closed expensive?	2007-07-09T13:57Z
 2007-07-12	searchable list archives?	2007-07-13T02:49Z
+2007-07-13	OSI Board digging out of administrative hole...	2007-07-13T16:41Z
 2007-07-15	LGPL 2.1 + GPL 3 = problems?	2007-07-16T05:11Z
 2007-07-23	License Committee Report for July 2007	2007-08-01T20:34Z
 2007-07-30	OSI approves CPAL at OSCON 2007	2007-07-31T21:36Z
@@ -498,6 +502,7 @@
 2007-08-16	Question about the GPL v3	2007-08-19T20:58Z
 2007-08-21	MS-PL/GPL compatibility,	2007-08-28T18:15Z
 2007-08-22	Groklaw's OSI item	2007-08-29T21:49Z
+2007-08-22	(OT) - what does Ashlee Vance have against knitting in public?	2007-08-23T01:54Z
 2007-08-24	(OT) - Major Blow to Copyleft Theory	2007-08-30T12:28Z
 2007-09-03	Noise filter,	2007-09-09T19:15Z
 2007-09-04	License Committee Report for August 2007	2007-09-13T14:07Z
@@ -506,15 +511,19 @@
 2007-09-11	RPL 1.5 discussion	2007-09-26T17:13Z
 2007-09-15	For Approval: Boost Software License - Version 1.0 - August 17th, 2003	2007-11-18T06:14Z
 2007-09-19	AFL 3.0	2007-09-19T23:45Z
+2007-09-19	A totally random post about the role of the OSI	2007-09-19T15:30Z
+2007-09-28	Scope of copyright on compliations and derivative works	2007-09-28T18:52Z
 2007-09-30	Question on OSI position on BSD/MIT licenses	2007-10-05T22:49Z
 2007-10-02	For Approval: Microsoft Public License	2007-10-17T14:29Z
 2007-10-02	For Approval: Microsoft Reciprocal License	2007-10-11T03:34Z
 2007-10-10	License Committee Report for October 2007	2007-10-10T06:37Z
 2007-10-11	BSD-like licenses and the OSI approval process	2007-10-24T15:19Z
 2007-10-12	SFLC will love the 7th Circuit	2007-10-16T14:32Z
+2007-10-16	AFL source code obligation	2007-10-17T02:48Z
 2007-10-18	Blogger claiming "shared source" is approved by OSI	2007-10-23T21:45Z
 2007-10-18	Microsoft claiming "shared source" is approved by OSI	2007-10-18T15:45Z
 2007-10-18	rms@1407.org claiming "licenses aren't contracts" and that...	2007-10-20T13:17Z
+2007-10-21	A priori IPR choices for IETF specifications	2007-10-21T17:43Z
 2007-11-01	Microsoft's Open Source Licenses	2007-11-03T20:45Z
 2007-11-01	Communication skills	2007-11-16T17:37Z
 2007-11-13	What should the License Result Communication Process be?	2007-11-14T20:17Z
@@ -528,11 +537,14 @@
 2007-11-26	public? Re: Call for Votes: New OSI-Editors List	2007-11-28T19:20Z
 2007-11-28	Editorial Board	2007-11-30T17:51Z
 2007-11-28	license categories,	2007-12-13T23:00Z
+2007-11-29	Editorial Board, Take 2	2007-11-30T05:25Z
 2007-11-30	Editorial Board, Take 2 - vs. Trac Maintainers	2007-12-01T02:06Z
 2007-11-30	Take 3: Editors and Trackers	2007-12-05T05:34Z
 2007-12-03	When to evaluate dual licenses	2007-12-15T16:12Z
 2007-12-03	Welcome to new OSI Editors!	2007-12-03T22:48Z
+2007-12-05	CMS: Take 3: Editors and Trackers	2007-12-05T15:41Z
 2007-12-07	EULA and Modifed BSD	2007-12-15T02:01Z
+2007-12-12	Welcome to the *new* License Discuss	2007-12-13T00:03Z
 2007-12-19	Æsthetic Permissive License - For Approval	2007-12-30T18:36Z
 2007-12-21	Microsoft use of the term "Open Source"	2008-01-02T05:01Z
 2008-01-02	Code of Conduct for OSI Mailing Lists	2008-01-02T22:21Z
@@ -548,6 +560,7 @@
 2008-01-30	For approval: GNU Affero General Public License	2008-02-01T12:45Z
 2008-02-04	Boost Software License -- when can it be approved?	2008-02-06T18:59Z
 2008-02-09	encforceability of Open Source Licences (Re: (OT) - NOT A Major Blow to Copyleft Theory)	2008-02-15T17:49Z
+2008-02-11	OT - enough! Re: encforceability of the GPL	2008-02-11T20:07Z
 2008-02-13	For Approval: Anonymous Hero Public License	2008-02-13T20:21Z
 2008-02-13	Open Source Licenses and Embrace-Extend-Extinguish	2008-02-14T23:27Z
 2008-02-16	OSI Logo - Terms of Use	2008-02-23T20:47Z
@@ -587,8 +600,10 @@
 2008-11-11	License Committee Report for November 2008	2008-11-17T17:20Z
 2009-01-09	caGrid Open Source License For Legacy Approval	2009-02-06T21:35Z
 2009-01-10	Freeing my code... need some guidance	2009-01-15T15:47Z
+2009-01-20	recent submissions merit no action	2009-01-21T04:47Z
 2009-01-21	EUPL status	2009-02-03T03:11Z
 2009-01-21	TGPPL, deterring licence proliferation by withholding the stamp of OSD-conformance	2009-01-25T02:37Z
+2009-02-16	IPA Font license	2009-02-17T01:56Z
 2009-02-27	WTFPL approval, please?	2009-02-27T15:59Z
 2009-03-04	License Committee Report for March 2009	2009-03-04T16:36Z
 2009-03-05	What do you recommend?	2009-03-06T01:17Z
@@ -608,5 +623,6 @@
 2009-10-05	Use of LGPL images in proprietary software?	2009-10-06T18:51Z
 2009-11-03	Legacy Approval - BlackBox Component Builder Open Source License	2009-11-03T15:45Z
 2009-11-11	License Committee Report for November 2009	2009-11-11T16:18Z
+2009-11-26	Summarizing discussion for "BlackBox Component Builder Open Source License"	2009-11-26T20:11Z
 2009-11-27	License Committee Report for December 2009	2010-02-05T17:27Z
 2009-12-08	OKL4 license	2009-12-19T12:20Z
