@@ -32,3 +32,4 @@ canonical-ref: docs/architecture/acd-1.7-trials/INDEX-RECEIVED.md / LICENSES/ACD
 - **AI**: 新しい波が来たら、`WAVES` に行を足し、doctest に 1 例足す。より狭い型を、より広い型の上に置く（順に当てるため）。
 - **監査人**: 数は取得の時点のもの。取得の file（prs.json・issues.json）と時刻を、冊の頭と照らす。
 - 2026-12-24（追い）: `codex/acd17-<型>` の PR を、型ごとの波に分ける（`codex_wave`・`CODEX_KINDS`）。型が 48 に増え、1 つの波に 1,229 本をまとめていた。表に無い型は「ほかの型」に入る。doctest は 11 例。
+- 2026-12-24（追いの 2）: `--destinations <dir> <波の名の一部> …` を足した。merge されずに閉じた PR の最後のコメントを GraphQL で 40 本ずつ取り（`last-comments.json` に置く）、字の型（`DESTINATIONS`・狭い型が先）で数えた表を出す。doctest は 14 例 —— 型の順の偏り（「台帳の行に取り込んだ」が「main に入った」に数えられる）を、足した doctest が見つけた。
