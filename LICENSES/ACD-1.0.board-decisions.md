@@ -689,6 +689,8 @@ B13（理解コスト = readability）は、偶然 3 つなのではない。** 
 **2025 年の回答は、重複とプロジェクトでの不使用がそろう場合に留め置きうると述べている（§2）。**
 **「使われてこなかった」は「今も使われない」を意味しない。**
 
+**〔補い 2026-12-24・`ACD-1.0.review-readings-14.md` §1.606・採掘の指摘〕この項は、同じ頁から有利な 1 文だけを引いていた。** 上の文は 2009-04-01 の委員会の報告の評（[*"we’ve never used likelihood of achieving the author’s goals as a criteria for license approval"*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L70-L70)）である。同じ頁の会長の報告は [*"I think we should be more confident in telling people “come back when you have a community of support”. Clearly the EUPL was an example of a license that did have a strong community of support–the European Community."*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L51-L51) と書く。支持の共同体を持ってから来てほしい、という向きの文が、同じ回の記録に在る。**逆側**: 会長の文は 1 人の考えとして書かれ（*I think*）、採決も手順への取り込みも読んだ頁には無い。同じ回に承認された 2 本について、報告は共同体の支持を理由に挙げていない（§1.606 の逆側 1）。
+
 ### 8.10 カテゴリは棚であって門ではない —— 同じ 1 回で 3 つの動議（2024-09-20）
 
 | 動議 | 帰結 |
