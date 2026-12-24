@@ -342,15 +342,31 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> Counting complete frozen files, including their headers and blank lines, gives 597 lines for ACD-1.0 and 701 for ACD-1.4 (`wc -l LICENSES/ACD-1.0.txt LICENSES/ACD-1.4.txt`). This is long for what it does, and length is a real cost:
-> it is read less carefully, and every extra sentence is a place for an
-> inconsistency to hide. Length increases the amount a reviewer must read; these counts do not measure comprehension. My reason for the length is that much of the
-> operative text is *stated reasoning* — Sections 8.3, 9.4, 11.4 and 12.4 each
-> explain why they exist, because the failure mode I was drafting against is a
-> future reader (including an automated one) drawing the wrong inference from
-> silence. I accept that this is a trade-off and that reasonable people weigh it
-> the other way. If the committee prefers a text with the explanations stripped
-> to a companion document, that is a straightforward change for a 1.1.
+> Yes, and on the count that matters it is longer than GPL-3.0. Counted from the title,
+> ACD-1.4 has 5,879 words and GPL-3.0 has 5,644; from the first section to the end of the
+> terms it has 5,542, against 4,617. ACD-1.0, the text posted to license-discuss, has
+> 4,896 from the title, so the version we intend to submit is also longer than the one
+> posted. A Committee member has written of another submission, at 3,888 words, that it was
+> [*"excessively wordy and proscriptive"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L37)
+> and so, among other faults, not a good candidate for approval.
+>
+> Length is a real cost: a long text is read less carefully, and every extra sentence is
+> a place for an inconsistency to hide. I would not defend it by saying that the text
+> explains itself. ACD-1.4 took most of the explanations out (those in Sections 8.3 and
+> 12.4 of ACD-1.0, for example), and it is still longer. What was added is
+> mostly scope: what a notice covers and what a Contribution is (Sections 1.9, 2.6
+> and 16.2), and where the promises in Section 5 stop. None of it is a condition on
+> a person who uses the Work (Section 10.1). That answers "proscriptive", not "wordy".
+>
+> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this
+> repository applies it; but one of two readers at its gate found two changes of effect that
+> its list of changes shows and does not say, so it was not made the text to submit. The
+> next draft, built on it, is capped at GPL-3.0's 5,644 words from the title, and its terms
+> alone are still longer than GPL-3.0's. If the Committee's view is that ACD-1.4 is too
+> long, I will accept that; the answer is a shorter version, not an argument that this
+> one is short.
+
+**⚠ 2026-12-25 に英語の答えを、出す版 ACD-1.4 の実測へ書き直した。** 旧文は 1.0 と 1.4 を行の数（597 と 701）だけで述べ、長い理由を「操作条項の多くが理由の説明だから」とし、§8.3・§9.4・§11.4・§12.4 が自分の理由を述べると例を挙げていた。これは 1.0 の本文の話で、1.4 には当たらない —— §8.3・§11.4・§12.4 の理由の文は 1.4 には無く、§9.4 は案内だけになった（理由と説明の文は 1.3 からの分だけで −275 語・[`ACD-1.4-CHANGELIST.md` の「語数の内訳」](ACD-1.4-CHANGELIST.md)）。操作条項で *because* を使う条は 1.0 の 9 条から 1.4 の 2 条（§6.5・§10.4）へ減っている（2026-12-25 に第 1 条より後を数えた）。説明を外してもなお GPL-3.0 より長いのだから、旧文の弁護は、1.4 を開いた審査者の前で崩れる。meta の Q17 は同じことを先に認めていて、この答えだけが残っていた。結びの「説明を外すのは 1.1 でできる簡単な変更」も、1.1 は 2026-09-17 に凍結済みで、外しても短くならなかった。**逆側**: (1) 弁護が弱くなる。長さを認めるだけで、減らした本文は出す版に無い。(2) 3,888 語の別の提出への評を自分から引くので、同じ物差しを招く。提出の材料と入口がどちらも先に述べている弱点なので、ここだけ伏せる方が損だと読んだ。(3) 1.5 が門を通らなかったことも出る（`GATE-REPORTS-1.5.txt`・errata E98〜E105）。伏せて「短い版がある」とだけ言えば、なぜそれを出さないのかを聞かれる。(4) 数え方で差は変わる —— GPL-3.0 の題名からの数は前文を含み、ACD-1.4 も含む。条文だけの差は +925 語で、題名からの +235 語より大きい。
 
 ### A4. §6 は copyright ライセンスとして冗長ではないか
 
