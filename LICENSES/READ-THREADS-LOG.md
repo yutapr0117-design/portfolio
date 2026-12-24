@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READ-THREADS-LOG.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の唯一の「読んだ」の源) / LICENSES/AS-OF.md (「未読スレッドの残り」の件数と直近の 1 件)
 ---
 
@@ -17,6 +17,18 @@ canonical-ref: LICENSES/READ-THREADS.txt (読んだ件名の一覧・census の�
 
 **新しく読んだら**: この一覧の先頭に 1 件を足し、`AS-OF.md` のセルの「直近の 1 件」と件数を入れ替える。
 件名は同じ commit で `READ-THREADS.txt` にも足す（census が「読んだ」と数えるのはそちらだけ）。
+
+## 2026-12-24 の読了（新しいものが上）
+
+- 2026-12-24 に 2 通以下の会話 9 本（議題 152・`SMALL-THREAD-CANDIDATES.txt`）を review-readings-13.md §1.593 へ: "List of Open Source Licenses"（2000-08-09）・"License Reviews"（2000-11-29）・"Public Access to Science Act (Sabo Bill, H.R. 2613)"（2003-09-02）・"license proliferation committee charter"（2005-04-18）・"Last reminder: volunteers to help with the OSI license-proliferation committee"（2005-06-09）・"Request - University Jaume I License."（2008-06-03）・"The History of Badgeware Licensing & OSI"（2016-06-24）・"Request for License Retirement: CPAL 1.0"（2019-08-22）・"Creation of License List Working Group"（2020-07-04）
+
+- 2026-12-24 に 2 通以下の会話 19 本（議題 152・`SMALL-THREAD-CANDIDATES.txt`）を review-readings-13.md §1.594 へ: "Anti-spam filter on the mailing list"（2001-11-07）・"Use Restrictions and UCITA"（2002-08-08）・"Discussion of OSL/AFL version 2.1 section 10"（2004-03-24）・"Lisp Lesser GNU Public License (LLGPL)"（2004-10-11）・"Reusable Licenses Re: Three new proposed OSD terms"（2005-03-03）・"de-recomendation of Larry Rosen's licenses/clarify web site"（2005-08-15）・"License Proliferation and OSL 3.0"（2005-09-02）・"Certification"（2005-09-06）・"Using AFL/OSL for open source and commercial software contributions/distributions"（2006-10-18）・"OSI board meeting 6/6"（2007-05-30）・"AFL 3.0"（2007-09-19）・"Welcome to new OSI Editors!"（2007-12-03）・"expansion of compatibility clause"（2010-12-06）・"Mozilla Public License 2.0, Release Candidate 2."（2011-11-16）・"Conservancy & FSF announce copyleft.org"（2014-11-07）・"Contemplating the licensing issues of server applications"（2019-02-17）・"OSI License Review Summary:"（2019-12-02）・"October 2019 License Discuss Summary"（2019-12-02）・"Mailing List Conduct Reminder"（2023-11-01）
+
+- 2026-12-24 に 2 通以下の会話 10 本（議題 152・`SMALL-THREAD-CANDIDATES.txt`）を review-readings-13.md §1.592 へ: "License Committee Report v2"（2004-04-14）・"License Committee Report for May 2004"（2005-05-05）・"License Committee Report for December 2005"（2005-12-08）・"License Committee Report for July 2006"（2006-07-11）・"License Committee Report for December 2006"（2006-12-04）・"License Committee Report for October 2007"（2007-10-10）・"License Committee Report for March 2009"（2009-03-04）・"License Committee Report for November 2009"（2009-11-11）・"License Committee Report, March 2017"（2017-03-29）・"License Committee Report - July 2017"（2017-07-09）
+
+- 2026-12-24 に 2 通以下の会話 10 本（議題 152・`SMALL-THREAD-CANDIDATES.txt`）を review-readings-13.md §1.593（通が既に rounds/ に在った 10 本・決める側の通を読んだ） へ: "Derivative Works of OSL 3.0 and AFL 3.0 [Section 16]"（2005-09-12）・"For Approval: OSL 3.0 and AFL 3.0"（2005-09-13）・"OSI license approval is not the place for copyleft experimentation"（2018-11-13）・"The Scope of the OSD"（2019-05-13）・"December 2019 License-Review Summary"（2020-04-28）・"GDPR compliance through software license terms?"（2020-12-15）・"Request - For Approval - Ritchey Permissive License v11"（2021-06-22）・"Review: Zeppelin Public License"（2024-02-25）・"Blue OakModel License and the license reinvention dilemma"（2024-03-15）・"Request for approval of the updated W3C Software license"（2024-08-12）
+
+- 2026-12-24 に 2 通以下の会話 35 本（議題 152・`SMALL-THREAD-CANDIDATES.txt`）を review-readings-13.md §1.595 へ: "ESA-PL Strong 2.3"（2018-03-02）・"Resubmission of the European Space Agency Public Licenses (ESA-PL) for approval"（2018-03-02）・"AGPL historical approval discussions, license-steward-only submissions & OSI review of license drafts before submission."（2018-10-17）・"Procedural: how to movin threads to license-discuss"（2018-10-19）・"AGPL "loopholes""（2018-11-09）・"upgrade clauses & mandatory relicensing"（2018-11-22）・"Open Sourcing a SW with the GUI based on proprietary libraries"（2019-05-09）・"Discourse email"（2019-06-10）・"How global do licenses have to be?"（2019-07-02）・"Fair Use"（2019-08-23）・"ESA Permissive PL 2.3"（2019-10-29）・"ESA-PL Weak 2.3"（2019-10-29）・"The Meaninglessness of FRAND"（2019-12-05）・"Nov. 2019 License-Discuss & License-Review Summaries"（2019-12-18）・"GDPR/CCPA and CAL"（2020-02-16）・"A wild co-founder appears"（2020-02-24）・"Request from OSI GM"（2020-02-25）・"Member conduct"（2020-02-27）・"Moderator Message"（2020-03-18）・"December 2019 License-Discuss Summary"（2020-04-28）・"The value of open source"（2020-07-09）・"FRAND and licensing patents under OWFa 1.0"（2020-08-31）・"FRAND in telecommunications"（2020-08-31）・"License Review Submission"（2020-09-06）・"Legal use of software"（2021-02-27）・"Reply to Issue 7"（2022-03-23）・"License-review Digest, Vol 108, Issue 8"（2022-03-24）・"Governing law"（2023-01-18）・"***_SPAM_*** Re: A request for checking the review status of Mulan OWLs v1"（2023-08-17）・"License-review Digest, Vol 137, Issue 7"（2025-02-12）・"OSAID requires the training data"（2025-02-14）・"ModelGo Zero License, Version 2.0"（2025-12-05）・"OTPL (OPEN TOM PUBLIC LICENSE) v1.0"（2026-04-30）・"License Submission: Milenium License 1.1"（2026-05-06）・"OSI Governance Survey"（2026-08-21）
 
 ## 2026-12-22 の読了（新しいものが上）
 

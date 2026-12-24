@@ -20,6 +20,7 @@
 2010-12-01	OT Discussions	2010-12-01T20:33Z
 2010-12-01	License Committee Report for November 2010	2010-12-06T06:32Z
 2010-12-06	MPL Beta 1 Section 10 is an additional permission, not a restriction	2010-12-08T10:26Z
+2010-12-06	expansion of compatibility clause	2010-12-07T02:44Z
 2010-12-14	GNU GPL vs. source code fees	2010-12-14T17:18Z
 2011-03-08	Updating the Python License	2011-03-30T14:56Z
 2011-03-08	Updating the License List	2011-03-28T02:20Z
@@ -50,6 +51,7 @@
 2011-08-28	FOR APPROVAL - Python License Changes	2011-09-02T17:39Z
 2011-09-07	Can OSI specify that public domain is open source?	2011-09-08T07:40Z
 2011-09-07	EPICS Open License (U.S. gov't DOE / ANL project).	2011-09-08T05:07Z
+2011-11-16	Mozilla Public License 2.0, Release Candidate 2.	2011-12-09T15:32Z
 2011-11-23	TCPDF license: LGPLv3 + a special clause: is this still considered "Open Source"?	2012-02-01T23:36Z
 2011-12-09	Updating the License List	2011-12-09T15:08Z
 2011-12-19	Greetings, Earthlings! Need quotes for article	2011-12-22T13:57Z
@@ -163,6 +165,7 @@
 2014-09-11	Sublicensing	2014-09-18T21:19Z
 2014-09-12	License compatibility for FOSS aggregations	2014-09-23T17:02Z
 2014-09-15	GPL exceptions, eCos, and wxwindows	2014-09-23T07:42Z
+2014-11-07	Conservancy & FSF announce copyleft.org	2014-11-07T20:40Z
 2014-11-14	Why CAVO Recommends GPLv3	2014-11-17T15:24Z
 2014-12-01	Wikipedia Content	2014-12-02T01:52Z
 2014-12-04	Public domain license - Public Domain Customized	2015-01-07T23:18Z
@@ -209,6 +212,7 @@
 2016-06-06	Please remove @medicalmurray from this list	2016-06-07T16:14Z
 2016-06-16	Approval request for ZENTAO PUBLIC LICENSE	2016-06-27T08:22Z
 2016-06-22	open source licenses addressing malicious derivatives	2016-07-15T17:02Z
+2016-06-24	The History of Badgeware Licensing & OSI	2016-06-24T15:29Z
 2016-08-05	licenses for hosted services	2016-08-06T03:19Z
 2016-08-22	The License Talking-About List	2016-08-25T14:27Z
 2016-11-28	Using opensource in a company not in the software business	2016-12-02T18:37Z
@@ -223,15 +227,19 @@
 2017-02-28	Possible alternative	2017-03-20T14:18Z
 2017-03-06	patent rights and the OSD	2017-03-28T14:44Z
 2017-03-08	code.mil update	2017-03-10T11:36Z
+2017-03-29	License Committee Report, March 2017	2017-03-30T03:55Z
 2017-04-05	New license approvals	2017-04-20T16:24Z
 2017-05-30	EUPL v1.2	2017-07-13T17:14Z
 2017-06-10	FreeAndFair license	2017-06-21T20:32Z
 2017-06-21	Moderator Advice	2017-06-21T21:27Z
+2017-07-09	License Committee Report - July 2017	2017-07-09T19:37Z
 2017-07-27	Hooyami License Version 1.0 for Approval	2017-07-27T19:59Z
 2017-09-14	New Exhibit A for EPLv2	2017-09-15T22:17Z
 2017-11-07	I've been asked to license my open source project CC0	2017-11-10T10:22Z
 2018-03-02	ESA Permissive PL 2.3	2018-06-12T22:27Z
 2018-03-02	ESA-PL Weak 2.3	2018-06-21T20:38Z
+2018-03-02	ESA-PL Strong 2.3	2018-05-06T13:47Z
+2018-03-02	Resubmission of the European Space Agency Public Licenses (ESA-PL) for approval	2018-03-13T01:56Z
 2018-06-18	OSL and AFL	2018-06-19T06:57Z
 2018-06-19	moving to an issue tracker	2018-06-20T21:22Z
 2018-06-19	Consensus on L0-R	2018-06-21T03:50Z
@@ -242,14 +250,19 @@
 2018-09-26	For Approval: Convertible Free Software License, Version 1.1 (C-FSL v1.1)	2018-12-10T13:06Z
 2018-10-03	"Shall" in open source licenses	2018-10-04T02:53Z
 2018-10-17	Mandatory meta OSI process thread	2018-10-17T20:54Z
+2018-10-17	AGPL historical approval discussions, license-steward-only submissions & OSI review of license drafts before submission.	2018-10-17T18:56Z
+2018-10-19	Procedural: how to movin threads to license-discuss	2018-10-19T23:19Z
 2018-10-23	OSD #9 would not make SSPL OSD-incompliant	2018-10-25T16:59Z
 2018-10-24	GPLv3 'permanent' license reinstatement?	2018-10-26T16:29Z
 2018-10-24	License Ragnarök	2018-10-25T17:48Z
 2018-10-25	The license of OpenMotif (Open Group Public License)	2018-10-26T19:53Z
 2018-11-07	Open source software licenses and the OSD	2018-11-13T19:50Z
 2018-11-08	was about Server-Side license but is about copyleft....	2018-11-08T23:25Z
+2018-11-09	AGPL "loopholes"	2018-11-10T04:44Z
 2018-11-13	Please submit session proposals to FOSDEM Legal & Policy DevRoom and CopyleftConf	2018-11-16T19:49Z
+2018-11-13	OSI license approval is not the place for copyleft experimentation	2018-11-13T18:41Z
 2018-11-21	OSL and obfuscated code	2018-11-23T12:43Z
+2018-11-22	upgrade clauses & mandatory relicensing	2018-12-03T05:40Z
 2018-12-04	Open source license with obligation to display an attribution?	2018-12-06T20:13Z
 2018-12-07	International licenses redux	2018-12-07T12:48Z
 2018-12-07	Proposed license decision process	2019-01-26T17:19Z
@@ -261,13 +274,16 @@
 2019-01-31	Developing a new open source license	2019-01-31T20:48Z
 2019-01-31	Open Source and the extension of copyright	2019-02-01T00:18Z
 2019-02-05	For Approval: Twente License	2019-02-06T16:02Z
+2019-02-17	Contemplating the licensing issues of server applications	2019-02-17T23:46Z
 2019-03-08	Fw: #905674: parallel: move to nonfree	2019-03-15T18:53Z
 2019-03-15	discussion of L-R process	2019-03-19T13:29Z
 2019-03-17	The pro se license constructor	2019-03-19T23:43Z
 2019-03-18	The license of OpenMotif (Open Group Public License)	2019-03-20T00:14Z
 2019-03-19	The political / technical dichotomy	2019-03-26T05:00Z
 2019-04-25	Question about LGPL 2.1 and APL 2.0 Compatibility	2019-04-25T20:38Z
+2019-05-09	Open Sourcing a SW with the GUI based on proprietary libraries	2019-05-09T18:12Z
 2019-05-13	history of l-r/org relationship	2019-05-21T10:16Z
+2019-05-13	The Scope of the OSD	2019-05-13T18:26Z
 2019-05-24	Evolving the License Review process for OSI	2019-06-10T20:04Z
 2019-05-27	The three license discussion	2019-05-28T04:50Z
 2019-05-28	Government licenses	2019-06-04T15:51Z
@@ -275,8 +291,10 @@
 2019-05-31	Open source commons	2019-06-01T02:14Z
 2019-06-05	OSI practicing what we preach	2019-06-06T12:37Z
 2019-06-10	code hosting	2019-06-12T16:26Z
+2019-06-10	Discourse email	2019-06-10T18:59Z
 2019-06-29	Copyright on APIs	2019-07-09T15:23Z
 2019-06-29	Trigger for licensee obigations	2019-07-03T17:31Z
+2019-07-02	How global do licenses have to be?	2019-07-02T17:58Z
 2019-07-03	OSI is not a trade association	2019-07-04T12:57Z
 2019-07-05	Conference on Open Source business methods	2019-07-06T19:32Z
 2019-07-14	Essential step defense and first sale	2019-07-22T16:51Z
@@ -291,20 +309,32 @@
 2019-08-19	Fact-gathering on OSI-approved licenses	2019-08-23T13:19Z
 2019-08-22	Coordinated release of security vulnerability information.	2019-09-24T10:15Z
 2019-08-22	For approval: The Cryptographic Autonomy License (Beta 3)	2019-08-24T14:59Z
+2019-08-22	Request for License Retirement: CPAL 1.0	2019-08-22T23:33Z
+2019-08-23	Fair Use	2019-09-24T10:20Z
 2019-08-28	The Right of Display	2019-09-12T19:37Z
 2019-08-30	GPL-3.0's anti-DRM tivoization clause	2019-08-30T18:10Z
 2019-09-11	Coherent Open Source - Getting underway next Friday	2019-10-20T14:40Z
 2019-09-25	WordPress GPL software	2019-09-26T23:28Z
 2019-10-07	Storing source artifacts in ELF files	2019-10-08T13:19Z
+2019-10-29	ESA Permissive PL 2.3	2019-12-02T20:05Z
+2019-10-29	ESA-PL Weak 2.3	2019-10-30T03:40Z
+2019-12-02	OSI License Review Summary:	2019-12-05T23:46Z
+2019-12-02	October 2019 License Discuss Summary	2019-12-02T19:33Z
+2019-12-05	The Meaninglessness of FRAND	2019-12-05T18:59Z
+2019-12-18	Nov. 2019 License-Discuss & License-Review Summaries	2019-12-18T22:28Z
 2019-12-26	Approval Status of MIT-0	2019-12-27T21:55Z
 2020-01-02	AGPL timeline & why cautious processes with real-world testing are better	2020-01-04T18:49Z
 2020-01-03	On dual-licensing	2020-01-05T15:59Z
+2020-02-16	GDPR/CCPA and CAL	2020-02-18T20:04Z
 2020-02-20	Ethical open source licensing - Persona non Grata Preamble	2020-02-29T22:54Z
 2020-02-24	"Fairness" vs. mission objectives	2020-02-26T19:42Z
 2020-02-24	Ethical open source licensing - Dual Licensing for Justice	2020-03-10T18:32Z
 2020-02-24	"Ethical open source" and the Persona Non Grata clause.	2020-02-25T14:07Z
+2020-02-24	A wild co-founder appears	2020-02-24T17:08Z
+2020-02-25	Request from OSI GM	2020-02-26T16:28Z
 2020-02-26	Language, appropriateness, and ideas	2020-02-29T00:27Z
 2020-02-27	Resources to discourage governments from bespoke licenses?	2020-03-02T19:37Z
+2020-02-27	Member conduct	2020-02-28T02:28Z
 2020-02-28	Moderation observations	2020-03-13T12:09Z
 2020-02-28	exploring the attachment between the author and the code	2020-03-02T01:21Z
 2020-02-29	Columbia S&T Law Review analysis of the OSI license-discuss mailing list	2020-02-29T20:25Z
@@ -313,6 +343,7 @@
 2020-03-09	What should fit in a FOSS license?	2020-03-14T04:38Z
 2020-03-15	How can we as a community help empower authors outside license agreements?	2020-03-22T18:01Z
 2020-03-16	Strong non-discriminatory licensing	2020-03-16T16:55Z
+2020-03-18	Moderator Message	2020-03-18T16:26Z
 2020-03-19	Extending copyleft and out-of-the-box compliance	2020-03-20T20:51Z
 2020-03-26	REMOVE AAL from list of approved licenses	2020-03-27T17:23Z
 2020-03-28	Request for legacy approval: The Unlicense	2020-06-16T18:24Z
@@ -320,45 +351,62 @@
 2020-03-30	CPAL 1.0 License | Badge-ware | Clarification	2020-03-31T16:56Z
 2020-04-23	Certifying MIT-0	2020-05-15T20:38Z
 2020-04-24	veto against Unlicence	2020-05-19T11:54Z
+2020-04-28	December 2019 License-Discuss Summary	2020-04-28T16:53Z
+2020-04-28	December 2019 License-Review Summary	2020-04-28T16:43Z
 2020-05-15	What does "appropriate standing" in the review process mean?	2020-05-17T23:39Z
 2020-05-16	veto against Unlicense	2020-06-03T08:45Z
 2020-06-08	February 2020 License-Review Summary	2020-06-09T17:40Z
+2020-07-04	Creation of License List Working Group	2020-07-04T23:15Z
+2020-07-09	The value of open source	2020-07-09T23:50Z
 2020-07-19	For Approval – CERN Open Hardware Licence Version 2– Strongly Reciprocal (SPDX: CERN-OHL-S-2.0); CERN Open Hardware Licence Version 2– Weakly Reciprocal (SPDX: CERN-OHL-W-2.0); CERN Open Hardware Licence Version 2– Permissive (SPDX:	2020-07-20T17:51Z
 2020-07-27	Feedback about fair-code model	2020-07-30T02:29Z
 2020-08-17	A modest proposal to reduce the number of BSD licenses	2020-08-21T22:24Z
+2020-08-31	FRAND and licensing patents under OWFa 1.0	2020-08-31T23:42Z
+2020-08-31	FRAND in telecommunications	2020-08-31T20:54Z
+2020-09-06	License Review Submission	2020-09-22T17:27Z
 2020-10-09	license review request	2020-10-19T13:16Z
 2020-10-16	License-review Digest, Vol 95, Issue 10	2020-10-18T03:48Z
 2020-10-16	License-review Digest, Vol 95, Issue 7	2020-10-20T03:51Z
 2020-10-20	License-review Digest, Vol 95, Issue 14	2020-10-20T20:23Z
 2020-12-11	License-review Digest, Vol 97, Issue 8	2020-12-11T17:18Z
+2020-12-15	GDPR compliance through software license terms?	2020-12-15T19:09Z
 2020-12-27	Invariant manifestos as an approach to expressing values / beliefs / missions for open source projects	2020-12-29T18:48Z
 2020-12-27	Approval: OIN License (Open Innovation License) -- Trademark Issue	2020-12-28T05:44Z
 2021-01-17	OSI definition	2021-02-01T14:07Z
 2021-02-11	Approval submission for the Qlovatech License	2021-02-22T14:00Z
+2021-02-27	Legal use of software	2021-02-27T18:14Z
 2021-04-24	Google v. Oracle	2021-04-30T18:40Z
 2021-06-03	Licence-review request	2021-06-09T14:03Z
+2021-06-22	Request - For Approval - Ritchey Permissive License v11	2021-07-06T00:27Z
 2021-08-26	Zope Public License v2.1 is up!	2021-11-02T06:41Z
 2021-11-02	Consumer protection, defective product	2021-11-12T02:59Z
+2022-03-23	Reply to Issue 7	2022-03-24T00:15Z
+2022-03-24	License-review Digest, Vol 108, Issue 8	2022-03-24T14:50Z
 2022-08-02	Should fork a project on github be seen as distribution of origin project?	2022-08-03T20:02Z
 2022-08-09	Question about AGPLv3 with a Plugin Exception	2022-08-16T23:30Z
 2022-09-19	Does the LinShare "attribution" notice violate OSD?	2022-09-22T15:11Z
 2022-12-11	Disclaimer of warranty under German law	2022-12-23T17:50Z
+2023-01-18	Governing law	2023-01-18T11:02Z
 2023-01-26	License Review working group asks for community input on its recommendations	2023-01-27T23:57Z
 2023-03-30	License pages cleanup project underway	2023-04-05T14:59Z
 2023-04-27	License pages cleanup project underway - status update	2023-04-27T09:36Z
 2023-05-21	Network copyleft license without requiring 'Installation Information'	2023-05-24T00:43Z
 2023-06-26	License Consistency Working Group, call for volunteers	2023-07-05T23:55Z
 2023-08-16	Request for Open Constitution License v1 for Approval	2023-08-18T01:04Z
+2023-08-17	***_SPAM_*** Re: A request for checking the review status of Mulan OWLs v1	2023-08-17T08:48Z
 2023-08-21	License pages cleanup project underway - status update	2023-08-22T15:47Z
 2023-08-22	License-review Digest, Vol 119, Issue 8	2023-08-23T00:42Z
 2023-08-26	License-review Digest, Vol 119, Issue 14	2023-08-26T15:21Z
 2023-09-01	Request for OSI Certification	2023-09-04T17:42Z
 2023-10-25	Zenin License	2023-11-06T22:31Z
 2023-10-29	OSI's purely-neutral policy position on production of proprietary software	2023-11-01T13:13Z
+2023-11-01	Mailing List Conduct Reminder	2023-11-02T19:04Z
 2023-11-09	How to submit a licence request	2023-11-14T06:52Z
 2023-12-02	Question Mulan Permissive Software License	2024-02-28T01:53Z
 2024-02-06	documentation on un-enforceability of ethical licenses?	2024-02-07T05:34Z
 2024-02-25	Volunteers for tagging licenses	2024-03-09T01:08Z
+2024-02-25	Review: Zeppelin Public License	2024-02-25T20:35Z
+2024-03-15	Blue OakModel License and the license reinvention dilemma	2024-03-17T12:01Z
 2024-05-18	Updating the PHP license	2024-05-27T14:57Z
 2024-05-18	Curious about derived works and AI...	2024-06-02T02:42Z
 2024-05-22	Setup Tooling License 1.3	2024-05-24T12:32Z
@@ -366,8 +414,11 @@
 2024-07-09	Request for feedback: public specification licensing	2024-07-17T08:12Z
 2024-07-18	CDDL 1.1	2024-09-10T12:36Z
 2024-08-08	Request for clarification: OSI approved GPLV2 SPDX identifiers	2024-08-09T20:24Z
+2024-08-12	Request for approval of the updated W3C Software license	2024-09-08T22:12Z
 2024-09-23	Thoughts on the Pretix License?	2024-10-03T07:33Z
 2025-02-10	Pre-Advice for ModelGo Licenses Review	2025-02-13T02:18Z
+2025-02-12	License-review Digest, Vol 137, Issue 7	2025-02-12T16:34Z
+2025-02-14	OSAID requires the training data	2025-02-14T10:15Z
 2025-03-02	Notice requirement for model output: OSD-compliant or not? (ModelGo)	2025-03-05T16:37Z
 2025-04-30	Legacy license suggestion: WordNet	2025-07-18T22:10Z
 2025-06-20	OpenMDW license	2025-07-17T23:35Z
@@ -376,6 +427,7 @@
 2025-08-15	Dear OSI License Review Committee,	2025-08-17T22:23Z
 2025-10-21	OSI License Submission - PPPL BSD-3	2025-10-24T04:17Z
 2025-12-03	Total Reciprocity Public License (TRPL v1.0)	2025-12-13T06:05Z
+2025-12-05	ModelGo Zero License, Version 2.0	2025-12-05T16:08Z
 2025-12-07	Review request for "CingXaero Open Source License (COL)"	2026-01-15T00:49Z
 2025-12-08	Contributor Clauses in Licenses	2025-12-09T18:30Z
 2025-12-28	Request for License Review - BarrerSoftware License (BSL)v1.0	2025-12-30T13:28Z
@@ -388,9 +440,12 @@
 2026-03-06	Python-2.0.1 and CNRI-Python-GPL-Compatible	2026-03-20T17:42Z
 2026-03-20	Submission: CNRI-Python-GPL-Compatible	2026-03-20T20:51Z
 2026-03-20	Submission: Python-2.0.1	2026-05-19T16:46Z
+2026-04-30	OTPL (OPEN TOM PUBLIC LICENSE) v1.0	2026-06-05T21:22Z
+2026-05-06	License Submission: Milenium License 1.1	2026-05-07T18:28Z
 2026-06-06	The Mutualist License (MutuaL) v1.2	2026-06-10T04:24Z
 2026-08-03	For Discussion: GNU Affero General Public License v3.0 with NonCommercial Exception	2026-08-06T22:59Z
 2026-08-13	For Approval: OpenMDW License Agreement, versions 1.1 (OpenMDW-1.1)	2026-09-14T23:43Z
+2026-08-21	OSI Governance Survey	2026-08-21T12:33Z
 2026-09-05	Weak copyleft license with network use requirement?	2026-09-09T12:56Z
 2026-10-11	Pre-submission discussion: Zero-Clause BSD with Patent Grant (0BSD-P)	2026-10-16T12:50Z
 2026-11-28	FL-Copyleft License v1.0 - lightweight copyleft proposal	2026-11-30T22:43Z
