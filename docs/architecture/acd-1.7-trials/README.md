@@ -38,6 +38,12 @@
 
 - [`LEDGER-CONTEXT.md`](LEDGER-CONTEXT.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
 
+- [`JOINT-LIMITS.md`](JOINT-LIMITS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
+- [`JOINT-READINGS.md`](JOINT-READINGS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
+- [`JOINT-REVIEW.md`](JOINT-REVIEW.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
 | file | 題 | 出所 |
 | :-- | :-- | :-- |
 | 001-derivative-distribution.md | 1. ACD 1.7 試案 001 —— 2.2 派生物と編集物を配布対象にも列挙する | 前の束 |
