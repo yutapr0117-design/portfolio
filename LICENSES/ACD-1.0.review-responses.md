@@ -432,7 +432,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | MIT / BSD-2 | Not addressed | No | No | No | Notice |
 > | Apache-2.0 | Yes — §3 covers claims licensable by the Contributor and necessarily infringed by its Contribution alone or combined with the Work to which it was submitted; the listed acts concern the Work | No | No | No | Licence copy, change notices, retained notices and applicable NOTICE attribution (§4); the patent-termination trigger in §3 concerns litigation alleging infringement by the Work or an incorporated Contribution |
 > | BSD-2-Clause-Patent | Yes, to Contributions alone or in the combination they were added to | No | No | No | Notice |
-> | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Agreement to its rules (*Acceptance*); licence text or link (30-day cure) |
+> | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Agreement to its rules (*Acceptance*); licence text or link; if notified in writing of a failure, 30 days after the notice to comply, or the licence ends (*Excuse*) |
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
 > | CERN-OHL-P-2.0 | Yes, over *Products*, i.e. work *"arising from the … processing of Covered Source"* — readable as reaching a model | No | No | No | Notices (Sec. 3.1) and conditions on conveying a Product (Sec. 4); termination by the Licensor for cause (Sec. 6.1) and on patent litigation (Sec. 6.2) |
 > | ACD-1.0 | Yes, extended to models, parameters and outputs (Sec. 8.4) | Yes (Sec. 6.1) | Yes (Sec. 6.2) | Yes (Sec. 9) | **None** (Sec. 10.1) |
@@ -448,7 +448,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > to reach a trained model without naming it.
 > So neither half of the gap is new on its own; the conjunction is.
 
-**2026-12-24 に直した**: 表の下の文は、特許を明示する 5 本を「それぞれ条件 1 種類だけ違う」と書いていた。BlueOak-1.0.0 は通知のほかに規則への合意を求め、Apache-2.0 と CERN-OHL-P-2.0 は特許訴訟による終了を持つので、5 本のうち 3 本に合わなかった（`ACD-1.0.gap-measurements.md` §1.133・§1.135）。BlueOak の許諾の方が広い場面（学習の実行）も書き足した。
+**2026-12-24 に直した（2）**: BlueOak の行の「30-day cure」を、本文の字に合わせて書き直した。30 日は複製を渡した日からではなく、不履行を書面で知らされた日から数える（*"If anyone notifies you in writing that you have not complied with [Notices](#notices), you can keep your license by taking all practical steps to comply within 30 days after the notice."* —— [byte の写し](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L73)）。終わるのは知らされた本人の許諾で、その人から受け取った人の許諾ではない。短い形のままだと、配布から 30 日で切れると読めた（Codex の記録 CQ17R0040 の指摘）。 **2026-12-24 に直した**: 表の下の文は、特許を明示する 5 本を「それぞれ条件 1 種類だけ違う」と書いていた。BlueOak-1.0.0 は通知のほかに規則への合意を求め、Apache-2.0 と CERN-OHL-P-2.0 は特許訴訟による終了を持つので、5 本のうち 3 本に合わなかった（`ACD-1.0.gap-measurements.md` §1.133・§1.135）。BlueOak の許諾の方が広い場面（学習の実行）も書き足した。
 
 **なぜこの形か**: 比較表は**自分に不利な列を含めないと信用されない**。**2026-09-25 に行を 4 本足した** —— 全数 census（`ACD-1.0.gap-census.md` / `against.md` #241）で見つかった最も近い承認済みライセンスが、この表に 1 本も無かった（比較相手を**知っている相手だけ**から選んでいた）。**CC0 には未承認と明記した**（承認済みの比較表に並べると承認済みに見える）。Apache-2.0 の「条件」列（NOTICE ほか）は Apache の弱点ではなく設計であり、そう扱うこと。ACD-1.0 の列で「None」と書ける代償が Q「特許報復条項がない」であることは §5 で認めてある。
 
