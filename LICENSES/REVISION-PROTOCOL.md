@@ -449,6 +449,8 @@ ACD-1.0 向けの完成メールから、提出対象 ACD-1.4 の事実と根拠
 
 **答えたことが、承認の告知に書かれた例（2007・`ACD-1.0.review-readings-14.md` §1.600）**: Microsoft の 2 つのライセンスの承認の告知は [*"The community raised questions that Microsoft (and others) answered; they raised issues that, when germane to the licenses in question, Microsoft addressed."*](rounds/2026-12-23-osi-page-2007-10-15-osi-approves-microsoft-license-submissions-snapshot.txt#L16-L16) と書いた。上の MindTree の対である（答えなかった提出は却下の勧告、答えた提出は承認）。**逆側**: 提出者は法務を持つ会社で、自分で答えた。初めての個人に同じ忍耐が向くことの記録ではない。告知は広報の文で、頁は 2022 年に最後に変更されている。
 
+**答えない提出の出口（2023・`ACD-1.0.review-readings-14.md` §1.601）**: 理事会は 2023-05-19 に、委員会の直しの案に 4 か月答えていない提出について [*"The committee has provided markup to the license proposer, who has not responded since January. No Board vote is required at this time. The board also notes that the License Review Process should be amended to clarify that an offramp exists for license proposals that are withdrawn by default."*](rounds/2026-12-23-osi-board-minutes-2023-05-19-snapshot.txt#L40-L40) と記し、取り下げと見なす出口を手順に明記すべきだとした。答える人が 1 人（オーナー）である ACD では、問いが来たら日付を記録し、答えが要ることをその日に知らせる。逆側: 4 か月の沈黙についての記録である。
+
 **規則**: (1) 撤退線のある項目は、同じ指摘が 2 人から来たら、説明と一緒に直しの試作（`ACD-1.4-SECOND-CLARITY-TRIAL.md`）を返す。(2) 赤線の項目は、説明の最初の段で「直さない」と言い、その費用を自分から述べる（議事録の 2 本は、直さないこと自体ではなく、直さずに反論したことで却下された）。(3) どちらでも、指摘への返信は「何を変えたか / 変えないなら何を引き受けるか」で始める。
 
 | against | 条（1.4 草案） | 押されたら出す直しの形 | 費用 | 区分 |
