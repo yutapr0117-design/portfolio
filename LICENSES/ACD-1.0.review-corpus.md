@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -367,7 +367,7 @@ an automated system cannot determine is … no permission at all**."*
 **これは名称についての審査が実際に行われた記録である。** ACD-1.0 の名称に含まれる
 **"Dedication"** は「公有への献呈」を意味する語で、**本文がそれに一致しているかが問われうる。**
 **一致している** —— §3 が献呈であり、**§10.1 が条件を 1 つも持たない**（ModelGo Zero が
-*"at least one obligation"* で指摘された当の点を、ACD は持たない）。
+*"at least one obligation"* で指摘された当の点を、ACD は持たない）。**2026-12-25 追記: この差はいまの ModelGo Zero には無い** —— 義務は後の版で外され、Smith 氏は 2026-09-07 に [*"with no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* と、steward は翌日 [*"MG0 has no obligations"*](rounds/2026-09-08-license-review-modelgo-duan-cites-us.txt#L42) と書いた。「条件が無い」ことを ModelGo Zero との差として使わない（残る差は許諾の出発点・`submission-reference.md` §1a）。
 **`submission-reference.md` §4b の「本文の固有名詞 0・置換テキスト 0（§16.1 の推奨 notice の雛形 1 欄 `<location of this file>` を除く —— 採用者が自分の notice に書く欄で、本文は編集しない）・採用に編集不要」は、
 この照合に耐えることの一部の証拠になる。**
 
