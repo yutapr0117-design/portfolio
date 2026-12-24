@@ -331,6 +331,8 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-12-23 に足した —— 法の問いに提出の側の法務が答えないとき、委員会は without prejudice の不承認を勧め、理事会が承認した（2009・`review-readings-13.md` §1.592・採掘）。** Nelson 氏の 2009-11-11 の報告は、TVA Open Source License について [*"Commentators had questions, but legal staff unwillint to review"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L52-L52)（*unwillint* の綴りは原文のまま）と書き、[*"Recommend: no approval without prejudice"*](rounds/2009-11-license-review-committee-report-postgresql-not-generic-tva-legal-staff-observed.txt#L53-L53) と勧めた。理事会は同じ日に勧告を承認した（[*"The recommendations are approved unanimously."*](rounds/2026-12-23-osi-board-minutes-2009-11-11-snapshot.txt#L132-L132)）。**B1 に効く向き**: 審査者の法の問いに、法の検討で答えられない提出は、欠陥の指摘が無くても承認に進まなかった。ACD は独立した法的レビューを持たず、問いにはオーナーが自分の言葉で答える。**逆側**: 論点は政府の作品の著作権（17 USC 105）という特定の問いで、ACD の B1 と同じ型とは限らない（§1.592 の逆側 4）。*without prejudice* は出し直しを妨げない。いまとは違う手順の下の記録である。
 
+**2026-12-24 に足した —— list に法律家が少ないことを、理事会の記録が自分で書いた（2010・2012・`ACD-1.0.review-readings-14.md` §1.602・採掘）。** 2012-04-04 の委員会の担当の報告は [*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) と書き、2010-02 の対面の行動の項には [*"Having a license committee of lawyers if needed"*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L129-L129) が在る。**B1 に効く向き**: 提出すれば法律家の目が通る、とは言えない（#274 の Phipps 氏 2018 と同じ向き）。**逆側**: 2010 年と 2012 年の委員会についての文で、いまの委員会の構成はこの議事録からは出ない（§1.602 の逆側 6）。
+
 ### B2（実使用 1 件）——**作れない。制御できるのは discoverability だけ**
 
 **採用は捏造できない。** 存在しない採用を書けば、それは提出の失格事由であって弱点ではない
