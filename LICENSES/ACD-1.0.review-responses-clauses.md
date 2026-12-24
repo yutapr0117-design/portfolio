@@ -22,6 +22,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > | ACD-1.0 said §10.4 *"terminates for any reason … because it contains nothing that You could breach"* | §10.4 *"terminates under it, for any reason"*、*"in respect of the Work … because it attaches no condition to any permission in respect of the Work"* |
 > | ACD-1.0 said §8.2 *"its absence is deliberate"* | §8.2 *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*、終了しないのは *"by the Dedicator under this Dedication"* |
 > | ACD-1.0 said §8.4 *"importing that proviso would restore the exposure this Section exists to remove"*、*"that would be infringed by Computational Use of the Work"* | §8.4 *"The proviso in Section 8.1 as to subject matter contained in the Work is deliberately absent from Section 8.4."*、届く請求は *"only where the feature that infringes it results, in whole or in part, from the content of the Work"* |
+> | ACD-1.0 said §8.3 *"reserves, preserves, or leaves unaffected any patent right of the Dedicator in respect of the Work"*、それに反する読みは *"is to be rejected"* | §8.3 は §8.1・§8.4 の行為に限る: *"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."* 読みを退ける文は無い（読みは §15.1 が決める） |
 > | ACD-1.0 said 可分性は §15.4 | 可分性は §15.2（§15.4 は英語が優先すること） |
 > | ACD-1.0 said §12.4 *"to the fullest extent the law permits the Dedicator to bind them"*（本書は §2.8 の語として引き、倒産を §2.8 に帰す所があった —— 1.0 でも §2.8 は *"to the fullest extent the law permits"*、倒産は §2.9。直した） | §2.8 と §12.4 *"to the fullest extent the law permits"*、倒産は §2.9（*"under its terms"*） |
 > | ACD-1.0 said §11.3 *"This Section states a limit …"* | §11.3 *"Section 11.3 states a limit of the Dedication's reach"* |
@@ -311,8 +312,9 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > reasoning is in Section 8.4's own text: Section 1.5 excludes patents from
 > "Covered Rights", so Section 6.4 by itself leaves computational use permitted
 > as a matter of copyright while leaving a patent-shaped hole in the same place.
-> Section 8.3 rejects any reading that reserves a patent right of the Dedicator in respect of the Work, so an instrument
-> that left that hole would contradict itself.
+> ACD-1.0's Section 8.3 rejected any reading that reserves a patent right of the Dedicator in respect of the Work, so an
+> instrument that left that hole would have contradicted itself. ACD-1.4's Section 8.3 is narrower: it says that, as to the
+> acts Sections 8.1 and 8.4 describe, nothing reserves a claim they reach. In ACD-1.4 the hole is closed by the grant in Section 8.4 itself.
 >
 > In ACD-1.4, Section 8.5, which applies Section 2.7, limits the grant to patent claims the Dedicator owns or controls, now or in future, within the acts and scope stated in Sections 8.1 and 8.4. The definition of control requires the right to grant the licences without breaching an obligation to, or incurring a payment to, another person. That definition does not qualify the separate word "owns": a previously exclusive-licensed claim the Dedicator still owns raises the issue recorded as E91. Section 13.2 supplies no warranty of non-infringement or of the Dedicator's rights.
 

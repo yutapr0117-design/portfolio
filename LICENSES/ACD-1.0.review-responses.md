@@ -112,19 +112,38 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > because the user lacks notice, but because the instrument gives no patent
 > permission. The practical question is whether a recipient has patent permission from some other source for the act it wants to perform.
 >
-> ACD-1.0 takes the opposite position in Section 8: a patent licence is granted,
-> on the same no-condition footing as everything else, and Section 8.3 says
-> expressly that nothing in the instrument "reserves, preserves, or leaves unaffected any patent
-> right of the Dedicator in respect of the Work". Section 8.4 extends the grant to models, parameters and outputs,
-> because Section 1.5 excludes patents from "Covered Rights" and I did not want
-> the copyright-side permission for computational use in Section 6 to be
-> undercut by a patent-side gap.
+> ACD-1.4 takes the other course. Section 8.1 grants a patent licence to make, use,
+> sell and otherwise practise or transfer the Work or anything derived from it.
+> Section 8.4 grants one for Computational Use of the Work and for the models,
+> outputs and other data that result from it. Section 8.2 attaches no condition to
+> either and lets the Dedicator end neither under the Dedication. Section 8.3 then
+> says that nothing in the Dedication, "as to those acts, reserves, preserves, or
+> leaves unaffected any patent claim they reach".
+>
+> **It is not a surrender of every patent, and I would rather say so than have it
+> found.** The licences reach claims the Dedicator owns or controls (Section 8.5),
+> only as to the acts described, and only where the infringement is caused by
+> subject matter contained in the Work as made available by the Dedicator
+> (Section 8.1) or, for Computational Use and what results from it, where the
+> feature that infringes results, in whole or in part, from the content of the Work;
+> a feature the Work teaches or embodies is taken to do so (Section 8.4). A claim
+> outside those limits stays with the Dedicator. What differs
+> from CC0 is that a patent permission for the Work is on the page, not that no
+> patent right is left.
+>
+> Two readings would make Section 8.1 narrower than intended, and the errata record
+> both: that the licence follows only copies received from the Dedicator (E89), and
+> that it misses a contributor's claim infringed only once the contribution is
+> combined with the project (E95). ACD-1.4 is a fixed text, so they can be disclosed
+> there and corrected only in a later version.
 >
 > If the committee's position is that the *form* is the problem regardless of
 > the patent point, I would like to hear that stated, because it is decisive for
 > whether this text should exist at all.
 
 **2026-11-07 に足した**: 審査本体と意向調査（13 対 8・−1 は全員が特許を理由に含める）の読みは [`review-precedents.md` §1.138](ACD-1.0.review-precedents.md)、この答えへの逆風は #288 と #290 にある。
+
+**⚠ 2026-12-24 に英語の答えの特許の段を、出す版 ACD-1.4 の語へ当て直した。** 旧文は 1.0 の §8.3 *"reserves, preserves, or leaves unaffected any patent right of the Dedicator in respect of the Work"* を引き、特許は何も留保しないと答えていた。1.4 の §8.3 は §8.1・§8.4 の行為と、それらが及ぶ請求項に限る（T71・T99・errata E85）ので、1.4 を開いた審査者には、答えが本文より広く見える。CC0 で争われたのは特許の書き方そのものだったので、ここで言い過ぎると費用が大きい。**逆側**: (1) 答えは弱くなる。1.0 の「何も留保しない」と違い、1.4 は枠の外の請求項が残ると第 1 文で述べる —— 2012 年の「特許の除外は利用者に危険を知らせる」という反論（[`comparison.md` §1.4](ACD-1.0.comparison.md)）に、同じ形で当てられうる。違いは、CC0 §4(a) が作品そのものの特許を許さないのに対し、1.4 は許したうえで枠を述べることである。(2) E89・E95 を自分から挙げると、審査者の目をそこへ向ける。それでも挙げるのは、特許を読む審査者が最初に開く条で、委員が別の提出で退けた形だからである（Chestek 氏 2025-10-23・10-26）。`license-discuss` に出した 1.0 について聞かれたら、§8.3 は旧文の語のとおりである。
 
 **なぜこう答えるか**: CC0 の件は**必ず**出る。ここで「CC0 とは違う」と抽象的に言うと相手にされない。**撤回の実際の争点（§4(a) の特許除外）を正確に述べ、自分の §8 がその一点への回答であること**を示すのが唯一の筋である。そして最後の一文で「形式自体が問題なら、それを言ってほしい」と**負けを引き受ける用意**を見せる。これは §7 の弱点 4「公有化型は歴史的に難しい」に対する正面からの姿勢である。
 
