@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-10.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-20
+last-updated: 2026-12-24
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-9.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -198,7 +198,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 2. **特許の射程（B7）。**
    - Chestek 氏 2025-02-20（`license-review` "Request for approval of new "MGB 1.0" license"・*"(in my personal capacity)"*）[*"The licensee must"*](rounds/2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt#L24-L26) *"be free to use the licensed software free of any potential claim for infringement under any infringement theory."*
 
-   **ACD に当たる所**: 有利な側。1.6 草案の 2.3 は、特許の許諾が及ぶ請求項を *"that such an act would infringe, on any theory"* で定める。Chestek 氏が OSD の線として述べた「どの侵害の理論の下でも」と、同じ向きの語である。1.4 の 8.4（*"under every patent claim owned or controlled by the Dedicator"*）も同じ側にある。
+   **ACD に当たる所**: 有利な側。1.6 草案の 2.3 は、特許の許諾が及ぶ請求項を *"that such an act would infringe, on any theory"* で定める。Chestek 氏が OSD の線として述べた「どの侵害の理論の下でも」と、同じ向きの語である。1.4 の 8.4（*"under every patent claim owned or controlled by the Dedicator"*）も同じ側にある。〔2026-12-24 補い: 1.4 の引用はここで切れているが、本文は *"now or in future, that those acts would infringe"* と続き、因果の限定も在る。*on any theory* の語は 1.4 に無いので、「同じ側」と言えるのは侵害で測る点までである〕
    **逆側**: Chestek 氏の文は、許諾者が特定の侵害の型を許諾から外した MGB への文である。「どの理論でも」を満たすことが承認の十分条件だとは書いていない。B7（射程が広いことが uptake を下げる）は、この文では動かない。
 
 3. **関係を避けられないか（OSD の線）。**
