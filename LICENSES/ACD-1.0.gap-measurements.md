@@ -515,7 +515,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 **確立しないこと**: 表の「読みが立つ」「及ぶ」は本文の語の読みで、裁判所の判断ではない。モデルや重みが特許法上の物に当たるか、販売や輸入の行為がどう扱われるかは法域の問いで、法的レビューは受けていない（B1）。Source がデータを含むかは CERN-OHL の定義の読みである。
 
-〔2026-12-24 補い（ドシエ）: 3 本の本文の全体は `rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt` が持つ（UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent・SPDX の byte の写し・それまで `rounds/` には UPL-1.0 の 1 行だけが在った）。CERN-OHL-P-2.0 の本文は、この写しには無い。〕
+〔2026-12-24 補い（ドシエ）: 3 本の本文の全体は `rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt` が持つ（UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent・SPDX の byte の写し・それまで `rounds/` には UPL-1.0 の 1 行だけが在った）。CERN-OHL-P-2.0 の本文は、対の写し `rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt` が持つ（同じ日に足した）。〕
 
 ## 1.136 B7 の費用を主体ごとに数え、B10 を弱める最強の反論を立てる（2026-11-06）
 

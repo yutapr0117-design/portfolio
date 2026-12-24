@@ -1,0 +1,20 @@
+Source: https://www.law.cornell.edu/supct/html/08-5274.ZO.html
+Law: Dean v. United States, No. 08-5274 (U.S. Supreme Court, 2009), opinion of the Court
+Articles: Part II (1 sections below; 5 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-24 09:15:00 UTC by portfolio-5c09fc, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: bdaf04a79531b781081e2ee577e40175a494992148d4d243b7862747b348ebc2 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.6 draft Sections 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Dean v. United States Part II (passive voice and structure) =====
+"Congress's use of the passive voice further indicates that subsection (iii) does not require proof of intent."
+"The passive voice focuses on an event that occurs without respect to a specific actor, and therefore without respect to any actor's intent or culpability."
+"It is whether something happened—not how or why it happened—that matters."
+"The structure of the statute also suggests that subsection (iii) is not limited to the intentional discharge of a firearm."
+"In this case, the statutory text and structure convince us that the discharge provision does not contain an intent requirement."
+（注）同じ段は Watson v. United States を Cf. で引き、条の句 "to be used" の受動が "agnosticism … about who does the using" を表す、と括弧書きする（省略の「…」は法廷意見の引用のまま）。頁の見出しは "CHRISTOPHER MICHAEL DEAN, PETITIONER v. UNITED STATES"・"No. 08-5274"・"[April 29, 2009]"・"Chief Justice Roberts delivered the opinion of the Court."。この頁は slip opinion の形で、U.S. Reports の巻と頁（556 U.S. 568）は頁に出ていない。
+（注）取得は 2026-12-24 09:14〜09:17 UTC の間（取得したエージェントの実行の幅）。条は 18 U.S.C. 924(c)(1)(A)(iii) の "is discharged" で、刑事の量刑の条文である。ライセンスの文についての判示ではない。
