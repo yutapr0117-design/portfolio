@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.7-trials/check_boundaries.py
 audience: ai, human (起草者), 監査人, 第三者全般
-last-updated: 2026-12-22
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.6-CHANGELIST-4.md
 ---
 
@@ -23,7 +23,7 @@ python3 docs/architecture/acd-1.7-trials/check_boundaries.py --self-test
 
 ケースの取り込み後は `python3 docs/architecture/acd-1.7-trials/check_boundaries.py --replay LICENSES/ACD-1.6-DRAFT.txt`。単体の Markdown パスを末尾に渡せる。`--expect` で想定件数を指定できる。
 
-**E 系（反例検査・`effects/E###.json`）** —— 以下は機械層が足した（2026-12-22・ここまでの段は Codex の字のまま）。`--effects` を付けると files を省いたとき `effects/` の fixture を読む（既定は `boundaries/` のまま）。`.json` のパスは末尾に直接渡せる。E の fixture は `retain`（境界テストの keep に当たる）・`fault`（adverse に当たる）と任意の `variant`（比較用の別表現）を持ち、peer は持たない。分類: fault が条に在れば ADVERSE、retain か variant が条にちょうど 1 度在れば MATCH、どちらも無ければ REVIEW-TEXT。`--replay` は MATCH の fixture に、retain → fault（ADVERSE になる）と retain → variant（MATCH のまま）の 2 つの対照を当てる。同じ型の照らしを別の道具に分けないためにここへ足した（規則の直しを 1 か所でそろえる・統合の案）。
+**E 系（反例検査・`effects/E###.json`）** —— 以下は機械層が足した（2026-12-22・ここまでの段は Codex の字のまま）。`--effects` を付けると files を省いたとき `effects/` の fixture を読む（既定は `boundaries/` のまま）。`.json` のパスは末尾に直接渡せる。E の fixture は `retain`（境界テストの keep に当たる）・`fault`（adverse に当たる）と任意の `variant`（比較用の別表現）を持ち、peer は持たない。分類: fault が条に在れば ADVERSE、retain か variant が条にちょうど 1 度在れば MATCH、どちらも無ければ REVIEW-TEXT。`--replay` は MATCH の根拠になった句から fault（ADVERSE）へ、別表現があればもう一方の句（MATCH）へ置く。retain がちょうど 1 回なら従来どおり優先する。variant だけで一致した場合は variant から始め、逆方向の語数差を `retain words` として記す。同じ型の照らしを別の道具に分けないためにここへ足した（規則の直しを 1 か所でそろえる・統合の案）。
 
 ## Constraints
 
