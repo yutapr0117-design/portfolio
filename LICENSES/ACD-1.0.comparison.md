@@ -139,7 +139,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > That is a judgement for the list, and the honest position is that the answer is not obviously
 > yes. What can be said is that the gap is real on the measure the dossier recorded —
 > no approved licence closes it (the 141 non-deprecated OSI-approved texts in SPDX License List
-> 3.29.0, and eight more that stand only on OSI's own page, read against the criteria in [the gap measurements](ACD-1.0.gap-measurements.md) §1.133) — and
+> 3.29.0, and eight more that stand only on OSI's own page (five of them read there through a summarising tool, not as text files), read against the criteria in [the gap measurements](ACD-1.0.gap-measurements.md) §1.133) — and
 > that the combinations tested there do not close it either: offered as alternatives, a recipient
 > gets only the licence it picks; taken together, the conditions stay attached to the patent grant
 > (gap measurements §1.133, H1-f and H1-g). Any other combination has to be judged by naming the
