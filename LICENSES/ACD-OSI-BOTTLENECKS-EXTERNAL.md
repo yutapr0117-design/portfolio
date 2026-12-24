@@ -371,6 +371,8 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-12-24 に足した（2 つ目）—— 会長は 2009 年に「支持の共同体を持ってから来てほしい」と書いた（`ACD-1.0.review-readings-14.md` §1.606・採掘）。** 2009-04-01 の会長の報告は [*"I think we should be more confident in telling people “come back when you have a community of support”. Clearly the EUPL was an example of a license that did have a strong community of support–the European Community."*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L51-L51) と書く。使用と支持を審査に持ち込む向きの字で、会長の字としては、読んだ範囲（語で当てた頁）で最も早い。同じ向きの字は、それより前の委員会の報告（2007-10-10 の *lack of use* の勧告・`ACD-1.0.against-2.md` の 358 番）にも在る。ACD の利用者は 1 件（このリポジトリ）で、この文の言う共同体は無い。**逆側**: 1 人の考えとして書かれ、採決されていない。`ACD-1.0.board-decisions.md` の 8.9 の項が引く同じ頁の評は、成功しそうかを基準に使ってこなかったと書く。2023 年の勧告が新しいライセンスに求めたのは「他の人が使いうる例」だった（§1.591）。
 
+**2026-12-24 に足した（3 つ目）—— 理事会は 2016 年に、承認済みのライセンスごとに「使うプロジェクトの一覧」を足すと書いた（`ACD-1.0.review-readings-14.md` §1.609・採掘）。** 2016-04 の対面の議事録は、よく使われるライセンスの頁について [*"What is our process for reviewing license categories?"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L251-L251) と問い、[*"ACTION: add list of projects that use each license"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L254-L254) と記す。承認済みのライセンスの頁に使用を示す、という向きの字である。**逆側**: 承認済みのライセンスの頁についての項で、審査の要件を述べた行ではない。その一覧が作られたかは、読んだ頁には無い（§1.609）。
+
 ### 🔴 2026-09-13 追記 —— 理事会は B2 に、否決ではない帰結を用意している
 
 **議事録という一次資料を初めて読んだ**（`ACD-1.0.board-decisions.md` §2 が分析・逐語は `rounds/`）。
