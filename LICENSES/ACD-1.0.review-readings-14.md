@@ -361,3 +361,50 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2012-01-09-snapshot.txt`
+
+## 1.606 理事会の議事録の 2007〜2009 年の帯（写し 8 頁）—— 会長は 2009-04 に「支持する共同体を持ってから来てほしいと、もっと自信を持って言うべきだ」と書き、同じ回の報告は、議論の無いライセンスを延期とした。OSD への適合だけで審査するという立場の再確認の動議は、2007-07 に否決された
+
+**方法**: 議題 155 の分担（採掘 = 2007〜2009 年・ドシエ = 2005〜2006 年）。10-17 の掘削の議事録のうち 2007〜2009 年の頁を、決定の語（*approv*・*reject*・*motion*・*moved*・*defer*・*recommend*・*return*）で当て、冊に字が無かった行を持つ 8 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方・取り出しは 2026-12-24）。語に当たらなかった 2007〜2009 年の頁は読んでいない。
+
+| 日付 | 何の行か | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|---|
+| 2009-04-01 | 会長の報告 | [*"I think we should be more confident in telling people “come back when you have a community of support”. Clearly the EUPL was an example of a license that did have a strong community of support–the European Community."*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L51-L51) | B2（支持と使用） |
+| 同じ回 | 委員会の報告・caGrid Open Source License | [*"Comments: Still no discussion"*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L79-L79) と [*"Recommend: Deferral"*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L80-L80)。報告は書かれたとおりに全会一致で採られた | list が静かなままの提出の帰結（B14） |
+| 同じ回 | 委員会の報告・TGPPL | [*"Discussion has died down, but it’s still not clear that the license will not have negative pernicious effects."*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L75-L75) | 新しい仕組みを持つライセンスの延期 |
+| 2007-07-11 | 動議と採決 | [*"Mr. Coar moved that we reaffirm OSI stance on considering licenses based on their OSD compliance rather than any other criteria, Mr. Mathur seconded."*](rounds/2026-12-24-osi-board-minutes-2007-07-11-snapshot.txt#L56-L56)、反対 4 で [*"Motion did not carry."*](rounds/2026-12-24-osi-board-minutes-2007-07-11-snapshot.txt#L58-L58) 続けて [*"Mr. Nelson will put forward a proposal to help the board understand the boundaries of its discretionary powers."*](rounds/2026-12-24-osi-board-minutes-2007-07-11-snapshot.txt#L59-L59) | OSD への適合だけで承認が決まるか（B10・B15） |
+| 2007-08-08 | 議題の名は Serving Two Masters | [*"Discussion about the inherent tension between approval of all licenses that match the OSD and desire to reduce overall number of licenses."*](rounds/2026-12-24-osi-board-minutes-2007-08-08-snapshot.txt#L47-L47) | 同じ |
+| 2008-05-14 | 手順へ足す方針の文の議論 | [*"if a problem is adequately solved by an existing license, they should adopt that license, or put forth a substantial argument for a new license"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L53-L53) | 新しいライセンスが要る理由（B10） |
+| 同じ回 | 3 つの動議 | [*"rejects the CRIScript Software License per the License Committee Report recommendation due to similarity to previous licenses"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L54-L54)、[*"returns the UOML License to the submitter for justification due to similarity to the SISSL"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L55-L55)、[*"a new reciprocal license is not needed"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L56-L56) | 重複を理由とする却下と差し戻し |
+| 2008-07-27（対面） | Nelson 氏の報告 | [*"Some companies are publicly complaining about the OSI approving too many licenses and industry costs to keep up with evaluation of so many licenses."*](rounds/2026-12-24-osi-board-minutes-2008-07-27-snapshot.txt#L50-L50)。2 層に分ける委員会を作る動議は全会一致（[*"the motion is passed unanimously"*](rounds/2026-12-24-osi-board-minutes-2008-07-27-snapshot.txt#L54-L54)） | 承認の数を減らす圧力 |
+| 同じ回 | Tiemann 氏 | [*"we should look at license jurisdictions and preference could be given to licenses that address “future wonderfulness”"*](rounds/2026-12-24-osi-board-minutes-2008-07-27-snapshot.txt#L51-L51) | 法域と、先の必要に答えるライセンス |
+| 2008-01-09 | 委員会の報告 | [*"Return to submitter for revision per discussion of legal validity."*](rounds/2026-12-24-osi-board-minutes-2008-01-09-snapshot.txt#L57-L57) | B1（字が法的に立つか） |
+| 2008-03-12 | 動議 | [*"return the NTP License to the submitter for edits to promote generic use (removal of University of Delaware language)"*](rounds/2026-12-24-osi-board-minutes-2008-03-12-snapshot.txt#L55-L57) | 汎用であること |
+| 2007-06-06 | GPLv3 について | [*"Mr. Tiemann asked, “Who has standing to submit the license to OSI?”"*](rounds/2026-12-24-osi-board-minutes-2007-06-06-snapshot.txt#L54-L54) | 誰が出せるか |
+
+**読み。**
+- (1) **冊は、2009-04-01 の議事録から有利な 1 文だけを引いていた。** `ACD-1.0.board-decisions.md` の 8.9 の項は、この回の委員会の報告の「作者の目的が達せられそうかを承認の基準に使ったことは無い」を、B2 への反証として引く。同じ頁の上の段で、会長の報告は、支持する共同体を持ってから来てほしいと人々にもっと自信を持って言うべきだと書き、承認された EUPL を、強い支持の共同体を持っていたライセンスの例に挙げている。2 つの文は同じ回の同じ頁に在る。前者は委員会の担当の字で、理事会が採った報告の中に在る。後者は会長の報告の字で、採決の対象ではない。
+- (2) **議論の無い提出は、延期になった。** caGrid のライセンスについて、報告の評は「まだ議論が無い」の 1 行で、勧告は延期だった。理事会は報告を書かれたとおりに採った。ACD への返信は、list のアーカイブに無い。
+- (3) **OSD への適合だけで審査する、という立場は、2007 年に理事会の過半が採らなかった。** Coar 氏の動議は、賛成 2・反対 4 で通らなかった。翌月の議題は、OSD に合う全部を承認することと、数を減らしたいこととの間の緊張を、名指しで論じた。2008-05 には、既存のライセンスで足りるならそれを使うか、新しいライセンスが要る実質的な理由を出す、という文を手順に足す議論が在り、同じ回に、既存のものとの似かたを理由に 1 本を却下し、2 本を差し戻した。
+- (4) **却下と差し戻しの理由の型が 4 つ出た。** 既存のものに似ている（CRIScript・UOML）、その種類の新しいライセンスは要らない（OSCL）、法的に立つかの議論（THINGIEsthetic）、特定の組織の名を持ち汎用でない（NTP）。ACD に当たりうるのは 1 つ目と 3 つ目である。
+- (5) **法域と先の必要。** 2008-07 に Tiemann 氏は、増殖を避けるために、ライセンスの法域を見て、先の必要に答えるライセンスを優先しうる、と述べた。ACD が挙げる理由（献呈が働かない法域のための許諾・学習への明示の許諾）は、この 2 つの語に当たる。
+
+**逆側。**
+1. 会長の報告の文は、1 人の理事の考えとして書かれている（*I think*）。採決も、後の手順の文への取り込みも、読んだ頁には無い。同じ回に承認された IPA Font License と SIL Open Font License について、報告は共同体の支持を理由に挙げていない。2023 年の勧告が新しいライセンスに求めたのは「他の人が使いうる例」だった（§1.591）。
+2. caGrid の延期は、却下ではない。延期の後にどうなったかは、この頁からは出ない。議論が無いことが延期の理由だったとも、報告は書いていない（評と勧告が並ぶだけである）。
+3. 2007-07 の動議が通らなかったことは、理事会が OSD のほかの基準を採ったことを意味しない。採決の後に決まったのは、裁量の境界についての案を Nelson 氏が出す、までである。2019 年より後の手順は、理由書を出す形に変わっている（§1.603）。
+4. 2008 年の 2 層の案（推奨と適合）は、委員会を作る動議が通っただけで、2 層の一覧が採られたかは、読んだ頁には無い。「先の必要に答えるライセンスを優先しうる」は提案の字で、決定ではない。
+5. 8 頁は、語で当てた行から選んだ。2007〜2009 年の残りの頁に、反対の向きの字が在りうる。
+
+**この節が establish しないこと**: 理事会が支持の共同体を承認の条件にしていること。議論の無い提出が必ず延期になること。ACD が「先の必要に答えるライセンス」として優先されること。
+
+**反映**: B2 に、2009-04-01 の会長の文を、`ACD-1.0.board-decisions.md` の 8.9 の項の有利な 1 文と同じ場所に（同じ回の同じ頁・逆側 1 つき）→ ドシエ（8.9 の項への〔補い〕も）/ B14 と `PEER-REVIEW-WATCH.md` に、議論の無い提出の延期（caGrid・2009-04-01・逆側 2 つき）→ ドシエと統合 / B10 と B15 に、2007-07-11 の否決と 2008-05-14 の「実質的な理由」（逆側 3 つき）→ ドシエ / B1 に、法的に立つかを理由とする差し戻し（2008-01-09）→ ドシエ / against-2 の 358 番の Nelson 氏の役（2007-06 と 2007-07 の出席の欄は Director、2007-07 の委員会の報告の見出しは *License Committee (Mr. Nelson owner)*。2007-02〜03 の頁の出席の欄は委員長と書くが、その頁の写しは置いていない）→ ドシエ / 本文: なし。
+
+読んだ議事録（写し）:
+- `rounds/2026-12-24-osi-board-minutes-2007-06-06-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2007-07-11-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2007-08-08-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2008-01-09-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2008-03-12-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2008-07-27-snapshot.txt`
+- `rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt`

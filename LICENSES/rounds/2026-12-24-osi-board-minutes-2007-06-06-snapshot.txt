@@ -1,0 +1,73 @@
+Source: https://opensource.org/meeting-minutes/minutes20070606
+        (OSI board minutes page: OSI Board Meeting Minutes, June 6, 2007; posted April 2, 2008)
+Retrieved: 2026-10-17 08:58:38 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 187,022 bytes,
+        sha256 c97a006466f6f5cd631e260c90a4d364dc39011ed624b05111b32c71e553f355. The byte copy is fetch/2026-10-17/minutes/minutes_minutes20070606.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-24 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+April 2, 2008
+-
+OSI Board Meeting Minutes, June 6, 2007
+Attendees:
+Mr. Michael Tiemann, President
+Ms. Danese Cooper, Secretary/Treasurer
+Ms. Alolita Sharma, Director
+Mr. Russ Nelson, Director
+Mr. Rishab Aiyer Ghosh, Director
+Mr. Ken Coar, Director
+Mr. Bruno Souza, Director
+Mr. Ernie Prabhakar, Board Observer
+Mr. Wil Roger, speaker from OSAIA
+Mr. Mark Radcliffe, General Counsel
+Quorum reached and meeting called to order at 8:13am PDT
+Agenda:
+1. Introduction of OSAIA
+Mr. Tiemann introduced Mr. Wil Roger from Open Source and Industry Alliance (OSAIA). OSAIA is a consortium lobbying for Open Source. They are a membership organization, as is their parent, CCIA.
+Mr. Roger provided update on OSIA’s work on Patent Reform. Mr. Roger also shared information about membership, structure and fees of OSAIA.
+Action Items:
+*Mr. Tiemann will draft a resolution about OSI and OSAIA cooperation.
+2. OSCON 2007
+-->Planned Activities: -->-->
+-Work Day Monday (July 23rd).
+-Tuesday Design Thinking session about membership. --> -BOF Session
+-OSI Board Speakers (please send Ms. Cooper your speaking engagements for OSCON so we can publicize)
+Who’s Attending:
+Attendance covered:
+-Mr. Tiemann (speaking, will send mail when he sets travel)
+-Ms. Cooper (speaking, gets in the 20th)
+-Mr. Ghosh (speaking, gets in the 25th)
+-Ms. Sharma (press pass, gets in the 21st)
+-Mr. Souza (speaking, gets in the 21st)
+-Mr. Radcliffe (needs to pick a day)
+-Mr. Asay (haven’t heard but assume he will be there)
+Needs funding coverage:
+-Mr. Nelson
+-Mr. Coar
+-Ms. Nwakanma
+-Mr. Mathur
+3. Legal Update (Mr. Radcliffe)
+a) Mr. Radcliffe provided update on American Law Institute – American Bar Association (ALI-ABA) and their work on drafting a model law initiative relating to software. Mr. Radcliffe is tracking and Mr. Larry Rosen, former OSI General Counsel, is also involved.
+b) GPLv3 Call – Mr. Tiemann asked, “Who has standing to submit the license to OSI?”. License incompatibility between v2 and v3 is problematic, but not inconsistent with OSD.
+Mr. Radcliffe will approach Mr. Eben Moglen, General Counsel of Free Software Foundation, about submitting it through License-Discuss.
+4. Committee Reports
+Minutes
+Please review edited minutes .
+Finance
+No change since last report.
+License Approval
+a) Simple Public License: Committee recommended approval.
+Motion: Mr. Tiemann moved to accept the following language for our recommendation: “To the extent the Simple Public License as proposed is a simplification and alternative to the GPL and yet is not on its face compatible with the GPL, we decline to approve at this time and suggest that the committee in future consider compatibility for licenses that advertise simplification.” Ms. Sharma seconded. Passed by General Consent.
+b) Educational Community License: Committee recommended to replace previous version.
+Motion: Mr. Tiemann moved that we approve to replace ECLv1.1. Mr. Nelson seconded.. Passed by general consent.
+c) SocialText Public License: Withdrawn and will be resubmitted
+d) Artistic License v2: Committee recommended to approve replacement of Artistic License v1
+Motion: Mr. Tiemann moved that we approve to replace Artistic License v1. Mr. Nelson seconded. Passed by general consent.
+e) Common Pre-Certification Development and Distribution License: Committee recommended to reject.
+Mr Tiemann moved that we reject because the restrictions do not reply with the OSD because of Commercial Restriction. Mr. Nelson seconded. Passed by general consent.
+f) Generic Attribution Provision: Withdrawn by submitter.
+Move to Adjourn at 1:10pm EST.
+----- end extracted text -----
