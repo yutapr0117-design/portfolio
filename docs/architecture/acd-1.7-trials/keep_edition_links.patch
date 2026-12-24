@@ -1,0 +1,60 @@
+--- a/.github/scripts/renumber_refs.py
++++ b/.github/scripts/renumber_refs.py
+@@ -217,6 +217,18 @@
+                 or re.match(r"\s+of\s+(?:the\s+)?(?:Apache|GPL|MPL|EPL|AGPL|LGPL|UPL)\b", after, re.I))
+ 
+ 
++def linked_version(text: str, m: re.Match) -> str | None:
++    """Simple Markdown label anchored to a specific ACD text. No URL rewriting."""
++    a = text.rfind("[", 0, m.start())
++    if a < 0 or "]" in text[a:m.start()] or "\n" in text[a:m.start()]:
++        return None
++    target = re.compile(
++        r"[^\[\]\r\n]*\]\((?:[^()\s?#]*/)?ACD-(\d+\.\d+)"
++        r"(?:-DRAFT)?\.txt(?:\?[^()\s#]*)?(?:#[^()\s]*)?\)"
++    ).match(text, m.end())
++    return target[1] if target else None
++
++
+ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
+     """単独で安全に移し替えられる引用かを判定する。
+ 
+@@ -232,6 +244,8 @@
+         return "other", []
+     if any(a <= m.start() < b for a, b in skip):
+         return "quoted", []
++    if linked_version(line, m):
++        return "versioned", []
+     start = max([x.end() for x in BREAK.finditer(line[:m.start()])] + [0])
+     suffix = line[m.end():]
+     if re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)1\.\d+\b", suffix, re.I):
+@@ -257,6 +271,9 @@
+     >>> [named_version(t, x) for x in REF.finditer(t)]
+     ['1.4', '1.0']
+     """
++    linked = linked_version(text, m)
++    if linked:
++        return linked
+     after = re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)(1\.\d+)\b", text[m.end():], re.I)
+     if after:
+         return after.group(1)
+@@ -319,6 +336,19 @@
+             bad.append(text)
+     if rewrite("§5.2(c)", cmap)[1]["gone"] != 1:
+         bad.append("empty subclause mapping must remain gone")
++    # AI-generated trial. A pinned edition belongs to the label as well as the URL.
++    for url, edition in [("ACD-1.4.txt#L184-L187", "1.4"),
++                         ("../LICENSES/ACD-1.5.txt", "1.5"),
++                         ("https://example.org/ACD-1.6-DRAFT.txt?plain=1#L2", "1.6")]:
++        text = f"[§2.7]({url})"
++        if rewrite(text, cmap)[0] != text or versioned_rows(text, cmap) != [(1, edition, "§2.7")]:
++            bad.append(text)
++    sample = "§2.7 applies. [See §2.7](ACD-1.4.txt#L184)"
++    if rewrite(sample, cmap)[0] != sample.replace("§2.7", "§6.1", 1):
++        bad.append(sample)
++    for sample in ["[§2.7](reference.txt)", "[§2.7](xACD-1.4.txt)", "[§2.7](ACD-1.4.txt.bak)"]:
++        if rewrite(sample, cmap)[0] != sample.replace("§2.7", "§6.1"):
++            bad.append(sample)
+     # --list-versioned: 名乗る版は最も近い名乗り。後ろの「of ACD-1.N」が先 (2026-12-23)
+     got = versioned_rows("ACD-1.0 to ACD-1.4 §8.4 applies; §2.7 of ACD-1.0 does not.\n§2.7 applies.", cmap)
+     if got != [(1, "1.4", "§8.4"), (1, "1.0", "§2.7")]:
