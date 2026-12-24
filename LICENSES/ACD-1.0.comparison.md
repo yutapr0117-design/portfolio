@@ -531,7 +531,7 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > "Licensed Materials" are the Model plus Complementary Materials, with pretraining datasets
 > expressly outside scope (the exclusion also covers training, adapting and evaluation
 > datasets). The ModelGo comparison here uses the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html),
-> not the different May 2025 text still displayed on the NUS HTML pages. ACD-1.0 answers a different question — *"how do I release any work
+> not the different May 2025 text still displayed on the NUS HTML pages, except for MG-BY-2.0 §5, which its steward replaced on 2026-09-23 (below). ACD-1.0 answers a different question — *"how do I release any work
 > so that machine processing of it is unencumbered?"* — and reaches models only because a model
 > is a work like any other.
 >
@@ -543,15 +543,15 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > | Database rights | yes | yes | yes | §7 (sui generis + unfair extraction) |
 > | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31) |
 > | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none (§10.1) |
-> | Litigation-based termination | **specified patent/copyright litigation; response exception** | — | **specified patent action against Licensor (§5)** | **none, expressly** (§8.2) |
+> | Litigation-based termination | **specified patent/copyright litigation; response exception** | — | **patent action against anyone over the Licensed Materials ends the patent licence (§5, as replaced 2026-09-23)** | **none, expressly** (§8.2) |
 > | Outputs | no restrictions or obligations | disclaimed | disclaimed | §6.4 unencumbered; §8.4 patent grant follows outputs |
 > | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
 >
 > **The litigation triggers differ.** [OpenMDW-1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)
 > ends all grants for starting, continuing or voluntarily joining litigation alleging direct or indirect
 > patent or copyright infringement by Model Materials, except a response to a corresponding suit first brought against You.
-> MG-BY-2.0 §5 (the December 2025 text linked above) ends the licence for a patent-infringement action
-> You initiate against the Licensor over Licensed Materials or Derivative Materials; material breach is a separate trigger.
+> MG-BY-2.0 §5, as its steward replaced it on 2026-09-23, ends the patent licence alone, for a legal action You initiate [*"against any person or entity alleging that the Licensed Materials infringe"*](rounds/2026-09-license-review-modelgo-duan-termination-revised-derivative-trigger-removed-observed.txt#L138) a patent; material breach ends the whole licence.
+> The December 2025 text ended the whole licence, only for an action against the Licensor, and also over Derivative Materials. *(Corrected 2026-12-24: this passage and the table still gave that older wording. The new text is quoted from the steward's message; we have not read the GitHub copy.)* No decision on MG-BY-2.0 is known: its steward asked for *"Any word on the vote"* on 2026-10-25, and the Board minutes of 2026-10-23 record no licence to approve.
 > Neither comparison should be shortened to termination for any lawsuit.
 >
 > *(The ACD column quotes ACD-1.0. In ACD-1.4: §1.5 also excludes data-protection, privacy,
