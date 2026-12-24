@@ -373,6 +373,8 @@ are not present."* **この 1 文を落としてはならない。**
 
 **2026-12-24 に足した（3 つ目）—— 理事会は 2016 年に、承認済みのライセンスごとに「使うプロジェクトの一覧」を足すと書いた（`ACD-1.0.review-readings-14.md` §1.609・採掘）。** 2016-04 の対面の議事録は、よく使われるライセンスの頁について [*"What is our process for reviewing license categories?"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L251-L251) と問い、[*"ACTION: add list of projects that use each license"*](rounds/2026-12-24-osi-board-minutes-2016-04-21-22-f2f-snapshot.txt#L254-L254) と記す。承認済みのライセンスの頁に使用を示す、という向きの字である。**逆側**: 承認済みのライセンスの頁についての項で、審査の要件を述べた行ではない。その一覧が作られたかは、読んだ頁には無い（§1.609）。
 
+**2026-12-24 に足した（4 つ目）—— 2013 年の担当は、分類を支える「客観的で再現できる人気の測り」を作ろうとした（`ACD-1.0.review-readings-14.md` §1.610・採掘）。** 2013-07-17 の議事録で、Licensing の担当の Villa 氏は [*"Objective license data: I have restarted the conversation with Dr. Daniel German about creating objective, replicable license popularity data to supplement the license categories"*](rounds/2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt#L69-L69) と報告した。使われ方を測って示す、という向きの字が、2016 年の一覧より 3 年前に在る。**逆側**: 承認済みのライセンスの分類を補うための話で、審査の要件として書かれた行ではない。その測りができたかは、読んだ頁には無い（§1.610 の逆側 1）。
+
 ### 🔴 2026-09-13 追記 —— 理事会は B2 に、否決ではない帰結を用意している
 
 **議事録という一次資料を初めて読んだ**（`ACD-1.0.board-decisions.md` §2 が分析・逐語は `rounds/`）。
