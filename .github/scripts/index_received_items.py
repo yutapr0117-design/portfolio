@@ -19,6 +19,7 @@ CI は gh の認証を持たないので、CI が回すのは `--self-test` (分
   python3 .github/scripts/index_received_items.py <dir>                      # 波ごとの表 (markdown) と漏れを出す
   python3 .github/scripts/index_received_items.py <dir> --items <out.tsv>    # 1 件ずつの一覧 (番号・種類・波・状態) も書く
   python3 .github/scripts/index_received_items.py --destinations <dir> <波の名の一部> [...]   # merge されずに閉じた PR の行き先の表 (網・Mac だけ)
+  python3 .github/scripts/index_received_items.py --delta <古い dir> <新しい dir>              # 2 つの取得の間に増えた件 (波ごと)
   python3 .github/scripts/index_received_items.py --self-test
 """
 from __future__ import annotations
@@ -73,6 +74,9 @@ CODEX_KINDS = {
     "routes": "参照移行 R", "carry": "変更追跡 J", "facts": "事例比較 F", "joint": "併読 W", "lineage": "三版比較 Y", "ledger-context": "台帳の文脈 K",
     "doccheck": "説明照合 D", "contrast": "対照案", "trim": "短縮案", "migrate": "照合移行 M", "ledger-pair": "台帳照合 L", "reading": "読解案",
     "effects": "反例検査 E", "recast": "英文再構成", "check": "境界テスト B", "test": "境界テスト B", "proof": "審査検証", "compact": "短縮の検証",
+    # 2026-12-24 の午前に出た型 (題の記号のまま): 型の後ろに数字が直に続く名 (ax494-128・xr0000) も同じ型に入れる
+    "ax": "適用と許諾の軸 AX", "xr": "同じ条の二案 XR", "cq": "長文の測り直し CQ", "qz": "根拠の引用の組 QZ", "alt": "別案 ALT", "duo": "二条の組 DUO",
+    "gapx": "近いライセンスとの差 GAPX",
 }
 
 
@@ -81,8 +85,8 @@ def codex_wave(branch: str) -> str:
 
     >>> codex_wave("codex/acd17-ledger-context-k079"), codex_wave("codex/acd17-carry-jh174-873dfe7"), codex_wave("codex/acd17-055-x")
     ('Codex 1.7 台帳の文脈 K', 'Codex 1.7 変更追跡 J', 'Codex 1.7 試案 (初回)')
-    >>> codex_wave("codex/acd17-axgrid"), codex_wave("claude/x")
-    ('Codex 1.7 ほかの型 (codex/acd17-*)', '')
+    >>> codex_wave("codex/acd17-axgrid"), codex_wave("claude/x"), codex_wave("codex/acd17-ax494-128"), codex_wave("codex/acd17-alt-094-501")
+    ('Codex 1.7 ほかの型 (codex/acd17-*)', '', 'Codex 1.7 適用と許諾の軸 AX', 'Codex 1.7 別案 ALT')
     """
     m = re.match(r"codex/acd17(?:-(.*))?$", branch)
     if not m:
@@ -90,7 +94,7 @@ def codex_wave(branch: str) -> str:
     rest = m.group(1) or ""
     if not rest or rest[0].isdigit():
         return "Codex 1.7 試案 (初回)"
-    hit = max((k for k in CODEX_KINDS if rest == k or rest.startswith(k + "-")), key=len, default=None)
+    hit = max((k for k in CODEX_KINDS if rest == k or rest.startswith(k + "-") or re.match(re.escape(k) + r"\d", rest)), key=len, default=None)
     return f"Codex 1.7 {CODEX_KINDS[hit]}" if hit else "Codex 1.7 ほかの型 (codex/acd17-*)"
 
 
@@ -179,6 +183,23 @@ def table(waves: dict[str, dict]) -> str:
         rows.append(f"| {name} | {w['who']} | {min(w['dates'])}〜{max(w['dates'])} | {sum(p.values())}（{p['MERGED']} / {p['CLOSED']} / {p['OPEN']}） | "
                     f"{sum(i.values())}（{i['CLOSED']} / {i['OPEN']}） | {ranges(w['numbers'])} |  |")
     return "\n".join(rows)
+
+
+def delta(old: dict[str, dict], new: dict[str, dict]) -> list[str]:
+    """2 つの取得の間に増えた件を、波ごとの行で (締めの後に来た分を冊に足すための口)。増えていない波は出さない。
+
+    >>> blank = lambda pr, issue: {"pr": {"MERGED": 0, "CLOSED": 0, "OPEN": pr}, "issue": {"CLOSED": 0, "OPEN": issue}}
+    >>> delta({"A": blank(3, 1), "B": blank(2, 0)}, {"A": blank(5, 1), "B": blank(2, 0), "C": blank(1, 4)})
+    ['| A | +2 | +0 |', '| C | +1 | +4 |']
+    """
+    out = []
+    for name, w in new.items():
+        o = old.get(name, {"pr": {}, "issue": {}})
+        dp = sum(w["pr"].values()) - sum(o["pr"].values())
+        di = sum(w["issue"].values()) - sum(o["issue"].values())
+        if dp or di:
+            out.append(f"| {name} | +{dp} | +{di} |")
+    return out
 
 
 # merge されずに閉じた PR の、閉じたときの最後のコメントの字の型 (順に当て、最初に合った型)。「merge されなかった = 採られなかった」ではない
@@ -274,6 +295,13 @@ def main(argv: list[str]) -> int:
                 return 1
             (out / ("prs.json" if kind == "pr" else "issues.json")).write_text(cp.stdout, encoding="utf-8")
             print(f"{kind}: {len(json.loads(cp.stdout))} 件")
+        return 0
+    if len(argv) == 3 and argv[0] == "--delta":
+        loaded = []
+        for d in (Path(argv[1]), Path(argv[2])):
+            loaded.append(index(json.loads((d / "prs.json").read_text(encoding="utf-8")), json.loads((d / "issues.json").read_text(encoding="utf-8")))[0])
+        rows = delta(loaded[0], loaded[1])
+        print("| 波 | 増えた PR | 増えた issue |\n| :-- | --: | --: |\n" + "\n".join(rows) if rows else "増えた件は無い")
         return 0
     if len(argv) >= 3 and argv[0] == "--destinations":
         print(destinations_table(Path(argv[1]), argv[2:]))
