@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -478,7 +478,7 @@ Conveyed by that Licensor"*. The straightforward reading makes that a limit tied
 ACD-1.0's *"caused by subject matter contained in the Work as made available"* (§8.1), which
 Section 8.4 leaves out on purpose (*"deliberately absent"*); on that reading a claim on a training
 technique, or on a property of a resulting model that the source does not necessarily practise, is reachable under Section 8.4 and not
-under CERN-OHL-P-2.0, even when the Product is made from the source. *(2026-11-04: that sentence describes 1.0. In the 1.4 draft a claim on a training technique is reached only where the Work teaches or embodies it, or the infringing feature results from its use.)* **We do not rest the gap on that
+under CERN-OHL-P-2.0, even when the Product is made from the source. *(2026-11-04: that sentence describes 1.0. In ACD-1.4 a claim on a training technique is reached only where the Work teaches or embodies it, or the infringing feature results, in whole or in part, from the content of the Work; use of the Work alone is not enough. Corrected 2026-12-25: this note said "results from its use".)* **We do not rest the gap on that
 reading alone**: if *"exercising rights under the Covered Source"* includes making and using Products, the difference
 in claim scope narrows. **What holds on either reading is the combination** — a patent licence that reaches what is
 made from the work, with no condition (CERN-OHL-P-2.0 §4 conditions conveying a Product) and no termination (§6.1
