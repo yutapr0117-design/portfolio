@@ -593,7 +593,7 @@ def threads(out):
     _zero = zero_hit_names(x[2] for cs in convs.values() for _s, _e, g in cs for x in g)
     print(f"名簿の名で決める側の From に 1 通も当たらない名 {len(_zero)} (既知の 0 の {len(KNOWN_ZERO_NAMES)} 名を除く)"
           + (f": {_zero} —— 表示名の書き方の違いで照らし損ねていないか、写しの From を grep して DECIDER_ADDRS か注を足す" if _zero else ""))
-    rows, topical, small = [], [], []
+    rows, topical, small, short_form = [], [], [], []
     in_rounds_ids = rounds_message_ids()
     was_map = renamed_conversations()
     for key, cs in convs.items():
@@ -656,7 +656,16 @@ def threads(out):
                 # 同じ件名の前の会話 (3 通以上) の遅い尾: 間が GAP_DAYS を越えて 1〜2 通の会話に切れた返信。頭ではないので別の印にする
                 row["tail_of"] = max((c[0] for c in cs if c[0] < start and len({message_key(x[2], x[1], x[4], x[6]) for x in c[2]})
                                       >= CANDIDATE_MIN[0]), default="")
+                # 前の会話の始まりからの日数 (2026-12-24・採掘の照らし): 件名の一致だけで、同じ会話とは限らない ——
+                #   "license-review Mailing List" の 2017-12 の 1 通は、1999-09 の会話の尾と出た (18 年・一般的な件名の偶然の一致)。
+                #   上限では切らない (本物の遅い尾を落としうる)。間を見せて、読む人が判じる
+                row["tail_gap_days"] = ((datetime.date.fromisoformat(start) - datetime.date.fromisoformat(row["tail_of"])).days
+                                        if row["tail_of"] else None)
                 small.append(row)
+            elif n < CANDIDATE_MIN[0] and 0 < words < CANDIDATE_MIN[1] and row["decision_form"]:
+                # 母数の外の参考の数 (議題 152 の採掘の条件 (d)): 2 通以下で、決める側の語が下限に届かないが、決定の形を持つ会話。
+                #   「120 語」の線の恣意を見える形にする —— 1 通の告知は短くても決定を含みうる
+                short_form.append(row)
     # 読了行は件名と会話の始まりの日付で指す。旧い行の日付を含む会話は対応づけるが、
     #   期間外の日付を最も近い過去や最初の会話へ移して別の会話を読了にしない。
     def to_conv(key, date):
@@ -729,6 +738,9 @@ def threads(out):
     #   (11-15 の LOG は 2 通の会話を READ-THREADS に足さないと決めた)
     small_out = sorted(small, key=lambda r: (not r["decision_form"], -r["b_points"], r["start"], r["key"]))
     json.dump(small_out, open(str(out) + ".small-decider.json", "w"), ensure_ascii=False, indent=0)
+    json.dump(sorted(short_form, key=lambda r: (r["start"], r["key"])), open(str(out) + ".small-short-form.json", "w"), ensure_ascii=False, indent=0)
+    print(f"参考（母数の外）: {CANDIDATE_MIN[0] - 1} 通以下で決める側が {CANDIDATE_MIN[1]} 語未満だが決定の形を持つ会話 {len(short_form)} 件"
+          f"（READ-THREADS に無い {sum(1 for r in short_form if not is_read(r))}）: {out}.small-short-form.json")
     # 固定の一覧 (議題 152): 一度入った会話は外さない。--pin のときだけ書く (候補の一覧と同じ)
     if "--pin" in sys.argv:
         _n_small, _added_small = write_small(small_out, REPO / "LICENSES")
@@ -742,6 +754,7 @@ def threads(out):
           f"・決める側の通が Message-ID で rounds/ に在る {sum(1 for r in small_out if r['decider_in_rounds'])}（読了には数えない）"
           f"・件名を変えて続いた会話の頭 {sum(1 for r in small_out if r['continued_as'])}（外さない・続きを読んでも頭は未読）"
           f"・同じ件名の前の会話（{CANDIDATE_MIN[0]} 通以上）の遅い尾 {sum(1 for r in small_out if r['tail_of'])}"
+          f"（件名の一致だけ・間が 2 年を越える {sum(1 for r in small_out if (r['tail_gap_days'] or 0) > 730)}）"
           f"・母数に入れない）: {out}.small-decider.json")
     print(f"いまの語では候補でないが一覧に在る（{len(kept)} 件・うち未読 {sum(1 for r in kept if not is_read(r))} 件）")
     # そのうち未読の会話の名も出す (portfolio-00 の依頼・2026-11-11): ドシエが引用するほど語の当たりが増え、未読の
