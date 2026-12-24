@@ -125,8 +125,10 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **Your work is ordinary software, you hold no patents, no text-and-data-mining opt-out is in play,
   and authorship is not in doubt**: 0BSD or MIT-0. They are shorter and approved, and scanners
   recognise them.
-- **You want an express patent grant and can accept one notice condition**: BlueOak-1.0.0,
-  UPL-1.0 or BSD-2-Clause-Patent.
+- **You want an express patent grant and can accept a notice condition**: BlueOak-1.0.0,
+  UPL-1.0 or BSD-2-Clause-Patent. BlueOak-1.0.0 also makes agreeing to its rules a term of receiving
+  the licence. Its patent grant has no causal limit, so for training on your work it can reach
+  claims of yours that ACD-1.4 §8.4 does not.
 - **You want changes to stay open**: a copyleft licence.
 
 [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
