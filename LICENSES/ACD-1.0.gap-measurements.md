@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-08
+last-updated: 2026-12-24
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -514,6 +514,8 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 **分類**: この節は**説明の改善**である。主張を類型 C / D へ絞り、法的効果は変えていない。同じ検証で出た本文の分岐（§5.1 の第 2 肢・§8.4 の方法の請求項・§8.6 の *described*）は**効果の改善**の候補で、`ACD-1.4-SECOND-CLARITY-TRIAL.md` §13 に置く。
 
 **確立しないこと**: 表の「読みが立つ」「及ぶ」は本文の語の読みで、裁判所の判断ではない。モデルや重みが特許法上の物に当たるか、販売や輸入の行為がどう扱われるかは法域の問いで、法的レビューは受けていない（B1）。Source がデータを含むかは CERN-OHL の定義の読みである。
+
+〔2026-12-24 補い（ドシエ）: 3 本の本文の全体は `rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt` が持つ（UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent・SPDX の byte の写し・それまで `rounds/` には UPL-1.0 の 1 行だけが在った）。CERN-OHL-P-2.0 の本文は、この写しには無い。〕
 
 ## 1.136 B7 の費用を主体ごとに数え、B10 を弱める最強の反論を立てる（2026-11-06）
 
