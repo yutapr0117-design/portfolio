@@ -40,17 +40,21 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 
 ---
 
-## Status as of 2026-08-26
+## Status as of 2026-12-24
 
 | | |
 |---|---|
-| **Sent** | **OSI `license-discuss`** — posted, awaiting reaction. This is OSI's *general discussion* list, **not the venue for an approval request**. The steward posted there to find out whether the instrument should exist at all, before asking anyone to approve it. |
-| **Not sent** | **OSI `license-review`** — the venue that actually starts an approval request. **Section B below is written for that step and has not been sent.** |
+| **Sent** | **OSI `license-discuss`** — ACD-1.0, posted 2026-08-26, and a narrower question on 2026-09-06. Neither had a reply in the public archive at the last check (`REVIEWERS.md`, Status). This is OSI's *general discussion* list, **not the venue for an approval request**. The steward posted there to find out whether the instrument should exist at all, before asking anyone to approve it. |
+| **Sent, not delivered** | A short request to discuss ACD-1.1, sent to the same list on 2026-09-17, was rejected in moderation (`ACD-1.0.against.md` #215). **So the list has received only 1.0, not the version to be submitted**; that version goes to `license-discuss` first, for at least 30 days (§D, item 9). |
+| **Not sent** | **OSI `license-review`** — the venue that actually starts an approval request. **No approval request has been sent.** Section B below is the material for that step: facts, not a message. |
 | **Not sent** | SPDX License List. SPDX's guidelines, rewritten in October 2026, do not count a licence used [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56), and the only project we know of that has applied any version is the steward's own. **Not meeting the condition is the reason.** Section C below stays unsent until that changes, or until OSI approves a version: SPDX lists an OSI-approved licence [without applying these guidelines](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L30-L30). |
-| **Text** | Frozen. `LICENSES/FROZEN.md` records the freeze and CI pins the sha256 of the three submitted artefacts. A sound criticism received during review is answered with *"that is right, and ACD-1.1 will do X"* — not by editing the text under review. |
+| **Text** | ACD-1.0 to ACD-1.5 are each fixed; `LICENSES/FROZEN.md` records the freeze and CI pins the SHA-256 of each text. The version to be submitted is ACD-1.4 (fixed 2026-11-23). A sound criticism is answered by saying what the next version will change, not by editing a fixed text. The next version is drafted in the file that `LICENSES/README.md` names. |
 
-**Section E below lists disclosures that section B does not contain.** They apply to whatever
-is posted, including the license-discuss thread that is already open.
+*(2026-12-24: until this date the table was headed 2026-08-26. It said the post was "awaiting reaction", did not name the
+version or the rejected message, and promised fixes in ACD-1.1, which was itself fixed on 2026-09-17.)*
+
+**The disclosures belong with whatever is posted**, including the `license-discuss` thread that is already open: §B.0, item 1
+has the current ones, and section E records how the one on AI drafting came to be added.
 
 Anticipated objections and prepared answers (53 worked entries plus a table of 10 short answers, across five files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-clauses-2` / `-meta` / `-boilerplate` companions.
