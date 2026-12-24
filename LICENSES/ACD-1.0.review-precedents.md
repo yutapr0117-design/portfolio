@@ -894,3 +894,5 @@ Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well a
 ### この節が establish すること、しないこと
 
 **言えること**: 最も近い先例で、記録に残る反対は特許に集まっていた。ACD はそこを明示的な許諾へ置き換えている。**言えないこと**: 特許を足せば通る、とは言えない。同じ形を審査した記録は無い。
+
+**2026-12-24 補い（`ACD-1.0.review-readings-14.md` §1.602）**: 審査の 1 か月後の理事会の記録。委員会の担当の Fogel 氏は 2012-04-04 の報告に [*"Added agenda item for face-to-face meeting to talk about how we do license review, spurred by CC0 result (in which I do not have confidence)."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L76-L76) と書き、[*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) と問うた。**逆側**: どこに自信が無いのかは書かれていない。同氏は 1 か月前に不承認を勧めると報告していた。CC0 は提出者の取り下げで終わり、理事会が却下を議決した記録は無い（§1.602 の逆側 4）。
