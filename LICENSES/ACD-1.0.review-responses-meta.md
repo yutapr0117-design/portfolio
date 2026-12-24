@@ -123,40 +123,44 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 ### Q12. steward が個人 1 名である。維持されるのか
 
-> **English:**
+> **English (ACD-1.4):**
 >
 > The steward is me, and that is a real limitation. Two things reduce what it
-> costs a user.
+> costs a user, and one cost remains.
 >
-> First, the text a user relies on does not move. Section 16.4 states its own
-> purpose — that the name and the identifier "continue to denote one fixed text"
-> — and forbids distributing a modified text under them; and I have frozen 1.0
-> as a matter of stewardship, with a checksum test in this repository's CI that
-> fails if any of the three fixed files changes by a byte. So there is no
-> maintenance activity that a user depends on. A licence that never changes does
-> not need a living steward to keep being what it was.
+> First, the text a user relies on does not move. Section 16.4 forbids
+> distributing a modified text under any name containing "Autonomous Commons
+> Dedication" or any identifier containing "ACD-" followed by a digit. The one
+> exception is a new version published by the Steward, and only under a version
+> number and identifier that no earlier text published by the Steward or a former
+> Steward has borne, "so that each name and identifier in this family continues to
+> denote one fixed text". A draft identified as such does not use up its number. Separately from the clause, a checksum
+> test in this repository's CI fails if the frozen text or either of its two
+> machine-readable descriptors changes by a byte. No user depends on anyone
+> maintaining the text.
 >
-> Two limits on that, stated rather than left to be found. Section 16.4 does not
-> prohibit modification: its third sentence expressly permits a modified text
-> "under a different name". And its identifier branch names only "ACD-1.0", so it
-> does not by its wording reach a modified text distributed as "ACD-1.1" or
-> "ACD-2.0" without the name "Autonomous Commons Dedication", and Section 11.1 only withholds trademark rights; it asserts none. That gap is recorded as
-> E14 in the errata and is one of the things registration would close.
+> Second, Section 10.1 places no condition on You in respect of the Work, other
+> than in Your capacity as a Dedicator, and under Section 10.4 no permission
+> terminates under the Dedication. A recipient does not need the Steward to
+> approve a use or renew a permission. **That does not mean there is nothing to
+> enforce:** the Dedicator makes promises in Sections 5, 8.6 and 12, whose
+> performance and enforcement remain subject to law. Steward and Dedicator are
+> different capacities even when I occupy both.
 >
-> Second, Section 10.1 places no condition on You in respect of the Work, and
-> Section 10.4 contains no termination or revival provision. A recipient
-> does not need the steward to approve a use or renew the permission. **That does
-> not mean there is nothing to enforce:** the Dedicator makes promises in
-> Sections 5 and 12, whose performance and enforcement remain subject to law.
-> Steward and Dedicator are different capacities even when I occupy both.
-> Freezing a document does not guarantee performance of those promises.
+> The cost that remains is future versions under this name. Section 16.5 lets the
+> Steward assign the role. No successor is named, and if the role is never
+> assigned the text does not say who may publish the next ACD version. Anyone may
+> still write a successor and distribute it, because Section 16.4 restricts
+> neither making a modified text nor distributing one under a different name and
+> identifier. That successor would need its own review, and works already
+> dedicated would stay under the version applied to them.
 >
-> A clear cost of a dormant steward is the loss of future versions — if a
-> jurisdiction changes and 1.0 needs a successor, someone has to write it. I
-> cannot promise to be there. What I can say is that nothing about 1.0 stops
-> anyone else from writing that successor, because Section 16.3 lets anyone apply
-> this text to anything and Section 16.5 lets a translation go out under the name if it is identified as a
-> translation and states that the English text prevails.
+> One limit on the first point. Section 16.4 is a rule about copying the text; no
+> trademark is claimed. If the text is not protected by copyright, that rule may
+> not be enforceable, and what remains is the published record of what each
+> identifier denotes.
+
+**⚠ 2026-12-24 に英語の答えを出す版 ACD-1.4 の語へ当て直した。** 旧文は 1.0 の §16.4 の語 *"continue to denote one fixed text"* を現在形で引き、「識別子は `ACD-1.0` しか名指さず `ACD-1.1` に届かない（E14）」を**いまも残る限り**として述べていた。E14 は 1.1 で閉じ、1.4 の §16.4 は `ACD-` に数字が続く識別子の全部に及ぶ。**同時に、1.4 で増えた費用を言っていなかった** —— 旧文の *"nothing about 1.0 stops anyone else from writing that successor"* は、1.4 では**別の名前と識別子でなら**の話である（この名の新しい版は §16.5 の Steward だけが出せる）。旧文が理由に挙げた §16.3（誰でも適用できる）と 1.0 の §16.5（翻訳）は、どちらも後継の本文を書くことの根拠ではなかった。**逆側**: 差し引きで答えは強くならない。閉じた限り 1 つの代わりに、譲渡が無いまま Steward が居なくなると ACD の名の次の版を出せる人が本文から決まらない、という費用が前に出る（register B12）。`license-discuss` に出した 1.0 について聞かれたら、E14 の限りはそのまま残る。
 
 **⚠ 2026-09-13 に第 1 の柱を書き直した。** 直前まで *"Section 16.4 makes the text of ACD-1.0 immutable: it may be copied and distributed verbatim only, and any change is a different version under a different identifier"* と書いていたが、**§16.4 は 2 点ともそう述べていない** ——第 3 文が*"A modified text may be distributed under a different name"* と**改変を明示的に許し**、識別子は **`ACD-1.0` しか名指ししていない**（後継識別子に届かないことは **E14** として**2026-09-10 に自分で記録済み**だった）。**欠陥を集めた file に書いておきながら、その欠陥に依拠する主張のほうを直していなかった**（`against.md` #138）。**主張自体は生き残る** ——Q12 の論点は「利用者が保守活動に依存しない」ことで、それを支えるのは §10.4 と凍結 pin であり、E14 はどちらにも触れない。**生き残らなかったのは言い方のほうである。**
 
