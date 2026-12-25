@@ -1,0 +1,26 @@
+{
+  "id": "DP17-026",
+  "section": "2.6",
+  "title": "著作者名の省略と架空の署名の追加を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      263,
+      271
+    ],
+    "phrase": "Examples include omitting the author's name,"
+  },
+  "trial": {
+    "lines": [
+      226,
+      234
+    ],
+    "phrase": "Examples include omitting authors' names,"
+  },
+  "counterexample": "Examples include inventing authors' names,",
+  "clause_word_delta": -3,
+  "read_with": "6.3",
+  "scenario": "共同著作者の氏名欄を空白にした場合と、無関係の作品にその人たちの署名を入れた場合を比べる。",
+  "review": "省略を例示した文から虚偽の著作者表示への同意を導かない。§6.3で除かれる表示を先に識別する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
