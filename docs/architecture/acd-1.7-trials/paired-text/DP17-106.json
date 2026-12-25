@@ -1,0 +1,26 @@
+{
+  "id": "DP17-106",
+  "section": "10.5",
+  "title": "整形だけで改変文の命名規則を発動させない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      626,
+      642
+    ],
+    "phrase": "Line breaks, indentation and markup do not count as modifications."
+  },
+  "trial": {
+    "lines": [
+      579,
+      595
+    ],
+    "phrase": "Line breaks, indentation and markup are not modifications."
+  },
+  "counterexample": "Line breaks, indentation and markup are substantive modifications.",
+  "clause_word_delta": -1,
+  "read_with": "10.7",
+  "scenario": "行の折返しだけを変えた配布と、語を一つ差し替えた配布を比較する。",
+  "review": "整形が非改変として扱われることを確かめる。文書自体の命名規則を、作品の配布条件に移さない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
