@@ -1,0 +1,26 @@
+{
+  "id": "DP17-016",
+  "section": "4.3",
+  "title": "下流の料金条項から元の許諾を独立させる",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      321,
+      325
+    ],
+    "phrase": "govern what You give and do not narrow what the Dedicator gives."
+  },
+  "trial": {
+    "lines": [
+      282,
+      286
+    ],
+    "phrase": "govern what You give without narrowing what the Dedicator gives."
+  },
+  "counterexample": "govern what You give while narrowing what the Dedicator gives.",
+  "clause_word_delta": -2,
+  "read_with": "2.4",
+  "scenario": "AがDのコードを有料の改変版に含める。RはAの追加部分を使わずDのコードだけを取り出す。",
+  "review": "Aが与えるものとDから直接得るものを区別する。Aの条件がDの許諾も狭める読みならOSD 7との整合を再検討する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
