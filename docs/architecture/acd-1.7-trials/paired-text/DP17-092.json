@@ -1,0 +1,26 @@
+{
+  "id": "DP17-092",
+  "section": "10.1",
+  "title": "条件がないという通知を作品以外に拡張しない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      540,
+      558
+    ],
+    "phrase": "No conditions are imposed on the work."
+  },
+  "trial": {
+    "lines": [
+      497,
+      512
+    ],
+    "phrase": "The work carries no conditions."
+  },
+  "counterexample": "The Dedication carries no conditions.",
+  "clause_word_delta": -14,
+  "read_with": "4.1",
+  "scenario": "利用者Rと、作品を適用したDに同じ通知例を読ませる想定で、各人に及ぶ約束を抜き出す。",
+  "review": "作品についての要約からDの約束まで消えないか。例外を挙げる§4.1が支配することを確認し、誤読が残れば要約の短縮を保留する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
