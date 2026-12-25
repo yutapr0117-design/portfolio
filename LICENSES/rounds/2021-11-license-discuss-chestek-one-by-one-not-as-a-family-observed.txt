@@ -1,0 +1,45 @@
+Source: OSI license-discuss public archive, 2021-November.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-25)
+Source-copy-mtimes-UTC: license-discuss-2021-November.txt=2026-10-24T12:28:40Z
+Messages: 1 selected from 1 subject-filter matches.
+Subject-filter: literal "OSI as guarantor for \"or later\" *GPL clauses"
+Selected-subjects: ["OSI as guarantor for \"or later\" *GPL clauses"]
+Senders: Pamela Chestek
+Position: Not addressed to us and not about ACD. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From pamela at chesteklegal.com  Fri Nov 12 02:31:12 2021
+From: pamela at chesteklegal.com (Pamela Chestek)
+Date: Thu, 11 Nov 2021 21:31:12 -0500
+Subject: [License-discuss] OSI as guarantor for "or later" *GPL clauses
+In-Reply-To: <20210831094542.kzzzxpelhi2v4cyq@enricozini.org>
+References: <20210831094542.kzzzxpelhi2v4cyq@enricozini.org>
+Message-ID: <99719316-05b9-b1a2-b731-0996047ee612@chesteklegal.com>
+
+On 8/31/2021 5:45 AM, Enrico Zini wrote:
+> Hello,
+>
+> I would like to be able to license my code with one of the *GPL family
+> licenses, and to add OSI as an extra entity that can guarantee for what
+> "or later" might mean in the future.
+>
+> I'd like something similar to what KDE Foundation is doing:
+> https://community.kde.org/Policies/Licensing_Policy#LicenseRef-KDE-Accepted-GPL
+> sounding kind of like "any later version that is OSI approved".
+>
+> I'd like to know if OSI thinks it would make sense, and if so, to
+> possibly suggest a wording I could use for it.
+The OSI approves licenses one by one, not as a family. So any new 
+version of the GPL is not automatically approved, it goes through the 
+approval process. So it seems to me that your suggestion "any later 
+version, provided it an OSI-approved license," would suit your needs.
+
+P
+
+>
+>
+> Enrico
+>
+
+
+

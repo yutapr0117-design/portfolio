@@ -472,6 +472,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2020-02 | `license-discuss` | **観測（Member conduct・Chestek 委員長 2020-02-27・繰り返しの違反で理事会が購読者を外した）** | `2020-02-license-discuss-member-conduct-chestek-board-removed-repeated-observed.txt` |
 | 2021-09-12 | `license-review`（観測）| **委員会の Jam の勧告と Rationale Document → 観測保存** | *"to date, OSI has not used the number of projects adopting a license as a factor in deciding whether a license can be approved"*（`board-decisions.md` §2d）|
 | 2021-09 | `license-discuss` | **観測（Crane 氏の 1 通・AFL の文言は REUSE と SPDX の識別子での使用を妨げる）** | `2021-09-license-discuss-afl-reuse-crane-observed.txt` |
+| 2021-11 | `license-discuss` | **観測（承認は 1 本ずつで、家族としてはしない・新しい版は承認の手順を通る・Chestek 氏 1 通）** | `2021-11-license-discuss-chestek-one-by-one-not-as-a-family-observed.txt` |
 | 2021-01-09 | `license-review`（観測）| **委員会の CERN-OHL の勧告と Rationale Document → 観測保存（抜粋）** | *"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。審査対象の基準である（`board-decisions.md` §2e）。本文の Exhibit A（ライセンス全文）は省いた |
 | 2021-02 | `license-review` | **観測（YOS から Chestek 氏の 1 通・派生物への許諾の取り消しは open source の原則に重く反する・2021-02-24）** | `2021-02-license-review-yos-chestek-revocation-grave-offense-observed.txt` |
 | 2021-02 | `license-review` | **観測（Ritchey Permissive・Chestek 氏 2021-02-20・lawful の読みが OSD 6 に反する）** | `2021-02-license-review-ritchey-chestek-lawful-osd6-observed.txt` |
