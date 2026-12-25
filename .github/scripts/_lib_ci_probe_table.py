@@ -26,7 +26,7 @@ def tools489(draft_version: str) -> tuple:
         (["scan_draft_integrity.py", "--self-test"], r"draft integrity self-test: 25 passed / 25"),
         (["measure_trial.py", "--self-test"], r"measure-trial self-test: 9 passed / 9"),
         (["touch_last_updated.py", "--self-test"], r"touch-last-updated self-test: 7 passed / 7"),
-        (["find_stale_absence.py", "--self-test"], r"find-stale-absence self-test: 114 passed / 114"),
+        (["find_stale_absence.py", "--self-test"], r"find-stale-absence self-test: 115 passed / 115"),
         (["stale_version_quotes.py", "--self-test"], r"stale-version-quotes self-test: 6 passed / 6"),
         (["compare_changes_items.py", "--self-test"], r"compare-changes-items self-test: 10 passed / 10"),
         (["compare_objection_rows.py", "--self-test"], r"compare-objection-rows self-test: 6 passed / 6"),
