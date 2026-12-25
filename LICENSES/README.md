@@ -32,6 +32,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | この条項は何のためにあるのか（**全 82 条**） | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) |
 | ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16） |
 | 「**1.4 と 1.5 の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
+| 「**1.4 と 1.6 の効果はどこで違うのか**」（門の読み 2026-12-25 の 2 席が挙げた差と仕分け・門は不合格で、印は無い） | [`ACD-1.6-EFFECT-DIFF.md`](ACD-1.6-EFFECT-DIFF.md) |
 | 確定した 1.5 の条項は何のためにあるのか・1.4 のどの条から来たか | [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) |
 | 1.4 草案に外部資料・OSAID 1.0・opensource.org のページを当てた記録（2026-10-28） | [`ACD-1.4-RESEARCH-RECORDS.md`](ACD-1.4-RESEARCH-RECORDS.md) |
 | 「既存の X で足りるのでは」 | [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) |

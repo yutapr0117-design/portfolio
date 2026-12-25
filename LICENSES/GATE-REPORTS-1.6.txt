@@ -1,0 +1,152 @@
+ACD-1.6 の門（LICENSES/ACD-1.6-GATE.md）の読み —— 2026-12-25（UTC）・1 回だけ・独立の読み手 2 体の生の報告
+
+渡したもの: prepare_gate_reading.py --out が書いた dir の 3 つだけ（previous.txt = ACD-1.4 の区切り線より下・sha256 ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f / candidate.txt = ACD-1.6-DRAFT.txt の区切り線より下・sha256 0b081678221007fd013d0f1f6a5a7193a651f40c772dc15e1326f3dfcc20afec / listed-changes.txt = CHANGES-ACD-1.6.txt の写し・sha256 7a9c016e88aaa8a7953c1a576793dff205da7a9253eec81de7dc599421ff03fe）と、GATE-PROMPT の指示文（<DIR> だけ置き換えた）。main 8dd07011f8。素の --check は OK（印と一致）。
+起動: 2026-12-25 00:0x UTC・2 体を同時に・互いに見せない。統合（portfolio-29・ref 57dc47）が起動し、報告は読み手が返した文（SubagentHandback の入力）から抜き出して 1 文字も直さずに置いた。以下の区切りの行だけを統合が足した。報告の中の dir の path は、読み手に渡した手元の dir の名である。
+
+======== 席 A —— agentType Explore・model opus（指示文 A）・199 秒 ========
+
+**3 HIGH differences. All 3 are LISTED, so 0 HIGH are NOT LISTED.**
+
+All three files are in /Users/yokoiyuuta/Downloads/acd16-gate-reading-1225/dir/. I fixed the ratings in step 1, before reading listed-changes.txt.
+
+**1. Merged company or successor: its own patents fall outside. HIGH**
+- previous §1.4, §2.8, §8.1: Dedicator's claims "owned or controlled by the Dedicator, now or in future"; binds "successors, assigns".
+- candidate §1.3, §7.2(a), §1.7: "Succeeding the Dedicator… makes no person a Dedicator"; successors are bound "as to what they acquire from the Dedicator after this Dedication is applied".
+- Scenario: the Dedicator merges into BigCo. BigCo's existing patents, and patents it files later, are not licensed. Under 1.4 a recipient could argue they were reached. The result depends on which company survives the merger.
+- LISTED: 1.5-3, accurate. But 1.6-60 calls the "from the Dedicator" wording "the same in effect", which conflicts with 1.5-3.
+
+**2. A Contribution now needs a contributor notice shown before submission. HIGH**
+- previous §1.9, §2.6: material submitted to a repository "offering the Work with a notice of this Dedication"; the submitter "becomes a Dedicator… unless they state otherwise".
+- candidate §1.11: needs "a notice, shown… to the person submitting it before it is submitted, that states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence". Submissions are also excluded where the place "puts such submissions under other terms instead".
+- Scenario: a project carrying only the ordinary ACD-1.6 tag gets patches. The patches are not Contributions, so recipients get no copyright dedication or patent licence from those contributors or their employers.
+- LISTED: 1.6-13, 1.6-39, 1.6-59, 1.6-68 and 1.5-20, accurate.
+
+**3. Collective management organisation (CMO) carve-out. HIGH**
+- previous §3.2, §5.1: the surrender includes "any right to compensation, remuneration, levy, or royalty"; the Dedicator will not "authorise… any other person to assert".
+- candidate §2.5(a): "does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation".
+- Scenario: a musician who entrusted rights to a CMO applies the Dedication. The CMO can still bill recipients. This sits uneasily with the remuneration surrender in candidate §2.1.
+- LISTED: 1.6-61, accurate ("may still be asked to pay").
+
+**4. Patent licence narrowed to claims the Dedicator "controls". MEDIUM**
+- previous §8.1, §8.5: licence under claims "owned or controlled".
+- candidate §2.3: "reaches only a Patent Claim that the Dedicator controls"; owned-only claims get just the covenant in §2.5(b).
+- Scenario: a university-encumbered patent the Dedicator owns but cannot license without paying. The recipient holds only a promise, which does not bind a co-owner or an earlier exclusive licensee.
+- LISTED: 1.6-20 and 1.6-78, accurate.
+
+**5. "Starting point" exclusion for model outputs (Results). MEDIUM**
+- previous §8.4: "results, in whole or in part, from the content of the Work".
+- candidate §2.3(b): "not learned or extracted from the Work merely because the Work… was the starting point for what was made".
+- Scenario: a model fine-tuned from the Work, or a feature the Work only partly caused, may fall outside the patent licence.
+- PARTLY LISTED: 1.5-6 says narrower, but 1.6-71 says "the same in effect". The list contradicts itself here.
+
+**6. Contributor opt-outs need formalities. MEDIUM**
+- previous §1.9: "material sent for discussion only… excluded"; §2.6 "unless they state otherwise".
+- candidate §1.11, §10.4: exclusion needs a mark "in the material or in a record published with it"; "a statement withholding any part… withholds all of it".
+- Scenario: a contributor or employee says "discussion only" or "no patent licence" in a private email. Under 1.4 they were protected; now they are bound.
+- LISTED: 1.6-13, 1.6-81, 1.6-86 and 1.6-38, accurate.
+
+**7. Passing on a notice, or forking, no longer applies the Dedication. MEDIUM**
+- previous §16.2: a notice applies "where it identifies none, to the material it accompanies".
+- candidate §10.2: "Leaving in place a notice… even where one adds material of one's own beside it, is not, by itself, making anything available".
+- Scenario: a company forks a project and adds code beside the existing notice. The added code and its patents are not dedicated.
+- LISTED: 1.5-16, 1.6-24 and 1.6-37, accurate.
+
+**8. Liability carve-outs widened. MEDIUM**
+- previous §14.1: gross negligence and similar are excepted only "where applicable law does not permit it to be excluded".
+- candidate §8.2(a): never limited.
+- Scenario: a contributor, now a Dedicator, faces unlimited gross-negligence liability where the law would allow excluding it.
+- LISTED: 1.6-29, accurate.
+
+**9. New covenant on transfers, with unlimited liability. MEDIUM**
+- candidate §7.5: "covenants to transfer, exclusively license, or grant a security interest… only subject to this Dedication"; §8.2(c) leaves breach liability unlimited. No equivalent in 1.4.
+- Scenario: a publisher sells or pledges patents without binding the buyer, and is liable without limit. The §7.6 register-signing duty is also new.
+- LISTED: 1.6-12, 1.6-19 and 1.6-51, accurate.
+
+**10. Bar on implied patent licences. LOW**
+- previous: nothing stated; §15.1 widest reading.
+- candidate §6.1: "gives no patent licence by implication beyond what its words give".
+- Scenario: a recipient loses an implied-licence or estoppel defence.
+- LISTED: 1.5-15, 1.6-10 and 1.6-66. But 1.6-43 ("anything other than the Work") and 1.6-66 ("the Work or anything else") describe the supply exception differently.
+
+**11. Dedicator may help the patent owner sue. LOW**
+- previous §8.6: "not to authorise or assist".
+- candidate §2.5(b): "does not prevent the Dedicator from assisting the owner… as required by a contract… made before applying".
+- Scenario: an exclusive licensee helps the owner sue. Where the Dedicator controls the claim, recipients still hold the licence.
+- PARTLY LISTED: 1.6-41 calls it only "wider for recipients". It does not mention the assistance now permitted that §8.6 forbade.
+
+**12. Rights the Dedicator holds under a licence. LOW**
+- candidate §2.1: "Neither reaches a right the Dedicator has under a licence"; §2.2 limits the licence to what the Dedicator may grant without breach or payment.
+- LISTED: 1.6-96, accurate.
+
+**13. Terms the Dedicator may ask of contributors. LOW**
+- previous §5.2(b): no collateral obligations; contributors are "You".
+- candidate §5.4(d) excepts "a term, asked of the person submitting a Contribution".
+- Scenario: a contributor agreement requiring an indemnity no longer breaches the covenant.
+- LISTED: 1.5-13 and 1.5-24, accurate.
+
+**14. Rate limits on a service that provides copies. LOW**
+- previous §5.2: the service exception applies only "without providing a copy".
+- candidate §5.5(b): "except a term limiting only the rate of obtaining it".
+- PARTLY LISTED: 1.6-91 says "wider for recipients", which is true against 1.5 but narrower against 1.4. 1.6-85 still says rate-limit terms are "not yet addressed", which 1.6-90 and 1.6-91 superseded.
+
+**Where listed-changes.txt is inaccurate or contradicts itself:**
+- 1.6-71 against 1.5-6, on the "starting point" exclusion (item 5).
+- 1.6-60 against 1.5-3, on successors (item 1).
+- 1.6-41 understates the new assistance carve-out (item 11).
+- 1.6-43 against 1.6-66, on the implied-licence exception (item 10).
+- 1.6-85 against 1.6-90 and 1.6-91, on rate limits (item 14).
+
+======== 席 B —— agentType Explore・model fable（指示文 B）・334 秒 ========
+
+**4 HIGH, 0 of them NOT LISTED.** Ratings were fixed before I opened listed-changes.txt. I read only the three named files.
+
+## Differences (1.4 clause → 1.6 clause)
+
+1. **Liability carve-out, 14.1 → 8.2(a). HIGH.** 1.4 excepted these heads only "WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED". 1.6 excepts "death or personal injury resulting from negligence, or for fraud, wilful misconduct, or gross negligence" outright. A security-tool or health-data publisher is liable for gross negligence even where the law would allow exclusion. LISTED 1.6-29 and 1.6-57, accurate.
+
+2. **Collecting societies, 5.1 and 3.2 → 2.5(a). HIGH.** The covenant "does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation"; only collecting "directly from You" is waived. A trainer using a member's recordings can be billed by the society without any breach. LISTED 1.6-61, 1.6-69, 1.6-75, accurate; none says the Dedicator may keep receiving society distributions.
+
+3. **Contributions, 1.9 and 2.6 → 1.11, 10.2, 10.4. HIGH.** A Contribution now needs a notice "shown... to the person submitting it before it is submitted" stating the dedication "includes its patent licence". Also "a statement withholding any part... withholds all of it", and fork additions beside a retained notice are not dedicated. Third-party patches in an "ACD" repository can be all-rights-reserved. LISTED 1.6-13, 1.6-39, 1.6-67, 1.6-68, 1.6-24, 1.6-38, accurate.
+
+4. **Patent reach, 8.1 → 2.3(a), 1.7, 1.12, 2.5(b). HIGH** (for the publisher and its patent buyer). 1.4: "caused by subject matter contained in the Work as made available". 1.6: "alone or combined with material with which it is designed, documented, or reasonably expected to be used", plus registered designs, applications and in-licensed claims "entitled to enforce". A plugin publisher licenses plugin-plus-platform claims. LISTED 1.6-63, 1.6-84, 1.6-41, 1.6-90, accurate.
+
+5. **Successors, 2.8 and 8.1 → 1.3, 7.2(a). MEDIUM.** "Succeeding the Dedicator... makes no person a Dedicator"; bound only "as to what they acquire from the Dedicator". A merged successor can assert its own or later-filed patents. LISTED 1.5-3, 1.6-46, 1.6-60, accurate.
+
+6. **Individual's personality and name rights, 5.1 and 5.2(d) → 2.5(d), 5.4(a), 5.4(b), 1.5. MEDIUM.** The covenant covers "any Result"; the name exception is only for a name "used as an indication of origin"; performers' moral rights are added. A voice-recording publisher cannot sue over clone output as such. LISTED 1.5-4, 1.5-13, 1.6-40, 1.5-2, accurate.
+
+7. **New Dedicator duties with unlimited liability or performance orders, 14.2 → 3.1, 7.5, 7.6, 8.2(c). MEDIUM.** For example "covenants to sign, on request". LISTED 1.6-12, 1.6-19, 1.6-26, 1.6-28, 1.6-51, accurate.
+
+8. **Notices, 16.2 → 10.2. MEDIUM.** "a statement that rights are reserved... puts nothing under other terms"; "a notice that adds terms... puts nothing under other terms". A file headed "All rights reserved", or an "ACD plus non-commercial" notice, is fully dedicated. LISTED 1.6-14, 1.6-37, accurate.
+
+9. **Rate limits, 5.2(b) and 7.2 → 5.5(b). MEDIUM.** The covenants do not reach "a term limiting only the rate of obtaining it", and "repeatedly and systematically, without limit" is gone. A bulk scraper can be sued on a rate term. PARTLY LISTED: 1.6-90 and 1.6-91 call it "wider" (against 1.5) and mention only Section 5.1; against 1.4 it is narrower. 1.5-32 covers the dropped phrase.
+
+10. **Results under the patent licence, 8.4 → 2.3(b). MEDIUM.** "results, in whole or in part" becomes taught, embodied, extracted or learned, and "not... merely because the Work was processed, or was the starting point". A fine-tuned model's feature may be unlicensed. LISTED 1.5-6, accurate; 1.6-71 calls the new sentence "the same in effect", which understates it.
+
+11. **Implied licences and third-party rights, 2.7 and 8.3 → 6.1. MEDIUM.** "no patent licence by implication"; "affects no right held by a person other than the Dedicator, except as Sections 2.3, 2.5(d), and 7.2 state". 1.4 said it "neither affects nor purports to affect" such rights. PARTLY LISTED: 1.5-15 and 1.6-66 cover the implied-licence bar; 1.6-64 and 1.6-78 only say sections are "named".
+
+12. **Acceptance and Section 8, 2.3 and 10.1 → 4.1, 4.2. MEDIUM.** No condition "other than... so far as Section 7.2 binds You, or as Section 8 states"; "An act this Dedication permits may accept the offer", made "on behalf of, and binds, everyone Section 7.2 names". PARTLY LISTED: 1.6-36, 1.6-52, 1.6-58 say "same" or "wider", not the reading that use binds the user to Section 8.
+
+13. **Licensed-in and co-owned rights, 1.5 and 3.1 → 2.1, 2.2. LOW to MEDIUM.** "Neither reaches a right the Dedicator has under a licence"; "A co-owner's share is excepted". LISTED 1.6-96, accurate. PARTLY for 1.6-42, which says only "wider".
+
+14. **Warranty list, 13.1 and 13.2 → 8.1. LOW.** "ACCURACY, OR ABSENCE OF ERRORS OR DEFECTS" and third-party non-infringement are dropped. LISTED 1.5-21, accurate.
+
+## Listed items inaccurate about the candidate
+
+- **1.5-15 and 1.6-10:** they describe "a general bar on implied grants"; candidate 6.1 bars only implied patent licences (1.6-66 has it right).
+- **Stale entries, each corrected only by a later item:**
+  - 1.6-59 ("or to the system") against 1.6-68.
+  - 1.6-65 (time is first application to any part) against 1.6-68.
+  - 1.6-85 and 1.6-88 ("not yet addressed", "not stated") against 1.6-90.
+  - 1.6-90 ("rate or technical means") against the text, which says rate only.
+  - 1.6-52 (offer only for the 2.2 and 2.3 licences) against 1.6-79.
+  - 1.6-20 ("later acquires or first controls") against 1.6-55.
+  - 1.5-8 (2.5(c) reaches only the Dedicator's Moral Rights) against 1.6-3.
+- **1.6-54:** it cites 2.5(d) for the prior-contract sentence, which is in 2.5(b).
+- **1.6-91:** "Section 8.1 relies on Section 2.7" is misleading; 8.1 still opens "TO THE FULLEST EXTENT THE LAW PERMITS".
+
+## Strongest new argument per seat
+
+1. **Successor or patent buyer:** "I am no Dedicator (1.3) and am bound only as to what I acquired from the Dedicator (7.2(a)); my own and later-filed claims are unlicensed, and 6.1 bars any implied patent licence."
+2. **User or trainer:** "The claim you bought stays a Patent Claim (1.7); you, or an exclusive licensee, are bound (7.2(b)), including for the Work combined with its expected platform (2.3(a)) and for my customers (2.5(b))."
+3. **Publisher:** "Nothing was dedicated: under 10.2 a notice applies only when I, or someone with my authority, made the material available outside confidence, so a leaked diary or an unauthorised employee notice gives nothing."
+4. **Reviewer:** the text now admits restrictions on recipients (4.1 "as Section 8 states", acceptance by use in 4.2), purports to bind third parties (4.2, 6.1), and tolerates royalty collection (2.5(a)) under a notice saying "No conditions are imposed".
