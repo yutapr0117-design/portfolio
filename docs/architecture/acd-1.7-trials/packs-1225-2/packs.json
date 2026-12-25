@@ -97,5 +97,14 @@
    "change.patch"
   ],
   "digest": "47f54744e3253d2a2e5d7f64c6cfa7de58eb0de69de03985790a101f5baffcf7"
+ },
+ "XR17": {
+  "sets": 2048,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "change.patch"
+  ],
+  "digest": "7eb22a6a27d115e45fa068e427fcfa4b16c888c8fcfc08cc4e5cf1d25d799a3e"
  }
 }
