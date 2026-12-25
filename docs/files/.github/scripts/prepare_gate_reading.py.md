@@ -56,3 +56,4 @@ canonical-ref: LICENSES/ACD-1.5-GATE.md / .github/scripts/_lib_gate_pin.py
 ### For third parties / auditors
 
 読み手に何を渡したかは、道具が出す 3 つの file の sha256 で後から確かめられる。
+- 2026-12-25（機械層・固定の予行）: 門の読み手に渡す一覧と GATE-PIN の sha は `_lib_draft_counts.gate_list` で作る。題の行が 1.4 との差を名乗る 1.7 の一覧に、1.6 からの変更の冊 88 行が差し込まれていた（議題 173 の「比べる相手は 1.4 だけ」と食い違う）。

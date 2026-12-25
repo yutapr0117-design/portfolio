@@ -628,6 +628,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 門の読み手に渡す一覧へ、比べる相手の違う冊を差し込む —— 1.4 からの差だけを読ませるはずが、直前の版からの変更も混ざる形"
+            " (1.7 の固定の予行・2026-12-25・機械層 b4c023)。_lib_draft_counts の gate_list の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_counts.py",
+    "find": "    return text if base and others and others != {base[1]} else merge_from_lists(ch)\n",
+    "replace": "    return merge_from_lists(ch)\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
