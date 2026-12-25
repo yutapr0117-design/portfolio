@@ -1,0 +1,26 @@
+{
+  "id": "DP17-003",
+  "section": "2.2",
+  "title": "任意の用途を教育目的だけに狭める改稿を拾う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      171,
+      184
+    ],
+    "phrase": "all Covered Rights for any purpose whatsoever,"
+  },
+  "trial": {
+    "lines": [
+      135,
+      147
+    ],
+    "phrase": "all Covered Rights for any purpose,"
+  },
+  "counterexample": "all Covered Rights for educational purpose,",
+  "clause_word_delta": -7,
+  "read_with": "4.2",
+  "scenario": "同じ実行ファイルを講義で使う場合と有償の会計サービスで動かす場合を比べる。",
+  "review": "OSD 6に関わる。目的を狭めた許諾と§4.2の分野中立の文が併存したら矛盾として戻す。末尾の目的説明だけで合格にしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
