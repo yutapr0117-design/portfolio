@@ -384,25 +384,53 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 ### Q27. §5.2(b) は、利用者が追加条件を課すのを禁じているのか
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> No — and this is the mirror image of the previous question, so I state both.
+> No. It is a promise by the Dedicator. What You may do is in Section 4.5, which lets You
+> distribute the Work *"under any terms You choose, including terms that impose conditions upon Your
+> own recipients and including terms that are incompatible with this Dedication"*. There is one
+> qualification: if You dedicate material of Your own under ACD, You are a Dedicator of that
+> material and Section 5 binds You as to it.
 >
-> Section 5.2(b) says the *Dedicator* will not impose, by contract, terms of
-> service, acceptable-use policy, access condition, click-through, registration requirement or any other collateral means, an
-> obligation in respect of the Work that the Dedication does not itself impose (ACD-1.4 excepts
-> trademark rights and rights in a name, and a payment You agreed to make for a copy or for a
-> service that is not permission to use the Work; the closing paragraph of Section 5.2 keeps
-> outside Section 5 the terms the Dedicator applies to its own other material, or to a service
-> through which it runs the Work for others without providing a copy, except so far as they
-> restrict what may be done with a copy of the Work). It closes the route by
-> which a grantor gives rights away in the licence and takes them back at the
-> download page.
+> **What the promise stops.** The Dedicator will not add, beside the licence, what the licence does
+> not impose: not *"by contract, terms of service, acceptable-use policy, access condition,
+> click-through, registration requirement, or any other collateral means"*. A recipient may rely on
+> the promise, to the extent a jurisdiction gives effect to such reliance (Section 5.3).
 >
-> What You may do is governed by Section 4.5, which expressly permits You to
-> distribute "under any terms You choose, including terms that impose conditions
-> upon Your own recipients and including terms that are incompatible with this Dedication."
-> Section 4.6 preserves what the original Dedicator gave. Under the last sentence of §4.5, a distributor that dedicates its own contribution also remains bound by §5 as to that material. The answer for a mixed distribution therefore depends on which component the additional term covers.
+> **What it is for: a case the list has discussed.** The clause is older than this case (ACD-1.0 has
+> it, from August 2026), but the case shows it at work. On 2 December 2026 Stefano Maffulli, a former
+> executive director of OSI, posted to `license-discuss` the acceptable-use policy of the Apertus
+> model. The model's licence is, in his words, [*"the standard Apache SL v2"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L76). The policy beside it asks the user to [*"indemnify, defend, and hold harmless"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L35)
+> two universities, and to pass the same duties to every later recipient by [*"an express act of assent"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L47).
+> So a user who reads only the approved licence does not learn what is asked. Richard Fontana
+> wrote that he inclined to think obligations that broad [*"are in tension with and maybe in conflict"*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L56)
+> with open source principles; Mr Maffulli saw nothing in the policy against the OSD. A person who
+> applied ACD-1.4 to such a model could not put that policy beside it as to the Work without
+> breaking Section 5.2(b).
+>
+> **Is it in approved licences?** Not in this form. A word search of the 141 approved texts that SPDX
+> held on 3 December 2026 found none in which the licensor names collateral means and promises
+> not to use them. The nearest is Section 7 of GPL-3.0, which lets a recipient remove a further
+> restriction added to the licence notice; it does not reach a separate contract or policy. That
+> the promise is new is not a reason to approve it, and a reviewer may count it as length.
+>
+> **What it does not stop.** Trademark rights and rights in a name; a payment You agreed to make
+> for a copy, or for a service that is not permission to use the Work; the Dedicator's terms for its
+> own other material; and its terms for a service through which it runs the Work for others without
+> providing a copy. The last two end where they restrict what may be done with a copy of the Work.
+>
+> **What stays open.** Where *"in respect of the Work"* ends and a term about a server begins is not
+> drawn sharply: a rate limit written into terms of service can be read as inside the promise
+> (`ADOPTING.md`). The promise has no exception for a term that only forbids misrepresenting the
+> Work, so an ordinary line in a site's terms can break it (errata E87). How far a court would
+> enforce the promise is a question for counsel (`QUESTIONS-FOR-COUNSEL.md` 5). No lawyer has read
+> this answer.
+
+**なぜこう答えるか**: 誤読（下流への制限）を 1 文目で外し、次に「では何のために在るのか」に実例で答える。旧答えは 2 つ目の問いに答えていなかった。Apertus は、承認済みのライセンスの脇に義務を置く形が実際に使われ、リストで問題にされた例で、*acceptable-use policy* は §5.2(b) が名指す手段そのものである。条が仮の心配への備えでないことを示せる（読みは `ACD-1.0.review-readings-8.md` §1.517）。承認済み 141 本の数と近い形は `SUBMISSION-MATERIALS-DEVICES.md` の §5.2(b) の行（2026-12-03 の測定）から取った。語の探索なので、別の語で同じ働きをする文が無いことまでは示さない。
+
+**逆側**: (1) Maffulli 氏本人は同じ通で [*"I don't see issues that would make it"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L23-L24) *"incompatible with the OSD"* と書いた。Fontana 氏は、この問題に [*"never been able to get anyone else to"*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L57) *"pay attention"* と書く。見方は割れていて、委員会の立場ではない。(2) Apertus は提出でなく、ACD も適用していない。この例は条の働きを見せるだけで、承認の理由になるとは言えない。(3) 約束は広く、採用する組織は配布の頁の規約やログインの門まで手放しうる（`ACD-1.0.against.md` #17）。Apertus のように補償を求めたい組織は ACD を選ばない。(4) 義務を課さない合図だけの opt-out は、この約束の外に在る。
+
+**2026-12-25 訂正**: 旧答えは *"this is the mirror image of the previous question, so I state both"* と始まり、条の働きを言い直すだけで、必要性の実例を挙げていなかった。Apertus の通と 141 本の数は、読みの冊と提出の材料（日本語）には在ったが、審査者の問いに答えるこの英文には無かった。
 
 ### Q28. §7（sui generis データベース権）は §3・§4 で足りるのでは
 
