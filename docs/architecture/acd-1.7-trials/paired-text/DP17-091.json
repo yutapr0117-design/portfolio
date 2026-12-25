@@ -1,0 +1,26 @@
+{
+  "id": "DP17-091",
+  "section": "9.3",
+  "title": "翻訳の公認の有無で優先言語を変えない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      535,
+      536
+    ],
+    "phrase": "This English text prevails over any translation."
+  },
+  "trial": {
+    "lines": [
+      492,
+      493
+    ],
+    "phrase": "This English text prevails over translations."
+  },
+  "counterexample": "This English text prevails over summaries.",
+  "clause_word_delta": -2,
+  "read_with": "10.1",
+  "scenario": "同じ訳語のずれがある翻訳と短い概要を用意し、さらに訳者が管理者か第三者かだけを変える。",
+  "review": "英語が優先する対象は翻訳一般か。概要の扱いを定める通知例は別の文であることも示す。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
