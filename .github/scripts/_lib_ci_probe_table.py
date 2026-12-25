@@ -108,6 +108,12 @@ def tools489(draft_version: str) -> tuple:
         (["census_board_minutes.py", "--self-test"], r"census-board-minutes self-test: 9 passed / 9"),
         (["_lib_minutes_pages.py", "--self-test"], r"minutes-pages self-test: 13 passed / 13"),
         (["check_changes_by_clause.py", "--self-test"], r"changes-by-clause self-test: 23 passed / 23"),
+        # 試案の dir の道具 2 つ (.github/scripts の外)。オーナーの zip から受けた組が、元の zip と 1 byte も違わず戻る (議題 178・計約 1 秒)。
+        #   系列の数と組の数は書かない —— 系列を足すたびに直さずに済むよう、「どの行も同じ・N 行以上」で見る (外れは rc=1 になる)
+        (["../../docs/architecture/acd-1.7-trials/packs-1225/rebuild_packs.py", "--self-test"],
+         r"\A(?:[A-Z0-9-]+ [\d,]+ 組・[\d,]+ file 元の zip と同じ\s*){3,}\Z"),
+        (["../../docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py", "--self-test"],
+         r"\A(?:[A-Z0-9-]+ [\d,]+ 組・[\d,]+ file 元の zip と同じ\s*){13,}\Z"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 25 passed / 25"),
         (["_lib_freeze_history.py", "--self-test"], r"freeze-history self-test: 8 passed / 8"),
         (["_lib_draft_quotes.py", "--self-test"], r"draft-quotes self-test: 9 passed / 9"),
