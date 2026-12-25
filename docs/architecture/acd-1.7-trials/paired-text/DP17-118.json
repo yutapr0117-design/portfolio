@@ -1,0 +1,26 @@
+{
+  "id": "DP17-118",
+  "section": "10.7",
+  "title": "文書の名称制限をソフトの名称制限に転用しない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      648,
+      651
+    ],
+    "phrase": "They are not terms of the Work"
+  },
+  "trial": {
+    "lines": [
+      601,
+      604
+    ],
+    "phrase": "They are not terms of the Work"
+  },
+  "counterexample": "They are also terms of the Work",
+  "clause_word_delta": 0,
+  "read_with": "10.5",
+  "scenario": "配布者がソフトウェアの名称を変えた場合と、改変したライセンス文書の名称を変えた場合を比較する。",
+  "review": "§10.5の名称規則の対象が文書であることを維持する。残る否定文と矛盾する表現をそのまま通さない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
