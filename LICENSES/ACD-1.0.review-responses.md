@@ -77,8 +77,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > Computational Use of the Work and for the models, outputs and other data that
 > result from it. It reaches a claim only where the feature that infringes results, in
 > whole or in part, from the content of the Work. Section 10.1 puts no condition on
-> You in respect of the Work, other than in Your capacity as a Dedicator. Section 8.2
-> lets the Dedicator end the patent licence, under the Dedication, on no ground.
+> You in respect of the Work, other than in Your capacity as a Dedicator. Under Section 8.2
+> the Dedicator cannot end the patent licence, under the Dedication, on any ground.
 >
 > **How it was checked.** Against 149 texts ([comparison corpus](ACD-1.0.gap-measurements.md)):
 > the 141 that SPDX marks as OSI-approved and eight more that are listed only on OSI's
