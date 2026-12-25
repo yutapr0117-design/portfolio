@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -89,6 +89,17 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   whether that includes the law against unauthorised access to a computer, if someone gets round
   your server's defences, is open and is one of our questions for a lawyer
   ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)).
+  **Set such a limit in the server, not in your terms.** The change in ACD-1.4 is to paragraph (a) only. A line in
+  your terms of service such as "no more than 100 requests an hour" or "no bulk downloads" falls under §5.2(b)
+  instead: where the server hands out copies of the work, it can be read as an obligation in respect of the work
+  that the Dedication does not impose. ACD-1.4 excepts there only your trademarks or name and an agreed payment,
+  and the final paragraph of §5.2 leaves alone only a service run *"without providing a copy of the Work"*.
+  ACD-1.5 can be read the same way: its Section 5.5(b) leaves out terms *"other than as to a copy of the Work that the service provides"*.
+  So under both versions, throttle in the server and leave the line out of the terms. There is another
+  reading: a term that protects the server, whatever is on it, is not in respect of the work. The words do not
+  settle which is right. If you later apply a version fixed from the 1.6 draft, a term limiting only the rate of
+  obtaining a copy is outside the promise (draft Section 5.5(b)); a ban on automated collection, or a duty to
+  register, is still inside it. This is our reading of the words (2026-12-25); no lawyer has checked it.
 - **If you also run the work as a service, your terms cannot restrict a copy of it that reaches your users.**
   In ACD-1.4, §5 leaves alone your rights in other material you make or make available, and the terms or measures
   you apply to it or to the use of a service through which you run the work without handing out a copy. But where such material contains a copy of the work
