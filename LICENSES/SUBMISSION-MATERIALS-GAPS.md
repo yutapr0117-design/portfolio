@@ -1,8 +1,8 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-GAPS.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-17
-canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §1（OSI が求める項目と、我々の事実）/ LICENSES/ACD-1.0.against.md #269 (a)
+last-updated: 2026-12-26
+canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §1（OSI が求める項目と、我々の事実）/ LICENSES/ACD-1.0.against.md #269 (a) / LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.7-DRAFT.txt（末尾の当て直しの行き先）
 ---
 
 # license-review へ出すときの材料 —— gap ごとに、ACD 自身はそれを果たしているか（`SUBMISSION-MATERIALS.md` §1b の分冊）
@@ -30,3 +30,31 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md §1（OSI が求める項目と�
 **ACD の呼び方**（`review-readings-2.md` §1.243・2026-11-16 に点検）: Woolley 氏は *"There is no such thing as a public domain licence."* と書き、その種の文書を放棄の試みと代わりの許諾の組み合わせと描いた（2015-01-07）。入口と提出の文書（`REVIEWERS.md`・この文書・`ACD-1.0.submission*.md`・`ADOPTING.md`・FAQ）は「public domain licence」と 1 度も呼んでいない（grep で 0 件）。`REVIEWERS.md` の "What it is" は、公衆への著作権と隣接権の献呈と、それと独立に与える許諾（§4.4）の 2 つとして呼ぶ。**残る曖昧さ**: 散文の *the licence* は、文書全体を指すときと §4 の許諾を指すときがある（`REVIEWERS.md` に 31 回）。投稿と審査の返信で、全体は *ACD* か *the Dedication*、§4 は *the licence in §4* と書き分けると、Woolley 氏の言う 2 つの部分を混ぜずに済む（オーナーの言葉で）。
 
 **この表が establish しないこと**: 「作用として果たしている」は、本文の文言をそのとおりに読んだときの話で、どの法域でも有効だという主張ではない（弁護士のレビューは無い・上の「法的レビュー」の行）。
+
+### 出す版を 1.7 か 1.8 へ替える日の当て直し —— 「なぜ明示するか」の理由は、1.7 草案の本文に無い（記録・門ではない・2026-12-26・issue 21581）
+
+**先に結論。** 1.4 は、機械学習を名指す理由を本文で述べる（§6.5 の第 2 文と前文）。1.5 がその文を外し、1.7 草案にも無い（`CHANGES-ACD-1.7.txt` の *Removed from ACD-1.4* の *preamble* と *6.5*）。**許しと約束は 1.7 草案にも在るが、理由は無い。** 下の答えを条番号だけ写し替えて送ると、審査者が本文を開いて探す文が見つからない。OSI は最初に目的を問う（親の §1 の「何を達成したいか」の行・Berkus 氏 2026-03-17）ので、この食い違いは最初の返信で見える。
+
+**ほかの当て直しとの分担。** 上の表の 9 行のうち、留保・条件の無い特許・モデルと出力への特許・献呈に頼らない許諾・機械生成物の 5 行は [`SUBMISSION-MATERIALS-DEVICES.md`](SUBMISSION-MATERIALS-DEVICES.md) の「当て直し」の仕掛け 3・4・6・7 と理由 1・3・4 の行が（1.6 草案の語で）、データベース権の行は同じ冊の末尾の表の行 3 が持つ。ここには、どの表も持たない 3 行だけを置く。
+
+| 上の表の行 | 1.7 草案での行き先（逐語） | 分類は変わるか（我々の読み） | 替える日に直す所 | 逆側 |
+| :-- | :-- | :-- | :-- | :-- |
+| 機械が判定できる許諾（1.4 の前文・§6.5） | 理由の文は**無い**。働きの側は在る: 1.7 草案 §2.2 *"The licence includes any Computational Use of the Work."*・§3.1（*"No notice, metadata, protocol element, header, robots directive, or other signal"* を留保と読まない）・§10.1 の例の通知 *"Machine learning and text and data mining are expressly permitted."*・§10.2（写しが付いていなくても全部の語が適用される） | 「果たしている」は、識別子から固定した本文と記述子へ着ける働きについてなら残る。**本文がそれを約束している、とは言えなくなる** | 約束の出どころを「本文の §6.5」から「提出者の説明」へ替える。記述子は `ACD-1.7.machine.json` が確定の日に出来てから指す（1.6 の記述子は学習の許しに 2.2、留保の無いことに 3.1 を当てている） | 1.7 草案には、機械が語だけでは決められない限りが 1.4 より多く書いてある: §2.2 の末文（許諾の下で持つ権利は、又許諾できる分だけ）と §2.5(a)（集中管理団体に預けた権利）。後者は献呈者が作品に添えて名指す約束で、名指されなければ機械には見えない |
+| 学習・TDM の明示許諾（§6.1） | 1.7 草案 §1.9 と §2.2（上の行の文） | **明示しているだけ、のまま。** 1.4 は §6.5 が自分でそう認めた。1.7 草案では *includes* の語が同じことを言う —— 学習は許諾の中に入っている使い方の 1 つで、別の許しではない | 「§6.5 が自分で認める」を「§2.2 が *includes* と書く」へ | 自認の文が無いので、「なぜ名指すのか」と問われたとき本文で答えられない。1.4 の「独立の足場」（§6.5 の第 1 文の前半）は §2.7 の一般の文に移り、機械学習を名指しては言わない |
+| 人格権（§12） | 1.7 草案 §2.6 *"The Dedicator waives all the Dedicator's Moral Rights in the Work."* と同じ条の同意・§2.5(c) の約束・§7.2(c)（死後に行使できる人も縛る） | permissive に対しては果たしている、のまま。§1.5 が実演家を足し、§2.6 が不作為（名の省略）を足したので、受け手に広い（一覧の 1.7-5・1.7-24） | §12.1 → 2.6 の第 1 文、§12.2 → 2.5(c) と 2.6、§12.4 → 7.2(c)、§12.5 → 6.3 | 同意が広いほど、放棄を認めない法で「広すぎる」と読まれる余地も広がる（ドイツなど・問いは `QUESTIONS-FOR-COUNSEL.md` の 3） |
+
+**1.4 の理由の文に寄りかかっている答え（2026-12-26 に外向きの冊を語で当てた）。** 出す版を替える日に、右の列の扱いで直す。
+
+| 1.4 の文 | 寄りかかっている所 | 1.7 草案で言えること |
+| :-- | :-- | :-- |
+| §6.5 第 1 文 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*（重なりの自認） | `ACD-1.0.submission.md` §B.0 の 4（*§6, §7 and §9 state …*）/ `ACD-1.0.submission-reference.md` §1c / `SUBMISSION-MATERIALS-OBJECTIONS.md` の「目的そのもの」と「どの知的財産の制度」の行 / `REVIEWERS.md` の *The gap is real* と *It names training* の行 / 想定問答 A4・Q17 と、学習の許しの 2 問（`ACD-1.0.review-responses-clauses-2.md`）/ 反論の地図 O55・O105 | 言える。1.7 草案 §2.2 の *includes* を引く |
+| §6.5 第 2 文の前半 *"silence on this subject leaves it to be inferred whether this is permitted"*（沈黙への理由） | `ACD-1.0.submission.md` §B.0 の 6 の *Output* / `SUBMISSION-MATERIALS-OBJECTIONS.md` の「出力に触れるのは曖昧さを生む」/ 反論の地図 O17 / `QUESTIONS-FOR-COUNSEL.md` の 6 | **本文では言えない。** 出力については理由でなく作りで答える: 出力の権利の有無に触れる 1.4 §6.4 の文は無くなり、§2.3(b) の特許の許諾、§2.5(a) の約束、§4.1（Result についても義務なし）が残る —— Chestek 氏の助言に近づいた側である（`ACD-1.0.objection-map-reasoning.md` の O17） |
+| §6.5 第 2 文の後半 *"a permission that an automated system cannot determine is"* … *"no permission at all"*（目的） | 同じ 2 か所 / `ACD-1.0.comparison.md` §1.3 / 想定問答の「帰属が失われる」の問い（`ACD-1.0.review-responses-clauses.md`）/ `QUESTIONS-FOR-PRACTITIONERS.md` の 4 / `FAQ-2.md` A34 | **本文では言えない。** 提出者の説明として書き、本文の引用の形にしない |
+| 前文 *"works that are meant to be learned from"*（誰のためか） | `ACD-1.0.submission.md` §B.0 の 4 の *Who it is for* / 親の §1 の「何を達成したいか」/ `REVIEWERS.md` の *What it is* / `QUESTIONS-FOR-COUNSEL.md` の 6 | **本文では言えない。** 1.7 草案 §2.2 の目的の文は *"to permit every use, known or unknown, as fully as if no Covered Right subsisted"* で、学ばれることを名指さない |
+
+**この不在は、審査で両側に働く。**
+
+- **有利な側**: 理由の文を条の中に置くことへの反対（Piana 氏・Berkus 氏 2026-01-16、Chestek 氏 2026-01-24・`against-2.md` #295・反論の地図 O8）は、1.7 草案では §6.5 と前文について当たらなくなる。§6.5 はその 7 条の中でいちばん長い 1 つだった。
+- **不利な側**: 説明が本文の外へ出た。Chestek 氏は 2026-09-01 に、本文の外の説明は本文の働きを直さないと書いた（`against.md` #124）。だから理由は動機として述べるにとどめ、条の読み方の根拠には使わない。目的を問われた提出（親の §1）では、答えが提出者の言葉だけになる。
+
+**この節が establish しないこと。** 1.8 の本文（本文が動けば引き直す）。1.7 草案に理由の文を戻すべきこと（外したのは 1.5 の決定で、ここではその帰結だけを書く）。語で当てたので、言い換えて寄りかかる文は落ちているかもしれない。
