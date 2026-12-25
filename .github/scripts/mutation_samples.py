@@ -603,6 +603,14 @@ _MUTATIONS_TAIL.append({
     "replace": "for n in prs[i:i + 1]] for i in range(0, len(prs), 1)]",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 写しの頭の続きの行を、ほかの欄 (Retrieved:) の続きでも Source: へ足す形へ戻す —— 条の字を持たない写しが、"
+            "注に出る条の番号だけで「写しが在る」の候補に出る形 (2026-12-25・仏 CPI L121-4・機械層 b4c023)。find_stale_absence の heads の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "find_stale_absence.py",
+    "find": "        elif top and cont and line[:1] in (\" \", \"\\t\") and line.strip():\n",
+    "replace": "        elif top and out and line[:1] in (\" \", \"\\t\") and line.strip():\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

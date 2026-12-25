@@ -529,21 +529,34 @@ def heads(text: str, snapshot: bool = False) -> list[str]:
     ...       "===== 17 U.S.C. §201(b) (Works Made for Hire) =====\n====================\n"
     ...       "---- added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c) ----\n")
     ['Source: (1) Directive (EU) 2019/790 Article 4', '17 U.S.C. §201(b) (Works Made for Hire)', 'added 2026-11-18: Regulation (EU) 2024/1689 (AI Act), Article 53(1)(c)']
+
+    続きの字下げの行は、直前の行が頭の欄かその続きのときだけ足す。ほかの欄 (Retrieved:・Form:) の続きの行は足さない (2026-12-25:
+    Retrieved: の続きの注「the one before L121-4's」が Source: の続きと読まれ、条の字を持たない写しが L121-4 の写しの候補に出た)
+
+    >>> heads("Source: Code (France)\n        (article L121-1)\nRetrieved: 2026-11-16 (The identifier was taken\n"
+    ...       "        as the one before L121-4's.)\nForm: x\n")
+    ['Source: Code (France) (article L121-1)']
     """
     out: list[str] = []
     top = True
+    cont = False  # 直前の行が頭の欄 (Source:・Law:・Articles:・Title:) かその続きか
     for line in text.split("\n"):
         if line.startswith("----- begin"):
             top = False
         m = re.match(r"^={3,}\s*([^=\s].*?)\s*={3,}\s*$", line) or re.match(r"^-{3,}\s*(added\b.*?)\s*-*\s*$", line)
         if m:
             out.append(m.group(1))
+            cont = False
         elif top and re.match(r"(?:Source|Law|Articles|Title):", line):
             out.append(line.strip())
+            cont = True
         elif snapshot and re.fullmatch(r"https?://\S+", line.strip()):  # 頁の写しの節の URL の行 (osi-normative-pages の review-process)
             out.append(line.strip())
-        elif top and out and line[:1] in (" ", "\t") and line.strip() and re.match(r"(?:Source|Law|Articles|Title):", out[-1]):
+            cont = False
+        elif top and cont and line[:1] in (" ", "\t") and line.strip():
             out[-1] += " " + line.strip()
+        else:
+            cont = False
     return out
 
 
