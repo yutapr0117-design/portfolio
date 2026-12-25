@@ -105,9 +105,10 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        only, or marked as not a Contribution, is left out only if it is so
        marked when it is sent, in the material or in a record published with
        it; ACD-1.4 asked for no mark for the first and set no time or place for
-       the second. Such a mark leaves the material out only as to the person
-       who made it and those on whose authority it was made; ACD-1.4 left it
-       out altogether.
+       the second. A mark that something is not a Contribution leaves it out
+       only as to the person who made the mark and those on whose authority it
+       was made; ACD-1.4 left it out altogether. A mark that material is for
+       discussion only leaves it out altogether, as ACD-1.4 did without a mark.
    1.7-12. Section 1.12 [ACD-1.4 Section 1.5, 3.1, 4.1, 8.1, 15.5]. Narrower
        for recipients. A registered design is treated as a patent, so it is
        licensed and covenanted by Sections 2.3 and 2.5(b), and is not
