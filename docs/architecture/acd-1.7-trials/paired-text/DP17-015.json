@@ -1,0 +1,26 @@
+{
+  "id": "DP17-015",
+  "section": "4.2",
+  "title": "再配布時に独自の許諾を出す義務を作らない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "disclose source, license anything on any terms, or inform"
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "disclose source, license anything, or inform"
+  },
+  "counterexample": "disclose source, license modifications, or inform",
+  "clause_word_delta": -11,
+  "read_with": "4.3",
+  "scenario": "変更のないバイナリの再配布と、差分を自分で書いた版の再配布を比べる。",
+  "review": "明示的な免除の対象が改変部分だけに狭まっていないか。許諾不要という文を、再許諾そのものの禁止と混同しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
