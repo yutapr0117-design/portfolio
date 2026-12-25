@@ -1,0 +1,26 @@
+{
+  "id": "DP17-117",
+  "section": "8.2",
+  "title": "登録に必要な署名の履行と損害賠償を別々に扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      500,
+      516
+    ],
+    "phrase": "does not limit an order to perform a covenant or undertaking"
+  },
+  "trial": {
+    "lines": [
+      457,
+      473
+    ],
+    "phrase": "does not limit an order to perform a covenant or undertaking"
+  },
+  "counterexample": "may also limit an order to perform a covenant or undertaking",
+  "clause_word_delta": 0,
+  "read_with": "7.6",
+  "scenario": "登録に必要な署名が得られず、署名を命じる申立てと金銭賠償を求める申立てを別々に行うと仮定する。",
+  "review": "履行命令を制限しない文が残るか。履行が認められると断言せず、損害賠償の例外をそのまま当てはめない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

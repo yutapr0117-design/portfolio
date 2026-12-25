@@ -52,6 +52,7 @@ sitemap.xml    text eol=lf
 # ── Exports / build artifacts (keep binary) ──────────────────────────────────
 *.zip     binary
 *.tar.gz  binary
+*.xz      binary
 *.tar     binary
 
 # ── 受領文の無改変保存 (DO NOT auto-convert line endings) ────────────────────

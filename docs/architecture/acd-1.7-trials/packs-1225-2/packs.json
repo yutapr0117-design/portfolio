@@ -1,0 +1,119 @@
+{
+ "K17": {
+  "sets": 2000,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "ff6390d9396718b0050adafeb0f4f2f15ad232ceb119bfe7057eca04103ca8b0"
+ },
+ "QC17": {
+  "sets": 2300,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "526de71322b8bdf9405d29a0c62add167c93cd5271297119774ca9559c3dff42"
+ },
+ "CLX17": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "1793229441dde2b2a4687558a53d929e868859c2b7a6855ec63abf9fd60e2d7e"
+ },
+ "RDX17": {
+  "sets": 2000,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "trial.patch"
+  ],
+  "digest": "28e7cb81a55a67b1edf4f9c78da1a52812cea196391750fc16866bff1ae6bc47"
+ },
+ "GM17": {
+  "sets": 2001,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "c634368b98b6f375646fa0e6c869e7070668c123b96ba9b3de6ec90be96f4cce"
+ },
+ "F17": {
+  "sets": 2000,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "change.patch"
+  ],
+  "digest": "24f53f63f2a98ccb879e9c2599f6ad7fd9f3f384b8ff09a5ccfa9523edac8fda"
+ },
+ "RDX17B": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "4626128bbf91c17820245d2957a2af787653bfac83ae488f914f736d28caacd4"
+ },
+ "DELTA17": {
+  "sets": 2145,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "e0ea2b3d281c948139a8b7f372fbda84c4b4f51fed6d245921cdc9e3a148277b"
+ },
+ "CL17": {
+  "sets": 2550,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "d159f767fa78dd82c413efde7f4d00777fcdec532052f5dddd38bc9da350dfda"
+ },
+ "FACT17": {
+  "sets": 2042,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "b4baa7b434cb43adc6fc053de8cc78f618a48647d71a2a482c02d35bc98dd011"
+ },
+ "EVT17": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "47f54744e3253d2a2e5d7f64c6cfa7de58eb0de69de03985790a101f5baffcf7"
+ },
+ "XR17": {
+  "sets": 2048,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "change.patch"
+  ],
+  "digest": "7eb22a6a27d115e45fa068e427fcfa4b16c888c8fcfc08cc4e5cf1d25d799a3e"
+ },
+ "TRACE17": {
+  "sets": 2094,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "adbea56f608cb6debd05e571449607366091bda57ec61f715aed0478290cc620"
+ }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "DP17-114",
+  "section": "4.1",
+  "title": "第三者に対する提訴で許諾が狭まらないか確かめる",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      300,
+      304
+    ],
+    "phrase": "for any reason, including litigation by You against anyone."
+  },
+  "trial": {
+    "lines": [
+      262,
+      266
+    ],
+    "phrase": "for any reason, including litigation by You against anyone."
+  },
+  "counterexample": "for any reason, except litigation by You against anyone.",
+  "clause_word_delta": 0,
+  "read_with": "2.4",
+  "scenario": "RがDとは無関係の相手を提訴する。提訴前後で同じプログラムの複製と特許対象の利用を比べる。",
+  "review": "訴訟が一律の終了例外にならないか。§2.4の撤回不能と、終了または縮小を禁じるこの条を別々に確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

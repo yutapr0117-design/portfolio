@@ -185,7 +185,7 @@ CEILING_EXEMPT_NAMES = frozenset([
 ])
 CEILING_EXEMPT_EXTS = frozenset([
     ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico",
-    ".mp3", ".woff", ".woff2", ".ttf", ".eot", ".gz", ".zip",
+    ".mp3", ".woff", ".woff2", ".ttf", ".eot", ".gz", ".xz", ".zip",
 ])
 CEILING_EXEMPT_PREFIXES = ("js/quiz/", ".well-known/", "e2e/portfolio.spec.js-snapshots/")
 

@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST-5.md (議題 173)
 
 ## What
 
-`list-blind-reads/` の入口 —— 渡した字・問い・読み手・突き合わせの結果 9 つ・採らなかった物・限り。
+作成: Claude（統合 57dc47）。`list-blind-reads/` の入口 —— 渡した字・問い・読み手・突き合わせの結果 9 つ・採らなかった物・限り。
 
 ## Why
 

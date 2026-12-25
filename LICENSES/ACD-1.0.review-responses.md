@@ -156,32 +156,72 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 ### Q3. 献呈（dedication）は「ライセンス」なのか。OSI が扱う対象か
 
-> **English:**
+> **English (reference material; the owner answers in their own words):**
 >
-> ACD-1.0 states three independent routes intended to support the same permission:
+> It is both, and the licence is on the page in its own words. ACD-1.4 Section 4.1: "The Dedicator
+> grants You a worldwide, royalty-free, non-exclusive, irrevocable, perpetual, sublicensable, and
+> transferable licence to exercise all Covered Rights in the Work for any purpose whatsoever."
+> Section 4.4 says that this licence is granted "independently of Section 3, and not as a fallback for
+> it: it is granted whether or not Section 3 is effective". Section 8 grants the patent licence
+> separately. Nobody has to decide whether the dedication worked before relying on the licence.
 >
-> - Section 3 surrenders the Covered Rights (Section 1.5), where surrender is possible.
-> - Section 4 grants a licence, **independently** of Section 3 and without
->   waiting for Section 3 to fail (Section 4.4). It is not a fallback that has
->   to be triggered.
-> - Section 5 states a separate covenant not to assert; the text does not make it
->   conditional on the success or failure of either of the above.
+> That matters because OSI has said a dedication by itself is not enough. The Committee's 2020
+> recommendation on the Unlicense says that a dedication, "taken alone, would not be approved as an
+> open source license", "but it also has wording commonly used for license grants"
+> ([the notice](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html)).
+> It recommended approval after the lawyers who commented, US and non-US, agreed that the text would
+> most likely be interpreted as a license. No lawyer has reviewed ACD-1.4. What it offers instead is
+> that its words do not have to be interpreted into a grant: they say "grants You" and "licence".
 >
-> Section 2.4 states that Sections 3, 4, 5 and 6 are independent of one another.
-> So whatever a given jurisdiction thinks of abandonment of copyright, there is an
-> operative licence grant on the page: Section 4.1 grants it whether or not
-> Section 3 succeeds (Section 4.4: "granted independently of Section 3"; ACD-1.4 Section 4.4 adds "not as a fallback for it"). Whether that grant is
-> enforceable on the particular facts remains a separate question. The page
-> therefore contains a licence grant for separate evaluation. That
-> independence does not itself establish the grant's validity or enforceability
-> in a jurisdiction where surrender fails, nor the enforceability of the covenant.
-> Those questions remain to be examined under that jurisdiction's law.
+> **The hardest form of the question is OSI's own.** Its FAQ says: ["To be subject to a license, a work
+> must still be in copyright."](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7) So where
+> Section 3 does take effect, what is left for Section 4 to license? For the copyright surrendered,
+> nothing: there the recipient is free because no right is held against them. The licence does its work
+> where the surrender is not effective, or is later found not to be, and the text does not ask the
+> recipient which case they are in. Several parts still have work to do there, because the surrender
+> does not touch what they are about: the patent licence (Section 8); the waiver, covenant and consent
+> as to Moral Rights, which are not Covered Rights (Section 12); the promise not to bring other claims
+> over a permitted use (Section 5.1); the promise and the authorisation as to technological measures
+> (Section 5.2); and the disclaimer and limit of liability (Sections 13 and 14). On the last, the same
+> FAQ says it does not know whether an author would be protected after a public-domain release. ACD-1.4
+> states the disclaimer whether or not a right is left; we do not say that a court would apply it to
+> someone who needs no licence. The Unlicense also puts a dedication before the words of a licence, and was approved.
+> In that review Pamela Chestek posted, with permission, the view of Till Jaeger, a German lawyer, who
+> wrote that in German law ["it is the prevailing opinion that even without such license language a
+> public domain dedication needs to be interpreted as a license without license conditions (but moral
+> rights still
+> apply)."](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L549-L551) That is
+> one lawyer, on one country, about another text.
 >
-> If the committee's view is that OSI should evaluate only the Section 4 licence
-> and disregard Sections 3 and 5, that is a reading the text can bear, and I
-> would accept it.
+> **"You can't have it both ways."** Pamela Chestek
+> [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
+> about a text that released all rights and then ended its permission when a recipient brought a patent
+> suit. ACD-1.4 has no such term: it places no condition on a recipient in respect of the Work (Section
+> 10.1), and no permission terminates under it (Section 10.4). It does stop short in places, and says
+> where: names and trademarks (Section 11.1), false statements of authorship or endorsement (Sections
+> 11.3 and 12.5), and patent claims outside Section 8. Whether that answers her is for her to say.
+>
+> If the Committee would rather read only the licence, the text allows it. Section 2.4 makes Sections 3
+> to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
+> Commons asked for the same treatment of CC0, ["requesting that the OSI evaluate the public license
+> fallback section"](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7); the FAQ
+> gives the patent clause, not that request, as the most serious concern.
 
-**なぜこう答えるか**: 「dedication は各国法で効かないことがある」は**正しい指摘**であり、否定してはならない。答えは「**§3 の成否を条件とせずに許諾を与える**と本文に書いてある」であり、これは実際にそう起草されている（§2.4 / §4.4）。独立して書くことと、法域で有効な許諾・約束が成立することは別である。§4 を別に評価するという譲歩も、その効力を先に保証するものではない。
+**なぜこう答えるか**: この問いに負けると、ほかの答えは読まれない。答えは「両方であり、許諾は許諾の語で書いてある」の 1 つに絞り、OSI が自分で書いた 2 つの文（2020 年の委員会の推薦と、いまの FAQ）を先に出す。「dedication は各国法で効かないことがある」は**正しい指摘**なので否定しない。独立して書くことと、法域で有効な許諾が成立することは別で、§4 だけを評価するという読みも、その効力を先に保証しない。
+
+**2026-12-25 訂正（この答えの英文）**: 旧文は (1) *"ACD-1.0 states three independent routes"* と始まり、出す版 1.4 の語を 1 か所の括弧にだけ置いていた。(2) OSI 自身がこの問いに書いた文を 1 つも挙げていなかった —— 委員会の推薦の *taken alone* と Chestek 氏の問いは、ほかの冊（[`submission-reference.md`](ACD-1.0.submission-reference.md) §1・反論の地図 O10・O37）に在って、最初に開かれるこの答えに無かった。FAQ の *must still be in copyright* は写しにだけ在り、どの冊も引いていなかった（反論の地図 O36 は同じ FAQ の別の文を引く）。(3) *"I would accept it"* は、AI が書いた steward の約束だった（議題 30）。本文がその読みを許すという事実の文へ替えた。
+
+**逆側**:
+
+- **効いた所では、許諾の対象が無い。** 上の英文はこれを自分から認める。FAQ の同じ段は、公有は許諾でないので OSI の審査を通りようがないと述べる。§3 が効く法域だけを見る審査者には、1.4 は「許諾の対象が残らない文書」に見える。Unlicense の承認は同じ形が通った記録だが、委員会の推薦がこの点を論じたかは確かめていない。
+- **免責は文に残るが、公有になった作品の受け手を縛るかは別の問いである。** 許諾が要らない人に、許諾の文書の免責が効くかを、我々は確かめていない。FAQ が「分からない」と書くのと同じ点で、1.4 がそれを埋めたとは言えない（議題 180・ドシエ）。
+- **Jaeger 氏の見解は 1 国・1 人のもので、Unlicense について書かれている。** 氏は ACD を読んでいない。人格権は残る、とも書いている（採掘）。
+- **Unlicense との差は不利な側にもある。** あちらは広く使われた後の legacy の申請で、法律家の意見が付き、推薦は Special Purpose の分類だった（`submission-reference.md` §1 の 4 つの差）。1.4 はどれも借りられない。
+- **Chestek 氏の問いは条件だけの話ではない。** 並べて書くこと自体への問いで、条件が無いことは半分の答えである。§12.5 は受け手への条件ではないが、Dedicator の利益を実際に残す（[`comparison.md`](ACD-1.0.comparison.md) §1.7）。
+- **CC0 の前例は、許諾の部分だけを見てもらっても合意に至らなかった前例でもある。** FAQ が最も重い懸念と書くのは §4(a) の特許の除外で、ほかの懸念が無かったとは書いていない。
+- FAQ は承認済みのライセンスを勧める（*"rather than try to waive copyright altogether"*・O36）。§3 はその勧めに反する側に在る。
+
+**出す版を 1.7 か 1.8 へ替える日**: 条番号と語を当て直す。1.5 と 1.6 では §3 → §2.1、§4 → §2.2、§5 → §2.5、§8 → §2.3 に当たる（`CLAUSE-MAP-1.4-1.5.tsv`）。
 
 **2026-11-28 に足した**: 献呈に法定の手続がない法域が、2026-11-28 の調査（別の AI「Muse」の PR 4324）でさらに 3 つ増えた。英国・中国・韓国である。いずれでも、§3 の成否を条件とせず §4・§5 の道を本文に置くという構造は同じである。それぞれの法域で許諾・約束が有効に成立するかは別の確認を要し、以下で「独立」「置く」と述べるのはその構造の説明であって、各法域での成立や法的効力を確認済みという意味ではない。
 
@@ -190,7 +230,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 - **中国**: 著作権の放棄を認める法定の手続はない（Greenleaf & Li, *China's Copyright Public Domain: A Comparison with Australia* (2017) 27(3) AIPJ 147, §2.6——ただし事実上生じうるとされる。Muse の PR 4324 が引く論文で、我々は読んでいない）。§4・§5 は本文上 §3 から独立だが、この法域で実際に効くかを確認したものではない。
 - **韓国（2026-11-30 訂正）**: 49 条は、相続人のない**著作財産権者**の死亡、または著作財産権者である法人・団体の解散により、その権利が民法等の規定に従って国家に帰属する場合の消滅を定める（条文が列挙するのはこの 2 号）。旧説明は主体を「著作者」に狭め、39 条 (1) の保護期間（著作者の生存中と死後 70 年）の満了による消滅を落としていた。48 条 (3) は共同著作物の著作財産権者が自分の持分を放棄できると定めるが、放棄した持分は他の著作財産権者に持分の比率で配分される —— 共有者間の放棄であって公衆への献呈ではなく、献呈の有効性の根拠とまでは読めない（`rounds/2026-11-30-kr-extinction-abandonment-scope-snapshot.txt`・韓国語の片で、バイト単位の写しではない）。一方的な表示による放棄の経路は条文にない。135 条の「寄贈」（財産権等の権利者はその権利を文化体育観光部長官に寄贈できる）は別経路で、相手が長官で指定団体の管理が入るため、公衆への献呈の代替にはならない。さらに 135 条 (3) は、指定団体が寄贈された著作物等を営利目的で、または権利者の意思に反して利用してはならないと定める（Korea Copyright Commission の英訳・公式の本文ではない・`rounds/2026-11-30-kr-copyright-act-135-donation-snapshot.txt`）。寄贈が ACD の無償・無条件の献呈とは別物であることは、(3) の限定からも分かる。§4・§5 の本文上の独立性だけから、この法域での効力を保証することはできない。
 
-取得の範囲も区別する——従来の 49 条の説明は、Muse の PR 4324 が読んだという 2017 年版の英訳（WIPO Lex）に依存していた。また PR 4746 には Act No. 21336 of February 10, 2026（2026-08-11 施行）の WIPO Lex KR348 を現行法として参照した記録があったが、我々はその資料を読んでいなかった。今回は 2026-11-30 に韓国国家法令情報センターで、**2026-10-29 施行の法律第 21595 号（2026-04-28）**の 39 条 (1)・48 条 (3)・49 条を韓国語で確認した（search_service 経由の片で、バイト単位の写しではない）。39 条・48 条は条文頁を直接取得し、49 条は公式頁の検索索引本文を読んだ。上の日本語はその要約で、公式訳ではない。135 条の根拠は引き続き 2026-11-30 に読んだ Korea Copyright Commission の英訳（訳の時点の記載は無い）で、今回の原文確認の対象には含めていない。中国の根拠は上記の 2017 年の論文で（我々は読んでいない）、根拠法は 2010 年改正の著作権法である。韓国で一方的な公衆への放棄の表示を裁判所がどう扱うか、判例は未確認である。1.5 草案では §3→§2.1、§4→§2.2、§5→§2.5 に当たる。
+取得の範囲も区別する——従来の 49 条の説明は、Muse の PR 4324 が読んだという 2017 年版の英訳（WIPO Lex）に依存していた。また PR 4746 には Act No. 21336 of February 10, 2026（2026-08-11 施行）の WIPO Lex KR348 を現行法として参照した記録があったが、我々はその資料を読んでいなかった。今回は 2026-11-30 に韓国国家法令情報センターで、**2026-10-29 施行の法律第 21595 号（2026-04-28）**の 39 条 (1)・48 条 (3)・49 条を韓国語で確認した（search_service 経由の片で、バイト単位の写しではない）。39 条・48 条は条文頁を直接取得し、49 条は公式頁の検索索引本文を読んだ。上の日本語はその要約で、公式訳ではない。135 条の根拠は引き続き 2026-11-30 に読んだ Korea Copyright Commission の英訳（訳の時点の記載は無い）で、今回の原文確認の対象には含めていない。中国の根拠は上記の 2017 年の論文で（我々は読んでいない）、根拠法は 2010 年改正の著作権法である。韓国で一方的な公衆への放棄の表示を裁判所がどう扱うか、判例は未確認である。1.5 と 1.6 では §3→§2.1、§4→§2.2、§5→§2.5 に当たる。
 
 ---
 

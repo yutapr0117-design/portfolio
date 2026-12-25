@@ -1,0 +1,130 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z).
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+        The set is every id that json/licenses.json marks "isOsiApproved" at that commit: 154 ids. 13 of them are the old
+        names (GPL-3.0, wxWindows and so on) and have no file under text/; their current names are in the set. 141 texts.
+Retrieved: 2026-12-25 by 5c09fc, with `gh api` (raw content, ?ref=<commit>), between 06:57:50 and 06:58:45 UTC.
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored, curly quotes
+        read as straight), not by a model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. ACD-1.5, ACD-1.6 and the 1.7 draft say in words that a company which succeeds the Dedicator does not
+license the patents it holds of its own (Sections 1.3 and 7.2(a); case against #362; errata E112). The question is what
+the approved texts say about the same company. Three words were looked for in every text that has the word "patent"
+(82 of the 141): words that keep such patents out, words that define the licensing party as a group of companies under
+one control, and words that bind successors or transferees.
+
+COUNTS (82 texts):
+- words that name the case and keep out the own patents of a company that absorbs or buys the licensor: 0
+- the licence limited to patents the contributor owned when it submitted the contribution, which leaves such patents out
+  as a result: 1 (OLFL-1.3)
+- the licensing party defined as the acting entity and every entity that controls it, is controlled by it, or is under
+  the same control: 4 (Apache-2.0, ECL-2.0, MulanPSL-2.0, Nokia). ECL-2.0 also limits what employed individuals' contributions license.
+- the recipient ("You"), defined in the same way as a group, who licenses patents for its own modifications: 6
+  (APSL-1.0, APSL-1.1, APSL-1.2, APSL-2.0, RPSL-1.0, Watcom-1.0)
+- patents the licensing party acquires, or becomes able to license, after the grant, reached in words: 33
+  (AGPL-3.0-only, AGPL-3.0-or-later, APL-1.0, APSL-1.0, APSL-1.1, APSL-1.2, APSL-2.0, BSD-2-Clause-Patent, BlueOak-1.0.0, CDDL-1.0, CDDL-1.1, CECILL-2.1, CPAL-1.0, CUA-OPL-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MPL-1.0, MPL-1.1, MPL-2.0-no-copyleft-exception, MPL-2.0, Motosoto, MulanPSL-2.0, Nokia, OSET-PL-2.1, RPL-1.1, RPL-1.5, RPSL-1.0, RSCPL, SISSL, SPL-1.0, Watcom-1.0)
+- successors and assigns of the licensing party bound in words: 1 (Frameworx-1.0); a promise to have the transferees of its patents take on its undertaking: 1 (CECILL-2.1)
+- "entity transaction", the recipient's side of a merger (who takes the licences): 6 (AGPL-3.0-only, AGPL-3.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later)
+A second reader (94cc3c) ran other patterns over the same bytes on 2026-12-25 and found OLFL-1.3, Nokia and the six.
+The counts are of words. They are not a reading of what each clause does, and a phrase outside the patterns is missed.
+
+----- begin verbatim: Apache-2.0, line 13 (Section 1, "Legal Entity") -----
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+----- end verbatim -----
+
+----- begin verbatim: Apache-2.0, line 27 (Section 1, "Contributor") -----
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+----- end verbatim -----
+
+----- begin verbatim: ECL-2.0, line 16 (Section 1, "Legal Entity") -----
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+----- end verbatim -----
+
+----- begin verbatim: ECL-2.0, line 38 (Section 3, the patent licence and its limit for employed individuals) -----
+Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed. Any patent license granted hereby with respect to contributions by an individual employed by an institution or organization is limited to patent claims where the individual that is the author of the Work is also the inventor of the patent claims licensed, and where the organization or institution has the right to grant such license under applicable grant and research funding agreements. No other express or implied licenses are granted.
+----- end verbatim -----
+
+----- begin verbatim: MulanPSL-2.0, line 84 ("Legal Entity") -----
+Legal Entity means the entity making a Contribution and all its Affiliates.
+----- end verbatim -----
+
+----- begin verbatim: MulanPSL-2.0, line 86 ("Affiliates") -----
+Affiliates means entities that control, are controlled by, or are under common control with the acting entity under this License, ‘control’ means direct or indirect ownership of at least fifty percent (50%) of the voting power, capital or other securities of controlled or commonly controlled entity.
+----- end verbatim -----
+
+----- begin verbatim: MulanPSL-2.0, line 94 (the patent licence) -----
+Subject to the terms and conditions of this License, each Contributor hereby grants to you a perpetual, worldwide, royalty-free, non-exclusive, irrevocable (except for revocation under this Section) patent license to make, have made, use, offer for sale, sell, import or otherwise transfer its Contribution, where such patent license is only limited to the patent claims owned or controlled by such Contributor now or in future which will be necessarily infringed by its Contribution alone, or by combination of the Contribution with the Software to which the Contribution was contributed. The patent license shall not apply to any modification of the Contribution, and any other combination which includes the Contribution. If you or your Affiliates directly or indirectly institute patent litigation (including a cross claim or counterclaim in a litigation) or other patent enforcement activities against any individual or entity by alleging that the Software or any Contribution in it infringes patents, then any patent license granted to you under this License for the Software shall terminate as of the date such litigation or activity is filed or taken.
+----- end verbatim -----
+
+----- begin verbatim: MPL-2.0, lines 44-48 (Section 1.9, "Licensable") -----
+1.9. "Licensable"
+    means having the right to grant, to the maximum extent possible,
+    whether at the time of the initial grant or subsequently, any and
+    all of the rights conveyed by this License.
+
+----- end verbatim -----
+
+----- begin verbatim: CECILL-2.1, lines 185-192 (the paragraph on patents) -----
+Besides, if the Licensor owns or comes to own one or more patents
+protecting all or part of the functions of the Software or of its
+components, the Licensor undertakes not to enforce the rights granted by
+these patents against successive Licensees using, exploiting or
+modifying the Software. If these patents are transferred, the Licensor
+undertakes to have the transferees subscribe to the obligations set
+forth in this paragraph.
+
+----- end verbatim -----
+
+----- begin verbatim: Frameworx-1.0, line 65 (Section 7, last sentence but one) -----
+7. License Violation. The License, and all of your rights thereunder, shall be deemed automatically terminated and void as of any Downstream Distribution directly or indirectly made or facilitated by You that violates the provisions of this License Agreement, provided, however, that this License Agreement shall survive any such termination in order to remedy the effects of such violation. This License Agreement shall be binding on the legal successors and assigns of the parties hereto.
+----- end verbatim -----
+
+----- begin verbatim: OLFL-1.3, lines 103-122 (Section 3, the patent licence, in part) -----
+patent license in all rights deriving from the patents, owned and licensable by
+the Contributor at the time of the submission of the Contribution, to
+
+- produce,
+- have produced,
+- use,
+- offer for sale,
+- sell,
+- import and otherwise transfer
+
+the Subject Matter of the License.
+
+However, said patent license shall cover only those rights deriving from the
+patents of the respective Contributors which are indispensable in order not to
+infringe that patent and only to the extent that the use of the Contributor’s
+respective Contributions, whether alone or in combination with other
+Contributions of the Contributors or any third parties together with the Subject
+Matter of the License for which these Contributions were submitted, would
+otherwise infringe that patent. The grant of license shall not include rights
+deriving from the patents which may in future become necessary for their lawful
+----- end verbatim -----
+
+----- begin verbatim: Nokia, lines 7-13 (Section 1, "Affiliates") -----
+"Affiliates" of a party shall mean an entity
+
+     a) which is directly or indirectly controlling such party;
+
+     b) which is under the same direct or indirect ownership or control as such party; or
+
+     c) which is directly or indirectly owned or controlled by such party.
+----- end verbatim -----
+
+----- begin verbatim: Nokia, line 29 (Section 1, "Nokia") -----
+"Nokia" shall mean Nokia Corporation and its Affiliates.
+----- end verbatim -----
+
+----- begin verbatim: Nokia, lines 54-58 (Section 2.1) -----
+     Subject to the terms of this License, Nokia hereby grants You a world-wide, royalty-free, non-exclusive license, subject to third party intellectual property claims:
+
+     a) under copyrights Licensable by Nokia to use, reproduce, modify, display, perform, sublicense and distribute the Original Software (or portions thereof) with or without Modifications, and/or as part of a Larger Work;
+
+     b) and under Patents Claims necessarily infringed by the making, using or selling of Original Software, to make, have made, use, practice, sell, and offer for sale, and/or otherwise dispose of the Original Software (or portions thereof).
+----- end verbatim -----
+
+----- begin verbatim: APSL-2.0, line 48 (Section 3, the opening words of the recipient's grant) -----
+3. Your Grants.  In consideration of, and as a condition to, the licenses granted to You under this License, You hereby grant to any person or entity receiving or distributing Covered Code under this License a non-exclusive, royalty-free, perpetual, irrevocable license, under Your Applicable Patent Rights and other intellectual property rights (other than patent) owned or controlled by You, to use, reproduce, display, perform, modify, sublicense, distribute and Externally Deploy Your Modifications of the same scope and extent as Apple's licenses under Sections 2.1 and 2.2 above.
+----- end verbatim -----
