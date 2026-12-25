@@ -110,6 +110,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 1.6 草案の試作の 5 冊目（§185 から・議題 116 —— 同じ効果のまま短くする） | [`ACD-1.6-FIFTH-CLARITY-TRIAL.md`](ACD-1.6-FIFTH-CLARITY-TRIAL.md) —— 4 冊目は議題 115 で閉じた |
 | 1.6 草案の試作の 6 冊目（§221 から・議題 123 —— Codex の詰め） | [`ACD-1.6-SIXTH-CLARITY-TRIAL.md`](ACD-1.6-SIXTH-CLARITY-TRIAL.md) —— 5 冊目が予算の手前に来たので分けた |
 | 1.6 草案の試作の 7 冊目（§262 から・議題 129 —— Codex の追試 14 本と比較案 1 本・採否は 1.7 へ） | [`ACD-1.6-SEVENTH-CLARITY-TRIAL.md`](ACD-1.6-SEVENTH-CLARITY-TRIAL.md) —— 14 本の PR が 6 冊目の同じ所へ入って衝突し、JSON の形で道具が読めなかったので、本文が冊の形へ写した |
+| 1.7 草案の試作の 1 冊目（§292 から・議題 141 の材料 —— 7 冊目と Codex の直しの形・LH-139） | [`ACD-1.7-FIRST-CLARITY-TRIAL.md`](ACD-1.7-FIRST-CLARITY-TRIAL.md) |
 | Codex の 1.6・1.7 向けの issue 33 本の問いと移した先（議題 135 —— 閉じる前に題と本文を 1 issue 1 行で写した・採否は 1.7） | [`ACD-1.6-CODEX-ISSUES.md`](ACD-1.6-CODEX-ISSUES.md) —— 7 冊目が 800 行に近いので別の冊にした |
 | Codex の「ACD 1.7 審査検証」102 本の事例と異論表への照らし（議題 140 —— 札の木を入れず、事例と Reviewer note を 1 PR 1 行で写した・答えの足しは 1.7） | [`ACD-1.6-CODEX-REVIEW-TRIAGE.md`](ACD-1.6-CODEX-REVIEW-TRIAGE.md) |
 | OSI 承認済み 141 本の否認と責任の限りが誰を守るか（議題 128 の条件 (c)・長い側 62 本で配る者などを名指す 39・2026-12-17） | [`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`](APPROVED-LICENCES-DISCLAIMER-PARTIES.md) |
@@ -119,6 +120,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「政策で残す・語で閉じない行はどこか」（2026-12-13） | [`ACD-1.6-LEGAL-HOLES-REMAINING.md`](ACD-1.6-LEGAL-HOLES-REMAINING.md) —— 状態が「残る」の行だけ（本冊が byte の advisory を越え、その大半が残る行だったので移した） |
 | 「LH-141 からの残る行はどこか」（2026-12-23） | [`ACD-1.6-LEGAL-HOLES-REMAINING-2.md`](ACD-1.6-LEGAL-HOLES-REMAINING-2.md) —— 状態が「残る」の行のうち LH-141 から（1 冊目が byte の advisory の手前に来たので、新しい行をここに置く・議題 147・行は動かしていない） |
 | 「1.6 草案が残した隙の一覧を英語で読みたい」（2026-12-15・議題 115 の A） | [`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md) —— 台帳の残る行を 1 行ずつ英語で（語数の上限で閉じない・決定で残す・各法の層）。確定の日の開示の一覧の下書きで、LH の番号で台帳と 1 対 1（Check 510）。法律家は読んでいない |
+| 「1.7 草案が残す隙の一覧を英語で読みたい」（開く日に 1.6 の一覧を写した・議題 142 (b)） | [`ACD-1.7.known-limits.md`](ACD-1.7.known-limits.md) —— 1.7 の作業場の版の開示の一覧。台帳（1.6 の冊を名を変えずに引き継ぐ・冊の一覧は CHANGELIST の冒頭）の残る行と LH の番号で 1 対 1（Check 510）。法律家は読んでいない |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
 | 1.6 で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6.clause-reference.md`](ACD-1.6.clause-reference.md) |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |

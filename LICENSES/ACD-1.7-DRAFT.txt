@@ -25,8 +25,23 @@ ACD-1.7 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   The list of changes from ACD-1.6, one entry per change with its word count,
   is in LICENSES/CHANGES-ACD-1.7.txt.
 
-  Still open in this draft: E6, E10, E94, and E106 (ii) (the reasons are in
-  LICENSES/ACD-1.6-CHANGELIST.md).
+  Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
+  LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or
+  entrusted to a collective management organisation before applying this
+  Dedication stays with that organisation -- Section 2.5(a) requires the
+  Dedicator to identify it and waives direct collection so far as the Dedicator
+  can; the draft deliberately leaves that organisation's right in place,
+  because it is not the Dedicator's to give). Still open as to the list of
+  changes that was read at the gate of ACD-1.6 (kept as it was read in
+  LICENSES/ACD-1.6-CHANGELIST-APPENDIX.md), not as to the text: E109, E110,
+  and E111 -- two items that describe one change in opposite terms, earlier
+  items left standing after a later item corrected them, and four items that
+  misstate the text.
+  The list of changes for this draft is written anew, clause by clause.
+
+  E108 (whether a person who has a right only under a licence holds it),
+  recorded after the text of ACD-1.6 was settled, is closed by that text
+  (Sections 2.1 and 2.2).
 
 --------------------------------------------------------------------------------
 
