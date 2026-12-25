@@ -177,8 +177,9 @@ def current(v: str, gate_text: str) -> dict[str, str]:
     changes = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
     # 一覧は案内の行が名指す冊を元の位置へ戻した文で数える (2026-12-09・機械層): 議題 93 で第 1 部 (FROM-<直前の確定版>) を別の冊へ
     #   移してから、生の file の sha は分けた冊の編集を拾わず、印が「一覧は動いていない」と言えた。案内の行の無い一覧 (1.5 まで) は同じ sha
-    from _lib_draft_counts import merge_from_lists
-    return {"body": body_sha(draft), "changes": _sha(merge_from_lists(changes)) if changes.exists() else "",
+    # 比べる相手の違う冊は差し込まない (gate_list・2026-12-25)。読み手に渡す文と同じ関数で数える
+    from _lib_draft_counts import gate_list
+    return {"body": body_sha(draft), "changes": _sha(gate_list(changes)) if changes.exists() else "",
             "text": _sha(_block(gate_text, "GATE-TEXT") or ""), "prompt": _sha(_block(gate_text, "GATE-PROMPT") or "")}
 
 
