@@ -1,0 +1,26 @@
+{
+  "id": "DP17-050",
+  "section": "5.1",
+  "title": "追加制限の主体を配布仲介者と区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      334,
+      338
+    ],
+    "phrase": "The Dedicator covenants that it will not,"
+  },
+  "trial": {
+    "lines": [
+      294,
+      298
+    ],
+    "phrase": "The Dedicator covenants not to impose,"
+  },
+  "counterexample": "The distributor covenants not to impose,",
+  "clause_word_delta": -3,
+  "read_with": "4.3",
+  "scenario": "同じ配布制限を、D自身が課す場合と、独立した販売会社が自分の追加物だけに課す場合を分ける。",
+  "review": "約束の主語が献呈者か、すべての流通業者か。下流の別条件に関する§4.3との緊張を確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
