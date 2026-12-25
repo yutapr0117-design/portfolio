@@ -1,0 +1,38 @@
+{
+ "K17": {
+  "sets": 2000,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "ff6390d9396718b0050adafeb0f4f2f15ad232ceb119bfe7057eca04103ca8b0"
+ },
+ "QC17": {
+  "sets": 2300,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "526de71322b8bdf9405d29a0c62add167c93cd5271297119774ca9559c3dff42"
+ },
+ "CLX17": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "1793229441dde2b2a4687558a53d929e868859c2b7a6855ec63abf9fd60e2d7e"
+ },
+ "RDX17": {
+  "sets": 2000,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "trial.patch"
+  ],
+  "digest": "28e7cb81a55a67b1edf4f9c78da1a52812cea196391750fc16866bff1ae6bc47"
+ }
+}
