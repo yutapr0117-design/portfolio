@@ -1,0 +1,26 @@
+{
+  "id": "DP17-100",
+  "section": "10.2",
+  "title": "大文字と小文字の同一視を識別子に限る",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "The identifiers named in Section 10.1 match without regard to case."
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "Section 10.1 identifiers match regardless of case."
+  },
+  "counterexample": "Section 10.1 notices match regardless of case.",
+  "clause_word_delta": -9,
+  "read_with": "10.1",
+  "scenario": "短い識別子の大文字と小文字を変える例と、通知内の大文字小文字を区別する対象パスを変える例を比べる。",
+  "review": "大文字小文字の通則が識別子を対象とすることを維持し、対象パスの同一性まで決めない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
