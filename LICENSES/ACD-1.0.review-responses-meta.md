@@ -75,26 +75,52 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 OSI のリストは法的な場だが、AI 学習に対する価値判断は 2023 年以降この種の議論に必ず混ざる。
 
-> **English:**
+> **English (reference material; the owner answers in their own words):**
 >
-> This instrument makes a choice for one work — mine — and it does not argue that
-> anyone else should make the same choice. Section 6.2 is careful on this
-> point: it states the Dedicator's own position and does not purport to defeat a
-> reservation made by another rightsholder, and Section 6.3 withdraws a reservation only
-> "to the fullest extent the Dedicator is able". I have no interest in an instrument that weakens other people's
-> ability to say no.
+> For a licence on this list, the choice is less whether to allow machine learning than whether to say
+> so. OSD 6 says that a licence ["must not restrict anyone from making use of the program in a specific
+> field of endeavor"](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L44). On 2026-12-21 a
+> submission that offered one of its two sets of terms to everyone except a named AI company and
+> certain uses of its model was answered in one line by Pamela Chestek: ["Cannot be approved because it
+> violates OSD 5, no discrimination against any person or groups of
+> persons."](rounds/2026-12-license-review-mitncr-1-0-osd5-withdrawn-observed.txt#L136-L137) The
+> submitter withdrew it. So an author who wants to refuse training altogether is, on our reading,
+> outside what OSI approves. Conditions such as a notice may still apply to training or to outputs;
+> that is disputed, and ACD-1.4 has no such condition.
 >
-> The choice itself is not primarily about generosity. The project this applies
-> to is an experiment in whether a body of work can be made legible to automated
-> readers; a reservation would defeat its purpose. That is a narrow reason, and
-> it does not generalise.
+> What ACD-1.4 adds is that it says it, for the Dedicator's own rights only. Section 6.2 makes no
+> Reservation in respect of the Work, and "does not purport to defeat a Reservation made by another
+> rightsholder". Section 2.7 reaches only rights the Dedicator holds. Nobody's work comes under ACD
+> because someone else chose it.
 >
-> If the view is that OSI should not approve any instrument that speaks about
-> machine learning at all, that is a coherent position and I would want it stated
-> plainly, because it disposes of Section 6 regardless of how Section 6 is
-> drafted.
+> **The strongest objection is not about generosity.** In the OpenMDW review Pamela Chestek wrote that
+> the submission was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
+> their opposition is unreasonable, when many, many strongly disagree with that
+> position"](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L110-L112).
+> She was writing about a licence that ends when the recipient sues for copyright infringement. In
+> ACD-1.4 no permission ends for any reason (Section 10.4), so a person who uses the Work can bring
+> whatever claim they have over training on their own work and lose nothing here. The text does not say
+> whether training needs permission.
+>
+> Two things do reach other people, and they should be told. A contributor's material goes in on the
+> same terms unless they state otherwise when they submit it (Section 2.6). And what has been given
+> cannot be withdrawn if the author's view changes (Section 2.2). Someone who objects to training
+> should not apply ACD to their work.
+>
+> The text was drafted by an AI model whose maker trains models, and Sections 6, 6.4 and 8.4 favour
+> those who do. Please read those Sections with that in mind.
 
-**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。**「自分の 1 作品についての選択であって主張ではない」「他者の留保を打ち消すとは言わない（§6.2 は Dedicator 自身の立場を述べ、§6.3 は Dedicator にできる限りで撤回する）」**という**射程の狭さ**で答えるのが唯一終わる道である。最後の一文は、議論が価値判断に流れたときに**論点を可決可能な形に戻す**ための問い返しである。
+**なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。答えは 3 つの事実に絞る —— この審査に来るライセンスはもともと利用の分野を締め出せない、ACD が言うのは Dedicator 自身の権利についてだけである、他人に及ぶ所（寄稿と撤回できないこと）は先に言う。
+
+**2026-12-25 訂正（この答えの英文）**: (1) 旧文は *"This instrument makes a choice for one work — mine"* と始まり、射程の狭さを理由にしていた。ACD は誰でも自分の作品に当てられる本文なので、これは適用の話で、審査される本文の話ではない。(2) *"I have no interest in an instrument that weakens other people's ability to say no"* と *"I would want it stated plainly"* は、AI の書いた一人称で steward の動機を述べていた（議題 30）。外した。(3) 決める側がこの主題で実際に書いた文を 1 つも挙げていなかった。Chestek 氏の 2 つの文を足した。(4) 寄稿者に及ぶことと、撤回できないことに触れていなかった。
+
+**逆側**:
+
+- **OSD 5 の 1 行は、名指しの除外への答えである。** 提出は OSD 5 に当たることを片方の条件について自分で認めていて、学習を分野として一律に断る条に OSD 6 を当てた決定は、我々は見つけていない（`rounds/` の写しの語の検索・2026-12-25）。「断れない」は OSD 6 の文からの我々の読みである。
+- **同じスレッドに、逆の向きの意見が在る。** ModelGo の提出者の Moming Duan 氏は翌日、その会社の振る舞いには [*"it deserves pushback from the AI community"*](rounds/2026-12-license-review-mitncr-1-0-duan-piana-formal-withdrawal-observed.txt#L40) と書いた。起草したモデルの会社がその会社なので、ACD の §6 はこの対立の片側に置かれて読まれうる（[`against-2.md`](ACD-1.0.against-2.md) #319）。
+- **「どの許諾も終わらない」は Chestek 氏の心配の半分にだけ答える。** 氏は、学習に許諾が要ると決まった未来でもその条が妥当かを問うた。ACD の §6.1 はその未来でも、Dedicator の権利については許しを与えたままで、作者は後から考えを変えられない。§2.2 の代償である。
+- **名指して許すことは、許しが要ると言っているように読める**（入口 `REVIEWERS.md` の同じ行）。英文は「要るとも要らないとも書いていない」とだけ述べる。
+- 寄稿の規則は、寄稿者が ACD の通知を読んでいることに頼る。§2.6 は、別に述べなければ同じ条件に入ると定めるだけで、学習に使われることを寄稿者に知らせる義務を Dedicator に置いていない。
 
 ### Q12. steward が個人 1 名である。維持されるのか
 
