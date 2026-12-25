@@ -1,0 +1,26 @@
+{
+  "id": "DP17-071",
+  "section": "6.4",
+  "title": "個人データの許可と本人の別の権限を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      424,
+      429
+    ],
+    "phrase": "in the Dedicator's capacity as a Dedicator."
+  },
+  "trial": {
+    "lines": [
+      382,
+      387
+    ],
+    "phrase": "merely by being the Dedicator."
+  },
+  "counterexample": "even by being the Dedicator.",
+  "clause_word_delta": -5,
+  "read_with": "6.1",
+  "scenario": "Dが第三者の音声を含む作品を提供する。別に代理権を得ている場合と、Dの地位しか持たない場合を比べる。",
+  "review": "Dという地位だけでは足りないことを読み取り、別の根拠で与えられる許可まで否定していないかを確かめる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
