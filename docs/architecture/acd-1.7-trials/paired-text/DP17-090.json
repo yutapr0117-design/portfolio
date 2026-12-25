@@ -1,0 +1,26 @@
+{
+  "id": "DP17-090",
+  "section": "9.3",
+  "title": "準拠法の不指定を裁判地の不指定と区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      535,
+      536
+    ],
+    "phrase": "specifies no governing law and no forum."
+  },
+  "trial": {
+    "lines": [
+      492,
+      493
+    ],
+    "phrase": "specifies neither governing law nor forum."
+  },
+  "counterexample": "specifies neither governing law nor venue.",
+  "clause_word_delta": -2,
+  "read_with": "10.5",
+  "scenario": "同じ国の裁判所だけを指定する条項と、地理上の開催地だけを指定する条項を仮定する。",
+  "review": "forum と venue の射程が同じと仮定しない。英語優先の文から準拠法や裁判所の選択を導かず、必要なら実務家に確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
