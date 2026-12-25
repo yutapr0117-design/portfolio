@@ -34,3 +34,4 @@ canonical-ref: docs/architecture/acd-1.7-trials/INDEX-RECEIVED.md / LICENSES/ACD
 - 2026-12-24（追い）: `codex/acd17-<型>` の PR を、型ごとの波に分ける（`codex_wave`・`CODEX_KINDS`）。型が 48 に増え、1 つの波に 1,229 本をまとめていた。表に無い型は「ほかの型」に入る。doctest は 11 例。
 - 2026-12-24（追いの 2）: `--destinations <dir> <波の名の一部> …` を足した。merge されずに閉じた PR の最後のコメントを GraphQL で 40 本ずつ取り（`last-comments.json` に置く）、字の型（`DESTINATIONS`・狭い型が先）で数えた表を出す。doctest は 14 例 —— 型の順の偏り（「台帳の行に取り込んだ」が「main に入った」に数えられる）を、足した doctest が見つけた。
 - 2026-12-24（追いの 3）: `--delta <古い dir> <新しい dir>`（2 つの取得の間に増えた件を波ごとに出す —— 締めの後に来た分を冊に足す口）を足した。`CODEX_KINDS` に、12-24 の午前に出た型（AX・XR・CQ・QZ・ALT・DUO・GAPX）を足し、型の後ろに数字が直に続く名（`ax494-128`）も同じ型に入れる。doctest は 16 例。
+- 2026-12-25（機械層・議題 179 の条件 1）: `--items` が 1 件ずつの行き先・入った PR・採った組・作成した者を持つ。引き方は 5 段（自分の merge → 同じ issue か「束ねた PR」の列 → main に同じ題か記号の記録 → 閉じの最後のコメント → 引けない）。字の当てで、読んだ結果ではない。1 件ごとの表は冊に置かない（議題 157）。
