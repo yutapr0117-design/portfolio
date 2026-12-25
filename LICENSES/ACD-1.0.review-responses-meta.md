@@ -97,8 +97,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > the submission was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
 > their opposition is unreasonable, when many, many strongly disagree with that
 > position"](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L110-L112).
-> She was writing about a licence that ends when the recipient sues for copyright infringement. In
-> ACD-1.4 no permission ends for any reason (Section 10.4), so a person who uses the Work can bring
+> She was writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a person who uses the Work can bring
 > whatever claim they have over training on their own work and lose nothing here. The text does not say
 > whether training needs permission.
 >
@@ -107,7 +106,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > cannot be withdrawn if the author's view changes (Section 2.2). Someone who objects to training
 > should not apply ACD to their work.
 >
-> The text was drafted by an AI model whose maker trains models, and Sections 6, 6.4 and 8.4 favour
+> The text was drafted by an AI model whose maker trains models, and Sections 6 and 8.4 favour
 > those who do. Please read those Sections with that in mind.
 
 **なぜこう答えるか**: 価値観の議論に価値観で応じると終わらない。答えは 3 つの事実に絞る —— この審査に来るライセンスはもともと利用の分野を締め出せない、ACD が言うのは Dedicator 自身の権利についてだけである、他人に及ぶ所（寄稿と撤回できないこと）は先に言う。
@@ -116,7 +115,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **逆側**:
 
-- **OSD 5 の 1 行は、名指しの除外への答えである。** 提出は OSD 5 に当たることを片方の条件について自分で認めていて、学習を分野として一律に断る条に OSD 6 を当てた決定は、我々は見つけていない（`rounds/` の写しの語の検索・2026-12-25）。「断れない」は OSD 6 の文からの我々の読みである。
+- **OSD 5 の 1 行は、名指しの除外への答えである。** 提出は OSD 5 に当たることを片方の条件について自分で認めていて、学習を分野として一律に断る条に OSD 6 を当てた決定は、我々は見つけていない（両リストの全 512 か月・28,957 通を、学習を禁じる・断るという語の近くで引いた・採掘・2026-12-25・引いた語に無い言い方は落ちている）。「断れない」は OSD 6 の文からの我々の読みである。
 - **同じスレッドに、逆の向きの意見が在る。** ModelGo の提出者の Moming Duan 氏は翌日、その会社の振る舞いには [*"it deserves pushback from the AI community"*](rounds/2026-12-license-review-mitncr-1-0-duan-piana-formal-withdrawal-observed.txt#L40) と書いた。起草したモデルの会社がその会社なので、ACD の §6 はこの対立の片側に置かれて読まれうる（[`against-2.md`](ACD-1.0.against-2.md) #319）。
 - **「どの許諾も終わらない」は Chestek 氏の心配の半分にだけ答える。** 氏は、学習に許諾が要ると決まった未来でもその条が妥当かを問うた。ACD の §6.1 はその未来でも、Dedicator の権利については許しを与えたままで、作者は後から考えを変えられない。§2.2 の代償である。
 - **名指して許すことは、許しが要ると言っているように読める**（入口 `REVIEWERS.md` の同じ行）。英文は「要るとも要らないとも書いていない」とだけ述べる。
