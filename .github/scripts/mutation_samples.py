@@ -414,6 +414,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 346: PR ゲートの job を飛ばす条件に、5 人の branch の頭 (b4c/) を足す —— 検査なしの PR が GitHub の画面で緑に見える形"
+            " (議題 172・2026-12-25・機械層 b4c023)。飛ばしてよいのは、merge しない外の AI の個別の PR だけ",
+    "file": ROOT / ".github" / "workflows" / "architecture-validation.yml",
+    "find": "|| startsWith(github.head_ref, 'acd17/')) }}",
+    "replace": "|| startsWith(github.head_ref, 'acd17/') || startsWith(github.head_ref, 'b4c/')) }}",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
             "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
