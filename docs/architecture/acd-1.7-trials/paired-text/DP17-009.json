@@ -1,0 +1,26 @@
+{
+  "id": "DP17-009",
+  "section": "4.2",
+  "title": "コピーする行為と承諾の成立を自動的に結び付けない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "An act this Dedication permits may accept the offer."
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "An act permitted here may accept the offer."
+  },
+  "counterexample": "An act permitted here must accept the offer.",
+  "clause_word_delta": -11,
+  "read_with": "4.1",
+  "scenario": "承諾が必要だと仮定する。Rは試用で複製し、Sは承諾を明示してから同じ複製をする。",
+  "review": "許された行為が承諾になり得ることと、常に承諾を義務づけることを分ける。全員の事前手続を導入する読みに注意する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
