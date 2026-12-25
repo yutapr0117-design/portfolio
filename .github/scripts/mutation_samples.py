@@ -488,6 +488,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 507: merge の道具が、外の AI の個別の PR を断らない —— CI を回していない PR が、check の色だけで main に入りうる形"
+            " (議題 172 の条件・2026-12-25・機械層 b4c023)。command_mode_errors の codex/ の例が merge まで進んで鳴る",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": 'if info["headRefName"].startswith(INDIVIDUAL_HEADS):',
+    "replace": 'if False:',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
             "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
