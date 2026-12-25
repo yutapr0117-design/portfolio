@@ -1,0 +1,26 @@
+{
+  "id": "DP17-032",
+  "section": "1.2",
+  "title": "分離できる一部と切り離せない一部を入れ替えない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      61,
+      63
+    ],
+    "phrase": "including each separable part but excluding this Dedication's text."
+  },
+  "trial": {
+    "lines": [
+      28,
+      30
+    ],
+    "phrase": "including separable parts but excluding this Dedication's text."
+  },
+  "counterexample": "including inseparable parts but excluding this Dedication's text.",
+  "clause_word_delta": -2,
+  "read_with": "1.12",
+  "scenario": "同一アーカイブ内の独立して動く部品を一個だけ抜き出す。次に二個をまとめて取り出す。",
+  "review": "単数から複数に変えた後でも、独立の一部だけで定義を満たす読みを保つか。単複の通則を併読する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
