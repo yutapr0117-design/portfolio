@@ -92,5 +92,7 @@ canonical-ref: LICENSES/ACD-1.6.txt (この文書が説明する確定版・2026
 | E89 | §2.3 | *as made available by the Dedicator* は本文に無い。時点と対象は Work の定義（1.2・1.3）に任せる（1.5 草案で閉じた・T146） |
 | E92 | §1.5 | 定義は *"the rights of authors or performers"* で、実演家を含む（1.5 で閉じた） |
 | E93 | §1.3 | Dedicator は *"each person who applies this Dedication to the Work"*。権利を持つ範囲で、という限りは本文に無い（1.5 草案で閉じた・議題 19） |
+| E107 | §2.5 | 2.5(a) に *"does not require the Dedicator to withdraw a right from, or to act against, a collective management organisation"* と、団体・素材・権利を示す約束を足した（議題 105）。逆側: 団体の請求を消すものではなく、受け手はなお団体に支払いを求められうる |
+| E108 | §2.2 | 2.2 の末 *"As to a Covered Right the Dedicator has under a licence"* の文と、2.1 の *"Neither reaches a right the Dedicator has under a licence."* で閉じた（議題 126・130）。逆側: 上流の契約に反して再許諾できた場面の許諾は、もう渡らない |
 
 **逆側**: この表は、1.5 の逐条の行（464b の行き先・2026-12-04）を 1.6 の字に当て直したもので、errata の 1 件ごとに 1.6 の条を読み直した比べ読みではない。確かめたのは、表が引く語が 1.6 の本文に在ること（または無いこと）までである。語が在っても、欠陥が閉じているかは errata の行と台帳（`ACD-1.6-LEGAL-HOLES*.md`）が持つ。
