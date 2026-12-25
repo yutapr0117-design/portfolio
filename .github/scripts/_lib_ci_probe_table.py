@@ -109,6 +109,7 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_minutes_pages.py", "--self-test"], r"minutes-pages self-test: 13 passed / 13"),
         (["check_changes_by_clause.py", "--self-test"], r"changes-by-clause self-test: 10 passed / 10"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 16 passed / 16"),
+        (["_lib_freeze_history.py", "--self-test"], r"freeze-history self-test: 8 passed / 8"),
         (["_lib_snapshot_forms.py", "--self-test"], r"snapshot-forms self-test: 5 passed / 5"),
         (["_lib_authoring_ai.py", "--self-test"], r"authoring-ai self-test: 15 passed / 15"),
         (["bundle_trial_prs.py", "--self-test"], r"bundle-trial-prs self-test: ([1-9]\d*) passed / \1"),

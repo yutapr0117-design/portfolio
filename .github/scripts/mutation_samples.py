@@ -406,6 +406,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: LICENSE の履歴の段の条番号を、どの版でも最初の版の条に均す形へ戻す —— ACD-1.5 の撤回不能は §7.1 なのに §2.2 (許諾の条) を引く"
+            " (2026-12-25・確定の日に統合が手で直した・機械層 b4c023)。_lib_freeze_history の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_freeze_history.py",
+    "find": "groups.setdefault(clause_of[v], []).append",
+    "replace": "groups.setdefault(\"2.2\", []).append",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
             "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
