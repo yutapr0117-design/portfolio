@@ -14,14 +14,17 @@ ACD-1.7 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
     * It has had no legal review, like 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 and 1.6.
     * It has not been posted to any list.
     * It is the text of ACD-1.6 with the changes that
-      LICENSES/CHANGES-ACD-1.7.txt lists, and with its own version number and
-      the identifiers that name it.
+      LICENSES/CHANGES-ACD-1.7-FROM-1.6.txt lists, and with its own version
+      number and the identifiers that name it. LICENSES/CHANGES-ACD-1.7.txt
+      lists the differences from ACD-1.4, the version to be submitted,
+      including those that came in with ACD-1.5 and ACD-1.6.
     * Clause numbers follow ACD-1.6, not ACD-1.0. Citations to an earlier
       version must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.7-CHANGELIST.md.
 
-  The list of changes from ACD-1.6, one entry per change with its word count,
-  is in LICENSES/CHANGES-ACD-1.7.txt.
+  The changes from ACD-1.6, one entry per change with its word count, are in
+  LICENSES/CHANGES-ACD-1.7-FROM-1.6.txt, and the differences from ACD-1.4, each
+  with the direction of its effect, are in LICENSES/CHANGES-ACD-1.7.txt.
 
   Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or
