@@ -1,0 +1,26 @@
+{
+  "id": "DP17-073",
+  "section": "7.1",
+  "title": "撤回不能の対象を行為そのものに結びつける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      436,
+      439
+    ],
+    "phrase": "This Dedication is made irrevocably. The Dedicator intends others to rely on it."
+  },
+  "trial": {
+    "lines": [
+      394,
+      397
+    ],
+    "phrase": "The Dedicator irrevocably makes this Dedication intending others to rely on it."
+  },
+  "counterexample": "The Dedicator expressly makes this Dedication intending others to rely on it.",
+  "clause_word_delta": -3,
+  "read_with": "2.4",
+  "scenario": "Dが宣言した後、誰も利用を始める前に撤回を試みる。既に一人が依拠した場合も調べる。",
+  "review": "依拠を期待することと、行為自体を撤回不能とする明文を区別する。各許諾の取消不能だけでなく宣言全体を読む。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
