@@ -1,0 +1,26 @@
+{
+  "id": "DP17-014",
+  "section": "4.2",
+  "title": "技術の種類と利用規模の双方を独立に確認する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "scale, or the identity of any person, group, or technology."
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "scale, or any person's, group's or technology's identity."
+  },
+  "counterexample": "scale, or any person's, group's or company's identity.",
+  "clause_word_delta": -11,
+  "read_with": "2.2",
+  "scenario": "同一人物が同じ規模で、手元の端末とクラウド上の処理系に同じ作業をさせる。",
+  "review": "技術による区別を直接禁じる文が残るか。OSD 10の検討では技術の明示と、特定画面での操作を求めないことを別々に確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
