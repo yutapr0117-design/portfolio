@@ -1,0 +1,172 @@
+---
+file: LICENSES/ACD-1.0.comparison-families.md
+audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
+last-updated: 2026-12-25
+canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
+---
+
+# ACD-1.0 —— 遠い 4 族との比較（copyleft・AI 用途制限・source-available・データ）
+
+[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) の §2〜§5 を、2026-12-25 に無改変で移した（節番号も同じ）。なぜ族ごとに答えを分けるかはあちらの §0、最も近い無条件系との比較は §1、族をまたぐ判断基準は §6 に在る。
+
+> **この文書の "I" は誰か**: 英語の引用ブロックの一人称は、AI のモデル（Claude）が書いた想定の声で、オーナー（横井雄太）の言葉ではない。リストへ送る文でもない（B14）。**In English:** where a quoted block below says "I", an AI model wrote it as a possible line of answer. It is not the steward speaking, and it is not text to be sent to a list.
+
+## 2. Copyleft 系（GPL / AGPL / LGPL / MPL / EUPL）
+
+**これは価値観の問いである。** 「なぜ共有を要求しないのか」に技術的な答えを返すと噛み合わない。
+
+> **English:**
+>
+> I am not arguing that copyleft is wrong. I am saying it does not fit what this particular
+> work is for.
+>
+> - **GPL-2.0 / GPL-3.0** attach copyleft and source obligations when covered works are
+>   distributed or conveyed ([GPL-2.0 §§2–3](https://opensource.org/license/gpl-2.0),
+>   [GPL-3.0 §§5–6](https://opensource.org/license/gpl-3.0)). **AGPL-3.0** also addresses network
+>   use: under its section 13, a modified version that supports remote interaction must offer
+>   its remote users the corresponding source ([text](https://opensource.org/license/agpl-3.0)).
+>   ACD chooses not to impose those obligations on a recipient in respect of the Work
+>   (Section 10.1; ACD-1.4 excepts Your capacity as a Dedicator).
+>   That is a difference in terms, not proof that automated use makes compliance impossible.
+>   GPL-3.0 §0 addresses individuals and organisations as licensees; §9 requires no acceptance
+>   merely to receive or run a copy, while modification or propagation indicates acceptance.
+>   ACD-1.4 §1.6 likewise gives permission to the operator and the person or entity on whose
+>   behalf a system acts. Whether a particular trained model or output is a covered work,
+>   and which act triggers an obligation, must be assessed separately. A model's inability
+>   to perform a legal act does not establish that its operator cannot supply source.
+> - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
+>   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
+>   patent infringement claim alleging that a Contributor Version infringes — other than a
+>   declaratory judgment action, counter-claim or cross-claim — loses the section 2.1 grants
+>   of every contributor ([text](https://www.mozilla.org/en-US/MPL/2.0/)). Section 8.2 explains that the absence of retaliation
+>   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+> - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
+>   authentic, with a compatibility list for other copyleft licences. Its multilingual design
+>   is a genuinely good idea and Section 16.4 borrows the spirit — translations may circulate
+>   under the same name if identified as translations and stating that the English text prevails — but Section 15.4 keeps English authoritative rather than making
+>   every language equally binding. That chooses one authoritative text for the scope
+>   of the grants, exclusions and disclaimers. Having no recipient conditions does not
+>   make a translation dispute harmless or allow a translation to enlarge those grants.
+>
+> **What ACD-1.0 gives up by not being copyleft:** a downstream user may take the work,
+> improve it, and share nothing back. That is a real cost and I accept it. Section 4.5 says
+> so plainly — You may redistribute under terms incompatible with these.
+
+**2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
+
+**なぜこう答えるか**: copyleft 支持者に対して「条件は悪」と言うと議論が価値観の衝突になる。**「あなたの選択が誤りだとは言っていない。この作品には合わないだけだ」**と述べ、**失うもの（還元されない）を自分から認める**のが唯一噛み合う形である。EUPL の多言語設計を褒めているのは追従ではなく、§16.4 が実際にその方向を採っているからである。
+
+---
+
+## 3. AI 用途制限系（RAIL / OpenRAIL / Llama / Gemma / BigScience）
+
+**ここが最も誤読されやすい。** 近年「AI に言及するライセンス」の大半は**制限**であり、レビュアはその前提で読み始める。
+
+> **English:**
+>
+> ACD-1.0 points in the opposite direction from the RAIL family, and I want to be explicit
+> about it because the surface similarity ("a licence that talks about machine learning")
+> hides an inversion.
+>
+> - **RAIL / OpenRAIL** licences impose **use-based restrictions**: enumerated behavioural
+>   prohibitions that flow down to derivatives. Whatever their merits, they are not
+>   OSD-conformant, because OSD 6 forbids discrimination against fields of endeavour.
+> - **Llama 3.3 Community License** incorporates an acceptable-use policy (section 1.b.iv).
+>   Its section 2 tests the licensee's and its affiliates' products or services against
+>   700 million monthly active users in the calendar month preceding that version's release
+>   date, 6 December 2024. Above that threshold, the licensee must request permission from
+>   Meta, which may grant it at its sole discretion; the agreement grants no exercisable rights
+>   until Meta expressly does so. Section 1.b.ii excepts recipients of an integrated end-user
+>   product from section 2 ([versioned text](https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE)).
+>   This is a version-specific eligibility restriction, not a rolling threshold at which
+>   every later user must negotiate. It remains a material contrast with ACD's absence of
+>   a recipient-size condition.
+> - **BigScience BLOOM RAIL** likewise enumerates prohibited uses.
+>
+> ACD-1.0 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
+> threshold. Section 6.1 permits computational use **for any purpose**; Section 4.3 excludes
+> conditions on "field of use" and on "the identity, character, or purpose of the user" in
+> terms; ACD-1.4 adds "size, revenue" and "the scale of use or the number of users served", and limits Section 6.1 to the Covered Rights of the Dedicator and the patent claims Section 8 reaches. Section 6 exists to *remove* doubt about permission, not to add limits (in ACD-1.4, Section 6 also says that it operates on its own footing).
+>
+> If the committee's instinct on seeing "machine learning" in a licence is "here comes
+> another use restriction", I would rather that instinct be corrected in the first paragraph
+> than at the end of a long thread.
+
+**なぜこう答えるか**: **表面の類似（AI に言及する）が反転を隠している**。この誤読は放置すると OSD 6 の議論全体を汚染するので、§3 の OSD 逐条でも先回りしているが、族比較としても独立に置く。「その直感は正しいが、この文書には当てはまらない」と述べるのが最短。
+
+---
+
+## 4. Source-available 系（BUSL / SSPL / Elastic / PolyForm）
+
+> **English:**
+>
+> These are not comparable and I mention them only because the phrase "not a standard
+> licence" sometimes pulls them into the conversation.
+>
+> **BUSL-1.1** permits non-production use, and production use only as far as the licensor's
+> Additional Use Grant allows; each version converts to the Change License on the Change Date or
+> four years after its first public distribution under BUSL, whichever comes first
+> ([text](https://mariadb.com/bsl11/)). **SSPL** requires, once the program's functionality is
+> offered to third parties as a service, the source of every program used to provide that
+> service — management, interface, monitoring, backup, storage and hosting software included —
+> to be offered to everyone at no charge under the SSPL (section 13;
+> [text](https://www.mongodb.com/legal/licensing/server-side-public-license)). **Elastic
+> License 2.0** forbids providing the software to third parties as a hosted or managed service
+> that gives users access to any substantial set of its features or functionality
+> ([text](https://www.elastic.co/licensing/elastic-license)). **PolyForm** is a family of
+> deliberately non-open licences.
+>
+> Every one of them adds restrictions relative to a permissive licence. ACD-1.0 removes them
+> —— it has no condition in respect of the Work (Section 10.1), no termination (Section 10.4), and no
+> field-of-use limit (Section 4.3). The two directions could not be further apart, and I
+> would not want ACD-1.0 grouped with them merely because both are non-standard.
+
+**なぜこう答えるか**: 「独自ライセンス」という語が source-available 系を連想させることがある。**方向が正反対である**ことを一度言えば済むので、短く置く。
+
+---
+
+## 5. データ系（ODbL / CDLA / PDDL / CC-BY-SA）
+
+> **English:**
+>
+> The Work here is not only software (Section 1.3 includes data, metadata and audiovisual
+> material), so data licences are a fair comparison.
+>
+> - **ODbL-1.0** is share-alike for databases: a Derivative Database that is Publicly Used — and it
+>   is, if a Produced Work made from it is — must be only under ODbL, a later version similar
+>   in spirit, or a compatible licence (section 4.4). Internal use within an organisation is
+>   not public, and a Produced Work is not itself a Derivative Database (section 4.5).
+>   That distinction does not make publicly used outputs condition-free: section 4.3 requires
+>   an associated notice identifying the database source and its ODbL availability when a
+>   Produced Work is Publicly Used. Section 2.4 also leaves rights in individual contents,
+>   other than Database Rights or in contract, outside the grant
+>   ([text](https://opendatacommons.org/licenses/odbl/1-0/)). Compare both that scope and those
+>   conditions with ACD's own-rights limit (§2.7), result provision (§6.4) and absence of a
+>   notice requirement (§10.2); a Produced Work is not automatically free of every obligation.
+> - **CDLA-Permissive-2.0** is close in spirit — permissive, data-oriented. Its condition on
+>   sharing is that the text of the agreement be made available with the Data, modified or not
+>   (section 2.1), and it imposes no restriction or obligation on Results (section 3.1), which it
+>   defines to include machine learning models (section 5.4)
+>   ([text](https://cdla.dev/permissive-2-0/)). It is silent on patents and on TDM reservation.
+>   *(2026-11-30: this passage also said it was silent on machine-generated material; sections
+>   3.1 and 5.4 speak to the outcomes of computational analysis, so that was withdrawn.)* **CDLA-Sharing** adds a
+>   share-alike condition.
+> - **PDDL-1.0** is a dedication for databases, their contents, or both, as identified by the
+>   rightsholder. Its scope needs to be compared as well as its patent exclusion: the
+>   subsection headed "Rights not covered" expressly excludes computer programs used to make
+>   or operate the database, as well as patents and trademarks
+>   ([text](https://opendatacommons.org/licenses/pddl/1-0/), section 2). PDDL can therefore be a
+>   close alternative for a dataset without supplying the same instrument for its database
+>   software. ACD's Work definition includes software (§1.3); its patent grant is separate
+>   (§8). PDDL does not expressly address TDM reservation signals.
+> - **CC-BY-SA-4.0** conditions sharing on attribution (section 3(a)) and, for Adapted Material
+>   You share, on applying a Creative Commons licence with the same License Elements, this
+>   version or later, or a BY-SA Compatible License (section 3(b))
+>   ([text](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en)).
+>
+> Section 7 exists precisely because the sui generis database right is a *different* right
+> with its own vocabulary (extraction, re-utilisation). A licence that covers copyright and
+> is silent on the database right leaves a European user unsure whether systematic extraction
+> is permitted.
+
+**なぜこう答えるか**: Work がソフトウェアに限られないので、**データ族を無視すると「そこは考えていない」と見なされる**。§7 の存在理由がそのまま答えになる。

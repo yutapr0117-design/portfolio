@@ -35,7 +35,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「**1.4 と 1.6 の効果はどこで違うのか**」（門の読み 2026-12-25 の 2 席が挙げた差と仕分け・門は不合格で、印は無い） | [`ACD-1.6-EFFECT-DIFF.md`](ACD-1.6-EFFECT-DIFF.md) |
 | 確定した 1.5 の条項は何のためにあるのか・1.4 のどの条から来たか | [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) |
 | 1.4 草案に外部資料・OSAID 1.0・opensource.org のページを当てた記録（2026-10-28） | [`ACD-1.4-RESEARCH-RECORDS.md`](ACD-1.4-RESEARCH-RECORDS.md) |
-| 「既存の X で足りるのでは」 | [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) |
+| 「既存の X で足りるのでは」 | [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md)（copyleft・AI 用途制限・source-available・データの 4 族は [`ACD-1.0.comparison-families.md`](ACD-1.0.comparison-families.md)） |
 | 「この提出は実際に何を言われるのか」 | [`ACD-1.0.review-precedents.md`](ACD-1.0.review-precedents.md) —— **個別スレッドを読んで**得た、当たる指摘と当たらない指摘（§1.45〜§1.66）|
 | 「**OSI は実際に何をしたか**」 | [`ACD-1.0.review-outcomes.md`](ACD-1.0.review-outcomes.md) —— 理事会の議決とその理由 / 委員長の手続き運用 / 承認後の扱い / **決まらない場合（留め置き）**。**2026-09-27 に `review-precedents.md` から主題で分離した** ——あちらは「提出そのものの読み」|
 | 「**この条は何を言われるか**」 | [`ACD-1.0.review-doctrine.md`](ACD-1.0.review-doctrine.md) —— リスト上の法理を **ACD-1.0 の特定の条へ当てた**読み（§6.3 / OSD 5 と §10.4 / 学習のための複製と TDM / §8 と §5）。**2026-09-25 に `review-precedents.md` から主題で分離した** ——あちらは「他の提出に何が起きたか」、ここは「その法理を我々の条に当てるとどうなるか」|
