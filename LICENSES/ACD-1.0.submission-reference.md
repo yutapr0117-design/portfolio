@@ -623,47 +623,69 @@ would be false. It does not.
 now: the only one that has is the steward's own repository, until 2026-12-04, as §5 below states. Reusability and adoption are different
 properties, and the requirement here is the former.
 
-**What this property is called on these lists, and the one criterion the successor does not clear.** The
+**The published standard, in both halves, for ACD-1.4.** The first standard for new licences asks that a licence
+[*"can be used by any licensor without changing the terms or having the terms achieve a different result for a different licensor"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28).
+
+- **Without changing the terms: yes.** The table above is the evidence. Pamela Chestek, a member and former chair of the
+  Committee, applied this half to another submission on `license-review` on 2026-04-18: [*"OSI will not approve licenses where the title refers to a particular"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L90)
+  [*"person, entity or software or that have them "hard coded" into the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L91) licence. ACD-1.4's title and terms name none.
+- **Without a different result: not in every respect.** The terms are the same for every Dedicator, and none of the terms on the
+  Work names or sorts Dedicators. What they give still depends on what the Dedicator holds and on the law: a Dedicator with no
+  patents licenses none (§8.1, §8.5), and where moral rights cannot be waived the covenant and the consent do the work instead
+  (§12.1, §12.2). The Committee's 2020 recommendation to approve CAL met the patent kind of difference and did not count it
+  against the licence, but it was written before this standard existed. The quotation and its limits are in the
+  standards table of [`REVIEWERS.md`](REVIEWERS.md) and in `ACD-1.0.against.md` #129.
+
+**What this property was called on these lists, and the one point that does not come out clean.** The
 OSI's own License Proliferation Report names a category of *"Non-reusable licenses"* —
 *"licenses in this group are **specific to their authors and cannot be reused by others**. Many,
 but not all, of these licenses fall into the category of **vanity licenses**"* — a definition
 quoted on `license-discuss` by three participants independently in 2020 (Fontana, 2020-03-31;
 Smith and Rosen, 2020-04-01). On the same list in 2019, Marc Jones proposed four things a
-reusable licence should not do (2019-02-11). Measured against them:
+reusable licence should not do (2019-02-11). It is a proposal; we found no record that OSI adopted it. Measured against them:
 
-| What Jones proposed excluding | ACD-1.0 |
+| What Jones proposed excluding | ACD-1.4 |
 |---|---|
 | *"hard code a specific person/company as being the licensor and the code base being licensed"* | **Clear** — §16.3; the first grep above returns 0 and the second finds only the adopter's own notice blank in §16.1 |
-| *"hard code the licensor being in an **unreasonably privileged position**"* | **Clear in ACD-1.0, at the cost of errata E14; not clear from 1.1 on. See below** |
+| *"hard code the licensor being in an **unreasonably privileged position**"* | **Not clean: the Steward exception in §16.4 and §16.5. See below.** What runs the Dedicator's own way (§13, §14 and the last paragraph of §5.2) is in the standards table of [`REVIEWERS.md`](REVIEWERS.md) |
 | *"required significant changes or modifications to the license text to be used by others"* | **Clear** — adoption requires no edit at all |
 | *"if only the company sponsoring the license is capable of **complying**"* | §10.1 imposes no condition on a recipient in that capacity. The Dedicator’s promises in §§5 and 12 are not limited to a named company; they still call for compliance by whoever undertakes them. **Corrected 2026-11-30:** this row said no one could fail to comply, which erased those promises. This answers the identity restriction in the question; it does not prove their legal enforceability |
 
-**Why ACD-1.0 clears it, and what that costs — stated here rather than left to be found.**
-ACD-1.0's §16.4 forbids distributing a *modified text* under the name "Autonomous Commons
-Dedication" or under the identifier "ACD-1.0", and it makes **no exception for anyone**: the
-steward is bound exactly as every other distributor of the text is. No party holds a privilege
-written into the text, so the criterion is clear. **The cost is errata E14**: 1.0 protects the
-name in general but only the one identifier `ACD-1.0`, so a modified text can circulate as
-`ACD-1.1` or `ACD-2.0` as long as it avoids the name.
+**The Steward exception, stated here rather than left to be found.** ACD-1.4 §16.4 lets anyone copy the text
+verbatim and lets anyone distribute a modified text under a different name. What it closes is the name
+"Autonomous Commons Dedication" and any identifier in the `ACD-` number family, *"except by the Steward"*, and
+only for *"a new version under a version number and identifier"* that no earlier published text has borne. §16.5
+defines the Steward as whoever first published the text under its name and identifier, or the person to whom the
+role was last assigned. That is a power held by one party and written into the licence.
 
-**The successor closes E14 and thereby fails this criterion.** ACD-1.1, ACD-1.2, ACD-1.3 and ACD-1.4 (all frozen; ACD-1.4 remains the version to be submitted; from 2026-12-04 to 2026-12-25 this repository applied ACD-1.5, which rewrites ACD-1.4 in fewer words and carries the same rule; since 2026-12-25 this repository applies ACD-1.6, which keeps that rule in its Section 10.5; and the version to be submitted will be a later version, 1.7 or 1.8; until 2026-12-21, 1.6 or 1.7) protect
-the whole `ACD-N` / `ACD-N.N` family and forbid distributing a modified text under it
-*"except by the Steward"*, a role their §16.5 defines as whoever first published the text under
-that name and identifier, or a person to whom that role has been assigned. *(2026-11-01: this sentence named only "ACD-1.1 and the 1.2 draft"; 1.2 and 1.3 have since been frozen with §16.4 and §16.5 unchanged, and 1.3 is the version applied here, so the Steward exception is now in the licence this repository uses.)* *(Later on 2026-11-01: the 1.4 draft now protects any identifier that begins with "ACD-" followed by a digit, and lets the Steward distribute a modified text under the name and such an identifier "only as a new version under a version number and identifier that no earlier text has borne". *(2026-11-02: the draft now adds ", other than a draft identified as such" after "no earlier text", because a successor drafted in public under its own number could otherwise never be finalised under it; a text labelled as a draft is the one text that may share a final version's identifier.)* The privilege that remains in 1.4 is the power to issue new versions, the shape of GPL-3.0 §14 ("The Free Software Foundation may publish revised and/or new versions"); it no longer includes changing what an existing identifier denotes, which 1.1 to 1.3 did not rule out. The criterion still applies to what remains.)* That is a privilege held by one party and **written into the licence itself**. Three *(2026-11-12: the 1.4 draft has changed again since the notes above. In the 1.4 draft, the name and the identifier are tested by "contains", regardless of case ("any name that contains "Autonomous Commons Dedication"" and "any identifier that contains "ACD-", regardless of case, followed by a digit"). In the 1.4 draft, the earlier texts that block a version number are those "the Steward or a former Steward has published". In the 1.4 draft, the limit on the Steward's exception is its own sentence, "That exception reaches only a new version under a version number and identifier that no earlier text … has borne". The wording that counts is the one in `ACD-1.4.txt` §16.4; these notes describe it only as it stood on their dates.)*
-things bound it, and none of them makes it disappear. First, the successor's §16.6 places
-§16.4 and §16.5 outside the terms of the Work: they bind no recipient of a work *(2026-11-02: read literally that overstates it, since §16.4 restricts anyone who distributes a modified text, a recipient included; errata E48, and the 1.4 draft says they bind no one as to the Work)* — but Jones's
-criterion is about the text, and carries no such limit. Second, a steward is ordinary; Apache,
-Mozilla and the FSF each have one. What is unusual is writing it into the text rather than
-operating it outside, which MIT, 0BSD and the Unlicense do by naming no steward at all. Third,
-it is there for a reason that expires: an identifier family has to keep denoting fixed texts,
-and until a registry performs that function the text is the only place it can be performed.
+**Approved licences write the same kind of power into their text.** MPL-2.0 names its holder: [*"Mozilla Foundation is the license steward."*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L432)
+It adds that, except as Section 10.3 provides, [*"no one other than the license steward has the right to modify or"*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L433)
+[*"publish new versions of this License."*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L434) Section 10.3 then allows a modified version
+[*"if you rename the license and remove"*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L448) references to the steward's name. CPL-1.0 says
+[*"No one"*](rounds/1999-to-2010-license-discuss-licence-name-and-steward-assignment-observed.txt#L186) [*"other than the Agreement Steward has the right to modify this"*](rounds/1999-to-2010-license-discuss-licence-name-and-steward-assignment-observed.txt#L187)
+[*"Agreement. IBM is the initial Agreement Steward."*](rounds/1999-to-2010-license-discuss-licence-name-and-steward-assignment-observed.txt#L188) GPL-3.0 §14 says the Free Software Foundation may publish new versions.
+Against those three, ACD-1.4 names no holder. It also has no clause that offers a recipient of an existing Work a later version's terms,
+as MPL-2.0 §10.2 and the CPL do, so a new version by the Steward changes nothing about a Work already dedicated.
 
-So the honest statement is that **family-wide identifier stability and the absence of in-text
-privilege cannot both be had: ACD-1.0 has the second and pays for it with E14, and the successor
-chose the first**. A reviewer may prefer either. What would not be honest is to answer the
-point by quoting §16.6, as though the criterion had a limit it does not have — or to present the
-successor's privilege as a property of the text under review. *(Corrected 2026-09-24: this
-section had attributed 1.1's Steward exception to ACD-1.0 — `against.md` #160.)*
+**What that does not settle.**
+
+- The three were approved before the present standards were published, and we have not checked whether their reviews discussed the point.
+- Mozilla, IBM and the FSF are organisations. ACD's first Steward is one person, so the power passes on only if that person
+  assigns it, and the text does not say what happens if no one does.
+- Jones's words are about the *licensor*. The Steward is not the licensor of anyone else's Work, so on its words the criterion
+  may not reach the exception; but it does when the Steward dedicates its own work, and a reviewer may read the criterion as being
+  about the text. §16.6, which says that §16.4 and §16.5 are not terms of the Work, does not answer that wider reading, and we
+  do not offer it as if it did. McCoy Smith has read OSD 5 as reaching asymmetry of roles (`ACD-1.0.objection-map.md` O22), and
+  we have not refuted that.
+- MIT, 0BSD and the Unlicense need no steward in the text. ACD-1.0 had none either: it closed the name and the one identifier
+  `ACD-1.0` to everyone alike, and paid for it with errata E14, since a modified text could circulate as `ACD-1.1`. The exception was
+  added in 1.1 to close that, and every version since carries it (ACD-1.6 in its Section 10.5). A reviewer may prefer the other choice.
+
+*(Rewritten 2026-12-25. The table was headed ACD-1.0, a version that will not be submitted, and answered "Clear" on the second
+row, where the version to be submitted does not come out clean. The text also said that writing a steward into the licence, and not
+operating one outside it, is unusual. MPL-2.0 and CPL-1.0 show that it is not. The half of the standard about different results was
+missing. The earlier wording, with its dated notes on the 1.1 to 1.4 drafts, is in the history of this file; see also
+`ACD-1.0.against.md` #160 and #221.)*
 
 **And the label is removed by an explanation, not by the text.** On `license-review`
 (2023-01-18) Bradley M. Kuhn declined to withdraw the word from another submission in these
