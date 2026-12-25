@@ -1,6 +1,6 @@
-# packs-1225-2 —— OpenAI Codex の 11 の zip（計 23,338 組）の置き場
+# packs-1225-2 —— OpenAI Codex の 12 の zip（計 25,386 組）の置き場
 
-**作成: OpenAI Codex。** オーナーが 2026-12-25 に zip 11 本（4・4・3）で渡した、未投稿の issue・PR・差分の案である。**取り込み: Claude（5 人）** —— 並べ直しはドシエ 5c09fc、読みは 5 人（[READINGS.md](READINGS.md)・次の 4 つは [READINGS-2.md](READINGS-2.md)・後の 3 つは [READINGS-3.md](READINGS-3.md)）。**未採用の照合資料で、ライセンス本文・提出する文・法的な判断ではない。**
+**作成: OpenAI Codex。** オーナーが 2026-12-25 に zip 12 本（4・4・3・1）で渡した、未投稿の issue・PR・差分の案である。**取り込み: Claude（5 人）** —— 並べ直しはドシエ 5c09fc、読みは 5 人（[READINGS.md](READINGS.md)・次の 4 つは [READINGS-2.md](READINGS-2.md)・その次の 3 つは [READINGS-3.md](READINGS-3.md)・XR17 は [READINGS-4.md](READINGS-4.md)）。**未採用の照合資料で、ライセンス本文・提出する文・法的な判断ではない。**
 
 | 系列 | zip（sha256 の頭） | 組 | file | 読む冊 |
 | :-- | :-- | --: | --: | :-- |
@@ -15,14 +15,15 @@
 | `CL17-0001`〜`2550` | `ACD-1.7-CL17-2550-ChatGPT-Codex.zip`（`4ed3f77e1b3fd335`） | 2,550 | 7,650 | [CL17-LIST.md](CL17-LIST.md)（1.4 → 1.7 の変更の一覧 88 項）・[CL17-FIRST-31-AND-HISTORY.md](CL17-FIRST-31-AND-HISTORY.md) |
 | `FACT17-0001`〜`2042` | `ACD-1.7-FACT17-2042-OpenAI-Codex.zip`（`d2e4881f972b52d6`） | 2,042 | 6,126 | [FACT17-PRIORITY.md](FACT17-PRIORITY.md)（5 例と 42 組）・[FACT17-TOPICS.md](FACT17-TOPICS.md)（テーマ 30） |
 | `EVT17-0001`〜`2100` | `ACD-1.7-EVT17-2100.zip`（`74ffa5cbf80b6a45`） | 2,100 | 6,300 | [EVT17-EDITIONS.md](EVT17-EDITIONS.md)（変更の記録の直し 18）・[EVT17-WORDING-AND-METHOD.md](EVT17-WORDING-AND-METHOD.md)・[EVT17-OSI.md](EVT17-OSI.md) |
+| `XR17-0001`〜`2048` | `ACD17-XR17-2048.zip`（`3721737c0285a803`） | 2,048 | 6,144 | [XR17-START-AND-EDITS.md](XR17-START-AND-EDITS.md)・[XR17-LIMITS-AND-GAP.md](XR17-LIMITS-AND-GAP.md)（開示の各項への事例 52）・[XR17-OSD-CRITERIA-PROCEDURE.md](XR17-OSD-CRITERIA-PROCEDURE.md)・[XR17-THEMES.md](XR17-THEMES.md) |
 
 **番号の重なり**: 2 つの別の zip が、どちらも `RDX17-NNNN` と番号を振っていた。後の zip（2,100 組）は、ここでは `RDX17B` と呼ぶ。元の文書の中の字は `RDX17-NNNN` のままである。
 
 ## 置き方（議題 178 の形・前の `packs-1225/` との違い）
 
-23,338 組の多くは、少数の部品の組合せである。1 組 1 file では入れず、読む物を冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 3.1 MB）に持たせた。文書の型が多いので、前の置き場のように部品から文を組み直す道具は書かず、元の字をそのまま持つ。
+25,386 組の多くは、少数の部品の組合せである。1 組 1 file では入れず、読む物を冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 3.4 MB）に持たせた。文書の型が多いので、前の置き場のように部品から文を組み直す道具は書かず、元の字をそのまま持つ。
 
-**失うものは無い。** 70,014 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
+**失うものは無い。** 76,158 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
 
 ```sh
 python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --self-test            # 全部を取り出し、元の zip の指紋と照らす
@@ -58,6 +59,12 @@ python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --grep
 - FACT17-0008 から、新しい隙が 1 つ見つかった（7.2(c) が実演者の死後の保護を名指さない・台帳 LH-142・低い）。1.4 より狭くはならないので、1.7 の字は動かしていない。
 - 使う前に読む注は、冊のそれぞれの末に在る。
 
+## XR17 で照らしたこと（2026-12-25）
+
+- 5 人の読みは [READINGS-4.md](READINGS-4.md)。同梱の道具は、機械層が読んだうえで回した。1.7 の本文に入れた字は 0、変更の一覧に足す差も 0。
+- 開示の各項への事例 52 は、直した後の開示の一覧と食い違わない。旧い引用の当て直し 214 は、新しい側の句が採用の字に全部在る（機械層）。
+- 4.1 の例外の係り先（台帳 LH-98）は、F17・EVT17・XR17 の 3 つの束が同じ所を指した。同じ作成者の別の束なので、独立の 3 人とは数えない（本文）。
+
 ## 圧縮した file の中身
 
 中身は、番号の順に「issue・PR・差分」を NUL でつないだ 1 本の文字である（作成: OpenAI Codex）。
@@ -75,3 +82,4 @@ python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --grep
 | `cl17.xz` | CL17-0001〜2550 | issue.md・pr.md・change.patch | `2abb3638fe691dd363cf4d881dcc4e628b38080d4d3dcf792fe1978e43421a28` | `d159f767fa78dd82…` |
 | `fact17.xz` | FACT17-0001〜2042 | issue.md・pr.md・change.patch | `a90fd94f1ce2d7e084b9b15567ef309f2e4cc6d344e9d00b341948d44fdbd29b` | `b4baa7b434cb43ad…` |
 | `evt17.xz` | EVT17-0001〜2100 | issue.md・pr.md・change.patch | `b6e2862a96ecf49ba623bb105f2a43e4dfc6a10d62d8baeb70f4a3d4180ba237` | `47f54744e3253d2a…` |
+| `xr17.xz` | XR17-0001〜2048 | Issue.md・PR.md・change.patch | `0d97a84d56f4cf7fded79ae38d62688f46e14c5f0a07a96d36922ec2e3937863` | `7eb22a6a27d115e4…` |
