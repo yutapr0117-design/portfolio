@@ -136,6 +136,8 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
     []
     >>> problems(SAMPLE.replace("Section 7.2(a) [ACD-1.4 Section 2.8]. Heavier for the Dedicator", "Section 1.3 [ACD-1.4 Section 2.8]. Narrower for recipients"), FINAL, BASE)
     ['1.7-2: 主の条 1.3 と向き「Narrower」が 1.7-1 と同じ (1 つの項にまとめる)', '1.7-1: 指した 1.7-2 の主の条は 1.3 で、7.2(a) でない', '最終の版の条で、どの項にも「No change in effect」にも無い: 7.2']
+    >>> problems(SAMPLE.replace("Binds heirs.", "See LICENSES/ACD-1.6.known-limits.md.").replace("effect: 4.5.", "effect: 4.5; 4.5."), FINAL, BASE)
+    ['1.7-2: ほかの版の file を指す (ACD-1.6)。指すのは ACD-1.4 か、この版の冊だけ', '「No change in effect」に 4.5 が 2 度在る']
     >>> problems(SAMPLE.replace("Binds heirs.", "Compared with ACD-1.6, binds heirs."), FINAL, BASE)
     ['1.7-2: 比べる相手がほかの版 (ACD-1.6)。比べるのは ACD-1.4 だけ']
     >>> problems(SAMPLE.replace("No change in effect: 4.5.", "No change in effect: 4.6."), FINAL, BASE)
@@ -168,6 +170,9 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
         named_base |= {c.split("(")[0] for c in (old or "").split(", ") if c}
         if TURN.search(rest):
             out.append(f"{k}: 向きの語が 2 度在る (1 項に向きは 1 つ —— 項を割る)")
+        for v in re.findall(r"LICENSES/(?:CHANGES-)?ACD-(\d+\.\d+)[.-][A-Za-z]", rest):
+            if v not in (base_id, k.split("-")[0]):
+                out.append(f"{k}: ほかの版の file を指す (ACD-{v})。指すのは ACD-{base_id} か、この版の冊だけ")
         for o in OTHER.finditer(rest):
             if o[1] != base_id:
                 out.append(f"{k}: 比べる相手がほかの版 ({o[0]})。比べるのは ACD-{base_id} だけ")
@@ -184,6 +189,8 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
         out.append(f"末の表「No change in effect:」と「Removed from ACD-{base_id}:」が要る (無ければ「none」と書く)")
     same, gone = set(same or []), set(gone or [])
     named_base |= table_base(text, "No change in effect")
+    row = table(text, "No change in effect") or []
+    out += [f"「No change in effect」に {c} が 2 度在る" for c in sorted({c for c in row if row.count(c) > 1})]
     f, b = clauses(final), clauses(base)
     order = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in c.split(".")]))
     for label, extra in (("最終の版に無い条を名指す", (named_final | same) - f), (f"ACD-{base_id} に無い条を名指す", (named_base | gone) - b),
@@ -209,7 +216,9 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
 
     「=N.M」は「No change in effect」の条、「#removed」「#words」は末の「Removed」の表とその次の段 (字の消えた句) を指す:
     >>> carried("1.6-60\t=4.5,1.7-1\n1.6-61\t#words\n1.6-62\t=7.2\n", SAMPLE, ["   1.6-60. a\n   1.6-61. b\n   1.6-62. c\n"])
-    ['1.6-62: 行き先 =7.2 が「No change in effect」に無い']
+    ['1.6-61: 行き先 #words の段が一覧に無い', '1.6-62: 行き先 =7.2 が「No change in effect」に無い']
+    >>> carried("1.6-60\t1.7-1,\nother\t1.7-1\n", SAMPLE, ["   1.6-60. a\n"])  # 末のコンマ・番号でない行 (OpenAI Codex の TRACE17-0001 の誤りの例)
+    ['1.6-60: 行き先の書式が外れる (空)', '前の項の番号の形でない行: other']
 
     1 つの旧項は 1 行。2 行に分けた旧項・同じ行き先の繰り返し・空の理由・書式の外の字も挙げる (OpenAI Codex の CL17-0031 の案・2026-12-25 に採った):
     >>> carried("1.6-60\t1.7-1\n1.6-60\t1.7-2, 1.7-2\n1.6-61\tdropped:  \n1.6-62\t1.7-1, x\n", SAMPLE, ["   1.6-60. a\n   1.6-61. b\n   1.6-62. c\n"])
@@ -218,17 +227,21 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
     new, same = {k for k, _ in items(text)}, set(table(text, "No change in effect") or [])
     want = {k for t in old for k, _ in items(t)}
     have, out = set(), []
+    notes = {"#removed": r"(?m)^Removed from ACD-\d+\.\d+:", "#words": r"(?m)^ +Words of ACD-\d+\.\d+ that are gone\b"}
     for ln in rows.splitlines():
         if not ln.strip() or ln.startswith("#"):
             continue
         k, to = (x.strip() for x in ln.partition("\t")[::2])
+        if not re.fullmatch(r"\d+\.\d+-\d+", k):
+            out.append(f"前の項の番号の形でない行: {k}")
+            continue
         if k in have:
             out.append(f"{k}: 対応表に 2 行在る")
         have.add(k)
         if re.match(r"dropped:\s*\S", to):
             continue
-        dest = [x.strip() for x in to.split(",") if x.strip()]
-        if not dest or to.startswith("dropped"):
+        dest = [x.strip() for x in to.split(",")]
+        if not any(dest) or to.startswith("dropped"):
             out.append(f"{k}: 行き先も「dropped: 理由」も無い")
             continue
         if len(dest) != len(set(dest)):
@@ -240,8 +253,10 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
             elif re.fullmatch(r"=\d+\.\d+", d):
                 if d[1:] not in same:
                     out.append(f"{k}: 行き先 {d} が「No change in effect」に無い")
-            elif d not in ("#removed", "#words"):
-                out.append(f"{k}: 行き先の書式が外れる ({d})")
+            elif d not in notes:
+                out.append(f"{k}: 行き先の書式が外れる ({d or '空'})")
+            elif not re.search(notes[d], text):
+                out.append(f"{k}: 行き先 {d} の段が一覧に無い")
     order = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in re.split(r"[.-]", c)]))
     if want - have:
         out.append(f"対応表に無い前の項: {order(want - have)}")
