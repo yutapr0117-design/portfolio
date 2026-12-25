@@ -97,8 +97,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   ACD-1.5 can be read the same way: its Section 5.5(b) leaves out terms *"other than as to a copy of the Work that the service provides"*.
   So under both versions, throttle in the server and leave the line out of the terms. There is another
   reading: a term that protects the server, whatever is on it, is not in respect of the work. The words do not
-  settle which is right. If you later apply a version fixed from the 1.6 draft, a term limiting only the rate of
-  obtaining a copy is outside the promise (draft Section 5.5(b)); a ban on automated collection, or a duty to
+  settle which is right. If you later apply ACD-1.6, a term limiting only the rate of
+  obtaining a copy is outside the promise (ACD-1.6 Section 5.5(b)); a ban on automated collection, or a duty to
   register, is still inside it. This is our reading of the words (2026-12-25); no lawyer has checked it.
 - **If you also run the work as a service, your terms cannot restrict a copy of it that reaches your users.**
   In ACD-1.4, §5 leaves alone your rights in other material you make or make available, and the terms or measures
