@@ -1,0 +1,26 @@
+{
+  "id": "DP17-081",
+  "section": "7.5",
+  "title": "登録前の出願の移転を将来の請求項から判定する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      472,
+      479
+    ],
+    "phrase": "an application on which a claim that Section 2.5(b) would reach may be granted,"
+  },
+  "trial": {
+    "lines": [
+      429,
+      436
+    ],
+    "phrase": "an application on which a claim Section 2.5(b) would reach may be granted,"
+  },
+  "counterexample": "an application on which a claim Section 2.5(b) would reach must be granted,",
+  "clause_word_delta": -1,
+  "read_with": "1.7",
+  "scenario": "Dは審査中の出願を譲渡し、対象請求項が成立する可能性はあるが確実ではない。成立後の移転と比べる。",
+  "review": "成立が確実なときだけに狭まっていないか。移転時の約束と、実際の特許許諾の成立を区別する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
