@@ -481,20 +481,52 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 **なぜこう答えるか**: **Dedicator（適用者）が日本在住であること**は公開情報であり、**「日本法では公有化できないのでは」は必ず出る**。ここで曖昧に濁すと信用を失い、断定すると Q10 の懸念を裏書きする。**「立場を述べ、限界を述べ、助言を求める」**の 3 点セットが唯一の正解。
 
-### Q32. 1.0 が承認された場合、1.1 はどう扱うのか
+### Q32. ある版が承認されたら、前の版と次の版はどう扱われるのか
 
-> **English:**
+> **English (reference material; the owner answers in their own words):**
 >
-> ACD-1.0's text is fixed under its name and identifier (Section 16.4 restricts
-> distributing a modified text under them; a modified text may go out under a different
-> name); 1.0 itself has no exception for a new version under the name, which later versions give the Steward (Section 16.4 with 16.5 from 1.1), so a correction is a new version under a new identifier, and 1.0 stays exactly as approved. That is a
-> deliberate cost: it means a defect found after approval cannot be quietly
-> patched, and anyone relying on the identifier keeps getting what they were
-> shown.
+> Approval would cover one text: the version submitted. OSI's process page says that a licence ["cannot
+> be changed while it is being considered"](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) and
+> that in a family of licences ["each license must be submitted
+> separately"](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28). When the author of an approved
+> licence asked in 2013 whether shuffling a few words needed a new review, Richard Fontana's personal view
+> was that the result ["should not be characterized as an OSI-approved license, even if the revisions here
+> are justifiably considered 'merely
+> editorial'"](rounds/2013-09-license-review-miros-fontana-editorial-not-approved-observed.txt#L47-L49).
 >
-> I would expect a successor version to go through this list again rather than
-> inherit approval. I am not asking for anything that would let a later text
-> claim the approval given to this one.
+> **The other versions stay unapproved.** Seven texts are frozen. If one is approved, a notice that names
+> another should not be described as OSI-approved. That includes this repository today: it applies
+> ACD-1.6, which is not to be submitted. The permissions already given under an unapproved version do not
+> change. In ACD-1.4 the Dedicator cannot withdraw them (Section 2.2).
+>
+> **A correction after approval is a new text.** Under Section 16.4 of ACD-1.4 the Steward may publish a
+> new version only under a number and an identifier that no earlier text has borne. It starts unapproved
+> and needs its own review. The approved text stays where it was: anyone may go on copying it verbatim,
+> and nobody is moved to the new one, because ACD has no "or later" clause.
+>
+> The rule answers something that has happened. In 2023 OSI found that the approved text of Mulan PSL v2
+> and the steward's text of the same version number were dated a month apart. McCoy Smith compared the two:
+> ["Most cosmetic, some potentially
+> substantive"](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L104).
+> Section 16.4 stops the Steward from doing that under one number.
+>
+> **It has a cost, and part of it falls on the Committee.** A defect found after approval stays in the
+> approved text. It can be recorded in the public errata, but only a new version corrects it, and each new
+> version asks for another review. Seven texts in 123 days is a fair reason to ask how often. These
+> materials do not promise a number.
+
+**なぜこう答えるか**: 「版がたくさん在るが、承認するとどれが承認されるのか」は、入口の版の説明を読んだ人が次に聞くことである。答えは「出した 1 つだけ」で、そこから出る不利な帰結（このリポジトリ自身の版が承認の外に在ること、直すたびに審査が要ること）を先に言う。承認の後の誤字は meta の Q38、版の数は Q39、*or later* は Q33 が答える。
+
+**2026-12-25 訂正（この問いと英文）**: (1) 問いが「1.0 が承認された場合、1.1 はどう扱うのか」のままだった。1.0 は `license-review` に出さない版で、出す版は 1.4 である（`REVIEWERS.md`・`submission.md` §A の *Text* の行。本申請は 1.7 か 1.8 の想定・議題 136）。(2) 前の版の側（出さなかった版が承認の外に残ること）を答えていなかった。(3) *"I would expect a successor version to go through this list again"* は我々の見込みとして書かれていたが、OSI の手順の頁と決める側の発言が根拠を持つので、それを引いた。(4) AI の書いた一人称を外した（議題 30）。
+
+**ほかの根拠**: 委員長の Chestek 氏 2021-11-11 *"The OSI approves licenses one by one, not as a family."*（[`review-readings-7.md`](ACD-1.0.review-readings-7.md) §1.505・逐語の写しは `rounds/` に無い）。承認済みの版が後の版で消えるわけではないことは、Rosen 氏 2005-08-15 が自分のライセンスについて [*"Those earlier versions are still OSI approved"*](rounds/2005-08-license-discuss-de-recommendation-rosen-earlier-versions-still-approved-observed.txt#L37-L38) と書いた。
+
+**逆側**:
+
+- **いまの利用者は承認の外に置かれる。** 使っているのはこのリポジトリだけで、ACD-1.6 を適用している。出す版を承認の後に適用し直すまで、承認された版の利用は 0 件になる（B2）。適用し直しても、寄稿者が前の版で出した分は、その人が新しい版を適用しなければ前の版のままである（FAQ A13）。
+- **実質でない直しには、OSI が同じ版のまま応じた記録も在る。** Q38 の 2 通（2013・2015）である。上の Fontana 氏の文は個人の見解と断っていて、同じ会話の Villa 氏は *"roughly right"* とし、標準の本文の無い BSD・MIT の系統を例外に挙げた。「一字でも直せば必ず再審査」と言い切る根拠ではない。
+- **§16.4 が縛るのは本文の配布だけである。** OSI や SPDX の頁が、違う版の本文を同じ名で載せることは止められない（Q33 の追記・`against.md` #210）。Mulan の食い違いも、見つかったのは OSI の頁の側だった。
+- **1.7 の草案では、対応する条は 10.5(c) と 10.6、撤回できないことは 2.1・2.4・7.1 に在る。** 1.7 か 1.8 を出す日に、英文の条番号と版の数を当て直す。
 
 ---
 
