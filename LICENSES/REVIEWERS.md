@@ -231,7 +231,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-24 00:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics — a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
+**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-25 01:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics — a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`
 or to SPDX, whose October 2026 guidelines do not count use
 [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56): only the steward's
