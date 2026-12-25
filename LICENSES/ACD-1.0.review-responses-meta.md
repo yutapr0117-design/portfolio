@@ -615,7 +615,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > they hold rights. That does not move a contributor's material for them.
 >
 > **The absence avoids an objection that has been made to upgrade clauses.** In 2019 Richard Fontana
-> recalled that the main issue behind the 2008 withdrawal of EUPL 1.0 was that its upgrade clause was
+> recalled that the main issue behind the 2008 withdrawal of the submission of EUPL 1.0 was that its upgrade clause was
 > ["binding on licensees rather than an option for licensees to
 > upgrade"](rounds/2019-08-license-review-openldap-fontana-eupl-upgrade-clause-binding-observed.txt#L31-L32).
 > In the same discussion Josh Berkus wrote that a non-profit can generally be trusted to have the
