@@ -1,0 +1,26 @@
+{
+  "id": "DP17-088",
+  "section": "9.2",
+  "title": "有効にするための必要最小限と単なる便宜を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      528,
+      533
+    ],
+    "phrase": "reformed there as little as necessary for validity and enforceability"
+  },
+  "trial": {
+    "lines": [
+      485,
+      490
+    ],
+    "phrase": "reformed there only as necessary for validity and enforceability"
+  },
+  "counterexample": "reformed there only as convenient for validity and enforceability",
+  "clause_word_delta": -2,
+  "read_with": "9.1",
+  "scenario": "数語の修正と段落全体の修正がどちらも有効性を回復し、どちらも許可を狭めないと仮定する。",
+  "review": "旧文が求める最小限の修正を短縮後も選べるか。どちらも必要と読めるなら as little as を戻して比べる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
