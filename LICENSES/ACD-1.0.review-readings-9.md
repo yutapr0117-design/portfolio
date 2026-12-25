@@ -104,6 +104,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | :-- | :-- | :-- |
 | [*"It had to happen eventually... a license submission written by Claude."*](rounds/2026-12-license-review-aidl-1-0-fleming-written-by-claude-observed.txt#L33-L33) | Fleming 氏 2026-12-07（参加者） | 提出は弱点を先に述べ、採用者 0 と法律家のレビュー無しを開示し、LicenseRef の仮の識別子を書き、OSD を逐条で扱う —— ACD のドシエと同じ書き方で、それが一目で AI の文と読まれた（B14） |
 | [*"Was it drafted by the submitter, or by an AI system? You should not misrepresent the origin of this text."*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L194-L195) | Smith 氏 2026-12-07（理事・個人の資格） | 提出は *"It was drafted by the submitter"* と書いていた。出自の問いは、決める側の人が名指して問う論点になった（B14） |
+| [*"Who did the review, other than yourself?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L216-L216)（2026-12-25 に足した・issue 21554） | 同 | 提出の *"The text went through a strict internal review before submission"* への問い。ACD の提出の材料は *the five* の決定と *the project's own review* を引くが、それが AI のセッションだとは書いていなかった（B14） |
 | [*"You should not expect the OSI or members of the license review list to be the legal editors for your license drafts."*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L225-L226) | 同 | B1 の「提出は法律家の目を通す経路ではない」（Chestek 氏 2023 *"not for workshopping a license"*）と同じ向き |
 | [*"Under what intellectual property regime is a separate permission needed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L83-L83) for "training?" | 同 | 学習の明示の許し（AIDL の 3.1(d)・ACD の §6）に、法の根拠を問う |
 | [*"license not be applicable to any software or documentation developed with the assistance of Generative AI?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L39-L40)（Why wouldn't every OSI approved … の続き） | 同 | 「AI の開発」という種類を新しいライセンスの理由にすることへの問い（B10） |
@@ -117,7 +118,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと。** AIDL の結果。AI が書いた提出を審査が退けるという規則（そのような規則の文は無い —— 在るのは moderator の告知と、この通の問い）。
 
-**反映**: B14（実際の審査の通で、決める側の人が出自を名指して問い「偽るな」と書いた —— 開示の線とゲート 0 の重さの裏づけ・ドシエ役へ）/ 入口（想定問答: 学習に別の許しが要る法の根拠 —— DSM 指令 4 条 3 項の留保と §3.1・§6・ドシエ役へ）/ B1（Smith 氏 2026 の「法の編集者と思うな」と 2019 の「法律家を求めるのは障壁」を並べる）。
+**反映**: 提出の材料（`ACD-1.0.submission.md` §E.1 の *Who reviewed it*・想定問答 Q10・`QUESTION-INDEX.md` —— 見直したのは AI のセッションで、人の委員会ではないと書いた・2026-12-25）/ B14（実際の審査の通で、決める側の人が出自を名指して問い「偽るな」と書いた —— 開示の線とゲート 0 の重さの裏づけ・ドシエ役へ）/ 入口（想定問答: 学習に別の許しが要る法の根拠 —— DSM 指令 4 条 3 項の留保と §3.1・§6・ドシエ役へ）/ B1（Smith 氏 2026 の「法の編集者と思うな」と 2019 の「法律家を求めるのは障壁」を並べる）。
 
 ## 1.540 AIDL-1.0 の続き（`license-review` 2026-12-07〜08）—— 提出者が「AI が全部を書き、考えと決定は自分」と開示した後に、決める側の Chestek 氏が「AI が書いた往復は人が見えないので不満、非母語の英語でも人が書いた文がよい」と書いた（B14・入口・2026-12-09）
 

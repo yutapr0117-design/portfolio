@@ -63,13 +63,15 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > - **The text was read adversarially, on purpose, from positions that want it to
 >   fail**: a hostile successor looking for a way back in, a translator looking
 >   for ambiguity, defence counsel looking for a hole, a machine consuming the
->   identifier, and a reader coming to it cold. The readers were AI agents.
+>   identifier, and a reader coming to it cold. The readers were AI agents, and so
+>   are "the five" whose votes this dossier cites. No person other than the owner is on record as a
+>   reviewer of ACD-1.4 (`submission.md` Section E.1).
 > - **No lawyer has reviewed it.**
 >
 > None of this shows that the reasoning is sound. That is the question a review is asked to answer, and
 > better tooling cannot settle it.
 
-**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 推論が正しいことは示せないと述べ、そこを審査の問いとして渡す（2026-12-25: 「機能しないという結論なら受け入れる」の英文は、本人が言っていない態度の表明だったので外した）。
+**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**2026-12-25（issue 21554）**: 審査する側は「内部で厳しく見直した」と書いた別の提出者に [*"Who did the review, other than yourself?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L216-L216) と訊いた（McCoy Smith 氏・2026-12-07）。「5 人」が AI のセッションであることを言わずに票を引けば、人の委員会と読まれるので、答えに足した。**(3) 判断を相手に委ねる** —— 推論が正しいことは示せないと述べ、そこを審査の問いとして渡す（2026-12-25: 「機能しないという結論なら受け入れる」の英文は、本人が言っていない態度の表明だったので外した）。
 
 ### Q11. 「AI に学習させてよい」と積極的に述べるのは倫理的にどうなのか
 
