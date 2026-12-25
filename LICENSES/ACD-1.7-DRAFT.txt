@@ -52,8 +52,8 @@ Short identifier: ACD-1.7
 
   1.1  "Dedication" means this document's Sections 1 to 10.
 
-  1.2  "Work" means the material to which the Dedicator applied this Dedication,
-       in any medium and form, including each separable part but excluding this
+  1.2  "Work" means the material the Dedicator applied this Dedication to, in
+       any form and medium, including each separable part but excluding this
        Dedication's text.
 
   1.3  "Dedicator" means each person who applies this Dedication to the Work. A
@@ -66,36 +66,35 @@ Short identifier: ACD-1.7
 
   1.4  "You" means every person or automated system, whether or not exercising a
        permission given here. Each permission an automated system exercises
-       extends equally to its operator and anyone on whose behalf it acts.
+       extends equally to its operator and anyone it acts for.
 
   1.5  "Moral Rights" means the rights of authors or performers to be
        identified, to object to derogatory treatment and to control first
-       publication, and all other rights of a personal character the law confers
-       on them now or in future. Moral Rights include a right the law declares
+       publication, and all other rights of a personal character conferred on
+       them by law now or later. Moral Rights include rights the law declares
        inalienable.
 
-  1.6  "Covered Rights" means every right in the Work that the Dedicator holds
-       or may later hold anywhere in the world, whether or not presently known
-       or subsisting. Covered Rights include copyright, rights in performances,
-       recordings, and broadcasts, sui generis database rights, rights against
-       unfair extraction, and any similar right. Covered Rights exclude patent
-       rights, Moral Rights, rights in trademarks and names, and data
-       protection, privacy, publicity and personality rights. A right that is a
-       Covered Right when the Dedicator applies this Dedication or at any later
-       time remains one after the Dedicator ceases to hold it.
+  1.6  "Covered Rights" means every right in the Work the Dedicator holds or may
+       later hold anywhere, whether or not presently known or subsisting. These
+       include copyright, rights in performances, recordings and broadcasts, sui
+       generis database rights, rights against unfair extraction, and any
+       similar right. Covered Rights exclude patent rights, Moral Rights, rights
+       in trademarks and names, and data protection, privacy, publicity and
+       personality rights. A right that is a Covered Right when the Dedicator
+       applies this Dedication or at any later time remains one after the
+       Dedicator ceases to hold it.
 
   1.7  "Patent Claims" means claims of patents that the Dedicator owns, solely
-       or jointly, or controls, when the Dedicator applies this Dedication or at
-       any later time. The Dedicator controls a claim or right if, and only if,
-       at the time in question, the Dedicator has the right, without breaching
-       an obligation to, or incurring a payment to, another person, to license
-       it as Sections 2.3 and 2.4 state if it is a claim of a patent, and
-       otherwise to make as to it the covenant in Section 2.5. A claim that the
-       Dedicator owns, solely or jointly, when the Dedicator applies this
-       Dedication or at any later time remains a Patent Claim after the
-       Dedicator ceases to own it, and a claim of a patent later granted on an
-       application that the Dedicator owned or controlled at such a time is a
-       Patent Claim.
+       or jointly, or controls, when applying this Dedication or at any later
+       time. The Dedicator controls a claim or right if, and only if, at the
+       time in question, the Dedicator has the right, without breaching an
+       obligation to, or incurring a payment to, another person, to license it
+       as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
+       to make as to it the covenant in Section 2.5. A claim the Dedicator owns,
+       solely or jointly, when applying this Dedication or at any later time
+       remains a Patent Claim after the Dedicator ceases to own it, and a claim
+       of a patent later granted on an application that the Dedicator owned or
+       controlled at such a time is a Patent Claim.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
@@ -109,18 +108,19 @@ Short identifier: ACD-1.7
        develop a machine learning model, and the making, distribution, and use
        of a Result.
 
-  1.10 "Reservation" means any act, notice, metadata, protocol element, signal,
-       contractual term, or other measure by which a rightsholder purports to
-       withhold, or opt out of, permission for text and data mining or for the
-       development of a machine learning model. Reservations include those under
-       Article 4(3) of Directive (EU) 2019/790 or laws of similar effect.
+  1.10 "Reservation" means any measure (including acts, notices, metadata,
+       protocol elements, signals and contractual terms) whereby a rightsholder
+       purports to withhold, or opt out of, permission for text and data mining
+       or for the development of a machine learning model. Reservations include
+       those under Article 4(3) of Directive (EU) 2019/790 or laws of similar
+       effect.
 
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work of a Dedicator or in
        material offered with a notice of this Dedication, to a Dedicator,
-       repository, or forum that offers that Work or material, to the public or
-       to those invited to contribute, with a notice, shown, where the material
-       is submitted, to the person submitting it before it is submitted, that
+       repository, or forum offering that Work or material to the public or to
+       those invited to contribute, with a notice, shown, where the material is
+       submitted, to the person submitting it before it is submitted, that
        states that material submitted for inclusion is dedicated under this
        Dedication and that this includes its patent licence. Material is
        excluded if it is marked, when it is sent, in the material or in a record
@@ -135,7 +135,7 @@ Short identifier: ACD-1.7
        entity, and so do "anyone", "everyone", "someone", and "whoever";
        "patent" includes a utility model and a registered design, and the design
        that a registered design protects is its claim; "include", "including",
-       and "in particular" are non-exhaustive. A law includes its amended and
+       and "in particular" are non-exhaustive. Laws include their amended and
        replacement versions. In this Dedication, use of the Work or of a Result
        includes every act that Section 2.2 or 2.3 names. A time stated by
        reference to applying this Dedication is, as to any material, the time
@@ -149,16 +149,15 @@ Short identifier: ACD-1.7
   2.1  Dedication. Subject to the exception that follows, the Dedicator
        irrevocably surrenders all Covered Rights, for their full terms including
        any extension, restoration or revival, and places the Work in the public
-       domain in each jurisdiction that gives effect to such an act. A
-       co-owner's share is excepted if surrender would pass that share to
-       another holder, but only until every other holder of that right has
-       applied this Dedication to its share or is bound by it under Section 7.2.
-       Surrender transfers no rights. The Dedicator likewise waives any Covered
-       Right that the law permits to be waived but not surrendered. The
-       surrender and the waiver include any right, whether it arose before or
-       after this Dedication was applied, under the Covered Rights to
-       compensation, remuneration, levy, or royalty. Neither reaches a right the
-       Dedicator has under a licence.
+       domain wherever such an act is given effect. A co-owner's share is
+       excepted if surrender would pass it to another holder, but only until
+       every other holder of that right has applied this Dedication to its share
+       or is bound by it under Section 7.2. Surrender transfers no rights. The
+       Dedicator likewise waives any Covered Right the law permits to be waived
+       but not surrendered. The surrender and the waiver include any right,
+       whether it arose before or after this Dedication was applied, under the
+       Covered Rights to compensation, remuneration, levy, or royalty. Neither
+       reaches a right the Dedicator has under a licence.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose, in any form (including source and object code),
@@ -198,9 +197,9 @@ Short identifier: ACD-1.7
        Where the Dedicator applies this Dedication to the Work only as Section
        10.4 states, the only material in paragraph (a) with which subject matter
        in each of the Dedicator's Contributions is combined is the material that
-       Contribution was submitted for inclusion in, taken as it stood when that
-       Contribution was first included in it or, if that Contribution was never
-       included in it, when that Contribution was submitted.
+       Contribution was submitted for inclusion in, taken as it stood at that
+       Contribution's first inclusion in it or, if never included in it, at that
+       Contribution's submission.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable.
@@ -209,7 +208,7 @@ Short identifier: ACD-1.7
        right or claim. None of these licences lapses because it is not
        exercised. Each person holds these licences directly from the Dedicator,
        whoever supplied Covered Material, from when the Dedicator applies this
-       Dedication, even without prior receipt or action by that person.
+       Dedication, even without that person's prior receipt or action.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
@@ -237,18 +236,18 @@ Short identifier: ACD-1.7
             who obtains, directly or indirectly, anything made by an act that
             Section 2.3 describes, in respect of that thing. Paragraph (b) does
             not prevent the Dedicator from assisting the owner of a claim of a
-            patent that the Dedicator is entitled to enforce, but does not own,
-            to assert or exercise it, as required by a contract that the
-            Dedicator made before applying this Dedication, as that contract
-            stood when the Dedicator applied this Dedication;
+            patent that the Dedicator is entitled to enforce but does not own,
+            to assert or exercise it, as required by a contract the Dedicator
+            made before applying this Dedication, as that contract stood when
+            the Dedicator applied this Dedication;
 
        (c)  any Moral Rights in the Work; or
 
-       (d)  any other claim, known or unknown, that treats a use of the Work or
-            of any Result, which this Dedication permits or purports to permit,
-            as wrongful, or as without legal basis, by reason of its being such
-            a use or of what the Work contains, including claims under a right
-            of privacy, publicity, or personality. Paragraph (d) reaches only a
+       (d)  any other claim, known or unknown, treating a use of the Work or of
+            any Result, which this Dedication permits or purports to permit, as
+            wrongful, or as without legal basis, by reason of its being such a
+            use or of what the Work contains, including claims under a right of
+            privacy, publicity, or personality. Paragraph (d) reaches only a
             claim that the Dedicator holds or controls, or that another person
             holds through the Dedicator.
 
@@ -256,11 +255,11 @@ Short identifier: ACD-1.7
        the Work. The Dedicator consents, at any time, even after the Dedicator's
        death, to every act or omission, by You or by anyone who receives Covered
        Material from anyone, that would otherwise infringe them, whether
-       foreseen or not. Examples include omitting the author's name,
-       modification, translation, combination with other material and model
-       training. This waiver and consent and the covenant in Section 2.5(c)
-       exclude the Dedicator's other material, except as to any part of it as
-       contained in the Work.
+       foreseen or not. Examples include omitting authors' names, modifying,
+       translating, training models and combining with other material. This
+       waiver, this consent and Section 2.5(c)'s covenant exclude the
+       Dedicator's other material, except as to any part of it as contained in
+       the Work.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
        authorisation, withdrawal, disclaimer, limitation, and covenant in this
@@ -274,9 +273,9 @@ Short identifier: ACD-1.7
   3.1  The Dedicator makes no Reservation in respect of the Work, and covenants
        to make none that identifies the Work. No notice, metadata, protocol
        element, header, robots directive, or other signal associated with the
-       Work, whoever placed it there, is to be read as a Reservation of the
-       Covered Rights or Patent Claims. The Dedicator withdraws any Reservation
-       in respect of the Work that the Dedicator has the power to withdraw,
+       Work, whoever placed it, is to be read as a Reservation of the Covered
+       Rights or Patent Claims. The Dedicator withdraws any Reservation in
+       respect of the Work that the Dedicator has the power to withdraw,
        whenever made, and disclaims reliance on every Reservation in respect of
        the Work.
 
@@ -296,19 +295,18 @@ Short identifier: ACD-1.7
        any reason, including litigation by You against anyone.
 
   4.2  In particular, You need not know of or accept this Dedication, give
-       attribution, reproduce a notice, state changes, disclose source, license
+       attribution, reproduce notices, state changes, disclose source, license
        anything on any terms, or inform anyone of anything. So far as the law
        requires acceptance for any licence, consent, waiver or covenant here to
-       arise or bind, this Dedication is an offer to everyone that is not
-       revocable. The Dedicator waives notice of acceptance. An act this
-       Dedication permits may accept the offer. The offer is also made on behalf
-       of, and binds, everyone Section 7.2 names. It survives the Dedicator's
-       death or dissolution or any transfer, and can be accepted for the full
-       term of each right it concerns, including a right on which rests a claim
-       it concerns. A response that proposes different terms does not end the
-       offer. This Dedication limits no permission by field of endeavour,
-       jurisdiction, purpose, scale, or the identity of any person, group, or
-       technology.
+       arise or bind, this Dedication is an irrevocable offer to everyone. The
+       Dedicator waives notice of acceptance. An act this Dedication permits may
+       accept the offer. The offer also binds and is made on behalf of everyone
+       Section 7.2 names. It survives any transfer or the Dedicator's death or
+       dissolution, and can be accepted for the full term of each right it
+       concerns, including a right on which rests a claim it concerns. A
+       response that proposes different terms does not end the offer. This
+       Dedication limits no permission by field of endeavour, jurisdiction,
+       purpose, scale, or the identity of any person, group, or technology.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
