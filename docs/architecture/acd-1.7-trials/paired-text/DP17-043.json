@@ -1,0 +1,26 @@
+{
+  "id": "DP17-043",
+  "section": "1.10",
+  "title": "契約での留保と機械可読信号の両方を例示する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      119,
+      124
+    ],
+    "phrase": "signal, contractual term, or other measure by which"
+  },
+  "trial": {
+    "lines": [
+      84,
+      89
+    ],
+    "phrase": "signals and contractual terms) whereby"
+  },
+  "counterexample": "signals and technical terms) whereby",
+  "clause_word_delta": -3,
+  "read_with": "3.1",
+  "scenario": "本文を同じにし、機械学習の留保をヘッダーか利用規約だけに記す。",
+  "review": "契約条項が明示例に残るかを確かめる。消えた場合も上位概念の measure で含み得るため、例示の変化と射程の変化は別に評価する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
