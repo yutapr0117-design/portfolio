@@ -120,7 +120,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「LH-141 からの残る行はどこか」（2026-12-23） | [`ACD-1.6-LEGAL-HOLES-REMAINING-2.md`](ACD-1.6-LEGAL-HOLES-REMAINING-2.md) —— 状態が「残る」の行のうち LH-141 から（1 冊目が byte の advisory の手前に来たので、新しい行をここに置く・議題 147・行は動かしていない） |
 | 「1.6 草案が残した隙の一覧を英語で読みたい」（2026-12-15・議題 115 の A） | [`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md) —— 台帳の残る行を 1 行ずつ英語で（語数の上限で閉じない・決定で残す・各法の層）。確定の日の開示の一覧の下書きで、LH の番号で台帳と 1 対 1（Check 510）。法律家は読んでいない |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
-| 1.6 草案で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.6-CLAUSE-REFERENCE-DRAFT.md) |
+| 1.6 草案で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6.clause-reference.md`](ACD-1.6.clause-reference.md) |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
 | ACD-1.5 と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |

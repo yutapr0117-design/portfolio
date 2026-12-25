@@ -1,15 +1,15 @@
 ---
-file: LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md
+file: LICENSES/ACD-1.6.clause-reference.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-04
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.5.clause-reference.md
 ---
 
-# LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md
+# LICENSES/ACD-1.6.clause-reference.md
 
 ## What
 
-1.6 草案が 1.5 から動かした条の逐条リファレンス（何を言うか・なぜ・1.5 との差）。いまは 2.3 と 7.2 の 2 行。
+確定した 1.6（2026-12-25 に凍結）が 1.5 から動かした条の逐条リファレンス（何を言うか・なぜ・1.5 との差）と、題の範囲が 1.6 を含む errata の行き先の表（Check 464b）。
 
 ## Why
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.5.clause-reference.md
 
 ## How (usage)
 
-草案の条を動かす PR は、同じ commit でこの冊に動かした条の行を足す。動かしていない条は ACD-1.5.clause-reference.md を読む。
+動かしていない条は ACD-1.5.clause-reference.md を読む。凍結した版の冊なので、条の行は足さない。題の範囲が 1.6 を含む errata が増えたら、行き先の表に行を足す。
 
 ## Constraints
 

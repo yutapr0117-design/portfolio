@@ -31,4 +31,4 @@ Check 468ag（ADVISORY）が作業中の版の CHANGELIST（全冊）と CLAUSE-
 
 - **本文**: 採用の PR で逐条の冊の行を足す（T 番号を書く）。
 
-- 2026-12-23（機械層・確定の予行から）: canonical-ref から版の名の下書き（`ACD-1.6-CLAUSE-REFERENCE-DRAFT.md`）を外し、作業中の版を名乗る `FROZEN.md` を指す形にした。1.6 の確定で下書きは `ACD-1.6.clause-reference.md` へ改名される（1.5 と同じ型）ので、版の名を書いた導線は確定の日に Check 419 を RED にする（改名だけを当てた一時の木で RED を確かめた）。
+- 2026-12-23（機械層・確定の予行から）: canonical-ref から版の名の下書き（`ACD-1.6.clause-reference.md`）を外し、作業中の版を名乗る `FROZEN.md` を指す形にした。1.6 の確定で下書きは `ACD-1.6.clause-reference.md` へ改名される（1.5 と同じ型）ので、版の名を書いた導線は確定の日に Check 419 を RED にする（改名だけを当てた一時の木で RED を確かめた）。

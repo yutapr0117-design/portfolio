@@ -1,15 +1,15 @@
 ---
-file: LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md
+file: LICENSES/ACD-1.6.clause-reference.md
 audience: ai, human (新卒), 監査人, 法律家, 第三者全般
 last-updated: 2026-12-25
-canonical-ref: LICENSES/ACD-1.6.txt (この文書が説明する草案・唯一の権威) / LICENSES/ACD-1.5.clause-reference.md (1.6 草案で動かしていない条の行)
+canonical-ref: LICENSES/ACD-1.6.txt (この文書が説明する確定版・2026-12-25 に凍結・唯一の権威) / LICENSES/ACD-1.5.clause-reference.md (1.6 が動かしていない条の行)
 ---
 
-# ACD-1.6 草案 — 逐条リファレンス（動かした条）
+# ACD-1.6 — 逐条リファレンス（1.5 から動かした条）
 
-本書の役割 : 1.6 草案が ACD-1.5 から動かした条について「この条は何のためにあるのか」「1.5 とどう違うか」に答える
-本書の性質 : 非規範。草案の一部ではない。齟齬があれば草案が勝つ。法的助言ではない
-対象の版   : ACD-1.6-DRAFT.txt。動かしていない条の行は `ACD-1.5.clause-reference.md` が持ち、1.6 草案のその条にもそのまま当たる（議題 73）。草案の条文を変える commit は、この表の行も直す
+本書の役割 : 確定した ACD-1.6 が ACD-1.5 から動かした条について「この条は何のためにあるのか」「1.5 とどう違うか」に答える
+本書の性質 : 非規範。ライセンス本文の一部ではない。齟齬があれば本文が勝つ。法的助言ではない
+対象の版   : ACD-1.6.txt（2026-12-25 に確定・凍結し、このリポジトリに適用した。提出の候補ではない）。動かしていない条の行は `ACD-1.5.clause-reference.md` が持ち、1.6 のその条にもそのまま当たる（議題 73）。行の中の「1.6 草案」は、確定の前に書いた時の呼び名である
 
 | 条 | 1.5 の条 | 何を言うか | なぜ・1.5 との差 |
 | :-- | :-- | :-- | :-- |
@@ -59,3 +59,38 @@ canonical-ref: LICENSES/ACD-1.6.txt (この文書が説明する草案・唯一�
 | **1.13** | §1.13 | Covered Material の定義 —— Work、それから派生したもの、または Result | 新設（T376・議題 118）—— *or* で結ぶ（3 つを合わせた物の読みを避ける・採掘）。2.3・2.4・2.6・4.1・4.4・7.4・9.1 がこの語で並びを受ける。 |
 
 議題 123（2026-12-17）で語を詰めた条のうち、この冊に行の無い条: 3.2（T404）・6.3（T410）・10.5（T421・T422・T423）・10.6（T424）・1.1（T426）・4.3（T427）。効果は同じ（6 冊目 `ACD-1.6-SIXTH-CLARITY-TRIAL.md` の各節と UNIQUE-READING §19.31）。
+
+## errata の行き先（Check 464b・2026-12-25）
+
+題の範囲が ACD-1.6 を含む errata（`ACD-1.0.errata.md`・`ACD-1.0.errata-2.md` の題が *all versions* などと書くもの）が、1.6 のどの条に当たるかの表である。1.6 が動かしていない条の「何を言うか」の行は `ACD-1.5.clause-reference.md` が持つが、errata の行き先は適用中の版の冊に置く（Check 464b は適用中の版の逐条だけを読む）。*"…"* は ACD-1.6 の本文の逐語で、2026-12-25 に道具（本文の `27-16-clause-ref-errata.py`）が 1 つずつ本文に当てて確かめた。「本文に無い」と書いた語も、本文の全体に無いことを確かめた。題が *all versions* でも、1.6 がその欠陥を既に閉じている行がある —— 題は欠陥の在った版の範囲を言い、この表は 1.6 の字がどう受けるかを言う。
+
+| errata | 1.6 の条 | 1.6 での扱い |
+| :-- | :-- | :-- |
+| E39 | §1.7 | *"if, and only if"* で controls を定める（1.5 と同じ扱い） |
+| E41 | §2.3 | 平易な語 *"anything derived from it"* を保つ。定義の無い *any derivative of the Work* は本文に無い |
+| E42 | §2.5 | 2.5(b) は *"any Patent Claim that an act Section 2.3 describes would infringe"* と、2.3 が記す行為で約束の射程を決める。許諾が無効かどうかを待たない（2.7 の *"whether or not another is effective"*） |
+| E45 | §2.5 | 約束の射程は *"as paragraph (a) or (b) of Section 2.3 states"* で、2.3 の許諾と同じ限りを持つ |
+| E44 | §6.4 | 言い切り *It reaches nothing else* は本文に無い。6.1 の *"gives no patent licence by implication beyond what its words give"* が代わりに立つ（1.5 と同じ扱い） |
+| E46 | §7.2 | 承継人を縛る条を列挙するのは (c) の *"as to Sections 2.5(c) and 2.6"* だけ（1.5 と同じ扱い） |
+| E49 | §7.2 | E46 と同じ行き先。(a)・(b)・(d) は、条でなく人と、その人が得るものを言う |
+| E47 | §1.8 | Result の定義 *"resulting, directly or indirectly"* で一度だけ言う（1.6 は 1.8 を動かしていない） |
+| E48 | §10.7 | *"impose nothing upon You in respect of the Work"* で、*in respect of the Work* の限りを保つ |
+| E50 | §1.5 | 後の法が与える人格的な権利は *"now or in future"* が受ける |
+| E51 | §1.6 | 複数形の *"Covered Rights exclude"* を保つ |
+| E52 | §6.5 | *"takes away nothing that another Section gives by its words"* の 1 文が受ける |
+| E53 | §6.3 | 届かないのは *"Sections 2.5(c), 2.5(d), and 2.6"* の 3 つだけ（約束・約束・同意と放棄）。2.2 の許諾は外れない |
+| E54 | §2.7 | 理由の文は 1.4 で外したまま（*three times over* は本文に無い）。足場が並んで立つことは 2.7 が言う |
+| E56 | §2.7 | E54 と同じ行き先。理由の文は 1.4 で外したまま |
+| E55 | — | 1.6 に前文は無い（*three footings* は本文に無い）。行き先は無い |
+| E57 | §6.5 | 本文に *this Section* の語は無く、自分の節も番号で名指す（例: 6.5 の *"Section 6 imposes no condition upon You"*） |
+| E58 | §1.12 | 定義の節が *"\"person\" includes an entity"* と言う |
+| E59 | §6.4 | 節の見出しは LIMITS で、主題を列挙しない（部分的な索引にならない） |
+| E60 | §6.1 | 6.1 は *"affects no right held by a person other than the Dedicator"* と否定の形で言う。時点は、条 1.6（Covered Rights の定義）の *"holds or may later hold"* と、条 1.7（Patent Claims の定義）の *"or at any later time"* が持つ（ここの 1.6・1.7 は条の番号で、版の名ではない） |
+| E61 | §1.2 | *in whole or in part* は本文に無い。部分は *"including each separable part"* が受ける |
+| E62 | §2.6 | 同意は *"by You or by anyone who receives Covered Material from anyone"* で、間接の受け手を含む |
+| E63 | §9.1 | *"the least obligation upon You"* と、誰の義務かを名指す |
+| E89 | §2.3 | *as made available by the Dedicator* は本文に無い。時点と対象は Work の定義（1.2・1.3）に任せる（1.5 草案で閉じた・T146） |
+| E92 | §1.5 | 定義は *"the rights of authors or performers"* で、実演家を含む（1.5 で閉じた） |
+| E93 | §1.3 | Dedicator は *"each person who applies this Dedication to the Work"*。権利を持つ範囲で、という限りは本文に無い（1.5 草案で閉じた・議題 19） |
+
+**逆側**: この表は、1.5 の逐条の行（464b の行き先・2026-12-04）を 1.6 の字に当て直したもので、errata の 1 件ごとに 1.6 の条を読み直した比べ読みではない。確かめたのは、表が引く語が 1.6 の本文に在ること（または無いこと）までである。語が在っても、欠陥が閉じているかは errata の行と台帳（`ACD-1.6-LEGAL-HOLES*.md`）が持つ。
