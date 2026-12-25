@@ -23,7 +23,8 @@ jobs:
     # 外の AI の個別の PR (head の branch が codex/ か acd17/ で始まるもの) では回さない (議題 172・2026-12-25)。
     #   個別の PR は merge しない —— 束の branch に 1 PR 1 commit で載せ、束の PR でこの job を回す。1 日に数百本が立ち、
     #   待ち行列が約 235 本になって、確定の PR の検査が 15 分始まらなかった (2026-12-25 03:35 UTC)。
-    #   GitHub の画面は skip を成功と扱うので、個別の PR を画面から直接 merge しない。safe_merge.py はこの job の SUCCESS だけを通す。
+    #   GitHub の画面は skip を成功と扱うので、個別の PR を画面から直接 merge しない。safe_merge.py は、この 2 つの頭の PR を check の色を見ずに断る。
+    #   試案の dir (docs/architecture/acd-1.7-trials/) の外を触る個別の PR は、別の名の branch へ載せ直し、CI を回してから入れる。
     #   この式は Check 346 が字のまま照らす (頭を足す・main への push を外す変更は赤)。
     if: ${{ github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'codex/') || startsWith(github.head_ref, 'acd17/')) }}
     runs-on: ubuntu-latest
