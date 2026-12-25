@@ -1,0 +1,26 @@
+{
+  "id": "DP17-035",
+  "section": "1.3",
+  "title": "権利を相続しただけで献呈者の地位を付けない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      65,
+      72
+    ],
+    "phrase": "Succeeding the Dedicator, or being named in Section 7.2, makes no person a Dedicator;"
+  },
+  "trial": {
+    "lines": [
+      32,
+      38
+    ],
+    "phrase": "Neither succession to the Dedicator nor inclusion in Section 7.2 makes anyone a Dedicator."
+  },
+  "counterexample": "Either succession to the Dedicator or inclusion in Section 7.2 makes anyone a Dedicator.",
+  "clause_word_delta": -9,
+  "read_with": "7.2",
+  "scenario": "相続人が先代の権利を承継した直後と、自作の追加部分に別途適用した後を比較する。",
+  "review": "承継による拘束があっても、後者の行為がなければ肩書を取得しないか。§7.2による拘束だけを根拠に地位を付けない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
