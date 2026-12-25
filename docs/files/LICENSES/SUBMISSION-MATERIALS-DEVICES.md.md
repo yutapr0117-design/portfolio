@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-22
+last-updated: 2026-12-26
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.gap-census.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.4.txt / LICENSE
 
 ## What
 
-**`SUBMISSION-MATERIALS.md` §1c の最後の小節「承認済みに無い仕掛けと、本文が述べる理由」の分冊（2026-12-03 新設）。** ACD-1.4 が承認済みのライセンスに無い仕掛け 8 つを、条・本文が述べる理由・承認済みとの比較・逆側の 5 列で並べた表と、「新しくない仕掛け」の段、「この表が establish しないこと」。Phipps 氏の *novel devices*（OSI の裁量）への備え。**送る文面ではない。** **2026-12-22 に末尾へ足した表**: 出す版を 1.7 か 1.8 へ替える日に、親の §1c の理由 6 つ・この表の 8 行・基準 8 条が引く 1.4 の文が 1.6 草案でどこへ行ったか（逐語）、理由がどう変わるか、直す所、逆側を並べた当て直しの表（issue 10147）。記録で門ではない。 **同じ日に足した 2 つ目の表**: 親の §1c の OSD 10 条の表と想定問答の OSD 逐条（`ACD-1.0.review-responses.md` §3）が、`ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表と 1 つ目の表の外で引く 1.4 の文の、1.6 草案での行き先（issue 10574）。OSD 10 の行の「だけを除く」が 1.6 では言えないこと（5.4 の除外が 4 つ）を含む。
+**`SUBMISSION-MATERIALS.md` §1c の最後の小節「承認済みに無い仕掛けと、本文が述べる理由」の分冊（2026-12-03 新設）。** ACD-1.4 が承認済みのライセンスに無い仕掛け 8 つを、条・本文が述べる理由・承認済みとの比較・逆側の 5 列で並べた表と、「新しくない仕掛け」の段、「この表が establish しないこと」。Phipps 氏の *novel devices*（OSI の裁量）への備え。**送る文面ではない。** **2026-12-22 に末尾へ足した表**: 出す版を 1.7 か 1.8 へ替える日に、親の §1c の理由 6 つ・この表の 8 行・基準 8 条が引く 1.4 の文が 1.6 草案でどこへ行ったか（逐語）、理由がどう変わるか、直す所、逆側を並べた当て直しの表（issue 10147）。記録で門ではない。 **同じ日に足した 2 つ目の表**: 親の §1c の OSD 10 条の表と想定問答の OSD 逐条（`ACD-1.0.review-responses.md` §3）が、`ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表と 1 つ目の表の外で引く 1.4 の文の、1.6 草案での行き先（issue 10574）。OSD 10 の行の「だけを除く」が 1.6 では言えないこと（5.4 の除外が 4 つ）を含む。 **2026-12-26 に末尾へ足した節**: 上の表と `ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表が引く 1.6 の語のうち、1.7 草案に同じ字で無い 14 か所を 1.7 の語で引き直し、変更の項を 1.7 の一覧の番号へ当てた（issue 21585）。
 
 ## Why
 
