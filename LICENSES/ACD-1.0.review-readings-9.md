@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-9.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-11
+last-updated: 2026-12-25
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-8.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
