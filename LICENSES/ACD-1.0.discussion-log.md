@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.discussion-log.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-11-23
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出パケット・§B が license-review 宛の文面) / LICENSES/ACD-1.0.review-responses.md (想定問答) / LICENSES/FROZEN.md (凍結と VENUE-DATA)
 ---
 
@@ -277,6 +277,8 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
   **「本文に書いてあること」が価値なので、本文外へ出すと主張が消える。**
 
 **つまりレビューの処方は、我々の非重複性の根拠を削る。** **移さない。**
+
+> **2026-12-25 訂正（issue 20410）**: 結論 2 のうち §6.5 の行は、いまは成り立たない。提出の材料 `ACD-1.0.submission.md` §B.0 の 4 は §6 を独自性の根拠にしないと書く。§6.5 の経験の言明も 1.4 で別の文に替わった。1.5 と 1.6 草案は §6.5 に当たる条を持たない。1.4 に残る理由の文の一覧は `ACD-1.0.objection-map-reasoning.md` の O8 に在る。
 
 **結論 3: レビューが名指しした危険は、既に別の条項が封じている。**
 指摘の中身は「説明文が operative term と一体化し、義務を生む」だが、
