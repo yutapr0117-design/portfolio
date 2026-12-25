@@ -1,0 +1,26 @@
+{
+  "id": "DP17-112",
+  "section": "1.13",
+  "title": "派生物でない出力も受益者の判断に含める",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      152,
+      153
+    ],
+    "phrase": "the Work, anything derived from it, or any Result."
+  },
+  "trial": {
+    "lines": [
+      117,
+      118
+    ],
+    "phrase": "the Work, anything derived from it, or any Result."
+  },
+  "counterexample": "the Work, anything derived from it, and its Result.",
+  "clause_word_delta": 0,
+  "read_with": "7.4",
+  "scenario": "原作を含まず、原作の派生物でもないと仮定した出力だけを受領する。原作も一緒に受け取った場合を対照とする。",
+  "review": "受益者の判定で三つの対象のうちどれか一つで足りるか。出力を所有する人に別の権利が生じたとの判断はしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
