@@ -1,0 +1,26 @@
+{
+  "id": "DP17-027",
+  "section": "2.6",
+  "title": "別作品の除外を人格権不行使の約束にも掛ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      263,
+      271
+    ],
+    "phrase": "the covenant in Section 2.5(c) exclude the Dedicator's other material,"
+  },
+  "trial": {
+    "lines": [
+      226,
+      234
+    ],
+    "phrase": "Section 2.5(c)'s covenant exclude the Dedicator's other material,"
+  },
+  "counterexample": "Section 2.5(d)'s covenant exclude the Dedicator's other material,",
+  "clause_word_delta": -3,
+  "read_with": "2.5",
+  "scenario": "同じ著作者の別の短編を一節だけ収録した。収録部分と未収録の残りについて人格権を行使する場合を比べる。",
+  "review": "放棄と同意に加え、不行使も(c)を名指しているか。未収録部分を対象外にする際に一般の請求を扱う(d)で置き換えない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
