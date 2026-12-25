@@ -558,6 +558,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        if False:",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 変更の一覧が引く出す版の字を、凍結した本文に当てずに通す —— 1.4 に無い文を「1.4 が言う」と引いても緑の形"
+            " (Check 468b の本体・議題 173・2026-12-25・機械層 b4c023)。_lib_draft_quotes の missing_quotes の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_quotes.py",
+    "find": "            if had(pool) or (f\"ACD-{base}\" in sentence and had(old_all)):\n",
+    "replace": "            if True:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
