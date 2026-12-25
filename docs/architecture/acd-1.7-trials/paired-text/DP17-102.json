@@ -1,0 +1,26 @@
+{
+  "id": "DP17-102",
+  "section": "10.4",
+  "title": "本人と代理人の留保を提出時点で評価する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      596,
+      624
+    ],
+    "phrase": "states, when it is submitted, in the Contribution or in a record published with it,"
+  },
+  "trial": {
+    "lines": [
+      549,
+      577
+    ],
+    "phrase": "states at submission, in the Contribution or a record published with it,"
+  },
+  "counterexample": "states after submission, in the Contribution or a record published with it,",
+  "clause_word_delta": -9,
+  "read_with": "1.11",
+  "scenario": "権限のある代理人が送信記録に留保を書いた場合と、送信の翌日に書き足した場合を比べる。",
+  "review": "送信時に表明する要件が後日の撤回手段に変わっていないか。代理権の有無と記録の公開時点も別に確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
