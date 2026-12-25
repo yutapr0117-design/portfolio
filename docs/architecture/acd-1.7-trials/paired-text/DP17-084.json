@@ -1,0 +1,26 @@
+{
+  "id": "DP17-084",
+  "section": "8.1",
+  "title": "一つの条だけが効かない場合の保証否認を検討する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      489,
+      498
+    ],
+    "phrase": "THAT ANY SECTION HERE IS EFFECTIVE IN ANY JURISDICTION."
+  },
+  "trial": {
+    "lines": [
+      446,
+      455
+    ],
+    "phrase": "ANY SECTION'S EFFECTIVENESS IN ANY JURISDICTION."
+  },
+  "counterexample": "ANY DOCUMENT'S EFFECTIVENESS IN ANY JURISDICTION.",
+  "clause_word_delta": -6,
+  "read_with": "9.2",
+  "scenario": "一法域で一条だけが効力を持たず、残りが有効な場合と文書全体が無効な場合を比較する。",
+  "review": "個々の条の有効性まで保証しないと明示しているか。§9.2で残部が維持されることを、各条が必ず有効という保証に読み替えない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
