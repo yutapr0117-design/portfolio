@@ -1,0 +1,26 @@
+{
+  "id": "DP17-101",
+  "section": "10.3",
+  "title": "権利の帰属が未確定でも自己の権利について適用できるか",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      592,
+      594
+    ],
+    "phrase": "they hold or may hold rights of their own,"
+  },
+  "trial": {
+    "lines": [
+      545,
+      547
+    ],
+    "phrase": "holding or potentially holding rights of their own"
+  },
+  "counterexample": "holding or previously holding rights of their own",
+  "clause_word_delta": -1,
+  "read_with": "3.2",
+  "scenario": "適用時に権利が生じたか未確定の自動生成部分と、既に第三者へ譲渡して保有の可能性もない部分を比べる。",
+  "review": "不確実な現在の帰属と過去の保有を取り違えない。対象部分に実際に権利があるとの保証にも結び付けない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
