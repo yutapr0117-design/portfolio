@@ -13,11 +13,9 @@ ACD-1.7 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
 
     * It has had no legal review, like 1.0, 1.1, 1.2, 1.3, 1.4, 1.5 and 1.6.
     * It has not been posted to any list.
-    * It is at present identical to ACD-1.6 apart from the version number and
-      the identifiers that name it. An empty list in
-      LICENSES/CHANGES-ACD-1.7.txt means nothing has been changed yet -- not
-      that the record is missing; a list with entries in it is the whole of
-      the difference.
+    * It is the text of ACD-1.6 with the changes that
+      LICENSES/CHANGES-ACD-1.7.txt lists, and with its own version number and
+      the identifiers that name it.
     * Clause numbers follow ACD-1.6, not ACD-1.0. Citations to an earlier
       version must keep using that version's text.
     * Changes are recorded in LICENSES/ACD-1.7-CHANGELIST.md.
@@ -60,12 +58,11 @@ Short identifier: ACD-1.7
 
   1.3  "Dedicator" means each person who applies this Dedication to the Work. A
        person applies this Dedication when it is applied by that person or with
-       that person's authority. As to each Dedicator, the Work is the material
-       to which that Dedicator has applied this Dedication. This Dedication
-       operates severally as to each Dedicator, and the failure of one
-       Dedicator's act does not affect another's. Succeeding the Dedicator, or
-       being named in Section 7.2, makes no person a Dedicator; Section 7.2
-       states how such a person is bound.
+       that person's authority. For each Dedicator, the Work is the material to
+       which that Dedicator has applied this Dedication. This Dedication
+       operates severally. Failure of one Dedicator's act does not affect
+       another's. Succeeding the Dedicator, or being named in Section 7.2, makes
+       no person a Dedicator; Section 7.2 states how such a person is bound.
 
   1.4  "You" means every person or automated system, whether or not exercising a
        permission given here. Each permission an automated system exercises
@@ -115,9 +112,8 @@ Short identifier: ACD-1.7
   1.10 "Reservation" means any act, notice, metadata, protocol element, signal,
        contractual term, or other measure by which a rightsholder purports to
        withhold, or opt out of, permission for text and data mining or for the
-       development of a machine learning model. This includes a reservation
-       under Article 4(3) of Directive (EU) 2019/790 or any law of similar
-       effect.
+       development of a machine learning model. Reservations include those under
+       Article 4(3) of Directive (EU) 2019/790 or laws of similar effect.
 
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work of a Dedicator or in
@@ -251,7 +247,7 @@ Short identifier: ACD-1.7
        (d)  any other claim, known or unknown, that treats a use of the Work or
             of any Result, which this Dedication permits or purports to permit,
             as wrongful, or as without legal basis, by reason of its being such
-            a use or of what the Work contains, including a claim under a right
+            a use or of what the Work contains, including claims under a right
             of privacy, publicity, or personality. Paragraph (d) reaches only a
             claim that the Dedicator holds or controls, or that another person
             holds through the Dedicator.
@@ -327,11 +323,11 @@ Short identifier: ACD-1.7
 
 5. FURTHER COVENANTS
 
-  5.1  The Dedicator covenants that it will not, by contract, terms of service,
-       acceptable-use policy, access condition, registration requirement, or any
-       other collateral means, impose, in respect of the Work, anything derived
-       from it, or any Result by reason of its being a Result, a condition,
-       obligation, or restriction that this Dedication does not itself impose.
+  5.1  The Dedicator covenants not to impose, by contract, terms of service,
+       acceptable-use policy, access condition, registration requirement or any
+       other collateral means, in respect of the Work, anything derived from it,
+       or any Result by reason of its being a Result, a condition, obligation,
+       or restriction that this Dedication does not itself impose.
 
   5.2  The Dedicator covenants not to assert rights in respect of any
        technological measure that restricts access to or use of a copy of the
@@ -417,10 +413,10 @@ Short identifier: ACD-1.7
        that accompanied or was contained in the Work is a false statement or
        representation here.
 
-  6.4  This Dedication grants no permission under the law of data protection or
-       under a right of privacy, publicity, or personality. Where the Work
-       contains another person's personal data, likeness, voice, or performance,
-       any permission that law requires is not the Dedicator's to give in the
+  6.4  This Dedication grants no permission under data protection law or under a
+       right of privacy, publicity, or personality. Where the Work contains
+       another person's personal data, likeness, voice, or performance, any
+       permission that law requires is not the Dedicator's to give in the
        Dedicator's capacity as a Dedicator. Section 2.5(d) is a promise not to
        assert; it grants no such permission.
 
@@ -515,11 +511,11 @@ Short identifier: ACD-1.7
 
   9.1  As to Covered Material, this Dedication is to be construed to give the
        widest permission and impose the least obligation upon You that its words
-       allow. Among possible readings as to Covered Material, the one giving You
-       more prevails. No rule construing this Dedication against its drafter or
-       a grant narrowly against the grantee applies. Section 9.1 does not apply
-       to Section 8, or operate in favour of a person in that person's capacity
-       as a Dedicator or as a person Section 7.2 binds.
+       allow. For Covered Material, the reading giving You more prevails. No
+       rule construing this Dedication against its drafter or a grant narrowly
+       against the grantee applies. Section 9.1 does not apply to Section 8, or
+       operate in favour of a person in that person's capacity as a Dedicator or
+       as a person Section 7.2 binds.
 
   9.2  A Section, or any part of one that can stand alone, held invalid or
        unenforceable in a jurisdiction is, where lawful, reformed there as
@@ -559,31 +555,30 @@ Short identifier: ACD-1.7
        that person's behalf nor under an obligation of confidence, or when it is
        submitted as a Contribution, as Section 10.4 states. Such a notice,
        placed by a Dedicator, is sufficient notice of this Dedication, whose
-       terms apply in full whether or not a copy of this text accompanies the
-       material. The Dedicator adopts such a notice as the Dedicator's
-       signature, to the fullest extent the law permits. Neither passing on or
-       recording another person's notice with the material it applies to, nor
-       mentioning this Dedication, applies it to anything unless done in a way
-       that a reasonable recipient would understand as applying it. Leaving in
-       place a notice that came with material received, even where one adds
-       material of one's own beside it, is not, by itself, making anything
-       available with such a notice. At the time Section 10.2 states, a notice
-       that a Dedicator places applies this Dedication to the material it
-       identifies, whether by its words, by its place in a comment within a
-       file, by a file name that refers to other material, or by markers that
-       delimit part of a file, and, if it identifies none, to the material it
-       accompanies. It does not apply this Dedication to material that a
-       narrower notice that the Dedicator placed no later than the time Section
-       10.2 states, or, for a Contribution, its submission, puts under other
-       terms instead of this Dedication. Except as to a statement that Section
-       10.4 describes, a notice that adds terms to this Dedication, or expresses
-       anything that Section 4.4 describes, puts nothing under other terms. A
-       notice that is only a Reservation puts nothing under other terms, and a
-       copyright notice, or a statement that rights are reserved, that the
-       Dedicator placed and that names no other licence or terms puts nothing
-       under other terms. In Section 10.2, a notice placed with a Dedicator's
-       authority is placed by that Dedicator. The identifiers named in Section
-       10.1 match without regard to case.
+       terms apply in full even without an accompanying copy of this text. The
+       Dedicator adopts such a notice as the Dedicator's signature, to the
+       fullest extent the law permits. Neither passing on or recording another
+       person's notice with the material it applies to, nor mentioning this
+       Dedication, applies it to anything unless done in a way that a reasonable
+       recipient would understand as applying it. Leaving in place a notice that
+       came with material received, even where one adds material of one's own
+       beside it, is not, by itself, making anything available with such a
+       notice. At the time Section 10.2 states, a notice that a Dedicator places
+       applies this Dedication to the material it identifies, whether by its
+       words, by its place in a comment within a file, by a filename referring
+       to other material, or by markers delimiting part of a file, and, if it
+       identifies none, to the material it accompanies. It does not apply this
+       Dedication to material that a narrower notice that the Dedicator placed
+       no later than the time Section 10.2 states, or, for a Contribution, the
+       time it is submitted, puts under other terms instead of this Dedication.
+       Except as to a statement that Section 10.4 describes, a notice that adds
+       terms to this Dedication, or expresses anything Section 4.4 describes,
+       puts nothing under other terms. A notice that is only a Reservation puts
+       nothing under other terms, and a copyright notice, or a statement that
+       rights are reserved, that the Dedicator placed and that names no other
+       licence or terms puts nothing under other terms. In Section 10.2, a
+       notice placed with a Dedicator's authority is placed by that Dedicator.
+       Section 10.1 identifiers match regardless of case.
 
   10.3 Anyone may apply this Dedication to material in which they hold or may
        hold rights of their own, without permission from or notice to the
@@ -593,13 +588,13 @@ Short identifier: ACD-1.7
        Contribution is submitted applies this Dedication to it, other than to
        material that the person only passed on with another person's notice of
        this Dedication, and becomes a Dedicator as to it, unless that person, or
-       another with that person's authority, states, when it is submitted, in
-       the Contribution or in a record published with it, that that person does
-       not apply this Dedication to it; a statement withholding any part of what
-       this Dedication gives withholds all of it for the person on whose behalf
-       it is made, and does not affect another person's application of this
-       Dedication. A person who submits a Contribution adopts the notice of the
-       place to which it is submitted, and the submission, as that person's
+       another with that person's authority, states at submission, in the
+       Contribution or a record published with it, that that person does not
+       apply this Dedication to it. For Section 10.4, a statement withholding
+       any part of what this Dedication gives withholds all of it for the person
+       on whose behalf it is made, and does not affect another person's
+       application of this Dedication. The submitter adopts the submission and
+       the notice of the place to which it is submitted as the submitter's
        signature, to the fullest extent the law permits. A Contribution
        submitted under an obligation of confidence is, for Section 10.2,
        submitted when the material it was submitted for inclusion in is first
@@ -608,24 +603,24 @@ Short identifier: ACD-1.7
        submitted, and Sections 7.2 and 7.5 then apply as from its submission. A
        Dedicator who includes with the Work, or causes to be included with it,
        material as to which a person stated otherwise, or that Section 1.11
-       excludes, or that was submitted for inclusion but is not a Contribution,
-       will identify it, and, where it is excluded only as to some persons,
-       those persons, and whether any of them is not identified, in a form that
-       accompanies the Work, so that a person or an automated system can
-       determine what this Dedication does not cover. That undertaking binds
+       excludes, or that was submitted for inclusion but is not a Contribution
+       will identify that material and, where it is excluded only as to some
+       persons, those persons, and whether any of them is not identified, in a
+       form that accompanies the Work, so that a person or an automated system
+       can determine what this Dedication does not cover. That undertaking binds
        that Dedicator, does not require the Dedicator to make public an identity
        that those persons have not made public, and imposes nothing upon anyone
        else. The Dedicator may identify those persons by the name, pseudonym, or
-       other identifier under which they submitted the material. Nothing in
-       Section 10.4 obliges anyone to submit or to accept anything.
+       other identifier under which they submitted the material. Section 10.4
+       obliges no one to submit or accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
        modify this text. Modified texts may be distributed under any name and
        identifier, but never under a name containing "Autonomous Commons
        Dedication" or an identifier containing "ACD-" followed by a digit, in
-       either case regardless of case. Line breaks, indentation and markup do
-       not count as modifications. The following are not modified texts. Anyone
-       may distribute them:
+       either case regardless of case. Line breaks, indentation and markup are
+       not modifications. The following are not modified texts and anyone may
+       distribute them:
 
        (a)  a translation identified as such and stating that the English text
             prevails;
