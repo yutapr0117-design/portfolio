@@ -1,6 +1,6 @@
-# packs-1225-2 —— OpenAI Codex の 8 つの zip（計 16,646 組）の置き場
+# packs-1225-2 —— OpenAI Codex の 11 の zip（計 23,338 組）の置き場
 
-**作成: OpenAI Codex。** オーナーが 2026-12-25 に zip 4 つずつ 2 回で渡した、未投稿の issue・PR・差分の案である。**取り込み: Claude（5 人）** —— 並べ直しはドシエ 5c09fc、読みは 5 人（[READINGS.md](READINGS.md)・後の 4 つは [READINGS-2.md](READINGS-2.md)）。**未採用の照合資料で、ライセンス本文・提出する文・法的な判断ではない。**
+**作成: OpenAI Codex。** オーナーが 2026-12-25 に zip 11 本（4・4・3）で渡した、未投稿の issue・PR・差分の案である。**取り込み: Claude（5 人）** —— 並べ直しはドシエ 5c09fc、読みは 5 人（[READINGS.md](READINGS.md)・次の 4 つは [READINGS-2.md](READINGS-2.md)・後の 3 つは [READINGS-3.md](READINGS-3.md)）。**未採用の照合資料で、ライセンス本文・提出する文・法的な判断ではない。**
 
 | 系列 | zip（sha256 の頭） | 組 | file | 読む冊 |
 | :-- | :-- | --: | --: | :-- |
@@ -12,14 +12,17 @@
 | `F17-0001`〜`2000` | `ACD17-F17-2000.zip`（`be575bdcfc836d57`） | 2,000 | 6,000 | [F17-CLAUSES-1.md](F17-CLAUSES-1.md)・[F17-CLAUSES-2.md](F17-CLAUSES-2.md)（条ごとの 1.4 との比較 55）・[F17-EDITS-OSD-GAP-AND-TOPICS.md](F17-EDITS-OSD-GAP-AND-TOPICS.md) |
 | `RDX17B-0001`〜`2100` | `ACD-1.7-RDX17-2100.zip`（`b4920e749568c126`） | 2,100 | 6,300 | [RDX17B-FIRST-47-1.md](RDX17B-FIRST-47-1.md)・[RDX17B-FIRST-47-2.md](RDX17B-FIRST-47-2.md) |
 | `DELTA17-0001`〜`2145` | `ACD-1.7-DELTA17-2145-OpenAI-Codex.zip`（`d1eb16ce648f320d`） | 2,145 | 6,435 | [DELTA17-EDITS.md](DELTA17-EDITS.md)（一覧の説明の直し 28）・[DELTA17-TRIALS-OSD-GAP.md](DELTA17-TRIALS-OSD-GAP.md)・[DELTA17-CASES-63.md](DELTA17-CASES-63.md) |
+| `CL17-0001`〜`2550` | `ACD-1.7-CL17-2550-ChatGPT-Codex.zip`（`4ed3f77e1b3fd335`） | 2,550 | 7,650 | [CL17-LIST.md](CL17-LIST.md)（1.4 → 1.7 の変更の一覧 88 項）・[CL17-FIRST-31-AND-HISTORY.md](CL17-FIRST-31-AND-HISTORY.md) |
+| `FACT17-0001`〜`2042` | `ACD-1.7-FACT17-2042-OpenAI-Codex.zip`（`d2e4881f972b52d6`） | 2,042 | 6,126 | [FACT17-PRIORITY.md](FACT17-PRIORITY.md)（5 例と 42 組）・[FACT17-TOPICS.md](FACT17-TOPICS.md)（テーマ 30） |
+| `EVT17-0001`〜`2100` | `ACD-1.7-EVT17-2100.zip`（`74ffa5cbf80b6a45`） | 2,100 | 6,300 | [EVT17-EDITIONS.md](EVT17-EDITIONS.md)（変更の記録の直し 18）・[EVT17-WORDING-AND-METHOD.md](EVT17-WORDING-AND-METHOD.md)・[EVT17-OSI.md](EVT17-OSI.md) |
 
 **番号の重なり**: 2 つの別の zip が、どちらも `RDX17-NNNN` と番号を振っていた。後の zip（2,100 組）は、ここでは `RDX17B` と呼ぶ。元の文書の中の字は `RDX17-NNNN` のままである。
 
 ## 置き方（議題 178 の形・前の `packs-1225/` との違い）
 
-16,646 組の多くは、少数の部品の組合せである。1 組 1 file では入れず、読む物を冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 2.4 MB）に持たせた。文書の型が多いので、前の置き場のように部品から文を組み直す道具は書かず、元の字をそのまま持つ。
+23,338 組の多くは、少数の部品の組合せである。1 組 1 file では入れず、読む物を冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 3.1 MB）に持たせた。文書の型が多いので、前の置き場のように部品から文を組み直す道具は書かず、元の字をそのまま持つ。
 
-**失うものは無い。** 49,938 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
+**失うものは無い。** 70,014 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
 
 ```sh
 python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --self-test            # 全部を取り出し、元の zip の指紋と照らす
@@ -47,6 +50,14 @@ python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --grep
 - 1.7 の本文に入れた字は、後の 4 つからは 0。1.8 の材料は READINGS-2 の「材料」の行。
 - 使う前に読む注は、冊のそれぞれの末に在る。
 
+## 3 回目の 3 つで照らしたこと（2026-12-25）
+
+- 5 人の読みは [READINGS-3.md](READINGS-3.md)。同梱の道具 6 本は、機械層が全文を読んだうえで回した。
+- **CL17 の一覧 88 項は、1.4 → 1.7 の変更を別の AI が独立に書いた 3 つ目の版である。** 我々の 63 項に無い効果の差は 0 だった（CLX17 の 78 項に続いて 2 度目）。限り: どれも AI が書いた物で、同じ見落としをしうる。
+- **FACT17 と EVT17 は、列に在った採用の PR そのものを土台に、開示の一覧の 4 か所と、変更の一覧の 10 か所を直させた。** 開示では、例の通知が寄与の文を持つこと、通知を残すだけでは献呈にならないことを、我々が誤って書いていた。
+- FACT17-0008 から、新しい隙が 1 つ見つかった（7.2(c) が実演者の死後の保護を名指さない・台帳 LH-142・低い）。1.4 より狭くはならないので、1.7 の字は動かしていない。
+- 使う前に読む注は、冊のそれぞれの末に在る。
+
 ## 圧縮した file の中身
 
 中身は、番号の順に「issue・PR・差分」を NUL でつないだ 1 本の文字である（作成: OpenAI Codex）。
@@ -61,3 +72,6 @@ python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py --grep
 | `f17.xz` | F17-0001〜2000 | Issue.md・PR.md・change.patch | `3b12564057c5a6ff3f4ebab45e463f8dcfab157c73d56537079b12c7175b5a16` | `24f53f63f2a98ccb…` |
 | `rdx17b.xz` | RDX17B-0001〜2100 | issue.md・pr.md・change.patch | `181f4e19a9603040393f238fa110e98b5b792414c23ac18c390adaf2c2db11b8` | `4626128bbf91c178…` |
 | `delta17.xz` | DELTA17-0001〜2145 | issue.md・pr.md・change.patch | `d8d778b06365da28ed2afab5d83ffd2c804d6e064e7693dc71c42e07813560d6` | `e0ea2b3d281c9481…` |
+| `cl17.xz` | CL17-0001〜2550 | issue.md・pr.md・change.patch | `2abb3638fe691dd363cf4d881dcc4e628b38080d4d3dcf792fe1978e43421a28` | `d159f767fa78dd82…` |
+| `fact17.xz` | FACT17-0001〜2042 | issue.md・pr.md・change.patch | `a90fd94f1ce2d7e084b9b15567ef309f2e4cc6d344e9d00b341948d44fdbd29b` | `b4baa7b434cb43ad…` |
+| `evt17.xz` | EVT17-0001〜2100 | issue.md・pr.md・change.patch | `b6e2862a96ecf49ba623bb105f2a43e4dfc6a10d62d8baeb70f4a3d4180ba237` | `47f54744e3253d2a…` |
