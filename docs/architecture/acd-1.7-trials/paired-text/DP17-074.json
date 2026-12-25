@@ -1,0 +1,26 @@
+{
+  "id": "DP17-074",
+  "section": "7.1",
+  "title": "後付けの条件と当初の条件を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      436,
+      439
+    ],
+    "phrase": "no further term or restriction, silence, delay or non-enforcement by the Dedicator narrows"
+  },
+  "trial": {
+    "lines": [
+      394,
+      397
+    ],
+    "phrase": "the Dedicator's further terms, restrictions, silence, delay or non-enforcement cannot narrow"
+  },
+  "counterexample": "the Dedicator's initial terms, restrictions, silence, delay or non-enforcement cannot narrow",
+  "clause_word_delta": -3,
+  "read_with": "10.2",
+  "scenario": "Dが複製を提供した翌週に制限を追加する。最初の表示と食い違っていた場合を対照とする。",
+  "review": "後から足された条件による縮小を防ぐ語を残す。そもそも適用が成立したかの判定は§10.2で先に行う。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
