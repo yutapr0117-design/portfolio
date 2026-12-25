@@ -376,10 +376,10 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        covenants as an intended beneficiary; ACD-1.4 named "You" as well. That
        person still holds the licences (Section 2.4).
    1.7-50. Section 7.4 [ACD-1.4 Section 5.3, 12.2]. Wider for recipients.
-       Anyone who receives a Result, something derived from the Work, or a
-       thing made by an act that Section 2.3 describes may rely on every
-       covenant and undertaking; ACD-1.4 named four Sections and those who
-       receive the Work.
+       Anyone who receives a Result or something derived from the Work, or who
+       obtains, directly or indirectly, a thing made by an act that Section 2.3
+       describes, may rely on every covenant and undertaking, as far as the law
+       permits; ACD-1.4 named four Sections and those who receive the Work.
    1.7-51. Section 7.5 [ACD-1.4 Section 2.8]. Heavier for the Dedicator. The
        Dedicator promises to transfer, license exclusively, or charge a right,
        claim, or application that the Dedication reaches only subject to the
