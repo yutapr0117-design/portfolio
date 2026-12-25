@@ -1,0 +1,26 @@
+{
+  "id": "DP17-057",
+  "section": "5.4",
+  "title": "虚偽表示をしない約束の参照先を追う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      358,
+      378
+    ],
+    "phrase": "an obligation not to make a false representation that Section 6.3 describes;"
+  },
+  "trial": {
+    "lines": [
+      318,
+      337
+    ],
+    "phrase": "an obligation not to make such a representation;"
+  },
+  "counterexample": "an obligation not to make any public representation;",
+  "clause_word_delta": -4,
+  "read_with": "6.3",
+  "scenario": "Dの推薦を偽るなという条件と、事実に即した説明でもDの名称には一切言及するなという条件を比べる。",
+  "review": "such が§6.3の虚偽表示を指し、真実の言及まで例外に入らないか。曖昧なら旧文の参照を戻して比較する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
