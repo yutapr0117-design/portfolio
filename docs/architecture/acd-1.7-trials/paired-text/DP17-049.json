@@ -1,0 +1,26 @@
+{
+  "id": "DP17-049",
+  "section": "5.1",
+  "title": "列挙にない方法で追加した制限を捉える",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      334,
+      338
+    ],
+    "phrase": "registration requirement, or any other collateral means, impose,"
+  },
+  "trial": {
+    "lines": [
+      294,
+      298
+    ],
+    "phrase": "registration requirement or other collateral means,"
+  },
+  "counterexample": "registration requirement or similar collateral means,",
+  "clause_word_delta": -3,
+  "read_with": "1.12",
+  "scenario": "Dが契約やサービス条件と異なる経路で、業務利用には追加の承諾が要ると告げる。",
+  "review": "列挙との類似性を新たに要求する読みに変わらないか。§1.12の例示の通則だけで結論を決めない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
