@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""OpenAI Codex の 12 系列 25,386 組 (76,158 file) を、圧縮した元の文書から取り出す (議題 178 の形・2026-12-25・ドシエ 5c09fc)。
+"""OpenAI Codex の 13 系列 27,480 組 (82,440 file) を、圧縮した元の文書から取り出す (議題 178 の形・2026-12-25・ドシエ 5c09fc)。
 
-元の文書の作成: OpenAI Codex。オーナーが 12 の zip (未投稿の issue と PR と差分) で渡した。RDX17B は、番号が RDX17 と重なる別の zip。読む物は隣の冊 (部品と手書きの分) に在る。
+元の文書の作成: OpenAI Codex。オーナーが 13 の zip (未投稿の issue と PR と差分) で渡した。RDX17B は、番号が RDX17 と重なる別の zip。読む物は隣の冊 (部品と手書きの分) に在る。
 
   python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py K17-0001            # 1 組を出す
   python3 -I docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py CLX17-0001 pr.md    # その 1 つだけ
