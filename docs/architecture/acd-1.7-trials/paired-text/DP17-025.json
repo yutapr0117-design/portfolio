@@ -1,0 +1,26 @@
+{
+  "id": "DP17-025",
+  "section": "2.5",
+  "title": "結果と作品の両方を使うことを請求の条件にしない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      222,
+      261
+    ],
+    "phrase": "that treats a use of the Work or of any Result,"
+  },
+  "trial": {
+    "lines": [
+      185,
+      224
+    ],
+    "phrase": "treating a use of the Work or of any Result,"
+  },
+  "counterexample": "treating a use of the Work and of any Result,",
+  "clause_word_delta": -5,
+  "read_with": "1.8",
+  "scenario": "受領者が原作のコピーを含まない出力だけを使う。次に同じ出力と原作の双方を使う。他の請求要件は固定する。",
+  "review": "出力単独でも§2.5(d)の検討に進むか。作品のコピーを出力そのものと誤認しないよう定義を照らす。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
