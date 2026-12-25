@@ -1,0 +1,26 @@
+{
+  "id": "DP17-079",
+  "section": "7.4",
+  "title": "受領者と製品取得者の両方に独立の入口を残す",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      467,
+      470
+    ],
+    "phrase": "Anyone who receives Covered Material, or who obtains,"
+  },
+  "trial": {
+    "lines": [
+      424,
+      427
+    ],
+    "phrase": "Anyone receiving Covered Material or obtaining,"
+  },
+  "counterexample": "Anyone receiving Covered Material and obtaining,",
+  "clause_word_delta": -2,
+  "read_with": "2.3",
+  "scenario": "ソースのみを受け取った人と、§2.3にいう行為で作られた物だけを取得した人を分ける。",
+  "review": "各人が独立に受益者の候補になれるか。製品そのものがCovered Materialではない事例で二経路の違いを確かめる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
