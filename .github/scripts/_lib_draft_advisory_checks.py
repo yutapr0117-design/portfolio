@@ -362,7 +362,7 @@ def run_changes_by_clause(check, _dr468) -> None:
 
     一覧の題の行が名指す版が直前の版なら (1.6 までの形) 何も見ない。道具の自己検査は Check 489 が回す。
     """
-    from check_changes_by_clause import carried, items, problems
+    from check_changes_by_clause import carried, items, named_missing, problems
     from _lib_draft_quotes import base_version
     lic, ver = _dr468.parent, _dr468.name.removeprefix("ACD-").removesuffix("-DRAFT.txt")
     lst, prev = lic / f"CHANGES-ACD-{ver}.txt", "1." + str(int(ver.split(".")[1]) - 1)
@@ -371,6 +371,7 @@ def run_changes_by_clause(check, _dr468) -> None:
     if not base or base == prev or not items(text):
         return
     bad = problems(text, _dr468.read_text(encoding="utf-8"), (lic / f"ACD-{base}.txt").read_text(encoding="utf-8"), base)
+    bad += named_missing(text, (lic / f"ACD-{base}.txt").read_text(encoding="utf-8"), base)  # 文が名指す旧版の条が [ ] に在るか (採掘の提案)
     maps = sorted((lic.parent / "docs" / "architecture" / f"acd-{ver}-trials").glob(f"CHANGES-CARRIED-*-{ver}.tsv"))
     old = lic / f"ACD-{prev}-CHANGELIST-APPENDIX.md"
     bad += carried(maps[-1].read_text(encoding="utf-8"), text, [old.read_text(encoding="utf-8")]) if maps and old.exists() else [
@@ -387,6 +388,7 @@ def run_changes_by_clause(check, _dr468) -> None:
     text10 = first.read_text(encoding="utf-8") if first.exists() else ""
     if "[ACD-1.0 Section" in text10:
         bad10 = problems(text10, _dr468.read_text(encoding="utf-8"), (lic / "ACD-1.0.txt").read_text(encoding="utf-8"), "1.0")
+        bad10 += named_missing(text10, (lic / "ACD-1.0.txt").read_text(encoding="utf-8"), "1.0")
         check(
             not bad10,
             f"Check 468aq: {first.name} の {len(items(text10))} 項は条ごとに向き 1 つの形で、ACD-1.0 と {ver} の条がどれも項か末の表に在る",
