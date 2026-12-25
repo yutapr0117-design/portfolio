@@ -1,0 +1,24 @@
+# LC17-803　既存の特許許諾で足りる場合を同じ寄稿事例で比較する
+
+OpenAI Codex 作成。議題137・157の未採用資料。ライセンス本文ではない。比較は [OSI の新規ライセンス基準7](https://opensource.org/licenses/review-process) に向けた反証用で、代替不能性や承認を立証しない。
+
+## 事例を固定する
+
+P社がホストHの版1に修正Cを提出する。受入れ時のHとCの組合せがP社の管理できる請求項を必然的に実施する。単独のCにはその特徴がない。公開の寄稿で、必要な投稿前通知と権限は満たすものとする。事実を一つずつ変える。
+
+| 比較先 | 版1に取り込まれた場合に見る箇所 | 結論が変わり得る事実 |
+|---|---|---|
+| [BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) | 特許条項(b)の追加時点、組合せ、必然性 | 追加時には実施せず版2で初めて実施する。ソースとバイナリの表示条件も別に見る |
+| [Apache-2.0](https://opensource.org/license/apache-2.0) | §1のContributorと§3の提出先作品との組合せ | 修正が取り込まれなかった場合。§3の訴訟に伴う終了は対象となる訴えの範囲を保つ |
+| [UPL-1.0](https://opensource.org/license/upl-1.0) | 提供時のソフトウェア自体と明示されたLarger Workのどちらで比較するか | Hが指定ファイルに記載されず、Cだけが提供された場合。記載なしを理由にC自体の経路まで消さない |
+| ACD試案 [§1.11](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L91-L105)・[§2.3](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L149-L174)・[§10.4](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L549-L577) | 寄稿によってのみ適用した者について、初回取込み時のホストを固定する | 不採用なら投稿時のホストへ戻る。寄稿の成立と請求項の支配を先に確認する |
+
+## 不採用の修正で再試験
+
+Hへの取込みだけを取り消す。購入者が自分でCをHに当てた場合、明示的な取込み不要の扱いが当事者に本当に必要かを確かめる。ACD側でも秘密保持付きの提出や除外表示があれば出発点が変わる。既存の許諾が足りる場合や、P社が未採用の修正まで許諾する意思を持たない場合、この例を採用理由から外す。
+
+## 英文案
+
+> Express patent grants for combinations already exist. Test the narrower case of an eligible public patch that the host project declines. The trial uses the host at submission for that case. Evidence of demand from both submitters and recipients is still missing from this hypothetical.
+
+この表は比較する論点を絞る。特定製品の非侵害、相互互換性、他のライセンスの全経路を判定しない。
