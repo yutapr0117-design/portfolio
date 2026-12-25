@@ -1,0 +1,26 @@
+{
+  "id": "DP17-089",
+  "section": "9.2",
+  "title": "切り離し後も他の法域で残部を保つ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      528,
+      533
+    ],
+    "phrase": "The remainder continues in full force everywhere."
+  },
+  "trial": {
+    "lines": [
+      485,
+      490
+    ],
+    "phrase": "The rest remains fully effective everywhere."
+  },
+  "counterexample": "The rest remains fully effective there.",
+  "clause_word_delta": -2,
+  "read_with": "2.7",
+  "scenario": "X国で一条を切り離し、Y国で別条に依拠する。次に依拠する場所だけをXに変える。",
+  "review": "切り離しの地域と残部が効く地域を別々に記録する。後者まで当該国に限定される読みが出ないか。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
