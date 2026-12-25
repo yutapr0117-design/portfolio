@@ -1,0 +1,26 @@
+{
+  "id": "DP17-060",
+  "section": "5.5",
+  "title": "素材だけの提供と遠隔実行だけの提供を別に扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      380,
+      388
+    ],
+    "phrase": "applies to that material, or to a service through which"
+  },
+  "trial": {
+    "lines": [
+      339,
+      347
+    ],
+    "phrase": "applies to that material or to a service through which"
+  },
+  "counterexample": "applies to that material and to a service through which",
+  "clause_word_delta": -2,
+  "read_with": "5.6",
+  "scenario": "Dが他の素材を配らず、利用者のために遠隔で原作を実行するサービスだけを提供する。",
+  "review": "二つの対象の併存が必須になっていないか。原作のコピーが返却されるときは後段の除外を別に読む。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
