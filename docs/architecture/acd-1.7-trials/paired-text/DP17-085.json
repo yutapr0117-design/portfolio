@@ -1,0 +1,26 @@
+{
+  "id": "DP17-085",
+  "section": "8.1",
+  "title": "公開継続と技術サポートを独立に読む",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      489,
+      498
+    ],
+    "phrase": "support or defend the Work or keep it available."
+  },
+  "trial": {
+    "lines": [
+      446,
+      455
+    ],
+    "phrase": "support, defend or keep available the Work."
+  },
+  "counterexample": "support, defend or keep updated the Work.",
+  "clause_word_delta": -6,
+  "read_with": "7.1",
+  "scenario": "Dは更新もサポートもやめたが、ダウンロード先だけを残している。次に公開も終了する。",
+  "review": "更新停止と配布停止は別の行為。公開維持の義務を否定する箇所が消えた場合は明示の有無を再評価し、直ちに義務が生じたとはしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
