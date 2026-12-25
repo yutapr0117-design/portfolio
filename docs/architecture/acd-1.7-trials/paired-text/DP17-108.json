@@ -1,0 +1,26 @@
+{
+  "id": "DP17-108",
+  "section": "10.6",
+  "title": "管理者の再移転で直近の譲受人を特定する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      644,
+      646
+    ],
+    "phrase": "the last assignee of that role from its holder."
+  },
+  "trial": {
+    "lines": [
+      597,
+      599
+    ],
+    "phrase": "the role's last assignee from the role's holder."
+  },
+  "counterexample": "the role's first assignee from the role's holder.",
+  "clause_word_delta": -1,
+  "read_with": "10.5",
+  "scenario": "初代AからB、BからCへ管理者の役割を順に移転した。BからCへの移転だけを取り除いた場合と比較する。",
+  "review": "二度の移転後はC、一度ならBと読めるか。文書を最初に発行した者に地位が固定されないかも調べる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
