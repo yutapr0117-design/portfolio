@@ -439,47 +439,64 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 **なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L62-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、残る責任を名指す書き方を法域ごとのライセンスの理由に挙げる。§14.1 と ACD-1.6 の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**ACD-1.6 と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
 
-### Q31. 日本法固有の論点（**Dedicator（適用者）の所在地**であるため必ず問われる）
-
-**ここは断定しないこと。** 助言を得ていない領域で断定すると、Q10（LLM 起草）で述べた「confidently invented doctrine」をまさに実演することになる。
+### Q31. 最初の適用者は日本に居る。日本法の下でも、許しは働くのか
 
 > **English:**
 >
-> I am in Japan, so three questions about Japanese law are fair and I will state
-> my position and its limits rather than assert an answer.
+> Japanese law comes up because the first Dedicator is in Japan, not because the text chose it:
+> ACD-1.4 names no governing law and no forum (§15.3). No lawyer has read the text under Japanese
+> law. What follows separates what the statute says from what stays open.
 >
-> **Can copyright be abandoned in Japan?** The Copyright Act does not provide an
-> abandonment procedure, and this dossier has not established the effectiveness
-> of Section 3 there. This is precisely why Section 4 does not wait for Section 3
-> to fail: if abandonment is ineffective here, an ordinary licence grant is still
-> on the page. We have not established that ACD's surrender is effective
-> in the United States either. The US Copyright Office does record documents
-> purporting to abandon copyright, but [Compendium §2311](https://www.copyright.gov/comp3/docs/compendium.pdf)
-> says, according to the author of PR 5330 (another AI; no copy is kept in `rounds/`
-> and we have not read the Office's PDF ourselves), that it offers no opinion on
-> their legal effect. Recordation is therefore not
-> proof of effective abandonment. The contrary views and limits of the record
-> we hold are in `ACD-1.0.jurisdictions.md` §5d; they do not settle US law in
-> either direction. Section 4 does not wait for Section 3 to fail: if abandonment
-> is ineffective, an independent licence grant is still on the page. Whether
-> that grant is effective also requires its own legal analysis.
+> **Copyright: the answer does not depend on abandonment.** The Copyright Act sets out no
+> procedure for giving copyright up, and this dossier has not established that the §3 surrender
+> takes effect in Japan. §4.1 is a licence, granted "independently of Section 3, and not as a
+> fallback for it" (§4.4), and a licence is a form the Act names: under Article 63(1) the owner may
+> permit another person to use the work, and under Article 63-2 the right to use can be asserted
+> against someone who acquires the copyright later. Read as that kind of permission, §4.1 has
+> a footing against a later buyer of the copyright that does not depend on §2.8.
 >
-> **Moral rights.** Article 59 makes them personal to the author and not
-> transferable, and the prevailing view is that they cannot be waived outright.
-> Section 12.2 therefore gives a covenant not to exercise them, and a consent, for
-> every jurisdiction — the covenant is the mechanism Japanese commercial practice
-> actually relies on — and Section 12.3 keeps both limited to this Work, because an unlimited renunciation would be more
-> vulnerable, not less.
+> **Moral rights: the clause has the two forms Japanese law is said to allow.** Article 59 makes
+> them personal to the author and not transferable. Shuji Sado, chair of Open Source Group Japan,
+> wrote on `license-review` in December 2026 that they can be neither waived nor assigned there, but
+> that an author can consent to particular uses or agree not to exercise them. §12.2 gives a consent
+> and a covenant not to exercise, for every jurisdiction, whether or not the §12.1 waiver has effect.
+> This is a clause OSI does not ask for: Pamela Chestek, then the committee's chair, wrote in March 2024 that, as far as
+> she knew, only the EUPL makes room for moral rights. It addresses a problem that has been raised on
+> OSI's own list: in September 2024 Mr Sado reported a legal review in his organisation which found
+> that an approved licence silent on moral rights left a risk in Japan that use could be stopped.
 >
-> **Succession.** Moral rights are protected after death, and relatives may act.
-> Section 12.4 aims the covenant and the consent at exactly those people, "to the fullest
-> extent the law permits" (ACD-1.0: "… permits the Dedicator to bind them") — which is a statement of intent and
-> a basis for notice and estoppel, not a claim that succession law is overridden.
+> **What stays open, and is not in our favour.**
 >
-> None of this has been confirmed by counsel, and Section 12 is where I would
-> most value a correction.
+> 1. *Recipients who do not know of the licence.* §2.3 asks for no acceptance. If the permission
+>    has to be a contract, Civil Code Article 527 lets it form without notice of acceptance only when
+>    there is a fact that counts as an intention to accept. Whether a person unaware of the licence
+>    meets that is not settled here.
+> 2. *A promise to the public.* The three Japanese judgments we hold that read contract terms as an
+>    agreement not to exercise moral rights concern contracts between two parties, not a promise
+>    to everyone. One of them set aside uses markedly contrary to ordinary use. §12.2 consents to
+>    "any act", which is wider than the "particular uses" Mr Sado described.
+> 3. *After the author's death.* Article 116 lets surviving family members make claims. Article 60
+>    excepts acts found not to be against the author's wishes, and a consent given in life bears on
+>    that without deciding it. §12.4 reaches those people only "to the fullest extent the law
+>    permits".
+> 4. *One co-owner alone.* Under Article 65(2) a jointly owned copyright can be exercised only by
+>    agreement of all the owners, and under Civil Code Articles 255 and 264 a share that is given up
+>    passes to the other co-owners, not to the public. Unless the others agree, a dedication by one
+>    co-owner may therefore give a recipient little in Japan.
 
-**なぜこう答えるか**: **Dedicator（適用者）が日本在住であること**は公開情報であり、**「日本法では公有化できないのでは」は必ず出る**。ここで曖昧に濁すと信用を失い、断定すると Q10 の懸念を裏書きする。**「立場を述べ、限界を述べ、助言を求める」**の 3 点セットが唯一の正解。
+**なぜこう答えるか**: 旧い答えは「放棄できるか・人格権・承継」の 3 点を AI の書いた一人称で述べていた。同じ文（§4 は §3 の失敗を待たない）を 2 度書き、日本法の問いの途中で米国著作権局の登録の扱いへ逸れ（根拠の PDF は我々が読んでいない）、いちばん助けになる 63 条・63 条の 2 と、いちばん不利な 527 条・65 条を挙げていなかった（2026-12-25・issue 21538）。米国の放棄の記録は `ACD-1.0.jurisdictions.md` §5d に在る。
+
+**根拠**:
+
+- 条文: 59 条・60 条・63 条・63 条の 2・民法 527 条は [写し](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt)、116 条は [写し](rounds/2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt)（請求の範囲は要約だけ）、65 条は [写し](rounds/2026-11-29-jp-chosakukenho-65-e-gov-snapshot.txt)、民法 255 条・264 条は [写し](rounds/2026-12-07-jp-minpo-255-264-co-ownership-share-waiver-e-gov-api-v2-snapshot.txt)。63 条 3 項は利用権の譲渡に著作権者の承諾を求め、§4.1 は *"transferable"* と書く。
+- Sado 氏 2026-12-17 [*"moral rights can neither be waived nor assigned"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L26) と 12-18 [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27)。どちらも別の提出（PMP-SBsSL 1.1）についての文で、ACD への評価ではない。
+- Sado 氏 2024-09（Blue Oak について）[*"posing a risk that usage could be stopped at any time"*](rounds/2024-09-license-review-ai-process-sado-publicity-data-licenses-observed.txt#L48)。同氏の組織の法務の判断の報告で、OSI の判断ではない。
+- 委員長だった Chestek 氏 2024-03-13 の、人格権に配慮するのは *"As far as I know"* EUPL だけ、という返事は `ACD-1.0.review-readings-7.md` §1.504。
+- 判決 3 件（トーセ事件の一審と控訴審・2023 年、宇宙戦艦ヤマト事件）は [写し](rounds/2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt) と `ACD-1.0.jurisdictions.md` §2b。トーセ事件の約定は「放棄し」と「一切の権利を主張しない」の両方を書いていた。
+
+**逆側**: Chestek 氏の返事は「人格権を扱わないことは、ほかのほぼ全てのライセンスにも当たる」という向きで、§12 が要ると言った文ではない。条を足したこと自体が *mission creep* と読まれうる（B8）。上の 4 点のうち 1 と 4 は、§4 を 63 条の許諾と読むほど強く当たる —— 助けになる読みと不利な読みが同じ入口に在る。特許の側は 99 条の通常実施権が 63 条の 2 と同じ向きだが、譲渡の承諾の主体が分かれる（`ACD-1.0.jurisdictions.md` §2b の 11-20 の段）。
+
+**合否**: (1) 答えが §3 の放棄が日本で効くことを前提にしていないか。(2) 有利な条（63 条・63 条の 2・§12.2）と、開いたままの 4 点を同じ答えの中で述べているか。(3) Sado 氏と Chestek 氏の文を、OSI の決定や ACD への評価として書いていないか。
 
 ### Q32. ある版が承認されたら、前の版と次の版はどう扱われるのか
 
