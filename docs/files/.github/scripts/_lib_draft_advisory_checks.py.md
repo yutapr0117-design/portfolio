@@ -34,3 +34,4 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の枝) / .git
 - 2026-12-25（機械層・本文の依頼）: `named_sections_missing` と `run_named_sections`（Check 468ap・ADVISORY）—— 作業版の CHANGELIST の主表が「…の冊 §N」と名指す試作の節が、冊に見出し（`## N. `）で在るかを見る。版を名指す形はその版の冊の家族に、名指さない形は作業版と直前の版の家族に当てる。範囲と「・」の列も開く。自己対照つき（冊に無い節を名指した主表で鳴る）。doctest 1 組。
 - 2026-12-25（機械層・議題 173）: `run_changes_by_clause`（Check 468aq・ADVISORY）—— 条ごとの一覧の形・漏れ・前の版の項の行き先を、`check_changes_by_clause.py` の関数で照らす。
 - 2026-12-25（機械層）: 468aq は、1.0 からの差の冊が条ごとの形（`[ACD-1.0 Section …]`）になったら、それも照らす。
+- 2026-12-25（機械層・採掘の提案）: 468aq に `named_missing` を足した —— 項の文が名指す旧版の条と、旧版の 1 つの条だけに在る引用が、角括弧に在るかを見る。節だけの名指しと、同じ文の 1.7 の条番号は数えない。

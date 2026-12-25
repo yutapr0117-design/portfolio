@@ -206,6 +206,56 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
     return out
 
 
+def clause_texts(text: str) -> dict[str, str]:
+    """条番号 → 条の字 (空白を畳んだ・区切り線より下・END OF TERMS まで)。"""
+    out, cur = {}, None
+    for ln in text.split(RULE, 1)[-1].split("\nEND OF TERMS", 1)[0].splitlines():
+        m = re.match(r"^  (\d+\.\d+)\s", ln)
+        cur = m[1] if m else None if re.match(r"^\S", ln) else cur
+        if cur:
+            out[cur] = out.get(cur, "") + " " + ln
+    return {k: flat(v) for k, v in out.items()}
+
+
+def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
+    r"""項の文が名指すか引く旧版の条が、角括弧に無い所 (採掘の提案・2026-12-25)。読み手は角括弧の番号で旧版へ戻る。
+
+    番号は旧版に結び付いた形だけを拾う (「ACD-1.4 Section N」「its Section N」「Section N of ACD-1.4」)。同じ文の 1.7 の条番号は数えない。
+    引用は、旧版を名指す文の中の 3 語以上の句で、旧版の 1 つの条だけに在る物を見る。節だけの名指し (Section 14) は数えない
+    (節の全部を指す文が在り、角括弧に全部の条を並べると読めなくなる)。
+
+    >>> B = f"x\n{RULE}\n  1.4  a\n  2.8  it reaches nothing else here\n  14.1  c\nEND OF TERMS\n"
+    >>> I = "   1.7-1. Section 1.3 [ACD-1.4 Section 1.4]. Narrower for recipients. "
+    >>> named_missing(I + 'ACD-1.4 Section 2.8 and its Section 14 said so; see Section 9.9.\n', B)
+    ['1.7-1: 文が名指す ACD-1.4 の 2.8 が [ ] に無い']
+    >>> named_missing(I + 'The words of ACD-1.4 "reaches nothing else" are gone.\n', B)
+    ['1.7-1: 引用「reaches nothing else」は ACD-1.4 の 2.8 の字だが [ ] に無い']
+    >>> named_missing(I.replace("1.4]", "1.4, 2.8, 14.1]") + 'ACD-1.4 Section 2.8 "reaches nothing else"; Section 14 of ACD-1.4.\n', B)
+    []
+    """
+    vid, num, out = re.escape(f"ACD-{base_id}"), r"\d+(?:\.\d+)?(?:\([a-z]\))?", []
+    lst = rf"({num}(?:(?:, and |, | and ){num})*)"
+    old = clause_texts(base)
+    for k, body in items(text):
+        m = HEAD.match(body)
+        if not m:
+            continue
+        have, rest = {c.split("(")[0] for c in (m[4] or "").split(", ") if c}, m[6]
+        named = [c.split("(")[0] for pat in (rf"{vid}(?:'s)? Sections? {lst}", rf"\bits Sections? {lst}", rf"Sections? {lst} of {vid}")
+                 for g in re.findall(pat, rest) for c in re.findall(num, g)]
+        for c in dict.fromkeys(named):
+            if "." in c and c not in have:
+                out.append(f"{k}: 文が名指す ACD-{base_id} の {c} が [ ] に無い")
+        for sent in re.split(r"(?<=[.;]) (?=[A-Z\"]|[a-z])", rest):
+            if f"ACD-{base_id}" not in sent:
+                continue
+            for q in re.findall(r'"([^"]+)"', sent):
+                at = [c for c, t in old.items() if q.strip(" .,;").lower() in t.lower()] if len(q.split()) > 2 else []
+                if len(at) == 1 and at[0] not in have:
+                    out.append(f"{k}: 引用「{q}」は ACD-{base_id} の {at[0]} の字だが [ ] に無い")
+    return list(dict.fromkeys(out))
+
+
 def carried(rows: str, text: str, old: list[str]) -> list[str]:
     r"""前の一覧の項 → 新しい項の対応表 (「1.6-60<TAB>1.7-1, 1.7-2」か「1.6-85<TAB>dropped: <理由>」) に、落ちた項が無いか。
 
@@ -284,7 +334,7 @@ def main(argv: list[str]) -> int:
         print("\n".join(bad) or f"{len(items(text))} 項: 形・向き・漏れの外れは 0")
     elif len(argv) == 3 and not argv[0].startswith("-"):
         text = read(argv[0])
-        bad = problems(text, read(argv[1]), read(argv[2]), base_id_of(text))
+        bad = problems(text, read(argv[1]), read(argv[2]), base_id_of(text)) + named_missing(text, read(argv[2]), base_id_of(text))
         print("\n".join(bad) or f"{len(items(text))} 項: 形・向き・漏れの外れは 0 (向きが正しいかは見ていない)")
     else:
         print(__doc__)

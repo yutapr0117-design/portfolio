@@ -522,6 +522,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 一覧の項の文が引く旧版の条を、角括弧に無くても通す —— 「この文が消えた」と書いた項から、その文の在る条へ戻れない形"
+            " (1.7-43 の型・2026-12-25・採掘の提案・機械層 b4c023)。named_missing の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": "                if len(at) == 1 and at[0] not in have:\n",
+    "replace": "                if False:\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
