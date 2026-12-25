@@ -50,6 +50,28 @@ def merge_from_lists(ch: Path) -> str:
     return FROM_MARKER.sub(body, text)
 
 
+def gate_list(ch: Path) -> str:
+    """門の読み手に渡す (そして GATE-PIN が覆う) 変更の一覧の文。題の行が比べる相手を名指し、案内の行の冊がほかの版からの差なら、
+    その冊を差し込まない (2026-12-25・機械層: 1.7 の一覧は 1.4 だけと比べると決めた (議題 173) のに、merge_from_lists が 1.6 からの
+    変更 88 行を差し込み、固定の予行で、読み手に 2 つの相手と比べた一覧が渡る形だった —— 1.6 の門を落とした型)。題の相手と案内の行の相手が
+    同じ一覧 (1.6 まで) は、いままでどおり元の位置へ戻す。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td); ch = L / "CHANGES-ACD-9.7.txt"
+    ...     _ = (L / "CHANGES-ACD-9.7-FROM-9.6.txt").write_text("t\\n\\n  Changes in this draft, relative to ACD-9.6:\\n    * x\\n")
+    ...     body = "\\n\\n  (The changes from ACD-9.6 are in LICENSES/CHANGES-ACD-9.7-FROM-9.6.txt.)\\n\\n   9.7-1. y\\n"
+    ...     _ = ch.write_text("ACD-9.7 -- CHANGES FROM ACD-9.4 (DRAFT)." + body); a = gate_list(ch)
+    ...     _ = ch.write_text("ACD-9.7 -- CHANGES FROM ACD-9.6 (DRAFT)." + body); b = gate_list(ch)
+    >>> "* x" in a, "(The changes from ACD-9.6 are in" in a, "* x" in b
+    (False, True, True)
+    """
+    text = ch.read_text(encoding="utf-8")
+    base = re.search(r"CHANGES FROM ACD-(\d+\.\d+)", text.split("\n", 1)[0])
+    others = {m.group("base") for m in FROM_MARKER.finditer(text) if m.group("base")}
+    return text if base and others and others != {base[1]} else merge_from_lists(ch)
+
+
 def with_changes(path: Path, text: str | None = None) -> str:
     """作業中の草案の文に、草案の外へ出した変更の一覧 (CHANGES-ACD-N.M.txt) を区切りの線の前へ戻した文を返す (2026-11-20)。
 
@@ -786,6 +808,9 @@ if __name__ == "__main__":
     errors, count = changelist_cost_self_test()
     adj = merge_adjacent_markers_self_test()
     errors, count = errors + adj, count + 1
+    import doctest  # 関数の実行例も回す (2026-12-25: 例を書いても、この自己検査が 1 つも回していなかった)
+    ran = doctest.testmod()
+    errors, count = errors + [f"doctest: {ran.failed} 例が外れた"] * ran.failed, count + ran.attempted
     for error in errors:
         print(error)
     print(f"changelist cost self-test: {count - len(errors)} passed / {count}")

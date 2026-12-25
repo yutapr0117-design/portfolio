@@ -52,3 +52,4 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 
 - `.github/scripts/moved_clauses.py`
 - `.github/scripts/prepare_version_freeze.py`
+- 2026-12-25（機械層・固定の予行）: 門の読み手に渡す一覧と GATE-PIN の sha は `_lib_draft_counts.gate_list` で作る。題の行が 1.4 との差を名乗る 1.7 の一覧に、1.6 からの変更の冊 88 行が差し込まれていた（議題 173 の「比べる相手は 1.4 だけ」と食い違う）。
