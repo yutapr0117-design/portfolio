@@ -1,0 +1,26 @@
+{
+  "id": "DP17-104",
+  "section": "10.4",
+  "title": "寄稿者の署名を構成する二つの要素を保つ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      596,
+      624
+    ],
+    "phrase": "adopts the notice of the place to which it is submitted, and the submission,"
+  },
+  "trial": {
+    "lines": [
+      549,
+      577
+    ],
+    "phrase": "adopts the submission and the notice of the place of submission"
+  },
+  "counterexample": "adopts the submission or the notice of the place of submission",
+  "clause_word_delta": -9,
+  "read_with": "1.11",
+  "scenario": "同じ寄稿に対して、投稿内容だけを保存した場合と、投稿場所の通知も一緒に保存した場合を比較する。",
+  "review": "署名として採ると書かれた要素は両方か。記録の保存を新たな適用条件にせず、文言が指す対象だけを特定する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
