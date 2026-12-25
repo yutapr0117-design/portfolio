@@ -382,3 +382,14 @@ def run_changes_by_clause(check, _dr468) -> None:
         f"Check 468aq (ADVISORY): {lst.name} の形か漏れの外れ {len(bad)}: " + " ／ ".join(bad[:5]) + " —— check_changes_by_clause.py が全部を並べる",
         blocking=False,
     )
+    # 1.0 からの差の冊も、同じ形 (「Section N.M [ACD-1.0 Section …]」) へ書き直した版から照らす (2026-12-25・本文の頼み。前の形の冊は見ない)
+    first = lst.with_name(lst.name.replace(".txt", "-FROM-1.0.txt"))
+    text10 = first.read_text(encoding="utf-8") if first.exists() else ""
+    if "[ACD-1.0 Section" in text10:
+        bad10 = problems(text10, _dr468.read_text(encoding="utf-8"), (lic / "ACD-1.0.txt").read_text(encoding="utf-8"), "1.0")
+        check(
+            not bad10,
+            f"Check 468aq: {first.name} の {len(items(text10))} 項は条ごとに向き 1 つの形で、ACD-1.0 と {ver} の条がどれも項か末の表に在る",
+            f"Check 468aq (ADVISORY): {first.name} の形か漏れの外れ {len(bad10)}: " + " ／ ".join(bad10[:5]),
+            blocking=False,
+        )
