@@ -1,0 +1,26 @@
+{
+  "id": "DP17-107",
+  "section": "10.5",
+  "title": "翻訳の配布者を管理者に限定しない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      626,
+      642
+    ],
+    "phrase": "The following are not modified texts. Anyone may distribute them:"
+  },
+  "trial": {
+    "lines": [
+      579,
+      595
+    ],
+    "phrase": "The following are not modified texts and anyone may distribute them:"
+  },
+  "counterexample": "The following are not modified texts and stewards may distribute them:",
+  "clause_word_delta": -1,
+  "read_with": "9.3",
+  "scenario": "翻訳であることと英語優先を明記した同じ文書を、管理者と第三者がそれぞれ配布する。",
+  "review": "列挙対象を配布する主体は誰でもよいか。新版を発行する権限と翻訳を配る許可を分離する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
