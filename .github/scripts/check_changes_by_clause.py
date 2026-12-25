@@ -24,7 +24,9 @@ r"""check_changes_by_clause.py — 条ごとに 1 項で書いた変更の一覧
 
   python3 .github/scripts/check_changes_by_clause.py LIST.txt FINAL.txt BASE.txt        # 外れを並べる (在れば rc=1)
   python3 .github/scripts/check_changes_by_clause.py --carried MAP.tsv LIST.txt OLD…    # 前の一覧の項が、どれも行き先を持つか
+  python3 .github/scripts/check_changes_by_clause.py --items FINAL.txt BASE.txt 1.0 PART…  # 番号を振る前の下書き (1 行 1 項・# は注) を合わせて照らす
   python3 .github/scripts/check_changes_by_clause.py --self-test
+比べる相手の版は、一覧の題の行 (「CHANGES FROM ACD-1.4」「DIFFERENCES FROM ACD-1.0」) から取る。
 """
 from __future__ import annotations
 
@@ -33,7 +35,7 @@ import sys
 from pathlib import Path
 
 RULE = "-" * 80
-ITEM = re.compile(r"(?m)^ {3}(\d+\.\d+-\d+)\. ")
+ITEM = re.compile(r"(?m)^ {2,3}(\d+\.\d+-\d+|\d+(?=\. (?:Section \d+\.\d+(?:\([a-z]\))? \[)))\. ")  # 「1.7-12. 」か、頭の形を持つ「12. 」(1.0 からの差の冊)
 N = r"\d+\.\d+(?:\([a-z]\))?"
 HEAD = re.compile(rf"Section ({N}) \[(new|ACD-(\d+\.\d+) Sections? ({N}(?:, {N})*))\]\. "
                   r"((?:Wider|Narrower|Heavier|Lighter) for [A-Za-z ,']+|The same in effect)\. (.+)")
@@ -59,6 +61,37 @@ def items(text: str) -> list[tuple[str, str]]:
         chunk = text[m.end():ms[i + 1].start() if i + 1 < len(ms) else len(text)]
         out.append((m[1], flat(re.split(r"\n(?=\S)", chunk)[0])))
     return out
+
+
+def base_id_of(text: str) -> str:
+    """一覧の題の行が名指す、比べる相手の版。無ければ 1.4 (出す版)。
+
+    >>> base_id_of("ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part.\\n"), base_id_of("ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT).\\n"), base_id_of("x\\n")
+    ('1.0', '1.4', '1.4')
+    """
+    m = re.search(r"(?:CHANGES|DIFFERENCES) FROM ACD-(\d+\.\d+)", text.split("\n", 1)[0])
+    return m[1] if m else "1.4"
+
+
+def assemble(parts: list[str], final_id: str, base_id: str) -> str:
+    """番号を振る前の下書き (1 行 1 項) を、主の条の順に番号を振って 1 本の一覧にする。「# 変わらない: 1.1 [1.1]; …」の注は末の表へ集める。
+
+    >>> print(assemble(["# x\\nSection 7.2 [ACD-1.0 Section 2.8]. Narrower for recipients. B.\\n# 変わらない: 4.5 [1.4]\\n", "Section 1.3 [new]. Wider for recipients. A.\\n"], "1.7", "1.0"))
+    ACD-1.7 -- DIFFERENCES FROM ACD-1.0
+    <BLANKLINE>
+       1. Section 1.3 [new]. Wider for recipients. A.
+       2. Section 7.2 [ACD-1.0 Section 2.8]. Narrower for recipients. B.
+    <BLANKLINE>
+    No change in effect:
+      4.5 [1.4].
+    <BLANKLINE>
+    """
+    lines = [ln.strip() for t in parts for ln in t.splitlines()]
+    rows = [ln for ln in lines if ln.startswith("Section ")]
+    rows.sort(key=lambda ln: [int(x) for x in re.findall(r"\d+", ln.split("[")[0])[:2]])
+    same = "; ".join(m for ln in lines if (g := re.match(r"# 変わらない: (.*)", ln)) for m in re.findall(r"\d+\.\d+ \[[\d., ]+\]", g[1]))
+    return (f"ACD-{final_id} -- DIFFERENCES FROM ACD-{base_id}\n\n" + "\n".join(f"   {i}. {ln}" for i, ln in enumerate(rows, 1))
+            + f"\n\nNo change in effect:\n  {same or 'none'}.\n")
 
 
 def table(text: str, head: str) -> list[str] | None:
@@ -213,9 +246,13 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--carried"] and len(argv) >= 4:
         bad = carried(read(argv[1]), read(argv[2]), [read(p) for p in argv[3:]])
         print("\n".join(bad) or "前の一覧の項は、どれも行き先を持つ")
+    elif argv[:1] == ["--items"] and len(argv) >= 5:
+        text = assemble([read(p) for p in argv[4:]], "1.7", argv[3])
+        bad = problems(text, read(argv[1]), read(argv[2]), argv[3])
+        print("\n".join(bad) or f"{len(items(text))} 項: 形・向き・漏れの外れは 0")
     elif len(argv) == 3 and not argv[0].startswith("-"):
         text = read(argv[0])
-        bad = problems(text, read(argv[1]), read(argv[2]))
+        bad = problems(text, read(argv[1]), read(argv[2]), base_id_of(text))
         print("\n".join(bad) or f"{len(items(text))} 項: 形・向き・漏れの外れは 0 (向きが正しいかは見ていない)")
     else:
         print(__doc__)
