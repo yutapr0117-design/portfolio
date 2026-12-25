@@ -1,0 +1,26 @@
+{
+  "id": "DP17-069",
+  "section": "6.3",
+  "title": "表示を省いたことだけと虚偽を付け加えた場合を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      418,
+      422
+    ],
+    "phrase": "Neither omitting attribution alone nor retaining a notice"
+  },
+  "trial": {
+    "lines": [
+      376,
+      380
+    ],
+    "phrase": "Omitting attribution alone, or retaining a notice"
+  },
+  "counterexample": "Omitting attribution deliberately, or retaining a notice",
+  "clause_word_delta": -1,
+  "read_with": "5.4",
+  "scenario": "故意に表示を外しただけの場合と、そこにDが別作品を制作したという虚偽を追加した場合を比較する。",
+  "review": "alone は他の表示の有無を、deliberately は意図を問う。故意かどうかだけで単独省略の例から外れていないかを点検する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
