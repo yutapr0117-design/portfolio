@@ -324,18 +324,53 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 **Q. 特許報復条項（defensive termination）がない。Apache-2.0 §3 を持たないのは弱点では。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> This is a real design choice and I will defend it rather than concede it.
-> [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) terminates patent licences for the particular Work when the recipient initiates patent litigation alleging direct or contributory infringement by that Work or an incorporated Contribution, including by counterclaim or cross-claim. ACD-1.4 §8.2 makes its patent licences not terminable by the Dedicator under this Dedication on any ground, including the recipient's commencing or participating in patent litigation. Section 10.4 addresses termination; the Dedicator still makes covenants that can be breached.
-> Adding retaliation would give the user something to lose, which is exactly what
-> Section 10 removes.
+> It is a cost, and it falls on the person who applies ACD, not on the recipient. Licences without
+> such a clause have been approved before.
 >
-> I recognise the cost: ACD-1.0 gives up the defensive benefit that Apache-2.0's
-> users get. Someone who wants that benefit should use Apache-2.0, and I would
-> say so to them. What I did not want was an instrument that is described as
-> unconditional and then turns out to have one condition hidden in the patent
-> section.
+> **What the text does.** [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) ends the
+> patent licences for a work when the recipient files a suit, a counterclaim or cross-claim
+> included, saying that the work infringes a patent. ACD-1.4 §8.2 has no such provision and gives
+> the reason: such a provision *"operates as a condition on permission already given, and Section
+> 10.1 admits no condition, so the absence follows from the structure of this Dedication rather
+> than from a policy preference expressed here"*. We do not say that leaving it out is better. We
+> say that a text with no condition on the recipient cannot contain it.
+>
+> **The question has been asked before, of a licence that was then approved.** In January 2016
+> Carlo Piana asked McCoy Smith, who had submitted the licence now called BSD-2-Clause-Patent, why
+> it left retaliation out. He added: [*"This is not an objection"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L126),
+> and that retaliation [*"is obviously not something that would increase the"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L127-L128)
+> *"compliance with OSD"*. Smith answered that the clause was removed so that the licence would be
+> [*"GPLv2 compatible according to FSF"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L346)'s
+> criteria. OSI announced the approval in [April 2017](rounds/2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt#L16-L17).
+> UPL-1.0 and BlueOak-1.0.0, also approved, grant patents and say nothing about litigation either
+> ([the three texts](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt)).
+>
+> **What is different in ACD, and against us.** Those three stay silent, and each keeps one
+> condition, a notice. ACD-1.4 has none on a recipient in respect of the Work, other than as a
+> Dedicator, and says expressly that a suit *"against the Dedicator or any other person"* ends
+> nothing. Its grant also names models and outputs (§8.4). So the Dedicator gives up more than a
+> licensor does under those three. Smith's reason was a practical one, not ours.
+>
+> **Why other licences carry it.** It makes a user think before suing. Luis Villa, who helped
+> draft MPL-2.0, wrote in August 2026 that a major software company, a frequent patent litigator,
+> had told them it would [*"never ship MPL 2 software because of that, which we counted as a win"*](rounds/2026-08-license-review-openmdw-villa-mpl2-defensive-clause-observed.txt#L24);
+> *that* is MPL-2.0's clause, which ends the copyright grants too. ACD keeps no such company out.
+>
+> **What the Dedicator still has.** §8.1 and §8.4 reach patent claims only as to the acts they
+> describe (§8.3), and §5.1 leaves patent infringement to Section 8. A Dedicator who is sued can
+> still assert a claim of its own that those grants do not reach. It cannot take back what it has
+> granted. Someone who wants that deterrent should use Apache-2.0 or MPL-2.0. No lawyer has
+> checked this reading.
+
+**なぜこう答えるか**: 費用を先に認め、それを負うのが受領者でなく適用者だと言う。次に、同じ問いが承認の前に出て、問うた本人が異議ではないと言った先例を引く。最後に、先例と違う所（ACD の側が多く手放す）を自分から言う。構造の理由は「持てない」であって「無い方が良い」ではない（`ACD-1.0.against.md` #174・`ACD-1.0.submission-reference.md` §4）。
+
+**決める側の文（両側）**: 有利 —— McCoy Smith 氏（当時は委員）は OSI の記事（2025-12-04）で、明示の特許許諾は [*"with or without defensive termination provisions"*](rounds/2026-11-07-osi-blog-patents-and-open-source-snapshot.txt) で危険を減らすと書いた。Fontana 氏は 2026-08-29 に、OpenMDW から防御的終了を外した版を *"An obvious case for approval"* の例に挙げた（`ACD-1.0.review-readings-7.md` §1.496）。不利 —— Smith 氏は 2025-05-14 に、別の提出の特許の条について、OSD の違反とは思わないが、この広さで特許を持つ者に採られるかは論点だと書いた（`ACD-1.0.against.md` #107）。報復の条が無いことは、その費用を重くする側に働く。
+
+**逆側**: (1) Piana 氏の文は 2016 年の個人の発言で、ACD を読んだものではない。(2) BSD-2-Clause-Patent の許諾は作品とその寄与の組合せに限られ、モデルや出力を名指さない。報復の条が無くても承認された、という事実は、§8.4 の広さまで承認された例ではない。(3) 「適用者に残る請求項」は、訴えた相手が Work の外で使う技術の請求項に限られ、抑止としてどれほど働くかは測っていない。
+
+**2026-12-25 訂正**: 旧答えは *"This is a real design choice and I will defend it rather than concede it"* と始まり、費用を *"ACD-1.0 gives up"* と 1.0 で述べていた。1.4 の §8.2 は不在を方針の選びではないと言うので、答えが本文と逆を言っていた。BSD+Patent の審査で同じ問いが出ていたことは `ACD-1.0.gap-measurements.md`（BSD + Patent の節）に在ったが、この答えは引いていなかった。
 
 **Q. §8.4 はモデル・重み・出力にまで特許ライセンスを及ぼすと言うが、前例がない。**
 
