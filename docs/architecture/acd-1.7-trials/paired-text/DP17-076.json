@@ -1,0 +1,26 @@
+{
+  "id": "DP17-076",
+  "section": "7.2",
+  "title": "権限の発生時と死後に行使できる時期を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      441,
+      461
+    ],
+    "phrase": "after the Dedicator's death or dissolution, however that entitlement arose;"
+  },
+  "trial": {
+    "lines": [
+      399,
+      418
+    ],
+    "phrase": "however that entitlement arose, to exercise or enforce after the Dedicator's death or dissolution"
+  },
+  "counterexample": "however that entitlement arose, to exercise or enforce before the Dedicator's death or dissolution",
+  "clause_word_delta": -4,
+  "read_with": "2.6",
+  "scenario": "Dの生前に選任され、死後に初めて人格権を行使できる者を、死後に選任された者と比べる。",
+  "review": "時を表す句が選任時と権利行使のどちらに掛かるか。語順の変更で前者を落とすなら同等の短縮とは扱わない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
