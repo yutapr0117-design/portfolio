@@ -49,3 +49,4 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 - 2026-12-25（機械層）: 表に `_lib_minutes_pages.py --self-test`（13 例）を足し、`census_board_minutes.py` の数を 7 → 9 にした。
 - 2026-12-25（機械層・議題 173）: 表に `check_changes_by_clause.py --self-test`（10 例）を足した。
 - 2026-12-25（機械層）: 表に `_lib_freeze_history.py --self-test`（8 例）を足した。
+- 2026-12-25（機械層・議題 178）: 表に `docs/architecture/acd-1.7-trials/packs-1225/rebuild_packs.py --self-test` を足した（`.github/scripts` の外の道具の 1 本目・path は `../../` で書く）。

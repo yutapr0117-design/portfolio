@@ -110,6 +110,9 @@ def tools489(draft_version: str) -> tuple:
         (["check_changes_by_clause.py", "--self-test"], r"changes-by-clause self-test: 10 passed / 10"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 16 passed / 16"),
         (["_lib_freeze_history.py", "--self-test"], r"freeze-history self-test: 8 passed / 8"),
+        # .github/scripts の外の道具 (試案の dir)。オーナーの zip 6,000 組を部品から 1 byte も違わず作り直す (議題 178・約 0.4 秒)
+        (["../../docs/architecture/acd-1.7-trials/packs-1225/rebuild_packs.py", "--self-test"],
+         r"ACD17-I2K 2,000 組・6,000 file 元の zip と同じ\nPXW17 2,000 組・6,000 file 元の zip と同じ\nFV17 2,000 組・6,000 file 元の zip と同じ"),
         (["_lib_snapshot_forms.py", "--self-test"], r"snapshot-forms self-test: 5 passed / 5"),
         (["_lib_authoring_ai.py", "--self-test"], r"authoring-ai self-test: 15 passed / 15"),
         (["bundle_trial_prs.py", "--self-test"], r"bundle-trial-prs self-test: ([1-9]\d*) passed / \1"),
