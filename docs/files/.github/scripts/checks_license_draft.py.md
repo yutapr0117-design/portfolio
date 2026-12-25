@@ -64,3 +64,4 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 - 2026-12-22: 468m の本体を `_lib_draft_markers.steward_rule_468m()` へ無改変で移した（900 → 863 行・advisory の予算 900 にちょうど達していた）。468 の呼び手は `_bad468 += steward_rule_468m(_t468)` の 1 行。
 - 2026-12-25（機械層）: Check 468ap（ADVISORY）の呼び出しと docstring の項を足した（本体は `_lib_draft_advisory_checks.run_named_sections`）。
 - 2026-12-25（機械層・本文の注文・議題 173）: **Check 468b** の本体を `_lib_draft_quotes.py` へ出し、一覧の題が出す版を名乗るときは、その版の字の引用を凍結した本文に当てる。
+- 2026-12-25（機械層・議題 173）: **468ae** が「every item of the list for ACD-N.M」の言い回しを読み、凍結した版の一覧の付録で照らす（1.7 の FROM-1.0 で、照らさなくなっていた）。**468aq**（ADVISORY）の呼び出しを足した。
