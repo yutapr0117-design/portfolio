@@ -1,0 +1,26 @@
+{
+  "id": "DP17-048",
+  "section": "5.1",
+  "title": "登録手続を通じた追加条件を拾う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      334,
+      338
+    ],
+    "phrase": "by contract, terms of service, acceptable-use policy, access condition, registration requirement, or any other collateral means, impose,"
+  },
+  "trial": {
+    "lines": [
+      294,
+      298
+    ],
+    "phrase": "by contract, terms of service, acceptable-use policy, access condition, registration requirement or other collateral means,"
+  },
+  "counterexample": "by contract, terms of service, acceptable-use policy, access condition, purchase requirement or other collateral means,",
+  "clause_word_delta": -3,
+  "read_with": "4.2",
+  "scenario": "Dが再配布の前に登録を求める条件を、利用規約から無料の登録画面だけに移す。",
+  "review": "有料販売の有無を変えずに登録だけを動かす。残余の手段にも読める場合は、明示例を失うことと禁止自体の消滅を区別する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
