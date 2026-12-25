@@ -205,9 +205,11 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > work, within the limitations of the law -- can still be effective in a FOSS
 > license."](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L91-L91)
 > None of them cited a judgment, and Smith added that he could not say so with certainty. Against them,
-> Russell Nelson, who then handled licence approval, had written in 2002 that a licence that is not a
-> contract cannot make a recipient give up warranty rights:
-> ["Only a contract can do that."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L58-L61)
+> Russell Nelson, who then handled licence approval, had written in 2002, reporting what "various legal
+> scholars" had told him, that a licence that is not a contract cannot make a recipient give up warranty
+> rights: ["Only a contract can do that."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L58-L61)
+> He concluded that, as the law stood, ["a warranty disclaimer needs
+> agreement."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L62-L63)
 > Rosen's reason was that handing over software is a contractual act; ACD-1.4 asks for no act of
 > acceptance (Section 2.3), so that reason helps it less. ACD-1.4 therefore states the disclaimer
 > whether or not a right is left, and we do not say that a court would apply it. If it does not hold,
@@ -234,7 +236,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 **逆側**:
 
 - **効いた所では、許諾の対象が無い。** 上の英文はこれを自分から認める。FAQ の同じ段は、公有は許諾でないので OSI の審査を通りようがないと述べる。§3 が効く法域だけを見る審査者には、1.4 は「許諾の対象が残らない文書」に見える。Unlicense の承認は同じ形が通った記録だが、委員会の推薦がこの点を論じたかは確かめていない。
-- **免責は文に残るが、公有になった作品の受け手を縛るかは確立していない。** **2026-12-25 訂正**: 旧文は「我々は確かめていない」とだけ書いていた（議題 180・ドシエ）。同じ問いは `license-discuss` 2016-08 で論じられ、写しも読みもドシエに在った（[`reviewer-positions.md`](ACD-1.0.reviewer-positions.md) の Smith 氏 2016-08-16 の行・[`review-readings-9.md`](ACD-1.0.review-readings-9.md) の Smith 氏 2016-08-17 の項）のに、この答えが引いていなかった。上の英文に置いた。**有利な側**: 3 人とも、著作権の許諾が無ければ免責も落ちるという前提を疑った。Smith 氏は翌日、公有の素材に免責を付けている米国司法省のサイトを [*"a pretty concrete example"*](rounds/2016-08-license-discuss-arl-osl-smith-doj-disclaimer-observed.txt#L30-L30) に挙げた。**限り**: (1) 判決は 1 つも挙がっていない。行政の慣行と弁護士の見方である。(2) 3 人が見ていたのは CC0・Apache-2.0 と米国の話で、ACD ではない。(3) Fontana 氏は 2017-03-01 に、CC0 に [*"limitation of liability provision"*](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L504-L504) は見当たらないと書いた。Smith 氏の言う *waiver of liability* は、1.4 で言えば §13 の側に近く、§14 まで支えるとは読めない。(4) 契約でなければ保証の権利を手放させられないという側（Nelson 氏 2002・不利な事実 #321）は残る。FAQ が「分からない」と書く点を、1.4 が埋めたとは言えない。
+- **免責は文に残るが、公有になった作品の受け手を縛るかは確立していない。** **2026-12-25 訂正**: 旧文は「我々は確かめていない」とだけ書いていた（議題 180・ドシエ）。同じ問いは `license-discuss` 2016-08 で論じられ、写しも読みもドシエに在った（[`reviewer-positions.md`](ACD-1.0.reviewer-positions.md) の Smith 氏 2016-08-16 の行・[`review-readings-9.md`](ACD-1.0.review-readings-9.md) の Smith 氏 2016-08-17 の項）のに、この答えが引いていなかった。上の英文に置いた。**有利な側**: 3 人とも、著作権の許諾が無ければ免責も落ちるという前提を疑った。Smith 氏は翌日、公有の素材に免責を付けている米国司法省のサイトを [*"a pretty concrete example"*](rounds/2016-08-license-discuss-arl-osl-smith-doj-disclaimer-observed.txt#L30-L30) に挙げた。**限り**: (1) 判決は 1 つも挙がっていない。行政の慣行と弁護士の見方である。(2) 3 人が見ていたのは CC0・Apache-2.0 と米国の話で、ACD ではない。(3) Fontana 氏は 2017-03-01 に、CC0 に [*"limitation of liability provision"*](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L504-L504) は見当たらないと書いた。Smith 氏の言う *waiver of liability* は、1.4 で言えば §13 の側に近く、§14 まで支えるとは読めない。(4) 契約でなければ保証の権利を手放させられないという側（Nelson 氏 2002・不利な事実 #321）は残る。氏は自分の読みでなく、法律の研究者から聞いた話として書いている。結びの *"a warranty disclaimer needs agreement"* は、受諾を求めない 1.4 にまっすぐ当たる。FAQ が「分からない」と書く点を、1.4 が埋めたとは言えない。
 - **初めから権利が無い素材では、もう 1 つ手前の問いが在る。** 上の 2016 年の素材は、放棄した物でなく、米国で初めから権利の無い物だった。1.4 の §1.4 は Dedicator を *"to the extent that person or entity holds or may hold"* 権利と書くので、権利が何も無ければ適用者は Dedicator でなく、§13 と §14 が誰も守らない、と読まれうる（正誤表 E93・1.5 で閉じた）。*may hold* の語が大半に答えるが、上の英文の「免責を述べている」は、この読みが立たないことを前提にしている。
 - **Jaeger 氏の見解は 1 国・1 人のもので、Unlicense について書かれている。** 氏は ACD を読んでいない。人格権は残る、とも書いている（採掘）。
 - **Unlicense との差は不利な側にもある。** あちらは広く使われた後の legacy の申請で、法律家の意見が付き、推薦は Special Purpose の分類だった（`submission-reference.md` §1 の 4 つの差）。1.4 はどれも借りられない。
