@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.6-CHANGELIST-FROM-1.0.md
 
 ## What
 
-`license-discuss` に投稿した ACD-1.0 と 1.7 草案の、正味の差の英文の一覧（33 項）。
+`license-discuss` に投稿した ACD-1.0 と 1.7 草案の、正味の差の英文の一覧。条ごとに 1 項・向き 1 つで、末に「変わらない」「消えた」の表が在る。
 
 ## Why
 
@@ -17,16 +17,16 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.6-CHANGELIST-FROM-1.0.md
 
 ## How
 
-項の番号（1.5-N・1.6-N）は、凍結した 1.6 の一覧の番号を指す。1.7 の一覧の項へは `docs/architecture/acd-1.7-trials/CHANGES-CARRIED-1.6-1.7.tsv` で辿る。
+項の番号は、この冊の中だけの通し番号。頭は `Section N.M [ACD-1.0 Section …]. <向き>.` の形で、1.4 からの一覧（`CHANGES-ACD-1.7.txt`）と揃えた。
 
 ## Constraints
 
-1.6 の冊を持ち越した形で、条ごとの書き直しはしていない。`CHANGES-ACD-1.7.txt` と食い違う向きを書かない。
+比べるのは 1.0 と 1.7 の字だけ。途中の版の形や、前の冊の項の番号を持ち込まない（前の冊は、古い説明と、それを覆す後の説明が 1 項に並んでいた）。
 
 ## Change impact
 
-段 6b の前に条ごとに書き直すかを決める。Check 468ae は、この冊が「every item」と言わないので ADVISORY で鳴る。
+1.7 の条の字を動かしたら、同じ PR でこの冊の項も直す。
 
 ## Audience-specific notes
 
-- **監査人**: 1.4 からの一覧とは比べる相手が違うので、同じ変更の向きが逆になる項が在る（冊の頭が名指す）。
+- **監査人**: 1.4 からの一覧とは比べる相手が違うので、同じ条でも向きが違うことが在る（冊の頭がそう書く）。
