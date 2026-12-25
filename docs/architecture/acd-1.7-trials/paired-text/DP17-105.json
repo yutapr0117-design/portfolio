@@ -1,0 +1,26 @@
+{
+  "id": "DP17-105",
+  "section": "10.4",
+  "title": "未採用の提案を引き取る義務を生じさせない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      596,
+      624
+    ],
+    "phrase": "Nothing in Section 10.4 obliges anyone to submit or to accept anything."
+  },
+  "trial": {
+    "lines": [
+      549,
+      577
+    ],
+    "phrase": "Section 10.4 obliges no one to submit or accept anything."
+  },
+  "counterexample": "Section 10.4 obliges each party to submit or accept anything.",
+  "clause_word_delta": -9,
+  "read_with": "1.11",
+  "scenario": "寄稿者が送信を見送る例と、管理者が届いた提案を受け入れない例を比較する。",
+  "review": "送る側と受ける側の双方が自由か。実際に作品へ取り込んだ場合の識別の約束と切り分ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
