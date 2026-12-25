@@ -1,0 +1,26 @@
+{
+  "id": "DP17-053",
+  "section": "5.2",
+  "title": "権利情報を表す数値と符号を両方含める",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      340,
+      352
+    ],
+    "phrase": "including a number or code representing that information"
+  },
+  "trial": {
+    "lines": [
+      300,
+      312
+    ],
+    "phrase": "including any number or code representing that information"
+  },
+  "counterexample": "including any number and code representing that information",
+  "clause_word_delta": -12,
+  "read_with": "6.3",
+  "scenario": "Dが権利者を識別する数値だけを付けた複製と、別の符号も添えた複製を用意する。",
+  "review": "情報を表す数値単独でも明示例に入るか。数字であるだけの通し番号は別に扱う。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

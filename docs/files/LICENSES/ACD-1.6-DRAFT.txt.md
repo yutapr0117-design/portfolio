@@ -1,31 +1,31 @@
 ---
 file: LICENSES/ACD-1.6-DRAFT.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md / LICENSES/ACD-1.5.txt
+last-updated: 2026-12-25
+canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.7-DRAFT.txt
 ---
 
 # LICENSES/ACD-1.6-DRAFT.txt
 
 ## What
 
-ACD-1.6 の作業中の草案。2026-12-04 に ACD-1.5 の確定本文を基に作り始めた。
+ACD-1.6 が 2026-12-25 に確定済みであることを知らせるpointer。作業中の草案本文はここには置かない。
 
 ## Why
 
-凍結した ACD-1.5 の本文を保ちながら、次版の変更を検討する。
+旧草案への参照から確定本文と次の作業場へ辿れるようにする。
 
 ## How
 
-本文の変更は `CHANGES-ACD-1.6.txt` の英文一覧と `ACD-1.6-CHANGELIST.md` の理由・費用へ同時に記録し、差分と照合する。
+確定本文は `ACD-1.6.txt`、次の草案は `ACD-1.7-DRAFT.txt` を読む。
 
 ## Constraints
 
-草案は未適用・未提出の作業場である。確定済みの正文とは区別する。
+HAS BEEN FROZEN の印を保ち、作業中の草案として選ばせない。
 
 ## Change impact
 
-確定する日は prepare_version_freeze.py と既存の提出ゲートに従い、本文と説明の対応を確認する。
+過去の確定日と版の説明を、次版の現在の状態へ置き換えない。
 
 ## Audience-specific notes
 

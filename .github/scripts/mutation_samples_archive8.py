@@ -450,36 +450,4 @@ MUTATIONS_ARCHIVE8 = [
     "replace": "covenant in Section 5.3, 5.1, or 7.5",
     "check": CHECK,
 },
-    {
-    "name": "Check 468ae: 1.0 からの差の一覧から項 1.6-55 の名指しを外す —— 「every item」と言いながら CHANGES の 1 項を名指さない形へ "
-            "(2026-12-08・議題 90 の後の採用で 20 項・議題 97 の後で 24 項が漏れていた型)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "Dedicator controls it (item 1.6-55).",
-    "replace": "Dedicator controls it (item 1.6-5).",
-    "check": CHECK,
-},
-    {
-    "name": "Check 468ae: 1.0 からの差の一覧から、ITEMS の冊へ移した項 1.5-36 の名指しを外す —— 項の集合を元の冊だけで組むと、移した項の"
-            "名指しが消えても緑のまま (2026-12-09・議題 107 の分冊)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "(items 1.5-36 and 1.6-8)",
-    "replace": "(item 1.6-8)",
-    "check": CHECK,
-},
-    {
-    "name": "Check 468ae: (逆向き) 1.0 からの差の一覧に CHANGES に無い番号 1.6-999 の名指しを足す —— 項を消したか振り直したのに"
-            "古い番号が残る形 (2026-12-08)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "Dedicator controls it (item 1.6-55).",
-    "replace": "Dedicator controls it (item 1.6-55, 1.6-999).",
-    "check": CHECK,
-},
-    {
-    "name": "Check 468: 変更の一覧の案内の行が無い冊を名指す —— merge_from_lists は案内の行を残すだけなので、冊の名を打ち間違えると冒頭の 1.5 からの"
-            "変更が黙って草案の冒頭から落ちる (2026-12-09・議題 107 の道具の後・機械層)",
-    "file": CURRENT_CHANGES,
-    "find": f"  (The changes from ACD-{PREVIOUS_VER} are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-{PREVIOUS_VER}.txt.)\n",
-    "replace": f"  (The changes from ACD-0.9 are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-0.9.txt.)\n",
-    "check": CHECK,
-},
 ]

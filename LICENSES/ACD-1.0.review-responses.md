@@ -33,7 +33,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 ### 3 つの原則
 
 1. **認めるべき指摘は即座に認める。** この種のリストで最も心証を損なうのは、弱点を指摘されたときに言い繕うことである。本ドシエには「認める」と書いた項目が実際にある（§4）。
-2. **本文は凍結中なので、その場で直さない。** 妥当な指摘を受けたときの正しい返答は「その指摘は正しい。次版でこう直す」であり（**2026-09-28 訂正**: 1.1 は 2026-09-17 に確定・凍結済みなので、いま直す先は次版である。旧文は「1.1」を名指ししたまま残っていた。**2026-10-17 追記**: 1.2 も確定したので、いまの作業場は `ACD-1.3-DRAFT.txt`。**2026-10-29 追記**: 1.3 も 2026-10-25 に確定したので、いまの作業場は `ACD-1.4-DRAFT.txt`。**2026-11-23 追記**: 1.4 も 2026-11-23 に確定したので、いまの作業場は `ACD-1.5-DRAFT.txt`。**2026-12-04 追記**: 1.5 も 2026-12-04 に確定したので、いまの作業場は `ACD-1.6-DRAFT.txt`。版が動くたびにここが古くなるので、以後は `LICENSES/README.md` の「次版の草案」行と Check 468k が権威）、審査中に差し替えることではない。審査側が見ているテキストと公開されているテキストが食い違うのが最悪である。
+2. **本文は凍結中なので、その場で直さない。** 妥当な指摘を受けたときの正しい返答は「その指摘は正しい。次版でこう直す」であり（**2026-09-28 訂正**: 1.1 は 2026-09-17 に確定・凍結済みなので、いま直す先は次版である。旧文は「1.1」を名指ししたまま残っていた。**2026-10-17 追記**: 1.2 も確定したので、いまの作業場は `ACD-1.3-DRAFT.txt`。**2026-10-29 追記**: 1.3 も 2026-10-25 に確定したので、いまの作業場は `ACD-1.4-DRAFT.txt`。**2026-11-23 追記**: 1.4 も 2026-11-23 に確定したので、いまの作業場は `ACD-1.5-DRAFT.txt`。**2026-12-04 追記**: 1.5 も 2026-12-04 に確定したので、いまの作業場は `ACD-1.6-DRAFT.txt`。**2026-12-25 追記**: 1.6 も 2026-12-25 に確定したので、いまの作業場は `ACD-1.7-DRAFT.txt`。版が動くたびにここが古くなるので、以後は `LICENSES/README.md` の「次版の草案」行と Check 468k が権威）、審査中に差し替えることではない。審査側が見ているテキストと公開されているテキストが食い違うのが最悪である。
 3. **保証しない。** 「承認されるはずだ」と述べない。求めているのはレビュー結果であって同意ではない。
 
 ---
@@ -364,8 +364,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > and 16.2), and where the promises in Section 5 stop. None of it is a condition on
 > a person who uses the Work (Section 10.1). That answers "proscriptive", not "wordy".
 >
-> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this
-> repository applies it; but one of two readers at its gate found two changes of effect that
+> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this repository applied it from 2026-12-04 to 2026-12-25; but one of two readers at its gate found two changes of effect that
 > its list of changes shows and does not say, so it was not made the text to submit. The
 > next draft, built on it, is capped at GPL-3.0's 5,644 words from the title, and its terms
 > alone are still longer than GPL-3.0's. If the Committee's view is that ACD-1.4 is too

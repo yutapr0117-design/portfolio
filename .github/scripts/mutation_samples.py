@@ -174,15 +174,6 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 468ag: 逐条の冊から 7.4 の行の T204 の名指しを外す —— 主表で草案へ入れた試作が逐条の冊に出ない形 (2026-12-10・#8391 が"
-            "消した鳴り残りの 1 件を戻す。逐条の冊が議題 97 で止まっていた型)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
-    "find": "7.4 の句は T204 を含む —— 定義語の揺れの試作 T204 の 7.4 の分",  # 同じ文に 2 度出る (片方だけ外すと鳴らない)
-    "replace": "7.4 の句は定義語の揺れを含む —— 定義語の揺れの試作の 7.4 の分",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 468af: 例外の語の後の Sections の列の最初の番号だけを辺にする形へ戻す —— 6.1 の *except as Sections 2.3, 2.5(d), and 7.2* の 7.2 との輪を見落とす (2026-12-10 の #8408 で直した型)。自己対照の列の場面で鳴る (2026-12-11)",
     "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
     "find": 'for n in re.findall(r"\\d+\\.\\d+", m.group(1)):',
@@ -216,14 +207,6 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
     "find": 'span = v[m.start():end.start() if end else len(v)]',
     "replace": "span = v[m.start():m.end()]",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468al: UNIQUE-READING の 7.4 の行から T204 を外す —— 主表で草案へ入れた試作が UNIQUE-READING に出ない形 (2026-12-13・ドシエの #8807 が閉じた 1 件を戻す。議題 94〜102 の採用で 25 件が落ちていた型)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-UNIQUE-READING.md",
-    "find": '- §7.4（T170・T204） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う（7.4 だけが違う語で同じ限りを言うと、違う限りと読ませる —— 語形の揺れの試作 T204',
-    "replace": '- §7.4（T170） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う（7.4 だけが違う語で同じ限りを言うと、違う限りと読ませる —— 語形の揺れの試作',
     "advisory": True,
     "check": CHECK,
 })

@@ -1,0 +1,26 @@
+{
+  "id": "DP17-045",
+  "section": "1.11",
+  "title": "参加者限定の寄稿先を一般公開に限定しない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      126,
+      140
+    ],
+    "phrase": "forum that offers that Work or material, to the public or to those invited to contribute,"
+  },
+  "trial": {
+    "lines": [
+      91,
+      105
+    ],
+    "phrase": "forum offering that Work or material to the public or to those invited to contribute,"
+  },
+  "counterexample": "forum offering that Work or material to the public and to those invited to contribute,",
+  "clause_word_delta": -4,
+  "read_with": "10.4",
+  "scenario": "同じ投稿前通知のある公開フォーラムと、招待された参加者だけが資料を受け取れるフォーラムにパッチを送る。",
+  "review": "招待制だけでも提供先の要件を満たし得るか。寄稿者への通知を満たすかは別に検討する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

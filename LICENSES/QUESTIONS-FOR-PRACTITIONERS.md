@@ -2,7 +2,7 @@
 file: LICENSES/QUESTIONS-FOR-PRACTITIONERS.md
 audience: a person who builds machine-learning systems, asked to read ACD's machine-learning clauses; the steward, when asking one
 last-updated: 2026-12-24
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (the successor draft) / LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repository) / LICENSES/QUESTIONS-FOR-COUNSEL.md (the same page for a lawyer)
+canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.5.txt (the text the table's third column cites) / LICENSES/QUESTIONS-FOR-COUNSEL.md (the same page for a lawyer)
 ---
 
 # Questions for machine-learning practitioners
@@ -17,8 +17,8 @@ these systems would recognise their own acts in the words.
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
 The five questions are put on the 1.4 text, the version to be submitted. **ACD-1.5** ([`ACD-1.5.txt`](ACD-1.5.txt), fixed on 2026-12-04, not
-submitted) is the version this repository applies since that date; it changes wording and scope, and the table says where.
-The 1.6 draft keeps the clause numbers in the ACD-1.5 column but rewords some of those clauses ([`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv), notes in Japanese).
+submitted) is the version this repository applied from that date until 2026-12-25, when ACD-1.6 was fixed and applied; it changes wording and scope, and the table says where.
+ACD-1.6 keeps the clause numbers in the ACD-1.5 column but rewords some of those clauses ([`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv), notes in Japanese).
 An answer about any of the three is useful if it names the version. *(Corrected 2026-12-25: until then this page called
 ACD-1.5 a draft, not fixed and not applied, for 20 days after it had been fixed and applied here.)*
 
@@ -26,7 +26,7 @@ ACD-1.5 a draft, not fixed and not applied, for 20 days after it had been fixed 
 | :-- | :-- | :-- | :-- |
 | 1 | §1.7, §15.5 | 1.9, 1.12 | Both versions define computational use broadly enough to ask about an automated pipeline. Extraction and normalisation are express examples in 1.4 and omitted from the list in 1.5. Given a pipeline that only normalises records, would you recognise that step under the general words (1.4 lists it; 1.5 does not)? |
 | 2 | §1.7, §6.4, §8.4 | 1.5 §1.8 | One definition, *Result*, with *"directly or indirectly"*; 1.5 §1.8 expressly includes compiled object code in the copy exclusion. If a model package contains a copy, identify the copy and the surrounding artefact separately. Under 1.5 §1.8, the embedded copy is excluded as such; its presence alone does not classify the whole package. |
-| 3 | §8.4 | 1.5 §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under 1.5 §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. 1.5 §2.3(b) also says: *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* (The 1.6 draft rewords this sentence.) That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
+| 3 | §8.4 | 1.5 §2.3 (b) | The causal inquiry changes. Suppose the Work only supplied a benchmark that selected an already-trained model. What evidence would connect the particular infringing feature to the benchmark's content, beyond the fact that the benchmark selected the model? Under 1.5 §2.3(b) the licence reaches a feature the Work teaches or embodies, that is extracted from its content, or that is learned from it, alone or together with other material, *"however much or little of the Work was used"*. 1.5 §2.3(b) also says: *"That the Work was processed, or was the starting point for what was made, does not by itself show that a feature was learned or extracted from it."* (ACD-1.6 rewords this sentence.) That answers the first part of the question — mere processing or selection is not by itself the evidence — but the bolded question, whether 'learned from' is easier or harder to judge than 'results from', stays open. **Would you find it easier or harder to say whether a feature was learned from a dataset than whether it results from it?** |
 | 4 | §6.2, §6.3 | 1.5 §3.1 | The list of signals is shorter: *"notice, metadata, protocol element, header, robots directive, or other signal"*. It no longer names markings. **Would you read those as outside it?** |
 | 5 | §2.6 | 1.11, 10.4 | In ACD-1.5, clause 10.4 still puts identification on the Dedicator who includes or causes the inclusion of excluded material, with a cross-reference to clause 1.11 for what is excluded; the §16.2 pointer is gone and no format is prescribed in either version. A loader needs identifiers that travel with the Work. |
 
@@ -122,7 +122,7 @@ from it is quoted. An answer that a clause does not match practice is recorded a
 the current successor draft named in `README.md`, with the answer as its source. Record that
 analysis outside the files pinned for the version's gate; testing a reading does not authorise
 editing a pinned draft. Any text change follows that version's gate and `REVISION-PROTOCOL.md`
-(for the 1.6 draft, `ACD-1.6-GATE.md`). Record a frozen-version defect with its
+(for ACD-1.6, `ACD-1.6-GATE.md`). Record a frozen-version defect with its
 affected versions in `ACD-1.0.errata.md` or `ACD-1.1-SELF-AUDIT.md`; the errata ledger also
 includes defects introduced by successors, such as E24, E25 and E34. The 1.4 trial records describe the work before
 that version was fixed; new feedback does not reopen the frozen ACD-1.4 text. *(2026-11-30:

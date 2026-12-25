@@ -1,0 +1,26 @@
+{
+  "id": "DP17-064",
+  "section": "6.1",
+  "title": "権利消尽と法定例外を独立に残す",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      405,
+      411
+    ],
+    "phrase": "does not displace an exception or limitation that a statute places on a right, or the exhaustion of a right."
+  },
+  "trial": {
+    "lines": [
+      364,
+      370
+    ],
+    "phrase": "leaves exhaustion of rights, statutory exceptions and statutory limitations on rights intact."
+  },
+  "counterexample": "leaves enforcement of rights, statutory exceptions and statutory limitations on rights intact.",
+  "clause_word_delta": -9,
+  "read_with": "2.4",
+  "scenario": "既に適法に売られた物の再販売で、法定例外を使わず消尽だけを主張する場面を置く。",
+  "review": "消尽の明記が残るか。ライセンスによる再販売許諾があることだけで、独立した根拠の記載を消さない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
