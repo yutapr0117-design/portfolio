@@ -96,7 +96,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        （1.5-N / 1.6-N）がすべて名指されていることを見る** —— 議題 90 の後の採用で FROM-1.0 に足し忘れ、20 項（議題 97 の後は 24 項）が
        名指されないまま「every item」と言っていた（2026-12-08・本文の見つけ・統合の提案）。 (BLOCKING)
        CHANGES が在るのに FROM-1.0 が無いか「every item」と言わないときは ADVISORY で言う（2026-12-22・本文と統合: 1.7 を開いた日から
-       本文が採用の後に FROM-1.0 を書くまで、照らす相手が無いまま黙っていた）。
+       本文が採用の後に FROM-1.0 を書くまで、照らす相手が無いまま黙っていた）。1.7 からは「every item of the list for ACD-1.6」と言うので、
+       凍結した版の一覧の付録（ACD-1.6-CHANGELIST-APPENDIX.md）の項で照らす（2026-12-25・議題 173 の形）。
        **468af は、互いを例外として名指す 2 つの条（例外の輪）が無いことを見る** —— 10.4 に *other than as Section 10.2 states* を足すと、
        10.2 の *Except as to a statement that Section 10.4 describes* と輪になり、どちらの例外が先に効くかを本文が決めない（2026-12-10・
        議題 108 の T192 (a′) にドシエが当てた反例）。型は scan_draft_ambiguity.exception_cycles。2026-12-10 に例外の語から条の名指しまでの
@@ -130,6 +131,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **468ap は、作業版の CHANGELIST の主表が「…の冊 §N」と名指す試作の節が、冊に見出し（`## N. `）で在ることを見る**（本文の依頼・
        2026-12-24）—— 本文の予行で、主表が「1.7 の冊 §412」と名指すのに冊に `## 412.` が無く、どの Check も緑のままだった。向きは
        片方向（主表 → 冊）。いまの 1.6 の主表は 25 個を名指し、全部在る。 (ADVISORY)
+       **468aq は、変更の一覧が題の行で名指す版（1.7 は ACD-1.4）との差として、条ごとに 1 項・向き 1 つの形に合い、両方の版の条が
+       どれも項か末の表に在り、前の版の一覧の項がどれも行き先を持つことを見る**（議題 173 の甲・2026-12-25・check_changes_by_clause）。 (ADVISORY)
 """
 import json
 import re
@@ -363,6 +366,7 @@ def run(ctx):
         _adv468.run_mixed_coordination(check, _flat468ab)  # 468an (ADVISORY・2026-12-17・議題 125・issue 9004)
         _adv468.run_list_tail(check, _flat468ab)  # 468ao (ADVISORY・2026-12-23・議題 125 の週次・型 (v))
         _adv468.run_named_sections(check, _dr468)  # 468ap (ADVISORY・2026-12-25・本文の依頼: 主表が名指す冊の節)
+        _adv468.run_changes_by_clause(check, _dr468)  # 468aq (ADVISORY・2026-12-25・議題 173 の条件 3: 条ごとの一覧の形・漏れ・前の項の行き先)
 
         # ── 468ac: §19 の行がすべて形に合い、分類ごとの根拠を持つ (2026-11-19・50 の指摘「無いと黙る」) ──
         #   section19() は ROW19 に合う行だけを数えるので、形の崩れた行は開いている試作でも数えられない。直すべき行を 0 に保つ
@@ -383,11 +387,16 @@ def run(ctx):
         _f10468ae = _ch468ae.with_name(_ch468ae.name.replace(".txt", "-FROM-1.0.txt"))
         if _ch468ae.exists() and _f10468ae.exists():
             _ft468ae = _f10468ae.read_text(encoding="utf-8")
-            if re.search(r"cover\s+every\s+item\s+of\s+LICENSES/" + re.escape(_ch468ae.name), _ft468ae):
+            # 議題 173 の形 (1.7 から): 一覧は新しく書き直したので、FROM-1.0 は凍結した前の版の一覧の項を名指す (「every item of the list for
+            #   ACD-1.6」)。項の集合は、その版の一覧を字のまま残した付録から組む (2026-12-25・機械層: 言い回しが変わって照らさなくなっていた)
+            _old468ae = re.search(r"cover\s+every\s+item\s+of\s+the\s+list\s+for\s+ACD-(\d+\.\d+)", _ft468ae)
+            if _old468ae:
+                _ch468ae = _ch468ae.with_name(f"ACD-{_old468ae[1]}-CHANGELIST-APPENDIX.md")
+            if _old468ae or re.search(r"cover\s+every\s+item\s+of\s+LICENSES/" + re.escape(_ch468ae.name), _ft468ae):
                 # 項の集合は案内の行が名指す冊 (議題 93 の FROM-<x>・議題 107 の ITEMS-<x>) を元の位置へ戻した文で組む (2026-12-09・機械層):
                 #   元の冊だけを読むと、ITEMS の冊へ移した 1.5-N を「無い項」と数え、順向きは項が消えたまま緑になる
                 from _lib_draft_counts import merge_from_lists as _mfl468ae
-                _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _mfl468ae(_ch468ae))
+                _ids468ae = re.findall(r"(?m)^ {3}(\d+\.\d+-\d+)\. ", _ch468ae.read_text(encoding="utf-8") if _old468ae else _mfl468ae(_ch468ae))
                 _named468ae = set(re.findall(r"\b(\d+\.\d+-\d+)\b", _ft468ae))
                 _miss468ae = [_i for _i in _ids468ae if _i not in _named468ae]
                 # 逆向き (2026-12-08): FROM-1.0 が名指す番号が CHANGES に無い —— 項を消した・番号を振り直したのに古い番号が残る形
