@@ -1,0 +1,26 @@
+{
+  "id": "DP17-083",
+  "section": "8.1",
+  "title": "権利の存在と献呈者への帰属を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      489,
+      498
+    ],
+    "phrase": "THAT THE DEDICATOR HOLDS ANY SUCH RIGHT,"
+  },
+  "trial": {
+    "lines": [
+      446,
+      455
+    ],
+    "phrase": "THE DEDICATOR'S HOLDING OF SUCH A RIGHT,"
+  },
+  "counterexample": "THE DEDICATOR'S EXERCISE OF SUCH A RIGHT,",
+  "clause_word_delta": -6,
+  "read_with": "6.1",
+  "scenario": "プログラムに権利が存在すると仮定し、保有者がDの場合と雇用主の場合を比べる。",
+  "review": "存在についての保証否認だけで、帰属についての保証否認も残ったと判定しない。権利行使の有無は保有とは異なる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
