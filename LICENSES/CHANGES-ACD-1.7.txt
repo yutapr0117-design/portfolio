@@ -72,9 +72,9 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        is applied to rights other than patents as well, for Section 2.5(d).
        Which of these claims are licensed, and which are only covenanted, is in
        Sections 2.3 and 2.5(b).
-   1.7-8. Section 1.8 [ACD-1.4 Section 1.7, 8.4]. Narrower for recipients. A
-       copy of the Work, whether object code compiled from it or a copy inside
-       a model or an output, is the Work and not a Result, so the patent
+   1.7-8. Section 1.8 [ACD-1.4 Section 1.7, 5.2, 8.4]. Narrower for recipients.
+       A copy of the Work, whether object code compiled from it or a copy
+       inside a model or an output, is the Work and not a Result, so the patent
        licence reaches it as the Work (Section 2.3(a)). ACD-1.4 Section 8.4
        reached "other data" that resulted from Computational Use, which such a
        copy could be read to be. Section 5.2 of ACD-1.4 said that a copy in the
@@ -105,14 +105,14 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the second. Such a mark leaves the material out only as to the person
        who made it and those on whose authority it was made; ACD-1.4 left it
        out altogether.
-   1.7-12. Section 1.12 [ACD-1.4 Section 1.5, 15.5]. Narrower for recipients. A
-       registered design is treated as a patent, so it is licensed and
-       covenanted by Sections 2.3 and 2.5(b), and is not surrendered. ACD-1.4
-       did not name registered designs; where the law protects a design by a
-       right other than a patent, that right could be read to be a Covered
-       Right there, which Section 3 surrendered and Section 4 licensed for
-       every use. Where the law protects it by a patent, Section 8 of ACD-1.4
-       already reached it.
+   1.7-12. Section 1.12 [ACD-1.4 Section 1.5, 3.1, 4.1, 8.1, 15.5]. Narrower
+       for recipients. A registered design is treated as a patent, so it is
+       licensed and covenanted by Sections 2.3 and 2.5(b), and is not
+       surrendered. ACD-1.4 did not name registered designs; where the law
+       protects a design by a right other than a patent, that right could be
+       read to be a Covered Right there, which Section 3 surrendered and
+       Section 4 licensed for every use. Where the law protects it by a patent,
+       Section 8 of ACD-1.4 already reached it.
    1.7-13. Section 1.12 [ACD-1.4 Section 15.5]. Wider for recipients. "Patent"
        includes utility models, which ACD-1.4 did not name, so the patent
        licence and covenant reach them. Use of the Work or of a Result includes
