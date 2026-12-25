@@ -166,7 +166,10 @@ def run(ctx):
         if _py434.name.startswith("mutation_samples"):
             continue          # mutation の定義は「壊した形」を置くデータで、実行される呼び出しではない
         _src434 = _py434.read_text(encoding="utf-8", errors="replace")
-        for _m434 in re.finditer(r'\[\s*"git"\s*,\s*"(ls-files|status|diff)"[^\]]*\]', _src434):
+        # 2026-12-25: 包みの関数 git(…)・paths(…) を通る形、途中に -C や -c の挟まる形、ls-tree も見る。前は
+        #   list の頭に git と命令が並ぶ形だけで、15 か所を見逃していた (束の道具が日本語の名の記録 2 本を「dir の外」と読んで飛ばした)
+        for _m434 in re.finditer(r'(?:\[\s*"git"\s*,\s*(?:"-[Cc]"\s*,\s*[^,\]]+,\s*)*|\b_?(?:git|paths)\(\s*)"(ls-files|status|diff|ls-tree)"'
+                                 r'(?:[^()\]]|\([^()]*\))*[\])]', _src434):
             _seen434 += 1
             _call434 = _m434.group(0)
             if _m434.group(1) == "diff" and "--name" not in _call434:

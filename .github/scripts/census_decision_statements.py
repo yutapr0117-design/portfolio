@@ -578,7 +578,7 @@ def message_key(sender, date, body, message_id):
 
 
 def threads(out):
-    listed = subprocess.check_output(["git", "-C", str(REPO), "ls-files", "LICENSES"], text=True).split()
+    listed = subprocess.check_output(["git", "-C", str(REPO), "ls-files", "-z", "LICENSES"], text=True).split("\0")
     seen_in_dossier = set()
     for rel in listed:
         if rel.endswith(".md") and "/rounds/" not in rel:
