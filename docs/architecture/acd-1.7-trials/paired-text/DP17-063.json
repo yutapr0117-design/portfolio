@@ -1,0 +1,26 @@
+{
+  "id": "DP17-063",
+  "section": "5.6",
+  "title": "別素材に含まれる原作と容器全体を読み分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      390,
+      401
+    ],
+    "phrase": "against extraction or re-utilisation of what is the Work."
+  },
+  "trial": {
+    "lines": [
+      349,
+      360
+    ],
+    "phrase": "against extracting or re-utilising the Work."
+  },
+  "counterexample": "against extracting or re-utilising that material.",
+  "clause_word_delta": -4,
+  "read_with": "1.2",
+  "scenario": "Dが原作と独自の注釈を一つのバンドルにした。原作だけを抽出する場合と注釈まで再利用する場合を比べる。",
+  "review": "不主張が指す対象は原作か、注釈を含む素材全体か。指示語を変えたときだけ注釈にも及ぶなら固有の定義語を残す。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
