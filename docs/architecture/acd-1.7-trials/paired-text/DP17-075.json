@@ -1,0 +1,26 @@
+{
+  "id": "DP17-075",
+  "section": "7.2",
+  "title": "侵害回復の権限だけを持つ独占的許諾先を拾う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      441,
+      461
+    ],
+    "phrase": "entitled to enforce it, or to recover for its infringement, against others,"
+  },
+  "trial": {
+    "lines": [
+      399,
+      418
+    ],
+    "phrase": "entitled to enforce it or recover for its infringement against others,"
+  },
+  "counterexample": "entitled to enforce it and recover for its infringement against others,",
+  "clause_word_delta": -4,
+  "read_with": "7.5",
+  "scenario": "適用後の独占的許諾で、侵害に対する金銭回復だけが認められる場合と、権利行使もできる場合を比べる。",
+  "review": "二つの権限の片方で足りるか。列挙の対象となる権利かどうかは§7.5に戻って確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
