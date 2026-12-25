@@ -89,7 +89,7 @@ def assemble(parts: list[str], final_id: str, base_id: str) -> str:
     lines = [ln.strip() for t in parts for ln in t.splitlines()]
     rows = [ln for ln in lines if ln.startswith("Section ")]
     rows.sort(key=lambda ln: [int(x) for x in re.findall(r"\d+", ln.split("[")[0])[:2]])
-    same = "; ".join(m for ln in lines if (g := re.match(r"# 変わらない: (.*)", ln)) for m in re.findall(r"\d+\.\d+ \[[\d., ]+\]", g[1]))
+    same = "; ".join(m for ln in lines if (g := re.match(r"(?:# 変わらない: )?(\d+\.\d+ \[.*)", ln)) for m in re.findall(r"\d+\.\d+ \[[\d., ]+\]", g[1]))
     return (f"ACD-{final_id} -- DIFFERENCES FROM ACD-{base_id}\n\n" + "\n".join(f"   {i}. {ln}" for i, ln in enumerate(rows, 1))
             + f"\n\nNo change in effect:\n  {same or 'none'}.\n")
 
