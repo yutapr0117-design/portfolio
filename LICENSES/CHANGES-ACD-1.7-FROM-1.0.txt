@@ -542,8 +542,8 @@ Removed from ACD-1.0:
   preamble (reasons only; "nothing in it qualifies them"); 6.5 (the reasons for
   having a Section on machine learning; Section 2.2 names Computational Use);
   9.4 (that disclaiming rights in machine-made parts does not disclaim the fact
-  of who directed the making of the Work; Section 6.3 leaves false
-  representations outside the Dedication).
+  of who directed the making of the Work; Section 6.3 leaves a false
+  representation about the Dedicator outside Sections 2.5(c), 2.5(d), and 2.6).
 
   Words of ACD-1.0 that are gone although their clause has a counterpart, named
   by the Section of ACD-1.0 they stood in. We read none of them as changing
