@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.5.clause-reference.md
+canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.5.clause-reference.md
 ---
 
 # LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md

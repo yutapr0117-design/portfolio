@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-EFFECT-DIFF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-12-25
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.6-GATE.md / LICENSES/GATE-REPORTS-1.6.txt / .github/scripts/prepare_gate_reading.py
+canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.6-GATE.md / LICENSES/GATE-REPORTS-1.6.txt / .github/scripts/prepare_gate_reading.py
 ---
 
 # LICENSES/ACD-1.6-EFFECT-DIFF.md
