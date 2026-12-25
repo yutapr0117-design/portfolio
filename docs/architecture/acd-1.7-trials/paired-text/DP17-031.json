@@ -1,0 +1,26 @@
+{
+  "id": "DP17-031",
+  "section": "3.2",
+  "title": "後から存在が認められた権利への適用を残す",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      291,
+      296
+    ],
+    "phrase": "applies to every right within its scope that subsists or is later held to subsist."
+  },
+  "trial": {
+    "lines": [
+      253,
+      258
+    ],
+    "phrase": "covers every right within its scope that subsists or is later held to subsist."
+  },
+  "counterexample": "covers every right within its scope that subsists or is already held to subsist.",
+  "clause_word_delta": -4,
+  "read_with": "1.6",
+  "scenario": "公表当時は権利の有無が不明で、数年後に当初から存在していたと認められた場合を置く。",
+  "review": "後日取得した権利と、後日存在が確認された権利を区別する。後者を明示した箇所が残るかを検査する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
