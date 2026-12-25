@@ -595,6 +595,14 @@ _MUTATIONS_TAIL.append({
     "replace": "## A. 使う側の疑問（続き・A22〜A35）\n\nThis repository applies ACD-1.0.\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 束ねる道具が PR の head を 1 本ずつ fetch する形へ戻す —— fetch のたびに git の自動メンテナンスが起き、"
+            "300 本の束で load average が 345 になった形 (2026-12-25・統合の注文・機械層 b4c023)。bundle_trial_prs の fetch_commands の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
+    "find": "for n in prs[i:i + size]] for i in range(0, len(prs), size)]",
+    "replace": "for n in prs[i:i + 1]] for i in range(0, len(prs), 1)]",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
