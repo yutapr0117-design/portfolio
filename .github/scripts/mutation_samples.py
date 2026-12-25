@@ -439,6 +439,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 507: PR ゲートの本体 (validate-level-constraints) が SKIPPED の PR を merge の道具が通す —— job の条件で CI を飛ばした"
+            "PR が、検査なしで main に入る形 (2026-12-25・機械層 b4c023・議題 172 の前の対照)。command_mode_errors の SKIPPED の例が merge まで進んで鳴る",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": 'if c.get("name") == "validate-level-constraints" and (c.get("conclusion") or c.get("state")) != "SUCCESS"]',
+    "replace": 'if c.get("name") == "validate-level-constraints" and False]',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
             "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
