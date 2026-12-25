@@ -1,0 +1,26 @@
+{
+  "id": "DP17-054",
+  "section": "5.2",
+  "title": "虚偽の表示を生む変更と単なる削除を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      340,
+      352
+    ],
+    "phrase": "other than an alteration that makes a false representation that Section 6.3 describes"
+  },
+  "trial": {
+    "lines": [
+      300,
+      312
+    ],
+    "phrase": "except an alteration making a false representation described in Section 6.3"
+  },
+  "counterexample": "except an omission making a false representation described in Section 6.3",
+  "clause_word_delta": -12,
+  "read_with": "6.3",
+  "scenario": "元の氏名を消すだけの例と、Dが別の作品を支持したとの表示に書き換える例を比べる。",
+  "review": "変更に掛かる例外を削除一般に広げない。§6.3の虚偽表示の要素も充足するかを別に確かめる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
