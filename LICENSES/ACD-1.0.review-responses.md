@@ -182,16 +182,36 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > does not touch what they are about: the patent licence (Section 8); the waiver, covenant and consent
 > as to Moral Rights, which are not Covered Rights (Section 12); the promise not to bring other claims
 > over a permitted use (Section 5.1); the promise and the authorisation as to technological measures
-> (Section 5.2); and the disclaimer and limit of liability (Sections 13 and 14). On the last, the same
-> FAQ says it does not know whether an author would be protected after a public-domain release. ACD-1.4
-> states the disclaimer whether or not a right is left; we do not say that a court would apply it to
-> someone who needs no licence. The Unlicense also puts a dedication before the words of a licence, and was approved.
+> (Section 5.2); and the disclaimer and limit of liability (Sections 13 and 14). The last is
+> the least certain, and the next paragraph takes it alone. The Unlicense also puts a dedication before the words of a licence, and was approved.
 > In that review Pamela Chestek posted, with permission, the view of Till Jaeger, a German lawyer, who
 > wrote that in German law ["it is the prevailing opinion that even without such license language a
 > public domain dedication needs to be interpreted as a license without license conditions (but moral
 > rights still
 > apply)."](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L549-L551) That is
 > one lawyer, on one country, about another text.
+>
+> **Does the disclaimer hold against someone who needs no licence?** The same FAQ says that
+> ["we don’t know how or whether the author would be protected from liability for software released
+> into the public domain in various jurisdictions"](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7).
+> The question was argued on `license-discuss` in August 2016, when a US Army laboratory said its code
+> had no US copyright and its lawyers feared that a disclaimer would fall with the copyright. Three
+> lawyers doubted that. McCoy Smith wrote of CC0:
+> ["I believe that to be an effective waiver of liability, despite the fact that there is not copyright
+> rights being conveyed."](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L23-L23)
+> Richard Fontana answered that ["CC0 is evidence that some lawyers have thought
+> otherwise"](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L66-L67)
+> than the laboratory. Lawrence Rosen wrote that a disclaimer ["even for the public domain portion of a
+> work, within the limitations of the law -- can still be effective in a FOSS
+> license."](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L91-L91)
+> None of them cited a judgment, and Smith added that he could not say so with certainty. Against them,
+> Russell Nelson, who then handled licence approval, had written in 2002 that a licence that is not a
+> contract cannot make a recipient give up warranty rights:
+> ["Only a contract can do that."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L58-L61)
+> Rosen's reason was that handing over software is a contractual act; ACD-1.4 asks for no act of
+> acceptance (Section 2.3), so that reason helps it less. ACD-1.4 therefore states the disclaimer
+> whether or not a right is left, and we do not say that a court would apply it. If it does not hold,
+> the Dedicator bears the cost: the licences in Sections 4 and 8 do not depend on Sections 13 and 14.
 >
 > **"You can't have it both ways."** Pamela Chestek
 > [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
@@ -214,7 +234,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 **逆側**:
 
 - **効いた所では、許諾の対象が無い。** 上の英文はこれを自分から認める。FAQ の同じ段は、公有は許諾でないので OSI の審査を通りようがないと述べる。§3 が効く法域だけを見る審査者には、1.4 は「許諾の対象が残らない文書」に見える。Unlicense の承認は同じ形が通った記録だが、委員会の推薦がこの点を論じたかは確かめていない。
-- **免責は文に残るが、公有になった作品の受け手を縛るかは別の問いである。** 許諾が要らない人に、許諾の文書の免責が効くかを、我々は確かめていない。FAQ が「分からない」と書くのと同じ点で、1.4 がそれを埋めたとは言えない（議題 180・ドシエ）。
+- **免責は文に残るが、公有になった作品の受け手を縛るかは確立していない。** **2026-12-25 訂正**: 旧文は「我々は確かめていない」とだけ書いていた（議題 180・ドシエ）。同じ問いは `license-discuss` 2016-08 で論じられ、写しも読みもドシエに在った（[`reviewer-positions.md`](ACD-1.0.reviewer-positions.md) の Smith 氏 2016-08-16 の行・[`review-readings-9.md`](ACD-1.0.review-readings-9.md) の Smith 氏 2016-08-17 の項）のに、この答えが引いていなかった。上の英文に置いた。**有利な側**: 3 人とも、著作権の許諾が無ければ免責も落ちるという前提を疑った。Smith 氏は翌日、公有の素材に免責を付けている米国司法省のサイトを [*"a pretty concrete example"*](rounds/2016-08-license-discuss-arl-osl-smith-doj-disclaimer-observed.txt#L30-L30) に挙げた。**限り**: (1) 判決は 1 つも挙がっていない。行政の慣行と弁護士の見方である。(2) 3 人が見ていたのは CC0・Apache-2.0 と米国の話で、ACD ではない。(3) Fontana 氏は 2017-03-01 に、CC0 に [*"limitation of liability provision"*](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L504-L504) は見当たらないと書いた。Smith 氏の言う *waiver of liability* は、1.4 で言えば §13 の側に近く、§14 まで支えるとは読めない。(4) 契約でなければ保証の権利を手放させられないという側（Nelson 氏 2002・不利な事実 #321）は残る。FAQ が「分からない」と書く点を、1.4 が埋めたとは言えない。
+- **初めから権利が無い素材では、もう 1 つ手前の問いが在る。** 上の 2016 年の素材は、放棄した物でなく、米国で初めから権利の無い物だった。1.4 の §1.4 は Dedicator を *"to the extent that person or entity holds or may hold"* 権利と書くので、権利が何も無ければ適用者は Dedicator でなく、§13 と §14 が誰も守らない、と読まれうる（正誤表 E93・1.5 で閉じた）。*may hold* の語が大半に答えるが、上の英文の「免責を述べている」は、この読みが立たないことを前提にしている。
 - **Jaeger 氏の見解は 1 国・1 人のもので、Unlicense について書かれている。** 氏は ACD を読んでいない。人格権は残る、とも書いている（採掘）。
 - **Unlicense との差は不利な側にもある。** あちらは広く使われた後の legacy の申請で、法律家の意見が付き、推薦は Special Purpose の分類だった（`submission-reference.md` §1 の 4 つの差）。1.4 はどれも借りられない。
 - **Chestek 氏の問いは条件だけの話ではない。** 並べて書くこと自体への問いで、条件が無いことは半分の答えである。§12.5 は受け手への条件ではないが、Dedicator の利益を実際に残す（[`comparison.md`](ACD-1.0.comparison.md) §1.7）。
