@@ -555,6 +555,14 @@ _MUTATIONS_TAIL.append({
     "replace": "names[-1 - i % len(names)], t)",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 字の違う PR まで「閉じるだけ」に数える —— main に同じ名の file が在れば中身を見ずに閉じる番号へ入れる形 (後から直した PR を"
+            "失う・2026-12-25・機械層 b4c023)。list_landed_prs の state の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "list_landed_prs.py",
+    "find": "    if all(main.get(p, NONE) == b for p, b in files):\n",
+    "replace": "    if all(p in main or b == NONE for p, b in files):\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
