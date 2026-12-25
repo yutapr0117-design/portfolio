@@ -6,6 +6,10 @@ evidence parser and case inventory. It never infers the effect of legal language
 import json
 import re
 import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
 
 
 def cases():
@@ -26,6 +30,7 @@ def cases():
 
 def challenge(row, source, label):
     """Change only one section of one source, keeping the other evidence intact."""
+    from check_qx17 import verify
     rejected = 0
     verify(row, source)
     for name, sections in source.items():
@@ -47,6 +52,12 @@ def challenge(row, source, label):
 
 
 def main():
+    try:
+        from check_qx17 import clauses
+    except ModuleNotFoundError as exc:
+        if exc.name != "check_qx17":
+            raise
+        sys.exit("Not assembled. Collect check_qx17.py from QX17-001 first.")
     source = {"draft": clauses(ROOT / "LICENSES/ACD-1.7-DRAFT.txt"),
               "trial": clauses(HERE / "TRIAL-1.7-FULL-TEXT.md")}
     covered = set()
@@ -69,10 +80,4 @@ if __name__ == "__main__":
     if "-h" in sys.argv or "--help" in sys.argv:
         print(__doc__)
         sys.exit(0)
-    try:
-        from check_qx17 import HERE, ROOT, clauses, verify
-    except ModuleNotFoundError as exc:
-        if exc.name != "check_qx17":
-            raise
-        sys.exit("Not assembled. Collect check_qx17.py from QX17-001 first.")
     main()
