@@ -1,0 +1,26 @@
+{
+  "id": "DP17-020",
+  "section": "2.3",
+  "title": "未採用パッチの基準を却下日へ遅らせない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      186,
+      211
+    ],
+    "phrase": "if that Contribution was never included in it, when that Contribution was submitted."
+  },
+  "trial": {
+    "lines": [
+      149,
+      174
+    ],
+    "phrase": "if never included in it, at its submission."
+  },
+  "counterexample": "if never included in it, at its rejection.",
+  "clause_word_delta": -6,
+  "read_with": "10.4",
+  "scenario": "寄稿者は§10.4だけで適用。投稿翌日に本体に部品Xが追加され、その翌日にパッチが却下される。",
+  "review": "未採用の場合に結合相手を投稿時で固定するか。後から増えたXと組み合わせる読みを、初回採用の経路と区別する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
