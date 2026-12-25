@@ -1,0 +1,26 @@
+{
+  "id": "DP17-109",
+  "section": "1.1",
+  "title": "通知例を含む第10節と実際の個別通知を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      59,
+      59
+    ],
+    "phrase": "this document's Sections 1 to 10."
+  },
+  "trial": {
+    "lines": [
+      26,
+      26
+    ],
+    "phrase": "this document's Sections 1 to 10."
+  },
+  "counterexample": "this document's Sections 1 to 9.",
+  "clause_word_delta": 0,
+  "read_with": "10.1",
+  "scenario": "本文末尾の通知例と、配布者が別ファイルに置いた自分の通知を比較する。",
+  "review": "定義の末尾に第10節が入るか。通知例を含むことと個々の適用通知まで条文になることは分ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
