@@ -381,6 +381,15 @@ def run(ctx):
               "ゲート 6c が止めるのは決定の形まで)。読んだ会話は、節ごとの表から record_small_reads.py でまとめて READ-THREADS へ"
               "写す (1 本ずつなら record_read.py と `_lib_census_small.py --apply`)。議題 152: 読み切るまで鳴らす", blocking=False)
 
+    # (h3) 理事会の議事録の頁 (議題 155 の B・ADVISORY・2026-12-25): 固定の一覧の形・写しの在りか・AS-OF の数と、読んだ記録の無い頁。
+    #   字の一致 0 を未読と数えない (採掘が一致 0 の 93 行を全部読み、節にする行は無かった) ので、読みは頁ごとの種類で持つ
+    from _lib_minutes_pages import problems as _min_problems, rows as _min_rows
+    _bad498m = _min_problems(L)
+    _none498m = [r[0] for r in _min_rows(L) if len(r) == 5 and r[3] == "-" and r[1] != "0"]
+    check(not _bad498m and not _none498m, "Check 498 (h3) (ADVISORY): 議事録の頁の一覧は写しと AS-OF に合い、ライセンスの行を持つ頁は、どれも読みの記録を持つ",
+          f"Check 498 (h3) (ADVISORY): 議事録の頁の一覧の外れ {_bad498m[:3]}・ライセンスの行を持つのに読んだ記録の無い頁 {len(_none498m)}: {_none498m[:8]}。"
+          "一覧は `python3 .github/scripts/_lib_minutes_pages.py` (提出のゲート 6c は数えない・議題 155)", blocking=False)
+
     # (h2) 候補の一覧が、いまの census の定義で作られたこと (2026-11-23・BLOCKING): 一覧は --pin でだけ書き直されるので、
     #   決める側の照合 (DECIDERS) や閾値を変えて --pin を回さなければ、gate_6c と (h) は古い定義の一覧を読み「未読 0」を返し
     #   続ける (6d の指摘・「無いと黙る」gate と同じ形)。11-23 に d7 が、表示名が小文字・アドレスだけ・MIME 符号化の決める側の
