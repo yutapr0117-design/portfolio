@@ -24,7 +24,7 @@ COUNTS (82 texts):
   (APSL-1.0, APSL-1.1, APSL-1.2, APSL-2.0, RPSL-1.0, Watcom-1.0)
 - patents the licensing party acquires, or becomes able to license, after the grant, reached in words: 33
   (AGPL-3.0-only, AGPL-3.0-or-later, APL-1.0, APSL-1.0, APSL-1.1, APSL-1.2, APSL-2.0, BSD-2-Clause-Patent, BlueOak-1.0.0, CDDL-1.0, CDDL-1.1, CECILL-2.1, CPAL-1.0, CUA-OPL-1.0, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later, MPL-1.0, MPL-1.1, MPL-2.0-no-copyleft-exception, MPL-2.0, Motosoto, MulanPSL-2.0, Nokia, OSET-PL-2.1, RPL-1.1, RPL-1.5, RPSL-1.0, RSCPL, SISSL, SPL-1.0, Watcom-1.0)
-- successors or transferees of the licensing party bound in words: 2 (CECILL-2.1, Frameworx-1.0)
+- successors and assigns of the licensing party bound in words: 1 (Frameworx-1.0); a promise to have the transferees of its patents take on its undertaking: 1 (CECILL-2.1)
 - "entity transaction", the recipient's side of a merger (who takes the licences): 6 (AGPL-3.0-only, AGPL-3.0-or-later, GPL-3.0-only, GPL-3.0-or-later, LGPL-3.0-only, LGPL-3.0-or-later)
 A second reader (94cc3c) ran other patterns over the same bytes on 2026-12-25 and found OLFL-1.3, Nokia and the six.
 The counts are of words. They are not a reading of what each clause does, and a phrase outside the patterns is missed.

@@ -606,7 +606,8 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 許諾する者を「動いた会社と、それを支配する・支配される・同じ支配の下に在る会社の全部」と定める | 4 | Apache-2.0・ECL-2.0・MulanPSL-2.0・Nokia |
 | 同じ広さで定めた受け手が、自分の変更について特許を名指して許諾する | 6 | APSL の 4 本・RPSL-1.0・Watcom-1.0（ほかに RPL-1.1 と 1.5 は、受け手が *intellectual property rights* の語で許諾し、特許を名指さない） |
 | 許諾する者が後から得る特許に、語で届く | 33 | GPL-3.0・MPL-2.0・BSD-2-Clause-Patent・BlueOak-1.0.0 ほか |
-| 許諾する者の承継人か譲受人を語で縛る | 2 | CECILL-2.1（特許の譲受人）・Frameworx-1.0（承継人と譲受人） |
+| 許諾する者の承継人と譲受人を、語で縛る（1.7 の 7.2(b) の型） | 1 | Frameworx-1.0 |
+| 特許を移すとき、譲受人に引き受けさせると許諾する者が約束する（1.7 の 7.5 の型） | 1 | CECILL-2.1 |
 | 合併の、受け手の側だけを決める | 6 | GPL-3.0 の系統 |
 
 **読み。**
