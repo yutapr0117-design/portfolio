@@ -160,11 +160,7 @@ def run_mixed_coordination(check, _flat468ab) -> None:
 #     委員長の在任の範囲は _lib_chair_terms) が、", and" の後ろが前の句に掛かるかを "the Oxford comma debate" として問うた
 #     (Fontana 氏の返信が引く)。
 #   逆側: どちらも問いか勧めで、審査の結論 (承認・却下の理由) にはなっていない。割れが効果を変えるかは場面ごとに読む
-LIST_TAIL_REASONS = {
-    ("2.6", "modification, translation, combination with other material and model training"):
-        "1.6 は門の pin の下。出口は 2 つ: 1.7 草案で直す (直列のカンマを戻すか、列の項を並べ替える・どちらも語数 +0) / 直さないなら、"
-        "model training を例の 5 つ目と読んでも combination with の目的語と読んでも効果が同じことを記録して閉じる",
-}
+LIST_TAIL_REASONS: dict[tuple[str, str], str] = {}
 
 
 def run_list_tail(check, _flat468ab) -> None:
