@@ -590,3 +590,39 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt`
 - `rounds/2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt`
 - `rounds/2025-01-license-review-advpl-announcement-december-20-meeting-observed.txt`
+
+## 1.612 買い手の会社の特許 —— 承認済みの本文 141 本の全数。その場合を名指して外す本文は 0、寄与の時の特許に限って結果として外す本文が 1、許諾する者を「同じ支配の下の会社の全部」と定める本文が 4
+
+（ドシエ 5c09fc・当て直しは採掘 94cc3c・2026-12-25・不利な事実 #362 と errata E112 の前例を、56 本でなく全数で数えた）
+
+**問い。** 1.5・1.6・1.7 草案は、献呈者を取り込んだ会社の自分の特許を語で外す（1.3・7.2(a)）。承認済みの本文に、同じ会社について何か言う物が在るか。
+
+**数え。** SPDX の一覧が OSI 承認とする 154 の id のうち、本文の在る 141 本を取り、特許の語が在る 82 本に当てた（写しと数え: `rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt`）。
+
+| 形 | 本数 | 本文 |
+|---|---|---|
+| 許諾する者を取り込んだ会社の自分の特許を、その場合を名指して外す | **0** | —— |
+| 許諾を、寄与した時に寄与者が持つ特許に限る（結果として買い手の特許は入らない） | 1 | OLFL-1.3 |
+| 許諾する者を「動いた会社と、それを支配する・支配される・同じ支配の下に在る会社の全部」と定める | 4 | Apache-2.0・ECL-2.0・MulanPSL-2.0・Nokia |
+| 同じ広さで定めた受け手が、自分の変更について特許を許諾する | 6 | APSL の 4 本・RPSL-1.0・Watcom-1.0 |
+| 許諾する者が後から得る特許に、語で届く | 33 | GPL-3.0・MPL-2.0・BSD-2-Clause-Patent・BlueOak-1.0.0 ほか |
+| 許諾する者の承継人か譲受人を語で縛る | 2 | CECILL-2.1（特許の譲受人）・Frameworx-1.0（承継人と譲受人） |
+| 合併の、受け手の側だけを決める | 6 | GPL-3.0 の系統 |
+
+**読み。**
+- (1) **同じ結果になる承認済みの前例は 1 本在る。** OLFL-1.3（2023 年に承認・#254）は、許諾を [*"owned and licensable by"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L84-L103) その寄与者が [*"at the time of the submission of the Contribution"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L84-L103) に持つ特許に限る。寄与者が後で買われても、買い手の特許は入らない。寄与者が自分で後から得る特許まで外すので、1.7 より狭い。
+- (2) **いちばん広く使われる特許条項の本文は、逆の向きに読める語を持つ。** Apache-2.0 の *Legal Entity* は [*"the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L33-L33) で、*Contributor* はその単位で数える（[定義](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L37-L37)）。献呈者を買って支配する会社は、この語の上では寄与者の側に入る。MulanPSL-2.0 は [*"the entity making a Contribution and all its Affiliates"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L49-L49)、Nokia は [*"Nokia Corporation and its Affiliates"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L117-L117) と定める。
+- (3) **ただし、どの定義も「いつの時点の支配か」を書いていない。** 許諾の時に支配していた会社だけか、後から買った会社も入るかは、2 つに読める。だから 1.4 と同じく割れていて、「Apache-2.0 なら買い手の特許も許諾される」とは言えない。
+- (4) ECL-2.0 は、定義は同じでも、雇われた個人の寄与について [*"limited to patent claims where the individual that is the author of the Work is also the inventor of the patent claims licensed"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L45-L45) と絞る。勤め人の寄与では、買い手の特許は普通は入らない。会社の特許を語で絞る承認済みの本文は、OLFL と合わせて 2 本在る。
+
+**逆側。**
+1. 数えは語の在否である。ドシエの最初の型は OLFL-1.3 と Nokia を落とし、「前例は無い」と書きかけた。採掘が別の型で当てて見つけた。3 つ目の型なら、まだ出るかもしれない。82 本の特許の条を全部は通読していない。
+2. OLFL-1.3 は、会社の取り込みには触れない。審査でこの点が論じられたかは確かめていない。同じ結果の本文が通った、というだけで、1.7 の語が審査されたことにはならない。
+3. 1.7 が外すのは買い手の自分の特許だけで、献呈者自身が後から得る特許は 33 本と同じく届く（1.7・2.3）。#310（関連会社の特許に届かない）とは別の話だが、並べて問われうる。
+
+**この節が establish しないこと**: Apache-2.0 が買い手の特許に届くこと。外す条が承認の妨げになること、または妨げにならないこと。
+
+**反映**: #362 に、OLFL-1.3 の前例と、逆の向きに読める 4 本を（逆側つき）→ ドシエ（同じ PR）/ errata E112 の「承認済みの本文」の段に、この数えを指す 1 文 → ドシエ（同じ PR）/ 1.8 の材料: 買い手の特許について「黙る」形に戻す案と、いまの「外す」形の比較 → 本文（1.8 を開いたとき）/ 本文（1.7）: なし（決定済み）。
+
+読んだ原文（写しと受領文）:
+- `rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt`
