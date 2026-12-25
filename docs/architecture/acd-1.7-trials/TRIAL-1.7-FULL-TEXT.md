@@ -2,16 +2,16 @@
 
 **この file は `LICENSES/ACD-1.7-DRAFT.txt` ではなく、その代わりにもならない。ライセンスの本文でもない。何にも適用しない。**
 
-- **何か**: 1.6 草案（`LICENSES/ACD-1.6-DRAFT.txt`）に、議題 141 の動議の 92 組（発議 G1〜G4 から、採決の前に 1 組を外し、発議 5・6 の 2 組を足した）を全部当てたら、本文がどうなるかを 1 か所で読むための写しである。5 人は、この動議をまだ採決していない。採決で組が落ちれば、この全文は変わる。
+- **何か**: 1.6 草案（`LICENSES/ACD-1.6-DRAFT.txt`）に、議題 141 の動議の 89 組（発議 G1〜G4 から、採決の前に 4 組を外し、発議 5・6 の 2 組を足した）を全部当てたら、本文がどうなるかを 1 か所で読むための写しである。5 人は、この動議をまだ採決していない。採決で組が落ちれば、この全文は変わる。
 - **1.7 草案との関係**: 1.7 草案は、1.6 を確定・凍結した後に、1.6 の byte の写しとして開く（議題 136）。それまで 1.7 草案は存在しない。この file は、その作業場が開いたら凍らせる（議題 157 の条件）。
 - **作り方（手で書いていない）**: 道具 `27-adopt-17.py`（本文 27cebe の作業の道具・repo の外）を、1.6 草案に、4 つの組の一覧で順に当てた出力である。下の fence の中は、その出力の区切り線より下を、そのまま置いた。同じ入力から、同じ字を作り直せる。
 - **数（道具と日付つき）**:
   - 元: main `ba4de9d4c` の `LICENSES/ACD-1.6-DRAFT.txt`。区切り線より下の sha256（空白を畳む・`moved_clauses.body_sha`）は `aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6` で、`ACD-1.6-GATE.md` の GATE-PIN の body-sha256 と同じ。
-  - 当てた組: 92（G1 19・G2 13・G3 28・G4 30・発議 5 と 6 で 2。一覧の 1 項が 2 組以上を持つことがあるので、一覧の項は 84）。道具の出力: 19 組を当てた: 5395 -> 5348 (-47) / 13 組を当てた: 5348 -> 5317 (-31) / 28 組を当てた: 5317 -> 5263 (-54) / 30 組を当てた: 5263 -> 5197 (-66) / 2 組を当てた: 5197 -> 5198 (+1)。
-  - 語数: 5,198（1.6 草案は 5,395。`prepare_version_freeze.size` と同じ空白区切り・2026-12-24）。条は 55（1.6 草案と同じ番号の並び）。
-  - この全文の sha256（下の fence の中の字に、区切り線より下と同じ数えを当てた値。fence の中に区切り線は無い）: `55b9b6011aa5ce38a9f90008d201d3f60a48339943cfbc960a810225bc79c96b`。
+  - 当てた組: 89（G1 17・G2 13・G3 28・G4 29・発議 5 と 6 で 2。一覧の 1 項が 2 組以上を持つことがあるので、一覧の項は 83）。道具の出力: 17 組を当てた: 5395 -> 5353 (-42) / 13 組を当てた: 5353 -> 5322 (-31) / 28 組を当てた: 5322 -> 5269 (-53) / 29 組を当てた: 5269 -> 5205 (-64) / 2 組を当てた: 5205 -> 5206 (+1)。
+  - 語数: 5,206（1.6 草案は 5,395。`prepare_version_freeze.size` と同じ空白区切り・2026-12-25）。条は 55（1.6 草案と同じ番号の並び）。
+  - この全文の sha256（下の fence の中の字に、区切り線より下と同じ数えを当てた値。fence の中に区切り線は無い）: `44bead6710e2b91b84f2e69525c163a588b554473707116be8514fd70acbe29b`。
 - **組のほかに変えた字は、版の名だけ**: 識別子（ACD-1.6 → ACD-1.7）、題の *Version 1.6* → *Version 1.7*、10.1 の通知の例の *Autonomous Commons Dedication 1.6* → *1.7*。確定の道具が 1.7 草案を開く時と同じ置き換えである。〔2026-12-24 訂正: 最初に置いた形は識別子だけを替えていて、題と通知の例の長い名が 1.6 のまま残っていた。作り直して、sha256 も書き直した。〕
-- **採決の前に動議を直した 5 件が入っている**: (1) 1.7 の冊 §293（T459）の組 2 の前半を 1.6 の形へ戻した（射程照合 S195）。(2) Codex 134 を、並べ替えた直しの形（§418・T583）に替えた（議題 151 の条件 (d)）。(3) 射程照合 S200 の 5.1 の形は採っていない（Issue 13191）。(4) 2026-12-24 に発議 5・6 を足した。発議 5 は 2.1 の *another holder*・*every other holder of that right* を *co-owner* にする（Issue 11750・台帳 LH-140）。main の `LICENSES/ACD-1.6.known-limits.md` の項 22 が「次の版で取り上げる」と書いた直しで、動議に入っていなかった。語数は ±0 だが、効果は同じではない: *another holder* が共有者でない者を指しえた読みを 1 つ減らす（反例の担当の読み）。発議 6 は 10.6 の *from its holder* を *from the role's holder* にする（+1・errata E27 の型が 1.5 で戻った所）。2 つとも、反例は 1 人の読みで、読み手は回していない。(5) 2026-12-24 に発議 9 で、Codex（作成: OpenAI Codex）の短縮の案 189 を G4 から外した（合議 5 / 0 / 0）。189 は 10.2 の *as the Dedicator's signature* を *as their signature* にする組（−1 語）で、反例は「効果は同じ」だった。外した理由: この本文が Dedicator を *their* で受けるのは、その 1 か所だけになる（*the Dedicator's* は 18 回・ほかは *it / its*）。署名が誰のものかを決める文で、先行詞を探させない。出どころは Codex の検査の記録 RD17-094（作成: OpenAI Codex）。10.2 のその文は、1.6 草案の字のまま。
+- **採決の前に動議を直した 6 件が入っている**: (1) 1.7 の冊 §293（T459）の組 2 の前半を 1.6 の形へ戻した（射程照合 S195）。(2) Codex 134 を、並べ替えた直しの形（§418・T583）に替えた（議題 151 の条件 (d)）。(3) 射程照合 S200 の 5.1 の形は採っていない（Issue 13191）。(4) 2026-12-24 に発議 5・6 を足した。発議 5 は 2.1 の *another holder*・*every other holder of that right* を *co-owner* にする（Issue 11750・台帳 LH-140）。main の `LICENSES/ACD-1.6.known-limits.md` の項 22 が「次の版で取り上げる」と書いた直しで、動議に入っていなかった。語数は ±0 だが、効果は同じではない: *another holder* が共有者でない者を指しえた読みを 1 つ減らす（反例の担当の読み）。発議 6 は 10.6 の *from its holder* を *from the role's holder* にする（+1・errata E27 の型が 1.5 で戻った所）。2 つとも、反例は 1 人の読みで、読み手は回していない。(5) 2026-12-24 に発議 9 で、Codex（作成: OpenAI Codex）の短縮の案 189 を G4 から外した（合議 5 / 0 / 0）。189 は 10.2 の *as the Dedicator's signature* を *as their signature* にする組（−1 語）で、反例は「効果は同じ」だった。外した理由: この本文が Dedicator を *their* で受けるのは、その 1 か所だけになる（*the Dedicator's* は 18 回・ほかは *it / its*）。署名が誰のものかを決める文で、先行詞を探させない。出どころは Codex の検査の記録 RD17-094（作成: OpenAI Codex）。10.2 のその文は、1.6 草案の字のまま。 (6) 2026-12-25 に発議 10 で、4 か所を直した（合議・+8 語）。(a) 10.1 の通知の例は、1.6 の *No conditions are imposed on the work.* のまま（*The work carries no conditions.* は作品の状態の言明に読め、他人の素材を含む作品では偽になりうる）。(b) 2.2 は、1.6 の *The purpose of this Dedication is to permit* のまま（9.2 の *preserving its purpose* とのつながり）。(c) 2.3 の末は *at that Contribution's submission*（*its* の指す先が作品と寄与で割れていた）。(d) 7.1 は、1.6 の字のまま（*the Dedicator's further terms* は、*by the Dedicator* の掛かり方の 1 つの読みと比べて狭い）。逆側: (b) は、反例の担当が「同じ効果」と読んだ組を外している。(d) は、出す版 1.4 の §2.2 が初めから Dedicator の条件だけを言うので、1.4 と比べれば狭まりではない。
 - **逆側**: 起草は AI で、法律家は読んでいない。効果が 1.6 草案と同じかは、組ごとに反例の担当が読んだ範囲でしか確かめていない。この全文を 1 本として読んだ門の読みは無い。門の読み手（1.6 を読む席）には、この file を渡さない。
 - **どこから指すか**: 外向きの入口（`LICENSES/REVIEWERS.md`・`SUBMISSION-MATERIALS*.md` ほか）からは指さない。指すのは、この dir の `README.md` と、集大成の索引だけである。
 
@@ -139,12 +139,12 @@ Short identifier: ACD-1.7
        extract, re-utilise, adapt, modify, translate, arrange, prepare
        derivative and collective works of, perform, display, broadcast,
        communicate to the public, publish, distribute, lend, rent, sell, and
-       sublicense the Work and its adaptations. This Dedication aims to permit
-       every use, known or unknown, as fully as if no Covered Right subsisted.
-       As to a Covered Right the Dedicator has under a licence, the licence in
-       Section 2.2 reaches only what, when Section 2.2 first reaches that right
-       or at any later time, the Dedicator may grant without breaching an
-       obligation to, or incurring a payment to, another person.
+       sublicense the Work and its adaptations. The purpose of this Dedication
+       is to permit every use, known or unknown, as fully as if no Covered Right
+       subsisted. As to a Covered Right the Dedicator has under a licence, the
+       licence in Section 2.2 reaches only what, when Section 2.2 first reaches
+       that right or at any later time, the Dedicator may grant without
+       breaching an obligation to, or incurring a payment to, another person.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
@@ -170,8 +170,8 @@ Short identifier: ACD-1.7
        10.4 states, the only material in paragraph (a) with which subject matter
        in each of the Dedicator's Contributions is combined is the material that
        Contribution was submitted for inclusion in, taken as it stood at that
-       Contribution's first inclusion in it or, if never included in it, at its
-       submission.
+       Contribution's first inclusion in it or, if never included in it, at that
+       Contribution's submission.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable.
@@ -392,9 +392,9 @@ Short identifier: ACD-1.7
 7. DURATION AND PERSONS BOUND
 
   7.1  The Dedicator irrevocably makes this Dedication intending others to rely
-       on it. Under its terms, the Dedicator's further terms, restrictions,
-       silence, delay or non-enforcement cannot narrow what it gives for any
-       copy of the Work made available.
+       on it. Under its terms, no further term or restriction, silence, delay or
+       non-enforcement by the Dedicator narrows what it gives for any copy of
+       the Work made available.
 
   7.2  This Dedication binds, to the fullest extent the law permits:
 
@@ -500,16 +500,17 @@ Short identifier: ACD-1.7
 
            [Name or pseudonym] released this work on [date] under the Autonomous
            Commons Dedication 1.7 (ACD-1.7). No rights in this work are
-           reserved. The work carries no conditions. No trademark or other name,
-           privacy, publicity, personality or data protection rights are granted
-           (Section 6, though Section 2.5(d) covenants not to assert some claims
-           of privacy, publicity, or personality). Machine learning and text and
-           data mining are expressly permitted. A patent licence is granted. The
-           work comes as is, without warranty. Section 8 excludes or limits each
-           Dedicator's liability. Material submitted for inclusion in this work
-           is dedicated under ACD-1.7, including its patent licence. This notice
-           summarises; the full text governs. Full text: <location of this file>
-           SPDX-License-Identifier: LicenseRef-ACD-1.7
+           reserved. No conditions are imposed on the work. No trademark or
+           other name, privacy, publicity, personality or data protection rights
+           are granted (Section 6, though Section 2.5(d) covenants not to assert
+           some claims of privacy, publicity, or personality). Machine learning
+           and text and data mining are expressly permitted. A patent licence is
+           granted. The work comes as is, without warranty. Section 8 excludes
+           or limits each Dedicator's liability. Material submitted for
+           inclusion in this work is dedicated under ACD-1.7, including its
+           patent licence. This notice summarises; the full text governs. Full
+           text: <location of this file> SPDX-License-Identifier:
+           LicenseRef-ACD-1.7
 
   10.2 A person applies this Dedication to material only when that person, or
        another with that person's authority, makes the material available, with
