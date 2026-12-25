@@ -84,7 +84,8 @@ in parentheses.
 6. **否決の理由は 2 束** ——**条件・利用制限・差別**（§10.1 により、Dedicator としての立場を除いて構造上あたらない）と
    **起草の粗さ・解釈問題**（当たりうる唯一の束）。
 7. **「重複」は承認の category である**（MIT-CMU は *"Redundant with More Popular"* として承認）——
-   **#84「なぜもう一つ PD 等価を？」への、我々の推論ではない答え。**
+   **#84「なぜもう一つ PD 等価を？」への、我々の推論ではない答え。** 〔2026-12-25 訂正: 半分だけである。委員会は 2024-11 に別の本文を
+   *"redundant and rejected as such"* と書き、理事会は 2009 年に WTFPL を重複で断った —— `board-decisions.md` §8.10〕
 8. **⚠ 上の全部に掛かる天井が 2 つある**（`against.md` #130）:
    *"Their consensus that a license does not ensure software freedom may … be the justification for
    rejecting a license **even where they cannot identify a specific aspect of the OSD or the approval

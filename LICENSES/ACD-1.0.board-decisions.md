@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-22
+last-updated: 2026-12-25
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -704,6 +704,12 @@ B13（理解コスト = readability）は、偶然 3 つなのではない。** 
 **`review-rules.md` §1.102 の `keywords` は、この動議の言葉がそのまま機械可読になったものである。**
 **⚠ 逆側**: **棚に置かれること自体は費用**で、`submission-reference.md` §4b が
 「提出者専用ではない」を論証しているのは、**その棚を避けるためである。**
+**2026-12-25 訂正（issue 21551）—— この節の題「棚であって門ではない」は、記録より強い。** 重複が不承認の理由に書かれた記録が 2 つ在る。
+**(1)** 上の会議の 2 か月後、委員会の Adversary Public License の理由書（2024-11-18・委員長 Chestek 氏）は、条件を前文へ移せば残りは MIT なので
+[*"it should be considered redundant and rejected as such"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L70-L71) と書いた。理事会は [*"does not conform to the OSD and assure software freedom"*](rounds/2026-12-25-osi-board-minutes-2024-11-22-snapshot.txt#L23) と決議した（2024-11-22 の議事録）。
+出されていない形についての文で、理事会がこの文まで採ったかは議事録に無い。**(2)** §8.1 の WTFPL（2009）は、Fair License との重複で不承認になった。
+**5 件を並べた我々の読み（規則ではない）**: 既に使われている本文（MIT-CMU）や、作用に違いが在る本文は棚へ行き、作用する文が承認済みと同じ本文は断られる。0BSD は「WTFPL と本質的に同じ」と言われながら
+承認された（§8.6）ので、線はきれいに引けない。**ACD への当たり方**: 数えられる差は作用する条（1.4 の §8.4）だけで、前文や §6.5 の説明は差にならない。使われている先は Steward 自身の 1 件である（B2）。
 
 ### 8.11 2004 年の委員会報告 —— 似たライセンスは「改善でない」が「望めば承認する」、使う人への引用の要求は使用の制限（2026-11-12 に読んだ）
 
