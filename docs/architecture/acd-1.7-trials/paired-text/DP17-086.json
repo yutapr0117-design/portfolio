@@ -1,0 +1,26 @@
+{
+  "id": "DP17-086",
+  "section": "9.1",
+  "title": "広い読みを選ぶ対象を原作品だけに縮めない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      520,
+      526
+    ],
+    "phrase": "Among possible readings as to Covered Material,"
+  },
+  "trial": {
+    "lines": [
+      477,
+      483
+    ],
+    "phrase": "For Covered Material, the reading giving You more prevails."
+  },
+  "counterexample": "For the Work, the reading giving You more prevails.",
+  "clause_word_delta": -5,
+  "read_with": "1.13",
+  "scenario": "二通りに読める許可を、原作と、原作のコピーを含まないResultについて比べる。",
+  "review": "広い読みが優先する対象にResultも入るか。第一文の範囲と後続の比較ルールの範囲が一致するかを確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
