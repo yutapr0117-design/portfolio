@@ -1,0 +1,26 @@
+{
+  "id": "DP17-078",
+  "section": "7.3",
+  "title": "倒産手続内の担当者の行為を限定する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      463,
+      465
+    ],
+    "phrase": "an act of an officer in one."
+  },
+  "trial": {
+    "lines": [
+      420,
+      422
+    ],
+    "phrase": "an officer's act in one."
+  },
+  "counterexample": "an officer's act outside one.",
+  "clause_word_delta": -2,
+  "read_with": "7.2",
+  "scenario": "管財人が手続内で利用停止を告げた場面と、就任前に私人として同じ通知を出した場面を比べる。",
+  "review": "one が列挙した手続を指すかを読む。肩書だけで手続外の行為まで同じ規定の対象にしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
