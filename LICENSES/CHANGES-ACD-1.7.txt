@@ -5,4 +5,19 @@ ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
 
   Changes in this draft, relative to ACD-1.6:
 
-    * ACD-1.6: 5395 words, 55 clauses. This draft: 5395 words, 55 clauses.
+    * Section 10.2: for a Contribution, the time by which a narrower notice
+      must be placed is the time it is submitted, so that the deeming in
+      Section 10.4 for material submitted in confidence reaches that time
+      limit (trial T458; ledger LH-139). A contributor who submits material in
+      confidence may then place a narrower notice until the material is first
+      made available; read the other way, the ACD-1.6 wording dedicated that
+      part when it was sent. Narrower for recipients in that case only. (+3
+      words.)
+
+    * Section 1.3; Section 1.10; Section 2.5; Section 5.1; Section 6.4;
+      Section 9.1; Section 10.2; Section 10.4; Section 10.5: wording is
+      shortened, without change of effect (15 changes; the trials are listed
+      in LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients.
+      (-35 words.)
+
+    * ACD-1.6: 5395 words, 55 clauses. This draft: 5363 words, 55 clauses.

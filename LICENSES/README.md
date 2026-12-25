@@ -123,6 +123,8 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「1.7 草案が残す隙の一覧を英語で読みたい」（開く日に 1.6 の一覧を写した・議題 142 (b)） | [`ACD-1.7.known-limits.md`](ACD-1.7.known-limits.md) —— 1.7 の作業場の版の開示の一覧。台帳（1.6 の冊を名を変えずに引き継ぐ・冊の一覧は CHANGELIST の冒頭）の残る行と LH の番号で 1 対 1（Check 510）。法律家は読んでいない |
 | 1.6 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.5 の冊） | [`ACD-1.6-UNIQUE-READING.md`](ACD-1.6-UNIQUE-READING.md) |
 | 1.6 で動かした条の逐条リファレンス（動かしていない条は 1.5 の逐条） | [`ACD-1.6.clause-reference.md`](ACD-1.6.clause-reference.md) |
+| 1.7 草案で動かした条の「最も強い別の読み」（動かしていない条は 1.6 の冊） | [`ACD-1.7-UNIQUE-READING.md`](ACD-1.7-UNIQUE-READING.md) |
+| 1.7 草案で動かした条の逐条リファレンス（動かしていない条は 1.6 の逐条） | [`ACD-1.7-CLAUSE-REFERENCE-DRAFT.md`](ACD-1.7-CLAUSE-REFERENCE-DRAFT.md) |
 | 1.5 の変更の記録 | [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) |
 | 合議の付表（1.5・議題 56 から） | [`ACD-1.5-CHANGELIST-2.md`](ACD-1.5-CHANGELIST-2.md) —— CHANGELIST が byte の advisory を越えたので、議題ごとの突き合わせの表はこちら |
 | ACD-1.5 と 1.4 を同じ架空の事実で比べる例（材料・本文役の作業場・入口からは引かない） | [`ACD-1.5-EXAMPLES-MATERIAL.md`](ACD-1.5-EXAMPLES-MATERIAL.md) |
