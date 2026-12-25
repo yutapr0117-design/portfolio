@@ -265,10 +265,12 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        no permission ends; here none ends or narrows.
    1.7-30. Section 4.2 [ACD-1.4 Section 2.3, 4.3, 4.6, 10.2]. Wider for
        recipients. Where a law requires acceptance, the Dedication is also an
-       irrevocable offer to everyone, made for those Section 7.2 names as well;
-       a permitted act can accept it, it can be accepted for the full term of
-       each right, and it survives a transfer or the Dedicator's death. ACD-1.4
-       said only that no acceptance was needed.
+       irrevocable offer to everyone, made on behalf of, and binding, those
+       Section 7.2 names as well; a permitted act can accept it, no notice of
+       acceptance is needed, it can be accepted for the full term of each
+       right, and it survives a transfer, the Dedicator's death or dissolution,
+       and a response that proposes different terms. ACD-1.4 said only that no
+       acceptance was needed.
    1.7-31. Section 4.3 [ACD-1.4 Section 4.5, 4.6]. Heavier for a later owner of
        the rights. The freedom to add terms does not let anyone impose what
        Section 5 forbids that person to impose, and so not a person Section 7.2
@@ -305,13 +307,13 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        the Work or a Result nor impose an obligation in respect of that use.
        ACD-1.4 Section 2.6 left such terms to project governance.
    1.7-38. Section 5.4 [ACD-1.4 Section 5.1, 5.2, 11.1]. Wider for recipients.
-       The exceptions to the covenants shrink. The one for patents covers only
-       what Sections 2.3 and 2.5(b) do not reach; the one for trademarks and
-       names does not cover a claim that rests only on keeping a notice,
-       leaving out attribution, or nominative reference, or an obligation not
-       to do one of those things, nor a right of privacy, publicity, or
-       personality in a name; and the one for payments covers only a copy or a
-       service that the Dedicator itself provides.
+       Three exceptions that ACD-1.4 already had shrink. The one for patents
+       covers only what Sections 2.3 and 2.5(b) do not reach; the one for
+       trademarks and names does not cover a claim that rests only on keeping a
+       notice, leaving out attribution, or nominative reference, or an
+       obligation not to do one of those things, nor a right of privacy,
+       publicity, or personality in a name; and the one for payments covers
+       only a copy or a service that the Dedicator itself provides.
    1.7-39. Section 5.5 [ACD-1.4 Section 5.2, 7.2]. Narrower for recipients. A
        Dedicator's service that does provide a copy of the Work may set its own
        terms too, other than as to that copy, and may limit the rate at which
@@ -380,7 +382,8 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        who uses a permission without having received the Work, a Result, or
        anything else named there is not among those who may rely on the
        covenants as an intended beneficiary; ACD-1.4 named "You" as well. That
-       person still holds the licences (Section 2.4).
+       person still holds the licences (Section 2.4), and the covenants of
+       Section 2.5 are still made to that person (Section 1.4).
    1.7-50. Section 7.4 [ACD-1.4 Section 4.6, 5.3, 12.2]. Wider for recipients.
        Anyone who receives a Result or something derived from the Work, or who
        obtains, directly or indirectly, a thing made by an act that Section 2.3
@@ -458,9 +461,10 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        rights are reserved which the Dedicator placed and which names no other
        licence or terms, do not take material out of it, and a narrower notice
        counts only if it was placed by the time the Dedication was applied or
-       the Contribution submitted. ACD-1.4 said this only of a Reservation, and
-       set no time. The notice is also adopted as the Dedicator's signature, as
-       far as the law permits.
+       the Contribution submitted (for one sent in confidence, see Section
+       10.4). ACD-1.4 said this only of a Reservation, and set no time. The
+       notice is also adopted as the Dedicator's signature, as far as the law
+       permits.
    1.7-61. Section 10.4 [ACD-1.4 Section 1.9, 2.6]. Narrower for recipients. A
        statement that withholds any part of what the Dedication gives withholds
        all of it for the person on whose behalf it is made. Material the
