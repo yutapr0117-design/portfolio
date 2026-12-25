@@ -555,3 +555,38 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 読んだ議事録（写し）:
 - `rounds/2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt`
+
+## 1.611 理事会の議事録の 2024-01〜2025-05 を当てた（掘削の 18 頁・写し 5 頁）—— 決議は承認か却下の 1 文で、理由は書かれていない。2025 年の春に委員会は 5 人になり、理事会は外の専門家を招きたいとした
+
+**方法**: 機械層の固定の一覧が「記録の無い頁」として出した帯である（2026-12-25）。10-17 の掘削の議事録のうち file 名が 2024-01〜2025-05 の 18 頁を、*licen[cs]*・*OSAID*・*conduct*・*moderat* と、*approv* に *OSD* が続く形で当て、出た行を全部読んだ。頁の全体は読んでいない。決議の結果は `ACD-1.0.review-corpus.md` が既に日付つきで持つので、ここでは繰り返さない。要の行を持つ 4 頁と、下の (4) の「無い」を確かめる 1 頁を、写しとして置いた。
+
+| 日付 | 何の行か | 文（議事録の字） | ACD に当たる所 |
+|---|---|---|---|
+| 2024-11-22 | 却下の決議 | [*"Resolved that it is the opinion of the OSI that the Adversary Public License 1.0 does not conform to the OSD and assure software freedom and the license is therefore not approved."*](rounds/2026-12-25-osi-board-minutes-2024-11-22-snapshot.txt#L23-L23) | 決議の日の食い違い（読み (4)） |
+| 2025-03-21 | OSC License v1 の承認の後の行 | [*"Josh insists that the web site must mention that the license is in German and is a specific request from a government to adjust to local regulations."*](rounds/2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt#L44-L44) | 法域に合わせた新しいライセンスの承認（B10） |
+| 2025-04-18 | 委員会へ招く決議 | [*"Josh moves to invite McCoy Smith and Pam Chestek to join the license committee"*](rounds/2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt#L47-L47) | 誰が審査するか（B15） |
+| 2025-05-16 | 委員会の名簿 | [*"License Committee (Josh, Carlo, Justin, McCoy, Pam)"*](rounds/2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt#L38-L38) | 同じ |
+| 同じ回 | 名簿の後の行 | [*"The board wants to call for external experts to join the License Committee and support with license reviews."*](rounds/2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt#L42-L42) | 審査の人手 |
+
+**読み。**
+- (1) **この帯の議事録から、承認や却下の理由は読めない。** 却下の決議は、どれも「OSD に合わず、ソフトウェアの自由を保証しない」という同じ型の文である。理由を知るには、委員会の推薦の通と list の議論を読む（`ACD-1.0.review-corpus.md`）。
+- (2) **OSC License の行は 1 人の理事の発言である。** 独語であることと、政府が自国の規則に合わせて求めたものであることを、サイトに書くよう求めた。承認の理由として記されてはいない。
+- (3) **審査する側の人手。** 2025 年の春、委員会は 5 人で、理事会は外の専門家に加わってほしいとした。1.4 は 5,879 語で、読む人に長い時間を頼む。短い版を次に出す理由の 1 つになる。
+- (4) **決議の日が、議事録と告知で食い違う。** Adversary Public License の却下は、議事録では 2024-11-22 の頁に在る。[2024-12-20 の頁](rounds/2026-12-25-osi-board-minutes-2024-12-20-snapshot.txt)には、ライセンスの決議が無い。委員長の告知（`license-review`・2025-01-22）は [*"At its Board meeting on December 20, 2024, the Board voted on the recommendation"*](rounds/2025-01-license-review-advpl-announcement-december-20-meeting-observed.txt#L22-L23) と書く。`ACD-1.0.review-corpus.md` の §1.68 の表は、告知から数えたので告知の日を持つ。どちらが正しいかは決めない。推薦の通（2024-11-18）は [*"The Board is scheduled to vote on the license at its next Board meeting."*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L22-L23) と書き、次の会合は 11-22 なので、議事録の側と合う。
+
+**逆側。**
+1. 2025-05 の名簿は、いまの名簿ではない。その後の委員長の交代は `_lib_dossier.py` の在任の表が持つ。
+2. 外の専門家を求める行は、長いライセンスを断る理由として書かれていない。人が増えれば、長い本文も読まれやすくなる。
+3. 語を持たない行は読んでいない。非公開の会合の中身は議事録に無い。
+
+**この節が establish しないこと**: 委員会が人手の不足を理由に提出を遅らせたり断ったりすること。OSC License が承認された理由。
+
+**反映**: B15 に、2025-05-16 の「外の専門家を委員会へ」を、審査の人手の段に 1 句（逆側 2 つき）→ ドシエ / B10 の法域の段に、OSC License の「政府が自国の規則に合わせて求めた」という発言を、1 人の発言と断って 1 句 → ドシエ / `ACD-1.0.review-corpus.md` の Adversary の行に、議事録の日（2024-11-22）と告知の日（2024-12-20）が食い違う、と補い → 採掘（同じ PR）/ 議事録の読了の記録（2024-01〜2025-05 の 18 頁を語で当てた・写しは 5 頁）→ 機械層 / 本文: なし。
+
+読んだ原文（写しと受領文）:
+- `rounds/2026-12-25-osi-board-minutes-2024-11-22-snapshot.txt`
+- `rounds/2026-12-25-osi-board-minutes-2024-12-20-snapshot.txt`
+- `rounds/2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt`
+- `rounds/2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt`
+- `rounds/2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt`
+- `rounds/2025-01-license-review-advpl-announcement-december-20-meeting-observed.txt`

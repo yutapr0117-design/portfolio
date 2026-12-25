@@ -1,0 +1,53 @@
+Source: https://opensource.org/meeting-minutes/2025-04-18
+        (OSI board minutes page: 2025-04-18, byline Stefano Maffulli)
+Retrieved: 2026-10-17 08:56:50 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 186,257 bytes,
+        sha256 f28520ce0d8f0fd60535d0ef00479628c3680807db16c30e10dc75b18c058548. The byte copy is fetch/2026-10-17/minutes/minutes_2025-04-18.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-25 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: the whole minutes page, from its date line to its last line.
+
+----- begin extracted text -----
+April 28, 2025
+-
+Stefano Maffulli
+2025-04-18
+Board members: Anne-Marie Scott, Carlo Piana, Catharina Maracke, Chris Aniszczyk, Gael Blondelle, Josh Berkus, McCoy Smith, Ruth Suehle, Sayeed Choudhury, Thierry Carrez, Tracy Hinds
+Guests: Stefano Maffulli
+Regrets: Justin Colannino
+Quorum: reached at 8:04 US Pacific Time
+Tracy welcomes the board and calls the meeting to order.
+Motion:  Tracy moves to approve the minutes of previous board meeting
+Second: Josh seconds
+Ruth and McCoy abstain.
+All others approve
+Stefano presents the OSI Key objectives and KPIs for 2025.
+The board discusses the provided draft and insists on having a plan for OSAID V2.0, revamping the affiliate program and diversifying revenue streams. Also, we should have SMART KPIs.
+Motion: Tracy moves to approve the 2025 OSI key objectives and KPIs
+Second: Carlo seconds
+All others approve
+Deb Bryant joins the meeting at 8:32 US Pacific Time
+The board discusses the Election retrospective with Deb Bryant reminding us about how the election process was put in place.
+Deb Bryant leaves the meeting at 8:43 US Pacific Time
+Josh and Tracy present a summary of the election retrospective session. The election did not  go fully as expected. And the goal in future elections will be to verify that candidates are fully eligible before the election starts. We also realize that people need more options to communicate with the OSI because the election became the main moment when individuals communicate with the OSI.  This can be a counter productive approach, particularly if the communication is related to a single or narrow issue.
+The board will publish a statement after the retrospective to explain how we plan to update the process for future election.
+Motion: Josh moves to release a statement about the elections based on the board discussion as approved by the chair.
+Second: Gael seconds
+All others approve
+Jordan Maris, Katie Steen-James and Deb Bryant from the Policy team join the meeting at 9:22 US Pacific Time
+They present the status OSI Policy & Standards Update – April 2025 about EU and US policy
+Jordan Maris, Katie Steen-James and Deb Bryant leave the meeting at 9:49 US Pacific Time
+Motion: Gael moves to appoint Simon Phipps, Carlo Piana and Stefano Maffulli as founders of the OSI Europe stichting.
+Second: Thierry seconds
+Josh and Carlo abstain.
+All others approve
+Stefano presents the operation update.
+Stefano presents the virtual conference Deep Dive on Data Governance and the relaunch of JOLTS as a result.
+Motion: Josh moves to invite McCoy Smith and Pam Chestek to join the license committee
+Second: Catharina seconds
+McCoy abstains
+All others approve
+Tracy will follow-up with an email about the participation to board committees.
+Meeting formally adjourned at 10:04 US Pacific Time.
+----- end extracted text -----

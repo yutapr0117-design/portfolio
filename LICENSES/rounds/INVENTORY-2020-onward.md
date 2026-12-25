@@ -449,6 +449,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2025-01 | `license-review` | **観測（Berkeley Artistic V5 の委員会の勧告と理由書 1 通・interpretation problems with its drafting）** | `2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt` |
 | 2025-01 | `license-review` | **観測（Accountable Resolver の委員会の勧告と理由書 1 通・poorly drafted・ambiguous term）** | `2025-01-license-review-accountable-resolver-committee-rationale-poorly-drafted-observed.txt` |
+| 2025-01 | `license-review` | **観測（Adversary Public License 1.0 の却下の告知 1 通・会合の日を 2024-12-20 と書く）** | `2025-01-license-review-advpl-announcement-december-20-meeting-observed.txt` |
 | 2026-06-19 | `license-review`（観測）| **Carlo Piana 氏の Linkumori への 1 通 → 観測保存** | *"not having an active project with an urgency to adopt a license or to have it approved, I would suggest deferring license review"*。個人の自著の利用が足りるとは限らないことの逆側である（`board-decisions.md` §2c）|
 | 2026-06 | `license-review` | **観測（Linkumori から Piana 氏の 1 通・誰の何か、理論上の試みか実際に使われるか・2026-06-17）** | `2026-06-license-review-linkumori-piana-who-and-is-it-used-observed.txt` |
 | 2026-06 | `license-discuss` | **観測（Linkumori・Chestek 氏 2026-06-21・Apache の owner を holder に変えた理由と、非独占の被許諾者は holder か）** | `2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt` |
@@ -727,3 +728,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-24 | opensource.org（承認済みライセンスの一覧の頁と、5 本の頁） | **観測（一覧の 126 件の名と識別子・SPDX に本文が無い 5 本 —— Jabber・MITRE CVW・Los Alamos・eCos 2.0・wxWindows —— の条件の片・WebFetch の逐語の片で、バイト単位の写しではない・議題 162）** | `2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt` |
 | 2026-12-24 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2013-07-17・委員会の担当が「客観的で再現できる人気の測り」を作る話を再開・CeCILL 2.1 を承認して掲載・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt` |
 | 2026-12-24 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2015-05-13・14・対面・ケベックのライセンスに認証つきの英訳と「local」の分類・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt` |
+| 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2024-11-22・Adversary Public License 1.0 を承認しない決議・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2024-11-22-snapshot.txt` |
+| 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2024-12-20・ライセンスの決議は無い・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2024-12-20-snapshot.txt` |
+| 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-03-21・独語の OSC License v1 を International の分類で承認・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt` |
+| 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-04-18・McCoy Smith 氏と Pam Chestek 氏を委員会へ招く決議・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt` |
+| 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-05-16・委員会の 5 人の名簿・外の専門家を招きたい・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt` |

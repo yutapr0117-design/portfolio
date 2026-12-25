@@ -68,7 +68,7 @@ to define the the grant by enumerating specific rights**, since those may be cou
 | 結果 | ライセンス | 決定日 | 輪郭 |
 |---|---|---|---|
 | **否決** | Zeppelin Public License 1.0 | 2024-01-19 | 個人・新規 |
-| **否決** | Adversary Public License 1.0 | 2024-12-20 | 個人・新規 |
+| **否決** | Adversary Public License 1.0 | 2024-12-20〔2026-12-25 補い（採掘）: 告知の書く会合の日。議事録は同じ決議を 2024-11-22 の頁に置く（`ACD-1.0.review-readings-14.md` §1.611 の (4)）〕 | 個人・新規 |
 | **否決** | Berkeley Artistic License V5 | 2025-01-17 | 個人・新規 |
 | **否決** | Python Statistics Calculator License | 2025-01-17 | 個人・新規 |
 | **否決** | Accountable Resolver License | 2025-01-17 | 個人・新規 |
