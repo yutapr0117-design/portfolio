@@ -1,0 +1,26 @@
+{
+  "id": "DP17-094",
+  "section": "10.1",
+  "title": "識別子の例と本文内の短い名前を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      540,
+      558
+    ],
+    "phrase": "SPDX-License-Identifier: ACD-1.6 (LicenseRef-ACD-1.6 while not on the SPDX License List)"
+  },
+  "trial": {
+    "lines": [
+      497,
+      512
+    ],
+    "phrase": "SPDX-License-Identifier: LicenseRef-ACD-1.7"
+  },
+  "counterexample": "SPDX-License-Identifier: ACD-1.7",
+  "clause_word_delta": -14,
+  "read_with": "10.2",
+  "scenario": "本文冒頭の短い識別子を、通知例の最終行にそのまま転記した例と比べる。",
+  "review": "通知で認める短い名と試案が実際に示すヘッダーを別に記録する。ヘッダーの変更を一覧への収載や承認の証拠にしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
