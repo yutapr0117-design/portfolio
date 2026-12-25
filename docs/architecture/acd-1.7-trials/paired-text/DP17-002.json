@@ -1,0 +1,26 @@
+{
+  "id": "DP17-002",
+  "section": "2.1",
+  "title": "三人共有で一人だけ未参加の期間を保つ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      157,
+      169
+    ],
+    "phrase": "until every other holder of that right has applied"
+  },
+  "trial": {
+    "lines": [
+      122,
+      133
+    ],
+    "phrase": "until every other co-owner of that right has applied"
+  },
+  "counterexample": "until one other co-owner of that right has applied",
+  "clause_word_delta": -5,
+  "read_with": "7.2",
+  "scenario": "Aの持分を放棄するとBに移る。Bは既に適用し、Cは未適用で§7.2にも拘束されていない。次にCも適用する。",
+  "review": "例外が終わるのはCの参加後か。移転先のBだけで全員を代表させる読みを除く。Bに移る条件と例外の終了条件を別々に読む。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
