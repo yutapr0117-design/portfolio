@@ -467,7 +467,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >   can end a licence during a five-year window that normally opens 35 years after the grant,
 >   by written notice in advance and [*"notwithstanding any agreement to the contrary"*](rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt#L18).
 >   A work made for hire is outside it. The section can reach the licence in §4. By its words
->   ("transfer or license") it does not reach the surrender in §3, if that surrender is
+>   (it speaks of a grant of a transfer or licence) it does not reach the surrender in §3, if that surrender is
 >   effective, which is itself unsettled. Whether the covenants in §5 would survive is open. It
 >   does not reach the patent licences in §8.
 > - **Germany and France, if a court treated the grant as a gift.** The donor may revoke a gift
