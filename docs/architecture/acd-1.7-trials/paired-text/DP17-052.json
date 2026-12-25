@@ -1,0 +1,26 @@
+{
+  "id": "DP17-052",
+  "section": "5.2",
+  "title": "配布済みの複製と用意しただけの複製を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      340,
+      352
+    ],
+    "phrase": "a copy of the Work that has been made available, or to invoke"
+  },
+  "trial": {
+    "lines": [
+      300,
+      312
+    ],
+    "phrase": "a copy of the Work made available, or invoke"
+  },
+  "counterexample": "a copy of the Work made privately, or invoke",
+  "clause_word_delta": -12,
+  "read_with": "7.1",
+  "scenario": "Dのサーバー内で複製が完成した後、招待した一人にだけ提供し、最後に広く公開する。",
+  "review": "短い分詞句が単に作成済みの意味に読めないか。個別提供と公衆提供のどちらが必要かの未解決点も残す。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
