@@ -1,0 +1,26 @@
+{
+  "id": "DP17-103",
+  "section": "10.4",
+  "title": "特許だけを留保した人の適用範囲を追う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      596,
+      624
+    ],
+    "phrase": "a statement withholding any part of what this Dedication gives withholds all of it"
+  },
+  "trial": {
+    "lines": [
+      549,
+      577
+    ],
+    "phrase": "For Section 10.4, a statement withholding any part of what this Dedication gives withholds all of it"
+  },
+  "counterexample": "For Section 10.4, a statement withholding any part of what this Dedication gives withholds part of it",
+  "clause_word_delta": -9,
+  "read_with": "10.2",
+  "scenario": "AとBの権限で送った一件の寄稿で、Aだけが自分の特許許諾を留保する。",
+  "review": "Aについて全部が留保されるか。Bの適用に影響を及ぼさず、一般の通知にまでこの文を広げない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
