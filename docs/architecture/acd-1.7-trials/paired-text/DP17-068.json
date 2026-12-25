@@ -1,0 +1,26 @@
+{
+  "id": "DP17-068",
+  "section": "6.2",
+  "title": "制作者と現在の所有者の表示を切り分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      413,
+      416
+    ],
+    "phrase": "what the Work is, where it came from, and who made it."
+  },
+  "trial": {
+    "lines": [
+      372,
+      374
+    ],
+    "phrase": "the Work's identity, provenance and makers."
+  },
+  "counterexample": "the Work's identity, provenance and owners.",
+  "clause_word_delta": -6,
+  "read_with": "1.12",
+  "scenario": "Aが制作しBに権利を移した。利用者はAを制作者として記載する。Aが権利を保持した場合と比べる。",
+  "review": "移転後でも作者を述べる明示例に当たるか。所有者名だけを明示する案でも例示は非限定列挙であり、直ちに禁止とは読まない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
