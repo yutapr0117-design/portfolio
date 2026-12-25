@@ -99,6 +99,30 @@ def git(*a: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=check)
 
 
+def fetch_commands(prs: list[int], size: int = 200) -> list[list[str]]:
+    """PR の head を取る git の引数。size 本ごとに 1 回の fetch にまとめる (refspec を並べる)。
+
+    2026-12-25 (統合の注文): 道具は PR ごとに `git fetch` を 1 回ずつ呼んでいた。fetch のたびに git の自動メンテナンス
+    (`maintenance run --auto --detach`) が起き、300 本の束で repack が 243 本重なって、この Mac の load average が 345 に
+    なった (列の consistency と門の読みが 20 分以上進まなかった)。回数を減らし、この呼び出しでは自動メンテナンスも切る。
+
+    >>> fetch_commands([7, 8, 9], size=2)[0]
+    ['-c', 'maintenance.auto=false', '-c', 'gc.auto=0', 'fetch', '-q', 'origin', '+refs/pull/7/head:refs/remotes/pr/7', '+refs/pull/8/head:refs/remotes/pr/8']
+    >>> [len(c) - 7 for c in fetch_commands(list(range(450)))]
+    [200, 200, 50]
+    >>> fetch_commands([])
+    []
+    """
+    head = ["-c", "maintenance.auto=false", "-c", "gc.auto=0", "fetch", "-q", "origin"]
+    return [head + [f"+refs/pull/{n}/head:refs/remotes/pr/{n}" for n in prs[i:i + size]] for i in range(0, len(prs), size)]
+
+
+def fetch_heads(prs: list[int]) -> None:
+    """PR の head を refs/remotes/pr/<N> へ取る (まとめて・重なりは 1 回)。"""
+    for cmd in fetch_commands(list(dict.fromkeys(prs))):
+        git(*cmd)
+
+
 def open_prs() -> list[int]:
     # --limit は開いた PR の全数より大きく取る (2026-12-21: 開いた PR が 300 本になり、200 で頭打ちして試案を取りこぼした —— 統合が
     # search API の total_count で数えて見つけた)。足りなければ黙って欠けるので、集めた数が上限に届いたら止める。
@@ -461,8 +485,8 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--stale"]:  # 束の後に元の PR へ push された file を名指す (PR を名指さなければ dir に収まる開いた PR を全部)
         prs = [int(x) for x in argv[1:]] or open_prs()
         pairs, src = {}, {}
+        fetch_heads(prs)
         for n in prs:
-            git("fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/remotes/pr/{n}")
             for f in git("diff", "--name-only", f"HEAD...refs/remotes/pr/{n}").stdout.split():
                 if in_scope(f) and not f.startswith("docs/files/"):
                     pairs[f] = (git("rev-parse", f"HEAD:{f}", check=False).stdout.strip(), git("rev-parse", f"refs/remotes/pr/{n}:{f}").stdout.strip())
@@ -496,8 +520,8 @@ def main(argv: list[str]) -> int:
         print("STOP: 作業ツリーが汚れている")
         return 2
     taken, skipped = [], []
+    fetch_heads(prs)  # まとめて 1 回 (前は PR ごとに 1 回 —— fetch_commands の docstring)
     for n in prs:
-        git("fetch", "-q", "origin", f"+refs/pull/{n}/head:refs/remotes/pr/{n}")
         if n in side:
             # dir の README.md を作る PR: 中身を byte のまま side[n] へ置き、PR の最初の commit の作者・本文で 1 commit にする
             target = ROOT / D / side[n]
