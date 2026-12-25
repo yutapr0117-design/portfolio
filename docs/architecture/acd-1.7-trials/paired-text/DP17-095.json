@@ -1,0 +1,26 @@
+{
+  "id": "DP17-095",
+  "section": "10.2",
+  "title": "本文の同梱を許諾開始の条件にしない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "whether or not a copy of this text accompanies the material."
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "even without an accompanying copy of this text."
+  },
+  "counterexample": "only with an accompanying copy of this text.",
+  "clause_word_delta": -9,
+  "read_with": "4.2",
+  "scenario": "通知が適切に置かれたオフライン媒体に本文のコピーを同梱した場合と、通知しかない場合を比べる。",
+  "review": "本文の同梱を必須とする読みが生じないか。通知を置く人の適用行為と、受領者の再配布時の義務を分ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
