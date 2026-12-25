@@ -1,8 +1,8 @@
 ---
 file: CONTRIBUTING.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-07
-canonical-ref: AI2AI.md C5 / Check 89
+last-updated: 2026-12-26
+canonical-ref: AI2AI.md C5 / Check 89 / LICENSES/ACD-1.6.txt §1.11・§10.4
 ---
 
 # CONTRIBUTING.md
@@ -25,6 +25,7 @@ Issue / 引用 / methodology 再現 (binary copy なし) は歓迎。
 
 - **Check 89**: 存在 + entity name (Yuta Yokoi / 横井雄太) 含む
 - C5 enforcement (AI 実装専用 → 外部 PR 拒否)
+- **寄与の場の通知**（2026-12-26 から）: 「If you send something for inclusion」の節は、適用中の ACD-1.6 §1.11 が寄与に求める通知である。消すと、送られた素材が Contribution に数えられなくなる。`.github/pull_request_template.md` と同じ意味に保つ。版の名は確定の道具が替え、条の番号は Check 508 が当てる
 
 ## Change impact
 

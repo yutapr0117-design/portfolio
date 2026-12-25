@@ -58,7 +58,7 @@ RULE = "-" * 80 + "\n"
 APPLY_FILES = (".well-known/agent-skills/index.json", ".well-known/aio-manifest.json", ".well-known/index.json",
                ".well-known/llms.txt", ".well-known/llms_well-known.txt", "LICENSE", "README.md", "index.html",
                "js/components.js", "llms-full.txt", "llms.txt", "llms_well-known.txt", "main.js", "robots.txt", "sitemap.xml",
-               "REUSE.toml")
+               "REUSE.toml", "CONTRIBUTING.md", ".github/pull_request_template.md")  # 末の 2 つ = 寄与の場の通知 (issue 21589)
 
 
 def bump_applied(text: str, old: str, new: str, old_date: str, date: str, path: str = "") -> str:
