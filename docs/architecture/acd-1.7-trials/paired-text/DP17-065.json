@@ -1,0 +1,26 @@
+{
+  "id": "DP17-065",
+  "section": "6.1",
+  "title": "第三者原則の例外を不主張の正しい項に結ぶ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      405,
+      411
+    ],
+    "phrase": "except as Sections 2.3, 2.5(d), and 7.2 state,"
+  },
+  "trial": {
+    "lines": [
+      364,
+      370
+    ],
+    "phrase": "Except as Sections 2.3, 2.5(d), and 7.2 state,"
+  },
+  "counterexample": "Except as Sections 2.3, 2.5(c), and 7.2 state,",
+  "clause_word_delta": -9,
+  "read_with": "2.5",
+  "scenario": "Dを通じて第三者が持つ請求と、Dと無関係の第三者の独立した請求を比較する。",
+  "review": "参照が請求の由来を明示する(d)に届くか。人格権の(c)に入れ替わると第三者一般の原則と整合しなくなる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
