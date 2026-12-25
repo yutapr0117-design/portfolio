@@ -222,16 +222,6 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 468ao: 草案 2.6 の列に直列のカンマを戻す (*combination with other material and model training* → *…material, and"
-            " model training*) のに、理由の表 (LIST_TAIL_REASONS) の行を消さない —— 直した当たりの免除が黙って残る形 (2026-12-23・"
-            "議題 125 の週次。1.7 草案で直したら理由の行と一緒にこの mutation も退役する)",
-    "file": CURRENT_DRAFT,
-    "find": "combination with other material and model",
-    "replace": "combination with other material, and model",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 468ap: 主表が名指す試作の冊の節が冊に無くても数えなくする —— 下書きの節を冊へ移し忘れても緑のままの形 (本文の予行で"
             "見つかった・2026-12-24)。自己対照 (冊に無い §412 を名指した主表) が外れて鳴る。錨は lib の字で、版にも草案にも依らない",
     "file": ROOT / ".github" / "scripts" / "_lib_draft_advisory_checks.py",
