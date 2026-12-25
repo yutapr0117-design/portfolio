@@ -1,0 +1,26 @@
+{
+  "id": "DP17-013",
+  "section": "4.2",
+  "title": "利用者の所属団体を許諾の選別条件にしない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "identity of any person, group, or technology."
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "any person's, group's or technology's identity."
+  },
+  "counterexample": "any person's, device's or technology's identity.",
+  "clause_word_delta": -11,
+  "read_with": "1.4",
+  "scenario": "二人の利用者が同じ環境で同じ処理を行い、一人だけが業界団体に所属する。",
+  "review": "OSD 5に照らして集団自体を明示しているかを読む。個人と技術の記載が残っていても、集団の明示が消えたら再検討する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
