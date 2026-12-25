@@ -58,6 +58,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2017-03 | `license-review` | **観測（BSD+Patent から Rosen 氏の 1 通・権利者から下流への直接の許諾と再許諾・2017-03-24）** | `2017-03-license-review-bsd-patent-rosen-direct-license-bypassing-sublicensing-observed.txt` |
 | 2017-03 | `license-review` | **観測（BSD + Patent License の審査から 1 通・Smith 氏 2017-03-13・不要でも明示を残す）** | `2017-03-license-review-bsd-patent-smith-explicit-even-if-unnecessary-observed.txt` |
 | 2017-03 | `license-review` | **観測（委員会の報告 2017-03・Fontana 氏・方針が決まるまで保留・提出者から独立した翻訳）** | `2017-03-license-review-committee-report-zentao-badgeware-policy-toppers-translation-observed.txt` |
+| 2017-03 | `license-review` | **観測（BSD + Patent の審査・合併する会社の持つ特許が許諾されるかを尋ねた Nigel Tzeng 氏の 1 通）** | `2017-03-license-review-bsd-patent-tzeng-merger-acquiring-company-patent-observed.txt` |
+| 2017-03 | `license-review` | **観測（同じ審査・McCoy Smith 氏の答え・合併の場面は買収の調査で扱う事柄）** | `2017-03-license-review-bsd-patent-smith-merger-due-diligence-observed.txt` |
 | 2016-06・2017-01 | `license-review` | **観測（"Approval request for ZENTAO PUBLIC LICENSE" から 4 通と 2017-01 の委員会報告の会話から 1 通・badgeware、中国語の正本、利用者の多さでは足りなかった提出）** | `2016-06-license-review-zentao-public-license-observed.txt` |
 | 2017-05・07 | `license-review` | **観測（"EUPL v1.2" から 2 通・International の分類の目的、全ての言語の版に及ぶ承認）** | `2017-05-and-07-license-review-eupl-1-2-observed.txt` |
 | 2017-07 | `license-review` | **観測（Piana 氏の 1 通・大文字の語が定義されていない）** | `2017-07-license-review-hooyami-piana-capitalised-undefined-observed.txt` |
