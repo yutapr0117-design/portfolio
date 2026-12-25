@@ -560,6 +560,23 @@ _MUTATIONS_TAIL.append({
     "replace": "        if False:",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 508: AIO の manifest の商標の行の条番号を 1.4 の番号へ戻す —— 確定の道具が版の名だけを替え、条の番号が前の版のまま残る形"
+            " (2026-12-04〜12-25 に実際に在った・aio-guardian が見つけた・機械層 b4c023)",
+    "file": ROOT / ".well-known" / "aio-manifest.json",
+    "find": f"logos, and personal names ({APPLIED_ID} section 6.2)",
+    "replace": f"logos, and personal names ({APPLIED_ID} section 11.1)",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 508: AIO の manifest の他人の権利の行を、番号は在るが主題の違う条へ替える —— 条が在るかの照らしだけでは見えない形"
+            " (2026-12-25・機械層 b4c023)。主題の表 (SUBJECTS) が鳴る",
+    "file": ROOT / ".well-known" / "aio-manifest.json",
+    "find": f"other than the Dedicator ({APPLIED_ID} section 6.1)",
+    "replace": f"other than the Dedicator ({APPLIED_ID} section 2.7)",
+    "check": CHECK,
+    "advisory": True,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
