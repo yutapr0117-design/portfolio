@@ -1,0 +1,26 @@
+{
+  "id": "DP17-061",
+  "section": "5.6",
+  "title": "同じ部品の二つ目のコピーも作品として扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      390,
+      401
+    ],
+    "phrase": "A copy of any part of the Work in that material remains the Work,"
+  },
+  "trial": {
+    "lines": [
+      349,
+      360
+    ],
+    "phrase": "Any copy of part of the Work in that material remains the Work,"
+  },
+  "counterexample": "One copy of part of the Work in that material remains the Work,",
+  "clause_word_delta": -4,
+  "read_with": "1.2",
+  "scenario": "Dの別の素材に同じ関数が二か所入る。片方を残したまま、もう片方だけを取り出す。",
+  "review": "複製の個数によって保護される部分が変わる読みを生まないか。単複の通則も考慮して判断する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
