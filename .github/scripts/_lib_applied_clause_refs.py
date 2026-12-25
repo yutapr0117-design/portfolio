@@ -18,11 +18,13 @@ import re
 from pathlib import Path
 
 APPLIED_FACES = ("LICENSE", "README.md", "REUSE.toml", "index.html", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
-                 "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt")
+                 "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt",
+                 # 2026-12-25 (aio-guardian が見つけた): 面の一覧に無く、1.4 の番号の「ACD-1.6 section 11.1」が 12-04 から残っていた
+                 ".well-known/aio-manifest.json")
 RULE = "-" * 80
 _VER = re.compile(r"\bACD-(\d+\.\d+)(?![\d.]*\.(?:txt|md|json)\b)(?![-\w])")
-_REF = re.compile(r"(?:§\s?|\bSections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
-_CHAIN = re.compile(r"\s*(?:,|;|and|or)?\s*(?:§\s?|Sections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
+_REF = re.compile(r"(?:§\s?|\b[Ss]ections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
+_CHAIN = re.compile(r"\s*(?:,|;|and|or)?\s*(?:§\s?|[Ss]ections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
 # 版を名乗らない § を適用の版で読む面 (2026-12-04): LICENSE・llms・README・REUSE・robots は適用の版について書く面なので、版の名の無い文の
 #   § は適用の版を指す (確定の直後の LICENSE の「(§10.1, §16.4, §16.6)」は版の名の無い文で、1.5 に §16 が無いのに 508 を素通りした)。
 #   index.html と sitemap.xml はコメントが別の文書の節 (「§3(B)」「doc b §13.1」) を引くので外す
@@ -96,6 +98,7 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             ("無い条", "Not granted (ACD-9.5 §11.2).", ["ACD-9.5 §11.2"]),
             ("節", "See ACD-9.5 §2 and §11.", ["ACD-9.5 §11"]),
             ("連なり", "Licensed (ACD-9.5 §2.1,\n  §6.3).", ["ACD-9.5 §6.3"]),
+            ("小文字の section の形 (aio-manifest)", "not granted (ACD-9.5 section 11.2)", ["ACD-9.5 §11.2"]),
             ("Section の形", "surrendered by ACD-9.5 Section 2.1 and Section 3.1.", ["ACD-9.5 §3.1"]),
             ("版の名の無い文は見ない", "ACD-9.5 applies. It reaches only that (§11.2).", []),
             ("版が 2 つの文は直後だけ", "ACD-9.4 §11.2 said it; ACD-9.5 does not (§11.2 is gone).", []),
@@ -117,6 +120,10 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             got = [r for _, r in bad_refs(text, lic, {}, sentence=False)]
             if got != want:
                 errors.append(f"{name}: 期待 {want} / 実際 {got}")
+    table = {"9.5": ((r"trademark", ("6.2",)),)}  # 主題の表 (subject_gaps・2026-12-25): 合う・番号は在るが主題が違う・版の行が無い
+    for text, n in (("trademarks (ACD-9.5 section 6.2)", 0), ("trademarks (ACD-9.5 section 2.1)", 1), ("trademarks (ACD-9.6 section 6.2)", 1)):
+        if len(subject_gaps(text, table)) != n:
+            errors.append(f"主題の表: 「{text}」で外れ {n} 件のはず / 実際 {subject_gaps(text, table)}")
     return errors
 
 
@@ -257,6 +264,38 @@ def target_chain_selftest() -> list[str]:
         if target_chain_gaps(lic, ["chain.md"], "9.4") or target_chain_gaps(lic, ["same.md"], "9.6"):
             errs.append("出す版と同じ宣言を鎖の無い冊として数えた")
     return errs
+
+
+# 番号は在るが中身が別の条を引く形 (「ACD-1.6 section 2.7」= 1.4 では他人の権利・1.6 では別の条) は、条が在るかでは見えない。
+#   主題の語 → その版でその主題を定める条。版の行が無ければ外れにする (版を替えた日に、人が本文を読んで行を足す)
+SUBJECTS = {
+    "1.6": ((r"trademark", ("6.2",)), (r"data protection|personality law", ("6.4",)),
+            (r"other than the Dedicator|holds no rights", ("6.1",)), (r"training a machine learning model", ("2.2", "3"))),
+}
+
+
+def subject_gaps(text: str, table: dict = SUBJECTS) -> list[str]:
+    """「<主題の文> (ACD-x.y section N)」の番号が、主題の表の条と違う所。
+
+    >>> t = {"9.5": ((r"trademark", ("6.2",)), (r"holds no rights", ("6.1",)))}
+    >>> subject_gaps("trademarks and names (ACD-9.5 section 6.2). It holds no rights (ACD-9.5 section 2.7). Weather (ACD-9.5 section 1)", t)
+    ['holds no rights: ACD-9.5 §2.7 (表は §6.1)']
+    >>> subject_gaps("trademarks (ACD-9.6 section 6.2)", t)
+    ['ACD-9.6 の主題の表が無い (本文を読んで SUBJECTS に行を足す)']
+    """
+    out = []
+    for m in re.finditer(r"([^().]*)\((ACD-(\d+\.\d+)) [Ss]ections? ([\d.]+(?: and [\d.]+)*)\)", text):
+        if m[3] not in table:
+            row = f"{m[2]} の主題の表が無い (本文を読んで SUBJECTS に行を足す)"
+            out += [] if row in out else [row]
+            continue
+        for rx, want in table[m[3]]:
+            hit = re.search(rx, m[1], re.I)
+            if hit and not set(m[4].split(" and ")) & set(want):
+                out.append(f"{hit[0]}: {m[2]} §{m[4]} (表は §{' / §'.join(want)})")
+            if hit:
+                break
+    return out
 
 
 def check_rows(root: Path) -> tuple[list[str], list[str], list[str], int, int]:

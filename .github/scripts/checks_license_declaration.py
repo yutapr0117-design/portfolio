@@ -794,11 +794,18 @@ def run(ctx):
     from _lib_applied_clause_refs import check_rows as _rows508
     _app508, _st508, _outbad508, _n508, _nout508 = _rows508(ROOT)
     check(not _app508 and not _st508,
-          f"Check 508: 適用の面 {_n508} 冊の「ACD-x.y §N」の引用が、その版の本文に在る条を指す (自己検査 14 対照)",
+          f"Check 508: 適用の面 {_n508} 冊の「ACD-x.y §N」の引用が、その版の本文に在る条を指す (自己検査 15 対照)",
           (f"Check 508: 適用の面が版の本文に無い条を引く: {_app508[:8]} / 自己検査: {_st508}。確定の道具は版の文字列だけを置換するので、"
            "前の版の番号が残る —— 適用する版の逐条の「前の版の条」の列で対応を引いて直す (2026-12-04 に 62 か所)"), blocking=True)
     check(not _outbad508, f"Check 508 (外向き): 外向きの {_nout508} 冊の「ACD-x.y §N」(版の名の直後) が、その版の本文に在る条を指す",
           f"Check 508 (ADVISORY): 外向きの冊が版の本文に無い条を「ACD-x.y §N」で引く: {_outbad508[:8]}。版か条番号を直す", blocking=False)
+    # 番号は在るが主題の違う条 (2026-12-25・統合の注文): AIO の manifest の「<主題> (ACD-x.y section N)」を、版ごとの主題の表に当てる
+    from _lib_applied_clause_refs import subject_gaps as _subj508
+    _man508 = ROOT / ".well-known" / "aio-manifest.json"
+    _sgap508 = _subj508(_man508.read_text(encoding="utf-8")) if _man508.is_file() else ["aio-manifest.json が無い"]
+    check(not _sgap508, "Check 508 (主題・ADVISORY): aio-manifest.json が引く条は、その主題 (商標・データ保護・他人の権利・学習) を定める条",
+          f"Check 508 (主題・ADVISORY): aio-manifest.json の条が主題と違う: {_sgap508[:6]}。確定の道具は版の名だけを替えるので、条番号は本文を読んで直す",
+          blocking=False)
     # 冊の宣言の版と本文の番号のずれ (議題 84・2026-12-04: 確定の道具が QFC の宣言だけを置換した形。外向きの照らしは版の名の直後しか見ない)
     from _lib_applied_clause_refs import declaration_fit as _fit508, declaration_fit_selftest as _fitst508
     from measure_quote_drift import FACES as _faces508
