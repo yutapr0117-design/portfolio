@@ -132,6 +132,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2016-06 | `license-review` | **観測（2016-06・Smith 氏・Black Duck の上位一覧は「人気」の 1 つの測り・CPAL は 1% 未満）** | `2016-06-license-review-badgeware-history-smith-black-duck-measure-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React の別ファイルの特許許諾と、CC0 に添える特許の文言・4 通）** | `2016-12-license-discuss-react-patents-and-cc0-patent-language-observed.txt` |
 | 2016-12 | `license-discuss` | **観測（React のライセンスの会話から 1 通・Mitchell 氏 2016-12-02・すべての知的財産を名指すライセンスは無い）** | `2016-12-license-discuss-react-mitchell-all-ip-by-name-observed.txt` |
+| 2016-12 | `license-discuss` | **観測（承認済みのライセンスに別の file で条件を足す形についての Henrik Ingo 氏の 1 通・同氏の見方）** | `2016-12-license-discuss-react-ingo-separate-file-not-osi-approved-observed.txt` |
 | 2018-11 | `license-discuss` | **観測（OSD は特許にも及ぶという言明と、特許を含む定義の案・3 通）** | `2018-11-license-discuss-osd-and-patents-observed.txt` |
 | 2018-11 | `license-review` | **観測（libpng 2.0 から Perens 氏の 1 通・提出者には法律家が要る・2018-11-05）** | `2018-11-license-review-libpng-perens-submitter-needs-lawyer-observed.txt` |
 | 2018-11 | `license-review` | **観測（0BSD から Fontana 氏の 1 通・同じ本文に複数の名がある混乱を避けるため理事会が改名した・2018-11-14）** | `2018-11-license-review-zero-bsd-fontana-board-renamed-one-text-one-name-observed.txt` |
