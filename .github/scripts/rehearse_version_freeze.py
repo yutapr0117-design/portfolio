@@ -47,12 +47,9 @@ EXPECTED_BRANCH = {"470": "引用と条の結び", "453d": "凍結本文の表�
 #   2026-11-08 の予行で、Check 496 の mutation が空の次版 CHANGELIST を指して 362 に加わっていたが、番号では見えなかった。
 
 
-def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied: str) -> dict[str, list[str]]:
-    """退役は次版へ切り替わる文書とCheckの組に限り、外向きの修復とは分ける。"""
-    from mutation_samples_common import find_spans
-    match = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name)
-    version = match.group(1) if match else "UNRESOLVED"
-    retired = {
+def retired_table(version: str) -> dict[str, set[str]]:
+    """確定で次の版の空の冊に替わる冊と、そこへ的を置く Check。的を失うのが正しいので退役の候補に出す。"""
+    return {
         f"LICENSES/ACD-{version}-CHANGELIST.md": {"468x", "468z"},
         f"LICENSES/CHANGES-ACD-{version}.txt": {"468", "468b", "468aq", "504"},  # 468: 案内の行の mutation (次版の一覧は確定の直後に案内の行を持たない・2026-12-09)
         f"LICENSES/CHANGES-ACD-{version}-FROM-1.0.txt": {"468ae", "468aq"},  # 次版の 1.0 からの差の一覧は確定の直後は空 (2026-12-08・468aq は 2026-12-25)
@@ -61,6 +58,46 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
         f"LICENSES/ACD-{version}-CLAUSE-REFERENCE-DRAFT.md": {"468y", "468ag"},
         f"LICENSES/ACD-{version}-UNIQUE-READING.md": {"468al"},  # 468al: 次版の UNIQUE-READING は確定の直後に採った試作の行を持たない (2026-12-13)  # 468ag: 次版の逐条の下書きは確定の直後は空 (2026-12-10)
     }
+
+
+def survives_table(version: str) -> dict[str, set[str]]:
+    """作業版の冊に的を置くが、確定の後も的が在る Check (次の版の雛形がその字を持つか、的の file を最新の冊へ導く)。"""
+    previous = f"{version.split('.')[0]}.{int(version.split('.')[1]) - 1}"
+    return {
+        f"LICENSES/ACD-{version}-CHANGELIST.md": {"468s"},  # 次版の CHANGELIST の雛形が、変更表の見出しの行を持つ
+        f"LICENSES/ACD-{version}-UNIQUE-READING.md": {"468ac", "468ad"},  # UNIQUE_READING は在る中で最新の冊を指す
+        f"LICENSES/CHANGES-ACD-{version}-FROM-{previous}.txt": {"468n", "468q"},  # CURRENT_CHANGES_LIST が次版の一覧へ移る (同じ見出しの行)
+    }
+
+
+def unclassified_draft_mutations(mutations: list[dict], root: Path, version: str) -> list[str]:
+    """作業版の冊 (草案の本文を除く) に的を置く mutation のうち、退役の表にも、生き残る表にも無いもの (Check 479f)。
+
+    予行は約 5 分かかり、PR の CI では回らない。2026-12-25 に 468aq の 3 本が表に無く、列の先頭の PR が safe_merge の予行で止まった。
+
+    >>> m = lambda c, f: {"name": f"Check {c}: x", "file": Path("/r/LICENSES") / f, "find": "a"}
+    >>> unclassified_draft_mutations([m("468aq", "CHANGES-ACD-1.7.txt"), m("468s", "ACD-1.7-CHANGELIST.md"), m("999", "ACD-1.7-GATE.md"),
+    ...     m("999", "ACD-1.7-DRAFT.txt"), m("999", "ACD-1.6-GATE.md"), m("468n", "CHANGES-ACD-1.7-FROM-1.6.txt")], Path("/r"), "1.7")
+    ['LICENSES/ACD-1.7-GATE.md: Check 999']
+    """
+    known = retired_table(version), survives_table(version)
+    out = []
+    for m in mutations:
+        name = m["file"].name
+        if not re.match(rf"(?:CHANGES-)?ACD-{re.escape(version)}[-.]", name) or name.endswith("-DRAFT.txt"):
+            continue
+        rel, code = m["file"].relative_to(root).as_posix(), re.match(r"Check (\d+[a-z]*(?: \([a-z]\))?):", m["name"])
+        if not code or not any(code[1] in t.get(rel, set()) for t in known):
+            out.append(f"{rel}: Check {code[1] if code else '?'}")
+    return sorted(set(out))
+
+
+def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied: str) -> dict[str, list[str]]:
+    """退役は次版へ切り替わる文書とCheckの組に限り、外向きの修復とは分ける。"""
+    from mutation_samples_common import find_spans
+    match = re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT\.txt", draft.name)
+    version = match.group(1) if match else "UNRESOLVED"
+    retired = retired_table(version)
     groups = {kind: [] for kind in ("retire", "repair", "unexpected")}
     for mutation in mutations:
         path = mutation["file"]
