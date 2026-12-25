@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -261,7 +261,16 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > follows, almost word for word, Apache-2.0's definition of "Work" (*"the work of authorship,
 > whether in Source or Object form, made available under the License"*), as a participant noted
 > on 2026-12-19; an approved licence that carries a wording does not show that a new one with it
-> will pass, and Apache-2.0 has no counterpart to Section 10.2 (against #355 (vii)). In 2020 the same member
+> will pass, and Apache-2.0 has no counterpart to Section 10.2 (against #355 (vii)). A more recent case is
+> Mulan PSL v2. Its Section 4 permits distribution
+> ["whether in source or executable forms"](rounds/2019-12-license-review-mulan-psl-v2-chinese-prevails-observed.txt#L482)
+> and does not ask for source. The same member
+> [commented on that text clause by clause](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt)
+> in January 2020 without raising this, and the Board approved it the next month. Silence is not agreement,
+> we hold one of the five messages of that thread, and he may class Mulan with the BSD licences, which he
+> sets aside because they speak of redistribution and not of the licensed work itself; it would then answer
+> for Section 4.2 and not for the definition in Section 1.3. Mulan has no counterpart to Section 10.2 either
+> (against #355 (viii)). Later in 2020 the same member
 > faulted a dedication from the other side, for not discussing source code. Her own analogy also cuts
 > against ACD for a downstream binary: Section 10.2 (*"You need not … make source available"*) is close
 > to the express exclusion that, on her analogy, defeats the inference that source is available
