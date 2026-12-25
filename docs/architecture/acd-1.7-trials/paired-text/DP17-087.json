@@ -1,0 +1,26 @@
+{
+  "id": "DP17-087",
+  "section": "9.1",
+  "title": "曖昧な許諾の不利益をどちらが負うかを追う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      520,
+      526
+    ],
+    "phrase": "a grant narrowly against the grantee applies."
+  },
+  "trial": {
+    "lines": [
+      477,
+      483
+    ],
+    "phrase": "construing grants narrowly against grantees applies."
+  },
+  "counterexample": "construing grants narrowly against grantors applies.",
+  "clause_word_delta": -5,
+  "read_with": "2.2",
+  "scenario": "起草者とも許諾者とも異なる受領者に不利な狭い解釈を仮定する。次に不利益を受ける側だけを許諾者に替える。",
+  "review": "狭く読むルールを排する相手が受領者か。起草者に不利な原則を排する前半と独立に主語を確かめる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
