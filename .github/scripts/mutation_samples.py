@@ -611,6 +611,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        elif top and out and line[:1] in (\" \", \"\\t\") and line.strip():\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 507: PR ゲートの本体 (validate-level-constraints) が SKIPPED の PR を merge の道具が通す —— job の条件で CI を飛ばした"
+            "PR が、検査なしで main に入る形 (2026-12-25・機械層 b4c023・議題 172 の前の対照)。command_mode_errors の SKIPPED の例が merge まで進んで鳴る",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": 'if c.get("name") == "validate-level-constraints" and (c.get("conclusion") or c.get("state")) != "SUCCESS"]',
+    "replace": 'if c.get("name") == "validate-level-constraints" and False]',
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

@@ -546,6 +546,10 @@ def command_mode_errors():
         (["123", "--reland"], True, False, 3, ["reland"], False, False),
         (["123", "--reland"], "rehearsal", True, 1, [], False, False),  # 確定の予行の赤では載せ直さない (2026-12-14・#8861)
         (["--resolve", "FILE"], True, True, 0, [], True, False),
+        # PR ゲートの本体が SKIPPED の PR は入れない (2026-12-25): ほかの check は SKIPPED を通すが、本体は SUCCESS だけ。job の `if` で
+        #   個別の PR の CI を飛ばす案 (議題 172) を採っても、検査なしの PR がこの道具を通らないことの対照。FAILURE も同じ
+        (["123"], True, "SKIPPED", 1, [], False, False),
+        (["123"], True, "FAILURE", 1, [], False, False),
     )
     bad = []
     # 予算表の数だけの衝突は予算表の path でしか解かない (2026-12-03 の束 3)。一時 file でも解ける「両側の独立した追加」を使う
@@ -554,7 +558,8 @@ def command_mode_errors():
         calls, effects = [], []
         head, base = "a" * 40, "b" * 40
         info = {"state": "OPEN", "headRefName": "fixture", "headRefOid": head,
-                "statusCheckRollup": [{"name": "validate-level-constraints", "conclusion": "SUCCESS"}] if ci_present else []}
+                "statusCheckRollup": [{"name": "validate-level-constraints",
+                                       "conclusion": ci_present if isinstance(ci_present, str) else "SUCCESS"}] if ci_present else []}
 
         def fake_run(cmd, **kwargs):
             calls.append(cmd)
