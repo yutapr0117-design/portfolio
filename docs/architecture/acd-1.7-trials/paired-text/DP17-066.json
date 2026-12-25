@@ -1,0 +1,26 @@
+{
+  "id": "DP17-066",
+  "section": "6.1",
+  "title": "第三者の権利がないとの保証を読み込まない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      405,
+      411
+    ],
+    "phrase": "is no representation that the Work is free of such rights."
+  },
+  "trial": {
+    "lines": [
+      364,
+      370
+    ],
+    "phrase": "It makes no representation that the Work is free of such rights."
+  },
+  "counterexample": "It makes a representation that the Work is free of such rights.",
+  "clause_word_delta": -9,
+  "read_with": "8.1",
+  "scenario": "Dのライブラリに第三者の部品が含まれている。第三者から別途許諾を得た場合と得ていない場合を比べる。",
+  "review": "どちらでも権利の不存在を表明していないか。別途許諾された事実と権利がないという表明を混同しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
