@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -170,11 +170,30 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > The first — contra proferentem, which resolves ambiguity against the drafter —
 > runs *in the recipient's favour*, because the drafter here is the party giving
-> everything away. It points the same way as Section 15.1, not against it. So
-> the clause is not a drafter shielding himself from a protective rule. In
-> respect of the Work it does no work that Section 15.1 does not already do.
+> everything away. For the permissions it points the same way as Section 15.1,
+> not against it, so there the clause does no work that Section 15.1 does not
+> already do.
 >
-> Where it does work is on this document. Section 16 governs the text of this
+> For the disclaimers it does work, and in the Dedicator's favour. Sections 13
+> and 14 protect the Dedicator. Where a rule against the drafter applies, it
+> would resolve a doubt in those Sections for the person who suffered the loss.
+> Section 15.6 disapplies the rule for the whole Dedication, those Sections
+> included. Section 15.1 may not make up for that: it speaks of the widest
+> permission, the least obligation upon You and the reading that "grants more to
+> You", and a limit on the Dedicator's liability is none of these in so many
+> words. On the disclaimers, then, a reviewer can fairly say that the clause
+> keeps the drafter clear of a protective rule.
+>
+> Three things bound that. The law may apply its own rule whatever the clause
+> says: for consumer contracts, EU and UK law make the reading most favourable to
+> the consumer prevail. ACD-1.4 Section 14.1 leaves outside the limit certain
+> liability that the law does not permit to be excluded, and Section 14.2 leaves
+> outside it the liability for breaking the covenants in Sections 2.5, 5, 8.6 and
+> 12.2. And an approved licence does the same: MPL-2.0 Section 9 says that such a
+> rule "shall not be used to construe this License against a Contributor", with
+> no exception for its own disclaimers.
+>
+> The clause also does work on this document. Section 16 governs the text of this
 > Dedication as a document and is no condition on Your use of the Work (Section 10.5);
 > Sections 16.4 and 16.5 are not terms of the Work and bind no one in respect of it (Section 16.6). Section 15.1 is limited to the Work, so it
 > does not reach Section 16 at all. Without a clause disapplying the canons,
@@ -200,11 +219,22 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > restored it word for word once the mistake was visible; it is unchanged in
 > ACD-1.3 and ACD-1.4, where it is Section 15.6.
 
+**⚠ 2026-12-25 に英語の答えを直した。** 旧文は、起草者に不利に読む準則が受領者の側に働くことを理由に、*"the clause is not a drafter shielding himself from a protective rule"*、著作物については §15.1 の外で何もしない、と言い切っていた。許諾の側ではそのとおりだが、§13・§14 は Dedicator を守る条で、そこでは同じ準則が受領者を助ける。§15.6 はその助けも外す。3 つの版を並べると違いが見える。
+
+| 版 | 起草者に不利に読む準則 | 責任を限る条（1.4 §13・§14、1.5 §8、1.6 草案 §8）への効き方 |
+|---|---|---|
+| 出す版 ACD-1.4 §15.6 | *"applies to this Dedication"* を否定する。範囲の限りは無い | 外れる。Dedicator に有利 |
+| 適用中の ACD-1.5 §9.1 | *"No rule applies that construes this Dedication against its drafter"* | 外れる。1.4 と同じ |
+| 1.6 草案 §9.1 | 同じ文を持つが、末文が *"Section 9.1 does not apply to Section 8"* と書く | 文の上では外れない。法の準則が残る（`ACD-1.0.jurisdictions-2.md` の 8.2(c) の段の (2) と同じ読み） |
+
+**根拠**: 審査の基準 3（曖昧さが重大な効果を持たないこと）と B1。法律家が最初に見る所で、直前の答えが「保護規則から逃げていない」と言い切っていれば、1 問で崩れる。法の側は、独 BGB 305c 条 2 項・EU 指令 93/13 第 5 条（`rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt`）と英 CRA 2015 の 69 条 1 項（`rounds/2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt`）。先例は MPL-2.0 §9（[提出の本文](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L423-L425)）。
+**逆側**: (1) 不利な事実が 1 つ、答えの中で先に見える。(2) 受け手に有利な読みもある —— §15.1 の「You に最も小さい義務」を、損失を負わされないことまで含むと読めば、§14 の疑いも受け手に寄る。答えはこれを採らず *may not* と書いた。(3) §14 の語に、いま結果を分ける割れが在ると示したわけではない。準則が外れることの話で、割れを見つけた話ではない。(4) 1.4 は凍結しているので直せない。1.6 草案の形は、門の読みと確定を経るまで決まりではない。(5) 3 つの版の読みは我々のもので、法律家は見ていない。
+
 **主張しないこと**: **この条項が有効だとは述べていない。** 述べているのは、**無い場合に何が起きるか**
 ——§16 の上で順序の定まらない 2 つの canon が同じ条文を反対向きに引く —— だけである。
 **⚠ 逆側**: 「contra proferentem を排除する条項」は、**それ自体が「起草者が保護規則から逃げている」
-と読まれうる**。**この読みは、条項の射程が §16（＝この文書）に寄っているほど弱くなるが、
-条文は Work についても排除している**ので、完全には消えない。
+と読まれうる**。**§13・§14 については、その読みは当たっている**（上の 2026-12-25 の段）。
+許諾と §16 については、上の答えのとおり当たらない。
 
 **起草者に不利な解釈の準則を外す先例（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
 
