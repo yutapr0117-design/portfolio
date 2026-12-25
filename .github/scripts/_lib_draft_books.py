@@ -78,6 +78,22 @@ def uncovered_changed_clauses(lic: Path) -> tuple[list[str], list[str]]:
     return changed, [c for c in changed if c not in rows]
 
 
+def named_version_has(before: str, frag: str, texts: dict[str, str]) -> bool:
+    """引用の前で最後に名乗った版 (「1.5 §2.3(b) also says:」「ACD-1.6 の」) の本文に、その引用が逐語で在るか。
+
+    提出対象より後の凍結版 (いまなら 1.5・1.6) を名乗って正しく引いた文は、草案に無くても古い引用ではない (2026-12-25)。名乗っただけでは
+    通さず、その版の本文に当てる。
+
+    >>> T = {"1.5": "that the work was processed, or was the starting point", "1.6": "a feature is not learned"}
+    >>> named_version_has("Under ACD-1.6 x. 1.5 §2.3(b) also says: ", "that the work was processed", T)
+    True
+    >>> [named_version_has(b, "that the work was processed", T) for b in ("1.5 says x; ACD-1.6 says: ", "the draft says: ", "§1.5 says: ")]
+    [False, False, False]
+    """
+    names = re.findall(r"(?<![\d.§])(?:ACD-)?(1\.\d)(?!\d)", before)
+    return bool(names) and frag in texts.get(names[-1], "")
+
+
 def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     """Check 470 の問いの引用の枝 (ADVISORY) の本体: 法律家と実務家への問い・作業中の版の逐条リファレンス・§19 (一意に定める記録) が
     引く草案の文の断片 (5 語以上) のうち、いまの草案に逐語で無く、どれかの ACD の本文と 5 語の連なりを 4 割以上共有するもの
@@ -104,6 +120,7 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     older = "".join(str(i) for i in range(int(tv.split(".")[1]))) or "x"
     d += " " + (n(tp.read_text(encoding="utf-8")) if tp.exists() else "")
     G = g(" ".join(n(p.read_text(encoding="utf-8")) for p in sorted(lic.glob("ACD-1.*.txt"))))
+    frozen = {p.stem[4:]: n(p.read_text(encoding="utf-8").split(RULE, 1)[-1]) for p in lic.glob("ACD-1.[0-9].txt")}
     cref = [p.name for p in sorted(lic.glob("ACD-1.[1-9]-CLAUSE-REFERENCE-DRAFT.md"))
             if not (lic / p.name.replace("-CLAUSE-REFERENCE-DRAFT.md", ".txt")).exists()]
     uniq = [p.name for p in sorted(lic.glob("ACD-1.[1-9]-UNIQUE-READING.md"))
@@ -131,7 +148,7 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
                 basis = f in uniq and fl.startswith("- §") and 0 <= fl.find("根拠") < m.start() and "改まった" not in fl
                 for fr in re.split(r"\s*(?:…|\.\.\.)\s*", m.group(1)):
                     nf, gs = n(fr), g(fr)
-                    if len(fr.split()) >= 5 and nf not in d and gs and (basis or len(gs & G) >= 0.4 * len(gs)):
+                    if len(fr.split()) >= 5 and nf not in d and not named_version_has(fl[:m.start()], nf, frozen) and gs and (basis or len(gs & G) >= 0.4 * len(gs)):
                         out.append((f, fl[:60], fr))
     return out
 
@@ -167,4 +184,8 @@ def selftest_errors() -> list[str]:
         (lic / "ACD-1.9-UNIQUE-READING.md").write_text("- §1.6 | x |\n", encoding="utf-8")
         if uncovered_changed_clauses(lic) != (["1.6"], []):
             errors.append(f"動かした条に行が在る: 実際 {uncovered_changed_clauses(lic)}")
+    import doctest
+    r = doctest.testmod(__import__("_lib_draft_books"))
+    if r.failed or not r.attempted:
+        errors.append(f"doctest: {r.failed} 件失敗 / {r.attempted} 件")
     return errors

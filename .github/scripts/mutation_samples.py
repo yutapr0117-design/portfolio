@@ -539,6 +539,14 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 470: 版を名乗れば本文に当てずに通す形へ緩める —— 「1.5 はこう言う」と書いて 1.5 に無い文を引いても、古い引用として鳴らない"
+            " (2026-12-25・機械層 b4c023)。_lib_draft_books の named_version_has の doctest が外れて、冊の状態の行 (BLOCKING) が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
+    "find": "    return bool(names) and frag in texts.get(names[-1], \"\")\n",
+    "replace": "    return bool(names)\n",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
