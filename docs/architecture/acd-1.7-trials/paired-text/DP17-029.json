@@ -1,0 +1,26 @@
+{
+  "id": "DP17-029",
+  "section": "3.1",
+  "title": "留保の撤回権限と留保に依拠しない約束を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      282,
+      289
+    ],
+    "phrase": "the Dedicator has the power to withdraw, whenever made,"
+  },
+  "trial": {
+    "lines": [
+      245,
+      251
+    ],
+    "phrase": "the Dedicator can withdraw, whenever made,"
+  },
+  "counterexample": "the Dedicator cannot withdraw, whenever made,",
+  "clause_word_delta": -4,
+  "read_with": "1.10",
+  "scenario": "自分で撤回できる留保と、共同管理者の同意がなければ撤回できない留保を並べる。",
+  "review": "撤回可能な範囲に限定する語が、後の依拠否認まで狭めていないか。撤回不能な留保を撤回したとも書かない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
