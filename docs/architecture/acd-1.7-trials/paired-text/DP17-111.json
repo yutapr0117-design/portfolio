@@ -1,0 +1,26 @@
+{
+  "id": "DP17-111",
+  "section": "1.9",
+  "title": "モデル訓練のない索引作成も自動処理に含める",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      113,
+      117
+    ],
+    "phrase": "means any automated processing of the Work,"
+  },
+  "trial": {
+    "lines": [
+      78,
+      82
+    ],
+    "phrase": "means any automated processing of the Work,"
+  },
+  "counterexample": "means automated training-related processing of the Work,",
+  "clause_word_delta": 0,
+  "read_with": "2.2",
+  "scenario": "同一の全文索引を検索専用で作る場合と学習用データの選別にも使う場合を比較する。",
+  "review": "検索だけでも§2.2のComputational Useに入るか。学習目的に限定する総称と、後に続く索引の例示が衝突したら明示する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
