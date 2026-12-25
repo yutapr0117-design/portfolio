@@ -9,7 +9,10 @@
   外から来た材料 (Codex・ChatGPT・Hermes・Claude Duet・review の波) は波ごとに、5 人と前の 5 人の増分・サイトの増分・依存の更新は
   それぞれ 1 つの波にまとめる。
 - **漏れ**: どの波にも入らない番号。0 でなければ、分け方の表に行を足すか、その番号の出どころを確かめる (黙って「その他」に入れない)。
-- **行き先** (束の PR 番号・採った組・1.8 へ・採らない) は、この道具は持たない。冊の索引の行に統合・本文・ドシエが書く。
+- **行き先** は、1 件ずつの一覧 (`--items`) が持つ (2026-12-25・議題 179・統合の注文「全 issue と全 PR の行き先」)。字から機械で引くだけで、
+  読んだ結果ではない。引き方は 5 段: 自分の PR が merge された／merge された PR が同じ issue を閉じたか、本文の「束ねた PR」の列に番号を
+  持つ (束で入った)／main の commit に同じ題が在るか、試案の置き場に同じ記号 (S198・DUO-101-248 の形) の記録が在る／閉じの最後のコメントの型／どれも無い (「記録が無い」と出し、黙って決めない)。採った組は `--adopted <tsv>`
+  (出どころ・番号・… の列。本文の役の一覧) を渡したときだけ付く。「1.8 の材料」と「記録だけ」は機械で分けられないので 1 つにまとめる。
 
 入力は `gh pr list / gh issue list --state all --json …` の出力 (json)。`--fetch <dir>` は gh で取って <dir> に置く (網・Mac だけ)。
 CI は gh の認証を持たないので、CI が回すのは `--self-test` (分け方の対照) だけ。
@@ -17,7 +20,9 @@ CI は gh の認証を持たないので、CI が回すのは `--self-test` (分
 使い方:
   python3 .github/scripts/index_received_items.py --fetch <dir>              # prs.json と issues.json を取る (約 1 分)
   python3 .github/scripts/index_received_items.py <dir>                      # 波ごとの表 (markdown) と漏れを出す
-  python3 .github/scripts/index_received_items.py <dir> --items <out.tsv>    # 1 件ずつの一覧 (番号・種類・波・状態) も書く
+  python3 .github/scripts/index_received_items.py <dir> --items <out.tsv>    # 1 件ずつの一覧 (番号・種類・作成した者・波・状態・行き先・入った PR・採った組) も書く
+        [--comments]        # 行き先の引けない閉じた件の、最後のコメントも取る (網・GraphQL・<dir>/last-comments.json に貯める)
+        [--adopted <tsv>]   # 採った組の一覧 (出どころ<TAB>番号<TAB>組<TAB>採否…) を PR の番号に当てる
   python3 .github/scripts/index_received_items.py --destinations <dir> <波の名の一部> [...]   # merge されずに閉じた PR の行き先の表 (網・Mac だけ)
   python3 .github/scripts/index_received_items.py --delta <古い dir> <新しい dir>              # 2 つの取得の間に増えた件 (波ごと)
   python3 .github/scripts/index_received_items.py --self-test
@@ -61,7 +66,7 @@ WAVES: list[tuple[str, str, str | None, str | None]] = [
     ("サイトと検査の増分 (2026-08-24 の ACD より前の型)", "Claude (orchestrated)",
      r"(?:check|probe|test|refactor|audit|chore|feat|fix|perf|ci|a11y|seo|style|build)[-/]", None),
     ("5 人と前の 5 人の増分 (役の名・docs・licenses・claude/*)", "Claude (5 人)",
-     r"(?:docs|licenses?|claude|integ|[0-9a-f]{2,6}|bundle|update|snapshot|baseline|dossier|dig|honbun|handoff|playwright-baseline|checks)[-/]", None),
+     r"(?:docs|licenses?|claude|integ|[0-9a-f]{2,6}|bundle|update|snapshot|baseline|dossier|dig|honbun|handoff|playwright-baseline|checks|freeze|open|adopt|trial17)[-/]", None),
 ]
 
 
@@ -208,10 +213,11 @@ DESTINATIONS: list[tuple[str, str]] = [
     # 狭い型を先に当てる: 「台帳の行に取り込んだ」は「取り込んだ」の字も持つので、台帳を main より前に置く (doctest が順の偏りを見つけた)
     ("台帳・冊の行に取り込んだ", r"台帳|行に取り込|出所の番号|LH-\d+"),
     ("束か別の PR で main に入った", r"採ったので|束|に入りました|に入った|で main に|cherry-pick|載せ直し|取り込みました|取り込んだ|取り込み、|引き取|merge された|に載せた"
-                                     r"|landed on main|[Cc]losed in favou?r of #|[Ss]uperseded|relanded|adopted there"),
+                                     r"|本まとめた|作者のまま|[Cc]arried into #|commits were appli|merge 済み|main で|landed on main|[Cc]losed in favou?r of #|[Ss]uperseded|relanded|adopted there"),
     ("材料として受けた", r"材料として"),
     ("隙でない・既に在る", r"隙でない|既に在|既に同じ|もう在|重複|同じ形|already"),
     ("採らない (理由つき)", r"採らない|採りません|退け|見送"),
+    ("要らなくなった (依存の更新)", r"updatable in another way|no longer updatable|up-to-date now"),
     ("issue・議題へ送った", r"議題 \d+|issue \d+|#\d+ で"),
 ]
 
@@ -276,6 +282,125 @@ def destinations_table(src: Path, wanted: list[str]) -> str:
     return "\n".join(rows)
 
 
+CLOSES = re.compile(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s*:?\s+#(\d+)")
+BUNDLED = re.compile(r"束ねた PR[^\[\]\n]{0,40}\[([\d, #]+)\]")
+
+
+SIGN = re.compile(r"\b([A-Z]{1,8}(?:17R?)?[ -]?\d{2,4}(?:-\d{1,4})?)\b")
+
+
+def sign(title: str) -> str:
+    """題の「ACD 1.7 …」の後の記号 (空白とハイフンを外して小文字に)。無ければ ''。
+
+    >>> sign("ACD 1.7 射程照合 S198｜§10.6 管理者"), sign("[Codex] ACD 1.7 CQ17R 0024｜x"), sign("test(trials): ACD 1.7 DUO-101-248｜x"), sign("ACD 1.7 短縮案｜§2.1 x")
+    ('s198', 'cq17r0024', 'duo101248', '')
+    """
+    m = re.search(r"ACD 1\.7 ([^｜|]*)", title)
+    m = SIGN.search(m[1]) if m else None
+    return re.sub(r"[ -]", "", m[1]).lower() if m else ""
+
+
+def on_main(root: Path) -> tuple[set[str], set[str]]:
+    """(main の commit の題, 試案の置き場の file に出る記号)。いまの checkout から読む (網は要らない)。"""
+    log = subprocess.run(["git", "log", "--format=%s"], cwd=root, capture_output=True, text=True).stdout
+    signs = set()
+    for p in sorted((root / "docs" / "architecture" / "acd-1.7-trials").rglob("*")):
+        if p.is_file() and p.suffix in (".md", ".tsv", ".json") and p.name != "INDEX-RECEIVED.md":
+            signs |= {re.sub(r"[ -]", "", x).lower() for x in SIGN.findall(p.stem + "\n" + p.read_text(encoding="utf-8", errors="replace"))}
+    return set(log.splitlines()), signs
+
+
+def trace(prs: list[dict], issues: list[dict], comments: dict[int, str], main: tuple[set[str], set[str]] = (set(), set())) -> dict[tuple[str, int], tuple[str, str]]:
+    """1 件ずつの (行き先, 入った PR の番号)。鍵は (種類, 番号)。
+
+    >>> P = lambda n, state, body="": {"number": n, "state": state, "body": body}
+    >>> got = trace([P(10, "CLOSED", "Closes #9"), P(12, "CLOSED", "Fixes #11"), P(20, "MERGED", "Closes #9\\nCloses #30"), P(21, "MERGED", "束ねた PR 1 本: [13]"),
+    ...              P(13, "CLOSED"), P(14, "CLOSED"), P(15, "OPEN", "Closes #16"), P(17, "CLOSED")], [P(9, "CLOSED"), P(11, "CLOSED"), P(16, "OPEN"), P(18, "CLOSED")],
+    ...             {12: "台帳の LH-93 の行に取り込んだ", 14: "", 17: "束 PR 6567 で main に入りました"})
+    >>> [got["pr", n] for n in (20, 10, 13, 12)], got["issue", 9]
+    ([('自分の PR で main に入った', '20'), ('束で main に入った', '20'), ('束で main に入った', '21'), ('台帳・冊の行に取り込んだ', '')], ('PR が閉じた', '20'))
+    >>> got["issue", 11], got["issue", 16], got["issue", 18], got["pr", 14], got["pr", 17]
+    (('台帳・冊の行に取り込んだ', '12'), ('まだ開いている', '15'), ('記録が無い (字から引けない)', ''), ('記録が無い (字から引けない)', ''), ('束か別の PR で main に入った', '6567'))
+    >>> T = lambda n, title: {"number": n, "state": "CLOSED", "title": title}
+    >>> trace([T(1, "docs: a"), T(2, "ACD 1.7 射程照合 S198｜x"), T(3, "ACD 1.7 S199｜x")], [], {}, ({"docs: a"}, {"s198"}))["pr", 1][0]
+    '同じ題か記号の記録が main に在る'
+    >>> [v[0] for v in trace([T(2, "ACD 1.7 射程照合 S198｜x"), T(3, "ACD 1.7 S199｜x")], [], {}, (set(), {"s198"})).values()]
+    ['同じ題か記号の記録が main に在る', '記録が無い (字から引けない)']
+    """
+    closers: dict[int, list[dict]] = {}
+    listed: dict[int, int] = {}
+    for p in prs:
+        for n in CLOSES.findall(p.get("body") or ""):
+            closers.setdefault(int(n), []).append(p)
+        if p["state"] == "MERGED":
+            for g in BUNDLED.findall(p.get("body") or ""):
+                listed.update({int(n): p["number"] for n in re.findall(r"\d+", g)})
+    merged = lambda n: next((str(q["number"]) for q in closers.get(n, []) if q["state"] == "MERGED"), "")
+
+    def said(n: int, title: str = "") -> tuple[str, str]:
+        if title and (title in main[0] or sign(title) in main[1]):
+            return "同じ題か記号の記録が main に在る", ""
+        kind = destination(comments.get(n, ""))
+        if kind == "コメントなし":
+            return "記録が無い (字から引けない)", ""
+        to = re.search(r"(?:PR|束|#)\s*#?(\d{3,6})", comments[n]) if kind.startswith("束か") else None
+        return kind, to[1] if to else ""
+
+    out: dict[tuple[str, int], tuple[str, str]] = {}
+    for p in prs:
+        n = p["number"]
+        via = str(listed.get(n, "")) or next(filter(None, (merged(int(i)) for i in CLOSES.findall(p.get("body") or ""))), "")
+        out["pr", n] = (("自分の PR で main に入った", str(n)) if p["state"] == "MERGED" else ("まだ開いている", via) if p["state"] == "OPEN"
+                        else ("束で main に入った", via) if via else said(n, p.get("title", "")))
+    for it in issues:
+        n = it["number"]
+        first = closers.get(n, [None])[0]
+        if it["state"] == "OPEN":
+            out["issue", n] = ("まだ開いている", str(first["number"]) if first else "")
+        elif merged(n):
+            out["issue", n] = ("PR が閉じた", merged(n))
+        elif first and not out["pr", first["number"]][0].startswith("記録が無い"):
+            to, via = out["pr", first["number"]]
+            out["issue", n] = (to, via or str(first["number"]))
+        else:
+            out["issue", n] = said(n, it.get("title", ""))
+    return out
+
+
+def adopted_map(rows: str, prs: list[dict]) -> dict[int, str]:
+    """採った組の一覧の「Codex 初回 024」「Codex 短縮（trim） 101」と、題か欄の「PR 9052」を、PR の番号に当てる。
+
+    >>> adopted_map("出どころ\\t番号\\t組\\t採否\\nCodex 初回\\t024\\t全部\\t採る\\nCodex 短縮（trim）\\t101\\t1\\t採る\\n7 冊目の節\\t§262\\t2\\t採る\\t—\\tG1\\tT428 (Codex の PR 9052)\\nx\\ty\\tz\\t採らない\\tPR 9053\\n",
+    ...             [{"number": 5, "headRefName": "codex/acd17-024-future-media"}, {"number": 6, "headRefName": "codex/acd17-trim-101-x"}, {"number": 9052, "headRefName": "acd/x"}])
+    {5: 'Codex 初回 024', 6: 'Codex 短縮（trim） 101', 9052: '7 冊目の節 §262'}
+    """
+    heads = [(p["number"], p.get("headRefName", "")) for p in prs]
+    out: dict[int, str] = {}
+    for ln in rows.splitlines():
+        f = ln.split("\t")
+        if len(f) < 4 or f[3] != "採る":
+            continue
+        stem = {"Codex 初回": "codex/acd17-", "Codex 短縮（trim）": "codex/acd17-trim-"}.get(f[0])
+        for n in [n for n, h in heads if stem and re.match(re.escape(stem + f[1]) + r"(?!\d)", h)] + [int(x) for x in re.findall(r"PR (\d+)", ln)]:
+            out[n] = f"{f[0]} {f[1]}"
+    return out
+
+
+def items_table(prs: list[dict], issues: list[dict], comments: dict[int, str], adopted: str = "", main: tuple[set[str], set[str]] = (set(), set())) -> str:
+    """1 件 1 行の一覧 (TSV)。"""
+    who = {name: w for name, w, _b, _t in WAVES}
+    where, took = trace(prs, issues, comments, main), adopted_map(adopted, prs)
+    rows = []
+    for kind, group in (("pr", prs), ("issue", issues)):
+        for it in group:
+            wave = wave_of(kind, it.get("headRefName", ""), it.get("title", "")) or (
+                SITE_WAVE if kind == "pr" and it.get("createdAt", ACD_START)[:10] < ACD_START else "(どの波にも入らない)")
+            to, via = where[kind, it["number"]]
+            rows.append((it["number"], kind, who.get(wave, "OpenAI Codex" if wave.startswith("Codex") else "—"), wave, it["state"], to, via,
+                         took.get(it["number"], "") if kind == "pr" else ""))
+    return "番号\t種類\t作成した者\t波\t状態\t行き先\t入った PR\t採った組\n" + "\n".join("\t".join(map(str, r)) for r in sorted(rows)) + "\n"
+
+
 def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in argv):
         print(__doc__)
@@ -288,7 +413,7 @@ def main(argv: list[str]) -> int:
     if len(argv) == 2 and argv[0] == "--fetch":
         out = Path(argv[1])
         out.mkdir(parents=True, exist_ok=True)
-        for kind, fields in (("pr", "number,headRefName,state,title,createdAt,mergedAt,closedAt"), ("issue", "number,state,title,createdAt,closedAt")):
+        for kind, fields in (("pr", "number,headRefName,state,title,createdAt,mergedAt,closedAt,body"), ("issue", "number,state,title,createdAt,closedAt,body")):
             cp = subprocess.run(["gh", kind, "list", "-R", REPO, "--state", "all", "--limit", "50000", "--json", fields], capture_output=True, text=True)
             if cp.returncode != 0:
                 print(f"STOP: gh {kind} list が落ちた: {cp.stderr.strip()[:200]}")
@@ -306,10 +431,16 @@ def main(argv: list[str]) -> int:
     if len(argv) >= 3 and argv[0] == "--destinations":
         print(destinations_table(Path(argv[1]), argv[2:]))
         return 0
-    items_out = None
-    if "--items" in argv:
-        i = argv.index("--items")
-        items_out, argv = Path(argv[i + 1]), argv[:i] + argv[i + 2:]
+    items_out, adopted, with_comments = None, "", "--comments" in argv
+    argv = [a for a in argv if a != "--comments"]
+    for flag in ("--items", "--adopted"):
+        if flag in argv:
+            i = argv.index(flag)
+            value, argv = Path(argv[i + 1]), argv[:i] + argv[i + 2:]
+            if flag == "--items":
+                items_out = value
+            else:
+                adopted = value.read_text(encoding="utf-8")
     if len(argv) != 1:
         print(__doc__)
         return 2
@@ -324,10 +455,18 @@ def main(argv: list[str]) -> int:
         for kind, n, what in miss[:40]:
             print(f"  {kind} #{n} {what}")
     if items_out:
-        lines = [f"{it['number']}\t{kind}\t{wave_of(kind, it.get('headRefName', ''), it.get('title', '')) or '(どの波にも入らない)'}\t{it['state']}"
-                 for kind, items in (("pr", prs), ("issue", issues)) for it in items]
-        items_out.write_text("番号\t種類\t波\t状態\n" + "\n".join(sorted(lines, key=lambda ln: int(ln.split("\t")[0]))) + "\n", encoding="utf-8")
-        print(f"\n1 件ずつの一覧: {items_out}（{len(lines)} 行）")
+        cache_path = src / "last-comments.json"
+        cache = {int(k): v for k, v in json.loads(cache_path.read_text(encoding="utf-8")).items()} if cache_path.exists() else {}
+        main_has = on_main(Path(__file__).resolve().parents[2])
+        if with_comments:
+            last_comments([n for (kind, n), (to, _v) in trace(prs, issues, {}, main_has).items() if kind == "pr" and to.startswith("記録が無い")], cache)
+            cache_path.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        body = items_table(prs, issues, cache, adopted, main_has)
+        items_out.write_text(body, encoding="utf-8")
+        count: dict[str, int] = {}
+        for ln in body.splitlines()[1:]:
+            count[ln.split("\t")[5]] = count.get(ln.split("\t")[5], 0) + 1
+        print(f"\n1 件ずつの一覧: {items_out}（{len(prs) + len(issues)} 行）。行き先: " + "・".join(f"{k} {v}" for k, v in sorted(count.items(), key=lambda x: -x[1])))
     return 1 if miss else 0
 
 
