@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST-5.md (議題 173)
 
 ## What
 
-sonnet が全体を両方の向きで比べた報告。無編集・英語。
+作成: Claude（sonnet・統合 57dc47 が起動した読み手）。sonnet が全体を両方の向きで比べた報告。無編集・英語。
 
 ## Why
 

@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST-5.md (議題 173)
 
 ## What
 
-opus が 1.7 の 5〜10 条と、行き先の無い 1.4 の条を比べた報告。無編集・英語。
+作成: Claude（opus・統合 57dc47 が起動した読み手）。opus が 1.7 の 5〜10 条と、行き先の無い 1.4 の条を比べた報告。無編集・英語。
 
 ## Why
 

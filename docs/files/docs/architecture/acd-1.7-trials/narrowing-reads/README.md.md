@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-CHANGELIST-5.md (議題 141)
 
 ## What
 
-`narrowing-reads/` の入口 —— 何を問い、何を問わなかったか、どの字を誰が読んだか、決まった形。
+作成: Claude（統合 57dc47）。`narrowing-reads/` の入口 —— 何を問い、何を問わなかったか、どの字を誰が読んだか、決まった形。
 
 ## Why
 
