@@ -415,14 +415,14 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > (one requiring compliance with the law) that OSI advises strongly against that kind but had not held
 > it to be an OSD violation.
 >
-> **What the later versions did.** Section 6 of ACD-1.4 is about 400 words. ACD-1.5, and the 1.6 draft
+> **What the later versions did.** Section 6 of ACD-1.4 is about 400 words. ACD-1.5, and ACD-1.6
 > after it, put the permission inside the licence itself (Section 2.2: *"any Computational Use of the
 > Work"*), kept one clause on reservations (Section 3.1, 75 words in ACD-1.5), left what Section 6.4
 > says to the covenant and the clause on conditions (Sections 2.5(a) and 4.1), and dropped Section
 > 6.5. If the Committee's view is that Section 6 should go, that shorter form is the answer, not a
 > defence of the longer one.
 
-**2026-12-25 に、出す版 ACD-1.4 の字へ書き直した。** 旧文は 1.0 の語と 1.4 の語が 1 段に混ざり、残す理由を AI の書いた一人称（*"I kept it"*・*"the readers I care most about"*）で述べ、冗長だと言われた前例を 1 つも挙げていなかった。冗長の指摘は決める側から 2025〜2026 年に続いており（`ACD-1.0.review-readings-12.md` §1.579・23 通・下限の数）、条ごとにどこが繰り返しでどこがそうでないかを先に分けて言う方が、「§6 は全部要る」と言うより崩れにくい。ドイツの条の写しは `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt`、1.4 の条ごとの説明は `ACD-1.4.clause-reference.md` の §6 の行。**逆側**: (1) §6 の約半分は新しい働きを持たない、と自分から認めるので、「では 1.4 はなぜ長いのか」（A3）が強くなる。(2) §4 が効かない法域では、§6.1 も同じ理由で効かないことが多いだろうから、§2.4 の独立は §6 を残す強い理由にならない（ここでは理由に挙げなかった）。(3) 1.5 と 1.6 草案は門に不合格で、短い形を「答え」として示しても、それを出す版にしたわけではない。(4) 7 つのライセンスの数は型で拾った下限で、理由を決めたものではない。
+**2026-12-25 に、出す版 ACD-1.4 の字へ書き直した。** 旧文は 1.0 の語と 1.4 の語が 1 段に混ざり、残す理由を AI の書いた一人称（*"I kept it"*・*"the readers I care most about"*）で述べ、冗長だと言われた前例を 1 つも挙げていなかった。冗長の指摘は決める側から 2025〜2026 年に続いており（`ACD-1.0.review-readings-12.md` §1.579・23 通・下限の数）、条ごとにどこが繰り返しでどこがそうでないかを先に分けて言う方が、「§6 は全部要る」と言うより崩れにくい。ドイツの条の写しは `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt`、1.4 の条ごとの説明は `ACD-1.4.clause-reference.md` の §6 の行。**逆側**: (1) §6 の約半分は新しい働きを持たない、と自分から認めるので、「では 1.4 はなぜ長いのか」（A3）が強くなる。(2) §4 が効かない法域では、§6.1 も同じ理由で効かないことが多いだろうから、§2.4 の独立は §6 を残す強い理由にならない（ここでは理由に挙げなかった）。(3) 1.5 と 1.6 は、門に不合格のまま、提出しない適用の版として確定した。短い形を「答え」として示しても、それを出す版にしたわけではない。(4) 7 つのライセンスの数は型で拾った下限で、理由を決めたものではない。
 
 **なぜこの 4 つを先に出すか**: この種のリストでは、提出者が弱点を隠していると判明した時点で議論が「テキストの是非」から「提出者の信頼性」に移り、そうなると回復しない。A1〜A4 はいずれも**調べれば分かる**（法的レビューの有無は書いてある、使用実績は GitHub を見れば分かる、行数は数えれば分かる）。**自分から言えば誠実さの証拠になり、言われてから認めれば失点になる**、というだけの違いである。
 

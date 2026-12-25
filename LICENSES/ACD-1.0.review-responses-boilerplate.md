@@ -221,14 +221,14 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **⚠ 2026-12-25 に英語の答えを直した。** 旧文は、起草者に不利に読む準則が受領者の側に働くことを理由に、*"the clause is not a drafter shielding himself from a protective rule"*、著作物については §15.1 の外で何もしない、と言い切っていた。許諾の側ではそのとおりだが、§13・§14 は Dedicator を守る条で、そこでは同じ準則が受領者を助ける。§15.6 はその助けも外す。3 つの版を並べると違いが見える。
 
-| 版 | 起草者に不利に読む準則 | 責任を限る条（1.4 §13・§14、1.5 §8、1.6 草案 §8）への効き方 |
+| 版 | 起草者に不利に読む準則 | 責任を限る条（1.4 §13・§14、1.5 §8、1.6 §8）への効き方 |
 |---|---|---|
 | 出す版 ACD-1.4 §15.6 | *"applies to this Dedication"* を否定する。範囲の限りは無い | 外れる。Dedicator に有利 |
-| 適用中の ACD-1.5 §9.1 | *"No rule applies that construes this Dedication against its drafter"* | 外れる。1.4 と同じ |
-| 1.6 草案 §9.1 | 同じ文を持つが、末文が *"Section 9.1 does not apply to Section 8"* と書く | 文の上では外れない。法の準則が残る（`ACD-1.0.jurisdictions-2.md` の 8.2(c) の段の (2) と同じ読み） |
+| ACD-1.5 §9.1（2026-12-25 まで適用した版） | *"No rule applies that construes this Dedication against its drafter"* | 外れる。1.4 と同じ |
+| 適用中の ACD-1.6 §9.1 | 同じ規則を言い直した文（*"No rule construing this Dedication against its drafter or a grant narrowly against the grantee applies"*）を持つが、末文が *"Section 9.1 does not apply to Section 8"* と書く | 文の上では外れない。法の準則が残る（`ACD-1.0.jurisdictions-2.md` の 8.2(c) の段の (2) と同じ読み） |
 
 **根拠**: 審査の基準 3（曖昧さが重大な効果を持たないこと）と B1。法律家が最初に見る所で、直前の答えが「保護規則から逃げていない」と言い切っていれば、1 問で崩れる。法の側は、独 BGB 305c 条 2 項・EU 指令 93/13 第 5 条（`rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt`）と英 CRA 2015 の 69 条 1 項（`rounds/2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt`）。先例は MPL-2.0 §9（[提出の本文](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L423-L425)）。
-**逆側**: (1) 不利な事実が 1 つ、答えの中で先に見える。(2) 受け手に有利な読みもある —— §15.1 の「You に最も小さい義務」を、損失を負わされないことまで含むと読めば、§14 の疑いも受け手に寄る。答えはこれを採らず *may not* と書いた。(3) §14 の語に、いま結果を分ける割れが在ると示したわけではない。準則が外れることの話で、割れを見つけた話ではない。(4) 1.4 は凍結しているので直せない。1.6 草案の形は、門の読みと確定を経るまで決まりではない。(5) 3 つの版の読みは我々のもので、法律家は見ていない。
+**逆側**: (1) 不利な事実が 1 つ、答えの中で先に見える。(2) 受け手に有利な読みもある —— §15.1 の「You に最も小さい義務」を、損失を負わされないことまで含むと読めば、§14 の疑いも受け手に寄る。答えはこれを採らず *may not* と書いた。(3) §14 の語に、いま結果を分ける割れが在ると示したわけではない。準則が外れることの話で、割れを見つけた話ではない。(4) 1.4 は凍結しているので直せない。ACD-1.6 はこの形で確定したが、門に不合格の適用の版で、出す版ではない。(5) 3 つの版の読みは我々のもので、法律家は見ていない。
 
 **主張しないこと**: **この条項が有効だとは述べていない。** 述べているのは、**無い場合に何が起きるか**
 ——§16 の上で順序の定まらない 2 つの canon が同じ条文を反対向きに引く —— だけである。
