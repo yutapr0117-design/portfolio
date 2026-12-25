@@ -103,3 +103,4 @@ base が全文を指していても存在を誤認しない。26 対照を同じ
 構文の根拠: [HTML Standard §4.6.8](https://html.spec.whatwg.org/multipage/links.html#linkTypes) と
 [§4.2.3](https://html.spec.whatwg.org/multipage/semantics.html#the-base-element)。これは既存の静的 HTML 読取範囲と
 標準ライブラリの URL 解決による検査で、JavaScript 実行後の DOM、全ての HTML エラー回復や WHATWG URL の完全な実装を保証しない。
+- 2026-12-25（機械層）: **Check 508（主題・ADVISORY）** —— `aio-manifest.json` が引く条が、その主題を定める条であること。
