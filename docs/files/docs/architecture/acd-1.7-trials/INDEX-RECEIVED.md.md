@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.7-trials/INDEX-RECEIVED.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 canonical-ref: docs/architecture/acd-1.7-trials/README.md / .github/scripts/index_received_items.py / LICENSES/ACD-1.6-CHANGELIST-5.md (議題 157)
 ---
 
@@ -31,3 +31,4 @@ canonical-ref: docs/architecture/acd-1.7-trials/README.md / .github/scripts/inde
 
 - **AI**: 表の数を手で直さない。道具を回して出し直す。どの波にも入らない番号が出たら、分け方の表に行を足すか、出どころを確かめる。
 - **監査人**: 取得の時刻と道具は冊の頭に在る。1 件ずつの一覧は `--items` で出る。
+- 2026-12-25（機械層）: 「締めの後」に、オーナーが zip で渡した 3 つ（作成: OpenAI Codex・AX 522 組・XR 978 組・ALT と DUO 1,142 組）の表を足した。zip の組は PR も issue も立たないので、`--delta` の数には束の PR としてしか出ない。作成した AI と取り込んだ人を、列を分けて書く。
