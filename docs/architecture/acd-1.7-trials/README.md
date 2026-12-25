@@ -101,6 +101,10 @@
 
 - [`upl-list-control.md`](upl-list-control.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
 
+- [`RV17-INDEX.md`](RV17-INDEX.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
+- [`RV17-WORD-COUNTS.md`](RV17-WORD-COUNTS.md) —— 番号の無い file (案の一覧の表の外・何かはその file の頭を読む)。
+
 | file | 題 | 出所 |
 | :-- | :-- | :-- |
 | 001-derivative-distribution.md | 1. ACD 1.7 試案 001 —— 2.2 派生物と編集物を配布対象にも列挙する | 前の束 |
