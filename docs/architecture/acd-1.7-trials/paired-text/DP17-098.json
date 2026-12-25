@@ -1,0 +1,26 @@
+{
+  "id": "DP17-098",
+  "section": "10.2",
+  "title": "狭い別通知の期限を採択日まで延ばさない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "or, for a Contribution, its submission,"
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "or, for a Contribution, the time it is submitted,"
+  },
+  "counterexample": "or, for a Contribution, the time it is accepted,",
+  "clause_word_delta": -9,
+  "read_with": "10.4",
+  "scenario": "公開の寄稿でパッチの送信後、採択前に限定した別許諾の表示を追加する。送信時に添えた場合と比べる。",
+  "review": "公開寄稿について、提出と採択の間に出した通知が期限内と読まれないか。秘密保持下のみなし時点とは分けて確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
