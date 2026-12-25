@@ -1,0 +1,26 @@
+{
+  "id": "DP17-011",
+  "section": "4.2",
+  "title": "承継人を拘束する効力と代理の記述を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "also made on behalf of, and binds, everyone Section 7.2 names."
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "binds and is made on behalf of everyone Section 7.2 names."
+  },
+  "counterexample": "benefits and is made on behalf of everyone Section 7.2 names.",
+  "clause_word_delta": -11,
+  "read_with": "7.2",
+  "scenario": "Dが死亡してから相続人Hが現れ、Rが初めて承諾する。Hが単なる受益者の場合と拘束される場合を比べる。",
+  "review": "申込みが誰の名で行われ、誰を拘束すると述べるかを二列に分ける。代理権の有効性は別途検討する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
