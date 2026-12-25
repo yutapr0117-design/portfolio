@@ -268,120 +268,30 @@ distinct provisions for the rights in that Work, and separate rules for the inst
 
 ### 1b. Whether an instrument of this kind is reviewable at all
 
-This question comes before the others, so it is answered first.
+This question comes before the others, so it is answered first. The quotations are the words of **ACD-1.4**, the version to be submitted *(rewritten 2026-12-25, issue 21501; until then this part quoted ACD-1.0)*.
 
-**The OSI's stated position is that a public-domain dedication, taken alone, is not an open
-source licence.** That position is not a technicality to be argued around; it is the reason the
-form of this instrument was chosen rather than a bare waiver. If ACD-1.0 were only a dedication,
-the correct outcome would be that it falls outside what this list reviews.
+**The rule.** OSI does not approve a public-domain dedication by itself. The Committee's recommendation on the Unlicense ([the notice of June 2020](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html)) states the rule and the way past it in one sentence: the text "is an attempt to dedicate a work to the public domain (which, taken alone, would not be approved as an open source license) but it also has wording commonly used for license grants." If ACD-1.4 were only a dedication, the correct outcome would be that it falls outside what this list reviews.
 
-**It is not only a dedication, and the licence half is not a fallback.** §3 is the surrender and
-waiver. §4 is a licence grant, and ACD-1.0's §4.4 says in terms that it "is granted independently of
-Section 3 and does not depend on Section 3 being ineffective" — where §3 works, §4 "is redundant
-but not void, and it remains available to be relied upon by You," and "You are not required to
-determine whether Section 3 is effective in any jurisdiction."
+**ACD-1.4 is not a dedication taken alone.** Section 3 surrenders the rights. Section 4.1 is a grant in the usual words: "The Dedicator grants You a worldwide, royalty-free, non-exclusive, irrevocable, perpetual, sublicensable, and transferable licence to exercise all Covered Rights in the Work for any purpose whatsoever." Section 4.4 joins the two: the licence "is granted independently of Section 3, and not as a fallback for it: it is granted whether or not Section 3 is effective", and "You are not required to determine whether Section 3 is effective in any jurisdiction, and no permission granted here depends on that question or on how it is answered." What a court would make of the pair is a question of its law, and no court has been asked.
 
-*(Note 2026-11-01: the quotations in this paragraph are ACD-1.0's §4.4. The successors say the same thing more directly — ACD-1.2, ACD-1.3 and the 1.4 draft: "is granted independently of Section 3, and not as a fallback for it: it takes effect whether or not Section 3 does" (2026-11-23: the frozen ACD-1.4 ends that sentence "it is granted whether or not Section 3 is effective") — and ACD-1.1 removed "redundant but not void" as an overstatement (errata E11). When this paragraph is rewritten for the version actually submitted, quote that version.)*
+**CC0 joins the two differently.** [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3) grants its licence to the extent the waiver is judged invalid or ineffective, effective from the date CC0 was applied, and adds a promise not to exercise what remains. It does not make the recipient decide first whether the waiver failed. So the difference is one of wording, not a finding that ACD's form works better in court.
 
-That differs from the fallback in [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3):
-CC0 grants to the extent its waiver is judged invalid or ineffective, but also makes the licence
-effective as of the date CC0 was applied. If the licence is itself judged invalid or ineffective,
-it preserves the remainder and records the Affirmer's promise not to exercise remaining Copyright
-and Related Rights in the Work or assert associated claims contrary to its stated purpose. CC0
-does not require the recipient to decide first whether the waiver failed. Who may make the judgment, under which law, and how those provisions take effect
-remain questions; the fallback wording alone does not establish a period without permission
-while a recipient waits for a court ruling.
+**The precedent for reviewing this form is the Unlicense**, a dedication with the words of a permission beside it, submitted in March 2020 and approved that June. It shows that the form can be reviewed. It does not show that ACD should pass: OSI's process says that [*"Approval of a license with the same or similar terms in the past does not bind the OSI to approval of a newly submitted license"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) (`against-2.md` #239).
 
-ACD-1.0 §4.1 instead states its grant without a waiver-failure condition: worldwide, royalty-free,
-non-exclusive, irrevocable, perpetual, sublicensable, transferable, "subject to no condition of any
-kind" (§4.3). The text does not make that grant depend on resolving §3's effect. Whether the grant
-is effective in a particular jurisdiction remains a question of its law, not a result established
-by choosing this structure over CC0's.
+**Two arguments from that review reach this text.**
 
-**There is precedent for reviewing exactly this hybrid.** The Unlicense — an attempt at a public
-domain dedication that also uses licence-grant wording — was submitted in March 2020 and
-approved by the board in June 2020, and the discussion turned on that dual nature rather than
-treating the dedication half as disqualifying. The archives are public and worth reading against
-this submission:
-<https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html>
+- **"This is not a license."** Stuart Langley, a lawyer who said he did not advise clients to use it, read the Unlicense as [*"a description of what the author thinks public domain means, not a clear intent to convey rights."*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L312) Pamela Chestek had asked why the same paragraph was not [*"an expansive license"*](rounds/2020-03-to-04-license-review-unlicense-cited-observed.txt#L46) *"grant that covers all situations?"* What Langley wanted to see was [*"conventional, well-trodden language of license such as"*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L45) *"Licensor grants X rights"*, and Sections 4.1, 8.1 and 8.4 of ACD-1.4 each say that the Dedicator grants You a licence. He was not writing about ACD, and nothing shows that he would accept it. The wider form of the objection, that one text should not be both, was put to another submission in 2025 and is row O10 of [the objection map](ACD-1.0.objection-map.md).
+- **If nobody has to pass the licence on, how good is the disclaimer?** Josh Berkus noted that the Unlicense has no such requirement, [*"making me wonder how effective the"*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L351) *"warranty disclaimer is."* This lands on ACD at least as hard, because Section 10.2 says expressly that You need not "reproduce any notice" or "retain this file". The recipient's permissions do not depend on the notice (Sections 2.3 and 4.6). The Dedicator's protection may, and that loss is the Dedicator's (`ACD-1.0.review-responses-clauses.md`).
 
-**Two arguments from that review carry directly onto this text, and I would rather name them
-than wait for them.**
+**Five ways in which that precedent is stronger than ACD's case.**
 
-*"This is not a license."* A reviewer took the position that the Unlicense "falls on the side of
-'this is not a license'", on the ground that it lacks a clear expression of intent to convey
-rights. The counter offered there was that its operative sentence — anyone is free to copy,
-modify, publish, use, compile, sell, or distribute — functions as a grant whatever the label,
-and that the BSD licence does not use the words "grant" or "permission" either. ACD-1.0 is on
-firmer ground here than the Unlicense was, and not because it is better drafted: §4.1 says
-"The Dedicator grants You a … licence", and §4.4 states that this grant is independent of the
-dedication and does not depend on it failing. Where the Unlicense had to argue that a permission
-was a grant, this text says so.
+1. **It was already in wide use, and people on the deciding side said that counted.** It was a request for *legacy* approval. Berkus: [*"The Unlicense is already in wide use, as opposed to proposed but new"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L77) *"licenses"*. Chestek, of ambiguity in the text: [*"also give more latitude to licenses in widespread use than new ones."*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L129) ACD-1.4 is a new licence. One repository, the steward's own, applied it from 2026-11-23 to 2026-12-04, and none applies it now.
+2. **It rested on legal advice.** The same recommendation says: "The lawyers who opined on the issue, both US and non-US, agreed that the document would most likely be interpreted as a license and that the license met the OSD." No lawyer has reviewed ACD-1.4 (§5). It offers the structure of its text instead, and that is less.
+3. **It was measured by a lighter standard.** For a legacy licence the process today considers the [*"historical context of the license and the common understanding of its meaning"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28). For a new one it adds standards of its own, among them that it [*"must fill a gap that currently existing licenses do not fill"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) (part 1 above, §4a). ACD-1.4 is judged by the second.
+4. **It is short.** Its faults were those of a brief text. ACD-1.4 has 16 sections and 80 clauses and meets the opposite criticism, that it is too long for what it does (`ACD-1.0.review-responses-meta.md` Q17).
+5. **It was not put in a general category.** The Committee recommended "Special Purpose", "because of its intended nature as a dedication to the public domain", and not the popular-licence category that the submitter had asked for. OSI has since revised the names. A narrow placement is the most that ACD could expect.
 
-*"No requirement to include the licence on redistribution — how effective is the disclaimer?"*
-This one lands, and lands harder here than there: §10.2 says expressly that You need not retain
-the file or reproduce any notice. The permissions are unaffected (§1.6 (§1.4 in 1.0), §4.1 and §2.3 make the
-grant run to each recipient directly, which is how MIT-0 and 0BSD operate), but a warranty
-disclaimer asserted against someone who never saw it is weaker than one that travelled with the
-work. **The loss falls on the Dedicator, not on the recipient**, which is why it is disclosed
-here rather than argued away in the conformance section. `ACD-1.0.review-responses-clauses.md`
-sets it out at length.
-
-The committee's own words are worth quoting, because they state the doctrine and the escape from
-it in one sentence: the Unlicense "is an attempt to dedicate a work to the public domain (which,
-taken alone, would not be approved as an open source license) but it also has wording commonly
-used for license grants."
-
-**Four differences from that precedent, all of which cut against this submission and are stated
-here rather than left to be discovered.**
-
-1. **The Unlicense was submitted as a request for *legacy* approval** — the thread is titled
-   *"Request for legacy approval: The Unlicense"* — and it was already in widespread use by many
-   unaffiliated parties, which is weight the text alone might not have carried. ACD-1.0 has one
-   adopter and cannot borrow that argument. It has to stand on the text. **What the record does
-   not show is the basis the board actually used**: the OSI's own licence list categorises the
-   Unlicense as `special-purpose`, not as legacy (the category exists and holds other licences),
-   and the board minutes for that decision are linked to a wiki that no longer serves them.
-2. **The Unlicense was approved despite broad agreement that it is poorly drafted.** ACD-1.0
-   errs in the opposite direction: 16 sections and 82 clauses, which will draw the opposite
-   criticism — that it is too long for what it does (answered at length in
-   `ACD-1.0.review-responses-meta.md` Q17). That trade was made deliberately. Where the
-   Unlicense's brevity left questions to be resolved by argument, this text tries to answer them
-   in the text, and pays for it in length.
-
-3. **That approval rested on legal advice.** The License Review Committee's recommendation reads,
-   in full on the point (read at source in the license-review archive, 2026-09-06):
-
-   > "It is an attempt to dedicate a work to the public domain (**which, taken alone, would not be
-   > approved as an open source license**) but it also has wording commonly used for license
-   > grants. There was some discussion about the legal effectiveness of the document, in particular
-   > how it would operate in a jurisdiction where one cannot dedicate a work to the public domain.
-   > **The lawyers who opined on the issue, both US and non-US, agreed that the document would most
-   > likely be interpreted as a license and that the license met the OSD.** It is therefore
-   > recommended for approval."
-
-   Two things follow, and they cut in opposite directions. The parenthesis is **the Committee's own
-   statement of the rule this submission must clear** — a dedication taken alone is not approvable
-   — and ACD-1.0's answer to it is structural: §4 is a licence granted independently of §3 and does
-   not wait for §3 to fail (§4.4), so the instrument is not "taken alone" as a dedication. But the
-   sentence that resolved the Unlicense is **legal opinion, from more than one lawyer, across
-   jurisdictions**, and that is precisely what this submission cannot replicate: no lawyer has read
-   ACD-1.0 (§5, §4c). Where the Unlicense had counsel's reading to settle the
-   dedication-versus-licence question, this submission has only the structure of the text and
-   whatever reading the list gives it.
-4. **It was not placed in a general category.** The committee recommended the Unlicense be placed
-   in the "Special Purpose" category "because of its intended nature as a dedication to the public
-   domain," and **rejected** the submitter's request for the "Popular and Widely-Used or With
-   Strong Communities" category. If ACD-1.0 were approved, a comparable narrow placement is the
-   realistic expectation, not a general endorsement — which is consistent with §4a above, where
-   this submission disclaims any request for such designations. (OSI's category names have since
-   been revised; the point is the narrowness, not the label.)
-
-**What follows if the hybrid framing is rejected.** If the list's view is that §4's independent
-grant does not make this a licence, then the honest conclusion is that ACD-1.0 is not a candidate for OSI
-approval in its present form, and the response will be to say so rather than to redraft under
-pressure. `ACD-1.0.submission.md` §E.2 already records what would cause the submission to be
-withdrawn; this is one of those conditions.
+**If the list's view is that Section 4 does not make this a licence**, ACD-1.4 is not a candidate for approval in its present form. `ACD-1.0.review-responses-meta.md` Q20 records that as a ground for withdrawing, not for redrafting during the review.
 
 ### 2. How ACD-1.0 differs from the closest OSI-approved licences
 
