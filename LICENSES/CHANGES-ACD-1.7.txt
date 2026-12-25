@@ -266,9 +266,10 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-30. Section 4.2 [ACD-1.4 Section 2.3, 4.3, 4.6, 10.2]. Wider for
        recipients. Where a law requires acceptance, the Dedication is also an
        irrevocable offer to everyone, made for those Section 7.2 names as well;
-       a permitted act can accept it, it can be accepted for the full term of
-       each right, and it survives a transfer or the Dedicator's death. ACD-1.4
-       said only that no acceptance was needed.
+       a permitted act can accept it, and notice of acceptance is waived; it
+       can be accepted for the full term of each right; and it survives a
+       transfer, the Dedicator's death or dissolution, and a response that
+       proposes other terms. ACD-1.4 said only that no acceptance was needed.
    1.7-31. Section 4.3 [ACD-1.4 Section 4.5, 4.6]. Heavier for a later owner of
        the rights. The freedom to add terms does not let anyone impose what
        Section 5 forbids that person to impose, and so not a person Section 7.2
