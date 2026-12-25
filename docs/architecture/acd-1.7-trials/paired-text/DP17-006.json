@@ -1,0 +1,26 @@
+{
+  "id": "DP17-006",
+  "section": "2.2",
+  "title": "改変版の再許諾を再販売と区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      171,
+      184
+    ],
+    "phrase": "sell, and sublicense the Work and any adaptation of it."
+  },
+  "trial": {
+    "lines": [
+      135,
+      147
+    ],
+    "phrase": "sell, and sublicense the Work and its adaptations."
+  },
+  "counterexample": "sell, and redistribute the Work and its adaptations.",
+  "clause_word_delta": -7,
+  "read_with": "2.4",
+  "scenario": "保守会社が改変版を顧客に引き渡し、さらに顧客自身に複製する権利を許諾する。",
+  "review": "再販売と再許諾を別の行為として読む。§2.4に再許諾可能との記載が残っていても、改変版を目的語に取る動詞の明示が失われたら記録する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
