@@ -6,9 +6,12 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
   lists for ACD-1.5 and ACD-1.6, whose readers found items that contradicted
   each other or the text (errata E98 to E105 and E109 to E111). ACD-1.6, from
   which this draft starts, was frozen on 2026-12-25; it was not submitted. The
-  reasons for each change are in LICENSES/ACD-1.7-CHANGELIST.md (in Japanese).
-  The differences from ACD-1.0, the version posted to the list, taken as a
-  whole, are in LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt.
+  reasons for the changes are recorded in Japanese, with the version each came
+  in with: LICENSES/ACD-1.5-CHANGELIST.md, LICENSES/ACD-1.6-CHANGELIST.md, and
+  the volumes that continue them, hold most of them, and
+  LICENSES/ACD-1.7-CHANGELIST.md holds those for the wording changed since
+  ACD-1.6. The differences from ACD-1.0, the version posted to the list, taken
+  as a whole, are in LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt.
 
   Each item names one Section of this draft first, then, in square brackets,
   the Sections of ACD-1.4 it answers to (or "new"), and then one direction:
