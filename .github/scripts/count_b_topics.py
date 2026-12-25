@@ -34,7 +34,7 @@ from census_decision_statements import DECIDERS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
-EXCLUDE = ("ACD-1.0.comparison.md", "REVISION-PROTOCOL.md", "REFLECTION-BACKFILL.md")
+EXCLUDE = ("ACD-1.0.comparison.md", "ACD-1.0.comparison-families.md", "REVISION-PROTOCOL.md", "REFLECTION-BACKFILL.md")
 B = re.compile(r"\bB(1[0-5]|[1-9])\b")
 REFLECT = re.compile(r"^\*\*反映\*\*[:：](.*)$", re.M)
 YEAR = re.compile(r"(?<!\d)(199[89]|20\d\d)(?!\d)")

@@ -484,7 +484,7 @@ def reflect_field_misses(licenses_dir: Path) -> tuple[int, list[str], list[str]]
 
 
 # ── 古い節の反映の表 (REFLECTION-BACKFILL.md・Check 501 の 2 つ目の面・2026-11-15) ─────────────────
-REFLECT_SCOPE_EXCLUDE = ("ACD-1.0.comparison.md", "REVISION-PROTOCOL.md")  # §1.N が読みの節でない文書 (CHANGELIST も外す)
+REFLECT_SCOPE_EXCLUDE = ("ACD-1.0.comparison.md", "ACD-1.0.comparison-families.md", "REVISION-PROTOCOL.md")  # §1.N が読みの節でない文書 (CHANGELIST も外す)
 # 古い節の表の行・節内の欄で反映が「未定」のもの (呼ぶたびに作り直す)。
 #   REFLECT_FROM より前の節内の欄は reflect_field_misses の範囲外なので、ここで両形式を数える。
 BACKFILL_PENDING: list[str] = []
