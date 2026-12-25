@@ -142,7 +142,7 @@ Two other phrases do a different job and are not counted: Section 4.2 (*"So far 
 
 ### O62
 
-**ACD asks for no assent (§2.3), so where this holds its disclaimers may not bind.** The cost falls on the Dedicator, as for every approved licence that asks for no assent. Where applicable law does not permit a liability to be excluded, Section 14.2 limits it to the greatest extent that law permits. Whether a warranty disclaimer binds without assent remains a separate question for local counsel
+**ACD asks for no assent (§2.3), so where this holds its disclaimers may not bind.** The cost falls on the Dedicator, as for every approved licence that asks for no assent. Where applicable law does not permit a liability to be excluded, Section 14.2 limits it to the greatest extent that law permits. Whether a warranty disclaimer binds without assent remains a separate question for local counsel. **The other side of the record (added 2026-12-25):** in August 2016, on code with no US copyright, McCoy Smith called CC0's disclaimer ["an effective waiver of liability"](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L23-L23) though no copyright was conveyed, and Lawrence Rosen said a disclaimer ["can still be effective in a FOSS license"](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L91-L91) even for public-domain material. Neither cited a judgment, and Rosen's reason, that distribution is a contractual act, helps a text that asks for no acceptance less. The answer is written out in [`review-responses.md`](ACD-1.0.review-responses.md) Q3
 
 ### O63
 
