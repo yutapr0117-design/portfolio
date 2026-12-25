@@ -1,0 +1,26 @@
+{
+  "id": "DP17-024",
+  "section": "2.5",
+  "title": "許可を意図しただけの利用にも不主張の文を当てる",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      222,
+      261
+    ],
+    "phrase": "that treats a use of the Work or of any Result, which this Dedication permits or purports to permit,"
+  },
+  "trial": {
+    "lines": [
+      185,
+      224
+    ],
+    "phrase": "treating a use of the Work or of any Result, which this Dedication permits or purports to permit,"
+  },
+  "counterexample": "treating a use of the Work or of any Result, which this Dedication permits and purports to permit,",
+  "clause_word_delta": -5,
+  "read_with": "2.7",
+  "scenario": "Dが保有する請求について、利用の許可が有効な場合と、本文が許可を示すが有効ではない場合を比べる。",
+  "review": "§2.5(d)で後者を拾えるか。許可の有効性を不主張の必要条件にすると独立性が崩れる。権利主体の限定は別に適用する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
