@@ -1,0 +1,26 @@
+{
+  "id": "DP17-004",
+  "section": "2.2",
+  "title": "ソースとオブジェクトを例示に留める",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      171,
+      184
+    ],
+    "phrase": "in source, object or any other form,"
+  },
+  "trial": {
+    "lines": [
+      135,
+      147
+    ],
+    "phrase": "in any form (including source and object code),"
+  },
+  "counterexample": "in any form (only source and object code),",
+  "clause_word_delta": -7,
+  "read_with": "1.12",
+  "scenario": "同じソフトをソース、機械語、どちらにも分類しない中間表現で配布する。",
+  "review": "列挙外の形式にも any form が届くか。OSD 2の両形式を見つけるだけでは、第三の形式を閉じる変更を検出できない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
