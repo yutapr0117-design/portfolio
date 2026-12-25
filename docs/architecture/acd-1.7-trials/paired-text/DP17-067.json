@@ -1,0 +1,26 @@
+{
+  "id": "DP17-067",
+  "section": "6.2",
+  "title": "由来の説明と推奨を示す表示を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      413,
+      416
+    ],
+    "phrase": "where it came from, and who made it."
+  },
+  "trial": {
+    "lines": [
+      372,
+      374
+    ],
+    "phrase": "provenance and makers."
+  },
+  "counterexample": "endorsements and makers.",
+  "clause_word_delta": -6,
+  "read_with": "6.3",
+  "scenario": "Dのリポジトリ由来と記す紹介文に、Dの公式推奨という事実に反する一行を加える。",
+  "review": "真実の由来説明は明示例にあるか。推奨の表示は真実性と§6.3を別途確認し、出所の明示から推奨を導かない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
