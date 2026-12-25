@@ -267,38 +267,49 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 **2026-12-01 追記 2（実演家には例外文が無く、前提の「契約相手方」は類例では肯定が有力 —— という Muse の読み）**:（同じく PR 6113。79 条・79b 条・BT-Drucksache の語は Muse が読んだと書くもので、我々は rounds/ に写しを持たず未読）上の例外文は著作者についてのもので、実演家には及ばない。79 条 2a 項が実演家の移転・権利付与に準用するのは *„§§ 31, 32 bis 32b, 32d bis 40, 41, 42 und 43"* で、31a 条も 32c 条も入っていない（Muse は連邦司法省英訳・2021年 6月 23日法までの版を 2026-12-01 に WIPO Lex（https://www.wipo.int/wipolex/en/text/589429）で読んだと書く）。実演家の未知の利用方法は独立の 79b 条が担い、79b 条には無償の例外文が無く、3 項は *„Auf die Rechte nach den Absätzen 1 und 2 kann im Voraus nicht verzichtet werden."* と事前の放棄を禁じるのみである（Muse は gesetze-im-internet.de の現行条文を 2026-12-01 に読んだと書く）。政府案（BT-Drucksache 18/8625）にあった「請求は集中管理団体を通じてのみ行使できる」と団体への通知の仕組みも、法務委員会の Beschlussempfehlung（BT-Drucksache 18/10637・2016-12-13）が *„Damit entfällt die Verwertungsgesellschaftspflichtigkeit der Vergütungsansprüche von ausübenden Künstlern für später bekannte Nutzungsarten; der Anspruch als solcher bleibt unberührt."* と理由を明記して削除した（Muse は rewis.io 収録の本文で 2026-12-01 に読んだと書くが、URL は示されておらず、我々は両 Drucksache を未読）。残る前提は、79b 条 1 項の請求先が「Vertragspartner（契約相手方）」であること。公のライセンスについては、Kreutzer の CC0 鑑定意見 §3.3（https://rd-alliance.org/sites/default/files/cc0-analysis-kreuzer.pdf 。我々が持つ Kreutzer の抜粋の写しはこの文を含まない）が *„According to the German judicature and the prevailing opinion among the commentators such public licenses are valid under German contract and copyright law. … When the work is used in way that would require a license, a license contract between the user and the rights holder comes into effect automatically."* とし（典拠として LG Frankfurt/Main, CR 2006, 729, 731 を引用。Muse は 2026-12-01 に Web Archive の写しで逐語を確かめたと書くが、我々は §3.3 のこの文も判決も未読）、民法 151 条は *„Der Vertrag kommt durch die Annahme des Antrags zustande, ohne dass die Annahme dem Antragenden gegenüber erklärt zu werden braucht …"* と、承諾が申込者へ表示されなくても契約が成立すると定める（Muse は gesetze-im-internet.de を 2026-12-01 に読んだと書く。この語は我々の写し rounds/2026-11-16-bgb-151-gesetze-im-internet-snapshot.txt にも在る）。したがって「受諾不要」と書く文面（1.5 草案 §4.2・1.4 では §2.3）は、この構成への反証にならない。ただし射程の限定もある —— Kreutzer §3.3 の脚注 13 のとおり、法定の制限規定で許される利用はライセンスを要しないので契約を生まず、前提が立つのは許諾を要する利用を行った利用者についてだけである。**格付け（Muse の読み・我々は未照合）: 前提（契約の成立と利用者の契約相手方性）は、Kreutzer が判例と通説として述べるところでは肯定の側にある。ただし 79b 条を公のライセンスに直接当てはめた判断例は見つかっておらず、その一点は未判断のまま残る。** 著作者については、契約が立っても 32c 条 3 項の例外文が遮るので、上の答えと本追記 1 の評価は変わらない。
 
-### Q17. 16 節 82 項・定義語 10 件は、この目的には多すぎないか
+### Q17. 16 節・80 項・定義語 11 件（出す版 ACD-1.4）は、この目的には多すぎないか
 
-> **English:**
+> **English (reference material; the owner answers in their own words):**
 >
-> The surrender, licence and covenant in Sections 3 to 5 are central, but the
-> operative provisions do not stop there. Section 7 addresses database rights,
-> Section 8 patents, and Section 12 moral rights. In ACD-1.4, Sections 12.1 and
-> 12.2 supply a waiver, a covenant and a consent; Section 12.4 states whom the
-> covenant and consent bind, to the extent the law permits. Those are provisions
-> to review, not just reasons for other provisions.
+> Counted by definitions, no. ACD-1.4 defines 11 terms; Apache-2.0 defines 10 and MPL-2.0 defines 14.
+> Counted by structure, it is a fair criticism. ACD-1.4 has 16 sections and 80 clauses, where Apache-2.0
+> has 9 sections and MPL-2.0 has 10, and it is longer than both put together.
 >
-> ACD-1.0 sometimes put a rule and its explanation in the same clause: Section
-> 8.3 stated a patent non-reservation rule before explaining it, and Section
-> 12.4 stated the covenant's reach before explaining the risk after death.
-> ACD-1.4 removed those explanations. Section 12.4 kept its operative rule;
-> Section 8.3 also narrowed its rule to the acts Sections 8.1 and 8.4 describe
-> ("Nothing in this Dedication, as to those acts, reserves, preserves, or leaves
-> unaffected any patent claim they reach"), so the change there was not only
-> the loss of an explanation. Sections 2, 10,
-> 11 and 15 also set scope or construction, while Section 16 governs adoption
-> and, separately, the licence text as a document (Sections 10.5 and 16.6).
-> The length defence must account for those functions and distinguish an
-> explanation within a clause from the operative rule that clause also carries.
+> The sharper form of the question is how many times it gives the same permission. In 2025 Pamela Chestek
+> wrote of another submission that ["there are five different sections that carve up rights under copyright
+> law"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L87-L88)
+> and that ["when you have so many different overlapping scopes, there is bound to be a loophole
+> somewhere"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L94-L95).
+> ACD-1.4 speaks to use of the Work under the same Covered Rights in five sections too: the surrender
+> (Section 3), the licence (Section 4), the covenant (Section 5), machine learning (Section 6) and
+> database extraction (Section 7). The difference is in the scopes. Sections 3 and 4 each cover all
+> Covered Rights, and Section 5.1 any use of the Work. They do not divide those rights between them, so a
+> gap in one is not a gap in the permission. Sections 6.1 and 7.2 mostly say again what Section 4 already
+> gives; Section 6.5 says so of Section 6.
 >
-> I accept that this is more surface than a five-line licence and therefore more
-> places for an inconsistency to hide. My answer to that risk was to make
-> consistency machine-checkable rather than to shorten the text — cross-reference
-> resolution and defined-term usage are enforced in CI. That is a different
-> trade-off from the one MIT makes, and I do not claim it is the better one in
-> general; it is the one that fits a text meant to be read by automated systems.
+> That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
+> resolve and that no defined term goes unused. They cannot see a sentence that is well formed and wrong,
+> and two were found by reading. Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
+> E87). The second and last sentences of Section 4.5 can be read against each other (erratum E97). Both are
+> what a long text with parallel clauses invites.
+>
+> So the answer is a smaller structure, not a defence of this one. ACD-1.5 put the surrender, the licence
+> and the covenant in one section; it has 10 sections and 52 clauses, but it did not pass its own gate and
+> is not offered for approval. The present draft, ACD-1.7, keeps that structure with 10 sections and 55
+> clauses.
 
-**なぜこう答えるか**: 長さの指摘（§4 A3 で既に認めている）を、ここでは**「代わりに何をしたか」**の側から答える。短くする以外の対処があることを示す。
+**なぜこう答えるか**: 「多すぎないか」は 3 つの問いに分かれる。定義語の数は承認済みの長いライセンスの範囲に在り、節と項の数は多い。審査で実際に効くのは 3 つ目の「同じ許しを何度述べるか」で、決める側がそれを欠点として書いた記録が在る。語数の問いは A3（[`review-responses.md`](ACD-1.0.review-responses.md)）が答える。
+
+**2026-12-25 訂正（この答えの英文）**: (1) 旧文は *"My answer to that risk was to make consistency machine-checkable rather than to shorten the text"* と結んでいた。A3 は「答えは短い版であって、弁護ではない」と書いており、2 つの答えが逆を向いていた。1.5 からは実際に短くしている。(2) 機械の照らしを、食い違いへの答えとして述べていた。1.4 の E87 と E97 は照らしを通り抜けた欠陥で、答えにならない。(3) 見出しと数が 1.0（82 項・定義語 10）のままだった。(4) Chestek 氏 2025-07-19 の文は [`review-readings-6.md`](ACD-1.0.review-readings-6.md) §1.462 の表に在るが、引いていたのは「並びの構造」の半分だけで、「範囲の重なる節がいくつも在れば抜け穴ができる」の半分は、審査者の読む面に無かった。(5) AI の書いた一人称を外した（議題 30）。
+
+**数え方**: ACD は `python3 .github/scripts/measure_section4c.py 1.4`（定義語 11 は §16.5 の *the Steward* を含む。§1 の中だけなら 10）。1.5 は同じ道具の値。Apache-2.0 は第 1 条の *"shall mean"* の 10 語と番号つきの節 9、MPL-2.0 は 1.1〜1.14 の 14 語と節 10（2026-12-25・Debian の `/usr/share/common-licenses` の写し）。語数はその写しの全文で 1,581 と 2,435、ACD-1.4 は題名から 5,879。
+
+**逆側**:
+
+- **Chestek 氏の提出と ACD は同じ形ではない。** 氏が挙げた 5 つの節は *Standard Version* と *Software* のように対象の語も違っていた。ACD の 5 つは同じ Work を指す。ただし「似ていない」と言うのは我々で、審査者は節の数を先に見る。
+- **範囲がまったく同じでもない。** §5.1 の 2 文目は特許・商標・虚偽の表示・支払いを除き、§6.1 と §7.2 は *Dedicator* の権利の限りと書く。割れの読みは [`ACD-1.4-UNIQUE-READING.md`](ACD-1.4-UNIQUE-READING.md) に在る。
+- **定義語の数は比べる相手で変わる。** MIT と BSD には定義の条が無い。短い側と比べれば 11 は多い。
+- **小さくした本文は、まだ審査に出していない。** 1.7 は草案で、項の数は 1.5 の 52 から 55 へ戻る向きに動いている。出す版が 1.4 のままなら、審査者が開くのは 80 項の側である。
 
 ### Q18. SPDX で後日問われること（先出し）
 

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -99,3 +99,7 @@ Q21 にも送る英文を重複させない。全文読了の記録は 1.0、現
 ## 2026-11-30 — ドイツの法定撤回の射程
 
 UrhG 42 条をあらゆる利用権へ当てていた説明を、90 条 1 項の映画に関わる権利の除外と、その撮影開始前の限定に合わせた。個別の ACD の権利が除外されるとは判断しない。Q16 の効力発生時期の説明も既存の 42 条 3 項の解説へ揃えた。
+
+## 2026-12-25 — Q17（節・項・定義語の数）
+
+節・項・定義語を出す版 ACD-1.4 で数え直し、「短くする代わりに機械で照らす」という旧い弁護を外した。A3 の「答えは短い版」と逆を向いていたためである。Q17 を直すときは、A3・[`QUESTION-INDEX.md`](../../../LICENSES/QUESTION-INDEX.md) の行と向きを揃え、数は `measure_section4c.py` で測り直す。
