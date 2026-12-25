@@ -45,3 +45,4 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 - 2026-12-24（機械層）: 表に `_lib_snapshot_forms.py --self-test`（doctest 5 例）を足した。
 - 2026-12-25（機械層・議題 155）: 表に `census_board_minutes.py --self-test`（doctest 7 例）を足した。
 - 2026-12-24（機械層）: 表に `_lib_authoring_ai.py --self-test`（doctest 15 例）と `bundle_trial_prs.py --self-test`（回した数と通った数が同じ）を足した。
+- 2026-12-25（機械層）: 表に `_lib_freeze_history.py --self-test`（8 例）を足した。
