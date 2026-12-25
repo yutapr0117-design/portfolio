@@ -1,0 +1,26 @@
+{
+  "id": "DP17-021",
+  "section": "2.3",
+  "title": "採用済み寄稿の基準を公開時点まで動かさない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      186,
+      211
+    ],
+    "phrase": "when that Contribution was first included in it"
+  },
+  "trial": {
+    "lines": [
+      149,
+      174
+    ],
+    "phrase": "at that Contribution's first inclusion in it"
+  },
+  "counterexample": "at that Contribution's first publication in it",
+  "clause_word_delta": -6,
+  "read_with": "1.11",
+  "scenario": "§10.4だけで適用した寄稿を本体に取り込み、別の部品を足してから初めて本体を配布する。",
+  "review": "内部の取り込みと外部への公表を独立に動かす。初回の公開版にある部品がすべて基準構成に入るなら inclusion の解釈を再点検する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
