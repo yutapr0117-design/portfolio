@@ -1,15 +1,15 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
 # ACD-1.0 —— 遠い 4 族との比較（copyleft・AI 用途制限・source-available・データ）
 
-[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) の §2〜§5 を、2026-12-25 に無改変で移した（節番号も同じ）。なぜ族ごとに答えを分けるかはあちらの §0、最も近い無条件系との比較は §1、族をまたぐ判断基準は §6 に在る。
+[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) の §2〜§5 を、2026-12-25 に移した（節番号も同じ）。**2026-12-26（Claude Duet）**: 答えの主語を、出す版 ACD-1.4 とその条に揃え、§3 に OSI の側の記録を足した（それまでは 1.0 の名で答え、1.4 の語を継ぎ足していた）。なぜ族ごとに答えを分けるかはあちらの §0、最も近い無条件系との比較は §1、族をまたぐ判断基準は §6 に在る。
 
-> **この文書の "I" は誰か**: 英語の引用ブロックの一人称は、AI のモデル（Claude）が書いた想定の声で、オーナー（横井雄太）の言葉ではない。リストへ送る文でもない（B14）。**In English:** where a quoted block below says "I", an AI model wrote it as a possible line of answer. It is not the steward speaking, and it is not text to be sent to a list.
+> **この文書の声は誰か**: 英語の引用ブロックは、AI のモデル（Claude）が書いた想定の答えで、オーナー（横井雄太）の言葉ではない。リストへ送る文でもない（B14）。2026-12-26 に一人称を外した。**In English:** an AI model wrote the quoted blocks below as possible lines of answer. It is not the steward speaking, and it is not text to be sent to a list.
 
 ## 2. Copyleft 系（GPL / AGPL / LGPL / MPL / EUPL）
 
@@ -17,8 +17,8 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 
 > **English:**
 >
-> I am not arguing that copyleft is wrong. I am saying it does not fit what this particular
-> work is for.
+> This is not an argument that copyleft is wrong. Copyleft does not fit what this
+> particular work is for.
 >
 > - **GPL-2.0 / GPL-3.0** attach copyleft and source obligations when covered works are
 >   distributed or conveyed ([GPL-2.0 §§2–3](https://opensource.org/license/gpl-2.0),
@@ -48,9 +48,10 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   of the grants, exclusions and disclaimers. Having no recipient conditions does not
 >   make a translation dispute harmless or allow a translation to enlarge those grants.
 >
-> **What ACD-1.0 gives up by not being copyleft:** a downstream user may take the work,
-> improve it, and share nothing back. That is a real cost and I accept it. Section 4.5 says
-> so plainly — You may redistribute under terms incompatible with these.
+> **What ACD-1.4 gives up by not being copyleft:** a downstream user may take the work,
+> improve it, and share nothing back. That is a real cost, and the text accepts it openly:
+> under Section 4.5, You may distribute the Work, and any adaptation of it, under terms *"that
+> are incompatible with this Dedication"*.
 
 **2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
 
@@ -64,9 +65,9 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 
 > **English:**
 >
-> ACD-1.0 points in the opposite direction from the RAIL family, and I want to be explicit
-> about it because the surface similarity ("a licence that talks about machine learning")
-> hides an inversion.
+> ACD-1.4 points in the opposite direction from the licences in this section. The surface
+> similarity ("a licence that talks about machine learning") hides an inversion: they name
+> machine learning in order to limit it, and ACD-1.4 names it in order to permit it.
 >
 > - **RAIL / OpenRAIL** licences impose **use-based restrictions**: enumerated behavioural
 >   prohibitions that flow down to derivatives. Whatever their merits, they are not
@@ -83,16 +84,49 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   a recipient-size condition.
 > - **BigScience BLOOM RAIL** likewise enumerates prohibited uses.
 >
-> ACD-1.0 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
-> threshold. Section 6.1 permits computational use **for any purpose**; Section 4.3 excludes
-> conditions on "field of use" and on "the identity, character, or purpose of the user" in
-> terms; ACD-1.4 adds "size, revenue" and "the scale of use or the number of users served", and limits Section 6.1 to the Covered Rights of the Dedicator and the patent claims Section 8 reaches. Section 6 exists to *remove* doubt about permission, not to add limits (in ACD-1.4, Section 6 also says that it operates on its own footing).
+> ACD-1.4 has **no** enumerated prohibitions, no acceptable-use policy, and no scale
+> threshold.
 >
-> If the committee's instinct on seeing "machine learning" in a licence is "here comes
-> another use restriction", I would rather that instinct be corrected in the first paragraph
-> than at the end of a long thread.
+> - Section 6.1 permits Computational Use *"for any purpose, whether or not commercial"*, so far
+>   as the Covered Rights of the Dedicator and the patent claims Section 8 reaches are concerned.
+> - Section 4.3 excludes conditions *"on field of use"*,
+>   *"on the identity, character, size, revenue, or purpose of the user"*, and
+>   *"on the scale of use or the number of users served"*.
+> - Under Section 5.2(b) the Dedicator also promises not to add an obligation in respect of the
+>   Work by *"acceptable-use policy"* or other collateral means. That is the route the Llama
+>   licence above uses. The end of Section 5.2 leaves out the Dedicator's own other material,
+>   and a service that provides no copy of the Work.
+>
+> **What the record shows OSI and its reviewers object to is the restriction, not the
+> subject.**
+>
+> - On Llama 3.x, an article of 2025-02-18 on OSI's blog, in its category *OSI opinion*, says that the licence
+>   [*"Fails at the Open Source Definition point 5, discriminates against users"*](rounds/2026-12-23-osi-blog-2025-02-18-metas-llama-license-still-not-open-source-snapshot.txt#L20)
+>   and [*"Fails at the Open Source Definition point 6, restricts fields of endeavour"*](rounds/2026-12-23-osi-blog-2025-02-18-metas-llama-license-still-not-open-source-snapshot.txt#L21).
+> - The *Restricted Artificial Intelligence License* was submitted on 2023-04-17 and withdrawn
+>   four days later. It shares the letters RAIL with the family above and is a different text.
+>   Carlo Piana replied that its main intent is to restrict certain uses, users and fields of
+>   endeavour, and that in his reading this is against OSD 5 and 6 (his words are in
+>   [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md)).
+> - The Board minutes of 2025-07-18 speak of what OSI will do
+>   [*"When licenses aimed at AI/ML projects are approved"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21),
+>   so the subject alone is not a bar.
+>
+> **What this does not show.**
+>
+> - No licence made for machine learning was on OSI's approved list when it was last checked
+>   ([against #33](ACD-1.0.against.md)). The minutes expect such approvals; they do not say on
+>   what terms.
+> - The Llama article is an opinion about a licence that was never submitted, and the 2023
+>   reply is one reviewer's.
+> - Having no condition answers OSD 5 and 6. It does not answer whether a new text is needed
+>   (B10), or the reading of OSD 2 in [against #355](ACD-1.0.against-2.md).
+> - ACD-1.4 is not permission for everything. Section 11.4 says that it grants none under data
+>   protection law, under rights of privacy, publicity, or personality, or under rights held by
+>   others, so a particular use can still need someone else's permission. That is a limit of
+>   what the Dedicator can give, and not a condition on You.
 
-**なぜこう答えるか**: **表面の類似（AI に言及する）が反転を隠している**。この誤読は放置すると OSD 6 の議論全体を汚染するので、§3 の OSD 逐条でも先回りしているが、族比較としても独立に置く。「その直感は正しいが、この文書には当てはまらない」と述べるのが最短。
+**なぜこう答えるか**: **表面の類似（AI に言及する）が反転を隠している**。この誤読は放置すると OSD 6 の議論全体を汚染するので、§3 の OSD 逐条でも先回りしているが、族比較としても独立に置く。「その直感は正しいが、この文書には当てはまらない」と述べるのが最短。**2026-12-26**: 直感が正しいことは我々の言い分だけで述べていたので、OSI の記事・審査での返信・理事会の議事録を並べた。前の 2 つが退けたのは制限であって、機械学習を名指すことではない。議事録は、AI 向けのライセンスが承認されることを前提に書いている。一人称と 1.0 の語は外した。逆側（承認された例が無いこと・条件が無いことは OSD 5 と 6 にしか答えないこと）は、英語の側に置いた —— 審査者が読むのはそちらである。
 
 ---
 
@@ -100,7 +134,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 
 > **English:**
 >
-> These are not comparable and I mention them only because the phrase "not a standard
+> These are not comparable. They are listed only because the phrase "not a standard
 > licence" sometimes pulls them into the conversation.
 >
 > **BUSL-1.1** permits non-production use, and production use only as far as the licensor's
@@ -116,10 +150,10 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > ([text](https://www.elastic.co/licensing/elastic-license)). **PolyForm** is a family of
 > deliberately non-open licences.
 >
-> Every one of them adds restrictions relative to a permissive licence. ACD-1.0 removes them
-> —— it has no condition in respect of the Work (Section 10.1), no termination (Section 10.4), and no
-> field-of-use limit (Section 4.3). The two directions could not be further apart, and I
-> would not want ACD-1.0 grouped with them merely because both are non-standard.
+> Every one of them adds restrictions relative to a permissive licence. ACD-1.4 goes the
+> other way: it has no condition in respect of the Work (Section 10.1, which excepts Your
+> capacity as a Dedicator), no termination (Section 10.4), and no field-of-use limit
+> (Section 4.3). What it shares with them is being non-standard.
 
 **なぜこう答えるか**: 「独自ライセンス」という語が source-available 系を連想させることがある。**方向が正反対である**ことを一度言えば済むので、短く置く。
 
