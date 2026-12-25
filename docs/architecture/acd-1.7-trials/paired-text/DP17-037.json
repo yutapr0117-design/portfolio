@@ -1,0 +1,26 @@
+{
+  "id": "DP17-037",
+  "section": "1.5",
+  "title": "後発の人格的権利を既存の例だけで閉じない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      78,
+      82
+    ],
+    "phrase": "the law confers on them now or in future."
+  },
+  "trial": {
+    "lines": [
+      44,
+      48
+    ],
+    "phrase": "conferred on them by law now or later."
+  },
+  "counterexample": "conferred on them by law now or earlier.",
+  "clause_word_delta": -2,
+  "read_with": "2.6",
+  "scenario": "適用後に新設された人格的権利を仮定する。現存する氏名表示権と比べ、列挙にないこと以外の条件を揃える。",
+  "review": "将来追加される同種の権利を定義に含めるか。定義に入ることと、将来の同意が有効なことを分離する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
