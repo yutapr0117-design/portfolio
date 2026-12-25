@@ -278,6 +278,8 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
 
 **つまりレビューの処方は、我々の非重複性の根拠を削る。** **移さない。**
 
+> **2026-12-25 訂正（issue 20410）**: 結論 2 のうち §6.5 の行は、いまは成り立たない。提出の材料 `ACD-1.0.submission.md` §B.0 の 4 は §6 を独自性の根拠にしないと書く。§6.5 の経験の言明も 1.4 で別の文に替わった。1.5 と 1.6 草案は §6.5 に当たる条を持たない。1.4 に残る理由の文の一覧は `ACD-1.0.objection-map-reasoning.md` の O8 に在る。
+
 **結論 3: レビューが名指しした危険は、既に別の条項が封じている。**
 指摘の中身は「説明文が operative term と一体化し、義務を生む」だが、
 **§10.1 は *"This Dedication imposes no condition, obligation, restriction, or requirement upon You

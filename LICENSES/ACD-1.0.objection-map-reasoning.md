@@ -23,6 +23,32 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 
 **Lands on how ACD is first read.** Atkinson continued with other reasons: the licence is not reusable (it is specific to the submitter’s company and names its products), and its structure is unclear. Before he wrote, Josh Berkus (then committee chair; replying to the submitter from his personal account on 2025-12-29) had cited OSD 6; no decider’s reply to Atkinson’s point about AI drafting is in the archive copy. ACD discloses its drafting. Its [§16.3](ACD-1.4.txt) lets unrelated projects adopt the text, and no company or product is named as a prerequisite for doing so.
 
+### O8
+
+*(Written 2026-12-25 for this row (issue 20410), not moved from the map under agenda 106. Until then the map named only §8.2 and §8.4.)* **Reasons inside clauses.** Carlo Piana, writing in his personal capacity about IDCIYMI-1.0, objected to aspirational language in legal text, [*"especially without a clear indication that this is not legal text"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L211-L211). Josh Berkus asked the same day [*"why creator intent should show up in"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L415-L416) *"the license at all"*. Pamela Chestek wrote of the explanatory parts of another submission that she questioned [*"whether they belong in"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L127-L128) *"the agreement at all"*.
+
+**The indication Piana asks for covers the preamble and nothing else.** The preamble of ACD-1.4 says that it is not one of the operative terms and that Sections 1 to 16 are. So a reason placed in a section carries no such label. We read Sections 1 to 16 for reasons on 2026-12-25 and found two kinds.
+
+**Seven places give a reason that, in our reading, changes no effect if it is taken out.** Together they are 134 of the 5,542 words of the terms (2.4%).
+
+| Clause | The words | What they add |
+|---|---|---|
+| §2.6 | *"Section 6.5 states why it matters."* | A pointer to a reason |
+| §4.5 | *"Because this licence imposes no condition,"* | The reason for a permission that the rest of the sentence gives |
+| §6.5 | the second sentence, from *"It is stated expressly because"* (44 words) | Why Section 6 exists. The nearest of the seven to what the three reviewers describe: it says what a permission is worth to a machine |
+| §8.2 | the last sentence, from *"A retaliation provision operates as a condition"* (35 words) | Why there is no retaliation clause. The sentence before it already says that there is none |
+| §10.4 | *"because it attaches no condition to any permission in respect of the Work"* | Why nothing terminates |
+| §12.3 | *"which the Dedicator has chosen to place in the commons for the purpose stated in Section 6"* | The author's purpose, by reference |
+| §12.5 | *"so the interest that Moral Rights protect against false attribution survives all three"* | The result of the rule just stated |
+
+**Others explain in order to fix a reading, and taking them out could change one.** §2.5 calls reliance the purpose of the Dedication, which is meant to support the estoppel in the same clause. §8.4 says that it is *"a grant in its own right"*, that the proviso of §8.1 is *"deliberately absent"* from it, and that its test is one of causation. §5.2(d) says it is a covenant *"and not a grant"*, and §9.4 that Section 9 is *"not a disclaimer of the fact of origin"*. Two clauses state an aim that sets the test for what comes before it: §2.6, *"so that a person or an automated system reading the Work can determine"* what is not covered, and §16.4, *"so that each name and identifier in this family continues to denote one fixed text"*. The sentences in §11.3 and §11.4 that call a term a limit and not a condition are row O95.
+
+**What to say if it is raised.** That the point is right about the first group, and that the later texts act on it: ACD-1.5 and the 1.6 draft have none of the seven. Do not answer that the reasons carry the case for a new licence. A note of 2026-09-14 kept them on that ground (`ACD-1.0.discussion-log.md`), and [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §B.0 has since said that §6 is not a ground of uniqueness.
+
+**What does not go away.** ACD-1.4 is frozen and is still the version to be submitted, so the seven are in the text a reviewer would open. The later texts are not free of stated intent either. ACD-1.5 §7.1 says that reliance is the purpose of the Dedication, and the 1.6 draft says in §2.2 that its purpose is *"to permit every use, known or unknown"*. That sentence is there because some statutes read a grant by its purpose (section 31(5) of the German Copyright Act), so it is meant to have effect, but Berkus's question still lands on it.
+
+**Limits.** The division into two groups is ours, made by reading and not by a test, and no lawyer has checked it. None of the three messages is about ACD, and Piana wrote of that licence that it [*"per se does not seem to violate any OSD rule"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L213-L213), while also opposing its approval.
+
 ### O10
 
 **The §3 + §4 + §4.4 structure itself.** The answer takes four clauses (§2.4, §3, §4, §4.4); §4.4 grants the licence independently of whether §3 is effective. *(2026-11-29: this cell said "§11.3 anticipates it"; neither version's §11.3 is about this question.)* Her message also challenges the consistency of a full-release statement with retained rights. That additional question does not replace the structural question. `ACD-1.0.comparison.md` §1.7 compares the acts, rights and effects of BSD-3-Clause's name-use condition, Apache-2.0 §6 and ACD's retained interests; it does not rank them as stronger or weaker or treat the comparison as resolving the §3 + §4 question. An article on OSI's site named these two parts in 2017: *"disclaim ownership for the jurisdictions where that is possible, and then grant a copyright license that has the same practical effect"*. It is one author's article, not a decision
