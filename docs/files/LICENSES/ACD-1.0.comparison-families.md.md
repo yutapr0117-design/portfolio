@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.comparison.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md
 
 ## What
 
-ACD-1.0 と遠い 4 族（copyleft 系・AI 用途制限系・source-available 系・データ系）との比較。`comparison.md` の §2〜§5 を無改変で移した 2 冊目。
+ACD-1.0 と遠い 4 族（copyleft 系・AI 用途制限系・source-available 系・データ系）との比較。`comparison.md` の §2〜§5 を移した 2 冊目。答えの主語は出す版 ACD-1.4 で、§3（AI 用途制限系）は OSI の側の記録（Llama への記事・2023 年の提出への返信・理事会の議事録）を両側で持つ。
 
 ## Why
 
@@ -22,7 +22,8 @@ ACD-1.0 と遠い 4 族（copyleft 系・AI 用途制限系・source-available �
 
 ## Constraints
 
-- 英語の引用ブロックは想定の答えで、送る文ではない（B14）
+- 英語の引用ブロックは想定の答えで、送る文ではない（B14）。一人称を使わない
+- §3 の「承認された例が無い」は against #33 の時点の値を指す。AI 向けのライセンスが承認されたら、ここも当て直す
 - Check 459 が索引（`LICENSES/README.md`）からの到達性を見る
 
 ## Change impact
