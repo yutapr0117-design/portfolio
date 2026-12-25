@@ -1,0 +1,26 @@
+{
+  "id": "DP17-019",
+  "section": "2.3",
+  "title": "同じ寄稿を二度取り込んだときの結合対象を固定する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      186,
+      211
+    ],
+    "phrase": "when that Contribution was first included in it"
+  },
+  "trial": {
+    "lines": [
+      149,
+      174
+    ],
+    "phrase": "at that Contribution's first inclusion in it"
+  },
+  "counterexample": "at that Contribution's last inclusion in it",
+  "clause_word_delta": -6,
+  "read_with": "10.4",
+  "scenario": "寄稿Pをv1で採用し一度戻す。v2で機能Fを足し、v3でPを再採用する。Dは§10.4だけで適用する。",
+  "review": "§2.3(a)で結合相手にFが入るか。初回の構成に固定する句を確認し、再採用が特許許諾の対象を広げる読みを切り分ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
