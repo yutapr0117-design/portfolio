@@ -1,0 +1,26 @@
+{
+  "id": "DP17-047",
+  "section": "1.12",
+  "title": "法改正と後継法への置換を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      142,
+      150
+    ],
+    "phrase": "A law includes its amended and replacement versions."
+  },
+  "trial": {
+    "lines": [
+      107,
+      115
+    ],
+    "phrase": "Laws include their amended and replacement versions."
+  },
+  "counterexample": "Laws include their amended and original versions.",
+  "clause_word_delta": -1,
+  "read_with": "1.10",
+  "scenario": "条文番号を保つ一部改正と、法全体が後継法に置き換わった例を比較する。",
+  "review": "改正と交代の双方が明示されるか。別の国にある類似法を含める規定と混ぜない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
