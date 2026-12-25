@@ -1,0 +1,26 @@
+{
+  "id": "DP17-022",
+  "section": "2.5",
+  "title": "特許の不行使と物の取得者への保護を切り分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      222,
+      261
+    ],
+    "phrase": "in respect of any such act, or against anyone who obtains,"
+  },
+  "trial": {
+    "lines": [
+      185,
+      224
+    ],
+    "phrase": "for any such act, or against anyone who obtains,"
+  },
+  "counterexample": "for any such act, and against anyone who obtains,",
+  "clause_word_delta": -5,
+  "read_with": "7.4",
+  "scenario": "製造者Mは対象行為だけを行う。別会社Nは完成品を間接に取得する。MとNが別人の場合と同一の場合を比べる。",
+  "review": "二つの経路が択一で読めるか。行為者自身が取得者でもあることを必要とする読みが生じたら接続を戻す。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
