@@ -1,0 +1,26 @@
+{
+  "id": "DP17-072",
+  "section": "6.4",
+  "title": "データ保護法への指示を著作権法と取り違えない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      424,
+      429
+    ],
+    "phrase": "under the law of data protection or under a right of privacy,"
+  },
+  "trial": {
+    "lines": [
+      382,
+      387
+    ],
+    "phrase": "under data protection law or under a right of privacy,"
+  },
+  "counterexample": "under copyright licensing law or under a right of privacy,",
+  "clause_word_delta": -5,
+  "read_with": "2.2",
+  "scenario": "同じ人物情報を含むデータについて、著作物の複製の許可と個人データ処理の許可を別々に確認する。",
+  "review": "後続の that law が何を指すかを辿る。著作権の一般許諾まで除外される読みになったら§2.2との整合を再検討する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
