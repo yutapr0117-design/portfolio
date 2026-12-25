@@ -1,0 +1,26 @@
+{
+  "id": "DP17-077",
+  "section": "7.2",
+  "title": "死後の拘束を人格権の二条項に結ぶ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      441,
+      461
+    ],
+    "phrase": "as to Sections 2.5(c) and 2.6,"
+  },
+  "trial": {
+    "lines": [
+      399,
+      418
+    ],
+    "phrase": "for Sections 2.5(c) and 2.6,"
+  },
+  "counterexample": "for Sections 2.5(c) and 2.4,",
+  "clause_word_delta": -4,
+  "read_with": "2.6",
+  "scenario": "死後の人格的利益だけを守る立場の人を置く。許諾の移転や特許の取得はない。",
+  "review": "参照先が人格権の同意・放棄と不行使にとどまるか。一般の許諾条件を扱う§2.4を混入させない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
