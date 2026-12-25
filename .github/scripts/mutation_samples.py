@@ -431,6 +431,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 489: 写しの頭の続きの行を、ほかの欄 (Retrieved:) の続きでも Source: へ足す形へ戻す —— 条の字を持たない写しが、"
+            "注に出る条の番号だけで「写しが在る」の候補に出る形 (2026-12-25・仏 CPI L121-4・機械層 b4c023)。find_stale_absence の heads の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "find_stale_absence.py",
+    "find": "        elif top and cont and line[:1] in (\" \", \"\\t\") and line.strip():\n",
+    "replace": "        elif top and out and line[:1] in (\" \", \"\\t\") and line.strip():\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
             "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
