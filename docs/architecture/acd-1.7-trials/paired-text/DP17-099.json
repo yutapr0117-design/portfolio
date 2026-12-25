@@ -1,0 +1,26 @@
+{
+  "id": "DP17-099",
+  "section": "10.2",
+  "title": "単なる希望と別条件の区別を正しい参照で支える",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "expresses anything that Section 4.4 describes,"
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "expresses anything Section 4.4 describes,"
+  },
+  "counterexample": "expresses anything Section 4.3 describes,",
+  "clause_word_delta": -9,
+  "read_with": "4.4",
+  "scenario": "通知に謝辞を希望する一行がある例と、下流が別条件を提示する例を比べる。",
+  "review": "希望を述べた行の参照先が§4.4に着くか。参照が下流の別許諾に移ると何が適用を妨げるかの判断がずれる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
