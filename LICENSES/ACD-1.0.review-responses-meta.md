@@ -307,10 +307,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > somewhere"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L94-L95).
 > ACD-1.4 speaks to use of the Work under the same Covered Rights in five sections too: the surrender
 > (Section 3), the licence (Section 4), the covenant (Section 5), machine learning (Section 6) and
-> database extraction (Section 7). The difference is in the scopes. Sections 3 and 4 each cover all
-> Covered Rights, and Section 5.1 any use of the Work. They do not divide those rights between them, so a
-> gap in one is not a gap in the permission. Sections 6.1 and 7.2 mostly say again what Section 4 already
-> gives; Section 6.5 says so of Section 6.
+> database extraction (Section 7). She did not say that separate grants are wrong: if they are needed, she
+> wrote, they should be written ["in parallel structure so the reader can easily see how they fit
+> together"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L96-L97).
+> Sections 3, 4 and 5.1 use one defined term, Covered Rights, for one Work, and do not divide those rights
+> between them, so a gap in one need not be a gap in the permission. Sections 6.1 and 7.2 mostly say again
+> what Section 4 already gives, in other words (Section 6.5 says so of Section 6), and that is where the
+> criticism lands.
 >
 > That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
 > resolve and that no defined term goes unused. They cannot see a sentence that is well formed and wrong,
@@ -318,23 +321,27 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > E87). The second and last sentences of Section 4.5 can be read against each other (erratum E97). Both are
 > what a long text with parallel clauses invites.
 >
-> So the answer is a smaller structure, not a defence of this one. ACD-1.5 put the surrender, the licence
-> and the covenant in one section; it has 10 sections and 52 clauses, but it did not pass its own gate and
-> is not offered for approval. The present draft, ACD-1.7, keeps that structure with 10 sections and 55
-> clauses.
+> So the answer is a smaller structure, not a defence of this one. ACD-1.5 (10 sections, 52 clauses) put
+> the surrender, the licence and the covenant in one section, and ACD-1.6 (10 sections, 55 clauses) kept that; neither
+> passed its own gate, and neither is offered for approval. The present draft, ACD-1.7, keeps the structure
+> with 10 sections and 55 clauses, though with 13 defined terms. It is not much shorter in words: about
+> 5,250, against 5,879 in ACD-1.4 and 3,479 in ACD-1.5, because gaps that readings found in ACD-1.5 were
+> answered in words.
 
 **なぜこう答えるか**: 「多すぎないか」は 3 つの問いに分かれる。定義語の数は承認済みの長いライセンスの範囲に在り、節と項の数は多い。審査で実際に効くのは 3 つ目の「同じ許しを何度述べるか」で、決める側がそれを欠点として書いた記録が在る。語数の問いは A3（[`review-responses.md`](ACD-1.0.review-responses.md)）が答える。
 
 **2026-12-25 訂正（この答えの英文）**: (1) 旧文は *"My answer to that risk was to make consistency machine-checkable rather than to shorten the text"* と結んでいた。A3 は「答えは短い版であって、弁護ではない」と書いており、2 つの答えが逆を向いていた。1.5 からは実際に短くしている。(2) 機械の照らしを、食い違いへの答えとして述べていた。1.4 の E87 と E97 は照らしを通り抜けた欠陥で、答えにならない。(3) 見出しと数が 1.0（82 項・定義語 10）のままだった。(4) Chestek 氏 2025-07-19 の文は [`review-readings-6.md`](ACD-1.0.review-readings-6.md) §1.462 の表に在るが、引いていたのは「並びの構造」の半分だけで、「範囲の重なる節がいくつも在れば抜け穴ができる」の半分は、審査者の読む面に無かった。(5) AI の書いた一人称を外した（議題 30）。
 
-**数え方**: ACD は `python3 .github/scripts/measure_section4c.py 1.4`（定義語 11 は §16.5 の *the Steward* を含む。§1 の中だけなら 10）。1.5 は同じ道具の値。Apache-2.0 は第 1 条の *"shall mean"* の 10 語と番号つきの節 9、MPL-2.0 は 1.1〜1.14 の 14 語と節 10（2026-12-25・Debian の `/usr/share/common-licenses` の写し）。語数はその写しの全文で 1,581 と 2,435、ACD-1.4 は題名から 5,879。
+**数え方**: ACD は `python3 .github/scripts/measure_section4c.py 1.4`（定義語 11 は §16.5 の *the Steward* を含む。§1 の中だけなら 10）。1.5 は同じ道具の値。Apache-2.0 は第 1 条の *"shall mean"* の 10 語と番号つきの節 9、MPL-2.0 は 1.1〜1.14 の 14 語と節 10（2026-12-25・Debian の `/usr/share/common-licenses` の写し）。語数はその写しの全文で 1,581 と 2,435、ACD は題名から 1.4 = 5,879・1.5 = 3,479・1.6 = 5,395・1.7 草案 = 5,251（2026-12-25）。
 
 **逆側**:
 
 - **Chestek 氏の提出と ACD は同じ形ではない。** 氏が挙げた 5 つの節は *Standard Version* と *Software* のように対象の語も違っていた。ACD の 5 つは同じ Work を指す。ただし「似ていない」と言うのは我々で、審査者は節の数を先に見る。
 - **範囲がまったく同じでもない。** §5.1 の 2 文目は特許・商標・虚偽の表示・支払いを除き、§6.1 と §7.2 は *Dedicator* の権利の限りと書く。割れの読みは [`ACD-1.4-UNIQUE-READING.md`](ACD-1.4-UNIQUE-READING.md) に在る。
-- **定義語の数は比べる相手で変わる。** MIT と BSD には定義の条が無い。短い側と比べれば 11 は多い。
-- **小さくした本文は、まだ審査に出していない。** 1.7 は草案で、項の数は 1.5 の 52 から 55 へ戻る向きに動いている。出す版が 1.4 のままなら、審査者が開くのは 80 項の側である。
+- **同じ許しを違う語で言う所は残る。** 氏の挙げた害の半分は、*giving away*・*distributing*・*redistributing* のような語の違いだった。1.4 の §4.2・§6.1・§7.2 も *use*・*Computational Use*・*extract and re-utilise* と言い分ける。
+- **氏は *"a quick read"* での指摘だと限っている。** ほかに問題が無いという文ではない。
+- **定義語の数は比べる相手で変わる。** 後の版では増えてもいる（1.4 = 11・1.5 = 12・1.6 と 1.7 = 13）。 MIT と BSD には定義の条が無い。短い側と比べれば 11 は多い。
+- **小さくした本文は、まだ審査に出していない。** 1.7 は草案で、項の数は 1.5 の 52 から 55 へ、語数は 3,479 から 5,251 へ戻る向きに動いた。1.4 と比べた語数の減りは約 11% である。出す版が 1.4 のままなら、審査者が開くのは 80 項の側である。
 
 ### Q18. SPDX で後日問われること（先出し）
 
