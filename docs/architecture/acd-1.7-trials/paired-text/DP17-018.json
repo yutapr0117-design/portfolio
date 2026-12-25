@@ -1,0 +1,26 @@
+{
+  "id": "DP17-018",
+  "section": "4.4",
+  "title": "引用と帰属表示をどちらも要望の例として扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      327,
+      330
+    ],
+    "phrase": "including for attribution or citation,"
+  },
+  "trial": {
+    "lines": [
+      288,
+      290
+    ],
+    "phrase": "even as to attribution or citation."
+  },
+  "counterexample": "except as to attribution or citation.",
+  "clause_word_delta": -1,
+  "read_with": "4.2",
+  "scenario": "Dが作者名の表示と論文への引用を希望した。再配布者が作者名しか残さない場合と何も残さない場合を比べる。",
+  "review": "列挙した二項目が例外に反転していないかを確認する。§4.2に名指しのない引用についても免除を読めるかが分岐点。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
