@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -406,19 +406,30 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 ### Q28. §7（sui generis データベース権）は §3・§4 で足りるのでは
 
-> **English:**
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
 >
-> Section 1.5 already includes sui generis database rights and rights against
-> unfair extraction within "Covered Rights", so Sections 3 and 4 reach them.
-> Section 7 is therefore belt-and-braces, and I accept the redundancy charge in
-> form.
+> **Yes, as to effect: Section 7 could be cut without narrowing what a recipient may do.** Section 1.5 already counts sui generis database rights among
+> the Covered Rights, so Sections 3 to 5 reach them. Section 7.1 repeats that. The texts after ACD-1.4 have no such Section.
 >
-> I kept it for one practical reason: the database right is a right of a
-> different shape, held by a maker rather than an author, with its own vocabulary
-> of "extraction" and "re-utilisation". Section 7.2 uses that vocabulary
-> explicitly. For a work that exists to be mined, a reader checking whether
-> mining is permitted should find the answer in the words their own legal system
-> uses, not have to reason from a general definition.
+> **What Section 7.2 adds is words a European reader looks for.** Article 7(1) of Directive 96/9/EC lets the maker of a database prevent extraction and
+> re-utilisation of "the whole or of a substantial part" of its contents. Section 7.2 permits those acts by name. We claim no difference in effect from
+> approved licences here. None of the 141 approved texts we compared names the right, but MIT's "without restriction" may well reach it, and CAL-1.0
+> reaches "the non-patent intellectual property laws of any jurisdiction", under conditions.
+>
+> **One act is not in Section 7.2's own words.** Article 7(5) also covers repeated and systematic extraction of *insubstantial* parts, in some cases.
+> Section 7.2 has the adverbs but names only "the whole or any substantial part". For that act the permission is Section 4.1, which licenses all Covered
+> Rights "for any purpose whatsoever".
+>
+> **Where the later texts put it.** ACD-1.5, ACD-1.6 and the ACD-1.7 draft name the right in the definition (Section 1.6) and "extract, re-utilise" in
+> the licence (Section 2.2), with no limit to a substantial part. ACD-1.4 is frozen and keeps the Section.
+
+**なぜこう答えるか（2026-12-26・Claude Duet）**: 冗長な条は、審査で無害とは扱われない。Chestek 氏は、冗長な条は *"can be construed as a positive duty"* になりうると書き（`against.md` #206 (A)）、Atkinson 氏は 2025-12-30 に、言い直しの節は [*"could also be interpreted as limiting permissions"*](rounds/2025-12-license-review-barrersoftware-observed.txt#L175-L177) と書いた。旧い答えは一人称で重複を認めるだけで、(1) 後の 3 つの本文がこの節を持たないこと、(2) 効果の差としては数えていないこと、(3) 指令の 7 条 5 項の行為が §7.2 の語に無いことを、どれも言っていなかった。問われる前に言う。
+
+**根拠**: 指令の 7 条 1 項・5 項は[写し](rounds/2026-11-16-eu-database-directive-snapshot.txt#L17-L24)（取得の道具を通した抜粋で、byte の写しではない）。5 項が覆うのは、データベースの通常の利用と衝突するか、作り手の正当な利益を不当に害する場合である。141 本の数は [`gap-census.md`](ACD-1.0.gap-census.md) の補助の節、効果の差に数えない判断は `gap-measurements.md` §1.134 と `against.md` #283、1.5 で消えた語は errata E105。
+
+**言い直しが許しを狭める読みは、1.4 の字で閉じているか**: §7.1 は *"Sections 3 to 6 apply to it"* と書いて §4 の許しを残し、§15.1 は広い方の読みを採る。だから「§7.2 が実質的な部分だけを挙げたので、それ以外は許していない」という読みは立ちにくい。英国では、重要でない部分の反復の抽出が実質的な部分の抽出に当たりうる（規則 16 条 2 項・`jurisdictions.md` の §7 の段）ので、§7.2 の語のままでも届きうる。
+
+**逆側**: (1) 「削っても変わらない」と認めれば、長さへの批判（B3）に例を 1 つ渡す。1.4 は凍結しているので、答えても本文は短くならない。(2) 「後の本文が削った」は、「それならなぜ 1.4 を出すのか」という問いを呼ぶ。(3) 入口の gap の 1 文は、3 つ目の足として §7 の動詞を挙げている。後の版を出す日には、§1.6 と §2.2 を引く形へ替える（`SUBMISSION-MATERIALS-DEVICES.md` の行 3）。(4) 指令と条文の当ては我々の読みで、法律家は見ていない。
 
 ### Q29. §13・§14 の全大文字は必要か
 
