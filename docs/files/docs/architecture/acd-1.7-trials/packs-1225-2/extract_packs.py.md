@@ -9,7 +9,7 @@ canonical-ref: docs/architecture/acd-1.7-trials/packs-1225-2/README.md / LICENSE
 
 ## What
 
-16,646 組（49,938 file）を、圧縮した元の文書から取り出す道具（ドシエ 5c09fc・元の文書の作成は OpenAI Codex）。
+23,338 組（70,014 file）を、圧縮した元の文書から取り出す道具（ドシエ 5c09fc・元の文書の作成は OpenAI Codex）。
 
 ## Why
 

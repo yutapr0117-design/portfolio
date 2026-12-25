@@ -70,5 +70,32 @@
    "change.patch"
   ],
   "digest": "e0ea2b3d281c948139a8b7f372fbda84c4b4f51fed6d245921cdc9e3a148277b"
+ },
+ "CL17": {
+  "sets": 2550,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "d159f767fa78dd82c413efde7f4d00777fcdec532052f5dddd38bc9da350dfda"
+ },
+ "FACT17": {
+  "sets": 2042,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "b4baa7b434cb43adc6fc053de8cc78f618a48647d71a2a482c02d35bc98dd011"
+ },
+ "EVT17": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "47f54744e3253d2a2e5d7f64c6cfa7de58eb0de69de03985790a101f5baffcf7"
  }
 }
