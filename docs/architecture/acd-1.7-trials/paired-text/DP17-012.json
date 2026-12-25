@@ -1,0 +1,26 @@
+{
+  "id": "DP17-012",
+  "section": "4.2",
+  "title": "一度目と二度目の権利移転の後で申込みを追う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "It survives the Dedicator's death or dissolution or any transfer,"
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "It survives any transfer or the Dedicator's death or dissolution,"
+  },
+  "counterexample": "It survives one transfer or the Dedicator's death or dissolution,",
+  "clause_word_delta": -11,
+  "read_with": "7.2",
+  "scenario": "DからA、AからBへ連続して権利を移す。Rは二度目の移転後に初めて申込みを知る。",
+  "review": "any が移転の回数を限定していないか確認する。§7.2が各移転先を実際に拘束する程度とは切り分ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
