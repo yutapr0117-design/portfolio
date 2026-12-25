@@ -363,7 +363,7 @@ _OUTWARD470B = ("ACD-1.0.submission*.md", "REVIEWERS*.md", "ACD-1.*-CLAUSE-REFER
                 "QUESTIONS-FOR-PRACTITIONERS.md", "ADOPTING.md",  # 議題 42 の 72 の条件の数えで出た外向きの 2 冊 (2026-11-30)
                 # 議題 43 の最初の段 (5/0/0・2026-11-30): 面に入れても 470b・470c・506 が 0 件の 6 冊。against・errata の家族と jurisdictions は
                 #   470b の 9 件の直しと errata の 470c の例外の後に入れる (残りの段)
-                "ACD-1.0.comparison.md", "ACD-OSI-BOTTLENECKS*.md",  # register と分冊は glob (2026-12-16: 切り出すたびの足し忘れを無くす)
+                "ACD-1.0.comparison*.md", "ACD-OSI-BOTTLENECKS*.md",  # 比較と register の分冊は glob (2026-12-16: 切り出すたびの足し忘れを無くす)
                 "EXAMPLES.md",  # 議題 61 (2026-12-03): 1.4 の本文を架空の事実に当てる例 42 本。審査者に条の番号で読ませる外向きの冊
                 # 議題 43 の残りの段 (2026-11-30): errata・against の家族・jurisdictions・BOTTLENECKS-EXTERNAL。前提の直し (470b の 9 件・
                 #   against の 470c 5 件・errata:65 の案の語を backtick へ) と照合の側の 2 つの例外 (#4618) の後に入れた

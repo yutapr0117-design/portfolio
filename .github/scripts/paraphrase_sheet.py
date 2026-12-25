@@ -50,7 +50,7 @@ PUBLIC = ("LICENSE", "llms-full.txt", "llms.txt", "llms_well-known.txt", ".well-
 OWN_VERSION = {"docs/architecture/acd-license-rationale.md": "1.0",
                "LICENSES/ACD-1.0.clause-reference.md": "1.0", "LICENSES/ACD-1.0.review-responses.md": "1.0",
                "LICENSES/ACD-1.0.review-responses-clauses.md": "1.0", "LICENSES/ACD-1.0.review-responses-meta.md": "1.0",
-               "LICENSES/ACD-1.0.comparison.md": "both", "LICENSES/ACD-1.0.jurisdictions.md": "both",
+               "LICENSES/ACD-1.0.comparison.md": "both", "LICENSES/ACD-1.0.comparison-families.md": "both", "LICENSES/ACD-1.0.jurisdictions.md": "both",
                "LICENSES/ACD-1.0.against.md": "both", "LICENSES/ACD-1.0.against-2.md": "both"}
 
 
