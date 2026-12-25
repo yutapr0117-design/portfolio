@@ -7,6 +7,10 @@ from itertools import product
 import json
 import re
 import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
 
 
 def inputs(folder, number):
@@ -32,6 +36,12 @@ def replacements():
 
 
 def main():
+    try:
+        from check_qx17 import clauses
+    except ModuleNotFoundError as exc:
+        if exc.name != "check_qx17":
+            raise
+        sys.exit("Not assembled. Collect check_qx17.py from QX17-001 first.")
     cases = []
     for n in range(1, 101):
         page = inputs("paired-checks", n)
@@ -75,10 +85,4 @@ if __name__ == "__main__":
     if "-h" in sys.argv or "--help" in sys.argv:
         print(__doc__)
         sys.exit(0)
-    try:
-        from check_qx17 import HERE, ROOT, clauses
-    except ModuleNotFoundError as exc:
-        if exc.name != "check_qx17":
-            raise
-        sys.exit("Not assembled. Collect check_qx17.py from QX17-001 first.")
     main()
