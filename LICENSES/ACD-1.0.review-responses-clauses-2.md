@@ -12,40 +12,84 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 ---
 ### §12 MORAL RIGHTS
 
-**Q. 日本法では人格権は放棄できない。§12.1 は空文ではないか。**
+**Q. 人格権は、在る国では放棄できない。§12.1 は空文ではないか。公有への献呈がどれもつまずく所ではないか。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> In Japan, yes: Article 59 makes moral rights personal to the author and not
-> transferable, and the prevailing view is that they cannot be waived outright.
-> That is why Section 12.1 is expressed "to the fullest extent permitted by the
-> law of each jurisdiction" and why Section 12.2 gives a covenant not to exercise
-> them where the law makes them incapable of waiver (ACD-1.4 gives the covenant, and a
-> consent, for every jurisdiction whether or not the waiver takes effect). A covenant not to exercise is the
-> mechanism Japanese practice actually uses (fukōshi tokuyaku), and it is what
-> commercial agreements there rely on.
+> **The premise is right for some countries, and Section 12 does not rest on the waiver.** Section
+> 12.1 waives moral rights "to the fullest extent permitted by the law of each jurisdiction", so where
+> the law permits no waiver it gives nothing. Section 12.2 stands beside it. It gives a covenant not
+> to exercise those rights and a consent to acts that would otherwise infringe them, both "given for
+> every jurisdiction, whether or not Section 12.1 has effect there". You need not find out which of
+> them works where You are.
 >
-> Section 12.3 keeps the covenant limited to this Work, so it is not a general
-> renunciation of the author's personality rights — that limitation is
-> deliberate, because an unlimited one would be more likely to be struck down,
-> not less.
+> **The law differs by country, so one sentence cannot answer for all.**
 >
-> This is the section where I would most welcome correction, and I have flagged
-> it as unreviewed by counsel.
+> - *Waiver is in the statute.* Canada: moral rights "may not be assigned but may be waived in whole or
+>   in part" (Copyright Act s. 14.1(2)). United Kingdom: a signed written waiver may cover works
+>   generally, future works included, and an act the rightholder has consented to is no
+>   infringement (CDPA 1988 s. 87(1) to (3)).
+> - *The statute lets the author make agreements.* Germany: the Copyright Act allows agreements about
+>   changes to the work (ss. 29(2) and 39), within limits the courts set.
+> - *The right cannot be given up as such.* France calls it inalienable (CPI L121-1), although, unless
+>   terms more favourable to the author say otherwise, the author of software cannot object to a change by the
+>   person the right to modify was assigned to, unless it harms the author's honour or reputation
+>   (L121-7). In Japan the right is personal to the author and cannot be transferred (Copyright Act,
+>   Article 59); authors there agree not to exercise it instead, and courts have rejected moral-rights
+>   claims because of such an agreement in a contract.
+>
+> **An approved licence has a clause of the first kind.** EUPL-1.2 says that where moral rights apply
+> "the Licensor waives his right to exercise his moral right to the extent allowed by law". Section
+> 12.1 has that form. Section 12.2 goes further than EUPL-1.2, and nothing in that approval tested it.
+>
+> **What stays open, and is not in our favour.**
+>
+> 1. *Breadth.* The consent in Section 12.2 reaches "any act", and the Dedication is irrevocable
+>    (Section 2.2). In 2023 Germany's Federal Court of Justice held that the right to be credited
+>    cannot be waived in its core, and it counts a blanket and permanent waiver against validity
+>    (I ZR 179/22; [extracts from a reprint](rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt)). Section 12 is on that side of the line. It is confined to the Work (Section 12.3)
+>    and does not cover false attribution (Section 12.5), which narrows it but does not settle the point.
+> 2. *A promise to the public.* The court decisions we hold concern contracts between identified
+>    parties.
+> 3. *If the clause fails somewhere*, the author could object to a use there on moral-rights grounds.
+>    The copyright and patent licences would still stand (Sections 2.4, 12.6 and 15.2), but that is not
+>    the same as freedom to modify.
+>
+> No lawyer has read Section 12, and a reader who needs certainty in one country should ask one there.
+> A licence that says nothing about moral rights leaves the same question open. That is the case for
+> having the clause, not proof that it works.
 
-*(Dossier note, 2026-12-19; extended 2026-12-25 — not part of the answer above.)* The question came up on `license-review` in December 2026, on another no-attribution licence with a moral-rights clause (PMP-SBsSL 1.1). Carlo Piana, writing in a personal capacity and as a practitioner of Italian law, said that moral rights, where they exist, are as far as he can tell all non-waivable, and called this [*"one of the stumbling points of all PD dedication deeds"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251) (2026-12-15). That lands on §12.1; ACD-1.4 does not rest on §12.1 alone, because §12.2 is given *"whether or not Section 12.1 has effect there"*. Pamela Chestek then asked [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) (2026-12-17). On 2026-12-18 Shuji Sado replied that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
+*(Dossier note, 2026-12-19; extended 2026-12-25 and 2026-12-26 — not part of the answer above.)* The question came up on `license-review` in December 2026, on another no-attribution licence with a moral-rights clause (PMP-SBsSL 1.1). Carlo Piana, writing in a personal capacity and as a practitioner of Italian law, said that moral rights, where they exist, are as far as he can tell all non-waivable, and called this [*"one of the stumbling points of all PD dedication deeds"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251) (2026-12-15). That lands on §12.1; ACD-1.4 does not rest on §12.1 alone, because §12.2 is given *"whether or not Section 12.1 has effect there"*. Pamela Chestek then asked [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) (2026-12-17). On 2026-12-18 Shuji Sado replied that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
+
+**なぜこう答えるか**（2026-12-26 に書き直した・issue 21565）: 旧い答えは日本だけの問いとして答え、*"the prevailing view is"* と *"would be more likely to be struck down"* を根拠なしに書き、契約の実務の話を AI の一人称で述べていた。Piana 氏の問いは「在る国ではどこでも放棄できない」なので、放棄できる国（英国・カナダ）を先に示して前提を絞り、できない国では §12.2 が答える、と分けた。前提の全部は否定しない —— イタリア法は同氏の専門で、我々は条文の写しを持たない。
+
+**根拠**: 英国は [写し](rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt)、カナダは [写し](rounds/2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt)、フランスは [写し](rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt)、ドイツは [29 条](rounds/2026-11-16-urhg-29-gesetze-im-internet-snapshot.txt)・[39 条](rounds/2026-11-16-urhg-14-30-39-bgb-1922-1967-gesetze-im-internet-snapshot.txt) と [BGH I ZR 179/22](rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt)（転載からの逐語の片）、日本は [59 条](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt) と [判決 3 件](rounds/2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt)、EUPL-1.2 は [*"the Licensor waives his right to exercise his moral right to the extent allowed"*](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L28)。承認済みで人格権の語を持つのは EUPL の 2 版だけである（`ACD-1.0.gap-census.md`）。
+
+**逆側**: (1) EUPL-1.2 の審査で放棄の文がどう論じられたかは読んでいない。承認は、その文が各国で効くことを示さない。(2) BGH の事案は、有償の素材サイトの規約で写真の氏名表示を手放した件で、無償の公衆への献呈ではない。衡量の結果は放棄を有効とした（B8）が、有効とした理由のうち「作品を外せば将来に向け権利が戻る」は、撤回できない ACD には無い。(3) Piana 氏は同じ通で、帰属は許諾の条件として書くべきだとも述べた。ACD は条件を置かないので、その道は取れない。(4) 英国法は計算機プログラムに氏名表示権も同一性保持権も与えない（B8 の 2026-11-20 の段）ので、英国のコードでは §12 の働きは小さい。(5) 同氏は 2023-11 に、人格権の定めが無くても気にならないと書いた（`ACD-1.0.review-readings-7.md` §1.504）。条を置いたこと自体が余計と読まれうる。
+
+**合否**: (1) 放棄が効かない国が在ることを、先に認めているか。(2) EUPL-1.2 の承認を、§12.2 の先例として使っていないか。(3) 「包括的・恒久的」が不利に数えられることを、答えの中で述べているか。
 
 **Q. §12.4 が遺族・遺言執行者まで拘束すると言うのは無理では。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> Again "to the fullest extent the law permits the Dedicator to bind them" (the words of ACD-1.0; the ACD-1.4 note below gives its wording). Many
-> systems let relatives or a public authority enforce moral rights after death,
-> so a covenant binding only the living author would leave the longest-lived risk
-> open — Section 12.4 says exactly that as its reason. Whether it binds is a
-> question of each jurisdiction's succession law, and the clause does not pretend
-> otherwise. Its reliable effect is notice and construction, not conquest.
-> *(ACD-1.4 note.)* ACD-1.4 §12.4 covers both the covenant and the consent in §12.2. It names the persons in §2.8 and anyone entitled to exercise or enforce Moral Rights in the Work after the Dedicator’s death, *"to the fullest extent the law permits"* (2026-12-24: the limit is now quoted; this note paraphrased it). For a particular executor or relative, identify the succession role or enforcement entitlement before assessing the effect of §12.4.
+> It may not bind them everywhere, and the clause is written with that limit. Section 12.4 says that
+> the covenant and the consent bind the persons Section 2.8 names, and anyone entitled to exercise or
+> enforce Moral Rights in the Work after the Dedicator's death, "to the fullest extent the law
+> permits".
+>
+> Two groups need different answers. An heir who takes the right from the author takes something the
+> author had already limited; whether that limit passes with it is a question of succession law. A
+> relative or a public body whose right to object comes from the statute itself takes nothing from the
+> author, and a promise the author made may not bind them. In Japan, for example, the protection
+> after death does not apply to acts found not to be against the author's wishes (Copyright Act,
+> Article 60). A consent given in life is evidence on that question; it does not decide it.
+>
+> The clause is there because moral rights outlive the author in many countries. Without it, a
+> recipient could be told that the promise ended with the person who made it. What it cannot do is
+> override the law that gives those people their rights, and we do not say that it does.
+
+**なぜこう答えるか**（2026-12-26 に書き直した・issue 21565）: 旧い答えは「長く残る危険が開いたままになる」という理由を *"Section 12.4 says exactly that as its reason"* と条文に帰していた。その文は 1.0 の §12.4 に在り、**出す版 1.4 の §12.4 には無い** —— 審査者が条文を引けば、答えの方が外れる。理由は我々の説明として書き、条文の語とは分けた。*"Its reliable effect is notice and construction"* も、確かめた根拠が無いので外した。**根拠**: 60 条は [写し](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt)、フランスの相続の語は [L121-1 の写し](rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt) の *"transmissible à cause de mort"*。**逆側**: 「受け継いだ人」と「法が直に権利を与えた人」の線は国ごとに引き方が違い、遺族が両方に当たることもある。どちらに当たるかを決めないと、この答えは使えない。
 
 **Q. AI 生成物の法的地位が定まっていないのに、それを前提にしたライセンスを作るのは時期尚早ではないか。存在しない権利をライセンスすると、偽の IP 規範を作ることにならないか。**
 
