@@ -1,0 +1,26 @@
+{
+  "id": "DP17-093",
+  "section": "10.1",
+  "title": "不許諾の通知で名前に関する権利を落とさない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      540,
+      558
+    ],
+    "phrase": "Trademarks, other rights in names, and rights of privacy,"
+  },
+  "trial": {
+    "lines": [
+      497,
+      512
+    ],
+    "phrase": "No trademark or other name, privacy,"
+  },
+  "counterexample": "No trademark or other branding, privacy,",
+  "clause_word_delta": -14,
+  "read_with": "6.2",
+  "scenario": "商標として使用していない個人名を含むプログラムを配布する。次に同じ名を商標としても使う。",
+  "review": "名前の権利がブランド用途に限られたように見えないかを§6.2と照合する。名称権を与えないことと真実の説明は両立する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
