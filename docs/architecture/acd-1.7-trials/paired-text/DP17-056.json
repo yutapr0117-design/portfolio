@@ -1,0 +1,26 @@
+{
+  "id": "DP17-056",
+  "section": "5.2",
+  "title": "許可を意図した利用を技術的措置の条から落とさない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      340,
+      352
+    ],
+    "phrase": "for the purpose of any use that this Dedication permits or purports to permit."
+  },
+  "trial": {
+    "lines": [
+      300,
+      312
+    ],
+    "phrase": "for the purpose of any use this Dedication permits or purports to permit."
+  },
+  "counterexample": "for the purpose of any use this Dedication permits and purports to permit.",
+  "clause_word_delta": -12,
+  "read_with": "6.1",
+  "scenario": "Dの付した措置について、本文が許可を意図するが別の理由で許諾が効かない場面を加える。",
+  "review": "目的の条件を読む際、現に許可されたものだけに狭めない。第三者の許可まで得られたとはしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
