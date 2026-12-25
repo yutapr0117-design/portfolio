@@ -1,0 +1,26 @@
+{
+  "id": "DP17-039",
+  "section": "1.6",
+  "title": "後から取得した国外の権利を落とさない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      84,
+      92
+    ],
+    "phrase": "may later hold anywhere in the world,"
+  },
+  "trial": {
+    "lines": [
+      50,
+      58
+    ],
+    "phrase": "may later hold anywhere,"
+  },
+  "counterexample": "may later hold domestically,",
+  "clause_word_delta": -5,
+  "read_with": "2.4",
+  "scenario": "Dが適用後に自国と外国で同じ作品の権利を別々に取得する。比較するのは取得地だけとする。",
+  "review": "地理的な限定が定義に紛れ込んでいないか。許諾が世界的でも定義から外れた権利までは拾えないため、先に定義を読む。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
