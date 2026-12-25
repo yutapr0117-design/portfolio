@@ -1,0 +1,26 @@
+{
+  "id": "DP17-082",
+  "section": "7.6",
+  "title": "非公開の名義と既に公表した名義を別々に扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      481,
+      485
+    ],
+    "phrase": "make public an identity that the Dedicator has not already made public."
+  },
+  "trial": {
+    "lines": [
+      438,
+      442
+    ],
+    "phrase": "disclose publicly any identity the Dedicator has not already disclosed publicly."
+  },
+  "counterexample": "disclose publicly one identity the Dedicator has not already disclosed publicly.",
+  "clause_word_delta": -1,
+  "read_with": "10.1",
+  "scenario": "Dは筆名を公表したが本名と別の筆名を伏せている。登録に必要な文書に二つの非公開名義を求められた。",
+  "review": "非公開の各名義を個別に扱うか。一つを伏せれば他を開示する義務が生じる読みを避け、登録が必ず可能とは書かない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
