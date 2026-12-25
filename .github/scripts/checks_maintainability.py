@@ -93,6 +93,9 @@ Check inventory (kept in sync with the `# \u2500\u2500 N.` sections in run() bel
        checks_* / _lib_* / mutation_samples* は外す —— consistency から import される module か mutation のデータで、
        CLI として渡される引数を持たない (`__main__` を持つものも自己検査用)。
        導入時の走査で誤検出 0 件 (13 file がガードを持ち、違反 0)。(BLOCKING)
+       **456c** (2026-12-25・ADVISORY): 同じ名の関数・class を file の直下で 2 度定義しない。前の方は後の方に上書きされて呼ばれず、読む人が
+       前の方を直しても効かない。358 file で 3 つ在った（checks_license_entry の message_version_claims と、その自己検査・prepare_version_freeze の
+       freeze_date）—— どれも、直した版を足して旧い版を消し忘れた形。死んだ freeze_date は、どの検査でも回らない唯一の実行例を持っていた。 (ADVISORY)
        456 / 456b の走査は 2026-12-22 から追跡されたすべての *.py（.github/scripts の外の道具 —— docs/architecture/acd-1.7-trials/
        の Codex の check_boundaries.py が最初の 1 本 —— も入る。広げた日に外の .py は main に 0 本）。
 """
@@ -225,6 +228,19 @@ def list_binding_selftest_failures_385():
         if kinds != sorted(expected):
             failures.append(f"Check 385 scope control {label}: {findings}, expected {expected}")
     return failures
+
+
+def duplicate_defs_456c(src: str) -> list[str]:
+    """file の直下で 2 度以上定義した関数・class の名。文字列の中の字は、候補が出たときだけ構文木で確かめて外す。"""
+    import ast
+    names = re.findall(r"^(?:async def|def|class)\s+(\w+)", src, re.M)
+    if len(names) == len(set(names)):
+        return []
+    try:
+        real = [n.name for n in ast.parse(src).body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))]
+    except SyntaxError:
+        return []  # 構文は別の層 (lint) が見る
+    return sorted({n for n in real if real.count(n) > 1})
 
 
 def run(ctx):
@@ -628,11 +644,13 @@ def run(ctx):
                            and isinstance(_n.value, _ast456b.Constant) and _n.value.value is False for _n in _ast456b.walk(_t))
             return _uses_argparse and not _no_help
 
+        _twice456c = []
         for _rel456 in (ln for ln in _ls456.stdout.split("\0") if ln.endswith(".py")):
             _p456 = ROOT / _rel456
             if not _p456.is_file():
                 continue
             _src456 = _p456.read_text(encoding="utf-8", errors="replace")
+            _twice456c += [f"{_rel456}: {_n}" for _n in duplicate_defs_456c(_src456)]
             _m456 = re.search(r'^if __name__ == ["\']__main__["\']:', _src456, re.M)
             if not _m456:
                 continue
@@ -662,6 +680,16 @@ def run(ctx):
              " (議題 46・#4743 の 25 本の形)" if _help456b else
              "Check 456b: __main__ を持つ道具が 1 本も見つからない —— 走査の対象が変わった (黙って緑にしない)"),
             blocking=True,
+        )
+        # 456c (2026-12-25・ADVISORY): 同じ名の関数を file の直下で 2 度定義しない (docstring の 456c)。自己対照を同じ枝で回す
+        _ctl456c = (duplicate_defs_456c("def a():\n    pass\n\n\ndef b():\n    pass\n\n\ndef a():\n    return 1\n") == ["a"]
+                    and duplicate_defs_456c('X = """\ndef a():\ndef a():\n"""\n\n\ndef a():\n    pass\n') == [])
+        check(
+            _ctl456c and not _twice456c,
+            "Check 456c: 同じ名の関数・class を file の直下で 2 度定義した Python の file が無い (前の方は上書きされて死ぬ)",
+            (f"Check 456c (ADVISORY): 同じ名を 2 度定義している: {_twice456c[:4]} —— 前の方は後の方に上書きされて呼ばれない。読む人が前の方を"
+             "直しても効かず、実行例も回らない。新しい方だけを残す" if _ctl456c else "Check 456c (ADVISORY): 自己対照が通らない —— duplicate_defs_456c を直せ"),
+            blocking=False,
         )
     except (OSError, _sp456.CalledProcessError) as _e456:
         check(False, "", f"Check 456: 走査に失敗 ({_e456}) — __main__ ガード位置の検査を skip" + " —— 道具が落ちた。例外の元を直す (黙って skip しない・議題 45)", blocking=True)
