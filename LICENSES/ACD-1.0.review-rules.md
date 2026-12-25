@@ -47,7 +47,7 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 
 1. *"**Approval of a license with the same or similar terms in the past does not bind the OSI**
    to approval of a newly submitted license."* ——**§1.69 で見つけた「MIT-CMU は *redundant* と
-   名指しされて承認された」を、そのままは押せない。** 重複が障害でないことは示すが、
+   名指しされて承認された」を、そのままは押せない。** 重複していても承認された例が在ることは示すが〔2026-12-25 訂正: 「障害でない」とは言えない —— 委員会は 2024-11 に *"redundant and rejected as such"* とも書いた・`board-decisions.md` §8.10〕、
    **過去の承認は次の承認を拘束しない**と明文で述べられている。
 2. *"Members of the license-review list are highly skilled … **Their consensus that a license does
    not ensure software freedom may, in some cases, be the justification for rejecting a license
