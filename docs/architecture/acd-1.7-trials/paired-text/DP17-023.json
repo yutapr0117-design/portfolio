@@ -1,0 +1,26 @@
+{
+  "id": "DP17-023",
+  "section": "2.5",
+  "title": "先行契約の成立時と履行時を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      222,
+      261
+    ],
+    "phrase": "a contract that the Dedicator made before applying this Dedication"
+  },
+  "trial": {
+    "lines": [
+      185,
+      224
+    ],
+    "phrase": "a contract the Dedicator made before applying this Dedication"
+  },
+  "counterexample": "a contract the Dedicator made after applying this Dedication",
+  "clause_word_delta": -5,
+  "read_with": "1.7",
+  "scenario": "Dが所有せず行使できる特許について、所有者を補助する契約を適用の前日または翌日に締結する。履行は同じ日とする。",
+  "review": "例外を判定する日付は契約を結んだ時点か。適用時の契約内容の固定も読み、後日の新契約を混ぜない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
