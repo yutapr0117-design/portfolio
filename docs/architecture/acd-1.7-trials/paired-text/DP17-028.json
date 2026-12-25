@@ -1,0 +1,26 @@
+{
+  "id": "DP17-028",
+  "section": "3.1",
+  "title": "第三者が追加した機械可読の留保信号を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      282,
+      289
+    ],
+    "phrase": "associated with the Work, whoever placed it there,"
+  },
+  "trial": {
+    "lines": [
+      245,
+      251
+    ],
+    "phrase": "associated with the Work, whoever placed it,"
+  },
+  "counterexample": "associated with the Work, wherever placed it,",
+  "clause_word_delta": -4,
+  "read_with": "6.1",
+  "scenario": "同じ信号が同じ場所にあり、設定したのがDか配信事業者かだけが違う。",
+  "review": "信号の位置と発信者を分け、発信者の違いによって本文の読み方が変わらないかを見る。他人の権利を消す結論は出さない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
