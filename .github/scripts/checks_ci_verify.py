@@ -28,6 +28,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        coupling) / Check 345 (verify-chain completeness) for the
        CI-invokes-the-guard axis. (BLOCKING)
 
+       job に付けてよい条件は 1 つだけ: 外の AI の個別の PR (head が codex/ か acd17/) を飛ばす式 (議題 172・2026-12-25)。
   437. install の step timeout が単一ソースから引かれ、mirror doc とも一致する: the behavior
        gate's install step has a `timeout-minutes`, and the failure-attribution step tells the
        reader how many minutes it waited. On 2026-08-20 the attribution message still said
@@ -131,6 +132,12 @@ def _verify_chain_is_blocking345(command):
 
 
 
+# 346 が通す、ただ 1 つの job の条件 (議題 172・2026-12-25): merge しない外の AI の個別の PR (codex/・acd17/) だけを飛ばす。
+#   main への push と、ほかの全部の branch の PR では回る。飛ばした job は GitHub の画面で成功と同じに見えるので、字のまま照らす
+SKIP_INDIVIDUAL346 = ("${{ github.event_name != 'pull_request' || !(startsWith(github.head_ref, 'codex/')"
+                      " || startsWith(github.head_ref, 'acd17/')) }}")
+
+
 def _workflow_executes_guard346(source):
     """Do not treat text in YAML metadata, echo, skipped steps, or masked commands as execution."""
     try:
@@ -143,7 +150,8 @@ def _workflow_executes_guard346(source):
     if not isinstance(workflow, dict) or not isinstance(workflow.get("jobs"), dict):
         return False
     for job in workflow["jobs"].values():
-        if not isinstance(job, dict) or "if" in job or job.get("continue-on-error") not in (None, False):
+        if (not isinstance(job, dict) or job.get("if", SKIP_INDIVIDUAL346) != SKIP_INDIVIDUAL346
+                or job.get("continue-on-error") not in (None, False)):
             continue
         for step in job.get("steps", []):
             if not isinstance(step, dict) or "if" in step or step.get("continue-on-error") not in (None, False):
@@ -256,6 +264,11 @@ def run(ctx):
             ("comment", _good346.replace("run: python3", "run: echo done # python3"), False),
             ("conditional step", _good346.replace("run: python3", "if: false\n        run: python3"), False),
             ("conditional job", _good346.replace("    steps:", "    if: false\n    steps:"), False),
+            ("skip individual AI PRs only", _good346.replace("    steps:", f"    if: {SKIP_INDIVIDUAL346}\n    steps:"), True),
+            ("one more prefix", _good346.replace("    steps:", "    if: " + SKIP_INDIVIDUAL346.replace(
+                "'acd17/')", "'acd17/') || startsWith(github.head_ref, 'b4c/')") + "\n    steps:"), False),
+            ("push also skipped", _good346.replace("    steps:", "    if: " + SKIP_INDIVIDUAL346.replace(
+                "github.event_name != 'pull_request' || ", "") + "\n    steps:"), False),
             ("continue on error", _good346.replace("run: python3", "continue-on-error: true\n        run: python3"), False),
             ("OR true", _good346.replace("consistency.py\n", "consistency.py || true\n"), False),
             ("semicolon", _good346.replace("consistency.py\n", "consistency.py; exit 0\n"), False),
@@ -271,8 +284,8 @@ def run(ctx):
         check(
             _invokes346,
             "Check 346: architecture-validation.yml が check_repository_consistency.py を実行",
-            "Check 346: architecture-validation.yml に consistency guard の invocation "
-            "(`python3 .github/scripts/check_repository_consistency.py` の run: step) が無い — "
+            "Check 346: architecture-validation.yml に consistency guard の無条件の invocation "
+            "(`python3 .github/scripts/check_repository_consistency.py` の run: step。job の if は SKIP_INDIVIDUAL346 の字だけ) が無い — "
             "全 consistency Check が silent に無効化される ultimate vacuous-gate。invocation を復元せよ",
             blocking=True,
         )
