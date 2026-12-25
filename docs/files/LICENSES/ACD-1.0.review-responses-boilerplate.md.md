@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-25
 last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
@@ -26,6 +26,7 @@ ACD-1.0 想定問答の**第 2 層** —— **Q22〜Q33**。条項別分冊（�
 
 ## Constraints
 
+- Q23 は、§15.6 が §13・§14（Dedicator を守る条）では Dedicator に有利に働くことを認める。「起草者は保護規則から逃げていない」と本文全体について言い切らない（2026-12-25）。
 - Q23 の比較では、起草者不利の解釈と、受領者不利の許諾の狭い解釈を別の準則として読む。MPL 1.1 §11 / MPL 2.0 §9 の先例は前者についてのもので、ACD-1.4 §15.6 の両方を外す構成全体の先例にはしない。
 
 - Q24 は 1.4 §2.2 末文を説明する。与えたものを沈黙・遅延・不行使で復活・留保・縮小させない規則であり、Dedicator の権利を放棄の推認から守る規則とは説明しない。1.0 §15.5 の語との違い、第三者の権利と承継人の拘束の別判定も本文へ結ぶ（2026-12-01 訂正）。
