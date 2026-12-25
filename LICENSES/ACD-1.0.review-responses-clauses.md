@@ -348,7 +348,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > **Where this sits among what reviewers have refused.** Josh Berkus wrote in 2019 that a patent
 > grant [*"cannot include carte blanche grants to any patent"*](rounds/2019-04-license-review-cal-approval-observed-37of61.txt#L744-L746) *"affecting the software regardless of modifications"*. In 2025 Pamela
-> Chestek refused the opposite, wording that [*"withholds the patent license the moment a change is made"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L120-L124).
+> Chestek refused the opposite, wording that [*"withholds the patent license the moment a change is made"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L120-L124) (her message of 2025-09-19, quoted in McCoy Smith's reply of 2025-09-22, which is the copy we hold).
 > Section 8.4 does neither: it follows a feature to its source. That is our reading. Neither was
 > writing about models or about ACD, and we have found no one close to a decision who supported
 > a patent grant reaching a model or its output (`ACD-1.0.against-2.md` #305).
