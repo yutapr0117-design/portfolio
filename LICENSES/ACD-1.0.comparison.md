@@ -812,35 +812,55 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 
 **これは最も鋭い代替案**であり、Q13（CC0 + Apache-2.0）とは別に扱う価値がある。
 
-> **English:** This is the strongest alternative I have been offered, and it is not obviously
-> wrong. CC0 gives away copyright; a separate patent pledge — a defensive-patent arrangement,
-> a membership in a patent non-aggression community, or a unilateral written pledge — could
-> in principle supply what CC0 Section 4(a) withholds.
+> **English (ACD-1.4):** This is the strongest alternative recorded in this directory, and it can
+> work. The idea is not ours. On `license-discuss` in October 2026 Rob Landley told another
+> submitter to leave 0BSD alone and add a separate patent grant (`against.md` #276), and people on
+> the lists have raised a public-domain text or CC0 with a patent promise since 2012
+> ([REVIEWERS-RECORD.md](REVIEWERS-RECORD.md), "A dedication with a patent promise"). None of
+> those messages is about ACD.
 >
-> Three structural differences made me not take that route.
+> **What it can give.** CC0 Section 4(a) leaves patents out
+> ([text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)), but it does not forbid
+> a separate promise. A promise written with no condition and no way to end it, reaching models
+> and outputs as well as the work, could give a recipient much the same permissions as ACD-1.4
+> Sections 4 and 8. The two texts can be shipped together. Being two documents does not by itself
+> defeat the pair.
 >
-> 1. **Two instruments, and the user must find both.** If a downstream copy carries only CC0, a separately published pledge can be hard to identify. An adopter could distribute both texts together. ACD puts the grants in one instrument —
->    Section 8 is in the same file as Section 3, and Section 16.2 makes the identifier alone
->    sufficient notice for both — although §10.2 allows a recipient to redistribute the Work
->    without its notice or licence file.
-> 2. **The pledge's own terms are separate.** Scope, duration, revocability, and who may rely
->    on it are decided by the pledge, not by the licence, and they differ between arrangements.
->    A user evaluating risk has to read and reconcile two documents written by different
->    people for different purposes.
-> 3. **CC0 withholds patents, and whether a pledge reaches models and outputs depends on the
->    pledge.** CC0 Section 4(a) leaves the affirmer's patent rights untouched
->    ([text](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)). Section 8.4 exists because Covered Rights exclude
->    patents (Section 1.5), so a copyright-side permission for computational use leaves a
->    patent-shaped hole over models, weights and outputs. A general patent pledge aimed at
->    software implementations does not obviously close that hole, and I did not want to rely
->    on it doing so by implication.
+> **What it does not give.**
 >
-> If someone shows me a pledge that travels with the work, is unconditional, and reaches
-> outputs, then CC0 plus that pledge would do what this does, and I would use it.
+> 1. **An approved licence.** CC0 is not OSI-approved: Creative Commons withdrew it from review in
+>    2012 (§1.4 above). Someone who needs an approved licence would have to start from 0BSD, MIT-0
+>    or the Unlicense instead. Even then, Henrik Ingo wrote of an approved licence with terms added
+>    in a separate file that it *"results in a combination which as a whole is not OSI approved open
+>    source license"*, and that adding them is *"only ok if the intent is to submit the new whole as
+>    a new license for OSI certification"* (2016-12-06, his own view, not an OSI decision).
+> 2. **One text to review.** The promise has its own list of patents, acts, beneficiaries, ending
+>    and successors, and each promise has to be read for them.
+>    [Google's Open Patent Non-Assertion Pledge](https://www.google.com/patents/opnpledge/pledge/),
+>    for example, limits the patents and the acts it covers and can be ended defensively
+>    ([gap measurements](ACD-1.0.gap-measurements.md) §1.136, R2). It is one example, not a survey.
+>    ACD-1.4 states these points in Sections 8.1, 8.2, 8.4, 8.5 and 2.8, in the same document as
+>    the dedication and the copyright licence.
+>
+> Richard Fontana, writing from opensource.org, said of explicit patent language that the US
+> government might standardise on for use with CC0: *"I would welcome OSI review of that."*
+> (2016-12-13). ACD asks for a review of that general shape, a dedication with a patent grant in one
+> text. He was not speaking of ACD, or of a grant that reaches models and outputs.
+>
+> **What still stands against ACD here.** The effect can be had without ACD. What ACD adds is one
+> text that can be reviewed once, not a legal result that is otherwise out of reach. Fontana also
+> recorded that separate patent grants beside approved licences had been used by some companies
+> *"without significant controversy"* (2016-12-01). ACD does not make its patent grant travel
+> visibly either, because Section 10.2 lets a recipient pass the Work on without the notice or the
+> text. Whether a later owner of a patent is bound is a question for a separate promise and for
+> Section 2.8 alike, which binds successors only *"to the fullest extent the law permits"*. For
+> someone content with two documents, an approved licence with no conditions and a promise of that
+> width is a sound choice. Whether one text is worth another licence is for the committee to judge.
 
-**なぜこう答えるか**: **「二文書に分かれること」が構造的な差**であり、優劣の主張ではない。
-最後の一文は Q1 と同じ姿勢（**既存で埋まるなら使う**）を、この代替案に対しても具体的な条件
-つきで述べている。
+**⚠ 2026-12-25 に英語の答えを書き直した。** 旧文は次の 4 点で、手元の記録と食い違っていた。(1) **CC0 自身が OSI の承認を受けていないこと**を、この答えは書いていなかった（同じ冊の §1・§1.4 には在る）。承認済みのライセンスが要る人には、CC0 と誓約の組は出発点にならない。(2) *"the strongest alternative I have been offered"* と書いていたが、ACD にこの案を出した人の記録は無い。記録に在るのは、別の提出への発言と、CC0 をめぐる一般の議論である。(3) 差を「二文書に分かれること」に置いていたが、B10 の H1-f は、二文書だから効かないとは言えないと既に書いている。立つのは、審査の単位が 1 本の本文かどうかである（`SUBMISSION-MATERIALS-OBJECTIONS.md` の H1-f の行・`gap-measurements.md` §1.133・§1.160）。(4) 「そういう誓約が在れば自分は使う」と、AI が書いた一人称でオーナーの意思を約束していた。旧文は git の履歴に在る。
+
+**なぜこう答えるか**: 効果の差を主張すると、「0BSD に誓約を足せばよい」の一言で崩れる（`against-2.md` #276 の (e)）。**効果は別の道でも出せると先に認め、残る差を「審査を受けた 1 本の本文かどうか」に絞る**と、相手が原文で確かめられる形になる。
+**逆側**: 差は細くなる。Ingo 氏の文は条件を足した React の特許の文についての個人の見解で、条件の無い誓約を横に置く形まで否定したとは限らない。Fontana 氏が問題なく使われてきたと観察した道は、承認済みのライセンスだけを見れば OSI の承認のまま残る。1 本であることに新しいライセンス 1 つ分の値打ちが在るかは、この答えでは決まらない。
 
 ---
 
