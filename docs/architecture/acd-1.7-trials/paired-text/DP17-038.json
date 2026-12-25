@@ -1,0 +1,26 @@
+{
+  "id": "DP17-038",
+  "section": "1.5",
+  "title": "譲渡不能な人格権を定義上の対象に残す",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      78,
+      82
+    ],
+    "phrase": "Moral Rights include a right the law declares inalienable."
+  },
+  "trial": {
+    "lines": [
+      44,
+      48
+    ],
+    "phrase": "Moral Rights include rights the law declares inalienable."
+  },
+  "counterexample": "Moral Rights exclude rights the law declares inalienable.",
+  "clause_word_delta": -2,
+  "read_with": "2.6",
+  "scenario": "同種の権利が法域Xでは譲渡可能、法域Yでは譲渡不能と仮定する。",
+  "review": "Yでの譲渡不能を定義からの除外と読まない。放棄に限界がある場合も同意と不行使の文を個別に読む。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
