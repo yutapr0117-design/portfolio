@@ -1,0 +1,26 @@
+{
+  "id": "DP17-001",
+  "section": "2.1",
+  "title": "持分の移転先を共有者と単なる許諾先で読み分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      157,
+      169
+    ],
+    "phrase": "if surrender would pass that share to another holder"
+  },
+  "trial": {
+    "lines": [
+      122,
+      133
+    ],
+    "phrase": "if surrender would pass it to another co-owner"
+  },
+  "counterexample": "if surrender would pass it to another licensee",
+  "clause_word_delta": -5,
+  "read_with": "2.7",
+  "scenario": "A・Bが共有し、Cは許諾を受けただけとする。放棄でAの持分がBに移る場合とCに移る場合を比べる。",
+  "review": "LH-140の検討では移転先が共有者のときだけ例外が働くかを確認する。旧文の holder に広い読みがあれば、今回の変更を単なる短縮に数えない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
