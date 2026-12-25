@@ -65,3 +65,4 @@ Check **468**（草案が NOT IN FORCE / NOT SUBMITTED / NOT APPLIED を述べ�
 - 2026-12-25（機械層）: Check 468ap（ADVISORY）の呼び出しと docstring の項を足した（本体は `_lib_draft_advisory_checks.run_named_sections`）。
 - 2026-12-25（機械層・本文の注文・議題 173）: **Check 468b** の本体を `_lib_draft_quotes.py` へ出し、一覧の題が出す版を名乗るときは、その版の字の引用を凍結した本文に当てる。
 - 2026-12-25（機械層・議題 173）: **468ae** が「every item of the list for ACD-N.M」の言い回しを読み、凍結した版の一覧の付録で照らす（1.7 の FROM-1.0 で、照らさなくなっていた）。**468aq**（ADVISORY）の呼び出しを足した。
+- 2026-12-25（機械層・本文の頼み）: 条ごとに書き直した 1.0 からの差の冊には **468ae** を当てない（468aq が条の漏れで照らす）。

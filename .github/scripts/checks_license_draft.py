@@ -97,7 +97,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        名指されないまま「every item」と言っていた（2026-12-08・本文の見つけ・統合の提案）。 (BLOCKING)
        CHANGES が在るのに FROM-1.0 が無いか「every item」と言わないときは ADVISORY で言う（2026-12-22・本文と統合: 1.7 を開いた日から
        本文が採用の後に FROM-1.0 を書くまで、照らす相手が無いまま黙っていた）。1.7 からは「every item of the list for ACD-1.6」と言うので、
-       凍結した版の一覧の付録（ACD-1.6-CHANGELIST-APPENDIX.md）の項で照らす（2026-12-25・議題 173 の形）。
+       凍結した版の一覧の付録（ACD-1.6-CHANGELIST-APPENDIX.md）の項で照らす（2026-12-25・議題 173 の形）。条ごとに書き直した冊
+       （項の頭が `[ACD-1.0 Section …]`）には当てず、468aq が条の漏れで照らす。
        **468af は、互いを例外として名指す 2 つの条（例外の輪）が無いことを見る** —— 10.4 に *other than as Section 10.2 states* を足すと、
        10.2 の *Except as to a statement that Section 10.4 describes* と輪になり、どちらの例外が先に効くかを本文が決めない（2026-12-10・
        議題 108 の T192 (a′) にドシエが当てた反例）。型は scan_draft_ambiguity.exception_cycles。2026-12-10 に例外の語から条の名指しまでの
@@ -415,7 +416,7 @@ def run(ctx):
                      if _ids468ae else f"Check 468ae: {_ch468ae.name} の項が 1 つも読めない（項の書き方を変えたなら正規表現を直す）"),
                     blocking=True,
                 )
-            else:
+            elif "[ACD-1.0 Section" not in _ft468ae:  # 条ごとの形 (議題 173・1.7 から) の冊は、項の番号でなく条の漏れで照らす = 468aq
                 check(False, "", f"Check 468ae: {_f10468ae.name} は {_ch468ae.name} の「every item」を覆うと言わない —— 照らさない（宣言の文を変えたなら正規表現を直す）", blocking=False)
         elif _ch468ae.exists():  # 段 6b で添える 1.0 からの差の一覧が作業場の版にまだ無い (本文が採用の後に書く・議題 78・80 の型)
             check(False, "", f"Check 468ae: {_ch468ae.name} は在るが {_f10468ae.name} が無い —— 採用で足した項を 1.0 からの差の一覧で照らせない（段 6b で添える冊）", blocking=False)

@@ -568,29 +568,6 @@ MUTATIONS_ARCHIVE8 = [
     "check": CHECK,
 },
     {
-    "name": "Check 468ae: 1.0 からの差の一覧から項 1.6-55 の名指しを外す —— 「every item of the list for ACD-1.6」と言いながら、凍結した一覧の 1 項を"
-            "名指さない形へ (2026-12-08 の型・2026-12-25 に 1.7 の一覧で足し直した)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "Dedicator controls it (item 1.6-55).",
-    "replace": "Dedicator controls it (item 1.6-5).",
-    "check": CHECK,
-},
-    {
-    "name": "Check 468ae: 1.0 からの差の一覧から項 1.5-36 の名指しを外す —— 付録の中で 1.5 の家族の項が 1.6 の家族と別の塊に在っても、項の集合に"
-            "入っているかを見る (2026-12-09 の型・2026-12-25 に足し直した)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "(items 1.5-36 and 1.6-8)",
-    "replace": "(item 1.6-8)",
-    "check": CHECK,
-},
-    {
-    "name": "Check 468ae: (逆向き) 1.0 からの差の一覧に、凍結した一覧に無い番号 1.6-999 の名指しを足す (2026-12-08 の型・2026-12-25 に足し直した)",
-    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": "Dedicator controls it (item 1.6-55).",
-    "replace": "Dedicator controls it (item 1.6-55, 1.6-999).",
-    "check": CHECK,
-},
-    {
     "name": "Check 468: 変更の一覧の案内の行が無い冊を名指す —— merge_from_lists は案内の行を残すだけなので、冊の名を打ち間違えると直前の版からの"
             "変更が黙って草案の冒頭から落ちる (2026-12-09 の型・2026-12-25 に足し直した)",
     "file": CURRENT_CHANGES,
