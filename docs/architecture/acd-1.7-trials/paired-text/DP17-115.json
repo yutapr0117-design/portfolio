@@ -1,0 +1,26 @@
+{
+  "id": "DP17-115",
+  "section": "5.3",
+  "title": "方式の欠缺と対価の欠缺についての約束を分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      354,
+      356
+    ],
+    "phrase": "for want of consideration or formality,"
+  },
+  "trial": {
+    "lines": [
+      314,
+      316
+    ],
+    "phrase": "for want of consideration or formality,"
+  },
+  "counterexample": "for want of consideration and formality,",
+  "clause_word_delta": 0,
+  "read_with": "8.1",
+  "scenario": "対価がなく方式を満たす場合と、対価はあるが方式に欠缺がある場合を比較する。",
+  "review": "一方の欠缺だけでもDが失効を主張しない約束に届くか。保証否認からこの約束まで無効になると解釈しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
