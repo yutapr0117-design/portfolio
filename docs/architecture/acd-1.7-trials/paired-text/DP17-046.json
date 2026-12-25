@@ -1,0 +1,26 @@
+{
+  "id": "DP17-046",
+  "section": "1.11",
+  "title": "寄稿時の由来表明だけで別条件の提出としない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      126,
+      140
+    ],
+    "phrase": "a term that Section 5.4(d) describes does not by itself do so."
+  },
+  "trial": {
+    "lines": [
+      91,
+      105
+    ],
+    "phrase": "A Section 5.4(d) term alone does not do so."
+  },
+  "counterexample": "A Section 5.4(d) term alone can indeed do so.",
+  "clause_word_delta": -4,
+  "read_with": "5.4",
+  "scenario": "提出パッチに由来の確認条項だけがある例と、それとは別に投稿物を他のライセンスに明示的に置く例を比べる。",
+  "review": "前者だけで寄稿から外れる読みを排除する。後者にある別条件そのものまで無効と扱わない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
