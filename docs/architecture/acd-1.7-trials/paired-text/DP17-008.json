@@ -1,0 +1,26 @@
+{
+  "id": "DP17-008",
+  "section": "2.4",
+  "title": "事前の受領と行動をともに不要とする箇所を検証する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      213,
+      220
+    ],
+    "phrase": "even without prior receipt or action by that person."
+  },
+  "trial": {
+    "lines": [
+      176,
+      183
+    ],
+    "phrase": "even without that person's prior receipt or action."
+  },
+  "counterexample": "even after that person's prior receipt or action.",
+  "clause_word_delta": -6,
+  "read_with": "4.2",
+  "scenario": "第三者がDの作品を独自の保管庫に置いた。Rが何も受け取らず行動もしない時点と、受け取っただけの時点を比べる。",
+  "review": "受領も行動もない場合を明示的に含むか。直接許諾という経路の記載だけから開始時点を推定しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
