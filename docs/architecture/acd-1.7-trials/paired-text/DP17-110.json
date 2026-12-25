@@ -1,0 +1,26 @@
+{
+  "id": "DP17-110",
+  "section": "1.8",
+  "title": "コンパイル結果の中の原作を出力一般から切り分ける",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      107,
+      111
+    ],
+    "phrase": "a copy contained in a Result, is not itself a Result."
+  },
+  "trial": {
+    "lines": [
+      72,
+      76
+    ],
+    "phrase": "a copy contained in a Result, is not itself a Result."
+  },
+  "counterexample": "a copy contained in a Result, is also itself a Result.",
+  "clause_word_delta": 0,
+  "read_with": "5.6",
+  "scenario": "モデルの出力に元のコードがそのまま含まれる。出力からその複製だけを抜き出した後の分類を比べる。",
+  "review": "§5.6が保つ原作のコピーを出力そのものと呼んでいないか。出力全体の分類と内部の複製の分類を別に行う。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
