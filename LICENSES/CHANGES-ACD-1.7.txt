@@ -41,4 +41,28 @@ ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
       in LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients.
       (-52 words.)
 
-    * ACD-1.6: 5395 words, 55 clauses. This draft: 5250 words, 55 clauses.
+    * Section 2.1: in the exception for a co-owner's share, the word holder is
+      replaced in both places, so that the text reads "another co-owner" and
+      "every other co-owner of that right" (trial T577; ledger LH-140). The
+      number of words is the same, but the effect is not: the earlier word
+      could be read to count a licensee of the right, so that the exception
+      never ended, and to cover a share that passes to a person who is not a
+      co-owner. The new words end both readings. Where a share would pass to a
+      person who is not a co-owner, the exception no longer applies on any
+      reading: the share is surrendered and passes to that person, whom this
+      Dedication binds only as Section 7.2 states. In that case the change can
+      leave a recipient with less than the earlier words did on their wider
+      reading. We have not found a law under which that case arises: in the
+      three we checked against our copies (Japan, Civil Code Article 255;
+      Germany, UrhG Section 8(4); Korea, Copyright Act Article 48(3)), a share
+      that a co-owner gives up passes to the other co-owners. We have not
+      checked the United States, the United Kingdom or France on this point.
+      The new word is not defined, and whether two persons who each hold the
+      same exclusive right under licence co-own it is left to the law that
+      applies; the ledger row is not closed. (+0 words.)
+
+    * Section 10.6: the pronoun before holder is replaced by the noun, so that
+      the text reads "from the role's holder" and the holder cannot be read as
+      the holder of this text (trial T579). No change of effect. (+1 word.)
+
+    * ACD-1.6: 5395 words, 55 clauses. This draft: 5251 words, 55 clauses.
