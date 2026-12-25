@@ -1,0 +1,26 @@
+{
+  "id": "DP17-010",
+  "section": "4.2",
+  "title": "承諾を待つ間の撤回不能性を確かめる",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      306,
+      319
+    ],
+    "phrase": "an offer to everyone that is not revocable."
+  },
+  "trial": {
+    "lines": [
+      268,
+      280
+    ],
+    "phrase": "an irrevocable offer to everyone."
+  },
+  "counterexample": "an expiring offer to everyone.",
+  "clause_word_delta": -11,
+  "read_with": "2.4",
+  "scenario": "法が承諾を求めると仮定し、権利の存続中にDが撤回を告知した後でRが承諾する。",
+  "review": "未承諾の申込みそのものの撤回不能性を示す語を特定する。成立済みの許諾を守る§2.4だけで代用しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
