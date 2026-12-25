@@ -53,5 +53,6 @@ GitHub Actions
 
 ### 飛ばす条件（議題 172・2026-12-25）
 - head の branch が `codex/` か `acd17/` で始まる PR では、この job を回さない。個別の PR は merge せず、束の PR で回す。main への push と、ほかの全部の branch では回る。
-- GitHub の画面は skip を成功と扱う。**個別の PR を画面から直接 merge しない**（`safe_merge.py` は、この job の SUCCESS だけを通す）。
+- GitHub の画面は skip を成功と扱う。**個別の PR を画面から直接 merge しない**（`safe_merge.py` は、この 2 つの頭の PR を check の色を見ずに断る）。
 - 個別の PR を開いた AI は、自分の誤りを CI から知らされない。束を作る時に見つかる。
+- 試案の dir の外を触る個別の PR は、別の名の branch へ載せ直し、CI を回してから入れる。

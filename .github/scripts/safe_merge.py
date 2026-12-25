@@ -550,6 +550,9 @@ def command_mode_errors():
         #   個別の PR の CI を飛ばす案 (議題 172) を採っても、検査なしの PR がこの道具を通らないことの対照。FAILURE も同じ
         (["123"], True, "SKIPPED", 1, [], False, False),
         (["123"], True, "FAILURE", 1, [], False, False),
+        # 個別の PR は、check が緑でも・--reland を付けても断る (議題 172 の条件・ドシエと採掘と本文)
+        (["123"], True, ("codex/acd17-x", "SUCCESS"), 1, [], False, False),
+        (["123", "--reland"], False, ("acd17/mx17-1", "SUCCESS"), 1, [], False, False),
     )
     bad = []
     # 予算表の数だけの衝突は予算表の path でしか解かない (2026-12-03 の束 3)。一時 file でも解ける「両側の独立した追加」を使う
@@ -557,7 +560,8 @@ def command_mode_errors():
     for args, overlay_ok, ci_present, expected_rc, expected_effects, changed, no_ops in cases:
         calls, effects = [], []
         head, base = "a" * 40, "b" * 40
-        info = {"state": "OPEN", "headRefName": "fixture", "headRefOid": head,
+        head_ref, ci_present = ci_present if isinstance(ci_present, tuple) else ("fixture", ci_present)
+        info = {"state": "OPEN", "headRefName": head_ref, "headRefOid": head,
                 "statusCheckRollup": [{"name": "validate-level-constraints",
                                        "conclusion": ci_present if isinstance(ci_present, str) else "SUCCESS"}] if ci_present else []}
 
@@ -602,6 +606,10 @@ def command_mode_errors():
             if (rc, effects, file_changed) != (expected_rc, expected_effects, changed) or (no_ops and calls):
                 bad.append(f"{args}: rc={rc}, effects={effects}, file_changed={file_changed}, calls={len(calls)}")
     return bad
+
+
+# PR ゲートの job を飛ばす PR の頭 (議題 172・2026-12-25)。architecture-validation.yml の `if` と Check 346 の式と同じ 2 つ
+INDIVIDUAL_HEADS = ("codex/", "acd17/")
 
 
 def parse_options(argv: list[str]):
@@ -657,6 +665,10 @@ def main(argv: list[str]) -> int:
     info = json.loads(run(["gh", "pr", "view", pr, "--json", "state,headRefName,headRefOid,statusCheckRollup"]).stdout)
     if info["state"] != "OPEN":
         print(f"STOP: #{pr} は {info['state']}")
+        return 1
+    if info["headRefName"].startswith(INDIVIDUAL_HEADS):  # check の色を見る前に断る (skip は GitHub の画面では成功と同じに見える)
+        print(f"STOP: #{pr} は外の AI の個別の PR ({info['headRefName']})。PR ゲートの job を回していないので merge しない —— "
+              "束の branch に載せて束の PR で入れる。試案の dir の外を触る PR は、別の名の branch へ載せ直す (--reland も名を引き継ぐので断る)")
         return 1
     bad_ci = [f'{c.get("name")}={c.get("conclusion") or c.get("status") or c.get("state")}' for c in info["statusCheckRollup"]
               if (c.get("conclusion") or c.get("state")) not in ("SUCCESS", "SKIPPED", "NEUTRAL")]

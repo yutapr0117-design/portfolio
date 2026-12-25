@@ -97,3 +97,4 @@ consistency と確定の予行は成功コードに加えて各道具の完了�
 
 env `SAFE_MERGE_DEFER_489_TIMEOUT=1` のときだけ働く。重ねた consistency の赤が Check 489 の「60 秒で終わらない」だけで、head の SHA の CI の 489 が同じ本数で緑なら、STOP の代わりに `DEFERRED-489:` の行を出して先へ進む。merge の前に PR へコメントを残す。条件と閉じる時の数は `_lib_defer489.py` の docstring。既定では閉じている（env が無ければ、今までどおり STOP）。
 - 2026-12-25（機械層）: 合成の対照（`command_mode_errors`・Check 507）に、PR ゲートの本体が SKIPPED と FAILURE の PR を足した。本体は SUCCESS 以外を全部止める（ほかの check は SKIPPED を通す）が、その形を当てる対照が無かった。job の条件で個別の PR の CI を飛ばす案（議題 172）の前に置く。
+- 2026-12-25（機械層・議題 172）: 外の AI の個別の PR（head が `codex/`・`acd17/`）を、check の色を見ずに断る。`--reland` も断る（名を引き継ぐので）。
