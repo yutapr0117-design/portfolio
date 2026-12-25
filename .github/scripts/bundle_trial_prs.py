@@ -431,7 +431,7 @@ def stale(pairs: dict[str, tuple[str, str]]) -> list[str]:
     return [p + ("" if a else " (束に無い)") for p, (a, b) in sorted(pairs.items()) if a != b]
 
 
-def landed(pairs: dict[str, tuple[str, str]]) -> str | None:
+def landed(pairs: dict[str, tuple[str, str]], base: dict[str, str] | None = None) -> str | None:
     """元の PR の file (docs/files の写しを除く) が全部 main に既に在れば、その理由 (束が merge された後で、まだ閉じていない PR)。
     pairs は path → (main の blob・無ければ空, PR の head の blob)。1 つでも main に無ければ None (束ねる)。
 
@@ -440,10 +440,18 @@ def landed(pairs: dict[str, tuple[str, str]]) -> str | None:
 
     >>> landed({"a.md": ("1", "1")}), landed({"a.md": ("1", "2")}), landed({"a.md": ("", "1"), "b.md": ("2", "2")})
     ('main に在る (閉じてよい)', 'main に在るが中身が違う: a.md (束の後の push —— --stale で見る)', None)
+
+    base は path → PR の起点の blob。main の中身が起点と同じなら、main に在る file への本物の直しなので束ねる (2026-12-25: 道具
+    check_boundaries.py を直す #17745 を「束の後の push」と読んで飛ばした)。起点に無かった file は、束が入れた物 = 束の後の push。
+
+    >>> landed({"t.py": ("1", "2")}, {"t.py": "1"}), landed({"t.py": ("1", "2")}, {"t.py": ""})
+    (None, 'main に在るが中身が違う: t.py (束の後の push —— --stale で見る)')
     """
     if not pairs or any(not a for a, _ in pairs.values()):
         return None
     diff = [k for k, (a, b) in sorted(pairs.items()) if a != b]
+    if diff and all((base or {}).get(k) == pairs[k][0] for k in diff):
+        return None
     return f"main に在るが中身が違う: {', '.join(diff)} (束の後の push —— --stale で見る)" if diff else "main に在る (閉じてよい)"
 
 
@@ -536,7 +544,9 @@ def main(argv: list[str]) -> int:
             skipped.append((n, f"dir の外を触る / 差が無い: {files[:4]}"))
             continue
         blob = lambda ref, f: git("rev-parse", "-q", "--verify", f"{ref}:{f}", check=False).stdout.strip()
-        why = landed({f: (blob("HEAD", f), blob(f"refs/remotes/pr/{n}", f)) for f in files if not f.startswith("docs/files/")})
+        base = git("merge-base", "HEAD", f"refs/remotes/pr/{n}").stdout.strip()
+        why = landed({f: (blob("HEAD", f), blob(f"refs/remotes/pr/{n}", f)) for f in files if not f.startswith("docs/files/")},
+                     {f: blob(base, f) for f in files})
         if why:
             skipped.append((n, why))
             continue

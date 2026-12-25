@@ -619,6 +619,39 @@ _MUTATIONS_TAIL.append({
     "replace": 'if c.get("name") == "validate-level-constraints" and False]',
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 498 (h3): 語で当てただけの議事録の頁を、写しを置いた頁と名乗らせる —— rounds/ に写しの無い頁が、一覧で S になる形"
+            " (議題 155・2026-12-25・機械層 b4c023)。写しの在りかと AS-OF の数が食い違って (h3) が鳴る",
+    "file": ROOT / "LICENSES" / "MINUTES-PAGES.txt",
+    "find": "2025-01-17\t7\t4\tW\t",
+    "replace": "2025-01-17\t7\t4\tS\t",
+    "check": CHECK,
+    "advisory": True,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 議事録の道具が、出席の欄と議題の題を決定の行に数える形へ戻す —— *Director and Chair of License Approval Committee* の欄が"
+            "決定に見える (採掘の仕分け・2026-12-25・機械層 b4c023)。census_board_minutes の decision_line の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "census_board_minutes.py",
+    "find": "return bool(DECISION.search(line)) and not FORMULA.match(line)",
+    "replace": "return bool(DECISION.search(line))",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 束ねる道具が、main に在る道具への本物の直しを「束の後の push」と読んで飛ばす形へ戻す —— 道具を直す PR が束から黙って落ちる"
+            " (2026-12-25・#17745・機械層 b4c023)。bundle_trial_prs の landed の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
+    "find": "    if diff and all((base or {}).get(k) == pairs[k][0] for k in diff):",
+    "replace": "    if False:",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 条ごとの変更の一覧で、1 項に向きの語が 2 度在る形を通す —— 1.6 の門を落とした 1.6-60 (The same in effect; narrower …) の束ねが"
+            "もう一度書ける (議題 173 の条件 3・2026-12-25・機械層 b4c023)。check_changes_by_clause の problems の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": "        if TURN.search(rest):",
+    "replace": "        if False:",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

@@ -78,3 +78,4 @@ Check 498 (h) は、読む会話の選択に加え `read_thread.cleaning_errors(
 - 2026-12-23（機械層・議題 152）: Check 498 (h) に、AS-OF の「2 通以下の会話」の行の数の照らし（`_lib_census_small.as_of_problems`）と、未読の ADVISORY を足した。(h2) は固定の一覧の形と指紋（`small_file_problems`）も見る。
 - 2026-12-24（機械層・議題 152）: Check 498 (h) が、gate_6c から 2 通以下の決定の形の未読を見る呼び出しが在ることを照らす（gate_6c は写しの在る手元でしか回らない）。
 - 2026-12-24（機械層）: Check 498 (h) の 2 通以下の未読の ADVISORY の文に、まとめて写す道具（`record_small_reads.py`）を書いた。
+- 2026-12-25（機械層・議題 155）: **Check 498 (h3)（ADVISORY）** —— 議事録の頁の固定の一覧が、写しと AS-OF の数に合い、ライセンスの行を持つ頁がどれも読みの記録を持つこと。
