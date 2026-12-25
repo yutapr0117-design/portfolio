@@ -544,24 +544,23 @@ def report(version: str) -> int:
     return 0
 
 
+def _raised(f, v):
+    """f(v) が投げた例外 (投げなければ None)。実行例のため。"""
+    try:
+        f(v)
+    except Exception as exc:  # noqa: BLE001 (型の名だけを例で照らす)
+        return exc
+    return None
+
+
 def freeze_date(value: str) -> str:
-    """凍結記録へ書く日付を、実在する YYYY-MM-DD に限る。
+    """実在する暦日を YYYY-MM-DD の形で受け取り、書込み前に誤記を止める。
 
     >>> freeze_date('2024-02-29')
     '2024-02-29'
-    >>> freeze_date('2026-02-30')
-    Traceback (most recent call last):
-        ...
-    ValueError: day is out of range for month
+    >>> [type(e).__name__ for v in ('2026-02-30', '20260201') for e in [_raised(freeze_date, v)]]
+    ['ArgumentTypeError', 'ArgumentTypeError']
     """
-    parsed = datetime.date.fromisoformat(value).isoformat()
-    if parsed != value:
-        raise ValueError("YYYY-MM-DD 形式の日付が必要")
-    return parsed
-
-
-def freeze_date(value: str) -> str:
-    """実在する暦日を YYYY-MM-DD の形で受け取り、書込み前に誤記を止める。"""
     import datetime
     try:
         parsed = datetime.date.fromisoformat(value)
@@ -596,6 +595,8 @@ def main() -> int:
         errs = _despite_selftest()
         for e in errs:
             print(e, file=sys.stderr)
+        import doctest  # この file の実行例 (freeze_date) もここで回す (2026-12-25: どの検査でも回っていなかった)
+        errs += [f"doctest: {n} 例が外れた" for n in [doctest.testmod().failed] if n]
         print(f"despite-gate self-test: {9 - len(errs)} passed / 9")
         return 1 if errs else 0
     require_unambiguous_origin()  # 日付の入力検査を終えてから repository を読む

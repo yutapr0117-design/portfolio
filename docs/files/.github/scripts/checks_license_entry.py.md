@@ -63,3 +63,4 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 
 - 2026-12-23（採掘の指摘）: 自己検査の引用の照合の覚え（`present_once`）は、blob が `loaded`（`load_sources` の覚え）の持つものに限って覚え、ほかは本物の `present` へ渡す。鍵の `id(blob)` が使い回されないのは、blob が `loaded` に残るからである。一時の blob（`at_provenance` の `present(quote, norm(r.stdout))` など）は、解放の後に同じ id を次の文字列が取りうる。いまはその道が自己検査を通らないので、出力は旧と byte で同じ。将来の罠を閉じる直し。
 - 2026-12-24（機械層）: Check 472r（ADVISORY）—— 入口の面の引用のうち、モデルを通した片にしか当たらないものを数え、上限（24）を越えたら知らせる。本体は `_lib_snapshot_forms.py`。
+- 2026-12-25（機械層）: 2 度定義されていた `message_version_claims` と `message_version_selftest_errors` の旧い方を消した（後の方が効いていたので、挙動は変わらない）。

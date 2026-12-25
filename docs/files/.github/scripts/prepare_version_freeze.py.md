@@ -113,3 +113,4 @@ cacheの判定日は、明示 `today` が無ければ取得側 `fetch_osi_watch.
 
 2026-12-22: 再頒布注（`TEXT_REDISTRIBUTION_*`）と 1.5 の条の表（`CLAUSES_1_5`・`recite_1_5`）を `_lib_freeze_scope.py` へ無改変で移し、ここでは import して同じ名で持つ（900 → 848 行）。注の文を直すときは lib の方を直す。`descriptor()` は `L` を差し替えて呼ぶ検査（451g・descriptor_json_probe・submission_gate）があるので、ここに残した。
 - 2026-12-25（機械層・統合の注文）: LICENSE の履歴の段の条番号を、`(§2.2 of each)` に均さず、`_lib_freeze_history.recite` が版ごとの本文から組む（1.4 まで §2.2・1.5 から §7.1）。
+- 2026-12-25（機械層）: 2 度定義されていた `freeze_date` の旧い方を消し、実行例を効いている方へ移して `--self-test-despite-gate` で回す。
