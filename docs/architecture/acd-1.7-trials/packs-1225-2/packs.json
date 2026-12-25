@@ -34,5 +34,41 @@
    "trial.patch"
   ],
   "digest": "28e7cb81a55a67b1edf4f9c78da1a52812cea196391750fc16866bff1ae6bc47"
+ },
+ "GM17": {
+  "sets": 2001,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "c634368b98b6f375646fa0e6c869e7070668c123b96ba9b3de6ec90be96f4cce"
+ },
+ "F17": {
+  "sets": 2000,
+  "files": [
+   "Issue.md",
+   "PR.md",
+   "change.patch"
+  ],
+  "digest": "24f53f63f2a98ccb879e9c2599f6ad7fd9f3f384b8ff09a5ccfa9523edac8fda"
+ },
+ "RDX17B": {
+  "sets": 2100,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "4626128bbf91c17820245d2957a2af787653bfac83ae488f914f736d28caacd4"
+ },
+ "DELTA17": {
+  "sets": 2145,
+  "files": [
+   "issue.md",
+   "pr.md",
+   "change.patch"
+  ],
+  "digest": "e0ea2b3d281c948139a8b7f372fbda84c4b4f51fed6d245921cdc9e3a148277b"
  }
 }
