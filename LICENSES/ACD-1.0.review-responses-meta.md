@@ -207,17 +207,26 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> It is a fair criticism. "Autonomous" refers to how the project this came from
-> operates — implementation runs without human intervention — and not to any
-> property of the licence or of the licensee. Someone encountering the identifier
-> cold could reasonably read it as "a licence for autonomous systems", which it
-> is not: nothing in the text turns on whether the user is a machine.
+> It can mislead, in two ways.
 >
-> The name is not load-bearing. If a clearer one would help, that is a change I
-> would make in a successor version, and I would rather be told now than after an
-> identifier is in circulation.
+> **Where the word comes from.** It describes how the repository this text was written in is run: AI sessions implement and change it, under goals that the owner sets and results that the owner audits ([`acd-license-rationale.md`](../docs/architecture/acd-license-rationale.md) §6). It does not describe the licence, the work it is applied to, or the user.
+>
+> **Read as "a licence for autonomous systems".** It is not one. In ACD-1.4 the word appears only in the name. An automated system and the person it acts for receive the same permission as anyone else (Section 1.6), and Section 16.3 says that the text "is not specific to any project, person, organisation, jurisdiction, or field of endeavour". Someone who has seen only the name has not seen that.
+>
+> **Read as one project's name.** On `license-review` in December 2026 Pamela Chestek wrote [*"I believe also that the OSI no longer approves licenses that are named for an entity."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L179-L180) McCoy Smith, the committee's chair, wrote that [*"it is better for the title of the license to not use the brand of a particular steward, but I think it's more problematic when the text of the license is tied to the particular project, thus making it non-reuseable."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L290-L293) Both were writing about another submission. ACD's name contains no person, organisation, product or brand, and neither do its terms. What is true, and does not show in the name, is that its first word was chosen for how one project works, and that everyone who applies the text carries that word.
+>
+> **Whether it will change.** Not before a review. The decision of 2026-10-24 was to keep it: the text was posted under this name, and a new one just before submission would split the record. The same decision says when to look again: if a reviewer on `license-review` objects to the name itself, a later version takes another ([`ACD-OSI-BOTTLENECKS-B6.md`](ACD-OSI-BOTTLENECKS-B6.md)). An approval would fix the name of the version approved.
 
-**なぜこう答えるか**: 名称は**譲れる**（条文の意味に影響しない）。譲れるものは早く譲る姿勢を見せると、譲れないもの（§8 の特許報復条項の不在など）を守る主張が信用される。
+**なぜこう答えるか**: 名称は条文の意味に影響しないので、由来を隠す理由が無い。審査者は 2026-12 に、名に事業体やブランドを入れるなと 2 人が書いたばかりで、由来を聞かれる見込みは上がっている。
+
+**2026-12-26 訂正（この答えと Q32c）**: 2 つの答えが、同じ語を違う意味で説明していた。Q14 は「この本文を生んだ企画の動き方」、Q32c は「著作物が、誰かの許可を続けて要らずに使える状態」と書き、Q32c はその根拠に Q14 を挙げていた。命名の一次記録（`acd-license-rationale.md` §6）は前者である。改名も、Q14 は「言ってくれれば次の版で変える」、Q32c と B6 は「承認まで変えない」と割れていたので、決定（2026-10-24）と、その見直しの条件に揃えた。
+
+**逆側**:
+
+- **由来を言うと、名が 1 つの企画に結び付いて見える。** 氏らの文は事業体の名とブランドについてで、企画の動き方から取った普通の語には、語のとおりには当たらない。当たらないと言うのは我々である。
+- **委員長は、名を変えることを求めた。** 上の Smith 氏の通は、相手の提出に、審査を続けるなら名から steward のブランドを外すよう求めて終わる。ACD の名が同じ扱いを受けるなら、改名は審査の途中で要る。「審査の前に変えない」は、その費用を後へ送る決定でもある。
+- **同じ語が、moderator の告知に在る。** 2026-09-09 の告知は、リストが [*"being used as a proof-of-concept to demonstrate that an AI system can autonomously engage and even draft an open source license for review"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L34) だと書いた（`against.md` #126）。名を見て、この告知を思い出す人は居うる。
+- **§16.3 の答えは、本文を開いた人にしか届かない。**
 
 ### Q15. §6.4（出力は縛られない）と §11.4（個人データ等には及ばない）は矛盾しないか
 
@@ -405,7 +414,7 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 （`ACD-1.0.board-decisions.md` §4・§4a）。自主的に撤回する方針は維持するが、
 その判断の記録には発言の主体・根拠・手続上の位置付けも残し、個人の異議を OSI の決定と呼ばない。
 
-**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（1.1 で変えられるので撤回理由にならない）。
+**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（後の版で変えられるので撤回理由にならない。いつ見直すかは Q14）。
 
 ### Q21. 最初の投稿を自分の言葉で書くための材料はどこにある？
 
@@ -458,14 +467,12 @@ Q14 が名称の一般的な問題を扱う。ここでは**実際に起きた�
 別の名前で呼べ**」と繰り返し求める場面があった。理由は、名前が指すものが動くと、その名前で
 判断してきた人の判断が無効になるからである。
 
-ACD-1.0 はその問題を持たない —— **既存ライセンスの名称も識別子も使っていない**。そのうえで
-本文 §16.4 が、**改変した本文を "Autonomous Commons Dedication" の名や "ACD-1.0" の識別子で
-配布することを禁じている**。同じ理由を、自分の名前について自分で適用した形である。
+ACD はその問題を持たない —— **既存ライセンスの名称も識別子も使っていない**。そのうえで
+出す版 1.4 の §16.4 が、**改変した本文を、"Autonomous Commons Dedication" を含む名や、"ACD-" に数字が
+続く識別子で配布することを禁じている**（Steward が、使われたことの無い版番号と識別子で出す新しい版を
+除く）。同じ理由を、自分の名前について自分で適用した形である。
 
-**残る問い**は "Autonomous" の含意である。これは自律的に**動作する**ソフトウェアのことでは
-なく、**その著作物が、誰かの許可を継続的に必要とせずに使える状態**を指している。Q14 に
-詳しい。誤読されうることは認めるが、名称が指すテキストは 1 つに固定されており（§16.4）、
-指す先が動かない限り、誤読は読み合わせで解ける。
+**残る問い**は "Autonomous" の含意である。由来・誤読のされ方・改名の決定は Q14 に在る。誤読されうることは認める。
 
 **もう 1 つ、2026-09-19 に足した限（`license-discuss` 2022-12-13・Bradley M. Kuhn 氏）。**
 氏は別のライセンスを vanity 型と呼び、その理由を**名前の 2 つの限**で述べている ——
@@ -483,14 +490,9 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 **それでも改名しない。理由を 3 つ、費用の側から述べる。**
 
-1. **名前が指す先を動かさないことが、この instrument が自分に課している規律そのものである**
-   （§16.4）。**1.0 と 1.1 は既に凍結され、1.0 は 2026-08-26 に `license-discuss` へ投稿されて
-   公開アーカイブに残っている。** 改名は、その記録と次版のあいだの接続を切る。
-2. **"Commons" は分野名ではなく、この instrument が実際にしていること**（公有へ献呈する）**の語**であり、
-   **"Autonomous" は著作物の*状態*を述べている**（継続的な許可を要しない）——Q14。
-   **Kuhn 氏の後半の限は「分野の総称を名乗るもの」に向いており、我々の名は分野名ではない。**
-3. **改名には、改名でしか解けない異議が要る。** 現に述べられている異議は**読み**であって、
-   **本文 §16.3 と Q14 で解ける。**
+1. **名前が指す先を動かさないことが、この instrument が自分に課している規律そのものである**（§16.4）。**1.0 と 1.1 は既に凍結され、1.0 は 2026-08-26 に `license-discuss` へ投稿されて公開アーカイブに残っている。** 改名は、その記録と次版のあいだの接続を切る。
+2. **"Commons" は分野名ではなく、この instrument が実際にしていること**（公有へ献呈する）**の語**であり、**"Autonomous" は本文を生んだ企画の動き方から取った語**で、分野の名として選んだものではない（Q14）。**ただし Kuhn 氏の後半の限は、選んだ理由でなく見え方を言う。** 分野の名として選ばなかったことは、そう見えないことを示さない。
+3. **改名には、改名でしか解けない異議が要る。** いま在る 2 つの読み（自律的なシステム専用・1 つの企画の名）は、我々が自分で立てたもので、ACD の名への審査者の異議は記録に無い。本文を開いた人には §16.3 と Q14 で答えられる。
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
 **Kuhn 氏の例で名前の異議に効いたのは説明ではなく改名だった**（vanity の label は同じ通で説明を待って残った）。 ——**だから記録として残す**
