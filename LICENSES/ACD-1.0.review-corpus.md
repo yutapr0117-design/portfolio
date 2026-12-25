@@ -141,6 +141,9 @@ category である** —— MIT-CMU は *"redundant"* と名指しされたう�
 **つまり、既存と重複していることは承認の障害ではなく、棚の名前である。**
 これは **#84（Rob Landley 氏「PD 等価は代替可能な唯一の類型で 0BSD がある。なぜもう一つ？」）に
 対する、我々の推論ではない答え**である —— **リスト自身の運用が、重複を理由に落としていない。**
+**2026-12-25 訂正（issue 21551）—— 「落としていない」は誤りである。** 上の表の Adversary Public License の理由書そのものが、条件を前文へ移した形について
+[*"it should be considered redundant and rejected as such"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L70-L71) と書いている。表は「適用不能」の側だけを写していた。2009 年の WTFPL も
+Fair License との重複で不承認になった（`board-decisions.md` §8.1）。言えるのは「重複と呼ばれても承認された例が在る」までで、「障害ではない」とは言えない（同 §8.10 の訂正）。
 （**過大に読まない**: 重複が障害でないことと、承認されることは別である。MIT-CMU は
 **既に広く使われている実テキスト**であり、我々は採用 1 件である。）
 
