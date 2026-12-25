@@ -599,40 +599,58 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
   現行は 3 段（**人間発の目的・上位設計 → AI による具体的な法的設計と起草 → 委任下の自走に
   よる発展・一般化**）で、**「後から知った」の対象は 3 段目に限定して明示してある。**
 
-### Q33. バージョニングの仕組みが無い。「ACD-1.0 or later」と書けるのか
+### Q33. バージョニングの仕組みが無い。「ACD-1.4 or later」と書けるのか
 
-**書けない。そして、それは意図した設計である。**
+> **English (reference material; the owner answers in their own words):**
+>
+> A notice should name one version. ACD-1.4 has no "or later" clause, and nothing in it moves a Work
+> to another version. A Work stays under the version its notice names. When the Steward publishes a new
+> version, the permissions already given stay as they were: the Dedication is irrevocable (Section 2.2)
+> and no permission terminates under it (Section 10.4).
+>
+> **If a notice does say "ACD-1.4 or later", the recipient can rely on 1.4.** The notice carries the
+> identifier, and Section 16.2 makes that sufficient notice of this version. ACD-1.4 gives the words
+> "or later" no meaning. What they add, if anything, depends on the notice and the law that applies to
+> it. A Dedicator who wants a later version to apply can apply it when it exists, to material in which
+> they hold rights. That does not move a contributor's material for them.
+>
+> **The absence avoids an objection that has been made to upgrade clauses.** In 2019 Richard Fontana
+> recalled that the main issue behind the 2008 withdrawal of EUPL 1.0 was that its upgrade clause was
+> ["binding on licensees rather than an option for licensees to
+> upgrade"](rounds/2019-08-license-review-openldap-fontana-eupl-upgrade-clause-binding-observed.txt#L31-L32).
+> In the same discussion Josh Berkus wrote that a non-profit can generally be trusted to have the
+> public interest at heart, and ["With individuals & for-profit corporations, we really
+> can't"](rounds/2019-08-license-review-openldap-berkus-updatability-needs-nonprofit-observed.txt#L39-L40).
+> ACD's Steward is one individual. Without an upgrade clause, that person cannot change the terms of a
+> Work that somebody else has dedicated.
+>
+> **The cost is real.** A defect found in 1.4 stays in every Work under 1.4 until its Dedicator applies
+> a later version. Under a licence with an optional "or later" clause, a recipient can choose the
+> corrected text without waiting for anyone. Under ACD they cannot. If a Dedicator has died or stopped
+> answering, the Work stays under 1.4.
 
-本文にバージョニング条項は一切無い（実測: `ACD-1.0.txt` 中の "version" は冒頭の
-`Version 1.0` という表題のみ）。つまり ACD-1.0 は**そのバージョンだけを許諾する instrument**
-であり、GPL の `or (at your option) any later version` のような将来バージョンへの委任機構を
-持たない。
+**なぜこう答えるか**: 提出者は個人 1 人なので、「後の版で条件を変えられるのでは」と「古い版の欠陥をどう直すのか」の両方を問われる。1 つの設計が前の問いには有利に、後の問いには不利に働く。両方を同じ答えで言う。
 
-**これは欠落ではなく、多数派の設計である。** Apache-2.0 も MIT も BSD も同じく or-later 機構を
-持たず、バージョンごとに独立した instrument として扱われる。or-later を持つのは GPL 系と
-MPL 系で、いずれも **steward（FSF / Mozilla）が組織として継続する**ことを前提にした仕組みで
-ある。steward が個人 1 名である以上（Q12）、将来の自分に無条件の書き換え権を渡す条項を置く
-ほうが、受領者にとって危険が大きい。
+**2026-12-25 訂正（この問いと答え）**: (1) 答えが 1.0 の実測（*"version" は表題だけ*）のままだった。1.4 には §16.4・§16.5 が在り、Steward が新しい版を出すときの番号と識別子を定める。Work を別の版へ移す条は、1.4 にも無い。(2) 決める側が引き上げ条項について書いた文を 1 つも引いていなかった。(3) 告知に *or later* と書かれたときに受け手が何に頼れるかを、「意味が不確定」で止めていた。(4) *「多数派の設計である」* を外した。この文書は、承認済みのライセンスのうち何本が or-later を持つかを数えていない。Apache-2.0・MIT・BSD が持たないことは変わらない。(5) 移行の権限の参照を FAQ A13 だけにした。A14 は輸出規制の問いである（外の AI の指摘・`docs/architecture/acd-1.7-trials/cq17-review/CQ17R0039-migration-authority.md`）。
 
-**受領者から見た帰結を明示しておく。**
+**ほかの根拠**: Russell Nelson 氏 2004-11-24（GFSL）は、版 1 の利用者に版 2 への移行を求める条を問題にした。Josh Berkus 氏 2024-01-29（SADL）は [*"3.0 or later"*](rounds/2024-01-license-discuss-sadl-berkus-ai-ml-clause-unenforceable-version-authority-observed.txt#L40) の条が、どれが正式な版かを決める権威を本文に要すると書いた（どちらも `ACD-1.0.review-readings-6.md` §1.468）。Carlo Piana 氏 2025-05-29 は、MPL-2.0 から *any later version* を外した提出について *"a legitimate choice"* と書いた（`ACD-OSI-BOTTLENECKS.md`）。
+
+**逆側**:
+
+- **上の発言は、移行を*強いる*条と、個人や会社が出す条への懸念である。** 受け手が選べる *or later* を退けた文ではない。同じ 2019 年の会話では Henrik Ingo 氏が、選べる形の引き上げ条項を当然のものとして書いた。Berkus 氏は、それを強制できるのはライセンスの頁の注だけだとも書いた。
+- **Nelson 氏は、版 2 を OSI が承認した場合の移行には反対しなかった**（§1.468）。
+- **版ごとに審査が要る**（boilerplate の Q32）。欠陥を直した版が承認されるまで、直っていない版だけが承認済みになる。
+- **PHP は自分のライセンスの条を使って利用者を別のライセンスへ移した**（`against.md` #209）。ACD ではできない。
+
+**受け手から見た帰結**
 
 | 問い | 答え |
 |---|---|
-| 1.1 が出たら 1.0 で受け取った許諾は変わるか | **新版の公開だけでは、旧版本文の定めとして変わらない。** 1.0 §2.2 は撤回と公開済みの写しへの追加条件を禁じ、§4.1 は撤回不能の許諾、§8.2 は Dedicator がどの理由でも特許許諾を終了させられないこと、§10.4 は許諾を終了させる条が無いことを述べる。新版の公開を終了・置換の引き金とする規定もない。適用法による終了等まで否定する答えではない |
-| 1.1 が出たら 1.0 は使えなくなるか | **ならない。** 新版の公開は旧版の撤回ではない |
-| 「ACD-1.0 or later」と書いてよいか | **推奨しない。** 本文がその読みを与えていないため、意味が不確定になる。適用者が将来版も許すつもりなら、そのときに改めて適用宣言を書き換えるのが確実 |
-| 1.1 で条項が厳しくなる可能性は | 目的（権利を留保しない）と矛盾するので想定していないが、**約束はできない**。だからこそ 1.0 の許諾が 1.0 のまま残る設計にしてある |
+| 新しい版が出たら、1.4 で受け取った許しは変わるか | **本文の上では変わらない。** §2.2 は撤回と、公開済みの写しへの追加の条件を認めない。§4.1 は撤回できない許諾、§8.2 は特許の許諾を Dedicator がどの理由でも終わらせられないこと、§10.4 は許しを終わらせる条が無いことを述べる。適用される法による終了まで否定する答えではない |
+| 新しい版が出たら、1.4 は使えなくなるか | **ならない。** 誰でも本文をそのまま写して配れ（§16.4）、適用できる（§16.3） |
+| 後の版で条が厳しくなることは | **約束はできない。** 前の版で与えた許しが残るので、厳しくなっても、既に受け取った人の許しは狭まらない |
 
-**次版で足すかもしれない候補**（ここに書いて先に晒しておく・**1.1 には入らず 1.2 の候補へ持ち越し**＝`ACD-1.2-CHANGELIST.md`）: 「新版の公開は旧版で与えた
-許諾に影響しない」という趣旨の 1 文。**2026-11-30・根拠の訂正**: 当初この説明は §2.9 から導いたが、
-同条の第 1 文（*"This Dedication is fully performed when it is applied."*）と第 2 文の "not executory" は献呈の
-性質の一般の記述で、倒産の文はその後に続く。第 1 文は補助的な根拠として残るが、新版が旧版を置き換えるかを
-定める規則ではない。旧版の許諾を保つ本文上の根拠は、上の表が挙げる撤回・追加条件・終了の条である。
-新版の単なる公開と、権利者がその新版を別途適用することも分ける（移行の権限は FAQ A13・A14）。
-この 1 文を検討した経緯は残すが、倒産の分類を確定しなければ旧版の許諾が残らないという説明にはしない。
-**2026-12-24・版の注（ドシエ）**: 上の §2.9 の 2 つの文（*fully performed*・*not executory*）は ACD-1.0 の字で、出す版の ACD-1.4 には無い（どちらの語も 1.4 の本文に 0 回）。1.4 について同じ問いが来たら、補助の根拠としても §2.9 のこの文は引かない。
-**導けることと書いてあることは別**であり、明示されていないと受領者は読み解く手間を負う。ただしこれは**本文の欠陥ではない**
-ので、審査中の差し替えはしない（審査側が見ているテキストとの乖離を作らないため）。
+**本文に 1 文を足すか**: 「新版の公開は旧版で与えた許しに影響しない」と書く案が 1.0 の時から在る（`ACD-1.2-CHANGELIST.md`）。上の条から導けるので、欠陥ではない。1.0 にだけ在る §2.9 の *fully performed*・*not executory* は、この答えの根拠にしない（1.4 の本文には無い語である）。
 
 **2026-11-11 追記（版の変種は 1 つの承認に包まれるか）**: Simon Phipps 氏は 2026-03-10 に、GPL の `-only` と `-or-later` について [*"The -only and -or-later variants are all deployment options for the GPL licenses and do not reflect the licenses that OSI has actually approved, which embrace both variants."*](rounds/2026-03-10-license-discuss-osi-spdx-url-adoption-observed.txt#L191-L193) と書いた（個人の立場・`against.md` #210）。OSI の承認は 1 つのライセンスが版の変種を包む、という見方である。ACD はこの形に合わない。1.4 の §16.4（2026-11-23 に確定・この追記を書いた時は草案）は家族のどの名前と識別子も 1 つの固定した本文を指すとし、改変した本文をその名前と識別子で配れるのは Steward だけ（§16.5）で、その新しい版も、Steward か前の Steward が出した前の本文（草案と示したものを除く）が使った番号と識別子は使わない（2026-11-29 に 1.4 の本文に当てて直した）。この条文は配布する本文の名称と識別子を扱い、OSI の承認の範囲を決めるものではない。[OSI の手順](https://opensource.org/licenses/review-process) はライセンス族の各ライセンスを別々に提出することと、審査中の改変時には取り下げ・再提出することを求める（族の規則は `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の *"If it is a family of licenses, each license must be submitted separately."*、取り下げと再提出は `ACD-1.0.review-rules.md` §1.82）。承認の範囲は実際の提出物と OSI の決定で確認する。どの版を出すかは `REVIEWERS.md` が述べ（1.0 ではなく後の版）、1.0〜1.3 を出すか、承認の無いまま残すかは決めていない。**逆側**: §16.4 が止めるのは、変えた本文をその名前と識別子で配ることだけで、§16.6 は §16.4・§16.5 を文書としての本文に限る。OSI や SPDX が識別子や URL を別名にし、付け替え、転送することは、文言の上では縛らない。そうなれば「1 つの固定した本文」は本文の中では保たれても、登録簿の上では保たれない。#210 はこの緊張を記録したまま、解いていない。
 
