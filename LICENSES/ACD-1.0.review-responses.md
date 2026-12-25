@@ -364,8 +364,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > and 16.2), and where the promises in Section 5 stop. None of it is a condition on
 > a person who uses the Work (Section 10.1). That answers "proscriptive", not "wordy".
 >
-> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this
-> repository applies it; but one of two readers at its gate found two changes of effect that
+> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this repository applied it from 2026-12-04 to 2026-12-25; but one of two readers at its gate found two changes of effect that
 > its list of changes shows and does not say, so it was not made the text to submit. The
 > next draft, built on it, is capped at GPL-3.0's 5,644 words from the title, and its terms
 > alone are still longer than GPL-3.0's. If the Committee's view is that ACD-1.4 is too

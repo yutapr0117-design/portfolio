@@ -2,7 +2,7 @@
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
 last-updated: 2026-12-24
-canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.5.txt (the latest fixed text, applied to this repository) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
+canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
 # Questions for counsel
