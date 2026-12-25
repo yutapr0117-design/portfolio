@@ -1,0 +1,26 @@
+{
+  "id": "DP17-033",
+  "section": "1.2",
+  "title": "ライセンス本文を同梱しても作品の改変権と混ぜない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      61,
+      63
+    ],
+    "phrase": "each separable part but excluding this Dedication's text."
+  },
+  "trial": {
+    "lines": [
+      28,
+      30
+    ],
+    "phrase": "separable parts but excluding this Dedication's text."
+  },
+  "counterexample": "separable parts but including this Dedication's text.",
+  "clause_word_delta": -2,
+  "read_with": "10.7",
+  "scenario": "配布物にプログラムとライセンス本体が同梱されている。利用者がそれぞれ一行ずつ変更した場合を比べる。",
+  "review": "本文を除く語が残り、ライセンス文書の改変とプログラムの改変に同じ命名条件を広げないか。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
