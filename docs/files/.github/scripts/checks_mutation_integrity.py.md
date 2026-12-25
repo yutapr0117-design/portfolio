@@ -58,3 +58,4 @@ mutation testing は「安全網（consistency Check 群 / behavior e2e）が実
 - **監査人**: 安全網の健全性は `npm run mutation-probe`（consistency）と `npm run mutation-probe-e2e`（behavior）の出力で確認できる。CI は前者を回さないため、本 Check 群が静的な代替ゲートとして機能する。
 
 Check 399 は mutation_probe の doctest も実行する。診断を途中まで出した後の異常終了を捕捉と数えないこと、完了表示と終了コード・エラー件数が一致することを対照で検査する。
+- 2026-12-25（機械層）: **479f**（ADVISORY）—— 作業版の冊に的を置く mutation が、確定での行き先の表に在るか。
