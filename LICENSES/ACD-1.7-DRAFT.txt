@@ -150,14 +150,14 @@ Short identifier: ACD-1.7
        irrevocably surrenders all Covered Rights, for their full terms including
        any extension, restoration or revival, and places the Work in the public
        domain wherever such an act is given effect. A co-owner's share is
-       excepted if surrender would pass it to another holder, but only until
-       every other holder of that right has applied this Dedication to its share
-       or is bound by it under Section 7.2. Surrender transfers no rights. The
-       Dedicator likewise waives any Covered Right the law permits to be waived
-       but not surrendered. The surrender and the waiver include any right,
-       whether it arose before or after this Dedication was applied, under the
-       Covered Rights to compensation, remuneration, levy, or royalty. Neither
-       reaches a right the Dedicator has under a licence.
+       excepted if surrender would pass it to another co-owner, but only until
+       every other co-owner of that right has applied this Dedication to its
+       share or is bound by it under Section 7.2. Surrender transfers no rights.
+       The Dedicator likewise waives any Covered Right the law permits to be
+       waived but not surrendered. The surrender and the waiver include any
+       right, whether it arose before or after this Dedication was applied,
+       under the Covered Rights to compensation, remuneration, levy, or royalty.
+       Neither reaches a right the Dedicator has under a licence.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose, in any form (including source and object code),
@@ -628,7 +628,7 @@ Short identifier: ACD-1.7
 
   10.6 "The Steward" means the person who first published this text under its
        name and identifier or, following assignment, the role's last assignee
-       from its holder.
+       from the role's holder.
 
   10.7 Sections 10.5 and 10.6 concern this text as a document. They are not
        terms of the Work and impose nothing upon You in respect of the Work.
