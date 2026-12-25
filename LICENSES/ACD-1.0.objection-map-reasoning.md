@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-24
+last-updated: 2026-12-25
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -26,6 +26,25 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 ### O10
 
 **The §3 + §4 + §4.4 structure itself.** The answer takes four clauses (§2.4, §3, §4, §4.4); §4.4 grants the licence independently of whether §3 is effective. *(2026-11-29: this cell said "§11.3 anticipates it"; neither version's §11.3 is about this question.)* Her message also challenges the consistency of a full-release statement with retained rights. That additional question does not replace the structural question. `ACD-1.0.comparison.md` §1.7 compares the acts, rights and effects of BSD-3-Clause's name-use condition, Apache-2.0 §6 and ACD's retained interests; it does not rank them as stronger or weaker or treat the comparison as resolving the §3 + §4 question. An article on OSI's site named these two parts in 2017: *"disclaim ownership for the jurisdictions where that is possible, and then grant a copyright license that has the same practical effect"*. It is one author's article, not a decision
+
+### O17
+
+*(Written 2026-12-25 for this row (issue 20347), not moved from the map under agenda 106. Until then the map answered only that §6.4 is deliberate.)* **Lands in part.** Chestek was reading ModelGo, where the only provision on output was a limitation of liability. Her question was whether mentioning it there leads to [*"a negative implication that you haven't"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L191) [*"granted the necessary rights to create Output"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L192). Both halves of the message are taken in turn.
+
+**The implication does not arise from the words of ACD-1.4.** The places that mention output are the ones that grant, not only one that disclaims:
+
+- §1.7 defines Computational Use to include *"the making, distribution, and use of any model, parameter set, weight, embedding, output, or other data that results from that processing"*, and §6.1 permits Computational Use *"for any purpose"* and *"without condition"*, so far as the Dedicator's own rights are concerned.
+- §8.4 licenses patents to *"make, have made, use, offer, sell"* and otherwise transfer the same things, where the infringing feature results, in whole or in part, from the content of the Work.
+- §4.1 does not mention output and does not need to: it licenses all Covered Rights *"for any purpose whatsoever"*. If an output is a derivative work, §4.2 licenses making it; if it is not, there is no copyright of the Dedicator's in it to license. That is the bright line she described, and §6.4 does not move it.
+- If a reader still finds two readings, §15.1 picks the one that grants more.
+
+**The ambiguity she described does land, and three points stay open.** (1) §6.4 says that whether a right subsists in an output *"is not decided here"*. A reader who wants to be told that an output is outside the licence is not told so. (2) §8.4 depends on the list of names: a thing that is neither named nor *other data* gets no patent licence from §8.4 (the clause-by-clause answer on changing AI vocabulary, in [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), says where that bites). (3) She thought the mention not worth its cost in length, and §6.5 answers with a preference about silence, not with evidence that silence has caused a dispute.
+
+**Mentioning output is not new in approved licences, but they use it differently.** GPL-2.0 §0, GPL-3.0 §2 and Artistic-1.0 §6 each speak of output ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). They do it to draw her line, saying when output is covered or that it is not covered automatically. ACD-1.4 does it to grant. They show that the subject is not foreign to an approved text, and not that ACD's use of it is approved.
+
+**Do not defend §6.4 as part of the gap.** [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §B.0 says that §6 is not a ground of uniqueness; the patent licence in §8.4 is. ACD-1.5 and the 1.6 draft have no clause like §6.4 or §6.5. They keep the word in one definition (*Result*, §1.8) that the licence, the patent licence and the covenant use, so they take her advice in part.
+
+**Limits.** She wrote about another licence and has not read ACD on this list. The ModelGo submitter wrote on 2026-05-26 of [*"leaning toward keeping it as is"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L171); we have seen no decision on that licence, so it is not known whether the point matters to the outcome. No lawyer has read this answer.
 
 ### O24
 
