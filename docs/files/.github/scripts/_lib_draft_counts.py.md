@@ -81,3 +81,4 @@ uses, bad = defined_term_uses(cur_clauses)
 照らしているのは数の一致であって、条文の解釈や効果ではない。
 
 - **2026-12-22**: `stale_draft_quotes` を `_lib_draft_books.py` へ移した（850 → 792）。同じ冊（作業版の UNIQUE-READING・CLAUSE-REFERENCE-DRAFT）を読む lib に寄せた。
+- 2026-12-25（機械層・固定の予行）: 門の読み手に渡す一覧と GATE-PIN の sha は `_lib_draft_counts.gate_list` で作る。題の行が 1.4 との差を名乗る 1.7 の一覧に、1.6 からの変更の冊 88 行が差し込まれていた（議題 173 の「比べる相手は 1.4 だけ」と食い違う）。
