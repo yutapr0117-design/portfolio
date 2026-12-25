@@ -1,0 +1,26 @@
+{
+  "id": "DP17-007",
+  "section": "2.4",
+  "title": "許諾の起点を適用日と受領日で区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      213,
+      220
+    ],
+    "phrase": "from when the Dedicator applies this Dedication,"
+  },
+  "trial": {
+    "lines": [
+      176,
+      183
+    ],
+    "phrase": "from the Dedicator's application of this Dedication,"
+  },
+  "counterexample": "from the recipient's acceptance of this Dedication,",
+  "clause_word_delta": -6,
+  "read_with": "4.2",
+  "scenario": "Dが月曜に適用し、Rは木曜に初めて知り金曜に承諾した。火曜の行為を調べる。",
+  "review": "条文上の起点は月曜か。法が承諾を要する場合の補いを別に扱い、承諾を全員の共通の起点にしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
