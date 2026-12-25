@@ -36,3 +36,4 @@ mutation_samples.py を log-rotation 方式で `mutation_samples.py` (新) + `mu
 ## Audience-specific notes
 
 - **AI (次担当)**: mutation データを追記する際に触る必要はない (ROOT/CHECK は安定)。追記先は mutation_samples.py の MUTATIONS 末尾。
+- 2026-12-25（機械層）: 折り返しを越えて的を探すのを、草案だけでなく変更の一覧の冊（`CHANGES-ACD-<作業版>*.txt`）にも広げた。直すたびに行の折り返しが動き、的が外れていた。

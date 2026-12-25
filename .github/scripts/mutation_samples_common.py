@@ -89,7 +89,8 @@ def find_spans(m: dict, text: str) -> list[tuple[int, int]]:
             out.append((i, i + len(m["find"])))
             i = text.find(m["find"], i + len(m["find"]))
         return out
-    if m["file"] != CURRENT_DRAFT or "\n" in m["find"] or len(m["find"].split()) < 2:
+    listed = m["file"].name.startswith(CURRENT_CHANGES.name.removesuffix(".txt"))  # 変更の一覧の冊も、直すたびに折り返しが動く (2026-12-25)
+    if not (m["file"] == CURRENT_DRAFT or listed) or "\n" in m["find"] or len(m["find"].split()) < 2:
         return []
     return [x.span() for x in re.finditer(r"\s+".join(re.escape(w) for w in m["find"].split()), text)]
 
