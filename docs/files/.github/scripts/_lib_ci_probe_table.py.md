@@ -46,3 +46,5 @@ role: data table for Check 489; exports: tools489(draft_version) -> tuple[(argv 
 - 2026-12-25（機械層・議題 155）: 表に `census_board_minutes.py --self-test`（doctest 7 例）を足した。
 - 2026-12-24（機械層）: 表に `_lib_authoring_ai.py --self-test`（doctest 15 例）と `bundle_trial_prs.py --self-test`（回した数と通った数が同じ）を足した。
 - 2026-12-25（機械層）: `find_stale_absence.py --self-test` の数を 114 → 115 にした（`heads` の doctest 1 例）。
+- 2026-12-25（機械層）: 表に `_lib_minutes_pages.py --self-test`（13 例）を足し、`census_board_minutes.py` の数を 7 → 9 にした。
+- 2026-12-25（機械層・議題 173）: 表に `check_changes_by_clause.py --self-test`（10 例）を足した。
