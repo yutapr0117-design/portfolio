@@ -355,3 +355,30 @@ def run_review_shift(check, _dr468) -> None:
         " —— 採用の script は T ごとに語を持つので草案には写らないが、読み手は節の見直しを取り違える",
         blocking=False,
     )
+
+
+def run_changes_by_clause(check, _dr468) -> None:
+    """Check 468aq (ADVISORY): 条ごとに書いた変更の一覧の形・漏れと、前の版の一覧の項の行き先 (議題 173 の甲・2026-12-25)。
+
+    一覧の題の行が名指す版が直前の版なら (1.6 までの形) 何も見ない。道具の自己検査は Check 489 が回す。
+    """
+    from check_changes_by_clause import carried, items, problems
+    from _lib_draft_quotes import base_version
+    lic, ver = _dr468.parent, _dr468.name.removeprefix("ACD-").removesuffix("-DRAFT.txt")
+    lst, prev = lic / f"CHANGES-ACD-{ver}.txt", "1." + str(int(ver.split(".")[1]) - 1)
+    text = lst.read_text(encoding="utf-8") if lst.exists() else ""
+    base = base_version(text)
+    if not base or base == prev or not items(text):
+        return
+    bad = problems(text, _dr468.read_text(encoding="utf-8"), (lic / f"ACD-{base}.txt").read_text(encoding="utf-8"), base)
+    maps = sorted((lic.parent / "docs" / "architecture" / f"acd-{ver}-trials").glob(f"CHANGES-CARRIED-*-{ver}.tsv"))
+    old = lic / f"ACD-{prev}-CHANGELIST-APPENDIX.md"
+    bad += carried(maps[-1].read_text(encoding="utf-8"), text, [old.read_text(encoding="utf-8")]) if maps and old.exists() else [
+        f"前の版の一覧の項の行き先の表 (CHANGES-CARRIED-*-{ver}.tsv) か {old.name} が無い"]
+    check(
+        not bad,
+        f"Check 468aq: {lst.name} の {len(items(text))} 項は条ごとに向き 1 つの形で、ACD-{base} と {ver} の条がどれも項か末の表に在り、"
+        f"{prev} の一覧の項はどれも行き先を持つ (向きが正しいかは見ていない)",
+        f"Check 468aq (ADVISORY): {lst.name} の形か漏れの外れ {len(bad)}: " + " ／ ".join(bad[:5]) + " —— check_changes_by_clause.py が全部を並べる",
+        blocking=False,
+    )

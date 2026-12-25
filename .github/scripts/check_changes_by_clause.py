@@ -13,11 +13,11 @@ r"""check_changes_by_clause.py — 条ごとに 1 項で書いた変更の一覧
   - 「Section N.M」= 主の条 (最終の版の条・小項目まで書いてよい)。「[ACD-1.4 Section …]」= 出す版の対応する条 (複数は「, 」・無ければ
     「[new]」)。その次の 1 文が向き: 「Wider / Narrower / Heavier / Lighter for <誰>」か「The same in effect」。向きの語は項の中で 1 度だけ。
   - 「See Section …」の文はほかの条を指すだけで、向きの語を書かない。
-  - 一覧の末に 2 つの表: 「No change in effect: 1.1, 4.5, …」(最終の版の条) と「Removed from ACD-1.4: preamble (<何が変わるか>); 5.4 (…); …」。出す版に前文が在り最終の版に無ければ、
+  - 一覧の末に 2 つの表: 「No change in effect: 1.1 [1.1]; 4.5; …」(最終の版の条・[ ] の中は出す版の対応する条) と「Removed from ACD-1.4: preamble (<何が変わるか>); 5.4 (…); …」。出す版に前文が在り最終の版に無ければ、
     preamble も要る (条でないので、条の被覆には出ない・本文の注文)。
 
 照らすもの: 項の形・向きが 1 つ・同じ主の条と同じ向きの項が 2 つ無い・指すだけの文に向きの語が無い・指した項の番号と主の条が合う・
-比べる相手がほかの版 (1.5・1.6・earlier draft) でない・最終の版の条と出す版の条が、どれも項か末の表に在る (漏れ)・在る条だけを名指す。
+比べる相手がほかの版 (1.5・1.6・earlier draft) でない (file の名の中の版は数えない)・最終の版の条と出す版の条が、どれも項か末の表に在る (漏れ)・在る条だけを名指す。
 
 **拾わないもの (逆側)**: 向きが正しいか・2 つの条を合わせた効果を誰も書いていない形は、見えない (人が条の字に当てる・議題 173 の条件 9 と 10)。
 席の外で挙がった 16 点 (PR 19512) のうち、この形が作れなくするのは「束ね」「比べる版」「古い項」の型で、「書き落とし」は作れてしまう。
@@ -37,9 +37,9 @@ ITEM = re.compile(r"(?m)^ {3}(\d+\.\d+-\d+)\. ")
 N = r"\d+\.\d+(?:\([a-z]\))?"
 HEAD = re.compile(rf"Section ({N}) \[(new|ACD-(\d+\.\d+) Sections? ({N}(?:, {N})*))\]\. "
                   r"((?:Wider|Narrower|Heavier|Lighter) for [A-Za-z ,']+|The same in effect)\. (.+)")
-TURN = re.compile(r"\b(?:wider|narrower|heavier|lighter|the same in effect)\b", re.I)
+TURN = re.compile(r"\b(?:wider|narrower|heavier|lighter) for\b|\bthe same in effect\b", re.I)  # 「a narrower notice」は向きの語でない
 SEE = re.compile(rf"See Section ({N}) \((\d+\.\d+-\d+)\)\.")
-OTHER = re.compile(r"\bACD-(\d+\.\d+)\b|\b(?:earlier|previous|prior) (?:draft|version)s?\b", re.I)
+OTHER = re.compile(r"\bACD-(\d+\.\d+)\b(?!\.[a-z]|-[A-Z])|\b(?:earlier|previous|prior) (?:draft|version)s?\b", re.I)
 
 
 def flat(s: str) -> str:
@@ -67,7 +67,17 @@ def table(text: str, head: str) -> list[str] | None:
     if not m:
         return None
     body = re.sub(r"(?<=\d)\([a-z]\)", "", flat(m[1]))  # 「2.5(d)」の小項目の印を先に外す (説明の括弧の入れ子を無くす)
-    return re.findall(r"\d+\.\d+", re.sub(r"\([^()]*\)", "", body))
+    return re.findall(r"\d+\.\d+", re.sub(r"\([^()]*\)|\[[^\[\]]*\]", "", body))
+
+
+def table_base(text: str, head: str) -> set[str]:
+    """末の表の [ ] の中の、出す版の条番号。
+
+    >>> sorted(table_base("No change in effect:\\n  1.1 [1.1]; 2.7 [2.4,\\n  4.4].\\n", "No change in effect")), table("No change in effect:\\n  1.1 [1.2]; 2.7.\\n", "No change in effect")
+    (['1.1', '2.4', '4.4'], ['1.1', '2.7'])
+    """
+    m = re.search(rf"(?m)^{re.escape(head)}:((?:.|\n)*?)(?=\n\n|\Z)", text)
+    return {c for g in re.findall(r"\[([^\[\]]*)\]", m[1]) for c in re.findall(r"\d+\.\d+", g)} if m else set()
 
 
 SAMPLE = """   1.7-1. Section 1.3 [ACD-1.4 Section 1.4, 2.8]. Narrower for recipients. A successor licenses only what it acquires
@@ -89,6 +99,8 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
     []
     >>> problems(SAMPLE.replace("Binds heirs.", "Binds heirs; narrower for heirs."), FINAL, BASE)
     ['1.7-2: 向きの語が 2 度在る (1 項に向きは 1 つ —— 項を割る)']
+    >>> problems(SAMPLE.replace("Binds heirs.", "A narrower notice counts. See LICENSES/ACD-1.7.known-limits.md."), FINAL, BASE)
+    []
     >>> problems(SAMPLE.replace("Section 7.2(a) [ACD-1.4 Section 2.8]. Heavier for the Dedicator", "Section 1.3 [ACD-1.4 Section 2.8]. Narrower for recipients"), FINAL, BASE)
     ['1.7-2: 主の条 1.3 と向き「Narrower」が 1.7-1 と同じ (1 つの項にまとめる)', '1.7-1: 指した 1.7-2 の主の条は 1.3 で、7.2(a) でない', '最終の版の条で、どの項にも「No change in effect」にも無い: 7.2']
     >>> problems(SAMPLE.replace("Binds heirs.", "Compared with ACD-1.6, binds heirs."), FINAL, BASE)
@@ -138,6 +150,7 @@ def problems(text: str, final: str, base: str, base_id: str = "1.4") -> list[str
     if same is None or gone is None:
         out.append(f"末の表「No change in effect:」と「Removed from ACD-{base_id}:」が要る (無ければ「none」と書く)")
     same, gone = set(same or []), set(gone or [])
+    named_base |= table_base(text, "No change in effect")
     f, b = clauses(final), clauses(base)
     order = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in c.split(".")]))
     for label, extra in (("最終の版に無い条を名指す", (named_final | same) - f), (f"ACD-{base_id} に無い条を名指す", (named_base | gone) - b),
@@ -160,8 +173,12 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
     ['対応表に無い前の項: 1.6-90']
     >>> carried("1.6-60\t1.7-9\n1.6-61\tdropped\n", SAMPLE, ["   1.6-60. a\n"])
     ['1.6-60: 行き先 1.7-9 が新しい一覧に無い', '1.6-61: 行き先も「dropped: 理由」も無い', '前の一覧に無い項を名指す: 1.6-61']
+
+    「=N.M」は「No change in effect」の条、「#removed」「#words」は末の「Removed」の表とその次の段 (字の消えた句) を指す:
+    >>> carried("1.6-60\t=4.5,1.7-1\n1.6-61\t#words\n1.6-62\t=7.2\n", SAMPLE, ["   1.6-60. a\n   1.6-61. b\n   1.6-62. c\n"])
+    ['1.6-62: 行き先 =7.2 が「No change in effect」に無い']
     """
-    new = {k for k, _ in items(text)}
+    new, same = {k for k, _ in items(text)}, set(table(text, "No change in effect") or [])
     want = {k for t in old for k, _ in items(t)}
     have, out = set(), []
     for ln in rows.splitlines():
@@ -170,7 +187,9 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
         k, _, to = ln.partition("\t")
         have.add(k)
         dest = re.findall(r"\d+\.\d+-\d+", to) if not to.startswith("dropped: ") else None
-        if dest == []:
+        kept = re.findall(r"=(\d+\.\d+)", to)
+        out += [f"{k}: 行き先 ={c} が「No change in effect」に無い" for c in kept if c not in same]
+        if dest == [] and not kept and to.strip() not in ("#removed", "#words"):
             out.append(f"{k}: 行き先も「dropped: 理由」も無い")
         out += [f"{k}: 行き先 {d} が新しい一覧に無い" for d in dest or [] if d not in new]
     order = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in re.split(r"[.-]", c)]))

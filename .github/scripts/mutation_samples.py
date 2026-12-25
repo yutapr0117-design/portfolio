@@ -566,6 +566,33 @@ _MUTATIONS_TAIL.append({
     "replace": "            if True:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468ag: 逐条の冊の 10.6 の行から T579 の名指しを外す —— 主表で草案へ入れた試作が逐条の冊に出ない形 (2026-12-10 の型・"
+            "2026-12-25 に 1.7 の冊で足し直した)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
+    "find": "trim 200・T579",
+    "replace": "trim 200",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 468al: UNIQUE-READING の 1.3 の行から T428 の名指しを外す —— 主表で草案へ入れた試作が UNIQUE-READING に出ない形 (2026-12-13 の型・"
+            "2026-12-25 に 1.7 の冊で足し直した)",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-UNIQUE-READING.md",
+    "find": "T428",
+    "replace": "T000",
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 468aq: 変更の一覧の「変わらない」の表から 9.3 を落とす —— 本文の条がどの項にも末の表にも無いのに緑の形 (書き落とし・議題 173 の甲・"
+            "2026-12-25・機械層 b4c023)",
+    "file": CURRENT_CHANGES,
+    "find": "9.3 [15.3, 15.4]; ",
+    "replace": "",
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
