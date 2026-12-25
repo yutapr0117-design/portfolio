@@ -234,3 +234,7 @@ own: The new language, next to the nearest approved text
 own: Nothing, in this sentence alone — 0BSD is as unconditional
 own: ACD-1.4 uses the Directive's own verbs
 own: Narrower in express words for recipients; the effect is likely kept.
+# 我々の文（ACD-1.6-CHANGELIST-APPENDIX.md の変更の一覧の項 1.6-60・1.6-71・1.6-91）。REVIEWERS.md の "Full change records" が、本文と合わせて読む項として引く（2026-12-25・issue 21302）
+own: The same in effect; narrower for recipients as to what an heir held of its own
+own: the same in effect
+own: Wider for recipients
