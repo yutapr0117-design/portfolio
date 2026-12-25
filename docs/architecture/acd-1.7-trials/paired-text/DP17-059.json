@@ -1,0 +1,26 @@
+{
+  "id": "DP17-059",
+  "section": "5.5",
+  "title": "別素材の管理主体とサービス利用者を区別する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      380,
+      388
+    ],
+    "phrase": "the terms or measures that the Dedicator applies to that material,"
+  },
+  "trial": {
+    "lines": [
+      339,
+      347
+    ],
+    "phrase": "terms or measures the Dedicator applies to that material"
+  },
+  "counterexample": "terms or measures the recipient applies to that material",
+  "clause_word_delta": -2,
+  "read_with": "5.1",
+  "scenario": "D自身の別素材にDが制限を付ける例と、受領者が持ち帰った素材に独自の制限を付ける例を比較する。",
+  "review": "除外の根拠となる措置を誰が適用したかを追う。D以外の独自条件が有効かはここでは決めない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
