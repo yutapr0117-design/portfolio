@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (1 冊目) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -31,6 +31,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (1 冊目) / LICENSE
 
 - 1 冊目の「§12 MORAL RIGHTS」の位置に、移した問いの一覧と指し先の段を置いた。
 - `README.md` の文書の表と `file-size-budget.md` の行を足した。
+- 2026-12-26: §12 の最初の 2 問（人格権は放棄できない・遺族を縛れるか）の答えを、出す版 ACD-1.4 の語で書き直した（issue 21565）。最初の問いは「日本法では」から「在る国では」へ広げた。日本法の細かい点は `ACD-1.0.review-responses-boilerplate.md` の Q31 が持つ。
 
 ## Audience-specific notes
 
