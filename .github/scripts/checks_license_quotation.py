@@ -236,7 +236,12 @@ def run(ctx):
                 # 候補 0 に消え、誤帰属を検査しなくなる。小項は従来どおり親条で帰属を見る。
                 _refs470 |= {n.split("(", 1)[0] for m in _range470.finditer(_noq470)
                              for n in _numbers470(m, _known470)}
-                if not _refs470:
+                # 変更の一覧の付録 (確定で CHANGES-*.txt を逐語で写す冊) の末の段は「2.9 (that nothing "…"; …)」の形で、頭の番号に Section を
+                #   付けない (2026-12-25・確定の予行で 1.7 の FROM-1.0 が一覧の外の RED になった)。引用の直前の頭だけをその引用の条に数える ——
+                #   段落の頭を全部足すと、番号の取り違えが同じ段の別の頭で覆われて見えなくなる
+                _heads470 = ([(_m.start(1), _m.group(1)) for _m in re.finditer(r"(?:^|[;:])\s+(\d{1,2}\.\d{1,2}) \(", _txt470)]
+                             if re.match(r"ACD-1\.\d-CHANGELIST-(?:APPENDIX|FROM-)", _f470.name) else [])
+                if not _refs470 and not _heads470:
                     continue
                 # 版を名に持つ作業の文書 (ACD-1.4-…-TRIAL・CHANGELIST など) は自分の節にも § を振る (§14.22) ので、条の番号と
                 #   区別できない。版の地図はそれ以外の文書 (1.0 のドシエと入口) の、版を 1 つだけ名乗る段落に当てる
@@ -260,9 +265,9 @@ def run(ctx):
                 if _fv470:
                     _pv470 = f"1.{int(_fv470.group(1).split('.')[1]) - 1}"
                     _accept470 += [_vers470[_pv470]] if _pv470 in _vers470 and _pv470 != "1.0" else []
-                def _cov_of470(_m):
+                def _cov_of470(_m, _head=()):
                     _c = set()
-                    for _r470 in _refs470:
+                    for _r470 in (*_refs470, *_head):
                         _c.add(_r470)
                         if "." not in _r470:  # \u00a715 は \u00a715.2 を覆う
                             _c |= {_k for _k in _m if _k.startswith(_r470 + ".")}
@@ -275,7 +280,8 @@ def run(ctx):
                     if len(_quote470.split()) < 5 or not re.search(r"[A-Za-z]{3}", _quote470):
                         continue
                     _nq470 = re.sub(r"[.,;:]+$", "", _norm470(_quote470)).strip()
-                    _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m)) for _m in _accept470]
+                    _head470 = [_h for _at, _h in _heads470 if _at < _qm470.start()][-1:]
+                    _owns470 = [({_k for _k, _v in _m.items() if _nq470 in _v}, _cov_of470(_m, _head470)) for _m in _accept470]
                     _own470 = next((_o for _o, _c in _owns470[:len(_maps470)] if _o), set())
                     if not _own470:
                         continue  # \u30e9\u30a4\u30bb\u30f3\u30b9\u672c\u6587\u3067\u306a\u3044\u3082\u306e\u306f\u6bcd\u6570\u5916
