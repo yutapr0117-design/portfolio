@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-EFFECT-DIFF.md
 audience: 次のセッションの実装者 / 監査人 / 法律家 / 提出者
 last-updated: 2026-12-25
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt（門で読まれた本文・権威）/ LICENSES/ACD-1.4.txt（比較元・出す版）/ LICENSES/CHANGES-ACD-1.6.txt（読み手に渡した一覧）/ LICENSES/ACD-1.6-GATE.md（門と結果）/ LICENSES/GATE-REPORTS-1.6.txt（2 席の生の報告）
+canonical-ref: LICENSES/ACD-1.6.txt（門で読まれた本文・権威）/ LICENSES/ACD-1.4.txt（比較元・出す版）/ LICENSES/CHANGES-ACD-1.6.txt（読み手に渡した一覧）/ LICENSES/ACD-1.6-GATE.md（門と結果）/ LICENSES/GATE-REPORTS-1.6.txt（2 席の生の報告）
 reachable-via: LICENSES/README.md
 ---
 

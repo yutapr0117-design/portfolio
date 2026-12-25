@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
 last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む項目の全数の表・合議の記録) / LICENSES/ACD-1.6-DRAFT.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.5.txt (直前の確定テキスト) / LICENSES/ACD-1.5-CLARITY-TRIAL.md (1.5 の試作・§14〜§23 の種がここへ続く)
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST.md (採否の記録先・取り込む項目の全数の表・合議の記録) / LICENSES/ACD-1.6.txt (試作の対象・この file は草案を上書きしない) / LICENSES/ACD-1.5.txt (直前の確定テキスト) / LICENSES/ACD-1.5-CLARITY-TRIAL.md (1.5 の試作・§14〜§23 の種がここへ続く)
 ---
 
 # ACD-1.6 草案の試作

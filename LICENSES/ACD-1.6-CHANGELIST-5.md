@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.6-CHANGELIST-5.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter
 last-updated: 2026-12-23
 reachable-via: ACD-1.6-CHANGELIST.md
-canonical-ref: LICENSES/ACD-1.6-CHANGELIST-4.md (議題 117〜148) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録の手順と移した経緯) / LICENSES/ACD-1.6-DRAFT.txt (草案)
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST-4.md (議題 117〜148) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録の手順と移した経緯) / LICENSES/ACD-1.6.txt (草案)
 ---
 
 # ACD-1.6 CHANGELIST（5）—— 合議の記録（議題 149 から・以後の決定の行もここへ足す）

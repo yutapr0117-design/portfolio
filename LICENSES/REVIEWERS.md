@@ -11,7 +11,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to
 ## The short path, and what it costs you
 
 **You are a volunteer. Nothing here is required reading.** Measured 2026-12-25, the analysis in
-this directory — everything except `rounds/` — is **1,201,465 words**, **204 times the licence** (re-measured by `sync_stated_counts.py`), and
+this directory — everything except `rounds/` — is **1,218,846 words**, **207 times the licence** (re-measured by `sync_stated_counts.py`), and
 more than that in fact, because Japanese is not space-delimited. `rounds/` holds the primary
 sources verbatim so that every quotation can be checked against what was actually sent; **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
@@ -155,7 +155,7 @@ difference. The question is being asked now, and a 2017 precedent may weigh less
 
 **The word limit covers one count of two.** The limit counts from the title, as GPL-3.0's 5,644 does, and that count of GPL-3.0 includes its preamble, while the draft has none. The 1.6 draft's terms, from Section 1 up to END OF TERMS, have 5,384 words, 767 more than GPL-3.0's counted the same way (4,617). So the limit keeps the draft no longer than GPL-3.0 counted from the title, and does not make its terms shorter than GPL-3.0's; on that count the draft is long, as ACD-1.4 is (register B3; the internal record of the limit says the same, `ACD-1.6-CHANGELIST-2.md`, in Japanese). Other side: the added words were adopted to close readings that the shorter text left open, and they do not come from conditions on the recipient, which Section 4.1 of the draft excludes, with the exceptions it names; a reviewer may still weigh the words rather than their kind.
 
-**There are six frozen texts, and they are frozen for different reasons.** *(2026-10-29: this table said "two" and named 1.0 as the applied licence after 1.2 and 1.3 had been frozen; corrected.)*
+**There are seven frozen texts, and they are frozen for different reasons.** *(2026-10-29: this table said "two" and named 1.0 as the applied licence after 1.2 and 1.3 had been frozen; corrected.)*
 
 | | |
 | :-- | :-- |
@@ -168,7 +168,7 @@ difference. The question is being asked now, and a 2017 precedent may weigh less
 
 **No frozen text moves.** A defect found in a frozen text is recorded in the errata or the self-audit and
 repaired only in a later version. The errata also contain some regressions introduced by successors
-(E24, E25 and E34); each entry identifies the affected versions. **If ACD-1.4 is submitted, it will not be changed while it is under review:** a later version would come only by withdrawing 1.4 and resubmitting, after the review comments have been gathered so that the changes come together — the review-process page's rule that a licence cannot be changed while it is being considered, as Pamela Chestek applied it to another submitter on `license-review`, 2026-03-15 (`ACD-1.0.review-readings-6.md` §1.471). All six are pinned by SHA-256 in
+(E24, E25 and E34); each entry identifies the affected versions. **If ACD-1.4 is submitted, it will not be changed while it is under review:** a later version would come only by withdrawing 1.4 and resubmitting, after the review comments have been gathered so that the changes come together — the review-process page's rule that a licence cannot be changed while it is being considered, as Pamela Chestek applied it to another submitter on `license-review`, 2026-03-15 (`ACD-1.0.review-readings-6.md` §1.471). All seven are pinned by SHA-256 in
 [`FROZEN.md`](FROZEN.md) and checked in CI; the command to verify that is below.
 
 **Full change records, by version.** 1.0 → 1.1: the header of [`ACD-1.1.txt`](ACD-1.1.txt) and the entries of
@@ -265,7 +265,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 `ACD-OSI-BOTTLENECKS.md` B14. **The disclosure remains unchanged.**
 
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
-**Check 453 in CI pins the SHA-256 of fifteen files** (`FREEZE-DATA` in `FROZEN.md`:
+**Check 453 in CI pins the SHA-256 of nineteen files** (`FREEZE-DATA` in `FROZEN.md`:
 each frozen text and descriptor, and the SPDX XML of 1.0, 1.4 and 1.5), none of them
 submitted for approval (ACD-1.5 is the one this repository applies) — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
@@ -439,7 +439,7 @@ grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
 # The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
 awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
-# Verify that the text you are reading is the text that is pinned      → 15× OK
+# Verify that the text you are reading is the text that is pinned      → 19× OK
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
 ```
 
@@ -449,8 +449,8 @@ come from the same checkout, `OK` alone does not authenticate that record or pro
 posted to the mailing list: changing both a file and its expected digest can still produce `OK`.
 For a historical comparison, use a trusted digest or attachment retained separately from the
 previously reviewed record. The attachment check above also distinguishes the attached body
-from the complete repository file. The local check prints `OK` for all fifteen files (re-run
-2026-12-23, together with the three counts above: 0, 1 and 16).
+from the complete repository file. The local check prints `OK` for all nineteen files (re-run
+2026-12-25, together with the three counts above: 0, 1 and 16).
 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
@@ -519,7 +519,7 @@ between this instrument and approval, which is the most self-critical thing here
 | [`AUDIT-LEDGER.md`](AUDIT-LEDGER.md) | Japanese | How each class of claim in this dossier was verified, with the counts and the residue |
 | [`BLIND-SPOTS.md`](BLIND-SPOTS.md) | Japanese | The dimensions we have used to look for our own defects, and the ones we have not |
 | [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md) | Japanese | Contemporary instruments under review, and what we would change if each is approved, rejected, revised or stalls |
-| [`ACD-1.1-CHANGELIST.md`](ACD-1.1-CHANGELIST.md) / [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) / [`ACD-1.3-CHANGELIST.md`](ACD-1.3-CHANGELIST.md) / [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) / [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) / [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) | Japanese | What each successor changes, and why, one erratum at a time |
+| [`ACD-1.1-CHANGELIST.md`](ACD-1.1-CHANGELIST.md) / [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) / [`ACD-1.3-CHANGELIST.md`](ACD-1.3-CHANGELIST.md) / [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md) / [`ACD-1.5-CHANGELIST.md`](ACD-1.5-CHANGELIST.md) / [`ACD-1.6-CHANGELIST.md`](ACD-1.6-CHANGELIST.md) / [`ACD-1.7-CHANGELIST.md`](ACD-1.7-CHANGELIST.md) | Japanese | What each successor changes, and why, one erratum at a time |
 | [`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) | Japanese | Defects the successor drafts introduce themselves |
 | [`ACD-1.4-ADVERSARIAL-TRIAGE.md`](ACD-1.4-ADVERSARIAL-TRIAGE.md) | Japanese | An external adversarial audit of the 1.4 draft (172 points, supplied 2026-11-01), triaged one row at a time: what was already known, what is a deliberate trade, what needs counsel, and what was new and repaired in the draft. **An AI-written review, not a legal review** |
 | [`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) | Japanese | The record of one archive excavation, kept because the method is reusable |

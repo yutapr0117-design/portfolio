@@ -1,31 +1,31 @@
 ---
 file: LICENSES/ACD-1.6-CHANGELIST.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-04
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt / LICENSES/ACD-1.5.txt
+last-updated: 2026-12-25
+canonical-ref: LICENSES/ACD-1.6.txt / LICENSES/ACD-1.5.txt
 ---
 
 # LICENSES/ACD-1.6-CHANGELIST.md
 
 ## What
 
-ACD-1.5 から ACD-1.6 の草案へ加える変更の理由と費用の記録。2026-12-04 に空の表から始めた。
+ACD-1.5 から ACD-1.6 へ採った変更の記録。2026-12-25 の確定時点の草案ヘッダを付録へ保存した。
 
 ## Why
 
-英文の変更一覧と、各変更を採る理由・費用を同じ本文差分へ結び付ける。
+確定本文と、変更を採った理由・その時点の一覧を結び付けて残す。
 
 ## How
 
-変更が入るときに表へ足し、`CHANGES-ACD-1.6.txt` と `ACD-1.6-DRAFT.txt` の差分へ当てる。
+変更表と付録を `ACD-1.6.txt` に当てて読む。次版の変更は `ACD-1.7-CHANGELIST.md` に記録する。
 
 ## Constraints
 
-件数や条番号を裏面へ複写しない。現在の表と本文が根拠である。
+確定時点の記録を次版の作業一覧として書き換えない。
 
 ## Change impact
 
-版を確定すると、確定時点の草案ヘッダがこの記録の付録へ保存される。
+過去の記録への訂正が必要なら時点と対象版を明記し、保存した本文や付録と区別する。
 
 ## Audience-specific notes
 

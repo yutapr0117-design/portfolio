@@ -3,7 +3,7 @@ file: LICENSES/ACD-1.6-LEGAL-HOLES.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
 last-updated: 2026-12-23
 reachable-via: README.md
-canonical-ref: LICENSES/ACD-1.6-DRAFT.txt (当てる本文) / LICENSES/ACD-1.6-CLARITY-TRIAL.md (直しの試作) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録)
+canonical-ref: LICENSES/ACD-1.6.txt (当てる本文) / LICENSES/ACD-1.6-CLARITY-TRIAL.md (直しの試作) / LICENSES/ACD-1.6-CHANGELIST.md (合議の記録)
 ---
 
 # ACD-1.6 草案の法的な隙と矛盾の台帳（束 L・議題 81）

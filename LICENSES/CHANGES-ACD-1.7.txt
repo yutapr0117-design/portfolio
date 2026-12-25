@@ -1,0 +1,8 @@
+ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
+
+  The reasons for each change are in LICENSES/ACD-1.7-CHANGELIST.md (in
+  Japanese).
+
+  Changes in this draft, relative to ACD-1.6:
+
+    * ACD-1.6: 5395 words, 55 clauses. This draft: 5395 words, 55 clauses.

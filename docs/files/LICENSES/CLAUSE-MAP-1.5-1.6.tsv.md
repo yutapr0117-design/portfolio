@@ -2,7 +2,7 @@
 file: LICENSES/CLAUSE-MAP-1.5-1.6.tsv
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-23
-canonical-ref: LICENSES/ACD-1.5.txt / LICENSES/ACD-1.6-DRAFT.txt (両版の本文) / LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt (1.5 からの各変更) / LICENSES/ACD-1.6-CHANGELIST.md (各変更の理由・日本語)
+canonical-ref: LICENSES/ACD-1.5.txt / LICENSES/ACD-1.7-DRAFT.txt (両版の本文) / LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt (1.5 からの各変更) / LICENSES/ACD-1.6-CHANGELIST.md (各変更の理由・日本語)
 ---
 
 # LICENSES/CLAUSE-MAP-1.5-1.6.tsv

@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-13
-canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6-DRAFT.txt
+canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6.txt
 ---
 
 # LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED-2.md

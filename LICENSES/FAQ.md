@@ -575,7 +575,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 | 確定・凍結済みの後継版 1.3（2026-10-25・未提出・2026-11-23 まで適用） | `LICENSES/ACD-1.3.txt` / `LICENSES/ACD-1.3-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.4（2026-11-23・未提出・出す版・2026-12-04 まで適用） | `LICENSES/ACD-1.4.txt` / `LICENSES/ACD-1.4-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.5（2026-12-04・1.4 を少ない語で書き直した版・このリポジトリに適用中・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 を出す） | `LICENSES/ACD-1.5.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
-| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.6-DRAFT.txt` / `LICENSES/ACD-1.6-CHANGELIST.md`（合議の記録の続きは `-2`〜`-4`）/ 出す版 1.4 からの差と効果の向き `LICENSES/CHANGES-ACD-1.6.txt` |
+| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.7-DRAFT.txt` / `LICENSES/ACD-1.6-CHANGELIST.md`（合議の記録の続きは `-2`〜`-4`）/ 出す版 1.4 からの差と効果の向き `LICENSES/CHANGES-ACD-1.6.txt` |
 | 次版の草案で**分かっていて残した隙**（英語・開示する一覧の草案）と、法的な穴の台帳 | `LICENSES/ACD-1.6.known-limits.md` / `LICENSES/ACD-1.6-LEGAL-HOLES.md`（残る行・閉じた行の冊は冒頭が名指す） |
 | 機械可読な記述子 | `LICENSES/ACD-1.4.machine.json` / `LICENSES/ACD-1.4.spdx.xml`（1.0 の版は `ACD-1.0.machine.json` / `ACD-1.0.spdx.xml`） |
 
