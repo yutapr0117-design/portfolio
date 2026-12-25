@@ -50,3 +50,8 @@ GitHub Actions
 
 ### For third parties
 - AI 実装に安全に委任する CI 多層防御の実装例
+
+### 飛ばす条件（議題 172・2026-12-25）
+- head の branch が `codex/` か `acd17/` で始まる PR では、この job を回さない。個別の PR は merge せず、束の PR で回す。main への push と、ほかの全部の branch では回る。
+- GitHub の画面は skip を成功と扱う。**個別の PR を画面から直接 merge しない**（`safe_merge.py` は、この job の SUCCESS だけを通す）。
+- 個別の PR を開いた AI は、自分の誤りを CI から知らされない。束を作る時に見つかる。
