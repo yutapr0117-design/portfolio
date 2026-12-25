@@ -610,6 +610,24 @@ _MUTATIONS_TAIL.append({
     "advisory": True,
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 468aq: 1.0 からの差の冊の「変わらない」の表から 10.7 を落とす —— 1.7 の条と 1.0 の 10.5・16.6 が、どの項にも表にも無いのに緑の形"
+            " (2026-12-25・機械層 b4c023)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": '10.7 [10.5, 16.6].',
+    "replace": '',
+    "advisory": True,
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 468aq: 1.0 からの差の冊の項に、途中の版と比べる文を足す —— 前の版の説明が正味の差の横に残る形 (1.0 からの差の旧い冊の 6 項の型・"
+            "2026-12-25・機械層 b4c023)",
+    "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
+    "find": 'ACD-1.0 set it aside for the disclaimers',
+    "replace": 'ACD-1.0, unlike ACD-1.5, set it aside for the disclaimers',
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

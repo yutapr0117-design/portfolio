@@ -210,6 +210,10 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
     「=N.M」は「No change in effect」の条、「#removed」「#words」は末の「Removed」の表とその次の段 (字の消えた句) を指す:
     >>> carried("1.6-60\t=4.5,1.7-1\n1.6-61\t#words\n1.6-62\t=7.2\n", SAMPLE, ["   1.6-60. a\n   1.6-61. b\n   1.6-62. c\n"])
     ['1.6-62: 行き先 =7.2 が「No change in effect」に無い']
+
+    1 つの旧項は 1 行。2 行に分けた旧項・同じ行き先の繰り返し・空の理由・書式の外の字も挙げる (OpenAI Codex の CL17-0031 の案・2026-12-25 に採った):
+    >>> carried("1.6-60\t1.7-1\n1.6-60\t1.7-2, 1.7-2\n1.6-61\tdropped:  \n1.6-62\t1.7-1, x\n", SAMPLE, ["   1.6-60. a\n   1.6-61. b\n   1.6-62. c\n"])
+    ['1.6-60: 対応表に 2 行在る', '1.6-60: 同じ行き先が 2 度在る', '1.6-61: 行き先も「dropped: 理由」も無い', '1.6-62: 行き先の書式が外れる (x)']
     """
     new, same = {k for k, _ in items(text)}, set(table(text, "No change in effect") or [])
     want = {k for t in old for k, _ in items(t)}
@@ -217,14 +221,27 @@ def carried(rows: str, text: str, old: list[str]) -> list[str]:
     for ln in rows.splitlines():
         if not ln.strip() or ln.startswith("#"):
             continue
-        k, _, to = ln.partition("\t")
+        k, to = (x.strip() for x in ln.partition("\t")[::2])
+        if k in have:
+            out.append(f"{k}: 対応表に 2 行在る")
         have.add(k)
-        dest = re.findall(r"\d+\.\d+-\d+", to) if not to.startswith("dropped: ") else None
-        kept = re.findall(r"=(\d+\.\d+)", to)
-        out += [f"{k}: 行き先 ={c} が「No change in effect」に無い" for c in kept if c not in same]
-        if dest == [] and not kept and to.strip() not in ("#removed", "#words"):
+        if re.match(r"dropped:\s*\S", to):
+            continue
+        dest = [x.strip() for x in to.split(",") if x.strip()]
+        if not dest or to.startswith("dropped"):
             out.append(f"{k}: 行き先も「dropped: 理由」も無い")
-        out += [f"{k}: 行き先 {d} が新しい一覧に無い" for d in dest or [] if d not in new]
+            continue
+        if len(dest) != len(set(dest)):
+            out.append(f"{k}: 同じ行き先が 2 度在る")
+        for d in dict.fromkeys(dest):
+            if re.fullmatch(r"\d+\.\d+-\d+", d):
+                if d not in new:
+                    out.append(f"{k}: 行き先 {d} が新しい一覧に無い")
+            elif re.fullmatch(r"=\d+\.\d+", d):
+                if d[1:] not in same:
+                    out.append(f"{k}: 行き先 {d} が「No change in effect」に無い")
+            elif d not in ("#removed", "#words"):
+                out.append(f"{k}: 行き先の書式が外れる ({d})")
     order = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in re.split(r"[.-]", c)]))
     if want - have:
         out.append(f"対応表に無い前の項: {order(want - have)}")
