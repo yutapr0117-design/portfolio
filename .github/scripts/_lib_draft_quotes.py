@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""草案の冒頭の変更の一覧が引く文の照らし (Check 468b の本体・2026-12-25・本文の役の注文・議題 173)。
+
+引く文は、いまの草案の本文に在ること。旧文の引用は、直前の語 (in place of・formerly ほか) で見分けて除く (2026-11-12 からの形)。
+
+1.7 から、変更の一覧は出す版 (ACD-1.4) と最終の本文の差を条ごとに書き、出す版の字も引用符で引く。その引用は、除くのではなく出す版の
+凍結した本文に当てる。通すのは次のどちらかの時だけ:
+  - 引用の在る文が、出す版を名指す (「ACD-1.4 said that … "reaches nothing else"」)
+  - 引用の在る項の頭「[ACD-1.4 Section 2.7, 3.2]」が名指す条の中に、その字が在る
+比べる相手の版は、一覧の題の行「CHANGES FROM ACD-N.M」から取る。直前の版 (1.6 までの一覧) を名指す冊では、この道は開かない
+(凍結した本文が在っても、一覧の題が出す版を名乗るときだけ)。
+
+拾わないもの (逆側): 出す版に在って草案から消えた字を、草案の新しい字として引く誤りは、上の条件に当たれば通る。両方に無い引用は赤のまま。
+
+  python3 .github/scripts/_lib_draft_quotes.py --self-test
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+RULE = "-" * 80
+OLD = re.compile(r"(where it (?:said|began|reached one|restricted)|no longer says(?: that)?(?: it \w+)?"
+                 r"|instead of(?: only)?(?: where)?(?: a \w+)?|in place of|used to say|formerly)\W*$", re.I)
+ITEM = re.compile(r"(?<!\S)\d+\.\d+-\d+\. ")
+CUT = re.compile(r"(?<=[.;:])\s+(?=[A-Z0-9])|(?<=[.;:][\"”])\s+(?=[A-Z0-9])|(?<=\S)\s+(?=\d+\.\d+-\d+\. )")
+
+
+def base_version(changes: str) -> str | None:
+    """一覧の題の行が名乗る、比べる相手の版。
+
+    >>> base_version("ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.\\n\\n  x"), base_version("Notes\\n")
+    ('1.4', None)
+    """
+    m = re.search(r"CHANGES FROM ACD-(\d+\.\d+)", changes.split("\n", 1)[0])
+    return m[1] if m else None
+
+
+def clause_texts(text: str) -> dict[str, str]:
+    """本文 (区切り線より下) の条 → 空白を均した字。"""
+    parts = re.split(r"(?m)^  (\d+\.\d+) ", text.split(RULE, 1)[-1])
+    return {k: " ".join(re.split(r"(?m)^(?:\d+\. [A-Z]|END OF TERMS)", v)[0].split()) for k, v in zip(parts[1::2], parts[2::2])}
+
+
+def missing_quotes(header: str, body: str, base: str | None = None, base_text: str = "") -> list[str]:
+    r"""冒頭が引く文のうち、本文にも、上の条件で出す版の本文にも無いもの。
+
+    >>> new = "  2.1  all Covered Rights, for their full terms\n"
+    >>> old = RULE + "\n  2.7  This Dedication reaches nothing else.\n  4.2  A perpetual licence arising from any use of the Work.\nEND OF TERMS\n"
+    >>> h = '1.7-1. Section 2.1 [ACD-1.4 Section 4.2]. Wider. The words "arising from any use of the Work" are gone. "Perpetual" becomes "their full terms". '
+    >>> h += 'ACD-1.4 said that it "reaches nothing else" (Section 2.7).'
+    >>> missing_quotes(h, new, "1.4", old)
+    []
+    >>> missing_quotes(h.replace("any use", "each use"), new, "1.4", old)
+    ['arising from each use of the Work']
+    >>> missing_quotes(h.replace("ACD-1.4 said that it", "It"), new, "1.4", old), len(missing_quotes(h, new))
+    (['reaches nothing else'], 3)
+    >>> missing_quotes('It says "their full terms", in place of "for ever", under "ACD-N.N".', new)
+    []
+    """
+    h, b = " ".join(header.split()), " ".join(body.split())
+    old_all, old_by = " ".join(base_text.split(RULE, 1)[-1].split()), clause_texts(base_text) if base else {}
+    at = [i for i, ch in enumerate(h) if ch == '"']
+    cuts = [0] + [m.end() for m in CUT.finditer(h)] + [len(h)]
+    out = []
+    for a, z in zip(at[0::2], at[1::2]):
+        q = h[a + 1:z].rstrip(" .,;:")
+        if re.fullmatch(r"[A-Za-z-]*N(?:\.N)?", q) or OLD.search(h[max(0, a - 45):a]):
+            continue
+        parts = [p.strip(" .,;:") for p in re.split(r"\.\.\.|…", q) if len(p.strip()) > 3]
+        if all(p in b for p in parts):
+            continue
+        if base:
+            start = max(c for c in cuts if c <= a)
+            sentence = h[start:min(c for c in cuts if c > a)]
+            heads = [m for m in ITEM.finditer(h, 0, a)]
+            named = re.match(rf"[^\[\]]*\[ACD-{re.escape(base)} Sections? ([^\]]*)\]", h[heads[-1].end():a]) if heads else None
+            pool = " ".join(old_by.get(c, "") for c in re.findall(r"\d+\.\d+", named[1])) if named else ""
+            had = lambda text: all(p in text or p[:1].lower() + p[1:] in text for p in parts)  # 文の頭に置いて大文字にした引用も同じ字
+            if had(pool) or (f"ACD-{base}" in sentence and had(old_all)):
+                continue
+        out.append(q)
+    return out
+
+
+if __name__ == "__main__":
+    if any(a in ("-h", "--help") for a in sys.argv[1:]):
+        print(__doc__)
+        sys.exit(0)
+    if sys.argv[1:] == ["--self-test"]:
+        import doctest
+        res = doctest.testmod(sys.modules[__name__])
+        print(f"draft-quotes self-test: {res.attempted - res.failed} passed / {res.attempted}")
+        sys.exit(1 if res.failed else 0)
+    sys.exit(__doc__)

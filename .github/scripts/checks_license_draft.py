@@ -78,7 +78,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        `_lib_draft_markers.py` の `STATE_WORDS_468R` / `STATE_EXEMPT_468R` が権威 (§14.29 は最初の測定の記録)。除外の句が条から消えたら RED。
        **468b は草案の冒頭の変更一覧が引く「新しい文」が本文に在ることを見る** —— 試作で条を変えたあと、一覧の言い換えが
        古くなるのを読みでしか見ていなかった (portfolio-aa・2026-11-12)。旧文を示す引用 (where it said / no longer says /
-       instead of など) と、"ACD-N.N" のような識別子の型の例は除く。 (BLOCKING)
+       instead of など) と、"ACD-N.N" のような識別子の型の例は除く。一覧の題が出す版を名乗るときは、その版の字の引用を凍結した
+       本文に当てる (議題 173・2026-12-25・本体は `_lib_draft_quotes.py`)。 (BLOCKING)
        **468ab は、読みが割れる 2 つの型を 0 に保つ** —— 小項の中の "this Section"（節か小項か）と、責任を外す条が
        例外にしていない Dedicator の約束（問い 9 (a)）。T84〜T88 と T83・T88 で 0 にした（2026-11-16・オーナーの依頼）。
        2026-11-20 に 3 つ目の型を足した: 否定の条件が "X or Y" に掛かる句（T126 で §14.2 を 0 にした）。
@@ -227,18 +228,16 @@ def run(ctx):
                 "1.0 は凍結が守るが、草案は誰も守らない)")
         # ── 468b: 冒頭の変更一覧が引く「新しい文」が本文に在る (旧文の引用と識別子の型の例は除く) ─────────
         if "-" * 80 in _t468:
-            _h468b = " ".join(_t468.split("-" * 80, 1)[0].split())
-            _b468b = " ".join(_lic468.split())
-            _q468b = [i for i, ch in enumerate(_h468b) if ch == '"']
-            _old468b = re.compile(r"(where it (?:said|began|reached one|restricted)|no longer says(?: that)?(?: it \w+)?"
-                                  r"|instead of(?: only)?(?: where)?(?: a \w+)?|in place of|used to say|formerly)\W*$", re.I)
-            for _a, _z in zip(_q468b[0::2], _q468b[1::2]):
-                _q = _h468b[_a + 1:_z].rstrip(" .,;:")
-                # 「X, where it said Y」の X は新しい文なので照合する (旧文は Y の側 = 直前の語で見分ける)
-                if re.fullmatch(r"[A-Za-z-]*N(?:\.N)?", _q) or _old468b.search(_h468b[max(0, _a - 45):_a]):
-                    continue
-                if not all(_p.strip(" .,;:") in _b468b for _p in re.split(r"\.\.\.|…", _q) if len(_p.strip()) > 3):
-                    _bad468.append(f"468b: 冒頭の一覧が引く文 {_q[:60]!r} が本文に無い (試作で条を変えたら一覧の言い換えも直す)")
+            from _lib_draft_quotes import base_version as _bv468b, missing_quotes as _mq468b
+            _ch468b = _dr468.with_name("CHANGES-" + _dr468.name.replace("-DRAFT.txt", ".txt"))
+            # 比べる相手の版 (議題 173: 出す版)。一覧の題が名乗り、その凍結した本文が在るときだけ、旧文の引用をそこに当てる
+            _base468b = _bv468b(_ch468b.read_text(encoding="utf-8")) if _ch468b.exists() else None
+            _btxt468b = _dr468.with_name(f"ACD-{_base468b}.txt") if _base468b else None
+            _on468b = bool(_btxt468b and _btxt468b.exists())
+            for _q in _mq468b(_t468.split("-" * 80, 1)[0], _lic468, _base468b if _on468b else None,
+                              _btxt468b.read_text(encoding="utf-8") if _on468b else ""):
+                _bad468.append(f"468b: 冒頭の一覧が引く文 {_q[:60]!r} が本文に無い (試作で条を変えたら一覧の言い換えも直す"
+                               + (f"。ACD-{_base468b} の字なら、文がその版を名指すか、項の頭の [ ] の条に在ること)" if _on468b else ")"))
         # ── 468r: 作用の条に「いまの状態」の語を置かない (後で偽になる文を恒久の本文に書かない) ─────────
         _op468r = re.search(r"(?ms)^1\. [A-Z].*?(?=END OF TERMS)", _lic468)
         _cl468r = dict(zip(*[iter(re.split(r"(?m)^  (\d+\.\d+) ", _op468r.group(0) if _op468r else "")[1:])] * 2))
