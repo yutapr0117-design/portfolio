@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-GAPS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-17
+last-updated: 2026-12-26
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md
 
 ## What
 
-**`SUBMISSION-MATERIALS.md` §1b「gap ごとに、ACD 自身はそれを果たしているか」の分冊（2026-12-17 新設）。** ACD が約束することごとに、作用として果たしているのか、明示しているだけなのかを分けた表と、その前後の段（`against.md` #269 (a)）。**送る文面ではない。**
+**`SUBMISSION-MATERIALS.md` §1b「gap ごとに、ACD 自身はそれを果たしているか」の分冊（2026-12-17 新設）。** ACD が約束することごとに、作用として果たしているのか、明示しているだけなのかを分けた表と、その前後の段（`against.md` #269 (a)）。**送る文面ではない。** 末尾（2026-12-26）は、出す版を 1.7 か 1.8 へ替える日の当て直し —— どの表も持たなかった 3 行と、1.4 の §6.5・前文の理由の文に寄りかかる答えの一覧。
 
 ## Why
 
@@ -26,7 +26,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md
 
 ## Change impact
 
-表の条番号は提出対象（`ACD-1.0.submission.md` の SUBMISSION-TARGET）の版に当てる。提出対象を替えた日に、条と引用を新しい版の本文で照らし直す。
+表の条番号は提出対象（`ACD-1.0.submission.md` の SUBMISSION-TARGET）の版に当てる。提出対象を替えた日に、条と引用を新しい版の本文で照らし直す（1.7 草案での行き先は末尾の節に在る。1.8 で本文が動いたら引き直す）。
 
 ## Audience-specific notes
 
