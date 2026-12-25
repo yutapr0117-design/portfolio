@@ -1,0 +1,26 @@
+{
+  "id": "DP17-017",
+  "section": "4.4",
+  "title": "強い表現の謝辞要請でも条件化しない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      327,
+      330
+    ],
+    "phrase": "however phrased, including for attribution or citation, constitutes a condition, creates an obligation or limits permission."
+  },
+  "trial": {
+    "lines": [
+      288,
+      290
+    ],
+    "phrase": "however phrased, impose no duty or condition, and limit no permission,"
+  },
+  "counterexample": "however phrased, impose a duty or condition, and limit no permission,",
+  "clause_word_delta": -1,
+  "read_with": "10.2",
+  "scenario": "同じ謝辞の希望を任意と書いた場合と命令形で書いた場合を比べる。いずれもDの希望で、適用時に別契約はない。",
+  "review": "文体だけで義務が生じる読みを避ける。§10.2で別条件が示されたかの判定を先に済ませる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
