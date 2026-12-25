@@ -46,3 +46,4 @@ README の表と写しの文は議題 137 の 4 人の条件 (未採用・人も
 - 2026-12-24（機械層・オーナーの依頼 12-24）: `sweep_what` が作る写しの文の頭に「作成: <名>」を入れる。名は file が名乗るもの（`_lib_authoring_ai.authoring_ai`）。前は「Codex の」と決め打ちで、Muse や Duet の file でも Codex と書いた。file が名乗らないときは、その旨を書く（Check 98b が拾う）。自己検査を Check 489 の表に足した（それまで表に無く、doctest は CI で回っていなかった）。
 - 2026-12-25（機械層・統合の注文）: `fetch_heads` —— PR の head を、PR ごとの `git fetch` ではなく、200 本ごとに 1 回の fetch（refspec を並べる）で取る。自動メンテナンスもこの呼び出しでは切る。前の形は fetch のたびに `git maintenance run --auto --detach` を起こし、300 本の束で repack が 243 本重なって load average が 345 になった。
 - 2026-12-25（機械層）: `landed` が PR の起点の中身も見る。main の中身が起点と同じなら、main に在る file への本物の直しとして束ねる。前は #17745（`check_boundaries.py` の直し）を「束の後の push」と読んで飛ばした。
+- 2026-12-25（機械層）: path を `-z` で読む（`paths`）。日本語の名の記録 2 本（LC17）を「dir の外」と読んで飛ばしていた。`fetch_heads` は、head の ref が GitHub から消えた PR を外して続け、番号を名指す（#17233 の 1 本で 200 本の fetch が止まった）。

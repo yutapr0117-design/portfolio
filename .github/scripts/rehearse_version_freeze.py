@@ -454,7 +454,7 @@ def rehearse(tree: Path) -> list[str]:
     today = freeze_day
     nxt_draft = f"ACD-{major}.{int(minor) + 1}-DRAFT.txt"
     rewritten = []
-    for path in git("diff", "--name-only", "HEAD", cwd=tree).split():
+    for path in git("diff", "-z", "--name-only", "HEAD", cwd=tree).split("\0"):
         if not path.endswith(".md") or not (tree / path).exists():
             continue
         for n, line in enumerate((tree / path).read_text(encoding="utf-8").split("\n"), 1):
@@ -464,7 +464,7 @@ def rehearse(tree: Path) -> list[str]:
                     rewritten.append(f"{path}:{n} ({marks[-1]})")
     if rewritten:
         return [f"確定の道具が日付つきの追記の中の作業場の名前を {nxt_draft} へ書き換えた: {rewritten[:5]}"]
-    git("add", "--", *git("ls-files", "--others", "--exclude-standard", cwd=tree).split(), cwd=tree)
+    git("add", "--", *filter(None, git("ls-files", "-z", "--others", "--exclude-standard", cwd=tree).split("\0")), cwd=tree)
     check = subprocess.run([sys.executable, ".github/scripts/check_repository_consistency.py"], cwd=tree, text=True, capture_output=True, env=rehearsal_env)
     out = check.stdout + check.stderr
     if "Traceback" in out:

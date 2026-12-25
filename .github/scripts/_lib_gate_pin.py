@@ -232,7 +232,7 @@ def _git(*args: str) -> str:
 
 def _historical_text(commit: str, rel: str) -> str | None:
     # 削除の commit には file が無い。それ以外の git show の失敗は履歴の欠落として呼び手へ返す。
-    if not _git("ls-tree", "--name-only", commit, "--", rel).strip():
+    if not _git("ls-tree", "-z", "--name-only", commit, "--", rel).strip("\0"):
         return None
     return _git("show", f"{commit}:{rel}")
 

@@ -220,7 +220,7 @@ def baseline_items(text: str | None = None) -> tuple[str, set] | tuple[None, set
         if shallow.exists() and chosen in shallow.read_text(encoding="utf-8").split():
             return None, set()  # 浅い clone の境界を「初めて固定した commit」と扱わない
         names = {p.removeprefix("LICENSES/") for p in
-                 git("ls-tree", "-r", "--name-only", chosen, "--", "LICENSES").splitlines()}
+                 git("ls-tree", "-r", "-z", "--name-only", chosen, "--", "LICENSES").split("\0") if p}
         def read(rel):
             return git("show", f"{chosen}:LICENSES/{rel}") if rel in names else ""
         jfiles = [name for name in names if name.startswith("ACD-1.0.jurisdictions") and name.endswith(".md")]

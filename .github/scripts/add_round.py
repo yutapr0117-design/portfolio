@@ -447,7 +447,7 @@ def self_test() -> int:
                     patch("_lib_git_guard.require_unambiguous_origin"), contextlib.redirect_stdout(io.StringIO()):
                 code = main(args)
             name = "2026-11-license-review-stage-fixture-observed.txt"
-            staged = set(git("diff", "--cached", "--name-only").splitlines())
+            staged = set(filter(None, git("diff", "-z", "--cached", "--name-only").split("\0")))
             expected = {f"LICENSES/rounds/{name}", f"docs/files/LICENSES/rounds/{name}.md", "LICENSES/rounds/INVENTORY-2020-onward.md"}
             if code or staged != (set() if dry else expected):
                 raise SystemExit(f"self-test failed: staged evidence is incomplete or unrelated changes were staged: {staged}")
@@ -457,7 +457,7 @@ def self_test() -> int:
                     raise SystemExit("self-test failed: dry-run wrote evidence")
             elif name not in git("show", ":LICENSES/rounds/INVENTORY-2020-onward.md"):
                 raise SystemExit("self-test failed: inventory row is absent from the git index")
-            if git("diff", "--name-only") != "unrelated.txt":
+            if git("diff", "-z", "--name-only") != "unrelated.txt\0":
                 raise SystemExit("self-test failed: unrelated unstaged edit was changed or staged")
     print("self-test: 2 passed")
     return 0
@@ -511,7 +511,7 @@ def round_write_selftest_errors() -> list[str]:
                 bad.append("round write did not retain the inventory row")
             if expected and ("STOP:" not in output.getvalue() or "途中の成果物" not in output.getvalue() or "書いた。" in output.getvalue()):
                 bad.append("round synchronization failure was not reported as incomplete")
-            if dry and (inventory.read_text(encoding="utf-8") != HEADER or git("diff", "--cached", "--name-only").stdout):
+            if dry and (inventory.read_text(encoding="utf-8") != HEADER or git("diff", "-z", "--cached", "--name-only").stdout):
                 bad.append("round dry-run changed inventory or staged evidence")
     return bad
 

@@ -99,6 +99,21 @@ def git(*a: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True, check=check)
 
 
+def paths(*a: str) -> list[str]:
+    """path を出す git (`-z` つき) の出力を path の列にする。日本語の名の記録を、引用符つきの字のまま「dir の外」と読んで飛ばした (2026-12-25・LC17 の 2 本)。"""
+    return [p for p in git(*a).stdout.split("\0") if p]
+
+
+def missing_ref(stderr: str) -> int | None:
+    """fetch の失敗が「その PR の head の ref が GitHub に無い」なら PR の番号。
+
+    >>> missing_ref("fatal: couldn't find remote ref refs/pull/17233/head"), missing_ref("fatal: unable to access")
+    (17233, None)
+    """
+    m = re.search(r"couldn't find remote ref refs/pull/(\d+)/head", stderr)
+    return int(m[1]) if m else None
+
+
 def fetch_commands(prs: list[int], size: int = 200) -> list[list[str]]:
     """PR の head を取る git の引数。size 本ごとに 1 回の fetch にまとめる (refspec を並べる)。
 
@@ -117,10 +132,22 @@ def fetch_commands(prs: list[int], size: int = 200) -> list[list[str]]:
     return [head + [f"+refs/pull/{n}/head:refs/remotes/pr/{n}" for n in prs[i:i + size]] for i in range(0, len(prs), size)]
 
 
-def fetch_heads(prs: list[int]) -> None:
-    """PR の head を refs/remotes/pr/<N> へ取る (まとめて・重なりは 1 回)。"""
-    for cmd in fetch_commands(list(dict.fromkeys(prs))):
-        git(*cmd)
+def fetch_heads(prs: list[int]) -> list[int]:
+    """PR の head を refs/remotes/pr/<N> へ取る (まとめて・重なりは 1 回)。head の ref が GitHub から消えた PR は外して続け、番号を返す
+    (1 本のために 200 本が取れなかった・2026-12-25・#17233)。ほかの失敗は止まる。"""
+    left, gone = list(dict.fromkeys(prs)), []
+    while True:
+        for cmd in fetch_commands(left):
+            r = git(*cmd, check=False)
+            if r.returncode:
+                n = missing_ref(r.stderr)
+                if n is None or n not in left:
+                    raise SystemExit(f"STOP: fetch が失敗した: {r.stderr.strip()[-300:]}")
+                left.remove(n)
+                gone.append(n)
+                break
+        else:
+            return gone
 
 
 def open_prs() -> list[int]:
@@ -493,9 +520,11 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--stale"]:  # 束の後に元の PR へ push された file を名指す (PR を名指さなければ dir に収まる開いた PR を全部)
         prs = [int(x) for x in argv[1:]] or open_prs()
         pairs, src = {}, {}
-        fetch_heads(prs)
+        gone = fetch_heads(prs)
+        print("".join(f"head の ref が無い: PR {n}\n" for n in gone), end="")
+        prs = [n for n in prs if n not in gone]
         for n in prs:
-            for f in git("diff", "--name-only", f"HEAD...refs/remotes/pr/{n}").stdout.split():
+            for f in paths("diff", "-z", "--name-only", f"HEAD...refs/remotes/pr/{n}"):
                 if in_scope(f) and not f.startswith("docs/files/"):
                     pairs[f] = (git("rev-parse", f"HEAD:{f}", check=False).stdout.strip(), git("rev-parse", f"refs/remotes/pr/{n}:{f}").stdout.strip())
                     src[f] = n
@@ -506,8 +535,8 @@ def main(argv: list[str]) -> int:
         return 1 if bad else 0
     if argv == ["--overlap"]:  # HEAD で dir に足された案を、origin/main に在る案・HEAD で足された別の案と照らす
         draft = git("show", "origin/main:LICENSES/ACD-1.6-DRAFT.txt").stdout
-        added = git("diff", "--name-only", "--diff-filter=A", "origin/main...HEAD", "--", D).stdout.split()
-        base = git("ls-tree", "--name-only", "origin/main", D + "/").stdout.split()
+        added = paths("diff", "-z", "--name-only", "--diff-filter=A", "origin/main...HEAD", "--", D)
+        base = paths("ls-tree", "-z", "--name-only", "origin/main", D + "/")
         pick = lambda fs, ref: {f.split("/")[-1]: git("show", f"{ref}:{f}").stdout for f in fs if re.search(r"/\d{3}-[^/]*\.md$", f)}
         old = pick(base, "origin/main")
         res = overlaps(pick(added, "HEAD"), old, draft)
@@ -524,12 +553,13 @@ def main(argv: list[str]) -> int:
     if not prs:
         print("STOP: 束ねる PR が無い")
         return 2
-    if git("status", "--porcelain").stdout.strip():
+    if git("status", "-z", "--porcelain").stdout.strip():
         print("STOP: 作業ツリーが汚れている")
         return 2
     taken, skipped = [], []
-    fetch_heads(prs)  # まとめて 1 回 (前は PR ごとに 1 回 —— fetch_commands の docstring)
-    for n in prs:
+    gone = fetch_heads(prs)  # まとめて 1 回 (前は PR ごとに 1 回 —— fetch_commands の docstring)
+    skipped += [(n, "head の ref が GitHub に無い (中身は main か元の zip で確かめる)") for n in gone]
+    for n in [n for n in prs if n not in gone]:
         if n in side:
             # dir の README.md を作る PR: 中身を byte のまま side[n] へ置き、PR の最初の commit の作者・本文で 1 commit にする
             target = ROOT / D / side[n]
@@ -539,7 +569,7 @@ def main(argv: list[str]) -> int:
             git("commit", "-q", "-C", first)
             taken.append((n, [str(target.relative_to(ROOT))]))
             continue
-        files = git("diff", "--name-only", f"HEAD...refs/remotes/pr/{n}").stdout.split()
+        files = paths("diff", "-z", "--name-only", f"HEAD...refs/remotes/pr/{n}")
         if not files or not all(in_scope(f) for f in files):
             skipped.append((n, f"dir の外を触る / 差が無い: {files[:4]}"))
             continue

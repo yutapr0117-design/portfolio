@@ -67,7 +67,7 @@ def books_on_main(names: list[str], first_lines: dict[str, str]) -> tuple[str, l
 
 
 def main_books() -> tuple[str, list[str], list[str]]:
-    names = [x.removeprefix("LICENSES/") for x in git("ls-tree", "--name-only", "origin/main", "LICENSES/").split()]
+    names = [x.removeprefix("LICENSES/") for x in git("ls-tree", "-z", "--name-only", "origin/main", "LICENSES/").split("\0") if x]
     firsts = {x: git("show", f"origin/main:LICENSES/{x}").split("\n", 1)[0] for x in names if x.endswith("-DRAFT.txt")}
     return books_on_main(names, firsts)
 KANJI = "〇一二三四五六七八九"

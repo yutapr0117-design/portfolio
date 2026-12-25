@@ -47,3 +47,4 @@ owner 合意 C-first の check.py 段階分割（**Phase 46**・**producer-reloc
 
 ### For third parties / auditors
 - 各 PR で `npm run verify` exit 0・自己整合 Check 45/70/105 が monolith + 40 split module 横断で緑（Phase 46 で 2,467→2,416）。producer 移設は全 check 出力 diff で byte-equivalent を実証（`git ls-files` の計算位置移動が結果に影響しないことを確認）。
+- 2026-12-25（機械層）: **Check 434c** が、包みの関数（`git(…)`・`paths(…)`）を通る形・`-C` の挟まる形・`ls-tree` も見る。広げて見つかった 15 か所を `-z` に直した。

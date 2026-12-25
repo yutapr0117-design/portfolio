@@ -38,7 +38,7 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
 
 def extract(tree: str, into: Path, version: str) -> None:
     """木から草案と台帳の冊を into へ書き出す。"""
-    names = git("ls-tree", "--name-only", tree, "LICENSES/").stdout.split()
+    names = [n for n in git("ls-tree", "-z", "--name-only", tree, "LICENSES/").stdout.split("\0") if n]
     for n in names:
         base = n.split("/", 1)[1]
         if base == f"ACD-{version}-DRAFT.txt" or base.startswith(f"ACD-{version}-LEGAL-HOLES") or base.startswith(f"ACD-{version}-CHANGELIST"):
