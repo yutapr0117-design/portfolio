@@ -108,6 +108,10 @@ def tools489(draft_version: str) -> tuple:
         (["census_board_minutes.py", "--self-test"], r"census-board-minutes self-test: 9 passed / 9"),
         (["_lib_minutes_pages.py", "--self-test"], r"minutes-pages self-test: 13 passed / 13"),
         (["check_changes_by_clause.py", "--self-test"], r"changes-by-clause self-test: 10 passed / 10"),
+        # 試案の dir の道具。オーナーの zip 8,400 組を圧縮した元の文書から 1 byte も違わず取り出す (議題 178・約 0.3 秒)
+        (["../../docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py", "--self-test"],
+         r"K17 2,000 組・6,000 file 元の zip と同じ\nQC17 2,300 組・6,900 file 元の zip と同じ\nCLX17 2,100 組・6,300 file 元の zip と同じ\n"
+         r"RDX17 2,000 組・6,000 file 元の zip と同じ"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 16 passed / 16"),
         (["_lib_freeze_history.py", "--self-test"], r"freeze-history self-test: 8 passed / 8"),
         (["_lib_snapshot_forms.py", "--self-test"], r"snapshot-forms self-test: 5 passed / 5"),

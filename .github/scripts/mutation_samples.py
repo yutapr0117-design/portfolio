@@ -568,6 +568,14 @@ _MUTATIONS_TAIL.append({
     "replace": "        if False:",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 圧縮した受領の文書 (8,400 組) の file の並びを入れ替える —— 取り出した物の番号と中身がずれて、元の zip の指紋と合わない形"
+            " (議題 178・2026-12-25・機械層 b4c023)。extract_packs.py の自己検査が外れて 489 の行が鳴る",
+    "file": ROOT / "docs" / "architecture" / "acd-1.7-trials" / "packs-1225-2" / "extract_packs.py",
+    "find": "names[i % len(names)], t)",
+    "replace": "names[-1 - i % len(names)], t)",
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
