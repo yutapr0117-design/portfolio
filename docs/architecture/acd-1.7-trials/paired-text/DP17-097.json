@@ -1,0 +1,26 @@
+{
+  "id": "DP17-097",
+  "section": "10.2",
+  "title": "マーカーで指定したファイルの一部を守る",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "by markers that delimit part of a file,"
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "by markers delimiting part of a file,"
+  },
+  "counterexample": "by markers delimiting all of a file,",
+  "clause_word_delta": -9,
+  "read_with": "1.2",
+  "scenario": "一つのソースに二関数があり、開始と終了の印で一方だけを指す。両方を囲む場合と比べる。",
+  "review": "部分指定が明示例にあるか。識別された対象があるのに同梱物全体へ及ぶとの判断をしない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
