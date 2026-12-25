@@ -1,0 +1,26 @@
+{
+  "id": "DP17-080",
+  "section": "7.4",
+  "title": "製品の取得者を結ぶ参照先を検査する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      467,
+      470
+    ],
+    "phrase": "anything made by an act that Section 2.3 describes,"
+  },
+  "trial": {
+    "lines": [
+      424,
+      427
+    ],
+    "phrase": "anything made by an act described in Section 2.3"
+  },
+  "counterexample": "anything made by an act described in Section 2.2",
+  "clause_word_delta": -2,
+  "read_with": "2.3",
+  "scenario": "他社に作らせた製品を流通業者から取得し、原作は受領しない人を置く。",
+  "review": "have made を含む特許許諾の行為へ辿れるか。原作に関する一般許諾への機械的な付け替えで読みを変えない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
