@@ -1,0 +1,26 @@
+{
+  "id": "DP17-096",
+  "section": "10.2",
+  "title": "ファイル名で別の資料を指す例を維持する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      560,
+      590
+    ],
+    "phrase": "a file name that refers to other material,"
+  },
+  "trial": {
+    "lines": [
+      514,
+      543
+    ],
+    "phrase": "a filename referring to other material,"
+  },
+  "counterexample": "a filename referring to enclosed material,",
+  "clause_word_delta": -9,
+  "read_with": "1.2",
+  "scenario": "通知ファイル名が隣の画像を指し、その画像は通知ファイル内にはない。次にファイル内の対象を指す場合を比べる。",
+  "review": "同じファイルに含まれない素材も、名前で特定できる例に残るか。対象を特定しない場合の補充規則を先に使わない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
