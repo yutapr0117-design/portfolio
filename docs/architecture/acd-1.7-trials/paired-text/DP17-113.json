@@ -1,0 +1,26 @@
+{
+  "id": "DP17-113",
+  "section": "2.7",
+  "title": "放棄が認められても許諾の独立性を保つ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      273,
+      278
+    ],
+    "phrase": "whether or not another is effective."
+  },
+  "trial": {
+    "lines": [
+      236,
+      241
+    ],
+    "phrase": "whether or not another is effective."
+  },
+  "counterexample": "only if nothing else is effective.",
+  "clause_word_delta": 0,
+  "read_with": "2.1",
+  "scenario": "同じプログラムに対する一部の権利だけが放棄できる法域を仮定する。残る権利についての許諾を読む。",
+  "review": "一つでも別の手段が効けば許諾が働かなくなる読みを除く。放棄が全面的に失敗した場合だけの救済として説明しない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
