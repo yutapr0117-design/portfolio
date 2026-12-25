@@ -1,0 +1,26 @@
+{
+  "id": "DP17-005",
+  "section": "2.2",
+  "title": "新しい処理手段と新しい利用目的を分離する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      171,
+      184
+    ],
+    "phrase": "by any present or future means."
+  },
+  "trial": {
+    "lines": [
+      135,
+      147
+    ],
+    "phrase": "by present or future means."
+  },
+  "counterexample": "by present or past means.",
+  "clause_word_delta": -7,
+  "read_with": "4.2",
+  "scenario": "適用時と同じ翻訳を、適用後に初めて発明された方式で行う。目的も入力も変えない。",
+  "review": "新しい技術でも許諾動詞の射程に入るか。known or unknown という目的の説明と、手段を直接定める語を別々に確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
