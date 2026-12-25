@@ -2,16 +2,16 @@
 
 **この file は `LICENSES/ACD-1.7-DRAFT.txt` ではなく、その代わりにもならない。ライセンスの本文でもない。何にも適用しない。**
 
-- **何か**: 1.6 草案（`LICENSES/ACD-1.6-DRAFT.txt`）に、議題 141 の動議の 89 組（発議 G1〜G4 から、採決の前に 4 組を外し、発議 5・6 の 2 組を足した）を全部当てたら、本文がどうなるかを 1 か所で読むための写しである。5 人は、この動議をまだ採決していない。採決で組が落ちれば、この全文は変わる。
+- **何か**: 1.6 草案（`LICENSES/ACD-1.6-DRAFT.txt`）に、議題 141 の動議の 79 組（発議 G1〜G4 から、採決の前に発議 9〜11 で外し、発議 5・6 の 2 組を足した）を全部当てたら、本文がどうなるかを 1 か所で読むための写しである。5 人は、この動議をまだ採決していない。採決で組が落ちれば、この全文は変わる。
 - **1.7 草案との関係**: 1.7 草案は、1.6 を確定・凍結した後に、1.6 の byte の写しとして開く（議題 136）。それまで 1.7 草案は存在しない。この file は、その作業場が開いたら凍らせる（議題 157 の条件）。
 - **作り方（手で書いていない）**: 道具 `27-adopt-17.py`（本文 27cebe の作業の道具・repo の外）を、1.6 草案に、4 つの組の一覧で順に当てた出力である。下の fence の中は、その出力の区切り線より下を、そのまま置いた。同じ入力から、同じ字を作り直せる。
 - **数（道具と日付つき）**:
   - 元: main `ba4de9d4c` の `LICENSES/ACD-1.6-DRAFT.txt`。区切り線より下の sha256（空白を畳む・`moved_clauses.body_sha`）は `aa5a039b7827ed33bf55a552fc6ef327e3a3f2a928a00b8871eea14619f4e8a6` で、`ACD-1.6-GATE.md` の GATE-PIN の body-sha256 と同じ。
-  - 当てた組: 89（G1 17・G2 13・G3 28・G4 29・発議 5 と 6 で 2。一覧の 1 項が 2 組以上を持つことがあるので、一覧の項は 83）。道具の出力: 17 組を当てた: 5395 -> 5353 (-42) / 13 組を当てた: 5353 -> 5322 (-31) / 28 組を当てた: 5322 -> 5269 (-53) / 29 組を当てた: 5269 -> 5205 (-64) / 2 組を当てた: 5205 -> 5206 (+1)。
-  - 語数: 5,206（1.6 草案は 5,395。`prepare_version_freeze.size` と同じ空白区切り・2026-12-25）。条は 55（1.6 草案と同じ番号の並び）。
-  - この全文の sha256（下の fence の中の字に、区切り線より下と同じ数えを当てた値。fence の中に区切り線は無い）: `44bead6710e2b91b84f2e69525c163a588b554473707116be8514fd70acbe29b`。
+  - 当てた組: 79（G1 16・G2 12・G3 24・G4 25・発議 5 と 6 で 2。一覧の 1 項が 2 組以上を持つことがあるので、一覧の項は 73）。道具の出力: 16 組を当てた: 5395 -> 5363 (-32) / 12 組を当てた: 5363 -> 5341 (-22) / 24 組を当てた: 5341 -> 5302 (-39) / 25 組を当てた: 5302 -> 5250 (-52) / 2 組を当てた: 5250 -> 5251 (+1)。
+  - 語数: 5,251（1.6 草案は 5,395。`prepare_version_freeze.size` と同じ空白区切り・2026-12-25）。条は 55（1.6 草案と同じ番号の並び）。
+  - この全文の sha256（下の fence の中の字に、区切り線より下と同じ数えを当てた値。fence の中に区切り線は無い）: `24e7256c4b28fba7bf63e2e2d654f5a4e2ce4275076687b3f37747e170981e32`。
 - **組のほかに変えた字は、版の名だけ**: 識別子（ACD-1.6 → ACD-1.7）、題の *Version 1.6* → *Version 1.7*、10.1 の通知の例の *Autonomous Commons Dedication 1.6* → *1.7*。確定の道具が 1.7 草案を開く時と同じ置き換えである。〔2026-12-24 訂正: 最初に置いた形は識別子だけを替えていて、題と通知の例の長い名が 1.6 のまま残っていた。作り直して、sha256 も書き直した。〕
-- **採決の前に動議を直した 6 件が入っている**: (1) 1.7 の冊 §293（T459）の組 2 の前半を 1.6 の形へ戻した（射程照合 S195）。(2) Codex 134 を、並べ替えた直しの形（§418・T583）に替えた（議題 151 の条件 (d)）。(3) 射程照合 S200 の 5.1 の形は採っていない（Issue 13191）。(4) 2026-12-24 に発議 5・6 を足した。発議 5 は 2.1 の *another holder*・*every other holder of that right* を *co-owner* にする（Issue 11750・台帳 LH-140）。main の `LICENSES/ACD-1.6.known-limits.md` の項 22 が「次の版で取り上げる」と書いた直しで、動議に入っていなかった。語数は ±0 だが、効果は同じではない: *another holder* が共有者でない者を指しえた読みを 1 つ減らす（反例の担当の読み）。発議 6 は 10.6 の *from its holder* を *from the role's holder* にする（+1・errata E27 の型が 1.5 で戻った所）。2 つとも、反例は 1 人の読みで、読み手は回していない。(5) 2026-12-24 に発議 9 で、Codex（作成: OpenAI Codex）の短縮の案 189 を G4 から外した（合議 5 / 0 / 0）。189 は 10.2 の *as the Dedicator's signature* を *as their signature* にする組（−1 語）で、反例は「効果は同じ」だった。外した理由: この本文が Dedicator を *their* で受けるのは、その 1 か所だけになる（*the Dedicator's* は 18 回・ほかは *it / its*）。署名が誰のものかを決める文で、先行詞を探させない。出どころは Codex の検査の記録 RD17-094（作成: OpenAI Codex）。10.2 のその文は、1.6 草案の字のまま。 (6) 2026-12-25 に発議 10 で、4 か所を直した（合議・+8 語）。(a) 10.1 の通知の例は、1.6 の *No conditions are imposed on the work.* のまま（*The work carries no conditions.* は作品の状態の言明に読め、他人の素材を含む作品では偽になりうる）。(b) 2.2 は、1.6 の *The purpose of this Dedication is to permit* のまま（9.2 の *preserving its purpose* とのつながり）。(c) 2.3 の末は *at that Contribution's submission*（*its* の指す先が作品と寄与で割れていた）。(d) 7.1 は、1.6 の字のまま（*the Dedicator's further terms* は、*by the Dedicator* の掛かり方の 1 つの読みと比べて狭い）。逆側: (b) は、反例の担当が「同じ効果」と読んだ組を外している。(d) は、出す版 1.4 の §2.2 が初めから Dedicator の条件だけを言うので、1.4 と比べれば狭まりではない。
+- **採決の前に動議を直した 7 件が入っている**: (1) 1.7 の冊 §293（T459）の組 2 の前半を 1.6 の形へ戻した（射程照合 S195）。(2) Codex 134 を、並べ替えた直しの形（§418・T583）に替えた（議題 151 の条件 (d)）。(3) 射程照合 S200 の 5.1 の形は採っていない（Issue 13191）。(4) 2026-12-24 に発議 5・6 を足した。発議 5 は 2.1 の *another holder*・*every other holder of that right* を *co-owner* にする（Issue 11750・台帳 LH-140）。main の `LICENSES/ACD-1.6.known-limits.md` の項 22 が「次の版で取り上げる」と書いた直しで、動議に入っていなかった。語数は ±0 だが、効果は同じではない: *another holder* が共有者でない者を指しえた読みを 1 つ減らす（反例の担当の読み）。発議 6 は 10.6 の *from its holder* を *from the role's holder* にする（+1・errata E27 の型が 1.5 で戻った所）。2 つとも、反例は 1 人の読みで、読み手は回していない。(5) 2026-12-24 に発議 9 で、Codex（作成: OpenAI Codex）の短縮の案 189 を G4 から外した（合議 5 / 0 / 0）。189 は 10.2 の *as the Dedicator's signature* を *as their signature* にする組（−1 語）で、反例は「効果は同じ」だった。外した理由: この本文が Dedicator を *their* で受けるのは、その 1 か所だけになる（*the Dedicator's* は 18 回・ほかは *it / its*）。署名が誰のものかを決める文で、先行詞を探させない。出どころは Codex の検査の記録 RD17-094（作成: OpenAI Codex）。10.2 のその文は、1.6 草案の字のまま。 (6) 2026-12-25 に発議 10 で、4 か所を直した（合議・+8 語）。(a) 10.1 の通知の例は、1.6 の *No conditions are imposed on the work.* のまま（*The work carries no conditions.* は作品の状態の言明に読め、他人の素材を含む作品では偽になりうる）。(b) 2.2 は、1.6 の *The purpose of this Dedication is to permit* のまま（9.2 の *preserving its purpose* とのつながり）。(c) 2.3 の末は *at that Contribution's submission*（*its* の指す先が作品と寄与で割れていた）。(d) 7.1 は、1.6 の字のまま（*the Dedicator's further terms* は、*by the Dedicator* の掛かり方の 1 つの読みと比べて狭い）。逆側: (b) は、反例の担当が「同じ効果」と読んだ組を外している。(d) は、出す版 1.4 の §2.2 が初めから Dedicator の条件だけを言うので、1.4 と比べれば狭まりではない。 (7) 2026-12-25 に発議 10 の (e) と発議 11 で、「1.6 より狭くなる読みが在るか」だけを独立の読み手 2 体（opus と sonnet・模型）に読ませ、読みを書けた所を 1.6 の字へ戻した（25 か所・「強い」と印したものは 2 体とも 0）。丸ごと戻った 10 組は外し、残りは後の字を直した。戻さなかった所が 2 つ在る: 2.1 の *co-owner*（発議 5）と 10.2 の *the time it is submitted*（発議 3）。どちらも短縮ではなく、`LICENSES/ACD-1.6.known-limits.md` の項 22 と 21 が「次の版で直す」と書いた直しで、狭くなる場面が在ることを承知で入れる。逆側: 語が戻り、短さでは負ける。読み手は 2 体で、法律家ではない。この問いの読みは 1 回で止める。
 - **逆側**: 起草は AI で、法律家は読んでいない。効果が 1.6 草案と同じかは、組ごとに反例の担当が読んだ範囲でしか確かめていない。この全文を 1 本として読んだ門の読みは無い。門の読み手（1.6 を読む席）には、この file を渡さない。
 - **どこから指すか**: 外向きの入口（`LICENSES/REVIEWERS.md`・`SUBMISSION-MATERIALS*.md` ほか）からは指さない。指すのは、この dir の `README.md` と、集大成の索引だけである。
 
@@ -26,7 +26,7 @@ Short identifier: ACD-1.7
   1.1  "Dedication" means this document's Sections 1 to 10.
 
   1.2  "Work" means the material the Dedicator applied this Dedication to, in
-       any form and medium, including separable parts but excluding this
+       any form and medium, including each separable part but excluding this
        Dedication's text.
 
   1.3  "Dedicator" means each person who applies this Dedication to the Work. A
@@ -134,17 +134,18 @@ Short identifier: ACD-1.7
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose, in any form (including source and object code),
-       by present or future means. The licence includes any Computational Use of
-       the Work. It permits You to use, study, reverse engineer, reproduce,
-       extract, re-utilise, adapt, modify, translate, arrange, prepare
-       derivative and collective works of, perform, display, broadcast,
+       by any present or future means. The licence includes any Computational
+       Use of the Work. It includes the right to use, study, reverse engineer,
+       reproduce, extract, re-utilise, adapt, modify, translate, arrange,
+       prepare derivative and collective works of, perform, display, broadcast,
        communicate to the public, publish, distribute, lend, rent, sell, and
-       sublicense the Work and its adaptations. The purpose of this Dedication
-       is to permit every use, known or unknown, as fully as if no Covered Right
-       subsisted. As to a Covered Right the Dedicator has under a licence, the
-       licence in Section 2.2 reaches only what, when Section 2.2 first reaches
-       that right or at any later time, the Dedicator may grant without
-       breaching an obligation to, or incurring a payment to, another person.
+       sublicense the Work and any adaptation of it. The purpose of this
+       Dedication is to permit every use, known or unknown, as fully as if no
+       Covered Right subsisted. As to a Covered Right the Dedicator has under a
+       licence, the licence in Section 2.2 reaches only what, when Section 2.2
+       first reaches that right or at any later time, the Dedicator may grant
+       without breaching an obligation to, or incurring a payment to, another
+       person.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
@@ -176,11 +177,11 @@ Short identifier: ACD-1.7
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
        worldwide, royalty-free, non-exclusive, sublicensable, and transferable.
        They are irrevocable for the full term of each Covered Right and Patent
-       Claim they reach, including any extension, restoration or revival. None
-       of these licences lapses because it is not exercised. Each person holds
-       these licences directly from the Dedicator, whoever supplied Covered
-       Material, from the Dedicator's application of this Dedication, even
-       without that person's prior receipt or action.
+       Claim they reach, including any extension, restoration or revival of that
+       right or claim. None of these licences lapses because it is not
+       exercised. Each person holds these licences directly from the Dedicator,
+       whoever supplied Covered Material, from when the Dedicator applies this
+       Dedication, even without that person's prior receipt or action.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
@@ -204,14 +205,14 @@ Short identifier: ACD-1.7
             paragraph (a) or (b) of Section 2.3 states, whether or not the
             Dedicator controls it, and any claim of a patent that the Dedicator
             is entitled to enforce and that such an act would infringe as
-            Section 2.3 states, for any such act, or against anyone who obtains,
-            directly or indirectly, anything made by an act that Section 2.3
-            describes, in respect of that thing. Paragraph (b) does not prevent
-            the Dedicator from assisting the owner of a claim of a patent that
-            the Dedicator is entitled to enforce but does not own, to assert or
-            exercise it, as required by a contract the Dedicator made before
-            applying this Dedication, as that contract stood when the Dedicator
-            applied this Dedication;
+            Section 2.3 states, in respect of any such act, or against anyone
+            who obtains, directly or indirectly, anything made by an act that
+            Section 2.3 describes, in respect of that thing. Paragraph (b) does
+            not prevent the Dedicator from assisting the owner of a claim of a
+            patent that the Dedicator is entitled to enforce but does not own,
+            to assert or exercise it, as required by a contract the Dedicator
+            made before applying this Dedication, as that contract stood when
+            the Dedicator applied this Dedication;
 
        (c)  any Moral Rights in the Work; or
 
@@ -247,15 +248,16 @@ Short identifier: ACD-1.7
        element, header, robots directive, or other signal associated with the
        Work, whoever placed it, is to be read as a Reservation of the Covered
        Rights or Patent Claims. The Dedicator withdraws any Reservation in
-       respect of the Work that the Dedicator can withdraw, whenever made, and
-       disclaims reliance on every Reservation in respect of the Work.
+       respect of the Work that the Dedicator has the power to withdraw,
+       whenever made, and disclaims reliance on every Reservation in respect of
+       the Work.
 
-  3.2  The Dedicator makes no representation that any right subsists in any
-       automatically generated part of the Work, regardless of human direction,
-       review or editing, and asserts none in it. You need not determine which
-       parts of the Work are so generated. No permission here depends on the
-       answer. This Dedication covers every right within its scope that subsists
-       or is later held to subsist.
+  3.2  The Dedicator makes no representation that any right subsists in any part
+       of the Work generated by an automated system, regardless of human
+       direction, review or editing, and asserts none in it. You need not
+       determine which parts of the Work are so generated. No permission here
+       depends on the answer. This Dedication covers every right within its
+       scope that subsists or is later held to subsist.
 
 4. NO CONDITIONS
 
@@ -267,32 +269,33 @@ Short identifier: ACD-1.7
 
   4.2  In particular, You need not know of or accept this Dedication, give
        attribution, reproduce notices, state changes, disclose source, license
-       anything, or inform anyone of anything. So far as the law requires
-       acceptance for any licence, consent, waiver or covenant here to arise or
-       bind, this Dedication is an irrevocable offer to everyone. The Dedicator
-       waives notice of acceptance. An act permitted here may accept the offer.
-       The offer binds and is made on behalf of everyone Section 7.2 names. It
-       survives any transfer or the Dedicator's death or dissolution, and can be
-       accepted for the full term of each right it concerns, including a right
-       on which rests a claim it concerns. A response that proposes different
-       terms does not end the offer. This Dedication limits no permission by
-       field of endeavour, jurisdiction, purpose, scale, or any person's,
-       group's or technology's identity.
+       anything on any terms, or inform anyone of anything. So far as the law
+       requires acceptance for any licence, consent, waiver or covenant here to
+       arise or bind, this Dedication is an irrevocable offer to everyone. The
+       Dedicator waives notice of acceptance. An act this Dedication permits may
+       accept the offer. The offer also binds and is made on behalf of everyone
+       Section 7.2 names. It survives any transfer or the Dedicator's death or
+       dissolution, and can be accepted for the full term of each right it
+       concerns, including a right on which rests a claim it concerns. A
+       response that proposes different terms does not end the offer. This
+       Dedication limits no permission by field of endeavour, jurisdiction,
+       purpose, scale, or any person's, group's or technology's identity.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
-       Dedication. Those terms govern what You give without narrowing what the
+       Dedication. Those terms govern what You give and do not narrow what the
        Dedicator gives. Section 4.3 permits no person to impose what Section 5
        forbids that person to impose.
 
   4.4  Under this Dedication, the Dedicator's requests, preferences and
-       expectations about Covered Material, however phrased, impose no duty or
-       condition, and limit no permission, even as to attribution or citation.
+       expectations about Covered Material, however phrased, including for
+       attribution or citation, constitute no condition, create no obligation
+       and limit no permission.
 
 5. FURTHER COVENANTS
 
   5.1  The Dedicator covenants not to impose, by contract, terms of service,
-       acceptable-use policy, access condition, registration requirement or
+       acceptable-use policy, access condition, registration requirement or any
        other collateral means, in respect of the Work, anything derived from it,
        or any Result by reason of its being a Result, a condition, obligation,
        or restriction that this Dedication does not itself impose.
@@ -326,7 +329,7 @@ Short identifier: ACD-1.7
             obligation not to do any of those things;
 
        (b)  a claim for a false statement or representation described in Section
-            6.3, or an obligation not to make such a representation;
+            6.3, or an obligation not to make such a false representation;
 
        (c)  a payment You agreed to make for a copy that the Dedicator provides
             or for a service of the Dedicator, in either case not for permission
@@ -347,14 +350,14 @@ Short identifier: ACD-1.7
             term limiting only the rate of obtaining it.
 
   5.6  Section 5.5 applies even to Computational Use of that material or
-       service. Any copy of part of the Work in that material remains the Work,
-       and nothing in Section 5.5 lets the terms or measures it names restrict
-       what may be done with that copy. Section 2 grants, surrenders, or
-       covenants nothing as to a right in such material other than a right in
+       service. A copy of any part of the Work in that material remains the
+       Work, and nothing in Section 5.5 lets the terms or measures it names
+       restrict what may be done with that copy. Section 2 grants, surrenders,
+       or covenants nothing as to a right in such material other than a right in
        the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(d)
        reaches. The Dedicator covenants not to assert rights in that material
-       against extracting or re-utilising the Work. The Dedicator waives any
-       power under a law on circumvention to forbid the circumvention of a
+       against extracting or re-utilising what is the Work. The Dedicator waives
+       any power under a law on circumvention to forbid the circumvention of a
        measure it applies to that material, to the extent the circumvention is
        done in order to exercise, as to what is the Work, a permission this
        Dedication gives.
@@ -371,7 +374,8 @@ Short identifier: ACD-1.7
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
-       including stating truthfully the Work's identity, provenance and makers.
+       including stating truthfully what the Work is, where it came from, and
+       who made it.
 
   6.3  Sections 2.5(c), 2.5(d), and 2.6 do not reach a false representation that
        the Dedicator authored, endorsed, approved, sponsored or is associated
@@ -391,10 +395,10 @@ Short identifier: ACD-1.7
 
 7. DURATION AND PERSONS BOUND
 
-  7.1  The Dedicator irrevocably makes this Dedication intending others to rely
-       on it. Under its terms, no further term or restriction, silence, delay or
-       non-enforcement by the Dedicator narrows what it gives for any copy of
-       the Work made available.
+  7.1  The Dedicator irrevocably makes this Dedication and intends others to
+       rely on it. Under its terms, no further term or restriction, silence,
+       delay or non-enforcement by the Dedicator narrows what it gives for any
+       copy of the Work made available.
 
   7.2  This Dedication binds, to the fullest extent the law permits:
 
@@ -411,7 +415,7 @@ Short identifier: ACD-1.7
 
        (c)  for Sections 2.5(c) and 2.6, anyone entitled, however that
             entitlement arose, to exercise or enforce after the Dedicator's
-            death or dissolution the Dedicator's Moral Rights in the Work or
+            death or dissolution the Dedicator's Moral Rights in the Work or any
             protection of the Dedicator's personal interests as an author; and
 
        (d)  any trustee, receiver, or similar officer of the Dedicator or its
@@ -419,7 +423,7 @@ Short identifier: ACD-1.7
 
   7.3  Under its terms, nothing this Dedication gives ends, narrows or is
        suspended because of an insolvency, dissolution or similar proceeding, or
-       an officer's act in one.
+       an act of an officer in one.
 
   7.4  Anyone receiving Covered Material or obtaining, directly or indirectly,
        anything made by an act described in Section 2.3 may rely on every
@@ -483,11 +487,11 @@ Short identifier: ACD-1.7
        Dedicator or as a person Section 7.2 binds.
 
   9.2  A Section, or any part of one that can stand alone, held invalid or
-       unenforceable in a jurisdiction is, where lawful, reformed there only as
-       necessary for validity and enforceability while preserving its purpose.
-       Reformation narrows Your permissions only as that jurisdiction requires.
-       If it cannot be reformed, it is treated as severed there only. The rest
-       remains fully effective everywhere.
+       unenforceable in a jurisdiction is, where lawful, reformed there as
+       little as necessary for validity and enforceability while preserving its
+       purpose. Reformation narrows Your permissions only as that jurisdiction
+       requires. If it cannot be reformed, it is treated as severed there only.
+       The rest remains fully effective everywhere.
 
   9.3  This Dedication specifies neither governing law nor forum. This English
        text prevails over translations.
@@ -557,20 +561,20 @@ Short identifier: ACD-1.7
        any part of what this Dedication gives withholds all of it for the person
        on whose behalf it is made, and does not affect another person's
        application of this Dedication. The submitter adopts the submission and
-       the notice of the place of submission as the submitter's signature, to
-       the fullest extent the law permits. A Contribution submitted under an
-       obligation of confidence is, for Section 10.2, submitted when the
-       material it was submitted for inclusion in is first made available by
-       anyone, with it included, as that Section states; the Dedication so
-       applied reaches every right the person held when it was submitted, and
-       Sections 7.2 and 7.5 then apply as from its submission. A Dedicator who
-       includes with the Work, or causes to be included with it, material as to
-       which a person stated otherwise, that Section 1.11 excludes, or that was
-       submitted for inclusion but is not a Contribution will identify that
-       material and, where it is excluded only as to some persons, those
-       persons, and whether any of them is not identified, in a form that
-       accompanies the Work, so that a person or an automated system can
-       determine what this Dedication does not cover. That undertaking binds
+       the notice of the place to which it is submitted as the submitter's
+       signature, to the fullest extent the law permits. A Contribution
+       submitted under an obligation of confidence is, for Section 10.2,
+       submitted when the material it was submitted for inclusion in is first
+       made available by anyone, with it included, as that Section states; the
+       Dedication so applied reaches every right the person held when it was
+       submitted, and Sections 7.2 and 7.5 then apply as from its submission. A
+       Dedicator who includes with the Work, or causes to be included with it,
+       material as to which a person stated otherwise, or that Section 1.11
+       excludes, or that was submitted for inclusion but is not a Contribution
+       will identify that material and, where it is excluded only as to some
+       persons, those persons, and whether any of them is not identified, in a
+       form that accompanies the Work, so that a person or an automated system
+       can determine what this Dedication does not cover. That undertaking binds
        that Dedicator, does not require the Dedicator to make public an identity
        that those persons have not made public, and imposes nothing upon anyone
        else. The Dedicator may identify those persons by the name, pseudonym, or
