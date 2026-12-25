@@ -178,11 +178,20 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > Section 3 does take effect, what is left for Section 4 to license? For the copyright surrendered,
 > nothing: there the recipient is free because no right is held against them. The licence does its work
 > where the surrender is not effective, or is later found not to be, and the text does not ask the
-> recipient which case they are in. Three parts still have work to do there: the patent licence
-> (Section 8), the promise not to bring other claims over a permitted use (Section 5.1), and the
-> disclaimer and limit of liability (Sections 13 and 14), a point on which the same FAQ says it does
-> not know whether an author would be protected after a public-domain release. The Unlicense also puts a
-> dedication before the words of a licence, and was approved.
+> recipient which case they are in. Several parts still have work to do there, because the surrender
+> does not touch what they are about: the patent licence (Section 8); the waiver, covenant and consent
+> as to Moral Rights, which are not Covered Rights (Section 12); the promise not to bring other claims
+> over a permitted use (Section 5.1); the promise and the authorisation as to technological measures
+> (Section 5.2); and the disclaimer and limit of liability (Sections 13 and 14). On the last, the same
+> FAQ says it does not know whether an author would be protected after a public-domain release. ACD-1.4
+> states the disclaimer whether or not a right is left; we do not say that a court would apply it to
+> someone who needs no licence. The Unlicense also puts a dedication before the words of a licence, and was approved.
+> In that review Pamela Chestek posted, with permission, the view of Till Jaeger, a German lawyer, who
+> wrote that in German law ["it is the prevailing opinion that even without such license language a
+> public domain dedication needs to be interpreted as a license without license conditions (but moral
+> rights still
+> apply)."](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L549-L551) That is
+> one lawyer, on one country, about another text.
 >
 > **"You can't have it both ways."** Pamela Chestek
 > [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
@@ -205,6 +214,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 **逆側**:
 
 - **効いた所では、許諾の対象が無い。** 上の英文はこれを自分から認める。FAQ の同じ段は、公有は許諾でないので OSI の審査を通りようがないと述べる。§3 が効く法域だけを見る審査者には、1.4 は「許諾の対象が残らない文書」に見える。Unlicense の承認は同じ形が通った記録だが、委員会の推薦がこの点を論じたかは確かめていない。
+- **免責は文に残るが、公有になった作品の受け手を縛るかは別の問いである。** 許諾が要らない人に、許諾の文書の免責が効くかを、我々は確かめていない。FAQ が「分からない」と書くのと同じ点で、1.4 がそれを埋めたとは言えない（議題 180・ドシエ）。
+- **Jaeger 氏の見解は 1 国・1 人のもので、Unlicense について書かれている。** 氏は ACD を読んでいない。人格権は残る、とも書いている（採掘）。
 - **Unlicense との差は不利な側にもある。** あちらは広く使われた後の legacy の申請で、法律家の意見が付き、推薦は Special Purpose の分類だった（`submission-reference.md` §1 の 4 つの差）。1.4 はどれも借りられない。
 - **Chestek 氏の問いは条件だけの話ではない。** 並べて書くこと自体への問いで、条件が無いことは半分の答えである。§12.5 は受け手への条件ではないが、Dedicator の利益を実際に残す（[`comparison.md`](ACD-1.0.comparison.md) §1.7）。
 - **CC0 の前例は、許諾の部分だけを見てもらっても合意に至らなかった前例でもある。** FAQ が最も重い懸念と書くのは §4(a) の特許の除外で、ほかの懸念が無かったとは書いていない。
