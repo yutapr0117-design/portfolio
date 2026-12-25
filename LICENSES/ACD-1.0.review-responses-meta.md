@@ -638,37 +638,30 @@ MPL 系で、いずれも **steward（FSF / Mozilla）が組織として継続�
 
 ### Q34. ライセンススキャナが検出できるテキストなのか（SPDX matching guidelines）
 
-**検出しやすい側の性質を持っている。** 根拠は 2 つで、どちらも実測できる。
+> **English (ACD-1.4):** Not as a whole, today. We know of no scanner that holds a full-text rule for ACD, so a tool
+> will report an unknown licence, or pieces of other licences.
+>
+> - **GitHub** returns `NOASSERTION` for this repository's `LICENSE` (API, 2026-12-25). That file is the notice that applies ACD-1.6, not a licence text.
+> - **ScanCode 32.5.0** was run on ACD-1.0 to a draft of 1.2 on 2026-10-17. It put together fragments: *public domain*,
+>   *warranty disclaimer*, *unknown*, and *proprietary-license*. The last came from a rule whose whole text is the words
+>   "Non Commercial", matched to "commercial or non-commercial" in the 1.0 permission. In the same run CC0, 0BSD and
+>   the Unlicense, which has the same phrase, were each recognised whole. ACD-1.4 Section 6.1 says "whether or not
+>   commercial"; in a trial on the 1.2 draft that wording removed the match. **ACD-1.4 itself has not been scanned.**
+>
+> A full-text rule for ACD-1.0 was requested from ScanCode on 2026-10-17; none has been requested for ACD-1.4. On
+> 2026-12-24 ScanCode's code did not mention ACD. If OSI approves a version, SPDX lists it without its own review.
+>
+> The text is built to be matched. Nothing in it is filled in per project except the location in the notice form of
+> Section 16.1, which the SPDX XML marks as replaceable. The notice and the licence text are separate files.
 
-**(1) 条項に置換テキストが 1 箇所も無い。** 実測: `ACD-1.0.txt` に `<year>` / `<name>` /
-`[year]` / `YYYY` は **0 件**、雛形記法は **1 件**で、それは §16.1 の推奨 notice の *"Full text: &lt;location of this file&gt;"*
-—— **採用者が自分の notice に書く欄**であり、本文の中では文字どおりの定型文である（`spdx.xml` も本文中は固定文字列、
-`standardLicenseHeader` でだけ `<alt>` にしている）。*（2026-09-24 訂正: 以前は「テンプレート記法は 0 件」と書いていた。
-測定の正規表現 `<[a-z]+>` が複数語の欄を拾えなかったため。）*MIT や BSD は著作権者名と年が本文に埋め込まれる
-ため、スキャナは「可変部分」を吸収する正規化を必要とするが、ACD-1.0 の本文は**誰が適用しても
-1 バイトも変わらない**。SPDX の matching guidelines が扱う困難のうち、可変テキストに起因する
-ものは構造的に発生しない。
+**なぜこう答えるか**: OSI は提出に、在れば SPDX や ScanCode の識別子を書くよう求める（[手順の頁の写し](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)）。続けて「道具は何と言うのか」と問われたら、測った結果で答える。
+*（2026-12-25・issue 21553: 旧い答えは「検出しやすい側の性質を持っている」で始まり、2026-10-17 の実測に触れず、`LICENSE` の識別子を ACD-1.0 と書いていた。）*
 
-**(2) 汎用本文と適用宣言が別ファイルに分かれている。** `LICENSES/ACD-1.0.txt` が汎用の
-instrument で、`LICENSE` が「この作品に適用する」という宣言である。後者には
-`SPDX-License-Identifier: ACD-1.0` と本文への相対パスが入る。この分離は SPDX が求める形
-（識別子で参照し、本文は不変のまま置く）と一致しており、**特定プロジェクト固有の記述が本文に
-混ざらない**という SPDX 提出要件（Q18）にもそのまま効く。
+**根拠**: 測定の記録は [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) の §6.1 の行と、branch `claude/osi-oct-fetch-raw` の `fetch/2026-10-17/scancode-run/`（入力の sha256 と出力。照合は道具の中の関数を直接呼んだもので、コマンドの出力と完全に同じとは限らないと自ら書く）。SPDX の近道は[指針の 28〜31 行](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L28-L31)、ScanCode の検索は `FAQ.md` A11、SPDX へ出していない理由は Q18。
 
-**それでも残る限界を先に述べる。** SPDX に未登録である以上、現在のスキャナの多くは ACD を
-収録していない可能性が高く、多くのツールは `LicenseRef-` 付きの未知ライセンス、あるいは
-`NOASSERTION` として報告する。これは**テキストの品質の問題ではなく登録状態の問題**であり、
-利用者側の実務上の扱いは `FAQ.md` の A 系（SBOM 表記・スキャナ）に書いてある。
-
-**登録簿と検出規則を分ける。** SPDX License List に未登録でも、個々のスキャナが独自に
-ライセンスを収録することはある。[ScanCode の登録手順](https://scancode-toolkit.readthedocs.io/en/stable/how-to-guides/how-to-add-new-license.html) は、SPDX 識別子の無いライセンスに
-`LicenseRef-scancode-<key>` を用いる（別の AI（PR 5694 の作者）がその資料を読んだと書く。我々は読んでいない）。したがって、未登録という事実だけから、全スキャナに
-一致するエントリが無い、または一定の未知ライセンス表記になるとは結論できない。
-上の固定本文・適用宣言の分離は照合の入力に関する観察であり、ACD-1.0 や現行 ACD-1.4 の
-全文が特定のツールで正しく認識されることの実測ではない。ツールと規則の版、対象本文を
-固定して、全文認識と断片一致を区別して確認する。未知という結果や組織内の分類の扱いは
-`FAQ.md` A10・A11 を参照する。
-登録の順番と、いま SPDX へ出していない理由は Q18 と `READY-TO-SUBMIT.md` を参照。
+**逆側**: (1) 未知と出る限り、一覧に無いライセンスを断る組織では使えない（B2 の費用）。断片が並ぶ結果は、読む人には「複数のライセンスが混ざった file」に見えうる。
+(2) ScanCode へ頼んだのは 1.0 の全文で、出す版 1.4 ではない。通っても 1.4 が丸ごと一致するとは限らない。依頼の今の状態は確かめていない。
+(3) 未登録と未収録は別である。SPDX に載っても、個々の道具が収録する時期は道具ごとに違う。
 
 
 ### Q35. 承認されたら、AI の会社が訴訟で「OSI が認めた」と引くのではないか
