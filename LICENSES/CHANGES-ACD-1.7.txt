@@ -209,12 +209,15 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        that no enforceable claim arises against You, under any Covered Right of
        the Dedicator, about a model or an output; here that is a promise in
        paragraph (a), which binds the Dedicator and those Section 7.2 names.
-   1.7-22. Section 2.5 [ACD-1.4 Section 5.1, 5.2, 6.4, 7.1, 8.6, 12.2]. Wider
-       for recipients. The covenants cover the use of a Result, and not only of
-       the Work, other than the Dedicator's own rights in a Result it makes
-       itself (Section 5.5(a), as to Sections 2.5(d), 5.1, and 5.2); for
-       Covered Rights, ACD-1.4 had a statement about models and outputs
-       (Section 6.4) and no covenant. Paragraph (b) covers a claim the
+   1.7-22. Section 2.5 [ACD-1.4 Section 1.7, 5.1, 5.2, 6.4, 7.1, 8.6, 12.2].
+       Wider for recipients. The covenants name the use of a Result, and not
+       only of the Work, other than the Dedicator's own rights in a Result it
+       makes itself (Section 5.5(a), as to Sections 2.5(d), 5.1, and 5.2). For
+       Covered Rights, ACD-1.4 covenanted as to "any use of the Work" (Section
+       5.1), which reaches a model or an output as such only if its definition
+       of Computational Use (Section 1.7) is read into that Section, and it
+       stated in Section 6.4, without a covenant's words, that no enforceable
+       claim arises in respect of either. Paragraph (b) covers a claim the
        Dedicator owns but may not freely license, and one it may enforce but
        does not own, and protects anyone who obtains, directly or indirectly, a
        thing made by an act that Section 2.3 describes, in respect of that

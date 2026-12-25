@@ -176,9 +176,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       is encumbered by any Covered Right of the Dedicator; here that is a
       promise in paragraph (a), which binds the Dedicator and those Section 7.2
       names.
-  24. Section 2.5 [ACD-1.0 Section 5.1, 5.3, 6.4, 8.6, 11.4, 12.1, 12.2]. Wider
-      for recipients. Paragraph (b) stands beside the patent licence at all
-      times; ACD-1.0 gave a patent covenant only in a jurisdiction where the
+  24. Section 2.5 [ACD-1.0 Section 1.7, 5.1, 5.3, 6.4, 8.6, 11.4, 12.1, 12.2].
+      Wider for recipients. Paragraph (b) stands beside the patent licence at
+      all times; ACD-1.0 gave a patent covenant only in a jurisdiction where the
       licence was held ineffective. It covers a claim the Dedicator owns but
       may not freely license, and one it may enforce but does not own, and
       protects anyone who obtains, directly or indirectly, a thing made by an
@@ -188,11 +188,13 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       of what the Work contains, including claims of privacy, publicity, or
       personality. ACD-1.0 promised nothing about such claims, and Section 11.4
       said that it reached nothing beyond Covered Rights, patent claims, and
-      Moral Rights. The covenant on Covered Rights covers the use of a Result
-      as well as of the Work; ACD-1.0 had a statement about models and outputs
-      there (Section 6.4) and no covenant. The covenants forbid exercising a
-      right as well as asserting it, and forbid helping someone else to do
-      either as to Moral Rights too.
+      Moral Rights. The covenant on Covered Rights names the use of a Result
+      as well as of the Work; ACD-1.0 covenanted as to "any use of the Work"
+      (Section 5.1), which reaches a model or an output as such only if its
+      definition of Computational Use (Section 1.7) is read into that Section,
+      beside the statement in its Section 6.4 that item 23 describes. The
+      covenants forbid exercising a right as well as asserting it, and forbid
+      helping someone else to do either as to Moral Rights too.
   25. Section 2.5 [ACD-1.0 Section 5.1]. Heavier for the Dedicator. A Dedicator
       who assigned or entrusted a right to a collective management organisation
       must identify the organisation, the material, and the right, in a form
