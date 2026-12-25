@@ -1,0 +1,26 @@
+{
+  "id": "DP17-058",
+  "section": "5.4",
+  "title": "氏名表示の省略を虚偽とする請求への誤参照を防ぐ",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      358,
+      378
+    ],
+    "phrase": "a claim for a false statement or representation that Section 6.3 describes,"
+  },
+  "trial": {
+    "lines": [
+      318,
+      337
+    ],
+    "phrase": "a claim for a false statement or representation described in Section 6.3,"
+  },
+  "counterexample": "a claim for a false statement or representation described in Section 6.2,",
+  "clause_word_delta": -4,
+  "read_with": "6.3",
+  "scenario": "帰属表示を単に省略した場合と、Dが認定したと偽った場合を比べる。",
+  "review": "前者を虚偽から外す明文に到達するか。出所を正しく示す§6.2への差し替えでは検討対象がずれる。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
