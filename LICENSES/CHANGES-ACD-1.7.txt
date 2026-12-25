@@ -202,7 +202,7 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        arises against You, under any Covered Right of the Dedicator, about a
        model or an output; here that is a promise in paragraph (a), which binds
        the Dedicator and those Section 7.2 names.
-   1.7-22. Section 2.5 [ACD-1.4 Section 5.1, 5.2, 7.1, 8.6]. Wider for
+   1.7-22. Section 2.5 [ACD-1.4 Section 5.1, 5.2, 7.1, 8.6, 12.2]. Wider for
        recipients. The covenants cover the use of a Result, and not only of the
        Work, other than the Dedicator's own rights in a Result it makes itself
        (Section 5.5(a), as to Sections 2.5(d), 5.1, and 5.2); for Covered
