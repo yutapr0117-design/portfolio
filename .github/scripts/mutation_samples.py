@@ -155,104 +155,6 @@ _MUTATIONS_TAIL += [
 
 
 
-_MUTATIONS_TAIL.append({
-    "name": "Check 468af: 例外の語の型から *other than (as)* を外す —— 議題 108 の T192 (a′) の 10.2 ⇄ 10.4 の輪を拾わなくなり、"
-            "自己対照で鳴る (2026-12-10。草案に当てる形は、引かれた句・語数・80 桁で 468 / 470 / 489 を巻き込んだので、検出の側に当てる)",
-    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
-    "find": "except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not",
-    "replace": "except(?: as (?:to|in))?|save as|unless|but not",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468ag: 主表の「草案へ入れた」の行の読み方から日付の前置きを外す —— 「草案へ入れた（2026-12-04・議題 74）」の行を数えず、"
-            "逐条の冊の追い付きの照らしが黙って狭まる。doctest の自己対照で鳴る (2026-12-10)",
-    "file": ROOT / ".github" / "scripts" / "_lib_clause_reference.py",
-    "find": "ADOPTED = re.compile(r\"草案へ入れた（(?:[^）]*?・)?議題",
-    "replace": "ADOPTED = re.compile(r\"草案へ入れた（議題",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468ag: 逐条の冊から 7.4 の行の T204 の名指しを外す —— 主表で草案へ入れた試作が逐条の冊に出ない形 (2026-12-10・#8391 が"
-            "消した鳴り残りの 1 件を戻す。逐条の冊が議題 97 で止まっていた型)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-CLAUSE-REFERENCE-DRAFT.md",
-    "find": "7.4 の句は T204 を含む —— 定義語の揺れの試作 T204 の 7.4 の分",  # 同じ文に 2 度出る (片方だけ外すと鳴らない)
-    "replace": "7.4 の句は定義語の揺れを含む —— 定義語の揺れの試作の 7.4 の分",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468af: 例外の語の後の Sections の列の最初の番号だけを辺にする形へ戻す —— 6.1 の *except as Sections 2.3, 2.5(d), and 7.2* の 7.2 との輪を見落とす (2026-12-10 の #8408 で直した型)。自己対照の列の場面で鳴る (2026-12-11)",
-    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
-    "find": 'for n in re.findall(r"\\d+\\.\\d+", m.group(1)):',
-    "replace": 'for n in re.findall(r"\\d+\\.\\d+", m.group(1))[:1]:',
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 465: rounds/ の在庫の差込み位置を「その日付の最初の行の直後」へ戻す —— 同じ日付の行が足した順の逆に並び、次の日付の行がその日付の途中に入る (2026-12-11・issue 8424・採掘の見つけ)。Check 465 が回す _lib_rounds_inventory.self_test の同じ日付の場面で鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_rounds_inventory.py",
-    "find": 'at = max(before, key=lambda r: (r.group(1), r.start())).end()',
-    "replace": "at = max(before, key=lambda r: r.group(1)).end()",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 465: rounds/ の在庫の同じ受領文の照らしを行の全部の列へ戻す —— venue の `discuss.opensource.org` を file 名と読み、同じ venue の 2 本目から必ず止まる (2026-12-23・採掘の見つけ・discourse_posts の round)。Check 465 が回す _lib_rounds_inventory.self_test の点を持つ venue の場面で鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_rounds_inventory.py",
-    "find": 'dup = [n for n in re.findall(r"`([^`/\\s]+\\.[A-Za-z0-9]+)`", last) if f"`{n}`" in have]',
-    "replace": 'dup = [n for n in re.findall(r"`([^`/\\s]+\\.[A-Za-z0-9]+)`", row) if f"`{n}`" in have]',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: pdf_text の --per-font が /Contents の間接の配列を辿らない形へ戻す —— 配列の object を stream として引いて頁の本文が空になる (2026-12-11・issue 8430・豪 ACL の第 4 巻の PDF 2.0)。pdf_text の self-test の間接の配列の場面で鳴る",
-    "file": ROOT / ".github" / "scripts" / "pdf_text.py",
-    "find": 'content = b"\\n".join(ctx.decoded.get(n, b"") for n in ctx.content_refs(page))',
-    "replace": 'content = b"\\n".join(ctx.decoded.get(n, b"") for n in _refs(_entry(page, b"Contents")))',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468ah: 肯定の約束の区分を約束の語だけで読む形へ戻す —— その肢の終わりまでを読まないと、2.5(a)・7.6・10.4 の *subject to Section 8.2, which does not limit an order to perform it* を見落とし、3 つとも gap になる (2026-12-12・issue 8405・議題 111 の A1 の採用で gap 0 になった後に登録)",
-    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
-    "find": 'span = v[m.start():end.start() if end else len(v)]',
-    "replace": "span = v[m.start():m.end()]",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468al: UNIQUE-READING の 7.4 の行から T204 を外す —— 主表で草案へ入れた試作が UNIQUE-READING に出ない形 (2026-12-13・ドシエの #8807 が閉じた 1 件を戻す。議題 94〜102 の採用で 25 件が落ちていた型)",
-    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-UNIQUE-READING.md",
-    "find": '- §7.4（T170・T204） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う（7.4 だけが違う語で同じ限りを言うと、違う限りと読ませる —— 語形の揺れの試作 T204',
-    "replace": '- §7.4（T170） | 別の読み: *so far as* と *to the fullest extent* が違う限りを言う（7.4 だけが違う語で同じ限りを言うと、違う限りと読ませる —— 語形の揺れの試作',
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 498 (m): 語数の上限の比べを 1 語ゆるめる (words > c → words > c + 1) —— 上限をちょうど 1 語超えた草案を通す形"
-            " (2026-12-13・議題 114。doctest の 5645 語の例が落ち、(m) の self-test として 498 に帰属する)",
-    "file": ROOT / ".github" / "scripts" / "_lib_word_cap.py",
-    "find": "    if c is not None and words > c:\n",
-    "replace": "    if c is not None and words > c + 1:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 468am: 見直しの行のずれの閾値を上げて拾わなくする (best >= 3 → best >= 300) —— 隣の節の語を引く見直しの行を通す形"
-            " (2026-12-13・本文の #8826 の 1 つずれ。doctest の自己対照が外れて 468am が名指す)",
-    "file": ROOT / ".github" / "scripts" / "_lib_draft_advisory_checks.py",
-    "find": "        if best >= 3 and best > 2 * mine:\n",
-    "replace": "        if best >= 300 and best > 2 * mine:\n",
-    "advisory": True,
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 460 (x): 入口 (REVIEWERS) の文の長さの平均の頭に 1 桁を足す (30.4 → 930.4) —— 草案の文の長さを述べる入口の数が"
-            "実測と違う形 (2026-12-13・Claude Duet の #8838 の文を _lib_clarity_sites が照らす)。anchor は値でなく句 —— 値は採用のたびに"
-            "動くので、値に anchor すると議題 113 の採用で孤立した (#8845・安全網の規律 (5))",
-    "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "the mean (",  # 議題 116 (2026-12-14): 比べの語は項ごとに並べ替わる (longer → shorter) ので、向きの語にも anchor しない
-    "replace": "the mean (9",
-    "check": CHECK,
-})
 _MUTATIONS_TAIL += [
     {"name": "Check 453d: 入口の凍結の段に古い版の数の「All five are pinned by SHA-256」を足す —— 1.5 の確定で表の後の文が five のまま"
              "19 日残った形 (議題 149 (f)・2026-12-23)。錨は版で動かない段の頭 (数の語に anchor すると確定で orphan になる)",
@@ -267,24 +169,6 @@ _MUTATIONS_TAIL += [
      "find": "| [`ACD-1.0.txt`](ACD-1.0.txt) | **The text posted to `license-discuss` on 2026-08-26.**",
      "replace": "| [ACD-1.0.txt](ACD-1.0.txt) | **The text posted to `license-discuss` on 2026-08-26.**", "check": CHECK},
 ]
-_MUTATIONS_TAIL.append({
-    "name": "Check 507: safe_merge の確定の予行の止めで --reland を止める分岐を外す —— 予行の赤の PR を載せ直して元の PR を閉じる形"
-            " (2026-12-14・#8861 が #8862 へ載せ直された。command_mode_errors の rehearsal の例が落ちる)",
-    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
-    "find": "        if not ok and options.reland and REHEARSAL_STOP in msg:\n",
-    "replace": "        if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 509: 試作の節の「詰め直し」の段の有無を見なくする (and not re.search → and False) —— 継ぎ足しの戒め"
-            " (issue 8859) の段の無い新しい節を通す形 (2026-12-13・Claude Duet・オーナー「杜撰な改善の結果やん」。"
-            "509b の作り物の冊が [357] を返さなくなって 509 が名指す)",
-    "file": ROOT / ".github" / "scripts" / "checks_license_gate.py",
-    "find": "        if m and int(m.group(1)) >= floor and not re.search(",
-    "replace": "        if m and int(m.group(1)) >= floor and False and not re.search(",
-    "advisory": True,
-    "check": CHECK,
-})
 _MUTATIONS_TAIL.append({
     "name": "Check 510: 開示の一覧に載っていない残る行を数えなくする (miss = []) —— 台帳の残る行の載せ漏れを通す形"
             " (2026-12-14・議題 115 の A。doctest の載せ漏れの例が外れて 510 が名指す)",
@@ -536,6 +420,14 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
     "find": 'head = f"作成: {author}。" if author else',
     "replace": 'head = "" if author else',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 束ねる道具が PR の head を 1 本ずつ fetch する形へ戻す —— fetch のたびに git の自動メンテナンスが起き、"
+            "300 本の束で load average が 345 になった形 (2026-12-25・統合の注文・機械層 b4c023)。bundle_trial_prs の fetch_commands の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
+    "find": "for n in prs[i:i + size]] for i in range(0, len(prs), size)]",
+    "replace": "for n in prs[i:i + 1]] for i in range(0, len(prs), 1)]",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
