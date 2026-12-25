@@ -1,0 +1,26 @@
+{
+  "id": "DP17-116",
+  "section": "6.5",
+  "title": "他条の明示的な許可に対する例外を取り違えない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      431,
+      432
+    ],
+    "phrase": "except as Section 6.3 states,"
+  },
+  "trial": {
+    "lines": [
+      389,
+      390
+    ],
+    "phrase": "except as Section 6.3 states,"
+  },
+  "counterexample": "except as Section 6.2 states,",
+  "clause_word_delta": 0,
+  "read_with": "6.3",
+  "scenario": "制作者を正しく示す記載と、原作に関係のない商品をその制作者が推奨したという虚偽表示を比較する。",
+  "review": "第6節の例外が虚偽表示の規定を指すか。名称による正確な説明自体を制限する読みにならないか確認する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
