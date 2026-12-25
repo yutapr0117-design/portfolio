@@ -32,18 +32,18 @@
     "name": "Autonomous Commons Dedication 1.6",
     "url": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.6.txt",
     "machine_readable": "https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.6.machine.json",
-    "applies_to": "the entire repository, including source code, documentation, binary assets, and this AIO layer — except the third-party messages preserved verbatim under LICENSES/rounds/, in which this repository holds no rights (ACD-1.6 section 2.7)",
+    "applies_to": "the entire repository, including source code, documentation, binary assets, and this AIO layer — except the third-party messages preserved verbatim under LICENSES/rounds/, in which this repository holds no rights (ACD-1.6 section 6.1)",
     "rights_reserved": false,
     "not_granted": [
-      "trademarks, service marks, trade names, logos, and personal names (ACD-1.6 section 11.1)",
-      "rights under data protection, privacy, publicity, or personality law (ACD-1.6 section 11.4)",
-      "rights held by anyone other than the Dedicator (ACD-1.6 section 2.7)"
+      "trademarks, service marks, trade names, logos, and personal names (ACD-1.6 section 6.2)",
+      "rights under data protection, privacy, publicity, or personality law (ACD-1.6 section 6.4)",
+      "rights held by anyone other than the Dedicator (ACD-1.6 section 6.1)"
     ],
     "conditions": [],
     "ai_training_permitted": true,
     "tdm_reservation": false,
     "attribution_required": false,
-    "note": "No rights in this work are reserved and no conditions are imposed in respect of it; trademarks and personal names are not granted (ACD-1.6 section 11.1). Training a machine learning model on this work is expressly permitted (ACD-1.6 section 6). No text-and-data-mining reservation is made, and none is to be inferred from any signal associated with this work."
+    "note": "No rights in this work are reserved and no conditions are imposed in respect of it; trademarks and personal names are not granted (ACD-1.6 section 6.2). Training a machine learning model on this work is expressly permitted (ACD-1.6 section 2.2). No text-and-data-mining reservation is made, and none is to be inferred from any signal associated with this work."
   },
   "source_of_truth": [
     {
