@@ -64,6 +64,10 @@ def _last_quote471l(line, link_start):
     # 引用の終わりからリンクのラベルの頭までが 300 字を越えれば、その引用はこのリンクのものでない (2026-12-10・統合の指摘):
     #   against-2.md:136 の [MPL-1.1 §3.4(a)](…#L20) はラベルが条の名で、約 700 字前の *"any right to compensation…"* を当てていた。
     #   main の 503 組で測ると 300 字を越える組は 2 件で、どちらもこの誤検出 (160〜300 字に正しい組が 1 件在るので 300 にした)
+    # 引用と link の間に別の行 link が在れば、引用は先の link のもの (2026-12-25・review-readings-14.md:615 の *"the union of…"*([L33])・
+    #   続く [定義](…#L37) に同じ引用を当てて外れと出た)。main の 2,101 組でこの形は 5 組・外れはその偽の 1 件だけだった
+    if re.search(r"\]\([^)\s]+#L\d", line[quotes[-1].end():link_start]):
+        return None
     label = line.rfind("[", 0, link_start)
     if (label if label >= 0 else link_start) - quotes[-1].end() > 300:
         return None
@@ -94,6 +98,9 @@ def _quote_key_regressions471l():
         out.append("直前の短い引用を飛ばして前の長い引用を当てた")
     if _last_quote471l(line, line.index("([x]")) != "This AI-written correspondence was not reviewed":
         out.append("直前の長い引用を拾わない")
+    two = '*"the union of the acting entity"*([a](a.txt#L33-L33)) と数える ([定義](a.txt#L37-L37))'
+    if _last_quote471l(two, two.index("](a.txt#L33")) is None or _last_quote471l(two, two.index("](a.txt#L37")) is not None:
+        out.append("1 つの引用の後の 2 本目の link に、先の link の引用を当てた")
     far = 'A: *"any right to compensation, remuneration"* ' + "x" * 320 + " [MPL-1.1 §3.4(a)](b.txt#L20-L20)"
     if _last_quote471l(far, far.index("](b.txt")) is not None:
         out.append("300 字を越えて離れた引用をラベルが条の名のリンクに当てた")
