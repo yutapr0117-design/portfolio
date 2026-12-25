@@ -54,8 +54,8 @@ def freeze_orphan_groups(mutations: list[dict], root: Path, draft: Path, applied
     version = match.group(1) if match else "UNRESOLVED"
     retired = {
         f"LICENSES/ACD-{version}-CHANGELIST.md": {"468x", "468z"},
-        f"LICENSES/CHANGES-ACD-{version}.txt": {"468", "468b", "504"},  # 468: 案内の行の mutation (次版の一覧は確定の直後に案内の行を持たない・2026-12-09)
-        f"LICENSES/CHANGES-ACD-{version}-FROM-1.0.txt": {"468ae"},  # 次版の 1.0 からの差の一覧は確定の直後は空 (2026-12-08)
+        f"LICENSES/CHANGES-ACD-{version}.txt": {"468", "468b", "468aq", "504"},  # 468: 案内の行の mutation (次版の一覧は確定の直後に案内の行を持たない・2026-12-09)
+        f"LICENSES/CHANGES-ACD-{version}-FROM-1.0.txt": {"468ae", "468aq"},  # 次版の 1.0 からの差の一覧は確定の直後は空 (2026-12-08・468aq は 2026-12-25)
         f"LICENSES/ACD-{version}-EARLY-CLARITY-TRIAL.md": {"468y"},
         f"LICENSES/ACD-{version}-GATE.md": {"504"},
         f"LICENSES/ACD-{version}-CLAUSE-REFERENCE-DRAFT.md": {"468y", "468ag"},
@@ -106,6 +106,9 @@ def freeze_orphan_selftest_errors() -> list[str]:
     cases = [
         ("next-list", "468x", "LICENSES/ACD-1.6-CHANGELIST.md", "missing", "", "retire"),
         ("next-changes", "468b", "LICENSES/CHANGES-ACD-1.6.txt", "missing", "", "retire"),
+        ("next-changes-by-clause", "468aq", "LICENSES/CHANGES-ACD-1.6.txt", "missing", "", "retire"),
+        ("next-from-1.0", "468aq", "LICENSES/CHANGES-ACD-1.6-FROM-1.0.txt", "missing", None, "retire"),
+        ("older-changes", "468aq", "LICENSES/CHANGES-ACD-1.5.txt", "missing", "", "unexpected"),
         ("next-trial", "468y", "LICENSES/ACD-1.6-EARLY-CLARITY-TRIAL.md", "missing", None, "retire"),
         ("next-gate", "504", "LICENSES/ACD-1.6-GATE.md", "missing", None, "retire"),
         ("next-reference", "468y", "LICENSES/ACD-1.6-CLAUSE-REFERENCE-DRAFT.md", "missing", None, "retire"),
