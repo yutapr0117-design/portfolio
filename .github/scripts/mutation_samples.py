@@ -530,6 +530,15 @@ _MUTATIONS_TAIL.append({
     "replace": "                if False:\n",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 479f: 確定で退役する表から 468aq を外す —— 作業版の一覧に的を置く mutation の行き先が無く、確定の予行が列の途中で止まる形"
+            " (#21508 で実際に起きた・2026-12-25・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
+    "find": '{"468", "468b", "468aq", "504"},',
+    "replace": '{"468", "468b", "504"},',
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

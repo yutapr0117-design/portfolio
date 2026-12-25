@@ -169,6 +169,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **Check 362 の中の同じ照合 (2026-11-15・DRAFT.txt / CHANGELIST.md / 逐条の 4 形だけ) をここへ一本化した** —— 4 形の外の
        ACD-1.5-CLARITY-TRIAL.md を直書きした mutation を 362 は通していた。
        (BLOCKING)
+       **479f** (2026-12-25・ADVISORY): 作業版の冊 (草案の本文を除く) に的を置く mutation は、確定で退役する表か、確定を生き残る表
+       (rehearse_version_freeze.py) のどちらかに在る。無いと、確定の予行 (約 5 分・PR の CI では回らない) が「既知の版切替と関係の
+       ない anchor」として止まる —— 468aq の 3 本で、列の先頭の PR が safe_merge で止まった。 (ADVISORY)
   480. **mutation データの dict literal に重複 key が無い** (BLOCKING)。Python は dict literal の
        重複 key を**黙って後勝ちで上書き**する。2026-11-01、3 セッションが同じ append-log へ並行に
        追記した PR の衝突解消で、2 つの `_MUTATIONS_TAIL.append({...})` が 1 つの dict に融合し
@@ -683,6 +686,22 @@ def run(ctx):
          "一度も壊して確かめない。\"Check N (x): …\" と名乗る mutation を足し、そのラベルだけが出ることを確かめよ"),
         blocking=True,
     )
+
+    # 479f — 作業版の冊に的を置く mutation が、確定での行き先 (退役か生き残り) を表に持つ (2026-12-25・ADVISORY)
+    try:
+        import rehearse_version_freeze as _rvf479f
+        from mutation_samples_common import CURRENT_DRAFT_VER as _v479f
+        import mutation_samples as _ms479f
+        _un479f = _rvf479f.unclassified_draft_mutations(_ms479f.MUTATIONS, ROOT, _v479f)
+        check(
+            not _un479f,
+            f"Check 479f: ACD-{_v479f} の冊に的を置く mutation は、どれも確定での行き先 (退役か生き残り) を表に持つ",
+            f"Check 479f (ADVISORY): 確定での行き先の表に無い mutation: {_un479f[:5]} —— 確定でその冊が次の版の空の冊に替わるなら "
+            "rehearse_version_freeze.retired_table へ、的が残るなら survives_table へ足す (足さないと確定の予行が止まる)",
+            blocking=False,
+        )
+    except (ImportError, ValueError) as _e479f:
+        check(False, "", f"Check 479f (ADVISORY): 照らせない ({_e479f})", blocking=False)
 
     # 479d — 下位部 (Check 内の "Check Nx" ラベル) を名指す mutation が無いものを増やさない (ratchet)。
     # probe は "Check Nx" と名乗る mutation を Nx のラベルで帰属する (2026-11-04)。測ると下位部 96 個の
