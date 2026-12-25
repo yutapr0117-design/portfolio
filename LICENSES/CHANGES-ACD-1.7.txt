@@ -33,4 +33,12 @@ ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
       in LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients.
       (-39 words.)
 
-    * ACD-1.6: 5395 words, 55 clauses. This draft: 5302 words, 55 clauses.
+    * Section 1.7; Section 1.11; Section 4.2; Section 5.2; Section 5.4;
+      Section 5.5; Section 6.1; Section 7.1; Section 7.2; Section 7.4; Section
+      7.5; Section 7.6; Section 8.1; Section 9.1; Section 9.2; Section 9.3;
+      Section 10.1; Section 10.2; Section 10.3; Section 10.6: wording is
+      shortened, without change of effect (25 changes; the trials are listed
+      in LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients.
+      (-52 words.)
+
+    * ACD-1.6: 5395 words, 55 clauses. This draft: 5250 words, 55 clauses.
