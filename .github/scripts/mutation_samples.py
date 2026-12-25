@@ -553,6 +553,14 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
+    "name": "Check 434c: 束ねる道具の path の読みから -z を外す (包みの関数を通る形) —— 日本語の名の記録を引用符つきの字のまま読み、"
+            "「dir の外を触る」として束から黙って落とす形 (2026-12-25・LC17 の 2 本・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
+    "find": 'files = paths("diff", "-z", "--name-only",',
+    "replace": 'files = paths("diff", "--name-only",',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
     "name": "Check 489: 条ごとの変更の一覧で、1 項に向きの語が 2 度在る形を通す —— 1.6 の門を落とした 1.6-60 (The same in effect; narrower …) の束ねが"
             "もう一度書ける (議題 173 の条件 3・2026-12-25・機械層 b4c023)。check_changes_by_clause の problems の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
