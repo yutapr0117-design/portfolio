@@ -378,16 +378,52 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 > **English:**
 >
-> Partly, yes, and Section 6.5 says so on its face: it states expressly what
-> Sections 3 to 5 would in any event permit in the original 1.0 wording. Frozen ACD-1.4 §6.5 also names §8. Its patent permissions must be read within §§8.1 and 8.4. I kept it for two reasons that I
-> think survive the redundancy objection, but I acknowledge it is a judgement
-> call.
+> **In large part, yes, and ACD-1.4 says so itself.** Section 6.5 says that Section 6 *"states
+> expressly what Sections 3 to 5 and 8 would in any event permit"*. Clause by clause:
 >
-> First, the EU DSM Article 4(3) opt-out is not a copyright permission question
-> but a *reservation* question, and silence is doing work there that a grant
-> does not do. Second, the readers I care most about are automated, and a
-> statement that has to be inferred from the absence of a restriction is
-> materially harder to act on than one that is present as text.
+> - **Section 6.1** (the permission) adds nothing to the scope of Sections 4.1, 8.1 and 8.4. Section
+>   4.1 already licenses all Covered Rights *"for any purpose whatsoever"*.
+> - **Section 6.4** (models and outputs) mostly repeats the covenant in Section 5.1, the patent
+>   licence in Section 8.4 and the absence of conditions in Section 10.
+> - **Sections 6.2 and 6.3** (reservations) say something the other sections do not: that no notice,
+>   header or robots directive on the Work is to be read as the Dedicator reserving text and data
+>   mining rights, and that any earlier reservation is withdrawn as far as the Dedicator can. For a
+>   use the licence validly covers, that changes nothing. It matters to a person who relies on a
+>   statutory exception, such as Article 4 of EU Directive 2019/790, where what counts is whether the
+>   rightsholder has reserved, and to a person who finds a signal beside the Work and has to decide
+>   what it means.
+>
+> **What is left as a reason for the rest.** A permission that names the use needs no inference. In at
+> least one country that is more than convenience: section 31(5) of the German Copyright Act reads a
+> grant by its purpose where the types of use are not each named. That is our reading of the statute,
+> not a lawyer's, and a few words in the licence clause would be enough for it. Section 6 is not
+> offered as a reason a new licence is needed ([`submission.md`](ACD-1.0.submission.md) §B.0); a broad
+> permission such as 0BSD's may already cover training as to copyright.
+>
+> **What speaks against keeping it.** Committee members have questioned clauses of this kind. Pamela
+> Chestek asked another submitter in 2025, about a clause on personal data,
+> [*"Aren't you just"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L33)
+> [*"stating what would be true whether you say it or not?"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L34),
+> and wrote of model output that it is
+> [*"not worth including Output at all in the license"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L198),
+> because mentioning it (there, in a limitation of liability) can suggest that a right was withheld;
+> she added that she
+> [*"wouldn't reject the"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L203)
+> licence for that. In the messages counted for this dossier, the seven licences in which deciders
+> called a clause unnecessary in 2025 and 2026 are not on the approved list. That is not shown to be
+> the reason, since each had other problems, and Josh Berkus wrote in 2025 of
+> [*"an entirely unnecessary clause"*](rounds/2025-02-license-review-modelgo-berkus-unnecessary-not-osd-violation-observed.txt#L30)
+> (one requiring compliance with the law) that OSI advises strongly against that kind but had not held
+> it to be an OSD violation.
+>
+> **What the later versions did.** Section 6 of ACD-1.4 is about 400 words. ACD-1.5, and the 1.6 draft
+> after it, put the permission inside the licence itself (Section 2.2: *"any Computational Use of the
+> Work"*), kept one clause on reservations (Section 3.1, 75 words in ACD-1.5), left what Section 6.4
+> says to the covenant and the clause on conditions (Sections 2.5(a) and 4.1), and dropped Section
+> 6.5. If the Committee's view is that Section 6 should go, that shorter form is the answer, not a
+> defence of the longer one.
+
+**2026-12-25 に、出す版 ACD-1.4 の字へ書き直した。** 旧文は 1.0 の語と 1.4 の語が 1 段に混ざり、残す理由を AI の書いた一人称（*"I kept it"*・*"the readers I care most about"*）で述べ、冗長だと言われた前例を 1 つも挙げていなかった。冗長の指摘は決める側から 2025〜2026 年に続いており（`ACD-1.0.review-readings-12.md` §1.579・23 通・下限の数）、条ごとにどこが繰り返しでどこがそうでないかを先に分けて言う方が、「§6 は全部要る」と言うより崩れにくい。ドイツの条の写しは `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt`、1.4 の条ごとの説明は `ACD-1.4.clause-reference.md` の §6 の行。**逆側**: (1) §6 の約半分は新しい働きを持たない、と自分から認めるので、「では 1.4 はなぜ長いのか」（A3）が強くなる。(2) §4 が効かない法域では、§6.1 も同じ理由で効かないことが多いだろうから、§2.4 の独立は §6 を残す強い理由にならない（ここでは理由に挙げなかった）。(3) 1.5 と 1.6 草案は門に不合格で、短い形を「答え」として示しても、それを出す版にしたわけではない。(4) 7 つのライセンスの数は型で拾った下限で、理由を決めたものではない。
 
 **なぜこの 4 つを先に出すか**: この種のリストでは、提出者が弱点を隠していると判明した時点で議論が「テキストの是非」から「提出者の信頼性」に移り、そうなると回復しない。A1〜A4 はいずれも**調べれば分かる**（法的レビューの有無は書いてある、使用実績は GitHub を見れば分かる、行数は数えれば分かる）。**自分から言えば誠実さの証拠になり、言われてから認めれば失点になる**、というだけの違いである。
 
