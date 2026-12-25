@@ -460,10 +460,21 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > wrote on `license-review` in December 2026 that they can be neither waived nor assigned there, but
 > that an author can consent to particular uses or agree not to exercise them. §12.2 gives a consent
 > and a covenant not to exercise, for every jurisdiction, whether or not the §12.1 waiver has effect.
-> This is a clause OSI does not ask for: Pamela Chestek, then the committee's chair, wrote in March 2024 that, as far as
-> she knew, only the EUPL makes room for moral rights. It addresses a problem that has been raised on
-> OSI's own list: in September 2024 Mr Sado reported a legal review in his organisation which found
-> that an approved licence silent on moral rights left a risk in Japan that use could be stopped.
+>
+> **Why §12 is there at all.** OSI does not ask for it: Pamela Chestek, then the committee's chair, wrote in
+> March 2024 that, as far as she knew, only the EUPL makes room for moral rights. Mr Sado reads licences
+> that do not limit themselves to copyright, such as MIT, as ["interpreted to include moral
+> rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L29-L30),
+> and wrote in 2026 that under MIT ["it is reasonable to infer consent to modifications or an implied
+> agreement not to exercise moral rights"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L31-L32)
+> as far as the licensed uses need it. The risk he reported in September 2024, from a legal review in his
+> organisation, was in an approved licence whose grant he read as ["limited to copyright and may not include
+> moral rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L37-L38):
+> use in Japan could be stopped. ACD-1.4 is on that side of his line, because it leaves Moral Rights out of the
+> Covered Rights that §4.1 licenses (§1.5). §12 closes a gap that our own definition opens. On stating such a
+> term he saw no ["particular harm in providing for a waiver where legally possible, or for non-assertion to the
+> extent permitted by law where waiver is not possible"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45),
+> which is the form of §§12.1 and 12.2.
 >
 > **What stays open, and is not in our favour.**
 >
@@ -483,6 +494,9 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >    agreement of all the owners, and under Civil Code Articles 255 and 264 a share that is given up
 >    passes to the other co-owners, not to the public. Unless the others agree, a dedication by one
 >    co-owner may therefore give a recipient little in Japan.
+> 5. *A Dedicator who is not the author.* Mr Sado adds that a copyright holder cannot make such an
+>    agreement for the author. §12.2 covers the Dedicator's own moral rights, not those of an author who
+>    is someone else.
 
 **なぜこう答えるか**: 旧い答えは「放棄できるか・人格権・承継」の 3 点を AI の書いた一人称で述べていた。同じ文（§4 は §3 の失敗を待たない）を 2 度書き、日本法の問いの途中で米国著作権局の登録の扱いへ逸れ（根拠の PDF は我々が読んでいない）、いちばん助けになる 63 条・63 条の 2 と、いちばん不利な 527 条・65 条を挙げていなかった（2026-12-25・issue 21538）。米国の放棄の記録は `ACD-1.0.jurisdictions.md` §5d に在る。
 
@@ -494,9 +508,13 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 - 委員長だった Chestek 氏 2024-03-13 の、人格権に配慮するのは *"As far as I know"* EUPL だけ、という返事は `ACD-1.0.review-readings-7.md` §1.504。
 - 判決 3 件（トーセ事件の一審と控訴審・2023 年、宇宙戦艦ヤマト事件）は [写し](rounds/2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt) と `ACD-1.0.jurisdictions.md` §2b。トーセ事件の約定は「放棄し」と「一切の権利を主張しない」の両方を書いていた。
 
-**逆側**: Chestek 氏の返事は「人格権を扱わないことは、ほかのほぼ全てのライセンスにも当たる」という向きで、§12 が要ると言った文ではない。条を足したこと自体が *mission creep* と読まれうる（B8）。上の 4 点のうち 1 と 4 は、§4 を 63 条の許諾と読むほど強く当たる —— 助けになる読みと不利な読みが同じ入口に在る。特許の側は 99 条の通常実施権が 63 条の 2 と同じ向きだが、譲渡の承諾の主体が分かれる（`ACD-1.0.jurisdictions.md` §2b の 11-20 の段）。
+**逆側**: Chestek 氏の返事は「人格権を扱わないことは、ほかのほぼ全てのライセンスにも当たる」という向きで、§12 が要ると言った文ではない。条を足したこと自体が *mission creep* と読まれうる（B8）。Sado 氏の読みでは、MIT のように著作権だけに限らない許諾なら黙っていても足りるので、§12 が要るのは ACD が Covered Rights から人格権を外したからである。外さない書き方もあった。上の 5 点のうち 1 と 4 は、§4 を 63 条の許諾と読むほど強く当たる —— 助けになる読みと不利な読みが同じ入口に在る。特許の側は 99 条の通常実施権が 63 条の 2 と同じ向きだが、譲渡の承諾の主体が分かれる（`ACD-1.0.jurisdictions.md` §2b の 11-20 の段）。
 
-**合否**: (1) 答えが §3 の放棄が日本で効くことを前提にしていないか。(2) 有利な条（63 条・63 条の 2・§12.2）と、開いたままの 4 点を同じ答えの中で述べているか。(3) Sado 氏と Chestek 氏の文を、OSI の決定や ACD への評価として書いていないか。
+**出す版が替わる日**: 4 の答えが変わる。1.7 草案の 2.1 は、権利を手放すと持分がほかの共有者へ移る場合を、放棄の対象から除き、許諾だけを残す（1.4 には無い）。
+
+**2026-12-25 訂正（議題 186・採掘）**: 初めの案は、危険が見つかったのを *"an approved licence silent on moral rights"* と書いていた。Sado 氏が言ったのは黙っていることではなく、許諾の語が著作権だけに限っていることである。
+
+**合否**: (1) 答えが §3 の放棄が日本で効くことを前提にしていないか。(2) 有利な条（63 条・63 条の 2・§12.2）と、開いたままの 5 点を同じ答えの中で述べているか。(3) Sado 氏と Chestek 氏の文を、OSI の決定や ACD への評価として書いていないか。
 
 ### Q32. ある版が承認されたら、前の版と次の版はどう扱われるのか
 
