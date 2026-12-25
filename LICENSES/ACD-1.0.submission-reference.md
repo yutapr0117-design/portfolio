@@ -134,38 +134,27 @@ judgement for the list. `ACD-1.0.comparison.md` §1.5 sets out the full comparis
 
 Two objections raised there do not reach ACD-1.4: neither its name nor its terms carry a company or project brand, and it has no "or any later version" clause for a steward to control. No lawyer has checked this comparison.
 
-### 1c. Section 6 is a statement about my own rights, not a policy position
+### 1c. Section 6 states the Dedicator's own position, not a policy
 
-Raised here because the same ground is being contested in another review as this is written, and
-because the distinction is easy to lose.
+*(Rewritten 2026-12-25, issue 21532, in the words of **ACD-1.4**, the version to be submitted. Until then this part said that under Section 6 "no reservation is made, and none will be". The second half is not in the text: see the fourth row of the table.)*
 
-A participant in the OpenMDW review put the difficulty plainly: the training-data question "is
-the center of the whole open source ai definition debate and IMO won't be solved by a license but
-needs to be solved at the policy level," and a licence review should not be "encumbered by policy
-discussions." That is a fair warning, and §6 of this instrument is exactly where it could apply.
+**The warning.** In the review of OpenMDW, Stefano Maffulli wrote that the training-data question "is the center of the whole open source ai definition debate and IMO won't be solved by a license but needs to be solved at the policy level", and that a licence review should not be "encumbered by policy discussions" ([`ACD-1.0.against.md`](ACD-1.0.against.md) #38). Section 6 is the part of ACD that the warning could reach.
 
-**It does not, and the text is drafted so that it does not.** §6 does not purport to defeat what anyone
-else may reserve (as to another rightsholder's Reservation it only disclaims reliance, §6.3), and says nothing about what any legislature should do, or how fair use and the EU text-and-data-mining
-exception ought to be reconciled. It says what **this Dedicator** does with **this Dedicator's**
-rights:
+**The answer.** Section 6 does not say how text and data mining ought to be regulated. It says what one Dedicator does with that Dedicator's own rights, and Section 2.7 limits the whole text in the same way.
 
-- §6.2 is limited on its face to "the Covered Rights and patent claims of the Dedicator" — the
-  Dedicator makes no Reservation in respect of the Work and expressly declines to make one.
-- §2.7 confines the whole instrument to rights the Dedicator holds, and disclaims any
-  representation that the material is otherwise unencumbered.
-- §6.3 withdraws a Reservation, whether the Dedicator's or another person's, *"to the fullest extent the Dedicator is able"*, and says that where it is
-  another rightsholder's, made in exercise of rights of their own, the Dedicator has no power to withdraw it and §6.3 does not purport to give one *(2026-11-29: matched to the ACD-1.4 text.)*; the disclaimer of reliance is *"given in every case"* *(2026-11-27: matched to the ACD-1.4 text.)*.
-- §6.5 concedes that §6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*, while saying that it also *"operates on its own footing"* *(2026-11-27: matched to the ACD-1.4 text.)*.
+| Question | What ACD-1.4 says |
+|---|---|
+| Does the Dedicator reserve anything when applying the text? | No. The Dedicator *"makes no Reservation in respect of the Work and expressly declines to make one"* (§6.2) |
+| What of a signal around the Work, such as a robots directive or a header a host adds? | So far as the Dedicator's own rights are concerned it is not *"to be read as a Reservation, whatever its form and whoever placed it there"* (§6.2) |
+| What if a Reservation was made earlier, or is made later? | The Dedicator *"withdraws it and disclaims reliance on it, to the fullest extent the Dedicator is able"*, *"whether before or after this Dedication was applied"* (§6.3) |
+| Does the Dedicator **promise** not to make one later? | **No.** Declining is not a covenant, and Section 14.2, which keeps breaches of the covenants outside the limit of liability, does not name Section 6 (errata [E113](ACD-1.0.errata-2.md)). ACD-1.6, which is not submitted, adds the promise in its Section 3.1 |
+| What of another rightsholder's Reservation? | It stands. The Dedicator *"has no power to withdraw it"*, and only disclaims reliance (§6.3) |
 
-**Why state it at all, if it is declaratory?** Because in a regime where an opt-out is exercised
-by signalling, silence is not neutral — a work with no signal invites the argument that a
-reservation may exist. Saying "no reservation is made, and none will be" removes that argument
-for this work, without asserting anything about the regime itself.
+**What the missing promise costs a recipient.** Little in law, as we read the text, and we have had no legal advice. The licence is granted for any purpose (§4.1), nothing permits the Dedicator to withdraw it (§2.2), and the Dedicator covenants not to assert the Covered Rights (§5.1). A later opt-out would matter where a recipient cannot rely on any of these and has to rely on a statutory exception instead, such as Article 4 of Directive (EU) 2019/790, whose paragraph 3 makes the exception depend on the rightholder not having expressly reserved the use (`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`, a copy made through a tool). It would then turn on whether a court accepts a withdrawal made in advance. In practice there is a second cost: a crawler that obeys a signal without reading the licence will skip the Work, and under ACD-1.4 the Dedicator who placed that signal has, in our reading, broken no promise.
 
-**What this submission is therefore not asking the list to decide.** Whether TDM opt-out regimes
-are good policy. Whether training on lawfully accessible material should require permission.
-Whether the Open Source AI Definition should require open training data. None of those is
-necessary to decide whether an instrument that reserves nothing meets the Open Source Definition.
+**Why say any of this, if the licence already covers training?** Section 6.5 concedes that Section 6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*, and adds that it *"operates on its own footing"*. Where an opt-out is made by a signal, a signal that nobody can attribute leaves a reader unsure. Section 6.2 answers that for the Dedicator's own rights, for this Work, and for nothing else. It is not offered as a reason for a new licence.
+
+**What the list is therefore not asked to decide.** Whether opt-out regimes are good policy, whether training on lawfully accessible material should need permission, and whether the Open Source AI Definition should require open training data. None of these is needed to judge whether a text that makes no reservation meets the Open Source Definition.
 
 ### 1d. What the text says about its own subject matter, measured
 
