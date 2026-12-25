@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -45,8 +45,8 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > **English:**
 >
 > **The nearest OSI-approved licences.** MIT-0 and 0BSD are the closest by effect: both are
-> permissive grants with the notice condition removed, so like ACD-1.0 they ask nothing of a
-> recipient. The Unlicense is the closest by *form*: it combines a public-domain dedication
+> permissive grants with the notice condition removed, so like ACD-1.4 they ask nothing of a
+> recipient (ACD-1.4 §10.1 excepts a recipient who is also a Dedicator). The Unlicense is the closest by *form*: it combines a public-domain dedication
 > with a broad permission paragraph, approved in 2020 on a legacy request. That permission is not
 > expressly conditioned on the dedication failing ([text](https://opensource.org/license/unlicense)).
 > The FSF's licence list describes it as an *"additional lax license that helps cover any cases
@@ -62,24 +62,25 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **Unlicense** | none | no (silent) | no | no | dedication form only | no | the dedication only (*"to the detriment of our heirs and successors"*) |
 > | **CC0** (not approved) | none | **expressly excluded** | no | no | dedication form only | waiver (§2); fallback licence and residual non-assertion (§3), each on its stated terms; moral rights are included in §1(ii) | the waiver only (*"to the detriment of Affirmer's heirs and successors"*) |
 > | **Apache-2.0** | redistribution duties (section 4); specified patent litigation ends the patent licences for that Work (section 3); accepting additional warranty or liability obligations while redistributing requires acting for oneself and indemnifying Contributors (section 9) ([text](https://www.apache.org/licenses/LICENSE-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
-> | **ACD-1.0** | none | yes, reaching computational use, models and outputs (§8.4) | yes, affirmatively (§6) | expressly declines to make one (§6.2) | §9 makes permissions independent of subsistence | §12.1 waiver, §12.2 covenant where waiver is impossible | §2.8, §12.4 |
+> | **ACD-1.4** (to be submitted) | none in respect of the Work, other than as a Dedicator (§10.1) | yes: the Work (§8.1), and computational use, models and outputs where the infringing feature results from the content of the Work (§8.4) | yes, affirmatively (§6.1), for the Dedicator's own rights and patent claims | declines to make one (§6.2) and withdraws any it made (§6.3) | permissions do not depend on whether a right subsists (§§9.2–9.3) | waiver (§12.1); covenant and consent in every jurisdiction (§12.2); none of these for false attribution (§12.5) | the whole Dedication (§2.8), and the moral-rights covenant and consent (§12.4), to the fullest extent the law permits |
+>
+> *(2026-12-26: the last row is now ACD-1.4's. Until then it was ACD-1.0's, and it differed from the text to be submitted in three places. In 1.0 the moral-rights covenant applied only where the waiver could not (1.0 §12.2); the row did not give the limit that 1.4 §8.4 puts on the patent grant; and it said "none" for conditions without the exception in 1.4 §10.1. The first makes ACD-1.4 look wider than the old row, the other two narrower.)*
 >
 > **CC0 moral-rights comparison, corrected 2026-11-30.** [CC0 1.0 §§1–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) include moral rights among Copyright and Related Rights. The text attempts a waiver, grants a fallback licence to the extent that waiver is judged invalid or ineffective, and affirms non-exercise of residual rights and associated claims contrary to its stated purpose if part of the licence is also judged invalid or ineffective. Describing only the waiver omitted those mechanisms. This does not establish that non-waivable moral rights can be licensed, or that the affirmation is effective, in any particular jurisdiction.
 >
-> **What ACD-1.0 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
-> grant that follows the work into training and inference; an affirmative statement about
-> machine learning and text-and-data-mining, including a refusal to make a reservation; a
-> construction that does not assume any right subsists in the first place; and provisions that
-> follow the rights when they change hands — for the licence, the patent grant and the
-> machine-learning statement, not only for the dedication (the Unlicense and CC0 already say their
-> dedication binds heirs and successors; §2.8 extends that to Sections 4, 6 and 8 in ACD-1.0; ACD-1.4's §2.8 binds them, to the fullest extent the law permits, to the whole Dedication in
-> respect of the Work, Section 6 included). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences. Moral rights are not offered as a reason of their own: a shorter no-notice licence built around them, PMP-SBsSL 1.1, has been in review since 2026-12-15 ([`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) 1f sets the two side by side), and the approved EUPL already waives them.
+> **What ACD-1.4 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
+> grant that names computational use, models and outputs, for claims whose infringing feature results from the content of the Work (§8.4); an affirmative statement about
+> machine learning and text-and-data-mining, including a refusal to make a reservation (§6); a
+> construction that does not assume any right subsists in the first place (§9); and provisions that
+> follow the rights when they change hands, for the licence, the patent grant and the
+> machine-learning statement and not only for the dedication (§2.8; the Unlicense and CC0 already say their
+> dedication binds heirs and successors). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences. Moral rights are not offered as a reason of their own: a shorter no-notice licence built around them, PMP-SBsSL 1.1, has been in review since 2026-12-15 ([`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) 1f sets the two side by side), and the approved EUPL already waives them.
 >
 > **When the approved alternatives are the better choice — which is most of the time.** If the
 > work is ordinary software, if the author holds no patents, if no text-and-data-mining opt-out
 > regime is in play, and if authorship is not in doubt, then **MIT-0 or 0BSD is the better
 > licence**, and this submission says so plainly. They are shorter, they are approved, licence
-> scanners recognise them, and a reader's legal team has seen them before. ACD-1.0 earns its
+> scanners recognise them, and a reader's legal team has seen them before. ACD earns its
 > existence only in the narrow band where those four assumptions fail together — which is not where most projects sit.
 > This repository applies ACD (its LICENSE names the version) to demonstrate the choice; that does
 > not show §8.4 matters to an implementation, which would need a claim the Dedicator owns or controls, an act it would cover, and an
@@ -109,7 +110,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > only the notice step is shown by the text.)*
 >
 > **The absence of a notice requirement cuts both ways.** If no ACD notice must be carried
-> when combining material, then an author who wants ACD-1.0's four properties for *their own*
+> when combining material, then an author who wants ACD-1.4's four properties for *their own*
 > work is well served, but a *downstream* project gains little from the licence's presence in the
 > world that it could not obtain by asking that author directly. Fungibility lowers the cost of
 > another entry; it does not by itself create a benefit. Low lock-in does not work the same way for
@@ -135,7 +136,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > what reviewing ACD would cost. Neither speaker was
 > addressing ACD-1.0 (`review-outcomes.md` §1.88, `against.md` #146).
 >
-> **The proliferation question is therefore not "is ACD-1.0 different?"** — it demonstrably is,
+> **The proliferation question is therefore not "is ACD different?"** — it demonstrably is,
 > in the four respects above. It is "**is that difference worth another licence in the world?**"
 > That is a judgement for the list, and the honest position is that the answer is not obviously
 > yes. What can be said is that the gap is real on the measure the dossier recorded —
@@ -474,12 +475,13 @@ rule of thumb であって規則でもない。**
 > (`against.md` #237), and `comparison.md` cannot answer that one.
 
 > So the carve-out was **a deliberate accommodation of a named constituency**, not an oversight.
-> That matters for how ACD-1.0's opposite choice should be read: §8.3 states that a dedication
-> giving away copyright while withholding patents "leaves the recipient exposed, because software
-> cannot be practised without practising whatever patent claims it embodies". **That is a
+> That matters for how ACD's opposite choice should be read. ACD-1.0 gave its reason in the text:
+> a dedication that gives away copyright while withholding patent rights "leaves the recipient exposed, because software
+> cannot be practised without practising whatever patent claims it embodies" (1.0 §8.3). ACD-1.4 keeps the choice and
+> drops the reason: §8.3 says only that nothing reserves a patent claim that §§8.1 and 8.4 reach, as to the acts they describe. So the reason is ours to give here, not something the submitted text says. **It is a
 > considered disagreement with a position someone held for a reason** —— and the reason was that
-> the tool's target adopters were publishing data, not software. ACD-1.0 is written for works
-> meant to be learned from, which includes both, and it resolves the tension the other way.
+> the tool's target adopters were publishing data, not software. ACD is written for works
+> meant to be learned from (ACD-1.4 §6.5), which includes both, and it resolves the tension the other way.
 > **A reviewer is entitled to think the scientific-data community was right**; what this section
 > claims is only that the choice was made knowingly.
 
@@ -532,21 +534,21 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > "Licensed Materials" are the Model plus Complementary Materials, with pretraining datasets
 > expressly outside scope (the exclusion also covers training, adapting and evaluation
 > datasets). The ModelGo comparison here uses the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html),
-> not the different May 2025 text still displayed on the NUS HTML pages, except for MG-BY-2.0 §5, which its steward replaced on 2026-09-23 (below). ACD-1.0 answers a different question — *"how do I release any work
+> not the different May 2025 text still displayed on the NUS HTML pages, except for MG-BY-2.0 §5, which its steward replaced on 2026-09-23 (below). ACD answers a different question — *"how do I release any work
 > so that machine processing of it is unencumbered?"* — and reaches models only because a model
 > is a work like any other.
 >
-> | | OpenMDW-1.1 | MG0-2.0 | MG-BY-2.0 | ACD-1.0 |
+> | | OpenMDW-1.1 | MG0-2.0 | MG-BY-2.0 | ACD-1.4 |
 > |---|---|---|---|---|
-> | Subject matter | Model Materials (model + data + docs + software) | Model + Complementary Materials; **pretraining, training, adapting and evaluation datasets excluded** | same as MG0 | any Work; data, metadata, audiovisual named (§1.3) |
+> | Subject matter | Model Materials (model + data + docs + software) | Model + Complementary Materials; **pretraining, training, adapting and evaluation datasets excluded** | same as MG0 | any material the Dedicator applies it to; data, metadata, audiovisual named (§1.3) |
 > | Copyright | yes | yes | yes | §3 surrender, §4 licence |
-> | Patent | yes, incl. indirect infringement | express grant, §2.1(a) | express grant, §2.1(a), subject to §2.2 | §8.1, and §8.4 reaching models and outputs |
-> | Database rights | yes | yes | yes | §7 (sui generis + unfair extraction) |
-> | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31) |
-> | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none (§10.1) |
+> | Patent | yes, incl. indirect infringement | express grant, §2.1(a) | express grant, §2.1(a), subject to §2.2 | §8.1; and §8.4, reaching models and outputs where the infringing feature results, in whole or in part, from the content of the Work |
+> | Database rights | yes | yes | yes | §§1.5, 7 (sui generis; extraction and re-utilisation) |
+> | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31); §5.1 adds a covenant not to assert other claims over a permitted use, with listed exceptions that do not name trade secrets |
+> | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none in respect of the Work, other than as a Dedicator (§10.1) |
 > | Litigation-based termination | **specified patent/copyright litigation; response exception** | — | **patent action against anyone over the Licensed Materials ends the patent licence (§5, as replaced 2026-09-23)** | **none, expressly** (§8.2) |
-> | Outputs | no restrictions or obligations | disclaimed | disclaimed | §6.4 unencumbered; §8.4 patent grant follows outputs |
-> | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches "any model, parameter set, weight, embedding, or output" |
+> | Outputs | no restrictions or obligations | disclaimed | disclaimed | no enforceable claim under the Dedication or the Dedicator's Covered Rights, to the fullest extent the law permits (§6.4); patent grant as above (§8.4) |
+> | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches *"any model, parameter set, weight, embedding, output, or other data, in each case resulting from Computational Use of the Work"*, with the same causal limit |
 >
 > **The litigation triggers differ.** [OpenMDW-1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)
 > ends all grants for starting, continuing or voluntarily joining litigation alleging direct or indirect
@@ -555,14 +557,9 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > The December 2025 text ended the whole licence, only for an action against the Licensor, and also over Derivative Materials. *(Corrected 2026-12-24: this passage and the table still gave that older wording. The new text is quoted from the steward's message; we have not read the GitHub copy.)* No decision on MG-BY-2.0 is known: its steward asked for *"Any word on the vote"* on 2026-10-25, and the Board minutes of 2026-10-23 record no licence to approve.
 > Neither comparison should be shortened to termination for any lawsuit.
 >
-> *(The ACD column quotes ACD-1.0. In ACD-1.4: §1.5 also excludes data-protection, privacy,
-> publicity and personality rights (§11.4); §10.1 excepts Your capacity as a Dedicator; §6.4 says
-> that, to the fullest extent the law permits, no enforceable claim arises against You; and §8.4
-> reaches *"any model, parameter set, weight, embedding, output, or other data, in each case resulting
-> from Computational Use of the Work"*, and a claim only where the infringing feature results, in
-> whole or in part, from the content of the Work.)*
+> *(2026-12-26: the ACD column is ACD-1.4's; until then it quoted ACD-1.0, with the 1.4 differences in a note here. ACD-1.4 §1.5 also excludes data-protection, privacy, publicity and personality rights, which §11.4 addresses.)*
 >
-> **Where they are better than ACD-1.0, stated plainly.**
+> **Where they are better than ACD, stated plainly.**
 >
 > 1. **For releasing a model, OpenMDW is the better fit.** It names the artefacts a model
 >    release actually consists of, it is drafted by the Linux Foundation, and it has been through
@@ -577,21 +574,22 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 >    review, so the advantage is contested rather than settled.) *(2026-11-29, for the version to be submitted: ACD-1.4 still names no trade-secret right, but §5.1's second sentence, present from 1.2, is a covenant not to assert *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to permit"*, whose listed exceptions (patent infringement, trademark rights or rights in a name, a false statement or representation, a payment You agreed to make for providing a copy or for a service that is not permission to use the Work) do not include trade secrets, so it reaches a trade-secret claim against a recipient's use. It is a covenant, not an express trade-secret grant. Calling a defendant a third party does not by itself preserve a claim: §1.6 defines You by exercising permission, and §5.1 contains no exception for that label. Claims about acquisition or other conduct require their own scope and timing analysis. The rights §2.7 leaves untouched are rights held by other rightsholders, not every claim the Dedicator holds against another person — `FAQ.md` A31.)*
 > 3. **Both have institutional stewards.** ACD-1.0 has one individual (adverse fact #10).
 >
-> **Where ACD-1.0 differs, and it is not only in its favour.**
+> **Where ACD-1.4 differs, and it is not only in its favour.**
 >
-> 1. **ACD-1.0 imposes no condition at all.** OpenMDW requires the agreement and notices to be
+> 1. **ACD-1.4 imposes no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1).** OpenMDW requires the agreement and notices to be
 >    retained; MG-BY requires attribution and a modification notice. **MG0-2.0 does not differ here:** McCoy Smith described it as having [*"no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07), and the one limit we found in it is point 4 below. Whether "no condition" is
 >    better depends on the adopter, not on the instrument.
-> 2. **ACD-1.0 has no patent retaliation.** OpenMDW and MG-BY have the scoped triggers above; MG0-2.0 [has none](rounds/2026-09-24-license-review-modelgo-final-call-observed-3of3.txt#L244), so this too is shared with it. ACD-1.0 §8.2
->    declines that expressly. This is a deliberate difference — a termination trigger is a
->    condition — but many reviewers regard defensive termination as a feature. *(2026-11-30, for the version to be submitted: ACD-1.4 §8.2 does not call the absence deliberate — it says *"the absence follows from the structure of this Dedication rather than from a policy preference expressed here"*, because a retaliation provision would be a condition and §10.1 admits none.)*
+> 2. **ACD-1.4 has no patent retaliation (§8.2).** OpenMDW and MG-BY have the scoped triggers above; MG0-2.0 [has none](rounds/2026-09-24-license-review-modelgo-final-call-observed-3of3.txt#L244), so this too is shared with it. §8.2 gives the reason:
+>    a retaliation provision *"operates as a condition on permission already given"* and §10.1 admits none, so *"the absence follows from the
+>    structure of this Dedication rather than from a policy preference expressed here"*. Many reviewers regard defensive termination as a feature,
+>    and a reader who does can count its absence against ACD whatever the reason for it.
 > 3. **ModelGo excludes models developed by transferring patterns from Output from its
 >    Derivative Materials definition.** This is not a prohibition of distillation. ACD §8.4
 >    expressly grants specified patent permissions for computational results; comparing that
 >    grant with ModelGo requires examining the relevant rights and acts, not ranking the
 >    instruments solely by the derivative-materials definition.
 > 4. **ModelGo restricts referring to the Licensor for publicity without prior written consent.**
->    ACD-1.0 grants no trademark right (§11.1) but imposes no such restriction.
+>    ACD-1.4 grants no trademark right (§11.1) but imposes no such restriction; a false statement of endorsement is outside its reach (§11.3).
 >
 > **Do they compete?** Partly, including for related artefacts that are not themselves models.
 > [OpenMDW-1.1's FAQ, question 2](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/FAQ-1.1.md),
