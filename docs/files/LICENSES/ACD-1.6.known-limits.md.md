@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6.known-limits.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
 last-updated: 2026-12-25
-canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-DRAFT.txt
+canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.7-DRAFT.txt
 ---
 
 # LICENSES/ACD-1.6.known-limits.md

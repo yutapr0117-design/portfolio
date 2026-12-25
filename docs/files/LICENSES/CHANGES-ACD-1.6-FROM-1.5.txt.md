@@ -1,33 +1,32 @@
 ---
 file: LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt
-audience: ai, human (提出者), 監査人, 採用検討者
-last-updated: 2026-12-05
-canonical-ref: LICENSES/CHANGES-ACD-1.6.txt (1.4 からの差の一覧・この冊の元) / LICENSES/ACD-1.6-CHANGELIST.md (理由)
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-12-25
+canonical-ref: LICENSES/ACD-1.6-CHANGELIST-APPENDIX.md
 ---
 
 # LICENSES/CHANGES-ACD-1.6-FROM-1.5.txt
 
 ## What
 
-1.6 草案が 1.5 に加えた変更を、変更ごとに 1 つの箇条と語数で並べた英語の一覧。末の行が 1.5 と草案の語数・条数を持つ。
+ACD-1.6 の確定 (2026-12-25) で、この一覧が草案ヘッダの一部として `ACD-1.6-CHANGELIST-APPENDIX.md` の付録へ逐語で保存されたことを知らせる pointer。
 
 ## Why
 
-2026-12-05 まで CHANGES-ACD-1.6.txt の第 1 部だった。その冊が 1,000 行（Check 365）に届く前に、議題 93 の甲で分けた —— CHANGES-ACD-1.6.txt には 1.4 からの差の単一の一覧（議題 71）だけを残す。冊の名が基準の版を名乗るのは CHANGES-ACD-1.6-FROM-1.0.txt と同じ型。
+直前の確定版からの変更の一覧 (議題 93 で CHANGES から分けた冊) への参照を失わず、保存した一覧と次版の一覧を区別する。
 
 ## How
 
-箇条は、合議で採った試作ごとに本文役が足し、語数は草案の本文の差で数える。末の *This draft:* の行は `sync_stated_counts.py --apply` が書く。箇条の語数の和は Check 468n が条の本文の差と照らす。
+確定時の逐語の一覧は `ACD-1.6-CHANGELIST-APPENDIX.md` の付録を読む。
 
 ## Constraints
 
-- 箇条の語数は、変更の効果の向きを言わない（向きは CHANGES-ACD-1.6.txt の項が持つ）。
-- 確定の日には、草案ヘッダの一部として確定の付録に逐語で入る（議題 91・議題 93）。
+この pointer に作業中の項を足さない。
 
 ## Change impact
 
-読む道具（草案の数え・468n・468b・確定の道具）の冊の名は機械層が同じ PR で付け替えた。
+次版で同じ分け方をするかは本文が決める。
 
 ## Audience-specific notes
 
-- **監査人**: 分ける前の箇条は、この冊を足した commit の親の `CHANGES-ACD-1.6.txt` の第 1 部に在る。
+- **監査人**: 付録の逐語を原本として読む。

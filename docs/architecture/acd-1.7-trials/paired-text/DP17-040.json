@@ -1,0 +1,26 @@
+{
+  "id": "DP17-040",
+  "section": "1.6",
+  "title": "録音と放送を別個の対象として拾う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      84,
+      92
+    ],
+    "phrase": "rights in performances, recordings, and broadcasts,"
+  },
+  "trial": {
+    "lines": [
+      50,
+      58
+    ],
+    "phrase": "rights in performances, recordings and broadcasts,"
+  },
+  "counterexample": "rights in performances, scripts and broadcasts,",
+  "clause_word_delta": -5,
+  "read_with": "2.2",
+  "scenario": "音声の録音物をネット配布し、放送はしない。同じ録音物を放送した場合を対照とする。",
+  "review": "列挙から録音が脱落しても放送の語は残る。包括定義で回復する可能性と明示例の消失を別に記録する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

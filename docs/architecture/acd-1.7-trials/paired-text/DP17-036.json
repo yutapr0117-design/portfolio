@@ -1,0 +1,26 @@
+{
+  "id": "DP17-036",
+  "section": "1.4",
+  "title": "自動システムの運用者と依頼主を両方含める",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      74,
+      76
+    ],
+    "phrase": "its operator and anyone on whose behalf it acts."
+  },
+  "trial": {
+    "lines": [
+      40,
+      42
+    ],
+    "phrase": "its operator and anyone it acts for."
+  },
+  "counterexample": "its operator or whoever it acts for.",
+  "clause_word_delta": -2,
+  "read_with": "4.2",
+  "scenario": "法人Aが運用するシステムは法人Bのために処理する。AとBが同一法人になった場合と比べる。",
+  "review": "分業時に両者が同じ許可を得るか。代理の依頼主を運用者との選択関係に変えると、個別の許可の帰属に疑問が残る。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

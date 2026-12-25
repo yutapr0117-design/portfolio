@@ -1,0 +1,26 @@
+{
+  "id": "DP17-042",
+  "section": "1.7",
+  "title": "保有を終えた後も請求項の定義を維持する",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      94,
+      105
+    ],
+    "phrase": "A claim that the Dedicator owns, solely or jointly, when the Dedicator applies this Dedication or at any later time remains a Patent Claim after"
+  },
+  "trial": {
+    "lines": [
+      60,
+      70
+    ],
+    "phrase": "A claim the Dedicator owns, solely or jointly, when applying this Dedication or at any later time remains a Patent Claim after"
+  },
+  "counterexample": "A claim the Dedicator owns, solely or jointly, when applying this Dedication or at any later time remains a Patent Claim until",
+  "clause_word_delta": -6,
+  "read_with": "7.2",
+  "scenario": "Dが単独所有の特許を適用の翌年に売却する。売却前後で同じ請求項の分類を比べる。",
+  "review": "所有の終了後も定義に残るかを先に確認し、譲受人の拘束の限界は§7.2で別に判定する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

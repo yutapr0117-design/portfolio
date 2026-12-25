@@ -35,7 +35,7 @@ underneath a live discussion would mean reviewers were reading one text and comm
 Verify the freeze rather than taking it on trust:
 
 ```sh
-grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c   # expect 15× OK
+grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c   # expect 19× OK
 ```
 
 ## The list

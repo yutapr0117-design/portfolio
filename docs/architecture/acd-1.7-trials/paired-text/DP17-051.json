@@ -1,0 +1,26 @@
+{
+  "id": "DP17-051",
+  "section": "5.2",
+  "title": "閲覧はできても利用だけを制限する措置を拾う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      340,
+      352
+    ],
+    "phrase": "technological measure that restricts access to or use of a copy"
+  },
+  "trial": {
+    "lines": [
+      300,
+      312
+    ],
+    "phrase": "technological measure restricting access to or use of a copy"
+  },
+  "counterexample": "technological measure restricting access to and use of a copy",
+  "clause_word_delta": -12,
+  "read_with": "4.1",
+  "scenario": "閲覧可能な配布済みの複製で、処理だけが制限される場合と、閲覧も処理も制限される場合を比べる。",
+  "review": "アクセスと利用のどちらか一方でも不主張の対象になるか。後段の許可の条件をここへ遡及させない。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}

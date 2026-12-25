@@ -189,7 +189,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Whether a court gives effect to any of this I cannot say. Severability means
 > that if a provision is held invalid or unenforceable in a jurisdiction, it is reformed, or failing that
 > treated as severed as to that jurisdiction only, and the rest continues (Section 15.4 in 1.0; Section 15.2 in
-> ACD-1.1 to ACD-1.4; Section 9.2 in ACD-1.5, which this repository applies).
+> ACD-1.1 to ACD-1.4; Section 9.2 in ACD-1.5 and in ACD-1.6, which this repository applies since 2026-12-25).
 >
 > **What I had wrong, since you can see it in the history anyway.** The answer
 > given here until 2026-09-19 said that applying contra proferentem "would

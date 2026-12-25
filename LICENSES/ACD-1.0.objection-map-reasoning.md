@@ -42,7 +42,7 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 
 **Mentioning output is not new in approved licences, but they use it differently.** GPL-2.0 §0, GPL-3.0 §2 and Artistic-1.0 §6 each speak of output ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). They do it to draw her line, saying when output is covered or that it is not covered automatically. ACD-1.4 does it to grant. They show that the subject is not foreign to an approved text, and not that ACD's use of it is approved.
 
-**Do not defend §6.4 as part of the gap.** [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §B.0 says that §6 is not a ground of uniqueness; the patent licence in §8.4 is. ACD-1.5 and the 1.6 draft have no clause like §6.4 or §6.5. They keep the word in one definition (*Result*, §1.8) that the licence, the patent licence and the covenant use, so they take her advice in part.
+**Do not defend §6.4 as part of the gap.** [`ACD-1.0.submission.md`](ACD-1.0.submission.md) §B.0 says that §6 is not a ground of uniqueness; the patent licence in §8.4 is. ACD-1.5 and ACD-1.6 have no clause like §6.4 or §6.5. They keep the word in one definition (*Result*, §1.8) that the licence, the patent licence and the covenant use, so they take her advice in part.
 
 **Limits.** She wrote about another licence and has not read ACD on this list. The ModelGo submitter wrote on 2026-05-26 of [*"leaning toward keeping it as is"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L171); we have seen no decision on that licence, so it is not known whether the point matters to the outcome. No lawyer has read this answer.
 

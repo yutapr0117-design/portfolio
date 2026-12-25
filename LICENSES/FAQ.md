@@ -3,7 +3,7 @@ file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
 last-updated: 2026-12-24
 clause-numbers: ACD-1.4
-canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-04 から ACD-1.5 を適用し、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
+canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
 # ACD — 実務 FAQ（使う人・法務・観察者向け・ACD-1.4 に当てて）
@@ -11,7 +11,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 ```
 本書の役割 : レビュアではなく **実際に使うかもしれない人**の疑問に答える
 本書の性質 : 非規範。齟齬があれば本文が勝つ。法的助言ではない
-当てる版   : ACD-1.4（出す版。root の LICENSE は 2026-12-04 から ACD-1.5 を名指す。
+当てる版   : ACD-1.4（出す版。root の LICENSE は 2026-12-25 から ACD-1.6 を名指す（12-04 から同日までは ACD-1.5）。
             どちらを選ぶかは ADOPTING.md の手順 2 が並べ、どちらも勧めない）
 関連       : 逐条は clause-reference / 族比較は comparison / 法域は jurisdictions /
             レビューの想定問答は review-responses{,-clauses,-meta}
@@ -188,7 +188,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 *前の版*: 1.0 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§2.5 の禁反言が列の外にあった（errata E49）。1.0 の §2.9 は *"fully performed"* として「未履行でない」と言い切っていた（1.1 で外れた・errata E5・E30）。
 
-**Application (ACD-1.4).** A recipient obtains an unchanged library from a mirror; a successor to the original rightsholder argues that the licence allows a narrower set of uses. First identify the permission and the readings its words support: §15.1 directs the choice between them, and §5.2(c) separately promises that the Dedicator will not assert a narrower permission than that construction requires. ACD-1.5, which this repository applies, has no counterpart to §5.2(c): it keeps the rule of construction (its Section 9.1) but not the promise, so a successor who argues for the narrower of two readings breaks no covenant under ACD-1.5 (item 12 of its list of changes; the 1.6 draft considered restoring it in trial T178 and decided on 2026-12-04 not to, so under the 1.6 draft too a narrower reading can be argued without breaking a covenant). Then identify the successor and what it acquired: §2.8 binds successors and transferees "to the fullest extent the law permits", and §5.3 says who may rely on the covenant, to the extent a jurisdiction gives effect to such reliance. What a permission means and whether a covenant can be enforced are separate questions. (A scene from another AI's (ChatGPT's) PR 4898, checked against the 1.4 text on 2026-11-30, agenda 47.)
+**Application (ACD-1.4).** A recipient obtains an unchanged library from a mirror; a successor to the original rightsholder argues that the licence allows a narrower set of uses. First identify the permission and the readings its words support: §15.1 directs the choice between them, and §5.2(c) separately promises that the Dedicator will not assert a narrower permission than that construction requires. ACD-1.5, which this repository applied from 2026-12-04 to 2026-12-25, has no counterpart to §5.2(c): it keeps the rule of construction (its Section 9.1) but not the promise, so a successor who argues for the narrower of two readings breaks no covenant under ACD-1.5 (item 12 of its list of changes; the drafting of ACD-1.6 considered restoring it in trial T178 and decided on 2026-12-04 not to, so under ACD-1.6 too, which this repository applies since 2026-12-25, a narrower reading can be argued without breaking a covenant). Then identify the successor and what it acquired: §2.8 binds successors and transferees "to the fullest extent the law permits", and §5.3 says who may rely on the covenant, to the extent a jurisdiction gives effect to such reliance. What a permission means and whether a covenant can be enforced are separate questions. (A scene from another AI's (ChatGPT's) PR 4898, checked against the 1.4 text on 2026-11-30, agenda 47.)
 
 ### A10. SPDX 識別子が無い。ツールにどう書けばよいか
 
@@ -497,8 +497,8 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 `LICENSES/FROZEN.md` の `VENUE-DATA` marker が**単一ソース**である（Check 458 が 5 ファイルとの整合を BLOCKING で強制）。**ACD-1.0 を OSI `license-discuss`（一般的な議論リスト）へ投稿した**ところまでで、承認申請の窓口である `license-review` へも、SPDX へも出していない。**承認の手続きはまだ何も始まっていない。**
 
 - **出す版**: 2026-11-23 の合議（議題 3）で、提出対象を確定した **ACD-1.4** に切り替えた（`ACD-1.0.submission.md` の `SUBMISSION-TARGET`）。提出の門は、出す版の新しい語をオーナーが 1.0 との差として `license-discuss` へ自分の言葉で出し、少なくとも 30 日置くまで開かない。本申請は 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 なので（下の行）、1.4 の差は出さない —— 1.6 の段 6b は門が合格して確定・凍結した後（`SUBMISSION-MATERIALS.md` §0e）〔**2026-12-23 注**: 議題 136 の (1)(2)（2026-12-21・5 / 0 / 0）で、門の合否に関わらず出す版は 1.6 へ替えず、1.6 は `--not-for-submission` で確定する。段 6b を回すのは 1.7（か 1.8）を確定・凍結した後（§0e の 2026-12-22 追記）。例外は同じ議題の統合の条件 (c) —— 引き金が 2 つとも 1.7 の確定より前に来たら、その日に別の議題で「1.4 / 合格した 1.6 / 1.7 を待つ」を決める〕。
-- **このリポジトリが適用しているのは ACD-1.5**（2026-12-04〜・root の `LICENSE`）—— ACD-1.4 を少ない語で書き直した版（3,479 語・52 条。1.4 は 5,879 語・80 条）。本申請には、これを改善した後の版（1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す（行動規範の 2 頁は 2026-12-09 に改定されたが、語の置き換えだけで AI の文は無い。読みは 2 つ立つ —— (i) 別の手入れで、予告の AI の更新はまだ来る、(ii) 12-09 の改定で手入れは終わり、行動規範に AI の新しい規則は置かれなかった（B14 は 9 月の告知と運用の側に残る）。どちらも頁から決まらず、オーナーの条件（ルール改定の後に、それを取り込んだ版を出す）を満たした証拠ではない —— `ACD-1.0.review-readings-9.md` §1.541）。それまで出す版は ACD-1.4 のまま（2026-11-23〜12-04 は 1.4 を適用）。2026-12-04 の門の読みで見つかった変更の一覧の不正確は、errata-2 の E98〜E105 に記録した。1.1〜1.5 はどれも確定・凍結した版で、どれも承認されていない。
-- **1.6 草案の進め方は 2026-12-13 に変わった**（オーナーの委任・5 人の議題 114。決定の行は `ACD-1.6-CHANGELIST-3.md` の合議の記録、規則は `ACD-1.6-CHANGELIST-2.md` の「語数の上限と、上限に入らない隙の開示」節）。(1) 草案の語数の上限は **5,644 語**（GPL-3.0 を題名から数えた長さ・印は同じ節の WORD-CAP・超えると Check 498 (m) が RED）。いまの語数は `REVIEWERS.md` の *Three versions* の段が持つ（`sync_stated_counts.py` が実測へ揃える）。(2) 上限に入らない隙は本文に足さず、確定する版の errata と既知の限界の一覧（`ACD-1.6.known-limits.md`・台帳の残る行と LH の番号で 1 対 1・Check 510（ADVISORY）が照らす）で開示する。(3) 法域の読みは 7 回目で止め、門の本文を固定した後に開示の読みを 1 回だけ回す（その回の指摘は本文を動かさず開示に回す。2026-12-21 時点で台帳の読みの回の表は 7 回目までで、開示の読みはまだ回していない）。(4) 門（`ACD-1.6-GATE.md`）は 2026-12-18 に固定し、7 日置いてから 1 回だけ読む（読める日は `prepare_gate_reading.py --check` が出す）。落ちたら 1.6 は提出しない版のまま残し、門は 2 度読まず、改善は 1.7 草案で続ける。通っても段 6b の 30 日・6c・法的レビューの不在の開示は別に残る（門の 7 項）。(5) **法律家のレビューは本申請の条件ではなくなった** —— 受けていないことを開示する（B1・`against.md` #1）。逆側: 上限が守るのは題名からの数えだけで、条文だけの数えでは 1.6 草案は GPL-3.0 より長い。文の平均と 45 語を超える文の割合は 1.4 より下だが、最も長い文は 1.4 より長い（B3・2026-12-19 の測り）。読みは 7 回とも新しい行を出しており、止めたのは収束したからではない。委員の側には提出の前のレビューを勧める声が続いている（Piana 氏 2026-11-30・`REVIEWERS.md` の legal review の段）。開示した隙は、審査者に「分かっているなら直してから出せ」と読まれうる。
+- **このリポジトリが適用しているのは ACD-1.6**（2026-12-25〜・root の `LICENSE`。2026-12-04 から 2026-12-25 までは ACD-1.5 —— ACD-1.4 を少ない語で書き直した版で、3,479 語・52 条。1.4 は 5,879 語・80 条）。本申請には、これを改善した後の版（1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕）を、OSI の moderators が 2026-09-09 に予告した行動規範の改定の後に出す（行動規範の 2 頁は 2026-12-09 に改定されたが、語の置き換えだけで AI の文は無い。読みは 2 つ立つ —— (i) 別の手入れで、予告の AI の更新はまだ来る、(ii) 12-09 の改定で手入れは終わり、行動規範に AI の新しい規則は置かれなかった（B14 は 9 月の告知と運用の側に残る）。どちらも頁から決まらず、オーナーの条件（ルール改定の後に、それを取り込んだ版を出す）を満たした証拠ではない —— `ACD-1.0.review-readings-9.md` §1.541）。それまで出す版は ACD-1.4 のまま（2026-11-23〜12-04 は 1.4 を適用）。2026-12-04 の門の読みで見つかった変更の一覧の不正確は、errata-2 の E98〜E105 に記録した。1.1〜1.6 はどれも確定・凍結した版で、どれも承認されていない。
+- **1.6 草案の進め方は 2026-12-13 に変わった**（オーナーの委任・5 人の議題 114。決定の行は `ACD-1.6-CHANGELIST-3.md` の合議の記録、規則は `ACD-1.6-CHANGELIST-2.md` の「語数の上限と、上限に入らない隙の開示」節）。(1) 草案の語数の上限は **5,644 語**（GPL-3.0 を題名から数えた長さ・印は同じ節の WORD-CAP・超えると Check 498 (m) が RED）。いまの語数は `REVIEWERS.md` の *Three versions* の段が持つ（`sync_stated_counts.py` が実測へ揃える）。(2) 上限に入らない隙は本文に足さず、確定する版の errata と既知の限界の一覧（`ACD-1.6.known-limits.md`・台帳の残る行と LH の番号で 1 対 1・Check 510（ADVISORY）が照らす）で開示する。(3) 法域の読みは 7 回目で止め、門の本文を固定した後に開示の読みを 1 回だけ回す（その回の指摘は本文を動かさず開示に回す。2026-12-21 時点で台帳の読みの回の表は 7 回目までで、開示の読みはまだ回していない）。(4) 門（`ACD-1.6-GATE.md`）は 2026-12-18 に固定し、7 日置いてから 1 回だけ読む（読める日は `prepare_gate_reading.py --check` が出す）。落ちたら 1.6 は提出しない版のまま残し、門は 2 度読まず、改善は 1.7 草案で続ける。通っても段 6b の 30 日・6c・法的レビューの不在の開示は別に残る（門の 7 項）。(5) **法律家のレビューは本申請の条件ではなくなった** —— 受けていないことを開示する（B1・`against.md` #1）。逆側: 上限が守るのは題名からの数えだけで、条文だけの数えでは 1.6 は GPL-3.0 より長い。文の平均と 45 語を超える文の割合は 1.4 より下だが、最も長い文は 1.4 より長い（B3・2026-12-19 の測り）。読みは 7 回とも新しい行を出しており、止めたのは収束したからではない。委員の側には提出の前のレビューを勧める声が続いている（Piana 氏 2026-11-30・`REVIEWERS.md` の legal review の段）。開示した隙は、審査者に「分かっているなら直してから出せ」と読まれうる。
 - **「反応待ち」は「届いている」を意味しない。** 我々の投稿のうち**少なくとも 3 通**が moderation で拒否され、リストに届いていない（`ACD-1.0.against.md` #215・発信状態の単一ソースは `FROZEN.md` の `POSTING-STATUS`）。
 
 ### B2. OSI が却下したら / 反応が無かったら
@@ -528,7 +528,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 
 **直すべき欠陥が記録されたとき、次版の草案で直す。確定した版は直さない。** 版を確定するたびに本文を凍結し（`FROZEN.md`・Check 453 が sha256 で pin する）、見つけた欠陥は `ACD-1.0.errata.md`（1.0 にも在る文）か `ACD-1.1-SELF-AUDIT.md`（後の版が持ち込んだ文）に記録して、次版の草案で直す。いまの作業場は `LICENSES/README.md` の「次版の草案」行が名指す（版が動くたびにここが古くならないように、ここには書かない）。審査中に審査側が見ているテキストを差し替えないためである。
 
-**いま ACD-1.4 を適用してよいか**: **自分が適用できる権利の範囲で、よい**（A1・A13）。§16.2 により、識別子か名前と版で参照していれば本文の写しが付いていなくても terms は完全に適用される。次の版が確定しても**あなたの notice は壊れない** —— §16.4 は各名と識別子を固定テキストに結び、新しい版には新しい識別子を要する。**このリポジトリと同じ ACD-1.5 を適用する場合も答えは同じで、条番号が替わる**: 通知は 10.2（1.5 では、十分な通知は Dedicator が置いたものに限り、他人の通知を素材と一緒に渡す・記録する・この献呈に言及することは、適用のためでなければ何も適用しない）、新しい版が新しい版番号と識別子を要することは 10.5(c)（1.4 §16.4 の *so that each name … continues to denote one fixed text* の句は 1.5 に無いが、要件は残る）、取り消せないことは 7.1。対応は `CLAUSE-MAP-1.4-1.5.tsv`（条の所在を示し、効果が同じことの保証ではない）。1.4 と 1.5 のどちらを選ぶかは `ADOPTING.md` の手順 2 が問いを並べる。
+**いま ACD-1.4 を適用してよいか**: **自分が適用できる権利の範囲で、よい**（A1・A13）。§16.2 により、識別子か名前と版で参照していれば本文の写しが付いていなくても terms は完全に適用される。次の版が確定しても**あなたの notice は壊れない** —— §16.4 は各名と識別子を固定テキストに結び、新しい版には新しい識別子を要する。**ACD-1.5（このリポジトリが 2026-12-04 から 2026-12-25 まで適用した版）を適用する場合も答えは同じで、条番号が替わる**: 通知は 10.2（1.5 では、十分な通知は Dedicator が置いたものに限り、他人の通知を素材と一緒に渡す・記録する・この献呈に言及することは、適用のためでなければ何も適用しない）、新しい版が新しい版番号と識別子を要することは 10.5(c)（1.4 §16.4 の *so that each name … continues to denote one fixed text* の句は 1.5 に無いが、要件は残る）、取り消せないことは 7.1。対応は `CLAUSE-MAP-1.4-1.5.tsv`（条の所在を示し、効果が同じことの保証ではない）。1.4 と 1.5 のどちらを選ぶかは `ADOPTING.md` の手順 2 が問いを並べる。
 
 **将来の新しい確定版へ移る場合は、その本文・変更内容・対象素材と、適用する権利・権限を A13 の手順で確認してから通知を変える。** 識別子の書換えだけで、既存の寄与の元権利者が新版の Dedicator になり、追加の権利放棄・特許許諾・約束をするわけではない（§1.4・§2.7・§16.3）。受領者として §4.1・§4.5 の範囲で再許諾や別条件での頒布ができることと、元権利者自身が新版を適用することも分ける。移らない自由はあり、移った場合も既に与えた 1.4 の許諾を通知の変更で取り消すことはできない（§2.2。1.5 の許諾なら 7.1）。
 
@@ -559,7 +559,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 
 | 知りたいこと | 見る場所 |
 |---|---|
-| **条文そのもの**（唯一の権威） | 出す版は `LICENSES/ACD-1.4.txt`、このリポジトリが適用する版は `LICENSES/ACD-1.5.txt`（1.4 を少ない語で書き直した版・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 を出す）、`license-discuss` へ投稿した版は `LICENSES/ACD-1.0.txt` |
+| **条文そのもの**（唯一の権威） | 出す版は `LICENSES/ACD-1.4.txt`、このリポジトリが適用する版は `LICENSES/ACD-1.6.txt`（2026-12-25 から。その前に適用した `LICENSES/ACD-1.5.txt` は 1.4 を少ない語で書き直した版・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 を出す）、`license-discuss` へ投稿した版は `LICENSES/ACD-1.0.txt` |
 | 条項ごとの意図 | `LICENSES/ACD-1.4.clause-reference.md`（80 条）/ `LICENSES/ACD-1.0.clause-reference.md`（1.0 の 82 条） |
 | 「X で足りるのでは」への答え | `LICENSES/ACD-1.0.comparison.md` / `docs/architecture/acd-license-rationale.md` §2 |
 | 法域ごとの問い | `LICENSES/ACD-1.0.jurisdictions.md` |
@@ -574,8 +574,9 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 | 確定・凍結済みの後継版 1.2（2026-10-17・未提出・未適用） | `LICENSES/ACD-1.2.txt` / `LICENSES/ACD-1.2-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.3（2026-10-25・未提出・2026-11-23 まで適用） | `LICENSES/ACD-1.3.txt` / `LICENSES/ACD-1.3-CHANGELIST.md` |
 | 確定・凍結済みの後継版 1.4（2026-11-23・未提出・出す版・2026-12-04 まで適用） | `LICENSES/ACD-1.4.txt` / `LICENSES/ACD-1.4-CHANGELIST.md` |
-| 確定・凍結済みの後継版 1.5（2026-12-04・1.4 を少ない語で書き直した版・このリポジトリに適用中・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 を出す） | `LICENSES/ACD-1.5.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
-| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.6-DRAFT.txt` / `LICENSES/ACD-1.6-CHANGELIST.md`（合議の記録の続きは `-2`〜`-4`）/ 出す版 1.4 からの差と効果の向き `LICENSES/CHANGES-ACD-1.6.txt` |
+| 確定・凍結済みの後継版 1.5（2026-12-04・1.4 を少ない語で書き直した版・2026-12-04 から 2026-12-25 まで適用・本申請には後の 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕 を出す） | `LICENSES/ACD-1.5.txt` / `LICENSES/ACD-1.5-CHANGELIST.md` |
+| 確定・凍結済みの後継版 1.6（2026-12-25・1.5 の errata を閉じた版・このリポジトリに適用中・出す版ではない） | `LICENSES/ACD-1.6.txt`（出す版にしない決定は `ACD-1.6-CHANGELIST-4.md` の議題 136） / `LICENSES/ACD-1.6-CHANGELIST.md` |
+| 次版の草案（作業場・版が動いたら `LICENSES/README.md` の「次版の草案」行が権威） | `LICENSES/ACD-1.7-DRAFT.txt` / `LICENSES/ACD-1.6-CHANGELIST.md`（合議の記録の続きは `-2`〜`-4`）/ 出す版 1.4 からの差と効果の向き `LICENSES/CHANGES-ACD-1.6.txt` |
 | 次版の草案で**分かっていて残した隙**（英語・開示する一覧の草案）と、法的な穴の台帳 | `LICENSES/ACD-1.6.known-limits.md` / `LICENSES/ACD-1.6-LEGAL-HOLES.md`（残る行・閉じた行の冊は冒頭が名指す） |
 | 機械可読な記述子 | `LICENSES/ACD-1.4.machine.json` / `LICENSES/ACD-1.4.spdx.xml`（1.0 の版は `ACD-1.0.machine.json` / `ACD-1.0.spdx.xml`） |
 

@@ -2,7 +2,7 @@
 file: LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
 last-updated: 2026-12-17
-canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md (§185〜§220) / LICENSES/ACD-1.6-DRAFT.txt
+canonical-ref: LICENSES/ACD-1.6-CLARITY-TRIAL.md (§1〜§27・規則はそちらに従う) / LICENSES/ACD-1.6-FIFTH-CLARITY-TRIAL.md (§185〜§220) / LICENSES/ACD-1.6.txt
 ---
 
 # ACD-1.6 草案の試作（6 冊目）—— §221 から

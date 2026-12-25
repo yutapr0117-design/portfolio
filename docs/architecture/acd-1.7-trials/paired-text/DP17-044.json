@@ -1,0 +1,26 @@
+{
+  "id": "DP17-044",
+  "section": "1.10",
+  "title": "法令の名称と効果の類似を取り違えない",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      119,
+      124
+    ],
+    "phrase": "or any law of similar effect."
+  },
+  "trial": {
+    "lines": [
+      84,
+      89
+    ],
+    "phrase": "or laws of similar effect."
+  },
+  "counterexample": "or laws of identical effect.",
+  "clause_word_delta": -3,
+  "read_with": "1.12",
+  "scenario": "条番号の異なる二法を仮定し、一方は同じ効果、もう一方は類似するが細部が異なる効果を持つ。",
+  "review": "完全一致を求めると後者の明示が弱まる。一般定義との重なりも確認してから留保該当性を判断する。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
