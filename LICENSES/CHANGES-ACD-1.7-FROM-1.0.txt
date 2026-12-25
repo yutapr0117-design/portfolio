@@ -406,13 +406,14 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       no promise of the Dedicator; its Section 15.6 said that it "imposes no
       duty upon the Dedicator to any person", which is not said here. Liability
       for a breach is outside the limit of Section 8.2 (Section 8.2(c)).
-  55. Section 7.6 [new]. Heavier for the Dedicator. On request, and at the
-      requester's expense, the Dedicator will sign a document a public register
-      requires to record the requester's licence under Section 2.2 or 2.3,
-      without having to disclose an identity it has not made public. Section
-      8.2 does not limit an order to sign; it can limit damages for not
-      signing, subject to its exceptions. ACD-1.0 said that the Dedication
-      leaves no continuing obligation on the Dedicator (its Section 2.9).
+  55. Section 7.6 [ACD-1.0 Section 2.9]. Heavier for the Dedicator. On request,
+      and at the requester's expense, the Dedicator will sign a document a
+      public register requires to record the requester's licence under Section
+      2.2 or 2.3, without having to disclose an identity it has not made
+      public. Section 8.2 does not limit an order to sign; it can limit damages
+      for not signing, subject to its exceptions. ACD-1.0 said that the
+      Dedication leaves no continuing obligation on the Dedicator (its Section
+      2.9).
   56. Section 8.1 [ACD-1.0 Section 8.5, 13.1, 13.2, 13.3]. Heavier for the
       Dedicator. The disclaimer says that it does not limit the promise of
       Section 5.3 or the reliance Section 7.1 invites; ACD-1.0 disclaimed that
