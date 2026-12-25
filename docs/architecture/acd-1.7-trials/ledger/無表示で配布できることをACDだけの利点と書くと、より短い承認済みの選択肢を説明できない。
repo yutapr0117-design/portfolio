@@ -1,0 +1,24 @@
+# LC17-802　通知を残せない配布だけで新規ライセンスの必要性を主張しない
+
+OpenAI Codex 作成。議題137・157の未採用資料。ライセンス本文ではない。比較は [OSI の新規ライセンス基準7](https://opensource.org/licenses/review-process) に向けた反証用で、代替不能性や承認を立証しない。
+
+## まず既存のライセンスで試す
+
+開発者が自分の小さなライブラリを公開する。第三者が実行形式を有償製品に入れる。製品に元のライセンスを載せる欄はない。ここでは特許の許諾や管理団体との関係を要件に含めない。
+
+| 比較先 | この例で確認できること | この例から言えないこと |
+|---|---|---|
+| [0BSD](https://opensource.org/license/0bsd) | 有償・無償の配布を明記し、通知の保持を条件にしない | 利用用途を列挙する必要がある |
+| [MIT-0](https://opensource.org/license/mit-0) | 改変、販売、再許諾を明記し、表示義務を設けない | 販売を認めるには新しい条文が必要だ |
+| [Unlicense](https://opensource.org/license/unlicense) | 著作権の献呈と広い再配布の文言が既にある | 献呈という形式だけで未充足の需要になる |
+| ACD試案 [§2.2](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L135-L147)・[§4.2](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L268-L280) | 販売を含む許諾と通知転載の不要を別に明示する | この事実だけで既存の三つが使えない |
+
+## 変更する事実は一つだけ
+
+同じ製品について、公開者が支配する特許の明示許諾も不可欠だと仮定する。試案 [§1.7](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L60-L70)・[§2.3](https://github.com/yutapr0117-design/portfolio/blob/7444ec1f6245439ae52b1cef2ba26c5cf38876f2/docs/architecture/acd-1.7-trials/TRIAL-1.7-FULL-TEXT.md?plain=1#L149-L174) の要件に当該請求項と行為を当てる。三つの比較先に独立した特許条項が見当たらないことから、法令上の黙示許諾まで否定しない。明示の特許条項を持つ既存の承認済みライセンスにも比較を広げる。
+
+## 英文案
+
+> Redistribution without attribution is already available. Our narrower question is whether an existing licence also gives the particular express patent permission this distribution needs. Without evidence of that need, this example does not justify another licence.
+
+具体例は仮定。必要性を裏付けるには、該当する配布制約と権利者の許諾範囲を確認できる公開例が要る。
