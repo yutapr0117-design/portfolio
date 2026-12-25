@@ -31,56 +31,40 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る
 
 ### 1. Why a new licence is necessary
 
-ACD-1.0 is written for works that are *meant to be learned from* by machines. The comparison asks three narrower questions about training permission, patent coverage and machine-generated material. Its unit of comparison is the combination of those features. A downstream user must also establish which material the notice covers and what rights the Dedicator holds.
+*(Rewritten 2026-12-25, issue 21530. Until then this part gave three reasons, in the words of ACD-1.0: training, patents and machine-generated material. The facts for the submission ([`ACD-1.0.submission.md`](ACD-1.0.submission.md) §B.0 item 4), [`REVIEWERS.md`](REVIEWERS.md) and the prepared answer to the same question ([`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) Q1) had already stopped counting the first and the third as reasons.)* Section numbers are those of **ACD-1.4**, the version to be submitted.
 
-1. **Machine learning and text-and-data mining.** Permissive licences are silent: no OSI-approved
-   licence names it (0 matches for machine learning or TDM in all 141 texts, `ACD-1.0.dig-2026-09.md`
-   §1.95; the absence of a word is not the absence of an effect, as `ACD-1.0.gap-measurements.md` says).
-   The exception we know of in common use is a data agreement OSI has not approved:
-   CDLA-Permissive-2.0 frees Results, which it defines to include machine learning models
-   (its sections 3.1 and 5.4), and says nothing about reservation (`ACD-1.0.errata-2.md` E88).
-   Silence is not refusal — Article 4(3) of Directive (EU) 2019/790 requires an *express*
-   reservation — but a crawler may see a signal without knowing who controls the rights it concerns. Where a reservation mechanism
-   exists it can be operated by parties *other than the licensor* (a host, a platform, an
-   aggregator) through signals attached to the work. A consumer reading only the licence
-   cannot tell. ACD-1.0 Section 6 answers directly: Computational Use is expressly
-   permitted (6.1); the licensor makes no reservation and declines to make one (6.2); any
-   reservation attached to the work is withdrawn so far as the licensor's own rights reach
-   (6.3, bounded by 2.7); and §6.4 addresses claims under the Dedication or the Dedicator’s Covered Rights in respect of results. Third-party rights require separate assessment (§2.7), as do patent claims under §8.4.
+OSI asks the submitter of a new licence to [*"Describe what gap not filled by currently existing licenses that the new license will fill"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28), and among its standards is that the licence [*"must fill a gap that currently existing licenses do not fill"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28).
 
-2. **Patents.** CC0 §4(a) expressly excludes patent rights. The dossier records objections to that exclusion in the 2012 discussion and Creative Commons’ withdrawal of CC0. The withdrawal establishes neither a formal rejection nor a rule covering every public-domain-style instrument. See [the review chronology](ACD-1.0.review-precedents.md). ACD-1.4 Section 8 grants an express patent licence, states that
-   it is subject to no condition and not terminable under the Dedication (8.2), says that
-   nothing in the Dedication, as to the acts the licences describe, reserves any patent claim they reach
-   (8.3; ACD-1.0's 8.3 instead rejected any reading that would reserve patent rights), and
-   **grants a further licence, in its own right, over
-   Computational Use and over any model, parameter set, weight, embedding, output, or other data
-   resulting from it (8.4)**. Section 8.4 is a grant *"in its own right and not a clarification of Section 8.1"* (§8.4; what 1.4 calls deliberate is the absence from Section 8.4 of the proviso in Section 8.1) *(2026-11-27: matched to the ACD-1.4 text.)*:
-   a reviewer can test §8.4 directly when a model results from Computational Use. The recipient need not first show that the model is a derivative work. The relevant patent claim, act and connection between the infringing feature and the Work’s content still need to satisfy §8.4. Section 8.5 states the limits of the grant honestly, and §8.6 adds a
-   covenant not to assert, given for every jurisdiction and not waiting for the patent licence
-   to be held ineffective. Permission under the Covered Rights stands on three footings in this
-   instrument (surrender, licence, covenant); Section 8.6 gives the patent grant the second
-   footing it would otherwise lack, in the manner Section 12.2 uses for moral rights.
-   *(Note, 2026-11-02, on the earlier wording of this paragraph, which described ACD-1.0 to 1.3:
-   "in the manner Section 12.2 uses" overstated the parallel there. Section 12.2 operated by the state of the law; Section 8.6
-   operated only once a licence "is held ineffective", so no covenant exists yet at the
-   assertion that would produce the holding (errata E42). The ACD-1.4 draft gives the
-   covenant for every jurisdiction, without waiting for a licence to be held
-   ineffective (2026-11-12: it no longer says "alongside them"; 2026-11-16, trial T86: it
-   says the covenant is given there, not that it operates). Note, 2026-11-03: this
-   paragraph said "Copyright is protected three times over", the wording of Section 8.6 in
-   ACD-1.0 to 1.3. That is narrower than the footings it names, which operate on all the
-   Covered Rights, and it can be read as protecting the Dedicator rather than the recipient
-   (errata E54); the ACD-1.4 draft says "Permission under the Covered Rights stands here on
-   three footings", and this paragraph now uses the same words. Patents and moral rights
-   stand on two footings each, not three (errata E55). Note, 2026-11-12: the 1.4 draft has
-   since removed that sentence from Section 8.6 (T20, 2026-11-07); in the 1.4 draft the
-   Preamble states the three footings, "three footings that stand side by side rather than in
-   a queue".)*
+**The gap is one combination.** We found no approved licence that does all three of these:
 
-3. **Machine-generated material.** Identify the particular part and right at issue. A release may combine generated output with human-authored source or editing. ACD-1.4 §9.3 makes permission independent of classifying every part. Section 9 makes the recipient's permissions independent of that question: the
-   licensor asserts no right in such material, the recipient is not required to determine
-   which parts are machine-generated, and if a right that the Dedication reaches is later held to subsist, the
-   Dedication applies to it (ACD-1.0 said that Sections 3 to 8 and Section 12 apply to it in full; ACD-1.4 §9.2: *"Where a right that this Dedication reaches subsists, or is later held to subsist, this Dedication applies to it."*) *(2026-11-27: matched to the ACD-1.4 text.)*.
+1. **It licenses the licensor's patents past the work itself**, for models and outputs made by processing it (§8.4). The licence reaches a claim *"only where the feature that infringes it results, in whole or in part, from the content of the Work"*. A claim on a training method the recipient chose, or on a model structure that owes nothing to the Work, stays outside.
+2. **It puts no condition on the recipient** in respect of the Work, other than in the recipient's capacity as a Dedicator (§10.1).
+3. **It gives the licensor no way to end the patent licence under its own terms**, including when the recipient sues (§8.2).
+
+**Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135).
+
+**How it was checked.** The grant clauses of 149 texts were read: the 141 that SPDX marks as OSI-approved, and eight that are only on OSI's own page.
+
+| Texts | Number | What is missing |
+|---|---|---|
+| No condition on the licensee: 0BSD, MIT-0, the Unlicense | 3 | item 1: none of them uses the word *patent* |
+| A patent grant that can reach past the work: BlueOak-1.0.0, EUPL-1.1 and 1.2, CERN-OHL-P, S and W-2.0, UPL-1.0 | 7 | item 2: each carries a condition. Item 3: all but UPL-1.0 also say when the permission ends |
+| The other texts SPDX marks | 131 | items 1 and 2: each carries a condition, and any express patent grant stays with the work or the contribution |
+| Only on OSI's page | 8 | item 2: each carries a condition |
+
+The sorting is in `ACD-1.0.gap-measurements.md` §1.97 and §1.133, and the text-by-text table is in [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md). It is a reading by AI models, not by a lawyer, and five of the last eight were read through a tool that returns a page's text, not as files. A different reading of one grant clause could change the result.
+
+**What is not offered as a reason.** ACD-1.4 also speaks about training and data mining (§6.1), database rights (§7) and machine-generated material (§9). None of the 141 texts names machine learning or data mining. But a missing word is not a missing permission: *"for any purpose"* may well cover training, and §6.5 says itself that §6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*. Two parts have a limited effect of their own, and neither is needed for the case: §§6.2 and 6.3, on opt-out signals, matter where a recipient relies on a statutory exception instead of the licence, and §12, on moral rights, has a precedent in EUPL. The effects are compared one by one in `ACD-1.0.gap-measurements.md` §1.134.
+
+**What stands against this gap.**
+
+- **Each part has a neighbour.** CERN-OHL-P-2.0 licenses patents for *Products*, which can be read to include a trained model (part 2 below). What is left is that reach without its conditions and without its ending.
+- **Another route gives much the same effect.** An author can publish 0BSD and a separate, unconditional patent promise. What ACD adds to that is one text that can be reviewed once, not an effect that could not be had otherwise.
+- **A combination may not be enough.** Of the nearest recent proposal, a dedication with a permission behind it (PUWL), Richard Fontana wrote on 2025-10-01: *"I don't see the point of the license itself. As far as I can tell you are just combining a bunch of existing highly permissive permission grants"* ([`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md)). Our answer is item 1, a patent licence that follows the Work into models and outputs, which we did not find in any existing permission. It is the only answer we have.
+- **We found no one close to the decision who has supported a patent grant that reaches models or outputs** ([`ACD-1.0.against-2.md`](ACD-1.0.against-2.md) #305), and no one but the steward has used ACD.
+- **A text now under review comes close.** MG0-2.0 is also without conditions and also grants patent rights (part 1a below). If it is approved first, this comparison has to be made again with it in the set.
+
+If one approved licence is shown to give the same combination, with the same reach and limits, that is a recorded ground for withdrawing this one ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q20). Whether the combination is enough is for OSI to judge.
 
 ### 1a. Two other AI-native instruments are already before this list
 
@@ -139,7 +123,7 @@ judgement for the list. `ACD-1.0.comparison.md` §1.5 sets out the full comparis
 
 **What this takes away from our case.** Moral rights cannot carry the argument for ACD. PMP-SBsSL covers them in one paragraph, and an approved licence, EUPL, already waives them (part 2). The steward of PMP-SBsSL asked the list whether its moral-rights clause [*"provides a meaningful gap"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L39); in the messages we hold, nobody has answered yes. If moral rights are all an author needs, ACD is ten times the reading for the same end.
 
-**What is left** is the combination in part 1: a patent grant that names models and outputs and has no condition (§§8.2, 8.4), and a statement on text and data mining made by the Dedicator (§6). PMP-SBsSL names neither. That is absence of words, not proof of absence of effect: its grant is *"for any purpose"*, which may well cover training, and Pamela Chestek wrote in the same thread that where a licence is silent on patents [*"it is a rationale belief that there is an implied license"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L190).
+**What is left** is the combination in part 1: a patent grant that reaches models and outputs, with no condition and no ending under the text (§§8.2, 8.4, 10.1). PMP-SBsSL does not name patents, or text and data mining, which ACD names (§6) but does not count as a reason. That is absence of words, not proof of absence of effect: its grant is *"for any purpose"*, which may well cover training, and Pamela Chestek wrote in the same thread that where a licence is silent on patents [*"it is a rationale belief that there is an implied license"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L190).
 
 **What reviewers said there that lands on ACD too, or harder.**
 
