@@ -1,0 +1,26 @@
+{
+  "id": "DP17-070",
+  "section": "6.3",
+  "title": "同梱通知とファイル内の通知をどちらも扱う",
+  "revision": "7be504ddc1b1b3ee15c3f0e8fdd42674e200f78f",
+  "draft": {
+    "lines": [
+      418,
+      422
+    ],
+    "phrase": "nor retaining a notice that accompanied or was contained in the Work"
+  },
+  "trial": {
+    "lines": [
+      376,
+      380
+    ],
+    "phrase": "or retaining a notice that accompanied or was contained in the Work"
+  },
+  "counterexample": "or retaining a notice that accompanied and was contained in the Work",
+  "clause_word_delta": -1,
+  "read_with": "5.4",
+  "scenario": "同じ通知を別ファイルでだけ添付する場合と、ソース内のコメントにだけ記載する場合を比較する。",
+  "review": "どちらか一方を保持すれば対象になるか。二か所への重複収録を条件にする読みを避ける。",
+  "scope": "OpenAI Codex 作成。議題137・157の未採用資料。法的な同等性やOSIの判断を示さない。"
+}
