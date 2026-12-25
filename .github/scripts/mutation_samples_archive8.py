@@ -575,4 +575,128 @@ MUTATIONS_ARCHIVE8 = [
     "replace": f"  (The changes from ACD-0.9 are in LICENSES/CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-0.9.txt.)\n",
     "check": CHECK,
 },
+
+    {
+    "name": "Check 468ah: 肯定の約束の読みで *covenants to make none* を除かない形に戻す —— 否定の約束 (3.1・議題 117 の T371) を"
+            "肯定の約束の gap と読む (2026-12-14。468ah の自己対照が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": "AFFIRMATIVE = re.compile(r\"\\b(?:will |covenants? to |undertakes? to )(?!not\\b|be\\b|make none\\b)(\\w+)\")",
+    "replace": "AFFIRMATIVE = re.compile(r\"\\b(?:will (?!not\\b|be\\b|make none\\b)|covenants? to |undertakes? to )(\\w+)\")",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 489: 英語の条文の数えの括弧の中の GPL-3.0 の数を読まなくする —— *counted the same way (4,617)* の数が古いまま黙る形"
+            " (2026-12-14・issue 8890。length_claim_scope_selftest の English terms の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_counts.py",
+    "find": "than GPL-3\\.0's counted the same way \\(([\\d,]+)\\)\", [g_ops],",
+    "replace": "than GPL-3\\.0's counted ZZZ the same way \\(([\\d,]+)\\)\", [g_ops],",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ab: 草案の §8.2(c) の行為の列から 5.1 を外す —— 5.1 が約束の違反の列にも在るので、二つの列の和集合で読むと片落ちが"
+            "隠れる形 (2026-12-14・議題 116 の T368 (c)・Codex の #8902 が列を分けて照らす前は黙った)。逆側: 新しい照らしは 2.5 の *covenants not "
+            "to assert or exercise* と 5.1 の *covenants that it will not … impose … a condition* の語形に寄り、語形が変わると黙って前の読みへ戻る",
+    "file": ROOT / "LICENSES" / f"ACD-{CURRENT_DRAFT_VER}-DRAFT.txt",
+    "find": "in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a",
+    "replace": "in breach of Section 2.5, 5.2, 5.3, or 5.6, or for a",
+    "check": CHECK,
+},
+    {
+    "name": "Check 504b: GATE-PIN を打たない理由から台帳の開いている行を外す —— 開いている隙を残したまま門の本文を固定する形"
+            " (2026-12-14・議題 120。pin_blockers の doctest が落ちて 504b の自己検査が名指す)",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "if \"_bad\" not in r and r[\"状態\"].startswith(\"開いている\")},",
+    "replace": "if \"_bad\" not in r and r[\"状態\"].startswith(\"開いていない\")},",
+    "check": CHECK,
+},
+    {
+    "name": "Check 489: 開示の読みの印の raw-sha256 を提出の本文と照らさなくする —— 印が別の本文の sha を名指しても潰し尽くしたと読む形"
+            " (2026-12-15・統合の決め。legal-holes の self-test の名前つきの sha の例が落ちる)",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "        elif raw and body_sha and not body_sha.startswith(raw):\n",
+    "replace": "        elif False:\n",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468an: 草案 10.1 の通知の 2 つの道を分けるカンマを外す (*by name and version, or that bears* → *by name and version or"
+            " that bears*) —— 語数を変えずに 1 つの句の中に *X and Y or Z* を持ち込む形 (2026-12-17・議題 125 が守る退行そのもの。"
+            "Hermes の issue 8995 の PR 8969 の詰めと同じ割れ。草案の改稿で句が消えたら DRIFT になるので、そのとき別の *, or* の句へ当て直す)",
+    "file": CURRENT_DRAFT,
+    "find": "this Dedication by name and version, or that bears",
+    "replace": "this Dedication by name and version or that bears",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ap: 主表が名指す試作の冊の節が冊に無くても数えなくする —— 下書きの節を冊へ移し忘れても緑のままの形 (本文の予行で"
+            "見つかった・2026-12-24)。自己対照 (冊に無い §412 を名指した主表) が外れて鳴る。錨は lib の字で、版にも草案にも依らない",
+    "file": ROOT / ".github" / "scripts" / "_lib_draft_advisory_checks.py",
+    "find": "                    if n not in have:\n",
+    "replace": "                    if False:\n",
+    "check": CHECK,
+    "advisory": True,
+},
+    {
+    "name": "Check 511: 写しの在る法源 (17 U.S.C. 201 条・11-19 の写し) について「写しは rounds/ に無い」の句を、印を付けずに冊へ 1 つ足す"
+            " —— 訂正の型の古い句が入る形 (2026-12-20・統合との合意の条件 (3)。道具の候補に出て 511 の warning が名指す)",
+    "file": ROOT / "LICENSES" / "ACD-OSI-BOTTLENECKS.md",
+    "find": "**この文書が唯一の canonical なボトルネック一覧である。**",
+    "replace": "17 U.S.C. 201 条 (b) の写しは rounds/ に無い。\n\n**この文書が唯一の canonical なボトルネック一覧である。**",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 512: CI のどこでも回っていなかった scan_draft_ambiguity.py の doctest (型 (u) の判定の例) の期待を 1 つ外す"
+            " —— 判定と例が食い違ったまま緑で入る形 (2026-12-21・機械層 b4c023。run_all_doctests が名指し 512 の warning が出る)",
+    "file": ROOT / ".github" / "scripts" / "scan_draft_ambiguity.py",
+    "find": "    >>> mixed_coordination_hits({'7.2': 'You may extract and re-utilise the whole or any substantial part'})\n    []\n",
+    "replace": "    >>> mixed_coordination_hits({'7.2': 'You may extract and re-utilise the whole or any substantial part'})\n    [('7.2', 'x')]\n",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 471n: 行き先の §N.M を 1.6 草案の条の集合に当てなくする —— 草案の条の番号が動いた後に、議題 140 の表の行き先が古いまま"
+            "緑で残る形 (2026-12-21・機械層 b4c023)。doctest の「§1.11 が 1.6 草案に無い」の例が外れて 471n が鳴る。表の file は版の名を"
+            "持つので (479e)、的は版に依らない読み口にした",
+    "file": ROOT / ".github" / "scripts" / "_lib_triage_dests.py",
+    "find": "            if x not in secs:\n",
+    "replace": "            if x not in secs and False:\n",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 510: 作業場の版が凍結した直前の版の台帳を引き継ぐ分岐を外す —— 1.7 を開いた日に ledger_paths が [] を返し、510 が"
+            "「台帳が無い (照らさない)」で黙る形 (2026-12-22・台帳の形 (i)・機械層 b4c023)。510 が回す _lib_known_limits の 9.7 の例が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "    if prev and _frozen(licenses, prev) and (licenses / f\"ACD-{prev}-LEGAL-HOLES.md\").exists():\n        return prev\n",
+    "replace": "",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 504b: 台帳の状態の語の形から議題 142 (d) の「・1.7 草案・§N / TN」を外す —— 1.7 草案で閉じた行が「4 つの形に無い」で"
+            "RED になる形 (2026-12-22・機械層 b4c023)。504b が回す台帳の自己検査の state_ok の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
+    "find": "|・\\d+\\.\\d+ 草案・§\\d+ / T\\d+[a-z′]*)?）)$\")",
+    "replace": ")?）)$\")",
+    "check": CHECK,
+},
+    {
+    "name": "Check 468ae: 作業場の版の 1.0 からの差の一覧が無い形 (1.7 を開いた日から本文が採用の後に書くまで) —— 名の参照を無い冊へ"
+            "向け、468ae が「在るが … が無い」と ADVISORY で言うのを見る (2026-12-22・本文と統合の依頼・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "checks_license_draft.py",
+    "find": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0.txt\"))",
+    "replace": "_ch468ae.name.replace(\".txt\", \"-FROM-1.0-absent.txt\"))",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 441g: 草案の条文 (区切りの線より下) に採用した素材を指す指示語 (this repository) を入れる —— 別の採用者は本文を"
+            "書き換えないと使えない (基準 1 の without changing the terms・1.5 から先は 441g の構造だけが支え・issue 10586・#10587)",
+    "file": CURRENT_DRAFT,
+    "find": "END OF TERMS",
+    "replace": "These terms apply to this repository. END OF TERMS",
+    "check": CHECK,
+},
 ]

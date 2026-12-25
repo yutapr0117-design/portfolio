@@ -14,56 +14,6 @@ import re
 import subprocess
 
 
-def message_version_claims(submission):
-    """送る材料の版名と、出来事として限定されていない別の版を返す。"""
-    text = re.sub(r"<!--\s*SUPERSEDED-LETTER:[^>]*-->.*?<!--\s*/SUPERSEDED-LETTER\s*-->", " ", submission, flags=re.S)
-    target_match = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", text)
-    target = target_match.group(1) if target_match else None
-    # 2026-11-23 (議題3b): §B.0 は送る手紙から、オーナーが自分の言葉で書くための事実と表になった。
-    # 別の版の名は出来事の文脈を持つ文だけに在ってよい。file 名 (ACD-1.0.gap-measurements.md など) は版の主張に数えない。
-    start = text.find("### B.0 Facts for the owner's message")
-    end = text.find("### B.1 ", start + 1) if start >= 0 else -1
-    material = text[start:end] if 0 <= start < end else ""
-    # sent を present/represents/unsent、record を unrecorded の一部として拾うと、
-    # 現在形で別の版を提出すると述べても、過去の出来事として照合から外れてしまう。
-    historical = re.compile(r"\b(?:post(?:ed|ings?)|sent|drafted|record(?:ed|s|ing)?|history|was rejected)\b|→", re.I)
-    ids, bad = [], set()
-    for match in re.finditer(r"(?<![\w-])(ACD-\d+\.\d+)(?!\.[A-Za-z])", material):
-        version = match.group(1)
-        ids.append(version)
-        sentence = material[max(material.rfind(". ", 0, match.start()), material.rfind("\n", 0, match.start()), 0):
-                            min(x for x in (material.find(". ", match.end()), material.find("\n", match.end()), len(material)) if x >= 0)]
-        if target and version != target and not historical.search(sentence):
-            bad.add(version)
-    return target, ids, sorted(bad)
-
-
-def message_version_selftest_errors():
-    """現在の主張に似た部分語を、実際の 472o の読取へ渡して履歴の免除と区別する。"""
-    head = ("<!-- SUBMISSION-TARGET: ACD-1.4 -->\n### B.0 Facts for the owner's message\n"
-            "ACD-1.4 is the target. ACD-1.4 is attached. ACD-1.4 is under review.\n")
-    cases = (
-        ("The submission presents ACD-1.4 for approval.", False),
-        ("The submission presents ACD-1.0 for approval.", True),
-        ("ACD-1.0 represents the submitted text.", True),
-        ("The unrecorded target is ACD-1.0.", True),
-        ("The unsent target is ACD-1.0.", True),
-        ("ACD-1.0 is the text for approval.", True),
-        ("ACD-1.0 was sent to the list in August.", False),
-        ("ACD-1.0 WAS POSTED on 2026-08-26.", False),
-        ("ACD-1.0 appears here as a record.", False),
-        ("ACD-1.0 was recorded on 2026-08-26.", False),
-        ("The earlier postings concerned ACD-1.0.", False),
-        ("ACD-1.0 → ACD-1.4 is the historical comparison.", False),
-    )
-    problems = []
-    for sentence, wanted in cases:
-        target, ids, bad = message_version_claims(head + sentence + "\n### B.1 Reference material\n")
-        if target != "ACD-1.4" or ids.count(target) < 3 or bool(bad) != wanted:
-            problems.append(f"472o version context: {sentence}")
-    return problems
-
-
 def licence_reading_cost(reviewers, read_text):
     """表がリンクする本文を、凍結時と同じ「題名から」の範囲で数える。
 
