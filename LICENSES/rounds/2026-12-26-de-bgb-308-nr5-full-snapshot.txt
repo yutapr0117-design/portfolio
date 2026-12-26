@@ -1,0 +1,19 @@
+Source: https://www.gesetze-im-internet.de/bgb/__308.html
+Law: Bürgerliches Gesetzbuch (BGB), Deutschland
+Articles: BGB § 308 (1 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-26 13:07:00 UTC by 採掘 94cc3c, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 3f3fa1d7c2a61f5a926e58f48fedc2f580a8a637bbc43ed74a814ad8d384ff73 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 1.11, 2.5, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== BGB § 308 (Klauselverbote mit Wertungsmöglichkeit) =====
+"In Allgemeinen Geschäftsbedingungen ist insbesondere unwirksam"
+"5. (Fingierte Erklärungen) eine Bestimmung, wonach eine Erklärung des Vertragspartners des Verwenders bei Vornahme oder Unterlassung einer bestimmten Handlung als von ihm abgegeben oder nicht abgegeben gilt, es sei denn, dass"
+"a) dem Vertragspartner eine angemessene Frist zur Abgabe einer ausdrücklichen Erklärung eingeräumt ist und"
+"b) der Verwender sich verpflichtet, den Vertragspartner bei Beginn der Frist auf die vorgesehene Bedeutung seines Verhaltens besonders hinzuweisen;"
+（注）2026-12-04 の写し（2026-12-04-de-bgb-308-nr5-snapshot.txt）は 5 号の冒頭の句だけで、残りは要約だった。この写しは柱書きと 5 号の全文を持つ。1〜4 号と 6 号からは入れていない。
+（注）取得の幅は 2026-12-26 13:06〜13:08 UTC（取得したエージェントの実行の幅）。
