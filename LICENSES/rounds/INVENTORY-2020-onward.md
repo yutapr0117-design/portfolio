@@ -738,3 +738,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-25 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本の全数） | **観測（許諾者を取り込んだ会社の自分の特許を名指して外す 0・寄与の時の特許に限って結果として外す 1・許諾する者を同じ支配の下の会社の全部と定める 4・後から得る特許に語で届く 33 のスクリプトの数え・15 か所を byte のまま・against-2 #362 と errata E112 の前例）** | `2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt` |
 | 2026-12-26 | EU 司法裁判所（法務官の意見） | **観測（EU 司法裁判所 C-250/25 の法務官 Szpunar 氏の意見・45・92・99・109・124・148・149・151 項・WebFetch の逐語の片で、バイト単位の写しではない・拘束力なし）** | `2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt` |
 | 2026-12-26 | 米国の法律・欧州特許条約 | **観測（35 U.S.C. 102・282 条と EPC 54 条・WebFetch の逐語の片で、バイト単位の写しではない・米国の 2 条は law.cornell.edu）** | `2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt` |
+| 2026-12-26 | 条約・日本法・ドイツ法 | **観測（実用新案が特許・意匠と別の権利として並ぶ条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt` |
+| 2026-12-26 | ドイツの管理団体 | **観測（管理団体の約款の改定と、同意をみなす条・PDF から手元で取り出した。法令ではなく契約の見本）** | `2026-12-26-de-gema-berechtigungsvertrag-2026-17-27-snapshot.txt` |
+| 2026-12-26 | ドイツ民法典 | **観測（BGB 308 条 5 号の全文・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-de-bgb-308-nr5-full-snapshot.txt` |
