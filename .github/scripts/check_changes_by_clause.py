@@ -25,6 +25,7 @@ r"""check_changes_by_clause.py — 条ごとに 1 項で書いた変更の一覧
   python3 .github/scripts/check_changes_by_clause.py LIST.txt FINAL.txt BASE.txt        # 外れを並べる (在れば rc=1)
   python3 .github/scripts/check_changes_by_clause.py --carried MAP.tsv LIST.txt OLD…    # 前の一覧の項が、どれも行き先を持つか
   python3 .github/scripts/check_changes_by_clause.py --items FINAL.txt BASE.txt 1.0 PART…  # 番号を振る前の下書き (1 行 1 項・# は注) を合わせて照らす
+  python3 .github/scripts/check_changes_by_clause.py --refs LIST.txt OTHER.txt…       # ほかの冊の項を番号で指す所が、別の条の項を指していないか
   python3 .github/scripts/check_changes_by_clause.py --self-test
 比べる相手の版は、一覧の題の行 (「CHANGES FROM ACD-1.4」「DIFFERENCES FROM ACD-1.0」) から取る。
 """
@@ -256,6 +257,48 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
     return list(dict.fromkeys(out))
 
 
+REF = re.compile(r"\bitems? ((?:\d+\.\d+-)?\d+(?:(?:, and |, | and )(?:\d+\.\d+-)?\d+)*) of (?:LICENSES/)?(CHANGES-ACD-[\w.-]+?\.txt)")
+
+
+def number_refs(texts: dict[str, str]) -> list[str]:
+    r"""一覧の項が、ほかの冊の項を番号で指す所のうち、指した先の主の条が、指す側の頭の条に合わない所 (2026-12-26)。
+
+    項の番号はその冊の中だけの通し番号で、冊を書き直すと別の条の項を指す。2026-12-25 に 1.0 からの差の冊を書き直した後、1.6 からの差の冊の
+    「item 29」「item 33」の 5 か所がこの形で残った (issue 21603 —— 人が読んで見つけた)。頭の条が、指した項の主の条に全部入っていれば黙る。
+    頭の形を読めない段は、指した番号が在るかだけを見る。条ごとの形でない冊 (1.6 まで) を指す所は見ない。
+
+    >>> T = {"CHANGES-ACD-1.7.txt": SAMPLE, "CHANGES-ACD-1.7-FROM-1.6.txt": "    * Section 7.2: x (item 1.7-2 of\n      LICENSES/CHANGES-ACD-1.7.txt).\n"}
+    >>> number_refs(T)
+    []
+    >>> F = "CHANGES-ACD-1.7-FROM-1.6.txt"
+    >>> number_refs({**T, F: T[F].replace("Section 7.2:", "Section 4.5:")})
+    ['CHANGES-ACD-1.7-FROM-1.6.txt の 4.5 の項: CHANGES-ACD-1.7.txt の item 1.7-2 を指すが、主の条は 7.2']
+    >>> number_refs({**T, F: T[F].replace("Section 7.2:", "Section 1.3; Section 4.5; Section 7.2:").replace("item 1.7-2", "items 1.7-1 and 1.7-2")})  # 束ねた項は、頭の条の全部が要る
+    ['CHANGES-ACD-1.7-FROM-1.6.txt の 1.3, 4.5, 7.2 の項: CHANGES-ACD-1.7.txt の item 1.7-1, 1.7-2 を指すが、主の条は 1.3, 7.2']
+    >>> number_refs({**T, F: T[F].replace("1.7-2", "1.7-9")})
+    ['CHANGES-ACD-1.7-FROM-1.6.txt の 7.2 の項: CHANGES-ACD-1.7.txt に item 1.7-9 が無い']
+    >>> number_refs({**T, F: T[F].replace("item 1.7-2 of", "the item for Section 9.9 of")}), number_refs({F: T[F]})  # 条で指す形・手元に無い冊
+    ([], [])
+    """
+    main = {name: {k: m[1].split("(")[0] for k, body in items(t) if (m := HEAD.match(body))} for name, t in texts.items()}
+    order, out = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in c.split(".")])), []
+    for name, text in texts.items():
+        rows = [body for _, body in items(text)] or [flat(re.split(r"\n(?=\S)", c)[0]) for c in re.split(r"(?m)^ {4}\* ", text)[1:]]
+        for body in rows:
+            m = re.match(rf"Sections? {N}(?:(?:; |, | and )(?:Sections? )?{N})*(?=:| \[)", body)
+            head = {c.split("(")[0] for c in re.findall(N, m[0])} if m else set()
+            for nums, target in REF.findall(body):
+                if not main.get(target):
+                    continue
+                ks = re.findall(r"(?:\d+\.\d+-)?\d+", nums)
+                where = f"{name} の {order(head) or '頭を読めない段'} の項: {target}"
+                if gone := [k for k in ks if k not in main[target]]:
+                    out.append(f"{where} に item {', '.join(gone)} が無い")
+                elif head - {main[target][k] for k in ks}:
+                    out.append(f"{where} の item {', '.join(ks)} を指すが、主の条は {order({main[target][k] for k in ks})}")
+    return out
+
+
 def carried(rows: str, text: str, old: list[str]) -> list[str]:
     r"""前の一覧の項 → 新しい項の対応表 (「1.6-60<TAB>1.7-1, 1.7-2」か「1.6-85<TAB>dropped: <理由>」) に、落ちた項が無いか。
 
@@ -328,6 +371,9 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["--carried"] and len(argv) >= 4:
         bad = carried(read(argv[1]), read(argv[2]), [read(p) for p in argv[3:]])
         print("\n".join(bad) or "前の一覧の項は、どれも行き先を持つ")
+    elif argv[:1] == ["--refs"] and len(argv) >= 2:
+        bad = number_refs({Path(p).name: read(p) for p in argv[1:]})
+        print("\n".join(bad) or "番号で指す項は、どれも指す側の条の項を指す")
     elif argv[:1] == ["--items"] and len(argv) >= 5:
         text = assemble([read(p) for p in argv[4:]], "1.7", argv[3])
         bad = problems(text, read(argv[1]), read(argv[2]), argv[3])
