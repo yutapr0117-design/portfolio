@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-26
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -108,6 +108,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 | 敵対仮説 | 反証 | 判定 |
 |---|---|---|
 | H3: どの許諾も、許諾が働く限り TDM の留保とは無関係なので足りる | その通り —— 留保（DSM 指令 4 条 3 項）が効くのは**例外**についてで、ライセンスの許可は別の経路である。§6.2 が効果を持つのは、**受領者がライセンスではなく例外に依って使う場面か、許諾が無効とされた場面**だけ | **一部だけ反証できる**（その場面では既存ライセンスに対応する文が無い・Kneschke v. LAION が「機械可読な留保」の帰属を問題にした）—— 独自 gap としては**限定つき** |
+
+**2026-12-26 の補い（Claude Duet・issue #21593）—— G3 の「場面だけ」に、もう 1 つ場面が在る。** EU の AI 法 53 条 1 項 (c) は、汎用 AI モデルの提供者に、4 条 3 項の留保を見つけて従う方針を置く義務を負わせる（[道具を通した片](rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt#L79)）。この義務は「許諾が在るか」でなく「その合図は権利者の留保か」を問うので、許諾が働く場面でも、合図の読み方に答える文が役に立つ。§6.2 はその問いに、Dedicator の権利について答える。オープンソースで出すモデルの提供者にも残る —— [53 条 2 項](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53) が外すのは 1 項の (a) と (b) だけである（道具を通して 2026-12-26 に読んだ）。**逆側（同じ重さ）**: (1) 提供者が許諾に依るなら例外も留保も要らない、という H3 の筋は崩れない。足りるのは「疑いを 1 つ減らす」までで、許しは増えない。(2) 行動規範の署名者は robots.txt の指示に従うと約束していて、ライセンスの文はそれを動かさない。(3) ライセンスの 1 文が 53 条の「見つける」を満たすと言った当局も裁判所も、我々は知らない。(4) 義務は提供者のもので、基準 7 がこれを gap と数えるかは OSI の判断である。**判定は「限定つき」のまま動かさない。** 審査者に向けた答えは `ACD-1.0.review-responses-clauses.md` §6 の「§6.2 が扱っているのは仮想の問題ではないのか」の末の 2 段（*Who needs the sentence*）。出す版を 1.7 草案の系列に替えた日は、条を §3.1（*"No notice, metadata, protocol element, header, robots directive, or other signal associated with the Work, whoever placed it, is to be read as a Reservation"*）と §1.10 へ当て直す。
 
 **G4. §12 —— 人格権の放棄と、放棄が効くかを問わずどの法域についても与える不行使の約束と同意・承継人の拘束（法の許す限り）**
 
