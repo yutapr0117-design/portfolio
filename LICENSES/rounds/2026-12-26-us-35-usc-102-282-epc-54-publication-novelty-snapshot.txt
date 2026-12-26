@@ -1,0 +1,33 @@
+Source: https://www.law.cornell.edu/uscode/text/35/102
+        https://www.law.cornell.edu/uscode/text/35/282
+        https://www.epo.org/law-practice/legal-texts/html/epc/2016/e/ar54.html
+Law: 35 U.S.C. (United States Code, Title 35) and European Patent Convention
+Articles: 35 U.S.C. 102, 35 U.S.C. 282, Article 54 (3 sections below; 11 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-26 08:23:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 7a16af532c2ee10d0f217069e3270899c23dcfcef9793d33c0bdf8512939660b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 8.1, 8.4, 8.5, 8.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 35 U.S.C. 102 (Conditions for patentability; novelty) =====
+"the claimed invention was patented, described in a printed publication, or in public use,"
+"on sale, or otherwise available to the public before the effective filing date of the claimed invention; or"
+"A disclosure made 1 year or less before the effective filing date of a claimed invention shall not be prior art"
+"the disclosure was made by the inventor or joint inventor or by another who obtained the subject matter disclosed"
+"directly or indirectly from the inventor or a joint inventor; or"
+(Note) The first two lines are (a)(1), in order; the third is the opening of (b)(1), and the tool summarised the rest of that sentence as "is not prior art under subsection (a)(1) when it meets one of two conditions"; the last two lines are (b)(1)(A), in order. (b)(1)(B) and (b)(2) were not relied on. From law.cornell.edu, which is not an official publisher; the tool reported its stored copy as retrieved 2026-12-26 05:55 UTC. uscode.house.gov and govinfo.gov could not be reached from this environment.
+
+===== 35 U.S.C. 282 (Presumption of validity; defenses) =====
+"A patent shall be presumed valid."
+"The burden of establishing invalidity of a patent or any claim thereof shall rest on the party asserting such invalidity."
+(Note) Two sentences of subsection (a), not adjacent. Same publisher; the tool reported its stored copy as retrieved 2026-12-25 21:04 UTC.
+
+===== European Patent Convention Article 54 (Novelty) =====
+"An invention shall be considered to be new if it does not form part of the state of the art."
+"The state of the art shall be held to comprise everything made available to the public"
+"by means of a written or oral description, by use, or in any other way,"
+"before the date of filing of the European patent application."
+(Note) The first line is paragraph (1); the next three are paragraph (2), in segments, in order. The page is the EPO's own, for the 2016 edition of the Convention; a later edition was not compared. Article 55 (non-prejudicial disclosures) was asked for twice and the tool returned no text of it, so nothing here says what Article 55 provides.

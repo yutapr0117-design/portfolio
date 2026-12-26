@@ -106,6 +106,44 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 **なぜこう答えるか**: proliferation の指摘に対する唯一有効な返しは「**既存で埋まらない具体的な穴**を挙げること」であり、「私のプロジェクトに合うから」は答えにならない。そして最後の一文（既存で埋まるなら撤回する）は形式的な謙遜ではなく、**実際にそうすべき**である。撤回できると言える提出者は、そう言えない提出者より真剣に読まれる。
 
+**Q. 公開した時点で、後からの特許は新規性を失う。なら、特許の許諾（1.4 §8）は要らないのではないか。**（2026-12-26 追加）
+
+> **English (ACD-1.4):**
+>
+> Publication does part of this work, and for many Dedicators it does more of it than Section 8.
+> Section 8 binds only the Dedicator and those Section 2.8 names. A publication counts against
+> anyone who files later, strangers included. For a Dedicator who holds no patent and has none
+> pending, Section 8 adds little today.
+>
+> But the two answer different questions. Publication bears on whether a later claim is valid.
+> Section 8 gives permission under a claim that exists. A claim of the Dedicator can exist
+> although the Work was published:
+>
+> - **It was filed first.** The tests look at what was public [*"before the effective filing date"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L17-L17)
+>   (35 U.S.C. 102(a)(1)) or [*"before the date of filing"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L32-L32) (European Patent
+>   Convention, Article 54(2)). Publishing the Work later does not touch an earlier filing.
+> - **It was filed soon after, in the United States.** An inventor's own disclosure [*"made 1 year or less before the effective filing date"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L18-L18)
+>   is not prior art (102(b)(1)(A)).
+> - **It was bought.** The Dedicator can acquire a patent that someone else filed earlier.
+>
+> Section 8.1 covers all three, because it reaches claims owned or controlled *"now or in
+> future"*, where the infringement is caused by subject matter contained in the Work. Even where publication should defeat a claim, a United States patent is [*"presumed valid"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L24-L24)
+> and the burden is on the party who says otherwise (35 U.S.C. 282(a)). A licensee does not have
+> to win that argument.
+>
+> The point was raised when BSD+Patent was reviewed. Nigel Tzeng asked for wording that covers
+> patents acquired later, then thought his case [*"not as likely"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L36-L36), because most
+> countries have no grace period, but still useful [*"when patents are acquired at a later time"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L38-L39).
+> The text its submitter sent in 2017 says [*"already acquired or hereafter acquired"*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L37-L37), and that licence was approved.
+>
+> **What neither does.** A later claim to something the Work does not contain, and that does not
+> result from its content, is outside Section 8 too. And we know of no case in which ACD's
+> patent grant has yet mattered to anyone.
+
+**なぜこう答えるか**: 「公開で足りる」は、特許を持たない献呈者については大筋で正しい。先に認めてから、公開が防ぐのは**後の出願の有効性**で、第 8 条が与えるのは**在る請求項の下での許し**だと分ける。同じ疑いは別の形でも出ている —— David Woolley 氏は 2015-01-07 に、公有に置いて特許も許したいという人へ [*"If you didn't want patent rights, why did you patent it in the first"*](rounds/2015-01-license-discuss-pd-customized-woolley-no-pd-licence-observed.txt#L28-L28) *"place?"* と尋ね、すぐ後で、特許の方が公開より先行技術として確かかもしれない、と自分で理由を 1 つ挙げた。
+
+**逆側**: (1) 3 つの場面のどれにも、ACD での実例は無い（[`against-2.md`](ACD-1.0.against-2.md) #284）。(2) 2 つ目は米国の、公開から 1 年の間だけの話で狭い。(3) Tzeng 氏は参加者で決める側ではなく、語を足したのは提出者である。承認の条件だったとは記録に無い（[`review-readings-8.md`](ACD-1.0.review-readings-8.md) §1.525）。(4) *"now or in future"* の広さは、特許を持つ採用者の費用でもある（`against.md` #16）。(5) 会社の合併で特許を得た場合にどこまで届くかは割れている（[errata E112](ACD-1.0.errata-2.md)）。(6) 条文は取得の道具を通した片で、米国の 2 条は公式の頁ではない。欧州特許条約 55 条（公開しても新規性を失わない例外）と日本の特許法 30 条は読んでいない。我々の読みで、法律家は見ていない。
+
 ### Q2. CC0 は撤回された。なぜこれは違うのか
 
 > **English:**
