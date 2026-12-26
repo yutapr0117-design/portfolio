@@ -91,10 +91,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-9. Section 1.8 [ACD-1.4 Section 1.7, 8.4]. Wider for recipients. A
        Result may come from the Work indirectly, which ACD-1.4 did not say,
        though it could be read to reach such a result already, because its
-       Computational Use included the use of a model or an output. The
-       covenants therefore reach more models and outputs, including against an
-       individual Dedicator's own rights of privacy, publicity, or personality,
-       within the limits of Sections 2.5(d), 5.4, and 5.5.
+       Computational Use included the use of a model or an output. If ACD-1.4
+       is not read so, the covenants now reach more models and outputs,
+       including against an individual Dedicator's own rights of privacy,
+       publicity, or personality, within the limits of Sections 2.5(d), 5.4,
+       and 5.5.
    1.7-10. Section 1.11 [ACD-1.4 Section 1.9]. Narrower for recipients.
        Material sent to a project is a Contribution only if a notice was shown
        to the person submitting it, where it is submitted and before it is
