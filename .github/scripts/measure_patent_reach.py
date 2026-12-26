@@ -6,9 +6,9 @@
 (measure_gap_claim.py が在るのと同じ理由・#122 / #123 の族)。この道具はその 0 を、原文の逐語つきで出し直す。
 
 **測っているもの**:
-  1. gap-census.md の全数表から、特許許諾の範囲が作品を超える (`S2` / `S3`) 本を拾う
+  1. gap-census.md の全数表から、行為の限定が緩い S2 と、作品外の対象を名指す S3 を別々に拾う
   2. それぞれの SPDX 原文から、**条件** (notice 等の義務) と **終了** (terminate / ends) の文を逐語で出す
-  3. 「作品を超える特許許諾 ∧ 条件が 1 つも無い」本の数を出す
+  3. S2 と S3 のうち条件の検出に至らなかった本の数を出す
 
 **測っていないもの (重要)**:
   - census の範囲の分類 (`S1` = 作品・寄与に閉じる) は**読みの判定**で、この道具は検証しない。
@@ -196,13 +196,17 @@ def main() -> int:
               f"fetched {meta.get('fetched_at')} / OSI-approved and not deprecated: {len(rows)}")
         return express(rows, sources)
     beyond = []
+    groups = {"S2": [], "S3": []}
     for ln in rows:
         cells = [c.strip().strip("`") for c in ln.split("|")]
         if len(cells) > 5 and cells[5] in ("S2", "S3"):
             beyond.append(cells[1].strip("`"))
+            groups[cells[5]].append(beyond[-1])
     print(f"# SPDX licenseListVersion {meta.get('licenseListVersion')} / releaseDate {meta.get('releaseDate')} / "
           f"fetched {meta.get('fetched_at')} / OSI-approved and not deprecated: {meta.get('approved_nondeprecated')}")
-    print(f"# Of {len(rows)} rows in the census, the patent grant reaches beyond the work (S2 / S3) in: {len(beyond)}")
+    print(f"# Of {len(rows)} census rows, selected for review: {len(beyond)}")
+    for key, label in (("S2", "broader acts on the work"), ("S3", "additional subject matter")):
+        print(f"# {key} ({label}): {len(groups[key])} {groups[key]}")
     print()
     unconditional = []
     for lid in beyond:
@@ -216,7 +220,7 @@ def main() -> int:
         if not c:
             unconditional.append(lid)
     print()
-    print(f"# Patent grant reaching beyond the work with no condition found: {len(unconditional)} {unconditional}")
+    print(f"# S2 or S3 with no condition pattern found: {len(unconditional)} {unconditional}")
     if unconditional:
         print("# REVIEW REQUIRED: the claim in gap-measurements.md §1.133 is not reproduced. "
               "Read the full text of each licence listed above before relying on it.")

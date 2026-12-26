@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_patent_reach.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md (§1.133・B10 の立証) / LICENSES/ACD-1.0.gap-census.md (範囲の分類) / .github/scripts/generate_gap_census.py (原文の取得)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.gap-measurements.md (§1.133・B10 の立証) / 
 
 ## What
 
-B10 の立証（`gap-measurements.md` §1.133）——「OSI 承認済み・非 deprecated の全ライセンスのうち、作品を超える対象への特許許諾と、条件の不在を同時に持つものは 0 本」——を、審査者が自分で再現するための道具。gap-census の全数表から特許許諾の範囲が作品を超える（`S2` / `S3`）本を拾い、それぞれの SPDX 原文から条件と終了の文を逐語で出し、両立する本の数を数える。
+B10 の立証（`gap-measurements.md` §1.133）——「OSI 承認済み・非 deprecated の全ライセンスのうち、作品を超える対象への特許許諾と、条件の不在を同時に持つものは 0 本」——を、審査者が自分で再現するための道具。gap-census の全数表から行為の限定が緩い `S2` と、対象を作品の外まで明記した `S3` を分けて出し、それぞれの SPDX 原文から条件と終了の文を逐語で出し、両立する本の数を数える。
 
 ## Why
 
@@ -23,7 +23,7 @@ python3 .github/scripts/generate_gap_census.py --check   # census が取得し�
 python3 .github/scripts/measure_patent_reach.py
 ```
 
-2026-11-04 の実行（SPDX 8791eda・2026-10-28）: 作品を超える特許許諾は 7 本（BlueOak / CERN-OHL-P・S・W / EUPL-1.1・1.2 / UPL）、7 本すべてに条件、UPL 以外の 6 本に終了の定め、両立する本は 0 本。
+2026-11-04 の実行（SPDX 8791eda・2026-10-28）: 調べた 7 本の内訳は S2 が 3 本（BlueOak / EUPL-1.1・1.2）、S3 が 4 本（CERN-OHL-P・S・W / UPL）、7 本すべてに条件、UPL 以外の 6 本に終了の定め、両立する本は 0 本。
 
 `--express`（2026-11-04）は、明示の特許許諾を持つ全本（census の「明示」列）の条件の文を逐語で出す。主張は「範囲 ∧ 無条件 ∧ 終了なし」の連言なので、全本が条件を持つなら範囲の分類（読みの判定）に依拠せずに同じ結論が出る。実測 65 本すべてに義務の文があり、見つかった文は人が 1 本ずつ読んで確かめた。**ただし多くの条件は頒布のときにしか発動しない** —— Work を配らず学習だけする受領者には発動しないので、この結論は「条文に条件が在る」ことまでで、「その受領者に条件が掛かる」ことではない。
 
@@ -46,7 +46,7 @@ python3 .github/scripts/measure_patent_reach.py
 
 ## Change impact
 
-- census の表の列（範囲の列が 5 番目）が変わると、拾う本を誤る。
+- census の表の列（範囲の列が 5 番目）が変わると、拾う本を誤る。集計行は `# S2 or S3 with no condition pattern found` に変更した。
 
 ## Audience-specific notes
 
