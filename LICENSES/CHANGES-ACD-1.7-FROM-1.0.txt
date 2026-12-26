@@ -245,10 +245,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       narrows.
   33. Section 4.2 [ACD-1.0 Section 2.3, 4.3, 4.6, 10.2]. Wider for recipients.
       Where a law requires acceptance, the Dedication is also an irrevocable
-      offer to everyone, made for those Section 7.2 names as well; a permitted
-      act can accept it, it can be accepted for the full term of each right,
-      and it survives a transfer or the Dedicator's death. ACD-1.0 said only
-      that no acceptance was needed.
+      offer to everyone, made on behalf of, and binding, those Section 7.2
+      names as well; a permitted act can accept it, no notice of acceptance is
+      needed, it can be accepted for the full term of each right, and it
+      survives a transfer, the Dedicator's death or dissolution, and a response
+      that proposes different terms. ACD-1.0 said only that no acceptance was
+      needed.
   34. Section 4.3 [ACD-1.0 Section 4.5, 5.2]. Heavier for the Dedicator and for
       a later owner of the rights. The freedom to add terms does not let anyone
       impose what Section 5 forbids that person to impose. ACD-1.0 said without
@@ -458,9 +460,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       form". The example notice says more: that no trademark, privacy,
       publicity, personality, or data protection rights are granted and that
       some claims are covenanted, that there is no warranty and liability is
-      limited, and that material submitted for inclusion is dedicated with its
-      patent licence. It has places for a name or pseudonym and a date, and its
-      SPDX line bears the LicenseRef identifier.
+      limited, that material submitted for inclusion is dedicated with its
+      patent licence, and that the notice is a summary and the full text
+      governs. It has places for a name or pseudonym and a date, and its SPDX
+      line bears the LicenseRef identifier.
   63. Section 10.2 [ACD-1.0 Section 16.2]. Narrower for recipients. A notice
       applies the Dedication only when the Dedicator, or someone with the
       Dedicator's authority, makes the material available with it to the public
@@ -478,11 +481,13 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       which see Section 10.4), one that is only a Reservation, and a copyright
       notice or a statement that rights are reserved which the Dedicator placed
       and which names no other licence or terms, do not take material out of
-      the Dedication, and a narrower notice placed later does not count. What a
-      notice covers is stated: the material it identifies or, if it identifies
-      none, the material it accompanies. The notice is adopted as the
-      Dedicator's signature, as far as the law permits, and the identifiers
-      match regardless of case. ACD-1.0 said none of this.
+      the Dedication, and a narrower notice placed after the Dedication was
+      applied or the Contribution submitted does not count (for a Contribution
+      sent in confidence, see Section 10.4). What a notice covers is stated:
+      the material it identifies or, if it identifies none, the material it
+      accompanies. The notice is adopted as the Dedicator's signature, as far
+      as the law permits, and the identifiers match regardless of case. ACD-1.0
+      said none of this.
   65. Section 10.3 [ACD-1.0 Section 16.3]. Heavier for the person who applies
       it. The text may be applied by anyone who holds, or may hold, rights of
       their own in the material; ACD-1.0 said "by anyone, to any work", which
