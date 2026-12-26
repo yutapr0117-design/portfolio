@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -347,6 +347,50 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 **出す版を 1.7 か 1.8 へ替える日（英語ブロックの外・2026-12-22・issue 10574）**: 上の英語の参考は ACD-1.4 の条番号と語で書いてある。替える日は、`SUBMISSION-MATERIALS-DEVICES.md` の末の表と `ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表から当て直す（1.6 の条番号と語はここに写さない・`ACD-1.5-CHANGELIST.md` の議題 64 (5)）。そのまま写すと出す版に無い語を引く所がある。例えば OSD 1 の太字の句は 1.6 草案で前置詞が替わり、OSD 5 の You の定義は「許しを行使する人」でなくなり、OSD 6 の「Section 6.1 states expressly」の文は 1.6 草案に無い。
 
 **なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any work"* は 1.4 の文で、**1.5 から先には無い**（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
+
+#### 10 条の先の裁量 —— 10 条に合うとして、それは open source の採用と利用を進めるのか、妨げるのか
+
+**問いの出所**: ACD に向けて問われた記録は無い。Pamela Chestek 氏が 2025-08-15 に MIT-I の審査（`license-review`）で書いた文で、Kevin P. Fleming 氏が翌日 [*"+1000 to that."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L350-L350) を付けて引いた。いまの委員長 McCoy Smith 氏は 2026-10 の講演のスライドで、承認の要件を並べたあと、理事会が決めるという頁に同じ文を置いた（`review-readings-7.md` §1.488 の補い）。条件の一覧に合うことの先にある、裁量の側の問いである。
+
+> **English:**
+> "Pamela Chestek wrote on `license-review` in August 2025, about another
+> licence, that OSI cannot describe everything that makes a licence
+> unacceptable, and that it is rightly
+> [*"within the OSI's discretion to make the judgment call based on a"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L346-L346)
+> [*"holistic view of whether the license advances or inhibits the adoption"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L347-L347)
+> [*"and use of open source software."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L348-L348)
+> The present chair of the License Committee put that passage in the slides of
+> a talk in October 2026. So here are both sides for ACD-1.4.
+>
+> **What should advance it.** A recipient has nothing to comply with: Section
+> 10.1 imposes no condition in respect of the Work, and Section 10.2 asks for
+> no attribution, notice, source or statement of changes. As far as
+> the Dedicator's rights go, material under it can be used in a project
+> under any licence, on that project's terms (Section 4.5). It licenses in
+> words the patent claims the Dedicator owns or controls, for the Work
+> (Section 8.1) and for models and outputs made from it (Section 8.4), where
+> MIT-0 and 0BSD say nothing about patents.
+>
+> **What may inhibit it.** It is one more text to read and to list, and at
+> 5,879 words it is longer than GPL-3.0. No project uses ACD-1.4 now, and only
+> this repository has used any version, so we have no evidence that it has
+> advanced anyone's use of open source. The
+> patent grant in Section 8.4 is wide enough that a company with patents may
+> refuse to apply it. No lawyer has reviewed it. Where the patent and
+> model terms do not matter, MIT-0 or 0BSD is the better choice, and our own
+> comparison says so. And the passage speaks of software, while much of what
+> is new here concerns data and models.
+>
+> **Where the costs fall.** On the person who applies it, and on whoever has
+> to read it. None falls on a recipient as a condition of use. We do not say
+> which way the balance comes out; that is the judgment the passage leaves
+> to OSI."
+
+**答え**: 「OSD に合う」で止めず、進める側と妨げうる側を自分から並べる。進める側は条の字で言えることだけを言い、「採用が増える」とは言わない（根拠が無い）。
+
+**なぜこう答えるか**: 同じ人は 2025-05-24 に、AI のモデルのライセンスの審査で、受け入れられている少数の条件について *"the benefit gained was worth the impairment"* という価値の判断があったと書いた（`review-readings-7.md` §1.487）。ACD は受け手への条件を持たないので、量る「害」は条件ではなく、長さ・増殖・献呈する側の費用になる。それを先に言わないと、審査者が言う。
+
+**逆側**: (1) この文は、一覧に無い理由で不承認にできる、と説く文である。ACD に有利な文ではない。(2) 量る側の証拠が弱い。1.4 を使っている所はいまは無く、どの版でも、使ったのは起草した側のこのリポジトリだけである（B2・下の A2）。Piana 氏は 3 日後の同じ会話で、使われる見込みは要件ではないが審査を始めるかを決めるときに見ると書いた（反論の地図の O7）。(3) 引用は Fleming 氏の通の中の形で、Chestek 氏の元の通は写していない。(4) 語数・条番号は 1.4 のもので、出す版を替える日に当て直す。
 
 ---
 
