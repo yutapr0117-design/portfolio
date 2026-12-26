@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-24
+last-updated: 2026-12-26
 canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.7-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
 ---
 
@@ -32,7 +32,7 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 
 **なぜ要るか。** 親の §1c の「承認すべき理由 6 つ」と上の表は、承認の理由を ACD-1.4 の条番号と逐語で支えている。議題 136 で本申請に出す版は 1.7 か 1.8（1.6 草案の本文から）になったが、空白を均して 1.4 と 1.6 草案に語を当てると（grep・2026-12-22）、上の表の 8 行が「本文が述べる理由」として引く文は 8 つとも 1.6 草案に逐語で無い。理由 2・4・5 と基準 3・8 が引く文も無い。替える日に条番号だけを写し替えると、理由として引く文が出す版に無いか、効果が変わったのに同じ理由を述べることになる。審査者は提出した本文で理由を確かめ、決める側は「何を変え、どう答えたか」を求めた（Chestek 氏 2022-03-21・2026-03-15 —— `ACD-1.0.review-readings-6.md` §1.469・§1.472）。替える日はこの表から当て直す。OSD 10 条の表は `ACD-1.0.submission-osd.md` の逐条と同じ条を引くので、ここでは扱わない（issue 10141 の表が扱う）。
 
-**読み方。** 「1.6 草案での行き先」の引用は 1.6 草案（`ACD-1.6-DRAFT.txt`・GATE-PIN 2026-12-18 の本文）の逐語。1.7 で本文が動けば、その版の語で引き直す。「当たる変更の項」は `CHANGES-ACD-1.6-ITEMS-1.5.txt`（1.5-N）と `CHANGES-ACD-1.6-FROM-1.0.txt`（項 N）の番号。向きの読みは我々のもので、OSI の判断ではない。
+**読み方。** 「1.6 草案での行き先」の引用は 1.6 草案（`ACD-1.6-DRAFT.txt`・GATE-PIN 2026-12-18 の本文）の逐語。1.7 で本文が動けば、その版の語で引き直す（2026-12-26 に引き直した —— この file の末の節）。「当たる変更の項」は `CHANGES-ACD-1.6-ITEMS-1.5.txt`（1.5-N）と `CHANGES-ACD-1.6-FROM-1.0.txt`（項 N）の番号。向きの読みは我々のもので、OSI の判断ではない。
 
 | 行 | 1.4 の支え | 1.6 草案での行き先 | 当たる変更の項 | 理由はどう変わるか（我々の読み） | 替える日に直す所 | 逆側 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -63,7 +63,7 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 
 **なぜ要るか。** OSD 逐条の当て直しは 2 つの表がした。提出の参考資料の側（`ACD-1.0.submission-osd.md` §3）は `ACD-1.6-CHANGELIST-3.md` の「出す版を 1.7 か 1.8 へ替える日の OSD 逐条」の表（issue 10141）、§1c の理由・仕掛け・基準は上の表（issue 10147）である。残っていたのは入口の側の OSD 10 条の表（親の §1c「OSD 10 条」）と、想定問答の OSD 逐条（`ACD-1.0.review-responses.md` §3 の英語の参考ブロック）だった。10141 の表自身が「まだ当てていない」と書いていた。1.4 のときは、出す版を替える前に入口の表も当て直した（`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.53）。この表はその 1.6 の分で、2 つの表に無い行だけを置く。番号だけが替わり語が同じ行（例: 1.4 §16.6 *"They are not terms of the Work"* → 1.6 草案 §10.7 の同じ文）は 10141 の表の行で足りるので置かない。
 
-**読み方。** 「引く所」の〔入口〕は親の §1c の OSD 10 条の表、〔問答〕は `review-responses.md` §3 である。「1.6 草案での行き先」の引用は 1.6 草案（`ACD-1.6-DRAFT.txt`・GATE-PIN 2026-12-18 の本文）の逐語で、1.7 で本文が動けばその版の語で引き直す。「当たる変更の項」は `CHANGES-ACD-1.6-ITEMS-1.5.txt`（1.5-N）の番号である。向きの読みは我々のもので、OSI の判断ではない。
+**読み方。** 「引く所」の〔入口〕は親の §1c の OSD 10 条の表、〔問答〕は `review-responses.md` §3 である。「1.6 草案での行き先」の引用は 1.6 草案（`ACD-1.6-DRAFT.txt`・GATE-PIN 2026-12-18 の本文）の逐語で、1.7 で本文が動けばその版の語で引き直す（2026-12-26 に引き直した —— この file の末の節）。「当たる変更の項」は `CHANGES-ACD-1.6-ITEMS-1.5.txt`（1.5-N）の番号である。向きの読みは我々のもので、OSI の判断ではない。
 
 | OSD | 引く所 | 1.4 の支え | 1.6 草案での行き先 | 当たる変更の項 | OSD の側から見た向き（我々の読み） | 替える日に直す所 | 逆側 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
@@ -91,3 +91,47 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 | 3（データベース権） | §7.2 *"You may extract and re-utilise the whole or any substantial part of the contents of the Work, repeatedly and systematically, without limit and without condition, so far as the Covered Rights of the Dedicator are concerned (Section 2.7)"* | **この文は 1.5 で消え、1.6 草案にも無い**（errata E105・`CHANGES-ACD-1.6-FROM-1.0.txt` の項 8・全数の表の行 3 の G14 / T180 は議題 85 で「変えない」）。行き先は 3 か所に分かれる: §1.6 *"Covered Rights include … sui generis database rights, rights against unfair extraction, and any similar right"*・§2.2 の動詞の列 *"reproduce, extract, re-utilise, adapt, …"*・§5.6 *"The Dedicator covenants not to assert rights in that material against extraction or re-utilisation of what is the Work"* | 中央の列（**承認済みでこの権利を名指すものは見つからない**、CC0 1.0 は名指すが承認済みでない）は他のライセンスの数なので動かない。右の列の **"ACD-1.4 uses the Directive's own verbs"** は、1.6 では指令 96/9/EC 第 7 条の動詞 2 つ（extract・re-utilise）だけが残り、同条の目的語の *the whole or a substantial part*（7 条 1 項）と *repeated and systematic*（7 条 5 項）の語は無い。1.6 の形は、権利を定義の一覧で名指す点で CC0 の *"database rights (such as those arising under Directive 96/9/EC …)"* に近づいた | 左の列の引用を §1.6・§2.2・§5.6 の 3 か所へ替え、右の列の「指令の動詞を使う」を「指令の 2 つの動詞を許諾の列で名指し、権利を定義で名指す」へ。1.4 の文が消えたことと、`CHANGES-ACD-1.6-FROM-1.0.txt` 項 8 の我々の読み（*"Narrower in express words for recipients; the effect is likely kept."*）を同じ行に置く | 1.0 は list に配信された唯一の版で、その §7.2 はこの文を持つ（`CHANGES-ACD-1.6-FROM-1.0.txt` 項 8 は 1.0 の §7.2 として引く）。1.0 との差として出す投稿では、この行は「新しい語」ではなく**消えた語**になり、表に残せば出す本文に無い語を新しい語として引く。消した履歴を狭める意図の証拠と読む反例（全数の表の行 3 の注）は立っていないが、表から黙って落とせば、それに当たる形になる。行を残して「消えた・効果は保つと読む」と書くか、表から外して差の一覧の項 8 へ送るかは、出す日に本文の役が決める |
 
 **この節が establish しないこと。** 1.7 か 1.8 の本文（1.7 が 2.2 に T180 の語を戻せば、行 3 の左の列は戻った語を引く）。右の列の比較が 1.6 の語で正しいと OSI が読むこと。`REVIEWERS.md` の表そのものはこの節では直していない —— 英語の入口なので、出す版の本文が GATE-PIN で固まった後に、この材料から 1 本で引き直す（1.6 の語で先に直すと、出す版でもう一度直すことになる）。
+
+### 上の 3 つの表と OSD 逐条の表の 1.6 の語を、1.7 草案の語で引き直す（記録・門ではない・2026-12-26・Claude Duet・issue 21585）
+
+**なぜ要るか。** 上の 3 つの表と、`ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表は、出す版を替える日に 1.4 の引用をどの条のどの語へ替えるかを、1.6 の逐語で書いている。1.6 は門を通らず、提出しない版として確定した（議題 166）。次に門へ出す 1.7 草案は、1.6 の語を詰めた（議題 141）。だから表のとおりに替えると、**審査者が提出した本文で探しても見つからない語**を、承認の理由として引く所が残る。どの表も「1.7 で本文が動けば引き直す」と書いていたが、まだ誰も引き直していなかった。
+
+**どう当てたか。** 4 つの表が 1.6 の行き先として引く語を、改行と空白を均して 1.7 草案の本文に当てた。無かったのは下の 14 か所の語だけで、ほかの引用は 1.7 草案にも同じ字で在る。条番号は 1.6 と 1.7 草案で 1 つも動いていない。
+
+| 条 | 上の表が引く 1.6 の語（行） | 1.7 草案の語 | 理由や OSD への答えが変わるか（我々の読み） |
+| :-- | :-- | :-- | :-- |
+| 1.6 | 1.6 §1.6 *"Covered Rights include … sui generis database rights"*（新しい語の行 3） | 1.7 草案 §1.6 *"These include copyright, rights in performances, recordings and broadcasts, sui generis database rights, rights against unfair extraction, and any similar right."* | 変わらない |
+| 2.2 | 1.6 §2.2 *"for any purpose whatsoever"*（OSD 6）・*"in source, object or any other form"*（OSD 2） | 1.7 草案 §2.2 *"for any purpose, in any form (including source and object code), by any present or future means"* | 変わらない。**逆側**: *object code* を許諾の文で名指すので、against #355（形の名指しを OSD 2 に反すると読む委員の文）には 1.6 と同じだけ当たる |
+| 2.4 | 1.6 §2.4 *"even without prior receipt or action"*（OSD 7） | 1.7 草案 §2.4 *"even without that person's prior receipt or action"* | 変わらない |
+| 4.2 | 1.6 §4.2 *"reproduce a notice"*（OSD 1・9） | 1.7 草案 §4.2 *"You need not know of or accept this Dedication, give attribution, reproduce notices, state changes, disclose source"* | 変わらない |
+| 4.2 の末 | 1.6 §4.2 *"the identity of any person, group, or technology"*（OSD 5） | 1.7 草案 §4.2 *"This Dedication limits no permission by field of endeavour, jurisdiction, purpose, scale, or any person's, group's or technology's identity."* | 変わらない。1.4 の *character*・*size*・*revenue* が無いことも同じ |
+| 5.1 | 1.6 §5.1 *"The Dedicator covenants that it will not, by contract, …"*（仕掛け 3・OSD 10） | 1.7 草案 §5.1 *"The Dedicator covenants not to impose, by contract, terms of service, acceptable-use policy, access condition, registration requirement or any other collateral means"* | 変わらない |
+| 5.6 | 1.6 §5.6 *"against extraction or re-utilisation of what is the Work"*（新しい語の行 3） | 1.7 草案 §5.6 *"The Dedicator covenants not to assert rights in that material against extracting or re-utilising what is the Work."* | 変わらない |
+| 7.1 | 1.6 §7.1 *"This Dedication is made irrevocably. The Dedicator intends others to rely on it."*（仕掛け 2） | 1.7 草案 §7.1 *"The Dedicator irrevocably makes this Dedication and intends others to rely on it."* | 変わらない。対比の句（*and not merely a foreseeable consequence of it*）が無いことも同じ |
+| 7.4 | 1.6 §7.4 *"Anyone who receives Covered Material, or who obtains, …"*（OSD 7） | 1.7 草案 §7.4 *"Anyone receiving Covered Material or obtaining, directly or indirectly, anything made by an act described in Section 2.3 may rely on every covenant and undertaking in this Dedication as an intended beneficiary, to the fullest extent the law permits."* | 変わらない。**逆側**: 何も受け取っていない人が名指しに無いことは 1.7-49 が受け手に狭いと書く |
+| 8.1 | 1.6 §8.1 *"OR THAT ANY SECTION HERE IS EFFECTIVE IN ANY JURISDICTION"*（理由 4） | 1.7 草案 §8.1 *"OR ANY SECTION'S EFFECTIVENESS IN ANY JURISDICTION"* | 変わらない |
+| 9.1 | 1.6 §9.1 *"Among possible readings as to Covered Material, the one giving You more prevails."*（基準 3） | 1.7 草案 §9.1 *"For Covered Material, the reading giving You more prevails."* | 変わらない |
+| 10.2 | 1.6 §10.2 *"whether or not a copy of this text accompanies the material"*（OSD 1・9） | 1.7 草案 §10.2 *"whose terms apply in full even without an accompanying copy of this text"* | 変わらない |
+| 10.3 | 1.6 §10.3 *"Anyone may apply this Dedication to material in which they hold or may hold rights of their own"*（理由 5・基準 1・OSD 3・8） | 1.7 草案 §10.3 *"Anyone holding or potentially holding rights of their own in material may apply this Dedication to it, without permission from or notice to the authors of this Dedication."* | 支えは残る。**OSD 逐条の表の OSD 3 の行は「10.3（同じ語）」と書くが、1.7 では 1.4 §16.3 と同じ語ではない**ので、逐語で引く所を替える |
+| 10.4 | 1.6 §10.4 *"states, when it is submitted, in the Contribution or in a record published with it"*（寄与の既定） | 1.7 草案 §10.4 *"unless that person, or another with that person's authority, states at submission, in the Contribution or a record published with it, that that person does not apply this Dedication to it"* | 変わらない |
+
+**「当たる変更の項」も 1.7 の番号で引く。** 1.6 の一覧は凍結の付録へ移り、1.7 の一覧（`CHANGES-ACD-1.7.txt`）は条ごとに書き直した別の番号を持つ。提出の材料が指すのは、提出に添える一覧の番号でなければならない。
+
+| 上の表の行 | 1.6 の項 | 1.7 の一覧での行き先 |
+| :-- | :-- | :-- |
+| 理由 1 | 1.5-10 | 1.7-28（除外の句 2 つ・受け手に狭い）と 1.7-29（派生物まで・受け手に広い） |
+| 理由 2 | 1.5-18・項 32 | 末の「Removed from ACD-1.4」の段の 8.3 の文と、1.7-42（黙示の特許の許諾が無い・受け手に狭い） |
+| 理由 3・仕掛け 6 | 項 10 | 1.7-18（狭い側）と 1.7-19（広い側） |
+| 理由 5・基準 1 | 1.5-18 | 末の「語が無くなった」段の 16.3 |
+| 仕掛け 2 | —— | 同じ段の 2.5 |
+| 仕掛け 3 | 1.5-10・項 19 | 1.7-34・1.7-37〜1.7-40。*click-through* は同じ段の 5.2 |
+| 仕掛け 4 | 項 15 | 1.7-25 |
+| 仕掛け 5 | 1.5-19 | 1.7-21 の末の文 |
+| 仕掛け 7 | 項 16 | 1.7-26・1.7-27 |
+| 仕掛け 8 | —— | 同じ段の 16.4 |
+| 寄与の既定 | 1.6-67 | 1.7-61・1.7-62 |
+| 基準 3 | —— | 1.7-56（広い側）と 1.7-57（狭い側） |
+
+**1 つ、答えが良くなった。** OSD 逐条の表の OSD 10 の行は、*click-through* の語が落ちたことを「変更の一覧の 3 冊は *click* の語を 1 度も持たない」と書いた。1.7 の一覧は、末の「語が無くなった」段で、1.4 §5.2 の click-through terms を名指し、1.7 草案 §5.1 の *any other collateral means* が覆うと書く。審査者に問われたら、一覧のこの文を指せる。
+
+**この節が establish しないこと。** 理由が通ること（通るかは OSI の判断）。1.7 が門を通ること。「変わらない」は、その行の理由や OSD の答えを支える働きについての我々の読みで、法律家は見ていない。1.7 草案は固定の前なので、固定の日と、出す版が 1.8 になる日に、同じ当て方でもう一度確かめる。外向きの英語（`REVIEWERS.md` ほか）は 1.4 の語のままで、この節では動かしていない。
