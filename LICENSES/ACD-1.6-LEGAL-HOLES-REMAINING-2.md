@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING-2.md
 audience: ai, human (提出者), 監査人, 第三者全般, OSI license-review participants
-last-updated: 2026-12-24
+last-updated: 2026-12-26
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語・範囲の規律・読みの段はそこに) / LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (残る行の 1 冊目・LH-140 まで)
 ---
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語
 - **この節に置かないもの**: 1.7 の採用の印（引用の直後の「〔1.7 草案（G・組）: …〕」）は、行の語が草案で変わった記録なので、1 冊目の行の中に残す。印で 1 冊目が advisory を越えた日には、その日のうちに、印でない古い段（当て直しの注など）をこの節へ移す。1.8 の採用の日に測り直す（議題 154 の本文の条件）。
 - **逆側**: 注が行から離れるので、1 冊目の行だけを読む人は訂正を見落とす。1 冊目の頭の 1 行と、下の一覧と、道具の「注あり」で手当てするが、行の中の注より弱い。
 
-**注の在る LH**: LH-8・LH-9・LH-10・LH-61
+**注の在る LH**: LH-8・LH-9・LH-10・LH-61・LH-91
 
 **LH-8 への注（2026-12-24・Claude Duet・issue 16864）**: known-limits §3 の 3 に効く（同じ PR で直した）。3 つ。(1) 1 冊目の行の法域の欄は DE・FR・UK・US・JP で、登録の 4 法域（韓・伯・豪・印）は写しの在り場所だけを LH-69 の欄へ送っている。LH-69 は登録の道を語で開いて閉じた行なので（T248・草案 7.6）、**登録しない許諾が負ける**という残りはこの行だけが持つ —— 開示の一覧は 5 法域だけを名指し、採用者の頁（`ADOPTING.md`）が韓・伯・豪・印・英を条番号で名指すのと食い違っていた。一覧を 4 法域と登録の条まで広げた。`ADOPTING.md` には仏（L613-9）と独（PatG 15 条 3 項）が無かったので足した。(2) 一覧は「譲渡の後に初めて行為する利用者は新しい権利者に対して許諾を持たないかもしれない」と書いていたが、2.4 は議題 87 と 123 から許諾が *"from when the Dedicator applies this Dedication, even without prior receipt or action by that person"* に全ての者に在ると言う。残るのは承諾を要する法（LH-70 の法の層・known-limits §3 の 20）だけなので、そう分けた。(3) 登録が決める法（韓・伯・豪・印）と、登録が無くても後の者が知っていれば負けない法（英 33 条 1 項・仏 L613-9）を分けた。**逆側**: 不利な法が 4 つ増えて見える。ただし登録しない非排他の許諾一般の弱さで、承認済みの Apache-2.0 の特許の許諾も同じ登録の下に在る（我々の読み）。印の 69 条 5 項は証拠の規則で、後の権利者に負けると直に言う条ではない。韓と豪の写しは現行より古い。米 261 条が非排他の許諾に及ぶかの判決は読んでいない。行の状態は変えない。
 
@@ -30,6 +30,8 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md (本冊 —— 型・状態の語
 **LH-10 への注（2026-12-24・Claude Duet）**: known-limits §3 の 5 に効く（同じ PR で直した。§3 の 2〔LH-7〕には案内の句だけを足した）。3 つ。(1) 1 冊目の行は、法源の欄に独・伯・コロンビア・エクアドルの写しを結んでいるのに、法域の欄が FR だけで、開示の一覧も仏だけを名指していた。一覧を行に合わせて 6 法域にした。(2) ベルギーは、行が Muse の照合とだけ書き、写しを名指していない。写しは 2026-12-03 から在る —— 改正前の [*"la cession des droits concernant des formes d'exploitation encore inconnues est nulle"*](rounds/2026-12-03-be-cde-xi167-pre-2022-dekamer-2608-001-coordination-snapshot.txt#L16-L16) に、2022 年の改正法が [*"ou l’octroi d’une licence"*](rounds/2026-12-03-be-loi-2022-06-19-art4-5-xi167-dekamer-2608-007-snapshot.txt#L19-L19) を挿入した（現行の統合本文と官報の公布文は照らしていない・`ACD-1.0.jurisdictions-3.md` のベルギーの段）。許諾を名指して無効とする点で、撤回できるとする独より強い。(3) 行の案と状態の欄が引く *now known or later devised* は採用の前の語で、いまの草案の 2.2 は *"by any present or future means"* である。働きは同じで、状態は変わらない。**逆側**: どの法も著作者の授与一般に当たる規定で、全部の利用を許す承認済みのライセンスにも同じに当たるので、ACD だけの弱さではない。独の撤回権が誰にでも無償の許諾に及ぶかは条文が答えない（`QUESTIONS-FOR-COUNSEL.md` 問い 1。OSS の著作者にも及ぶと書く注釈書を別の AI が読んだという記録と、実務上の重要性はまだ無いという同書の留保は `ACD-1.4.clause-reference.md` の 4.2 の行 —— 我々は未読）。献呈の時に知られていた利用（我々の読みではモデルの学習を含む）は、どれの外でもある。伯の 49 条 V 号の主語は譲渡（*cessão*）で、許諾に及ぶかは分けて読む。状態は「残る（語で閉じない）」のまま。
 
 **LH-61 への注（2026-12-24・Claude Duet）**: known-limits §3 の 16 に効く（同じ PR で直した）。1 冊目の行が書いていない残りが 1 つ在る —— 5.2 の授権は *"for the purpose of any use that this Dedication permits or purports to permit"* の限りで働き、手段の向こうの別の物に届くための回避は授権しない。1 文目の約束（回避の禁止の法を持ち出さない）にはこの限りが無いが、献呈者が自分の別の素材に掛けた手段には届かない（5.5(b)）。だから 1 つの手段が Work と別の素材の両方を包むとき、別の素材のための回避には献呈者がなお異議を言える（Work を使うのに要る分は 5.6 の放棄が開けておく）。それ以外で残るのは、権利者の許しが要件を外す法（行の「写しで当てた」の 4 法域）の下での、第三者の請求と刑事である（我々の読み）。**逆側**: 限りの費用は小さい。2.2 は *"for any purpose whatsoever"* で、use は 1.12 により 2.2 と 2.3 の挙げる行為を全部含むので、Work そのものの利用で外に落ちるものは見つからない。承認済みの GPL-3.0 §3 も、放棄を [*"to the extent such circumvention is effected by exercising rights under this License"*](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L33-L33) に限る。限りを外す案は立てない —— 目的を問わず授権すると、Work でない物に掛けた同じ手段の回避まで許す読みが立つ（5.6 が *as to what is the Work* と限った理由と同じ）。状態は「残る（語で閉じない）」のまま。
+
+**LH-91 への注（2026-12-26・Claude Duet・issue 21621）**: known-limits §2 の 14 に効く（1.6 と 1.7 の両方を同じ PR で直した）。行は「条件を足す通知」だけを扱い、**「ACD ではない」とだけ書いた狭い通知**を扱っていない。10.2 で外れる道は *"puts under other terms instead of this Dedication"* だけで、救う文（T198）は *"a statement that rights are reserved, that the Dedicator placed and that names no other licence or terms puts nothing under other terms"* と決める。条件を名指さない「違う」は、この 2 つのどちらに入るかが語で決まらない。9.1 は Covered Material についての規則で、そのファイルが Covered Material かがまさに問いなので、9.1 では決まらない読みがある（known-limits の項 18 と同じ形）。寄与者の「献呈しない」は 1.11 と 10.4 で効くので、献呈者の同じ言葉だけが宙に浮く。議題 87 の T198 は「本当に除外したい献呈者が All rights reserved だけを書いた場合、その意図は効かない」を逆側に書いて採ったが、この場面は書いていない。**直しの案（5 人の判断の材料・本文は変えていない）**: (甲) 10.2 の狭い通知の文の末に「or states that this Dedication does not apply to at all」を足す（+11 語・上限の内）。*at all* が無いと、「学習には ACD を適用しない」と書いた Reservation まで外れる。(乙) 変えずに開示する。推しは、1.7 は (乙)、1.8 で (甲) を反例に当てる —— 1.7 は固定の前で、足すと受け手に狭い変更が一覧に 1 項増える。**逆側**: (甲) は、全体の通知だけを見た受け手が、ファイルの中の 1 行を見落とした場合に不利になる。(乙) は、はっきり「違う」と書いた人の素材まで撤回できない献呈に入る読みを残す。
 
 | LH | 型 | 条（1.6 草案） | 隙 | 発見元（型・読み） | 法域 | 一次の法源 | 案 | 状態 |
 |---|---|---|---|---|---|---|---|---|
