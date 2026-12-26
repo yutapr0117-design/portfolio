@@ -149,6 +149,29 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 **2026-11-30 追記**（別の AI「Muse」の PR 4890 の案を 72 が判決の写しに当てて直した）: 上の *"We have no record that any of these survives an argument of want of consideration."* の文を、TransCore・De Forest・Moderna の 3 件の記録に置き換えた。写しは De Forest（`rounds/2026-11-30-us-de-forest-1927-implied-licence-snapshot.txt`）と Moderna の ¶1〜¶56（同じ日の写し）と TransCore の *equivalent* の句（2026-11-16 の写し）だけで、ほかは Muse の読み。De Forest の「補償を求める権利を留保した」は判決の語に無いので、判決の語（補償を後の精算に回した）にした。いずれも無償の公の約束の取消不能性を判断したものではないので、末尾の *"Whether any of these clauses holds in that case is open."* はそのまま残る。FAQ の A35（PR 4887）も同じ 3 件を別の問い（不行使の約束は許諾と同じか）に当てている。
 
+**Q. §2.6 は「対象外の素材を識別する」と約束する。その約束が破られたら、受け手には何が残るのか。（2026-12-26 追加・issue 21635）**
+
+問いの元は Richard Fontana 氏が OpenMDW の審査で書いた [*"How do you know what the "covered work" is?"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L242)（2026-08-16）。同氏は同じ通の終わりで、許諾する側に対象を一覧にする [*"expectation/obligation"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L299) を負わせてはどうかと書いた。§2.6 は対象の側ではなく、対象外の側に近い義務を置く。
+
+> **English (ACD-1.4):**
+>
+> Less than the promise may suggest. Section 2.6 has a Dedicator who includes excluded material identify it in a form that accompanies the Work. The duty is real, but the text gives You little for its breach:
+>
+> - **Damages: no route in the text.** Section 2.6 makes the undertaking *"subject to Section 14"*. Section 14.1 excludes liability to the fullest extent the law permits, and the covenants that Section 14.2 takes out of that limit are those in Sections 2.5, 5, 8.6 and 12.2. Section 2.6 is not among them. What the law does not let anyone exclude, such as liability for wilful misconduct in some countries, remains.
+> - **Standing: not stated.** Section 5.3 lists the covenants a recipient may rely on as an intended beneficiary, and Section 2.6 is not on that list either.
+> - **An order to mark the material: not addressed.** Section 14.1 speaks of loss and damage. Whether a court would order the Dedicator to identify the material is left to the law that applies.
+> - **The other person's rights: unaffected.** If unmarked material belongs to someone who did not dedicate it, that person can still object to its use (Section 2.7), and Section 13.2 gives no warranty against that.
+>
+> So the undertaking tells a careful maintainer what to do. It is not insurance for the recipient, and we do not offer it as a guarantee that everything unmarked is covered.
+>
+> Compared with approved licences this is neither the strongest nor the weakest position. Apache-2.0 lets a contributor mark a submission [*"Not a Contribution."*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19) and asks no one to pass that mark on. MPL-2.0 Section 2.5 goes further than ACD in another direction: each contributor represents that it believes it has sufficient rights. ACD makes no representation of that kind.
+>
+> The 1.7 draft, which is not the version to be submitted, closes two of these points. Its Section 7.4 lets anyone who receives the Work rely on *"every covenant and undertaking"*, and its Section 8.2 says that the limit of liability *"does not limit an order to perform a covenant or undertaking in this Dedication"*. Damages for failing to mark the material stay excluded there too. No lawyer has checked this answer.
+
+**なぜこう答えるか**: `against.md` #134 はこの約束を「識別されることをライセンスが保証する」と書いていた。§2.6 が §14 に服すことと、§14.2 と §5.3 の列に §2.6 が無いことを追えば、その語は本文より強い。審査者が先に見つければ、ほかの答えの信用も下がる。
+**逆側**: (1) 1.4 の弱い所が 1 つ、答えの中で先に見える。(2) 1.7 草案でも損害賠償は戻らない。戻せば、見落とした 1 つの印で個人の献呈者が責任を負うことになり、採用の費用が上がる。(3) MPL-2.0 §2.5 は条の内容だけを述べた。原文の写しは `rounds/` に無い。(4) 履行の命令と受益者の地位は、どの国の法でも確かめていない。
+出す版を替える日は、条番号（§2.6・§2.7・§5.3・§13.2・§14）と最後の段を当て直す。
+
 **Q. §2.8 が承継人を拘束すると書いているが、そんなことができるのか。**
 
 > **English:**
