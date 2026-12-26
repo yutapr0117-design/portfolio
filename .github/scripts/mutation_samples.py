@@ -500,8 +500,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 468aq: 1.0 からの差の冊の項に、途中の版と比べる文を足す —— 前の版の説明が正味の差の横に残る形 (1.0 からの差の旧い冊の 6 項の型・"
             "2026-12-25・機械層 b4c023)",
     "file": ROOT / "LICENSES" / f"CHANGES-ACD-{CURRENT_DRAFT_VER}-FROM-1.0.txt",
-    "find": 'ACD-1.0 set it aside for the disclaimers',
-    "replace": 'ACD-1.0, unlike ACD-1.5, set it aside for the disclaimers',
+    "find": 'ACD-1.0 set them aside for the disclaimers',
+    "replace": 'ACD-1.0, unlike ACD-1.5, set them aside for the disclaimers',
     "advisory": True,
     "check": CHECK,
 })
