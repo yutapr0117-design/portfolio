@@ -92,17 +92,20 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       A mark for discussion only leaves the material out altogether; a mark
       that it is not a Contribution leaves it out only as to the person who
       made the mark and those on whose authority it was made.
-  14. Section 1.12 [ACD-1.0 Section 1.5, 15.2]. Narrower for recipients. A
-      registered design is treated as a patent, so it is licensed and
-      covenanted by Sections 2.3 and 2.5(b), and is not surrendered. ACD-1.0
-      did not name registered designs; where the law protects a design by a
+  14. Section 1.12 [ACD-1.0 Section 1.5, 8.1, 15.2]. Narrower for recipients. A
+      registered design and a utility model are treated as patents, so they are
+      licensed and covenanted by Sections 2.3 and 2.5(b), and are not
+      surrendered. ACD-1.0 named neither; where the law protects either by a
       right other than a patent, that right could be read to be a Covered Right
-      there.
-  15. Section 1.12 [ACD-1.0 Section 15.2]. Wider for recipients. "Person" and
-      words such as "anyone" include an entity, and "patent" includes utility
-      models; ACD-1.0 stated neither. Use of the Work or of a Result includes
-      every act that Section 2.2 or 2.3 names, which fixes how far the
-      covenants of Section 2.5(a) and (d) reach.
+      there. Where the law protects it by a patent, or ACD-1.0 is read to count
+      the right as one, Section 8 of ACD-1.0 already reached it.
+  15. Section 1.12 [ACD-1.0 Section 1.5, 15.2]. Wider for recipients. "Person"
+      and words such as "anyone" include an entity, which ACD-1.0 did not say.
+      If ACD-1.0 is read to reach a utility model or a registered design
+      neither as a Covered Right nor as a patent, the patent licence and
+      covenant now reach it; the item before this one gives the other readings.
+      Use of the Work or of a Result includes every act that Section 2.2 or 2.3
+      names, which fixes how far the covenants of Section 2.5(a) and (d) reach.
   16. Section 2.1 [ACD-1.0 Section 3.1, 3.2, 3.3]. Narrower for recipients. A
       co-owner's share is not surrendered where surrender would hand it to
       another co-owner, until every other co-owner has dedicated its share or
