@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -38,7 +38,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 問いの元は Pamela Chestek 氏（License Committee の委員・以前の委員長）が別の提出（`license-discuss` 2026-06-21、*Linkumori Free License, Version 1.0*）へ書いた起草の一般の指摘で、ACD についての文ではない。逐語は本人の通の受領文に在る（Date の行は *Sun, 21 Jun 2026 21:33:26 -0700*・同じ受領文の L13 —— #342 の日付はそれに従う。〔2026-12-22 直し（ドシエ）: 初めの文は、Chestek 氏の 2026-06-23 の通が入れ子で引用する Fontana 氏の返信の中の写しと、その引用の頭の時刻を指していた。link を本人の通の受領文へ付け替えたので、文も合わせた〕）—— [*"What is the reason for changing "copyright owner" to "copyright holder"? I don't know what a "holder" is but I do know what an "owner" is. Is a non-exclusive licensee a "holder"?"*](rounds/2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt#L93-L95)、続けて [*"And you haven't changed it consistently throughout, which means you're creating an argument that there is some difference between a "copyright holder" and a "copyright owner.""*](rounds/2026-06-license-discuss-linkumori-chestek-holder-or-owner-observed.txt#L95-L98)。審査で同じ委員が ACD に同じ問いを当てうるので、先に答えの材料を置く。
 
-> **English (ACD-1.4, with ACD-1.6 where it differs):**
+> **English (ACD-1.4, with ACD-1.6 and the ACD-1.7 draft where they differ):**
 >
 > For the rights it passes on, ACD-1.4 uses the verb, not the noun: *holds*, in the
 > definitions of Dedicator (§1.4) and Covered Rights (§1.5), and on the patent side
@@ -51,12 +51,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Second, whether a non-exclusive licensee who applies ACD-1.4 passes anything
 > is not settled by the words of 1.4. On one reading the recipient receives a
 > sublicence of what that licensee may grant; on the other, nothing from that
-> person. ACD discloses that rather than arguing it away (`against-2.md` #342). The
-> 1.6 draft settles it for the licence: its Section 2.2 ends *"As to a Covered Right the
+> person. ACD discloses that rather than arguing it away (`against-2.md` #342).
+> ACD-1.6 settles it for the licence: its Section 2.2 ends *"As to a Covered Right the
 > Dedicator has under a licence, the licence in Section 2.2 reaches only what
 > … the Dedicator may grant without breaching an obligation to, or incurring a
 > payment to, another person"*, and its Section 2.1 says *"Neither reaches a
-> right the Dedicator has under a licence"*. So in that draft a licensee is
+> right the Dedicator has under a licence"*. So in that text a licensee is
 > treated as having a right in the Work, and what passes is limited to what it
 > may grant without breach.
 >
@@ -72,9 +72,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > of that right has applied this Dedication to its share or is bound by it under
 > Section 7.2"*. If a licensee is a holder, a licensee who does neither keeps that
 > share out. The licence of Section 2.2 stands on either reading; what is
-> split is whether the share is also placed in the public domain. The draft's list of
-> known limits says so (`ACD-1.6.known-limits.md`, Section 2, item 22), and the fix
-> recorded for the next version is *co-owner* in both places.
+> split is whether the share is also placed in the public domain. The list of known
+> limits of ACD-1.6 says so (`ACD-1.6.known-limits.md`, Section 2, item 22). The present
+> draft, ACD-1.7, says *co-owner* in both places, which ends the reading that counts any
+> licensee. It does not end the whole question: *co-owner* is not defined there either,
+> and US law treats an exclusive licensee as the owner of the exclusive right it holds
+> (`ACD-1.7.known-limits.md`, Section 2, item 22).
 >
 > On the second half of the question, consistency: ACD-1.4 says *holds* for
 > rights on the copyright side and *owned or controlled* for the Dedicator's
@@ -90,6 +93,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 **合否**: 審査者が *holder* を問えば、1.4 については #342 の開示と §11.4、1.6 については Section 2.2 と 2.1 の末文を指し、Fontana 氏の同義の読みを決める側の材料として添える。(3) の Section 2.1 の名詞は、台帳 LH-140 と開示の一覧 §2 の 22 を指し、開いていると答える。問われないことは合格に数えない。
 
 **2026-12-24 直し（この答えの英文）**: 旧文は *"never uses holder as a noun"* と言い、1.6 草案が問いを *"settles it"* と書いていた。1 つ目は、本文を *holder* で検索すれば *rightsholder* が 3 回出るので、そのまま返せば最初の確認で崩れた。2 つ目は 2.2 の許諾についてだけ真で、2.1 の名詞の割れを、同じ問答の日本語の段と開示の一覧が述べているのに英文が落としていた。**逆側**: 答えは長くなり、1.6 草案に開いた割れが在ることを自分から先に言う。それでも、問うた委員は語の不揃いを見つける読み方をしているので、先に言う方を取る。
+
+**2026-12-26 直し（この答えの英文）**: 1.6 を *"The 1.6 draft"* と呼び、*co-owner* を「次の版で直す」と書いたままだった。1.6 は 2026-12-25 に確定し、1.7 草案の 2.1 は 2 か所とも *co-owner* と書く（議題 141・T577）。直った所だけを言うと言い過ぎになるので、残る割れ（*co-owner* は未定義・米国法の独占的ライセンシー）を開示の一覧の字で添えた。上の「合否」と (3) の段のうち「1.7 の作業場の候補」は、この直しで済んでいる。**逆側**: 1.6 は適用中の本文なので、*holder* の割れは 1.6 で受け取った人には残る。
 
 ---
 

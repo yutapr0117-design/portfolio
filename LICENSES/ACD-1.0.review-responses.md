@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -44,22 +44,24 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 |---|---|
 | 出したもの | OSI **`license-discuss`** への投稿（一般的な議論リスト・意見を聞くこと） |
 | 出していないもの | **`license-review`（承認申請の窓口）** / SPDX License List への収録申請。**承認の手続きはまだ何も始めていない** |
-| SPDX を見送った理由 | [SPDX の収録指針（2026 年 10 月版）](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、1 件又は少数でも重要なプロジェクトでの利用を評価する一方、起草者だけの利用（*only by the license drafter*）は substantial use に当たらないと明記する（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` 54〜56 行・meta Q32c-2・`against.md` #296）。現在の実績は起草者である自分の本リポジトリだけで、この基準を満たしていない。**満たしていないものを出さない**のが誠実である（議題 52 で原則は変えないと決めた）。件数が 1 であること自体は失格の基準ではない |
+| SPDX を見送った理由 | [SPDX の収録指針（2026 年 10 月版）](https://github.com/spdx/license-list-XML/blob/main/DOCS/license-inclusion-principles.md) は、1 件又は少数でも重要なプロジェクトでの利用を評価する一方、起草者だけの利用（*only by the license drafter*）は substantial use に当たらないと明記する（`rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt` 54〜56 行・meta Q32c-2・`against.md` #296）。現在の実績は、どの版についても起草者である自分の本リポジトリだけで（出す版 1.4 はいま 0 件・A2）、この基準を満たしていない。**満たしていないものを出さない**のが誠実である（議題 52 で原則は変えないと決めた）。件数が 1 であること自体は失格の基準ではない |
 | いま欲しいもの | 起草では解消できない論点（dedication 型の是非・§12 の各国法での効き方・§8.4 の射程）について、**第三者の目による判断** |
 
 **この区別は最初の投稿で明示したほうがよい。** 「approval を求めているのか discussion を求めているのか」はリストで頻繁に確認される点であり、先に述べておくと以後のやり取りが噛み合う。
 
 > **English reference material (the owner writes the opening in their own words):**
 >
-> To be clear about what I am asking for: I am seeking discussion and criticism.
-> I have posted here on license-discuss rather than submitting to license-review,
-> because I would rather find out whether this instrument should exist at all
-> before asking anyone to approve it. I have deliberately not submitted this to the SPDX
-> License List. Its October 2026 guidelines exclude drafter-only use from substantial use,
-> and this text currently has only my own project as a user. One significant project can
-> otherwise qualify, so the count alone is not the reason. I would rather be told that
-> the instrument is unnecessary, or that a particular section does not work,
-> than have it listed on the strength of nobody having read it closely.
+> What was asked for, in the post of 2026-08-26 on license-discuss, is discussion and criticism of
+> ACD-1.0, not approval. No version has been submitted to license-review: whether this instrument
+> should exist at all is better found out before anyone is asked to approve it. No version has been
+> submitted to the SPDX License List either. Its October 2026 guidelines exclude drafter-only use
+> from substantial use, and only the steward's own repository has applied any version. That
+> repository now applies ACD-1.6, so ACD-1.4, the version to be submitted, has no user today. One
+> significant project can otherwise qualify, so the count alone is not the reason. To be told that
+> the instrument is unnecessary, or that a particular section does not work, is worth more than a
+> listing on the strength of nobody having read it closely.
+
+**2026-12-26 訂正**: 旧文は *"this text currently has only my own project as a user"* と書いていた。2026-08 の 1.0 では真だったが、いまの出す版 1.4 の使用者は 0 件で、同じ冊の A2 と逆だった。AI の書いた一人称も、事実の文へ替えた（議題 30）。
 
 ---
 
@@ -390,9 +392,9 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > No project applies ACD-1.4, the version to be submitted, now. The only one that has is the steward's
-> own repository, from 2026-11-23 to 2026-12-04. Since then its [root licence](../LICENSE) has named
-> ACD-1.5, which is a different text. What it released under ACD-1.4 in that period stays dedicated
-> under ACD-1.4 (§2.2). No independent project is known to apply any version. OSI asks a submitter to
+> own repository, from 2026-11-23 to 2026-12-04. It then applied ACD-1.5, and since 2026-12-25 its
+> [root licence](../LICENSE) has named ACD-1.6. Both are different texts. What it released under
+> ACD-1.4 in that period stays dedicated under ACD-1.4 (§2.2). No independent project is known to apply any version. OSI asks a submitter to
 > identify the projects already using the licence, and for ACD-1.4 today the answer is none. "One
 > project uses it" is true only on a day when the root licence names the version submitted, and it is
 > then use by the steward, not independent adoption.
@@ -407,6 +409,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 **2026-12-25 訂正**: 旧文は「1 つのプロジェクトが使っている」と答え、証拠にルートの `LICENSE` を指していた。その `LICENSE` は 2026-12-04 から ACD-1.5 を名乗るので、審査者が link を開くと出す版と違う版が出る。提出の材料（`ACD-1.0.submission.md` §B.0 の 1）は 0 件と書いている。
 
+**2026-12-26 訂正**: 英文は「それ以来ルートの `LICENSE` は ACD-1.5 を名乗る」と書いていたが、2026-12-25 から ACD-1.6 を名乗る。上の訂正が直したのと同じ食い違い（link を開くと、文と違う版が出る）が、適用の版を替えた日に戻っていた。提出の材料と入口は同じ日に直っていて、この答えだけが漏れていた。
+
 ### A3. 長い
 
 > **English:**
@@ -420,21 +424,25 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > and so, among other faults, not a good candidate for approval.
 >
 > Length is a real cost: a long text is read less carefully, and every extra sentence is
-> a place for an inconsistency to hide. I would not defend it by saying that the text
+> a place for an inconsistency to hide. It is no defence to say that the text
 > explains itself. ACD-1.4 took most of the explanations out (those in Sections 8.3 and
 > 12.4 of ACD-1.0, for example), and it is still longer. What was added is
 > mostly scope: what a notice covers and what a Contribution is (Sections 1.9, 2.6
 > and 16.2), and where the promises in Section 5 stop. None of it is a condition on
 > a person who uses the Work (Section 10.1). That answers "proscriptive", not "wordy".
 >
-> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, and this repository applied it from 2026-12-04 to 2026-12-25; but one of two readers at its gate found two changes of effect that
-> its list of changes shows and does not say, so it was not made the text to submit. The
-> next draft, built on it, is capped at GPL-3.0's 5,644 words from the title, and its terms
-> alone are still longer than GPL-3.0's. If the Committee's view is that ACD-1.4 is too
-> long, I will accept that; the answer is a shorter version, not an argument that this
-> one is short.
+> Shortening it was not a small edit. ACD-1.5 says each thing once, in 3,479 words, but one of
+> two readers at its gate found two changes of effect that its list of changes shows and does not
+> say, so it was not made the text to submit. ACD-1.6 answers in words the gaps that readings
+> found in ACD-1.5, and has 5,395. It did not pass its gate either: two items in its list of
+> changes describe one difference in ways that do not agree. The present draft, ACD-1.7, had 5,251
+> words on 2026-12-26. That is 628 fewer than ACD-1.4 and, counted from the title, 393 fewer than
+> GPL-3.0; its terms alone are still longer than GPL-3.0's. If the Committee's view is that ACD-1.4
+> is too long, the answer is a shorter version, not an argument that this one is short.
 
 **⚠ 2026-12-25 に英語の答えを、出す版 ACD-1.4 の実測へ書き直した。** 旧文は 1.0 と 1.4 を行の数（597 と 701）だけで述べ、長い理由を「操作条項の多くが理由の説明だから」とし、§8.3・§9.4・§11.4・§12.4 が自分の理由を述べると例を挙げていた。これは 1.0 の本文の話で、1.4 には当たらない —— §8.3・§11.4・§12.4 の理由の文は 1.4 には無く、§9.4 は案内だけになった（理由と説明の文は 1.3 からの分だけで −275 語・[`ACD-1.4-CHANGELIST.md` の「語数の内訳」](ACD-1.4-CHANGELIST.md)）。操作条項で *because* を使う条は 1.0 の 9 条から 1.4 の 2 条（§6.5・§10.4）へ減っている（2026-12-25 に第 1 条より後を数えた）。説明を外してもなお GPL-3.0 より長いのだから、旧文の弁護は、1.4 を開いた審査者の前で崩れる。meta の Q17 は同じことを先に認めていて、この答えだけが残っていた。結びの「説明を外すのは 1.1 でできる簡単な変更」も、1.1 は 2026-09-17 に凍結済みで、外しても短くならなかった。**逆側**: (1) 弁護が弱くなる。長さを認めるだけで、減らした本文は出す版に無い。(2) 3,888 語の別の提出への評を自分から引くので、同じ物差しを招く。提出の材料と入口がどちらも先に述べている弱点なので、ここだけ伏せる方が損だと読んだ。(3) 1.5 が門を通らなかったことも出る（`GATE-REPORTS-1.5.txt`・errata E98〜E105）。伏せて「短い版がある」とだけ言えば、なぜそれを出さないのかを聞かれる。(4) 数え方で差は変わる —— GPL-3.0 の題名からの数は前文を含み、ACD-1.4 も含む。条文だけの差は +925 語で、題名からの +235 語より大きい。
+
+**2026-12-26 訂正**: 結びの段は、1.5 の次の草案を *"The next draft, built on it"* と書き、1.6 の確定（2026-12-25）と、1.6 も門を通らなかったことを落としていた。上限（5,644 語）だけを挙げて実測を言っていなかったので、いまの草案の語数を日付つきで置いた（区切り線より後・空白区切り）。**逆側**: 門で落ちた版が 2 つ並び、短くした本文が 3,479 語から 5,251 語へ戻ったことも見える。meta の Q17 は同じ 2 点を先に認めている。
 
 ### A4. §6 は copyright ライセンスとして冗長ではないか
 
