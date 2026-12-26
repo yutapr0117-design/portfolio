@@ -273,7 +273,11 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       either; ACD-1.0 spoke of requests about the Work.
   36. Section 5.1 [ACD-1.0 Section 5.2]. Narrower for recipients. The promise
       not to assert that a permission is narrower than the rule of construction
-      requires is gone. The rule itself is in Section 9.1.
+      requires is gone. The rule itself is in Section 9.1. The Dedicator, or a
+      later owner, who argues for a less generous reading breaks no promise by
+      the argument alone; under ACD-1.0 the argument was itself a breach.
+      Asserting a claim or exercising a right on that reading is still a breach
+      where Section 2.5 forbids it.
   37. Section 5.1 [ACD-1.0 Section 5.2]. Wider for recipients. The promise not
       to impose terms covers things derived from the Work, and a Result as a
       Result, and names conditions and restrictions as well as obligations.
@@ -418,12 +422,13 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       describes, may rely on every covenant and undertaking; ACD-1.0 named the
       covenants of its Sections 5.1 and 5.2 and those who receive the Work.
   54. Section 7.5 [ACD-1.0 Section 2.8, 15.6]. Heavier for the Dedicator. The
-      Dedicator promises to transfer, license exclusively, or charge a right,
-      claim, or application that the Dedication reaches only subject to the
-      Dedication. ACD-1.0 said that a transferee takes subject to it, and asked
-      no promise of the Dedicator; its Section 15.6 said that it "imposes no
-      duty upon the Dedicator to any person", which is not said here. Liability
-      for a breach is outside the limit of Section 8.2 (Section 8.2(c)).
+      Dedicator promises to transfer, license exclusively, or grant a security
+      interest in a right, claim, or application that Section 7.5 names only
+      subject to the Dedication. ACD-1.0 said that a transferee takes subject
+      to it, and asked no promise of the Dedicator; its Section 15.6 said that
+      it "imposes no duty upon the Dedicator to any person", which is not said
+      here. Liability for a breach is outside the limit of Section 8.2 (Section
+      8.2(c)).
   55. Section 7.6 [ACD-1.0 Section 2.9]. Heavier for the Dedicator. On request,
       and at the requester's expense, the Dedicator will sign a document a
       public register requires to record the requester's licence under Section
