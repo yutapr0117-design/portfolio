@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -223,6 +223,55 @@ vulnerable place — in respect of the Work it has no termination provision (§1
 whose direction could be asymmetric. **But that immunity and a recorded weakness are the same
 fact**: the absence of patent retaliation is listed as a cost at `against.md` #174. Being
 unreachable by an objection is not the same as having made the better choice.
+
+#### 3b-ii. "Every possible variation", applied (added 2026-12-26, issue 21613)
+
+This is not a criterion of the Definition but the fifth of the OSI's
+[standards for new licences](https://opensource.org/licenses/review-process), and it has decided a
+submission. On 2026-02-20 the Board rejected IDCIYMI-1.0 [*"since it does not comply with the OSD in
+every possible variation"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
+Its text had a space for the user's own words, marked [*"Add your note here"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L245), and Pamela
+Chestek had written of that space that [*"Anything at all could be added here"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L300), "you cannot
+use it for profit" among her examples, and that the standard is not met [*"where there is a possibility
+that more terms"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L305) could be added.
+
+**ACD-1.4 has no such space.** No clause is optional and none leaves a blank. The one blank is in the
+example notice of §16.1, for the location of the text. Someone who edits the clauses themselves may not
+distribute the result under the ACD name or an ACD identifier (§16.4).
+
+**What an adopter can still do is write more in the notice**, "ACD-1.4, non-commercial use only" for
+example. ACD-1.4 says what follows only where the addition is a request (§10.3) or a Reservation
+(§16.2). For any other added term, two readings are open:
+
+| Reading | What the recipient has | Is there a limit on use under the Dedication? |
+|---|---|---|
+| The notice applies the Dedication, and the addition does nothing: §10.1 imposes no condition, §2.2 permits the Dedicator to add none to a copy that has been made available, and §16.2 says the terms *"apply in full"* | Everything the Dedication gives | No |
+| The addition makes it *"a narrower notice"* that *"assigns"* the material *"to other terms"* (§16.2), so the Dedication was not applied to it | Nothing under the Dedication | No; the material is not under it |
+
+So in our reading, which is not a lawyer's, every application of ACD-1.4 gives either the whole
+Dedication or none of it, and none gives a Dedication with a field of use taken out. That is why we say
+the standard is met. The same holds for the other ways an application can differ: a contributor who
+states otherwise (§2.6), a part of a file left out by a notice (§16.2), a Dedicator who holds fewer
+rights (§1.4, §8.5). What differs is which material and which rights are covered, not the terms.
+
+**What stays against us.**
+
+- A recipient who sees "ACD-1.4, non-commercial use only" cannot tell from the text which reading
+  holds, and the two differ by everything. Another standard says that ambiguity
+  *"must not have a material effect"*, and a reviewer may put the case there instead. We have no
+  answer in the words of ACD-1.4.
+- Her sentence can be read more widely than the space in that text: any licence can be handed over with
+  a line written beside it. Read that way MIT fails too, and we know of nobody who has said so; but that
+  is our inference, not something the Committee has written.
+- A right the author entrusted to a collecting society before applying the Dedication is outside it, and
+  a recipient may be asked to pay the society (#341). The Dedication asks for no royalty, which is what OSD 1
+  speaks of, but the recipient's position differs from one Work to another, and ACD-1.4 does not say so.
+
+**The 1.7 draft settles the first point in words**: Section 10.2 says that *"a notice that adds terms to
+this Dedication, or expresses anything Section 4.4 describes, puts nothing under other terms"*, so the
+first reading holds, and only a notice that puts the material under other terms in place of the
+Dedication keeps it out. A contributor's statement has its own rule (Section 10.4: withholding part
+withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer about ACD-1.4.
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
