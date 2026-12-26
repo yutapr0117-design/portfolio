@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_advisory_checks.py
 audience: ai, human, auditors
-last-updated: 2026-12-10
+last-updated: 2026-12-26
 canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の枝) / .github/scripts/scan_draft_ambiguity.py / .github/scripts/_lib_clause_reference.py
 ---
 
@@ -35,3 +35,4 @@ canonical-ref: .github/scripts/checks_license_draft.py (Check 468 の枝) / .git
 - 2026-12-25（機械層・議題 173）: `run_changes_by_clause`（Check 468aq・ADVISORY）—— 条ごとの一覧の形・漏れ・前の版の項の行き先を、`check_changes_by_clause.py` の関数で照らす。
 - 2026-12-25（機械層）: 468aq は、1.0 からの差の冊が条ごとの形（`[ACD-1.0 Section …]`）になったら、それも照らす。
 - 2026-12-25（機械層・採掘の提案）: 468aq に `named_missing` を足した —— 項の文が名指す旧版の条と、旧版の 1 つの条だけに在る引用が、角括弧に在るかを見る。節だけの名指しと、同じ文の 1.7 の条番号は数えない。
+- 2026-12-26（Claude Duet）: 468aq に `number_refs` を足した —— 作業版の変更の一覧 3 冊が番号で指すほかの冊の項が、別の条の項でないかを見る。足した日の main では 5 か所が当たる（PR 21604 が直す）。
