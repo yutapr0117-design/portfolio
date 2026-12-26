@@ -183,11 +183,11 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       is encumbered by any Covered Right of the Dedicator; here that is a
       promise in paragraph (a), which binds the Dedicator and those Section 7.2
       names.
-  24. Section 2.5 [ACD-1.0 Section 5.1, 5.3, 6.4, 8.6, 11.4, 12.1, 12.2]. Wider
-      for recipients. Paragraph (b) stands beside the patent licence at all
-      times; ACD-1.0 gave a patent covenant only in a jurisdiction where the
-      licence was held ineffective. It covers a claim the Dedicator owns but
-      may not freely license, and one it may enforce but does not own, and
+  24. Section 2.5 [ACD-1.0 Section 1.7, 5.1, 5.3, 6.4, 8.6, 11.4, 12.1, 12.2].
+      Wider for recipients. Paragraph (b) stands beside the patent licence at
+      all times; ACD-1.0 gave a patent covenant only in a jurisdiction where
+      the licence was held ineffective. It covers a claim the Dedicator owns
+      but may not freely license, and one it may enforce but does not own, and
       protects anyone who obtains, directly or indirectly, a thing made by an
       act Section 2.3 describes. Paragraph (d) is new: the Dedicator promises
       not to assert, or to help someone else assert, any other claim that
@@ -197,11 +197,13 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       controls, or that another person holds through the Dedicator. ACD-1.0
       promised nothing about such claims, and Section 11.4 said that it reached
       nothing beyond Covered Rights, patent claims, and Moral Rights. The
-      covenant on Covered Rights covers the use of a Result as well as of the
-      Work; ACD-1.0 had a statement about models and outputs there (Section
-      6.4) and no covenant. The covenants forbid exercising a right as well as
-      asserting it, and forbid helping someone else to do either as to Moral
-      Rights too.
+      covenant on Covered Rights names the use of a Result as well as of the
+      Work; ACD-1.0 covenanted as to "any use of the Work" (Section 5.1), which
+      reaches a model or an output as such only if its definition of
+      Computational Use (Section 1.7) is read into that Section, beside the
+      statement in its Section 6.4 that item 23 describes. The covenants forbid
+      exercising a right as well as asserting it, and forbid helping someone
+      else to do either as to Moral Rights too.
   25. Section 2.5 [ACD-1.0 Section 5.1]. Heavier for the Dedicator. A Dedicator
       who assigned or entrusted a right to a collective management organisation
       before applying the Dedication must identify the organisation, the
@@ -474,9 +476,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       form". The example notice says more: that no trademark, privacy,
       publicity, personality, or data protection rights are granted and that
       some claims are covenanted, that there is no warranty and liability is
-      limited, and that material submitted for inclusion is dedicated with its
-      patent licence. It has places for a name or pseudonym and a date, and its
-      SPDX line bears the LicenseRef identifier.
+      limited, that material submitted for inclusion is dedicated with its
+      patent licence, and that the notice is a summary and the full text
+      governs. It has places for a name or pseudonym and a date, and its SPDX
+      line bears the LicenseRef identifier.
   63. Section 10.2 [ACD-1.0 Section 16.2]. Narrower for recipients. A notice
       applies the Dedication only when the Dedicator, or someone with the
       Dedicator's authority, makes the material available with it to the public
@@ -494,11 +497,13 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       which see Section 10.4), one that is only a Reservation, and a copyright
       notice or a statement that rights are reserved which the Dedicator placed
       and which names no other licence or terms, do not take material out of
-      the Dedication, and a narrower notice placed later does not count. What a
-      notice covers is stated: the material it identifies or, if it identifies
-      none, the material it accompanies. The notice is adopted as the
-      Dedicator's signature, as far as the law permits, and the identifiers
-      match regardless of case. ACD-1.0 said none of this.
+      the Dedication, and a narrower notice placed after the Dedication was
+      applied or the Contribution submitted does not count (for a Contribution
+      sent in confidence, see Section 10.4). What a notice covers is stated:
+      the material it identifies or, if it identifies none, the material it
+      accompanies. The notice is adopted as the Dedicator's signature, as far
+      as the law permits, and the identifiers match regardless of case. ACD-1.0
+      said none of this.
   65. Section 10.3 [ACD-1.0 Section 16.3]. Heavier for the person who applies
       it. The text may be applied by anyone who holds, or may hold, rights of
       their own in the material; ACD-1.0 said "by anyone, to any work", which
@@ -575,26 +580,40 @@ Removed from ACD-1.0:
   from is often data about people); 12.5 (what the exception preserves); 16.4
   and 16.5 (why the name and the identifier are kept for one text).
 
-  Statements: 4.1 ("whatsoever", after "for any purpose"); 7.2 (that extraction
-  may be done "repeatedly and systematically, without limit and without
-  condition"; Section 2.2 names extracting and re-utilising, for any purpose,
-  and Section 4.1 says that no condition is imposed); 10.3 (that a custom
-  creates no obligation, and that not observing a request is no breach; Section
-  4.4 says that requests and expectations create none); 2.5 (that the Dedicator
-  will not call the Dedication "unsupported"; Section 5.3 keeps "ineffective");
-  2.8 (that a transferee may not make a Reservation; Section 7.2 binds the
-  transferee to the whole Dedication); 2.9 (that nothing "revives a right given
-  away"; Section 7.3 says that nothing ends or is suspended); 5.3 (that the
-  covenants "run with the Work"); 11.2 (the Dedicator as an example of
-  nominative reference; Section 6.2 keeps stating truthfully who made the
+  Statements: 2.6 (that no separate instrument, assignment, or agreement is
+  required; under Section 10.4 the submission applies the Dedication, once the
+  notice of item 12 is shown; for what may be asked of a contributor, see item
+  41); 4.1 ("whatsoever", after "for any purpose"); 4.5 (that nothing limits
+  what Your own terms may be, requires them to reproduce this text, or obliges
+  You in respect of Your recipients, and that Your terms may impose conditions
+  on them; Section 4.3 lets You choose any terms, with the limit of item 34,
+  and Section 4.1 imposes nothing on You); 6.1 ("commercial or non-commercial",
+  of Computational Use; Section 2.2 licenses it for any purpose, and Section
+  4.2 limits no permission by purpose); 7.2 (that extraction may be done
+  "repeatedly and systematically, without limit and without condition"; Section
+  2.2 names extracting and re-utilising, for any purpose, and Section 4.1 says
+  that no condition is imposed); 9.1 (that the Work may consist of
+  machine-generated material; Section 3.2 covers any such part); 10.3 (that a
+  custom creates no obligation, and that not observing a request is no breach;
+  Section 4.4 says that requests and expectations create none); 2.5 (that the
+  Dedicator will not call the Dedication "unsupported"; Section 5.3 keeps
+  "ineffective"); 2.8 (that a transferee may not make a Reservation; Section
+  7.2 binds the transferee to the whole Dedication); 2.9 (that nothing "revives
+  a right given away"; Section 7.3 says that nothing ends or is suspended); 5.3
+  (that the covenants "run with the Work"); 11.2 (the Dedicator as an example
+  of nominative reference; Section 6.2 keeps stating truthfully who made the
   Work); 11.3 (that the Dedication does not make a false statement true); 15.6
   (that the Dedication creates no agency, partnership, employment, or joint
   venture); 15.7 (that it is "intended to operate under the law of each
   jurisdiction in which the Work is used"; Section 9.3 says only that no law
   and no forum is chosen); 16.3 (that the text is not specific to any project,
-  person, organisation, jurisdiction, or field).
+  person, organisation, jurisdiction, or field, and that applying it needs no
+  relationship with its authors; Section 10.3 keeps that it needs no permission
+  from them and no notice to them).
 
-  Parts of a list: 1.2 (the examples of material); 5.2 (click-through terms;
-  Section 5.1 covers any other collateral means); 11.1 (service marks; Section
-  6.2 names trademarks); 16.4 ("in any medium, for any purpose, without charge
-  or permission").
+  Parts of a list: 1.2 (the examples of material); 2.3 (sign, register,
+  request; Section 4.2 says that You need not know of or accept the Dedication,
+  or inform anyone of anything); 5.2 (click-through terms; Section 5.1 covers
+  any other collateral means); 11.1 (service marks; Section 6.2 names
+  trademarks); 16.4 ("in any medium, for any purpose, without charge or
+  permission").
