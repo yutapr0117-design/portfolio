@@ -509,7 +509,7 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: 門の読み手に渡す一覧へ、比べる相手の違う冊を差し込む —— 1.4 からの差だけを読ませるはずが、直前の版からの変更も混ざる形"
             " (1.7 の固定の予行・2026-12-25・機械層 b4c023)。_lib_draft_counts の gate_list の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_draft_counts.py",
-    "find": "    return text if base and others and others != {base[1]} else merge_from_lists(ch)\n",
+    "find": "    return merge_from_lists(ch) if gate_list_names(text) else text\n",
     "replace": "    return merge_from_lists(ch)\n",
     "check": CHECK,
 })
@@ -569,6 +569,14 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
     "find": "    return bool(names) and frag in texts.get(names[-1], \"\")\n",
     "replace": "    return bool(names)\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 固定の後に動いてはいけない冊の判定を、読み手に渡す一覧とずらす —— 1.7 の一覧に差し込まない 1.6 からの冊まで固定の対象に数え、"
+            "記録の字の直しで 7 日を数え直す形 (2026-12-26・本文の依頼・機械層 b4c023)。history_selftest_errors の対照が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": "for n in gate_list_names(ch.read_text(encoding=\"utf-8\"))]",
+    "replace": "for n in __import__(\"_lib_draft_counts\").merged_from_names(ch.read_text(encoding=\"utf-8\"))]",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL

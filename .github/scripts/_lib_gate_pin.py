@@ -252,9 +252,9 @@ def _moved_after(v: str, since: str) -> list[str]:
     **限界**: 両方の日を昔にした形は見えない。その形でも sha が変わるので、印の差分は必ず残る。
     """
     out = []
-    from _lib_draft_counts import merged_from_names
+    from _lib_draft_counts import gate_list_names  # 読み手に渡す一覧と同じ判定 (差し込まない冊は印の対象でない・2026-12-26)
     ch = ROOT / "LICENSES" / f"CHANGES-ACD-{v}.txt"
-    merged = [(f"LICENSES/{n}", _sha) for n in merged_from_names(ch.read_text(encoding="utf-8"))] if ch.exists() else []
+    merged = [(f"LICENSES/{n}", _sha) for n in gate_list_names(ch.read_text(encoding="utf-8"))] if ch.exists() else []
     for rel, sha in ((f"LICENSES/ACD-{v}-DRAFT.txt", body_sha), (f"LICENSES/CHANGES-ACD-{v}.txt", _sha), *merged,
                      (f"LICENSES/ACD-{v}-GATE.md", _gate_material_sha)):
         log = _git("log", "--full-history", "--format=%H %aI %cI", "--", rel).splitlines()
@@ -373,6 +373,12 @@ def history_selftest_errors() -> list[str]:
                 errors.append("the list's pin did not cover the part the pointer line names")
             if not any("FROM-1.4" in moved for moved in _moved_after("1.5", "2026-11-27")):
                 errors.append("an edit to the part the pointer line names was not seen in the fixed period")
+            # 2026-12-26: 題の相手 (1.3) と違う版からの差の冊は、読み手に渡す一覧に差し込まれない。その冊の編集は固定の中身の変更でない
+            linked = changes.read_text(encoding="utf-8")
+            changes.write_text(linked.replace("changes\n", "ACD-1.5 -- CHANGES FROM ACD-1.3 (DRAFT).\n", 1), encoding="utf-8")
+            if any("FROM-1.4" in moved for moved in _moved_after("1.5", "2026-11-27")):
+                errors.append("a list that is not handed to the readers was counted as fixed material")
+            changes.write_text(linked, encoding="utf-8")
             gate.write_text("<!-- GATE-RESULT: date=2026-11-28 unlisted-high=0 partly-high=0 listed-high=0 "
                             "listed-high-agreed=0 models=one,two reports=fixture.txt -->", encoding="utf-8")
             commit("synthetic result")

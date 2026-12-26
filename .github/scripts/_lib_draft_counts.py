@@ -50,6 +50,21 @@ def merge_from_lists(ch: Path) -> str:
     return FROM_MARKER.sub(body, text)
 
 
+def gate_list_names(text: str) -> list[str]:
+    """門の読み手に渡す一覧 (gate_list) が元の位置へ戻す冊 = 固定の印が覆う冊の名。題の相手と案内の行の相手が違えば無い。
+
+    固定の後に動いたかを見る _lib_gate_pin._moved_after も、この判定を使う (2026-12-26・本文の依頼: 1.7 の一覧に差し込まない 1.6 からの冊を、
+    印の対象に数えていた。記録の冊の字を直すと 7 日を数え直す形だった)。
+
+    >>> P = "\\n\\n  (The changes from ACD-9.6 are in LICENSES/CHANGES-ACD-9.7-FROM-9.6.txt.)\\n"
+    >>> [gate_list_names(t + P) for t in ("ACD-9.7 -- CHANGES FROM ACD-9.4 (DRAFT).", "ACD-9.7 -- CHANGES FROM ACD-9.6 (DRAFT).", "changes")]
+    [[], ['CHANGES-ACD-9.7-FROM-9.6.txt'], ['CHANGES-ACD-9.7-FROM-9.6.txt']]
+    """
+    base = re.search(r"CHANGES FROM ACD-(\d+\.\d+)", text.split("\n", 1)[0])
+    others = {m.group("base") for m in FROM_MARKER.finditer(text) if m.group("base")}
+    return [] if base and others and others != {base[1]} else merged_from_names(text)
+
+
 def gate_list(ch: Path) -> str:
     """門の読み手に渡す (そして GATE-PIN が覆う) 変更の一覧の文。題の行が比べる相手を名指し、案内の行の冊がほかの版からの差なら、
     その冊を差し込まない (2026-12-25・機械層: 1.7 の一覧は 1.4 だけと比べると決めた (議題 173) のに、merge_from_lists が 1.6 からの
@@ -67,9 +82,7 @@ def gate_list(ch: Path) -> str:
     (False, True, True)
     """
     text = ch.read_text(encoding="utf-8")
-    base = re.search(r"CHANGES FROM ACD-(\d+\.\d+)", text.split("\n", 1)[0])
-    others = {m.group("base") for m in FROM_MARKER.finditer(text) if m.group("base")}
-    return text if base and others and others != {base[1]} else merge_from_lists(ch)
+    return merge_from_lists(ch) if gate_list_names(text) else text
 
 
 def with_changes(path: Path, text: str | None = None) -> str:
