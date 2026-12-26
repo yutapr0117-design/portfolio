@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-24
+last-updated: 2026-12-26
 canonical-ref: LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/ACD-1.0.against.md / LICENSES/PEER-REVIEW-WATCH.md
 ---
 
@@ -177,8 +177,8 @@ about what it says do not need an as-of date — they need the digest check abov
 would suggest the text might have moved when it has not.
 
 **No predictions.** How long review takes, whether approval is likely, what the incumbents will
-do next. `submission-reference.md` §4a gives the two comparable submissions and notes they point opposite
-ways; that is as far as the evidence goes.
+do next. `submission-reference.md` §4a gives the two comparable submissions and notes that neither has an
+announced outcome yet; that is as far as the evidence goes.
 
 ## 2026-09-15 に足した行（moderator の第 3 ラウンドと、その日に測ったもの）
 

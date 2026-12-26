@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.discussion-log.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出パケット・§B が license-review 宛の文面) / LICENSES/ACD-1.0.review-responses.md (想定問答) / LICENSES/FROZEN.md (凍結と VENUE-DATA)
 ---
 
@@ -58,8 +58,9 @@ OSI の通常の順序は **`license-discuss`（議論）→ `license-review`（
 
 ## 2.5 沈黙の記録（`REVISION-PROTOCOL.md` §3.5 が要求する層）
 
-**沈黙は既定の状態であって異常ではない**（同分野で審査中の ModelGo は 3 回のフォローアップに
-いずれも返信を得ていない）。だが**沈黙を記録しないと、後から「何も来なかった」のか
+**沈黙は既定の状態であって異常ではない**（同分野で審査中の ModelGo は、2026-01・05・07 の 3 回の
+フォローアップの後、2026-08-27 に McCoy Smith 氏が委員会を代表して初めて返事をした。
+2026-12-26 訂正（issue 21634）: ここは「いずれも返信を得ていない」と書いていた）。だが**沈黙を記録しないと、後から「何も来なかった」のか
 「誰も書き留めなかった」のかを区別できない**。区別できない記録は、審査者にとって記録ではない。
 
 **ここに書くのは「観測した」という事実であって、アーカイブを我々が走査した結果ではない。**
