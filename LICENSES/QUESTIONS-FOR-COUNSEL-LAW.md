@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-19
+last-updated: 2026-12-26
 reachable-via: QUESTIONS-FOR-COUNSEL.md
 canonical-ref: LICENSES/QUESTIONS-FOR-COUNSEL.md (the questions; this file holds law-side paragraphs moved out of it) / LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.jurisdictions.md
 ---
@@ -301,6 +301,30 @@ recital 18 says *"Rightholders should remain able to license"* the uses that fal
 a reservation closes the exception route only, so where §4 and §6.1 operate as a licence they do not
 depend on whether a Reservation exists, and the question narrows to the case where a recipient relies on
 the exception alone, for example where the licence is held ineffective.
+
+**What is moving there (added 2026-12-26, issue #21594).** On 3 November 2026 Advocate General Szpunar
+delivered his Opinion in Case C-250/25, *Like Company v Google Ireland*. It does not bind the Court, no
+judgment has been given, and he himself calls the training questions
+[*"purely hypothetical in the main proceedings"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L16). Four of his points bear on this question.
+(a) The text-and-data-mining exception [*"does, in principle, apply"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L24) to copies made to train a
+large language model. (b) Where a rightholder has reserved the use in an appropriate manner, developers
+[*"could only do so if they obtained a licence to that effect from the rightholder."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L33) (c) No
+single form is prescribed: he does not exclude that natural-language reservations in a website's terms
+[*"could"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L40) [*"be regarded as appropriate"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L41) where machines can understand them.
+(d) Copies of protected works that a model generates as outputs
+[*"are, in themselves, actionable."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L22) The extracts were read through a fetch tool that stops
+at point 139 of one copy of the text and near point 162 of the other; the parts on retrieval and the
+proposed answers have not been read.
+
+Our reading, both ways. **Against §6:** if (a) is right, training on lawfully accessible, unreserved
+works needs no licence in the European Union, and §6.1 adds little there. **For it:** (b) and (c) make
+the absence of a reservation the fact on which that route depends, and let a host's terms of service
+raise the doubt that §6.2 answers for the Dedicator's own rights; and (d) leaves outputs to the licence,
+which is where §6.4 and §5.1 speak. One gap of our own: §1.10 counts a *"contractual term"* among the
+means of making a Reservation, but the signals that §6.2 lists name no contractual term, only *"or other
+signal"*; §6.3 withdraws any Reservation of the Dedicator's whatever its form. Please say whether a statement such as §6.2 is enough to show that a
+work has *not* been *"expressly reserved"* when a host's terms say the opposite, and whether that
+changes if the Dedicator accepted those terms.
 
 ## Question 7: the law side
 
