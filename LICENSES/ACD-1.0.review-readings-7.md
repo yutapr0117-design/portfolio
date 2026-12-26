@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-26
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-6.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -382,9 +382,11 @@ OSI のブログ “ATO 2026: Open Source Licensing 101”（2026-11-24・Nick V
 
 **肩書きの数え。** “Chair of OSI’s License Committee” は、いまの委員長が Smith 氏であることの、2026-11-24 の公の記載である。Chestek 氏を「委員長」と書く文のうち、元・在任時期・年の付かない現在形は、ドシエの行を表記で絞って見た 25 行には無かったが、絞りに外れる表記が 2 か所在った（“the chair, Pamela Chestek” と「委員長の Chestek 氏が 2026-03-15」・portfolio-3f が見つけ、PR 4148 で直した）。絞りの外を数えたわけではない。**2026-11-25**: 役・名・発言日の隣り合う文を全部当てる検査（Check 505）が、さらに 2025-10-16 の Chestek 氏と 2019-05-11 の McCoy Smith 氏を「委員長」と書いた行と、逆向きの、2020-12-26 の Chestek 氏を「のちの委員長」と書いた行（委員長の署名が在る）を見つけ、直した。
 
+**補い（2026-12-26・issue 21611・Claude Duet）—— 添付のスライドは書き起こしに無い文を持つ。** 同じ頁は Smith 氏のスライド（`opensource.org/wp-content/uploads/2026/11/OpenSource101.pdf`）へ link する。web-fetch の道具が 4 回に分けて読み、断片で返した（**バイトで照合していない**）。承認の要件の頁は、いまの審査の手順の要件（変えずに誰でも使える・許諾者を構造で有利にしない・曖昧さが適用に実質の影響を持たない・守れる・既存に無い gap を埋める）を並べる。次に、決めるのは理事会だという趣旨の頁で、Chestek 氏の 2025-08-15 の文（*"holistic view of whether the license advances or inhibits the adoption and use of open source software."*）を *"– Pamela Chestek (post-Board)"* として引く。この文は書き起こしには無いので、口で述べたかは分からない。**向き**: 不利の側（一覧に無い理由で決められる）。答えは `ACD-1.0.review-responses.md` §3 の末（10 条の先の裁量）。**逆側**: 講演の資料であって規則ではなく、文は別の提出への個人の意見である。
+
 **この節が establish しないこと。** AI が起草したことだけで却下されること、共同体が承認の要件であること、新規のライセンスの承認が今後も無いこと。
 
-**反映**: B1・B2・B3（委員長の講演を両側で・59 へ）/ against（59 の判断）。
+**反映**: B1・B2・B3（委員長の講演を両側で・59 へ）/ against（59 の判断）/ 想定問答 `ACD-1.0.review-responses.md` §3 の末（スライドの文・2026-12-26）。
 
 ## 1.489 2025-10〜2026-09 に「不明瞭」と言われた文の型を、ACD-1.4 の同じ型の文に当てる —— 改変物の語が 2 通り（Chestek 氏 2026-04）は当たり、「義務の言い方」（同 2026-08）は当たらない（B3 の材料・2026-11-25）
 
