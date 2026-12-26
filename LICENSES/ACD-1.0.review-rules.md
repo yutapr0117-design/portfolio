@@ -476,11 +476,12 @@ only recommend it"* も、R2〜R5 も、発言者の役職と、その通でど�
 | Chestek 氏 2024-12「recommended, not a blocker」| **在り** —— *"Chair, Licensing Committee, Open Source Initiative"* と署名 | 役職の署名がある。本文と文脈を併せて扱い、署名だけで理事会の決定とはしない |
 | McCoy 氏 2026-08-28「two-month review cycle」| **在り** —— *"[on behalf of the Licensing Committee]"*（**2026-09-21 に原文で確認。我々の挿入ではない**） | この通が委員会を代表する旨の明示。送信ドメインだけでは排除しない |
 | Piana 氏 2024-12「OSI requires prior review by a lawyer」| **在り（逆向き）** —— *"in his own capacity"*。**同じ日に本人が撤回した（#127）** | 個人・撤回済み |
-| R2〜R5（Chestek 氏 2025-02 / 2026-04）| **未確認** | **この照合では機関の見解としての資格を確認していない** |
+| R2〜R4（Chestek 氏 2025-02-14 の 2 通）| **在り（逆向き）** —— どちらも *"(in my personal capacity)"* と署名（[ModelGo Zero](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L71)・[MGB](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L96)・2026-12-26 に写しで確認） | 個人の立場。当時は委員長だが、委員会の規則として引かない |
+| R5（Chestek 氏 2026-04）| **未確認** | **この照合では機関の見解としての資格を確認していない** |
 
 **したがって R2〜R5 を「委員会が述べた規則」と呼ぶのは、確認していない資格に依っている。**
 `review-corpus.md` §1.67 の見出しは「**委員会が実際に述べた**規則」と読める ——
-**正しくは「委員長（当時）・委員・理事が述べた規則」であり（R1 は理事の Piana 氏、R2〜R4 は委員長在任中の Chestek 氏、R5 は委員としての Chestek 氏）、そのうち資格表示を確認したものは無い。**
+**正しくは「委員長（当時）・委員・理事が述べた規則」であり（R1 は理事の Piana 氏、R2〜R4 は委員長在任中の Chestek 氏、R5 は委員としての Chestek 氏）、委員会の見解としての資格表示を確認したものは無い（2026-12-26: R1 と R2〜R4 は、個人の立場だと本人が書いている）。**
 
 ### 効果 2 —— **B14 の通知で確認した 3 つの特徴（我々に不利）**
 
