@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -167,6 +167,53 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 同じ署名のある書面は、VARA の放棄の形式要件（17 U.S.C. §106A(e)(1)：著者が署名した書面で、著作物とその使用を具体的に特定）にも、カリフォルニア州法 CAPA の放棄の形式要件（Civil Code §987(g)(3)：著者が署名し、明示的にその旨を定めた書面）（ただし §987(h)(1) の、実質的な物理的毀損・切断・改変・破壊なしに建物から取り外せない作品への放棄擬制を除く。Muse は leginfo.legislature.ca.gov の公式の条文で 2026-11-29 に確かめたと書くが、同じ日の我々の取得は 403 で、我々が持つのは第三者（FindLaw）の写し `rounds/2026-11-29-us-ca-civil-code-987-capa-findlaw-snapshot.txt`）にも近づく。1 つの署名が 3 つの形式要件にまとめて働く方向がある。ただし「近づく」の内訳は次のとおりで、署名が済ませるのは形式だけで、残るものがある（2026-11-30 追記・別の AI（Muse）の PR 4639 の段を 72 が写しに当てて載せた）。VARA の側では、署名は「署名した書面」という形式を満たすが、使用の特定は残る —— §106A(e)(1) は放棄が及ぶ「著作物とその使用を具体的に特定」することを求め、放棄は特定された著作物と使用にだけ及ぶ（*"the waiver shall apply only to the work and uses so identified"*・`rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt`）。一般的な放棄は使用を何も名指さないので、署名だけでは特定は済まない。CAPA の側では、署名の例文（`ADOPTING.md` が §16.1 の通知の下に置く `Signed: <name>, <date>`・本文の語ではない）は放棄を自らの語で明示しておらず、放棄の文言は通知が指し示す本文の §12.1 にある。したがって例文が §987(g)(3) の「明示的にその旨を定めた書面」に当たるかは、参照による取込みで足りるかという問題になり、カリフォルニアの判例・学説の確認は取れていない。英国の s.87(2) には *"expressly"* の要件が無く、s.87(3) が包括的な放棄（*"to works generally"*）を認めるので（`rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt`）、同じ例文でも英国の側の問題は小さい。本文は今のところ署名のある適用を勧めていない（`ACD-1.5-DRAFT.txt` §10 にその旨の項は無い）。
 
 **正直な限界**: 記録が放棄を有効にするとは限らない（Dixon 氏 2000 年の見通しはこの記録では覆らない。`jurisdictions.md` §5d）。§203 の終了権は署名では防げない。署名のある git コミットが §205(e) の「署名」に当たるか（E-SIGN 法 15 U.S.C. §7001 の射程）は確かめていない。
+
+**Q. ACD-1.4 §1.9 は「Contribution」を *any work of authorship* と定義する。機械が書き、人の著作者がいない patch は Contribution か。機械の著作を扱うと前文で言うライセンスが、機械の書いた寄与を落としているのではないか。**（2026-12-26 追加・issue 21605）
+
+> **English (ACD-1.4):**
+>
+> The words leave it open, and ACD-1.4 is the text that would be reviewed, so this comes first.
+> Section 1.9 defines a Contribution as *"any work of authorship"* submitted for inclusion in the
+> Work, and Section 2.6 makes the person who submits a Contribution a Dedicator as to it. In
+> United States law, "work of authorship" is the statute's own term ([17 U.S.C. §102(a)](https://www.law.cornell.edu/uscode/text/17/102)),
+> and a court of appeals has held that the Act requires a work to be authored in the first instance
+> by a human being ([*Thaler v. Perlmutter*](https://law.justia.com/cases/federal/appellate-courts/cadc/23-5233/23-5233-2025-03-18.html), D.C. Cir., March 18, 2025).
+>
+> - **Narrow reading.** A patch with no human author is not a "work of authorship", so submitting it
+>   makes nobody a Dedicator. The examples after "including" do not help: they are examples of works
+>   of authorship.
+> - **Wide reading.** The words name the kind of thing submitted (code, text, data) and do not ask who
+>   made it. Section 9.1 says the Work may consist *"wholly or partly of Machine-Generated Material"*,
+>   and Section 9.3 says that no permission granted here depends on which parts are. If a submitter's
+>   grant turned on whether a human wrote the patch, a permission would depend on exactly that.
+>   Section 15.1 prefers the reading that grants more, among those the words allow.
+>
+> **What is at stake.** Where no copyright subsists in the patch, there is none to license. What the
+> narrow reading loses is everything else the submitter could have given: a licence under the
+> submitter's own patent claims (Sections 8.1 and 8.4), any database right, and a copyright that
+> another country recognises. United Kingdom law, for example, defines a computer-generated work as
+> one with [*"no human author"*](rounds/2026-12-13-uk-cdpa-1988-s178-computer-generated-employment-snapshot.txt#L15) and still names an author for it. It is also unclear whether Section
+> 2.6 then asks the project to identify the patch as not covered: that duty names material *"excluded
+> from being a Contribution by Section 1.9"*, and a patch that fails the definition is not among the
+> two kinds Section 1.9 says are excluded.
+>
+> **How far it reaches.** Only material with no human author at all. The same court said that the rule
+> does not bar copyright in work made by or with the assistance of artificial intelligence, so a patch
+> that a person shaped with such a tool can still be a work of authorship; how much shaping is enough
+> is not settled. Dedications made by placing a notice (Sections 1.3 and 16.2) are not affected:
+> they speak of *"material"*.
+>
+> **What a project can do under 1.4.** Ask the submitter to place the notice of Section 16.1 on the
+> submitted file. That applies the Dedication to the file directly, without Section 1.9.
+>
+> **Later versions.** ACD-1.5 changed the definition to *"any material"* (its Section 1.11), and ACD-1.6
+> and the 1.7 draft keep that. No lawyer has read this answer.
+
+**なぜこう答えるか**: 1.5 の変更の記録は、語を *material* に替えた効果を「広げる（機械が生成した寄与）」と書いている（`ACD-1.5-CHANGELIST.md` の表の 20 番・`ACD-1.5.clause-reference.md` の 1.11）。つまり起草の側は 2026-11 に隙を見て閉じた。しかし出す版は 1.4 のままで、1.4 の側の文書（正誤表・一意の読みの表・想定問答）はどれもこの割れを書いていなかった。後の版の変更の一覧だけを見た審査者が先に見つける形なので、1.4 の答えとして先に述べる。
+
+**有利な材料**: 承認済みの Apache-2.0 の定義も同じ語で始まる（[*"any work of authorship, including the original version of the Work"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19)）。同じ隙は、広く使われる承認済みの本文にも在る。
+
+**逆側**: (1) Apache-2.0 は機械の著作を扱うとは言わない。ACD-1.4 は前文で *"machine authorship"* を 3 つの場面の 1 つに挙げるので、同じ語でも ACD の方が問われやすい。(2) §15.1 は語が許す読みの中でしか働かず、「work of authorship」を法の用語として読めば、広い読みはそもそも語が許さない。(3) 判決は米国の 1 件で、登録の拒否を争った事件である。patch や寄与の定義を扱っていない。判決と 102 条は取得の道具を通して読み、写しは `rounds/` に置いていない。(4) 開いた割れが 1 つ増えて見える。`ACD-1.6.known-limits.md` の 1.4 の割れの数には、まだ入れていない。
 
 ### §6 MACHINE LEARNING, TDM
 
