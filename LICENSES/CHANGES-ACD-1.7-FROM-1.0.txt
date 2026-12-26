@@ -86,12 +86,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       can be a Contribution, not only a "work of authorship"; so can material
       sent to a place the Dedicator does not maintain, if it offers the Work,
       and material sent for inclusion in something other than the Work that is
-      offered with a notice of the Dedication. Material sent for discussion
-      only, or marked as not a Contribution, is left out only if it is so
-      marked when it is sent, in the material or in a record published with it.
-      A mark for discussion only leaves the material out altogether; a mark
-      that it is not a Contribution leaves it out only as to the person who
-      made the mark and those on whose authority it was made.
+      offered with a notice of the Dedication. Material submitted for inclusion
+      is left out as being for discussion only, or as not a Contribution, only
+      if it is so marked when it is sent, in the material or in a record
+      published with it. A mark for discussion only leaves the material out
+      altogether; a mark that it is not a Contribution leaves it out only as to
+      the person who made the mark and those on whose authority it was made.
   14. Section 1.12 [ACD-1.0 Section 1.5, 8.1, 15.2]. Narrower for recipients. A
       registered design and a utility model are treated as patents, so they are
       licensed and covenanted by Sections 2.3 and 2.5(b), and are not
@@ -468,10 +468,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Dedication. It does not apply to Section 8, so the disclaimer and the
       limit of liability are read without it, and it does not work in favour of
       a person as a Dedicator or as someone Section 7.2 binds.
-  60. Section 9.1 [ACD-1.0 Section 15.3]. Wider for recipients. The rules
-      against reading a text against its drafter, and a grant narrowly against
-      its recipient, are set aside for the other Sections but not for Section
-      8; ACD-1.0 set them aside for the disclaimers too.
+  60. Section 9.1 [ACD-1.0 Section 15.3]. Wider for recipients. The rules that
+      read a text against its drafter, and a grant narrowly against its
+      recipient, are set aside for the other Sections but not for Section 8;
+      ACD-1.0 set them aside for the disclaimers too.
   61. Section 10.1 [ACD-1.0 Section 16.1, 16.2]. Narrower for recipients. A
       notice must name the Dedication and its version, or bear one of its
       identifiers; ACD-1.0 took "a reference to this Dedication by name" as
