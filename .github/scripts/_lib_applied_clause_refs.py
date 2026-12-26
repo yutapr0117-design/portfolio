@@ -20,7 +20,9 @@ from pathlib import Path
 APPLIED_FACES = ("LICENSE", "README.md", "REUSE.toml", "index.html", "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
                  "llms_well-known.txt", ".well-known/llms.txt", ".well-known/llms_well-known.txt",
                  # 2026-12-25 (aio-guardian が見つけた): 面の一覧に無く、1.4 の番号の「ACD-1.6 section 11.1」が 12-04 から残っていた
-                 ".well-known/aio-manifest.json")
+                 ".well-known/aio-manifest.json",
+                 # 2026-12-26 (issue 21589): CONTRIBUTING は 1.4 の「§10 … no condition」を 12-04 から残していた
+                 "CONTRIBUTING.md")
 RULE = "-" * 80
 _VER = re.compile(r"\bACD-(\d+\.\d+)(?![\d.]*\.(?:txt|md|json)\b)(?![-\w])")
 _REF = re.compile(r"(?:§\s?|\b[Ss]ections?\s+)(\d+)(?:\.(\d+))?(?:\([a-z]\))?")
