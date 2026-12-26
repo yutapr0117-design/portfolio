@@ -40,3 +40,13 @@
 ## 限り
 
 読み手は同じ会社の模型なので、同じ所を一緒に見落としうる。この問いの読みは 1 回で止める。
+
+## 後で見つかった物 —— 1.7-22 の *no covenant*（2026-12-26・Claude Duet）
+
+一覧の 1.7-22 は、モデルと出力について「1.4 には 6.4 の言明が在るだけで **約束は無かった**（*and no covenant*）」と書いていた。1.0 からの差の 24 項も同じ。3 つの字と合わない。
+
+1. **1.4 の字**: §5.1 は *"any use of the Work"* について主張しないと約束する。§1.7 は Computational Use に *"the making, distribution, and use of any model, parameter set, weight, embedding, output, or other data that results from that processing"* を入れ、§5.2 の末尾は *"even where using that material is a Computational Use of the Work"* と書く。1.4 は自分で、モデルを使うことを Work の使用に数えている。
+2. **我々の記録**: 正誤表 E67 は、§1.7 があるのでモデルの条件が *"in respect of the Work"* の義務と読める、と書いた。1.4 の §5.2 の末尾の除外は、その読みを前提に足した。想定問答も「§6.4 は §5.1 の約束をほぼ繰り返す」と答えている。
+3. **この dir の読み**: 読み手 1 は 2.5(a) の *any Result* を、1.4 の §1.7・§3.2・§6.4 を引いて *"no difference"* とした（`LIST-BLIND-READ-1-SECTIONS-1-4.md` の 2.5(a)(iii) の行）。上の突き合わせの表にも「採らなかった物」にも、この食い違いは載っていない。
+
+直した形は「1.4 の約束の語は *any use of the Work* で、§1.7 の定義を §5.1 に読み込むときだけモデルや出力そのものに届く」。向き（受け手に広い）と項の数は動かない —— 1.7 は Result を名指して、その読み込みを要らなくした。**逆側**: 直した文は、出す版 1.4 の約束がモデルに届くかが読み方で決まることを、審査者に自分から言う。また、広い読みを採れば 2.5(a) のこの部分は「変わらない」側の差で、「広い」と書くのはなお見立てである。
