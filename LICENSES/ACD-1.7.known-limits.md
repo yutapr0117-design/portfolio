@@ -8,7 +8,7 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-LEGA
 
 # ACD-1.7: known limits (draft)
 
-This list gives every gap in the ACD-1.7 draft that the drafters know of and have left as it is, with the ledger row (LH id) where each is recorded. It is not a claim that no other gaps exist. No lawyer has drafted or reviewed the licence or this list. We found no earlier submission to license-review in which the submitter attached such a list (a search of 2,837 submission messages; counted 2026-12-13); the absence of a precedent is not a rule against it.
+This list gives every gap in the ACD-1.7 draft that the drafters know of and have left as it is, with the ledger row (LH id) where each is recorded. Items 24 and 25 of Section 2 have no ledger row, because they state a choice and not a hole; item 21 there is closed, and keeps its number only so that the numbers match the ACD-1.6 list. It is not a claim that no other gaps exist. No lawyer has drafted or reviewed the licence or this list. We found no earlier submission to license-review in which the submitter attached such a list (a search of 2,837 submission messages; counted 2026-12-13); the absence of a precedent is not a rule against it.
 
 ## How Section 9.1 of the draft bears on these items
 
@@ -45,7 +45,7 @@ Five more items of Section 2 can be read two ways, by their own words (13, 16, 1
 - Item 18: on the wider reading the Dedicator gives up more, the ownership of one physical object; every copy, and what may be done with it, is the same on both. The cost falls on the Dedicator, and is a reason an adopter may hesitate.
 - Item 23: like item 11, the words are in Section 2.5(d), a promise beyond copyright and patents that no criterion asks for. The licences of Sections 2.2 and 2.3 are the same on either reading. On neither is the earlier licensee stopped from asserting the claim itself, which is also where a recipient stands under MIT and Apache-2.0.
 
-So, in our reading, none of the thirteen splits takes away a freedom the criteria ask for on either reading. Item 16 is the one a reviewer has most reason to open.
+So, in our reading, none of the thirteen splits takes away a freedom the criteria ask for on either reading. Item 16 is the one a reviewer has most reason to open. That is an answer about the ten criteria. OSI's third standard for a new licence asks something else, whether an ambiguity has a material effect on how the licence applies, and there item 19 is the harder one: for a part whose owner licensed only the Dedicator, one reading passes on a licence with the owner's conditions and the other passes on none. We leave that open.
 
 What this does not show. The minutes do not say which ambiguities the Board meant, or whether the number of splits weighed apart from what each one decides; a reviewer may count them rather than read them. The check is by criterion, not by every set of facts, and it covers only the thirteen items here (the other items of Section 2 state a limit rather than two readings, and those of Section 3 are left to the law); the errata name other splits in ACD-1.4, which is the version now prepared for submission; those are checked in the next part. Other side: CAL was approved in 2020 with terms its own rationale called ambiguous, after discussion on the list and after the two terms it had been asked about as undefined were defined (`review-readings-11.md` §1.575); ACD's post of 2026-08-26 has drawn no reply in the archive, and the owner's ACD-1.1 post of 2026-09-17 was rejected in moderation (#215, B14).
 
