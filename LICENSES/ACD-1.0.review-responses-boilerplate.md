@@ -50,12 +50,50 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **Q. §15.3（1.0 の §15.7）で準拠法を定めないのは欠陥では。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> A choice-of-law clause in a unilateral grant that takes effect without
-> acceptance (Section 2.3) would be asserting a term the recipient never agreed
-> to, and would invite the argument that acceptance was needed after all.
-> Section 15.3 specifies no governing law and no forum. The ACD-1.4 text ends there. Determining the applicable law for a particular issue requires a separate analysis. (ACD-1.0's §15.7 said it was "intended to operate under the law of each jurisdiction in which the Work is used, according to that law"; ACD-1.4 keeps only the statement that it specifies no governing law and no forum.) Section 15.2 describes how the text treats a provision held invalid or unenforceable in a jurisdiction.
+> It is a choice, and it has a cost. Section 15.3 says that this Dedication "specifies no
+> governing law and no forum".
+>
+> The Board has stated a view on such clauses. Announcing the approval of the Open Logistics
+> License 1.3 in March 2023, Pamela Chestek, then chair of the License Committee, wrote that it
+> "does not believe that choice of law provisions are necessary or advisable in open source
+> licenses". That is a comment on drafting, not a requirement. Licences that do choose have been
+> approved: MPL-2.0 points to the defendant's place, EUPL-1.2 and OSL-3.0 to the licensor's. Of
+> 56 approved texts we compared, 37 name neither a law nor a court, among them Apache-2.0,
+> EPL-2.0, and the GPL family.
+>
+> Our own reason is that anyone, anywhere, may apply this text (Section 16.3). A fixed country
+> would be foreign to most of them, and a clause tied to the Dedicator's place would make the
+> recipient find out where that is, which the notice in Section 16.1 does not ask the Dedicator
+> to state.
+>
+> The cost falls on both sides. Neither can tell from the text which law will decide whether
+> the Dedication was validly made or can be withdrawn, and a Work with several Dedicators may
+> come under several laws. The same chair had put the Dedicator's side of it on `license-review`
+> in December 2022: without such a clause, "doesn't the private individual licensor end up not
+> knowing under what country's laws they might be sued?" That can be said of anyone who applies
+> this text as an individual. (In February 2025 the same chair wrote that defining jurisdiction
+> "only causes more problems that it solves". Each remark was about another licence.)
+>
+> The text lowers that cost and does not remove it. You need not determine whether the surrender,
+> either patent licence, or the moral-rights waiver works in a given country (Sections 4.4, 8.6,
+> and 12.2), and a provision held invalid in one is to be reformed or severed there only (Section
+> 15.2). None of that says which law a court will apply. No lawyer has checked this answer.
+
+**なぜこう答えるか（2026-12-26 に書き直した・issue 21644）**: 旧い答えの理由は「受諾を要しない一方的な許しに準拠法を課すと、受け手が同意していない条項を主張することになり、受諾が必要だったという議論を招く」の 1 つだけだった。**この理由は自分の本文に返ってくる** —— §13・§14 の免責、§15.1 の読みの規則、§15.4 の英語の正文も、受け手が同意していない条項である。同じ理由なら、それらも置けない。審査者が最初に返せる所なので、答えの理由から外した。代わりに、手元の記録に在ったのにこの答えが引いていなかったものを置いた。
+
+- **理事会の付言**: [Open Logistics License 1.3 の承認の告知](rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt#L326-L326)（`against-2.md` #254・`review-outcomes.md` §1.116）。
+- **委員の側の同じ向きの文**: McCoy Smith 氏 2022-04-15 *"current practice is to disfavor licenses with choice of law clauses"*（[原文](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L278-L279)）、Chestek 氏 2025-02-14（[原文](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L27-L33)）。
+- **承認済みの本文の数え**: 56 本のうち 37 本が準拠法も裁判地も選ばない（[2026-12-09 の写しと数え](rounds/2026-12-09-approved-licences-governing-law-and-forum-spdx-snapshot.txt#L74-L74)）。
+
+**逆側**:
+1. 理事会の付言は好みで、選ばないことを承認の理由にした文ではない。選ぶ条は OSD 違反ではないとしてきた、という回顧も在る（Berkus 氏 2025-05-15・`review-readings-7.md` §1.497）。
+2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通で、多くの場面では *"not really that big a deal"* とも書いた。答えは反論せず、費用として認めた。
+3. 欧州連合の契約の側では Rome I 4 条 2 項が献呈者の常居所を指す読みが在る（`QUESTIONS-FOR-COUNSEL.md` 7・未回答）。「どの法か全く分からない」とまでは言えないので、答えは *from the text* と限った。
+4. 56 本は承認済みの全部ではなく、選ばない理由も数えからは分からない。
+
+**引く版**: 答えは出す版 ACD-1.4 の番号で書いた。適用中の ACD-1.6 と 1.7 草案では §9.3 で、語は *"specifies neither governing law nor forum"*（1.7 草案）。1.0 の §15.7 に在った *"intended to operate under the law of each jurisdiction in which the Work is used"* は 1.4 で外れている（`against.md` #23）。
 
 **Q. §16.4 は本文の改変を禁じている。ライセンス文書自体が自由でないのは矛盾では。**
 
