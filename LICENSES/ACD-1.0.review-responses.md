@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -562,7 +562,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 | 想定される指摘 | 短答（英文で述べる要点） |
 |---|---|
-| GPL 互換か | ACD-1.0 §4.5 は Work の改変物・集合物を別の条件で配ることを許し、受領者に ACD の通知維持などを求めないので、ACD が対象にする素材を GPL の下へ取り込む方向を妨げる条件は見当たらない。ただし、特定の結合物については GPL の版、第三者の素材と権利、Work とライセンス本文（§16）の区別を確認する。全面的な互換性の法的評価を済ませたとは述べない |
+| GPL 互換か | 我々の読みでは、ACD-1.4 の素材を GPL のプログラムへ取り込む向きを妨げる条件は無い（§10.1・§4.5）。自分の ACD の素材を自分の GPL のプログラムに入れて配る Dedicator だけは、§4.5 の末文と §5.2(b) の約束がその素材に残る。FSF に見てもらったことは無い。英文は表の下の「GPL と両立するか」 |
 | 誰が steward か | Steward は本文を名称と識別子つきで最初に公表した者、またはその地位の最後の有効な譲受人（1.4 §16.5）。本リポジトリでは **Dedicator（適用者）本人と同一人**だが、他者が自分のプロジェクトに適用しても、その適用者がライセンス本文の Steward になるわけではない。1.0 の本文に Steward の語は無い。テキストを書いたのは AI だが、適用し・提出し・責任を負うのは人間である。1.0 のテキストは動かない ——**担保しているのは 1 つではない**: 識別子が 1 つの固定テキストを指し続けるのは §16.4 の目的条項、我々が改訂しないのは `FROZEN.md` と **Check 453** の sha256 pin（**条文の効果ではない**）。改訂は 1.1 以降の別バージョンとして行う。1.0 の §16.4 は**後継識別子を名指ししていない**ため、1.0 の文言上は守られていない（**E14**・1.1 で閉じた）。出す版 1.4 の §16.4 は `ACD-` に数字が続く識別子の全部に及び、その名の新しい版を出せるのは Steward だけである。役が譲渡されないまま Steward が居なくなったときに誰が出せるかは、本文が決めていない（B12・分冊 meta の Q12） |
 | どのカテゴリでの承認を求めるか | カテゴリの割当は委員会の判断に委ねる。特定のカテゴリを主張しない |
 | 機械可読記述子（JSON）の位置づけ | 非規範。本文が唯一の権威。記述子が本文と食い違えば本文が勝つ。CI（Check 451）は参照先の実在・通知や状態値の同期など、実装が列挙した性質を検査する。記述子のすべての意味の食い違いを検出するわけではなく、各記述が引用条項に支えられるかは読解が要る（`submission-reference.md` §4c・2026-11-30 訂正） |
@@ -572,6 +572,50 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 | スペインでは「将来の利用態様」まで許諾が及ぶか | 及ぶとは限らない。TRLPI Art. 43(5) は *« La transmisión de los derechos de explotación no alcanza a las modalidades de utilización o medios de difusión inexistentes o desconocidos al tiempo de la cesión. »* と定める（別の AI（Muse・PR 6667 の作者）が書き、採掘（7ffc）が 2026-12-02 に BOE の統合本文（最終改訂 2022-03-30）で逐語一致を確かめた。写しは rounds/ に無い）。ACD §4.2 型の「媒体と手段を問わず・将来の手段まで」という文言も、スペインではこの条の限定を受けうる。学説では Xalabarder（2006）がこの条を Creative Commons の公衆ライセンスに直接当てはめ、許諾時に知られていた利用態様のみが含まれるとする（Raquel Xalabarder Plantada「Las licencias Creative Commons: ¿una alternativa al copyright?」UOC Papers nº 2・2006 年 3 月・https://www.uoc.edu/uocpapers/2/dt/esp/xalabarder.pdf —— 採掘が 2026-12-02 に PDF から該当の文を確かめた。学術論文 1 件で、その後の追随は未確認）。条文の *« transmisión / cesión »* が非独占の公衆ライセンスに当たるか自体は条文だけでは決まらず、未解決として残す |
 | 撤回する用意はあるか | ある。Q1 の最後の一文がその表明である |
 | 前文の「献呈は特許を明示に留保するか沈黙する」には反例がある（errata E88・2026-11-23） | 認めて errata を指す。英文の要点: *"The preamble's first paragraph is about the legal tools in common use, as its second sentence says. Lifted out of that paragraph, the sentence about dedications is untrue: a modified CC0 that addresses patents was mentioned on license-discuss in 2013, and ACD is itself a dedication that grants a patent licence. Errata E88 records this. The preamble is not operative (Sections 1 to 16 are, and nothing in the preamble qualifies them), so nothing anyone may do turns on it."* 直さない理由（1 文だけを限ると、限っていない隣の文が全称に見える）は errata の E88 の行に在る。同じ段落の「許容型は学習について沈黙する」は、承認済みの 141 本については `ACD-1.0.dig-2026-09.md` §1.95 の表（機械学習・学習の語が 141 本で 0 件・2026-11-30 に [`gap-measurements.md` §1.97](ACD-1.0.gap-measurements.md) から直した —— あちらは義務の語の全数を数えた節）が支える（合議の議題 1・d7 の条件） |
+
+#### GPL と両立するか（2026-12-26 追加・出す版 ACD-1.4）
+
+> **English (ACD-1.4):**
+>
+> **In our reading, code under ACD-1.4 can go into a program under GPL-2.0 or GPL-3.0. The FSF, which
+> decides what its own list says, has not been asked, and no lawyer has checked this.**
+>
+> Brian Behlendorf gave the test on `license-discuss` in 2003: the licences that fit are
+> [*"those whose terms and requirements are a"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L56)
+> [*"subset of those of the GPL"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L57).
+> ACD-1.4 asks nothing of a recipient (Sections 10.1 and 10.2), so the set to compare is empty. Two
+> clauses that have caused trouble elsewhere do not cause it here. Section 11.1 withholds trademark
+> rights but forbids nothing; the same message says that a licence which only reminds people of that
+> [*"wouldn't be an additional restriction"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L36).
+> And the patent licence does not end when the recipient sues (Section 8.2). Section 4.5 then lets the
+> recipient distribute a combined program on the GPL's terms.
+>
+> **The one person who has to look twice is a Dedicator who puts their own ACD material into their own
+> GPL program.** Section 5.2(b) is a promise not to impose, by contract or other collateral means, an
+> obligation in respect of the Work, and the last sentence of Section 4.5 keeps that promise in force when
+> the Dedicator distributes the material again. GPL-3.0 asks that the whole program be licensed under it
+> (Section 5(c)). Two sentences of GPL-3.0 let both stand. Section 5(c) ends by saying that it
+> [*"does not"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L258)
+> [*"invalidate such permission if you have separately received it"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L259),
+> and Section 7 lets the person who adds material
+> [*"place"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L388)
+> [*"additional permissions on material, added by you to a covered work"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L389).
+> So the program is offered under the GPL, and the ACD part stays available under ACD-1.4 as well. Whether
+> a bare GPL notice over the whole program would break the promise is not settled by the text: offering the
+> GPL beside a permission that everyone already holds need not impose anything, but a notice that says the
+> GPL is the only licence for that part reads as if it did. The safe course is to say in the program that
+> the part is also under ACD-1.4. Either way the recipient loses nothing (Sections 2.2 and 4.6).
+>
+> GPL-2.0 has the same rule against further restrictions (its Section 6) but neither of those two
+> sentences. The result for a recipient is the same, because ACD-1.4 adds no restriction; the Dedicator
+> has only the plain statement above to rely on.
+>
+> The other direction does not work. GPL code does not become free of the GPL by being placed in a work
+> under ACD-1.4 (Section 2.7).
+
+**2026-12-26 に書いた（issue 21619）**: 旧い短答は ACD-1.0 の §4.5 を引き、「妨げる条件は見当たらない」で止まっていた。1.4 の §4.5 には 1.0 に無い末文（Dedicator である素材に §5 が禁じることを課せない）が在り、自分の素材を自分の GPL のプログラムに入れる人には、旧い答えが足りない。
+**根拠**: 両立は審査で実際に問われてきた。BSD-2-Clause-Patent は、特許の許諾を明示しながら GPL-2.0 と両立する寛容型が要ることを提出の理由にして承認された（[提出の文](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L595)・`against-2.md` #235）。ACD が埋めると言う隙もその隣に在るので、両立しなければ隙の主張も弱くなる。GPL-3.0 の本文は、2007-06-29 に `license-discuss` へ提出された写しに当てた（5 条と 7 条は、別に持つ GPL-3.0 の配布物と空白を除いて一致した）。
+**逆側**: (1) 両立を判断するのは FSF だ、というのがリストでの見方で、John Cowan 氏は BSD-2-Clause-Patent の審査で、両立が目的のライセンスなら OSI が承認の前に FSF に尋ねるのが筋だと書いた（[*"the FSF is considered the judge of that"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L675)）。Carlo Piana 氏は翌日に、FSF の判断も意見の 1 つで確立した事実ではないと返している（[*"FSF's is an opinion rather"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L681)）。ACD は両立を目的に掲げないが、我々は尋ねていない。FSF の一覧は、通知を外せる 0BSD を GPL と両立すると書く一方で、自分の作品には勧めないとも書いていて、ACD も同じ性質を持つ（`against-2.md` #328）。(2) Behlendorf 氏の試験は 2003 年の 1 人の言い方で、本人が法律家でないと断っている。(3) Dedicator の側の割れを自分から見せる。見せずに「両立する」とだけ言うと、§4.5 の末文を読んだ人に、答えが本文と合わないと指される。(4) ACD-1.5 以後の本文も、同じ約束を 5.1 と 4.3 の末文に持つので、版を替えてもこの割れは残る。
 
 ---
 
