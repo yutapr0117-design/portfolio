@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **480** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **481** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -96,6 +96,7 @@ Filename links open the referenced document; the section, question and register 
 | Can the Dedicator also distribute the same Work under the GPL or a commercial licence? | **Yes, but those terms do not narrow this Dedication.** §4.5's last sentence, §2.2 (nothing in this Dedication permits the Dedicator to impose a further term on a copy of the Work that has been made available) and §5.2(b) (a covenant against collateral terms, except under trademark rights or rights in a name and for a payment You agreed to make *"for providing a copy or for a service that is not permission to use the Work"*) together leave the Dedicator's own terms binding, apart from those exceptions, only material other than the Work, and the use of a service through which the Dedicator runs the Work for others without providing a copy (§1.3; §5.2's last sentences). [`faq.md`](FAQ.md) A30 / [`against.md`](ACD-1.0.against-2.md) #279 |
 | What about sui generis database rights? | §7, in the Database Directive's own vocabulary: §7.1 makes a sui generis database right, to the extent it subsists in the Work, a Covered Right, and §7.2 permits extraction and re-utilisation *"repeatedly and systematically, without limit and without condition"*, so far as the Dedicator's Covered Rights are concerned (§2.7) — a third party's rights in an item stored in the database are separate. ACD-1.5, which this repository applied from 2026-12-04 to 2026-12-25, has no separate database section: its Section 1.6 names sui generis database rights among the Covered Rights and its Section 2.2 licenses extracting and re-utilising them, but no words in it correspond to 1.4 §7.2's *"repeatedly and systematically, without limit and without condition"* (errata E105) (ACD-1.6, applied here since 2026-12-25, rewrote the clauses named in this sentence; [`CHANGES-ACD-1.6-FROM-1.5.txt`](CHANGES-ACD-1.6-FROM-1.5.txt) lists what changed in effect). [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md), the rows for 7.1 and 7.2 |
 | Does it reach models, weights and outputs? | Yes, so far as they result from Computational Use of the Work, on two footings: §6.4 for claims under this Dedication or the Dedicator's Covered Rights, to the fullest extent the law permits and without deciding whether a right subsists in an output; §8.4 for patents, where the infringing feature results, in whole or in part, from the content of the Work and the claim is one the Dedicator owns or controls (§8.5). [`comparison.md`](ACD-1.0.comparison.md) §1.5 |
+| Is it a problem to put software, models and data into one definition? (asked by the committee's chair of another licence, 2026-09-07) | **ACD-1.4 does it (§1.3).** With no termination clause (§10.4), a dispute about one file ends nothing for the others. What remains is telling which files are in the Work: a single notice may not say, and §2.6's promise to mark what is outside does not reach a library the Dedicator copied in itself. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on one definition |
 | Does it carve out distillation? | **No — and neither does ModelGo now**: its December 2025 resubmission excludes Output-distilled models from Derivative Materials, which is a definition, not a prohibition; §1.7 names distillation in Computational Use, bounded by §§2.7 and 8.4. [`comparison.md`](ACD-1.0.comparison.md) §1.5 (3); [the resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html) |
 ## Jurisdictions and effect
 
