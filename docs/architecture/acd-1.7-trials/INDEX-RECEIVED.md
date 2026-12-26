@@ -339,7 +339,9 @@ merge されなかったことは、採られなかったことを意味しな�
 | :-- | :-- | --: | :-- |
 | ACD17-I2K・PXW17・FV17 | OpenAI Codex | 6,000 | main に在る（`packs-1225/`・部品と作り直す道具） |
 | K17・QC17・CLX17・RDX17・GM17・F17・RDX17B・DELTA17・CL17・FACT17・EVT17・XR17・TRACE17 | OpenAI Codex | 27,480 | main に在る（`packs-1225-2/`・圧縮した元の文書と、5 人の読みの記録） |
-| RX17・LINK17（2 つ）・LIM17・BOUND17・SWITCH17・LENS17・CL17（2 つ目） | OpenAI Codex | 17,537 | 12:00 UTC の前に届いた。同梱の道具は機械層が全部読んでから回し、自己検査はどれも OK。RX17 と LINK17（2 つ）の、直しを名指す組は採掘が読み、当たった直しを本文とドシエが当てている。ほかの組は 5 人で分けて読んでいる途中。main にはまだ無い |
+| RX17・LINK17（2 つ・後の物は `LINK17B`）・LIM17・BOUND17・SWITCH17・LENS17・CL17（2 つ目・`CL17B`） | OpenAI Codex | 17,537 | 12-25 の 12:00 UTC の前に届いた。`packs-1226/` に受けた（圧縮した元の文書と、5 人の読みの記録 `READINGS-A.md`）。同梱の道具は機械層が全部読んでから回し、自己検査はどれも OK |
+| EQ17・BND17・EDGE17・PIPE17・ORDER17・FIT17・TRACE17（2 つ目・`TRACE17B`）・REF17 | OpenAI Codex | 16,821 | 12-26 に届いた（締めの後）。`packs-1226/` に受けた（`READINGS-B.md`） |
+| PIV17・D10R17・QUOTE17・AUD17・ORIGIN17・EVID17・PATH17・CITE17 | OpenAI Codex | 16,831 | 12-26 に届いた（締めの後）。`packs-1226/` に受けた（`READINGS-C.md`） |
 | DV17（`ACD17-DV17-2040.zip`） | OpenAI Codex | 2,040 | **受けた物に数えない**（議題 185）。`~/Downloads` に在ったが、オーナーから渡されたという言葉が無い。ドシエと採掘が読み、一覧 1.7-30 の落ちを見つけたのはこの zip である（直した） |
 
-  16 系列（33,480 組・100,440 file）は、書き出した file を届いた zip と 1 つずつ byte で比べ、違い 0 だった。同じ照らしを CI が毎回回す（Check 489 の表の `rebuild_packs.py` と `extract_packs.py`）。
+  16 系列（33,480 組・100,440 file）は、書き出した file を届いた zip と 1 つずつ byte で比べ、違い 0 だった。同じ照らしを CI が毎回回す（Check 489 の表の `rebuild_packs.py` と `extract_packs.py`）。 `packs-1226/` の 24 系列（51,189 組・153,655 file）も、2026-12-26 に届いた zip を直に読んで 1 つずつ byte で比べ、違い 0 だった。
