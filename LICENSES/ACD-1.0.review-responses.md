@@ -290,7 +290,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > and does not ask for source. The same member
 > [commented on that text clause by clause](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt)
 > in January 2020 without raising this, and the Board approved it the next month. Silence is not agreement,
-> we hold one of the five messages of that thread, and he may class Mulan with the BSD licences, which he
+> though none of the 27 messages of that review raises the point, and he may class Mulan with the BSD licences, which he
 > sets aside because they speak of redistribution and not of the licensed work itself; it would then answer
 > for Section 4.2 and not for the definition in Section 1.3. Mulan has no counterpart to Section 10.2 either
 > (against #355 (viii)). Later in 2020 the same member
