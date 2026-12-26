@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REASONS-1.0-TO-1.4.md
 audience: reviewers, legal, ai, human
-last-updated: 2026-12-03
+last-updated: 2026-12-26
 canonical-ref: LICENSES/REDLINE-1.0-TO-1.4.txt (the word differences) / LICENSES/ACD-1.1-CHANGELIST.md to LICENSES/ACD-1.4-CHANGELIST.md (the change lists and their reasons) / LICENSES/ACD-1.0.errata.md and LICENSES/ACD-1.0.errata-2.md (the defects) / LICENSES/ACD-1.0.txt and LICENSES/ACD-1.4.txt (the two texts, which govern)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/REDLINE-1.0-TO-1.4.txt (the word differences) / LICENSES
 
 > **What this is.** A reference sheet for reading ACD-1.4 against ACD-1.0. It is not a message, a submission or a statement by the steward; any message that points to it is written by the owner in their own words (`REVISION-PROTOCOL.md`, gate 0). **It copies and adds no new claim.** The changed words are quoted from [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), and a difference in words is not a difference in legal effect. Each change is quoted from the change list of the version that made it (ACD-1.1, 1.2, 1.3 or 1.4), numbered as in that list: "1.4#17" is the seventeenth entry of the ACD-1.4 list. Each reason is quoted from the entry itself, from the ACD-1.4 list as it stood before its reasons were removed on 2026-11-16, or from the errata. Where the only record of a reason is in Japanese, it is translated and marked as a translation. The two texts govern; where this sheet and a text differ, the text is right.
 
-ACD-1.0 is the starting point because it is the version posted to `license-discuss` (2026-08-26); no version has been approved. ACD-1.1, 1.2 and 1.3 were frozen on the way and were never posted, so their lists appear here only as the record of why a change was made. Section 1 goes clause by clause; section 2 gives every change-list entry once, with its reason; section 3 lists the changes that a reader of the differences alone may take as narrowing the Dedication or adding a condition, with the note the record gives for each.
+ACD-1.0 is the starting point because it is the version posted to `license-discuss` (2026-08-26); no version has been approved. ACD-1.1, 1.2 and 1.3 were frozen on the way and were never posted, so their lists appear here only as the record of why a change was made. Section 1 goes clause by clause; section 2 gives every change-list entry once, with its reason; section 3 lists the changes that a reader of the differences alone may take as narrowing the Dedication or adding a condition, with the note the record gives for each; section 4 (added 2026-12-26) says which of the changes made a known defect of ACD-1.4 worse.
 
 ## 1. Clause by clause
 
@@ -834,6 +834,25 @@ Translated from the Japanese table in `SUBMISSION-MATERIALS.md` §0d, which reco
 | Sentences giving reasons or explanations were removed (Sections 2.8, 8.4, 8.6, 11.4 and 12.4; 240 words fewer) | The clauses now do less | The operative sentences remain; only the reasons were removed. Pamela Chestek wrote of explanatory sentences in a licence, *"I question whether they belong in the agreement at all."*, and also suggested numbering any explanation that is needed so that it can be pointed to in discussion; she did not recommend only deleting them (register entry #295). |
 | Section 8.1 says *"derived from"*; Sections 8.4 and 6.4 say *"resulting from"* | Section 8.1 was narrowed by the different word | The difference follows the different objects of the two grants (Section 8.1: the Work and what is derived from it; Section 8.4: what results from Computational Use), and is intended. Section 8.4 is *"a grant in its own right"*. |
 | *"apply"* was removed from Section 5.2(a) | The Dedicator may now apply DRM | Applying a technological measure is permitted, but the Dedicator asserts no right in respect of it and turns no anti-circumvention law against You (errata E82). To the fullest extent the law permits, the Dedicator authorises circumvention of a measure applied by or on behalf of the Dedicator, in a use this Dedication permits or purports to permit, and waives the power to forbid it (the form of the second paragraph of GPL-3.0 Section 3). |
+
+## 4. Did any of the changes make the text worse?
+
+**Yes, in four places that we know of. The other defects that the errata record as remaining in ACD-1.4 were already in ACD-1.0.** A reviewer has reason to ask: of another submission, revised after two criticisms, Pamela Chestek wrote on `license-review` on 2026-02-23 that [*"in fact the changes have made it much worse"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-3of5.txt#L300-L301). This section is compiled from the [errata](ACD-1.0.errata.md) (rows from E59 on are in [`ACD-1.0.errata-2.md`](ACD-1.0.errata-2.md)), which record the point row by row. ACD-1.4 is frozen, so none of these can be corrected in it.
+
+| Errata | What ACD-1.0 already had | What a change added to it | Changes |
+| :-- | :-- | :-- | :-- |
+| E87 (Section 5.2(b)) | The promise not to impose obligations by site terms or other means had no exception for a term against false claims of endorsement, so a project with such a term breaks the promise. | ACD-1.4 gave Sections 5.1 and 5.2(d) an exception for false statements and did not give Section 5.2(b) one. Before, Sections 5.1 and 5.2(b) agreed on this; now they differ, and a reader can take the difference as meant. | [1.4#15](#v14-15) |
+| E91 (Sections 8.1, 8.4 and 8.5) | The patent licence reaches claims *"owned or controlled"* by the Dedicator, with neither word defined. | ACD-1.4 defined *controlled* by what the Dedicator can license without breaking another agreement, and left *owned* as it was. A claim the Dedicator owns is therefore licensed even where another agreement forbids it, and now by plain contrast. | [1.4#29](#v14-29) |
+| E94 (Sections 4.2, 4.5 and 8.1) | Different words for a changed work: *derivative*, *collection*, *adaptation*. Whether each is an *adaptation* that may be passed on is not said. | Section 8.1 said *"any derivative of the Work"* and now says *"anything derived from it"*, which is a further form of words. The change closed other defects (E40, E41, E64). | [1.4#27](#v14-27) |
+| E97 (Section 4.5) | *"Nothing here limits what those terms may be"* can be read as speaking of the whole Dedication, against Sections 5.2(b) and 16.4. | ACD-1.4 added a last sentence that does limit those terms where the distributor is also a Dedicator, so the second sentence and the last now conflict, on that reading, inside one clause. | [1.4#74](#v14-74) |
+
+**What that means for a recipient.** In our reading, not a lawyer's, the wording the four rows point at costs a recipient nothing that ACD-1.0 gave: E87 is a promise the Dedicator may break without noticing, E91 leaves the recipient with more, and in E94 and E97 the grant of Section 4.1 covers *"all Covered Rights in the Work for any purpose whatsoever"* whichever way the words are read. One of the four changes does narrow something else: the definition in 1.4#29 leaves out a claim that the Dedicator does not own and could license only by paying someone or breaking an agreement, which the undefined *controlled* of ACD-1.0 could be read to reach (errata E39). The ACD-1.7 draft, which is not frozen, closes E87, E91 and E97 in its words (Sections 5.4(b), 1.7 with 2.3, and 4.3) and leaves E94 as it is by a recorded decision.
+
+**One defect was made smaller and not removed.** E90 (Section 16.2: whether passing on someone else's notice applies the Dedication to one's own material) was narrowed by [1.4#91](#v14-91), and part of it is left.
+
+**Already in ACD-1.0, and not recorded as made worse by a change:** E88 (Preamble), E89, E95, E106 and E112 (Section 8.1), E92 (Moral Rights of performers), E93 and E108 (*"holds or may hold"*; [1.3#2](#v13-2) put Moral Rights and patent claims under the same words), E96 and E107 (Section 3.2). E6 (how far Section 8.4 reaches) is an open question of breadth rather than a defect of wording; its row records how the reach moved from version to version.
+
+**Other side.** (1) That a defect is as old as ACD-1.0 is no credit to ACD-1.4: ten of them went through four revisions unseen, and were recorded only after ACD-1.4 was frozen or on the day it was. (2) The four are those the errata record. A change may have made something worse that nobody has noticed. (3) Nobody outside this project has checked this sorting, and no lawyer has.
 
 ## This sheet does not establish
 
