@@ -2,13 +2,13 @@
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
 clause-numbers: ACD-1.4
-last-updated: 2026-12-23
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
 
 # ACD-1.4 — worked examples (hypothetical)
 
-These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names.
+These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, after that check.
 
 The facts are invented. These are examples of reading the text, not legal advice, and they do not decide how a court in any jurisdiction would apply it. Where an example and the text differ, the text governs.
 
@@ -239,6 +239,14 @@ ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§6.1](ACD-1.4.txt#L333) · [§15.5](ACD-
 A vendor publishes benchmark results that identify the upstream library and its author. Section 11.2 addresses truthful statements about origin even though §11.1 grants no trademark right. Check the factual attribution and any separate use of logos in marketing. A truthful source credit does not establish that the author endorses the vendor or its performance figures.
 
 ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](ACD-1.4.txt#L511).
+
+### A patch written by an AI agent with no human author
+
+A contributor lets a coding agent write a patch and submits it, unedited, to a project offered with an ACD-1.4 notice. The contributor also owns a patent that the patch practises. Section 2.6 makes the person who submits a Contribution a Dedicator as to it, but §1.9 defines a Contribution as a “work of authorship”. In a jurisdiction where that term requires a human author, one reading leaves the patch outside the definition, and with it the contributor’s patent licence. The other reading takes the words to name the kind of material submitted; §9.3 supports it, because no permission is to depend on which parts of the Work are Machine-Generated Material. The text does not settle which reading prevails.
+
+Change one fact: the maintainer asks the contributor to place the notice of §16.1 on the submitted file before it is merged. The contributor then applies the Dedication to the file directly under §16.2, and §1.3 speaks of “material”, not of a work of authorship. Keep the notice, and who placed it, with the record of the submission.
+
+ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168) · [§9.3](ACD-1.4.txt#L458) · [§1.3](ACD-1.4.txt#L79) · [§16.2](ACD-1.4.txt#L648) · [§8.1](ACD-1.4.txt#L388).
 
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
 
