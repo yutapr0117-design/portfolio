@@ -22,66 +22,56 @@ own: I do not wish to speculate on the moderators' intentions
 own: so I will change my approach
 own: No. The objective is to obtain approval for the license.
 own: I then told the AI that I wanted my own license to aim for external approval … I did not begin by writing a detailed legal specification myself … I gave the goal, and the AI generated and developed the license
+# 我々の文（REVIEWERS.md の "The new language" の節の見出しと右の列・CHANGES-ACD-1.6-FROM-1.0.txt の項 8）。
+#   SUBMISSION-MATERIALS-DEVICES.md の「"The new language" の 3 行」の節が 1.6 草案への当て直しのために引く（2026-12-22・issue 10493）
+own: The new language, next to the nearest approved text
+own: Nothing, in this sentence alone — 0BSD is as unconditional
+own: ACD-1.4 uses the Directive's own verbs
+own: Narrower in express words for recipients; the effect is likely kept.
+# 我々の文（ACD-1.6-CHANGELIST-APPENDIX.md の変更の一覧の項 1.6-60・1.6-71・1.6-91）。REVIEWERS.md の "Full change records" が、本文と合わせて読む項として引く（2026-12-25・issue 21302）
+own: The same in effect; narrower for recipients as to what an heir held of its own
+own: the same in effect
+own: Wider for recipients
 00898c14a8c2c6ce
 00e8b712edfce2ad
 04efc2752ac5eaf4
-04f3000ccdbdac01
 06cb3a4e2d6ed5f6
 096e59bd50260ddc
 0a5f27868b8ecec1
-0af6dca727d5f11e
 0c20acd80b821447
-0d956e2cb64db2f9
 0fab69c8b986707c
 1075f6e6da2d2918
 119fec607d0ec43c
 13af2635356cbe49
 13dc2f5c52a4365c
-14255878831d8a45
 14eb5cd539db0c17
-15e3787d3b972d79
 16af6e0080d9f959
 188803e8da77c78a
 198d673b893ab45f
 1a05630d56776e65
 1cdb45696ab4636c
-1e86d3a0b7c57c66
-1f6a2c3187d0ece6
-200606bf21cf8ed7
 20920cc990a13ed4
 20a516041332a2aa
 23bfa6b949340119
 244d40b2004c6164
 24dc16126788c4f4
 24eaf7779d5a7035
-25a5005ed8c505b5
 26380b60baa74043
 26d09cfc1814c276
 283c78d1ae7d0755
 285be55452eb8c7e
-28cde6973a44a632
 2a6c4a338fa630da
 2af955f11785700b
 2e13ad133125fc22
-2fb1a44d819724f7
-303d43a5b432491e
-30deaea2ad0091f7
 3250c2ba6c0171a2
 333dbb4f094b5972
 33479b023b355f9b
-33c2ce5f4007db4a
 346c038a1f83875c
-3545c8b194b7b061
 357a3332d1bc8263
-3607d204bd3297b3
 39024224fbc4010a
-3b7e467d425dd68c
-3bd2a06b676508e9
 3c5b2e6110781584
 3cb7a86f78e52c05
 3d7a03bf57ba33d6
-3e80f966c9c3e6a4
-3f1a2b8c953e5d6c
 40e2b3f635072ea2
 42ea2fe5a5545f42
 434678c214a3b91a
@@ -98,8 +88,6 @@ own: I then told the AI that I wanted my own license to aim for external approva
 4ee878c1f181bdaa
 4fc0d393a165bd77
 527f3056cfbd21c6
-52fa2db629a642a5
-53062d6f0f9b7e70
 5466cf57873eacba
 5479ee6604ae9abe
 567c69eed04a2784
@@ -112,79 +100,52 @@ own: I then told the AI that I wanted my own license to aim for external approva
 5c431c29a696dd1f
 5e2c61717ccf8a53
 6070057edd699722
-60ce7c94181d0932
 6113a9354328d8a7
-61aadba845991278
 623697fe9902fb09
 62af4cceaca1c800
 62c029b4ff03b8eb
 671ef9774d1f83c9
 6726d4288467b01c
 69dbaf30d5b60890
-6e53cf5191f381e1
 6f9cf3caee75ecc9
 7166dccef782367e
 746f3eefb8f8f8ab
 75c030f5b932cd99
 76152704995dcaea
-77e58d90883b1da6
 77e858343e385cde
-79abf9da03a22e59
 7a3a2a6130ca94ec
 7af6dff52effe6bb
-7dcaf996dfe47678
 7f76630065d2a35f
-803d560270f92655
 81440fcc206780e0
+8144cebe3c17c49d
 82140b14174d803b
-84710b9b1eb6c5f6
 8572f36337139c9d
-87abc805128382a1
 88d10e7a0121107b
 8941135bedd1c0a6
 8cb5f84693df4ef1
-8cf77cf51472758c
-8d6ba0fc68661b01
 8defb9b640b5a68c
 8df383f209c7c5d9
 910a76bad2c7212b
-919965555c4a9a8a
-948f150590c529e2
 951dc6ac5b172b46
-954d8990a53fe090
-9895d84b34468237
 9992429e9cc16207
 9ab70910fd6c69bf
-9acc16ad0809bb67
-9b1cdc334b665925
-9e8503e5b35b1f54
 9f442d23c900f1ef
 a05f5044e5941e6e
-a073ed0f12a8df68
 a0ca0778d32499d0
 a1007246ca39c3e1
 a30c1a55fef53ed1
 a383133f9cc2b519
-a463e676a2c7a3b2
 a4d298db33539f1e
 a9eca2b65e442769
-aa5d2f3b2fa47879
 ad750ef55066f9ed
-b2e753d29703da98
-b528acefa9a33923
 b60c7d855de7ecb5
 b69511c8558edda6
 b6dce1bc1dc3c57a
 b71a2eba1d852f22
 b8e4bf3f9f0b696b
 bbf19294663f7244
-bc4c654450bd0921
 bd5c71028b546a3d
 bddfb26d232f3ed9
-bdfc1f437df3f80b
-be958d350d7e0574
-c01080ddea031a85
-c02b918b9b57af30
 c08783acf6ab7a3b
 c41d3c31fb51254d
 c51e04d811e23e1f
@@ -200,23 +161,17 @@ d4fbf9485d9f8737
 d79a13bd88e2f147
 d91b34a5e85b1e92
 d9caef9f3fdc9f1c
-da9f433eb108d0fb
 daff1b5e01298f61
 db2c89c33507a9f1
-dd74bd74788fde6c
 dfe501fc00059769
-e3b2b05109eef068
 e4ab38e92f5a55b7
 e4abf0cdb0e4fb31
 e62be6e220aa6281
-e7defac1c30bd20a
 eb70ec4bb6fdd4fb
 ec88a75a38446c4b
-ed8b01c1e6049edb
 f117c762b6a55528
 f1c9658381c21111
 f494b1bc60a8c99e
-f499b6194b04c3be
 f52e944f0a0bdacc
 f703df58c7f416da
 f7eb286e170dabba
@@ -224,17 +179,6 @@ f8ec9afd62a691bc
 f9513fdfec20727f
 fa2550d7a6b250b7
 fa26d6f23c274ef9
-fb31f23663b3e3b2
-fde75d9497c083c7
+fb2d64f0b7881d26
 fe9ad59085364573
 ffb8f6c1a01f4040
-# 我々の文（REVIEWERS.md の "The new language" の節の見出しと右の列・CHANGES-ACD-1.6-FROM-1.0.txt の項 8）。
-#   SUBMISSION-MATERIALS-DEVICES.md の「"The new language" の 3 行」の節が 1.6 草案への当て直しのために引く（2026-12-22・issue 10493）
-own: The new language, next to the nearest approved text
-own: Nothing, in this sentence alone — 0BSD is as unconditional
-own: ACD-1.4 uses the Directive's own verbs
-own: Narrower in express words for recipients; the effect is likely kept.
-# 我々の文（ACD-1.6-CHANGELIST-APPENDIX.md の変更の一覧の項 1.6-60・1.6-71・1.6-91）。REVIEWERS.md の "Full change records" が、本文と合わせて読む項として引く（2026-12-25・issue 21302）
-own: The same in effect; narrower for recipients as to what an heir held of its own
-own: the same in effect
-own: Wider for recipients

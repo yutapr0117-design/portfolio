@@ -12,7 +12,7 @@
 >
 > **Want to use the licence?** It is written to be applied by anyone to any material in which they hold or may hold rights of their own (§10.3), with no project
 > names and nothing to edit in the text ([`LICENSES/ACD-1.6.txt`](LICENSES/ACD-1.6.txt)); the
-> one blank, in §10.1's notice template, is filled in your own notice.
+> only blanks are in §10.1's notice template (your name, the date, and where the text is), and you fill them in your own notice.
 > **Read [`LICENSES/ADOPTING.md`](LICENSES/ADOPTING.md) first**: the text gives you no way to undo
 > the act, **no lawyer has reviewed the text, it is not OSI-approved, and it is not on the SPDX License List.**
 > The full case against it is [`LICENSES/ACD-1.0.against.md`](LICENSES/ACD-1.0.against.md).

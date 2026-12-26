@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -12,7 +12,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) /
 > Autonomous Commons Dedication — now ACD-1.4 — to OSI License Review and to the SPDX
 > License List, written in the language those bodies use. **The owner writes and sends the
 > messages in his own words** (B14, gate 0 of `REVISION-PROTOCOL.md`); since decision 3b of
-> the five (2026-11-23) this file no longer holds a message to paste.
+> the five (AI sessions, not people: §E.1; 2026-11-23) this file no longer holds a message to paste.
 >
 <!-- SUBMISSION-TARGET: ACD-1.4 -->
 <!--
@@ -213,7 +213,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 **5. History on these lists**
 
-- Licences for machine learning have been brought to the lists since at least April 2023 (the Restricted Artificial Intelligence License, withdrawn four days after submission; the Open Constitution License later that year). As of 2026-11-23 none is listed as approved; ModelGo and OpenMDW were before the Committee in 2026-09, and we have seen no decision on either (re-check the approved list on the day).
+- Licences for machine learning have been brought to the lists since at least April 2023 (the Restricted Artificial Intelligence License, withdrawn four days after submission; the Open Constitution License later that year). As of 2026-12-25 none is listed as approved; ModelGo and OpenMDW were before the Committee in 2026-09, and we have seen no decision on either (re-check the approved list on the day).
 - Some of those texts carry conditions: the Restricted Artificial Intelligence License restricts uses, and OpenMDW-1.1 and ModelGo's MG-BY-2.0 ask for notices.
 - **One does not: ModelGo Zero (MG0-2.0), the nearest text under review to the combination in section 4.** McCoy Smith, opening the call for comments, described it as [*"a -0 version of these licenses, with no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07). It grants patent rights and has no patent-assertion termination. Do not say or imply that ACD-1.4 is the only text before OSI with no condition, no such termination and an express patent grant. What differs is what is licensed: MG0-2.0 licenses a model and the materials that go with it, not the datasets used to train it, while §8.4 starts from any work and follows it into a model or output (`submission-reference.md` §1a).
 - If MG0-2.0 is approved first, set section 4 against its approved text, and apply §E.2, before anything is sent.
@@ -239,7 +239,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 - ACD-1.0 was posted on 2026-08-26, and a narrower question on 2026-09-06; as of the last check (`REVIEWERS.md`, Status) neither had a reply in the public archive. A short request to discuss ACD-1.1, sent on 2026-09-17, was rejected in moderation (`LICENSES/FROZEN.md`, POSTING-NOTE; `ACD-1.0.against.md` #215), and at least three of the project's posts in all were rejected. **No version after 1.0 has reached the list.**
 - Note for the writer, not a statement to send: do not present the silence as agreement (`ACD-1.0.against.md` #109).
-- The changes from 1.0 to 1.4 are mostly defects found in the project's own review, some found by reviewers outside the list, and one a question put to the list and not answered: re-count by origin from `ACD-1.0.errata.md` on the day.
+- The changes from 1.0 to 1.4 are mostly defects found by the project's own AI sessions, some through reviews from outside (§E.1), and one a question put to the list and not answered: re-count by origin from `ACD-1.0.errata.md` on the day.
 - ACD-1.4 is the selected submission target and has not been submitted to `license-review`. It is already frozen and will remain unchanged throughout any future review: it is pinned by SHA-256, and a defect found in it is recorded (`ACD-1.0.errata.md`, `ACD-1.1-SELF-AUDIT.md`) rather than repaired in place. The list's practice is that a text under review is not edited; a change is made by withdrawing and resubmitting, after the comments have been collected (Pamela Chestek, a Licensing Committee member and former chair, on `license-review` 2026-03-15, the AI-MIT thread).
 - Where the case against approval is collected, adverse items first: `LICENSES/REVIEWERS.md`.
 
@@ -415,6 +415,17 @@ the checks before a formal submission. No completed first-person paragraph is su
 - **Who answers for it.** The owner is the Dedicator and the steward, applies the licence to their own
   work and answers for it. The project states publicly that it operates this way: the human role is
   direction and audit, not implementation.
+- **Who reviewed it.** No person other than the owner is recorded in this repository as having reviewed
+  ACD-1.4 or any later text; the owner's own recorded full reading is of ACD-1.0 (see above).
+  "The five", whose decisions these files cite, are five parallel sessions of one AI model family (Claude);
+  a vote written 5/0/0 is a vote of those sessions, not of people. The defects in the errata were found by
+  them, by the sessions before them, by other AI systems that sent pull requests, and through reviews of
+  drafts that the owner passed on in September 2026 (`rounds/`, files named *external-review*). The records
+  say of some of those that an AI wrote them, and of three do not say who did. Sessions of one model can
+  share a blind spot, so their agreement is not independent confirmation. McCoy Smith asked this of
+  another submitter, whose message said that the text had been through a strict internal review
+  (2026-12-07): [*"Who did the review, other than yourself?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L216-L216). **Do not write
+  "we reviewed it" or "our review" in a message without saying that the reviewers were AI systems.**
 - **What a reader can check.** The text cites one external legal instrument, Article 4(3) of Directive
   (EU) 2019/790, in §1.10; misattributed authority is a known failure of machine-drafted
   legal text. CI checks enumerated structural properties, including numbering, reference targets,

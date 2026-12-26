@@ -12,40 +12,84 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 ---
 ### §12 MORAL RIGHTS
 
-**Q. 日本法では人格権は放棄できない。§12.1 は空文ではないか。**
+**Q. 人格権は、在る国では放棄できない。§12.1 は空文ではないか。公有への献呈がどれもつまずく所ではないか。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> In Japan, yes: Article 59 makes moral rights personal to the author and not
-> transferable, and the prevailing view is that they cannot be waived outright.
-> That is why Section 12.1 is expressed "to the fullest extent permitted by the
-> law of each jurisdiction" and why Section 12.2 gives a covenant not to exercise
-> them where the law makes them incapable of waiver (ACD-1.4 gives the covenant, and a
-> consent, for every jurisdiction whether or not the waiver takes effect). A covenant not to exercise is the
-> mechanism Japanese practice actually uses (fukōshi tokuyaku), and it is what
-> commercial agreements there rely on.
+> **The premise is right for some countries, and Section 12 does not rest on the waiver.** Section
+> 12.1 waives moral rights "to the fullest extent permitted by the law of each jurisdiction", so where
+> the law permits no waiver it gives nothing. Section 12.2 stands beside it. It gives a covenant not
+> to exercise those rights and a consent to acts that would otherwise infringe them, both "given for
+> every jurisdiction, whether or not Section 12.1 has effect there". You need not find out which of
+> them works where You are.
 >
-> Section 12.3 keeps the covenant limited to this Work, so it is not a general
-> renunciation of the author's personality rights — that limitation is
-> deliberate, because an unlimited one would be more likely to be struck down,
-> not less.
+> **The law differs by country, so one sentence cannot answer for all.**
 >
-> This is the section where I would most welcome correction, and I have flagged
-> it as unreviewed by counsel.
+> - *Waiver is in the statute.* Canada: moral rights "may not be assigned but may be waived in whole or
+>   in part" (Copyright Act s. 14.1(2)). United Kingdom: a signed written waiver may cover works
+>   generally, future works included, and an act the rightholder has consented to is no
+>   infringement (CDPA 1988 s. 87(1) to (3)).
+> - *The statute lets the author make agreements.* Germany: the Copyright Act allows agreements about
+>   changes to the work (ss. 29(2) and 39), within limits the courts set.
+> - *The right cannot be given up as such.* France calls it inalienable (CPI L121-1), although, unless
+>   terms more favourable to the author say otherwise, the author of software cannot object to a change by the
+>   person the right to modify was assigned to, unless it harms the author's honour or reputation
+>   (L121-7). In Japan the right is personal to the author and cannot be transferred (Copyright Act,
+>   Article 59); authors there agree not to exercise it instead, and courts have rejected moral-rights
+>   claims because of such an agreement in a contract.
+>
+> **An approved licence has a clause of the first kind.** EUPL-1.2 says that where moral rights apply
+> "the Licensor waives his right to exercise his moral right to the extent allowed by law". Section
+> 12.1 has that form. Section 12.2 goes further than EUPL-1.2, and nothing in that approval tested it.
+>
+> **What stays open, and is not in our favour.**
+>
+> 1. *Breadth.* The consent in Section 12.2 reaches "any act", and the Dedication is irrevocable
+>    (Section 2.2). In 2023 Germany's Federal Court of Justice held that the right to be credited
+>    cannot be waived in its core, and it counts a blanket and permanent waiver against validity
+>    (I ZR 179/22; [extracts from a reprint](rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt)). Section 12 is on that side of the line. It is confined to the Work (Section 12.3)
+>    and does not cover false attribution (Section 12.5), which narrows it but does not settle the point.
+> 2. *A promise to the public.* The court decisions we hold concern contracts between identified
+>    parties.
+> 3. *If the clause fails somewhere*, the author could object to a use there on moral-rights grounds.
+>    The copyright and patent licences would still stand (Sections 2.4, 12.6 and 15.2), but that is not
+>    the same as freedom to modify.
+>
+> No lawyer has read Section 12, and a reader who needs certainty in one country should ask one there.
+> A licence that says nothing about moral rights leaves the same question open. That is the case for
+> having the clause, not proof that it works.
 
-*(Dossier note, 2026-12-19; extended 2026-12-25 — not part of the answer above.)* The question came up on `license-review` in December 2026, on another no-attribution licence with a moral-rights clause (PMP-SBsSL 1.1). Carlo Piana, writing in a personal capacity and as a practitioner of Italian law, said that moral rights, where they exist, are as far as he can tell all non-waivable, and called this [*"one of the stumbling points of all PD dedication deeds"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251) (2026-12-15). That lands on §12.1; ACD-1.4 does not rest on §12.1 alone, because §12.2 is given *"whether or not Section 12.1 has effect there"*. Pamela Chestek then asked [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) (2026-12-17). On 2026-12-18 Shuji Sado replied that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
+*(Dossier note, 2026-12-19; extended 2026-12-25 and 2026-12-26 — not part of the answer above.)* The question came up on `license-review` in December 2026, on another no-attribution licence with a moral-rights clause (PMP-SBsSL 1.1). Carlo Piana, writing in a personal capacity and as a practitioner of Italian law, said that moral rights, where they exist, are as far as he can tell all non-waivable, and called this [*"one of the stumbling points of all PD dedication deeds"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251) (2026-12-15). That lands on §12.1; ACD-1.4 does not rest on §12.1 alone, because §12.2 is given *"whether or not Section 12.1 has effect there"*. Pamela Chestek then asked [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) (2026-12-17). On 2026-12-18 Shuji Sado replied that under Japanese law an author [*"can consent to particular uses of a work or agree not to exercise their moral rights"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L26-L27), and [*"I do not see any particular harm in providing for a waiver where legally possible, or for non-assertion to the extent permitted by law where waiver is not possible."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45) ACD-1.4 §12.2 gives both a covenant not to exercise and a consent. His words are *particular uses*; §12.2 consents *"to any act by You or by any such person that would otherwise infringe those rights"*, so whether a consent that wide holds in Japan stays open (`ACD-1.0.jurisdictions.md` §2b, the Yamato paragraph; `review-readings-10.md` §1.559). The message names no case.
+
+**なぜこう答えるか**（2026-12-26 に書き直した・issue 21565）: 旧い答えは日本だけの問いとして答え、*"the prevailing view is"* と *"would be more likely to be struck down"* を根拠なしに書き、契約の実務の話を AI の一人称で述べていた。Piana 氏の問いは「在る国ではどこでも放棄できない」なので、放棄できる国（英国・カナダ）を先に示して前提を絞り、できない国では §12.2 が答える、と分けた。前提の全部は否定しない —— イタリア法は同氏の専門で、我々は条文の写しを持たない。
+
+**根拠**: 英国は [写し](rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt)、カナダは [写し](rounds/2026-11-19-canada-copyright-act-14-1-moral-rights-snapshot.txt)、フランスは [写し](rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt)、ドイツは [29 条](rounds/2026-11-16-urhg-29-gesetze-im-internet-snapshot.txt)・[39 条](rounds/2026-11-16-urhg-14-30-39-bgb-1922-1967-gesetze-im-internet-snapshot.txt) と [BGH I ZR 179/22](rounds/2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt)（転載からの逐語の片）、日本は [59 条](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt) と [判決 3 件](rounds/2026-11-30-jp-tose-2023-yamato-2001-moral-rights-nonexercise-snapshot.txt)、EUPL-1.2 は [*"the Licensor waives his right to exercise his moral right to the extent allowed"*](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L28)。承認済みで人格権の語を持つのは EUPL の 2 版だけである（`ACD-1.0.gap-census.md`）。
+
+**逆側**: (1) EUPL-1.2 の審査で放棄の文がどう論じられたかは読んでいない。承認は、その文が各国で効くことを示さない。(2) BGH の事案は、有償の素材サイトの規約で写真の氏名表示を手放した件で、無償の公衆への献呈ではない。衡量の結果は放棄を有効とした（B8）が、有効とした理由のうち「作品を外せば将来に向け権利が戻る」は、撤回できない ACD には無い。(3) Piana 氏は同じ通で、帰属は許諾の条件として書くべきだとも述べた。ACD は条件を置かないので、その道は取れない。(4) 英国法は計算機プログラムに氏名表示権も同一性保持権も与えない（B8 の 2026-11-20 の段）ので、英国のコードでは §12 の働きは小さい。(5) 同氏は 2023-11 に、人格権の定めが無くても気にならないと書いた（`ACD-1.0.review-readings-7.md` §1.504）。条を置いたこと自体が余計と読まれうる。
+
+**合否**: (1) 放棄が効かない国が在ることを、先に認めているか。(2) EUPL-1.2 の承認を、§12.2 の先例として使っていないか。(3) 「包括的・恒久的」が不利に数えられることを、答えの中で述べているか。
 
 **Q. §12.4 が遺族・遺言執行者まで拘束すると言うのは無理では。**
 
-> **English:**
+> **English (ACD-1.4):**
 >
-> Again "to the fullest extent the law permits the Dedicator to bind them" (the words of ACD-1.0; the ACD-1.4 note below gives its wording). Many
-> systems let relatives or a public authority enforce moral rights after death,
-> so a covenant binding only the living author would leave the longest-lived risk
-> open — Section 12.4 says exactly that as its reason. Whether it binds is a
-> question of each jurisdiction's succession law, and the clause does not pretend
-> otherwise. Its reliable effect is notice and construction, not conquest.
-> *(ACD-1.4 note.)* ACD-1.4 §12.4 covers both the covenant and the consent in §12.2. It names the persons in §2.8 and anyone entitled to exercise or enforce Moral Rights in the Work after the Dedicator’s death, *"to the fullest extent the law permits"* (2026-12-24: the limit is now quoted; this note paraphrased it). For a particular executor or relative, identify the succession role or enforcement entitlement before assessing the effect of §12.4.
+> It may not bind them everywhere, and the clause is written with that limit. Section 12.4 says that
+> the covenant and the consent bind the persons Section 2.8 names, and anyone entitled to exercise or
+> enforce Moral Rights in the Work after the Dedicator's death, "to the fullest extent the law
+> permits".
+>
+> Two groups need different answers. An heir who takes the right from the author takes something the
+> author had already limited; whether that limit passes with it is a question of succession law. A
+> relative or a public body whose right to object comes from the statute itself takes nothing from the
+> author, and a promise the author made may not bind them. In Japan, for example, the protection
+> after death does not apply to acts found not to be against the author's wishes (Copyright Act,
+> Article 60). A consent given in life is evidence on that question; it does not decide it.
+>
+> The clause is there because moral rights outlive the author in many countries. Without it, a
+> recipient could be told that the promise ended with the person who made it. What it cannot do is
+> override the law that gives those people their rights, and we do not say that it does.
+
+**なぜこう答えるか**（2026-12-26 に書き直した・issue 21565）: 旧い答えは「長く残る危険が開いたままになる」という理由を *"Section 12.4 says exactly that as its reason"* と条文に帰していた。その文は 1.0 の §12.4 に在り、**出す版 1.4 の §12.4 には無い** —— 審査者が条文を引けば、答えの方が外れる。理由は我々の説明として書き、条文の語とは分けた。*"Its reliable effect is notice and construction"* も、確かめた根拠が無いので外した。**根拠**: 60 条は [写し](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt)、フランスの相続の語は [L121-1 の写し](rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt) の *"transmissible à cause de mort"*。**逆側**: 「受け継いだ人」と「法が直に権利を与えた人」の線は国ごとに引き方が違い、遺族が両方に当たることもある。どちらに当たるかを決めないと、この答えは使えない。
 
 **Q. AI 生成物の法的地位が定まっていないのに、それを前提にしたライセンスを作るのは時期尚早ではないか。存在しない権利をライセンスすると、偽の IP 規範を作ることにならないか。**
 
@@ -159,6 +203,57 @@ of copyright** or words of the same purport **that such person knows to be false
 > adds is only clarity, and that weakens this part of the gap we claim.
 
 **なぜこう答えるか**: 問いは「どの制度の下で」と聞いているので、制度の名と条で答え、「許しが要る」とは言わない。条文の語は写しに当てた（`rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`・`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`・`rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`・`rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt`）。米国の fair use が学習に当たるかの判決は写しが無いので、当たるとも当たらないとも書かない。学習の写しは侵害でないという善意の議論が在ることは `against.md` #132 が記録している。**逆側**: 最後の段は、我々の gap の一部が法の動きで縮みうることを自分から述べる。氏の問いは別の提出への問いで、ACD への発言ではない。
+
+**Q. 献呈した者と書いた人が違うとき、書いた人の人格権はどうなるのか。会社が献呈すれば、社員や委託先の人格権も片づくのか。（2026-12-26 追加・issue 21638）**
+
+問いの元は Shuji Sado 氏が 2026-12-18 に、人格権の条を持つ別の提出（PMP-SBsSL 1.1）について書いた文である —— [*"where the copyright holder and the author are not the same person, the copyright holder cannot make such an agreement on behalf of the author merely by virtue of holding the economic rights."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L39-L41)
+
+> **English (ACD-1.4):**
+>
+> **No. A Dedicator cannot give up another person's moral rights, and ACD-1.4 does not claim to.**
+> Section 2.7 says that the Dedication "reaches only rights the Dedicator holds, now or in future", and
+> Section 11.4 that it grants no permission under "any right held by a person other than the
+> Dedicator". If a company applies ACD-1.4 to material whose author kept the moral rights, the waiver,
+> the covenant and the consent in Section 12 are the company's. The author's rights stay with the
+> author.
+>
+> **How often two people are involved depends on the law and on the contract.**
+>
+> - *Japan.* A program made at a company's initiative, by a person engaged in its business and in the
+>   course of duties, has the company as its author unless a contract or work rule says otherwise
+>   (Copyright Act, Article 15(2)). Then the Dedicator and the author are the same. For other works the
+>   company must also publish the work under its own name (Article 15(1)).
+> - *Germany.* The employer alone may exercise the economic powers in an employee's program, unless
+>   otherwise agreed (Copyright Act, section 69b(1)). The section does not give it the moral rights.
+> - *United Kingdom.* The rights to be identified and to object to derogatory treatment do not apply to
+>   a computer program (CDPA 1988, sections 79(2)(a) and 81(2)). They can apply to its manual or
+>   artwork, the first of them only if the author has asserted it (section 78(1)); we have not checked
+>   whether the Act has further exceptions for work made by employees.
+>
+> **Three things in ACD-1.4 help where there are two people.** An author who submits a Contribution
+> becomes a Dedicator of it, unless they state otherwise (Section 2.6), and a person can be a Dedicator
+> while holding only Moral Rights (Section 1.4), so the author's own waiver, covenant and consent come
+> with the patch. Any author may also apply the Dedication directly (Section 16.3). And a company that
+> is the Dedicator promises "not to authorise or assist any other person to exercise" Moral Rights in
+> the Work (Section 12.2), so it may not use its author to do what it promised not to do.
+>
+> **What stays open.** If a company releases work without asking its author, an author who kept moral
+> rights can still object where the law allows it, and the text warns You only in general terms:
+> Section 2.7 makes no representation that material in which another person holds rights is
+> unencumbered, Section 13.2 gives no warranty that the Dedicator holds any right or that use of the
+> Work does not infringe another person's rights, and Section 2.6 does not require the
+> company to name such an author. Where an employee sends a patch for an employer, it can also be argued
+> which of them is "the person making it". This is a limit on the freedom to modify that comes from the
+> author's rights and not from a condition of ACD-1.4. We do not say that Section 12 removes it.
+>
+> EUPL, the only approved licence we found that names moral rights, has the same limit in its words:
+> under version 1.2 "the Licensor waives his right to exercise his moral right". No lawyer has checked
+> this answer.
+
+**なぜこう答えるか**: §12 を見た審査者は「人格権は片づいている」と読みやすい。片づくのは献呈した者自身の分だけなので、先に「いいえ」と言う。§2.6・§12.2・§16.3 は助けになる範囲だけを述べ、穴が閉じたとは書かない。読みの記録（`ACD-1.0.review-readings-10.md` §1.559）はこの文を「新しい不利ではない」と書いた —— ACD だけの弱点ではないという意味では今もそうだが、答えを持たない理由にはならない。
+**根拠**: 日本とドイツは [写し](rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt)、英国は [写し](rounds/2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-legislation-gov-uk-snapshot.txt)、EUPL-1.2 は [L28](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L28)。国ごとの帰属の細かい点は `FAQ.md` A20 が持つ。
+**逆側**: (1) 人格権の条の働きが、前より狭く見える。(2) 同氏は同じ通で、著作者が自分のソフトウェアを MIT License で出せば、改変への同意か不行使の合意を推し量るのが合理的だと書いた —— 条が無くても足りる場面が在るということで、§12 の値打ちを下げる側にも読める。(3) §12.2 の「助力しない」は、雇用主が社員の権利の行使を支える義務を負う国では、その義務とぶつかりうる（`ACD-1.6-CLARITY-TRIAL.md` が記録・独と仏の法は確かめていない）。(4) 1.7 草案でも限界は残る。10.4 は提出を許した者のそれぞれを Dedicator にするが、提出もせず提出を許してもいない委託先はならない（`CHANGES-ACD-1.7.txt` の 1.7-61）。
+**合否**: (1) 「いいえ」を先に言っているか。(2) §2.6 と §12.2 を、残った穴を塞ぐものとして書いていないか。(3) 出す版を替える日に、条番号（§1.4・§2.6・§2.7・§11.4・§12・§13.2・§16.3）を当て直したか。
 
 **Q. §13 / §14 は Dedicator の側にしか利益が無い。公表されている新規ライセンスの基準は「licensor を構造的に優位に置く条項を持たない」と述べているが、これは当たらないのか。（2026-09-27 追加）**
 
@@ -299,6 +394,30 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 > who sues the Dedicator retains the permissions ACD already granted, and many reviewers regard defensive termination as a
 > feature (`against.md` #16 and the comparison in §1.5 of `comparison.md`). What the structure
 > buys is that the set-A/set-B question cannot arise here — there is no second set to explain.
+
+**Q. ソースコード・モデル・データを 1 つの定義に束ねるのは問題ではないか。（2026-12-26 追加・issue 21648）**
+
+問いの元は、委員長の McCoy Smith 氏が 2026-09-07 に ModelGo の 2 件について出した公開の意見募集の 2 つ目の問いである（*"approval of AI-directed licenses"* に関心の在る人へ宛てた 4 問のうち）。1 つ目（ホスト型の提供）は下の問い、3 つ目と 4 つ目（終了）は上の問いが扱う。
+
+> **English (ACD-1.4):**
+>
+> ACD-1.4 does this, and more of it than the licences he was asking about. McCoy Smith asked whether ["combining these two types of material together"](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L69), a model and the software used with it, in the definition of what is licensed is a problem. Section 1.3 of ACD-1.4 puts *"source code, object code, documentation, data, metadata, audiovisual material"* in one Work.
+>
+> **The harm named in the OpenMDW review does not follow here.** Richard Fontana expected repositories holding things that are hard to fit into ["the notion that there is one clear set"](rounds/2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt#L52-L53), which would make the reach of the *termination* clause hard to understand. ACD-1.4 has no termination clause (Section 10.4) and puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator (Section 10.1). A dispute about one file ends nothing for the others. That does not answer Fontana's next paragraph. Fontana allowed that the problem may have been latent in widely used open source licences all along, and said that what sets the OpenMDW term apart is that it is ["designed to sweep in a categorically broad set"](rounds/2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt#L61) of items. The kinds of material that Section 1.3 lists are broad too. The difference is that the Work is what the Dedicator applied this Dedication to, and not whatever is related to a model; how clear that is depends on the notice, as the first point below says.
+>
+> **What does follow, and is not in our favour:**
+>
+> 1. *You may not be able to tell which files are in the Work.* A notice covers the material it identifies or, if it identifies none, the material it accompanies (Section 16.2). One notice at the top of a mixed repository says little about any single file, and it dedicates nothing that belongs to someone else (Section 2.7).
+> 2. *The promise to mark what is outside is narrower than it sounds.* Section 2.6 has a Dedicator identify material that a person submitted while stating otherwise, or that Section 1.9 excludes from being a Contribution. A library that the Dedicator copied in from elsewhere was never submitted, so the text does not ask for it to be marked. File-by-file tags solve this. Section 16.2 gives effect to them, and nothing requires them.
+> 3. *The person applying it gives more.* Someone who puts code and a model in one Work licenses the patent claims that Sections 8.1 and 8.4 describe for both. To keep the weights under other terms, that person has to say so from the start, with a notice that identifies only the code or with a narrower notice on the weights (Section 16.2). Once this Dedication has been applied to the weights, a later notice does not withdraw it (Section 2.2).
+>
+> One licence over a mixed package is common practice. The OpenMDW steward put it as ["The unit of open source licensing has always been the work as provided"](rounds/2026-09-14-license-review-openmdw-bundling-defence-observed.txt#L75). That is a submitter's defence and not a finding of the committee. In the messages of the ModelGo call that this repository keeps, the submitter responded to the chair's question with [a list of earlier exchanges about the definition](rounds/2026-09-08-license-review-modelgo-duan-cites-us.txt#L53), and we found no message that argues it either way. Before the call, in the OpenMDW thread, Richard Fontana had written that the "sharealike" ModelGo licence, which was no longer under consideration when the call went out, ["seems to raise the same sort of issue"](rounds/2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt#L90).
+>
+> The 1.7 draft, which is not the version to be submitted, does not change this. Its Section 1.2 drops the list of examples, and its Section 1.13 adds a wider term, *Covered Material*, for the Work, anything derived from it and any Result. That term appears where permissions, promises and the absence of conditions are stated, and in the rule of construction. Its Section 10.4 extends the promise to mark to anything submitted for inclusion that is not a Contribution, and still not to what the Dedicator copied in.
+
+**なぜこう答えるか**: 記録（`PEER-REVIEW-WATCH.md`）は、この問いを「当たらない。ACD-1.0 は材料を束ねる定義を持たない」としていた。1.0 §1.2 も 1.4 §1.3 も 6 種の素材を 1 つの Work に置くので、そのまま答えれば定義の条を開かれた所で崩れる。`against-2.md` #266 と `review-doctrine.md` §1.125 は「当たる」と書いていたが、英語の答えは無かった。約束の範囲は `ACD-1.5-UNIQUE-READING.md` が 10.4 について記録した読み（提出されたのでない vendored library は入らない・1.4 §2.6 と同じ）に合わせた。
+**逆側**: (1) 弱い所を 2 つ、自分から言う。どちらも、どのファイルが対象かを言わない承認済みの短いライセンスにも在る性質だが、ACD は §2.6 と §6.5 で判定できることを約束の形で述べるので、期待が高い分だけ目立つ。(2) *submitted* を広く読み、献呈者が自分の repository に入れる行為も「提出」だとすれば、2 の範囲は広がる。§2.6 の *"a Dedicator who includes that material"* が含める人と提出する人を分けているので、この読みは採らない（我々の読み・法律家は見ていない）。(3) Fontana 氏は 2026-09-11 に *"flawed in its basic conception, as a consequence of the termination provision"* と書き、続けて 1 本で全部を覆うという狙いそのものを挙げた。終了が無いことは前半への答えにはなるが、後半を終了と切り離して読む批判への答えにはならない（反論の地図 O27）。
+**合否**: (1) 「当たる」から始めているか。(2) §2.6 の約束を、第三者の素材の全部に及ぶと書いていないか。(3) Dolan 氏の文を委員会の判断として書いていないか。
 
 **Q. 条件を課すライセンスは、条件を果たしようがない形態の頒布にどう対応するのか。**
 

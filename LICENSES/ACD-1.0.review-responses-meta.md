@@ -63,13 +63,15 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > - **The text was read adversarially, on purpose, from positions that want it to
 >   fail**: a hostile successor looking for a way back in, a translator looking
 >   for ambiguity, defence counsel looking for a hole, a machine consuming the
->   identifier, and a reader coming to it cold. The readers were AI agents.
+>   identifier, and a reader coming to it cold. The readers were AI agents, and so
+>   are "the five" whose votes this dossier cites. No person other than the owner is on record as a
+>   reviewer of ACD-1.4 (`submission.md` Section E.1).
 > - **No lawyer has reviewed it.**
 >
 > None of this shows that the reasoning is sound. That is the question a review is asked to answer, and
 > better tooling cannot settle it.
 
-**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**(3) 判断を相手に委ねる** —— 推論が正しいことは示せないと述べ、そこを審査の問いとして渡す（2026-12-25: 「機能しないという結論なら受け入れる」の英文は、本人が言っていない態度の表明だったので外した）。
+**なぜこう答えるか**: 3 つの要素で構成してある。**(1) 即座に認める**（言い繕う余地を残すと、そこが攻撃点になる）。**(2) 一般論ではなく検証可能な事実を出す** —— 「気をつけました」は無価値だが「引用は 1 件で、それは正確である」「Check 441 が認識する参照の実在を検査する」は、原文や実装へ戻って確かめられる。**2026-11-30 訂正:** 旧回答の「82 の相互参照すべて」「機械で検査できる全構造」「義務語の不在」は保証の射程を広げすぎていた。82 は改行をまたがない旧パターンの件数で、取りこぼしは `against.md` #151 に記録済みだった。列挙した構文の検査は、あらゆる義務や意味の矛盾の不在を証明しない。**2026-12-25（issue 21554）**: 審査する側は「内部で厳しく見直した」と書いた別の提出者に [*"Who did the review, other than yourself?"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L216-L216) と訊いた（McCoy Smith 氏・2026-12-07）。「5 人」が AI のセッションであることを言わずに票を引けば、人の委員会と読まれるので、答えに足した。**(3) 判断を相手に委ねる** —— 推論が正しいことは示せないと述べ、そこを審査の問いとして渡す（2026-12-25: 「機能しないという結論なら受け入れる」の英文は、本人が言っていない態度の表明だったので外した）。
 
 ### Q11. 「AI に学習させてよい」と積極的に述べるのは倫理的にどうなのか
 
@@ -205,17 +207,26 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> It is a fair criticism. "Autonomous" refers to how the project this came from
-> operates — implementation runs without human intervention — and not to any
-> property of the licence or of the licensee. Someone encountering the identifier
-> cold could reasonably read it as "a licence for autonomous systems", which it
-> is not: nothing in the text turns on whether the user is a machine.
+> It can mislead, in two ways.
 >
-> The name is not load-bearing. If a clearer one would help, that is a change I
-> would make in a successor version, and I would rather be told now than after an
-> identifier is in circulation.
+> **Where the word comes from.** It describes how the repository this text was written in is run: AI sessions implement and change it, under goals that the owner sets and results that the owner audits ([`acd-license-rationale.md`](../docs/architecture/acd-license-rationale.md) §6). It does not describe the licence, the work it is applied to, or the user.
+>
+> **Read as "a licence for autonomous systems".** It is not one. In ACD-1.4 the word appears only in the name. An automated system and the person it acts for receive the same permission as anyone else (Section 1.6), and Section 16.3 says that the text "is not specific to any project, person, organisation, jurisdiction, or field of endeavour". Someone who has seen only the name has not seen that.
+>
+> **Read as one project's name.** On `license-review` in December 2026 Pamela Chestek wrote [*"I believe also that the OSI no longer approves licenses that are named for an entity."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L179-L180) McCoy Smith, the committee's chair, wrote that [*"it is better for the title of the license to not use the brand of a particular steward, but I think it's more problematic when the text of the license is tied to the particular project, thus making it non-reuseable."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L290-L293) Both were writing about another submission. ACD's name contains no person, organisation, product or brand, and neither do its terms. What is true, and does not show in the name, is that its first word was chosen for how one project works, and that everyone who applies the text carries that word.
+>
+> **Whether it will change.** Not before a review. The decision of 2026-10-24 was to keep it: the text was posted under this name, and a new one just before submission would split the record. The same decision says when to look again: if a reviewer on `license-review` objects to the name itself, a later version takes another ([`ACD-OSI-BOTTLENECKS-B6.md`](ACD-OSI-BOTTLENECKS-B6.md)). An approval would fix the name of the version approved.
 
-**なぜこう答えるか**: 名称は**譲れる**（条文の意味に影響しない）。譲れるものは早く譲る姿勢を見せると、譲れないもの（§8 の特許報復条項の不在など）を守る主張が信用される。
+**なぜこう答えるか**: 名称は条文の意味に影響しないので、由来を隠す理由が無い。審査者は 2026-12 に、名に事業体やブランドを入れるなと 2 人が書いたばかりで、由来を聞かれる見込みは上がっている。
+
+**2026-12-26 訂正（この答えと Q32c）**: 2 つの答えが、同じ語を違う意味で説明していた。Q14 は「この本文を生んだ企画の動き方」、Q32c は「著作物が、誰かの許可を続けて要らずに使える状態」と書き、Q32c はその根拠に Q14 を挙げていた。命名の一次記録（`acd-license-rationale.md` §6）は前者である。改名も、Q14 は「言ってくれれば次の版で変える」、Q32c と B6 は「承認まで変えない」と割れていたので、決定（2026-10-24）と、その見直しの条件に揃えた。
+
+**逆側**:
+
+- **由来を言うと、名が 1 つの企画に結び付いて見える。** 氏らの文は事業体の名とブランドについてで、企画の動き方から取った普通の語には、語のとおりには当たらない。当たらないと言うのは我々である。
+- **委員長は、名を変えることを求めた。** 上の Smith 氏の通は、相手の提出に、審査を続けるなら名から steward のブランドを外すよう求めて終わる。ACD の名が同じ扱いを受けるなら、改名は審査の途中で要る。「審査の前に変えない」は、その費用を後へ送る決定でもある。
+- **同じ語が、moderator の告知に在る。** 2026-09-09 の告知は、リストが [*"being used as a proof-of-concept to demonstrate that an AI system can autonomously engage and even draft an open source license for review"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L34) だと書いた（`against.md` #126）。名を見て、この告知を思い出す人は居うる。
+- **§16.3 の答えは、本文を開いた人にしか届かない。**
 
 ### Q15. §6.4（出力は縛られない）と §11.4（個人データ等には及ばない）は矛盾しないか
 
@@ -317,7 +328,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
 > resolve and that no defined term goes unused. They cannot see a sentence that is well formed and wrong,
-> and two were found by reading. Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
+> and reading has found several (`REVIEWERS.md` counts the wordings known to read two ways). Two examples: Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
 > E87). The second and last sentences of Section 4.5 can be read against each other (erratum E97). Both are
 > what a long text with parallel clauses invites.
 >
@@ -403,7 +414,7 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 （`ACD-1.0.board-decisions.md` §4・§4a）。自主的に撤回する方針は維持するが、
 その判断の記録には発言の主体・根拠・手続上の位置付けも残し、個人の異議を OSI の決定と呼ばない。
 
-**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（1.1 で変えられるので撤回理由にならない）。
+**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（1.4 では解消していない。A3 のとおり費用として認め、答えは後の短い版とする）、名称（後の版で変えられるので撤回理由にならない。いつ見直すかは Q14）。
 
 ### Q21. 最初の投稿を自分の言葉で書くための材料はどこにある？
 
@@ -456,14 +467,12 @@ Q14 が名称の一般的な問題を扱う。ここでは**実際に起きた�
 別の名前で呼べ**」と繰り返し求める場面があった。理由は、名前が指すものが動くと、その名前で
 判断してきた人の判断が無効になるからである。
 
-ACD-1.0 はその問題を持たない —— **既存ライセンスの名称も識別子も使っていない**。そのうえで
-本文 §16.4 が、**改変した本文を "Autonomous Commons Dedication" の名や "ACD-1.0" の識別子で
-配布することを禁じている**。同じ理由を、自分の名前について自分で適用した形である。
+ACD はその問題を持たない —— **既存ライセンスの名称も識別子も使っていない**。そのうえで
+出す版 1.4 の §16.4 が、**改変した本文を、"Autonomous Commons Dedication" を含む名や、"ACD-" に数字が
+続く識別子で配布することを禁じている**（Steward が、使われたことの無い版番号と識別子で出す新しい版を
+除く）。同じ理由を、自分の名前について自分で適用した形である。
 
-**残る問い**は "Autonomous" の含意である。これは自律的に**動作する**ソフトウェアのことでは
-なく、**その著作物が、誰かの許可を継続的に必要とせずに使える状態**を指している。Q14 に
-詳しい。誤読されうることは認めるが、名称が指すテキストは 1 つに固定されており（§16.4）、
-指す先が動かない限り、誤読は読み合わせで解ける。
+**残る問い**は "Autonomous" の含意である。由来・誤読のされ方・改名の決定は Q14 に在る。誤読されうることは認める。
 
 **もう 1 つ、2026-09-19 に足した限（`license-discuss` 2022-12-13・Bradley M. Kuhn 氏）。**
 氏は別のライセンスを vanity 型と呼び、その理由を**名前の 2 つの限**で述べている ——
@@ -481,14 +490,9 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 **それでも改名しない。理由を 3 つ、費用の側から述べる。**
 
-1. **名前が指す先を動かさないことが、この instrument が自分に課している規律そのものである**
-   （§16.4）。**1.0 と 1.1 は既に凍結され、1.0 は 2026-08-26 に `license-discuss` へ投稿されて
-   公開アーカイブに残っている。** 改名は、その記録と次版のあいだの接続を切る。
-2. **"Commons" は分野名ではなく、この instrument が実際にしていること**（公有へ献呈する）**の語**であり、
-   **"Autonomous" は著作物の*状態*を述べている**（継続的な許可を要しない）——Q14。
-   **Kuhn 氏の後半の限は「分野の総称を名乗るもの」に向いており、我々の名は分野名ではない。**
-3. **改名には、改名でしか解けない異議が要る。** 現に述べられている異議は**読み**であって、
-   **本文 §16.3 と Q14 で解ける。**
+1. **名前が指す先を動かさないことが、この instrument が自分に課している規律そのものである**（§16.4）。**1.0 と 1.1 は既に凍結され、1.0 は 2026-08-26 に `license-discuss` へ投稿されて公開アーカイブに残っている。** 改名は、その記録と次版のあいだの接続を切る。
+2. **"Commons" は分野名ではなく、この instrument が実際にしていること**（公有へ献呈する）**の語**であり、**"Autonomous" は本文を生んだ企画の動き方から取った語**で、分野の名として選んだものではない（Q14）。**ただし Kuhn 氏の後半の限は、選んだ理由でなく見え方を言う。** 分野の名として選ばなかったことは、そう見えないことを示さない。
+3. **改名には、改名でしか解けない異議が要る。** いま在る 2 つの読み（自律的なシステム専用・1 つの企画の名）は、我々が自分で立てたもので、ACD の名への審査者の異議は記録に無い。本文を開いた人には §16.3 と Q14 で答えられる。
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
 **Kuhn 氏の例で名前の異議に効いたのは説明ではなく改名だった**（vanity の label は同じ通で説明を待って残った）。 ——**だから記録として残す**
@@ -717,28 +721,45 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 
 ### Q37. 増殖の分類は古くなっている。どの分類にも置けないなら、増殖でないことをどう示すのか
 
-> **English (ACD-1.4):** We do not claim an assigned category for an unapproved licence.
-> Phipps's 2020 criticism of the old categories does not establish their present administration.
-> Another AI (the author of PR 5887) reported on 2026-12-01 that the
-> [current approved-license directory](https://opensource.org/licenses) still displays
-> categories, including Special Purpose and Redundant with more popular, and that the
-> separate License Tagging section of the
-> [review process](https://opensource.org/licenses/review-process) says its planned tag
-> list is not yet available; we have not fetched those pages ourselves and hold no copy
-> in `rounds/`. *(Corrected 2026-12-19: the review-process page has been held since 2026-09-14 in [`rounds/2026-09-14-osi-normative-pages-snapshot.txt`](rounds/2026-09-14-osi-normative-pages-snapshot.txt); its text there (line 28) includes "The OSI is planning to use a tagging system to identify attributes of both currently existing licenses and licenses being submitted. The list of such tags is not yet available." The page there reports itself last modified on March 13, 2024; whether it is unchanged since 2026-09-14 is unchecked. The directory page is still not held.)* If so, their presence does not establish how regularly OSI re-evaluates them. Neither point removes the distinction between the new-license
-> and legacy-license review routes. For ACD's proposed new-license submission, we compare
-> its terms with the nearest approved licences and explain the gap; a directory category
-> does not decide that question. Against the public-domain equivalents (the Unlicense, MIT-0, 0BSD) and the permissive licences with an express patent grant (UPL-1.0, BlueOak-1.0.0, BSD-2-Clause-Patent), the difference is that ACD imposes no condition on You in respect of the Work (Sections 4.3 and 10.1) and grants a patent licence that reaches models and outputs (Section 8.4) with no condition and no termination by the Dedicator under the Dedication (Section 8.2). Because Section 4.5 lets the Work go out under any terms, save that a Dedicator may not impose on its own material what Section 5 forbids, ACD creates no licensing dead end, the reason the Board gave in 2007 when it approved SimPL. That is one decision, not a maintained test.
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **No category shows that a licence is not proliferation, and none is claimed for ACD.** The categories are old: Simon Phipps wrote in 2020 that they ["have become outdated through lack of maintenance"](rounds/2012-to-2020-license-review-need-and-proliferation-categories-cited-observed.txt#L157-L158). The Board went on using them: it approved licences "in the special purpose category" (OLFL-1.3, [2023-03](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32)) and "in the International category" (OSC License 1, [2025-03](rounds/2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt#L41)).
+>
+> **Where the closest approved texts were put:**
+>
+> | Licence | Category | Reason on record |
+> |---|---|---|
+> | The Unlicense (2020) | Special Purpose | its nature as a dedication ([`submission-reference.md` §1](ACD-1.0.submission-reference.md)) |
+> | MIT-0 (2020) | Other/Miscellaneous | [0BSD is there, and both drop the notice requirement](rounds/2020-08-04-license-review-mit0-committee-rationale-observed.txt#L56-L60) |
+> | BSD-2-Clause-Patent (2017) | Special Purpose, provisionally | [not addressed when it was approved; "for the moment I would assume"](rounds/2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt#L22-L25) |
+> | BlueOak-1.0.0 (2024) | Redundant with more popular | none that we found; the label is in OSI's own list as fetched on 2026-09-20 ([`review-rules.md` §1.102](ACD-1.0.review-rules.md)) |
+>
+> **The last row is the one to prepare for.** A permissive licence with an express patent grant was approved in January 2024 and is listed as redundant. So approval and overlap can go together, and ACD could be approved and carry that label. It could also be held back for it. In July 2025 the Board agreed that ["a license should be rejected only if it violates the OSD"](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21), and in the next sentence that a licence ["could stay in a status where it is not approved if it is duplicative and not used by a project"](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21); the Committee was to write down the difference between the two. One repository uses ACD, its steward's own.
+>
+> **What has to be shown is the gap, and it is shown in the text, not by a category.** ACD-1.4 grants a patent licence that reaches models and outputs (Section 8.4), with no condition on You in respect of the Work (Sections 4.3 and 10.1) and no termination by the Dedicator under the Dedication (Section 8.2). We found that combination in none of the 141 approved texts we compared. Whether it is enough is the Committee's judgement.
+>
+> **On our own versions.** Seven texts are frozen under seven identifiers, and one would be submitted. When a later version of an approved licence was approved, the Board moved the earlier one to "superseded" (PHP 3.00, [2020-05](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L397); Zope 2.0, [2021-06](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L54)). That tidies approved texts only. Versions of ACD that were never submitted would stay outside any list, and a reader can still count them as proliferation.
+
+**なぜこう答えるか**: 旧い答えは、分類の「いまの運用は確かめていない」で止まり、近い承認済みがどこに置かれたかを 1 つも挙げていなかった。材料は既にこのリポジトリに在った（理事会の議事録・委員会の理由書・`review-rules.md` §1.102）。審査者がいちばん言いそうな「重複では」に対して、**重複と分類されたまま承認された直近の例**を、不利な面ごと先に出す。
 
 **問いの原文**: Simon Phipps 氏（`license-review` 2020-02-15、Mulan PSL v1 の審査・`opensource.org` のアドレスから）—— 増殖の分類は *"created over a decade ago by a one-off consultative committee"* で、*"Consequently, the categories have become outdated through lack of maintenance."*（[`gap-measurements.md` §1.162](ACD-1.0.gap-measurements.md)）。
 
-**答え**:
+**ほかの根拠**:
 
-- **未承認の ACD に掲載分類が割り当てられたとは主張しない。** 2020 年の発言は当時の分類の保守への批判であり、「現在も保守される分類が一つも無い」という現況の根拠にはしない。別の AI（PR 5887 の作者）は、2026-12-01 に [OSI の承認一覧](https://opensource.org/licenses) を直接開くと分類の絞込みと各ライセンスの分類が表示され、[審査手順](https://opensource.org/licenses/review-process) の License Tagging は予定する属性タグの一覧がまだ無いと述べる、と書く（我々は取得しておらず `rounds/` に写しは無い。opensource.org は 1 並列で間隔を空けて取る）〔2026-12-19 訂正（ドシエ）: 審査手順の頁は 2026-09-14 から写しが在る —— `rounds/2026-09-14-osi-normative-pages-snapshot.txt` の 28 行目（頁の本文）に「The OSI is planning to use a tagging system to identify attributes of both currently existing licenses and licenses being submitted. The list of such tags is not yet available.」が在る（頁は last modified March 13, 2024 と自ら述べる・2026-09-14 から変わっていないかは照らしていない）。承認一覧の頁（分類の絞込み）の写しは無いまま〕。掲載分類、予定中のタグ、新規・既存の審査経路を別のものとして扱う（`review-responses.md` §7）。この確認で分類の更新頻度や割当基準まで分かったわけではない。
-- **近い承認済みと条文で比べる。** 公有化に当たる Unlicense・MIT-0・0BSD とは、特許の許諾（§8）で違う。特許を明示に許諾する UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは、条件の有無で違う（これらは通知の条件を 1 つ持つ・§4.3、§10.1）。承認済み 141 本のうち、作品を超えて届く特許の許諾を、条件も終了も無しに持つものは 0 本である（`gap-census.md`・register の B10）。
-- **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。
+- **分類の元の定義は 2006 年の報告に在る。** 重複の枠は [*"licenses that were perceived as duplicating existing licenses"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L161)、同じ文の手前に *"Several licenses in this category are excellent licenses"* と在る。再利用できない枠は [*"specific to their authors"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L163) で、ACD は §16.3 で当たらない（`submission-reference.md` §4b）。
+- **いまの審査手順の頁は、分類ではなくタグを予定する。** *"The list of such tags is not yet available."*（2026-09-14 の写し・[28 行目](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)・頁の最終更新は 2024-03-13 と書いてある）。分類、予定中のタグ、新規と legacy の経路は別のものである（`review-responses.md` §7）。
+- **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。1 回の決定で、保守された試験ではない。
+- **条文で比べる相手**: Unlicense・MIT-0・0BSD とは特許の許諾（§8）で、UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは条件の有無で違う（これらは通知の条件を 1 つ持つ）。数えは `gap-census.md` と register の B10。
 
-**逆側**: SimPL の理由は 1 回の決定で、保守された試験ではない。ACD の 1.0〜1.4 は別の識別子で凍結済みで、現在適用する 1.4 は 2026-11-23 に確定した（`FROZEN.md`・root `LICENSE`）。この答えの旧文は 1.4 を草案と呼んでいたが、分類の現況の照合とともに訂正した（2026-12-01）。後の版を出すとき、前の識別子が増殖と数えられるか、どれかを退かせるかは、記録の上で開いている（Q33 の追記）。差を条文で示しても、足りるかは審査する側の判断である（[`review-readings.md` §1.170](ACD-1.0.review-readings.md)）。
+**逆側**:
+
+- **差を条文で示しても、足りるかは審査する側の判断である。** 立証の責任は提出者に在る（[`review-readings.md` §1.170](ACD-1.0.review-readings.md)）。
+- **承認と重複が両立することは、重複でよいという意味ではない。** 新規の基準は既存に無い gap を求める。理事会は 2025-07 に、重複して使われていないものを承認しない状態に留める扱いも述べた（`board-decisions.md` §2）。使っているのは Steward 自身のリポジトリ 1 件で、出す版 1.4 ではない（B2）。
+- **BlueOak の分類の理由も、付けた時も分からない。** 一覧の語だけで、承認の動議に在ったかは確かめていない。`review-rules.md` が書くとおり、この一覧には誤りも在る。
+- **「重複」の札は承認の後に効く。** 採用を決める人に、その札ごと引かれる（B2 を悪くする）。Unlicense と同じ狭い枠でも同じである（`against.md` #7）。
+- **PHP・Zope・Unicode の「旧版」は、どれも前に承認された版だった。** ACD の 1.0〜1.6 はどれも承認されていないので、旧版として片づける手続きは当たらない。このリポジトリが適用する 1.6 も、出さない版である（Q32・Q39）。
+
+**2026-12-25 訂正（この答え）**: 旧文は「現在適用する 1.4」と書いていたが、適用は 2026-12-04 から 1.5、2026-12-25 から 1.6 である（`FROZEN.md`・root `LICENSE`）。旧文が別の AI（PR 5887 の作者）の報告として挙げていた「承認一覧の頁に分類が表示される」は、我々が取得した機械可読の一覧（2026-09-20・`review-rules.md` §1.102）に置き換えた。頁そのものの写しは無いままである。
 
 ---
 

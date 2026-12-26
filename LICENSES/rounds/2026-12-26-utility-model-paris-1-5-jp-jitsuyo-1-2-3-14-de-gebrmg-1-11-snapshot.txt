@@ -1,0 +1,56 @@
+Source: https://www.wipo.int/wipolex/en/text/288514
+        https://laws.e-gov.go.jp/api/2/law_data/334AC0000000123?elm=MainProvision-Article_14&law_full_text_format=json
+        https://www.gesetze-im-internet.de/gebrmg/__1.html
+        https://www.gesetze-im-internet.de/gebrmg/__11.html
+Law: Paris Convention (as amended 1979) / 実用新案法 (昭和34年法律第123号) / Gebrauchsmustergesetz (GebrMG)
+Articles: Paris Convention Article 1, Paris Convention Article 5, 第一条, 第二条, 第三条, 第十四条, GebrMG § 1, GebrMG § 11 (8 sections below; 24 lines of verbatim passages, 9 note lines)
+Retrieved: 2026-12-26 13:06:00 UTC by 採掘 94cc3c, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2c23eb8edc226f9794d4cb2ceccab98334ca3dd43fddb5efffb068f756a396c2 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 1.6, 1.12, 2.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Paris Convention Article 1 (Establishment of the Union; Scope of Industrial Property) =====
+"The countries to which this Convention applies constitute a Union for the protection of industrial property."
+"The protection of industrial property has as its object patents, utility models, industrial designs, trademarks,"
+"Industrial property shall be understood in the broadest sense and shall apply not only to industry and commerce proper,"
+"Patents shall include the various kinds of industrial patents recognized by the laws of the countries of the Union,"
+（注）URL: https://www.wipo.int/wipolex/en/text/288514 。頁の題は "Paris Convention for the Protection of Industrial Property (as amended on September 28, 1979) (Official translation)"。逐語は 1 条 (1) の全文と、(2)・(3)・(4) の冒頭の句（取得したエージェントは、この取得元から 1 段につき 125 字までしか引けなかった）。
+（注）要約で返った続き: (2) は service marks・trade names・原産地の表示と名称・不正競争の抑止を続けて並べる。(4) は輸入特許・改良特許・追加の特許と証明を例に挙げる。実用新案は (4) の例に無い（要約であって、条約の語ではない）。
+===== Paris Convention Article 5 (Patents; Utility Models; Industrial Designs) =====
+"Each country of the Union shall have the right to take legislative measures providing for the grant of compulsory licenses"
+"The foregoing provisions shall be applicable, mutatis mutandis, to utility models."
+"The protection of industrial designs shall not, under any circumstance, be subject to any forfeiture,"
+（注）上から A (2) の冒頭、A (5) の全文、B の冒頭。A の (1)・(3)・(4) は写していない。
+===== 実用新案法 第一条 (目的) =====
+「この法律は、物品の形状、構造又は組合せに係る考案の保護及び利用を図ることにより、その考案を奨励し、もつて産業の発達に寄与することを目的とする。」
+（注）e-Gov 法令 API 第 2 版の版の ID = 334AC0000000123_20260521_504AC0000000048（施行日 2026-05-21・現行）。実用新案法の 4 条とも同じ版。
+===== 実用新案法 第二条 (定義) =====
+「この法律で「考案」とは、自然法則を利用した技術的思想の創作をいう。」
+「この法律で「登録実用新案」とは、実用新案登録を受けている考案をいう。」
+「この法律で考案について「実施」とは、考案に係る物品を製造し、使用し、譲渡し、貸し渡し、輸出し、若しくは輸入し、又はその譲渡若しくは貸渡しの申出（譲渡又は貸渡しのための展示を含む。以下同じ。）をする行為をいう。」
+===== 実用新案法 第三条 (実用新案登録の要件) =====
+「産業上利用することができる考案であつて物品の形状、構造又は組合せに係るものをした者は、次に掲げる考案を除き、その考案について実用新案登録を受けることができる。」
+「実用新案登録出願前にその考案の属する技術の分野における通常の知識を有する者が前項各号に掲げる考案に基いてきわめて容易に考案をすることができたときは、その考案については、同項の規定にかかわらず、実用新案登録を受けることができない。」
+（注）1 項の各号（公知・公然実施・刊行物の記載）は、この写しに入れていない。
+===== 実用新案法 第十四条 (実用新案権の設定の登録) =====
+「実用新案権は、設定の登録により発生する。」
+「実用新案登録出願があつたときは、その実用新案登録出願が放棄され、取り下げられ、又は却下された場合を除き、実用新案権の設定の登録をする。」
+（注）3 項（公報への掲載）は入れていない。4 項は取っていない。
+===== GebrMG § 1 (Voraussetzungen des Schutzes) =====
+"(1) Als Gebrauchsmuster werden Erfindungen geschützt, die neu sind, auf einem erfinderischen Schritt beruhen und gewerblich anwendbar sind."
+"(2) Als Gegenstand eines Gebrauchsmusters im Sinne des Absatzes 1 werden insbesondere nicht angesehen:"
+"1. Entdeckungen sowie wissenschaftliche Theorien und mathematische Methoden;"
+"2. ästhetische Formschöpfungen;"
+"3. Pläne, Regeln und Verfahren für gedankliche Tätigkeiten, für Spiele oder für geschäftliche Tätigkeiten sowie Programme für Datenverarbeitungsanlagen;"
+"4. die Wiedergabe von Informationen;"
+"5. biotechnologische Erfindungen (§ 1 Abs. 2 des Patentgesetzes)."
+"(3) Absatz 2 steht dem Schutz als Gebrauchsmuster nur insoweit entgegen, als für die genannten Gegenstände oder Tätigkeiten als solche Schutz begehrt wird."
+（注）区切りの行の見出しの括弧の語は、法律の見出しではなく、この写しを作った側が付けた。頁の条に見出しは無い。
+===== GebrMG § 11 (Wirkung der Eintragung) =====
+"(1) Die Eintragung eines Gebrauchsmusters hat die Wirkung, daß allein der Inhaber befugt ist, den Gegenstand des Gebrauchsmusters zu benutzen. Jedem Dritten ist es verboten, ohne seine Zustimmung ein Erzeugnis, das Gegenstand des Gebrauchsmusters ist, herzustellen, anzubieten, in Verkehr zu bringen oder zu gebrauchen oder zu den genannten Zwecken entweder einzuführen oder zu besitzen."
+（注）見出しの括弧の語は、この写しを作った側が付けた。2 項（間接の侵害）は取ったが、この写しに入れていない。
+（注）取得の幅は 2026-12-26 13:04〜13:07 UTC（エージェント 3 本の実行の幅）。ヘッダの Retrieved はその幅の中の 1 点で、測った時刻ではない。

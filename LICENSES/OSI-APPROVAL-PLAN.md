@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: オーナー（一次読者）/ 次のセッションの実装者 / 週次の定期実行
-last-updated: 2026-12-22
+last-updated: 2026-12-25
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (ボトルネックの唯一の一覧) / LICENSES/FROZEN.md (凍結・投稿先・発信状態の単一ソース) / LICENSES/REVISION-PROTOCOL.md (1 ラウンドの手順とゲート) / LICENSES/ACD-1.0.review-rules.md (OSI の公表規則の原典読み)
 ---
 
@@ -54,7 +54,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 2. **条件を 1 つも課さないので、否決の最大の束が当たらない。** 否決の理由は「条件・利用制限・差別」と「起草の粗さ・解釈問題」の 2 束で（`ACD-OSI-BOTTLENECKS.md` 冒頭 6）、前者は §10.1（Work について You に、Dedicator の役で負うものを除き何も課さない）により構造上当たらない。OSI は条件を課さない型について外部の法律家の助言を取った（2015）。中身は非公開で、有利だったかも ACD に及ぶかも分からない。後者は次版で扱う問題だが、現行の 1.5 草案は `ACD-1.5-GATE.md` の一度だけの読みへ向けて固定中である。新しい指摘の検証・開示を続けることと、固定した本文を改めることを分ける（1.4 は凍結済み）。
 3. **新規ライセンスの基準 8 条は、どれも本文の中に答えが在る**（`ACD-1.0.gap-measurements.md` §1.134・英語の表は `REVIEWERS.md`）。「提出時に遵守できる」への答えは、受領者として Work を使う条件が無いことと、Dedicator の役で負う約束を分けて述べる（§2.6・§5・§10.1）。「完全なテキスト」は別のライセンスの条項を取り込む overlay ではないことから説明する。§1.10 は EU 指令を参照するので、外部参照の件数が 0 だという主張ではない。足りるかを決めるのが OSI である基準も在る。
 4. **承認済みの全部が持たない効果を、本文で示せる。** 作品を超える特許許諾を、条件が無く、許諾した者がその許諾の下で終了できない形で与えるものは 141 本中 0 本で、ACD は §8.4 + §8.2 でそれを与える（B10・基準 7）。
-5. **決める側の言葉が、この提出を門前払いにしていない。** 委員会の理由書は、審査対象の基準を *"written such that they can be used for software"* と述べ（CERN-OHL・2021・`board-decisions.md` §2e）、委員長は AI 向けの文書について、OSI が 1 本か複数かを決めないと述べた（2024・§2g）。理由書は使われていないことを *"not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"* と述べた（MIT-0・2020・`board-decisions.md` §2d）。理事会は *"a license should be rejected only if it violates the OSD"* と述べ（2025-07-18）、委員長（当時）は法的レビューについて *"we do not require review by a lawyer, only recommend it. That is not a blocker."* と述べた（2024-12）。同じスレッドで逆を述べた Piana 氏は同じ日に撤回した（#127）。「重複」は承認の区分としても存在する（MIT-CMU は *Redundant with More Popular* として承認）。
+5. **決める側の言葉が、この提出を門前払いにしていない。** 委員会の理由書は、審査対象の基準を *"written such that they can be used for software"* と述べ（CERN-OHL・2021・`board-decisions.md` §2e）、委員長は AI 向けの文書について、OSI が 1 本か複数かを決めないと述べた（2024・§2g）。理由書は使われていないことを *"not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"* と述べた（MIT-0・2020・`board-decisions.md` §2d）。理事会は *"a license should be rejected only if it violates the OSD"* と述べ（2025-07-18）、委員長（当時）は法的レビューについて *"we do not require review by a lawyer, only recommend it. That is not a blocker."* と述べた（2024-12）。同じスレッドで逆を述べた Piana 氏は同じ日に撤回した（#127）。「重複」は承認の区分としても存在する（MIT-CMU は *Redundant with More Popular* として承認）。**ただし不承認の理由にもなる**（2026-12-25 に足した）: 委員会は 2024-11 に、承認済みと同じ作用しか残らない形を [*"redundant and rejected as such"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L71) と書いた。提出で示す差は、作用する条（1.4 の §8.4）に置く（`board-decisions.md` §8.10）。
 
 理由の全文と、OSD 10 条・基準 8 条を本文で 1 つずつ通した表は `SUBMISSION-MATERIALS-CASE.md` の §1c に在る（2026-12-23 に `SUBMISSION-MATERIALS.md` から移した）。
 
@@ -250,7 +250,7 @@ AI がやること:
 
 | # | 行為 | 段 | 材料の置き場 |
 | :-: | :-- | :-: | :-- |
-| 1 | 凍結した出す版の新しい語を、1.0 との差として自分の言葉で `license-discuss` に出し、少なくとも 30 日置く。いまの計画では 1.4 の差は出さない（本申請は 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕・議題 66）。1.6 なら門が合格し 5 人が出す版を替え、確定・凍結した後（議題 114 の規則 6）〔**2026-12-22 注・issue 10493**: 議題 136 の (1) で 1.6 は出す版にならないので、この句は当たらない。差を出すのは 1.7（か 1.8）の確定の後で、1.6 の差は出さない —— 段 6b の行の同じ日の注〕（2026-11-23 まで「1.4 草案の」、2026-12-13 まで「確定した ACD-1.4 の」） | 6b | `SUBMISSION-MATERIALS.md` §0b・§0e（§0d は 1.4 の差の材料）、`CHANGES-ACD-1.6-FROM-1.0.txt`（2026-12-22 注: 出す版の差は同じ役の file を 1.7 の採用（議題 141）の後に本文の役が書く。"The new language" の表の当て直しは `SUBMISSION-MATERIALS-DEVICES.md`） |
+| 1 | 凍結した出す版の新しい語を、1.0 との差として自分の言葉で `license-discuss` に出し、少なくとも 30 日置く。いまの計画では 1.4 の差は出さない（本申請は 1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕・議題 66）。1.6 なら門が合格し 5 人が出す版を替え、確定・凍結した後（議題 114 の規則 6）〔**2026-12-22 注・issue 10493**: 議題 136 の (1) で 1.6 は出す版にならないので、この句は当たらない。差を出すのは 1.7（か 1.8）の確定の後で、1.6 の差は出さない —— 段 6b の行の同じ日の注〕（2026-11-23 まで「1.4 草案の」、2026-12-13 まで「確定した ACD-1.4 の」） | 6b | `SUBMISSION-MATERIALS.md` §0b・§0e（§0d は 1.4 の差の材料）、`CHANGES-ACD-1.7-FROM-1.0.txt`（2026-12-25 から在る。2026-12-26 まで、この欄は 1.6 の同じ役の `CHANGES-ACD-1.6-FROM-1.0.txt` を挙げ、1.7 の分は後で書くとしていた。1.8 を出すならその版の分を書く。"The new language" の表の当て直しは `SUBMISSION-MATERIALS-DEVICES.md`） |
 | 2 | 実在のプロジェクトに、使う意向を公に表明してもらえるか尋ねる | 6（B2） | `.github/ISSUE_TEMPLATE/acd-use.yml`（AI はこの窓口に投稿しない）、`SUBMISSION-MATERIALS.md` §1 の「使うと表明しているプロジェクト」の行 |
 | 3 | 法律家に読んでもらうよう頼む（**2026-12-13 から提出の条件ではない** —— 受けていないことは開示する・段 5。委員の側から、ボランティアの法律家に頼んで出し直せと勧めた先例がある: Perens 氏 2019 [*"get a lawyer volunteer to help you, and resubmit after that"*](rounds/2019-03-license-review-whonix-perens-lawyer-volunteer-observed.txt#L38-L39)・`review-readings-2.md` §1.258） | 5（B1） | `QUESTIONS-FOR-COUNSEL.md` |
 | 4 | 「OSI の承認がなぜ大事か」への答えを自分の言葉で持っておく（Phipps 氏 2020-12・`review-readings-2.md` §1.244） | 8 | `SUBMISSION-MATERIALS.md` §1 の「なぜ OSI の承認が大事か」の行 |
