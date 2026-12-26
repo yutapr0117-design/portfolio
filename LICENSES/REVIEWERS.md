@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.6.txt (applied since 2026-12-25; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -302,6 +302,11 @@ enough is yours to judge.
 | *"possible to comply with the license on submission"* | There is nothing to comply with as a recipient in respect of the Work (§10.1; a contributor who becomes a Dedicator is bound by the covenants, and a Dedicator who includes or causes inclusion of material submitted on other terms or excluded by §1.9 undertakes under §2.6 to identify it in a form accompanying the Work) *(2026-11-27: matched to the ACD-1.4 text.)* |
 | *"fill a gap that currently existing licenses do not fill"* | Compare the scope of the model and output patent grant (§§8.4–8.5), recipient conditions (§10.1), and express database extraction and re-utilisation (§7.2) together against the same approved licence. Section 8.2 separately addresses patent termination. The comparison corpus and nearest alternatives are identified above |
 | *"complete license"* | One file, no outside terms incorporated, no overlay (§1.10 names Article 4(3) of Directive (EU) 2019/790 only to define a term) *(2026-11-27: matched to the ACD-1.4 text.)* |
+
+**On *"every possible variation"*:** the Board rejected a submission on this standard on 2026-02-20, over a
+space in the text for the user's own words. ACD-1.4 has no such space, but it does not say in words what
+happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
+and what stays against us, are in [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-ii.
 
 **The complete adverse record** is [`ACD-1.0.against.md`](ACD-1.0.against.md); the objections that land
 come first in [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md). What the record already says in
