@@ -12,7 +12,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to
 
 **You are a volunteer. Nothing here is required reading.** Measured 2026-12-26, the analysis in
 this directory — everything except `rounds/` — is **1,285,422 words**, **219 times the licence** (re-measured by `sync_stated_counts.py`), and
-more than that in fact, because Japanese is not space-delimited. `rounds/` holds the primary
+more, because Japanese is not space-delimited. `rounds/` holds the primary
 sources verbatim so that every quotation can be checked against what was actually sent; **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
 that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' | xargs -0 cat | python3 -c "import sys; print(len(sys.stdin.read().split()))"`. `wc -w` gives about 2% more, because it splits the Japanese text differently.)*
@@ -22,7 +22,7 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 | | words | why |
 | :-- | --: | :-- |
 | [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence that would be submitted. Nothing outside it fixes it. **No project applies it now** (see #4 below). [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
-| the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **no project applies it now; the only one known to have applied any version is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
+| the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project known to have applied any version is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
 | [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **11,599** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
 **≈ 17,700 words** *(`wc -w`, 2026-12-26.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
@@ -46,8 +46,7 @@ decide what is worth translating, and gives you the commands to check the claims
   that is possible, and then grant a copyright license"*. ACD has both parts (§3, §4), with a licence that
   is granted worldwide, and licenses the Dedicator's patents (§8). Absence of recipient conditions
   (§10.1) does not establish OSD compliance: grant scope and legal effect still
-  require assessment. Sections 4.1–4.3 provide broad permissions. Each published
-  criterion is addressed below.
+  require assessment. Sections 4.1–4.3 provide broad permissions.
 - **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence reaching models and outputs whose feature comes from the Work** (§8.4); (ii) **no condition on you as a recipient** (§10.1); and (iii) **no way for the
   Dedicator to end that patent licence under the Dedication** (§8.2).
@@ -231,7 +230,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-25 01:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics — a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
+**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-25 01:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two topics: a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`
 or to SPDX, whose October 2026 guidelines do not count use
 [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56): only the steward's
@@ -267,7 +266,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
 **Check 453 in CI pins the SHA-256 of nineteen files** (`FREEZE-DATA` in `FROZEN.md`:
 each frozen text and descriptor, the SPDX XML of 1.0, 1.4, 1.5 and 1.6, and the appendix that keeps the last ACD-1.6 draft's header), none of them
-submitted for approval (ACD-1.6 is the one this repository applies) — so that an accidental edit fails the build rather than
+submitted for approval — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
 patched** — changing the wording underneath a live discussion would make your review of it
 meaningless.
