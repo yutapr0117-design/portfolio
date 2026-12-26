@@ -23,43 +23,40 @@ ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
       must be placed is the time it is submitted, so that the deeming in
       Section 10.4 for material submitted in confidence reaches that time limit
       (trial T458; ledger LH-139; the items for Sections 10.2 and 10.4 of
-      LICENSES/CHANGES-ACD-1.7.txt and item 29 of
+      LICENSES/CHANGES-ACD-1.7.txt and of
       LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). A contributor who submits
       material in confidence may then place a narrower notice until the
       material is first made available; read the other way, the ACD-1.6 wording
-      dedicated that part when it was sent. Narrower for recipients in that
-      case only. (+3 words.)
+      asked for that notice by the time the material was sent, although the
+      Dedication applied to it only from that later time. Narrower for
+      recipients in that case only. (+3 words.)
 
     * Section 1.3; Section 1.10; Section 2.5; Section 5.1; Section 6.4; Section
       9.1; Section 10.2; Section 10.4; Section 10.5: wording is shortened,
       without change of effect (15 changes; the trials are listed in
-      LICENSES/ACD-1.7-CHANGELIST.md; item 33 of
-      LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). The same in effect for
-      recipients. (-35 words.)
+      LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients. (-35
+      words.)
 
     * Section 1.3; Section 2.2; Section 3.2; Section 4.4; Section 5.2; Section
       5.6; Section 6.1; Section 6.3; Section 6.4; Section 7.2; Section 7.3;
       Section 10.1: wording is shortened, without change of effect (12 changes;
-      the trials are listed in LICENSES/ACD-1.7-CHANGELIST.md; item 33 of
-      LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). The same in effect for
-      recipients. (-22 words.)
+      the trials are listed in LICENSES/ACD-1.7-CHANGELIST.md). The same in
+      effect for recipients. (-22 words.)
 
     * Section 1.2; Section 1.4; Section 1.5; Section 1.6; Section 1.7; Section
       1.10; Section 1.11; Section 1.12; Section 2.1; Section 2.3; Section 2.4;
       Section 2.5; Section 2.6; Section 3.1; Section 4.2: wording is shortened,
       without change of effect (24 changes; the trials are listed in
-      LICENSES/ACD-1.7-CHANGELIST.md; item 33 of
-      LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). The same in effect for
-      recipients. (-39 words.)
+      LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients. (-39
+      words.)
 
     * Section 1.7; Section 1.11; Section 4.2; Section 5.2; Section 5.4; Section
       5.5; Section 6.1; Section 7.1; Section 7.2; Section 7.4; Section 7.5;
       Section 7.6; Section 8.1; Section 9.1; Section 9.2; Section 9.3; Section
       10.1; Section 10.2; Section 10.3; Section 10.6: wording is shortened,
       without change of effect (25 changes; the trials are listed in
-      LICENSES/ACD-1.7-CHANGELIST.md; item 33 of
-      LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). The same in effect for
-      recipients. (-52 words.)
+      LICENSES/ACD-1.7-CHANGELIST.md). The same in effect for recipients. (-52
+      words.)
 
     * Section 2.1: in the exception for a co-owner's share, the word holder is
       replaced in both places, so that the text reads "another co-owner" and
