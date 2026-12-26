@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -118,6 +118,7 @@ Filename links open the referenced document; the section, question and register 
 | How do I apply it? | §16.1 — its notice says to write `LicenseRef-ACD-1.4` while ACD-1.4 is not on the SPDX License List (the ACD-1.0 notice did not: [`errata.md`](ACD-1.0.errata.md) E1) |
 | How do I write it in an SBOM while unregistered? | [`FAQ.md`](FAQ.md) A10, A16 — `LicenseRef-ACD-1.4` for a component released under ACD-1.4, with the matching text; `LicenseRef-ACD-1.0` only for one that carries 1.0. A scanner that detects the family name alone has not established the version |
 | Can I relicense derivatives under anything? | Yes (§4.5), except that a Dedicator may not use it to impose on its own material what §5 forbids. [`faq.md`](FAQ.md) A23 — and what that does *not* change upstream: recipients keep the original Dedicator's grant (§4.6), so identify which part came from upstream before saying what the fork's terms govern |
+| Is it GPL-compatible? | **In our reading, yes, into GPL-2.0 and GPL-3.0; the FSF has not been asked.** ACD-1.4 asks nothing of a recipient (§10.1), so there is no term for the GPL to forbid. A Dedicator who puts their own ACD material into their own GPL program keeps the promise in §5.2(b) for that part (§4.5, last sentence), and should say that the part is also under ACD-1.4. [`review-responses.md`](ACD-1.0.review-responses.md) §7 |
 | Multiple rightsholders? | [`faq.md`](FAQ.md) A26 — each applies for what they hold; §2.7 keeps it honest. One contributor's notice cannot dispose of a colleague's rights; where several apply it, §1.4 makes it operate severally, so one act's failure does not undo another's |
 | Is a patch that a machine wrote, with no human author, a Contribution? | [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §2 — ACD-1.4 leaves it open: §1.9 says *“work of authorship”*, so on the narrow reading submitting the patch gives no licence from the submitter. What that costs, the notice that avoids it, and the later versions that changed the word. A worked case is in [`EXAMPLES.md`](EXAMPLES.md) section 3 |
 | Research and teaching? | [`faq.md`](FAQ.md) A25 — nothing required (§10.2: no attribution, no notice), but licence terms are not citation norms: a journal may ask its authors for citations under its own rules, and omitting a credit is a different thing from falsely claiming authorship (§11.3) |
