@@ -87,9 +87,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       and material sent for inclusion in something other than the Work that is
       offered with a notice of the Dedication. Material sent for discussion
       only, or marked as not a Contribution, is left out only if it is so
-      marked when it is sent, in the material or in a record published with it,
-      and only as to the person who made the mark and those on whose authority
-      it was made.
+      marked when it is sent, in the material or in a record published with it;
+      ACD-1.0 asked for no mark for the first and set no time or place for the
+      second. A mark that something is not a Contribution leaves it out only as
+      to the person who made the mark and those on whose authority it was made;
+      ACD-1.0 left it out altogether. A mark that material is for discussion
+      only leaves it out altogether, as ACD-1.0 did without a mark.
   14. Section 1.12 [ACD-1.0 Section 1.5, 15.2]. Narrower for recipients. A
       registered design is treated as a patent, so it is licensed and
       covenanted by Sections 2.3 and 2.5(b), and is not surrendered. ACD-1.0
