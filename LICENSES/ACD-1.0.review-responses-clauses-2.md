@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -159,6 +159,53 @@ of copyright** or words of the same purport **that such person knows to be false
 > adds is only clarity, and that weakens this part of the gap we claim.
 
 **なぜこう答えるか**: 問いは「どの制度の下で」と聞いているので、制度の名と条で答え、「許しが要る」とは言わない。条文の語は写しに当てた（`rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`・`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`・`rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`・`rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt`）。米国の fair use が学習に当たるかの判決は写しが無いので、当たるとも当たらないとも書かない。学習の写しは侵害でないという善意の議論が在ることは `against.md` #132 が記録している。**逆側**: 最後の段は、我々の gap の一部が法の動きで縮みうることを自分から述べる。氏の問いは別の提出への問いで、ACD への発言ではない。
+
+**Q. 献呈した者と書いた人が違うとき、書いた人の人格権はどうなるのか。会社が献呈すれば、社員や委託先の人格権も片づくのか。（2026-12-26 追加・issue 21638）**
+
+問いの元は Shuji Sado 氏が 2026-12-18 に、人格権の条を持つ別の提出（PMP-SBsSL 1.1）について書いた文である —— [*"where the copyright holder and the author are not the same person, the copyright holder cannot make such an agreement on behalf of the author merely by virtue of holding the economic rights."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L39-L41)
+
+> **English (ACD-1.4):**
+>
+> **No. A Dedicator cannot give up another person's moral rights, and ACD-1.4 does not claim to.**
+> Section 2.7 says that the Dedication "reaches only rights the Dedicator holds, now or in future", and
+> Section 11.4 that it grants no permission under "any right held by a person other than the
+> Dedicator". If a company applies ACD-1.4 to material whose author kept the moral rights, the waiver,
+> the covenant and the consent in Section 12 are the company's. The author's rights stay with the
+> author.
+>
+> **How often two people are involved depends on the law and on the contract.**
+>
+> - *Japan.* A program made at a company's initiative, by a person engaged in its business and in the
+>   course of duties, has the company as its author unless a contract or work rule says otherwise
+>   (Copyright Act, Article 15(2)). Then the Dedicator and the author are the same. For other works the
+>   company must also publish the work under its own name (Article 15(1)).
+> - *Germany.* The employer alone may exercise the economic powers in an employee's program, unless
+>   otherwise agreed (Copyright Act, section 69b(1)). The section does not give it the moral rights.
+> - *United Kingdom.* The rights to be identified and to object to derogatory treatment do not apply to
+>   a computer program (CDPA 1988, sections 79(2)(a) and 81(2)). They can apply to its manual or artwork.
+>
+> **Three things in ACD-1.4 help where there are two people.** An author who submits a Contribution
+> becomes a Dedicator of it, unless they state otherwise (Section 2.6), and a person can be a Dedicator
+> while holding only Moral Rights (Section 1.4), so the author's own waiver, covenant and consent come
+> with the patch. Any author may also apply the Dedication directly (Section 16.3). And a company that
+> is the Dedicator promises "not to authorise or assist any other person to exercise" Moral Rights in
+> the Work (Section 12.2), so it may not use its author to do what it promised not to do.
+>
+> **What stays open.** If a company releases work without asking its author, an author who kept moral
+> rights can still object where the law allows it, and nothing in the text warns You of that: Section
+> 13.2 gives no warranty that the Dedicator holds any right, and Section 2.6 does not require the
+> company to name such an author. Where an employee sends a patch for an employer, it can also be argued
+> which of them is "the person making it". This is a limit on the freedom to modify that comes from the
+> author's rights and not from a condition of ACD-1.4. We do not say that Section 12 removes it.
+>
+> EUPL, the only approved licence we found that names moral rights, has the same limit in its words:
+> under version 1.2 "the Licensor waives his right to exercise his moral right". No lawyer has checked
+> this answer.
+
+**なぜこう答えるか**: §12 を見た審査者は「人格権は片づいている」と読みやすい。片づくのは献呈した者自身の分だけなので、先に「いいえ」と言う。§2.6・§12.2・§16.3 は助けになる範囲だけを述べ、穴が閉じたとは書かない。読みの記録（`ACD-1.0.review-readings-10.md` §1.559）はこの文を「新しい不利ではない」と書いた —— ACD だけの弱点ではないという意味では今もそうだが、答えを持たない理由にはならない。
+**根拠**: 日本とドイツは [写し](rounds/2026-11-19-jp-chosakukenho-15-urhg-43-69b-employee-works-snapshot.txt)、英国は [写し](rounds/2026-11-20-cdpa-1988-s9-s78-s79-s81-s84-s94-legislation-gov-uk-snapshot.txt)、EUPL-1.2 は [L28](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L28)。国ごとの帰属の細かい点は `FAQ.md` A20 が持つ。
+**逆側**: (1) 人格権の条の働きが、前より狭く見える。(2) 同氏は同じ通で、著作者が自分のソフトウェアを MIT License で出せば、改変への同意か不行使の合意を推し量るのが合理的だと書いた —— 条が無くても足りる場面が在るということで、§12 の値打ちを下げる側にも読める。(3) §12.2 の「助力しない」は、雇用主が社員の権利の行使を支える義務を負う国では、その義務とぶつかりうる（`ACD-1.6-CLARITY-TRIAL.md` が記録・独と仏の法は確かめていない）。(4) 1.7 草案でも限界は残る。10.4 は提出を許した者のそれぞれを Dedicator にするが、提出もせず提出を許してもいない委託先はならない（`CHANGES-ACD-1.7.txt` の 1.7-61）。
+**合否**: (1) 「いいえ」を先に言っているか。(2) §2.6 と §12.2 を、残った穴を塞ぐものとして書いていないか。(3) 出す版を替える日に、条番号（§1.4・§2.6・§2.7・§11.4・§12・§13.2・§16.3）を当て直したか。
 
 **Q. §13 / §14 は Dedicator の側にしか利益が無い。公表されている新規ライセンスの基準は「licensor を構造的に優位に置く条項を持たない」と述べているが、これは当たらないのか。（2026-09-27 追加）**
 
