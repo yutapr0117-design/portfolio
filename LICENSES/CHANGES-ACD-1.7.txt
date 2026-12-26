@@ -512,35 +512,53 @@ Removed from ACD-1.4:
   Section 11.3, and Section 6.3 speaks only of a false claim about the
   Dedicator).
 
-  Words of ACD-1.4 that are gone although their clause has a counterpart, where
-  we read the effect as kept. Reasons given inside a clause: 1.6 (that no
-  permission fails for want of a legal person to hold it; Section 1.4 gives it
-  to the operator and to anyone the system acts for), 2.5 (that reliance is the
-  purpose of the Dedication, and that others are to incur effort and expense in
-  relying; Section 7.1 says that reliance is intended), 2.6 (that Section 6.5
-  states why it matters), 4.5 (that the licence imposes no condition), 8.2 (why
-  there is no patent retaliation provision; Section 4.1 says that nothing
-  terminates), 10.4 (why there is no termination provision), 12.3 (the purpose
-  of the dedication), and 12.5 (what survives). Statements: 2.3 (that nothing
-  You do or fail to do can cause You to lose a permission; Section 4.1), 9.2
-  (that the Dedication adds nothing where no right subsists), 11.3 (that the
-  Dedication does not make a false statement true; Section 6.3), 11.2 (naming
-  the Dedicator as an example of nominative reference; Section 6.2 keeps
-  stating truthfully who made the Work), 16.3 (that the Dedication is not
-  specific to a project, person, organisation, jurisdiction, or field), and
-  16.4 (that each name and identifier in this family continues to denote one
-  fixed text; Section 10.5 keeps the rule itself). Parts of a list: 4.3 (the
-  identity, character, size, and revenue of the user, and the number of users;
-  Section 4.2 names field, jurisdiction, purpose, scale, and identity), 5.2
-  (click-through terms; Section 5.1 covers any other collateral means), 10.3 (a
-  custom; Section 4.4 names requests, preferences, and expectations), 2.9
-  (revived by; Section 7.3 says that nothing given ends, narrows, or is
-  suspended), 14.1 (to You or to any other person; Section 8.2 does not say to
-  whom), and 10.2 (retaining this file; Section 4.1 imposes nothing). Two rules
-  are new and have no direction by themselves: a time counted from when the
-  Dedication is applied is counted for each piece of material separately
-  (Section 1.12), and any part of a Section that can stand alone is reformed or
-  severed by itself, where ACD-1.4 spoke of a provision (Section 9.2).
+  Words of ACD-1.4 that are gone although their clause has a counterpart,
+  where we read the effect as kept. Reasons given inside a clause: 1.6 (that
+  no permission fails for want of a legal person to hold it; Section 1.4
+  gives it to the operator and to anyone the system acts for), 2.5 (that
+  reliance is the purpose of the Dedication, and that others are to incur
+  effort and expense in relying; Section 7.1 says that reliance is
+  intended), 2.6 (that Section 6.5 states why it matters), 4.5 (that the
+  licence imposes no condition), 8.2 (why there is no patent retaliation
+  provision; Section 4.1 says that nothing terminates), 10.4 (why there is no
+  termination provision), 12.3 (the purpose of the dedication), and 12.5
+  (what survives). Statements: 2.3 (that nothing You do or fail to do can
+  cause You to lose a permission; Section 4.1), 2.6 (that no separate
+  instrument, assignment, or agreement is needed to place a Contribution
+  under the Dedication; under Section 10.4 the submission applies it, once
+  the notice of item 1.7-10 is shown), 4.1 (ACD-1.4 put "whatsoever" after
+  "for any purpose"; Section 2.2), 4.5 (that nothing limits what Your own
+  terms may be, requires them to reproduce this text, or obliges You in
+  respect of Your recipients, and that Your terms may impose conditions on
+  them; Section 4.3 lets You choose any terms, with the limit of item 1.7-31,
+  and Section 4.1 imposes nothing on You), 6.1 (ACD-1.4 said "whether or not
+  commercial" of Computational Use; Section 2.2 licenses it for any purpose,
+  and Section 4.2 limits no permission by purpose), 6.4 (that whether a right
+  subsists in a model or an output is not decided), 9.1 (that the Work may
+  consist of machine-generated material; Section 3.2 covers any such
+  part), 9.2 (that the Dedication adds nothing where no right subsists), 11.3
+  (that the Dedication does not make a false statement true;
+  Section 6.3), 11.2 (naming the Dedicator as an example of nominative
+  reference; Section 6.2 keeps stating truthfully who made the Work), 16.3
+  (that the Dedication is not specific to a project, person, organisation,
+  jurisdiction, or field, and that applying it needs no relationship with its
+  authors; Section 10.3 keeps that it needs no permission from them and no
+  notice to them), and 16.4 (that each name and identifier in this family
+  continues to denote one fixed text; Section 10.5 keeps the rule itself).
+  Parts of a list: 2.3 (sign, register, request; Section 4.2 says that You
+  need not know of or accept the Dedication, or inform anyone of
+  anything), 4.3 (the identity, character, size, and revenue of the user, and
+  the number of users; Section 4.2 names field, jurisdiction, purpose, scale,
+  and identity), 5.2 (click-through terms; Section 5.1 covers any other
+  collateral means), 10.3 (a custom; Section 4.4 names requests, preferences,
+  and expectations), 2.9 (revived by; Section 7.3 says that nothing given
+  ends, narrows, or is suspended), 14.1 (to You or to any other person;
+  Section 8.2 does not say to whom), and 10.2 (retaining this file;
+  Section 4.1 imposes nothing). Two rules are new and have no direction by
+  themselves: a time counted from when the Dedication is applied is counted
+  for each piece of material separately (Section 1.12), and any part of a
+  Section that can stand alone is reformed or severed by itself, where
+  ACD-1.4 spoke of a provision (Section 9.2).
 
   Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or

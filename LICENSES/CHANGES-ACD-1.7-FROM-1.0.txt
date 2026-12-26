@@ -558,26 +558,41 @@ Removed from ACD-1.0:
   from is often data about people); 12.5 (what the exception preserves); 16.4
   and 16.5 (why the name and the identifier are kept for one text).
 
-  Statements: 4.1 ("whatsoever", after "for any purpose"); 7.2 (that extraction
-  may be done "repeatedly and systematically, without limit and without
-  condition"; Section 2.2 names extracting and re-utilising, for any purpose,
-  and Section 4.1 says that no condition is imposed); 10.3 (that a custom
-  creates no obligation, and that not observing a request is no breach; Section
-  4.4 says that requests and expectations create none); 2.5 (that the Dedicator
-  will not call the Dedication "unsupported"; Section 5.3 keeps "ineffective");
-  2.8 (that a transferee may not make a Reservation; Section 7.2 binds the
-  transferee to the whole Dedication); 2.9 (that nothing "revives a right given
-  away"; Section 7.3 says that nothing ends or is suspended); 5.3 (that the
-  covenants "run with the Work"); 11.2 (the Dedicator as an example of
-  nominative reference; Section 6.2 keeps stating truthfully who made the
-  Work); 11.3 (that the Dedication does not make a false statement true); 15.6
-  (that the Dedication creates no agency, partnership, employment, or joint
-  venture); 15.7 (that it is "intended to operate under the law of each
-  jurisdiction in which the Work is used"; Section 9.3 says only that no law
-  and no forum is chosen); 16.3 (that the text is not specific to any project,
-  person, organisation, jurisdiction, or field).
+  Statements: 2.6 (that no separate instrument, assignment, or agreement is
+  required; under Section 10.4 the submission applies the Dedication, once
+  the notice of item 12 is shown; for what may be asked of a contributor, see
+  item 41); 4.1 ("whatsoever", after "for any purpose"); 4.5 (that nothing
+  limits what Your own terms may be, requires them to reproduce this text, or
+  obliges You in respect of Your recipients, and that Your terms may impose
+  conditions on them; Section 4.3 lets You choose any terms, with the limit
+  of item 34, and Section 4.1 imposes nothing on You); 6.1 ("commercial or
+  non-commercial", of Computational Use; Section 2.2 licenses it for any
+  purpose, and Section 4.2 limits no permission by purpose); 7.2 (that
+  extraction may be done "repeatedly and systematically, without limit and
+  without condition"; Section 2.2 names extracting and re-utilising, for any
+  purpose, and Section 4.1 says that no condition is imposed); 9.1 (that the
+  Work may consist of machine-generated material; Section 3.2 covers any such
+  part); 10.3 (that a custom creates no obligation, and that not observing a
+  request is no breach; Section 4.4 says that requests and expectations
+  create none); 2.5 (that the Dedicator will not call the Dedication
+  "unsupported"; Section 5.3 keeps "ineffective"); 2.8 (that a transferee may
+  not make a Reservation; Section 7.2 binds the transferee to the whole
+  Dedication); 2.9 (that nothing "revives a right given away"; Section 7.3
+  says that nothing ends or is suspended); 5.3 (that the covenants "run with
+  the Work"); 11.2 (the Dedicator as an example of nominative reference;
+  Section 6.2 keeps stating truthfully who made the Work); 11.3 (that the
+  Dedication does not make a false statement true); 15.6 (that the Dedication
+  creates no agency, partnership, employment, or joint venture); 15.7 (that
+  it is "intended to operate under the law of each jurisdiction in which the
+  Work is used"; Section 9.3 says only that no law and no forum is
+  chosen); 16.3 (that the text is not specific to any project, person,
+  organisation, jurisdiction, or field, and that applying it needs no
+  relationship with its authors; Section 10.3 keeps that it needs no
+  permission from them and no notice to them).
 
-  Parts of a list: 1.2 (the examples of material); 5.2 (click-through terms;
-  Section 5.1 covers any other collateral means); 11.1 (service marks; Section
-  6.2 names trademarks); 16.4 ("in any medium, for any purpose, without charge
-  or permission").
+  Parts of a list: 1.2 (the examples of material); 2.3 (sign, register,
+  request; Section 4.2 says that You need not know of or accept the
+  Dedication, or inform anyone of anything); 5.2 (click-through terms;
+  Section 5.1 covers any other collateral means); 11.1 (service marks;
+  Section 6.2 names trademarks); 16.4 ("in any medium, for any purpose,
+  without charge or permission").
