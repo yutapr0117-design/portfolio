@@ -413,13 +413,20 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Later exclusive licensees who are or become entitled to enforce the
        right or recover for its infringement, holders of a security interest in
        the right who become entitled to enforce the right, and those who later
-       take an application or a right on which a claim of Section 2.5(d) rests,
-       are named as bound; ACD-1.4 named successors and transferees. A trustee,
-       receiver, or similar officer in an insolvency is named directly; ACD-1.4
-       Section 2.9 treated one as a transferee. Those who may enforce the
-       Dedicator's Moral Rights in the Work, or its personal interests as an
-       author, after its dissolution as well as after its death, are bound
-       however their entitlement arose, for Sections 2.5(c) and 2.6.
+       take an application, a right to enforce a patent claim that Section
+       2.5(b) reaches, a right on which a claim of Section 2.5(d) rests, or, to
+       the extent that Section 5.6 limits it, a right in the Dedicator's other
+       material, are named as bound; ACD-1.4 named successors and those to whom
+       a Covered Right or a patent claim is transferred. A later owner of the
+       database right in a larger collection of the Dedicator that contains the
+       Work, for example, is bound, as far as the law permits, by the promise
+       not to use that right to stop You extracting the Work, and so is an
+       exclusive licensee of it who may enforce it. A trustee, receiver, or
+       similar officer in an insolvency is named directly; ACD-1.4 Section 2.9
+       treated one as a transferee. Those who may enforce the Dedicator's Moral
+       Rights in the Work, or its personal interests as an author, after its
+       dissolution as well as after its death, are bound however their
+       entitlement arose, for Sections 2.5(c) and 2.6.
    1.7-49. Section 7.4 [ACD-1.4 Section 5.3]. Narrower for recipients. A person
        who uses a permission without having received the Work, a Result, or
        anything else Section 7.4 names is not among those who may rely on the
@@ -435,9 +442,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-51. Section 7.5 [ACD-1.4 Section 2.8]. Heavier for the Dedicator. The
        Dedicator promises to transfer, license exclusively, or grant a security
        interest in a right, claim, or application that Section 7.5 names only
-       subject to the Dedication. ACD-1.4 said that a transferee is bound, and
-       asked no promise of the Dedicator. A breach is outside the limit of
-       liability (Section 8.2(c)).
+       subject to the Dedication. Those include a right to enforce a patent
+       claim that Section 2.5(b) reaches and, to the extent that Section 5.6
+       limits it, a right in the Dedicator's other material. ACD-1.4 said that
+       a transferee is bound, and asked no promise of the Dedicator. A breach
+       is outside the limit of liability (Section 8.2(c)).
    1.7-52. Section 7.6 [new]. Heavier for the Dedicator. On request, and at the
        requester's expense, the Dedicator will sign a document a public
        register needs to record the requester's licence under Section 2.2 or
@@ -600,20 +609,22 @@ Removed from ACD-1.4:
   applying it needs no relationship with its authors; Section 10.3 keeps that
   it needs no permission from them and no notice to them), and 16.4 (that each
   name and identifier in this family continues to denote one fixed text;
-  Section 10.5 keeps the rule itself). Parts of a list: 2.3 (sign, register,
-  request; Section 4.2 says that You need not know of or accept the Dedication,
-  or inform anyone of anything), 4.3 (the character, size, and revenue of the
-  user, and the number of users; Section 4.2 names field, jurisdiction,
-  purpose, scale, and identity), 5.2 (click-through terms; Section 5.1 covers
-  any other collateral means), 10.3 (a custom; Section 4.4 names requests,
-  preferences, and expectations), 2.9 (revived by; Section 7.3 says that
-  nothing given ends, narrows, or is suspended), 14.1 (to You or to any other
-  person; Section 8.2 does not say to whom), and 10.2 (retaining this file;
-  Section 4.1 imposes nothing). Two rules are new and have no direction by
-  themselves: a time counted from when the Dedication is applied is counted for
-  each piece of material separately (Section 1.12), and any part of a Section
-  that can stand alone is reformed or severed by itself, where ACD-1.4 spoke of
-  a provision (Section 9.2).
+  Section 10.5 keeps the rule itself). Parts of a list: 1.7 (extraction and
+  normalisation, as examples of Computational Use; Section 1.9 covers any
+  automated processing), 2.3 (sign, register, request; Section 4.2 says that
+  You need not know of or accept the Dedication, or inform anyone of anything),
+  4.3 (the character, size, and revenue of the user, and the number of users;
+  Section 4.2 names field, jurisdiction, purpose, scale, and identity), 5.2
+  (click-through terms; Section 5.1 covers any other collateral means), 10.3 (a
+  custom; Section 4.4 names requests, preferences, and expectations), 11.1
+  (service marks; Section 6.2 names trademarks), 2.9 (revived by; Section 7.3
+  says that nothing given ends, narrows, or is suspended), 14.1 (to You or to
+  any other person; Section 8.2 does not say to whom), and 10.2 (retaining this
+  file; Section 4.1 imposes nothing). Two rules are new and have no direction
+  by themselves: a time counted from when the Dedication is applied is counted
+  for each piece of material separately (Section 1.12), and any part of a
+  Section that can stand alone is reformed or severed by itself, where ACD-1.4
+  spoke of a provision (Section 9.2).
 
   Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or

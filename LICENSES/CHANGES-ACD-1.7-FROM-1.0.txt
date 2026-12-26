@@ -391,13 +391,14 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       5.1, 5.2, and 12.2. Exclusive licensees who are or become entitled to
       enforce the right or to recover for its infringement, holders of a
       security interest who become entitled to enforce it, and those who later
-      take an application, a claim the Dedicator may enforce but does not own,
-      or a right on which a claim of Section 2.5(d) rests, are named; ACD-1.0
-      named successors and those to whom a Covered Right or a patent claim is
-      transferred. Those who may enforce Moral Rights or an author's personal
-      interests are bound after a dissolution as well as after a death, however
-      their entitlement arose, and as to the waiver and the consent as well as
-      the covenant.
+      take an application, a claim the Dedicator may enforce but does not own
+      or the right to enforce it, a right on which a claim of Section 2.5(d)
+      rests, or, to the extent that Section 5.6 limits it, a right in the
+      Dedicator's other material, are named; ACD-1.0 named successors and those
+      to whom a Covered Right or a patent claim is transferred. Those who may
+      enforce Moral Rights or an author's personal interests are bound after a
+      dissolution as well as after a death, however their entitlement arose,
+      and as to the waiver and the consent as well as the covenant.
   51. Section 7.3 [ACD-1.0 Section 2.9]. Narrower for recipients. ACD-1.0 said
       that the Dedication is fully performed when it is applied, leaves no
       continuing obligation on the Dedicator, and so is not executory. That is
@@ -424,11 +425,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
   54. Section 7.5 [ACD-1.0 Section 2.8, 15.6]. Heavier for the Dedicator. The
       Dedicator promises to transfer, license exclusively, or grant a security
       interest in a right, claim, or application that Section 7.5 names only
-      subject to the Dedication. ACD-1.0 said that a transferee takes subject
-      to it, and asked no promise of the Dedicator; its Section 15.6 said that
-      it "imposes no duty upon the Dedicator to any person", which is not said
-      here. Liability for a breach is outside the limit of Section 8.2 (Section
-      8.2(c)).
+      subject to the Dedication. Those include, to the extent that Section 5.6
+      limits it, a right in the Dedicator's other material. ACD-1.0 said that a
+      transferee takes subject to it, and asked no promise of the Dedicator;
+      its Section 15.6 said that it "imposes no duty upon the Dedicator to any
+      person", which is not said here. Liability for a breach is outside the
+      limit of Section 8.2 (Section 8.2(c)).
   55. Section 7.6 [ACD-1.0 Section 2.9]. Heavier for the Dedicator. On request,
       and at the requester's expense, the Dedicator will sign a document a
       public register requires to record the requester's licence under Section
@@ -616,9 +618,10 @@ Removed from ACD-1.0:
   relationship with its authors; Section 10.3 keeps that it needs no permission
   from them and no notice to them).
 
-  Parts of a list: 1.2 (the examples of material); 2.3 (sign, register,
-  request; Section 4.2 says that You need not know of or accept the Dedication,
-  or inform anyone of anything); 5.2 (click-through terms; Section 5.1 covers
-  any other collateral means); 11.1 (service marks; Section 6.2 names
-  trademarks); 16.4 ("in any medium, for any purpose, without charge or
-  permission").
+  Parts of a list: 1.2 (the examples of material); 1.7 (extraction and
+  normalisation, as examples of Computational Use; Section 1.9 covers any
+  automated processing); 2.3 (sign, register, request; Section 4.2 says that
+  You need not know of or accept the Dedication, or inform anyone of anything);
+  5.2 (click-through terms; Section 5.1 covers any other collateral means);
+  11.1 (service marks; Section 6.2 names trademarks); 16.4 ("in any medium, for
+  any purpose, without charge or permission").
