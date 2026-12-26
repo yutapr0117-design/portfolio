@@ -303,13 +303,13 @@ depend on whether a Reservation exists, and the question narrows to the case whe
 the exception alone, for example where the licence is held ineffective.
 
 **What is moving there (added 2026-12-26, issue #21594).** On 3 November 2026 Advocate General Szpunar
-delivered his Opinion in Case C-250/25, *Like Company v Google Ireland*. It does not bind the Court, no
-judgment has been given, and he himself calls the training questions
-[*"purely hypothetical in the main proceedings"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L16). Four of his points bear on this question.
+delivered an Opinion in Case C-250/25, *Like Company v Google Ireland*. It does not bind the Court, no
+judgment has been given, and the Opinion itself calls the training questions
+[*"purely hypothetical in the main proceedings"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L16). Four of its points bear on this question.
 (a) The text-and-data-mining exception [*"does, in principle, apply"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L24) to copies made to train a
 large language model. (b) Where a rightholder has reserved the use in an appropriate manner, developers
 [*"could only do so if they obtained a licence to that effect from the rightholder."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L33) (c) No
-single form is prescribed: he does not exclude that natural-language reservations in a website's terms
+single form is prescribed: the Opinion does not exclude that natural-language reservations in a website's terms
 [*"could"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L40) [*"be regarded as appropriate"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L41) where machines can understand them.
 (d) Copies of protected works that a model generates as outputs
 [*"are, in themselves, actionable."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L22) The extracts were read through a fetch tool that stops
