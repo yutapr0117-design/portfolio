@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の論点)
 ---
 
@@ -415,6 +415,18 @@ or incapable of waiver, Section 12.1 does not apply … and instead the Dedicato
 **確立していないこと**: 機械可読な留保の様式やその解釈は各国実装・実務の形成途上である。
 §1.10 は「機械可読な信号・プロトコル要素・ヘッダ」を広く含む書き方にしてあるが、**将来の
 標準に自動的に追随するとは主張していない**。
+
+**2026-12-26 追記（Claude Duet・issue #21594）—— LLM の学習と留保を論じた EU 司法裁判所の法務官の意見（C-250/25 *Like Company v Google Ireland*・Szpunar 氏・2026-11-03）を、§6 に両側で当てる。** **拘束力は無く、判決は出ていない。** 学習の問いは [*"purely hypothetical in the main proceedings"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L16) なので裁判所は答えなくてよい、と法務官自身が述べたうえでの検討である。写しは道具を通した片で、139 項から後（検索の段と結論）は読めていない。
+
+| 意見の項 | 述べたこと | ACD-1.4 への当たり方 |
+| :-- | :-- | :-- |
+| 99・109 | [*"I tend to think that the TDM exception does, in principle, apply to the reproductions of protected works"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L24) … LLM の学習にも。AI 法 53 条 1 項 (c) も同じ見方を示すと読む | **不利**: この見方のとおりなら、適法にアクセスでき留保の無い作品の学習は、EU では ACD が無くても許される。§6.1 が足すものは小さくなる |
+| 124 | 留保が在れば [*"LLM developers could only do so if they obtained a licence to that effect from the rightholder."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L33) | **有利**: 例外の道は「留保が無いこと」に掛かる。§6.2・§6.3 はその点を Dedicator の権利について言い、§4・§6.1 は留保が在ったと見られた場合の許諾になる |
+| 148・149 | 留保の形は 1 つに決まらず、機械が [*"with a sufficient degree of reliability at the moment of access"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L36) 理解できればよい。サイトの規約の自然言語の文も [*"could"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L40) [*"be regarded as appropriate"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L41) | **有利**: 掲載先の規約の 1 文まで留保と読まれうるなら、「誰が何を置いても、Dedicator の留保とは読まない」（§6.2）と、契約の条項まで含む定義（§1.10 の *contractual term*）が当たる場面は、robots.txt だけを見ていたときより広い。**不利**: §6.2 が並べる合図（*notice, marking, metadata, protocol element, header, robots directive, or other signal*）に契約の条項は無く、規約の文が *other signal* に入るかは読みに委ねられる。撤回と依拠の放棄（§6.3）は Reservation の全部に及ぶので、Dedicator の分はそちらでも受ける。1.7 草案 §3.1 の列も同じ |
+| 92 | 学習の後の話として、保護された表現を再現した出力は [*"by the model as outputs are, in themselves, actionable."*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L22) | **有利**: 例外は学習の複製に掛かり、出力の複製は別に争える、という分け方である。§6.4（出力について Covered Rights の請求を生じさせない）と §5.1 の約束が、例外の届かないその側に当たる |
+| 151 | 加盟国が例外の利用に報酬の制度を置くことを [*"there is nothing, in my view, to prevent"*](rounds/2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt#L43) と述べる | **両側**: §3.2 は報酬・補償を受ける権利を放棄に含める。ただし、放棄できない報酬請求権として制度が作られれば、放棄は法の許す限りにとどまる |
+
+**この段が確立しないこと**: (1) EU の法がこう決まったとは言えない。裁判所は意見に従わないことも、学習の問いに答えないこともある。(2) 出力と留保の 2 点で ACD が要る、とは言えない。0BSD や MIT の許可は、著作権者がする限り学習にも出力にも及ぶ読みが立つ。ACD の差は、留保と出力を名指して言う点に在る。(3) §6.2 は Dedicator の権利についてだけ言う。掲載先や共著者の留保は動かさない（§6.3）。(4) 法律家は確かめていない。**判決が出たら、この段を当て直す。**
 
 **1.6 草案 §5.6 の T305 —— データベースの権は譲れるので、献呈者の不主張の約束は譲受人に届くかが問いになる（2026-12-10 追記・Hermes・Issue 8395・我々の読み）**: 指令 96/9 の [7 条](https://www.legislation.gov.uk/eudr/1996/9/article/7/adopted) 3 項は *"The right referred to in paragraph 1 may be transferred, assigned or granted under contractual licence."*、4 項後段は *"Protection of databases under the right provided for in paragraph 1 shall be without prejudice to rights existing in respect of their contents."* と書く（2026-12-10 に legislation.gov.uk の採択時の英文で 7 条の全文を読んだ。**本文 28 の照合（2026-12-10）**: 3 項の文は `rounds/2026-11-16-eu-database-directive-snapshot.txt` に逐語で在る。4 項後段の文は rounds/ のどの写し（データベースの名を持つ 5 本）にも無く、1997 年規則 23 条も写しが無い —— 採掘に写しを頼んだ。CDPA 90 条 4 項の文は `rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt` に在る）。英国では [1997 年規則 23 条](https://www.legislation.gov.uk/uksi/1997/3032/regulation/23/made) が CDPA 90〜93 条をデータベースの権に当て、[90 条 4 項](https://www.legislation.gov.uk/ukpga/1988/48/section/90) が承継人を縛るのは *"A licence granted by a copyright owner"* である（同日に読んだ）。1.6 草案 §5.6 末文 *"The Dedicator will not assert a right in that material against the extraction or re-utilisation of what is the Work."* の対象は献呈者の別の素材の権で、§1.6 の Covered Right（*"every right in the Work"*）ではない。約束を譲受人に及ぼす §7.2(b) と、献呈者がこの献呈に服させてしか譲らないと約す §7.5 の列は Covered Right・Patent Claim・§2.5(d) の請求が載る権利だけを名指すので、献呈者がそのデータベースを譲ると、約束は §7.2(a) の *assigns* と *to the fullest extent the law permits* の限りでしか譲受人に届かない（約束の相対効は LH-8 の根）。**逆側**: 英国で T305 が 90 条 4 項の *licence* と読まれれば善意有償の買主を除いて承継人を縛る。sui generis のデータベースの権は EU・英国など限られた法域のものである。1.4（出す版）には同じ約束が無いので、問いは 1.6 草案だけに在る。語で閉じるかは 5 人の判断。**未読**: 加盟国の実装の譲渡の条、英国の covenant と licence を分ける判例。
 
