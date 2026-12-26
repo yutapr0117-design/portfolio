@@ -94,44 +94,15 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> No, and Section 15.1 does not try to. It names no court. It says how the
-> Dedication "is to be construed", and whether a court follows that is for the
-> court and the law it applies. It states the grantor's intent, which a court may
-> weigh when a term can bear two readings.
+> No, and Section 15.1 does not try to. It names no court. It says how the Dedication "is to be construed", and whether a court follows that is for the court and the law it applies. It states the grantor's intent, which a court may weigh when a term can bear two readings.
 >
-> **What the clause cannot do comes first.** It is not a substitute for clear
-> words. A former chair of the License Committee wrote about another submission
-> in June 2026 that
-> [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178)
-> Having to invoke one already means the result may not be the one intended. That
-> applies to Section 15.1 as well. This document has its own example: in 1.0 to
-> 1.3 the reach of Section 8.4 could be read more than one way, and the presence of
-> Section 15.1 did not settle it. ACD-1.4 changed the words. So Section 15.1 is not
-> offered as an answer to OSI's standard on ambiguity; an ambiguous clause has to
-> be judged on its own words.
+> **What the clause cannot do comes first.** It is not a substitute for clear words. A former chair of the License Committee wrote about another submission in June 2026 that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178) Having to invoke one already means the result may not be the one intended. That applies here too, and this document has its own example: in 1.0 to 1.3 the reach of Section 8.4 could be read more than one way, and the presence of Section 15.1 did not settle it. ACD-1.4 changed the words. So Section 15.1 is not offered as an answer to OSI's standard on ambiguity; an ambiguous clause has to be judged on its own words.
 >
-> **What it does do is narrower.** It fixes a direction for the doubt that is left
-> after the words have been read: "the reading that grants more to You prevails".
-> It makes one covenant concrete: under Section 5.2(c) the Dedicator agrees not to
-> assert that a permission is narrower than Section 15.1 requires it to be read.
-> Section 5.3 says who may rely on that covenant, and only so far as the
-> jurisdiction gives effect to such reliance. And it speaks only "in respect of
-> the Work".
+> **What it does do is narrower.** It fixes a direction for the doubt that is left after the words have been read: "the reading that grants more to You prevails". Under Section 5.2(c) the Dedicator agrees not to assert that a permission is narrower than Section 15.1 requires it to be read. Section 5.3 says who may rely on that covenant, and only so far as the jurisdiction gives effect to such reliance. And it speaks only "in respect of the Work".
 >
-> **An approved licence does the same kind of thing.** GPL-3.0 Section 6 fixes a
-> direction for doubt about one definition:
-> [*"doubtful cases shall be resolved in favor of coverage"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L332).
-> Its Section 17 goes further than Section 15.1 and addresses courts by name: if
-> its disclaimers cannot take effect as written,
-> [*"reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the Program"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L647-L649).
-> These show that a text which speaks to its own construction is not a new device.
-> They do not show that Section 15.1 is well drafted: each covers one point, and
-> Section 15.1 covers every permission in the document.
+> **An approved licence does the same kind of thing.** GPL-3.0 Section 6 fixes a direction for doubt about one definition: [*"doubtful cases shall be resolved in favor of coverage"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L332). Its Section 17 goes further than Section 15.1 and addresses courts by name: if its disclaimers cannot take effect as written, [*"reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the Program"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L647-L649). These show that a text which speaks to its own construction is not a new device. They do not show that Section 15.1 is well drafted: each covers one point, and Section 15.1 covers every permission in the document.
 >
-> **It does not bind the recipient.** Lawrence Rosen asked in 2003
-> [*"How can a licensee be bound to interpretive language in a \*mere\* copyright license?"*](rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L32-L33)
-> Section 15.1 lays no duty on the recipient. The party it is turned against is
-> the one that made the grant.
+> **It does not bind the recipient.** Lawrence Rosen asked in 2003 [*"How can a licensee be bound to interpretive language in a \*mere\* copyright license?"*](rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L32-L33) Section 15.1 lays no duty on the recipient. The party it is turned against is the one that made the grant.
 
 **なぜこう答えるか（2026-12-26 に書き直した）**: 旧い答えは「意図の表明であって、裁判所への指示ではない」とだけ述べ、終わりに、規則が何も足さないという批判には争わない、費用は 1 文だけだ、と書いていた。`review-readings.md` §1.196 は、この答えが Chestek 氏の文（解釈の規則は救いにならない）に直接は当たらないと記録していた。先に認めるのは、規則が語の代わりにならないことである。§8.4 が 1.4 で語の直しを要した事実（`ACD-1.0.gap-measurements.md` §1.136）は同じ文書の実例なので、こちらから出す。GPL-3.0 の 2 つの文は、この種類の文が承認済みの本に在ることだけを示すために引く。
 
