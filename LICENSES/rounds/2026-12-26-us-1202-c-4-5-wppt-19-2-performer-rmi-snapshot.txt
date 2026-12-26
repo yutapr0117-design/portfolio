@@ -1,0 +1,22 @@
+Source: https://www.law.cornell.edu/uscode/text/17/1202
+        https://www.wipo.int/wipolex/en/text/295578
+Law: 17 U.S.C. §1202(c) (United States Code, Title 17) and the WIPO Performances and Phonograms Treaty (1996)
+Articles: §1202(c)(4), Article 19(2) (2 sections below; 3 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-26 04:23:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 33d43c601a913b83b0cd6a5e05d5f38b580754bbd7ed36c8739b0abcaabcf4b1 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 5.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §1202(c)(4) and (5) (performers and audiovisual credits in the definition of copyright management information) =====
+"(4) With the exception of public performances of works by radio and television broadcast stations, the name of, and other identifying information about, a performer whose performance is fixed in a work other than an audiovisual work."
+"(5) With the exception of public performances of works by radio and television broadcast stations, in the case of an audiovisual work, the name of, and other identifying information about, a writer, performer, or director who is credited in the audiovisual work."
+（注）Cornell LII の頁（https://www.law.cornell.edu/uscode/text/17/1202）。取得の道具は 125 字以内の連続した逐語の片で返し（(4)・(5) は 3 片ずつ）、片の継ぎ目に空白 1 つを置いて結んだ。道具が返した取得時刻は 2026-12-20 01:29 UTC の保存した写し（stored copy）。(c) の柱書・(1)〜(3)・(6)〜(8) は rounds/2026-12-11-us-1202-c-wct-12-2-rmi-numbers-codes-snapshot.txt に在り、その写しは (4)・(5) を写していないと自分で書いていた。
+
+===== WIPO Performances and Phonograms Treaty Article 19(2) (rights management information) =====
+"As used in this Article, “rights management information” means information which identifies the performer, the performance of the performer, the producer of the phonogram, the phonogram, the owner of any right in the performance or phonogram, or information about the terms and conditions of use of the performance or phonogram, and any numbers or codes that represent such information, when any of these items of information is attached to a copy of a fixed performance or a phonogram or appears in connection with the communication or making available of a fixed performance or a phonogram to the public."
+（注）WIPO Lex の WPPT の頁（https://www.wipo.int/wipolex/en/text/295578・1996-12-20 ジュネーブ採択）。連続した 6 片で返り、片の継ぎ目に空白 1 つを置いて結んだ。
+（注）読み（1.7 草案 5.2）: 5.2 が除去・改変を許す情報の列（the Work・its author・a holder of a right in it・terms of its use）は WCT 12 条 (2) の型で、権利を持たない実演家・レコード製作者・映像の脚本家と監督の名を語では名指さない。逆側: 実演や録音の権利を持つ人は「a holder of a right in it」に当たり、題と実演を特定する情報は「identifies the Work」に当たりうる。
