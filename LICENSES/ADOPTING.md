@@ -41,7 +41,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   receipt of a copy alone does not answer those questions. A gift
   revoked in any of these ways is revoked against that recipient only. No lawyer has checked how any
   rule in this item applies here.
-- **You give up credit.** Nobody has to keep your name or any notice (§10.2). If they keep a notice that came with the work, ACD-1.4 §11.3 says that doing so does not represent that you endorsed their version. You may ask for credit, but a request creates no obligation (Section 10.3 of ACD-1.4; earlier versions say the same under another number); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
+- **You give up credit.** Nobody has to keep your name or any notice (§10.2). If they keep a notice that came with the work, ACD-1.4 §11.3 says that doing so does not represent that you endorsed their version. You may ask for credit, but a request creates no obligation (Section 10.3, in every version from ACD-1.0 to ACD-1.4); §11.3 leaves a false claim of authorship or endorsement outside the Dedication’s reach.
 - **You may also give up claims for uses that happened before you applied it.** §3.2 makes the surrender in §3.1, and any waiver under §3.3, for the full term, and has it include
   *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"*, and nothing in it
   limits that to uses after you apply ACD (errata [E96](ACD-1.0.errata-2.md); the third sentence of Section 2.1 of ACD-1.5 has the same reach). Whether a claim that has already arisen

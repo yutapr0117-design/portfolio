@@ -328,7 +328,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
 > resolve and that no defined term goes unused. They cannot see a sentence that is well formed and wrong,
-> and two were found by reading. Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
+> and reading has found several (`REVIEWERS.md` counts the wordings known to read two ways). Two examples: Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
 > E87). The second and last sentences of Section 4.5 can be read against each other (erratum E97). Both are
 > what a long text with parallel clauses invites.
 >
@@ -414,7 +414,7 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 （`ACD-1.0.board-decisions.md` §4・§4a）。自主的に撤回する方針は維持するが、
 その判断の記録には発言の主体・根拠・手続上の位置付けも残し、個人の異議を OSI の決定と呼ばない。
 
-**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（対処は済んでいる）、名称（後の版で変えられるので撤回理由にならない。いつ見直すかは Q14）。
+**撤回しない条件**（指摘は受けるが設計として維持する）: 特許報復条項の不在（§4 の A で述べたとおり —— 「意図的」と書いたのは 1.0・1.1 の §8.2 の語で、1.2 以降の §8.2 は不在を、条件を認めない構造（§10.1）から従うものとし、*"rather than from a policy preference expressed here"* と意図の選びでないことを明言する）、長さ（1.4 では解消していない。A3 のとおり費用として認め、答えは後の短い版とする）、名称（後の版で変えられるので撤回理由にならない。いつ見直すかは Q14）。
 
 ### Q21. 最初の投稿を自分の言葉で書くための材料はどこにある？
 

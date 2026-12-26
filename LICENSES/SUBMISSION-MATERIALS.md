@@ -59,7 +59,7 @@ SUBMISSION-TARGET が示す ACD-1.4 である。1.0 向けの旧文面は同フ�
 4. 法的レビューが無いことと、AI の関与を先に言う（§1 の表の該当行）
 5. 入口の `REVIEWERS.md` を完全な URL で指す（https://github.com/yutapr0117-design/portfolio/blob/main/LICENSES/REVIEWERS.md。GitHub なら表が描画され、Pages の `.md` は生の文字列である）
 
-§1c の理由 5 つと §2 の反論は、メールへ全部は載せない。1 つ足すなら理由 2（OSI の FAQ が挙げた穴）である。
+§1c の理由 6 つと §2 の反論は、メールへ全部は載せない。1 つ足すなら理由 2（OSI の FAQ が挙げた穴）である。
 
 ## 0c. OSI へ尋ねる段の材料（文面ではない・`OSI-APPROVAL-PLAN.md` §3.8 の 5）
 

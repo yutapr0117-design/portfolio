@@ -271,13 +271,13 @@ This question comes before the others, so it is answered first. The quotations a
 ### 2. How ACD-1.0 differs from the closest OSI-approved licences
 
 **The gap, in one sentence, stated so that it can be falsified.** No OSI-approved instrument
-grants all three of these at once: **(i)** a grant that expressly reaches **non-copyright rights
-in data** — in the EU the sui generis database right, whose own verbs are *extraction* and
-*re-utilisation*; **(ii)** a **patent licence that survives the transformation of the work into a
-model** and the outputs of that model; and **(iii)** **no condition on the licensee at all**.
-**Two of the three exist in several approved licences. The three together do not.** (ii) and
-(iii) differ in effect; (i) differs in what is stated, not in what an unrestricted permission may
-already reach (`ACD-1.0.gap-measurements.md` §1.134). This is
+grants all three of these at once (section numbers of ACD-1.4, as in part 1): **(i)** a **patent
+licence that survives the transformation of the work into a model** and the outputs of that model
+(§8.4); **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
+(§10.1); and **(iii)** **no way for the licensor to end that patent licence under the licence's own
+terms** (§8.2). **Each has a neighbour among approved licences. The three together do not.** Naming
+the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
+unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134), and is not counted. This is
 checkable from the grant clauses themselves rather than from what the texts omit, and the
 clause-by-clause reading is in `ACD-1.0.gap-measurements.md` §1.96.
 
@@ -534,13 +534,13 @@ used" is a common way for a submission to overreach, and the honest position is 
 the first submission, or 30 days after a revision, and says it may be extended
 ([the page, as fetched on 2026-09-14](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)). The two licences for AI
 models that were in review this year both took longer, and in the copy of the archive we last fetched
-(2026-12-25 01:01 UTC) neither has an announced outcome. Both drew real review.
+(2026-12-26 08:35 UTC) neither has an announced outcome. Both drew real review.
 
 | | ModelGo (MG0-2.0, MG-BY-2.0) | OpenMDW-1.1 |
 |---|---|---|
 | First submitted | February 2025 | August 2026 |
 | Revised | several times; the third resubmission was in December 2025, and one clause changed again on 2026-09-23 | no resubmission |
-| What the list did | questions in each round; on 2026-09-07 McCoy Smith asked for [*"one more chance"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L42) to comment, and a final call followed on 2026-09-16 | 86 messages in August 2026; 105 from 20 people when we counted on 2026-09-10 |
+| What the list did | questions in each round; on 2026-09-07 McCoy Smith asked for [*"one more chance"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L42) to comment, under the subject "FINAL CALL FOR COMMENTS", and on 2026-09-16 he suggested changing the termination clause of MG-BY-2.0 | 86 messages in August 2026; 105 from 20 people when we counted on 2026-09-10 |
 | Last message we hold | 2026-10-25, the author: [*"Any word on the vote for MG0 and MG-BY?"*](rounds/2026-10-25-license-review-modelgo-vote-inquiry-observed.txt#L40) | 2026-09-14 |
 
 **ModelGo's author did get an answer, and it explains part of the wait.** After follow-ups in January, May and July 2026,
@@ -553,12 +553,17 @@ counted from the final submission, that the Board does not meet in August, and t
 was already in the archive when that was written, and we held a copy from 2026-09-21. It also gave OpenMDW's thread as 48
 messages, an early count.)*
 
-**What we take from this.** A revision moves the date, so the text should be settled before it is sent. A quiet list is
+**What we take from this.** A revision moves the date, so the text should be settled before it is sent. That may not be
+enough: the reply treats the author's message of 26 May 2026 as what appears to be the last re-submission, while saying that it does
+not appear to have changed the text. A quiet list is
 not a verdict: the reply above came about a month after the author's last follow-up and three months after the one in
 May, and it came with a date for the Board.
-**What it does not show:** a finished review does not mean an announced result. The final call on ModelGo closed in September;
-the minutes of the October Board meeting record that the committee had no licence to approve that month, and as we read them
-do not name it ([our excerpt](rounds/2026-12-15-osi-board-minutes-2026-10-23-snapshot.txt#L14), fetched through a tool, not a
+**What it does not show:** a date for the Board does not mean an announced result. After 2026-09-23 (UTC) the only message in the final-call
+thread is the author's question of October. The minutes of the September 24 meeting, the one the reply pointed to, do not name
+ModelGo: the committee's report there lists four other licences it had rejected
+([our copy](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt)), and the minutes do not say whether ModelGo was discussed
+or put off. The minutes of the October Board meeting record that the committee had no licence to approve that month, and as we
+read them do not name it either ([our excerpt](rounds/2026-12-15-osi-board-minutes-2026-10-23-snapshot.txt#L14), fetched through a tool, not a
 byte copy). Two cases are too few to predict a third, and the archive records discussion, not every decision.
 
 This submission sets no deadline, asks for no expedited handling, **will not read silence as a verdict**, and does not

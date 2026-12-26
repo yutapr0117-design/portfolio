@@ -51,12 +51,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Second, whether a non-exclusive licensee who applies ACD-1.4 passes anything
 > is not settled by the words of 1.4. On one reading the recipient receives a
 > sublicence of what that licensee may grant; on the other, nothing from that
-> person. ACD discloses that rather than arguing it away (`against-2.md` #342). The
-> 1.6 draft settles it for the licence: its Section 2.2 ends *"As to a Covered Right the
+> person. ACD discloses that rather than arguing it away (`against-2.md` #342). ACD-1.6
+> settles it for the licence: its Section 2.2 ends *"As to a Covered Right the
 > Dedicator has under a licence, the licence in Section 2.2 reaches only what
 > … the Dedicator may grant without breaching an obligation to, or incurring a
 > payment to, another person"*, and its Section 2.1 says *"Neither reaches a
-> right the Dedicator has under a licence"*. So in that draft a licensee is
+> right the Dedicator has under a licence"*. So in that text a licensee is
 > treated as having a right in the Work, and what passes is limited to what it
 > may grant without breach.
 >
@@ -72,9 +72,9 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > of that right has applied this Dedication to its share or is bound by it under
 > Section 7.2"*. If a licensee is a holder, a licensee who does neither keeps that
 > share out. The licence of Section 2.2 stands on either reading; what is
-> split is whether the share is also placed in the public domain. The draft's list of
-> known limits says so (`ACD-1.6.known-limits.md`, Section 2, item 22), and the fix
-> recorded for the next version is *co-owner* in both places.
+> split is whether the share is also placed in the public domain. Its list of
+> known limits says so (`ACD-1.6.known-limits.md`, Section 2, item 22), and the
+> 1.7 draft now says *co-owner* in both places (its Section 2.1).
 >
 > On the second half of the question, consistency: ACD-1.4 says *holds* for
 > rights on the copyright side and *owned or controlled* for the Dedicator's
@@ -155,7 +155,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English (ACD-1.4):**
 >
-> Less than the promise may suggest. Section 2.6 has a Dedicator who includes excluded material identify it in a form that accompanies the Work. The duty is real, but the text gives You little for its breach:
+> Less than the promise may suggest. Section 2.6 has a Dedicator who includes excluded material identify it in a form that accompanies the Work. Excluded material here means what a person submitted while stating otherwise, or the two kinds that Section 1.9 expressly excludes: material sent for discussion only, and material marked as not being a Contribution. As we read it, a library that the Dedicator copied in from elsewhere is not covered by the promise at all. The duty is real, but the text gives You little for its breach:
 >
 > - **Damages: no route in the text.** Section 2.6 makes the undertaking *"subject to Section 14"*. Section 14.1 excludes liability to the fullest extent the law permits, and the covenants that Section 14.2 takes out of that limit are those in Sections 2.5, 5, 8.6 and 12.2. Section 2.6 is not among them. What the law does not let anyone exclude, such as liability for wilful misconduct in some countries, remains.
 > - **Standing: not stated.** Section 5.3 lists the covenants a recipient may rely on as an intended beneficiary, and Section 2.6 is not on that list either.
@@ -164,12 +164,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 >
 > So the undertaking tells a careful maintainer what to do. It is not insurance for the recipient, and we do not offer it as a guarantee that everything unmarked is covered.
 >
-> Compared with approved licences this is neither the strongest nor the weakest position. Apache-2.0 lets a contributor mark a submission [*"Not a Contribution."*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19) and asks no one to pass that mark on. MPL-2.0 Section 2.5 goes further than ACD in another direction: each contributor represents that it believes it has sufficient rights. ACD makes no representation of that kind.
+> Compared with approved licences this is neither the strongest nor the weakest position. Apache-2.0 lets a contributor mark a submission [*"Not a Contribution."*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19) and asks no one to pass that mark on. MPL-2.0 Section 2.5 goes further than ACD in another direction: each contributor represents that it believes its [*"Contributions are its original creation(s) or it has sufficient rights"*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L246) to grant the rights that the licence conveys. ACD makes no representation of that kind.
 >
-> The 1.7 draft, which is not the version to be submitted, closes two of these points. Its Section 7.4 lets anyone who receives the Work rely on *"every covenant and undertaking"*, and its Section 8.2 says that the limit of liability *"does not limit an order to perform a covenant or undertaking in this Dedication"*. Damages for failing to mark the material stay excluded there too. No lawyer has checked this answer.
+> The 1.7 draft, which is not the version to be submitted, addresses two of these points. Its Section 7.4 lets anyone who receives the Work rely on *"every covenant and undertaking"*, to the fullest extent the law permits, and its Section 8.2 says that the limit of liability *"does not limit an order to perform a covenant or undertaking in this Dedication"*. Whether a court would make such an order is still left to the law that applies. Damages for failing to mark the material stay excluded there too, except for what Section 8.2 leaves outside the limit, for example liability for fraud, wilful misconduct or gross negligence. No lawyer has checked this answer.
 
 **なぜこう答えるか**: `against.md` #134 はこの約束を「識別されることをライセンスが保証する」と書いていた。§2.6 が §14 に服すことと、§14.2 と §5.3 の列に §2.6 が無いことを追えば、その語は本文より強い。審査者が先に見つければ、ほかの答えの信用も下がる。
-**逆側**: (1) 1.4 の弱い所が 1 つ、答えの中で先に見える。(2) 1.7 草案でも損害賠償は戻らない。戻せば、見落とした 1 つの印で個人の献呈者が責任を負うことになり、採用の費用が上がる。(3) MPL-2.0 §2.5 は条の内容だけを述べた。原文の写しは `rounds/` に無い。(4) 履行の命令と受益者の地位は、どの国の法でも確かめていない。
+**逆側**: (1) 1.4 の弱い所が 1 つ、答えの中で先に見える。(2) 1.7 草案でも、印の付け忘れへの損害賠償は、故意・重過失・詐欺など §8.2 が制限の外に置く場合のほかは戻らない。戻せば、見落とした 1 つの印で個人の献呈者が責任を負うことになり、採用の費用が上がる。(3) MPL-2.0 §2.5 は、2011-12 に承認へ提出された本文の写し（`rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt` の 245〜247 行）に当てた。公表版の §2.5 とは照合していない。(4) 履行の命令と受益者の地位は、どの国の法でも確かめていない。
 出す版を替える日は、条番号（§2.6・§2.7・§5.3・§13.2・§14）と最後の段を当て直す。
 
 **Q. §2.8 が承継人を拘束すると書いているが、そんなことができるのか。**
@@ -370,8 +370,8 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > UPL-1.0 and BlueOak-1.0.0, also approved, grant patents and say nothing about litigation either
 > ([the three texts](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt)).
 >
-> **What is different in ACD, and against us.** Those three stay silent, and each keeps one
-> condition, a notice. ACD-1.4 has none on a recipient in respect of the Work, other than as a
+> **What is different in ACD, and against us.** Those three stay silent, and each keeps a
+> notice condition (BlueOak-1.0.0 also requires agreement to its rules). ACD-1.4 has none on a recipient in respect of the Work, other than as a
 > Dedicator, and says expressly that a suit *"against the Dedicator or any other person"* ends
 > nothing. Its grant also names models and outputs (§8.4). So the Dedicator gives up more than a
 > licensor does under those three. Smith's reason was a practical one, not ours.
@@ -410,7 +410,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > Covered Source as Conveyed by that Licensor", and it can end: on patent
 > litigation (its Section 6.2) or "for cause". Whether its claim limit is
 > narrower than Section 8.4's own (in 1.1 to 1.3, "only claims whose infringement depends
-> upon the use of the Work"; the 1.4 draft rewrites it) turns on whether training is an exercise of
+> upon the use of the Work"; ACD-1.4 rewrites it) turns on whether training is an exercise of
 > rights under the Covered Source, and I do not claim to know. What I can
 > show from the text is the combination: among the approved licences, those
 > whose patent grant reaches beyond the work itself all carry a condition,
@@ -708,7 +708,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > 10.3 lets the Dedicator ask for one, and Section 11.2 preserves the right to
 > state truthfully where the Work came from.
 >
-> Mr Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
+> Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
 
 **Q. 特許を許すには、まずプロジェクトへ差分を提出する必要があるのではないか。寄与者と Dedicator は別なのか。**
 
@@ -738,9 +738,9 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > **English:**
 >
 > For the patent gap taken alone, that route is available, and nothing in this
-> Dedication argues against using it. A project could write a rider or reuse one already published and reviewed. Identify its version, who grants which claims, whether computational results fall within scope, and what triggers termination. A bespoke rider adds drafting and review work; the cost of reusing a common rider is an empirical question. It is also an answer to one of the three gaps this Dedication is
-> submitted for, not to the others. I do not claim that the patent part alone
-> would justify a new licence. For combining works, this Dedication adds no
+> Dedication argues against using it. A project could write a rider or reuse one already published and reviewed. Identify its version, who grants which claims, whether computational results fall within scope, and what triggers termination. A bespoke rider adds drafting and review work; the cost of reusing a common rider is an empirical question. It can reach much the same effect as the one
+> combination this Dedication is submitted for (Q1). What ACD adds there is one
+> text that can be reviewed once, not an effect that could not be had otherwise. For combining works, this Dedication adds no
 > attribution or notice-retention condition to pass downstream. That does not
 > make the underlying grants interchangeable or remove the need for evidence:
 > a recipient relying on Section 8 may still need to identify the Work, the
