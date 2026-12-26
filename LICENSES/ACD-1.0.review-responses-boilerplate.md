@@ -470,7 +470,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > as far as the licensed uses need it. The risk he reported in September 2024, from a legal review in his
 > organisation, was in an approved licence whose grant he read as ["limited to copyright and may not include
 > moral rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L37-L38):
-> use in Japan could be stopped. ACD-1.4 is on that side of his line, because it leaves Moral Rights out of the
+> use in Japan could be stopped. In our reading ACD-1.4 is on that side of his line, because it leaves Moral Rights out of the
 > Covered Rights that §4.1 licenses (§1.5). §12 closes a gap that our own definition opens. On stating such a
 > term he saw no ["particular harm in providing for a waiver where legally possible, or for non-assertion to the
 > extent permitted by law where waiver is not possible"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45),

@@ -445,6 +445,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-review` | **観測（ModelGo から Piana 氏の 1 通・定義語に誤解を招く名を付けない、出力を派生に含めることへの疑い・2025-10-28）** | `2025-10-license-review-modelgo-piana-misleading-defined-name-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（TERO-GL から Perens 氏の 1 通・許諾する対象は権利で保護されるものすべてと定めるのが良い・2025-10-28）** | `2025-10-license-discuss-tero-gl-perens-licensed-material-anything-legally-protected-observed.txt` |
 | 2025-10 | `license-review` | **観測（OSN-1.0 の提出への返信から 1 通・Chestek 氏 2025-10-26・不要・循環・冗長な節）** | `2025-10-license-review-osn-chestek-unnecessary-circular-redundant-observed.txt` |
+| 2025-10 | `license-discuss` | **観測（`license-discuss` 2025-10 から 1 通・PUWL への Fontana 氏の返事・「ライセンス自体の要点が見えない。組み合わせた許諾を 1 つずつ調べることになる」・参考資料 §1 の出典）** | `2025-10-license-discuss-puwl-fontana-point-of-the-license-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2025-01 | `license-review` | **観測（Berkeley Artistic V5 の委員会の勧告と理由書 1 通・interpretation problems with its drafting）** | `2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt` |
