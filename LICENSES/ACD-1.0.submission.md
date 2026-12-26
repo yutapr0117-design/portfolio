@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -213,7 +213,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 **5. History on these lists**
 
-- Licences for machine learning have been brought to the lists since at least April 2023 (the Restricted Artificial Intelligence License, withdrawn four days after submission; the Open Constitution License later that year). As of 2026-11-23 none is listed as approved; ModelGo and OpenMDW were before the Committee in 2026-09, and we have seen no decision on either (re-check the approved list on the day).
+- Licences for machine learning have been brought to the lists since at least April 2023 (the Restricted Artificial Intelligence License, withdrawn four days after submission; the Open Constitution License later that year). As of 2026-12-25 none is listed as approved; ModelGo and OpenMDW were before the Committee in 2026-09, and we have seen no decision on either (re-check the approved list on the day).
 - Some of those texts carry conditions: the Restricted Artificial Intelligence License restricts uses, and OpenMDW-1.1 and ModelGo's MG-BY-2.0 ask for notices.
 - **One does not: ModelGo Zero (MG0-2.0), the nearest text under review to the combination in section 4.** McCoy Smith, opening the call for comments, described it as [*"a -0 version of these licenses, with no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07). It grants patent rights and has no patent-assertion termination. Do not say or imply that ACD-1.4 is the only text before OSI with no condition, no such termination and an express patent grant. What differs is what is licensed: MG0-2.0 licenses a model and the materials that go with it, not the datasets used to train it, while §8.4 starts from any work and follows it into a model or output (`submission-reference.md` §1a).
 - If MG0-2.0 is approved first, set section 4 against its approved text, and apply §E.2, before anything is sent.
