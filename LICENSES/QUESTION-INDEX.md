@@ -8,7 +8,7 @@ canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md
 
 # If you were going to ask — where the answer already is
 
-There are **480** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **481** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -117,6 +117,7 @@ Filename links open the referenced document; the section, question and register 
 | How do I write it in an SBOM while unregistered? | [`FAQ.md`](FAQ.md) A10, A16 — `LicenseRef-ACD-1.4` for a component released under ACD-1.4, with the matching text; `LicenseRef-ACD-1.0` only for one that carries 1.0. A scanner that detects the family name alone has not established the version |
 | Can I relicense derivatives under anything? | Yes (§4.5), except that a Dedicator may not use it to impose on its own material what §5 forbids. [`faq.md`](FAQ.md) A23 — and what that does *not* change upstream: recipients keep the original Dedicator's grant (§4.6), so identify which part came from upstream before saying what the fork's terms govern |
 | Multiple rightsholders? | [`faq.md`](FAQ.md) A26 — each applies for what they hold; §2.7 keeps it honest. One contributor's notice cannot dispose of a colleague's rights; where several apply it, §1.4 makes it operate severally, so one act's failure does not undo another's |
+| Is a patch that a machine wrote, with no human author, a Contribution? | [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §2 — ACD-1.4 leaves it open: §1.9 says *“work of authorship”*, so on the narrow reading submitting the patch gives no licence from the submitter. What that costs, the notice that avoids it, and the later versions that changed the word. A worked case is in [`EXAMPLES.md`](EXAMPLES.md) section 3 |
 | Research and teaching? | [`faq.md`](FAQ.md) A25 — nothing required (§10.2: no attribution, no notice), but licence terms are not citation norms: a journal may ask its authors for citations under its own rules, and omitting a credit is a different thing from falsely claiming authorship (§11.3) |
 | Images, audio, embedded metadata? | [`faq.md`](FAQ.md) A22 — in scope as far as the Dedicator's notice identifies them and the Dedicator holds rights in them; the medium does not decide. A font separately identified under another licence stays under it, even when bundled; fonts loaded from elsewhere are not part of the Work |
 ## Process
