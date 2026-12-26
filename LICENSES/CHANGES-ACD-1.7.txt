@@ -278,11 +278,14 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-32. Section 4.4 [ACD-1.4 Section 10.3]. Wider for recipients. A request
        about a Result, or about something derived from the Work, is no
        condition either; ACD-1.4 spoke of requests about the Work.
-   1.7-33. Section 5.1 [ACD-1.4 Section 5.2]. Narrower for recipients. The
-       separate promise not to assert that a permission is narrower than the
-       rule of construction requires is gone. The rule itself is in Section
-       9.1. A later owner who argues for a less generous reading breaks no
-       promise.
+   1.7-33. Section 5.1 [ACD-1.4 Section 5.2, 14.2]. Narrower for recipients.
+       The separate promise not to assert that a permission is narrower than
+       the rule of construction requires is gone. The rule itself is in Section
+       9.1. The Dedicator, or a later owner, who argues for a less generous
+       reading breaks no promise by the argument alone; under ACD-1.4 the
+       argument was itself a breach, and one that could be read to fall outside
+       the limit of liability. Asserting a claim or exercising a right on that
+       reading is still a breach where Section 2.5 forbids it.
    1.7-34. Section 5.1 [ACD-1.4 Section 5.2]. Wider for recipients. The promise
        not to impose terms covers things derived from the Work, and a Result as
        a Result, and names conditions and restrictions as well as obligations.
@@ -417,10 +420,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        limit everywhere; ACD-1.4 left such heads outside only where the law
        does not permit them to be excluded, and did not name fraud. Also
        outside it are authorising or assisting another person to assert a claim
-       in breach of the covenants, other than as the law requires, breaches of
-       the promises of Sections 3.1, 5.1, and 7.5, and any order to perform a
-       covenant or undertaking. A liability the law does not permit to be
-       limited is wholly outside; ACD-1.4 limited it as far as the law allows.
+       or exercise a right in breach of the covenants, other than as the law
+       requires, breaches of the promises of Sections 3.1, 5.1, and 7.5, and
+       any order to perform a covenant or undertaking. A liability the law does
+       not permit to be limited is wholly outside; ACD-1.4 limited it as far as
+       the law allows.
    1.7-56. Section 9.1 [ACD-1.4 Section 15.1, 15.6]. Wider for recipients. The
        rule that the reading giving You more prevails covers things derived
        from the Work and Results; ACD-1.4 stated it in respect of the Work. The

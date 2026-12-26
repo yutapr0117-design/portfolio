@@ -259,7 +259,11 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       either; ACD-1.0 spoke of requests about the Work.
   36. Section 5.1 [ACD-1.0 Section 5.2]. Narrower for recipients. The promise
       not to assert that a permission is narrower than the rule of construction
-      requires is gone. The rule itself is in Section 9.1.
+      requires is gone. The rule itself is in Section 9.1. The Dedicator, or a
+      later owner, who argues for a less generous reading breaks no promise by
+      the argument alone; under ACD-1.0 the argument was itself a breach.
+      Asserting a claim or exercising a right on that reading is still a breach
+      where Section 2.5 forbids it.
   37. Section 5.1 [ACD-1.0 Section 5.2]. Wider for recipients. The promise not
       to impose terms covers things derived from the Work, and a Result as a
       Result, and names conditions and restrictions as well as obligations.
