@@ -69,6 +69,16 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > translation and states that the English text prevails, and Section 15.4 keeps English
 > authoritative so that a translation cannot change the terms.
 
+**続き —— 審査者は、本文の見え消し（redline）を配れるのか。（2026-12-26 追加・#21623）**
+
+> **English (ACD-1.4):** **Reviewers do circulate marked-up comparisons, so this is a practical question.** In September 2026 McCoy Smith, whom OSI's site names as chair of its License Committee, wrote [*"To ease review, I've done a redline of these two licenses"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L48), and posted it in a public repository under a file name that carries both licences' names and version numbers. **The words of Section 16.4 do not mention such a file, and that is a gap.** The Section names three things that may go out under the name: the Steward's new version, a translation, and a re-encoding with the words unchanged. A comparison shows changed words, so it is none of these, and a reader can argue that what is not on the list is not allowed.
+>
+> **The better reading is that a comparison is not "a modified text" under the name.** Section 16.4 says what the rule is for: "so that each name and identifier in this family continues to denote one fixed text". A file that marks every added and deleted word, and says which texts it compares, leaves the reader in no doubt about what the fixed text says. Lawrence Rosen drew a similar line in 2002, when he explained why he claimed copyright in the text of a draft licence: his concern was people circulating [*"non-redlined modifications of my draft license"*](rounds/2002-06-license-discuss-afl-rosen-copyright-in-license-text-version-control-observed.txt#L45). **A reviewer does not have to rely on that reading.** Making a comparison "is not restricted", in the Section's own words, and neither is passing on the full text of ACD-1.4 verbatim beside any other text. The dossier publishes a comparison with the version the list received, [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), and a comparison with another licence can be given a name of its own, without "Autonomous Commons Dedication" and without "ACD-" followed by a digit. None of this touches the software: Section 16.6 says Sections 16.4 and 16.5 "are not terms of the Work".
+
+**なぜこう答えるか**: 抜粋と注釈は 2026-11-15 に検討し、本文を変えないと決めた（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.35）。その理由 (a) は「批評は本文を引く別の著作物で、改変した本文ではない」だったが、見え消しは変えた語そのものを本文の並びに載せるので、同じ理由では答えきれない。だから割れることを先に認め、割れに触れない配り方を示す。
+
+**⚠ 逆側**: (1) 例外を並べた条では、並んでいないものは外れると読まれやすい。上の「良い読み」は、目的の句（*so that …*）に頼っている。(2) Rosen 氏の文は自分の下書きの著作権についてで、見え消しを配ってよいと書いた文ではない。(3) 委員長の見え消しは 2 本とも ModelGo のもので、ACD についての発言ではない。(4) 名を付け替えれば済むという案内は、審査者に手間を求める。GPL-3.0 は、本文を変えることそのものを許していない（*"changing it is not allowed"*・`rounds/2026-11-18-gpl-3-0-header-spdx-snapshot.txt`）が、本文の改変を縛る文が承認を妨げなかったことを示すだけで、この割れには答えない。**1.7 の草案では**: 10.5 も (a) 翻訳・(b) 語を変えない再符号化・(c) Steward の新しい版だけを並べるので、同じ割れが残る。閉じるなら、語の候補は 10.5 に足す 1 項 *"a comparison that marks every change from this text"*（9 語。前後の *and* とセミコロンの組み替えが要る）である。まだ反例を当てていない。1.7 に入れるか、1.8 に回すか、開示だけにするかは、5 人が決める。
+
 ---
 
 **Q. ライセンスの外の説明は、裁判で読みを直せない。ドシエが与えている読みは、本文の中に入っているのか。（2026-11-11 追加）**
