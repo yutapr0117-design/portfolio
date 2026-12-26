@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -300,6 +300,28 @@ being appropriate for review is not approval.
 but to non-software artifacts like datasets, documentation, and model parameters"*](rounds/2024-09-01-license-review-maffulli-ai-terms-observed.txt#L18-L20), and the chair of the Committee
 said [*"the documents may assure the necessary rights through the use of legal mechanisms other than a license"*](rounds/2024-09-10-license-review-chestek-other-mechanisms-observed.txt#L39-L41)
 (`license-review`, 2024-09-01 and 2024-09-10). That was said of OSAID terms, and it is not a published rule.
+
+**Which of these answers would survive a change of version (added 2026-12-26, issue 21599).** Everything above is
+about ACD-1.4, the version to be submitted. The text drafted to follow it, ACD-1.7, has no preamble and no list of
+kinds of material in its definition of the Work, and the word *software* does not occur in it (twice in 1.4, both in
+the preamble). If that version, or one built on it, is submitted instead:
+
+- **No longer available:** that the definition begins with source code and object code, and that the first sentence
+  speaks of software. The 2023 rationale quoted a definition with no software in it; on the words alone, that
+  difference from the Mulan licences would be gone.
+- **No longer needed:** the paragraph on *audiovisual material*. The word the 2023 rationale also used is gone.
+- **Still true:** the work the text is applied to is a software repository, and the 2021 test asks whether a licence
+  is written so that it can be used for software, not whether it says the word. The draft's Section 2.2 licenses use
+  in source and object code and names reverse engineering; its Section 1.8 counts object code compiled from the Work as a
+  copy of it; its Section 10.2 deals with notices in comments and file names.
+- **Precedent:** the MirOS Licence, approved in 2008, was submitted with the choice to
+  [*"use the term ?work? instead of ?software?"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L44-L44)
+  stated as a design goal (the question marks are quotation marks lost in the archive). It is a short permission in the BSD form, so it shows that the word is not required, not
+  that a long text about machine learning will be read as generously.
+
+The kinds of material covered are the same in both texts; what changes is how much a reviewer has to infer. Rewrite this section from the
+list above on the day the version changes. The counts, and why the words went, are in
+[`ACD-OSI-BOTTLENECKS-B15.md`](ACD-OSI-BOTTLENECKS-B15.md) (entry of 2026-12-26, in Japanese).
 
 ### 3e. Pre-flight: would the FSF and Debian accept it as well? (2026-11-15)
 

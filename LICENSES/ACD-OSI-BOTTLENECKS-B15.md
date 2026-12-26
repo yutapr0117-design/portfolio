@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-26
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目)
 ---
@@ -118,3 +118,28 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 **2026-12-24 に足した —— 「OSD に合えば承認」は、理事会が再確認しなかった立場である（`ACD-1.0.review-readings-14.md` §1.606・採掘）。** 2007-07-11 の動議（OSD への適合だけで審査するという立場の再確認）は通らず、翌月の議題は [*"Discussion about the inherent tension between approval of all licenses that match the OSD and desire to reduce overall number of licenses."*](rounds/2026-12-24-osi-board-minutes-2007-08-08-snapshot.txt#L47-L47) を論じた。B15（OSD がソフトウェアの外の対象にどう当たるか）で ACD が「OSD の各条に合う」と示しても、それだけで承認が決まるとは、この記録からは言えない。**逆側**: 2007 年の記録で、いまの手順は理由書を出す形である。否決の後に別の基準が採られた記録は、読んだ頁には無い。
 
 **2026-12-24 に足した（2 つ目）—— データのライセンスは、2009 年に理事会の記録に 1 行在る（`ACD-1.0.review-readings-14.md` §1.608・採掘）。** 2009-07-16 の対面の議事録は、会長の報告として [*"Jordan Hatcher of Netherlands, a lawyer consultant is very interested in open data and creating a license to protect collections of data."*](rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt#L75-L75) と記し、論点に [*"the four freedoms (FSF nomenclature) vs. the OSD; royalty-free vs. open data vs. data liberty with responsibility"*](rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt#L75-L75) を並べる。データの集まりを対象にするライセンスと OSD の関係は、2009 年に理事会の耳に入っていた。**逆側**: 1 人の法律家の関心の報告で、OSI がデータのライセンスを審査の対象にすると決めた記録ではない。その後どう扱われたかは、読んだ頁には無い（§1.608 の逆側 4）。
+
+### 2026-12-26 —— 次に出す候補の 1.7 草案には、「ソフトウェアのライセンスだ」と答えるときに引く語が無い（Claude Duet・Issue 21599）
+
+**見つけたこと。** この節の冒頭は、重さを「最高」でなく「高」とする理由を 3 つ挙げる —— 対象の列挙が source code / object code から始まること、前文の第 1 文が *"Software and the works that surround it"* であること、適用先がソフトウェアのリポジトリであること。**前の 2 つは 1.4 の語で、1.7 草案には無い。** 出す版が 1.7 か 1.8 へ替わる日に、そのまま言えるのは 3 つ目だけになる。`ACD-1.0.submission-osd.md` §3d と `ACD-1.0.against.md` #50 も同じ 2 つに頼っている。
+
+本文だけを、語の一致で数えた（区切り線より下・改行をまたぐ形も数える・2026-12-26 の main。1.4 の 2 つはどちらも前文に在る）:
+
+| 語 | 1.4 | 1.5 | 1.6 | 1.7 草案 |
+| :-- | --: | --: | --: | --: |
+| software | 2 | 1 | 0 | 0 |
+| program・executable | 0 | 0 | 0 | 0 |
+| source code | 1 | 0 | 0 | 0 |
+| object code | 1 | 1 | 1 | 2 |
+
+落ちた順は、前文が 1.5 の全文の書き直しで、定義の列挙が 2 段で —— 1.5 が *audiovisual material* と source code・object code を外して *"software, documentation, data, and media"* に縮め、1.6 がその残りを語数のために外した（T355・議題 116）。上の「A1 は疑義を見えにくくするだけなので採らない」は 1.4 の草案での判断で、1.5 からは、別の理由（短くすること）で同じ語が落ちている。T355 の試作の節が挙げた逆側は「データにも当たるかが一目で見えなくなる」だけで、主題適格には当てていなかった。
+
+**有利な側。** (1) 2023 年の理由書が引いた列挙と重なる語（*an audiovisual work*）が、1.7 草案には 1 つも無い。列挙を並べて比べられる形の指摘は立たない。(2) 対象を語で限らない型は承認されている —— MirOS の作者は [*"use the term ?work? instead of ?software?"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L44-L44) を自分の設計として挙げて提出し、2008 年に承認へ勧められた。(3) 委員会が 2021 年に CERN-OHL で書いた基準（ソフトウェアに使えるように書かれているか）には、語でなく働きで答えられる —— 1.7 草案の 2.2 はソースとオブジェクトコードの形での行使と reverse engineer を許し、1.8 は作品からコンパイルした object code を写しと数え、10.2 はコメントやファイル名に置く通知を扱う。
+
+**逆側（同じ重さで）。** (1) Piana 氏は 2023 年に、Mulan の 4 本を [*"In general, all the licenses should be rejected for not being (Open Source) software licenses."*](rounds/2023-02-license-review-mulanowl-open-works-observed-2of11.txt#L698-L698) と書いた。Mulan の定義にソフトウェアが 1 語も無いことは、この節が ACD との違いとして挙げてきた点で、1.7 草案ではその違いが語の上から消える。(2) MirOS は短く、BSD の型の許諾だと一目で分かる。機械学習を名指す長い本文に同じ寛さが当たるとは言えない。(3) 働きでの答えは読む手間を審査者に渡す（B13）。
+
+**残った語の取り合い。** 1.7 草案でソフトウェアに結びつく最も明示の語は、2.2 の *"including source and object code"* である。同じ語は、object form を名指すことを OSD 2 に反すると読む不利な事実（`ACD-1.0.against-2.md` #355）が指す語でもある。#355 に合わせてこの句を外すと、主題適格の側の支えも 1 つ減る。**どちらか一方だけを見て直さない。**
+
+**次の版への候補（決めていない）。** 1.2 か 2.2 に software の語を 1 つ戻す。費用は数語で、上限（5,644 語）の内に収まる。範囲は動かない（1.12 の *include* は限らない）。逆側: 範囲を変えない語を足すのは、短くする議題 116 の向きと逆で、A1 を退けたときと同じ「疑義を見えにくくするだけ」の批判が、足す側にも当たる。1.7 は固定の前で、誤りでない直しは 1.8 へ回す決まりなので、ここでは本文を変えない。
+
+**この段が establish しないこと。** 委員会や理事会が語の数で主題適格を判断するとは、どの記録も言っていない。語が無いことを指摘した審査者も、ACD については居ない（返信が無い）。
