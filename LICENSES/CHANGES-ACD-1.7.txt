@@ -300,7 +300,7 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        separate promise not to assert that a permission is narrower than the
        rule of construction requires is gone. The rule itself is in Section
        9.1. A later owner who argues for a less generous reading breaks no
-       promise.
+       promise by the argument alone.
    1.7-34. Section 5.1 [ACD-1.4 Section 5.2]. Wider for recipients. The promise
        not to impose terms covers things derived from the Work, and a Result as
        a Result, and names conditions and restrictions as well as obligations.
@@ -399,11 +399,12 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        right or recover for its infringement, holders of a security interest in
        the right who become entitled to enforce the right, and those who later
        take an application or a right on which a claim of Section 2.5(d) rests,
-       are named as bound; ACD-1.4 named successors and transferees. Those who
-       may enforce the Dedicator's Moral Rights in the Work, or its personal
-       interests as an author, after its dissolution as well as after its
-       death, are bound however their entitlement arose, for Sections 2.5(c)
-       and 2.6.
+       are named as bound; ACD-1.4 named successors and transferees. A trustee,
+       receiver, or similar officer in an insolvency is named directly; ACD-1.4
+       Section 2.9 treated one as a transferee. Those who may enforce the
+       Dedicator's Moral Rights in the Work, or its personal interests as an
+       author, after its dissolution as well as after its death, are bound
+       however their entitlement arose, for Sections 2.5(c) and 2.6.
    1.7-49. Section 7.4 [ACD-1.4 Section 5.3]. Narrower for recipients. A person
        who uses a permission without having received the Work, a Result, or
        anything else named there is not among those who may rely on the
@@ -414,7 +415,8 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Anyone who receives a Result or something derived from the Work, or who
        obtains, directly or indirectly, a thing made by an act that Section 2.3
        describes, may rely on every covenant and undertaking, as far as the law
-       permits; ACD-1.4 named four Sections and those who receive the Work.
+       permits; ACD-1.4 named four Sections, and You and those who receive the
+       Work from You.
    1.7-51. Section 7.5 [ACD-1.4 Section 2.8]. Heavier for the Dedicator. The
        Dedicator promises to transfer, license exclusively, or grant a security
        interest in a right, claim, or application that Section 7.5 names only
@@ -458,8 +460,8 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        against its recipient, are set aside for the other Sections but not for
        Section 8; ACD-1.4 set them aside for the disclaimers too. The drafters
        meant to keep the rule that the reading giving You more prevails away
-       from Section 8; that the other two rules return there is a consequence
-       they noticed later and leave as it is.
+       from Section 8; that the other two rules can return there, where a law
+       has them, is a consequence they noticed later and leave as it is.
    1.7-57. Section 9.1 [ACD-1.4 Section 15.1]. Narrower for recipients. The
        rule that the reading giving You more prevails does not apply to Section
        8, so the disclaimer and the limit of liability are read without it, and
@@ -509,7 +511,7 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        available, a narrower notice placed by or for that person can still put
        part of it under other terms. A person who made material, but neither
        submits it nor authorises its submission, such as a contractor, does not
-       become a Dedicator of it. ACD-1.4 said none of this.
+       become a Dedicator of it by that submission. ACD-1.4 said none of this.
    1.7-62. Section 10.4 [ACD-1.4 Section 1.9, 2.6]. Wider for recipients. A
        Contribution is dedicated by each person on whose authority it is
        submitted, such as an employer, and not only by the person making it.
@@ -528,12 +530,13 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Contribution, for example because no notice was shown.
 
 No change in effect:
-  1.1 [1.1]; 1.9 [1.7]; 1.10 [1.10]; 1.13 [4.1, 4.6, 8.1]; 2.7 [2.4, 4.4, 8.6,
-  12.2]; 5.3 [2.5]; 6.2 [11.1, 11.2]; 6.5 [11.1, 11.3, 11.4] (it now names
+  1.1 [1.1]; 1.9 [1.7]; 1.10 [1.10]; 1.13 [4.1, 4.6, 8.1, 8.4]; 2.7 [2.4, 4.4,
+  8.6, 12.2]; 5.3 [2.5]; 6.2 [11.1, 11.2]; 6.5 [11.1, 11.3, 11.4] (it now names
   Section 6.3 as an exception, which ACD-1.4 Section 11.3 was in effect); 7.3
   [2.9]; 9.2 [12.6, 15.2] (but what is reformed or severed can now be a part of
   a Section, as the end of this list says); 9.3 [15.3, 15.4]; 10.3 [16.3]; 10.5
-  [16.4]; 10.6 [16.5]; 10.7 [10.5, 16.6].
+  [16.4] (but a re-encoding need no longer be into a machine-readable form);
+  10.6 [16.5]; 10.7 [10.5, 16.6].
 
 Removed from ACD-1.4:
   preamble (reasons only; it said that nothing in it qualified the operative
