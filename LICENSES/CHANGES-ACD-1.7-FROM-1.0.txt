@@ -66,8 +66,8 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
    8. Section 1.7 [ACD-1.0 Section 8.5]. Narrower for recipients. Control of a
       claim is defined: the Dedicator controls it only if it can license it on
       the terms of Sections 2.3 and 2.4 without breaching a duty to, or owing a
-      payment to, another person. ACD-1.0 said "owned or controlled" and did
-      not define control.
+      payment to, another person. ACD-1.0 said "owns or controls" and did not
+      define control.
    9. Section 1.7 [ACD-1.0 Section 8.1, 8.4, 8.5]. Wider for recipients. A
       claim the Dedicator owned when the Dedication was applied, or at any
       later time, stays a Patent Claim after the Dedicator parts with it, a
@@ -335,8 +335,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       authorises getting past a technological measure that the Dedicator, or
       someone on its behalf, applied to a copy that has been made available,
       for the purpose of a permitted use, and waives any power under a law on
-      circumvention to forbid it. ACD-1.0 promised only not to assert rights in
-      the measure or invoke the law about it. The Dedicator also authorises
+      circumvention to forbid it. ACD-1.0 promised not to apply such a measure,
+      assert rights in it, or invoke the law about it (for the first, see item
+      38), and gave no such authorisation. The Dedicator also authorises
       removing or altering information that identifies the Work, its author, a
       holder of a right in it, or its terms, where the Dedicator or someone on
       its behalf attached it to such a copy, for the same purpose, unless the
