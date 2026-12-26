@@ -526,8 +526,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: 一覧の項の文が引く旧版の条を、角括弧に無くても通す —— 「この文が消えた」と書いた項から、その文の在る条へ戻れない形"
             " (1.7-43 の型・2026-12-25・採掘の提案・機械層 b4c023)。named_missing の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
-    "find": "                if len(at) == 1 and at[0] not in have:\n",
-    "replace": "                if False:\n",
+    "find": "                if 0 < len(at) < 4 and not have & set(at):",
+    "replace": "                if False:",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
@@ -569,6 +569,20 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
     "find": "    return bool(names) and frag in texts.get(names[-1], \"\")\n",
     "replace": "    return bool(names)\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 一覧がほかの冊の項を番号で指すとき、別の条の項でも通す —— 番号を振り直した日に、1.6 からの一覧の 5 か所が古い番号のまま緑だった形 (2026-12-26・Claude Duet の number_refs・mutation は機械層 b4c023)。doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": '                elif head - {main[target][k] for k in ks}:\n',
+    "replace": '                elif not head & head:\n',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 同じ冊の中の「item N」が、無い項を指しても通す —— 項を減らした日に、末の段の案内だけが残る形 (2026-12-26・機械層 b4c023)。number_refs の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": '        if main[name] and (gone := [k for k in dict.fromkeys(inner) if k not in main[name]]):\n',
+    "replace": '        if main[name] and (gone := []):\n',
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
