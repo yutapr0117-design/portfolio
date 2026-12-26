@@ -33,10 +33,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
    1. Section 1.2 [ACD-1.0 Section 1.2, 2.1]. Narrower for recipients. The text
       of the Dedication is not part of the Work, so the licences over the Work
       do not reach it; Section 10.5 says what may be done with the text.
-   2. Section 1.3 [ACD-1.0 Section 1.3]. Narrower for recipients. For each
-      Dedicator, the Work is only the material that Dedicator applied the
-      Dedication to; ACD-1.0 said that the Dedication operates severally as to
-      each Dedicator, but did not limit each to its own material.
+   2. Section 1.3 [ACD-1.0 Section 1.2, 1.3, 2.6]. Narrower for recipients. For
+      each Dedicator, the Work is only the material that Dedicator applied the
+      Dedication to; ACD-1.0 said that the Dedication operates severally, and
+      that a contributor becomes a Dedicator "as to that Contribution" (Section
+      2.6), but its definition of the Work did not limit each Dedicator to its
+      own material.
    3. Section 1.3 [ACD-1.0 Section 1.3]. Heavier for the person who applies it.
       A person is a Dedicator when the Dedication is applied with that person's
       authority, and not only by that person. ACD-1.0 made a person a Dedicator
@@ -71,10 +73,11 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       later time, stays a Patent Claim after the Dedicator parts with it, a
       claim later granted on an application the Dedicator owned or controlled
       at such a time is one, claims owned jointly are named, and a claim the
-      Dedicator controls when the Dedication is applied or later stays one if
-      control is lost; ACD-1.0 said "now or in future" and did not say what
-      follows a loss of control. Which of these claims are licensed, and which
-      are only covenanted, is in Sections 2.3 and 2.5(b).
+      Dedicator controls when the Dedication is applied or later counts, which
+      can be read to keep a claim whose control is lost afterwards; ACD-1.0
+      said "now or in future" and did not say what follows a loss of control.
+      Which of these claims are licensed, and which are only covenanted, is in
+      Sections 2.3 and 2.5(b).
   10. Section 1.8 [ACD-1.0 Section 1.7, 8.4]. Narrower for recipients. A copy
       of the Work, whether object code compiled from it or a copy inside a
       model or an output, is the Work and not a Result, so the patent licence
@@ -82,7 +85,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       "output" resulting from Computational Use.
   11. Section 1.8 [ACD-1.0 Section 1.7]. Wider for recipients. A Result
       includes other data as well as models, weights, embeddings, and outputs,
-      and may come from the Work indirectly.
+      and may come from the Work indirectly, which ACD-1.0 did not say, though
+      its Computational Use included the use of a model or an output, so it
+      could be read to reach such a result already.
   12. Section 1.11 [ACD-1.0 Section 1.9]. Narrower for recipients. Material
       sent to a project is a Contribution only if a notice was shown to the
       person submitting it, where it is submitted and before it is submitted,
@@ -209,8 +214,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       the licence was held ineffective. It covers a claim the Dedicator owns
       but may not freely license, and one it may enforce but does not own, in
       each case only where an act that Section 2.3 describes would infringe it
-      as that Section states, and protects anyone who obtains, directly or
-      indirectly, a thing made by such an act, in respect of that thing.
+      as that Section states (Section 5.6 can be read to leave out, as to the
+      Dedicator's other material, a claim that the Dedicator may enforce but
+      has never owned or controlled), and protects anyone who obtains, directly
+      or indirectly, a thing made by such an act, in respect of that thing.
       Paragraph (d) is new: the Dedicator promises not to assert, or to help
       someone else assert, any other claim that treats a permitted use as
       wrongful, or as without legal basis, by reason of its being such a use or
@@ -500,7 +507,8 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       maintain or support it is.
   57. Section 8.2 [ACD-1.0 Section 14.1]. Narrower for recipients. The limit
       also covers loss from the use of a Result, and "ANY LOSS OR DAMAGE" in
-      place of a list of kinds.
+      place of a list of kinds; use there includes every act that Section 2.2
+      or 2.3 names (Section 1.12), which ACD-1.0 did not say.
   58. Section 8.2 [ACD-1.0 Section 14.1, 14.2]. Heavier for the Dedicator.
       Liability for death or personal injury resulting from negligence, for
       fraud, for wilful misconduct, and for gross negligence is outside the
