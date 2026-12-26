@@ -60,7 +60,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > "does not believe that choice of law provisions are necessary or advisable in open source
 > licenses". That is a comment on drafting, not a requirement. Licences that do choose have been
 > approved: MPL-2.0 points to the defendant's place, EUPL-1.2 and OSL-3.0 to the licensor's. Of
-> 56 approved texts we compared, 37 name neither a law nor a court, among them Apache-2.0,
+> 56 approved texts we compared, 37 choose neither a governing law nor a court, among them Apache-2.0,
 > EPL-2.0, and the GPL family.
 >
 > Our own reason is that anyone, anywhere, may apply this text (Section 16.3). A fixed country
@@ -70,11 +70,11 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > The cost falls on both sides. Neither can tell from the text which law will decide whether
 > the Dedication was validly made or can be withdrawn, and a Work with several Dedicators may
-> come under several laws. The same chair had put the Dedicator's side of it on `license-review`
+> come under several laws. Pamela Chestek had put the Dedicator's side of it on `license-review`
 > in December 2022: without such a clause, "doesn't the private individual licensor end up not
 > knowing under what country's laws they might be sued?" That can be said of anyone who applies
-> this text as an individual. (In February 2025 the same chair wrote that defining jurisdiction
-> "only causes more problems that it solves". Each remark was about another licence.)
+> this text as an individual. (In February 2025 Chestek wrote, "in my personal capacity", that defining
+> jurisdiction "only causes more problems that it solves". Each remark was about another licence.)
 >
 > The text lowers that cost and does not remove it. You need not determine whether the surrender,
 > either patent licence, or the moral-rights waiver works in a given country (Sections 4.4, 8.6,
@@ -84,16 +84,16 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 **なぜこう答えるか（2026-12-26 に書き直した・issue 21644）**: 旧い答えの理由は「受諾を要しない一方的な許しに準拠法を課すと、受け手が同意していない条項を主張することになり、受諾が必要だったという議論を招く」の 1 つだけだった。**この理由は自分の本文に返ってくる** —— §13・§14 の免責、§15.1 の読みの規則、§15.4 の英語の正文も、受け手が同意していない条項である。同じ理由なら、それらも置けない。審査者が最初に返せる所なので、答えの理由から外した。代わりに、手元の記録に在ったのにこの答えが引いていなかったものを置いた。
 
 - **理事会の付言**: [Open Logistics License 1.3 の承認の告知](rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt#L326-L326)（`against-2.md` #254・`review-outcomes.md` §1.116）。
-- **委員の側の同じ向きの文**: McCoy Smith 氏 2022-04-15 *"current practice is to disfavor licenses with choice of law clauses"*（[原文](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L278-L279)）、Chestek 氏 2025-02-14（[原文](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L27-L33)）。
+- **同じ向きの文（どちらも委員会の立場として書かれた文ではない —— Smith 氏の通に委員の肩書は無く、委員会へ招く動議は 2025-04-18、Chestek 氏の 2025-02-14 の署名は *"in my personal capacity"*）**: McCoy Smith 氏 2022-04-15 *"current practice is to disfavor licenses with choice of law clauses"*（[原文](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L278-L279)）、Chestek 氏 2025-02-14（[原文](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L27-L33)）。
 - **承認済みの本文の数え**: 56 本のうち 37 本が準拠法も裁判地も選ばない（[2026-12-09 の写しと数え](rounds/2026-12-09-approved-licences-governing-law-and-forum-spdx-snapshot.txt#L74-L74)）。
 
 **逆側**:
 1. 理事会の付言は好みで、選ばないことを承認の理由にした文ではない。選ぶ条は OSD 違反ではないとしてきた、という回顧も在る（Berkus 氏 2025-05-15・`review-readings-7.md` §1.497）。
-2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通で、多くの場面では *"not really that big a deal"* とも書いた。答えは反論せず、費用として認めた。
+2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通で、多くの場面では *"not really that big a deal"* とも書いた。Piana 氏は 2022-12-14 に、Chestek 氏の別の通（準拠法の条は確かさを与える点で有益だと最近説得された、という通）に答えて、公のライセンスについては自分の意見は正反対だと書き（[10of15](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L467-L467)）、Chestek 氏は *"Yes, it does, thanks very much."*（[11of15](rounds/2022-04-license-review-open-logistics-license-observed-11of15.txt#L25-L25)）と返した。説明が分かったという返事で、上の問いへの答えでも、問いの取り下げでもない。答えは反論せず、費用として認めた。
 3. 欧州連合の契約の側では Rome I 4 条 2 項が献呈者の常居所を指す読みが在る（`QUESTIONS-FOR-COUNSEL.md` 7・未回答）。「どの法か全く分からない」とまでは言えないので、答えは *from the text* と限った。
 4. 56 本は承認済みの全部ではなく、選ばない理由も数えからは分からない。
 
-**引く版**: 答えは出す版 ACD-1.4 の番号で書いた。適用中の ACD-1.6 と 1.7 草案では §9.3 で、語は *"specifies neither governing law nor forum"*（1.7 草案）。1.0 の §15.7 に在った *"intended to operate under the law of each jurisdiction in which the Work is used"* は 1.4 で外れている（`against.md` #23）。
+**引く版**: 答えは出す版 ACD-1.4 の番号で書いた。適用中の ACD-1.6 と 1.7 草案では §9.3 で、語は *"specifies neither governing law nor forum"*（1.7 草案）。1.0 の §15.7 に在った *"intended to operate under the law of each jurisdiction in which the Work is used"* は 1.4 で外れている（`ACD-1.4-CHANGELIST.md` の T92・批判は `against.md` #23）。
 
 **Q. §16.4 は本文の改変を禁じている。ライセンス文書自体が自由でないのは矛盾では。**
 
@@ -515,15 +515,15 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > **Why ACD-1.4 uses them.** The point reviewers raise is whether a disclaimer is *conspicuous*. McCoy Smith, now chair of OSI's License Committee, [asked it of a submission in 2017](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L314-L314), suggested to another in 2020 ["using a different color, or a box, or ALL CAPS"](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt#L80-L80), and in December 2025 told a third that its disclaimers were not conspicuous. ACD-1.4 is plain ASCII text, where colour is not available. It puts §§13.1, 13.2 and 14.1 in capitals.
 >
-> **What the rule he cites covers.** UCC §2-316(2) asks that a written exclusion of the implied warranties of merchantability and of fitness be conspicuous. It does not mention capitals. §2-316(3)(a) gives a second way, words such as "as is", unless the circumstances indicate otherwise. §13.1 uses both ways. That section is about implied warranties, so for §13.2 (whether any right subsists) and §14.1 (liability) the capitals follow custom, and we do not claim that §2-316 asks for them there. Whether the UCC reaches a free public dedication at all is not settled here, and nothing outside the United States is claimed.
+> **What the rule he cites covers.** UCC §2-316(2) asks that a written exclusion of the implied warranties of merchantability and of fitness be conspicuous. It does not mention capitals. The definition of "conspicuous" is in UCC §1-201. As the submitter quoted it in the 2017 review, it asks whether a reasonable person ought to have noticed the term, leaves that decision to the court, and counts text ["set off from surrounding text of the same size by symbols or other marks"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L445-L445). Plain text allows that too, and ACD-1.4 does not use it. §2-316(3)(a) gives a second way, words such as "as is", unless the circumstances indicate otherwise. §13.1 uses both ways. That section is about implied warranties, so for §13.2 (whether any right subsists) and §14.1 (liability) the capitals follow custom, and we do not claim that §2-316 asks for them there. Whether the UCC reaches a free public dedication at all is not settled here, and nothing outside the United States is claimed.
 >
-> **Approved licences go both ways.** GPL-3.0 (§§15 and 16), MPL-1.1 and the 3-clause BSD licence use capitals. Apache-2.0 (§§7 and 8) and MPL-2.0 (§§6 and 7) use ordinary type; the plain-text MPL-2.0 draws a box around them instead. The MirOS Licence was submitted in 2008 with the note that its ["disclaimer is *not* written in ALL CAPS"](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L36-L36). Russ Nelson, then the committee's chair, answered with the case for capitals, and still [recommended approval](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L376-L376). So capitals are neither a condition of approval nor an argument for it.
+> **Approved licences go both ways.** GPL-3.0 (§§15 and 16), MPL-1.1 and the 3-clause BSD licence use capitals. Apache-2.0 (§§7 and 8) and MPL-2.0 (§§6 and 7) use ordinary type; the plain-text MPL-2.0 draws a box around them instead. In the December 2025 message McCoy Smith also wrote that most newer open source licences try to meet the requirement, most of them by using capitals; we have not counted. The MirOS Licence was submitted in 2008 with the note that its ["disclaimer is *not* written in ALL CAPS"](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L36-L36). Russ Nelson, then the committee's chair, answered with the case for capitals, and still [recommended approval](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L376-L376). So capitals are neither a condition of approval nor an argument for it.
 >
 > **What counts against our choice.**
 >
-> 1. *Capitals do not make a term conspicuous.* The Ninth Circuit said so in a bankruptcy case, using the UCC definition (*In re Bassett*, 285 F.3d 882 (2002)); Kyle Mitchell quoted it to Mr Smith on `license-review`: ["Lawyers who think their caps lock keys are instant "make conspicuous" buttons are deluded."](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L519-L519)
-> 2. *They are harder to read.* Mr Mitchell wanted a shorter disclaimer, ["without actively discouraging close reads with eyestrain"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L478-L478). §14.1 is a single sentence of 92 words in capitals. GPL-3.0 §16 is longer, at 104, but §14.1 opens with its exceptions, so the reader has to get through 41 words to reach "THE DEDICATOR IS NOT LIABLE".
-> 3. *The capitals stop before the part that helps You.* The last sentence of §14.2 keeps the Dedicator liable for a claim or a right used in breach of a covenant in §2.5, §5, §8.6 or §12.2. It is in ordinary type, below the capitals. A reader who reads only the capitals sees the exclusion and misses that limit on it. §14.1's own exceptions, for wilful misconduct and the rest, are inside the capitals.
+> 1. *Capitals alone do not make a term conspicuous.* The Ninth Circuit said so in a bankruptcy case, using the UCC definition (*In re Bassett*, 285 F.3d 882 (2002)); Kyle Mitchell quoted it to Smith on `license-review`: ["Lawyers who think their caps lock keys are instant "make conspicuous" buttons are deluded."](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L519-L519)
+> 2. *They are harder to read.* Mitchell wanted a shorter disclaimer, ["without actively discouraging close reads with eyestrain"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L478-L478). §14.1 is a single sentence of 92 words in capitals. GPL-3.0 §16 is longer, at 104, but §14.1 opens with its exceptions, so the reader has to get through 41 words to reach "THE DEDICATOR IS NOT LIABLE".
+> 3. *The capitals stop before the part that helps You.* The last sentence of §14.2 says that Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in §2.5, §5, §8.6 or §12.2. It is in ordinary type, below the capitals. A reader who reads only the capitals sees the exclusion and misses that limit on it. §14.1's own exceptions, for wilful misconduct and the rest, are inside the capitals. The first sentence of §14.2 is in ordinary type too, and it limits liability: where a law asks for a limitation to be conspicuous, that sentence does not have the capitals to point to.
 >
 > If a court found the disclaimer not conspicuous, the cost would fall on the Dedicator. The licences in §4 and §8 do not depend on §13 or §14. §15.2 deals with a provision held invalid or unenforceable (§15.4 in ACD-1.0).
 
@@ -540,7 +540,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 **逆側**: Smith 氏は 2017 年に、大文字が広まったのには理由が在ると書き、2020 年には、目立たせることは米国では効力の要件と考えうると書いた。だから大文字をやめる方が安全だとは、この材料からは言えない。Mitchell 氏は License Zero の提出者で、OSI の側の人ではない。同氏の文は自分の本文の擁護である。
 
-**出す版が替わる日**: 1.7 草案の 8.1 と 8.2 は短くなり、8.2 は責任を負わないことを先に述べる（上の 2 は軽くなる）。約束の違反の責任を残す 8.2(c) は、草案でも通常の字のまま、大文字の下に在る（上の 3 は残る）。
+**出す版が替わる日**: 1.7 草案の 8.1 と 8.2 は短くなり、8.2 は責任を負わないことを先に述べる（上の 2 は軽くなる）。約束の違反の責任を制限しないと述べる 8.2(c) は、草案でも通常の字のまま、大文字の下に在る。1.4 では §14.1 の大文字の中に在る故意・重過失・死亡・身体の傷害の例外も、草案では 8.2(a) として通常の字に出る（上の 3 は残り、広がる）。
 
 **合否**: (1) 大文字を、必要とも十分とも書いていないか。(2) §2-316 を §13.2 と §14.1 の根拠にしていないか。(3) 大文字でない承認済みライセンスと、*Bassett* の判決を自分から挙げているか。
 
@@ -553,7 +553,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. That Act does not reach someone who applies the text outside any business. Whether either rule reaches a public dedication at all is not settled, and no lawyer has checked these readings.
 >
-> If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. ACD-1.6 (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because the draft still excludes all liability for ordinary negligence other than for death or personal injury.
+> If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. ACD-1.6 (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because that version still excludes all liability for ordinary negligence other than for death or personal injury.
 
 **なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L62-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、残る責任を名指す書き方を法域ごとのライセンスの理由に挙げる。§14.1 と ACD-1.6 の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**ACD-1.6 と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
 
@@ -580,7 +580,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > and a covenant not to exercise, for every jurisdiction, whether or not the §12.1 waiver has effect.
 >
 > **Why §12 is there at all.** OSI does not ask for it: Pamela Chestek, then the committee's chair, wrote in
-> March 2024 that, as far as she knew, only the EUPL makes room for moral rights. Mr Sado reads licences
+> March 2024 that, as far as she knew, only the EUPL makes room for moral rights. Sado reads licences
 > that do not limit themselves to copyright, such as MIT, as ["interpreted to include moral
 > rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L29-L30),
 > and wrote in 2026 that under MIT ["it is reasonable to infer consent to modifications or an implied
@@ -603,7 +603,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > 2. *A promise to the public.* The three Japanese judgments we hold that read contract terms as an
 >    agreement not to exercise moral rights concern contracts between two parties, not a promise
 >    to everyone. One of them set aside uses markedly contrary to ordinary use. §12.2 consents to
->    "any act", which is wider than the "particular uses" Mr Sado described.
+>    "any act", which is wider than the "particular uses" Sado described.
 > 3. *After the author's death.* Article 116 lets surviving family members make claims. Article 60
 >    excepts acts found not to be against the author's wishes, and a consent given in life bears on
 >    that without deciding it. §12.4 reaches those people only "to the fullest extent the law
@@ -612,7 +612,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >    agreement of all the owners, and under Civil Code Articles 255 and 264 a share that is given up
 >    passes to the other co-owners, not to the public. Unless the others agree, a dedication by one
 >    co-owner may therefore give a recipient little in Japan.
-> 5. *A Dedicator who is not the author.* Mr Sado adds that a copyright holder cannot make such an
+> 5. *A Dedicator who is not the author.* Sado adds that a copyright holder cannot make such an
 >    agreement for the author. §12.2 covers the Dedicator's own moral rights, not those of an author who
 >    is someone else.
 

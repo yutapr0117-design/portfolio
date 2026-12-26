@@ -56,7 +56,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > because I would rather find out whether this instrument should exist at all
 > before asking anyone to approve it. I have deliberately not submitted this to the SPDX
 > License List. Its October 2026 guidelines exclude drafter-only use from substantial use,
-> and this text currently has only my own project as a user. One significant project can
+> and the only project known to have applied any version is my own (none applies ACD-1.4 now). One significant project can
 > otherwise qualify, so the count alone is not the reason. I would rather be told that
 > the instrument is unnecessary, or that a particular section does not work,
 > than have it listed on the strength of nobody having read it closely.
@@ -126,18 +126,20 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 >   is not prior art (102(b)(1)(A)).
 > - **It was bought.** The Dedicator can acquire a patent that someone else filed earlier.
 >
-> Section 8.1 covers all three, because it reaches claims owned or controlled *"now or in
-> future"*, where the infringement is caused by subject matter contained in the Work. Even where publication should defeat a claim, a United States patent is [*"presumed valid"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L24-L24)
+> Section 8.1 covers a claim in any of the three cases if the Dedicator owns or controls it *"now or in
+> future"*, where the infringement is caused by subject matter contained in the Work. It does not reach a
+> patent that issues to someone else because the Dedicator assigned the application before grant (erratum E106). Even where publication should defeat a claim, a United States patent is [*"presumed valid"*](rounds/2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt#L24-L24)
 > and the burden is on the party who says otherwise (35 U.S.C. 282(a)). A licensee does not have
 > to win that argument.
 >
-> The point was raised when BSD+Patent was reviewed. Nigel Tzeng asked for wording that covers
-> patents acquired later, then thought his case [*"not as likely"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L36-L36), because most
+> A related point came up when BSD+Patent was reviewed: does the grant include patents that come
+> later? Nigel Tzeng asked whether wording that covers patents acquired later could be added. Then,
+> writing *"As a layperson"*, he thought his case [*"not as likely"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L36-L36), because most
 > countries have no grace period, but still useful [*"when patents are acquired at a later time"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L38-L39).
 > The text its submitter sent in 2017 says [*"already acquired or hereafter acquired"*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L37-L37), and that licence was approved.
 >
-> **What neither does.** A later claim to something the Work does not contain, and that does not
-> result from its content, is outside Section 8 too. And we know of no case in which ACD's
+> **What may fall outside both.** A later claim to something the Work does not contain, and that does not
+> result from its content, is outside Section 8, and publishing the Work may not defeat it either. And we know of no case in which ACD's
 > patent grant has yet mattered to anyone.
 
 **なぜこう答えるか**: 「公開で足りる」は、特許を持たない献呈者については大筋で正しい。先に認めてから、公開が防ぐのは**後の出願の有効性**で、第 8 条が与えるのは**在る請求項の下での許し**だと分ける。同じ疑いは別の形でも出ている —— David Woolley 氏は 2015-01-07 に、公有に置いて特許も許したいという人へ [*"If you didn't want patent rights, why did you patent it in the first"*](rounds/2015-01-license-discuss-pd-customized-woolley-no-pd-licence-observed.txt#L28-L28) *"place?"* と尋ね、すぐ後で、特許の方が公開より先行技術として確かかもしれない、と自分で理由を 1 つ挙げた。
@@ -481,8 +483,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English:**
 >
 > No project applies ACD-1.4, the version to be submitted, now. The only one that has is the steward's
-> own repository, from 2026-11-23 to 2026-12-04. Since then its [root licence](../LICENSE) has named
-> ACD-1.5, which is a different text. What it released under ACD-1.4 in that period stays dedicated
+> own repository, from 2026-11-23 to 2026-12-04. Its [root licence](../LICENSE) then named
+> ACD-1.5 until 2026-12-25 and has named ACD-1.6 since; each is a different text. What it released under ACD-1.4 in that period stays dedicated
 > under ACD-1.4 (§2.2). No independent project is known to apply any version. OSI asks a submitter to
 > identify the projects already using the licence, and for ACD-1.4 today the answer is none. "One
 > project uses it" is true only on a day when the root licence names the version submitted, and it is
