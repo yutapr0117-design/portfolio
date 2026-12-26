@@ -1,0 +1,24 @@
+Source: https://www.gema.de/documents/d/guest/gema_berechtigungsvertrag_muster-pdf
+Law: GEMA Berechtigungsvertrag, Fassung 2026 (Muster, Stand 07.05.2026)
+Articles: § 17, § 27 (2 sections below; 5 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-26 13:05:00 UTC by 採掘 94cc3c, from the PDF at the Source, extracted locally with PDFKit (macOS).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: c35553be46102b92f485c2fa84fc78640988aab7b7f4197f081b77a815dec915 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 2.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== GEMA-Berechtigungsvertrag § 17 (Rechtewahrnehmung durch die GEMA) =====
+"[1] Die GEMA ist berechtigt, die ihr von dem/der Berechtigten eingeräumten Rechte und Ansprüche im eigenen Namen auszuüben, sie auszuwerten, die zu zahlende Gegenleistung in Empfang zu nehmen und über den Empfang rechtsverbindlich zu quittieren, die ihr eingeräumten Rechte ganz oder zum Teil Dritten einzuräumen oder die Nutzung zu untersagen. Sie ist auch berechtigt, alle ihr eingeräumten Rechte und Ansprüche gerichtlich in jeder ihr zweckmäßig erscheinenden Weise im eigenen Namen geltend zu machen."
+（注）17 条の 2 項からは入れていない。
+===== GEMA-Berechtigungsvertrag § 27 (Änderungen des Berechtigungsvertrages nach Abschluss dieses Vertrages) =====
+"[1] Der Berechtigungsvertrag kann durch Beschluss der Mitgliederversammlung der GEMA geändert werden. Hierzu bedarf es der für Änderungen des Berechtigungsvertrages nach der Satzung erforderlichen Mehrheit in der Mitgliederversammlung. Die Einbeziehung solcher Änderungen in das Vertragsverhältnis mit dem/der Berechtigten erfolgt nach Maßgabe der folgenden Absätze."
+"[2] Beschließt die Mitgliederversammlung in Zukunft Änderungen des Berechtigungsvertrages, die aus Gründen der kollektiven Rechtewahrnehmung für alle Berechtigten einheitlich gelten müssen, so gelten auch diese Änderungen als Bestandteil des Berechtigungsvertrages, ohne dass es einer Zustimmung des/der Berechtigten bedarf."
+"[3] Alle sonstigen Änderungen des Berechtigungsvertrages, insbesondere, soweit sie den Umfang der von der GEMA wahrgenommenen Rechte betreffen, bedürfen der Zustimmung des/der Berechtigten."
+"[4] Alle Änderungen des Berechtigungsvertrages sind dem/der Berechtigten mitzuteilen. Soweit die Zustimmung des/der Berechtigten erforderlich ist, gilt diese als erteilt, wenn der/die Berechtigte der Abänderung oder Ergänzung nicht binnen drei Monaten seit der Mitteilung ausdrücklich schriftlich widerspricht; auf diese Rechtsfolge ist er/sie in der Mitteilung hinzuweisen."
+（注）4 項の残り（通知の方法・脚注 2）は入れていない。
+（注）文書は「Berechtigungsvertrag Fassung 2026」の見本（各頁に MUSTER）で、"Fassung aufgrund der Beschlüsse der ordentlichen Mitgliederversammlung vom 06./07. Mai 2026"、頁の下に "Stand 07.05.2026" と在る。法令ではなく、団体の契約の見本である。
+（注）行末のハイフンで切れた語はつないだ。1 項の末の "ze." と 3 項の 2 行目は、取り出しでは頁の透かしの後ろに離れて出たので、文のつながりで元の位置へ戻した。
+（注）PDF は web-fetch が保存した bytes から、macOS の PDFKit で取り出した。リポジトリの pdf_text.py は、字の表が 2 つに割れていて止まった。

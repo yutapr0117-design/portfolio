@@ -736,3 +736,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-04-18・McCoy Smith 氏と Pam Chestek 氏を委員会へ招く決議・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt` |
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-05-16・委員会の 5 人の名簿・外の専門家を招きたい・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt` |
 | 2026-12-25 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本の全数） | **観測（許諾者を取り込んだ会社の自分の特許を名指して外す 0・寄与の時の特許に限って結果として外す 1・許諾する者を同じ支配の下の会社の全部と定める 4・後から得る特許に語で届く 33 のスクリプトの数え・15 か所を byte のまま・against-2 #362 と errata E112 の前例）** | `2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt` |
+| 2026-12-26 | 条約・日本法・ドイツ法 | **観測（実用新案が特許・意匠と別の権利として並ぶ条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt` |
+| 2026-12-26 | ドイツの管理団体 | **観測（管理団体の約款の改定と、同意をみなす条・PDF から手元で取り出した。法令ではなく契約の見本）** | `2026-12-26-de-gema-berechtigungsvertrag-2026-17-27-snapshot.txt` |
+| 2026-12-26 | ドイツ民法典 | **観測（BGB 308 条 5 号の全文・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-de-bgb-308-nr5-full-snapshot.txt` |
