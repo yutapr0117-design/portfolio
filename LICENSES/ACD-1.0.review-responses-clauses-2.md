@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -344,3 +344,47 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 **なお §10.5 / §16.6 の存在は、`against.md` #45 の記述を訂正する** —— あの項目は
 「§11.1 と §16 を結ぶ 1 文が紙面に無い」と書いたが、**§10.5 と §16.6 が §16 を Work から切り離す文**で
 ある。見落としだったので #45 に注記した。ただし §10.5 も §16.6 も §11.1 を名指さない —— 結びを語で明記したのは 1.4 の §11.1 第 3 文（*"Where Section 16 speaks of the name and the identifier of this Dedication, it speaks of the text of this Dedication as a document and not of the Work"*）である（2026-11-30 に本文で当て直した）。
+
+#### §15.5 —— 列挙は隙を作っていないか —— ACD-1.4 の列を全部当てた（Chestek 氏 2026-12-15・2026-12-26 追加・issue 21606）
+
+> **English (ACD-1.4):**
+>
+> On 2026-12-15 Pamela Chestek asked another submitter: [*"What is the purpose of distinguishing source code and object code?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L298)
+> She pointed out that a licence which defines two forms, and then grants some rights form by form, may
+> leave out whatever is neither, and ended: [*"Sometimes specificity causes more problems than it solves."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L314)
+> ACD-1.4 is longer and more specific than that text, so the question reaches it.
+>
+> **On source and object code: the text draws no line between them.** It defines neither term, and no
+> permission turns on which one a copy is. Section 1.3 covers material *"in any medium and in any form"*.
+> Section 4.2 names two forms and then *"any other form"*, and that phrase follows the whole list of
+> acts, so no act is granted for one form and not for another. An intermediate or obfuscated form is
+> covered. The words are examples, and could be left out with the same result.
+>
+> **On lists in general.** Most lists in ACD-1.4 cannot leave a gap: they follow "including" or "in
+> particular", which Section 15.5 says introduce examples, or they end in general words (*"any other collateral means"*
+> in Section 5.2(b), *"or other measure"* in Section 1.10). We went through the
+> operative Sections on 2026-12-26 for lists that are closed and where an omission costs a recipient
+> something. We found five:
+>
+> | Section | What the list names | What it leaves out | In the 1.7 draft |
+> | :-- | :-- | :-- | :-- |
+> | §1.9 | *"any work of authorship"* | A submission that is not one, for example if no human wrote it | *"any material"* (1.11) |
+> | §2.5 | A promise not to call the Dedication revocable *"for want of consideration or formality"* | Any other ground for revoking it. Section 2.2 makes the Dedication irrevocably and Section 4.1 grants an irrevocable licence, but there is no separate promise for other grounds | The same two grounds (5.3) |
+> | §2.8 | Successors, assigns, heirs, personal representatives, and a person to whom a right *"is transferred"* | A later exclusive licensee, if the law does not treat that licence as a transfer | Names exclusive licensees who can enforce, and holders of a security interest who become entitled to (7.2(b)) |
+> | §5.3 and §14.2 | The covenants a downstream recipient may rely on, and those whose breach is outside the limit of liability | The undertaking in Section 2.6 to identify material that is not covered, which Section 2.6 itself makes subject to Section 14 | Reliance covers *"every covenant and undertaking"* (7.4); the limit no longer stops an order to perform one (8.2) |
+> | §8.4 | *"any model, parameter set, weight, embedding, output, or other data"* | A result that is not data, such as a physical product; whether generated code counts is open | The same words (1.8) |
+>
+> None of the five narrows the copyright licence that a Dedicator gives. Section 4.1 covers *"all Covered Rights in the Work for any purpose whatsoever"*
+> without relying on a list. Section 1.9 decides who becomes a Dedicator by submitting something;
+> the next three concern promises and who is bound by them; the last concerns patents in models and
+> outputs.
+>
+> **What this does not answer.** ACD-1.4 cannot be corrected, so its closed lists stay. Section 15.1 prefers
+> the reading that grants more only among readings the words allow, so it does not add a person or a
+> thing to a closed list. A court may also read general words at the end of a list as limited to
+> things of the same kind as those before them. And length is a separate complaint, which this does not
+> meet. No lawyer has read this answer.
+
+**なぜこう答えるか**: 氏の文は、読んだ節（`ACD-1.0.review-readings-9.md` §1.543）では「短くする側の材料」として、提出の参考資料（`ACD-1.0.submission-reference.md`）では「ACD の方が長く細かい」という 1 行としてだけ残っていて、「では ACD の列は何かを落としているのか」に答えた所が無かった。委員が実際に挙げたのは長さへの不満ではなく、**定義した 2 つの形のどちらでもない物が許諾から落ちる**という具体的な型である。だから型を本文に当て、落ちる所を自分から挙げる。形の語を名指すこと自体が OSD 2 に反するか（McCoy Smith 氏）は別の問いで、`ACD-1.0.review-responses.md` の OSD 2 の答えと `ACD-1.0.against-2.md` #355 が扱う。
+
+**逆側**: (1) 閉じた列を 5 つ自分から挙げることになる。うち 3 つ（1.9・2.8・5.3 と 14.2）は 1.7 草案で動いているので、「なぜ直した版でなく 1.4 を出すのか」を呼ぶ。(2) 数えたのは我々で、語を順に読んだだけである。6 つ目が無いとは言えない。(3) 形の語は「例なので外しても同じ」なら、氏は「では外せばよい」と返せる。1.4 は凍結で外せず、1.7 草案 2.2 も *source and object code* を例として残す。残す理由の 1 つは、逆の読みをした委員がいることである（McCoy Smith 氏は 2020-10-16 に、ソースに触れない提出を [*"would seem to violate OSD 2"*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L18-L19) と書いた）。(4) 1.7 草案 1.8 は、object code を「作品の写しであって Result ではない」と言うために使う。そこでは形の語が働いているので、「区別しない」という上の答えは 1.4 についてだけ言える。
