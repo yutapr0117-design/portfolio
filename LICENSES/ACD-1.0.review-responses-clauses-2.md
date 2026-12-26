@@ -344,6 +344,30 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 > feature (`against.md` #16 and the comparison in §1.5 of `comparison.md`). What the structure
 > buys is that the set-A/set-B question cannot arise here — there is no second set to explain.
 
+**Q. ソースコード・モデル・データを 1 つの定義に束ねるのは問題ではないか。（2026-12-26 追加・issue 21648）**
+
+問いの元は、委員長の McCoy Smith 氏が 2026-09-07 に ModelGo の 2 件について出した公開の意見募集の 2 つ目の問いである（*"approval of AI-directed licenses"* に関心の在る人へ宛てた 4 問のうち）。1 つ目（ホスト型の提供）は下の問い、3 つ目と 4 つ目（終了）は上の問いが扱う。
+
+> **English (ACD-1.4):**
+>
+> ACD-1.4 does this, and more of it than the licences he was asking about. McCoy Smith asked whether ["combining these two types of material together"](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L69), a model and the software used with it, in the definition of what is licensed is a problem. Section 1.3 of ACD-1.4 puts *"source code, object code, documentation, data, metadata, audiovisual material"* in one Work.
+>
+> **The harm named in the OpenMDW review does not follow here.** Richard Fontana expected repositories holding things that are hard to fit into ["the notion that there is one clear set"](rounds/2026-08-license-review-openmdw-fontana-model-materials-categorically-broad-observed.txt#L52-L53), which would make the reach of the *termination* clause hard to understand. ACD-1.4 has no termination clause (Section 10.4) and puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator (Section 10.1). A dispute about one file ends nothing for the others.
+>
+> **What does follow, and is not in our favour:**
+>
+> 1. *You may not be able to tell which files are in the Work.* A notice covers the material it identifies or, if it identifies none, the material it accompanies (Section 16.2). One notice at the top of a mixed repository says little about any single file, and it dedicates nothing that belongs to someone else (Section 2.7).
+> 2. *The promise to mark what is outside is narrower than it sounds.* Section 2.6 has a Dedicator identify material that a person submitted while stating otherwise, or that Section 1.9 excludes from being a Contribution. A library that the Dedicator copied in from elsewhere was never submitted, so the text does not ask for it to be marked. File-by-file tags solve this. Section 16.2 gives effect to them, and nothing requires them.
+> 3. *The person applying it gives more.* Someone who puts code and a model in one Work licenses the patent claims that Sections 8.1 and 8.4 describe for both. To keep the weights under other terms, that person has to place a narrower notice on them (Section 16.2).
+>
+> One licence over a mixed package is common practice. The OpenMDW steward put it as ["The unit of open source licensing has always been the work as provided"](rounds/2026-09-14-license-review-openmdw-bundling-defence-observed.txt#L75). That is a submitter's defence and not a finding of the committee. In the messages of the ModelGo call that this repository keeps, nobody argued the chair's question either way.
+>
+> The 1.7 draft, which is not the version to be submitted, does not change this. Its Section 1.2 drops the list of examples, and its Section 1.13 adds a wider term, *Covered Material*, for the Work, anything derived from it and any Result. That term appears where permissions, promises and the absence of conditions are stated, and in the rule of construction. Its Section 10.4 extends the promise to mark to anything submitted for inclusion that is not a Contribution, and still not to what the Dedicator copied in.
+
+**なぜこう答えるか**: 記録（`PEER-REVIEW-WATCH.md`）は、この問いを「当たらない。ACD-1.0 は材料を束ねる定義を持たない」としていた。1.0 §1.2 も 1.4 §1.3 も 6 種の素材を 1 つの Work に置くので、そのまま答えれば定義の条を開かれた所で崩れる。`against-2.md` #266 と `review-doctrine.md` §1.125 は「当たる」と書いていたが、英語の答えは無かった。約束の範囲は `ACD-1.5-UNIQUE-READING.md` が 10.4 について記録した読み（提出されたのでない vendored library は入らない・1.4 §2.6 と同じ）に合わせた。
+**逆側**: (1) 弱い所を 2 つ、自分から言う。どちらも、どのファイルが対象かを言わない承認済みの短いライセンスにも在る性質だが、ACD は §2.6 と §6.5 で判定できることを約束の形で述べるので、期待が高い分だけ目立つ。(2) *submitted* を広く読み、献呈者が自分の repository に入れる行為も「提出」だとすれば、2 の範囲は広がる。§2.6 の *"a Dedicator who includes that material"* が含める人と提出する人を分けているので、この読みは採らない（我々の読み・法律家は見ていない）。(3) Fontana 氏は 2026-09-11 に批判を *"flawed in its basic conception"* へ広げた。終了が無いことは、その広い批判への答えにはならない（反論の地図 O27）。
+**合否**: (1) 「当たる」から始めているか。(2) §2.6 の約束を、第三者の素材の全部に及ぶと書いていないか。(3) Dolan 氏の文を委員会の判断として書いていないか。
+
 **Q. 条件を課すライセンスは、条件を果たしようがない形態の頒布にどう対応するのか。**
 
 > **English:**
