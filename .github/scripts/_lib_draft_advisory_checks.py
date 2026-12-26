@@ -362,7 +362,7 @@ def run_changes_by_clause(check, _dr468) -> None:
 
     一覧の題の行が名指す版が直前の版なら (1.6 までの形) 何も見ない。道具の自己検査は Check 489 が回す。
     """
-    from check_changes_by_clause import carried, items, named_missing, problems
+    from check_changes_by_clause import carried, items, named_missing, number_refs, problems
     from _lib_draft_quotes import base_version
     lic, ver = _dr468.parent, _dr468.name.removeprefix("ACD-").removesuffix("-DRAFT.txt")
     lst, prev = lic / f"CHANGES-ACD-{ver}.txt", "1." + str(int(ver.split(".")[1]) - 1)
@@ -381,6 +381,15 @@ def run_changes_by_clause(check, _dr468) -> None:
         f"Check 468aq: {lst.name} の {len(items(text))} 項は条ごとに向き 1 つの形で、ACD-{base} と {ver} の条がどれも項か末の表に在り、"
         f"{prev} の一覧の項はどれも行き先を持つ (向きが正しいかは見ていない)",
         f"Check 468aq (ADVISORY): {lst.name} の形か漏れの外れ {len(bad)}: " + " ／ ".join(bad[:5]) + " —— check_changes_by_clause.py が全部を並べる",
+        blocking=False,
+    )
+    # ほかの冊の項を番号で指す所が、別の条の項を指していないか (2026-12-26・issue 21603 の 5 か所の型。番号は冊を書き直すと動く)
+    books = {p.name: p.read_text(encoding="utf-8") for p in sorted(lic.glob(f"CHANGES-ACD-{ver}*.txt"))}
+    stale = number_refs(books)
+    check(
+        not stale,
+        f"Check 468aq: ACD-{ver} の変更の一覧 {len(books)} 冊が番号で指すほかの冊の項は、どれも指す側の条の項である",
+        f"Check 468aq (ADVISORY): 番号で指した先が別の条の項 {len(stale)} か所: " + " ／ ".join(stale[:5]) + " —— 項は番号でなく条で指す",
         blocking=False,
     )
     # 1.0 からの差の冊も、同じ形 (「Section N.M [ACD-1.0 Section …]」) へ書き直した版から照らす (2026-12-25・本文の頼み。前の形の冊は見ない)
