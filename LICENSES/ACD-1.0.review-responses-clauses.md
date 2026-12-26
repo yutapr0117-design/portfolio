@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -202,6 +202,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > providers could use the dataset; where that limitation applies, a reservation
 > is beside the point, so Section 6's marginal value in Germany is smaller for
 > research institutions than this answer might otherwise suggest.
+>
+> **Who needs the sentence, if the licence already permits the use?** *(Added 2026-12-26, issue #21593.)* Someone with a legal duty to ask the question it answers. Article 53(1)(c) of the EU AI Act (Regulation (EU) 2024/1689) requires a provider of a general-purpose AI model to have a policy to identify, and comply with, a reservation of rights made under Article 4(3) of Directive (EU) 2019/790 ([extract, read through a fetch tool](rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt#L79)). Such a provider may meet a work under a permissive licence and, beside it, a header or a robots.txt line that someone set. The licence says what is permitted; it does not say whether the signal is the rightsholder's reservation. ACD-1.4 says it for the Dedicator's own rights: the Dedicator *"makes no Reservation in respect of the Work and expressly declines to make one"*, and no signal is to be read as one, *"whatever its form and whoever placed it there"* (Section 6.2; Section 1.10 defines the term by the same Article 4(3)). None of the 141 OSI-approved texts we counted mentions text and data mining ([`gap-census.md`](ACD-1.0.gap-census.md)), so none answers that question in words.
+>
+> **What this does not show, at the same weight.** (1) A provider that relies on the licence does not need the exception, and MIT or 0BSD may give it all it needs; Section 6.2 removes a doubt and adds no permission. (2) It does not bring a crawler to the page: signatories of the EU's code of practice for these models commit ["to employ web-crawlers that read and follow instructions expressed in accordance with the Robot Exclusion Protocol"](https://artificialintelligenceact.eu/en/cop-copyright), so a publisher who wants the work read has to open robots.txt as well. (3) It speaks only for the Dedicator's rights; another rightsholder's reservation stands (Section 6.3). (4) We know of no authority or court that has said that a statement in a licence settles the question for Article 53(1)(c). We read the Article through a fetch tool, on the [Commission's service desk](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53) and on one other site, not on EUR-Lex, and no lawyer has checked this reading. (5) The duty is the model provider's. It is no part of the Open Source Definition, and whether it makes the gap large enough for a new licence is the OSI's to judge.
 
 **Q. §6.4「モデルも出力も縛られない」——自分が持っていない権利について何を言っているのか。**
 
