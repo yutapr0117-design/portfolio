@@ -507,3 +507,60 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 **なぜこう答えるか**: 氏の文は、読んだ節（`ACD-1.0.review-readings-9.md` §1.543）では「短くする側の材料」として、提出の参考資料（`ACD-1.0.submission-reference.md`）では「ACD の方が長く細かい」という 1 行としてだけ残っていて、「では ACD の列は何かを落としているのか」に答えた所が無かった。委員が実際に挙げたのは長さへの不満ではなく、**定義した 2 つの形のどちらでもない物が許諾から落ちる**という具体的な型である。だから型を本文に当て、落ちる所を自分から挙げる。形の語を名指すこと自体が OSD 2 に反するか（McCoy Smith 氏）は別の問いで、`ACD-1.0.review-responses.md` の OSD 2 の答えと `ACD-1.0.against-2.md` #355 が扱う。
 
 **逆側**: (1) 閉じた列を 5 つ自分から挙げることになる。うち 3 つ（1.9・2.8・5.3 と 14.2）は 1.7 草案で動いているので、「なぜ直した版でなく 1.4 を出すのか」を呼ぶ。(2) 数えたのは我々で、語を順に読んだだけである。6 つ目が無いとは言えない。(3) 形の語は「例なので外しても同じ」なら、氏は「では外せばよい」と返せる。1.4 は凍結で外せず、1.7 草案 2.2 も *source and object code* を例として残す。残す理由の 1 つは、逆の読みをした委員がいることである（McCoy Smith 氏は 2020-10-16 に、ソースに触れない提出を [*"would seem to violate OSD 2"*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L18-L19) と書いた）。(4) 1.7 草案 1.8 は、object code を「作品の写しであって Result ではない」と言うために使う。そこでは形の語が働いているので、「区別しない」という上の答えは 1.4 についてだけ言える。
+
+#### §1.1 / §2.2 / §16.2 —— 条件は全部この本文の中に在るのか。外の文書が後から条件を変えることは無いか（2026-12-26 追加・issue 21660）
+
+**問いの出所**: ACD に向けて問われた記録は無い。ほかの提出では 3 回問われている。Carlo Piana 氏が 2018 年に SSPL で、Pamela Chestek 氏（当時の委員長・*"in my personal capacity"*）が 2025 年に ModelGo Zero License 2.0 の書き足せる附属書で、Roland Turner 氏（参加者）が 2026-12-03 に Apertus の利用方針で問題にした。審査の基準 8 も [*"The text must be the complete license"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) と書く。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **The terms are all in the text. Which files they cover is not, and a reader should know the
+> difference.**
+>
+> Section 1.1 defines the Dedication as "this document, comprising Sections 1 to 16". It has no annex,
+> no option to choose and no space for a licensor's own terms, and it makes no policy or web page part
+> of its terms. The reason reviewers ask was given by Pamela Chestek in 2025, of a submission with annexes that a licensor could
+> fill in: OSI will not approve licences that are ["not self-contained because of the high likelihood that
+> the added content will not comply with the OSD or OSAID"](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L40-L41).
+>
+> **Can a term be added later?** Not under the Dedication. Section 2.2 permits the Dedicator to impose no further
+> term on a copy that has been made available. Section 10.3 makes a request outside the text a request
+> and no more. In Section 5.2(b) the Dedicator promises not to add obligations through terms of service,
+> an acceptable-use policy or a click-through, with stated exceptions for trademarks and names and for a payment agreed for a copy or a service. A
+> new version published by the Steward is another text and changes nothing in this one. In December 2026
+> Roland Turner wrote on `license-discuss` that where terms incorporated by reference can be altered,
+> ["the incorporating licence cannot be considered OSD compliant in the first place"](rounds/2026-12-license-discuss-apertus-aup-turner-incorporation-by-reference-observed.txt#L82-L83).
+> ACD-1.4 has no such terms.
+>
+> **What does depend on something outside the text:**
+>
+> - **Which material is covered.** A notice beside the files decides that (Section 16.2). So does a
+>   contributor's statement that a submission is not under ACD (Section 2.6). In that case the Dedicator who includes it has
+>   promised to mark it. If the mark is missing, the text alone will not tell a reader.
+> - **Finding the text.** A tag is enough notice even when no copy comes with the files (Section 16.2).
+>   The reader then has to look the text up. Section 16.4 is there so that one name leads to one fixed text.
+> - **The law.** Phrases such as "to the fullest extent the law permits" reach as far as each country
+>   allows, and a reference to a law includes later amendments (Section 15.5). The one law cited by
+>   number, Article 4(3) of Directive (EU) 2019/790, is an example inside the definition of a
+>   Reservation (Section 1.10). That word is used only to say what the Dedicator does not reserve and
+>   that a notice which is only a Reservation puts nothing under other terms, so a change to that
+>   Article would add no obligation for a recipient.
+>
+> **The weak place is the notice.** Someone can write "ACD-1.4, non-commercial use only". Under
+> the Dedication that line is not a condition (Section 10.1), but the text does not say in so many
+> words whether the material is then under ACD-1.4 at all. ACD-1.4 is fixed and cannot be repaired. The 1.7 draft
+> answers it: a notice that adds terms to the Dedication "puts nothing under other terms" (Section 10.2).
+>
+> Our own FAQ and clause notes are not part of the licence. Carlo Piana's rule in the SSPL review was that a
+> licence ["must be approved for its text, not for its context"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L350-L350),
+> and that is how this one should be read.
+
+**なぜこう答えるか**: 「参照で取り込む別文書は無い」だけなら短いが、審査者は次に「では何が外に在るのか」と問う。条件（本文の中）と、対象・本文の在りか・法（本文の外）を分けて先に言う方が、後から 1 つずつ見つけられるより崩れない。
+
+**逆側**:
+
+- **対象が外で決まることは、弱い所である。** 条件が本文に揃っていても、どのファイルに当たるかが分からなければ、受け手は使えるかを決められない。MIT でも同じだと言えるが、ACD-1.4 は寄与の申告（§2.6）と狭い通知（§16.2）で、外の記録が効く場面を自分で増やしている。§2.6 の約束は §14 に服するので、印が抜けたときに責任を問えるとは限らない。
+- **「書き足せない」は本文の読みで、起きないという意味ではない。** 通知に条件を書き足した場合の 2 つの読みは issue 21613 が並べている。ここでは結論を足していない。
+- **1.0 の側は同じではない。** この答えは 1.4 の条で書いた。`license-discuss` に出した 1.0 には §2.6 の印の約束も、§16.2 の狭い通知の規則も、いまの形では無い。
+- **Chestek 氏と Piana 氏の文は個人の立場で、Turner 氏は決める側ではない。** 委員会の決定ではない。Piana 氏は 2019-01-29 に、つなげた複数の文書でも足りうると書いた（[*"even though made of"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L421-L421) *multiple documents linked together*）ので、氏の物差しは「1 つの file」ではない。
+- **法に合わせて伸び縮みする条は、§6 と免責だけではない。** §2.8・§3.1・§5.2・§5.3・§12 も「法の許す限り」と書く。どこまで届くかは本文だけでは決まらない（[`jurisdictions.md`](ACD-1.0.jurisdictions.md)）。
