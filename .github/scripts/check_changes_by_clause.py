@@ -222,7 +222,7 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
     r"""項の文が名指すか引く旧版の条が、角括弧に無い所 (採掘の提案・2026-12-25)。読み手は角括弧の番号で旧版へ戻る。
 
     番号は旧版に結び付いた形だけを拾う (「ACD-1.4 Section N」「its Section N」「Section N of ACD-1.4」)。同じ文の 1.7 の条番号は数えない。
-    引用は、旧版を名指す文の中の 3 語以上の句で、旧版の 1 つの条だけに在る物を見る。節だけの名指し (Section 14) は数えない
+    引用は、旧版を名指す文の中の 3 語以上の句で、旧版の 1〜3 の条だけに在る物を見る。節だけの名指し (Section 14) は数えない
     (節の全部を指す文が在り、角括弧に全部の条を並べると読めなくなる)。
 
     >>> B = f"x\n{RULE}\n  1.4  a\n  2.8  it reaches nothing else here\n  14.1  c\nEND OF TERMS\n"
@@ -231,6 +231,8 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
     ['1.7-1: 文が名指す ACD-1.4 の 2.8 が [ ] に無い']
     >>> named_missing(I + 'The words of ACD-1.4 "reaches nothing else" are gone.\n', B)
     ['1.7-1: 引用「reaches nothing else」は ACD-1.4 の 2.8 の字だが [ ] に無い']
+    >>> named_missing(I + 'ACD-1.4 said "now or in future".\n', B.replace("  c", "  now or in future\n  15.1  now or in future"))
+    ['1.7-1: 引用「now or in future」は ACD-1.4 の 14.1・15.1 の字だが [ ] に無い']
     >>> named_missing(I.replace("1.4]", "1.4, 2.8, 14.1]") + 'ACD-1.4 Section 2.8 "reaches nothing else"; Section 14 of ACD-1.4.\n', B)
     []
     """
@@ -252,8 +254,8 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
                 continue
             for q in re.findall(r'"([^"]+)"', sent):
                 at = [c for c, t in old.items() if q.strip(" .,;").lower() in t.lower()] if len(q.split()) > 2 else []
-                if len(at) == 1 and at[0] not in have:
-                    out.append(f"{k}: 引用「{q}」は ACD-{base_id} の {at[0]} の字だが [ ] に無い")
+                if 0 < len(at) < 4 and not have & set(at):  # 2〜3 の条に在る句は、その 1 つも [ ] に無いときだけ (OpenAI Codex の LINK17-0003)
+                    out.append(f"{k}: 引用「{q}」は ACD-{base_id} の {'・'.join(at)} の字だが [ ] に無い")
     return list(dict.fromkeys(out))
 
 
@@ -279,6 +281,10 @@ def number_refs(texts: dict[str, str]) -> list[str]:
     ['CHANGES-ACD-1.7-FROM-1.6.txt の 7.2 の項: CHANGES-ACD-1.7.txt に item 1.7-9 が無い']
     >>> number_refs({**T, F: T[F].replace("item 1.7-2 of", "the item for Section 9.9 of")}), number_refs({F: T[F]})  # 条で指す形・手元に無い冊
     ([], [])
+
+    同じ冊の中を指す形（「the notice of item 1.7-2」）は、その番号の項が在るかだけを見る（末の段は多くの条を並べるので、どの条の話かは決めない・機械層）:
+    >>> number_refs({"CHANGES-ACD-1.7.txt": SAMPLE + "\n  Words: see item 1.7-2; the limit of item 1.7-9.\n"})
+    ['CHANGES-ACD-1.7.txt の中の指し先: item 1.7-9 が無い']
     """
     main = {name: {k: m[1].split("(")[0] for k, body in items(t) if (m := HEAD.match(body))} for name, t in texts.items()}
     order, out = lambda s: ", ".join(sorted(s, key=lambda c: [int(x) for x in c.split(".")])), []
@@ -296,6 +302,9 @@ def number_refs(texts: dict[str, str]) -> list[str]:
                     out.append(f"{where} に item {', '.join(gone)} が無い")
                 elif head - {main[target][k] for k in ks}:
                     out.append(f"{where} の item {', '.join(ks)} を指すが、主の条は {order({main[target][k] for k in ks})}")
+        inner = [k for g in re.findall(r"\bitems? ((?:\d+\.\d+-)?\d+(?:(?:, and |, | and )(?:\d+\.\d+-)?\d+)*)(?! of | and \d|, \d|\d)", flat(text)) for k in re.findall(r"(?:\d+\.\d+-)?\d+", g)]
+        if main[name] and (gone := [k for k in dict.fromkeys(inner) if k not in main[name]]):
+            out.append(f"{name} の中の指し先: item {', '.join(gone)} が無い")
     return out
 
 
