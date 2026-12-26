@@ -1,0 +1,53 @@
+Source: OSI license-discuss public archive, 2025-October.txt
+Retrieved: 2026-10-24 (local-copy mtime dates in UTC, not an HTTP retrieval receipt; read 2026-12-25)
+Source-copy-mtimes-UTC: license-discuss-2025-October.txt=2026-10-24T12:25:23Z
+Messages: 1 selected from 28 subject-filter matches.
+Subject-filter: literal "PUWL"
+Selected-subjects: ["[DISCUSS] PUWL v1.0 \u2013 P-EADCA Universal Waiver License"]
+Senders: Richard Fontana
+Position: Not addressed to us. Observed. The message is kept whole.
+
+----- begin verbatim -----
+From rfontana at redhat.com  Wed Oct  1 16:46:13 2025
+From: rfontana at redhat.com (Richard Fontana)
+Date: Wed, 1 Oct 2025 12:46:13 -0400
+Subject: [License-discuss] =?utf-8?q?=5BDISCUSS=5D_PUWL_v1=2E0_?=
+	=?utf-8?q?=E2=80=93_P-EADCA_Universal_Waiver_License?=
+In-Reply-To: 
+ <CAFna2KEL-OyuMehxvXz5qdcT1i_UE78tMJSd3OUPYV2hvTFzMQ@mail.gmail.com>
+References: 
+ <CAFna2KEL-OyuMehxvXz5qdcT1i_UE78tMJSd3OUPYV2hvTFzMQ@mail.gmail.com>
+Message-ID: 
+ <CAC1cPGyUwdTmwfVMfwZnnG3=gy8R_ObyeZXN61jyobQ=ne7v7w@mail.gmail.com>
+
+On Wed, Oct 1, 2025 at 9:01 AM Balázs Hámorszky <balihb at gmail.com> wrote:
+>
+> Hello everyone,
+>
+> I’m Balázs Hamorszky, the author of a new license called the
+> P-EADCA Universal Waiver License (PUWL v1.0)
+>
+> PUWL is a permissive / waiver-style license that aims to:
+>   • Waive all rights that can legally be waived, in all jurisdictions,
+>   • Disclaim all liability,
+>   • Provide a universal fallback where full waiver is not recognized,
+>   • Combine several existing public-domain-style approaches into a single text
+>
+> The full text and README (with philosophy and usage instructions) are here:
+>   → https://github.com/balihb/PUWL
+>
+> My intent is to first ask for informal feedback, before submitting it
+> to the formal license-review process.
+
+I think the rationale you give for the license is fine, but I don't
+see the point of the license itself. As far as I can tell you are just
+combining a bunch of existing highly permissive permission grants, so
+OSI would have to end up examining each of them other than the
+Unlicense which has already been approved. As McCoy noted, the
+reception of CC0 (over 10 years ago to be sure) was hostile because of
+its patent language. I believe WTFPL was submitted but not approved at
+one time, I believe essentially for reasons of primness.
+
+Richard
+
+
