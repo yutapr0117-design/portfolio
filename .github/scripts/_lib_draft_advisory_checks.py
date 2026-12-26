@@ -362,7 +362,7 @@ def run_changes_by_clause(check, _dr468) -> None:
 
     一覧の題の行が名指す版が直前の版なら (1.6 までの形) 何も見ない。道具の自己検査は Check 489 が回す。
     """
-    from check_changes_by_clause import carried, items, named_missing, problems
+    from check_changes_by_clause import carried, items, named_missing, problems, wrong_refs
     from _lib_draft_quotes import base_version
     lic, ver = _dr468.parent, _dr468.name.removeprefix("ACD-").removesuffix("-DRAFT.txt")
     lst, prev = lic / f"CHANGES-ACD-{ver}.txt", "1." + str(int(ver.split(".")[1]) - 1)
@@ -395,3 +395,12 @@ def run_changes_by_clause(check, _dr468) -> None:
             f"Check 468aq (ADVISORY): {first.name} の形か漏れの外れ {len(bad10)}: " + " ／ ".join(bad10[:5]),
             blocking=False,
         )
+    # 一覧どうしの「item N」の参照 (2026-12-26): 1.0 からの冊の番号を振り直した日に、1.6 からの一覧の 5 か所が別の条の項を指したまま残った
+    books = {p.name: p.read_text(encoding="utf-8") for p in sorted(lic.glob(f"CHANGES-ACD-{ver}*.txt"))}
+    refs = [x for name, t in books.items() for x in wrong_refs(name, t, books)]
+    check(
+        not refs,
+        f"Check 468aq: ACD-{ver} の変更の一覧 {len(books)} 冊が「item N」で指す項は、在って、その箇条の話である",
+        f"Check 468aq (ADVISORY): 変更の一覧の「item N」の参照の外れ {len(refs)}: " + " ／ ".join(refs[:6]) + " —— 項の番号を振り直したら、指す側も直す",
+        blocking=False,
+    )

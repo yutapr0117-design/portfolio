@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/check_changes_by_clause.py
 audience: ai, 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.6-GATE.md（1.6 の門が落ちた理由）/ .github/scripts/compare_changes_items.py（項の履歴の形の一覧を照らす側）
 ---
 
@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-1.6-GATE.md（1.6 の門が落ちた理由）/ .gith
 
 ## Change impact
 
-いまは Check から呼ばれない（一覧がまだ無い）。自己検査は Check 489 の表が回す。1.7 の一覧ができたら、草案の Check に配線する。
+Check 468aq（ADVISORY）が、1.4 からの一覧・1.0 からの一覧・一覧どうしの参照に当てる。自己検査は Check 489 の表が回す。
 
 ## Audience-specific notes
 
@@ -36,3 +36,4 @@ canonical-ref: LICENSES/ACD-1.6-GATE.md（1.6 の門が落ちた理由）/ .gith
 - 2026-12-25（機械層）: 対応表の 2 行に分けた旧項・同じ行き先の繰り返し・空の理由・書式の外の字を挙げる。案の作成: OpenAI Codex（CL17-0031・オーナーの zip）。`=` と `#` の書式に合わせて書き直した。自己検査は 16 例。
 - 2026-12-25（機械層）: OpenAI Codex の TRACE17-0001（オーナーの zip）が、誤検 14 件と、誤りを含む 24 例を独立に出していた。誤検は同じ日に直してあった。24 例を当てると 3 つを見逃し 1 つで落ちたので直した（末の表の重なり・ほかの版の file・末のコンマ・番号でない行・段の無い `#words`）。自己検査は 18 例。
 - 2026-12-25（機械層・採掘の提案）: `named_missing` —— 項の文が名指す旧版の条と、旧版の 1 つの条だけに在る引用が、角括弧に在るかを見る。節だけの名指しと、同じ文の 1.7 の条番号は数えない。
+- 2026-12-26（機械層）: `wrong_refs` —— 一覧の文が `item N` で指す項が在り、その箇条の話かを見る。1.0 からの一覧の番号を振り直した日に、1.6 からの一覧の 5 か所が別の条の項を指したまま、どの検査も緑だった。見つけたのは OpenAI Codex の CL17・BOUND17・LINK17・REF17（オーナーの zip）。`named_missing` は、旧版の 2〜3 の条に在る引用も見る（LINK17 の指摘・1.0 の項 9）。自己検査は 29 例。

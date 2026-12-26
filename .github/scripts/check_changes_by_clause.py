@@ -221,7 +221,7 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
     r"""項の文が名指すか引く旧版の条が、角括弧に無い所 (採掘の提案・2026-12-25)。読み手は角括弧の番号で旧版へ戻る。
 
     番号は旧版に結び付いた形だけを拾う (「ACD-1.4 Section N」「its Section N」「Section N of ACD-1.4」)。同じ文の 1.7 の条番号は数えない。
-    引用は、旧版を名指す文の中の 3 語以上の句で、旧版の 1 つの条だけに在る物を見る。節だけの名指し (Section 14) は数えない
+    引用は、旧版を名指す文の中の 3 語以上の句で、旧版の 1〜3 の条だけに在る物を見る。節だけの名指し (Section 14) は数えない
     (節の全部を指す文が在り、角括弧に全部の条を並べると読めなくなる)。
 
     >>> B = f"x\n{RULE}\n  1.4  a\n  2.8  it reaches nothing else here\n  14.1  c\nEND OF TERMS\n"
@@ -230,6 +230,8 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
     ['1.7-1: 文が名指す ACD-1.4 の 2.8 が [ ] に無い']
     >>> named_missing(I + 'The words of ACD-1.4 "reaches nothing else" are gone.\n', B)
     ['1.7-1: 引用「reaches nothing else」は ACD-1.4 の 2.8 の字だが [ ] に無い']
+    >>> named_missing(I + 'ACD-1.4 said "now or in future".\n', B.replace("  c", "  now or in future\n  15.1  now or in future"))
+    ['1.7-1: 引用「now or in future」は ACD-1.4 の 14.1・15.1 の字だが [ ] に無い']
     >>> named_missing(I.replace("1.4]", "1.4, 2.8, 14.1]") + 'ACD-1.4 Section 2.8 "reaches nothing else"; Section 14 of ACD-1.4.\n', B)
     []
     """
@@ -251,8 +253,41 @@ def named_missing(text: str, base: str, base_id: str = "1.4") -> list[str]:
                 continue
             for q in re.findall(r'"([^"]+)"', sent):
                 at = [c for c, t in old.items() if q.strip(" .,;").lower() in t.lower()] if len(q.split()) > 2 else []
-                if len(at) == 1 and at[0] not in have:
-                    out.append(f"{k}: 引用「{q}」は ACD-{base_id} の {at[0]} の字だが [ ] に無い")
+                if 0 < len(at) < 4 and not have & set(at):  # 2〜3 の条に在る句は、その 1 つも [ ] に無いときだけ (LINK17-0003 の例)
+                    out.append(f"{k}: 引用「{q}」は ACD-{base_id} の {'・'.join(at)} の字だが [ ] に無い")
+    return list(dict.fromkeys(out))
+
+
+def wrong_refs(name: str, text: str, books: dict[str, str]) -> list[str]:
+    r"""一覧の文が「item N」「item N of LICENSES/<冊>」で指す項が、在って、その箇条の話か (OpenAI Codex の CL17・BOUND17・REF17 の案・2026-12-26)。
+
+    1.0 からの差の冊を条ごとに書き直した日に番号が振り直され、1.6 からの一覧の参照 5 か所が、別の条の項を指したまま残った。どの検査も
+    緑だった。別の冊を指す参照は、指す項の条が箇条の文に出てくることと、箇条が「効果は同じ」と言うなら項の向きも同じであることを見る。
+    同じ冊の中の参照は、項が在ることだけを見る (末の段は多くの条を並べるので、どの条の話かを機械で決められない)。
+
+    >>> B = {"L-1.0.txt": "  29. Section 3.2 [ACD-1.0 Section 1.8]. The same in effect. a\n  33. Section 4.2 [ACD-1.0 Section 2.3]. Wider for recipients. b\n"}
+    >>> T = "    * Section 10.2; Section 4.2: x (%s of LICENSES/L-1.0.txt). %s\n"
+    >>> wrong_refs("L-1.6.txt", T % ("item 29", ""), B)
+    ['L-1.6.txt: 「item 29 of L-1.0.txt」は 3.2 の項で、箇条の文に 3.2 が無い']
+    >>> wrong_refs("L-1.6.txt", T % ("item 33", "The same in effect for recipients."), B)
+    ['L-1.6.txt: 「item 33 of L-1.0.txt」の向きは「Wider for recipients」だが、箇条は「効果は同じ」と言う']
+    >>> wrong_refs("L-1.6.txt", T % ("items 33 and 40", "Wider for recipients."), B), wrong_refs("L-1.0.txt", B["L-1.0.txt"] + "\n  Words: see item 33; item 7.\n", B)
+    (['L-1.6.txt: 「item 40 of L-1.0.txt」の項が無い'], ['L-1.0.txt: 「item 7」の項が無い'])
+    """
+    num, out = r"(?:\d+\.\d+-)?\d+", []
+    heads = {b: {k: HEAD.match(body) for k, body in items(t)} for b, t in {**books, name: text}.items()}
+    for part in re.split(r"(?m)^ {4}\* |\n(?=\S)|^(?= {2,3}(?:\d+\.\d+-)?\d+\. Section )", text):
+        s = flat(part)
+        for m in re.finditer(rf"\bitems? ({num}(?:(?:, and |, | and ){num})*)(?: of LICENSES/([A-Za-z0-9.-]+\.txt))?", s):
+            book, other = m[2] or name, bool(m[2]) and m[2] != name
+            for k in re.findall(num, m[1]):
+                ref, h = f"item {k}" + (f" of {book}" if other else ""), heads.get(book, {}).get(k)
+                if h is None:
+                    out.append(f"{name}: 「{ref}」の項が無い")
+                elif other and h[1].split("(")[0] not in {c.split("(")[0] for c in re.findall(N, s)}:
+                    out.append(f"{name}: 「{ref}」は {h[1]} の項で、箇条の文に {h[1]} が無い")
+                elif other and "The same in effect" in s and h[5] != "The same in effect":
+                    out.append(f"{name}: 「{ref}」の向きは「{h[5]}」だが、箇条は「効果は同じ」と言う")
     return list(dict.fromkeys(out))
 
 

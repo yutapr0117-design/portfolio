@@ -526,8 +526,8 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: 一覧の項の文が引く旧版の条を、角括弧に無くても通す —— 「この文が消えた」と書いた項から、その文の在る条へ戻れない形"
             " (1.7-43 の型・2026-12-25・採掘の提案・機械層 b4c023)。named_missing の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
-    "find": "                if len(at) == 1 and at[0] not in have:\n",
-    "replace": "                if False:\n",
+    "find": "                if 0 < len(at) < 4 and not have & set(at):",
+    "replace": "                if False:",
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
@@ -545,6 +545,20 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "_lib_draft_books.py",
     "find": "    return bool(names) and frag in texts.get(names[-1], \"\")\n",
     "replace": "    return bool(names)\n",
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 一覧の「item N」が別の条の項を指しても通す —— 番号を振り直した日に、1.6 からの一覧の 5 か所が古い番号のまま残って緑だった形 (2026-12-26・機械層 b4c023・OpenAI Codex の指摘)。check_changes_by_clause の wrong_refs の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": '                elif other and h[1].split("(")[0] not in {c.split("(")[0] for c in re.findall(N, s)}:\n',
+    "replace": '                elif other and not re.findall(N, s):\n',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 旧版の 2 つ以上の条に在る引用を見ない形へ戻す —— 1.0 からの差の項 9 の now or in future (1.5・8.1・8.4) が [ ] に無いまま緑だった (2026-12-26・機械層 b4c023)。named_missing の doctest が外れて 489 の行が鳴る",
+    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
+    "find": '                if 0 < len(at) < 4 and not have & set(at):',
+    "replace": '                if len(at) == 1 and not have & set(at):',
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
