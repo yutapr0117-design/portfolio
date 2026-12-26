@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-26
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -424,7 +424,38 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 > **English:**
 >
-> Capitals make the disclaimer and liability language visible in the plain-text copy; this follows a US convention about conspicuousness for warranty disclaimers and limitations of liability, and is not claimed to be required outside the US. Typography alone does not establish enforceability. In ACD-1.4, §15.2 addresses reformation and severance if a provision is held invalid or unenforceable; §15.4 identifies the authoritative language. ACD-1.0 used §15.4 for severance.
+> Needed, no. Enough on their own, also no.
+>
+> **Why ACD-1.4 uses them.** The point reviewers raise is whether a disclaimer is *conspicuous*. McCoy Smith, now chair of OSI's License Committee, [asked it of a submission in 2017](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L314-L314), suggested to another in 2020 ["using a different color, or a box, or ALL CAPS"](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt#L80-L80), and in December 2025 told a third that its disclaimers were not conspicuous. ACD-1.4 is plain ASCII text, where colour is not available. It puts §§13.1, 13.2 and 14.1 in capitals.
+>
+> **What the rule he cites covers.** UCC §2-316(2) asks that a written exclusion of the implied warranties of merchantability and of fitness be conspicuous. It does not mention capitals. §2-316(3)(a) gives a second way, words such as "as is", unless the circumstances indicate otherwise. §13.1 uses both ways. That section is about implied warranties, so for §13.2 (whether any right subsists) and §14.1 (liability) the capitals follow custom, and we do not claim that §2-316 asks for them there. Whether the UCC reaches a free public dedication at all is not settled here, and nothing outside the United States is claimed.
+>
+> **Approved licences go both ways.** GPL-3.0 (§§15 and 16), MPL-1.1 and the 3-clause BSD licence use capitals. Apache-2.0 (§§7 and 8) and MPL-2.0 (§§6 and 7) use ordinary type; the plain-text MPL-2.0 draws a box around them instead. The MirOS Licence was submitted in 2008 with the note that its ["disclaimer is *not* written in ALL CAPS"](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L36-L36). Russ Nelson, then the committee's chair, answered with the case for capitals, and still [recommended approval](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L376-L376). So capitals are neither a condition of approval nor an argument for it.
+>
+> **What counts against our choice.**
+>
+> 1. *Capitals do not make a term conspicuous.* The Ninth Circuit said so in a bankruptcy case, using the UCC definition (*In re Bassett*, 285 F.3d 882 (2002)); Kyle Mitchell quoted it to Mr Smith on `license-review`: ["Lawyers who think their caps lock keys are instant "make conspicuous" buttons are deluded."](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L519-L519)
+> 2. *They are harder to read.* Mr Mitchell wanted a shorter disclaimer, ["without actively discouraging close reads with eyestrain"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L478-L478). §14.1 is a single sentence of 92 words in capitals. GPL-3.0 §16 is longer, at 104, but §14.1 opens with its exceptions, so the reader has to get through 41 words to reach "THE DEDICATOR IS NOT LIABLE".
+> 3. *The capitals stop before the part that helps You.* The last sentence of §14.2 keeps the Dedicator liable for a claim or a right used in breach of a covenant in §2.5, §5, §8.6 or §12.2. It is in ordinary type, below the capitals. A reader who reads only the capitals sees the exclusion and misses that limit on it. §14.1's own exceptions, for wilful misconduct and the rest, are inside the capitals.
+>
+> If a court found the disclaimer not conspicuous, the cost would fall on the Dedicator. The licences in §4 and §8 do not depend on §13 or §14. §15.2 deals with a provision held invalid or unenforceable (§15.4 in ACD-1.0).
+
+**なぜこう答えるか**: 旧い答えは「大文字は米国の慣行に従う」とだけ述べ、責任の制限（§14）まで同じ慣行の根拠が在るように読めた。いちばん返されやすい 2 点 —— 大文字にすれば足りるわけではないという判決と、大文字を使わない承認済みライセンスが在ること —— を挙げていなかった（2026-12-26・issue 21646）。この問いは想定ではない。いまの委員長が、確かめた範囲で 3 つの審査に自分から出している。
+
+**根拠**:
+
+- Smith 氏 2017-11-06（License Zero）・2020-01-01（Mulan PSL）は上のリンクの通。2025-12-05（ModelGo Attribution License）の文は `ACD-1.0.review-readings-6.md` の表に在り、通の写しは `rounds/` に無い。役の出所は `ACD-1.0.reviewer-positions.md`。
+- UCC の 2 つの条は [写し](rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt)（モデル法の文の抜き出し）。
+- Nelson 氏 2008 [*"The reason disclaimers are written in all caps is because there is"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L165-L165)（*U.S. case law making the disclaimer stronger because all caps draw attention* と続く）。同じ年の理事会の議事録は MirOS を [*"clearly OSD compliant and should be approved"*](rounds/2026-12-24-osi-board-minutes-2008-09-10-snapshot.txt#L59-L59) という同氏の報告を載せる。
+- 判決の原文は [Justia の頁](https://law.justia.com/cases/federal/appellate-courts/F3/285/882/570067/)を 2026-12-26 に取得の道具で読んだ（写しではない）。争われたのは 11 U.S.C. §524(c)(2)(A) の *clear and conspicuous* で、保証の免責ではない。裁判所は、大文字でない文を目立つと認めた。
+- MPL-2.0 の改訂を率いた Luis Villa 氏は、2012 年に[自分の記事](https://lu.is/2012/08/a-quick-note-on-conspicuous-text-also-known-as-all-caps/)で、求められるのは目立つことで大文字ではないと書き、HTML 版は黄色、平文の版は囲みにしたと説明した（同じ日に同じ道具で読んだ）。
+- 承認済みの書体は、Debian の base-files が配る本文（Apache-2.0・MPL-1.1・MPL-2.0・GPL-3.0・BSD）を 2026-12-26 に見た。語数は条の番号を除いて空白で区切った数。承認済みの全数は数えていない。
+
+**逆側**: Smith 氏は 2017 年に、大文字が広まったのには理由が在ると書き、2020 年には、目立たせることは米国では効力の要件と考えうると書いた。だから大文字をやめる方が安全だとは、この材料からは言えない。Mitchell 氏は License Zero の提出者で、OSI の側の人ではない。同氏の文は自分の本文の擁護である。
+
+**出す版が替わる日**: 1.7 草案の 8.1 と 8.2 は短くなり、8.2 は責任を負わないことを先に述べる（上の 2 は軽くなる）。約束の違反の責任を残す 8.2(c) は、草案でも通常の字のまま、大文字の下に在る（上の 3 は残る）。
+
+**合否**: (1) 大文字を、必要とも十分とも書いていないか。(2) §2-316 を §13.2 と §14.1 の根拠にしていないか。(3) 大文字でない承認済みライセンスと、*Bassett* の判決を自分から挙げているか。
 
 ### Q30. §14.2（免責が認められない法域）は何をしているのか
 
