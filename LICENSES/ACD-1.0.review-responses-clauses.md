@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -95,6 +95,51 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 **2026-12-24 直し（この答えの英文）**: 旧文は *"never uses holder as a noun"* と言い、1.6 草案が問いを *"settles it"* と書いていた。1 つ目は、本文を *holder* で検索すれば *rightsholder* が 3 回出るので、そのまま返せば最初の確認で崩れた。2 つ目は 2.2 の許諾についてだけ真で、2.1 の名詞の割れを、同じ問答の日本語の段と開示の一覧が述べているのに英文が落としていた。**逆側**: 答えは長くなり、1.6 草案に開いた割れが在ることを自分から先に言う。それでも、問うた委員は語の不揃いを見つける読み方をしているので、先に言う方を取る。
 
 **2026-12-26 直し（この答えの英文）**: 1.6 を *"The 1.6 draft"* と呼び、*co-owner* を「次の版で直す」と書いたままだった。1.6 は 2026-12-25 に確定し、1.7 草案の 2.1 は 2 か所とも *co-owner* と書く（議題 141・T577）。直った所だけを言うと言い過ぎになるので、残る割れ（*co-owner* は未定義・米国法の独占的ライセンシー）を開示の一覧の字で添えた。上の「合否」と (3) の段のうち「1.7 の作業場の候補」は、この直しで済んでいる。**逆側**: 1.6 は適用中の本文なので、*holder* の割れは 1.6 で受け取った人には残る。
+
+**Q. §1.10 は EU の指令を条番号で名指している。世界の読み手のための本文に、なぜ 1 つの地域の法が在るのか。「法を守れ」という条は在るか。（2026-12-27 追加・issue 21721）**
+
+問いの元は MGB 1.0 の審査に在る。Pamela Chestek 氏（2025-03 まで委員長）は 2025-09-19 に、医療の個人情報の法を引く条について書いた —— [*"The section is also problematic because it cites US law. Open source"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-3of6.txt#L430-L430) *licenses are ideally for an international audience.* 3 日後、いまの委員長の McCoy Smith 氏は同じ条を、一般に要らない [*"another "you have to comply with the law" clause"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L91-L91) と呼んだ。
+
+> **English (ACD-1.4):**
+>
+> **Yes, the text names one regional law, once, and the criticism can be made of it.** Section 1.10 defines
+> "Reservation" and ends by "including a reservation of the kind contemplated by Article 4(3) of Directive (EU) 2019/790
+> and by any provision of national or international law of similar effect". It names no other statute or treaty.
+>
+> **What the citation does.** It is an example inside a definition. It asks nothing of You, chooses no governing law
+> (Section 15.3 specifies none), and does not limit the definition to the EU: the words before it cover "any act,
+> notice, marking" or "other measure", and the words after it cover similar law anywhere. The clause criticised in the
+> MGB review was different. It told the recipient that they may have obligations under health-privacy law, beside the grant.
+>
+> **Why that law.** Under that Article, a rightsholder's own statement takes away a permission the law would otherwise
+> give for text and data mining. Someone who meets a machine-readable signal and has to decide whether it is such a
+> statement can match it to Section 1.10 by name.
+>
+> **Approved licences have done this.** Section 3 of GPL-3.0 names "article 11 of the WIPO copyright treaty adopted on
+> 20 December 1996, or similar laws", which is the same form: one instrument, then its equivalents. Section 10 of
+> MPL-1.1 cites the United States Code of Federal Regulations.
+>
+> **What stays against us.**
+>
+> 1. *We could have left it out.* We read the definition as reaching the same reservations without its last words. What
+>    would be lost is the pointer, not the reach. A reviewer who asks why it is there is asking a fair question.
+> 2. *The precedents are weaker than they look.* The WIPO treaty is international, and a directive binds the member
+>    states of the EU. MPL-1.1 was replaced by a version whose text we have not found to cite any statute. We know of no
+>    reviewer who said that citing a statute was right.
+> 3. *Section 16.3 says that this text "is not specific to any project, person, organisation, jurisdiction, or field of
+>    endeavour".* We read that as being about who may apply it and to what. A reader outside the EU still has to look up
+>    a law that may never apply to them.
+> 4. *The 1.7 draft keeps the citation*, in a shorter sentence of its own.
+>
+> **There is no "obey the law" clause.** Nothing in ACD-1.4 tells You to comply with any law or makes a permission
+> depend on it. Section 11.4 comes nearest: it says that permission under privacy or data-protection law is not the
+> Dedicator's to give, and that this "is not a condition upon You". No lawyer has checked this answer.
+
+**なぜこう答えるか**: この通の同じ段落は、ドシエが [`review-readings-12.md`](ACD-1.0.review-readings-12.md) の「言わなくても真である文」の数えで既に引いていた。引いたのは後ろの文だけで、「米国の法を引く」という 1 文は落ちていた。出自の答え（[`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) の Q10）は「外の法は 1 件だけ引き、書いてあるとおりに引く」を長所として述べるので、名指しそのものを問われると、長所の側の文しか手元に無かった。
+**根拠**: ACD-1.4 の [§1.10](ACD-1.4.txt#L130-L136)・§11.4・§15.3・§16.3。GPL-3.0 の第 3 条は、提出の通に在る全文の写し（[L213〜L216](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L213-L216)）で読んだ。MPL-1.1 の第 10 条は、Debian の base-files に入っている写しで読んだ（48 C.F.R. 2.101・12.212・227.7202-1〜4）。MPL-2.0 も同じ写しを *C.F.R.*・*U.S.C.*・*Directive*・*Convention* で検索して 0 件だった。「1.4 が名指す法はこれ 1 つ」は、本文を *Directive*・*Act*・*Convention*・*Treaty*・*Code* で検索して確かめた。
+**逆側**: (1) Chestek 氏の文は別のライセンスの別の形の条に向けられていて、定義の中の例にも向けるかは分からない。1 人の意見で、委員会の決定ではない。(2) 「法を引くな」という規則は、審査の頁にも理事会の議事録にも見つけていない。無い、と言えるほど全部は当たっていない。(3) 「名指しが在るから照らせる」は我々の理由で、留保の法の下でこの本文が使われた例は見つけていない。
+**1.8 への材料**: 1.7 草案の 1.10 の末の文は *"Reservations include those under Article 4(3) of Directive (EU) 2019/790 or laws of similar effect."*（15 語）。外す・法の名を外す・残す、を比べるのは 1.8 で、1.7 は門の前なので動かさない。
+**合否**: (1) 名指しが在ることを最初に認めているか。(2) 前例を「だから正しい」と使っていないか。(3) 出す版を替える日に、条番号（1.7 草案では 1.10・6.4・9.3・10.3）と引用の字を当て直したか。
 
 ---
 
