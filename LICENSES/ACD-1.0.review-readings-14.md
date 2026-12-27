@@ -20,7 +20,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 同じ記事 | CERN OHL について [*"So while the wording in the CERN licenses encompasses hardware concepts, it also meets all the qualifications to be approved by the OSI as an Open Source software license."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L23-L23) | 対象がソフトウェアに限られないこと（`ACD-1.0.against-2.md` の 237 番） |
 | 同じ記事 | [*"The CAL and CERN OHL licenses are special-purpose, and the OSI does not recommend their use outside the fields for which they were designed."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L26-L26) | 承認と推奨は別であること |
 | 2024-05-07・Opinions・Stefano Maffulli 氏 | [*"AI needs data and limiting open datasets to only public domain sources will never give them a chance to match the size of the proprietary ones."*](rounds/2026-12-23-osi-blog-2024-05-07-datasets-public-domain-not-enough-for-ai-snapshot.txt#L24-L24) | 学ばれるための作品を増やすという目的 |
-| 同じ記事 | 公有の素材だけの道を受け入れることは [*"risks cementing the dominant positions of existing large corporations"*](rounds/2026-12-23-osi-blog-2024-05-07-datasets-public-domain-not-enough-for-ai-snapshot.txt#L21-L21)。この行き方は [*"may lead to bad policies, reinforcing the power of copyright holders"*](rounds/2026-12-23-osi-blog-2024-05-07-datasets-public-domain-not-enough-for-ai-snapshot.txt#L17-L17) | 学習に許可が要るという前提を強める恐れ |
+| 同じ記事 | 公有の素材だけの道を受け入れることは [*"risks cementing the dominant positions of existing large corporations"*](rounds/2026-12-23-osi-blog-2024-05-07-datasets-public-domain-not-enough-for-ai-snapshot.txt#L21-L21)。この行き方は [*"may lead to bad policies, reinforcing the power of copyright holders; not the small creators but large corporations."*](rounds/2026-12-23-osi-blog-2024-05-07-datasets-public-domain-not-enough-for-ai-snapshot.txt#L17-L17) | 学習に許可が要るという前提を強める恐れ |
 | 2020-07-20・Press Releases・OSI Policy Team（署名は The OSI Board of Directors） | [*"we know that an email list is a suboptimal way to perform the license review process. We have published a Request for Proposals for a contractor"*](rounds/2026-12-23-osi-blog-2020-07-20-license-review-process-update-snapshot.txt#L18-L18) | 審査の場（B14・予告されたルールの改定） |
 | 2024-11-13・News・Lynette Rayle 氏 | ClearlyDefined は [*"The license in the definition will now be a LicenseRef with prefix LicenseRef-scancode- if ScanCode identifies a non-SPDX license."*](rounds/2026-12-23-osi-blog-2024-11-13-clearlydefined-v2-licenserefs-snapshot.txt#L18-L18)。利用者へは [*"Deny lists need to be exhaustive to prevent a new license from being allowed by default."*](rounds/2026-12-23-osi-blog-2024-11-13-clearlydefined-v2-licenserefs-snapshot.txt#L47-L47) | SPDX の一覧に無い間の識別（16.1）・新しいライセンスの採用の費用（B2） |
 | 2025-02-18・OSI opinion・Jordan Maris 氏 | [*"There is no need to bring up the new Open Source AI Definition v.1.0 to evaluate if the Llama 3 model series and its Llama 3.x community licences convey basic freedoms to their users."*](rounds/2026-12-23-osi-blog-2025-02-18-metas-llama-license-still-not-open-source-snapshot.txt#L18-L18) | AI に関わるライセンスも OSD で判じられること |
@@ -30,7 +30,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - (2) **対象の広さ。** CERN OHL は、字がハードウェアの概念を含む。告知は、ソフトウェアのライセンスとしての要件を満たすので承認した、と書く。§1.595 の Piana 氏 2023（内容のライセンスが承認されないのは、ソフトウェアに当てにくいから）と同じ線である。ACD-1.4 の §1.3 は、Work の例の先頭に source code と object code を置く。
 - (3) **承認と推奨。** OSI は、承認した特別目的のライセンスを、その分野の外で使うことを勧めなかった。ACD が承認されても、学ばれるための作品の外で勧められるとは限らない。ACD の前文は、対象を *"works that are meant to be learned from"* と書くので、この限りと食い違わない。
 - (4) **目的。** 当時の事務局長は、公有の素材だけでは open な学習のデータが足りないと書いた。ACD は、著作権の切れていない作品を、作者が自分で公有に置く道具である（§3.1）。足りないと言われた側の量を、作者の意思で増やす。
-- (5) **審査の場。** 理事会は 2020 年に、email の list は審査に向かないと書き、別の場を作る委託を募った。2026 年のいまも審査は list で行われ、Discourse の層が別に在る（§1.589）。場と規則は、OSI 自身が 6 年前から変えたいと書いているものである。オーナーが待っているルールの改定は、この線の続きに在る。
+- (5) **審査の場。** 理事会は 2020 年に、email の list は審査のやり方として最善ではない（*suboptimal*）と書き、別の場を作る委託を募った。2026 年のいまも審査は list で行われ、Discourse の層が別に在る（§1.589）。場と規則は、OSI 自身が 6 年前から変えたいと書いているものである。オーナーが待っているルールの改定は、この線の続きに在る。
 - (6) **識別。** OSI の下の道具は、SPDX の一覧に無いライセンスを LicenseRef の形で扱う。ACD-1.4 の §16.1 の通知は、一覧に載るまでの間 *"LicenseRef-ACD-1.4"* を使うと書く。形は合っている。
 - (7) **AI と OSD。** OSI は、モデルのライセンスを OSD で判じた。挙げた欠陥は、使用の制限と、特定の地域の人の排除である。ACD は条件を持たないので、この型の欠陥は無い。
 
@@ -39,7 +39,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 2. 2 年後、理事会は Mulan OWL を open culture のライセンスとして不承認にした（237 番）。ハードウェアの概念は 2021 年に通り、文化の作品は 2023 年に通らなかった。ACD の §1.3 は audiovisual material も挙げる。どちらの側に置かれるかは、この記事からは出ない。
 3. Maffulli 氏の記事は意見で、勧めるのは政策の提案である。同じ記事は、公有の素材に頼る行き方が著作権者の力を強める政策につながることを恐れる。作者が献呈して初めて学習に使える、という形は、学習に許可が要るという前提に乗っていると読まれうる。ACD-1.4 の前文は、問いが多くの法域で未決だと書くだけで、許可が要るとは書かない。それでも、この恐れは ACD に向く。
 4. 2020 年の理事会の文は、取り組みを始めるという告知である。委託の結果も、新しい場も、この記事には無い。6 年後も list が使われていることは、変えるのが難しいことの記録でもある。
-5. ClearlyDefined が付けるのは *"LicenseRef-scancode-"* の形で、ScanCode の LicenseDB に載ったライセンスである。ACD がそこに載っているかは確かめていない。ACD の通知が書く LicenseRef は、別の名前空間である。同じ記事は、deny list を網羅的にせよと勧める。新しいライセンスは、利用する組織の方針で初めは通らない側に置かれやすい（B2 の費用）。
+5. ClearlyDefined が付けるのは *"LicenseRef-scancode-"* の形で、ScanCode の LicenseDB に載ったライセンスである。ACD がそこに載っているかは確かめていない。ACD の通知が書く LicenseRef は、別の名前空間である。同じ記事は、deny list を網羅的にせよと勧める。足さないと、新しいライセンスが既定で通るからである。allow list を使う組織では逆に、[*"All new LicenseRefs that are acceptable will need to be added to your allow list."*](rounds/2026-12-23-osi-blog-2024-11-13-clearlydefined-v2-licenserefs-snapshot.txt#L45-L45) と同じ記事が書くとおり、新しいライセンスは足されるまで通らない（B2 の費用）。
 6. Llama の記事は、OSI に提出されていないライセンスへの意見である。ACD の審査で何が問われるかは、ここからは出ない。
 
 **この節が establish しないこと**: ACD が「特別目的のライセンス」として扱われること。対象の列挙が承認の妨げにならないこと。OSI が献呈による学習のデータを望んでいること。ルールの改定の中身。
@@ -73,13 +73,13 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 2023-03-30・News・Stefano Maffulli 氏 | 登録簿がライセンスごとに持つ項目に [*"License contact – name of person who submitted the license for approval"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L27-L27)、[*"License steward – name of person or entity that drafted the license"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L28-L28)、[*"Date an approved license was voluntarily retired or license steward reported it was superseded"*](rounds/2026-12-23-osi-blog-2023-03-30-approved-license-registry-project-snapshot.txt#L29-L29) | 提出の材料が持つべき項目・steward の定義 |
 
 **読み。**
-- (1) **承認の基準の書き方。** 2007 年の告知は、承認の理由を OSD の 10 の基準を満たすという合意に置き、合意は全会一致でなくてよいと書いた。指摘は *germane*（そのライセンスに関わるもの）に限って提出者が対処した、とも書く。ACD への問いのうち、OSD に関わらないもの（書き手が AI であること、提出者が個人であること）は、この書き方では承認の理由の外に在る。
+- (1) **承認の基準の書き方。** 2007 年の告知は、承認の理由を OSD の 10 の基準を満たすという合意に置き、その合意は圧倒的だが全会一致ではなかったと書いた（この 2 本についての記述で、要る合意の程度を定めた文ではない）。指摘は *germane*（そのライセンスに関わるもの）に限って提出者が対処した、とも書く。ACD への問いのうち、OSD に関わらないもの（書き手が AI であること、提出者が個人であること）は、この書き方では承認の理由の外に在る。
 - (2) **答えること。** 告知は、提出者が問いに答えたことを、承認の経緯として書く。§1.592 の MindTree（答えなかったことが却下の勧告の理由に書かれた）の裏側である。B14 の下で、答える文はオーナーが自分の言葉で書く。
-- (3) **同じ扱い。** 告知は、open source の側と摩擦のあった提出者が、公開された手順のとおりに出し、特別な扱いを求めも受けもしなかったと書く（*"didn’t ask for special treatment, and didn’t receive any"*・同じ頁の同じ段）。提出者が誰かで手順を変えない、という OSI 自身の文である。
+- (3) **同じ扱い。** 告知は、open source の側と摩擦のあった提出者が、公開された手順のとおりに出し、特別な扱いを求めも受けもしなかったと書く（*"didn’t ask for special treatment, and didn’t receive any"*・同じ頁の同じ段）。この 1 件の提出についての OSI 自身の文で、提出者が誰かで手順を変えないという一般の規則を述べた文ではない。
 - (4) **長さ。** 同じ承認についての記事は、短く整っていることを GPLv3 や CDDL と比べて良いこととして書いた。ACD の本文は長い。語数に上限を置き、効果を変えずに短くするという議題 114 と議題 116 の決定は、この向きに沿う。
 - (5) **特許の許諾。** 2013 年の委員会は、特許の許諾を持たないライセンスの位置づけを論じ始めた。ACD が gap の 1 つに数える「公有への献呈は特許を明示で除くか黙る」は、委員会が 10 年以上前に課題として挙げた種類の問いである。
-- (6) **役。** 2011 年の報告は、Nelson 氏が 10 年のあいだ審査を率いたと書く。2007-10 の告知は、同じ回の理事会に License Approval Chair の助言が在ったと書く。§1.592 の表の補い（2007-10 の報告の通には委員長の自称が無い）に、OSI の側の文が 2 つ加わる。ただし、どちらも Nelson 氏を chair と名指してはいない。
-- (7) **早く、公開で。** MPL 2.0 の記事は、公開の場での起草と改訂、早い段階で OSI に近づいたことを、容易な承認の経緯として書く。§1.595 の Kuhn 氏 2018（SSPL は草案の段階で OSI の誰にも見せられなかった）の裏側である。ACD は、1.0 を `license-discuss` へ出し、以後の草案を公開で改訂している。
+- (6) **役。** 2011 年の報告は、Nelson 氏が 10 年務めた理事を退くことと、審査の活動を率いたことを書く（率いた期間は書いていない）。2007-10 の告知は、同じ回の理事会に License Approval Chair の助言が在ったと書く。§1.592 の表の補い（2007-10 の報告の通には委員長の自称が無い）に、OSI の側の文が 2 つ加わる。ただし、どちらも Nelson 氏を chair と名指してはいない。
+- (7) **早く、公開で。** MPL 2.0 の記事は、公開の場での起草と改訂、早い段階で OSI に近づいたことを、容易な承認の経緯として書く。§1.595 の Kuhn 氏 2018（SSPL の草案を見て意見を言う機会が OSI の決める側の誰かに在ったかを問うた。本人の知る限りでは無かったようだ、という断りつき）の裏側である。ACD は、1.0 を `license-discuss` へ出し、以後の草案を公開で改訂している。
 - (8) **場と規則の見直しは続いている。** 審査のやり方の見直しは、2019 年の記事、2020 年の理事会の署名の告知（§1.599）、2022 年の目標、2023 年の作業部会の勧告（§1.591）と続く。オーナーが待っているルールの改定は、少なくとも 7 年続く線の上に在る。2022 年の記事は、理事会が助言の理事会へ移ったとも書く。審査の実務を誰が担うかは、理事の顔ぶれだけでは決まらない。
 - (9) **登録簿の項目。** OSI は、steward を「ライセンスを起草した人か組織」、連絡先を「承認のために出した人」と書いた。個人が steward であることは、この定義の内に在る。提出の材料は、名・版・SPDX の識別子・steward・連絡先を、この項目の形で出せるようにしておく。
 
@@ -134,7 +134,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 同じ回 | NOSA 2.0 について、1 人の理事の見方（[*"in no way a ‘consensus view’"*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L85-L85)）として [*"NASA lawyer was never amenable to revising."*](rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt#L85-L85) | 直しに応じること |
 | 2017-04（春の対面） | CC0 の項に [*"Status of public domain is undefined in many jurisdictions"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L185-L185) と [*"Explicit restriction on patent license raised controversy on license-review"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L186-L186) | 公有への献呈と特許（ACD の gap の 2 つ） |
 | 同じ回 | [*"Create list of controversies that would lead the Board to decline to approve if unresolved on the list"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L190-L190) —— 挙がるのは [*"Patent language"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L191-L191)・[*"Asymmetric terms"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L192-L192)・[*"Extensibility of terms"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L193-L193) | OSD の外で承認を控える論点（B7・§8.4 の特許の文） |
-| 2018-11（秋の対面） | [*"Proposed rejections (do we want to have formal rejections at all):"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L187-L187)。Convertible FSL は [*"Decision: “Withhold approval pending redrafting”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L190-L190) | 却下の代わりの保留 |
+| 2018-11（秋の対面） | [*"Proposed rejections (do we want to have formal rejections at all):"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L187-L187)。Convertible FSL は [*"Decision: “Withhold approval pending redrafting”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L190-L190) | 却下の代わりの保留（同じ一覧の YetiForce Public License 3.0 は [*"Decision: “Reject”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L193-L193) で、正式な却下も同じ議決で決まった） |
 | 同じ回 | 手順の案の却下の箇条 [*"Reject if Board believes license cannot be remedied to guarantee software freedom and/or discussion rejects license for material reasons and/or the license is technically inadequate (e.g. poorly drafted, duplicative etc) and/or too many revision cycles have been needed"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L225-L225) | 改訂の回・起草の質・重複 |
 | 同じ回 | 同じ案の保留の箇条 [*"Withhold approval if rework is required and submitter appears willing & able to remedy"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L226-L226) | 直す意思と力 |
 | 同じ回 | 0BSD の改名について [*"Explain rationale for the decision and use as precedent, rather than make a formal “policy statement”"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L207-L207) | 理由を前例として残すやり方 |
@@ -144,13 +144,13 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 同じ回 | CAL は [*"As currently submitted the CAL license would not be approved. The License committee will message to the list to explain what the board belives is appropraite scope, and seek modifications to address the Board’s concenrs."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L267-L267)（綴りは原文のまま） | 範囲を説明して直しを求めるやり方 |
 | 同じ回 | 方針の文の案 [*"It is the OSI’s postion that a user of a software under an open source license must be able to run software without any obligation to the software author or other users."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L270-L270)（綴りは原文のまま） | 条件を持たないこと |
 | 同じ回 | 委員会の報告 [*"Receive 0 – 2 license review requests per month"*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L264-L264)、理事会は [*"The board recognized there are issues around communications and consistancy in previous decisions, rationale for decisions, tracking processes, archiving, etc."*](rounds/2026-12-23-osi-board-minutes-2019-11-fall-f2f-snapshot.txt#L289-L289)（綴りは原文のまま） | 審査の量と、過去の決定の一貫性 |
-| 2023-03-17 | OLFL について [*"multiple individuals in the license review committee objected to the v1.2 draft, and that those objections were resolved in the v1.3 draft."*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L31-L31)。承認は [*"in the special purpose category of licenses"*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32-L32) | 審査の中の改訂で異議が解けた例・特別目的のカテゴリ |
+| 2023-03-17 | OLFL について [*"Pam notes that multiple individuals in the license review committee objected to the v1.2 draft, and that those objections were resolved in the v1.3 draft."*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L31-L31)。承認は [*"in the special purpose category of licenses"*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32-L32) | 審査の中の改訂で異議が解けた例・特別目的のカテゴリ |
 | 同じ回 | [*"Stef suggests that the License Committee draft guidance regarding choice-of-law clauses for publication on the website."*](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L33-L33) | 準拠法の条 |
 | 2023-05-19 | MAPOD4D は [*"The committee has provided markup to the license proposer, who has not responded since January. No Board vote is required at this time. The board also notes that the License Review Process should be amended to clarify that an offramp exists for license proposals that are withdrawn by default."*](rounds/2026-12-23-osi-board-minutes-2023-05-19-snapshot.txt#L40-L40) | 答えない提出の扱い（B14） |
 | 2023-10-20 | [*"Pam introduces a discussion of the ICU License, noting that it is a minor variance of the MIT license and that the License Committee recommends its approval. Pamela moves to approve the ICU License. Josh seconds. All present approve."*](rounds/2026-12-23-osi-board-minutes-2023-10-20-snapshot.txt#L33-L33) | 小さな変種の承認 |
 
 **読み。**
-- (1) **改訂の回。** 「改訂の回が多すぎた」は、2018 年 11 月の対面の手順の案の、却下の箇条に在る。その回の議決（9 対 0）は、個別の 3 本についてのもので、手順の案には議決が無い。3 週間後に list へ出た版（2018-12-07）の却下の箇条は、実質でない理由の例として起草の悪さと重複だけを挙げる。全 508 か月の写しに *revision cycle* の語は無い（grep・大小文字を無視）。2019-01-10 に採られた手順（`rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` の却下の箇条）にも、いまの頁にも無い。採られた手順は、逆に改訂を手順の内に置いた（直す意思と力があれば保留・改訂版は 30 日で決定の日）。2023 年の OLFL は、v1.2 への異議が v1.3 で解けて承認された。ACD が出すのは、確定した 1 つの版である。
+- (1) **改訂の回。** 「改訂の回が多すぎた」は、2018 年 11 月の対面の手順の案の、却下の箇条に在る。その回の議決（9 対 0）は、個別のライセンスの決定（Convertible FSL の保留と YetiForce の却下。L0-R は取り下げのため決定なし）についてのもので、手順の案には議決が無い。3 週間後に list へ出た版（2018-12-07）の却下の箇条は、実質でない理由の例として起草の悪さと重複だけを挙げる。全 508 か月の写しに *revision cycle* の語は無い（grep・大小文字を無視）。2019-01-10 に採られた手順（`rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt` の却下の箇条）にも、いまの頁にも無い。採られた手順は、逆に改訂を手順の内に置いた（直す意思と力があれば保留・改訂版は 30 日で決定の日）。2023 年の OLFL は、v1.2 への異議が v1.3 で解けて承認された。ACD が出すのは、確定した 1 つの版である。
 - (2) **承認しない理由の列挙。** 2017 年の理事会は、承認しない理由を 3 つ書いた。OSD に合わないこと、起草が悪い（曖昧な）こと、増殖である。2019 年に採られた手順は、後の 2 つを「実質でない理由」（起草の悪さ・重複）にまとめた。ACD が OSD の外で問われるのは、この 2 つである（register の B1 と B10）。
 - (3) **CC0 と ACD の gap。** 2017 年春の議事録は、CC0 の項に 2 行を書く。公有の位置づけが多くの法域で定まっていないこと、特許の許諾を明示で除くことが list で論争になったことである。ACD-1.4 は、献呈が働かない法域のための許諾を §4 に持ち（§4.4 は *"granted independently of Section 3, and not as a fallback for it"*）、特許の許諾を §8 に明示する。ACD が gap と呼ぶ 2 つは、理事会が CC0 について自分で書いた 2 つと同じである。
 - (4) **OSD の外の論点。** 同じ回は、list で解けなければ承認を控える論点の一覧を作ると書き、特許の文・非対称の条・条の拡張可能性を挙げた。ACD の §8.4 は、ほかの承認済みライセンスに無い形の特許の文である（B7）。この一覧の 1 つ目に当たる。
@@ -159,7 +159,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - (7) **変種。** ICU License は、MIT の小さな変種として承認された（2023）。2020 年の委員長の「小さな変種は別に承認しない」（§1.595）とは、向きが違う。議事録は理由もカテゴリも書かない。変種の扱いは、一様ではない。
 
 **逆側。**
-1. 「改訂の回が多すぎた」は採られなかったが、理事会が却下の理由の候補として書いた記録ではある。同じ回は L0-R を個別に扱い、L0-R は多くの改訂の末に決定が出なかった（`ACD-1.0.against-2.md` の 249 番）。ACD は 1.0 を `license-discuss` に出し、出す版は 1.7 か 1.8 になる。審査者が版の数を数えることは、ありうる。
+1. 「改訂の回が多すぎた」は採られなかったが、理事会が却下の理由の候補として書いた記録ではある。同じ回は L0-R を個別に扱い、L0-R は多くの改訂を経て、決定が出なかった。議事録が書く理由は改訂の数ではなく、取り下げである（[*"No decision – submitter has withdrawn"*](rounds/2026-12-23-osi-board-minutes-2018-11-fall-f2f-snapshot.txt#L197-L197)・`ACD-1.0.against-2.md` の 249 番）。ACD は 1.0 を `license-discuss` に出し、出す版は 1.7 か 1.8 になる。審査者が版の数を数えることは、ありうる。
 2. 2017 年の「承認しない理由」は、議論の覚え書きの箇条である。採られた基準ではない。3 つ目の増殖は、2023 年の手順の改定でカテゴリごと外された（§1.591）。
 3. CC0 の 2 行は、誰の発言かも、何のための項かも書かれていない。公有の位置づけが未定だという指摘は、献呈という形そのものへの懸念でもある。ACD の §3.1 は、同じ形を持つ。許諾を別に持つことで足りるかは、この議事録からは出ない。
 4. 論点の一覧（特許の文など）が実際に作られたかは、読んだ議事録に無い。
@@ -196,24 +196,24 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 2011-05-04 | 承認の手順について会長の Tiemann 氏: [*"If there is not, the submitters of the license should invite more people to comment. We don't push on their behalf since we don't want to support license proliferation and we don't want to add more licenses without a strong community consensus."*](rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt#L85-L85) | list が静かなとき（B2・B14） |
 | 同じ回 | [*"the license committee has been very informally defined as everyone who participates on the mailing lists"*](rounds/2026-12-23-osi-board-minutes-2011-05-04-snapshot.txt#L85-L85) | 誰が「委員会」か |
 | 2012-04-04 | 委員会の担当の Fogel 氏の報告: [*"Added agenda item for face-to-face meeting to talk about how we do license review, spurred by CC0 result (in which I do not have confidence)."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L76-L76) | CC0 の審査の結果の重さ |
-| 同じ回 | [*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) | B1（list に法律家が少ない） |
+| 同じ回 | New Business の段で、Fogel 氏が対面の議題に挙げたい項目として: [*"We get a lot of feedback, often very useful, but the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) | B1（list に法律家が少ない） |
 | 同じ回 | [*"New FAQ entries on public domain and CC0, due to increasing frequency of inquiries."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L72-L72) | 公有への需要 |
 | 同じ回 | [*"iSEEEULA 1.0 submitted and rejected pretty quickly (it’s not really a license, and the submitters never answered why an existing license wouldn’t do)"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L74-L74) | B10（既存のライセンスで足りない理由に答えること） |
 | 2012-02-01 | Fogel 氏の報告: [*"For the most part, I’m not participating, except to help Clark through the moderation queue, because I don’t want to encourage license proliferation."*](rounds/2026-12-23-osi-board-minutes-2012-02-01-snapshot.txt#L76-L76) | 決める側が新しいライセンスの議論に加わらない理由 |
 | 2011-06-08 | Python の一連のライセンスへの答え: [*"we could approve them as-is, but we'd like to suggest some improvements, both to avoid license proliferation and to avoid certain unnecessary complexities in one of the proposed licenses."*](rounds/2026-12-23-osi-board-minutes-2011-06-08-snapshot.txt#L93-L93) | 承認できても直しを勧める（増殖・複雑さ） |
-| 2011-11-12（対面） | いまなら承認されないだろう承認済みのライセンスについて [*"Mr. Radcliffe expressed that this is dangerous because OSI’s list of approved licenses is often referred to in contracts."*](rounds/2026-12-23-osi-board-minutes-2011-11-12-f2f-snapshot.txt#L80-L80) | 承認は取り下げにくい |
+| 2011-11-12（対面） | Fogel 氏が、いまなら承認されそうにない承認済みのライセンス（例は CPAL-1.0）を挙げ、承認の一覧から取り下げる仕組みが在るかを問うたのに対して（*this* は取り下げを指す）[*"Mr. Radcliffe expressed that this is dangerous because OSI’s list of approved licenses is often referred to in contracts."*](rounds/2026-12-23-osi-board-minutes-2011-11-12-f2f-snapshot.txt#L80-L80) | 承認は取り下げにくい |
 | 2010-02-27（対面） | [*"Mr. Nelson mentioned that when a license has no constituency and no one to defend it (the license), it should be deprecated. But Mr. Phipps mentions that's hard to do especially when it cannot be established whether it is being used or not."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L60-L60) | 擁護する人と使用（B2） |
 | 同じ回 | [*"Mr. Phipps made a counterpoint that the licensing committee is primarily a US focused committee today."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L122-L122)。行動の項に [*"Having a license committee of lawyers if needed"*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L129-L129) | 委員会の構成（法域・法律家） |
 | 2016 年秋（対面） | code.gov についての文の案 [*"“The OSI cannot recommend the software distributed at code.gov as we cannot assume the open source software development community that the licenses attached guarantee software freedom.”"*](rounds/2026-12-23-osi-board-minutes-2016-fall-f2f-snapshot.txt#L83-L83)（語の誤りは原文のまま） | 承認されていない形で出されたソフトウェアの扱い |
 
 **読み。**
-- (1) **B2 —— 使用を審査に入れるかは、理事会が問うて決めなかった問いである。** 2015 年の議事録は、審査でライセンスが使われているかを見るべきか、出すのは実際のソフトウェアに使うつもりのものであるべきではないか、使われていないライセンスを保護観察に置くか、と並べる。同じ段に、そうすると未承認のライセンスの使用を育てる、という懸念が在る。その回の議決は eCos の承認だけで、この問いへの議決は無い。続く 5 回の議事録（2015-10 から 2016-02）に、*probation* も *unused* も出ない。8 年後の勧告は、新しいライセンスに「他の人が使いうる例」を求めた（§1.591）。求めたのは使われていることではなく、使いうることである。いまの頁は、その項も持たない。ACD の利用者はこのリポジトリ 1 件である。使用を要件にしないことには、理事会の中に理由が在った。新しいライセンスは、承認の前には使われにくい。
+- (1) **B2 —— 使用を審査に入れるかは、理事会が問うて決めなかった問いである。** 2015 年の議事録は、審査でライセンスが使われているかを見るべきか、出すのは実際のソフトウェアに使うつもりのものであるべきではないか、使われていないライセンスを保護観察に置くか、と並べる。同じ段に、そうすると未承認のライセンスの使用を育てる、という懸念が在る。その回の議決は、7 月の議事録の承認、eCos の legacy の承認（同じ文の動議が 2 度載る）、Snowdrift.coop の incubation の提案の承認で、この問いへの議決は無い。続く 5 回の議事録（2015-10 から 2016-02）に、*probation* も *unused* も出ない。8 年後の勧告は、新しいライセンスに「他の人が使いうる例」を求めた（§1.591）。求めたのは使われていることではなく、使いうることである。いまの頁は、その項も持たない。ACD の利用者はこのリポジトリ 1 件である。使用を要件にしないことには、理事会の中に理由が在った。新しいライセンスは、承認の前には使われにくい。
 - (2) **list が静かなとき。** 2011 年の会長は、list の議論が足りなければ提出者がもっと人を招く、と手順を述べた。OSI は代わりに押さない。理由は、増殖を支えたくないことと、強い合意なしにライセンスを足したくないことである。ACD の 1.0 への返信は、アーカイブに無い。この記録に従えば、次の一手は提出者の側に在る。招くのは Steward であるオーナーで、B14 の下では、招く文もオーナーが自分の言葉で書く。
 - (3) **CC0 の結果は、決める側の中で揺れていた。** CC0 の審査（`review-precedents.md` §1.138）の直後、委員会の担当は、その結果に自信が無いと理事会へ書き、list に加わる法律家が少ないこと、専門家の助けが在れば結果は同じだったか、と問うた。同じ報告は、問い合わせが増えたので公有と CC0 の FAQ を足した、と書く。5 年後の議事録（§1.601 の 2017 年春）は、CC0 の項に、公有の位置づけと特許の除外の 2 行を書く。CC0 が承認に至らなかったことを、公有に近い形への OSI の定まった答えとして読むのは強すぎる。
-- (4) **B10 —— 既存のライセンスで足りない理由。** 2012 年に、提出が早く却下された理由の 1 つは、既存のライセンスで足りない理由に提出者が答えなかったことだった。いまの頁の「gap を説明する」「比べる」の項（§1.591）の、理事会の議事録に在る古い形である。同じ年の担当は、新しい permissive の議論に、増殖を励ましたくないので加わらなかった。ACD への沈黙には、この向きの沈黙が含まれうる。
+- (4) **B10 —— 既存のライセンスで足りない理由。** 2012 年に、提出が早く却下された理由の 1 つは、既存のライセンスで足りない理由に提出者が答えなかったことだった。いまの頁の「gap を説明する」「比べる」の項（§1.591）の、理事会の議事録に在る古い形である。同じ年の担当は、Clark Evans 氏の新しい permissive の案（帰属の条件を足したもの）の議論に、増殖を励ましたくないので、moderation の手助けのほかはほとんど加わっていないと報告した。ACD への沈黙には、この向きの沈黙が含まれうる。
 - (5) **承認できても、直しを勧める。** 2011 年の Python の件は、そのまま承認できる提出に、増殖と不要な複雑さを避ける直しを勧めた。審査は、合否だけでなく、短くする・既存のものへ寄せる、という向きの助言を含む。
-- (6) **委員会の構成。** 2010 年の理事は、委員会が主に米国の人だと述べた。行動の項には、要るなら法律家の委員会を、と在る。ACD は、複数の法域の読みを自分で用意している（`ACD-1.0.jurisdictions.md`）。審査の側に米国の外の法の読み手が少ないなら、その材料は読まれにくいが、足りない所を埋める材料でもある。
-- (7) **承認の外に在るソフトウェア。** 2016 年の文の案は、ライセンスが software freedom を保証すると請け合えないソフトウェアを、OSI は勧められないと書く。連邦政府の作品には、著作権が無く公有に在るものが多い。承認された字を持たない公有の作品を、OSI は「勧められない」側に置いた。ACD が承認を求める理由（献呈された作品が、承認された字の下に在ると言えること）に当たる。
+- (6) **委員会の構成。** 2010-02-27 の議事録は、理事会のオブザーバー（*Board Observer*）だった Phipps 氏が、委員会はいま主に米国に重心を置く（*US focused*）と述べた、と記す。行動の項には、要るなら法律家の委員会を、と在る。ACD は、複数の法域の読みを自分で用意している（`ACD-1.0.jurisdictions.md`）。審査の側に米国の外の法の読み手が少ないなら、その材料は読まれにくいが、足りない所を埋める材料でもある。
+- (7) **承認の外に在るソフトウェア。** 2016 年の文の案は、ライセンスが software freedom を保証すると請け合えないソフトウェアを、OSI は勧められないと書く。連邦政府の作品には、著作権が無く公有に在るものが多い。この案に従えば、承認された字を持たない公有の作品も「勧められない」側に入りうる、と我々は読む（案は公有に触れず、保留とされた。OSI が採った立場ではない —— 逆側 7）。ACD が承認を求める理由（献呈された作品が、承認された字の下に在ると言えること）に当たる。
 
 **逆側。**
 1. 2015 年の 3 つの問いは、eCos という使われているライセンスを legacy で承認する段に在る。新しいライセンスの審査についての問いとは限らない。問いを立てたのが誰かも、議事録は書かない。
@@ -221,7 +221,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 3. 2011 年の会長の文は、強い合意なしにライセンスを足したくない、とも言う。招いても人が来なければ、合意は無い。この文は、ACD に手順を示すと同時に、越えるべき線（強い合意）も示す。15 年前の手順の説明で、いまの頁は「合意」をこの形では書いていない。
 4. Fogel 氏の「自信が無い」は、結果のどこに自信が無いのかを書いていない。同氏は 1 か月前の理事会に、4a 条を理由に不承認を勧めると報告し、[*"We could just take no action, since Creative Commons withdrew the application after seeing the problems with 4a."*](rounds/2012-03-07-osi-board-minutes-cc0-outcome-observed.txt#L6-L6) とも書いた。自分の勧めた帰結への疑いとは読めるが、承認すべきだったという意味とは限らない。CC0 は、提出者の取り下げで終わった。理事会が却下を議決した記録は、この写しには無い。
 5. iSEEEULA は、議事録が「実はライセンスではない」と書く提出である。却下の理由を、答えなかったことだけに置くのは選り好みになる。
-6. 2010 年の「主に米国の人」は、2010 年の委員会についての 1 人の理事の発言である。いまの委員会の構成は、この議事録からは出ない。
+6. 2010 年の「主に米国に重心を置く」（*US focused*）は、2010 年の委員会についての、理事会のオブザーバー 1 人の発言で、委員の国籍や居所までは書いていない。いまの委員会の構成は、この議事録からは出ない。
 7. code.gov の文は案で、選挙のため保留と続く。採られた立場ではない。公有の作品についての文だ、というのは我々の読みで、議事録は「付いているライセンス」としか書かない。
 8. 54 行のうち、写しを置いたのは 8 頁の行である。残りの頁（2010-01・2010-02・2011-11-02・2011-12・2012-01・2012-03・2012-11・2013 年の 3 回・2014 年の 2 回・2015-06・2015 年秋・2016 年の 3 回）は、行を読んだだけで、頁の全体は読んでいない。
 
@@ -251,23 +251,23 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 2020-05-11 | [*"Authorize Pam to move forward with a proposal for a working group to review of the License Review Process."*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L229-L229)（[*"Vote: Yes 10, No 0, Abstain 0"*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L232-L232)） | 手順の見直しの始まり（§1.593 の 2020-07 の設置の文の元） |
 | 同じ回 | [*"Continue the License committee with Pam (Chair), Elana, Chris, Hong Phuc, Patrick as members and no delegated board powers."*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L378-L378) | 委員会は勧告を用意し、決めるのは理事会 |
 | 2021-06-25 | Ritchey について [*"Resolved that it is the opinion of the OSI that the Ritchey Permissive License v11 does not conform to the OSD and assure software freedom and the license is therefore not approved as an Open Source Initiative Certified license."*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L59-L59) | 不承認の決議の型（OSD と software freedom） |
-| 同じ回 | ZPL 2.1 について [*"This is now a reusable license and the old one is deprecated"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L53-L53)。続けて [*"Are there ways for us to better highlight how supportive our process is?"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L62-L62) | 再利用できる形への直しで承認・手順の見え方 |
+| 同じ回 | ZPL 2.1 について [*"This is now a reusable license and the old one is deprecated"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L53-L53)。その次の議題（Ritchey の不承認・全会一致）の議決のすぐ後の行に [*"Are there ways for us to better highlight how supportive our process is?"*](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L62-L62) | 再利用できる版の legacy 承認（区分は *Licenses That Are Redundant With More Popular Licenses*。承認の理由は書かれていない）・手順の見え方 |
 | 2021-09-17 | [*"to accept the license review committee’s recommendation to approve JAM license."*](rounds/2026-12-23-osi-board-minutes-2021-09-17-snapshot.txt#L56-L56) | 委員会の勧告を受け入れる形 |
 | 2024-08-16 | [*"Vote was taken on W3C license as being the same license, with alternate copyright holders: Pam propose. Carlo seconded. No objections."*](rounds/2026-12-23-osi-board-minutes-2024-08-16-snapshot.txt#L26-L26) | 字が同じで著作権者だけが違うライセンス |
 
 **読み。**
 - (1) **理由書。** 2019 年から、委員会は承認ごとに理由書を出す。ACD が承認に進むなら、理由書に書ける形で、OSD への適合と、既存のライセンスとの差（gap）を出しておく必要がある。提出の材料（`SUBMISSION-MATERIALS.md`）は、その下書きになる形で作る。
-- (2) **審査を担う人の時間。** 2018 年の委員長は時間を取れておらず、理事会は事務の人を雇った。§1.601 の 2019 年秋の報告は、審査の請求を月に 0〜2 件と書く。少ない件数でも、読む人の時間は足りていなかった。長い本文と大きな材料は、この制約に当たる（議題 114・議題 116 の、効果を変えずに短くするという決定と同じ向き）。
+- (2) **審査を担う人の時間。** 2018 年の委員長は時間を取れておらず、理事会は、審査の事務を担う人に月 500 ドルまでで頼む動議を可決した（賛成 8・反対 0。職務の説明を作り、案を理事会へ持ち帰ることが宿題とされた。実際に頼んだかは、この議事録には無い）。§1.601 の 2019 年秋の報告は、審査の請求を月に 0〜2 件と書く。少ない件数でも、読む人の時間は足りていなかった。長い本文と大きな材料は、この制約に当たる（議題 114・議題 116 の、効果を変えずに短くするという決定と同じ向き）。
 - (3) **手順の見直しの鎖。** 2018-11 の案（§1.601）、2019-01 の採択、2020-05 の作業部会の議決、2020-07 の設置（§1.593）、2023 年の勧告と改定（§1.591）と続く。オーナーが待っているルールの改定は、この鎖の次の輪である。
-- (4) **再利用できる形。** ZPL 2.1 は、再利用できる形に直して承認された。§1.596 の Nelson 氏 2009（当事者の名を書いたライセンスは再利用できない）の、理事会の側の続きである。ACD の本文は、当事者の名を持たない。
+- (4) **再利用できる形。** ZPL 2.1 について、議事録は *"This is now a reusable license"* と書く。ただし議決は legacy の承認で、カテゴリは *"Licenses That Are Redundant With More Popular Licenses"* である。再利用できることが承認の理由だったとは、議事録は書かない。§1.596 の Nelson 氏 2009（当事者の名を書いたライセンスは再利用できない）の、理事会の側の続きである。ACD の本文は、当事者の名を持たない。
 - (5) **同じ字。** W3C の 2024 年の件は、字が同じで著作権者だけが違うものを「同じライセンス」として扱った。§1.595 の委員長の文（小さな変種は別に承認しない）と、§1.601 の ICU（MIT の小さな変種を承認）の間に在る例である。
 
 **逆側。**
-1. 理由書を出すという決定は、承認のときの慣行である。不承認や保留に理由書が付くとは、この議事録は書かない（2021 年の Ritchey の不承認は、決議の 1 文だけである）。
+1. 議事録の字は「承認ごと」だが、理由書は不承認の勧告にも付いた。当の CAL について 2019-06-27 に list へ出た理由書は、不承認の勧告に付いたもので（`rounds/2019-04-license-review-cal-approval-observed-18of61.txt`）、2021 年の Ritchey の不承認にも、議事録には決議の 1 文しか無いが、2021-06-22 に list へ出た理由書が在る（`rounds/2021-06-license-review-ritchey-committee-rationale-poorly-drafted-observed.txt`）。
 2. 「時間を取れていない」は 2018 年の 1 人の委員長についての行で、いまの委員会の状態ではない。
 3. 2020-05 の議決の前の議論は、非公開の会で行われ、書かれていない。作業部会が何を直すつもりだったかは、2020-07 の設置の文（§1.593）に在る。
 4. 「手順の支えを見えるようにできないか」は、問いの 1 行で、答えは「道具がよくなれば」の 1 行だけである。
-5. JAM と W3C の行は、理由を書かない。ACD に当たる読みは、我々が並べたものである。
+5. JAM の行は理由を書かず、W3C の行は「同じライセンスで、著作権者の名だけが替わる」とだけ書く。詳しい理由は、どちらも委員会の勧告に付いた理由書に在る（JAM は Chestek 氏 2021-09-12・`rounds/2021-09-12-license-review-jam-committee-rationale-observed.txt`、W3C は同氏 2024-08-12・`rounds/1999-2024-license-review-w3c-software-license-observed-6of7.txt`。W3C の理由書は、OSI の過去の決定と SPDX との一貫性を挙げる）。ACD に当たる読みは、我々が並べたものである。
 
 **この節が establish しないこと**: ACD の審査に理由書が付くこと。審査者の時間が足りないことが、長い提出の不利になること（そう読めるだけである）。
 
@@ -292,27 +292,27 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 2012-11-10 | [*"Mr. Milinkovich pointed out that corporate members care most about OSD and license certification process. The more secure, transparent, responsive, and better governed that process is, the more willing they’ll be to support us."*](rounds/2026-12-23-osi-board-minutes-2012-11-10-snapshot.txt#L40-L40) | 承認の手順の確かさ |
 | 同じ回 | 理事会の委員会と作業部会を分ける例として [*"final approval of a license"*](rounds/2026-12-23-osi-board-minutes-2012-11-10-snapshot.txt#L63-L63) | 最終の承認は理事会の側 |
 | 2012-12-05 | [*"Mr. Phipps had a conversation with GitHub after Mr. Milinkovich approached them about the problem of unlicensed code on their platform."*](rounds/2026-12-23-osi-board-minutes-2012-12-05-snapshot.txt#L72-L72)。同じ発言で [*"the license proliferation report is out of date since it doesn’t cover a number of modern licenses that should be included, such as MPL 2."*](rounds/2026-12-23-osi-board-minutes-2012-12-05-snapshot.txt#L72-L72) | ライセンスの無いコード・増殖の報告の古さ |
-| 2013-01-02 | [*"Mr. Phipps believes that it’s partly generational. There is a new generation of open source developers that doesn’t care about licensing agreements."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98)。[*"Our FAQ currently assumes that you want to use a license but it never says why you should license your code."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98) | 条件を付けずに出したい作者の層 |
+| 2013-01-02 | [*"Mr. Phipps believes that it’s partly generational. There is a new generation of open source developers that doesn’t care about licensing agreements."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98)。[*"Our FAQ currently assumes that you want to use a license but it never says why you should license your code."*](rounds/2026-12-23-osi-board-minutes-2013-01-02-snapshot.txt#L98-L98) | ライセンスの取り決めを気にしない、と Phipps 氏が見た新しい世代の開発者（条件を付けずに出したい、という意図は議事録に無い） |
 | 2013-03-06 | [*"process for discussion of revision of license-review process, including formalizing proliferation criteria, updating OSD, and simplification of license categories."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L72-L72) | 手順の改定（増殖の基準・OSD・カテゴリ）が 2013 年の議題だった |
 | 同じ回 | [*"Mr. Michlmayr said that he’d first like to see the publication of a license committee report, as had been done in the past. This would give the community (i.e. license-review) a chance to comment formally before the board makes a vote."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L76-L76) | 委員会の報告を先に公開して、list が意見を言える形 |
-| 同じ回 | Open Data Definition の支持について [*"Ms. Bryant asked whether endorsing the Open Data Definition would set a precedent and lead to requests for endorsement from other organizations and efforts, such as Open Science and Open Hardware."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L75-L75) | ソフトウェアの外へ出ることへの慎重さ |
-| 2013-05-01 | CeCILL 2.1 について [*"Villa said that part of the reason CeCILL hasn't been approved in the past is that it feels like a violation of our proliferation report."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L73-L73) | 増殖が、書かれた規則なしに承認を遅らせた |
-| 同じ回 | [*"Phipps expressed his opinion that CeCILL was not duplicative when it was first introduced. It was the only license that was enforceable in French courts."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L76-L76) | 重複でないことの理由が、法域で働くことだった |
-| 同じ回 | [*"Villa mentions his long-term plan to make the categories obsolete and move to an evidence-based system."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L77-L77) | カテゴリの廃止（2023 年に実現・§1.591） |
+| 同じ回 | Open Data Definition の支持について [*"Ms. Bryant asked whether endorsing the Open Data Definition would set a precedent and lead to requests for endorsement from other organizations and efforts, such as Open Science and Open Hardware."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L75-L75) | ソフトウェアの外へ出ることについての Bryant 氏の問い（同じ段は、複数の理事が支持に賛成したこと、Phipps 氏にも懸念が在ったこと、時間が足りず後日に回す提案で終わったことを記す） |
+| 2013-05-01 | CeCILL 2.1 について [*"Villa said that part of the reason CeCILL hasn't been approved in the past is that it feels like a violation of our proliferation report."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L73-L73) | Villa 氏の説明では、増殖の報告に反するように感じられることが、それまで承認されなかった理由の一部だった。議事録は続けて、増殖についての書かれた規則は無い、と記す |
+| 同じ回 | [*"Phipps expressed his opinion that CeCILL was not duplicative when it was first introduced. It was the only license that was enforceable in French courts."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L76-L76) | 重複でないことの理由が、法域で働くことだった（Phipps 氏の意見で、最初に出た時についての話である。議事録は続けて [*"Since then, EUPL has come along but CeCILL was unique and pioneering."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L76-L76) と記す） |
+| 同じ回 | [*"Villa mentions his long-term plan to make the categories obsolete and move to an evidence-based system."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L77-L77) | カテゴリをやめるという、Villa 氏の長期の計画（2023 年の告知は、当時の分類はもう要らないとしてタグの仕組みを採る予定と書き、あわせて Rejected・Approved・Preferred の 3 区分の案を挙げる・§1.591） |
 
 **読み。**
 - (1) **CC0 が残した問い。** CC0 の審査の 3 か月後、理事会は、OSD が CC0 の過程で出た懸念に答えていないと書いた。§1.602 の 2012-04 の文（委員会の担当は CC0 の結果に自信が無い）、§1.601 の 2017 年春の 2 行（公有の位置づけ・特許の除外）と合わせると、理事会は 5 年のあいだ、公有への献呈と特許をどう扱うかを、解けていない問いとして持っていた。ACD-1.4 は、献呈に許諾を並べ（§4）、特許の許諾を明示する（§8）。その問いに、本文の側から答えを出す形である。
 - (2) **方針は記録して公表する。** 理事会は、審査の方針を言い直すか変えるなら、正式に記録して公表する形で、とした。ACD の審査で、頁に無い基準（たとえば使われていること）が持ち出されたら、頁の字に当てて尋ねる根拠になる。逆に、予告されたルールの改定が頁に出れば、それが基準である。
 - (3) **増殖は、書かれた規則ではなかった。** CeCILL 2.1 は、OSD に合うのに、増殖の報告に反するように感じられて承認が遅れた。2013 年の委員会の担当は、書かれた規則が無いと認めて承認を提案し、通った。同じ人は、増殖の基準を正式にすることを議題に挙げた（2013-03）。10 年後の改定は、増殖のカテゴリを外した（§1.591）。register の B10（新しいライセンスを承認するだけの gap）は、書かれた規則としては「gap を説明する」「比べる」の 2 項だけになっている。
 - (4) **法域で働くこと。** CeCILL が重複でないとされた理由は、フランスの裁判所で執行できる唯一のライセンスだったことである。ACD の、献呈が働かない法域のための許諾（§4）と、法域ごとの読み（`ACD-1.0.jurisdictions.md`）は、同じ型の理由になる。〔2026-12-24 訂正（採掘・ドシエの PR 17712 と Codex の記録 CQ17R0054 の指摘と同じ型）: この (4) の「重複でないとされた理由」は読み過ぎだった。議事録が記すのは、Phipps 氏 1 人の意見（*"Phipps expressed his opinion that …"*）で、理事会がそれを承認の理由にしたとは書いていない。動議の根拠として記されているのは、list で審査されて OSD に合うとされたことである。言えるのは「承認の席で、理事の 1 人が法域で働くことを重複でない理由として述べた」まで。表の右の欄の「重複でないことの理由が、法域で働くことだった」も同じ限りで読む。〕
-- (5) **ライセンスの無いコード。** 2012〜2013 年の理事会は、ライセンスを付けずに公開する開発者の増加を問題と見た。条件を何も付けたくない作者に、OSI が勧められる承認済みの字は少ない。ACD は、その層に向く。
-- (6) **ソフトウェアの外。** Open Data Definition を支持すると前例になる、という懸念が出た。ソフトウェアの外の定義や対象へ出ることに、理事会は 2013 年から慎重だった（§1.595 の Mulan OWL の線）。
+- (5) **ライセンスの無いコード。** 2012〜2013 年の理事会は、ライセンスを付けずに公開する開発者の増加を問題と見た。条件を何も付けたくない作者に、OSI が勧められる承認済みの字は少ない。ACD は、条件を付けたくない作者に向く。ただし議事録が言うのはライセンスの取り決めを気にしない開発者のことで、その人たちが条件を付けたくないと思っている、とは書いていない。
+- (6) **ソフトウェアの外。** Open Data Definition の支持を Villa 氏が提案し、複数の理事が賛成した（[*"Several board members agreed with endorsing the Open Data Definition."*](rounds/2026-12-23-osi-board-minutes-2013-03-06-snapshot.txt#L75-L75)）。Bryant 氏は前例になるかを問い、Phipps 氏も懸念を持ち（中身は書かれていない）、時間が無いので後日に回された。言えるのは、ソフトウェアの外の定義を支持することに、問いや懸念を述べた理事が 2013 年に居た、までである（§1.595 の Mulan OWL の線）。
 
 **逆側。**
 1. 2012-05 の 1 行は、「懸念」の中身を書かない。OSD が答えていないのは、特許の除外かもしれず、公有という形かもしれず、審査のやり方かもしれない。ACD が答えになる、というのは我々の読みである。
 2. 「記録して公表する形で」は、理事会の中の合意の箇条で、審査者を縛る規則ではない。頁に無い懸念を審査者が述べることは、止められない（2017 年春の理事会は、OSD の外で承認を控える論点の一覧を作ると書いた・§1.601）。
 3. CeCILL 2.1 は、list で審査されて OSD に合うとされ（同じ段）、法域の理由（フランスの裁判所）が在った。「書かれた規則が無い」ことが効いたのは、その 2 つが揃っていたからである。ACD は、まだ審査を受けていない。〔2026-12-24 訂正（採掘・ドシエの PR 17712 と Codex の記録 CQ17R0054 の指摘と同じ型）: 「その 2 つが揃っていたから」は、議事録に無い因果を足していた。議事録から言えるのは、2 つ（list の審査で OSD に合うとされたこと・1 人の理事が述べた法域の理由）が同じ回の記録に在る、までである。〕
-4. 増殖のカテゴリは外れたが、「比べる」「gap」の項は残る。増殖の懸念が、審査者の判断から消えたとは言えない（§1.602 の 2012-02 の担当は、増殖を励ましたくないので議論に加わらなかった）。
+4. 増殖のカテゴリは外れたが、「比べる」「gap」の項は残る。増殖の懸念が、審査者の判断から消えたとは言えない（§1.602 の 2012-02 の担当は、増殖を励ましたくないので、Clark Evans 氏の新しい permissive のライセンスの議論には、投稿の承認待ちの手伝いのほかは、ほとんど加わっていないと報告した）。
 5. ライセンスの無いコードへの理事会の答えは、「ライセンスを付ける理由を FAQ に書く」だった。条件の無い新しい字を用意する、ではない。
 6. 6 頁は、語で当てた行から選んだ。語を持たない判断は拾えていない。
 
@@ -337,7 +337,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 2011-09-14 | 委員会の担当の報告: [*"Express our position on Public Domain better (http://projects.opensource.org/redmine/issues/22). The discussion on the mailing list shows that public domain is complicated. We should at least improve our FAQ item on public domain."*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L81-L81) | 公有への献呈という形（B10・B15） |
 | 同じ報告 | EPICS のライセンスについて [*"They require a new license because the Department of Energy requires a special clause to be in the license and no other open source license contains this clause."*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L82-L82) | 新しいライセンスが要る理由の型（既存のものに無い条） |
 | 同じ報告 | [*"Recommend Mozilla Public License draft for conditional approval"*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L80-L80) | 条件つきの承認という帰結 |
-| 2012-01-09 | [*"He revived discussions around CC0 / Public Domain, in response to Luis Villa."*](rounds/2026-12-24-osi-board-minutes-2012-01-09-snapshot.txt#L77-L77) | CC0 の審査の始まり |
+| 2012-01-09 | [*"He revived discussions around CC0 / Public Domain, in response to Luis Villa."*](rounds/2026-12-24-osi-board-minutes-2012-01-09-snapshot.txt#L77-L77) | CC0 の提出（2012-02-17）の前に、議論が再び起こされたこと |
 | 2010-12-01 | [*"Mr. Tiemann highlighted the proposal to amend the OSD. This proposal is still under discussion. There is no consensus in the discussion yet."*](rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt#L72-L72) | OSD は動かしにくい |
 | 2010-02-27（対面） | [*"Ms. Cooper reported that it is very tough to get pro-bono lawyers even for the OSI."*](rounds/2026-12-23-osi-board-minutes-2010-02-27-f2f-snapshot.txt#L126-L126) | B1（法律家の助けを得る難しさ） |
 
@@ -384,7 +384,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **読み。**
 - (1) **冊は、2009-04-01 の議事録から有利な 1 文だけを引いていた。** `ACD-1.0.board-decisions.md` の 8.9 の項は、この回の委員会の報告の「作者の目的が達せられそうかを承認の基準に使ったことは無い」を、B2 への反証として引く。同じ頁の上の段で、会長の報告は、支持する共同体を持ってから来てほしいと人々にもっと自信を持って言うべきだと書き、承認された EUPL を、強い支持の共同体を持っていたライセンスの例に挙げている。2 つの文は同じ回の同じ頁に在る。前者は委員会の担当の字で、理事会が採った報告の中に在る。後者は会長の報告の字で、採決の対象ではない。
 - (2) **議論の無い提出は、延期になった。** caGrid のライセンスについて、報告の評は「まだ議論が無い」の 1 行で、勧告は延期だった。理事会は報告を書かれたとおりに採った。ACD への返信は、list のアーカイブに無い。
-- (3) **OSD への適合だけで審査する、という立場は、2007 年に理事会の過半が採らなかった。** Coar 氏の動議は、賛成 2・反対 4 で通らなかった。翌月の議題は、OSD に合う全部を承認することと、数を減らしたいこととの間の緊張を、名指しで論じた。2008-05 には、既存のライセンスで足りるならそれを使うか、新しいライセンスが要る実質的な理由を出す、という文を手順に足す議論が在り、同じ回に、既存のものとの似かたを理由に 1 本を却下し、2 本を差し戻した。
+- (3) **OSD への適合だけで審査する、という立場は、2007 年の理事会の採決で再確認されなかった（出席の欄に在る理事 9 人のうち、票が記されているのは 6 人で、Nelson・Ghosh・Nwakanma の 3 氏の票は議事録に無い）。** Coar 氏の動議は、賛成 2・反対 4 で通らなかった。翌月の議題は、OSD に合う全部を承認することと、数を減らしたいこととの間の緊張を、名指しで論じた。2008-05 には、既存のライセンスで足りるならそれを使うか、新しいライセンスが要る実質的な理由を出す、という文を手順に足す議論が在り、同じ回に、既存のものとの似かたを理由に 1 本を却下し（CRIScript）、1 本を差し戻した（UOML）。もう 1 本（OSCL）は、新しい相互的なライセンスは要らないという委員会の意見を理由に差し戻した。
 - (4) **却下と差し戻しの理由の型が 4 つ出た。** 既存のものに似ている（CRIScript・UOML）、その種類の新しいライセンスは要らない（OSCL）、法的に立つかの議論（THINGIEsthetic）、特定の組織の名を持ち汎用でない（NTP）。ACD に当たりうるのは 1 つ目と 3 つ目である。
 - (5) **法域と先の必要。** 2008-07 に Tiemann 氏は、増殖を避けるために、ライセンスの法域を見て、先の必要に答えるライセンスを優先しうる、と述べた。ACD が挙げる理由（献呈が働かない法域のための許諾・学習への明示の許諾）は、この 2 つの語に当たる。
 
@@ -430,19 +430,19 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 **読み。**
 - (1) **明確さと答えること**。2005 年の理事会は、語が不明確で説明が得られなかった提出を却下した。助言に答えていないと書かれた提出（Open-Realty）も却下したが、動議が挙げた理由は、出した字と作者が使っている字の不一致である（逆側 3）。答えないことを理由に挙げた記録として立つのは、MindTree の 2006-07 の委員会の報告（§1.592）の側で、CeCILL の却下はそれより前の、説明が得られないことを理由にした記録である。その 2 本の報告の間の 2006-01-06 の議事録は、MindTree を保留の 3 本の 1 つに挙げ、[*"This license has received general objections on the license-discuss mailing list."*](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L65-L65) と書く。ACD では、語への問いに答えるのはオーナーである。
 - (2) **却下は終わりではなかった**。2005 年に却下された CeCILL は、2013 年に 2.1 が承認された（§1.604）。「不明確」で退けられた提出が、版を改めて通った例である。
-- (3) **新しい基準と前の提出**。ACE は、追加の基準ができる前に出された提出として延期された。規則が動くときに、前に出された提出をどう扱うかを理事会が気にした記録である。OSI の予告したルールの改定を待ってから出す、というオーナーの順は、この問いを起こさない。
-- (4) **増殖の空気**。2006-04-12 に委員会の状況を報告した Nelson 氏（出席の欄は Director・報告の見出しは *License committee status presented by Mr. Nelson*）は、新しいライセンスは望まれていないと公衆が知った、と報告した。同じ文は、出さずに open source と名乗る作者が出ることへの懸念を並べる。
+- (3) **新しい基準と前の提出**。ACE は、重複し再利用できず、追加の基準ができる前に出された提出、と記されたうえで延期された。延期の目的は、同じ日の Nelson 氏の報告では、再許諾できるかを問うことである（[*"deferred by the OSI board 9/12 to ask "Can they relicense?""*](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L502-L502)）。前に出された提出であることが延期の理由だったとは、どちらの記録も書いていない。ただし Nelson 氏は、それを判断の難しい事情の 1 つに挙げ（[*"On the other hand, they submitted the license before we adopted the three new criteria."*](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L492-L493)）、議事録では Ghosh 氏が手順を等しく当てたいと述べた。規則が動くときに、前に出された提出をどう扱うかという問いが、この 2 人の字に出ている。OSI の予告したルールの改定を待ってから出す、というオーナーの順は、この問いを起こさない。
+- (4) **増殖の空気**。2006-04-12 に委員会の状況を報告した Nelson 氏（出席の欄は Director・報告の見出しは *License committee status presented by Mr. Nelson*）は、新しいライセンスは望まれていないと公衆が知った、と報告した。次の文で Cooper 氏は、提出しないまま Open Source の承認を得たと名乗る作者がいるかもしれない、という懸念を述べた。
 - (5) **steward**。2005 年の法務の担当は、型のライセンスの「所有」を中立の steward（Creative Commons か OSI）に置く案を出した。ACD の Steward は個人である。
 - (6) **本文の著作権**。OSL 3.0 は、作者が本文に明示の著作権を持つことが保留の理由に挙がった。ACD-1.4 の §16.4 は、本文の写しを誰にも許し、改変した本文には別の名を求める。
 
 **逆側。**
-1. どれも 20 年前の、いまとは違う手順の下の記録である（理事会が月ごとに 1 本ずつ採決した）。いまの手順は、委員会が合意を判じて勧告する（§1.590）。
-2. CeCILL の却下の理由は 1 行で、どの語が不明確だったかは書かれていない。2013 年の承認は 2.1 という別の字についてで、2005 年の却下が誤りだったという記録ではない。8 年かかった、とも読める。
+1. どれも 20 年前の、いまとは違う手順の下の記録である（理事会が会議で採決した。2005-09-12 は 1 回の会議で 9 本を扱い、1 本ごとに動議を立てた）。いまの手順は、委員会が合意を判じて勧告する（§1.590）。
+2. CeCILL の却下の理由は、議事録では 1 行で、どの語が不明確だったかは書かれていない。同じ日に委員長の Nelson 氏が list へ出した結果の報告は、委員会の勧告を [*"rejection because of unclear source distribution language."*](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L582-L582) と書き、理事会は勧告のとおりに採決したと記す（§1.168）。2013 年の承認は 2.1 という別の字についてで、2005 年の却下が誤りだったという記録ではない。8 年かかった、とも読める。
 3. Open-Realty の却下の動議は、「答えない」ではなく「出した字と作者が使っている字の不一致」を理由にした。見出しの行（*has not replied*）と動議の理由は別である。
 4. OZPBL の 10 か月は、待たされた提出が承認された例であって、待てば通るという記録ではない。同じ回に 3 本が却下されている（oxGLODE・CeCILL・Open-Realty）。
 5. 2006 年の「望まれていない」は、委員会の状況を報告した Nelson 氏の 1 文の報告である。その後も新しいライセンスは承認されている（2007 年の Microsoft の 2 本・§1.600）。
-6. Radcliffe 氏の案は 1 人の発言で、同じ行は、前の法務の担当が OSL / AFL で同じことを試みた、と続く。採られた方針ではない。
-7. OSL 3.0 の保留の理由は 2 つ並んでいて（明示の著作権・保証を足せないこと）、どちらが重かったかは書かれていない。OSL 3.0 と AFL 3.0 は、いまの承認済みの一覧に在る（`rounds/2026-12-05-approved-licences-no-lapse-for-non-exercise-cecill-4-2-spdx-snapshot.txt` の表の `OSL-3.0`・`AFL-3.0` の行）。承認の日はこの節では確かめていない。
+6. Radcliffe 氏の案は 1 人の発言で、同じ行は、前の法務の担当が OSL / AFL で同じことを試みた、と続く。この議事録に採否の記録は無く、増殖の議題は次の回へ持ち越された（[*"Deferred to Tuesday, 7/19@ 6:00am-8:00am PDT"*](rounds/2026-12-24-osi-board-minutes-2005-07-15-snapshot.txt#L46-L46)）。その回の議事録は、この節で当たった 12 頁に入っていない。
+7. OSL 3.0 の保留の理由は 2 つ並んでいて（明示の著作権・保証を足せないこと）、どちらが重かったかは書かれていない。ただし同じ回に、委員会の報告の勧告を受け入れ、[*"prior to announcement of approval of the v3 versions"*](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L70-L70) に、前の版の廃止についての連絡を OSI と詰めるよう Rosen 氏に求める動議が通った。動議は v3 の承認の告知を前提にしていて、2 つの問題を理由に退けた記録ではない。OSL 3.0 と AFL 3.0 は、いまの承認済みの一覧に在る（`rounds/2026-12-05-approved-licences-no-lapse-for-non-exercise-cecill-4-2-spdx-snapshot.txt` の表の `OSL-3.0`・`AFL-3.0` の行）。承認の日はこの節では確かめていない。
 8. 12 頁のうち 4 頁は、一覧の行だけを読んだ。一覧は語で当てた行なので、語を持たない判断は拾えていない（議題 155 の逆側と同じ）。
 
 **この節が establish しないこと**: いまの理事会が、不明確な語を理由に却下すること。答えの遅れが却下の理由になること。個人の steward が退けられること。読んでいない行に、ACD に当たる字が無いこと。
@@ -472,7 +472,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **読み。**
 - (1) **2 層の案は、読んだ範囲では採られていない。** 2008-07-27 に委員会を作る動議が全会一致で通り（§1.606）、期限は 2008-10 だった。2008-10-01 の議事録は改めた案を次の回に出すと書き、2008-11-12 は、少数のライセンスの使用をどう促すかに合意がまだ無く、選ぶことをためらう人がいる、と書く。2008-12-10 は状況の報告が在ったとだけ書く。OSI が承認済みのライセンスを「勧める／勧めない」に分けて公に示す仕組みは、ここでは決まらなかった。
-- (2) **独自でないことは、承認しない理由にも、承認して勧めない理由にもなった。** 2008-05 は似かたを理由に 1 本を却下し 2 本を差し戻した（§1.606）。2008-09 の MirOS は、OSD に合うので承認すべきだが、独自のことをしていないので勧めるライセンスにはならない、とされた。2009-12 の理事会は、PostgreSQL の提出者に MIT で足りないかを問うた。3 つとも、問いは同じである: 既存のものと何が違うか。ACD は、この問いに答えを持つ（学習への明示の許諾・条件と終了の無い特許の許諾・献呈が働かない法域のための許諾）。〔2026-12-24 補い（採掘）: この括弧の 3 つは採掘の言い換えで、入口が gap として挙げる 3 つとは並びが違う。入口（`REVIEWERS.md` の「The gap is real」の行）が挙げるのは、モデルと出力を名指す特許の許諾（ACD-1.4 の §8.4）・受け手に条件を課さないこと（ACD-1.4 の §10.1）・固有の動詞でデータベース権に届くこと（ACD-1.4 の §7.2）である。献呈が働かない法域のための許諾（ACD-1.4 の §4）は、入口では gap の 3 つに数えていない。この節の読みの向きは変わらない。〕
+- (2) **独自でないことは、承認しない理由にも、承認して勧めない理由にもなった。** 2008-05 は似かたを理由に 1 本を却下し 1 本を差し戻した。もう 1 本（OSCL）の差し戻しの理由は、新しい相互的なライセンスは要らないという委員会の意見だった（§1.606）。2008-09 の MirOS は、OSD に合うので承認すべきだが、独自のことをしていないので勧めるライセンスにはならない、とされた。2009-12 の理事会は、PostgreSQL について、代わりに MIT を使えないかを知りたいと記した（委員会の勧めは *"Recommend: Approval"* で、動議はその勧めにこの問いを足して受けた。却下の記録ではなく、PostgreSQL License はいまの OSI の一覧に載っている）。3 つとも、問いは同じである: 既存のものと何が違うか。ACD は、この問いに答えを持つ（学習への明示の許諾・条件と終了の無い特許の許諾・献呈が働かない法域のための許諾）。〔2026-12-24 補い（採掘）: この括弧の 3 つは採掘の言い換えで、入口が gap として挙げる 3 つとは並びが違う。入口（`REVIEWERS.md` の「The gap is real」の行）が挙げるのは、モデルと出力を名指す特許の許諾（ACD-1.4 の §8.4）・受け手に条件を課さないこと（ACD-1.4 の §10.1）・固有の動詞でデータベース権に届くこと（ACD-1.4 の §7.2）である。献呈が働かない法域のための許諾（ACD-1.4 の §4）は、入口では gap の 3 つに数えていない。この節の読みの向きは変わらない。〕
 - (3) **データのライセンスは、2009 年に理事会の議題に在った。** 対面の会合で、データの集まりを守るライセンスを作る話と、OSD と四つの自由・open data の関係が、論点として記録された。決定は無い。
 
 **逆側。**
@@ -492,7 +492,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 - `rounds/2026-12-24-osi-board-minutes-2009-07-16-f2f-snapshot.txt`
 - `rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt`
 
-## 1.609 理事会の議事録の 2014 年と 2016 年を当てた（掘削の 26 頁・写し 3 頁）—— ライセンスの決定の字は少ない。2016-01 に、既存の型と似たケベックの 3 本が「フランス語の原文のライセンスを持つため」という理由で 8 対 0 で承認された
+## 1.609 理事会の議事録の 2014 年と 2016 年を当てた（掘削の 26 頁・写し 3 頁）—— ライセンスの決定の字は少ない。2016-01 に、提出の主な理由を「フランス語の原文のライセンスを持つため」と記されたケベックの 3 本が、8 対 0 で承認された
 
 **方法**: §1.602 の逆側は、2014 年の 2 回と 2016 年の 3 回を「行を読んだだけで、頁の全体は読んでいない」と書いた。その 2 年を全部の頁に広げた。10-17 の掘削の議事録のうち file 名が 2014 と 2016 の 26 頁（同じ回の重複の頁 3 組を含む）を字にし、*licen[cs]*・*OSD*・*public domain*・*approv*・*reject*・*legacy*・*prolif*・*steward*・*patent*・*CC0*・*copyleft* のどれかを持つ 50 字以上の行のうち、冊に 6 語連鎖が無い行を全部読んだ（2026-12-24）。大半は、議事録の承認・加盟団体の承認・作業部会・予算の行だった。ライセンスの審査に関わる行を持つ 3 頁を、頁の全体の写しとして置いた（§1.601 と同じ作り方）。2016 年秋の対面の頁は §1.602 が既に置いている。語を持たない行は読んでいない。
 
@@ -507,12 +507,12 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **読み。**
 - (1) **この 2 年の理事会の議事録に、ライセンスの承認の基準を論じた行はほとんど無い。** 2014 年は 14 頁（同じ回の重複の頁 2 組を含む）で、ライセンスの審査に触れるのは、MIT に近く見える新しい提出が 1 本届いた（2014-03）、NASA のライセンスの状態を 1 人が尋ねた（2014-08）、の 2 行ほどである。審査の中身は list と委員会の側に在り、理事会の記録には結果だけが出る。
-- (2) **ケベックの 3 本は、既存の型と似ていると書かれたうえで承認された。** 説明は、3 本が permissive・弱い copyleft・強い copyleft に似ていること、提出の主な理由がフランス語の原文のライセンスを持つことだったこと、を並べる。採決は 8 対 0 だった。§1.604 の CeCILL（フランスの裁判所で執行できることが、重複でない理由として述べられた）と同じ線で、言語と法域は、既存の型と似たライセンスを新しく承認する理由として通ったことがある。〔2026-12-24 訂正（採掘・ドシエの PR 17712 と Codex の記録 CQ17R0054 の指摘と同じ型）: 「承認する理由として通った」は読み過ぎだった。議事録が記すのは、**提出の**主な理由（*"Primary reason for submission was to provide native French language licenses"*）と、3 本の一括の採決（8 対 0）で、理事会がその理由を承認の理由にしたとは書いていない。引いた行に在るのは言語で、「法域」の語は無い。この節の題の「…という理由で 8 対 0 で承認された」と、反映の行の「フランス語の原文を理由に 8 対 0 で承認」も、「提出の理由としてフランス語の原文が記され、8 対 0 で承認された」と読む。言えるのは「似ていても、別の理由を記された提出が承認された例が在る」までで、ACD の正文は英語なので、この理由そのものは ACD には当たらない。〕ACD が挙げる理由のうち、献呈が働かない法域のための許諾は、この線に在る（入口が gap として挙げる 3 つには入っていない —— §1.605 の補い）。
+- (2) **ケベックの 3 本は、「Similar」と書かれたうえで承認された。** 何と似ているか（3 本どうしか、既存のライセンスか）は書かれていない。この項の「既存の型と似た」は我々の読みである。説明は、3 本が permissive・弱い copyleft・強い copyleft であること、提出の主な理由がフランス語の原文のライセンスを持つことだったこと、を並べる。採決は 8 対 0 だった。§1.604 の CeCILL（フランスの裁判所で執行できることが、重複でない理由として述べられた）と同じ線で、言語と法域は、既存の型と似たライセンスを新しく承認する理由として通ったことがある。〔2026-12-24 訂正（採掘・ドシエの PR 17712 と Codex の記録 CQ17R0054 の指摘と同じ型）: 「承認する理由として通った」は読み過ぎだった。議事録が記すのは、**提出の**主な理由（*"Primary reason for submission was to provide native French language licenses"*）と、3 本の一括の採決（8 対 0）で、理事会がその理由を承認の理由にしたとは書いていない。引いた行に在るのは言語で、「法域」の語は無い。この節の題の「…という理由で 8 対 0 で承認された」と、反映の行の「フランス語の原文を理由に 8 対 0 で承認」も、「提出の理由としてフランス語の原文が記され、8 対 0 で承認された」と読む。言えるのは「似ていても、別の理由を記された提出が承認された例が在る」までで、ACD の正文は英語なので、この理由そのものは ACD には当たらない。〕ACD が挙げる理由のうち、献呈が働かない法域のための許諾は、この線に在る（入口が gap として挙げる 3 つには入っていない —— §1.605 の補い）。
 - (3) **使っているプロジェクトの一覧。** 2016 年春の対面は、Popular の頁の見直しの中で、各ライセンスを使うプロジェクトの一覧を足すという行動の項を書いた。承認済みのライセンスについての項で、審査の要件ではない。ACD を使うのはこのリポジトリ 1 件である。
 
 **逆側。**
 1. ケベックの 3 本の提出者は州政府で、公の機関が自分の言語で出すライセンスだった。個人の steward が法域を理由に出す提出に、同じ扱いが向くとは、この行からは言えない。
-2. 3 本は「International」の分類に置くと書かれている。承認はされても、広く勧める置き場ではない。同じ分類に置かれる見込みは、ACD にとって有利とも不利とも読める。
+2. 議事録は、知らせの中で「International」のライセンスだと示すべきだと書く（分類に置くと決めた字ではない。提出者は、提案中の新しい分類「International Licenses」での承認を求めていた）。承認はされても、広く勧める置き場ではない。同じ分類に置かれる見込みは、ACD にとって有利とも不利とも読める。
 3. 説明の「似ている」は、既存の型に対応する 3 本という意味で、重複を問題にした行ではないかもしれない。審査の議論（list の側）でどう扱われたかは、`ACD-1.0.review-readings-10.md` が Phipps 氏 2015-09-24 の通を引いている所までしか読んでいない。
 4. 「中立」（2016-06）は、別の企画（統治の型を勧めない）についての文の中の例で、ライセンスの審査の方針を述べた行ではない。「canonical license steward」も、会員の企画の段の 1 行である。
 5. 26 頁は語で当てた行から読んだ。語を持たない行に、ACD に当たる字が在りうる。

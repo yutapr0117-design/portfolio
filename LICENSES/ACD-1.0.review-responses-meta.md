@@ -86,7 +86,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > certain uses of its model was answered in one line by Pamela Chestek: ["Cannot be approved because it
 > violates OSD 5, no discrimination against any person or groups of
 > persons."](rounds/2026-12-license-review-mitncr-1-0-osd5-withdrawn-observed.txt#L136-L137) The
-> submitter withdrew it. So an author who wants to refuse training altogether is, on our reading,
+> submitter had already withdrawn it that day, before that message, giving as the primary reason that
+> the need for a separate OSI-approved license was not established. An author who wants to refuse training altogether is, on our reading,
 > outside what OSI approves. Conditions such as a notice may still apply to training or to outputs;
 > that is disputed, and ACD-1.4 has no such condition.
 >
@@ -95,8 +96,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > rightsholder". Section 2.7 reaches only rights the Dedicator holds. Nobody's work comes under ACD
 > because someone else chose it.
 >
-> **The strongest objection is not about generosity.** In the OpenMDW review Pamela Chestek wrote that
-> the submission was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
+> **The strongest objection is not about generosity.** In the OpenMDW review Pamela Chestek, replying to
+> McCoy Smith's argument about the termination clause, wrote that Smith was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
 > their opposition is unreasonable, when many, many strongly disagree with that
 > position"](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L110-L112).
 > She was writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a person who uses the Work can bring
@@ -118,7 +119,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 **逆側**:
 
 - **OSD 5 の 1 行は、名指しの除外への答えである。** 提出は OSD 5 に当たることを片方の条件について自分で認めていて、学習を分野として一律に断る条に OSD 6 を当てた決定は、我々は見つけていない（両リストの全 512 か月・28,957 通を、学習を禁じる・断るという語の近くで引いた・採掘・2026-12-25・引いた語に無い言い方は落ちている）。「断れない」は OSD 6 の文からの我々の読みである。
-- **同じスレッドに、逆の向きの意見が在る。** ModelGo の提出者の Moming Duan 氏は翌日、その会社の振る舞いには [*"it deserves pushback from the AI community"*](rounds/2026-12-license-review-mitncr-1-0-duan-piana-formal-withdrawal-observed.txt#L40) と書いた。起草したモデルの会社がその会社なので、ACD の §6 はこの対立の片側に置かれて読まれうる（[`against-2.md`](ACD-1.0.against-2.md) #319）。
+- **同じスレッドに、その会社への反発を支持する意見が在る（却下への異論ではない）。** ModelGo の提出者の Moming Duan 氏は翌日、Chestek 氏の言うとおり今の OSD では人や集団を差別するライセンスは承認されないと書き、名指しより copyleft に似た仕組みの方がよく、それが道になるかもしれないと述べた。そのうえで、個人の意見と断って、その会社の振る舞いには [*"it deserves pushback from the AI community"*](rounds/2026-12-license-review-mitncr-1-0-duan-piana-formal-withdrawal-observed.txt#L40) と書いた。起草したモデルの会社がその会社なので、ACD の §6 はこの対立の片側に置かれて読まれうる（[`against-2.md`](ACD-1.0.against-2.md) #319）。
 - **「どの許諾も終わらない」は Chestek 氏の心配の半分にだけ答える。** 氏は、学習に許諾が要ると決まった未来でもその条が妥当かを問うた。ACD の §6.1 はその未来でも、Dedicator の権利については許しを与えたままで、作者は後から考えを変えられない。§2.2 の代償である。
 - **名指して許すことは、許しが要ると言っているように読める**（入口 `REVIEWERS.md` の同じ行）。英文は「要るとも要らないとも書いていない」とだけ述べる。
 - 寄稿の規則は、寄稿者が ACD の通知を読んでいることに頼る。§2.6 は、別に述べなければ同じ条件に入ると定めるだけで、学習に使われることを寄稿者に知らせる義務を Dedicator に置いていない。
@@ -746,7 +747,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 
 **ほかの根拠**:
 
-- **分類の元の定義は 2006 年の報告に在る。** 重複の枠は [*"licenses that were perceived as duplicating existing licenses"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L161)、同じ文の手前に *"Several licenses in this category are excellent licenses"* と在る。再利用できない枠は [*"specific to their authors"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L163) で、ACD は §16.3 で当たらない（`submission-reference.md` §4b）。
+- **分類の元の定義は、2006 年 7 月の License Proliferation Committee の報告の草案に在る**（理事会の議事録に貼られた写しで、[*"This is a draft document. I need to get approval from the committee members."*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L171) と書いてある。後の掲載版の写しは、我々は持たない）。 重複の枠は [*"licenses that were perceived as duplicating existing licenses"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L161)、同じ段落の最初の文に *"Several licenses in this category are excellent licenses"* と在る。再利用できない枠は [*"specific to their authors"*](rounds/2026-12-23-osi-board-minutes-2006-07-12-snapshot.txt#L163) で、ACD は §16.3 で当たらない（`submission-reference.md` §4b）。
 - **いまの審査手順の頁は、分類ではなくタグを予定する。** *"The list of such tags is not yet available."*（2026-09-14 の写し・[28 行目](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)・頁の最終更新は 2024-03-13 と書いてある）。分類、予定中のタグ、新規と legacy の経路は別のものである（`review-responses.md` §7）。
 - **行き止まりを作らない。** §4.5 は Work をどんな条件ででも出せるとする（Dedicator が自分の素材に §5 の禁じることを課すのは除く）。理事会は 2007 年に SimPL を、再ライセンスを許すので *"it does not create a licensing dead-end"* として承認した（`board-decisions.md`）。1 回の決定で、保守された試験ではない。
 - **条文で比べる相手**: Unlicense・MIT-0・0BSD とは特許の許諾（§8）で、UPL-1.0・BlueOak-1.0.0・BSD-2-Clause-Patent とは条件の有無で違う（これらは通知の条件を 1 つ持つ）。数えは `gap-census.md` と register の B10。
