@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DECIDERS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-21
+last-updated: 2026-12-27
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.review-readings-10.md
 ---
 
@@ -27,7 +27,7 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.review-readin
 
 ## Change impact
 
-項を足すときは、出どころの読みの節（`review-readings-*.md`）の「反映」の欄にこの file を書く（Check 501）。提出対象の版を替えた日に、項が引く ACD の条を新しい版の本文で照らし直す。
+項を足すときは、出どころの読みの節（`review-readings-*.md`）の「反映」の欄にこの file を書く（Check 501）。提出対象の版を替えた日に、項が引く ACD の条を新しい版の本文で照らし直す。1.7 草案での行き先は、冊の末の「出す版を 1.7 か 1.8 へ替える日の当て直し」の表に在る（2026-12-27）。上の項を足すか直すときは、この表の行も同じ PR で直す。
 
 ## Audience-specific notes
 
