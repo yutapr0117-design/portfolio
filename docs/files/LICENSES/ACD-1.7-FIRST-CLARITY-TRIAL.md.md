@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.7-FIRST-CLARITY-TRIAL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md / LICENSES/ACD-1.7-DRAFT.txt / LICENSES/ACD-1.7-CHANGELIST.md / docs/architecture/acd-1.7-trials/FIX-FORMS.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md / LICENSES/ACD-1.7-DRAF
 
 ## What
 
-1.7 草案の試作の 1 冊目。7 冊目（§262〜§291）の続きで、節番号は 292 から、試作の番号は T458 から。§292 は台帳 LH-139 を閉じる直し（+3）、§293〜§334 は短縮案の直しの形 42 節（docs/architecture/acd-1.7-trials/FIX-FORMS.md の表を節にしたもの）。
+1.7 草案の試作の 1 冊目。7 冊目（§262〜§291）の続きで、節番号は 292 から、試作の番号は T458 から。§292 は台帳 LH-139 を閉じる直し（+3）、§293〜§334 は短縮案の直しの形 42 節（docs/architecture/acd-1.7-trials/FIX-FORMS.md の表を節にしたもの）。§420（T585）は 1.8 の候補で、§406（T571）と同じ 7.5 の文を書き換える。
 
 ## Why
 
