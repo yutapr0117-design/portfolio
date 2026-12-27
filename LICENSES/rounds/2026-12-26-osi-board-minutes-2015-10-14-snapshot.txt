@@ -1,0 +1,94 @@
+Source: https://opensource.org/meeting-minutes/minutes20151014
+        (OSI board minutes page: October 14, 2015 Board Meeting Minutes)
+Retrieved: 2026-10-17 09:05:28 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), one fetch, HTTP 200, 202,917 bytes,
+        sha256 fb3d6aa6edb1d575a52ec77eea79ef0f2e75d72211d0fa66157a125761768676. The byte copy is fetch/2026-10-17/minutes/minutes_minutes20151014.html on the branch
+        claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-26 by portfolio-94cc.
+Form: NOT THE BYTE COPY. Script and style elements and HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- " where the HTML had <li>. No words were added, removed or reordered.
+        Only the part named below is kept; the site's menus, the links to the previous and next minutes, and the footer are left out. No model was used.
+Kept: from the date line of the page to the last motion and its vote. Left out: Appendix A (the treasurer's report), Appendix B and
+        Appendix C (an applicant's papers), which say nothing about licences. A second page of the same minutes
+        (https://opensource.org/meeting-minutes/minutes20151014-2, 202,955 bytes, sha256 9feaec9b25e2d79f...) has the same extracted text.
+
+----- begin extracted text -----
+December 9, 2015
+-
+Patrick Masson
+October 14, 2015 Board Meeting Minutes
+Quorum
+Quorum reached and meeting called to order at 15:12 UTC
+Attendees
+Board Members
+- Deb Bryant
+- Richard Fontana (arrived 15:34UTC)
+- Leslie Hawthorn
+- Patrick Masson
+- Mike Milinkovich
+- Simon Phipps
+- Allison Randal
+- Stefano Zacchiroli
+Guests
+- None
+Expected, but Not Present
+- Bruno Souza
+Sent Regrets
+- Paul Tagliamonte
+- Tony Wasserman
+Officer Reports
+- Motion to approve minutes (Patrick)
+- http://wiki.opensource.org/bin/OSI+Board+of+Directors/20150909_Draft_Minutes
+- Treasurer’s report (Mike), see Appendix A
+Board Topics
+- Our approach to coalition building with Conservancy and FSF – What are our goals? What is our mandate?
+Communications Topic
+Two volunteers (UAlbany PhD candidates) to manage community (volunteers & interns). Will work to develop job descriptions for positions of interest from Board Members, then publisize and manage the work.
+Membership Topics
+- Affiliate Applications Marist College & Ocelot, Inc & Snowdrift.coop
+Legal Topics
+- See License Committee Report re Free Public License and OSET Public License
+- OSET: modification of MPLv2 to address procurement issues identified by OSET community.
+- License appears to seek methods to work within contracting practices within goverements.
+- Boils down to one section, “inability to comply due to statue or regulations.” OSET license expands reasons for not compliung to include, national security or nes. of public interest.
+- Two versions of posted license are inconsistant (need clarity of final text).
+- See an open source license that addresses concerns of procurement officers in government.
+- This gives government users an escape route that others do not get. This sets up a two class system.
+- Violates OSD no discrimination of persons or groups.
+- Also allows self-identification for non-compliance.
+- Richard recommend revise one section to revert to corrisponding section of MPL2. Also note the two versions of license. Remove notification information, “This license issued by OSET…”
+- Differences from existing (MPL2)
+- Termination section: Remidy for violate the license, you can be asked to post source so that general public can access it.
+- Soveriegn immunity
+- Important notion the OSI should speak to: inequality in use related to status/affiliation/association.
+- Free Public License
+- Similar to CC0, getting at quasi-public domain, where there is a license with no conditions
+- Cannot be argued to violate OSD, appears more permissive that MIT, i.e. no copyright notice required nor required to include license text.
+- Review has focused about issues from a policy perspective: requireing preservation of copyright licenses and text. Without such, users would not know who copyright holder is.
+- One benefit is that it re-uses existing lanuage from existing and understood licenses (basically the ISC License).
+- This might be a thought experiment–is it really going to be used?
+- Essentially the same as the WTFPL license.
+- Should we consider criteria for use when assessing licenses.
+Infrastructure Topics
+New architecture and design is up. Some new content was created, due to re-architecting (e.g. “Membershp” & “Community.”. Please review www-dev/opensource.org (project page for comments at: http://wiki.opensource.org/bin/OSI+Operations/Website+re-Architecture
+Incubator/Project Topics
+Review of Timeline
+- Planning Timeline
+Next Board Meeting
+Face to Face in SF Nov. 9, 10 & 11
+Motions
+Motion (Mike): Approve and post the meeting minutes of September 9th, 2015
+Second (Allison).
+Discussion: Much praise for such fine work
+Vote: 7 Yes; 0 No; 0 Abstain.
+Motion (Deb): Approve Marist as Affiliate
+Second (Simon).
+Discussion:
+Vote: 7 Yes; 0 No; 0 Abstain.
+Motion (Deb): Approve Snowdrift.coop as an Affiliate Member
+Second (Simon).
+Discussion:
+Vote: 7 Yes; 0 No; 0 Abstain.
+Motion (Ricard): Approve Free Public License 1.0.0
+Second (Simon).
+Discussion: See above.
+Vote: 8 Yes; 0 No; 0 Abstain.NOTE: we will have a review done to assess potencial harm to open source community with such a format.
+----- end extracted text -----
