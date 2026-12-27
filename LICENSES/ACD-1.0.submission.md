@@ -450,12 +450,68 @@ rather than an advocacy exercise. Compare the actual texts and effects before tr
 equivalent. The former reference to "all three properties in section 1" came from the older
 Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current submission material.
 
-The fuller set of withdrawal criteria is in `ACD-1.0.review-responses-meta.md` **Q20**.
+Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md)
+**Q20**, in Japanese; that entry holds the full set):
+
+- the Committee says that OSI does not review a dedication in this form, because no rewording would then help;
+- it is shown, and cannot be answered, that §4 does not work as a grant in its own right, because where a
+  surrender has no effect only the covenant in §5 would be left;
+- the Committee says that a licence nobody uses yet is outside its review. The course is then to come back with use to show.
+
 Those are the submitter's advance policies, not a list of OSI eligibility requirements.
 The source and procedural status of an objection matter: distinguish an individual's comment,
 Committee action within its authority or recommendation, and a formal Board decision.
 These are materials for the owner's decision
 and wording, not a first-person sentence to append to a submission.
+
+### E.3 If the review asks for different words
+
+*Added 2026-12-27 (issue 21761). It gathers in English what [`REVISION-PROTOCOL.md`](REVISION-PROTOCOL.md) §3.8 records in Japanese.*
+
+**ACD-1.4 is a frozen text. Is this a "take it or leave it" submission?** No. The text under review does not move,
+because the process does not allow it. A point that needs different words is answered with a new version.
+
+**Why the question matters.** On 2026-09-24 the Board's minutes recorded four licences rejected by the Committee
+without a Board vote, two of them for [*"Poor drafting; argument without revision"*](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L53-L54).
+In 2020 Pamela Chestek, then the Committee's chair, wrote that if a licence is presented as
+[*"take it or leave it,"*](rounds/2020-02-license-discuss-authors-explain-not-proxies-observed.txt#L30-L32) *"the outcome for a newly written license is likely going to be "leave it.""*
+Explanations alone, however good, would put ACD in the same column.
+
+**What happens to a comment.**
+
+1. The reply opens with what will change, or, if nothing will, with what that costs and who bears it.
+2. A defect in the frozen text gets a numbered entry in [`ACD-1.0.errata.md`](ACD-1.0.errata.md), whoever found it.
+3. If words must change, the changes are gathered, 1.4 is withdrawn, and one new version is submitted with a redline.
+   That is the order Chestek gave another submitter on 2026-03-15: [*"withdraw the previous version and resubmit a newer"*](rounds/2026-03-license-review-ai-mit-chestek-withdraw-and-resubmit-observed.txt#L25-L28)
+   one, after waiting for more comments, *"so you can do it cumulatively"*.
+
+**Which requests would change the words.** This was decided before any review, so that it is not decided in an argument.
+
+| If the review asks for | In ACD-1.4 | Recorded course |
+|---|---|---|
+| A shorter text | 5,879 words, 80 clauses | **Change.** Every later text is shorter: 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
+| No separate section on database rights | §7 | **Change.** Already gone from 1.5 on; the right stays in the definition of Covered Rights |
+| A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost: a Dedicator could then put a copy behind a gate |
+| No default that a contribution is dedicated | §2.6 | **Can change**, at a cost: each project would have to collect a statement from each contributor |
+| Less protection for the name | §16.4 | **Can change** back to the shorter form of 1.0, which reopens three recorded errata (E76, E77, E80) |
+| No patent licence for models and outputs | §8.4 | **No change.** It is the main part of the difference claimed in §B.0 item 4. Without it, as we read E.2, there would be no reason left to keep the submission |
+| Patent retaliation, or any termination | §8.2, §10.4 | **No change.** Either would act as a condition on the recipient, and §10.1 has none. The cost falls on the Dedicator |
+| An "or later" clause | none | **No change.** It would give one individual steward a blank cheque over later terms |
+
+For the rows that can change, trial wording goes back with the reply once two people have raised the same point.
+
+**Against us.**
+
+- "The next version" is a promise until it exists. While 1.4 is under review, a reader of the list sees comments and no revised text.
+- That a shorter successor is already drafted invites the question why 1.4 is submitted at all. If a later version is
+  chosen as the target instead, this table has to be redone for its clauses.
+- A new version restarts the wait: the process sets its normal date at 30 days after a revision, and never earlier than 60 days after the first submission.
+- One person answers for ACD, and two of our substantive messages to `license-review` were rejected in moderation
+  (§D step 5). A reply that does not arrive looks like no reply.
+- Chestek wrote in 2023 that review [*"is not for workshopping"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L704-L705) a licence.
+  A long list of things we would change is also evidence that the text was not finished.
+
+These are policies recorded in advance, not commitments made to OSI. The reply itself is the owner's to write (B14).
 
 ---
 
