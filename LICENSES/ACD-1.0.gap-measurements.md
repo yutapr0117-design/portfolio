@@ -692,7 +692,7 @@ David A. Wheeler 氏が「Public Domain」を OSI のライセンスの一覧に
 
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
-| *"The Creative Commons document entitled "Public Domain Dedication" is not a license."*、*"it is not something that gets approved by OSI. We only review open source licenses."* | Lawrence E. Rosen 氏 2003-03-14 | 献呈だけでは審査の対象にならない、という線は 2003 年から在る。ACD が §3 と別に §4 の許諾を持つ理由と同じで、2011 年の同氏の *"OSI could analyze CC0 for its license fallback terms"*（§1.143）へ続く |
+| *"The Creative Commons document entitled "Public Domain Dedication" is not a license."*、*"it is not something that gets approved by OSI. We only review open source licenses."* | Lawrence E. Rosen 氏 2003-03-14 | 献呈だけでは審査の対象にならない、という線は 2003 年から在る。ACD が §3 と別に §4 の許諾を持つ理由と同じで、2011 年の同氏の *"OSI could analyze CC0 for its license fallback terms, but not as a public domain dedication."*（§1.143）へ続く |
 | *"please consider using a regular open source license that contains a disclaimer of warranty. The Public Domain Dedication does not deal with such issues because it is not a license."* | 同 | 無保証を持たないことが献呈の弱点として挙げられた。ACD は §13 と §14 を持つ |
 | *"it isn't a license that conforms with the OSD. As such, OSI has no basis to "approve" it."* | 同 2003-03-16 | 承認の根拠を OSD への適合に置く。ACD は §4 が OSD に照らして読める形をしている |
 | *"in general any sort of property right can be abandoned either with words or with the appropriate actions."* | John Cowan 氏 2003-03-14 | 放棄そのものは可能だという立場。Rick Moen 氏は同じ日に、合衆国法典の 17 編に放棄を許す規定は見当たらないと述べた |
