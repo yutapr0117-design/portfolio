@@ -83,8 +83,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **なぜこう答えるか（2026-12-26 に書き直した・issue 21644）**: 旧い答えの理由は「受諾を要しない一方的な許しに準拠法を課すと、受け手が同意していない条項を主張することになり、受諾が必要だったという議論を招く」の 1 つだけだった。**この理由は自分の本文に返ってくる** —— §13・§14 の免責、§15.1 の読みの規則、§15.4 の英語の正文も、受け手が同意していない条項である。同じ理由なら、それらも置けない。審査者が最初に返せる所なので、答えの理由から外した。代わりに、手元の記録に在ったのにこの答えが引いていなかったものを置いた。
 
-- **理事会の付言**: [Open Logistics License 1.3 の承認の告知](rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt#L326-L326)（`against-2.md` #254・`review-outcomes.md` §1.116）。
-- **同じ向きの文（どちらも委員会の立場として書かれた文ではない —— Smith 氏の通に委員の肩書は無く、委員会へ招く動議は 2025-04-18、Chestek 氏の 2025-02-14 の署名は *"in my personal capacity"*）**: McCoy Smith 氏 2022-04-15 *"current practice is to disfavor licenses with choice of law clauses"*（[原文](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L278-L279)）、Chestek 氏 2025-02-14（[原文](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L27-L33)）。
+- **理事会の付言**: [Open Logistics License 1.3 の承認の告知](rounds/2022-04-license-review-open-logistics-license-observed-15of15.txt#L101-L102)（`against-2.md` #254・`review-outcomes.md` §1.116）。
+- **同じ向きの文（どちらも委員会の立場として書かれた文ではない —— Smith 氏の通に委員の肩書は無く、委員会へ招く動議は 2025-04-18、Chestek 氏の 2025-02-14 の署名は *"in my personal capacity"*）**: McCoy Smith 氏 2022-04-15 *"I think current practice is to disfavor licenses with choice of law clauses"*（[原文](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L278-L279)）、Chestek 氏 2025-02-14（[原文](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L27-L33)）。
 - **承認済みの本文の数え**: 56 本のうち 37 本が準拠法も裁判地も選ばない（[2026-12-09 の写しと数え](rounds/2026-12-09-approved-licences-governing-law-and-forum-spdx-snapshot.txt#L74-L74)）。
 
 **逆側**:
@@ -150,7 +150,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > **An approved licence does the same kind of thing.** GPL-3.0 Section 6 fixes a direction for doubt about one definition: [*"doubtful cases shall be resolved in favor of coverage"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L332). Its Section 17 goes further than Section 15.1 and addresses courts by name: if its disclaimers cannot take effect as written, [*"reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the Program"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L647-L649). These show that a text which speaks to its own construction is not a new device. They do not show that Section 15.1 is well drafted: each covers one point, and Section 15.1 covers every permission in the document.
 >
-> **It does not bind the recipient.** Lawrence Rosen asked in 2003 [*"How can a licensee be bound to interpretive language in a \*mere\* copyright license?"*](rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L32-L33) Section 15.1 lays no duty on the recipient. The party it is turned against is the one that made the grant.
+> **It does not bind the recipient.** Lawrence Rosen asked in 2003 [*"How can a licensee be bound to interpretive language in a \*mere\* copyright license?"*](rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L32-L33) Rosen was writing about the GPL and derivative works, and had just asked, of a copyright license that is to be interpreted under copyright law, [*"why would a court construct anything more than what the statutory or case law requires?"*](rounds/2003-01-license-discuss-derivative-work-rosen-interpretive-observed.txt#L31-L32) Section 15.1 lays no duty on the recipient. The party it is turned against is the one that made the grant. That answers the question about the recipient. The question about the court stays open, as the first paragraph says.
 
 **なぜこう答えるか（2026-12-26 に書き直した）**: 旧い答えは「意図の表明であって、裁判所への指示ではない」とだけ述べ、終わりに、規則が何も足さないという批判には争わない、費用は 1 文だけだ、と書いていた。`review-readings.md` §1.196 は、この答えが Chestek 氏の文（解釈の規則は救いにならない）に直接は当たらないと記録していた。先に認めるのは、規則が語の代わりにならないことである。§8.4 が 1.4 で語の直しを要した事実（`ACD-1.0.gap-measurements.md` §1.136）は同じ文書の実例なので、こちらから出す。GPL-3.0 の 2 つの文は、この種類の文が承認済みの本に在ることだけを示すために引く。
 
@@ -499,7 +499,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > **Where the later texts put it.** ACD-1.5, ACD-1.6 and the ACD-1.7 draft name the right in the definition (Section 1.6) and "extract, re-utilise" in
 > the licence (Section 2.2), with no limit to a substantial part. ACD-1.4 is frozen and keeps the Section.
 
-**なぜこう答えるか（2026-12-26・Claude Duet）**: 冗長な条は、審査で無害とは扱われない。Chestek 氏は、冗長な条は *"can be construed as a positive duty"* になりうると書き（`against.md` #206 (A)）、Atkinson 氏は 2025-12-30 に、言い直しの節は [*"could also be interpreted as limiting permissions"*](rounds/2025-12-license-review-barrersoftware-observed.txt#L175-L177) と書いた。旧い答えは一人称で重複を認めるだけで、(1) 後の 3 つの本文がこの節を持たないこと、(2) 効果の差としては数えていないこと、(3) 指令の 7 条 5 項の行為が §7.2 の語に無いことを、どれも言っていなかった。問われる前に言う。
+**なぜこう答えるか（2026-12-26・Claude Duet）**: 冗長な条は、審査で無害とは扱われない。Chestek 氏は、冗長な条は *"can be construed as a positive duty"* になりうると書き（`against.md` #206 (A)）、Atkinson 氏は 2025-12-30 に、BarrerSoftware License の教育利用と政府利用の節について、既に与えた許しの言い直しに見えるが [*"could also be interpreted as limiting permissions in these fields of use"*](rounds/2025-12-license-review-barrersoftware-observed.txt#L175-L177) と書いた。旧い答えは一人称で重複を認めるだけで、(1) 後の 3 つの本文がこの節を持たないこと、(2) 効果の差としては数えていないこと、(3) 指令の 7 条 5 項の行為が §7.2 の語に無いことを、どれも言っていなかった。問われる前に言う。
 
 **根拠**: 指令の 7 条 1 項・5 項は[写し](rounds/2026-11-16-eu-database-directive-snapshot.txt#L17-L24)（取得の道具を通した抜粋で、byte の写しではない）。5 項が覆うのは、データベースの通常の利用と衝突するか、作り手の正当な利益を不当に害する場合である。141 本の数は [`gap-census.md`](ACD-1.0.gap-census.md) の補助の節、効果の差に数えない判断は `gap-measurements.md` §1.134 と `against.md` #283、1.5 で消えた語は errata E105。
 
@@ -555,7 +555,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. ACD-1.6 (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because that version still excludes all liability for ordinary negligence other than for death or personal injury.
 
-**なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L62-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、残る責任を名指す書き方を法域ごとのライセンスの理由に挙げる。§14.1 と ACD-1.6 の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**ACD-1.6 と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
+**なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"the clause isn't effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L61-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、こうした国ごとの違いが、残る責任を名指す法域ごとのライセンスの求めが OSI に来る理由だと書く（その書き方を勧めた文ではない）。§14.1 と ACD-1.6 の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**ACD-1.6 と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
 
 ### Q31. 最初の適用者は日本に居る。日本法の下でも、許しは働くのか
 
@@ -666,7 +666,13 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > apart. McCoy Smith compared the two:
 > ["Most cosmetic, some potentially
 > substantive"](rounds/2023-12-license-discuss-mulan-psl-approved-vs-steward-text-observed.txt#L104).
-> Section 16.4 does not allow the Steward to do that under one number.
+> In February 2025 Minghui Zhou, the licence's maintainer and author, wrote that it ["was not changed at
+> all after it was approved by the
+> OSI"](rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt#L53).
+> Pamela Chestek, signing as chair of the Licensing Committee, replied that the OSI website appeared not to
+> have the last version, and that the confusion arose because the licence ["changed several times during the
+> approval process"](rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt#L36-L37).
+> Section 16.4 does not allow two texts under one number, apart from a draft identified as such.
 >
 > **It has a cost, and part of it falls on the Committee.** A defect found after approval stays in the
 > approved text. It can be recorded in the public errata, but ACD corrects it only by a new version, though

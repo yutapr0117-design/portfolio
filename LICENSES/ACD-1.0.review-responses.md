@@ -269,7 +269,9 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
 > Commons asked for the same treatment of CC0, ["requesting that the OSI evaluate the public license
 > fallback section"](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7); the FAQ
-> gives the patent clause, not that request, as the most serious concern.
+> gives the patent clause, not that request, as the most serious concern. The request did not end in
+> approval: the same FAQ says that the Committee "was unable to reach consensus that it should be
+> approved, and Creative Commons eventually withdrew the application".
 
 **なぜこう答えるか**: この問いに負けると、ほかの答えは読まれない。答えは「両方であり、許諾は許諾の語で書いてある」の 1 つに絞り、OSI が自分で書いた 2 つの文（2020 年の委員会の推薦と、いまの FAQ）を先に出す。「dedication は各国法で効かないことがある」は**正しい指摘**なので否定しない。独立して書くことと、法域で有効な許諾が成立することは別で、§4 だけを評価するという読みも、その効力を先に保証しない。
 
@@ -330,7 +332,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > Mulan PSL v2. Its Section 4 permits distribution
 > ["whether in source or executable forms"](rounds/2019-12-license-review-mulan-psl-v2-chinese-prevails-observed.txt#L482)
 > and does not ask for source. The same member
-> [commented on that text clause by clause](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt)
+> [commented on parts of that text (two definitions and Sections 2 and 5, not Section 4)](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt)
 > in January 2020 without raising this, and the Board approved it the next month. Silence is not agreement,
 > though none of the 27 messages of that review raises the point, and he may class Mulan with the BSD licences, which he
 > sets aside because they speak of redistribution and not of the licensed work itself; it would then answer
@@ -514,7 +516,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > 4,896 from the title, so the version we intend to submit is also longer than the one
 > posted. A Committee member has written of another submission, at 3,888 words, that it was
 > [*"excessively wordy and proscriptive"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L37)
-> and so, among other faults, not a good candidate for approval.
+> and that, since these qualities mean no one but its submitter will ever use it, it
+> [*"does not seem to be a good candidate for approval"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L39).
 >
 > Length is a real cost: a long text is read less carefully, and every extra sentence is
 > a place for an inconsistency to hide. It is no defence to say that the text
@@ -563,8 +566,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > offered as a reason a new licence is needed ([`submission.md`](ACD-1.0.submission.md) §B.0); a broad
 > permission such as 0BSD's may already cover training as to copyright.
 >
-> **What speaks against keeping it.** Committee members have questioned clauses of this kind. Pamela
-> Chestek asked another submitter in 2025, about a clause on personal data,
+> **What speaks against keeping it.** Clauses of this kind have been questioned on `license-review`. Pamela
+> Chestek, in a message signed *"in my personal capacity"*, asked another submitter in March 2025, about a clause on personal data,
 > [*"Aren't you just"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L33)
 > [*"stating what would be true whether you say it or not?"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L34),
 > and wrote of model output that it is
@@ -577,7 +580,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > the reason, since each had other problems, and Josh Berkus wrote in 2025 of
 > [*"an entirely unnecessary clause"*](rounds/2025-02-license-review-modelgo-berkus-unnecessary-not-osd-violation-observed.txt#L30)
 > (one requiring compliance with the law) that OSI advises strongly against that kind but had not held
-> it to be an OSD violation.
+> it to be an OSD violation. On the same day Pamela Chestek, in a message signed *"in my personal
+> capacity"*, wrote to the same submitter about that clause that OSI is
+> [*"not likely to approve a license that has this particular use"*](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L23)
+> [*"restriction"*](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L24).
 >
 > **What the later versions did.** Section 6 of ACD-1.4 is about 400 words. ACD-1.5, and ACD-1.6
 > after it, put the permission inside the licence itself (Section 2.2: *"any Computational Use of the
@@ -704,7 +710,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **In our reading, code under ACD-1.4 can go into a program under GPL-2.0 or GPL-3.0. The FSF, which
 > decides what its own list says, has not been asked, and no lawyer has checked this.**
 >
-> Brian Behlendorf gave the test on `license-discuss` in 2003: the licences that fit are
+> Brian Behlendorf described the test on `license-discuss` in 2003 as a personal understanding, under the words
+> [*"All IMHO, and IANAL"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L20): the licences that fit are
 > [*"those whose terms and requirements are a"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L56)
 > [*"subset of those of the GPL"*](rounds/2003-03-license-discuss-afl-gpl-behlendorf-trademark-reminder-not-restriction-observed.txt#L57).
 > ACD-1.4 asks nothing of a recipient (Sections 10.1 and 10.2), so the set to compare is empty. Two
@@ -739,7 +746,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 **2026-12-26 に書いた（issue 21619）**: 旧い短答は ACD-1.0 の §4.5 を引き、「妨げる条件は見当たらない」で止まっていた。1.4 の §4.5 には 1.0 に無い末文（Dedicator である素材に §5 が禁じることを課せない）が在り、自分の素材を自分の GPL のプログラムに入れる人には、旧い答えが足りない。
 **根拠**: 両立は審査で実際に問われてきた。BSD-2-Clause-Patent は、特許の許諾を明示しながら GPL-2.0 と両立する寛容型が要ることを提出の理由にして承認された（[提出の文](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L595)・`against-2.md` #235）。ACD が埋めると言う隙もその隣に在るので、両立しなければ隙の主張も弱くなる。GPL-3.0 の本文は、2007-06-29 に `license-discuss` へ提出された写しに当てた（5 条と 7 条は、別に持つ GPL-3.0 の配布物と空白を除いて一致した）。
-**逆側**: (1) 両立を判断するのは FSF だ、というのがリストでの見方で、John Cowan 氏は BSD-2-Clause-Patent の審査で、両立が目的のライセンスなら OSI が承認の前に FSF に尋ねるのが筋だと書いた（[*"the FSF is considered the judge of that"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L675)）。Carlo Piana 氏は翌日に、FSF の判断も意見の 1 つで確立した事実ではないと返している（[*"FSF's is an opinion rather"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L681)）。ACD は両立を目的に掲げないが、我々は尋ねていない。FSF の一覧は、通知を外せる 0BSD を GPL と両立すると書く一方で、自分の作品には勧めないとも書いていて、ACD も同じ性質を持つ（`against-2.md` #328）。(2) Behlendorf 氏の試験は 2003 年の 1 人の言い方で、本人が法律家でないと断っている。(3) Dedicator の側の割れを自分から見せる。見せずに「両立する」とだけ言うと、§4.5 の末文を読んだ人に、答えが本文と合わないと指される。(4) ACD-1.5 以後の本文も、同じ約束を 5.1 と 4.3 の末文に持つので、版を替えてもこの割れは残る。
+**逆側**: (1) John Cowan 氏は BSD-2-Clause-Patent の審査で、両立を判断するのは FSF だと見られている（最後に判断するのは本物の裁判官だ、と同じ文の括弧で断っている）ので、両立が目的のライセンスなら OSI が承認の前に FSF に尋ねるのが筋だと書いた（[*"the FSF is considered the judge of that"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L675)）。Carlo Piana 氏は翌日に、FSF の判断も意見の 1 つで確立した事実ではないと返している（[*"FSF's is an opinion rather"*](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L681)）。ACD は両立を目的に掲げないが、我々は尋ねていない。FSF の一覧は、通知を外せる 0BSD を GPL と両立すると書く一方で、自分の作品には勧めないとも書いていて、ACD も同じ性質を持つ（`against-2.md` #328）。(2) Behlendorf 氏の試験は 2003 年の 1 人の言い方で、本人が法律家でないと断っている。(3) Dedicator の側の割れを自分から見せる。見せずに「両立する」とだけ言うと、§4.5 の末文を読んだ人に、答えが本文と合わないと指される。(4) ACD-1.5 以後の本文も、同じ約束を 5.1 と 4.3 の末文に持つので、版を替えてもこの割れは残る。
 
 ---
 
