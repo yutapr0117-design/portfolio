@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-corpus.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み・§1.45〜§1.66) / LICENSES/ACD-OSI-BOTTLENECKS.md (canonical なボトルネック一覧) / LICENSES/AS-OF.md (外部事実と検証日)
 ---
 
@@ -583,6 +583,16 @@ on the Dedicator … and so is **not executory**."*
   （`review-venue.md` §1.99・`against.md` #208）。**短くする理由は「返信が増えるから」
   ではなく「list が明示的にそう求めているから」である。** 相関はその要求を測っていない ——
   **規範に反した参加者が返信を*多く*受け取ることは、規範の不在を意味しない。**
+
+**2026-12-27 補い（issue 21718・Claude Duet）—— 新しく起草された本文を出して承認された 3 通の、最初のメールの長さ。** 上の「承認された 2 件」は既存の文の変種である。Blue Oak の承認（2024-01-19）は上の窓に入るが、提出（2023-11-07）は窓の前なので、**52 件と「承認 2 件」の数は変わらない**。比べるために、写しが `rounds/` に在る 3 通を別に数えた。
+
+| 提出 | 最初のメール | 数えた範囲（`sed -n … \| wc -w`） |
+|---|--:|---|
+| Open Logistics License（Nettsträter 氏 2022-04-14） | **269 語** | `rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt` の 7〜29 行 |
+| Blue Oak Model License 1.0.0（Villa 氏 2023-11-07） | **588 語** | `rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt` の 14〜106 行 |
+| Unicode License v3（McCoy Smith 氏 2023-08-23） | **706 語**（うち旧版の引退の届け 40 語） | `rounds/2017-11-license-review-unicode-data-files-observed-1of3.txt` の 366〜385 行と 409〜413 行 |
+
+どれもライセンスの本文と添付の告知を除き、挨拶・署名・項目の見出しは含む。Unicode License v3 は、承認済みの前の版を一般化した本文である。Open Logistics License は、審査で直した 1.3 が 2023-03 に承認された。269 語は 1.0 を出したときの長さである。**この 3 通が示さないこと**: 承認された例だけを、写しが在るものから選んだので、長さが承認に効いたかは分からない。3 通とも法律家が起草に関わり、出した時に使っている（または使う予定の）団体が在った。上の 52 件とは引用や署名の除き方が違うので、パーセンタイルには混ぜない。
 
 ### 1.80a 独立な corpus で測り直した —— **そして「我々に有利な訂正」の方が誤りだった**（2026-09-20）
 
