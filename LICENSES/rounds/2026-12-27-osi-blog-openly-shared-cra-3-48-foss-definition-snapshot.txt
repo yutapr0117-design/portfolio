@@ -1,0 +1,28 @@
+Source: https://opensource.org/?p=24496
+        https://prighter.com/resources/laws/cyber-resilience-act/articles/article-3
+Law: OSI blog article and Regulation (EU) 2024/2847
+Articles: OSI blog, Article 3(48) (2 sections below; 10 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-27 06:28:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: c91f666d5e18a83ce6416471744d3ad4e3ee0ab4462487b37ed4f05be4b2ccf5 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.2, 4.3, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== OSI blog "Openly Shared" (Simon Phipps, 2024-04-26) =====
+"The definition of “open source” in the most recent version (article 2(48)) of the Cyber Resilience Act (CRA)"
+"The addition of “openly shared” was a considered and intentional addition by the co-legislators"
+"For historical reasons, it is not a requirement either of the OSD or of the FSF's Free Software Definition (FSD)"
+"and the most popular open source licenses do not require it."
+"Notably, the GPL does not insist that source code be made public"
+"– only that those receiving the binaries must be able to request the corresponding source code"
+"and enjoy it however they wish (including making it public)."
+"For most Open Source projects and their uses, the CRA’s extra requirement will make no difference."
+(Note) Canonical address https://opensource.org/blog/openly-shared, reported by the tool; the page names Simon Phipps as author and gives no role, and shows a last modification on 2024-12-13. Lines three to seven are consecutive in the page, as the tool returned them. The article cites article 2(48) of the text it had; in the adopted Regulation the definition is Article 3(48). The tool reported that the page has no statement that it is, or is not, a position of the Board.
+
+===== Regulation (EU) 2024/2847 Article 3(48) (free and open-source software) =====
+"software the source code of which is openly shared and which is made available under a free and open-source licence"
+"which provides for all rights to make it freely accessible, usable, modifiable and redistributable"
+(Note) Consecutive. From prighter.com, which is not an official publisher; EUR-Lex returned the page without the text of the Regulation. The short official phrase "openly shared" is in the copy of 2026-12-01, and Kyle Mitchell quotes the same words from the draft of January 2024 (writing.kemitchell.com).
