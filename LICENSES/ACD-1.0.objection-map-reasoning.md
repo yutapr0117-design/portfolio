@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -234,3 +234,23 @@ So the part of ACD that a revision cannot give up is narrower than "everything a
 **Converse, at the same weight.** (1) Smith's answer leans to the wider reading, and he did not say that a buyer's patents are outside. A reviewer who takes his sentence as a statement of practice can say that the 1.7 draft departs from it. (2) Making the point express is what exposes it: BSD-2-Clause-Patent says nothing about a buyer, and it was approved. The gain is that a recipient learns the limit from the text instead of from a dispute. (3) The recipient bears the cost. After a merger the surviving company may hold a patent that reads on the Work, and the 1.7 draft gives no licence under it (`ACD-1.7.known-limits.md` Section 2 item 24). (4) Neither man was deciding on ACD, and in 2017 Smith wrote as a submitter.
 
 **This entry does not establish** that Apache-2.0 reaches a buyer's patents, that keeping them out would stop an approval, or that it would not.
+
+### O108
+
+*(Written 2026-12-28 for this row, issue 21766. The Japanese record of the message is `ACD-1.0.review-readings-6.md` §1.463.)* **This objection is aimed at the kind of text ACD is, so we start with what is true of it.** Creative Commons withdrew CC0 on 2012-02-24. The next day Clark C. Evans wrote that OSI and the FSF could back [*"a single dedication /w"*](rounds/2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt#L50-L50) fallback licence, preferably one [*"prepared by legal professionals"*](rounds/2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt#L49-L49). Tzeng answered on 2012-02-27 that a different dedication adds to proliferation, and that Tzeng would argue against it [*"unless you can get CC and the FSF to adopt"*](rounds/2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt#L29-L29) it.
+
+| What the thread asked of a new dedication | ACD-1.4 |
+|---|---|
+| Adoption by Creative Commons and the FSF (Tzeng) | **No.** Neither has adopted it, and we have no record that either has looked at it |
+| Drafting with legal support (Evans; Simon Phipps, then an OSI director: [*"thinks it through with support from legal"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L396-L396) professionals) | **No.** No lawyer has reviewed it (B1) |
+| Patents covered as well as copyright (Evans: [*"covers not just copyright but also patent"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L429-L429)) | **Yes.** §8.1 for the Work and §8.4 for models and outputs, with no condition and no retaliation clause (§8.2) |
+| [*"short and plainly written"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L428-L428) (Evans) | **No.** It has 16 sections and is longer than CC0 |
+| One text for [*"data, documentation and code"*](rounds/2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt#L25-L25) (what Tzeng liked about CC0 and hoped CC-BY could become) | **Yes.** §1.3 defines the Work to include source code, object code, documentation, data and metadata |
+
+**What has changed since 2012.** Tzeng's reason was that CC0 *"exists and is being used in practice"* and that CC and the FSF already stood behind it. For software that no longer holds in three places. (1) CC0 never came back to OSI. The committee's report of 2012-03-07 read [*"Recommend disapprove, due to clause 4a"*](rounds/2012-03-07-osi-board-minutes-cc0-outcome-observed.txt#L6-L6), the clause that withholds patents. (2) The FSF's entry for CC0, read on 2026-11-16 through a tool that may not give the exact words, says [*"For works of software it is not recommended"*](rounds/2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt#L30-L30) and gives the missing patent grant as the reason. (3) Fedora announced in 2022 that CC0 [*"would no longer be allowed for code"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L41-L41). In each of the three the ground was patents, and that is where ACD-1.4 departs from CC0 on purpose. It is also not a fallback in Tzeng's sense: §4.4 grants the licence *"independently of Section 3, and not as a fallback for it"*. We do not lean on that difference, because a reader may fairly call both texts a dedication with a licence attached.
+
+**Converse, at the same weight.** (1) The need was larger in 2012 than it is now. OSI has since approved the Unlicense, which is itself a dedication with permissions written beside it, and MIT-0 and 0BSD, which impose no condition. A reviewer can say that the gap left by CC0 has been filled three times. None of the three mentions patents, and whether that silence matters enough for another text is B10, which we have not settled. (2) The Unlicense does not help us as a precedent. During that review Josh Berkus set it apart because it [*"is already in wide use, as opposed to proposed but new"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L77-L78) licences, and wrote that acceptance was being considered [*"on the basis that more than"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L31-L33) one attorney had no objections and none had objected. ACD is on the wrong side of both. (3) Someone on the deciding side was wary of the same thing earlier that month. Karl Fogel, who reported for the License Committee, told the Board on 2012-02-01 about other new permissive licences from Evans: [*"I don’t want to encourage license proliferation"*](rounds/2026-12-23-osi-board-minutes-2012-02-01-snapshot.txt#L76-L76). (4) The FSF asking for care with CC0 is not the FSF asking for ACD.
+
+**What we do not claim.** Tzeng wrote as a participant, not for the committee, and adoption by CC or the FSF is not something OSI's process asks for. That makes the message an opinion a reviewer may share, not a rule ACD fails.
+
+**This entry does not establish** that OSI would accept the patent difference as reason enough, that CC or the FSF would refuse ACD, or that Tzeng would hold the same view today.

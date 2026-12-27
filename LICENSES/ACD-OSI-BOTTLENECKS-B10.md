@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -234,6 +234,12 @@ Chestek 氏（委員長・2024-05-01・OSI の Discourse・Apple のサンプル
 ### 2026-12-24 —— OSI は 2021 年に、慣れたライセンスが新しい状況に合わないことがあると書き、特別目的のライセンスを承認した（`ACD-1.0.review-readings-14.md` §1.599・採掘・両側）
 
 当時の委員長の Chestek 氏の名で出た告知（2021-02-25）は [*"The OSI has seen that the familiar Open Source licenses are not always well-suited for these new situations. But license stewards have stepped up, submitting several new licenses for more expansive uses."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L18-L18) と書き、結びに [*"ultimately approving some new special purpose licenses"*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L18-L18) と書いた。B10 の問い（新しいライセンスを承認するだけの gap が在るか）に、OSI 自身が「在りうる」と答えた例である。**逆側（同じ重さ）**: 承認の後に書かれた説明である。CAL は版を重ねて承認され、CERN は組織の steward で、告知の時点で使う project が在った。ACD にはどちらも無い（B1・B2）。「新しい状況」を言えば承認される、という前例ではない。同じ記事は [*"The CAL and CERN OHL licenses are special-purpose, and the OSI does not recommend their use outside the fields for which they were designed."*](rounds/2026-12-23-osi-blog-2021-02-25-four-new-open-source-licenses-snapshot.txt#L26-L26) とも書く —— 承認と推奨は別である。
+
+### 2026-12-28 —— CC0 が取り下げられた 3 日後に、「CC0 とは別の献呈を足すのは増殖だ。CC と FSF も採るのでなければ反対する」と書かれた（Tzeng 氏 2012・`review-readings-6.md` §1.463・不利な側）
+
+**この節の中で、ACD の型に最も正面から当たる文である。** Nigel Tzeng 氏は 2012-02-27 に [*"your suggestion that the OSI back a completely different PD dedication with license fallback means adding to the license proliferation problem.  I'd argue against it unless you can get CC and the FSF to adopt it as well since CC0 exists and is being used in practice."*](rounds/2012-02-license-review-cc0-withdrawal-tzeng-new-pd-dedication-proliferation-observed.txt#L27-L30) と書いた。ACD は CC0 とは別の、許諾を併せ持つ献呈で、CC も FSF も採っていない。同じ月の理事会の議事録でも、委員会の担当の Fogel 氏が、Evans 氏の別の許容型の提出について [*"I don’t want to encourage license proliferation"*](rounds/2026-12-23-osi-board-minutes-2012-02-01-snapshot.txt#L76-L76) と報告している。
+
+**答えられる部分**: 前提の「CC0 が在る」は、ソフトウェアについては 2012 年より弱い。CC0 は特許を留保する条（4a）のために OSI の一覧に無く、FSF の一覧はソフトウェアには勧めないと書き（2026-11-16 に道具を通して読んだ）、Fedora は 2022 年にコードへの使用を認めないと告げた。3 つとも理由は特許で、ACD-1.4 の 8.1 と 8.4 はそこを許諾する。**答えにならない部分**: 必要の大きさも 2012 年より小さい —— Unlicense・MIT-0・0BSD が承認されている。Unlicense は献呈と許諾を並べた形の前例だが、Berkus 氏は [*"already in wide use, as opposed to proposed but new"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L77-L77) と、新しい提出と分けて書いた。**establish しないこと**: 特許の差が、承認するに足る差だと見られること。CC と FSF の採用が OSI の要件であること（要件ではない。氏は参加者で、決める側ではない）。英語の答えの全文は [反論の地図の理由の冊 O108](ACD-1.0.objection-map-reasoning.md#o108)。
 
 ### 2026-09-20 追記 —— gap の 1 本目に、**決着した裁判例が付いた**
 
