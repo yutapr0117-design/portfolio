@@ -669,7 +669,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 - **限りを本文に入れることには反対も在った。** Brian Behlendorf 氏は ECL の審査で、誰の特許を集めたかという細部を [*"unnecessarily pushing"*](rounds/2007-04-license-discuss-ecl-1-0-behlendorf-employers-observed.txt#L43-L43) していると書き、個人を寄与者にする運用を勧めた（2007-04-30）。限りが無いこと自体は欠陥とは限らない。ただし ECL-2.0 は承認された。
 - **ACD だけの広さではない所も在る。** Apache-2.0 も、許諾する者を動いた機関と同じ支配の下の組織の全部と定めるので、部門をまたぐ点は同じである。違いは、Apache-2.0 が届く請求を自分の寄与が必ず侵害するものに絞ることと、§8.4 がモデルと出力へ伸びることである。
 - **特許を別の法人が持つ場合は扱いが変わる。** 大学の特許を技術移転の会社が持つなら、その会社は適用した者ではない。1.4 が届くのは、大学が *controlled* の定義（§8.5）に当たる請求だけである。
-- 米国の 2 つの条は、道具が返した短い片で読んだ。規則（37 CFR part 404）は頁の本文が返らず、読めていない。日本の大学と国立研究開発法人の規則は調べていない。
+- 米国の 2 つの条は、道具が返した短い片で読んだ（2026-12-27 に別の読み手が同じ頁で確かめ、字は合った。209 条の (a) は独占の許諾だけの条件だが、(f) は *any license* なので、独占でない許諾にも掛かる）。規則（37 CFR part 404）は頁の本文が返らず、読めていない。日本の大学と国立研究開発法人の規則は調べていない。
 
 ### §9 MACHINE-GENERATED MATERIAL
 
@@ -897,44 +897,7 @@ OpenMDW-1.1 の審査で、著作権侵害の主張を終了の引き金にす�
 
 **逆側**: Chestek 氏の問いは別のライセンスの、許諾の条が既に範囲を定めている文についてのもので、ACD の §15.1（広い読みが勝つ）のような解釈の規則と並んだ場面ではない。ACD がこの文を要するのは §15.1 を持つからで、§15.1 を持たないライセンスに同じ理由は立たない —— 問いは「§15.1 が無ければ要らない文ではないか」へ移りうる。
 
-**Q. 自分の声や写真、日記を ACD-1.4 で出した人が亡くなった後、遺族は、その利用や、それで学習したモデルの利用を止められるか。（2026-12-27 追加・issue 21664）**
-
-> **English (ACD-1.4):**
->
-> **In some countries, perhaps yes, and the licence does not claim otherwise.** The copyright, database
-> and patent licences do not end when the Dedicator dies. The open part is the law on a person's name,
-> voice and likeness.
->
-> While alive, the Dedicator is held by a promise. Section 5.2(d) covers "a right of privacy, publicity,
-> or personality held by the Dedicator", and says that it is "a covenant about the Dedicator's own conduct
-> and not a grant". After the death, two groups need different answers.
->
-> 1. *Those who take the Dedicator's own right.* Section 5.3 extends the promise to the persons Section 2.8
->    names, heirs included, "to the fullest extent the law permits". California, for example, calls the
->    rights in a dead person's voice and likeness "property rights, freely transferable or descendible"
->    (Civil Code 3344.1(b)). They need a voice or likeness with commercial value at, or because of, the
->    death. They belong to the persons the Dedicator transferred them to, and otherwise to the family, and they
->    also cover some digital replicas. Whether a
->    right that the statute gives "after the death" is one taken from the Dedicator is not settled.
-> 2. *Those whose say comes from the statute itself.* In Germany, distributing or publicly
->    showing a person's picture needs the consent of the relatives for ten years after that person's death (KunstUrhG, section 22, third
->    sentence). Nothing in ACD-1.4 gives that consent. Section 5.2(d) says that "rights of this kind held by any
->    other person are untouched", and Section 11.4 grants no permission "under any right held by a person
->    other than the Dedicator".
->
-> An heir could be told that Section 5.1's second sentence, which Section 5.3 also extends to heirs, covers
-> "any claim or cause of action", the heir's own included. We do not rely on that reading, because Section 5.2(d)
-> speaks to this kind of right directly. Section 12.4 does not help either: it names those who enforce Moral
-> Rights, which are the rights of an author and not of the person pictured.
->
-> **So treat ACD-1.4 as a licence for the material, and not as a release from the person in it.** Someone who
-> publishes their own voice, picture or diary, and wants it used after their death, should also leave a
-> written consent and speak to the family. For source code the question hardly arises. A licence that says
-> nothing about these rights leaves the same question open.
-
-**なぜこう答えるか**: §12.4 の問いは人格権（著作者の権利）だけを扱い、写っている人・話している人の権利の死後には、どの冊も答えていなかった。前文が「学習されるための著作物」と言い、§1.3 が音声や映像まで Work に入れるので、音声の素材を持つ審査者は先にここを訊きうる。**法の字**: 独 KunstUrhG 22 条 3 文 *"Nach dem Tode des Abgebildeten bedarf es bis zum Ablaufe von 10 Jahren der Einwilligung der Angehörigen des Abgebildeten."*（4 文が Angehörige を配偶者・パートナーと子、どちらも無ければ親と定める・[gesetze-im-internet.de](https://www.gesetze-im-internet.de/kunsturhg/__22.html)）。加州民法 3344.1 条 (a)(2)・(b)〜(d)（[FindLaw の掲載・2026-01-01 時点と表示](https://codes.findlaw.com/ca/civil-code/civ-sect-3344-1/)）。どちらも 2026-12-27 に、要約の道具を通して読んだ。byte の写しは置いていない。依る前に公式の本文を読む。**次に出す候補の 1.7 草案では、届かないことが語から読める**: 草案の §2.5(d) は *"a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* に限り、草案の §7.2(a) は相続人を *"as to what they acquire from the Dedicator"* だけで縛る。1.4 の §5.1 の広い読みに頼っていた受け手には、狭くなる。
-
-**逆側**: 審査者は、受け手に別の同意が要るなら OSD 7（追加のライセンスを要しない）に触れると言いうる。同意を求めるのは人についての法で、このライセンスの条件ではない、が答えだが、学習用の素材を名指して売り込む文書が黙っていれば弱く見える。独の 22 条は肖像の条で、声と日記は別の法（一般的人格権）の問いになり、確かめていない。生前の同意が死後も続くか、日本の扱い、加州の (a)(2) の例外も読んでいない。法律家は見ていない。
+（「声や写真を出した人の死後」の問いは、人格権の死後の問いの次 —— [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) の §12.4 の問いの下に在る）
 
 **§12 MORAL RIGHTS 以降の問い（§12 の人格権、AI 生成物の地位、§6.1 の明示の許しが規範を育てるか、§13 / §14 の非対称、本文を同梱しない受領者への免責の実効性、許諾と終了の射程、条件を果たせない頒布形態）は 2026-12-02 に [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) へ無改変で移した**（この file が行数の予算 900 を越えたため）。
 
