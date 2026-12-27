@@ -47,14 +47,14 @@ decide what is worth translating, and gives you the commands to check the claims
   is granted worldwide, and licenses the Dedicator's patents (§8). Absence of recipient conditions
   (§10.1) does not establish OSD compliance: grant scope and legal effect still
   require assessment. Sections 4.1–4.3 provide broad permissions.
-- **The gap it claims, in one sentence.** **No OSI-approved instrument grants all three of these
+- **The gap it claims.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence reaching models and outputs whose feature comes from the Work** (§8.4); (ii) **no condition on you as a recipient** (§10.1); and (iii) **no way for the
   Dedicator to end that patent licence under the Dedication** (§8.2).
   **Naming the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in
   what an unrestricted permission may already reach, so it is not one of the three.**
 - **Measured over 149 texts.** Of the **141 licences
   SPDX marks OSI-approved, exactly three impose no condition on the licensee**
-  (**0BSD, MIT-0 and the Unlicense**), and **none says** *patent*. Seven extend a patent grant beyond the work itself (four) or keep it to the work with looser limits (three); **all seven carry a condition**. Eight more, only on OSI's page, change nothing (five read through a tool)
+  (**0BSD, MIT-0 and the Unlicense**), and **none says** *patent*. Four grant patents beyond the work, three on the work with looser limits; **all seven carry a condition**. Eight more, only on OSI's page, change nothing (five read through a tool)
   ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.97, §1.133).
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
   Software without restriction"* may well reach these rights. §6.1, §7 and §9 state expressly what a broad permission may already
