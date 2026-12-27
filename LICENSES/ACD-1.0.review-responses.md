@@ -456,7 +456,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **English (ACD-1.4):**
 > "In April 2017 the OSI Board noted a plan to make a list of
 > [*"controversies that would lead the Board to decline to approve if unresolved on the list"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L190).
-> It named three: patent language, asymmetric terms and extensibility of terms. These are
+> It named three: patent language, asymmetric terms and extensibility of terms, and left
+> the list open (*"Others?"*). These are
 > notes of a meeting, not a rule, and we do not know whether the list was made. They are
 > still fair questions to put to ACD-1.4.
 >
