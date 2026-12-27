@@ -752,6 +752,25 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > ACD-1.6, which is not to be submitted. The permissions already given under an unapproved version do not
 > change. In ACD-1.4 the Dedicator cannot withdraw them (Section 2.2).
 >
+> **This repository applies ACD-1.6. So why ask for ACD-1.4?** The question is fair, and a form of it once
+> ended a submission. On 2005-09-12 the Board rejected the Open-Realty License, and the motion gave one
+> reason: ["the inconsistency between the license we have and the one the author is apparently using
+> now"](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L80). Russell Nelson's committee report
+> of that week put it as ["a lack of clarity of which license"](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L594)
+> should be approved, the one submitted or one ["revised but not
+> submitted"](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L595).
+>
+> *Where ACD-1.4 differs:* nobody has to guess which text is meant. Each version has its own number and
+> identifier, each is frozen under a published SHA-256, and a later text never takes the place of an earlier
+> one at the same address. *Where it does not differ:* if ACD-1.4 were submitted today, its steward would be
+> using another text, with other words and, in places, another effect. ACD-1.6 is not offered in its place:
+> it was decided before its gate was read that a later version would be submitted instead, and it did not
+> pass the gate either ([`REVIEWERS.md`](REVIEWERS.md), "Which text you are looking at"). That explains why
+> ACD-1.6 is not submitted. It does not explain why ACD-1.4 should be approved while its own steward uses
+> something else. The plan is to remove the mismatch, not to defend it: the root [`LICENSE`](../LICENSE) is
+> to name the version submitted from the day that version is fixed. No approval request has been sent. If
+> one were sent while the two differ, this objection would apply to it.
+>
 > **A correction after approval is a new text.** Under Section 16.4 of ACD-1.4 the Steward may publish a
 > new version only under a number and an identifier that no earlier text has borne. It starts unapproved
 > and needs its own review. In November 2021 Pamela Chestek wrote on `license-discuss`, of the GPL's "or
@@ -784,10 +803,14 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 **2026-12-25 訂正（この問いと英文）**: (1) 問いが「1.0 が承認された場合、1.1 はどう扱うのか」のままだった。1.0 は `license-review` に出さない版で、出す版は 1.4 である（`REVIEWERS.md`・`submission.md` §A の *Text* の行。本申請は 1.7 か 1.8 の想定・議題 136）。(2) 前の版の側（出さなかった版が承認の外に残ること）を答えていなかった。(3) *"I would expect a successor version to go through this list again"* は我々の見込みとして書かれていたが、OSI の手順の頁と決める側の発言が根拠を持つので、それを引いた。(4) AI の書いた一人称を外した（議題 30）。
 
+**2026-12-28 追加（「自分で使っていない版をなぜ出すのか」・issue 21764）**: 出す版 1.4 と適用中の版 1.6 が違うことは入口に書いてあるのに、それを審査する側がどう扱うかは、英語のどこも述べていなかった。議事録の字は [§1.607](ACD-1.0.review-readings-14.md) が 2026-12-24 に読んでいたが、反映先は「問いに答えること」の段（`REVISION-PROTOCOL.md` §3.8）だけで、いまの ACD の形にいちばん近い点 —— 出した字と、作者が使っている字の不一致 —— には当てていなかった。答えは、当たる所（steward が別の字を使っている）と当たらない所（どの字を出したかは番号と SHA-256 で決まる）を分け、当たる所は弁護しない。
+
 **ほかの根拠**: 承認済みの版が後の版で消えるわけではないことは、Rosen 氏 2005-08-15 が自分のライセンスについて [*"Those earlier versions are still OSI approved"*](rounds/2005-08-license-discuss-de-recommendation-rosen-earlier-versions-still-approved-observed.txt#L37-L38) と書いた。
 
 **逆側**:
 
+- **Open-Realty の却下は、不一致だけの前例ではない。** 同じ議事録の見出しの行は [*"not reusable, author was advised but has not replied"*](rounds/2026-12-24-osi-board-minutes-2005-09-12-snapshot.txt#L79) で、再利用できないことと返事の無いことも並ぶ。2005 年の、いまとは違う手順の下の 1 件で、いまの手順の頁に「提出者が使っている字と同じであること」という要件は無い。作者が使っていた字と、議事録の言う 6 月 6 日のメールは手元に無く、字がどれだけ違ったかは確かめていない。
+- **この答えは「なぜ 1.4 なのか」を自分から開く。** 提出の日にルートの `LICENSE` が出す版を名指していなければ、答えの最後の文がそのまま不利な事実になる。それでも書くのは、審査者が `LICENSE` を開けば 1 分で分かることだからである。
 - **いまの利用者は承認の外に置かれる。** 使っているのはこのリポジトリだけで、ACD-1.6 を適用している。出す版を承認の後に適用し直すまで、承認された版の利用は 0 件になる（B2）。適用し直しても、寄稿者が前の版で出した分は、その人が新しい版を適用しなければ前の版のままである（FAQ A13）。
 - **Chestek 氏の 2021-11-11 の通は、GPL の *or later* についての個人のアドレスからの返事で、委員会の決定ではない。**
 - **実質でない直しには、OSI が同じ版のまま応じた記録も在る。** Q38 の 2 通（2013・2015）である。上の Fontana 氏の文は個人の見解と断っていて、同じ会話の Villa 氏は *"roughly right"* とし、標準の本文の無い BSD・MIT の系統を例外に挙げた。「一字でも直せば必ず再審査」と言い切る根拠ではない。
