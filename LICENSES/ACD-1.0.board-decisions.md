@@ -111,7 +111,7 @@ believe us"* であり、**その姿勢は「OSD に違反すると判断され�
 §1.75 は「我々に当たりうる否決理由の束は**起草の粗さ・解釈問題**だけ」と記録した。
 **その束が否決になるには、OSD 違反を経由しなければならない**ことになる。
 
-**⚠ そして有利 (2) は、同じ議事録の 2 か月後に潰される。**
+**⚠ そして有利 (2) は、7 か月後の議事録に潰される。**
 2026-02-20、理事会は Project Tick GPL をこう否決している:
 
 > *"rejects the Project Tick GPL because **ambiguities in drafting make it impossible to determine
