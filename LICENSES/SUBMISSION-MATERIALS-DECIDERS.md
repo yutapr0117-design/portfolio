@@ -67,4 +67,4 @@ canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理�
 | データ保護は法に任せ、条件にしない | §11.4 | 1.7 草案 §6.4 *"This Dedication grants no permission under data protection law or under a right of privacy, publicity, or personality."* と、§6.5 *"Section 6 imposes no condition upon You"* | **逐語を替える。** 1.4 の *a limit of the Dedication's reach* の文は 1.7 に無い。中身は 2 つの条に分かれて残る | §2.5(d) は、献呈者自身のプライバシーなどの請求を主張しない約束を置く（1.4 では §5.2(d)）。「全部を法に任せる」とは書けない |
 | 切り離しは承認済みの型 | §15.2 | 1.7 草案 §9.2 *"it is treated as severed there only"* と *"Reformation narrows Your permissions only as that jurisdiction requires."* | **強くなる。** 改めが受け手の許しを狭める幅を、条が自分で限る | §9.2 の *"where lawful"* は、縮減を認めない法域では改めずに切り離す読みを開く。against #25 の問いに答える語だが、その法域でどう読まれるかは未確認 |
 
-**この表が establish しないこと。** 1.7 の本文が固まったこと（門の固定は PR 21656 で、まだ main に無い）。1.7 の語で審査者が納得すること。替える日には、逐語を確定した本文にもう 1 度当て、訂正の印が付いた項は印ごと書き直す。
+**この表が establish しないこと。** 1.7 の本文が最後の読みを通ったこと（門の固定は 2026-12-27 に main へ入り、読みは 2027-01-03。通らなければ本文は直る・`ACD-1.7-GATE.md`）。1.7 の語で審査者が納得すること。替える日には、逐語を確定した本文にもう 1 度当て、訂正の印が付いた項は印ごと書き直す。
