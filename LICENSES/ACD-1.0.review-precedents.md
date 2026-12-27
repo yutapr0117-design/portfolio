@@ -845,7 +845,7 @@ DiBona 氏 [*"I don't think that any new licenses should be approved unless they
 *"Clearly an open source license."*（Nelson 氏）、fallback と免責の条を
 *"a competently written and valid permissive licence"* と呼んだ Moen 氏である。
 Fontana 氏の最初の問いも *"I'm not suggesting that CC0 does not meet the OSI definition"* から始まる。
-Fogel 氏は撤回のあと [*"I too thought it was basically an open and shut case"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L528-L528) と振り返り、
+Fogel 氏は撤回のあと [*"I too thought it was basically an open and shut case"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L528-L528) と振り返り（同じ文は [*"but the more I saw of some of the legal points being made"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L528-L529) … [*"the less comfortable I was with the odd patent"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L530) *position* と続く。支持が弱まった過程を述べる文である）、
 [*"the discussion has *not* revealed with certainty that CC0 is not approvable."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L543-L544)（Fogel 氏は 4(a) がどの程度問題かを調べるよう求めていた。「承認不能と確定していない」という時点の発言を承認勧告には算入できない） と書いた。
 Phipps 氏は *"I would rather see CC0 as it stands now approved so that OSI's list includes a public domain dedication."* と述べている。
 
@@ -882,7 +882,7 @@ Evans 氏 *"a CC00 or CIP0 public domain dedication that additionally includes p
 
 - **票は −1 が多い。** 13 対 8 で、委員会の報告は *"Recommend disapprove"* だった。Phipps 氏の *"a majority view supporting CC0"* と Tzeng 氏の *"the list was in favor of approval"* は、この集計と一致しない。「リストは賛成だった」とは書けない。
 - **ACD の形そのものへの反対が記録にある。** Nelson 氏 *"A patent license is antithetical to a public domain declaration."*、[*"Am pretty sure that tying a patent license to a public domain declaration is not a good solution."*](rounds/2012-01-to-04-license-review-cc0-cited-observed-2of2.txt#L157-L158)（`against.md` #288）。Fogel 氏も *"It gets messy really quickly :-)."* と述べた。
-- **構造が争点にならなかったのは、特許が先に当たったからかもしれない。** Ingo 氏も *"didn't try hard to find more problems"* と断っている。特許の除外を除いた CC0 を審査した人はいない。Scott 氏は放棄の部分を *"statement of forbearance"* と呼び、それだけでは足りないと読む。ACD では §3 ではなく §4 がこれに答える。
+- **構造が争点にならなかったのは、特許が先に当たったからかもしれない。** Ingo 氏も *"didn't try hard to find more problems"* と断っている（続きは [*"But it seems likely that this is the only"*](rounds/2012-03-license-review-cc0-straw-poll-observed-1of2.txt#L157) *problem* で、同氏の見立ては「ほかには無さそう」である）。特許の除外を除いた CC0 を審査した人はいない。Scott 氏は放棄の部分を *"statement of forbearance"* と呼び、それだけでは足りないと読む。ACD では §3 ではなく §4 がこれに答える。
 - **求められた形は短かった。** Evans 氏は *"a 10-15 line "MIT" style copyright *and* patent public domain dedication"* を求め、CC0 すら *"simply too long"* と書いた。ACD はそれより長い（B3）。
 - **法律家の支えが前提とされていた。** Phipps 氏 *"this will only happen if someone who does write licenses thinks it through with support from legal professionals and then submits it for approval."* ACD にはそれが無い（B1）。
 - **Fontana 氏の回想は本人の推測である。** *"I suspect"* であり *"I have not reviewed the thread"* と断っている。同じ回想は、CC0 の承認が OSI の見解と *"inconsistent"* だったとも述べる。
