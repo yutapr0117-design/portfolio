@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -150,6 +150,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 ### 2026-11-15 —— 2001 年には「新しさが無くても OSD に合えば退けられない」と書かれていた（`review-readings-3.md` §1.301）
 
 当時の理事 Russell Nelson 氏 2001-08-05 *"Some of the licenses ARE innovative, and it's not clear that we can reject the ones which aren't so innovative given that they comply with the open source definition."*、事務局長 Lawrence Rosen 氏 2001-09-26 *"OSI approves licenses if and only if the license is consistent with the provisions of the published Open Source Definition."*。同じ年に Rosen 氏は、審査の優先度として差・使用・起草の質・必要性の説明の明確さ・共同体の関心を挙げた（2001-01-19・本人の提案）。**逆側**: これは今の基準ではない。2008 年の委員長（上の Nelson 氏の同じ人）は *"more Open Source licenses are not a good thing"* と書き、委員会は後に差を問うようになった。古い基準を有利に引くなら、それが今の基準でないことを同じ文で言う —— 現役の委員の Pamela Chestek 氏は 2019-07 に *"I disagree with your framing that every license must be approved unless we can point to a specific rule broken."* と書き、Richard Fontana 氏は 2026-08-28 にその由来を、新奇な条項を持つライセンスは OSD の特定の条に反すると名指せない限り承認を強いられる、という起草者の主張への対応だと説明した（`reviewer-positions.md` の「一般的な規則の移り変わり」・`board-decisions.md` §2h）。2001 年の記録が示すのは、差の問いが承認の可否ではなく優先度として始まった、という経過だけである。
+
+同じ Nelson 氏は翌年の 2002-10-03、冗長だと見た提出者に [*"I'd really, really like you to consider using an existing license."*](rounds/2002-10-license-discuss-enetwizard-nelson-redundant-observed.txt#L45-L45) と求めたうえで、[*"If, in the end, against best advice, you want your own license approved, you'll get it."*](rounds/2002-10-license-discuss-enetwizard-nelson-redundant-observed.txt#L46-L47) と書き、10-07 には [*"Is not having your name on the license sufficient reason for us to approve a redundant license?"*](rounds/2002-10-license-discuss-moral-rights-nelson-volunteers-observed.txt#L37-L39) と問うた（`review-readings-6.md` §1.452・2026-12-27 に運んだ）。**不利な側**: ACD が答えるべき問いは「自分の名の付いた本文が欲しいからではないか」で、答えは名ではなく、既存のどの本文でも受け手が得られない物（§8.4・§10.1・§8.2 の組）でなければならない。**逆側**: 「求めるなら得られる」は 2002 年の 1 人の理事の見込みで、2025-07-18 の理事会の議事録は、重複していて使われていない提出を「承認されない」状態に留める道を述べている（`board-decisions.md` §2）。有利な前例としては引けない。
 
 ### 2026-11-15 —— 承認できる提出を、増殖を理由に保留した実例（OVPL・2005・`review-readings-4.md` §1.350・portfolio-50）
 

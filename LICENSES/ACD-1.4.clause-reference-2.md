@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -46,7 +46,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 
 ## §12. MORAL RIGHTS
 
-人格権。法域差が最も大きく、放棄（§12.1）と、不行使の約束と同意（§12.2）を並べる。§12.2 は *"for every jurisdiction, whether or not Section 12.1 has effect there"* に与えられ、放棄が効かない法域でだけ働く二段構えではない（1.0〜1.3 の §12.2 はその二段構えで、1.4 の T101 が引き金を外した・2026-11-29 訂正）。特許の §8 が許諾と約束（§8.6）を並べるのと同じく、放棄と約束・同意を並べる（§12.5 は放棄・約束・同意を 3 つと数える）。対象は §1.2（1.0 の §1.6）の定義で、1.4 草案は *"now or in future"* を足し、後の法が与える人格的な権利も §12 の外に落ちないようにした（E50）。1.3 からは人格権だけを持つ者も Dedicator に入る（§1.4・E35）。不行使の約束がどこまで・誰に対して効くかについて助言は得ておらず、`QUESTIONS-FOR-COUNSEL.md` 問 3 で**未解決のまま**である。
+人格権。法域差が最も大きく、放棄（§12.1）と、不行使の約束と同意（§12.2）を並べる。§12.2 は *"for every jurisdiction, whether or not Section 12.1 has effect there"* に与えられ、放棄が効かない法域でだけ働く二段構えではない（1.0〜1.3 の §12.2 はその二段構えで、1.4 の T101 が引き金を外した・2026-11-29 訂正）。特許の §8 が許諾と約束（§8.6）を並べるのと同じく、放棄と約束・同意を並べる（§12.5 は放棄・約束・同意を 3 つと数える）。対象は §1.2（1.0 の §1.6）の定義で、1.4 草案は *"now or in future"* を足し、後の法が与える人格的な権利も §12 の外に落ちないようにした（E50）。1.3 からは人格権だけを持つ者も Dedicator に入る（§1.4・E35）。不行使の約束がどこまで・誰に対して効くかについて助言は得ておらず、`QUESTIONS-FOR-COUNSEL.md` 問 3 で**未解決のまま**である。 **米国の審査者には要らない条に見えうる**: Pamela Chestek 氏 2020-03-01 [*"There is no legally cognizable moral right in software in the US."*](rounds/2020-03-license-discuss-author-attachment-chestek-moral-right-observed.txt#L24-L24)（`review-readings-2.md` §1.252）。答えは 2 つで、人格権を持つ法域の作者と受け手のために要ること、Work はソフトウェアに限らない（§1.3）ので米国でも視覚芸術の作品には法が在ること。**逆側**: その米国の法（17 U.S.C. §106A）の放棄は署名した書面を求めるので、§12.1 の通知だけでは足りない（`against.md` #152）。
 
 | 条 | 定めること | なぜ必要か / 無いとどうなるか |
 |---|---|---|
