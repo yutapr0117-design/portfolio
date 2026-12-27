@@ -220,6 +220,8 @@ License**"*・逐語は `rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-
 
 **2026-11-16 に足した —— 同じ審査の逆側（`review-readings-2.md` §1.260・portfolio-2f）。** 上の読みは、元委員長の Chestek 氏の「perpetual と irrevocable の語を入れればよい」を、ACD が既に満たす有利な面として取った。同じ審査で、その時の委員長の Josh Berkus 氏 2025-08-15 は *"I think it's a bit redundant for the reasons Pam gives"*、*"As far as I know, nobody has ever tried to do this; even with the various relicensings of database software, nobody has tried to claw back the old versions."* と書いた —— 撤回不能の明記そのものを「少し冗長」とし、撤回の実例は無いと言う。ACD の本文は撤回不能を §2.2・§3.1・§4.1・§8.1 の語と §10.4 で述べるので、審査者が撤回不能を新しさや長さの理由として聞けば、この読みが向く。**この通でも、撤回不能の明記を退けたとまでは読めない**: Berkus 氏の通の主な批判は MIT-I の別の義務（公の置き場から外してはならない）に向いている。ただし、これも委員会が取り下げた理由を確定する資料ではない。ACD は撤回不能を売りとして出さない、という上の段の方針と整合する。
 
+**2026-12-27 に足した（issue 21709）。** 上の「本文が既に満たしている」は、*perpetual* を持つ 1.0〜1.5 の本文について言える。適用中の 1.6 と次の候補の 1.7 草案は *irrevocable* を残し、*perpetual* を各権利の存続期間の語へ替えた（議題 89）。いまの委員長の Smith 氏は、2025-09-22 に別の提出の同じ削除を *"there's no explanation as to why"* と問うている。答えと逆側は `SUBMISSION-MATERIALS-DEVICES.md` の末の節に在る。
+
 ---
 
 ## 1.48 0BSD に条件を足した提出 —— Modified 0BSD (Maintenance-Required)（2026-03・12 通・却下）
