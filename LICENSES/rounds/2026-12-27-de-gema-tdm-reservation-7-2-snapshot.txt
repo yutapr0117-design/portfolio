@@ -1,0 +1,23 @@
+Source: https://www.gema.de/documents/d/guest/tdm-vorbehaltserklaerung-2023-12-pdf
+        https://www.gema.de/documents/d/guest/gema_berechtigungsvertrag_muster-pdf
+Law: GEMA Berechtigungsvertrag (Fassung 2026) und Rechtevorbehaltserklärung TDM (19.12.2023)
+Articles: § 7, Rechtevorbehaltserklärung (2 sections below; 5 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-27 06:59:30 UTC by 採掘 94cc3c, from the PDF at the Source, extracted locally with PDFKit (macOS).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: ddc0f47071e373477e1629409eba4449f1ab31170270fc8b37c9d72ac2f6bd19 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 2.5, 3.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== GEMA-Berechtigungsvertrag § 7 (Vervielfältigungs- und Verbreitungsrecht) =====
+"[2] Die Rechteübertragung nach Abs. 1 umfasst auch die Befugnis, Nutzungsvorbehalte gemäß § 44b Abs. 3 UrhG gegen Vervielfältigungen von rechtmäßig zugänglichen Werken für das Text und Data Mining zu erklären."
+（注）約款は Fassung 2026（Stand 07.05.2026）の見本。取得元と PDF は `2026-12-26-de-gema-berechtigungsvertrag-2026-17-27-snapshot.txt` と同じ。1 項と 3 項からは入れていない。
+===== GEMA Rechtevorbehaltserklärung (Website Text- und Datamining) =====
+"Die GEMA hat sich die Befugnis zur Erklärung des Nutzungsvorbehalts für ihre Mitglieder in der Vergangenheit übertragen lassen."
+"In diesem Zusammenhang möchten wir Sie darauf hinweisen, dass die GEMA den Vorbehalt nach § 44b Abs. 3 UrhG für Nutzungen der von der GEMA vertretenen Werke öffentlich auf ihrer Webseite bereits nach Inkrafttreten der Vorschrift erklärt hat. Der Vorbehalt umfasst dabei auch Nutzungen außerhalb von Deutschland nach den im Ausland bestehenden Rechtsordnungen."
+"Außerdem weisen wir darauf hin, dass Lizenznehmer/-innen, die Werke des von der GEMA vertretenen Repertoires öffentlich zugänglich machen, dazu verpflichtet sind, den Nutzungsvorbehalt im Rahmen der Zugänglichmachung in maschinenlesbarer Form in einer Weise zu erklären, dass Dritte die lizenzierten Werke nicht unter § 44b UrhG vergütungsfrei nutzen können."
+"Kraft vorstehenden Rechtevorbehalts sind die ausschließlichen Rechte unserer Mitglieder wiederhergestellt und Dritte folglich nicht berechtigt, unser Repertoire für TDM- und KI-basierte Nutzungen ohne Zustimmung zu verwenden oder Dritten zugänglich zu machen."
+（注）2 頁の文書（"PDF: 19/12/23"）の 2 頁目の一部。残り（背景の説明と、DSM 指令 4 条・UrhG 44b 条の写し）は入れていない。団体の文書であって法令ではない。
+（注）行末のハイフンで切れた語はつないだ。PDF は web-fetch が保存した bytes から macOS の PDFKit で取り出した。
