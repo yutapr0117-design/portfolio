@@ -235,7 +235,7 @@ minutes2015051413	8	1	S	2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.
 minutes20150610	8	3	W	§1.610
 minutes20150708	6	4	W	§1.610
 minutes20150909	24	8	S	2026-12-23-osi-board-minutes-2015-09-09-snapshot.txt
-minutes20151014-2,minutes20151014	20	6	W	§1.610
+minutes20151014-2,minutes20151014	20	6	S	2026-12-26-osi-board-minutes-2015-10-14-snapshot.txt
 minutes20151209	4	3	W	§1.610
 minutes2015fallf2f	31	9	W	§1.610
 minutes20160113	7	3	S	2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt
