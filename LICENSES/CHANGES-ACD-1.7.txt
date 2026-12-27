@@ -252,8 +252,8 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        case only where an act that Section 2.3 describes would infringe it as
        that Section states (Section 5.6 can be read to leave out, as to the
        Dedicator's other material, a claim that the Dedicator may enforce but
-       has never owned or controlled), and protects anyone who obtains,
-       directly or indirectly, a thing made by an act that Section 2.3
+       that is not a Patent Claim (item 1.7-7)), and protects anyone who
+       obtains, directly or indirectly, a thing made by an act that Section 2.3
        describes, in respect of that thing. Paragraph (d) forbids assisting
        someone else to assert a claim of any kind it covers, where ACD-1.4 said
        so only of a right of privacy, publicity, or personality held by the
