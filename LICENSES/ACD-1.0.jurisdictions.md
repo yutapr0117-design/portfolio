@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (逐条リファレンス) / LICENSES/ACD-1.0.review-responses-clauses.md (§31 に日本法の論点)
 ---
 
@@ -480,6 +480,8 @@ levy, or royalty** arising from any use of the Work."*
 製造物責任指令 2024/2853 の第 2 条 2 項は、**商業活動の外**で開発または供給される FOSS を外す。第 4 条 (7) の市場での提供は、商業活動の過程での有償・無償の双方を含むので、無償の Dedicator というだけでは除外を結論できない。**時期も別の要件**: 第 2 条 1 項の対象は、2026-05-07 の訂正文 2026/90364 により（同じ AI の読み・我々は訂正文を読んでいない）、2026-12-08 の後（12 月 9 日以降）に市場へ投入または使用を開始した製品である。第 21 条は、それより前の製品への旧指令 85/374/EEC の適用を残す。発効したことと、どの製品に新制度が適用されるかを混同しない。
 
 **ACD への帰結の限界**: 新指令に基づく事業者の責任が適用されるとき、第 15 条は被害者に対してその責任を契約等で制限・排除させない。しかし会社が ACD を当てるだけで、対象製品・時期・責任主体などの要件がすべて満たされるとも、無償だからすべて外れるとも断定しない。各国の実装と具体的な提供形態は未確認であり、別の責任法が適用されないという意味でもない。**逆側（2026-11-16 の記録・無改変で残す）**: ACD のデータや文書の部分が指令の「ソフトウェア」に当たるかは、指令から決まらない。2026-11-16 の非 EUR-Lex の写し（`rounds/2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt`）は当時の記録として残し、別の AI が読んだと書く原典・訂正文・取得限界は `rounds/2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt` に置く。
+
+**2026-12-27 補い（Claude Duet・issue 21678）—— 上の段に無かった 2 つ**: 指令の片を EUR-Lex の頁から取り直した（[写し](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt)・第 12 条と第 15 条だけは別の公開元。EUR-Lex の頁が途中で切れたため）。第 4 条 (7) は [*"whether in return for payment or free of charge"*](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L22) で、上の段の読みと合う。(1) **組み込んだ製造者**: 前文 15 は、商業活動の外で出された FOSS を製造者が製品に組み込んだとき、その製造者に責任を負わせることができ、ソフトウェアの作者には負わせられないと言う。上の「無償だからすべて外れるとも断定しない」は変わらず、外れたときに誰が負うかがこれで分かる。(2) **求償**: 第 12 条 2 項は、ソフトウェアの作者が零細か小規模の企業で、かつ組み込んだ製造者が契約で放棄を約したときに限り、製造者からの求償を断つ。§2.3 は受け入れを求めないので、§14.1 がこの契約に当たると頼るべきではなく、放棄を Work を渡す条件にすれば §5.2(b) に触れる。審査者向けの答えは [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) の「EU の製造物責任」の問い。国内法化の文は未読である。
 
 **ACD-1.4 §13.3 と EU サイバーレジリエンス法（CRA）—— 本文が保守を約束しないことと法定義務を分ける（2026-12-01・別の AI（ChatGPT）が EUR-Lex の検索索引で読んだと書くもので、我々は原文に当てていない）**: [規則 (EU) 2024/2847](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32024R2847) の 2 条は、機器・ネットワークへの接続を含むデジタル要素付き製品の市場提供を扱い、3 条 (22) は商業活動の過程での供給を、有料・無料の両方について定義する。したがって「無償の Dedicator」だけでは適用外と判断できない。FOSS にはソースコードの公開と自由な許諾の両方が要る（3 条 (48)）。[欧州委員会の FOSS 説明](https://digital-strategy.ec.europa.eu/en/policies/cra-open-source) は、非商業の供給、自己の責任下にない FOSS へのコード寄与、メーカーとしての市場投入を区別する。
 

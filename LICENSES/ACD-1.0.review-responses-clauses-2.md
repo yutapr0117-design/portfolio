@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -274,6 +274,60 @@ Dedicator・許諾の来歴を示せなくなる費用は残る。同じ文書�
 支える事実を写しから示しにくくなることを既に認めている。§16.2 は識別子・タグ・名称による言及のいずれも伝わらない場合の来歴を
 補わない。免責が効かないという特定のリスクは Dedicator にあるが、通知を失う選択の費用全体が
 Dedicator だけに掛かるわけではない。両方を開示し、受領者の不利益が無いという OSD 適合の根拠にしない。
+
+**Q. EU の製造物責任の法は、契約で責任を外すことを許さない。§14 は何を外しているのか。欠陥のある ACD の部品で人が傷ついたら、誰が責任を負うのか。（2026-12-27 追加・issue 21678）**
+
+問いの元は 2 つ在る。Mike Milinkovich 氏は 2023-02-23 に `license-discuss` で、EU のこの指令の改正が、オープンソースの共同体に責任を負わせうると書いた。McCoy Smith 氏は 2022-12-11 に、多くのライセンスの免責は地域の法が許す分だけ効くと書いた（どちらも言い換え・`ACD-1.0.review-readings-11.md` の 8）。改正された指令 (EU) 2024/2853 は、2026-12-09 から市場に出る製品に当たる。
+
+> **English (ACD-1.4):**
+>
+> **Section 14 does not exclude that liability, and does not say that it does.** Article 15 of
+> Directive (EU) 2024/2853 says that liability under it is not to be, "in relation to the injured
+> person, limited or excluded by a contractual provision". No licence can change that. Section 14.1
+> excludes liability only "TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW", and Section 14.2 limits
+> what cannot be excluded only "to the greatest extent that law permits". For this liability, towards
+> an injured person, that extent is nothing.
+>
+> **Who is liable is decided by the Directive, not by ACD.**
+>
+> - *Someone who releases free and open-source software outside a commercial activity* is not covered:
+>   Article 2(2) says that the Directive "does not apply" to such software. Recital 14 adds that
+>   putting it on an open repository is not, in general, making it available on the market.
+> - *A manufacturer that builds such software into a product it sells* can be liable for harm the
+>   software causes. Recital 15 says so, and says that the maker of the software is not.
+> - *A business that releases software in the course of a commercial activity* can be covered even if
+>   it charges nothing: Article 4(7) counts supply "in return for payment or free of charge". Applying
+>   ACD-1.4 does not take it out.
+>
+> A recipient's permissions do not depend on any of this. A manufacturer that uses the Work should
+> plan on carrying this liability itself; Section 13.1 gives it no warranty to rely on.
+>
+> **Three points where we have no complete answer.**
+>
+> 1. *The exclusion is for software whose source is openly shared.* ACD-1.4 does not require source, and
+>    it can be applied to data and to model weights. A release without source, or one that is not
+>    software, may fall outside the words of Article 2(2). Recital 13 says that information is not a
+>    product; where a dataset or a set of weights falls is not something we can say.
+> 2. *A small company needs more than Section 14.* Under Article 12(2), a manufacturer that built in the
+>    software has no claim to recover from a software maker that is a micro or small enterprise, if it
+>    has "contractually agreed" to waive that claim. ACD-1.4 needs no acceptance (Section 2.3), so we
+>    would not count on Section 14.1 as that agreement. The Dedicator can ask a manufacturer for one, but
+>    cannot make it a condition of getting or using the Work: Section 5.2(b) promises not to impose
+>    obligations of that kind. Whether an agreement freely made on the side is "imposed" is not settled
+>    by the text; we read it as not.
+> 3. *The list at the head of Section 14.1 is shorter than the Directive's.* It names death and personal
+>    injury. Article 6(1) also covers damage to property and the loss of data, with exceptions such as
+>    those used only for professional purposes. For those, the reader has to rely on "TO THE FULLEST
+>    EXTENT PERMITTED" and on Section 14.2. The 1.7 draft says it in one line: its limit does not reach
+>    "any other liability that the law does not permit to be limited" (Section 8.2(b)).
+>
+> No lawyer has checked this. We read the English text of the Directive in extracts, and none of the
+> national laws that carry it out.
+
+**なぜこう答えるか**: 「法の許す限り」と書いてあるから大丈夫、で止めると、この法の下で許される限度が被害者に対しては 0 だという帰結を言わないことになる。先に 0 だと言い、次に誰が負うかを言う。多くの読み手（部品として組み込む会社の法務）が知りたいのは後者で、前文 15 が答えを持つ。
+**根拠**: 指令の片は [写し](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt)（第 15 条は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L47)、前文 15 は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L68)、第 12 条 2 項 (b) は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L43)）。適用の日は、第 2 条 1 項の元の字が *"after 9 December 2026"* で、2026-05-07 の訂正文が *"after 8 December 2026"* に替えた（訂正文は別の AI が読んだもので、我々は読んでいない・[2026-11-30 の写し](rounds/2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt)）。
+**逆側**: (1) 3 つの弱い所を自分から並べるので、§14 は前より弱く見える。(2) 2 は設計から来る費用である。受け入れを求めない形（§2.3）と、脇に義務を置かない約束（§5.2(b)）が、小さな会社が法の用意した守りを取りにくくしている。署名を取る形のライセンスなら、この費用は小さい。(3) 指令は加盟国の法を通して働く。国内の文は 1 つも読んでいない（ドイツの法は 2026-10-22 付けで BGBl. 2026 I Nr. 321 と、[弁護士の解説](https://www.anwalt.de/rechtstipps/neues-produkthaftungsgesetz-was-ab-dem-9-dezember-2026-gilt-289684.html)が書く）。(4) 前文は条ではなく、裁判所を縛る字ではない。(5) 指令の外の責任（各国の不法行為の法など）は、ここでは答えていない。
+**合否**: (1) 「被害者に対しては何も制限しない」を先に言っているか。(2) 「無償なら外れる」と書いていないか。(3) 国内の法を読んだように書いていないか。(4) 出す版を替える日に、条番号（§2.3・§5.2(b)・§13.1・§14.1・§14.2）を当て直したか —— 1.7 草案では 8.1・8.2 と 5.1。
 
 **Q. 許諾の射程と、終了トリガーの射程が食い違っていないか。複数の権利を許諾しておいて、
 そのうち一部の権利についてだけ効果が生じるのはなぜか。**
