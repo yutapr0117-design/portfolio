@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-14.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-28
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-13.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -170,7 +170,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと**: 版を重ねたことが審査で問われないこと。ACD の特許の文が「論争」に数えられること、または数えられないこと。2017 年の箇条が、いまの理事会の見方であること。
 
-**反映**: B10 に、2017 年春の対面の CC0 の 2 行（公有の位置づけは多くの法域で定まっていない・特許の許諾を明示で除くことが論争になった）と ACD-1.4 の §4・§8 の対応を、逆側（同じ回が、list で解けなければ承認を控える論点の 1 つ目に特許の文を挙げた・ACD の §8.4 は新しい形の特許の文・CC0 の 2 行は誰の発言か書かれていない）と同じ行で → ドシエ（入口の主張を変えるなら合議） / 議題 136 の逆側（出す版を 1.7 か 1.8 にする計画）に「改訂の回」の経緯（採られなかった・ただし候補として書かれた）→ 統合 / B14 と REVISION-PROTOCOL に、答えない提出の出口（2023-05）→ ドシエ / 議事録の行の固定の一覧と、物差しの直し（77% が偽の未読）→ 機械層（議題 155）/ 本文: なし。
+**反映**: B10 に、2017 年春の対面の CC0 の 2 行（公有の位置づけは多くの法域で定まっていない・特許の許諾を明示で除くことが論争になった）と ACD-1.4 の §4・§8 の対応を、逆側（同じ回が、list で解けなければ承認を控える論点の 1 つ目に特許の文を挙げた・ACD の §8.4 は新しい形の特許の文・CC0 の 2 行は誰の発言か書かれていない）と同じ行で → ドシエ（入口の主張を変えるなら合議） / 議題 136 の逆側（出す版を 1.7 か 1.8 にする計画）に「改訂の回」の経緯（採られなかった・ただし候補として書かれた）→ 統合 / B14 と REVISION-PROTOCOL に、答えない提出の出口（2023-05）→ ドシエ / 議事録の行の固定の一覧と、物差しの直し（77% が偽の未読）→ 機械層（議題 155）/ 本文: なし。**2026-12-28（issue 21741）**: (4) の 3 つの論点（特許の文・非対称の条・条の拡張可能性）を、想定問答 `ACD-1.0.review-responses.md` §3 の末の英語の答えで ACD-1.4 の条に当てた。
 
 読んだ議事録（写し）:
 - `rounds/2026-12-23-osi-board-minutes-2017-01-11-snapshot.txt`
