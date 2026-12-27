@@ -1,0 +1,79 @@
+Source: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202402853
+        https://streamlex.eu/articles/pld-en-art-12/
+        https://streamlex.eu/articles/pld-en-art-15/
+Law: Directive (EU) 2024/2853 (product liability)
+Articles: Article 2, Article 4(7), Article 6(1), Article 12, Article 15, recital 13, recital 14, recital 15, recital 54 (9 sections below; 53 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-05 03:39:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 12399639c09866bd2f9ef270051c09b090166269ea7a42073eb5a0b41a9d8303 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 5.2, 13.1, 14.1, 14.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Directive (EU) 2024/2853 Article 2 (Scope) — EUR-Lex =====
+(1) "1. This Directive shall apply to products placed on the market or put into service after 9 December 2026."
+(2) "2. This Directive does not apply to free and open-source software that is developed or supplied outside"
+(2) "the course of a commercial activity."
+（注）2 条 1 項の日付は、2026-05-07 の訂正文 2026/90364 で "after 8 December 2026" に替わったと、2026-11-30 の写しが記録する。この取得で返った文は訂正前の字だった。
+===== Directive (EU) 2024/2853 Article 4(7) (making available on the market) — EUR-Lex =====
+(7) "‘making available on the market’ means any supply of a product for distribution, consumption or use on the Union market"
+(7) "in the course of a commercial activity, whether in return for payment or free of charge;"
+===== Directive (EU) 2024/2853 Article 6(1) (Damage) — EUR-Lex =====
+(1) "1. The right to compensation pursuant to Article 5 shall apply in respect of only the following types of damage:"
+(a) "death or personal injury, including medically recognised damage to psychological health;"
+(b) "damage to, or destruction of, any property, except:"
+(b)(i) "the defective product itself;"
+(b)(ii) "a product damaged by a defective component that is integrated into, or inter-connected with, that product"
+(b)(ii) "by the manufacturer of that product or within that manufacturer’s control;"
+(b)(iii) "property used exclusively for professional purposes;"
+(c) "destruction or corruption of data that are not used for professional purposes."
+===== Directive (EU) 2024/2853 Article 12 (Liability of multiple economic operators) — streamlex.eu =====
+(1) "Without prejudice to national law concerning rights of contribution or recourse, Member States shall ensure that"
+(1) "where two or more economic operators are liable for the same damage pursuant to this Directive, they can"
+(1) "be held liable jointly and severally."
+(2) "A manufacturer that integrates software as a component in a product shall not have a right of recourse against"
+(2) "the manufacturer of a defective software component that causes damage where:"
+(2)(a) "the manufacturer of the defective software component was, at the time of the placing on the market"
+(2)(a) "of that software component, a microenterprise or a small enterprise, meaning an enterprise that, when assessed"
+(2)(a) "together with all of its partner enterprises as defined in Article 3(2) of the Annex to Commission Recommendation"
+(2)(a) "2003/361/EC and linked enterprises as defined in Article 3(3) of that Annex, if any, is a microenterprise as defined"
+(2)(a) "in Article 2(3) of that Annex or a small enterprise as defined in Article 2(2) of that Annex; and"
+(2)(b) "the manufacturer that integrated the defective software component in the product contractually agreed"
+(2)(b) "with the manufacturer of the defective software component to waive that right."
+===== Directive (EU) 2024/2853 Article 15 (Exclusion or limitation of liability) — streamlex.eu =====
+"Member States shall ensure that the liability of an economic operator pursuant to this Directive is not, in relation"
+"to the injured person, limited or excluded by a contractual provision or by national law."
+===== Directive (EU) 2024/2853 recital 13 — EUR-Lex =====
+(13) "Information is not, however, to be considered a product"
+===== Directive (EU) 2024/2853 recital 14 — EUR-Lex =====
+(14) "Free and open-source software, whereby the source code is openly shared and users can freely access, use,"
+(14) "modify and redistribute the software or modified versions thereof, can contribute to research and innovation"
+(14) "on the market. Such software is subject to licences that allow anyone the freedom to run, copy, distribute,"
+(14) "study, change and improve the software. In order not to hamper innovation or research, this Directive should"
+(14) "not apply to free and open-source software developed or supplied outside the course of a commercial activity,"
+(14) "since products so developed or supplied are by definition not placed on the market. Developing or contributing"
+(14) "to such software should not be understood as making it available on the market. Providing such software on"
+(14) "open repositories should not be considered as making it available on the market, unless that occurs in the"
+(14) "course of a commercial activity. In principle, the supply of free and open-source software by non-profit"
+(14) "organisations should not be considered as taking place in a business-related context, unless such supply"
+(14) "occurs in the course of a commercial activity. However, where software is supplied in exchange for a price,"
+(14) "or for personal data used other than exclusively for improving the security, compatibility or interoperability"
+(14) "of the software, and is therefore supplied in the course of a commercial activity, this Directive should apply."
+===== Directive (EU) 2024/2853 recital 15 — EUR-Lex =====
+(15) "Where free and open-source software supplied outside the course of a commercial activity is subsequently"
+(15) "integrated by a manufacturer as a component into a product in the course of a commercial activity and is thereby placed"
+(15) "on the market, it should be possible to hold that manufacturer liable for damage caused by the defectiveness of"
+(15) "such software but not the manufacturer of the software because the manufacturer of the software would not have"
+(15) "fulfilled the conditions of placing a product or component on the market."
+===== Directive (EU) 2024/2853 recital 54 — EUR-Lex =====
+(54) "A high degree of innovation is particularly necessary in the software sector. With a view to supporting the innovative"
+(54) "capacity of microenterprises and small enterprises that manufacture software, it should be possible for such"
+(54) "enterprises to contractually agree with manufacturers that integrate their software into a product that the latter"
+(54) "will not seek recourse from the software manufacturer in the event of a defective software component causing harm."
+(54) "Such contractual agreements, already used in some Member States, should be allowed, since the manufacturer of the"
+(54) "product as a whole is in any event liable for any defectiveness in the product, including in components."
+(54) "However, liability towards an injured person should never be limited or excluded by such a contractual agreement."
+（注）EUR-Lex の頁は道具の写しが 120,000 字で切れ、第 6 条 (3) の途中までしか返らなかったので、第 12 条と第 15 条は streamlex.eu（https://streamlex.eu/articles/pld-en-art-12/・https://streamlex.eu/articles/pld-en-art-15/）から取った。第 15 条は 2026-11-16 の写し（lexaris.de）と同じ語である。
+（注）道具が返した頁の写しの時刻は、EUR-Lex が 2026-12-05 03:39 UTC、第 15 条が 2026-12-26 18:02 UTC。道具へ頼んだのは 2026-12-27 03:22〜03:26 UTC。各国の国内法化の文は取っていない。
