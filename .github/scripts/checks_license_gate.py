@@ -188,6 +188,12 @@ def run(ctx):
         _r504p.run(_t504p, out=lambda _s: None)
     if _r504p.failures:
         _bad504b.append("GATE-PIN を打たない理由 (台帳の開いている行・議題 120) の自己検査が外れた")
+    from _lib_gate_pin import pin_day_problem as _pd504
+    _r504d = _dt504p.DocTestRunner(verbose=False)
+    for _t504d in _dt504p.DocTestFinder().find(_pd504, "pin_day_problem", globs={"pin_day_problem": _pd504}):
+        _r504d.run(_t504d, out=lambda _s: None)
+    if _r504d.failures or not _r504d.tries:
+        _bad504b.append("印の日と main に入れる日の照らし (2026-12-27・safe_merge の止め) の自己検査が外れた")
     from _lib_gate_pin import must_say_selftest_errors
     _bad504b += must_say_selftest_errors()  # 門の文の必須の句を版によらない形で (2026-12-04・1.6 の門の文)
     import doctest

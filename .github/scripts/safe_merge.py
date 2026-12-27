@@ -50,6 +50,7 @@ from pathlib import Path
 # ROOT・run (safe_merge 全体の git の呼び出し) と巻き戻しの守り (revert_check) は 2026-12-23 に _lib_merge_git.py へ移した。
 #   ここで import し直した名を main・overlay_check・reland が globals から引くので、command_mode_errors と
 #   _selftest_writer_arguments の差し替え (run・revert_check) は今までどおり効く
+from _lib_gate_pin import pin_day_problem
 from _lib_merge_git import ROOT, revert_check, revert_selftest_errors, run  # noqa: E402,F401
 
 
@@ -553,6 +554,8 @@ def command_mode_errors():
         # 個別の PR は、check が緑でも・--reland を付けても断る (議題 172 の条件・ドシエと採掘と本文)
         (["123"], True, ("codex/acd17-x", "SUCCESS"), 1, [], False, False),
         (["123", "--reland"], False, ("acd17/mx17-1", "SUCCESS"), 1, [], False, False),
+        # 固定の印の日が、入れる日でない PR (2026-12-27・#21656 が日付をまたいだ)
+        (["123"], "stale-pin", True, 1, [], False, False),
     )
     bad = []
     # 予算表の数だけの衝突は予算表の path でしか解かない (2026-12-03 の束 3)。一時 file でも解ける「両側の独立した追加」を使う
@@ -565,7 +568,7 @@ def command_mode_errors():
                 "statusCheckRollup": [{"name": "validate-level-constraints",
                                        "conclusion": ci_present if isinstance(ci_present, str) else "SUCCESS"}] if ci_present else []}
 
-        def fake_run(cmd, **kwargs):
+        def fake_run(cmd, overlay_ok=overlay_ok, head=head, **kwargs):
             calls.append(cmd)
             output, code = "", 0
             if cmd[:3] == ["gh", "pr", "view"]:
@@ -578,13 +581,18 @@ def command_mode_errors():
                 output = base + "\n"
             elif cmd[:2] == ["git", "merge-tree"]:
                 code, output = 1, "tree\nfixture.md\n"
+            elif overlay_ok == "stale-pin" and cmd[:3] == ["git", "diff", "--name-only"]:
+                output = "LICENSES/ACD-9.9-GATE.md\n"
+            elif overlay_ok == "stale-pin" and cmd[:2] == ["git", "show"] and cmd[2].startswith(head):
+                output = "<!-- GATE-PIN: version=9.9 since=2000-01-01 days=7 " + " ".join(
+                    f"{k}-sha256={'a' * 64}" for k in ("body", "changes", "text", "prompt")) + " -->"
             return subprocess.CompletedProcess(cmd, code, output, "")
 
         def fake_overlay(*unused, overlay_ok=overlay_ok):
             calls.append(["overlay"])
             if overlay_ok == "rehearsal":
                 return False, f"STOP: #123 をいまの main に重ねると、{REHEARSAL_STOP} (fixture)"
-            return overlay_ok, "fixture overlay"
+            return bool(overlay_ok), "fixture overlay"
 
         def fake_reland(*unused):
             effects.append("reland")
@@ -735,6 +743,13 @@ def main(argv: list[str]) -> int:
               + "\n  ".join(reverted[:6]) + "\n意図した revert なら --allow-revert を付けて回す。そうでなければ、その file を "
               "いまの main から取り直して自分の変更だけを当て直す")
         return 1
+    for f in run(["git", "diff", "--name-only", f"{base}...{head}", "--", "LICENSES/ACD-*-GATE.md"]).stdout.split():
+        # 固定の印の日と、main に入れる日 (UTC) が違うまま入れない (2026-12-27・_lib_gate_pin.pin_day_problem に理由)
+        texts = [run(["git", "show", f"{rev}:{f}"], check=False).stdout for rev in (base, head)]
+        if why := pin_day_problem(*texts, time.strftime("%Y-%m-%d", time.gmtime())):
+            print(f"STOP: #{pr} の {f}: {why}。rebase が commit の日を入れた日に書き換え、固定した物が「後で動いた」と数えられる。"
+                  "moved_clauses.py --pin で打ち直す")
+            return 1
     if dry:
         print("dry-run: merge はしない")
         return 0

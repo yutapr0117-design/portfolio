@@ -274,6 +274,29 @@ def _moved_after(v: str, since: str) -> list[str]:
     return out
 
 
+def pin_day_problem(before: str, after: str, today: str) -> str | None:
+    """PR が印を打つ (書き換える) なら、印の since が main に入れる日 (UTC) と同じか。違えば理由。
+
+    rebase merge は commit の committer の日を入れた日に書き換え、_moved_after は author と committer の新しい方を見る。since より後の日に
+    入れると、印と一緒に入る一覧の直しが「固定の後に動いた」と数えられ、7 日が数え直しになる (2026-12-26 の #21656: 検査は全部緑のまま
+    UTC の日付が変わる 1 時間前まで待っていて、人が気づいて止めた)。since が先の日なら、日数を短く見せる。
+
+    >>> P = ("<!-- GATE-PIN: version=9.9 since={} days=7 body-sha256=" + "a" * 64 + " changes-sha256=" + "b" * 64
+    ...      + " text-sha256=" + "c" * 64 + " prompt-sha256=" + "d" * 64 + " -->").format
+    >>> pin_day_problem("<!-- GATE-PIN: pending -->", P("2026-12-26"), "2026-12-26")
+    >>> pin_day_problem("<!-- GATE-PIN: pending -->", P("2026-12-26"), "2026-12-27")
+    '印の since は 2026-12-26 で、main に入れる日 (UTC) は 2026-12-27'
+    >>> pin_day_problem("", P("2026-12-28"), "2026-12-27")
+    '印の since は 2026-12-28 で、main に入れる日 (UTC) は 2026-12-27'
+    >>> pin_day_problem(P("2026-12-26"), P("2026-12-26") + " 印の外の追記", "2026-12-30")  # 印に触らない PR は止めない
+    >>> pin_day_problem(P("2026-12-26"), "<!-- GATE-PIN: pending -->", "2026-12-30")  # 印を外す PR も止めない
+    """
+    a, b = PIN.search(before), PIN.search(after)
+    if not b or (a and a.group(0) == b.group(0)) or b["since"] == today:
+        return None
+    return f"印の since は {b['since']} で、main に入れる日 (UTC) は {today}"
+
+
 def _results_in_history(v: str) -> set[tuple[str, ...]]:
     """GATE.md の履歴に現れた、日付つきの結果の (日・数・模型) の集合。reports の path の直しは別の結果に数えない。"""
     rel = f"LICENSES/{gate_file(v).name}"

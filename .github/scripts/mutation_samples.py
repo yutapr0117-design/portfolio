@@ -398,6 +398,20 @@ _MUTATIONS_TAIL.append({
     "replace": "keys = [(1 + i, f) for i in range(info[\"sets\"]) for f in names]",
     "check": CHECK,
 })
+_MUTATIONS_TAIL.append({
+    "name": "Check 507: 固定の印の日が、main に入れる日 (UTC) と違う PR をそのまま入れる —— 検査が全部緑でも、日付をまたいだ印は「固定の後に動いた」と数えられ、7 日を数え直す形 (2026-12-27・#21656・機械層 b4c023)。command_mode_errors の stale-pin の例が merge まで進んで鳴る",
+    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
+    "find": '        if why := pin_day_problem(*texts, time.strftime("%Y-%m-%d", time.gmtime())):\n',
+    "replace": '        if why := None:\n',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 504b: 印の日の照らしが、先の日付の印を通す —— since より後に入れる時だけを見て、日数を短く見せる印を見落とす形 (2026-12-27・機械層 b4c023)。pin_day_problem の doctest が外れて鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_gate_pin.py",
+    "find": '    if not b or (a and a.group(0) == b.group(0)) or b["since"] == today:\n',
+    "replace": '    if not b or (a and a.group(0) == b.group(0)) or b["since"] >= today:\n',
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
