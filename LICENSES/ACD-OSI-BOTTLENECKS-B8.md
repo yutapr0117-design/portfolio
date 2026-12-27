@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B8.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 reachable-via: ACD-OSI-BOTTLENECKS.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical・切り出し元)
 ---
@@ -25,6 +25,8 @@ B8 の行（日本語の索引の表と、審査者向けの英語の索引）�
 | **法域による非対称**（#118・2026-09-09 に自分で発見）| **§12.5 に当たる。** 虚偽の帰属に対抗する利益は、放棄が有効な法域では放棄され、**放棄不能な法域でだけ残る** ——「一貫していない」と読まれうる（1.0 の §12.5 は約束だけを §11.3 の外に置いた。1.4 の §12.5 は放棄・約束・同意のどれもが §11.3 の行為に及ばないとし、利益は 3 つを通して残る —— この非対称は 1.4 で閉じた） |
 
 **2026-12-25 追記 —— 有利な側に、委員の問いが 1 つ在る。** Chestek 氏は 2026-12-17（PMP-SBsSL 1.1）に、Piana 氏と Sado 氏の「放棄できない」を受けて [*"Is there any reason that there shouldn't be a license provision that waives them where possible?"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L94-L95) と書き、放棄できない国でその条が害になるのかも問うた（§1.557）。§12 の形（できる所では放棄・どこでも約束と同意）が問われている形である。**逆側**: 問いであって意見ではない。Sado 氏の 12-18 の答えは害を見ないとしたが、日本の同意は *particular uses* についてだと書いた（§1.559）。審査の帰結は記録に無い。
+
+**2026-12-27 に運んだ —— 当時の OSI の法律顧問が 2002 年に、人格権の条そのものを問うていた（`review-readings-6.md` §1.453）。** Lawrence Rosen 氏 2002-10-03（`license-discuss`）は、著者の人格権を OSD に合う形で守る条を勧めるべきかを提出者たちに尋ね、[*"Do we really want to go down such a path in open source licenses, opening up a whole pandora's box of litigation about what constitutes "honor or reputation" in the sofware arena?"*](rounds/2002-10-license-discuss-moral-rights-rosen-question-observed.txt#L79-L81) と書いた。**有利な側**: §12 は名誉や声望を守る条ではなく、放棄し、行使しないと約束し、同意する条なので、Rosen 氏が避けたがった訴訟の種を減らす向きに在る。同氏が守るべき利益に挙げた「作っていない物に名を使われない」は、§11.3 と §12.5 が外に残している。**不利な側**: 向きが逆でも、人格権をライセンスで扱うこと自体を「開けない方がよい箱」と見る読み手は居る。同氏は同じ通で、外国の人格権の法はほとんど知らないと断っている。OSI がこの後に方針を決めたかは確かめていない。
 
 **有利な側（1 件・そして重い）**
 
