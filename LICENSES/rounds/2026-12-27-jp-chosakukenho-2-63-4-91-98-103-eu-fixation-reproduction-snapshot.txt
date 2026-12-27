@@ -1,0 +1,44 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_2-Paragraph_1&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_63&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_91&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_98&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/345AC0000000048?elm=MainProvision-Article_103&law_full_text_format=json
+        https://www.legislation.gov.uk/eudr/2006/115/body
+        https://www.legislation.gov.uk/eudr/2001/29/data.pdf
+Law: 著作権法（昭和四十五年法律第四十八号・e-Gov 法令 API 第 2 版）、Directive 2006/115/EC、Directive 2001/29/EC
+Articles: 第二条, 第六十三条, 第九十一条, 第九十八条, 第百三条, Article 7, Article 2 (7 sections below; 14 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-27 12:29:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f98c298a96abc8d2fa1d2be1deb3b6340284b717371ec4f576bba06f9420d2d7 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 1.6, 2.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 著作権法 第二条第一項第十三号・第十四号・第十五号 (録音・録画・複製の定義) =====
+「音を物に固定し、又はその固定物を増製することをいう。」
+「影像を連続して物に固定し、又はその固定物を増製することをいう。」
+「印刷、写真、複写、録音、録画その他の方法により有形的に再製することをいい、次に掲げるものについては、それぞれ次に掲げる行為を含むものとする。」
+（注）順に十三号（録音）・十四号（録画）・十五号（複製）の柱書き。十五号のイ・ロは入れていない。
+===== 著作権法 第六十三条第四項 (放送の許諾と録音・録画) =====
+「著作物の放送又は有線放送についての第一項の許諾は、契約に別段の定めがない限り、当該著作物の録音又は録画の許諾を含まないものとする。」
+（注）2026-11-16 の写し（2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt）の 10 と同じ文。API の第 2 版で取り直した。
+===== 著作権法 第九十一条 (実演家の録音権及び録画権) =====
+「実演家は、その実演を録音し、又は録画する権利を専有する。」
+「前項の規定は、同項に規定する権利を有する者の許諾を得て映画の著作物において録音され、又は録画された実演については、これを録音物（音を専ら影像とともに再生することを目的とするものを除く。）に録音する場合を除き、適用しない。」
+===== 著作権法 第九十八条 (放送事業者の複製権) =====
+「放送事業者は、その放送又はこれを受信して行なう有線放送を受信して、その放送に係る音又は影像を録音し、録画し、又は写真その他これに類似する方法により複製する権利を専有する。」
+===== 著作権法 第百三条 (第六十三条の準用) =====
+「第六十三条及び第六十三条の二の規定は実演、レコード、放送又は有線放送の利用の許諾について」
+（注）百三条のうち、六十三条の準用の片だけ。道具は残り（六十一条・六十二条・六十五条・六十六条ほかの準用）を要約で返したので、入れていない。道具は、令和八年法律第四十八号による改正の後の条文（施行日 2026-06-24）と述べた。
+===== Directive 2006/115/EC Article 7(1) and 7(2) (fixation right) =====
+"Member States shall provide for performers the exclusive right to authorise or prohibit the fixation of their performances."
+"Member States shall provide for broadcasting organisations the exclusive right to authorise or prohibit the fixation of "
+"their broadcasts, whether these broadcasts are transmitted by wire or over the air, including by cable or satellite."
+(Note) legislation.gov.uk's copy of the EU text. The tool said it read a stored copy retrieved on 2026-09-28 13:54 UTC. Article 7(3) was returned as a summary and is left out.
+===== Directive 2001/29/EC Article 2(b) and 2(e) (reproduction right) =====
+"for performers, of fixations of their performances;"
+"for broadcasting organisations, of fixations of their broadcasts,"
+"whether those broadcasts are transmitted by wire or over the air, including by cable or satellite."
+(Note) legislation.gov.uk's PDF of the EU text, a stored copy whose retrieval time the tool did not give. The opening words were returned with a gap and are left out.
