@@ -1,0 +1,100 @@
+---
+file: LICENSES/ACD-1.7.review-responses.md
+audience: ai, human (提出者), 監査人, OSI license-review participants, 第三者全般
+last-updated: 2026-12-27
+canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・唯一の権威) / LICENSES/ACD-1.7.known-limits.md (残した隙の一覧) / LICENSES/ACD-1.0.review-responses.md (1.0〜1.4 の想定問答の索引)
+---
+
+# ACD-1.7 草案 — 想定問答（1.7 の条番号で答える冊）
+
+**この冊は、1.7 草案の字に向けられうる問いへの、我々の答えの材料である。** 出す版はいま ACD-1.4 で（`FROZEN.md`）、1.4 の答えは [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) から引く。条番号が版で違うので、1.4 の答えを 1.7 へ、1.7 の答えを 1.4 へそのまま移さない。
+
+- 問いの元: 2026-12-27 に、AI の読み手へ「審査者として 1.7 草案に異議を出す」よう頼んだ回（統合の workflow）。独立の審査ではなく、問いの数は何も示さない。条の字に当てて残った物だけを載せた。
+- 英語の部分は AI のモデルが書いた答えの材料で、オーナーの言葉でも、リストへ送る文でもない（B14・`REVISION-PROTOCOL.md` ゲート 0）。法律家は見ていない（B1）。
+- 答えより隙が残る物は、この冊でなく [`ACD-1.7.known-limits.md`](ACD-1.7.known-limits.md) の第 2 節 32〜40 項に置いた。
+
+## Words that look unnecessary
+
+**Q. *"To the fullest extent the law permits"* stands in eight places, although Section 2.7 already says it for the whole text. Why?**
+
+> **English (ACD-1.7 draft):** It is repeated, and a shorter text could say it less often. Section 2.7 applies the phrase to each *"surrender, grant, permission, waiver, consent, authorisation, withdrawal, disclaimer, limitation, and covenant"*. Five of the eight places are about something that list does not name: the estoppel in Section 5.3, the persons bound in Section 7.2, the reliance in Section 7.4, and the signatures in Sections 10.2 and 10.4. In Sections 8.1 and 8.2 the phrase does repeat Section 2.7. It is kept there because some laws strike out a whole limit of liability if its own words go further than the law allows. No difference in strength is meant: Section 5.3 has the phrase and Section 3.1 does not, and the covenant in Section 3.1 is as strong as Section 2.7 makes it.
+
+**逆側**: 「言わなくても同じ」と言われた前例の句そのもので、2 か所は重なりだと認めている。1.6 までの記録は `objection-map-reasoning.md` の O33。
+
+**Q. Section 10.4 ends *"obliges no one to submit or accept anything"*. Did anything suggest otherwise?**
+
+> **English (ACD-1.7 draft):** Hardly, and it could go without changing what a recipient may do. There is one reason for it. Section 4.1 says that this Dedication imposes no obligation, but it leaves out what a person is bound to as a Dedicator, and Section 10.4 does bind a Dedicator who includes a submission to identify certain material. The last sentence tells a maintainer that this is not a duty to accept submissions. Section 9.3, which names no governing law or forum, is a decision stated openly: a reader looks for such a clause and should be told that its absence is meant.
+
+**Q. Does Section 7.3 add anything to Sections 2.4 and 4.1?**
+
+> **English (ACD-1.7 draft):** For the licences, very little: Section 4.1 already says that no permission ends or narrows *"under this Dedication, for any reason"*. Section 7.3 is wider in one way. It covers everything *"this Dedication gives"*, so the covenants, waivers and consents too, and it says that none of them *"is suspended"*. Section 7.2(d) also takes from it which proceedings bind a trustee or receiver. It does not claim to override insolvency law: it speaks *"Under its terms"*, and what a court may set aside is left to the law ([known limits](ACD-1.7.known-limits.md), Section 3, item 15).
+
+**Q. Why say in Section 4.4 that a request is not a condition, when Section 4.1 says there are no conditions?**
+
+> **English (ACD-1.7 draft):** The two speak of different texts. Section 4.1 is about what this Dedication imposes. Section 4.4 is about what the Dedicator writes elsewhere, in a README for example, *"however phrased"*: "please cite us", and also "cite us". Section 10.2 uses the same description, so that such a line in a notice does not take the file out of the Dedication. The first half of Section 6.5 (*"Section 6 imposes no condition upon You"*) does repeat Section 4.1; the second half keeps the limits in Section 6 from taking back what another Section gives.
+
+**Q. Section 4.1 says no conditions, and then Section 4.2 lists what You need not do. Isn't that the same thing twice?**
+
+> **English (ACD-1.7 draft):** Mostly, yes. The first sentence of Section 4.2 gives examples of Section 4.1, and the last one says again, for fields of endeavour and purposes, what Sections 1.4 and 2.2 already allow. They are kept so that a user who asks "must I give credit?" or "may I use it commercially?" finds the question answered in words, and so that a reviewer can point to one sentence for items 5 and 6 of the Open Source Definition. The part that does its own work is the one on offer and acceptance. The cost is length, and that a reader may look for an exception behind each repetition. There is none: the only exceptions are those Section 4.1 names.
+
+## Who and what the words cover
+
+**Q. Why is an automated system "You"? If an agent accepts the offer in Section 4.2, who is the party?**
+
+> **English (ACD-1.7 draft):** People and companies are "You" without it: *"every person"* includes an entity (Section 1.12), and each holds the licences directly (Section 2.4). The words about systems close one argument, that a permission failed because the actor was not a person, and Section 1.4 says that a permission a system exercises *"extends equally to its operator and anyone it acts for"*. Taking them out would change little in practice. The text gives a system no legal status and does not say who the party is if a law requires acceptance: that law decides, and the operator and the person the system acts for are also "You" in their own right.
+
+**逆側**: 1.0 と 1.4 の答え（`review-responses-boilerplate.md` Q33・`against.md` #170）が引く *so that no permission fails for want of a legal person to hold it* は、1.7 には無い。
+
+**Q. "Computational Use" sounds like machine learning. Does it cover compiling and running a program, and does that change the patent licence?**
+
+> **English (ACD-1.7 draft):** It covers them. Section 1.9 says *"any automated processing of the Work"*; training is an example, and the name does not narrow the definition. This matters in Section 2.3. Paragraph (a) reaches combinations with material that the Work is *"designed, documented, or reasonably expected to be used"* with. Paragraph (b), for Computational Use and Results, has no such words, but it reaches a claim only where the infringing feature comes from the Work: one the Work teaches or embodies, or that is extracted or learned from its content. So if someone runs a dedicated library inside an unexpected product, a claim on a feature of the library is reached under (b), and a claim on a feature that only the rest of the product has is not. For a claim that needs both, a Dedicator could argue that the feature is the combination and is not in the Work. The text does not settle that case.
+
+**逆側**: 普通の実行が (b) に入ることを起草者が意図したかの記録は見つけていない。1.8 で (a) と (b) の分け方を比べる材料である。
+
+**Q. Is a registered design licensed? I searched the text for "design" and found it only in Section 1.12.**
+
+> **English (ACD-1.7 draft):** Yes, on the patent side. Section 1.12 says that *"patent"* includes a registered design, so it is licensed by Section 2.3, within the limits of its paragraphs (a) and (b), and covered by the promise in Section 2.5(b); it is not surrendered. An unregistered design right is, in our reading, a *"similar right"* under Section 1.6, so it is a Covered Right and is surrendered and licensed without those limits. A designer who has both for the same icon gives them in different Sections. The example notice in Section 10.1 shows only *"A patent licence is granted"*, and a user has to read Section 1.12 to know that this includes the registered design.
+
+**Q. Sections 1.7 and 2.3 define "controls" by pointing at each other. Is that circular?**
+
+> **English (ACD-1.7 draft):** The Sections do point at each other, but the test is a fact outside the text: can the Dedicator license the claim without breaching a duty to someone else or paying them? Take a patent owned with a partner. Section 1.7: a claim the Dedicator owns *"solely or jointly"* is a Patent Claim. Section 2.3: it is licensed if the Dedicator may license it alone under the law and the partners' contract. Section 2.5(b): if not, the Dedicator still promises not to assert it, *"whether or not the Dedicator controls it"*. That is why the definition is wider than the licence, and why one phrase such as "claims it can license" would give a recipient less.
+
+**Q. Section 2.2 licenses "Computational Use", which includes using a Result. Does that mean I need permission to use a model's output?**
+
+> **English (ACD-1.7 draft):** No. Section 2.2 licenses the exercise of Covered Rights, which are rights in the Work. If an output contains nothing in which such a right exists, there is nothing to license, and the text does not say otherwise: Section 8.1 does not warrant *"any right's existence in the Work"* (printed there in capitals), and Section 2.7 says You need not work out which permission has effect. The definition of a Result goes on without end, *"directly or indirectly"*, so that nobody has to trace which model was trained on which. It shows how far the promise goes, and not that a permission is needed at each step. ACD-1.4 said in words that it did not decide whether rights exist in outputs (its Section 6.4); this draft leaves that sentence out, so the answer has to be read from these Sections.
+
+**逆側**: 学習を名指すこと自体が「許しが要る」という規範を育てうる、という批判は残る（1.4 の答え: `review-responses-clauses-2.md` の §6.1 の問い・`against-2.md` #360）。
+
+## What each layer is for, and what it costs
+
+**Q. A surrender, a licence, a covenant and a waiver over the same work: what does each add?**
+
+> **English (ACD-1.7 draft):** Section 2.7 tells a user not to worry about it. For a reviewer, this is what each does that the others do not:
+>
+> | Section | What it adds |
+> |---|---|
+> | 2.1 Surrender | Where the law lets rights end, they end; nobody holds them later |
+> | 2.2 Licence | Works where rights cannot be surrendered, and is the layer most likely to hold against a later owner |
+> | 2.3 Patent licence | Patents, which Section 2.1 leaves out |
+> | 2.5(a) | Also forbids authorising or helping someone else to assert the right |
+> | 2.5(b) | Reaches a patent claim the Dedicator owns and is not free to license |
+> | 2.5(c) and 2.6 | Moral rights, which Sections 2.1 and 2.2 leave out |
+> | 2.5(d) | Claims of another kind, such as publicity or personality |
+>
+> If Section 2.2 has full effect in a country, Section 2.5(a) adds only its rule about helping others. We know of no court decision that needed all of them. CC0 has a waiver with a licence behind it; the added parts here are patents, claims of other kinds, and the promise not to help others.
+
+**Q. What does a company that holds patents give by using this? Can it know on the day of release?**
+
+> **English (ACD-1.7 draft):** Not completely, and its lawyers should be told so. Four things go together. (1) Under Section 2.3(b) the licence reaches a feature that someone's model *"learned from its content"*, and the company cannot list those in advance; processing the Work, or starting from it, is not enough by itself. (2) Patents it comes to control later are included. (3) A claim it owned stays within the promise of Section 2.5(b) after it no longer owns the patent, and under Section 7.5 it may sell, exclusively license or pledge such a patent *"only subject to this Dedication"*. (4) The liability for breaking these promises is not limited (Section 8.2(c)). A company that cannot accept that should not apply this text to work its patents read on; Apache-2.0 asks for less. For a person with no patents these Sections cost reading time and nothing else. For a recipient they are the point of the text.
+
+**Q. I put my voice in the Work. Someone's model now says things in my voice that I would never say. Can I stop it?**
+
+> **English (ACD-1.7 draft):** As against that person, probably not on the ground that your voice was used: Section 2.5(d) promises not to bring a claim that treats a use as wrongful *"by reason of its being such a use or of what the Work contains"*, and names privacy, publicity and personality. It covers a living person as well as a dead one's successors. What you keep: a claim that the output falsely says you made, approved or endorsed it (Section 6.3); any right the law does not let you give up, data-protection rights among them (Section 2.7); and claims that rest on something other than the use, for example threats made with it. No permission is granted either (Section 6.4), so a platform that asks for proof of consent will find a promise and not a consent. **Do not apply this text to recordings of your voice or face if this result is not acceptable to you.**
+
+**逆側**: 受け手にも献呈者にも重い答えである。`QUESTION-INDEX.md` の個人データの行は 1.4 の字（5.2(d) にデータ保護は無い）で書かれていて、1.7 では逆になりうる（known-limits 第 3 節 8 項）。出す版を替える日に直す。
+
+## 出す版を替える日にすること
+
+1. この冊の引用と条番号を、確定した 1.7 の字に当て直す。
+2. `QUESTION-INDEX.md` の行のうち 1.4 の条で答えている物に、この冊と known-limits の項を並べる。
+3. 1.4 の冊の答えで、1.7 に無い文に頼る物（1.4 の 6.4・9.2・1.6 の結び）を外す。
