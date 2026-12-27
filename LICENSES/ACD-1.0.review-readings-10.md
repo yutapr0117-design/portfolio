@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-10.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-24
+last-updated: 2026-12-28
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-9.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -366,7 +366,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **逆側（同じ重さで）。** (1) 逐語の重なりが少ないことは、構造の借用が無いことを意味しない。ACD-1.4 は、CC0 の放棄と許諾と約束の三段（comparison の CC0 の段）や、Apache-2.0 の特許の許諾の形を、語を変えて取り込む。Sado 氏の懸念の芯は「元の文脈」であり、語を変えて組んだ条にも当たりうる。#280 の監査が見つけた 3 組の食い違いは、まさにその型だった。(2) 語を変えたことには別の代価がある。審査者が既知の語で読めず、条ごとに新しい語の読みを要する（B3 の面）。(3) Sado 氏は決める側ではなく、PMP-SBsSL 1.1 の審査は続いていて帰結が無い。この通は ACD の名を出していない。
 
-**この節が establish しないこと。** ACD-1.4 に、目的と構造の違う条を組んだことによる曖昧さが無いこと。6 語の連鎖の数えは逐語の借用だけを測り、言い換えた借用は測らない。13 本の外のライセンス（CDDL・EPL・EUPL など）との重なり。
+**この節が establish しないこと。** ACD-1.4 に、目的と構造の違う条を組んだことによる曖昧さが無いこと。6 語の連鎖の数えは逐語の借用だけを測り、言い換えた借用は測らない。13 本の外のライセンス（CDDL・EPL・EUPL など）との重なり〔2026-12-28 補い（Claude Duet・issue 21774）: CDDL-1.0 と EPL-2.0 を含む 19 本に当てた。6 語の連鎖を共有する条は 4.2・8.1・8.4・13.1・14.1・15.2 で、上の 10 条の外に新しい条は無い。8 語の結果と写しの出所は `ACD-1.0.submission-reference.md` の "Observed overlap" の行とその下の段。EUPL は当てていない〕。
 
 **反映**: against #280 の逆側の材料（Sado 氏 2026-12-19 は、参加者による同じ型の 2026 年の言い直しで、組む形そのものは否定しない。ACD-1.4 の逐語の借用は 6 語の連鎖で 80 条中 10 条・最長 9 語。#280 の段に足すかはドシエの判断で、便で送る）。 against-2 #355 の (vii)（2026-12-20・issue 9299）: Sado 氏の通の、PMP の Software の定義が Apache-2.0 の Work の定義をほぼなぞるという指摘を、Smith 氏が OSD 2 に反すると読んだ定義が承認済みの定義と同じ語である材料として、逆側とともに足した。想定問答の OSD 2 の答えにも 1 文。
 
