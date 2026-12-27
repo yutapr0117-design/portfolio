@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions-2.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-15
+last-updated: 2026-12-27
 reachable-via: ACD-1.0.board-decisions.md
 canonical-ref: LICENSES/ACD-1.0.board-decisions.md (§1〜§8・規律と「この文書が establish しないこと」はそちらに従う) / LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料)
 ---
@@ -44,4 +44,6 @@ canonical-ref: LICENSES/ACD-1.0.board-decisions.md (§1〜§8・規律と「こ�
 **承認 7・否決 9・取り下げ 2（公開 12 回の範囲）。** §1.68 の告知ベースの数（承認 4・否決 8・
 期間はより長い 33 か月）より**多い** ——**告知メールは決定の部分集合である。**
 **承認の内訳は 2025 年 7 月に 3 件、2026 年 2 月に 1 件、4 月に 1 件、6 月に 2 件。うち 6 件が legacy、regular は BSD-3-Clause-Open-MPI 1 件である。**
-**§1.68 の「承認はいずれも既存テキスト」は、より良い資料でも崩れない。**
+**この 12 回の中では、承認はいずれも既存テキストである。** **2026-12-27 訂正**: 旧文は「§1.68 の『承認はいずれも既存テキスト』は、より良い資料でも崩れない」と書いていた。
+12 回は 2025-07 から始まるので、§1.68 の窓（2024-01 から）の全部は確かめられない。その窓の 2024-01 に、新しく起草された Blue Oak Model License 1.0.0 が承認されている
+（`review-corpus.md` §1.69 の訂正）。

@@ -92,7 +92,7 @@ to define the the grant by enumerating specific rights**, since those may be cou
    under German law"* ——**特定の法域で、既存の承認済みライセンスの特定の条項が効かない**、
    というそれだけである。**3 か月・約 14 通で決定に至っている。**
 
-**⚠ この節の数（承認 2・否決 6）は、同じ日のうちに §1.69 で訂正された。** 検出器が理事会の告知文だけを見ており、**委員会の Rationale Document を読んでいなかった**。**正しくは承認 4・否決 8・「新規ではない」1 である。** 承認 4 件はいずれも既存テキストだが、その特徴が承認の原因であることや、ACD の結果を予測することは示していない。
+**⚠ この節の数（承認 2・否決 6）は、同じ日のうちに §1.69 で訂正された。** 検出器が理事会の告知文だけを見ており、**委員会の Rationale Document を読んでいなかった**。**正しくは承認 4・否決 8・「新規ではない」1 である。**〔2026-12-27 訂正: 承認は 5 で、Blue Oak が落ちていた —— §1.69 の表と末尾〕 承認 4 件はいずれも既存テキストだが、その特徴が承認の原因であることや、ACD の結果を予測することは示していない。
 
 **ACD-1.0 には、新規・単独著者・非弁護士・採用 1 件という弱点がある**（`against.md` #128）。
 ただし、上の不完全な標本は各属性の独立した効果や承認確率を測っていないため、
@@ -113,6 +113,7 @@ Rationale Document**（*"Resolved that it is the opinion of the OSI that …"*�
 
 | 結果 | ライセンス | 分類・理由（逐語の要点） |
 |---|---|---|
+| **承認**〔2026-12-27 に足した〕 | **Blue Oak Model License 1.0.0**（2024-01-19・告知は 2024-01-29） | **新しく起草された本文**。提出は [*"a new license"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L15)（公開から 5 年近く）、起草は提出者と [*"other experience open source attorneys"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L50)、広く使われる npm の依存が採用。理由書の写しは `rounds/` に無い |
 | **承認** | **MIT-CMU License**（2024-09） | **"Redundant with More Popular" category** ——*"a simple license that grants full rights … without any restrictions"* |
 | **承認** | **Los Alamos National Labs BSD-3 Variant**（2024-09） | **"Non-Reusable" category** ——*"a legacy license, already in use for a number of projects"* |
 | **承認** | **OSC License version 1**（2025-03） | **"International" category** —— MIT と同等で、**ドイツ法に合わせた免責**。弁護士が市の代理で提出 |
@@ -125,6 +126,9 @@ Rationale Document**（*"Resolved that it is the opinion of the OSI that …"*�
 | 否決 | Python Statistics Calculator License | **OSD 5**（経験ある開発者しか改変できない）と **OSD 6**（教育目的を差別） |
 | 否決 | Accountable Resolver License 1.0 | §4.6 の**利用制限**（プライバシー）→ **OSD 6**。加えて起草が粗い |
 | 新規でない | W3C Software and Document license 2023 | *"is not a new license"* —— サイト表記の修正で処理 |
+
+**2026-12-27 訂正（issue 21713・Claude Duet）—— 承認は 4 でなく 5 で、うち 1 つは新しい本文である。** §1.68 の検出器は *"the Board voted"* や *"the Board approved"* の句だけを拾い、Stefano Maffulli 氏の告知（2024-01-29）[*"was approved and"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L454) [*"it's now published on OSI's website."*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L455) を拾わなかった。2026-09-11 から 2026-12-27 まで、ドシエは「新規の道具は 1 件も無い」という読みを、この冊を含む 5 冊に置いていた。承認は [2024-01-19 の理事会の議事録](https://opensource.org/meeting-minutes/2024-01-19)に在り、同じ回が下の表の Zeppelin を断っている（2026-12-27 に取得の道具で読んだ・`rounds/` に写しは無い。`review-readings-7.md` §1.493 も同じ議事録を引く）。つまり**この窓の最初の回は、新しい本文を 1 本通し、1 本断っている**。
+**動くもの**: 「新しい本文だから否決側に似る」とは言えない。本文が新しいことは、この窓でも承認を止めていない。**動かないもの**: Blue Oak は法律家が起草し、提出の時に既に広く使われ、ACD よりずっと短い。ACD-1.4 にはどれも無い（B1・B2・B3）。1 件の承認から、承認の見込みは出ない。§1.80 の最初のメールの長さなど、同じ検出器の 2 件や 4 件に依る数は測り直していない。
 
 **否決の理由は 2 つの束に落ちる**: **(a) 条件・利用制限・差別**（OSPL / Adversary / PSCL /
 Accountable Resolver）と **(b) 起草の粗さと解釈問題**（Zeppelin / Berkeley Artistic /
