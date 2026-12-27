@@ -54,6 +54,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 同・条項別の 2 冊目（§12 以降） | [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) |
 | 同・定型条項と解釈条項への攻撃（Q22〜Q33）| [`ACD-1.0.review-responses-boilerplate.md`](ACD-1.0.review-responses-boilerplate.md) |
 | 同・起草の出自 / 名称 / 運用（**LLM 起草の扱い・撤回条件**） | [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) |
+| 同・1.7 草案の条番号で答える冊（出す版は 1.4 のまま・答えは版の間で移さない） | [`ACD-1.7.review-responses.md`](ACD-1.7.review-responses.md) |
 | **実際に来た指摘**とその答え | [`ACD-1.0.discussion-log.md`](ACD-1.0.discussion-log.md) |
 | **審査者が最初に読む英語の入口**（license-discuss から来た人向け） | [`REVIEWERS.md`](REVIEWERS.md) |
 | **入口から移した英語の記録**（決める側の有利な発言の表と、1.4 の本文から外した理由の表・2026-11-24 に分けた） | [`REVIEWERS-RECORD.md`](REVIEWERS-RECORD.md) |
