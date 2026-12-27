@@ -520,6 +520,37 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 **2026-12-25 訂正**: 旧答えは *"this is the mirror image of the previous question, so I state both"* と始まり、条の働きを言い直すだけで、必要性の実例を挙げていなかった。Apertus の通と 141 本の数は、読みの冊と提出の材料（日本語）には在ったが、審査者の問いに答えるこの英文には無かった。
 
+**続きの問い（2026-12-28）: 使う人は、作った側に補償（*indemnity*）をする義務を負うのか**
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **No. ACD-1.4 has no indemnity clause, and nobody owes the Dedicator anything for using the Work.** Section 10.1 imposes
+> no obligation upon You in respect of the Work, other than in Your capacity as a Dedicator, and none is an indemnity
+> there either: a person who contributes a patch does not indemnify anyone. The Dedicator may not add one beside the licence (Section
+> 5.2(b), above). A distributor may ask its own recipients for one under its own terms (Section 4.5), and that binds only those who agree to it.
+>
+> **Reviewers have raised this clause in other licences for more than twenty years.** In February 2004 the committee's report on
+> the NASA Open Source Agreement 1.1 called the recipient's duty to indemnify the government
+> [*"The only serious concern"*](rounds/2004-license-discuss-committee-reports-observed.txt#L192). In December 2010 the chair, Russ Nelson, recommended sending the CodeIgniter licence
+> back: [*"Indemnity is too broad"*](rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt#L69). In 2015 Richard Fontana wrote about TOPPERS that he would not
+> [*"expect to see something so broad in"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L37) an open source licence. In 2025 Carlo Piana, in his own capacity, was
+> [*"very dubious"*](rounds/2025-02-license-review-mgb-piana-osd-or-osaid-scrutiny-observed.txt#L26) about an indemnity in MGB 1.0, and McCoy Smith, speaking personally, wrote that one in the Orivex licence
+> [*"appears to be discriminatory, since it imposes the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L72) duty only on the licensee.
+>
+> **That is not a rule, and its absence here is no ground for approval.** Fontana said in the same message that he
+> [*"can't give you a"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L38) [*"strict OSD-based argument"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L39). In 2002 Bruce Perens, who drafted the OSD, wrote that he would be
+> [*"uncomfortable with an"*](rounds/2002-03-license-discuss-osd-modification-perens-not-no-use-observed.txt#L90) OSD change that prohibited one. And licences with an indemnity are approved: [NASA-1.3](https://spdx.org/licenses/NASA-1.3.html)
+> has the recipient indemnify the US government (Section 4.B), and Fontana names limited forms in the MPL, Apache-2.0 and the EPL.
+>
+> **What the Dedicator gives up.** If somebody hurt by a product built on the Work sues the Dedicator, ACD-1.4 gives the
+> Dedicator the disclaimers of Sections 13 and 14 and no right to be paid back by the maker of the product. Whether a claim that the law itself
+> gives against that maker survives Section 5.1 is not settled by its words. An organisation that needs an indemnity should choose another
+> licence. No lawyer has read this answer.
+
+**なぜこう答えるか**: 上の答えは「献呈者は利用方針で補償を足せない」と言うが、「本文は補償を求めるのか」には答えていなかった。決める側がこの条を問題にした記録は 2004 年から 2026 年まで在り、日本語の読みの冊に散らばっていた（`ACD-1.0.review-readings-12.md` の「広すぎる」の全数・`ACD-1.0.review-readings.md` の委員会の報告・`ACD-1.0.review-readings-8.md` §1.517）。使う側に義務が無いことと、献呈者がその分の守りを持たないことを、同じ答えの中で言う。
+
+**逆側**: (1) 挙げた 4 人の文はどれも別のライセンスについてで、補償が在ったために不承認になったと示す記録は読んでいない。TOPPERS が止まった理由として記録に在るのは、独立した翻訳を待っていたことである。(2) Piana 氏と Smith 氏が差別的だと書いたのは、許諾する側とされる側で義務が違う点である。ACD の免責（§13・§14）も献呈者だけを守るので、同じ見方が別の条へ向くことはありうる（`ACD-1.0.review-responses-clauses-2.md` の §13・§14 の問い）。(3) 守りが薄いことは、組織が ACD を当てない理由になる（`ACD-1.0.against.md` #16 の特許の費用と同じ側）。(4) NASA-1.3 の条は SPDX の頁を取得の道具で読んだもので、写しは置いていない。
+
 ### Q28. §7（sui generis データベース権）は §3・§4 で足りるのでは
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
