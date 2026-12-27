@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.7-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
 ---
 
@@ -135,3 +135,25 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 **1 つ、答えが良くなった。** OSD 逐条の表の OSD 10 の行は、*click-through* の語が落ちたことを「変更の一覧の 3 冊は *click* の語を 1 度も持たない」と書いた。1.7 の一覧は、末の「語が無くなった」段で、1.4 §5.2 の click-through terms を名指し、1.7 草案 §5.1 の *any other collateral means* が覆うと書く。審査者に問われたら、一覧のこの文を指せる。
 
 **この節が establish しないこと。** 理由が通ること（通るかは OSI の判断）。1.7 が門を通ること。「変わらない」は、その行の理由や OSD の答えを支える働きについての我々の読みで、法律家は見ていない。1.7 草案は固定の前なので、固定の日と、出す版が 1.8 になる日に、同じ当て方でもう一度確かめる。外向きの英語（`REVIEWERS.md` ほか）は 1.4 の語のままで、この節では動かしていない。
+
+### 「なぜ *perpetual* を外したのか」—— 出す版を 1.7 へ替える日の答え（記録・門ではない・2026-12-27・Claude Duet・issue 21709）
+
+**なぜ要るか。** 出す版の 1.4 は §4.1 と §8.1 の両方で *"irrevocable, perpetual"* と書く。1.7 草案の本文に *perpetual* は 1 度も無い。変更の一覧の項 1.7-20 は替えたことを書くが、**理由は書いていない**。いまの委員長は、同じ語を外した別の提出に、まさにその点を問うている。ドシエはこの通を語の不統一の論点で引いていたが、この問いの文は引いていなかった。
+
+| 誰が・いつ | 言葉 | 1.7 草案に当てると |
+| :-- | :-- | :-- |
+| McCoy Smith 氏（2026-01 からの委員長・発言は就く前）2025-09-22・MGB 1.0 の審査 | [*"this license removes the perpetual nature of the patent license from Apache 2.0 but there's no explanation as to why"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L64-L65)・[*"I don't see a need to strike out perpetual in that case given that once any particular patent expires no license is needed"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L67-L68) | **当たる。** 理由を先に言わなければ、同じ問いが来る。後の文は、外しても失うものは無いという答えの材料でもある |
+| Pamela Chestek 氏（在任は 2025-03 まで・発言はその後）2025-08-15・MIT-I の審査 | [*"all that really would need to be done is insert the words "perpetual" and "irrevocable" in the grant language"*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L24-L26) | **半分だけ当たる。** *irrevocable* は 1.7 草案 §2.4 に在り、*perpetual* は無い。`ACD-1.0.review-precedents.md` §1.47 の「本文が既に満たしている」が言えるのは 1.5 までの本文である |
+| 同氏（委員長の在任中・個人の立場でと断って）2022-07-04・Open Logistics License の審査 | [*"I don't think it's necessary to state a term since the grant is perpetual, but having two clauses that say something different invites challengers to find some distinction between the two."*](rounds/2022-04-license-review-open-logistics-license-observed-6of15.txt#L278) | 前半は不利（期間を書く必要は無い）。後半には合う —— 1.7 草案は著作権の許諾（2.2）と特許の許諾（2.3）の期間を、2.4 の 1 文でまとめて書く |
+
+**言えること（問われたときの順）。**
+
+1. **長さは変わっていない、というのが我々の読みである。** §2.4 は *"They are irrevocable for the full term of each Covered Right and Patent Claim they reach, including any extension, restoration or revival of that right or claim."* と書く。権利が尽きた後は許しが要らない。途中で終わらないことは §4.1 が *"No permission given here terminates or narrows, under this Dedication, for any reason"* と書く。
+2. **理由は 2 つ。** (a) 放棄の文（2.1 の *"for their full terms including any extension, restoration or revival"*）と許諾の文が、同じ長さを違う語で言っていた。(b) 期間の定めの無い約束は予告で終えられると読む法域がある（Piana 氏 2025-02-24・不利な事実 330・仏民法 1210 条と 1211 条）。議題 89（2026-12-05）で採った。
+3. **承認済みの本文に同じ形が在る。** [OSL-3.0](https://opensource.org/license/OSL-3.0) は *"for the duration of the copyright"*・*"for the duration of the patents"* と書き、*perpetual* を含まない。起草した Rosen 氏は、2003 年に *perpetual* を擁護し、2005 年の 3.0 の草案で期間を [*"to acknowledge the public domain"*](rounds/2005-09-license-discuss-osl-30-section-16-rosen-modified-licence-name-observed.txt#L80-L80) として替えた。GPL-3.0 §2 も [*"for the term of copyright on the Program"*](rounds/2022-03-license-review-yateam-not-approved-observed-1of5.txt#L178-L178) と書く（同じ文で *irrevocable* に条件が付く）。
+
+**逆側（同じ重さで）。** (0) **逆の向きに直して承認された本文が在る。** Open Logistics License の最初の版は、期間を [*"term of the copyrights in the Subject Matter of the License"*](rounds/2022-04-license-review-open-logistics-license-observed-1of15.txt#L95) と書き、*perpetual* も並べていた。上の Chestek 氏の通の後、版 1.3 は期間の語を外して [*"worldwide and perpetual"*](rounds/2022-04-license-review-open-logistics-license-observed-13of15.txt#L292) だけを残し、理事会が承認した（2023-03-17）。1.7 草案はその反対に、*perpetual* を外して期間を残した。(i) *perpetual* は Apache-2.0 の語で、審査者はその働きを知っている。外せば説明の仕事が 1 つ増える。(ii) 存続期間の定めの無い権利（不正な抽出に対する権利など・1.4 §1.5）には *full term* の指す先が無い。1.4 の語なら、この問いは起きない。(iii) 仏民法の条が知的財産の許諾に当たるかは確かめていない。当たらなければ、理由 (b) は無くなる。(iv) Smith 氏は「説明が無い」と「外す必要が見えない」の両方を書いた。説明すれば前は消えるが、後は残る。
+
+**この節が establish しないこと。** 1.7 が門を通ること。OSI がこの答えで足りると読むこと。OSL-3.0 の語が ACD の広い権利の一覧にも同じように働くこと（OSL-3.0 は著作権と特許だけを挙げる）。OSL-3.0 の頁は、要約する読み手を通して読んだ（バイトの写しではない）。
+
+**持ち越し。** 変更の一覧は門の固定の対象なので、理由の 1 文は足していない。1.8 の草案を開いたら、項 1.7-20 に当たる項へ理由を書き、*perpetual* の語を期間の語と並べて残す形も比べる。
