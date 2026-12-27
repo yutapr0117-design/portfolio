@@ -412,6 +412,14 @@ _MUTATIONS_TAIL.append({
     "replace": '    if not b or (a and a.group(0) == b.group(0)) or b["since"] >= today:\n',
     "check": CHECK,
 })
+_MUTATIONS_TAIL += [{
+    "name": "Check 489: apply_swap_table が、表の行が直した番号をもう 1 度付け替える —— 出す版を替える日に、1.7 の番号になった字が別の条を指す "
+            "(2026-12-27・機械層 b4c023)",
+    "file": ROOT / ".github" / "scripts" / "apply_swap_table.py",
+    "find": "        if any(a < m.end() and m.start() < b for a, b in kept):\n            continue\n",
+    "replace": "",
+    "check": CHECK,
+}]
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [

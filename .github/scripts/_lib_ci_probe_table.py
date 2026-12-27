@@ -173,6 +173,7 @@ def tools489(draft_version: str) -> tuple:
         (["_selftest_ledger_revision.py"], r"ledger revision self-test: [1-9]\d* / [1-9]\d* passed"),
         (["_selftest_sheet_outputs.py"], r"sheet output self-test: [1-9]\d* / [1-9]\d* passed"),
         (["measure_clause_overlap.py", "--self-test-references"], r"clause reference controls: (\d+) / \1\b"),
+        (["apply_swap_table.py", "--self-test"], r"OK: 表を 1 か所だけに当て、番号を二重に付け替えない"),
         (["measure_patent_reach.py", "--self-test-sources"], r"source self-test: [1-9]\d* passed"),
         (["_selftest_topic_wrapping.py"], r"topic wrapping self-test: 36 / 36 passed"),
         (["verify_dossier_quotations.py", "--self-test-normalization"], r"self-test: [1-9]\d* passed"),
