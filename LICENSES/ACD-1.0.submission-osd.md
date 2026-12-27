@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -97,7 +97,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
-  effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question.
+  effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question. The annotation to OSD 5 lets a licence warn about export restrictions but not incorporate them; ACD-1.4 does neither. What that costs, and what a Dedicator who must block some downloads has promised, is answered in [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) (the question on export control and sanctions).
 - **OSD 6 (No discrimination against fields of endeavour).** <a id="acd-osd-6-rationale"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out

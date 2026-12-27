@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -594,6 +594,62 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 > who sues the Dedicator retains the permissions ACD already granted, and many reviewers regard defensive termination as a
 > feature (`against.md` #16 and the comparison in §1.5 of `comparison.md`). What the structure
 > buys is that the set-A/set-B question cannot arise here — there is no second set to explain.
+
+**Q. 輸出規制や制裁の法を、この本文はどう扱うのか。受け手への注意も書いていないが、配る側が特定の国からの入手を止めなければならないとき、§5.2(b) の約束に反しないか。（2026-12-28 追加・issue 21756）**
+
+ACD に向けて問われた記録は無い。物差しは OSD の側に在る。OSD 5 の注釈は輸出規制を名指して、注意は書いてよいが本文に組み込んではならないとし、Lawrence Rosen 氏は 2002-08-05 に RealNetworks の提出の草案へ、この注釈を引いて [*"Section 13.7 is problematic"*](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L229) と書いた。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **The text has no export or sanctions term, neither a restriction nor a reminder.** The
+> annotation to OSD 5 draws the line there: a licence may warn recipients that such laws exist,
+> [*"however, it may not incorporate such restrictions itself."*](rounds/2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt#L20)
+> ACD-1.4 stays on the permitted side by saying nothing. Section 4.3 conditions the licence on no
+> "restriction as to persons, groups, technologies, endeavours, or jurisdictions", and Section 10.1
+> imposes no obligation on You in respect of the Work, other than in Your capacity as a Dedicator.
+>
+> **Two approved licences say more.** CDDL-1.0 has the recipient agree that
+> [*"You alone are responsible for compliance"*](rounds/2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt#L23)
+> with export rules, and RPSL-1.0 makes the recipient
+> [*"solely responsible"*](rounds/2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt#L29)
+> for not exporting unlawfully. So a clause of that kind has not always stopped an approval, and we
+> do not say that it would. We leave it out because a duty to obey the law is a doubtful thing to
+> put on a recipient. In the 2021 review of the 3D Slicer License, whose text had one, Pamela
+> Chestek wrote that if the phrase is a condition, the licence ends when the licensee fails to act
+> lawfully, and that this [*"is a violation of OSD 6"*](rounds/2021-06-license-review-3d-slicer-chestek-condition-question-observed.txt#L108).
+> Whether it was a condition was the question Chestek was asking.
+>
+> **Silence has a cost.** ACD-1.4 says that it "reaches nothing else" beyond the Dedicator's own
+> rights (Section 11.4), but it does not mention export law, so a reader who meets "for any purpose
+> whatsoever" (Section 4.1) is not told that such laws still apply. They do. A Dedicator can say so
+> beside the files. A reminder there is not a condition, and it imposes nothing.
+>
+> **Can a Dedicator who must block some downloads keep the promise in Section 5.2(b)?** That
+> promise is not to impose on You "an obligation in respect of the Work" by an access condition, a
+> click-through or similar means. As we read it:
+>
+> - *Refusing to serve a country or a listed person* imposes no obligation on anyone. Nobody is owed
+>   a copy: under Section 13.3 the Dedicator has no duty to "continue to make the Work available".
+>   People who get the Work elsewhere hold the same permission. The Dedicator has also promised not
+>   to invoke "any law concerning the circumvention of such measures" against someone who gets round
+>   the block (Section 5.2(a)); whether that includes the law on unauthorised access to a computer is
+>   open. A government is not bound by that promise.
+> - *A page that makes You promise something first*, such as "I will not re-export this", is the kind
+>   of click-through that Section 5.2(b) names. The clause has no exception for what a law requires,
+>   so a Dedicator who is ordered to ask for that promise is in an unsettled position. The person who
+>   downloads is not: the permission does not depend on agreeing to anything (Section 2.3).
+> - *A host or mirror that is not a Dedicator* has promised nothing, and may set its own terms
+>   (Section 4.5).
+>
+> **One question we leave open** is whether sanctions law can treat the permission itself, given to
+> everyone and never withdrawn, as something supplied to a listed person. Every public licence meets
+> that question. ACD-1.4 does not claim an answer, and no lawyer has looked at it for us.
+
+**なぜこう答えるか**: OSD 5 の答え（`ACD-1.0.submission-osd.md`）は §4.3 の *"jurisdictions"* を引いて終わり、「特定の配布者の server へ入れるかは別の問い」と 1 文で分けている。`FAQ.md` の A14 は、公法の義務は消えないと答える。どちらも、OSD 5 の注釈が置いた線と、止める側の Dedicator が自分の約束を守れるかには答えていなかった。§5.2(b) の文は *access condition* を名指すので、地域の遮断も違反だと読まれやすい。禁じているのは義務を課すことだ、と先に分ける。
+
+**逆側**: (1) 注意の 1 文は、注釈が明文で許し、承認済みの本文にも在る。書かないのは選択で、法の不知を招く費用は受け手に落ちる。(2) Rosen 氏は 2021-06-08 に、法を守ると約束させるのは OSD を越えるとしつつ、注意を添えることは害にならないと書いた（[*"hurt to do so"*](rounds/2021-06-license-discuss-3d-slicer-rosen-drafting-not-for-amateur-observed.txt#L44) を否定する文）。氏の同じ通の *"OSI rejected"*（輸出の条の提出を退けた）は、CDDL-1.0 と RPSL-1.0 が承認されている事実とそのままでは合わない。退けられた提出の名は、氏の通からは分からない。(3) 遮断は義務を課さないという読みは我々のもので、*access condition* の語に重みを置けば逆にも読める。§15.1 は受け手に広い読みを選ばせるが、写しを受け取る権利までは与えない。(4) **1.7 草案では重くなる。** その 5.1 は課さないものに *"restriction"* を足しているので、遮断も「入手の条件による制限」だと読む余地が 1.4 より広い。出す版を替える日に、この答えの 1 つ目の点を書き直す。(5) CDDL と RPSL の語はモデルを通した取得の片で、原文を開いて確かめていない。承認の理由を述べた記録も読んでいない。
+
+**合否**: (1) 「輸出の条を持つ本文は承認されない」と書いていないか（2 本が承認済み）。(2) 遮断と、約束を求める頁とを分けているか。(3) 制裁の法についての結論を書いていないか。
 
 **Q. ソースコード・モデル・データを 1 つの定義に束ねるのは問題ではないか。（2026-12-26 追加・issue 21648）**
 

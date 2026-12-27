@@ -1,0 +1,36 @@
+Source: https://opensource.org/osd-annotated
+        https://spdx.org/licenses/CDDL-1.0.html
+        https://spdx.org/licenses/RPSL-1.0.html
+        https://opensource.org/licenses
+Law: OSI: The Open Source Definition (Annotated), item 5; export clauses of two approved licences (CDDL-1.0, RPSL-1.0). Not a statute
+Articles: OSD 5, CDDL-1.0 Section 9, RPSL-1.0 Section 12.7, OSI Approved Licenses list (4 sections below; 13 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-27 19:24:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 6cd31f5553ddf4d1cc2f9e37c42f7ba738fe98d99e67d565fb82d6a7dd90cb08 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.3, 5.2, 10.1, 11.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== OSD 5 (The Open Source Definition, Annotated) =====
+"The license must not discriminate against any person or group of persons."
+"Some countries, including the United States, have export restrictions for certain types of software."
+"An OSD-conformant license may warn licensees of applicable restrictions and remind them that they are obliged to obey the law;"
+"however, it may not incorporate such restrictions itself."
+(Note) The first line is the criterion; the other three are from the Rationale printed under it, in order. The page says it was last modified on February 16, 2024. The same three lines were quoted by Lawrence Rosen on license-discuss on 2002-08-05 (2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt), from a copy that did not pass through a model.
+===== CDDL-1.0 Section 9 (Miscellaneous) =====
+"You agree that You alone are responsible for compliance with the United States export administration regulations"
+"(and the export control laws and regulation of any other countries)"
+"when You use, distribute or otherwise make available any Covered Software."
+(Note) One sentence of Section 9, in three segments, in order, from the SPDX copy; the tool reported its stored copy as retrieved 2026-12-27 09:20 UTC.
+===== RPSL-1.0 Section 12.7 (Export/Import Laws) =====
+"Export/Import Laws. This software is subject to all export and import laws and restrictions and regulations"
+"of the country in which you receive the Covered Code and You are solely responsible for ensuring that You"
+"do not export, re-export or import the Covered Code or any direct product thereof in violation of any such"
+"restrictions, laws or regulations, or without all necessary authorizations."
+(Note) The whole of Section 12.7, in segments, in order, from the SPDX copy. The draft that Lawrence Rosen commented on in August 2002 numbered its export clause 13.7; its words were not compared with these.
+===== OSI Approved Licenses list =====
+"CDDL-1.0"
+"RPSL-1.0"
+(Note) Both identifiers are on the list. The tool gave the category of CDDL-1.0 as "Popular / Strong Community" and of RPSL-1.0 as "Non-Reusable"; stored copy retrieved 2026-12-27 08:38 UTC.
