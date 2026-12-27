@@ -125,10 +125,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
   16. Section 2.1 [ACD-1.0 Section 3.1, 3.2, 3.3]. Narrower for recipients. A
       co-owner's share is not surrendered where surrender would hand it to
       another co-owner, until every other co-owner has dedicated its share or
-      is bound; and a right the Dedicator has only under a licence from someone
-      else is neither surrendered nor waived. The licence of Section 2.2 covers
-      the first, and covers the second as far as that Section says. The rights
-      to remuneration that are surrendered are those under the Covered Rights.
+      is bound; and a right the Dedicator has under a licence from someone else
+      is neither surrendered nor waived. The licence of Section 2.2 covers the
+      first, and covers the second as far as that Section says. The rights to
+      remuneration that are surrendered are those under the Covered Rights.
   17. Section 2.1 [ACD-1.0 Section 3.2, 3.3]. Wider for recipients. Rights to
       compensation, remuneration, levy, or royalty are given up whether they
       arose before or after the Dedication was applied, and by the waiver as
@@ -138,8 +138,8 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       who had dedicated nothing, and the licence over that share could then be
       lost; the exception for a co-owner's share avoids this.
   18. Section 2.2 [ACD-1.0 Section 4.1, 4.2, 6.1, 7.1, 7.2]. Narrower for
-      recipients. Where the Dedicator has a Covered Right only under a licence
-      from someone else, the licence of that Section gives You no more than the
+      recipients. Where the Dedicator has a Covered Right under a licence from
+      someone else, the licence of that Section gives You no more than the
       Dedicator may pass on, when the licence first reaches that right or at
       any later time, without breaking a duty to, or owing a payment to,
       another person. ACD-1.0 stated no such limit, and did not settle whether
@@ -449,20 +449,21 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       applied; ACD-1.0 did not say when.
   50. Section 7.2 [ACD-1.0 Section 2.8, 2.9, 5.1, 5.2, 5.3, 12.2, 12.4]. Wider
       for recipients. The whole Dedication binds those named, except that a
-      person named only as entitled to enforce Moral Rights or an author's
-      personal interests is bound for Sections 2.5(c) and 2.6; ACD-1.0 bound
-      them to its Sections 3, 4, 6, and 8 and to the covenants of its Sections
-      5.1, 5.2, and 12.2. Later exclusive licensees who are or become entitled
-      to enforce the right or to recover for its infringement, holders of a
-      security interest who become entitled to enforce it, and those who later
-      take an application, a claim the Dedicator may enforce but does not own
-      or the right to enforce it, a right on which a claim of Section 2.5(d)
-      rests, or, to the extent that Section 5.6 limits it, a right in the
-      Dedicator's other material, are named; ACD-1.0 named successors and those
-      to whom a Covered Right or a patent claim is transferred. Those who may
-      enforce Moral Rights or an author's personal interests are bound after a
-      dissolution as well as after a death, however their entitlement arose,
-      and as to the waiver and the consent as well as the covenant.
+      person named only as entitled to exercise or enforce Moral Rights or an
+      author's personal interests is bound for Sections 2.5(c) and 2.6; ACD-1.0
+      bound them to its Sections 3, 4, 6, and 8 and to the covenants of its
+      Sections 5.1, 5.2, and 12.2. Later exclusive licensees who are or become
+      entitled to enforce the right or to recover for its infringement, holders
+      of a security interest who become entitled to enforce it, and those who
+      later take an application, a claim the Dedicator may enforce but does not
+      own or the right to enforce it, a right on which a claim of Section
+      2.5(d) rests, or, to the extent that Section 5.6 limits it, a right in
+      the Dedicator's other material, are named; ACD-1.0 named successors and
+      those to whom a Covered Right or a patent claim is transferred. Those who
+      may exercise or enforce Moral Rights, or any protection of an author's
+      personal interests, are bound after a dissolution as well as after a
+      death, however their entitlement arose, and as to the waiver and the
+      consent as well as the covenant.
   51. Section 7.3 [ACD-1.0 Section 2.9]. Narrower for recipients. ACD-1.0 said
       that the Dedication is fully performed when it is applied, leaves no
       continuing obligation on the Dedicator, and so is not executory. That is
@@ -670,36 +671,38 @@ Removed from ACD-1.0:
   text).
 
   Statements: 2.6 (that no separate instrument, assignment, or agreement is
-  required; under Section 10.4 the submission applies the Dedication, once the
-  notice of item 12 is shown; for what may be asked of a contributor, see item
-  41); 4.1 ("whatsoever", after "for any purpose"); 4.5 (that nothing limits
-  what Your own terms may be, requires them to reproduce this text, or obliges
-  You in respect of Your recipients, and that Your terms may impose conditions
-  on them; Section 4.3 lets You choose any terms, with the limit of item 34,
-  and Section 4.1 imposes nothing on You); 6.1 ("commercial or non-commercial",
-  of Computational Use; Section 2.2 licenses it for any purpose, and Section
-  4.2 limits no permission by purpose); 7.2 (that extraction may be done
-  "repeatedly and systematically, without limit and without condition"; Section
-  2.2 names extracting and re-utilising, for any purpose, and Section 4.1 says
-  that no condition is imposed); 9.1 (that the Work may consist of
-  machine-generated material; Section 3.2 covers any such part); 10.3 (that a
-  custom creates no obligation, and that not observing a request is no breach;
-  Section 4.4 says that requests and expectations create none); 2.5 (that the
-  Dedicator will not call the Dedication "unsupported"; Section 5.3 keeps
-  "ineffective"); 2.8 (that a transferee may not make a Reservation in respect
-  of the Work; Section 7.2 binds the transferee to the whole Dedication, and so
-  to the promise of Section 3.1 to make none that identifies the Work); 2.9
-  (that nothing "revives a right given away"; Section 7.3 says that nothing
-  ends or is suspended); 5.3 (that the covenants "run with the Work"); 11.2
-  (the Dedicator as an example of nominative reference; Section 6.2 keeps
-  stating truthfully who made the Work); 11.3 (that the Dedication does not
-  make a false statement true); 15.6 (that the Dedication creates no agency,
-  partnership, employment, or joint venture); 15.7 (that it is "intended to
-  operate under the law of each jurisdiction in which the Work is used";
-  Section 9.3 says only that no law and no forum is chosen); 16.3 (that the
-  text is not specific to any project, person, organisation, jurisdiction, or
-  field, and that applying it needs no relationship with its authors; Section
-  10.3 keeps that it needs no permission from them and no notice to them).
+  required; under Section 10.4 the submission applies the Dedication, if the
+  notice of item 12 was shown, with the exceptions and the timing that items 66
+  and 67 give; for what may be asked of a contributor, see item 41); 4.1
+  ("whatsoever", after "for any purpose"); 4.5 (that nothing limits what Your
+  own terms may be, requires them to reproduce this text, or obliges You in
+  respect of Your recipients, and that Your terms may impose conditions on
+  them; Section 4.3 lets You choose any terms, with the limit of item 34, and
+  Section 4.1 imposes nothing on You, other than as item 31 says); 6.1
+  ("commercial or non-commercial", of Computational Use; Section 2.2 licenses
+  it for any purpose, and Section 4.2 limits no permission by purpose); 7.2
+  (that extraction may be done "repeatedly and systematically, without limit
+  and without condition"; Section 2.2 names extracting and re-utilising, for
+  any purpose, and Section 4.1 says that no condition is imposed); 9.1 (that
+  the Work may consist of machine-generated material; Section 3.2 covers any
+  such part); 10.3 (that a custom creates no obligation, and that not observing
+  a request is no breach; Section 4.4 says that requests and expectations
+  create none); 2.5 (that the Dedicator will not call the Dedication
+  "unsupported"; Section 5.3 keeps "ineffective"); 2.8 (that a transferee may
+  not make a Reservation in respect of the Work; Section 7.2 binds the
+  transferee to the whole Dedication, and so to the promise of Section 3.1 to
+  make none that identifies the Work); 2.9 (that nothing "revives a right given
+  away"; Section 7.3 says that nothing ends or is suspended); 5.3 (that the
+  covenants "run with the Work"); 11.2 (the Dedicator as an example of
+  nominative reference; Section 6.2 keeps stating truthfully who made the
+  Work); 11.3 (that the Dedication does not make a false statement true); 15.6
+  (that the Dedication creates no agency, partnership, employment, or joint
+  venture); 15.7 (that it is "intended to operate under the law of each
+  jurisdiction in which the Work is used"; Section 9.3 says only that no law
+  and no forum is chosen); 16.3 (that the text is not specific to any project,
+  person, organisation, jurisdiction, or field, and that applying it needs no
+  relationship with its authors; Section 10.3 keeps that it needs no permission
+  from them and no notice to them).
 
   Parts of a list: 1.2 (the examples of material); 2.3 (sign, register,
   request; Section 4.2 says that You need not know of or accept the Dedication,
