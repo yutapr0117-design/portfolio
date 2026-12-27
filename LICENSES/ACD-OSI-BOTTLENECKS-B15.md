@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目)
 ---
@@ -83,7 +83,7 @@ is considered program code and therefore copyrightable**."*
 
 **逆側（2）。** 有利な読みも 1 つある —— **不承認の理由が OSD 違反ではなかった**ということは、
 **主題が近いと判定されれば OSD 側の審査に進む**ということでもある（同じ記録で、
-理事会は否決を *"only if it violates the OSD"* に狭めている・§B2 節）。
+理事会は否決を *"only if it violates the OSD"* に狭めている・§B2 節。**2026-12-27 追記**: その後の却下には、この狭さどおりでないものがある —— 2026-02-20 は適合を判定できない曖昧さ、2026-09-24 は起草の質と応答の形が理由だった・`ACD-1.0.board-decisions.md` §2・§4a）。
 **ただしそれは「否決されにくい」であって「承認される」ではない** ——
 **"not approved" のまま留め置かれる第 3 の帰結**がこの instrument にも開いている。
 
