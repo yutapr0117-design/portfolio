@@ -447,7 +447,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **この節が establish しないこと**: いまの理事会が、不明確な語を理由に却下すること。答えの遅れが却下の理由になること。個人の steward が退けられること。読んでいない行に、ACD に当たる字が無いこと。
 
-**反映**: B3・B13 に、2005 年の CeCILL の却下（不明確な語・説明が得られない）と 2013 年の承認を 1 行で（逆側 2 つき）→ ドシエ / `REVISION-PROTOCOL.md` §3.8 の「答えること」の段に Open-Realty（動議の理由は字の不一致、という限定つき・逆側 3）→ ドシエ / against の 10 番（steward は個人）に Radcliffe 氏 2005 の案（逆側 6 つき）→ ドシエ / `ACD-1.0.board-decisions.md` §8.7 に、同じ回の 9 本の採決（3 つの基準が実際に当てられた形）への指し先 → ドシエ / 議事録の行の読了の記録 → 機械層（議題 155 の固定の一覧）/ 本文: なし。
+**反映**: B3・B13 に、2005 年の CeCILL の却下（不明確な語・説明が得られない）と 2013 年の承認を 1 行で（逆側 2 つき）→ ドシエ / `REVISION-PROTOCOL.md` §3.8 の「答えること」の段に Open-Realty（動議の理由は字の不一致、という限定つき・逆側 3）→ ドシエ / against の 10 番（steward は個人）に Radcliffe 氏 2005 の案（逆側 6 つき）→ ドシエ / `ACD-1.0.board-decisions.md` §8.7 に、同じ回の 9 本の採決（3 つの基準が実際に当てられた形）への指し先 → ドシエ / 議事録の行の読了の記録 → 機械層（議題 155 の固定の一覧）/ 本文: なし。 / 2026-12-28 追記（issue 21764）: Open-Realty の動議の理由を、いまの ACD（出す版 1.4・適用 1.6）に当てた → `ACD-1.0.review-responses-boilerplate.md` Q32・`REVISION-PROTOCOL.md` §2・`QUESTION-INDEX.md`
 
 読んだ議事録（写し）:
 - `rounds/2026-12-24-osi-board-minutes-2005-07-15-snapshot.txt`
