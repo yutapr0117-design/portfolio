@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -630,6 +630,21 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > how any jurisdiction answers it, or on whether the answer changes. The
 > uncertainty exists in the world; Section 9 keeps it off the user's path
 > instead of pretending it away.
+>
+> **Mixed files.** On 2026-03-15 Pamela Chestek, a member of the License Committee, put these questions to another submission, the AI-MIT License, whose text asked the author to tick how much of the code was AI-generated. They fit ACD-1.4, so here are its answers.
+>
+> | The question | ACD-1.4 |
+> |---|---|
+> | Mixed content in one file: [*"what is your solution to that?"*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L36-L36) | One grant for the whole file. The Dedicator claims nothing in the machine-generated parts (§9.2), and where a right does subsist in any part and this Dedication reaches it, the Dedication applies to it (§9.2). There is no box to tick |
+> | [*"How will users know which code is which?"*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L38-L39) | From ACD-1.4 they will not. Nothing in it asks anyone to mark the parts. It says that You need not determine this, and that no permission depends on it (§9.3) |
+> | If only part is AI-generated, [*"does it matter that some of it is?"*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L40-L40) | Not for what this Dedication permits (§9.3) |
+> | [*"doesn't the user have to assume that someone owns copyright in the code and behave accordingly?"*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L41-L42) | The user may assume it. If the owner is the Dedicator, or a contributor who became one (§2.6), nothing changes: the permission is already given, for a right that subsists now or is later held to (§9.2), and it asks for nothing in return (§10.1). If the owner is anyone else, yes |
+>
+> **Where that last "yes" bites.** This Dedication reaches only rights the Dedicator holds (§2.7). A part that someone added later under other terms, or a passage of another person's code that a tool reproduced, is outside it, and the file may not say so. The one help in the text is that a Dedicator who includes a contribution made on other terms undertakes to identify it (§2.6). Someone who needs to know which parts a machine wrote, for a copyright registration or a supply-chain record, learns nothing from ACD-1.4.
+>
+> Earlier the same day Chestek wrote of AI-MIT's statement that its author claims no copyright: [*"It doesn't matter whether the law would characterize the code as copyrightable"*](rounds/2026-03-license-review-ai-mit-chestek-contractual-statement-of-status-observed.txt#L43-L44), and [*"It gives adopters security about their use."*](rounds/2026-03-license-review-ai-mit-chestek-contractual-statement-of-status-observed.txt#L47-L47) Section 9.2 has a statement of the same kind. We do not offer those sentences as a view of ACD: they were about another text, which Chestek called [*"contractually adopted"*](rounds/2026-03-license-review-ai-mit-chestek-contractual-statement-of-status-observed.txt#L44-L44), while ACD-1.4 asks nobody to agree to it, and the version of AI-MIT that followed was one Chestek said [*"must be rejected"*](rounds/2026-03-license-review-ai-mit-chestek-not-responsive-observed.txt#L27-L27), because it assumed SPDX tags that had not been added. ACD-1.4 needs no such tag.
+
+**2026-12-27 に足した（issue 21737）**: 「Mixed files」から後ろ。冊はこの通を「噛み合わない返信」の例としてだけ引いていた（`ACD-1.0.review-readings-6.md` §1.469）。**逆側**: 表の 2 行目と最後の行は不利な答えで、先に自分から書いた。Josh Berkus 氏も同じ会話で、混ざった計画から部品を写す人は何が当たるか分からないと書いた（`ACD-1.0.review-readings.md` §1.212 の表）。AI-MIT は 2026-03-19 に取り下げられたので、この問いに委員会が結論を出した記録は無い。
 
 ### §10 / §11 —— 「条件ではない」と繰り返すのはなぜか
 
