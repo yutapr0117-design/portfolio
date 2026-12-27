@@ -26,10 +26,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.6 (DRAFT). Not part of the Dedication.
       LICENSES/CHANGES-ACD-1.7.txt and of
       LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt). A contributor who submits
       material in confidence may then place a narrower notice until the
-      material is first made available; read the other way, the ACD-1.6 wording
-      asked for that notice by the time the material was sent, although the
-      Dedication applied to it only from that later time. Narrower for
-      recipients in that case only. (+3 words.)
+      material it was sent for is first made available, by anyone, with that
+      Contribution included, as Section 10.2 describes; read the other way, the
+      ACD-1.6 wording asked for that notice by the time the material was sent,
+      although the Dedication applied to it only from that later time. Narrower
+      for recipients in that case only. (+3 words.)
 
     * Section 1.3; Section 1.10; Section 2.5; Section 5.1; Section 6.4; Section
       9.1; Section 10.2; Section 10.4; Section 10.5: wording is shortened,
