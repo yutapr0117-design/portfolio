@@ -57,6 +57,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   exclusivity, check the acts, territory and term it covers and any right you kept to license
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
   the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
+- **If you act for a university or a public laboratory, the grant is the institution's, not one team's.** In ACD-1.4 the licences of Sections 8.1 and 8.4 are under every claim the applying entity owns, whichever department made the invention, within what those Sections reach. If you can give only the author's own inventions, use ECL-2.0, an approved licence with that limit. Check your funding agreements and, for a US federal agency, 35 U.S.C. 209(f) before you apply ACD; the reasons are in [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §8, the question on universities.
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. In ACD-1.4 the exceptions cover patent infringement, trademark or name rights, false representations, and an agreed payment for providing a copy or a service other than permission to use the work. Read literally that reaches
   a claim against someone who attacks you with a tool you released

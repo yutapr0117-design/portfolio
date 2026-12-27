@@ -1,0 +1,23 @@
+Source: https://www.law.cornell.edu/uscode/text/35/209
+        https://www.law.cornell.edu/uscode/text/35/202
+Law: 35 U.S.C. (United States Code, Title 35)
+Articles: §209(f), §202(c)(7)(B) (2 sections below; 4 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-26 18:08:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 1b13ac5188a3f44caf35a359b8ce8cdb55649d8daebc22a1744e12553d9808e8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 8.1, 8.4, 8.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 35 U.S.C. §209(f) (Licensing federally owned inventions — plan) =====
+(f) "No Federal agency shall grant any license under a patent or patent application on a federally owned invention"
+(f) "unless the person requesting the license has supplied the agency with a plan for development or marketing of the invention"
+（注・要約で、法の語ではない）(f) の残りは、その計画を秘密の商業・財務の情報として扱い、5 U.S.C. 552 の開示の対象にしないと定める。
+===== 35 U.S.C. §202(c)(7)(B) (Disposition of rights — nonprofit organizations) =====
+(c)(7) "In the case of a nonprofit organization,"
+(c)(7)(B) "a requirement that the contractor share royalties with the inventor"
+（注・要約で、法の語ではない）(c) は、小企業か非営利の組織との資金の契約に置く定めの一覧で、(7) は非営利の組織の分。(A) は連邦の機関の承認なしに米国の権利を譲渡しないこと、(C) は残った収入を研究か教育に使うこと、(D) は許諾で小企業を優先することを、限りつきで挙げる。
+（注）Cornell LII（209 条: https://www.law.cornell.edu/uscode/text/35/209・202 条: https://www.law.cornell.edu/uscode/text/35/202）。道具は 125 字以内の片だけを逐語で返した。道具が返した頁の写しの時刻は、209 条が 2026-12-26 18:08 UTC、202 条が 2026-12-21 21:57 UTC で、道具へ頼んだのは 2026-12-27 00:24 UTC。
+（注）209 条 (a) は独占の許諾の条件、204 条は国内の製造の優先で、どちらもここでは写していない。規則（37 CFR part 404）は頁の本文が返らず、読めていない。

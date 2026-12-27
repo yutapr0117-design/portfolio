@@ -736,3 +736,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-04-18・McCoy Smith 氏と Pam Chestek 氏を委員会へ招く決議・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-04-18-snapshot.txt` |
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-05-16・委員会の 5 人の名簿・外の専門家を招きたい・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-05-16-snapshot.txt` |
 | 2026-12-25 | SPDX が保持する OSI 承認済みのライセンスの本文（141 本の全数） | **観測（許諾者を取り込んだ会社の自分の特許を名指して外す 0・寄与の時の特許に限って結果として外す 1・許諾する者を同じ支配の下の会社の全部と定める 4・後から得る特許に語で届く 33 のスクリプトの数え・15 か所を byte のまま・against-2 #362 と errata E112 の前例）** | `2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt` |
+| 2026-12-27 | 米国法典 | 観測（35 U.S.C. §209(f) の計画の要件と §202(c)(7)(B) の発明者への分配・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない） | `2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt` |
