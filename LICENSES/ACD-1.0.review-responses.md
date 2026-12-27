@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -444,6 +444,73 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 **なぜこう答えるか**: 同じ人は 2025-05-24 に、AI のモデルのライセンスの審査で、受け入れられている少数の条件について *"the benefit gained was worth the impairment"* という価値の判断があったと書いた（`review-readings-7.md` §1.487）。ACD は受け手への条件を持たないので、量る「害」は条件ではなく、長さ・増殖・献呈する側の費用になる。それを先に言わないと、審査者が言う。
 
 **逆側**: (1) この文は、一覧に無い理由で不承認にできる、と説く文である。ACD に有利な文ではない。(2) 量る側の証拠が弱い。1.4 を使っている所はいまは無く、どの版でも、使ったのは起草した側のこのリポジトリだけである（B2・下の A2）。Piana 氏は 3 日後の同じ会話で、使われる見込みは要件ではないが審査を始めるかを決めるときに見ると書いた（反論の地図の O7）。(3) 引用は Fleming 氏の通の中の形で、Chestek 氏の元の通は写していない。(4) 語数・条番号は 1.4 のもので、出す版を替える日に当て直す。
+
+#### 解けなければ承認を控えると理事会が挙げた 3 つの論点（2017 年）—— 特許の文・非対称の条・条の拡張可能性（2026-12-28 追加・issue 21741）
+
+**問いの出所**: ACD に向けて問われた記録は無い。OSI の理事会の 2017 年 4 月の対面の議事録が、list で解けなければ承認を控える論点の一覧を作ると書き、3 つを挙げた（`ACD-1.0.review-readings-14.md` §1.601）。上の「裁量」の中身を、理事会自身が書いた数少ない文である。
+
+> **English (ACD-1.4):**
+> "In April 2017 the OSI Board noted a plan to make a list of
+> [*"controversies that would lead the Board to decline to approve if unresolved on the list"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L190).
+> It named three: patent language, asymmetric terms and extensibility of terms. These are
+> notes of a meeting, not a rule, and we do not know whether the list was made. They are
+> still fair questions to put to ACD-1.4.
+>
+> **Patent language: we expect an argument here.** The same notes say that the
+> [*"Explicit restriction on patent license"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L186)
+> in CC0 had raised controversy. ACD-1.4 goes the other way. Section 8.1 grants a patent
+> licence, and Section 8.2 says that suing the Dedicator does not end it. Two points stay
+> open. Section 8.4 grants a licence for models and outputs made from the Work, in a form
+> we have not found in an approved licence. (UPL-1.0, approved in 2015, also reaches past
+> the work, but to works that the licensor lists.) A company with patents may think it too
+> wide to give. And Section 8.1 does not say whether it covers a patent claim that is
+> infringed only when a contribution is combined with the project (erratum E95).
+>
+> **Asymmetric terms: the example in the notes is not in this text, but a reviewer may
+> raise three others.** The example is the Upstream Compatibility License as first submitted,
+> where [*"upstream authors get a special  permissive license that no one else gets"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L201).
+> The notes ask whether that conflicts with OSD 5, or may justify rejection on policy
+> grounds. They describe version 1.0 as the form in which everyone gets the same licence,
+> and [its approval](rounds/2017-04-and-2019-08-license-lists-bsd-patent-approval-and-cc0-disposition-observed.txt#L16-L17)
+> was announced on 5 April 2017. The point is still live. In December 2025 McCoy Smith
+> wrote of contributor clauses that impose
+> [*"non-reciprocal conditions"*](rounds/2025-12-license-discuss-contributor-clauses-smith-nonreciprocal-observed.txt#L28-L31)
+> that this *"makes the license discriminatory"*, and Josh Berkus saw no OSD violation
+> [*"unless"*](rounds/2025-12-license-discuss-contributor-clauses-berkus-asymmetry-observed.txt#L38-L39)
+> such clauses *"specifically create an asymmetry"*.
+>
+> In ACD-1.4 a contributor becomes a Dedicator of the contribution, under the same text,
+> unless they state otherwise when submitting it (Section 2.6). What the contributor gives goes to every You, not to the first author
+> alone, and Sections 13 and 14 protect the contributor for it as they protect the first
+> author. So it is not open to the objection Carlo Piana made in December 2025 to another text,
+> that its wording [*"creates two different sets of copyright holders"*](rounds/2025-12-license-review-qmdeve-piana-authors-contributors-observed.txt#L22).
+> Three differences may still be raised. Sections 13 and 14 do not protect someone
+> who only passes the Work on. Only the Steward may publish a new version under the name
+> (Section 16.4). And a project may ask its contributors for more in a separate agreement,
+> because Section 2.6 leaves that to the project. The first two are examined in
+> [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-i.
+>
+> **Extensibility of terms: the notes do not say what was meant.** If the worry is that
+> somebody can add terms later, the Dedication is Sections 1 to 16 (Section 1.1), and
+> nothing in it lets the Dedicator add a term to a copy already made available (Section
+> 2.2). It has no "or later version" clause, so a new version changes nothing for a Work
+> already dedicated. A recipient may put their own terms on what they pass on (Section
+> 4.5), as with MIT, and the people downstream keep the original grant (Section 4.6).
+>
+> **What this does not show.** The notes are more than nine years old, and we do not say
+> that today's Board would name the same three. The nearest published criterion now is
+> that no term may structurally favour the licensor, which [`REVIEWERS.md`](REVIEWERS.md)
+> answers. No lawyer has checked this."
+
+**なぜこう答えるか**: 3 つのうち、1 つ目（特許の文）は ACD がいちばん問われやすい所（B7）で、「当たらない」とは言えない。だから先に置き、開いている 2 点を自分から挙げた。2 つ目は、議事録の例（上流の作者だけが広い許しを受ける形）が 1.4 に無いことを条で示し、残る 3 つの差を並べた。3 つ目は議事録が意味を書いていないので、意味を決めずに、いちばん当たりそうな読みにだけ答えた。
+
+**逆側**:
+1. 議事録の箇条を引くこと自体が、承認を控える理由の候補を審査者に渡す。いまの公表された基準だけに答えれば足りる、という考え方も在る。
+2. 寄与した人と最初の作者は、文の上では同じ Dedicator でも、同じ重さを負うとは限らない。特許を多く持つ会社が小さな直しを送るとき、§8.1 と §8.4 はその会社の特許に及ぶ。
+3. 対象外の素材を示す §2.6 の約束は、取り込んだ Dedicator だけが負う。最初の作者の側に重い差で、受け手には及ばない。英語の答えは、審査者が挙げそうな 3 つに絞り、これは並べていない。
+4. 非対称の問いに理事会が答えを出した記録は、手元に無い。議事録は問いを書いただけで、2017-02-08 に Fontana 氏は、はっきりさせるには実際の提出がよいと書いた（`ACD-1.0.review-readings.md`）。
+
+**出す版を替える日**: 1.6 以後の 5.4(d) は、寄与を受け取った Dedicator が、寄与した人にその寄与についての条件を求める余地を開く。寄与の非対称の段は、1.7 か 1.8 ではこのまま使えない（`ACD-1.6-CHANGELIST-3.md` の OSD 5 の節から当て直す）。
 
 ---
 
