@@ -742,3 +742,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-26 | 条約・日本法・ドイツ法 | **観測（実用新案が特許・意匠と別の権利として並ぶ条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt` |
 | 2026-12-26 | ドイツの管理団体 | **観測（管理団体の約款の改定と、同意をみなす条・PDF から手元で取り出した。法令ではなく契約の見本）** | `2026-12-26-de-gema-berechtigungsvertrag-2026-17-27-snapshot.txt` |
 | 2026-12-26 | ドイツ民法典 | **観測（BGB 308 条 5 号の全文・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-de-bgb-308-nr5-full-snapshot.txt` |
+| 2026-12-27 | 米国法典 | 観測（35 U.S.C. §209(f) の計画の要件と §202(c)(7)(B) の発明者への分配・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない） | `2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt` |
