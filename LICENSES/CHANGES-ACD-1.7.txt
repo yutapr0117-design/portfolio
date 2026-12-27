@@ -409,7 +409,9 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        Leaving out attribution is, by itself, no false representation; ACD-1.4
        said this only of keeping a notice. What a false representation falls
        outside of is named: Sections 2.5(c), 2.5(d), and 2.6, and not the whole
-       Dedication.
+       Dedication. A false claim by someone else to have made the Work is not
+       outside the waiver, the consent, and the covenant; ACD-1.4 could be read
+       to keep the Dedicator's Moral Rights against it (Section 12.5).
    1.7-45. Section 6.4 [ACD-1.4 Section 11.4]. The same in effect. The
        permission that data protection law, or a right of privacy, publicity,
        or personality, requires for another person's data, likeness, voice, or
@@ -420,10 +422,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-46. Section 7.1 [ACD-1.4 Section 2.2, 2.5]. Narrower for recipients. The
        rule that silence, delay, and non-enforcement narrow nothing is stated
        for a copy of the Work that has been made available; ACD-1.4 stated it
-       of anything the Dedication gives away. Section 4.1 still says, of any
-       copy, that no permission narrows under the Dedication for any reason.
-       The sentence that nothing permits the Dedicator to withdraw is gone; the
-       word "irrevocably", which ACD-1.4 also used, stays.
+       of anything the Dedication gives away. Section 4.1 says, without that
+       limit, that no permission narrows under the Dedication for any reason
+       (item 1.7-29). The sentence that nothing permits the Dedicator to
+       withdraw is gone; the word "irrevocably", which ACD-1.4 also used,
+       stays.
    1.7-47. Section 7.2 [ACD-1.4 Section 1.4, 2.8, 5.3, 8.1]. Narrower for
        recipients. A successor is bound as to what it acquires from the
        Dedicator after the Dedication is applied, and does not become a
@@ -591,10 +594,12 @@ No change in effect:
   Section 6.3 as an exception, which ACD-1.4 Section 11.3 was in effect); 7.3
   [2.9]; 9.2 [12.6, 15.2] (but what is reformed or severed can now be a part of
   a Section, as the end of this list says); 9.3 [15.3, 15.4]; 10.3 [16.3]; 10.5
-  [16.4] (but a re-encoding need no longer be into a machine-readable form, and
-  the sentence that applied Section 16.4 of ACD-1.4 to a new version as well is
-  gone: Section 10.5 lets anyone distribute a new version, and says that anyone
-  may modify this text); 10.6 [16.5]; 10.7 [10.5, 16.6].
+  [16.4] (but a re-encoding need no longer be into a machine-readable form; the
+  words that the text may be copied "in any medium, for any purpose, without
+  charge or permission" are gone, and Section 10.5 states no limit on copying
+  it verbatim; and the sentence that applied Section 16.4 of ACD-1.4 to a new
+  version as well is gone: Section 10.5 lets anyone distribute a new version,
+  and says that anyone may modify this text); 10.6 [16.5]; 10.7 [10.5, 16.6].
 
 Removed from ACD-1.4:
   preamble (reasons only; it said that nothing in it qualified the operative
@@ -605,9 +610,7 @@ Removed from ACD-1.4:
   Section on machine-generated material does not deny who made the Work; it was
   a statement about history; it also sent a false claim of authorship to
   Section 11.3, and Section 6.3 speaks only of a false claim about the
-  Dedicator, so the Moral Rights that Section 12.5 of ACD-1.4 could be read to
-  keep against someone else's false claim to have made the Work are given up
-  here).
+  Dedicator; item 1.7-44 gives the effect).
 
   Words of ACD-1.4 that are gone although their clause has a counterpart, where
   we read the effect as kept. Reasons given inside a clause: 1.6 (that no
@@ -618,43 +621,46 @@ Removed from ACD-1.4:
   states why it matters), 4.5 (that the licence imposes no condition), 8.2 (why
   there is no patent retaliation provision; Section 4.1 says that nothing
   terminates), 10.4 (why there is no termination provision), 12.3 (the purpose
-  of the dedication), and 12.5 (what survives, except as the entry for 9.4
-  above says). Statements: 2.3 (that nothing You do or fail to do can cause You
-  to lose a permission; Section 4.1), 2.6 (that no separate instrument,
-  assignment, or agreement is needed to place a Contribution under the
-  Dedication; under Section 10.4 the submission applies it, once the notice of
-  item 1.7-10 is shown), 4.1 (ACD-1.4 put "whatsoever" after "for any purpose";
-  Section 2.2), 4.5 (that nothing limits what Your own terms may be, requires
-  them to reproduce this text, or obliges You in respect of Your recipients,
-  and that Your terms may impose conditions on them; Section 4.3 lets You
-  choose any terms, with the limit of item 1.7-31, and Section 4.1 imposes
-  nothing on You), 6.1 (ACD-1.4 said "whether or not commercial" of
-  Computational Use; Section 2.2 licenses it for any purpose, and Section 4.2
-  limits no permission by purpose), 6.4 (that whether a right subsists in a
-  model or an output is not decided), 9.1 (that the Work may consist of
-  machine-generated material; Section 3.2 covers any such part), 9.2 (that the
-  Dedication adds nothing where no right subsists), 11.3 (that the Dedication
-  does not make a false statement true; Section 6.3), 11.2 (naming the
-  Dedicator as an example of nominative reference; Section 6.2 keeps stating
-  truthfully who made the Work), 16.3 (that the Dedication is not specific to a
-  project, person, organisation, jurisdiction, or field, and that applying it
-  needs no relationship with its authors; Section 10.3 keeps that it needs no
-  permission from them and no notice to them), and 16.4 (that each name and
-  identifier in this family continues to denote one fixed text; Section 10.5
-  keeps the rule itself). Parts of a list: 2.3 (sign, register, request;
-  Section 4.2 says that You need not know of or accept the Dedication, or
-  inform anyone of anything), 4.3 (the character, size, and revenue of the
-  user, and the number of users; Section 4.2 names field, jurisdiction,
-  purpose, scale, and identity), 5.2 (click-through terms; Section 5.1 covers
-  any other collateral means), 10.3 (a custom; Section 4.4 names requests,
-  preferences, and expectations), 2.9 (revived by; Section 7.3 says that
-  nothing given ends, narrows, or is suspended), 14.1 (to You or to any other
-  person; Section 8.2 does not say to whom), and 10.2 (retaining this file;
-  Section 4.1 imposes nothing). Two rules are new and have no direction by
-  themselves: a time counted from when the Dedication is applied is counted for
-  each piece of material separately (Section 1.12), and any part of a Section
-  that can stand alone is reformed or severed by itself, where ACD-1.4 spoke of
-  a provision (Section 9.2).
+  of the dedication), and 12.5 (what survives, except as item 1.7-44 says).
+  Statements: 2.3 (that nothing You do or fail to do can cause You to lose a
+  permission; Section 4.1), 2.6 (that no separate instrument, assignment, or
+  agreement is needed to place a Contribution under the Dedication; under
+  Section 10.4 the submission applies it, once the notice of item 1.7-10 is
+  shown), 4.1 (ACD-1.4 put "whatsoever" after "for any purpose"; Section 2.2),
+  4.5 (that nothing limits what Your own terms may be, requires them to
+  reproduce this text, or obliges You in respect of Your recipients, and that
+  Your terms may impose conditions on them; Section 4.3 lets You choose any
+  terms, with the limit of item 1.7-31, and Section 4.1 imposes nothing on
+  You), 6.1 (ACD-1.4 said "whether or not commercial" of Computational Use;
+  Section 2.2 licenses it for any purpose, and Section 4.2 limits no permission
+  by purpose), 6.4 (that whether a right subsists in a model or an output is
+  not decided), 9.1 (that the Work may consist of machine-generated material;
+  Section 3.2 covers any such part), 9.2 (that the Dedication adds nothing
+  where no right subsists), 10.3 (that not observing a request is no breach;
+  Section 4.4 says that a request creates no obligation), 11.3 (that the
+  Dedication does not make a false statement true; Section 6.3), 11.2 (naming
+  the Dedicator as an example of nominative reference; Section 6.2 keeps
+  stating truthfully who made the Work), 16.3 (that the Dedication is not
+  specific to a project, person, organisation, jurisdiction, or field, and that
+  applying it needs no relationship with its authors; Section 10.3 keeps that
+  it needs no permission from them and no notice to them), and 16.4 (that each
+  name and identifier in this family continues to denote one fixed text;
+  Section 10.5 keeps the rule itself). Parts of a list: 1.7 (extraction and
+  normalisation, as examples of Computational Use; Section 1.9 covers any
+  automated processing), 2.3 (sign, register, request; Section 4.2 says that
+  You need not know of or accept the Dedication, or inform anyone of anything),
+  4.3 (the character, size, and revenue of the user, and the number of users;
+  Section 4.2 names field, jurisdiction, purpose, scale, and identity), 5.2
+  (click-through terms; Section 5.1 covers any other collateral means), 10.3 (a
+  custom; Section 4.4 names requests, preferences, and expectations), 11.1
+  (service marks; Section 6.2 names trademarks), 2.9 (revived by; Section 7.3
+  says that nothing given ends, narrows, or is suspended), 14.1 (to You or to
+  any other person; Section 8.2 does not say to whom), and 10.2 (retaining this
+  file; Section 4.1 imposes nothing). Two rules are new and have no direction
+  by themselves: a time counted from when the Dedication is applied is counted
+  for each piece of material separately (Section 1.12), and any part of a
+  Section that can stand alone is reformed or severed by itself, where ACD-1.4
+  spoke of a provision (Section 9.2).
 
   Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or
