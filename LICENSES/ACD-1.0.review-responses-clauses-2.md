@@ -615,9 +615,9 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 > Two reviewers have put this to other submitters, from opposite sides.
 >
 > Pamela Chestek asked in 2022, about the Open Logistics License: [*"Why is the grant so detailed? Why is it not simply a grant of all the rights of the copyright owner"*](rounds/2022-04-license-review-open-logistics-license-observed-6of15.txt#L275).
-> She was concerned about "unintentional loopholes", and suggested granting all the rights first and then
-> adding "including, but not limited to," the ones the drafter wanted to name. She wrote in her personal
-> capacity, while she chaired the committee. McCoy Smith, who chairs it now, wrote in 2025 of a grant
+> The message was concerned about "unintentional loopholes", and suggested granting all the rights first and then
+> adding "including, but not limited to," the ones the drafter wanted to name. Chestek wrote in a personal
+> capacity, while chairing the committee. McCoy Smith, who chairs it now, wrote in 2025 of a grant
 > *"intended to cover things other than copyright"* that it [*"probably shouldn't use only the verbs that come from 17 USC (US copyright law), as it could otherwise be construed as just a copyright license"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L71-L74).
 >
 > **ACD-1.4 has the order the first message asks for.** Section 4.1 is the grant: *"to exercise all Covered Rights in the Work for any purpose whatsoever"*.
