@@ -1,0 +1,16 @@
+Source: https://opensource.org/ai/faq
+        (page "OSAID FAQs"; last modified 2025-06-17T03:23:15 UTC, as the site's API states)
+Retrieved: 2026-10-17 10:22:00 UTC by portfolio-66 (the Mac monitoring session of 2026-10-17), from the site's WordPress API
+        (https://opensource.org/wp-json/wp/v2/pages?orderby=modified&order=desc&per_page=100&page=2), one fetch, HTTP 200, 2,262,137 bytes,
+        sha256 62f8754e0e68ed58ebd1cf479a6f710ed2c717f1e3ba72424fe2a63f0dad9c05. The byte copy is fetch/2026-10-17/osi-wp/wp_pages_modified_p2.json on
+        the branch claude/osi-oct-fetch-raw (commit 26f05f3111ce, listed in fetch/2026-10-17/MANIFEST.md). Extracted 2026-12-26 by portfolio-94cc.
+Form: NOT THE BYTE COPY. The page's content field was taken from the JSON; HTML tags were removed, entities decoded, and runs of spaces collapsed;
+        a list item is shown as a line beginning "- ". No words were added, removed or reordered. No model was used.
+Kept: the two questions about model parameters ("Are model parameters copyrightable?" and "Why will parameters be available ..."), of the whole FAQ.
+
+----- begin extracted text -----
+Are model parameters copyrightable?
+The Open Source AI Definition does not take a stance on the legal nature of Parameters. They may be free by nature, or a license or other legal instrument may be required to ensure their freedom. Whether model parameters are copyrightable will become clearer over time as the legal system has more opportunities to address this issue. In any case, we require an explicit assertion accompanying the distribution of Parameters that assures that they are freely available to all.
+Why will parameters be available under “OSI-approved terms” but the code will be under “OSI-approved licenses”? Are you going to allow restrictions on the terms for models?
+We used the word “terms” instead of “license” for models because, as mentioned above, we do not yet know what the legal mechanism will be to assure that the models are available to use, study, modify and share. We used “terms” to avoid suggesting that a “license” is the only legal mechanism that could be used. That said, to be approved by the OSI, the terms for parameters must assure the freedom to use, study, modify and share.
+----- end extracted text -----
