@@ -126,7 +126,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 ### 2026-11-15 —— 委員会の問いは「既存のライセンスで」ではなく「既存＋追加の許諾で」だった（H1-g・against #325）
 
-**きっかけ**: Shuji Sado 氏 2026-01-24（`license-review`・Project Tick v2 への返信）*"Before a full OSD review, it would help to provide either a redline against GPLv3/AGPLv3 or a short "innovations only" excerpt, along with a brief explanation of why existing OSI-approved licenses plus additional permissions/exceptions or guidance cannot achieve the same goals."*（`review-readings.md` §1.205・portfolio-2f）。上の 2026-11-04 の立証は H1-f（承認済みライセンス＋別の特許の誓約）を「ライセンスでは、を外したときにだけ成り立つ」として退けた。**誓約は Work と一緒に移らないが、追加の許諾（例外）はライセンスの通知と一緒に移る**ので、H1-f の反証はこの形には届かない。
+**きっかけ**: Shuji Sado 氏 2026-01-24（`license-review`・Project Tick v2 への返信）*"Before a full OSD review, it would help to provide either a redline against GPLv3/AGPLv3 or a short "innovations only" excerpt, along with a brief explanation of why existing OSI-approved licenses plus additional permissions/exceptions or guidance cannot achieve the same goals."*（`review-readings.md` §1.205・portfolio-2f）。上の 2026-11-04 の立証は H1-f（承認済みライセンス＋別の特許の誓約）を「ライセンスでは、を外したときにだけ成り立つ」として退けた。追加の許諾（例外）は別の誓約ではなくライセンスに足す許諾なので、H1-f とは分けて見る（H1-f も、上の行のとおり今は代替案から排除していない）。0BSD は通知の保存を求めないので、足した文が写しと一緒に移るとは限らないが、これは ACD も同じである（1.4 §10.2）。（2026-12-27 訂正: 旧い文は「誓約は移らず、追加の許諾は通知と一緒に移る」と言い切っていた。）
 
 | 敵対仮説 | 反証の試み | 判定 |
 |---|---|---|
@@ -136,7 +136,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 **この問いへの答えの形（書けること・書けないこと）**:
 - **書けない**: 「§8.4 の射程は追加の許諾では作れない」。追加の許諾にはどんな射程の特許許諾も書ける（portfolio-1c の最初の見立てを 30 が退けた・2026-11-15）。
 - **書ける (1) 先例**: BSD-2-Clause-Patent は「BSD-2＋明示の特許許諾」を 1 本の新しいライセンスとして出し、2017-04-05 に承認された（`gap-measurements.md` §1.137 の追記・against #235）。提出文は [*"a simple permissive license that is compatible with the GNU General Public License (GPL), version 2, but which also has an express patent grant included"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L24-L26) で、スレッドに「BSD-2＋別の例外にせよ」という投稿は見つからない（2016-01 と 2017 の `license-review` の件名に BSD+Patent を持つ投稿を *addendum / rider / separate patent / patent pledge / instead of a new license / just use* で grep・引用行を除く・2026-11-15）。この引用が直接示すのは提出者が挙げた目的（GPLv2 互換と明示の特許許諾の両立）である。承認に至った経過は別に検討する（#235）。GPLv2 との両立は ACD の理由には無く、ACD と重なるのは明示の特許許諾だけである。
-- **書ける (2) 識別子**: *"0BSD WITH <新しい例外>"* も、例外を SPDX の例外一覧に載せなければ走査器に読まれず、B11 の費用は消えない。例外の文そのものも審査されない法的な文で、B1 を小さな文へ移すだけである。
+- **書ける (2) 識別子**: *"0BSD WITH <新しい例外>"* は、SPDX 2.3.1 では例外が例外一覧に載っているときの書き方で、未掲載なら組合せ全体を 1 つの `LicenseRef` で表す（Annex D.4.4・`REVIEWERS.md`）。個別の走査器が読むかは別の問いである。独自の条文を識別し説明する費用（B11）は残るが、未掲載の今の ACD も同じ費用を負う。例外の文そのものも審査されない法的な文で、B1 を小さな文へ移すだけである。
 - **書ける (3) 量**: ACD の残り（§3・§5・§12・§9・§2）は G2〜G4 と「除外したもの」で独自 gap の根拠にしていない部分で、それを含めて 1 本にするかは差の主張ではなく形の選択である、と認める。
 
 **⚠ 逆側**: (i) 2026 年の委員会がこの問いを立てているので、2016 年の先例は「当時は問われなかった」以上の意味を持たないかもしれない。(ii) (2) の「B1 を小さな文へ移す」は、小さな文の方が審査しやすいと読まれれば、かえって既存＋例外を勧める理由になる（B3・B13）。(iii) 宛先は GPL を写した互恵型の草案で、例外の型は GPL の linking exception を念頭に置いている。許容型の土台に特許の許諾を例外として足す形が実務で受け入れられるかは、この立証の外にある。
