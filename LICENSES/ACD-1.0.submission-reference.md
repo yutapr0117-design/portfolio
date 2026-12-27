@@ -64,7 +64,7 @@ The sorting is in `ACD-1.0.gap-measurements.md` §1.97 and §1.133, and the text
 - **We found no one close to the decision who has supported a patent grant that reaches models or outputs** ([`ACD-1.0.against-2.md`](ACD-1.0.against-2.md) #305), and no one but the steward has used ACD.
 - **A text now under review comes close.** MG0-2.0 is also without conditions and also grants patent rights (part 1a below). If it is approved first, this comparison has to be made again with it in the set.
 
-*(For the maintainers: the example above and item 1 quote §8.4 of ACD-1.4, which reaches a feature that results from the content of the Work. The 1.7 draft limits this to a feature the Work teaches or that was learned from it (`CHANGES-ACD-1.7.txt` item 1.7-18). On the day the version to be submitted changes, both have to be matched to its text again.)*
+*(For the maintainers: the example above and item 1 quote §8.4 of ACD-1.4, which reaches a feature that results from the content of the Work. The 1.7 draft (its Section 2.3(b)) names four routes: a feature the Work teaches, one it embodies, one extracted from its content, and one learned from its content alone or with other material; and it reaches only a claim the Dedicator controls (`CHANGES-ACD-1.7.txt` items 1.7-18 and 1.7-19). *(2026-12-27: this named two of the four.)* On the day the version to be submitted changes, both have to be matched to its text again.)*
 
 If one approved licence is shown to give the same combination, with the same reach and limits, that is a recorded ground for withdrawing this one ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q20). Whether the combination is enough is for OSI to judge.
 
