@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目)
 ---
@@ -143,3 +143,28 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 **次の版への候補（決めていない）。** 1.2 か 2.2 に software の語を 1 つ戻す。費用は数語で、上限（5,644 語）の内に収まる。範囲は動かない（1.12 の *include* は限らない）。逆側: 範囲を変えない語を足すのは、短くする議題 116 の向きと逆で、A1 を退けたときと同じ「疑義を見えにくくするだけ」の批判が、足す側にも当たる。1.7 は固定の前で、誤りでない直しは 1.8 へ回す決まりなので、ここでは本文を変えない。
 
 **この段が establish しないこと。** 委員会や理事会が語の数で主題適格を判断するとは、どの記録も言っていない。語が無いことを指摘した審査者も、ACD については居ない（返信が無い）。
+
+### 2026-12-27 —— Mulan を断った 2 か月後に、理事会は「データのファイル」を名指すライセンスを承認した（Claude Duet・Issue 21715）
+
+**見つけたこと。** この節は、ソフトウェアでない対象の前例としてフォント（IPA・2009）と CERN-OHL（2021）などを挙げるが、承認の前例はどれも Mulan の不承認（2023-09-15）より前である。
+その後の前例が 1 つ在り、不利な事実 #259 と `ACD-1.0.review-outcomes.md` §1.119 に 2026-09-27 から記録してあったのに、ここにも審査者向けの面にも届いていなかった。
+
+| 日付 | 決定 | 本文が名指す対象 |
+| :-- | :-- | :-- |
+| 2018-09-03（告知の日） | *Unicode Data Files and Software License* を [*"for Legacy Approval"*](rounds/2017-11-license-review-unicode-data-files-observed-1of3.txt#L351) で承認 | データのファイルとソフトウェア |
+| 2023-09-15 | Mulan Open Works の 4 本を承認しない | 著作物 8 種（ソフトウェアは無い） |
+| 2023-11-17 | *Unicode License v3* を [*"Special Purpose category of licenses"*](rounds/2017-11-license-review-unicode-data-files-observed-3of3.txt#L185) で承認 | [*"to deal in the Data Files or Software without restriction"*](rounds/2017-11-license-review-unicode-data-files-observed-3of3.txt#L268) |
+
+委員会の理由書は、提出者がまとめた変更の 6 つ目として、2 つの定義語を [*"to apply to any data files or software to which the license is applied."*](rounds/2017-11-license-review-unicode-data-files-observed-3of3.txt#L244) と広げたことを引き、[*"No one objected to"*](rounds/2017-11-license-review-unicode-data-files-observed-3of3.txt#L247) *approval of the license* と書いた。
+
+**ACD-1.4 への当たり方。** 「データを名指せば範囲の外になる」とは言えない。2023-11 の許諾は、データのファイルを、ソフトウェアに付いてくる物としてでなく *or* で並べている。§1.3 も data を source code と並べる。Mulan との違いは、ソフトウェアも名指しているかどうかに在ると読める。
+**読みにとどまる**: 理由書は対象について何も論じていないので、理事会がこの線を引いたとは書けない。
+
+**逆側（同じ重さで）。**
+
+1. **型が違う。** Unicode License v3 は MIT と同じ形の短い許諾で、steward の Unicode Consortium の内と外の法律家が読み、承認済みの前の版を置き換えた。ACD は新しい長い本文である。
+2. **対象が違う。** そのデータは、文字の表のようにソフトウェアが読む技術データだと我々は理解している。2023 年に問題になった *audiovisual* の語と、モデルの重みについては、この承認は何も言わない。
+3. **区分が付いた。** 提出者は、区分を Special Purpose とする理由を [*"given that it addresses both software and data files."*](rounds/2017-11-license-review-unicode-data-files-observed-1of3.txt#L385) と書いた。ACD が承認されても、同じ棚に置かれうる。
+4. **1.7 草案には、この答えの半分しか使えない。** 1.7 草案には software の語が無い（上の 2026-12-26 の段）。「ソフトウェアも名指している」という違いは 1.4 の語に頼っていて、1.7 では 2.2 の *"including source and object code"* だけが残る。
+
+**使い方。** 「データも通っている」を、§1.3 の列挙の全部が安全である証拠として使わない（#259 の合否と同じ）。
