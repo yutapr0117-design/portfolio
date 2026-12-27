@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -183,6 +183,33 @@ Two other phrases do a different job and are not counted: Section 4.2 (*"So far 
 ### O92
 
 *(Written 2026-12-21 for this row (issue 10137), not moved from the map under agenda 106; the cell in the map is cut from it.)* **Lands on ACD's machine-learning terms (B15).** CERN-OHL and the IPA Font Licence were approved despite it. The terms are there because what ACD adds over approved texts acts on those things (ACD-1.4 §6.1, §6.4, §8.4); the answer is the definition in §1.7, not a claim that the category is settled. ACD-1.4's Section 1.7 defines Computational Use as automated processing of the Work, names training, fine-tuning, evaluation, alignment and distillation of a machine learning model among it, and includes the making, distribution and use of any model, parameter set, weight, embedding, output or other data that results. Section 6.1 permits that use expressly, Section 6.4 says that, to the fullest extent the law permits, no enforceable claim arises against a recipient in respect of what results from it, and Section 8.4 grants a patent licence to make, use and transfer what results; register B10 finds that no approved text carries a patent grant beyond the work with no condition and no termination provision. A text that left the terms out would leave those three effects with nothing to act on. When a reviewer asks, the answer is to point to those clauses and §1.7, and to say that OSI's review has not settled how far models and their outputs are in scope (B15). Both objections were made on licences that were later approved. Tiemann's sentence was about one option, having the licence say whether font code is "source" or "binary" and judging it in that single class; the same message says that Bruce Perens had raised issues *"that will make approval difficult without some modification to the license"*, and the IPA text was revised before it was approved. The cost does not go away. Reviewers who read ACD as software lawyers may find the terms unfamiliar, the list in §1.7 is long, and naming models may be where a reviewer starts to ask whether ACD is still a software licence (Piana 2026-08-31, B15). No one close to the decision has supported a patent reach to a model or its output (#305), so pointing to Section 8.4 explains the terms without answering that objection.
+
+### O99
+
+*(Written 2026-12-28 for this row (issue 21754), not moved from the map under agenda 106; the cell in the map is cut from it. The Japanese record of the Board minutes is `ACD-1.0.review-readings-14.md` §1.604 to §1.609.)* **Lands with O35.** The question behind it is practical: if ACD meets the OSD but is judged too close to what exists, what happens? These are the decisions we have found in which the record speaks to that.
+
+| When | Submission | What the record says about the difference | What followed |
+|---|---|---|---|
+| Quoted 2005-03 | Wonka Public License | [*"the differences were not significant enough"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L422) *"to approve it outright"* | Sent back with a request to use the BSD licence; approval to be reconsidered if the author refused |
+| 2008-05 | CRIScript | [*"due to similarity to previous licenses"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L54) | Rejected |
+| 2008-05 | UOML | [*"due to similarity to the SISSL"*](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L55) | Returned to the submitter for justification; later refused as not compliant with the OSD |
+| 2008-09 | MirOS | [*"clearly OSD compliant and should be approved, although it won’t be a recommended license due to not doing anything unique"*](rounds/2026-12-24-osi-board-minutes-2008-09-10-snapshot.txt#L59) | Approved |
+| 2009-03 | WTFPL | [*"as redundant to the Fair License"*](rounds/2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt#L7) | Rejected, unanimously |
+| 2009-12 | Falcon | [*"Not different enough from the LGPL to warrant approval."*](rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt#L96) | The Board accepted the recommendation |
+| 2009-12 | PostgreSQL | The Board [*"would like to know if it can use the MIT license instead"*](rounds/2026-12-24-osi-board-minutes-2009-12-02-snapshot.txt#L98) | On [OSI's list](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt#L135) today |
+| 2013-05 | CeCILL 2.1 | One member: [*"not duplicative when it was first introduced. It was the only license that was enforceable in French courts."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L76) | Approved, although it had felt [*"like a violation of our proliferation report"*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L73) |
+| 2016-01 | Three licences from Quebec | [*"Similar, permissive, weak copyleft, strong copyleft"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L77); submitted [*"to provide native French language licenses"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L78) | Approved, 8 to 0 |
+| 2024-11 | Adversary Public License | If its added tenets were moved to non-operative text, it [*"should be considered redundant"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L70) *"and rejected as such"* | Rejected, for other reasons |
+
+One more entry shows the reason being given the other way round. In September 2011 the committee's report listed a possible approval for the EPICS licence because a US department needed a clause and [*"no other open source license contains this clause"*](rounds/2026-12-24-osi-board-minutes-2011-09-14-snapshot.txt#L82). We do not know how that submission ended.
+
+**What we take from it.** Overlap has been a ground for refusal, and not only a label. It has not been an automatic one: MirOS was approved with nothing unique found in it. Where the minutes name something the existing texts did not offer (a court that would enforce it, a language), the licence was approved; that is an order of events in two cases, not a rule, and the minutes do not say it was the reason for the vote.
+
+**Where ACD-1.4 stands on that scale.** What it offers as the difference is operative text: a patent licence reaching models and outputs (Section 8.4), no condition on You in respect of the Work, other than in Your capacity as a Dedicator (Section 10.1), and no termination of that licence by the Dedicator under the Dedication (Section 8.2). We found that combination in none of the 141 approved texts we compared. The preamble does not count, for the reason the Committee gave about the Adversary licence. If the Committee finds the combination too small, the outcomes to expect are the ones in the table: a request to use an existing licence, or a refusal.
+
+**Converse, at the same weight.** (1) CeCILL and the Quebec licences came from public bodies with a legal system or a language behind them. ACD's difference is one its own steward names, and no one outside has said that they need it. (2) MirOS is short. A reviewer who has to read 5,879 words may want more from the difference than was asked of it, and MirOS had been called *"Yet Another"* two months earlier (#302). (3) Most rows are older than the present process, which gives written rationales and, since July 2025, speaks of a text that may [*"stay in a status where it is not approved if it is duplicative and not used by a project"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21) (O35). ACD-1.4 is applied by no project today. (4) The table holds what we found by searching the minutes and lists for words such as *similar*, *redundant* and *different*. It is not every submission that was judged close to another.
+
+**This entry does not establish** that naming a gap leads to approval, that ACD's difference is large enough, or that a refusal for overlap is likely.
 
 ### O103
 
