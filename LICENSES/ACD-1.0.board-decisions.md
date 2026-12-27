@@ -589,7 +589,7 @@ impossible to determine whether or not it complies with the OSD"* と**同じ構
 > Abstain.** **NOTE: we will have a review done to assess potencial harm to open source community
 > with such a format.**
 
-**（原文ママ。綴りの誤りも含めて直していない。）**
+**（原文ママ。綴りの誤りも含めて直していない。）**〔2026-12-26 補い（採掘）: 本文の写しを `rounds/2026-12-26-osi-board-minutes-2015-10-14-snapshot.txt` に置いた。上の引用はその字と合う〕
 
 **有利な点が 3 つある。**
 
