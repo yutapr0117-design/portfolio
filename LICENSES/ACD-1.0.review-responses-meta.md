@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -780,6 +780,51 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 **答え**: 日付と間隔を自分から先に言い、「起草は終わった」と言わない。SSPL と違う所は 2 つある。(1) 7 つのどれも `license-review` に出しておらず、審査者に版の差し替えを追わせていない。(2) 使っているのは起草者のリポジトリだけで、置き換えで条件が変わった第三者はいない（知る限り）。前の版の許諾はその版のまま残る（Q33）。
 
 **逆側**: (1) 間隔は 6 つとも 35 日より短く、最短は 8 日である。このリポジトリは 1.4 を 11 日で 1.5 に、1.5 を 21 日で 1.6 に替えた。(2) この先も増える —— 1.6 は 2026-12-25 に提出しない版として凍結し、出すのは 1.7 か 1.8 である（議題 136）。(3) Kuhn 氏が求めたのは年単位の、共同体による検討である（*"should be counted in years, not days"*）。list に届いたのは 1.0 だけで、その後の 6 つを list の参加者が検討した記録は無い。使う人が少ないことは、違いであると同時に B2 の弱みである。(4) 版を重ねて承認された前例（CAL の 4 版・[`review-readings-8.md` §1.521](ACD-1.0.review-readings-8.md)）は、審査の中で審査者の求めに応えた改訂で、提出者は弁護士だった。ACD の改訂の大半は自分で見つけた欠陥に対するものである。
+
+### Q40. 米国の連邦機関は、職員が書いたソフトウェアに ACD を当てられるのか。米国で著作権の無い作品に、何が起きるのか
+
+**問いの出所**: ACD に向けて問われた記録は無い。Cem Karan 氏（米陸軍研究所）が 2017-08-28 に、著作権の無い政府の作品に著作権を前提とするライセンスを当てると、偽の著作権表示（17 U.S.C. 506(c)）に当たりうるかを挙げ、同所の弁護士の答えは *"Don't know."* だった（[該当の行](rounds/2017-08-license-discuss-nosa-copyfraud-fontana-cc0-observed.txt#L43)）。OSI の FAQ は、連邦政府の作品を *"not easy to apply a license"* の例に挙げる（[写し](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7)）。（2026-12-27 追加・issue 21679）
+
+> **English (ACD-1.4):**
+>
+> **The text lets an agency apply it, and what it does then differs by country. Its patent grant is
+> the part that may not work. We know of no agency that has used it.**
+>
+> - *In the United States.* Work of the United States Government has no copyright under 17 U.S.C.
+>   105(a). You needed no licence before, and Section 9.2 says that nothing changes: "Where a right does
+>   not subsist, this Dedication adds nothing to Your existing freedom as to that right and takes nothing
+>   away." No term is added either (Section 10.1).
+> - *In other countries.* The House Report on section 105 says that the rule "is not intended to have any
+>   effect on protection of these works abroad". Where a copyright exists there, the worldwide licence in
+>   Section 4.1 covers it, and does so whether or not the surrender in Section 3 works (Section 4.4).
+> - *Work by others.* A copyright transferred to the Government is one it can hold (section 105(a)), so
+>   the licence covers it. A contractor's own copyright is not covered unless the contractor applies ACD
+>   too, or submits the work as a Contribution (Sections 2.7 and 2.6).
+>
+> **Does the notice claim a copyright that does not exist?** We read it as claiming none. The notice in
+> Section 16.1 has no copyright line and says "No rights in this work are reserved". A person can apply
+> ACD to material in which they "hold or may hold" rights (Section 16.3), and Section 13.2 gives no
+> warranty that any right subsists. Richard Fontana suggested a notice of the same kind to agencies in
+> 2017: "To the extent it is subject to copyright, it is released under the following open source
+> license". 17 U.S.C. 506(c) also requires "fraudulent intent".
+>
+> **What stays open is patents.** Section 8.1 grants a licence to everyone, with no request, under every
+> patent claim the Dedicator owns that dealing in the Work would infringe. 35 U.S.C. 209(f) says that no
+> Federal agency "shall grant any license" on a federally owned invention "unless the person requesting
+> the license has supplied the agency with a plan for development or marketing". An agency's grant under
+> Section 8 may therefore fail, and we do not know whether its promise not to assert (Section 8.6) would
+> stand in its place. The text also does not say whether the Dedicator is one agency or the United States, which matters for whose patents are
+> meant. An agency with patents on the work should settle this with its counsel first; a recipient
+> should not rely on Section 8 for such a work without asking.
+>
+> This is not a reason why a new licence is needed. McCoy Smith recalled in 2019 that people who
+> questioned NASA's licence had suggested an existing one instead, such as Apache, which would simply
+> not apply where there is no copyright. No lawyer has checked this answer.
+
+**なぜこう答えるか**: 「権利が無ければ何も起きない」だけだと、国外の権利と特許の 2 つを落とす。前者は §3 と §4 を並べる形の働く所で、後者はこの本文の弱い所なので、同じ答えに置く。
+**根拠**: 法の片は [写し](rounds/2026-12-27-us-government-works-105-506c-209f-snapshot.txt)。Fontana 氏の文は [ここ](rounds/2017-08-license-discuss-nosa-copyfraud-fontana-cc0-observed.txt#L62)、McCoy Smith 氏（いまの委員長・当時は Intel の所属）の文は [ここ](rounds/2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt#L55)（*IIRC* と断って、NOSA などを疑った人たちの案として書いたもので、自分の結論としては書いていない）。散っていた読みは `against-2.md` #258、`review-readings.md` §1.207、`review-readings-9.md`、`SUBMISSION-MATERIALS-CASE.md`。
+**逆側**: (1) Fontana 氏は同じ通で、CC0 は著作権の保有を前提にするので、この心配を消さないと書いた。ACD の §4.1 も *Covered Rights* の許諾であり、違いは「在れば」の形を本文が持つことだけである。その違いを決める側が認めた記録は無い。(2) 機関が新しい、承認されていないライセンスを選ぶ理由は、いま示せない。需要を述べた 2017 年の 1 通は在るが（`REVIEWERS-RECORD.md` の "The need" の行）、同じ通は種類が増えることを嘆いている。(3) §8 の割れは、Dedicator の側だけでなく受け手の側の損でもある —— 特許の許諾が在ると読んで使うからである。(4) 士官学校などの文民の教員の一部の著作には例外が在る（105 条 (b)〜(d)）。州・自治体・ほかの国の政府の作品は、ここでは答えていない。
+**合否**: (1) 特許の割れを、許諾が効くと書かずに開いたまま示しているか。(2) 使った機関が在るように読めないか。(3) 出す版を替える日に、条番号（§1.4・§2.6・§2.7・§4.1・§4.4・§8.1・§8.6・§9.2・§10.1・§13.2・§16.1・§16.3）を当て直したか —— 1.7 草案では、「権利が無ければ何も足さず何も取らない」の文が無く、3.2 は機械が生成した部分について権利が在ると述べないとだけ言う。
 
 ---
 
