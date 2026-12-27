@@ -1,0 +1,18 @@
+Source: https://www.gesetze-im-internet.de/kunsturhg/__22.html
+Law: Kunsturheberrechtsgesetz (KunstUrhG), Deutschland
+Articles: KunstUrhG § 22 (1 sections below; 2 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-27 04:03:30 UTC by 採掘 94cc3c, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 7d645b686cb67f9ee4779e9ecb451a18687f9accc841db1091845aaff881a883 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 5.2, 5.3, 11.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== KunstUrhG § 22 (Recht am eigenen Bild) =====
+"Bildnisse dürfen nur mit Einwilligung des Abgebildeten verbreitet oder öffentlich zur Schau gestellt werden."
+"Nach dem Tode des Abgebildeten bedarf es bis zum Ablaufe von 10 Jahren der Einwilligung der Angehörigen des Abgebildeten."
+（注）1 文と 3 文の全文。区切りの見出しの括弧の語は、この写しを作った側が付けた。
+（注）要約で返った 2 つ（法の語ではない）: 2 文 = 写させることに対価を受けたときは、同意が推定される。4 文 = Angehörige は、残された配偶者か生活パートナーと子で、どちらも居なければ親。
+（注）取得の幅は 2026-12-27 04:03〜04:04 UTC（エージェントの実行の幅）。
