@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: オーナー（一次読者）/ 次のセッションの実装者 / 週次の定期実行
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (ボトルネックの唯一の一覧) / LICENSES/FROZEN.md (凍結・投稿先・発信状態の単一ソース) / LICENSES/REVISION-PROTOCOL.md (1 ラウンドの手順とゲート) / LICENSES/ACD-1.0.review-rules.md (OSI の公表規則の原典読み)
 ---
 
@@ -51,7 +51,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 **我々の立場: ACD は承認されるべきライセンスである。** 理由は 5 つで、どれも一次資料か本文で確かめられる。
 
 1. **OSI が公表した 2 つの懸念に、条文で答える。** OSI の FAQ（*Last modified on January 21, 2025*）は公有化を *"still not a license"* と述べ、CC0 の *"most serious"* な懸念は clause 4(a) の特許の除外だったと述べる。2012-03-07 の議事録も *"Recommend disapprove, due to clause 4a"* と記す。同じ時期の意向調査で −1 の 13 人は全員が特許を理由に含め、構造を理由にした人はいない（`review-precedents.md` §1.138）。OSI のサイトの記事（2017）は、放棄できる法域では放棄し、できない法域のために許諾を与える形を *"A solution would be"* と述べ、CC0 が止まった理由を特許の議論だと述べた（`board-decisions.md` §2f・決定ではない）。ACD はその 2 部を §3 と §4 に持ち（§4 は法域を問わない）、§8 で特許を許諾する。
-2. **条件を 1 つも課さないので、否決の最大の束が当たらない。** 否決の理由は「条件・利用制限・差別」と「起草の粗さ・解釈問題」の 2 束で（`ACD-OSI-BOTTLENECKS.md` 冒頭 6）、前者は §10.1（Work について You に、Dedicator の役で負うものを除き何も課さない）により構造上当たらない。OSI は条件を課さない型について外部の法律家の助言を取った（2015）。中身は非公開で、有利だったかも ACD に及ぶかも分からない。後者は次版で扱う問題だが、現行の 1.5 草案は `ACD-1.5-GATE.md` の一度だけの読みへ向けて固定中である。新しい指摘の検証・開示を続けることと、固定した本文を改めることを分ける（1.4 は凍結済み）。
+2. **条件を 1 つも課さないので、否決の最大の束が当たらない。** 否決の理由は「条件・利用制限・差別」と「起草の粗さ・解釈問題」の 2 束で（`ACD-OSI-BOTTLENECKS.md` 冒頭 6）、前者は §10.1（Work について You に、Dedicator の役で負うものを除き何も課さない）により構造上当たらない。OSI は条件を課さない型について外部の法律家の助言を取った（2015）。中身は非公開で、有利だったかも ACD に及ぶかも分からない。**後者は当たりうる束で、軽くない**: 2026-02-20 に理事会は 1 本を、曖昧で OSD への適合を判定できないことを理由に却下し、2026-09-24 の議事録は委員会の却下 4 本の第 1 の理由をどれも *"Poor drafting"* と記す（`board-decisions.md` §2a・§4a）。下の 5 が引く理事会の 2025-07-18 の言葉は、この束を外さない。答えは、欠陥を開示し、指摘には説明だけでなく直した版で応えることである（段 10）。いまは 1.7 草案が `ACD-1.7-GATE.md` の一度だけの読みへ向けて固定中で、新しい指摘の検証・開示を続けることと、固定した本文を改めることを分ける（1.4 は凍結済み。2026-12-27 訂正: 旧文は固定中の草案を 1.5 と書いたまま残っていた。1.5 と 1.6 は門を通らず、提出しない適用の版として確定した）。
 3. **新規ライセンスの基準 8 条は、どれも本文の中に答えが在る**（`ACD-1.0.gap-measurements.md` §1.134・英語の表は `REVIEWERS.md`）。「提出時に遵守できる」への答えは、受領者として Work を使う条件が無いことと、Dedicator の役で負う約束を分けて述べる（§2.6・§5・§10.1）。「完全なテキスト」は別のライセンスの条項を取り込む overlay ではないことから説明する。§1.10 は EU 指令を参照するので、外部参照の件数が 0 だという主張ではない。足りるかを決めるのが OSI である基準も在る。
 4. **承認済みの全部が持たない効果を、本文で示せる。** 作品を超える特許許諾を、条件が無く、許諾した者がその許諾の下で終了できない形で与えるものは 141 本中 0 本で、ACD は §8.4 + §8.2 でそれを与える（B10・基準 7）。
 5. **決める側の言葉が、この提出を門前払いにしていない。** 委員会の理由書は、審査対象の基準を *"written such that they can be used for software"* と述べ（CERN-OHL・2021・`board-decisions.md` §2e）、委員長は AI 向けの文書について、OSI が 1 本か複数かを決めないと述べた（2024・§2g）。理由書は使われていないことを *"not a basis for rejection that the OSI has applied in the past (and the OSI has historically approved newly drafted licenses not yet in use)"* と述べた（MIT-0・2020・`board-decisions.md` §2d）。理事会は *"a license should be rejected only if it violates the OSD"* と述べ（2025-07-18）、委員長（当時）は法的レビューについて *"we do not require review by a lawyer, only recommend it. That is not a blocker."* と述べた（2024-12）。同じスレッドで逆を述べた Piana 氏は同じ日に撤回した（#127）。「重複」は承認の区分としても存在する（MIT-CMU は *Redundant with More Popular* として承認）。**ただし不承認の理由にもなる**（2026-12-25 に足した）: 委員会は 2024-11 に、Adversary Public License の理由書で、足した条件を作用しない文へ移して出し直せば残りは MIT License なので [*"it should be considered redundant and rejected as such"*](rounds/2024-11-license-review-advpl-committee-rationale-tenets-too-vague-observed.txt#L70-L71) と書いた（出されていない形についての文で、この提出を承認しないとした勧告の理由は OSD への不適合だった）。提出で示す差は、作用する条（1.4 の §8.4）に置く（`board-decisions.md` §8.10）。
@@ -63,7 +63,7 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 **残る論点は 3 つで、消えていない。** どれも審査者が持ちうる最強の反論なので、先に名指す。
 
 1. **法的レビューも第三者の採用も無い（B1・B2）。** Atkinson 氏（2021-02）は *"submitted licenses should have either received legal review or at least non-negligible use. This license has neither"* と述べて承認しないよう求めた。**我々は今、どちらも無い。** ただしこれは参加者の文で、7 か月後の委員会の理由書は *"to date, OSI has not used the number of projects adopting a license as a factor"* と述べている（Jam・2021）。 2026-11-06 訂正: 旧文は「どちらか一方でも、断る十分な理由になる」と書いていた。氏の文は両方が無いことを問題にしており、公表基準 8 条にどちらも無く、委員長は法的レビューを要件でないと述べているので、**旧文は一次資料より不利に書いていた**（`REVIEWERS.md` と `against.md` の同じ文も直した）。
-2. **過去 33 か月に承認された 4 件はすべて既存テキストで、新規の道具は 1 件も無い**（`ACD-OSI-BOTTLENECKS.md` 冒頭 5）。我々の輪郭は否決された側に一致する（#128）。
+2. **2024-01〜2026-09 にリストで読める承認 5 件のうち、新しく起草された本文は Blue Oak Model License 1.0.0（2024-01）の 1 件だけである**（`ACD-OSI-BOTTLENECKS.md` 冒頭 5）。残る 4 件は既存テキストかその小さな差分だった。Blue Oak は法律家が起草し、既に広く使われ、短かった —— ACD はこの 3 点で否決された側に似る（#128）。2026-12-27 訂正: 旧文は「4 件はすべて既存テキストで、新規の道具は 1 件も無い」と、一次資料より不利に書いていた。
 3. **基準を全部満たしても十分条件にはならない。** 公表規則が *"even where they cannot identify a specific aspect of the OSD … that is not met"* と明記している（#130）。理事会は「重複し、どのプロジェクトにも使われていないものは承認しないまま留め置きうる」とも述べており（2025-07-18）、否決より先に備えるべき帰結はこれである。委員会はこの形を Tiwaz に当て、解く条件を「1 つ以上のプロジェクトが使い始める、または関心を示す」と述べた（2025-09-11・`board-decisions.md` §2c）。答えは 3 の「重複ではない」の 1 点に絞る（`SUBMISSION-MATERIALS.md` §2）。
 
 **2026-11-06 オーナー**: *「私達が申請通らないと思って、申請通るわけがありません。私が本申請を出し、承認させるべきライセンスだというメッセージを共に聞きましょう。」* 旧 §2 は「結論: 見込みは低い」から始まっていた。見込みは測定ではなく判断で、計画の冒頭に置くと、作業の向きを「備える」へ寄せる。**不利な事実は消さず、順序と言い切りを証拠に合わせた。**
