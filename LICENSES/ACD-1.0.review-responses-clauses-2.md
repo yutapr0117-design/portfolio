@@ -557,6 +557,46 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 「§11.1 と §16 を結ぶ 1 文が紙面に無い」と書いたが、**§10.5 と §16.6 が §16 を Work から切り離す文**で
 ある。見落としだったので #45 に注記した。ただし §10.5 も §16.6 も §11.1 を名指さない —— 結びを語で明記したのは 1.4 の §11.1 第 3 文（*"Where Section 16 speaks of the name and the identifier of this Dedication, it speaks of the text of this Dedication as a document and not of the Work"*）である（2026-11-30 に本文で当て直した）。
 
+#### §4.1 と §4.2 —— なぜ行為を並べるのか・動詞は著作権だけのものに見えないか（Chestek 氏 2022-07-04・McCoy Smith 氏 2025-09-22・2026-12-27 追加・issue 21710）
+
+> **English (ACD-1.4):**
+>
+> Two reviewers have put this to other submitters, from opposite sides.
+>
+> Pamela Chestek asked in 2022, about the Open Logistics License: [*"Why is the grant so detailed? Why is it not simply a grant of all the rights of the copyright owner"*](rounds/2022-04-license-review-open-logistics-license-observed-6of15.txt#L275).
+> She was concerned about "unintentional loopholes", and suggested granting all the rights first and then
+> adding "including, but not limited to," the ones the drafter wanted to name. She wrote in her personal
+> capacity, while she chaired the committee. McCoy Smith, who chairs it now, wrote in 2025 of a grant
+> *"intended to cover things other than copyright"* that it [*"probably shouldn't use only the verbs that come from 17 USC (US copyright law), as it could otherwise be construed as just a copyright license"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L71-L74).
+>
+> **ACD-1.4 has the order the first message asks for.** Section 4.1 is the grant: *"to exercise all Covered Rights in the Work for any purpose whatsoever"*.
+> Section 4.2 says what that *"includes, without limitation"*. A verb missing from Section 4.2 is not
+> missing from the licence. Section 15.5 says the same of the word "including".
+>
+> **It also goes beyond the verbs of the United States statute.** The scope is set by Section 1.5, which
+> names rights in performances, broadcast and recording rights, sui generis database rights and rights
+> against unfair extraction beside copyright. Section 4.2 has *"communicate to the public"* and *"reverse engineer"*,
+> and Section 7.2 has the database verbs: *"extract and re-utilise the whole or any substantial part of the contents of the Work"*.
+> Patents have a grant of their own in Section 8.
+>
+> **An approved licence took the same path.** The first Open Logistics text only listed acts. After the
+> message above, the submitter put a general grant first and wrote [*"This right of use includes but is not limited to the right"*](rounds/2022-04-license-review-open-logistics-license-observed-13of15.txt#L297)
+> before the list. The Board [approved version 1.3](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32) with those words in 2023. The record
+> does not say that this change was the reason.
+>
+> **What this does not answer.** If the list adds nothing to Section 4.1, a reviewer can ask us to delete
+> it, and it is a long one. We keep it so that a reader who looks for "sell" or "modify" (OSD 1 and 3)
+> finds the word. The list is also uneven: it does not say "broadcast" or name the recording of a
+> performance, although Section 1.5 names both kinds of right, and the database verbs stand in Section 7.
+> Section 4.1 covers those acts, but a reader who takes the scope from the verbs would not see it there.
+> ACD-1.4 is frozen, so this stays. No lawyer has read this answer.
+
+**1.7 草案では**: 許諾は 2.2 の 1 つの条にまとまり、*"exercise all Covered Rights for any purpose"* の後に *"It includes the right to use, study, reverse engineer, reproduce, extract, re-utilise, adapt, …"* と続く。1.4 に無かった *broadcast* が入り、データベース権の動詞も同じ列に在る。上の「列が不揃い」のうち 2 つはこれで消え、実演の固定に当たる動詞は無いままである。
+
+**なぜこう答えるか**: 2 通とも原文は `rounds/` に在ったが、この文はどこにも引いていなかった。2 つは逆向きに見えて、答えは同じ 1 つの構造である —— 全部を与える文が先に在り、列は例である。§15.5 の答え（下）は「列が何かを落としていないか」に答えるもので、「なぜ列が在るのか」「動詞が著作権だけに見えないか」には答えていなかった。
+
+**逆側**: (1) Chestek 氏の問いは「なぜ細かいのか」で、長さへの不満（B3）と同じ向きである。「先に全部を与えている」は、隙が無いことの答えであって、列が要ることの答えではない。(2) Smith 氏の文は著作権の外まで及ぼそうとする別のライセンスへの忠告で、ACD の動詞を見て述べたものではない。(3) Open Logistics の版 1.3 は特別な目的の区分で承認された。直しが承認の理由だったとは、議事録に書いていない。
+
 #### §15.5 —— 列挙は隙を作っていないか —— ACD-1.4 の列を全部当てた（Chestek 氏 2026-12-15・2026-12-26 追加・issue 21606）
 
 > **English (ACD-1.4):**
