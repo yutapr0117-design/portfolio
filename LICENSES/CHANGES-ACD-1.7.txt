@@ -136,11 +136,11 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
    1.7-14. Section 2.1 [ACD-1.4 Section 3.1, 3.2, 3.3, 7.1]. Narrower for
        recipients. A co-owner's share is not surrendered where surrender would
        hand it to another co-owner, until every other co-owner has dedicated
-       its share or is bound; and a right the Dedicator has only under a
-       licence from someone else is neither surrendered nor waived. The licence
-       of Section 2.2 still covers the first, and covers the second as far as
-       that Section says. And the rights to remuneration that are surrendered
-       are those under the Covered Rights.
+       its share or is bound; and a right the Dedicator has under a licence
+       from someone else is neither surrendered nor waived. The licence of
+       Section 2.2 still covers the first, and covers the second as far as that
+       Section says. And the rights to remuneration that are surrendered are
+       those under the Covered Rights.
    1.7-15. Section 2.1 [ACD-1.4 Section 3.1, 3.2]. Wider for recipients. The
        surrendered rights to compensation, remuneration, levy, or royalty
        include those that arose before the Dedication was applied; ACD-1.4 did
@@ -150,10 +150,10 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        dedicated nothing, and the licence over that share could then be lost;
        the exception for a co-owner's share avoids this.
    1.7-16. Section 2.2 [ACD-1.4 Section 4.1, 4.2, 6.1, 7.1, 7.2]. Narrower for
-       recipients. Where the Dedicator has a Covered Right only under a licence
-       from someone else, the licence of that Section gives You no more than
-       the Dedicator may pass on, when the licence first reaches that right or
-       at any later time, without breaking a duty to, or owing a payment to,
+       recipients. Where the Dedicator has a Covered Right under a licence from
+       someone else, the licence of that Section gives You no more than the
+       Dedicator may pass on, when the licence first reaches that right or at
+       any later time, without breaking a duty to, or owing a payment to,
        another person. ACD-1.4 stated no such limit. It also did not settle
        whether such a right was covered at all (errata E108); if it was not,
        You get more here, and not less.
@@ -447,10 +447,12 @@ ACD-1.7 -- CHANGES FROM ACD-1.4 (DRAFT). Not part of the Dedication.
        material, are named as bound; ACD-1.4 named successors and transferees.
        A trustee, receiver, or similar officer in an insolvency is named
        directly; ACD-1.4 Section 2.9 treated one as a transferee. Those who may
-       enforce the Dedicator's Moral Rights in the Work, or its personal
-       interests as an author, after its dissolution as well as after its
-       death, are bound however their entitlement arose, for Sections 2.5(c)
-       and 2.6.
+       exercise or enforce the Dedicator's Moral Rights in the Work, or any
+       protection of its personal interests as an author, after its dissolution
+       as well as after its death, are bound however their entitlement arose,
+       for Sections 2.5(c) and 2.6; ACD-1.4 Section 12.4 already bound those
+       who may exercise or enforce Moral Rights after its death, for the
+       covenant and the consent.
    1.7-49. Section 7.4 [ACD-1.4 Section 5.3]. Narrower for recipients. A person
        who uses a permission without having received the Work, a Result, or
        anything else Section 7.4 names is not among those who may rely on the
@@ -625,22 +627,23 @@ Removed from ACD-1.4:
   Statements: 2.3 (that nothing You do or fail to do can cause You to lose a
   permission; Section 4.1), 2.6 (that no separate instrument, assignment, or
   agreement is needed to place a Contribution under the Dedication; under
-  Section 10.4 the submission applies it, once the notice of item 1.7-10 is
-  shown), 4.1 (ACD-1.4 put "whatsoever" after "for any purpose"; Section 2.2),
-  4.5 (that nothing limits what Your own terms may be, requires them to
-  reproduce this text, or obliges You in respect of Your recipients, and that
-  Your terms may impose conditions on them; Section 4.3 lets You choose any
-  terms, with the limit of item 1.7-31, and Section 4.1 imposes nothing on
-  You), 6.1 (ACD-1.4 said "whether or not commercial" of Computational Use;
-  Section 2.2 licenses it for any purpose, and Section 4.2 limits no permission
-  by purpose), 6.4 (that whether a right subsists in a model or an output is
-  not decided), 9.1 (that the Work may consist of machine-generated material;
-  Section 3.2 covers any such part), 9.2 (that the Dedication adds nothing
-  where no right subsists), 10.3 (that not observing a request is no breach;
-  Section 4.4 says that a request creates no obligation), 11.3 (that the
-  Dedication does not make a false statement true; Section 6.3), 11.2 (naming
-  the Dedicator as an example of nominative reference; Section 6.2 keeps
-  stating truthfully who made the Work), 16.3 (that the Dedication is not
+  Section 10.4 the submission applies it, if the notice of item 1.7-10 was
+  shown, with the exceptions and the timing that items 1.7-61 and 1.7-62 give),
+  4.1 (ACD-1.4 put "whatsoever" after "for any purpose"; Section 2.2), 4.5
+  (that nothing limits what Your own terms may be, requires them to reproduce
+  this text, or obliges You in respect of Your recipients, and that Your terms
+  may impose conditions on them; Section 4.3 lets You choose any terms, with
+  the limit of item 1.7-31, and Section 4.1 imposes nothing on You, other than
+  as item 1.7-28 says), 6.1 (ACD-1.4 said "whether or not commercial" of
+  Computational Use; Section 2.2 licenses it for any purpose, and Section 4.2
+  limits no permission by purpose), 6.4 (that whether a right subsists in a
+  model or an output is not decided), 9.1 (that the Work may consist of
+  machine-generated material; Section 3.2 covers any such part), 9.2 (that the
+  Dedication adds nothing where no right subsists), 10.3 (that not observing a
+  request is no breach; Section 4.4 says that a request creates no obligation),
+  11.3 (that the Dedication does not make a false statement true; Section 6.3),
+  11.2 (naming the Dedicator as an example of nominative reference; Section 6.2
+  keeps stating truthfully who made the Work), 16.3 (that the Dedication is not
   specific to a project, person, organisation, jurisdiction, or field, and that
   applying it needs no relationship with its authors; Section 10.3 keeps that
   it needs no permission from them and no notice to them), and 16.4 (that each
@@ -656,11 +659,11 @@ Removed from ACD-1.4:
   (service marks; Section 6.2 names trademarks), 2.9 (revived by; Section 7.3
   says that nothing given ends, narrows, or is suspended), 14.1 (to You or to
   any other person; Section 8.2 does not say to whom), and 10.2 (retaining this
-  file; Section 4.1 imposes nothing). Two rules are new and have no direction
-  by themselves: a time counted from when the Dedication is applied is counted
-  for each piece of material separately (Section 1.12), and any part of a
-  Section that can stand alone is reformed or severed by itself, where ACD-1.4
-  spoke of a provision (Section 9.2).
+  file; Section 4.1 imposes no such condition). Two rules are new and have no
+  direction by themselves: a time counted from when the Dedication is applied
+  is counted for each piece of material separately (Section 1.12), and any part
+  of a Section that can stand alone is reformed or severed by itself, where
+  ACD-1.4 spoke of a provision (Section 9.2).
 
   Still open in this draft: E6, E10, E94, E106 (ii) (the reasons are in
   LICENSES/ACD-1.6-CHANGELIST.md), and E107 (a right the Dedicator assigned or
