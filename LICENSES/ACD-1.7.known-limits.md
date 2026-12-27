@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.7.known-limits.md
 audience: OSI license-review participants, adopters, 監査人, ai
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 reachable-via: README.md
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING-2.md (台帳の残る行 —— この一覧は LH の番号で 1 対 1・Check 510)
 ---
@@ -88,7 +88,18 @@ On 2026-12-15 Pamela Chestek asked another submitter why a licence that defines 
 
 None of the four narrows Section 2.2, which licenses *"all Covered Rights for any purpose"* and does not rely on a list, or adds a condition on a recipient, so no criterion of the Definition turns on them in our reading. ACD-1.4, the version to be submitted, has its own closed lists, and says nothing at all on removing such information.
 
-What this does not show: that there is no fifth. We read the text once, in order, and Section 10, on applying this Dedication and on its text, was not part of this pass. Section 9.1 prefers the wider reading only among readings the words allow, so it does not add a name to a closed list, and general words at the end of a list may be read as limited to things like those before them.
+What this does not show: that there is no fifth. We read the text once, in order. Section 10, on applying this Dedication and on its text, was not part of that pass; it was read on 2026-12-27, and the next part gives the result. Section 9.1 prefers the wider reading only among readings the words allow, so it does not add a name to a closed list, and general words at the end of a list may be read as limited to things like those before them.
+
+### The same check on Section 10
+
+On 2026-12-27 we read Section 10 in the same way (issue 21717). Two of the four gaps below were already written down elsewhere in this dossier and missing from this list; the other two we had not listed as gaps.
+
+- _Naming the version_ (Sections 10.1 and 10.2). A notice counts if it *"names this Dedication by name and version, or that bears the identifier"* `ACD-1.7` or `LicenseRef-ACD-1.7`, and Section 10.2 applies this Dedication *"only"* with such a notice. A notice that gives the full name and no version is left out, on purpose: every version shares the name (errata E38). A notice that says "ACD 1.7", with a space, is split: it is not the identifier, and it is open whether the short form is *"by name"*. This is the one gap of the four that can cost a recipient the copyright licence, because on the narrower reading the material was never dedicated.
+- _Where a contributor says no_ (Section 10.4, first sentence). The statement counts if it is made *"in the Contribution or a record published with it"*. One sent privately to a maintainer is left out, so the contribution is dedicated although the maintainer was told. A recipient loses nothing by this; the contributor bears the cost.
+- _Material the Dedicator brought in_ (Section 10.4, the undertaking to identify). It names material as to which *"a person stated otherwise"*, material Section 1.11 excludes, and material *"submitted for inclusion"* that is not a Contribution. A library the Dedicator copied in from elsewhere was never submitted, so nothing here asks the Dedicator to mark it. This Dedication gives nothing in the rights of that library's owner, and Section 8.1 disclaims any warranty of title, so a recipient who takes one notice at the top of a repository to cover every file may be wrong about that library. ACD-1.4 Section 2.6 has the same gap. A notice in each file avoids it.
+- _A marked comparison_ (Section 10.5). The list of what is not a modified text names a translation, a re-encoding with the words unchanged, and the Steward's new version. A comparison that marks what changed is none of these, although reviewers do circulate them: McCoy Smith wrote on 2026-09-07 [*"To ease review, I've done a redline of these two licenses"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L48), of two other licences. It is split whether anyone but the Steward may distribute one under a name containing *"Autonomous Commons Dedication"*. In ACD-1.4 the stated purpose of the rule, that each name *"continues to denote one fixed text"* (Section 16.4), supports the reading that allows it; this draft leaves that purpose out, so the support is weaker here. Under another name it may be distributed on either reading.
+
+None of the four puts a condition on using, changing or passing on the Work: Section 10.7 says that Section 10.5 is not a term of the Work, and the undertaking in Section 10.4 binds only the Dedicator who made it. No criterion of the Definition speaks of how a licence is applied, in our reading. The first gap bears on OSI's third standard for a new licence, on ambiguity with a material effect on how the licence applies, and a reviewer can fairly ask why a licence should turn on a hyphen. The answer for an adopter is to copy the notice in Section 10.1, which carries both the version and the identifier. The words stay as they are because the draft was fixed on 2026-12-27 for its one gate reading; whether a later version closes any of them has not been decided.
 
 ## 1. Not closed because of the word limit
 
