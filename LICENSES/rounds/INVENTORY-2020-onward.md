@@ -749,3 +749,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | opensource.org（blog）・EU 規則 | **観測（OSI の blog の記事 Openly Shared・Simon Phipps 氏・2024-04-26 と、CRA 3 条 (48) の FOSS の定義・WebFetch の逐語の片で、バイト単位の写しではない・3 条の片は公式でない公開元から）** | `2026-12-27-osi-blog-openly-shared-cra-3-48-foss-definition-snapshot.txt` |
 | 2026-12-27 | ドイツ法 | **観測（肖像の死後 10 年の遺族の同意・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-de-kunsturhg-22-relatives-snapshot.txt` |
 | 2026-12-27 | ドイツの管理団体 | **観測（管理団体が会員のために TDM の留保を宣言した文書・PDF から手元で取り出した。法令ではない）** | `2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt` |
+| 2026-12-27 | opensource.org・SPDX | **観測（OSD 5 の注釈の輸出規制の 2 文と、承認済みの CDDL-1.0 第 9 条・RPSL-1.0 第 12.7 条の輸出の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt` |
