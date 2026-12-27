@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.7-FIRST-CLARITY-TRIAL.md
 audience: 次のセッションの実装者（一次読者）/ 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md (§262〜§291) / LICENSES/ACD-1.7-DRAFT.txt / LICENSES/ACD-1.7-CHANGELIST.md / docs/architecture/acd-1.7-trials/FIX-FORMS.md
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md (§262〜§291) / LICEN
 1.6 は 2026-12-25 に確定・凍結し、1.7 草案は 1.6 の写しで開いた。節番号は 7 冊目（`ACD-1.6-SEVENTH-CLARITY-TRIAL.md`）の §291 から続け、試作の番号は T458 から続ける。番号を 1 から振り直さないのは、Check 471 が「§N」を全冊の見出しの和で解決するため（1 から振ると、外れた参照が別の冊の同じ番号の節で黙って解決する —— 機械層・2026-12-21）。**この冊の §335 から先は取ってある**: §335〜§372 と §374〜§405 は 1.8 の全表（本文が冊を作る日に置く）、§373（T538）は §2.1 の試作である（2026-12-22〜23 の合議・統合が main の LICENSES と docs で使用 0 件を確かめた）。§406〜§417（T571〜T582）は本文の試作で、1.7 を開いた 2026-12-25 にこの冊へ移した。§419（T584）は、議題 141 の発議 10・11 で採る字を直した記録である。§418（T583）は Codex 134 の直しの形で、この冊の末に在る（議題 151 の条件 (d)・2026-12-23）。§406 から先は「取る」と送った順に取る（統合 12-23 の読み替え）。この冊に節を足すときは、先に「§N を取る」と 5 人へ送り、main を grep してから使う。
 
 **この冊の中身**: §292（T458）は台帳 LH-139 を閉じる直し（+3）。§293〜§334（T459〜T500）は、Codex の初回 100 案・短縮案 101〜205・7 冊目 §275 のうち、5 人の反例が「割れうる」と判じた案と 468u / 468d の目印を消す案に、5 人の側が組んだ直しの形である（表の形の一覧は `docs/architecture/acd-1.7-trials/FIX-FORMS.md`・2026-12-21 —— 表は §293〜§334 の 42 節・44 行で、§293 だけが 3 組を持つ。**この冊の 44 節のうち表に無いのは §292 と §418 だけ**で、§292 は短縮でなく台帳の行を閉じる直しなので表に入れていない）。§418（T583）は 2026-12-23 に足した Codex 134 の直しの形で、議題 151 の決定の条件 (d) による。12-21 の表の後にできたので、FIX-FORMS には無い（反例の代わりは議題 151 の合議）。どの節も、反例を出した読み手が逐語で照らした（短縮案 101〜143 は採掘、144 以降と Codex の初回の案と 7 冊目 §275 はドシエ）。測りは main の `measure_trial_book.py` で単独と合算の 504・(u)・錨・468u・468d が 0。
+
+〔補い 2026-12-27〕§420（T585）は 1.8 の候補で、議題 141 の材料ではない。§406（T571・7.5 を列にする）と同じ文を書き換えるので、2 つは組で読む。
 
 **採否**: 議題 141 で 2026-12-25 に決まった（5 / 0 / 0・79 組・5,395 → 5,251 語）。§292（発議 3）と §303（発議 2）は採る。この冊の節のうち §297・§315・§319・§320・§326・§328・§329・§332 は採らない（発議 10・11 で 1.6 の字へ戻した。理由は §419）。1.7 草案に当てるのは採用の PR である。節ごとの採否の一覧は `docs/architecture/acd-1.7-trials/INDEX-RECEIVED.md` の採否の節が数を持つ。
 
@@ -432,7 +434,7 @@ canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md (§262〜§291) / LICEN
   - (3) 道具は `;` と `:` で文を割るので、列にすると数の上で文が短く見える。読み手の 1 文の長さが同じだけ縮むわけではない。
 - 台帳: LH-82・LH-110・LH-114 の閉じた根拠の引用が崩れる。頭の *or* が記号の後ろへ移る字の差で、効果の差ではない。採るなら 3 行を新しい文で当て直す（504）。T437（7 冊目 §271・7.2 と 7.5 を詰める −14）は 7 つを失った —— Codex の部分案は「7.5 では、無関係の特許、将来対象となり得る出願、移転時の 2.5(d) の基礎権、5.6 の限度を一括しない」。この列は 4 つを分けたままにする。
 - 逆側: 語数が増える（オーナー 2026-12-14 の「同じ効果なら短い方」と向きが逆）。語数が 0 か − になる列の形は見つからなかった（統合の順 (1) を当てた結果・2026-12-22）。採る理由は読みやすさだけで、台帳の 3 行の当て直しの費用が要る。
-- 当て直し: 1.8 の議題に出すときに、Before を採用の後の 1.7 草案の 7.5 の字に当て直す（この試作は議題 141 の動議に入っていない）。
+- 当て直し: 1.8 の議題に出すときに、Before を採用の後の 1.7 草案の 7.5 の字に当て直す（この試作は議題 141 の動議に入っていない）。〔2026-12-27: §420（T585）が当て直した。上の After は頭の *covenants to transfer* を残すので、列にしても §420 の割れは閉じない。採るなら §420 の形 B で採る。〕
 - 採否: 未定（1.7 の合議）。
 
 ## 407. T572 —— §1.11 の頭の文から告知の要件を "only if" の文へ（+3・語数が増える）
@@ -709,3 +711,28 @@ canonical-ref: LICENSES/ACD-1.6-SEVENTH-CLARITY-TRIAL.md (§262〜§291) / LICEN
 - **なぜ**: 動議は「同じ効果で短くする」と言う。1.6 の門は、一覧が書いた効果と本文の食い違いで落ちた。狭い読みを書けた所を「同じ」と一覧に書くより、字を戻す方が、説明しなくてよい差が減る。
 - **逆側**: 短さでは負ける（オーナー 2026-12-14 の「同じ効果なら短い方」）。読み手は模型 2 体で、法律家ではない。「狭い読み」だけの問いなので、広がる読みの照らしではない。この問いの読みは 1 回で止めた。
 - 採否: 採った（議題 141・5 / 0 / 0・2026-12-25）。
+
+## 420. T585 —— §7.5 の「譲ると約束する」とも読める頭を、ほかの制限の約束と同じ *covenants not to* にする（+8・列にする T571 と組・1.8 の候補・2026-12-27）
+
+**詰め直し**: 既存の文の書き直しで、新しい規律は足さない。頭の *covenants to … only subject to* を *covenants not to … any of the following, except subject to* に替え、対象を (a)〜(d) の列に置く（列は §406・T571 の形のまま）。正味 +8（88 → 96 語・空白区切り）で、T571 より 1 語多い（*not*）。語を減らせる所は、下の C（+4・列にしない）だけが見つかった。
+
+- Before（1.7 草案の 7.5 の逐語・2026-12-27 に確かめた。1.6 は *"a claim that Section 2.5(b) would reach"* で 1 語多い）: *"The Dedicator covenants to transfer, exclusively license, or grant a security interest in a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches, or a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches, an application on which a claim Section 2.5(b) would reach may be granted, or, to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes, only subject to this Dedication."*
+- After（形 B・推し）: *"The Dedicator covenants not to transfer, exclusively license, or grant a security interest in any of the following, except subject to this Dedication: (a) a Covered Right, a Patent Claim, or a claim of a patent or a right to enforce one, that Section 2.5(b) reaches; (b) a right on which rests, when it is transferred or licensed, a claim that Section 2.5(d) reaches; (c) an application on which a claim Section 2.5(b) would reach may be granted; or (d) to the extent that Section 5.6 limits it, a right in material that Section 5.6 describes."*
+- 形 C（列にしない・+4・92 語）: *"The Dedicator covenants that, except subject to this Dedication, the Dedicator will not transfer, exclusively license, or grant a security interest in a Covered Right, …"*（対象の列は前の文のまま）。*the Dedicator* が 2 度出て、議題 141 が 5.1 で *covenants that it will not* を *covenants not to* に詰めた向き（T451）と逆になる。
+- 何が割れるか: 頭の 12 語 *"The Dedicator covenants to transfer, exclusively license, or grant a security interest in"* は、譲る・許諾する・担保を付けるという**行いの約束**の形をしている。制限だと分かる *only* は 88 語のうち 84 語目に在る。
+  - **草案の中の対照**: 制限の約束は、ほかの全部が消極の形で書かれている —— 2.5 *"covenants not to assert or exercise"*・3.1 *"covenants to make none"*・5.1 *"covenants not to impose"*・5.2・5.3・5.6 *"covenants not to assert"*。7.5 と同じ *covenants to* と動詞の形を持つのは次の 7.6 *"The Dedicator covenants to sign, on request"* だけで、そこでは本当に行いの約束である。同じ形が隣の条で逆の意味を持つ。
+  - **読み違えの重さ**: 7.4 は受け手の誰もが *"every covenant and undertaking"* に頼れると言い、8.2(c) は 7.5 の違反の責任を上限の外に置き、8.2 の末の文は約束の履行を命じる命令を妨げない。「譲る約束」と読む人がいれば、その 3 つが付いてくる。
+  - **読みの強さは弱い**（同じ重さで書く）: 文は譲る相手も代金も時も書かず、*only* が在り、7.2(b) は献呈者が選んで譲る場面を前提にしている。最後まで読めば制限だと分かる。直す理由は「誤った結論になる」ことより、「読み手が文を終わりまで持ち越してから頭へ戻って読み直す」ことに在る。
+- なぜ承認の見込みに関わるか: Pamela Chestek 氏は別の提出について、解釈の規則に頼る前に、*"The better approach is to write a license that is clear on its face without ambiguity"* と書き（[原文](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L181-L182)）、続けて、それは *"an impossibility"* だとも認めている。7.5 は、最後の 5 語が頭の動詞の意味を決める文である。OSI の決める側がこの文を名指したことは無い。
+- 測り（2026-12-27・`measure_clause_overlap.py --compare` と `--guard`）: B は 5,143 → 5,151 語（条だけの数）、C は 5,147 語。どちらも重複 +0・条 +0・468u / 468d の目印の欠け 0・468r の語 0・新しく入った全称の句 0。効果を運ぶ語の差は 7.5 だけで、*only* 1→0・*except* 0→1・*not* 0→1（B は *any* 0→1 も）。7.5 を引く 7.2(b)・8.2(c)・10.4 の字は変えなくてよい。
+- 採らない形:
+  - A（*covenants not to transfer, … [前の列], except subject to this Dedication*・+1）: いちばん短いが、末の *except* が最後の対象（5.6 の素材の権）だけに掛かると読める。その読みでは Covered Right と特許を**一切譲れない**約束になり、前の文より重い割れを新しく作る。B は例外をコロンの前に置くので、列の全部に掛かる。
+  - *covenants that any transfer … will be subject to this Dedication*: 結果を請け合う形になり、法がその国で後の権利者を縛らないとき、献呈者が従わせて譲っても違反になりうる。
+- 当てる反例:
+  - (1) 義務の中身が動かないか: 前は「譲るなら服させる」、後は「服させずに譲らない」。違反になる行いは同じ（服させない譲渡・独占的許諾・担保の設定）と読んだ。
+  - (2) 救済: 消極の約束と積極の約束で、差止めと履行の命令の扱いを分ける法域が在るとされる。後の形で、服させる手続を**するよう**命じる道が狭まるか。この回は判決の写しで確かめていない。
+  - (3) 列にする形の割れは §406 の (1)〜(3) がそのまま当たる（(a) の中の *that Section 2.5(b) reaches* の掛かり先は、前の文と同じだけ残る）。
+  - (4) *subject to this Dedication* を「この献呈が許す場合を除き」と読む余地が、*except* と並んで強まらないか。前の *only subject to* にも在る読みで、2.1 の *"Subject to the exception that follows"* とは使い方が違う。
+- 台帳: 7.5 の字を引く行の当て直しは §406 と同じ 3 行（LH-82・LH-110・LH-114）と、頭の *"The Dedicator covenants to transfer"* を引く LH-8（残る行）。1.7 の変更の一覧 1.7-51 は 7.5 を *"promises to transfer, license exclusively, or grant …"* と要約するので、1.8 の一覧では同じ向きに書き直す。
+- 逆側: 語が増える（オーナー 2026-12-14 の「同じ効果なら短い方」と逆の向き）。固定に入る 1.7 の字ではなく、1.8 を開かなければ使われない。同じ割れは、このリポジトリに適用している 1.6 の 7.5 にも在り、凍結しているので直せない。法律家は見ていない。
+- 採否: 未定（1.8 の候補）。1.7 が門を通れば、この文は出す版の字として残る。
