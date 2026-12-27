@@ -581,8 +581,8 @@ def command_mode_errors():
                 output = base + "\n"
             elif cmd[:2] == ["git", "merge-tree"]:
                 code, output = 1, "tree\nfixture.md\n"
-            elif overlay_ok == "stale-pin" and cmd[:3] == ["git", "diff", "--name-only"]:
-                output = "LICENSES/ACD-9.9-GATE.md\n"
+            elif overlay_ok == "stale-pin" and cmd[:4] == ["git", "diff", "--name-only", "-z"]:
+                output = "LICENSES/ACD-9.9-GATE.md\0"
             elif overlay_ok == "stale-pin" and cmd[:2] == ["git", "show"] and cmd[2].startswith(head):
                 output = "<!-- GATE-PIN: version=9.9 since=2000-01-01 days=7 " + " ".join(
                     f"{k}-sha256={'a' * 64}" for k in ("body", "changes", "text", "prompt")) + " -->"
@@ -743,7 +743,7 @@ def main(argv: list[str]) -> int:
               + "\n  ".join(reverted[:6]) + "\n意図した revert なら --allow-revert を付けて回す。そうでなければ、その file を "
               "いまの main から取り直して自分の変更だけを当て直す")
         return 1
-    for f in run(["git", "diff", "--name-only", f"{base}...{head}", "--", "LICENSES/ACD-*-GATE.md"]).stdout.split():
+    for f in run(["git", "diff", "--name-only", "-z", f"{base}...{head}", "--", "LICENSES/ACD-*-GATE.md"]).stdout.split("\0")[:-1]:
         # 固定の印の日と、main に入れる日 (UTC) が違うまま入れない (2026-12-27・_lib_gate_pin.pin_day_problem に理由)
         texts = [run(["git", "show", f"{rev}:{f}"], check=False).stdout for rev in (base, head)]
         if why := pin_day_problem(*texts, time.strftime("%Y-%m-%d", time.gmtime())):
