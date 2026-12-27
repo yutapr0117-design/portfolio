@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会議事録の分析) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -672,3 +672,19 @@ pertinent to the substance of the license**."*
 **(4) straw poll の母数は 4 である。** 賛成 3 という数は、**合意の広さの証拠としては弱い**。
 **有利な読み（「反対が少なくても通る」）にも不利な読み（「少人数の空気で決まりうる」）にも
 使えるので、どちらの向きにも確定させない。**
+
+### 2023-08-15 より後の承認 13 件の全数 —— 特許の許諾を語で持つ本は 2 件（§1.126 への追記・2026-12-27・issue 21736）
+
+**問い。** McCoy Smith 氏（いまの委員長）は 2023-08-15 に、特許を否認しないが明示の許諾も持たないライセンスを [*"(at least, going forward)"*](rounds/2023-08-license-review-mulan-owl-smith-content-patent-observed.txt#L24-L24) 承認しうるかは、論じて決めるべき点だと書いた。冊が持つ例は、W3C（2017・`ACD-1.0.review-doctrine.md` §1.112）と Unicode License v3 だけだった。
+
+**数え方。** 承認は、`rounds/` の理事会の議事録と承認の通で名と日を取った。特許の語は `ACD-1.0.gap-census.md`（SPDX の本文）で、そこに無い 3 本は OSI の頁だけに在る本文の写しで見た。同じライセンスと扱われた W3C（2024-08）と、固有名だけを差し替える扱い（2025-10）は、新しい承認に数えない。
+
+| 特許について本文が言うこと | 件 | 承認の日と名 |
+|---|--:|---|
+| 語で許諾する | 2 | [2024-01](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L454-L455) Blue Oak（新しく起草された本文）/ [2025-07-18](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21-L21) CDDL-1.1（legacy） |
+| 許諾は無い。*patent* の語は、他人の権利を侵さない保証をしないという免責だけに在る | 2 | [2025-07-18](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21-L21) BSD-3-Clause-Open-MPI（regular）・WordNet（legacy） |
+| *patent* の語が無い | 9 | [2023-10-20](rounds/2026-12-23-osi-board-minutes-2023-10-20-snapshot.txt#L33-L33) ICU / [2023-11-17](rounds/2017-11-license-review-unicode-data-files-observed-3of3.txt#L184-L186) Unicode License v3 / 2024-09-20 MIT-CMU・Los Alamos BSD-3（`board-decisions.md` §8.10）/ [2025-03-21](rounds/2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt#L41-L43) OSC v1 / [2026-02-20](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51-L51) NIST / [2026-04-17](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L61-L61) curl / [2026-06-29](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L71-L71) CNRI-Python-GPL-Compatible・Python-2.0.1（この 4 件は legacy） |
+
+**読み。** (1) 特許に黙る本文は、あの問いの後も通り続けた。**だから ACD の §8 は、承認に必要な物でも、それだけで新しいライセンスを出す理由でもない**（B10）。(2) Open MPI の審査で Carlo Piana 氏は、足された文を [*"referring only to third parties patents"*](rounds/2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt#L42-L42) と読み、[*"therefore it is not a patent-carve-out provision"*](rounds/2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt#L42-L42) と書いた。他人の特許を保証しない免責と、自分の特許を渡さないという文は、別の物として扱われた。1.4 の §13.1 の *non-infringement* の否認は前の型で、§8 の許諾を引かない。(3) 13 件のうち、新しく起草されて古い本文の変種でも legacy でもないのは Blue Oak だけで、それは許諾を持つ。
+
+**この節が establish しないこと。** 1 件から「新しい本文には許諾が要る」は出ない。黙る 9 件は、どれも古い本文かその小さな変種で、ACD とは型が違う。議事録が許諾の有無を承認の理由に挙げた例は見ていない。Smith 氏は Open MPI の採決を棄権したが、理由は書かれていない。議事録の写しは 2026-07 と 08 の回を欠く。その後に加わった名が無いことは、[2026-12-24 の OSI の一覧](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt)でだけ見た（一覧は遅れて載りうる）。Los Alamos の「語が無い」は道具が頁を読んだ結果で、byte の写しではない。
