@@ -1,0 +1,38 @@
+Source: https://www.law.cornell.edu/uscode/text/17/105
+        https://www.law.cornell.edu/uscode/text/17/506
+        https://www.law.cornell.edu/uscode/text/35/209
+Law: 17 U.S.C. and 35 U.S.C. (United States Code)
+Articles: §105, House Report 94-1476, §506(c), §209(f) (4 sections below; 17 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-26 18:08:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 0c5a01980b23f301b75f8ed20f8e164cfd8c7f19c6bb4482b1ecbcfefa58e01f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 8.1, 8.5, 9.2, 16.1, 16.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. §105 (Subject matter of copyright: United States Government works) =====
+(a) "(a) In General.—Copyright protection under this title is not available for any work of the United States"
+(a) "Government, but the United States Government is not precluded from receiving and holding copyrights"
+(a) "transferred to it by assignment, bequest, or otherwise."
+(b) "(b) Copyright Protection of Certain Works.—Subject to subsection (c), the covered author of a covered work"
+(b) "owns the copyright to that covered work."
+（注・要約で、法の語ではない）(c) は、国防長官ほか 3 人の長が、(b) の著者に、連邦政府への無償で非独占の許諾を命じられると定める。(d) は「covered author」を、名を挙げた 15 の士官学校などの文民の教員と定める。
+===== House Report 94-1476 (note to 17 U.S.C. §105, works abroad) =====
+"The prohibition on copyright protection for United States Government works is not intended to have any effect"
+"on protection of these works abroad."
+（注）条の語ではなく、1976 年法の下院の報告書の文で、Cornell LII の §105 の頁の注に載る。
+===== 17 U.S.C. §506(c) (Fraudulent Copyright Notice) =====
+(c) "Any person who, with fraudulent intent, places on any article a notice of copyright or words of the same purport"
+(c) "that such person knows to be false, or who, with fraudulent intent, publicly distributes or imports for public"
+(c) "distribution any article bearing such notice or words that such person knows to be false, shall be fined"
+(c) "not more than $2,500."
+===== 35 U.S.C. §209(f) (Licensing federally owned inventions — plan) =====
+(f) "(f) Plan.—No Federal agency shall grant any license under a patent or patent application on a federally"
+(f) "owned invention unless the person requesting the license has supplied the agency with a plan for"
+(f) "development or marketing of the invention, except that any such plan shall be treated by the Federal"
+(f) "agency as commercial and financial information obtained from a person and privileged and confidential"
+(f) "and not subject to disclosure under section 552 of title 5."
+（注）道具が返した頁の写しの時刻は、105 条が 2026-12-24 06:09 UTC、506 条が 2026-12-26 06:28 UTC、35 U.S.C. 209 条が 2026-12-26 18:08 UTC。道具へ頼んだのは 2026-12-27 03:30 UTC。
+（注）17 U.S.C. §101 の "work of the United States Government" の定義は取っていない（John Cowan 氏の 2019-05-28 の通が引く語は rounds/2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt に在る）。
