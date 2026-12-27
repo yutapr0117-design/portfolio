@@ -564,6 +564,65 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 **逆側**: (1) 弱い所を 2 つ、自分から言う。どちらも、どのファイルが対象かを言わない承認済みの短いライセンスにも在る性質だが、ACD は §2.6 と §6.5 で判定できることを約束の形で述べるので、期待が高い分だけ目立つ。(2) *submitted* を広く読み、献呈者が自分の repository に入れる行為も「提出」だとすれば、2 の範囲は広がる。§2.6 の *"a Dedicator who includes that material"* が含める人と提出する人を分けているので、この読みは採らない（我々の読み・法律家は見ていない）。(3) Fontana 氏は 2026-09-11 に *"flawed in its basic conception, as a consequence of the termination provision"* と書き、続けて 1 本で全部を覆うという狙いそのものを挙げた。終了が無いことは前半への答えにはなるが、後半を終了と切り離して読む批判への答えにはならない（反論の地図 O27）。
 **合否**: (1) 「当たる」から始めているか。(2) §2.6 の約束を、第三者の素材の全部に及ぶと書いていないか。(3) Dolan 氏の文を委員会の判断として書いていないか。
 
+**Q. 意匠権と実用新案は、放棄されるのか、特許として許されるのか（§1.5 / §8.1）。（Perens 氏 2019-03-16・Piana 氏 2024-12-18・2026-12-27 追加・issue 21748）**
+
+**問いの出所**: ACD に向けて問われた記録は無い。Bruce Perens 氏と Carlo Piana 氏が、別の提出の許諾に「著作権と特許の外の権利が抜けている」と書いた。1.4 はその型の答えを §1.5 に持つが、意匠と実用新案は §1.5 にも §8 にも名が無い。
+
+> **English (ACD-1.4):**
+>
+> **ACD-1.4 names neither, and its words leave three readings. For most software nothing turns on it.
+> For icons, screen layouts, a drawing of an enclosure or a chip layout, it can.**
+>
+> The general point has been put to other submitters. In March 2019 Bruce Perens wrote of a draft of
+> the Cryptographic Autonomy License that there would be necessary rights
+> *"separate from copyright and patent in various jurisdictions, such as moral rights, mask rights, broadcast rights"*,
+> and that [*"you should make a general grant of other necessary rights excluding trademark"*](rounds/2019-04-license-review-cal-approval-observed-1of61.txt#L225-L229).
+> In December 2024 Carlo Piana faulted another text for giving a grant
+> [*"only for copyright and not under every right that encumbers the free use of the software"*](rounds/2024-12-license-review-pbzc-chestek-lawyer-review-not-required-not-a-blocker-observed.txt#L43).
+>
+> **The general grant is there.** Section 1.5 begins with *"every right that the Dedicator holds or may come to hold in the Work anywhere in the world"*
+> and ends its list with *"any right of similar effect"*. Section 3 surrenders those rights and
+> Section 4 licenses them. Patent rights are taken out of that definition and given in Section 8.
+>
+> **The difficulty is which side of that line a design is on.** The Paris Convention lists patents,
+> utility models and industrial designs [as separate objects](rounds/2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt#L18).
+>
+> | If the right is | ACD-1.4 | What You get |
+> | :-- | :-- | :-- |
+> | A patent, as a design patent is in the United States | Section 8.1: a *"patent claim owned or controlled by the Dedicator"* | A licence and a covenant, where subject matter in the Work as made available causes the infringement |
+> | A separate right, and a right *in the Work* | Section 1.5: a Covered Right | Everything: surrender, licence and covenant, for any use |
+> | A separate right, but a right in the product made from the drawing and not *in the Work* | Neither by name | Only the second promise in Section 5.1: not to assert a claim that treats as wrongful *"a use of the Work that this Dedication permits or purports to permit"* |
+>
+> Section 15.1 prefers the reading that grants more among those the words allow, so we read the second
+> row as the better one for a right of that kind. That is our reading and not a settled one.
+>
+> **Where the third reading would hurt.** Whether making the thing is *"a use of the Work"* is itself
+> open. And Section 2.8 names a person to whom *"a Covered Right, or a patent claim that Section 8 reaches, is transferred"*.
+> Someone who buys only the registered design holds neither on that reading, and could say that the
+> Dedicator's promise does not bind them. Section 2.8 also names the Dedicator's *"assigns"*, which
+> points the other way.
+>
+> **Approved licences have dealt with this in more than one way.** The Open Logistics License, approved as version
+> 1.3 [in March 2023](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32), says that its right of use includes
+> [*"design rights, where applicable"*](rounds/2022-04-license-review-open-logistics-license-observed-13of15.txt#L309-L311).
+> The Cryptographic Autonomy License describes the act and not the right: any action that would infringe
+> [*"the non-patent intellectual property laws of any jurisdiction"*](rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L236-L238).
+> That wording does not raise the question of what is *in the Work*; ACD-1.4's does. MPL-2.0 and
+> CDDL-1.0 license intellectual property rights other than patent or trademark, without a list
+> ([`gap-census.md`](ACD-1.0.gap-census.md)).
+>
+> **What this does not answer.** ACD-1.4 is frozen, so the split stays in it; it is errata E115. ACD-1.6
+> and the ACD-1.7 draft say that *"patent"* includes a utility model and a registered design. That
+> settles the side, and for a recipient who relied on the second row it gives less, because the patent
+> licence has limits that the copyright side does not. We have not counted how many approved licences
+> name design rights. No lawyer has read this answer.
+
+**なぜこう答えるか**: Piana 氏の文には、`ACD-1.0.review-precedents.md` の表が「当たらない」と 1 語で答えていた。§1.5・§7・§8・§12 を挙げるだけでは、意匠と実用新案がどれに入るかを言っていない。1.7 の変更の一覧の 12 項と 13 項は 3 通りの読みを既に書いているので、出す版の側で黙っていると、次の版の資料が先に欠陥を告げる形になる。
+
+**逆側**: (1) 自分から割れを 1 つ増やす答えである。ソフトウェアだけの Work では実害の場面が出にくい（ドイツの実用新案はプログラムそのものを除く —— GebrMG 1 条 2 項 3 号・上の写し）。(2) 3 行目の読みは §1.5 の *"however arising"* と *"any right of similar effect"* に反するとも言える。だから 2 行目を推す。(3) 意匠を持ち出すと「ソフトウェアの外の作品のためのライセンスか」（B15）を呼ぶ。Mulan の Open Works License の提出者は [design patent を理由に挙げた](rounds/2023-02-license-review-mulanowl-open-works-observed-1of11.txt#L50)が、その提出は承認されなかった（反論の地図 O38）。不承認の理由は対象の範囲で、意匠ではない。(4) Perens 氏は同じ通で、自分の指摘は承認の妨げになるとは限らないと断っている（[L200〜L201](rounds/2019-04-license-review-cal-approval-observed-1of61.txt#L200-L201)）。
+
+**限り**: 米国の design patent（35 U.S.C. §171）と EU の登録意匠の公式の本文は写しを持たない。日本の意匠法は 28 条だけ写しが在る。CAL の語は 2019 年の審査の中の版で読んだ。承認された版が同じ語を持つことは `ACD-1.0.gap-census.md` の一致の記録に拠る。
+
 **Q. 条件を課すライセンスは、条件を果たしようがない形態の頒布にどう対応するのか。**
 
 > **English:**
@@ -692,65 +751,6 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 **なぜこう答えるか**: 氏の文は、読んだ節（`ACD-1.0.review-readings-9.md` §1.543）では「短くする側の材料」として、提出の参考資料（`ACD-1.0.submission-reference.md`）では「ACD の方が長く細かい」という 1 行としてだけ残っていて、「では ACD の列は何かを落としているのか」に答えた所が無かった。委員が実際に挙げたのは長さへの不満ではなく、**定義した 2 つの形のどちらでもない物が許諾から落ちる**という具体的な型である。だから型を本文に当て、落ちる所を自分から挙げる。形の語を名指すこと自体が OSD 2 に反するか（McCoy Smith 氏）は別の問いで、`ACD-1.0.review-responses.md` の OSD 2 の答えと `ACD-1.0.against-2.md` #355 が扱う。
 
 **逆側**: (1) 閉じた列を 5 つ自分から挙げることになる。うち 3 つ（1.9・2.8・5.3 と 14.2）は 1.7 草案で動いているので、「なぜ直した版でなく 1.4 を出すのか」を呼ぶ。(2) 数えたのは我々で、語を順に読んだだけである。6 つ目が無いとは言えない。(3) 形の語は「例なので外しても同じ」なら、氏は「では外せばよい」と返せる。1.4 は凍結で外せず、1.7 草案 2.2 も *source and object code* を例として残す。残す理由の 1 つは、逆の読みをした委員がいることである（McCoy Smith 氏は 2020-10-16 に、ソースに触れない提出を [*"would seem to violate OSD 2"*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L18-L19) と書いた）。(4) 1.7 草案 1.8 は、object code を「作品の写しであって Result ではない」と言うために使う。そこでは形の語が働いているので、「区別しない」という上の答えは 1.4 についてだけ言える。
-
-#### §1.5 / §8.1 —— 意匠権と実用新案は、放棄されるのか、特許として許されるのか（Perens 氏 2019-03-16・Piana 氏 2024-12-18・2026-12-27 追加・issue 21748）
-
-**問いの出所**: ACD に向けて問われた記録は無い。Bruce Perens 氏と Carlo Piana 氏が、別の提出の許諾に「著作権と特許の外の権利が抜けている」と書いた。1.4 はその型の答えを §1.5 に持つが、意匠と実用新案は §1.5 にも §8 にも名が無い。
-
-> **English (ACD-1.4):**
->
-> **ACD-1.4 names neither, and its words leave three readings. For most software nothing turns on it.
-> For icons, screen layouts, a drawing of an enclosure or a chip layout, it can.**
->
-> The general point has been put to other submitters. In March 2019 Bruce Perens wrote of a draft of
-> the Cryptographic Autonomy License that there would be necessary rights
-> *"separate from copyright and patent in various jurisdictions, such as moral rights, mask rights, broadcast rights"*,
-> and that [*"you should make a general grant of other necessary rights excluding trademark"*](rounds/2019-04-license-review-cal-approval-observed-1of61.txt#L225-L229).
-> In December 2024 Carlo Piana faulted another text for giving a grant
-> [*"only for copyright and not under every right that encumbers the free use of the software"*](rounds/2024-12-license-review-pbzc-chestek-lawyer-review-not-required-not-a-blocker-observed.txt#L43).
->
-> **The general grant is there.** Section 1.5 begins with *"every right that the Dedicator holds or may come to hold in the Work anywhere in the world"*
-> and ends its list with *"any right of similar effect"*. Section 3 surrenders those rights and
-> Section 4 licenses them. Patent rights are taken out of that definition and given in Section 8.
->
-> **The difficulty is which side of that line a design is on.** The Paris Convention lists patents,
-> utility models and industrial designs [as separate objects](rounds/2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt#L18).
->
-> | If the right is | ACD-1.4 | What You get |
-> | :-- | :-- | :-- |
-> | A patent, as a design patent is in the United States | Section 8.1: a *"patent claim owned or controlled by the Dedicator"* | A licence and a covenant, where subject matter in the Work as made available causes the infringement |
-> | A separate right, and a right *in the Work* | Section 1.5: a Covered Right | Everything: surrender, licence and covenant, for any use |
-> | A separate right, but a right in the product made from the drawing and not *in the Work* | Neither by name | Only the second promise in Section 5.1: not to assert a claim that treats as wrongful *"a use of the Work that this Dedication permits or purports to permit"* |
->
-> Section 15.1 prefers the reading that grants more among those the words allow, so we read the second
-> row as the better one for a right of that kind. That is our reading and not a settled one.
->
-> **Where the third reading would hurt.** Whether making the thing is *"a use of the Work"* is itself
-> open. And Section 2.8 names a person to whom *"a Covered Right, or a patent claim that Section 8 reaches, is transferred"*.
-> Someone who buys only the registered design holds neither on that reading, and could say that the
-> Dedicator's promise does not bind them. Section 2.8 also names the Dedicator's *"assigns"*, which
-> points the other way.
->
-> **Approved licences have dealt with this in more than one way.** The Open Logistics License, approved as version
-> 1.3 [in March 2023](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32), says that its right of use includes
-> [*"design rights, where applicable"*](rounds/2022-04-license-review-open-logistics-license-observed-13of15.txt#L309-L311).
-> The Cryptographic Autonomy License describes the act and not the right: any action that would infringe
-> [*"the non-patent intellectual property laws of any jurisdiction"*](rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L236-L238).
-> That wording does not raise the question of what is *in the Work*; ACD-1.4's does. MPL-2.0 and
-> CDDL-1.0 license intellectual property rights other than patent or trademark, without a list
-> ([`gap-census.md`](ACD-1.0.gap-census.md)).
->
-> **What this does not answer.** ACD-1.4 is frozen, so the split stays in it; it is errata E115. ACD-1.6
-> and the ACD-1.7 draft say that *"patent"* includes a utility model and a registered design. That
-> settles the side, and for a recipient who relied on the second row it gives less, because the patent
-> licence has limits that the copyright side does not. We have not counted how many approved licences
-> name design rights. No lawyer has read this answer.
-
-**なぜこう答えるか**: Piana 氏の文には、`ACD-1.0.review-precedents.md` の表が「当たらない」と 1 語で答えていた。§1.5・§7・§8・§12 を挙げるだけでは、意匠と実用新案がどれに入るかを言っていない。1.7 の変更の一覧の 12 項と 13 項は 3 通りの読みを既に書いているので、出す版の側で黙っていると、次の版の資料が先に欠陥を告げる形になる。
-
-**逆側**: (1) 自分から割れを 1 つ増やす答えである。ソフトウェアだけの Work では実害の場面が出にくい（ドイツの実用新案はプログラムそのものを除く —— GebrMG 1 条 2 項 3 号・上の写し）。(2) 3 行目の読みは §1.5 の *"however arising"* と *"any right of similar effect"* に反するとも言える。だから 2 行目を推す。(3) 意匠を持ち出すと「ソフトウェアの外の作品のためのライセンスか」（B15）を呼ぶ。Mulan の Open Works License の提出者は [design patent を理由に挙げた](rounds/2023-02-license-review-mulanowl-open-works-observed-1of11.txt#L50)が、その提出は承認されなかった（反論の地図 O38）。不承認の理由は対象の範囲で、意匠ではない。(4) Perens 氏は同じ通で、自分の指摘は承認の妨げになるとは限らないと断っている（[L200〜L201](rounds/2019-04-license-review-cal-approval-observed-1of61.txt#L200-L201)）。
-
-**限り**: 米国の design patent（35 U.S.C. §171）と EU の登録意匠の公式の本文は写しを持たない。日本の意匠法は 28 条だけ写しが在る。CAL の語は 2019 年の審査の中の版で読んだ。承認された版が同じ語を持つことは `ACD-1.0.gap-census.md` の一致の記録に拠る。
 
 #### §1.1 / §2.2 / §16.2 —— 条件は全部この本文の中に在るのか。外の文書が後から条件を変えることは無いか（2026-12-26 追加・issue 21660）
 
