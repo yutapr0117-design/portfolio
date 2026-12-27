@@ -35,8 +35,16 @@ def _line_span_regressions471l():
 
 
 def _norm471l(text):
-    """NFKC・空白の畳み込み・小文字。引用と写しの行の両側に同じ形で当てる。"""
+    """NFKC・空白の畳み込み・小文字。引用と写しの行の両側に同じ形で当てる。
+
+    曲がった引用符 (’ ‘ “ ”) も素の形へ揃える (2026-12-27・採掘: OSI の FAQ の写しは *don’t*、我々の引用は *don't* で、
+    行の正しい link が外れと出た)。
+
+    >>> _norm471l("we don\u2019t  know") == _norm471l("we don't know")
+    True
+    """
     import unicodedata
+    text = text.translate({0x2018: "'", 0x2019: "'", 0x201C: '"', 0x201D: '"'})
     return re.sub(r"\s+", " ", unicodedata.normalize("NFKC", text)).strip().lower()
 
 
