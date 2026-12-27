@@ -44,6 +44,8 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        (本体は _lib_dossier.reflect_field_misses)。**501b** (2026-11-15・30 の案 (B)・50 の依頼): §1.242 より前の節は
        REFLECTION-BACKFILL.md の表の 1 行で満たしてよい。行は見出しと 1 対 1・語彙・番号の実在・grep と言うなら行き先が
        §1.N を引くこと (BLOCKING)。反映の無い古い節が在れば RED (2026-11-16 に 0 になり、ADVISORY から BLOCKING へ上げた)。
+       **届いていない節** (2026-12-27): §1.242 以降で行き先を名指す節のうち、読みの冊の外のどの冊も §1.N を引いていないものを数える
+       (ADVISORY・本体は _lib_reflection_probe.reflection_undelivered)。欄の語彙だけでは、書いたまま運ばれない節が見えない。
   502. **草案の冒頭の状態の箇条と、投稿した版の記録の節が食い違わないこと** (BLOCKING・2026-11-16・1c の依頼):
        "* It has not been posted to any list." と "Changes since the version posted on <日付>" が同時に在れば RED。投稿の後の
        箇条 "It was posted to license-discuss on <日付>" と節の日付が違えば RED、一方だけが在っても RED (草案が自分の状態に
@@ -658,9 +660,10 @@ def run(ctx):
     # ── 501. 読んだ節の「反映」の欄 (BLOCKING・未定は ADVISORY) ──────────────────────────────
     # 5 人で未読を読む日 (2026-11-15) から、節ごとに「どこへ効いたか」を書く。合成 (2f の提案 (C)) は B# を鍵に集める
     from _lib_dossier import REFLECT_FROM, reflect_field_misses
-    from _lib_reflection_probe import reflection_scope_selftest
+    from _lib_reflection_probe import reflection_scope_selftest, reflection_undelivered, reflection_undelivered_selftest
     _n501, _bad501, _pend501 = reflect_field_misses(L)
     _bad501 += reflection_scope_selftest()[0]  # 一時入力で見出しの境界・重複と旧節の欄を照合
+    _bad501 += reflection_undelivered_selftest()  # 届いていない節の数え方の対照
     check(not _bad501, f"Check 501: §1.{REFLECT_FROM} 以降の {_n501} 節がすべて反映の欄を語彙で持つ",
           (f"Check 501: 反映の欄が欠けるか誤る: {_bad501}。節の末尾に「**反映**: B# / against #N / errata E# / 1c 種 / 入口 / "
            "なし（理由）」を 1 行書く。**未反映のまま本申請は出せない** (オーナー・2026-11-15)"), blocking=True)
@@ -683,6 +686,12 @@ def run(ctx):
           blocking=False)
     check(not _pend501, f"Check 501 (ADVISORY): 反映が「未定」の節は無い",
           f"Check 501 (ADVISORY): 反映が「未定」の節 {len(_pend501)} 件: {_pend501[:8]}。提出の前に決める", blocking=False)
+    # 届いていない節 (2026-12-27・issue 21770): 欄が行き先を名指すのに、読みの冊の外のどの冊も節を引いていない。上の BLOCKING は欄の
+    #   語彙しか見ず、「B1 へ（… が受ける）」のまま運ばれない節も 6c を満たしたことになっていた。数え方の対照の誤りは 501 の RED に入る
+    _nu501, _und501 = reflection_undelivered(L)
+    check(not _und501, f"Check 501 (ADVISORY・届いていない節): 反映の行き先を名指す {_nu501} 節は、どれも読みの冊の外で引かれている",
+          (f"Check 501 (ADVISORY・届いていない節): 「反映」と書いたまま、読みの冊の外のどの冊も引いていない節 {len(_und501)} / {_nu501}: {_und501}。"
+           "行き先へ運んで §1.N を書くか、運ばないなら欄を「なし（理由）」へ直す (6c)"), blocking=False)
 
 
     # ── 502. 草案の冒頭の状態の箇条と、投稿した版の記録の節が食い違わないこと (BLOCKING) ──────────────
