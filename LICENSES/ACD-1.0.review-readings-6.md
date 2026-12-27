@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-6.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-27
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -436,7 +436,7 @@ census の `DECIDERS` は差出人の表示名を大文字小文字を区別し�
 
 **この節が establish しないこと。** 雛形の手紙を写した提出が審査でどう扱われたかの直接の記録（今回の語の当て方では見つからなかった）。
 
-**反映**: B14（Chestek 氏 2026 を「送る文は噛み合いで読まれる」の材料として・議題 3b の C′ の側に・6d と cd へ）。本文は変えない。
+**反映**: B14（Chestek 氏 2026 を「送る文は噛み合いで読まれる」の材料として・議題 3b の C′ の側に・6d と cd へ）。本文は変えない。〔2026-12-27 補い（issue 21737）: 同じ通の後半の 4 つの問い（AI の部分と人の部分が混ざるファイル）は、ここで引いていなかった。ACD-1.4 の第 9 条での答えを `ACD-1.0.review-responses-clauses.md` の第 9 条の答えに置いた。〕
 
 ## 1.470 許容型・献呈型に引き上げ条項（"or later"）を求めた決める側の記録は無い。Steward の死亡・解散・承継を論じた記録も無い —— 5e の種 2 つの採掘（2026-11-23）
 
