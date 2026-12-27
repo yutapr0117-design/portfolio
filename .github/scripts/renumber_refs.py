@@ -217,6 +217,19 @@ def external_reference(line: str, match: re.Match) -> bool:
                 or re.match(r"\s+of\s+(?:the\s+)?(?:Apache|GPL|MPL|EPL|AGPL|LGPL|UPL)\b", after, re.I))
 
 
+def local_edition(text: str, match: re.Match) -> str | None:
+    """A local historical label wins over a version earlier in the sentence."""
+    tail = text[match.end():match.end()+60]
+    suffix = re.match(
+        r"\s*(?:of\s+ACD-|[（(]\s*ACD-|(?:in|from)\s+(?:ACD-)?)"
+        r"(1\.\d+)\b(?!\.\d)", tail, re.I)
+    if suffix:
+        return suffix[1]
+    head = text[max(0, match.start()-45):match.start()]
+    prefix = re.search(r"[（(]\s*(?:ACD-)?(1\.\d+)\s*[:：]\s*$", head, re.I)
+    return prefix[1] if prefix else None
+
+
 def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tuple[int, int]]) -> tuple[str, list[str]]:
     """単独で安全に移し替えられる引用かを判定する。
 
@@ -233,8 +246,7 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
     if any(a <= m.start() < b for a, b in skip):
         return "quoted", []
     start = max([x.end() for x in BREAK.finditer(line[:m.start()])] + [0])
-    suffix = line[m.end():]
-    if re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)1\.\d+\b", suffix, re.I):
+    if local_edition(line, m):
         return "versioned", []
     if VERSION.search(line[start:m.start()]):
         return "versioned", []
@@ -251,15 +263,15 @@ def classify(line: str, m: re.Match, cmap: dict[str, list[str]], skip: list[tupl
 
 
 def named_version(text: str, m: re.Match) -> str | None:
-    """versioned と分類した参照が名乗る版。参照の後ろの「of ACD-1.N」「(ACD-1.N」を先に見て、無ければ同じ文の手前で最も近い名乗り。
+    """versioned と分類した参照が名乗る版。参照に付く版 (local_edition・from は開始版) を先に見て、無ければ同じ文の手前で最も近い名乗り。
 
     >>> t = "ACD-1.0 to ACD-1.4 §8.4 applies; §2.7 of ACD-1.0 does not."
     >>> [named_version(t, x) for x in REF.finditer(t)]
     ['1.4', '1.0']
     """
-    after = re.match(r"\s*(?:of\s+ACD-|[（(]\s*ACD-)(1\.\d+)\b", text[m.end():], re.I)
-    if after:
-        return after.group(1)
+    explicit = local_edition(text, m)
+    if explicit:
+        return explicit
     start = max([x.end() for x in BREAK.finditer(text[:m.start()])] + [0])
     before = list(VERSION.finditer(text[start:m.start()]))
     return before[-1].group(0).removeprefix("ACD-") if before else None
@@ -323,6 +335,20 @@ def rewrite_regressions() -> list[str]:
     got = versioned_rows("ACD-1.0 to ACD-1.4 §8.4 applies; §2.7 of ACD-1.0 does not.\n§2.7 applies.", cmap)
     if got != [(1, "1.4", "§8.4"), (1, "1.0", "§2.7")]:
         bad.append(f"versioned_rows: {got}")
+    # Real forms in submission-osd.md, submission-reference.md and FAQ-2.md.
+    route = {"1.2": ["1.5"], "1.3": ["1.2"], "1.4": ["1.3"], "2.1": ["1.2"]}
+    pairs = [
+        ("§1.3 (§1.2 in 1.0)", "§1.2 (§1.2 in 1.0)"),
+        ("Section 1.4 (1.0: Section 1.3)", "Section 1.3 (1.0: Section 1.3)"),
+        ("§1.2 in 1.0, §1.3 from 1.1). Section 2.1", "§1.2 in 1.0, §1.3 from 1.1). Section 1.2"),
+        ("§1.3 in a copy", "§1.2 in a copy"),
+        ("§1.3 in 1.0.2", "§1.2 in 1.0.2"),
+    ]
+    for text, want in pairs:
+        if rewrite(text, route)[0] != want:
+            bad.append(text)
+    if versioned_rows("ACD-1.4 §1.3 (§1.2 in 1.0)", route) != [(1, "1.4", "§1.3"), (1, "1.0", "§1.2")]:
+        bad.append("nested clause version")
     return bad
 
 
