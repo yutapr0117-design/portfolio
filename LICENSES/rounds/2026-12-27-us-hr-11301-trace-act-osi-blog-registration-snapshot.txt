@@ -1,0 +1,28 @@
+Source: https://opensource.org/blog/the-trace-act-would-chill-open-source-development-stifle-competition
+        https://osaidefense.org/policy-tracker/us-119-hr-11301/
+        https://graphenegoat.com/wp-content/uploads/TRACE-Act-and-SAFE-AI-Act-Bill-Summaries-2026-12-12.pdf
+Law: H.R. 11301 (119th Congress, TRACE Act) — a pending bill, read through OSI's post and two summaries; the bill's text was not read
+Articles: OSI blog, 2026-12-22, Summaries of H.R. 11301 (2 sections below; 7 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-26 09:34:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 3b22c621a709e6c238fb76d1485a6276542c2d78a924dd8a05181c85694e48f0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.3, 5.2, 14.2, 15.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== OSI blog, 2026-12-22, Katie Steen-James: "The TRACE Act Would Chill Open Source Development, Stifle Competition" =====
+"collect information about users that could be shared with the U.S. Department of Commerce."
+"provide their name, country, affiliation, and verified email and phone number."
+"a valid government ID"
+"chilling effect on the development and sharing of open source AI"
+"Open Source AI models—models that allow you to use, study, modify, and share them—"
+（注・要約で、記事の語ではない）1 行目は AI の頁を載せる場が集めるもの、2 行目はモデルを落とす人が出すもの、3 行目は載せる個人が出すもの。記事は OSI としてこの法案に反対すると書く。オープンソースの定義に照らした議論は、道具の要約には無かった。
+===== Summaries of H.R. 11301 (119th Congress), the TRACE Act — not the bill's text =====
+"serves users located in the United States"
+"may NOT be construed as requiring registration"
+（注・上の 2 行は graphenegoat.com の PDF の語で、法案の語かどうかは確かめていない）
+（注・要約で、法案の語ではない）osaidefense.org の追跡の頁（法案に反対する団体）: 2026-12-09 に提出（Gottheimer 議員・Moolenaar 議員）、下院の Energy and Commerce 委員会に付託、その後の動きの記録は無い。対象は、foreign entity of concern が作った・出したモデルと、そこから微調整・蒸留・統合・量子化で作ったもので、大きさか商務長官の指定か載せる人の申告の条件も要る。対象のモデルを載せる場は、載せる前と落とす前に登録を集める。
+（注・要約で、法案の語ではない）graphenegoat.com の PDF（2026-12-12）: 登録を集めて保つ義務を負うのは、対象のモデルを公に落とせる形で載せる・配る online service（米国に在るか、米国の利用者に出すもの）。対象でないモデルに登録を求める趣旨ではない、という解釈の定めが在る。
+（注）法案の本文は読めていない（congress.gov は robots で取れなかった）。道具が返した頁の写しの時刻は、OSI の記事が 2026-12-26 09:34 UTC、追跡の頁が 2026-12-26 14:39 UTC、PDF が 2026-12-26 04:38 UTC。

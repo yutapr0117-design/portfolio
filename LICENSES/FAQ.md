@@ -275,6 +275,46 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 *前の版*: 1.0 の §11.4 は *"It reaches nothing else."* を無限定で述べ、§16（本文という文書）にも掛かって読めた（errata E44・1.4 で *in respect of the Work* を前置）。§5 の約束の但し書きは 1.2 から（SELF-AUDIT §3zd が残る食い違いを記録）。
 
+**法律が、配る前に利用者の登録を求めたら（2026-12-27 に足した）**
+
+> **English (ACD-1.4):** Suppose a law makes whoever offers a model for download register the
+> people who download it. In December 2026 a bill in the US House, the TRACE Act (H.R. 11301),
+> proposed that for some AI models. OSI opposed it on 22 December 2026, writing that a person who
+> downloads a model would have to
+> [*"provide their name, country, affiliation, and verified email and phone number"*](rounds/2026-12-27-us-hr-11301-trace-act-osi-blog-registration-snapshot.txt#L17-L17).
+> It is a bill, not a law. The summaries we read say it covers models from a "foreign entity of
+> concern" and models derived from them; we have not read its text. The question is general.
+>
+> **For the person who downloads, the permission does not change.** Nobody need "register" to
+> hold it (Section 2.3). A copy obtained elsewhere carries the same permission, and You may pass
+> it on (Sections 4.2 and 4.5). A law that applies to You still applies.
+>
+> **A platform that is not a Dedicator has promised nothing.** Section 5.2(b) speaks of what "the
+> Dedicator" will not do. Whether a host's own terms count as the Dedicator's, because the
+> Dedicator chose the host, is not settled.
+>
+> **A Dedicator who runs the download page is the open case.** Section 5.2(b) names a
+> "registration requirement" among the means a Dedicator will not use to impose an obligation in
+> respect of the Work. It has exceptions for names and for payments, and none for what a law
+> requires. So two readings stand. On one, the law imposes the registration and the Dedicator
+> only carries it out. On the other, the page imposes it, and a Dedicator who obeys the law
+> breaks the promise. Section 15.1 prefers the reading that gives You more, which points to the
+> second. On that reading, if the law makes the promise unenforceable, Section 15.2 reforms it
+> "to the minimum extent necessary". Section 14.2 lifts the limit of liability only for
+> "asserting a claim, or exercising a right", in breach of a covenant, and we read a
+> registration page as neither. No lawyer has checked any of this.
+>
+> **What a Dedicator can do now.** Ask only for what the law requires, and say on the page that
+> the law, and not the Dedication, asks for it. Neither step settles which reading is right.
+>
+> **Later texts.** ACD-1.6 and the 1.7 draft make the same promise in Section 5.1, also with no
+> exception for a law. There a breach of it is outside the limit of liability (Section 8.2(c)),
+> so the open case weighs more on the Dedicator.
+
+**なぜここに足すか**: 自分で入れた門については `ADOPTING.md` の「Check your site's terms of service」の項が答えているが、**法律が求めた門**には答える所が無かった。1.4 の §5.2(b) は *"registration requirement"* を名指すので、OSI がこの法案に反対しているいま、「法律に従うと約束違反になるのか」と訊かれうる。
+
+**逆側**: (1) 弱い所を自分から見せる。例外が無いことは、受け手には有利に、Dedicator には不利に働く。(2) 承認済みの本文には、法と条件の衝突を語で扱うものが在る —— MPL-2.0 の第 4 条は、法令・裁判所の命令・規則のために守れないとき *"to the maximum extent possible"* 守り、守れない所を書き残せと定め、GPL-3.0 の第 12 条は、両方を満たせないなら *"you may not convey it at all"* とする。どちらも受け手の義務の条で、許諾者の約束の条ではないが、ACD がどの形も置いていないことは変わらない。(3) MIT や Apache-2.0 にはこの約束が無いので、この問い自体が起きない。(4) 許諾に条件は付かないので、定義の 10 条のどれにも触れないと読んでいるが、これも我々の読みである。(5) 法案が通るかは分からず、対象の範囲は要約で読んだ。MPL-2.0 と GPL-3.0 の語は、Debian の `common-licenses` の写しで確かめた。
+
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
 **その場合は使えない。** ACD は**どの版も OSI 承認を受けていない**（1.0 を `license-discuss` へ投稿した段階で、承認申請の窓口である `license-review` へは未提出）。
