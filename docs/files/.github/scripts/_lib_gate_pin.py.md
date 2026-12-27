@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_gate_pin.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-03
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 29) / LICENSES/ACD-1.5-CHANGELIST-3.md (合議の記録・議題 31) / docs/architecture/check-repository-consistency-map.md (504)
 ---
 
@@ -53,3 +53,4 @@ python3 .github/scripts/check_repository_consistency.py # Check 504
 - `.github/scripts/moved_clauses.py`
 - `.github/scripts/prepare_version_freeze.py`
 - 2026-12-25（機械層・固定の予行）: 門の読み手に渡す一覧と GATE-PIN の sha は `_lib_draft_counts.gate_list` で作る。題の行が 1.4 との差を名乗る 1.7 の一覧に、1.6 からの変更の冊 88 行が差し込まれていた（議題 173 の「比べる相手は 1.4 だけ」と食い違う）。
+- 2026-12-27（機械層）: `pin_day_problem` を足した。印を打つ PR の since と、main に入れる日（UTC）を比べる。`safe_merge.py` が merge の直前に使う。
