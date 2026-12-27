@@ -775,6 +775,53 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 
 **逆側**: (1) 2013 年の時点で方針は無いとされ（*"I don't think we've ever had formal policies on any of these questions"*）、今の規則に書かれていない —— 「承認の後の誤字の直しも同じ名で受け入れられる」とまでは言えない。直した版と元の版が同じ名で並ぶことを、決める側は審査の中では問題にしてきた。(2) 2 通とも 10 年以上前で、2024〜2026 の決める側の発言は見つかっていない。(3) 誤字まで次版に回すと版の数が増え、Q37 の「前の識別子が増殖と数えられるか」の問いを重くする。
 
+### Q38b. 2026-09-24 に「Poor drafting」で却下された 4 本と、同じ起草の指摘は ACD-1.4 にも当たるのか
+
+**問いの出所**: ACD に向けて問われた記録は無い。理事会の議事録（[4 本の行](rounds/2026-11-15-osi-board-minutes-2026-09-24-snapshot.txt#L51-L54)）が、委員会の却下の第 1 の理由を 4 本とも *Poor drafting* と記した（[`board-decisions.md`](ACD-1.0.board-decisions.md) §4a）。議事録は中身を書かないので、下の表は、その 4 本（Project Tick は前の版を含む）の審査と、その前の議論で書かれた指摘を 1.4 に当てたものである（[`review-readings-7.md`](ACD-1.0.review-readings-7.md) §1.481・§1.491）。
+
+> **English:**
+>
+> **Yes, several of them reach ACD-1.4, and it is frozen with them in it.** The minutes give "Poor
+> drafting" as the first reason for all four and do not say what was meant. These are points that
+> reviewers wrote about those texts, or an earlier version of one, and what each finds here.
+>
+> | The point | In ACD-1.4 | In the ACD-1.7 draft |
+> |---|---|---|
+> | A preamble that says again what the terms say (Pamela Chestek, 2026-01-24) | **Reaches it.** The preamble describes Sections 3, 4 and 5 again. It says that it is not operative | No preamble |
+> | ["anytime you say things twice, unless they are /exactly/ the same"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L50-L51), there can be two readings (same message) | **Reaches it.** "You are not required to determine" is in Sections 4.4, 8.6, 9.3 and 12.2. The list of models and outputs is in Sections 1.7, 6.4 and 8.4, and 1.7 words it differently | The list is in one definition (Section 1.8). "You need not determine" is still in two places (Sections 2.7 and 3.2), about different things |
+> | ["There are numbered and unnumbered subsections"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L126) (same message) | **Reaches it.** Two paragraphs at the end of Section 5.2 have no number | **Still reaches it**: one paragraph each in Sections 2.3 and 8.2 |
+> | Explanatory material among the terms (same message) | **Reaches it.** Seven places, 134 words, give a reason that in our reading changes nothing | None of the seven; Section 2.2 states a purpose, which is meant to have effect |
+> | ["if someone needs to go find a definition it should"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L123-L124) be easy to find (same message) | **Reaches it.** "Person" and "including" are explained in Section 15.5, after the sections that use them | In Section 1.12, with the other definitions |
+> | Two words for a changed work (Chestek, 2026-04-18) | **Reaches it.** Section 4.2 lets You make "derivative and collective works" and distribute "any adaptation" (errata E94) | **Still open** |
+> | An undefined term for what is public (McCoy Smith, 2026-05-07: [*"Publicly accessible" is undefined*](rounds/2026-05-license-review-milenium-smith-publicly-accessible-undefined-observed.txt#L38)) | **Reaches it in part.** "Made available" (Sections 2.2 and 8.1) is not defined | **Still in part**: used, not defined |
+> | [Headings that do not say what is under them](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L51-L57) (Chestek, 2026-06-08) | **Reaches it in part.** The contribution clause (Section 2.6) is under "Scope and Effect" | Under "Applying this Dedication, and this Text" (Section 10.4) |
+> | A grant that does not clearly give all the rights (Chestek, on three of the four) | We read it as not reaching: Section 4.1 licenses "all Covered Rights in the Work for any purpose whatsoever" | The same (Section 2.2) |
+> | A name written into the terms (Chestek on one of the four, [Carlo Piana](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L25) on another) | Does not reach: no person, company or project is named | The same |
+>
+> **What this does not settle.** That a point reaches the text does not mean that it is serious; we
+> think each of these is minor, and no lawyer has checked that. Chestek also wrote that
+> ["The OSI does not approve licenses that are poorly drafted, so these are"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L132-L133) problems to
+> fix before submitting; that was about Project Tick. ACD-1.4 has not been submitted, and a reviewer
+> may ask why it would be, with these points known and a later draft that removes some of them. It is
+> still the version named for submission. If a later version takes its place, the last column is the
+> one to read.
+>
+> **The second reason in the minutes is about conduct.** Two of the four were "no response" and two
+> were "argument without revision". The committee may reject, without a vote of the
+> Board, a submission whose submitter does not
+> ["explain how they have responded to constructive feedback"](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L66). A licence cannot be changed while
+> it is under review, so for ACD the way to revise is to gather the comments, withdraw, and submit a
+> new version. Explaining a point and leaving the words as they are could look
+> like what the minutes describe.
+
+**なぜこう答えるか**: 「4 本はどれも明らかに粗い提出だった」と言うと、同じ指摘が 1.4 の字に当たることを審査者が自分で見つける。当たる所を条の番号で先に出し、次の草案で消えたものと残るものを分ける。
+
+**逆側**: (1) 8 行が全部または一部当たる表は、1.4 を出さない理由として読める。どの版を出すかは [`OSI-APPROVAL-PLAN.md`](OSI-APPROVAL-PLAN.md) §4 が決め、この答えは決めない。(2) 有利に働くのは、4 本の却下が 2 つの理由の組で記されていることである。起草の指摘だけで却下された記録ではない。ただし、指摘だけなら通るという記録でもない。(3) 1.4 のほかの指摘（*to the fullest extent* の繰り返しなど、別の提出に書かれたもの）は §1.481 に在り、この表には入れていない。(4) 法律家が書いていないことは、指摘の表とは別に当たる（[`against-2.md`](ACD-1.0.against-2.md) #335・Q10）。
+
+**限り**: 4 本に付いた指摘の全部ではない。Chestek 氏の 2026-04-18 の通は写しを `rounds/` に持たないので、ここでは引用せず §1.489 の記録に拠った。1.7 草案の列は 2026-12-27 の字で、固定の日に当て直す。
+
+**合否**: 当たる行を「軽い」だけで閉じず、どの条に在るかを名指しているか。指摘に説明だけで返さず、直した版で応える道を示しているか。
+
 ### Q39. 1.0 から 123 日で 7 つの本文を凍結した。起草は終わっているのか
 
 **問いの出所**: ACD に向けて問われた記録は無い。Bradley M. Kuhn 氏が SSPL の審査で、版が 35 日で置き換わったことを手続き上の却下の理由に挙げた（`license-review` 2018-11-21・[*"after just 35 days of its existence"*](rounds/2018-11-license-review-kuhn-sspl-drafting-time-observed.txt#L29)・`against.md` #320・[`objection-map.md`](ACD-1.0.objection-map.md) O61）。
