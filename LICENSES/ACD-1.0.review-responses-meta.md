@@ -540,28 +540,57 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 **3 つとも我々に有利であり、3 つとも述べていなかった。** #70 が記録したとおり、
 **擁護している側は読み返されないので、有利な事実の欠落も同じように起きる。**
 
-### Q32d. OSAID（Open Source AI Definition）との関係はどうなるのか
+### Q32d. OSAID（Open Source AI Definition）でも審査されるのか。されたら ACD-1.4 はどう読まれるのか
 
-**2026-09-06 に原文で確認した。** OSAID v1.0 は、必要な 3 要素すべてを **OSI 承認**で条件付けている:
+> **English (ACD-1.4):**
+>
+> We submit it to be reviewed against the OSD. If the committee also holds it against the Open
+> Source AI Definition 1.0 (OSAID), the permissions fit that definition's four freedoms. What it
+> cannot do is make an AI system conformant: it is not approved, and it says nothing about what a
+> publisher must release.
+>
+> **Might it be treated as an AI licence?** It might. ACD is meant for any work, software included,
+> but its preamble speaks of machine learning, §1.3 lists data, and the notice in §16.1 names machine
+> learning. McCoy Smith wrote on 2026-08-28, about OpenMDW-1.1, that AI licences are
+> [*"evaluated against both OSD"*](rounds/2026-08-license-review-openmdw-smith-ai-licenses-osd-and-osaid-observed.txt#L69-L74) and the OSAID,
+> *"which is applicable to licenses designed to be used on AI. Beyond that, the evaluation is the same."*
+> The Board recorded on 2025-07-18 that the committee can review such a licence against the OSD
+> [*"independently of the fact that the system can conform to the OSAID or not"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21-L21).
+> Neither says which licences count as AI licences. That is the committee's call, not ours.
+>
+> **What would be checked.** Pamela Chestek, then chair, described it in 2024 as making sure
+> [*"that the user will have all the rights guaranteed by the OSAID for whatever components, or systems, the legal terms might be applied to"*](rounds/2024-09-license-review-ai-process-chestek-review-assures-osaid-rights-observed.txt#L43-L45),
+> with the caveat, in the same paragraph, that the description might be completely wrong. On that measure:
+>
+> | OSAID 1.0 ([copy of 2026-09-14](rounds/2026-09-14-osi-normative-pages-snapshot.txt)) | ACD-1.4 |
+> |---|---|
+> | Use *"for any purpose and without having to ask for permission"* | §4.1 *"for any purpose whatsoever"*; no acceptance or notice to anyone (§2.3) |
+> | Study how it works and inspect its components | §4.2 *"study, inspect, analyse, reverse engineer"*; §5.2(a) on technical measures |
+> | Modify *"for any purpose, including to change its output"* | §4.2 *"modify"*; §6.4: no claim under the Dedicator's Covered Rights in a model or its output |
+> | Share, with or without modifications | §4.2, §4.5, with no condition (§4.3) |
+> | The freedoms reach *"discrete elements of a system"* | §2.1: the whole and every separable part |
+> | Parameters *"may be free by their nature"* or need a legal instrument | §9.2: the text applies if a right subsists and takes nothing away if none does |
+>
+> **What it does not give.** Three things, and the first two are against us.
+>
+> - **Approval.** The definition asks for *"OSI-approved licenses"* for code and *"OSI-approved terms"*
+>   for data information and parameters. No version of ACD is approved, so code or data information
+>   offered only under ACD does not meet that today. Approval would be needed first, and that is our
+>   difficulty, not a reason to approve.
+> - **The release itself.** The definition also requires a full account of the training data, the
+>   complete training code and the parameters. ACD requires nobody to publish source or anything else
+>   (§10.2). Weights released alone under ACD are not Open Source AI in that sense, and the notice
+>   does not say so.
+> - **Other people's rights.** The grant is only the Dedicator's own (§2.7), and §11.4 leaves out
+>   privacy, publicity and data protection. Training data often involves both.
+>
+> The table is our reading. No reviewer has applied the OSAID to ACD, and no lawyer has checked it.
 
-> *"Data Information shall be made available under **OSI-approved terms**."*
-> *"Code shall be made available under **OSI-approved licenses**."*
-> *"Parameters shall be made available under **OSI-approved terms**."*
+**なぜこう答えるか**: 審査者の問いは「準拠するか」より先に「どちらの物差しで見るのか」である。物差しを選ぶのは委員会なので、どちらで見られても答えが在る形にし、足りない 2 つ（未承認・公開の仕方を求めない）を自分から言う。「承認されないと我々の用途が成り立たない」は我々の都合なので、承認の理由に使わない。
 
-**帰結は我々に不利である。** weights / parameters / data information —— まさに ACD-1.0 の §6・§7・§9
-が書かれた対象 —— を ACD-1.0 で公開している AI システムは、**ACD-1.0 が承認されるまで OSAID
-準拠になれない**。つまり本 instrument は、**自分が書かれた当の用途において、この分野が収束しつつ
-ある唯一の枠組みでは使えない**。`against.md` #62 に不利な事実として記録した。
+**逆側**: (1) 表で合うと言えるのは条件の側だけで、OSAID の要件の重い側（資料一式の公開）は受け手に保証されない。(2) §9.2 は権利の有無を決めないので、「パラメータを自由にする仕組みを示せ」と聞かれたら、答えは「権利が在ればこの本文が効く」までである。(3) Smith 氏の文は 1 通の返信、Chestek 氏の文は 2024 年の見立てで、どちらも手順の頁には無い。(4) AI の枠で見られると、B15（主題）の問いが先に立つ（[`ACD-OSI-BOTTLENECKS-B15.md`](ACD-OSI-BOTTLENECKS-B15.md)）。
 
-**これを承認の理由として使わない。** 「承認されないと我々の用途が成立しない」は**我々の都合**で
-あって、OSD を満たすかどうかとは無関係である。ここで言えるのは、**この instrument にとって承認が
-装飾ではなく前提条件だ**という事実までで、それは提出の動機の説明にはなっても、審査の判断材料には
-ならない。
-
-**意図的に解かないまま残す点**: OSAID は 2 要素に **"terms"**、1 要素に **"licenses"** と書き分けて
-いる。**この非対称が何を意味するのかを、我々は決めない** —— 「terms」が承認済みライセンス以外を
-含みうるのかは、我々が答えを持たない解釈問題であり、都合よく読める側に読むのが最も危険な場面
-である。`AS-OF.md` に読んだ日付とともに記録した。
+**2026-12-27 訂正**: 旧い答えは、どれか 1 つでも ACD で出した AI のシステムは「承認されるまで OSAID 準拠になれない」と言い切っていた。定義の本文は、パラメータについて法的な仕組みを特定せず、要素ごとに別の条件で出すことも妨げない（`AS-OF-INSTRUMENTS.md` の 2026-11-30 の訂正と同じ区別）。旧い答えが残していた *"terms"* と *"licenses"* の書き分けには、OSI の checklist の脚注が答えを持つ（[`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) §1.95）。
 
 ### Q32e. moderator に AI の関与を問われたら（2026-09-07 に実際に問われ、答えた）
 
