@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -312,6 +312,57 @@ Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添�
 （`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も無い。
 **この答えが示さないこと**: 免責にこの基準を当てた判断は見つかっていないだけで、当たらないと決まったのではない。承認済みの前例は OSI を縛らない。
 一人称の文は、合議 議題 30 により事実の文へ替えた。
+
+**Q. EU のサイバーレジリエンス法は、製造者と *open-source software steward* に脆弱性への対処を求める。ACD を当てると、そのどちらかになるのか。§13.3 はその義務を外すのか。（2026-12-27 追加・issue 21722）**
+
+規則 (EU) 2024/2847 の製造者の報告の義務は 2026-09-11 から始まっていて、残りの多くは 2027-12-11 から始まる。§13.3 は保守も修正もしなくてよいと言うので、会社の法務は 2 つを並べて読む。ACD-1.4 の §16.5 が *"the Steward"* という同じ語を別の意味で使うことも、混同の元になる。
+
+> **English (ACD-1.4):**
+>
+> **Applying ACD-1.4 creates no duty under that law, and Section 13.3 removes none.** Section 13.3 says
+> what this text asks of the Dedicator: "no duty to maintain, update, correct, support, defend, or
+> continue to make the Work available". It is a statement between the Dedicator and the people who use
+> the Work. A duty owed to the public under a regulation is outside it, and no licence can waive one.
+>
+> **What decides is what the person does with the software, not which licence they chose.** As we read
+> the Regulation and the examples in the Commission's guidance:
+>
+> - *An individual who publishes a library and actively maintains it, without charging for it*, has no
+>   duty under it (Example 34). A link for voluntary donations does not change that.
+> - *Someone who only contributes code* to software that is not under their responsibility is outside
+>   it (recital 18).
+> - *A company that publishes a component free of charge and also builds it into its own product* can be
+>   an "open-source software steward" for that component (Examples 25 and 29). A steward has to have a
+>   documented cybersecurity policy, among other duties (Article 24). **This is the case a company
+>   considering ACD should check first, and Section 13.3 is no answer to it.**
+> - *Whoever markets a product containing the Work under their own name* can be the manufacturer of that
+>   product (Article 3(13)), and has to use due diligence with the free software in it (recital 34).
+>   Section 13.1 gives them no warranty to rely on. Section 4.2 lets them modify the Work, so as far as
+>   the Dedicator's rights go they can correct it without asking.
+>
+> **"The Steward" in ACD-1.4 is a different thing.** In Sections 16.4 and 16.5 it means whoever keeps the
+> name and the version numbers of this licence text. Section 16.6 says that those Sections "are not
+> terms of the Work". Being that Steward says nothing about whether someone is a steward of software
+> under the Regulation, and a Dedicator does not become either one by applying the text.
+>
+> **What stays against us.**
+>
+> 1. *The text gives no warning.* A company that reads only Section 13.3 may conclude that it owes
+>    nothing. Section 14 says that some liability cannot be excluded; nothing in ACD-1.4 says that
+>    duties owed to the public remain. MIT and Apache-2.0 do not say so either, but neither has a clause
+>    of its own saying that there is no duty to maintain.
+> 2. *The lighter treatment is for free and open-source software.* The Regulation's definition asks that
+>    the source code be openly shared. ACD-1.4 does not require that, so a release without source may
+>    fall outside these examples.
+> 3. *Using one word for two roles invites confusion*, and the 1.7 draft keeps it (Section 10.6).
+> 4. *We have not read the official text of the guidance.* We read four of its examples as another site
+>    quotes them. Two sites that describe the guidance give its number as C/2026/6013, and one says
+>    that it is not binding. No lawyer has checked this.
+
+**なぜこう答えるか**: 「無償なら関係ない」と答えるのがいちばん楽だが、手引きの例 25 と 29 は、無償で公開した自社の部品を自社の製品に組み込む会社を steward と呼ぶ。ACD を当てる会社にいちばん起きやすい形なので、有利な例（個人・寄与者）と同じ所で先に言う。
+**根拠**: 法の片と例の片は [写し](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt)。steward の定義は [ここ](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt#L23)、前文 18 の寄与者は [ここ](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt#L40)、例 25 は [ここ](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt#L59)、例 29 は [ここ](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt#L64)、例 34 は [ここ](rounds/2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt#L68)。適用の日は [2026-12-01 の写し](rounds/2026-12-01-eu-cra-support-and-reporting-snapshot.txt) に在り、steward の報告の開始は 2027-12-11 と委員会の頁が説明している。ACD の側は §4.2・§13.1・§13.3・§16.4〜§16.6。
+**逆側**: (1) 例は手引きの例で、法の文ではない。どの会社が当たるかは、供給と支援の形を 1 つずつ見て決まる。(2) steward は法人だけなので、個人の Dedicator の答えをそのまま会社に渡すと誤る。(3) 会社が義務を果たすために受け手へ登録を求めれば、§5.2(b) の約束に触れうる。この法が登録を求めるとは読んでいないが、確かめてはいない。(4) 英国などの似た法には触れていない。
+**合否**: (1) 「§13.3 は外さない」を最初に言っているか。(2) 会社が steward になりうる例を落としていないか。(3) 手引きを公式の本文で読んだように書いていないか。(4) 出す版を替える日に条番号を当て直したか —— 1.7 草案では §13.3 が 8.1 の末の文、§16.5 が 10.6、§5.2(b) が 5.1。
 
 **Q. 再頒布時に本文を同梱する義務が無いなら、§13 / §14 の免責はどこまで実効的なのか。下流の受領者は、免責を見ないまま作品を受け取ることになるのでは。**
 

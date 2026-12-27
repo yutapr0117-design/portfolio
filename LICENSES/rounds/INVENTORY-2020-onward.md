@@ -243,6 +243,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-11-30 | OLRC・米国法典 | **観測（米国・財団財産の所在地）** §541(a)(1) の財産上の利益と例外。短い逐語片と明示した要約。 | `2026-11-30-us-541-estate-location-snapshot.txt` |
 | 2026-11-30 | 米国第4巡回区控訴裁判所 | **観測（Qimonda控訴審の判断根拠。公式PDFの短い逐語と明示した要約。全文の写しではない）** | `2026-11-30-us-qimonda-appellate-holding-snapshot.txt` |
 | 2026-12-01 | EUR-Lex・European Commission | **観測（CRA 規則 2024/2847 の対象主体・保守・報告・適用時期。別の AI（ChatGPT）が公式本文の検索索引と欧州委員会の説明を読んだと書く逐語の片で、バイト単位の写しではない）** | `2026-12-01-eu-cra-support-and-reporting-snapshot.txt` |
+| 2026-12-27 | EU 法令・欧州委員会の手引き（どちらも第三者の頁） | **観測（CRA 規則 2024/2847 の製造者・steward・前文 18 と 34、委員会の手引き C/2026/6013 の例 4 つ・WebFetch の逐語の片で、バイト単位の写しではない・公式でない公開元）** | `2026-12-27-eu-cra-manufacturer-steward-guidance-examples-snapshot.txt` |
 | 2026-11-30 | OLRC・現行法と法案報告 | **観測（米国法・優先）** §205(e) の非独占許諾と抵触譲渡の優先要件。短い逐語片と明示した要約（別の AI＝ChatGPT-legal-review が読んだ・我々は未読）。 | `2026-11-30-us-205-nonexclusive-priority-snapshot.txt` |
 | 2026-11-30 | 米国最高裁・米国法典OLRC | **観測（Tempnology の拒絶と否認の区別・11 USC 548(a)(1)。公式原典の短い逐語と明示した要約・別の AI＝legal-review が読んだ・我々は未読）** | `2026-11-30-us-tempnology-rejection-avoidance-snapshot.txt` |
 | 2026-11-29 | 判決（ドイツ連邦通常裁判所）の転載 | **観測（BGH I ZR 179/22 の Leitsatz と Rn. 22・37 の逐語の片・WebFetch・バイト単位の写しではない・Betriebs-Berater の転載）** | `2026-11-29-bgh-i-zr-179-22-microstock-attribution-snapshot.txt` |
