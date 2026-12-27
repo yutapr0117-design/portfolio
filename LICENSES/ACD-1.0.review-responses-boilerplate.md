@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -429,6 +429,45 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > prohibition on applying DRM.
 
 **なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。そのうえで、DRM を掛ける行為、回避を禁じる法的な力の放棄、インストールに必要な情報を渡す義務は別の問いである。GPLv3 §3 を一般的な DRM 禁止の例にすると、同条の回避に関する手当てと、ACD の Dedicator による約束との比較を誤る。ACD でも、単なる受領者・自分の素材を献呈する配布者・権利の承継人を分けて読む。
+
+**続きの問い（2026-12-28）: 通知を外してよいと言うが、権利の情報を消すことを禁じる法（17 U.S.C. §1202）は残るのか。学習の前処理でファイルの頭書きが落ちるときはどうか**
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **For the Dedicator's own notices, we read US law as leaving no claim for a use the Dedication permits. ACD-1.4 gets
+> there in several steps and has no sentence that authorises the removal in so many words. For anybody
+> else's notices inside the Work, it gives you nothing.**
+>
+> **No duty to keep comes from the licence.** Section 10.2 says You need not *"reproduce any notice"*, and Section 4.3
+> does not condition the licence on it. In September 2022 Pamela Chestek, who chaired the License Committee at the
+> time, wrote that [*"The duty to keep the notice is a contractual duty"*](rounds/2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt#L33) and that in the US removal is unlawful only
+> [*"if done knowing that"*](rounds/2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt#L35) it will [*"induce, enable, facilitate, or conceal an infringement"*](rounds/2022-09-license-discuss-linshare-chestek-notice-duty-contractual-1202-observed.txt#L36). The statute adds, for
+> civil claims, having [*"reasonable grounds to know"*](rounds/2026-11-30-us-cmi-scope-snapshot.txt#L22).
+>
+> **What that leaves under ACD-1.4.** A use that Section 4.1 licenses does not infringe the Dedicator's copyright, so
+> there is no infringement of that copyright to conceal. Section 5.1 also has the Dedicator promise not to bring any claim that
+> *"treats as wrongful"* a use the Dedication permits, other than the claims it lists.
+>
+> **Training pipelines.** In August 2026 Chestek told `license-review` that a US appeal on [*"removal of content management information"*](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L108)
+> in training was about to be decided. It was, on 16 September 2026 (Doe v. GitHub, Ninth Circuit). The
+> claim failed as to output that repeats code without its notices, because removal
+> [*"requires taking away or changing attribution information from an existing work"*](rounds/2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt#L27). **The court did not decide the training stage**
+> ([*"We decline to consider the input theory because plaintiffs forfeited it"*](rounds/2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt#L23)), and the claims for breach of
+> the licences are still pending. So we do not cite it as saying that stripping headers from training copies is lawful. For
+> the Dedicator's own rights, the answer above does not depend on it.
+>
+> **What stays with you.** (1) A file by someone else inside the Work keeps its own notice, and its own licence's duty to
+> keep it (Section 2.7). (2) Putting your name where the Dedicator's was is a false statement, outside what the Dedication
+> reaches (Section 11.3), and the statute treats false information separately. (3) Japan's Copyright Act, Article 113(8), has no
+> exception for the right holder's consent; there you would rely on the promise in Section 5.1.
+>
+> **What we changed later.** Section 5.2(a) of ACD-1.4 names technological measures only. ACD-1.6 (Section 5.2) adds an
+> express permission to remove or alter such information that the Dedicator attached. ACD-1.4 is frozen without it. No
+> lawyer has read this answer.
+
+**なぜこう答えるか**: 通知を保つ義務が無いこと（§10.2）と、消すことを権利者が許したこと（§1202(b) の *authority*）は同じではない。1.4 の英語の答えは前者しか言っておらず、後者は法律家への問い（`QUESTIONS-FOR-COUNSEL.md` 5）と 1.6 の冊にだけ在った。学習のためにコードを集める人には、この法が著作権の侵害より先に問題になりうる。だから、どこまでが条から出て、どこから出ないかを先に分ける。
+
+**逆側**: (1) *need not reproduce* を「消す権限」と読むかは決まっていない。§15.1（広い側の読み）は助けになるが、裁判所を縛らない。(2) §5.1 は請求しない約束で、行為を適法にする許しではない。刑事の手続（日本 120 条の 2・米 1204 条）は止まらない。(3) 判決は連邦の控訴裁判所の 1 件で、最高裁のものではない。再審理の申立ての有無と確定は確かめていない。契約の請求は残っている。(4) Chestek 氏の 2 通はどちらも個人のアドレスからで、ACD 宛てではなく、2026-08 には委員長でもない。(5) 消してよいことは、出所が失われる費用でもある（`against-2.md` #277）。
 
 ### Q27. §5.2(b) は、利用者が追加条件を課すのを禁じているのか
 

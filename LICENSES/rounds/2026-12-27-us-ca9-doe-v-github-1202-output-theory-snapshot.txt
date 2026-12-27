@@ -1,0 +1,33 @@
+Source: https://www.eff.org/files/2026/09/16/doe_v_github.pdf
+Law: Doe v. GitHub, Inc., No. 24-7700 (U.S. Court of Appeals for the Ninth Circuit, opinion filed September 16, 2026)
+Articles: slip op. pp. 1-2, slip op. pp. 9-11, slip op. pp. 14-15, slip op. p. 18 (4 sections below; 15 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-26 10:31:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 6115dee61ad0ea94891ff1722aa8565d846e4a8d304b7b6bac4564d1513c52a1 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.3, 5.1, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Doe v. GitHub, No. 24-7700 (9th Cir. Sept. 16, 2026), slip op. pp. 1-2 (caption) =====
+"UNITED STATES COURT OF APPEALS FOR THE NINTH CIRCUIT"
+"No. 24-7700"
+"Argued and Submitted February 11, 2026"
+"Filed September 16, 2026"
+"Opinion by Judge Miller"
+===== Doe v. GitHub, slip op. pp. 9-11 (the two theories; the training stage not decided) =====
+"The first, which we will call the “input” theory, is that defendants violated section 1202(b)(1) at the training stage"
+"The second, which we will call the “output” theory, is that Copilot sometimes returns memorized training data"
+"The court denied a motion to dismiss the contract claims, which remain pending."
+"We decline to consider the input theory because plaintiffs forfeited it."
+===== Doe v. GitHub, slip op. pp. 14-15 (remove, alter and "identicality") =====
+"In context, both verbs imply taking an affirmative act with respect to CMI connected to a work that already exists."
+"One who creates a new work and fails to include CMI cannot be said to have “removed” or “altered” anything."
+"Instead, removal or alteration requires taking away or changing attribution information from an existing work."
+"The concept of “identicality” is best understood as a gloss on the statutory terms “remove,” “alter,” and “copies”"
+===== Doe v. GitHub, slip op. p. 18 (limits and disposition) =====
+"We express no view on whether that similarity would allow plaintiffs to assert a claim for copyright infringement."
+"AFFIRMED."
+(Note) The fetching tool returned these pieces from the copy of the opinion on the Electronic Frontier Foundation's site (EFF is an amicus in the case), in pieces of at most about 125 characters. The court's own site and a byte copy were not reached. The page number of the "express no view" sentence was not returned; it is placed in the last group by its subject.
+(Note) A search on 2026-12-27 for a petition for rehearing or a later order returned none; the docket itself could not be opened, so whether the judgment is final was not checked.
