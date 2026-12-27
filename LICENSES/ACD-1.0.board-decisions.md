@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-28
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -516,6 +516,8 @@ Licensing Committee の拒否推奨が理事会の議事録に逐語で入って
 **2026-11-16 に足した —— 却下の時の委員長自身の理由（`review-readings-6.md` §1.458・portfolio-9b）。** Russ Nelson 氏 2009-03-14（`license-review`・委員会報告の改訂の会話）[*"The only (ONLY) reason to write a license rather than putting your software into the public domain is because you plan to sue at least one of your users eventually."*](rounds/2009-03-license-review-wtfpl-nelson-no-reason-to-exist-observed.txt#L24-L26)、*"The WTFPL is impossible to violate, since I can do whatever the fuck I want. Thus, it is a license with no reason to exist, and a license which the OSI has no reason to approve."* ACD も §10.1 で条件を課さないので、同じ問いがそのまま向く（違反しようのない文書を、なぜ公有への献呈でなくライセンスとして書くのか）。**ACD の答え**: 公有への献呈が効かない法域が在り（`jurisdictions.md`）、§4 はその場合にも働く独立の許諾である —— 訴えるためではなく、献呈が届かない所で受け手に許しを残すためにライセンスの形を持つ。**逆側（同じ重さ）**: この理由は同じ委員長の個人の言い方で、その後に委員会は違反しようのない文書を通している —— 2015 年の FPL（0BSD）は「WTFPL と本質的に同じ」と言われたまま 8 対 0 で承認され（下の §8.6）、2020 年には MIT-0 と Unlicense が承認された。同じ Nelson 氏も 2008-01 の委員会報告で、バイナリで表示を求めない Boost を承認へ勧めていた。
 
 **2026-11-23 に足した —— 同じ委員長の 5 日後の理由（`review-readings-6.md` §1.459・portfolio-d7）。** Nelson 氏 2009-03-19（`rounds/2009-03-license-review-wtfpl-nelson-three-things-a-license-can-do-observed.txt`）*"Would it be approvable? No.  It serves no purpose.  Yes, a license CAN be used to disclaim warranty, but this one does not.  Yes, a license CAN be used to deny use of a trademark, but this one does not.  Yes, a license can require that you keep its terms constant, but this one does not."* ACD-1.4 は前の 2 つを持つ —— §13 の保証の否認と、§11.1 の「商標の権利を与えない」。**3 つ目が何を指すかは原文から決まらない**（次の文 *"This license does nothing to protect the licensor"* は、3 つを licensor を守る手段として挙げたことだけを示す）。(i) WTFPL 自身の *"changing it is allowed as long as the name is changed"*（ライセンスの文の改変）を指すなら、ACD-1.4 の §16.4 も *"A modified text may be distributed under a different name"* で同じ型である。ただし §16.4 は名と識別子の側を WTFPL より強く固定する —— "Autonomous Commons Dedication" を含む名と "ACD-" に数字が続く識別子の族の全体で改変した文を配れず、Steward の例外もまだ使われていない版番号に限られ、目的を *"so that each name and identifier in this family continues to denote one fixed text"* と書く。「同じ名の条項が変わらないこと」を指すなら、ACD はそれを満たす側に在る（有利な面）。(ii) 受け手が再配布するときに同じ条項を保たせることを指すなら、ACD は §10.2 で表示を外すことを許すので持たず、WTFPL と同じ側に在る。**逆側（同じ重さ）**: 同じ通の *"This license does nothing to protect the licensor, and gives the licensees all permissions."* は、後半（受け手に全ての許可を与える）が ACD に当たる（§10.1 は You に条件を課さない）。前半（licensor を守るものが何も無い）は、上のとおり §13 と §11.1 が在るので、そのままは当たらない。上の 03-14 の理由と同じく、これは委員長個人の言い方で、理事会の最終動議は Fair License との重複による拒否だった。3 つの「できること」を理事会の採用した理由として扱わない（§1.459 の establish しないこと）。
+
+**2026-12-28 に運んだ —— 許諾が付くと「ライセンス」になる、という参加者の読み（`review-readings-6.md` §1.463）。** Rick Moen 氏 2012-01-02（`license-review`・CC0 の提出の直前）は、CC0 を公有の宣言に許諾の備えを付けたものと説明し、[*"It is also a _licence_ because of the second half."*](rounds/2012-01-license-review-four-corners-moen-cc0-fallback-observed.txt#L122-L123) と書いた。**有利の側**: ACD の §4 も、献呈だけの文に足りないとされた許諾を持つ。**逆側**: 同氏は決める側ではない。CC0 は、この形を持っていても、特許の留保をめぐる議論の中で取り下げられ、承認に至っていない。そして ACD-1.4 の §4.4 は許諾を備えではなく §3 から独立に与えるので、同氏の説明とは構造が違う —— 形が同じだから通る、とは言えない。
 
 ### 8.2 🔴 **長さ・複雑さ・曖昧さが、承認でも却下でもない決議を生んだ（2017 秋 f2f・NOSA 2.0）**
 
