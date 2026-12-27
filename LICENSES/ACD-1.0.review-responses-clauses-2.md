@@ -243,6 +243,61 @@ of copyright** or words of the same purport **that such person knows to be false
 
 **なぜこう答えるか**: 問いは「どの制度の下で」と聞いているので、制度の名と条で答え、「許しが要る」とは言わない。条文の語は写しに当てた（`rounds/2026-11-19-us-17-usc-101-wmfh-106-201-snapshot.txt`・`rounds/2026-11-16-eu-tdm-and-conflict-of-laws-snapshot.txt`・`rounds/2026-11-19-jp-chosakukenho-19-20-30-4-tokkyoho-68-78-94-99-snapshot.txt`・`rounds/2026-11-19-uk-database-regulations-1997-cdpa-29a-snapshot.txt`）。米国の fair use が学習に当たるかの判決は写しが無いので、当たるとも当たらないとも書かない。学習の写しは侵害でないという善意の議論が在ることは `against.md` #132 が記録している。**逆側**: 最後の段は、我々の gap の一部が法の動きで縮みうることを自分から述べる。氏の問いは別の提出への問いで、ACD への発言ではない。
 
+**続きの問い（2026-12-28・issue 21752）: AI が書いたソフトウェアには、承認済みのライセンスでは足りないと言うのか。学習と機械の著作を名指すと、MIT や Apache-2.0 では駄目だという印象を残さないか**
+
+問いの元は 2 つある（近い指摘は反論の地図 O28 にも在る）。McCoy Smith 氏は同じ 2026-12-07 の通で、「AI の助けで作った物は既存のライセンスに合わない」と書いた提出者に、なぜ承認済みのどのライセンスも（*every* を強めて）当てはまらないのかと尋ねた —— [*"license not be applicable to any software or documentation developed"*](rounds/2026-12-license-review-aidl-1-0-mccoy-smith-origin-legal-editors-observed.txt#L39-L39)。Lawrence Rosen 氏は 2010-11-24 に、MPL 2 の案の 11 条（GPL のコードと組み合わせる許し）を [*"entirely unnecessary"*](rounds/2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt#L31-L31) と呼び、その組み合わせだけが許されるという誤った印象を残すと書いた —— [*"it leaves the incorrect impression that"*](rounds/2010-11-license-review-mpl2-rosen-section-11-entirely-unnecessary-observed.txt#L32-L32)。どちらも ACD 宛てではない。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **The approved licences can be used for software made with AI tools, and ACD-1.4 does not say that
+> they cannot. About training it says that they are silent, not that they refuse.** A licence gives
+> permission under the rights its licensor has. Where a person holds copyright in the result, MIT or
+> Apache-2.0 licenses it. Where nobody does, copyright stops nobody, and no licence is needed for
+> that. A permission as broad as theirs may well cover training too. We do not count training or
+> machine authorship as reasons for a new licence.
+>
+> Richard Fontana put the general point on `license-discuss` in April 2026, about files that instruct
+> an AI agent: the traditional licences are appropriate if the material is copyrightable, and Fontana was
+> [*"starting to come around to the view"*](rounds/2026-04-06-license-discuss-agent-skills-licensing-observed.txt#L134) that
+> they are [*"appropriate even in situations where copyrightability is relatively"*](rounds/2026-04-06-license-discuss-agent-skills-licensing-observed.txt#L136)
+> dubious. That is the situation Section 9 describes.
+>
+> **The preamble invites the other reading, and that is a fault in how it is written.** It says that
+> the common legal tools "were drafted for a world in which a human author held rights", and that
+> this assumption "now fails in three places at once". It means the assumption, not the licences:
+> the first of the three is that it is "unclear whether rights subsist in machine-generated material
+> at all", which is as true under ACD as under MIT. The preamble is "not part of the operative
+> terms". A reader who stops there can still come away thinking that MIT does not work for
+> AI-generated code. It does.
+>
+> **What Section 9 adds is words, not a result that an approved licence cannot give.**
+>
+> - **No claim to a right that may not exist.** The Dedicator "makes no representation that any
+>   right subsists in any part of the Work" (Section 9.2).
+> - **No sorting.** You need not find out which parts a machine made (Section 9.3). As we read them,
+>   0BSD, MIT-0 and the Unlicense give the same practical answer without saying so: they put no
+>   condition on the recipient, so there is nothing to sort the parts for.
+>
+> An author who wants only that should use one of those three, which are approved and far shorter.
+> What we claim as different is the patent licence in Section 8.4 together with the absence of
+> conditions.
+>
+> **Naming a permission can cast doubt on licences that do not name it, and part of that cost
+> stays.** Lawrence Rosen raised this about a draft of MPL-2.0 in 2010. The text later submitted
+> kept a permission to combine with GPL-family code, and put the general rule in front of it: ["You
+> may create and distribute a Larger Work under terms of Your
+> choice"](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L290-L290).
+> ACD-1.4 has the same order: Section 4.1 licenses the Work "for any purpose whatsoever", and
+> Section 6.5 says that Section 6 states "what Sections 3 to 5 and 8 would in any event permit".
+> That answers the wrong impression about ACD. It does not answer a wrong impression about other
+> licences, because the operative text says nothing about them. This answer and
+> [`REVIEWERS.md`](REVIEWERS.md) ("What this does not claim") say it, but they do not travel with
+> the licence.
+
+**なぜこう答えるか**: Smith 氏の一文は、提出の理由が「AI の開発という種類」だと読まれたときに最初に来る問いになりうる（`ACD-1.0.review-readings-9.md` §1.539）。想定問答 Q1 は学習と機械生成物を理由から外しているが、前文は *machine learning, patents, and machine authorship* の 3 つを並べたままなので、本文だけを読む人には外したことが見えない。先に「足りている」と言い、前文の書き方を自分の落ち度として認める方が、§9 を守るより崩れにくい。
+
+**逆側**: (1) §9 が結果を足さないと認めるので、「では 1.4 はなぜ長いのか」（A3）が重くなる。(2) 0BSD・MIT-0・Unlicense が同じ実際の答えを与えるというのは我々の読みで、法律家は見ていない。条件の有る MIT や Apache-2.0 では、権利の無い部分に表示の条件が働くかという別の問いが残り、ここでは答えていない。(3) MPL-2.0 の 3.3 が Rosen 氏の指摘に応えて書かれたと示す記録は読んでいない。言えるのは、案への指摘の後に出た本文が一般の文を先に置く、という順だけである（写しは 2011-12 の提出の本文）。(4) Fontana 氏の文は個人の見方で、言い切っていない（*come around to*）。Chestek 氏は同じ日に [*"Can you elaborate?"*](rounds/2026-04-06-license-discuss-agent-skills-licensing-observed.txt#L165) と尋ね、写しに答えは無い（全 3 通・`against.md` #211・反論の地図 O28）。この答えはその文を我々の不利な側として引いた。(5) 前文は 1.4 では直せない。1.5 から後の版は前文を持たない（[errata E88](ACD-1.0.errata-2.md)）が、出す版は 1.4 である。
+
 **Q. 献呈した者と書いた人が違うとき、書いた人の人格権はどうなるのか。会社が献呈すれば、社員や委託先の人格権も片づくのか。（2026-12-26 追加・issue 21638）**
 
 問いの元は Shuji Sado 氏が 2026-12-18 に、人格権の条を持つ別の提出（PMP-SBsSL 1.1）について書いた文である —— [*"where the copyright holder and the author are not the same person, the copyright holder cannot make such an agreement on behalf of the author merely by virtue of holding the economic rights."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L39-L41)
