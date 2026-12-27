@@ -552,7 +552,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       may modify the text freely, in those words; changes of line breaks,
       indentation, and markup are not modifications, and a re-encoding that is
       identified as one and leaves the words unchanged may keep the name, as a
-      translation could in ACD-1.0.
+      translation could in ACD-1.0. Anyone may also distribute a new version
+      that the Steward publishes under the name (Section 10.5(c), and the next
+      item); ACD-1.0 made no exception for one.
   71. Section 10.6 [new]. The same in effect. This Section concerns the text
       and not the Work. The Steward, the first publisher of the text or the
       person to whom that role was last assigned, may publish a new version

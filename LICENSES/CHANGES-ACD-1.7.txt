@@ -555,8 +555,13 @@ No change in effect:
   Section 6.3 as an exception, which ACD-1.4 Section 11.3 was in effect); 7.3
   [2.9]; 9.2 [12.6, 15.2] (but what is reformed or severed can now be a part of
   a Section, as the end of this list says); 9.3 [15.3, 15.4]; 10.3 [16.3]; 10.5
-  [16.4] (but a re-encoding need no longer be into a machine-readable form);
-  10.6 [16.5]; 10.7 [10.5, 16.6].
+  [16.4] (but a re-encoding need no longer be into a machine-readable form; the
+  words of ACD-1.4 that the text may be copied "in any medium, for any purpose,
+  without charge or permission" are gone, and Section 10.5 lets anyone copy and
+  distribute it verbatim and states no limit; and that anyone may distribute a
+  new version the Steward publishes is said outright, where ACD-1.4 applied its
+  Section 16.4 to such a version "as it applies to this text"); 10.6 [16.5];
+  10.7 [10.5, 16.6].
 
 Removed from ACD-1.4:
   preamble (reasons only; it said that nothing in it qualified the operative
@@ -592,10 +597,12 @@ Removed from ACD-1.4:
   and Section 4.2 limits no permission by purpose), 6.4 (that whether a right
   subsists in a model or an output is not decided), 9.1 (that the Work may
   consist of machine-generated material; Section 3.2 covers any such part), 9.2
-  (that the Dedication adds nothing where no right subsists), 11.3 (that the
-  Dedication does not make a false statement true; Section 6.3), 11.2 (naming
-  the Dedicator as an example of nominative reference; Section 6.2 keeps
-  stating truthfully who made the Work), 16.3 (that the Dedication is not
+  (that the Dedication adds nothing where no right subsists), 10.3 (that not
+  observing a request is no breach; Section 4.4 says that a request creates no
+  obligation), 11.3 (that the Dedication does not make a false statement true;
+  Section 6.3), 11.2 (naming the Dedicator as an example of nominative
+  reference; Section 6.2 keeps stating truthfully who made the Work), 16.3
+  (that the Dedication is not
   specific to a project, person, organisation, jurisdiction, or field, and that
   applying it needs no relationship with its authors; Section 10.3 keeps that
   it needs no permission from them and no notice to them), and 16.4 (that each
