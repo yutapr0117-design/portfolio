@@ -1,12 +1,51 @@
-"""反映の範囲・コード例・欄と参照先を照らす一時入力の対照。Check 501 が実行する。"""
+"""反映の範囲・コード例・欄と参照先を照らす一時入力の対照と、届いていない節の数え。Check 501 が実行する。"""
 import re
 from pathlib import Path
 
 from _lib_dossier import (
-    AGAINST_FILES, BACKFILL_PENDING, ERRATA_FILES, REFLECT_FROM,
-    _mask_reflection_fences, backfill_table_misses, reflect_field_misses,
+    _REFLECT_LINE, AGAINST_FILES, BACKFILL_PENDING, ERRATA_FILES, REFLECT_FROM,
+    _mask_reflection_fences, _reflection_body, backfill_table_misses, reflect_field_misses,
     section_heading_duplicates,
 )
+
+# 節の番号が載っていても「届いた」と数えない冊: 読みの冊そのもの・読了の記録・反映の表・取得の記録
+_NOT_A_DESTINATION = re.compile(r"review-readings|^READ-THREADS|^SMALL-THREAD|^REFLECTION-BACKFILL|^AS-OF")
+
+
+def reflection_undelivered(licenses_dir: Path) -> tuple[int, list[str]]:
+    """反映の欄が行き先を名指すのに、読みの冊の外のどの冊も「§1.N」を引いていない節 (Check 501 の ADVISORY)。
+
+    Check 501 は §1.242 以降の欄を語彙と番号の実在だけで見る。「B1 へ（… が受ける）」と書いたまま誰も運ばなくても緑で、
+    提出のゲート 6c の「読んだ節がすべて反映されている」を満たしたことになっていた。古い節の表 (501b) は行き先が節を引くことを見る。
+    **緩い下限である**: 名指した行き先でなくても、どこか 1 冊が引けば届いたと数える。番号が在ることは、論点が運ばれたことを示さない。
+    「なし（理由）」と「未定」の欄は数えない (未定は 501 の ADVISORY が数える)。返り値: (照らした節の数, 届いていない節)。
+    """
+    cited: set[int] = set()
+    sections: list[tuple[int, str]] = []
+    for p in sorted(licenses_dir.glob("*.md")):
+        text = _mask_reflection_fences(p.read_text(encoding="utf-8"))
+        if not _NOT_A_DESTINATION.search(p.name):
+            cited.update(int(n) for n in re.findall(r"§1\.(\d+)(?!\d)", text))
+        for h in re.finditer(r"^## 1\.(\d+)\b", text, re.M):
+            field = _REFLECT_LINE.findall(_reflection_body(text, h)) if int(h.group(1)) >= REFLECT_FROM else []
+            if field and not field[0].strip().startswith(("なし", "未定")):
+                sections.append((int(h.group(1)), p.name))
+    return len(sections), [f"§1.{n} ({name})" for n, name in sorted(sections) if n not in cited]
+
+
+def reflection_undelivered_selftest() -> list[str]:
+    """届いた節・届いていない節・読みの冊だけが引く節・コード例だけが引く節・「なし」の節を、一時 LICENSES で分ける。"""
+    from tempfile import TemporaryDirectory
+
+    with TemporaryDirectory(prefix="acd-reflection-undelivered-") as directory:
+        lic = Path(directory)
+        heads = {900: "B1（届いた）", 901: "B1 へ（受ける）", 902: "against #1", 903: "B2", 904: "なし（理由）"}
+        (lic / "ACD-1.0.review-readings-9.md").write_text(
+            "".join(f"## 1.{n} 節\n§1.902 を読みの冊が引く\n**反映**: {v}\n\n" for n, v in heads.items()), encoding="utf-8")
+        (lic / "ACD-OSI-BOTTLENECKS.md").write_text("## B1\n§1.900 の材料。§1.9010 は別の番号。\n```\n§1.903 はコード例\n```\n", encoding="utf-8")
+        actual = reflection_undelivered(lic)
+    expected = (4, [f"§1.{n} (ACD-1.0.review-readings-9.md)" for n in (901, 902, 903)])
+    return [] if actual == expected else [f"届いていない節の対照: {actual} != {expected}"]
 
 
 def reflection_scope_selftest(older=None, newer=None, duplicates=None) -> tuple[list[str], int]:
