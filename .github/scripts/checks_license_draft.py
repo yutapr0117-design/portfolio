@@ -591,7 +591,7 @@ def run(ctx):
         #   §8.2 "not terminable by the Dedicator on any ground" (終了なし)。
         _lack468u = []
         for _sec468u, _mk468u in EFFECT_MARKERS_468U:
-            _m468u = re.search(r"^  " + re.escape(_sec468u) + r"\s.*?(?=^  \d+\.\d+\s|^\d+\.\s)", _t468, re.M | re.S)
+            _m468u = re.search(r"^  " + re.escape(_sec468u) + r"\s.*?(?=^  \d+\.\d+\s|^\d+\.\s)", _lic468, re.M | re.S)  # 本文だけ: 一覧の行が「N.M 」で始まると条に見えた (2026-12-27・本文)
             if not _m468u or _mk468u not in " ".join(_m468u.group(0).split()):
                 _lack468u.append(f"§{_sec468u}: {_mk468u!r}")
         if _lack468u:
@@ -716,7 +716,7 @@ def run(ctx):
         #   "in whole or in part" は §1.3 から外したが §8.4 と §12.6 に在る)。条を名指さない行は外す側を見ない。
         #   印の語は aa が使う「後の行で再改」「次の行で再改」「後の行で外した」
         _mk468x = ("再改", "後の行で外した")
-        _cls468x = dict(zip(*[iter(re.split(r"(?m)^  (\d+\.\d+) ", _t468)[1:])] * 2))
+        _cls468x = dict(zip(*[iter(re.split(r"(?m)^  (\d+\.\d+) ", _lic468)[1:])] * 2))
         _parsed468x = []
         for _x in _rows468x:
             _c = re.split(r"(?<!\\)\|", _x)
