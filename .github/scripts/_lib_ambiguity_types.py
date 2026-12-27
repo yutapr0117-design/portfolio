@@ -126,6 +126,13 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     [['5.1']]
     >>> omissions(acts='5.2, 2.5, or 5.1', covenants='7.5, 3.1, or 5.1')
     []
+
+    1.7 が詰めた書き出し (*covenants not to impose, by contract, …, a condition*) も同じ二つの列に要る (2026-12-26: 1.6 の
+    *covenants that it will not* だけを読んでいて、1.7 の 5.1 の片落ちに黙っていた。固定の commit の probe が MISATTRIBUTED で見つけた)。
+
+    >>> mixed['5.1'] = 'The Dedicator covenants not to impose, by contract, in respect of the Work, a condition.'
+    >>> omissions(), omissions(acts='2.5 or 5.2'), omissions(covenants='3.1 or 7.5')
+    ([], [['5.1']], [['5.1']])
     >>> mixed['7.6'] = 'The Dedicator covenants to sign it. That covenant is subject to Section 8.2.'
     >>> omissions()
     []
@@ -195,7 +202,7 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                                 and re.search(r"\bThat undertaking\b", wording, re.I)):
                             split_gaps.add(pk)
                         if ((pk not in acts or pk not in covenants)
-                                and re.search(r"\bcovenants that it will not\b[^.;]*\bimpose\b[^.;]*\ba condition\b", wording, re.I)):
+                                and re.search(r"\bcovenants (?:that it will not|not to)\b[^.;]*\bimpose\b[^.;]*\ba condition\b", wording, re.I)):
                             split_gaps.add(pk)
         # 約束の側は、その約束を主語に免責への従属を明示した場合だけ閉じる。名指しだけでは足りない。
         # 約束の動詞に直に従属を付けた形 (*The Dedicator covenants, subject to Section 8.2, …, to sign*) も同じ効果で閉じる
