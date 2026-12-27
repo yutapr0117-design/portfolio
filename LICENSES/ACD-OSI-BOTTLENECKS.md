@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.against.md (不利な事実の本体) / LICENSES/ACD-1.0.errata.md (本文の既知欠陥) / LICENSES/AS-OF.md (外部事実と検証日) / LICENSES/ACD-1.0.objection-map.md (反論の当否)
 ---
 
@@ -77,10 +77,11 @@ in parentheses.
    **その断り書きは理事が参加するときの印である。Piana 氏は OSI 理事**（2025-06〜2026-06 の名簿 12 回）。
    **disposition は変わらない**が、支えるのは我々の推論ではなく公表規則 ——
    *"**no one person, including a Board member, has the authority to approve or reject a license**"*。
-5. **結果の分布**（§1.68・§1.69・**同日に自己訂正した**）: 決議 11 件 + 告知で、**承認 4・否決 8**。
-   **承認 4 件はいずれも既存テキストである**（MIT-CMU / Los Alamos BSD-3 Variant /
-   OSC License v1 = MIT + ドイツ法対応 1 段落 / BSD-3-Clause-Open-MPI）——**新規の道具は 1 件も無い。**
-   **我々の輪郭は否決側に一致する**（`against.md` #128）。
+5. **結果の分布**（§1.68・§1.69・**同日と 2026-12-27 に自己訂正した**）: 決議 11 件 + 告知で、**承認 5・否決 8**。
+   **承認のうち 4 件は既存テキストかその小さな差分で**（MIT-CMU / Los Alamos BSD-3 Variant /
+   OSC License v1 = MIT + ドイツ法対応 1 段落 / BSD-3-Clause-Open-MPI）、**1 件は新しく起草された本文である**（Blue Oak Model License 1.0.0・2024-01）。
+   **⚠ 2026-12-27 訂正**: 旧文は承認を 4 と数え、「新規の道具は 1 件も無い」「我々の輪郭は否決側に一致する」と書いていた。検出器が Blue Oak の告知を落としていた（§1.69）。
+   **否決側に似る点は残る**: Blue Oak は法律家が起草し、既に広く使われ、短かった。ACD にはどれも無い（`against.md` #128）。新しい本文であることは、その点に数えない。
 6. **否決の理由は 2 束** ——**条件・利用制限・差別**（§10.1 により、Dedicator としての立場を除いて構造上あたらない）と
    **起草の粗さ・解釈問題**（当たりうる唯一の束）。
 7. **「重複」は承認の category である**（MIT-CMU は *"Redundant with More Popular"* として承認）——
