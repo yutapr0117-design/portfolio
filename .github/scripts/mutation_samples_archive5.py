@@ -694,15 +694,15 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 476c: 入口ページの作品を超える本数が census とずれる —— census を作り直した日に入口だけ古くなる形",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "Seven extend a patent grant",
-    "replace": "Eight extend a patent grant",
+    "find": "Seven grant patents more broadly, four beyond",
+    "replace": "Seven grant patents more broadly, seven beyond",
     "check": CHECK,
 },
     {
     "name": "Check 476c: 材料表の全数が census とずれる",
     "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
-    "find": "作品を超える特許許諾を持つ 7 本",
-    "replace": "作品を超える特許許諾を持つ 6 本",
+    "find": "S3 の 4 本が作品以外",
+    "replace": "S3 の 7 本が作品以外",
     "check": CHECK,
 },
     {

@@ -66,7 +66,7 @@ canonical-ref: LICENSES/ACD-1.0.gap-measurements.md §1.97 (条件の有無を�
 - **149** = 3.28.0 の `isOsiApproved` **全件**（非 deprecated 136 ＋ deprecated 13）。deprecated 13 件は `AGPL-3.0`、`GPL-2.0`、`GPL-2.0+`、`GPL-3.0`、`GPL-3.0+`、`GPL-3.0-with-GCC-exception`、`LGPL-2.0`、`LGPL-2.0+`、`LGPL-2.1`、`LGPL-2.1+`、`LGPL-3.0`、`LGPL-3.0+`、`wxWindows` ——**うち 11 件は `-only` / `-or-later` へ移行済みの旧 ID で本文が現行 ID と重複し、残る 2 件（`GPL-3.0-with-GCC-exception` / `wxWindows`）は例外条項の本文である。**
 - **141** = 3.29.0 の `isOsiApproved` かつ **非 deprecated**。3.28.0 と比べ、この抽出条件の集合へ **新たに入った識別子が 5 件**: `BSD-ask-to-endorse`、`CDDL-1.1`、`CNRI-Python-GPL-Compatible`、`Python-2.0.1`、`curl`。**外れたものは 0 件。** SPDX の識別子・承認フラグの変化であり、5 件の OSI 承認決定がこの版間に行われたことを示すものではない。
 - **旧い数との整合**: 旧 census の「patent を含む 92 本 / output を含む 30 本」は、本表の 82 本 / 18 本から「新 5 件の寄与（patent は `CDDL-1.1` の 1 本・output は 0 本）」を引き、deprecated 13 件の寄与を足すと一致する。**deprecated 13 件は 3.28.0 の `text/deprecated_<id>.txt` を取得して実測した**（patent を含むもの 11 本・output を含むもの 12 本。差し引きで出した数ではない）。
-- **使い分け**: 数を引くときは**版と定義を同じ文に書く**。重複本文を数えない分、**非 deprecated の方が「何種類のライセンスが」という主張に正確**である。
+- **使い分け**　版と抽出条件を件数に添える。非推奨を除いた 141 ID の本文はバイト単位で 131 種類。同じ本文でも版選択や例外の指定が異なり得るので、全数表には各 ID を残す。
 
 ## 全数表
 
