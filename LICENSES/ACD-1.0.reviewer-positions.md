@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md (1 表の要約) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -742,6 +742,7 @@ Chestek 氏 2026-04-18 [*"it is also better practice not to define the the grant
 | *"conditional promises of inaction -- and only inaction -- on the part of the only party with any enforcement powers cannot, in principle, change a license from OSD-compliant to OSD-non-compliant."* | Karl Fogel 氏 2012-02-05 | §5 と §8.6 の不行使の約束は OSD 適合を損なえない。承認済みライセンスへの例外の話で、*"(I think)"* が付く |
 | *"I think that there aren't rights listed because any open source license is a grant of all rights with some return obligations, rather than any limitation on the rights granted."* | Pamela Chestek 氏 2024-02-27（委員長） | §4.1 が全 Covered Rights を与え、§4.2 が例示である形に合う。タグ付けの議論の中の文で、最後に *"But I would be interested to hear if that's not true."* と続く |
 | *"copyright licenses generally not being revokable unless specific provisions for it are in the license"* | Brian Behlendorf 氏 2000-09 | §2.2 の向き。逆の発言が 2 つ在る（下の表）|
+| [*"unenforceable clauses generally have no bearing on OSD"*](rounds/2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt#L31-L33) *"conformance by themselves, unless they specifically contravene the OSD"* | Brian Behlendorf 氏 2000-08-20（`license-discuss`・OpenMotif） | 国によっては働かない条（§3.1・§12.1・§14）が在ることは、それだけでは適合を損なわないという向き。**逆側の 2 つ**: Chestek 氏 2022-09-22 [*"the OSI does not approve licenses that are facially"*](rounds/2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt#L36-L37) *"non-compliant"*、Berkus 氏 2023-10-25 [*"complies with the OSD only by means of legal text that is unenforceable"*](rounds/2023-10-license-discuss-enforceability-berkus-osd-only-by-unenforceable-text-observed.txt#L33-L35) なら適わない。人格権（§12）は後者に届きうる。答えは想定問答 Q30 の続き |
 
 ### 増殖と必要性
 

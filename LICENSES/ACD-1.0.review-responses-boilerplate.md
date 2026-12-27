@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -552,11 +552,40 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded. Section 14.2 describes the intended treatment if applicable law prevents an exclusion: subject to §14.1, the limitation goes only as far as the law permits. That is what the text asks for. Whether a court trims the limitation or drops it is for the law that applies. The final sentence of Section 14.2 also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
 >
-> Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. That Act does not reach someone who applies the text outside any business. Whether either rule reaches a public dedication at all is not settled, and no lawyer has checked these readings.
+> Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. Of another submission's disclaimer, Carlo Piana, an Italian lawyer, wrote in May 2026, in a personal capacity, that Piana could name ["two principles under which it could be invalid under Italian Law"](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L35); the message does not say which. The Japanese Act does not reach someone who applies the text outside any business. Whether any of these rules reaches a public dedication at all is not settled, and no lawyer has checked these readings.
 >
 > If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. ACD-1.6 (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because that version still excludes all liability for ordinary negligence other than for death or personal injury.
 
 **なぜこう答えるか（2026-12-24 訂正）**: 旧文は、§14.1 が責任を残すので *"does not assert an exclusion that is void in a jurisdiction that will not permit it"* と言い切っていた。無効な条項を縮めずに外す法域を落としており、審査の場で最も返されやすい所だった —— Pamela Chestek 氏は 2023-02-18 に、法の許す限度に合わせる型の条項について、自分の理解として [*"the clause isn't effective in the same way in some countries and would instead be ignored"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L61-L62)（*altogether, leading to liability for everything* と続く）と `license-discuss` に書いている。**有利な側**: 同じ通は、だから句を外せば良くなるのではなく悪くなると続け、こうした国ごとの違いが、残る責任を名指す法域ごとのライセンスの求めが OSI に来る理由だと書く（その書き方を勧めた文ではない）。§14.1 と ACD-1.6 の 8.2(a) は、その名指す形である。**根拠**: BGB 306 条は `ACD-1.0.jurisdictions-2.md` §3 と [写し](rounds/2026-11-18-bgb-306-gesetze-im-internet-snapshot.txt)、消費者契約法 8 条は `ACD-1.0.jurisdictions.md`（§14.1 と消費者契約法の段）と [写し](rounds/2026-11-16-shohisha-keiyaku-ho-2-8-e-gov-api-snapshot.txt)。縮減を認めないのは判例で、判決の写しは持っていない。**ACD-1.6 と 8 条の読み**（我々の読み）: 8.2 は軽過失の責任を全部外す（人身の傷害と死亡を除く）ので、事業者が消費者に向けて適用し契約と読まれれば、一部免除の 3 項より先に、全部免除の 1 項 1 号が当たりうる。逆側: 故意・重過失を外した 8.2 は責任の「一部」の免除だと読む余地もあり、どちらかは確かめていない。
+
+**続き —— 国によっては働かないかもしれないと自分で書く条が在るのに、なぜ承認できるのか。（2026-12-28 追加・issue 21740）**
+
+> **English (ACD-1.4):**
+>
+> **A doubtful clause does not by itself settle approval either way. Two questions about it do matter, and on the second this text has a weak point.** We say ourselves that the surrender in §3.1, the waiver of moral rights in §12.1 and parts of §14 may have no effect in some countries.
+>
+> **What people on the deciding side have written.** Each remark is about another licence or a general question. None is a rule of the committee.
+>
+> - Brian Behlendorf, August 2000: ["unenforceable clauses generally have no bearing on OSD"](rounds/2000-08-license-discuss-openmotif-behlendorf-unenforceable-no-bearing-osd-observed.txt#L31-L33) conformance by themselves, "unless they specifically contravene the OSD".
+> - Lawrence Rosen, January 2002: the Board ["renders no opinion about the validity or"](rounds/2002-01-license-discuss-ncsa-rosen-no-opinion-observed.txt#L40-L41) enforceability of specific clauses.
+> - Pamela Chestek, September 2022, on approving a licence because its bad term could not be enforced anyway: ["the OSI does not approve licenses that are facially"](rounds/2022-09-license-discuss-linshare-chestek-not-approve-knowing-unenforceable-observed.txt#L36-L37) non-compliant.
+> - Josh Berkus, October 2023: a licence that ["complies with the OSD only by means of legal text that is unenforceable"](rounds/2023-10-license-discuss-enforceability-berkus-osd-only-by-unenforceable-text-observed.txt#L33-L35) in a majority of the world does not comply.
+>
+> **First question: does a doubtful clause break the OSD on its face?** We do not think so. §3.1 and §12.1 only give up rights. §§13 and 14 protect the Dedicator and ask nothing of You. §4.3 puts no condition on the licence, so there is no bad term here that we excuse by calling it unenforceable.
+>
+> **Second question: does meeting the OSD depend on a doubtful clause?** For copyright and the other Covered Rights, not on the surrender: §4.1 is a licence of its own, granted "whether or not Section 3 is effective" (§4.4). For moral rights, it may. They are outside the Covered Rights (§1.5), so the licence does not reach them. Where a law gives no effect to the waiver in §12.1, nor to the covenant and consent in §12.2, an author could still object to some modifications, and OSD 3 asks that modifications be allowed. Of 141 approved texts we searched, only the two EUPL versions mention moral rights ([the measurement](ACD-1.0.gap-census.md)), so the others are open to the same objection without saying so. That shows silence has not stopped approval; it does not close the gap.
+>
+> **What we have not done.** We have not counted the countries in which each clause works, so we cannot say which side of "a majority" the surrender falls on; our answer is that the copyright permission does not need it. The licence in §4.1 can also be limited by law, as other licences can: in the United States an individual author may be able to end it after 35 years (17 U.S.C. §203). No lawyer has checked this answer.
+
+**なぜこう答えるか**: 旧来の答えは、条ごとに「働かない国では別の足が残る」と述べるだけで、審査の側がその種の条をどう見てきたかを引いていなかった。4 つの文は `ACD-1.0.review-readings-12.md` §1.581 が両 list の全期間から拾ったもので、審査者が読む英語の面にはどれも無かった。2 つの問い（字面で OSD に反するか・OSD への適合がその条に頼っているか）は、4 つの文から我々が取り出した整理で、委員会の試験ではない。
+
+**逆側**:
+1. Rosen 氏の「意見を述べない」と Berkus 氏の「強制できることは OSD の評価から切り離せない」は、向きが違うと読める。新しい方に寄せて答えた。前の 2 つは 20 年以上前の文である。
+2. 同じ節の数えでは、強制できない・無効だと言われたか問われた 18 のライセンスか条の案のうち、一覧に在るのは LBNL BSD と Open Logistics の 2 つだけである。残りが強制できないことを理由に落ちたとは確かめていない。答えには「言われても承認された例が在る」とだけ書かず、この数もここに置く。
+3. 人格権の段は、OSD 3 に届きうる弱さを自分から渡す。§12.2 の約束と同意が働く国がどれだけ在るかは数えていない。
+4. 141 本は 2026-09-28 の時点で測った承認済みの本文で、言葉で探した数である（`ACD-1.0.submission-reference.md` の人格権の行）。黙っている本文が人格権を与えていないと裁判所が読むかは別の問いである。
+
+**引く版**: 1.4 の番号で書いた。1.7 草案では、許諾が献呈から独立することは 2.7、許諾は 2.2、人格権は 2.6 と 2.5(c)、免責は第 8 条に在る。出す版を替える日に当て直す。
 
 ### Q31. 最初の適用者は日本に居る。日本法の下でも、許しは働くのか
 
