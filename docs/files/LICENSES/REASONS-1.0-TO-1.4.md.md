@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REASONS-1.0-TO-1.4.md
 audience: reviewers, legal, ai, human
-last-updated: 2026-12-03
+last-updated: 2026-12-27
 canonical-ref: LICENSES/REDLINE-1.0-TO-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.errata-2.md / LICENSES/ACD-1.0.txt / LICENSES/ACD-1.4.txt
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/REDLINE-1.0-TO-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md 
 
 ## What
 
-`license-discuss` に出した ACD-1.0 から、提出対象の ACD-1.4 までの**変更と理由の英文の 1 枚**（参照の冊・送る文ではない）。§1 は条ごとの語の差（`REDLINE-1.0-TO-1.4.txt` から逐語の断片）と、その差を作った変更の一覧の項の番号。§2 は 1.1〜1.4 の変更の一覧の全項（各項 1 度・その版の番号）と理由。§3 は差だけを読む人が「狭めた・条件を足した」と読みうる箇所と注（`SUBMISSION-MATERIALS.md` §0d の表の訳）。
+`license-discuss` に出した ACD-1.0 から、提出対象の ACD-1.4 までの**変更と理由の英文の 1 枚**（参照の冊・送る文ではない）。§1 は条ごとの語の差（`REDLINE-1.0-TO-1.4.txt` から逐語の断片）と、その差を作った変更の一覧の項の番号。§2 は 1.1〜1.4 の変更の一覧の全項（各項 1 度・その版の番号）と理由。§3 は 2 つに分かれる —— 3a は、ACD-1.4 が ACD-1.0 より語のうえで実際に少なくしか与えない所の表（2026-12-27・凍結した 2 本の本文を直に比べた）、3b は、1.3 → 1.4 の差だけを読む人が「狭めた・条件を足した」と読みうる箇所と注（`SUBMISSION-MATERIALS.md` §0d の表の訳）。
 
 ## Why
 
@@ -24,7 +24,7 @@ canonical-ref: LICENSES/REDLINE-1.0-TO-1.4.txt / LICENSES/ACD-1.4-CHANGELIST.md 
 
 ## Constraints
 
-- **新しい主張を足さない**（写すだけ）。理由を直すときは CHANGELIST・errata の側を直してから写し直す。
+- **新しい主張を足さない**（写すだけ）。例外は §3 の 3a で、そこだけは 2 本の本文を比べた我々の読みだと本文に書いてある。理由を直すときは CHANGELIST・errata の側を直してから写し直す。
 - 1.5 草案に触れない（議題 2′・5）。出す版が 1.5 に替わったら、1.4 → 1.5 の段を `CHANGES-ACD-1.5.txt`（差・逐語）と `ACD-1.5-CHANGELIST.md`（理由・訳）から同じ形で足す。
 - REVIEWERS の In one screen に足さない（472g）。入口からは REVIEWERS と README の 1 歩だけ。
 - 送る文ではない（B14）。一人称・呼びかけを持たない。
