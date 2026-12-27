@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-doctrine.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-24
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (他の提出に何が起きたかの記録) / LICENSES/ACD-1.0.against.md
 ---
 
@@ -401,7 +401,7 @@ battlefield** to argue about patents ... OSI should please approve it."*
 **1 人の中で線が引かれており、線の位置は「沈黙 / 除外」の境目にある。**
 
 **⚠ ただし Piana 氏の 2017 年の文は「未解決だ」と言っている。**
-**「沈黙は許される」は、争わないという運用であって、決着した規則ではない。**
+**「沈黙は許される」は、争わないという運用であって、決着した規則ではない。** 2023-08 より後の承認 13 件の全数は `ACD-1.0.review-outcomes.md` §1.126 の追記に在る（許諾を語で持つのは 2 件・2026-12-27）。
 
 ### 特許の除外が持ち出される条は、時期によって違う
 
