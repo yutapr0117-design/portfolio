@@ -609,6 +609,63 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 米国の §4 では 35 年後に破れうることが、この問答を読む審査者の目に先に入る。言われてから認めるより先に書く。
 §203 の適用の要件と、§3・§5 に届くかは、法律家が確かめていない。
 
+**Q. 大学や公の研究所は使えるのか。適用すると、機関の中の誰の特許まで出すことになるのか。**
+
+> **English (ACD-1.4):**
+>
+> Only an institution that is willing to license every patent claim it owns, so far as Sections
+> 8.1 and 8.4 reach it. One that needs to limit the grant to the author's own inventions should
+> use ECL-2.0, which is OSI-approved and was written with that limit.
+>
+> **What the text does.** The Dedicator is the "person or entity" that applies the text (Section
+> 1.4). If that is the university, the grant is under "every patent claim owned or controlled by
+> the Dedicator, now or in future" (Sections 8.1 and 8.4), whichever department made the
+> invention. It is still limited by what each Section reaches: subject matter in the Work, or a
+> feature that results from its content. The test in Section 8.5, whether the Dedicator may
+> grant the licence without breaching a duty or making a payment, applies to a claim it
+> controls. A claim it owns is granted even where a research contract forbids that (errata E91).
+>
+> **If the researcher applies it alone.** The text reaches only what that person holds (Section
+> 2.7). The university's rights are not given, and a recipient may not learn that from the
+> notice (Section 13.2 disclaims any warranty that the Dedicator holds a right).
+>
+> **What ECL-2.0 does instead.** It is Apache-2.0 with a limit for people employed by an
+> institution: the patent licence covers only claims
+> [*"where the individual that is the author of the Work is also the inventor of the patent claims licensed, and where the organization or institution has the right to grant such license under applicable grant and research funding agreements"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L45-L45).
+> ACD-1.4 has no such limit, and a notice that applies it applies its terms "in full" (Section
+> 16.2). ECL-2.0 keeps Apache-2.0's conditions, so the choice has a cost.
+>
+> **United States.** Two rules bear on this. We have read them only in extracts, and no lawyer
+> has checked how they apply. A federal agency may not grant
+> [*"any license under a patent or patent application on a federally owned invention"*](rounds/2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt#L15-L15)
+> [*"unless the person requesting the license has supplied the agency with a plan"*](rounds/2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt#L16-L16)
+> for developing or marketing it. ACD asks no recipient to request anything (Section 2.3), so
+> whether an agency can give the licence of Section 8 at all is a question for that agency's
+> counsel. A nonprofit that made the invention with federal funds must accept
+> [*"a requirement that the contractor share royalties with the inventor"*](rounds/2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt#L20-L20).
+> A royalty-free licence leaves no royalty to share, and whether giving one is allowed depends on
+> the funding agreement and the institution's own rules.
+>
+> **This is an old question.** On `license-discuss` in 2016, about a US Army laboratory's
+> proposed licence, Nigel Tzeng thought it would want
+> [*"a ECL v2 style grant"*](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L283-L283)
+> because another agency could otherwise release code that implements a patent it owns. Scott
+> Peterson called it a problem
+> [*"with no solution for which all parties are happy in all cases"*](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L251-L251).
+> ACD-1.4 takes the recipient's side of it. ACD-1.6 and the 1.7 draft license only claims the
+> Dedicator controls, but still promise not to assert the claims it owns against the same acts
+> (their Section 2.5(b)), so an institution that cannot give that promise should not use them either.
+
+**なぜこの問答を足すか**: 特許を持つ組織は使うのか、という問い（反論の地図 O13・ボトルネック B7）への答えは、これまで会社だけを場面にしていた。大学と公の研究所には、その事情のために作られ、OSI が承認した ECL-2.0 が在る。それを挙げずに「誰でも適用できる」（§16.3）とだけ書くと、審査者に先に指される。採用の手引きにも同じ注意を 1 項置いた。
+
+**逆側**:
+
+- **使えない採用者を自分から増やす答えである。** B2（適用は 1 件）と B7 に、大学と公の研究所という名の付いた 2 つの群が加わる。
+- **限りを本文に入れることには反対も在った。** Brian Behlendorf 氏は ECL の審査で、誰の特許を集めたかという細部を [*"unnecessarily pushing"*](rounds/2007-04-license-discuss-ecl-1-0-behlendorf-employers-observed.txt#L43-L43) していると書き、個人を寄与者にする運用を勧めた（2007-04-30）。限りが無いこと自体は欠陥とは限らない。ただし ECL-2.0 は承認された。
+- **ACD だけの広さではない所も在る。** Apache-2.0 も、許諾する者を動いた機関と同じ支配の下の組織の全部と定めるので、部門をまたぐ点は同じである。違いは、Apache-2.0 が届く請求を自分の寄与が必ず侵害するものに絞ることと、§8.4 がモデルと出力へ伸びることである。
+- **特許を別の法人が持つ場合は扱いが変わる。** 大学の特許を技術移転の会社が持つなら、その会社は適用した者ではない。1.4 が届くのは、大学が *controlled* の定義（§8.5）に当たる請求だけである。
+- 米国の 2 つの条は、道具が返した短い片で読んだ。規則（37 CFR part 404）は頁の本文が返らず、読めていない。日本の大学と国立研究開発法人の規則は調べていない。
+
 ### §9 MACHINE-GENERATED MATERIAL
 
 **Q. 「権利が存在するか分からない」と書くのは利用者を不安にさせるだけでは。**
