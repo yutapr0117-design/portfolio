@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-27
 canonical-ref: LICENSES/FROZEN.md / LICENSES/PEER-REVIEW-WATCH.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -63,3 +63,7 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 ## 2026-11-30 のカナダ法の再照合
 
 非独占の許諾の方式は最高裁判断、復帰権への適用は推論と区別した。職務著作の行には定期刊行物の留保を復元し、実際に追加照合した資料と範囲を記録する。2026-12-02: 追加の照合は別の AI（PR 5067 の作者）が読んだと書くもので我々は未読、の形にし、我々の写しの範囲と Cassels の逐語（Muse の読み）を戻した。
+
+## 2026-12-27 の「この類型が審査でどう扱われたか」の行の直し
+
+旧い行は「6 年で 1 件（PBZC）」と述べたが、`against.md` #99 は 2026-11-30 にその数え方を取り下げていて、同じ表の別の行も AI-MIT を審査の例に数えていた。`license-review` に出た 3 件（Anti-IP・PBZC・AI-MIT）へ直し、`license-discuss` の 2 件と、献呈ではない PMP-SBsSL は数えない理由を書いた。献呈と許諾の対を勧めた 2 人の発言は、組み合わせ一般への見解であって ACD の文への支持ではない（`review-precedents.md` §1.46 と同じ読み）。「少なくとも」と書くのは、写しを数え直した全数ではないため。
