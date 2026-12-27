@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **506** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **491** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -62,6 +62,7 @@ Filename links open the referenced document; the section, question and register 
 | Does §16.4's name restriction breach OSD 4? | No — §10.1 is limited to conditions "in respect of the Work"; §16.4 governs the licence text. [`against.md`](ACD-1.0.against.md) #27; the loose shorthand is errata E3 |
 | §11 says no trademark right, but §16 makes the name carry meaning — which is it? | **Both, and §10.5 / §16.6 are the join.** §16's conditions bind the licence text, not the Work. [`clause-reference.md`](ACD-1.4.clause-reference-2.md) — the six clauses that disclaim being conditions form one mesh |
 | Does §11.3 (no false attribution) discriminate? | No — it states a limit of reach, and says so in terms: *"it is not a condition upon You"*. Keeping an inherited notice is not such a representation, and §10.2 lets a recipient omit attribution. [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md), the row for 11.3 |
+| Export control and sanctions: OSD 5's annotation allows a warning and forbids a restriction. What does the text do, and may a Dedicator block some downloads? | **It has neither a restriction nor a warning, and export law still applies to You.** As we read §5.2(b), refusing to serve a country imposes no obligation on anyone and is not a breach; a page that makes You promise something first is the kind of click-through it names, with no exception for what a law requires. Two approved licences do put export compliance on the recipient. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on export control and sanctions |
 
 ## The text itself
 
