@@ -38,7 +38,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       Dedication to; ACD-1.0 said that the Dedication operates severally, and
       that a contributor becomes a Dedicator "as to that Contribution" (Section
       2.6), but its definition of the Work did not limit each Dedicator to its
-      own material.
+      own material. The words "in whole or in part" in that definition, which
+      could be read to make the whole of a material the Work where the
+      Dedication was applied to a part of it (errata E61), are gone.
    3. Section 1.3 [ACD-1.0 Section 1.3]. Heavier for the person who applies it.
       A person is a Dedicator when the Dedication is applied with that person's
       authority, and not only by that person. ACD-1.0 made a person a Dedicator
@@ -409,7 +411,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       out attribution, or keeping a notice that came with the Work, is by
       itself no false representation; ACD-1.0 said neither. What a false
       representation falls outside of is named: Sections 2.5(c), 2.5(d), and
-      2.6, and not the whole Dedication, as in Section 11.3 of ACD-1.0.
+      2.6, and not the whole Dedication, as in Section 11.3 of ACD-1.0. A false
+      claim by someone else to have made the Work is not outside the waiver,
+      the consent, and the covenant; ACD-1.0 could be read to keep the
+      Dedicator's Moral Rights against it (Section 12.5).
   47. Section 6.4 [ACD-1.0 Section 11.4]. The same in effect. The permission
       that data protection law, or a right of privacy, publicity, or
       personality, requires for another person's data, likeness, voice, or
@@ -424,14 +429,15 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       stated for a copy of the Work that has been made available; ACD-1.0
       Section 15.5 stated it of any right given away, and named an act, an
       omission, and a course of dealing as well, and the reviving or reserving
-      of a right as well as its narrowing. Section 4.1 still says, of any copy,
-      that no permission narrows under the Dedication for any reason. The
-      sentence that the Dedicator may not withdraw the Dedication is replaced
-      by the word "irrevocably". Section 2.2 of ACD-1.0 also said that the
-      Dedicator may not impose any further term, condition, or restriction in
-      respect of a copy that has been made available; here such a term narrows
-      nothing under the terms of the Dedication, and imposing one is forbidden
-      only as far as Section 5.1 goes (items 37, 40, and 42).
+      of a right as well as its narrowing. Section 4.1 says, without that
+      limit, that no permission narrows under the Dedication for any reason
+      (item 32). The sentence that the Dedicator may not withdraw the
+      Dedication is replaced by the word "irrevocably". Section 2.2 of ACD-1.0
+      also said that the Dedicator may not impose any further term, condition,
+      or restriction in respect of a copy that has been made available; here
+      such a term narrows nothing under the terms of the Dedication, and
+      imposing one is forbidden only as far as Section 5.1 goes (items 37, 40,
+      and 42).
   49. Section 7.2 [ACD-1.0 Section 2.8, 5.3, 12.4]. Narrower for recipients. A
       successor is bound as to what it acquires from the Dedicator after the
       Dedication is applied, and does not become a Dedicator by succeeding
@@ -485,11 +491,12 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
   54. Section 7.5 [ACD-1.0 Section 2.8, 15.6]. Heavier for the Dedicator. The
       Dedicator promises to transfer, license exclusively, or grant a security
       interest in a right, claim, or application that Section 7.5 names only
-      subject to the Dedication. ACD-1.0 said that a transferee takes subject
-      to it, and asked no promise of the Dedicator; its Section 15.6 said that
-      it "imposes no duty upon the Dedicator to any person", which is not said
-      here. Liability for a breach is outside the limit of Section 8.2 (Section
-      8.2(c)).
+      subject to the Dedication. Those include, to the extent that Section 5.6
+      limits it, a right in the Dedicator's other material. ACD-1.0 said that a
+      transferee takes subject to it, and asked no promise of the Dedicator;
+      its Section 15.6 said that it "imposes no duty upon the Dedicator to any
+      person", which is not said here. Liability for a breach is outside the
+      limit of Section 8.2 (Section 8.2(c)).
   55. Section 7.6 [ACD-1.0 Section 2.9]. Heavier for the Dedicator. On request,
       and at the requester's expense, the Dedicator will sign a document a
       public register requires to record the requester's licence under Section
@@ -625,7 +632,9 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       may modify the text freely, in those words; changes of line breaks,
       indentation, and markup are not modifications, and a re-encoding that is
       identified as one and leaves the words unchanged may keep the name, as a
-      translation could in ACD-1.0.
+      translation could in ACD-1.0. Anyone may also distribute a new version
+      that the Steward publishes under the name (Section 10.5(c), and the next
+      item); ACD-1.0 made no exception for one.
   71. Section 10.6 [new]. The same in effect. This Section concerns the text
       and not the Work. The Steward, the first publisher of the text or the
       person to whom that role was last assigned, may publish a new version
@@ -644,10 +653,8 @@ Removed from ACD-1.0:
   having a Section on machine learning; Section 2.2 names Computational Use);
   9.4 (that disclaiming rights in machine-made parts does not disclaim the fact
   of who directed the making of the Work; Section 6.3 leaves a false
-  representation about the Dedicator outside Sections 2.5(c), 2.5(d), and 2.6,
-  and no other, so the Moral Rights that Section 12.5 of ACD-1.0 could be read
-  to keep against someone else's false claim to have made the Work are given up
-  here).
+  representation about the Dedicator outside Sections 2.5(c), 2.5(d), and 2.6;
+  item 46 gives the effect).
 
   Words of ACD-1.0 that are gone although their clause has a counterpart, named
   by the Section of ACD-1.0 they stood in. We read none of them as changing
@@ -659,8 +666,8 @@ Removed from ACD-1.0:
   (why a separate grant was needed for models); 11.3 (that a false statement
   "was never the Dedicator's to permit"); 11.4 (that a work meant to be learned
   from is often data about people); 12.5 (what the exception preserves; but see
-  the entry for 9.4 above); 16.4 and 16.5 (why the name and the identifier are
-  kept for one text).
+  item 46); 16.4 and 16.5 (why the name and the identifier are kept for one
+  text).
 
   Statements: 2.6 (that no separate instrument, assignment, or agreement is
   required; under Section 10.4 the submission applies the Dedication, once the
