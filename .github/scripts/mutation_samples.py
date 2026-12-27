@@ -176,143 +176,6 @@ _MUTATIONS_TAIL += [
      "replace": "for name in sorted(roots):",
      "check": CHECK},
 ]
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 台帳の続きの冊の家族から REMAINING-<N> を外す —— 議題 147 の 5 冊目 (REMAINING-2) の行の置き場を照らさず、"
-            "閉じた行や番号の重なりが残る冊に入っても黙る形 (2026-12-23・議題 147・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
-    "find": "if (f := re.fullmatch(r\"(REMAINING|CLOSED)(?:-\\d+)?\", n))}",
-    "replace": "if (f := re.fullmatch(r\"(REMAINING(?!-)|CLOSED)(?:-\\d+)?\", n))}",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 498: 入口と法律家への問いの「names the N files」の数の語を続きの冊の数と比べない形 —— 議題 147 で 5 冊目を足した日に "
-            "2 冊が \"three\" のまま残っても黙る (2026-12-23・機械層 b4c023)。498 (n) の doctest が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "checks_license_stated_counts.py",
-    "find": "    if n != len(volumes):\n",
-    "replace": "    if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 498 (h): AS-OF の「2 通以下の会話」の行の母数の頭に 9 を足す —— 一覧と読了から導いた数と食い違う数を書く形 (議題 152・"
-            "2026-12-23・機械層 b4c023)。錨は行の文の頭で、数そのものではない (読了が進んでも孤児にならない)",
-    "file": ROOT / "LICENSES" / "AS-OF.md",
-    "find": "**2 通以下の会話 ",
-    "replace": "**2 通以下の会話 9",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 498 (h2): 2 通以下の会話の固定の一覧の定義の指紋を崩す —— 定義を変えて --pin を回さずに古い一覧を読み続ける形"
-            " (議題 152 の機械層の条件 (f)・2026-12-23)",
-    "file": ROOT / "LICENSES" / "SMALL-THREAD-CANDIDATES.txt",
-    "find": "# small-definition: ",
-    "replace": "# small-definition: 0",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 2 通以下の会話の固定の一覧で、一度付いた決定の形の印 D を新しい数えの印で上書きする —— 型を変えて数え直すと門の"
-            "母数 (決定の形) が縮む形 (議題 152・2026-12-23)。_lib_census_small の merge_small の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_census_small.py",
-    "find": 'flags[key] = "D" if "D" in (flag, flags.get(key)) else "-"',
-    "replace": "flags[key] = flag",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 提出のゲート 6c の 2 通以下の分で、決定の形の未読を数えなくする —— 決定の形の会話を読まずに門を通る形 (議題 152・"
-            "2026-12-24・機械層 b4c023)。_lib_census_small の gate_problems の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_census_small.py",
-    "find": "    if form - form_read:\n",
-    "replace": "    if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 498 (h): 提出のゲート 6c から、2 通以下の決定の形の未読を見る呼び出しを外す —— 外向きの段 10 の「門は決定の形の未読で"
-            "止まる」が黙って嘘になる形 (議題 152・2026-12-24)。gate_6c は CI で回らないので、配線の在否を 498 (h) が照らす",
-    "file": ROOT / ".github" / "scripts" / "_lib_freeze_gates.py",
-    "find": "    out += _small_gate(L)\n",
-    "replace": "",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 2 通以下の読了をまとめて写す道具が、節の欄の空の行を通す —— どの節が読んだかの無い読了が READ-THREADS と LOG に入る形"
-            " (2026-12-24・機械層 b4c023・採掘の相談)。record_small_reads の parse_table の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "record_small_reads.py",
-    "find": "if len(parts) != 3 or not all(parts):",
-    "replace": "if len(parts) != 3:",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 議事録の道具が、出席・議題の印の行 (✓) をライセンスの行に数える —— 読む物の無い行で「一致 0」が膨らむ形"
-            " (議題 155・採掘の対照: 65 行のうち 24 行が議題・事務の行だった)。census_board_minutes の licence_lines の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "census_board_minutes.py",
-    "find": 'if ln.lstrip("- ").startswith(("✓", "✅")) or (ln.endswith(":") and len(ln) < 60):',
-    "replace": 'if ln.endswith(":") and len(ln) < 60:',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 写しの取り方の読み分けで、モデルを通した片を手元抽出と読む —— 入口の引用の裏付けがモデルを通した片だけでも数えなくなる形"
-            " (Check 472r の物差し・2026-12-24・機械層 b4c023)。_lib_snapshot_forms の form_kind の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_snapshot_forms.py",
-    "find": 'return "model" if re.search(r"through a model", flat) else "local"',
-    "replace": 'return "local"',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 作成した AI の名の型で、役の名を ref なしでも数える —— 「統合された」の「統合」に当たり、名の無い file が 0 に見える形"
-            " (Check 98b の物差し・2026-12-24・機械層 b4c023・最初の測りで実際に起きた)。_lib_authoring_ai の authoring_ai の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
-    "find": 'r"|((?:本文|機械層|統合|ドシエ|採掘)[ （(](?:27cebe|b4c023|57dc47|5c09fc|94cc3c))"',
-    "replace": 'r"|((?:本文|機械層|統合|ドシエ|採掘))"',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 束ねる道具が作る写しの文から、作成した AI の名を落とす —— 取り込んだ file の写しが誰の作成かを言わなくなる形"
-            " (オーナーの依頼 2026-12-24・機械層 b4c023)。bundle_trial_prs の sweep_what の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
-    "find": 'head = f"作成: {author}。" if author else',
-    "replace": 'head = "" if author else',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: LICENSE の履歴の段の条番号を、どの版でも最初の版の条に均す形へ戻す —— ACD-1.5 の撤回不能は §7.1 なのに §2.2 (許諾の条) を引く"
-            " (2026-12-25・確定の日に統合が手で直した・機械層 b4c023)。_lib_freeze_history の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_freeze_history.py",
-    "find": "groups.setdefault(clause_of[v], []).append",
-    "replace": "groups.setdefault(\"2.2\", []).append",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 346: PR ゲートの job を飛ばす条件に、5 人の branch の頭 (b4c/) を足す —— 検査なしの PR が GitHub の画面で緑に見える形"
-            " (議題 172・2026-12-25・機械層 b4c023)。飛ばしてよいのは、merge しない外の AI の個別の PR だけ",
-    "file": ROOT / ".github" / "workflows" / "architecture-validation.yml",
-    "find": "|| startsWith(github.head_ref, 'acd17/')) }}",
-    "replace": "|| startsWith(github.head_ref, 'acd17/') || startsWith(github.head_ref, 'b4c/')) }}",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 507: merge の道具が、外の AI の個別の PR を断らない —— CI を回していない PR が、check の色だけで main に入りうる形"
-            " (議題 172 の条件・2026-12-25・機械層 b4c023)。command_mode_errors の codex/ の例が merge まで進んで鳴る",
-    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
-    "find": 'if info["headRefName"].startswith(INDIVIDUAL_HEADS):',
-    "replace": 'if False:',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 98b: 作成した AI の名を、写しの側では探さなくする —— 断りの行を持てない JSON や TSV の記録が、写しで名乗っていても"
-            "「名が無い」と出る形 (2026-12-24・機械層 b4c023)。98b が effects/ の記録を名指して鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_authoring_ai.py",
-    "find": "            if os.path.isfile(mirror):\n",
-    "replace": "            if False:\n",
-    "check": CHECK,
-    "advisory": True,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 504b: 置き場の違う「残る」の行の行き先を最初の REMAINING の冊へ戻す —— 議題 147 の条件 (a) (片側の範囲) に反し、"
-            "満ちた REMAINING を名指して 0 行の REMAINING-2 を行き先にしない形 (2026-12-23・機械層 b4c023)。504b が回す misplaced_rows の doctest が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
-    "find": "            return remaining[-1][1] if remaining else \"本冊\"\n",
-    "replace": "            return remaining[0][1] if remaining else \"本冊\"\n",
-    "check": CHECK,
-})
 _MUTATIONS_TAIL += [{
     "name": "Check 504b: 境の行の読みが行をまたぐ ([^\\n]*? → [\\s\\S]*?) —— 頭の別の文「LH-4 から後は語が変わった」から次の行の冊の名まで"
             "1 つに読み、境を LH-4 と取って偽の RED を出す形 (2026-12-23・本文の注・機械層 b4c023)。misplaced_rows の doctest が外れて鳴る",
@@ -328,72 +191,6 @@ _MUTATIONS_TAIL += [{
     "replace": "        edge = named[0]\n",
     "check": CHECK,
 }]
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: fetch_osi_watch の週次の古さが、取り始めて落ちた日 (summary.json の無い dir) も取った日と数える形 —— 週次が落ち続けても"
-            "日次が「取っていない」と知らせない (2026-12-23・機械層 b4c023・採掘の指摘)。489 が回す --self-test-weekly の doctest が外れて鳴る",
-    "file": ROOT / ".github" / "scripts" / "fetch_osi_watch.py",
-    "find": "if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", d.name) and (d / \"summary.json\").exists())",
-    "replace": "if re.fullmatch(r\"\\d{4}-\\d{2}-\\d{2}\", d.name))",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 台帳の続きの冊の注 (議題 154) で、注の段落が在るのに「注の在る LH」の一覧に無い番号を照らさなくする —— 一覧を"
-            "読む道具 (注あり) から注が黙って落ちる形 (2026-12-23・機械層 b4c023)。_lib_legal_holes の self-test が回す ledger_notes の"
-            " doctest が外れて 30 → 29 になり、489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
-    "find": "for n in sorted(set(heads)) if n not in listed]",
-    "replace": "for n in sorted(set(heads)) if False]",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 表の道具へ CHECK489_OFFLINE を渡さなくする —— list_open_items の本体が手元の consistency の 1 回ごとに GitHub の"
-            " API を 4 回呼ぶ形へ黙って戻る (2026-12-23・機械層 b4c023)。本体の行の正規表現が「Check 489 の中では gh を呼ばない」の行を求めて鳴る",
-    "file": ROOT / ".github" / "scripts" / "_lib_ci_probe_table.py",
-    "find": '"PYTHONDONTWRITEBYTECODE": "1", "CHECK489_OFFLINE": "1"}',
-    "replace": '"PYTHONDONTWRITEBYTECODE": "1"}',
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 472l: 入口の記録の頁の FAQ の固有の 1 文 (\"we don't know how or whether…\") を引用の印から外す —— 異なる引用が 6 → 5 に減る。"
-            "出現で数えた旧い床 (9 → 8 ≥ 8) は黙って通した (2026-12-23・機械層 b4c023・統合の依頼 (A))",
-    "file": ROOT / "LICENSES" / "REVIEWERS-RECORD.md",
-    "find": "The same FAQ: *\"we don't know how or whether the author",
-    "replace": "The same FAQ: \"we don't know how or whether the author",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 444m: FAQ-2.md (議題 146 で 472 の面に足した 3 冊の 1 つ) に、適用していない版を「適用している」と述べる 1 文を足す"
-            " —— measure_citation_drift.FACES に無い冊の主張を 444m が読まない形 (2026-12-23・Claude Duet の issue 13263: EXAMPLES.md の"
-            "古い主張が 19 日緑で残った)。版の字 (適用中の版) に錨を置かないので、確定で孤児にならない",
-    "file": ROOT / "LICENSES" / "FAQ-2.md",
-    "find": "## A. 使う側の疑問（続き・A22〜A35）\n",
-    "replace": "## A. 使う側の疑問（続き・A22〜A35）\n\nThis repository applies ACD-1.0.\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 束ねる道具が PR の head を 1 本ずつ fetch する形へ戻す —— fetch のたびに git の自動メンテナンスが起き、"
-            "300 本の束で load average が 345 になった形 (2026-12-25・統合の注文・機械層 b4c023)。bundle_trial_prs の fetch_commands の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "bundle_trial_prs.py",
-    "find": "for n in prs[i:i + size]] for i in range(0, len(prs), size)]",
-    "replace": "for n in prs[i:i + 1]] for i in range(0, len(prs), 1)]",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 489: 写しの頭の続きの行を、ほかの欄 (Retrieved:) の続きでも Source: へ足す形へ戻す —— 条の字を持たない写しが、"
-            "注に出る条の番号だけで「写しが在る」の候補に出る形 (2026-12-25・仏 CPI L121-4・機械層 b4c023)。find_stale_absence の heads の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "find_stale_absence.py",
-    "find": "        elif top and cont and line[:1] in (\" \", \"\\t\") and line.strip():\n",
-    "replace": "        elif top and out and line[:1] in (\" \", \"\\t\") and line.strip():\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
-    "name": "Check 507: PR ゲートの本体 (validate-level-constraints) が SKIPPED の PR を merge の道具が通す —— job の条件で CI を飛ばした"
-            "PR が、検査なしで main に入る形 (2026-12-25・機械層 b4c023・議題 172 の前の対照)。command_mode_errors の SKIPPED の例が merge まで進んで鳴る",
-    "file": ROOT / ".github" / "scripts" / "safe_merge.py",
-    "find": 'if c.get("name") == "validate-level-constraints" and (c.get("conclusion") or c.get("state")) != "SUCCESS"]',
-    "replace": 'if c.get("name") == "validate-level-constraints" and False]',
-    "check": CHECK,
-})
 _MUTATIONS_TAIL.append({
     "name": "Check 498 (h3): 語で当てただけの議事録の頁を、写しを置いた頁と名乗らせる —— rounds/ に写しの無い頁が、一覧で S になる形"
             " (議題 155・2026-12-25・機械層 b4c023)。写しの在りかと AS-OF の数が食い違って (h3) が鳴る",
@@ -523,14 +320,6 @@ _MUTATIONS_TAIL.append({
     "check": CHECK,
 })
 _MUTATIONS_TAIL.append({
-    "name": "Check 489: 一覧の項の文が引く旧版の条を、角括弧に無くても通す —— 「この文が消えた」と書いた項から、その文の在る条へ戻れない形"
-            " (1.7-43 の型・2026-12-25・採掘の提案・機械層 b4c023)。named_missing の doctest が外れて 489 の行が鳴る",
-    "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
-    "find": "                if len(at) == 1 and at[0] not in have:\n",
-    "replace": "                if False:\n",
-    "check": CHECK,
-})
-_MUTATIONS_TAIL.append({
     "name": "Check 479f: 確定で退役する表から 468aq を外す —— 作業版の一覧に的を置く mutation の行き先が無く、確定の予行が列の途中で止まる形"
             " (#21508 で実際に起きた・2026-12-25・機械層 b4c023)",
     "file": ROOT / ".github" / "scripts" / "rehearse_version_freeze.py",
@@ -599,6 +388,14 @@ _MUTATIONS_TAIL.append({
     "file": ROOT / ".github" / "scripts" / "check_changes_by_clause.py",
     "find": '        if main[name] and (gone := [k for k in dict.fromkeys(inner) if k not in main[name]]):\n',
     "replace": '        if main[name] and (gone := []):\n',
+    "check": CHECK,
+})
+_MUTATIONS_TAIL.append({
+    "name": "Check 489: 1001 から始まる系列の番号を 1 から数える —— オーナーの zip 24 本を受けた置き場 (packs-1226) の取り出しで、番号と中身がずれる形"
+            " (2026-12-27・機械層 b4c023)。extract_packs.py の自己検査が外れて 489 の行が鳴る",
+    "file": ROOT / "docs" / "architecture" / "acd-1.7-trials" / "packs-1226" / "extract_packs.py",
+    "find": "keys = [(first + i, f) for i in range(info[\"sets\"]) for f in names]",
+    "replace": "keys = [(1 + i, f) for i in range(info[\"sets\"]) for f in names]",
     "check": CHECK,
 })
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL

@@ -114,6 +114,8 @@ def tools489(draft_version: str) -> tuple:
          r"\A(?:[A-Z0-9-]+ [\d,]+ 組・[\d,]+ file 元の zip と同じ\s*){3,}\Z"),
         (["../../docs/architecture/acd-1.7-trials/packs-1225-2/extract_packs.py", "--self-test"],
          r"\A(?:[A-Z0-9-]+ [\d,]+ 組・[\d,]+ file 元の zip と同じ\s*){13,}\Z"),
+        (["../../docs/architecture/acd-1.7-trials/packs-1226/extract_packs.py", "--self-test"],
+         r"\A(?:[A-Z0-9-]+ [\d,]+ 組・[\d,]+ file 元の zip と同じ\s*){24,}\Z"),
         (["list_landed_prs.py", "--self-test"], r"list-landed-prs self-test: 4 passed / 4"),
         (["index_received_items.py", "--self-test"], r"index-received-items self-test: 25 passed / 25"),
         (["_lib_freeze_history.py", "--self-test"], r"freeze-history self-test: 8 passed / 8"),
