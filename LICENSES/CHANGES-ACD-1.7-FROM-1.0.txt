@@ -218,10 +218,10 @@ ACD-1.7 -- DIFFERENCES FROM ACD-1.0 (DRAFT). Not part of the Dedication.
       each case only where an act that Section 2.3 describes would infringe it
       as that Section states (Section 5.6 can be read to leave out, as to the
       Dedicator's other material, a claim that the Dedicator may enforce but
-      has never owned or controlled), and protects anyone who obtains, directly
-      or indirectly, a thing made by such an act, in respect of that thing.
-      Paragraph (d) is new: the Dedicator promises not to assert, or to help
-      someone else assert, any other claim that treats a permitted use as
+      that is not a Patent Claim (item 9)), and protects anyone who obtains,
+      directly or indirectly, a thing made by such an act, in respect of that
+      thing. Paragraph (d) is new: the Dedicator promises not to assert, or to
+      help someone else assert, any other claim that treats a permitted use as
       wrongful, or as without legal basis, by reason of its being such a use or
       of what the Work contains, including claims of privacy, publicity, or
       personality; it reaches only a claim that the Dedicator holds or
