@@ -230,7 +230,7 @@ analysis in this directory, much of which was written against 1.0; this page cit
 
 ## Status
 
-**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-25 01:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two topics: a file-level copyleft question and comments on the Apertus LLM acceptable use policy; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
+**ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-25 01:01 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
 discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`
 or to SPDX, whose October 2026 guidelines do not count use
 [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56): only the steward's
@@ -266,7 +266,7 @@ AI-written; review alone does not resolve B14. It permits help with comprehensio
 The text is **frozen** while this is open. `LICENSES/FROZEN.md` exists to say so, and
 **Check 453 in CI pins the SHA-256 of nineteen files** (`FREEZE-DATA` in `FROZEN.md`:
 each frozen text and descriptor, the SPDX XML of 1.0, 1.4, 1.5 and 1.6, and the appendix that keeps the last ACD-1.6 draft's header), none of them
-submitted for approval — so that an accidental edit fails the build rather than
+submitted for approval (ACD-1.6 is the one this repository applies) — so that an accidental edit fails the build rather than
 silently changing the text you are reading. If you find a defect in the text, it will be **reported, not quietly
 patched** — changing the wording underneath a live discussion would make your review of it
 meaningless.
@@ -350,7 +350,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 | The licence itself | [`ACD-1.4.txt`](ACD-1.4.txt) | 701 lines, 16 sections. Plain ASCII, no placeholders in the clauses (one in §16.1's notice template). The text posted to the list is [`ACD-1.0.txt`](ACD-1.0.txt) (597 lines); [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) shows the changes |
 | **What was actually sent** | [`rounds/2026-08-26-license-discuss-sent.txt`](rounds/2026-08-26-license-discuss-sent.txt) | The `license-discuss` post of 2026-08-26, verbatim from the public archive. 5,778 words |
 | The packet prepared for `license-review` | [`ACD-1.0.submission.md`](ACD-1.0.submission.md) | English, **not yet sent anywhere**. Gap statement, comparison, OSD conformance, disclosures, and what is deliberately absent |
-| **Looking for a specific answer** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) | 485 worked entries, indexed by the question rather than the filename |
+| **Looking for a specific answer** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) | 489 worked entries, indexed by the question rather than the filename |
 | **The case against** | [`ACD-1.0.against.md`](ACD-1.0.against.md) | **The complete record, and the largest document here — about twenty times the length of the licence.** All 362 adverse facts, written by us. Some have no answer, #1 and #2 first among them |
 | **Which facts have gone stale** | [`AS-OF.md`](AS-OF.md) | Dated checks of external claims. Match the specific assertion to its entry and source before relying on the recorded date. An unlisted assertion has no verification date established by this register |
 | **What we would ask a lawyer** | [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) | ACD has had no legal review. Ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
