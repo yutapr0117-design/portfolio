@@ -91,6 +91,45 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 
 **なぜこう答えるか**（2026-12-26 に書き直した・issue 21565）: 旧い答えは「長く残る危険が開いたままになる」という理由を *"Section 12.4 says exactly that as its reason"* と条文に帰していた。その文は 1.0 の §12.4 に在り、**出す版 1.4 の §12.4 には無い** —— 審査者が条文を引けば、答えの方が外れる。理由は我々の説明として書き、条文の語とは分けた。*"Its reliable effect is notice and construction"* も、確かめた根拠が無いので外した。**根拠**: 60 条は [写し](rounds/2026-11-16-minpo-chosakukenho-e-gov-api-snapshot.txt)、フランスの相続の語は [L121-1 の写し](rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt) の *"transmissible à cause de mort"*。**逆側**: 「受け継いだ人」と「法が直に権利を与えた人」の線は国ごとに引き方が違い、遺族が両方に当たることもある。どちらに当たるかを決めないと、この答えは使えない。
 
+**Q. 自分の声や写真、日記を ACD-1.4 で出した人が亡くなった後、遺族は、その利用や、それで学習したモデルの利用を止められるか。（2026-12-27 追加・issue 21664）**
+
+> **English (ACD-1.4):**
+>
+> **In some countries, perhaps yes, and the licence does not claim otherwise.** The copyright, database
+> and patent licences do not end when the Dedicator dies. The open part is the law on a person's name,
+> voice and likeness.
+>
+> While alive, the Dedicator is held by a promise. Section 5.2(d) covers "a right of privacy, publicity,
+> or personality held by the Dedicator", and says that it is "a covenant about the Dedicator's own conduct
+> and not a grant". After the death, two groups need different answers.
+>
+> 1. *Those who take the Dedicator's own right.* Section 5.3 extends the promise to the persons Section 2.8
+>    names, heirs included, "to the fullest extent the law permits". California, for example, calls the
+>    rights in a dead person's voice and likeness "property rights, freely transferable or descendible"
+>    (Civil Code 3344.1(b)). They need a voice or likeness with commercial value at, or because of, the
+>    death. They belong to the persons the Dedicator transferred them to, and otherwise to the family, and they
+>    also cover some digital replicas. Whether a
+>    right that the statute gives "after the death" is one taken from the Dedicator is not settled.
+> 2. *Those whose say comes from the statute itself.* In Germany, distributing or publicly
+>    showing a person's picture needs the consent of the relatives for ten years after that person's death (KunstUrhG, section 22, third
+>    sentence). Nothing in ACD-1.4 gives that consent. Section 5.2(d) says that "rights of this kind held by any
+>    other person are untouched", and Section 11.4 grants no permission "under any right held by a person
+>    other than the Dedicator".
+>
+> An heir could be told that Section 5.1's second sentence, which Section 5.3 also extends to heirs, covers
+> "any claim or cause of action", the heir's own included. We do not rely on that reading, because Section 5.2(d)
+> speaks to this kind of right directly. Section 12.4 does not help either: it names those who enforce Moral
+> Rights, which are the rights of an author and not of the person pictured.
+>
+> **So treat ACD-1.4 as a licence for the material, and not as a release from the person in it.** Someone who
+> publishes their own voice, picture or diary, and wants it used after their death, should also leave a
+> written consent and speak to the family. For source code the question hardly arises. A licence that says
+> nothing about these rights leaves the same question open.
+
+**なぜこう答えるか**: §12.4 の問いは人格権（著作者の権利）だけを扱い、写っている人・話している人の権利の死後には、どの冊も答えていなかった。前文が「学習されるための著作物」と言い、§1.3 が音声や映像まで Work に入れるので、音声の素材を持つ審査者は先にここを訊きうる。**法の字**: 独 KunstUrhG 22 条 3 文 *"Nach dem Tode des Abgebildeten bedarf es bis zum Ablaufe von 10 Jahren der Einwilligung der Angehörigen des Abgebildeten."*（4 文が Angehörige を配偶者・パートナーと子、どちらも無ければ親と定める・[gesetze-im-internet.de](https://www.gesetze-im-internet.de/kunsturhg/__22.html)）。加州民法 3344.1 条 (a)(2)・(b)〜(d)（[FindLaw の掲載・2026-01-01 時点と表示](https://codes.findlaw.com/ca/civil-code/civ-sect-3344-1/)）。どちらも 2026-12-27 に、要約の道具を通して読んだ。byte の写しは置いていない。依る前に公式の本文を読む。**次に出す候補の 1.7 草案では、届かないことが語から読める**: 草案の §2.5(d) は *"a claim that the Dedicator holds or controls, or that another person holds through the Dedicator"* に限り、草案の §7.2(a) は相続人を *"as to what they acquire from the Dedicator"* だけで縛る。1.4 の §5.1 の広い読みに頼っていた受け手には、狭くなる。
+
+**逆側**: 審査者は、受け手に別の同意が要るなら OSD 7（追加のライセンスを要しない）に触れると言いうる。同意を求めるのは人についての法で、このライセンスの条件ではない、が答えだが、学習用の素材を名指して売り込む文書が黙っていれば弱く見える。独の 22 条は肖像の条で、声と日記は別の法（一般的人格権）の問いになり、確かめていない。生前の同意が死後も続くか、日本の扱い、加州の (a)(2) の例外も読んでいない。法律家は見ていない。
+
 **Q. AI 生成物の法的地位が定まっていないのに、それを前提にしたライセンスを作るのは時期尚早ではないか。存在しない権利をライセンスすると、偽の IP 規範を作ることにならないか。**
 
 > **English:**
@@ -420,7 +459,7 @@ Dedicator だけに掛かるわけではない。両方を開示し、受領者�
 > national laws that carry it out.
 
 **なぜこう答えるか**: 「法の許す限り」と書いてあるから大丈夫、で止めると、この法の下で許される限度が被害者に対しては 0 だという帰結を言わないことになる。先に 0 だと言い、次に誰が負うかを言う。多くの読み手（部品として組み込む会社の法務）が知りたいのは後者で、前文 15 が答えを持つ。
-**根拠**: 指令の片は [写し](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt)（第 15 条は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L47)、前文 15 は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L68)、第 12 条 2 項 (b) は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L43)）。適用の日は、第 2 条 1 項の元の字が *"after 9 December 2026"* で、2026-05-07 の訂正文が *"after 8 December 2026"* に替えた（訂正文は別の AI が読んだもので、我々は読んでいない・[2026-11-30 の写し](rounds/2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt)）。
+**根拠**: 指令の片は [写し](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt)（第 15 条は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L47)、第 15 条と第 2 条 2 項の片は、別の日に取った [2026-11-16 の写し](rounds/2026-11-16-eu-product-liability-and-digital-content-foss-snapshot.txt)とも合う。前文 15 と第 12 条の片を持つ写しは 1 つだけで、2026-12-27 に取り直そうとしたが、EUR-Lex の頁は本文を返さなかった。前文 15 は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L68)、第 12 条 2 項 (b) は [ここ](rounds/2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt#L43)）。適用の日は、第 2 条 1 項の元の字が *"after 9 December 2026"* で、2026-05-07 の訂正文が *"after 8 December 2026"* に替えた（訂正文は別の AI が読んだもので、我々は読んでいない・[2026-11-30 の写し](rounds/2026-11-30-eu-de-foss-scope-and-transition-snapshot.txt)）。
 **逆側**: (1) 3 つの弱い所を自分から並べるので、§14 は前より弱く見える。(2) 2 は設計から来る費用である。受け入れを求めない形（§2.3）と、脇に義務を置かない約束（§5.2(b)）が、小さな会社が法の用意した守りを取りにくくしている。署名を取る形のライセンスなら、この費用は小さい。(3) 指令は加盟国の法を通して働く。国内の文は 1 つも読んでいない（ドイツの法は 2026-10-22 付けで BGBl. 2026 I Nr. 321 と、[弁護士の解説](https://www.anwalt.de/rechtstipps/neues-produkthaftungsgesetz-was-ab-dem-9-dezember-2026-gilt-289684.html)が書く）。(4) 前文は条ではなく、裁判所を縛る字ではない。(5) 指令の外の責任（各国の不法行為の法など）は、ここでは答えていない。
 **合否**: (1) 「被害者に対しては何も制限しない」を先に言っているか。(2) 「無償なら外れる」と書いていないか。(3) 国内の法を読んだように書いていないか。(4) 出す版を替える日に、条番号（§2.3・§5.2(b)・§13.1・§14.1・§14.2）を当て直したか —— 1.7 草案では 8.1・8.2 と 5.1。
 
