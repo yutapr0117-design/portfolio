@@ -1,7 +1,7 @@
 ---
 file: LICENSES/CHANGES-ACD-1.7-FROM-1.0.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-27
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.6-CHANGELIST-FROM-1.0.md
 ---
 
@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.6-CHANGELIST-FROM-1.0.md
 
 ## Change impact
 
-1.7 の条の字を動かしたら、同じ PR でこの冊の項も直す。
+1.7 の条の字を動かしたら、同じ PR でこの冊の項も直す。1.4 からの一覧（`CHANGES-ACD-1.7.txt`）の項を直したときも、1.0 の同じ所の字に当て、同じ誤りがこの冊に在れば直す —— 2026-12-27 に、門の固定の直前の直し 12 項のうち 9 項の誤りがこの冊に残っていた。
 
 ## Audience-specific notes
 
