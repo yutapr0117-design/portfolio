@@ -746,3 +746,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | OSI の blog と法案の要約 2 つ | 観測（審議中の法案 H.R. 11301・TRACE Act: OSI の反対の記事の短い逐語の片と、要約 2 つの注。法案の本文は読めていない） | `2026-12-27-us-hr-11301-trace-act-osi-blog-registration-snapshot.txt` |
 | 2026-12-27 | EU 指令 | 観測（EU の製造物責任指令 2024/2853 の第 2・4(7)・6・12・15 条と前文 13〜15・54・WebFetch の逐語の片で、バイト単位の写しではない・第 12 条と第 15 条は EUR-Lex ではなく streamlex.eu） | `2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt` |
 | 2026-12-27 | 米国法典 | 観測（米国政府の作品と著作権 17 U.S.C. §105・国外の保護についての下院の報告書・偽の著作権表示 §506(c)・連邦の発明の許諾と計画 35 U.S.C. §209(f)・Cornell LII・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-27-us-government-works-105-506c-209f-snapshot.txt` |
+| 2026-12-27 | ドイツ法 | **観測（肖像の死後 10 年の遺族の同意・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-de-kunsturhg-22-snapshot-relatives-snapshot.txt` |
