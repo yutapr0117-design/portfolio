@@ -41,7 +41,7 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 2. **It puts no condition on the recipient** in respect of the Work, other than in the recipient's capacity as a Dedicator (§10.1).
 3. **It gives the licensor no way to end the patent licence under its own terms**, including when the recipient sues (§8.2).
 
-**Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135).
+**Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135). And if the seller passes on the model but no copy of any part of the code, that sale does not trigger the notice conditions of BlueOak-1.0.0 or UPL-1.0. What then differs from those two is the reach of the patent grant (for BlueOak, whether selling or using the model is something done *"with this software"*; for UPL, whether the model is listed in `lrgrwrks.txt`, and that the grant is made to a *"person obtaining a copy"*, which such a buyer is not), and BlueOak's requirement to agree to its rules.
 
 **How it was checked.** The grant clauses of 149 texts were read: the 141 that SPDX marks as OSI-approved, and eight that are only on OSI's own page.
 
@@ -428,7 +428,11 @@ for every future work. The difference is the need for that designation; Section 
 own scope for Computational Use results. Neither text grants patents beyond its stated limits.
 (iii) **The remaining difference on every row is the condition.**
 ACD-1.0 has none (4.3, 10.1), and that is the whole of the case against these three — not the
-patent grant, which they already have. **A reviewer who thinks a single notice condition is not
+patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
+software: UPL-1.0's to *"all copies or substantial portions of the Software"*, BlueOak's to *"a copy of any part of this software"*
+passed on, BSD-2-Clause-Patent's to redistributions in source or binary form. Whoever passes on only a model that contains no such
+copy may owe no notice for that delivery. What is then left is BlueOak's requirement to agree to its rules, and how far each patent
+grant reaches (the table, (i) and (ii)). Whether a given model contains such a copy is a separate question. **A reviewer who thinks a single notice condition is not
 a burden worth a new licence has answered the question against us, and that is a fair answer**
 (see [`ACD-1.0.board-decisions.md`](ACD-1.0.board-decisions.md) on *"duplicative"*, and #84 on fungibility).
 

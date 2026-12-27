@@ -86,7 +86,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > the 141 that SPDX marks as OSI-approved and eight more that are listed only on OSI's
 > page. Three impose no condition on the licensee (0BSD, MIT-0 and the Unlicense), and
 > none of the three uses the word "patent". Seven extend a patent grant beyond the
-> work itself, and all seven carry a condition. Five of the eight were read through a
+> work itself (four) or keep it to the work with looser limits (three), and all seven
+> carry a condition. Five of the eight were read through a
 > tool, not as files. A different reading of a comparator could change the conclusion.
 >
 > **What I do not claim.** That existing licences forbid training. "Deal in the Software
