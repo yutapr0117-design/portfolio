@@ -1,0 +1,70 @@
+Source: https://www.springlex.eu/en/packages/cra/cra-regulation/article-3/
+        https://www.springlex.eu/en/packages/cra/cra-regulation/article-24/
+        https://www.springlex.eu/en/packages/cra/cra-regulation/recitals/
+        https://cvdportal.com/cra-guidance/examples/when-open-source-falls-under-the-cra
+Law: Regulation (EU) 2024/2847 (Cyber Resilience Act) and the Commission's guidance on it (C/2026/6013)
+Articles: Article 3(13), Article 3(14), Article 3(22), Article 24, recital 18, recital 34, Example 20, Example 25, Example 29, Example 34 (10 sections below; 32 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-27 11:27:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8f403af2e26345d92b5f01ed8d583fead1f7b36f23c9f8fab57a3987e08799bb (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 5.2, 13.3, 14.1, 16.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Regulation (EU) 2024/2847 Article 3(13) (manufacturer) =====
+"a natural or legal person who develops or manufactures products with digital elements"
+"or has products with digital elements designed, developed or manufactured,"
+"and markets them under its name or trademark"
+"whether for payment, monetisation or free of charge"
+
+===== Regulation (EU) 2024/2847 Article 3(14) (open-source software steward) =====
+"a legal person, other than a manufacturer,"
+"that has the purpose or objective of systematically providing support on a sustained basis"
+"for the development of specific products with digital elements,"
+"qualifying as free and open-source software and intended for commercial activities,"
+"and that ensures the viability of those products"
+
+===== Regulation (EU) 2024/2847 Article 3(22) (making available on the market) =====
+"the supply of a product with digital elements for distribution or use on the Union market"
+"in the course of a commercial activity,"
+"whether in return for payment or free of charge"
+
+===== Regulation (EU) 2024/2847 Article 24 (obligations of open-source software stewards) =====
+"Open-source software stewards shall put in place and document in a verifiable manner a cybersecurity policy"
+"to the extent that they are involved in the development of the products with digital elements"
+(Note) The second passage is from paragraph 3, on reporting. The tool gave the rest of the Article only in paraphrase: paragraph 2 asks for cooperation with market surveillance authorities on request.
+
+===== Regulation (EU) 2024/2847 recital 18 (free and open-source software) =====
+"This Regulation does not apply to natural or legal persons who contribute with source code"
+"to products with digital elements qualifying as free and open-source software that are not under their responsibility."
+"the provision of products with digital elements qualifying as free and open-source software"
+"that are not monetised by their manufacturers should not be considered to be a commercial activity."
+(Note) Lines one and two are one sentence. Lines three and four are consecutive.
+
+===== Regulation (EU) 2024/2847 recital 34 (due diligence) =====
+"exercise due diligence with regard to those components, including free and open-source software components"
+"that have not been made available on the market."
+(Note) Consecutive. The subject of the sentence is manufacturers integrating components sourced from third parties.
+
+===== Commission guidance Example 20 (point 61) =====
+"A natural or legal person publishes a FOSS tool in a public online repository, allowing anyone to download,"
+"Access to the software, its source code and its updates is not conditional on making a donation."
+"and is not considered to be placed on the market within the meaning of the CRA."
+
+===== Commission guidance Example 25 (point 68) =====
+"A legal person publishes a FOSS library for building user interfaces."
+"It does not monetise the supply of that library, but integrates it into one of its products with digital elements"
+"The legal person that publishes it is its steward."
+
+===== Commission guidance Example 29 (point 89) =====
+"It also publishes that FOSS separately under its own name or trademark and actively maintains it."
+"However, it does not charge for its use or monetise in other ways."
+"Company A is not its manufacturer, but is its steward."
+
+===== Commission guidance Example 34 (point 89) =====
+"An individual developer publishes a FOSS library on a public package repository for a given programming language"
+"The individual developer and the package repository do not have any obligations under the CRA."
+"The manufacturer that integrates the library needs to exercise due diligence in accordance with Article 13(5)."
+(Note) The four examples were read on a page of CVD Portal (cvdportal.com), a commercial site, which attributes them to "Commission guidance C(2026) 5252 final". Two other sites say that this guidance was published in the Official Journal on 17 November 2026 as C/2026/6013, and one of them calls it non-binding. The Official Journal page returned no text to the tool, so the examples have not been compared with the official text.
