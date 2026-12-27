@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-12.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-28
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-11.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -233,7 +233,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 この節は、強制できない文が承認を止めることも、止めないことも establish しない。分かるのは、決める側の言明が上の形に収まることと、強制できないと言われて承認された 2 つが、問われた文を残したことである。
 
-**反映**: なし（本文: 1.4 の §4.4 と 1.6 草案の §2.7 が既に許諾を献呈から独立させ、§8 は法の許す限りに置き、§4.1 は条件を課さない。ドシエ: Behlendorf 氏 2000 年と Chestek 氏 2022 年の言明を `ACD-1.0.reviewer-positions.md` や objection-map に足すかは、ドシエの判断で、便で送る。逆側 1 は束 L の L4 が持つ）。
+**反映**: なし（本文: 1.4 の §4.4 と 1.6 草案の §2.7 が既に許諾を献呈から独立させ、§8 は法の許す限りに置き、§4.1 は条件を課さない。ドシエ: Behlendorf 氏 2000 年と Chestek 氏 2022 年の言明を `ACD-1.0.reviewer-positions.md` や objection-map に足すかは、ドシエの判断で、便で送る。逆側 1 は束 L の L4 が持つ）。**2026-12-28（issue 21740）**: 4 つの言明を、想定問答 `ACD-1.0.review-responses-boilerplate.md` Q30 の続きの英語の答えと `ACD-1.0.reviewer-positions.md` の表に足した。逆側 1 の弱い所（人格権と OSD 3）は、答えの中で先に認めた。
 
 ## 1.582 決める側が「広すぎる・行き過ぎ」と言ったのは、使う側に課す義務・相互の義務の及ぶ範囲・特許の終了の引き金で、許諾の広さではなかった（35 通）。承認された RPSL と CeCILL 2.1 は問われた文を残し、ModelGo は終了の引き金を狭めた。1.6 草案は使う側に義務を課さず、終了の条を持たない（2026-12-23）
 
