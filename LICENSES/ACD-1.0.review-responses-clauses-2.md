@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -603,7 +603,7 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 
 #### §1.1 / §2.2 / §16.2 —— 条件は全部この本文の中に在るのか。外の文書が後から条件を変えることは無いか（2026-12-26 追加・issue 21660）
 
-**問いの出所**: ACD に向けて問われた記録は無い。ほかの提出では 3 回問われている。Carlo Piana 氏が 2018 年に SSPL で、Pamela Chestek 氏（当時の委員長・*"in my personal capacity"*）が 2025 年に ModelGo Zero License 2.0 の書き足せる附属書で、Roland Turner 氏（参加者）が 2026-12-03 に Apertus の利用方針で問題にした。審査の基準 8 も [*"The text must be the complete license"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) と書く。
+**問いの出所**: ACD に向けて問われた記録は無い。ほかの提出では 3 回問われている。Carlo Piana 氏が 2018 年に SSPL で、Pamela Chestek 氏（当時の委員長・*"in my personal capacity"*）が 2025 年に ModelGo Zero License 2.0 の書き足せる附属書で、Roland Turner 氏（参加者）が 2026-12-03 に Apertus の利用方針で問題にした（`ACD-1.0.review-readings-9.md` §1.538）。審査の基準 8 も [*"The text must be the complete license"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) と書く。
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
 >

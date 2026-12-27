@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B6.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-15
+last-updated: 2026-12-28
 reachable-via: ACD-OSI-BOTTLENECKS.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical・切り出し元)
 ---
@@ -110,6 +110,8 @@ B6 の行（日本語の索引の表と、審査者向けの英語の索引）�
 **2026-11-16 に足した（6 つ目）—— 派生に別の名を求めることは「自由」と両立する、と当時の理事が書いた（`review-readings-3.md` §1.312）。** Brian Behlendorf 氏 2001-03-20 *"I don't see asking someone to choose a different name for a derivative work as not qualifying as "free" as the FSF defines it."* §16.4（改変した本文は別の名で）を支える。**逆側**: Apache の製品名の条件について書いたもので、ライセンスの本文の名前の条ではない。
 
 **2026-11-16 に足した（7 つ目）—— 略称の衝突は、承認の投票の前に直すべき点として挙げられたことがある。ドシエはこの点検をしていなかった（portfolio-2f が見つけ、30 が当てた）。** Josh Berkus 氏 2020-12-27（`license-review`・OIN License）は、略称「OIN」がオープンソースの分野の Open Invention Network と重なることを [*"seems like a pretty clear trademark infringement in my non-lawyer eyes"*](rounds/2020-12-license-review-oin-berkus-acronym-observed.txt#L20-L21) とし、*"even were it otherwise acceptable I'd request a change of license acronym before voting to approve it."* と書いた。ただし、略称の変更はこの求めに応じたものではない。提出者は約 13 時間前（2020-12-27 11:19 −0500・公開アーカイブの `license-review` 2020-December）に、別の参加者への返信で、略称を OIN から OPNL へ変えたと書いていた。SPDX の側も混同を避けて提案の識別子を変えており、Berkus 氏の通の約 8 分後の Brasseur 氏の通は、それを *"Earlier today"* のことと書く（B11 の段）。**ACD について**: 上の段の「識別子は空いている」は SPDX の識別子（ACD-1.x）の話で、略称「ACD」が他の組織や製品と重なるかは確かめていなかった。ソフトウェアの会社 ACD Systems International Inc.（ACDSee）が実在する（2f が会社の頁で確かめた・2026-11-16）。オープンソースのライセンスや特許の分野で「ACD」を名乗る組織は、ドシエの記録の範囲では見つかっていない。**商標の登録の有無と範囲は確かめていない**（開いた項目）。**逆側**: 先例の引き金は同じ分野でのはっきりした衝突で、Berkus 氏は法律家でない目と断っている。分野の違う会社名との重なりが同じ扱いを受けるかは分からない。略称を変える費用は大きい（識別子・通知・文書の全面）。
+
+**2026-12-28 に運んだ（8 つ目）—— 名は、提出が真面目に読まれるかに効いた（`review-readings-5.md` §1.406）。** Bruce Perens 氏 2009-03-14（`license-review`・Serious Open Source License）は、弁護士の審査を求めた同じ通で、提出者の名乗りについて [*"Nothing associated with "wtf" is likely to be consdiered serious."*](rounds/2009-03-license-review-perens-serious-licence-legal-review-observed.txt#L23-L24) と書いた。ACD の名と短縮形は、この型の軽さを持たない。**逆側**: 言われたのは提出者の名（*wtfpl.user*）で、ライセンスの名ではない。そして同氏が先に求めたのは名でなく弁護士の審査で（B1）、ACD は名の側だけを満たす。真面目に読める名は、承認の理由には数えられない。
 
 **2026-12-23 に足した —— 1.4 の条番号を 1.6 草案の条番号へ当て直す（Claude Duet・Issue 11765）。** 上の段は 1.4（と 1.0）の条番号で書かれている。出す版（1.7 か 1.8）の基になる 1.6 草案では、§3（献呈）→ §2.1、§4.1（許諾）→ §2.2・§2.4（1.5 → 1.6 で受け取る物の列が §1.13 の定義へ移った）、§4.4（許諾の独立）→ §2.7、§11.1（商標の権利を与えない）→ §6.2（他節を減らさない線は §6.5、本文の規律と Work の区別は §10.7）、§16.3（誰でも適用できる）→ §10.3、§16.4（名前と識別子の保護）→ §10.5・§10.7（作品でなく文書としての本文の条であることは §10.7）、§16.5（Steward）→ §10.6、§16.6（文書としての本文の条）→ §10.7（`CLAUSE-MAP-1.4-1.5.tsv` と `CLAUSE-MAP-1.5-1.6.tsv` の対応と、1.6 草案の現物で確かめた）。判断（改名しない・2026-10-24）は動かさない。
 

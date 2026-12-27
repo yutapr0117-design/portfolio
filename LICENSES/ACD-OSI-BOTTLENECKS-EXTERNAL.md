@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-23
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
 
@@ -528,6 +528,8 @@ obvious faults that a legal professional would know to avoid."*
 ### 2026-12-22 —— B2 に足した材料（§1.563・§1.567・§1.569・register の行から移した）
 
 **2026-12-22（`review-readings-10.md` §1.567・採掘・両側）**: 同じ人の 3 つの文の組（Richard Fontana 氏・1 人の参加者の文・署名は Red Hat・2020-02 の時点の OSI の役は確かめていない）。CAL の懸念の理由に [*"where the only foreseeable user is Holochain itself."*](rounds/2019-04-license-review-cal-approval-observed-46of61.txt#L619-L619) を挙げ（2020-01-01）、2020-02-07 には残る懸念は却下や議論の長期化を勧めるほど十分には今の本文に根拠を持たないとして *"Pass"* と答え、同じ通で [*"If this license is approved, I would not recommend that anyone use it."*](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L42-L43) と書いた。CAL は承認された。**有利の側**: 見える利用者が 1 つでも、それを理由に止めなかった。**逆側**: 止めないことと使うことを勧めることを、同じ人が分けた。採用 1 件の ACD には「承認されても誰も使わない」「承認の益が無い」と読まれる材料にもなる。1 人の文で、委員会の物差しではない。 **2026-12-22（`review-readings-11.md` §1.569 項 5・採掘・両側）**: Bradley M. Kuhn 氏は 2020-01-02（`license-review`・2020 年の役は確かめていない・言い換え）、新しいコピーレフトの考えは正式にする前に何年も実地で試すのがよいと書いた（AGPLv1 は公認されないまま使われ、copyleft-next は使われているが出されていない）。**不利の側**: ACD の新しい点（受け手に条件を課さないまま、作品を越えて特許を許諾すること・B10）は、1 つのリポジトリでしか使われていない。**逆側**: 同じ時期に OSI の VP の署名を持つ Simmons 氏は、健全な草案ができたら出すよう勧めた（`review-readings-10.md` §1.563）。Kuhn 氏の文はコピーレフトの新しい考えについてのもので、条件を課さない献呈には直には当たらない。
+
+**2026-12-28 に運んだ（`review-readings-4.md` §1.355・両側・決める側と確かめられていない参加者 1 人の文）**: Ian Lance Taylor 氏 2005-09-01（`license-discuss`）は、承認は OSD への適合だけでなく共同体の益も見るべきだと書いた通で、採用を運ぶのはソフトウェアの側だと述べた（際立たないソフトウェアが見慣れないライセンスに付いていれば取り残される、という趣旨。この回は原文に届かなかったので、語は §1.355 の引用で見る）。**不利の側**: ACD を使う作品は Steward 自身の 1 件で、作品の力で広まる道は示せていない。「採用が無い」は、待てば埋まる不足ではないかもしれない。**有利の側**: 同じ通は、目立つソフトウェアに付いていなくても、新しい機能を理由に選ばれることは原理的にありうる、とも書いた。**その逆側**: 同氏が実際に起こりうる例として挙げたのは AFL と OSL の 2 本だけで、選ばれた数を測った文ではない。ACD がこの側に立てるのは、機能（1.4 の §8.4 と §6）を要る人が外に現れたときで、いまその記録は無い。
 
 ## B4 —— §3 献呈と §4 許諾の並存。class 12 候補として検証し、否定した
 
