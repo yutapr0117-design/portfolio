@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -448,17 +448,15 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 
 ### Q32b. 提出に際して求められる実務的な要件を満たしているか（他の提出で実際に問われたもの）
 
-2026 年の license-review で、ある提出者が満たすよう求められた項目がある。ACD-1.0 がそれぞれについてどうなのかを、満たしていないものを先に書く。ただし、個別の問いと、[OSI の現行の提出要件](https://opensource.org/licenses/review-process)は分ける（公開規則の文は `rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。新規ライセンスの提出は、legacy の提出情報に gap・最近似との比較・法的レビューの説明を加える形であり、legacy の採用年数や件数を新規ライセンスに移すものではない。
+> **English (ACD-1.4; reference material, the owner answers in their own words):** **In the form in which they were asked of other submissions, three are not met: ACD-1.4 has no project that uses it now, no SPDX identifier, and no support from anyone outside.** OSI's [process page](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28) asks for the first as information (*"Identify what projects are already using the license."*), for an identifier *"If any exist"*, and names approval by Debian, the FSF or the Fedora Project as an example of helpful information. It sets no minimum number of users for a new licence. That does not make the three facts light: a reviewer may weigh each of them.
+>
+> - **Projects that use it: none now.** The steward's own repository applied ACD-1.4 from 2026-11-23 to 2026-12-04 and has applied later versions since, ACD-1.6 since 2026-12-25. We know of no independent project that applies any version. In September 2025 the License Committee deferred its recommendation on another licence [*"because it is a close variant of an existing license, and"*](rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt#L25) [*"there have been no demonstrated uses or planned uses of the license."*](rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt#L26) The second half of that fits ACD-1.4 as it stands. Whether the first half does is the question about the gap. The Committee said that one project using the licence, or expressing an interest in using it, would lift the hold; we have neither to show.
+> - **If nobody uses it, who would?** Pamela Chestek put that to a submitter in October 2025: [*"If not, who is your intended user?"*](rounds/2025-10-license-review-osn-chestek-unnecessary-circular-redundant-observed.txt#L26) The answer for ACD is in [`submission-reference.md`](ACD-1.0.submission-reference.md) §4b. It shows that others *could* use the text without editing it. It does not show that anyone will.
+> - **SPDX identifier: none, and none has been asked for.** SPDX looks for [*"actual, substantial use"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L54) and says that use [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56) is not that. Until the licence is listed, the form to write is `LicenseRef-ACD-1.4`. A rule request was sent to ScanCode for ACD-1.0 in October 2026, and none for 1.4.
+> - **Support from outside: none.** We know of no distribution, foundation or company that has reviewed or endorsed it, and the steward is one person ([`against.md`](ACD-1.0.against.md) #10).
+> - **What the page does require of a new licence** is the gap, the nearest approved licences, and any legal review. The first two are in [`submission-reference.md`](ACD-1.0.submission-reference.md) §§1 and 2. The third is: none, and no lawyer drafted it. Having written the first two down does not mean that the gap is enough; that is for the reviewers.
 
-| 項目 | 公開規則での位置づけと、本件の状態 |
-|---|---|
-| **既にそれを使っているプロジェクト** | 使用するプロジェクトを示すことは必要。出す版は 1.4 で、**1.4 を使うプロジェクトは、いまは 0 件**（このリポジトリは 2026-11-23〜12-04 に使い、その後は 1.5 に替えた）と示せる。新規ライセンスについて最低件数を定める要件ではないが、採用実績の薄さは残る（`against.md` #4・B2） |
-| **SPDX 等の識別子** | 存在する場合に示す項目（*if any exist*）。**SPDX 未登録**はそのまま開示するが、未登録だけで OSI の提出要件を満たさないとは言えない。SPDX 側の収録基準は別で、Q32c-2 に現在の読みがある |
-| **外部からの承認・支持** | 他団体の承認は、役立つ追加情報の例として挙げられている。**本件には無く、institutional steward も無い**（`against.md` #10）。これは信用や採用の弱点であって、公開規則が必須とする endorsement の欠落ではない |
-| **gap・最近似との比較・法的レビューの説明** | 新規ライセンスの提出に必要。`submission-reference.md` §1 / §2 / §5 に材料があり、法的レビューは **無い**と説明する。その説明を用意したことは、gap の十分性や法的健全性が認められたことを意味しない |
-| **義務が受領者を拘束する仕組みの説明** | 個別の審査で論点になりうる。ACD は受領者の利用に条件を課さないが、Dedicator の約束が法の下で効くかは別に残る。「受領者への義務が無い」だけで法的な仕組み全体の説明が不要になるわけではない（`QUESTIONS-FOR-COUNSEL.md`） |
-
-**他の提出で求められた形では 3 つ満たしていない**（採用なし・SPDX 未登録・外部の支持なし。2026-12-25 訂正: 旧文は「採用 1 件」で、1.5 を適用するこのリポジトリを数えていた）。公開規則の必須項目の欠落ではないが、そう言い換えて弱めない（議題 54）。**2026-11-30 訂正:** 旧表は上の 3 つの不利な事実を「提出要件を 3 つ満たしていない」と数えていた。必要な情報を示すこと、任意の補強資料が無いこと、審査で弱点になりうることは別である。採用が 1 件、SPDX 未登録、外部の支持が無いという事実は変わらず、再利用可能性を示しても採用実績の代わりにはならない。実際に提出できるかの手順とゲートは `SUBMISSION-MATERIALS.md` に従う。
+**なぜこう答えるか**: 索引はこの項へ審査者を案内しているのに、答えは日本語だけだった（2026-12-28・issue 21758）。**「3 つ満たしていない」の断定は残す**（議題 54）—— 公開の規則の必須項目でないことは別の文で言い、断定を弱めない。OSI の頁の要件と、個別の審査で問われたことも分ける。受領者を拘束する仕組みの問いは [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) の §10 / §11 と `QUESTIONS-FOR-COUNSEL.md` が持つ。SPDX の基準の読みは Q32c-2、提出できるかのゲートは `SUBMISSION-MATERIALS.md` に従う。**訂正**: 旧文の「その後は 1.5 に替えた」（2026-12-25 から 1.6）と、「採用が 1 件…という事実は変わらず」（出す版 1.4 はいま 0 件）を直した。**逆側**: (1) 審査者が最初に確かめる弱点を、英語でまとめて差し出すことになる。(2) Tiwaz の保留の理由の半分が当たると自分から書くので、残りの半分（既存の近い変種か）が gap の問いへ直に移る。(3) Tiwaz の通は 1 つの提出についての委員会の決定で、一般の規則ではない。(4) §4b の「編集せずに使える」は構造の証拠で、使う人が居ることの証拠ではない。
 
 ### Q32c. 名称について（"Autonomous Commons" は誤解を招かないか）
 
