@@ -16,6 +16,7 @@
 | [`CANDIDATE-5.2-SPLIT.md`](CANDIDATE-5.2-SPLIT.md) | 5.2 の 94 語の文を割り、許しと放棄の掛かる先を決める候補と反例（Claude Duet・票の前）。採った字ではない |
 | [`CHANGES-FROM-1.7.md`](CHANGES-FROM-1.7.md) | 1.7 からの変更の一覧（1 件ごとに条・語数・採った議題・材料の作成者）と採決の順 |
 | [`CANDIDATE-5.6-OTHER-COPIES.md`](CANDIDATE-5.6-OTHER-COPIES.md) | 有料の役務の契約が、よそで得た Work まで縛れる読みを 5.6 で閉じる候補（+44 語・反例 6 回・Claude Duet）。採った字ではない |
+| [`COMPARE-FALSE-AUTHORSHIP.md`](COMPARE-FALSE-AUTHORSHIP.md) | 他人が「自分が作った」と名乗ることへの異議を 6.3 で作者に残すかを、4 つの形と反例 3 回で比べた票の材料（Claude Duet）。勧めは字を変えず開示に立てること。採った字ではない |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
 | [`COMPARE-SUBLICENSABLE.md`](COMPARE-SUBLICENSABLE.md) | 票の材料: 2.4 の *sublicensable, and transferable* を残す・外すの比べ。採った字ではない |
 | [`SUBMISSION-SWAP-1.8.md`](SUBMISSION-SWAP-1.8.md) | 出す版を 1.4 から 1.8 へ替える日の順序と、同じ PR で替える提出の材料の一覧（ドシエ・議題 199）。いまは使わない |
