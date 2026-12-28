@@ -9,14 +9,17 @@
 | 0 | 冒頭・10.1・10.5 | 版の字と識別子を 1.8 に | ±0 | 開く手順（2026-12-28） | — |
 | 1 | 5.6・7.2(c) | 5.6 の列に「2.5(b) の届く請求」を足す（LH-143・行使だけできる請求項）／7.2(c) の "as an author" を "as author or performer" に（LH-142・1.5 の Moral Rights は実演家を含む） | +3 | 議題 191（5/0/0） | 作成: OpenAI Codex の zip 1228r（287 項）。組み・反例 2 回: Claude（前の 5 人の統合の workflow） |
 | 2 | 7.5・7.2(b) | 7.5 の列を "a claim that Section 2.5(b) reaches, a right to enforce one" に（"a Patent Claim" と "a claim of a patent" を消す）・時の句を "when it is transferred or dealt with" に／7.2(b) の条件を "if that licensee or secured party is or becomes entitled to enforce it or recover for its infringement against others" に 1 つにまとめる | −13 | 議題 192（5/0/0） | 作成: OpenAI Codex の zip 1228r と 1228s（72013）。組み・反例 3 回: Claude |
+| 3 | 6.1・2.2 | 6.1 の "exhaustion of rights" を "exhaustion" に（文の順序と nevertheless は 1.7 のまま）／2.2 末文の "the licence in Section 2.2 reaches only what" を "Section 2.2 reaches only what" に（5.4(a)・5.6 と同じ形） | −5 | 議題 194（5/0/0・統合の反対で 6.1 の順序を変える形を退けた改案） | 作成: OpenAI Codex の TWINFACT17-81029・BRIDGE28-0001。直し・反例 2 回: Claude |
 
-**いまの語数**: 5,241。
+**いまの語数**: 5,236。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
 **1（議題 191）**: 一般の受け手が失う物は無い（2 つとも受け手に広がる向き）。兼ねる立場の人が失う物: (1) 実演者である献呈者の遺族など 7.2(c) の人が「著作者だけを名指す」として 2.5(c)・2.6 の縛りを逃れる読み、(2) 献呈者と 7.2 が縛る人（譲受人・相続人・独占的被許諾者・担保権者・7.3 の管財人）が、行使だけできる請求項を献呈者の他の素材（自社の製品やモデル）について主張し・許し・助けられる読み。LH-145 で例外が承継人に移ると読むなら、その人自身が作る・提供する素材についても同じ。献呈者に重い: 適用前の契約が行使を義務づけても、2.5(b) 末文の例外（適用前の契約による所有者への助力）は 5.6 の素材にも及ぶだけで、献呈者自身の行使は救われない（統合の条件 1）。逆側: "performer" は本文で定義しない語で、実演家の権が Covered Rights に入らない法域では効かない語になる（機械層）。審査の記録で実演家の権を論じた通は 0（license-review の本人の文で "performer" は Rosen 2019-05 の 1 通だけで API の話・採掘）—— 閉じた割れは自己発見で、承認に効く主張にしない。この束だけでは +3 語で、束 2 と組んで正味を減らす。
 
 **2（議題 192）**: 受け手が失う物: (1) 売買の時には 2.5(b) が届かず後で届く請求項の転得者を 7.2(b) で名指せない場合（議題 88 の D と同じ向き・最初の買い手は 7.2(a) の assigns で縛られ、2.3 の許諾は売った後も 1.7 の定義どおり残る）→ 1.8 の known-limits と不利な事実の候補に項として残す（ドシエ・統合・採掘の条件）。(2) it を後ろの a claim と読めば 2.5(d) の権利の譲受人の名指しが遅れる弱い読み。"dealt with" は時の句だけに働く語で、担保の設定と差押えを入れるために licensed を替えた・移転の時の測りは transferred（7.2(b) と同じ語）。約束の対象を非排他の許諾まで広げる読みは反例で確かめて立たなかった（統合・ドシエの条件）。献呈者に重い: 後の担保や差押えで前の譲渡が 7.5 違反になる読み（8.2(c) で上限の外・9.1 は献呈者を助けない）・2.5(d) の請求が載る権利に担保を付ける時も服させる。権利者に重い: 献呈前から行使できる担保権者・賠償金だけの担保権者（recover）・担保を取った共有者（2.1 の例外が早く終わる）。逆側: "dealt with" は 1.7 の字より広い語で、どの取引が入るかを準拠法に委ねるので、審査者には曖昧さが増えたと読まれうる —— −13 語の得とこの費用を並べる。"that licensee" は名詞 licensee が先に無い（効果は動かない）。±0 の "the licensee or secured party" は 2 版目で「L が行使できれば担保権者 S まで縛られる」と壊れた形なので採らない。
+
+**3（議題 194）**: 受け手が失う物は無い（効果は 1.7 と同じ）。"exhaustion" だけでは特許の消尽だけと読む人がいうる —— "of rights" は著作権の消尽（頒布権）も含むと示していた。前の "statutory exceptions" と並ぶので、どちらの読みでも残す向きは同じで受け手は失わない（ドシエ）。"exhaustion of rights" を名で探す審査者や道具（他のライセンスとの比べ）が引っかからなくなるので、元の語をここに書く（機械層）。EU の読み手には術語の手がかりが 1 つ減る（採掘）。審査者は "patent exhaustion" と書く（Smith 2025-02・03・09、Fontana 2026-08・採掘）。Codex の字のままの形（6.1 の文の順序を入れ替え "It gives no other patent licence" とする −3）は、other が「2.3 の明示の許諾以外」とも読めて前の文と衝突するので採らない —— 1.7 は nevertheless の順序でこの衝突を解いている（統合の反対）。2.2 の "when it first reaches"（it が上流の許諾を指しうる）と "or later"（T473・T474 で退けた形）も採らない。
 
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
@@ -34,3 +37,4 @@
 8. 1.7 の継続・分割の出願（+12）—— 2 度目の反例で「採らない」。開示の 25 項へ。
 
 語で閉じない（開示に残す）: 7.2(b) が買った特許の分だけ縛るか・速さの下限・先の譲渡や担保と後の献呈の優劣（LH-100・LH-104 の型）。
+- 3: "exhaustion of rights" を逐語で引く 5 か所（CHANGES-ACD-1.7.txt の 1.7-42・CHANGES-ACD-1.7-FROM-1.0.txt の 44・known-limits 34・ACD-1.7-UNIQUE-READING.md 78 行・ACD-1.7-FIRST-CLARITY-TRIAL.md 354 行の T493）、known-limits 26 の "when it first reaches the right" の言い換え。
