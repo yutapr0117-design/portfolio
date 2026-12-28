@@ -613,7 +613,21 @@ def guard(path: Path) -> int:
     print(f"# {path.name}: 冒頭の箇条の理由の句 {len(_why)} 件 (理由は CHANGELIST へ・結果を述べる so that は残してよい)")
     for head, w in _why:
         print(f"#   ・ {w!r}: {head}")
-    return 1 if lack or hits or miss or gone else 0
+    # 1.8 の草案は LICENSES/ の外 (docs/architecture/acd-1.8-trials/) で書くので、作業中の草案だけを読む 468 系の
+    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・在る条を 1 つも指さない
+    #   Section の参照・80 桁を越える行 —— を、ここで同じ関数で当てる。
+    from _lib_draft_counts import defined_term_uses
+    _, undefd = defined_term_uses(cl)
+    dang = [(k, m.group(1)) for k, v in cl.items() for m in _REF.finditer(v) if not referenced_clauses(m.group(1), cl)]
+    wide = [i for i, ln in enumerate(_txt.split("-" * 80, 1)[-1].splitlines(), 1) if len(ln) > 80]
+    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・指す条の無い参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
+    for b in undefd:
+        print(f"#   ⚠ {b}")
+    for k, e in dang:
+        print(f"#   ⚠ §{k}: Section {e}")
+    if wide:
+        print(f"#   ⚠ 本文の区切り線から数えた行: {wide[:10]}")
+    return 1 if lack or hits or miss or gone or undefd or dang or wide else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:
