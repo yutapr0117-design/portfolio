@@ -40,7 +40,7 @@ def tools489(draft_version: str) -> tuple:
         (["_lib_known_limits.py", "--self-test"], r"known-limits self-test: 11 passed / 11"),
         (["long_sentence_map.py", "--self-test"], r"long-sentence-map self-test: 5 passed / 5"),
         (["_lib_word_cap.py", "--self-test"], r"word-cap self-test: 9 passed / 9"),
-        (["_lib_clarity_sites.py", "--self-test"], r"clarity-sites self-test: 10 passed / 10"),
+        (["_lib_clarity_sites.py", "--self-test"], r"clarity-sites self-test: 12 passed / 12"),
         (["list_open_items.py", "--self-test-pass-fail"], r"self-test: [1-9]\d* passed; 0 failed"),
         (["list_open_items.py", "--self-test-advisory"], r"self-test: [1-9]\d* passed; 0 failed"),
         # 本体を最後まで回す (2026-12-09・統合の指摘): self-test だけでは、写しのヘッダの新しい形 (Applied to の `;`) で本体が
