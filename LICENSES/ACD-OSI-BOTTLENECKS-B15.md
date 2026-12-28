@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目)
 ---
@@ -140,7 +140,7 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 
 **逆側（同じ重さで）。** (1) Piana 氏は 2023 年に、Mulan の 4 本を [*"In general, all the licenses should be rejected for not being (Open Source) software licenses."*](rounds/2023-02-license-review-mulanowl-open-works-observed-2of11.txt#L698-L698) と書いた（個人の資格で、票を約束せず、暫定の結論に続けて。2023-08-17 の通では、内容のライセンスだから承認できないのではなく、一般にソフトウェアに当てるのに向かないからだと述べ、ソフトウェアが関わらないなら承認する理由が見えないとも書いた —— `ACD-1.0.review-readings-13.md` §1.595）。Mulan の定義にソフトウェアが 1 語も無いことは、この節が ACD との違いとして挙げてきた点で、1.7 草案ではその違いが語の上から消える。(2) MirOS は短く、BSD の型の許諾だと一目で分かる。機械学習を名指す長い本文に同じ寛さが当たるとは言えない。(3) 働きでの答えは読む手間を審査者に渡す（B13）。
 
-**残った語の取り合い。** 1.7 草案でソフトウェアに結びつく最も明示の語は、2.2 の *"including source and object code"* である。同じ語は、object form を名指すことを OSD 2 に反すると読む不利な事実（`ACD-1.0.against-2.md` #355）が指す語でもある。#355 に合わせてこの句を外すと、主題適格の側の支えも 1 つ減る。**どちらか一方だけを見て直さない。**
+**残った語の取り合い。** 1.7 草案でソフトウェアに結びつく最も明示の語は、2.2 の *"including source and object code"* である。同じ語は、object form を名指すことを OSD 2 に反すると読む不利な事実（`ACD-1.0.against-2.md` #355）が指す語でもある。#355 に合わせてこの句を外すと、主題適格の側の支えも 1 つ減る。**どちらか一方だけを見て直さない。**〔2026-12-29・issue 21895・Claude Duet: 1.8 草案で 2 つを切り離す形を比べた —— 1.2 に *(including software)* の 2 語を戻し、2.2 の句は PMP-SBsSL 1.1 の帰結で決める（[`CANDIDATE-1.2-2.2-SOFTWARE-SOURCE.md`](../docs/architecture/acd-1.8-trials/CANDIDATE-1.2-2.2-SOFTWARE-SOURCE.md)・票の材料で、決まっていない）〕
 
 **次の版への候補（決めていない）。** 1.2 か 2.2 に software の語を 1 つ戻す。費用は数語で、上限（5,644 語）の内に収まる。範囲は動かない（1.12 の *include* は限らない）。逆側: 範囲を変えない語を足すのは、短くする議題 116 の向きと逆で、A1 を退けたときと同じ「疑義を見えにくくするだけ」の批判が、足す側にも当たる。1.7 は固定の前で、誤りでない直しは 1.8 へ回す決まりなので、ここでは本文を変えない。
 
