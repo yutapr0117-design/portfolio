@@ -1,0 +1,33 @@
+---
+file: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-28
+canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md / docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+---
+
+# docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md
+
+## What
+
+1.8 草案の寄与の条（1.11・10.4 と 2.3 の末の段）を、残す・縮める・外すの 3 案で比べる票の材料。決める側の文、試作の字、語数、受け手と寄与者が失う物、2 回の反例、逆側を並べる。採った字ではない。
+
+## Why
+
+寄与の条は本文の 11% を占め、委員会は 2019 年に同じ型の段を「真似を勧めない」と書いた。1.4 で残すと決めたときの費用の見積もり（約 150 語）は、1.8 には当たらない。
+
+## How
+
+Claude Duet が書いた。試作は `measure_trial.py --edits` で 1.8 草案に当てて測り、別の読み手 2 体に前後の字だけを渡して効果の差を挙げさせた。
+
+## Constraints
+
+草案の字は本文の役だけが変える。採否は 5 人の票が決める。3 版目の字は誰も反例を当てていない。法律家は見ていない。
+
+## Change impact
+
+この file を変えても草案も開示も動かない。採ったら `CHANGES-FROM-1.7.md` に行を足し、台帳の閉じた行を読み直す。
+
+## Audience-specific notes
+
+- 審査者: 未確定の作業場。
+- 実装者: 10.4 を短くする前に、縮める案が 2 回とも割れを出した記録を読む。

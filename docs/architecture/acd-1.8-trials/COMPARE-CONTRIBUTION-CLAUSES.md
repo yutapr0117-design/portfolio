@@ -1,0 +1,94 @@
+# 1.8 草案の寄与の条（1.11 と 10.4）—— 残す・縮める・外すの比べ
+
+**票の材料であって、採った字ではない。** 草案の字は本文の役だけが変え、採否は 5 人が票で決める。作成: Claude Duet（issue 21871・2026-12-28）。試作も反例も AI のもので、法律家は見ていない。
+
+## 先に結論
+
+- **縮める案（B）は勧めない。** 効果を保とうと守りの語を戻すと、減るのは 143 語だけになり、45 語を超える文の割合は上がる（10.9% → 11.1%）。戻さなければ、受け手が許しを丸ごと失う読みが 2 つ出る。
+- **選ぶのは、残す（A）か外す（C）かである。** C は 469 語（9%）減る。代わりに、同意の記録の無い patch から、書いた人の許諾が来なくなる。
+- **私の傾きは C。** 理由は 1 つで、決める側の意見が割れているのは「既定をライセンスの本文に置くか」だけであり、C はその論点を本文から消す。ただし A を支える Chestek 氏の意見と、受け手の損（下の表）を軽く見ないこと。
+
+## なぜ今比べるか
+
+1.4 の §2.6 について 2026-11-07 に「変えない」と決めたとき、外して減るのは約 150 語と見積もった（不利な事実 #286）。その後、寄与者を守る語が議題 87・94・97・108 などで足され、1.8 草案では 1.11（182 語）・10.4（338 語）・2.3 の末の段（63 語）の計 583 語、本文 5,267 語の 11% になった。前の判断の前提だった費用が、4 倍近くに変わっている。
+
+## 決める側が書いたこと
+
+| 誰が・いつ | 言ったこと | どの案に効くか |
+| :-- | :-- | :-- |
+| License Review Committee の勧告（委員長 Pamela Chestek 氏の署名・2019-06-07・LBNL BSD） | 既定の受け入れの許諾の段について [*"would not encourage others to copy this mechanism or to treat its approval as precedential"*](../../../LICENSES/rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L45-L46) | A と B に不利。ただし注は「外へ出すより広い」許諾を指した可能性があり、その読みなら当たらない（#286・O24） |
+| Josh Berkus 氏（2025-12-08） | 寄与者への条件は [*"have no place in an OSS license"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-berkus-opener-observed.txt#L31)。[*"It's a no-op."*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-berkus-noop-observed.txt#L25) | C を支える |
+| 同氏（翌日） | [*"In neither case is there an OSD violation"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-berkus-asymmetry-observed.txt#L38)（非対称を作らない限り） | A を残しても OSD の問題ではない |
+| McCoy Smith 氏（2025-12-08） | [*"you don't need a separate clause in a license to do that"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-smith-nonreciprocal-observed.txt#L34)。別の通では、[*"the act of submitting a contribution and requesting it be accepted would be the manifestation"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-smith-manifestation-observed.txt#L27-L28)（同意の表示）とも書いた | 前の文は C を、後の文は A を支える |
+| Pamela Chestek 氏（2025-12-08） | [*"I am in favor of an express statement in the license"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt#L19)。黙示の許諾は [*"narrowly construed"*](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-chestek-express-observed.txt#L28) | **A と B を支える。** C では、この明示の文がライセンスの外（プロジェクトの規約）へ移る |
+
+どれも、ほかのライセンスか一般論についての文で、ACD を審査した文ではない。
+
+## 3 つの案
+
+語数は 1.8 草案の main の版（5,267 語）に当てて数えた（`measure_trial.py --edits`）。議題 200〜202 を当てる PR #21859 が入ると、A の側は少し短くなる。
+
+| | A 残す | B 縮める | C 外す |
+| :-- | :-- | :-- | :-- |
+| 本文の語数 | 5,267 | 5,124（−143） | 4,798（−469） |
+| 45 語を超える文 | 10.9% | 11.1% | 10.0% |
+| 何も言わずに送った patch（通知は見せた） | 送った時に献呈される | 同じ | **献呈されない** |
+| 寄与者が同意を記録した patch | 献呈される | 献呈される | 献呈される（公開の時に） |
+| merge されなかった patch | 献呈される | 献呈される | **されない**（本人が通知を付けて公開していなければ） |
+| 寄与者の特許の、組み合わせの限り（2.3 の末の段） | プロジェクトの取り込み時の姿まで | 同じ | **限りが無くなる**（2.3(a) の一般の規則） |
+| 根拠の引用が消え、読み直しの要る台帳の閉じた行 | 0 | 8 | 18 |
+
+C の献呈の道は新しいものではない。1.3 と 10.2 は今も、本人の授権を受けた人が通知を付けて公開すれば、その人の献呈になると書いている。C はその道だけを残し、何が授権に当たるかを 1 文で足す。
+
+### C の試作の字
+
+1.11、2.3 の末の段、10.1 の例の *"Material submitted for inclusion …"* の文、10.2 の寄与に触れる 3 つの句を消す。残りは次のとおり。
+
+- **10.2（1 文目の後）**: *"A person who agrees without withholding any part, personally or through another with that person's authority, in a record made when or before submitting material for inclusion in the Work, that the material be made available under this Dedication irrevocably gives everyone such authority, other than as to material only passed on with another person's notice of this Dedication."*
+- **10.4（全部）**: *"A Dedicator who includes with the Work, or causes to be included with it, material that another person submitted or sent will identify, in a form that accompanies the Work, any of that material to which a person who sent it, or on whose authority it was sent, has not applied this Dedication, so that a person or an automated system can determine what this Dedication does not cover. That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that is not public, and imposes nothing upon anyone else."*
+- **5.4(d)**: *"a term, asked of a person submitting material for inclusion in the Work under this Dedication, about that material, other than one restricting, …"*
+
+### B の試作の字
+
+- **1.11**: *""Contribution" means material that a person, or another with that person's authority, intentionally submits for inclusion in the Work of a Dedicator, or in material offered with a notice of this Dedication, to a Dedicator, repository, or forum that, where it is submitted, shows the person submitting it beforehand a notice that what is submitted is dedicated under this Dedication and that this includes its patent licence. Material is excluded if it is marked, when it is sent, in the material or in a record published with it, as being for discussion only, or if that place puts such submissions wholly under other terms instead. A Section 5.4(d) term alone does not do so."*
+- **10.4**: *"Each person on whose authority, the submitter's own included, a Contribution is submitted applies this Dedication to it, other than to material only passed on with another person's notice of this Dedication, unless that person, or another with that person's authority, states otherwise at submission in the Contribution or a record published with it. For Section 10.4, a statement withholding any part of what this Dedication gives withholds all of it, but only for the person on whose behalf it is made. The submitter adopts the submission and the notice of the place to which it is submitted as the submitter's signature, to the fullest extent the law permits. A Contribution submitted under an obligation of confidence is, for Section 10.2, submitted when the material it was submitted for inclusion in is first made available by anyone, with it included, as that Section states; the Dedication so applied reaches every right the person held when it was submitted, and Sections 7.2 and 7.5 then apply as from its submission. A Dedicator who includes with the Work, or causes to be included with it, material that another person submitted or sent will identify, in a form that accompanies the Work, any of that material to which a person who sent it, or on whose authority it was sent, has not applied this Dedication, so that a person or an automated system can determine what this Dedication does not cover. That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that is not public, and imposes nothing upon anyone else."*
+
+## 受け手と寄与者が失う物
+
+**C で受け手が失う物**
+
+1. **重い**: 通知を見て、何も言わずに送った人の patch。merge されても、その人の著作権と特許の許諾が来ない。残るのは黙示の許諾で、Chestek 氏はそれを狭く読まれると書いた。
+2. **重い**: merge されずにフォークが使った patch。
+3. 同意から公開までの間に売られた著作権や特許。A は提出の時に日付を合わせている。
+4. 1.7 の開示の 25 項（通知を見せない場で受けた patch は献呈されず、維持者が 1 つずつ示す義務を負う）が、同意の記録の無い patch 全部に広がる。
+
+**C で寄与者が重くなる物**: 組み合わせの限りが消えるので、特許を持つ会社は、後の版との組み合わせまで許すと読まれうる。受け手にはその分広い。
+
+**C で寄与者が軽くなる物**: 黙っていても取り消せない献呈をしたことにはならない。
+
+**C で消える開示の項**（1.7 の開示の第 2 節の番号）: 27（後で自分の通知も置いた寄与者）、35（頭の *All rights reserved*）、37（守秘の寄与の間の特許の売却）、42（断り方が 2 つ）。**残る項**: 41（何を告げるか —— 同意の文の側へ移る）、49（追加の条件）、第 3 節の 4・21・24（約款・書面・未成年者 —— 明示の同意があれば弱まるが、消えない）。
+
+## 反例（2 回・別の読み手 1 体ずつ）
+
+| 版 | 結果 |
+| --: | :-- |
+| 1 | B に HIGH 1（雇われた人が自分の分だけ断ると、雇い主の献呈まで消える）。C に HIGH 2（上の「重い」2 つ）。両方の「素材を示す約束」が、議論だけの断片・断った雇い主・他人の通知つきの部品で誤る |
+| 2 | B に HIGH 2（*withholds all* が寄与でない人の通知にも及び、10.2 と 7.1 に反する／守秘の寄与で権利の日付が消える）。C に HIGH 1（授権が取り消せると読める）。ほかに MEDIUM が 10 |
+| 3 | 上の字。2 回目の指摘を当てて直した。**この版はまだ誰も読んでいない** |
+
+B では、直しのたびに A の語が戻った。10.4 の長さは飾りではなく、1 句ずつが割れを塞いでいる。**短くするなら、縮めるのではなく仕組みごと外すほかない**、というのが 2 回の反例から言えることである。
+
+## 逆側
+
+- **C は受け手から取り上げる。** 審査者が最初に見るのは受け手の自由で、寄与の既定は受け手に広い側の仕組みである。「1.4 に在った物を 1.8 で外した」は、差の一覧で不利な向きの項になる。
+- **C は条の番号を動かす。** 1.12 と 1.13 が繰り上がる（試作では 1.11 を *Not used.* として数えた）。外向きの冊の対応表に当て直しが要る。
+- **A のままでも OSD の問題は無い**、と一番強い反対者の Berkus 氏自身が書いた。長さのほかに外す必要は無い、とも言える。
+- 1.8 は議題 200〜202 で既に 1.7 より短い。C の −469 語は、上限のためには要らない。
+- 承認済みの Apache-2.0 第 5 条は、既定の受け入れの許諾を持つ。同じ条を持つ承認済みの本文が何本在るかは数えていない。
+
+## 票にかける時の問い
+
+1. A か C か。（B は、上の理由で外してよいか）
+2. C なら、授権の 1 文を本文に置くか、`ADOPTING.md` の寄与の規約のひな型に置くか。Berkus 氏の意見に最も近いのは後者、Chestek 氏に近いのは前者。
+3. C なら、組み合わせの限りが消えることを受け入れるか、2.3 に別の形で残すか。
+4. A なら、委員会の 2019 年の注を知った上で残した、と `CHANGES-FROM-1.7.md` に理由を書くか。
