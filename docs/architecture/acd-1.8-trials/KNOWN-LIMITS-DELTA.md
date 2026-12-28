@@ -43,6 +43,8 @@
 13. **10.5 で、markup が語を隠す写し**（開示の 1 文・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-1961）: *"Line breaks, indentation and markup are not modifications"* は、markup で一部の語を見えなくした写し（字は残るが読めない）を、無改変として ACD の名で配る読みを残す。害は名を使った誤認で、受け手の許しは変わらない（本文の字は全部残る）。逆側: *"visible"* を足すと、表示の環境（端末・スクリーンリーダー）で変わる語が新しい割れを作る。
 14. **7.5 で、既に生じた請求を別に譲る場面**（開示の 1 文・LH なし・E96 と並べる。材料の作成: OpenAI Codex（ChatGPT）LENS28-0042）: 許された行為にはもともと請求が生じないので、ここで問題になるのは、2.5(b) の約束だけが働く請求項の場面と、献呈の前の侵害の請求（E96）に限られる。7.5 は取得者を縛る約束で、請求だけを譲られた人を名指さない。本文の字は足さない（議題 192 で列を直した条で、束の外の新しい限りになる）。
 
+8. **寄与が触れない特許**（票の前・Claude Duet・issue 21879・LH なし）: 寄与だけをした会社の特許のうち、プロジェクトが寄与の前から侵害していて、寄与と関係の無いものは、2.3(a) の許諾にも 2.5(b) の約束にも入らない。1.7 の開示に項が無い。立てるなら 27 項の隣で、案は次の 1 文: *"A person who only contributes does not license a patent that the project already infringed before the Contribution and that the Contribution has nothing to do with; where the Contribution rewrites part of what infringes, it is split whether it causes the infringement."* 前例は両側に在る（MPL-2.0 §2.3(c) は外し、GPL-3.0 第 11 条は届く）。字で GPL の側へ広げるかは、寄与の条を残すかの票（issue 21871）の後に比べる。
+
 ## C. 確かめた事実（B と B6 に引く）
 
 - **SPDX**: `spdx/license-list-data` の `json/licenses.json`（licenseListVersion e8ed352・releaseDate 2026-12-27・745 件。最新の release は v3.29.0・2026-09-16）と `json/exceptions.json`（86 件）を 2026-12-28 に `gh api` で取り、識別子と名に *autonomous*・*commons-dedication*・*commons dedication*・*acd* を小文字の部分一致で当てて、当たりは 0（ドシエ c6f743）。

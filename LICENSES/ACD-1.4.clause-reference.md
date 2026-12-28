@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・2026-11-23 に凍結・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (1.0 の逐条・凍結版の説明として残す) / LICENSES/ACD-1.4-CHANGELIST.md (1.3 からの各変更の理由) / LICENSES/ACD-1.0.errata.md (1.0 の欠陥と、どの版で閉じたか)
 ---
 
@@ -335,11 +335,12 @@ and that license-review will not approve a licence that allows a patent claim
 | A patent granted later on an application that the Dedicator had already sold | Not reached: the Dedicator never owns that patent (errata E106) | **Licensed.** ACD-1.6 and the 1.7 draft include it (clause 1.7) | **Yes, from the buyer.** The words of ACD-1.4 miss it |
 | A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed as a patent in the later texts** (clause 1.12 of the 1.7 draft), which E115 records as narrower than the Covered-Right reading that §15.1 favours for ACD-1.4 | Not on the reading meant |
 | A contributor's claim on a combination with other material that the contributor designed or expected, or that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, decided for ACD-1.6 (agenda 119), after ACD-1.4 was frozen; the words of ACD-1.4 leave it open (E95). The 1.7 draft keeps it out (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
+| A contributor's patent covers something the project already did before the patch, and the patch does not touch it | Not licensed: the contributor is a Dedicator "as to that Contribution" (§2.6), and an unrelated patch causes no infringement (§8.1) | **No recorded choice.** The later texts give the same result (clause 2.3), and one of our records wrongly said that they license it ([O31](ACD-1.0.objection-map-reasoning.md#o31), added 2026-12-29) | **Yes, from that contributor**, as before the patch. MPL-2.0 leaves the case out too; GPL-3.0 covers it |
 | A company absorbs the Dedicator and holds patents of its own | Open (errata E112) | **Kept out, on purpose**, since ACD-1.5: otherwise a merger would bind the other company's whole portfolio (clause 1.3 of the 1.7 draft) | **Yes**, on the reading the later texts chose |
 | The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Not licensed, on purpose, in ACD-1.4** (§8.5; errata E39): the Dedicator may not have that licence to give, and its contract may require it to enforce. That the promise does not reach it either is a gap the records treat as a defect (LH-67, closed in the 1.6 draft by T232), not a choice. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
 
 **What counts against this answer.** The last two rows are cases where a user of the unmodified Work can meet a claim, and we say that the result was
-chosen. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
+chosen. The row above them, on a patent that the patch does not touch, is a third, and there we have no record of a choice. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
 also in a personal capacity, that a licence should not be approved if there is a risk, [*"especially if it is intentional"*](rounds/2025-02-license-review-mgb-phipps-all-rights-necessary-risk-observed.txt#L39-L39), that some
 rights are not delivered. The later texts could also be offered as evidence of how ACD-1.4 was understood.
 
