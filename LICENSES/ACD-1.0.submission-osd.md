@@ -314,6 +314,57 @@ first reading holds, and only a notice that puts the material under other terms 
 Dedication keeps it out. A contributor's statement has its own rule (Section 10.4: withholding part
 withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer about ACD-1.4.
 
+#### 3b-iii. The two-way readings recorded in ACD-1.4, set against the ten criteria (added 2026-12-28)
+
+**Why this is asked.** Allison Randal of the OSI Board wrote in June 2018 that one of the two reasons the Board
+asks for changes is a text that is [*"ambiguous, and while it might comply with the"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L32)
+[*"OSD, it also might not, and so we can't approve it"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L33).
+In February 2026 the Board rejected Project Tick GPL because [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
+Our own [errata](ACD-1.0.errata-2.md) record fifteen places where the frozen words of ACD-1.4 leave a
+point open or can be read two ways. We checked later drafts this way before, but not the version prepared for submission.
+
+**What we found.** One of the fifteen would fail a criterion if its second reading were right: E89, on OSD 7.
+We think that reading is wrong, and the reason is in the words of other clauses, but a reviewer has called
+a similar phrase in another licence not acceptable. On the other fourteen, neither reading takes away a freedom that the
+criteria ask for.
+
+| Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
+|---|---|---|---|
+| **E89** §8.1, *"as made available by the Dedicator"* | The patent licence covers only a copy that came from the Dedicator | **OSD 7** | **Yes, if it were right.** See below |
+| **E95** §8.1 with §2.6 | A contributor's patent that is infringed only when the patch is combined with the project is not licensed | OSD 7 | No. The gap is the same for every recipient, and no criterion names patents |
+| **E106** §8.1 | A patent whose application was assigned away before grant, or the right that arises before grant, is not reached | OSD 7 | No, for the same reason. The Dedicator can license only what it holds |
+| **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
+| **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No. The Dedicator's promise in §5.1 not to call a permitted use of the Work wrongful is left. A later buyer of the design alone may not be bound by it; that matters for icons and product drawings, and hardly for source code |
+| **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
+| **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
+| **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
+| **E107** §3.2 | A society to which the author had entrusted the right may still ask for payment | OSD 1 | No. The Dedication asks for no fee. The recipient's position can still be worse, as 3b-ii says |
+| **E96** §3.2 | None is worse for a recipient. The doubt is whether the Dedicator keeps claims for the past | OSD 1 | No |
+| **E92** §1.2 | A performer's moral rights are not waived | OSD 3 | No. The text asks for nothing, and many approved licences do not mention moral rights |
+| **E90** §16.2, **E93** §1.4, **E108** §1.4, **E114** §1.9 | Some material, or some person's rights, turn out not to be under the Dedication | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii). The recipient may not know which |
+
+**E89, the one that matters.** The phrase was meant to fix *which content* counts: what was in the Work when the
+Dedicator released it. It can also be read to fix *who handed over the copy*. Pamela Chestek read a
+similar phrase that way in October 2025, *"as delivered by the Licensor"*, and wrote that someone who took
+the code from a mirror site [*"would not have the patent license. That's not acceptable"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L45).
+OSD 7 says that the rights must apply to everyone to whom the program is redistributed, without a further
+licence. Under the second reading, §8.1 would not do that. Four things in ACD-1.4 point the other way:
+
+- §8.1 grants the licence to *"You"*, and §1.6 makes that anyone who exercises a permission given here. Neither clause asks where the copy came from.
+- In §8.1 the phrase follows *"subject matter contained in the Work"*. It describes the Work, not the person who receives it.
+- §4.6 says that a later recipient *"is You in their own right"*.
+- §8.4, the patent licence for Computational Use, leaves the phrase out and says so.
+
+So we read ACD-1.4 as meeting OSD 7 here. We do not rest that on §15.1, the rule that the reading granting
+more prevails: a former chair of the License Committee wrote that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178)
+ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-1.5 and later texts drop it.
+
+**What stays against us.**
+
+- In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
+- The list is what we have found. Fifteen rows are not a proof that there is no sixteenth.
+- This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
+
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
 **Source, read 2026-09-07**: `https://opensource.org/licenses/common-reasons-for-rejection-of-licenses`,
