@@ -46,7 +46,7 @@
 
 **7（議題 200）**: 効果は 1.7 と同じ（受け手が失う物は無い）。1.3 の 2 文目の一般規則（権限による適用）は 1.3 の 1 文目へ畳んだ。同じ規則は 10.2 の 1 文目と 10.4 にも在る（統合・採掘の条件）。"Section 7.2 states how they are bound." は 7.2 自身が拘束を定めるので消した。どの条も 1.3 の消えた文を引いていない（機械の参照の照らしと grep で 0）。1.11 は効果は同じで、語の対を揃えた（機械層）。"when submitted" の省かれた主語は、人が提出されるとは読めないので印の付いた素材に掛かる（束 7 の反例）。割れが出れば "when it is submitted"（+2）に戻す（採掘）。1 版目の "marks at submission" は片方だけ 10.4 と揃い、「sent はわざと別の時」の読みを強めるので採らなかった。10.2 は "Retaining" を採らなかった（上流の通知を別のファイルへ写す行為まで含むと言い張る余地）。
 反例で退けた Codex の形: 1.3 の "through an authorised act of another"（誰が授権したかが無い）・"by itself" を足す否定・"applies"。1.11 の "those authorising that act"・"for the person"・受け身 "marked at submission"。10.2 の "does not by itself apply this Dedication"・"You add"・"Keeping"・"Retaining"。
-これで 1.8 の本文は 5,233 語になり、1.7（5,251 語）より短い（統合）。
+これで 1.8 の本文は 5,236 語（区切り線より下の split()・END OF TERMS までの数え方では 5,233）になり、1.7（5,251 語・同じ数え方）より短い（統合）。
 逆側: (1) 1.3 は定義の条で、審査者が最初に読む所の 1 つ。権限による適用は 1 文目の句になったが、適用の時と通知の働きは 10.2 を読むまで見えない。(2) "personally" は自然人を思わせ、会社の献呈者が "through another" の側に入ると読む人が出る。"or through another" で拾うので実害は無いが、門の読み手に当てる時の見る所に挙げる（統合・採掘）。1.7 の "applied … with that person's authority" は人でない仕組み（スクリプトや CI が置く通知）も字の上で拾えたが、新しい "through another" は別の人を要するので、仕組みが置いた通知は "personally" の側で読む。実害は無いと読むが、1.8 の想定問答に 1 問を置く（ドシエ）。
 
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
