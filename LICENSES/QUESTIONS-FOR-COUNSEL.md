@@ -883,7 +883,7 @@ followed by a digit, regardless of case, except by the Steward (§16.5) for a ne
 *ACD* is a registered or used mark. A software company, ACD Systems International Inc. (ACDSee),
 uses it (`ACD-OSI-BOTTLENECKS.md` B6, 2026-11-16). *(Added 2026-12-28.)* That company's legal notices list *ACD* itself among its
 trademarks and ask others not to use them [*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)
-A copy of the US register shows *ACD SYSTEMS* cancelled in 2011 and *ACDSEE* registered; we have not searched any register directly. On another submission a board member asked for
+A copy of the US register shows *ACD SYSTEMS* cancelled in 2011 and *ACDSEE* registered; we had not searched any register directly when this was written (the registers were read later the same day: see the note added below). On another submission a board member asked for
 a new acronym before voting because the short name was also an organisation's name in the same
 field: Josh Berkus, 2020-12-27, *"Were it otherwise acceptable I'd request a change of license
 acronym before voting to approve it."* (`review-readings-2.md` §1.254). They spoke as a
