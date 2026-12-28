@@ -14,8 +14,9 @@
 | 5 | 冒頭・10.1・10.5 | 識別子を全名の形に: "Autonomous-Commons-Dedication-1.8" / "LicenseRef-Autonomous-Commons-Dedication-1.8"（全名は変えない・新しい略称は作らない）。例の通知の "(ACD-1.8)" を落とし "dedicated under the same Dedication" に。10.5 の改変版の禁止に "or containing \"Autonomous-Commons-Dedication\"" を足し "in each case" に | +4 | 議題 196 乙（5/0/0・発議 採掘） | 商標の事実: 採掘の B6 の段（PR 21828・§1.613・PR 21835）。字と反例 2 回: Claude（本文 94fccd） |
 | 6 | 5.4(a)・7.1 | 5.4(a) の義務の肢の頭 "or an obligation" → "or other than an obligation"／7.1 "narrows what it gives for any copy of the Work made available" → "narrows what this Dedication gives"（LH-4 の 7.1 の側を開き直した・議題 95 の政策は変えない） | −5 | 議題 198（5/0/0・5.4(a) は統合とドシエの条件で "or than" から替え、反例で「採ってよい」） | 作成: OpenAI Codex の zip 1228r。組み・反例 2 回（前の 5 人）と独立の反例 2 回: Claude |
 | 7 | 1.3・1.11（2 か所）・10.2 | 1.3 の一般規則の文と "Section 7.2 states how they are bound." を 1 文目へ畳む（"personally or through another with that person's authority"）／1.11 の 2 つの印の時を "when sent" / "when submitted" の対のまま it is を落とし、"in the material or a record published with it"・"as to that person and anyone" に／10.2 "Leaving in place a notice received with material, even when adding material of one's own beside it, is not by itself …" | −31 | 議題 200（5/0/0・2 版目で束 7 の 1.11 を併合） | 作成: OpenAI Codex（ACD17-R27 8023・JOIN28-1288・JOIN28-0730・zip 1228r の束 7）。組み・反例 4 回: Claude |
+| 8 | 4.1 | "other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states" → "other than in Your capacity as a Dedicator or, even if You are not one, so far as Section 7.2 binds You, or as Section 8 states"（LH-98 の割れ A を閉じる・7.2 の句を独立の例外に） | +7 | 議題 201（5/0/0） | 作成: OpenAI Codex（SCOPE28-0002・CASE28-0006・TERMS17-0007）。比べ・反例 3 回: Claude |
 
-**いまの語数**: 5,236。
+**いまの語数**: 5,243。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -49,6 +50,12 @@
 これで 1.8 の本文は 5,236 語（区切り線より下の split()・END OF TERMS までの数え方では 5,233）になり、1.7（5,251 語・同じ数え方）より短い（統合）。
 逆側: (1) 1.3 は定義の条で、審査者が最初に読む所の 1 つ。権限による適用は 1 文目の句になったが、適用の時と通知の働きは 10.2 を読むまで見えない。(2) "personally" は自然人を思わせ、会社の献呈者が "through another" の側に入ると読む人が出る。"or through another" で拾うので実害は無いが、門の読み手に当てる時の見る所に挙げる（統合・採掘）。1.7 の "applied … with that person's authority" は人でない仕組み（スクリプトや CI が置く通知）も字の上で拾えたが、新しい "through another" は別の人を要するので、仕組みが置いた通知は "personally" の側で読む。実害は無いと読むが、1.8 の想定問答に 1 問を置く（ドシエ）。
 
+**8（議題 201）**: 1.7 の 4.1 は、7.2(a)(b) の権利を献呈者から買った受け手 X が、1.3 の "inclusion in Section 7.2 makes [no one] a Dedicator" を足場に「7.2 の句は献呈者の資格を限るだけ」と読み、4.1 の "no … restriction upon You" と "No permission … narrows" で 7.2・7.5 の拘束を外す読みを残していた（LH-98 の割れ A）。この割れが残ると、9.1（受け手に多く与える読みが勝つ）が X の読みの側に掛かり、承継人を縛る 7.2 の約束そのものが外れうる（採掘）。"even if You are not one" の one は a Dedicator に決まり、"or" が 7.2 の句を独立の例外にする。X が献呈者でもある場面は両方の例外が並んで効く。3 項の切れ目は、どの括り方でも結果が同じ（反例 3 回目）。1.7 の CHANGES の 1.7-28 が書いた「7.2 の句は独立の例外」は我々の意図した読みで、字が決める読みではなかった —— 1.8 はそれを字にした（ドシエ・1.7 の開示 16 項に 2 文）。
+"or as Section 8 states" は字を変えていない。議題 90 の T226 が塞いだ「4.1 が 8 の責任の制限を消す」読みは崩れない（統合）。割れ B（この参照は You に何も課さない）は議題 90 の政策どおり残す。閉じるなら "or as Section 8 disclaims warranties and excludes or limits liability"（さらに +6）が最初の候補（反例は通していない）。
+受け手が失う物: 7.2 の権利を買った受け手が 4.1 で 7.2 の拘束を外す読み（意図した結果・開示の差分の項へ）。ほかの受け手は何も失わない。
+反例で退けた Codex の形: CASE28-0006（"Section 8 addresses warranties and liability." は T226 の塞いだ読みを開け直す・4.2 の全面改稿は語のずれが多い）。SCOPE28-0002（"duties" が例外を狭め、2.1 の放棄・7.5 の only subject to を restriction として外す読みを戻す）。8 の要約の文を 4.1 に入れる合わせた形（+14）は、4.1 に 9.1 が掛かるので "limits" に "excludes" が入らない・保証が在る前提に読める、の 2 つの割れを作る。TERMS17-0007 は本文を閉じないので、1.7 の開示 16 項の字の材料にした（ドシエ）。
+逆側: (1) コンマが 3 つ続き、"or as Section 8 states" を "even if" の中に入れて読む向きがある（どの読みでも結果は同じだが、門の読み手の見る所に挙げる・統合・機械層）。(2) 議題 90・102・105 で変えないとした 4.1 を開けた。(3) 1.7 を出すことになった場合（1.8 が落ちて 1.4 → 1.7 の道）、凍結した CHANGES の 1.7-28 は直せず、開示 16 項の 2 文だけが食い違いを明かす（ドシエ）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -70,3 +77,4 @@
 - 5: 1.8 の識別子を引く所すべて（FROZEN・SUBMISSION-TARGET・REUSE の注釈・適用の通知・SPDX の行・README と入口の版の名）。適用の通知を照らす道具は機械層が先に両方の形を読むよう直す。
 - 6: 開示 §2 の 2 項（7.1 を外して 5.2 だけに）・34 行の Item 2・LH-4（場所を 5.2 へ・7.1 は 1.8 で閉じた）・LH-118 の根拠の引用・ACD-1.6-UNIQUE-READING.md の 5.4(a) の行。
 - 7: LH-112・LH-123 の根拠の引用（when it is sent / when it is submitted）・known-limits 29 項に写しを配るだけのサーバの場面（LH-146・束 7・ドシエ）・1.8 の想定問答の 1.3 の問い（ドシエ）。
+- 8: 開示 16 項（割れ A は 1.8 で閉じた・割れ B は残る・ドシエ）・1.8 の一覧の 1.7-28 の行・LH-98 の行（割れ A を閉じた）。
