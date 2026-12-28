@@ -332,8 +332,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             as an indication of origin (other than a right of privacy,
             publicity, or personality), other than a claim that rests only on
             retaining a notice that came with the Work, on omitting attribution,
-            or on nominative reference that Section 6.2 describes, or an
-            obligation not to do any of those things;
+            or on nominative reference that Section 6.2 describes, or other than
+            an obligation not to do any of those things;
 
        (b)  a claim for a false statement or representation described in Section
             6.3, or an obligation not to make such a false representation;
@@ -404,8 +404,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   7.1  The Dedicator irrevocably makes this Dedication and intends others to
        rely on it. Under its terms, no further term or restriction, silence,
-       delay or non-enforcement by the Dedicator narrows what it gives for any
-       copy of the Work made available.
+       delay or non-enforcement by the Dedicator narrows what this Dedication
+       gives.
 
   7.2  This Dedication binds, to the fullest extent the law permits:
 

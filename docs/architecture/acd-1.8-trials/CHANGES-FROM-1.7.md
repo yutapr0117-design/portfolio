@@ -12,8 +12,9 @@
 | 3 | 6.1・2.2 | 6.1 の "exhaustion of rights" を "exhaustion" に（文の順序と nevertheless は 1.7 のまま）／2.2 末文の "the licence in Section 2.2 reaches only what" を "Section 2.2 reaches only what" に（5.4(a)・5.6 と同じ形） | −5 | 議題 194（5/0/0・統合の反対で 6.1 の順序を変える形を退けた改案） | 作成: OpenAI Codex の TWINFACT17-81029・BRIDGE28-0001。直し・反例 2 回: Claude |
 | 4 | 10.1・10.2・1.11 | 10.1 "names this Dedication by name and version" → "identifies this Dedication and states its version"／10.2 の狭い通知の除外を 2 文に: 素材を wholly 他の条件の下に置く通知と、（要望の形を除き）本献呈を名指して wholly 外と述べる通知だけが、その献呈者が公開（寄与なら提出）の時までに置いたときに外す。10.4 の道も同じ／1.11 "wholly under other terms" | +32 | 議題 197（5/0/0・議題 193 の束 1 を割った 1a・3 版目） | 作成: OpenAI Codex の zip 1228r・TWINFACT17。組み・反例 11 回（束 1 の 1〜8 版・1a の 3 版）: Claude |
 | 5 | 冒頭・10.1・10.5 | 識別子を全名の形に: "Autonomous-Commons-Dedication-1.8" / "LicenseRef-Autonomous-Commons-Dedication-1.8"（全名は変えない・新しい略称は作らない）。例の通知の "(ACD-1.8)" を落とし "dedicated under the same Dedication" に。10.5 の改変版の禁止に "or containing \"Autonomous-Commons-Dedication\"" を足し "in each case" に | +4 | 議題 196 乙（5/0/0・発議 採掘） | 商標の事実: 採掘の B6 の段（PR 21828・§1.613・PR 21835）。字と反例 2 回: Claude（本文 94fccd） |
+| 6 | 5.4(a)・7.1 | 5.4(a) の義務の肢の頭 "or an obligation" → "or other than an obligation"／7.1 "narrows what it gives for any copy of the Work made available" → "narrows what this Dedication gives"（LH-4 の 7.1 の側を開き直した・議題 95 の政策は変えない） | −5 | 議題 198（5/0/0・5.4(a) は統合とドシエの条件で "or than" から替え、反例で「採ってよい」） | 作成: OpenAI Codex の zip 1228r。組み・反例 2 回（前の 5 人）と独立の反例 2 回: Claude |
 
-**いまの語数**: 5,272。
+**いまの語数**: 5,267。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -37,6 +38,11 @@
 機械（機械層の条件 (c)）: 識別子系の 8 module を前後で回して警告・誤りは同じ（赤くならない）。ただし今の識別子の Check はどれも trials の草案を読まないので、新しい識別子を照らしてもいない。1.8 を repo に適用する日には _lib_applied_license._TAG と _lib_reuse_annotations が新しい形も読むよう先に直す（機械層が作る）。
 逆側: (i) 識別子が長くなり SPDX の短い識別子の慣行から外れる（語の形の識別子は Community-Spec-1.0 などに在る）。(ii) 出す版が 1.4 の間は審査者が見る識別子は ACD-1.4 のままで、得は 1.8 を出す日からしか生じない。(iii) 版をまたいで同じ献呈が 2 つの識別子の形を持つ。
 
+**6（議題 198）**: 5.4(a) は意味を明らかにした。効果は CHANGES-ACD-1.7.txt の 1.7-38（商標の例外は "an obligation not to do one of those things" を覆わない）のとおり 1.7 と同じで、7.2 に入る人と提出者は別の読み（義務を 5.4 の柱書の列挙の側に置く）を論じる余地を失う —— 1.8 の一覧で「受け手に広い」とは書かない（書けば 1.7 では義務が 5.1 の外だったと起草者が認めた形になる・ドシエ・機械層）。"or than"（+1）は than の結び先は 1 つに決まるが珍しい形で、審査者や文法の道具が誤記と見るので、"or other than"（+2）を採った（統合・ドシエの条件・反例で括弧の中の other than とも柱書とも取り違えない）。字を変えずに CHANGES で読みを言い切るだけ（+0）の道は、1.7 の字のままでは 5.4(b) の同じ形 "or an obligation not to make …" が列挙の側にあるために対比で列挙の側に読む向きが残るので採らない（統合の条件）。
+7.1: 受け手に広い —— 漏れた写し・守秘の下で受けた写し・献呈者の手元の写し・Result について 7.1 が確かに届く（LH-4 の内部 13 の懸念〈10.2 の「守秘の外へ」が 7.1 に借りられる〉が 7.1 では消える）。献呈者は未公開の写しや同じ Work の別の形の版（1.2 の any form and medium・提出で献呈者になった会社を含む）を後から狭める足場を失う。7.1 の変更は 5.2 を狭める意図ではない（ドシエが 1.8 の開示に英語で 1 文）。7.1 は 5.5(b) が残す規約を無効にしない。LH-4 の行は場所を「5.2（2 か所）」へ直し、7.1 の側は 1.8 で閉じたと書く（議題 95 の「made available の行為者を名指さない」は変えない —— 7.1 では限りごと外すので行為者の問いが消える）。
+前例（採掘・spdx/license-list-data の text/ を commit cc4fe1ac で 2026-12-28 11:14 UTC に gh api で再取得・窓は §1.537 の承認済み 56 本・空白を均し大小文字無視）: 7.1 と同じ働き（後から狭めても既に在る許しは残る）の条は 14 本で、全部が写しか公表の物に限ってある —— 版の条 9（published の物に限る APSL-2.0・MPL-1.1・PHP-3.01・RPL-1.5・SPL-1.0・Watcom-1.0、受け取った物に限る CPL-1.0・EPL-1.0・EPL-2.0）と終了の条 5（GPL-2.0・GPL-3.0・AGPL-3.0・LGPL-2.1・LGPL-3.0）。限りの無い形は CAL-1.0 の撤回の 1 本だけ。これらは版や終了の条で、献呈者の後の言明を扱う条ではない（働きが近いだけ・「同じ条」と書かない）。7.1 の変更は前例より受け手に広い側へ離れる。
+逆側: (1) 本文に残る made available は 5.2 の 2 か所だけになり、「7.1 では意図して消し 5.2 には残した」という版の間の削除の履歴が、5.2 は提供された写しに限るという対比の読みを強める（字で閉じない —— 5.2 の限りを外すと献呈者の手元の非公開の写しの回避まで許す）。(2) 前例の限りは受け取っていない物に許しを約束しない慎重さでもあり、審査者が「献呈者の手元の未公開の写しまで縛る」と見る読み（採掘）→ 開示へ。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -56,3 +62,4 @@
 - 3: "exhaustion of rights" を逐語で引く 5 か所（CHANGES-ACD-1.7.txt の 1.7-42・CHANGES-ACD-1.7-FROM-1.0.txt の 44・known-limits 34・ACD-1.7-UNIQUE-READING.md 78 行・ACD-1.7-FIRST-CLARITY-TRIAL.md 354 行の T493）、known-limits 26 の "when it first reaches the right" の言い換え。
 - 4: 1.7 の known-limits の狭い通知の項と UNIQUE-READING の 10.2 の行、CHANGES-ACD-1.7.txt の 10.2 の項の言い換え、10.1 の "by name and version" を引く所。
 - 5: 1.8 の識別子を引く所すべて（FROZEN・SUBMISSION-TARGET・REUSE の注釈・適用の通知・SPDX の行・README と入口の版の名）。適用の通知を照らす道具は機械層が先に両方の形を読むよう直す。
+- 6: 開示 §2 の 2 項（7.1 を外して 5.2 だけに）・34 行の Item 2・LH-4（場所を 5.2 へ・7.1 は 1.8 で閉じた）・LH-118 の根拠の引用・ACD-1.6-UNIQUE-READING.md の 5.4(a) の行。
