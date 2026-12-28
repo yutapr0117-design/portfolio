@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -611,6 +611,54 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 **⚠ 2026-12-25 に英語の答えを、出す版 ACD-1.4 の実測へ書き直した。** 旧文は 1.0 と 1.4 を行の数（597 と 701）だけで述べ、長い理由を「操作条項の多くが理由の説明だから」とし、§8.3・§9.4・§11.4・§12.4 が自分の理由を述べると例を挙げていた。これは 1.0 の本文の話で、1.4 には当たらない —— §8.3・§11.4・§12.4 の理由の文は 1.4 には無く、§9.4 は案内だけになった（理由と説明の文は 1.3 からの分だけで −275 語・[`ACD-1.4-CHANGELIST.md` の「語数の内訳」](ACD-1.4-CHANGELIST.md)）。操作条項で *because* を使う条は 1.0 の 9 条から 1.4 の 2 条（§6.5・§10.4）へ減っている（2026-12-25 に第 1 条より後を数えた）。説明を外してもなお GPL-3.0 より長いのだから、旧文の弁護は、1.4 を開いた審査者の前で崩れる。meta の Q17 は同じことを先に認めていて、この答えだけが残っていた。結びの「説明を外すのは 1.1 でできる簡単な変更」も、1.1 は 2026-09-17 に凍結済みで、外しても短くならなかった。**逆側**: (1) 弁護が弱くなる。長さを認めるだけで、減らした本文は出す版に無い。(2) 3,888 語の別の提出への評を自分から引くので、同じ物差しを招く。提出の材料と入口がどちらも先に述べている弱点なので、ここだけ伏せる方が損だと読んだ。(3) 1.5 が門を通らなかったことも出る（`GATE-REPORTS-1.5.txt`・errata E98〜E105）。伏せて「短い版がある」とだけ言えば、なぜそれを出さないのかを聞かれる。(4) 数え方で差は変わる —— GPL-3.0 の題名からの数は前文を含み、ACD-1.4 も含む。条文だけの差は +925 語で、題名からの +235 語より大きい。
 
 **2026-12-26 訂正**: 結びの段は、1.5 の次の草案を *"The next draft, built on it"* と書き、1.6 の確定（2026-12-25）と、1.6 も門を通らなかったことを落としていた。上限（5,644 語）だけを挙げて実測を言っていなかったので、いまの草案の語数を日付つきで置いた（区切り線より後・空白区切り）。**逆側**: 門で落ちた版が 2 つ並び、短くした本文が 3,479 語から 5,251 語へ戻ったことも見える。meta の Q17 は同じ 2 点を先に認めている。
+
+### A3b. 使うだけの人も、5,879 語を読むか、法律家に聞く必要があるのか（2026-12-28 追加・issue 21822）
+
+> **English (reference material; the owner answers in their own words):**
+>
+> Not in order to keep to the terms, because the terms ask nothing of that person. Whether they need
+> advice about things the text does not cover is a separate matter, and the table says which.
+>
+> Reviewers have asked this apart from length. In 2015 Simon Phipps wrote that a good open source
+> licence gives developers [*"the certainty that they have permission granted in advance"*](rounds/2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt#L37-L37),
+> and that if it is reasonably necessary to consult an adviser to know whether a use will be
+> acceptable, [*"they don't have certainty"*](rounds/2015-09-license-review-liliq-phipps-certainty-permission-granted-in-advance-observed.txt#L42-L42).
+> In 2019, on the Cryptographic Autonomy License, Bruce Perens wrote [*"I am not recommending approval until the actual complexity of the license"*](rounds/2019-04-license-review-cal-approval-observed-3of61.txt#L665-L666)
+> *"as faced by a non-developer user is much better bounded"*, and later that a person who
+> [*"simply runs Open Source software and does not modify it"*](rounds/2019-04-license-review-cal-approval-observed-28of61.txt#L401-L401)
+> should not need to read and understand the licence.
+>
+> | What the person does | What ACD-1.4 asks of them | What the text cannot tell them |
+> | :-- | :-- | :-- |
+> | Runs, copies or studies the Work, or trains a model on it | Nothing (§§6.1, 10.1, 10.2). They hold the permission even if they have never heard of it (§2.3) | Whether someone else's material is in it (§2.7), whether it holds another person's personal data or likeness (§11.4), and whether a patent the Dedicator does not control reads on it (§8.5) |
+> | Changes it, passes it on or sells it | Nothing. No notice to keep and no change to mark (§10.2), and they may use their own terms (§4.5) | The same, and the ordinary law on trademarks and false statements (§§11.1, 11.3) |
+> | Gets round a technical lock that the Dedicator put on a copy, for a permitted use | Nothing. The Dedicator authorises it to the fullest extent the law permits (§5.2) | Whether the law where they are lets a rightsholder authorise it |
+> | Submits a change to the project | **This person should read it.** Unless they say otherwise when they submit, they become a Dedicator of the change (§2.6), which includes a patent licence (§8.1) and cannot be withdrawn (§2.2) | Whether the change is theirs to give, for example where an employer owns it |
+> | Applies ACD-1.4 to their own work | **This person should read all of it.** It cannot be withdrawn (§2.2) | Whether to take legal advice first. No lawyer has reviewed the text (A1) |
+>
+> For the first two rows the permission under copyright and similar rights is in four short clauses:
+> §§2.3, 4.1, 10.1 and 10.2, 132 words together. The patent licence is separate, in §§8.1 and 8.4.
+> §4.4 adds that nobody has to work out whether the surrender in Section 3 is effective in their
+> country.
+>
+> Three limits. First, relying on four clauses means trusting that the other 76 do not take them
+> back. We say they do not; a reader who wants to check has to read the rest, and no lawyer has
+> checked it for them. Second, the notice in §16.1 says *"No rights in this work are reserved"* and
+> lists trademarks, names, privacy and data protection as not granted, but it does not say that the
+> Work may contain other people's material. A person who reads only the notice will not see §2.7.
+> Third, someone who agreed to pay for a copy or a service still has that agreement to keep
+> (§§5.1, 5.2(b)).
+
+**なぜこう答えるか**: A3 は長さを認める答えで、「長いと誰が困るのか」には答えていない。決める側は、使うだけの人にかかる負担を長さと別に問うてきた。Phipps 氏と Perens 氏の通は日本語の記録（`review-readings-10.md` §1.552 項 8・`review-readings-7.md`・`gap-measurements.md`）で読んでいるが、英語の面には引いていなかった。答えの芯は「求めることは無い」で、同じ表に「本文が教えられないこと」を並べた。前だけを書けば、Phipps 氏の言う確かさを満たしたと読めてしまうからである。
+
+**逆側**:
+
+- **Phipps 氏の確かさは「条件が無い」より広い。** 他人の素材・特許・個人情報の列は、使う人が誰かに尋ねる理由として残る。どの承認済みのライセンスにも残るものだが、ACD は §2.7・§8.5・§13.2 でそれを自分から書くので、目に付きやすい。
+- **Perens 氏の 2 通は CAL への反対で、ACD への賛成ではない。** 同氏は、使うだけの人に義務を課す条を問うた。ACD にその条は無いが、同氏は法律家の関わらない本文を承認するなとも書いている（不利な事実 347）。
+- **この反対は CAL の承認を止めなかった。** CAL は改稿の後、2020-02 に承認された（`review-outcomes.md` §1.126）。ここで満たしていても、承認の理由になるとは言えない。
+- **通知の文例の隙は、出す版では直らない。** 1.4 は凍結している。1.8 を開いたら、§16.1 の文例に §2.7 の 1 句を足すかを比べる。
+
+**数え方**: 132 語は 1.4 の 4 つの条の本文を空白で区切って数えた（2.3 = 46・4.1 = 26・10.1 = 24・10.2 = 36。条番号は除く）。残りの 76 は 80 項からこの 4 つを引いた数である。
 
 ### A4. §6 は copyright ライセンスとして冗長ではないか
 
