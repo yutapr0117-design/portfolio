@@ -51,6 +51,38 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・2026
 | **1.9** | 「Contribution」= Work に取り込まれるために意図的に提出される著作物（改変・追加・訂正・翻訳・付随資料を含む）。意図的とは、本人により、または本人のために、その目的で提出されたこと。議論のためだけに送られた素材と、本人が「Contribution ではない」と標示した素材は除く。提出の宛先は 2 つで、Dedicator か、[*"offering the Work with a notice of this Dedication to the public or to those invited to contribute"*](ACD-1.4.txt#L121-L128) である repository / forum（T107 でカンマを外し、通知の句を *offering* に密着させた）。限定は Dedicator 宛てにも掛かる（*"in either case offering the Work"*・T36）。§2.6 で Dedicator になった過去の寄与者へ私的に送った変更も、その宛先が通知付きの Work を公衆または寄与を招かれた者へ提供し、変更が Work への取込みのために意図して提出されたなら、定義から当然には外れない。過去に寄与したという事実だけでは、宛先の提供についての要件を満たさない。「寄与を招かれた者」は宛先ではなく、repository / forum が Work を提供する相手であり、語順がそれを示す（T35）。Dedicator 宛ては 1.0 から在るが、T36 で提供の限定が掛かった。repository / forum は 1.0〜1.3 では「Dedicator が保守する」ものだった（errata [E65](ACD-1.0.errata-2.md)・T19 で宛先を改め、表示（T24）と提供の相手（T29）はその後の読みで足した・計 +15 語） | §2.6 が、別の書面無しに寄与を本 Dedication のもとに置く仕組みを支える（*"This Dedication requires no separate instrument, assignment, or agreement to place a Contribution under it."*・T84 の前は *is needed* の受け身で、何が要らないと言うのかの主語が無かった）。1.0〜1.1 の §2.6 は、書面を受け入れの条件にすることも禁じていた。1.0 の解説が「CLA 無しで取り込む」と書いたのはこのためである。1.2 でこの禁止を外し（errata [E22](ACD-1.0.errata.md)）、1.4 の §2.6 は、ほかに何を求めるかを *"a matter of project governance and is not addressed here"* とする。CLA を禁じても勧めてもいない。また §2.6 は受け入れを義務づけないので（*"obliges the Dedicator to accept anything"* を否定している）、Work に取り込むかどうかは別の問題である。1.0〜1.3 では、保守が Dedicator でない者へ移ると、同じ repository への提出が寄与にならず、§2.6 の経路が切れた（適用の問いなので §15.1 では補えない）。表示を要件にしたのは、表示を外したミラー（§10.2）への寄与で、ACD を見ていない人が Dedicator になる読みを閉じるため。提供の相手を公衆か招かれた者に限ったのは、通知ごと社内に vendor したコードへ従業員が変更依頼を出すと、会社が Dedicator になって改変と特許を出す読みを閉じるため。招かれた者を入れたのは、非公開で開発してから公開するチームで仲間の寄与が外れ、§2.6 の識別の約束が公開前の履歴全体に掛かるのを避けるため。**逆側**: ACD のままの fork への寄与も入る。その保守者が Dedicator でなければ、§2.6 の識別の約束を負う者がいない。OSI 理事の Berkus 氏は、寄与者に関する条項はプロジェクトの文書と統治に置くもので、ライセンスに置く場所は無いとした。効果についても「no-op」と述べた（#286）。1.4 は文を変えていない。§2.6 は inbound=outbound と、断られた・除外された素材を識別する Dedicator の約束を述べ、それ以外は統治に委ねる（*"is a matter of project governance and is not addressed here"*）。同じスレッドで Chestek 氏は本文での明示を支持した。ただし寄与者を Dedicator にする分、通常の inbound=outbound より重く（特許と放棄が及ぶ）、足りるかは OSI の判断である。寄与者とその雇用者は、寄与が §8.4 を通じて、学習されたモデルにまで特許の許諾を運びうることを予期しないかもしれない（#313・UPL の審査で Ingo 氏が述べた「驚き」）。記録の読みでは、許諾は寄与者が出した内容に従う。そのため、1 行の寄与がプロジェクト全体の請求項を出すという同じ審査での懸念は移らない。§2.6 は、提出の時に断る道（*"unless they state otherwise at the time of submission"*）を残す。寄与の意図が放棄の意思として足りるかは未決（`QUESTIONS-FOR-COUNSEL.md` の問 4） |
 | **1.10** | 「Reservation」= 権利者が TDM や機械学習モデルの開発への利用について、許諾を留保する・差し控える・opt-out すると称する一切の手段。行為・表示・メタデータ・信号・契約条項などを含む。**EU DSM 指令 4 条 3 項**の留保と、同様の効果を持つ国内法・国際法の規定によるものも含む | **本文が引用する唯一の外部法令**。§6.2 が「留保しない」と述べるとき、何を留保しないのかが特定される。§15.5 は、法令への参照がその改正・置換・再制定後の法令を含むと定める。§6.2 / §6.3 の宣言が何かを生むかは未決（`QUESTIONS-FOR-COUNSEL.md` の問 6）。前もって留保しないと約束できるか、権利者でない者の留保が効くか、がその中身 |
 
+### Do the defined names say what they mean? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words.*
+
+Reviewing another licence in October 2025, Carlo Piana objected to calling something "Source Code Form" when the
+definition covered much more than source code: [*"it is not good practice to define something with a name which is misleading"*](rounds/2025-10-license-review-modelgo-piana-misleading-defined-name-observed.txt#L30).
+Piana was not writing about ACD. Put to ACD-1.4, **the remark lands on two of the ten names, *Dedication* and *Computational Use*, and in part on a third, *Machine-Generated Material*.**
+
+| Name | Does the definition go beyond the name, or stop short of it? | Whom the difference helps, and whom it costs |
+|---|---|---|
+| *Dedication* (§1.1) | **Beyond.** It is the whole document: a surrender, a licence, patent grants and promises. The name says only the first | It costs the text itself: a reader may take it for a public-domain statement and nothing more. §4.4 says the licence does not wait for the surrender to work |
+| *Moral Rights* (§1.2) | A little beyond: also other rights of a personal character that the law gives an author | It helps You: the waiver and the promise in §12 reach further |
+| *Work* (§1.3) | A little beyond: any material the notice is applied to, data included, whether or not it is a "work" in law | It helps You |
+| *Dedicator* (§1.4) | As named: whoever applies the Dedication. By §2.6 that includes a person who sends a Contribution | It costs a contributor who does not expect the word to mean them. §2.6 says so in terms |
+| *Covered Rights* (§1.5) | Short: patents, trademarks, moral rights and privacy are outside it, and the definition names the section that deals with each | A reader who stops at §4 could think that patents are left out. They are licensed in §8 |
+| *You* (§1.6) | Beyond the everyday word: it includes an automated system | It helps the person behind the system, who gets the same permission |
+| *Computational Use* (§1.7) | **Beyond.** It includes making, distributing and using the resulting model or output; distributing is not computing | It helps You in §§6.1, 6.4 and 8.4. It needed one exception: the last paragraph of §5.2 keeps the Dedicator's own other material outside the promises *"even where using that material is a Computational Use of the Work"* |
+| *Machine-Generated Material* (§1.8) | **Beyond in part.** It includes material made *"in substantial part"* by a system and then edited by a person | It helps You: the Dedicator *"asserts no right in Machine-Generated Material"* (§9.2), and You need not work out which parts those are (§9.3) |
+| *Contribution* (§1.9) | Short of the everyday word: discussion, and anything marked as not a Contribution, is out | It protects the person who sends it |
+| *Reservation* (§1.10) | A little beyond: any signal by which a rightsholder *"purports to"* opt out, whether or not it works in law | It helps You: the Dedicator makes none (§6.2) |
+
+**Why the wide names do less harm here than in a licence with conditions.** Where a licence sets conditions, a
+definition wider than its name can widen what a recipient has to do. ACD-1.4 puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator (§10.1), so
+a definition that is wider than its name widens a permission or a promise, not a duty. The two costs in the table fall elsewhere: on a
+contributor, and on the clarity of the text.
+
+**What this does not settle.** Whether a name misleads is for the reader to say, and we wrote the names. No lawyer has
+checked this table. The text is frozen, so ACD-1.4 keeps all ten. The name of the instrument itself was
+reconsidered in October 2026 and kept (B6 in [`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-BOTTLENECKS.md)).
+
+**出す版を 1.7 へ替える日（issue #21790）**: 1.7 草案は定義語が違う（*Covered Material*・*Result* など）ので、表はその版の §1 で作り直す。読みの元は `ACD-1.0.review-readings-10.md` の「名」の節。
+
 ## §2. SCOPE AND EFFECT
 
 適用範囲と効力の発生。撤回できないこと、受諾が要らないこと、**互いに独立した何層もの構成**、承継人を拘束すること、倒産手続を条件にしないこと。この instrument の骨格はすべてここにある。条番号は 1.0 から変わっていない。ただし本文は §2.1 を除く 8 条が 1.0 から変わった。1.4 草案で 1.3 から動いたのは §2.1 を除く 8 条である（§2.2・§2.4・§2.5・§2.9 も、各行が書くとおり語が変わった）。**未決**と書いた点は、記録が `QUESTIONS-FOR-COUNSEL.md` で開いた問いとして扱っているもので、問の番号を添えた。
