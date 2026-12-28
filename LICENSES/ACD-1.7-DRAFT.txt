@@ -32,7 +32,10 @@ ACD-1.7 -- DRAFT. NOT IN FORCE. NOT SUBMITTED. NOT APPLIED TO THIS REPOSITORY.
   Dedication stays with that organisation -- Section 2.5(a) requires the
   Dedicator to identify it and waives direct collection so far as the Dedicator
   can; the draft deliberately leaves that organisation's right in place,
-  because it is not the Dedicator's to give). Still open as to the list of
+  because it is not the Dedicator's to give). Found after this text was fixed
+  for its gate, and so open: E116 (whether the contract for the Dedicator's own
+  service may restrict a copy of the Work obtained elsewhere -- Sections 5.5(b)
+  and 5.6). Still open as to the list of
   changes that was read at the gate of ACD-1.6 (kept as it was read in
   LICENSES/ACD-1.6-CHANGELIST-APPENDIX.md), not as to the text: E109, E110,
   and E111 -- two items that describe one change in opposite terms, earlier

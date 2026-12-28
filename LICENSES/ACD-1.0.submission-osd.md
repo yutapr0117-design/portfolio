@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -320,12 +320,12 @@ withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer abo
 asks for changes is a text that is [*"ambiguous, and while it might comply with the"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L32)
 [*"OSD, it also might not, and so we can't approve it"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L33).
 In February 2026 the Board rejected Project Tick GPL because [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
-Our own [errata](ACD-1.0.errata-2.md) record fifteen places where the frozen words of ACD-1.4 leave a
+Our own [errata](ACD-1.0.errata-2.md) record sixteen places where the frozen words of ACD-1.4 leave a
 point open or can be read two ways. We checked later drafts this way before, but not the version prepared for submission.
 
-**What we found.** One of the fifteen would fail a criterion if its second reading were right: E89, on OSD 7.
+**What we found.** One of the sixteen would fail a criterion if its second reading were right: E89, on OSD 7.
 We think that reading is wrong, and the reason is in the words of other clauses, but a reviewer has called
-a similar phrase in another licence not acceptable. On the other fourteen, neither reading takes away a freedom that the
+a similar phrase in another licence not acceptable. On the other fifteen, neither reading takes away a freedom that the
 criteria ask for.
 
 | Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
@@ -339,6 +339,7 @@ criteria ask for.
 | **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
 | **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
 | **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
+| **E116** §5, closing paragraph | The contract for the Dedicator's own paid service may tell the customer not to run, sell, or compete with a copy of the Work that the customer got elsewhere | OSD 1 and 6 | No. The licence itself carries no such limit: the permissions of §§4 and 8 stay on both readings, and so does every other person's. What would be lost is a promise about the Dedicator's separate contracts, which MIT and Apache-2.0 do not make at all. We think the words of §5.2(b) and §2.2 forbid the term, but a reviewer who looks for a ban on competing will stop here (added 2026-12-29) |
 | **E107** §3.2 | A society to which the author had entrusted the right may still ask for payment. This is a point the text leaves undecided, not one that has two readings: §3.2 cannot surrender what the author no longer holds | OSD 1 | No. The Dedication asks for no fee. The recipient's position can still be worse, as 3b-ii says |
 | **E96** §3.2 | None is worse for a recipient. The doubt is whether the Dedicator keeps claims for the past | OSD 1 | No |
 | **E92** §1.2 | A performer's moral rights are not waived | OSD 3 | No. The text asks for nothing, and many approved licences do not mention moral rights |
@@ -364,7 +365,7 @@ ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-
 **What stays against us.**
 
 - In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
-- The list is what we have found. Fifteen entries are not a proof that there is no sixteenth.
+- The list is what we have found. Sixteen entries are not a proof that there is no seventeenth; until 2026-12-29 this line said fifteen and sixteenth, and E116 was the sixteenth.
 - This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
