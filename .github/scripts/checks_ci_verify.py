@@ -670,7 +670,7 @@ def run(ctx):
             (b"Redistribution is unrestricted.", "0", "S3", "full", (2, 2)),
             (b"You must retain this notice.", "明示", "S3", "short", (2, 2)),
             (b"You must retain this notice.", "明示", "S3", "long", (2, 2)),
-            (b"Redistribution is unrestricted.", "0", "—", "full", (0, 2))):
+            (b"Redistribution is unrestricted.", "0", "—", "full", (2, 2))):  # 比べる本が無い: 「再現した」と結ばない
         _h489 = hashlib.sha256(_body489).hexdigest()
         with tempfile.TemporaryDirectory() as _d489:
             (Path(_d489) / "Example.txt").write_bytes(_body489)
@@ -685,7 +685,8 @@ def run(ctx):
             for _mode489 in ([], ["--express"]):
                 _rc489 = _codes489[bool(_mode489)]
                 _word489 = ("This reproduces" if _rc489 == 0 else "REVIEW REQUIRED" if _rc489 == 1 else
-                            "no licences with an express patent grant" if _codes489 == (0, 2) else "comparison is incomplete")
+                            "comparison is incomplete" if (_grant489, _scope489) != ("0", "—") else
+                            "no licences with an express patent grant" if _mode489 else "no S2 or S3 rows")
                 _r = subprocess.run([sys.executable, str(_sc489 / "measure_patent_reach.py"), *_mode489], cwd=ROOT, text=True,
                                     capture_output=True, timeout=60,
                                     env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "GAP_CENSUS_CACHE": _d489,
