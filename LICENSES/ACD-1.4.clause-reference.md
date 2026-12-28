@@ -113,21 +113,22 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 |---|---|
 | Taking up the permission | Nothing to accept, sign, register, notify or request, and You "need not know of this Dedication" (§2.3) |
 | You got the copy from someone else | You are "You" in your own right (§1.6, §4.6), and the Dedicator's licence runs to You (§4.1), whatever terms the person in between added |
-| Later on: reporting, crediting, sharing changes | None: You need not "inform anyone of anything" (§10.2), and a request from the Dedicator "is a request and not a condition" (§10.3) |
-| The Dedicator dies, is wound up, or sells the rights | The successor is bound "to the fullest extent the law permits" (§2.8, §2.9). No permission waits for a successor to be found |
+| Later on: reporting, crediting, sharing changes | None: You need not "inform anyone of anything" (§10.2), and a request from the Dedicator "is a request and not a condition" (§10.3). The one exception is §10.1's "other than in Your capacity as a Dedicator": if You submit a Contribution You become a Dedicator as to it (§2.6), with the duties a Dedicator has. A use alone never does that |
+| The Dedicator dies, is wound up, or sells the rights | The successor is bound "to the fullest extent the law permits" (§2.8), and no part of the Dedication is conditional on, or suspended by, an insolvency proceeding (§2.9). Errata E112 records a gap: a company that absorbs the Dedicator may not license the patents it held on its own |
 | Place, purpose or scale of the use | No condition as to any of them (§4.3) |
 
 **Where a relationship can still come back.**
 
 1. **Patents, on one reading.** §8.1 licenses claims where the infringement is caused by the content of the Work "as made available by the Dedicator". We mean *what* was made available. Read as *from whom the copy came*, it would leave
    out everyone who got the copy from a mirror, and that reading fails Phipps's test. We think §1.6 and §4.6 exclude it; the words stay in the frozen text ([`errata-2.md`](ACD-1.0.errata-2.md) E89).
-2. **The promises.** A person who did not deal with the Dedicator may rely on the covenants only "to the extent a jurisdiction gives effect to such reliance" (§5.3). The licences in §4.1 and §8.1 do not depend on that.
+2. **The promises.** A person who did not deal with the Dedicator may rely on the covenants in §§2.5, 5.1, 5.2 and 8.6 only "to the extent a jurisdiction gives effect to such reliance" (§5.3). §5.3 itself says that "Sections 3 and 4 operate in their favour independently of Section 5.3". It does not say so of §8.1: that the patent licence does not depend on §5.3 is our reading, because §8.1 grants the licence to "You" and §1.6 makes anyone exercising a permission "You". The patent covenant of §8.6 does depend on §5.3.
 3. **Other people's rights.** §2.7 and §11.4 give nothing that belongs to someone else. If the Work contains such material, You may need that person, and the Dedicator does not promise that it is free of it (§13.2).
-4. **A hosted service.** If the Dedicator only runs the Work for others and gives out no copy, the terms of that service apply (the last paragraph of §5.2). ACD does not oblige anyone to publish a copy.
+4. **A collecting society.** Where the author entrusted a right to remuneration to a collective management organisation before applying the Dedication, §3.2 cannot surrender what the author no longer holds, and a recipient may be asked to pay that organisation. Nothing in ACD-1.4 says which works or rights are affected ([`errata-2.md`](ACD-1.0.errata-2.md) E107, adverse fact #341 in [`against-2.md`](ACD-1.0.against-2.md)).
+5. **A hosted service.** If the Dedicator only runs the Work for others and gives out no copy, the terms of that service apply (the last paragraph of §5.2). ACD does not oblige anyone to publish a copy.
 
 **What this does not show.** Many approved licences meet the same test, so it is no reason for a new one.
 
-**問いの出所と限り**（日本語・issue 21839）: ACD に向けて問われた記録は無い。同じ文への日本語の 1 項は [`SUBMISSION-MATERIALS-DECIDERS.md`](SUBMISSION-MATERIALS-DECIDERS.md) に在り、「場面は本文に無い」と言い切っていた。ここは、関係が戻ってきうる 4 か所を足した英語の答えである。**逆側**: 1 の読みを退けるのは我々の読みで、審査者（Chestek 氏 2025-10-23）は似た語を「許容できない」とした。
+**問いの出所と限り**（日本語・issue 21839）: ACD に向けて問われた記録は無い。同じ文への日本語の 1 項は [`SUBMISSION-MATERIALS-DECIDERS.md`](SUBMISSION-MATERIALS-DECIDERS.md) に在り、「場面は本文に無い」と言い切っていた。ここは、関係が戻ってきうる 5 か所を足した英語の答えである。**逆側**: 1 の読みを退けるのは我々の読みで、審査者（Chestek 氏 2025-10-23）は似た語を「許容できない」とした。
 
 ## §3. DEDICATION OF COVERED RIGHTS
 
