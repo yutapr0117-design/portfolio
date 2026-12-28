@@ -13,11 +13,11 @@ canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES
 
 ## Why
 
-合議の議題（191〜198）が「受け手が失う物は 1.8 の開示に書く」を条件にした。移す日まで記憶に預けると落ちるので、採った日に行を立てる。
+合議の議題（191〜202）が「受け手が失う物は 1.8 の開示に書く」を条件にした。移す日まで記憶に預けると落ちるので、採った日に行を立てる。
 
 ## How
 
-ドシエの役が書く。字と票の権威は `CHANGES-FROM-1.7.md`。各行に議題の番号と票の状態、材料の作成者（OpenAI Codex）と取り込み（Claude）を書く。
+ドシエの役が書く。字と票の権威は `CHANGES-FROM-1.7.md`。各行に議題の番号と票の状態、材料の作成者（OpenAI Codex）と取り込み（Claude）を書く。議題 200〜202 の行と、移す日に使う英文の下書きは F に在る。
 
 ## Constraints
 
