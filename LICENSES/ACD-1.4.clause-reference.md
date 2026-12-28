@@ -178,7 +178,7 @@ in §4.1, §4.2 and §8.1, so the question reaches it.
 product. The author of the UPL gave that reason in the same 2014 thread: a file under the MIT License goes into a GPL-2.0 program,
 and the recipient must get [*"each and every part"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L318) under GPL-2.0. (2) If a court somewhere doubted that a notice reaches a
 person the Dedicator never dealt with, that person would still have what the distributor gave. (3) Leaving it out also draws comment:
-in January 2026 McCoy Smith called the curl licence [*"a worse version of MIT"*](rounds/2026-01-03-license-discuss-curl-license-observed.txt#L157) because it omits *"most notably "sell" and "sublicense""*.
+in January 2026 McCoy Smith wrote that they would argue the curl licence is [*"a worse version of MIT"*](rounds/2026-01-03-license-discuss-curl-license-observed.txt#L157) because it omits *"most notably "sell" and "sublicense""*.
 
 **Approved licences go both ways.** MIT-0 lists [*"sublicense"*](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt#L28), and the UPL allows its rights to be sublicensed
 [*"on either these or other terms"*](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L29). GPL-3.0 says [*"Sublicensing is not allowed; section 10"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L207) *"makes it unnecessary"*.
