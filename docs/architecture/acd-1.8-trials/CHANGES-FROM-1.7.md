@@ -10,8 +10,9 @@
 | 1 | 5.6・7.2(c) | 5.6 の列に「2.5(b) の届く請求」を足す（LH-143・行使だけできる請求項）／7.2(c) の "as an author" を "as author or performer" に（LH-142・1.5 の Moral Rights は実演家を含む） | +3 | 議題 191（5/0/0） | 作成: OpenAI Codex の zip 1228r（287 項）。組み・反例 2 回: Claude（前の 5 人の統合の workflow） |
 | 2 | 7.5・7.2(b) | 7.5 の列を "a claim that Section 2.5(b) reaches, a right to enforce one" に（"a Patent Claim" と "a claim of a patent" を消す）・時の句を "when it is transferred or dealt with" に／7.2(b) の条件を "if that licensee or secured party is or becomes entitled to enforce it or recover for its infringement against others" に 1 つにまとめる | −13 | 議題 192（5/0/0） | 作成: OpenAI Codex の zip 1228r と 1228s（72013）。組み・反例 3 回: Claude |
 | 3 | 6.1・2.2 | 6.1 の "exhaustion of rights" を "exhaustion" に（文の順序と nevertheless は 1.7 のまま）／2.2 末文の "the licence in Section 2.2 reaches only what" を "Section 2.2 reaches only what" に（5.4(a)・5.6 と同じ形） | −5 | 議題 194（5/0/0・統合の反対で 6.1 の順序を変える形を退けた改案） | 作成: OpenAI Codex の TWINFACT17-81029・BRIDGE28-0001。直し・反例 2 回: Claude |
+| 4 | 10.1・10.2・1.11 | 10.1 "names this Dedication by name and version" → "identifies this Dedication and states its version"／10.2 の狭い通知の除外を 2 文に: 素材を wholly 他の条件の下に置く通知と、（要望の形を除き）本献呈を名指して wholly 外と述べる通知だけが、その献呈者が公開（寄与なら提出）の時までに置いたときに外す。10.4 の道も同じ／1.11 "wholly under other terms" | +32 | 議題 197（5/0/0・議題 193 の束 1 を割った 1a・3 版目） | 作成: OpenAI Codex の zip 1228r・TWINFACT17。組み・反例 11 回（束 1 の 1〜8 版・1a の 3 版）: Claude |
 
-**いまの語数**: 5,236。
+**いまの語数**: 5,268。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -20,6 +21,13 @@
 **2（議題 192）**: 受け手が失う物: (1) 売買の時には 2.5(b) が届かず後で届く請求項の転得者を 7.2(b) で名指せない場合（議題 88 の D と同じ向き・最初の買い手は 7.2(a) の assigns で縛られ、2.3 の許諾は売った後も 1.7 の定義どおり残る）→ 1.8 の known-limits と不利な事実の候補に項として残す（ドシエ・統合・採掘の条件）。(2) it を後ろの a claim と読めば 2.5(d) の権利の譲受人の名指しが遅れる弱い読み。"dealt with" は時の句だけに働く語で、担保の設定と差押えを入れるために licensed を替えた・移転の時の測りは transferred（7.2(b) と同じ語）。約束の対象を非排他の許諾まで広げる読みは反例で確かめて立たなかった（統合・ドシエの条件）。献呈者に重い: 後の担保や差押えで前の譲渡が 7.5 違反になる読み（8.2(c) で上限の外・9.1 は献呈者を助けない）・2.5(d) の請求が載る権利に担保を付ける時も服させる。権利者に重い: 献呈前から行使できる担保権者・賠償金だけの担保権者（recover）・担保を取った共有者（2.1 の例外が早く終わる）。逆側: "dealt with" は 1.7 の字より広い語で、どの取引が入るかを準拠法に委ねるので、審査者には曖昧さが増えたと読まれうる —— −13 語の得とこの費用を並べる。"that licensee" は名詞 licensee が先に無い（効果は動かない）。±0 の "the licensee or secured party" は 2 版目で「L が行使できれば担保権者 S まで縛られる」と壊れた形なので採らない。
 
 **3（議題 194）**: 受け手が失う物は無い（効果は 1.7 と同じ）。"exhaustion" だけでは特許の消尽だけと読む人がいうる —— "of rights" は著作権の消尽（頒布権）も含むと示していた。前の "statutory exceptions" と並ぶので、どちらの読みでも残す向きは同じで受け手は失わない（ドシエ）。"exhaustion of rights" を名で探す審査者や道具（他のライセンスとの比べ）が引っかからなくなるので、元の語をここに書く（機械層）。EU の読み手には術語の手がかりが 1 つ減る（採掘）。審査者は "patent exhaustion" と書く（Smith 2025-02・03・09、Fontana 2026-08・採掘）。Codex の字のままの形（6.1 の文の順序を入れ替え "It gives no other patent licence" とする −3）は、other が「2.3 の明示の許諾以外」とも読めて前の文と衝突するので採らない —— 1.7 は nevertheless の順序でこの衝突を解いている（統合の反対）。2.2 の "when it first reaches"（it が上流の許諾を指しうる）と "or later"（T473・T474 で退けた形）も採らない。
+
+**4（議題 197）**: 1.7 の「追加の条件・4.4・Reservation だけ・著作権表示は何も外さない」の 2 文と 10.4 は 1.7 の字のまま（書き換える形は 8 回の反例で毎回新しい割れを出した → 束 1b に残す）。
+受け手が失う物（開示の一番上と 1.8 の不利な事実の候補の両方に・統合とドシエと機械層の条件）: 献呈者が公開の時までに置いた全部否定の通知（「This file is not under ACD-1.8」）に当たるファイル。1.7 では other terms でないので外れなかったと読める。初公開の前の 1 行でファイルの著作権と 2.3 の特許の許諾が外れ、献呈者自身の手直しを含みうる。同じ重さの逆側: OSD 上は作者の選択で、1.7 より作者の意図に忠実になる向き。審査の記録に、決める側が否定の通知や二重ライセンスの片方だけの表示を論じた直接の前例は 0（採掘・~/osi-archive-cache 全 508 か月・取得 2026-11 まで・決める側の名の通の本人の文）。近いのは Chestek 氏 2019-12-06（Mulan PSL）*"Hmm, except that it gets sticky where each individual contributor to the same project chooses differently. That would be impossible to sort out in a lawsuit."* —— ファイルごと・寄与者ごとの通知が適用を変える仕組みへの懸念で、新しい道はまさにそれ。限りは「その献呈者・その素材・公開（提出）の時まで」。
+受け手が得る物: 素材の一部だけを他の条件に置く通知（「MIT or ACD」・AND の SPDX・一部の条件）がもう素材を外さない。1.11 で一部だけ他の条件に置く場所への寄与も Contribution に残る。10.1 が identifies に広がる。10.4 の道にも wholly と時の基準が字で付く。ミラーや後から足した通知は外さない。
+割れ（ドシエが LH を立てる）: (a) 古い版の否定「not under ACD-1.6」や版の無い「not under ACD」が 1.8 を identifies するか（議題 196 で識別子を全名の形にすると、ACD は本文の名でなくなり、さらに弱まる＝受け手に有利の向き）。素材を特定しない「Some files are not under ACD」は何も外さない（推測・受け手に有利・Berkus 氏 2026-03-15 AI-MIT *"you don't know what copyright applies"* が支える）は (a) の項の 1 文に。(c) 守秘の寄与では 10.2 の時が公開の時へずれ、10.4 の statement は提出の時のまま。(d) 4.4 には however phrased があり 10.2 の例外（request, preference or expectation）には無いので、宣言文の形の要望「This file is not to be used for X」が 4.4 では要求、10.2 では範囲の言明と割れうる。読み手の勧めた "other than by anything Section 4.4 describes"（−1）は、4.4 を指すと however phrased を引き込み平叙の全部否定まで「要望にすぎない」と争う足場になる（1 回目の読み手が "other than as Section 4.4 describes" で示した向き）ので退けた。(e) puts の道は通知全体で判じ、states の道は述べた部分ごとに判じる —— 「This file is under MIT instead of ACD-1.8; please cite us」は puts の道を失いファイルは献呈に残る（MIT のつもりだった献呈者の側の費用・1.7 から在る）。
+戻す道（統合の条件 3）: 1.8 の門の読みでこの条に HIGH が出たら、最初の候補は 1a を 1.7 の字へ戻すこと（bundle1a_v3.py の E を逆に当てる）。
+逆側: +32 語は議題 192・194 の −18 を上回る（審査者の「長い」の向き・Perens 2019 CAL）。1 文目は関係節が長い。9 回以上の反例で毎回割れが出た条で、門の前の読みでまた出うる。10.2 の Reservation の 2 文の割れ（1b の側）は 1.8 の開示にそのまま残る —— 1a で「10.2 を閉じた」と外へ書かない（ドシエ）。
 
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
@@ -38,3 +46,4 @@
 
 語で閉じない（開示に残す）: 7.2(b) が買った特許の分だけ縛るか・速さの下限・先の譲渡や担保と後の献呈の優劣（LH-100・LH-104 の型）。
 - 3: "exhaustion of rights" を逐語で引く 5 か所（CHANGES-ACD-1.7.txt の 1.7-42・CHANGES-ACD-1.7-FROM-1.0.txt の 44・known-limits 34・ACD-1.7-UNIQUE-READING.md 78 行・ACD-1.7-FIRST-CLARITY-TRIAL.md 354 行の T493）、known-limits 26 の "when it first reaches the right" の言い換え。
+- 4: 1.7 の known-limits の狭い通知の項と UNIQUE-READING の 10.2 の行、CHANGES-ACD-1.7.txt の 10.2 の項の言い換え、10.1 の "by name and version" を引く所。
