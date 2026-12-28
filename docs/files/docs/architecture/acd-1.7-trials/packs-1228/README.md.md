@@ -9,7 +9,7 @@ canonical-ref: docs/architecture/acd-1.7-trials/packs-1228/README.md / LICENSES/
 
 ## What
 
-OpenAI Codex の 24 の zip（計 49,622 組）の置き場の説明。
+OpenAI Codex の 32 の zip（計 65,924 組）の置き場の説明。
 
 ## Why
 
