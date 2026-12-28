@@ -48,7 +48,7 @@ Check 489 は合成mboxの8形式を8つの実読取経路へ渡す64対照も�
 - 行の形は本体の表と同じ（`| # | 検査内容（要約） | 級 | 所在 |`）。
 - 同じ番号の行を本体とこの冊の両方に置かない（64 が止める）。
 
-444o の discovery index は、復号した各 skill の description と適用版を照合する。既存2 skill の宣言を個別に求め、別 field の語で代用しない。28組込対照を実 Check 内で実行する。
+444o の discovery index は、復号した各 skill の description と適用版を照合する。既存2 skill の宣言を個別に求め、別 field の語で代用しない。30組込対照を実 Check 内で実行する。
 
 ## Change impact
 
