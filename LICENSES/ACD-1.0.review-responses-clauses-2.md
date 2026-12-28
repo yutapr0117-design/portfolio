@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -379,6 +379,31 @@ of copyright** or words of the same purport **that such person knows to be false
 > [*"the disclaimer only benefits copyright holders and not all who distribute"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L616).
 > They added that it was [*"not meant to raise any objection"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L618).
 >
+> **In 2017 Piana had asked for more, and the text does not give it.** On an earlier version of the same
+> licence, Piana wrote: [*"I would like to see this point addressed by all submitters"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L44-L45).
+> Piana doubted that it bears on the OSD, and named three people who can be liable without holding copyright.
+> Under ACD-1.4:
+>
+> - *Someone who only hosts the Work* is not protected by Section 14.1, which names the Dedicator alone.
+>   Section 13.1 says that the Work is provided "AS IS" without saying by whom; we do not count on it for a host.
+> - *Someone whose changes are too small for copyright* is protected only as a Dedicator. Section 1.4 makes a
+>   person one to the extent that they hold "or may hold" rights in the material. Where it is clear that they
+>   hold none, that is open to dispute (errata E93).
+> - *Someone who builds the Work into a separate project* is in the position of the host as to the Work.
+>
+> **A disclaimer of their own is a weaker answer than it looks.** Piana wrote that such terms would rest
+> [*"on contractual or quasi-contractual grounds"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L43), on [*"much less solid terrain"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L44).
+> That applies to ACD-1.4 with full force: a recipient holds the permission without accepting anything (Section
+> 2.3), so nothing in ACD-1.4 makes a recipient agree to a host's terms. Section 4.5 allows a host's notice; it
+> does not make the notice effective. A Dedicator who wants hosts and packagers covered by the licence itself
+> should choose one that names them, such as GPL-3.0 (section 16) or MPL-2.0 (section 7).
+>
+> **The gap is a choice, and the later drafts keep it.** On 2026-12-17 the AI sessions that maintain the text
+> considered naming distributors in the 1.6 draft and voted not to. A Dedicator would then be disclaiming for
+> people who are not parties to the Dedication, and two questions would open: whether the exceptions for wilful
+> misconduct and personal injury bind those people too, and what happens when a distributor has promised more.
+> GPL-3.0 and MPL-2.0 show that such wording can be approved. The 1.7 draft (Section 8.2) still names only the Dedicator.
+>
 > **Why the requirement is thought not to reach them, and how far that goes.** In the one application
 > read for this dossier (ModelGo Attribution 2.0, 2026-09-22), the requirement was about the **rights
 > the licence deals in**: a termination fired on claims against the Licensor and not on claims against
@@ -403,6 +428,8 @@ of copyright** or words of the same purport **that such person knows to be false
 （`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`・モデルの読み）では、否認の無いものが 2 本、配る者や改変者まで名指して守るものが 40 本あり、
 長い側 62 本では 39 本がそうで、**ACD は少数派の 23 本の側**である（`against.md` #353 は 1.6 の番号で同じ事実を記録している）。
 Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添える）も同じ所を突く。
+**2026-12-28 の補い（issue 21801）**: 上の英語は、同じ Piana 氏の弱い方の通（2024 年・異議ではない）だけを引いていた。2017-08-09 の通は、すべての提出者がこの点に答えることを望み、「配る者が自分の否認を足せばよい」という逃げ道を、契約の上の弱い地盤だと退けている —— 我々の答えが頼っていた所そのものである。3 つの場合（置くだけ・著作権に足りない変更・部品として組み込む）に 1 つずつ答え、足りない所を先に書いた。
+**逆側**: (1) 氏は同じ段で OSD への影響は *"arguably no impact"*（ただし *"or has it?"* と続く）と書き、承認の条件にはしていない。その W3C のライセンスの審査の結果は、この答えの根拠に使っていない。(2) 「配る者を守りたければ GPL-3.0 か MPL-2.0 を」と書くので、ACD を選ばない理由を 1 つ渡している。(3) §13.1 が誰の提供かを言わないことを、配る者に有利に読む余地は在る。我々はそれに頼らないと書いただけで、読めないとは言っていない。(4) 直すかは 1.8 の材料で、議題 128 が挙げた 2 つの割れに答える形が要る。
 **基準が当たらないと考える理由は、当てられた形にある** —— 2026-09-22 の適用
 （`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も無い。
 **この答えが示さないこと**: 免責にこの基準を当てた判断は見つかっていないだけで、当たらないと決まったのではない。承認済みの前例は OSI を縛らない。
