@@ -77,6 +77,12 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        失敗・`>>> ` を持つのに例を集めない module を名指す。作り物の module の self-test も回す (拾い漏れ・失敗の見逃し・循環 import の組を当てる)。
        ADVISORY から始め、BLOCKING へ上げるのは合議 (他人の PR を止めうる)。**逆側**: doctest の無い道具は数に入らない。doctest が正しい
        仕様かは見ない。
+  513. **1.8 の試しの草案 (`docs/architecture/acd-*-trials/ACD-*-DRAFT.txt`) が `--guard` の字の照らしを通る** (ADVISORY・2026-12-28・機械層 d39bc1):
+       次版の草案は門の間 `LICENSES/` の外の trials で書くので、作業中の草案を 1 つと決めて読む Check 468 系を受けない。採用の PR が
+       468u の目印・468r の状態の語・468d の gap・使われない定義語・指す条の無い参照・80 桁・義務語 (468g)・非 ASCII・節番号の連番を
+       落としても、`LICENSES/` へ移す日まで誰も鳴らなかった。trials の草案ごとに `measure_clause_overlap.py --guard` を別の process で回し、
+       rc が 0 でない草案と ⚠ の行を名指す。草案が 1 つも無ければ OK と言って数 0 を名乗る。ADVISORY から始め、BLOCKING は合議。
+       **逆側**: 語数・冒頭の一覧・CHANGELIST の照合 (468n / 468s / 498 (k)) は当てない。字が当たるかだけで、効果が動くかは見ない。
 """
 import re
 import json
@@ -471,5 +477,27 @@ def run(ctx):
         f"Check 512: .github/scripts/ の doctest が全部通る ({_sum512.removeprefix('doctest-all: ')}・作り物の module の self-test も通る)",
         f"Check 512 (ADVISORY): doctest が通らない: {_bad512} —— `python3 .github/scripts/run_all_doctests.py` で名指しの module を回し、"
         "関数か例のどちらが正しいかを決めて直す (例を消して黙らせない)",
+        blocking=False,
+    )
+
+    # ── 513. 1.8 の試しの草案が --guard の字の照らしを通る (ADVISORY) ──────────
+    import subprocess as _sp513
+    import sys as _sys513
+    _drafts513 = sorted((ROOT / "docs" / "architecture").glob("acd-*-trials/ACD-*-DRAFT.txt"))
+    _bad513 = []
+    for _d513 in _drafts513:
+        try:
+            _r513 = _sp513.run([_sys513.executable, "-B", str(ROOT / ".github" / "scripts" / "measure_clause_overlap.py"), "--guard", str(_d513)],
+                               capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+        except (OSError, _sp513.TimeoutExpired) as _e513:
+            _bad513.append(f"{_d513.relative_to(ROOT)}: 起動できない / 120 秒で終わらない ({type(_e513).__name__})")
+            continue
+        if _r513.returncode != 0:
+            _bad513.append(f"{_d513.relative_to(ROOT)}: rc={_r513.returncode} {[l.strip() for l in _r513.stdout.splitlines() if '⚠' in l][:6]}")
+    check(
+        not _bad513,
+        f"Check 513: 試しの草案 {len(_drafts513)} 本が --guard の字の照らしを通る ({', '.join(p.parent.name for p in _drafts513) or 'なし'})",
+        f"Check 513 (ADVISORY): 試しの草案が --guard の照らしに当たる: {_bad513} —— 採用した字が 468 系の目印・定義語・参照・義務語を"
+        "落としていないかを読み、`measure_clause_overlap.py --guard <草案>` が 0 になるまで直す (照らしの一覧を削って黙らせない)",
         blocking=False,
     )
