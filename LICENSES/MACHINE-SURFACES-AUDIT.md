@@ -183,6 +183,7 @@ E12 は「No rights are reserved」に限定が無い（§11.1 は商標・人�
 
 **これらは凍結されていない。** 1.1 の §16.1 が既に正しい形（「No rights in this work are reserved … trademarks and other rights in names are not granted (Section 11)」）を持っているので、**1.0 を適用したまま、1.0 の §1.5 の定義に沿った言い方（Covered Rights は留保しない）へ寄せることはできる。**
 - **逆側**: E12 自身が「条文としては整合している」と書くとおり、法的な帰結は変わらない。
+- **2026-12-28 追記**: 上の一覧に無かった 3 面（`.well-known/index.json`・`.well-known/agent-skills/index.json` の説明と `CONTRIBUTING.md`）にも同じ言い過ぎが残っていた。直し、Check 444p が戻りを止める。
 
 ### 🟡 M10. 「リポジトリ全体」の範囲について、3 つの機械可読な面が一致していない
 
