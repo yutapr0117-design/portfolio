@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_submission_materials.py
 audience: ai, human, auditors
-last-updated: 2026-12-03
+last-updated: 2026-12-28
 canonical-ref: .github/scripts/checks_license_submission.py (463) / .github/scripts/checks_license_self_reporting.py (460 (s)) / LICENSES/ACD-1.0.submission.md / LICENSES/SUBMISSION-MATERIALS.md
 ---
 
@@ -25,6 +25,7 @@ Check 463 の読み口。提出の材料（`ACD-1.0.submission.md` の §B.0）�
 
 - 分けた commit では、関数と表の中身を変えていない。Check 463 と 460 の出力は分ける前と byte で同じ。
 - 行の在否と事実の列の空でなさを見るだけで、事実の正しさは判定しない。
+- 「提出する人」（自然人であること）は、申請日の 1 枚の要件表（463b）だけで見る。§B.0 の表には行が無く、英語の行は `ACD-1.0.submission.md` §A に在る（2026-12-28）。
 
 ## Change impact
 

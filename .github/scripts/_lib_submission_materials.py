@@ -144,9 +144,10 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     #   消えても何も鳴らなかった —— #77 と同じ「答えが無い項目ほど静かに落ちる」class
     #   (2026-11-01・portfolio-25 の提案)。行見出しの語は 25 と合わせて決めた (変えるならここも)。
     #   事実の列が空の行も欠落として数える (見出しだけ残して中身が消える形を止める)。
+    #   「提出する人」は 2026-12-28 に足した: process ページの must (自然人) が箇条の外に在り、表から落ちていた (§1.76 の訂正)。
     _sm463 = ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md"
     _rows463b = ("件名", "名前と版", "本文", "新規か legacy か", "OSD 準拠の明言", "OSD 3",
-                 "OSD 5・6", "OSD 9", "使っているプロジェクト", "steward と連絡先",
+                 "OSD 5・6", "OSD 9", "使っているプロジェクト", "提出する人", "steward と連絡先",
                  "SPDX / ScanCode 識別子", "第三者の承認", "提案する tag", "gap（",
                  "最も近い承認済みライセンス", "法的レビュー", "来歴", "利益相反")
     if not _sm463.exists():
