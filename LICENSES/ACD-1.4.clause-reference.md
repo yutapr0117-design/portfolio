@@ -273,8 +273,11 @@ intended. For the claims that ACD-1.4 reaches, §8.3 says the opposite. The next
 
 *Reference material; the owner answers in their own words, and here above all, because the question is what the person who submits the licence means. No lawyer has checked it.*
 
-**In five of the eight cases below, the reading that gives You more is the one our records say was meant. In three it is not:
-the narrower result was chosen, in a later text or in ACD-1.4 itself. Anyone who presents ACD-1.4 should say both, and should not say that no patent right is held back.**
+**In four of the eight cases below, the reading that gives You more is the one our records say was meant. In one, the later texts
+took a route that our errata record as narrower than the reading §15.1 favours for ACD-1.4. In three, the narrower result was
+chosen, in a later text or in ACD-1.4 itself. Anyone who presents ACD-1.4 should say all of this, and should not say that no patent right is held back.**
+
+The third column is the intent shown by later texts and by our records. The words of ACD-1.4 settle it only in the last row; elsewhere they leave it open or miss it.
 
 Reviewers have weighed the answer to this question, not only the text. About MGB 1.0, whose submitter said that some patent claims were
 meant to stay outside, McCoy Smith (who chairs the License Committee now) wrote in February 2025 that
@@ -287,13 +290,13 @@ and that license-review will not approve a licence that allows a patent claim
 | The case | The words of ACD-1.4 | What the records say was meant | Can someone who uses the Work as published still meet the claim? |
 |---|---|---|---|
 | The copy came from a mirror, not from the Dedicator | §8.1, "as made available by the Dedicator", can be read as a limit on the channel (errata E89) | **Licensed.** The phrase was meant to fix which content counts. The 1.7 draft says "whoever supplied" it (clause 2.4) | Not on the reading meant |
-| The claim is infringed by an equivalent, or by helping others to infringe | §8.1 says "would infringe" and names no theory | **Licensed.** The 1.7 draft says "on any theory" (clause 2.3) | Not on the reading meant |
+| The claim is infringed by an equivalent, or by helping others to infringe | §8.1 says "would infringe" and names no theory | **Licensed**, on our reading of "infringe"; helping others to infringe is open (QUESTIONS-FOR-COUNSEL.md, question 2). The 1.7 draft says "on any theory" (clause 2.3) | Not on the reading meant |
 | A contributor's claim that only the contribution and the project together infringe, as the project stood when the contribution went in | Open (errata E95) | **Licensed.** The 1.7 draft names it (clause 2.3, last paragraph) | Not on the reading meant |
 | A patent granted later on an application that the Dedicator had already sold | Not reached: the Dedicator never owns that patent (errata E106) | **Licensed.** ACD-1.6 and the 1.7 draft include it (clause 1.7) | **Yes, from the buyer.** The words of ACD-1.4 miss it |
-| A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed.** The 1.7 draft counts both as patents (clause 1.12) | Not on the reading meant |
-| A contributor's claim that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, in the 1.7 draft (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
+| A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed as a patent in the later texts** (clause 1.12 of the 1.7 draft), which E115 records as narrower than the Covered-Right reading that §15.1 favours for ACD-1.4 | Not on the reading meant |
+| A contributor's claim on a combination with other material that the contributor designed or expected, or that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, decided for ACD-1.6 (agenda 119), after ACD-1.4 was frozen; the words of ACD-1.4 leave it open (E95). The 1.7 draft keeps it out (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
 | A company absorbs the Dedicator and holds patents of its own | Open (errata E112) | **Kept out, on purpose**, since ACD-1.5: otherwise a merger would bind the other company's whole portfolio (clause 1.3 of the 1.7 draft) | **Yes**, on the reading the later texts chose |
-| The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Kept out, on purpose, in ACD-1.4**: the Dedicator may not have that licence to give, and its contract may require it to enforce. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
+| The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Not licensed, on purpose, in ACD-1.4** (§8.5; errata E39): the Dedicator may not have that licence to give, and its contract may require it to enforce. That the promise does not reach it either is a gap the records treat as a defect (LH-67, closed in the 1.6 draft by T232), not a choice. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
 
 **What counts against this answer.** The last two rows are cases where a user of the unmodified Work can meet a claim, and we say that the result was
 chosen. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
@@ -307,7 +310,7 @@ to grant (its "Licensable"), and it is approved. In §5.2(c) the Dedicator promi
 that a permission is narrower than §15.1 requires it to be read, and §15.1 prefers the reading that gives You more. Whether that promise holds a
 company that absorbed the Dedicator depends on §2.8 and on the law.
 
-**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Smith 氏の文は、Chestek 氏の 2025-02-24 の通が引く形で写しに在る。「意図」の欄は、正誤表の行・1.5 以後の本文・試作の冊（§14.26）に書かれた理由から取った。**意図はオーナーが述べるもので、この表は代わりにならない。** 提出の前に、狭い側の 3 行をこのまま述べてよいかをオーナーが確かめる。**逆側**: この表を公開すること自体が、狭い読みの証拠を増やす（不利な事実 #351）。それでも書くのは、後の版の本文が同じことを既に字で決めていて、黙っていても読めるからである。
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Smith 氏の文は、Chestek 氏の 2025-02-24 の通が引く形で写しに在る。「意図」の欄は、正誤表の行・1.5 以後の本文・試作の冊（§14.26）に書かれた理由から取った。**意図はオーナーが自分の言葉で述べる（B14）。この表はその材料で、狭い側の 3 行は後の版の本文か 1.4 の §8.5 が字で決めているので、述べなくても読める。** 表の 3 列目は後の版と記録が示す意図で、1.4 の字がそれを決めるのは最後の行だけで、ほかは開いているか届かない。2026-12-28 に本文 94fccd（Claude の照合）が直した: 意匠・実用新案の行は後の版の道が E115 の記録で受け手に狭いので「受け手に多い側が意図された」から外して 5 → 4、寄与者の行に設計・予想された組み合わせを足し議題 119 の決定と書いた、独占的実施権者の行の約束の側は LH-67・T232 の欠陥で選択ではない。**逆側**: この表を公開すること自体が、狭い読みの証拠を増やす（不利な事実 #351）。それでも書くのは、後の版の本文が同じことを既に字で決めていて、黙っていても読めるからである。
 
 ## §9〜§16 は `ACD-1.4.clause-reference-2.md` へ移した（2026-11-30・1 字も変えていない）
 
