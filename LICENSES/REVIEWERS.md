@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-26
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.6.txt (applied since 2026-12-25; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -13,7 +13,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to
 **You are a volunteer. Nothing here is required reading.** Measured 2026-12-28, the analysis in
 this directory — everything except `rounds/` — is **1,356,399 words**, **231 times the licence** (re-measured by `sync_stated_counts.py`), and
 more, because Japanese is not space-delimited. `rounds/` holds the primary
-sources verbatim so that every quotation can be checked against what was actually sent; **nobody
+sources verbatim so that most quotations can be checked (the [objection map](ACD-1.0.objection-map.md) lists its exceptions); **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
 that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' | xargs -0 cat | python3 -c "import sys; print(len(sys.stdin.read().split()))"`. `wc -w` gives about 2% more, because it splits the Japanese text differently.)*
 
@@ -23,9 +23,9 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 | :-- | --: | :-- |
 | [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence that would be submitted. Nothing outside it fixes it. **No project applies it now** (see #4 below). [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
 | the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project known to have applied any version is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
-| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **13,013** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
+| [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **13,192** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
-**≈ 19,110 words** *(`wc -w`, 2026-12-28.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
+**≈ 19,290 words** *(`wc -w`, 2026-12-28.)* **What you give up by stopping there**: the clause-by-clause reasoning, the
 jurisdiction analysis, and the archive measurements — **all of which are evidence for claims,
 not claims themselves.** The four commands below check the licence text without trusting any
 of it.

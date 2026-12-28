@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (the original text and our reading of each objection) / LICENSES/ACD-1.0.against.md (the adverse record) / LICENSES/REVIEWERS.md (the entry page)
 ---
@@ -27,6 +27,8 @@ differently, its number follows in parentheses. `#N` indexes [1–222](ACD-1.0.a
 of the dossier, in Japanese unless it says otherwise.
 
 **Row ids and the reasoning file.** Each row has an id (`O1` onward). On 2026-12-09 (agenda 106) the longer cells were cut to the verdict and the sentences that carry its cost, taken word for word from the cell; the sentences moved out were our supporting reasoning, and each such cell is in [`ACD-1.0.objection-map-reasoning.md`](ACD-1.0.objection-map-reasoning.md) in full under the same id. No row and no verdict was removed or changed.
+
+**Which quotations you can check here.** An AI drafted most of this page, and an AI can invent a quotation, so ours should not be taken on trust. On 2026-12-29 a script compared the 173 quotations in italics on this page (those of 18 letters or more) with the copies in [`rounds/`](rounds/README.md) and with the ACD texts: 151 stand word for word in a copy, 3 are ACD's own words, and **19 have no copy here**. They are in the first paragraph of this page (three) and in rows O1, O2, O3, O14, O19, O21, O32, O34, O37, O52, O66, O70 and O88. For those you have the author and the date, and for most the list, whose public archive is the check. The script ignores case, punctuation and line breaks, and compares the parts on each side of an omission. It shows that the words were written, not that we quote them fairly. Read the same way, [`REVIEWERS-RECORD.md`](REVIEWERS-RECORD.md) has nine with no copy among 140. *(Corrected the same day: `REVIEWERS.md` said that `rounds/` lets you check every quotation.)*
 
 ### Objections that land
 
