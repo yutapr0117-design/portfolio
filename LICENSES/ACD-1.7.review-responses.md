@@ -65,6 +65,24 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **逆側**: 学習を名指すこと自体が「許しが要る」という規範を育てうる、という批判は残る（1.4 の答え: `review-responses-clauses-2.md` の §6.1 の問い・`against-2.md` #360）。
 
+**Q. A Dedicator sells a boxed copy of the Work and also asks resellers for a fee per copy resold. Can it charge both?**
+
+> **English (ACD-1.7 draft):** Only the first. Section 5.4(c) leaves outside the promises *"a payment You agreed to make for a copy that the Dedicator provides … not for permission to use the Work"*. A fee for permission to resell is a fee for permission, and the licences are *"royalty-free"* (Section 2.4), so Section 5.1 forbids imposing it.
+
+**逆側**: 値段の中で「写しの代金」と「許諾の対価」が分かれていなければ、どちらかは事実で決まる。管理団体が自分の権利で取る分は 5.1 の外の問いになりうる（開示の第 2 節 3 項）。材料の作成: OpenAI Codex（ChatGPT）JOIN27-0013（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. A mirror drops the list of excluded material that came with the Work. Do people who receive from the mirror lose anything?**
+
+> **English (ACD-1.7 draft):** Not the licences. Each person holds them *"directly from the Dedicator, whoever supplied Covered Material … even without that person's prior receipt or action"* (Section 2.4), and no Section makes keeping the list a condition. What they lose is the evidence: without the list they cannot tell from the copy which parts Section 10.4 left out, and have to trace where those parts came from.
+
+**逆側**: 除外の一覧を同梱する約束（10.4）は Dedicator を縛るだけで、ミラーを縛らない（開示の第 2 節 43 項）。一覧が落ちた写しを受けた人が、除外された部分も献呈されていると信じて使えば、その部分の権利者には何も約束していない。材料の作成: OpenAI Codex（ChatGPT）JOIN27-0019（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. Must a contributor who uses only a pseudonym reveal who they are, for the list of excluded material?**
+
+> **English (ACD-1.7 draft):** No. The undertaking in Section 10.4 *"does not require the Dedicator to make public an identity that those persons have not made public"*, and the Dedicator *"may identify those persons by the name, pseudonym, or other identifier under which they submitted the material"*. A person who only receives the Work need not *"inform anyone of anything"* (Section 4.2), a name included.
+
+**逆側**: 仮名だけでは、後でその人の権利の承継者を探す人が誰を探せばよいか分からない。一覧はその限りで弱い証拠になる。材料の作成: OpenAI Codex（ChatGPT）JOIN27-0017（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
 ## What each layer is for, and what it costs
 
 **Q. A surrender, a licence, a covenant and a waiver over the same work: what does each add?**
