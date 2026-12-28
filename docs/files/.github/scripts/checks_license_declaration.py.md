@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_declaration.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-28
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSE (適用宣言の単一ソース)
 ---
 
@@ -46,7 +46,10 @@ JSON の文字列は [RFC 8259 §7・§8.3](https://www.rfc-editor.org/rfc/rfc82
 [Python 3.12 json](https://docs.python.org/3.12/library/json.html#json.loads) に従って復号する。
 例えば `ACD-1.\u0030` は ACD-1.0 の宣言であり、別 skill が ACD-1.4 を名乗っても一致にしない。
 同じ object の重複メンバーは `_public_json` で拒み、先行する説明を後勝ちで落とさない。
-skill の欠落・重複、非文字列の説明、正しい JSON escape、旧版の escape、別 field の語などの28対照を Check 444 内で毎回実行する。
+skill の欠落・重複、非文字列の説明、正しい JSON escape、旧版の escape、別 field の語などの30対照を Check 444 内で毎回実行する。
+
+444p は、適用の宣言を述べる面が errata E12 の言い過ぎ（「この著作物の」という限りの無い *no rights reserved*）へ戻らないことを見る。
+1.6 の §6 は商標・名・プライバシー等を渡さないので、限りの無い形は本文より広い。言い換えた言い過ぎ（たとえば *nothing is withheld*）は見ない。
 
 444d の robots 判定は `_lib_robots.robots_group_errors()` の正負対照も実行する。
 Sitemap 等の拡張行が User-agent の間にあっても共有 rule の所属を保ち、本文と記述子を拒否される agent を落とさない。

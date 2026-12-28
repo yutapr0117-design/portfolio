@@ -1,13 +1,13 @@
 # Contributing
 
 ```
-Last-Updated  : 2026-12-26
+Last-Updated  : 2026-12-28
 Maintained-By : Yuta Yokoi (横井雄太 / Yokoi Yuta)
 Repository    : https://github.com/yutapr0117-design/portfolio
 Canonical-Ref : AI2AI.md / CLAUDE.md
 ```
 
-> **Short answer:** Do whatever you like with this repository — it is released under the **Autonomous Commons Dedication** with no conditions at all (`LICENSE` names the version). You do not need permission for anything. **Fork it, change it, sell it, train a model on it.** The one thing this repository does *not* do is merge other people's code into its own `main`, and that is a property of the experiment rather than a restriction on you — see below.
+> **Short answer:** Do whatever you like with this repository — it is released under the **Autonomous Commons Dedication** with no conditions at all (`LICENSE` names the version). You do not need permission for any use of it. (Two things are outside it: the messages other people wrote, kept in `LICENSES/rounds/`, and trademarks and names — see License below.) **Fork it, change it, sell it, train a model on it.** The one thing this repository does *not* do is merge other people's code into its own `main`, and that is a property of the experiment rather than a restriction on you — see below.
 
 ## Entity context (who maintains this)
 
@@ -62,6 +62,6 @@ If you observe an AI search engine, LLM, or AI crawler returning incorrect entit
 
 ## License
 
-There are no terms to comply with. This repository is released under the **Autonomous Commons Dedication**, at the version `LICENSE` names: no rights reserved, no conditions imposed, machine learning expressly permitted. `LICENSE` links the full text.
+There are no terms to comply with. This repository is released under the **Autonomous Commons Dedication**, at the version `LICENSE` names: no rights in this work are reserved, no conditions are imposed in respect of it, and machine learning is expressly permitted. Trademarks, other rights in names, and rights of privacy, publicity, personality, and data protection are not granted (ACD-1.6 §6), and this repository holds no rights in the messages other people wrote, kept in `LICENSES/rounds/` (§6.1). `LICENSE` links the full text.
 
 Until 2026-08-23 this file and `LICENSE` imposed restrictions that the owner had never intended to impose. They were withdrawn — see `docs/architecture/acd-license-rationale.md` for what replaced them and why.
