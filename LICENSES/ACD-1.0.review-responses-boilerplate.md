@@ -89,7 +89,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **逆側**:
 1. 理事会の付言は好みで、選ばないことを承認の理由にした文ではない。選ぶ条は OSD 違反ではないとしてきた、という回顧も在る（Berkus 氏 2025-05-15・`review-readings-7.md` §1.497）。
-2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通で、多くの場面では *"not really that big a deal"* とも書いた。Piana 氏は 2022-12-14 に、Chestek 氏の別の通（準拠法の条は確かさを与える点で有益だと最近説得された、という通）に答えて、公のライセンスについては自分の意見は正反対だと書き（[10of15](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L467-L467)）、Chestek 氏は *"Yes, it does, thanks very much."*（[11of15](rounds/2022-04-license-review-open-logistics-license-observed-11of15.txt#L25-L25)）と返した。説明が分かったという返事で、上の問いへの答えでも、問いの取り下げでもない。答えは反論せず、費用として認めた。
+2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通の、この問いより前の段落で、合衆国ではインターネット取引の契約（*"terms of use, for example"*）の準拠法の条は執行できると述べたあとに *"But then it's not really that big a deal for most purposes."* と書いた（この問いについて述べた文ではない）。Piana 氏は 2022-12-14 に、Chestek 氏の別の通（準拠法の条は確かさを与える点で有益だと最近説得された、という通）に答えて、公のライセンスについては自分の意見は正反対だと書き（[10of15](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L467-L467)）、Chestek 氏は *"Yes, it does, thanks very much."*（[11of15](rounds/2022-04-license-review-open-logistics-license-observed-11of15.txt#L25-L25)）と返した。説明が分かったという返事で、上の問いへの答えでも、問いの取り下げでもない。答えは反論せず、費用として認めた。
 3. 欧州連合の契約の側では Rome I 4 条 2 項が献呈者の常居所を指す読みが在る（`QUESTIONS-FOR-COUNSEL.md` 7・未回答）。「どの法か全く分からない」とまでは言えないので、答えは *from the text* と限った。
 4. 56 本は承認済みの全部ではなく、選ばない理由も数えからは分からない。
 
@@ -121,7 +121,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **Q. ライセンスの外の説明は、裁判で読みを直せない。ドシエが与えている読みは、本文の中に入っているのか。（2026-11-11 追加）**
 
-問いの元は Pamela Chestek 氏 —— 2019-10-29（`license-review`）*"it is only the Licensor's intent, not the license"* steward の意図ではない、2026-09-01（同）*"there is no requirement for a court to consider statements outside the four corners of the license itself"*、*"So you can't count on FAQs to prevent an unintended interpretation."*（`rounds/2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt`）。
+問いの元は Pamela Chestek 氏 —— 2019-10-29（`license-review`・ESA Permissive PL 2.3 について、*"under US law"* と限って。EU 加盟国の法で FAQ がどう使われるかは、同じ通で問いとして尋ねている）*"it is only the Licensor's intent, not the license /steward's /intent that matters."*、2026-09-01（`license-review`）*"there is no requirement for a court to consider statements outside the four corners of the license itself"*、*"So you can't count on FAQs to prevent an unintended interpretation."*（`rounds/2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt`）。
 
 > **English (ACD-1.4):**
 >
@@ -287,7 +287,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 **起草者に不利な解釈の準則を外す先例（2026-11-12 に全アーカイブを走査・portfolio-aa の依頼）。** 上の逆側（「起草者が保護規則から逃げている」と読まれる）に対し、除外そのものは承認済みのライセンスの定型である。MPL 1.1 系の *"Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License."* を、CPAL（提出 2007-06）、CUA Office Public License（2004-03）、CDDL（2004-12）の提出文が持つ。どれも OSI の一覧の API（2026-10-27 取得）に在り、承認後の本文（OSI のライセンスの頁・2026-10-17 取得の `page_cddl-1-0.html`・`page_cpal-1-0.html`・`page_cua-opl-1-0.html`）にも同じ文が残っている（portfolio-aa が HTML を文に戻して当て、portfolio-00 が同じ取得物で確かめた。SPDX の本文ではない）。
 
 - **逆側 1 — 準則の種類と保護する相手を分ける（2026-12-01 訂正）**: [MPL 1.1 §11](https://www.mozilla.org/en-US/MPL/1.1/) が外すのは、契約の語を起草者に不利に読む法・規則である。[MPL 2.0 §9](https://www.mozilla.org/en-US/MPL/2.0/) は同じ種類の規則を、このライセンスを Contributor に不利に読むためには用いないと定める。MPL 2.0 の Contributor は §1.1 の定義で判定し、受領者と常に別の人だとは決めない。**どちらの文も、grant を grantee に不利に狭く読む別の準則を明示して外すものではない。** ACD-1.4 §15.6 は、起草者に不利な解釈と、受領者に不利な許諾の狭い解釈の二つを別々に外す。したがって MPL の二つの文は前半の準則についての比較資料であり、ACD の二つをまとめた構成が MPL 1.1 と同じ、という旧説明の根拠にはならない。これは各文が名指す準則の比較で、裁判所が各条項に与える効力や OSI の判断を確定するものではない（Mozilla の公式本文（上の 2 つの URL）は別の AI（PR 5879 の作者）が 2026-12-01 に照合したと書く。我々の写しは `license-review` 2011 年の RC1 までで、`rounds/` に MPL の本文は無い）。
-- **逆側 2**: 除外に気づいて問題として挙げた審査者もいる。Jason White 氏 2005-02-07 *"I note that unlike the OSL and MPL, the CDDL stands alone in excluding the contra proferentem principle of interpretation."*（MPL 1.1 も同じ除外を持つので、事実の部分は正確でない）。
+- **逆側 2**: 除外は読み手の目に留まる。`license-discuss` に投稿した Jason White 氏は 2005-02-07 に、承認済みの CDDL などについての通で、良し悪しを述べずにこの違いを記した（同じ通で、OSI による CDDL の承認は正当だったと書いている）—— *"I note that unlike the OSL and MPL, the CDDL stands alone in excluding the contra proferentem principle of interpretation."*（MPL 1.1 も同じ除外を持つので、事実の部分は正確でない）。
 - **有利な側の別の記録**: 受領者に有利に読む規則を審査者が他の提出に求めたことがある（EUPL・`against.md` #19 の 2026-11-12 の追記）。ただし言語の版についての提案で、承認の要件にはならなかった。
 
 この段は根拠の記録で、英文の答えに足す文面ではない。どう言うかは送る人が決める（`REVISION-PROTOCOL.md` ゲート 0）。
@@ -389,7 +389,8 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > licensees of Qimonda's U.S. patents the treatment they would have received in
 > the United States under 11 U.S.C. § 365(n)"*, and the Fourth Circuit affirmed,
 > holding that § 1522(a) requires a *"particularized balancing analysis"* and
-> that applying § 365(n) *"was necessary to ensure the licensees under
+> that, on the particular facts of the case, the bankruptcy court reasonably
+> exercised its discretion in finding that applying § 365(n) *"was necessary to ensure the licensees under
 > Qimonda's U.S. patents were sufficiently protected"*. The licensees kept what
 > they had been given — **but only as the outcome of a discretionary balance.**
 > This helps explain our choice not to rest on § 365(n) alone, but it does
@@ -499,7 +500,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > **Where the later texts put it.** ACD-1.5, ACD-1.6 and the ACD-1.7 draft name the right in the definition (Section 1.6) and "extract, re-utilise" in
 > the licence (Section 2.2), with no limit to a substantial part. ACD-1.4 is frozen and keeps the Section.
 
-**なぜこう答えるか（2026-12-26・Claude Duet）**: 冗長な条は、審査で無害とは扱われない。Chestek 氏は、冗長な条は *"can be construed as a positive duty"* になりうると書き（`against.md` #206 (A)）、Atkinson 氏は 2025-12-30 に、BarrerSoftware License の教育利用と政府利用の節について、既に与えた許しの言い直しに見えるが [*"could also be interpreted as limiting permissions in these fields of use"*](rounds/2025-12-license-review-barrersoftware-observed.txt#L175-L177) と書いた。旧い答えは一人称で重複を認めるだけで、(1) 後の 3 つの本文がこの節を持たないこと、(2) 効果の差としては数えていないこと、(3) 指令の 7 条 5 項の行為が §7.2 の語に無いことを、どれも言っていなかった。問われる前に言う。
+**なぜこう答えるか（2026-12-26・Claude Duet）**: 冗長な条は、審査で無害と扱われるとは限らない。Chestek 氏は 2026-08-16 に、OpenMDW-1.1 の「SOLELY RESPONSIBLE」の段について、自分の意見では冗長か不要であり、問題は *"can be construed as a positive duty"*（破れば許諾が終わる義務と読まれうる）ことだと書き（`against.md` #206 (A)・この段についての文で、冗長な条一般についての文ではない）、Atkinson 氏は 2025-12-30 に、BarrerSoftware License の教育利用と政府利用の節について、既に与えた許しの言い直しに見えるが [*"could also be interpreted as limiting permissions in these fields of use"*](rounds/2025-12-license-review-barrersoftware-observed.txt#L175-L177) と書いた。旧い答えは一人称で重複を認めるだけで、(1) 後の 3 つの本文がこの節を持たないこと、(2) 効果の差としては数えていないこと、(3) 指令の 7 条 5 項の行為が §7.2 の語に無いことを、どれも言っていなかった。問われる前に言う。
 
 **根拠**: 指令の 7 条 1 項・5 項は[写し](rounds/2026-11-16-eu-database-directive-snapshot.txt#L17-L24)（取得の道具を通した抜粋で、byte の写しではない）。5 項が覆うのは、データベースの通常の利用と衝突するか、作り手の正当な利益を不当に害する場合である。141 本の数は [`gap-census.md`](ACD-1.0.gap-census.md) の補助の節、効果の差に数えない判断は `gap-measurements.md` §1.134 と `against.md` #283、1.5 で消えた語は errata E105。
 

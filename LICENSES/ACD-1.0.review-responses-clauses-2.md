@@ -180,9 +180,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊�
 **この危険には名前と条文がある（2026-09-27 に一次資料で確認）。** 米国では
 **17 U.S.C. §506(c)**（*"Any person who, **with fraudulent intent, places on any article a notice
 of copyright** or words of the same purport **that such person knows to be false** ..."*）が
-**copyfraud** を定めており、`license-discuss` では 2017 年に、米陸軍研究所の弁護士の分析として
-**「著作権が存在しない著作物に著作権ライセンスを当てることが copyfraud にあたりうる」**が
-述べられている（`against.md` #258・一次資料は
+**copyfraud** を定めており、`license-discuss` では 2017 年に、米陸軍研究所の Cem Karan 氏が、
+著作権の無い著作物に著作権を前提とするライセンスを使うときの *"potential problems"* の 1 つとしてこの条を挙げた。
+同氏が引いた同所の弁護士の注記は、そのライセンスで出すことが著作権表示と同じに扱われ、この条の違反になるかを問い、
+*"Don't know."* と答えている（`against.md` #258・一次資料は
 `rounds/2013-06-license-review-nosa-2-0-limbo-observed-*.txt`）。
 
 **ACD-1.0 がこの危険を負わない理由は、条文の形にある** —— §2.7 により
@@ -193,7 +194,7 @@ of copyright** or words of the same purport **that such person knows to be false
 
 **Q. §6.1 が学習を「明示的に」許すこと自体が、学習には許可が要るという規範を育てないか。モデルや出力に権利が在るという前提を広めないか。（2026-11-11 追加）**
 
-問いの元は Bruce Perens 氏（`license-discuss` 2026-03-19、上と同じ AI-MIT のスレッド）—— *"One is CREATION OF NORMS. Capitalized because I want Open Source folks to keep it in mind. Courts look at informal norms and codify them, and this is a tremendous risk to us."*（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-3of5.txt`）。
+問いの元は Bruce Perens 氏（`license-discuss` 2026-03-19、上と同じ AI-MIT のスレッド）—— *"One is CREATION OF NORMS. Capitalized because I want Open Source folks to keep it in mind. Courts look at informal norms and codify them, and this is a tremendous risk to us."*（`license-discuss` の公開アーカイブの 2026 年 3 月分。写しは `rounds/` に置いていない）。
 
 > **English (ACD-1.4):**
 >
@@ -209,7 +210,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > for the EU Article 4(3) reservation question, and we accept that this warning weighs against
 > that choice.
 
-**なぜこう答えるか**: 本文はどちらの前提も述べないように書いてある。それでも、明示の許可が集まると規範に見える、という同氏の懸念は、条文の外の問題で本文には答えられない。§6 を明示にした理由（自動の読み手、DSM 指令 4 条 3 項の留保の問い）と、その理由の代償をこの警告として同じ場所に置く（`review-responses.md` A4、`against.md` #132・#133）。portfolio-aa が審査者の問いを当てて残った 1 件である。
+**なぜこう答えるか**: 本文はどちらの前提も述べないように書いてある。それでも、明示の許可が集まると規範に見える、という懸念（同氏の警告を学習の許可に当てた我々の読みで、同氏のこの通は学習の許可に触れていない）は、条文の外の問題で本文には答えられない。§6 を明示にした理由（自動の読み手、DSM 指令 4 条 3 項の留保の問い）と、その理由の代償をこの警告として同じ場所に置く（`review-responses.md` A4、`against.md` #132・#133）。portfolio-aa が審査者の問いを当てて残った 1 件である。
 
 **Q. 学習に別の許しが要るのは、どの知的財産の制度の下か。学習を名指すことは、許しが要ると言うことにならないか。（2026-12-24 追加・`objection-map.md` O72・`against-2.md` #360）**
 

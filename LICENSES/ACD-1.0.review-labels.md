@@ -108,15 +108,15 @@ canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md (主題ごとの記録・�
 
 ### 分類の説明 —— OSI の License Proliferation Report
 
-**同じ 2 文が、2020 年に 3 人から独立に引用されている**（Richard Fontana 氏 2020-03-31 /
-McCoy Smith 氏 2020-04-01 / Lawrence Rosen 氏 2020-04-01・いずれも `license-discuss`
+**同じ 2 文が、2020 年に同じスレッドで 2 人に引用されている**（Richard Fontana 氏 2020-03-31 /
+McCoy Smith 氏 2020-04-01〔前日に Fontana 氏の通へ返信している〕・いずれも `license-discuss`
 "Generic process for removing approved licenses" スレッド）:
 
 > **"Non-reusable licenses** —— *Licenses in this group are **specific to their authors and
 > cannot be reused by others**. Many, but not all, of these licenses fall into the category of
 > **vanity licenses**."*
 
-**出典の扱い**: **我々が確かめたのは「リスト上で 3 人が同じ文を引用している」ことであって、
+**出典の扱い**: **我々が確かめたのは「リスト上で 2 人が同じ文を引用している」ことであって、
 `opensource.org/proliferation-report` の現行ページの文言ではない**（当たっていない）。2026-10-28 に別の AI が報告書を全文読んだと `ACD-1.4-RESEARCH-RECORDS.md` に書き、2026-12-01 の別の AI の PR も [現行掲載ページ](https://opensource.org/proliferation-report) に同じ分類説明があると書く —— 我々は写しを持たない。
 **再利用できないことは vanity の必要十分な条件だとは書かれていない。**
 
@@ -169,7 +169,7 @@ person, organisation, jurisdiction, or field of endeavour."* だが、
 **異議は名前についてのもので、本文を読む前に起きる**（`against.md` #161）。
 **同じ人が名称変更を評価して *"It's reasonably clear now that this is just a license published
 by a single organization"* と述べている** ——**名前についての異議は、名前を変えれば消える種類の
-ものだと、同じスレッドが示している。**
+ものだと、同じ人の後の通（`license-review` 2023-01-18・OLL v1.3 宛）が示している。**
 
 ### 派生 2 —— gap の説明を求める異論（Kuhn 氏・`license-review` 2023-01-18・OLL v1.3 宛）
 

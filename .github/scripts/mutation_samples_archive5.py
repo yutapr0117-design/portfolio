@@ -694,8 +694,8 @@ MUTATIONS_ARCHIVE5 = [
     {
     "name": "Check 476c: 入口ページの作品を超える本数が census とずれる —— census を作り直した日に入口だけ古くなる形",
     "file": ROOT / "LICENSES" / "REVIEWERS.md",
-    "find": "Seven extend a patent grant",
-    "replace": "Eight extend a patent grant",
+    "find": "**all seven carry a condition**",
+    "replace": "**all eight carry a condition**",
     "check": CHECK,
 },
     {

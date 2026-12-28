@@ -19,7 +19,7 @@ B8 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 | 発言 | どこに当たるか |
 |---|---|
-| Carlo Piana 氏 *"these are **not licensable**, so anything the license says one way or the other, nothing changes"*（`license-review` 2023-11・#104）| **§12.1（放棄）に当たる。** ただし §12.2（不行使の合意）は**約束**であって許諾ではないので、同じ反論では倒れない（1.0〜1.3 の §12.2。1.4 の §12.2 は約束に同意を足した —— 同意も許諾ではなく、侵害の成否を消す方向に働く） |
+| Carlo Piana 氏 *"these are not licensable, so anything the license says one way or the other, nothing changes"*（`license-review` 2023-11-09・Blue Oak Model License の審査・個人の見解と自分で書く・#104）| **§12.1（放棄）に当たる（ACD に当てたのは我々の読み）。** 条への異議ではなく、Blue Oak が人格権に触れないことへの心配に答えた文で、同じ通は、扱っていないことは *"does not concern me much"* とも書く。ただし §12.2（不行使の合意）は**約束**であって許諾ではないので、同じ反論では倒れない（1.0〜1.3 の §12.2。1.4 の §12.2 は約束に同意を足した —— 同意も許諾ではなく、侵害の成否を消す方向に働く） |
 | Pamela Chestek 氏が、ある提出（Linkumori）が最初に掲げた目的（Web での帰属表示）から人格権・二次ライセンスの条へ広がったことを [*"substantial mission creep"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L33-L36) と名指し（`license-discuss` 2026-06-23・#6）| **人格権の条を持つこと自体を一般に退けた文ではない**（2026-12-04 に写しに当てて直した。旧文は「人格権まで手を伸ばすのは範囲外だ、という筋・§12 全体に当たる」）—— 指したのは、提出者の言った目的から条が広がること。ACD は 1.0 から人格権の放棄と約束を持つので、§12 全体にそのまま当たるとは読めない。**当たるのは、1.5 が人格の約束を Result と間接の受け手へ広げた所（1.5 の 2.5(d)・1.8・7.2(c)）の型** —— 目的の内か外かを審査者が問う。同じ通は [*"It is now 3888 words, longer than the GPLv3. It is excessively wordy and proscriptive. These qualities mean that no one other than you will ever use this license"*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L36-L38) と長さと採用の見込み（B3・B2）に、[*"Please do not ask for review until you have finalized your work."*](rounds/2026-06-license-discuss-linkumori-chestek-mission-creep-wordy-observed.txt#L26) と改訂の続く提出にも当たる |
 | Carlo Piana 氏 [*"This is one of the stumbling points of all PD dedication deeds."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L251)（`license-review` 2026-12-15・PMP-SBsSL 1.1・個人の資格と自分で書く・§1.543。人格権は在る所では、自分の分かる限り（*"AFAICT"*）どれも放棄も譲渡もできない、と書いたのに続く文。イタリア法の実務家として述べ、同じ通で「ソフトウェアに人格権は無いというのが自分の見方だが、広く受け入れられてはいない」とも書く）| **§12.1（放棄）に当たり、献呈という型を名指す**ので、上の 2023-11 の文より ACD に近い。答えは §12.2（不行使の約束と同意・§12.1 が効くかに依らず全法域で与える）。**答えにならない所**: 同氏は帰属を許諾の条件として書くべきだとも言う。ACD は条件を置かないので、その道は取れない |
 | **法域による非対称**（#118・2026-09-09 に自分で発見）| **§12.5 に当たる。** 虚偽の帰属に対抗する利益は、放棄が有効な法域では放棄され、**放棄不能な法域でだけ残る** ——「一貫していない」と読まれうる（1.0 の §12.5 は約束だけを §11.3 の外に置いた。1.4 の §12.5 は放棄・約束・同意のどれもが §11.3 の行為に及ばないとし、利益は 3 つを通して残る —— この非対称は 1.4 で閉じた） |
@@ -28,9 +28,9 @@ B8 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 **有利な側（1 件・そして重い）**
 
-Shuji Sado 氏（Open Source Group Japan 会長）は 2024-03 に、**著作権だけを述べるライセンス**は
-—— Blue Oak を例に、0BSD と MIT-0 も同じ読みだとして ——
-***"not open source, at least not in Japan"*** と論じている（§1.59）。**理由は同一性保持権が
+Shuji Sado 氏（Open Source Group Japan 会長）は 2024-03 に、許諾の範囲を著作権に限る Blue Oak Model License を
+***"not open source, at least not in Japan"*** と論じている（§1.59）。**0BSD と MIT-0 について述べた文ではない** —— 同氏は 2024-09-09（`license-review`）に、MIT License などは
+*"there is no language that limits the scope to copyright alone, so it is interpreted to include moral rights as well"* と書き、Blue Oak と区別した。**理由は同一性保持権が
 日本ではソフトウェアに及び、改変を止めるのに使えるからである。**
 
 **2026-11-07 追記 —— 同じ Chestek 氏の、逆向きの 2 通が在る。** 2021-02-20（本人の資格で・Ritchey）: *"Maybe your intention is to allow all permitted uses under

@@ -285,7 +285,7 @@ gap を書いている（`review-readings-13.md` §1.591）。(2) 氏の「公�
 Cem Karan 氏（米陸軍研究所）2017-08-28、同所の弁護士の分析として ——
 **17 U.S.C. §506(c)**（*"Any person who, **with fraudulent intent, places on any article a notice of
 copyright** or words of the same purport **that such person knows to be false** ..."*）を引き、
-**著作権が存在しない著作物に著作権ライセンスを当てることが copyfraud にあたりうる**と述べている。
+**著作権の存在を前提とするライセンスで出すことが、著作権表示と同等とみなされて copyfraud にあたるか**という問いを挙げている。弁護士の注記の答えは *"Don't know."* で、Karan 氏自身の文は *"they may be problematic for works that don't have copyright attached"* までである。
 
 **ACD-1.0 の答えは §2.7 である** —— **Dedicator が保持する権利にしか及ばない。**
 **§3 も §4 も「存在する限りにおいて」しか作用しないので、存在しない権利を主張する構造になっていない。**
