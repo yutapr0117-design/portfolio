@@ -42,7 +42,7 @@ CENSUS = Path(os.environ.get("GAP_CENSUS_FILE", ROOT / "LICENSES" / "ACD-1.0.gap
 # 条件は優先順に探す: notice 等の具体的な義務 → 条件付きの許諾の言い回し → 汎用の must。
 # 汎用の "you must" を先にすると、BlueOak の受諾の文 ("you must agree to its rules") を拾い、
 # 立証の根拠として示すべき notice の義務を出さない (2026-11-04 の初版で実際にそうなった)。
-COND = [re.compile(p + r"[^.]{0,160}", re.I) for p in (
+COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,160}", re.I) for p in (
     r"must (?:ensure|be included|retain|include|reproduce)",
     r"subject to the following conditions?",
     r"provided that",
@@ -54,7 +54,7 @@ TERM = re.compile(r"(shall terminate|license ends immediately|terminated by the 
 
 
 # 義務の形の語を優先し、TERMS AND CONDITIONS のような見出しに一致しないよう素の conditions は置かない。
-EXPRESS_COND = [re.compile(p + r"[^.]{0,150}", re.I) for p in (
+EXPRESS_COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,150}", re.I) for p in (
     r"must (?:ensure|be included|retain|include|reproduce|be accompanied|cause|give|make|provide|keep|duplicate|inform)",
     r"(?:subject to|under) the following conditions?",
     r"provided that",
@@ -95,9 +95,9 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
         return None
     if not ids or len(set(ids)) != len(ids):
         issues.append("the census is empty or has duplicate identifiers")
-    if meta.get("approved_nondeprecated") != len(ids):
+    if type(meta.get("approved_nondeprecated")) is not int or meta.get("approved_nondeprecated") != len(ids):
         issues.append("the census row count differs from the fetched SPDX population")
-    if meta.get("failed") or meta.get("fetched") != len(ids):
+    if meta.get("failed") != [] or type(meta.get("fetched")) is not int or meta.get("fetched") != len(ids):
         issues.append("the SPDX fetch was incomplete")
     if not isinstance(digests, dict):
         issues.append("the source checksum manifest is missing")
@@ -156,9 +156,19 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
         print("ERROR: no licences with an express patent grant were selected; no comparison result is given.",
               file=sys.stderr)
         return 2
+    by_text = {}
+    for lid in sorted(ids):
+        by_text.setdefault(sources[lid], []).append(lid)
+    print(f"# {len(ids)} SPDX IDs, {len(by_text)} distinct UTF-8 texts. ID choices remain separate.")
+    for names in by_text.values():
+        if len(names) > 1:
+            print("# Same bytes  " + ", ".join(names))
     missing = []
     for lid in sorted(ids):
         t = " ".join(sources[lid].split())
+        boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", sources[lid])
+        if boundary:
+            t = " ".join(sources[lid][boundary.end():].split())
         m = next((m for m in (rx.search(t) for rx in EXPRESS_COND) if m), None)
         print(f"{lid}: {m.group(0) if m else '(none found)'}")
         if not m:
@@ -208,6 +218,9 @@ def main() -> int:
     for key, label in (("S2", "broader acts on the work"), ("S3", "additional subject matter")):
         print(f"# {key} ({label}): {len(groups[key])} {groups[key]}")
     print()
+    if not beyond:
+        print("ERROR: no S2 or S3 rows were selected; no comparison result is given.", file=sys.stderr)
+        return 2
     unconditional = []
     for lid in beyond:
         t = " ".join(sources[lid].split())

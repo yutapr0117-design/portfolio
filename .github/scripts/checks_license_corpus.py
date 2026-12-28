@@ -14,8 +14,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        更新が、偶然同じ値だった承認済みの本数まで 149 → 150 → 151 と押し上げていた**
        （`submission-reference.md` の 2 行・2026-09-25 に `measure_gap_claim.py` を 3.28.0 で
        再実行して発覚）。**2 つの量が偶然同じ値を持つと、片方の更新がもう片方を巻き込み、
-       **476c (2026-11-06)**: 入口ページと申請日の 1 枚が述べる全数の数 (141 本 / 条件の無い 3 本 / 作品を超える
-       特許許諾の 7 本) が census の表から導いた数と一致する。census を作り直した日に入口だけ古くなる形だった。
+       **476c (2026-11-06)**: 入口ページと申請日の 1 枚が述べる全数の数 (141 本 / 条件の無い 3 本 / 特許比較の S2・S3 の内訳と合計) が census の表から導いた数と一致する。census を作り直した日に入口だけ古くなる形だった。
        2026-11-11 (portfolio-aa の問い): 材料表の「承認済みに無い仕掛け」の表が繰り返す数 (141 本のうち 0 本 /
        7 本はすべて条件を持つ / TDM・AI を名指す本は 0) も読み、どの面も最初の 1 か所でなく全出現を照合する。
        「名指す本は 0」は census の結論文 (`tdm` N 件・`ml` は誤命中 M 件) と誤命中の判定の行に依るので、
@@ -46,8 +45,12 @@ def corpus_count_scope(line, measured):
 
 def corpus_count_scope_errors():
     """Independent old/new count pairs; accepted historical comparisons stay valid."""
-    measured = {"3.28.0": {149, 136}, "3.29.0": {154, 141}, "8791eda": {154, 141}}
-    cases = (("SPDX 3.28.0: 149 OSI-approved", 149, True),
+    measured = {"3.28.0": {149, 136}, "3.29.0": {154, 141}, "8791eda": {154, 141}, "4103e93": {154, 141}}
+    cases = (("SPDX 4103e93: 154 OSI-approved", 154, True),
+             ("SPDX 4103e93: 141 OSI-approved", 141, True),
+             ("SPDX 4103e93: 149 OSI-approved", 149, False),
+             ("SPDX 4103e93: 136 OSI-approved", 136, False),
+             ("SPDX 3.28.0: 149 OSI-approved", 149, True),
              ("SPDX **3.28.0**: 承認済み 136 本", 136, True),
              ("SPDX 3.28.0: 154 OSI-approved", 154, False),
              ("SPDX v3.28.0: 154 OSI-approved", 154, False),
@@ -386,6 +389,7 @@ def run(ctx):
     #   値は SPDX license-list-data を取得して数えたもの（isOsiApproved の全件 / 非 deprecated）。
     #   **新しい版を測ったら、ここに足す** —— 足さずに新しい数を書くと RED になるのは意図どおり。
     _SPDX476 = {
+        "4103e93": {154, 141},  # cc4fe1ac の json/licenses.json
         "3.28.0": {149, 136},   # 全件 / 非 deprecated（deprecated ID 13）
         "3.29.0": {154, 141},   # 同上（2026-09-16 release・3.28.0 から新規承認扱い 5 件）
         "8791eda": {154, 141},  # license-list-data 既定ブランチ (2026-10-28・取得 2026-11-04・bb)。判定 141 本は 3.29.0 と同一
@@ -446,7 +450,9 @@ def run(ctx):
     if _cs476c.exists() and _rv476c.exists() and _sm476c.exists():
         _ct476c, _rows476c = _text476, _rows476
         _n476c = len(_rows476c)
-        _b476c = sum(_r[5].strip() in ("S2", "S3") for _r in _rows476c if len(_r) > 5)
+        _s2 = sum(row[5].strip() == "S2" for row in _rows476c)
+        _s3 = sum(row[5].strip() == "S3" for row in _rows476c)
+        _b476c = _s2 + _s3
         _z476c, _pd476c = public_equivalent_count(_ct476c, _rows476c)
         _w476c = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
         _rt476c = " ".join(_rv476c.read_text(encoding="utf-8").split())
@@ -470,13 +476,13 @@ def run(ctx):
         for _label, _pat, _text, _want in (
                 ("REVIEWERS の全数", r"Of the \*\*(\d+) licences", _rt476c, _n476c),
                 ("REVIEWERS の条件ゼロ", r"exactly (\w+) impose no condition", _rt476c, _z476c),
-                ("REVIEWERS の作品を超える対象を名指す本数", r"(\w+) grant patents beyond the work", _rt476c,
-                 sum(_r[5].strip() == "S3" for _r in _rows476c if len(_r) > 5)),
-                ("REVIEWERS の対象は作品のままで限定が緩い本数", r"(\w+) on the work with looser limits", _rt476c,
-                 sum(_r[5].strip() == "S2" for _r in _rows476c if len(_r) > 5)),
+                ("REVIEWERS の作品を超える対象を名指す本数", r"(\w+) grant patents beyond the work", _rt476c, _s3),
+                ("REVIEWERS の対象は作品のままで限定が緩い本数", r"(\w+) on the work with looser limits", _rt476c, _s2),
                 ("REVIEWERS の条件つきの本数", r"all (\w+) carry a condition", _rt476c, _b476c),
                 ("材料表の全数", r"承認済みライセンスは、? ?(\d+) 本のうち", _st476c, _n476c),
                 ("材料表の作品を超える本数", r"作品を超える特許許諾を持つ (\d+) 本", _st476c, _b476c),
+                ("材料表の作品を超える対象を名指す本数", r"作品を超える対象を名指す (\d+) 本", _st476c, _s3),
+                ("材料表の対象は作品のままで限定が緩い本数", r"限定が緩い (\d+) 本", _st476c, _s2),
                 ("材料表の条件ゼロ", r"条件ゼロの承認済み (\d+) 本", _st476c, _z476c),
                 ("材料表の「N 本のうち」の N", r"(\d+) 本のうち \d+ 本", _st476c, _n476c),
                 ("材料表の条件の無い作品を超える許諾", r"\d+ 本のうち (\d+) 本", _st476c, 0),
@@ -489,7 +495,7 @@ def run(ctx):
                 _bad476c.append(f"{_label}: 述べる {[_g.group(1) for _g in _gs] or '文が無い'} / census {_want}")
         check(
             _z476c > 0 and not _bad476c,
-            f"Check 476c: 入口と材料表の全数の数が census の表と一致 ({_n476c} 本 / 条件ゼロ {_z476c} / 作品を超える {_b476c} / "
+            f"Check 476c: 入口と材料表の全数の数が census の表と一致 ({_n476c} 本 / 条件ゼロ {_z476c} / S2 {_s2} + S3 {_s3} = {_b476c} / "
             f"TDM・AI を名指す {_tdm476c}・ml の誤命中 {_ml476c})",
             (f"Check 476c: 入口または材料表の数が census と違う: {_bad476c or 'census の公有等価の文が読めない'}。"
              "census を作り直したら審査者が読む 2 面も同じ commit で直せ"),
