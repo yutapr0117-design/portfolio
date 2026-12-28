@@ -588,10 +588,6 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 **なぜこう答えるか**: 審査者の問いは「準拠するか」より先に「どちらの物差しで見るのか」である。物差しを選ぶのは委員会なので、どちらで見られても答えが在る形にし、足りない 2 つ（未承認・公開の仕方を求めない）を自分から言う。「承認されないと我々の用途が成り立たない」は我々の都合なので、承認の理由に使わない。
 
-**帰結は我々に不利である。** Code か Data Information を ACD-1.0 だけで公開している AI システムは、
-**ACD-1.0 が承認されるまで、その要素について OSAID の要求を満たさない**。`against.md` #62 に不利な事実として記録した。
-**パラメータは分けて考える。** 同じ文書は *"The Open Source AI Definition does not require a specific legal mechanism for assuring that the model parameters are freely available to all. They may be free by their nature or a license or other legal instrument may be required to ensure their freedom."* とも書く。
-だから、パラメータに ACD-1.0 を付けたことだけからは、準拠とも非準拠とも言えない（`AS-OF-INSTRUMENTS.md` の OSAID の行の 2026-11-30 の訂正と同じ）。
 **逆側**: (1) 表で合うと言えるのは条件の側だけで、OSAID の要件の重い側（資料一式の公開）は受け手に保証されない。(2) §9.2 は権利の有無を決めないので、「パラメータを自由にする仕組みを示せ」と聞かれたら、答えは「権利が在ればこの本文が効く」までである。(3) Smith 氏の文は 1 通の返信、Chestek 氏の文は 2024 年の見立てで、どちらも手順の頁には無い。(4) AI の枠で見られると、B15（主題）の問いが先に立つ（[`ACD-OSI-BOTTLENECKS-B15.md`](ACD-OSI-BOTTLENECKS-B15.md)）。
 
 **2026-12-27 訂正**: 旧い答えは、どれか 1 つでも ACD で出した AI のシステムは「承認されるまで OSAID 準拠になれない」と言い切っていた。定義の本文は、パラメータについて法的な仕組みを特定せず、要素ごとに別の条件で出すことも妨げない（`AS-OF-INSTRUMENTS.md` の 2026-11-30 の訂正と同じ区別）。旧い答えが残していた *"terms"* と *"licenses"* の書き分けには、OSI の checklist の脚注が答えを持つ（[`ACD-1.0.dig-2026-09.md`](ACD-1.0.dig-2026-09.md) §1.95）。
