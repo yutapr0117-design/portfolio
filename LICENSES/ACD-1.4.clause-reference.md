@@ -90,6 +90,46 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・2026
 | **4.5** | 条件が無いので、Work と、それを含む翻案物・集合物を**任意の条件で**頒布できる。自分の受領者に条件を課すものや、本 Dedication と両立しないものも含む。その条件の内容を制限せず、本文の再掲を求めず、自分の受領者について義務も負わせない。ただし、その人が Dedicator である素材について §5 が禁じることを課すことは許さない（[*"Section 4.5 does not permit a person to impose what Section 5 forbids on material as to which that person is a Dedicator."*](ACD-1.4.txt#L248-L255)・T121 —— §2.6 で寄与の Dedicator になった者が、受け手として §4.5 を使って自分の寄与を縛り直す道を閉じた）。第 1 文の骨格は 1.0 から変わらない | GPL 系プロジェクトへ取り込める根拠。OSD 1・9 に対応する。OSAID はコピーレフトを許すが求めはしないので、条件ゼロと矛盾しない。**逆側**: かつて相互参照を見送ったが、確定した §4.5 には T121 の末文があり、その人が Dedicator である素材について、§5 が禁じることを課すのを §4.5 は許さないと明示する（*"Section 4.5 does not permit a person to impose what Section 5 forbids on material as to which that person is a Dedicator"*）。§5 が何を禁じるかの具体的な範囲は、除外を含む §5.2(b) と §5.2 末段を併せて読む必要がある。**欠陥（errata [E97](ACD-1.0.errata-2.md)・重さ Low）**: 第 2 文 *"Nothing here limits what those terms may be"* の *here* を本文の用法どおり Dedication 全体と読むと、§16.4（改変した本文の名の制限）と、Dedicator でもある配布者には §5.2(b) と食い違い、末文とは同じ条の中でぶつかる。効果は末文と §10.1 の特別の文が決め、§10.5・§16.6 が §16 を Work の条件にしない（1.4 UNIQUE-READING の「§4.5 第 2 文 (here)」の行）。1.0 から在る文。1.5 草案の 4.3 はこの文を持たない（述べ直しで閉じた）。逆側: *here* を §4.5 だけと読めば食い違いは無く、欠陥は語が両方の読みを許すことにある |
 | **4.6** | §4.5 で足した条件は**自分が与えるもの**を規律するだけで、受領者と本 Dedication の関係を切らず、Dedicator が既に与えたものを狭めない。根拠は 3 つ。ここでの許諾を行使する者はそれ自体 You であること（§1.6・1.0 では §1.4）、covenant は Work を直接・間接に受け取った誰もが *"on the terms Section 5.3 states"* で援用できること、受諾が要らないこと（§2.3）。1.1 でこの *"on the terms Section 5.3 states"* を足した。1.4 では冒頭の 1 文と指示語 *It* を外し、[*"Section 4.5 does not cut"*](ACD-1.4.txt#L257-L263) と名指した（−7 語） | 再頒布者が「自分の条件だけが適用される」と主張して下流を締め出す経路を塞ぐ。1.1 の変更の理由: E17 で §5.3 に「依拠を認める法域に限る」限定を足したのに、§4.6 は限定なしで要約していた。効果は変わらず、遠い受領者が読む文を正確にした。1.4 の変更は、*It* が §4.5 とも「足す条件」とも読めた分岐を消すため。ここでいう covenant を §5.3 の条件で読むと、確定した同条が列挙する §2.5・§5.1・§5.2・§8.6 が対象になる。したがって §8.6 には、各受領者が You として受ける経路に加え、§5.3 が述べる法域上の限度に従って受益者として援用する経路もある。§12.2 は相手を自分で名指し（*"against You or against any person who receives the Work from You"*）、承継は §12.4 が扱う |
 
+### Everyone holds a licence directly. Why is it also sublicensable? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words.*
+
+**Because an intermediary may want to give its own licence, not because anyone needs one. The direct licence is
+the main route, and on one respectable view the word could be left out.**
+
+In October 2025 Pamela Chestek, a former chair of the License Committee, wrote of another licence that
+[*"nowadays sublicenses are generally disfavored in open"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L56) *"source licenses and the better practice is that everyone is a direct licensee"*,
+and advised its author to [*"take out the concept of sublicensing altogether"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L59).
+In 2014 Lawrence Rosen had put the question to the author of a new licence: why allow a distributor
+[*"to sublicense my work given that I've already directly granted you"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L261-L262) and everyone downstream the same rights?
+Rosen asked for [*"a better case than"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L264-L265) *"I want it."* Neither was writing about ACD. ACD-1.4 does have both,
+in §4.1, §4.2 and §8.1, so the question reaches it.
+
+| What was said | What ACD-1.4 does |
+|---|---|
+| Everyone should be a direct licensee (Chestek, 2025) | **Met.** Whoever exercises a permission *"is You in their own right"* (§4.6, §1.6), without accepting anything (§2.3), and a distributor's terms *"do not narrow what the Dedicator has already given"* |
+| A sublicensee is not bound by the licence's promises, because it has no contract with the licensor ([Chestek, 2014](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L31-L33)) | **Nothing is lost.** ACD-1.4 has no promise by a recipient to enforce (§10.1). The promises run the other way, from the Dedicator, and §5.3 lets a person who receives the Work indirectly rely on them, to the extent the law gives effect to that |
+| Sublicensing helps only a distributor who ships [*"commercial software with hidden FOSS"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L82) components (Rosen, 2014) | **Not prevented, and we do not claim it is.** §4.5 allows any terms and §10.2 allows the notice to be dropped, so a buyer may never learn that the direct licence exists. MIT-0 allows the same. Removing *sublicensable* would not change it |
+
+**What the word is for.** (1) A distributor can put the Work under one licence together with the rest of its
+product. The author of the UPL gave that reason in the same 2014 thread: a file under the MIT License goes into a GPL-2.0 program,
+and the recipient must get [*"each and every part"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L318) under GPL-2.0. (2) If a court somewhere doubted that a notice reaches a
+person the Dedicator never dealt with, that person would still have what the distributor gave. (3) Leaving it out also draws comment:
+in January 2026 McCoy Smith called the curl licence [*"a worse version of MIT"*](rounds/2026-01-03-license-discuss-curl-license-observed.txt#L157) because it omits *"most notably "sell" and "sublicense""*.
+
+**Approved licences go both ways.** MIT-0 lists [*"sublicense"*](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt#L28), and the UPL allows its rights to be sublicensed
+[*"on either these or other terms"*](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L29). GPL-3.0 says [*"Sublicensing is not allowed; section 10"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L207) *"makes it unnecessary"*.
+In 2017 Smith described [*"two camps on this one"*](rounds/2017-03-license-review-bsd-patent-smith-apache-eclipse-model-observed.txt#L29), those who want the right stated and those who think it unnecessary, and expected a
+licence without it to work.
+
+**What this does not settle.** Reason (2) is our reading; no lawyer has checked it, and whether a non-exclusive
+licensee can grant further rights is an open question for Germany (question 1(o) in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)). A person who gives a
+sublicence can give only what that person has, so it never adds a right the Dedicator did not hold (§2.7). *Transferable* is open to
+the same criticism. ACD-1.4 is frozen with both words, and the 1.7 draft keeps them (its Section 2.4) beside an express sentence that each person
+holds the licences directly from the Dedicator.
+
+**1.8 を開いたとき（issue #21805）**: 直接の許諾を書いた文が在るので、*sublicensable* と *transferable* を残すかを両側で比べる。読みの元は `ACD-1.0.review-readings.md` §1.208 と `ACD-1.0.review-readings-7.md` の「再許諾」の行。Chestek 氏と Smith 氏の文は向きが逆で、どちらも個人の発言であって委員会の決定ではない。
+
 ## §5. COVENANT NOT TO ASSERT
 
 不行使の約束。§3（放棄）・§4（許諾）と並ぶ 3 つ目の足場で、どれも他の失敗を条件にしない（§2.4・前文）。**Dedicator 自身の行為を縛る約束**であって利用者への制限ではない。§11.4 も、§5 の約束は Dedicator 自身の行為についての約束で、射程を定める自分の文には縛られないと明記している（*"are not limited by this sentence"*）。条は 1.0 と同じ 3 つ。ただし 1.2 で §5.1 の第 2 の約束と §5.2(d) が足され、Covered Rights の外へ届くようになった。そこで 1.4 草案は、届く範囲の外側（特許・商標・虚偽の言明・対価・Dedicator 自身の素材とサービス）を本文の語で区切った。
