@@ -13,8 +13,9 @@
 | 4 | 10.1・10.2・1.11 | 10.1 "names this Dedication by name and version" → "identifies this Dedication and states its version"／10.2 の狭い通知の除外を 2 文に: 素材を wholly 他の条件の下に置く通知と、（要望の形を除き）本献呈を名指して wholly 外と述べる通知だけが、その献呈者が公開（寄与なら提出）の時までに置いたときに外す。10.4 の道も同じ／1.11 "wholly under other terms" | +32 | 議題 197（5/0/0・議題 193 の束 1 を割った 1a・3 版目） | 作成: OpenAI Codex の zip 1228r・TWINFACT17。組み・反例 11 回（束 1 の 1〜8 版・1a の 3 版）: Claude |
 | 5 | 冒頭・10.1・10.5 | 識別子を全名の形に: "Autonomous-Commons-Dedication-1.8" / "LicenseRef-Autonomous-Commons-Dedication-1.8"（全名は変えない・新しい略称は作らない）。例の通知の "(ACD-1.8)" を落とし "dedicated under the same Dedication" に。10.5 の改変版の禁止に "or containing \"Autonomous-Commons-Dedication\"" を足し "in each case" に | +4 | 議題 196 乙（5/0/0・発議 採掘） | 商標の事実: 採掘の B6 の段（PR 21828・§1.613・PR 21835）。字と反例 2 回: Claude（本文 94fccd） |
 | 6 | 5.4(a)・7.1 | 5.4(a) の義務の肢の頭 "or an obligation" → "or other than an obligation"／7.1 "narrows what it gives for any copy of the Work made available" → "narrows what this Dedication gives"（LH-4 の 7.1 の側を開き直した・議題 95 の政策は変えない） | −5 | 議題 198（5/0/0・5.4(a) は統合とドシエの条件で "or than" から替え、反例で「採ってよい」） | 作成: OpenAI Codex の zip 1228r。組み・反例 2 回（前の 5 人）と独立の反例 2 回: Claude |
+| 7 | 1.3・1.11（2 か所）・10.2 | 1.3 の一般規則の文と "Section 7.2 states how they are bound." を 1 文目へ畳む（"personally or through another with that person's authority"）／1.11 の 2 つの印の時を "when sent" / "when submitted" の対のまま it is を落とし、"in the material or a record published with it"・"as to that person and anyone" に／10.2 "Leaving in place a notice received with material, even when adding material of one's own beside it, is not by itself …" | −31 | 議題 200（5/0/0・2 版目で束 7 の 1.11 を併合） | 作成: OpenAI Codex（ACD17-R27 8023・JOIN28-1288・JOIN28-0730・zip 1228r の束 7）。組み・反例 4 回: Claude |
 
-**いまの語数**: 5,267。
+**いまの語数**: 5,236。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -43,6 +44,11 @@
 前例（採掘・spdx/license-list-data の text/ を commit cc4fe1ac で 2026-12-28 11:14 UTC に gh api で再取得・窓は §1.537 の承認済み 56 本・空白を均し大小文字無視）: 7.1 と同じ働き（後から狭めても既に在る許しは残る）の条は 14 本で、全部が写しか公表の物に限ってある —— 版の条 9（published の物に限る APSL-2.0・MPL-1.1・PHP-3.01・RPL-1.5・SPL-1.0・Watcom-1.0、受け取った物に限る CPL-1.0・EPL-1.0・EPL-2.0）と終了の条 5（GPL-2.0・GPL-3.0・AGPL-3.0・LGPL-2.1・LGPL-3.0）。限りの無い形は CAL-1.0 の撤回の 1 本だけ。これらは版や終了の条で、献呈者の後の言明を扱う条ではない（働きが近いだけ・「同じ条」と書かない）。7.1 の変更は前例より受け手に広い側へ離れる。
 逆側: (1) 本文に残る made available は 5.2 の 2 か所だけになり、「7.1 では意図して消し 5.2 には残した」という版の間の削除の履歴が、5.2 は提供された写しに限るという対比の読みを強める（字で閉じない —— 5.2 の限りを外すと献呈者の手元の非公開の写しの回避まで許す）。(2) 前例の限りは受け取っていない物に許しを約束しない慎重さでもあり、審査者が「献呈者の手元の未公開の写しまで縛る」と見る読み（採掘）→ 開示へ。
 
+**7（議題 200）**: 効果は 1.7 と同じ（受け手が失う物は無い）。1.3 の 2 文目の一般規則（権限による適用）は 1.3 の 1 文目へ畳んだ。同じ規則は 10.2 の 1 文目と 10.4 にも在る（統合・採掘の条件）。"Section 7.2 states how they are bound." は 7.2 自身が拘束を定めるので消した。どの条も 1.3 の消えた文を引いていない（機械の参照の照らしと grep で 0）。1.11 は効果は同じで、語の対を揃えた（機械層）。"when submitted" の省かれた主語は、人が提出されるとは読めないので印の付いた素材に掛かる（束 7 の反例）。割れが出れば "when it is submitted"（+2）に戻す（採掘）。1 版目の "marks at submission" は片方だけ 10.4 と揃い、「sent はわざと別の時」の読みを強めるので採らなかった。10.2 は "Retaining" を採らなかった（上流の通知を別のファイルへ写す行為まで含むと言い張る余地）。
+反例で退けた Codex の形: 1.3 の "through an authorised act of another"（誰が授権したかが無い）・"by itself" を足す否定・"applies"。1.11 の "those authorising that act"・"for the person"・受け身 "marked at submission"。10.2 の "does not by itself apply this Dedication"・"You add"・"Keeping"・"Retaining"。
+これで 1.8 の本文は 5,233 語になり、1.7（5,251 語）より短い（統合）。
+逆側: (1) 1.3 は定義の条で、審査者が最初に読む所の 1 つ。権限による適用は 1 文目の句になったが、適用の時と通知の働きは 10.2 を読むまで見えない。(2) "personally" は自然人を思わせ、会社の献呈者が "through another" の側に入ると読む人が出る。"or through another" で拾うので実害は無いが、門の読み手に当てる時の見る所に挙げる（統合・採掘）。1.7 の "applied … with that person's authority" は人でない仕組み（スクリプトや CI が置く通知）も字の上で拾えたが、新しい "through another" は別の人を要するので、仕組みが置いた通知は "personally" の側で読む。実害は無いと読むが、1.8 の想定問答に 1 問を置く（ドシエ）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -63,3 +69,4 @@
 - 4: 1.7 の known-limits の狭い通知の項と UNIQUE-READING の 10.2 の行、CHANGES-ACD-1.7.txt の 10.2 の項の言い換え、10.1 の "by name and version" を引く所。
 - 5: 1.8 の識別子を引く所すべて（FROZEN・SUBMISSION-TARGET・REUSE の注釈・適用の通知・SPDX の行・README と入口の版の名）。適用の通知を照らす道具は機械層が先に両方の形を読むよう直す。
 - 6: 開示 §2 の 2 項（7.1 を外して 5.2 だけに）・34 行の Item 2・LH-4（場所を 5.2 へ・7.1 は 1.8 で閉じた）・LH-118 の根拠の引用・ACD-1.6-UNIQUE-READING.md の 5.4(a) の行。
+- 7: LH-112・LH-123 の根拠の引用（when it is sent / when it is submitted）・known-limits 29 項に写しを配るだけのサーバの場面（LH-146・束 7・ドシエ）・1.8 の想定問答の 1.3 の問い（ドシエ）。
