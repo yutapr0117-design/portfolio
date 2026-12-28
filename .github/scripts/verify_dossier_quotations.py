@@ -131,8 +131,8 @@ def source_norm(text):
     return ' || '.join(out)
 
 
-def load_sources(root=".", cache=True):
-    """照合先: rounds/ の一次資料 + 本文 + 取得済みアーカイブ。cache=False は CI が持つ分だけを読む。"""
+def load_sources(root=".", cache=True, model=True):
+    """照合先: rounds/ の一次資料 + 本文 + 取得済みアーカイブ。cache=False は CI が持つ分だけを読む。model=False はモデルを通した片の写しを除く。"""
     out = []
     # **2026-11-01 是正 (portfolio-bb の報告から)**: (a) 本文は 1.0 / 1.1 だけを読んでいたので、
     #   1.2 以降の凍結版と現行草案の逐語引用が「未確認」に数えられていた —— 版は glob で導出する。
@@ -177,6 +177,7 @@ def load_sources(root=".", cache=True):
                 continue
     _parts = {}
     from _lib_rounds_inventory import is_inventory
+    from _lib_snapshot_forms import form_kind
     for f in sorted(glob.glob(f"{root}/LICENSES/rounds/*")):
         if is_inventory(os.path.basename(f)):
             continue
@@ -190,7 +191,8 @@ def load_sources(root=".", cache=True):
                 _txt += open(f, encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
-        out.append(source_norm(_txt))
+        if model or form_kind(_txt) != "model":
+            out.append(source_norm(_txt))
     return " || ".join(out)
 
 
@@ -620,7 +622,8 @@ def record_entry(root="."):
     # CI の手元 (rounds/・本文・LICENSE) で確かめられる引用は hash に残さない (2026-11-12): 残すと、草案が後でその句を
     #   失っても hash が引用を解決し続け、Check 472n は緑のままだった (T54 で §8.4 の文を外した日に、外向きの面の引用の
     #   依拠を手で数えた)。そういう引用は Check 472n が毎回本文に当てる。hash はアーカイブでしか確かめられない引用だけ
-    base = load_sources(root, cache=False)
+    #   モデルを通した片の写しは外す (2026-12-29): 片を rounds/ に足すと、アーカイブの byte に当てた hash が消え、照合が弱くなる
+    base = load_sources(root, cache=False, model=False)
     good = sorted({entry_key(q) for q in quotes if norm(q) not in own and present(q, blob) and not present(q, base)})
     bad = {q: [loc] for q, loc in quotes.items() if norm(q) not in own and not present(q, blob)}
     print(f"入口の引用 {len(quotes)} 件: アーカイブで確認 {len(good)} / 本文・rounds で確認 (hash に残さない) "
