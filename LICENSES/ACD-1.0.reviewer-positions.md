@@ -676,6 +676,16 @@ releasing all rights whatsoever… **The document is internally contradictory.**
 | 2026-03-14 | 佐渡氏 | *"I think this proposal should receive legal review before the community debates whether it should be approved by OSI."* |
 | 2026-04-14 | Chestek 氏 | *"a license of this complexity needs to be drafted by a professional."* |
 
+**2026-12-28 の数え直し（#21838）。** 「要件ではない」と書いた 3 人が、個別の提出に法律家か専門家の手を求めた本文を、人ごとに数えた。`rounds/` の写しから、引用の行を除いた本人の行だけを *lawyer・attorney・legal review・professional・layperson* ほかの語で取り、前後を読んで仕分けた。写しに無い通は読みの節から足した。**どれも下限である。** 有無を尋ねただけの通（Smith 氏 2026-01-16 の IDCIYMI-1.0、2026-03-17 の Modified 0BSD）は数えていない。
+
+| 誰 | 数 | 本文 |
+|---|--:|---|
+| Chestek 氏 | 4 本 | Anti-IP（2020-10-19・10-20）/ OSN（2025-10-26）/ Project Tick（2026-01-24・04-14）/ OSCL（2026-02-23）。**後の 3 本は、*"That is not a blocker."* と書いた 2024-12-18 より後。** ほかに 2024-10-05 の `license-discuss` の通（`review-readings-7.md` §1.494・本文の名は未確認） |
+| McCoy Smith 氏（いまの委員長） | 8 本 | Libre Source（2019-08-08）/ Anti-IP（2020-10-16）/ ViraTrace（2020-12-10）/ YATeam（2022-03-25）/ Zeppelin（2023-10-20）/ SADL（2024-01-29）/ OSN（2025-10-26）/ Misty Foundation（2025-12-22） |
+| Berkus 氏 | 5 本 | Moritz30（2016-06-08）/ OSSN（2020-03-27・法律家でなくても経験者でよいとした）/ Project Tick と IDCIYMI-1.0（2026-02-14・委員会の却下の勧告の知らせ）/ AI-MIT（2026-03-13・*"You might want to"* の形） |
+
+**この数えの読み。** 「要件ではない」は手続きの話で、起草に傷の在る本文がどう受け取られるかの話ではない。ほとんどの通は、同じ通の中で本文の傷を名指している —— 求められているのは資格ではなく出来である、とも読める。Smith 氏 2019-03-15 は、法律家の起草は質を保証せず、法律家でない人の起草も質の低さを意味しないと書いている。**逆側の逆**: ACD-1.4 にも 2 通りに読める所が残るので（正誤表）、同じ文が向けられうる。
+
 **逆の記録も同じ人たちの議論に在る。** Fontana 氏 2013-04-07: *"access to good legal advice will be unrealistic to many developers, and yet they seem to me to have as much a right to draft new purportedly open source licenses"*、*"the OSI will be rewarding the represented and punishing the unrepresented"*。Rosen 氏 2013-04-08: *"we don't want to treat open source licensing like a game that only the rich and their lawyers can play."* Fontana 氏 2013-05-30: *"Some of the most problematic pseudo or questionably-FLOSS licenses I've seen over the years clearly *were* drafted with legal help."* Villa 氏 2013-04-07: *"as currently drafted, the OSD has no formal requirement for such a consultation."*
 
 **読み。** 規則は要件にしていない。2013 年に要件化が論じられ、要件にはならなかった。だが委員は個別の提出に法律家を求め続けている。Berkus 氏の *"it happens afterwards"* は §1.52（提出が弁護士の論評を受ける場である）と同じ向きだが、§1.142 の *"go/no-go"* がその射程を狭める。手順の語の経緯は `review-rules.md` §1.141 にある。
