@@ -3,14 +3,14 @@ file: LICENSES/ACD-1.0.against-2.md
 audience: OSI license-discuss / license-review participants, licence reviewers
 last-updated: 2026-12-28
 reachable-via: ACD-1.0.against.md
-canonical-ref: LICENSES/ACD-1.0.against.md (rows #1–#222, the status notation, the totals, and what would cause withdrawal)
+canonical-ref: LICENSES/ACD-1.0.against.md (rows #1–#14 and #82–#222, the status notation, the totals, and what would cause withdrawal) / LICENSES/ACD-1.0.against-3.md (rows #15–#81)
 ---
 
 # The case against approving ACD-1.0 — the list, continued
 
 This file continues the list in [`ACD-1.0.against.md`](ACD-1.0.against.md) from #223. The numbering
 is continuous, the status notation and the way a row is closed are those stated in that file, and
-the totals stated there count the rows of both files. New rows are added at the end of this file.
+the totals stated there count the rows of all three files (rows #15–#81 are in [`ACD-1.0.against-3.md`](ACD-1.0.against-3.md)). New rows are added at the end of this file.
 The list was divided on 2026-11-15 because of its size; no row was renumbered, reworded, or removed.
 
 | # | Adverse fact | Status |
