@@ -106,7 +106,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > - The *Restricted Artificial Intelligence License* was submitted on 2023-04-17 and withdrawn
 >   four days later. It shares the letters RAIL with the family above and is a different text.
 >   Carlo Piana replied that its main intent is to restrict certain uses, users and fields of
->   endeavour, and that in his reading this is against OSD 5 and 6 (his words are in
+>   endeavour, and that in their reading this is against OSD 5 and 6 (their words are in
 >   [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md)).
 > - The Board minutes of 2025-07-18 speak of what OSI will do
 >   [*"When licenses aimed at AI/ML projects are approved"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L21),
