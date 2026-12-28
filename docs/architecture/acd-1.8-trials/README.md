@@ -20,6 +20,7 @@
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
 | [`COMPARE-SUBLICENSABLE.md`](COMPARE-SUBLICENSABLE.md) | 票の材料: 2.4 の *sublicensable, and transferable* を残す・外すの比べ。採った字ではない |
 | [`SUBMISSION-SWAP-1.8.md`](SUBMISSION-SWAP-1.8.md) | 出す版を 1.4 から 1.8 へ替える日の順序と、同じ PR で替える提出の材料の一覧（ドシエ・議題 199）。いまは使わない |
+| [`CANDIDATE-LETTERED-PARAGRAPHS.md`](CANDIDATE-LETTERED-PARAGRAPHS.md) | 10.2（384 語）と 10.4（339 語）の 1 段落を、語を足さずに記号つきの段落へ割る候補と反例（Claude Duet・票の前）。採った字ではない |
 
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
 
