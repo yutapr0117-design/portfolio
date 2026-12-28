@@ -639,7 +639,19 @@ def guard(path: Path) -> int:
         print(f"#   ⚠ 468g: {deon}")
     if badsec:
         print(f"#   ⚠ 節番号: {secs}")
-    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec else 0
+    # 識別子の形と版の揃い (2026-12-28・機械層 d39bc1・議題 196): 1 行目の「X-N.M -- 」・`Short identifier:`・本文の
+    #   LicenseRef-X-N.M と "X-N.M" (X は ACD か Autonomous-Commons-Dedication) が 1 つの形と版に揃う。形を替える採用で
+    #   一部だけ替え残すと、利用者が付ける tag と本文が名乗る識別子が食い違う (版を名指さない 10.5 の "ACD-" は数えない)
+    _id = r"(ACD|Autonomous-Commons-Dedication)-(\d+\.\d+)"
+    _head = re.match(_id + r" -- ", _txt)
+    _sid = re.findall(r"^Short identifier: " + _id + r"\s*$", _txt, re.M)
+    _uses = {(mm.group(1), mm.group(2)) for mm in re.finditer(r'(?:LicenseRef-|")' + _id + r'\b', lic)}
+    _want = (_head.group(1), _head.group(2)) if _head else None
+    idbad = [x for x in [*_sid, *sorted(_uses)] if x != _want] if _want else []
+    print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
+    if idbad:
+        print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
+    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or idbad else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:
