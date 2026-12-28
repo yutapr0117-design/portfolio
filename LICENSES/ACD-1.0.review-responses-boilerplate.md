@@ -458,8 +458,8 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > the Dedicator's own rights, the answer above does not depend on it.
 >
 > **What stays with you.** (1) A file by someone else inside the Work keeps its own notice, and its own licence's duty to
-> keep it (Section 2.7). (2) Putting your name where the Dedicator's was is a false statement, outside what the Dedication
-> reaches (Section 11.3), and the statute treats false information separately. (3) Japan's Copyright Act, Article 113(8), has no
+> keep it (Section 2.7). (2) Putting your name where the Dedicator's was is a false statement, which can be read as outside what the
+> Dedication reaches (Sections 9.4 and 11.3), and the statute treats false information separately. (3) Japan's Copyright Act, Article 113(8), has no
 > exception for the right holder's consent; there you would rely on the promise in Section 5.1.
 >
 > **What we changed later.** Section 5.2(a) of ACD-1.4 names technological measures only. ACD-1.6 (Section 5.2) adds an
