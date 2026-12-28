@@ -15,8 +15,9 @@
 | 6 | 5.4(a)・7.1 | 5.4(a) の義務の肢の頭 "or an obligation" → "or other than an obligation"／7.1 "narrows what it gives for any copy of the Work made available" → "narrows what this Dedication gives"（LH-4 の 7.1 の側を開き直した・議題 95 の政策は変えない） | −5 | 議題 198（5/0/0・5.4(a) は統合とドシエの条件で "or than" から替え、反例で「採ってよい」） | 作成: OpenAI Codex の zip 1228r。組み・反例 2 回（前の 5 人）と独立の反例 2 回: Claude |
 | 7 | 1.3・1.11（2 か所）・10.2 | 1.3 の一般規則の文と "Section 7.2 states how they are bound." を 1 文目へ畳む（"personally or through another with that person's authority"）／1.11 の 2 つの印の時を "when sent" / "when submitted" の対のまま it is を落とし、"in the material or a record published with it"・"as to that person and anyone" に／10.2 "Leaving in place a notice received with material, even when adding material of one's own beside it, is not by itself …" | −31 | 議題 200（5/0/0・2 版目で束 7 の 1.11 を併合） | 作成: OpenAI Codex（ACD17-R27 8023・JOIN28-1288・JOIN28-0730・zip 1228r の束 7）。組み・反例 4 回: Claude |
 | 8 | 4.1 | "other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states" → "other than in Your capacity as a Dedicator or, even if You are not one, so far as Section 7.2 binds You, or as Section 8 states"（LH-98 の割れ A を閉じる・7.2 の句を独立の例外に） | +7 | 議題 201（5/0/0） | 作成: OpenAI Codex（SCOPE28-0002・CASE28-0006・TERMS17-0007）。比べ・反例 3 回: Claude |
+| 9 | 2.3 末段・3.1・6.1・10.7 | 2.3 末段の限りを寄与ごとに（"to a Contribution only as Section 10.4 states" … "subject matter in that Contribution"・LH-144）／3.1 の撤回の力から代理の分を外す（"otherwise than solely as another person's representative"・LH-150）／6.1 "the Work or of anything else"／10.7 "which the authors of this text give irrevocably"（LH-109・開示 17） | +6 | 議題 202（5/0/0） | 作成: OpenAI Codex（JOIN28-0064・REVISE28 0059/0072/0076・DUO28-0008/0010・REPLAY28 84019・RECAST55 0021/0331）。比べ・反例: Claude |
 
-**いまの語数**: 5,243。
+**いまの語数**: 5,249。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -56,6 +57,14 @@
 反例で退けた Codex の形: CASE28-0006（"Section 8 addresses warranties and liability." は T226 の塞いだ読みを開け直す・4.2 の全面改稿は語のずれが多い）。SCOPE28-0002（"duties" が例外を狭め、2.1 の放棄・7.5 の only subject to を restriction として外す読みを戻す）。8 の要約の文を 4.1 に入れる合わせた形（+14）は、4.1 に 9.1 が掛かるので "limits" に "excludes" が入らない・保証が在る前提に読める、の 2 つの割れを作る。TERMS17-0007 は本文を閉じないので、1.7 の開示 16 項の字の材料にした（ドシエ）。
 逆側: (1) コンマが 3 つ続き、"or as Section 8 states" を "even if" の中に入れて読む向きがある（どの読みでも結果は同じだが、門の読み手の見る所に挙げる・統合・機械層）。(2) 議題 90・102・105 で変えないとした 4.1 を開けた。(3) 1.7 を出すことになった場合（1.8 が落ちて 1.4 → 1.7 の道）、凍結した CHANGES の 1.7-28 は直せず、開示 16 項の 2 文だけが食い違いを明かす（ドシエ）。
 
+**9（議題 202）**: 4 つとも割れを 1〜7 語で閉じる。
+(1) 2.3 末段（−3）: 1.3 で Work は献呈者ごとの和集合なので、同じ人が別の素材を 10.2 で出すと "to the Work only as Section 10.4" が偽になり、寄与の限りが全部外れていた（LH-144）。寄与ごとに限る。同じ素材を 10.2 でも出した場面は今と同じく外れる（LH-133 と同じ向き・開示の LH-144 の項に「寄与ごとに数える」・ドシエ）。機械: 468u の 2.3 の目印は版ごとの表へ（機械層の 226d696000）。
+(2) 3.1（+7）: 職務で権限を与えられた従業員や管理団体のように、他人の代理として撤回の力を持つだけの者が、本人の留保まで撤回したことになる読みを閉じる（LH-150）。"legal power"（+1）や REVISE28 0076 の "legally authorised" は代理人にも当てはまり閉じない。自分の分と代理の分を同じ行為で撤回した場合は "solely" があるので自分の分は撤回できる（ドシエの想定問答）。LH-147（会員が管理団体に委ねた TDM の留保が会員のものと読まれ、献呈した日から 3.1 の "makes no Reservation" に反する）は閉じない —— 202 は撤回の文だけを直し、約束の文は変えない。団体が「solely as representative」かは、団体自身の権利も持つかの事実で割れる（採掘・開示に 1 行）。前例: 承認済み 56 本（spdx/license-list-data cc4fe1ac・2026-12-28 に取った byte・正規表現 representative / agent / on behalf of / authorized by・to act / power of attorney）で代理の語を持つ本は 20 本、代理人の撤回の力や授権の限りを定める条は 0。同じ向きは、受け手の保証の申し出を「自分の名でのみ」とする MPL-1.1・MPL-2.0・OSET-PL-2.1・SPL-1.0・CDDL-1.0・RPL-1.5・APSL-2.0・Watcom-1.0・EUPL-1.2 の 9 本で、保証の場面であって撤回の場面ではない。逆向きは授権を広げる Apache-2.0・ECL-2.0（採掘）。
+(3) 6.1（+1）: "[supply …] or [anything else]" と読むと、法が何からでも黙示する licence を除かないことになり 1 文目を食い尽くし、9.1 がその広い読みを支えた。"of" が "of the Work" と並ぶので割れない。受け手は不合理な広い読みを失う。REVISE28 0072 の "preserves"（−2）は黙示の licence が在ると請け合う読みを生む。
+(4) 10.7（+1）: 作者が 10.3・10.5 の許しを後から取り消せるか（2.4 の irrevocable は 2.2・2.3 だけ）を閉じる。新しい版は別の本文なので 10.5(c)・10.6 と衝突しない。"the authors" が誰か・後の Steward も許すかは残る（開示 17）。法が取り消しを許す場面（米国の対価の無い許しなど）で 1 語が効くかは法による（推測・開示 17 に「法が許す取り消しには届かない場合がある」・統合・採掘）。RECAST55 0331 の "A change of Steward leaves …"（+10）は交代しか塞がず、許しを Steward の役に結びつけ議題 111 と逆向き。
+採らない（反例後）: LH-49 'Lower-case "work" is not the defined term.'（+7・採ってよいが審査者が問う見込みが低く開示 7 で足りる）・LH-149 "A lossless change of encoding yields a copy."（非可逆の変換は Result という反対解釈の種）・LH-115 "Covered Rights also exclude title to physical objects."（議題 112 の「名指さない」に反する）。
+逆側: (1) 2.3 末段の主語が寄与になり、1.3 の Work の数え方と並べて読む負担が増える。同じ寄与者が 10.4 の寄与を複数持つ時、寄与 A と B をまたぐ組み合わせは "that Contribution" の限りの外かが残る（門の読み手の見る所・統合）。(2) 3.1 の句は 1 つに 2 つの限り（otherwise than・solely）を持ち、承認済みの本に同じ限りの前例が無い。(4) 約束の字が強いほど、対価の無い許しの法で約因の論点を呼ぶ（採掘）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -78,3 +87,4 @@
 - 6: 開示 §2 の 2 項（7.1 を外して 5.2 だけに）・34 行の Item 2・LH-4（場所を 5.2 へ・7.1 は 1.8 で閉じた）・LH-118 の根拠の引用・ACD-1.6-UNIQUE-READING.md の 5.4(a) の行。
 - 7: LH-112・LH-123 の根拠の引用（when it is sent / when it is submitted）・known-limits 29 項に写しを配るだけのサーバの場面（LH-146・束 7・ドシエ）・1.8 の想定問答の 1.3 の問い（ドシエ）。
 - 8: 開示 16 項（割れ A は 1.8 で閉じた・割れ B は残る・ドシエ）・1.8 の一覧の 1.7-28 の行・LH-98 の行（割れ A を閉じた）。
+- 9: 開示の LH-144・LH-150・LH-147（団体の事実で割れる 1 行）・開示 17（取り消せるかは閉じた・後の Steward と the authors は残る・法による）・6.1 の広い読みを A として 1.8 の差の冊へ（ドシエ）・想定問答の 3.1 の 1 問（ドシエ）・468u の版ごとの目印を 1.8 の確定の日に基本の一覧へ畳む（機械層）。
