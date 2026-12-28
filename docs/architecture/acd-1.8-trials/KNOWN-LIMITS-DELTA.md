@@ -30,6 +30,8 @@
 6. **議題 198**（票待ち）: 7.1 から *"for any copy of the Work made available"* を消すと、本文に残る *made available* は 5.2 の 2 か所だけになる。2 項（LH-4）に英語で 1 文: 7.1 で消したのは 5.2 を狭める意図ではない。5.4(a) で、7.2 に入る人と提出者は、義務を 5.4(a) の外に置く読みを失う。
 7. **議題 196**（票待ち・乙なら）: 旧い習慣の "LicenseRef-ACD-1.8" だけの通知は 1.8 を適用しない（選んだ線の費用）。B6 に、新しい識別子の形を SPDX の一覧に当てた結果（下の C）と、登録簿は引けていないことを書く。
 
+8. **寄与が触れない特許**（票の前・Claude Duet・issue 21879・LH なし）: 寄与だけをした会社の特許のうち、プロジェクトが寄与の前から侵害していて、寄与と関係の無いものは、2.3(a) の許諾にも 2.5(b) の約束にも入らない。1.7 の開示に項が無い。立てるなら 27 項の隣で、案は次の 1 文: *"A person who only contributes does not license a patent that the project already infringed before the Contribution and that the Contribution has nothing to do with; where the Contribution rewrites part of what infringes, it is split whether it causes the infringement."* 前例は両側に在る（MPL-2.0 §2.3(c) は外し、GPL-3.0 第 11 条は届く）。字で GPL の側へ広げるかは、寄与の条を残すかの票（issue 21871）の後に比べる。
+
 ## C. 確かめた事実（B と B6 に引く）
 
 - **SPDX**: `spdx/license-list-data` の `json/licenses.json`（licenseListVersion e8ed352・releaseDate 2026-12-27・745 件。最新の release は v3.29.0・2026-09-16）と `json/exceptions.json`（86 件）を 2026-12-28 に `gh api` で取り、識別子と名に *autonomous*・*commons-dedication*・*commons dedication*・*acd* を小文字の部分一致で当てて、当たりは 0（ドシエ c6f743）。
