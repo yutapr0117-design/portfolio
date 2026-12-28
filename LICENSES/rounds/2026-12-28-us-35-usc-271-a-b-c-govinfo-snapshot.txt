@@ -1,0 +1,17 @@
+Source: https://www.govinfo.gov/content/pkg/USCODE-2023-title35/pdf/USCODE-2023-title35-partIII-chap28-sec271.pdf
+Law: 35 U.S.C. (United States Code, 2023 edition, Title 35)
+Articles: §271 (1 sections below; 3 lines of verbatim passages, 1 note lines)
+Retrieved: 2026-12-28 03:36:00 UTC by ドシエ 5c09fc, from the PDF at the Source, extracted locally with a short zlib reader of the PDF's text strings (sha256 of the PDF 3368039875fc8777).
+Form: NOT A BYTE COPY of the PDF. Passages are the extracted text layer as printed (line breaks joined, running
+        heads and page numbers dropped); nothing passed through a model. Re-extract and compare before relying on it.
+Body-SHA256: a4a6ce772a100402b2d0635a4bc575a13c61e51bb8965dc7ff2264e211d56c55 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.7 draft Sections 2.3
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 35 U.S.C. §271 (Infringement of patent), subsections (a), (b), (c), 2023 edition =====
+"Except as otherwise provided in this title, whoever without authority makes, uses, offers to sell, or sells any patented invention, within the United States or imports into the United States any patented invention during the term of the patent therefor, infringes the patent."
+"Whoever actively induces infringement of a patent shall be liable as an infringer."
+"Whoever offers to sell or sells within the United States or imports into the United States a component of a patented machine, manufacture, combination or composition, or a material or apparatus for use in practicing a patented process, constituting a material part of the invention, knowing the same to be especially made or especially adapted for use in an infringement of such patent, and not a staple article or commodity of commerce suitable for substantial noninfringing use, shall be liable as a contributory infringer."
+(Note) Line breaks joined and end-of-line hyphens removed. The rest of the section was not copied.
