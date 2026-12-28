@@ -903,4 +903,13 @@ MUTATIONS_ARCHIVE8 = [
     "replace": 'if c.get("name") == "validate-level-constraints" and False]',
     "check": CHECK,
 },
+    {
+    "name": "Check 513: 1.8 の試しの草案の本文に義務語 must を入れる —— LICENSES/ の外の trials の草案は 468 系が読まないので、"
+            "採用した字が「本文に shall と must は 0 回」を破っても緑で入る形 (2026-12-28・機械層 d39bc1)。--guard の 468g が拾い 513 の warning が出る",
+    "file": ROOT / "docs" / "architecture" / "acd-1.8-trials" / "ACD-1.8-DRAFT.txt",
+    "find": "constitute no condition",
+    "replace": "must constitute no condition",
+    "advisory": True,
+    "check": CHECK,
+},
 ]
