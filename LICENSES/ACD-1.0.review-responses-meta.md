@@ -100,7 +100,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > McCoy Smith's argument about the termination clause, wrote that Smith was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
 > their opposition is unreasonable, when many, many strongly disagree with that
 > position"](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L110-L112).
-> She was writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a person who uses the Work can bring
+> They were writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a person who uses the Work can bring
 > whatever claim they have over training on their own work and lose nothing here. The text does not say
 > whether training needs permission.
 >
@@ -319,7 +319,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > somewhere"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L94-L95).
 > ACD-1.4 speaks to use of the Work under the same Covered Rights in five sections too: the surrender
 > (Section 3), the licence (Section 4), the covenant (Section 5), machine learning (Section 6) and
-> database extraction (Section 7). She did not say that separate grants are wrong: if they are needed, she
+> database extraction (Section 7). They did not say that separate grants are wrong: if they are needed, they
 > wrote, they should be written ["in parallel structure so the reader can easily see how they fit
 > together"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L96-L97).
 > Sections 3, 4 and 5.1 use one defined term, Covered Rights, for one Work, and do not divide those rights
