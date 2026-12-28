@@ -338,6 +338,8 @@ Check 52 が advisory 警告を出した場合、人間（横井雄太）は次�
 
 **開示の一覧の byte の登録（2026-12-27・known-limits の 1.7）**: `LICENSES/ACD-1.7.known-limits.md` は、模擬の審査から 18 項を足して 10 万バイトを越えた。1 項が 1 行なので行数では見えない。advisory は 150,000 で、越えたら第 3 節（各国の法に預けた項）を別の冊へ分ける。
 
+**逐条の 2 冊目の登録（2026-12-28・統合 b8fafd）**: 12-23 の段が「10 万バイトを越える日に登録する」と書いた `LICENSES/ACD-1.4.clause-reference-2.md` が、Claude Duet の 2 本（#21806 の再許諾・#21808 の商標の答え）を束 #21834 で重ねて 104,990 バイト / 178 行（平均 590）になり、Check 495c が赤にした。提出対象 1.4 の外向きの逐条で、想定問答の答えが足されて育つので閉じた冊ではない。advisory は 1 冊目（190000）より早く鳴るよう 120000（いまの大きさの約 14% 上・答えの 3〜4 本分）、ceiling は 1 冊目と同じ 200000。advisory を越えたら、答えを 3 冊目へ分けるか、1.5 以後の逐条へ移す。
+
 <!-- BYTE-BUDGET-DATA
 CLAUDE.md | 60000 | 80000
 .claude/CLAUDE.md | 20000 | 30000
@@ -356,6 +358,7 @@ LICENSES/ACD-1.6-CHANGELIST-3.md | 140000 | 200000
 LICENSES/ACD-1.6-CHANGELIST-4.md | 140000 | 200000
 LICENSES/ACD-1.6-CHANGELIST-5.md | 140000 | 200000
 LICENSES/ACD-1.4.clause-reference.md | 190000 | 200000
+LICENSES/ACD-1.4.clause-reference-2.md | 120000 | 200000
 LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md | 330000 | 450000
 LICENSES/ACD-1.4-UNIQUE-READING.md | 130000 | 200000
 LICENSES/ACD-1.6-UNIQUE-READING.md | 160000 | 200000
