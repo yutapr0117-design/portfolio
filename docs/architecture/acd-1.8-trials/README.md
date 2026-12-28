@@ -13,6 +13,7 @@
 | [`ACD-1.8-DRAFT.txt`](ACD-1.8-DRAFT.txt) | 草案。固定した 1.7 の本文（commit 2b46b9f000）から版の字と識別子だけを替えて始めた |
 | [`CANDIDATE-5.2-SPLIT.md`](CANDIDATE-5.2-SPLIT.md) | 5.2 の 94 語の文を割り、許しと放棄の掛かる先を決める候補と反例（Claude Duet・票の前）。採った字ではない |
 | [`CHANGES-FROM-1.7.md`](CHANGES-FROM-1.7.md) | 1.7 からの変更の一覧（1 件ごとに条・語数・採った議題・材料の作成者）と採決の順 |
+| [`COMPARE-FALSE-AUTHORSHIP.md`](COMPARE-FALSE-AUTHORSHIP.md) | 他人が「自分が作った」と名乗ることへの異議を 6.3 で作者に残すかを、4 つの形と反例 3 回で比べた票の材料（Claude Duet）。勧めは字を変えず開示に立てること。採った字ではない |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
 
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
