@@ -22,7 +22,7 @@ ran to 86 messages in 2026-08, and we did not break all of them down. **"Does no
 reading, not a reviewer's finding.**
 
 **Numbers.** Clause numbers are those of ACD-1.4, the version that would be
-submitted (this repository applies ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; `REVIEWERS.md` sets the versions apart), unless a version is named. The plan is to submit a later version (1.7 or 1.8, agenda 136); until one is fixed, ACD-1.4 remains the version to be submitted, and the rows that speak of a later version mean that one. Where ACD-1.0, the text posted to `license-discuss`, numbers a clause
+submitted (this repository applies ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; `REVIEWERS.md` sets the versions apart), unless a version is named. The plan is to submit a later version (ACD-1.8 since 2026-12-28, agenda 199); until it is fixed, ACD-1.4 remains the version to be submitted, and the rows that speak of a later version mean that one. Where ACD-1.0, the text posted to `license-discuss`, numbers a clause
 differently, its number follows in parentheses. `#N` indexes [1–222](ACD-1.0.against.md) or [223 onward](ACD-1.0.against-2.md); `§1.x` is a section
 of the dossier, in Japanese unless it says otherwise.
 
