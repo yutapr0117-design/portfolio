@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter (LICENSES/README.md identifies the current draft)
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt (frozen text) / LICENSES/FROZEN.md (freeze + digests) / LICENSES/ACD-1.0.against.md (the full adverse case)
 ---
 
@@ -22,6 +22,26 @@ successor, not unrepaired defects in 1.0. A frozen text stays unchanged; that do
 entry applies to it. Read each row's affected version and status before attributing a defect or
 its repair to a particular text. No entry is numbered 84: the row after E83 was numbered
 E85 on 2026-11-15, and no entry was withdrawn, so the numbers run one past the count.
+
+**Found and not yet a row (2026-12-29, issue 21877).** The closing paragraph of §5 of ACD-1.4 (Sections 5.5(b)
+and 5.6 of ACD-1.5, ACD-1.6 and the 1.7 draft) can be read two ways on one point. A company dedicates a program
+and also sells a service that runs it. May the contract for that service forbid the customer to run, sell, or
+use for a competing service a copy of the program that the customer got **elsewhere**?
+
+- **It may not:** §5.2(b) promises no *"obligation in respect of the Work"* by contract; the closing paragraph
+  lifts that promise only for terms applied *"to the use of a service"*, and a copy from somewhere else is not
+  the use of the service; §2.2 says that nothing in the Dedication permits a further restriction *"on what may
+  be done with any copy of the Work that has been made available"*; and §15.1 prefers the reading that grants more.
+- **It may:** the closing paragraph puts the terms of the service outside §5 as a whole and brings back only what
+  they say about *"that copy"*, the one contained in the Dedicator's other material.
+
+We think the first reading is the better one. On both, the licences of §§4 and 8 remain, and only a customer who
+signed such a contract could be held to it. **Other side:** a ban on selling and on competing is what OSD 1 and
+OSD 6 forbid in a licence, so a reviewer may read this exception at its widest; and *"that copy"* shows that the
+drafter thought about copies and named only one. ACD-1.0 to 1.3 have no such exception (E67 and E68 brought it in).
+It is not counted above. It will get a number after the gate reading of 2027-01-03, because the list of open rows
+is repeated in the list of changes for the 1.7 draft, which is held unchanged until then. A sentence that would
+close it in 1.8 is before a vote (issue 21875).
 
 ## Why nothing is fixed
 
