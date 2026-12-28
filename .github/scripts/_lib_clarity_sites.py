@@ -16,8 +16,12 @@ import re
 import sys
 from pathlib import Path
 
-HEAD = re.compile(r"Measured on (?P<date>\d{4}-\d{2}-\d{2}) with the sentence splitter of `measure_clause_clarity\.py`, "
-                  r"the draft's sentences are ")
+HEAD = re.compile(r"Measured on (?P<date>\d{4}-\d{2}-\d{2})(?: on the frozen texts)? with the sentence splitter of "
+                  r"`measure_clause_clarity\.py`, (?:the draft's|ACD-(?P<ver>\d+\.\d+)'s) sentences are ")
+# 文の主語が凍結した版 (2026-12-25 から「ACD-1.6's sentences」) のときは、その版の本文を測る (2026-12-28・機械層 d39bc1):
+#   入口の文がこの形へ書き換わった後、HEAD が "the draft's" だけを読んでいたので clarity_sites は ([], []) を返して黙り、
+#   週次 probe の 460 (x) の mutation (30.4 → 930.4) が SURVIVED した (issue 21831)。道具の名を書いた文が HEAD に合わなければ誤りにする。
+TOOL_MENTION = "with the sentence splitter of `measure_clause_clarity.py`"
 DIR = re.compile(r"(?P<dir>longer than ACD-1\.4's on|shorter than ACD-1\.4's on|the same on)\b")
 # 項ごとの数 (2026-12-13・議題 115: 45 語超の割合が 1.4 と同じになり、1 つの向きの形では読めなくなった —— 向きは項ごとに、直前の
 #   向きの句 (longer / shorter than ACD-1.4's on・the same on) が決める)。against の後は 1.4 の値 (同じの項では書かない)
@@ -56,19 +60,33 @@ def clarity_sites(lic: Path, skip=lambda _name: False, today: str | None = None)
     ([], [])
     >>> _sites_for(Path("R.md"), s2.replace("the mean (29.3 words against 28.9) and ", ""), r2, "2026-12-14")[1]
     ['R.md: 文の長さの文が 平均 を名指さない (4 項 —— 平均・45 語超の割合・最長・中央値 —— をそれぞれ 1 度)']
+    >>> HEAD.search("Measured on 2026-12-25 on the frozen texts with the sentence splitter of `measure_clause_clarity.py`, "
+    ...             "ACD-1.6's sentences are shorter").group("date", "ver")
+    ('2026-12-25', '1.6')
+    >>> HEAD.search(s).group("ver") is None
+    True
     """
     rv = lic / "REVIEWERS.md"
     if skip(rv.name) or not rv.exists():
         return [], []
     text = rv.read_text(encoding="utf-8")
-    if not HEAD.search(text):
-        return [], []
+    h = HEAD.search(text)
+    if not h:
+        return [], ([f"{rv.name}: 文の長さの道具の名を書いた文が在るのに、照らす形 (Measured on <日付> [on the frozen texts] with "
+                     "the sentence splitter of … , the draft's / ACD-x.y's sentences are …) に合わない —— 黙って照らしを外さない"]
+                    if TOOL_MENTION in text else [])
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from measure_clause_clarity import body, row
-    drafts = [p for p in sorted(lic.glob("ACD-*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
-    if len(drafts) != 1 or not (lic / "ACD-1.4.txt").exists():
-        return [], [f"{rv.name}: 文の長さの文を照らす草案 (ちょうど 1 つ) か ACD-1.4.txt が無い"]
-    rows = {"draft": row("draft", body(drafts[0].read_text(encoding="utf-8"))),
+    if h.group("ver"):
+        subj = lic / f"ACD-{h.group('ver')}.txt"
+        if not subj.exists() or not (lic / "ACD-1.4.txt").exists():
+            return [], [f"{rv.name}: 文の長さの文が名指す {subj.name} か ACD-1.4.txt が無い"]
+    else:
+        drafts = [p for p in sorted(lic.glob("ACD-*-DRAFT.txt")) if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
+        if len(drafts) != 1 or not (lic / "ACD-1.4.txt").exists():
+            return [], [f"{rv.name}: 文の長さの文を照らす草案 (ちょうど 1 つ) か ACD-1.4.txt が無い"]
+        subj = drafts[0]
+    rows = {"draft": row("draft", body(subj.read_text(encoding="utf-8"))),
             "1.4": row("1.4", body((lic / "ACD-1.4.txt").read_text(encoding="utf-8")))}
     return _sites_for(rv, text, rows, today or datetime.datetime.now(datetime.timezone.utc).date().isoformat())
 

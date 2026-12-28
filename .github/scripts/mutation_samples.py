@@ -188,7 +188,7 @@ _MUTATIONS_TAIL += [{
             "misplaced_rows の doctest が外れて鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_legal_holes.py",
     "find": "        edge = named[0] if len(named) == 1 else None\n",
-    "replace": "        edge = named[0]\n",
+    "replace": "        edge = named[0] if named else None\n",  # 0 件の冊で IndexError にしない (2026-12-28・issue 21831・週次 probe で CRASHED・機械層 d39bc1)
     "check": CHECK,
 }]
 _MUTATIONS_TAIL.append({
