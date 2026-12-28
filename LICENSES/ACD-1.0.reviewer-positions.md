@@ -149,7 +149,7 @@ want to."* と続く）。
 §1.51 の McCoy 氏の発言（この類型で弁護士なしは *"isn't likely to result in something functional"*）は
 **我々に反論の材料が無い**指摘だった。**だが同じアーカイブに、その指摘の実務的な帰結が書いてある。**
 
-**Carlo Piana 氏（2024-12・PBZC 審査）**:
+**Carlo Piana 氏（2024-12-18・PBZC 審査・署名は *"in his own capacity"*）** —— 「requires」は、委員長 Chestek 氏の *"we do not require review by a lawyer, only recommend it."* を受けて、本人が同じ日に *"I stand corrected re: Pam's message on requiring legal review, bad choice of words on my side."* と訂正した。ここで使うのは pro bono の挿入句だけである:
 > OSI requires prior review by a lawyer because there are things that a layman very likely cannot
 > consider, not just to enrich lawyers (**who mostly do this job pro bono, as we are doing now**).
 
@@ -164,7 +164,7 @@ want to."* と続く）。
 
 ### 読み取れること 3 点
 
-1. **このリストの審査者は、pro bono で働く弁護士たちである。**（Piana 氏の "as we are doing now" は
+1. **このリストの審査者には、pro bono で論評する弁護士たちが含まれる（全員が弁護士なのではない）。**（Piana 氏の "as we are doing now" は
    自分自身を含めた記述である。）**単独・無資金の起草者が条文に弁護士の目を通す実務的な経路は、
    提出することそのものである。** McCoy 氏の指摘への答えは「反論」ではなく**「その通りであり、
    だからこそ提出する」**である。
@@ -389,8 +389,10 @@ rarely bites on its own."*
 「なぜ 0BSD が在るのにもう 1 つ作るのか」（#84・Rob Landley 氏）への答えとして使う。**
 #84 に対してこれまで書けたのは「1 件足す費用が低い」＋不在の 3 主題
 （学習と TDM / モデルと出力に及ぶ特許 / 機械生成物）だけで、**人格権はその一覧に無かった。**
-0BSD も MIT-0 も Unlicense も人格権に触れないので、**上表の左半分の法域では、
-incumbent は「著作者がいつでも改変を止められる」状態を残している。**
+0BSD も MIT-0 も Unlicense も人格権を明文では扱わない。**ただし、上表の「及ぶ」の法域で
+「著作者がいつでも改変を止められる」とまでは言えない。** Sado 氏は 2024-09-09（`license-review`）に、日本での読みとして、MIT License などは
+*"there is no language that limits the scope to copyright alone, so it is interpreted to include moral rights as well"* と書き、
+著作権に限る Blue Oak と区別した（この通は 0BSD・MIT-0・Unlicense を名指していない）。§12 の差は、解釈に頼らず明文で述べることである。
 
 ### establish しないこと
 

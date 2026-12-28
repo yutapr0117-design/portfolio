@@ -130,7 +130,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
    **ACD に当たる所**: 提出の材料が、この 3 つと Berkus 氏の 2 つの問い（誰のためか・なぜ要るか）に、事実の箇条で順に答えているかを照らす（`ACD-1.0.submission.md` §B.0）。ACD は CC0 と Unlicense に近い型なので、項 2 の「既存の似たライセンスがなぜ足りないか」が最も厳しく問われる。Berkus 氏 2017 の問いは、同じ効果を短い形で書き直すことだけでは、新しいライセンスを足す理由にならないと読める（ACD は CC0 より長くも短くもなりうるが、どちらでも答えにならない）。
 
-   **逆側（有利）**: Chestek 氏 2019-04-30（CAL・在任の表では委員長の在任中）は、新しい・異例だという指摘に対して [*"but not a reason why it therefore fails the definition."*](rounds/2019-04-license-review-cal-approval-observed-8of61.txt#L358-L358) と書いた。公の実演の条について、異例だ・新しいと言うだけでは定義に反する理由が示されていない、という指摘で、一般の規則を述べた文ではない（同じ通の脚注で、データの条には自分も疑問が在ると断っている）。同じ日に、Perens 氏は OSD 6 を、Fontana 氏は OSD を文字どおりに読むならと断って OSD 5 と 6 を、理由に挙げて答えた。Perens 氏の 3 つは 2010 年の 1 通で、規則の文ではない（process ページの現行の要求は `review-rules.md` が持つ）。
+   **逆側（有利）**: Chestek 氏 2019-04-30（CAL・委員長に任命される 2019-05-06〜07 の理事会より前）は、新しい・異例だという指摘に対して [*"but not a reason why it therefore fails the definition."*](rounds/2019-04-license-review-cal-approval-observed-8of61.txt#L358-L358) と書いた。公の実演の条について、異例だ・新しいと言うだけでは定義に反する理由が示されていない、という指摘で、一般の規則を述べた文ではない（同じ通の脚注で、データの条には自分も疑問が在ると断っている）。同じ日に、Perens 氏は OSD 6 を、Fontana 氏は OSD を文字どおりに読むならと断って OSD 5 と 6 を、理由に挙げて答えた。Perens 氏の 3 つは 2010 年の 1 通で、規則の文ではない（process ページの現行の要求は `review-rules.md` が持つ）。
 
 2. **長さと、効果の無い条（B3・B13）。**
    - Chestek 氏 2019-04-27（CAL）は、再許諾を許さない本文の中で再許諾に触れる条について [*"The clause doesn't seem to have an effect and"*](rounds/2019-04-license-review-cal-approval-observed-6of61.txt#L194-L195) *"therefore only creates confusion."* と書いた。

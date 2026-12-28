@@ -23,17 +23,17 @@ B15 の行（日本語の索引の表と、審査者向けの英語の索引）�
 委員会の勧告文は **OSD 違反を 1 つも挙げていない** ——
 *"Resolved that it is the opinion of the OSI that the licenses, **as open culture licenses,
 are not appropriate for OSI approval**."* 理由として引かれたのは、そのライセンス自身が
-定義した対象の列挙 *"a written work, a musical work, a fine art work, an architecture work,
+定義した対象の列挙（*"intellectual achievement protected by copyright law"* の例示で、*"including but not limited to"* に続く）*"a written work, a musical work, a fine art work, an architecture work,
 a photographic work, **an audiovisual work**, a graphic work, and a model work"* であり、
 結論は *"open culture licenses are outside the purview of the Open Source Initiative."*
 
 **ACD-1.0 §1.2 の列挙は "audiovisual material" を含む。**
 
-**境界は委員会自身が述べている。** Chestek 氏 2023-08-10 —— *"Sometimes an OSI license will
+**境界は、委員会の勧告より前に、委員長がリストで述べている（委員会の決定文ではなく、同じ通で異論の有無を尋ねている）。** Chestek 氏 2023-08-10 —— *"Sometimes an OSI license will
 **cross over into data or hardware when tied to software**, but not a license altogether
 unrelated to software."*
 
-**なぜ「高」であって「最高」ではないか。** Mulan の定義には**ソフトウェアが 1 語も無い**のに対し、
+**なぜ「高」であって「最高」ではないか。** Mulan の定義には**ソフトウェアが 1 語も無い**（ただし列挙は例示で、ソフトウェアを除いてはいない。提出者も *"can be used for software (but not suggested)"* と書いた）のに対し、
 §1.2（1.0 の番号・1.4 では §1.3）は source code / object code から始まり、PREAMBLE の第 1 文は *"Software and the works that
 surround it"* で、適用先はソフトウェアのリポジトリである。**上の carve-out は ACD の形を
 そのまま述べている。**
@@ -46,7 +46,7 @@ surround it"* で、適用先はソフトウェアのリポジトリである。
    落とすと定義から外れると述べたが、列挙は例示（§15.5）で範囲は変わらない。`CLARITY-TRIAL.md` の A1 が正しい。)*
    範囲が縮むのはソフトウェアに限る案（A2）だけで、§8.4 + §8.2 の組み合わせはソフトウェアの Work について残るが、
    データセット・モデルを Work にできなくなる。**A1 は疑義を見えにくくするだけなので採らない**（`gap-measurements.md` §1.134）。
-   **本文で B15 を解く手は無く、判断は OSI に残る。** **⚠ 2026-11-07: ただし基準は委員会が述べていた。** CERN-OHL の理由書（2021）*"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。ソフトウェアが主な用途でなくてよいと明記している。ACD はこの基準に本文で答え、Mulan の不承認とも矛盾しない。事務局長の 2024 年の文はさらに新しい（*"non-software artifacts like datasets, documentation, and model parameters"*・§2g）。逆側（§1.2 は CERN より広い・2023 より前の文・Fontana 氏）は `board-decisions.md` §2e に在る。
+   **本文で B15 を解く手は無く、判断は OSI に残る。** **⚠ 2026-11-07: ただし基準は委員会が述べていた。** CERN-OHL の理由書（2021）*"they are written such that they can be used for software, so they are appropriate for the OSI's review"*。ソフトウェアが主な用途でなくてよいと明記している。ACD はこの基準に本文で答え、Mulan の不承認とも矛盾しない。事務局長の 2024 年の文はさらに新しい（*"non-software artifacts like datasets, documentation, and model parameters"*・§2g）が、AI 向けの文書の承認を求められそうだという見込みと、この group が審査すべきかの問いで、基準の言明ではない。逆側（§1.2 は CERN より広い・2023 より前の文・Fontana 氏）は `board-decisions.md` §2e に在る。
 
 **この節が establish しないこと。** *"cross over into data ... when tied to software"* が
 ACD を含むというのは**我々の読みであって委員会の判断ではない**。
@@ -55,41 +55,43 @@ ACD を含むというのは**我々の読みであって委員会の判断で�
 
 **逆側 —— そして 2026-09-25 に、もう 1 つ実物が出た。** **OSI はフォントのライセンスを承認している**
 （IPA Font License v1.0・2009・`review-precedents.md` §1.110）。主題は source code でも object code
-でもなく**書体**である。同じスレッドで John Cowan 氏が理由を述べている ——
+でもなく**書体**である。同じスレッドで John Cowan 氏は、米国の著作権での扱いをこう書いた（*IANAL* と断った返信で、OSI の審査範囲や承認の理由を述べた文ではない）——
 *"In the U.S., the appearance of a font is what is not copyrightable ... **A vector font, however,
 is considered program code and therefore copyrightable**."*
-**つまり線は「コードか否か」ではなく「プログラムとして扱えるか / ソフトウェアに結びついているか」に
-引かれている** ——これは Chestek 氏の *"tied to software"* と同じ線である。
+**ここから、線は「コードか否か」ではなく「プログラムとして扱えるか / ソフトウェアに結びついているか」に
+在ると読む余地がある** ——Chestek 氏の *"tied to software"* と並べた我々の読みで、Cowan 氏が審査範囲の線を述べたのではない。
 **⚠ ただし線の位置は分からないままで、§1.2 が名指しする "audiovisual material" は、
 フォントより Mulan の列挙に近い語である。**
 
 **⚠ 逆側の逆側（2026-09-27 に、同じ次元を新しい一次資料へ当て直して出た）。**
-**フォントの先例は、承認する側の 1 人が名指しで否定している。** Richard Fontana 氏は
-2026-09-11 の OpenMDW スレッドで、Sado 氏が SIL Open Font License を「ソフトウェアでない素材の
+**フォントの先例のうち SIL Open Font License（OFL）は、承認が誤りだったと名指しで言われている。** Richard Fontana 氏は
+2026-09-11 の OpenMDW スレッドで、Sado 氏が OFL を「ソフトウェアでない素材の
 ために設計されたライセンスを OSI が承認した例」として挙げたのに対し、
-*"I would assert that this license … was **wrongly approved** by the OSI"* と述べ、
-**自分が 17 年前にその承認を後押ししたことを謝罪している**
+*"I would assert that this license (while possibly acceptable in the scheme of things for quasi-open fonts, given the sad history surrounding that topic) was **wrongly approved** by the OSI, because of its "Sun RPC" clause"* と述べ、
+**17 年前の承認で *"a small undocumented part"*（Michael Tiemann 氏に推進を勧めたこと）を担ったことを謝罪している**
 （`rounds/2026-09-14-license-review-openmdw-thread-observed.txt` / `review-doctrine.md` §1.125 (c)）。
-**承認されたという事実は残るが、先例としての重さは、承認する側がそう言っている分だけ軽い。**
+**ただし同氏が挙げた理由は、フォント単体の販売を禁じる条項で、素材の種類ではない。** 上の IPA Font License にも触れていない。
+**軽くなるのは OFL を良い承認の先例として引くことで、主題の範囲についての先例が否定されたわけではない。**
 **しかも同じ 1 通が、素材の種類で線を引いている** —— OSAID を引いて
 *"the OSI contemplates that things other than OSI-approved licenses might be suitable for
 **model parameters**, but **that does not apply to code or model architecture materials**"*。
-**パラメータ側については「そもそも OSI 承認ライセンスの仕事ではないかもしれない」という読みが、
-審査者の側から出ている。**
+**パラメータ側については「そもそも OSI 承認ライセンスの仕事ではないかもしれない」と読まれる余地がある（これは我々の読みである）。**
+**⚠ ただし引いた文は OSAID のチェックリストについてのもので、同氏は同じ通で** *"the OSAID is completely irrelevant here"* **と書き、**
+OpenMDW は通常の OSI 承認ライセンスの候補として提出されているので、*"The OSI must consider how a submitted license will operate when applied to ordinary software"* と続けている。
 
-**逆側（3）—— 2026-11-03 の再検証で足した 2 つ。** (a) **汎用の承認済みライセンスが data を対象に含む** —— UPL-1.0 は *"this software, associated documentation and/or data (collectively the "Software")"* と定義する（`gap-census.md`）。**⚠ ただし *associated* はソフトウェアに付随する data で、Chestek 氏の *"tied to software"* と同じ線に乗る** —— データセットや音声映像の単体には届かない。(b) **Fontana 氏は 2026-04-06 に、オープンソースのライセンスは *"extensively used for non-software material in open source project repositories"* で *"completely appropriate"* だと述べている**（`against.md` #211・gap 3 の文脈で記録済み）。**⚠ 個人の見解で委員会の立場ではなく、同じ人が OFL を *"wrongly approved"* と述べている**（上）—— 2 つを並べると、彼の線は「リポジトリの中でソフトウェアと一緒に在る素材」に引かれている。**どちらも §1.2 の列挙が単独で読まれる危険（上）を消さない。**
+**逆側（3）—— 2026-11-03 の再検証で足した 2 つ。** (a) **汎用の承認済みライセンスが data を対象に含む** —— UPL-1.0 は *"this software, associated documentation and/or data (collectively the "Software")"* と定義する（`gap-census.md`）。**⚠ ただし *associated* はソフトウェアに付随する data で、Chestek 氏の *"tied to software"* と同じ線に乗る** —— データセットや音声映像の単体には届かない。(b) **Fontana 氏は 2026-04-06 に、AI エージェントの skills のライセンスについての問いに答えて、オープンソースのライセンスは *"extensively used for non-software material in open source project repositories"* であり、そうした素材に付けることは *"completely appropriate for association with such material if they are copyrightable"* だと述べ、著作物性が比較的疑わしい場合にも適切だという見方に傾きつつあるとも書いている**（`against.md` #211・gap 3 の文脈で記録済み）。**⚠ 個人の見解で委員会の立場ではなく、同じ人が OFL を *"wrongly approved"* と述べている**（上。ただし理由は素材の種類ではなく、単体での販売を禁じる *"Sun RPC" clause* である）。この 2 つから、同氏が素材の種類で線を引いているとは読み取れない。2026-04-06 の文が使用の実態として挙げているのは、オープンソースのプロジェクトのリポジトリに在る素材である。**どちらも §1.2 の列挙が単独で読まれる危険（上）を消さない。**
 
 **2026-11-03 再検証の結論（B15）**: 対象の広さそのものは、OSD 1〜10 のどの条にも抵触する作用を持たない（25 が条ごとに当てた。§16 の名称の制約は文書についてのもので OSD 4 も名称の変更要求を許す / §11.4 の個人情報・肖像は法の制約でライセンスの条件ではない）。1.4 で §1.3 にパラメータを足したことは `ACD-1.4-CHANGELIST.md` の §1.3 行が逆側つきで記録している。**残余は OSI の主題判断（purview）だけで、新規欠陥なし。** **2026-11-04 追記**: 上の「1.4 で §1.3 にパラメータを足したこと」は、§9.1 の同じ形の例示とあわせて 1.4 草案から戻した（A1′+・`ACD-1.4-CLARITY-TRIAL.md` §7）。OSI の主題の判断は本文が名指す対象を読んでいた（Mulan の理由書は定義文を引用した）ので価値は信号の側にあり、**範囲・B10 は変わらず、B15 の実質（定義が software-specific でない・*audiovisual*）は 1.0 から残る**。
 
 **逆側（2）。** 有利な読みも 1 つある —— **不承認の理由が OSD 違反ではなかった**ということは、
-**主題が近いと判定されれば OSD 側の審査に進む**ということでもある（同じ記録で、
+**主題が近いと判定されれば OSD 側の審査に進む**ということでもある（別の、後の記録である 2025-07-18 の議事録で、
 理事会は否決を *"only if it violates the OSD"* に狭めている・§B2 節。**2026-12-27 追記**: その後の却下には、この狭さどおりでないものがある —— 2026-02-20 は適合を判定できない曖昧さ、2026-09-24 は起草の質と応答の形が理由だった・`ACD-1.0.board-decisions.md` §2・§4a）。
 **ただしそれは「否決されにくい」であって「承認される」ではない** ——
 **"not approved" のまま留め置かれる第 3 の帰結**がこの instrument にも開いている。
 
-**2026-11-15 に足した —— 範囲の論点の最も古い記録（`review-readings-3.md` §1.305）。** Russell Nelson 氏 2001-09 *"OSI certifies software, not documentation, as open source. There are various documentation licenses out there. We're not decided on whether we want to certify documentation."* と、Lawrence Rosen 氏 2001-09-26 *"OSI *certifies* software. OSI *approves* licenses. This is a legally significant distinction."*。ライセンスを承認しソフトウェアを認証する、という区別は、上の CERN-OHL の理由書（2021）の「ソフトウェアに使えるように書かれている」と同じ線の 20 年前の形である。**逆側**: 2001 年は「決めていない」で、受け入れるとは書いていない。同じ会話で Nelson 氏は、ソースから機械的に作られた物には別の定義が要るかもしれないと書いた（モデルに近い問い）。
+**2026-11-15 に足した —— 範囲の論点の 2001 年の記録（`review-readings-3.md` §1.305）。** これより古く、より不利な文も在る: Russell Nelson 氏 2000-02-23（`license-discuss`・ゲームの規則のライセンスについて）*"We (OSI) have intentionally decided to limit our certification to software."*。 Russell Nelson 氏 2001-10-03 *"OSI certifies software, not documentation, as open source. There are various documentation licenses out there. We're not decided on whether we want to certify documentation."* と、Lawrence Rosen 氏 2001-09-26 *"OSI *certifies* software. OSI *approves* licenses. This is a legally significant distinction."*。ライセンスを承認しソフトウェアを認証する、という区別は、上の CERN-OHL の理由書（2021）の「ソフトウェアに使えるように書かれている」と同じ線の 20 年前の形である。**逆側**: 2001 年は「決めていない」で、受け入れるとは書いていない。同じ会話で Nelson 氏は、ソースから機械的に作られた物には別の定義が要るかもしれないと書いた（モデルに近い問い）。
 
-**2026-11-15 に足した —— 委員会は、範囲の広いライセンスを「ソフトウェアだけのライセンス」として通読して確かめる（模擬委員会・portfolio-30）。** Pamela Chestek 氏 2023-08-15（`license-review`・法律事務所の署名）*"IIRC, the CERN OHLs were written specifically with software in mind, so that one license could be applied to the combination product of hardware and software."*、*"On my review, I walked through it as only a software license to make sure it didn't have any unintended consequences when applied that way."* 同氏は 2024-10-05（`license-discuss` の事前の議論・本人が *"in my personal capacity"* と署名）にも *"The licenses include "services," but open source licenses are for software, not for services. There also appear to be other areas covered that are inappropriate for a software-only license, such as personal information."* と書いた。**同じ通読を 1.4 草案に当てた（2026-11-15）。** ソフトウェアだけに当てると、§6（計算的利用）はコードを学習に使う場面で働き、§7（データベース権）は多くの場合に空振りし、どちらも受け手に何も課さない。§8.4 の「Work が教える機能」の非対称（文書だけを読んで人が実装した場合と、モデルに書かせた場合で特許の許諾の及び方が違う）は `gap-measurements.md` の表と `faq.md` A32 が扱い済みである。§1.5 と §11.4 は、データ保護・プライバシー・人格権・個人データに名前で触れるが、どれも「及ばない」と述べる限界の文である。**逆側**: 同氏が 2024 年に「ソフトウェアだけのライセンスにふさわしくない」とした「個人情報」の語は、限界の文としてであれ ACD の本文に在る。限界の文が、範囲の広さの印として読まれる危険は残る。この通読は我々自身のもので、委員会の通読ではない。
+**2026-11-15 に足した —— Chestek 氏は CERN OHL の審査で、それを「ソフトウェアだけのライセンス」として通読して確かめたと書いた（本人の 1 件についての記述で、委員会の手順だとは述べていない・模擬委員会・portfolio-30）。** Pamela Chestek 氏 2023-08-15（`license-review`・法律事務所の署名）*"IIRC, the CERN OHLs were written specifically with software in mind, so that one license could be applied to the combination product of hardware and software."*、*"On my review, I walked through it as only a software license to make sure it didn't have any unintended consequences when applied that way."* 同氏は 2024-10-05（`license-discuss` の事前の議論・本人が *"in my personal capacity"* と署名）にも *"The licenses include "services," but open source licenses are for software, not for services. There also appear to be other areas covered that are inappropriate for a software-only license, such as personal information."* と書いた。**同じ通読を 1.4 草案に当てた（2026-11-15）。** ソフトウェアだけに当てると、§6（計算的利用）はコードを学習に使う場面で働き、§7（データベース権）は多くの場合に空振りし、どちらも受け手に何も課さない。§8.4 の「Work が教える機能」の非対称（文書だけを読んで人が実装した場合と、モデルに書かせた場合で特許の許諾の及び方が違う）は `gap-measurements.md` の表と `faq.md` A32 が扱い済みである。§1.5 と §11.4 は、データ保護・プライバシー・人格権・個人データに名前で触れるが、どれも「及ばない」と述べる限界の文である。**逆側**: 同氏が 2024 年に「ソフトウェアだけのライセンスにふさわしくない」とした「個人情報」の語は、限界の文としてであれ ACD の本文に在る。限界の文が、範囲の広さの印として読まれる危険は残る。この通読は我々自身のもので、委員会の通読ではない。
 
 **2026-11-15 に足した —— 我々が配っている Agent Skills も、この範囲の問いの中に在る（`reviewer-positions.md` §1.55・古い節の反映を表に揃える作業で見つけた）。** Richard Fontana 氏 2026-04-06（`license-discuss`）は、AI 支援への指示の集まりについて *"Instructions" can be copyrightable works.* と書いた（reviewer-positions §1.55 の引用）。このリポジトリは ACD をソース・文書・データ・メディア・`.well-known/` の Agent Skills の全体に当てている。§2.7 が許諾の範囲を Dedicator が持つ権利に閉じているので、スキルが著作物でなくても許諾は害にならない。**逆側**: ソフトウェアでない物に当てている実例が、提出者自身のリポジトリだということは、B15 の問い（ソフトウェアのライセンスか）を審査者に最初に見せる。
 
@@ -97,7 +99,7 @@ is considered program code and therefore copyrightable**."*
 
 **2026-11-16 に足した —— 採られなかった読み: ソフトウェアにも同じく使えるなら承認しない理由は無い（`review-readings-2.md` §1.257・portfolio-2f）。** McCoy Smith 氏 2023-08-15（`license-review`・Mulan Open Works License）[*"absent that I see no reason why it shouldn't be approved if it could be used with software equally with content."*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-1of6.txt#L701-L701) ACD の §1.3 はソースとデータと文書を同じ Work として扱い、どれにも同じ条で使えるので、この読みにそのまま当たる。**逆側（重い）**: 1 か月後に理事会はその Mulan のライセンスを *"as open culture licenses"* を理由に不承認とした（against #237）—— この読みは決める側に採られなかった。同じ会話で Josh Berkus 氏 2023-08-11 *"I'm not ready to take on OSI developing a process and criteria for approving content licenses this year"* —— 内容を覆うライセンスの基準は、その時点で無かった。Smith 氏の 2023 年の役はドシエの名簿の一次資料に無いので、名前だけで書く。
 
-**2026-11-16 に足した —— AI の領域には一般化に使える実践が無い（事務局長 2024）と、非ソフトウェアの文書を別に並べる案（`review-readings-2.md` §1.260・portfolio-2f）。** Stefano Maffulli 氏（事務局長）2024-09-12（`license-review`・"Adapting the license-review process to AI"）[*"the OSD looks easy to interpret today only because it's 26 years old. Also, when it came out there were hundreds of software packages already using its principles."*](rounds/2024-09-license-review-ai-process-maffulli-no-practice-observed.txt#L39-L41)（この文が比べたのは OSD の登場時に既に在った広く使われる実践の蓄積で、次の段で AI にはそれが無いと続ける）、同じ通で AI には一般化に使える例が無いと続ける。同じ会話で Josh Berkus 氏 2024-09-09 *"Finally, I think we'll want to list approved documents which are not software licenses separately on the website from the software licenses."* **ACD への当たり方**: §6 と §8.4 のモデルと出力への伸びは、審査者が比べる先例の無い所に在る —— B10 の新しさの根拠にもなり、比べる物差しが無いという不利にもなる。Berkus 氏の案の下では、ソフトウェアとそれ以外を 1 つの本文で覆う ACD がどちらの一覧に入るかが問われうる。**逆側**: Maffulli 氏の通は OSAID の文脈で、ライセンスの審査の基準を述べたものではない。Berkus 氏の案は案のままで、採られた記録は見ていない。
+**2026-11-16 に足した —— AI の領域には一般化に使える実践が無い（事務局長 2024）と、非ソフトウェアの文書を別に並べる案（`review-readings-2.md` §1.260・portfolio-2f）。** Stefano Maffulli 氏（事務局長）2024-09-12（`license-review`・"Adapting the license-review process to AI"）[*"the OSD looks easy to interpret today only because it's 26 years old. Also, when it came out there were hundreds of software packages already using its principles."*](rounds/2024-09-license-review-ai-process-maffulli-no-practice-observed.txt#L39-L41)（この文が比べたのは OSD の登場時に既に在った広く使われる実践の蓄積で、次の段で AI にはそれが無いと続ける）、同じ通で AI には一般化に使える例が無いと続ける。同じ会話で Josh Berkus 氏 2024-09-09 *"Finally, I think we'll want to list approved documents which are not software licenses separately on the website from the software licenses."* **ACD への当たり方**: §6 と §8.4 のモデルと出力への伸びは、審査者が比べる先例の無い所に在る —— B10 の新しさの根拠にもなり、比べる物差しが無いという不利にもなる。Berkus 氏の案の下では、ソフトウェアとそれ以外を 1 つの本文で覆う ACD がどちらの一覧に入るかが問われうる。**逆側**: Maffulli 氏の通は OSAID の文脈で、ライセンスの審査の基準を述べたものではない。Berkus 氏の案と同じ向きの文は、上の Maffulli 氏の通の終わりのまとめにも在る: [*"Seems quite clear that the list of approved documents which are not software licenses will need to be hosted separately on opensource.org"*](rounds/2024-09-license-review-ai-process-maffulli-no-practice-observed.txt#L109-L111)（誰の案かは書いていない）。ただしこれは会話のまとめの文で、決定や実施の記録は見ていない。
 
 ### 2026-12-22 —— B15 に足した材料（§1.569・§1.570・register の行から移した）
 

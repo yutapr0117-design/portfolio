@@ -125,11 +125,14 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > of a notice-retention step does not establish that admitting an entry costs little. The
 > discussion below adds a different consideration: removing an approved entry. Richard Fontana,
 > `license-review` 2026-09-11: *"The OSI does not currently have a process for de-listing
-> licenses ... there are actually worse licenses on the OSI-approved list."* Carlo Piana, the
-> following day, declining to open the question: the committee *"discussed internally many times
-> and for the time being ... defaulted to not take any action, even though revising ALL the
-> approved licenses (which we have done recently)."* **A list that cannot remove entries and has
-> just finished re-reading itself has a reason to be slower at the door.** So the honest answer
+> licenses ... there are actually worse licenses on the OSI-approved list."* Carlo Piana,
+> 2026-09-14, replying to Preston Maness and declining to open the question: *"We have discussed
+> internally many times and for the time being we defaulted to not take any action, even though
+> revising ALL the approved licenses (which we have done recently), some approved licenses,
+> fortunately some seldom if at all used, leave licensing experts scratching their heads as to how
+> the heck..."* **A list that has no current process for
+> removing entries, and whose approved licences were recently re-read, may have a reason to be
+> slower at the door** (our inference; neither message says so)**.** So the honest answer
 > to "why another one" must account for the lasting effect of admission as well as its
 > unmeasured review cost. The participants' account supports the difficulty of removal at that
 > time; it does not establish that admitting this licence would be inexpensive. The discussion does not establish what a future board will do, nor
@@ -170,11 +173,11 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > |---|---|---|
 > | FSF | Announced work on **criteria for free machine learning applications**, taking the position that an ML application is not free unless its training data and processing scripts also respect the four freedoms; published analysis of code-generation tooling | **No announced GPLv4**, and no timeline (a web search on 2026-12-24 found none either). Asked about a GPLv4 at the 2025 GNU Tools Cauldron, Krzysztof Siewicz of the FSF's Licensing and Compliance Lab answered, as [LWN reported on 2025-10-14](https://lwn.net/Articles/1040888/), that no licence changes were under consideration and that the FSF was looking at the Free Software Definition first. The GPL family's forward mechanism is the "or later" clause, which routes future terms through a version that does not yet exist |
 > | ASF | Published **generative-tooling guidance** for its projects, describing it as rapidly evolving; funded a Responsible AI initiative | **No announced amendment to the Apache License** for training or TDM. The Legal Affairs report in the [Board minutes of 2026-01-21](https://www.apache.org/foundation/board/minutes/2026/board_minutes_2026_01_21.html) says: *"Proposal for Updating Apache License 2.0 to Version 3.0 (brought by an outside contributor) has been rejected."* It gives no reason, and does not say whether the proposal was about AI |
-> | Creative Commons | Began with signals for AI preferences (2025); since 2026 it is developing *"a separate, contract-based legal tool"* for organisations that give bulk access to collections, with a public alpha planned for 2027 ([2026-11-16](https://creativecommons.org/2026/11/16/advancing-cc-signals-preparing-for-public-alpha-testing-in-2027/)) | **No revision of the CC licences**: it *"explored whether updating the CC licenses themselves, in the current paradigm, could provide a solution"* and chose new tools ([2026-04-23](https://creativecommons.org/2026/04/23/update-on-cc-signals-what-changed-and-why/)); the tool is to work *"without changing existing CC licenses"*. CC0 remains as it was in 2012; the withdrawal was never reversed (this document's §1.4) |
+> | Creative Commons | Began with signals for AI preferences (2025); since 2026 it is developing *"a separate, contract-based legal tool"* for organisations that give bulk access to collections, with a public alpha planned for 2027 ([2026-11-16](https://creativecommons.org/2026/11/16/advancing-cc-signals-preparing-for-public-alpha-testing-in-2027/)) | **No revision of the CC licences**: it *"explored whether updating the CC licenses themselves, in the current paradigm, could provide a solution"* and chose new tools ([2026-04-23](https://creativecommons.org/2026/04/23/update-on-cc-signals-what-changed-and-why/)); as we understood Creative Commons' pages, the tool is to leave the existing CC licences unchanged. CC0 remains as it was in 2012; the withdrawal was never reversed (this document's §1.4) |
 >
 > **What the three have in common, narrowed 2026-12-24.** None has announced a change to the text of an existing licence, and one looked at that route and took another. The FSF and the ASF work through **criteria, guidance and policy**; Creative Commons is writing **new legal text, as a separate contract**. (Until that day this paragraph said that all three worked through criteria, guidance and policy rather than licence text.)
 > Leaving the licences alone is a defensible choice — arguably the better one for a steward with a large installed base, since amending a licence in wide use imposes migration costs on everyone using it.
-> **The other side, at the same weight.** This answers "wait for the next version"; it does not show that ACD is the text to add. Creative Commons' tool goes the other way: it is to set terms (disclosing the collections used for training, giving source references) where ACD-1.4 §10.1 imposes none on a recipient in respect of the Work, and it rests on the view that *"copyright licensing alone cannot address every question AI raises"*. A reader who shares that view can say a grant without terms leaves out what the commons is asking for.
+> **The other side, at the same weight.** This answers "wait for the next version"; it does not show that ACD is the text to add. Creative Commons' tool goes the other way: it is to set terms (disclosing the collections used for training, giving source references) where ACD-1.4 §10.1 imposes none on a recipient in respect of the Work, and it rests, as we understood Creative Commons' pages, on the view that copyright licensing by itself does not answer all the questions AI raises. A reader who shares that view can say a grant without terms leaves out what the commons is asking for.
 > *(The pages were read through a tool that returns excerpts, not the page source; no copy is kept in `rounds/`.)*
 >
 > **Express wording and the effect of a general grant are different comparisons.**
@@ -703,7 +706,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 **⚠ 2026-12-25 に英語の答えを書き直した。** 旧文は次の 4 点で、手元の記録と食い違っていた。(1) **CC0 自身が OSI の承認を受けていないこと**を、この答えは書いていなかった（同じ冊の §1・§1.4 には在る）。承認済みのライセンスが要る人には、CC0 と誓約の組は出発点にならない。(2) *"the strongest alternative I have been offered"* と書いていたが、ACD にこの案を出した人の記録は無い。記録に在るのは、別の提出への発言と、CC0 をめぐる一般の議論である。(3) 差を「二文書に分かれること」に置いていたが、B10 の H1-f は、二文書だから効かないとは言えないと既に書いている。立つのは、審査の単位が 1 本の本文かどうかである（`SUBMISSION-MATERIALS-OBJECTIONS.md` の H1-f の行・`gap-measurements.md` §1.133・§1.160）。(4) 「そういう誓約が在れば自分は使う」と、AI が書いた一人称でオーナーの意思を約束していた。旧文は git の履歴に在る。
 
 **なぜこう答えるか**: 効果の差を主張すると、「0BSD に誓約を足せばよい」の一言で崩れる（`against-2.md` #276 の (e)）。**効果は別の道でも出せると先に認め、残る差を「審査を受けた 1 本の本文かどうか」に絞る**と、相手が原文で確かめられる形になる。
-**逆側**: 差は細くなる。Ingo 氏の文は条件を足した React の特許の文についての個人の見解で、条件の無い誓約を横に置く形まで否定したとは限らない。Fontana 氏が問題なく使われてきたと観察した道は、承認済みのライセンスだけを見れば OSI の承認のまま残る。1 本であることに新しいライセンス 1 つ分の値打ちが在るかは、この答えでは決まらない。
+**逆側**: 差は細くなる。Ingo 氏の文は条件を足した React の特許の文についての個人の見解で、条件の無い誓約を横に置く形まで否定したとは限らない。Fontana 氏が、良い慣行か・オープンソースとしての地位に影響するかを問う中で、一部の他社が大きな論争なく取ってきたと書き添えた道は、承認済みのライセンスだけを見れば OSI の承認のまま残る。1 本であることに新しいライセンス 1 つ分の値打ちが在るかは、この答えでは決まらない。
 
 ---
 

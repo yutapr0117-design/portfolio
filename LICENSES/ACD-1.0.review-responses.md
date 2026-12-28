@@ -260,11 +260,13 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 >
 > **"You can't have it both ways."** Pamela Chestek
 > [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
-> about a text that released all rights and then ended its permission when a recipient brought a patent
-> suit. ACD-1.4 has no such term: it places no condition on a recipient in respect of the Work (Section
-> 10.1), and no permission terminates under it (Section 10.4). It does stop short in places, and says
-> where: names and trademarks (Section 11.1), false statements of authorship or endorsement (Sections
-> 11.3 and 12.5), and patent claims outside Section 8. Whether that answers her is for her to say.
+> about a text that released all rights and yet kept terms on false claims of authorship, unlawful use
+> and liability, and ended its permission when a recipient brought or threatened a patent suit. She
+> read all four as rights retained. ACD-1.4 has no such termination: it places no condition on a
+> recipient in respect of the Work (Section 10.1), and no permission terminates under it (Section
+> 10.4). It does stop short in places, and says where: names and trademarks (Section 11.1), false
+> statements of authorship or endorsement (Sections 11.3 and 12.5), and patent claims outside Section
+> 8. It also disclaims warranty and limits liability (Sections 13 and 14). Whether that answers her is for her to say.
 >
 > If the Committee would rather read only the licence, the text allows it. Section 2.4 makes Sections 3
 > to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
@@ -321,7 +323,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > text lets a recipient pass the Work on in any form (Section 4.2:
 > *"in source form, in object form, or in any other form"*); it conditions nothing on source.
 > ACD permission alone does not supply the source.
-> Section 4.2 names object form. One member of the License Committee has read a licence that names
+> Section 4.2 names object form. McCoy Smith, who chairs the License Committee, has read a licence that names
 > object form in its own terms as conflicting with OSD 2 (`license-review`, 2026-12-17) — one member's
 > reading, which Richard Fontana disputed the same day and Pamela Chestek the next (*"I've never
 > understood the OSD to require an assurance of the availability of source code expressly in the
@@ -339,7 +341,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > sets aside because they speak of redistribution and not of the licensed work itself; it would then answer
 > for Section 4.2 and not for the definition in Section 1.3. Mulan has no counterpart to Section 10.2 either
 > (against #355 (viii)). Later in 2020 the same member
-> faulted a dedication from the other side, for not discussing source code. Her own analogy also cuts
+> faulted a dedication from the other side, for not discussing source code. Pamela Chestek's own analogy also cuts
 > against ACD for a downstream binary: Section 10.2 (*"You need not … make source available"*) is close
 > to the express exclusion that, on her analogy, defeats the inference that source is available
 > (against #355 (vi)).
@@ -372,7 +374,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
-> applied by anyone, to any work. Section 2.1 applies the Dedication to every
+> applied by anyone, to any material in which they hold or may hold rights of
+> their own. Section 2.1 applies the Dedication to every
 > separable part of the Work: someone extracting a dedicated component may
 > redistribute it under Section 4.2, and Section 4.6 preserves the original
 > grant, so those rights travel with the component when it leaves the original
@@ -400,7 +403,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 **出す版を 1.7 か 1.8 へ替える日（英語ブロックの外・2026-12-22・issue 10574）**: 上の英語の参考は ACD-1.4 の条番号と語で書いてある。替える日は、`SUBMISSION-MATERIALS-DEVICES.md` の末の表と `ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表から当て直す（1.6 の条番号と語はここに写さない・`ACD-1.5-CHANGELIST.md` の議題 64 (5)）。そのまま写すと出す版に無い語を引く所がある。例えば OSD 1 の太字の句は 1.6 草案で前置詞が替わり、OSD 5 の You の定義は「許しを行使する人」でなくなり、OSD 6 の「Section 6.1 states expressly」の文は 1.6 草案に無い。
 
-**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any work"* は 1.4 の文で、**1.5 から先には無い**（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
+**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any material in which they hold or may hold rights of their own"* は 1.4 §16.3 の第 1 文に拠る。1.5 と 1.6 では §10.3 が同じ趣旨を述べ、**無いのは 1.4 §16.3 の第 2 文**（*"It is not specific to any project, person, organisation, jurisdiction, or field of endeavour."*）である（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
 
 #### 10 条の先の裁量 —— 10 条に合うとして、それは open source の採用と利用を進めるのか、妨げるのか
 
@@ -481,7 +484,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 食い違っていた**。横断監査で見つけて「under my direction（私の指示で）」へ直したが、
 **それも実態を弱めていた** —— 実際には**人間は起草に関与していない**（**⚠ #216 で訂正済みの旧記述**）。二度目の是正で
 「**AI が自律的に起草し、人間は書いても逐条で指示してもいない**」という事実へ揃えた。
-**弱める方向の言い換えも矛盾である。** 三度目でさらに踏み込んだ —— **「ライセンスを作る」という判断自体、人間は出していない**（AI が必要と判断して設計・起草し、人間は存在を後から知った）。**事実を弱めるほうへ丸めない。** 四度目でさらに判明した —— **「独自ライセンスとして申請せよ」という提案も別の AI から出ており、人間発ではない**。**是正のたびに人間の関与が減った**というこの経過自体が、**私の下書きが実態より人間の主体性を高く見積もる方向へ寄っていた**ことの記録である。五度目では**人間がリポジトリを見ていない**ことが判明し、**六度目でそれはライセンス以外の話**であり **メール送付時には全文を読んで理解している**と訂正された —— **今度は私が逆方向へ行き過ぎた**。**そして 2026-09-23 に 7 度目が来た —— 今度は過小の側で、しかも一次資料を手元に持ったままだった。** steward の 2026-09-14 の手紙は **2026-09-15 から `rounds/` に逐語で在り**、*"I then told the AI that I wanted my own license to aim for external approval … **I gave the goal, and the AI generated and developed the license**"*（太字は我々） と述べている。**「『ライセンスを作る』という判断自体、人間は出していない」は誤りだった**（`against.md` #216）。**上の 2 度目（「人間は起草に関与していない」）・3 度目・4 度目の記述は、この訂正によって否定されている** ——条文を書いていないのは真だが、**持つ判断と上位の方向づけは人間発である。歴史として残すが、事実として読まないこと。** **5 回は過大に、6 回目と 7 回目は過小に書いた**のだから、教訓は「一方向に偏る」ではなく、より単純に —— **人間が何をしたかを、確かめずに書いていた**。書けるのは **(a) 本人が述べたこと / (b) リポジトリに証跡があること**の 2 つだけで、どちらでもないなら**その文は書かない**（「した」とも「していない」とも書かない）。
+**弱める方向の言い換えも矛盾である。** 三度目でさらに踏み込んだ —— **「ライセンスを作る」という判断自体、人間は出していない**（AI が必要と判断して設計・起草し、人間は存在を後から知った）。**事実を弱めるほうへ丸めない。** 四度目でさらに判明した —— **「独自ライセンスとして申請せよ」という提案も別の AI から出ており、人間発ではない**。**是正のたびに人間の関与が減った**というこの経過自体が、**私の下書きが実態より人間の主体性を高く見積もる方向へ寄っていた**ことの記録である。五度目では**人間がリポジトリを見ていない**ことが判明し、**六度目でそれはライセンス以外の話**であり **メール送付時には全文を読んで理解している**と訂正された —— **今度は私が逆方向へ行き過ぎた**。**そして 2026-09-23 に 7 度目が来た —— 今度は過小の側で、しかも一次資料を手元に持ったままだった。** steward の 2026-09-14 の手紙は **2026-09-15 から `rounds/` に逐語で在り**（私信を含むので本文は後に取り下げ、いまは告知だけが在る。steward 本人の文のより長い引用は `against.md` #216 に在る）、*"I then told the AI that I wanted my own license to aim for external approval … **I gave the goal, and the AI generated and developed the license**"*（太字は我々） と述べている。**「『ライセンスを作る』という判断自体、人間は出していない」は誤りだった**（`against.md` #216）。**上の 2 度目（「人間は起草に関与していない」）・3 度目・4 度目の記述は、この訂正によって否定されている** ——条文を書いていないのは真だが、**持つ判断と上位の方向づけは人間発である。歴史として残すが、事実として読まないこと。** **5 回は過大に、6 回目と 7 回目は過小に書いた**のだから、教訓は「一方向に偏る」ではなく、より単純に —— **人間が何をしたかを、確かめずに書いていた**。書けるのは **(a) 本人が述べたこと / (b) リポジトリに証跡があること**の 2 つだけで、どちらでもないなら**その文は書かない**（「した」とも「していない」とも書かない）。
 
 ### A2. 出す版 ACD-1.4 を使っている所が、いまは無い
 
@@ -571,7 +574,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > Chestek, in a message signed *"in my personal capacity"*, asked another submitter in March 2025, about a clause on personal data,
 > [*"Aren't you just"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L33)
 > [*"stating what would be true whether you say it or not?"*](rounds/2025-03-license-review-mgb-chestek-value-of-saying-what-would-be-true-anyway-observed.txt#L34),
-> and wrote of model output that it is
+> and in a separate message of 15 December 2025, on the ModelGo licences and without that note in the
+> signature, wrote of model output that it is
 > [*"not worth including Output at all in the license"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L198),
 > because mentioning it (there, in a limitation of liability) can suggest that a right was withheld;
 > she added that she
@@ -582,7 +586,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > [*"an entirely unnecessary clause"*](rounds/2025-02-license-review-modelgo-berkus-unnecessary-not-osd-violation-observed.txt#L30)
 > (one requiring compliance with the law) that OSI advises strongly against that kind but had not held
 > it to be an OSD violation. On the same day Pamela Chestek, in a message signed *"in my personal
-> capacity"*, wrote to the same submitter about that clause that OSI is
+> capacity"*, wrote to the submitter of the licence Berkus was discussing (ModelGo Zero 2.0) about
+> that clause that OSI is
 > [*"not likely to approve a license that has this particular use"*](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L23)
 > [*"restriction"*](rounds/2025-02-license-review-modelgo-zero-chestek-undefined-annexes-observed.txt#L24).
 >
@@ -759,7 +764,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 4. **本文を審査中に直さない。** 妥当な指摘は「次版でこうする」と述べて記録する（1.0〜1.4 は凍結済み。現在の次版草案は `LICENSES/README.md` の「次版の草案」行で確かめる。2026-11-30 訂正: ここには「次版は 1.2」が残っていた）。直したくなったら `FROZEN.md` を消したくなるが、それは**審査側が見ているテキストとの乖離**を作る行為である（Check 453 が機械的に止める）。
 5. **数日の沈黙で結論を出さない。** 公開規則の通常の Decision Date は、初回提出から 60 日、改訂版は提出から 30 日かつ初回から 60 日以上で、延長されうる。委員会の合意形成と理事会の決定は別であり、その日付での承認を保証しない（`AS-OF.md`・`READY-TO-SUBMIT.md` 手順 7）。**2026-11-30 訂正:** 旧文の「最終提出から 2 か月」「改訂のたびに時計が戻る」は、同じ文に追記済みの 60/30 日の規則と食い違っていた。McCoy Smith 氏の 2026-08-28 の説明（委員会の実務: 最終提出から 2 か月の審査サイクル＋理事会の会合日程）は、その時の実務の記録として公開規則と併記する（`AS-OF.md`・議題 53）。「延長されうる」は公開規則の *"circumstances may require us to extend the Decision Date further"*（`rounds/2026-09-14-osi-normative-pages-snapshot.txt`）。数日の無応答だけで催促せず、長期の停止をどう確認するかは `SUBMISSION-MATERIALS.md` 手順 7 に従う。
 6. **敵対的な読みに感謝する。** 本ドシエの想定問答の多くは、起草時に「敵対的承継人 / 被告側弁護士 / 翻訳者 / 機械」のレンズで自分に対して行った攻撃の再演であり、外部から同じことをしてもらえるのは得である。
-7. **「OSD のどの条に反するのか」と返さない（2026-12-23・`review-readings-13.md` §1.597 の読み (2)）。** 決める側は、OSD の条への当てはめより先に、許諾が実質的に保証されるかを問うことがある。Fontana 氏は 2017-04-06、ESA-PL の 7 条 b（第三者の権利の侵害を知った利用者は使用をやめよ、という条）に対して、「どの条に反するのか」という返しを自分で先に置き、条を挙げずに *"the open source license grant (and therefore everything the OSD is supposed to guarantee) is sort of meaningless"* と答えた（[受領文](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L44-L48)）。同じ日に Berkus 氏は条の候補を 3 つ（1・6・9）挙げ、どれとも決めなかった。ゆえに ACD への指摘に条の特定を求め返しても答えにならない。答えは、§3 の逐条（条への当てはめ）と、指摘が問う実質（その場面で利用者の許しが本当に残るか）の両方で返す。実質の答えは本文の文で示す —— 出す版の ACD-1.4 §10.4（*"No permission granted by this Dedication terminates under it, for any reason."*）、次版の草案では §4.1 の同じ趣旨の文。**逆側**: (i) 本文が答えない実質の問いには、条を挙げて逃げず、答えないことを認める（上の 3）。(ii) Fontana 氏の指摘は、利用者に義務を課して許諾を失わせる条に向けたもので、「条件が無ければ承認される」とは言っていない。ACD の条件の無さは OSD 5・6 の側で有利でも、B7（特許を持つ採用者の費用）の側では費用になる（§1.597 の逆側 2）。(iii) 2 通は ESA-PL の提出への指摘であって帰結ではなく、いまの委員会が同じ形の問いを立てるかは確立しない。
+7. **「OSD のどの条に反するのか」と返さない（2026-12-23・`review-readings-13.md` §1.597 の読み (2)）。** 決める側は、OSD の条への当てはめより先に、許諾が実質的に保証されるかを問うことがある。Fontana 氏は 2017-04-06、ESA-PL の 7 条 b（第三者の権利の侵害を知った利用者は使用をやめよ、という条）に対して、「どの条に反するのか」という返しを自分で先に置き、条を挙げずに *"the open source license grant (and therefore everything the OSD is supposed to guarantee) is sort of meaningless"* と答えた（[受領文](rounds/2017-04-license-review-esa-pl-fontana-berkus-losing-licence-over-third-party-infringement-observed.txt#L44-L48)）。同じ日に Berkus 氏は *"I personally see 7b as a violation of the OSD"* と個人の見方を述べたうえで、どの条に反するかは議論が要るとし、候補を 3 つ（1・6・9）挙げるにとどめた。ゆえに ACD への指摘に条の特定を求め返しても答えにならない。答えは、§3 の逐条（条への当てはめ）と、指摘が問う実質（その場面で利用者の許しが本当に残るか）の両方で返す。実質の答えは本文の文で示す —— 出す版の ACD-1.4 §10.4（*"No permission granted by this Dedication terminates under it, for any reason."*）、次版の草案では §4.1 の同じ趣旨の文。**逆側**: (i) 本文が答えない実質の問いには、条を挙げて逃げず、答えないことを認める（上の 3）。(ii) Fontana 氏の指摘は、利用者に義務を課して許諾を失わせる条に向けたもので、「条件が無ければ承認される」とは言っていない。ACD の条件の無さは OSD 5・6 の側で有利でも、B7（特許を持つ採用者の費用）の側では費用になる（§1.597 の逆側 2）。(iii) 2 通は ESA-PL の提出への指摘であって帰結ではなく、いまの委員会が同じ形の問いを立てるかは確立しない。
 
 ---
 
