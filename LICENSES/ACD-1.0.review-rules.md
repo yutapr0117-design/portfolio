@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -205,6 +205,11 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 **併せて、先に足した Check 460 face (p) が即座に働いた。** 文面に 1 行足した瞬間、
 **申告語数 1098 と実測 1107 のずれを検出した** ——**face (p) を足したのが同じ日の午前で、
 その日の午後に元を取った。**
+
+**2026-12-28 訂正（Claude Duet・issue 21783）: 欠けは 1 件ではなく、少なくとも 2 件だった。** 上の 11 項目は、頁の *"The license submitter must:"* の箇条だけを数えていた。その直前の「誰が出せるか」の行にも must が在る:
+[*"The submitter must be a natural person, ideally on behalf of the License Steward, if the latter is an organization."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)（新しいライセンスだけ）。§1.590 は 2026-12-23 に「オーナーは steward で自然人なので満たす」と読んでいたが、提出の材料には運んでいなかった。
+提出の材料（`submission.md` §A・`SUBMISSION-MATERIALS.md` の要件表）に行を足し、要件表の行を Check 463 が見る。同じ節のほかの must は、`license-review` への加入が手順に在り（`submission.md` §B・2026-11-30）、「英語でなければ公証つきの訳」と「一族なら 1 本ずつ」は ACD に当たらない（英語の本文を 1 本だけ出す）。
+**逆側**: 要件を満たすことは、提出が読まれることを意味しない（B14）。頁はなぜ自然人に限るかを書いておらず、AI の提出を想定した文だと言う根拠は無い。
 
 ## 1.81 規範文書の「読んだ」と「1 条ずつ当てた」を棚卸しし、未適用が 1 つ出た —— **Code of Conduct を我々自身に当てていなかった**
 
