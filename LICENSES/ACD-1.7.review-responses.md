@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.7.review-responses.md
 audience: ai, human (提出者), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・唯一の権威) / LICENSES/ACD-1.7.known-limits.md (残した隙の一覧) / LICENSES/ACD-1.0.review-responses.md (1.0〜1.4 の想定問答の索引)
 ---
 
@@ -64,6 +64,18 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 > **English (ACD-1.7 draft):** No. Section 2.2 licenses the exercise of Covered Rights, which are rights in the Work. If an output contains nothing in which such a right exists, there is nothing to license, and the text does not say otherwise: Section 8.1 does not warrant *"any right's existence in the Work"* (printed there in capitals), and Section 2.7 says You need not work out which permission has effect. The definition of a Result goes on without end, *"directly or indirectly"*, so that nobody has to trace which model was trained on which. It shows how far the promise goes, and not that a permission is needed at each step. ACD-1.4 said in words that it did not decide whether rights exist in outputs (its Section 6.4); this draft leaves that sentence out, so the answer has to be read from these Sections.
 
 **逆側**: 学習を名指すこと自体が「許しが要る」という規範を育てうる、という批判は残る（1.4 の答え: `review-responses-clauses-2.md` の §6.1 の問い・`against-2.md` #360）。
+
+**Q. The Work sits inside other material of the Dedicator's. To take the Work out, a tool copies the whole for a moment. Is that copy of the other material allowed?**
+
+> **English (ACD-1.7 draft):** The words do not say so directly. Section 5.6 has the Dedicator promise *"not to assert rights in that material against extracting or re-utilising what is the Work"*, which covers the taking out, but it does not name a passing copy of the material around the Work. What covers it is outside this text: Section 6.1 *"excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else"*, and many laws allow a transient copy made only to enable a lawful use; we have not checked each country.
+
+**逆側**: 本文に 15 語ほど足して一時の複製を名指すと、献呈者のほかの素材の権利を一般に削る向きに読まれうる（開示 39 項・LH-156 の線とぶつかる）。だから字は足さず、ここで答える。*（材料の作成: OpenAI Codex（ChatGPT）JOIN28 の 16B3・取り込みと条文の照合: Claude（ドシエ c6f743）・2026-12-28）*
+
+**Q. If I modify this text, may I say inside it that it is "based on ACD-1.7"?**
+
+> **English (ACD-1.7 draft):** Yes, in our reading. Section 10.5 governs the name and identifier under which a modified text is distributed: *"never under a name containing "Autonomous Commons Dedication" or an identifier containing "ACD-" followed by a digit"*. Saying where a text came from does not distribute it under that name, as long as its own name and identifier are different. No lawyer has read this answer.
+
+**逆側**: 字には「出所として挙げてよい」とは書いていない。足すと名の禁止の境界を列挙で狭めたと読まれうるので、ここで答える。*（材料の作成: OpenAI Codex（ChatGPT）JOIN28 の 32A3・取り込みと条文の照合: Claude（ドシエ c6f743）・2026-12-28）*
 
 ## What each layer is for, and what it costs
 
