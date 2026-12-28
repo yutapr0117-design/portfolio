@@ -903,4 +903,12 @@ MUTATIONS_ARCHIVE8 = [
     "replace": 'if c.get("name") == "validate-level-constraints" and False]',
     "check": CHECK,
 },
+    {
+    "name": "Check 441e: SPDX tag の reader から名を略さない形 LicenseRef-Autonomous-Commons-Dedication-N.M を外す —— 議題 196 乙で"
+            "識別子を替えた日に、LICENSE の新しい tag を読めず配線が切れる形 (2026-12-28・機械層 d39bc1)。正負対照の long form が外れて 441e が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_applied_license.py",
+    "find": "LicenseRef-(ACD|Autonomous-Commons-Dedication)-",
+    "replace": "LicenseRef-(ACD)-",
+    "check": CHECK,
+},
 ]
