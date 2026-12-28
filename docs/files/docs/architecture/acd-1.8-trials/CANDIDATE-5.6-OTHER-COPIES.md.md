@@ -1,0 +1,33 @@
+---
+file: docs/architecture/acd-1.8-trials/CANDIDATE-5.6-OTHER-COPIES.md
+audience: ai, 監査人, 次のセッションの実装者
+last-updated: 2026-12-28
+canonical-ref: docs/architecture/acd-1.8-trials/CANDIDATE-5.6-OTHER-COPIES.md / docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+---
+
+# docs/architecture/acd-1.8-trials/CANDIDATE-5.6-OTHER-COPIES.md
+
+## What
+
+献呈者の有料の役務の契約が、顧客がよそで得た Work の写しまで縛れる読みを、1.8 草案の 5.6 に 1 文を足して閉じる候補。割れ、候補の字、契約の行ごとの結果、4 回の反例、逆側、票の問いを並べる。採った字ではない。
+
+## Why
+
+5.5(b) は役務の条件を 5.1 の約束から外し、5.5(b) と 5.6 が戻すのは役務が渡す写しと献呈者の素材の中の写しだけである。売ることと競合の禁止は、定義の 1 項と 6 項を見る審査者が最初に探す制限で、開示にもこの場面が無かった。
+
+## How
+
+Claude Duet が書いた。1.8 草案の字だけを別の読み手に渡して定義の 10 項に当て、出た割れに候補を作り、`measure_trial.py --edits` で測り、版ごとに別の読み手 1 体に反例を挙げさせた。
+
+## Constraints
+
+草案の字は本文の役だけが変える。採否は 5 人の票が決める。5 版目（候補の字）には誰も反例を当てていない。法律家は見ていない。
+
+## Change impact
+
+この file を変えても草案も開示も動かない。採るなら `CHANGES-FROM-1.7.md` に行を足し、開示の 39 項の言い換えを当て直す。
+
+## Audience-specific notes
+
+- 審査者: 未確定の作業場。
+- 実装者: 退けた 3 つの形を試し直す前に、反例の表を読む。
