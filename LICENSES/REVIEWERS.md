@@ -493,7 +493,7 @@ them and would have sent a reviewer away from material they can read.
 | [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) | **English** | Anticipated objections at the clause level |
 | [`ACD-1.0.review-responses-boilerplate.md`](ACD-1.0.review-responses-boilerplate.md) | **English** | Anticipated objections to the boilerplate and construction provisions — whether a court will give them the effect they claim |
 | [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) | Mixed; answers in English | Objections about the instrument's provenance, name, stewardship, versioning and machine-readability |
-| [`ACD-1.7.review-responses.md`](ACD-1.7.review-responses.md) | Mixed; answers in English | Anticipated objections to the 1.7 draft, which is not the version to be submitted |
+| [`ACD-1.7.review-responses.md`](ACD-1.7.review-responses.md) | **English**, with short Japanese notes | Anticipated objections to the 1.7 draft, which is not the version to be submitted |
 | [`ACD-1.0.discussion-log.md`](ACD-1.0.discussion-log.md) | Japanese | Reserved for **actual** feedback once it arrives. Deliberately not filled with guesses |
 
 **The documents a reviewer is most likely to want are already in English**: the objection map, the
