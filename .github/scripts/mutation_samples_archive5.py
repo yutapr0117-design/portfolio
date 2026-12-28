@@ -699,10 +699,10 @@ MUTATIONS_ARCHIVE5 = [
     "check": CHECK,
 },
     {
-    "name": "Check 476c: 材料表の全数が census とずれる",
+    "name": "Check 476c: 材料表が、7 本の全部を「作品を超える対象を名指す」と書く —— 内訳が census とずれる",
     "file": ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md",
-    "find": "作品を超える特許許諾を持つ 7 本",
-    "replace": "作品を超える特許許諾を持つ 6 本",
+    "find": "作品を超える対象を名指す 4 本",
+    "replace": "作品を超える対象を名指す 7 本",
     "check": CHECK,
 },
     {
