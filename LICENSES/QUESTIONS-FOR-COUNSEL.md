@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-24
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -879,7 +879,9 @@ followed by a digit, regardless of case, except by the Steward (§16.5) for a ne
 
 **Why we doubt it.** We checked that SPDX has no identifier beginning *ACD-* (B6), but not whether
 *ACD* is a registered or used mark. A software company, ACD Systems International Inc. (ACDSee),
-uses it (`ACD-OSI-BOTTLENECKS.md` B6, 2026-11-16). On another submission a board member asked for
+uses it (`ACD-OSI-BOTTLENECKS.md` B6, 2026-11-16). *(Added 2026-12-28.)* That company's legal notices list *ACD* itself among its
+trademarks and ask others not to use them [*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)
+A copy of the US register shows *ACD SYSTEMS* cancelled in 2011 and *ACDSEE* registered; we have not searched any register directly. On another submission a board member asked for
 a new acronym before voting because the short name was also an organisation's name in the same
 field: Josh Berkus, 2020-12-27, *"Were it otherwise acceptable I'd request a change of license
 acronym before voting to approve it."* (`review-readings-2.md` §1.254). They spoke as a
