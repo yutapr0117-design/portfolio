@@ -627,3 +627,42 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 読んだ原文（写しと受領文）:
 - `rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt`
+
+## 1.613 ライセンスの名と略称が、既に在る名や商標と衝突した記録 —— 全 508 か月で、改名は提出者の自発の 2 件と承認後の 1 件、決める側の人が名を問題にしたのは 2 件
+
+（採掘 d23fd4・2026-12-28・議題 190 の条件「名の判断は出す版の字を確定する前に済ませる」の材料）
+
+**問い。** 略称「ACD」は他社の登録商標である（`ACD-OSI-BOTTLENECKS.md` の B6・PR 21804・21810・21815）。OSI のリストで、提出された名や略称が既に在る名・商標と衝突したとき、何が起き、誰が改名を求めたか。
+
+**数え。** `~/osi-archive-cache` の両リスト全 508 か月を、引用の行（`>` で始まる行）を除いた本人の文で、名・略称の語の 80 字以内に「already in use / already used / already taken / conflicts with / clash / collide / confusingly similar / is a (registered) trademark of / trademark owned by」が在る通に当て、前後 300 字にライセンスの語が在る物を拾った（32 通）。32 通を全部読んだ。うち 25 通は、ライセンスの本文の「改変版は紛らわしくない名に変えよ」という条（Rosen 氏の OSL・CUA・RPL・Apache 2.0 ほか）を引いた物で、提出された名そのものの衝突ではない。残りに、既に冊に在る記録（OIN・AI-MIT・0BSD）を足した。
+
+| 年 | 名 | 衝突した物 | 誰が言い、どうなったか |
+|---|---|---|---|
+| 2005-03 | （規則案） | —— | Brian Behlendorf 氏が OSD に [*"The name of the license may not include a the name of an individual,"*](rounds/2005-03-license-discuss-osd-rule-no-trademarked-names-behlendorf-tai-observed.txt#L26-L27) *"corporation, or other trademark."* を足す案を出した。Andy Tai 氏が [*"This may not work."*](rounds/2005-03-license-discuss-osd-rule-no-trademarked-names-behlendorf-tai-observed.txt#L59-L59) と返し、既存の良い名（BSD・GNU GPL・Apache）が商標や団体の名を含むと書いた。OSD に入った記録は無い |
+| 2007-09 | Microsoft Open License（Microsoft Permissive License の改名案） | Microsoft 自身の販売プログラムの名 | Martin Olsson 氏が [*"Microsoft Open License could very well be confused with:"*](rounds/2007-09-license-discuss-ms-pl-decision-makers-observed-3of3.txt#L31-L31) と指摘し、提出者の Jon Rosenberg 氏が [*"thank you especially to Martin for pointing out the potential conflict with the Microsoft Open License name."*](rounds/2007-09-license-discuss-ms-pl-decision-makers-observed-2of3.txt#L752-L752) と書いて案を下げた（後に Microsoft Public License として承認）。**提出者の自発** |
+| 2018 | Free Public License → 0BSD | 承認の後の名の混乱 | 承認の後に理事会が改名した（`review-precedents.md` §1.63） |
+| 2019-08 | Contribution Public License（CPL） | 既に承認された別の CPL の略称 | 提出者の Moritz Maxeiner 氏が [*"Due to the acronym clash I've now renamed from"*](rounds/2019-08-license-discuss-libre-source-acronym-clash-rename-observed.txt#L19-L19) と書き、Libre Source License へ改名した。**提出者の自発**（審査に出る前の `license-discuss` での公開の議論） |
+| 2020-12 | OIN の略称のライセンス | 団体（Open Invention Network）の略称 | Josh Berkus 氏が [*"otherwise acceptable I'd request a change of license acronym before"*](rounds/2020-12-license-review-oin-berkus-acronym-observed.txt#L27-L27) *"voting to approve it."*（`review-readings-2.md` §1.254）。**決める側の 1 人が求めた** |
+| 2026-03 | AI-MIT License | 大学の名（MIT） | Simon Phipps 氏（*"(in a personal capacity)"*）が [*"license name implies an association with Massachusetts Institute of"*](rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt#L25-L25) と書いた（`review-readings-10.md`）。**決める側の人が懸念を述べた** |
+
+**読み。**
+1. **名の衝突は、審査で実際に出る型である。** 規則案を除く 5 件のどれでも、名か略称が、他の名・団体・商標と紛らわしいとリストで言われ、3 件で名が変わった（MS・CPL・0BSD）。OIN と AI-MIT では、決める側の人が名を問題にした。
+2. **提出者が自分で先に直した 2 件は、どちらも審査を止めていない。** MS-PL は承認された。名を先に直すことは、審査の途中で求められるより安い（議題 190 の条件と同じ向き）。
+3. **衝突した相手は、どれも提出者自身の名か、オープンソースの世界で知られた名（自社の販売プログラム・別のライセンス・団体・MIT ライセンスの名の元の大学）で、リストの参加者がすぐ気づく物だった。** 別の業種の会社がソフトウェアの区分で持つ登録商標と略称が同じ、という型（ACD の型）は、この 5 件に無い。
+
+**逆側。**
+1. **型の取りこぼしが在る。** 上の型の語は OIN の通（*"has always gone by the acronym"*）を拾わなかった。OIN と AI-MIT は冊に既に在ったから表に入った。だから「5 件」は下限で、全数ではない。
+2. **「ACD の型の前例が無い」は不在の証明ではない。** 審査者が他業種の登録商標をどう扱うかは、記録からは決まらない。Berkus 氏の文は団体の略称についての 1 人の文で、規則ではない（OSI のどの文書にも、名の衝突を承認の条件にする規則は見つけていない）。
+3. **有利にも盛らない。** 2005 年の規則案が採られなかったことは、名に商標を含む名を OSI が認めるという意味ではない。Tai 氏が言ったのは既存の名を守る理由で、他社の登録商標と同じ略称を新しく名乗ることの是非ではない。
+4. 法律家は見ていない。登録が在ることは侵害を示さない（B6）。
+
+**この節が establish しないこと**: 略称を変えれば承認の確率が上がること、変えなければ下がること。どの略称が衝突しないか。
+
+**反映**: B6（`ACD-OSI-BOTTLENECKS.md`）に、名の衝突が審査で実際に出る型であることと、先に直した 2 件は審査を止めていないことを（逆側つき）→ ドシエ / 議題 190 の条件（名は出す版の字を確定する前に決める）の材料 → 1.8 の名の議題（統合が番号を取る）/ 本文（1.7）: なし（固定中）。
+
+読んだ原文（写しと受領文）:
+- `rounds/2005-03-license-discuss-osd-rule-no-trademarked-names-behlendorf-tai-observed.txt`
+- `rounds/2007-09-license-discuss-ms-pl-decision-makers-observed-2of3.txt`・`-3of3.txt`
+- `rounds/2019-08-license-discuss-libre-source-acronym-clash-rename-observed.txt`
+- `rounds/2020-12-license-review-oin-berkus-acronym-observed.txt`
+- `rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt`
