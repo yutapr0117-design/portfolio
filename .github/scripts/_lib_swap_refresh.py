@@ -82,7 +82,10 @@ def widen(cur: str, a: int, z: int) -> tuple[int, int]:
         right = len(cur) if right < 0 else right
         a, z = (left, right) if (left, right) != (a, z) else (max(cur.rfind("\n", 0, max(a - 1, 0)) + 1, 0), z)
         if a == 0 and cur.count(cur[a:z]) > 1 and z == right:
-            break
+            if z == len(cur):
+                break
+            after = cur.find("\n", z + 1)
+            z = len(cur) if after == -1 else after
     return a, z
 
 
