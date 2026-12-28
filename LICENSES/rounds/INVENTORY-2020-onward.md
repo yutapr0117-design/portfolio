@@ -757,3 +757,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | 日本法・EU の指令 | **観測（録音・録画・複製の定義と、放送の許しに録音・録画が含まれないと定める条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-jp-chosakukenho-2-63-4-91-98-103-eu-fixation-reproduction-snapshot.txt` |
 | 2026-12-27 | 米国の判決 | **観測（米国第 9 巡回区の判決 Doe v. GitHub・2026-09-16・17 U.S.C. §1202(b) の output の理論と、判断されなかった学習の段の理論・WebFetch の逐語の片で、バイト単位の写しではない・EFF の頁の写しから）** | `2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt` |
 | 2026-12-28 | 米国法典 | **観測（35 U.S.C. §271(a)〜(c)・govinfo の PDF から手元で取り出した字）** | `2026-12-28-us-35-usc-271-a-b-c-govinfo-snapshot.txt` |
+| 2026-12-28 | 企業の頁・Justia | **観測（ACD Systems International Inc. が「ACD」を自社の商標だと述べる頁と、米国の登録の記録の写し 2 件・WebFetch の逐語の片で、バイト単位の写しではない・商標の登録簿は直接には引いていない）** | `2026-12-28-acd-systems-trademark-notice-snapshot.txt` |
