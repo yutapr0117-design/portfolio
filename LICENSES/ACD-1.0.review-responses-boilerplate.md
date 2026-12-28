@@ -383,7 +383,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > a route that protected those licensees, with a limit relevant here. In *Jaffé v.
 > Samsung Electronics Co.* (4th Cir., No. 12-1802, 3 Dec 2013), a German
 > insolvency administrator sought discretionary relief under Chapter 15 that
-> would have let him cancel licences to the debtor's U.S. patents. The
+> would have let them cancel licences to the debtor's U.S. patents. The
 > bankruptcy court granted relief but, after a four-day evidentiary hearing,
 > *"conditioned the § 1521 relief with the requirement that Jaffé afford the
 > licensees of Qimonda's U.S. patents the treatment they would have received in
@@ -449,10 +449,10 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > **What it is for: a case the list has discussed.** The clause is older than this case (ACD-1.0 has
 > it, from August 2026), but the case shows it at work. On 2 December 2026 Stefano Maffulli, a former
 > executive director of OSI, posted to `license-discuss` the acceptable-use policy of the Apertus
-> model. The model's licence is, in his words, [*"the standard Apache SL v2"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L76). The policy beside it asks the user to [*"indemnify, defend, and hold harmless"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L35)
+> model. The model's licence is, in their words, [*"the standard Apache SL v2"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L76). The policy beside it asks the user to [*"indemnify, defend, and hold harmless"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L35)
 > two universities, and to pass the same duties to every later recipient by [*"an express act of assent"*](rounds/2026-12-license-discuss-apertus-aup-maffulli-question-observed.txt#L47).
 > So a user who reads only the approved licence does not learn what is asked. Richard Fontana
-> wrote that he inclined to think obligations that broad [*"are in tension with and maybe in conflict"*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L56)
+> wrote that they inclined to think obligations that broad [*"are in tension with and maybe in conflict"*](rounds/2026-12-license-discuss-apertus-aup-fontana-indemnification-observed.txt#L56)
 > with open source principles; Maffulli saw nothing in the policy against the OSD. A person who
 > applied ACD-1.4 to such a model could not put that policy beside it as to the Work without
 > breaking Section 5.2(b).
@@ -516,7 +516,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > **Why ACD-1.4 uses them.** The point reviewers raise is whether a disclaimer is *conspicuous*. McCoy Smith, now chair of OSI's License Committee, [asked it of a submission in 2017](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L314-L314), suggested to another in 2020 ["using a different color, or a box, or ALL CAPS"](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt#L80-L80), and in December 2025 told a third that its disclaimers were not conspicuous. ACD-1.4 is plain ASCII text, where colour is not available. It puts §§13.1, 13.2 and 14.1 in capitals.
 >
-> **What the rule he cites covers.** UCC §2-316(2) asks that a written exclusion of the implied warranties of merchantability and of fitness be conspicuous. It does not mention capitals. The definition of "conspicuous" is in UCC §1-201. As the submitter quoted it in the 2017 review, it asks whether a reasonable person ought to have noticed the term, leaves that decision to the court, and counts text ["set off from surrounding text of the same size by symbols or other marks"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L445-L445). Plain text allows that too, and ACD-1.4 does not use it. §2-316(3)(a) gives a second way, words such as "as is", unless the circumstances indicate otherwise. §13.1 uses both ways. That section is about implied warranties, so for §13.2 (whether any right subsists) and §14.1 (liability) the capitals follow custom, and we do not claim that §2-316 asks for them there. Whether the UCC reaches a free public dedication at all is not settled here, and nothing outside the United States is claimed.
+> **What the rule they cite covers.** UCC §2-316(2) asks that a written exclusion of the implied warranties of merchantability and of fitness be conspicuous. It does not mention capitals. The definition of "conspicuous" is in UCC §1-201. As the submitter quoted it in the 2017 review, it asks whether a reasonable person ought to have noticed the term, leaves that decision to the court, and counts text ["set off from surrounding text of the same size by symbols or other marks"](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L445-L445). Plain text allows that too, and ACD-1.4 does not use it. §2-316(3)(a) gives a second way, words such as "as is", unless the circumstances indicate otherwise. §13.1 uses both ways. That section is about implied warranties, so for §13.2 (whether any right subsists) and §14.1 (liability) the capitals follow custom, and we do not claim that §2-316 asks for them there. Whether the UCC reaches a free public dedication at all is not settled here, and nothing outside the United States is claimed.
 >
 > **Approved licences go both ways.** GPL-3.0 (§§15 and 16), MPL-1.1 and the 3-clause BSD licence use capitals. Apache-2.0 (§§7 and 8) and MPL-2.0 (§§6 and 7) use ordinary type; the plain-text MPL-2.0 draws a box around them instead. In the December 2025 message McCoy Smith also wrote that most newer open source licences try to meet the requirement, most of them by using capitals; we have not counted. The MirOS Licence was submitted in 2008 with the note that its ["disclaimer is *not* written in ALL CAPS"](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L36-L36). Russ Nelson, then the committee's chair, answered with the case for capitals, and still [recommended approval](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L376-L376). So capitals are neither a condition of approval nor an argument for it.
 >
@@ -581,17 +581,17 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > and a covenant not to exercise, for every jurisdiction, whether or not the §12.1 waiver has effect.
 >
 > **Why §12 is there at all.** OSI does not ask for it: Pamela Chestek, then the committee's chair, wrote in
-> March 2024 that, as far as she knew, only the EUPL makes room for moral rights. Sado reads licences
+> March 2024 that, as far as they knew, only the EUPL makes room for moral rights. Sado reads licences
 > that do not limit themselves to copyright, such as MIT, as ["interpreted to include moral
 > rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L29-L30),
 > and wrote in 2026 that under MIT ["it is reasonable to infer consent to modifications or an implied
 > agreement not to exercise moral rights"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L31-L32)
-> as far as the licensed uses need it. The risk he reported in September 2024, from a legal review in his
-> organisation, was in an approved licence whose grant he read as ["limited to copyright and may not include
+> as far as the licensed uses need it. The risk they reported in September 2024, from a legal review in theirs
+> organisation, was in an approved licence whose grant they read as ["limited to copyright and may not include
 > moral rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L37-L38):
-> use in Japan could be stopped. In our reading ACD-1.4 is on that side of his line, because it leaves Moral Rights out of the
+> use in Japan could be stopped. In our reading ACD-1.4 is on that side of their line, because it leaves Moral Rights out of the
 > Covered Rights that §4.1 licenses (§1.5). §12 closes a gap that our own definition opens. On stating such a
-> term he saw no ["particular harm in providing for a waiver where legally possible, or for non-assertion to the
+> term they saw no ["particular harm in providing for a waiver where legally possible, or for non-assertion to the
 > extent permitted by law where waiver is not possible"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L43-L45),
 > which is the form of §§12.1 and 12.2.
 >

@@ -91,11 +91,11 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
 > `license-discuss`. Rob Landley's reply put the category argument in a frame this document had
-> not used: public-domain-equivalent licences are, on his understanding, **the only fungible
+> not used: public-domain-equivalent licences are, on their understanding, **the only fungible
 > category** — they do not require the licence text to be carried into derived works, so code
 > from differently-licensed sources combines without listing each and without "the stuttering
 > problem" — and 0BSD is in that category, in wide use, and authored under by Google, Microsoft
-> and Facebook. His question to the newcomer was *"could you explain why you're doing another
+> and Facebook. Their question to the newcomer was *"could you explain why you're doing another
 > one?"* (individual capacity, not an OSI position).
 >
 > **ACD-1.0 is fungible in exactly that sense, and so is ACD-1.4 (the version to be submitted, whose words the next sentence uses); this is checkable rather than argued.** §10.2
@@ -420,7 +420,7 @@ rule of thumb であって規則でもない。**
 > ineffective". Its further claim that §4 is "redundant but not void" where §3 is effective was
 > removed in ACD-1.1 as an overstatement (errata E11); ACD-1.4 §4.4 retains the independent grant.
 >
-> **What CC0's steward said the dedication reaches (added 2026-12-20; `review-readings-10.md` §1.560).** Diane Peters, then General Counsel of Creative Commons, on `license-discuss` (*MakeHuman, CC0 and AGPL*), 2017-10-25: [*"The work itself -- in whatever form and whatever the number of copies -- is placed as nearly as possible in the public domain."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L220-L222) On 2017-11-01, answering the view that a permissive licence reaches only the copies it is attached to: [*"If the expression is licensed under a CC license (or the CC0 back up license, as described here), then that license is available to anyone who reuses that expression as a matter of copyright and the closely related rights as defined in CC0 or the CC license."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L429-L432) ACD-1.4 says the same of itself in its own words: §2.1 *"applies to the Work as a whole"* and §1.3 *"in any medium and in any form"*. **⚠ Converse, at the same weight:** (i) her second sentence is about a *back up* licence, one that operates where the waiver fails, and ACD-1.4 §4.4 grants its licence *"not as a fallback for it"* — so her words support whom such a licence reaches and that it works at the level of the work, not ACD's structure; the 2012 objection quoted above is to that same backup shape. (ii) She spoke as counsel to the instrument's steward, not for OSI; the thread reached no decision, and CC0 had been withdrawn from OSI review in 2012. (iii) Two other participants in the same thread read the pair differently — John Cowan, who corrected an earlier message the same day ([*"I oversimplified."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L348-L348)) and wrote that an effective dedication affects all copies, still read the permissive licence as affecting only the copies it is attached to; Thorsten Glaser read CC0 as a licence of the right to act in the author's stead (§1.560; B3). (iv) The 2017-10-25 message begins *"It's the former if you're using CC0."*; which option *the former* names depends on how the question before it is read, so only the sentence that follows is relied on here.
+> **What CC0's steward said the dedication reaches (added 2026-12-20; `review-readings-10.md` §1.560).** Diane Peters, then General Counsel of Creative Commons, on `license-discuss` (*MakeHuman, CC0 and AGPL*), 2017-10-25: [*"The work itself -- in whatever form and whatever the number of copies -- is placed as nearly as possible in the public domain."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L220-L222) On 2017-11-01, answering the view that a permissive licence reaches only the copies it is attached to: [*"If the expression is licensed under a CC license (or the CC0 back up license, as described here), then that license is available to anyone who reuses that expression as a matter of copyright and the closely related rights as defined in CC0 or the CC license."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L429-L432) ACD-1.4 says the same of itself in its own words: §2.1 *"applies to the Work as a whole"* and §1.3 *"in any medium and in any form"*. **⚠ Converse, at the same weight:** (i) their second sentence is about a *back up* licence, one that operates where the waiver fails, and ACD-1.4 §4.4 grants its licence *"not as a fallback for it"* — so their words support whom such a licence reaches and that it works at the level of the work, not ACD's structure; the 2012 objection quoted above is to that same backup shape. (ii) They spoke as counsel to the instrument's steward, not for OSI; the thread reached no decision, and CC0 had been withdrawn from OSI review in 2012. (iii) Two other participants in the same thread read the pair differently — John Cowan, who corrected an earlier message the same day ([*"I oversimplified."*](rounds/2017-10-license-discuss-makehuman-cc0-peters-work-itself-backup-licence-observed.txt#L348-L348)) and wrote that an effective dedication affects all copies, still read the permissive licence as affecting only the copies it is attached to; Thorsten Glaser read CC0 as a licence of the right to act in the author's stead (§1.560; B3). (iv) The 2017-10-25 message begins *"It's the former if you're using CC0."*; which option *the former* names depends on how the question before it is read, so only the sentence that follows is relied on here.
 >
 > **The comparison must also account for the rest of [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3).**
 > Its fallback is conditional on the waiver being judged invalid or ineffective, but its stated
@@ -679,7 +679,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    or the Unlicense instead. Even then, Henrik Ingo wrote of an approved licence with terms added
 >    in a separate file that it *"results in a combination which as a whole is not OSI approved open
 >    source license"*, and that adding them is *"only ok if the intent is to submit the new whole as
->    a new license for OSI certification"* (2016-12-06, his own view, not an OSI decision).
+>    a new license for OSI certification"* (2016-12-06, their own view, not an OSI decision).
 > 2. **One text to review.** The promise has its own list of patents, acts, beneficiaries, ending
 >    and successors, and each promise has to be read for them.
 >    [Google's Open Patent Non-Assertion Pledge](https://www.google.com/patents/opnpledge/pledge/),
@@ -691,7 +691,7 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 > Richard Fontana, writing from opensource.org, said of explicit patent language that the US
 > government might standardise on for use with CC0: *"I would welcome OSI review of that."*
 > (2016-12-13). ACD asks for a review of that general shape, a dedication with a patent grant in one
-> text. He was not speaking of ACD, or of a grant that reaches models and outputs.
+> text. They were not speaking of ACD, or of a grant that reaches models and outputs.
 >
 > **What still stands against ACD here.** The effect can be had without ACD. What ACD adds is one
 > text that can be reviewed once, not a legal result that is otherwise out of reach. Fontana also

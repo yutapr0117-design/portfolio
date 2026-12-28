@@ -504,7 +504,7 @@ Licensing Committee の拒否推奨が理事会の議事録に逐語で入って
 
 > Title: WTFPL … Comments: **It's no different from dedication to the public domain. Author has
 > submitted license approval request — author is free to make public domain dedication.**
-> Although he agrees with the recommendation, Mr. Michlmayr notes that **public domain doesn't
+> Although they agree with the recommendation, Mr. Michlmayr notes that **public domain doesn't
 > exist in Europe.** Recommend: **Reject**
 
 **この後にある最終決定を落としていた（2026-11-30 訂正）。** [公式議事録](https://opensource.org/meeting-minutes/minutes20090304) の続く審議では、Michlmayr 氏が公有に関する理由に同意しなかったと記録され、**Fair License との重複を理由に拒否する動議が全会一致で可決**されている。最終動議の短い抜粋は `rounds/2009-03-04-osi-board-minutes-wtfpl-final-motion-excerpt.txt`。
