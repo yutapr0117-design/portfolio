@@ -107,7 +107,7 @@ reconsidered in October 2026 and kept (B6 in [`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-
 the other way (E89), and we say so below.**
 
 Simon Phipps wrote on 2025-11-06 about another proposal, TERO-GL: [*"If the recipient of some source code unavoidably requires a relationship with the party granting the license in order to use it for any purpose in any location, it should not be considered open source."*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L37-L39)
-Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L34-L34) offered to clients, *"in a personal capacity only"*. It is not an OSI criterion, though OSD 7 is close to it.
+Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L34-L34) offered to clients, *"in a personal capacity only"*, and added that there is [*"plenty of nuance to be wrapped around that"*](rounds/2025-11-license-discuss-tero-gl-phipps-no-required-relationship-with-licensor-observed.txt#L42-L42). It is not an OSI criterion, though OSD 7 is close to it.
 
 | Where a relationship could come in | ACD-1.4 |
 |---|---|
