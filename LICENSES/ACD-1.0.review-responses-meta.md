@@ -221,7 +221,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > contained "Commons", and all 59 came from those two organisations. In March 2026 Simon Phipps, in a personal capacity, raised
 > that kind of concern about another proposal, whose [*"license name implies an association with"*](rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt#L25)
 > an institution it did not come from. Here the word has its ordinary meaning: Section 12.3 speaks of a Work
-> its Dedicator "has chosen to place in the commons". The two also differ where OSI's review of CC0 stopped: CC0
+> its Dedicator "has chosen to place in the commons". *Creative Commons* is also a registered trademark: the EU register
+> lists it (003723971) for services that include [*"creating licensing documents and descriptive data"*](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L34),
+> which is the field this text is in. Searched on 2026-12-28, neither the EU nor the Japanese register had a mark joining
+> "Autonomous" and "Commons"; the US search for both words did not open. So the full name is not a registered mark in the two
+> registers we could search, and it shares one word with one that is. No lawyer has advised us on that. The two also differ where OSI's review of CC0 stopped: CC0
 > withholds patent rights, and Section 8.1 of ACD-1.4 grants a patent licence.
 >
 > **The short form is another company's claimed trademark.** ACD Systems International Inc., which makes the
