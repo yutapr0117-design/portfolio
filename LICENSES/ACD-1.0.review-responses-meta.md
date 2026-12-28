@@ -227,8 +227,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > **The short form is another company's claimed trademark.** ACD Systems International Inc., which makes the
 > image software ACDSee, states that [*"ACD, ACDInTouch, ACDSee, ACDSee logo, FotoSlate and SendPix are trademarks of"*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L21)
 > that company, and asks others not to use them [*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)
-> We have not searched the trade mark registers, no lawyer has advised us, and we do not know whether the
-> identifier of a licence text is a use of that kind. A reviewer may care: in December 2020 Josh Berkus wrote, of a
+> The registers agree: the word mark *ACD* is registered to that company in the United States (2929945, live),
+> to another company in the European Union, and, in Japan, to three other companies; the two Japanese entries that
+> name computer programs belong to one of them and join ACD to other words or a figure ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md),
+> question 10). No entry we read names a licence.
+> No lawyer has advised us, and we do not know whether the identifier of a licence text is a use of that kind. A reviewer may care: in December 2020 Josh Berkus wrote, of a
 > licence whose short name was OIN, [*"I'd request a change of license acronym before"*](rounds/2020-12-license-review-oin-berkus-acronym-observed.txt#L27)
 > voting to approve it. That clash was with the Open Invention Network, a body inside open source; this one is with a
 > company that sells image software. The full name, Autonomous Commons Dedication, does not depend on the short form.
@@ -245,7 +248,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 **逆側**:
 
 - **略称の重なりを自分から書くと、改名を求める理由を 1 つ渡す。** 1.4 は凍結していて、識別子は変えられない。求められれば、改名した後の版を出し直すことになる。
-- **同社の主張の重みは分からない。** 米国の登録の写しでは *ACD SYSTEMS* の 1 件は 2011 年に取り消され、*ACDSEE* は登録されている。略称 *ACD* だけの登録は、見た 1 つの一覧には無かった。登録簿は直接には引いておらず、カナダ・EU・日本も見ていない。
+- **同社の主張の重みは分からない。** 米国の登録の写しでは *ACD SYSTEMS* の 1 件は 2011 年に取り消され、*ACDSEE* は登録されている。略称 *ACD* だけの登録は、見た 1 つの一覧には無かった。*（2026-12-28 の後の補い: この文は登録簿を引く前に書いた。同じ日に登録簿を引き、米国 2929945（同社・有効）、EU 016669947（別の会社）、日本の 4 件（3 社）を見た —— B6 の 2026-12-28 の段と問い 10。カナダは開けていない。）*
 - **由来を言うと、名が 1 つの企画に結び付いて見える。** 氏らの文は事業体の名とブランドについてで、企画の動き方から取った普通の語には、語のとおりには当たらない。当たらないと言うのは我々である。
 - **委員長は、名を変えることを求めた。** 上の Smith 氏の通は、相手の提出に、審査を続けるなら名から steward のブランドを外すよう求めて終わる。ACD の名が同じ扱いを受けるなら、改名は審査の途中で要る。「審査の前に変えない」は、その費用を後へ送る決定でもある。
 - **同じ語が、moderator の告知に在る。** 2026-09-09 の告知は、リストが [*"being used as a proof-of-concept to demonstrate that an AI system can autonomously engage and even draft an open source license for review"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L34) だと書いた（`against.md` #126）。名を見て、この告知を思い出す人は居うる。
