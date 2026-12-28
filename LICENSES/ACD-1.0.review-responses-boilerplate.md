@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -362,7 +362,7 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > a later version under other terms.
 >
 > **What stays open.** Chestek also asked whether anyone tries to stop users who already hold a copy, and Josh Berkus called such
-> wording [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L38), since nobody Berkus knew of
+> wording [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L33), since nobody Berkus knew of
 > had tried it. We know of no such case involving a dedication, so the repeated words are caution, not a response to an event.
 > Whether "irrevocable" holds under a given law is a separate question (`ACD-1.0.review-responses-clauses.md`, §2).
 

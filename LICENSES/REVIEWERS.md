@@ -13,7 +13,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to
 **You are a volunteer. Nothing here is required reading.** Measured 2026-12-28, the analysis in
 this directory — everything except `rounds/` — is **1,356,399 words**, **231 times the licence** (re-measured by `sync_stated_counts.py`), and
 more, because Japanese is not space-delimited. `rounds/` holds the primary
-sources verbatim so that every quotation can be checked against what was actually sent; **nobody
+sources verbatim so that most quotations can be checked (the [objection map](ACD-1.0.objection-map.md) lists its exceptions); **nobody
 is asked to read it.** The whole of it exists so that a claim we make can be checked, **not so
 that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' | xargs -0 cat | python3 -c "import sys; print(len(sys.stdin.read().split()))"`. `wc -w` gives about 2% more, because it splits the Japanese text differently.)*
 
