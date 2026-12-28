@@ -105,11 +105,11 @@ Short identifier: ACD-1.8
        Dedication and that this includes its patent licence. Material is
        excluded if it is marked, when it is sent, in the material or in a record
        published with it, as being for discussion only, or is submitted to a
-       repository or forum that puts such submissions under other terms instead.
-       A Section 5.4(d) term alone does not do so. Material that a person marks,
-       when it is submitted, in the material or in a record published with it,
-       as not being a Contribution is excluded as to that person, and as to any
-       person with whose authority that person marks it.
+       repository or forum that puts such submissions wholly under other terms
+       instead. A Section 5.4(d) term alone does not do so. Material that a
+       person marks, when it is submitted, in the material or in a record
+       published with it, as not being a Contribution is excluded as to that
+       person, and as to any person with whose authority that person marks it.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
        entity, and so do "anyone", "everyone", "someone", and "whoever";
@@ -503,9 +503,9 @@ Short identifier: ACD-1.8
 
 10. APPLYING THIS DEDICATION, AND THIS TEXT
 
-  10.1 To apply this Dedication, place with the material a notice that names
-       this Dedication by name and version, or that bears the identifier
-       "ACD-1.8" or "LicenseRef-ACD-1.8", for example:
+  10.1 To apply this Dedication, place with the material a notice that
+       identifies this Dedication and states its version, or that bears the
+       identifier "ACD-1.8" or "LicenseRef-ACD-1.8", for example:
 
            [Name or pseudonym] released this work on [date] under the Autonomous
            Commons Dedication 1.8 (ACD-1.8). No rights in this work are
@@ -539,18 +539,21 @@ Short identifier: ACD-1.8
        Dedication to the material it identifies, whether by its words, by its
        place in a comment within a file, by a filename referring to other
        material, or by markers delimiting part of a file, and, if it identifies
-       none, to the material it accompanies. It does not apply this Dedication
-       to material that a narrower notice that the Dedicator placed no later
-       than the time Section 10.2 states, or, for a Contribution, the time it is
-       submitted, puts under other terms instead of this Dedication. Except as
-       to a statement that Section 10.4 describes, a notice that adds terms to
-       this Dedication, or expresses anything Section 4.4 describes, puts
-       nothing under other terms. A notice that is only a Reservation puts
-       nothing under other terms, and a copyright notice, or a statement that
-       rights are reserved, that the Dedicator placed and that names no other
-       licence or terms puts nothing under other terms. In Section 10.2, a
-       notice placed with a Dedicator's authority is placed by that Dedicator.
-       Section 10.1 identifiers match regardless of case.
+       none, to the material it accompanies. Neither it nor Section 10.4 applies
+       this Dedication to material a narrower notice puts wholly under other
+       terms instead of this Dedication or, other than by a request, preference
+       or expectation, states, identifying this Dedication, is wholly outside
+       this Dedication. This holds only for a narrower notice that the Dedicator
+       concerned placed with the material no later than the time Section 10.2
+       states, or, for a Contribution, the time it is submitted. Except as to a
+       statement that Section 10.4 describes, a notice that adds terms to this
+       Dedication, or expresses anything Section 4.4 describes, puts nothing
+       under other terms. A notice that is only a Reservation puts nothing under
+       other terms, and a copyright notice, or a statement that rights are
+       reserved, that the Dedicator placed and that names no other licence or
+       terms puts nothing under other terms. In Section 10.2, a notice placed
+       with a Dedicator's authority is placed by that Dedicator. Section 10.1
+       identifiers match regardless of case.
 
   10.3 Anyone holding or potentially holding rights of their own in material may
        apply this Dedication to it, without permission from or notice to the
