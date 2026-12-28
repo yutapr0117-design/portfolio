@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -326,6 +326,50 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 旧英文の「通常のライセンスなら」「承継人は意思が無かったと主張できる」という一般化を、
 この末文だけで成立する法的推論として使わない。原文は [1.0 §15.5](ACD-1.0.txt) と
 [1.4 §§2.2・2.7・2.8・11](ACD-1.4.txt) で照合し、対象と法的効力を分ける。
+
+**続きの問い（2026-12-28）: §2.2 と §4.1 が「撤回できない」と言うのに、なぜ同じことを何度も言うのか**
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> The point was made about another licence, the "Irrevocable MIT License", in August 2025, not
+> about ACD. McCoy Smith, now chair of OSI's License Committee, wrote that
+> [*"Making a license irrevocable is fine, and many OSI licenses do that"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L20),
+> and then: [*"Since the license already says it is irrevocable, saying the copyright"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L31)
+> *"holders "many not revoke" is surplusage."* Pamela Chestek, a former chair, agreed. For her, all that would need to be done was to
+> [*"insert the words "perpetual" and"*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L25-L26)
+> *""irrevocable" in the grant language."*
+>
+> **ACD-1.4 has those words in the grants, and says more around them.** The eight places, and what each adds:
+>
+> | Place in ACD-1.4 | What it adds |
+> | :-- | :-- |
+> | §4.1 and §8.1, *"irrevocable, perpetual"* | Nothing to answer: this is where she said the words belong, once for copyright and similar rights, once for patents |
+> | §3.1, *"irrevocably surrenders"* | It speaks of the surrender, which is a different act from the licence. Given §2.2, the adverb could go |
+> | §2.2, *"made irrevocably"* | It covers what is not a grant: the promises in §§5, 8.6 and 12 and the consent in §12.2, whose own words do not say "irrevocable" |
+> | §2.2, *"permits the Dedicator to withdraw it"* | **Nothing that we can name.** After "irrevocably" this is what Smith called surplusage. The rest of the sentence does other work: no further term may be put on a copy already made available |
+> | §2.5, the promise not to call the Dedication revocable *"for want of consideration or formality"* | A promise by the Dedicator, for the case where a court does not take the adjective at its word. It names those two grounds and no other |
+> | §8.2, *"not terminable by the Dedicator under this Dedication on any ground"* | A licence can be called irrevocable and still end when the recipient sues over patents; Apache-2.0 §3 is one. This says that ACD's does not |
+> | §10.4, no permission *"terminates under it, for any reason"* | The same answer for every permission, where §8.2 covers patents only. For patents the two overlap |
+>
+> So one phrase and one adverb could be cut with no effect that we can see, and §8.2 and §10.4 say one thing twice for
+> patents. We found no place where the eight disagree. (§2.9 on insolvency and §10.3 on requests answer particular cases and
+> are not counted.) That is our reading; no lawyer has checked it. The text is frozen, so ACD-1.4 keeps the repetition.
+>
+> **What else was criticised there.** The same paragraph of that licence reached back to earlier versions, forbade the holder to
+> modify the software or relicense it, and forbade removing it from public repositories to limit access. ACD-1.4 has no such rule
+> on earlier versions or on modifying, and §13.3 says that the Dedicator has no duty to *"continue to make the Work available"*. The
+> nearest thing here to the ban on relicensing is the half of §2.2 just named; it stops new terms on copies already made available, not
+> a later version under other terms.
+>
+> **What stays open.** Chestek also asked whether anyone tries to stop users who already hold a copy, and Josh Berkus called such
+> wording [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L38), since nobody Berkus knew of
+> had tried it. We know of no such case involving a dedication, so the repeated words are caution, not a response to an event.
+> Whether "irrevocable" holds under a given law is a separate question (`ACD-1.0.review-responses-clauses.md`, §2).
+
+**根拠と逆側（2026-12-28・issue #21788）**: 3 通とも MIT-I の審査（`license-review` 2025-08-14・15）の通で、ACD 宛てではない。
+理事会の議事録は、委員会が MIT-I を 2025-12-19 に取り下げたと記す（`ACD-1.0.board-decisions.md`）。取り下げの理由がこの冗長さだったとは書いていない。
+**逆側**: 「外しても効果が変わらない語が在る」と自分から認めるので、長さ（B3）への不満の材料を 1 つ増やす。
+**出す版を 1.7 へ替える日**: 固定した 1.7 草案では、同じ趣旨の文は 2.1・2.4・4.1・4.2・5.3・7.1 の 6 か所で、「取り下げを許さない」の句は無い。表はその版の条で作り直す。
 
 ### Q25. §2.9（1.0 の「fully performed / not executory」）——米国倒産法を意識しているのか
 
