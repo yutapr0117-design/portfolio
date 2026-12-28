@@ -75,7 +75,7 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 
 - **AI**: 試作が出たら比較モードを回し、減った「効果を運ぶ語」を反例探しの起点として渡す。数字は Before / After の両方を同じ道具で出す（片方だけ別の数え方にしない）。
 
-**`--guard` は 1.8 の trials の草案にも 468 系の字の照らしを当てる（2026-12-28・機械層）**: 1.8 の草案は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt`（LICENSES/ の外）に置くので、作業中の草案だけを読む 468 系の Check を受けない。字だけで決まる 3 つ —— 使われない定義語（`_lib_draft_counts.defined_term_uses`・468 と同じ関数）・在る条を 1 つも指さない Section の参照（`referenced_clauses` が空）・区切り線より下の 80 桁を越える行 —— を `--guard` が出し、どれかが在れば exit 1。1.7 の草案と本文の 1.8 の草案は 0 件、参照を 2.95 にし定義語を Wurk にし 1 行を伸ばした変異は 3 種とも出た。
+**`--guard` は 1.8 の trials の草案にも 468 系の字の照らしを当てる（2026-12-28・機械層）**: 1.8 の草案は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt`（LICENSES/ の外）に置くので、作業中の草案だけを読む 468 系の Check を受けない。字だけで決まる 3 つ —— 使われない定義語（`_lib_draft_counts.defined_term_uses`・468 と同じ関数）・在る条を 1 つも指さない Section の参照（`referenced_clauses` が空）・区切り線より下の 80 桁を越える行 —— を `--guard` が出し、どれかが在れば exit 1。1.7 の草案と本文の 1.8 の草案は 0 件、参照を 2.95 にし定義語を Wurk にし 1 行を伸ばした変異は 3 種とも出た。 **同じ日に 468 の残りの字の照らし 3 つも足した**: 本文側の義務語（468g の型・一覧は `_lib_draft_markers.DEONTIC_468G` を Check 468g と共有）・非 ASCII・節番号の連番。shall を入れ・節番号を飛ばし・é を足した変異で 3 つとも出た。
 
 **`--guard` は 468r も当てる（2026-11-12）**: 468u の目印に加えて、作用の条の「いまの状態」の語と、条から消えた除外の句を出す（一覧は `_lib_draft_markers.py`・Check 468 と共有）。どれかが在れば exit 1。
 

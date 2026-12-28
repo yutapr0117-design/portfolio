@@ -627,7 +627,19 @@ def guard(path: Path) -> int:
         print(f"#   ⚠ §{k}: Section {e}")
     if wide:
         print(f"#   ⚠ 本文の区切り線から数えた行: {wide[:10]}")
-    return 1 if lack or hits or miss or gone or undefd or dang or wide else 0
+    # 468 の残りの字の照らし (2026-12-28・機械層): 本文側の義務語 (468g・一覧は _lib_draft_markers と共有)・非 ASCII・節番号の連番
+    from _lib_draft_markers import DEONTIC_468G
+    lic = _txt.split("-" * 80, 1)[-1]
+    deon = sorted({mm.group(0).lower() for p in DEONTIC_468G for mm in re.finditer(p, lic, re.I)})
+    nonascii = sum(1 for ch in _txt if ord(ch) > 127)
+    secs = [int(x) for x in re.findall(r"^(\d+)\. [A-Z]", lic, re.M)]
+    badsec = secs != list(range(1, len(secs) + 1))
+    print(f"# {path.name}: 本文側の義務語 {len(deon)} 件・非 ASCII {nonascii} 字・節番号の連番 {'崩れ' if badsec else 'OK'}")
+    if deon:
+        print(f"#   ⚠ 468g: {deon}")
+    if badsec:
+        print(f"#   ⚠ 節番号: {secs}")
+    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:

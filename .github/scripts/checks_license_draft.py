@@ -141,7 +141,7 @@ from _lib_applied_license import applied_acd_match
 
 from _lib_descriptor_json import loads_descriptor
 
-from _lib_draft_markers import EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits, steward_rule_468m  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
+from _lib_draft_markers import DEONTIC_468G, EFFECT_MARKERS_468U, TEXT_RULE_LEADS, clause_by_lead, state_hits, steward_rule_468m  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有)
 from _lib_dossier import (errata_draft_quote_misses, dossier_draft_quote_misses, errata_text,
                           _draft_quote_present, _quote_body, _parts)  # 草案の逐語 (468w / 468a / 468x)
 from _lib_errata_closure import closure_matches
@@ -218,10 +218,7 @@ def run(ctx):
         #   ヘッダの散文が条文の性質として報告される。**
         # You を主語にした義務・条件の言い回しも見る (2026-11-12・portfolio-9b のレンズ): 1.4 草案で 0 件と測った形を
         #   0 のまま守る (will / should / undertake / are to / need to などは shall と同じく義務に読まれうる)
-        _pat468g = (r"\b(shall|must)\b", r"You are required\b", r"provided that\b",
-                    r"on condition\b", r"You agree\b", r"You may not\b",
-                    r"\bYou (?:will|should|undertake|are to|have to|need to|are obliged|are bound)\b",
-                    r"\b(?:unless|only if|provided) You\b", r"\b(?:so|as) long as\b", r"\bin (?:consideration|return) for\b")
+        _pat468g = DEONTIC_468G  # 一覧は _lib_draft_markers.py (measure_clause_overlap.py --guard と共有・2026-12-28)
         _deon468 = sorted({_m.group(0).lower()
                            for _p in _pat468g
                            for _m in re.finditer(_p, _lic468, re.I)})

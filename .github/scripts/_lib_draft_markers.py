@@ -28,6 +28,14 @@ def clause_by_lead(text, leads):
     return matches[0] if matches else (None, "")
 
 
+# 468g の義務語の型 (2026-12-28 に checks_license_draft.py から移した・機械層): 1.8 の草案は LICENSES/ の外の trials で
+#   書くので 468g を受けない。measure_clause_overlap.py --guard が同じ一覧を当てる (2 か所に持つと食い違う)。
+#   本文側 (区切り線より下) だけに当てる。ヘッダの「must」は草案についての注記で条文ではない (468g の WHY)。
+DEONTIC_468G = (r"\b(shall|must)\b", r"You are required\b", r"provided that\b",
+                r"on condition\b", r"You agree\b", r"You may not\b",
+                r"\bYou (?:will|should|undertake|are to|have to|need to|are obliged|are bound)\b",
+                r"\b(?:unless|only if|provided) You\b", r"\b(?:so|as) long as\b", r"\bin (?:consideration|return) for\b")
+
 # 468u の目印 (条, 句)。checks_license_draft.py (Check 468u) と measure_clause_overlap.py --guard が同じ一覧を import して
 # 試作ファイルに当てる (2 か所に持つと食い違う)。2026-11-24 に 1.5 の書き直し (議題 15) の番号と文へ付け替えた ——
 # 左が旧い目印 (1.4 の条)、右が同じ働きを運ぶ 1.5 の文。付け替え先の無い目印は無い。
