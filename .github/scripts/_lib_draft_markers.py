@@ -102,6 +102,34 @@ EFFECT_MARKERS_468U = (
     ("5.4", "a term, asked of the person submitting a Contribution, about that Contribution, other than one restricting, or imposing an obligation in respect of, use of the Work or of any Result"),  # 議題 94 の T231 (2026-12-07・語順)
 )
 
+# 版ごとの置き換え (2026-12-28・機械層 d39bc1・議題 202 の準備)。採用で目印の句を書き換えた版だけ、(条, 旧い句) を新しい句へ
+#   置き換える。共通の短い部分文字列へ縮めると限り (誰の・どの道で) が目印から落ち、それを消す改稿を見逃すので、版ごとに持つ。
+#   その版を確定した日に、置き換えを EFFECT_MARKERS_468U へ畳み、ここを空に戻す (1 か所に積み重ねない)。
+EFFECT_MARKERS_468U_BY_VERSION: dict[str, dict[tuple[str, str], str]] = {
+    "1.8": {
+        # 議題 202 (2026-12-28・本文 94fccd): 2.3 末段の主語を Work から寄与へ。限り (10.4 の道・その寄与) は新しい句も持つ
+        ("2.3", "Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, the only material in paragraph (a) with which subject matter in each of the Dedicator's Contributions is combined is the material that Contribution was submitted for inclusion in"):
+            "Where the Dedicator applies this Dedication to a Contribution only as Section 10.4 states, the only material in paragraph (a) with which subject matter in that Contribution is combined is the material that Contribution was submitted for inclusion in",
+    },
+}
+
+
+def markers_for(text: str, by_version=None) -> list[tuple[str, str]]:
+    r"""草案の 1 行目の版 (「N.M -- 」) に合わせた 468u の目印。置き換えの無い版は EFFECT_MARKERS_468U のまま。
+
+    >>> base = markers_for("ACD-1.7 -- DRAFT\n")
+    >>> base == list(EFFECT_MARKERS_468U)
+    True
+    >>> got = markers_for("Autonomous-Commons-Dedication-1.8 -- TRIAL DRAFT\n", {"1.8": {EFFECT_MARKERS_468U[0]: "NEW"}})
+    >>> got[0], got[1:] == list(EFFECT_MARKERS_468U[1:])
+    (('7.2', 'NEW'), True)
+    >>> markers_for("no header\n", {"1.8": {EFFECT_MARKERS_468U[0]: "NEW"}}) == list(EFFECT_MARKERS_468U)
+    True
+    """
+    m = re.search(r"(\d+\.\d+) -- ", text.split("\n", 1)[0])
+    table = (EFFECT_MARKERS_468U_BY_VERSION if by_version is None else by_version).get(m.group(1) if m else "", {})
+    return [(sec, table.get((sec, mk), mk)) for sec, mk in EFFECT_MARKERS_468U]
+
 # 468r の語と除外 (条, 句)。除外は語ではなく句で持つ: 同じ語を別の構文で使えば鳴り、句を書き換えたら読み直しの合図になる。
 #   語の一覧に無い言い方 (remains to be seen など) は漏れる。前文は作用の条ではないので対象外 (確定の日に読み直す)
 STATE_WORDS_468R = (r"unresolved|unsettled|uncertain|currently|presently|at present|today|in practice|has proved|is unclear"
