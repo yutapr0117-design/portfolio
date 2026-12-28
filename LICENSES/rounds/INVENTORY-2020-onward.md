@@ -754,3 +754,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | ドイツ法 | **観測（肖像の死後 10 年の遺族の同意・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-de-kunsturhg-22-relatives-snapshot.txt` |
 | 2026-12-27 | ドイツの管理団体 | **観測（管理団体が会員のために TDM の留保を宣言した文書・PDF から手元で取り出した。法令ではない）** | `2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt` |
 | 2026-12-27 | 日本法・EU の指令 | **観測（録音・録画・複製の定義と、放送の許しに録音・録画が含まれないと定める条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-jp-chosakukenho-2-63-4-91-98-103-eu-fixation-reproduction-snapshot.txt` |
+| 2026-12-28 | 米国法典 | **観測（35 U.S.C. §271(a)〜(c)・govinfo の PDF から手元で取り出した字）** | `2026-12-28-us-35-usc-271-a-b-c-govinfo-snapshot.txt` |
