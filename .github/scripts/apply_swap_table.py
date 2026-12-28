@@ -20,6 +20,7 @@
     python3 .github/scripts/apply_swap_table.py --list               # 予行 + 人が読む行を並べる
     python3 .github/scripts/apply_swap_table.py --map <path>         # 残る番号の付け替えも合わせて測る
     python3 .github/scripts/apply_swap_table.py --map <path> --apply # 書く (LICENSES/ACD-1.7.txt が在る日だけ)
+    python3 .github/scripts/apply_swap_table.py --refresh            # 動いた冊に表を合わせ直す (main の上で・表だけを書く)
     python3 .github/scripts/apply_swap_table.py --self-test          # 架空の冊での対照
 
 終了コード: 0 = 人が読む行が無い、1 = 在る、2 = 読めない・まだ書いてはいけない。
@@ -37,6 +38,7 @@ from collections import Counter
 from pathlib import Path
 
 from _lib_clause_map import read_clause_map
+from _lib_swap_refresh import refresh_table
 from renumber_refs import REF, classify, spans_to_skip
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -168,6 +170,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--map", type=Path, help="1.4 → 1.7 の対応表 (compose_clause_map.py の出力)")
     parser.add_argument("--list", action="store_true", help="人が読む行を並べる")
     parser.add_argument("--apply", action="store_true", help="冊に書く")
+    parser.add_argument("--refresh", action="store_true", help="動いた冊に表を合わせ直す (冊は書かない)")
     parser.add_argument("--self-test", action="store_true", help="架空の冊での対照だけを回す")
     args = parser.parse_args(argv)
     if args.self_test:
@@ -176,6 +179,17 @@ def main(argv: list[str]) -> int:
             print("ERROR:", b)
         print("OK: 表を 1 か所だけに当て、番号を二重に付け替えない" if not bad else f"{len(bad)} 件")
         return 1 if bad else 0
+    if args.refresh:
+        try:
+            table = json.loads(lzma.decompress(TABLE.read_bytes()))
+            n, left = refresh_table(table, ROOT)
+        except (OSError, ValueError, KeyError, lzma.LZMAError) as exc:
+            print(f"STOP: {exc}", file=sys.stderr)
+            return 2
+        TABLE.write_bytes(lzma.compress(json.dumps(table, ensure_ascii=False, separators=(",", ":")).encode(),
+                                        preset=9 | lzma.PRESET_EXTREME))
+        print("\n".join(["  " + x for x in left] + [" / ".join(f"{k} {v}" for k, v in n.most_common())]))
+        return 1 if left else 0
     lic = ROOT / "LICENSES"
     try:
         table = json.loads(lzma.decompress(TABLE.read_bytes()))
