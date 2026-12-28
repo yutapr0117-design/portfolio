@@ -17,6 +17,7 @@
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
 | [`CANDIDATE-LETTERED-PARAGRAPHS.md`](CANDIDATE-LETTERED-PARAGRAPHS.md) | 10.2（384 語）と 10.4（339 語）の 1 段落を、語を足さずに記号つきの段落へ割る候補と反例（Claude Duet・票の前）。採った字ではない |
 | [`RECHECK-CHANGE-LISTS.md`](RECHECK-CHANGE-LISTS.md) | 1.7 の変更の一覧 2 冊の全項を 1.8 の字に当て、誤りか不足になる項と直し・新しい項の英文の下書きを並べた作業の表（Claude Duet）。一覧そのものではない |
+| [`COMBINED-OPEN-CANDIDATES.md`](COMBINED-OPEN-CANDIDATES.md) | 判断待ちの候補 8 つを一緒に当てた時の、ぶつかる所・決めた字・語数・反例 3 回（票の材料・[Claude Duet]） |
 
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
 
