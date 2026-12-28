@@ -106,6 +106,18 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **逆側**: 仮名だけでは、後でその人の権利の承継者を探す人が誰を探せばよいか分からない。一覧はその限りで弱い証拠になる。材料の作成: OpenAI Codex（ChatGPT）JOIN27-0017（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
 
+**Q. I modified the Work and edited the licence text too. Must I rename my build?**
+
+> **English (ACD-1.7 draft):** Not because of Section 10.5. That Section concerns *"this text as a document"* (Section 10.7): an edited licence text may not be distributed under a name containing *"Autonomous Commons Dedication"* or an identifier containing *"ACD-"* followed by a digit. It says nothing about the name of a program built from the Work, which the licences in Sections 2.2 and 2.3 cover. Whether the program's name may be used is a question of trademark and of false representation (Sections 5.4(a), 5.4(b) and 6.2); Section 6.2 grants no right in a trademark or trade name.
+
+**逆側**: 改変した本文を同梱すると、受け手はどれが Work の条件かを本文の名で見分ける。改変本文の名を変えずに配れば、10.5 に反するのは本文の配布で、プログラムの配布ではない —— 審査者が「名の保護が改変物の配布を縛る」と読むなら、この区別を示す。材料の作成: OpenAI Codex（ChatGPT）FORK17-0020（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. Patches reach the project by email or by an automated upload, with no notice shown before they are sent. What follows?**
+
+> **English (ACD-1.7 draft):** Those patches are not Contributions: Section 1.11 requires a notice *"shown, where the material is submitted, to the person submitting it before it is submitted"*. So Section 10.4 does not dedicate them, and a Dedicator who includes them must list them as material *"submitted for inclusion but … not a Contribution"* (Section 10.4). Nothing changes for people who only receive the Work: their licences do not depend on any screen (Sections 2.4 and 4.2).
+
+**逆側**: メールの経路で、宛先の頁や自動返信が通知を「送る前に」見せたと言えるかは事実で決まる。言えなければ、取り込んだ patch は寄与者が別に Dedication を当てるまで献呈されず、一覧に載せる手間がプロジェクトに残る。材料の作成: OpenAI Codex（ChatGPT）FORK17-0026（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
 ## What each layer is for, and what it costs
 
 **Q. A surrender, a licence, a covenant and a waiver over the same work: what does each add?**
