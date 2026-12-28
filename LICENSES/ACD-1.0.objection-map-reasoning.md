@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -101,6 +101,19 @@ Each section below is the whole of the "Where it lands on ACD" cell of the row w
 The approved text nearest to this one asks a little more. Apache-2.0 Section 5 speaks of a Contribution submitted [*"by You to the Licensor"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L58), and its "You" is a person [*"exercising permissions granted by this License"*](rounds/2024-11-license-discuss-academic-medical-center-patents-observed.txt#L49). Someone who edits the documentation exercises such a permission. Someone who only draws a new icon may not, so ACD-1.4 reaches a person whom Apache-2.0 may leave out. That is wider for recipients and harder on that contributor, whose surrender cannot be taken back.
 
 Smith's answer to Berkus is the one ACD can use: [*"the act of submitting a contribution and requesting it be accepted would be the manifestation"*](rounds/2025-12-license-discuss-contributor-clauses-smith-manifestation-observed.txt#L27-L28) of assent. It fits Section 2.6, which looks at the time of submission. Smith was not writing about ACD, and a surrender may need clearer proof of intent than a licence does (`QUESTIONS-FOR-COUNSEL.md`, question 4).
+
+*(Added 2026-12-28.)* **What did the committee say about a licence that has such a clause?** It recommended approval and warned against copying the clause. In June 2019 the License Review Committee recommended the LBNL BSD License for approval as a legacy licence. That text is the 3-clause BSD with one paragraph added. Its note, signed by Pamela Chestek as chair, says that the paragraph [*"grants a default inbound license that, while"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L43) [*"broader than the outbound grant, is consistent with software freedom."*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L44) It goes on: [*"would not encourage others to copy this mechanism or to treat its"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L45) [*"approval as precedential."*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L46) We do not cite that approval for Section 2.6. The committee asked that nobody do so.
+
+The note does not say which part it had in mind. If it meant an inbound grant wider than the outbound one, ACD-1.4 has none: a Contribution comes in under *"this Dedication"* (Section 2.6), so the project gets nothing from a contributor that every other recipient does not also get. If it meant any default inbound licence, Section 2.6 is one, and the advice reaches it. It would then also reach Apache-2.0 Section 5, whose words are close to ours: [*"Unless You explicitly state otherwise,"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L56) a contribution [*"shall be under the terms and conditions of"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L58) that licence.
+
+| Point | LBNL BSD | ACD-1.4 |
+|---|---|---|
+| What sets it off | Making a change [*"available either publicly, or directly to"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L84) the laboratory | Intentionally submitting it for inclusion (Section 1.9). Publishing your own changes is not by itself a submission |
+| How to stay out | A [*"written license agreement"*](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L86) of your own | Say so when you submit (Section 2.6). No form is asked for |
+| What is given | More than the recipient got | The same as the recipient got |
+| **Where ACD is heavier** | A licence | A surrender that cannot be taken back (Sections 2.2 and 3.1) and a patent licence (Section 8), as well as a licence |
+
+The last row is the honest cost, and the committee's caution counts for more there, not less. The note did not stop the text from being used again: in October 2025 the Board let the committee put placeholders in place of names, after a request came in for [a text identical to the LBNL one except for the names](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L31). That decision was about names. It says nothing about the inbound paragraph.
 
 **What stays open in ACD-1.4.** If a court finds that a contributor who saw no notice gave nothing, the recipient has no permission from that person, and nothing in the text says so to the recipient. The promise in Section 2.6 to mark uncovered material names two cases: the person stated otherwise, or Section 1.9 excluded the material. A default that failed because the person did not know is neither. So on this point Berkus is right in part: the clause works best with the [*"other mechanism"*](rounds/2025-12-license-discuss-contributor-clauses-berkus-opener-observed.txt#L21) that Berkus asked for. Section 2.6 leaves room for one, since it calls anything else a project asks of contributors *"a matter of project governance"*. A project that uses ACD-1.4 and takes contributions should show the notice where they are sent.
 
