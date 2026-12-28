@@ -11,6 +11,7 @@
 | [`ACD-1.8-DRAFT.txt`](ACD-1.8-DRAFT.txt) | 草案。固定した 1.7 の本文（commit 2b46b9f000）から版の字と識別子だけを替えて始めた |
 | [`CHANGES-FROM-1.7.md`](CHANGES-FROM-1.7.md) | 1.7 からの変更の一覧（1 件ごとに条・語数・採った議題・材料の作成者）と採決の順 |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
+| [`CANDIDATE-10.2-NARROWER-NOTICE.md`](CANDIDATE-10.2-NARROWER-NOTICE.md) | 10.2 の狭い通知の 2 文を、効果を変えずに割れなくする候補と反例（Claude Duet・票の前）。採った字ではない |
 
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
 
