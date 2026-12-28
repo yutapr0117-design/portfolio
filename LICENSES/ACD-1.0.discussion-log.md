@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.discussion-log.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出パケット・§B が license-review 宛の文面) / LICENSES/ACD-1.0.review-responses.md (想定問答) / LICENSES/FROZEN.md (凍結と VENUE-DATA)
 ---
 
@@ -125,6 +125,47 @@ OSI の通常の順序は **`license-discuss`（議論）→ `license-review`（
 
 なお SPDX を出していないのは**こちらの判断**である（実使用 1 件で「相当程度の実使用」を
 満たさないため）。順序の話と混ぜない。
+
+## 3.6 Nobody replied on license-discuss. Is the text ready for license-review?
+
+*(Added 2026-12-28, issue 21778. For reviewers, in English. An AI model wrote it; it is a record, not text to be sent to a list.)*
+
+**Short answer: on one measure that people on the deciding side have used, no.** ACD-1.0 has been on `license-discuss` since
+2026-08-26 and has drawn no reply, so nobody can say that its discussion has matured, and the silence is not agreement
+(`ACD-1.0.against.md` #109). What the record does not show is that a reply is required before a submission. Both sides follow.
+
+**What OSI's page says.** The process page encourages the step and does not make it a condition:
+[*"we also encourage license submitters to ask for advice on the license-discuss list before formally submitting a license to license-review"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28).
+
+**What people on the deciding side have asked for** (15 messages that sent a licence or a topic to `license-discuss` before review,
+found by pattern, so a lower bound; `ACD-1.0.review-readings-12.md` §1.585, in Japanese):
+
+| Measure | Messages | ACD-1.4 today |
+|---|--:|---|
+| The state of the discussion. The latest is Simon Phipps, in a personal capacity, to another submitter: do [*"not attempt review until the discussion has reached a point where that is appropriate"*](rounds/2026-12-license-review-ef-nitrogen-1-0-smith-phipps-chestek-defer-human-in-loop-observed.txt#L247-L248) (2026-12-22) | 6 | **Not met.** No reply to 1.0, and 1.4 has not reached the list |
+| Days. Pamela Chestek, to another submitter: [*"at least 30 days for feedback on license-discuss before submitting to license-review"*](rounds/2026-01-license-review-project-tick-v2-chestek-30-days-hard-no-observed.txt#L22-L23) (2026-01-23) | 1 | **Not met by 1.4.** Only 1.0 has had the days. The plan is to post the version to be submitted, or its difference from 1.0, and wait at least that long |
+| The topic belongs on the other list; or the order alone, with no measure given; or a lawyer first | 8 | The order is the one we follow. No lawyer has read ACD |
+
+**What points the other way.**
+
+- **A licence whose draft drew no discussion there went on to review and was approved.** Luis Villa brought a draft of MPL 2.0 to `license-review`
+  for early comments in October 2010 and wrote that [*"submission of Alpha 2 to license-discuss created no discussion there"*](rounds/2010-10-license-review-mpl2-alpha3-villa-discuss-no-discussion-early-review-observed.txt#L86-L87).
+  The discussion then took place on `license-review`, and [*"the OSI has approved MPL 2.0 as an open source license"*](rounds/2012-01-license-review-mpl2-fogel-osi-approved-mpl-2-0-observed.txt#L28-L28) (January 2012).
+- **McCoy Smith, who now chairs the committee, described the list as a place some people use:** using it [*"to get an initial sense of whether a license might get approved"*](rounds/2026-01-03-license-discuss-curl-license-observed.txt#L132-L133)
+  is *"OK"* (2026-01-05, on the curl licence). The message does not call it a stage that has to be completed.
+- **Of the six messages that measure the discussion, the five about a particular licence came after that licence had drawn objections.** None of the
+  15 tells a submission that has drawn none to wait until its discussion is ripe.
+
+**Why that is weaker than it looks.** MPL 2.0 revised an approved licence that thousands of projects used, had Mozilla's lawyers behind it, and had been
+discussed on a public list of its own. ACD is a new text with one adopter, the steward's own repository, and no lawyer's review. The MPL case shows
+that going on after silence was not held against that licence; it does not show the same for a new one. Five of the 15
+messages are from 2026, as many as in any year, so the advice to go to `license-discuss` first is not fading. And part of our silence may be
+non-delivery: at least three of the project's posts were rejected in moderation, one of them the request about ACD-1.1 (`ACD-1.0.against.md` #215).
+
+**What a submission should therefore say, as facts for the owner to put in their own words:** when each text was posted and whether it arrived, that no one
+replied, and what changed since the posted text ([`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt)). It should not say that the list raised no objection:
+nobody is known to have read the text and found none. If the committee would rather see a discussion first, withdrawing
+and going back to `license-discuss` is open to the steward, and no frozen text has to change for it.
 
 ## 4. 現在の状態
 
