@@ -97,6 +97,14 @@ def plan(text: str, rows: list[dict], cmap: dict[str, list[str]] | None = None) 
             if blanks:
                 read.append(("当日に埋める印", line(a), " ".join(blanks) + " in " + row["new_text"]))
     skip = spans_to_skip(text)
+    for row in rows:
+        term = row["old_text"]
+        if not term or text.count(term) < 2:
+            continue
+        pos = text.find(term)
+        while pos != -1:
+            kept.append((pos, pos + len(term)))
+            pos = text.find(term, pos + 1)
     for m in REF.finditer(text):
         if any(a < m.end() and m.start() < b for a, b in kept):
             continue
@@ -151,6 +159,10 @@ def self_test() -> list[str]:
     got, n, read = plan("abcdef", [row("abcd", "X"), row("cdef", "Y")])
     if got != "Xef" or n["外れ"] != 1:
         bad.append(f"重なる 2 行を両方当てた: {got}")
+    # 2026-12-28 (REPLAY28 84027・作成 OpenAI Codex): 2 か所に在る原文の中の番号は、表の外の付け替えでも動かさない
+    got, n, read = plan("A §8.4. A §8.4. B §8.4.", [row("A §8.4", "A §2.3")], cmap)
+    if got != "A §8.4. A §8.4. B §2.3." or n["外れ"] != 1:
+        bad.append(f"2 か所に在る原文の中の番号を付け替えた: {got}")
     got, n, read = plan("keep §8.4 here", [row("keep §8.4", "keep §8.4", KEEP)], cmap)
     if got != "keep §8.4 here":
         bad.append(f"「替えない」行の番号を付け替えた: {got}")
@@ -173,6 +185,9 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--refresh", action="store_true", help="動いた冊に表を合わせ直す (冊は書かない)")
     parser.add_argument("--self-test", action="store_true", help="架空の冊での対照だけを回す")
     args = parser.parse_args(argv)
+    if args.refresh and args.apply:
+        print("STOP: --refresh と --apply は別々に実行してください", file=sys.stderr)
+        return 2
     if args.self_test:
         bad = self_test()
         for b in bad:
@@ -194,6 +209,8 @@ def main(argv: list[str]) -> int:
     try:
         table = json.loads(lzma.decompress(TABLE.read_bytes()))
         final, draft = lic / f"ACD-{table['to']}.txt", lic / f"ACD-{table['to']}-DRAFT.txt"
+        if not table["entries"]:
+            raise ValueError("対応表に項目がありません")
         new_text = body((final if final.exists() else draft).read_text(encoding="utf-8"))
         old_body = flat(body((lic / f"ACD-{table['from']}.txt").read_text(encoding="utf-8")))
         cmap = read_clause_map(args.map) if args.map else None
@@ -210,7 +227,13 @@ def main(argv: list[str]) -> int:
         return 2
     if hashlib.sha256(new_text.encode()).hexdigest() != table["body_sha256"]:
         print(f"注意: ACD-{table['to']} の本文が、表を作った時と違う。替えた後の文を条に当て直してから使う")
+        if args.apply:
+            print("STOP: 本文の変更を確認し、対応表を更新してください", file=sys.stderr)
+            return 2
     total, reading, out = Counter(), 0, {}
+    if args.apply and (missing := sorted(set(names) - texts.keys())):
+        print("STOP: 対象の冊が不足 / " + ", ".join(missing), file=sys.stderr)
+        return 2
     for name in names:
         rows = [r for r in table["entries"] if r["file"] == name]
         if name not in texts:
