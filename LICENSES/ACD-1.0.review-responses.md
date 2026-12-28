@@ -137,7 +137,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 >
 > A related point came up when BSD+Patent was reviewed: does the grant include patents that come
 > later? Nigel Tzeng asked whether wording that covers patents acquired later could be added. Then,
-> writing *"As a layperson"*, he thought his case [*"not as likely"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L36-L36), because most
+> writing *"As a layperson"*, they thought their case [*"not as likely"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L36-L36), because most
 > countries have no grace period, but still useful [*"when patents are acquired at a later time"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-8of10.txt#L38-L39).
 > The text its submitter sent in 2017 says [*"already acquired or hereafter acquired"*](rounds/2017-03-license-review-bsd-patent-smith-brackets-removed-hereafter-acquired-observed.txt#L37-L37), and that licence was approved.
 >
@@ -247,11 +247,11 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > than the laboratory. Lawrence Rosen wrote that a disclaimer ["even for the public domain portion of a
 > work, within the limitations of the law -- can still be effective in a FOSS
 > license."](rounds/2016-08-to-2017-03-license-discuss-arl-osl-cited-observed-1of2.txt#L91-L91)
-> None of them cited a judgment, and Smith added that he could not say so with certainty. Against them,
+> None of them cited a judgment, and Smith added that they could not say so with certainty. Against them,
 > Russell Nelson, who then handled licence approval, had written in 2002, reporting what "various legal
-> scholars" had told him, that a licence that is not a contract cannot make a recipient give up warranty
+> scholars" had told them, that a licence that is not a contract cannot make a recipient give up warranty
 > rights: ["Only a contract can do that."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L58-L61)
-> He concluded that, as the law stood, ["a warranty disclaimer needs
+> They concluded that, as the law stood, ["a warranty disclaimer needs
 > agreement."](rounds/2002-08-license-discuss-legal-soundness-observed.txt#L62-L63)
 > Rosen's reason was that handing over software is a contractual act; ACD-1.4 asks for no act of
 > acceptance (Section 2.3), so that reason helps it less. ACD-1.4 therefore states the disclaimer
@@ -261,12 +261,12 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > **"You can't have it both ways."** Pamela Chestek
 > [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
 > about a text that released all rights and yet kept terms on false claims of authorship, unlawful use
-> and liability, and ended its permission when a recipient brought or threatened a patent suit. She
+> and liability, and ended its permission when a recipient brought or threatened a patent suit. They
 > read all four as rights retained. ACD-1.4 has no such termination: it places no condition on a
 > recipient in respect of the Work (Section 10.1), and no permission terminates under it (Section
 > 10.4). It does stop short in places, and says where: names and trademarks (Section 11.1), false
 > statements of authorship or endorsement (Sections 11.3 and 12.5), and patent claims outside Section
-> 8. It also disclaims warranty and limits liability (Sections 13 and 14). Whether that answers her is for her to say.
+> 8. It also disclaims warranty and limits liability (Sections 13 and 14). Whether that answers them is for them to say.
 >
 > If the Committee would rather read only the licence, the text allows it. Section 2.4 makes Sections 3
 > to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
@@ -327,7 +327,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > object form in its own terms as conflicting with OSD 2 (`license-review`, 2026-12-17) — one member's
 > reading, which Richard Fontana disputed the same day and Pamela Chestek the next (*"I've never
 > understood the OSD to require an assurance of the availability of source code expressly in the
-> license."*), with no outcome in the messages we hold (to 2026-12-19). The definition he faulted
+> license."*), with no outcome in the messages we hold (to 2026-12-19). The definition they faulted
 > follows, almost word for word, Apache-2.0's definition of "Work" (*"the work of authorship,
 > whether in Source or Object form, made available under the License"*), as a participant noted
 > on 2026-12-19; an approved licence that carries a wording does not show that a new one with it
@@ -337,13 +337,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > and does not ask for source. The same member
 > [commented on parts of that text (two definitions and Sections 2 and 5, not Section 4)](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt)
 > in January 2020 without raising this, and the Board approved it the next month. Silence is not agreement,
-> though none of the 27 messages of that review raises the point, and he may class Mulan with the BSD licences, which he
-> sets aside because they speak of redistribution and not of the licensed work itself; it would then answer
+> though none of the 27 messages of that review raises the point, and they may class Mulan with the BSD licences, which they
+> set aside because they speak of redistribution and not of the licensed work itself; it would then answer
 > for Section 4.2 and not for the definition in Section 1.3. Mulan has no counterpart to Section 10.2 either
 > (against #355 (viii)). Later in 2020 the same member
 > faulted a dedication from the other side, for not discussing source code. Pamela Chestek's own analogy also cuts
 > against ACD for a downstream binary: Section 10.2 (*"You need not … make source available"*) is close
-> to the express exclusion that, on her analogy, defeats the inference that source is available
+> to the express exclusion that, on their analogy, defeats the inference that source is available
 > (against #355 (vi)).
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
@@ -646,7 +646,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > signature, wrote of model output that it is
 > [*"not worth including Output at all in the license"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L198),
 > because mentioning it (there, in a limitation of liability) can suggest that a right was withheld;
-> she added that she
+> they added that they
 > [*"wouldn't reject the"*](rounds/2026-08-28-license-review-mccoy-review-cycle-observed.txt#L203)
 > licence for that. In the messages counted for this dossier, the seven licences in which deciders
 > called a clause unnecessary in 2025 and 2026 are not on the approved list. That is not shown to be

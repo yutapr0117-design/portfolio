@@ -305,7 +305,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > Oberlandesgericht dismissed the appeal in the *Kneschke v. LAION* line of
 > cases (Az. 5 U 104/24). According to the court's own press release, the
 > reservation had been placed not by the photographer but by the picture agency
-> he used, and the court held that such a reservation *"auch ihm als
+> they used, and the court held that such a reservation *"auch ihm als
 > Rechtsinhaber zugerechnet werden"* must — it is attributed to the rightsholder.
 > It then held that the reservation nonetheless failed because it did not have
 > *"die gesetzlich vorgesehene Form (Maschinenlesbarkeit)"*, the form the statute
@@ -385,8 +385,8 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > Reviewing another licence, Pamela Chestek warned that [*"the vocabulary for AI is fluid and"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L82-L83) *"constantly changing"*, and asked whether what is called an agent today might come to look like a model. ACD-1.4 uses the list *"model, parameter set, weight, embedding, output, or other data"* in three places (§1.7, §6.4, §8.4), so the warning reaches it. Three things limit the harm.
 >
-> 1. **A word that proves too narrow puts no duty on anyone.** She was reading a definition that decided what a licensor could control ([*"the attempt to"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L25-L26) *"control Output at all is not justified"*). In ACD-1.4 the list only says how far a permission or a promise goes, and §10.1 imposes no condition on You in respect of the Work, other than in Your capacity as a Dedicator.
-> 2. **The copyright licence does not depend on the list.** §4.1 licenses *"all Covered Rights in the Work for any purpose whatsoever"*. In the same thread she called [*"tying a license scope to the exclusive"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L33-L35) *"rights of authors"* the sounder approach, as against defining it by the type or purpose of a change.
+> 1. **A word that proves too narrow puts no duty on anyone.** They were reading a definition that decided what a licensor could control ([*"the attempt to"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L25-L26) *"control Output at all is not justified"*). In ACD-1.4 the list only says how far a permission or a promise goes, and §10.1 imposes no condition on You in respect of the Work, other than in Your capacity as a Dedicator.
+> 2. **The copyright licence does not depend on the list.** §4.1 licenses *"all Covered Rights in the Work for any purpose whatsoever"*. In the same thread they called [*"tying a license scope to the exclusive"*](rounds/2025-05-to-12-license-review-modelgo-outputs-and-vocabulary-observed.txt#L33-L35) *"rights of authors"* the sounder approach, as against defining it by the type or purpose of a change.
 > 3. **The list ends in general words.** ACD-1.0 to 1.3 stopped at *output*. ACD-1.4 adds *other data*, so an adapter, a quantised checkpoint or a vector index is covered whatever it comes to be called, if it results from processing the Work. (§8.4 asks one thing more: the infringing feature must result, in whole or in part, from the content of the Work.)
 >
 > **What stays open.** The patent licence for models and outputs (§8.4) does depend on the list. An agent is usually a model together with code and tools. Generated code can be an *output*; whether it is also *data* is not settled, because §1.3 names *"source code, object code, documentation, data, metadata"* one by one, and a reader may say that code and data are different things in this text. §15.1 prefers the reading that grants more, but only among readings the words allow. The definition of *Result* in ACD-1.5 and ACD-1.6 (Section 1.8) ends in the same words, so it does not settle the point. No lawyer has read this answer.
@@ -412,7 +412,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > **The question has been asked before, of a licence that was then approved.** In January 2016
 > Carlo Piana asked McCoy Smith, who had submitted the licence now called BSD-2-Clause-Patent, why
-> it left retaliation out. He added: [*"This is not an objection"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L126),
+> it left retaliation out. They added: [*"This is not an objection"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L126),
 > and that retaliation [*"is obviously not something that would increase the"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L127-L128)
 > *"compliance with OSD"*. Smith answered that the clause was removed so that the licence would be
 > [*"GPLv2 compatible according to FSF"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L346)'s
@@ -638,10 +638,10 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > **ACD is not alone in this.** Apache-2.0 also calls its copyright licence "perpetual" and
 > "irrevocable", and the same statute applies to it. Lawrence Rosen, signing as OSI's general
-> counsel, answered the point for his own Open Software License on `license-discuss` in 2003:
+> counsel, answered the point for their own Open Software License on `license-discuss` in 2003:
 > the statutory escape [*"shouldn't prevent parties from saying "perpetual" when they honestly, sincerely, presently intend it to be forever."*](rounds/2003-08-license-discuss-osl-perpetual-and-section-203-observed.txt#L33-L34)
-> *Converse, at the same weight:* he was defending his own drafting, not giving an OSI decision;
-> the correspondent he answered thought the bare word would mislead lay readers, and that
+> *Converse, at the same weight:* they were defending their own drafting, not giving an OSI decision;
+> the correspondent they answered thought the bare word would mislead lay readers, and that
 > objection reaches the "irrevocable, perpetual" of ACD-1.4 §4.1 too.
 >
 > **Versions.** ACD-1.0 to 1.3 said "terminates for any reason" and "not terminable by the
@@ -832,7 +832,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > 10.3 lets the Dedicator ask for one, and Section 11.2 preserves the right to
 > state truthfully where the Work came from.
 >
-> Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. He offers it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
+> Landley's description — that a patent grant with no attribution is close to abandoning the patent as against anyone practising the Work — is, as to effect, accurate for the claims and acts that §§8.1 and 8.4 reach, and it is the intended effect. ACD-1.4 §8.3 limits coverage to the acts those sections describe; the same patent can contain a claim, or cover an act, outside those grants, so the comparison to abandonment holds only within that boundary. They offer it as a reason not to want the combination; that is a judgement I do not ask anyone to share.
 
 **Q. 特許を許すには、まずプロジェクトへ差分を提出する必要があるのではないか。寄与者と Dedicator は別なのか。**
 
