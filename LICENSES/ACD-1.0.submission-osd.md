@@ -332,16 +332,18 @@ criteria ask for.
 |---|---|---|---|
 | **E89** §8.1, *"as made available by the Dedicator"* | The patent licence covers only a copy that came from the Dedicator | **OSD 7** | **Yes, if it were right.** See below |
 | **E95** §8.1 with §2.6 | A contributor's patent that is infringed only when the patch is combined with the project is not licensed | OSD 7 | No. The gap is the same for every recipient, and no criterion names patents |
-| **E106** §8.1 | A patent whose application was assigned away before grant, or the right that arises before grant, is not reached | OSD 7 | No, for the same reason. The Dedicator can license only what it holds |
+| **E106** §8.1 | A patent whose application was assigned away before grant, or the right that arises before grant, is not reached. The first follows from the words, since the Dedicator never owns that patent; only the second has two readings | OSD 7 | No, for the same reason. The Dedicator can license only what it holds |
 | **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
 | **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No. The Dedicator's promise in §5.1 not to call a permitted use of the Work wrongful is left. A later buyer of the design alone may not be bound by it; that matters for icons and product drawings, and hardly for source code |
+| **E114** §1.9 with §2.6 | A patch that a machine wrote, with no human author, is not a *"work of authorship"*, so submitting it applies nothing and the submitter's own patent licence (§§8.1 and 8.4) is not given | OSD 7 | No, for the same reason as E95. The gap is the same for every recipient. ACD-1.4 names machine authorship in its preamble, so a reader may expect more of it |
 | **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
 | **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
 | **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
-| **E107** §3.2 | A society to which the author had entrusted the right may still ask for payment | OSD 1 | No. The Dedication asks for no fee. The recipient's position can still be worse, as 3b-ii says |
+| **E107** §3.2 | A society to which the author had entrusted the right may still ask for payment. This is a point the text leaves undecided, not one that has two readings: §3.2 cannot surrender what the author no longer holds | OSD 1 | No. The Dedication asks for no fee. The recipient's position can still be worse, as 3b-ii says |
 | **E96** §3.2 | None is worse for a recipient. The doubt is whether the Dedicator keeps claims for the past | OSD 1 | No |
 | **E92** §1.2 | A performer's moral rights are not waived | OSD 3 | No. The text asks for nothing, and many approved licences do not mention moral rights |
-| **E90** §16.2, **E93** §1.4, **E108** §1.4, **E114** §1.9 | Some material, or some person's rights, turn out not to be under the Dedication | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii). The recipient may not know which |
+| **E90** §16.2, **E108** §1.4 | Some material, or some person's rights, turn out not to be under the Dedication | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii). The recipient may not know which |
+| **E93** §1.4 | A person who publishes material in which no right subsists is a Dedicator to no extent, so the promise in §5.2(b) binds nobody and the disclaimers of §§13 and 14 protect nobody | None directly | No. No permission is lost; what is lost is a promise and a disclaimer. *"May hold"* answers most of it, because nobody can be sure that no right subsists anywhere |
 
 **E89, the one that matters.** The phrase was meant to fix *which content* counts: what was in the Work when the
 Dedicator released it. It can also be read to fix *who handed over the copy*. Pamela Chestek read a
@@ -361,8 +363,8 @@ ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-
 
 **What stays against us.**
 
-- In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
-- The list is what we have found. Fifteen rows are not a proof that there is no sixteenth.
+- In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
+- The list is what we have found. Fifteen entries are not a proof that there is no sixteenth.
 - This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
