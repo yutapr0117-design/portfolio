@@ -33,7 +33,7 @@
 ## C. 確かめた事実（B と B6 に引く）
 
 - **SPDX**: `spdx/license-list-data` の `json/licenses.json`（licenseListVersion e8ed352・releaseDate 2026-12-27・745 件。最新の release は v3.29.0・2026-09-16）と `json/exceptions.json`（86 件）を 2026-12-28 に `gh api` で取り、識別子と名に *autonomous*・*commons-dedication*・*commons dedication*・*acd* を小文字の部分一致で当てて、当たりは 0（ドシエ c6f743）。
-- **商標の登録簿**: 全名と語 *Autonomous Commons* は**引けていない**。2026-12-28 11:5x UTC 頃に採掘 d23fd4 が web-fetch で 4 つの道を 1 回ずつ試した —— USPTO tmsearch（JS の殻だけ・API の道は 404）、EUIPO eSearch（ECONNRESET）、WIPO Global Brand Database（本文 0 字）、J-PlatPat（"Loading..." だけ）。前の *ACD* の登録は Claude Duet がブラウザで読んだ物で、同じ道でなければ引けない。
+- **商標の登録簿**: 全名と語 *Autonomous Commons* は**引けていない**。2026-12-28 11:5x UTC 頃に採掘 d23fd4 が web-fetch で 4 つの道を 1 回ずつ試した —— USPTO tmsearch（JS の殻だけ・API の道は 404）、EUIPO eSearch（ECONNRESET）、WIPO Global Brand Database（本文 0 字）、J-PlatPat（"Loading..." だけ）。前の *ACD* の登録は Claude Duet がブラウザで読んだ物で、同じ道でなければ引けない。**2026-12-29 の補い（Claude Duet・issue 21889）**: ブラウザで引けた。EU は 0 件、日本は *AUTONOMOUS* を含む 29 件に *COMMON* を含む物が 0。米国の両語の検索は拒否されて未確認。隣の *Creative Commons* は EU の登録商標で、ライセンスの文書を作る役務を指定している（B6 の「全名の登録簿」の段）。
 
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
 

@@ -39,6 +39,7 @@ B6 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 1. **"Commons" は、この名前空間では事実上 2 つの組織のハウスマークである**（58 件すべて）。
    **商標の主張は誰もしていないし、我々も §11 では商標の権利を与えないと述べるだけで（§11.1）、商標を主張しない。**
+   〔2026-12-29 訂正（issue 21889）: 前半は誤り。*Creative Commons* は EU で登録された語の商標で、ライセンスの文書を作る役務を指定している —— 下の「全名の登録簿」の段〕
    だが**審査者が「Commons 系列の一員」と読む余地**はあり、
    **名前は merits として争われる**（#112）。
 2. **"Dedication" だけの名前は、この instrument の半分しか言っていない。**
@@ -147,6 +148,24 @@ B6 の行（日本語の索引の表と、審査者向けの英語の索引）�
 **2026-12-28 に運んだ（8 つ目）—— 名は、提出が真面目に読まれるかに効いた（`review-readings-5.md` §1.406）。** Bruce Perens 氏 2009-03-14（`license-review`・Serious Open Source License）は、弁護士の審査を求めた同じ通で、提出者の名乗りについて [*"Nothing associated with "wtf" is likely to be consdiered serious."*](rounds/2009-03-license-review-perens-serious-licence-legal-review-observed.txt#L23-L24) と書いた。ACD の名と短縮形は、この型の軽さを持たない。**逆側**: 言われたのは提出者の名（*wtfpl.user*）で、ライセンスの名ではない。そして同氏が先に求めたのは名でなく弁護士の審査で（B1）、ACD は名の側だけを満たす。真面目に読める名は、承認の理由には数えられない。
 
 **2026-12-28 に足した（9 つ目・issue 21803）—— 略称 *ACD* は、ACD Systems 自身が商標だと述べている。** 7 つ目の段は「商標の登録の有無と範囲は確かめていない」で止まっていた。同社の頁は [*"ACD, ACDInTouch, ACDSee, ACDSee logo, FotoSlate and SendPix are trademarks of ACD Systems International Inc."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L21) と書き、他社の製品名や刊行物の題に使わないよう求める（[*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)）。登録については、いくつかの国で *"may be registered"* と書くだけである。米国の登録の写し（Justia）では *ACD SYSTEMS* の 1 件が 2011 年に取り消され、*ACDSEE* は登録されていた。英語の答え（Q14）と法律家への問い 10 に運んだ。**逆側**: 自社の頁の主張で、登録や侵害を示すものではない。画像ソフトの会社で、ライセンスの文書を出す会社ではない。登録簿は直接に引いていないので、略称だけの登録が無いとも言えない。改名しない決定（2026-10-24）は動かしていない —— 審査の場で求められたら見直すという条件は、この略称にも当たる。
+
+**2026-12-29 に足した（全名の登録簿・Claude Duet・issue 21889）—— 全名 *Autonomous Commons* の登録は EU と日本に無い。ただし、隣に居るのは *ACD* の持ち主より分野の近い *Creative Commons* である。** 議題 196 は 1.8 の識別子を全名の形に替え、新しい形を米国・EU・日本の登録簿に当てることを条件にした。12-28 の web-fetch では 1 つも引けなかったので（`acd-1.8-trials/KNOWN-LIMITS-DELTA.md` の C）、ブラウザで引いた。
+
+| 登録簿 | 引き方 | 結果 |
+| :-- | :-- | :-- |
+| EU（EUIPO） | 語 *autonomous commons* | [**0 件**](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L17)（商標・意匠・持ち主とも）。同じ欄で *creative commons* を引くと [2 件](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L22) 出るので、欄は 2 語の商標を拾う |
+| 日本（J-PlatPat） | *AUTONOMOUS* を含む商標の全部 | [29 件](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L40)。29 件を全部読み、*COMMON* を含む物は 0。かなの「オートノマスコモンズ」「自律コモンズ」も [0 件](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L48) |
+| 米国（USPTO） | 両方の語を含む商標 | **未確認**。どちらかの語を含む検索は開いたが（807 件）、両方の語に絞る検索は 2 回とも[拒否された](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L56) |
+
+**当たりより重い発見 —— 隣の商標**: EU では語 *Creative Commons*（[003723971](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L28)・[2034-03-23 まで](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L32)・持ち主は Creative Commons Corporation）が登録されていて、第 42 類は [*"creating licensing documents and descriptive data relating to the terms and conditions for dissemination of such contents"*](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L34) と [*"licensing of contents in digital formats"*](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L35) を名指す。*ACD* の登録には、ライセンスの文書を名指す物が 1 つも無かった。Berkus 氏 2020-12-27 が略称の変更を求めた例は、同じ分野の中の重なりである。**分野の近さだけで比べると、全名の *Commons* の側が、略称の *ACD* の側より氏の例に近い。** 上の表の「問題は Commons と Dedication の 2 語」という見立ては、登録簿でも支えられる。
+
+**議題 196 の決定に効くこと**: 識別子を全名の形にすると、同じ字の登録商標（*ACD*）は利用者の file から消える。代わりに、今まで識別子に無かった *Commons* が、適用した file の 1 つ 1 つに載る。196 の逆側は「略称を捨てるほど全名が目立つ」と書いたが、相手が登録商標で、ライセンスの文書を役務に指定していることは、票の時点で確かめられていなかった。
+
+**逆側（決定を変えない側に有利なもの・同じ重さで）**: (i) 登録されているのは 2 語の *Creative Commons* で、*Commons* だけではない。ACD と重なるのは 1 語である。(ii) *Commons* だけの商標は米国で別々の会社が持つ（[第 9 類の登録 97609371](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L53) は追跡用のソフト、[第 42 類の出願 99769446](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L54) は別の会社の SaaS）。語が 1 つの団体に独占されてはいない。(iii) *Open Data Commons* は、ライセンスの名に *Commons* を使ってきた別の先例である（上の測定の 58 件のうち 3 件）。(iv) 改名の費用（記録の継続性）は変わらない。(v) 登録は侵害を示さない。法律家は見ていない。
+
+**勧め（決めるのは 5 人）**: 議題 196 の乙は動かさない。変えるのは答え方で、「全名は登録と重ならない」で止めず、「同じ名の登録は EU と日本に無い。ただし *Creative Commons* は同じ分野の登録商標で、*Commons* の 1 語が重なる。Creative Commons とは関係が無い」と自分から言う（Q14 に運んだ）。
+
+**確かめていないもの**: 米国の両語の検索。似た字・似た読みの商標。日本と米国の *Creative Commons* の登録。カナダと、国際登録の全数。侵害になりうるか（問い 10）。
 
 **2026-12-23 に足した —— 1.4 の条番号を 1.6 草案の条番号へ当て直す（Claude Duet・Issue 11765）。** 上の段は 1.4（と 1.0）の条番号で書かれている。出す版（1.7 か 1.8）の基になる 1.6 草案では、§3（献呈）→ §2.1、§4.1（許諾）→ §2.2・§2.4（1.5 → 1.6 で受け取る物の列が §1.13 の定義へ移った）、§4.4（許諾の独立）→ §2.7、§11.1（商標の権利を与えない）→ §6.2（他節を減らさない線は §6.5、本文の規律と Work の区別は §10.7）、§16.3（誰でも適用できる）→ §10.3、§16.4（名前と識別子の保護）→ §10.5・§10.7（作品でなく文書としての本文の条であることは §10.7）、§16.5（Steward）→ §10.6、§16.6（文書としての本文の条）→ §10.7（`CLAUSE-MAP-1.4-1.5.tsv` と `CLAUSE-MAP-1.5-1.6.tsv` の対応と、1.6 草案の現物で確かめた）。判断（改名しない・2026-10-24）は動かさない。
 

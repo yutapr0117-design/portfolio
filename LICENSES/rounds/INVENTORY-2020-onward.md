@@ -761,3 +761,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-28 | 企業の頁・Justia | **観測（ACD Systems International Inc. が「ACD」を自社の商標だと述べる頁と、米国の登録の記録の写し 2 件・WebFetch の逐語の片で、バイト単位の写しではない・商標の登録簿は直接には引いていない）** | `2026-12-28-acd-systems-trademark-notice-snapshot.txt` |
 | 2026-12-28 | USPTO・EUIPO | **観測（米国と EU の商標の登録簿の、語「ACD」の 2 件・登録簿の頁をブラウザで開いて読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-28-us-eu-trademark-registers-acd-snapshot.txt` |
 | 2026-12-28 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（後の版や終了があっても既に持つ物の許しが残る条 —— 15 本に在り、14 本は公表か受け取った物に限る（版 9・終了 5）・限りの無いのは CAL-1.0 の撤回の 1 本のスクリプトの数え・15 本の行を byte のまま・議題 198 の §7.1 の前例）** | `2026-12-28-approved-licences-no-narrowing-limited-to-copies-spdx-snapshot.txt` |
+| 2026-12-28 | 商標の登録簿 | **観測（EU・日本・米国の商標の登録簿を、全名の語 *Autonomous Commons* で引いた結果と、EU の *Creative Commons* の登録・ブラウザで読んだ片で、バイト単位の写しではない）** | `2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt` |
