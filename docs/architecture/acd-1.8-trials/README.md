@@ -12,7 +12,7 @@
 | [`COMPARE-CONTRIBUTION-CLAUSES.md`](COMPARE-CONTRIBUTION-CLAUSES.md) | 票の材料: 寄与の条（1.11・10.4）を残す・縮める・外すの比べ。採った字ではない |
 | [`COMPARE-SUCCESSOR-PATENTS.md`](COMPARE-SUCCESSOR-PATENTS.md) | 献呈した会社が合併したとき、相手の会社の特許をどう書くか —— 4 つの形を比べた票の材料（Claude Duet・#362）。採った字ではない |
 | [`CHANGES-FROM-1.7.md`](CHANGES-FROM-1.7.md) | 1.7 からの変更の一覧（1 件ごとに条・語数・採った議題・材料の作成者）と採決の順 |
-| [`CANDIDATE-5.6-OTHER-COPIES.md`](CANDIDATE-5.6-OTHER-COPIES.md) | 有料の役務の契約が、よそで得た Work まで縛れる読みを 5.6 で閉じる候補（+50 語・反例 4 回・Claude Duet）。採った字ではない |
+| [`CANDIDATE-5.6-OTHER-COPIES.md`](CANDIDATE-5.6-OTHER-COPIES.md) | 有料の役務の契約が、よそで得た Work まで縛れる読みを 5.6 で閉じる候補（+44 語・反例 6 回・Claude Duet）。採った字ではない |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
 | [`SUBMISSION-SWAP-1.8.md`](SUBMISSION-SWAP-1.8.md) | 出す版を 1.4 から 1.8 へ替える日の順序と、同じ PR で替える提出の材料の一覧（ドシエ・議題 199）。いまは使わない |
 
