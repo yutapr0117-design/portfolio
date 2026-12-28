@@ -167,7 +167,7 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 
 *Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
 
-**It can state one, and Section 5.3 says who may rely on it. Whether a court holds the Dedicator to it depends on the country.
+**It can state one, and Section 5.3, and for Moral Rights Section 12.2 itself, say who may rely on them. Whether a court holds the Dedicator to it depends on the country.
 For copyright and patents a recipient also has the licences, which are not promises. For four things in the table below, the promise is all there is.**
 
 Russ Nelson, who then chaired OSI's license approval committee, doubted such promises on 2008-02-08, in a discussion of a court ruling about another licence:
@@ -183,7 +183,7 @@ of the Dedication (§2.3). The doubt still reaches it, because the two have neve
 | Not to exercise Moral Rights (§12.2) | The waiver (§12.1) and the consent (§12.2), as far as each country allows them |
 | Not to call the Dedication revocable for want of consideration or formality (§2.5) | **No other clause answers that argument.** §2.2 says "irrevocably", which states the Dedicator's position and does not override the law |
 | Not to bring any other claim that treats a permitted use as wrongful (§5.1, second sentence) | **Nothing else in the text** |
-| Not to impose further obligations by contract, terms of service or registration (§5.2(b)) | The licence stays whole (§4.6), and §2.2 permits no such term. But a recipient who signed one **has only this promise** to answer a claim under it |
+| Not to impose further obligations by contract, terms of service or registration (§5.2(b)) | The licence stays whole (§§2.2, 2.4). But a recipient who signed one **has only this promise** to answer a claim under it |
 | Not to assert the Dedicator's own rights of privacy, publicity or personality (§5.2(d)) | **Nothing else**: §11.4 grants no permission under those rights |
 
 The promise about technological measures (§5.2(a)) stands between the two groups: Section 5.2 also authorises circumvention, to the fullest extent the law permits.
