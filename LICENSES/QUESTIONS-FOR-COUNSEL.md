@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-24
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -887,6 +887,8 @@ non-lawyer, and that clash was in the same field; whether a mark held by a compa
 source licensing matters is what we cannot judge.
 
 **An answer would change** whether the identifier should change before the version to be submitted is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it before the version is fixed costs only the draft and the dossier. ACD-1.4, the current submission target, is already frozen, so for 1.4 a change would mean a separately identified successor; the version submitted can still change only through `ACD-1.5-GATE.md`. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
+
+*(Added 2026-12-28, issue 21809.)* **What the registers say.** We have now opened two register entries. In the United States the word mark *ACD* is registered to ACD Systems International Inc. (registration 2929945, live, renewed on 2025-07-22) for image and document software, program libraries and related services. In the European Union the word mark *ACD* is registered to another company, aerodyn consulting Singapore pte ltd (016669947, to 2027-05-03), for wind power, including software for wind power installations ([passages](rounds/2026-12-28-us-eu-trademark-registers-acd-snapshot.txt#L17-L49)). Neither list names a licence or a legal text. So the question is narrower than the one above: is putting *ACD-1.4*, or *LicenseRef-ACD-1.4*, in the notice of a software file, as Section 16.1 asks, a use that the owner of either registration could object to, and does the risk fall on the adopter as well as on the Steward? We have not read the Canadian or Japanese registers.
 
 ---
 

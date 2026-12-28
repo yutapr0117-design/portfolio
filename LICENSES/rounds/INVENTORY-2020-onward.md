@@ -756,3 +756,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | opensource.org・SPDX | **観測（OSD 5 の注釈の輸出規制の 2 文と、承認済みの CDDL-1.0 第 9 条・RPSL-1.0 第 12.7 条の輸出の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt` |
 | 2026-12-27 | 日本法・EU の指令 | **観測（録音・録画・複製の定義と、放送の許しに録音・録画が含まれないと定める条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-jp-chosakukenho-2-63-4-91-98-103-eu-fixation-reproduction-snapshot.txt` |
 | 2026-12-27 | 米国の判決 | **観測（米国第 9 巡回区の判決 Doe v. GitHub・2026-09-16・17 U.S.C. §1202(b) の output の理論と、判断されなかった学習の段の理論・WebFetch の逐語の片で、バイト単位の写しではない・EFF の頁の写しから）** | `2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt` |
+| 2026-12-28 | USPTO・EUIPO | **観測（米国と EU の商標の登録簿の、語「ACD」の 2 件・登録簿の頁をブラウザで開いて読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-28-us-eu-trademark-registers-acd-snapshot.txt` |
