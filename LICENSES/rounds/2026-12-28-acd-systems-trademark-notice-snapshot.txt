@@ -1,0 +1,29 @@
+Source: https://www.acdsee.com/legal-notices
+        https://trademarks.justia.com/763/85/acd-systems-76385853.html
+        https://trademarks.justia.com/885/08/acdsee-88508404.html
+Law: ACD Systems International Inc., legal notices (trademarks), and two US trademark records as copied by Justia. Not a statute
+Articles: ACDSee legal notices, trademark section, US register, ACD SYSTEMS (Justia copy), US register, ACDSEE (Justia copy) (3 sections below; 9 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-28 04:28:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f141180fbdf88d226cd86603b86d98e26fa2c2d4a00438afe8618c08a7b69497 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 11.1, 16.1, 16.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== ACDSee legal notices, trademark section =====
+"ACD trademarks identify our products, and let the public know the source of those products."
+"In addition, you may not use ACD trademarks, whether design or word marks, in the following ways:"
+"In a non-ACD product name or publication title."
+"In, as, or as part of your own trademarks."
+"In a manner likely to cause confusion."
+"ACD, ACDInTouch, ACDSee, ACDSee logo, FotoSlate and SendPix are trademarks of ACD Systems International Inc."
+"and may be registered in Canada, the United States, European Union, Japan or certain other jurisdictions."
+(Note) Seven of the segments the tool returned as quotes over three fetches of the same page; the list has more items than the three kept here. The tool gave the page's last modification as 2026-12-18T22:03:31+00:00.
+===== US register, ACD SYSTEMS (Justia copy) =====
+"710 - Cancelled - Section 8"
+(Note) Serial 76385853, registration 2883562; the page gives the status date 2011-04-15. The tool reported a stored copy without a retrieval time. The Justia list of nine marks under ACD Systems International Inc. (owner page 2483807) has ACDSEE, ACDONE and others and no mark that is "ACD" alone; a second owner page could not be fetched, and no trade mark register was searched directly.
+===== US register, ACDSEE (Justia copy) =====
+"700 - Registered"
+(Note) Serial 88508404, registration 5972302; the page gives the status date 2020-01-28. Computer software for video and digital images.
