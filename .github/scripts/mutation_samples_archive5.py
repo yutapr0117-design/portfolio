@@ -844,7 +844,7 @@ MUTATIONS_ARCHIVE5 = [
 },
     {
     "name": "Check 494: 表の行の間に空行が入る —— GitHub は残りの行を段落として描き、文字列を読む Check は緑のまま",
-    "file": ROOT / "LICENSES" / "ACD-1.0.against.md",
+    "file": ROOT / "LICENSES" / "ACD-1.0.against-3.md",  # 2026-12-28 に #15–#81 が 3 冊目へ移った
     "find": "\n| 20 | **§16.3 invites anyone",
     "replace": "\n\n| 20 | **§16.3 invites anyone",
     "check": CHECK,

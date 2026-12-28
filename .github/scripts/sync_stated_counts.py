@@ -265,6 +265,7 @@ def asof_selftest() -> int:
                      "AS-OF.md": "候補 9 本のうち 9 本を読んだ。0 本は読んでいない\n",
                      "ACD-1.0.against.md": "grown from 1 entries to **9**\n| 1 | first adverse entry |\n",
                      "ACD-1.0.against-2.md": "| 2 | second adverse entry |\n",
+                     "ACD-1.0.against-3.md": "| 3 | third adverse entry |\n",  # 2026-12-28 に 3 冊目
                      "ACD-1.0.errata.md": "| E1 | §1.1 | first open defect |\n",
                      "ACD-1.0.errata-2.md": "| E2 | §1.2 | second open defect |\n",
                      "other-count.md": "9\n"}
@@ -306,7 +307,7 @@ def asof_selftest() -> int:
             if valid:
                 read = {"one-unread": 1, "none-read": 0, "all-read": 2}[case]
                 expected = {**before, "AS-OF.md": f"候補 2 本のうち {read} 本を読んだ。{2-read} 本は読んでいない\n".encode(),
-                            "ACD-1.0.against.md": files["ACD-1.0.against.md"].replace("**9**", "**2**").encode(),
+                            "ACD-1.0.against.md": files["ACD-1.0.against.md"].replace("**9**", "**3**").encode(),
                             "other-count.md": b"2\n"}
                 passed = code == 0 and after == expected
             else:

@@ -63,6 +63,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | **疑問から引く索引（審査者向け・英語）** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) |
 | **不利な事実の網羅（先に読ませる用・英語）** | [`ACD-1.0.against.md`](ACD-1.0.against.md) |
 | **不利な事実の網羅の続き（#223 から・新しい行はここの末尾へ・英語）** | [`ACD-1.0.against-2.md`](ACD-1.0.against-2.md) —— 2026-11-15 にバイトの予算（Check 495）で分けた。番号・状態の記法・総括は 1 冊目と共通 |
+| **不利な事実の網羅の 3 冊目（#15〜#81 と、それを足した 10 節・行は足さない・英語）** | [`ACD-1.0.against-3.md`](ACD-1.0.against-3.md) —— 2026-12-28 に 1 冊目の advisory（バイトの予算）で、動かない 10 節を字を変えずに移した。番号は動かしていないので file の順と一致しない |
 | **license-review へ出す日の材料（要件ごとの事実と根拠・文面ではない）** | [`SUBMISSION-MATERIALS.md`](SUBMISSION-MATERIALS.md) —— オーナーが自分の言葉で書くための材料。出す版（1.4 以降）向け |
 | **その分冊: 先に自分から名指すと良い反論の表** | [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) —— 親の §2 の表（2026-11-29 に byte の予算で分けた）。どの 5 行を先に名指すかは親の §2 |
 | **その分冊: 承認済みに無い仕掛けと、本文が述べる理由** | [`SUBMISSION-MATERIALS-DEVICES.md`](SUBMISSION-MATERIALS-DEVICES.md) —— 親の §1c の最後の小節（Phipps 氏の *novel devices* への備え・2026-12-03 に byte の予算で分けた）。OSD 10 条と基準 8 条の表は [`SUBMISSION-MATERIALS-CASE.md`](SUBMISSION-MATERIALS-CASE.md) の §1c |
