@@ -11,8 +11,9 @@
 | 2 | 7.5・7.2(b) | 7.5 の列を "a claim that Section 2.5(b) reaches, a right to enforce one" に（"a Patent Claim" と "a claim of a patent" を消す）・時の句を "when it is transferred or dealt with" に／7.2(b) の条件を "if that licensee or secured party is or becomes entitled to enforce it or recover for its infringement against others" に 1 つにまとめる | −13 | 議題 192（5/0/0） | 作成: OpenAI Codex の zip 1228r と 1228s（72013）。組み・反例 3 回: Claude |
 | 3 | 6.1・2.2 | 6.1 の "exhaustion of rights" を "exhaustion" に（文の順序と nevertheless は 1.7 のまま）／2.2 末文の "the licence in Section 2.2 reaches only what" を "Section 2.2 reaches only what" に（5.4(a)・5.6 と同じ形） | −5 | 議題 194（5/0/0・統合の反対で 6.1 の順序を変える形を退けた改案） | 作成: OpenAI Codex の TWINFACT17-81029・BRIDGE28-0001。直し・反例 2 回: Claude |
 | 4 | 10.1・10.2・1.11 | 10.1 "names this Dedication by name and version" → "identifies this Dedication and states its version"／10.2 の狭い通知の除外を 2 文に: 素材を wholly 他の条件の下に置く通知と、（要望の形を除き）本献呈を名指して wholly 外と述べる通知だけが、その献呈者が公開（寄与なら提出）の時までに置いたときに外す。10.4 の道も同じ／1.11 "wholly under other terms" | +32 | 議題 197（5/0/0・議題 193 の束 1 を割った 1a・3 版目） | 作成: OpenAI Codex の zip 1228r・TWINFACT17。組み・反例 11 回（束 1 の 1〜8 版・1a の 3 版）: Claude |
+| 5 | 冒頭・10.1・10.5 | 識別子を全名の形に: "Autonomous-Commons-Dedication-1.8" / "LicenseRef-Autonomous-Commons-Dedication-1.8"（全名は変えない・新しい略称は作らない）。例の通知の "(ACD-1.8)" を落とし "dedicated under the same Dedication" に。10.5 の改変版の禁止に "or containing \"Autonomous-Commons-Dedication\"" を足し "in each case" に | +4 | 議題 196 乙（5/0/0・発議 採掘） | 商標の事実: 採掘の B6 の段（PR 21828・§1.613・PR 21835）。字と反例 2 回: Claude（本文 94fccd） |
 
-**いまの語数**: 5,268。
+**いまの語数**: 5,272。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -28,6 +29,13 @@
 割れ（ドシエが LH を立てる）: (a) 古い版の否定「not under ACD-1.6」や版の無い「not under ACD」が 1.8 を identifies するか（議題 196 で識別子を全名の形にすると、ACD は本文の名でなくなり、さらに弱まる＝受け手に有利の向き）。素材を特定しない「Some files are not under ACD」は何も外さない（推測・受け手に有利・Berkus 氏 2026-03-15 AI-MIT *"you don't know what copyright applies"* が支える）は (a) の項の 1 文に。(c) 守秘の寄与では 10.2 の時が公開の時へずれ、10.4 の statement は提出の時のまま。(d) 4.4 には however phrased があり 10.2 の例外（request, preference or expectation）には無いので、宣言文の形の要望「This file is not to be used for X」が 4.4 では要求、10.2 では範囲の言明と割れうる。読み手の勧めた "other than by anything Section 4.4 describes"（−1）は、4.4 を指すと however phrased を引き込み平叙の全部否定まで「要望にすぎない」と争う足場になる（1 回目の読み手が "other than as Section 4.4 describes" で示した向き）ので退けた。(e) puts の道は通知全体で判じ、states の道は述べた部分ごとに判じる —— 「This file is under MIT instead of ACD-1.8; please cite us」は puts の道を失いファイルは献呈に残る（MIT のつもりだった献呈者の側の費用・1.7 から在る）。
 戻す道（統合の条件 3）: 1.8 の門の読みでこの条に HIGH が出たら、最初の候補は 1a を 1.7 の字へ戻すこと（bundle1a_v3.py の E を逆に当てる）。
 逆側: +32 語は議題 192・194 の −18 を上回る（審査者の「長い」の向き・Perens 2019 CAL）。1 文目は関係節が長い。9 回以上の反例で毎回割れが出た条で、門の前の読みでまた出うる。10.2 の Reservation の 2 文の割れ（1b の側）は 1.8 の開示にそのまま残る —— 1a で「10.2 を閉じた」と外へ書かない（ドシエ）。
+
+**5（議題 196 乙）**: 略称 "ACD" は米国・EU・日本で他社の登録商標と同じ字（B6・法律家は見ていない・登録は侵害を示さない）。登録されているのは略称で全名ではないので、当たる物だけを外す。本文に残る ACD は 10.5 の "ACD-" の 1 か所（旧い識別子を名乗る改変版を禁じ続けるため）。
+反例 2 回: 1 回目で 10.5 の "followed by a digit" が両方に掛かり "Autonomous-Commons-Dedication-NC" の識別子が名乗れた → 2 回目で ", or containing" が "either case" を名から外す読みを生んだ → 順を入れ替え "in each case" に。"ACD-NC" が名乗れるのは 1.7 と同じ。SPDX の LicenseRef の字の規則（英数字・"."・"-"）に合う。SPDX の道具では一覧に無い識別子として扱われるのは "ACD-1.8" でも同じ。混在した木（ACD-1.6 の素材）は 1.6 のまま・受け手は失わない。大文字小文字の揺れは 10.2 の末文で一致、空白の全名は名の道で入る。
+受け手が失う物（名を替えた費用・開示と B6 に）: 旧い習慣で「SPDX-License-Identifier: ACD-1.8」「LicenseRef-ACD-1.8」とだけ書いた通知は 1.8 を適用しない（名の道にも識別子の道にも乗らない）→ その素材の許諾・特許・8 の免責を失う。割れ: CONTRIBUTING に「ACD-1.8 で献じる」と書けば寄与は 1.11 で 1.8 に入りうるのに、同じ字の本体の通知は 10.1 で外れる（推測・採掘の条件で B6 にも 1 行）。"ACD-1.8" の救いを本文に足すのは略称を認めることになり合議に反するので足さない。
+草案の外: 冒頭の見出しを全名の形にした（効力なし・写されやすいため）。行き先のパス LICENSES/ACD-1.8-DRAFT.txt は repo の file の名の慣行なので変えない（逆側: 写される）。例の通知の "Full text:" と SPDX の行は、10.1 の例を照らす Check（445e）の形のため折り直しから外して独立の行に保った。
+機械（機械層の条件 (c)）: 識別子系の 8 module を前後で回して警告・誤りは同じ（赤くならない）。ただし今の識別子の Check はどれも trials の草案を読まないので、新しい識別子を照らしてもいない。1.8 を repo に適用する日には _lib_applied_license._TAG と _lib_reuse_annotations が新しい形も読むよう先に直す（機械層が作る）。
+逆側: (i) 識別子が長くなり SPDX の短い識別子の慣行から外れる（語の形の識別子は Community-Spec-1.0 などに在る）。(ii) 出す版が 1.4 の間は審査者が見る識別子は ACD-1.4 のままで、得は 1.8 を出す日からしか生じない。(iii) 版をまたいで同じ献呈が 2 つの識別子の形を持つ。
 
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
@@ -47,3 +55,4 @@
 語で閉じない（開示に残す）: 7.2(b) が買った特許の分だけ縛るか・速さの下限・先の譲渡や担保と後の献呈の優劣（LH-100・LH-104 の型）。
 - 3: "exhaustion of rights" を逐語で引く 5 か所（CHANGES-ACD-1.7.txt の 1.7-42・CHANGES-ACD-1.7-FROM-1.0.txt の 44・known-limits 34・ACD-1.7-UNIQUE-READING.md 78 行・ACD-1.7-FIRST-CLARITY-TRIAL.md 354 行の T493）、known-limits 26 の "when it first reaches the right" の言い換え。
 - 4: 1.7 の known-limits の狭い通知の項と UNIQUE-READING の 10.2 の行、CHANGES-ACD-1.7.txt の 10.2 の項の言い換え、10.1 の "by name and version" を引く所。
+- 5: 1.8 の識別子を引く所すべて（FROZEN・SUBMISSION-TARGET・REUSE の注釈・適用の通知・SPDX の行・README と入口の版の名）。適用の通知を照らす道具は機械層が先に両方の形を読むよう直す。
