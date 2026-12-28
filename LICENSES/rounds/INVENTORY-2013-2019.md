@@ -119,6 +119,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2019-08 | `license-review` | **観測（CAL Beta 2 の審査・Phipps 氏 2019-08-23・moderator の量と長さの目安 —— 1 日に 2〜3 通を超えるのは例外）** | `2019-08-license-review-cal-beta2-phipps-moderator-volume-guideline-observed.txt` |
 | 2019-08 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・Smith 氏が本文に drafting/ambiguity issues があると書いた）** | `2019-08-license-review-openldap-legacy-smith-drafting-ambiguity-observed.txt` |
 | 2019-08 | `license-review` | **観測（2019-08・Perens 氏・使われていない CPAL 1.0 の退役を steward でない者が求めた・2 通）** | `2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt` |
+| 2019-08 | `license-discuss` | **観測（license-discuss 2019-08 から 1 通・提出者の自発の改名）** | `2019-08-license-discuss-libre-source-acronym-clash-rename-observed.txt` |
 | 2019-09 | `license-review` | **観測（OpenLDAP 2.8 のレガシー承認から 1 通・理事会が全会一致で承認した）** | `2019-09-license-review-openldap-legacy-chestek-approved-unanimous-observed.txt` |
 | 2019-10 | `license-review` | **観測（2019-10・Perens 氏・ESA-PL Weak・提出者は法律家へ戻して直すことを渋った・害は提出者の側に多い）** | `2019-10-license-review-esa-pl-weak-perens-submitter-loath-to-fix-observed.txt` |
 | 2019-05 | `license-discuss` | **観測（"Government licenses" から 4 通・著作権の無い部分には既存のライセンスが及ばないだけで足りる、パブリックドメインを契約で縛るのは奇妙）** | `2019-05-license-discuss-government-works-uncopyrightable-parts-observed.txt` |

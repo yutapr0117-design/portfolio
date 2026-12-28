@@ -23,6 +23,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2009-01 / 2012-02 | `license-review` | **観測（CC0 の審査の手続きの枝と TGPPL の枝から 4 通）** | `2009-to-2012-license-review-cc0-process-and-tgppl-branches-observed.txt` |
 | 2005-03 | `license-discuss` | **観測（委員長が 3 つの基準を提案したスレッドから 11 通）** | `2005-03-license-discuss-three-proposed-osd-terms-observed.txt` |
 | 2005-03 | `license-discuss` | **観測（Behlendorf 氏 2005-03-09・1 通・ライセンスの名に個人・会社の名を入れない規則の案）** | `2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt` |
+| 2005-03 | `license-discuss` | **観測（license-discuss 2005-03 から 2 通・規則案と反対）** | `2005-03-license-discuss-osd-rule-no-trademarked-names-behlendorf-tai-observed.txt` |
 | 2007-07〜08 | `license-discuss` | **観測（2007 年 7 月の委員会報告と、承認の手続きをめぐる枝から 6 通）** | `2007-07-to-08-license-discuss-committee-report-and-approval-process-observed.txt` |
 | 2009-09〜11 | `license-review` | **観測（2009 年 9 月の委員会報告と Falcon の審査から 6 通）** | `2009-09-to-11-license-review-committee-report-and-falcon-observed.txt` |
 | 2009-11 | `license-review` | **観測（Piana 氏・起草の質と OSD 適合を分ける・1 通）** | `2009-11-license-review-piana-blackbox-drafting-vs-osd-observed.txt` |
