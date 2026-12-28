@@ -265,9 +265,49 @@ who holds to Chestek's sentence may say that the third and fourth rows fail it. 
 the message quoted above, Chestek wrote that OSI will accept a grant limited to the claims that a contribution necessarily infringes,
 [*"(alone or in combination with the preexisting software)"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90).
 That accepts a limit on combinations, though not one in ACD's words. MGB's drafter had also said that the gap was
-intended. For the claims that ACD-1.4 reaches, §8.3 says the opposite.
+intended. For the claims that ACD-1.4 reaches, §8.3 says the opposite. The next part says, case by case, which gaps in ACD-1.4 were meant.
 
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Chestek 氏の文への日本語の答えは [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) の「どの侵害の理論でも」の行に在る。ここは、そこに無かった Smith 氏の 2025-02-10 の文（均等論の留保と OSD 7）を足し、審査者が読める英語の表にした。**逆側**: 均等の行を「許諾される」と読むのは、*infringe* が均等による侵害を含むという前提に立つ。間接侵害の開いた点は [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) 問 2 (h4) に在る。
+
+### Where the patent licence can be read narrowly, which reading do you mean? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words, and here above all, because the question is what the person who submits the licence means. No lawyer has checked it.*
+
+**In five of the eight cases below, the reading that gives You more is the one our records say was meant. In three it is not:
+the narrower result was chosen, in a later text or in ACD-1.4 itself. Anyone who presents ACD-1.4 should say both, and should not say that no patent right is held back.**
+
+Reviewers have weighed the answer to this question, not only the text. About MGB 1.0, whose submitter said that some patent claims were
+meant to stay outside, McCoy Smith (who chairs the License Committee now) wrote in February 2025 that
+[*"the intent should play into approval even if the text itself doesn't effectuate the intent"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L43-L44).
+Pamela Chestek (chair until March 2025, writing in a personal capacity) told the same submitter on 2025-03-13:
+[*"when you insist that your intention is */not /*to grant all rights necessary, I am inclined to take you at your word"*](rounds/2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt#L26-L27),
+and that license-review will not approve a licence that allows a patent claim
+[*"against a user of the licensor's unmodified version of the software under any theory"*](rounds/2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt#L19-L20).
+
+| The case | The words of ACD-1.4 | What the records say was meant | Can someone who uses the Work as published still meet the claim? |
+|---|---|---|---|
+| The copy came from a mirror, not from the Dedicator | §8.1, "as made available by the Dedicator", can be read as a limit on the channel (errata E89) | **Licensed.** The phrase was meant to fix which content counts. The 1.7 draft says "whoever supplied" it (clause 2.4) | Not on the reading meant |
+| The claim is infringed by an equivalent, or by helping others to infringe | §8.1 says "would infringe" and names no theory | **Licensed.** The 1.7 draft says "on any theory" (clause 2.3) | Not on the reading meant |
+| A contributor's claim that only the contribution and the project together infringe, as the project stood when the contribution went in | Open (errata E95) | **Licensed.** The 1.7 draft names it (clause 2.3, last paragraph) | Not on the reading meant |
+| A patent granted later on an application that the Dedicator had already sold | Not reached: the Dedicator never owns that patent (errata E106) | **Licensed.** ACD-1.6 and the 1.7 draft include it (clause 1.7) | **Yes, from the buyer.** The words of ACD-1.4 miss it |
+| A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed.** The 1.7 draft counts both as patents (clause 1.12) | Not on the reading meant |
+| A contributor's claim that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, in the 1.7 draft (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
+| A company absorbs the Dedicator and holds patents of its own | Open (errata E112) | **Kept out, on purpose**, since ACD-1.5: otherwise a merger would bind the other company's whole portfolio (clause 1.3 of the 1.7 draft) | **Yes**, on the reading the later texts chose |
+| The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Kept out, on purpose, in ACD-1.4**: the Dedicator may not have that licence to give, and its contract may require it to enforce. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
+
+**What counts against this answer.** The last two rows are cases where a user of the unmodified Work can meet a claim, and we say that the result was
+chosen. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
+also in a personal capacity, that a licence should not be approved if there is a risk, [*"especially if it is intentional"*](rounds/2025-02-license-review-mgb-phipps-all-rights-necessary-risk-observed.txt#L39-L39), that some
+rights are not delivered. The later texts could also be offered as evidence of how ACD-1.4 was understood.
+
+**What counts for it.** Carlo Piana, who sits on the committee, answered Smith that the committee
+[*"should interpret the license for what it says"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L60-L60), whatever its drafter meant. Piana made one exception, a stated goal against the OSD,
+and counted [*"carving out any rights"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L65-L65) that using the grant in full requires as such a goal; a reviewer may put the last three rows to that exception. A grant that stops at what the grantor may license is a familiar limit: MPL-2.0 grants what a contributor has the right
+to grant (its "Licensable"), and it is approved. In §5.2(c) the Dedicator promises not to argue
+that a permission is narrower than §15.1 requires it to be read, and §15.1 prefers the reading that gives You more. Whether that promise holds a
+company that absorbed the Dedicator depends on §2.8 and on the law.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Smith 氏の文は、Chestek 氏の 2025-02-24 の通が引く形で写しに在る。「意図」の欄は、正誤表の行・1.5 以後の本文・試作の冊（§14.26）に書かれた理由から取った。**意図はオーナーが述べるもので、この表は代わりにならない。** 提出の前に、狭い側の 3 行をこのまま述べてよいかをオーナーが確かめる。**逆側**: この表を公開すること自体が、狭い読みの証拠を増やす（不利な事実 #351）。それでも書くのは、後の版の本文が同じことを既に字で決めていて、黙っていても読めるからである。
 
 ## §9〜§16 は `ACD-1.4.clause-reference-2.md` へ移した（2026-11-30・1 字も変えていない）
 
