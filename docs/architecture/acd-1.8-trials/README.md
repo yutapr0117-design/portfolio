@@ -13,6 +13,7 @@
 | [`ACD-1.8-DRAFT.txt`](ACD-1.8-DRAFT.txt) | 草案。固定した 1.7 の本文（commit 2b46b9f000）から版の字と識別子だけを替えて始めた |
 | [`COMPARE-CONTRIBUTION-CLAUSES.md`](COMPARE-CONTRIBUTION-CLAUSES.md) | 票の材料: 寄与の条（1.11・10.4）を残す・縮める・外すの比べ。採った字ではない |
 | [`COMPARE-SUCCESSOR-PATENTS.md`](COMPARE-SUCCESSOR-PATENTS.md) | 献呈した会社が合併したとき、相手の会社の特許をどう書くか —— 4 つの形を比べた票の材料（Claude Duet・#362）。採った字ではない |
+| [`CANDIDATE-5.2-SPLIT.md`](CANDIDATE-5.2-SPLIT.md) | 5.2 の 94 語の文を割り、許しと放棄の掛かる先を決める候補と反例（Claude Duet・票の前）。採った字ではない |
 | [`CHANGES-FROM-1.7.md`](CHANGES-FROM-1.7.md) | 1.7 からの変更の一覧（1 件ごとに条・語数・採った議題・材料の作成者）と採決の順 |
 | [`CANDIDATE-5.6-OTHER-COPIES.md`](CANDIDATE-5.6-OTHER-COPIES.md) | 有料の役務の契約が、よそで得た Work まで縛れる読みを 5.6 で閉じる候補（+44 語・反例 6 回・Claude Duet）。採った字ではない |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
