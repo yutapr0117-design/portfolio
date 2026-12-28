@@ -576,13 +576,13 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > **Reviewers have raised this clause in other licences for more than twenty years.** In February 2004 the committee's report on
 > the NASA Open Source Agreement 1.1 called the recipient's duty to indemnify the government
 > [*"The only serious concern"*](rounds/2004-license-discuss-committee-reports-observed.txt#L192). In December 2010 the chair, Russ Nelson, recommended sending the CodeIgniter licence
-> back: [*"Indemnity is too broad"*](rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt#L69). In 2015 Richard Fontana wrote about TOPPERS that he would not
-> [*"expect to see something so broad in"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L37) an open source licence. In 2025 Carlo Piana, in his own capacity, was
+> back: [*"Indemnity is too broad"*](rounds/2026-12-24-osi-board-minutes-2010-12-01-snapshot.txt#L69). In 2015 Richard Fontana wrote about TOPPERS that they would not
+> [*"expect to see something so broad in"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L37) an open source licence. In 2025 Carlo Piana, in their own capacity, was
 > [*"very dubious"*](rounds/2025-02-license-review-mgb-piana-osd-or-osaid-scrutiny-observed.txt#L26) about an indemnity in MGB 1.0, and McCoy Smith, speaking personally, wrote that one in the Orivex licence
 > [*"appears to be discriminatory, since it imposes the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L72) duty only on the licensee.
 >
-> **That is not a rule, and its absence here is no ground for approval.** Fontana said in the same message that he
-> [*"can't give you a"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L38) [*"strict OSD-based argument"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L39). In 2002 Bruce Perens, who drafted the OSD, wrote that he would be
+> **That is not a rule, and its absence here is no ground for approval.** Fontana said in the same message that they
+> [*"can't give you a"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L38) [*"strict OSD-based argument"*](rounds/2015-09-license-review-toppers-fontana-indemnity-so-broad-observed.txt#L39). In 2002 Bruce Perens, who drafted the OSD, wrote that they would be
 > [*"uncomfortable with an"*](rounds/2002-03-license-discuss-osd-modification-perens-not-no-use-observed.txt#L90) OSD change that prohibited one. And licences with an indemnity are approved: [NASA-1.3](https://spdx.org/licenses/NASA-1.3.html)
 > has the recipient indemnify the US government (Section 4.B), and Fontana names limited forms in the MPL, Apache-2.0 and the EPL.
 >
