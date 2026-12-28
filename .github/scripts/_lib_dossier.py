@@ -18,7 +18,9 @@ from pathlib import Path
 from _lib_errata_closure import closure_matches
 from _lib_chair_terms import CHAIR_TERMS, chair_term_misses  # noqa: F401 (2026-12-23 に移した・Check 505 が _lib_dossier から引く)
 
-AGAINST_FILES = ("ACD-1.0.against.md", "ACD-1.0.against-2.md")
+# 3 冊目 (2026-12-28・案 A・ドシエ c6f743 と機械層 d39bc1): against.md の 62–266 行の 10 節 (#15–#81) を移した。
+# 番号の範囲は file の順と一致しない (#15–#81 は 3 冊目) —— 番号で引く読み手は全冊の和を読む (against_text)。
+AGAINST_FILES = ("ACD-1.0.against.md", "ACD-1.0.against-2.md", "ACD-1.0.against-3.md")
 
 
 def against_paths(licenses_dir: Path) -> list[Path]:
