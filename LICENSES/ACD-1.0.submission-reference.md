@@ -429,7 +429,7 @@ or use a designation covering future versions or a group of projects, as the
 for every future work. The difference is the need for that designation; Section 8.4 states its
 own scope for Computational Use results. Neither text grants patents beyond its stated limits.
 (iii) **The remaining difference on every row is the condition.**
-ACD-1.0 has none (4.3, 10.1), and that is the whole of the case against these three — not the
+ACD-1.0 has none (4.3, 10.1), and where the patent grants overlap, that is the whole of the case against these three — not the
 patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
 software: UPL-1.0's to *"all copies or substantial portions of the Software"*, BlueOak's to *"a copy of any part of this software"*
 passed on, BSD-2-Clause-Patent's to redistributions in source or binary form. Whoever passes on only a model that contains no such
