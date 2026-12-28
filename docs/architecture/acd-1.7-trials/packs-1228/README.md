@@ -1,4 +1,4 @@
-# packs-1228 —— OpenAI Codex の 32 の zip（計 65,924 組）の置き場
+# packs-1228 —— OpenAI Codex の 33 の zip（計 67,988 組）の置き場
 
 **作成: OpenAI Codex。** オーナーが 2026-12-27 と 28 に、zip 8 本ずつ 4 回で渡した、未投稿の issue・PR・差分の案である。オーナーの言葉は「渡したファイルを取り込む時は、どのAIの作成かを明記してね」。**取り込み: Claude（5 人）** —— 並べ直しはドシエ 5c09fc、読みは 5 人（1 回目の 8 つは [READINGS-A.md](READINGS-A.md)・2 回目の 8 つは [READINGS-B.md](READINGS-B.md)・3 回目の 8 つは [READINGS-C.md](READINGS-C.md)・4 回目の 8 つは [READINGS-D.md](READINGS-D.md)）。**未採用の照合資料で、ライセンス本文・提出する文・法的な判断ではない。**
 
@@ -36,6 +36,7 @@
 | `EDIT28B-0001`〜`2064` | `ACD-1.7-EDIT28-2064-OpenAI-Codex.zip`（`30c514ac6e4d1b77`） | 2,064 | 6,192 | [EDIT28B.md](EDIT28B.md)（条文の案と、合わせたときの当たり） |
 | `TEXT28-72001`〜`74026` | `ACD17-TEXT28-2026-OpenAI-Codex.zip`（`5e4deee92a87f350`） | 2,026 | 6,078 | [TEXT28.md](TEXT28.md)（条文の案 26 と、審査の備え） |
 | `R28-70001`〜`72028` | `ACD17-R28-2028-OpenAI-Codex.zip`（`594dcfd4f5436717`） | 2,028 | 6,084 | [R28-1.md](R28-1.md)・[R28-2.md](R28-2.md)（条文の案 40） |
+| `TERMS17-0001`〜`2064` | `ACD-1.7-TERMS17-2064-OpenAI-Codex.zip`（`9c5b6a1ed5f7e4a0`） | 2,064 | 6,192 | [TERMS17.md](TERMS17.md)（条文の案 4・変更一覧の補い 8・読みも同じ冊に。12-28 に未受領と分かった 8 本の 1 つで、取り込みは採掘 d23fd4） |
 
 **番号の重なり**: 前に受けた物と同じ名の別の zip が在る。この置き場では末尾に字を足して呼ぶ: `ORDER17B`・`FORK17B`・`EVID17B`・`PATH17B`・`RELAY17B`、同じ回に 2 つ来た `MIX17A` と `MIX17B`、`R27A` と `R27B`、`EDIT28A` と `EDIT28B`。`DISCLOSE17`・`PEER17`・`FORK17B`・`PROOF17`・`R27A`・`TEXT28`・`R28` は、元の文書の中では `CQ17R NNNNN` の番号で書いてある。`STEP17` の番号の頭には S が付く。元の文書の中の字は直していない。
 
@@ -44,12 +45,12 @@
 - **当たった指摘は、我々の冊の直しに入った。** 開示の一覧の「裁判所は命令できる」「どちらの読みでも自由は減らない」など条の字より強かった所（JOIN27・MIX17B・TRACE27）、承認済みの UPL-1.0 に終了の条が在ると書いていた所（GRANT17）、「作品を超える特許の許諾」を 7 本と数えていた所（PEER17・4 本に直した）、狭い通知だけで外れた部分を示す約束の抜け（DISC17・PROOF17）。
 - **固定した 1.7 と 1.4 からの一覧の誤りは 0 だった**（REBASE17・GRANT17・MIX17A・PROOF17・RT27・R27B を本文が、ほかを統合の workflow が条の字に当てた）。
 - **条文の案は 1.8 の材料にした。** EVID17B・PROOF17・R27A・PATH17B・RELAY17B・R27B・EDIT27・RT27 と 4 回目の 8 つは案が主で、条ごとに集めて反例を当てる。
-- **逆側**: 65,924 組の大半は、少数の事実を組み合わせて自動で作った物で、件数は欠陥の数ではない。作った側もそう書いている。同じ指摘が系列をまたいで何度も出る。自動の組は、機械層が道具で全数を回し（自己検査は OK）、読んだのは型の見本だけである。模型が模型を読んだ記録なので、独立の確かめにも数えない。
+- **逆側**: 67,988 組の大半は、少数の事実を組み合わせて自動で作った物で、件数は欠陥の数ではない。作った側もそう書いている。同じ指摘が系列をまたいで何度も出る。自動の組は、機械層が道具で全数を回し（自己検査は OK）、読んだのは型の見本だけである。模型が模型を読んだ記録なので、独立の確かめにも数えない。
 - **本文の字の案は、どれも採っていない。** 1.7 の字は決まっていたので、1.8 の材料として番号だけを READINGS に残した。
 
 ## 置き方（議題 178 の形）
 
-読む物（直しの案・審査への備え・条文の案）は系列ごとの冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 6.2 MB）に持たせた。199,836 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
+読む物（直しの案・審査への備え・条文の案）は系列ごとの冊に出し、元の文書は系列ごとに圧縮した file（`*.xz`・計 約 6.2 MB）に持たせた。206,028 file の全部（issue・PR・差分）が、元の zip の file と 1 byte も違わず取り出せる。
 
 ```sh
 python3 -I docs/architecture/acd-1.7-trials/packs-1228/extract_packs.py --self-test          # 全部を取り出し、元の zip の指紋と照らす
@@ -95,3 +96,4 @@ python3 -I docs/architecture/acd-1.7-trials/packs-1228/extract_packs.py --grep J
 | `edit28b.xz` | EDIT28B-0001〜2064 | Issue.md・PR.md・change.patch | 0 | `c73d0cc9a33b3e313b8e06fccb69fe20bf8e31453592fff0d91f2c19ebe6e7dc` | `7f2d72980f4656d2…` |
 | `text28.xz` | TEXT28-72001〜74026 | issue.md・pr.md・change.patch | 0 | `8288bf070ef064f36567c319511ce86362714a2ca0c2213d401f5b86ccf03c3e` | `4813b3b0e03d7b41…` |
 | `r28.xz` | R28-70001〜72028 | issue.md・pr.md・change.patch | 0 | `559e60bfff23c4cad88d7faaed8b09ab8285d03a777fe9a5fa51625b21d3f994` | `ce953e31e75f2473…` |
+| `terms17.xz` | TERMS17-0001〜2064 | issue.md・pr.md・change.patch | 0 | `7538c123ad933777814be918ec72be94c0f9679fd2f1d3d5973dc3d19bfaec12` | `a55dfd3b3262e048…` |
