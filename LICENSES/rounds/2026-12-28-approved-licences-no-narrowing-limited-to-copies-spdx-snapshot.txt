@@ -1,0 +1,149 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z), the same commit
+        as rounds/2026-12-06-approved-licences-burden-made-available-registration-spdx-snapshot.txt.
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-28 by d23fd4, with `gh api` (raw content, ?ref=<commit>): the same 56 files, finished at
+        11:14:52 UTC. Counted on 2026-12-28 by a script over those bytes, before 11:40 UTC (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Agenda 198 (2026-12-28) takes the limit "for any copy of the Work made available" out of
+Section 7.1 of the 1.8 trial draft, so that no later statement narrows what the Dedication gives, whatever copy it is.
+The question here is how the same 56 approved texts word a provision that does a similar job: a later version, or a
+termination, leaves in place what someone already has. Agenda 95 (T245, whether "made available" names who made the
+copy available) is not reopened by this count.
+
+----- begin verbatim: AGPL-3.0-only, line 148 (T) -----
+Termination of your rights under this section does not terminate the licenses of parties who have received copies or rights from you under this License.  If your rights have been terminated and not permanently reinstated, you do not qualify to receive new licenses for the same material under section 10.
+----- end verbatim -----
+
+----- begin verbatim: APSL-2.0, line 56 (V) -----
+7. Versions of the License.  Apple may publish revised and/or new versions of this License from time to time.  Each version will be given a distinguishing version number.  Once Original Code has been published under a particular version of this License, You may continue to use it under the terms of that version. You may also choose to use such Original Code under the terms of any subsequent version of this License published by Apple.  No one other than Apple has the right to modify the terms applicable to Covered Code created under this License.
+----- end verbatim -----
+
+----- begin verbatim: CAL-1.0, lines 243-244 (U) -----
+expire, whichever comes first ("Term"). This License cannot be
+revoked, only terminated for the reasons listed below.
+----- end verbatim -----
+
+----- begin verbatim: CPL-1.0, line 85 (V) -----
+Everyone is permitted to copy and distribute copies of this Agreement, but in order to avoid inconsistency the Agreement is copyrighted and may only be modified in the following manner. The Agreement Steward reserves the right to publish new versions (including revisions) of this Agreement from time to time. No one other than the Agreement Steward has the right to modify this Agreement. IBM is the initial Agreement Steward. IBM may assign the responsibility to serve as the Agreement Steward to a suitable separate entity. Each new version of the Agreement will be given a distinguishing version number. The Program (including Contributions) may always be distributed subject to the version of the Agreement under which it was received. In addition, after a new version of the Agreement is published, Contributor may elect to distribute the Program (including its Contributions) under the new version. Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise. All rights in the Program not expressly granted under this Agreement are reserved.
+----- end verbatim -----
+
+----- begin verbatim: EPL-1.0, line 71 (V) -----
+Everyone is permitted to copy and distribute copies of this Agreement, but in order to avoid inconsistency the Agreement is copyrighted and may only be modified in the following manner. The Agreement Steward reserves the right to publish new versions (including revisions) of this Agreement from time to time. No one other than the Agreement Steward has the right to modify this Agreement. The Eclipse Foundation is the initial Agreement Steward. The Eclipse Foundation may assign the responsibility to serve as the Agreement Steward to a suitable separate entity. Each new version of the Agreement will be given a distinguishing version number. The Program (including Contributions) may always be distributed subject to the version of the Agreement under which it was received. In addition, after a new version of the Agreement is published, Contributor may elect to distribute the Program (including its Contributions) under the new version. Except as expressly stated in Sections 2(a) and 2(b) above, Recipient receives no rights or licenses to the intellectual property of any Contributor under this Agreement, whether expressly, by implication, estoppel or otherwise. All rights in the Program not expressly granted under this Agreement are reserved.
+----- end verbatim -----
+
+----- begin verbatim: EPL-2.0, line 69 (V) -----
+Everyone is permitted to copy and distribute copies of this Agreement, but in order to avoid inconsistency the Agreement is copyrighted and may only be modified in the following manner. The Agreement Steward reserves the right to publish new versions (including revisions) of this Agreement from time to time. No one other than the Agreement Steward has the right to modify this Agreement. The Eclipse Foundation is the initial Agreement Steward. The Eclipse Foundation may assign the responsibility to serve as the Agreement Steward to a suitable separate entity. Each new version of the Agreement will be given a distinguishing version number. The Program (including Contributions) may always be Distributed subject to the version of the Agreement under which it was received. In addition, after a new version of the Agreement is published, Contributor may elect to Distribute the Program (including its Contributions) under the new version.
+----- end verbatim -----
+
+----- begin verbatim: GPL-2.0-only, line 63 (T) -----
+4. You may not copy, modify, sublicense, or distribute the Program except as expressly provided under this License. Any attempt otherwise to copy, modify, sublicense or distribute the Program is void, and will automatically terminate your rights under this License. However, parties who have received copies, or rights, from you under this License will not have their licenses terminated so long as such parties remain in full compliance.
+----- end verbatim -----
+
+----- begin verbatim: GPL-3.0-only, line 150 (T) -----
+Termination of your rights under this section does not terminate the licenses of parties who have received copies or rights from you under this License. If your rights have been terminated and not permanently reinstated, you do not qualify to receive new licenses for the same material under section 10.
+----- end verbatim -----
+
+----- begin verbatim: LGPL-2.1-only, line 123 (T) -----
+8. You may not copy, modify, sublicense, link with, or distribute the Library except as expressly provided under this License. Any attempt otherwise to copy, modify, sublicense, link with, or distribute the Library is void, and will automatically terminate your rights under this License. However, parties who have received copies, or rights, from you under this License will not have their licenses terminated so long as such parties remain in full compliance.
+----- end verbatim -----
+
+----- begin verbatim: LGPL-3.0-only, line 222 (T) -----
+Termination of your rights under this section does not terminate the licenses of parties who have received copies or rights from you under this License. If your rights have been terminated and not permanently reinstated, you do not qualify to receive new licenses for the same material under section 10.
+----- end verbatim -----
+
+----- begin verbatim: MPL-1.1, line 91 (V) -----
+     Once Covered Code has been published under a particular version of the License, You may always continue to use it under the terms of that version. You may also choose to use such Covered Code under the terms of any subsequent version of the License published by Netscape. No one other than Netscape has the right to modify the terms applicable to Covered Code created under this License.
+----- end verbatim -----
+
+----- begin verbatim: PHP-3.01, line 15 (V) -----
+5. The PHP Group may publish revised and/or new versions of the license from time to time. Each version will be given a distinguishing version number. Once covered code has been published under a particular version of the license, you may always continue to use it under the terms of that version. You may also choose to use such covered code under the terms of any subsequent version of the license published by the PHP Group. No one other than the PHP Group has the right to modify the terms applicable to covered code created under this License.
+----- end verbatim -----
+
+----- begin verbatim: RPL-1.5, line 115 (V) -----
+7.0 Versions of This License. Licensor may publish from time to time revised versions of the License. Once Licensed Software has been published under a particular version of the License, You may always continue to use it under the terms of that version. You may also choose to use such Licensed Software under the terms of any subsequent version of the License published by Licensor. No one other than Licensor has the right to modify the terms applicable to Licensed Software created under this License.
+----- end verbatim -----
+
+----- begin verbatim: SPL-1.0, line 99 (V) -----
+     6.2. Effect of New Versions. Once Covered Code has been published under a particular version of the License, You may always continue to use it under the terms of that version. You may also choose to use such Covered Code under the terms of any subsequent version of the License published by Sun. No one other than Sun has the right to modify the terms applicable to Covered Code created under this License.
+----- end verbatim -----
+
+----- begin verbatim: Watcom-1.0, line 61 (V) -----
+7. Versions of the License. Sybase may publish revised and/or new versions of this License from time to time. Each version will be given a distinguishing version number. Once Original Code has been published under a particular version of this License, You may continue to use it under the terms of that version. You may also choose to use such Original Code under the terms of any subsequent version of this License published by Sybase. No one other than Sybase has the right to modify the terms applicable to Covered Code created under this License.
+----- end verbatim -----
+
+----- counts (script; V = a work already published or received may continue under that version; T = termination does not end the licences of those who received copies; U = an unlimited statement that the licence cannot be revoked) -----
+licence                  V  T  U
+0BSD                     0  0  0
+AFL-3.0                  0  0  0
+AGPL-3.0-only            0  1  0
+APSL-2.0                 1  0  0
+Apache-1.1               0  0  0
+Apache-2.0               0  0  0
+Artistic-2.0             0  0  0
+BSD-2-Clause             0  0  0
+BSD-2-Clause-Patent      0  0  0
+BSD-3-Clause             0  0  0
+BSL-1.0                  0  0  0
+BlueOak-1.0.0            0  0  0
+CAL-1.0                  0  0  1
+CDDL-1.0                 0  0  0
+CECILL-2.1               0  0  0
+CPL-1.0                  1  0  0
+ECL-2.0                  0  0  0
+EFL-2.0                  0  0  0
+EPL-1.0                  1  0  0
+EPL-2.0                  1  0  0
+EUPL-1.2                 0  0  0
+GPL-2.0-only             0  1  0
+GPL-3.0-only             0  1  0
+ISC                      0  0  0
+LGPL-2.1-only            0  1  0
+LGPL-3.0-only            0  1  0
+LPPL-1.3c                0  0  0
+LiLiQ-P-1.1              0  0  0
+MIT                      0  0  0
+MIT-0                    0  0  0
+MPL-1.1                  1  0  0
+MPL-2.0                  0  0  0
+MS-PL                    0  0  0
+MS-RL                    0  0  0
+MulanPSL-2.0             0  0  0
+NCSA                     0  0  0
+NPOSL-3.0                0  0  0
+OFL-1.1                  0  0  0
+OLDAP-2.8                0  0  0
+OSET-PL-2.1              0  0  0
+OSL-3.0                  0  0  0
+PHP-3.01                 1  0  0
+PostgreSQL               0  0  0
+Python-2.0               0  0  0
+QPL-1.0                  0  0  0
+RPL-1.5                  1  0  0
+SPL-1.0                  1  0  0
+Sleepycat                0  0  0
+UPL-1.0                  0  0  0
+Unicode-3.0              0  0  0
+Unlicense                0  0  0
+W3C-20150513             0  0  0
+Watcom-1.0               1  0  0
+Xnet                     0  0  0
+ZPL-2.0                  0  0  0
+Zlib                     0  0  0
+----- end counts -----
+
+WHAT THE COUNTS SHOW AND DO NOT SHOW. 15 of the 56 texts carry a provision of one of the three kinds. 14 tie it to
+what was published or received. V (9): "Once ... has been published under a particular version ..., You may (always)
+continue to use it under the terms of that version" in APSL-2.0, MPL-1.1, PHP-3.01, RPL-1.5, SPL-1.0 and Watcom-1.0,
+and "may always be distributed subject to the version of the Agreement under which it was received" in CPL-1.0,
+EPL-1.0 and EPL-2.0. T (5): the GPL-2.0, GPL-3.0, AGPL-3.0, LGPL-2.1 and LGPL-3.0 texts keep the licences of
+"parties who have received copies or rights from you". U (1): CAL-1.0 says "This License cannot be revoked, only
+terminated for the reasons listed below", with no tie to a copy; it is about revocation, not about narrowing.
+None of the 15 is a provision about the licensor's own later statements, which is what Section 7.1 is; they do a
+similar job and are not the same provision. Read against them, removing the limit from Section 7.1 moves away from
+the usual form, in the recipient's favour; the same reading can be put the other way, that the approved texts limit
+the promise to what was received and do not promise anything about a copy the recipient never had. Words that say
+the same thing differently are not caught. 56 texts are not the whole approved list.
