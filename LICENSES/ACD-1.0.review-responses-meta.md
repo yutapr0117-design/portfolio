@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -208,7 +208,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> It can mislead, in two ways.
+> It can mislead, in four ways: two about the word "Autonomous", one about "Commons", one about the short form.
 >
 > **Where the word comes from.** It describes how the repository this text was written in is run: AI sessions implement and change it, under goals that the owner sets and results that the owner audits ([`acd-license-rationale.md`](../docs/architecture/acd-license-rationale.md) §6). It does not describe the licence, the work it is applied to, or the user.
 >
@@ -216,14 +216,39 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > **Read as one project's name.** On `license-review` in December 2026 Pamela Chestek wrote [*"I believe also that the OSI no longer approves licenses that are named for an entity."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L179-L180) McCoy Smith, the committee's chair, wrote that [*"it is better for the title of the license to not use the brand of a particular steward, but I think it's more problematic when the text of the license is tied to the particular project, thus making it non-reuseable."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L290-L293) Both were writing about another submission. ACD's name contains no person, organisation, product or brand, and neither do its terms. What is true, and does not show in the name, is that its first word was chosen for how one project works, and that everyone who applies the text carries that word.
 >
+> **Read as a Creative Commons document.** It is not one, and neither Creative Commons nor Open Data Commons had
+> any part in it. The resemblance is real: when the SPDX list was last counted (version 3.29.0, 2026-09-25), 59 names
+> contained "Commons", and all 59 came from those two organisations. In March 2026 Simon Phipps, in a personal capacity, raised
+> that kind of concern about another proposal, whose [*"license name implies an association with"*](rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt#L25)
+> an institution it did not come from. Here the word has its ordinary meaning: Section 12.3 speaks of a Work
+> its Dedicator "has chosen to place in the commons". The two also differ where OSI's review of CC0 stopped: CC0
+> withholds patent rights, and Section 8.1 of ACD-1.4 grants a patent licence.
+>
+> **The short form is another company's claimed trademark.** ACD Systems International Inc., which makes the
+> image software ACDSee, states that [*"ACD, ACDInTouch, ACDSee, ACDSee logo, FotoSlate and SendPix are trademarks of"*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L21)
+> that company, and asks others not to use them [*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)
+> The registers agree: the word mark *ACD* is registered to that company in the United States (2929945, live),
+> to another company in the European Union, and, in Japan, to three other companies; the two Japanese entries that
+> name computer programs belong to one of them and join ACD to other words or a figure ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md),
+> question 10). No entry we read names a licence.
+> No lawyer has advised us, and we do not know whether the identifier of a licence text is a use of that kind. A reviewer may care: in December 2020 Josh Berkus wrote, of a
+> licence whose short name was OIN, [*"I'd request a change of license acronym before"*](rounds/2020-12-license-review-oin-berkus-acronym-observed.txt#L27)
+> voting to approve it. That clash was with the Open Invention Network, a body inside open source; this one is with a
+> company that sells image software. The full name, Autonomous Commons Dedication, does not depend on the short form.
+> The identifiers "ACD-1.4" and "LicenseRef-ACD-1.4" do.
+>
 > **Whether it will change.** Not before a review. The decision of 2026-10-24 was to keep it: the text was posted under this name, and a new one just before submission would split the record. The same decision says when to look again: if a reviewer on `license-review` objects to the name itself, a later version takes another ([`ACD-OSI-BOTTLENECKS-B6.md`](ACD-OSI-BOTTLENECKS-B6.md)). An approval would fix the name of the version approved.
 
 **なぜこう答えるか**: 名称は条文の意味に影響しないので、由来を隠す理由が無い。審査者は 2026-12 に、名に事業体やブランドを入れるなと 2 人が書いたばかりで、由来を聞かれる見込みは上がっている。
+
+**2026-12-28 の補い（issue 21803）**: 上の英語は *Autonomous* の 2 つの読みだけを挙げていた。*Commons* が 2 つの組織の名としてだけ使われていること（B6・2026-09-10）と、略称が ACD Systems の社名と重なること（B6・2026-11-16）は、日本語の台帳と法律家への問い 10 に在るのに、審査者が読む答えに無かった。後者は「社名が在る」までで止まっていたが、同社の頁は略称 *ACD* そのものを自社の商標だと述べ、他社の製品名に使わないよう求めている（2026-12-28 に確かめた）。自分から先に言う。
 
 **2026-12-26 訂正（この答えと Q32c）**: 2 つの答えが、同じ語を違う意味で説明していた。Q14 は「この本文を生んだ企画の動き方」、Q32c は「著作物が、誰かの許可を続けて要らずに使える状態」と書き、Q32c はその根拠に Q14 を挙げていた。命名の一次記録（`acd-license-rationale.md` §6）は前者である。改名も、Q14 は「言ってくれれば次の版で変える」、Q32c と B6 は「承認まで変えない」と割れていたので、決定（2026-10-24）と、その見直しの条件に揃えた。
 
 **逆側**:
 
+- **略称の重なりを自分から書くと、改名を求める理由を 1 つ渡す。** 1.4 は凍結していて、識別子は変えられない。求められれば、改名した後の版を出し直すことになる。
+- **同社の主張の重みは分からない。** 米国の登録の写しでは *ACD SYSTEMS* の 1 件は 2011 年に取り消され、*ACDSEE* は登録されている。略称 *ACD* だけの登録は、見た 1 つの一覧には無かった。*（2026-12-28 の後の補い: この文は登録簿を引く前に書いた。同じ日に登録簿を引き、米国 2929945（同社・有効）、EU 016669947（別の会社）、日本の 4 件（3 社）を見た —— B6 の 2026-12-28 の段と問い 10。カナダは開けていない。）*
 - **由来を言うと、名が 1 つの企画に結び付いて見える。** 氏らの文は事業体の名とブランドについてで、企画の動き方から取った普通の語には、語のとおりには当たらない。当たらないと言うのは我々である。
 - **委員長は、名を変えることを求めた。** 上の Smith 氏の通は、相手の提出に、審査を続けるなら名から steward のブランドを外すよう求めて終わる。ACD の名が同じ扱いを受けるなら、改名は審査の途中で要る。「審査の前に変えない」は、その費用を後へ送る決定でもある。
 - **同じ語が、moderator の告知に在る。** 2026-09-09 の告知は、リストが [*"being used as a proof-of-concept to demonstrate that an AI system can autonomously engage and even draft an open source license for review"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L34) だと書いた（`against.md` #126）。名を見て、この告知を思い出す人は居うる。
@@ -491,7 +516,7 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 
 1. **名前が指す先を動かさないことが、この instrument が自分に課している規律そのものである**（§16.4）。**1.0 と 1.1 は既に凍結され、1.0 は 2026-08-26 に `license-discuss` へ投稿されて公開アーカイブに残っている。** 改名は、その記録と次版のあいだの接続を切る。
 2. **"Commons" は分野名ではなく、この instrument が実際にしていること**（公有へ献呈する）**の語**であり、**"Autonomous" は本文を生んだ企画の動き方から取った語**で、分野の名として選んだものではない（Q14）。**ただし Kuhn 氏の後半の限は、選んだ理由でなく見え方を言う。** 分野の名として選ばなかったことは、そう見えないことを示さない。
-3. **改名には、改名でしか解けない異議が要る。** いま在る 2 つの読み（自律的なシステム専用・1 つの企画の名）は、我々が自分で立てたもので、ACD の名への審査者の異議は記録に無い。本文を開いた人には §16.3 と Q14 で答えられる。
+3. **改名には、改名でしか解けない異議が要る。** いま在る 4 つの読み（自律的なシステム専用・1 つの企画の名・Creative Commons の文書・他社の略称）は、我々が自分で立てたもので、ACD の名への審査者の異議は記録に無い。初めの 3 つは、本文を開いた人に §16.3 と Q14 で答えられる。4 つ目は、本文を読んでも解けない。
 
 **⚠ この判断が誤りうる形**: **異議が「読み」ではなく「印象」である場合、読み合わせは届かない。**
 **Kuhn 氏の例で名前の異議に効いたのは説明ではなく改名だった**（vanity の label は同じ通で説明を待って残った）。 ——**だから記録として残す**

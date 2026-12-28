@@ -343,6 +343,10 @@ merge されなかったことは、採られなかったことを意味しな�
 | EQ17・BND17・EDGE17・PIPE17・ORDER17・FIT17・TRACE17（2 つ目・`TRACE17B`）・REF17 | OpenAI Codex | 16,821 | 12-26 に届いた（締めの後）。`packs-1226/` に受けた（`READINGS-B.md`） |
 | PIV17・D10R17・QUOTE17・AUD17・ORIGIN17・EVID17・PATH17・CITE17 | OpenAI Codex | 16,831 | 12-26 に届いた（締めの後）。`packs-1226/` に受けた（`READINGS-C.md`） |
 | Q5L17・LAB17・RELAY17・PAIR17・FLIP17・FLIP17（2 つ目・`FLIP17B`）・ATLAS17・PORT27 | OpenAI Codex | 16,782 | 12-27 に届いた（締めの後）。`packs-1227/` に受けた（`READINGS-A.md`） |
+| FORK17・PEER17・DISCLOSE17・REBASE17・DISC17・ORDER17（2 つ目・`ORDER17B`）・JOIN27・VARY17 | OpenAI Codex | 16,531 | 12-27 に届いた（締めの後）。`packs-1228/` に受けた（`READINGS-A.md`） |
+| MIX17（2 つ・`MIX17A` と `MIX17B`）・SPLIT17・TRACE27・STEP17・FORK17（2 つ目・`FORK17B`）・GRANT17・FOLIO17 | OpenAI Codex | 16,607 | 12-27 に届いた（締めの後）。`packs-1228/` に受けた（`READINGS-B.md`） |
+| EVID17・PATH17・RELAY17（それぞれ 2 つ目・末尾に `B`）・PROOF17・R27（2 つ・`R27A` と `R27B`）・EDIT27・RT27 | OpenAI Codex | 16,484 | 12-28 に届いた（締めの後）。`packs-1228/` に受けた（`READINGS-C.md`） |
+| EDIT28（2 つ・`EDIT28A` と `EDIT28B`）・LINE28・CROSS28・CLAUSE28・REWRITE17・TEXT28・R28 | OpenAI Codex | 16,302 | 12-28 に届いた（締めの後）。`packs-1228/` に受けた（`READINGS-D.md`） |
 | DV17（`ACD17-DV17-2040.zip`） | OpenAI Codex | 2,040 | **受けた物に数えない**（議題 185）。`~/Downloads` に在ったが、オーナーから渡されたという言葉が無い。ドシエと採掘が読み、一覧 1.7-30 の落ちを見つけたのはこの zip である（直した） |
 
-  16 系列（33,480 組・100,440 file）は、書き出した file を届いた zip と 1 つずつ byte で比べ、違い 0 だった。同じ照らしを CI が毎回回す（Check 489 の表の `rebuild_packs.py` と `extract_packs.py`）。 `packs-1226/` の 24 系列（51,189 組・153,655 file）も、2026-12-26 に届いた zip を直に読んで 1 つずつ byte で比べ、違い 0 だった。 `packs-1227/` の 8 系列（16,782 組・50,346 file）も、2026-12-27 に同じように比べ、違い 0 だった。
+  16 系列（33,480 組・100,440 file）は、書き出した file を届いた zip と 1 つずつ byte で比べ、違い 0 だった。同じ照らしを CI が毎回回す（Check 489 の表の `rebuild_packs.py` と `extract_packs.py`）。 `packs-1226/` の 24 系列（51,189 組・153,655 file）も、2026-12-26 に届いた zip を直に読んで 1 つずつ byte で比べ、違い 0 だった。 `packs-1227/` の 8 系列（16,782 組・50,346 file）も、2026-12-27 に同じように比べ、違い 0 だった。 `packs-1228/` の 32 系列（65,924 組・199,836 file）も、2026-12-28 に同じように比べ、違い 0 だった。

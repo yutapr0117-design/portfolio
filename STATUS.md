@@ -25,7 +25,7 @@
 - **オーナーにしかできないこと（提出の前提）**: **段 6b が未了** —— 提出対象 ACD-1.4 の新しい語を、1.0 との差として自分の言葉で `license-discuss` へ出す（30 日の時計はここから動く・材料は `LICENSES/SUBMISSION-MATERIALS.md` §0b / §0d）。実在のプロジェクトへの使用の表明の依頼（窓口 `.github/ISSUE_TEMPLATE/acd-use.yml`・B2）も同じ。
 - **投稿先**: `license-discuss`（単一ソース = FROZEN.md の VENUE-DATA・Check 458 が全 status 面に強制）。**承認の窓口である `license-review` にも SPDX にも未提出。**
 - **発信の状態**: 通常（`FROZEN.md` の POSTING-STATUS が `active`）。**`active` は「我々の側で止めていない」であって「リストに届く」ではない** —— moderation の拒否は `LICENSES/ACD-OSI-BOTTLENECKS-POSTING.md`（B14）に記録する。
-- **自分で書いた不利な事実**: 362 件（`LICENSES/ACD-1.0.against.md`・不利なものを先に並べる）／**既知の欠陥**: 114 件（`ACD-1.0.errata.md`）—— **1.0 では全件未修正**（凍結中のため）、**うち 106 件は次版の草案で閉じた**（残る 8 件は errata の状態欄が理由を述べる）。
+- **自分で書いた不利な事実**: 363 件（`LICENSES/ACD-1.0.against.md`・不利なものを先に並べる）／**既知の欠陥**: 114 件（`ACD-1.0.errata.md`）—— **1.0 では全件未修正**（凍結中のため）、**うち 106 件は次版の草案で閉じた**（残る 8 件は errata の状態欄が理由を述べる）。
 - **審査者向けの入口**: https://yutapr0117-design.github.io/portfolio/LICENSES/REVIEWERS.md
 - **外部レビューの観測・手続き・期限**: `LICENSES/PEER-REVIEW-WATCH.md`（外部の日付はここが権威。STATUS には導出できない値を書かない）。
 
@@ -40,7 +40,7 @@
 
 - ![aio-monitoring.yml](https://github.com/yutapr0117-design/portfolio/actions/workflows/aio-monitoring.yml/badge.svg?branch=main) — [aio-monitoring.yml の実行履歴](https://github.com/yutapr0117-design/portfolio/actions/workflows/aio-monitoring.yml)
 - ![mutation-probe.yml](https://github.com/yutapr0117-design/portfolio/actions/workflows/mutation-probe.yml/badge.svg?branch=main) — [mutation-probe.yml の実行履歴](https://github.com/yutapr0117-design/portfolio/actions/workflows/mutation-probe.yml)
-- **AIO 監視の実測**: ログの 38 run のうち、1 問でも測れた run は 0 件（最後: 一度も無い）。直近 38 run は連続で何も測れていない。**上のバッジの緑は workflow が完走したことしか意味しない** —— engine の失敗理由はログの各 query の `status` に残っている（`docs/evidence/aio-monitoring-log.json`）。
+- **AIO 監視の実測**: ログの 39 run のうち、1 問でも測れた run は 0 件（最後: 一度も無い）。直近 39 run は連続で何も測れていない。**上のバッジの緑は workflow が完走したことしか意味しない** —— engine の失敗理由はログの各 query の `status` に残っている（`docs/evidence/aio-monitoring-log.json`）。
 
 **main への push で走るもの（デプロイと bot）** — PR ゲートが全緑でも**独立に失敗しうる**層です。サイトが公開されているかを決めているのはここ。
 

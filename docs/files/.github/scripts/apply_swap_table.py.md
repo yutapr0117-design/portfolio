@@ -21,6 +21,7 @@ canonical-ref: docs/architecture/acd-1.7-trials/swap-to-1.7/README.md (その日
 python3 .github/scripts/apply_swap_table.py                      # 予行（何も書かない）
 python3 .github/scripts/apply_swap_table.py --list               # 人が読む行を並べる
 python3 .github/scripts/apply_swap_table.py --map <path> --apply # 書く（ACD-1.7.txt が在る日だけ）
+python3 .github/scripts/apply_swap_table.py --refresh            # 動いた冊に表を合わせ直す（冊は書かない）
 python3 .github/scripts/apply_swap_table.py --self-test          # 架空の冊での対照
 ```
 
@@ -29,6 +30,7 @@ python3 .github/scripts/apply_swap_table.py --self-test          # 架空の冊�
 ## Constraints
 
 - 元の字が 1 か所だけ在る行だけを当てる。無い・2 か所以上・重なる行は、当てずに並べる。
+- `--refresh` は、冊の側の変更と替える側の変更が別の所に在る行だけを合わせ直す。重なる行は変えずに並べる。行の `at` は最後に当たった main の commit。
 - 件数や採用の事実を言う行（数を測り直す）は当てない。表の値は、表を作った日の物だから。
 - 番号の付け替えは、表を当てる前の字の上で決める。表が直した番号を、もう 1 度付け替えないため。
 - `--apply` は、`LICENSES/ACD-1.7.txt` と `--map` が無ければ止まる。
@@ -43,7 +45,7 @@ python3 .github/scripts/apply_swap_table.py --self-test          # 架空の冊�
 
 ## Touch points
 
-- `docs/architecture/acd-1.7-trials/swap-to-1.7/`（表と読む冊）・`.github/scripts/_lib_clause_map.py`（対応表の読み）
+- `docs/architecture/acd-1.7-trials/swap-to-1.7/`（表と読む冊）・`.github/scripts/_lib_clause_map.py`（対応表の読み）・`.github/scripts/_lib_swap_refresh.py`（合わせ直し）
 
 ## Related
 

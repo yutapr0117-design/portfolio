@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-24
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -877,9 +877,13 @@ the applicable UK liability rules (see "Question 9: the law side" in `QUESTIONS-
 *(Reading aid, added 2026-12-03 from another AI's PR 6709.)* Separate the naming rule for distributing a modified licence document in [§16.4](ACD-1.4.txt#L669-L689) from the scope of the trademark exclusion in [§11.1](ACD-1.4.txt#L499-L505) and the document-only rule in [§16.6](ACD-1.4.txt#L696-L698). **The clause.** §16.4 ties each name and identifier in the family to one fixed text: a modified text may not be distributed under any name that contains *Autonomous Commons Dedication* or any identifier that contains *ACD-*
 followed by a digit, regardless of case, except by the Steward (§16.5) for a new version under a version number and identifier that no earlier text the Steward or a former Steward has published, other than a draft identified as such, has borne. *(2026-11-29: matched to the ACD-1.4 text.)* The short form used everywhere, including in this repository's notices, is *ACD*.
 
+*(Added 2026-12-28, issue 21813.)* **Japan, where the Steward is based.** An exact search for *ACD* in the Japanese register returns four live registrations held by three companies ([passages](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L16-L19)). Two are the bare letters, for metals (Proterial, 2435673) and for machines and vehicles (Honda, 4514918). The other two belong to a company itself named ACD (株式会社ＡＣＤ), combine the letters with other words, and name [computer programs](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L25) without limit (5979605 and 6103374). None of the goods and services we read is a licence or a legal text. For Japan the question is therefore about composite marks: does writing *ACD-1.4* in the notice of a program, or naming the licence of a program that way, use the letters as an indication of source at all? We did not go through marks that only contain or sound like *ACD*, and the Canadian register did not open.
+
 **Why we doubt it.** We checked that SPDX has no identifier beginning *ACD-* (B6), but not whether
 *ACD* is a registered or used mark. A software company, ACD Systems International Inc. (ACDSee),
-uses it (`ACD-OSI-BOTTLENECKS.md` B6, 2026-11-16). On another submission a board member asked for
+uses it (`ACD-OSI-BOTTLENECKS.md` B6, 2026-11-16). *(Added 2026-12-28.)* That company's legal notices list *ACD* itself among its
+trademarks and ask others not to use them [*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)
+A copy of the US register shows *ACD SYSTEMS* cancelled in 2011 and *ACDSEE* registered; we had not searched any register directly when this was written (the registers were read later the same day: see the note added below). On another submission a board member asked for
 a new acronym before voting because the short name was also an organisation's name in the same
 field: Josh Berkus, 2020-12-27, *"Were it otherwise acceptable I'd request a change of license
 acronym before voting to approve it."* (`review-readings-2.md` §1.254). They spoke as a
@@ -887,6 +891,8 @@ non-lawyer, and that clash was in the same field; whether a mark held by a compa
 source licensing matters is what we cannot judge.
 
 **An answer would change** whether the identifier should change before the version to be submitted is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it before the version is fixed costs only the draft and the dossier. ACD-1.4, the current submission target, is already frozen, so for 1.4 a change would mean a separately identified successor; the version submitted can still change only through `ACD-1.5-GATE.md`. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
+
+*(Added 2026-12-28, issue 21809.)* **What the registers say.** We have now opened two register entries. In the United States the word mark *ACD* is registered to ACD Systems International Inc. (registration 2929945, live, renewed on 2025-07-22) for image and document software, program libraries and related services. In the European Union the word mark *ACD* is registered to another company, aerodyn consulting Singapore pte ltd (016669947, to 2027-05-03), for wind power, including software for wind power installations ([passages](rounds/2026-12-28-us-eu-trademark-registers-acd-snapshot.txt#L17-L49)). Neither list names a licence or a legal text. So the question is narrower than the one above: is putting *ACD-1.4*, or *LicenseRef-ACD-1.4*, in the notice of a software file, as Section 16.1 asks, a use that the owner of either registration could object to, and does the risk fall on the adopter as well as on the Steward? We have not read the Canadian or Japanese registers.
 
 ---
 

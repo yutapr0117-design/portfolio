@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-28
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -375,11 +375,15 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 
 ### A18. 名称や識別子は商標登録されているのか
 
-**本 FAQ は、名称について商標権を主張しないという立場を述べる。登録・使用標章の調査が完了したという意味ではない。** [法律家への問い 10](QUESTIONS-FOR-COUNSEL.md) が記録するのは SPDX 識別子との衝突確認までで、登録商標や使用中の標章との衝突を確認したことではない（B6）。§11.1 は商標・サービスマーク・商号・ロゴ・氏名の権利を与えない条項であり、第三者の商標権が存在しないことを示すものではない。§13.2 も非侵害を保証しない。
+**本 FAQ は、名称について商標権を主張しないという立場を述べる。登録・使用標章の調査が完了したという意味ではない。** [法律家への問い 10](QUESTIONS-FOR-COUNSEL.md) が記録するのは SPDX 識別子との衝突確認までで、登録商標や使用中の標章との衝突を確認したことではない（B6）。**2026-12-28 に登録簿の 2 件を開いた**: 略称と同じ語 *ACD* は、米国で画像ソフトの会社 ACD Systems International Inc. が（登録 2929945）、EU で風力発電の会社が（016669947）登録していて、どちらも有効である。どちらの一覧にもライセンスの文書は無く、ファイルの通知に識別子を書くことが問題になるかは、法律家に確かめていない。§11.1 は商標・サービスマーク・商号・ロゴ・氏名の権利を与えない条項であり、第三者の商標権が存在しないことを示すものではない。§13.2 も非侵害を保証しない。
 
 > **English:** This FAQ states that no trademark right is claimed in the name. That is
 > distinct from a completed search for registered or used marks: the dossier records that
-> search as unresolved (counsel question 10, B6). Section 11.1 grants no trademark rights;
+> search as unresolved (counsel question 10, B6). Two register entries were read on 2026-12-28:
+> the word "ACD" is a live registered mark of ACD Systems International Inc. in the United States
+> (2929945, software) and of a wind power company in the European Union (016669947). Neither entry
+> names licences, and no lawyer has told us whether an identifier in a file notice matters.
+> Section 11.1 grants no trademark rights;
 > it does not establish that the name is clear of third-party rights. Section 16.4 ties
 > "ACD-1.4" to one fixed text as a rule for copying the licence document: the text may be copied verbatim by
 > anyone, and a modified text may not be distributed under any name containing "Autonomous
