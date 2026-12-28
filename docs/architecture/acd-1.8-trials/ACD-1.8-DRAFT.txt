@@ -149,10 +149,9 @@ Short identifier: ACD-1.8
        sublicense the Work and any adaptation of it. The purpose of this
        Dedication is to permit every use, known or unknown, as fully as if no
        Covered Right subsisted. As to a Covered Right the Dedicator has under a
-       licence, the licence in Section 2.2 reaches only what, when Section 2.2
-       first reaches that right or at any later time, the Dedicator may grant
-       without breaching an obligation to, or incurring a payment to, another
-       person.
+       licence, Section 2.2 reaches only what, when Section 2.2 first reaches
+       that right or at any later time, the Dedicator may grant without
+       breaching an obligation to, or incurring a payment to, another person.
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
@@ -372,7 +371,7 @@ Short identifier: ACD-1.8
 6. LIMITS
 
   6.1  This Dedication gives no patent licence by implication beyond what its
-       words give, and leaves exhaustion of rights, statutory exceptions and
+       words give, and leaves exhaustion, statutory exceptions and
        statutory limitations on rights intact. It nevertheless excludes no
        licence that the law implies from the Dedicator's own supply of the Work
        or anything else. Except as Sections 2.3, 2.5(d), and 7.2 state, this
