@@ -863,7 +863,7 @@ MUTATIONS_ARCHIVE8 = [
     "check": CHECK,
 },
     {
-    "name": "Check 472l: 入口の記録の頁の FAQ の固有の 1 文 (\"we don't know how or whether…\") を引用の印から外す —— 異なる引用が 6 → 5 に減る。"
+    "name": "Check 472l: 入口の記録の頁の FAQ の固有の 1 文 (\"we don't know how or whether…\") を引用の印から外す —— 異なる引用が 7 → 6 に減る (2026-12-28 に床を 7 へ・前は 6 → 5)。"
             "出現で数えた旧い床 (9 → 8 ≥ 8) は黙って通した (2026-12-23・機械層 b4c023・統合の依頼 (A))",
     "file": ROOT / "LICENSES" / "REVIEWERS-RECORD.md",
     "find": "The same FAQ: [*\"we don't know how or whether the author",
