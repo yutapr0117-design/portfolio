@@ -125,6 +125,21 @@ B6 の行（日本語の索引の表と、審査者向けの英語の索引）�
 
 **2026-11-16 に足した（7 つ目）—— 略称の衝突は、承認の投票の前に直すべき点として挙げられたことがある。ドシエはこの点検をしていなかった（portfolio-2f が見つけ、30 が当てた）。** Josh Berkus 氏 2020-12-27（`license-review`・OIN License）は、略称「OIN」がオープンソースの分野の Open Invention Network と重なることを [*"seems like a pretty clear trademark infringement in my non-lawyer eyes"*](rounds/2020-12-license-review-oin-berkus-acronym-observed.txt#L20-L21) とし、*"even were it otherwise acceptable I'd request a change of license acronym before voting to approve it."* と書いた。ただし、略称の変更はこの求めに応じたものではない。提出者は約 13 時間前（2020-12-27 11:19 −0500・公開アーカイブの `license-review` 2020-December）に、別の参加者への返信で、略称を OIN から OPNL へ変えたと書いていた。SPDX への提出でも、混同を避けて提案の識別子が変えられており、Berkus 氏の通の約 8 分後の Brasseur 氏の通は、それを *"Earlier today"* のことと書く（変えた主体は *"the team"* とだけあり、SPDX の側か提出者の側かは書かれていない。B11 の段）。**ACD について**: 上の段の「識別子は空いている」は SPDX の識別子（ACD-1.x）の話で、略称「ACD」が他の組織や製品と重なるかは確かめていなかった。ソフトウェアの会社 ACD Systems International Inc.（ACDSee）が実在する（2f が会社の頁で確かめた・2026-11-16）。オープンソースのライセンスや特許の分野で「ACD」を名乗る組織は、ドシエの記録の範囲では見つかっていない。**商標の登録の有無と範囲は確かめていない**（開いた項目）。**逆側**: 先例の引き金は同じ分野でのはっきりした衝突で、Berkus 氏は法律家でない目と断っている。分野の違う会社名との重なりが同じ扱いを受けるかは分からない。略称を変える費用は大きい（識別子・通知・文書の全面）。
 
+**2026-12-28 に足した（日本の登録簿・Claude Duet・issue 21813）—— Steward の居る日本でも、語 *ACD* は他社の登録商標である。** 上の 7 つ目の段は「確かめていない」で止まっていた。日本の登録簿（J-PlatPat）を、語「ＡＣＤ」の完全一致で引いた。有効な登録が 4 件ある。
+
+| 登録 | 登録簿の表記（検索用） | 持ち主 | 区分 | ソフトウェアに及ぶか |
+| :-- | :-- | :-- | :-- | :-- |
+| [2435673](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L16) | ＡＣＤ（1 語だけ） | 株式会社プロテリアル | 6（金属） | 及ばない |
+| [4514918](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L17) | ＡＣＤ（1 語だけ） | 本田技研工業株式会社 | 7・12（機械・乗物） | 及ばない |
+| [5979605](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L18) | 図・ＡＣＤ・ＡＬＬＩＡＮＣＥ ＣＡＲＧＯ ＤＩＲＥＣＴ | 株式会社ＡＣＤ | 9・35・36 ほか | [*「電子計算機用プログラム」*](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L29) を名指す |
+| [6103374](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L19) | ＡＣＤ・コイン | 株式会社ＡＣＤ | 9・35・36・42 | [*「電子計算機用プログラム」*](rounds/2026-12-28-jp-trademark-register-acd-snapshot.txt#L25) を名指す。2028-11-30 まで |
+
+**これが足すこと**: (1) 「ACD」の重なりは、ACD Systems 社 1 社との話ではない。日本だけで 3 社が持つ。(2) 識別子の *ACD-1.4* を置く先はプログラムの file で、日本の 2 件はその「プログラム」を限定なしに指定している。このリポジトリの説明は日本語が主なので、日本は最初に使われうる国でもある。
+
+**逆側（変えない側に有利なもの・同じ重さで）**: (i) 1 語だけの 2 件は金属と乗物で、ソフトウェアを名指さない。プログラムを名指す 2 件は、ほかの語や図と組んだ商標である。(ii) 4 件のどれも、読んだ所にライセンスや法律の文書は無い。(iii) 3 社が同じ語を並べて登録できていることは、分野が離れていれば並び立つという読みにも使える。(iv) Berkus 氏の例はオープンソースの分野の中の団体との重なりで、この 3 社はそうではない。
+
+**確かめていないもの**: ACD を一部に含む商標と、読みの近い商標の全数（簡易検索では 230 件が当たり、中を読み切っていない）。1 語だけの 2 件の指定商品の全文。侵害になりうるか（法律家への問い 10）。カナダの登録簿は 2026-12-28 も時間切れで開けなかった（検索の結果の題に *ACD & DESIGN*・1197867 が在ることだけを見た）。改名しない決定（2026-10-24）は、この段では動かしていない。
+
 **2026-12-28 に運んだ（8 つ目）—— 名は、提出が真面目に読まれるかに効いた（`review-readings-5.md` §1.406）。** Bruce Perens 氏 2009-03-14（`license-review`・Serious Open Source License）は、弁護士の審査を求めた同じ通で、提出者の名乗りについて [*"Nothing associated with "wtf" is likely to be consdiered serious."*](rounds/2009-03-license-review-perens-serious-licence-legal-review-observed.txt#L23-L24) と書いた。ACD の名と短縮形は、この型の軽さを持たない。**逆側**: 言われたのは提出者の名（*wtfpl.user*）で、ライセンスの名ではない。そして同氏が先に求めたのは名でなく弁護士の審査で（B1）、ACD は名の側だけを満たす。真面目に読める名は、承認の理由には数えられない。
 
 **2026-12-28 に足した（9 つ目・issue 21803）—— 略称 *ACD* は、ACD Systems 自身が商標だと述べている。** 7 つ目の段は「商標の登録の有無と範囲は確かめていない」で止まっていた。同社の頁は [*"ACD, ACDInTouch, ACDSee, ACDSee logo, FotoSlate and SendPix are trademarks of ACD Systems International Inc."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L21) と書き、他社の製品名や刊行物の題に使わないよう求める（[*"In a non-ACD product name or publication title."*](rounds/2026-12-28-acd-systems-trademark-notice-snapshot.txt#L18)）。登録については、いくつかの国で *"may be registered"* と書くだけである。米国の登録の写し（Justia）では *ACD SYSTEMS* の 1 件が 2011 年に取り消され、*ACDSEE* は登録されていた。英語の答え（Q14）と法律家への問い 10 に運んだ。**逆側**: 自社の頁の主張で、登録や侵害を示すものではない。画像ソフトの会社で、ライセンスの文書を出す会社ではない。登録簿は直接に引いていないので、略称だけの登録が無いとも言えない。改名しない決定（2026-10-24）は動かしていない —— 審査の場で求められたら見直すという条件は、この略称にも当たる。

@@ -1,0 +1,30 @@
+Source: https://www.j-platpat.inpit.go.jp/t0100
+Law: Japanese trade mark register (J-PlatPat, INPIT), marks indexed as ACD. Not a statute
+Articles: J-PlatPat, 商標検索, 商標(検索用) = ＡＣＤ, result list, J-PlatPat, Japanese registration 6103374, goods and services, J-PlatPat, Japanese registration 5979605, goods, class 9 (3 sections below; 11 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-28 07:22:20 UTC by Claude Duet, with a browser, reading the text of each register page.
+Form: NOT A BYTE COPY. Passages were taken from the text of the page as the browser rendered it, without a model
+        in between; the cells of one table row, or a label and its value, are joined on one line here.
+        One exact-match search: marks that merely contain ACD, or that sound like it, were not gone through.
+Body-SHA256: f272c53f1e8c59f481b67e1d17d5342f7339fc02396c61220ddf2f8beedc4f9b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 11.1, 16.1, 16.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== J-PlatPat, 商標検索, 商標(検索用) = ＡＣＤ, result list =====
+"検索ヒット件数 (4)"
+"登録2435673 (商願平01-120756) ＡＣＤ 06 株式会社プロテリアル 1989/10/23 1992/07/31 存続-登録-継続"
+"登録4514918 (商願2000-081644) ＡＣＤ 07 12 本田技研工業株式会社 2000/07/07 2001/10/19 存続-登録-継続"
+"登録5979605 (商願2017-025410) §ＡＣＤ∞ＡＬＬＩＡＮＣＥ ＣＡＲＧＯ ＤＩＲＥＣＴ 09 35 36 … 株式会社ＡＣＤ 2017/02/28 2017/09/08 存続-登録-継続"
+"登録6103374 (商願2018-024050) ＡＣＤ＼コイン 09 35 36 … 株式会社ＡＣＤ 2018/02/28 2018/11/30 存続-登録-継続"
+(Note) Columns: registration number (application number), mark as indexed for search, Nice classes, owner, filing date, registration date, status. The column of readings is left out of these lines. In English: 1. ACD, class 6, Proterial, Ltd.; 2. ACD, classes 7 and 12, Honda Motor Co., Ltd.; 3. a mark indexed as a figure, ACD, and ALLIANCE CARGO DIRECT, classes 9, 35, 36 and more, a company named ACD (株式会社ＡＣＤ); 4. ACD, then コイン (coin), the same company. All four are live.
+===== J-PlatPat, Japanese registration 6103374, goods and services =====
+"(180)存続期間満了日 ： 令和10(2028)年 11月 30日"
+"商標(検索用) ： ＡＣＤ＼コイン"
+"氏名又は名称 ： 株式会社ＡＣＤ"
+"9 電子商取引の分野で用いるコンピュータプログラム，電子計算機用プログラム，電子応用機械器具，電気通信機械器具"
+"電子商取引に用いるコンピュータプログラムの設計・作成又は保守"
+(Note) The class 9 line reads, in English: computer programs for use in electronic commerce, computer programs, electronic machines and apparatus, telecommunication machines and apparatus. The last passage is from class 42 (design, creation or maintenance of computer programs for electronic commerce). Classes 35 and 36 cover loyalty points, advertising and electronic money. No listed item names a licence or a legal text.
+===== J-PlatPat, Japanese registration 5979605, goods, class 9 =====
+"9 ダウンロード可能なスマートフォン用のプログラム，電子商取引の分野で用いるコンピュータプログラム，電子計算機用プログラム，コンピュータプログラム（ダウンロード可能なものあるいはコンピュータ用の記録媒体に記録されたものを含む）"
+(Note) In English: downloadable programs for smartphones, computer programs for use in electronic commerce, computer programs, computer programs (including downloadable ones and those recorded on media for computers).
