@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -43,6 +43,41 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **11.2** | **§11.1 は名指しの言及（nominative reference）を制限しない**。Work が何であるか・どこから来たか・誰が作ったかを真実として述べること、そのために Dedicator の名を挙げることを含む（*"Section 11.1 does not restrict nominative reference, including …"*）。1.0〜1.3 と T100 の前は *"Nominative reference is unaffected. You may state truthfully …"* で、*You may* が商標の付与と読まれる道と、効果を言い切る形（権利が要らないかは法が決める）を T100 で外した | §11.1 が「出所や作者を語ってはいけない」と読まれるのを防ぐ。§11.3 と対になり、§11.1 自体が制限しない真実の名指しの言及と、献呈の範囲外に置く虚偽の関与表示を分ける。前者に商標法上の許可が別に要るかまで本条は決めず、§11.1 の不付与は残る |
 | **11.3** | 本 Dedication は**虚偽を真にしない**。ある著作物について、Dedicator が著作した・是認した・承認した・後援した・関係があると事実に反して表示することは、**届く範囲の外**にある（1.0〜1.3 は理由として「もともと Dedicator が許せるものではない」を述べたが、作者の表示では誤りなので 1.4 で外した・T77）。対象は *"a work"* と小文字で書かれ、Work に限らない。限界の表示であって条件ではなく、§10.1 には影響しない（この骨格は 1.0 から変わらない）。付いていた表示（Work に添えられていたか、中に在った作者の行など）を**残すことはこの表明に当たらない**（[*"Retaining a notice that accompanied or was contained in the Work is not such a representation."*](ACD-1.4.txt#L511-L517)・T123 —— §10.2 が改変の表示を求めないので、作者の行を残したまま改変版を配る受け手が §11.3 に入る読みを閉じた。新たに「改変していない原本」と言う行為は *retaining* でなく §11.3 に残る）。 | 虚偽の関与表示を主に扱うのは商標法・不正競争法の領域である。1.0〜1.3 の条文は範囲外である理由を「もともと Dedicator が許せるものではない」と述べた（1.4 は T77 で外し、第 1 文の「虚偽を真にしない」が残る）。帰属表示は要らない（§10.2）が、虚偽の帰属は本 Dedication の届く範囲の外に残る。この区別を別の条に置いている（§9.4 もここを指す）。§12.5 はこの行為を §12.1 の放棄と §12.2 の約束・同意のすべてから除く（T122）。1.4 は §5.1 第 2 文と §5.2(d) でも *"for a false statement or representation (Section 11.3)"* を約束から除いた。§11.3 第 2 文の表示は著作・是認・承認・後援・関係に限られるので、その表示だけを除く形では足りなかった。学習済みモデルの出力が Dedicator について虚偽を述べる場合の請求（名誉毀損など）が約束に入ると読めたので、除外を第 1 文の語（虚偽の言明）まで広げた。**有利な材料**: Tiemann 氏（当時の OSI の会長）は *"the operative aspect of attribution is not that it be preserved, but that it not be misrepresented, which OSD #4 covers"* と書いた（`license-discuss` 2006-11-29・`review-readings-5.md` §1.401）—— ACD は表示を求めず、偽ることだけを献呈の外に置く。**T77（2026-11-16）**: 理由の文 *"because it was never the Dedicator's to permit"* を外した —— 作者の表示は同意で真にならず、英国 CDPA s.84・s.87(1) では本人の同意で侵害でなくなるので、理由は法の命題として誤りだった（portfolio-30・`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.17。§15.16 の「変えない」を覆した）。**範囲の外である理由**（本文から移した・portfolio-50 の勧め）: Dedication が許すのは Work についての行為で、Dedicator を作者・支持者と偽る表示は Work の利用ではなく Dedicator 自身についての虚偽である。第 1 文 *"This Dedication does not make a false statement true"* はその帰結だけを述べ（理由の文は本文から外した）、Dedicator が別に同意を与えることは妨げない（同意は Dedication の外で与える） |
 | **11.4** | 本 Dedication が **Work について**届くのは、Covered Rights・[*"the patent claims Section 8 reaches"*](ACD-1.4.txt#L519-L530)・§12 の範囲の人格権**だけ**である。ただし §5 の約束は Dedicator 自身の行為についての約束で、この文には縛られない。データ保護法・privacy・publicity・personality の権利・**Dedicator 以外の者**の権利の下では許可を与えない。Work が **Dedicator 以外の者**の個人データ・肖像・声・実演を含むとき、それらの法が求める許可は Dedicator が与えられるものではなく、本 Dedication はそれを与えるとも称しない。末文は §11.3 と同じ（限界の表示であって条件ではなく、§10.1 には影響しない）。**変更**: §5 の但し書きは 1.2 で足した。1.4 での変更は次のとおり。*"in respect of the Work"* を第 1 文の主語の直後に置いた（E44）。「Dedicator が与えられない」と述べる対象を Dedicator 以外の者に限り（[E43](ACD-1.0.errata.md)）、その限定が個人データにも掛かる語順にした。「§8 が述べる」を「§8 が届く」に改めた。理由の文と、§2.7・§13.2 への案内を外し、末文を §11.3 の末文と番号を除いて同じにした | **学習されるための著作物はしばしば人に関するデータ**なので、本 Dedication がどこで止まるかを示す。但し書きが無いと、§5.1 第 2 文・§5.2(d) と食い違う。この 2 つは Covered Rights・特許・人格権の外へ届くからである。§5.2(d) は、虚偽の言明・表示（§11.3）を除き、本 Dedication が許す（許すとする）Work の使用について、Dedicator 本人の privacy・publicity・personality の権利を主張せず、他人に主張させず助けもしない約束で、許可ではない。§5.2(d) は §11.4 を、§11.4 は §5 の約束を名指して、両者が両立すると述べる（他人の権利は残る）。*in respect of the Work* の限定が無いと、本文という文書を扱う §16.4 と字面で食い違う（E44）。旧文は Dedicator 本人の肖像・声についても「与えられない」と述べていて偽で、§5.2(d) とも食い違っていた（E43）。外した理由の文は「人のデータでない Work では限界が効かない」という反対解釈を作っていた。特許請求項にどの行為について届くかは、§8.3 第 1 文が 1 回で定める。**逆側**: errata E43 の見立てでは、データ保護法上の同意は撤回できる（GDPR 7 条 3 項）。だから本人のデータについても、変わったのは理由づけだけで、受領者ができることは変わらない。データ保護法等の下で許可を与えないことは、本文が全員について述べたままである。E44 で足した 5 語は語数（B3）の費用になる |
+
+### If the software's name is a trademark, can the Dedicator use it to stop ordinary use? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words.*
+
+**ACD-1.4 forbids no lawful use of a trademark and adds no permission to use one. But its promises stop short of
+trademark claims, so what answers a bad trademark claim is trademark law, not this text.**
+
+The question comes from Pamela Chestek, then chair of the License Committee, [*"Speaking 100% personally"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L39) in February 2021
+about a changed Apache-2.0. Chestek had seen this threat used: [*"you cannot use the command 'foo' to run the"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L71) *"software because FOO is our trademark"*.
+Trademark law, Chestek wrote, does not treat that as infringement, and any
+[*"license that tries to prohibit the lawful use of trademark will not be"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L78) *"an open source license"*. It was not written about ACD.
+
+| Point | What ACD-1.4 says | Good or bad for ACD |
+|---|---|---|
+| Does the text prohibit a lawful use? | **No.** §11.1 *"grants no right in any trademark"* and *"Nothing in Section 11 reduces what any other Section of this Dedication gives"*. §10.1 puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator | Good. In 2013 Chestek called saying expressly that there is no trademark licence, as Apache-2.0 does, [*"a good practice"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L67); what is then allowed is [*"a matter of"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L68) *"whether it is a lawful use or not"* |
+| Does naming one lawful use suggest that others are forbidden? | §11.2 names only nominative reference: saying what the Work is, where it came from and who made it. **It does not name functional use**, such as a command, a file name or a function name | Mixed. Chestek saw that risk in a text that lists some uses: it might be read to [*"describe the sole lawful uses"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L67). §11.2 is worded as a limit on §11.1 (*"does not restrict"*), not as a list of what is permitted, so we read it as leaving the rest to the law |
+| Has the Dedicator promised not to make the claim? | **No.** §5.1 leaves out claims *"under trademark rights or rights in a name"*, and §5.2(b) leaves out obligations under them | Bad. The threat Chestek described breaks no promise in ACD-1.4 |
+| Can a Dedicator label a usage rule "trademark policy" and slip it past §5.2(b)? | Not in our reading. The exception is for an obligation *"under trademark rights"*; a rule that no trademark right supports is not one, whatever it is called | Good, but it needs a reader who knows that trademark law gives no such right |
+
+**A worked example.** A Dedicator owns the mark FOO and dedicates a tool that runs as `foo`. You may copy, change and
+sell the tool, and the file named `foo` may be copied as part of the Work (§§4.1, 4.2). You may say that your version is based on FOO, as far
+as ACD-1.4 is concerned (§11.2). Selling your version *as* FOO is another matter: ACD-1.4 gives no permission for it. If the
+Dedicator says that even the command must be renamed, ACD-1.4 neither supports nor forbids that demand.
+
+**Why the exception is there.** Without it, a Dedicator who gives away the code could lose the means to stop a
+stranger from passing off other software as theirs. An approved licence draws the line in the same place:
+Apache-2.0 [*"does not grant permission to use the trade names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19), with one exception for describing origin. It carries no
+promise about trademark claims either, so on this point ACD-1.4 leaves You no worse off.
+
+**What this does not settle.** We have not checked the functional-use rule against the law of any country, and no lawyer has read
+this answer. The 1.7 draft narrows the exception: a claim that rests only on keeping a notice, on omitting
+attribution, or on nominative reference falls back inside the promises (its Section 5.4(a)). It does not name functional use either.
+
+**1.8 を開いたとき（issue #21807）**: §11.2 に当たる文（1.7 草案 6.2）へ、氏が改善として挙げた [*"This section does not prohibit any lawful use."*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L90) の型の 1 文を足すかを、語数（B3）と両側で比べる。逆側: 足すと「適法な使用は約束の内か」という新しい問いが立つ。氏は同じ通で、商標の節ごと削る方がよいとも書いている（[*"improvement to the license would be to delete Section 6 altogether"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L52)）。
 
 ## §12. MORAL RIGHTS
 
