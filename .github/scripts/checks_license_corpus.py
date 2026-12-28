@@ -470,7 +470,10 @@ def run(ctx):
         for _label, _pat, _text, _want in (
                 ("REVIEWERS の全数", r"Of the \*\*(\d+) licences", _rt476c, _n476c),
                 ("REVIEWERS の条件ゼロ", r"exactly (\w+) impose no condition", _rt476c, _z476c),
-                ("REVIEWERS の作品を超える本数", r"(\w+) extend a patent grant beyond the work itself", _rt476c, _b476c),
+                ("REVIEWERS の作品を超える対象を名指す本数", r"(\w+) grant patents beyond the work", _rt476c,
+                 sum(_r[5].strip() == "S3" for _r in _rows476c if len(_r) > 5)),
+                ("REVIEWERS の対象は作品のままで限定が緩い本数", r"(\w+) on the work with looser limits", _rt476c,
+                 sum(_r[5].strip() == "S2" for _r in _rows476c if len(_r) > 5)),
                 ("REVIEWERS の条件つきの本数", r"all (\w+) carry a condition", _rt476c, _b476c),
                 ("材料表の全数", r"承認済みライセンスは、? ?(\d+) 本のうち", _st476c, _n476c),
                 ("材料表の作品を超える本数", r"作品を超える特許許諾を持つ (\d+) 本", _st476c, _b476c),

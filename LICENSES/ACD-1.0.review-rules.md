@@ -47,7 +47,7 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 
 1. *"**Approval of a license with the same or similar terms in the past does not bind the OSI**
    to approval of a newly submitted license."* ——**§1.69 で見つけた「MIT-CMU は *redundant* と
-   名指しされて承認された」を、そのままは押せない。** 重複していても承認された例が在ることは示すが〔2026-12-25 訂正: 「障害でない」とは言えない —— 委員会は 2024-11 に *"redundant and rejected as such"* とも書いた・`board-decisions.md` §8.10〕、
+   名指しされて承認された」を、そのままは押せない。** 重複していても承認された例が在ることは示すが〔2026-12-25 訂正: 「障害でない」とは言えない —— 委員会は 2024-11 に Adversary Public License の理由書で、足された条件を作用しない前文へ移して提出されたと仮定した場合について *"it should be considered redundant and rejected as such"* とも書いた・`board-decisions.md` §8.10〕、
    **過去の承認は次の承認を拘束しない**と明文で述べられている。
 2. *"Members of the license-review list are highly skilled … **Their consensus that a license does
    not ensure software freedom may, in some cases, be the justification for rejecting a license
@@ -490,11 +490,12 @@ only recommend it"* も、R2〜R5 も、発言者の役職と、その通でど�
 1. **`nick.vidal at opensource.org` から送られている** ——フッタが「OSI からの連絡はこの
    アドレスから送られる」と名指ししている当のアドレス。
 2. **署名が "OSI Moderators"** ——個人名ではない。
-3. **🔴 そのフッタが付いていない。** 両リストの当該メッセージで **0 件**
-   （2026-09-21 に原典を取り直して確認。**保存時の欠落ではない**）。
-   **対照**: 同じ主題への Perens 氏の返信（同日・`bruce at perens.com`）には **1 件在る。**
+3. **取り下げ（訂正）—— 残る特徴は上の 2 つである。** 旧文は「そのフッタが付いていない」と述べ、
+   Perens 氏の返信に 1 件在ることを対照にしていた。その 1 件は、返信が引用した通知の側のフッタである
+   （[58〜61 行](rounds/2026-09-09-license-discuss-perens-reply-observed.txt#L58-L61)・行頭が "> "）。
+   つまり `license-discuss` に配信された通知にはフッタが付いていた。アーカイブの写しで 0 件なのは、写しが足元を落とすためと読む（上の 2026-12-21 訂正）。
 
-**この通知には、OSI のドメイン、組織の署名、比較した返信とは異なるフッタの扱いがあった。** 署名と運用通知の内容を伴う、OSI からの連絡として扱う根拠である。**フッタが無いことだけを根拠に公式資格と認定せず、corpus 全体で「唯一」とも述べない。** 上の表にも、委員会を代表する旨を明示した別の通がある。
+**この通知には、OSI のドメインと組織の署名があった。** 署名と運用通知の内容を伴う、OSI からの連絡として扱う根拠である。**フッタが無いことだけを根拠に公式資格と認定せず、corpus 全体で「唯一」とも述べない。** 上の表にも、委員会を代表する旨を明示した別の通がある。
 
 ### ⚠ 逆側（同じ重さで）
 
