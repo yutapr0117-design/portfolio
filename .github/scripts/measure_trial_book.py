@@ -105,12 +105,12 @@ def marker_losses(before: str, after: str) -> tuple[list[str], list[str]]:
     >>> marker_losses(d.replace("includes", "covers"), d.replace("includes", "covers"))
     ([], [])
     """
-    from _lib_draft_markers import EFFECT_MARKERS_468U, _operative_body, gap_losses
+    from _lib_draft_markers import _operative_body, gap_losses, markers_for
 
     def lacks(text):
         t = _operative_body(text)
         out = []
-        for sec, mk in EFFECT_MARKERS_468U:
+        for sec, mk in markers_for(text):  # 版ごとの置き換え (2026-12-28)
             m = re.search(r"^  " + re.escape(sec) + r"\s.*?(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", t, re.M | re.S)
             if not m or mk not in " ".join(m.group(0).split()):
                 out.append(f"§{sec}: {mk!r}")
