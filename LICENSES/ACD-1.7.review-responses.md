@@ -77,6 +77,18 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **逆側**: 字には「出所として挙げてよい」とは書いていない。足すと名の禁止の境界を列挙で狭めたと読まれうるので、ここで答える。*（材料の作成: OpenAI Codex（ChatGPT）JOIN28 の 32A3・取り込みと条文の照合: Claude（ドシエ c6f743）・2026-12-28）*
 
+**Q. The example notice says "A patent licence is granted". Is every patent the Dedicator can enforce licensed?**
+
+> **English (ACD-1.7 draft):** No. The licence in Section 2.3 reaches only Patent Claims the Dedicator controls (Section 1.7). A claim of a patent that the Dedicator is entitled to enforce but cannot license gets only the promise in Section 2.5(b) not to assert it, and that promise does not prevent help that a contract made before applying this Dedication requires. The notice summarises; the full text governs.
+
+**逆側**: 通知の一文だけを読む人は、支配していない請求項も許諾されると読みうる（開示の第 2 節 38 項）。約束は許諾ではなく、2.5(b) の終わりの「前の契約が求める助け」で、権利者が別の人の手で主張されうる。材料の作成: OpenAI Codex（ChatGPT）SCOPE28 の 90001 と事例 91134・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. Can a notice name two versions, for example "ACD-1.6 or ACD-1.7"?**
+
+> **English (ACD-1.7 draft):** Name one. If a notice names two, on our reading ACD-1.7 still applies to the material: Section 10.2 takes material out only where a narrower notice puts it under other terms *"instead of this Dedication"*, and a notice offering a choice does not do that. Whether the other version applies too is for that version's text.
+
+**逆側**: 「or」を「どちらか一方だけを、受け手が選ぶ」と読めば、1.7 だけを当てにする受け手は、選ばなかった側の条を持たないのかが問われる。どちらの版も条件を課さないので、受け手が失う物は小さいと読むが、確かめた判例は無い。材料の作成: OpenAI Codex（ChatGPT）RULING28 の A13・A14（案の字は、そうした通知を無効にするので受け手が失う。採らない）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
 ## What each layer is for, and what it costs
 
 **Q. A surrender, a licence, a covenant and a waiver over the same work: what does each add?**
