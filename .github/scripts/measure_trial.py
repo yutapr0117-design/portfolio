@@ -163,10 +163,10 @@ def report(before: Path, after: Path, source: Path | None = None) -> str:
     lost = guard_lost(_run([str(SCRIPTS / "measure_clause_overlap.py"), "--guard", str(before)]),
                       _run([str(SCRIPTS / "measure_clause_overlap.py"), "--guard", str(after)]))
     out.append(f"# guard の消え: {len(lost)}" + ("" if not lost else " —— " + " / ".join(l[:120] for l in lost)))
-    from _lib_draft_markers import EFFECT_MARKERS_468U
+    from _lib_draft_markers import markers_for
     from moved_clauses import clauses
     a = clauses(after.read_text(encoding="utf-8"))
-    gone = [(k, p) for k, p in EFFECT_MARKERS_468U if " ".join(p.split()) not in a.get(k, "")]
+    gone = [(k, p) for k, p in markers_for(after.read_text(encoding="utf-8")) if " ".join(p.split()) not in a.get(k, "")]
     b = clauses(before.read_text(encoding="utf-8"))
     gone = [(k, p) for k, p in gone if " ".join(p.split()) in b.get(k, "")]  # 前から無い句は数えない
     out.append(f"# 468u の目印の消え: {len(gone)}" + ("" if not gone else " —— " + " / ".join(f"§{k} *{p[:60]}*" for k, p in gone)))
