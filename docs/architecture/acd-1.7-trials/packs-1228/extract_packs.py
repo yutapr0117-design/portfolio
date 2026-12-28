@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""OpenAI Codex の 32 系列 65,924 組 (199,836 file) を、圧縮した元の文書から取り出す (議題 178 の形・2026-12-28・ドシエ 5c09fc)。
+"""OpenAI Codex の 33 系列 67,988 組 (206,028 file) を、圧縮した元の文書から取り出す (議題 178 の形・2026-12-28・ドシエ 5c09fc)。
 
-元の文書の作成: OpenAI Codex。オーナーが 32 の zip (未投稿の issue と PR と差分) で渡した。読む物は隣の `<系列>.md` か `<系列>-1.md` (手書きの冊) に在る。
+元の文書の作成: OpenAI Codex。オーナーが 33 の zip (未投稿の issue と PR と差分) で渡した。読む物は隣の `<系列>.md` か `<系列>-1.md` (手書きの冊) に在る。
 
   python3 -I docs/architecture/acd-1.7-trials/packs-1228/extract_packs.py FORK17-0001             # 1 組を出す
   python3 -I docs/architecture/acd-1.7-trials/packs-1228/extract_packs.py FORK17-0001 pr.md       # その 1 つだけ
