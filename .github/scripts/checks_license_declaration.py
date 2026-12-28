@@ -16,6 +16,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        **444n (2026-11-08)** root REUSE.toml を TOML として読み、全域の実 annotation と各 repository
        path の最後に一致する annotation が適用する版を述べること。rounds は NOASSERTION override
        を保つ。この repo の宣言の整合性を検査し、REUSE 適合全般を認証するものではない。
+       **444p (2026-12-28)** 適用の宣言の面が、限りの無い no rights reserved (errata E12) を述べない。
        **444o** discovery index は復号した skills の name と description を対応付ける。
        既存2 skill の欠落を別の宣言で満たさず、JSON escape の有無で版の判定を変えない。
        **444l / 444m (2026-11-07)** 適用する版の隣の日付がその版を確定した日である / 外向きの文書の
@@ -88,6 +89,9 @@ def _public_json_selftest_errors():
 
 
 _LICENSE_SKILLS444O = ("read-aio-context", "ai2ai-pipeline-handoff")
+# errata E12 の言い過ぎの形: 「この著作物の」という限りの無い no rights reserved。本文は商標・名・
+#   プライバシー等を渡さない (1.6 §6)。"no rights in this work reserved" / "No rights in this work are reserved" は当たらない。
+_UNLIMITED444P = re.compile(r"\bno\s+rights\s+(?:are\s+)?reserved\b", re.I)
 
 
 def _skill_license_problems(text, applied):
@@ -128,6 +132,8 @@ def _skill_license_problems(text, applied):
                 bad.append(f"skill {name!r} の licensing 宣言から版を一意に読めない")
             elif declaration.group(1) != applied:
                 bad.append(f"skill {name!r} の licensing は {declaration.group(1)} / 適用する版 {applied}")
+        if _UNLIMITED444P.search(description):
+            bad.append(f"skill {name!r} が限りの無い no rights reserved を述べる (errata E12)")
     for name in _LICENSE_SKILLS444O:
         if name not in seen:
             bad.append(f"許諾を説明する skill {name!r} が無い")
@@ -178,6 +184,8 @@ def _skill_license_selftest_errors():
         ("same declaration repeated", first("description", "Licensing (ACD-1.4: current). Licensing (ACD-1.4: same)."), True),
         ("different license", first("description", "Licensing (MIT: different)."), False),
         ("decoded whitespace", first("description", "Licensing\n( ACD-1.4 : current)."), True),
+        ("unlimited no rights reserved (E12)", first("description", "Licensing (ACD-1.4: no rights reserved)."), False),
+        ("limited to the work", first("description", "Licensing (ACD-1.4: no rights in this work reserved)."), True),
         ("parentheses in explanatory prose", first("description", "Licensing (ACD-1.4: no notice (optional credit))."), True),
     ]
     return [f"444o: skill 宣言の対照 {name} が期待と違う" for name, text, expected in cases
@@ -644,6 +652,13 @@ def run(ctx):
                 except (OSError, UnicodeError) as _exc444o:
                     _bad444.append(f"444o: {_ix444o} を読めない: {_exc444o}")
             _bad444.extend(_skill_license_selftest_errors())
+
+            # 444p — 適用の宣言を述べる面が、E12 の言い過ぎ (限りの無い no rights reserved) へ戻らないこと。
+            #   2026-09-24 に 6 面を直したとき、この 2 つの index と CONTRIBUTING.md は一覧に無く残った (2026-12-28)。
+            for _f444p in ("LICENSE", "CONTRIBUTING.md", "README.md", "llms.txt", "llms-full.txt",
+                           ".well-known/aio-manifest.json", "index.html"):
+                if _UNLIMITED444P.search((ROOT / _f444p).read_text(encoding="utf-8")):
+                    _bad444.append(f"444p: {_f444p} が限りの無い no rights reserved を述べる (errata E12・1.6 §6 は渡さない権利を挙げる)")
 
             # 444n — コメント/文字列中の見本を実 annotation に数えず、同じ root REUSE.toml 内では
             #   最後に一致する table を読む。受領した第三者の文書への NOASSERTION override も保つ。
