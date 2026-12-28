@@ -2,13 +2,13 @@
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
 clause-numbers: ACD-1.4
-last-updated: 2026-12-26
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
 
 # ACD-1.4 — worked examples (hypothetical)
 
-These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, after that check.
+These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, and “An AI agent puts the notice on a release” on 2026-12-28, after that check.
 
 The facts are invented. These are examples of reading the text, not legal advice, and they do not decide how a court in any jurisdiction would apply it. Where an example and the text differ, the text governs.
 
@@ -247,6 +247,18 @@ A contributor lets a coding agent write a patch and submits it, unedited, to a p
 Change one fact: the maintainer asks the contributor to place the notice of §16.1 on the submitted file before it is merged. The contributor then applies the Dedication to the file directly under §16.2, and §1.3 speaks of “material”, not of a work of authorship. Keep the notice, and who placed it, with the record of the submission.
 
 ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168) · [§9.3](ACD-1.4.txt#L458) · [§1.3](ACD-1.4.txt#L79) · [§16.2](ACD-1.4.txt#L648) · [§8.1](ACD-1.4.txt#L388).
+
+### An AI agent puts the notice on a release
+
+A developer lets a coding agent work on a repository of their own code. The agent adds the notice of §16.1 and publishes a release. The text answers who receives permission when a machine acts: §1.6 grants it to the system, to the person it acts for and to the person who operates it. It does not say the same about who gives. Section 1.4 makes a Dedicator of each person or entity applying the Dedication, to the extent that person or entity holds or may hold rights or patent claims in the Work, and names no automated system. As we read it, the agent is not the Dedicator; the question is whether the developer is.
+
+Suppose the developer told the agent to release the code under ACD-1.4. The notice is then the developer’s act done through a tool, and the developer is the Dedicator. ACD-1.4 does not say this in words. ACD-1.6 (its Section 1.3) and the 1.7 draft do: a person applies the Dedication “when it is applied by that person or with that person’s authority”.
+
+Now suppose the developer gave no such instruction and did not notice the file. A recipient sees the same notice in both cases. ACD-1.4 does not settle whether the developer applied it. Section 2.2 makes a Dedication irrevocable once made and does not say whether one was made, and §13.2 warrants no right to the recipient. The answer comes from outside the text: the law on acting through another, on appearances, and on leaving a notice in place after learning of it. The later wording does not help this recipient. It makes plain that without the developer’s authority there is no Dedicator. The [UNCITRAL Model Law on Automated Contracting](https://uncitral.un.org/sites/uncitral.un.org/files/mlac_en.pdf) (2024) shows one direction: where the parties have agreed no procedure, Article 7 attributes a system’s action to the person who uses the system for that purpose, and an unexpected outcome alone does not prevent it. But it covers the forming and performing of contracts, it is a model for legislatures, and whether a dedication falls within it is a further question (read through a fetching tool on 2026-12-28; no copy is kept here).
+
+A developer can close the gap by naming in the notice the person who applies the Dedication, and by keeping the instruction with the record of the release. A recipient can look for the same two things. This repository is a case of the first kind: an AI working under the owner’s standing delegation wrote the notice, and the root [`LICENSE`](../LICENSE) names the owner as the Dedicator who answers for it.
+
+ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§1.6](ACD-1.4.txt#L102) · [§2.2](ACD-1.4.txt#L143) · [§13.2](ACD-1.4.txt#L574) · [§16.1](ACD-1.4.txt#L635) · [§16.2](ACD-1.4.txt#L648).
 
 ## 4. The text posted for discussion (ACD-1.0) and ACD-1.4
 
