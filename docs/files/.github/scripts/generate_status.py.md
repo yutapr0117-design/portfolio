@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_status.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: STATUS.md (output) / Check 121 (freshness enforcement)
 ---
 
@@ -62,7 +62,9 @@ Check 415        →  **生成器と独立に** workflow を直接 parse し、P
 段6bの投稿記録は `SUBMISSION-TARGET` が指定する版で選ぶ。適用版の投稿や別の草案の投稿を
 提出対象の記録として表示しない。凍結版ではその版の `POSTED-VERSION` の最新日付を表示し、
 草案では同じ版の冒頭（分冊の変更一覧を含む）の節だけを読む。対象の印が無ければ未判定とする。
-記録があることとゲートを通ることは別で、公開アーカイブ到達・30日・6cの判定は各ゲートに委ねる。
+到達記録がないときは、印の版の投稿を促さず、版と時期を決める申請手順と計画へ案内する。
+提出前検査と同じ `_lib_legal_holes.ledger_paths` で台帳が見つからないときだけ、その停止理由を示す。
+記録や台帳があっても、30日・6c・台帳の内容や提出可否は各ゲートで確かめる。
 
 ## Constraints
 

@@ -220,9 +220,16 @@ def build_status() -> str:
         # 片方だけを見ると「1.4 を出す」ことがオーナーの BLUF 面に映らない (6d)。提出できるかは別で、下の段 6b の行と submission_gate が持つ。
         sub_txt = _read("LICENSES/ACD-1.0.submission.md") or ""
         m_tgt = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", sub_txt)
-        lic_lines.append(f"- **提出対象**: **{m_tgt.group(1) if m_tgt else '(SUBMISSION-TARGET が無い)'}**"
-                         f"（`ACD-1.0.submission.md` の SUBMISSION-TARGET から導出）。**提出対象であることと、提出できることは別** —— "
-                         f"`python3 .github/scripts/submission_gate.py {m_tgt.group(1) if m_tgt else '<版>'}` が段 6b（下の行）と 6c を確かめるまで止まる。")
+        target_id = m_tgt.group(1) if m_tgt else ""
+        # 提出日の gate と同じ台帳を探す。台帳の存在だけで審査の完了は判定しない。
+        from _lib_legal_holes import ledger_paths
+        ledger_note = ""
+        if target_id and not ledger_paths(ROOT / "LICENSES", target_id.removeprefix("ACD-")):
+            ledger_note = f" **{target_id} の法的論点の台帳がないため、提出前検査は停止**（議題 92・98）。"
+        lic_lines.append(f"- **提出対象**: **{target_id or '(SUBMISSION-TARGET が無い)'}**"
+                         f"（`ACD-1.0.submission.md` の SUBMISSION-TARGET）。"
+                         f"提出前の確認は `python3 .github/scripts/submission_gate.py {target_id or '<版>'}`"
+                         f"（段 6b・6c、台帳、添付など）。{ledger_note}")
         lic_lines.append(f"- **適用している版**: **{m_app.group(1) if m_app else '(LICENSE に SPDX 行が無い)'}**"
                          f"（ルートの `LICENSE` から導出）／凍結済み: {' / '.join(frozen_vers) or '(なし)'}"
                          f"／次版の作業場: `{draft.relative_to(ROOT) if draft else '(なし)'}`")
@@ -232,7 +239,6 @@ def build_status() -> str:
         # が読む・#3929)、次版の草案を出す道は草案の冒頭の "Changes since the version posted on" の節 (gate_6b が読む)。
         # 片方だけを見ると、オーナーが投稿した日に STATUS だけが「未了」のまま残る (2026-11-23・6d)。
         # 6b は提出対象の記録だけで判定する。適用版の投稿や、別の次版草案の投稿は代用にならない。
-        target_id = m_tgt.group(1) if m_tgt else ""
         posted_days = re.findall(rf"<!--\s*POSTED-VERSION:\s*{re.escape(target_id)}\s+(\d{{4}}-\d{{2}}-\d{{2}})\s+\S+\s*-->",
                                  frozen_txt) if target_id else []
         target_draft = next((d for d in drafts if d.name == f"{target_id}-DRAFT.txt"), None)
@@ -240,20 +246,22 @@ def build_status() -> str:
         draft_head = with_changes(target_draft).split(RULE, 1)[0] if target_draft else ""
         posted_draft = re.search(r"Changes since the version posted on \d{4}-\d{2}-\d{2}", draft_head)
         if not target_id:
-            stage6b = "**段 6b は未判定** —— `ACD-1.0.submission.md` の SUBMISSION-TARGET が無く、対象の投稿記録を選べない。"
+            stage6b = "**未判定** —— `ACD-1.0.submission.md` の SUBMISSION-TARGET が無く、対象の投稿記録を選べない。"
         elif posted_days:
-            stage6b = (f"段 6b の投稿は記録済み（`FROZEN.md` の POSTED-VERSION・{target_id} が公開アーカイブに届いた日 "
+            stage6b = (f"記録済み（`FROZEN.md` の POSTED-VERSION・{target_id} が公開アーカイブに届いた日 "
                        f"{max(posted_days)}。30 日と 6c は `submission_gate.py {target_id}` が確かめる）。")
         elif posted_draft:
             stage6b = (f"提出対象の草案に投稿に関する記録がある（`{target_draft.relative_to(ROOT)}` の冒頭・分冊の変更一覧を含む "
                        "*Changes since the version posted on* の節）。届いた記録と 30 日は "
                        "`prepare_version_freeze.py` の gate_6b が確かめる。")
         else:
-            stage6b = (f"**段 6b が未了** —— 提出対象 {target_id} の新しい語を、1.0 との差として"
-                       "自分の言葉で `license-discuss` へ出す（30 日の時計はここから動く・材料は "
-                       "`LICENSES/SUBMISSION-MATERIALS.md` §0b / §0d）。")
-        lic_lines.append("- **オーナーにしかできないこと（提出の前提）**: " + stage6b
-                         + "実在のプロジェクトへの使用の表明の依頼（窓口 `.github/ISSUE_TEMPLATE/acd-use.yml`・B2）も同じ。")
+            # SUBMISSION-TARGET は送付指示ではない。たとえば §0 は 1.4 の差を送らないと明記する。
+            stage6b = (f"{target_id} の `license-discuss` 公開アーカイブへの到達記録なし。"
+                       "送る版と時期は [申請手順 §0](LICENSES/SUBMISSION-MATERIALS.md) と "
+                       "[申請計画 §4](LICENSES/OSI-APPROVAL-PLAN.md) で確認。")
+        lic_lines.append("- **段 6b の投稿記録**: " + stage6b)
+        lic_lines.append("- **オーナーが行うこと**: 差分の投稿・審査への返信は本人の言葉で行う。"
+                         "利用表明の依頼も本人が行う。窓口は `.github/ISSUE_TEMPLATE/acd-use.yml`（B2）。")
         lic_lines.append(f"- **投稿先**: `{venue}`（単一ソース = FROZEN.md の VENUE-DATA・Check 458 が全 status 面に強制）。"
                          f"**承認の窓口である `license-review` にも SPDX にも未提出。**")
         # 発信を止めているか。**オーナーの唯一の BLUF 面に、いま最も重い事実が映らないのを避ける。**
