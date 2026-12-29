@@ -340,6 +340,11 @@ a version, or say in the same sentence that the work is not under it. Section 16
 a Dedicator places, so an article or a comparison table about other people's work does not apply
 ACD to that work; that is our reading, and no lawyer has checked it.
 
+**Add the notice when you release, and name the files it covers.** ACD-1.4 has no way back (Section 2.2), and does not
+say whether a notice in a file that was never released already gives the work away; under ACD-1.6 it does
+not (Section 10.2). A notice that names no files covers whatever it accompanies (Section 16.2 of ACD-1.4), so check the whole
+release for files you did not mean to dedicate. The cases are set out in [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md), after the table for §16.
+
 **If you pass on a file that carries someone else's ACD notice, say whose it is.** The text of 1.0 to 1.4
 does not say that keeping or recording another person's notice leaves your own material outside it
 (errata [E90](ACD-1.0.errata-2.md)); we read it that way ([FAQ A33](FAQ-2.md)). **If your project is
