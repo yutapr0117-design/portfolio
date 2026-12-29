@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_ci_probe_table.py
 audience: ai, human (新卒), 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: docs/files/.github/scripts/checks_ci_verify.py.md (Check 489 の判定の code) / docs/architecture/file-size-budget.md (Check 365)
 ---
 
@@ -22,6 +22,7 @@ Check 489（版確定日に手で回す道具が今の tree で動く・BLOCKING
 - C1〜C7 の対象外（配信するサイトに載らない道具）。
 - 機械強制: Check 489（表の各行）・Check 108（この doc との対）・Check 52 / 365（行数）。
 - 期待の正規表現は「0 件で黙って終わる」形を通さない（`[1-9]\d* passed` など）。件数を固定する行は、対照を足す PR が同じ commit で直す。
+- `generate_gap_census.py --self-test` は現行の取得12件と公表時の出典を使う取得6件を合わせ、18件の成功を求める。実際の SPDX への通信は行わない。
 
 ## Change impact
 `checks_ci_verify.py` の 489 の節（表を回す code）、この doc。行を足すのはこの file だけ。
