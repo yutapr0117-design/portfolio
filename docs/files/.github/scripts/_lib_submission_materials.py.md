@@ -19,7 +19,7 @@ Check 463 の読み口。提出の材料（`ACD-1.0.submission.md` の §B.0）�
 
 - `REQUIREMENTS_463` は OSI の要求項目の表（1 項目 1 行）。Check 460 (s) が import して長さを数え、散文の「Check 463 は N 項目」と照らす。
 - `submission_fact_matches(value, pattern)` は、句読点だけの値を答えと数えない。
-- `materials_problems(ROOT)` は §B.0 の表と申請日の 1 枚の要件表を読み、(不一致, 要求項目の数, 行見出しの数) を返す。
+- `materials_problems(ROOT)` は §B.0 の表と申請日の 1 枚の要件表を読み、(不一致, 要求項目の数, 行見出しの数) を返す。提出対象の基準5については、`variation_matrix_failures(ROOT)` が V5-1〜V5-6 の本文経路・OSD面・未解決の限界を確認する。
 
 ## Constraints
 
