@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -586,3 +586,26 @@ and updating it **requires approval from the project manager**"* として**も�
 承認の一覧に在るのは Free Public License だけである（いまの 0BSD）。提出者は *"There hasn't been any external legal review or legal analysis of the FPL, as the only changes were the two removals mentioned above."* と述べた。legacy の提出では ICU が承認され、提出者は *"I am not aware of any published legal review of the specific text of this license"* と述べている。
 
 **読み。** 残る 23 件の多くは別の欠陥を持っていた（条件、差別、起草の粗さ、提出の不備）ので、レビューの不在が原因だったとは言えない。承認された 1 件は ACD に最も近い型で、OSI は外部の法律家の助言を自分で取った（`board-decisions.md` §8.6）。**逆側**は、それが ISC から語を除いた短い本文で、ACD は新しい長い本文であることである（`against.md` #297）。
+
+
+## 1.142 公式原典の鮮度境界（2026-12-30 再確認）
+
+**この節は、現在の OSI ページを確認した日と、保存済みの過去スナップショットを混同しないための台帳である。** 2026-09-11 に取得した本文は歴史的な観測値であり、ページがその後も同じだという証拠ではない。ここでいう「現行」は、2026-12-30（JST）に公式 URL を再取得して見出し・ページ自身の更新表示・引用アンカーを照合したという意味に限る。OSI の承認や将来の内容を保証する記録ではない。
+
+| 公式一次資料 | 役割 | 2026-12-30 の再確認 | 保存資料との境界 |
+|---|---|---|---|
+| [License Review Process](https://opensource.org/licenses/review-process) | 提出手順と新規ライセンスの承認基準 8 条 | ページは Standard for new licenses を掲げ、ページ自身の表示は **Last modified on March 13, 2024**。取得した見出しと 8 条の項目名を 2026-09-11 の保存本文と照合した | 取得日が違う本文を同一視しない。古い引用は、現行ページが不変だという証明にならない |
+| [Open Source Definition](https://opensource.org/osd) | OSD 1〜10 | ページ自身の表示は **Version 1.9 / last modified 2007-03-22**（ページ更新表示は February 16, 2024）。10 条の見出しと本文を再確認した | OSD の版表示とページ更新表示は別の情報であり、レビュー手順の 8 条と混ぜない |
+| rounds/*snapshot* | 当時の取得・再現材料 | 取得日時つきの歴史資料 | 現在の公式ページの代替ではない |
+| review-precedents.md / board-decisions.md | 個別の議論・理事会の決定 | 公式ページとは発話主体が異なる | 個人の発言や決定通知を、OSI の公表規則そのものとして引用しない |
+
+### 再検証ゲート
+
+1. 提出前に **両方の公式 URL** を取得し、HTTP の取得日時、ページ自身の Last modified / Version 表示、見出し（大文字小文字を含む）を記録する。
+2. review-process の「提出要件」と「License approval standards」を分離し、新規ライセンスの 8 条を OSD 1〜10 と別の表にする。検索は大文字小文字を区別しない（Standard for new licenses を Standard for New Licenses と誤記して不在判定しない）。
+3. 保存スナップショットの引用行・アンカーを現行ページと突き合わせ、差分があれば「現行」と「過去」を分けて更新する。差分が無い場合も、再取得日を更新するだけで本文不変を推測しない。
+4. 個人のレビュー発言、委員会の勧告、理事会の決定は、公式ページの規則と同じ根拠欄に置かない。引用先の URL、取得日、発話主体を残す。
+
+**未確認・不利な側**: この節はページを保存した完全な再現物でも、OSD 適合・承認の十分条件でもない。公式ページの将来変更、アクセス不能、引用アンカーの移動、または審査者が同じ解釈を採らない可能性が残る。再検証を通っても、OSD 10 条・新規ライセンス 8 条・重複回避・法的有効性の個別判断は閉じない。
+
+**作成: OpenAI Codex (ChatGPT) · AI-generated**
