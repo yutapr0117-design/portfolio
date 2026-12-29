@@ -246,22 +246,53 @@ strength is entitled to ask about it. Our answer there is the subject-matter lim
 that the difference exists. *(Corrected 2026-09-24: this paragraph and the row above had
 attributed 1.1's Steward exception to ACD-1.0, whose §16.4 has none — `against.md` #160.)*
 
-**The closest decided case is the OVPL, and it draws the line where the Steward exception stays
-clear.** The board declined the OVPL on 2005-11-11 because its grant-back to the initial developer
-*"creates a situation that discriminates against parties who wish to make their own distribution
-of OVPL-licensed code"* (Russell Nelson's announcement). Before that decision, in the list discussion of the OVPL itself, Mark Radcliffe had written (2005-09-14) that
-*"such differences in rights is not discrimination under the OSD"*, and Bruce Perens (2005-04-11) had put the test
-as whether *"the parties to whom the rights are NOT granted are still getting sufficient rights for
-it to otherwise be considered an Open Source license."* The board came to the opposite result on the OVPL, so we cite
-these as the views of two participants, not as the board's test. The Steward exception burdens nobody's
-distribution of the Work and asks nothing of contributors (§16.6); it concerns only who may issue
-a new text under the name. Two remarks from the same years support keeping the text fixed at all:
-*"You cannot change a single word of a license without losing approval"* (Nelson, 2005-11-01) and
-*"most Open Source licenses are themselves not subject to modification without the consent of the
-author of the licenses"* (Brian Behlendorf, 2004-11-07). Against this: a reviewer may recall the
-OVPL from the shape alone, "one party holds a right others do not", and Lawrence Rosen, who thought
-the OVPL approvable, also wrote *"I don't like such special privileges in open source licenses"*
-(`ACD-1.0.review-readings-4.md` §1.350, §1.352).
+**The closest decided case is the OVPL (2005). As we read it, the ground of that refusal reaches neither the Steward exception nor §2.6. One
+sentence of the announcement describes a position like the Steward's, though, and until 2026-12-29 this passage left it out.** At its meeting of 2005-11-09 the
+board passed a motion for Russell Nelson to draft a statement turning the Open Vendor Public License down
+[*"for non-compliance with no-discrimination clause of OSD"*](rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt#L52) (the same minutes also say that
+[*"no quorum present so no motions passed"*](rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt#L50)), and Nelson announced the decision on 2005-11-11. Under the OVPL
+[*"there is forever one Original"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L473) [*"Contributor who gets a license to any and all modifications."*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L474)
+The announcement says that this [*"creates a situation that discriminates against parties who wish to make their own distribution"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L18)
+[*"of OVPL-licensed code."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L19) It goes on:
+[*"These parties can never be an "Original Contributor"."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L20)
+[*"No matter how large their contribution, they will always be required to give their code back"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L21)
+[*"to the Original Contributor."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L22)
+
+A reviewer who remembers that case has two places in ACD-1.4 to look at. Nelson's reply of 2005-11-14 to questions from the submitter's side speaks to both. It is one director's answer, not the
+board's statement.
+
+- **Contributions (§2.6), the nearer comparison.** ACD also says what licence a contribution comes in under. Asked whether a licence that puts every contribution under a BSD-style licence would
+  still discriminate, Nelson wrote [*"Probably not, because anybody could then do what they wanted with them."*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L479)
+  That is the shape of §2.6: the contributor becomes a Dedicator, and what they give goes to every You (§§1.6, 4.1, 8.1), so the project owner, a fork and a stranger receive the same rights in it.
+  The contributor can keep it out by saying so when submitting it, and a person who forks sends nothing back to anyone (§§10.1, 10.2). The text leaves to the project whether it asks a contributor for more
+  (§2.6), as any licence without such a clause does.
+- **The Steward (§§16.4, 16.5).** Asked about *"can never be"*, Nelson wrote:
+  [*"It's not the existance of an Original Contributor. Many licenses name"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L486)
+  [*"one such. It's the rights granted to the contributor."*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L487) As Steward, a person receives no code, and no right in anyone's Work beyond what every
+  You receives. The exception burdens nobody's distribution of the Work and asks nothing of contributors (§16.6); it concerns only who may issue a new text under the name.
+
+**What stays against us.**
+
+1. The words of the announcement fit the Steward: the role passes only if its holder assigns it (§16.5), so nobody earns it, however much they give to the text. No statement of the board says that a fixed role
+   which concerns only the licence text would pass. Approved licences reserve new versions to one named holder ([`submission-reference.md`](ACD-1.0.submission-reference.md) §4b), which shows
+   that the term is not new and not that it passes: they were approved before the present standards.
+2. Opinions that a difference in rights is acceptable did not save the OVPL. Mark Radcliffe, whom the same minutes list as
+   [General Counsel](rounds/2026-12-24-osi-board-minutes-2005-11-09-snapshot.txt#L20), had written on 2005-09-14
+   [*"I agree that such differences in rights is not discrimination under the OSD."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L38)
+   Bruce Perens (2005-04-11) had called the relationship asymmetrical [*"but not outside of Open Source"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L49), because a
+   further grant to one party does not discriminate [*"if the parties to whom the rights are NOT granted"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L50)
+   [*"are still getting sufficient rights for it to otherwise be considered an Open Source license."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L51)
+   Lawrence Rosen thought that under the OSD of the day [*"the OVPL should be approved"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L43), and added
+   [*"I don't like such special privileges in open source licenses"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L44). The board decided the other way, so we
+   do not offer any of the three as support.
+3. Pointing to an approved licence did not save it either. The submitter's side named the QPL, and Nelson answered: [*"What if we made a mistake *then*?"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L30)
+   [*"Should we be required to make the same mistake forever on?"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L31)
+
+Two remarks from the same years are about keeping a licence text fixed at all. Nelson, 2005-11-01:
+[*"You cannot change a single word of a license without losing approval."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L54) Nelson called this no official position, but a restatement of things
+the board had already voted on. Brian Behlendorf, 2004-11-07: [*"most Open Source licenses are themselves not subject to"*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L59)
+[*"modification without the consent of the author of the licenses."*](rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt#L60) Neither is about reserving a name to one
+person. Apart from the reply of 2005-11-14, the passages from the list are pieces returned by a fetch tool, not a byte copy; the reading is in `ACD-1.0.review-readings-4.md` §1.350 and §1.352.
 
 **⚠ And the converse.** Under the wide reading this instrument is *unusually* well placed in the
 vulnerable place — in respect of the Work it has no termination provision (§10.4: no permission

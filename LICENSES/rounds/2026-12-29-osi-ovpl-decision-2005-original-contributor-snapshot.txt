@@ -1,0 +1,60 @@
+Source: https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/
+Law: Messages in the public archive of license-discuss about the Open Vendor Public License, and two remarks on changing a licence text. Not a statute
+Articles: D1: Russell Nelson, license-discuss, Fri Nov 11 21:25:19 UTC 2005 (the announcement of the decision), D2: Russell Nelson, license-discuss, Sat Nov 12 17:17:14 UTC 2005, D3: Mark Radcliffe, license-discuss, Wed Sep 14 16:47:06 UTC 2005, D4: Lawrence Rosen, license-discuss, Wed Sep 14 17:48:43 UTC 2005, D5: Bruce Perens, license-discuss, Mon Apr 11 15:47:11 UTC 2005, D6: Russell Nelson, license-discuss, Tue Nov 1 15:52:46 UTC 2005, D7: Brian Behlendorf, license-discuss, Sun Nov 7 20:18:38 UTC 2004 (7 sections below; 32 lines of verbatim passages, 9 note lines)
+Retrieved: 2026-12-29 04:24:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: c18330acc39c3e076702038b37f5078cf02f78891fe30860ba9e740852815517 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.6, 16.4, 16.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== D1: Russell Nelson, license-discuss, Fri Nov 11 21:25:19 UTC 2005 (the announcement of the decision) =====
+(Note) The page address of each message stands under its heading. The tool was given the page address and asked for the author's own text in order; it was not shown our quotations. It returns a long sentence in pieces of under 125 characters, kept here one to a line.
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-November/011201.html
+"The OSI board has, with some reluctance, decided not to approve the Open Vendor Public License (OVPL)."
+"The other terms, related to the mandatory grant-back, we are less comfortable with."
+"The grant-back creates a situation that discriminates against parties who wish to make their own distribution"
+"of OVPL-licensed code."
+"These parties can never be an "Original Contributor"."
+"No matter how large their contribution, they will always be required to give their code back"
+"to the Original Contributor."
+"This, we adjudge, violates the "No Discrimination against persons or groups of persons" term"
+"of the Open Source Definition."
+"There must be a line somewhere, and after careful and thoughtful review we find that clause 5 of the OSD"
+"requires that we draw that line between the OVPL and OSI certification."
+===== D2: Russell Nelson, license-discuss, Sat Nov 12 17:17:14 UTC 2005 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-November/011208.html
+(Note) A reply to the submitter's side, which had pointed to the approved QPL.
+"What if we made a mistake *then*?"
+"Should we be required to make the same mistake forever on?"
+"As a guiding principle I must reject this."
+"The OVPL blesses *one* party as the recipient of a license to all contributions."
+"Under other licenses, any party may ask contributors to execute a copyright assignment."
+"In this regard you are mistaking the reason why the OVPL has not been approved."
+===== D3: Mark Radcliffe, license-discuss, Wed Sep 14 16:47:06 UTC 2005 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-September/010949.html
+"I agree that such differences in rights is not discrimination under the OSD."
+"Many of the existing licenses are not perfectly recipricol."
+===== D4: Lawrence Rosen, license-discuss, Wed Sep 14 17:48:43 UTC 2005 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-September/010953.html
+"The OVPL goes farther than the others--and some may want to amend the OSD to prevent this extreme--but under today's"
+"OSD, I've told others privately, the OVPL should be approved."
+"I've also told people privately that I don't like such special privileges in open source licenses."
+"I prefer equal reciprocity."
+===== D5: Bruce Perens, license-discuss, Mon Apr 11 15:47:11 UTC 2005 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-April/010021.html
+"Although the license to the original developer is onerous, It still allows you to freely redistribute the work."
+"The relationship is assymetrical, but not outside of Open Source."
+"An additional rights grant is not discriminatory under OSD #5 if the parties to whom the rights are NOT granted"
+"are still getting sufficient rights for it to otherwise be considered an Open Source license."
+===== D6: Russell Nelson, license-discuss, Tue Nov 1 15:52:46 UTC 2005 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2005-November/011175.html
+"Your assumption is correct.  You cannot change a single word of a license without losing approval."
+"I'm not stating an official position that has been voted on by the OSI board even though I'm a member of the board."
+"I do think that I'm restating things on the OSI website that the board has already voted on."
+===== D7: Brian Behlendorf, license-discuss, Sun Nov 7 20:18:38 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-November/008952.html
+"Please note that most Open Source licenses are themselves not subject to"
+"modification without the consent of the author of the licenses."
