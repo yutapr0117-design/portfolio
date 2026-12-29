@@ -1,7 +1,7 @@
 ---
 file: LICENSES/OSI-APPROVAL-PLAN.md
 audience: オーナー（一次読者）/ 次のセッションの実装者 / 週次の定期実行
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (ボトルネックの唯一の一覧) / LICENSES/FROZEN.md (凍結・投稿先・発信状態の単一ソース) / LICENSES/REVISION-PROTOCOL.md (1 ラウンドの手順とゲート) / LICENSES/ACD-1.0.review-rules.md (OSI の公表規則の原典読み)
 ---
 
@@ -162,6 +162,17 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
   B14（moderator / OSI との往復）。B1 には AI が依頼の材料を用意した（`QUESTIONS-FOR-COUNSEL.md`）。
   **B6 の名称は 2026-10-24 に AI が決めた**（改名しない）。
 - **第三者の見解を得る経路（未使用・2026-11-07 に確かめた）**: OSI の手続きは Debian / FSF / Fedora の承認を関連情報に挙げる。FSF の一覧は、新しいライセンスを書くなら `licensing@fsf.org` へ連絡するよう述べる。Debian の頁は、debian-legal がライセンスの提供者の問いにも答え、本文をメールに入れて尋ねるよう述べる（debian-legal の見解は助言にとどまる、とも述べる。我々の要約で、頁の写しは保存しておらず、逐語は未照合）。Fedora は Fedora の成果物に当たるライセンスを貢献者が出す形で、今は使えない（基準の語は 2022 年の告知で分かっている・`gap-measurements.md` §1.139）。尋ねるのはオーナーで、AI は送らない。**2026-11-15 追記（先例と理由）**: 元理事の Phipps 氏は 2017 年に、OSI・FSF・Debian のどれか 1 つだけが承認するライセンスを未解決の問題の印と呼び、3 者に通るかを提出前の点検に勧めた（`review-readings-2.md` §1.229・`against.md` #328）。自己点検の結果は `submission-osd.md` §3e。MPL 2.0 の起草者は 2010 年に OSI と同時に FSF にも一覧への掲載を求め、FSF と話を済ませていた（§1.235）。**逆側**: 答えが来る保証は無く、否定的な見解は開示する。提出の前提でもない。FSF は 0BSD について、表示を外すと安全に依拠できないと述べており（要約で読んだ・逐語は未照合）、§10.2 には不利な見解が来うる。 **FSF の一覧の一次資料を 2026-11-16 に取った**（`review-readings-4.md` §1.354）: 献呈と許諾の組の Unlicense は GPL と両立する自由ソフトウェアのライセンスとして載り、CC0 は特許の除外だけを理由にソフトウェアに勧められず（ACD は特許を許諾する）、0BSD と MIT-0 は通知を外せることを理由に自分の作品には勧めないとされる（ACD の §10.2 も同じ性質）。FSF に出せば、自由ソフトウェアの側に読まれつつ「勧めない」側に置かれる見込みが高い。勧めないことは不承認ではなく、OSI はこの評の後も MIT-0 を承認した（2020）。
+**第三者確認経路の証拠境界（2026-12-30）**: §3.6 の要約だけから、問い合わせ済み・承認済み・採用済みとは読まない。提出前に同じURLを再取得し、改訂日と窓口を更新する。
+
+| 経路 | 一次URL | このリポジトリで確認したこと | 位置づけ |
+|---|---|---|---|
+| OSI review process | https://opensource.org/licenses/review-process | 現行手続の入口。第三者一覧の評価ではなく、OSI提出の要件を定める | **規範**。外部団体の採否ではない |
+| FSF license list | https://www.gnu.org/licenses/license-list.html | 2026-11-16 の読みを `review-readings-4.md` に記録。ACDについてFSFへ照会した記録は無い | FSFの自由ソフトウェア上の評価。OSI承認ではない |
+| Debian license information | https://www.debian.org/legal/licenses/ | 2026-12-30 に再確認。debian-legal は助言で、実際の採否はftpmasters/パッケージ保守者。ACDへの照会・採用は無い | **助言/個別パッケージ判断**。抽象ライセンスの承認ではない |
+| Fedora licensing guidance | https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/ | 旧Wikiは上記の現行Docsへ移転する旨を表示。ACDをFedoraへ照会・採用した記録は無い | Fedoraのパッケージ方針。OSI承認ではない |
+
+**記録の限界**: 上表はURL・確認日・役割の境界を固定するだけで、第三者の見解、採用実績、法的結論を作らない。各サイトの改訂・移転・moderation・照会結果は、取得したURLと時刻を `rounds/` に保存してから状態を更新する。未照会の経路は常に「未使用」と書き、要約を承認や採用の証拠に昇格させない。
+
 - **第三者でなければ動かないもの**: B2（採用）。委員会が述べた解除の条件は関心の表明まで含むので（`board-decisions.md` §2c）、実在のプロジェクトに尋ねることはオーナーにできる。AI は作らない。発見されやすさの道も 1 つ在る。Hugging Face の識別子の一覧に ACD は無く、使う人は `license: other` で書くので絞り込みに出ない。一覧へ足す依頼はオーナーの行為で、OSI の承認とは独立に試せる（`gap-measurements.md` §1.151）。もっと低い水準を述べた記録もある。Richard Fontana 氏は 2013 年に、規則にはならなかった案として *"It needn't be a big community, maybe just a few reasonable people, but some credible showing that there's more than one person who supports the submission of the license for OSI approval."* と述べた（`rounds/2013-license-review-drafting-quality-cited-observed-2of2.txt`）。採用ではなく、そのライセンスに固有の小さな集まりが提出を支持していることを求める案である。list での賛成の一言だけでは足りない —— 同じ通で *"Not mere +1s on this list (license-review) by people who haven't previously reviewed the license prior to its submission."* と断っている。これも本人たちにしか作れない。
 - **OSI の判断に依存するもの**: B4 / B5 / B7 / B10 / B11 / B15。我々にできるのは論点を先に書いておくことだけ。
 - **我々の作業で動くもの**: B3 / B8 / B9 / B13 の根拠の検証と、errata の未解決点の整理・開示。1.5 草案（`ACD-1.5-DRAFT.txt`）は固定中なので、ここから本文や変更一覧を改める指示は出さない（2026-11-01 注: 旧文は「1.3 草案」。1.3 は 2026-10-25 に確定済み）。**2026-12-04 から**: 1.5 は 12-04 に確定・凍結し、このリポジトリに適用した（1.4 を少ない語で書き直した版・議題 66・68）。1.6 も 2026-12-25 に確定・凍結して適用した（提出しない版・議題 166）。次の草案は `ACD-1.7-DRAFT.txt` で、本文役の単独編集と 5 人の合議で改善を続ける。本申請には、その後の版（1.7 か 1.8〔2026-12-21 まで「1.6 か 1.7」・議題 136〕）を行動規範の改定の後に出す。
