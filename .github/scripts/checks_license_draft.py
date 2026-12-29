@@ -237,8 +237,8 @@ def run(ctx):
             _on468b = bool(_btxt468b and _btxt468b.exists())
             for _q in _mq468b(_t468.split("-" * 80, 1)[0], _lic468, _base468b if _on468b else None,
                               _btxt468b.read_text(encoding="utf-8") if _on468b else ""):
-                _bad468.append(f"468b: 冒頭の一覧が引く文 {_q[:60]!r} が本文に無い (試作で条を変えたら一覧の言い換えも直す"
-                               + (f"。ACD-{_base468b} の字なら、文がその版を名指すか、項の頭の [ ] の条に在ること)" if _on468b else ")"))
+                _bad468.append(f"468b: 冒頭の一覧が引く文 {_q[:60]!r} が引用元と合わない (草案の字と引用先を確認"
+                               + (f"。ACD-{_base468b} の版と条を文頭で直接引くときは、その条に在ること)" if _on468b else ")"))
         # ── 468r: 作用の条に「いまの状態」の語を置かない (後で偽になる文を恒久の本文に書かない) ─────────
         _op468r = re.search(r"(?ms)^1\. [A-Z].*?(?=END OF TERMS)", _lic468)
         _cl468r = dict(zip(*[iter(re.split(r"(?m)^  (\d+\.\d+) ", _op468r.group(0) if _op468r else "")[1:])] * 2))
