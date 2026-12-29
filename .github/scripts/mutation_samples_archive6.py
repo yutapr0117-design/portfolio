@@ -37,8 +37,9 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": "Check 444n: REUSE.toml の全 file への宣言を前の版へ戻す —— 2026-09-23〜11-08 に実際にこの状態だった (どの Check も読んでいなかった)",
     "file": ROOT / "REUSE.toml",
-    "find": f'SPDX-License-Identifier = "LicenseRef-{APPLIED_ID}"',
-    "replace": 'SPDX-License-Identifier = "LicenseRef-ACD-1.0"',
+    # 2026-12-29: rounds/ の自分の file にも同じ行を置いたので、全 file の宣言の次の行まで錨にする
+    "find": f'SPDX-License-Identifier = "LicenseRef-{APPLIED_ID}"\n\n# The received texts',
+    "replace": 'SPDX-License-Identifier = "LicenseRef-ACD-1.0"\n\n# The received texts',
 },
     {
     "name": "Check 238: og:image の 2 本目を属性の順序を変えて足す —— 先頭しか読まない Check 153 には見えず、旧 238 は属性順を固定していた",
