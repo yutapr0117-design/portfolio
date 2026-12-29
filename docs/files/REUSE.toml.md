@@ -1,7 +1,7 @@
 ---
 file: REUSE.toml
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-29
 canonical-ref: LICENSE (許諾の権威) / LICENSES/ACD-1.0.txt (本文) / LICENSES/ACD-1.0.against.md #106 / LICENSES/ACD-1.0.against.md #108
 ---
 
@@ -10,7 +10,8 @@ canonical-ref: LICENSE (許諾の権威) / LICENSES/ACD-1.0.txt (本文) / LICEN
 ## What
 
 **file 単位のライセンス情報**（REUSE Specification 3.3）。リポジトリ全体に
-`LicenseRef-ACD-1.4` を、`LICENSES/rounds/**` には `NOASSERTION` を割り当てる。
+適用中の版（`LICENSE` が名指す）を、`LICENSES/rounds/**` には `NOASSERTION` を割り当てる。その中でこのリポジトリが書いた file
+（`*-sent.txt`・`README.md`・`INVENTORY-*.md`）は、後に置いた 3 つ目の注釈で適用中の版へ戻す（2026-12-29）。
 注釈の存在は REUSE 適合の証明ではなく、適用版は root `LICENSE` と Check 444n で照合する。
 
 ## Why
@@ -58,8 +59,10 @@ REUSE 3.3 は comment header を **RECOMMENDED** と述べるだけで required 
 - **著作権行は「歴史的事実としての著作」であって存続する主張ではない**
   ——ACD-1.0 §3 が Covered Rights を放棄している。root `LICENSE` の
   *"Authorship remains a historical fact; the rights do not"* と同じ区別である。
-- **`LICENSES/rounds/**` は他人の言葉**なので `NOASSERTION` にしてある。
+- **`LICENSES/rounds/**` の受領文は他人の言葉**なので `NOASSERTION` にしてある。
   **保存しているのは記録であって、我々が権利を主張する対象ではない。**
+- **同じ directory でも、自分が書いた file は他人の言葉ではない。** 2026-12-29 まで、オーナーが送った投稿 6 通まで
+  「それぞれの著者」・`NOASSERTION` と書いていた。注釈は file 単位なので、受領文の file に我々が付けたヘッダは `NOASSERTION` のまま残る。
 
 ## Change impact
 
