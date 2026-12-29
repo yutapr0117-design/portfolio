@@ -1,4 +1,4 @@
-"""Read the generator's static READ_MISHITS declaration without executing it."""
+"""Read the generator's static census declarations without executing it."""
 from __future__ import annotations
 
 import ast
@@ -138,4 +138,58 @@ def read_mishits_failures() -> list[str]:
             actual = None
         if actual != expected:
             errors.append(f"READ_MISHITS self-test {name}: {actual!r} != {expected!r}")
+    return errors
+
+
+def patent_scope_errors(source: str, rows: list[list[str]]) -> list[str]:
+    """Compare census IDs with the generator's declared scope sets, without running it.
+
+    A swap can preserve every count while moving a licence out of the review.
+    This tests transcription, not the legal reading or the generator's execution.
+    """
+    tree = ast.parse(source)
+    nodes = list(_module_nodes(tree))
+    errors = []
+    for scope, name in (("S2", "SCOPE_ACTIVITY"), ("S3", "SCOPE_BEYOND")):
+        changes = [node for node in nodes if _changes(node, name)]
+        if len(changes) != 1 or changes[0] not in tree.body:
+            raise ValueError(f"{name}: expected one module-level declaration")
+        stmt = changes[0]
+        if not (isinstance(stmt, ast.Assign) and len(stmt.targets) == 1
+                and isinstance(stmt.targets[0], ast.Name) and isinstance(stmt.value, ast.Dict)):
+            raise ValueError(f"{name}: expected a literal dictionary")
+        expected = set()
+        for key in stmt.value.keys:
+            if not (isinstance(key, ast.Constant) and isinstance(key.value, str) and key.value.strip()):
+                raise ValueError(f"{name}: expected a literal SPDX ID")
+            if key.value in expected:
+                raise ValueError(f"{name}: duplicate SPDX ID {key.value}")
+            expected.add(key.value)
+        # Rows have passed census_table_rows (unique IDs, 11 columns, paired grants and scopes).
+        observed = {row[1].strip("`") for row in rows if row[5] == scope}
+        if observed != expected:
+            errors.append(f"{scope} / {name}: missing in census {sorted(expected - observed)}, "
+                          f"unexpected in census {sorted(observed - expected)}")
+    return errors
+
+
+def patent_scope_failures() -> list[str]:
+    source = 'SCOPE_ACTIVITY = {"A": "acts"}\nSCOPE_BEYOND = {"B": "products"}\n'
+    rows = [["", f"`{key}`", "", "", "明示", scope] for key, scope in zip("ABC", ("S2", "S3", "S1"))]
+    errors = []
+    for label, code, data, ok in (
+            ("valid", source, rows[::-1], True),
+            ("swap S2/S3", source, [rows[0][:5] + ["S3"], rows[1][:5] + ["S2"], rows[2]], False),
+            ("swap S1/S3", source, [rows[0], rows[1][:5] + ["S1"], rows[2][:5] + ["S3"]], False),
+            ("missing S2", source, rows[1:], False),
+            ("reassigned", source + "SCOPE_ACTIVITY = {}\n", rows, False),
+            ("mutated", source + "SCOPE_BEYOND.clear()\n", rows, False),
+            ("duplicate", source.replace('{"A":', '{"A": "other", "A":'), rows, False),
+            ("computed", source.replace('"A":', 'key(): '), rows, False)):
+        try:
+            valid = not patent_scope_errors(code, data)
+        except ValueError:
+            valid = False
+        if valid != ok:
+            errors.append(f"patent scope self-test: {label}")
     return errors
