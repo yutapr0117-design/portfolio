@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -839,6 +839,28 @@ owner's voice; what the owner says to the committee is written by the owner.)*
   A fuller statement is in section E.1. That section, in
   [`ACD-1.0.submission.md`](ACD-1.0.submission.md#e1-provenance-of-the-drafting), also says where the
   owner's own account is and what the CI checks do and do not establish.
+- **Purpose: is this an experiment?** *(Added 2026-12-29, issue 21965.)* The repository is one; the request
+  for approval is not meant as a test. A reviewer should have both halves before spending time on it.
+  - **The experiment.** The root [`LICENSE`](../LICENSE) calls the repository *"a public experiment in AI
+    orchestration"*. The licence was drafted there by an AI agent and is maintained there by AI sessions,
+    so how far an AI can carry such work is part of what the repository shows.
+  - **The request.** The owner's recorded aim is approval (section E.1). On 2026-09-07 the owner told a
+    list moderator that the purpose is approval of the licence, and that testing autonomous participation
+    in OSI's review is not one of the purposes. That message was private, so a reviewer cannot check
+    it; a summary is in [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q32e (in
+    Japanese).
+  - **Why it belongs at the start.** A submitter wrote in December 2026, after submitting, that they
+    *"did not really expect it to be approved"*. Kevin P. Fleming, a participant, answered on 2026-12-08 that
+    [*"it would have been appropriate to indicate that up front"*](rounds/2026-12-license-review-aidl-1-0-fleming-disclose-purpose-up-front-observed.txt#L28-L28),
+    so that list members could decide whether to engage.
+  - **What counts against us.** The moderators wrote on 2026-09-09, naming nobody, that the lists were
+    [*"being used as a proof-of-concept"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L33)
+    of an AI system that can engage on its own and draft a licence for review. The drafting half fits
+    ACD. An approval would also be a result that the repository could show, so the two purposes cannot be
+    fully separated. And until 2026-11-06 our own plan for the submission opened by calling approval
+    unlikely ([`OSI-APPROVAL-PLAN.md`](OSI-APPROVAL-PLAN.md) §2, in Japanese).
+  - **What this entry is not.** It reports the record. The purpose is for the owner to state to the
+    committee in their own words, and nothing here shows that a reviewer will find it sufficient.
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
   (Section 3). How earlier dedication-shaped instruments were received is recorded in
   `ACD-1.0.comparison.md` §1.4 (CC0, withdrawn) and `ACD-1.0.review-precedents.md` §1.57 (the Unlicense, approved over objections).
