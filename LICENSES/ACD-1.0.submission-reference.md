@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -37,7 +37,7 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 
 **The gap is one combination.** We found no approved licence that does all three of these:
 
-1. **It licenses the licensor's patents past the work itself**, for models and outputs made by processing it (§8.4). The licence reaches a claim *"only where the feature that infringes it results, in whole or in part, from the content of the Work"*. A claim on a training method the recipient chose, or on a model structure that owes nothing to the Work, stays outside.
+1. **It licenses the licensor's patents past the work itself**, for models and outputs made by processing it (§8.4). The licence reaches a claim *"only where the feature that infringes it results, in whole or in part, from the content of the Work"*. A claim on a training method, or on a model structure, stays outside if the Work neither teaches nor embodies it and it does not come from the Work's content; if the Work teaches the method, §8.4 reaches the claim even when the recipient chose the method *(corrected 2026-12-29)*.
 2. **It puts no condition on the recipient** in respect of the Work, other than in the recipient's capacity as a Dedicator (§10.1).
 3. **It gives the licensor no way to end the patent licence under its own terms**, including when the recipient sues (§8.2).
 
