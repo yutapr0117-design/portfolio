@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -196,7 +196,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 - OSD 3: §4.2 grants adaptation, modification and derivative works expressly; §4.3 attaches no condition to them; §4.5 lets them be distributed *"under any terms You choose"*, except that a Dedicator may not impose on its own material what §5 forbids. Second limb (*"under the same terms as the license of the original software"*): §4.5 covers it, and §16.3 lets anyone apply this text to material in which they hold or may hold rights of their own, so a derived work may carry ACD-1.4 itself.
 - OSD 5 and 6: §4.3 says the licence is not conditioned on who the user is or on the purpose of use.
-- OSD 9: §10.1 imposes no condition upon You in respect of the Work (other than in Your capacity as a Dedicator), so nothing attaches to other software distributed with it, and §4.3 conditions the licence on nothing.
+- OSD 9: Bundling alone leaves an independent module's licence unchanged (§4.3, §10.1, §10.2). A module intentionally submitted for inclusion may qualify as a Contribution (§1.9). A Dedicator who includes an expressly excluded module must identify it (§2.6).
 - OSD 1: §4.1 grants a royalty-free licence; §4.2 includes distributing, selling and sublicensing; §4.3 attaches no condition.
 - OSD 7: every recipient who exercises a permission holds the grant from the Dedicator directly, with no further licence and no act of acceptance — §1.6 makes You any person exercising a permission, §4.1 grants to You, §2.3 needs no acceptance, and §4.6 says that terms a distributor adds do not cut recipients off. §8.1 grants the patent licence to You in the same way, and §8.6 adds a covenant *"on the same footing as the covenants in Section 5"*.
 - All ten, each with the strongest argument the other way: `ACD-1.0.submission-osd.md`.
