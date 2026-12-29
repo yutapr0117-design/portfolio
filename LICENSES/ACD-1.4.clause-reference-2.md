@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -78,6 +78,48 @@ this answer. The 1.7 draft narrows the exception: a claim that rests only on kee
 attribution, or on nominative reference falls back inside the promises (its Section 5.4(a)). It does not name functional use either.
 
 **1.8 を開いたとき（issue #21807）**: §11.2 に当たる文（1.7 草案 6.2）へ、氏が改善として挙げた [*"This section does not prohibit any lawful use."*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L90) の型の 1 文を足すかを、語数（B3）と両側で比べる。逆側: 足すと「適法な使用は約束の内か」という新しい問いが立つ。氏は同じ通で、商標の節ごと削る方がよいとも書いている（[*"improvement to the license would be to delete Section 6 altogether"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L52)）。
+
+### Can the Dedicator stop a version that keeps the look of the Work? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**Mostly no, with one opening. ACD-1.4 gives away the copyright in the screens and promises not to bring a claim that
+copying them is unfair. But where the look itself works as a sign of who made the product (in the United States, trade
+dress), the promise may stop short. The text never mentions trade dress, and we do not say how a court would read it.**
+
+Interfaces, icons and packaging are where this matters. A person who changes the name of a program but keeps its
+screens has done what §4.2 permits, so the question is what is left to sue on.
+
+| Kind of claim about the look | Under ACD-1.4 | Good or bad for the recipient |
+|---|---|---|
+| Copyright in the screens, icons, style sheets | A Covered Right: surrendered (§3.1), licensed (§4.1), and not to be asserted (§5.1) | Good |
+| Registered design | The words leave three readings, disclosed as [E115](ACD-1.0.errata-2.md) | Open |
+| Imitation as such, with no need to show confusion. Japan: supplying goods that imitate [*「他人の商品の形態」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L24) (the form of another's goods), for three years [*「日本国内において最初に販売された日から」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L28) (from the first sale in Japan). Germany: taking unfair advantage of [*"die Wertschätzung der nachgeahmten Ware"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L33) (the reputation of the imitated product) | **Inside the promise, in our reading.** The second sentence of §5.1 covers *"any claim or cause of action, whether now known or unknown, that treats as wrongful"* a permitted use of the Work, and this claim is under none of the four exceptions: it is not a patent, a trademark or a name, a false statement, or an agreed payment | Good |
+| The look as a sign of origin. United States: [*"trade dress infringement"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17). Japan: a [*「商品の容器若しくは包装」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L23) (a container or package) that shows whose goods they are, where confusion follows. Germany: an imitation that causes [*"eine vermeidbare Täuschung der Abnehmer"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L32) (an avoidable deception of buyers) about its origin | **It can be read two ways.** §5.1 excepts claims *"under trademark rights or rights in a name"* | Bad, until settled |
+
+**The two readings of the last row.** *The promise covers it:* §11.1 lists *"any trademark, service mark, trade name,
+logo, or personal name"* and leaves trade dress out, and §15.1 prefers *"the reading that grants more to You"*. *It does
+not:* the United States statute speaks of trade dress [*"not registered on the principal register"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17),
+which takes for granted that trade dress can be registered there as marks are, so a Dedicator can call it a trademark
+right. A careful recipient should plan for the second reading.
+
+**What the law itself takes away from the claim.** In the United States, for trade dress that is not registered, the claimant must prove that
+the matter [*"is not functional"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L19). Japan's imitation rule leaves out a form that is [*「機能を確保するために不可欠」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L24) (indispensable to the function).
+
+**A worked example.** A Dedicator releases a photo editor called FOO under ACD-1.4. You ship it as BAR with the same
+toolbar, colours and icons. No copyright claim is left to the Dedicator, and a claim that BAR is an unfair copy breaks
+§5.1. A claim that buyers take the look alone to mean "made by the Dedicator" may survive. Changing the splash screen
+and the icon that serves as a logo removes most of that risk; ACD-1.4 does not require it (§10.1).
+
+**How this compares.** Apache-2.0 keeps back [*"the trade names, trademarks, service marks, or product names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19). It does not
+name trade dress either, and it makes no promise about unfair-copying claims. So the opening is not special to ACD, and
+the third row is something ACD-1.4 adds.
+
+**Against us.** (1) A text that says it gives away every right it reaches, and is written for non-lawyers, should say
+whether the look is included; this one does not. (2) The later texts keep the opening: ACD-1.6 §5.4(a) excepts
+*"anything done under rights in a trademark or a name used as an indication of origin"* and does not mention trade dress
+either. (3) The promise binds the Dedicator and those who take over the rights (§§2.8, 5.3), not a stranger with a look of
+their own. (4) We read three countries' statutes, in short passages returned by a fetch tool, and no case law. No lawyer has read this answer.
 
 ## §12. MORAL RIGHTS
 
