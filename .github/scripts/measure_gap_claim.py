@@ -26,6 +26,7 @@ ACD-1.0 §6 / §8.4 / §9 が扱う主題の語が現れるか。
     python3 .github/scripts/measure_gap_claim.py --verbose       # 該当 licenseId と向きごとの文も出す
     python3 .github/scripts/measure_gap_claim.py --texts DIR     # DIR/<licenseId>.txt を読む（census の cache と同じ形）
     python3 .github/scripts/measure_gap_claim.py --wp-json F...  # opensource.org の WP API の license ページ（content.rendered）
+        --verbose はファイルの間でも指定可。--wp-json は 1 回だけ指定し、全ページを並べる。
         取得元: WP_LICENSE_API の page=1, 2, … を順に取って保存したもの（この道具は取得しない）。
         出力に各 file の sha256 の先頭を出すので、取得の記録（日付と sha256）と結べる
     python3 .github/scripts/measure_gap_claim.py --self-test     # 向きの仕分けを固定の文で確かめる（ネットワーク不要）
@@ -257,7 +258,7 @@ def self_test() -> int:
 
 
 def report_regressions() -> list[str]:
-    """実ファイルと main() で、再読用の文を先頭1件や200字に縮めないことを確かめる。"""
+    """実ファイルと main() で、詳細表示が該当文を切り詰めず、入力ページを落とさないことを確かめる。"""
     import contextlib
     import io
     import tempfile
@@ -269,6 +270,7 @@ def report_regressions() -> list[str]:
     other = "The author intends reliance on the final written assurance."
     texts = [first, second, other]
     rendered = {}
+    bad = []
     with tempfile.TemporaryDirectory(prefix="gap-output-controls-") as tmp:
         (Path(tmp) / "Synthetic.txt").write_text("\n".join(texts), encoding="utf-8")
         for verbose in (False, True):
@@ -276,7 +278,36 @@ def report_regressions() -> list[str]:
             with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as output:
                 code = main()
             rendered[verbose] = (code, output.getvalue())
-    bad = []
+
+        # 2 ページ目だけが命中。表示指定の位置で件数も入力の記録も変えてはならない。
+        a, b = (str(Path(tmp) / name) for name in ("one.json", "two.json"))
+        for path, body in ((a, "Any use."), (b, "Machine learning. Patent on output.")):
+            page = {"slug": Path(path).stem, "content": {"rendered": body}}
+            Path(path).write_text(json.dumps([page]), encoding="utf-8")
+        wp = ["--wp-json", a, b]
+        invalid = [["--wp-json", a, "--wp-json", b], ["--wp-json", a, "--typo", b],
+                   ["--texts", tmp, tmp], ["--texts"], ["--wp-json"], ["--texts", tmp, *wp],
+                   ["--wp-jsn", a]]
+        baseline = None
+        positions = [wp[:i] + ["--verbose"] + wp[i:] for i in range(len(wp) + 1)]
+        for args in [wp, *positions, *invalid]:
+            with patch.object(sys, "argv", ["measure_gap_claim.py", *args]), \
+                    patch.object(urllib.request, "urlopen", side_effect=AssertionError("unexpected network lookup")), \
+                    contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+                code = main()
+            output = out.getvalue()
+            if args in invalid:
+                if code != 2 or output or "STOP:" not in err.getvalue():
+                    bad.append(f"invalid corpus arguments accepted: {args}")
+                continue
+            if (code or not all(name + " sha256" in output for name in ("one.json", "two.json"))
+                    or not all(re.search(r"^  " + term + r"\s+1\b", output, re.M)
+                               for term in ("machine learning", "output near patent"))):
+                bad.append(f"second WordPress page missing: {args}")
+            if "--verbose" in args:
+                if baseline is not None and output != baseline:
+                    bad.append("WordPress evidence changed with --verbose position")
+                baseline = output
     detail = rendered[True][1]
     if not all(text in detail for text in texts):
         bad.append("verbose output omitted a matching sentence or truncated its qualifier")
@@ -298,17 +329,20 @@ def _get(url: str) -> str:
 
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
-    if "--texts" in argv and "--wp-json" in argv:
-        raise SystemExit("Select one corpus: --texts DIR or --wp-json FILE...")
-    if "--texts" in argv:
-        d = Path(argv[argv.index("--texts") + 1])
+    # 表示の指定は母集団を変えない。入力の全体を確かめてからファイルを開く。
+    args = [arg for arg in argv[1:] if arg != "--verbose"]
+    mode, *paths = args or [None]
+    if args and (mode not in ("--texts", "--wp-json") or not paths
+                 or any(not path or path.startswith("-") for path in paths)
+                 or (mode == "--texts" and len(paths) != 1)):
+        raise ValueError("Use one --texts DIR or one --wp-json FILE [FILE ...], or omit both for SPDX")
+    if mode == "--texts":
+        d = Path(paths[0])
         files = sorted(d.glob("*.txt"))
         return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8", errors="replace")) for f in files]
-    if "--wp-json" in argv:
+    if mode == "--wp-json":
         pages, digests = [], []
-        for f in argv[argv.index("--wp-json") + 1:]:
-            if f.startswith("--"):
-                break
+        for f in paths:
             raw = Path(f).read_bytes()
             digests.append(f"{Path(f).name} sha256 {hashlib.sha256(raw).hexdigest()[:12]}")
             batch = json.loads(raw.decode("utf-8"))
@@ -334,7 +368,7 @@ def _corpus(argv: list[str]):
 
 
 def main() -> int:
-    if "--self-test" in sys.argv:
+    if [arg for arg in sys.argv[1:] if arg != "--verbose"] == ["--self-test"]:
         return self_test()
     verbose = "--verbose" in sys.argv
     try:
