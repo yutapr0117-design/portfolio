@@ -387,13 +387,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > A pass supports that limited check; it does not prove that no other
 > project-specific wording could enter the text. Reusability still needs reading.
 >
-> **9. Licence must not restrict other software.** Section 4.3 attaches no condition of any kind to the
-> licence and Section 10.1 imposes none upon You in respect of the Work, so there is nothing that could reach other software. For a distributor bundling an ACD program with an independently licensed program, Section 10.2 requires no particular licence for the neighbouring program. A distributor that also dedicates its own contribution has separate undertakings for the material it dedicates (§§2.6, 5; ACD-1.4 Section 4.5 says so expressly).
-> Section 4.5 expressly covers
-> "any adaptation or collection containing" the Work and disclaims any obligation
-> on You in respect of Your recipients. No term reaches other software distributed
-> alongside it, and Section 4.6 confirms that terms You add govern what You give and do not
-> narrow what the Dedicator has already given.
+> **9. Licence must not restrict other software.** Under ACD-1.4, bundling an independent utility with the Work does not require licensing the utility under ACD ([Sections 4.5–4.6](ACD-1.4.txt#L248-L263), [10.1–10.2](ACD-1.4.txt#L471-L478)).
+> Suppose the utility’s author sends it to the Dedicator, explicitly marks it as not being a Contribution and separately permits a packager to ship it. The packager is only a recipient of the ACD program.
+>
+> - **The packager adds the utility independently.** Neither the packager nor the Dedicator takes on an identification duty under [Section 2.6](ACD-1.4.txt#L168-L182) just because the programs travel together.
+> - **The Dedicator directs the packager to add it.** The same two programs ship, but the Dedicator now causes the excluded utility to be included and undertakes to identify it in a form accompanying the Work. The duty concerns other software, yet it sets no terms for using that software and does not pass to the packager.
+>
+> The harder [OSD 9 objection](ACD-1.0.submission-osd.md#acd-osd-9-objection) concerns submission itself. If the author instead intentionally offers the utility for inclusion through a repository offering the Work publicly with an ACD-1.4 notice, without opting out, even a non-derivative utility can qualify under [Section 1.9](ACD-1.4.txt#L121-L128). Section 2.6 then makes the author a Dedicator for that contribution, within the limits of [Section 2.7](ACD-1.4.txt#L184-L188).
 >
 > **10. Licence must be technology-neutral.** No term depends on a technology,
 > interface or medium. Section 2.3 requires no click-through or other act of
