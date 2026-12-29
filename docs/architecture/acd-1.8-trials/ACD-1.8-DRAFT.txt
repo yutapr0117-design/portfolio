@@ -44,25 +44,23 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        another's. Neither succession to a Dedicator nor inclusion in Section 7.2
        makes a person a Dedicator.
 
-  1.4  "You" means every person or automated system, whether or not exercising a
-       permission given here. Each permission an automated system exercises
-       extends equally to its operator and anyone it acts for.
+  1.4  "You" means every person or automated system, even without exercising any
+       permission here. A permission an automated system exercises extends
+       equally to its operator and everyone it acts for.
 
-  1.5  "Moral Rights" means the rights of authors or performers to be
-       identified, to object to derogatory treatment and to control first
-       publication, and all other rights of a personal character conferred on
-       them by law now or later. Moral Rights include rights the law declares
-       inalienable.
+  1.5  "Moral Rights" means authors' and performers' rights to identification,
+       to object to derogatory treatment and to control first publication, and
+       all other rights of a personal character the law confers on them now or
+       later, including inalienable rights.
 
-  1.6  "Covered Rights" means every right in the Work the Dedicator holds or may
-       later hold anywhere, whether or not presently known or subsisting. These
-       include copyright, rights in performances, recordings and broadcasts, sui
-       generis database rights, rights against unfair extraction, and any
-       similar right. Covered Rights exclude patent rights, Moral Rights, rights
-       in trademarks and names, and data protection, privacy, publicity and
-       personality rights. A right that is a Covered Right when the Dedicator
-       applies this Dedication or at any later time remains one after the
-       Dedicator ceases to hold it.
+  1.6  "Covered Rights" means all rights in the Work the Dedicator holds
+       anywhere when applying this Dedication or later, whether or not presently
+       known or subsisting. They include copyright, rights in performances,
+       recordings and broadcasts, sui generis database rights, rights against
+       unfair extraction and similar rights. They exclude patent rights, Moral
+       Rights, trademark and name rights, and data protection, privacy,
+       publicity and personality rights. Once covered, a right remains covered
+       after the Dedicator ceases to hold it.
 
   1.7  "Patent Claims" means claims of patents that the Dedicator owns, solely
        or jointly, or controls, when applying this Dedication or at any later
@@ -125,18 +123,17 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
 2. DEDICATION, LICENCE, AND COVENANT
 
-  2.1  Dedication. Subject to the exception that follows, the Dedicator
-       irrevocably surrenders all Covered Rights, for their full terms including
-       any extension, restoration or revival, and places the Work in the public
-       domain wherever such an act is given effect. A co-owner's share is
-       excepted if surrender would pass it to another co-owner, but only until
-       every other co-owner of that right has applied this Dedication to its
-       share or is bound by it under Section 7.2. Surrender transfers no rights.
-       The Dedicator likewise waives any Covered Right the law permits to be
-       waived but not surrendered. The surrender and the waiver include any
-       right, whether it arose before or after this Dedication was applied,
-       under the Covered Rights to compensation, remuneration, levy, or royalty.
-       Neither reaches a right the Dedicator has under a licence.
+  2.1  Dedication. Subject to the exception below, the Dedicator irrevocably
+       surrenders all Covered Rights for their full terms, including extensions,
+       restorations and revivals, placing the Work in the public domain wherever
+       such an act is given effect. If surrender would pass a co-owner's share
+       to another co-owner, that share is excepted until every other co-owner of
+       that right has applied this Dedication to its share or is bound under
+       Section 7.2. Surrender transfers nothing. The Dedicator likewise waives
+       Covered Rights the law permits to be waived but not surrendered.
+       Surrender and waiver include past and future rights to compensation,
+       remuneration, levies and royalties under Covered Rights. Neither reaches
+       rights the Dedicator holds under a licence.
 
   2.2  Licence. The Dedicator grants You a licence to exercise all Covered
        Rights for any purpose, in any form (including source and object code),
@@ -287,42 +284,40 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Dedication limits no permission by field of endeavour, jurisdiction,
        purpose, scale, or any person's, group's or technology's identity.
 
-  4.3  You may distribute the Work, and any adaptation or collection containing
-       it, on any terms You choose, including terms incompatible with this
-       Dedication. Those terms govern what You give and do not narrow what the
-       Dedicator gives. Section 4.3 permits no person to impose what Section 5
-       forbids that person to impose.
+  4.3  You may distribute the Work and any adaptation or collection containing
+       it on any terms, even incompatible ones. They govern what You give
+       without narrowing what the Dedicator gives. Section 4.3 permits no person
+       to impose what Section 5 forbids them to impose.
 
-  4.4  Under this Dedication, the Dedicator's requests, preferences and
-       expectations about Covered Material, however phrased, including for
-       attribution or citation, constitute no condition, create no obligation
-       and limit no permission.
+  4.4  Under this Dedication the Dedicator's requests, preferences and
+       expectations concerning Covered Material, however phrased, including for
+       attribution or citation, impose no condition or obligation and limit no
+       permission.
 
 5. FURTHER COVENANTS
 
-  5.1  The Dedicator covenants not to impose, by contract, terms of service,
-       acceptable-use policy, access condition, registration requirement or any
-       other collateral means, in respect of the Work, anything derived from it,
-       or any Result by reason of its being a Result, a condition, obligation,
-       or restriction that this Dedication does not itself impose.
+  5.1  For any Result as such, the Work or anything derived from it, the
+       Dedicator covenants against imposing any condition, obligation or
+       restriction beyond those this Dedication imposes by contract, service
+       terms, acceptable-use policy, access condition, registration requirement
+       or other collateral means.
 
-  5.2  The Dedicator covenants not to assert rights concerning any technological
-       measure restricting access to or use of a copy of the Work made
-       available, or invoke against You any law concerning circumvention of such
-       a measure. The Dedicator authorises the circumvention of any such
-       measure, and the removal or alteration of any information that identifies
-       the Work, its author, a holder of a right in it, or terms of its use,
-       including any number or code representing that information (except an
-       alteration making a false representation described in Section 6.3), in
-       each case applied or attached, at any time, by or on behalf of the
-       Dedicator to a copy of the Work that has been made available, for the
-       purpose of any use this Dedication permits or purports to permit. The
-       Dedicator waives any power under such a law or a law concerning such
-       information to forbid either.
+  5.2  The Dedicator covenants neither to assert rights concerning technological
+       measures restricting access to or use of a copy of the Work made
+       available, nor to invoke circumvention law against You concerning them.
+       For uses this Dedication permits or purports to permit, the Dedicator
+       authorises circumvention of such measures and removal or alteration of
+       information identifying the Work, its author, a holder of rights in it or
+       its terms of use, including numbers or codes representing that
+       information. This excludes alterations making false representations under
+       Section 6.3. The authorisation reaches only measures and information
+       applied or attached at any time by or for the Dedicator to a copy of the
+       Work made available. The Dedicator waives any power under laws concerning
+       circumvention or that information to forbid either action.
 
-  5.3  The Dedicator covenants not to assert that, for want of consideration or
-       formality, this Dedication is revocable or ineffective. To the fullest
-       extent the law permits, the Dedicator is estopped from doing so.
+  5.3  The Dedicator covenants not to claim this Dedication revocable or
+       ineffective for lack of consideration or formality and, to the fullest
+       extent the law permits, is estopped from doing so.
 
   5.4  Sections 2.5(d) and 5.1 do not reach:
 
@@ -452,16 +447,15 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
 8. NO WARRANTY AND LIMITED LIABILITY
 
-  8.1  TO THE FULLEST EXTENT THE LAW PERMITS, THE WORK IS PROVIDED "AS IS",
-       WITHOUT WARRANTY OR CONDITION OF ANY KIND, EXPRESS, IMPLIED, OR
-       STATUTORY, INCLUDING ANY WARRANTY OF TITLE, NON-INFRINGEMENT,
-       MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE, AND THE DEDICATOR
-       DOES NOT WARRANT ANY RIGHT'S EXISTENCE IN THE WORK, THE DEDICATOR'S
-       HOLDING OF SUCH A RIGHT, OR ANY SECTION'S EFFECTIVENESS IN ANY
-       JURISDICTION. Section 8.1 does not limit Section 5.3 or the reliance that
-       Section 7.1 invites, and neither of those Sections warrants that any
-       Section is effective. The Dedicator need not maintain, support, defend or
-       keep available the Work.
+  8.1  TO THE FULLEST EXTENT THE LAW PERMITS, THE WORK COMES "AS IS", WITHOUT
+       EXPRESS, IMPLIED OR STATUTORY WARRANTY OR CONDITION OF ANY KIND,
+       INCLUDING TITLE, NON-INFRINGEMENT, MERCHANTABILITY OR FITNESS FOR A
+       PARTICULAR PURPOSE, AND THE DEDICATOR DOES NOT WARRANT THAT RIGHTS IN THE
+       WORK EXIST, THAT THE DEDICATOR HOLDS THEM OR THAT ANY SECTION IS
+       EFFECTIVE ANYWHERE. Section 8.1 limits neither Section 5.3 nor reliance
+       invited by Section 7.1. Neither of those Sections warrants any Section's
+       effectiveness. The Dedicator need not maintain, support, defend or keep
+       the Work available.
 
   8.2  TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON
        ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION
@@ -483,13 +477,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
 9. CONSTRUCTION
 
-  9.1  As to Covered Material, this Dedication is to be construed to give the
-       widest permission and impose the least obligation upon You that its words
-       allow. For Covered Material, the reading giving You more prevails. No
-       rule construing this Dedication against its drafter or construing grants
-       narrowly against grantees applies. Section 9.1 does not apply to Section
-       8, or operate in favour of a person in that person's capacity as a
-       Dedicator or as a person Section 7.2 binds.
+  9.1  As to Covered Material, this Dedication is construed to give You the
+       widest permission and least obligation its words allow, and the reading
+       giving You more prevails. No rule construing this Dedication against its
+       drafter or grants narrowly against grantees applies. Section 9.1 neither
+       applies to Section 8 nor favours anyone as Dedicator or as someone
+       Section 7.2 binds.
 
   9.2  A Section, or any part of one that can stand alone, held invalid or
        unenforceable in a jurisdiction is, where lawful, reformed there as
@@ -608,9 +601,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             identifier that no earlier text published by the Steward or a former
             Steward, other than a draft identified as such, has borne.
 
-  10.6 "The Steward" means the person who first published this text under its
-       name and identifier or, following assignment, the role's last assignee
-       from the role's holder.
+  10.6 "The Steward" means the first publisher of this text under its name and
+       identifier or, after assignment, the role's last assignee from the role's
+       holder.
 
   10.7 Sections 10.5 and 10.6 concern this text as a document. They are not
        terms of the Work and impose nothing upon You in respect of the Work.
