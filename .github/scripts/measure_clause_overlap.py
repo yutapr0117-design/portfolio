@@ -46,7 +46,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses, unresolved_references
+from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
 
 from moved_clauses import clauses as split_clauses
 from _lib_reliance_wrap import wrapped_reliance
@@ -614,13 +614,13 @@ def guard(path: Path) -> int:
     for head, w in _why:
         print(f"#   ・ {w!r}: {head}")
     # 1.8 の草案は LICENSES/ の外 (docs/architecture/acd-1.8-trials/) で書くので、作業中の草案だけを読む 468 系の
-    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・列挙や範囲の一部が欠けた
+    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・在る条を 1 つも指さない
     #   Section の参照・80 桁を越える行 —— を、ここで同じ関数で当てる。
     from _lib_draft_counts import defined_term_uses
     _, undefd = defined_term_uses(cl)
-    dang = unresolved_references(body(_txt), cl)
+    dang = [(k, m.group(1)) for k, v in cl.items() for m in _REF.finditer(v) if not referenced_clauses(m.group(1), cl)]
     wide = [i for i, ln in enumerate(_txt.split("-" * 80, 1)[-1].splitlines(), 1) if len(ln) > 80]
-    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・解決できない参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
+    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・指す条の無い参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
     for b in undefd:
         print(f"#   ⚠ {b}")
     for k, e in dang:
@@ -633,12 +633,30 @@ def guard(path: Path) -> int:
     deon = sorted({mm.group(0).lower() for p in DEONTIC_468G for mm in re.finditer(p, lic, re.I)})
     nonascii = sum(1 for ch in _txt if ord(ch) > 127)
     secs = [int(x) for x in re.findall(r"^(\d+)\. [A-Z]", lic, re.M)]
+    from _lib_english_section_refs import numbering_errors
+    # 「Clause numbers follow ACD-X.Y」と明記した試作だけ、末尾の脱落も元の番号と照らす。
+    # 項の消失は意図した変更もあるので、意味の判定はしない (513 は ADVISORY)。
+    follow = re.search(r"Clause numbers follow ACD-([0-9]+\.[0-9]+)\.", _hdr)
+    baseline = ""
+    if follow:
+        previous = _ROOT / "LICENSES" / f"ACD-{follow[1]}-DRAFT.txt"
+        try:
+            baseline = body(previous.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError) as exc:
+            print(f"#   ⚠ 番号の基準 {previous.name} を読めない: {exc}")
+            return 1
+        if not baseline.strip():
+            print(f"#   ⚠ 番号の基準 {previous.name} の本文が空")
+            return 1
+    gaps = numbering_errors(body(_txt), baseline)
     badsec = secs != list(range(1, len(secs) + 1))
     print(f"# {path.name}: 本文側の義務語 {len(deon)} 件・非 ASCII {nonascii} 字・節番号の連番 {'崩れ' if badsec else 'OK'}")
     if deon:
         print(f"#   ⚠ 468g: {deon}")
     if badsec:
         print(f"#   ⚠ 節番号: {secs}")
+    for gap in gaps:
+        print(f"#   ⚠ 条・小項目の番号: {gap}")
     # 識別子の形と版の揃い (2026-12-28・機械層 d39bc1・議題 196): 1 行目の「X-N.M -- 」・`Short identifier:`・本文の
     #   LicenseRef-X-N.M と "X-N.M" (X は ACD か Autonomous-Commons-Dedication) が 1 つの形と版に揃う。形を替える採用で
     #   一部だけ替え残すと、利用者が付ける tag と本文が名乗る識別子が食い違う (版を名指さない 10.5 の "ACD-" は数えない)
@@ -651,7 +669,7 @@ def guard(path: Path) -> int:
     print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
     if idbad:
         print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
-    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or idbad else 0
+    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or gaps or idbad else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:
