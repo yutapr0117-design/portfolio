@@ -1,0 +1,41 @@
+Source: https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_4&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_5&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_121&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_124&law_full_text_format=json
+        https://laws.e-gov.go.jp/api/2/law_data/129AC0000000089?elm=MainProvision-Article_126&law_full_text_format=json
+Law: 民法（明治二十九年法律第八十九号）
+Articles: 第四条, 第五条, 第百二十一条, 第百二十四条, 第百二十六条 (5 sections below; 10 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-29 16:27:00 UTC by claude-duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e5727073f51e15f42288fd0efb622f7bc58beb86ef6f64e1749268d6928e9362 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 2.2, 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 民法 第四条 (成年) =====
+「年齢十八歳をもって、成年とする。」
+（注）版: law_revision_id 129AC0000000089_20260624_508AC0000000045。WebFetch の道具は、この条を 2026-10-20 05:01 UTC に取った手元の写しから返したと表示した。
+
+===== 民法 第五条 (未成年者の法律行為) =====
+「未成年者が法律行為をするには、その法定代理人の同意を得なければならない。」
+「ただし、単に権利を得、又は義務を免れる法律行為については、この限りでない。」
+「２　前項の規定に反する法律行為は、取り消すことができる。」
+「３　第一項の規定にかかわらず、法定代理人が目的を定めて処分を許した財産は、その目的の範囲内において、未成年者が自由に処分することができる。」
+「目的を定めないで処分を許した財産を処分するときも、同様とする。」
+（注）版は上と同じ。項の番号（２・３）と全角の空白はこの写しで入れた。この条には、手元の写しから返したという表示は無かった。
+
+===== 民法 第百二十一条 (取消しの効果) =====
+「取り消された行為は、初めから無効であったものとみなす。」
+（注）WebFetch の道具は、この条を 2026-10-25 15:51 UTC に取った手元の写しから返したと表示した。
+
+===== 民法 第百二十四条 (追認の要件) =====
+「取り消すことができる行為の追認は、取消しの原因となっていた状況が消滅し、かつ、取消権を有することを知った後にしなければ、その効力を生じない。」
+（注）1 項だけを置く。2 項は、法定代理人が追認するときと、同意を得て本人が追認するときの例外。道具は 2026-10-12 11:32 UTC の手元の写しから返したと表示した。
+
+===== 民法 第百二十六条 (取消権の期間の制限) =====
+「取消権は、追認をすることができる時から五年間行使しないときは、時効によって消滅する。」
+「行為の時から二十年を経過したときも、同様とする。」
+（注）道具は 2026-10-12 11:33 UTC の手元の写しから返したと表示した。
+（注）読み: 権利を手放す献呈は「単に権利を得、又は義務を免れる」行為に当たらない読みが立ち、同意が無ければ取り消せる側に入る。5 条は、錯誤の 95 条 4 項のような、善意・無過失の第三者を守る文を持たない（この条の中では）。逆側: 法定代理人が処分を許した財産なら自由に処分できる（3 項）。自分の書いたコードがそれに当たるかは条文から決まらない。
