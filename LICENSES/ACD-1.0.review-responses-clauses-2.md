@@ -361,10 +361,31 @@ of copyright** or words of the same purport **that such person knows to be false
 > what they answer for. Most other one-sided provisions run against the Dedicator: §3 gives up
 > rights, §§4 and 8 grant them, §12 gives up the enforcement of moral rights, and under §§10.1 and
 > 10.4 a recipient is asked for nothing in respect of the Work and can lose no permission under the
-> Dedication. The other thing kept on the grantor's side is §16.4, which reserves the name and the
-> identifier, on a modified text, to the Steward. Section 14.2 limits the protection: it leaves in
+> Dedication. Section 14.2 limits the protection: it leaves in
 > place the Dedicator's liability for asserting a claim, or exercising a right, in breach of the
 > covenants it lists.
+>
+> **Those two are not all that stays on the Dedicator's side.** In the text of ACD-1.4 we find four more
+> things (the limits of the patent licence, such as §8.5, are answered under §8):
+>
+> - *Names and trademarks.* §11.1 grants no right in them, and §§5.1 and 5.2(b) leave the Dedicator free to
+>   rely on them.
+> - *Agreed payments.* The same two covenants except a payment You agreed to make for a copy, or for a
+>   service that is not permission to use the Work.
+> - *The Dedicator's other material and its own service.* The last paragraph of §5.2 keeps Section 5 off the
+>   terms the Dedicator sets there, for example on a model it trained on the Work (errata E67, E68).
+> - *Answers to a false statement.* §§5.1, 5.2(d) and 12.5 leave the Dedicator's own claims open where someone
+>   says falsely that the Dedicator made or endorsed something (§11.3).
+>
+> The first three leave the Dedicator where every recipient already is. No covenant binds a recipient as such, and
+> §4.5 lets a recipient distribute the Work under any terms, so a recipient may also keep its marks, charge
+> for a copy, and set terms on its own model or service. The fourth is about truth, not about the Work. None
+> of the four takes back a permission. A reviewer may still count them.
+>
+> §16.4 is a different matter. It reserves the name and the identifier, on a modified text, to **the Steward**:
+> whoever first published the text, or the person the role was last assigned to (§16.5). A Dedicator who is
+> not the Steward gets nothing from it. It is the one term that lets a role do what nobody else
+> may, and it concerns the text as a document (§16.6).
 >
 > **Approved licences do not all have this form.** Until 2026-12-25 this answer said that every
 > approved licence carries the same disclaimers. That was wrong. Of the 141 OSI-approved licences on
@@ -434,6 +455,7 @@ Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添�
 （`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も無い。
 **この答えが示さないこと**: 免責にこの基準を当てた判断は見つかっていないだけで、当たらないと決まったのではない。承認済みの前例は OSI を縛らない。
 一人称の文は、合議 議題 30 により事実の文へ替えた。
+**2026-12-29 訂正（issue 21917）**: 旧文は、免責のほかに献呈者の側に残る物を「もう 1 つ、§16.4」とだけ書いていた。誤りは 2 つ。(1) 1.4 の字では、名前と商標（§11.1・§5.1・§5.2(b)）、合意した支払い（§5.1・§5.2(b)）、献呈者の他の素材と自分の役務（§5.2 の末の段）、虚偽の表示への請求（§5.1・§5.2(d)・§12.5）も残る。(2) §16.4 は Steward の物で、Steward でない献呈者には何も残さない。入口（`REVIEWERS.md`）の基準の表と `submission-osd.md` §3b-i の表は §5.2 の末の段を既に挙げており、この答えだけが少なく数えていた。**逆側**: 優位に見える項を自分から増やして渡すことになる。「受け手も同じことができる」は我々の読みで、この基準をこの 4 つに当てた記録は見つけていない。
 
 **Q. EU のサイバーレジリエンス法は、製造者と *open-source software steward* に脆弱性への対処を求める。ACD を当てると、そのどちらかになるのか。§13.3 はその義務を外すのか。（2026-12-27 追加・issue 21722）**
 

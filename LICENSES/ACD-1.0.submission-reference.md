@@ -667,7 +667,10 @@ reusable licence should not do (2019-02-11): three about reusing the licence tex
 **The Steward exception, stated here rather than left to be found.** ACD-1.4 §16.4 lets anyone copy the text
 verbatim and lets anyone distribute a modified text under a different name. What it closes is the name
 "Autonomous Commons Dedication" and any identifier in the `ACD-` number family, *"except by the Steward"*, and
-only for *"a new version under a version number and identifier"* that no earlier published text has borne. §16.5
+only for *"a new version under a version number and identifier that no earlier text the Steward or a former Steward
+has published, other than a draft identified as such, has borne"*. So the limit is not on every earlier text: a
+number that only a labelled draft, or only a text published by someone else, has borne is still open to the Steward
+*(corrected 2026-12-29; this said "no earlier published text", a tighter limit than §16.4 sets)*. §16.5
 defines the Steward as whoever first published the text under its name and identifier, or the person to whom the
 role was last assigned. That is a power held by one party and written into the licence.
 
