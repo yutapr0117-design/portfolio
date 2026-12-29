@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-POSTING.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-25
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計の単一 canonical) / LICENSES/ACD-1.0.against.md #119
 ---
 
@@ -32,6 +32,10 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計の単�
 - **行動の所在はここ 1 箇所である。** 投稿の可否はオーナーの判断であり、AI は代行しない。
 - **開示（`submission.md` §E.1）を薄めて回避してはならない。**
 - 一次資料は `rounds/2026-09-09-license-{discuss,review}-osi-moderators-observed.txt`（無改変）。
+
+## 2026-12-30 update
+
+送信控え・moderator の前提条件・公開アーカイブ到達・license-review 開始を4状態に分離する証拠台帳を canonical 側へ追加した。`POSTING-STATUS: active` を配信成功と読まない。
 
 ## Change impact
 
