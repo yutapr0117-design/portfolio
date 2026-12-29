@@ -109,17 +109,22 @@ The following analysis tests those provisions against the [Open Source Definitio
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
-- **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
-  was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
-  Work as a whole and to every separable part of it, and Section 4.6 makes each person who
-  exercises a permission You in their own right *(2026-11-27: matched to the ACD-1.4 text.)*, so the rights do not depend on the Work staying in any
-  particular distribution. For example, a recipient may extract a separable parser and ship it in a different product. Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
-  the instrument, not of the rights in a program.)*
-  **What stays against us on patents** *(added 2026-12-27)*. OSD 8 asks that someone who receives a part taken out of a distribution has the same rights as with the original. Section 8.1 reaches a claim where
-  the infringement is [*"caused by subject matter contained in the Work as made available by the Dedicator"*](ACD-1.4.txt#L388-L395). A claim infringed only by two parts of the Work together can be read to fall outside once one part is used alone in another product.
-  A patent grant tied to its surroundings has met this objection before: on `license-discuss` in 2001 David Johnson, a participant, quoted OSD 8 against a grant limited to a GPL operating system
-  ([the message](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L66-L69)). Our answer is that Section 8.1 looks at what the subject matter is and not at which product or distribution carries it, and that Apache-2.0 §3 also stops at the contribution and
-  its combination with the work it was submitted to. That is our reading and not a lawyer's. The 1.7 draft names combinations in words (its Section 2.3(a)); ACD-1.4 is frozen and does not.
+- **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
+  The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
+  A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
+  Section 16.3 addresses who may adopt ACD. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
+
+  **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
+  Assume [§8.1](ACD-1.4.txt#L388-L395) covers that use and no other grant applies. A redistributor supplies one user with the original bundle and another with A and B separately. Both run the same pair in the same way.
+  On our reading both have the grant. Repackaging leaves the subject matter causing the infringement unchanged, and [§8.2](ACD-1.4.txt#L397-L400) makes the grant unconditional.
+  If a reviewer reads §8.1’s *"as made available by the Dedicator"* to require the original bundle, the second user loses the grant solely because of repackaging.
+  That would be an OSD 8 objection even with the same redistributor. Whether a copy must come directly from the Dedicator is a separate question (§3b-iii, E89).
+
+  **Change the combination.** A alone does not practise the assumed claim. Now replace B with an independent B′ and assume the new pair would infringe the same claim absent a licence.
+  Does the relevant feature come from A or only from the new pairing? ACD-1.4 leaves room for disagreement on causation even if A and B′ ship together.
+  [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) asks whether a contribution alone or with the work it was submitted to necessarily infringes the claim. That test cannot settle what §8.1 means.
+  In the 2001 Intel discussion [David Johnson](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L65-L73) invoked OSD 8 over a GPL operating-system condition.
+  [Russell Nelson](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L36-L40) argued that the grant took no rights away. These are arguments from a discussion of another proposal.
 - **OSD 9 (Licence must not restrict other software).** <a id="acd-osd-9-rationale"></a>[Reviewer objection](#acd-osd-9-objection). Sections 4.3 and 10.1 impose no
   requirement on anything distributed alongside the Work, other than on a Dedicator acting as one (§2.6). If an installer contains an ACD command-line tool and an independently written editor, §4.5 permits the collection, and §10.2 asks nothing about the editor (You need not *"license anything under this Dedication or any other terms"*); the editor's terms are its rightsholder's, and packaging them together supplies no grant in the editor (§2.7). *(2026-11-30: lines in OSD 1 to 10 take the examples of another AI's review PRs 4667 to 4676, checked against the ACD-1.4 text.)*
   **Where OSD 9 has decided a case** *(added 2026-12-25)*. The Board declined the Zeppelin Public License on 2024-01-19. Its text put
