@@ -112,7 +112,7 @@ EFFECT_MARKERS_468U_BY_VERSION: dict[str, dict[tuple[str, str], str]] = {
             "Where the Dedicator applies this Dedication to a Contribution only as Section 10.4 states, the only material in paragraph (a) with which subject matter in that Contribution is combined is the material that Contribution was submitted for inclusion in",
         # 議題 209 (短縮の束 2 本目)・212 (2026-12-29・本文 94fccd): 同じ限りを短い字で。旧い字は 1.7 が持つので版ごとに置き換える
         ("5.6", "nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy"):
-            "Section 5.5 lets no term or measure restrict what may be done with any copy of the Work",
+            "Section 5.5 lets no term or measure restrict, or condition obtaining a copy on, what may be done with any copy of the Work",  # 議題 212 の 4 版目
         ("2.7", "need not determine which of them is effective"): "You need not determine which is effective anywhere",
         ("6.5", "takes away nothing that another Section gives by its words"): "takes away nothing another Section gives by its words",
         ("9.2", "treated as severed there only"): "is severed there only",
