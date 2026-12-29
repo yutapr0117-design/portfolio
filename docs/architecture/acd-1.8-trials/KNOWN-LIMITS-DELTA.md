@@ -64,3 +64,25 @@
 - **外向きの冊の対応表（1.4 → 1.7 の `swap-to-1.7/swap.json.xz`）のうち、1.8 で当て直しの要る行**（2026-12-28・ドシエ c6f743 が数えた）: 表の 3,201 行のうち、1.7 の条の列が 1.7 → 1.8 で字の動いた条（本文の枝 `honbun/18-adopt-191-192-1228` の草案と 1.7 草案を条ごとに語で比べて 2.2・5.6・6.1・7.2・7.5・10.1）を指す行は **855 行**（2.2 が 449・6.1 が 180・7.2 が 151・10.1 が 102・5.6 が 57・7.5 が 36。種類は 番号だけ 311・弱めて言う 260・引用の字が変わる 117・もっと言える 66・言えなくなる 63・数を測り直す 38）。番号だけの 311 行は 1.8 でも条の番号が同じなら、そのまま当たる。残りの 544 行は、替えた後の字を 1.8 の条に当て直す。限り: 数えたのはその時点の本文の枝で、196〜198 の決定で動く条は入っていない。出す版を 1.8 と決めた日（議題 199）に、確定した 1.8 で数え直す。
 - **議題 206・207 で消えた字を引く所**（2026-12-29・ドシエ c6f743 が数えた。道具: 冊の *"…"* の引用を空白を均して、`honbun/18-adopt-205-1228` の草案には在り `honbun/18-adopt-206-207-1229` の草案（7054a46bec）には無い物を数えた。省略の「…」で割った断片が全部在るかで見た）: **17 か所**。1.7 の開示 15（行 22・91・93・95・121・133・153・161 の 2 つ・168・171・223・227 の 2 つ・245）と、想定問答 2（行 18 *"To the fullest extent the law permits"*・行 44 *"extends equally to its operator and anyone it acts for"*）。開示の引用は 1.7 の字を引いているので、1.7 の冊としては正しい。1.8 の冊へ運ぶ日に、206・207 の後の字で引き直す。本文の CHANGES の「移す日」の 11〜23 と突き合わせる。行の番号は 12-29 の origin/main のもの（21864・21926・21932 が入ると動く）。
 - 197 の (a)(c) で LH を立てたら、台帳（`ACD-1.6-LEGAL-HOLES-REMAINING*.md`）に同じ番号の行を足す（Check 510 が開示と LH を 1 対 1 で照らす）。次の LH の番号は、その日の台帳で確かめる。
+
+## F. 議題202（LH-150）の想定問答と未解決範囲
+
+A-19 の「想定問答へ」を、移す日にそのまま転記できる最小の記録にする。この節は本文・凍結ファイル・固定中の 1.7 の字を決めない。3.1 の *"otherwise than solely as another person's representative"* をそのまま読み、遺言執行者という資格を条文へ勝手に追加しない。
+
+### 再現できる反例
+
+- **本人としての行為**: 遺言執行者 E が、自分自身の Covered Rights に付いた Reservation を撤回する。E はこの場面では自分の権利の主体であり、他人の *representative* としてだけ行為していない。
+- **他人の代理としての行為**: E が被相続人 D の Work について、D の権利を管理する権限だけで同じ撤回をする。この場面は *another person's representative* と読めるが、E が遺言執行者であることだけから結論は出ない。
+- **同一行為の混在**: E が一つの通知で自分の権利と D の権利を同時に扱う。どの部分が 3.1 の撤回に入り、どの部分が Section 6.1 で他人の権利として残るかを本文は分けていない。
+
+受け手は、同じ通知を見ても ACD の許諾範囲を再現できず、撤回後の Reservation が残る前提で利用計画を立てるか、逆に残らないと誤認する。**採らない補い字**は *"including an executor or administrator"* のように資格名を本文へ足す案である。資格の成立・権限は準拠法ごとに異なり、固定本文の意味を変えるため、この作業表では採らない。**勧め**は、移す日の known-limits にこの三場面を残し、個別の法域を断定せず、受け手に「本人分と代理分を分けて確認する」よう明記すること。
+
+### 移す日に置く想定問答（2 問）
+
+1. **Q: Does “another person's representative” in Section 3.1 include an executor?**  
+   **A:** The 1.8 draft does not decide that status. An executor acting only for the deceased person's rights is a possible representative reading; an executor acting on the executor's own rights is not. The disclosure must state the uncertainty and must not treat the title alone as a rule.
+
+2. **Q: If one notice withdraws a Reservation for the executor's rights and for the deceased person's Work, what is withdrawn?**  
+   **A:** Do not infer a single result. Record the notice in two capacities, apply the 3.1 reading separately, and preserve the Section 6.1 limitation for rights of others. The transfer-day document should identify which capacity and which Work each statement concerns.
+
+移す日には、この2問を A-19（LH-150）と `LICENSES/ACD-1.7.known-limits.md` §33 の参照の直後へ転記し、**「遺言執行者を含む／含まない」と解決済みとは書かない**。#21885 の広い作業項目に含まれる表 A の行そのものは重複して直さず、ここでは失われていた反例・不利益・回答だけを固定する。
