@@ -23,14 +23,14 @@ entry applies to it. Read each row's affected version and status before attribut
 its repair to a particular text. No entry is numbered 84: the row after E83 was numbered
 E85 on 2026-11-15, and no entry was withdrawn, so the numbers run one past the count.
 
-**Found and not yet a row (2026-12-29, issue 21877).** The closing paragraph of §5 of ACD-1.4 (Sections 5.5(b)
+**Found and not yet a row (2026-12-29, issue 21877).** The last paragraph of §5.2 of ACD-1.4 (Sections 5.5(b)
 and 5.6 of ACD-1.5, ACD-1.6 and the 1.7 draft) can be read two ways on one point. A company dedicates a program
 and also sells a service that runs it. May the contract for that service forbid the customer to run, sell, or
 use for a competing service a copy of the program that the customer got **elsewhere**?
 
 - **It may not:** §5.2(b) promises no *"obligation in respect of the Work"* by contract; the closing paragraph
-  lifts that promise only for terms applied *"to the use of a service"*, and a copy from somewhere else is not
-  the use of the service; §2.2 says that nothing in the Dedication permits a further restriction *"on what may
+  lifts that promise for the Dedicator's own other material and for terms applied to that material or
+  *"to the use of a service"*, and a copy from somewhere else is neither that material nor the use of the service; §2.2 says that nothing in the Dedication permits a further restriction *"on what may
   be done with any copy of the Work that has been made available"*; and §15.1 prefers the reading that grants more.
 - **It may:** the closing paragraph puts the terms of the service outside §5 as a whole and brings back only what
   they say about *"that copy"*, the one contained in the Dedicator's other material.
