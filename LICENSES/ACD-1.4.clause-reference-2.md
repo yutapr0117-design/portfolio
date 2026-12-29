@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -110,6 +110,47 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 |---|---|---|
 | **14.1** | 故意・重過失・死亡・身体の傷害の責任は、**それぞれ**法が除外を許さない場合には、§14 はそれを制限しない（T82・T102 の [*"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*](ACD-1.4.txt#L585-L592) で条件が 4 つすべてに掛かる）。そのうえで、法が許す最大限、Dedicator は、You に対しても他の誰に対しても、どの法理によっても、**この Dedication または Work の使用から生じる損害**（直接・間接・付随的・結果的・懲罰的（punitive）・懲戒的（exemplary）・特別の損害）について**責任を負わない**。その損害の可能性を知らされていた場合も同じ。この本体の語は 1.0 から変わっていない。1.0〜1.3 では §9.2 の列挙が §14 を挙げていなかったため、権利の無い機械生成物には免責が及ばないと主張する余地があった。この点は 1.4 草案で §9.2 側の列挙を外して手当てした（E72・T34） | 標準的な責任制限。全大文字は顕著性（conspicuous）表示（UCC の慣行）で、本文に在って初めて意味を持つとして、1.1 でも附属文書へ移さず維持した。**開いた問い**: *"ARISING OUT OF THIS DEDICATION"* は字面では、Dedicator 自身の約束（§5・§8.6・§12.2）の違反まで含み、GPL-3.0 の 16 条より広い。1.4 では、T83 で §14.2 の末文が約束（§2.5・§5・§8.6・§12.2）に反する主張や行使の責任を §14 の外に置き（T88 で §2.5 も）、§14.1 は法が除外を許さない故意・重過失・死亡・身体傷害の責任を外に置く —— 起草で決めた（§14.2 の行）。末文は責任を §14 の制限の外に置くだけで、救済の請求そのものを生む文ではない。残る問いは、請求の主張も権利の行使も伴わない §5.2(b) の違反と、§14.1 が誰を守るかで、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 第 9 問）に在る。**⚠ 逆側**: 狭めれば、効力の誤認など「この Dedication から生じた」別の請求に Dedicator がさらされうる。主語の *THE DEDICATOR* が、§1.4 の *to the extent* により保守者の権利の無い部分では保守者を免責しないと読める問い（T42）は、§13.2 との組で読むとして本文を変えなかった（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.19・問 9 (b)）。**T82（2026-11-16）**: 故意・重過失・死亡・身体の傷害の責任を先に除いた —— 縮減を認めない法域（ドイツ BGB 309 条 7 号（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`））で全部免責が全体として落ちる読みを避ける。先例は EUPL-1.2 §8 と Apache-2.0 §8（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.22） |
 | **14.2** | **§14.1 に従い**、法が**除外を許さない**責任は、**その法が許す最大限まで制限**される。§14 の残りは引き続き適用される。§2.5・§5・§8.6・§12.2 の約束に反して請求し、または権利を行使した責任は、§14 は制限しない（T83・T88）。第 1 文の *"Subject to Section 14.1, where applicable law does not permit a liability to be excluded, …"* は T126 による（1.0〜1.3 と T126 の前は *"does not permit the exclusion or limitation of a liability"* で、否定が除外と制限の両方に掛かり、続く「制限する」と食い違った。*Subject to Section 14.1* は、§14.1 が除いた故意・重過失・死亡・身体傷害の責任を §14.2 が制限し直さないため —— ドイツ BGB 309 条 7 号の除外も制限も禁じる線と合う）。1.4 草案は、1.0〜1.3 の自己参照（this Section）を *"Section 14"* と名指しにした（E57・0 語） | **条項全体が無効になるのを防ぐための**局所的救済で、§15.2（1.0 の §15.4）と同じ技法。旧い語は §14.2 だけを指すと読むと、指す先が無かった。名指しにした。T87 で残りの *this Section* も番号にし、1.4 に *this Section* は無い。**⚠ 逆側**: §15.5 に解釈規則を足す案は約 15 語かかり、その規則を読む人にしか効かない。**T83（2026-11-16）**: 末に *"Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 5, 8.6, or 12.2."*（T83 の時点の語。確定した 1.4 は [*"Section 2.5, 5, 8.6, or 12.2"*](ACD-1.4.txt#L594-L599)・T88 で §2.5 を足した・2026-11-27 注。§12.2 の *exercise* の約束のために *exercising a right* を足した・portfolio-30。*asserting a claim* に絞り、§5.2(b) の気づかずに破りうる約束を外した・portfolio-50）—— §14.1 の *"ARISING OUT OF THIS DEDICATION"* が Dedicator 自身の約束の違反まで免責すると読める問い（法律家への問い 9 (a)）を、起草で決めた（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.24） |
+
+### Can a mistaken takedown make the Dedicator pay? What does §14.2 leave outside the limit? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**Possibly, yes. ACD-1.4 does not cap what a Dedicator may owe for asserting a claim that it promised not to assert, and it makes no
+exception for a mistake.** That is a burden on the person who releases, not on the person who uses, and an adopter should know it
+before applying the notice.
+
+Section 14.1 limits liability for loss *"ARISING OUT OF THIS DEDICATION"*. Without more, that would also have covered a Dedicator who
+breaks the Dedication's own promises. The last sentence of Section 14.2 takes one kind of breach back out: *"asserting a claim, or
+exercising a right, in breach of a covenant in Section 2.5, 5, 8.6, or 12.2"*. It does not create a liability. It only says that Section 14
+does not limit one that the law recognises.
+
+| What happens | Is a promise broken? | Does Section 14 still limit liability? |
+|---|---|---|
+| The Work has a defect and a user suffers a loss | No | **Yes** (§14.1, as far as the law allows) |
+| A tool that the Dedicator runs asks a host to remove somebody's copy of the Work | **Yes, in our reading**: a removal request asserts a Covered Right against the person who posted the copy (§5.1). §5.1 does not ask whether the Dedicator meant it | **No** (§14.2, last sentence) |
+| The same tool hits other material of the Dedicator's that was never released under ACD | No (§5.2, final paragraph) | The question does not arise |
+| The complaint is about a trademark, or says that the copy falsely names the Dedicator as its author, and rests on those grounds and not on copyright | No. §5.1 leaves both out, and §12.5 leaves false attribution out of the moral-rights promise. A copyright request sent for the same reason is still a copyright request, and the row above applies | The question does not arise |
+| The Dedicator lets somebody else assert the right | **Yes**: §5.1 also forbids the Dedicator to *"authorise or assist any other person to assert"* it | **Unclear in ACD-1.4.** The last sentence of §14.2 names asserting and exercising, not authorising or assisting. ACD-1.6 §8.2(c) names all four |
+| The Dedicator's download page makes people accept extra terms | Yes, if the terms bind them in respect of the Work (§5.2(b)) | Imposing them: yes, in our reading. Bringing a claim on them: no |
+
+**Why it is written this way.** A promise not to sue is worth little if the person who breaks it owes nothing for having sued. The record of
+the choice is [`REASONS-1.0-TO-1.4.md`](REASONS-1.0-TO-1.4.md), item 1.4#43. ACD-1.0 did not have the sentence.
+
+**What counts against us.** We looked at 56 approved texts. A few hold a promise by the licensor not to enforce a right, but
+[none of them names that promise in its limitation of liability so as to keep it outside](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L83-L84).
+CECILL-2.1 comes nearest, and its wording can be read either way. So this sentence has no approved ancestor that we know of, and an
+adopter's lawyer may prefer MIT or Apache-2.0, whose authors make no such promise.
+
+**What does not follow.** None of this is a condition on a recipient (§10.1), so we see no criterion of the Open Source Definition that it
+touches. The cost is to adoption. And an author under any licence who sends a removal request against a permitted copy may already face
+the law of the place: the United States has a claim for a sender who knew that the notice was false. ACD-1.4 differs because the
+promise can be broken without knowing it.
+
+**What a Dedicator can do.** Take the Work off the list of any automated rights tool before releasing it, tell anyone who enforces rights on
+its behalf, and withdraw a mistaken request as soon as it is noticed. A contributor is a Dedicator for its own Contribution (§2.6), so the same
+holds there.
+
+**問いの出所と逆側**（日本語）: ACD に向けて審査者が問うた記録は無い。1.4 を起草したときの記録（T83 の逆側）が自分で「自動の削除要請が Work に当たると責任を負う」と書いていて、英語では理由の 1 枚の 1 行にしか無かった。(1) 採用をためらわせる点を自分から見せる。(2) 削除要請が「You に対する主張」に当たるは我々の読みで、相手は host だから当たらない、と争える。当たらなければ約束の違反も無い。(3) 約束の違反から損害賠償が生じるかは法域に依る（約因の要る国では約束が抗弁にしか働かないことが在る）。(4) 米国の虚偽の通知の請求（17 U.S.C. 512 条 (f)）は、Copyright Claims Board の手引きを読む道具を通して確かめただけで、条文の写しは置いていない。(5) 法律家は見ていない。(Issue 22103)
 
 ## §15. CONSTRUCTION AND SEVERABILITY
 
