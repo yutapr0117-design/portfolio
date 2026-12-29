@@ -35,8 +35,8 @@ ROOT = Path(__file__).resolve().parents[2]
 L = ROOT / "LICENSES"
 
 
-def require_read_target(start: str, subject: str) -> None:
-    """候補一覧の外も、実際の会話の開始日・件名を照らしてから読了へ足す。読んだ事実の証明ではない。"""
+def require_read_target(start: str, subject: str, through: str | None = None) -> str | None:
+    """開始日・件名で選んだ会話のどの通までかを UTC で返す。読んだ事実の証明ではない。"""
     from census_decision_statements import conversations, title_key
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start):
         raise ValueError("--start は YYYY-MM-DD の会話の開始日で指定する")
@@ -49,6 +49,19 @@ def require_read_target(start: str, subject: str) -> None:
     if len(matches) != 1:
         raise ValueError(f"取得済みのアーカイブに開始日と件名が一致する会話が一意に無い: {start} {subject!r}。"
                          "read_thread.py と同じ会話の完全な件名・start を確認する")
+
+    _, last, messages = matches[0]
+    if through is None:
+        return last.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ") if last else None
+
+    from _lib_census_rows import THROUGH
+    if not THROUGH.fullmatch(through):
+        raise ValueError("--through は UTC の YYYY-MM-DDTHH:MMZ または YYYY-MM-DDTHH:MM:SSZ で指定する")
+    fmt = "%Y-%m-%dT%H:%M:%SZ" if through.count(":") == 2 else "%Y-%m-%dT%H:%MZ"
+    if not any(m[0] is not None and m[0].astimezone(datetime.timezone.utc).strftime(fmt) == through
+               for m in messages):
+        raise ValueError(f"--through {through} に一致する通が指定の会話に無い")
+    return through
 
 
 def target_selftest() -> int:
@@ -239,7 +252,7 @@ def main(argv: list[str]) -> int:
         return 2
     if not o.no_thread:
         try:
-            require_read_target(o.start, o.subject)
+            o.through = require_read_target(o.start, o.subject, o.through)
         except ValueError as exc:
             print(f"STOP: {exc}")
             return 2
@@ -283,16 +296,10 @@ def record_in_tree(o: argparse.Namespace, root: Path, env: dict[str, str]) -> in
             print("注意: この件名は THREAD-CANDIDATES に無い。取得済みの会話との一致を確認し、候補外の読了として記録する。件数は census で確かめる")
             outside_read = True
         # どの通まで読んだか (3 列目・2026-12-07): 読了の後に同じ会話へ届いた通を census が数え、ゲート 6c が止める
+        from _lib_census_rows import read_throughs
         through = o.through
-        if not through:
-            from census_decision_statements import conversations
-            conv = next((c for c in conversations().get(title_key(o.subject), []) if c[0] == o.start), None)
-            if conv and conv[1] is not None:
-                import datetime as _dt
-                through = conv[1].astimezone(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-        from _lib_census_rows import THROUGH, read_throughs
-        if through and not THROUGH.fullmatch(through):
-            print(f"STOP: --through は 2026-12-03T04:04Z の形 (UTC): {through}")
+        if through and through[:10] > o.date:
+            print(f"STOP: 最後に読んだ通 {through} が読了日 {o.date} より後。読了日までの通を --through で指定する")
             return 2
         row = f"{o.start}\t{o.subject}" + (f"\t{through}" if through else "")
         if (title_key(o.subject), o.start) in {(k, d) for k, d, _t in read_rows(L)}:
@@ -554,7 +561,18 @@ def date_selftest() -> tuple[int, list[str]]:
         ('valid-dry-run', today, False, False, True, True),
     ]
     results = []
-    for label, day, add_thread, log_only, dry_run, accepted in cases:
+    # 読了日が正しくても、どの通まで読んだかが写しや読了日と合わなければ止める。
+    boundaries = [
+        ('partial-minute', '2026-11-02', '2026-11-02T00:00Z', True),
+        ('partial-second', '2026-11-02', '2026-11-02T00:00:37Z', True),
+        ('missing-second', '2026-11-02', '2026-11-02T00:00:38Z', False),
+        ('after-archive', '2026-11-30', '2026-11-04T00:00Z', False),
+        ('after-read', '2026-11-02', '2026-11-03T00:00Z', False),
+        ('implicit-after-read', '2026-11-02', None, False),
+    ]
+    controls = [(*case, None) for case in cases]
+    controls.extend((label, day, True, False, False, ok, stamp) for label, day, stamp, ok in boundaries)
+    for label, day, add_thread, log_only, dry_run, accepted, through in controls:
         with tempfile.TemporaryDirectory(prefix='record-date-control-') as td:
             root = Path(td)
             (root / 'LICENSES').mkdir()
@@ -578,7 +596,7 @@ def date_selftest() -> tuple[int, list[str]]:
             for offset in (1, 2, 3):
                 text += (f'From bruce at perens.com  Sun Nov  {offset} 00:00:00 2026\n'
                          'From: bruce at perens.com (Bruce Perens)\n'
-                         f'Date: Sun, {offset:02d} Nov 2026 00:00:00 +0000\n'
+                         f'Date: Sun, {offset:02d} Nov 2026 09:00:37 +0900\n'
                          'Subject: Synthetic date review\n\n' + 'grant patent legal review words ' * 30 + '\n\n')
             (cache / 'license-review-2026-November.txt').write_text(text, encoding='utf-8')
             subprocess.run(['git', 'init', '-q', td], check=True, capture_output=True)
@@ -593,6 +611,8 @@ def date_selftest() -> tuple[int, list[str]]:
             if day is not None:
                 command += ['--date', day]
             command += ['--start', '2026-11-01', '--subject', 'Synthetic date review'] if add_thread else ['--no-thread']
+            if through is not None:
+                command += ['--through', through]
             if log_only:
                 command.append('--log-only')
             if dry_run:
@@ -607,6 +627,9 @@ def date_selftest() -> tuple[int, list[str]]:
             if accepted:
                 correct = process.returncode == 0 and count in process.stdout
                 correct = correct and (before == after if dry_run else (day or today) in asof and (day or today) in log)
+                if through is not None:
+                    rows = (root / 'LICENSES/READ-THREADS-2010.txt').read_text(encoding='utf-8').splitlines()
+                    correct = correct and f'2026-11-01\tSynthetic date review\t{through}' in rows
             else:
                 correct = process.returncode == 2 and before == after and 'STOP:' in process.stdout
             results.append({'case': label, 'accepted': accepted, 'date': day, 'exit': process.returncode,
