@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -136,6 +136,46 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **16.4** | 本文は verbatim なら誰でも、どの媒体でも、どんな目的でも、無償・無許可で複製・頒布できる。[*"Making a modified text is not restricted; what is restricted is distributing one."*](ACD-1.4.txt#L669-L689) 改変した本文は、名前 *"Autonomous Commons Dedication"* を含むどの名前（*"any name that contains"*・T44・大小を問わない・T50）や、*"contains "ACD-", regardless of case, followed by a digit"* にあたる識別子（大小を問わない・T46）の下では頒布できない。Steward の例外は別の文で新しい版に限られ（*"That exception reaches only a new version"*・T57）、Steward が新しい版に使えない番号は、Steward または前の Steward が公表した先の本文（草案と表示したものを除く）が帯びたもの（*"no earlier text the Steward or a former Steward has published"*・T47・T49）で、違反者が先に配った改変版は番号を塞がない。例外は Steward（§16.5）が新しい版として、Steward または前の Steward が出したどの本文も（草案と表示されたものを除いて）持ったことのない版番号と識別子の下で出す場合だけである。目的は、この族の名前と識別子のそれぞれが 1 つの固定した本文を指し続けることにある。改変した本文も、保護対象の名称を含まない名前と、保護対象の形を含まない識別子の下でなら頒布できる。翻訳（1.0 の §16.5）は改変ではなく、翻訳であると示し、英語の本文が優先すること（§15.4）を述べれば、名前と識別子の下で頒布できる。機械可読形式への再符号化も、語が変わらず、再符号化であると示せば改変ではない。改行・字下げ・markup の違いは改変ではない。**変更**: 1.1 で翻訳の規定を吸収し、守る識別子を版の族全体に広げて Steward の例外を置き（E14）、再符号化の規定を足した（E8）。1.4 では次の 4 点を直した。(1) Steward の例外を、新しい版として *"no earlier text the Steward or a former Steward has published, other than a draft identified as such, has borne"* 版番号と識別子の下で出す場合に限った（草案の除外と、その修飾語の位置も 1.4 の中で直した）。(2) 守る識別子の形を 1.1〜1.3 の「ACD-N か ACD-N.N」から広げ、3 段の版番号と `LicenseRef-` 形まで含めた（後者を拾う *contains* への変更は T27）。(3) *"Both provisos are conditions upon distributing the text, not upon any use of the Work"* と、2 つの但し書きの両方に断りを付けた。(4) *"Section 16.4 applies to a new version distributed under that exception as it applies to this text."* を足し、Steward が出した新しい版を、誰でもその名の下で verbatim で配り、翻訳し、再符号化できるようにした（T62・E80。例外が配る人に付いていたので、役割の譲渡の後は、前の版の権利者の §16.4 が新しい版の頒布を Steward 以外に禁じる形だった）。抜粋や注釈を名前の入った題で配ることは、批評は本文を引く別の著作物で *"A modified text"* ではないと読み、語を足さなかった（§14.35。全文に注を挟む注釈書で止まる審査者が出れば +11 語の短い形を採る） | **この文書で唯一の制限**。§16.2 は識別子だけで通知になるとしているので、識別子が指す本文が動くと情報が失われる。E14: 1.0 は `ACD-1.0` という識別子しか守らず、改変版を別の版番号で出すことを止めていなかった。E8: SPDX 登録に必要な XML の形が許されるかが不明だった。1.3 から引き継いで 1.4 で閉じた穴は 3 つ。(1) Steward が同じ識別子のまま別の本文を出せた。(2) `LicenseRef-ACD-1.4` や 3 段の版番号が保護から漏れていた。(3) 断りの無い方の但し書き（1.1 で足した再符号化の方）が、Work の使用への条件と読まれえた。このほか、(1) を直した 1.4 草案自身の文言が持ち込んだ 2 点も直した。1 つは、草案を同じ識別子で公開して改訂する、後継版の通常の作り方まで禁じていたこと。もう 1 つは、草案の除外が禁止全体への例外と読め、誰でも「草案」と表示すれば改変した本文を名前と識別子の下で出せると読めたこと。**逆側**: Steward も、誤記を訂正するだけで版を上げることになる。Steward が「草案」と称して同じ番号で別の本文を流す余地は残り、それを止めるのは *"identified as such"* だけである。**承認済みの先例**: MPL 2.0 §10.3 は改変したライセンスに名前を変えさせ、license steward の名への言及を外させる（*"you may create and use a modified version of this License if you rename the license and remove any references to the name of the license steward"*）—— 改変した本文の名前を縛る条は承認済みに在る（`review-readings-2.md` §1.226）。**逆側**: ACD は「名前を含む任意の名・大小を問わない」まで広げており、その広げ方を審査者が論じた通は見つからない。名前は商標法で守るものだという Rosen 氏 2002 の文は製品名についてで、ライセンスの名についてではない。**理事の逆の見方**: Berkus 氏は AAL の次の版を誰が作れるかの流れで *"I don't see how an original license author has any moral right to the name. Once the license is released, it belongs to the whole community."* と書いた（`license-discuss` 2020-03-31・`review-readings-2.md` §1.239）—— 名と識別子の下での新しい版を Steward に限る §16.4・§16.5 への異論になりうる。GPL・MPL・CPL / EPL の steward の形は承認済みで、§16.4 は保護対象の名と識別子を避ければ改変した本文を配ることを止めないので本文は変えないが、審査者がこの見方を取れば、名を守る条そのものが問われる。**例**（2026-11-30・別の AI（ChatGPT）の PR 4897 の場面を 72 が 1.4 の本文に当てて載せた・議題 47）: 一方は凍結した英語の本文の忠実な訳、他方は「受け手は作者を表示すること」という条件を足した書き換え。前者は訳と示し英語が優先すると述べれば名と識別子を使えるが、後者は条件を変えた改変した本文で、保護対象の名と識別子を使わずに出す必要がある —— 訳と呼んでも訳にはならない。本文を配る規則は、既に元の本文の下に在る Work の許しとは別 |
 | **16.5** | §16.4 でいう "the Steward" を定義する。この本文をその名前と識別子の下で最初に公表した者を指し、役割が譲渡されたあとは、その時点で役割を持つ者から最後に割り当てられた者を指す（T45 で累積の *"and any"* を改めた。§15.5 により共同の Steward も置ける）。適用範囲は [*"In Section 16.4"*](ACD-1.4.txt#L691-L694) に限られる。1.1 で新設した（1.0 の §16.5 は翻訳の但し書きで、いまは §16.4 の中にある）。1.2 で、2 つ目の代名詞を *"that role"* に改めた（E27） | §16.4 の例外（E14 を閉じたときに置いた）が誰を指すかを、本文の中で決めるための条。E27: 同じ 1 文の中で代名詞が 2 回出て、指す先がそれぞれ違っていた。**注意**: 1.0 を対象にした文書が翻訳の規則を「§16.5」として引いている箇所は、1.4 では別の条を指してしまう。**承認済みの先例**: [CPL-1.0 §7](https://opensource.org/license/CPL-1.0) は初期の Agreement Steward として IBM を、[EPL-1.0 §7](https://www.eclipse.org/org/documents/epl-1.0/) は Eclipse Foundation を名指し、それぞれが *"a suitable separate entity"* へ役割を譲れると定める。Fontana 氏 2010-09-06 が引用した IBM の文は CPL のもので、EPL の譲渡者は同じ名ではない（`review-readings-2.md` §1.226。別の AI（PR 5806 の作者）が 2026-11-30 に公式の CPL / EPL §7 を開いたと書く。我々の写しは Fontana 氏の通の CPL の引用のみで、EPL の本文は読んでいない —— rounds の 2016-01 の通は <<some organization>> の雛形）。役割を譲れる点は §16.5 に近い。ただし ACD は初回公表者で最初の役を決め、譲渡後はその時点の保有者から最後に役を譲られた person or entity とし、両先例の suitable separate entity という譲受人の限定は書いていない。この差も比較する必要があり、名称保護の広さだけが先例との相違ではない。**逆側**: 先例の Steward は大きな組織で、ACD は個人（B12）。**有利な材料**: Tiemann 氏は *"I would agree that "GPLv2 or later" is outside our scope, because we cannot predict whether future versions of the GPL will be OSD-compliant or not."* と書いた（`license-discuss` 2007-12-15・`review-readings-5.md` §1.402）—— ACD は or later の条を持たず、新しい版は、Steward または前の Steward が公表した前の本文（草案と表示したものを除く）が付けていない版番号と識別子で出る（名は Autonomous Commons Dedication のまま） |
 | **16.6** | §16.4・§16.5 が規律するのは**文書としての本文**である。どちらも Work の条項ではなく、[*"they bind no one in respect of the Work"*](ACD-1.4.txt#L696-L698)。§10.5 が適用される。**変更**: 1.0 の「Work の受領者を拘束しない」という言い方を改めた（1.4・E48） | §10.5 と対になる条。§16.4 の制限が Work の利用条件と読まれ、「オープンソースではない」とされるのを防ぐ。E48: §16.4 は、改変した本文を名前や識別子の下で頒布する者と、翻訳を頒布する者の**誰に対しても**働く。受領者もその頒布者になりうるので、「受領者は拘束しない」は §16.4 と食い違っていた。Work の使用への条件ではない点（§10.5）は変わらない。**逆側**: 受領者を安心させる言い方としては、1.0 より抽象的になった |
+
+### The notice names nobody and gives no date. Who gave the permission, and when? May the author stay anonymous? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**The permission does not depend on a name or a date. Proving it later can, and there ACD-1.4 is weaker than ACD-1.6.**
+
+The example notice in Section 16.1 has one blank, for the place where the full text is. Templates such as BSD-2-Clause-Patent
+start with a line for the year and the holders ([*"Copyright (c) <YEAR> <COPYRIGHT HOLDERS>"*](rounds/2017-03-license-review-bsd-patent-smith-explicit-even-if-unnecessary-observed.txt#L41-L41)). ACD-1.4 has no such line, and no Section asks for one.
+
+**Why the permission does not need it.** The Dedicator is whoever applied the Dedication, to the extent that person holds rights
+(Section 1.4). An identifier alone is *"sufficient notice"* (Section 16.2). A recipient need not know of the Dedication or accept
+it (Section 2.3). There is also a reason not to print a copyright line for everybody: ACD-1.4 is written for works in which no
+copyright may exist, and it makes *"no representation that any right subsists"* (Section 9.2). A holder line would suggest that one does.
+
+**It is not new among approved licences.** The Unlicense, approved in 2020, speaks of [*"the author or authors of this software"*](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt#L42-L42) and leaves them unnamed.
+
+**Where a missing name or date can hurt.**
+
+| Situation | What is missing |
+|---|---|
+| Somebody says: *I own this, and I never released it* | The notice does not say who placed it. Only a notice placed by somebody who holds the right gives anything (Sections 1.4 and 2.7), and ACD-1.4 does not warrant that the Dedicator holds one (Section 13.2) |
+| The copyright is sold to a buyer in the United States who denies the permission | Section 2.8 says that a buyer takes subject to it. The federal priority rule helps a non-exclusive licence that is evidenced [*"by a written instrument signed by the owner"*](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt#L16-L16) (17 U.S.C. §205(e)). A bare tag shows neither an owner nor a signature |
+| An author wants to end the grant under US law after thirty-five years | The period runs [*"from the date of execution of the grant"*](rounds/2026-12-11-us-17-usc-203-a3-a4-notice-recordation-snapshot.txt#L14-L14), or from publication if the grant covers it. The notice gives neither date |
+
+**Where a recipient can look instead.** In the history of the repository, the record of the package registry, a signed release, or a
+copyright line that the author added. None of these is part of the Dedication, and a copy may have lost all of them, because nobody has to keep a
+notice (Section 10.2).
+
+**What an author can do under ACD-1.4.** Add a name and a date. Section 16.1 accepts *"substantially the following form"*, and we read an added
+line as within that. [`ADOPTING.md`](ADOPTING.md) shows a signed, dated form. The name creates no duty for recipients.
+
+**May the author stay anonymous?** Nothing in ACD-1.4 forbids it, and nothing in it speaks of a pseudonym. An unnamed author is still a Dedicator and
+still bound by the promises. The cost falls on recipients, who will find it harder to show who gave them the permission.
+
+**What the later texts do.** The example in ACD-1.6 begins *"[Name or pseudonym] released this work on [date]"* (Section 10.1), and
+Section 10.2 adds that the Dedicator adopts the notice as a signature, as far as the law allows. ACD-1.4 has neither. The name and the date are still only
+an example there, so an identifier alone also works under ACD-1.6.
+
+**問いの出所と逆側**（日本語）: ACD に向けて問われた記録は無い。(1) 1.4 の弱い所を、1.6 と並べて自分から見せることになる。(2) 名前の行が在っても、書いた人が本当に権利者かは分からない。MIT や BSD の行も同じで、名前は証明ではなく手掛かりである。(3) 「名前と日付を足しても §16.1 の *substantially* の内」は我々の読みで、争う人が居ても §16.2 の識別子だけで通知は足りる。(4) 雛形に名前の欄が無い承認済みの本文が全部で何本かは数えていない。(5) 法律家は見ていない。(Issue 22098)
 
 ### Do the drafting faults the License Committee has named reach ACD-1.4? (English, added 2026-12-28)
 
