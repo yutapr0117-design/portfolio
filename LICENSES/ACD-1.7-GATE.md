@@ -53,7 +53,9 @@ Report: first line = number of HIGH, and how many of those are NOT LISTED. Then 
 
 `moved_clauses.py --pin` が書く（読む 7 日前に）。
 
-<!-- GATE-PIN: version=1.7 since=2026-12-27 days=7 body-sha256=24e7256c4b28fba7bf63e2e2d654f5a4e2ce4275076687b3f37747e170981e32 changes-sha256=654f128a5d15d7ec8bbb8888a7c6a35ebc8b17b507df2e83836bc636a3ccf12a text-sha256=4a6b92de552ffa731d29ea6041e4061ab3a782b9b166e39d718d4f6fee8787e1 prompt-sha256=352f3cae9d145194e8194e057cb7ed85a4cdc8a4afef625e3aec4b5eccdce8c8 -->
+**1.7 の門は回さない（議題 204・2026-12-28・5/0/0）**: 1.7 の固定を解き、門は出す版を確定する日に 1 回だけ回す。下の印は外した（外す前の印は `git log -S "since=2026-12-27" -- LICENSES/ACD-1.7-GATE.md` で引ける）。1.7 の本文は止めた土台として残し、編集は 1.8 の草案に集める。
+
+<!-- GATE-PIN: pending -->
 
 ## 読みの結果（1 回だけ）
 
