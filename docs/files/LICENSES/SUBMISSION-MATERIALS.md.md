@@ -50,6 +50,8 @@ ACD の受領者に条件が無いことと、Dedicator を保護する免責・
 - 貼れる英文を置かない（識別子と URL を除く）。
 - 要件の権威は OSI の process ページ。提出の直前に原典を読み直す。
 
+§0 の過去の日付による観測を現行状態と混同しない。30日窓の開始・拒否・到達は、`LICENSES/FROZEN.md` の `POSTED-VERSION` / `POSTING-REJECTED` marker と `python3 .github/scripts/submission_gate.py <版>` の実行結果で再確認する。
+
 ## Change impact
 
 出す版の条番号が変われば表の条番号も当て直す。
