@@ -2,7 +2,7 @@
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
 clause-numbers: ACD-1.4
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
 
@@ -242,11 +242,20 @@ ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](AC
 
 ### A patch written by an AI agent with no human author
 
-A contributor lets a coding agent write a patch and submits it, unedited, to a project offered with an ACD-1.4 notice. The contributor also owns a patent that the patch practises. Section 2.6 makes the person who submits a Contribution a Dedicator as to it, but §1.9 defines a Contribution as a “work of authorship”. In a jurisdiction where that term requires a human author, one reading leaves the patch outside the definition, and with it the contributor’s patent licence. The other reading takes the words to name the kind of material submitted; §9.3 supports it, because no permission is to depend on which parts of the Work are Machine-Generated Material. The text does not settle which reading prevails.
+A contributor lets a coding agent write a patch and submits it, unedited, to a project offered with an ACD-1.4 notice. The contributor submits it for inclusion without opting out and owns a patent that the patch practises. Section 2.6 makes the person who submits a Contribution a Dedicator as to it, but §1.9 defines a Contribution as a “work of authorship”. In a jurisdiction where that term requires a human author, one reading leaves the patch outside the definition, and with it the contributor’s patent licence. The other reading takes the words to name the kind of material submitted; §9.3 supports it, because no permission is to depend on which parts of the Work are Machine-Generated Material. The text does not settle which reading prevails.
 
-Change one fact: the maintainer asks the contributor to place the notice of §16.1 on the submitted file before it is merged. The contributor then applies the Dedication to the file directly under §16.2, and §1.3 speaks of “material”, not of a work of authorship. Keep the notice, and who placed it, with the record of the submission.
+The contributor can apply ACD-1.4 directly to the new code. Section 1.3 speaks of material, so this route bypasses the dispute over authorship. But what does the contributor identify in the notice?
 
-ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168) · [§9.3](ACD-1.4.txt#L458) · [§1.3](ACD-1.4.txt#L79) · [§16.2](ACD-1.4.txt#L648) · [§8.1](ACD-1.4.txt#L388).
+Suppose the submitted file contains two independent routines. The patch adds a decoder. An encoder written by someone else was already there. The contributor owns two previously unlicensed patent claims. Running just the decoder would infringe only claim D. Running just the encoder would infringe only claim E. Neither routine uses or derives from the other. Keep the file and the contributor fixed and vary only the scope of the notice they place under §16.2.
+
+| Material identified by the contributor | Running the decoder (§8.1) | Running the encoder (§8.1) |
+|---|---|---|
+| Only the new decoder, delimited by markers | D is licensed | This grant does not reach E |
+| The entire file, with no narrower notice | D is licensed | E is licensed too, since the contributor now makes the encoder available as part of their Work |
+
+The contributor can hold patent rights in the encoder without owning its copyright (§1.4). Neither notice grants the other author's copyright. If an independent company instead owns E and the contributor cannot license it, neither notice reaches E (§§2.7 and 8.5). Preserve the marked version and the identity of the person who applied it to check the scope. Recipients need not reproduce the notice (§10.2).
+
+ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168) · [§9.3](ACD-1.4.txt#L458) · [§1.3](ACD-1.4.txt#L79) · [§1.4](ACD-1.4.txt#L84) · [§16.2](ACD-1.4.txt#L648) · [§8.1](ACD-1.4.txt#L388) · [§2.7](ACD-1.4.txt#L184) · [§8.5](ACD-1.4.txt#L427) · [§10.2](ACD-1.4.txt#L475).
 
 ### An AI agent puts the notice on a release
 
