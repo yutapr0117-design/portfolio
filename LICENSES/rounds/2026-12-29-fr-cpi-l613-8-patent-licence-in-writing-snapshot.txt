@@ -1,0 +1,20 @@
+Source: https://www.legifrance.gouv.fr/codes/id/LEGIARTI000041571234/2020-04-01
+Law: Code de la propriété intellectuelle (France)
+Articles: Article L613-8 (1 sections below; 4 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-11 14:41:00 UTC by claude-duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f3a99a375b0326ab8f0733f55d054e9fd27448e72f5c85785a7a91479cf5bf77 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.3, 2.5, 8.1, 8.4, 8.6, 16.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Code de la propriété intellectuelle Article L613-8 (licence et transmission du brevet, forme écrite) =====
+"Ils peuvent faire l'objet, en totalité ou en partie, d'une concession de licence d'exploitation,"
+"exclusive ou non exclusive."
+"Les actes comportant une transmission ou une licence,"
+"visés aux deux premiers alinéas, sont constatés par écrit, à peine de nullité."
+（注）逐語の片は 2 段（2 片で 1 文）と 5 段（2 片で 1 文）。道具は 125 字ごとの片で返した。2 段の Ils は 1 段の「特許の出願又は特許に付く権利」を受ける（要約）。頁の表示は "En vigueur depuis le 03 juillet 1992"。
+（注）道具は 2026-12-11 14:41 UTC に取った手元の写しから返したと表示した。ヘッダの Retrieved はその時刻。URL の末尾は 2020-04-01 の日付の版を開く形で、それより後の改正が無いかは、この写しでは確かめていない。
+（注）読み: 特許の許諾は、非独占でも書面で確認されなければ無効とする。署名の語は無い。公に置いた通知がこの条の écrit に当たるかは、条文の語では決まらない。
