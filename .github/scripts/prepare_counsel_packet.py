@@ -118,6 +118,24 @@ def fixed_links(text: str, source: str, commit: str) -> str:
     return re.sub(r'\[([^\]\n]+)\]\(([^)\s]+)\)', replace, text)
 
 
+def law_references(text: str) -> set[int]:
+    """Resolve each law-file citation, including the short form used in questions 3 and 5."""
+    title = r'Question ([1-9]\d*): the law side\b'
+    refs = {int(number) for number in re.findall(title, text)}
+    name = re.escape(Path(LAW).name)
+    # A Markdown link can name the file in both its label and its destination.
+    citation = rf'\[[^\]\n]*\]\({name}\)|`{name}`|{name}'
+    for link in re.finditer(citation, text):
+        after = text[link.end():]
+        short = re.match(r',\s+question ([1-9]\d*)(?=[,.)]|\s*$)', after)
+        if short:
+            refs.add(int(short[1]))
+        elif not (re.match(r'(?:,\s+(?:under\s+)?|\s+\()["“]?' + title, after)
+                  or re.search(title + r'["”]?\s+in\s+$', text[:link.start()])):
+            raise ValueError('a law-file citation does not identify a law-side section')
+    return refs
+
+
 def prepare(root: Path, revision: str, requested: list[int]) -> tuple[str, dict]:
     if not requested or any(number < 1 for number in requested) or len(requested) != len(set(requested)):
         raise ValueError('choose one or more distinct positive question numbers')
@@ -159,10 +177,7 @@ def prepare(root: Path, revision: str, requested: list[int]) -> tuple[str, dict]
     selected = [questions[number] for number in requested]
     law_ids = set()
     for text in selected:
-        refs = {int(number) for number in re.findall(r'Question ([1-9]\d*): the law side', text)}
-        if 'QUESTIONS-FOR-COUNSEL-LAW.md' in text and not refs:
-            raise ValueError('a selected question refers to the law file without identifying a law-side section')
-        law_ids.update(refs)
+        law_ids.update(law_references(text))
     law_intro, law_sections = '', {}
     if law_ids:
         law_intro, law_sections, _answer = sections(read(LAW), law=True)
