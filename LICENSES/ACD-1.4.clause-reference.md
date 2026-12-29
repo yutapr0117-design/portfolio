@@ -126,6 +126,46 @@ reconsidered in October 2026 and kept (B6 in [`ACD-OSI-BOTTLENECKS.md`](ACD-OSI-
 
 **出す版を 1.7 へ替える日（issue #21790）**: 1.7 草案は定義語が違う（*Covered Material*・*Result* など）ので、表はその版の §1 で作り直す。読みの元は `ACD-1.0.review-readings-10.md` の「名」の節。
 
+### The notice arrived in one commit. What about older commits, later commits and other repositories? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**The unit in ACD-1.4 is the material, not the repository. What the noticed release contains is dedicated wherever a copy
+of it sits, older commits included. What had been deleted before the notice arrived is not settled by the text, so a
+Dedicator with such a history should say in the notice what it covers.**
+
+The question was put to another licence. Reviewing OpenMDW-1.1 in August 2026, Richard Fontana described a licensor who
+spreads materials over several hosts and asked [*"what's the"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L280) [*"covered work in that case?"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L281), and how a
+licensee has [*"reasonable notice of what the scope of the"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L287) covered work is. The scope of one notice over the
+files of one tree is recorded as adverse entry [#134](ACD-1.0.against.md). This answer adds time and place.
+
+| Where the material is | What ACD-1.4 does | How sure |
+|---|---|---|
+| In the release or commit that carries the notice | **Dedicated**, so far as the Dedicator holds the rights (§2.7). A notice that identifies nothing applies to *"the material it accompanies"* (§16.2) | Clear in the words |
+| The same code in an older commit or release, under an older licence or none | **Dedicated.** §1.3 defines the Work as *"the material to which the Dedicator has applied this Dedication"*, not as a copy of it, and §2.1 reaches *"every separable part"*. The older licence does not go away; the recipient has both | Our reading; [FAQ A13](FAQ.md) says the same |
+| A file deleted before the notice arrived, still in the history | **Not settled.** *Narrower reading*: the notice is in a tree that does not contain the file, so it does not accompany it. *Wider reading*: whoever clones the repository receives the notice and the whole history together | Open. §15.1 prefers the reading that grants more, but it construes the text *"in respect of the Work"*, and here the question is what the Work is |
+| A file the Dedicator adds later, with the notice still in place | **Dedicated** when it is published with the notice. The text sets no date after which new files fall outside | Clear in the words |
+| Later commits, after the Dedicator has replaced the notice with other terms | **New material is not dedicated; what was already dedicated stays so** (§2.2). In a file that was changed, the parts that were there before stay dedicated (§2.1) | Clear in the words; hard to see without comparing versions |
+| A branch, a second repository, a package or a model page with no notice | Material that also appears with the notice is dedicated there too. **Material found only there is not**, unless a notice elsewhere identifies it by its words | Clear in the words; the recipient has to find the notice |
+| A submodule | Not reached by the outer notice, in our reading: the outer repository holds a pointer, and the notice in the inner one decides | Our reading |
+
+**How a Dedicator closes the open row.** §16.2 lets a notice identify material *"by its words"*. One sentence is enough, for example:
+"This notice applies to the files in release 2.0 and in every later release that carries it, and not to files found only
+in earlier commits." Rewriting the history is not needed for that. No lawyer has checked the sentence.
+
+**What the uncertainty costs a recipient.** Less than in the case Fontana described: there the scope decided what a
+lawsuit would cost the licensee, and ACD-1.4 has no termination clause (§10.4). It still costs something. For a file from the
+open row, the recipient does not know whether there is a permission at all.
+
+**How this compares.** Apache-2.0 defines its Work by a copyright notice [*"included in or attached to the work"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L263), and in the
+same message Fontana called that term [*"on some level"*](rounds/2026-08-license-review-openmdw-antisuit-and-non-software-observed.txt#L260) ambiguous. We read that text as raising the same question about a repository's history.
+
+**Against us.** (1) §6.5 says that a permission an automated system cannot determine is *"no permission at all"*. By that measure
+the open row is a failing, not a detail. (2) A Dedicator who assumed the narrower reading and is held to the wider one cannot
+take the file back (§2.2). (3) The later text does not settle it: ACD-1.6 §10.2 fixes the moment when a notice applies, but keeps the
+words *"to the material it accompanies"* and does not mention a history. (4) A sample notice that works only if its author thinks of the
+history is weaker than a rule in the text. We found no court decision on this, because we did not look for one, and no lawyer has read this answer.
+
 ## §2. SCOPE AND EFFECT
 
 適用範囲と効力の発生。撤回できないこと、受諾が要らないこと、**互いに独立した何層もの構成**、承継人を拘束すること、倒産手続を条件にしないこと。この instrument の骨格はすべてここにある。条番号は 1.0 から変わっていない。ただし本文は §2.1 を除く 8 条が 1.0 から変わった。1.4 草案で 1.3 から動いたのは §2.1 を除く 8 条である（§2.2・§2.4・§2.5・§2.9 も、各行が書くとおり語が変わった）。**未決**と書いた点は、記録が `QUESTIONS-FOR-COUNSEL.md` で開いた問いとして扱っているもので、問の番号を添えた。
