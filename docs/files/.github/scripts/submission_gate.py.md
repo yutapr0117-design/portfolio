@@ -46,6 +46,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 ## Change impact
 
+添付欄の行と実測値は `prepare_submission_attachment.py` の共通関数で確かめる。従来の欄の10例に、値の違う二組・同じ二組・不正な数と訂正値の併記・字下げした重複行・桁区切りの誤りの5例を加えた。提出日と Check 472p のどちらでも、正しい組が一つ見つかっただけでは通さない。
+
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。
 
 `frozen_text_problems` の全文検証は、読み合わせ資料の `previous.txt` を準備する道具からも使う。提出用の本文と同じく、一意の完了した FREEZE-DATA 表・その表の一意の行と実物の bytes を照らしてから比較元を渡す。二重の表や未閉じの追記を無視して先頭の表だけを採用しない。正常・二重表・未閉じ表・重複行・説明だけの pin・本文変更を doctest で対照する。
