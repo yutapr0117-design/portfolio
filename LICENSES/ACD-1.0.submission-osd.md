@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -366,6 +366,34 @@ ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-
 - In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
 - The list is what we have found. Fifteen entries are not a proof that there is no sixteenth.
 - This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
+
+#### 3b-iv. Six defects that later versions brought into ACD-1.4, set against the same criteria (added 2026-12-29)
+
+**Why this is a separate list.** The table in 3b-iii is drawn from the errata. A defect in words that
+ACD-1.0 does not have is recorded elsewhere, in a [self-audit](ACD-1.1-SELF-AUDIT.md) written in
+Japanese. Four of its entries are mentioned one at a time on other English pages, but the table did not say that six more stand in the version prepared for submission. The Board's
+reason in 3b-iii, that a text whose compliance cannot be determined is not approved, applies to them in the same way.
+
+**What we found.** On our reading, none of the six takes from a recipient a freedom that the Definition asks for, even
+when it is read the worse way. The licence of §4.1 and the permission of §6.1 stand on every reading. But the six are not
+harmless: three of them cost the person who dedicates or contributes, and that is a reason not to use the text.
+
+| Self-audit entry, and the words | The worse reading | Who bears it | Criterion it comes nearest to | Does that reading fail it? |
+|---|---|---|---|---|
+| **3zd** (from 1.4) §11.4, [*"It reaches nothing else"*](ACD-1.4.txt#L521) | §5.2 also permits getting round a technical lock the Dedicator put on the Work. That is not a covenant, so §11.4 seems to deny it | Recipient | OSD 3 | No. §11.1 says that nothing in Section 11 *"reduces what any other Section of this Dedication gives"*, and §5.2(a) promises not to assert the lock |
+| **3ze** (from 1.4) the last sentence of §4.5, and §10.1, [*"other than in Your capacity as a Dedicator"*](ACD-1.4.txt#L472-L473) | Someone who buys the rights and also uses the Work is not named in either exception, so may claim to be free to impose terms that §5.2(b) forbids the Dedicator to impose | Recipient, against a later owner | OSD 1 and 7 | No. §2.8 says that a transferee *"takes subject to it"*, and the permissions already given are neither withdrawn (§2.2) nor ended (§10.4). What would be weaker is a promise about the new owner's contracts |
+| **3zf** (from 1.2) §5.1, a claim [*"that treats as wrongful"*](ACD-1.4.txt#L272) a permitted use | The Dedicator of a testing tool has promised not to sue someone who attacks the Dedicator's own server with it | Dedicator | None | No. The recipient is promised more, not less |
+| **3zg** (from 1.4) §1.9, [*"a repository or forum, in either case offering the Work with a notice of this Dedication"*](ACD-1.4.txt#L123-L124) | An MIT project holds one ACD file with its notice. Someone who sends that project a patch to that file, thinking in MIT terms, becomes a Dedicator without noticing, patents included | Contributor | OSD 1 and 9 | No. It reaches only what was sent in for the ACD file, not the MIT project's own code, and it takes no use of the Work away |
+| **3zh** (from 1.2) §5.2(d), [*"in respect of any use of the Work"*](ACD-1.4.txt#L301) | The Work is a tool that makes pictures or voices. The Dedicator has promised not to sue over a fake of themselves made with it, though their likeness is not in the Work | Dedicator | None | No, for the reason given at 3zf. A fake that states a falsehood is outside the promise (§11.3) |
+| **3zj** (from 1.1 and 1.4) §2.6, [*"imposes nothing upon You"*](ACD-1.4.txt#L177), and §15.1 | Where one person is both Dedicator and You, the promise to mark material that the Dedication does not cover seems to bind that person and not to | Recipient, who may not learn what is not covered | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii) |
+
+**What stays against us.**
+
+- **§15.1 makes three of them worse.** It prefers the reading that grants more to You. For 3zf, 3zg and 3zh that is the reading that costs the Dedicator or the contributor.
+- **3zg resembles an objection already made to another licence on OSI's review list.** In April 2014 Gervase Markham asked about UPL whether [*"a one-line patch"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt#L443) would freely license the contributor's or an employer's patents in a much larger product, and Henrik Ingo named [*"the surprise element"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L322). There the surprise was a separate file that a developer would not think to check; here the notice is in the file being patched, which is easier to see but does not say that a patch gives a patent licence. UPL narrowed its grant before it was approved ([`against-2.md`](ACD-1.0.against-2.md) #313). ACD-1.4 is not narrowed; the way out is to state otherwise when sending the patch (§2.6) or to mark it as not a Contribution (§1.9). [`ADOPTING.md`](ADOPTING.md) tells projects under other licences to state their terms for patches, which helps only where a project does so.
+- **For 3zf and 3zh there is no answer in the words of ACD-1.4.** Many laws do not let someone give up in advance a claim for deliberate harm, but that is the law's limit, not the text's, and no lawyer has checked how far it goes.
+- ACD-1.5 closed 3zd to 3zh and ACD-1.6 closed 3zj. ACD-1.4 is frozen, so none of that answers for ACD-1.4.
+- The six are what we have found, and an AI model did the sorting. If a reviewer holds that a promise the drafter did not intend is itself a drafting fault, all six count, whatever the last column says.
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
