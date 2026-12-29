@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -889,6 +889,51 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 **なぜこう答えるか**: 氏の文は、読んだ節（`ACD-1.0.review-readings-9.md` §1.543）では「短くする側の材料」として、提出の参考資料（`ACD-1.0.submission-reference.md`）では「ACD の方が長く細かい」という 1 行としてだけ残っていて、「では ACD の列は何かを落としているのか」に答えた所が無かった。委員が実際に挙げたのは長さへの不満ではなく、**定義した 2 つの形のどちらでもない物が許諾から落ちる**という具体的な型である。だから型を本文に当て、落ちる所を自分から挙げる。形の語を名指すこと自体が OSD 2 に反するか（McCoy Smith 氏）は別の問いで、`ACD-1.0.review-responses.md` の OSD 2 の答えと `ACD-1.0.against-2.md` #355 が扱う。
 
 **逆側**: (1) 閉じた列を 5 つ自分から挙げることになる。うち 3 つ（1.9・2.8・5.3 と 14.2）は 1.7 草案で動いているので、「なぜ直した版でなく 1.4 を出すのか」を呼ぶ。(2) 数えたのは我々で、語を順に読んだだけである。6 つ目が無いとは言えない。(3) 形の語は「例なので外しても同じ」なら、氏は「では外せばよい」と返せる。1.4 は凍結で外せず、1.7 草案 2.2 も *source and object code* を例として残す。残す理由の 1 つは、逆の読みをした委員がいることである（McCoy Smith 氏は 2020-10-16 に、ソースに触れない提出を [*"would seem to violate OSD 2"*](rounds/2020-10-license-review-anti-ip-smith-source-code-osd-2-observed.txt#L18-L19) と書いた）。(4) 1.7 草案 1.8 は、object code を「作品の写しであって Result ではない」と言うために使う。そこでは形の語が働いているので、「区別しない」という上の答えは 1.4 についてだけ言える。
+
+#### §2.6 / §1.9 —— ACD は、寄与の同意書（CLA）や署名（DCO）が無いと働かないのか。DCO を使うプロジェクトで採れるか（2026-12-29 追加・issue 22105）
+
+**問いの出所**: ACD に向けて問われた記録は無い。Richard Fontana 氏が 2016-01-14 に BSD+Patent の審査で、*contributor* の語が「このライセンスには CLA が要る」と論じる足場になると書いた（`ACD-1.0.review-readings-11.md` §1.574）。ACD-1.4 の §2.6 と §8 も寄与した人を扱うので、同じ問いが向く。DCO は、いちばん広く使われている寄与の手続きの 1 つなのに、審査者向けの答えのどこにも無かった。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **No, it does not need either one. A project may still use the DCO, and it adds something that ACD-1.4 lacks.**
+>
+> **Why the question matters.** In the review of the licence that became BSD-2-Clause-Patent, Richard Fontana gave a personal
+> view: if [*"a license actually requires the use of a CLA to be operative, it is inconsistent with the Open Source Definition"*](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L569).
+> Their worry was the word "contributor" in a permission taken from Apache-2.0. OSI approved that licence in 2017.
+>
+> **What ACD-1.4 says.** A Contribution *"is submitted under this Dedication, and the person making it becomes a Dedicator"*, unless
+> they state otherwise when they submit it. The same Section adds that the Dedication *"requires no separate instrument,
+> assignment, or agreement"* (Section 2.6). So a contributor's permission comes from submitting the patch, not from a form. If a contributor
+> states otherwise, that material stays outside and the rest of the Work is unaffected.
+>
+> **What the DCO does.** The [Developer Certificate of Origin 1.1](https://www.eclipse.org/legal/DCO.html) is a statement that a contributor makes to a project. The usual sign is a
+> *Signed-off-by* line. It says where the patch came from and that the contributor has the right to submit it. It grants nothing itself. The
+> permission comes from the licence that the file names.
+>
+> | Point | With ACD-1.4 |
+> |---|---|
+> | Does a sign-off "state otherwise" under Section 2.6? | No. It says the opposite: that the patch is submitted under the licence named in the file |
+> | The DCO speaks of the *open source license* in the file. ACD is not OSI-approved | The DCO does not define the phrase and does not mention OSI. A careful contributor may still decline to certify until ACD is approved, and we have no answer to that except approval |
+> | What does it add? | ACD-1.4 gives no assurance that a contributor holds any right (Sections 2.7 and 13.2). A sign-off is that contributor's own statement, made to the project. It is also some evidence that they knew which licence applies, which Section 2.6 alone does not give |
+> | Do the two contradict each other, one asserting a right and the other warranting none? | No. They speak to different people. The project has a statement from its contributor; the recipient has no warranty from the Dedicator. Apache-2.0 projects that use the DCO are in the same position |
+> | A machine wrote the patch | **They can come apart.** The DCO's first ground is that the contribution was created *in whole or in part by me*, and [the Linux kernel's rules](https://docs.kernel.org/process/coding-assistants.html) let only a human certify. ACD-1.4 is meant for machine-made work, although its word *"any work of authorship"* leaves a patch with no human author open ([errata E114](ACD-1.0.errata-2.md)). A project that asks for both may refuse a patch that ACD alone would take |
+> | A patch copied from another project under another licence | The DCO allows it if the file says so. Under ACD-1.4 a narrower notice that the Dedicator places in the file keeps it under other terms (Section 16.2), and the first author's rights are untouched in any case (Section 2.7) |
+> | The project keeps the sign-off, with a name and an e-mail address, for good | That is the project's record. It is not a term of the Work, and a recipient may drop it (Section 10.2) |
+>
+> **May a Dedicator insist on a sign-off or a CLA?** Yes. Section 2.6 calls it *"a matter of project governance"* and leaves it alone. ACD-1.0 and
+> ACD-1.1 forbade making a separate agreement a condition of accepting a patch, and did not say whether a sign-off was one
+> ([errata E22](ACD-1.0.errata.md)). ACD-1.4 no longer has that rule. A requirement of this kind falls on people who send
+> material in. It may not be turned into a requirement for using the Work: Section 5.2(b) forbids the Dedicator to do that.
+>
+> **Where this is weak.** A default that acts on submission is thinner evidence than a signature. A contributor who never saw the notice may say that they
+> never agreed, and some countries ask for a signed writing for some acts. For a project that worries about this, a sign-off is a
+> cheap improvement and we would not argue against it. ACD-1.6 moved part of the way: Section 1.11 counts a submission only where
+> the place it is sent to shows a notice first.
+
+**なぜこう答えるか**: 2.6 の「書面は要らない」だけを引くと、Fontana 氏の懸念には答えるが、「では DCO は邪魔か、余分か」に答えない。採用者は既に DCO を回していることが多いので、両立と、食い違う 1 点（機械が書いた patch）を並べる。
+
+**逆側**: (1) 「DCO は 1.4 に無い物を足す」と書くと、本文が足りないと読まれる。承認済みの MPL-2.0 は、寄与者の表明を本文の中に持つ（§2.5）。(2) Fontana 氏の文は個人の見方で、OSI の決まりではない。同じ氏は、Apache-2.0 が CLA を要するという読みを退けている。(3) DCO の本文は Eclipse と GitLab の掲載を、カーネルの決まりは docs.kernel.org の頁を、読む道具を通して 2026-12-29 に見ただけで、写しは `rounds/` に置いていない。(4) 「OSI を名指さないので、承認の前でも署名できる」とは書いていない。決めるのは署名する人である。(5) 法律家は見ていない。
 
 #### §1.1 / §2.2 / §16.2 —— 条件は全部この本文の中に在るのか。外の文書が後から条件を変えることは無いか（2026-12-26 追加・issue 21660）
 
