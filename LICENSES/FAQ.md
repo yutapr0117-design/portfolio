@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -322,7 +322,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > **English:** If your policy requires an OSI-approved licence, ACD does not qualify today, and
 > nobody should argue otherwise on its behalf. The current status is recorded in
 > `LICENSES/FROZEN.md`. Waiting, or using an approved licence, is better than spending your own
-> credibility on an unapproved one.
+> credibility on an unapproved one. If the author offers the same work under an approved licence as well, rely on that one
+> (see the question after A16).
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `statusAtFixing.osiApproved` の記録日は同じオブジェクトの date にある。固定日の記録を現在の認定状況として取り込むと、後日の変更を検出できない。調達要件を判定するときは、対象版と照会日を照合し、OSI の一覧で確認した結果を別に記録する。
 
@@ -352,6 +353,36 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 おり（ACD-1.4 は §8.3 で、§8.1・§8.4 の行為について、それらが及ぶ特許の請求項を留保しないと書く —— その逆）、丸めると SBOM が**実態と逆のことを記録する**。
 
 **Application (ACD-1.4).** An old package says only "Autonomous Commons Dedication", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.4 §16.2 counts the identifier, a tag, or a reference by name *and version* as sufficient notice (FAQ A1). A name without a version does not by itself show that 1.4 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not accept anything to hold the permission (§2.3). (A scene from another AI's (ChatGPT's) PR 4922, checked against the 1.0 and 1.4 texts on 2026-11-30, agenda 47.)
+
+#### If a project writes `MIT OR LicenseRef-ACD-1.4`, does the recipient choose, or does ACD apply anyway? (English, added 2026-12-30)
+
+> Added for issue #22169; reference material, and the owner answers in their own words. MIT stands here for any approved licence.
+>
+> **In our reading the line applies ACD-1.4, so you hold everything it gives without choosing, and the author's own MIT terms bind nobody who does not want them. What `OR` adds is a separate grant under a licence that is already approved and well known. The rows below follow that reading; the second one says where it can be argued.**
+>
+> | Question | ACD-1.4 |
+> | :-- | :-- |
+> | Must you pick one, or tell anyone? | No. The Dedication *"takes effect without any act of acceptance by You"*, and you need not know of it (§2.3). In SPDX, `OR` marks a choice between licences ([Annex D.4.2](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/)); ACD does not wait for one |
+> | Does the line count as a notice of ACD at all? | **In our reading yes, but the text does not say so in terms.** §16.2 accepts the identifier *"ACD-1.4"* accompanying the material, and names the plain tags; it does not mention an expression with `OR`. Someone could argue that the line only offers ACD to those who pick it. A recipient who then picks ACD loses little. One who took MIT, or never chose, could not count on §§3, 5 or 8. §15.1 does not settle it: it construes this Dedication, not the author's line. **An author who wants no doubt adds the §16.1 notice** |
+> | Can the author still insist that copies carry the MIT notice? | **No.** §10.2 says you need not reproduce any notice, and in §5.1 the author promises not to assert copyright against any use of the Work. An author who wants the notice to be a duty should use MIT alone |
+> | What about files that somebody else wrote and released only under MIT? | Their notice duty stays (§2.7). The line is wrong for those files, and they need their own |
+> | Do you get the patent licence if you say you took MIT? | On the words, yes: it depends on no condition (§8.2) and on no choice (§2.3) |
+> | Under which terms do contributions come in? | Under ACD, if the line counts as a notice (second row) and the contributor does not say otherwise (§§1.9, 2.6). ACD does not put them under MIT as well. Unless the hosting service's terms do, a project that wants both should say so |
+> | Is `AND` the same? | No. `AND` means that both sets of terms apply at once (Annex D.4.3). It suits a package with ACD parts and somebody else's MIT parts |
+>
+> **Does offering MIT break the promise not to add obligations (§5.2(b))?** Not in our reading: a licence that you may ignore imposes nothing. Suing you for ignoring it would break §5.1.
+>
+> **If the two can be offered together, why ask for approval?** Richard Fontana put that to another submitter in 2013, who planned to offer GPLv3 beside a new licence:
+> [*"your software will be Open Source by definition"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L215-L216).
+> John Cowan had written in 2008 that anything under several licences, one of them compliant,
+> [*"is obviously open source"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L441-L441).
+> **That counts against us, and we accept it as far as it goes:** a project that offers MIT beside ACD does not need ACD to be approved in order to be open source.
+> Approval matters to the project that wants ACD alone, and to the recipient who relies on what MIT does not state, such as the patent licence (§8), and wants to know
+> whether OSI finds that those terms meet the Definition. Whether that is reason enough is for the reviewers.
+>
+> **Until then,** users whose policy asks for an OSI-approved licence can rely on the MIT side. ACD itself still does not meet such a policy (A15), and a tool may flag the `LicenseRef`. No lawyer has read this answer.
+
+**この答えの逆側**: (1) 「承認が無くても並べて出せる」は、必要性の説明を自分で弱くする。隠すと、同じ問いを審査で初めて受けることになる。(2) `OR` の行が通知として効くかを「割れる」と書いた。1.4 の試作の記録（`ACD-1.4-SECOND-CLARITY-TRIAL.md` の S7）は「適用」と読むが、理由は「受領者が ACD を選べるので効果は同じ」で、選ばない人までは答えていない。`ACD-1.5-UNIQUE-READING.md` の「一意」は 1.5 の語 *bears* についてで、1.4 の語は *accompanied by* である。どちらの記録も「結果は同じ」と読むが、ここでは、選ばなかった人の §5・§8 と、§3.1 の献呈で差が出ると読んだ。(3) Cowan 氏は議論の参加者で、Fontana 氏の文も個人の問いである。どちらも ACD に向けたものではない。(4) SPDX の頁は道具を通して読んだ（2026-12-30）。
 
 ### A17. fork / vendoring / ミラーは自由か
 
