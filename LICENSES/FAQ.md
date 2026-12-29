@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -202,6 +202,33 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > identifier is registered.
 
 *前の版*: 1.0 の §16.1 は `SPDX-License-Identifier: ACD-1.0` だけを示し、`LicenseRef-` の形は本文に無かった（1.1 から *LicenseRef-ACD-1.x while not on the SPDX License List* の形が在る）。識別子は適用する版の番号で書く。
+
+**パッケージの登録所（npm・PyPI・crates.io・NuGet）では、この字を欄に書けない所がある（2026-12-29 に足した・issue 22076）。**
+
+> **English: can I publish a package under ACD-1.4, and what goes in the licence field?** **Yes, but on
+> three of these four registries the field cannot carry ACD's identifier while ACD is unlisted.** Point the field
+> to a file instead, and put the ACD notice in that file.
+>
+> | Registry | `LicenseRef-ACD-1.4` in the licence field | What to write | How we know |
+> |---|---|---|---|
+> | npm (`package.json`) | npm's own checker rejects it, and bare `ACD-1.4` too. It asks for *"a valid SPDX license expression (without "LicenseRef"), "UNLICENSED", or "SEE LICENSE IN &lt;filename&gt;""* | `"license": "SEE LICENSE IN LICENSE"` (never `UNLICENSED`, which says that no rights are granted) | Ran `validate-npm-package-license` 3.0.4, as shipped in npm 10.9.9. It returns a warning; we did not test whether a publish is stopped |
+> | PyPI (`pyproject.toml`) | **Accepted.** Bare `ACD-1.4` is refused as an unknown licence | `license = "LicenseRef-ACD-1.4"` and `license-files = ["LICENSE"]` | Ran `packaging` 26.3; the [License Expression specification](https://packaging.python.org/en/latest/specifications/license-expression/) defines `LicenseRef-[idstring]` |
+> | crates.io (`Cargo.toml`) | Not in the documented list: *"The name must be a known license from the SPDX license list 3.20"* | `license-file = "LICENSE"`, without `license` | [The Cargo manifest reference](https://doc.rust-lang.org/cargo/reference/manifest.html); not tried |
+> | NuGet.org (`.nuspec`) | *"NuGet.org only accepts license expressions that are approved by the Open Source Initiative or the Free Software Foundation."* | `<license type="file">LICENSE.txt</license>` | [The .nuspec reference](https://learn.microsoft.com/en-us/nuget/reference/nuspec); not tried |
+>
+> **When the field only points to a file, the file has to do the work.** Section 16.2 counts the identifier, a tag, or
+> a reference by name and version as sufficient notice, and *"SEE LICENSE IN LICENSE"* is none of these. Put the
+> Section 16.1 notice, or at least `SPDX-License-Identifier: LicenseRef-ACD-1.4`, at the head of the file it points to.
+> Write one identifier, not the whole last line of the model notice: its words in brackets explain the choice and
+> are not part of an expression.
+>
+> **Name what the package holds that is not yours.** A field for a whole package says nothing about
+> bundled third-party files. Section 2.7 leaves their owners' rights alone, but your users cannot see that from the field.
+>
+> **What this says about adoption.** None of this is special to ACD: an unlisted licence meets the same limits.
+> But on NuGet.org the missing approval (OSI's or the FSF's) is itself the barrier, and an SPDX listing alone would not lift it. That is a cost of
+> using ACD today, not a reason for anyone to approve it. We read the pages and ran the checkers on 2026-12-29 (the
+> NuGet page as a copy retrieved on 2026-11-10); we published nothing, and registries change their rules.
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
 
