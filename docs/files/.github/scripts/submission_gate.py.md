@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-29
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -35,7 +35,7 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 拒否の道では、stub が通常の file として存在し `rounds/` の在庫表にも載ること、拒否と決定の日が判定日より未来でないこと、拒否以後の有効な `STAGE-6B-DECISION proceed` がちょうど 1 つあることを確かめる。複数の決定から最初の `proceed` だけを拾わない。確定前の `gate_6b` も同じ `rejection_problems` を使う。
 拒否の道では、stub の file と在庫表への記載を、確定時の `gate_6b` と同じ関数で確かめる。
-拒否日と決定日は実在する日付で、拒否日以降・判定日以前の `proceed` が一意に必要。
+`OSI-APPROVAL-PLAN.md` §4 段 6b (3) に従い、`proceed` の後を空白で区切り、進む理由を書く。Check 453c の追加の 6 例では、理由の欠落・空白だけの理由・記入例のままの `…` と `<理由>`・`proceed-later` を止め、複数行の理由を通す。理由の中身の妥当性は判定しない。
 複数の `STAGE-6B-DECISION` を先頭の一件だけで判断しない。過去の判断を記録する場合も、有効な marker は一つにする。
 未来の日付・存在しない日付・未在庫の stub は、証拠が整ったこととして通さない。
 投稿 marker の不正な日付・形も、例外で落ちたり黙って無視したりせず停止理由として返す。

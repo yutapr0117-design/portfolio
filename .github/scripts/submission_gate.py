@@ -12,7 +12,7 @@ gate_6c で見る。止まれば理由を出して非 0 で終わる。何も書
     <!-- POSTED-VERSION: ACD-1.4 2026-12-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/123456.html -->
 拒否された投稿 (届いていない) の道:
     <!-- POSTING-REJECTED: ACD-1.4 2026-12-01 LICENSES/rounds/<stub>.txt -->  と、その日より後の
-    <!-- STAGE-6B-DECISION: <日付> proceed … -->  (gate_6b の拒否の道と同じ形)
+    <!-- STAGE-6B-DECISION: <日付> proceed <理由> -->  (gate_6b の拒否の道と同じ形)
 
 使い方:
     python3 .github/scripts/submission_gate.py ACD-1.4
@@ -63,10 +63,10 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
 
 
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
-    """拒否と決定は実在する過去の日付で、決定は一意の proceed であること。
+    """拒否と決定は実在する過去の日付で、決定は理由を記した一意の proceed であること。
 
     >>> now = datetime.date(2026, 11, 30)
-    >>> decision = '<!-- STAGE-6B-DECISION: 2026-01-02 proceed -->'
+    >>> decision = '<!-- STAGE-6B-DECISION: 2026-01-02 proceed 代替の確認を完了 -->'
     >>> rejection_decision_problems('2026-01-01', decision, now)
     []
     >>> bool(rejection_decision_problems('2026-01-01', decision.replace('2026-01-02', '2027-01-02'), now))
@@ -93,9 +93,12 @@ def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date
         return ["STAGE-6B-DECISION に閉じていないか入れ子になった marker がある"]
     if len(records) != 1:
         return [f"STAGE-6B-DECISION の有効な決定を一意に読めない ({len(records)} 件)"]
-    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*?-->", records[0], re.S)
+    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)(?:\s(.*?))?-->", records[0], re.S)
     if not match:
         return ["STAGE-6B-DECISION の日付・判断の形が不正"]
+    # OSI-APPROVAL-PLAN §4 段 6b (3)。理由の妥当性は人が読む。
+    if match[2] == "proceed" and (match[3] or "").strip() in {"", "…", "<理由>"}:
+        return ["STAGE-6B-DECISION の proceed に理由が無いか記入例のまま"]
     try:
         decided = datetime.date.fromisoformat(match[1])
     except ValueError:
@@ -312,8 +315,17 @@ def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
 def decision_selftest_errors() -> list[str]:
     """判断の重複・wait・未来の日付で進めないことを確認する。"""
     today = datetime.date(2026, 11, 30)
-    marker = lambda day, action: f"<!-- STAGE-6B-DECISION: {day} {action} -->\n"
+
+    def marker(day: str, action: str, reason: str = " 合成の理由 ") -> str:
+        return f"<!-- STAGE-6B-DECISION: {day} {action}{reason}-->\n"
+
     cases = [(marker("2026-11-29", "proceed"), False),
+             (marker("2026-11-29", "proceed", ""), True),
+             (marker("2026-11-29", "proceed", "\n\t\u3000"), True),
+             (marker("2026-11-29", "proceed", " … "), True),
+             (marker("2026-11-29", "proceed", " <理由> "), True),
+             (marker("2026-11-29", "proceed-later"), True),
+             (marker("2026-11-29", "proceed", "\n  理由を\n  複数行で記録"), False),
              (marker("2026-11-29", "proceed") + marker("2026-11-30", "wait"), True),
              (marker("2026-11-29", "wait") + marker("2026-11-30", "proceed"), True),
              (marker("2026-11-30", "wait") + marker("2026-11-29", "proceed"), True),
@@ -386,7 +398,7 @@ def clock_selftest_errors() -> list[str]:
                             header += f"    {url}\n"
                         else:
                             marker = (f"<!-- POSTING-REJECTED: ACD-9.9 {day} {stub} -->\n"
-                                      f"<!-- STAGE-6B-DECISION: {decision} proceed -->\n")
+                                      f"<!-- STAGE-6B-DECISION: {decision} proceed 合成の理由 -->\n")
                             header += f"    Posting rejected by moderation on {day} {stub}\n"
                         (lic / "FROZEN.md").write_text(table + marker, encoding="utf-8")
                         draft.write_text(header + "\n" + freeze.RULE + "Synthetic body.\n", encoding="utf-8")
