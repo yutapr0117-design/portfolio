@@ -26,6 +26,16 @@ if sys.version_info < (3, 10):
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def declared_target(submission: str) -> str:
+    """Require one complete marker on its own line, including for the submission gate."""
+    markers = re.findall(r"^<!--[ \t]*SUBMISSION-TARGET:[ \t]*(ACD-\d+\.\d+)[ \t]*-->\r?$",
+                         submission, re.MULTILINE)
+    # Count openings separately so a second, unfinished declaration cannot disappear.
+    if len(markers) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET:", submission)) != 1:
+        raise ValueError("SUBMISSION-TARGET must declare exactly one version on its own line")
+    return markers[0]
+
+
 def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     """Read the target, full-file pin and attachment declaration before any output."""
     licenses = root / "LICENSES"
@@ -33,10 +43,7 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     frozen = licenses / "FROZEN.md"
     inputs = {p: p.read_bytes() for p in (packet, frozen)}
     submission = inputs[packet].decode("utf-8")
-    markers = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", submission)
-    if len(markers) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET:", submission)) != 1:
-        raise ValueError("SUBMISSION-TARGET must declare exactly one version")
-    version = markers[0]
+    version = declared_target(submission)
     source = licenses / f"{version}.txt"
     raw = source.read_bytes()
     inputs[source] = raw
