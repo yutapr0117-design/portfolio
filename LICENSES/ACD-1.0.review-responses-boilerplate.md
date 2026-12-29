@@ -379,6 +379,43 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 **逆側**: 「外しても効果が変わらない語が在る」と自分から認めるので、長さ（B3）への不満の材料を 1 つ増やす。
 **出す版を 1.7 へ替える日**: 固定した 1.7 草案では、同じ趣旨の文は 2.1・2.4・4.1・4.2・5.3・7.1 の 6 か所で、「取り下げを許さない」の句は無い。表はその版の条で作り直す。
 
+**Q24 の続き —— 献呈者の沈黙ではなく、受け手の側が使わないまま時間がたつと、許しは消えるのか。使われない権利を著作者へ戻す法が在る。（2026-12-29 追加・#22055）**
+
+問いの出所: ACD に向けて問われた記録は無い。国によって結果が変わる本文は OSD 5 に反しうる、という読みが別の提出で出ている（`ACD-1.0.against.md` #100・McCoy Smith 氏 2024-12-18）ので、先に当てる。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **The text says no, in words that cover not using the Work. Whether one national rule even asks the question is open.**
+>
+> Section 2.3 ends: *"nothing You do or fail to do can cause You to lose one"*, where *one* is a permission granted here. Not
+> using the Work is something You fail to do. The words have stood, nearly unchanged, in every version from ACD-1.0 to ACD-1.4.
+>
+> We looked at three laws that give unused rights back to the author.
+>
+> - **India.** Under section 19(4) of the Copyright Act, 1957, if an assignee does not exercise a right within a year, the
+>   assignment of it is [*"deemed to have lapsed after the expiry of the said period unless otherwise specified in the assignment"*](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L22).
+>   Section 30A applies section 19 to licences. ACD-1.4 does specify otherwise, in Section 2.3. The Act also presumes five
+>   years where no period is stated, and India alone where no territory is stated; Section 4.1 says *"perpetual"* and *"worldwide"*.
+> - **The European Union.** Article 22 of Directive (EU) 2019/790 lets an author revoke for lack of exploitation only where the
+>   rights were licensed or transferred [*"on an exclusive basis"*](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L20). Section 4.1 is non-exclusive. Article 23(2) also keeps
+>   Article 22 away from authors of computer programs, and recital 82 says that nothing in the Directive prevents
+>   [*"non-exclusive free licences for the benefit of any users"*](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L30).
+> - **Germany.** The author's right to recall an unused right (UrhG section 41) is, as our notes quote it, against the holder of
+>   an exclusive right of use ([`jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md)). Section 4.1 gives nobody such a right.
+>
+> **What stays open.** India's section 30 speaks of an owner who grants [*"any interest in the right by licence in
+> writing"*](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L33). Whether a permission offered to everybody is such a licence is not something the section says, and we have
+> read no decision. If it is not, section 19(4) does not apply. If it is, our answer rests on a general sentence and not on one
+> that names non-use. We have not surveyed other countries.
+>
+> **This is not special to ACD.** In the 56 approved texts we searched, none says that its grant survives not being used
+> ([the count](rounds/2026-12-05-approved-licences-no-lapse-for-non-exercise-cecill-4-2-spdx-snapshot.txt)). That is a reason not to treat the point as a defect of this text. It is not evidence that the Indian rule
+> leaves the others alone. No lawyer has read this answer.
+
+**なぜこう答えるか**: 記録では、この穴は 1.6 草案の行（台帳 LH-81）としてだけ在り、1.6 の §2.4 に *"None of these licences lapses because it is not exercised."* を足して閉じた、とある。それだけを見た審査者は、出す版 1.4 では開いたままだと読む。実際には 1.4 の §2.3 が、名指しはしないが「しないこと」を全部含む文を持つ。この文は 1.5 で外れた。だから 1.6 の 1 文は、1.4 に無かった物を足したというより、1.5 で外れた文の一部を名指しで戻した形になる。
+
+**逆側**: (1) インドの条は *"unless otherwise specified in the assignment"* と言う。一般の文で足りるのか、使わないことを名指す必要が在るのかは確かめていない。名指す 1.6 の形の方が強い。(2) §2.3 の 1 文目は受諾の要らないことを述べるので、末文も「受諾の手続きをしないこと」に限って読む余地が在る。語は限っていない（*"nothing"*）が、狭い読みを言う人は出うる。§15.1 は広い方を選ぶ。(3) §2.3 は許しについての文で、§3 の surrender には触れない。インドで放棄が効く道は 21 条の通知か公の告知で、別の問いである。(4) インドの 30 条は書面の許諾を言う。書面に当たるかはここでは答えていない（台帳 LH-71）。(5) EU の 22 条は指令で、効くのは各国の法である。各国の条文は当てていない。ドイツの 41 条は `rounds/` に写しが無い。
+
 ### Q25. §2.9（1.0 の「fully performed / not executory」）——米国倒産法を意識しているのか
 
 > **English:**
