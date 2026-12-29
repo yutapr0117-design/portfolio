@@ -151,6 +151,23 @@ The following analysis tests those provisions against the [Open Source Definitio
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
 
+  **Does a patent grant depend on the tool used?** The statement in §3b about technology has a narrow meaning here.
+  Section 2.3 dispenses with acceptance, and §4.1 requires no particular tool. The scope of an additional grant is a different question.
+  [Section 6.4](ACD-1.4.txt#L357-L364) and the independent patent grant in
+  [§8.4](ACD-1.4.txt#L411-L425) both ask how an output came about. Section 6.4 concerns claims under the Dedication or Covered Rights.
+  [Section 1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
+
+  Suppose the Work teaches a lookup scheme. Three users build identical tables from it, one with a script, one with a spreadsheet and one entirely by hand.
+  None of the tables copies or modifies the Work. Assume the Dedicator owns a claim on using the scheme and that using any of the three tables would otherwise infringe.
+  The script and spreadsheet each process the Work automatically under [§1.7](ACD-1.4.txt#L109-L115). Both outputs meet §8.4's origin test,
+  and the Work teaches the infringing feature. The hand-built table lacks that automated origin. The general patent grant might still apply.
+  For each table, [§8.1](ACD-1.4.txt#L388-L395) separately asks whether it derives from the Work and whether subject matter in the Work as released caused the infringement.
+
+  We read [OSD 10](https://opensource.org/osd) as permitting this distinction because §1.7 covers automated processing generally, with no particular tool or interface required.
+  The objection is that even this broad class of processes might count as an individual technology if it makes a difference to the grant.
+  [The annotation](https://opensource.org/definition-annotated) addresses assent. [Sado's objection to AIAL](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L546-L549)
+  concerns a transparency obligation triggered by training. Neither settles the scope of an additional permission.
+
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
 The list above says why each criterion is met. This one says where the meeting is arguable, so
