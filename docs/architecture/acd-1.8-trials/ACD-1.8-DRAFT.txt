@@ -67,11 +67,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        time. The Dedicator controls a claim or right if, and only if, at the
        time in question, the Dedicator has the right, without breaching an
        obligation to, or incurring a payment to, another person, to license it
-       as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
-       to make as to it the covenant in Section 2.5. A Patent Claim remains one
-       after the Dedicator ceases to own it, and a claim of a patent later
-       granted on an application the Dedicator owned or controlled when applying
-       this Dedication or at any later time is a Patent Claim.
+       as Sections 2.3 and 2.4 state for an act that Section 2.3 describes if it
+       is a claim of a patent, and otherwise to make as to it the covenant in
+       Section 2.5. A Patent Claim remains one after the Dedicator ceases to own
+       it, and a claim of a patent later granted on an application the Dedicator
+       owned or controlled when applying this Dedication or at any later time is
+       a Patent Claim.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
@@ -152,10 +153,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
        use, offer, sell, lend, lease, import, export, keep, possess, and
-       otherwise practise or transfer Covered Material. The licence reaches only
-       a Patent Claim that the Dedicator controls when this Dedication is
-       applied or at any later time, and that such an act would infringe, on any
-       theory:
+       otherwise practise or transfer Covered Material. The licence reaches, as
+       to each act, only a Patent Claim that the Dedicator controls for that act
+       when this Dedication is applied or at any later time, and that such an
+       act would infringe, on any theory:
 
        (a)  as to the Work or anything derived from it, where the infringement
             is caused by subject matter in the Work, alone or combined with
