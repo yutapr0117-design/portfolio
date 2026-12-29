@@ -143,6 +143,7 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     _i463 = _t463.find("### B.0 Facts for the owner's message")
     _j463 = _t463.find("### B.1 ", _i463 + 1) if _i463 >= 0 else -1
     _bad463 = [f"事実欄の空欄対照: {_case}" for _case in submission_fact_failures()]
+    _bad463.extend(f"基準5の適用変化マトリクス: {_problem}" for _problem in variation_matrix_failures(ROOT))
     # レビューの有無を開示する項目であって、答えを None に固定する項目ではない。
     # 実際に表へ適用する条件を対照し、現在の不在も、将来の具体的な開示も通す。
     _legal463 = next(_fact for _name, _left, _fact in _req463 if _name == "legal review")
