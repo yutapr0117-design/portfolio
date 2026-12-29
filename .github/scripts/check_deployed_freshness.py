@@ -594,23 +594,28 @@ def _check_digests(base):
     return _check_frozen_licence(base)
 
 
-def _check_submission_text(base):
-    """Check the packet's four text URLs before fetching the full frozen file once."""
+def _submission_source(base):
+    """Bind each packet field to the public full text before any download."""
     from prepare_submission_attachment import prepare
 
+    version, _body, inputs = prepare(ROOT)
+    lic = ROOT / "LICENSES"
+    lines = [line.strip() for line in inputs[lic / "ACD-1.0.submission.md"].decode("utf-8").splitlines()]
+    url = f"{base}LICENSES/{version}.txt"
+    for field in ("| Canonical text |", "License URL:", "| The licence text, attached as plain text |",
+                  "| Licence text URL |"):
+        matches = [line for line in lines if line.startswith(field)]
+        if len(matches) != 1 or re.findall(r"https?://[^\s`|]+", matches[0]) != [url]:
+            raise ValueError(f"{field} must identify {url} exactly once")
+    return url, inputs[lic / f"{version}.txt"]  # Full file already checked against FREEZE-DATA.
+
+
+def _check_submission_text(base):
+    """Run the packet check alone, without downloading the rest of the dossier."""
     try:
-        version, _body, inputs = prepare(ROOT)
-        lic = ROOT / "LICENSES"
-        packet = inputs[lic / "ACD-1.0.submission.md"].decode("utf-8")
-        frozen = inputs[lic / f"{version}.txt"]  # Full file already checked against FREEZE-DATA.
-        url = f"{base}LICENSES/{version}.txt"
-        for field in ("| Canonical text |", "License URL:", "| The licence text, attached as plain text |",
-                      "| Licence text URL |"):
-            lines = [line.strip() for line in packet.splitlines() if line.lstrip().startswith(field)]
-            if len(lines) != 1 or re.findall(r"https?://[^\s`|]+", lines[0]) != [url]:
-                raise ValueError(f"{field} must identify {url} exactly once")
+        url, frozen = _submission_source(base)
         served = _fetch_bytes(url)
-    except (OSError, ValueError, urllib.error.URLError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"::error::Submission text check failed: {exc}", flush=True)
         return 1
     sha = hashlib.sha256(frozen).hexdigest()
@@ -624,9 +629,8 @@ def _check_submission_text(base):
 def _check_frozen_licence(base):
     """**審査者が読むテキストが、我々が pin したテキストと同じか。**
 
-    提出パケットが「the text」として示す URL、`ACD-1.0.machine.json` の `text` フィールド、
-    `ACD-1.0.spdx.xml` の crossRef —— この 3 つはすべて **公開された** `LICENSES/ACD-1.0.txt`
-    を指す。ところが凍結を強制する Check 453 が見ているのは**リポジトリ内の複製**だけである。
+    凍結版のうち提出資料が示す本文を先に特定し、週次の取得対象と照合する。
+    同じ版の機械向け JSON や XML も凍結表に載るため、版番号だけでは区別できない。
 
     つまり Pages が古い版や変質した版を配ると、**リポジトリの pin は全部緑のまま、審査者だけが
     別のテキストを読む**。これは凍結が防ごうとしている当のこと（読まれているテキストが動く）で
@@ -649,6 +653,16 @@ def _check_frozen_licence(base):
     if not pinned:
         print("::error::FROZEN.md に FREEZE-DATA 行が無い — 凍結中に公開テキストを照合できない",
               flush=True)
+        return 1
+
+    # Validate the four links without adding another HTTP request to the weekly run.
+    try:
+        url, frozen = _submission_source(base)
+    except (OSError, ValueError) as exc:
+        print(f"::error::Submission text check failed: {exc}", flush=True)
+        return 1
+    if [sha for path, sha in pinned if base + path == url] != [hashlib.sha256(frozen).hexdigest()]:
+        print(f"::error::Expected exactly one full-text pin for {url}", flush=True)
         return 1
 
     bad = []
@@ -682,7 +696,7 @@ def _check_dossier_reachable(base):
     ことを BLOCKING で強制している。**ただし Check 459 が見ているのはリポジトリ内の相対リンク
     だけ**で、審査者が読むのは公開された URL である。
 
-    `_check_frozen_licence` は凍結された 3 ファイルしか見ず、`_check_assets` は index.html の
+    `_check_frozen_licence` は凍結表にあるファイルだけを見て、`_check_assets` は index.html の
     参照と `.well-known/` と sitemap から導出する —— **ドシエはそのどの集合にも入っていない。**
     つまり **索引が指す先が公開面で 404 でも、リポジトリ側の Check は全部緑のまま**である。
     これは #93（審査者が実行できない検証コマンド）や #68（配信されるテキストの変質）と同じ
@@ -756,6 +770,10 @@ def _submission_text_selftest():
         wrong[i] = field.replace(url, url.replace("9.9", "9.8"))
         cases.append((f"wrong URL {i}", wrong, raw, 1, 0))
 
+    for label, replacement in (("same version metadata", url.replace(".txt", ".machine.json")),
+                               ("different site", url.replace("example.invalid", "other.invalid"))):
+        cases.append((label, [fields[0].replace(url, replacement), *fields[1:]], raw, 1, 0))
+
     failures = []
     with TemporaryDirectory(prefix="acd-submission-text-") as directory:
         root = Path(directory)
@@ -767,18 +785,22 @@ def _submission_text_selftest():
         for name, rows, response, expected, requests in cases:
             (lic / "ACD-1.0.submission.md").write_text(
                 "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n" + "\n".join(rows) + "\n", encoding="utf-8")
-            output = io.StringIO()
-            with patch(__name__ + ".ROOT", root), patch(__name__ + "._fetch_bytes") as fetch, \
-                    contextlib.redirect_stdout(output):
-                if isinstance(response, Exception):
-                    fetch.side_effect = response
-                else:
-                    fetch.return_value = response
-                result = _check_submission_text(base)
-            if (result != expected or [call.args[0] for call in fetch.call_args_list] != [url] * requests
-                    or ("::error::" in output.getvalue()) != bool(expected)):
-                failures.append(name)
-    print(f"submission text self-test: {len(cases) - len(failures)} passed / {len(cases)}")
+            for check in (_check_submission_text, _check_frozen_licence):
+                output = io.StringIO()
+                with patch(__name__ + ".ROOT", root), patch(__name__ + "._fetch_bytes") as fetch, \
+                        patch(__name__ + "._check_dossier_reachable", return_value=0) as dossier, \
+                        contextlib.redirect_stdout(output):
+                    if isinstance(response, Exception):
+                        fetch.side_effect = response
+                    else:
+                        fetch.return_value = response
+                    result = check(base)
+                if (result != expected or [call.args[0] for call in fetch.call_args_list] != [url] * requests
+                        or dossier.called != (check is _check_frozen_licence and not expected)
+                        or ("::error::" in output.getvalue()) != bool(expected)):
+                    failures.append(f"{check.__name__}/{name}")
+    total = 2 * len(cases)
+    print(f"submission text self-test: {total - len(failures)} passed / {total}")
     for name in failures:
         print(f"submission text self-test failed: {name}", file=sys.stderr)
     return int(bool(failures))
