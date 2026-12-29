@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FROZEN.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-02
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD
 
 ## What
 
-[凍結記録](../../../LICENSES/FROZEN.md)は ACD-1.0 から ACD-1.4 までの固定テキストと、固定対象になった関連ファイルを列挙する。各ファイルを固定した日、リポジトリへ適用した日、正式申請したかどうかは別々の事実である。現行の提出候補は [提出資料の SUBMISSION-TARGET](../../../LICENSES/ACD-1.0.submission.md)、適用版は [ルートの LICENSE](../../../LICENSE) で確認できる。
+[凍結記録](../../../LICENSES/FROZEN.md)は 確定した各版の固定テキストと、固定対象になった関連ファイルを列挙する。各ファイルを固定した日、リポジトリへ適用した日、正式申請したかどうかは別々の事実である。本文の編集先は凍結記録の冒頭、現行の提出候補は [提出資料の SUBMISSION-TARGET](../../../LICENSES/ACD-1.0.submission.md)、適用版は [ルートの LICENSE](../../../LICENSE) で確認できる。
 
 `FREEZE-DATA` に列挙されたファイルを Check 453 が SHA-256 で照合する。
 

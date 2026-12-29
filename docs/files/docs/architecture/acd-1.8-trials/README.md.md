@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/README.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: docs/architecture/acd-1.8-trials/README.md / docs/architecture/acd-1.8-trials/README.md
 ---
 
@@ -13,7 +13,7 @@ canonical-ref: docs/architecture/acd-1.8-trials/README.md / docs/architecture/ac
 
 ## Why
 
-1.7 を門のために固定した間も改善を止めないため（オーナー 2026-12-28）。LICENSES に置くと作業中の草案が 2 つになり Check と門の道具が止まる。
+1.7 を比較の基準に残し、1.8 を編集するため（議題 204）。移行前に草案が二重にならないか予行で確かめる。
 
 ## How
 
@@ -21,7 +21,7 @@ canonical-ref: docs/architecture/acd-1.8-trials/README.md / docs/architecture/ac
 
 ## Constraints
 
-提出する本文の一部ではない。固定した 1.7 の 4 つの物に触れない。
+提出する本文の一部ではない。1.7 の門は回さない。出す版を確定する日にその版の門を一度だけ回す。
 
 ## Change impact
 
