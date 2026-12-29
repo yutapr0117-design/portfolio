@@ -308,7 +308,7 @@ def run(ctx):
                 if _canonical97.is_file():
                     _canonical_text97 = _canonical97.read_text(encoding="utf-8")
                     _canonical_fm97 = re.match(r"^---\s*\n([\s\S]*?)\n---\s*\n", _canonical_text97)
-                    _canonical_date97 = re.search(r"^last-updated:\\s*(\\d{4}-\\d{2}-\\d{2})\\s*$", _canonical_fm97.group(1), re.MULTILINE) if _canonical_fm97 else None
+                    _canonical_date97 = re.search(r"^last-updated:\s*(\d{4}-\d{2}-\d{2})\s*$", _canonical_fm97.group(1), re.MULTILINE) if _canonical_fm97 else None
                     _mirror_date97 = re.search(r"^last-updated:\\s*(\\d{4}-\\d{2}-\\d{2})\\s*$", _fm_body, re.MULTILINE)
                     if _canonical_date97 and _mirror_date97 and _canonical_date97.group(1) != _mirror_date97.group(1):
                         _bad97.append(
