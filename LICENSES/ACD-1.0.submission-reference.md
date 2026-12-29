@@ -43,6 +43,15 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 
 **Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135). And if the seller passes on the model but no copy of any part of the code, that sale does not trigger the notice conditions of BlueOak-1.0.0 or UPL-1.0. What then differs from those two is the reach of the patent grant (for BlueOak, whether selling or using the model is something done *"with this software"*; for UPL, whether the model is listed in `lrgrwrks.txt`, and that the grant is made to a *"person obtaining a copy"*, which such a buyer is not), and BlueOak's requirement to agree to its rules.
 
+**The H1-c counterexample needs a buyer distinction.** Keep the same Work, P4 claim and model M, and assume the seller obtained the Software and listed M in `lrgrwrks.txt`. UPL grants a person obtaining a copy of the Software rights in listed Larger Works, including making, selling and sublicensing them ([byte copy of the UPL text](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L33)). The manufacturer/seller therefore cannot be recorded as categorically outside UPL merely because the delivered item is a model. A buyer who receives only M is a different question:
+
+- if the buyer received neither a copy of the Software nor a sublicense, UPL's opening words do not by themselves establish that the buyer has no patent permission, nor that the buyer has one;
+- if the buyer separately obtained the Software, check the Larger Work listing and the notice condition;
+- if the seller sublicensed the rights in M, UPL expressly permits sublicensing on these or other terms, so the sublicense's scope must be checked.
+
+The notice condition concerns the copyright notice and UPL text or reference in copies or substantial portions of the Software. A model-only handoff does not automatically trigger that condition, but absence of the notice condition is not evidence that the buyer lacks a patent grant. This is the **H1-c** counterexample: manufacturing/sale, acquisition/sublicensing, and notice must not be collapsed into a single inference from model-only delivery. No lawyer has checked this reading.
+
+
 **How it was checked.** The grant clauses of 149 texts were read: the 141 that SPDX marks as OSI-approved, and eight that are only on OSI's own page.
 
 | Texts | Number | What is missing |
