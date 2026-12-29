@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -187,19 +187,18 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > grants specified copyright and patent permissions. Whether a particular process or result is
 > within a grant depends on its acts, material, rights and applicable conditions.
 >
-> | | question to compare | where ACD-1.0 addresses it expressly | what must be checked in an incumbent |
+> | | question to compare | where ACD-1.4 addresses it expressly | what must be checked in an incumbent |
 > |---|---|---|---|
-> | **use** | is computational processing of the work permitted? | **§6.1** — Computational Use is named | the general grant's acts and scope; an AI-specific sentence is not necessary for a permitted act |
-> | **output** | which rights reach a model, weights or output? | **§6.4 / §8.4** — a no-claim provision and a separate patent grant | whether the result and its use fall within copyright or patent permissions, and whether conditions apply |
+> | **use** | is computational processing of the work permitted? | **§6.1** — Computational Use is named; the permission covers the Dedicator's Covered Rights and the patent claims Section 8 reaches, and nobody else's (§2.7) | the general grant's acts and scope; an AI-specific sentence is not necessary for a permitted act |
+> | **output** | which rights reach a model, weights or output? | **§6.4** — no enforceable claim against You under this Dedication or under any Covered Right of the Dedicator, to the fullest extent the law permits; **§8.4** — a separate patent licence, reaching a claim only where the infringing feature results, in whole or in part, from the content of the Work | whether the result and its use fall within copyright or patent permissions, and whether conditions apply. Not every incumbent is silent: GPL-3.0 §2 and GPL-2.0 §0 say when a program's output is covered ([`gap-census.md`](ACD-1.0.gap-census.md)) |
 > | **the right itself** | what if a relevant right does not subsist? | **§9** — addresses subsistence expressly | the rights under which permission is needed and granted; absence of an express subsistence provision does not create a right |
 >
-> *(The table quotes ACD-1.0. ACD-1.4 limits §6.1 to the Dedicator's Covered Rights and the patent
-> claims Section 8 reaches (§2.7), words §6.4 as no enforceable claim against You under this Dedication or under any Covered Right of the Dedicator, to the fullest
-> extent the law permits, and has §8.4 reach a claim only where the infringing feature results from
-> the content of the Work.)*
+> *(Until 2026-12-29 this table quoted ACD-1.0, whose words set none of these limits.)*
 >
-> **This is not a claim to be freer than 0BSD.** It is a claim that **the same freedom is
-> explicit on three axes on which incumbent licences may rely on general grants** — and §6.5 states why
+> **This is not a claim to be freer than 0BSD on these axes, and none of the three is by itself our
+> ground for a new licence.** (The one difference in effect that the submission claims is a
+> combination; §1.35 below says which amendments would close it.) What the table shows is that ACD-1.4 is
+> **explicit on three axes on which incumbent licences may rely on general grants** — and §6.5 states why
 > legibility is the point: *"a permission that an automated system cannot determine is, for the purposes
 > of a work meant to be learned from, no permission at all"*.
 >
@@ -218,7 +217,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > can be compared as such without treating Apache's general permissions as absent.
 >
 > **The honest shape of the argument, stated with the concession first.** If GPLv4 or a revised
-> Apache License were announced tomorrow with TDM and model-output terms, the case for ACD-1.0
+> Apache License were announced tomorrow with TDM and model-output terms, the case for ACD-1.4
 > would have to be reassessed against those actual texts, including their treatment of
 > subsistence, conditions and patent scope. No conclusion about what an unpublished revision
 > cannot address follows from its predecessor. **Nothing in this submission depends on the
@@ -239,6 +238,40 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 
 > **English:**
 >
+> ### First: the one difference the submission claims
+>
+> *(Added 2026-12-29, issue 21956. Until then this section counted the patent grant among the
+> differences that an amendment closes, and did not say what that does to the claim in the
+> submission materials.)*
+>
+> The materials claim one difference in effect, and it is a combination
+> ([`submission.md`](ACD-1.0.submission.md) §B.0 item 4): a patent licence that reaches models and
+> outputs of Computational Use (§8.4), no condition on You in respect of the Work other than in Your
+> capacity as a Dedicator (§10.1), and no termination by the Dedicator under the Dedication (§8.2).
+> Whether an amendment closes it depends on which licence is amended.
+>
+> - **Added to 0BSD or MIT-0, it closes.** Neither has a condition or a termination provision, so a
+>   further patent permission written like §8.4, with none of its own, would give the same
+>   combination. We have not found an answer to this, and our own register says so
+>   ([B10](ACD-OSI-BOTTLENECKS-B10.md), H1-g, in Japanese). ACD-1.4 would then differ from the amended
+>   licence in other terms, such as the covenant against adding obligations by contract (§5.2(b)), but
+>   not in the difference we claim.
+> - **Added to Apache-2.0 or the GPL, with the rest unchanged, it stays open.** Apache-2.0 section 3 ends
+>   patent licences for a work when the recipient brings patent litigation of the kind it
+>   describes over that work, and section 4 puts conditions on redistributing the work and
+>   derivative works. GPL-3.0 has conditions and a termination section too. The amended text would
+>   reach models and outputs, but not without conditions or termination.
+>
+> **The other side.** A permission added to 0BSD is a shorter path than a new licence, and a reviewer may
+> prefer it: in January 2026 Shuji Sado asked another submitter why approved licences *"plus additional
+> permissions/exceptions"* could not reach the same goals. A draft of 0BSD with a patent grant was put to
+> `license-discuss` in October 2026. Rob Landley, the author of 0BSD, called it *"a bad idea"*, Josh Berkus
+> agreed and wrote *"It's not the goal of the OSI to have licenses for every possible combination of conditions"*,
+> and the submitter withdrew it ([`against-2.md`](ACD-1.0.against-2.md) #276). Those replies were not about ACD,
+> but they reach any text whose case is a combination, this one included. What can be said for one
+> text is a precedent: BSD-2-Clause-Patent, a known licence plus a patent grant, was approved as a
+> licence of its own in 2017. We found nobody who asked, in that review, for an added permission instead.
+>
 > ### Differences an amendment closes
 >
 > These are the ones that would disappear if Apache-2.0 or the GPL added AI terms tomorrow, and
@@ -248,12 +281,13 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > |---|---|
 > | Express permission for training and TDM | A clause can say this. Nothing structural prevents it |
 > | A statement that no TDM reservation is made | Same |
-> | Patent grant extending to models and outputs | Apache-2.0 already has the machinery; extending its scope is a drafting change |
+> | Patent grant extending to models and outputs | Apache-2.0 already has the machinery; extending its scope is a drafting change. This closes the grant taken alone; for the combination, see above |
 > | Database rights addressed | A clause can enumerate them |
 >
-> **Four of ACD-1.0's seven distinguishing features are of this kind.** If an amendment
-> addresses those four on comparable terms and leaves everything else unchanged, the comparison
-> narrows to the remaining three. Only under that limited assumption do those three carry the argument.
+> **Four of ACD-1.4's seven distinguishing features are of this kind.** If an amendment
+> addresses those four on comparable terms and leaves everything else unchanged, a feature-by-feature
+> list narrows to the remaining three. It does not follow that those three carry the argument: what the
+> submission claims is the combination above, and the three are not offered as grounds one by one.
 > A broader revision must be checked for changes to all seven.
 >
 > *(Corrected 2026-09-06. This section said "six" and "the remaining two" while enumerating
@@ -269,17 +303,15 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >
 > **1. Express treatment of rights that may not subsist.**
 > Apache-2.0, MIT and the GPL provide permissions under protected rights; a grant does not
-> by itself establish that every part of a particular work is protected. ACD-1.0 addresses the
+> by itself establish that every part of a particular work is protected. ACD-1.4 addresses the
 > question expressly: §9.2 makes no representation that any right subsists, and states that where
-> none does, the instrument "adds nothing to Your existing freedom and takes nothing away";
+> a right does not, the Dedication "adds nothing to Your existing freedom as to that right and takes nothing away";
 > §9.3 removes from the user any duty to determine which parts are machine-generated, and makes
 > no permission depend on "how any jurisdiction answers it, or on whether the answer changes."
 >
-> *(Note, 2026-11-03: read as written, the quoted sentence of §9.2 speaks of the whole Dedication,
-> and §8 (patents) and §5.2 still give something where no copyright subsists — errata E37. The
-> sentence is meant per right, §9.3 already rules out the global reading, and the 1.3 text reads
-> "adds nothing to Your existing freedom as to that right". The argument of this paragraph is
-> per right and does not change.)*
+> *("As to that right" is not in ACD-1.0, whose sentence could be read of the whole Dedication: errata E37.)*
+>
+> **This grants nothing new**, and the submission does not offer it as a reason for a new licence.
 >
 > Adding an AI permission without addressing subsistence can leave that question implicit.
 > A revision could instead expressly say what follows when a relevant right does not exist.
@@ -292,7 +324,8 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > also change or remove conditions, so that outcome must be read rather than assumed. In ACD, §4.3 attaches no condition of any kind and §10.1 says so for everything in respect of the Work, other than in Your capacity as a Dedicator
 > (outside that, the only conditions in the text are on distributing the licence text itself, §16.4) *(2026-11-29: matched to the ACD-1.4 text.)*, so **there is no condition in respect of the Work for a machine to satisfy, and no ACD attribution
 > or notice-retention step to check.** A pipeline handling mixed inputs may still need to establish
-> which material the Dedicator covered.
+> which material the Dedicator covered. **0BSD, MIT-0 and the Unlicense also impose no condition**, so
+> this separates ACD from Apache-2.0 and the GPL, not from them.
 >
 > **3. Computational use is defined once, at the top, rather than added at the edge.**
 > §1.7 defines Computational Use to include reproduction, extraction, normalisation, indexing,
@@ -328,13 +361,16 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   steward and independently maintained adoption, not the absence of a steward or use
 >   (`against.md` #1, #4, #10; [`REVIEWERS.md`](REVIEWERS.md)).
 >
-> **The narrow claim.** If the incumbents add only the four features listed above, the three
-> structural differences argued here remain: **no presumption that a right exists; no condition
-> on a recipient's permission to use the Work; and Computational Use defined once for the clauses
-> that use it.** Whether any of them remains after a broader revision depends on the published
+> **The narrow claim.** If Apache-2.0 or the GPL adds only the four features listed above, the
+> combination stated first is still open, and beside it three structural differences remain: **no
+> presumption that a right exists; no condition on a recipient's permission to use the Work; and
+> Computational Use defined once for the clauses that use it.** If 0BSD or MIT-0 adds them, the
+> combination closes, the second of the three is shared, and what is left is no ground on which
+> we would ask for a new licence. No such amendment had been announced when §1.3 was last checked
+> (2026-12-24). Whether any difference remains after a broader revision depends on the published
 > text, which has to be read when it exists. The absence of recipient conditions does not erase the Dedicator's covenants
 > (ACD-1.4 §10.1 excepts that capacity), or the rules for distributing the Dedication as a
-> document (§16.4). Whether those three differences warrant a separate instrument is the
+> document (§16.4). Whether the combination warrants a separate instrument is the
 > proliferation question, and this document does not claim the answer is obvious.
 
 ## 1.38 「なぜ新しいライセンスが要るのか」に、審査者が実際に使っている経験則（2026-07・一次資料）
