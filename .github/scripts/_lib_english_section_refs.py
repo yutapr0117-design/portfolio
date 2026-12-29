@@ -75,6 +75,18 @@ def unresolved_references(clauses: dict[str, str], body: str) -> list[tuple[str,
     [('3.1', '2.4 through 2.6')]
     >>> check('2.6 to 2.5 and 3.1')
     [('3.1', '2.6 to 2.5')]
+    >>> check('2.5(C) and 2.6')
+    [('3.1', '2.5(C)')]
+    >>> check('2.6, 2.5(cc) and 3')
+    [('3.1', '2.5(cc)')]
+    >>> check('2.5(a) through 2.5(3)')
+    [('3.1', '2.5(a) through 2.5(3)')]
+    >>> check('2.5(a)(i) or 2.6')
+    [('3.1', '2.5(a)(i)')]
+    >>> check('2.5(c1)')
+    [('3.1', '2.5(c1)')]
+    >>> check('2.5(a) (example)')
+    []
     >>> check('2.5 and 2.8 or 2.9')
     [('3.1', '2.8'), ('3.1', '2.9')]
     """
@@ -93,7 +105,14 @@ def unresolved_references(clauses: dict[str, str], body: str) -> list[tuple[str,
     broken = []
     for source, text in clauses.items():
         for ref in SECTION_REFERENCE.finditer(text):
-            for item in re.findall(_REF_ITEM, ref.group(1)):
+            # The parser can stop at the valid prefix of 2.5(cc) or 2.5(a)(i).
+            # Report the whole target, but leave a separate parenthesis alone.
+            suffix = re.match(r"(?:\([A-Za-z0-9]+\))+", text[ref.end():])
+            for part in re.finditer(_REF_ITEM, ref[1]):
+                item = part[0]
+                if suffix and part.end() == len(ref[1]):
+                    broken.append((source, item + suffix[0]))
+                    continue
                 ends = re.findall(_REF_UNIT, item)
                 if any(end not in targets for end in ends):
                     broken.append((source, item))
