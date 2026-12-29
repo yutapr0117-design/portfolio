@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_ci_verify.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -79,7 +79,7 @@ Check 489 は引用 drift の走査先に `FAQ.md` と `SUBMISSION-MATERIALS.md`
 
 - Check 489 は `moved_clauses.py --effect-stamp-self-test` も実行する。EFFECT-DIFF の重複・不完全な印を正常な印で代用しないことと、従来の条参照抽出を doctest で照らす。
 
-Check 489c は `measure_patent_reach.py` の両モードを16対照で回す。条件あり・条件なし、範囲の空欄・未知の許諾分類・許諾と範囲の不整合、列の欠落・増加、明示許諾の空集合を確認する。本文とハッシュが揃っていても、分類や表の不備を比較対象 0 として主張を再現したことにしない。
+Check 489c は `measure_patent_reach.py` の両モードを22対照で回す。原文の `patent` の出現回数と表の値のずれ、出現の有無と許諾分類 `0` の両方向の矛盾、条件あり・条件なし、範囲の空欄・未知の許諾分類・許諾と範囲の不整合、列の欠落・増加、明示許諾の空集合を確認する。本文とハッシュが揃っていても、分類や表の不備を比較対象 0 として主張を再現したことにしない。
 - Check 489 は `_lib_draft_counts.py --self-test` も回す。一時主表の 28 対照で費用列の整数・桁区切り・括弧注記を読み、不正な数値の先頭だけを足して合計が一致する退行を止める。実際の草案・CHANGES・CHANGELIST は対照に使わない。
 - Check 489 は `_lib_draft_counts.length_claim_scope_selftest()` の 20 条件で、同じ行の語数を各版へ対応させ、同期が別版の正しい数を壊さないことを実 reader / writer で確認する。
 
