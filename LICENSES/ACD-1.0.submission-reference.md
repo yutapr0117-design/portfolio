@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -464,12 +464,12 @@ auditing our own record after an adversarial reading pointed at one of them (`ag
 #174). **An omission that only ever appears as a strength is being argued rather than
 disclosed**, and this list is the wrong place to argue.
 
-- **No patent retaliation.** A grant that ends when the licensee litigates is a grant with
-  a condition. §8.2 says the absence *"follows from the structure of this Dedication rather than from a policy preference expressed here"*, so a reader need not take it for an
-  oversight *(2026-11-27: matched to the ACD-1.4 text.)*. **Cost:** retaliation is the standard deterrent in Apache-2.0 §3 and GPLv3 §10,
-  and this instrument has no substitute for it — a competitor may take everything and sue
-  anyway. **The accurate statement is that Section 10.1 makes retaliation impossible here,
-  not that retaliation is undesirable** (`against.md` #174).
+- **No patent retaliation.** Suppose R uses D’s program and counterclaims that the program directly infringes R’s patent when D runs it. Under [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0), filing that counterclaim ends R’s patent licences under Apache for that Work. A suit over an unrelated product alone does not.
+  [GPLv3 §10](https://opensource.org/license/gpl-3.0) prohibits a counterclaim alleging infringement by using the Program. Section 8 ties termination to unauthorised propagation or modification and provides for reinstatement. Filing alone does not establish that trigger.
+  **What R keeps.** Under [ACD-1.4 §8.2](ACD-1.4.txt#L397-L405) and [§§10.1, 10.4](ACD-1.4.txt#L471-L490), neither suit costs R the patent permissions received from D. D loses that deterrent even against a competitor still using the program. Conversely, a user defending itself can counterclaim without forfeiting those permissions ([historical objection #174](ACD-1.0.against.md#L238)).
+  **What R can assert is a separate question.** If R only received the program and has no [§2.8](ACD-1.4.txt#L190-L194) obligations as a successor or transferee, R made no patent promise by using it.
+  Now suppose R intentionally submits its own patch for inclusion in the program through D’s public ACD-1.4 repository, without opting out ([§1.9](ACD-1.4.txt#L121-L128), [§2.6](ACD-1.4.txt#L168-L183)). R is a Dedicator for that patch.
+  If D uses the patch as supplied and its content causes infringement of a claim R owns and can license, [§8.1](ACD-1.4.txt#L388-L395) licenses that use and [§8.6](ACD-1.4.txt#L435-L443) independently binds R not to assert that claim against D for that use. D can invoke the promise to the extent [§5.3](ACD-1.4.txt#L323-L328) allows. A counterclaim over that use can breach R’s promise without ending D’s grant to R. The patch alone gives D no such protection for an unrelated claim on D’s original code.
 - **No attribution requirement.** Attribution is a real wish, so Section 10.3 separates the
   wish from the obligation: under this Dedication, any request the licensor makes in respect of the Work, however phrased and wherever
   expressed, is a request and not a condition *(2026-11-27: matched to the ACD-1.4 text.)*; not observing it is not a breach and narrows
