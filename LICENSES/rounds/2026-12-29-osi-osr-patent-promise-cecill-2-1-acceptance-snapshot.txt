@@ -1,0 +1,47 @@
+Source: https://opensource.org/osr (Open Standards Requirement for Software) and
+        https://opensource.org/license/cecill-2-1 (CeCILL 2.1, Articles 2, 3.1 and 5)
+Retrieved: 2026-12-29 between 03:20 and 03:30 UTC by a Claude Duet session, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model, as verbatim quotes of at most 125 characters.
+        The site's archived copy of the first page (opensourceorg.github.io/osi_website_archive) and SPDX's page of the
+        second text were fetched the same way and gave the same pieces. Do not assume that nothing lies between two
+        quotes. The tool may serve a stored copy of a page. Re-fetch and compare before relying on the exact wording.
+
+WHY THIS FILE EXISTS. ACD-1.4 makes four kinds of promise that nothing else in the text backs up (sections 2.5, 5.1
+second sentence, 5.2(b), 5.2(d)). The dossier had asked whether anyone who decides at OSI has ever treated a promise not
+to assert as enough. These pieces are the nearest that we found: OSI's own requirement for open standards accepts one for
+patents, and an approved licence deals with the licensor's patents by an undertaking alone.
+
+----- begin pieces: Open Standards Requirement for Software (page date: created and last modified 2006-07-24) -----
+The Requirement: An "open standard" must not prohibit conforming implementations in open source software.
+Criterion 3, Patents: All patents essential to implementation of the standard MUST:
+  be licensed under royalty-free terms for unrestricted use, or
+  be covered by a promise of non-assertion when practiced by open source software
+Criterion 4, No Agreements: There MUST NOT be any requirement for execution of a license agreement, NDA, grant, click-through,
+  or any other form of paperwork to deploy conforming implementations of the standard.
+----- end pieces -----
+
+----- begin pieces: CeCILL 2.1, Article 2 (purpose) -----
+The purpose of the Agreement is the grant by the Licensor to the Licensee of a non-exclusive, transferable
+  and worldwide license for the Software as set forth in Article 5
+----- end pieces -----
+
+----- begin pieces: CeCILL 2.1, Article 3.1 (acceptance) -----
+The Licensee shall be deemed as having accepted the terms and conditions of this Agreement
+  upon the occurrence of the first of the following events:
+  (i) loading the Software by any or all means, notably, by downloading from a remote server,
+  or by loading from a physical medium;
+  (ii) the first time the Licensee exercises any of the rights granted hereunder.
+----- end pieces -----
+
+----- begin pieces: CeCILL 2.1, Article 5 (patents) -----
+Besides, if the Licensor owns or comes to own one or more patents protecting all or part of the functions
+  of the Software or of its components,
+  the Licensor undertakes not to enforce the rights granted by these patents against successive Licensees
+  using, exploiting or modifying the Software.
+  If these patents are transferred, the Licensor undertakes to have the transferees subscribe to the
+  obligations set forth in this paragraph.
+----- end pieces -----
+
+WHAT THIS DOES NOT SHOW. The first page is about standards, not licences, and it is not one of the criteria for approving a
+licence. The second text grants copyright by an ordinary licence that the user accepts by loading or using the software;
+only its patent part is a promise. Neither is a document that consists of promises alone.
