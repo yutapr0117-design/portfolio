@@ -20,9 +20,10 @@
 ## ライセンス・トラック（ACD → OSI）
 
 - **本文の状態**: **凍結中**（`LICENSES/FROZEN.md` の存在が凍結を意味し、Check 453 が 19 ファイルの sha256 を pin）。**欠陥を見つけても凍結した本文は直さず、1.0 にも在る文なら errata、後継が持ち込んだ文なら `ACD-1.1-SELF-AUDIT.md` へ記録して次版の草案で直す。**
-- **提出対象**: **ACD-1.4**（`ACD-1.0.submission.md` の SUBMISSION-TARGET から導出）。**提出対象であることと、提出できることは別** —— `python3 .github/scripts/submission_gate.py ACD-1.4` が段 6b（下の行）と 6c を確かめるまで止まる。
+- **提出対象**: **ACD-1.4**（`ACD-1.0.submission.md` の SUBMISSION-TARGET）。提出前の確認は `python3 .github/scripts/submission_gate.py ACD-1.4`（段 6b・6c、台帳、添付など）。 **ACD-1.4 の法的論点の台帳がないため、提出前検査は停止**（議題 92・98）。
 - **適用している版**: **ACD-1.6**（ルートの `LICENSE` から導出）／凍結済み: 1.0 / 1.1 / 1.2 / 1.3 / 1.4 / 1.5 / 1.6／次版の作業場: `LICENSES/ACD-1.7-DRAFT.txt`
-- **オーナーにしかできないこと（提出の前提）**: **段 6b が未了** —— 提出対象 ACD-1.4 の新しい語を、1.0 との差として自分の言葉で `license-discuss` へ出す（30 日の時計はここから動く・材料は `LICENSES/SUBMISSION-MATERIALS.md` §0b / §0d）。実在のプロジェクトへの使用の表明の依頼（窓口 `.github/ISSUE_TEMPLATE/acd-use.yml`・B2）も同じ。
+- **段 6b の投稿記録**: ACD-1.4 の `license-discuss` 公開アーカイブへの到達記録なし。送る版と時期は [申請手順 §0](LICENSES/SUBMISSION-MATERIALS.md) と [申請計画 §4](LICENSES/OSI-APPROVAL-PLAN.md) で確認。
+- **オーナーが行うこと**: 差分の投稿・審査への返信は本人の言葉で行う。利用表明の依頼も本人が行う。窓口は `.github/ISSUE_TEMPLATE/acd-use.yml`（B2）。
 - **投稿先**: `license-discuss`（単一ソース = FROZEN.md の VENUE-DATA・Check 458 が全 status 面に強制）。**承認の窓口である `license-review` にも SPDX にも未提出。**
 - **発信の状態**: 通常（`FROZEN.md` の POSTING-STATUS が `active`）。**`active` は「我々の側で止めていない」であって「リストに届く」ではない** —— moderation の拒否は `LICENSES/ACD-OSI-BOTTLENECKS-POSTING.md`（B14）に記録する。
 - **自分で書いた不利な事実**: 363 件（`LICENSES/ACD-1.0.against.md`・不利なものを先に並べる）／**既知の欠陥**: 115 件（`ACD-1.0.errata.md`）—— **1.0 では全件未修正**（凍結中のため）、**うち 107 件は次版の草案で閉じた**（残る 8 件は errata の状態欄が理由を述べる）。
