@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -201,6 +201,44 @@ Two other phrases do a different job and are not counted: Section 4.2 (*"So far 
 ### O44
 
 **§8.5 reaches an affiliate's patent only if the Dedicator controls it** —— that is, can license it without breaching an obligation to, or incurring a payment to, another person; separate ownership alone does not settle [control](ACD-1.4.txt) under this definition, but a separate owner that withholds that power puts the patent outside. *(2026-11-29: matched to the ACD-1.4 text.)* Apache-2.0 counts affiliates in its Legal Entity, so ACD is narrower here; UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent do not reach affiliates either
+
+### O52
+
+*(Written 2026-12-29 for this row (issue 21964), not moved from the map under agenda 106. Until then the map said that three pairs of clauses had disagreed and that ACD-1.4 closes them, and named one defect left behind; it did not name the others on record.)* **The objection applies to ACD's shape, and part of what it predicts is still in ACD-1.4.** Richard Fontana wrote on 2014-04-13, of another licence, that it read like three licences combined into one, and was concerned about *"subtle contradictions between different parts of the license that seem to address the same issue"* ([`ACD-1.0.review-precedents.md`](ACD-1.0.review-precedents.md) §1.131). Shuji Sado, a participant, wrote on 2026-12-19 of PMP-SBsSL 1.1 that it [*"looks rather like a collage of several well-known"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L37-L38) licences. Sado saw [*"nothing inherently wrong with this approach"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L40-L40), but added that combining provisions with different purposes and structures may bring legal ambiguities [*"if insufficient attention is paid to the"*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-19-observed.txt#L42-L43) context they came from.
+
+**What ACD-1.4 does about it.** The overlap is declared: §2.4 says that each grant *"operates on its own footing"* and that where more than one operates they *"operate cumulatively"*, and §15.1 prefers the reading that grants more to You. Little is copied word for word (O80). Eight defects of this kind in earlier versions, among others, were closed in the text of 1.4 (errata E42 to E49); the sentence that E44 repaired is open again below. None of this shows that the parts agree.
+
+**Where two clauses of ACD-1.4 still do not meet cleanly: eleven places, by our count.** All were on record already, seven of them set out in [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) §3b-iii; this list adds the four others. **What the count leaves out:** rows where the doubt lies in the words of one clause (E89, E90, E93, E96, E108), and a promise that is missing (E113). A reviewer may sort these differently. E89 matters most: on one reading only people who got the Work from the Dedicator have the patent licence.
+
+| Clauses of ACD-1.4 | What does not meet | Closed later |
+|---|---|---|
+| §4.5 with §16.4 and §5.2(b) (E97) | *"Nothing here limits what those terms may be"*: if *here* means the whole Dedication, two other clauses and the last sentence of §4.5 itself say otherwise | 1.5 |
+| §5.1 with §5.2(b) (E87) | One promise leaves out false statements, the other does not, so a site rule against claiming endorsement breaks the second unless it rests on a trademark or a name | 1.6 |
+| §5.2 with §11.4 (self-audit §3zd) | §11.4 says that the Dedication *"reaches nothing else"* and leaves out only the covenants, while §5.2 also authorises circumvention and waives the power to forbid it, which may not be a Covered Right | 1.5 |
+| §2.8 with §4.5 and §10.1 (self-audit §3ze) | §2.8 binds those who take over the rights; the two exceptions name only the Dedicator | 1.5 |
+| §2.6 with §15.1 (self-audit §3zj) | Where one person is both a Dedicator and You: the promise to identify material *"binds that Dedicator"* and *"imposes nothing upon You"*, and §15.1 asks for *"the least obligation upon You"* | 1.6 |
+| §8.1 with §2.6 (E95) | A contributor's patent that only the combination with the project infringes | 1.5 |
+| §8.1 with §1.4 and §2.8 (E112) | Whether a company that absorbs the Dedicator licenses its own patents | 1.5 |
+| §1.9 with §2.6 and §9.1 (E114) | Whether a patch with no human author is a Contribution | 1.5 |
+| §1.5 with §8.1 (E115) | Whether a registered design is surrendered, licensed as a patent, or neither | 1.6 |
+| §1.2 with §1.5 (E92) | Which clause, if any, holds a performer's moral rights | 1.5 |
+| §4.2 with §4.5 and §8.1 (E94) | Three vocabularies for a changed work | Left on purpose; §4.1 already licenses all Covered Rights |
+
+**Two of the eleven resemble what Sado describes, by our own comparison.** We have no record that either clause was taken from Apache-2.0. Apache-2.0 defines a contribution as [*"any work of authorship"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19-L19), and §1.9 uses the same words in a text that expects material with no human author (E114). Apache-2.0 licenses a contributor's claims infringed by the contribution alone [*"or by combination of their Contribution(s) with the Work"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L45-L45) it was submitted to. ACD-1.4 gives everyone one grant and makes the contributor a Dedicator, and the words about the combination have no counterpart in it (E95).
+
+**What a recipient stands to lose, on the worse reading.**
+
+- **Patent cover:** E95, E112 and E114 each narrow the patent licence.
+- **Designs:** under E115 a registered design may be neither surrendered nor licensed.
+- **Performers:** under E92 a performer's right to object to distortion may survive, and could be raised against a modified version.
+- **People who take over the rights:** under §3ze they could argue that they may impose terms that §5.2(b) forbids the Dedicator to impose.
+- **Nothing that a recipient may do with the Work:** E87, E94, E97 and §3zd. §3zj weakens a promise to identify material.
+
+The errata rows are checked against the Open Source Definition in [`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md) and in §3b-iii of [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md). The three self-audit rows are not checked there. In our reading they take away no freedom that the Definition asks for, because the licence in §4.1 stands on any reading of them.
+
+**Converse, at the same weight.** (1) ACD-1.4 is frozen, so a repair in a later version is not an answer about ACD-1.4. (2) §15.1 settles a doubt *"in respect of the Work"*; it does not make two clauses agree, and a reviewer who wants the words to agree is not answered by it. (3) Declaring the overlap did not prevent the disagreements: the eight closed defects and these eleven arose under §2.4 or its earlier form. (4) The sorting is ours and was done by an AI model; no lawyer has read it, and a twelfth place may exist. (5) The 2014 submission was never decided, and Sado's message is about a review that has no outcome yet, so neither shows how much weight the point carries.
+
+**This entry does not establish** that the later versions are free of such places, or that a shorter text with one footing would be. If the point is raised, give the table and do not answer that the overlap is deliberate: that explains why there are three footings, not why the clauses differ.
 
 ### O62
 
