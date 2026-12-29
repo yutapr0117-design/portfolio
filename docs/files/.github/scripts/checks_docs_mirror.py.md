@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_docs_mirror.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-07-05
+last-updated: 2026-12-30
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / docs/incident-artifacts/decision-v80-phase4-bloat-reduction-1000-line-threshold.md (C-first split protocol) / docs/incident-artifacts/improvement-notes-claude-v80-phase4-checkpy-split-track-full-handoff.md
 ---
 
@@ -12,7 +12,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 `check_repository_consistency.py` 分割トラックの 6 つ目の split module（1=maintainability / 2=structural / 3=esm / 4=tooling / 5=entity）。`docs/files/` の 1 対 1 ミラードキュメント層を統治する連続クラスタ Check **96-99** を内包し、`run(ctx)` で monolith から呼ばれる。
 
 - **Check 96**: Phase 1 shipped-code 1-to-1 docs bijection（curated shipped/AIO/config/binary/dot/meta-docs 集合が `docs/files/<path>.md` を持つ）。
-- **Check 97**: `docs/files/*.md` frontmatter integrity（file / audience / last-updated / canonical-ref + file:==derived path）。
+- **Check 97**: `docs/files/*.md` frontmatter integrity（file / audience / last-updated / canonical-ref、キー重複なし + file:==derived path）。提出パケットの mirror は正本 `LICENSES/ACD-1.0.submission.md` と `last-updated` を一致させる。
 - **Check 98**: `docs/files/*.md` 5+1-axis section presence（What / Why / How / Constraints / Change impact / Audience-specific notes）。
 - **Check 99**: `docs/files/README.md`（inventory）+ `_template.md`（5-軸 template）presence。
 
@@ -30,13 +30,14 @@ owner 合意 C-first の check.py 段階分割（**Phase 9**）。96-99 は「`d
 ## Constraints
 
 - **module-global 結合なし**: 依存は全て `ctx` 経由。`re`/`json` のみ module import。`exec` 不使用。
-- **自己整合（Check 45/70/105）**: 本 module の docstring inventory（`  96.`〜`  99.`）と `# ── N.` section は 1 対 1、monolith と合わせて 1..N 連番・map・runbook §9 と bijection。
+- **自己整合（Check 45/70/105）**: 本 module の docstring inventory（`  96.`〜`  99.`）と `# ── N.` section は 1 対 1、monolith と合わせて 1..N 連番・map・runbook §9 と bijection。frontmatter の重複キーと、提出 packet mirror の正本日付ずれも Check 97 が止める。
 - **クラスタの完全性**: 96-99 の局所変数を参照する Check は必ず本 module 内に置く。
 - **Check 108**: 本 mirror doc が tracked-file bijection を満たす（本ファイルも 96/108 の被覆対象になる = 自己ミラー）。
 
 ## Change impact
 
 - 新規 split module ゆえ Check 108 が本 doc を BLOCKING で要求。
+- 2026-12-30: 提出 packet mirror の `last-updated` を正本と一致させ、frontmatter の重複キーを検出する回帰ガードを Check 97 に追加。
 - Check 追加/移動時は impl（`# ── N.`）+ docstring inventory + check-map + runbook §9 の 4 面同期（自己整合 Check が横断検証）。
 - monolith 行数: 14,251 → 14,053（−198・Phase 9）。
 
