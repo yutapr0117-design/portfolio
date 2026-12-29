@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 
 ## How (usage)
 
-新しい追記はこの file に書く。切り出し元の file には、ここを指す 1 段だけが残っている。B15 の行（日本語の索引の表と英語の索引）は `ACD-OSI-BOTTLENECKS.md` に残る。
+新しい追記はこの file に書く。2026-12-30 に提出対象・適用版・ACD-1.7/1.8 草案を分ける版別主題適格台帳を追加した。切り出し元の file には、ここを指す 1 段だけが残っている。B15 の行（日本語の索引の表と英語の索引）は `ACD-OSI-BOTTLENECKS.md` に残る。
 
 ## Constraints
 
