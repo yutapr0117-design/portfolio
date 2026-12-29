@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語の一次資料) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 
@@ -188,9 +188,10 @@ submitted**"*。**取り下げと再提出は手続きにあるが、NIST が具
 その比較範囲での逐語の一致についての観測であり、許諾の範囲・条件・法的効果が既存ライセンスの近い変種でないことを示さない。
 [Tiwaz への通知](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-September/005873.html) は、語の一致を *close variant* の判定方法にしていない。
 [現行基準 7](https://opensource.org/licenses/review-process) が求める gap は、既存の許しで満たせない利用場面と効果の差で説明する必要がある（B10）。
-**第 2 項については、ACD は 1 つのプロジェクトに適用されている** —— このリポジトリである。
-したがって、この文書と入口が書いていた「使われていないは ACD に当たる」は、
-出典より不利に書いていた。出典の語は *"not used by a project"* と *"no demonstrated uses or planned uses"* で、
+**第 2 項は、出す版 ACD-1.4 にはいま当たる**〔2026-12-29 訂正（issue 21961）〕。1.4 を適用したのはこのリポジトリだけで、
+期間は 2026-11-23 から 2026-12-04 まで、その後は後の版を適用している。旧文は「ACD は 1 つのプロジェクトに適用されている」ので
+「使われていないは ACD に当たる」は出典より不利に書いていた、と述べていた。どれかの版についてはそのとおりだが、審査されるのは 1 つの版である。
+申請の日に出す版をこのリポジトリへ適用すれば、当たり方は変わりうる。出典の語は *"not used by a project"* と *"no demonstrated uses or planned uses"* で、
 第三者の利用に限っていない。OSC の利用も提出者の側のものだった。
 
 **逆側を同じ重さで書く。**
