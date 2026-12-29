@@ -87,7 +87,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        checks_license_entry.py --self-test が 472n の照合を 16 回やり直して手元 48.5 秒・CI で 60 秒を越え、中身に関係のない
        PR の 489 を落とした (run 47126052591)。上限に当たってから直すと列の PR が全部止まるので、半分で鳴らす。
   489c. measure_patent_reach.py の結びの文が結果に従う (2026-11-07)。反例が出ても「0 なら再現」の文が並んでいた。
-       全数の揃った合成のキャッシュで、条件の有無、分類と列の不備、明示許諾の空集合を両モード16対照で確かめる。
+       全数の揃った合成のキャッシュで、条件の有無、語数・分類と列の不備、明示許諾の空集合を両モード22対照で確かめる。
   489. 版確定日に手で回す道具が今の tree で動く: 確定手順 (ACD-1.1-CHANGELIST.md §0.13) が頼る道具は
        CI のどこからも実行されず、版の命名や本文の書式が変わって壊れても確定当日まで分からない。実際に
        実行し、終了コードと「何かを測った」ことを示す出力 (件数が 0 でない等) を見る。
@@ -662,30 +662,30 @@ def run(ctx):
     )
     # 489c — 結びの文は結果に従うこと。census は原文の digest を持つので、合成の census と原文を 1 本ずつ置く。
     _say489 = []
-    for _body489, _grant489, _scope489, _shape489, _codes489 in (
-            (b"Redistribution is unrestricted.", "明示", "S3", "full", (1, 1)),
-            (b"You must retain this notice.", "明示", "S3", "full", (0, 0)),
-            (b"Redistribution is unrestricted.", "明示", "", "full", (2, 2)),
-            (b"Redistribution is unrestricted.", "未分類", "—", "full", (2, 2)),
-            (b"Redistribution is unrestricted.", "0", "S3", "full", (2, 2)),
-            (b"You must retain this notice.", "明示", "S3", "short", (2, 2)),
-            (b"You must retain this notice.", "明示", "S3", "long", (2, 2)),
-            (b"Redistribution is unrestricted.", "0", "—", "full", (2, 2))):  # 比べる本が無い: 「再現した」と結ばない
+    for _body489, _count489, _grant489, _scope489, _shape489, _rc489 in (
+            (b"Patent licence. Redistribution is unrestricted.", "1", "明示", "S3", "full", 1),
+            (b"PATENTS. You must retain this notice.", "1", "明示", "S3", "full", 0),
+            (b"Patent licence.", "1", "明示", "", "full", 2),
+            (b"Patent licence.", "1", "未分類", "—", "full", 2),
+            (b"No charge.", "", "0", "S3", "full", 2),
+            (b"Patent licence.", "1", "明示", "S3", "short", 2),
+            (b"Patent licence.", "1", "明示", "S3", "long", 2),
+            (b"Patent licence.", "2", "明示", "S3", "full", 2),
+            (b"Patent licence.", "1", "0", "—", "full", 2),
+            (b"No charge.", "", "明示", "S3", "full", 2),
+            (b"No charge.", "", "0", "—", "empty", 2)):
         _h489 = hashlib.sha256(_body489).hexdigest()
         with tempfile.TemporaryDirectory() as _d489:
             (Path(_d489) / "Example.txt").write_bytes(_body489)
-            _row489 = f"| `Example` | `{_h489[:12]}` | 1 | {_grant489} | {_scope489} | | | | | | |\n"
-            if _shape489 == "short":
-                _row489 = _row489.rsplit("|", 4)[0] + "|\n"
-            elif _shape489 == "long":
-                _row489 = _row489.rstrip() + " extra |\n"
+            _tail489 = {"short": "| | | |", "long": "| | | | | | | extra |"}.get(_shape489, "| | | | | | |")
+            _row489 = (f"| `Example` | `{_h489[:12]}` | {_count489} | {_grant489} | {_scope489} "
+                       f"{_tail489}\n")
             (Path(_d489) / "census.md").write_text(_row489, encoding="utf-8")
             (Path(_d489) / "_meta.json").write_text(json.dumps({
                 "approved_nondeprecated": 1, "fetched": 1, "failed": [], "sha256": {"Example": _h489}}), encoding="utf-8")
             for _mode489 in ([], ["--express"]):
-                _rc489 = _codes489[bool(_mode489)]
                 _word489 = ("This reproduces" if _rc489 == 0 else "REVIEW REQUIRED" if _rc489 == 1 else
-                            "comparison is incomplete" if (_grant489, _scope489) != ("0", "—") else
+                            "comparison is incomplete" if _shape489 != "empty" else
                             "no licences with an express patent grant" if _mode489 else "no S2 or S3 rows")
                 _r = subprocess.run([sys.executable, str(_sc489 / "measure_patent_reach.py"), *_mode489], cwd=ROOT, text=True,
                                     capture_output=True, timeout=60,
@@ -697,7 +697,7 @@ def run(ctx):
                     _say489.append(f"{_mode489 or '既定'} rc={_r.returncode} 期待 {_rc489}: {(_r.stderr or _r.stdout)[-120:]!r}")
     check(
         not _say489,
-        "Check 489c: measure_patent_reach.py の結びの文と終了コードが結果に従う (反例 / 再現 / 分類・列の不備 / 空集合・両モード16対照)",
+        "Check 489c: measure_patent_reach.py の結びの文と終了コードが結果に従う (反例 / 再現 / 語数・分類・列の不備 / 空集合・両モード22対照)",
         (f"Check 489c: 結果と結びの文が食い違う: {_say489}。反例が出たときに主張を支える文が並ぶと、"
          "審査者が自分で再現したつもりで反例を読み落とす"),
         blocking=True,
