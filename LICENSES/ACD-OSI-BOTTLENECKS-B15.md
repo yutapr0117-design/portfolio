@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B15.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目)
 ---
@@ -170,3 +170,20 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 4. **1.7 草案には、この答えの半分しか使えない。** 1.7 草案には software の語が無い（上の 2026-12-26 の段）。「ソフトウェアも名指している」という違いは 1.4 の語に頼っていて、1.7 では 2.2 の *"including source and object code"* だけが残る。
 
 **使い方。** 「データも通っている」を、§1.3 の列挙の全部が安全である証拠として使わない（#259 の合否と同じ）。
+
+
+### 2026-12-30 — 提出対象・適用版・次版草案を分けた主題適格の版別台帳（main 16b9971）
+
+B15 の結論は版ごとに読み直す必要がある。現行の単一ソースでは、提出対象は ACD-1.4（LICENSES/ACD-1.0.submission.md の SUBMISSION-TARGET）、適用中は ACD-1.6（LICENSES/FROZEN.md）、次版の候補は ACD-1.7-DRAFT.txt と、1.7 の gate 後に移す docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt である。草案や適用版を、提出対象が切り替わったという根拠に使わない。
+
+区切り線より下の本文を、語の有無だけを測る簡易監査（2026-12-30、出典 SHA はファイル自身）に通した結果は次のとおりである。
+
+| 本文 | software | source code | object code | audiovisual |
+|---|---:|---:|---:|---:|
+| ACD-1.4（1b7d6e8d…） | 2 | 1 | 1 | 1 |
+| ACD-1.7-DRAFT（8d70555e…） | 0 | 0 | 2 | 0 |
+| ACD-1.8 trial（ce0c5264…） | 0 | 0 | 2 | 0 |
+
+**読み方**: これは範囲の法的判定ではない。語が無いことは、定義・許諾の範囲から直ちに除外されることを意味せず、語が有ることも OSI の主題適格判断を意味しない。審査者は各版の Work 定義（1.4 は §1.3、1.7/1.8 は §1.2）と、その版の operative grant を直接読む。1.4 の software / audiovisual material を 1.7/1.8 の根拠として引用しない。
+
+**反例と受入条件**: Unicode License v3 の data files + software の承認は、モデル重み・出力・audiovisual material まで安全だという反例にはならない。Mulan の不承認も、データを名指す全ての本文の不承認を意味しない。受入条件は、(a) 提出時点の版と適用中・作業中の版を表で分ける、(b) 語のカウントと条文の効果を別の証拠として出す、(c) 1.7/1.8 の主題適格または OSI 承認を既成事実として書かない、(d) 非コード資産を失う範囲縮小案を採る場合は、独立した本文差分と反例検証を先に置く、の4点である。
