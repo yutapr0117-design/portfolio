@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -50,6 +50,8 @@ multipart/signed の下に独立して置かれ、text/plain、Content-Dispositi
   POSTED-VERSION、ゲート、読了日、正式な送信記録を生成しない。公開アーカイブでの配信確認は別に行う。
 
 ## Change impact
+
+添付欄の行と実測値は生成器の `canonical_text_row` と `declared_measurement` で読む。字下げした別版の行や誤った桁区切りは EML を読む前に停止する。ここで共有するのは公開資料の読み方だけで、メールの MIME 復号と本文の照合はこの道具で行う。
 
 提出対象や凍結表・Canonical text 欄の書式を替える場合は expected_attachment と合成入力も更新する。
 メールクライアントによる MIME の変更は自己対照で確認するが、私信を回帰 fixture に追加しない。

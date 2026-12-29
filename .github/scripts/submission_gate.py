@@ -135,10 +135,13 @@ def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[s
     rows = [line for line in submission.splitlines() if re.match(r"^\|\s*Canonical text\s*\|", line)]
     if len(rows) != 1:
         return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
-    row = rows[0]
-    first = re.search(r"`([^`]+)`", row)
-    if not first or first.group(1) != f"LICENSES/{version}.txt":
-        return row, [f"添付: Canonical text の先頭の source が LICENSES/{version}.txt でない (別の版・後ろの URL やコマンドで代用しない)"]
+    # 提出用の表には従来どおり行頭の欄が必要。字下げした別の欄も重複に数える。
+    from prepare_submission_attachment import canonical_text_row, declared_measurement
+    try:
+        row = canonical_text_row(submission, f"LICENSES/{version}.txt")
+        declared_measurement(row)  # Check 472p も先頭の実測値だけで通さない。
+    except ValueError as exc:
+        return "", [f"添付: {exc}"]
     return row, []
 
 
@@ -159,6 +162,11 @@ def attachment_selftest_errors() -> list[str]:
             cases = (
                 ("valid", row, False),
                 ("same target later", row + " `LICENSES/ACD-1.4.txt`", False),
+                ("two measurements", row.replace(values, values + " " + values.replace("1 lines", "2 lines")), True),
+                ("identical measurements", row.replace(values, values + " " + values), True),
+                ("corrected beside malformed", row.replace(values, values.replace("2 words", "2, words") + " " + values), True),
+                ("indented second row", row + "\n  " + row, True),
+                ("bad grouping", row.replace("2 words", "2, words"), True),
                 ("source suffix", row.replace(".txt`", ".txt.invalid`"), True),
                 ("other primary", row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
                 ("other primary with target aside", row.replace("ACD-1.4.txt", "ACD-1.0.txt") + " `LICENSES/ACD-1.4.txt`", True),
@@ -191,10 +199,8 @@ def attachment_problems(version: str) -> list[str]:
     row, problems = canonical_attachment_row(sub, version)
     if problems:
         return problems
-    m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not m:
-        return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
-    said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
+    from prepare_submission_attachment import declared_measurement
+    said = declared_measurement(row)
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
 

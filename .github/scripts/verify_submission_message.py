@@ -81,14 +81,14 @@ def expected_attachment(root: Path) -> Expected:
     if len(cuts) != 1:
         raise Stop("凍結ファイルの本文区切りが一意でありません")
     body = b"".join(lines[cuts[0] + 1:])
-    rows = [line for line in sub.splitlines() if line.startswith("| Canonical text |")]
-    row = rows[0] if len(rows) == 1 else ""
-    paths = re.findall(r"`([^`]+)`", row)
-    values = re.findall(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not body or not paths or paths[0] != rel or len(values) != 1:
-        raise Stop("Canonical text 欄が提出対象の本文を一意に示していません")
+    from prepare_submission_attachment import canonical_text_row, declared_measurement
+    try:
+        claimed = declared_measurement(canonical_text_row(sub, rel))
+    except ValueError:
+        raise Stop("Canonical text 欄の提出対象または実測値の組を一意に読めません") from None
+    if not body.strip():
+        raise Stop("添付する本文が空です")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
-    claimed = (int(values[0][0].replace(",", "")), int(values[0][1].replace(",", "")), values[0][2])
     if claimed != measured:
         raise Stop("Canonical text 欄の行数・語数・本文 hash が一致しません")
     return Expected(version, body)
@@ -361,6 +361,8 @@ def self_test() -> int:
             ("duplicate target", "ACD-1.0.submission.md", "<!-- SUBMISSION-TARGET: ACD-9.9 -->", "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n<!-- SUBMISSION-TARGET: ACD-9.9 -->"),
             ("wrong row version", "ACD-1.0.submission.md", "`LICENSES/ACD-9.9.txt`", "`LICENSES/ACD-9.8.txt`"),
             ("duplicate canonical row", "ACD-1.0.submission.md", sub, sub + sub.splitlines()[1] + "\n"),
+            ("indented other version", "ACD-1.0.submission.md", sub, sub + "  " + sub.splitlines()[1].replace("9.9", "9.8") + "\n"),
+            ("bad grouping", "ACD-1.0.submission.md", " lines,", ", lines,"),
             ("wrong body hash", "ACD-1.0.submission.md", expected.sha, "0" * 64),
             ("wrong whole hash", "FROZEN.md", hashlib.sha256(source).hexdigest(), "0" * 64),
             ("changed whole file", "ACD-9.9.txt", "Synthetic header", "Changed header"),
