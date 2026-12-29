@@ -602,9 +602,12 @@ def _submission_source(base):
     lic = ROOT / "LICENSES"
     lines = [line.strip() for line in inputs[lic / "ACD-1.0.submission.md"].decode("utf-8").splitlines()]
     url = f"{base}LICENSES/{version}.txt"
-    for field in ("| Canonical text |", "License URL:", "| The licence text, attached as plain text |",
-                  "| Licence text URL |"):
-        matches = [line for line in lines if line.startswith(field)]
+    for field in ("Canonical text", "License URL:", "The licence text, attached as plain text", "Licence text URL"):
+        # Padding around a Markdown cell must neither hide a duplicate nor invalidate a single row.
+        if field == "License URL:":
+            matches = [line for line in lines if line.startswith(field)]
+        else:
+            matches = [line for line in lines if line.startswith("|") and line.split("|", 2)[1].strip() == field]
         if len(matches) != 1 or re.findall(r"https?://[^\s`|]+", matches[0]) != [url]:
             raise ValueError(f"{field} must identify {url} exactly once")
     return url, inputs[lic / f"{version}.txt"]  # Full file already checked against FREEZE-DATA.
@@ -761,7 +764,10 @@ def _submission_text_selftest():
     fields = [f"| Canonical text | `{rel}` (1 lines, 2 words, SHA-256 `{hashlib.sha256(body).hexdigest()}`) `{url}` |",
               f"License URL: {url}", f"| The licence text, attached as plain text | `{url}` |",
               f"| Licence text URL | {url} |"]
+    padded = fields[0].replace("| Canonical text |", "|  Canonical text  |")
     cases = [("full text", fields, raw, 0, 1), ("body only", fields, body, 1, 1),
+             ("cell padding", [padded, *fields[1:]], raw, 0, 1),
+             ("padded duplicate", fields + [fields[-1].replace("| Licence text URL |", "|Licence text URL|")], raw, 1, 0),
              ("stale text", fields, raw.replace(b"Example", b"Earlier"), 1, 1),
              ("404", fields, urllib.error.HTTPError(url, 404, "missing", {}, None), 1, 1),
              ("missing field", fields[:-1], raw, 1, 0), ("duplicate field", fields + fields[1:2], raw, 1, 0)]
