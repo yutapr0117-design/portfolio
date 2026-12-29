@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-POSTING.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-17
+last-updated: 2026-12-30
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計の単一 canonical) / LICENSES/ACD-1.0.against.md #119 / #125 / #126
 ---
@@ -331,3 +331,19 @@ a latin parody of my name."*（逐語は `rounds/2026-09-09-license-discuss-pere
 **答えない提出に出口が在ることを手順で明らかにすべきだと、理事会が記した（2023・`ACD-1.0.review-readings-14.md` §1.601・採掘・両側）**: 2023-05-19 の理事会の議事録は、委員会の直しの案に 1 月から答えていない提出について [*"The committee has provided markup to the license proposer, who has not responded since January. No Board vote is required at this time. The board also notes that the License Review Process should be amended to clarify that an offramp exists for license proposals that are withdrawn by default."*](rounds/2026-12-23-osi-board-minutes-2023-05-19-snapshot.txt#L40-L40) と記した（同じ文が、手順に「取り下げと見なす出口」を明記すべきだと続ける）。2026-05 の委任（答えない提出を理事会の議決なしに却下できる・`ACD-1.0.board-decisions.md` §4）の前の段である。ACD では、審査の問いに答えるのはオーナーで、AI は答える文を用意しない（ゲート 0）。答えが遅れれば、この出口に当たる。**逆側**: 4 か月の沈黙の後の扱いで、数日の遅れを指す記録ではない。議事録は、その提出の中身の評価を書いていない。
 
 **議論の無い提出は、延期と勧告されたことがある（2009・`ACD-1.0.review-readings-14.md` §1.606・採掘・両側）**: 2009-04-01 の委員会の報告は、caGrid のライセンスについて [*"Comments: Still no discussion"*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L79-L79) と [*"Recommend: Deferral"*](rounds/2026-12-24-osi-board-minutes-2009-04-01-snapshot.txt#L80-L80) を並べ、理事会は報告を書かれたとおりに採った。ACD の `license-discuss` のスレッドには返信が無い。同じ静けさが審査の list で続けば、同じ扱いになりうる。**逆側**: 延期は却下ではない。議論が無いことが延期の理由だったとも、報告は書いていない（評と勧告が並ぶだけである）。その後どうなったかは、この頁からは出ない（§1.606 の逆側 2）。
+
+
+### 2026-12-30 — 投稿受付を「送信・前提条件・公開到達・審査開始」に分ける証拠台帳
+
+B14 の記録を、次の4状態に分けて再現する。`FROZEN.md` の `POSTING-STATUS: active` は「こちらが発信を止めていない」という状態であり、moderator が受け付けたこと、公開アーカイブへ届いたこと、または承認審査が始まったことを意味しない。
+
+| 状態 | ACD で確認できる記録 | その状態からは言えないこと |
+|---|---|---|
+| 1. 送信・本人確認 | 2026-09-07 の moderator からの5問に steward が回答したという off-list 記録。投稿文を owner が自分の言葉で書くという Gate 0。 | 送信控えだけで配信・受付済みとは言えない。 |
+| 2. 前提条件 | moderator が「次の提出の前に直接返信せよ」と求め、5問への回答が済んだという記録。 | 回答済みだから投稿可、または通知の適用範囲が確定したとは言えない。 |
+| 3. 公開アーカイブ到達 | ACD-1.0 は `license-discuss` へ 2026-08-26 に投稿済み。2026-09-17 の ACD-1.1 Discussion Request は拒否され公開アーカイブに無いと記録される。 | ACD-1.4 の承認申請が受理されたとは言えない。 |
+| 4. 承認審査開始 | `LICENSES/ACD-1.0.submission.md` の `SUBMISSION-TARGET` は ACD-1.4 だが、`license-review` への承認申請は未送信と記録される。 | target を定めただけで OSI の審査が始まったとは言えない。 |
+
+**受入条件**: (a) 「送った」「前提条件を満たした」「公開アーカイブに載った」「承認申請が始まった」を別の欄で記録する、(b) 受付の根拠は公開アーカイブまたは moderator の明示的な受領記録に限定し、送信控えを代用しない、(c) `POSTING-STATUS` を配信成功の証拠として引用しない、(d) 版・venue・状態を固定日付と出典付きで再確認する。
+
+この台帳は OSI の判断や moderation の理由を推測するものではなく、提出前の証拠境界を固定するための非規範資料である。
