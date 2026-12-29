@@ -110,6 +110,12 @@ EFFECT_MARKERS_468U_BY_VERSION: dict[str, dict[tuple[str, str], str]] = {
         # 議題 202 (2026-12-28・本文 94fccd): 2.3 末段の主語を Work から寄与へ。限り (10.4 の道・その寄与) は新しい句も持つ
         ("2.3", "Where the Dedicator applies this Dedication to the Work only as Section 10.4 states, the only material in paragraph (a) with which subject matter in each of the Dedicator's Contributions is combined is the material that Contribution was submitted for inclusion in"):
             "Where the Dedicator applies this Dedication to a Contribution only as Section 10.4 states, the only material in paragraph (a) with which subject matter in that Contribution is combined is the material that Contribution was submitted for inclusion in",
+        # 議題 209 (短縮の束 2 本目)・212 (2026-12-29・本文 94fccd): 同じ限りを短い字で。旧い字は 1.7 が持つので版ごとに置き換える
+        ("5.6", "nothing in Section 5.5 lets the terms or measures it names restrict what may be done with that copy"):
+            "Section 5.5 lets no term or measure restrict what may be done with any copy of the Work",
+        ("2.7", "need not determine which of them is effective"): "You need not determine which is effective anywhere",
+        ("6.5", "takes away nothing that another Section gives by its words"): "takes away nothing another Section gives by its words",
+        ("9.2", "treated as severed there only"): "is severed there only",
     },
 }
 
@@ -178,14 +184,30 @@ GAP_MARKERS_468D = {
 GAP_WORDS_468D = ("model", "parameter set", "weight", "embedding", "output")
 
 
-def gap_losses(draft_body):
-    """草案の本文 (区切り線の後) から、gap を担う節の目印か gap の核の語が消えていれば、その一覧を返す。"""
+# 468d の版ごとの置き換え (2026-12-29・機械層 d39bc1・議題 209): 468u の EFFECT_MARKERS_468U_BY_VERSION と同じ規律
+#   (版を確定した日に基本へ畳む)。{版: {(節, 旧い句): 新しい句}}
+GAP_MARKERS_468D_BY_VERSION: dict[str, dict[tuple[int, str], str]] = {
+    "1.8": {(3, "need not determine which parts of the Work"): "need not determine which parts are so generated"},  # 議題 209 (3.2 の of the Work を落とした)
+}
+
+
+def gap_losses(draft_body, version=None, by_version=None):
+    r"""草案の本文 (区切り線の後) から、gap を担う節の目印か gap の核の語が消えていれば、その一覧を返す。
+
+    version を渡すと GAP_MARKERS_468D_BY_VERSION の置き換えを当てる (渡さなければ基本の一覧)。
+    >>> body = "3. X\n  3.1 You need not determine which parts are so generated.\n"
+    >>> any("which parts of the Work" in x for x in gap_losses(body, "1.8", {"1.8": {(3, "need not determine which parts of the Work"): "need not determine which parts are so generated"}}))
+    False
+    >>> any("which parts of the Work" in x for x in gap_losses(body))
+    True
+    """
     draft_body = _operative_body(draft_body)
+    _table = (GAP_MARKERS_468D_BY_VERSION if by_version is None else by_version).get(version or "", {})
     def sec(txt, n):
         m = re.search(r"^%d\. [A-Z].*?(?=^\d+\. [A-Z]|\Z)" % n, txt, re.M | re.S)
         return re.sub(r"\s+", " ", m.group(0)).strip() if m else ""
     lost = [f"§{n} から gap の中身が消えている: {mk!r}"
-            for n, ms in GAP_MARKERS_468D.items() for mk in ms if mk not in sec(draft_body, n)]
+            for n, ms in GAP_MARKERS_468D.items() for mk in (_table.get((n, m0), m0) for m0 in ms) if mk not in sec(draft_body, n)]
     lost += [f"gap の核の語 {kw!r} が草案から消えている" for kw in GAP_WORDS_468D if kw not in draft_body.lower()]
     return lost
 

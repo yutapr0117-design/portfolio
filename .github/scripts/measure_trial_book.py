@@ -115,8 +115,9 @@ def marker_losses(before: str, after: str) -> tuple[list[str], list[str]]:
             if not m or mk not in " ".join(m.group(0).split()):
                 out.append(f"§{sec}: {mk!r}")
         return out
-    before_u, before_d = set(lacks(before)), set(gap_losses(before))
-    return ([x for x in lacks(after) if x not in before_u], [x for x in gap_losses(after) if x not in before_d])
+    _v = lambda t: (re.match(r"\S*?(\d+\.\d+) -- ", t) or [None, None])[1]  # 版ごとの置き換え (2026-12-29)
+    before_u, before_d = set(lacks(before)), set(gap_losses(before, _v(before)))
+    return ([x for x in lacks(after) if x not in before_u], [x for x in gap_losses(after, _v(after)) if x not in before_d])
 
 
 def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list, object]]:
