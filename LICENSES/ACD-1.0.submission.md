@@ -93,9 +93,8 @@ discussion is visibly accounted for rather than repeated.
 
 ### A.0 The header block, in the form this list is used to seeing
 
-Submissions to `license-review` typically open with a short labelled block. Reproducing that shape
-costs nothing and spares a reviewer from hunting for the same facts in prose. **Filled in honestly,
-including where the answer is the weak one:**
+Submissions to `license-review` often open with a short block of facts. These are working notes
+for the owner. **The contact field is still open.** The owner supplies it in their own message.
 
 ```
 License Name:                   Autonomous Commons Dedication
@@ -104,19 +103,28 @@ Short Identifier:               ACD-1.4
 Copyleft:                       No
 Legacy or New:                  New License
 Drafted By Lawyer:              No
+Drafted By:                     An AI agent under the owner's direction (§E.1)
+Legal Review:                   None
 Approved or Used by Projects:   One — the submitter's own repository, from 2026-11-23 to
                                 2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
 Steward:                        Yuta Yokoi (横井雄太)
+Submitter:                      The steward in a personal capacity
+Contact for both roles:         To be supplied by the owner before sending
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
 ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
 Third-party Endorsement:        None (no Debian, FSF or Fedora review)
 Proposed Tags:                  None
 ```
 
-**Two limitations are disclosed in that block:** no lawyer drafted or reviewed the licence,
-and no project applies this version now: the only one that has is the submitter's own. They are reasons to prepare substantive
-answers, not a prediction that reviewers will focus on those two lines or overlook other issues.
+The [OSI review process](https://opensource.org/licenses/review-process) asks for the identity
+and contact details of the submitter and, if known, the steward. Here one person serves both
+roles. Give a current address the owner is willing to publish and say it covers both roles.
+If the roles separate, name the submitter and steward separately and give a contact for each.
+
+**Check drafting and review separately.** AI authorship says nothing about subsequent legal
+review. No lawyer has reviewed this version. If that changes, describe the scope and version
+reviewed in the submission and update both this block and §B.0.
 
 ### A.1 Affirmation of OSD compliance — the owner's to make
 
@@ -182,7 +190,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 | An affirmation, in the submitter's own words, that the licence complies with the Open Source Definition, naming OSD 3, 5, 6 and 9 | The clauses behind it are in section 3 below; the affirmation itself is the owner's to make |
 | Any legal review, including whether a lawyer drafted it | None. No lawyer has drafted or reviewed any version |
 | Projects that use it | None now. `https://github.com/yutapr0117-design/portfolio` applied it from 2026-11-23 to 2026-12-04 and has applied a later version since |
-| Steward and contact | The owner (name and e-mail address as published on the repository) |
+| Steward and submitter | Yuta Yokoi holds both roles. Include contact details for both (§A.0) |
 | Review by Debian, the FSF or Fedora | None |
 | SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. A ScanCode rule request for ACD-1.0 was sent on 2026-10-17, none for 1.4; look up its state on the day of sending. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
 | Proposed tags | None |
@@ -304,6 +312,8 @@ this one should be listed.
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
+   Check the outgoing message against §A.0. Does it give a working contact for both roles?
+   Does it say who drafted the submitted version and what legal review, if any, it received?
    The [published review process](https://opensource.org/licenses/review-process) requires the
    submitter to join and respond to questions. Subscription does not establish that a message
    passed moderation or reached the public archive; verify that separately in step 5.
