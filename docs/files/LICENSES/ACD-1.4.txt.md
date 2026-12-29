@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 
 ## What
 
-**ACD-1.4 の確定テキスト。凍結日は 2026-11-23。** ルートの `LICENSE` がこの版を適用している。本文の SHA-256 は `LICENSES/FROZEN.md` に公開され、次版の作業は `LICENSES/ACD-1.5-DRAFT.txt` で行う。
+**ACD-1.4 の確定テキスト。凍結日は 2026-11-23。** この版は現在の提出対象として保持されているが、現在の適用版ではない。現在の適用版はルート `LICENSE` が示す ACD-1.6、次版の作業場は `LICENSES/ACD-1.7-DRAFT.txt` である。本文の SHA-256 は `LICENSES/FROZEN.md` に公開される。
 
 ## Why
 
@@ -27,9 +27,9 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 
 ## Change impact
 
-- 1.4 の条番号は 1.3 を引き継ぐ。旧版を引用するときはその版の本文を開く。
+- 1.4 の条番号は 1.3 を引き継ぐ。旧版を引用するときはその版の本文を開く。現在の適用版・提出対象・次版の作業場は、この mirror ではなく `LICENSE`、`ACD-1.0.submission.md`、`FROZEN.md` の各正本で確認する。
 - 機械可読記述子は `LICENSES/ACD-1.4.machine.json`（Check 451d / 468h）、SPDX 提出用の XML は `ACD-1.4.spdx.xml`（Check 445）。許諾内容は 1.4 の英語正文で確かめる。
 
 ## Audience-specific notes
 
-- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。このリポジトリが適用しているのは 1.4 で、提出対象も 1.4（`ACD-1.0.submission.md` の SUBMISSION-TARGET）だが、1.4 の 1.0 との差はまだ `license-discuss` に出していない（段 6b）。冒頭に記載された OSI 提出・法務レビュー・SPDX 登録の状況は、2026-11-23 の凍結時点の記録として読む。
+- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。現在の適用版は 1.6、提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET が示す 1.4、次版の作業場は 1.7 である。1.4 の 1.0 との差はまだ `license-discuss` に出していない（段 6b）。この mirror の 1.4 固有の説明は 2026-11-23 の凍結時点の記録として読み、現在の状態は `LICENSE` と `LICENSES/FROZEN.md` で照合する。
