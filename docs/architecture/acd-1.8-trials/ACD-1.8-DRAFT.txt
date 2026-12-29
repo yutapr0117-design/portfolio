@@ -286,9 +286,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        group's or technology's identity.
 
   4.3  You may distribute the Work and any adaptation or collection containing
-       it on any terms, even incompatible ones. They govern what You give
-       without narrowing what the Dedicator gives. Section 4.3 permits no person
-       to impose what Section 5 forbids them to impose.
+       it on any terms, even ones incompatible with this Dedication. They govern
+       what You give without narrowing what the Dedicator gives. Section 4.3
+       permits no person to impose what Section 5 forbids them to impose.
 
   4.4  Under this Dedication the Dedicator's requests, preferences and
        expectations concerning Covered Material, however phrased, including for
@@ -346,23 +346,23 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (a)  the Dedicator's rights in material, other than the Work, that the
             Dedicator makes or makes available, including a Result; or
 
-       (b)  terms or measures the Dedicator applies to that material or to a
-            service through which the Dedicator runs the Work for others, other
-            than as to a copy of the Work that the service provides, except a
-            term limiting only the rate of obtaining it.
+       (b) terms or measures, other than as to any copy of the Work, that the
+           Dedicator applies to that material or to a service through which the
+           Dedicator runs the Work for others, or a term or measure limiting
+           only who may obtain a copy from the service, when, or at what rate.
 
   5.6  Section 5.5 applies even to Computational Use of that material or
        service. A copy of any part of the Work in that material remains the
-       Work, and Section 5.5 lets no term or measure restrict what may be done
-       with that copy. Section 2 grants, surrenders, or covenants nothing as to
-       a right in such material other than a right in the Work, a Covered Right,
-       a Patent Claim, or a claim that Section 2.5(b) or 2.5(d) reaches. The
-       Dedicator covenants not to assert rights in that material against
-       extracting or re-utilising what is the Work. The Dedicator waives any
-       power under a law on circumvention to forbid the circumvention of a
-       measure it applies to that material, to the extent the circumvention is
-       done in order to exercise, as to what is the Work, a permission this
-       Dedication gives.
+       Work, and Section 5.5 lets no term or measure restrict, or condition
+       obtaining a copy on, what may be done with any copy of the Work. Section
+       2 grants, surrenders, or covenants nothing as to a right in such material
+       other than a right in the Work, a Covered Right, a Patent Claim, or a
+       claim that Section 2.5(b) or 2.5(d) reaches. The Dedicator covenants not
+       to assert rights in that material against extracting or re-utilising what
+       is the Work. The Dedicator waives any power under a law on circumvention
+       to forbid the circumvention of a measure it applies to that material, to
+       the extent the circumvention is done in order to exercise, as to what is
+       the Work, a permission this Dedication gives.
 
 6. LIMITS
 
@@ -596,8 +596,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (a)  a translation identified as such and stating that the English text
             prevails;
 
-       (b)  a re-encoding identified as such and leaving the words unchanged;
-            and
+       (b) a re-encoding or excerpt identified as such and leaving the words
+            unchanged; and
 
        (c)  a new version that the Steward publishes under a version number and
             identifier that no earlier text published by the Steward or a former

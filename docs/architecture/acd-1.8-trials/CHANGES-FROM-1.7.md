@@ -47,8 +47,12 @@
 | 38 | 1.11 | 寄与の通知を自動の系では運用者に（"to the person submitting it (for an automated system, its operator) before it is submitted"）。**効果が変わる（運用者が見ていない自動の提出は Contribution にならない）** | +6 | 議題 213（5/0/0）・E0009 | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD18-CQ18R-2055・組 E0009、同じ所を CX18 N029）。組み・反例: Claude（独立の読み手 1 回） |
 | 39 | 5.1 | 手段の列を動詞の直後へ戻す（"covenants against imposing by contract, … or other collateral means any condition, obligation or restriction beyond those this Dedication imposes"・語は変えない）。効果は 1.7 に戻す | ±0 | 議題 214（5/0/0・発議 採掘） | 材料の作成: Hermes（issue 21950・PR 21951）。照合・字の組み: Claude（採掘） |
 | 40 | 5.2 末文 | "to forbid either authorised action"。効果は 1.7 に戻す（放棄が授権の文の限りの外の行為まで受けない） | +1 | 議題 215（5/0/0・発議 採掘） | 材料の作成: Hermes（issue 21976・PR 21977）。照合・字の組み: Claude（採掘） |
+| 41 | 5.6 | "Section 5.5 lets no term or measure restrict, or condition obtaining a copy on, what may be done with any copy of the Work."（that copy → any copy・入会の資格を写しの使い方で決める形も止める）。**効果が変わる（受け手に広い）** | +9 | 議題 212（4 版目・5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2000・組 E002、同じ所を zip ACD-1.8-2144・組 T-S10）。組み・反例 3 回: Claude |
+| 42 | 5.5(b) | "(b) terms or measures, other than as to any copy of the Work, that the Dedicator applies to that material or to a service through which the Dedicator runs the Work for others, or a term or measure limiting only who may obtain a copy from the service, when, or at what rate."。**効果が変わる（受け手に広い・献呈者は入会・時期・速さの限りを保つ）** | +7 | 議題 212（4 版目・5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2040・組 R18-E15 を直した字）。組み・反例 3 回: Claude |
+| 43 | 10.5(b) | "(b) a re-encoding or excerpt identified as such and leaving the words unchanged;"。**効果が変わる（受け手に広い）** | +2 | 議題 212（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2000・組 E143、同じ所を zip ACD-1.8-2144・組 T-S1）。組み・反例: Claude |
+| 44 | 4.3 | "even ones incompatible with this Dedication"（1.7 の "incompatible with this Dedication" へ戻す・206 の短縮で指す先が消えた）。効果同じ | +3 | 議題 216（5/0/0・発議 本文・見つけた人 採掘） | 字の組み: Claude |
 
-**いまの語数**: 5,127。
+**いまの語数**: 5,148。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -120,6 +124,9 @@
 **39・40（議題 214・215）**: どちらも議題 206 の短縮が持ち込んだ割れで、206 の反例 2 回は見落とした（206 の行 11〜22 の効果の欄の「効果同じ」は、この 2 か所は 214・215 で直して初めて成り立つ）。5.1 —— 手段の列が関係節 "those this Dedication imposes" の直後に在ったので、直前の句に掛ける準則（Lockhart v. United States, 577 U.S. 347 (2016)・rounds/2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt 15〜16 行）で読むと、約束が付随の手段から全部の手段（販売の場が強制する複製防止など）へ広がり、8.2(c) で責任の上限も無かった。1.7 の 5.1 と出す版 1.4 の 5.2(b) は手段を動詞の直後に置いていた。5.2 末文 —— 206 で 4 文に割った後、限り（許す使用のため・献呈者が付けた物だけ・虚偽の表示を除く）は授権の文にだけ残り、放棄が "either action" と行為そのものを受けた（Russello の推定で読むと、第三者が献呈者の名を偽る改変まで届く）。"authorised" で授権の文の限りを放棄にも掛ける。1.7 の開示 16 項（LH-61）の字は 1.8 でそのまま運べる（ドシエ）。
 逆側: (1) 214 の新しい字は動詞と目的語の間に 13 語の列が入り重い（1.4 の 5.2(b) も同じ形）。文脈が準則を破る見込みは高く、割れは低〜中だった（Hermes 自身）。(2) 215 で放棄の範囲は 206 の前に戻る —— 受け手が 206 の字で読めた広い放棄は消える（意図どおり）。
 
+**41〜44（議題 212・216）**: 5.6 —— 前の字は "that copy"（献呈者の別の素材の中の写し）だけを縛り、よそで得た写しを縛る規約は 5.5(b) の除外に残った（OSD 9 の側の穴・issue #21875）。5.5(b) —— 反例の筋: (1) 統合の条件で 5.5(b) の側を当て、"other than as to a copy of the Work that the service provides" が役務の写しだけを名指しで戻すので、それ以外の写しは除外に残る読みが弱く残ると分かった（2 版目で "any copy of the Work" に）。R18-E15 の "independently of the service" は「役務とつながる使い方なら縛れる」と読む種なので退けた。(2) 2 版目には統合の条件「入ることの条件（登録・会員・料金）が 5.1 に戻る」が立った —— 5.1 は access condition / registration requirement を名指しで禁じ、残す例外が rate だけだった（前の字でも同じ読みが既に立っていた）。採掘の条件「除外の句が直前の runs the Work for others に掛かる」も同時に取り、3 版目で句を terms or measures の直後へ寄せ、who / when / rate だけを限る規約を (b) の列に足した。統合の向き "except a term on access to the service itself" は「入る条件として再配布しない約束」まで含みうるので採らない。(3) 3 版目の反例の 2 穴: "term" だけで measure を含まずペイウォールが 5.2 の回避許可を受ける（→ "term or measure"）、入会の資格を写しの使い方で決める形（「再配布した者は退会」）が "only who" に入る（→ 5.6 の "or condition obtaining a copy on"）。"or measure" を戻す句に入れた結果、ログインの門・速度の絞りは 5.5 の頭により 5.2 の外になり、5.2 の回避の授権（献呈者が提供した写しに付けた手段）とは対象が分かれる（統合の条件・照合は 215 の後の字で）。200 の束 7 で 5.5(b) を替えないと決めたのは速度の例外の字で、212 が足すのは「どの写しに掛かるか」の限り —— 200 の決定を覆さない（採掘）。"who may obtain" は OSD 5 を招かない: 5.5(b) は献呈者の役務の規約の場面で、Work の許諾（2.2・4.2）は誰にでも在る（採掘）。前例: 0/56（GPL 系 5 本は縛る相手が違う・採掘）。10.5(b) —— 抜粋を標準の本文の写しに含め、全文を載せない記事・教材が標準の本文の改変版と読まれない。4.3 —— 206 の短縮が消した指す先を戻す（214・215・216 はどれも 206 の短縮の見落とし）。
+逆側: (1) 212 の +18 は 206 の短縮の 15% を返す（5.5・5.6 は審査者が OSD 9 との関係で引く条なので、閉じる価値が上回る・統合）。(2) 5.6 の "or condition obtaining a copy on" は役務の入会で「Work の写しでしないこと」を約束させる道も閉じ、献呈者の役務の契約の自由は 1.7 より狭い（ドシエ）。(3) "who" で国籍・分野の入会差別は配布者の選択として残る —— 役務が唯一の入手先なら実際上の差別と批判されうる（推測・開示 39 項）。(4) "at what rate" は速度とも料金とも読めるが、どちらも救う側。(5) 216 の "incompatible with this Dedication" は字にすると目立ち、copyleft との両立の問いを持ち出されうる —— 答えは 4.3 の次の文が持つ（開示の想定問答に 1 行・採掘・ドシエ）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -151,3 +158,4 @@
 - 36・37: 1.7 の開示の §3 の 7 項に「7.6 の約束を破った損害は 8.2(c) で免責の外」と 7.6 の限り（ドシエ・差の冊の A）、2.2 の改変版の 1 行（ドシエ）。
 - 38: 開示の 41 項に「自動の系では運用者がその場所で表示を見ていなければ Contribution にならない」、B2 の事実（このリポジトリの PR は全部 AI が送る）、依存の更新のボットの 1 行（ドシエ）。
 - 39・40: 206 の行に「214・215・216 で直した」の 1 文（採掘の条件）。
+- 41〜44: 開示 39 項の書き直し（PR 21982 の差の冊の A・ドシエ）、issue #21875 を閉じる時の指し先、OSD 5 の 1 文、4.3 の想定問答の 1 行、206 の行に「214・215・216 で直した」の 1 文。
