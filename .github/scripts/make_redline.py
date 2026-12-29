@@ -478,6 +478,7 @@ def redline_regressions() -> list[str]:
     from contextlib import redirect_stderr, redirect_stdout
     from io import StringIO
     from tempfile import TemporaryDirectory
+    from unittest.mock import patch
 
     bad = []
     for value in (["-1"], ["no"], []):
@@ -511,6 +512,22 @@ def redline_regressions() -> list[str]:
                     expected = 0 if body == valid else 2
                     if rc != expected or (expected == 2 and (stdout.getvalue() or "no comparison was measured" not in stderr.getvalue())):
                         bad.append(f"input {which}, mode {mode}, body {body!r}: exit {rc}, expected {expected}")
+        # §0.5 は部分表。明示の 1.2 → 1.3 が同番号の補完 1.3 → 1.3 と重なる場合。
+        old, new = paths
+        old.write_text(header.format(version="1.0") + "1. TERMS\n  1.2 Work\n  1.3 Dedicator\n", encoding="utf-8")
+        new.write_text(header.format(version="1.4") + "1. TERMS\n  1.3 Work\n  1.4 Dedicator\n", encoding="utf-8")
+        table = Path(directory) / "map.md"
+        partial = "## 0.5 map\n| 1.0 | 1.1 | reason |\n|---|---|---|\n| 1.2 | 1.3 | moved |\n"
+        for extra_row in ("", "| 1.3 | 1.4 | moved |\n"):
+            table.write_text(partial + extra_row, encoding="utf-8")
+            stdout, stderr = StringIO(), StringIO()
+            with patch.dict(main.__globals__, MAP_TABLE=table), redirect_stdout(stdout), redirect_stderr(stderr):
+                rc = main([str(old), str(new)])
+            if extra_row:
+                if rc or "Section 1.3 [ACD-1.0 1.2]: unchanged" not in stdout.getvalue():
+                    bad.append("distinct clause mappings rejected or lost")
+            elif rc != 2 or stdout.getvalue() or "1.2 and 1.3 -> 1.3" not in stderr.getvalue():
+                bad.append("implicit same-number match masked an explicit clause mapping")
     return bad
 
 
@@ -604,7 +621,16 @@ def main(argv: list[str]) -> int:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
     to_new.update({o: nk for o, (nk, _r) in by_text.items()})
-    from_old = {v: k for k, v in to_new.items() if v}
+    # 表の中だけでなく、同番号の補完と本文照合を含む最終的な対応も一意にする。
+    from_old: dict[str, str] = {}
+    for source, target in to_new.items():
+        if target is None or target not in B:
+            continue
+        if target in from_old:
+            print(f"ERROR: ambiguous clause mapping: {from_old[target]} and {source} -> {target}; "
+                  "no comparison was measured.", file=sys.stderr)
+            return 2
+        from_old[target] = source
     wa = len((ta.split(RULE, 1)[1] if RULE in ta else ta).split())
     wb = len((tb.split(RULE, 1)[1] if RULE in tb else tb).split())
     print(f"Redline: ACD-{va} -> ACD-{vb}, clause by clause, in the order of ACD-{vb}.")
