@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.objection-map-reasoning.md
 audience: OSI license-review / license-discuss participants, licence reviewers, auditors
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.objection-map.md
 canonical-ref: LICENSES/ACD-1.0.objection-map.md (the map; each row id here is a row there)
@@ -267,6 +267,21 @@ Two other phrases do a different job and are not counted: Section 4.2 (*"So far 
 ### O70
 
 **Lands in part, on a different word.** In ACD-1.4 *"term"* is used for how long the Covered Rights subsist (§3.2), once as *"contractual term"* in the list of what may be a Reservation (§1.10), and in §2.2's *"impose any further term, condition, or restriction"*; none is a duration of the licence. *(2026-11-29: matched to the ACD-1.4 text.)* The nearer target is *"perpetual"* in §4.1 and §8.1, the stated duration of the copyright and patent grants. The message goes on to say of a licence that can be terminated on reasonable notice: *"That is by all means not compatible with the irrevocable right required for an Open Source license."* On the other side, Apache-2.0, an approved licence, also carries the word *"perpetual"*
+
+*(Added 2026-12-30, issue 22189; not moved from the map.)* **Is there really a law like that, and what would be left of ACD-1.4 under it?** Yes, there is one. We had only Piana's description until now, and their jurisdiction is Italy, whose rule we have still not read. Poland has the rule in its Copyright Act, so we use that text. It holds two different rules, and ACD-1.4 answers only the first of them in words.
+
+**1. A licence that states no period. The words of ACD-1.4 answer this.** In Poland a licence that does not say otherwise lasts [five years](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L17-L17) and covers only [the country where the licensee is based](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L18-L18) (Article 66). India [deems](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L23-L23) an unstated period to be five years as well. Section 4.1 says *"worldwide"* and *"perpetual"*, so neither default has a gap to fill.
+
+**2. A licence that lasts longer than five years. The words may not be enough.** Under Article 68 of the Polish Act, a licence for an indefinite period can be [ended by the author](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L22-L22) with [a year's notice, at the end of a calendar year](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L23-L23), if the contract does not say otherwise. A licence for more than five years is [treated in the same way](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L24-L25) once five years have passed. So a fixed long period does not avoid the rule, and removing *"perpetual"* would not help here.
+
+- **Does ACD-1.4 say otherwise?** We read it that way. Section 4.1 says *"irrevocable"*, and Section 2.2 says that nothing in the Dedication permits the Dedicator to withdraw it.
+- **Is saying otherwise allowed?** Polish lawyers disagree. A law firm reports that in 2015 the Warsaw Court of Appeal accepted that an agreement had [excluded termination](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L28-L28). That was a non-exclusive licence for photographs between two parties, not a licence to the public. The same report describes the opposite view, that such a term is [invalid](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L29-L29). A 2021 article about open source licences says that there is [no clear position yet](rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt#L34-L34).
+- **What if a court let the author end it?** The licence in Section 4 would stop where that court's decision applies. The surrender in Section 3.1 and the promise in Section 5.1 are separate acts (Section 2.4) and do not depend on the licence. We do not know whether Polish law lets an author surrender these rights, or whether a court would let the promise be ended by notice too.
+- **Is it a contract at all?** Article 68 speaks of a contract. Section 2.3 needs no acceptance, so the article may not fit. We do not rely on that.
+
+**Is this special to ACD?** No. Apache-2.0 is *"perpetual"* and GPL-3.0 lasts [*"for the term of copyright on the Program"*](rounds/2022-03-license-review-yateam-not-approved-observed-1of5.txt#L178-L178), so both are longer than five years. MIT states no period and no territory, so the first rule could reach it by its words. That is our reading of three texts, not a ruling, and it does not make ACD-1.4 stronger. We have not found a discussion of the Polish rule on the OSI lists.
+
+**Against us.** Piana's sentence stands: if the author can end the licence on notice, it is not the irrevocable right that open source needs. We cannot rule that out for Poland, and no wording can, if the rule is one that a contract may not change. The English text of Article 66 is a translation of the 2010 version, the court decision is known to us only through the report, and no lawyer has read this answer.
 
 ### O72
 
