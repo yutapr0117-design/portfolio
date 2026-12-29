@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-30
 canonical-ref: LICENSES/FROZEN.md / LICENSES/PEER-REVIEW-WATCH.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -39,6 +39,10 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 
 反証条件の gap 行は、旧 3 点とその当時の観測を残し、2026-11-30 の注で現在の提出材料 §B.0 の 4 の組合せへ接続する。
 過去の「未充足」を、新しい判定条件を再確認した結果に数えない。撤回条件 Q20・§E.2 と同じ射程に当てる。
+
+## 返信不在の最新確認
+
+2026-12-28 02:27 UTC の再確認では、公開アーカイブの 12 月分は `license-discuss` 6 通、`license-review` 42 通で、ACD-1.0 への返信は確認されなかった。これはその時点の公開アーカイブについての観測であり、非公開・未配信の通信や将来の返信を推測するものではない。詳細な一次記録は `LICENSES/AS-OF.md` と `LICENSES/REVIEWERS.md` を参照する。
 
 ## Constraints
 
