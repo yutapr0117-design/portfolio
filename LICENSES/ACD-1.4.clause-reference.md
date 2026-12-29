@@ -94,6 +94,41 @@ other than the recipient.
 | **1.9** | 「Contribution」= Work に取り込まれるために意図的に提出される著作物（改変・追加・訂正・翻訳・付随資料を含む）。意図的とは、本人により、または本人のために、その目的で提出されたこと。議論のためだけに送られた素材と、本人が「Contribution ではない」と標示した素材は除く。提出の宛先は 2 つで、Dedicator か、[*"offering the Work with a notice of this Dedication to the public or to those invited to contribute"*](ACD-1.4.txt#L121-L128) である repository / forum（T107 でカンマを外し、通知の句を *offering* に密着させた）。限定は Dedicator 宛てにも掛かる（*"in either case offering the Work"*・T36）。§2.6 で Dedicator になった過去の寄与者へ私的に送った変更も、その宛先が通知付きの Work を公衆または寄与を招かれた者へ提供し、変更が Work への取込みのために意図して提出されたなら、定義から当然には外れない。過去に寄与したという事実だけでは、宛先の提供についての要件を満たさない。「寄与を招かれた者」は宛先ではなく、repository / forum が Work を提供する相手であり、語順がそれを示す（T35）。Dedicator 宛ては 1.0 から在るが、T36 で提供の限定が掛かった。repository / forum は 1.0〜1.3 では「Dedicator が保守する」ものだった（errata [E65](ACD-1.0.errata-2.md)・T19 で宛先を改め、表示（T24）と提供の相手（T29）はその後の読みで足した・計 +15 語） | §2.6 が、別の書面無しに寄与を本 Dedication のもとに置く仕組みを支える（*"This Dedication requires no separate instrument, assignment, or agreement to place a Contribution under it."*・T84 の前は *is needed* の受け身で、何が要らないと言うのかの主語が無かった）。1.0〜1.1 の §2.6 は、書面を受け入れの条件にすることも禁じていた。1.0 の解説が「CLA 無しで取り込む」と書いたのはこのためである。1.2 でこの禁止を外し（errata [E22](ACD-1.0.errata.md)）、1.4 の §2.6 は、ほかに何を求めるかを *"a matter of project governance and is not addressed here"* とする。CLA を禁じても勧めてもいない。また §2.6 は受け入れを義務づけないので（*"obliges the Dedicator to accept anything"* を否定している）、Work に取り込むかどうかは別の問題である。1.0〜1.3 では、保守が Dedicator でない者へ移ると、同じ repository への提出が寄与にならず、§2.6 の経路が切れた（適用の問いなので §15.1 では補えない）。表示を要件にしたのは、表示を外したミラー（§10.2）への寄与で、ACD を見ていない人が Dedicator になる読みを閉じるため。提供の相手を公衆か招かれた者に限ったのは、通知ごと社内に vendor したコードへ従業員が変更依頼を出すと、会社が Dedicator になって改変と特許を出す読みを閉じるため。招かれた者を入れたのは、非公開で開発してから公開するチームで仲間の寄与が外れ、§2.6 の識別の約束が公開前の履歴全体に掛かるのを避けるため。**逆側**: ACD のままの fork への寄与も入る。その保守者が Dedicator でなければ、§2.6 の識別の約束を負う者がいない。OSI 理事の Berkus 氏は、寄与者に関する条項はプロジェクトの文書と統治に置くもので、ライセンスに置く場所は無いとした。効果についても「no-op」と述べた（#286）。1.4 は文を変えていない。§2.6 は inbound=outbound と、断られた・除外された素材を識別する Dedicator の約束を述べ、それ以外は統治に委ねる（*"is a matter of project governance and is not addressed here"*）。同じスレッドで Chestek 氏は本文での明示を支持した。ただし寄与者を Dedicator にする分、通常の inbound=outbound より重く（特許と放棄が及ぶ）、足りるかは OSI の判断である。寄与者とその雇用者は、寄与が §8.4 を通じて、学習されたモデルにまで特許の許諾を運びうることを予期しないかもしれない（#313・UPL の審査で Ingo 氏が述べた「驚き」）。記録の読みでは、許諾は寄与者が出した内容に従う。そのため、1 行の寄与がプロジェクト全体の請求項を出すという同じ審査での懸念は移らない。§2.6 は、提出の時に断る道（*"unless they state otherwise at the time of submission"*）を残す。寄与の意図が放棄の意思として足りるかは未決（`QUESTIONS-FOR-COUNSEL.md` の問 4） |
 | **1.10** | 「Reservation」= 権利者が TDM や機械学習モデルの開発への利用について、許諾を留保する・差し控える・opt-out すると称する一切の手段。行為・表示・メタデータ・信号・契約条項などを含む。**EU DSM 指令 4 条 3 項**の留保と、同様の効果を持つ国内法・国際法の規定によるものも含む | **本文が引用する唯一の外部法令**。§6.2 が「留保しない」と述べるとき、何を留保しないのかが特定される。§15.5 は、法令への参照がその改正・置換・再制定後の法令を含むと定める。§6.2 / §6.3 の宣言が何かを生むかは未決（`QUESTIONS-FOR-COUNSEL.md` の問 6）。前もって留保しないと約束できるか、権利者でない者の留保が効くか、がその中身 |
 
+### Which words that decide the scope are not defined? (English, added 2026-12-30)
+
+*Reference material; the owner answers in their own words.*
+
+**We count nine. For eight of them, neither reading takes from You a freedom that the Open Source Definition asks for. The ninth, *made available* in §8.1, would touch
+criterion 7 if its worse reading were right.**
+
+The question has decided a submission. On 19 January 2024 the Board did not approve the Zeppelin Public License, and the first example its committee gave of poor drafting was that
+[*"contribution"*](rounds/2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt#L50-L50) *"is not defined"*, so that the text might break criterion 9, on other software.
+ACD-1.4 defines that word (§1.9). It leaves these undefined:
+
+| Word | What is not settled | Whom it touches | Would the worse reading fail the Definition? |
+|---|---|---|---|
+| *made available* (§§2.2, 8.1) | In §8.1, whether the patent licence depends on getting the copy from the Dedicator. In §2.2, whether a private delivery counts | You | **OSD 7, if it were right** (errata E89). We read §§1.6 and 4.6 against it: everyone who uses the Work is You, whoever passed it on |
+| *derived from it* (§8.1) | Whether a new program that uses only a method the Work teaches is derived from the Work | You, for patents | No. The Work and a changed copy of it are covered on either reading; what is open is a program written anew |
+| *adaptation* (§§4.2, 4.5) | Whether it means the same as *"derivative and collective works"* in the same section (errata E94) | You | No. §4.1 licenses *"all Covered Rights in the Work for any purpose whatsoever"*, and §4.2 only gives examples |
+| *public domain* (§3.1) | What the status is, country by country. OSI's Board noted in 2017 that it is [*"undefined in many jurisdictions"*](rounds/2026-12-23-osi-board-minutes-2017-04-03-spring-f2f-snapshot.txt#L185-L185) | Nobody loses a permission | No. §4.4 grants the licence whether or not §3 works |
+| *holds* a right (§§1.4, 1.5) | Whether someone with only a non-exclusive licence *holds* it, and can pass it on | You, if such a person applied the notice | No. Any licence has the same gap when the wrong person applies it (§2.7) |
+| *applied* (§§1.3, 1.4) | Who may act for a company or a group. §§16.1 and 16.2 say how to apply it, not who | You and the Dedicator | No |
+| *repository or forum*, *discussion only* (§1.9) | Whether a patch pasted in a chat or a bug report is a Contribution | The person who sent it, and the project | No. This is the word nearest to Zeppelin's, but it reaches only what was sent *"for inclusion in the Work"*, never other software |
+| *model*, *weight*, *output* (§§1.7, 6.4, 8.4) | Where a model ends and its output begins | Nobody | No. Each of the three lists ends with *"or other data"* |
+| *substantial part* (§1.8) | How much of a file a machine must have made | Nobody | No. §9.3 says that no permission depends on it |
+
+*Control* over a patent is defined, but in §8.5 and not with the other definitions; *person* and *including* are explained in §15.5, and *the Steward* in §16.5.
+
+**What counts for us.** An undefined word is not a refusal by itself. In December 2023 Pamela Chestek, who chaired the committee, wrote of Blue Oak 1.0.0 that
+[*"contributor"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L360-L361) was not defined, and also that they did not see how the text could be
+[*"construed in a way that violates the OSD"*](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L392-L392). It was approved. In ACD-1.4, §15.1 prefers the reading that gives You more, and
+§10.1 puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator, so an unclear word cannot turn into a duty You did not see.
+
+**What counts against us.** §15.1 is a rule we wrote, and a reviewer need not accept it as a cure. It also works against the contributor, who is a Dedicator. Several of the nine,
+such as *made available* and *derived from it*, are in the grants, which is where a lawyer looks first. The text is frozen, so none of this can be repaired in ACD-1.4. The 1.7 draft still uses
+*made available* and *derived from* without a definition; for the second, that was a choice, because a definition would tend to narrow the grant
+([`ACD-1.7.known-limits.md`](ACD-1.7.known-limits.md), Section 2, item 15). The count is ours, made by reading §§1 to 16 once for words that decide who gets what. Another reader may find a tenth, and no lawyer has checked it.
+
 ### Do the defined names say what they mean? (English, added 2026-12-28)
 
 *Reference material; the owner answers in their own words.*
