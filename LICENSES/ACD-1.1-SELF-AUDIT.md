@@ -1,11 +1,13 @@
 ---
 file: LICENSES/ACD-1.1-SELF-AUDIT.md
 audience: a future drafter (the current draft is the one the 「次版の草案」 row of `LICENSES/README.md` names), OSI license-review participants, licence reviewers
-last-updated: 2026-12-23
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (the current draft; ACD-1.2.txt frozen 2026-10-17, ACD-1.3.txt frozen 2026-10-25, ACD-1.4.txt frozen 2026-11-23 and applied to this repository) / LICENSES/ACD-1.1.txt (frozen 2026-09-17) / LICENSES/ACD-1.5-CHANGELIST.md (all other changes for the current draft; ACD-1.1〜1.4-CHANGELIST.md are the closed records for those versions) / LICENSES/ACD-1.0.errata.md (defects in 1.0)
 ---
 
 # 草案を我々自身が掃引して出たもの
+
+**English readers:** this file is in Japanese. Six of its entries (3zd to 3zh, and 3zj) are defects that still stand in ACD-1.4, the version prepared for submission. They are set out in English, each against the Open Source Definition, in [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) 3b-iv *(added 2026-12-29)*.
 
 **`ACD-1.1-CHANGELIST.md` から 2026-09-17 に切り出した**（917 行で advisory を鳴らしたため・
 **節番号は動かしていない**ので既存の `§3e` / `§3f` 参照はここへ解決する）。
