@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -811,6 +811,12 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 > finds the word. The list is also uneven: it does not say "broadcast" or name the recording of a
 > performance, although Section 1.5 names both kinds of right, and the database verbs stand in Section 7.
 > Section 4.1 covers those acts, but a reader who takes the scope from the verbs would not see it there.
+> One clause also pulls the other way on performances. Section 11.4 says of another person's performance that
+> *"any permission those laws require is not the Dedicator's to give and this Dedication does not purport to give it"*.
+> Take a producer who holds the performers' rights by assignment and dedicates the recording. We read the licence as covering those rights:
+> Section 1.5 names them, Section 11.4 opens by saying that the Dedication *"reaches Covered Rights"*, and *"those laws"* are the ones the sentence before lists, which are data protection, privacy,
+> publicity, personality, and rights *"held by a person other than the Dedicator"*. A reader could take
+> the sentence to cover the performers' rights as well, and nothing in Section 11 says expressly that it takes nothing from Section 4.
 > ACD-1.4 is frozen, so this stays. No lawyer has read this answer.
 
 **1.7 草案では**: 許諾は 2.2 の 1 つの条にまとまり、*"exercise all Covered Rights for any purpose"* の後に *"It includes the right to use, study, reverse engineer, reproduce, extract, re-utilise, adapt, …"* と続く。1.4 に無かった *broadcast* が入り、データベース権の動詞も同じ列に在る。上の「列が不揃い」のうち 2 つはこれで消え、実演の固定に当たる動詞は無いままである。
