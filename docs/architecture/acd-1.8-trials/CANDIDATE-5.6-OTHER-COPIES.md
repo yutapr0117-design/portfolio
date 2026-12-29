@@ -74,4 +74,4 @@
 
 1. 5.6 に候補（+44）を足すか、字を足さずに開示するか。
 2. 開示にするなら、1.8 の開示の 39 項に次を足すか: *"It is split whether such terms may also restrict a copy of the Work that You obtained elsewhere, for example by forbidding You to run or resell it. Section 5.1 forbids that by its words, and Section 9.1 prefers that reading; but Sections 5.5(b) and 5.6 name only a copy that the service provides or that is in the Dedicator's other material. On both readings the licences of Sections 2.2 and 2.3 remain, and only a contract You made with the Dedicator could be invoked."*
-3. 出す版 1.4 の第 5 条の末の段も、守る写しを *"that copy"* とだけ書く。正誤表に行を立てるか。
+3. 出す版 1.4 の §5.2 の末の段（*"Section 5 does not reach the Dedicator's rights in material…"*・314〜322 行）も、守る写しを *"that copy"* とだけ書く。正誤表に行を立てるか。
