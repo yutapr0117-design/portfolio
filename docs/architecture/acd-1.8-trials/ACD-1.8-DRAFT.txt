@@ -298,10 +298,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 5. FURTHER COVENANTS
 
   5.1  For any Result as such, the Work or anything derived from it, the
-       Dedicator covenants against imposing any condition, obligation or
-       restriction beyond those this Dedication imposes by contract, service
-       terms, acceptable-use policy, access condition, registration requirement
-       or other collateral means.
+       Dedicator covenants against imposing by contract, service terms,
+       acceptable-use policy, access condition, registration requirement or
+       other collateral means any condition, obligation or restriction beyond
+       those this Dedication imposes.
 
   5.2  The Dedicator covenants neither to assert rights concerning technological
        measures restricting access to or use of a copy of the Work made
@@ -314,7 +314,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Section 6.3. The authorisation reaches only measures and information
        applied or attached at any time by or for the Dedicator to a copy of the
        Work made available. The Dedicator waives any power under laws concerning
-       circumvention or that information to forbid either action.
+       circumvention or that information to forbid either authorised action.
 
   5.3  The Dedicator covenants not to claim this Dedication revocable or
        ineffective for lack of consideration or formality and, to the fullest

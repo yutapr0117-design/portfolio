@@ -45,8 +45,10 @@
 | 36 | 8.2(c) | 約束の列に 7.6 を足す（"3.1, 5.1, 7.5, or 7.6"）。**効果が変わる（受け手に広い）** | +1 | 議題 211（5/0/0）・ACD18-0024 | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2066・組 ACD18-0024、同じ所を CX18 N074・CQ18R E0048）。組み・反例: Claude（独立の読み手 1 回） |
 | 37 | 10.4 | 署名の擬制を適用する人ごとに（"Each person applying this Dedication under Section 10.4 adopts … as that person's signature"）。**効果が変わる（会社の署名が欠けない）** | +6 | 議題 211（5/0/0）・E0008 | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD18-CQ18R-2055・組 E0008・"of the place to which it is submitted" は今の字に戻した）。組み・反例: Claude（独立の読み手 2 回） |
 | 38 | 1.11 | 寄与の通知を自動の系では運用者に（"to the person submitting it (for an automated system, its operator) before it is submitted"）。**効果が変わる（運用者が見ていない自動の提出は Contribution にならない）** | +6 | 議題 213（5/0/0）・E0009 | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD18-CQ18R-2055・組 E0009、同じ所を CX18 N029）。組み・反例: Claude（独立の読み手 1 回） |
+| 39 | 5.1 | 手段の列を動詞の直後へ戻す（"covenants against imposing by contract, … or other collateral means any condition, obligation or restriction beyond those this Dedication imposes"・語は変えない）。効果は 1.7 に戻す | ±0 | 議題 214（5/0/0・発議 採掘） | 材料の作成: Hermes（issue 21950・PR 21951）。照合・字の組み: Claude（採掘） |
+| 40 | 5.2 末文 | "to forbid either authorised action"。効果は 1.7 に戻す（放棄が授権の文の限りの外の行為まで受けない） | +1 | 議題 215（5/0/0・発議 採掘） | 材料の作成: Hermes（issue 21976・PR 21977）。照合・字の組み: Claude（採掘） |
 
-**いまの語数**: 5,126。
+**いまの語数**: 5,127。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -115,6 +117,9 @@
 **38（議題 213）**: 1.4 の "A permission an automated system exercises extends … to its operator" は許諾を使う場面の規定で、提出は許諾の行使ではないので 1.11 の "the person submitting it" を決めなかった。ボットの提出は (1) 運用者に示した (2) 人に見せていないので Contribution でない (3) 1.4 との対比で外れる、の 3 つに割れた。(2)(3) なら受け手はその差分の特許許諾を失い、(1) なら運用者は見ていない表示で特許まで献呈したことになる。新しい字では、運用者がその場所で表示を見ていなければ Contribution にならない（安全側）。依存の更新のボットは運用者が表示を見ていない限り Contribution にならない —— 寄与者の特許を、本人が見ていない表示で献呈させないため。リストの議論では依存の更新のボットの提出は寄与の典型として扱われる（license-discuss 2025-12 "Contributor Clauses in Licenses"・Josh Berkus 2025-12-08・Message-ID <46b29473-a55a-4e41-9193-bf293653d778@berkus.org>。rounds の写しでは smith-manifestation の中の引用として在る）。前例: 自動の系の寄与を名指す文 0/56、提出の前に通知を見せる時点の文 0/56。Apache-2.0・ECL-2.0 §1 の Contribution も提出の主体を "an individual or Legal Entity authorized to submit" と書くだけで、同じ割れを持つ（採掘・cc4fe1ac）。退けた: E0009 の "the person configuring them for that destination"（設定した人と 10.4 の授権者がずれる）、N029 の "before the submitter commits to sending it"。
 逆側: (1) Contribution にならなければ 10.4 は掛からず、ボットの差分には ACD の許しが無い —— 受け手が失うのは多くは小さい変更（採掘の訂正）。(2) **このリポジトリへの PR は全部 AI が送っている。運用者がその場所で表示を見ていない PR の特許許諾は生じず、唯一の適用例の寄与の大半が Contribution でないと読まれうる** —— B2 の事実として開示に書く（隠さない・ドシエ）。(3) "its operator" が誰か（ボットを立てた人・CI の所有者・組織）を定義しない —— 1.4 と同じ語なので割れは 1.4 と同じ所に寄る（門の見る所・統合）。(4) 設定の時に 1 度 CONTRIBUTING を見れば足りるかは、提出ごとか最初の 1 回かで割れる —— "before it is submitted" は提出ごとと読むのが自然（採掘）。(5) 前例 0 の語を 1 つ増やす。
 
+**39・40（議題 214・215）**: どちらも議題 206 の短縮が持ち込んだ割れで、206 の反例 2 回は見落とした（206 の行 11〜22 の効果の欄の「効果同じ」は、この 2 か所は 214・215 で直して初めて成り立つ）。5.1 —— 手段の列が関係節 "those this Dedication imposes" の直後に在ったので、直前の句に掛ける準則（Lockhart v. United States, 577 U.S. 347 (2016)・rounds/2026-12-13-us-scotus-lockhart-2016-duguid-2021-modifier-canons-snapshot.txt 15〜16 行）で読むと、約束が付随の手段から全部の手段（販売の場が強制する複製防止など）へ広がり、8.2(c) で責任の上限も無かった。1.7 の 5.1 と出す版 1.4 の 5.2(b) は手段を動詞の直後に置いていた。5.2 末文 —— 206 で 4 文に割った後、限り（許す使用のため・献呈者が付けた物だけ・虚偽の表示を除く）は授権の文にだけ残り、放棄が "either action" と行為そのものを受けた（Russello の推定で読むと、第三者が献呈者の名を偽る改変まで届く）。"authorised" で授権の文の限りを放棄にも掛ける。1.7 の開示 16 項（LH-61）の字は 1.8 でそのまま運べる（ドシエ）。
+逆側: (1) 214 の新しい字は動詞と目的語の間に 13 語の列が入り重い（1.4 の 5.2(b) も同じ形）。文脈が準則を破る見込みは高く、割れは低〜中だった（Hermes 自身）。(2) 215 で放棄の範囲は 206 の前に戻る —— 受け手が 206 の字で読めた広い放棄は消える（意図どおり）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -145,3 +150,4 @@
 - 34・35: 差の冊の B の 5 の (b) を A へ（「閉じた」）、開示へ回る 4 点（N085 の 2 点・DIRECT-0688・1897）を B に、8.2 の宣言判決の 1 文（ドシエ）。
 - 36・37: 1.7 の開示の §3 の 7 項に「7.6 の約束を破った損害は 8.2(c) で免責の外」と 7.6 の限り（ドシエ・差の冊の A）、2.2 の改変版の 1 行（ドシエ）。
 - 38: 開示の 41 項に「自動の系では運用者がその場所で表示を見ていなければ Contribution にならない」、B2 の事実（このリポジトリの PR は全部 AI が送る）、依存の更新のボットの 1 行（ドシエ）。
+- 39・40: 206 の行に「214・215・216 で直した」の 1 文（採掘の条件）。
