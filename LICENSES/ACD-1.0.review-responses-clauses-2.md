@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -354,11 +354,21 @@ of copyright** or words of the same purport **that such person knows to be false
 
 > **English:**
 >
-> **The asymmetry is real.** Sections 13 and 14 of ACD-1.4 protect the Dedicator and nobody else. A
-> person who applies the Dedication to changes of their own becomes a Dedicator as to those changes
-> (§1.4, §16.3) and is protected as one. A person who only passes the Work on is not protected. That
-> person may add a disclaimer of their own (§4.5); where they add none, the law of each place decides
-> what they answer for. Most other one-sided provisions run against the Dedicator: §3 gives up
+> **Test two questions about the same mirror.** A host passes on an unchanged copy under ACD-1.4,
+> adds no terms and is not a Dedicator. A defect causes data loss.
+> - Did the host warrant that the copy was free of defects? [§13.1](ACD-1.4.txt#L569-L572) disclaims
+>   that warranty without naming the supplier. A host could point to that wording. We cannot tell
+>   from it alone whether the host can rely on it. §§13.2–13.3 speak only of the Dedicator.
+> - Does the host get the limit on damages if liable? [§14.1](ACD-1.4.txt#L585-L592) names only the
+>   Dedicator. Even a reading of §13.1 favourable to the host does not add the host to §14.1.
+>
+> The [MIT License](https://opensource.org/license/mit) illustrates the distinction. Its warranty
+> sentence leaves the supplier unnamed, while its liability sentence names authors or copyright
+> holders. Compare [GPL-3.0 §16](https://opensource.org/license/gpl-3.0) below. The count measures
+> whom the texts name. It cannot settle a host's liability. A host may add terms (§4.5) or become
+> a Dedicator as to changes of its own (§§1.4, 16.3).
+>
+> Most other one-sided provisions run against the Dedicator: §3 gives up
 > rights, §§4 and 8 grant them, §12 gives up the enforcement of moral rights, and under §§10.1 and
 > 10.4 a recipient is asked for nothing in respect of the Work and can lose no permission under the
 > Dedication. Section 14.2 limits the protection: it leaves in
