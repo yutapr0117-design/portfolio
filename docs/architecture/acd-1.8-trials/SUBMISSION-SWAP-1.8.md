@@ -25,7 +25,7 @@
 
 `SUBMISSION-TARGET` を替えると、Check 472 の系（472・472b・472f・472h・472k・472o・472p・472q）が、提出側の面で 1.8 に無い条・語・版を指す所を RED にする。CI が指すので、その場所を全部直してから merge する。
 
-- **外向きの冊の対応表**: `swap-to-1.7/swap.json.xz` の 3,201 行（25 冊）。2026-12-28 に数えた限りでは、そのうち 855 行が 1.7 → 1.8 で字の動いた 6 条（2.2・5.6・6.1・7.2・7.5・10.1）を指す。番号だけの 311 行を除くと、当て直しは 544 行（`KNOWN-LIMITS-DELTA.md` の E）。手順は `swap-to-1.7/README.md` の「その日の順」と同じで、`compose_clause_map.py` に 1.4 → 1.7 と 1.7 → 1.8 の 2 段の表を重ねて渡す。**後から `renumber_refs.py` を回さない**（同じ README）。
+- **外向きの冊の対応表**: `swap-to-1.7/swap.json.xz` の 3,201 行（25 冊）。2026-12-28 に数えた限りでは、そのうち 855 行が 1.7 → 1.8 で字の動いた 6 条（2.2・5.6・6.1・7.2・7.5・10.1）を指す。番号だけの 311 行を除くと、当て直しは 544 行（`KNOWN-LIMITS-DELTA.md` の E）。**この数は 12-28 の枝の 6 条に限る。** 12-29 の枝では字の動いた条が 18（議題 205 の後）・30（206・207 の後）に増えた（E）。移す日の草案で数え直し、古い数との差を並べて残す（指摘の作成: OpenAI Codex (ChatGPT) · AI-generated IMPACT18-2153 の E005）。手順は `swap-to-1.7/README.md` の「その日の順」と同じで、`compose_clause_map.py` に 1.4 → 1.7 と 1.7 → 1.8 の 2 段の表を重ねて渡す。**後から `renumber_refs.py` を回さない**（同じ README）。
 - **`ACD-1.0.submission.md`**:
   - front matter の `clause-numbers` と `canonical-ref`
   - 「Status of the licence itself」の段
@@ -42,7 +42,7 @@
 
 ## 3. 変えないもの
 
-- 凍結した本文（1.0〜1.7。Check 453）。直すべき欠陥は errata に記録し、1.8 か 1.9 の草案で直す。
+- 凍結した本文（1.0〜1.6。Check 453 の FREEZE-DATA）。1.7 草案は凍結しておらず（議題 204 で固定を解いた）、1.8 の土台として残す。直すべき欠陥は errata に記録し、1.8 か 1.9 の草案で直す（2026-12-29 訂正: 旧文は「1.0〜1.7」。指摘の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-IMPACT18-2153 の E003）。
 - 不利な事実の register（against の 3 冊）の過去の行。版を名指さない行は、書かれた時の版を述べる（`ACD-1.0.against.md` の「Which version a row describes」）。
 - AI が書いた送る文。提出の材料は事実の箇条で、送る文は書かない（議題 3b）。オーナーに知らせる文にも「この文面で送って」とは書かない。
 
