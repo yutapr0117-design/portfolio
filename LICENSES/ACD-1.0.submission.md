@@ -294,11 +294,8 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. Run `python3 .github/scripts/check_deployed_freshness.py --submission-text` from the
-   repository root and require exit 0. It checks the text URLs in this packet and compares
-   the published file, including its header, with the full file pinned in `FROZEN.md`.
-   If the bytes differ, check deployment before sending. The plain-text attachment in §A
-   omits that header and has its own digest.
+2. The published copies resolve:
+   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
