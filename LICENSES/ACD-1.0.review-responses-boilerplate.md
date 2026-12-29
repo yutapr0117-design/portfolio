@@ -89,7 +89,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 **逆側**:
 1. 理事会の付言は好みで、選ばないことを承認の理由にした文ではない。選ぶ条は OSD 違反ではないとしてきた、という回顧も在る（Berkus 氏 2025-05-15・`review-readings-7.md` §1.497）。
-2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通の、この問いより前の段落で、合衆国ではインターネット取引の契約（*"terms of use, for example"*）の準拠法の条は執行できると述べたあとに *"But then it's not really that big a deal for most purposes."* と書いた（この問いについて述べた文ではない）。Piana 氏は 2022-12-14 に、Chestek 氏の別の通（準拠法の条は確かさを与える点で有益だと最近説得された、という通）に答えて、公のライセンスについては自分の意見は正反対だと書き（[10of15](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L467-L467)）、Chestek 氏は *"Yes, it does, thanks very much."*（[11of15](rounds/2022-04-license-review-open-logistics-license-observed-11of15.txt#L25-L25)）と返した。説明が分かったという返事で、上の問いへの答えでも、問いの取り下げでもない。答えは反論せず、費用として認めた。
+2. いちばん重い反対は、費用を負うのが献呈者の側だという Chestek 氏の問いである（[2022-12-12 の原文](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L43-L50)）。同氏は同じ通の、この問いより前の段落で、合衆国ではインターネット取引の契約（[*"terms of use, for example"*](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L36-L37)）の準拠法の条は執行できると述べたあとに [*"But then it's not really that big a deal for most purposes."*](rounds/2022-12-license-review-oll-chestek-choice-of-law-empowers-individual-observed.txt#L33-L39) と書いた（この問いについて述べた文ではない）。Piana 氏は 2022-12-14 に、Chestek 氏の別の通（準拠法の条は確かさを与える点で有益だと最近説得された、という通）に答えて、公のライセンスについては自分の意見は正反対だと書き（[10of15](rounds/2022-04-license-review-open-logistics-license-observed-10of15.txt#L467-L467)）、Chestek 氏は *"Yes, it does, thanks very much."*（[11of15](rounds/2022-04-license-review-open-logistics-license-observed-11of15.txt#L25-L25)）と返した。説明が分かったという返事で、上の問いへの答えでも、問いの取り下げでもない。答えは反論せず、費用として認めた。
 3. 欧州連合の契約の側では Rome I 4 条 2 項が献呈者の常居所を指す読みが在る（`QUESTIONS-FOR-COUNSEL.md` 7・未回答）。「どの法か全く分からない」とまでは言えないので、答えは *from the text* と限った。
 4. 56 本は承認済みの全部ではなく、選ばない理由も数えからは分からない。
 
@@ -334,7 +334,7 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > The point was made about another licence, the "Irrevocable MIT License", in August 2025, not
 > about ACD. McCoy Smith, now chair of OSI's License Committee, wrote that
 > [*"Making a license irrevocable is fine, and many OSI licenses do that"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L20),
-> and then: [*"Since the license already says it is irrevocable, saying the copyright"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L31)
+> and then: [*"Since the license already says it is irrevocable, saying the copyright"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L31-L32)
 > *"holders "many not revoke" is surplusage."* Pamela Chestek, a former chair, agreed. For her, all that would need to be done was to
 > [*"insert the words "perpetual" and"*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L25-L26)
 > *""irrevocable" in the grant language."*
@@ -346,24 +346,32 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > | §4.1 and §8.1, *"irrevocable, perpetual"* | Nothing to answer: this is where she said the words belong, once for copyright and similar rights, once for patents |
 > | §3.1, *"irrevocably surrenders"* | It speaks of the surrender, which is a different act from the licence. Given §2.2, the adverb could go |
 > | §2.2, *"made irrevocably"* | It covers what is not a grant: the promises in §§5, 8.6 and 12 and the consent in §12.2, whose own words do not say "irrevocable" |
-> | §2.2, *"permits the Dedicator to withdraw it"* | **Nothing that we can name.** After "irrevocably" this is what Smith called surplusage. The rest of the sentence does other work: no further term may be put on a copy already made available |
+> | §2.2, *"permits the Dedicator to withdraw it"* | **Nothing that we can name.** In our reading, “irrevocably” already does this work, much as Smith argued for MIT-I. The rest of the sentence does other work: no further term may be put on a copy already made available |
 > | §2.5, the promise not to call the Dedication revocable *"for want of consideration or formality"* | A promise by the Dedicator, for the case where a court does not take the adjective at its word. It names those two grounds and no other |
-> | §8.2, *"not terminable by the Dedicator under this Dedication on any ground"* | A licence can be called irrevocable and still end when the recipient sues over patents; Apache-2.0 §3 is one. This says that ACD's does not |
-> | §10.4, no permission *"terminates under it, for any reason"* | The same answer for every permission, where §8.2 covers patents only. For patents the two overlap |
+> | [§8.2](ACD-1.4.txt#L397-L405), *"not terminable by the Dedicator under this Dedication on any ground"* | The Dedicator cannot terminate these patent licences under ACD even if the recipient sues over patents. |
+> | [§10.4](ACD-1.4.txt#L487-L490), no permission *"terminates under it, for any reason"* | This also rules out automatic termination under ACD. It covers all permissions, including the patent licences in §8.2 |
 >
-> So one phrase and one adverb could be cut with no effect that we can see, and §8.2 and §10.4 say one thing twice for
-> patents. We found no place where the eight disagree. (§2.9 on insolvency and §10.3 on requests answer particular cases and
+> **Test the distinction.** Suppose the recipient files suit alleging that the Work directly infringes a patent.
+> [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) ends the recipient’s Apache patent licences for that Work on filing, without any act by the licensor.
+> A suit solely about an unrelated product, alleging no infringement by the Work or any incorporated Contribution,
+> does not trigger that clause. Neither filing ends a permission under ACD-1.4. The difference is the express
+> termination rule in Apache-2.0, not how often the grant says “irrevocable”.
+>
+> So one phrase and one adverb could be cut with no effect that we can see, and §§8.2 and 10.4 overlap on
+> termination by the Dedicator. We found no place where the eight disagree. (§2.9 on insolvency and §10.3 on requests answer particular cases and
 > are not counted.) That is our reading; no lawyer has checked it. The text is frozen, so ACD-1.4 keeps the repetition.
 >
-> **What else was criticised there.** The same paragraph of that licence reached back to earlier versions, forbade the holder to
+> **What else was criticised there.** The proposed MIT-I paragraph reached back to earlier versions, forbade the holder to
 > modify the software or relicense it, and forbade removing it from public repositories to limit access. ACD-1.4 has no such rule
-> on earlier versions or on modifying, and §13.3 says that the Dedicator has no duty to *"continue to make the Work available"*. The
+> on earlier versions or on modifying, and §13.3 says that the Dedicator has no duty to [*"continue to make the Work available"*](ACD-1.4.txt#L579-L580). The
 > nearest thing here to the ban on relicensing is the half of §2.2 just named; it stops new terms on copies already made available, not
 > a later version under other terms.
 >
-> **What stays open.** Chestek also asked whether anyone tries to stop users who already hold a copy, and Josh Berkus called such
-> wording [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L33), since nobody Berkus knew of
-> had tried it. We know of no such case involving a dedication, so the repeated words are caution, not a response to an event.
+> **What stays open.** [Chestek asked](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L26-L28) whether anyone tries to stop existing MIT recipients from continuing to use the software.
+> Josh Berkus called the wording for copies already distributed [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L32-L37).
+> He explained that revocation would be hard to carry out unless it followed automatically from stated terms.
+> He also [knew of no attempt to claw back old versions](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L37-L39).
+> This leaves the practical need for repetition unproven.
 > Whether "irrevocable" holds under a given law is a separate question (`ACD-1.0.review-responses-clauses.md`, §2).
 
 **根拠と逆側（2026-12-28・issue #21788）**: 3 通とも MIT-I の審査（`license-review` 2025-08-14・15）の通で、ACD 宛てではない。
@@ -666,7 +674,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded. Section 14.2 describes the intended treatment if applicable law prevents an exclusion: subject to §14.1, the limitation goes only as far as the law permits. That is what the text asks for. Whether a court trims the limitation or drops it is for the law that applies. The final sentence of Section 14.2 also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
 >
-> Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. Of another submission's disclaimer, Carlo Piana, an Italian lawyer, wrote in May 2026, in a personal capacity, that Piana could name ["two principles under which it could be invalid under Italian Law"](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L35); the message does not say which. The Japanese Act does not reach someone who applies the text outside any business. Whether any of these rules reaches a public dedication at all is not settled, and no lawyer has checked these readings.
+> Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only [*"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*](ACD-1.4.txt#L585-L592), so it can be read as not making that clear. On the separate submission of Milenium License 1.0, Carlo Piana, an Italian lawyer, wrote in May 2026, in a personal capacity, that for its disclaimer he could name ["two principles under which it could be invalid under Italian Law"](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L35); the message does not say which. The Japanese Act does not reach someone who applies the text outside any business. Whether any of these rules reaches a public dedication at all is not settled, and no lawyer has checked these readings.
 >
 > If §14 fell away, the licences in §4 and §8 would stand, because they do not depend on it: the cost falls on the Dedicator, not on the recipient. ACD-1.6 (§8.2(a)) leaves gross negligence, wilful misconduct and fraud outside the limit without that condition. That answers the wording point; it does not answer Article 8(1)(i), because that version still excludes all liability for ordinary negligence other than for death or personal injury.
 
