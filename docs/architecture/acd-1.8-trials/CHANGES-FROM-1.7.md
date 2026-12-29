@@ -40,8 +40,10 @@
 | 31 | 6.5 | "takes away nothing another Section gives by its words"（that を落とす）。効果同じ・反例 2 回 | −1 | 議題 209（5/0/0）・CX18 N095 | 材料の作成: OpenAI Codex (ChatGPT)（zip ACD-1.8-CX18-2000・TRI28-2000・STAY28-2020・LENS28-2080・組は議題の欄）。組み・反例: Claude（独立の読み手 2 回＋採掘の条件の 1 回） |
 | 32 | 7.6 | "an identity the Dedicator has not made public"。効果同じ・反例 2 回 | −1 | 議題 209（5/0/0）・CX18 N096 | 材料の作成: OpenAI Codex (ChatGPT)（zip ACD-1.8-CX18-2000・TRI28-2000・STAY28-2020・LENS28-2080・組は議題の欄）。組み・反例: Claude（独立の読み手 2 回＋採掘の条件の 1 回） |
 | 33 | 9.2 | "is severed there only"。効果同じ・反例 2 回 | −2 | 議題 209（5/0/0）・STAY28-0011 | 材料の作成: OpenAI Codex (ChatGPT)（zip ACD-1.8-CX18-2000・TRI28-2000・STAY28-2020・LENS28-2080・組は議題の欄）。組み・反例: Claude（独立の読み手 2 回＋採掘の条件の 1 回） |
+| 34 | 10.2 | 狭い通知の文の後に "A narrower notice excludes only material it identifies."。**効果が変わる（受け手に広い）** | +8 | 議題 210（5/0/0）・CX18 N079 | 材料の作成: OpenAI Codex (ChatGPT)（zip ACD-1.8-CX18-2000・組 N079）。組み・反例: Claude（独立の読み手 1 回） |
+| 35 | 8.2 末文 | "Section 8.2 does not limit an order to perform, or restraining breach of, a covenant or undertaking in this Dedication."。**効果が変わる（受け手に広い）** | +4 | 議題 210（5/0/0）・DIRECT-0052 | 材料の作成: OpenAI Codex (ChatGPT)（zip DIRECT2000・組 DIRECT-0052・"or restraining breach of" の短い字へ直した）。組み・反例: Claude（独立の読み手 1 回） |
 
-**いまの語数**: 5,101。
+**いまの語数**: 5,113。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -101,6 +103,9 @@
 **24〜33（議題 209）**: 「同じ効果なら短い方」の 2 本目の束（計 −28）。どの行も受け手・献呈者・寄与者・7.2 の者の誰も失わず得ないことを独立の読み手 2 回で確かめた。2 回目は、組みで字が組み替わった 9 点を判定した。反例で退けた所: 2.2（CX18 N090・−3）は 2.3・1.7 の "or at any later time" との並びが崩れる。10.4（N100・−9）は "does not affect another person's application" が "only" より広く、2.1 の共有者の例外に効く。2.4 の "no licence" は 2.2 末文の上流の licence や You の sublicence まで読め、"neither licence" は 2.3 を請求項ごとに数えると崩れるので、"none of these licences" で参照を保った。6.5 の "upon" とカンマは語数 0 なので今の字のまま。2.6 末文は "any part of it" を残した（長編の 1 章だけが Work に入る時、「作品として含まれる限り」と読まれて 1 章にも及ばない読みが立つ・採掘の条件）。"this consent" の this も残した（ACD-1.8-2000 の E066 の反例）。4.2 は counter-offer（英米の契約法では counter-offer が元の申込みを消すのが原則で、この文はそれを明示で打ち消す・採掘）。採らない: N092 の "generated parts"、N095 の "permission"、N096 の "Signing"、LENS28-0004（2.7 の "awaits"）、LENS28 の 2.6 "every otherwise infringing act"（プライバシーへの同意に広がる）。機械: 468u の 4 件（§5.6・§2.7・§6.5・§9.2）と 468d の §3 の gap の目印を、版ごとの表（1.8 だけ）で付け替える（機械層）。
 逆側: (1) 2.6 の 2 文を 1 文にすると放棄と同意が 1 文の中になる —— 動詞は別で 2.7・9.2 が効く。(2) 5.6 の "it names" が落ちる —— 5.5 が他の term を許すことはもともと無い。(3) 2.7 の短い文が要約として引かれやすくなる（ドシエ）。(4) §6.5 の that・§9.2 の treated as を戻す改稿は、目印を新しい字に替えると機械では拾えない（機械層）—— 反例の読みが担う。
 
+**34・35（議題 210）**: 10.2 —— ZIP に "Some files are excluded from ACD-1.8" とだけ在ると、前の文の「名指さない通知は添えられた素材に及ぶ」の類推で ZIP 全体が外れると読む足場が在った。新しい文がそれを切る。名指さない除外の通知は何も外さない。一部だけを外したい献呈者は、文言・置き場所・ファイル名・区切りの印のどれかで名指す（採掘の条件）。実際の除外は "except third_party/" のような道の名が多く、置き場所・ファイル名で名指す形に入るので、献呈者が失う意図は小さい。短い形 "material a narrower notice identifies and puts"（+2）は直後の "identifying this Dedication" と紛れる。差の冊の B の 5 の (b) は字で閉じた（ドシエ）。8.2 末文 —— 8.2 が限るのは loss or damage の責任で差止めはもともと入らないが、英米法の裁判所が "order to perform" を特定履行に限って読み、5.1 に反する約款の行使を差し止める命令が外れる余地があった。Codex の字（+5）より 1 語短い。
+逆側: (1) +12 は 206・209 の短縮を少し返す（効果を受け手へ動かす案）。(2) 10.2 の 384 語の段落がさらに長くなる。(3) "an order to perform, or restraining breach of" は "an order" が省かれた並びなので "or" の後を切って読む人がいる —— 想定問答で「差止めの命令」と答える（ドシエ）。(4) 宣言判決は名指さない —— loss or damage の責任でないので 8.2 の外と読むのは推測で、開示に 1 文（ドシエ）。同じ読みで採らない: N024（205 の決定 T215・LH-107 を逆にする）・N048・N085・N070・DIRECT-0039・0688。開示へ: N085 の残る 2 点・DIRECT-0688・DIRECT-1897（ドシエ・差の冊の B）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -128,3 +133,4 @@
 - 11〜22: 開示・想定問答・提出の材料が 2.1・5.2・8.1・9.1 などの消えた字を逐語で引く所（ドシエが grep し KNOWN-LIMITS-DELTA の E へ）、作業草案を的にする mutation のうち 206 で消える 3 件（468 の定義語 §10.5・441b の Section 5 参照・468l の 2 行の繋ぎ・機械層）。
 - 23: 開示 27 項を「行為の割れは閉じた・分野（LH-138）と 2.4 の条件の割れは残る」へ、LH-138 の隣に「行為ごとに届く・届かない行為は 2.4 の保証の外」の 1 文（ドシエ・差の冊の A）。
 - 24〜33: 開示・想定問答が 2.6・2.7・5.6・9.2 の消えた字を逐語で引く所（ドシエ・差の冊の E）、468u・468d の目印の版ごとの表（機械層）。
+- 34・35: 差の冊の B の 5 の (b) を A へ（「閉じた」）、開示へ回る 4 点（N085 の 2 点・DIRECT-0688・1897）を B に、8.2 の宣言判決の 1 文（ドシエ）。

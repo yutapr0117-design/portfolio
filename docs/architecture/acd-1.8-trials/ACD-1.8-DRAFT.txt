@@ -471,8 +471,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
             breach of a covenant in Section 3.1, 5.1, or 7.5.
 
-       Section 8.2 does not limit an order to perform a covenant or undertaking
-       in this Dedication.
+       Section 8.2 does not limit an order to perform, or restraining breach of,
+       a covenant or undertaking in this Dedication.
 
 9. CONSTRUCTION
 
@@ -541,11 +541,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        states, or, for a Contribution, the time it is submitted. Except as to a
        statement that Section 10.4 describes, a notice that adds terms to this
        Dedication, or expresses anything Section 4.4 describes, puts nothing
-       under other terms. A notice that is only a Reservation puts nothing under
-       other terms, and a copyright notice, or a statement that rights are
-       reserved, that the Dedicator placed and that names no other licence or
-       terms puts nothing under other terms. In Section 10.2, a notice placed
-       with a Dedicator's authority is placed by that Dedicator. Section 10.1
+       under other terms. A narrower notice excludes only material it
+       identifies. A notice that is only a Reservation puts nothing under other
+       terms, and a copyright notice, or a statement that rights are reserved,
+       that the Dedicator placed and that names no other licence or terms puts
+       nothing under other terms. In Section 10.2, a notice placed with a
+       Dedicator's authority is placed by that Dedicator. Section 10.1
        identifiers match regardless of case.
 
   10.3 Anyone holding or potentially holding rights of their own in material may
