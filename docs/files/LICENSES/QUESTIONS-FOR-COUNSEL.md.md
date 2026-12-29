@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.jurisdictions.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---
 
@@ -13,7 +13,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 各問に、条文・その条が狙うこと・我々の読み・その読みを疑う理由・答えが何を変えるかを置き、
 1 問だけ読んでも答えられる形にしてある。
 
-**各問の法の材料（判例・法令の段）は 2026-11-30 から `QUESTIONS-FOR-COUNSEL-LAW.md` の「Question N: the law side」に在り**、本体は問いと行き先を持つ（本体が advisory 900 行の際に来たため分けた）。
+**各問の法の材料（判例・法令の段）は 2026-11-30 から `QUESTIONS-FOR-COUNSEL-LAW.md` の「Question N: the law side」に在り**、本体は問いと行き先を持つ（本体が advisory 900 行の際に来たため分けた）。本体には、部分回答を全面的な法的レビューと誤表示しないための、版・範囲・担当者・結論を記録する review intake schema も置く。
 
 ## Why
 
@@ -63,7 +63,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1) / LICENSES/ACD-1.0.
 本文の変更はその版の門と `REVISION-PROTOCOL.md` が許す手順に従う。`README.md` が示す現行の
 1.5 草案も `ACD-1.5-GATE.md` で固定中であり、草案という名前は変更の許可ではない。質問の対象版を変えるときは、
 「Which text」、条番号と引用、問いの前提をその版の本文に当て直す。
-回答が届いたら、その問いの節に回答の所在を足し、該当する errata / register を更新する。
+回答が届いたら、その問いの節に回答の所在を足し、review intake の範囲・版・担当者を直接確認してから、該当する errata / register を更新する。
 
 ## Audience-specific notes
 
