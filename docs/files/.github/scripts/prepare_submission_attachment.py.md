@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_submission_attachment.py
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET / Canonical text) / LICENSES/FROZEN.md (FREEZE-DATA) / LICENSES/SUBMISSION-MATERIALS.md
 ---
 
@@ -27,6 +27,7 @@ python3 .github/scripts/prepare_submission_attachment.py --self-test
 
 ## Constraints
 
+- `declared_target` は提出日の添付検査と Check 472p でも使う。独立した1行の `SUBMISSION-TARGET` を1件だけ求め、文中の例や未完の追記を含む二重宣言では生成しない。入力の改行を含む添付本文の bytes には触れない。
 - --check は保存しない。保存時は既存ファイル・symlink を上書きしない。一時ファイルの書込みが完了し、入力が途中で変わっていないことを確認してから、同じディレクトリ内で no-replace の link を作る。
 - バイト列を正規化しない。元の全文 hash とヘッダを除いた添付 hash は別の値である。
 - 添付の準備は送信可否の判断ではない。submission_gate と SUBMISSION-MATERIALS の提出日手順は別に満たす。メールの文面・送信・正式な読みの実行・状態更新は行わない。
