@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -48,9 +48,16 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 | Texts | Number | What is missing |
 |---|---|---|
 | No condition on the licensee: 0BSD, MIT-0, the Unlicense | 3 | item 1: none of them uses the word *patent* |
-| A patent grant that can reach past the work: BlueOak-1.0.0, EUPL-1.1 and 1.2, CERN-OHL-P, S and W-2.0, UPL-1.0 | 7 | item 2: each carries a condition. Item 3: all but UPL-1.0 also say when the permission ends |
-| The other texts SPDX marks | 131 | items 1 and 2: each carries a condition, and any express patent grant stays with the work or the contribution |
+| A patent grant that names something beyond the work: CERN-OHL-P, S and W-2.0 (*Products*), UPL-1.0 (*Larger Works*) | 4 | item 2: each carries a condition. Item 3: all but UPL-1.0 also say when the permission ends. (Item 1: none of them names models, and UPL-1.0 reaches only what `lrgrwrks.txt` lists) |
+| A patent grant tied to the work, but not limited to the claims that the licensor's own contribution infringes: BlueOak-1.0.0, EUPL-1.1 and 1.2 | 3 | items 2 and 3: each carries a condition, and each says when the permission ends. (Item 1: how near each comes is set out below the table) |
+| The other texts SPDX marks | 131 | items 1 and 2: each carries a condition, and any express patent grant stays with the work, the contribution or, in some, works derived from it (below) |
 | Only on OSI's page | 8 | item 2: each carries a condition |
+
+**How near the three in the third row come to item 1.** BlueOak licenses *"everything with this software"*. That covers training on the software; whether it follows a model that is used apart from the software, the text does not say (part 2 below). EUPL's patent sentence stops at what is needed to use the rights granted *"on the Work"*. But EUPL-1.2 defines the Work as [the *Original Work* or its *Derivative Works*](https://opensource.org/license/eupl-1-2), and leaves how far that goes to the copyright law of the country that its Article 15 names. **So where that law treats a trained model as a derivative work, the EUPL patent licence can follow into the model, and it can then reach further than §8.4**: it has no limit like *"results, in whole or in part, from the content of the Work"*, so it could also cover a claim on the model's structure. We accept that reading as possible. What EUPL would still lack is items 2 and 3. Its Article 5 would then generally require a distributed model to be licensed under EUPL or a compatible licence, with its source, and its Article 12 ends the rights automatically on a breach.
+
+**The same question reaches the row of 131.** AFL-3.0 and OSL-3.0, for example, license patents to make, use and sell the *Original Work* and *Derivative Works* (their section 2), though only for claims embodied in the original as the licensor furnished it. Each of the 131 carries a condition, so the result does not depend on how that question is answered.
+
+*(Corrected 2026-12-29: this table put all seven in one row, as grants that "can reach past the work". That did not match the count of four and three in `ACD-1.0.submission.md` §B.0 and `REVIEWERS.md`, and the point about derivative works was missing.)*
 
 The sorting is in `ACD-1.0.gap-measurements.md` §1.97 and §1.133, and the text-by-text table is in [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md). It is a reading by AI models, not by a lawyer, and five of the last eight were read through a tool that returns a page's text, not as files. A different reading of one grant clause could change the result.
 
