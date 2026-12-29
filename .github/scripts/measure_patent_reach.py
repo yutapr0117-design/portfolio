@@ -17,7 +17,7 @@
   - 法的な効果。OSI の判断。
 
 使い方:
-    python3 .github/scripts/generate_gap_census.py --fetch   # SPDX の原文を取得 (ネットワーク要・一度だけ)
+    python3 .github/scripts/generate_gap_census.py --fetch-recorded  # 表の記録から取得。最新の調査は別のキャッシュで --fetch
     python3 .github/scripts/generate_gap_census.py --check   # census が取得した原文から再現するか
     python3 .github/scripts/measure_patent_reach.py          # 本道具
     python3 .github/scripts/measure_patent_reach.py --express # 明示の特許許諾を持つ全本の条件の文
@@ -187,7 +187,7 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
 # 終了コードは 0 = 主張を再現した / 1 = 反例が出た / 2 = 全数が揃わず結論を出していない。
 def main() -> int:
     if not (CACHE / "_meta.json").exists():
-        print(f"SPDX sources not found in {CACHE}. Run first: python3 .github/scripts/generate_gap_census.py --fetch")
+        print(f"SPDX sources not found in {CACHE}. Run first: python3 .github/scripts/generate_gap_census.py --fetch-recorded")
         return 2
     try:
         meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"))
