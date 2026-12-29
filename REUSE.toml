@@ -60,3 +60,14 @@ path = "LICENSES/rounds/**"
 precedence = "override"
 SPDX-FileCopyrightText = "The respective authors of each preserved message"
 SPDX-License-Identifier = "NOASSERTION"
+
+# Not everything in that directory is received. The owner's own messages (the naming rule in
+# LICENSES/rounds/README.md ends them in "-sent.txt"), the README and the inventories were written
+# here, so the applied version covers them, as `LICENSE` says. A received file keeps NOASSERTION as
+# a whole, although the short header this repository placed above its text is covered too: these
+# annotations work per file. Added 2026-12-29; until then the line above covered these files as well.
+[[annotations]]
+path = ["LICENSES/rounds/*-sent.txt", "LICENSES/rounds/README.md", "LICENSES/rounds/INVENTORY-*.md"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Yuta Yokoi (横井雄太) — authorship recorded as a historical fact; all Covered Rights are surrendered by ACD-1.6 Section 2.1"
+SPDX-License-Identifier = "LicenseRef-ACD-1.6"
