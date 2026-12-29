@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.review-responses-clauses.md (条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 ## What
 
-ACD-1.0 のレビューで、テキストの**外側**に向けられる指摘への想定問答（12 問）。「誰が書いたのか」「誰が維持するのか」「そもそも何のためか」を扱う。
+ACD-1.0 のレビューで、テキストの**外側**に向けられる指摘への想定問答（12 問）と Q12 の succession scenario matrix。既存の Work の利用権と、Steward による将来版発行の役割を分けて再現できるようにする。
 
 Q34 の検出可能性では、SPDX License List への登録と各スキャナの独自収録を区別する。SPDX 未登録から全ツールの規則不在を導かず、ツール・規則の版と対象本文を固定した実測を求める。固定本文であることは全文認識の成功を証明しない（2026-11-30 訂正、FAQ A11 と同じ根拠）。
 
