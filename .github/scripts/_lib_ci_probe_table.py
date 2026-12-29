@@ -194,7 +194,7 @@ def tools489(draft_version: str) -> tuple:
         (["pdf_text.py", "--stream-self-test"], r"stream-self-test: [1-9]\d* passed"),
         (["_lib_entry_wait.py", "--self-test"], r"entry-wait self-test: 18 passed / 18"),
         (["record_read.py", "--self-test-population"], r"population self-test: 5/5 passed"),
-        (["record_read.py", "--self-test-dates"], r"date self-test: 13/13 passed"),
+        (["record_read.py", "--self-test-dates"], r"date self-test: 19/19 passed"),
         (["_selftest_record_read_entry.py"], r"record entry self-test: [1-9]\d* / [1-9]\d* passed"),
         (["_lib_quote_context.py", "--self-test"], r"quote context self-test: 12 / 12 passed"),
         (["checks_license_register_structure.py", "--self-test-objection-progress"], r"objection-progress self-test: [1-9]\d* passed"),
