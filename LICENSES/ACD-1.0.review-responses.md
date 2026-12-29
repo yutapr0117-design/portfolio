@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -259,14 +259,30 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > the Dedicator bears the cost: the licences in Sections 4 and 8 do not depend on Sections 13 and 14.
 >
 > **"You can't have it both ways."** Pamela Chestek
-> [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L25-L27)
+> [wrote that in 2025](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L26-L27)
 > about a text that released all rights and yet kept terms on false claims of authorship, unlawful use
 > and liability, and ended its permission when a recipient brought or threatened a patent suit. They
-> read all four as rights retained. ACD-1.4 has no such termination: it places no condition on a
-> recipient in respect of the Work (Section 10.1), and no permission terminates under it (Section
-> 10.4). It does stop short in places, and says where: names and trademarks (Section 11.1), false
-> statements of authorship or endorsement (Sections 11.3 and 12.5), and patent claims outside Section
-> 8. It also disclaims warranty and limits liability (Sections 13 and 14). Whether that answers them is for them to say.
+> read all four as rights retained, [*"contrary to the statement that"*](rounds/2025-10-license-discuss-puwl-chestek-chatgpt-statement-observed.txt#L53)
+> the author releases all rights. ACD-1.4 invites the same test, because the notice that Section 16.1
+> suggests says "No rights in this work are reserved". Two of the four are here in some form: false
+> claims, and a disclaimer of warranty with a limit of liability (Sections 13 and 14). Two are not. The
+> text says nothing about unlawful use, and no permission terminates under it (Section 10.4), because
+> it places no condition on a recipient in respect of the Work, other than as a Dedicator (Section 10.1).
+>
+> This is what we find the text keeping back, or not giving. There may be more:
+>
+> - **Kept by the Dedicator, in respect of the Work.** Patent claims that Section 8 does not reach; the claim against a false statement that the Dedicator wrote, endorsed, approved or sponsored a work, or is associated with it (Sections 5.1 and 11.3, and Section 12.5, which says that this interest "survives"); and a payment You agreed to make for a copy, or for a service that is not permission to use the Work (Section 5.1).
+> - **Kept by the Dedicator, in something else.** Trademarks and names (Section 11.1); and, by the last paragraph of Section 5.2, its other material, with the terms and measures on that material and on a service through which it runs the Work for others without providing a copy. A copy of the Work inside that material stays the Work, and Section 5 still protects what may be done with that copy.
+> - **Not licensed, but promised against.** The Dedicator's own rights of privacy, publicity and personality (Section 11.4 grants none; Section 5.2(d) promises not to assert them over a permitted use, false statements excepted). Moral Rights are waived where the law permits, with a promise and a consent beside the waiver (Sections 12.1 and 12.2).
+> - **Not given.** Permission under data protection law, and anything under the rights of other people (Sections 2.7 and 11.4).
+> - **About the document, not the Work.** The name and the identifier of the text itself, for modified versions of it and, on two conditions, for translations and re-encodings (Sections 16.4 and 10.5).
+>
+> So on the first group the answer to them is yes, something is kept, and "nothing is reserved" would be
+> the wrong thing to say about the whole text. The notice itself names trademarks, names, privacy,
+> publicity, personality and data protection as not granted; it does not name the limits of the patent
+> licence or Section 12.5. As we read it, none of these is a condition on using the Work: a person who makes a false
+> claim of authorship can be answered for the claim, and keeps every permission (Sections 10.4 and 11.3).
+> Whether that answers them is for them to say.
 >
 > If the Committee would rather read only the licence, the text allows it. Section 2.4 makes Sections 3
 > to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
@@ -279,6 +295,8 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 **なぜこう答えるか**: この問いに負けると、ほかの答えは読まれない。答えは「両方であり、許諾は許諾の語で書いてある」の 1 つに絞り、OSI が自分で書いた 2 つの文（2020 年の委員会の推薦と、いまの FAQ）を先に出す。「dedication は各国法で効かないことがある」は**正しい指摘**なので否定しない。独立して書くことと、法域で有効な許諾が成立することは別で、§4 だけを評価するという読みも、その効力を先に保証しない。
 
 **2026-12-25 訂正（この答えの英文）**: 旧文は (1) *"ACD-1.0 states three independent routes"* と始まり、出す版 1.4 の語を 1 か所の括弧にだけ置いていた。(2) OSI 自身がこの問いに書いた文を 1 つも挙げていなかった —— 委員会の推薦の *taken alone* と Chestek 氏の問いは、ほかの冊（[`submission-reference.md`](ACD-1.0.submission-reference.md) §1・反論の地図 O10・O37）に在って、最初に開かれるこの答えに無かった。FAQ の *must still be in copyright* は写しにだけ在り、どの冊も引いていなかった（反論の地図 O36 は同じ FAQ の別の文を引く）。(3) *"I would accept it"* は、AI が書いた steward の約束だった（議題 30）。本文がその読みを許すという事実の文へ替えた。
+
+**2026-12-29 訂正（「両取りはできない」への段・issue 21948）**: 旧文は、本文が止まる所として 11.1・11.3 と 12.5・第 8 条の外の特許の 3 つを挙げ、「どこで止まるかを本文が述べる」と書いていた。1.4 は §11.4（プライバシー・パブリシティ・人格・データ保護と、他人の権利）、§5.1 の支払いの除外、§5.2 の末の段（献呈者のほかの素材と、写しを渡さない役務）でも止まる。手放すと言いながら残している、というのが Chestek 氏の指摘なので、数え落としはいちばん悪い形で効く。見つけた物を 5 つの組に分けて並べ、残す物が在ると先に認めた。OSD 1 と 3 の *"any terms You choose"* にも、§4.5 の最後の文の限りを足した。**逆側**: (1) 並べると、残す物が多く見える。(2) §16.1 の通知の文と第 1 の組の食い違いを自分から言うことになる（通知は特許の枠と §12.5 を名指さない）。(3) 「嘘の著作者表示をしても許しは残る」は §10.4 と §11.3 からの我々の読みで、法律家は見ていない。
 
 **逆側**:
 
@@ -315,7 +333,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > condition to it. Section 4.5 states the consequence for redistribution: You may
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
+> requires those terms to reproduce this text. One limit concerns a
+> distributor who is also a Dedicator: the last sentence of Section 4.5 does not let that person impose
+> what Section 5 forbids on the material they dedicated. Section 5.3 carries those covenants to the
+> persons Section 2.8 names, such as a successor or an assignee, to the fullest extent the law permits. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
@@ -348,7 +369,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
-> be distributed under any terms the distributor chooses (§4.5). In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
+> be distributed under any terms the distributor chooses (§4.5), with the limit on a Dedicator's own material stated under item 1. In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
 > is imposed (Section 10.2). This criterion permits, but does not require, such
