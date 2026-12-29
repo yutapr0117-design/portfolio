@@ -270,7 +270,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > and the submitter withdrew it ([`against-2.md`](ACD-1.0.against-2.md) #276). Those replies were not about ACD,
 > but they reach any text whose case is a combination, this one included. What can be said for one
 > text is a precedent: BSD-2-Clause-Patent, a known licence plus a patent grant, was approved as a
-> licence of its own in 2017. We found nobody who asked, in that review, for an added permission instead.
+> licence of its own in 2017. In the messages of that review that we hold (three files in `rounds/`), nobody asked for an added permission instead.
 >
 > ### Differences an amendment closes
 >
@@ -365,7 +365,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > combination stated first is still open, and beside it three structural differences remain: **no
 > presumption that a right exists; no condition on a recipient's permission to use the Work; and
 > Computational Use defined once for the clauses that use it.** If 0BSD or MIT-0 adds them, the
-> combination closes, the second of the three is shared, and what is left is no ground on which
+> combination closes, the second of the three was already shared with them (above), and what is left is no ground on which
 > we would ask for a new licence. No such amendment had been announced when §1.3 was last checked
 > (2026-12-24). Whether any difference remains after a broader revision depends on the published
 > text, which has to be read when it exists. The absence of recipient conditions does not erase the Dedicator's covenants
@@ -440,7 +440,7 @@ rule of thumb であって規則でもない。**
 >
 > | The 2012 objection to CC0 | ACD-1.4 |
 > |---|---|
-> | The patent carve-out **weakens estoppel defences**. Bruce Perens (2012-02-17): permission to act carries, by implication, the rights needed to act, including [*"those patent claims that are implemented in the version of the software you licensed"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L413-L419); but a patent disclaimer beside an abandonment of copyright does [*"not add up to equitable estoppel regarding patents"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L318-L320) | **Inside what Section 8 reaches, the recipient does not need an implied defence.** §8.1 and §8.4 grant a licence in words, and §8.6 adds a promise not to assert the same claims. **Outside it, a smaller form of the same problem remains.** §11.4 says of the Dedication *"It reaches nothing else"* (saving the promises in Section 5), and the general promise in §5.1 excepts claims *"for patent infringement (Section 8)"*. A recipient who argues there for an implied licence has both sentences against them, although §4 is a licence on its own footing (§4.4), which is what Perens found missing in CC0 |
+> | The patent carve-out **weakens estoppel defences**. Bruce Perens (2012-02-17): permission to act carries, by implication, the rights needed to act, including [*"those patent claims that are implemented in the version of the software you licensed"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L413-L419); but a patent disclaimer beside an abandonment of copyright does [*"not add up to equitable estoppel regarding patents"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L318-L320) | **Inside what Section 8 reaches, the recipient does not need an implied defence.** §8.1 and §8.4 grant a licence in words, and §8.6 adds a promise not to assert the same claims. **Outside it, a smaller form of the same problem remains.** §11.4 says of the Dedication *"It reaches nothing else"* (saving the promises in Section 5), and the general promise in §5.1 excepts claims *"for patent infringement (Section 8)"*. A recipient who argues there for an implied licence has three sentences against them (§1.5 also says *"Covered Rights exclude patent rights, which Section 8 addresses"*), although §4 is a licence on its own footing (§4.4), which is what Perens found missing in CC0 |
 > | The carve-out **puts users on notice**. Richard Fontana (2012-02-18) read clause 4(a) as saying that the recipient [*"is on notice that he or she or it has no defense based on CC0 itself to a subsequent patent infringement claim"*](rounds/2012-02-license-review-cc0-submission-patent-statements-observed.txt#L172-L173) | **For a claim that §8.1 or §8.4 reaches, the recipient has a defence based on ACD-1.4 itself.** For any other claim of the Dedicator, the text does give notice that it is not covered. Two examples: a claim infringed only by a feature that the recipient added, and a claim on a training method that the recipient chose and the Work does not teach. §8.3 (*"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach"*) is limited to the acts and claims those two Sections cover |
 > | Fixing it would require a new version CC could not then produce | Not applicable: a patent licence has been in the text since ACD-1.0 |
 >
@@ -460,7 +460,8 @@ rule of thumb であって規則でもない。**
 > withhold are [*"more dangerous, as you cannot construe against what it's clearly spelt out"*](rounds/2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt#L115-L119).
 > Piana meant CC0 and MXM, which grant no patent licence. But for a claim outside Section 8, a recipient of
 > ACD-1.4 may have less room to argue than a recipient of MIT or 0BSD, which are silent. ACD-1.6 and the 1.7
-> draft narrow this: their Section 6.1 leaves in place a licence that the law implies *"from the
+> draft change this both ways: their Section 6.1 says it *"gives no patent licence by implication beyond
+> what its words give"*, and then that it *"excludes no licence that the law implies from the
 > Dedicator's own supply of the Work or anything else"*. ACD-1.4 has no such sentence and is frozen. This
 > is our reading; no lawyer has checked it.
 >
