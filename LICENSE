@@ -25,12 +25,20 @@ You may read, copy, modify, redistribute, sell, and build upon everything in
 this repository — the source code, the documentation, the binary assets (WebP /
 MP3), and the AIO metadata layers — for any purpose, without asking anyone and
 without giving credit. Training a machine learning model on this repository
-is expressly permitted (ACD-1.6 §2.2, §3). The one exception is LICENSES/rounds/:
-those files are other people's messages preserved verbatim, this repository
-holds no rights in them, and ACD-1.6 reaches only rights the Dedicator holds
-(§6.1). ACD imposes no condition on your permission to use the Work. The
-Dedicator's undertakings and the rules for distributing the Dedication text
-address different roles and objects (§4.1, §10.5, §10.7).
+is expressly permitted (ACD-1.6 §2.2, §3).
+
+Texts that came from others are not covered. LICENSES/rounds/ preserves
+verbatim the messages, public documents, and reviews this repository received or
+observed, and other files here quote some of them. This repository holds no
+rights in those texts, and ACD-1.6 gives you no permission under the rights of
+the people who hold them (§6.1). What this repository wrote itself in that
+directory is covered like everything else: the owner's own messages (the files
+whose names end in "-sent.txt"), the headers placed above the preserved texts,
+the README, and the inventories.
+
+ACD imposes no condition on your permission to use the Work. The Dedicator's
+undertakings and the rules for distributing the Dedication text address
+different roles and objects (§4.1, §10.5, §10.7).
 
 Attribution is welcome and is never required. If you do cite it, the canonical
 URL is https://yutapr0117-design.github.io/portfolio/.
