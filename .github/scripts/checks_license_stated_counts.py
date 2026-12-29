@@ -248,7 +248,7 @@ def run(ctx):
         tbl = len([ln for ln in ct[h1:h2].splitlines()
                    if re.match(r"^> \|", ln) and not re.match(r"^> \|\s*(Difference|-)", ln)])
         opn = len(re.findall(r"^> \*\*\d+\. ", ct[h2:end], re.M))
-        for pat, want, what in ((r"\*\*(\w+) of ACD-1\.0's \w+ distinguishing features", tbl, "閉じる差の数"),
+        for pat, want, what in ((r"\*\*(\w+) of ACD-1\.\d+'s \w+ distinguishing features", tbl, "閉じる差の数"),
                                 (r"narrows to the remaining (\w+)", opn, "残る差の数"),
                                 (r"those (\w+) carry the argument", opn, "残る差の数")):
             mm = re.search(pat, ct)

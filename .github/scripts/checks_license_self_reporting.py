@@ -502,7 +502,7 @@ def _run(ctx):
         _cmp460 = _L460 / "ACD-1.0.comparison.md"
         if _cmp460.exists():
             _ct = _cmp460.read_text(encoding="utf-8")
-            _m_j = re.search(r"\*\*Four of ACD-1\.0's (\w+) distinguishing features", _ct)
+            _m_j = re.search(r"\*\*Four of ACD-1\.\d+'s (\w+) distinguishing features", _ct)
             _h1 = _ct.find("### Differences an amendment closes")
             _h2 = _ct.find("### Differences a limited AI amendment may leave open")
             if not _m_j or _h1 < 0 or _h2 < 0:
