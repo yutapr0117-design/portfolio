@@ -281,8 +281,18 @@ sui generis データベース権。著作権とは別の権利なので、明�
 
 *Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
 
-**For running, copying or selling the Work by itself, no, as we read Section 8.1, and that includes infringement by an
-equivalent. ACD-1.4 leaves one case open: a claim that is infringed only when the Work is combined with something else.**
+**For a patent claim that the Dedicator owns, or may license without breaking an agreement or paying someone (§8.5), no, as we
+read Section 8.1, when You run, copy or sell the Work by itself; that includes infringement by an equivalent. The answer is not "no" for every claim.**
+
+We know of four places where it stops. Only the first needs something besides the Work; the other three can meet someone who runs the Work exactly as published.
+
+1. *Combinations.* A claim that is infringed only when the Work is combined with something else is left open (the fourth row below).
+2. *A Dedicator who is an exclusive licensee*, and could license others only by paying the patent's owner or breaking a promise to the owner.
+   That claim is not licensed (§8.5), and the promise in §8.6 stops where the licence does. Such a Dedicator could still sue.
+3. *An application sold before the patent was granted.* The Dedicator never owns that patent, so the buyer could sue (errata E106).
+4. *A company that absorbs the Dedicator.* ACD-1.4 does not say whether the patents it held before are licensed (errata E112).
+
+*(Corrected 2026-12-29. This answer said that ACD-1.4 "leaves one case open", which the next part of this page contradicted.)*
 
 The question was put to another licence, MGB 1.0, in 2025. Its drafter wanted to hold back claims that the code
 infringes only by an equivalent. McCoy Smith, who chairs the License Committee now, wrote on 2025-02-10 that to reserve such rights against
@@ -301,7 +311,7 @@ potential claim for [*"infringement under any infringement theory"*](rounds/2025
 | The claim belongs to someone else, or the Dedicator may not license it without breaking an agreement or paying | **Not licensed**, if the Dedicator does not own it (§2.7, §8.5). You may have no way to see this from the Work | Not licensed; clause 2.5(b) adds a promise about some claims that the Dedicator may enforce. For a claim that the Dedicator owns but may not freely license, ACD-1.4 grants the licence and the draft gives only the promise in clause 2.5(b) |
 
 **What counts against this answer.** ACD-1.4 is frozen without the words "on any theory", which every later text has. A reviewer
-who holds to Chestek's sentence may say that the third and fourth rows fail it. **What counts for it.** On 2025-02-14, six days before
+who holds to Chestek's sentence may say that the third and fourth rows fail it, and places 2 to 4 above as well. **What counts for it.** On 2025-02-14, six days before
 the message quoted above, Chestek wrote that OSI will accept a grant limited to the claims that a contribution necessarily infringes,
 [*"(alone or in combination with the preexisting software)"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90).
 That accepts a limit on combinations, though not one in ACD's words. MGB's drafter had also said that the gap was
