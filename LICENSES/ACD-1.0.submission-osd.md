@@ -313,7 +313,7 @@ which rights are covered, not the terms. A contributor's statement under §2.6 i
   Dedication with a piece taken out, which is the variation this standard asks about. For the first: §2.6 goes on
   to treat *"that material"*, where a person states otherwise, as something the Dedication does not cover, with no middle case. For the second: §16.2 says that the terms
   *"apply in full"*, and §15.1 prefers the reading that grants more, but both speak of the Dedication and not of what the sender said. The narrower-notice sentence in §16.2
-  does not settle it either: it is about a notice that *"assigns"* material *"to other terms"*. We think the first reading is the best one, and the words do not say so. Apache-2.0 §5 has the same opening (*"Unless You explicitly state otherwise"*) and does not say either. This is not yet a row of our errata, and the count in 3b-iii leaves it out.
+  does not settle it either: it is about a notice that *"assigns"* material *"to other terms"*. We think the first reading is the best one, and the words do not say so. Apache-2.0 §5 has the same opening (*"Unless You explicitly state otherwise"*) and does not say either. It is row E116 of our errata ([`ACD-1.0.errata-2.md`](ACD-1.0.errata-2.md)); ACD-1.6 (Section 10.4) closes it on the first reading, saying that a statement withholding any part withholds all of it for that person.
 - Chestek's sentence can be read more widely than the space in that text: any licence can be handed over with
   a line written beside it. Read that way MIT fails too, and we know of nobody who has said so; but that
   is our inference, not something the Committee has written.
@@ -333,12 +333,12 @@ withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer abo
 asks for changes is a text that is [*"ambiguous, and while it might comply with the"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L32)
 [*"OSD, it also might not, and so we can't approve it"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L33).
 In February 2026 the Board rejected Project Tick GPL because [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
-Our own [errata](ACD-1.0.errata-2.md) record fifteen places where the frozen words of ACD-1.4 leave a
+Our own [errata](ACD-1.0.errata-2.md) record sixteen places where the frozen words of ACD-1.4 leave a
 point open or can be read two ways. We checked later drafts this way before, but not the version prepared for submission.
 
-**What we found.** One of the fifteen would fail a criterion if its second reading were right: E89, on OSD 7.
+**What we found.** One of the sixteen would fail a criterion if its second reading were right: E89, on OSD 7.
 We think that reading is wrong, and the reason is in the words of other clauses, but a reviewer has called
-a similar phrase in another licence not acceptable. On the other fourteen, neither reading takes away a freedom that the
+a similar phrase in another licence not acceptable. On the other fifteen, neither reading takes away a freedom that the
 criteria ask for.
 
 | Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
@@ -349,6 +349,7 @@ criteria ask for.
 | **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
 | **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No. The Dedicator's promise in §5.1 not to call a permitted use of the Work wrongful is left. A later buyer of the design alone may not be bound by it; that matters for icons and product drawings, and hardly for source code |
 | **E114** §1.9 with §2.6 | A patch that a machine wrote, with no human author, is not a *"work of authorship"*, so submitting it applies nothing and the submitter's own patent licence (§§8.1 and 8.4) is not given | OSD 7 | No, for the same reason as E95. The gap is the same for every recipient. ACD-1.4 names machine authorship in its preamble, so a reader may expect more of it |
+| **E116** §2.6 | A contributor who holds back only the patent licence gives nothing at all from that contribution (first reading), or gives everything (second) | OSD 7 | No. Either way the same rule holds for every recipient, and what a contributor never gave is not a freedom the criteria ask a licence to supply. ACD-1.6 (Section 10.4) takes the first reading |
 | **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
 | **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
 | **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
