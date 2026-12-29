@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.4.spdx.xml / docs/architecture/acd-license-rationale.md
 ---
 
@@ -26,6 +26,8 @@ AI が書いた手紙を外した議題 3b（2026-11-23）の後も残ってい�
 冒頭と §D の第 1 項は、`LICENSES/READY-TO-SUBMIT.md` が記録する判断の対象・日付と、現在の提出対象の
 `submission_gate.py <版>` を分けて確認させる。ファイルの存在や通常の CI 成功だけで送信可能とはしない。
 投稿・規程について機械が確かめない条件は `SUBMISSION-MATERIALS.md` §0 へつなぐ。
+
+§D 第2項の `check_deployed_freshness.py --submission-text` は、§A、§A.0、§B.0、§C の4か所が同じ提出版の URL を示すことと、配信された全文が凍結したファイルと一致することを調べる。公開全文には説明のヘッダーがある。添付用の値はヘッダーを除くので §A の値で別に確認する。
 
 提案タグは OSI が利用可能にしたリストに照らす欄で、新規 / legacy の提出区分や proliferation の分類とは別である。
 「採用 1 件だからタグを提案する立場にない」という旧説明には原典の要件が無い。None proposed は維持し、タグ一覧の現況を提出日に再確認する。
