@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -459,8 +459,29 @@ Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.
 
 - the Committee says that OSI does not review a dedication in this form, because no rewording would then help;
 - it is shown, and cannot be answered, that §4 does not work as a grant in its own right, because where a
-  surrender has no effect only the covenant in §5 would be left;
+  surrender has no effect, copying, changing and distributing the Work in general would then rest on no express
+  general licence of copyright (what would be left is set out below);
 - the Committee says that a licence nobody uses yet is outside its review. The course is then to come back with use to show.
+
+**If §4 fell in some country, what would be left there in ACD-1.4?** More than one promise, and less than an express licence
+for every use. §4 is first to be reformed as little as necessary (§15.2). If that cannot be done:
+
+- *For use in general:* the surrender where it works (§3.1); a waiver where the law does not let a Covered Right
+  be surrendered but lets it be waived (§3.3), and nothing from §3 where it allows neither; and the promise not to
+  assert (§5.1), which binds later holders of the rights as far as the law permits (§§2.8, 5.3).
+- *For particular uses:* the permissions for Computational Use (§6.1) and for extracting and re-utilising the
+  contents (§7.2), and the patent licences (§§8.1, 8.4) with their own promise (§8.6). §2.4 gives every grant,
+  permission, consent and covenant its own footing. Read widely, as §15.1 asks, §§6.1 and 7.2 may cover much
+  copying and distribution. We do not rely on that: the heading of §7 speaks of database rights only.
+- *It depends on why §4 fell.* A reason found only in §4 does not touch the others. A reason in words that §8.1 shares with
+  §4.1 (for example *"irrevocable, perpetual"*) reaches the patent licences too. A reason that goes to what this
+  instrument is, for example that a notice addressed to everyone cannot grant a licence, reaches every
+  permission above, and might reach the promises.
+
+The ground for withdrawal stays as it was. Where neither a surrender nor a waiver has effect, use in general would rest on a
+promise, and we do not claim that a promise alone answers the Open Source Definition. *(Until 2026-12-29 this section said
+that "only the covenant in §5 would be left", which left out the rest of this list. This is a reading of the text by an AI. No
+lawyer has looked at the question, and we know of no court that has.)*
 
 Those are the submitter's advance policies, not a list of OSI eligibility requirements.
 The source and procedural status of an objection matter: distinguish an individual's comment,
@@ -495,7 +516,7 @@ Explanations alone, however good, would put ACD in the same column.
 |---|---|---|
 | A shorter text | 5,879 words, 80 clauses | **Change.** Every later text is shorter: 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
 | No separate section on database rights | §7 | **Change.** Already gone from 1.5 on; the right stays in the definition of Covered Rights |
-| A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost: a Dedicator could then put a copy behind a gate |
+| A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost. A Dedicator may already charge for providing a copy or for a service, though not for permission to use the Work. With a narrower ban it could also ask for something else before giving a copy, such as registration or agreement to terms on using the Work |
 | No default that a contribution is dedicated | §2.6 | **Can change**, at a cost: each project would have to collect a statement from each contributor |
 | Less protection for the name | §16.4 | **Can change** back to the shorter form of 1.0, which reopens three recorded errata (E76, E77, E80) |
 | No patent licence for models and outputs | §8.4 | **No change.** It is the main part of the difference claimed in §B.0 item 4. Without it, as we read E.2, there would be no reason left to keep the submission |
