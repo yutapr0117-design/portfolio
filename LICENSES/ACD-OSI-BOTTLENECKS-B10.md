@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -90,6 +90,11 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 | H1-d: Apache-2.0 / BSD-2-Clause-Patent で足りる | Apache: *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work"* / BSD-2-Clause-Patent: *"necessarily infringed by: (a) their Contribution …"*・*"The patent license shall not apply to any other combinations which include the Contribution."* | 請求項は Contribution（と Work との組み合わせ）に限られる。学習で得たモデルは Contribution でも Work でもない。**逆側**（PR 5722・2026-11-30）: Work 自体がモデルである場合はこの反証が届かない（問 2(h)）。モデルという種類だけでは Work・Contribution 又は対象ソフトウェアの外とは言えず、何を提供・寄与したか、どの組合せか、許諾できるどの請求項が必然的に侵害されるかを [Apache §§1・3](https://www.apache.org/licenses/LICENSE-2.0) と [BSD-2-Clause-Patent 本文](https://opensource.org/license/bsd-2-clause-patent) に当てて確かめる | **反証できた**（学習で得たモデルの一般の場面。Work 自体がモデルの場合は届かない） |
 | H1-e: 0BSD / MIT / MIT-0 / Unlicense で足りる（黙示の許諾）| 特許の語を持たない（census） | 黙示の許諾（estoppel）は、リスト上でも論じられるが（#236 / #238）、**及ぶとしてもそのソフトウェアの使用**についてで、そこから生じたモデルの使用・販売にまで及ぶという読みの根拠は条文に無い | **反証できた**（黙示の許諾の範囲は裁判所が決める）|
 | H1-f: 承認済みライセンス + 別の特許の誓約で足りる | —（ライセンスではない）| 経路は在る（Landley 氏 #276 (e)・`comparison.md` §5.5）。**承認済み本文だけの比較とは分けるが、代替案からは排除しない。** 両文書を同梱でき、下流受領者が依拠できるかは誓約の受益者・範囲・終了・承継の条文による。別文書というだけで下流に効かないとは言えない | **効果は具体的な誓約次第。別文書だから実現不能という反証にはならない**|
+
+**H1-d の「Work 自体がモデル」の場合にも、売る物を分ける。** [英語の比較 §2](ACD-1.0.submission-reference.md) の仮定では、教師モデル S は提供者の唯一の寄与で、S だけで必然的に請求項 P を侵害する。提供者は P を持ち、許諾でき、受領者は条件を守る。S と、S から蒸留した別のモデル M のどちらを売っても、許諾がなければ同じ P を侵害するとする。
+
+- [BSD-2-Clause-Patent](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L100-L113) で S を売れる。M が S の一部も含まず、S とは別のソフトウェアで、寄与としても戻されていない場合、P が許諾対象の請求項に入ることだけから M の販売まで許されたとは言えない。特許権者が M 自体も同じ条件で提供したなら、M について判定し直す。
+- [ACD-1.4](ACD-1.4.txt#L388-L425) で S を Work とし、提供時の中身が侵害の原因なら S の販売に §8.1 が及ぶ。独立の成果 M の販売には、侵害する特徴が一部でも S の中身に由来すれば §8.4 が及ぶ。S が教えるか体現する特徴も含む。学習に使った事実だけでは足りず、S 自体に加えた特徴なら §8.1 だけで見る。S の販売で足り、表示を守れる人には、この例から新しいライセンスの必要は示せない。
 
 **2026-11-15 に足した —— G1 の特許の面の出典: CC0 をめぐって `license-review` の参加者が述べたこと（`review-readings.md` §1.164・`review-readings-2.md` §1.245・portfolio-2f）。** Richard Fontana 氏 2012-02-18 は、CC0 を今起草するなら *"those two words "or patent" might not be in the document, and something else might be there in its place"* と書き、Bruce Perens 氏 2012-02-17 は [*"Requiring an explicit patent grant in new licenses /might/ be over-reaching. Being sensitive about disclaimers of patent grants and their potential to harm developers is probably appropriate."*](rounds/2012-02-license-review-cc0-submission-patent-statements-observed.txt#L29-L32) と書いた。Russ Nelson 氏 2012-05-21 は Svoboda の審査で [*"It's only not OSI approved because it doesn't do what it can't do, and what people think it should do -- solve the problem of patents."*](rounds/2012-05-license-review-svoboda-nelson-cc0-length-observed.txt#L32-L33) と述べた。ACD の §8 は、CC0 の 4(a) が除外を置いた場所に明示の許諾を置く。**逆側**: (i) どれも個人の発言で（3 人とも、2012-02-01 と 2012-04-04 の理事会の議事録に理事として載っていない。Nelson 氏は 2012-02-17 に、Perens 氏も自分も理事ではないと書き、上の引用と同じ通では、Board Observer の職が廃止されて [*"I'm now an ordinary mortal"*](rounds/2012-05-license-review-svoboda-nelson-cc0-length-observed.txt#L24-L24) と書いた）、委員会が理由としたのは除外の文（4(a)）であって許諾の不在ではない（Chestek 氏 2023-08-10・`review-outcomes.md`・against-2）。(ii) Perens 氏は明示の許諾を要件にすることを「行き過ぎかもしれない」と書いた —— ACD の §8 が要件を満たすための条ではなく、除外をしない形の 1 つにすぎないことを示す。(iii) CC0 は Creative Commons が取り下げたので、特許の点を埋めれば承認されたかは分からない。
 
