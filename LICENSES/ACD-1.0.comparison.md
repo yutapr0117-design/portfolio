@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -399,13 +399,34 @@ rule of thumb であって規則でもない。**
 > would require a new version, which they lacked the bandwidth to produce while CC 4.0 was in
 > progress; the withdrawal was therefore procedural in form and substantive in cause.
 >
-> **Both criticisms are addressed in ACD-1.0's structure, and not by accident.**
+> **How ACD-1.4 meets each criticism, and what it leaves (rewritten 2026-12-29, issue 21952).** Both are
+> about patents, so the clauses that answer them are the patent clauses.
 >
-> | The 2012 objection to CC0 | ACD-1.0 |
+> | The 2012 objection to CC0 | ACD-1.4 |
 > |---|---|
-> | The patent carve-out **weakens estoppel defences** | §2.5 builds estoppel deliberately: the Dedicator declares that reliance "is the purpose of this Dedication and not merely a foreseeable consequence of it", covenants not to assert that, "for want of consideration or formality, this Dedication is revocable or ineffective" （**1.0 は "revocable, unsupported, or otherwise ineffective" と述べていた** —— 1.1 の圧縮で "unsupported, or otherwise" が落ちた。**意味は "ineffective for want of consideration" に吸収されており、この答えは後継でも成立する**）, and "is estopped from doing so to the extent the law of any jurisdiction gives that principle effect." Where CC0's language was said to erode the defence, §2.5 is drafted to supply it |
-> | The carve-out **puts users on notice** of patent risk, raising exposure | There is no carve-out to give notice of. §8.1 grants a patent licence; §8.4 extends it to computational use and to models and outputs resulting from it, where the infringing feature results from the content of the Work; §8.3 states in terms that nothing "reserves, preserves, or leaves unaffected any patent right of the Dedicator", because "a dedication that gives away copyright while withholding patent" leaves the recipient exposed (ACD-1.0's words; ACD-1.4 §8.3 drops that rationale and reads *"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."*, the acts being those §8.1 and §8.4 describe) |
-> | Fixing it would require a new version CC could not then produce | Not applicable — ACD-1.0 was drafted with §8 in place from the first published version |
+> | The patent carve-out **weakens estoppel defences**. Bruce Perens (2012-02-17): permission to act carries, by implication, the rights needed to act, including [*"those patent claims that are implemented in the version of the software you licensed"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L413-L419); but a patent disclaimer beside an abandonment of copyright does [*"not add up to equitable estoppel regarding patents"*](rounds/2012-01-to-04-license-review-cc0-cited-observed-1of2.txt#L318-L320) | **Inside what Section 8 reaches, the recipient does not need an implied defence.** §8.1 and §8.4 grant a licence in words, and §8.6 adds a promise not to assert the same claims. **Outside it, a smaller form of the same problem remains.** §11.4 says of the Dedication *"It reaches nothing else"* (saving the promises in Section 5), and the general promise in §5.1 excepts claims *"for patent infringement (Section 8)"*. A recipient who argues there for an implied licence has both sentences against them, although §4 is a licence on its own footing (§4.4), which is what Perens found missing in CC0 |
+> | The carve-out **puts users on notice**. Richard Fontana (2012-02-18) read clause 4(a) as saying that the recipient [*"is on notice that he or she or it has no defense based on CC0 itself to a subsequent patent infringement claim"*](rounds/2012-02-license-review-cc0-submission-patent-statements-observed.txt#L172-L173) | **For a claim that §8.1 or §8.4 reaches, the recipient has a defence based on ACD-1.4 itself.** For any other claim of the Dedicator, the text does give notice that it is not covered. Two examples: a claim infringed only by a feature that the recipient added, and a claim on a training method that the recipient chose and the Work does not teach. §8.3 (*"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach"*) is limited to the acts and claims those two Sections cover |
+> | Fixing it would require a new version CC could not then produce | Not applicable: a patent licence has been in the text since ACD-1.0 |
+>
+> **Two answers that stood here until 2026-12-29 were wrong.** The first row relied on §2.5. That clause
+> stops the Dedicator from saying that the Dedication is revocable or ineffective *"for want of
+> consideration or formality"*. It protects what the text gives and adds nothing to it; it does not speak
+> of a patent claim the text leaves out, so it is not the defence the 2012 reviewers had in mind. The
+> second row said there was *"no carve-out to give notice of"*, which is too wide for ACD-1.4.
+>
+> **Does what remains stand in the way of approval?** We do not think so, but the other side is real.
+> Approved licences that grant patents also say where the grant ends: BSD-2-Clause-Patent and EPL-2.0 give
+> no further licence *"whether expressly, by implication, estoppel or otherwise"*
+> ([`submission-osd.md`](ACD-1.0.submission-osd.md) §3c), and what OSI's published reasons name is a
+> statement that no patent licence is granted (the same section takes up the wider wording that McCoy Smith
+> used in 2023). **Against that,** Carlo Piana wrote in the CC0 review
+> that licences which *"don't say anything"* leave estoppel to rely on, and that the ones which speak and
+> withhold are [*"more dangerous, as you cannot construe against what it's clearly spelt out"*](rounds/2012-03-license-review-mxm-cc0-piana-agnostic-estoppel-observed.txt#L115-L119).
+> Piana meant CC0 and MXM, which grant no patent licence. But for a claim outside Section 8, a recipient of
+> ACD-1.4 may have less room to argue than a recipient of MIT or 0BSD, which are silent. ACD-1.6 and the 1.7
+> draft narrow this: their Section 6.1 leaves in place a licence that the law implies *"from the
+> Dedicator's own supply of the Work or anything else"*. ACD-1.4 has no such sentence and is frozen. This
+> is our reading; no lawyer has checked it.
 >
 > **A third objection, found on re-reading the archive in 2026-09, is the one this instrument was
 > built against.** Bruce Perens, 2012-02-18:
@@ -493,7 +514,8 @@ rule of thumb であって規則でもない。**
 > (§1b), and CC0 had adoption and an institutional steward that this instrument does not. What
 > it means is narrower and worth stating precisely: **the specific defect that ended the closest
 > comparable review is one this text was built to avoid**, and the avoidance is visible in the
-> clauses rather than asserted in the covering message.
+> clauses rather than asserted in the covering message, for the acts and claims that Section 8
+> reaches. The table above says what is left outside them.
 >
 > **The uncomfortable half.** CC0's patent silence was requested by the scientific data
 > community, who wanted to place material in the public domain **without** waiving patents. That
@@ -503,6 +525,8 @@ rule of thumb であって規則でもない。**
 > objection. In ACD-1.4, Section 8.3 limits the no-reservation statement to the claims and acts
 > Sections 8.1 and 8.4 reach. The cost recorded as `against.md` #16 is that permission and its
 > accompanying promises, not a loss of title to every patent the Dedicator owns.
+
+**⚠ 2026-12-29 に、上の表の 2 行の答えを書き直した（issue 21952）。** 旧文は 1.0 の字で書かれ、(1) 禁反言の異議に §2.5 で答えていた。2012 年に問われたのは**受け手が特許の請求に対して使う抗弁**で、§2.5 が止めるのは「約因や方式を欠くので撤回できる・無効だ」という**献呈者の主張**だけである。同じ「禁反言」の語で、別の問いに答えていた。(2) 「知らせることになる除外は無い」と言い切っていた。1.4 では §5.1 の例外・§8.4 の因果の限り・§11.4 の *"It reaches nothing else"* が、届かない請求項の境を受け手に知らせる。`ACD-1.0.review-readings-6.md` §1.466 と `ACD-1.0.submission-osd.md` §3c は残る部分を先に書いていて、この冊にだけ運ばれていなかった。旧文に在った 1.0 の §2.5 の語（*"revocable, unsupported, or otherwise ineffective"*・1.1 で圧縮）の経緯は errata E34 が持つ。**逆側**: 残る部分は、受け手が足した機能や、受け手が選んだ学習の手法のように、献呈者の作品から来ない請求項に限られる。だから「CC0 と同じ欠陥が残る」と書くのも誤りである。
 
 **2026-11-28 追記（CC0 と同じ三段構えが、人格権の残る法域でどう読まれるか）**: CC0 は放棄（第 2 条）→フォールバックの公的ライセンス（第 3 条）→残された権利を行使しない確約（第 3 条末文）の三段構えである。ACD の §3・§4・§5 も 3 つの足場だが、順に控える段ではなく並置で、§4 の許諾は *"not as a fallback"* に与えられる（1.4 §4.4・§2.4。構造は同じでない —— この文書の §1.4（CC0 の 2012 年の先例）を見よ。2026-11-29 訂正: この文は「同じ構造」と書いていた）。日本では著作者人格権は放棄できないため、CC0 の著作物に対しても有効であると考えるのが一般的である（東京大学 utelecon の解説）。すなわち放棄が効かない法域でも許諾と約束が残るという結果では、ACD は CC0 と同じ所に着く（CC0 では放棄が落ちたときに許諾が働き、ACD では許諾が初めから並んで立つ）。2026-11-28 の調査で、その読みに次の裏づけが付いた。
 
