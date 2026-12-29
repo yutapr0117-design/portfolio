@@ -1,0 +1,138 @@
+Source: The texts of OSI-approved licences as held by SPDX in the license-list-data repository, files
+        text/<id>.txt, fetched at commit cc4fe1ac462bd3ad3c81a07234baf7d9541ee871 (2026-11-25T23:43:02Z), the same commit
+        as rounds/2026-12-28-approved-licences-no-narrowing-limited-to-copies-spdx-snapshot.txt.
+        https://github.com/spdx/license-list-data/blob/<commit>/text/<id>.txt
+Retrieved: 2026-12-28 by d23fd4, with `gh api` (raw content, ?ref=<commit>): the same 56 files as that snapshot,
+        finished at 11:14:52 UTC. Counted again on 2026-12-28 by a script over those bytes (date -u).
+Form: BYTE COPY of the lines below as returned by the GitHub API (no model in between), with the files' line
+        numbers. The counts were made by a script over the same bytes (whitespace collapsed, case ignored), not by a
+        model. SPDX's texts are copies; they are not the stewards' own files.
+
+WHY THIS FILE EXISTS. Two OpenAI Codex proposals for the 1.8 trial draft, read by Claude on 2026-12-28 (zip
+ACD-1.7-PORTMAP17-2018, items PM17-0024 and PM17-0013; zip ACD-1.7-R27-2048, items R27-0038 and R27-0036), would
+(1) extend Section 9.1's rule that "the reading giving You more prevails" to the question whether material is Covered
+Material at all, and (2) extend Section 8.1's "AS IS" from the Work to any Result the Dedicator supplies. The
+question here is how the same 56 approved texts word (1) a rule of construction and (2) the object of the
+warranty disclaimer.
+
+Kinds: D = excludes the rule that construes a contract against its drafter; F = a rule that the reading favouring
+the licensee or recipient prevails (pattern: reading/interpretation/construction ... favour/benefit ... licensee/
+recipient/you, "widest permission", "construed broadly/liberally in favour"); W = an "AS IS" / "WITHOUT WARRANTY"
+sentence that names output, result(s), generated material or data.
+
+----- begin verbatim: APSL-2.0, line 86 (D) -----
+     13.4 Waiver; Construction.  Failure by Apple or any Contributor to enforce any provision of this License will not be deemed a waiver of future enforcement of that or any other provision.  Any law or regulation which provides that the language of a contract shall be construed against the drafter will not apply to this License.
+----- end verbatim -----
+
+----- begin verbatim: CDDL-1.0, line 115 (D) -----
+This License represents the complete agreement concerning subject matter hereof. If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable. This License shall be governed by the law of the jurisdiction specified in a notice contained within the Original Software (except to the extent applicable law, if any, provides otherwise), excluding such jurisdiction’s conflict-of-law provisions. Any litigation relating to this License shall be subject to the jurisdiction of the courts located in the jurisdiction and venue specified in a notice contained within the Original Software, with the losing party responsible for costs, including, without limitation, court costs and reasonable attorneys’ fees and expenses. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License. You agree that You alone are responsible for compliance with the United States export administration regulations (and the export control laws and regulation of any other countries) when You use, distribute or otherwise make available any Covered Software.
+----- end verbatim -----
+
+----- begin verbatim: MPL-1.1, line 119 (D) -----
+This License represents the complete agreement concerning subject matter hereof. If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable. This License shall be governed by California law provisions (except to the extent applicable law, if any, provides otherwise), excluding its conflict-of-law provisions. With respect to disputes in which at least one party is a citizen of, or an entity chartered or registered to do business in the United States of America, any litigation relating to this License shall be subject to the jurisdiction of the Federal Courts of the Northern District of California, with venue lying in Santa Clara County, California, with the losing party responsible for costs, including without limitation, court costs and reasonable attorneys' fees and expenses. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License.
+----- end verbatim -----
+
+----- begin verbatim: MPL-2.0, lines 319-321 (D) -----
+necessary to make it enforceable. Any law or regulation which provides
+that the language of a contract shall be construed against the drafter
+shall not be used to construe this License against a Contributor.
+----- end verbatim -----
+
+----- begin verbatim: OSET-PL-2.1, line 142 (D) -----
+This License represents the complete agreement concerning the subject matter hereof. If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable. Any law or regulation, which provides that the language of a contract shall be construed against the drafter, shall not be used to construe this License against a Contributor.
+----- end verbatim -----
+
+----- begin verbatim: RPL-1.5, line 153 (D) -----
+     13.8 Arbitration, Jurisdiction & Venue. This License shall be governed by Colorado law provisions (except to the extent applicable law, if any, provides otherwise), excluding its conflict-of-law provisions. You expressly agree that any dispute relating to this License shall be submitted to binding arbitration under the rules then prevailing of the American Arbitration Association. You further agree that Adams County, Colorado USA is proper venue and grant such arbitration proceeding jurisdiction as may be appropriate for purposes of resolving any dispute under this License. Judgement upon any award made in arbitration may be entered and enforced in any court of competent jurisdiction. The arbitrator shall award attorney's fees and costs of arbitration to the prevailing party. Should either party find it necessary to enforce its arbitration award or seek specific performance of such award in a civil court of competent jurisdiction, the prevailing party shall be entitled to reasonable attorney's fees and costs. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. You and Licensor expressly waive any rights to a jury trial in any litigation concerning Licensed Software or this License. Any law or regulation that provides that the language of a contract shall be construed against the drafter shall not apply to this License.
+----- end verbatim -----
+
+----- begin verbatim: SPL-1.0, line 131 (D) -----
+This License represents the complete agreement concerning subject matter hereof. If any provision of this License is held to be unenforceable, such provision shall be reformed only to the extent necessary to make it enforceable. This License shall be governed by California law provisions (except to the extent applicable law, if any, provides otherwise), excluding its conflict-of-law provisions. With respect to disputes in which at least one party is a citizen of, or an entity chartered or registered to do business in the United States of America, any litigation relating to this License shall be subject to the jurisdiction of the Federal Courts of the Northern District of California, with venue lying in Santa Clara County, California, with the losing party responsible for costs, including without limitation, court costs and reasonable attorneys' fees and expenses. The application of the United Nations Convention on Contracts for the International Sale of Goods is expressly excluded. Any law or regulation which provides that the language of a contract shall be construed against the drafter shall not apply to this License.
+----- end verbatim -----
+
+----- begin verbatim: Unicode-3.0, lines 24-27 (W) -----
+THE DATA FILES AND SOFTWARE ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF
+THIRD PARTY RIGHTS.
+----- end verbatim -----
+
+----- begin verbatim: Watcom-1.0, line 91 (D) -----
+     13.4 Waiver; Construction. Failure by Sybase or any Contributor to enforce any provision of this License will not be deemed a waiver of future enforcement of that or any other provision. Any law or regulation which provides that the language of a contract shall be construed against the drafter will not apply to this License.
+----- end verbatim -----
+
+----- begin counts (D F W; 1 = present) -----
+0BSD                     0  0  0
+AFL-3.0                  0  0  0
+AGPL-3.0-only            0  0  0
+APSL-2.0                 1  0  0
+Apache-1.1               0  0  0
+Apache-2.0               0  0  0
+Artistic-2.0             0  0  0
+BSD-2-Clause             0  0  0
+BSD-2-Clause-Patent      0  0  0
+BSD-3-Clause             0  0  0
+BSL-1.0                  0  0  0
+BlueOak-1.0.0            0  0  0
+CAL-1.0                  0  0  0
+CDDL-1.0                 1  0  0
+CECILL-2.1               0  0  0
+CPL-1.0                  0  0  0
+ECL-2.0                  0  0  0
+EFL-2.0                  0  0  0
+EPL-1.0                  0  0  0
+EPL-2.0                  0  0  0
+EUPL-1.2                 0  0  0
+GPL-2.0-only             0  0  0
+GPL-3.0-only             0  0  0
+ISC                      0  0  0
+LGPL-2.1-only            0  0  0
+LGPL-3.0-only            0  0  0
+LPPL-1.3c                0  0  0
+LiLiQ-P-1.1              0  0  0
+MIT                      0  0  0
+MIT-0                    0  0  0
+MPL-1.1                  1  0  0
+MPL-2.0                  1  0  0
+MS-PL                    0  0  0
+MS-RL                    0  0  0
+MulanPSL-2.0             0  0  0
+NCSA                     0  0  0
+NPOSL-3.0                0  0  0
+OFL-1.1                  0  0  0
+OLDAP-2.8                0  0  0
+OSET-PL-2.1              1  0  0
+OSL-3.0                  0  0  0
+PHP-3.01                 0  0  0
+PostgreSQL               0  0  0
+Python-2.0               0  0  0
+QPL-1.0                  0  0  0
+RPL-1.5                  1  0  0
+SPL-1.0                  1  0  0
+Sleepycat                0  0  0
+UPL-1.0                  0  0  0
+Unicode-3.0              0  0  1
+Unlicense                0  0  0
+W3C-20150513             0  0  0
+Watcom-1.0               1  0  0
+Xnet                     0  0  0
+ZPL-2.0                  0  0  0
+Zlib                     0  0  0
+----- end counts -----
+WHAT THE COUNTS SHOW AND DO NOT SHOW. (1) Rules of construction: 8 of the 56 texts carry one, and all 8 are of the
+same kind, D: "Any law or regulation which provides that the language of a contract shall be construed against the
+drafter shall not apply to this License" (APSL-2.0, CDDL-1.0, MPL-1.1, RPL-1.5, SPL-1.0, Watcom-1.0), or "shall not
+be used to construe this License against a Contributor" (MPL-2.0, OSET-PL-2.1). None of the 56 has a rule of kind F,
+that the reading favouring the licensee or recipient prevails. The third sentence of Section 9.1 of the trial draft
+("No rule construing this Dedication against its drafter ... applies") is of the same kind as the 8; its first two
+sentences ("the widest permission ... that its words allow", "the reading giving You more prevails") have no
+counterpart in these texts. Extending them to the question whether material is Covered Material at all (PM17-0024)
+would widen a rule that has no precedent here; the same count can be put the other way, that the approved texts give
+the recipient no such rule at all, so the rule as it stands is already a gain for the recipient that the 56 do not
+offer. (2) The object of the warranty disclaimer: 1 of the 56 names data in an "AS IS" sentence, Unicode-3.0 ("THE
+DATA FILES AND SOFTWARE ARE PROVIDED "AS IS""), and there the data files are the licensed material itself, as the
+Work is in Section 8.1. None of the 56 extends the disclaimer to output or results that the licensor supplies apart
+from the licensed material. Read against them, Section 8.1's limit to THE WORK is the usual form; a Result the
+Dedicator supplies is material other than the Work under Section 5.5(a), whose terms the Dedicator sets apart from
+this Dedication, and Section 8.2 already names "ANY RESULT". Words that say the same thing differently are not caught
+(for example a disclaimer for "the Program and its output" in other words). 56 texts are not the whole approved list.
