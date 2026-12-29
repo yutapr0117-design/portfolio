@@ -234,6 +234,34 @@ Lawrence Rosen, wrote in 2021 that in that licence [*"intentionally, only the li
 GPL-3.0, section 11, counts a [*"covenant not to sue for patent infringement"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L525-L526) as a patent licence. John Cowan wrote on `license-discuss` in 2004 that
 under promissory estoppel people are [*"in certain circumstances equitably entitled to rely on promises even if they do not amount to contractual obligations"*](rounds/2004-03-license-discuss-must-read-cowan-irrevocable-expectation-observed.txt#L51-L52).
 
+**Has anyone who decides at OSI treated a promise as enough?** *(Added 2026-12-29.)* Not expressly. For patents, OSI has approved a licence that relies on a promise, and it
+accepts one in its rule for open standards. We found no case where OSI accepted a promise in place of a whole licence.
+
+- **An approved licence whose patent part is only a promise.** CeCILL 2.1 grants copyright by a licence, but on patents it says that
+  [*"the Licensor undertakes not to enforce the rights granted by"*](rounds/2026-12-10-approved-licences-licensor-non-assertion-recount-spdx-snapshot.txt#L20) them against *"successive Licensees"*,
+  and the licensor undertakes to have any new owner of the patents take on the same obligations. The Board approved it on 2013-05-01, on a report that it had been
+  [*"found to be compliant with the OSD."*](rounds/2026-12-23-osi-board-minutes-2013-05-01-snapshot.txt#L73) In ACD-1.4 a similar promise (§8.6) stands beside a patent licence.
+- **OSI's own rule for open standards.** Its [Open Standards Requirement](https://opensource.org/osr) (2006) asks that every essential patent *"be licensed under royalty-free terms for unrestricted use, or"*
+  [*"be covered by a promise of non-assertion when practiced by open source software"*](rounds/2026-12-29-osi-osr-patent-promise-cecill-2-1-acceptance-snapshot.txt#L17-L18), and that nobody need sign or click anything.
+- **For model parameters, OSI leaves the instrument open.** Its FAQ on the Open Source AI Definition says *"terms"*
+  [*"to avoid suggesting that a “license” is the only legal mechanism that could be used."*](rounds/2026-12-26-osi-ai-faq-parameters-explicit-assertion-snapshot.txt#L15)
+- **One person's idea came close to ACD's form.** Karl Fogel, listed as a director in the 2013 minutes cited above, wrote on `license-discuss` in 2014 (in what capacity, we have not established) that OSI might not certify a public-domain
+  dedication by itself for software, [*"but would certify PD *when accompanied by* a"*](rounds/2014-05-04-license-discuss-fogel-pd-with-patent-text-observed.txt#L85) *"particular patent non-assertion text."* We found no record that OSI adopted it.
+
+**How far this goes.** Not far enough to rest a licence on.
+
+- Russ Nelson, then an OSI director, wrote in 2009 about the MXM licence, which was not approved, that even a patent covenant for everyone who used an approved licence would not repair it:
+  [*"It *still* wouldn't be open source"*](rounds/2009-04-license-review-mxm-public-license-observed-2of4.txt#L665-L666). MXM granted no patent licence, and its covenant left out anyone who distributed compiled code or exploited it commercially; ACD-1.4 licenses patents (§8), with no such exclusion.
+- The Open Standards Requirement is not a standard for approving a licence, and its promise need only cover open source software, a limit that would not fit a licence for any use. The FAQ says that OSI does
+  *"not yet know what the legal mechanism will be"*, and that approved terms *"must assure the freedom to use, study, modify and share"*.
+- In the minutes of 2013 nobody discusses CeCILL's patent promise. The approval shows that it was no obstacle, not that it was tested.
+- CeCILL makes its promise to people whom it treats as having accepted the licence, for example by [*"downloading from a remote server"*](rounds/2026-12-29-osi-osr-patent-promise-cecill-2-1-acceptance-snapshot.txt#L31). ACD-1.4 asks for no acceptance (§2.3),
+  so Nelson's doubt about strangers weighs more here than there.
+- All of this is about patents or model parameters. None of it supports the promises in §2.5, §5.1 (second sentence), §5.2(b) or §5.2(d), which rest on the promise alone.
+
+Copyright and patents do not rest on a promise alone: §§4 and 8 license them. We would withdraw the submission if it were shown, and could not be answered, that §4 does not work as a grant in its own right
+([`ACD-1.0.submission.md`](ACD-1.0.submission.md) §E.2).
+
 **What counts against it.** The approved texts show that the form is familiar, not that a court enforced it for a stranger. The same John Cowan wrote in 2003, about a licence
 that calls its own grants non-revocable: [*"All that is, is a promise to yourself, and it's not binding"*](rounds/2003-05-license-discuss-language-question-cowan-promise-observed.txt#L21-L21). A person who did not know of
 the Dedication may find it hard to show reliance, so the freedom not to know (§2.3) and the promise pull apart there. ACD-1.4 gives no consideration to
