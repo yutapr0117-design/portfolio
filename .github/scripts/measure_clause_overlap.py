@@ -46,7 +46,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
+from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses, unresolved_references
 
 from moved_clauses import clauses as split_clauses
 from _lib_reliance_wrap import wrapped_reliance
@@ -618,9 +618,9 @@ def guard(path: Path) -> int:
     #   Section の参照・80 桁を越える行 —— を、ここで同じ関数で当てる。
     from _lib_draft_counts import defined_term_uses
     _, undefd = defined_term_uses(cl)
-    dang = [(k, m.group(1)) for k, v in cl.items() for m in _REF.finditer(v) if not referenced_clauses(m.group(1), cl)]
+    dang = unresolved_references(cl, body(_txt))
     wide = [i for i, ln in enumerate(_txt.split("-" * 80, 1)[-1].splitlines(), 1) if len(ln) > 80]
-    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・指す条の無い参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
+    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・参照先の欠け・範囲の誤り {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
     for b in undefd:
         print(f"#   ⚠ {b}")
     for k, e in dang:
