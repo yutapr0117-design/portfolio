@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt / docs/architecture/acd-1.8-trials/README.md
 ---
 
@@ -13,7 +13,7 @@ ACD-1.8 の作業中の本文。固定した 1.7 の本文から版の字と識�
 
 ## Why
 
-1.7 の門の間も次版の改善を並行で進めるため。
+1.7 を比較の基準に保ち、編集を 1.8 に集めるため（議題 204）。
 
 ## How
 
@@ -25,7 +25,7 @@ ACD-1.8 の作業中の本文。固定した 1.7 の本文から版の字と識�
 
 ## Change impact
 
-門の後に LICENSES/ACD-1.8-DRAFT.txt へ移す。そのとき Check の対象になる。
+1.7 の門は回さない。移行を予行してから、別の PR で LICENSES/ACD-1.8-DRAFT.txt へ移す。移動は提出対象の変更を意味しない。
 
 ## Audience-specific notes
 
