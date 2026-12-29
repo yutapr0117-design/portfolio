@@ -94,6 +94,21 @@ def expected_attachment(root: Path) -> Expected:
     return Expected(version, body)
 
 
+def has_acd_title(data: bytes, text: str) -> bool:
+    """添付候補の識別だけ。charset の読みが成功しても、生の題名や BOM を見落とさない。"""
+    if ACD_TITLE.match(text.lstrip("\ufeff")):
+        return True
+    # UTF-32LE の BOM は UTF-16LE の BOM で始まる。長い方を先に照合する。
+    if data.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
+        encoding = "utf-32"
+    elif data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        encoding = "utf-16"
+    else:
+        encoding = "utf-8-sig"
+    # 無関係なバイナリの復号失敗はエラーにしない。置換した字を本文一致には使わない。
+    return bool(ACD_TITLE.match(data.decode(encoding, errors="replace")))
+
+
 def check_headers(part) -> None:
     """寛容な email parser の回復を成功としない。例外や私的 header は表示しない。"""
     for name in ("Content-Type", "Content-Disposition", "Content-Transfer-Encoding", "MIME-Version"):
@@ -236,7 +251,7 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                     text = data.decode(charset)
                 except (LookupError, UnicodeError):
                     raise Stop("名前付きパートの charset 宣言で内容を正確に読めません") from None
-                if named_version or data == expected.body or ACD_TITLE.match(text.lstrip("\ufeff")):
+                if named_version or data == expected.body or has_acd_title(data, text):
                     candidates.append((number, part, ancestors, data, named_version))
         if len(candidates) != 1:
             raise Stop("ACD 添付候補が 1 件でありません（欠落・重複・複数版を確認）")
@@ -313,6 +328,10 @@ def self_test() -> int:
             headers += f"Content-Disposition: {disposition}\r\n"
         return (headers + extra + "\r\n").encode() + encoded
 
+    def binary_copy(data):
+        return part(data, kind="application/octet-stream", disposition='attachment; filename="copy.bin"')
+
+    old = body.replace(b"9.9", b"9.8")
     prose = part(private.encode(), disposition=None)
 
     def mixed(parts, subtype="mixed", boundary="fixture"):
@@ -337,6 +356,13 @@ def self_test() -> int:
         ("conflicting MIME names", mixed([prose, part(kind='text/plain; name="licence.txt"')]), False),
         ("body alternatives", mixed([mixed([prose, part(b"<p>body</p>", disposition=None, kind="text/html")], "alternative", "alt"), part()]), True),
         ("other file", mixed([prose, part(b"change list", disposition='attachment; filename="changes.txt"'), part()]), True),
+        ("old ASCII under wrong charset", mixed([part(), part(old.ljust(len(old) + len(old) % 2),
+            disposition='attachment; filename="copy.txt"', charset="utf-16le")]), False),
+        ("old UTF8 BOM in binary", mixed([binary_copy(codecs.BOM_UTF8 + old), part()]), False),
+        ("old UTF16 BE in binary", mixed([part(), binary_copy(codecs.BOM_UTF16_BE + old.decode().encode("utf-16be"))]), False),
+        ("old UTF32 LE in binary", mixed([binary_copy(codecs.BOM_UTF32_LE + old.decode().encode("utf-32le")), part()]), False),
+        ("unrelated binary", mixed([part(), binary_copy(b"\xff\xfe\x00")]), True),
+        ("quoted title in binary", mixed([binary_copy(("Notes\n" + old.decode()).encode("utf-16")), part()]), True),
         ("no attachment", mixed([prose]), False),
         ("licence only in body", mixed([part(disposition=None)]), False),
         ("top level", part(), False),
