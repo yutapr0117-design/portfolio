@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -32,6 +32,44 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **10.3** | Dedicator が Work について示す依頼・希望・慣習・期待は、どこでどう書かれていても（**帰属・引用の依頼を含む**）依頼であって条件ではない。義務を生まず、従わなくても違反ではなく、許諾を狭めも条件付けも終わらせもしない。1.0 から同文だったが、1.4 草案で 2 文を 1 文にし、[*"Under this Dedication,"*](ACD-1.4.txt#L480-L485) で始めた（T40）。Dedicator が自分のサービスに Dedication の外で付ける条件には及ばない | README の「引用してください」が条件と読まれる、よくある誤読を封じる。**依頼は依頼として残るが、義務を生まず、従わなくても違反にならず、許諾を狭めも条件付けも終わらせもしない**と明示する。「条件ではない」と述べる条の網のなかで、ほかの条を指さずに単独で成り立つ |
 | **10.4** | どの許諾も、この Dedication の下では（*"under it"*・T81）どんな理由でも終了しない（2026-11-27 訂正・確定した 1.4 の本文に当てた）。**Work に関して**は終了規定も復活規定も持たない。どの許しにも条件を付けないからである（*"because it attaches no condition to any permission in respect of the Work"*・T134。それより前は *"because it asks nothing of You in respect of the Work"*・T114。T114 の前は *"contains nothing that You could breach"* で、§16.4 の本文の改変の制限を「破れるもの」と読む余地があった）。**1.1 で第 2 文に *"in respect of the Work"* を足した（E9）** | §8.2 が防御的終了を持たないのと同じ構造。E9 の指摘: 1.0 の第 2 文だけが網のなかで限定を持たなかった。You（1.0 の §1.4、1.4 の §1.6）には本文テキストの許可（§16.4）を使う者も入り、翻訳の但し書き（1.0 の §16.5）は自分を条件だと述べていた。そのため「破れるものが無い」が字面のうえで偽になっていた。1.4 の掃引の判断: 第 1 文は §16.4 の複製の許可にもそのまま当てはまる。第 2 文の *"because it contains nothing that You could breach"* は、文頭の限定と §10.5・§16.6 で答えが出るので変えない、とこの時点では判断した（その後 T114・T134 で *"because it attaches no condition to any permission in respect of the Work"* へ替えた（2026-11-27 訂正・確定した 1.4 の本文に当てた）。本文が自分で述べる理由を 1 つずつ当てたレンズ）。**T81（2026-11-16）**: 第 1 文を [*"terminates under it, for any reason"*](ACD-1.4.txt#L487-L490) に —— 旧い言い切りは米国の 17 U.S.C. §203 の終了権の下で偽になりうる。文書が終了の事由を持たないことに絞った（`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.21） |
 | **10.5** | §16 は**文書としての本文**を扱うもので、Work を扱わない。§16 のどの規定も Work の使用への条件ではなく、§10.1 は影響を受けない。1.0 から同文 | §16.4 の改変制限や翻訳・re-encoding の但し書きが「利用の条件」と誤読されるのを防ぐ。ほかの条がここを指す: §11.1（読み順の問題を受けて 1.1 で前方参照を足した・E7）、§16.4、§16.6（*"Section 10.5 applies"*）。§16.4 では、1.1 で足した re-encoding の但し書きだけがこの断りを持っていなかった。1.4 草案は末尾を *"Both provisos are conditions upon distributing the text, not upon any use of the Work (Section 10.5)."* とした。**逆側**: 限定を §10.5 に 1 回だけ書いて各条から指せば短くなるが、答えが問いの生じる条から離れる（E44） |
+
+### If the Dedicator plants code that attacks users in one country, does ACD shield the author? Does the licence still meet OSD 5? (English, added 2026-12-30)
+
+*Reference material; the owner answers in their own words.*
+
+**It may shield the author more than it should. ACD-1.4 lifts its limit on liability for deliberate harm only where the law does not let that
+liability be excluded. ACD-1.6 lifts it in every case.** The people targeted keep every permission, so we see no conflict with OSD 5.
+
+Nobody has put this question to ACD. OSI has written about the conduct. On 24 March 2022 its executive director, Stefano Maffulli, published
+[Open source 'protestware' harms Open Source](https://opensource.org/blog/open-source-protestware-harms-open-source), after a package update had been made to wipe data in Russia and Belarus. The post is about
+conduct. It says nothing about licences or the Open Source Definition.
+
+| Question | What ACD-1.4 says | Good or bad for ACD |
+|---|---|---|
+| Do the people targeted lose the licence? | **No.** The licence is not conditioned on *"any restriction as to persons, groups, technologies, endeavours, or jurisdictions"* (§4.3), and no permission terminates under the Dedication, for any reason (§10.4) | Good |
+| Does code that picks its victims by country make the *licence* discriminate? | Not in our reading. OSD 5 speaks of what the licence does, and no term here treats one country differently. The code is part of the Work, not a term. The same is true of MIT | Good, but it is no comfort to the victim |
+| May a user take the hostile code out? | **Yes.** §4.2 permits any change. If the code locks the user out, §5.2 authorises getting round *"any technological measure that is applied at any time by or on behalf of the Dedicator"* | Good |
+| Does the text forbid the Dedicator to plant it? | **No.** Nothing in ACD-1.4 is a promise about what the Work does. §13.1 gives the Work *"AS IS"*, and §13.3 leaves the Dedicator no duty to correct it | Neutral. We know of no approved licence that forbids it, but have not searched them all |
+| Is the author's liability still limited? | §14.1 leaves out *"WILFUL MISCONDUCT"* and *"GROSS NEGLIGENCE"*, but only *"WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*. German law does not permit it for intent ([BGB section 276(3)](rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt#L15-L16)). Where a law did permit it, the words would cover even harm done on purpose | **Bad.** The text could have said that deliberate harm is never covered |
+| What about innocent contributors? | Each Dedicator acts *"severally"* (§1.4). In our reading, one person's deliberate act does not cost the others their own limit | Good, untested |
+
+**How approved licences put it.**
+
+- **MirOS Licence** (approved 2008): the work comes without warranty, [*"without malicious intent or gross negligence"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L102), and its limit
+  makes an exception for damage proven to come from a person's own immediate fault. We read that as leaving deliberate harm outside. Its author drafted it for
+  countries where [*"authors cannot disclaim all liabi-"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L120) *"lities"*.
+- **Apache-2.0**, section 8, is close to ACD-1.4. Its limit applies unless the law requires otherwise, [*"such as deliberate and grossly negligent"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L112) acts.
+- **MIT** excludes liability in every event and names no exception.
+- **ACD-1.6**, section 8.2(a), does not limit liability for *"fraud, wilful misconduct, or gross negligence"*, whatever the local law allows. This
+  repository applies ACD-1.6 to its own work.
+
+So ACD-1.4 stands beside Apache-2.0 and behind MirOS and ACD-1.6. ACD-1.4 is frozen and will not change; a later version already has the
+better sentence.
+
+**What this does not settle.** A licence is not what stops a saboteur. Criminal law and the host's rules apply whatever the text says, and nothing
+here waives them. We checked only German law on whether liability for intent can be excluded in advance. No lawyer has read this answer.
+
+**この答えの逆側**（日本語・Issue 22153）: (1) 出す版が、承認済みの MirOS と自分の 1.6 より見劣りすることを自分から見せる。「それなら 1.6 を出せばよい」と返されうる。(2) 「OSD 5 はライセンスの条で、コードの振る舞いの条ではない」は我々の読みで、委員会の文で確かめていない。(3) OSI の記事と MirOS の承認は読む道具を通して見た。MirOS と Apache-2.0 の字は写しに在る。(4) 故意の責任を前もって外せる国が在るかは調べていないので、「法が許す国では」は仮定である。(5) ほかの Dedicator の制限が残るという読みは争える。(6) 法律家は見ていない。
 
 ## §11. TRADEMARKS, NAMES, MISREPRESENTATION, AND PRIVACY
 
