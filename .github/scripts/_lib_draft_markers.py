@@ -87,7 +87,7 @@ EFFECT_MARKERS_468U = (
     ("4.1", "other than in Your capacity as a Dedicator"),
     ("10.4", "That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else"),  # 議題 112 の T333 (2026-12-12・7.6 型の身元の限り)  # 議題 100 の T266 (2026-12-08・特定の履行の命令を 8.2 が制限しない)  # 議題 90 の G (2026-12-06・You が全員なので献呈者を外す)
     ("8.2", "TO THE FULLEST EXTENT THE LAW PERMITS"),
-    ("8.2", "that the law does not permit to be limited"),
+    ("8.2", "the law does not permit to be limited"),  # 議題 205 (2026-12-28): 1.8 の 8.2(b) が関係代名詞の that を落とした。限りは残る・1.7 にも当たる
     # 1.4 §15.2 (T129)・§16.3 (E2)
     ("9.2", "treated as severed there only"),
     ("10.3", "rights of their own"),
