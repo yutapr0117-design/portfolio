@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-24
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -320,7 +320,7 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 |---|---|---|---|
 | P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。黙示の許諾が及ぶとしてもそのソフトウェアの使用についてで、そこから生じたモデルの販売へ及ぶ根拠は条文に無い |
 | P1 範囲が作品・寄与に閉じる（S1）| 58 | **範囲** | 代表: Apache-2.0 *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。モデルの性質や学習の手法についての請求項で、寄与が実施しないものは外れる |
-| P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）** | 下表 |
+| P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）**（EUPL の範囲は、モデルが派生著作物でない場合に限って欠ける・2026-12-29）| 下表 |
 | P3 作品を超える対象を名指す（S3）| 4 | **範囲 + 条件（+ 終了）** | 下表 |
 
 **P2・P3 の 7 本（逐語）**:
@@ -328,12 +328,14 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 | ライセンス | 範囲の限定 | 条件 | 終了 |
 |---|---|---|---|
 | BlueOak-1.0.0 | *"Each contributor licenses you to do everything with this software that would otherwise infringe any patent claims they can license or become able to license."* —— このソフトウェアで行う行為と請求項の関係を確認する必要がある。モデルの使用・販売を名称だけで範囲外とは断定できない（[原文](https://opensource.org/license/BlueOak-1.0.0)） | *"The rules of this license are both obligations under that agreement and conditions to your license."* / Notices *"You must ensure that everyone who gets a copy of any part of this software from you, with or without changes, also gets the text of this license or a link …"* | Excuse は、Notices 違反を**書面で通知された後 30 日以内に、遵守のため実行可能なすべての措置を取れば許諾を保持できる**と定め、それをしなければ終了するとする（[公式本文](https://blueoakcouncil.org/license/1.0.0)・2026-11-30 照合）。Reliability の撤回禁止と、この条件付きの終了は別である|
-| EUPL-1.1 / EUPL-1.2 | *"to any patents held by the Licensor, to the extent necessary to make use of the rights granted on the Work under this Licence"* —— Work に与えた権利の行使に必要な範囲 | *"The grant of the rights mentioned above is subject to some restrictions and obligations imposed on the Licensee"*（Attribution right・Copyleft clause）| *"The Licence and the rights granted hereunder will terminate automatically upon any breach by the Licensee of the terms of the Licence."* |
+| EUPL-1.1 / EUPL-1.2 | *"to any patents held by the Licensor, to the extent necessary to make use of the rights granted on the Work under this Licence"* —— Work に与えた権利の行使に必要な範囲。**ただし EUPL-1.2 の第 1 条は The Work を [*"the Original Work or its Derivative Works"*](https://opensource.org/license/eupl-1-2)（1.1 は *"and/or"*）と定め、どこまでが派生著作物かは第 15 条の国の著作権法に任せる（*"this extent is determined by copyright law"*）。モデルを派生著作物と見る国の法では、特許の許諾がモデルに付いていく読みを排除できない（2026-12-29 追記・OSI の頁を要約の道具で引いた。原文の byte は未照合）** | *"The grant of the rights mentioned above is subject to some restrictions and obligations imposed on the Licensee"*（Attribution right・Copyleft clause）| *"The Licence and the rights granted hereunder will terminate automatically upon any breach by the Licensee of the terms of the Licence."* |
 | CERN-OHL-P-2.0 | §6.1 *"patent license to Make, have Made, use, offer to sell, sell, import, and otherwise transfer the Covered Source and Products, where such licence applies only to those patent claims licensable by such Licensor that are necessarily infringed by exercising rights under the Covered Source as Conveyed by that Licensor"* —— Products（*"any device, component, work or physical object … arising from the use, application or processing of Covered Source"*）は**モデルを含みうる**が、請求項は「Covered Source の権利の行使で**必然的に**侵害されるもの」に限る | §4 *"You may Make Products, and/or Convey them, provided that You ensure that the recipient of the Product has access to any Notices applicable to the Product."* | §6.1 *"irrevocable (except as stated in this section 6, or where terminated by the Licensor for cause)"* / §6.2 **Covered Source / Product の侵害を主張する特許訴訟、またはこの Licence で許諾された特許の無効・執行不能の確認**を求めたとき *"any rights granted to You under this Licence shall terminate"* |
 | CERN-OHL-S-2.0 / CERN-OHL-W-2.0 | [S](https://opensource.org/license/cern-ohl-s-2.0) / [W](https://opensource.org/license/cern-ohl-w-2.0) は各 **§7.1**（P の §6.1 に対応）。*"necessarily infringed by exercising rights under the Covered Source as Conveyed"* の限定を持つ。S / W の §6.1 は無保証の条である | 互恵（S は強・W は弱）の頒布条件 | §7.1 *"irrevocable (except as stated in subsections 7.2 and 8.4)"* / §7.2 は P の §6.2 と同文 |
 | UPL-1.0 | *"(ii) the Larger Works (as defined below) … (b) any piece of software and/or hardware listed in the lrgrwrks.txt file if one is included with the Software"* —— 作品を超える対象は `lrgrwrks.txt` で指定した Larger Works。後から生じることだけを理由にモデルを除外はできず、指定と *to which the Software is contributed* に当たるかを読む（§1.136 の R6・2026-11-30 訂正） | *"This license is subject to the following condition: The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | （終了の定めは無い。条件は在る）|
 
 **表の範囲（2026-11-30 補足）**: 条件と終了の欄は、同じ組み合わせでないことを示す条の抜粋であり、受領者の負担をすべて列挙したものではない。[CERN-OHL-P-2.0 の OSI 承認本文](https://opensource.org/license/cern-ohl-p-2.0)の §5.2 末尾は、You に対し、その利用に関する責任・費用・損害・手数料等（第三者からの請求を含む）から Licensor(s) を免れさせる約束も課している。同じ条の前半にある Licensor の責任制限や、§4 の通知の条件とは区別して読む必要がある。どの場面で何を負担するか、どこまで法的に効くかは本比較では確立していない。
+
+**EUPL も、モデルを派生著作物と見る法の下ではモデルに届きうる（2026-12-29 追記・上の行）。差は条件と終了に残る。**
 
 **したがって**: CERN-OHL-P / S / W の 3 本はモデルに届く読みを持ち、3 本とも条件と終了を持つ（**この 3 本との差の根拠は条件と終了であって、請求項の範囲ではない** —— 「必然的に」の限定は §8.4 の因果の限定と比べて優劣を言えない）。**UPL も指定したモデルに届く構成を排除できない**（§1.136 の R6）。UPL との差として残るのは、別の一覧での指定を要することと通知条件である。旧文の「モデルに届きうるのは 3 本」は、この可能性を落としていた（2026-11-30 訂正）。
 条件の無い 3 本（P0）は特許の明示の許諾を持たない。**141 本のどの 1 本も、範囲・無条件・終了なしを同時には満たさない。**
@@ -350,7 +352,7 @@ D は 3 つの請求項を持つ。C1 は R が選んだ学習の手法の請求
 | ACD-1.4 草案 | **C3 は持つ。C1・C2 は持たない**（侵害する特徴が Work の内容から生じない）。(2)(3) は許諾を終わらせない |
 | CERN-OHL-P-2.0 | C3 が *"necessarily infringed by exercising rights under the Covered Source"* に当たるかは読みに依存する。**当たるとしても** (2) の Covered Source の複製には [§3.1](https://opensource.org/license/cern-ohl-p-2.0) の Notice 保持が掛かる（Product を渡す条件は §4）。(3) が D を相手にするだけでは §6.2 の終了を導けない。Covered Source / Product の特許侵害、または許諾された特許の無効・執行不能という同項の対象に当たるかを別に確認する |
 | BlueOak-1.0.0 | M の販売は *"everything with this software"* の外と読むのが素直。仮に内と読む場合、(2) は Notices の不履行だが、**その事実だけでは Excuse による終了は決まらない**。書面による違反通知の後 30 日以内に遵守のため実行可能なすべての措置を取れば許諾を保持でき、それをしなければ終了する。設例は通知の方式と是正措置を定めていない |
-| EUPL-1.2 | C は *"necessary to make use of the rights granted on the Work"* ではない。(2) は Attribution right の違反で *"terminate automatically"* |
+| EUPL-1.2 | M が Work の派生著作物でなければ、C は *"necessary to make use of the rights granted on the Work"* ではない。M を派生著作物と見る国の法では、M の頒布と使用に必要な C3 だけでなく C2 も許諾に入りうる（因果の限定が無いので、その場合の範囲は ACD-1.4 より広い。C1 は決めていない・2026-12-29 訂正: 旧文は場合を分けずに「ではない」と書いていた）。どちらでも (2) は Attribution right の違反で *"terminate automatically"* |
 | UPL-1.0 | この例では M が lrgrwrks.txt の指定に入らないと仮定する。指定に入る場合は §1.136 の R6 の読みが残るが、(2) は条件の違反 |
 | Apache-2.0 | C は寄与が必然的に侵害する請求項ではない。(3) は Work の侵害を主張する訴訟なら終了（*"alleging that the Work … constitutes direct or contributory patent infringement"*）|
 
