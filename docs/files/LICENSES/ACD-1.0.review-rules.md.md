@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-02
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -86,3 +86,15 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md (切り出し元・アーカイ
 - **監査人**: 各節は取得日を持ち、逐語は `rounds/` に在る。
 - **第三者**: ここに在るのは**公表ページの引用と、それを我々に当てた結果**であって、
   OSI の見解の要約ではない。
+
+
+## 原典の鮮度境界（2026-12-30 再確認）
+
+本 file が引く公式ページは動くため、2026-09-11 の保存本文を現行とみなさない。2026-12-30（JST）に https://opensource.org/licenses/review-process と https://opensource.org/osd を再取得し、ページ自身の更新表示、見出し、引用アンカーを照合した。
+
+- review-process は提出手順と新規ライセンスの 8 条、osd は OSD 1〜10。両者を一つの基準表に混ぜない。
+- 現行ページの更新表示、取得日、保存スナップショットを分けて記録し、大小文字を含む見出しの誤検索を不在の証拠にしない。
+- 個人発言・委員会勧告・理事会決定は公表規則ではない。発話主体、URL、取得日を残す。
+- 公式ページの将来変更、アンカー移動、解釈差、承認の不保証は未確認・不利な側として残す。
+
+**作成: OpenAI Codex (ChatGPT) · AI-generated**
