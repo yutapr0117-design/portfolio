@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -468,7 +468,8 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > beyond the work and carries neither. That — not the idea that a patent
 > grant can follow what is made from the work — is what is new. The breadth
 > is also the cost. The
-> reasoning is in Section 8.4's own text: Section 1.5 excludes patents from
+> reasoning stood in Section 8.4's own text from ACD-1.0 to ACD-1.3; ACD-1.4 keeps the
+> grant and leaves the reasoning out. It is this: Section 1.5 excludes patents from
 > "Covered Rights", so Section 6.4 by itself leaves computational use permitted
 > as a matter of copyright while leaving a patent-shaped hole in the same place.
 > ACD-1.0's Section 8.3 rejected any reading that reserves a patent right of the Dedicator in respect of the Work, so an
