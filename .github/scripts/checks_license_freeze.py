@@ -180,6 +180,7 @@ def run(ctx):
     from submission_gate import posted_problems as _pp453c
     _fz453c = ROOT / "LICENSES" / "FROZEN.md"
     _bad453c = _pp453c(_fz453c.read_text(encoding="utf-8")) if _fz453c.exists() else []
+    _bad453c += posted_marker_selftest_errors()
     _bad453c += draft_posting_selftest_errors()
     from submission_gate import clock_selftest_errors, decision_selftest_errors, marker_timeline_selftest_errors
     _bad453c += decision_selftest_errors() + clock_selftest_errors() + marker_timeline_selftest_errors()
