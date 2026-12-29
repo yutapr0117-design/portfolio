@@ -147,6 +147,25 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **逆側**: 受け手にも献呈者にも重い答えである。`QUESTION-INDEX.md` の個人データの行は 1.4 の字（5.2(d) にデータ保護は無い）で書かれていて、1.7 では逆になりうる（known-limits 第 3 節 8 項）。出す版を替える日に直す。
 
+## Distribution without an additional licence (OSD 7)
+
+**Q. Does a person who receives the Work through a redistribution have to sign a new licence, or accept a distributor's terms, before the ACD rights apply?**
+
+> **English (ACD-1.7 draft):** The text is designed so that the answer is no. Open Source Definition 7 says that rights attached to a program must reach every recipient without an additional licence execution. Section 2.4 gives each person the licences directly from the Dedicator, whoever supplied the Covered Material, from the moment the Dedicator applies this Dedication, even without the person's prior receipt or action. Sections 4.1 and 4.2 add that the recipient need not know of or accept this Dedication, and, if a law requires acceptance, the Dedication is an irrevocable offer to everyone. Section 4.3 permits redistribution on terms chosen by the distributor; those terms govern what that distributor gives and do not narrow what the Dedicator gave. Thus a downstream recipient is not asked to sign a second ACD agreement merely because the Work was passed on.
+
+> That conclusion has limits which a reviewer should test rather than assume away. Section 10.2 is the rule for when a person applies this Dedication to material. Merely copying another person's notice does not, by itself, make the copier a new Dedicator; a notice must be used in a way a reasonable recipient would understand as applying it. A narrower notice can also place identified material under other terms. Section 10.4 separately governs Contributions and requires excluded material to be identified. If the original application, notice, or scope cannot be established, the recipient cannot infer an ACD grant from the presence of a file alone. This is a traceability risk, not a requirement that a recipient execute an additional licence.
+
+**確認表（条文から追試できる境界）**
+
+| 場面 | 追う条 | 読める帰結 | 残る確認点 |
+|---|---|---|---|
+| Dedicator が有効な notice と共に公開 | §2.4, §10.2 | 受領者は Dedicator から直接、追加署名なしで権利を持つ | notice が対象物を特定しているか |
+| 受領者が再配布 | §4.1〜§4.3 | 再配布者の条件は「その人が与える物」に限られ、元の許諾を狭めない | 実際に何を同梱・表示したか |
+| notice をただ残すだけ | §10.2 | それだけでは新たな適用にならない | reasonable recipient が適用と理解できる形か |
+| Contribution に除外部分がある | §10.4 | 除外範囲を伴う形で示す必要がある | 除外者・範囲が識別可能か |
+
+OSI の [OSD 7](https://opensource.org/osd) と [License Review Process](https://opensource.org/licenses/review-process) の観点では、この区別を「追加ライセンス不要」と「適用・範囲の証拠不足」に分けて提示する。これは承認を保証する主張ではなく、提出者が実際の配布経路と反例を示すための回答材料である。
+
 ## 出す版を替える日にすること
 
 1. この冊の引用と条番号を、確定した 1.7 の字に当て直す。
