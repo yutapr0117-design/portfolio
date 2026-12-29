@@ -8,7 +8,7 @@ canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md
 
 # If you were going to ask — where the answer already is
 
-There are **513** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **514** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -132,6 +132,7 @@ Filename links open the referenced document; the section, question and register 
 
 | Question | Where |
 |---|---|
+| If a permission is left unused, can India or EU law return it to the rightsholder? | **ACD-1.4 answers the text-level question in §2.3, but not the result in every jurisdiction.** India §19(4)/§30A and EU DSM Article 22 are distinguished in [ACD-1.0.review-responses-clauses.md](ACD-1.0.review-responses-clauses.md) §2; the exclusive/non-exclusive classification and local enforceability remain open. |
 | What happens where abandonment is ineffective? | [`jurisdictions.md`](ACD-1.0.jurisdictions.md) — questions, not conclusions, by jurisdiction. In the text: where surrender is unavailable but waiver is possible, §3.3 waives; the §4.1 licence is granted independently of §3, and You *"are not required to determine whether Section 3 is effective in any jurisdiction"* (§4.4) |
 | If a court treats this as a bare licence given for nothing, can the Dedicator revoke it? (the argument is from `license-discuss`, 2004) | **Open, and we do not claim otherwise.** §§2.2, 3.1 and 4.1 say that the grant is irrevocable, and in §2.5 the Dedicator promises not to call it revocable for want of consideration. Whether any of these survives that argument is not decided by the three judgments we record. [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), the question on §2.5; [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md), question 1 |
 | **Has a lawyer looked at it, and what would you ask one?** | **No legal review yet.** [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) — ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |

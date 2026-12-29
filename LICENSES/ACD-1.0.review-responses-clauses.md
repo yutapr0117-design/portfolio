@@ -145,6 +145,18 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 ### §2 SCOPE AND EFFECT
 
+**Q. If a permission is left unused, can India or EU law return it to the rightsholder? (India Copyright Act §19(4) and §30A; EU DSM Directive Article 22)**
+
+> **English (ACD-1.4):**
+>
+> ACD-1.4 addresses non-use in its text, but does not claim to override mandatory local law. Section 2.3 says that, to hold a permission, You need not act, and that nothing You do or fail to do can cause You to lose one. Read with Section 2.4, each grant operates independently. In the India snapshot, Section 19(4) says an assignment is deemed to lapse after one year of non-exercise unless otherwise specified, and Section 30A applies Sections 19 and 19A, with necessary adaptations, to a licence under Section 30. Section 2.3 is therefore the relevant contrary specification in the submitted text; that is a text-level answer, not a conclusion that an Indian court must accept the characterisation in every setting.
+>
+> The EU snapshot is narrower. Article 22 concerns an exclusive licence or transfer and lack of exploitation; Recital 82 preserves free authorisation, including non-exclusive free licences, and Article 23(2) excludes authors of computer programs from Articles 18–22. A non-exclusive public permission and an exclusive exploitation grant must not be treated as the same case. Whether a national implementation reaches this Dedication, and whether a particular permission is exclusive, remains a question of applicable law and facts.
+>
+> These are the limits of the records we checked. The India and EU extracts and the comparison of approved texts are repository snapshots, not legal advice; we have not established the result in other jurisdictions. The answer should therefore be read as disclosure of the text's intended response and of the remaining legal uncertainty, not as a guarantee of irrevocability.
+
+**なぜこう答えるか**: LICENSES/rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt はインド 19 条 4 項の “unless otherwise specified in the assignment” と 30A 条の準用を記録する。LICENSES/rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt は EU 22 条の exclusive / lack of exploitation と、前文 82 の無償・非独占の許諾、23 条 2 項のプログラムの除外を記録する。したがって 1.4 の §2.3 を 1.6 の後発の変更だけとして扱わず、提出対象の条文に既にある効力と、法域ごとに残る反証可能な不確実さを同じ場所で示す。承認・法的効力はいずれも断定しない。
+
 **Q. §2.2「irrevocable」と言うが、各国法で本当に撤回不能か。**
 
 > **English:**
