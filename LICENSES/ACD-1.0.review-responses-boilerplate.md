@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -729,7 +729,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L29-L30),
 > and wrote in 2026 that under MIT ["it is reasonable to infer consent to modifications or an implied
 > agreement not to exercise moral rights"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L31-L32)
-> as far as the licensed uses need it. The risk they reported in September 2024, from a legal review in theirs
+> as far as the licensed uses need it. The risk they reported in September 2024, from a legal review in their
 > organisation, was in an approved licence whose grant they read as ["limited to copyright and may not include
 > moral rights"](rounds/2024-09-license-review-ai-process-sado-training-data-publicity-observed.txt#L37-L38):
 > use in Japan could be stopped. In our reading ACD-1.4 is on that side of their line, because it leaves Moral Rights out of the
