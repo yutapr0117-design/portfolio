@@ -163,10 +163,14 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
     (0, [])
     >>> sent_license_problems(one + '\n' + four, texts)
     (2, [])
+    >>> sent_license_problems(four + '\ntrailing text', texts)[1] != []
+    True
+    >>> sent_license_problems(one + '\n' + four + '\ntrailing text', texts)[1] != []
+    True
     """
     bad = []
     headers = list(LICENSE_HEADER.finditer(sent))
-    for header in headers:
+    for index, header in enumerate(headers):
         version = header.group(1)
         name = next((n for n in (f'ACD-{version}.txt', f'ACD-{version}-DRAFT.txt') if n in texts), None)
         if name is None:
@@ -178,12 +182,17 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
             bad.append(f'{name}: 正本の版付き本文見出しが無いか、版が違う')
             continue
         expected = source[start.start():].split()
-        actual = sent[header.start():].split()
+        # A file may contain multiple bundled messages. Bound each license body at the
+        # next version header so an extra trailer cannot be silently accepted as a prefix.
+        end = headers[index + 1].start() if index + 1 < len(headers) else len(sent)
+        actual = sent[header.start():end].split()
         mismatch = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b), None)
         if mismatch is not None:
             bad.append(f'{name}: 語 {mismatch} 番目で食い違う (正本={expected[mismatch]!r} / 送信={actual[mismatch]!r})')
         elif len(actual) < len(expected):
             bad.append(f'{name}: 途中で切れている ({len(actual)} 語 / 正本 {len(expected)} 語)')
+        elif len(actual) > len(expected):
+            bad.append(f'{name}: 正本の後に余分な語がある ({len(actual)} 語 / 正本 {len(expected)} 語)')
     return len(headers), bad
 
 
