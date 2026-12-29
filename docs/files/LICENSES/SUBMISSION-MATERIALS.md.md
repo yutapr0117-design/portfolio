@@ -20,6 +20,11 @@ canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md
 
 提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET を参照し、条番号と値をその版に当てる（現在は確定した 1.4）。変わる数を測り直すコマンドは §0 にある。§B.0 の語数は材料の量で、送るメールの目安にはしない。
 
+## Current state
+
+The source's 2026-11-25 note is a historical observation, not a current status. Check `LICENSES/FROZEN.md` `POSTED-VERSION` / `POSTING-REJECTED` markers and rerun `python3 .github/scripts/submission_gate.py <version>` for the current 30-day window, rejection, and reachability state. This mirror does not claim that a submission was received or that a window started.
+
+
 基準 4 の明晰さは、読みの記録と修正の記録を持つことだけでは証明できない。errata の Status を版ごとに読み、
 後継草案での修正を提出対象 1.4 の修正に数えない。E95 と E96 は、旧「見つけたものは閉じた」という説明に対する具体的な反例である。
 基準 6 は受領者だけでなく Dedicator・寄与者の役割にも当てる。受領者の無条件の許可を、Dedicator の約束や
