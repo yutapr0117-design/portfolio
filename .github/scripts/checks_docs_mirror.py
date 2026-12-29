@@ -302,11 +302,12 @@ def run(ctx):
             for _required in ["file:", "audience:", "last-updated:", "canonical-ref:"]:
                 if not re.search(rf"^{_required}", _fm_body, re.MULTILINE):
                     _bad97.append(f"{_md.relative_to(_docs97_dir)}: missing {_required}")
+            _relmd97 = _md.relative_to(_docs97_dir).as_posix()
             if _relmd97 == "LICENSES/ACD-1.0.submission.md.md":
                 _canonical97 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
                 if _canonical97.is_file():
                     _canonical_text97 = _canonical97.read_text(encoding="utf-8")
-                    _canonical_fm97 = re.match(r"^---\\s*\\n([\\s\\S]*?)\\n---\\s*\\n", _canonical_text97)
+                    _canonical_fm97 = re.match(r"^---\s*\n([\s\S]*?)\n---\s*\n", _canonical_text97)
                     _canonical_date97 = re.search(r"^last-updated:\\s*(\\d{4}-\\d{2}-\\d{2})\\s*$", _canonical_fm97.group(1), re.MULTILINE) if _canonical_fm97 else None
                     _mirror_date97 = re.search(r"^last-updated:\\s*(\\d{4}-\\d{2}-\\d{2})\\s*$", _fm_body, re.MULTILINE)
                     if _canonical_date97 and _mirror_date97 and _canonical_date97.group(1) != _mirror_date97.group(1):
@@ -314,7 +315,6 @@ def run(ctx):
                             f"{_relmd97}: last-updated {_mirror_date97.group(1)} != canonical {_canonical_date97.group(1)}"
                         )
             # file: self-coherence — 値が mirror 自身の派生ソースパスと一致するか
-            _relmd97 = _md.relative_to(_docs97_dir).as_posix()
             if _relmd97.endswith(".md"):
                 _derived97 = _relmd97[:-len(".md")]
                 _filefld97 = re.search(r"^file:\s*(\S+)", _fm_body, re.MULTILINE)
