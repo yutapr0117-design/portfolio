@@ -16,8 +16,9 @@
 | 7 | 1.3・1.11（2 か所）・10.2 | 1.3 の一般規則の文と "Section 7.2 states how they are bound." を 1 文目へ畳む（"personally or through another with that person's authority"）／1.11 の 2 つの印の時を "when sent" / "when submitted" の対のまま it is を落とし、"in the material or a record published with it"・"as to that person and anyone" に／10.2 "Leaving in place a notice received with material, even when adding material of one's own beside it, is not by itself …" | −31 | 議題 200（5/0/0・2 版目で束 7 の 1.11 を併合） | 作成: OpenAI Codex（ACD17-R27 8023・JOIN28-1288・JOIN28-0730・zip 1228r の束 7）。組み・反例 4 回: Claude |
 | 8 | 4.1 | "other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states" → "other than in Your capacity as a Dedicator or, even if You are not one, so far as Section 7.2 binds You, or as Section 8 states"（LH-98 の割れ A を閉じる・7.2 の句を独立の例外に） | +7 | 議題 201（5/0/0） | 作成: OpenAI Codex（SCOPE28-0002・CASE28-0006・TERMS17-0007）。比べ・反例 3 回: Claude |
 | 9 | 2.3 末段・3.1・6.1・10.7 | 2.3 末段の限りを寄与ごとに（"to a Contribution only as Section 10.4 states" … "subject matter in that Contribution"・LH-144）／3.1 の撤回の力から代理の分を外す（"otherwise than solely as another person's representative"・LH-150）／6.1 "the Work or of anything else"／10.7 "which the authors of this text give irrevocably"（LH-109・開示 17） | +6 | 議題 202（5/0/0） | 作成: OpenAI Codex（JOIN28-0064・REVISE28 0059/0072/0076・DUO28-0008/0010・REPLAY28 84019・RECAST55 0021/0331）。比べ・反例: Claude |
+| 10 | 1.7 末文・8.2(b) | 1.7 末文の主語を定義語に（"A Patent Claim remains one after the Dedicator ceases to own it, and a claim of a patent later granted on an application the Dedicator owned or controlled when applying this Dedication or at any later time is a Patent Claim."）／8.2(b) の that を落とす | −12 | 議題 205（5/0/0・clause18 の束 8 の残りと束 5） | 作成: OpenAI Codex（zip 1228s 系）。組み・反例: Claude（前の 5 人と本文の独立の読み手 1 回） |
 
-**いまの語数**: 5,249。
+**いまの語数**: 5,237。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -65,6 +66,9 @@
 採らない（反例後）: LH-49 'Lower-case "work" is not the defined term.'（+7・採ってよいが審査者が問う見込みが低く開示 7 で足りる）・LH-149 "A lossless change of encoding yields a copy."（非可逆の変換は Result という反対解釈の種）・LH-115 "Covered Rights also exclude title to physical objects."（議題 112 の「名指さない」に反する）。
 逆側: (1) 2.3 末段の主語が寄与になり、1.3 の Work の数え方と並べて読む負担が増える。同じ寄与者が 10.4 の寄与を複数持つ時、寄与 A と B をまたぐ組み合わせは "that Contribution" の限りの外かが残る（門の読み手の見る所・統合）。(2) 3.1 の句は 1 つに 2 つの限り（otherwise than・solely）を持ち、承認済みの本に同じ限りの前例が無い。(4) 約束の字が強いほど、対価の無い許しの法で約因の論点を呼ぶ（採掘）。
 
+**10（議題 205）**: 効果は 1.7 と同じ（受け手が失う物は無い）。1.7 末文の主語 Patent Claim は 1 文目の定義（owns, solely or jointly, or controls, when applying … or at any later time）を経るので、共有も時点も運ばれる。場面で同じと確かめた（採掘）: 適用の時に支配だけで後に所有して売った請求項は両方で生き残る、支配だけで一度も所有せず支配を失った請求項は両方で生き残りの文の外、適用の前にだけ所有した請求項は両方で外（LH-107）。時の句は分詞 applying の主語が Dedicator なので "owned or controlled" に掛かると 1 つに決まり、旧の "at such a time" の先行詞を探す負担が消える。1 文のままなので T429・T467 の型（文を分けて such a time が割れた）に当たらない。LH-117 (i) の出願の句は残る。継続・分割の出願を足す形（束 8 の最初の狙い）は "benefit of the filing date" が米・欧・日の制度を過不足なく受けるかを確かめられないので採らず、開示の LH-117 の項に残す。8.2(b) は 2.1 の "any Covered Right the law permits to be waived" と同じ型。(a) との境・9.1 の "does not apply to Section 8" は動かない。compare_parallel_clauses --compare は、この変更が持ち込んだ片落ちを 0 と出した（1.6 の並びの文との字面の差は旗にならない）。機械: 468u の 8.2 の目印は基本の一覧で "the law does not permit to be limited" へ（1.7 にも 1 回当たる・機械層）。旧の 1.7 末文と 8.2(b) の "that" を逐語で引くのは 1.5・1.6 の本文と冊、acd-1.7-trials の試作と比べの記録だけで、入口には無い（採掘・ドシエの grep）。
+逆側: (1) "remains one" を「適用の日に Patent Claim だった物だけ」と読む余地（門の見る所・統合）。1.8 の開示 37 項（提出と公開の間だけ持った権利）の字に「at any later time を経る」と 1 句（ドシエ）。(2) one を翻訳の席が "a claim" と取る余地（取っても効果は同じ・採掘）。(3) 束 5 の「排除は禁じるが上限は許す責任」の割れは閉じず、開示 第 3 節 7 項（LH-12）に 1 文を足した（ドシエ・docs/limits17-j-1228）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -88,3 +92,4 @@
 - 7: LH-112・LH-123 の根拠の引用（when it is sent / when it is submitted）・known-limits 29 項に写しを配るだけのサーバの場面（LH-146・束 7・ドシエ）・1.8 の想定問答の 1.3 の問い（ドシエ）。
 - 8: 開示 16 項（割れ A は 1.8 で閉じた・割れ B は残る・ドシエ）・1.8 の一覧の 1.7-28 の行・LH-98 の行（割れ A を閉じた）。
 - 9: 開示の LH-144・LH-150・LH-147（団体の事実で割れる 1 行）・開示 17（取り消せるかは閉じた・後の Steward と the authors は残る・法による）・6.1 の広い読みを A として 1.8 の差の冊へ（ドシエ）・想定問答の 3.1 の 1 問（ドシエ）・468u の版ごとの目印を 1.8 の確定の日に基本の一覧へ畳む（機械層）。
+- 10: UNIQUE-READING §1.7（T467）・T322・T375・T474・LH-107・LH-117 の引用（FIRST-CLARITY の 504・671 行は過去の字の記録なので直さない）・開示 37 項と 7 項（ドシエ）。
