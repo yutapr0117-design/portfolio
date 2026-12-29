@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -490,6 +490,49 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 > This states the structure rather than the conclusion, because how a prior commitment interacts
 > with a later unconditional grant is exactly the kind of question no lawyer has looked at
 > (`ACD-1.0.jurisdictions.md` §10).
+
+#### Can a company that holds patents on a standard publish the reference implementation under ACD and still charge for the patents? (English, added 2026-12-30)
+
+> Added for issue #22163; reference material, and the owner answers in their own words. We know of nobody who has put this to ACD, but `license-review` has discussed the
+> case. In 2009 the MXM Public License, a version of the MPL with some patent terms removed, was submitted for the reference implementation of an MPEG standard.
+> The submitter explained the removal:
+> [*"none of the contributors would have accepted to encapsulate their patents in a FOSS license without the ability to ask for a license separately from the copyright"*](rounds/2009-04-license-review-mxm-public-license-observed-1of4.txt#L35-L37).
+> Russ Nelson wrote that the text [*"obviously does not comply with the Open Source Definition's term #7"*](rounds/2009-04-license-review-mxm-public-license-observed-2of4.txt#L655-L655),
+> Richard Fontana that it [*"clearly puts the user on notice"*](rounds/2009-04-license-review-mxm-public-license-observed-1of4.txt#L457-L458) that royalties may be due, and Lawrence Rosen that the
+> [*"patent owners intend to demand royalties and a separate patent license"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L379-L380).
+> The committee's report to the Board ended its MXM entry [*"Recommend: no approval"*](rounds/2009-09-to-11-license-review-committee-report-and-falcon-observed.txt#L26-L26).
+> Our record holds no Board vote, and the other quotations are individual opinions.
+>
+> **Not for its own patents that the published code practises, if that company is the one that applies ACD-1.4. Patents that others hold, and most of the rest of the standard, stay outside.**
+>
+> | Who holds the patent, and what is done | Under ACD-1.4 |
+> | :-- | :-- |
+> | The Dedicator owns it, and the code as published practises it | **Free**, for the code and for anything derived from it, as far as the infringement comes from what the published code contains (§8.1). §8.6 adds a promise not to assert the claim, or help anyone else to, for those acts |
+> | The Dedicator put it in a patent pool and still owns it | **The same, if the pool holds only a non-exclusive right.** §8.5 asks whether another agreement stands in the way only when the Dedicator *controls* a claim without owning it (errata E91) |
+> | The Dedicator gave the pool or anyone else an exclusive licence before applying ACD | Granted on the words, but **the exclusive licensee may still be able to sue**. ACD cannot take back what that person already has |
+> | Another member of the standards group, or a separate company in the same group, holds it | **Not granted**, unless the Dedicator has the right to license it without breach or payment (§8.5). The text says in general that others' rights may be infringed (§8.5, §13.2); nobody has to name a patent they know of. A member who sent in code as a Contribution, and did not state otherwise, licenses its own claims as to that Contribution (§2.6), not its other patents |
+> | A part of the standard that the published code does not contain, written by someone else | **Not covered by §8.1**, which asks that the infringement be *"caused by subject matter contained in the Work as made available by the Dedicator"* |
+> | Only the specification document is under ACD | Code that an automated system produces from it: **on the words, covered.** §8.4 reaches an *"output"* of Computational Use, including *"a feature that the Work teaches"*. Code written by hand from it: **unclear, and we would not rely on it**, because whether such code is *"derived from"* the document (§8.1) is open |
+>
+> **So does the MXM problem come back?** Half of it does not. The MXM text kept the licensor's own patents back, apart from a limited promise. ACD-1.4 has no such
+> words, and whoever applies it licenses its own claims for the acts that §§8.1 and 8.4 describe and cannot end that licence under ACD (§8.2).
+> **The other half can.** Bruce Perens pointed out in the same review that
+> [*"Other organizations are participating, and they are the patent holders"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L275-L275). Under ACD-1.4, too, a group can have a
+> member without patents apply the text while the holders stay outside ([`against-2.md`](ACD-1.0.against-2.md) #310). On its words Apache-2.0 reaches further here: it counts companies
+> under common control as one licensor. UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent do not, and none of them reaches a holder outside the company.
+> Nelson's own answer to whose patents a licence must cover was
+> [*"The licensor.  We have no control over third-party patents"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L101-L101); Perens was disagreeing with that.
+>
+> **What OSI says about the standard itself.** OSI's policy team (2012) and Simon Phipps, on OSI's blog (2023), object to standards whose patents an implementer
+> can use only after dealing with the patent holder (paraphrased; read through a tool on 2026-12-30:
+> [2012](https://opensource.org/blog/frand-and-open-standards), [2023](https://opensource.org/blog/why-open-source-should-be-exempt-from-standard-essential-patents)).
+> Putting ACD on one implementation does not turn such a standard into an open one. That needs a patent promise for the standard, from every holder.
+>
+> **Before a patent holder applies it.** The licence is irrevocable, it goes to competitors as much as to volunteers, and it also reaches what automated systems produce
+> from the Work (§8.4), which can include a new implementation. A company that lives on royalties for a standard should not put ACD-1.4 on code that practises it.
+> Whether doing so would break a pool agreement or a promise to a standards body, no lawyer has checked.
+
+**この答えの逆側**: (1) 「ほかの持ち主の特許は何も許されない」と自分から書くので、見本の実装に使えば特許が片付くと期待した採用者には弱く見える。(2) 持ち主を分ける形は §1.4 と §8.5 では防げない。関連会社を定義に入れない判断と、その点で Apache-2.0 より狭いことは `ACD-1.4-CLOSED-CLARITY-TRIAL.md` 14.12 に在り、ここでは変えていない。(3) MXM は理事会の議決に至っておらず、委員会の勧めと個人の意見である。(4) 仕様書だけに付けた場合の 2 つの読み（自動の生成物は §8.4 の語では入る・手書きは割れる）は我々の読みである。§8.4 の側は、特許を持つ採用者には重い費用になる（`against.md` #16）。(5) E91 は 1.4 には残り、1.6 で閉じた。
 
 **構造だけ述べて結論を述べていない**のは、`jurisdictions.md` と同じ姿勢による。**助言を得ていない領域で断定しない。** FRAND の約束を持つ請求項を持つなら、適用する前に約束の相手と自分の法務に確かめること（**A32**）。
 
