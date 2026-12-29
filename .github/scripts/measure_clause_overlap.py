@@ -614,8 +614,8 @@ def guard(path: Path) -> int:
     for head, w in _why:
         print(f"#   ・ {w!r}: {head}")
     # 1.8 の草案は LICENSES/ の外 (docs/architecture/acd-1.8-trials/) で書くので、作業中の草案だけを読む 468 系の
-    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・在る条を 1 つも指さない
-    #   Section の参照・80 桁を越える行 —— を、ここで同じ関数で当てる。
+    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・列挙の一部や小項目も含む
+    #   Section の参照の誤り・80 桁を越える行 —— を、ここで同じ関数で当てる。
     from _lib_draft_counts import defined_term_uses
     _, undefd = defined_term_uses(cl)
     dang = unresolved_references(cl, body(_txt))
