@@ -118,6 +118,17 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 > **English (ACD-1.7 draft):** Those patches are not Contributions: Section 1.11 requires a notice *"shown, where the material is submitted, to the person submitting it before it is submitted"*. So Section 10.4 does not dedicate them, and a Dedicator who includes them must list them as material *"submitted for inclusion but … not a Contribution"* (Section 10.4). Nothing changes for people who only receive the Work: their licences do not depend on any screen (Sections 2.4 and 4.2).
 
 **逆側**: メールの経路で、宛先の頁や自動返信が通知を「送る前に」見せたと言えるかは事実で決まる。言えなければ、取り込んだ patch は寄与者が別に Dedication を当てるまで献呈されず、一覧に載せる手間がプロジェクトに残る。材料の作成: OpenAI Codex（ChatGPT）FORK17-0026（12-27 の受けで「見送り」とした設例）・取り込みと条の照合: Claude（ドシエ c6f743）。
+**Q. A model is trained on the Work and on other data. Is it a Result?**
+
+> **English (ACD-1.7 draft):** It can be. Section 1.8 asks only that the data result, *"directly or indirectly, from automated processing of the Work"*, not that the Work be the only input. Nothing in the other data is given: this Dedication *"affects no right held by anyone other than the Dedicator"* (Section 6.1).
+
+**逆側**: Result が広いほど、献呈者自身が混ぜて作ったモデルも Covered Material になる（開示の第 2 節 39 項）。ごく僅かな入力でも当たるかは法と事実によるので、「It can be」より強くは言わない。材料の作成: OpenAI Codex（ChatGPT）DUAL17 の §1.8 の句 3（56 組）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. May I quote part of this text, naming its version, in a document of my own?**
+
+> **English (ACD-1.7 draft):** In our reading, yes. Section 10.5 lets anyone *"freely modify this text"* and forbids only distributing a modified text under a name containing *"Autonomous Commons Dedication"* or an identifier containing *"ACD-"* followed by a digit. Quoting a part and naming where it comes from does not distribute a text under that name. The text does not say this in words.
+
+**逆側**: 引いた部分を自分の条件の本文として使い、版の名を添えると、受け手は ACD のその版そのものだと読みうる。10.5 が禁じる「名の下で改変した本文を配る」に当たるかは、引き方で決まる。材料の作成: OpenAI Codex（ChatGPT）DUAL28-0020（差分そのものは採らない）・取り込みと条の照合: Claude（ドシエ c6f743）。
 
 ## What each layer is for, and what it costs
 
