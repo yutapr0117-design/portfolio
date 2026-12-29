@@ -306,8 +306,38 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
+2. **Check the public copy against the frozen file.** Run this at the repository root.
+   It checks the License URL in §A.0 against the declared target and compares the download
+   byte for byte with the local file verified against `FROZEN.md`. The public file includes
+   the header. The plain-text attachment in §A omits it. Stop on any error and check the
+   URL, the deployment and the local checkout before sending.
+
+   ```sh
+   python3 - <<'PY'
+   from pathlib import Path
+   import re
+   import sys
+   from urllib.request import urlopen
+
+   sys.path.insert(0, ".github/scripts")
+   from prepare_submission_attachment import prepare
+
+   root = Path.cwd()
+   version, _, inputs = prepare(root)
+   packet = inputs[root / "LICENSES/ACD-1.0.submission.md"].decode("utf-8")
+   url = f"https://yutapr0117-design.github.io/portfolio/LICENSES/{version}.txt"
+   if re.findall(r"^License URL:[ \t]*(\S+)[ \t]*$", packet, re.M) != [url]:
+       raise SystemExit(f"Check the License URL in A.0 against {url}")
+   expected = inputs[root / "LICENSES" / f"{version}.txt"]
+   with urlopen(url, timeout=30) as response:
+       if response.status != 200:
+           raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
+       if response.read(len(expected) + 1) != expected:
+           raise SystemExit(f"Public copy differs from frozen {version}")
+   print(f"OK: {url} matches the frozen file ({len(expected)} bytes)")
+   PY
+   ```
+
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
