@@ -65,6 +65,18 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **逆側**: 学習を名指すこと自体が「許しが要る」という規範を育てうる、という批判は残る（1.4 の答え: `review-responses-clauses-2.md` の §6.1 の問い・`against-2.md` #360）。
 
+**Q. A model is trained on the Work and on other data. Is it a Result?**
+
+> **English (ACD-1.7 draft):** It can be. Section 1.8 asks only that the data result, *"directly or indirectly, from automated processing of the Work"*, not that the Work be the only input. Nothing in the other data is given: this Dedication *"affects no right held by anyone other than the Dedicator"* (Section 6.1).
+
+**逆側**: Result が広いほど、献呈者自身が混ぜて作ったモデルも Covered Material になる（開示の第 2 節 39 項）。ごく僅かな入力でも当たるかは法と事実によるので、「It can be」より強くは言わない。材料の作成: OpenAI Codex（ChatGPT）DUAL17 の §1.8 の句 3（56 組）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
+**Q. May I quote part of this text, naming its version, in a document of my own?**
+
+> **English (ACD-1.7 draft):** In our reading, yes. Section 10.5 lets anyone *"freely modify this text"* and forbids only distributing a modified text under a name containing *"Autonomous Commons Dedication"* or an identifier containing *"ACD-"* followed by a digit. Quoting a part and naming where it comes from does not distribute a text under that name. The text does not say this in words.
+
+**逆側**: 引いた部分を自分の条件の本文として使い、版の名を添えると、受け手は ACD のその版そのものだと読みうる。10.5 が禁じる「名の下で改変した本文を配る」に当たるかは、引き方で決まる。材料の作成: OpenAI Codex（ChatGPT）DUAL28-0020（差分そのものは採らない）・取り込みと条の照合: Claude（ドシエ c6f743）。
+
 ## What each layer is for, and what it costs
 
 **Q. A surrender, a licence, a covenant and a waiver over the same work: what does each add?**
