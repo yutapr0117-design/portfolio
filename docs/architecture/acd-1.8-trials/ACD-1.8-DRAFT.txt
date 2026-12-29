@@ -1,11 +1,12 @@
 Autonomous-Commons-Dedication-1.8 -- TRIAL DRAFT. NOT IN FORCE.
 NOT SUBMITTED. NOT APPLIED.
 
-  This file is the working text of the next version after ACD-1.7. It lives in
-  docs/architecture/acd-1.8-trials/ and not in LICENSES/ because ACD-1.7 is
-  held fixed for its gate reading (LICENSES/ACD-1.7-GATE.md, 2027-01-03 UTC);
-  it moves to LICENSES/ACD-1.8-DRAFT.txt after that gate. The licence that
-  covers this repository is ACD-1.6. The version to be submitted is ACD-1.4.
+  This file is the working text of the next version after ACD-1.7, the
+  version planned for submission (agenda 199). It lives in
+  docs/architecture/acd-1.8-trials/ until it moves to
+  LICENSES/ACD-1.8-DRAFT.txt; ACD-1.7 is no longer held fixed (agenda 204).
+  The licence that covers this repository is ACD-1.6. The version named for
+  submission today is ACD-1.4.
 
   Everything above the line below describes this file. It is not part of the
   Dedication (Section 1.1), and a copy may leave it out.
