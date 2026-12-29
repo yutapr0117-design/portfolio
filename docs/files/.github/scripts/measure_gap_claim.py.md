@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_gap_claim.py
 audience: ai, human (新卒), 監査人, OSI license-review participants, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.submission.md §B.0 (この script を「the command is in the repository」と述べている面) / LICENSES/AS-OF.md (測定結果と検証日) / LICENSES/ACD-OSI-BOTTLENECKS.md B10
 ---
 
@@ -21,6 +21,10 @@ canonical-ref: LICENSES/ACD-1.0.submission.md §B.0 (この script を「the com
 `--wp-json F…`（opensource.org の WP API の license ページ。取得元は `https://opensource.org/wp-json/wp/v2/license?orderby=modified&order=desc&per_page=100&page=N` で、道具は取得しない。出力に入力 file の sha256 の先頭と取得元を出すので、取得の記録と結べる）を取れる。2026-10-17 取得の WP 126 本では
 *independent(ly) of* 4 本はすべて別の向き・*fallback* 0・*estoppel* 7 本はすべて黙示の許諾を否定する向き・
 *consideration* 6 本のうち 5 本が条件の対価・信頼を目的と述べる本 0（portfolio-aa の手の測定と一致）。
+
+複数の保存ページを測るときは `--wp-json` を1回だけ指定する。`--wp-json one.json --verbose two.json` と `--wp-json one.json two.json --verbose` は両方のファイルを同じ順で読み、同じ件数と SHA-256 の先頭を出す。後半のページにしかない語も集計する。取得時の全ページを指定したかは手元の取得記録と照合する。
+
+入力指定の重複・混在、引数不足、未知のオプションや余分な位置引数では、先頭だけの集計や既定の SPDX 取得に進まず終了2。ハイフンから始まるファイル名には `./` を付ける。`--self-test` と測定入力は別々に実行する。
 
 ## Why
 
