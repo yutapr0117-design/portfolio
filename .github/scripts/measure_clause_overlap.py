@@ -652,7 +652,15 @@ def guard(path: Path) -> int:
     print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
     if idbad:
         print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
-    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or idbad else 0
+    # 見本の通知の `Full text:` の行 (2026-12-29・機械層 d39bc1・議題 208): 445e は通知の段 (字下げ 11 以上) の行を XML の header と
+    #   照らし、`Full text:` で始まる行だけを可変部 (<alt>) として除く。折り直しでこの行が前の行に繋がると、可変部が header の
+    #   固定の字に混ざり、確定の日に 445e が RED になる (予行で実測した型)。見本の段に、行頭が `Full text:` の行がちょうど 1 つ
+    _ft = [ln for ln in lic.splitlines() if "Full text:" in ln]
+    ftbad = len(_ft) != 1 or not re.match(r"^ {11,}Full text: ", _ft[0]) if _ft else True
+    print(f"# {path.name}: 見本の通知の Full text: の行 {'独立の 1 行' if not ftbad else '崩れ ' + str([x.strip()[:60] for x in _ft])}")
+    if ftbad:
+        print("#   ⚠ Full text: の行は字下げ 11 以上・行頭・1 つだけ (折り直しで前の行に繋がっていないか)")
+    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or idbad or ftbad else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:
