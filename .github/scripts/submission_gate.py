@@ -33,12 +33,22 @@ REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}
 
 
 def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
-    """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
+    """POSTED-VERSION marker の形と版ごとの一意性を検証する (Check 453b が毎回見る・確定の日まで待たない)。
+
+    同じ版の公開到達日が複数あると gate() は最新の日だけを採用して古い証拠を黙って
+    捨てるため、履歴の混在を「30 日経過」と誤って扱える。版ごとに marker を 1 件へ
+    限定し、どの公開記録を根拠にするかが一意になるようにする。
+    """
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
     records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
     if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
         bad.append("POSTED-VERSION: 閉じていないか入れ子になった marker がある")
+    parsed_versions = [match.group(1) for raw in records if (match := POSTED.fullmatch(raw))]
+    for ver in sorted(set(parsed_versions)):
+        count = parsed_versions.count(ver)
+        if count > 1:
+            bad.append(f"POSTED-VERSION {ver}: 同じ版の marker が {count} 件ある —— 公開到達の根拠を 1 件に絞る")
     for raw in records:
         marker = POSTED.fullmatch(raw)
         if not marker:
@@ -61,6 +71,30 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
     return bad
 
+
+def posted_marker_selftest_errors() -> list[str]:
+    """版ごとの marker 一意性を、単一・重複・別版の合成資料で対照する。"""
+    import tempfile
+    from unittest.mock import patch
+
+    errors = []
+    with tempfile.TemporaryDirectory(prefix="acd-posted-marker-") as directory:
+        root = Path(directory)
+        (root / "ACD-9.8.txt").write_text("fixture\n", encoding="utf-8")
+        (root / "ACD-9.9.txt").write_text("fixture\n", encoding="utf-8")
+        url98 = "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/000098.html"
+        url99 = "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/000099.html"
+        marker98 = f"<!-- POSTED-VERSION: ACD-9.8 2026-11-30 {url98} -->"
+        marker99 = f"<!-- POSTED-VERSION: ACD-9.9 2026-12-01 {url99} -->"
+        with patch(__name__ + ".L", root):
+            cases = (("single", marker99, False), ("duplicate", marker99 + "\n" + marker99, True),
+                     ("different versions", marker98 + "\n" + marker99, False))
+            for label, text, expect_duplicate in cases:
+                problems = posted_problems(text, datetime.date(2026, 12, 30))
+                actual_duplicate = any("同じ版の marker" in item for item in problems)
+                if actual_duplicate != expect_duplicate:
+                    errors.append(f"{label}: duplicate detection mismatch ({problems})")
+    return errors
 
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
     """拒否と決定は実在する過去の日付で、決定は一意の proceed であること。
