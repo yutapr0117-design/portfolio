@@ -75,7 +75,7 @@ def self_test() -> int:
                     elif url.endswith("/licenses.json"):
                         data = json.dumps(index).encode()
                     elif url.endswith(".json"):
-                        data = json.dumps({"licenseText": "Ordinary terms permit use."}).encode()
+                        data = json.dumps({"licenseId": Path(url).stem, "licenseText": "Ordinary terms permit use."}).encode()
                     else:
                         data = b"Ordinary terms permit use.\n"
                     return io.BytesIO(data)
