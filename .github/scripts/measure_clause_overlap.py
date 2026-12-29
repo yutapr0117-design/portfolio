@@ -46,7 +46,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
-from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses
+from _lib_english_section_refs import SECTION_REFERENCE as _REF, referenced_clauses, unresolved_references
 
 from moved_clauses import clauses as split_clauses
 from _lib_reliance_wrap import wrapped_reliance
@@ -614,13 +614,13 @@ def guard(path: Path) -> int:
     for head, w in _why:
         print(f"#   ・ {w!r}: {head}")
     # 1.8 の草案は LICENSES/ の外 (docs/architecture/acd-1.8-trials/) で書くので、作業中の草案だけを読む 468 系の
-    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・在る条を 1 つも指さない
+    #   照らしを受けない (2026-12-28・機械層)。字だけで決まる 3 つ —— 使われない定義語・列挙や範囲の一部が欠けた
     #   Section の参照・80 桁を越える行 —— を、ここで同じ関数で当てる。
     from _lib_draft_counts import defined_term_uses
     _, undefd = defined_term_uses(cl)
-    dang = [(k, m.group(1)) for k, v in cl.items() for m in _REF.finditer(v) if not referenced_clauses(m.group(1), cl)]
+    dang = unresolved_references(body(_txt), cl)
     wide = [i for i, ln in enumerate(_txt.split("-" * 80, 1)[-1].splitlines(), 1) if len(ln) > 80]
-    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・指す条の無い参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
+    print(f"# {path.name}: 使われない定義語 {len(undefd)} 件・解決できない参照 {len(dang)} 件・80 桁を越える本文の行 {len(wide)} 行")
     for b in undefd:
         print(f"#   ⚠ {b}")
     for k, e in dang:
