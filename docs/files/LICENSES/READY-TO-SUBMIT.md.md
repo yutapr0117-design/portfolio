@@ -1,17 +1,23 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / docs/architecture/acd-license-rationale.md §5.2
 ---
 
-# LICENSES/READY-TO-SUBMIT.md
+# LICENSES/READY-TO-SUBMIT.md — 現行提出対象 ACD-1.4
 
 ## What
 
-ACD-1.0 が「**レビュー結果を見たいと思える水準に達した**」という判断を、**ファイルの存在**と
-いう外形で表すマーカー。判断日・対象の実測値（節数 / 項数 / 行数 / 純 ASCII）・判断根拠・
+現行提出対象 ACD-1.4 について「**レビュー結果を見たいと思える水準に達した**」という判断を、**ファイルの存在**という外形で表すマーカー。判断日・対象の実測値（節数 / 項数 / 行数 / 純 ASCII）・判断根拠・
 機械強制されている内容・**残る弱点**・人間が行う手順を持つ。
+
+## Current target
+
+`LICENSES/ACD-1.0.submission.md` の `SUBMISSION-TARGET` は `ACD-1.4`。
+対象本文は `LICENSES/ACD-1.4.txt`、提出用 XML は `LICENSES/ACD-1.4.spdx.xml`。
+ルートで適用中なのは ACD-1.6、次版の作業場は `LICENSES/ACD-1.7-DRAFT.txt`。
+`ACD-1.0` の 2026-08-24 時点の測定値は歴史記録であり、現行添付の指定ではない。
 
 ## Why
 
@@ -29,7 +35,7 @@ ACD-1.0 が「**レビュー結果を見たいと思える水準に達した**�
 公開 checkout の本文 hash と実 MIME 添付の bytes・宣言を比べるだけで、過去の投稿の検証済み記録や配信の証明にはしない。
 
 判断は勘ではなく、**レンズを変えて読み、発見がゼロになるまで繰り返す**手順で下した。
-発見数の推移（4 → 2 → 1 → 2 → 0）を本文に記録している。使ったレンズの一覧は
+2026-08-24 の歴史的な発見数の推移（4 → 2 → 1 → 2 → 0）を本文に記録している。使ったレンズの一覧は
 `acd-license-rationale.md` §5.2。
 
 Check 463 の材料表の行・非空・一部の語句の検査と、実際に送る本文・添付の要件照合を分ける。機械検査を内容の正しさや最終メッセージの充足の証明にしない。
