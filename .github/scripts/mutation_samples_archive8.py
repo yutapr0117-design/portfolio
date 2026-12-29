@@ -920,4 +920,13 @@ MUTATIONS_ARCHIVE8 = [
     "replace": "LicenseRef-(ACD)-",
     "check": CHECK,
 },
+    {
+    "name": "Check 513: 1.8 の 2.3 末段から「only as Section 10.4 states」を消す —— 10.4 の道の限りが落ち、版ごとの置き換えの目印 (議題 202) が欠ける形"
+            " (2026-12-28・機械層 d39bc1)。markers_for が 1.8 に新しい字を返さないと、--guard は古い字の欠けしか言わず、この削除を見逃す",
+    "file": TRIALS_DRAFT,
+    "find": "Contribution only as\n       Section 10.4 states, the only material in paragraph (a) with which",
+    "replace": "Contribution,\n       the only material in paragraph (a) with which",
+    "advisory": True,
+    "check": CHECK,
+},
 ]
