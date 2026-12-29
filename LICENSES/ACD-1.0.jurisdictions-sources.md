@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み・この文書の元) / LICENSES/ACD-1.0.against.md (#170 外から届いた法源)
 ---
 
@@ -357,6 +357,42 @@ Work（データセット、文書）である。ドイツの UrhG 42 条（`rou
 
 **ACD への当てはめの限り**: 31a 条 1 項 の無償 jedermann 例外は、ACD の §4 系の授与（将来の態様を含む文言）がドイツで書面形式を免れる足場になる一方、取消権そのものは残る。取消の窓は著作者の生存中に限られる（死亡で消滅）ことは ACD の perpetual な設計に有利だが、生存中は態様ごとの取消が可能で、§2.2 の irrevocable 表示はこの範囲では届かない。不特定多数への公表配布で、個々の利用者が「相手方」として通知を発送する仕組みがどう働くか（住所が知られていない Dedicator について3か月の時計が始まるかを含む）は、条文の文だけでは決まらず、学説・判例の裏付けは Muse も我々も確かめていない。確定した法として書かない。
 
+### 9c-2. EU の AI 法の「自由でオープンソースのライセンス」の免除に、ACD-1.4 を付けたモデルは当たるのか（2026-12-30・Claude Duet・issue 22133）
+
+問いの出所: ACD に向けて問われた記録は無い。OSI の側では、AI 法が「オープンソース」の語に法の重みを与えたことが、AI の定義（OSAID）を作る理由の 1 つに挙げられた（Stefano Maffulli 氏・2024-05・[写し](rounds/2024-05-osi-discourse-certify-open-source-ai-observed.txt#L84-L87)）。日本語の短い記録は `ACD-1.4-RESEARCH-RECORDS.md` に在ったが、審査者の質問の索引から届かず、免除の「ライセンスの側の条件」に 1.4 の条を当てていなかった。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **Not by the licence alone. In our reading ACD-1.4 gives the four permissions the Act asks a licence for, but the exemption also needs things that no licence supplies, and ACD-1.4 requires none of them.**
+>
+> The EU AI Act (Regulation (EU) 2024/1689) has two exceptions that use the words "free and open-source".
+> - **Models.** [Article 53(2)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-53) frees the provider of a general-purpose model from two documentation duties, in paragraph 1(a) and (b). The licence must allow *"access, usage, modification, and distribution of the model"*, and the weights, the architecture and the usage information must be public. Models with systemic risk are left out.
+> - **Systems.** [Article 2(12)](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-2) leaves out AI systems released under such licences, unless they are high-risk or fall under Article 5 or 50.
+>
+> The Commission's [guidelines of July 2025](https://ai-act-service-desk.ec.europa.eu/sites/default/files/2025-07/guidelines_on_the_scope_of_the_obligations_for_generalpurpose_ai_models_established_by_regulation_1cx2atxgq79us4n3x8jfgyy1qlm_118340-3.pdf) (paragraphs 76 to 92) say how it reads the first one. Beside ACD-1.4:
+>
+> | What the guidelines look at | ACD-1.4 | Met by the text? |
+> | :-- | :-- | :-- |
+> | Use without limits by purpose, by number of users, or by a separate commercial licence (paras 80, 83) | §4.3 rules out conditions on *"field of use"* and on *"the scale of use or the number of users served"* | Yes |
+> | Modification (para 81) | §4.2 | Yes |
+> | Distribution, also under different terms (para 82) | §4.2; §4.5 lets You pass it on *"under any terms You choose"* | Yes |
+> | Anyone can obtain the model without payment (para 79) | The permission is free (§4.1), but §5.2(b) leaves the Dedicator free to charge *"for providing a copy"* | **Not by the text.** It depends on what the publisher does |
+> | No payment for access or use, a paid commercial licence beside the free one included (paras 85, 86) | Nothing stops a Dedicator from selling other terms as well, although they cannot take away what ACD-1.4 gave (§2.2) | **Not by the text** |
+> | Weights, architecture and usage information are public (paras 90 to 92) | Nothing requires it. §13.3 says there is no duty to *"continue to make the Work available"* | **No** |
+>
+> So a company can put an ACD notice on a set of weights, keep the architecture to itself, and still not qualify. If it said that the notice made the model exempt, that would be wrong on the Act's own words, and ACD-1.4 has no clause that would stop it from saying so. **What stays even when the exemption applies**: the copyright policy and the public summary of the training content, paragraph 1(c) and (d) ([recital 104](https://ai-act-service-desk.ec.europa.eu/en/ai-act/recital-104)).
+>
+> **A model that was only trained on an ACD work gets nothing from that.** The Act looks at the licence of the model. §6.4 leaves the developer free to choose it. **Would OSI approval decide it?** We found no mention of the OSI in the Act's articles that we read or in that part of the guidelines. No version of ACD is approved today. An approval might be cited in an argument, but the conditions above would still have to be met.
+>
+> **This is not a reason to approve ACD.** MIT and Apache-2.0 also allow use, modification and distribution without limits of that kind; recital 102 accepts a duty to credit the provider. We claim no advantage here.
+> **How far this goes.** We read the Act and the guidelines through a fetch tool, some pages from copies stored between October and December 2026, not on EUR-Lex. The guidelines are the Commission's view; the Court of Justice has the last word. A [private site](https://www.regulation-ai.eu/en/changes/) that tracks the amending Regulation (EU) 2026/1744 lists Article 2(12) and Articles 51 to 55 as unchanged; we have not read that Regulation. We found nothing on how an authority would treat a text that also gives rights up (§3); §4 is a licence in its own words and does not depend on §3 (§4.4). No lawyer has read this answer.
+
+**なぜこう答えるか**: 「当たる」と書けば売り文句になり、審査者が最初に確かめるのは重みだけを出して構造を伏せる人の場面である。ライセンスで決まる条件と、公開する人の行いで決まる条件を分ければ、ACD が何を約束していないかを先に言える。
+
+**有利な側**: (1) 指針が名指しで外した 4 つの制限（非商用や研究だけ・再頒布の禁止・規模の敷居・用途ごとの商用許諾）は、どれも 1.4 に無い。(2) 指針の 82 段は、別の条件（専有のものを含む）での再頒布を認める許諾もオープンソースと扱うので、§4.5 は妨げにならない。(3) §5.2(b) は、支払いと商標の例外を除き、登録や利用規約で義務を足さないと約束する。指針の 87 段は、個人データの収集を利用の条件にすることを対価に近く扱うので、向きは揃う。
+
+**逆側**: (1) §5.1 と §5.2(b) は写しの代金を例外に置く。代金を取る Dedicator は、ACD を正しく使ったまま、指針の「支払い無しで手に入る」から外れうる。(2) §10.2 は受け手に、§13.3 は Dedicator に、公開を続ける義務が無いと言う。重みだけの公開を「オープン」と呼ばせないための語は 1.4 に無い。(3) この問いに答えること自体が、ACD は AI の規制を避けるための道具かという疑いを呼ぶ。だから利点とは書かない。(4) 指針の段は読む道具の言い換えで見た。写しが無いので、引用符を付けたのは条文と 1.4 の語だけにした。 **本文の候補にするか**: しない。免除の条件は法と指針が決め、変わる。1.4 の調査の記録も、法令の要件を本文へ写さないと決めている。
+
 ---
 
-**§9d 以降（2026-12-04 から足した、法域ごとの条文・判決の照合）は、2026-12-05 に [`ACD-1.0.jurisdictions-sources-2.md`](ACD-1.0.jurisdictions-sources-2.md) へ無改変で移した**（この冊が行の予算 400 を越えたため・予算を上げずに分けた）。節の番号はそのまま持ち、新しい照合の節は 2 冊目の末尾へ足す。
+**§9d 以降（2026-12-04 から足した、法域ごとの条文・判決の照合）は、2026-12-05 に [`ACD-1.0.jurisdictions-sources-2.md`](ACD-1.0.jurisdictions-sources-2.md) へ無改変で移した**（この冊が行の予算 400 を越えたため・予算を上げずに分けた）。節の番号はそのまま持ち、新しい照合の節は 2 冊目の末尾へ足す。§9c-2 だけは 2026-12-30 にこの冊へ置いた（2 冊目の末尾を延ばす PR が判断待ちで、同じ行がぶつかるため）。
