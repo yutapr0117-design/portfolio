@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_draft_quotes.py
 audience: ai, 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/checks_license_draft.py（Check 468b）/ LICENSES/CHANGES-ACD-1.7.txt
 ---
 
@@ -17,11 +17,13 @@ canonical-ref: .github/scripts/checks_license_draft.py（Check 468b）/ LICENSES
 
 ## How
 
-引く文が草案の本文に無いとき、一覧の題が名乗る版（*CHANGES FROM ACD-1.4*）の凍結した本文に当てる。通すのは、引用の在る文がその版を名指すか、項の頭の `[ACD-1.4 Section …]` の条にその字が在るとき。文の頭に置いて大文字にした引用は、同じ字と読む。
+比較元の版と条を文頭で明示して直接引く場合は、その条を先に照らす。たとえば 1.7-8 の `ACD-1.4 Section 8.4 reached` と `Section 5.2 of ACD-1.4 said` で番号を入れ替えると、語が草案や同じ項の別の条に残っていても、両方を検出する。
+
+それ以外で引く文が草案の本文に無いとき、一覧の題が名乗る版（*CHANGES FROM ACD-1.4*）の凍結した本文に当てる。通すのは、引用の在る文がその版を名指すか、項の頭の `[ACD-1.4 Section …]` の条にその字が在るとき。文の頭に置いて大文字にした引用は、同じ字と読む。
 
 ## Constraints
 
-両方の本文に無い引用は赤のまま。題が版を名乗らない冊では、この道は開かない。
+単一の条を主語とする定型の報告文で、最初の引用だけをその条に限る。複数の条、逆接、括弧付き小項目などの複雑な出典は従来の照合に残す。文意の正しさは読み手が判断する。題が版を名乗らない冊では、この道は開かない。
 
 ## Change impact
 
