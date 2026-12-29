@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -101,6 +101,40 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **13.1** | Work は現状有姿（as is）で提供する。明示・黙示・法定の**いかなる種類の保証も条件も付けない**。権原・非侵害・商品性・特定目的への適合性・正確性・誤りや欠陥が無いことの保証を、限定せずに例として挙げる | 標準的な免責。全大文字にしているのは米国 UCC の conspicuous 表示の慣行に従うため。1.1 の削減検討では、附属文書へ移せない節とされた。移せば本文に無保証条項が無くなる（承認済みの permissive ライセンスは例外なくこれを本文に持つ）。全大文字の表示も、**本文にあって初めて意味がある**。[*"WARRANTY OR CONDITION"*](ACD-1.4.txt#L569-L572) の *condition* は品質についての条件で、§10.1 の「You への条件」とは意味が違う。1.4 の確定前検証は、取り違える読みは立たないとした。理由は 2 つある。保証と条件を並べて否認するのは Apache-2.0 と同じ定型であること（MIT の免責は保証だけを否認し、条件を言わない）。そして §13 は Dedicator の免責を述べ、§10 は You への義務の不在を述べること。**契約なしに保証を否認できるか**: Nelson 氏は *"You \*do\* need to make sure that a contract is formed in order to disclaim warranty."* と書いた（`license-discuss` 2007-12-10・法律家でないと断っている・`review-readings-5.md` §1.400）。受諾を要しない（§2.3）ACD にも、GPL と同じく当たる問いで、法律家への問い 1 (f) が訊いている |
 | **13.2** | Dedicator は次の 4 点をどれも保証しない。**Work に何らかの権利が存在すること・Dedicator が Work に何らかの権利を持つこと・本 Dedication のいずれかの条がいずれかの法域で効力を持つこと・Work の使用が他の者の権利を侵害しないこと** | §2.7・§8.5・§9.2 の各限界に対応する。[*"THAT ANY SECTION OF THIS DEDICATION IS EFFECTIVE IN ANY JURISDICTION"*](ACD-1.4.txt#L574-L577) を保証しない。そのため「法域によって効果が不確実だ」という指摘は、ACD 自身の主張とぶつからない。1.4 草案は §2.7・§8.5・§11.4 からの案内を外した。記録は、§8.5 の *"neither a representation nor a warranty"* と語が違っても保証に隙間はできない、と判断している。§13.1 が非侵害を含むすべての保証を否認しているからである。これは明瞭性の試作での反例テストの結果で、法的な審査は経ていない。案内の文は、誤れば欠陥になる（例は §6.5 第 1 文についての E36。E36 は §13 の errata ではない）。**未決**: §14.1 を狭めた場合に、効力の誤認を理由とする請求を §13.2 で受け止めきれるか。記録（1.4 の確定前検証）は、これを §14.1 についての弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 第 9 問）と同じ所にある問いとして開いたままにしている。第 9 問の文面は §13.2 に触れていない |
 | **13.3** | Dedicator は、Work を保守・更新・修正・サポート・防御する義務も、Work を提供し続ける義務も負わない | 1.0 の条項リファレンスの説明では、維持する者が個人 1 名であることの実務的な帰結を条文に書いたもの。ただし §13.3 の主語は Dedicator で、§16.5 が定める Steward ではない。1.4 の確定前検証は、§2.6 の「除外した素材を識別する」約束とは衝突しないと判断した。理由は 2 つある。§13.3 が対象にするのは Work で、識別は Work に添えるものであること。§2.6 は *"this undertaking binds that Dedicator"* と明示しており、特定の文が一般の文に優先すると読めること |
+
+### Does the person who applies ACD promise that the work is theirs to give? (English, added 2026-12-30)
+
+Added for issue #22137. Nobody has put this question to ACD. Lawrence Rosen put it to RealNetworks about the RPSL on `license-discuss`, 2002-08-05: *"[why can't RealNetworks provide a warranty that it owns](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L158-L158) [the copyrights to the Original Code?  If it cannot, is your licensee](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L159-L159) [accepting a risk he/she shouldn't accept?](rounds/2002-08-license-discuss-rpsl-rosen-severability-harsh-observed.txt#L160-L160)"* Rosen stressed the point again in the MXM review on `license-review`, 2009-04-15 ([copy](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L409-L411)).
+
+> **No. ACD-1.4 refuses that promise in words, and the risk stays with the person who uses the work.** §13.1 excludes any *"WARRANTY OF TITLE"* and of *"NON-INFRINGEMENT"*, and §13.2 adds that the Dedicator does not warrant *"THAT THE DEDICATOR HOLDS ANY RIGHT IN IT"*. Reference material; the owner answers in their own words.
+>
+> **Approved licences go both ways.** These are examples, not a count.
+>
+> | Text | What it says about title |
+> | :-- | :-- |
+> | OSL-3.0, section 7 | The licensor warrants that the copyright and the patent rights granted are its own, or are sublicensed with permission ([copy](rounds/2026-12-05-osl-3-0-warranty-of-provenance-spdx-snapshot.txt)) |
+> | [EUPL-1.2](https://spdx.org/licenses/EUPL-1.2.html), section 6 | The licensor and each contributor warrant that they own the copyright or have it licensed to them, and have the power to grant the licence |
+> | CPL-1.0 (in [IBM's 2001 submission text](rounds/2001-01-license-discuss-cpl-ibm-text-combination-at-time-added-observed.txt#L85-L85)) and [EPL-2.0](https://spdx.org/licenses/EPL-2.0.html), section 2(d) | Each contributor represents that *"to its knowledge"* it has sufficient copyright rights |
+> | [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/), section 2.5 | Each contributor represents that it *believes* its contributions are its own creation, or that it has enough rights |
+> | MIT, 0BSD | No promise of title. MIT also names *"NONINFRINGEMENT"* among the warranties it excludes |
+> | ACD-1.4, §§13.1 and 13.2 | No promise, and it says so. The nearest text we know is CC0, which OSI has not approved: it makes *"no representations or warranties"* of title and disclaims responsibility for clearing other people's rights ([section 4](https://spdx.org/licenses/CC0-1.0.html)) |
+>
+> **If the person who applied ACD did not hold the rights:**
+>
+> - **The owner has given nothing.** The Dedication *"reaches only rights the Dedicator holds, now or in future"* (§2.7), and §16.3 lets a person apply it to material in which they *"hold or may hold rights of their own"*. The owner can still object to your use.
+> - **ACD-1.4 gives you no claim against the person who applied it.** §14.1 excludes liability as far as the law permits. Where the law does not let wilful misconduct be excluded, that liability stays; where it does, the text does not keep it for you.
+> - **If that person obtains the rights later, they are covered then.** §1.5 and §8.1 both reach rights held *"now or in future"*.
+> - **Other people's grants stand.** Each Dedicator acts *"severally"* (§1.4), so one false notice does not undo what a real holder gave.
+>
+> **Why the text refuses.** ACD is meant to be usable for work that a machine wrote in whole or in part (§9.1), where the honest answer to "do you hold copyright in this?" may be "perhaps none". §9.2 therefore makes no representation that any right subsists. A flat warranty of ownership would contradict that, and it would put a legal risk on someone who gives the work away for nothing.
+>
+> **The best argument against us.** That reason covers a warranty that a right exists. It does not cover a milder sentence, such as the one in EPL-2.0: that, to the Dedicator's knowledge, it has enough rights to give what it gives. ACD-1.4 has no such sentence. For ACD-1.6 the question was weighed on 2026-12-05 ([record](ACD-1.6-SECOND-CLARITY-TRIAL.md), section 47) and the text was left without one, partly because OSL-3.0 was taken to be the exception among approved licences. The table above shows that it is not alone, so that reason is weaker than the record says. ACD-1.4 is frozen; a later version could look at it again.
+>
+> **What a careful user can do.** Treat the notice as a claim and not as proof. Look for the history of the files, the author's name and any sign-off, as with MIT. An author who wants to help can add a separate statement about where the work came from; ACD-1.4 neither asks for one nor forbids it.
+>
+> The Open Source Definition does not ask a licence to warrant title, so we see no criterion that this fails. It is a point about how much the text helps the people who rely on it. No lawyer has read this answer.
+
+**この答えの逆側**: (1) 承認済みの 5 本が請け合う物を、1.4 は名指しで断る。表に並べると、短い MIT より悪く見える。(2) 1.6 の草案では、合議（議題 90・T222・台帳 LH-16）が表明を足さないと決めた。そのとき並べた承認済みの前例は OSL-3.0 だけで、台帳は「権原を表明するのは OSL-3.0 §7 だけ」と書いていた。EUPL-1.2・EPL-2.0・MPL-2.0 も表明を持つので、2026-12-30 に「だけ」を「など」へ直した。決定そのものは変えていない。(3) Rosen 氏の 2 通は個人の意見で、OSI の決まりではない。(4) MPL-2.0・EPL-2.0・EUPL-1.2・CC0-1.0 は読む道具を通して見た（2026-12-30）。MIT と 0BSD は原文に権原の約束が無いという否定なので、反例は 1 文で足りる。
 
 ## §14. LIMITATION OF LIABILITY
 
