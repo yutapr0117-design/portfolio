@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -147,6 +147,39 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > restriction on You in respect of the Work). Where the law would ask for a permission, Sections 4.1
 > and 6.1 give the Dedicator's. The fuller answer, law by law, is in
 > [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md).
+
+> **What if I used the Work, or trained a model on it, before its author applied ACD-1.4?** (added 2026-12-29, issue 22077)
+> **For what you do from now on, you hold every permission the text gives. What you did before is reached by several of its
+> promises, but only §6.3 mentions the date, and the rest leaves points open.** In our reading, claim by claim:
+>
+> | The claim over your earlier act | What ACD-1.4 says | Reaches the past? |
+> |---|---|---|
+> | Copyright, database or performance rights that the author still holds, including a claim for breaking an earlier licence | A promise not to assert them *"against You in respect of any use of the Work"* (§5.1), and a surrender that includes *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"* (§3.2), as far as the law permits (§3.1). Neither says *from now on* | **Yes, by the words**: the promise if you are a *You* (see below), the surrender either way. The licence in §4.1 is weaker here: whether a licence given today makes yesterday's copying lawful is for the law of each place |
+> | You trained while the author's opt-out was in force | The author withdraws it *"whether before or after this Dedication was applied"* and *"disclaims reliance on it"*, as far as the author is able (§6.3) | **Yes, in terms.** Another rightsholder's opt-out stays |
+> | The model you already made | *"no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator"* in respect of it, to the fullest extent the law permits (§6.4) | **Yes for keeping, using and sharing it now.** Whether *arises* also covers a claim that already exists is less clear, so §5.1 does more of the work |
+> | A patent the author owns or controls, over training or a model | §8.4 licenses both, without the limit in §8.1 to the Work *"as made available by the Dedicator"*, and §8.6 promises not to assert the patent *"in respect of any act that those Sections describe"* | **The promise, by the words**, where the infringing feature results from the content of the Work (§8.4). The licence is weaker, like §4.1 |
+> | The same, over any other act | §8.1 and §8.6, with that limit | **Open** where the Work had not been made available when you acted |
+> | The author's moral rights | A waiver (§12.1), a promise not to exercise them against You, and a consent (§12.2) | **The waiver and the promise, by the words.** Not a false claim of authorship or endorsement (§§11.3, 12.5) |
+> | A contract you broke earlier, or a technical measure you got past | §5.1 bars claims that treat as wrongful *"a use of the Work that this Dedication permits or purports to permit"*, with exceptions, one of them a payment you agreed to make for a copy or a service. §5.2(a) promises not to invoke circumvention law, with no date | **Open for the contract**: the text does not say whether it permits a use that was already over |
+> | A right that someone else holds: a co-author who has not applied ACD, a publisher, a person who bought the claim before the notice | Nothing (§2.7). A later buyer of the right is bound, as far as the law permits (§2.8) | **No** |
+>
+> **The widest open point is who "You" is.** §1.6 defines *You* as a person *"exercising permissions under this Dedication"*. Anyone who still uses
+> the Work, or a model made from it, fits that, and need not know of the notice (§2.3). Someone who used it once and stopped before the notice was placed
+> may not, and the licences and nearly all the promises above are made to *You*. The surrender (§3), the waiver of moral rights (§12.1) and the
+> permission in §6.1 (*"by any person or automated system"*) are not, but §3 does not reach patents (§1.5). §15.1, which prefers the reading that
+> grants more to *You*, may help. **ACD-1.6 decides it for works under ACD-1.6**: its *You* is every person or automated system, *"whether or not
+> exercising a permission given here"* (its §1.4), and its §2.1 surrenders rights to compensation *"whether it arose before or
+> after this Dedication was applied"*. ACD-1.4 is frozen and keeps both gaps; the second is errata [E96](ACD-1.0.errata-2.md), written there as a
+> risk for the author.
+>
+> **Next to other texts.** CC0 1.0 says it in words: it waives claims, *"including existing as well as future claims and
+> causes of action"* ([its §2, as quoted on `license-review` in 2012](rounds/2012-02-license-review-cc0-ingo-section2-claims-existing-future-observed.txt#L28-L29)).
+> CC0 is not OSI-approved. We looked through three approved texts, Apache-2.0, MPL-2.0 and GPL-3.0, and found none that gives up claims
+> for acts before the licence; MPL-2.0 (§2.2) even starts its grants on the day a contribution is first distributed.
+>
+> **What this does not settle.** Whether a claim that already exists can be given up by a public notice is a question for each country's
+> law; we have not checked it, and no lawyer has read this. If what you used was an earlier version that never
+> carried the notice, only what is also in the Work is covered (§§1.3, 2.1). If much depends on the past, ask the author for a written release.
 
 **学習に許しが要ると言っているのか**: いいえ。要るかどうかは法域の法が決め、ACD は立場をとらない。要らない所では ACD に頼る必要が無く、要る所では §4.1 と §6.1 が Dedicator の許しを与える。
 
