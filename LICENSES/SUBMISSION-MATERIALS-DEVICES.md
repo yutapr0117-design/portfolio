@@ -1,7 +1,7 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS-DEVICES.md
 audience: オーナー（license-review への提出メールを自分の言葉で書く人）/ 次のセッションの実装者
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 canonical-ref: LICENSES/SUBMISSION-MATERIALS-CASE.md §1c（承認すべき理由・OSD 10 条と新規ライセンスの基準 8 条 —— 2026-12-23 に親から移した）/ LICENSES/ACD-1.4.txt（表が引く条）/ LICENSES/ACD-1.7-DRAFT.txt（当て直しの表の行き先）/ LICENSES/ACD-1.0.gap-census.md（承認済みとの比較の数）
 ---
 
@@ -142,7 +142,7 @@ Phipps 氏は OSI の判断について *"to explain the discretion OSI always h
 
 | 誰が・いつ | 言葉 | 1.7 草案に当てると |
 | :-- | :-- | :-- |
-| McCoy Smith 氏（2026-01 からの委員長・発言は就く前）2025-09-22・MGB 1.0 の審査 | [*"this license removes the perpetual nature of the patent license from Apache 2.0 but there's no explanation as to why"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L64-L65)・[*"I don't see a need to strike out perpetual in that case given that once any particular patent expires no license is needed"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L67-L68) | **当たる。** 理由を先に言わなければ、同じ問いが来る。後の文は、外しても失うものは無いという答えの材料でもある |
+| McCoy Smith 氏（2026-01 からの委員長・発言は就く前）2025-09-22・MGB 1.0 の審査 | [*"this license removes the perpetual nature of the patent license from Apache 2.0 but there's no explanation as to why"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L64-L65)・[*"I don't see a need to strike out perpetual in that case given that once any particular patent expires no license is needed"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L67-L68) | **当たる。** 理由を先に言わなければ、同じ問いが来る。後の文は、外しても失うものは無いという答えの材料でもある。**2 つの文の間で、Smith 氏は自分で理由を推測している** —— [*"perhaps it is based on the patent grant surviving for the life of the licensed patents"*](rounds/2025-09-license-review-mgb-smith-inconsistent-terminology-observed.txt#L65-L66)。1.7 草案 §2.4 はちょうどその形なので、「説明が無い」は「理由の見当もつかない」ではない（2026-12-29 に足した。この 1 句を落としていて、指摘が原文より強く見えていた） |
 | Pamela Chestek 氏（在任は 2025-03 まで・発言はその後）2025-08-15・MIT-I の審査 | [*"all that really would need to be done is insert the words "perpetual" and "irrevocable" in the grant language"*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L24-L26) | **半分だけ当たる。** *irrevocable* は 1.7 草案 §2.4 に在り、*perpetual* は無い。`ACD-1.0.review-precedents.md` §1.47 の「本文が既に満たしている」が言えるのは 1.5 までの本文である |
 | 同氏（委員長の在任中・個人の立場でと断って）2022-07-04・Open Logistics License の審査 | [*"I don't think it's necessary to state a term since the grant is perpetual, but having two clauses that say something different invites challengers to find some distinction between the two."*](rounds/2022-04-license-review-open-logistics-license-observed-6of15.txt#L278) | 前半は不利（期間を書く必要は無い）。後半には合う —— 1.7 草案は著作権の許諾（2.2）と特許の許諾（2.3）の期間を、2.4 の 1 文でまとめて書く |
 
