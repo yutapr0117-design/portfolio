@@ -38,9 +38,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 LIMIT = 20 * 1024 * 1024
 PARAM = re.compile(r';\s*((?:filename|name)(?:\*\d+)?\*?)\s*=\s*("(?:\\.|[^"\\])*"|[^;\s]*)', re.I)
-ACD_NAME = re.compile(r"(?:^|[/\\])ACD-(\d+\.\d+)(-DRAFT)?\.txt$", re.I)
+# 議題 196 乙の試案は、ファイル名が短い形でも先頭行が全名 + TRIAL DRAFT。
+# ここでは添付候補を拾うだけ。提出版も期待する bytes も公開 checkout から選ぶ。
+ACD_STEM = r"(?:ACD|Autonomous-Commons-Dedication)-"
+ACD_NAME = re.compile(rf"(?:^|[/\\]){ACD_STEM}(\d+\.\d+)(-DRAFT)?\.txt$", re.I)
 ACD_TITLE = re.compile(r"\A\s*(?:Autonomous Commons Dedication\s*\r?\n\s*Version\s+\d+\.\d+\b"
-                       r"|ACD-\d+\.\d+\s+--\s+(?:FROZEN TEXT|DRAFT)\b)")
+                       rf"|{ACD_STEM}\d+\.\d+\s+--\s+(?:FROZEN TEXT|DRAFT|TRIAL DRAFT)\b)")
 LIMITATION = "配信・受信側の表示・人間の読了・提出可能性は、この照合では証明しません。"
 
 
@@ -275,6 +278,8 @@ def self_test() -> int:
         return head + b"".join(marker + b"\r\n" + p + b"\r\n" for p in parts) + marker + b"--\r\n"
 
     good = mixed([prose, part()])
+    trial = b"Autonomous-Commons-Dedication-9.10 -- TRIAL DRAFT. NOT IN FORCE.\n"
+    renamed = 'attachment; filename="copy.txt"'
     cases = [
         ("base64", good, True),
         ("quoted-printable", mixed([prose, part(cte="quoted-printable")]), True),
@@ -303,6 +308,13 @@ def self_test() -> int:
         ("renamed old frozen file", mixed([part(), part(b"ACD-9.8 -- FROZEN TEXT.\n\n" + body, disposition='attachment; filename="old.txt"')]), False),
         ("renamed old UTF16 body", mixed([part(), part(body.replace(b"9.9", b"9.8").decode().encode("utf-16"), disposition='attachment; filename="old.txt"', charset="utf-16")]), False),
         ("renamed draft file", mixed([part(), part(b"ACD-9.8 -- DRAFT.\n\n" + body, disposition='attachment; filename="draft.txt"')]), False),
+        ("renamed trial alongside target", mixed([part(), part(trial, disposition=renamed)]), False),
+        ("renamed trial first with BOM", mixed([part(b"\xef\xbb\xbf" + trial, disposition=renamed), part()]), False),
+        ("trial cited in notes", mixed([part(), part(b"Notes on " + trial, disposition=renamed)]), True),
+        ("long frozen header", mixed([part(), part(trial.replace(b"TRIAL DRAFT", b"FROZEN TEXT"), disposition=renamed)]), False),
+        ("long name same version", mixed([part(disposition='attachment; filename="Autonomous-Commons-Dedication-9.9.txt"')]), True),
+        ("long name other version", mixed([part(disposition='attachment; filename="Autonomous-Commons-Dedication-9.10.txt"')]), False),
+        ("long draft name", mixed([part(disposition='attachment; filename="Autonomous-Commons-Dedication-9.9-DRAFT.txt"')]), False),
         ("other version", mixed([part(body.replace(b"9.9", b"9.8"))]), False),
         ("misleading filename", mixed([part(disposition='attachment; filename="ACD-9.8.txt"')]), False),
         ("misleading draft filename", mixed([part(disposition='attachment; filename="ACD-9.9-DRAFT.txt"')]), False),

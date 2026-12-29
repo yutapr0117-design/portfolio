@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -34,6 +34,11 @@ MIME をパースして base64・quoted-printable・7bit・8bit・binary を復�
 multipart/signed の下に独立して置かれ、text/plain、Content-Disposition: attachment、非空の filename
 を持つ必要がある。RFC 2231 の符号化・分割 filename と従来の Content-Type の name を読む。
 任意の添付名を許すが、別の ACD 版を名乗る名前は止める。添付名の固定を OSI の規則とは扱わない。
+
+たとえば提出用の本文に加えて、議題 196 乙の 1.8 草案を `copy.txt` に改名して添付すると、
+先頭の `Autonomous-Commons-Dedication-1.8 -- TRIAL DRAFT.` からもう一つの候補と分かるため止める。
+添付名は `ACD-N.M.txt` と `Autonomous-Commons-Dedication-N.M.txt` の両形で別版・草案を検出する。
+説明資料の途中に同じ字が出るだけでは候補にしない。どの版の本文を送るかは従来どおり公開資料から決める。
 
 ## Constraints
 
