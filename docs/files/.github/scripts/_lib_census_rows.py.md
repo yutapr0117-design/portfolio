@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_census_rows.py
 audience: ai, human, auditors
-last-updated: 2026-12-07
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/census_decision_statements.py (re-export) / .github/scripts/checks_license_stated_counts.py (Check 498 (h)/(h2)) / LICENSES/READ-THREADS*.txt / LICENSES/THREAD-CANDIDATES*.txt
 ---
 
@@ -23,6 +23,8 @@ canonical-ref: .github/scripts/census_decision_statements.py (re-export) / .gith
 
 ## Constraints
 
+- 一覧の点検でも `_split` を使い、開始日と正規化した件名で同じ会話を特定する。読了時刻が違う 2 行を許すと、`read_throughs` で後の行が先の行を上書きし、行の順で未読の判定が変わる。重複したときは原文と読了記録を確認して 1 行に戻す。新しい時刻を自動では選ばない。
+- 時刻は省略できる。末尾の列が UTC の時刻の形（分または秒まで）なら、実在する日時かを確認する。それ以外のタブは従来どおり件名の一部として扱う。時刻だけで空の件名を補わない。
 - census を単体で一時の dir へ写して回す自己検査（`_selftest_topic_wrapping.py`・`_selftest_round_boundary.py`）は、この file も一緒に写す（写す一覧に足した）。新しく census を写す自己検査を書くときも同じ。
 - ここで census の名を import 時に引かない（census が import するので循環する）。
 
