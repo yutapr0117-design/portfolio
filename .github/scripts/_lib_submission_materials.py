@@ -37,6 +37,40 @@ REQUIREMENTS_463 = [
 ]
 
 
+VARIATION_MATRIX_5 = (
+    ("V5-1", ("§2.3", "§10.1", "OSD 3")),
+    ("V5-2", ("§16.1", "§16.2", "基準 3・5")),
+    ("V5-3", ("§16.1", "OSD 7", "OSD 8")),
+    ("V5-4", ("§4.5", "§4.6", "OSD 9")),
+    ("V5-5", ("§2.6", "OSD 5", "OSD 6")),
+    ("V5-6", ("§15.2", "法域差", "未解決")),
+)
+
+
+def variation_matrix_failures(root: Path) -> list[str]:
+    """基準5の代表経路表が、本文経路・OSD面・未解決の限界を落としていないか照合する。"""
+    path = root / "LICENSES" / "SUBMISSION-MATERIALS-CASE.md"
+    if not path.is_file():
+        return ["SUBMISSION-MATERIALS-CASE.md が無い"]
+    text = path.read_text(encoding="utf-8")
+    start = text.find("#### 基準 5 の適用変化マトリクス")
+    if start < 0:
+        return ["基準5の適用変化マトリクスの見出しが無い"]
+    end = text.find("\n### ", start)
+    section = text[start:] if end < 0 else text[start:end]
+    bad = []
+    for case, tokens in VARIATION_MATRIX_5:
+        if case not in section:
+            bad.append(f"{case} の行が無い")
+            continue
+        missing = [token for token in tokens if token not in section[section.find(case):]]
+        if missing:
+            bad.append(f"{case} の経路・OSD・限界の語が無い: {missing}")
+    if "代表的な経路" not in section or "証明するものではない" not in section:
+        bad.append("代表ケースを基準5の十分条件と誤って読ませない限界の明記が無い")
+    return bad
+
+
 def submission_fact_matches(value: str, pattern: str) -> bool:
     """A punctuation placeholder is not an answer; an explicit None/N/A is.
 
