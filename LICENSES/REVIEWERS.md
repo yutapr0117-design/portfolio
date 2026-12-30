@@ -349,6 +349,16 @@ are recorded with the clause that answers them; questions only the law can settl
 ([`ACD-1.4-UNIQUE-READING.md`](ACD-1.4-UNIQUE-READING.md)). We do not claim to have found every
 reading: a second pass found new ones. That a reading does not stand is our judgment, not a lawyer's.
 
+**Why one word could matter.** In §4.5 read “here” first as §4.5 alone, then
+as the whole Dedication. A distributor who also dedicated a patch wants to
+forbid reverse engineering of that patch. The first reading leaves §5.2(b)
+in place. The second seems to deny any limit anywhere, but the last sentence
+of §4.5 expressly preserves §5 and §4.2 names reverse engineering. We read
+the specific sentence as controlling. A contrary reading would change what
+the distributor could demand, even though §4.6 preserves the original grant.
+This is a reason to examine the conflict, independent of the number of
+ambiguous sentences.
+
 ## What to open first
 
 **Reading order.** If you have ten minutes: the table under *The new language* above (what is new, next to the nearest approved text), the objection map, then the licence. If you are deciding: add what was actually sent, and the errata. **The case against spans [the first volume](ACD-1.0.against.md) and [its continuation](ACD-1.0.against-2.md)** — it is where the objection map points, not a substitute for it. Nothing in it is summarised away anywhere else, and **nothing in it will be shortened**: this directory treats a shrinking adverse list as erasure rather than improvement (`REVISION-PROTOCOL.md` §2).
