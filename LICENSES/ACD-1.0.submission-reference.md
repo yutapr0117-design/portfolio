@@ -538,7 +538,7 @@ disclosed**, and this list is the wrong place to argue.
   Section 15.4 (15.8 in 1.0) and would have kept the licence away from readers who do not read English.
   **Cost:** a translation may drift in meaning while carrying the same name and identifier.
   Section 15.4 makes English authoritative, but **a reader who relies on the translation is
-  misled in fact even where the text is right in law.**
+  misled in fact even where the text is right in law. For this English original, a Japanese aid cannot replace the [authoritative English text](ACD-1.4.txt#L618-L620) in the packet. The [OSI submission rule](https://opensource.org/licenses/review-process) about certified English translations concerns licences written in another language. It adds no certification step to distribution under §16.4.**
 - **No trademark licence.** Section 11.1 grants no general right in the Dedicator’s
   marks or name. Section 11.2 nevertheless provides that Section 11.1 does not restrict truthful nominative reference,
   including identifying the Work, its origin and its maker. **Cost:** adopting the Work does
