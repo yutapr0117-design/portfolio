@@ -183,6 +183,40 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 | **3.2** | §3.1 の放棄と §3.3 の waiver は**存続期間全体**（期間の延長・回復・復活を含む）について行われ、Work の利用から生じる**補償・報酬・課金（levy）・使用料の請求権**も含む | 期間の延長・回復で後から生える権利や、私的録音録画補償金のような**後から生える請求権**を残さないための条。EU の Directive 2006/115/EC 5 条は、著作者・実演家が録音物・映画の貸与権を製作者に移転した場合について、貸与の衡平な報酬請求権を放棄できないと定める（5 条 2 項）。§3.2 は *"The surrender in Section 3.1, and any waiver under Section 3.3, are made"*（T117 で §3.3 の放棄も名指した） と §3.1 に錨を下ろしている。記録はそこから、§3.1 の限定（*"to the fullest extent permitted by the law of each jurisdiction"*）がそのまま及ぶと読み、本文を変えていない。**逆側**: 単独で読むと、指令が放棄できないとするものまで手放すと読める。そこで記録は、その条文を審査者より先に引いている。国内法には指令より先へ進むものがある（ドイツは貸与・公貸に報酬請求権を与える）。情報社会指令 2001/29 の 5 条 2 項 (a)(b) は、紙への複写・私的複製の各例外に公正な補償の条件を置くが、補償を放棄できるかは言わない（2026-11-30 に原典を当てた・`ACD-1.0.jurisdictions.md` §6a）。**私的複製の補償**については、別の AI（ChatGPT・PR 5848 の作者）が [Luksan 判決の公式全文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0277)を読んだと書く（2026-12-01・我々は未読・写しは rounds に無い）。同 AI の読みでは、89・99・100〜107 段落と主文 3・4 により、映画の主たる監督の 5 条 2 項 (b) の補償は放棄できず、製作者への移転の推定も許されない。この射程の補償には §3.1 の法の限定が働くという材料で、他の報酬すべてへ一般化しない。旧記録の判決未読と今回の AI の照合は区別し、本人・弁護士の検討済みとはしない（`ACD-1.0.jurisdictions.md` §6a）。どの国内法がどこまで及ぶかは判断していない。**例**（2026-11-30・別の AI（ChatGPT）の PR 4578 の場面を 72 が本文に当てて載せた）: 保護期間が後に復活しても、§3.2 は [*"including any extension, restoration, or revival of term"*](ACD-1.4.txt#L210-L214) で放棄と waiver を復活した期間にまで及ぼす。復活した権利が Covered Rights に当たるか、復活が生じたかは本文が決めない。surrender は §3.1 に従い、その法域の法が許す限りで与える。surrender を認めず waiver を認める法域では §3.3 の waiver が別に働き、§3.2 はその waiver も復活した期間へ及ぼす。waiver にまで §3.1 の公有化の成功を要件として加えない（PR 5709）。**欠陥（errata E96・2026-11-30）**: *"arising from any use of the Work"* に時の限りが無く、*"for the full term"* は権利の続く長さを言うだけなので、適用の前の侵害についての損害の請求も放棄すると読める。既に生じた請求をこの形で放棄できるかは法の問いで、法律家に確かめていない（`QUESTIONS-FOR-COUNSEL.md` の問い 1 (n)）。重さは Low —— 受け手を害さず、過去の侵害者への請求を残すつもりの Dedicator を驚かせうる。逆側: 過去の請求も含めて全部手放すのが献呈の意図どおりという読みがあり、時点の句を足すと、前の受け手への請求は残るという読みを開く（T174 の逆側）。採用者には `ADOPTING.md` の「What you cannot get back」と FAQ A13 が適用の前に知らせる。1.5 草案でも開いている（試作 T174・門の読みの後の議題） |
 | **3.3** | Covered Right の放棄（surrender）は許さないが **waiver は許す**法域では、Dedicator はその権利を waive する | surrender は許さず waiver は許す、という法域差を条文の側で拾う。waiver も許されない法域で条が無効とされれば、§15.2（1.0 の §15.4）が適用される。まずその法域で有効になる最小限の改変を行い、それができなければその法域に限って切り離す。§4 は §3 が有効かに関わらず与えられる（§4.4・T128 で *takes effect* を外した）。1.4 の確定前検証の前倒しは、§3.3 の条件を他の条の失敗ではなく**法域の法の状態**と見た。§3.1 は自分で射程を限っているので、「失敗する」のではなく「届かない」からである。だから §2.4 の *"none is conditioned on another being effective or on another's failure"* には当たらないとした。**逆側**: これは読みであり、§2.4 を文言どおりに当てる審査者は同じ問いを立てうる。§2.4 に約 15 語を足す案は、語数の費用（B3）と引き換えになるので採らなかった。記録と想定問答で答える。**例**（2026-11-30・別の AI（ChatGPT）の PR 4579 の場面を 72 が 1.4 の本文に当てて載せた）: 公有化は許さないが waiver は許す法域では、§3.3 が waive する。そこで Work を public domain と呼ぶかを決めなくても、独立に与えられた §4 の許諾を使える（§4.4）。waiver も許されない法域では、どちらの呼び方も他の許しの効果を決めない |
 
+### Some countries charge a fee for using works in the public domain. Does giving up the copyright expose recipients to it? (English, added 2026-12-30)
+
+*Reference material (issue #22347); the owner answers in their own words.*
+
+**In three of the four laws we read, probably not. In Argentina we cannot say. ACD-1.4 itself asks for no fee, but it cannot stop a state from asking for one.**
+
+In a "paying public domain" country, a person who exploits a work after its copyright ends owes a fee to a public fund. The question touches ACD more than MIT or Apache-2.0,
+because those keep the copyright and license it, while Section 3.1 *"places the Work in the public domain in each jurisdiction that gives effect to such an act"*.
+
+| Country | What the law or the fund says | Does a surrendered program fall under it? |
+|---|---|---|
+| Senegal, [2008 law](https://oapi.int/wp-content/uploads/2025/04/Loisenegal.pdf), arts. 51 to 55 and 157 | The fee is due on works that entered the public domain *"à l'expiration des délais"*, when the terms run out | Not by those words: a surrender is not the end of a term |
+| Paraguay, [Law 1328/98](https://www.pj.gov.py/images/contenido/ddpi/leyes/ley-1328-del-98-derecho-de-autor-y-derechos-conexos.pdf), arts. 4, 54 and 55 | Programs are protected works. Exploiting a public domain work *"obligará al pago de una remuneración"* at a set tariff | Article 54 names one way in, the end of the terms. We found no article on surrender |
+| Uruguay, [Law 9739](https://impo.com.uy/bases/leyes/9739-1937), arts. 5, 14, 40 and 42 | Programs are protected works. Anyone may exploit a public domain work, but at the Council's tariffs and *"con toda fidelidad"* (faithfully) | Articles 14 and 40 name the end of a term, or no publication within ten years of the author's death. We found no article on surrender |
+| Argentina, [Resolution 15.850/77](https://www.argentina.gob.ar/sites/default/files/2023/02/resolucion-ndeg-15.850-77-y-modificatorias-y-complementarias.pdf) and the National Arts Fund's [page on who pays](https://www.argentina.gob.ar/cultura/fna/que-es/contribuyentes) | Under the heading "our contributors", the page lists *"titulares de licencias de programas de computación"* (holders of software licences), in a list that ends with all who use public domain works. It does not say on what ground the software companies pay | Open. The resolution speaks of works *"caídas en dominio público"* without saying how a work gets there. We found no rate for software in it |
+
+**What the text does in each case.**
+
+- **The country does not recognise the surrender.** Then the copyright stays, the Work is not in the public domain, and You hold the royalty-free licence in Section 4. There is nothing for the fee to attach to.
+- **The country recognises it and treats the Work like any other public domain work.** Then a fee could be due, and in Uruguay a changed copy could be challenged too. Sections 4 and 5 do not help, because they bind the
+  Dedicator and those who take from the Dedicator (§2.8), not the state. Section 3.2 gives up any *"remuneration, levy, or royalty"*, but only the Dedicator's own.
+
+**Is that an Open Source Definition problem?** Not in our reading. OSD 1 and 3 ask what *the license* requires. ACD-1.4 requires no payment and permits every change (§§4.1 to 4.3, 10.1). A state's fee is not one of
+its terms, and it would reach an MIT program too once its copyright runs out. The Unlicense, which OSI approved in 2020, also dedicates to the public domain and says nothing about this.
+
+**The honest cost.** For as long as the copyright would have lasted, a licence that gives nothing up does not raise the question at all. Here ACD is worse off than MIT, and a user in Argentina who wants certainty
+has to ask the fund. A few searches in English and Spanish returned no report of a fee charged on software whose author gave it up.
+
+**What this does not settle.** Algeria, Kenya, Rwanda, Côte d'Ivoire and the Republic of the Congo are [reported](https://en.wikipedia.org/wiki/Paying_public_domain) to have such a system; we have not read their laws. No lawyer has read this answer.
+
+**なぜ足すか**: 作者本人・管理団体・AI の対価の請求には答えが在るのに、**国の基金が「パブリックドメインに入ったこと」を理由に取る料金**は、法律家への問いの冊のパラグアイの 1 段落（`QUESTIONS-FOR-COUNSEL-LAW.md`）だけに在った。**逆側**: (1) MIT より不利になりうる国が在ると、自分から先に書く。(2) 4 か国の字は 2026-12-30 に道具がモデルを通して返した一部で、写しは `rounds/` に無い。セネガルの法は OAPI の頁に在る写しで読み、その後の改正は見ていない。(3) 「手放した作品は入らない」は、条文が期間の満了などを挙げることからの我々の読みで、判決も行政の答えも見つけていない。(4) アルゼンチンの頁の「プログラムのライセンスの保有者」は基金の納め手の一覧に在り、一覧の末尾が「パブリックドメインの作品を使う全員」である。プログラムの会社がこの料金を納めるのか、登録の料金など別の理由で納めるのかは、頁からは決まらない。
+
+**次の版で比べること（issue #22347）**: 手放す文（1.4 の §3.1、1.7 草案の 2.1）に、「パブリックドメインの作品の利用に料金を課す所では手放さず、許諾だけにする」を足すか。逆側: 受け手がその国の法を調べないと、手放されたのか許諾なのかが分からなくなる（いまの §4.4 は調べなくてよいと言う）。料金の無い国でも字が増える。採否は 5 人の判断。
+
 ## §4. LICENCE OF COVERED RIGHTS
 
 ライセンス。**§3 の失敗を条件にしない独立の許諾**であり、本文は §3 が効く法域でも並行して立つものとして書いている。条番号は 1.0 から動いていない。語が変わったのは §4.4（1.1・1.2）、§4.6（1.1・1.4）、§4.2・§4.3（1.4）、§4.4（1.4・T128 / T132）、§4.5 の第 1 文（*with this Dedication*・T97）と末文（T121）で（2026-11-27 訂正・確定した 1.4 の本文に当てた）、記録はどの変更も受領者が得るものを変えないとしている。放棄と許諾を同じ権利に並べられるかは、法律家への問い 1 として開いたままである。
