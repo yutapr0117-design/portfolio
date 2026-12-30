@@ -7,7 +7,7 @@ import re
 _REF_UNIT = r"\d+(?:\.\d+)?(?:\([a-z]\))?"
 _REF_ITEM = _REF_UNIT + r"(?:\s+(?:to|through)\s+" + _REF_UNIT + r")?"
 SECTION_REFERENCE = re.compile(r"\bSections?\s+(" + _REF_ITEM +
-                  r"(?:(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)" + _REF_ITEM + r")*)(?![\w.]\d)")
+                  r"(?:(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)" + _REF_ITEM + r")*)(?!\w|\.\d|\([a-z]\))")
 
 
 def referenced_clauses(expression: str, clause_ids) -> set[str]:
@@ -32,6 +32,10 @@ def referenced_clauses(expression: str, clause_ids) -> set[str]:
     ['3.1', '3.2']
     >>> sorted(referenced_clauses('2.5(c) and 2.6', ['2.5', '2.6']))
     ['2.5', '2.6']
+    >>> [SECTION_REFERENCE.search("Section " + n) is None for n in ("8.4a", "8.4.1", "8.4(a)extra")]
+    [True, True, True]
+    >>> SECTION_REFERENCE.search("Section 8.4.").group(1)
+    '8.4'
     >>> SECTION_REFERENCE.search("as to Sections 2.5(c) and 2.6, any person").group(1)
     '2.5(c) and 2.6'
     """
