@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.review-responses-clauses.md",
+  "old_text": "**ACD is not alone in this.** Apache-2.0 also calls its copyright licence \"perpetual\" and\n> \"irrevocable\", and the same statute applies to it.",
+  "prior_17": "**ACD is not alone in this.** Apache-2.0 also calls its copyright licence \"irrevocable\", and\n> the same statute applies to it. It adds \"perpetual\", a word ACD-1.4 used and ACD-1.7 does not:\n> §2.4 says \"for the full term of each Covered Right and Patent Claim\" instead.",
+  "proposal_18": "[Apache-2.0 §2](https://opensource.org/license/apache-2-0) uses both perpetual duration and irrevocability for copyright. Read §2.4 here along two axes. Non-use does not end the licences. Their duration follows each covered right, including a restoration or extension. The clause neither creates a right after expiry nor decides the effect of mandatory law (§2.7).",
+  "evidence": {
+    "2.4": "including any extension, restoration or revival",
+    "2.7": "to the fullest extent the law permits"
+  },
+  "review": "新規基準 3",
+  "reason": "Apacheとの比較で永久という語の有無だけを扱うと、期間の延長と許諾者による取消しを一つの法的問題に見せる。",
+  "case": "使わない間に権利が復活した場合と、権利が消滅したままの場合。許諾があるから権利も存続するとの推論を排除する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
