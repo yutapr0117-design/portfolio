@@ -457,6 +457,44 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
 
+#### A30 の続き —— 作者が次の版から ACD をやめて閉じた製品にしたら、何が残るか（2026-12-30・issue 22233）
+
+> **English (ACD-1.4):** *Can the owner of a project stop using ACD and close the next version? What happens to the contributors' code?*
+>
+> **Yes, the next version can be closed. The versions already published stay free for everyone, for good. The contributors' code can go into
+> the closed product too, and no contributor agreement is needed for that. ACD-1.4 does not prevent it. If that is what you want to
+> prevent, choose a copyleft licence.**
+>
+> | Part | After the owner closes the next version |
+> |---|---|
+> | Versions already published under ACD-1.4 | The permissions stay (§§2.2, 10.4). Anyone may continue from the last one, under any terms (§4.5). The owner need not keep it online, so keep a copy. The project's name may be a trademark, and ACD gives no right in it (§11.1) |
+> | What the owner writes from then on | Not covered. The Work is only the material to which the Dedicator applied the Dedication (§1.3) |
+> | The owner's **own** earlier code, inside the closed product | **It stays free.** The owner's terms may not restrict it, by §5.2(b), the last sentence of §4.5, and the last paragraph of §5.2 (*"A copy of the Work ... contained in that material remains the Work"*) |
+> | The **contributors'** earlier code, inside the closed product | The owner may put restrictive terms on the copy it sells, like any other recipient (§4.5). Each contributor's own permission still reaches the buyer directly (§4.6) |
+> | A patch sent after the notice is taken down | Not a Contribution. §1.9 asks for a place that offers the Work *"with a notice of this Dedication"* |
+>
+> **The practical limit.** The owner owes the buyer neither the source nor a notice (§10.2). A buyer who gets only a compiled program may not know that
+> part of it is free, and cannot easily take that part out. The earlier published source is what makes the permission usable.
+>
+> **This objection was made to another licence. Does it apply here?** Bruce Perens gave it in 2018 as the main reason to reject C-FSL 1.1, a text that was never approved. That text let
+> *"an arbitrarily chosen group"*, the original licensors, [*"take the work of others private and release it"*](rounds/2018-10-license-review-cfsl-phipps-open-issues-observed.txt#L49-L49)
+> on terms that are not open source, without the [*"process of a contributor license agreement"*](rounds/2018-10-license-review-cfsl-phipps-open-issues-observed.txt#L51-L51).
+>
+> - **The first half does not apply.** ACD-1.4 chooses no group. A contributor, a competitor or a stranger may do with the whole project exactly
+>   what the owner may do (§4.5). The one person with less freedom over a piece of code is the person who dedicated it.
+> - **The second half does.** A contributor gives the permission by submitting (§2.6), with nothing to sign. MIT and BSD projects run the same risk.
+>   ACD goes further than they do, because the closed product need not even name the contributor. A project should say this where it receives
+>   patches.
+>
+> **Compared with other licences.** Under MIT the owner may close its own earlier code in the new product as well; under ACD-1.4 it may not. Under the GPL, an owner who
+> holds no agreement from the contributors cannot close their code at all. ACD-1.4 is a little stronger than MIT for users, and much weaker than the GPL for
+> contributors.
+>
+> No lawyer has checked this.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Perens 氏の文は、Simon Phipps 氏（当時の理事）が 2018-10-15 に未解決の点をまとめた通の中の引用で、氏自身の通ではない。C-FSL が承認されなかった理由をこの 1 点とは書かない（同じ通は起草の粗さと準拠法の条も挙げる。経過は [`ACD-1.0.review-readings-2.md`](ACD-1.0.review-readings-2.md) の §1.230）。OSI の理事会は 2021-01-19 の声明（<https://opensource.org/blog/the-sspl-is-not-an-open-source-license>）で、会社が条件を選び直すこと自体は認め、オープンソースと名乗り続けることと、外の寄与が閉じた製品に入ることを批判した —— この段は要約の道具を通して読んだもので、逐語の写しは置いていない。
+**逆側**: (1) 「どんな条件でも配ってよい」は §4.5 の目的そのもので、寄与した人を守らないことの裏返しである。隠さずに言う。(2) 自分の古い部分を縛れないという約束が、閉じた製品の中でどこまで裁判で通るかは確かめていない。部分に分けられない製品では争いになる。(3) 法が作者に残す撤回の権利（A9）は、この表の 1 行目の外に在る。(4) 1.5 から後の版は条の番号も語も違うので、出す版を替える日に当て直す。
+
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
 **ACD は営業秘密を名指して許諾していない。ただし受け手に営業秘密を主張しない約束は届く。そして公開した時点で、秘密は事実として失われる。**
