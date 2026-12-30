@@ -1,0 +1,15 @@
+{
+  "file": "FAQ-2.md",
+  "old_text": "§16.1 は *\"To apply this Dedication, place a notice\"* で、目的の語と「置く」行為の語を持つ。残すことはどちらにも当たらない。",
+  "prior_17": "§10.2 が本文で答える: *\"Leaving in place a notice that came with material received, even where one adds material of one's own beside it, is not, by itself, making anything available with such a notice.\"* 同条第 1 文によれば、適用になるのは、素材を *\"with such a notice\"* 公衆などに利用可能にした時か、§10.4 の寄与として提出された時だけなので、残すことは、それだけでは適用にならない。ただし、改変分を ACD の notice を示して寄与を受け付ける所へ寄与として提出すれば、タグを残したかどうかと関わりなく、適用しないと §10.4 の仕方で述べない限り適用になる。§10.1 も *\"To apply this Dedication, place with the material a notice …\"* と、目的の語と「置く」行為の語を持つ。",
+  "proposal_18": "§10.2 では、受領した素材の表示をそのまま残して隣に自作部分を足しても、それだけで自作部分を通知付きで提供したことにはならない。後に上流へ送るときは §1.11 の事前表示、組込みの意図、議論限定等の除外を確かめ、§10.4 で本人ごとの留保と、他人の通知付きで単に渡す部分を区別する。",
+  "evidence": {
+    "10.2": "Leaving in place a notice received with material",
+    "1.11": "for discussion only",
+    "10.4": "only passed on with another person's notice"
+  },
+  "review": "新規基準 3",
+  "reason": "もとの表示を残した人が、その後に同じファイルを寄与として提出する経路を併せて説明しないと、表示の保存だけを見て誤判定する。",
+  "case": "旧ヘッダーを保持したローカル修正を、別の場で事前表示を受けて上流へ送る。保存と送付を独立に判定する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
