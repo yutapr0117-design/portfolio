@@ -340,6 +340,15 @@ the standard is met for notices. The same holds for two other ways an applicatio
 notice (§16.2), and a Dedicator who holds fewer rights (§1.4, §8.5). What differs is which material and
 which rights are covered, not the terms. A contributor's statement under §2.6 is less certain, and is the second point below.
 
+**A different variation involves two people and one file.** A and B each own
+separable routines. A identifies the entire file under ACD-1.4. B places
+a narrower notice on B's routine alone under different terms. Section 16.2
+speaks of a narrower notice the Dedicator placed. Test each person's act
+separately (§1.4). A cannot dispose of B's rights (§2.7), and B's label
+alone cannot retract A's grant over A's own routine. A downstream build
+that needs both may still require B's permission. Record which rights are
+absent before treating this as a variation of the conditions on A's grant.
+
 **What stays against us.**
 
 - A recipient who sees "ACD-1.4, non-commercial use only" cannot tell from the text which reading
