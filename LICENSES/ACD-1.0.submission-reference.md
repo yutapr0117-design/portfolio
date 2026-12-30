@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-29
+last-updated: 2026-12-28
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -409,22 +409,19 @@ approved, all three grant patents expressly, and each asks for a notice (BlueOak
 recipient to agree to its rules, in its *Acceptance* section; corrected 2026-12-24, this said each
 carries exactly one kind of condition):
 
-| | Condition | Patent grant reaches | Also |
-|---|---|---|---|
-| **UPL-1.0** | *"The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | the unmodified Software, and the *"Larger Work(s)"* **listed in `lrgrwrks.txt`** | licensed material is *"software, associated documentation and/or **data**"* |
-| **BlueOak-1.0.0** | *"You must ensure that everyone who gets a copy of any part of this software from you … also gets the text of this license or a link"*, with the *Excuse* safeguard: after written notice of noncompliance, taking all practical steps to comply within 30 days preserves the licence; failure to take those steps ends it ([official text](https://blueoakcouncil.org/license/1.0.0), checked 2026-11-30) | *"everything with this software that would otherwise infringe any patent claims they can license or become able to license"* | *"No contributor can revoke this license."* |
-| **[BSD-2-Clause-Patent](https://opensource.org/license/bsd-2-clause-patent)** | Retain the copyright notice, conditions and disclaimer in source redistributions. Reproduce them in documentation or other accompanying materials for binaries. | Listed acts with *"this software"*. Only present or later-acquired licensable claims necessarily infringed by the grantor's Contributions alone or by their combination with the work to which the grantor added them, where the addition caused that necessity at that time. Other combinations are excluded. | Failure to meet the conditions is an exception to irrevocability. The patent paragraph specifies no automatic termination date. |
-
-**Can the same patent cover both models while the licence covers only one sale?**
-Assume the sole author supplies a teacher model as software S, owns claim P and can
-license it. S is the author's sole Contribution and alone necessarily infringes P. Assume compliance and that selling
-either S or a separately distilled student M would infringe P without permission.
+**Can one patent cover two models while [BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) covers only one sale?**
+The grant covers listed acts with the licensed software. It reaches present or later-acquired licensable claims necessarily infringed by the grantor's Contributions alone or by their combination with the work to which the grantor added them, if that addition made infringement necessary at that time. Other combinations are excluded. Failure to meet the conditions is an exception to irrevocability. The patent paragraph specifies no automatic termination date.
+Assume the sole author supplies a teacher model as software S, owns claim P and can license it. S is the author's sole Contribution and alone necessarily infringes P. Assume compliance and that selling either S or a separately distilled student M would infringe P without permission.
 
 - Selling S falls within the [BSD grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L100-L113). Under [ACD-1.4](ACD-1.4.txt#L388-L425) §8.1 it also falls within the grant if S is the Work and the infringement is caused by its content as supplied. A seller able to meet the BSD conditions may need nothing more.
 - Now the recipient sells M alone. Assume M is separate software outside S, contains none of S and has never been contributed back. P still passes the same claim test. That alone gives no express BSD grant to sell M. If M is itself the software supplied under BSD by the patent holder, test that grant afresh.
 - For ACD-1.4, assume S is the Work and M a separate result of [distillation](ACD-1.4.txt#L109-L115). Section 8.4 expressly reaches the sale if M's infringing feature came at least partly from S's content. A feature taught or embodied by S counts. Mere use of S in training proves no such link. A feature added to S itself goes to §8.1 alone.
 
-This example assumes the scope of S and infringement. It shows where the express grants can differ, without deciding either fact for a real model.
+| | Condition | Patent grant reaches | Also |
+|---|---|---|---|
+| **UPL-1.0** | *"The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | the unmodified Software, and the *"Larger Work(s)"* **listed in `lrgrwrks.txt`** | licensed material is *"software, associated documentation and/or **data**"* |
+| **BlueOak-1.0.0** | *"You must ensure that everyone who gets a copy of any part of this software from you … also gets the text of this license or a link"*, with the *Excuse* safeguard: after written notice of noncompliance, taking all practical steps to comply within 30 days preserves the licence; failure to take those steps ends it ([official text](https://blueoakcouncil.org/license/1.0.0), checked 2026-11-30) | *"everything with this software that would otherwise infringe any patent claims they can license or become able to license"* | *"No contributor can revoke this license."* |
+| **BSD-2-Clause-Patent** | retention of the notice in source and binary redistributions (clauses 1–2) | Contributions alone, or in the combination they were added to *"at the time the Contribution is added"*; *"shall not apply to any other combinations"* | |
 
 **What this concedes, stated first.** (i) **BlueOak's patent grant is not limited by activity**:
 training a model on the software is something done *"with this software"*, so the act of
