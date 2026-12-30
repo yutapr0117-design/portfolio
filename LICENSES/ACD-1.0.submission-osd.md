@@ -105,6 +105,8 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+
+  **Change the decision, keep the computation.** A laboratory uses a benchmark to publish research. A manufacturer runs the same benchmark to reject nonconforming units. A README warning that the test was validated only for research is relevant to fitness and reliability. It does not confine the grant to research. A Dedicator requiring a separate production-use licence for the same covered code would raise the distinct collateral-restriction question in 5.2(b). Nothing here certifies the test for production. See [4.3](ACD-1.4.txt#L234-L240), [6.1](ACD-1.4.txt#L333-L336), [13.1](ACD-1.4.txt#L569-L572), [5.2](ACD-1.4.txt#L280-L281).
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
