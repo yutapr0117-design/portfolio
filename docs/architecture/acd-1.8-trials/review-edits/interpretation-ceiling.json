@@ -1,0 +1,16 @@
+{
+  "file": "ACD-1.0.review-responses-boilerplate.md",
+  "old_text": "> Section 15.1 directs a choice between meanings the words can bear toward\n> the meaning that grants more in respect of the Work.",
+  "prior_17": "> Section 9.1 directs a choice between meanings the words can bear toward\n> the meaning that gives You more as to Covered Material: the Work, anything\n> derived from it, or any Result (Section 1.13). It does not apply to Section 8,\n> and it does not operate in favour of a person as a Dedicator or as a person\n> Section 7.2 binds.",
+  "proposal_18": "> Section 9.1 prefers a reading favourable to the recipient within the words used for Covered Material, including derivatives and Results (§1.13). A dispute about reasonably expected use under §2.3(a) may leave room for that choice. A missing power to license under §§1.7 and 2.3 cannot be supplied by preference alone. Section 8 is excluded, and the rule gives no advantage in the capacity of Dedicator or person bound under §7.2.",
+  "evidence": {
+    "9.1": "that its words allow",
+    "1.7": "incurring a payment to, another person",
+    "2.3": "the Dedicator controls",
+    "1.13": "anything derived from it, or any Result"
+  },
+  "review": "新規基準 3",
+  "reason": "§9.1の比較級だけを出すと、明示された支配要件を越えられるとの誤読を招く。",
+  "case": "権利者に支払わず許諾できない特許と、使用が合理的に予想されたかで争う組合せ。解釈で補える範囲が同じかを検討する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
