@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.comparison-families.md",
+  "old_text": "Section 8.2 explains that the absence of retaliation\n>   *\"follows from the structure of this Dedication rather than from a policy preference expressed here\"*. *(2026-11-29: matched to the ACD-1.4 text.)*",
+  "prior_17": "ACD-1.7 has no patent retaliation: Section 4.1 says that no permission given\n>   *\"terminates or narrows, under this Dedication, for any reason, including litigation by You against anyone\"*.\n>   The text states that result and gives no reason for it. *(YYYY-MM-DD: matched to the ACD-1.7 text, which no longer has the sentence quoted here before.)*",
+  "proposal_18": "Compare a qualifying affirmative patent suit with a counterclaim under [MPL §5.2](https://www.mozilla.org/en-US/MPL/2.0/#termination). Section 4.1 of the 1.8 wording preserves existing permissions in both cases. A defendant loses the leverage of terminating those permissions. A plaintiff gains no new coverage for claims outside §2.3.",
+  "evidence": {
+    "4.1": "including litigation by You against anyone",
+    "2.3": "only a Patent Claim"
+  },
+  "review": "新規基準 2",
+  "reason": "不終了を受け手の利点だけとして説明すると、訴えられた寄与者が失う対抗手段が見えない。",
+  "case": "対象の特許訴訟を自ら開始した人と、相手の請求に反訴で応じた人を比べ、どちらも当初の許諾外の請求項は増えないか確認する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
