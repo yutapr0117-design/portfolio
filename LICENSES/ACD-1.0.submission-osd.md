@@ -146,6 +146,8 @@ The following analysis tests those provisions against the [Open Source Definitio
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
 
+  **One-way update channel.** A sender broadcasts a firmware image that the Dedicator has already released under ACD. Receivers can save it but cannot reply, identify themselves or log a click. The permissions to copy and modify do not wait for a return channel. A later engineering choice to require a delivery receipt for technical support cannot make that receipt an ACD acceptance step. Whether the editable source is practically available is still a separate OSD 2 inquiry. See [2.3](ACD-1.4.txt#L149-L152), [4.2](ACD-1.4.txt#L226-L232), [10.2](ACD-1.4.txt#L475-L478), [13.3](ACD-1.4.txt#L579-L580).
+
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
 The list above says why each criterion is met. This one says where the meeting is arguable, so
