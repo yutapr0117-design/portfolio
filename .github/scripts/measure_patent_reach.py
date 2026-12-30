@@ -184,13 +184,24 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
 
 
 # 出力は英語で書く (2026-11-06)。これは審査者が自分で走らせる道具で、提出の最も強い主張を再現する。
+def manifest_object(pairs):
+    """同名の項目を最後の値で置き換えず、照合資料の競合として止める。"""
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("the comparison is incomplete: duplicate key in source manifest")
+        result[key] = value
+    return result
+
+
 # 終了コードは 0 = 主張を再現した / 1 = 反例が出た / 2 = 全数が揃わず結論を出していない。
 def main() -> int:
     if not (CACHE / "_meta.json").exists():
         print(f"SPDX sources not found in {CACHE}. Run first: python3 .github/scripts/generate_gap_census.py --fetch")
         return 2
     try:
-        meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"))
+        meta = json.loads((CACHE / "_meta.json").read_text(encoding="utf-8"),
+                          object_pairs_hook=manifest_object)
         rows = [ln for ln in CENSUS.read_text(encoding="utf-8").splitlines() if ln.startswith("| `")]
     except (OSError, ValueError) as exc:
         print(f"ERROR: the census or source manifest cannot be read: {exc}", file=sys.stderr)
@@ -260,6 +271,8 @@ def source_selftest() -> int:
         ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
+        ("contradictory download status", normal, other, 2, "duplicate status"),
+        ("two hashes for one text", normal, other, 2, "duplicate hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
     )
     bad, total = [], 0
@@ -277,6 +290,14 @@ def source_selftest() -> int:
                     sha["Other"] = "0" * 64
                 (root / "_meta.json").write_text(json.dumps({
                     "approved_nondeprecated": 2, "fetched": 2, "failed": [], "sha256": sha}), encoding="utf-8")
+                if alteration in ("duplicate status", "duplicate hash"):
+                    manifest = root / "_meta.json"
+                    raw_meta = manifest.read_text(encoding="utf-8")
+                    if alteration == "duplicate status":
+                        raw_meta = '{"failed": ["Other"], ' + raw_meta[1:]
+                    else:
+                        raw_meta = raw_meta.replace('"Other":', '"Other": "' + '0' * 64 + '", "Other":')
+                    manifest.write_text(raw_meta, encoding="utf-8")
                 census = root / "census.md"
                 census.write_text(f"| `Selected` | `{sha['Selected'][:12]}` | 1 | 明示 | S3 | | | | | | |\n"
                                   f"| `Other` | `{sha['Other'][:12]}` | 0 | 0 | — | | | | | | |\n", encoding="utf-8")
