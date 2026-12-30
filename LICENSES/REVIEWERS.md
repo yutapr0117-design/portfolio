@@ -141,7 +141,7 @@ licence that deems outputs derivative and puts its terms on them (TRPL, `license
 permissions/exceptions or guidance cannot achieve the same goals"*. For the patent grant, the
 honest answer is that they could: an additional permission can grant a patent licence of any
 reach, §8.4's included, and 0BSD plus a few hundred words would carry the first row of the table
-above. The machine-readable form need not wait for exception-list registration: [SPDX 2.3.1,
+above. For a library with two patent holders, assume only one signs the extra permission. It cannot supply the other’s claims without authority. ACD has the same limit (§§1.4, 2.7, 8.5). If both grant equivalent permissions, the number of holders alone supplies no reason to prefer ACD. The machine-readable form need not wait for exception-list registration: [SPDX 2.3.1,
 Annex D.4.4](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/#d44-exception-with-operator)
 uses a listed exception with `WITH`, and directs an unlisted exception to a single `LicenseRef`
 representing the combined terms. That still leaves a custom set of terms to identify and explain,
