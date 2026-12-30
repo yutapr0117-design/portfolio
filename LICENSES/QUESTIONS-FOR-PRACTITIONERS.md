@@ -70,6 +70,8 @@ model, an agent's tool configuration, or a dataset distilled from model outputs 
 be one of the five. **The question:** which artefacts would you put outside all five, and is
 there a word that would cover them without reaching things that are not artefacts of processing?
 
+**A failed run with a useful crash report.** A parser aborts before producing a model. The report contains a computed error position, a copied line of the Work and an operator’s unrelated environment variable. Which items resulted from processing the Work, which reproduce it, and can either description fit the same item? Compare the [copying grant](ACD-1.4.txt#L226-L232) with the [assurance for resulting data](ACD-1.4.txt#L357-L364). Neither supplies authority to disclose the operator’s private information. An error-only report with no copied text tests a different boundary.
+
 **The 1.4 draft answers this part (trial T95).** The list in §1.7, §6.4 and §8.4 now ends *"output, or
 other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. A physical product made from an
 output is left out on purpose, to avoid suggesting that manufacture is licensed merely because the design came from an output. The particular claim, the infringing feature and the Dedicator’s ownership or control must still be assessed (§§8.4–8.5).
