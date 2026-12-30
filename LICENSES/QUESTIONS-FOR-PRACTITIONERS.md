@@ -48,6 +48,13 @@ develop a machine learning model"*.
 **Our reading.** The general words come first and the list only illustrates them, so an act that
 is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. For the retrieval, prompt assembly and generation steps, identify the input each component receives: a passage, a reference to it, or only an earlier component’s result. At which step is it unclear whether that component processes the Work itself?
 
+**Trace a cache hit.** Run the same query twice. On the first run the worker reads the Work
+and computes a score. On the second, a different worker receives only a cache key and returns
+the stored score. Check whether the key contains any of the Work. Record both the last read of
+the Work and the first reuse of the score. Does the second worker perform an act on the Work,
+use data resulting from processing it under the last limb of §1.7, or do both?
+An empty file-read trace alone cannot distinguish those answers.
+
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
 the list as the boundary. **For the ACD-1.4 text addressed here, §15.5 answers that reading**:
 "including" and "in particular" *"introduce examples and do not limit what precedes them"*.
