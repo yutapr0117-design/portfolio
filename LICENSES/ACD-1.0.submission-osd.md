@@ -64,6 +64,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
   A prominent link to a free download of the complete source, including the grammar, meets that test.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
+  **Check the revision too.** A vendor ships build B with a locally edited error handler but links to the free, editable upstream release A. An obvious, free link still leaves the edit missing. For the same B, identify the upstream revision and the actual edits, then check that together they yield the preferred source for B, including that handler. A version label alone is weak evidence. This comparison asks where the editable program is available and does not demand byte-for-byte reproducible binaries or a new ACD notice.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
