@@ -1,0 +1,14 @@
+{
+  "file": "SUBMISSION-MATERIALS-OBJECTIONS.md",
+  "old_text": "出力をライセンスの外に置く規定は GPL-2.0 §0・GPL-3.0 §2・Artistic-1.0 §6 に古くから在る",
+  "prior_17": "出力をライセンスの外に置く規定は GPL-2.0 §0・GPL-3.0 §2・Artistic-1.0 §6 に古くから在る。1.7 は同じ形ではなく、出力を含む Result に条件を課さず（§4.1）、その利用に Covered Rights を主張しないと約束する（§2.5(a)）形なので、出力に触れること自体の先例として挙げる",
+  "proposal_18": "[GPL-3.0 §2](https://opensource.org/license/gpl-3-0) は実行結果の内容がそれ自体で対象作品を構成するかを問う。例えば集計値と、プログラムの部分を含む雛形とでは結論が分かれうる。1.8 では作品の複製そのものを Result から外し（§1.8）、作品と Result の双方の利用に Covered Right を行使しないと約束する（§2.5(a)）。出力に触れる先例として使い、出力が常に自由になるとの根拠にはしない",
+  "evidence": {
+    "1.8": "is not itself a Result",
+    "2.5": "any Covered Right for any use of the Work or any Result"
+  },
+  "review": "新規基準 7",
+  "reason": "プログラムから出たものは常にGPLの外とする比較は、出力自体にプログラムの一部が含まれる場合を見落とす。",
+  "case": "コード生成器が吐く単なる集計値と、ランタイムの一部を複製した雛形で判定を変える。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
