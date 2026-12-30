@@ -298,8 +298,19 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
+2. Check the published copy against the frozen **whole file** before checking the attachment.
+   From the repository root, run the following for the current 1.4 target. Stop on failure.
+   ```sh
+   (
+     set -e
+     tmp=$(mktemp -d)
+     trap 'rm -rf "$tmp"' EXIT
+     curl -fsSL https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt -o "$tmp/public.txt"
+     cmp LICENSES/ACD-1.4.txt "$tmp/public.txt"
+   )
+   ```
+   A successful fetch alone cannot detect a stale page. The attachment omits the header (§A),
+   so compare its bytes separately. Repeat for the selected version if the target changes.
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
