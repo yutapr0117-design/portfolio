@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.",
+  "prior_17": "can rely directly on the general grant in §2.2 without fitting the use into the definition of Computational Use in §1.9.",
+  "proposal_18": "can rely on §2.2 for ordinary bookkeeping even without invoking §1.9. Switching to forecasting imposes no field test (§4.2). A patent question still turns on the claim and the link to the Work under §2.3(a) or (b). Permission in every field does not imply coverage of every patent used in that field.",
+  "evidence": {
+    "2.2": "for any purpose",
+    "4.2": "field of endeavour",
+    "2.3": "where the infringement is caused by subject matter in the Work"
+  },
+  "review": "OSD 6",
+  "reason": "計算利用への特別な言及だけでは、従来の分野での使用が狭くなるのか、逆に特許が等しく全て許諾されるのか分からない。",
+  "case": "帳簿の合計機能と同じコードで予測器を学習する。用途の自由を示した後も、個々の特許の範囲は別途判定する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
