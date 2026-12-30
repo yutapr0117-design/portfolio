@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.comparison.md",
+  "old_text": "ACD-1.4 grants no trademark right (§11.1) but imposes no such restriction; a false statement of endorsement is outside its reach (§11.3).",
+  "prior_17": "ACD-1.7 grants no right in a trademark, trade name, logo or personal name (§6.2) but itself imposes no such restriction (§4.1; §6 imposes no condition either, §6.5); a false representation that the Dedicator endorsed a work is outside its covenants on Moral Rights and on other claims and its moral-rights waiver and consent (§6.3), and its covenants do not stop the Dedicator from asking You, by its own terms, not to make one (§5.4(b)).",
+  "proposal_18": "Section 6.2 grants no trademark or name rights and leaves truthful identification of origin alone. A claim of endorsement that is false falls outside §§2.5(c)–(d) and 2.6 under §6.3. Section 5.4(b) leaves room for a separate undertaking against that false representation. These provisions impose no general requirement to obtain advance publicity consent (§6.5).",
+  "evidence": {
+    "6.2": "stating truthfully what the Work is",
+    "6.3": "Omitting attribution alone",
+    "5.4": "an obligation not to make such a false representation"
+  },
+  "review": "新規基準 3",
+  "reason": "名称への権利を付与しないことを広報利用の一律禁止と同じ扱いにすると、他ライセンスとの比較が誤る。",
+  "case": "製品名の出所を説明する欄と、同じ名前を使って作者の保証をうたう広告を対比する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
