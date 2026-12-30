@@ -11,7 +11,7 @@
 | 1.7 の開示の項 | 閉じる字 | 議題（票） | 移す日にすること |
 | :-- | :-- | :-- | :-- |
 | §2 の 26（LH-143・行使だけできる請求項と 5.6） | 5.6 の列に *"a claim that Section 2.5(b) or 2.5(d) reaches"* | 191（5/0/0） | 項を「closed in this draft」に替え、番号は残す（21 項と同じ形）。兼ねる立場の損は B の 1 へ |
-| §3 の 28（実演家の人格権と 7.2(c)） | 7.2(c) *"as author or performer"* | 191（5/0/0） | 同上 |
+| §3 の 28（実演家の人格権と 7.2(c)） | 7.2(c) *"as author or performer"* | 191（5/0/0） | 実演家の明記だけを閉じ、別の請求に対する不行使の約束は下の §3 の 28 を参照。兼ねる立場の損は B の 1 へ |
 | §2 の 37 の第 2 点（担保権の時点・ORDER17-0045 由来） | 7.5 *"when it is transferred or dealt with"* | 192（5/0/0） | 第 2 点を消し、B の 3 の 1 文に替える。第 1 点（提出と公開の間だけ持った権利）は残る |
 | §2 の 2（LH-4）のうち 7.1 の側 | 7.1 *"narrows what this Dedication gives."* | 198（採った・草案に当たっている） | 7.1 は閉じたと書き、残る場所を 5.2 の 2 か所にする（10.4 の *"first made available by anyone"* は守秘の寄与が献呈される時を決める語で、LH-4 の割れとは別）。B の 6 の 1 文を足す |
 | §2 の 16（LH-98）の割れ A（7.2 の句の係り） | 4.1 *"other than in Your capacity as a Dedicator or, even if You are not one, so far as Section 7.2 binds You, or as Section 8 states."* | 201 | 割れ A は閉じたと書く。割れ B（*"as Section 8 states"* は You に何も課さない）は残す。1.7 の 16 項に 12-28 に足した 2 文（CHANGES 1.7-28 との食い違い）は「閉じた」に書き換える |
@@ -24,6 +24,27 @@
 | §3 の 7（8.2 の免責と救済） | 8.2(c) *"breach of a covenant in Section 3.1, 5.1, 7.5, or 7.6"*・8.2 末文 *"an order to perform, or restraining breach of"* | 210・211 | 7.6 の約束を破った損害は免責の外、と書く。7.6 の限り（依頼を受け、費用は依頼者が持つ）が小さな献呈者の負担を小さくすることも書く。宣言判決は 8.2 の外と読む（推測）と 1 文 |
 | 39（献呈者自身の役務とよそで得た写し） | 5.5(b) *"other than as to any copy of the Work"*・5.6 *"… what may be done with any copy of the Work"* | 212 | よそで得た写しにも役務の規約は及ばない、と 5.5(b) と 5.6 の両方を指して書く。*who* で入会を選ぶ（国籍・分野）のは配布者の選択として残り、役務が唯一の入手先なら実際上の差別と批判されうる（推測）。issue #21875・CX18 L039 の指し先 |
 | 41（寄与者が告げられないこと） | 1.11 *"(for an automated system, its operator)"* | 213 | 自動の系では、運用者がその場所で表示を見ていなければ Contribution にならない、と書く。**逆側を同じ項に**: このリポジトリへの PR は全部 AI が送っているので、運用者が表示を見ていない PR の特許許諾は生じない（B2 の事実） |
+
+### §3 の 28　死後に誰を縛るかと、何を行使しないのか
+
+議題 191 で閉じたのは、[7.2(c)](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L418-L421) の後半が実演家を名指さない点。議題 217 は 2.6 の氏名省略の例に実演家を足し、218 は 7.2(c) の資格の根拠を表す句を短くした。[1.5](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L52-L55) と [2.5(c)・2.6](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L221-L238) の目的語には次の問いが残る。
+
+甲が献呈した朗読を、甲の死後、乙が短く編集する。虚偽の推薦はない。遺言で指定された丙は共同実演家でも相続人でもない。丙が同じ編集に異議を述べられる根拠だけを替える。
+
+| 丙が行使できるもの | 7.2(c) が丙を名指すか | 2.5(c) の不行使の対象か |
+| :-- | :-- | :-- |
+| 甲の実演家人格権そのもの | 前半で名指す | *any Moral Rights in the Work* に入る |
+| 人格権は消滅し、甲の人格的利益を守る別の請求を法が丙に直接与える | 後半で名指す | 1.5 は著作者・実演家に与える権利を定義する。丙固有の請求まで含むかが割れる |
+
+後半にも意味を持たせ、9.1 に従って乙に広く読めば、下段にも約束が及ぶ。一方、2.6 の *them* は甲の人格権を指す。甲の同意を意思の証拠とするだけでも後半には役割がある（[T277 の理由](../../../LICENSES/ACD-1.6-THIRD-CLARITY-TRIAL.md#L306-L316)）。1.3 で丙は資格だけでは献呈者にならず、7.2(c) が挙げるのは 2.5(c) と 2.6 だけ。甲が保有も支配もせず、甲を通じて取得したものでもない下段の請求を 2.5(d) で当然には拾えない。
+
+**開示に残す案**（未採決）: Section 7.2(c) identifies who is bound. If the law gives that person a separate remedy after death, it is unclear whether the promise in Section 2.5(c) covers that remedy.
+
+**下段も不行使に含める案**（2.5(c)・未採決）
+
+前 *"any Moral Rights in the Work"* → 後 *"any Moral Rights in the Work or, for each person bound under Section 7.2(c), any protection described there that the law empowers that person to exercise or enforce in respect of the Work"*
+
+採ると、丙自身が献呈していないのに、法が丙に与えた救済も制限しようとする。採らないと、乙は編集を止める請求に不行使の約束で対抗できるかを本文だけでは判断しにくい。どちらでも 2.7・7.2 の法の限りが残る。[日本の著作権法 116 条の記録](../../../LICENSES/rounds/2026-12-04-jp-minpo-548-2-chosakukenho-18-116-snapshot.txt#L23-L26) は指定者の例の出所で、日本法を表のどちらかに分類する根拠には使わない。
 
 ### §3 の 7 への追案　公表済みの二つの名を、登録で初めて結び付けるとき
 
