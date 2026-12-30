@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -133,6 +133,7 @@ Filename links open the referenced document; the section, question and register 
 | Can a university or a public research laboratory use it? Whose patents would it give away? | **Only if it can license every claim it owns that Sections 8.1 and 8.4 reach, across the whole institution.** ACD-1.4 has no limit to the author's own inventions; ECL-2.0, which is approved, has one, and is the better choice for an institution that needs it. For a US federal agency, 35 U.S.C. 209(f) may stop the grant. [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §8 |
 | Does it reach models, weights and outputs? | Yes, so far as they result from Computational Use of the Work, on two footings: §6.4 for claims under this Dedication or the Dedicator's Covered Rights, to the fullest extent the law permits and without deciding whether a right subsists in an output; §8.4 for patents, where the infringing feature results, in whole or in part, from the content of the Work and the claim is one the Dedicator owns or controls (§8.5). [`comparison.md`](ACD-1.0.comparison.md) §1.5 |
 | Is it a problem to put software, models and data into one definition? (asked by the committee's chair of another licence, 2026-09-07) | **ACD-1.4 does it (§1.3).** With no termination clause (§10.4), a dispute about one file ends nothing for the others. What remains is telling which files are in the Work: a single notice may not say, and §2.6's promise to mark what is outside does not reach a library the Dedicator copied in itself. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on one definition |
+| Someone tunes a restricted model, such as Llama, and puts ACD on the result. Is the result free to use? | **Not on the strength of the notice alone.** ACD-1.4 gives only what the tuner holds (§2.7); the base licence stays, and merged weights cannot be separated. The text does not make the tuner say so (§2.6), and the §16.1 notice can mislead. Approving a licence does not make every model that carries it open source. [`comparison-families.md`](ACD-1.0.comparison-families.md) §3, the last question |
 | Does it carve out distillation? | **No — and neither does ModelGo now**: its December 2025 resubmission excludes Output-distilled models from Derivative Materials, which is a definition, not a prohibition; §1.7 names distillation in Computational Use, bounded by §§2.7 and 8.4. [`comparison.md`](ACD-1.0.comparison.md) §1.5 (3); [the resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html) |
 ## Jurisdictions and effect
 
