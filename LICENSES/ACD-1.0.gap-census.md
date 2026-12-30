@@ -271,6 +271,8 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 - `MPL-2.0`: 許諾は *"under Patent Claims infringed by Covered Software in the absence of its Contributions"* には及ばない（§2.3）。
 - `AFL-3.0`: *"under patent claims owned or controlled by the Licensor that are embodied in the Original Work as furnished by the Licensor, for the…"*
 
+**Apache-2.0 の反訴で何が終わるか。** 同じ二社の争いで、反訴の対象だけを替える。[§3](https://opensource.org/license/apache-2.0) が挙げるのは、Work 又はそこに取り込まれた Contribution による直接侵害・寄与侵害を主張する訴え（反訴等を含む）。該当すれば、提起時にその Work について同ライセンスにより受けた特許許諾が終了する。相手が同じでも、無関係な製品だけを対象とする反訴はその記述に当たらない。§2 の著作権許諾まで同時に終了すると読む根拠にもならない。ACD-1.4 §8.2 がこの終了を置かない点は、訴える受領者には利点でも、対抗手段を求める側には不利になる。
+
 **逆側（不利な材料）**:
 
 1. **作品を超える対象を名指す許諾は既に在る**（`S3` 4 本）:
