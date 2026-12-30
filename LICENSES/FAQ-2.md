@@ -30,6 +30,50 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 
 **自分の声や演奏を録音したものに適用するとき**（このリポジトリの BGM は AI が生成したもので、人の実演は入っていない）: 1.4 の §1.2 は Moral Rights を著作者の権利として定義する。財産的な実演家の権利は §1.5 の Covered Rights（*"rights in performances"*）に入るが、実演家の人格権（WPPT 5 条、日本の著作権法 90 条の 2・90 条の 3 など）が、Covered Rights として手放されるのか、§12 で放棄されるのか、§1.5 が除く *"personality"* の権利としてどちらにも触れられないのかを、本文が決めていない（errata E92）。確定した ACD-1.5 は Moral Rights に実演家の権利を含めた（1.5 の 1.5・CHANGES の 2）。
 
+**先に著作権の管理団体（GEMA・JASRAC など）へ預けた作品に適用したとき**（2026-12-30 追加・issue 22292）。英語で答える。
+
+> **English (ACD-1.4): the author belongs to a collecting society. Can the society still charge You, or object to training?**
+>
+> **For rights the author had already handed over, yes. ACD-1.4 cannot give what the author no longer holds, and it does not tell
+> You so (errata E107).** This matters for music, recordings, pictures and prose inside a Work. For program code we expect it to
+> be rare.
+>
+> | When the author joined the society | What ACD-1.4 gives You |
+> |---|---|
+> | Before applying ACD-1.4, and the mandate is exclusive and still runs | Nothing for the rights in the mandate. Section 2.7 reaches *"only rights the Dedicator holds, now or in future"* |
+> | Before, but the rights come back later | The rights that came back: Section 1.5 covers every right the Dedicator *"holds or may come to hold"* |
+> | After applying ACD-1.4 | Everything Sections 3 and 4 gave. The society takes subject to it, *"to the fullest extent the law permits"* (Section 2.8) |
+> | Before, but the mandate leaves some uses to the member | Those uses only. In the EU a member may keep [*"the right to grant licences for non-commercial uses"*](rounds/2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt#L34-L34); a use for profit stays with the society |
+> | Never, but a law puts a levy on devices or media | You pay the levy when You buy the device, whatever the licence says. Section 3.2 gives up the Dedicator's own claims, not the levy |
+>
+> Section 3.2 does say that the surrender includes *"any right to compensation, remuneration, levy, or royalty arising from any use of the
+> Work"*. That sentence is about rights the Dedicator holds. It does not stop a society that holds them.
+>
+> **Training is the live case.** GEMA's model contract gives it the power to
+> [declare a text-and-data-mining reservation](rounds/2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt#L15-L15) for its members' works, and GEMA says it
+> [has done so publicly](rounds/2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt#L19-L19). Sections 6.2 and 6.3 do not remove it: a Reservation that another rightsholder made
+> *"in exercise of rights of their own"* is one the Dedicator *"has no power to withdraw"*. On 11 November 2025 a Munich court of first
+> instance ruled for GEMA against OpenAI over song lyrics held in a model (42 O 14139/24;
+> [report by the European Audiovisual Observatory](https://merlin.obs.coe.int/article/10428), which called the judgment not yet final). We cite it
+> only to show that a society does bring such claims; nothing we read says how the court would treat a work under an open licence.
+>
+> **Does the author break a promise by staying a member?** ACD-1.4 does not say. In Section 5.1 the Dedicator promises not to *"authorise or
+> assist"* anyone to assert a Covered Right, and one can ask whether paying members do that. ACD-1.6 answers it: a mandate that
+> stays on its old terms is allowed, and the Dedicator promises to name the society, the material and the rights (its Section 2.5(a)).
+>
+> **Is this special to ACD?** No. A song entrusted to a society and then released under MIT has the same problem. None of the 56 approved
+> texts we compared mentions collecting societies ([note](rounds/2026-12-09-cc-by-4-0-s2b3-collecting-society-cc0-contrast-spdx-snapshot.txt#L15-L15)). CC BY 4.0, which OSI has not reviewed, does: it waives royalties
+> [*"whether directly or through a collecting society"*](rounds/2026-12-09-cc-by-4-0-s2b3-collecting-society-cc0-contrast-spdx-snapshot.txt#L20-L20), to the extent possible.
+>
+> **Criterion 1 of the Open Source Definition** says that the *license* shall not require a royalty. ACD-1.4 requires none. The society's
+> claim comes from a right that the person applying the licence did not have.
+>
+> **What people can do.** An author should leave entrusted works out, or mark them with a notice that names their own terms
+> (Section 16.2; [`ADOPTING.md`](ADOPTING.md)). A user of music should look the title and the author up in the society's public catalogue, where there is one. A
+> notice of ACD-1.4 alone does not show that nobody else holds the rights (Section 13.2). No lawyer has read this answer.
+
+**なぜ足すか**: 正誤表 E107 と採用の手引きは、採る人に「預けた作品は外せ」と言う。利用者の側から「請求は来るのか」と問う審査者に、答える所が無かった。**逆側**: (1) 出す版に在る欠陥を、索引から 1 つ多く見せる。1.4 は、どの素材が預けられているかを知らせる約束も持たない。(2) ミュンヘンの判決は、今日 2026-12-30 に欧州視聴覚観測所の要約の頁で読んだだけで、判決の原文も、控訴の帰結も確かめていない。(3) JASRAC の約款は読んでいない。題に名を挙げたのは、日本の読者が最初に思い浮かべる団体だからである。(4) 後から会員になった場合に団体が服するかは、§2.8 の *"to the fullest extent the law permits"* が各国の法に預けている。米国では、署名の無い非独占の許諾が後の譲受人に勝つかが開いている（正誤表 E79）。
+
 **埋め込みメタデータを「別扱い」にしない**のは意図的である。AIO 層は「同じ主張がどの面でも
 一致していること」で成立しており、本文だけ自由でメタデータだけ許諾が違う、という状態は
 その主張自体を壊す。剥がす・書き換える・別の作品へ移すことも自由で、条件は課さない
