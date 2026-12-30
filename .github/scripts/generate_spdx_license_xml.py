@@ -153,6 +153,10 @@ def _standard_header(src: str) -> str:
             notice[-1] += " " + l
         else:
             notice.append(l)
+    # 可変部は場所だけ。後続の文を定型の <alt> で消したり、二つの場所を同じ欄にしない。
+    locations = [line for line in notice if line.startswith("Full text:")]
+    if locations and locations != ["Full text: <location of this file>"]:
+        raise ValueError("通知の Full text: は単一の場所の空欄だけを想定。原文の続きと重複を確認する")
     out = []
     for l in notice:
         if l.startswith("Full text:"):
