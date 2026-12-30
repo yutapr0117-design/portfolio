@@ -245,7 +245,7 @@ def screen(diff: str, root: Path, label: str) -> tuple[list[str], int]:
     out, cache, nflags = [f"===== {label}"], {}, 0
     for path, blocks in hunks(diff):
         lw, cf = linkwrap(path, blocks, root), content(blocks, root, cache, path)
-        nflags += sum(1 for x in cf if not x.startswith("SEC~")) + sum(1 for x in lw if "NOT-AT-LINE" in x or "QUOTED>" in x or "MISSING" in x)
+        nflags += sum(1 for x in cf if not x.startswith("SEC~")) + sum(1 for x in lw if "NOT-AT-LINE" in x or "QUOTED>" in x or "MISSING" in x or "WHO?(" in x)
         if lw or cf:
             out.append(f"  --- {path}")
             out += lw + [f"    {x}" for x in cf]
@@ -293,6 +293,11 @@ def self_test() -> int:
             ("1.0 = 提出対象 ≠ 適用 は弱い旗", diff("前の文。", "前の文。§5.3 の約束が効く。"), ["SEC~ §5.3"], ["SEC? §5.3"]),
             ("適用を述べる文は弱めない", diff("前の文。", "前の文。適用している版では §5.3 が効く。"), ["SEC? §5.3"], []),
         ]
+        for author, expected in (("Carol", 1), ("Alice", 0)):
+            count += 1
+            sample = diff(f"{author} 氏は {q}", f"{author} 氏は [{q}](rounds/r.txt#L2)")
+            if screen(sample, root, "attribution")[1] != expected:
+                errors.append(f"名指しの不一致件数が違う: {author}")
         for name, d, want, not_want in cases:
             count += 1
             text = "\n".join(screen(d, root, name)[0])
