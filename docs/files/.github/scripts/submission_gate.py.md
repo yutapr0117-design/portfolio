@@ -25,6 +25,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 ## Constraints
 
+`POSTED-VERSION` と `POSTING-REJECTED` は版ごとに一つの現行証拠だけを許す。複数の投稿、複数の拒否、投稿と拒否の混在は、古い投稿で段6bを通せるため停止する。過去の試行は `LICENSES/rounds/` に残し、FROZEN.md の marker は一つにする。
+
 添付の `Canonical text` 欄は1行だけとし、先頭の code span が提出版の `LICENSES/ACD-N.M.txt` を完全な path で名指す。後ろの URL や再現コマンドに正しい版があっても、先頭の別版・接尾辞付きの別ファイル・重複する欄を補わない。同じ判定を Check 472p でも使い、実測の行数・語数・SHA-256とともに照合する。10個の一時ファイル対照は正常な欄、重複・別版・接尾辞・値の誤りを確認する。
 
 #5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。

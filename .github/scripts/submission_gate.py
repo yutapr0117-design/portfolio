@@ -32,6 +32,27 @@ POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
 
 
+def posting_timeline_problems(frozen_text: str) -> list[str]:
+    """同じ版の投稿・拒否の証拠が混在したまま、古い投稿だけで 6b を通さない。
+
+    A rejected re-send after an older accepted marker is a real timeline fork: gate
+    used to prefer posts and silently ignored the rejection. A second marker of
+    either kind is likewise ambiguous, so keep the single current proof in FROZEN.md
+    and preserve older attempts in LICENSES/rounds/ instead.
+    """
+    problems: list[str] = []
+    versions = {v for v, _d, _u in POSTED.findall(frozen_text)} | {v for v, _d, _s in REJECTED.findall(frozen_text)}
+    for version in sorted(versions):
+        posted = [(d, u) for v, d, u in POSTED.findall(frozen_text) if v == version]
+        rejected = [(d, s) for v, d, s in REJECTED.findall(frozen_text) if v == version]
+        if len(posted) > 1:
+            problems.append(f"POSTED-VERSION {version}: 複数の投稿 marker があり、どの 30 日の起点か一意に読めない")
+        if len(rejected) > 1:
+            problems.append(f"POSTING-REJECTED {version}: 複数の拒否 marker があり、どの拒否の道か一意に読めない")
+        if posted and rejected:
+            problems.append(f"{version}: POSTED-VERSION と POSTING-REJECTED が混在し、古い投稿を新しい拒否より優先できない")
+    return problems
+
 def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
@@ -59,6 +80,7 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
         elif u.group(1) != posted_day.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
+    bad.extend(posting_timeline_problems(frozen_text))
     return bad
 
 
@@ -308,6 +330,14 @@ def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
         out.append(f"潰し尽くした (議題 92・98): {why}")
     return out
 
+
+def marker_timeline_selftest_errors() -> list[str]:
+    """同じ版の投稿・拒否 marker を一意に保つ合成対照。"""
+    posted = "<!-- POSTED-VERSION: ACD-9.9 2026-11-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/1.html -->"
+    rejected = "<!-- POSTING-REJECTED: ACD-9.9 2026-11-02 LICENSES/rounds/rejected.txt -->"
+    cases = ((posted, False), (posted + posted, True), (rejected + rejected, True), (posted + rejected, True))
+    return [f"marker timeline self-test: {text!r}" for text, expected in cases
+            if bool(posting_timeline_problems(text)) != expected]
 
 def decision_selftest_errors() -> list[str]:
     """判断の重複・wait・未来の日付で進めないことを確認する。"""

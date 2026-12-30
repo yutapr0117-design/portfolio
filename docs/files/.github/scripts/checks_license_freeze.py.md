@@ -29,6 +29,8 @@ Check 453c は `submission_gate.clock_selftest_errors()` の10条件も実行す
 
 ## Change impact
 
+投稿・拒否 marker の複数または混在を `submission_gate.posting_timeline_problems` が止め、Check 453c の合成対照でも確認する。
+
 453 を緩めると、凍結した本文の byte が変わっても CI が止まらない（審査中の差し替え）。490 を緩めると、確定の作業の誤り（最後の節の欠け・題名の版の取り違え）が凍結の後まで残り、凍結しているので直せない。どちらの module も、変えると safe_merge が確定の予行を回す（REHEARSE_TRIGGER の `checks_license_[a-z_]+`）。
 
 ## Audience-specific notes
