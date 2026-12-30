@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES/ACD-1.7.known-limits.md
 ---
 
@@ -31,3 +31,4 @@ canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES
 
 - 審査者: 未確定の作業場。
 - 実装者: 移す日に E の一覧を `CHANGES-FROM-1.7.md` の「当て直す所」と突き合わせる。
+- 読み手: A の §3 の 7 への追案では、本人が二つの名を公表したことと、その対応を公表したことを分ける。7.6 の追加文は議題 209・211 の決定に含まれない。

@@ -239,9 +239,9 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Demand: Bradley Kuhn (2022) asked submitters to show a widespread need and that it is wholly unserved. The second limb is what the measurement above addresses; the first cannot be shown with one adopter.
 - Note for the writer, not a statement to send: do not present the small number of users as a small risk, or approval as a recommendation to use (`review-readings-10.md` §1.553 item 2).
 
-**7. What is checked mechanically, on every pull request**
+**7. What the repository checks (§4c of `ACD-1.0.submission-reference.md`)**
 
-- Contiguous clause numbering, resolution of every internal cross-reference, use of every defined term, absence of the enumerated obligation-imposing and project-specific constructions, pure-ASCII text. Each is a floor rather than a proof.
+- The checks cover clause numbering, internal references, defined terms, selected obligation-imposing and project-specific constructions, and ASCII. The validation job skips individual `codex/` and `acd17/` pull requests. These checks cannot establish legal effect.
 
 **8. The earlier `license-discuss` thread (re-measure on the day)**
 

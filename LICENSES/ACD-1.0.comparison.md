@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -87,6 +87,32 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > infringing feature that results from the content of the Work.
 >
 > **The nearest on the patent side (added 2026-12-24; section numbers are ACD-1.4's).** The table above leaves out the three approved licences that a reviewer is likely to name first if the question is patents: UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent. All three are permissive and grant patents expressly, and each asks for a notice; BlueOak-1.0.0 also asks the recipient to agree to its rules. Their clauses are set side by side in [`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) §2, with CERN-OHL-P-2.0, whose grant comes nearest to reaching a model. **Where they give more than ACD-1.4:** BlueOak's patent grant covers everything done *"with this software"* and has no causal limit, so a claim on a training technique that the recipient chose is inside it, while §8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work. BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 does not name (errata E95). A UPL licensor may be able to list a model among its Larger Works. **What is left, stated narrowly,** is two things together: no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1), and a grant that names models and outputs (§8.4). For the act of training alone, the patent grant shows no advantage for ACD ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135, in Japanese). **An author who holds patents, wants an express grant and does not mind a notice should use one of these three**, after checking that its grant reaches what will be shipped (a model or an output alone, for example). A reviewer who thinks one notice is not a burden worth a new licence has answered the question against us, and that is a fair answer. No lawyer has checked this reading.
+>
+> **Whose list covers the model? (ACD-1.4 and UPL-1.0, 2026-12-30)** Compare two sellers in
+> alternative cases. Each obtains software S under UPL with the same `lrgrwrks.txt`
+> naming model M and complies with the notice rule. Assume M qualifies as software,
+> the licensor D contributed S to M, and D alone owns
+> a patent claim covering sale of M but not S on its own. Keep the model, claim and
+> sellers' acts fixed. Only the origin of the entry differs.
+>
+> - **D included M.** The [UPL grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L29)
+>   reaches sale of the listed Larger Work on those assumptions. UPL can suffice.
+> - **A redistributor added M without D's authority.** D's own designation did not cover M.
+>   Under [Oracle's UPL FAQ, question 9](https://oss.oracle.com/licenses/upl/), editing
+>   the list cannot enlarge another licensor's grant. The redistributor can sublicense
+>   only rights it has. The identical file alone does not establish permission from D.
+>
+> Check the designation that accompanied **D's** grant. It may already cover later
+> versions. [Fontana's 2014 review question](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt#L509-L515)
+> concerned how a named project could evolve, a different issue from who added its name.
+>
+> Now suppose D instead dedicated S under ACD-1.4. Take M to be a distinct model
+> resulting from [Computational Use](ACD-1.4.txt#L109-L115) of S, not a feature added
+> to S. If S teaches the infringing feature, [§§8.4–8.6](ACD-1.4.txt#L411-L443) cover
+> the sale without a list, subject to D’s ownership or control. Conversely, if the feature
+> comes entirely from elsewhere and S neither teaches nor embodies it, §8.4 does not
+> reach that claim. The first UPL case can still cover the sale. Neither comparison
+> decides whether training alone counts as contributing S to M under UPL.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
@@ -599,8 +625,8 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > expressly outside scope (the exclusion also covers training, adapting and evaluation
 > datasets). The ModelGo comparison here uses the [9 December 2025 resubmission](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-December/005945.html),
 > not the different May 2025 text still displayed on the NUS HTML pages, except for MG-BY-2.0 §5, which its steward replaced on 2026-09-23 (below). ACD answers a different question — *"how do I release any work
-> so that machine processing of it is unencumbered?"* — and reaches models only because a model
-> is a work like any other.
+> so that machine processing of it is unencumbered?"* A model may itself be the [Work](ACD-1.4.txt#L79-L82).
+> ACD-1.4 also addresses models and outputs made by processing that Work (§§1.7, 6.4, 8.4).
 >
 > | | OpenMDW-1.1 | MG0-2.0 | MG-BY-2.0 | ACD-1.4 |
 > |---|---|---|---|---|
@@ -609,9 +635,9 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > | Patent | yes, incl. indirect infringement | express grant, §2.1(a) | express grant, §2.1(a), subject to §2.2 | §8.1; and §8.4, reaching models and outputs where the infringing feature results, in whole or in part, from the content of the Work |
 > | Database rights | yes | yes | yes | §§1.5, 7 (sui generis; extraction and re-utilisation) |
 > | **Trade secret** | **yes, expressly** | not named | not named | **not expressly named** — §1.5 opens with every right held in the Work and an illustrative list, including "any right of similar effect"; whether it reaches a trade-secret right is unsettled (`against.md` #31); §5.1 adds a covenant not to assert other claims over a permitted use, with listed exceptions that do not name trade secrets |
-> | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **attribution + modification notice + retained notices**; trademark/publicity consent | none in respect of the Work, other than as a Dedicator (§10.1) |
+> | Conditions on You | **retain agreement + notices** | trademark/publicity consent | **licence copy and existing notices when distributing Licensed or Derivative Materials, plus a dated change notice for Derivative Materials**. Trademark/publicity consent | none in respect of the Work, other than as a Dedicator (§10.1) |
 > | Litigation-based termination | **specified patent/copyright litigation; response exception** | — | **patent action against anyone over the Licensed Materials ends the patent licence (§5, as replaced 2026-09-23)** | **none, expressly** (§8.2) |
-> | Outputs | no restrictions or obligations | disclaimed | disclaimed | no enforceable claim under the Dedication or the Dedicator's Covered Rights, to the fullest extent the law permits (§6.4); patent grant as above (§8.4) |
+> | Outputs | no restrictions or obligations | [§4 limits liability](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE#L75-L82) for Output | [§4 limits liability](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE#L93-L100) for Output. See §2.2(a) below for notices | no enforceable claim under the Dedication or the Dedicator's Covered Rights, to the fullest extent the law permits (§6.4). Patent grant as above (§8.4) |
 > | Models developed by transferring patterns from Output | not addressed | **excluded from Derivative Materials** | same exclusion | not carved out; §8.4 reaches *"any model, parameter set, weight, embedding, output, or other data, in each case resulting from Computational Use of the Work"*, with the same causal limit |
 >
 > **The litigation triggers differ.** [OpenMDW-1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1)
@@ -641,17 +667,38 @@ ACD-1.5 では §3→§2.1、§4→§2.2、§5→§2.5、§12.1/§12.2→§2.6/�
 > **Where ACD-1.4 differs, and it is not only in its favour.**
 >
 > 1. **ACD-1.4 imposes no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1).** OpenMDW requires the agreement and notices to be
->    retained; MG-BY requires attribution and a modification notice. **MG0-2.0 does not differ here:** McCoy Smith described it as having [*"no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07), and the one limit we found in it is point 4 below. Whether "no condition" is
+>    retained. MG-BY's notice duties depend on what is distributed (point 3). **MG0-2.0 does not differ here:** McCoy Smith described it as having [*"no"*](rounds/2026-09-07-license-review-modelgo-call-for-comments.txt#L35) *"obligations on licensee"* (2026-09-07), and the one limit we found in it is point 4 below. Whether "no condition" is
 >    better depends on the adopter, not on the instrument.
 > 2. **ACD-1.4 has no patent retaliation (§8.2).** OpenMDW and MG-BY have the scoped triggers above; MG0-2.0 [has none](rounds/2026-09-24-license-review-modelgo-final-call-observed-3of3.txt#L244), so this too is shared with it. §8.2 gives the reason:
 >    a retaliation provision *"operates as a condition on permission already given"* and §10.1 admits none, so *"the absence follows from the
 >    structure of this Dedication rather than from a policy preference expressed here"*. Many reviewers regard defensive termination as a feature,
 >    and a reader who does can count its absence against ACD whatever the reason for it.
-> 3. **ModelGo excludes models developed by transferring patterns from Output from its
->    Derivative Materials definition.** This is not a prohibition of distillation. ACD §8.4
->    expressly grants specified patent permissions for computational results; comparing that
->    grant with ModelGo requires examining the relevant rights and acts, not ranking the
->    instruments solely by the derivative-materials definition.
+> 3. **What exactly did the recipient sell?** (2026-12-30) In [MG0](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE#L15-L38)
+>    and [MG-BY](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE#L17-L40),
+>    *Distribution* includes sharing Output. Section 2.1(a) grants patent rights to sell Licensed Materials (i)
+>    and Derivative Materials (iii). Clause (ii) covers using the former to create the latter.
+>    Compare three sales by the same recipient.
+>
+>    - **A generated report alone.** Assume the report is Output only, with no Licensed or Derivative Materials.
+>      The buyer gets no access to the model. Sharing the report counts as Distribution, but the trigger in
+>      [MG-BY §2.2(a)](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE#L64-L75) names only those two classes of material. No notice follows from this delivery alone.
+>      Neither sale clause expressly lists Output as such. The liability limit in §4 cannot settle that question.
+>    - **The same report with a modified model.** Assume the modification qualifies as Derivative Materials.
+>      [MG0](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG0/LICENSE#L47-L57) and [MG-BY](https://github.com/Xtra-Computing/ModelGo/blob/8868837dc14a0dedb55e5fec1e97c549a36be990/MGL/V2/MG-BY/LICENSE#L49-L60)
+>      expressly cover selling that model. MG-BY now requires a licence copy, a prominent dated change notice
+>      and retention of existing notices listed in §2.2(a)(iii). MG0 has no matching requirement.
+>    - **The report with a separate model distilled solely from Output.** Assume no part of the original model
+>      or accompanying materials passes to the buyer. Section 1 excludes that model from Derivative Materials.
+>      MG-BY §2.2(a) no longer applies. Neither licence expressly covers this sale through §2.1(a)(iii).
+>      That exclusion does not forbid distillation or decide whether permission is needed.
+>
+>    **Where ACD-1.4 makes a difference.** Let the original model be the Work. None of the three texts requires
+>    a licence notice for the report alone ([§10.2](ACD-1.4.txt#L475-L478) for ACD). For the separate model,
+>    [§1.7](ACD-1.4.txt#L109-L115) includes distillation.
+>    Suppose its sale would infringe a patent claim the Dedicator owns. [§8.4](ACD-1.4.txt#L411-L425) covers the sale
+>    if the infringing feature comes at least partly from the Work's content, including a feature it teaches or
+>    embodies. A feature wholly independent of that content fails this test. A feature added to the Work itself
+>    goes to §8.1 alone. [§6.4](ACD-1.4.txt#L357-L364) leaves the existence of rights in the result open.
 > 4. **ModelGo restricts referring to the Licensor for publicity without prior written consent.**
 >    ACD-1.4 grants no trademark right (§11.1) but imposes no such restriction; a false statement of endorsement is outside its reach (§11.3).
 >
@@ -748,6 +795,34 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    ([gap measurements](ACD-1.0.gap-measurements.md) §1.136, R2). It is one example, not a survey.
 >    ACD-1.4 states these points in Sections 8.1, 8.2, 8.4, 8.5 and 2.8, in the same document as
 >    the dedication and the copyright licence.
+>
+> **Would [0BSD](https://opensource.org/license/0bsd) plus that pledge suffice?** (Checked 2026-12-30.)
+> Consider two hypothetical releases of the same free software by Google, one under 0BSD
+> with the OPN pledge and one under ACD-1.4 alone. Assume Google owns a listed patent. Running
+> the unmodified program alone would infringe a claim because of the code Google supplied.
+> A user runs it before either event below. In the first case Google promises not to sue for
+> that use. In the second,
+> [Sections 8.1–8.2](ACD-1.4.txt#L388-L405) license it and
+> [Section 8.6](ACD-1.4.txt#L435-L443) adds a promise not to assert the claim.
+> Now change one fact at a time.
+>
+> - **The user takes a direct share of the proceeds of someone else's patent suit against
+>   Google over an unrelated product.** Even if the user never joins the suit, Google can
+>   elect defensive termination against that user (see the [OPN FAQ](https://www.google.com/patents/opnpledge/faq/)
+>   on financial interests and the pledge's Defensive Termination section). If exercised,
+>   termination treats the pledge as never extended to that user, even for the earlier use.
+>   It does not cancel 0BSD or decide infringement. Under Sections 8.2 and
+>   [10.4](ACD-1.4.txt#L487-L490) the user keeps the licence. The Dedicator gives up that leverage.
+> - **Instead, Google sells the patent and the buyer resells it.** In its pledge, Google
+>   undertakes to obtain the buyer's written agreement to honour the pledge and require the
+>   same of later buyers. [Section 2.8](ACD-1.4.txt#L190-L194) addresses transferees directly
+>   and [Section 5.3](ACD-1.4.txt#L324-L329) extends the covenant as far as the law allows.
+>   Neither requires that chain of written undertakings. The pledge adds a safeguard at sale.
+>   If the seller fails to obtain the writing, neither text alone tells us whether the user
+>   can enforce the promise against the buyer.
+>
+> These are differences in the promises. They leave open any independent patent defence
+> and do not rule out writing a separate grant that preserves both protections.
 >
 > Richard Fontana, writing from opensource.org, said of explicit patent language that the US
 > government might standardise on for use with CC0: *"I would welcome OSI review of that."*

@@ -47,6 +47,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 同じ問いのカナダ（§8a）・§8 の続き（§8b）・日本の §2d・§2f（2026-12-19 に 2 冊目から分けた 3 冊目） | [`ACD-1.0.jurisdictions-3.md`](ACD-1.0.jurisdictions-3.md) |
 | その法域の読みが頼る、外から届いた法源と原典の読み | [`ACD-1.0.jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) |
 | 同じ法源の 2 冊目（§9d 以降・2026-12-04 からの法域ごとの条文の照合・2026-12-05 に分けた） | [`ACD-1.0.jurisdictions-sources-2.md`](ACD-1.0.jurisdictions-sources-2.md) |
+| 配偶者・共有財産と献呈の権限についての法源の一覧（リンクと条の番号だけ・2026-12-30・材料の作成: OpenAI Codex (ChatGPT) · AI-generated・PR 22318） | [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md) |
 | **使ってよいか / どう使うか / 法務に何を見せるか** | [`FAQ.md`](FAQ.md)（A22〜A35 は [`FAQ-2.md`](FAQ-2.md)） |
 | **条文を架空の事実に当てるとどう読めるか（例・英語）** | [`EXAMPLES.md`](EXAMPLES.md)（記述子の欄を読む例は [`EXAMPLES-DESCRIPTOR.json`](EXAMPLES-DESCRIPTOR.json)） |
 | レビューで来るであろう指摘への回答（総論・OSD・認める弱点） | [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) |
