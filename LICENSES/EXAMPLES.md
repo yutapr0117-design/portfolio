@@ -321,7 +321,7 @@ A laboratory receives a tool through a reseller and seeks to rely on the origina
 
 ### The recipient learns of ACD after receiving the code
 
-A recipient first learns which dedication the upstream author applied after finding the original release tag. Both versions dispense with an act of acceptance. The candidate additionally says that holding a permission requires no knowledge of the Dedication. The tag can supply evidence of what was dedicated and when, while the date the recipient first saw it answers a different question.
+A recipient first learns which dedication the upstream author applied after finding the original release tag. Both versions dispense with an act of acceptance. The candidate additionally says that holding a permission requires no knowledge of the Dedication. The tag can supply evidence of what was dedicated and when, while the date the recipient first saw it answers a different question. Suppose the distributor then offers a separate sublicence and the recipient declines to sign. For the upstream code, [ACD-1.4 §4.6](ACD-1.4.txt#L257-L263) preserves the direct grant. If the distributor wrote an add-on and offered it only in that agreement, check the add-on independently under [§2.7](ACD-1.4.txt#L184-L188).
 
 [ACD-1.0 §2.3](ACD-1.0.txt#L116) · [ACD-1.4 §2.3](ACD-1.4.txt#L149).
 
