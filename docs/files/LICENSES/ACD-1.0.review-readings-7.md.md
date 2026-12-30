@@ -1,7 +1,6 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
 
 last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/AS-OF.md

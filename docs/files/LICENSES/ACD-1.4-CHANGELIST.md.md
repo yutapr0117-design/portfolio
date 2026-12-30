@@ -3,7 +3,6 @@ file: LICENSES/ACD-1.4-CHANGELIST.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
 last-updated: 2026-12-01
 
-last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.errata.md
 ---
 
