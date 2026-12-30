@@ -86,6 +86,15 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > not show §8.4 matters to an implementation, which would need a claim the Dedicator owns or controls, an act it would cover, and an
 > infringing feature that results from the content of the Work.
 >
+> **A control case for MIT-0.** A training team receives a copy of a program
+> and its accompanying manual. [MIT-0](https://opensource.org/license/mit-0)
+> expressly includes associated documentation and allows sublicensing. A manual
+> that describes an algorithm does not create a gap merely because it is prose.
+> Replace the manual with an independently curated corpus. Check whether the grant
+> identifies the corpus as software or associated documentation, and whether its
+> publisher has authority over it. ACD-1.4 §1.3 expressly names data, but §2.7
+> leaves other people's rights untouched in exactly the case that matters here.
+>
 > **The nearest on the patent side (added 2026-12-24; section numbers are ACD-1.4's).** The table above leaves out the three approved licences that a reviewer is likely to name first if the question is patents: UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent. All three are permissive and grant patents expressly, and each asks for a notice; BlueOak-1.0.0 also asks the recipient to agree to its rules. Their clauses are set side by side in [`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) §2, with CERN-OHL-P-2.0, whose grant comes nearest to reaching a model. **Where they give more than ACD-1.4:** BlueOak's patent grant covers everything done *"with this software"* and has no causal limit, so a claim on a training technique that the recipient chose is inside it, while §8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work. BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 does not name (errata E95). A UPL licensor may be able to list a model among its Larger Works. **What is left, stated narrowly,** is two things together: no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1), and a grant that names models and outputs (§8.4). For the act of training alone, the patent grant shows no advantage for ACD ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135, in Japanese). **An author who holds patents, wants an express grant and does not mind a notice should use one of these three**, after checking that its grant reaches what will be shipped (a model or an output alone, for example). A reviewer who thinks one notice is not a burden worth a new licence has answered the question against us, and that is a fair answer. No lawyer has checked this reading.
 >
 > **Whose list covers the model? (ACD-1.4 and UPL-1.0, 2026-12-30)** Compare two sellers in
