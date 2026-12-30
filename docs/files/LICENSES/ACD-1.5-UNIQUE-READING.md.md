@@ -3,7 +3,6 @@ file: LICENSES/ACD-1.5-UNIQUE-READING.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
 last-updated: 2026-12-01
 
-last-updated: 2026-11-30
 canonical-ref: LICENSES/ACD-1.5.txt / LICENSES/ACD-1.4-UNIQUE-READING.md
 ---
 
