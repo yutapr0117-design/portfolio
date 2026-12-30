@@ -315,6 +315,50 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 **逆側**: (1) 弱い所を自分から見せる。例外が無いことは、受け手には有利に、Dedicator には不利に働く。(2) 承認済みの本文には、法と条件の衝突を語で扱うものが在る —— MPL-2.0 の第 4 条は、法令・裁判所の命令・規則のために守れないとき *"to the maximum extent possible"* 守り、守れない所を書き残せと定め、GPL-3.0 の第 12 条は、両方を満たせないなら *"you may not convey it at all"* とする。どちらも受け手の義務の条で、許諾者の約束の条ではないが、ACD がどの形も置いていないことは変わらない。(3) MIT や Apache-2.0 にはこの約束が無いので、この問い自体が起きない。(4) 許諾に条件は付かないので、定義の 10 条のどれにも触れないと読んでいるが、これも我々の読みである。(5) 法案が通るかは分からず、対象の範囲は要約で読んだ。MPL-2.0 と GPL-3.0 の語は、Debian の `common-licenses` の写しで確かめた。
 
+**法が、受け手の許しを終わらせるよう作者に求めたら（2026-12-30 に足した）**
+
+> **English (ACD-1.4):** Suppose a recipient changes an AI model so that it no longer marks its
+> output as AI-made, and a law tells the model's maker to end that recipient's licence.
+> **ACD-1.4 gives the maker no way to end it.** No permission "terminates under it, for any reason"
+> (Section 10.4; see also Sections 4.1 and 8.2).
+>
+> **California's law came close to this, and then changed.** As passed in 2024 (SB 942), it said that a
+> covered provider who learned of such a change
+> [*"shall revoke the license within 96 hours"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L32-L32).
+> A maker bound by that text could not have used ACD-1.4 for the model. The amendment of
+> 30 September 2026 (SB 1000) lets the maker choose. Within 72 hours the maker may
+> [*"Terminate the licensees authorization"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L15-L15), or
+> [*"Notify the licensee"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L16-L16) instead. The licensee must then bring the
+> system into line or stop, and report which. If it does not, the maker reports that to the Attorney General.
+>
+> **In our reading, a maker who chooses to notify keeps both the law and ACD-1.4.** The duty to fix or stop is
+> imposed by the statute, not by the Dedicator through a contract or "other collateral means" (Section 5.2(b)).
+> The Dedicator asserts no Covered Right by sending the notice or the report (Section 5.1). The maker must
+> also tell licensees of their duties under the law. That should be written as information, not as a term of use.
+>
+> **For the recipient,** ACD-1.4 takes nothing away and shields nobody from the statute. It imposes
+> no condition (Section 10.1), so removing the marks breaches nothing in it; whether the law allows it is a
+> separate question.
+>
+> **Where this leaves a weakness.** If a law offers only termination, as the 2024 text did, a maker it binds
+> should not put ACD on that system. The covenants in Section 5 have no exception for what a law requires. The difficulty is not
+> special to ACD: in June 2026 GitHub, Hugging Face, Mozilla and Black Forest Labs objected to
+> the revocation rule on behalf of open source licensing generally
+> ([report](https://www.govinfosecurity.com/open-source-coalition-pushes-california-to-rework-ai-act-a-32067)). Not everyone agreed: a
+> [letter template](https://sfconservancy.org/static/docs/sb-1000-2026-ai-transparency-act-senator-letter.pdf) on Software Freedom
+> Conservancy's site answers that GPLv2 section 7 and GPLv3 section 12 already deal with such laws. Those sections tell a
+> recipient who cannot obey both to stop distributing. ACD-1.4 has no such section.
+>
+> **Who it concerns.** The law binds a person who makes a generative AI system
+> [*"publicly accessible within the geographic boundaries of the state"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L24-L24). Most
+> works under ACD, such as libraries, documents and data, are not such systems.
+>
+> We read the law through a bill tracker and a law firm's compilation, not the official code, and no lawyer has checked this.
+
+**なぜここに足すか**: 終わらない許しは ACD の芯で、「法が終了を求めたら」は、そこに直に当たる問いである。当ては [`jurisdictions.md`](ACD-1.0.jurisdictions.md) §5f に日本語で在ったが、審査者の読む英語が無かった。OSI の政策担当も、2026-10 の講演でこの改正を取り上げている（[`review-readings-8.md`](ACD-1.0.review-readings-8.md) §1.522）。
+
+**逆側**: (1) 「法が終了だけを求めるなら使えない」と自分から書く。(2) 通知を選べばよいという読みは、条文の片からの我々の読みで、州の当局の見解ではない。(3) 受け手が誰か分からないとき、義務をどう知らせれば足りるかは、条文の片からは決まらない。(4) 載せる場（Hugging Face など）の義務は 2027-01-01 からとされるが、その条文は読んでいない。
+
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
 **その場合は使えない。** ACD は**どの版も OSI 承認を受けていない**（1.0 を `license-discuss` へ投稿した段階で、承認申請の窓口である `license-review` へは未提出）。

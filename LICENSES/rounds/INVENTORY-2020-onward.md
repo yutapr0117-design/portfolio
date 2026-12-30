@@ -769,3 +769,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-29 | `license-discuss` | **観測（OVPL の不承認の告知と翌日の返信 —— Nelson 氏、決定の前の Radcliffe・Rosen・Perens 各氏の見方、本文の改変についての Nelson・Behlendorf 両氏の各 1 通・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt` |
 | 2026-12-29 | 米国・日本・ドイツの法 | **観測（見た目の請求 —— 米 15 U.S.C. 1125(a)(3) の trade dress・日本の不正競争防止法 2 条 1 項 1 号と 3 号・19 条の 3 年・独 UWG 4 条 3 号・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt` |
 | 2026-12-30 | Apple・Google の開発者向けの契約 | 観測（Apple の標準の利用許諾と自前の利用許諾の最低条件、Google Play の配布契約 5.3 の短い逐語の片・WebFetch 経由で、バイト単位の写しではない） | `2026-12-30-app-store-user-terms-apple-google-play-snapshot.txt` |
+| 2026-12-30 | カリフォルニア州法 | 観測（カリフォルニア AI 透明性法の受け手の条の短い逐語の片・改正後と成立時・CalMatters と Orrick の編纂・WebFetch 経由で、公式の条文でもバイト単位の写しでもない） | `2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt` |

@@ -1,0 +1,33 @@
+Source: https://calmatters.digitaldemocracy.org/bills/ca_202520260sb1000
+        https://infobytes.orrick.com/wp-content/uploads/California-AI-Transparency-Act-and-Amendment2.pdf
+Law: California AI Transparency Act (Business and Professions Code 22757 ff.), SB 1000 (2026) and SB 942 (2024)
+Articles: Section 22757.3(b) as amended, Section 22757.1(e), Section 8 and bill status, Section 22757.3(c) as enacted (4 sections below; 12 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-30 00:30:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2a3afd7d59236512e6953bc88d6a381f16bb2ab7d02883e9ea99584d398b426b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.3, 4.1, 5.1, 5.2, 8.2, 10.1, 10.4, 14.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== SB 1000 (2026), Section 22757.3(b) as amended (licensees) =====
+"Terminate the licensees authorization to use the GenAI system within 72 hours of discovering the licensees action."
+"Notify the licensee of both of the following within 72 hours of discovering the licensees action:"
+"shall modify the licensed GenAI system to be in compliance with this chapter"
+"shall report which of those actions it took to the covered provider within 96 hours of receipt of the notice."
+"the covered provider shall report the third-party licensees noncompliance with paragraph (3) to the Attorney General."
+"This subdivision does not require a covered provider to monitor, investigate, or otherwise inquire into"
+（注）1 行目が (2)(A)、2 行目が (2)(B)、3・4 行目が (3)、5 行目が (4)、6 行目が (5)。頁の写しでは licensee's のアポストロフィが落ちている。(3) は、直すか、使うのと出すのをやめるかの 2 つを挙げる（道具の要約）。
+===== SB 1000 (2026), Section 22757.1(e) (covered provider) =====
+"Covered provider means a person that creates, codes, or otherwise produces a generative artificial intelligence system"
+"publicly accessible within the geographic boundaries of the state."
+（注）100 万人の利用者という前の閾値は外れた（道具の要約）。
+===== SB 1000 (2026), Section 8 and bill status =====
+"This act is an urgency statute necessary for the immediate preservation of the public peace, health, or safety"
+"Chaptered by Secretary of State. Chapter 861, Statutes of 2026."
+（注）頁は、知事の承認と登録の日を 2026-09-30 と示す（道具の要約）。
+===== SB 942 (2024), Section 22757.3(c) as enacted (before the amendment) =====
+"If a covered provider licenses its GenAI system to a third party, the covered provider shall require by contract"
+"in content the system creates or alters, the covered provider shall revoke the license within 96 hours"
+（注）この区切りだけは Orrick の編纂の PDF から取った。編纂は 2024 年の成立の文の条の番号 (c) で載せる。
