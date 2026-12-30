@@ -380,7 +380,7 @@ only because of modification or combination with another component. A trained mo
 automatically an excluded combination: one must identify the relevant Work, modification or
 combination, and patent claim. Those limitations may exclude a claim that ACD-1.4 §8.4 reaches,
 but the comparison must establish that result for the particular case. CAL’s conditions and
-ACD’s absence of recipient conditions remain a separate textual difference.
+ACD’s absence of recipient conditions remain a separate textual difference. A second distinction concerns the route downstream. [CAL §7.3](https://opensource.org/license/CAL-1.0) gives recipients a licence automatically, bars sublicensing and forbids extra restraints on its permissions. ACD-1.4 allows sublicensing (§4.1) alongside direct rights. Read [§4.5 with §4.6](ACD-1.4.txt#L248-L263) before treating a distributor’s terms as the only source of rights.
 
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most
