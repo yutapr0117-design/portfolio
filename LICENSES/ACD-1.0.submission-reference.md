@@ -827,6 +827,16 @@ It prints 46 places (*conditioned on* is counted under two words). Each was read
 
 **The copies used for the nineteen texts of 2026-12-28 (issue 21774).** Words counted by the method above: Debian packages, `/usr/share/doc/<package>/copyright` —— AFL-2.1 (dbus-daemon, 1,425 words), Artistic-1.0-Perl (perl, 962), BSD-2-Clause (libavfilter9, 155), BSL-1.0 (libopenmpt0t64, 205), CDDL-1.0 (libraw23t64, 2,628), MS-PL and Sleepycat (libdb5.3t64, 414 and 214), OFL-1.1 (libreoffice-uiconfig-calc, 637), OLDAP-2.8 (libgssapi-krb5-2, 300), PHP-3.01 (php8.3-redis, 442), PostgreSQL (libarchive13t64, 143), Unicode-DFS-2016 (tzdata-legacy, 256), W3C (openjdk-21-jre-headless, 278); the `LICENSE` of Node.js 22 —— Artistic-2.0 (1,383), Unicode-3.0 (310); others —— EPL-2.0 (Maven 3.9.11, sisu.plexus, 2,152), NCSA (playwright-core, 218), Python-2.0 (Python 3.12, its four parts, 1,554), Zlib (Rust's cargo, 133). Each was cut out by its opening and closing phrases and was not compared word for word with SPDX's file, which this session could not reach. **Against us**: a zero is not only a strength. The Board named the reuse of understood wording as a benefit when it approved 0BSD (`ACD-1.0.against.md` #184), and outside §14.1 and §15.2 a reviewer meets words that these texts have not already explained. The count does not see borrowing by paraphrase.
 
+**Evidence links and moving `main`.** Links ending in `blob/main` are navigation to the current
+checkout, not a historical evidence reference. For every quoted fact, counter-reading, or
+measurement, record the repository commit SHA, path (and line range when useful), version or role
+(submission target, applied version, or working draft), and retrieval date. Prefer a commit-pinned
+URL such as `blob/<sha>/<path>`, or reproduce the source with `git show <sha>:<path>`. When
+`main` moves, a new measurement or correction must name its new SHA and remain distinct from the
+earlier result; do not silently replace a pinned source with whatever a mutable link serves today.
+This fixes the evidence input only. It does not freeze `main`, change `FROZEN.md`, or decide which
+version is submitted.
+
 **Which checks ran?** The [validation workflow](https://github.com/yutapr0117-design/portfolio/blob/main/.github/workflows/architecture-validation.yml) targets pushes to `main` and pull requests into `main`. It skips the validation job for pull requests from `codex/` and `acd17/` branches. For those changes, inspect the result on the integration pull request. A skipped job supplies no evidence about the text.
 
 [Check 460 (n)](https://github.com/yutapr0117-design/portfolio/blob/main/.github/scripts/checks_license_self_reporting.py) compares five counts in this table with the text and descriptor selected by `SUBMISSION-TARGET`. It counts definitions that open a clause, clauses, section headings, non-ASCII bytes and descriptor references. For ACD-1.4, the first count is 10. The measurement tool also finds *the Steward* inside §16.5, giving 11 definitions overall. [Check 451d](https://github.com/yutapr0117-design/portfolio/blob/main/.github/scripts/checks_license_surfaces.py) checks whether the cited clauses exist. Neither check decides whether a citation supports a claim.
