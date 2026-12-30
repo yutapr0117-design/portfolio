@@ -74,7 +74,7 @@ OPERATIVE = {
     # 約束 (§5・§8.6・§12) が「しない」と定める行為 (2026-11-15・9b): T64 が §5.2(a) から "apply, or" を外し、
     #   DRM を「かけない」約束が消えたが、この語彙に無かったので --compare は減った語として出さなかった
     "約束が止める行為": ["apply", "assert", "invoke", "impose", "enforce", "seek", "bring", "claim", "sue",
-                  "restrict", "require", "condition", "terminate", "revoke", "withdraw", "charge", "object"],
+                  "restrict", "require", "condition", "terminate", "suspend", "suspended", "suspension", "revoke", "withdraw", "charge", "object"],
 }
 
 
@@ -226,6 +226,16 @@ _NOUN_DET = r"(?<!\bthe )(?<!\bthese )(?<!\bthose )(?<!\bits )(?<!\bany )(?<!\be
 
 
 def operative_counts(s: str) -> dict[str, dict[str, int]]:
+    """終了と一時停止の語を別に数える。語の存在から禁止の有無は推論しない。
+
+    >>> v = operative_counts("No permission terminates or is suspended.")["約束が止める行為"]
+    >>> v["suspended"], v["suspend"]
+    (1, 0)
+    >>> operative_counts("A suspension ends.")["約束が止める行為"]["suspension"]
+    1
+    >>> operative_counts("An unsuspended grant.")["約束が止める行為"]["suspended"]
+    0
+    """
     low = " " + " ".join(s.lower().split()) + " "
     out = {}
     for cat, ws in OPERATIVE.items():
