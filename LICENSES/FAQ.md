@@ -150,6 +150,52 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 **学習に許しが要ると言っているのか**: いいえ。要るかどうかは法域の法が決め、ACD は立場をとらない。要らない所では ACD に頼る必要が無く、要る所では §4.1 と §6.1 が Dedicator の許しを与える。
 
+**AI の会社の規約が「出力で競合するモデルを作るな」と言うのに、AI が書いた作品をどのモデルの学習にも使ってよいと許せるのか（2026-12-30 に足した・issue 22243）**
+
+> **English (ACD-1.4):** ACD-1.4 was written with an AI model, and so was much of the one repository whose
+> steward uses the family. The terms of AI companies forbid some uses that help a competitor. Can such a work be
+> opened to training any model?
+>
+> **ACD carries no such limit to You.** Section 6.1 permits Computational Use "for any purpose" as far as
+> the Dedicator's rights go, and Section 10.1 imposes no condition. The company's terms are a contract with
+> its customer. They are not part of ACD, and a Dedicator may not pass them on to You by contract or "any other
+> collateral means" (Section 5.2(b)). In our reading, a person who only receives the Work has not agreed to them.
+> So the licence has no field-of-use limit for OSD 6 to catch.
+>
+> **What the terms say.** Anthropic's consumer terms list, among the things a customer may not use the service for,
+> [*"To develop any products or services that compete with our Services,"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L19-L19)
+> training models included. OpenAI's wording looks at the output itself: a user may not
+> [*"Use Output to develop models that compete with OpenAI"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L31-L31).
+> Both assign to the customer whatever rights the company has in the output, "if any".
+>
+> **Three things ACD does not settle.**
+>
+> - *The Dedicator's own contract.* Whether publishing an AI-written work and inviting everyone to train on it
+>   keeps a promise made to the AI company is between those two. A Dedicator should read the terms of
+>   the account they used before applying ACD.
+> - *A right the company kept.* Anthropic's assignment is
+>   [*"Subject to your compliance with our Terms"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L23-L23).
+>   If a customer broke them, a right the company has, if there is one, may not have passed. ACD would then not
+>   reach that right (Section 2.7), and the Dedicator gives no warranty that it did (Section 13.2).
+> - *Your own account.* If You use the same company's service, You have Your own contract with it. ACD does not
+>   release You from that.
+>
+> **How another project tests this.** The Apache Software Foundation accepts AI-written contributions only if
+> the tool's terms put no restriction on the output
+> [*"that would be inconsistent with the Open Source Definition,"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L36-L36)
+> among other conditions. A draft list on its site, dated 11 August 2026, puts Claude and ChatGPT among the tools whose terms
+> [*"contained no restriction following the generated output."*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L42-L42)
+> The list says of itself that it is not yet ASF guidance, and it is not about ACD. A reader who looks at
+> OpenAI's words "Use Output" may well disagree with it.
+>
+> This is not a point in favour of ACD. The same question arises for AI-written code under MIT or
+> Apache-2.0; ACD only makes it easier to notice, because it names training. Which terms applied when this
+> repository was written is for its owner to say. No lawyer has checked this answer.
+
+**なぜここに足すか**: 本文は学習を名指して許し、起草に AI を使ったことも自分から開示している。2 つを並べた審査者が最初に問う所なのに、規約の中身に触れた冊が無かった。
+
+**逆側**: (1) 作者の側の契約が開いたままだと自分から書く。作者が規約を破っていたとしても受け手の許しは条の上では残るが、会社が権利を持っていれば、その分は初めから届いていない。(2) 「受け手は規約に合意していない」は我々の読みで、確かめた判決は無い。(3) ASF の一覧は下書きで、OpenAI の規約が "Output" を主語にする点を ASF がどう読んだかは書かれていない。(4) 規約は変わる。ここに引いたのは 2026-12-30 に道具で読んだ片で、ほかの会社の規約は読んでいない。
+
 **届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身が持つプライバシー・パブリシティ・人格の権利の主張には、許された使い方について §5.2(d) の約束が及ぶ —— §11.3 の虚偽の言明と表示は除く）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たなかった（**A6** の「前の版」）。
