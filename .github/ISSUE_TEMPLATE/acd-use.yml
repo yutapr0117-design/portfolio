@@ -36,6 +36,14 @@ body:
     validations:
       required: false
   - type: textarea
+    id: scope
+    attributes:
+      label: What carries the notice? (optional)
+      description: If already applied, link to the public notice at a specific release or commit. Identify the files your project placed under ACD and distinguish any bundled dependencies. For plans or interest, leave this blank. Keep private material out of this public report.
+      placeholder: Public link and the path or range it covers
+    validations:
+      required: false
+  - type: textarea
     id: why
     attributes:
       label: Why this licence (optional)
