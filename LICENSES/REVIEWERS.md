@@ -384,7 +384,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   read those clauses with that in mind (`ACD-1.0.against.md` #319). **The name ACD-1.0, the generalised instrument and the
   submission material took shape during that delegated work, and they came to know their concrete
   state afterwards.** They read the full text of ACD-1.0 and understood it before posting it on 2026-08-26. Whether they have read ACD-1.4 in full — the version that would be submitted — is for them to state when they submit it; this page does not state it for them. They are the
-  Dedicator and the steward and answers for it; **they did not write its clauses**
+  Dedicator and the steward. They are responsible for explaining the choices in their own words. Automated checks cannot attest to their understanding. **They did not write its clauses**
   (`submission.md` §E.1).
 - **Who answers your questions.** The owner, in their own words; the AI that drafted the text does
   not post. Pamela Chestek, 2020-02-28: *"the people who wrote the license are ideally the ones
