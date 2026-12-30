@@ -191,6 +191,14 @@ is currently being argued is answering a question nobody is asking.
 
 **Model output is the other place where OSD 9 has been raised, and there the text helps.** On `license-discuss` in December 2025 Pamela Chestek, writing about a licence that put terms on what a program produces, said that where the output is not a derivative work they [*"would consider a violation of OSD9 - but maybe not even then, at least not by the letter of OSD9, if the Output isn't software per se"*](rounds/2025-12-license-discuss-trpl-functional-output-observed.txt#L357-L359). ACD-1.4 puts no term on output: *"You owe nothing under this Dedication in respect of any of them"* (§6.4). That removes an objection; it is not a reason to approve.
 
+**A generator may emit two kinds of code in one file.** Suppose a parser generator copies
+its dedicated runtime into every parser and adds tables computed from a customer's grammar.
+For the runtime, [§2.1](ACD-1.4.txt#L140-L141) and [§4.2](ACD-1.4.txt#L226-L232) allow copying and distribution of
+that part. For the new tables, [§6.4](ACD-1.4.txt#L357-L364) imposes no output-licensing duty,
+and [§2.7](ACD-1.4.txt#L184-L188) leaves the customer's rights alone. Removing the runtime
+removes the need to identify that copied part. It does not change the terms of the grammar.
+Calling the whole file an output would miss the separate basis for distributing the runtime.
+
 **OSD 7 is a specific objection for which we have prepared an answer.** Section 10.2 permits
 recipients to omit the notice, and the direct-grant provisions above explain why we consider the
 criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-retention duties;
