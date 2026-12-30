@@ -36,7 +36,7 @@ ACD-1.0 §6 / §8.4 / §9 が扱う主題の語が現れるか。
 from __future__ import annotations
 
 import hashlib
-import html
+from html.parser import HTMLParser
 import json
 import re
 import sys
@@ -248,6 +248,13 @@ def self_test() -> int:
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
             bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
+    for markup, expected in (("learn<em>ing</em>", "learning"),
+                             ("<p>learn</p><p>ing</p>", "learn ing"),
+                             ("a<br>b", "a b"),
+                             ("a<script>hidden</script><style>.hidden{}</style>b", "ab"),
+                             ("&amp;lt;", "&lt;")):
+        if " ".join(page_text(markup).split()) != expected:
+            bad.append(f"WordPress text extraction failed for {markup!r}")
     bad.extend(report_regressions())
     for b in bad:
         print("FAIL:", b)
@@ -291,6 +298,41 @@ def report_regressions() -> list[str]:
     return bad
 
 
+class _PageText(HTMLParser):
+    """Keep inline words intact. Extract text, without trying to render CSS."""
+
+    blocks = set("address article aside blockquote br caption dd div dl dt fieldset figcaption figure "
+                 "footer form h1 h2 h3 h4 h5 h6 header hr li main nav ol p pre section table td th tr ul".split())
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.fragments = []
+        self.skip = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.skip = tag
+        elif tag in self.blocks:
+            self.fragments.append(" ")
+
+    def handle_endtag(self, tag):
+        if self.skip == tag:
+            self.skip = None
+        elif tag in self.blocks:
+            self.fragments.append(" ")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.fragments.append(data)
+
+
+def page_text(rendered: str) -> str:
+    parser = _PageText()
+    parser.feed(rendered)
+    parser.close()
+    return "".join(parser.fragments)
+
+
 def _get(url: str) -> str:
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
@@ -317,7 +359,7 @@ def _corpus(argv: list[str]):
             pages.extend(batch)
         if any(not isinstance(p.get("slug"), str) or not p["slug"].strip() for p in pages):
             raise SystemExit("A WordPress licence page has no slug; cannot attribute its evidence.")
-        rows = [(p["slug"], html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
+        rows = [(p["slug"], page_text((p.get("content") or {}).get("rendered", "")))
                 for p in pages]
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
