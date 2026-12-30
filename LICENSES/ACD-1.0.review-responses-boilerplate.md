@@ -253,8 +253,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > identifier pointing at one fixed text until a registry does that job instead,
 > so leaving it to be read by two canons at once is not a small thing.
 >
-> Whether a court gives effect to any of this I cannot say. Severability means
-> that if a provision is held invalid or unenforceable in a jurisdiction, it is reformed, or failing that
+> Whether a court gives effect to any of this I cannot say. Section 15.2 of ACD-1.4 directs
+> that a provision held invalid or unenforceable be reformed there only as far as necessary while preserving its purpose. This gives no party a power to publish different authoritative words. If reform is impossible, the provision is
 > treated as severed as to that jurisdiction only, and the rest continues (Section 15.4 in 1.0; Section 15.2 in
 > ACD-1.1 to ACD-1.4; Section 9.2 in ACD-1.5 and in ACD-1.6, which this repository applies since 2026-12-25).
 >
