@@ -310,7 +310,7 @@ obtained (§5).
 | | 0BSD | ACD-1.4 |
 |---|---|---|
 | Subject matter | software | Work includes source code, object code, documentation, data, metadata, audiovisual material and collections (§1.3) |
-| Patents | no express patent term | §§8.1–8.5 provide licences with their stated claim and causal limits; §8.6 adds a covenant without waiting for either licence to be held ineffective |
+| Patents | no express patent term | Identify the act under §8.1 (Work and derivatives) or §8.4 (Computational Use and its results). Check causation there, the act limit in §8.3 and ownership or control in §8.5. Section 8.2 addresses continuity. Section 8.6 independently promises non-assertion for the covered acts |
 | ML / TDM | not named | §§6.1–6.5 state permissions and treatment of reservations; §§2.7 and 6.2–6.3 preserve other rightsholders’ rights |
 | Sui generis database right | not named | §§7.1–7.2 address extraction and re-utilisation, to the extent of the Dedicator’s Covered Rights |
 | Moral rights | not named | §12.1 waives to the extent each jurisdiction permits; §12.2 gives a covenant and consent for every jurisdiction, whether or not the waiver has effect. §§12.3–12.6 provide their limits, including false attribution and the extent the law permits binding successors |
