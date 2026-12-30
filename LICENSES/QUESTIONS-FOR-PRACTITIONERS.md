@@ -98,6 +98,8 @@ For an example under §8.4, describe the observable behaviour and the evidence l
 other signal associated with the Work is to be read as a Reservation"*, so far as the Dedicator's
 Covered Rights and patent claims are concerned. Section 6.3 addresses reservations whoever made them, limits withdrawal to the Dedicator’s power and disclaims reliance in every case. For a host-supplied header, record who set the signal and whose rights it represents; the header alone does not answer either question.
 
+**A later change of position.** A crawler stored a document under a reservation in March. The same rightsholder applied ACD in May, and the builder processed that stored copy again in June. Which records date the initial processing, application and reuse? [Section 6.3](ACD-1.4.txt#L348-L355) expressly reaches reservations made before application, within the Dedicator’s power. That timing language describes the reservation. It cannot by itself establish authority for a March act. Identify any independent basis for that act separately from the June use.
+
 **The question:** which signals do your systems actually read (robots.txt and its AI-specific
 user agents, `ai.txt`, TDMRep, licence fields in a model card or dataset card, C2PA assertions,
 HTTP headers), and when a work carries both this Dedication and such a signal, would your system
