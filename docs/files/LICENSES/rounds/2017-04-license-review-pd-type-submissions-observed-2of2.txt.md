@@ -1,7 +1,7 @@
 ---
 file: LICENSES/rounds/2017-04-license-review-pd-type-submissions-observed-2of2.txt
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-28
+last-updated: 2026-12-30
 canonical-ref: LICENSES/rounds/README.md (置き方の規約) / LICENSES/ACD-1.0.gap-measurements.md §1.129 / LICENSES/ACD-1.0.against.md
 ---
 
@@ -52,7 +52,6 @@ a dedication to the public domain**? … **the wording they use in CC0 is much m
 
 ## Audience-specific notes
 
-- **AI（実装者）**: **(B) の試験は当てれば答えが出る** ——[gap-measurements.md §1.129](../../../../LICENSES/ACD-1.0.gap-measurements.md#L190) が
-  ACD §3 と CC0 §2 を語数と要素で突き合わせている。**当てた結果は 5 要素中 4 つが被覆・1 つが未対応**で、
-  **その 1 つを register へ立てた。**
+- **AI（実装者）**: [gap-measurements.md §1.129](../../../../LICENSES/ACD-1.0.gap-measurements.md#cc0-waiver-comparison) の 5 項目のうち、付随する請求の文がないのは公開討議版 ACD-1.0。
+  提出候補 ACD-1.4 は §5.1 第 2 文に不行使の約束を置く。CC0 の放棄と効果が同じかは、同節の写真の例で権利者を替えて確かめる。
 - **監査人**: 取得日は本文冒頭。同じ URL を同じ UA で取れば再現できる。
