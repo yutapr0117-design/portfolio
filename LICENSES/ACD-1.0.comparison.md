@@ -114,6 +114,32 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > reach that claim. The first UPL case can still cover the sale. Neither comparison
 > decides whether training alone counts as contributing S to M under UPL.
 >
+> **Who pays the patent owner? (ACD-1.4, 2026-12-31)** A free licence for the
+> recipient can cost the contributor money. Suppose D wrote the entire program.
+> Running it unchanged would necessarily infringe a patent claim on its algorithm.
+> A third party owns the claim and expressly authorises D to grant the full patent
+> terms of any of the three licences below. Compare alternative releases to the
+> same user, who complies with each applicable licence and accepts Blue Oak’s rules.
+> Assume no separate grant to the user.
+>
+> - **Paid up.** D paid once for this authority. Granting the licence now incurs
+>   no payment and breaches no obligation. D controls the claim under
+>   [§8.5](ACD-1.4.txt#L427-L433), so [§8.1](ACD-1.4.txt#L388-L395) covers the use.
+> - **Per grant.** Change only the fee arrangement. Each grant would trigger a
+>   payment by D to the owner. D still has authority, but neither owns nor controls
+>   the claim under §8.5. [§8.6](ACD-1.4.txt#L435-L443) cannot fill the gap because
+>   its promise covers only claims reached by §8.1 or §8.4. The user owes no fee
+>   under ACD and still lacks this patent permission from D.
+>
+> [Blue Oak 1.0.0](https://opensource.org/license/blueoak-1.0.0) asks what D can
+> license. [BSD-2-Clause-Patent](https://opensource.org/license/bsd-2-clause-patent)
+> asks whether the claim is licensable by D and necessarily infringed, here by
+> D’s contribution alone. Its royalty-free grant to the user says nothing about
+> what D pays upstream. Neither text expressly excludes such a fee-bearing claim.
+> Given that authority, both can cover the use even in the second case.
+> If the owner withholds that authority, none of the three texts can give it to D.
+> This comparison concerns running the program, not a separate model or output.
+>
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
 > `license-discuss`. Rob Landley's reply put the category argument in a frame this document had
