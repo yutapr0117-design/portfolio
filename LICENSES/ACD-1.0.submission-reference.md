@@ -669,12 +669,12 @@ properties, and the requirement here is the former.
 - **Without changing the terms: yes.** The table above is the evidence. Pamela Chestek, a member and former chair of the
   Committee, applied this half to another submission on `license-review` on 2026-04-18: [*"OSI will not approve licenses where the title refers to a particular"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L90)
   [*"person, entity or software or that have them "hard coded" into the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L91) licence. ACD-1.4's title and terms name none.
-- **Without a different result: not in every respect.** The terms are the same for every Dedicator, and none of the terms on the
-  Work names or sorts Dedicators. What they give still depends on what the Dedicator holds and on the law: a Dedicator with no
-  patents licenses none (§8.1, §8.5), and where moral rights cannot be waived the covenant and the consent do the work instead
-  (§12.1, §12.2). The Committee's 2020 recommendation to approve CAL met the patent kind of difference and did not count it
-  against the licence, but it was written before this standard existed. The quotation and its limits are in the
-  standards table of [`REVIEWERS.md`](REVIEWERS.md) and in `ACD-1.0.against.md` #129.
+- **Without a different result: not in every respect.** Suppose either A or B releases the same Work. Running an algorithm supplied in it would infringe the same third-party claim. Neither Dedicator owns it. Both can grant every recipient all [§8.1 and §8.4](ACD-1.4.txt#L388-L425) permissions without payment or breach, with one exception.
+  Both may allow sublicensing and transfer of the Work. Only A may let recipients transfer the *patent licence itself*. Assume no later change in authority.
+  If [§8.5](ACD-1.4.txt#L427-L433) requires authority for the whole grant, A controls the claim and B does not. Even a user who only runs the Work then gets no licence under that claim from B. [§8.6](ACD-1.4.txt#L435-L443) covers only claims reached.
+  [§15.1](ACD-1.4.txt#L604-L607) favours a narrower grant over none if the words allow it. [§8.3](ACD-1.4.txt#L407-L409) limits acts but does not expressly separate licence terms. [Blue Oak Model License 1.0.0](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L79-L83) tests ability to license without expressly specifying transferability.
+  The rule is uniform, yet coverage may differ with the Dedicator's authority. Where local law bars waiver of moral rights, the covenant and consent still apply (§§12.1–12.2).
+  The [2020 CAL recommendation](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L100-L106) addressed using patents to block competing implementations. It predates this standard and did not decide whether such variation in coverage satisfies it (see [`REVIEWERS.md`](REVIEWERS.md) and `ACD-1.0.against.md` #129).
 
 **What this property was called on these lists, and the one point that does not come out clean.** The
 OSI's own License Proliferation Report names a category of *"Non-reusable licenses"* —
