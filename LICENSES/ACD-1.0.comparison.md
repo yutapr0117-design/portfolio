@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -87,6 +87,32 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > infringing feature that results from the content of the Work.
 >
 > **The nearest on the patent side (added 2026-12-24; section numbers are ACD-1.4's).** The table above leaves out the three approved licences that a reviewer is likely to name first if the question is patents: UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent. All three are permissive and grant patents expressly, and each asks for a notice; BlueOak-1.0.0 also asks the recipient to agree to its rules. Their clauses are set side by side in [`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) §2, with CERN-OHL-P-2.0, whose grant comes nearest to reaching a model. **Where they give more than ACD-1.4:** BlueOak's patent grant covers everything done *"with this software"* and has no causal limit, so a claim on a training technique that the recipient chose is inside it, while §8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work. BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 does not name (errata E95). A UPL licensor may be able to list a model among its Larger Works. **What is left, stated narrowly,** is two things together: no condition on a recipient in respect of the Work, other than as a Dedicator (§10.1), and a grant that names models and outputs (§8.4). For the act of training alone, the patent grant shows no advantage for ACD ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135, in Japanese). **An author who holds patents, wants an express grant and does not mind a notice should use one of these three**, after checking that its grant reaches what will be shipped (a model or an output alone, for example). A reviewer who thinks one notice is not a burden worth a new licence has answered the question against us, and that is a fair answer. No lawyer has checked this reading.
+>
+> **Whose list covers the model? (ACD-1.4 and UPL-1.0, 2026-12-30)** Compare two sellers in
+> alternative cases. Each obtains software S under UPL with the same `lrgrwrks.txt`
+> naming model M and complies with the notice rule. Assume M qualifies as software,
+> the licensor D contributed S to M, and D alone owns
+> a patent claim covering sale of M but not S on its own. Keep the model, claim and
+> sellers' acts fixed. Only the origin of the entry differs.
+>
+> - **D included M.** The [UPL grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L29)
+>   reaches sale of the listed Larger Work on those assumptions. UPL can suffice.
+> - **A redistributor added M without D's authority.** D's own designation did not cover M.
+>   Under [Oracle's UPL FAQ, question 9](https://oss.oracle.com/licenses/upl/), editing
+>   the list cannot enlarge another licensor's grant. The redistributor can sublicense
+>   only rights it has. The identical file alone does not establish permission from D.
+>
+> Check the designation that accompanied **D's** grant. It may already cover later
+> versions. [Fontana's 2014 review question](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt#L509-L515)
+> concerned how a named project could evolve, a different issue from who added its name.
+>
+> Now suppose D instead dedicated S under ACD-1.4. Take M to be a distinct model
+> resulting from [Computational Use](ACD-1.4.txt#L109-L115) of S, not a feature added
+> to S. If S teaches the infringing feature, [§§8.4–8.6](ACD-1.4.txt#L411-L443) cover
+> the sale without a list, subject to D’s ownership or control. Conversely, if the feature
+> comes entirely from elsewhere and S neither teaches nor embodies it, §8.4 does not
+> reach that claim. The first UPL case can still cover the sale. Neither comparison
+> decides whether training alone counts as contributing S to M under UPL.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
