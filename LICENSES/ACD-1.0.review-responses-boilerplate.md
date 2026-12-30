@@ -816,7 +816,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > one were sent while the two differ, this objection would apply to it.
 >
 > **A correction after approval is a new text.** Under Section 16.4 of ACD-1.4 the Steward may publish a
-> new version only under a number and an identifier that no earlier text has borne. It starts unapproved
+> new version under the protected naming exception only with a version number and identifier unused by earlier texts published by that Steward or a former Steward, disregarding identified drafts. Check prior public releases across a handover. A private working copy alone is no such publication. A new version starts unapproved
 > and needs its own review. In November 2021 Pamela Chestek wrote on `license-discuss`, of the GPL's "or
 > later" wording: ["The OSI approves licenses one by one, not as a family. So any new version of the GPL
 > is not automatically approved, it goes through the approval
@@ -835,7 +835,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > Pamela Chestek, signing as chair of the Licensing Committee, replied that the OSI website appeared not to
 > have the last version, and that the confusion arose because the licence ["changed several times during the
 > approval process"](rounds/2025-02-license-review-mulan-v2-chestek-no-change-without-withdrawal-observed.txt#L36-L37).
-> Section 16.4 does not allow two texts under one number, apart from a draft identified as such.
+> The restriction on reuse in §16.4 is tied to that publication history. It supplies no OSI approval for a new text.
 >
 > **It has a cost, and part of it falls on the Committee.** A defect found after approval stays in the
 > approved text. It can be recorded in the public errata, but ACD corrects it only by a new version, though
