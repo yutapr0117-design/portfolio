@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.review-responses-clauses.md",
+  "old_text": "> Against that: in ACD-1.4 the sentence says more than it needs to. \"It reaches nothing else\" is\n> followed by a \"save that\" for the covenants in Section 5 only, so it is true of grants and of those covenants but not of everything the text does (the authorisation and the waiver as to technological measures in Section 5.2 are neither), and we have recorded that as a defect\n> (self-audit section 3zd, low severity). The 1.5 draft replaces it with the narrower sentence\n> quoted above, which closes implication and claims nothing about reach. Neither sentence can\n> exclude an implied licence or exhaustion that a law gives regardless of the text.",
+  "prior_17": "> Against that: the sentence covers patents only. No sentence of ACD-1.7 excludes an implied licence\n> under any other right. The next sentence of Section 6.1 also says that the Dedication \"excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else\", so a recipient whom the Dedicator supplied can still argue for such a licence, under a patent too, where a law implies one. The first sentence itself \"leaves exhaustion of rights, statutory exceptions and statutory limitations on rights intact\".\n> The broader sentence of ACD-1.4, \"It reaches nothing else\", said more than it\n> needed to, and we had recorded that as a defect (self-audit section 3zd, low severity); ACD-1.5 replaced it with a sentence that closed implication for every right, and ACD-1.6 narrowed that to patents. The sentence cannot\n> exclude an implied licence or exhaustion that a law gives regardless of the text.",
+  "proposal_18": "> The first sentence of §6.1 addresses an inference from the Dedication about patents. Begin with the express acts and claim limits in §2.3. Then ask separately whether the Dedicator supplied the item and whether the governing law implies a licence from that supply. Section 6.1 preserves that argument even for supply of something other than the Work. It also leaves exhaustion and statutory exceptions and limitations intact. A buyer and an independent manufacturer may have different facts on those last questions. The text resolves neither outcome.",
+  "evidence": {
+    "6.1": "leaves exhaustion, statutory exceptions and statutory limitations on rights intact",
+    "2.3": "make, have made"
+  },
+  "review": "新規基準 3",
+  "reason": "旧案の引用は§6.1の消尽と供給の二か所で一致しない。供給から法が導く許諾と消尽を一つの根拠にすると判断が過大になる。",
+  "case": "献呈者の供給品を買った人と、同じ設計を独自製造した人。供給事実、明示許諾、消尽をそれぞれ別の欄で確認する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
