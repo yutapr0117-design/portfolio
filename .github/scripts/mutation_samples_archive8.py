@@ -907,8 +907,8 @@ MUTATIONS_ARCHIVE8 = [
     "name": "Check 513: 1.8 の試しの草案の本文に義務語 must を入れる —— LICENSES/ の外の trials の草案は 468 系が読まないので、"
             "採用した字が「本文に shall と must は 0 回」を破っても緑で入る形 (2026-12-28・機械層 d39bc1)。--guard の 468g が拾い 513 の warning が出る",
     "file": TRIALS_DRAFT,
-    "find": "constitute no condition",
-    "replace": "must constitute no condition",
+    "find": "No permission given here",  # 議題 206 で "constitute no condition" が消えたので 4.1 の句へ (2026-12-30)
+    "replace": "No permission must be given here",
     "advisory": True,
     "check": CHECK,
 },
