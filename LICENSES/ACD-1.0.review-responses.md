@@ -315,7 +315,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > condition to it. Section 4.5 states the consequence for redistribution: You may
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
+> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. For a yearly bundle, ask what stops when the buyer declines renewal. A seller who dedicated the code may charge an agreed price to supply the next copy (§5.2(b)). Under §§2.2 and 4.5 it cannot make the right to resell copies of that code already supplied depend on renewing. A single price for the bundle cannot resolve this question. Check what the agreement makes payable on resale.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
