@@ -70,7 +70,8 @@ import sys
 
 from _lib_license_tables import table_cells as _table_cells, delimiter_matches as _table_delimiter_matches
 from _lib_line_links import (  # noqa: E402  471l の部品 (2026-12-09 に分けた)
-    _join_span471l, _line_span471l, _line_span_regressions471l, _norm471l, _quote_key471l, _last_quote471l, _quote_key_regressions471l)
+    _web_link471l, _line_report471l, _join_span471l, _line_span471l, _line_span_regressions471l,
+    _norm471l, _quote_key471l, _last_quote471l, _quote_key_regressions471l)
 
 
 class _FaceTagged471(list):
@@ -547,10 +548,14 @@ def run(ctx):
         )
         # 471l (ADVISORY): 行への link の範囲と、直前の引用の頭がその行に在ること (docstring の 471l)
         _cache471l, _links471l, _pairs471l = {}, 0, 0
+        _web471l, _ranges471l = [], []
         _bad471l = _line_span_regressions471l() + _quote_key_regressions471l()
         for _lf471l in sorted(_lic471.glob("*.md")):
             for _li471l, _ln471l in enumerate(_lf471l.read_text(encoding="utf-8").split("\n"), 1):
                 for _m471l in re.finditer(r"\]\(([^)\s#]+\.(?:txt|md))#L(\d+)(?:-L(\d+))?\)", _ln471l):
+                    if _web_link471l(_m471l.group(1)):
+                        _web471l.append(f"{_lf471l.name}:{_li471l} → {_m471l.group(1).split('/')[-1]}#L{_m471l.group(2)}")
+                        continue
                     _t471l = (_lf471l.parent / _m471l.group(1)).resolve()
                     _links471l += 1
                     if _t471l not in _cache471l:
@@ -560,20 +565,15 @@ def run(ctx):
                     _where471l = f"{_lf471l.name}:{_li471l} の {_m471l.group(1).split('/')[-1]}#L{_a471l}"
                     _count471l, _span471l = _line_span471l(_L471l, _a471l, _b471l) if _L471l is not None else (0, None)
                     if _span471l is None:
-                        _bad471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{_count471l} 行'})")
+                        _ranges471l.append(f"{_where471l}: 行の範囲が無い ({'file が無い' if _L471l is None else f'{_count471l} 行'})")
                         continue
                     _q471l = _last_quote471l(_ln471l, _m471l.start())
                     if _q471l and _m471l.group(1).endswith(".txt"):
                         _pairs471l += 1
                         if _quote_key471l(_q471l) not in _norm471l(_join_span471l(_span471l)):
                             _bad471l.append(f"{_where471l}: 直前の引用の頭「{_q471l[:30]}…」がその行 (±1) に無い")
-        check(
-            not _bad471l,
-            f"Check 471l: 行への link {_links471l} 本の範囲が対象に在り、直前の引用との組 {_pairs471l} 本で引用がその行に在る",
-            (f"Check 471l (ADVISORY): 行への link が外れている: {_bad471l[:5]}。link の行番号を写しの実際の行へ直すか、"
-             "引用をその行の語に直す (写しは byte が動かないので、外れは書いた日の打ち間違い)"),
-            blocking=False,
-        )
+        check(*_line_report471l(_links471l, _pairs471l, _web471l, _ranges471l, _bad471l),
+              blocking=False)
         # 471n (ADVISORY): 議題 140 の表の行き先の名指しが在る (docstring の 471n・2026-12-21)
         import doctest as _dt471n
         import _lib_triage_dests as _td471n

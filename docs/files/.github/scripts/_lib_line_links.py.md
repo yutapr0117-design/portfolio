@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_line_links.py
 audience: ai, human, auditors
-last-updated: 2026-12-09
+last-updated: 2026-12-31
 canonical-ref: .github/scripts/checks_license_references.py (Check 471l)
 ---
 
@@ -23,7 +23,9 @@ Check 471l（行への link の範囲と、直前の引用がその行に在る�
 
 ## Constraints
 
-関数の中身を変えたら、471l の OK の行の数（link と組の本数）が変わらないことを照らす。
+`_web_link471l` は HTTP(S) と `//host/path` を外部として分ける。相対パスの欠落は引き続き検査する。外部の取得や到達性の判定はしない。
+
+関数の中身を変えたら、手元と外部の合計が抽出した link の総数と合うこと、手元の引用との組を落とさないことを照らす。
 
 ## Change impact
 
