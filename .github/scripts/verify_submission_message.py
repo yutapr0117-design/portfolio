@@ -178,8 +178,14 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 if named_version:
                     candidates.append((number, part, ancestors, None, named_version))
                 children = part.get_payload()
-                context = ancestors + ((part.get_content_type(), part.is_attachment()),)
-                stack.extend((child, context, depth + 1) for child in reversed(children))
+                kind = part.get_content_type()
+                if kind == "multipart/signed" and len(children) != 2:
+                    raise Stop("multipart/signed のパート数が 2 ではありません")
+                # RFC 1847 §2.1. Scan both for duplicates, but the second is control data.
+                for index in reversed(range(len(children))):
+                    role = "signature-control" if kind == "multipart/signed" and index == 1 else kind
+                    context = ancestors + ((role, part.is_attachment()),)
+                    stack.append((children[index], context, depth + 1))
                 continue
             data = decoded_payload(part)
             # 通常本文内の語やリンクを添付と数えない。名前付きまたは attachment の part だけ。
@@ -311,6 +317,9 @@ def self_test() -> int:
         ("entire frozen file", mixed([part(b"description\n" + b"-" * 80 + b"\n" + body)]), False),
         ("html", mixed([part(kind="text/html")]), False),
         ("octet stream", mixed([part(kind="application/octet-stream")]), False),
+        ("signed data part", mixed([good, prose], "signed", "sign"), True),
+        ("signed control part", mixed([prose, good], "signed", "sign"), False),
+        ("signed extra part", mixed([good, prose, prose], "signed", "sign"), False),
         ("alternative attachment", mixed([prose, part()], "alternative"), False),
         ("forwarded attachment", mixed([b"Content-Type: message/rfc822\r\n\r\n" + good]), False),
         ("nested attached multipart", mixed([b"Content-Disposition: attachment\r\n" + good]), False),
