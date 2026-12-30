@@ -17,10 +17,12 @@ these systems would recognise their own acts in the words.
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
 The five questions are put on the 1.4 text, the version to be submitted. The table sets it beside the
-**ACD-1.7 draft** ([`ACD-1.7-DRAFT.txt`](ACD-1.7-DRAFT.txt)), the text proposed to take its place. The one-time
-reading that has to come first has not happened, and the draft can still change. This repository applies
-ACD-1.6, which uses the same clause numbers as the draft and, in the clauses cited here, words that differ
-in places. An answer about any of the three is useful if it names the version. *(Changed 2026-12-26: until
+**ACD-1.7 draft** ([`ACD-1.7-DRAFT.txt`](ACD-1.7-DRAFT.txt)) for historical comparison.
+The [1.8 transition plan](../docs/architecture/acd-1.8-trials/SUBMISSION-SWAP-1.8.md)
+describes a possible change of target. The table still compares 1.4 and 1.7. This repository
+applies ACD-1.6, whose wording differs in places. Please identify the version you tested.
+For a draft, include the commit and the words you relied on so we can locate them after
+an edit. *(Changed 2026-12-26: until
 then the third column cited ACD-1.5, which will not be submitted and has not been applied here since 2026-12-25.)*
 
 | Question | ACD-1.4 | 1.7 draft | What changed, and what we would ask about it |
