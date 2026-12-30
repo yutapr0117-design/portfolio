@@ -476,6 +476,27 @@ harmless: three of them cost the person who dedicates or contributes, and that i
 - ACD-1.5 closed 3zd to 3zh and ACD-1.6 closed 3zj. ACD-1.4 is frozen, so none of that answers for ACD-1.4.
 - The six are what we have found, and an AI model did the sorting. If a reviewer holds that a promise the drafter did not intend is itself a drafting fault, all six count, whatever the last column says.
 
+**3ze. Can the seller still impose the same terms after buying one patent?** Assume D's copyright survives
+[§3](ACD-1.4.txt#L205-L217). A vendor V uses [§§4.1–4.2](ACD-1.4.txt#L222-L232)
+to sell an unchanged utility alongside unrelated programs. V asks the buyer B to promise never to resell the utility
+in any collection. V starts as an ordinary recipient of the Dedicator D's code. [§§4.5–4.6](ACD-1.4.txt#L248-L263) let V offer its
+own terms while preserving D's grant. V owes no §5.2(b) promise. Now repeat the sale after D transfers to V just one patent containing a
+[claim covered by §8.1](ACD-1.4.txt#L388-L395). V still relies on D's copyright licence and has never
+[applied ACD](ACD-1.4.txt#L84-L89) itself.
+
+- We read [§2.8](ACD-1.4.txt#L190-L194) and [§5.3](ACD-1.4.txt#L324-L329) as binding V, to the extent the law
+  permits, to [§5.2(b)](ACD-1.4.txt#L287-L293). That promise covers the Work. Even though D kept the copyright,
+  V would now break the promise by imposing the ban. B's ability to rely on it as a beneficiary depends on local law.
+- Against that reading, V exercises a permission as [You](ACD-1.4.txt#L102-L107). The exceptions in §4.5 and
+  [§10.1](ACD-1.4.txt#L471-L473) name only a Dedicator. [§15.1](ACD-1.4.txt#L604-L607) can favour the lighter burden
+  on V, yet B reselling the program is also You. Giving V more latitude leaves B with less protection.
+
+On either reading ACD itself allows the sale (OSD 1) and B needs [no agreement](ACD-1.4.txt#L149-L152)
+to receive D's grant (OSD 7). [GPL-3.0 §10](https://opensource.org/license/gpl-3.0) separately bars a distributor
+conveying under it from adding such a restriction even before the transfer. Here the transfer could decide whether
+V breaks a covenant, a potentially material difference under [new licence standard 3](https://opensource.org/licenses/review-process).
+Neither the survival of D's grant nor a breach by V decides whether a separate contract binds B.
+
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
 **Source, read 2026-09-07**: `https://opensource.org/licenses/common-reasons-for-rejection-of-licenses`,
