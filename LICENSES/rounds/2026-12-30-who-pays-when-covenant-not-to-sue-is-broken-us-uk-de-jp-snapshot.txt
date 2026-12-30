@@ -1,0 +1,59 @@
+Source: https://www.law.cornell.edu/uscode/text/17/505
+        https://www.law.cornell.edu/uscode/text/35/285
+        https://m.openjurist.org/363/f2d/1002
+        https://law.counselstack.com/opinion/bolton-v-mckinney-va-2021
+        https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs
+        https://www.gesetze-im-internet.de/zpo/__91.html
+        https://laws.e-gov.go.jp/api/2/law_data/408AC0000000109?elm=MainProvision-Article_61&response_format=xml
+        https://keiyaku-watch.jp/media/kisochishiki/sosyo-hiyo/
+        https://www.courts.go.jp/app/files/hanrei_jp/771/062771_hanrei.pdf
+        https://opensource.org/license/OSL-3.0
+Law: 17 U.S.C. 505; 35 U.S.C. 285; Artvale v. Rugby Fabrics (2d Cir. 1966); Bolton v. McKinney (Va. 2021); CPR 44.2(2); § 91 ZPO; 民事訴訟法第61条; 最高裁昭和63年1月26日判決; OSL-3.0 section 12
+Articles: 17 U.S.C. 505, 35 U.S.C. 285, Artvale v. Rugby Fabrics, Bolton v. McKinney, CPR 44.2(2), § 91 ZPO, 民事訴訟法 第六十一条, 弁護士費用と訴訟費用, 最高裁 昭和63年1月26日判決, OSL-3.0 section 12 (10 sections below; 18 lines of verbatim passages, 10 note lines)
+Retrieved: 2026-12-30 22:34:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: dbcfef2a5cf28368f901f5a91b691d54617040fc006b2a48448c12e432e49fdf (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.5, 5.1, 5.3, 8.6, 12.2, 14.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 17 U.S.C. 505 =====
+(Note) https://www.law.cornell.edu/uscode/text/17/505
+"In any civil action under this title, the court in its discretion may allow the recovery of full costs"
+"Except as otherwise provided by this title, the court may also award a reasonable attorney's fee"
+"to the prevailing party as part of the costs."
+===== 35 U.S.C. 285 =====
+(Note) https://www.law.cornell.edu/uscode/text/35/285
+"The court in exceptional cases may award reasonable attorney fees to the prevailing party."
+===== Artvale v. Rugby Fabrics (2d Cir. 1966) =====
+(Note) https://m.openjurist.org/363/f2d/1002 (Artvale, Inc. v. Rugby Fabrics Corp., 363 F.2d 1002). On damages for breaking a covenant not to sue. Passages only; the whole opinion was not read.
+"its primary function is to serve as a shield rather than as a sword."
+"is read as imposing liability only for suits brought in obvious breach or otherwise in bad faith."
+"to make clear that any breach will entail liability for damages, including the most certain of all."
+===== Bolton v. McKinney (Va. 2021) =====
+(Note) https://law.counselstack.com/opinion/bolton-v-mckinney-va-2021 (Supreme Court of Virginia, 855 S.E.2d 853, Record No. 200637, 1 April 2021)
+"We recognize only that the plaintiff's damages for a breach of a covenant not to sue may be the amount of the attorney's fees incurred"
+===== CPR 44.2(2) (England and Wales) =====
+(Note) https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part-44-general-rules-about-costs
+"the general rule is that the unsuccessful party will be ordered to pay the costs of the successful party; but"
+"the court may make a different order."
+===== § 91 ZPO (Germany) =====
+(Note) https://www.gesetze-im-internet.de/zpo/__91.html (Abs. 1 Satz 1, Abs. 2 Satz 1)
+"Die unterliegende Partei hat die Kosten des Rechtsstreits zu tragen,"
+"Die gesetzlichen Gebühren und Auslagen des Rechtsanwalts der obsiegenden Partei sind in allen Prozessen zu erstatten,"
+===== 民事訴訟法 第六十一条 =====
+(Note) https://laws.e-gov.go.jp/api/2/law_data/408AC0000000109?elm=MainProvision-Article_61&response_format=xml
+「訴訟費用は、敗訴の当事者の負担とする。」
+===== 弁護士費用と訴訟費用（解説の頁） =====
+(Note) https://keiyaku-watch.jp/media/kisochishiki/sosyo-hiyo/ (a legal media site, not an official source)
+「弁護士費用は訴訟費用に含まれません」
+===== 最高裁 昭和63年1月26日判決（後の判決が引く形） =====
+(Note) https://www.courts.go.jp/app/files/hanrei_jp/771/062771_hanrei.pdf (a later judgment of the Supreme Court of Japan that quotes 最高裁昭和60年(オ)第122号同63年1月26日第三小法廷判決・民集42巻1号1頁; the 1988 judgment itself was not read)
+「提訴者が、そのことを知りながら又は通常人であれば容易にそのことを知り得たといえるのにあえて訴えを提起したなど、訴えの提起が裁判制度の趣旨目的に照らして著しく相当性を欠くと認められるときに限られる」
+===== OSL-3.0 section 12 (an approved licence) =====
+(Note) https://opensource.org/license/OSL-3.0
+"In any action to enforce the terms of this License or seeking damages relating thereto,"
+"the prevailing party shall be entitled to recover its costs and expenses,"
+"including, without limitation, reasonable attorneys' fees and costs incurred in connection with such action,"

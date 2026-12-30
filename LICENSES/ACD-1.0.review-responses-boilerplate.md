@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -700,6 +700,45 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 4. 141 本は 2026-09-28 の時点で測った承認済みの本文で、言葉で探した数である（`ACD-1.0.submission-reference.md` の人格権の行）。黙っている本文が人格権を与えていないと裁判所が読むかは別の問いである。
 
 **引く版**: 1.4 の番号で書いた。1.7 草案では、許諾が献呈から独立することは 2.7、許諾は 2.2、人格権は 2.6 と 2.5(c)、免責は第 8 条に在る。出す版を替える日に当て直す。
+
+#### Q30 の続き. If the Dedicator breaks the promise and sues You anyway, what do You get, and who pays Your lawyer? (English, added 2026-12-30・issue #24295)
+
+*Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
+
+**A defence, first of all. Money is less certain. ACD-1.4 keeps the Dedicator's liability open, but it names no sum and says nothing about lawyers' fees, so the country's own rule decides.**
+
+**The defence.** You do not need to win a claim for a broken promise. The licences in §4.1 (copyright) and §8.1 and §8.4 (patents) are an answer to the claim itself, so far as they reach it (a claim over moral rights meets only the waiver, the promise and the consent in §12). The promises in §5
+and §8.6 come on top, and in §2.5 the Dedicator promises not to argue that the Dedication fails *"for want of consideration or formality"*. Whether a court
+holds someone to a promise made to strangers is a separate question: [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md), under Section 5.
+
+**The money.** §14 excludes almost all of the Dedicator's liability, but not this one. It [*"does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 2.5, 5, 8.6, or 12.2"*](ACD-1.4.txt#L596-L599).
+That takes away ACD's own limit and does no more: You would still have to prove the breach and the loss. The first loss to ask about is the cost of the defence.
+
+| Where You are sued | Who pays the winner's lawyer |
+|---|---|
+| United States, copyright claim | The court [*"may also award a reasonable attorney's fee"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L25-L25) to the winner. It does not have to (17 U.S.C. 505) |
+| United States, patent claim | Only [*"in exceptional cases"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L29-L29) (35 U.S.C. 285) |
+| United States, as damages for the broken promise | Courts differ. In 1966 a federal court of appeals read the usual promise not to sue as [*"a shield rather than as a sword"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L32-L32), with liability only for suits [*"brought in obvious breach or otherwise in bad faith"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L33-L33) (*Artvale*). In 2021 the Supreme Court of Virginia held that the damages [*"may be the amount of the attorney's fees incurred"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L37-L37) (*Bolton*) |
+| England and Wales | As a general rule [*"the unsuccessful party will be ordered to pay the costs of the successful party"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L40-L40), and the court may order otherwise (CPR 44.2) |
+| Germany | The loser, and that includes the winner's lawyer at the statutory rate ([§ 91 ZPO](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L44-L45)) |
+| Japan | The loser pays the court costs ([Code of Civil Procedure, Article 61](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L48-L48)). Lawyers' fees [are not part of them](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L51-L51), a legal news site says. Suing is itself a wrong only when it is [「著しく相当性を欠く」](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L54-L54), far outside what the courts are for |
+
+**Two approved licences chose otherwise.** OSL-3.0 (§12) and [CAL-1.0 (§7.4)](rounds/2026-12-05-approved-licences-transfer-covenant-beneficiary-spdx-snapshot.txt#L51-L55) say that
+[*"the prevailing party shall be entitled to recover its costs and expenses"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L58-L58). Lawrence Rosen gave the reason when
+submitting the first OSL in 2002: such a clause [*"can help ensure that attorneys are available to help enforce the license."*](rounds/2002-07-license-discuss-osl-1-0-submission-rosen-any-work-patent-embodied-observed.txt#L81-L82)
+ACD-1.4 has no such clause. In that form it would work both ways: a recipient who lost would owe the Dedicator's costs, which does not fit a text that asks nothing of You (§10.1). A clause
+that bound only the Dedicator would fit. We found no record that one was considered.
+
+**What counts against this answer.**
+
+- A promise that costs little to break protects little. In the United States or Japan, someone with little money may give in to a claim that they would win.
+- §14.2 lifts the limit for *"asserting a claim, or exercising a right"*. A Dedicator who breaks §5.2(b) by adding terms, without suing, is not plainly inside those words.
+- *Artvale* suggests that a drafter who wants fees to be owed should write [*"to make clear that any breach will entail liability for damages"*](rounds/2026-12-30-who-pays-when-covenant-not-to-sue-is-broken-us-uk-de-jp-snapshot.txt#L34-L34). ACD-1.4 did not.
+
+**What counts for it.** A user of MIT is in the same place on fees, and MIT contains no promise not to sue. The defence costs nothing extra to raise, and it does not depend on the promise.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Rosen 氏の 2002 年の提出文と、承認済みの 2 本に在る費用の条から立てた。判決は片だけを読んだ。昭和 63 年の最高裁の基準は、それを引く後の判決で読んだ。米国の州の法は割れていて、
+ここは 2 つの判決を並べただけである。適用中の ACD-1.6 では §8.2(c) が同じ働きをし、費用の条はやはり無い。1.8 に献呈者だけを縛る費用の条を足すかは 5 人の判断。
 
 ### Q31. 最初の適用者は日本に居る。日本法の下でも、許しは働くのか
 
