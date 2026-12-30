@@ -55,7 +55,7 @@ This is a version-specific textual basis. ACD-1.0 §15.2 contained that rule; AC
 and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3 added back
 "in particular" (errata E24). The absence of that rule in 1.1 is not itself proof that a list
 is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
-in these words, and would you rely on the general words for them?
+in these words, and would you rely on the general words for them? Compare two loaders that both reject a four-byte file over a three-byte limit. One checks an external size manifest before opening the file. The other reads all four bytes first. Which trace shows that content was read? Could the manifest itself belong to the Work under [§1.3](ACD-1.4.txt#L79-L82)?
 
 ## 2. Which pipeline artefacts fall within ACD-1.4’s list ending in “other data”? (§1.7, §6.4, §8.4)
 
