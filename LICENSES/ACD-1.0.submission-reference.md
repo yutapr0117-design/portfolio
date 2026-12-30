@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -37,7 +37,7 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 
 **The gap is one combination.** We found no approved licence that does all three of these:
 
-1. **It licenses the licensor's patents past the work itself**, for models and outputs made by processing it (§8.4). The licence reaches a claim *"only where the feature that infringes it results, in whole or in part, from the content of the Work"*. A claim on a training method the recipient chose, or on a model structure that owes nothing to the Work, stays outside.
+1. **It licenses the licensor's patents past the work itself**, for models and outputs made by processing it (§8.4). The licence reaches a claim *"only where the feature that infringes it results, in whole or in part, from the content of the Work"*. A claim on a training method, or on a model structure, stays outside if the Work neither teaches nor embodies it and it does not come from the Work's content; if the Work teaches the method, §8.4 reaches the claim even when the recipient chose the method *(corrected 2026-12-29)*.
 2. **It puts no condition on the recipient** in respect of the Work, other than in the recipient's capacity as a Dedicator (§10.1).
 3. **It gives the licensor no way to end the patent licence under its own terms**, including when the recipient sues (§8.2).
 
@@ -261,7 +261,14 @@ This question comes before the others, so it is answered first. The quotations a
 - **"This is not a license."** Stuart Langley, a lawyer who said they did not advise clients to use it, read the Unlicense's second paragraph ("Anyone is free to ...") as [*"a description of what the author thinks public domain means, not a clear intent to convey rights."*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L312) Pamela Chestek had asked why the same paragraph was not [*"an expansive license"*](rounds/2020-03-to-04-license-review-unlicense-cited-observed.txt#L46) *"grant that covers all situations?"* The measure they gave, for a commercial licence they would let a client sign, was [*"conventional, well-trodden language of license such as"*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L45) *"Licensor grants X rights"*, and Sections 4.1, 8.1 and 8.4 of ACD-1.4 each say that the Dedicator grants You a licence. They were not writing about ACD, and nothing shows that they would accept it. The wider form of the objection, that one text should not be both, was put to another submission in 2025 and is row O10 of [the objection map](ACD-1.0.objection-map.md).
 - **If nobody has to pass the licence on, how good is the disclaimer?** Josh Berkus noted that the Unlicense has no such requirement, [*"making me wonder how effective the"*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L351) *"warranty disclaimer is."* This lands on ACD at least as hard, because Section 10.2 says expressly that You need not "reproduce any notice" or "retain this file". The recipient's permissions do not depend on the notice (Sections 2.3 and 4.6). The Dedicator's protection may, and that loss is the Dedicator's (`ACD-1.0.review-responses-clauses.md`).
 
-**Five ways in which that precedent is stronger than ACD's case.**
+**No court has ruled on a text like this. Should approval wait until one does?** *(added 2026-12-29, issue 21954)* The OSI process and definition pages that we copied on 2026-09-14 do not ask for a ruling. But one reviewer has given the lack of one as a reason not to recommend a licence, so that case comes first.
+
+- **Against ACD.** On 2018-05-04 Bruce Perens, who signed in the same thread as a [*"license review committee member"*](rounds/2018-05-license-review-nosa-resolution-perens-new-norms-observed.txt#L180), would not recommend NASA's NOSA 2.0. Perens described approval as advice that a licence is [*"otherwise reasonable and likely not to yield surprises in court"*](rounds/2018-05-license-review-nosa-resolution-perens-imprimatur-observed.txt#L74-L75). NOSA relied on a legal thesis, and Perens wrote: [*"Attorneys have opinions but courts have not ruled. So, I can't say that the license will behave as intended in court. Nor can I recommend before a court finds on the issue that OSI promote this interpretation over one that the software is unrestricted."*](rounds/2018-05-license-review-nosa-resolution-perens-imprimatur-observed.txt#L78-L81) We know of no ruling on several points that ACD-1.4 relies on. Examples are whether people whom the Dedicator never dealt with can hold the Dedicator to its promises (§5.3), and when a feature of a model *"results, in whole or in part, from the content of the Work"* (§8.4). What a surrender under §3.1 does differs by country.
+- **What is different.** NOSA's open question was whether a contract can restrict material that is in the public domain. The reading Perens would not displace was the one that leaves the software unrestricted. ACD-1.4 imposes no duty on a recipient in respect of the Work, other than as a Dedicator (§10.1). If a surrender fails, the licence in §4.1 does not depend on it (§4.4). If no right subsists, §9.2 takes nothing from the freedom a recipient already has. So a court that rejects part of ACD-1.4 may leave a recipient with fewer permissions than the text states. That is a real loss to someone who relied on it, but it is not a duty that the text had hidden. The exception for a Dedicator is real: a person who submits a Contribution becomes one by default (§2.6; against #15).
+- **What else is on record.** Lawrence Rosen, urging a decision on CC0 on 2012-03-08, wrote that CC0, [*"like most other of our FOSS licenses, I might add -- has never been tested in court"*](rounds/2012-03-license-review-cc0-incompliant-patents-observed.txt#L156-L157). CC0 was not approved. In the review of the Unlicense a lawyer wrote that [*"its uncertain whether a court would treat it as a license"*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L43); it was approved the next month. In 2020 the Committee recommended the Cryptographic Autonomy License while saying that the reach of its copyleft [*"will be limited by how each country interprets copyright rights"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L75-L76).
+- **What this leaves.** An open legal question has not stopped every approval. For the Unlicense, the Committee could record that the lawyers who opined agreed; ACD-1.4 has no lawyer's opinion at all (point 2 below). That, more than the missing ruling, is the gap a reviewer can press. The view of 2018 is one member's and not a decision, and no lawyer has checked this comparison (register: against #3, #14).
+
+**Five ways in which the Unlicense precedent is stronger than ACD's case.**
 
 1. **It was already in wide use, and that counted in the review, for the committee's chair among others.** It was a request for *legacy* approval. Berkus: [*"The Unlicense is already in wide use, as opposed to proposed but new"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L77) *"licenses"*. Chestek, then the chair, of ambiguity in the text: [*"also give more latitude to licenses in widespread use than new ones."*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L129) ACD-1.4 is a new licence. One repository, the steward's own, applied it from 2026-11-23 to 2026-12-04, and none applies it now.
 2. **It rested on legal advice.** The same recommendation says: "The lawyers who opined on the issue, both US and non-US, agreed that the document would most likely be interpreted as a license and that the license met the OSD." No lawyer has reviewed ACD-1.4 (§5). It offers the structure of its text instead, and that is less.
@@ -660,7 +667,10 @@ reusable licence should not do (2019-02-11): three about reusing the licence tex
 **The Steward exception, stated here rather than left to be found.** ACD-1.4 §16.4 lets anyone copy the text
 verbatim and lets anyone distribute a modified text under a different name. What it closes is the name
 "Autonomous Commons Dedication" and any identifier in the `ACD-` number family, *"except by the Steward"*, and
-only for *"a new version under a version number and identifier"* that no earlier published text has borne. §16.5
+only for *"a new version under a version number and identifier that no earlier text the Steward or a former Steward
+has published, other than a draft identified as such, has borne"*. So the limit is not on every earlier text: a
+number that only a labelled draft, or only a text published by someone else, has borne is still open to the Steward
+*(corrected 2026-12-29; this said "no earlier published text", a tighter limit than §16.4 sets)*. §16.5
 defines the Steward as whoever first published the text under its name and identifier, or the person to whom the
 role was last assigned. That is a power held by one party and written into the licence.
 
@@ -839,6 +849,28 @@ owner's voice; what the owner says to the committee is written by the owner.)*
   A fuller statement is in section E.1. That section, in
   [`ACD-1.0.submission.md`](ACD-1.0.submission.md#e1-provenance-of-the-drafting), also says where the
   owner's own account is and what the CI checks do and do not establish.
+- **Purpose: is this an experiment?** *(Added 2026-12-29, issue 21965.)* The repository is one; the request
+  for approval is not meant as a test. A reviewer should have both halves before spending time on it.
+  - **The experiment.** The root [`LICENSE`](../LICENSE) calls the repository *"a public experiment in AI
+    orchestration"*. The owner gave the goal (external approval) and the top-level direction and answers for
+    the text; an AI agent drafted the clauses, and AI sessions maintain them under the owner's standing
+    delegation (section E.1). How far such person-led orchestration of AI can carry legal drafting is
+    part of what the repository shows.
+  - **The request.** The owner's recorded aim is approval (section E.1). The owner is to state the purpose on the
+    list in their own words; an off-list exchange with a moderator on this point is not offered as
+    evidence ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q32e, in Japanese).
+  - **Why it belongs at the start.** A submitter wrote in December 2026, after submitting, that they
+    *"did not really expect it to be approved"*. Kevin P. Fleming, a participant, answered on 2026-12-08 that
+    [*"it would have been appropriate to indicate that up front"*](rounds/2026-12-license-review-aidl-1-0-fleming-disclose-purpose-up-front-observed.txt#L28-L28),
+    so that list members could decide whether to engage.
+  - **What counts against us.** The moderators wrote on 2026-09-09, naming nobody, that the lists were
+    [*"being used as a proof-of-concept"*](rounds/2026-09-09-license-review-osi-moderators-observed.txt#L33-L33)
+    of an AI system that can engage on its own and draft a licence for review. The drafting half fits
+    ACD. An approval would also be a result that the repository could show, so the two purposes cannot be
+    fully separated. And until 2026-11-06 our own plan for the submission opened by calling approval
+    unlikely ([`OSI-APPROVAL-PLAN.md`](OSI-APPROVAL-PLAN.md) §2, in Japanese).
+  - **What this entry is not.** It reports the record. The purpose is for the owner to state to the
+    committee in their own words, and nothing here shows that a reviewer will find it sufficient.
 - **Form.** The instrument is styled a *dedication* and contains a public-domain dedication
   (Section 3). How earlier dedication-shaped instruments were received is recorded in
   `ACD-1.0.comparison.md` §1.4 (CC0, withdrawn) and `ACD-1.0.review-precedents.md` §1.57 (the Unlicense, approved over objections).

@@ -1,7 +1,7 @@
 ---
 file: LICENSE
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-29
 canonical-ref: LICENSES/FROZEN.md / docs/architecture/acd-license-rationale.md / .github/scripts/checks_entity.py / .github/scripts/checks_governance_sync.py
 ---
 
@@ -11,7 +11,8 @@ canonical-ref: LICENSES/FROZEN.md / docs/architecture/acd-license-rationale.md /
 
 本リポジトリが **Autonomous Commons Dedication** の下で公開されていることの
 **適用宣言**。いま適用している版は本ファイルの 1 行目が名指す。Covered Rights の献呈と独立した許諾・不行使の約束を併せて用い、
-受領者の Work の利用に条件を課さない。第三者資料 `LICENSES/rounds/` は適用範囲から除く。
+受領者の Work の利用に条件を課さない。`LICENSES/rounds/` に保存した他人の文は適用範囲から除き、同じ directory でもこのリポジトリが書いたもの
+（送信した本文 `*-sent.txt`・受領文の上のヘッダ・README・在庫表）は範囲に入る（2026-12-29 に分けた。旧文は directory の全部を「他人の文」と書いていた）。
 
 ライセンス**本文**はここには無い。汎用の全文は本ファイルの `Full text:` 行が指す file にあり、本ファイルは
 (a) その適用宣言、(b) 利用者向けの平易な説明、(c) entity provenance（事実の記述であって

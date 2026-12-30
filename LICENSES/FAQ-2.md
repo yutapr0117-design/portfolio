@@ -215,9 +215,48 @@ ACD が許諾していない素材については、その権利・別の許諾�
 ライセンスが表示を要求しない場面でも、出典を示さずに他人の成果を自分のものとして提示すれば、
 剽窃（plagiarism）になりうる。ACD はこの学術上の判断を変えない。
 
-**逆に、ライセンスが届かないことの一つ**も述べておく。§11.3 は、この献呈の届く外に置くものとして「私が書いた」「私が
+**逆に、ライセンスが届かないことの一つ**も述べておく。§11.3 は、この献呈の届く外に置くものとして「Dedicator が書いた」「Dedicator が
 推奨している」など（承認・後援・関係があるという表示も含む）の**虚偽の表示**を挙げる（禁じる文ではない —— *"is outside what this Dedication reaches"*）。これはライセンスが課した条件ではなく、
 虚偽表示がそれ自体として成立するという確認である（§11.3 *"This Dedication does not make a false statement true."*）。ACD が何を許諾しようと独立に成り立つ。
+
+**他人が、この作品を「自分が書いた」と名乗ってもよいのか。（2026-12-29 追加・issue 21899）**
+
+> **English (ACD-1.4, with what later texts change):**
+>
+> **No version makes the claim true, and no version forbids it as a condition. What differs is whether
+> the author keeps a right to object.** The question came up on `license-review` on 2026-12-17, about
+> another licence that asks for no attribution: Rob Landley raised plagiarism and wrote that
+> ["A license can't make you the original author"](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L205-L206).
+>
+> - *Leaving my name out* is allowed in every version (Section 10.2 of ACD-1.4).
+> - *Putting your own name on it, in ACD-1.4.* Section 9.4 sends "a false claim of authorship" to
+>   Section 11.3, and Section 12.5 keeps the moral-rights waiver, covenant and consent away from what
+>   falls there. So where the law gives an author a right to be named, we read ACD-1.4 as leaving it
+>   to the Dedicator against such a claim. The other reading is open: the falsehoods that Section 11.3
+>   itself lists are all about the Dedicator, and Section 15.1 prefers the reading that gives You more.
+> - *Putting your own name on it, from ACD-1.5 on* (including ACD-1.6, which this repository applies,
+>   and the fixed ACD-1.7 draft). Section 6.3 keeps back only a false representation that *the
+>   Dedicator* authored, endorsed, approved, sponsored or is associated with a work. So the waiver and
+>   the consent in Section 2.6, and the covenant in Section 2.5(c), are not limited for a person who
+>   claims to have made the Work. The author gives up that objection too, so far as the law lets an
+>   author give it up. The list of changes for ACD-1.7 says so (item 1.7-44).
+>
+> **What such a person does not gain, in any version.** The claim gives them no right in the Work. They
+> cannot take the permission away from anybody else, because the Dedicator grants it to everyone
+> (Sections 1.6, 4.1 and 4.6 of ACD-1.4; Section 2.4 of ACD-1.6). Rights of other people, and the rules
+> of a university, an employer or a journal, are not the Dedicator's to waive. Whether the Dedicator
+> could still sue over the claim on a ground other than moral rights is not settled by the words of any
+> version: it turns on whether the suit treats the *use* of the Work as wrongful or only the claim, and
+> from ACD-1.5 on the exception for false statements covers only those about the Dedicator.
+>
+> **An approved licence draws the line the other way.** The zlib licence makes it a condition that
+> "you must not claim that you wrote the original software" ([OSI's copy](https://opensource.org/license/zlib)).
+> ACD imposes no conditions, so it cannot make that one. An author to whom this matters should use zlib,
+> or a licence that keeps the copyright notice, such as MIT.
+>
+> No lawyer has read this. Moral-rights law differs by country, and a broad consent may fail in some.
+
+**なぜこう答えるか**: 版で答えが変わるのに、変わると書いていなかった。**不利な側を先に**: 1.5 からの版は著作者に重い。取り消せない献呈なので、適用した後に気付いても戻せない。**逆側**: 0BSD・MIT-0・Unlicense も、帰属を求めず、この点に触れない（[写し](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt)）。ただし 3 本とも、人格権を放棄すると名指してはいない。zlib の文は、2026-12-28 に OSI の頁を取得の道具で読んだ引用で、byte の写しではない。
 
 **再現性のために**: この作品を研究対象にするなら、参照すべきは特定のコミットである。
 リポジトリは全履歴が公開されており、`LICENSES/FROZEN.md` の存在と Check 453 が

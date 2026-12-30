@@ -2,11 +2,16 @@
 
 This checks this repository's annotation contract, not REUSE conformance: file
 headers, companion .license files, nested REUSE.toml files and ownership are not
-evaluated. The preserved messages in LICENSES/rounds/ keep their NOASSERTION
-override. Matching/order follow REUSE 3.3, section REUSE.toml:
+evaluated. The received texts in LICENSES/rounds/ keep their NOASSERTION
+override; what this repository wrote there (OWN_IN_ROUNDS) carries the applied
+version. Matching/order follow REUSE 3.3, section REUSE.toml:
 https://reuse.software/spec-3.3/#reusetoml
 """
 import re
+
+# LICENSES/rounds/ のうち、このリポジトリが書いた file。名の規則は rounds/README.md（送信は "-sent.txt" で終わる）。
+#   LICENSE は「他人が書いた文」だけを適用の外に置くので、これらは適用する版を述べる (2026-12-29)。
+OWN_IN_ROUNDS = re.compile(r"LICENSES/rounds/(?:[^/]+-sent\.txt|README\.md|INVENTORY-[^/]+\.md)")
 
 
 def _toml_loads(text: str) -> dict:
@@ -103,14 +108,14 @@ def root_annotation_problems(text: str, expected: str, paths: list[str]) -> list
     for path in paths:
         effective = next((entry for entry in reversed(annotations)
                           if any(pattern.fullmatch(path) for pattern in entry[0])), None)
-        received = path.startswith("LICENSES/rounds/")
+        received = path.startswith("LICENSES/rounds/") and not OWN_IN_ROUNDS.fullmatch(path)
         wanted = {"NOASSERTION"} if received else {expected}
         if (effective is None or effective[1] != wanted
                 or (received and effective[2] != "override")):
             mismatches.append(path)
     if mismatches:
         failures.append(
-            f"最後に一致する root annotation が {expected} / rounds の NOASSERTION override "
+            f"最後に一致する root annotation が {expected} / rounds の受領文の NOASSERTION override "
             f"と不一致: {len(mismatches)} paths（先頭 8 件: {mismatches[:8]}）"
         )
     return failures
@@ -123,6 +128,9 @@ def self_test() -> list[str]:
                f'SPDX-License-Identifier = "{expected}"\n')
     exception = ('[[annotations]]\npath = "LICENSES/rounds/**"\nprecedence = "override"\n'
                  'SPDX-License-Identifier = "NOASSERTION"\n')
+    own = ('[[annotations]]\npath = ["LICENSES/rounds/*-sent.txt", "LICENSES/rounds/README.md", '
+           '"LICENSES/rounds/INVENTORY-*.md"]\nprecedence = "override"\n'
+           f'SPDX-License-Identifier = "{expected}"\n')
     good = "version = 1\n" + default + exception
     stale = default.replace(expected, "LicenseRef-ACD-1.0")
     paths = ["README.md", "src/main.py", "LICENSES/rounds/one.txt", "LICENSES/rounds/sub/two.txt"]
@@ -159,9 +167,19 @@ def self_test() -> list[str]:
         ("missing applicable license", good +
             '[[annotations]]\npath = "src/**"\nSPDX-FileCopyrightText = "An author"\n', False),
     ]
+    own_paths = paths + ["LICENSES/rounds/2026-01-01-list-sent.txt", "LICENSES/rounds/README.md",
+                         "LICENSES/rounds/INVENTORY-2020-onward.md"]
+    consent = paths + ["LICENSES/rounds/2026-01-01-minor-consent-snapshot.txt"]
+    runs = [(name, source, paths, passes) for name, source, passes in cases] + [
+        ("own files covered", good + own, own_paths, True),
+        ("own files left as received", good, own_paths, False),
+        ("own files before the exception", "version = 1\n" + default + own + exception, own_paths, False),
+        ("received files marked as own", good + own.replace("*-sent.txt", "*.txt"), own_paths, False),
+        ("a name containing sent is not own", good + own, consent, True),
+    ]
     failures = []
-    for name, source, passes in cases:
-        if (not root_annotation_problems(source, expected, paths)) != passes:
+    for name, source, targets, passes in runs:
+        if (not root_annotation_problems(source, expected, targets)) != passes:
             failures.append(f"REUSE annotation self-test: {name}")
     for pattern, path, matches in [
         ("*.py", "main.py", True), ("*.py", "src/main.py", False),

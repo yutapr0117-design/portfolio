@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.against.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.txt (authoritative text) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/READY-TO-SUBMIT.md
 ---
 
@@ -87,7 +87,7 @@ scales while its surviving side is frozen is not more honest, it is differently 
 follows is what actually held, restricted to things that were tested rather than asserted.
 
 1. **No design decision has been overturned.** Successive adversarial readings, some
-   prompted by third parties and some self-initiated, have produced **363 adverse facts, 114
+   prompted by third parties and some self-initiated, have produced **363 adverse facts, 115
    errata, and five corrections to our own documents** (three descriptions that were wrong:
    #24, #35, #36; and two gaps in the dossier's own machinery: #34, #40). **None of them changed a design decision recorded in
    `docs/architecture/acd-license-rationale.md`.** What changed was the accuracy of later
@@ -120,7 +120,9 @@ follows is what actually held, restricted to things that were tested rather than
    the edge — are not features but consequences of where the instrument starts. That is a
    narrower claim than "it is different", and it is the one that survives the incumbents moving.
    *(2026-12-26: only a limited AI amendment is meant; a broader revision could close these too
-   (`ACD-1.0.comparison.md` §1.35). §9 grants nothing new and is not offered as a reason for a new
+   (`ACD-1.0.comparison.md` §1.35). 2026-12-29: what the submission claims is the combination of §8.4, §10.1 and §8.2, not
+   these three; it survives such an amendment of Apache-2.0 or the GPL, and closes if 0BSD or MIT-0 adds a
+   patent permission like §8.4 (same section). §9 grants nothing new and is not offered as a reason for a new
    licence (`ACD-1.0.submission.md` §B.0 item 4).)*
 6. **The clause-level defects found so far are all of one kind.** Every errata entry, every
    description corrected in our own documents, and every adverse fact has produced **no defect
