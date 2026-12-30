@@ -64,9 +64,15 @@ SUB = re.compile(r"\b(which|that|where|when|if|because|unless|although|while|whe
 
 
 def sentences(text):
-    """段落を保ったまま折り返しを解き、文へ割る。"""
-    text = text.replace("\r", "")
-    text = re.sub(r"\n{2,}", "\x00", text)
+    r"""空白だけの行も段落の境界として、行の折り返しだけを解く。
+
+    >>> sentences("First clause here\n \t\nsecond clause here")
+    ['First clause here', 'second clause here']
+    >>> sentences("First clause here\r\n    continues right here.")
+    ['First clause here continues right here.']
+    """
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    text = re.sub(r"\n(?:[ \t]*\n)+", "\x00", text)
     text = text.replace("\n", " ").replace("\x00", "\n\n")
     out = []
     for para in text.split("\n\n"):
