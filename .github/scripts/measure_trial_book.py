@@ -20,6 +20,8 @@ r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"�
 最後の「まとめて当てる」の行と --select で見る。
 **--select** は離れた節を含む一組を元の本文へ同時に当てる。「節:組+組」で節の中の組 (「前 → 後」の出現順・1 始まり) だけを選べる。重なる置換は合計を出さない。指定しない場合は従来どおり節別に測り、最後に当たった分の語数を出す。
 前と後の句は冊の行の逐語に頼る (空白は apply_edits が均す)。
+**504** は台帳に照合対象の行が無ければ「未照合」と出す。--draft で草案を指定した場合、--version は台帳の選択に使う。
+別の版の台帳を対照にする場合はその版を明示する。台帳の継承規則は _lib_legal_holes に従う。
 
 使い方:
     python3 .github/scripts/measure_trial_book.py LICENSES/ACD-1.6-SIXTH-CLARITY-TRIAL.md --from 222 --to 258
@@ -117,6 +119,21 @@ def marker_losses(before: str, after: str) -> tuple[list[str], list[str]]:
         return out
     before_u, before_d = set(lacks(before)), set(gap_losses(before))
     return ([x for x in lacks(after) if x not in before_u], [x for x in gap_losses(after) if x not in before_d])
+
+
+def basis_available(ledger: str) -> bool:
+    """504 が根拠の句を照らす行が一つでもあるか。法源だけで閉じた行は数えない。
+
+    >>> row = '| LH-1 | L1 | 1.1 | x | y | 全般 | — | 案 | 閉じた（効果が 1 つに決まる） |'
+    >>> basis_available(row)
+    True
+    >>> basis_available(row.replace('効果が 1 つに決まる', '受け皿・法源で確かめた'))
+    False
+    >>> basis_available('') or basis_available('| LH-2 | 欄不足 |')
+    False
+    """
+    from _lib_legal_holes import rows
+    return any(r.get("状態", "").startswith("閉じた（効果が 1 つに決まる") for r in rows(ledger))
 
 
 def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[int, str, object, object, list, object]]:
@@ -299,7 +316,7 @@ def joint(draft: str, after: str, ledger: str) -> None:
     print(f"語・45 語超の文・最長 {stats(draft)} → {stats(after)}")
     print(f"条数 {len(a)} → {len(b)}・条番号と順序の一致 {list(a) == list(b)}・参照先集合の変わる条 {sorted(changed)}")
     print(f"小項目記号 (参照含む) の並びの一致 {items(a) == items(b)}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
-    print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}")
+    print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}" if basis_available(ledger) else "504 未照合（対象行なし）")
     print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
     u, g = marker_losses(draft, after)
     print(f"468u の目印を消すもの {u}・468d の gap の中身が消えるもの {g}")
@@ -312,7 +329,7 @@ def main(argv: list[str]) -> int:
         print(f"measure-trial-book self-test: {res.attempted - res.failed} passed / {res.attempted}")
         return 1 if res.failed else 0
     import argparse
-    from _lib_legal_holes import ledger_text
+    from _lib_legal_holes import ledger_text, ledger_version
     ap = argparse.ArgumentParser()
     ap.add_argument("book")
     ap.add_argument("--from", dest="lo", type=int)
@@ -331,6 +348,9 @@ def main(argv: list[str]) -> int:
     draft = Path(a.draft or ROOT / f"LICENSES/ACD-{ver}-DRAFT.txt").read_text(encoding="utf-8")
     book = Path(a.book).read_text(encoding="utf-8")
     ledger = ledger_text(ROOT / "LICENSES", ver)
+    checked = basis_available(ledger)
+    source = ledger_version(ROOT / "LICENSES", ver)
+    print(f"# 504 台帳の指定 {ver}・参照先 {source}" + ("" if checked else "・未照合（台帳または対象行なし）"))
     if a.select is not None:
         try:
             rows = selected(book, a.select)
@@ -348,14 +368,16 @@ def main(argv: list[str]) -> int:
             bad += 1
             print(f"§{n} {t}: {lost}")
             continue
-        s = f"§{n} {t}: 504 {len(lost)}" + (f" {[x[:70] for x in lost]}" if lost else "")
+        count = str(len(lost)) if checked else "未照合"
+        s = f"§{n} {t}: 504 {count}" + (f" {[x[:70] for x in lost]}" if lost else "")
         s += f" | (u) {len(mc)}" + (f" {[(k, c[-60:]) for k, c in mc]}" if mc else "")
         s += f" | 錨 {len(ml)}" + (f" {[x[:60] for x in ml]}" if ml else "")
         s += f" | 468u {len(mk[0])}" + (f" {[x[:60] for x in mk[0]]}" if mk[0] else "")
         s += f" | 468d {len(mk[1])}" + (f" {[x[:60] for x in mk[1]]}" if mk[1] else "")
         s += f" | 語 {dw:+d}"
         print(s)
-    print(f"# {len(rows)} 節・当たらない {bad}・504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
+    summary = f"504 が 1 以上 {sum(1 for r in rows if r[3] is not None and r[2])}" if checked else "504 未照合"
+    print(f"# {len(rows)} 節・当たらない {bad}・{summary}・(u) が 1 以上 {sum(1 for r in rows if r[3])}"
           f"・mutation の錨を消す {sum(1 for r in rows if r[4])} (採用の PR で Check 362 が赤 —— 同じ PR で錨を当て直す)"
           f"・468u / 468d の目印を消す {sum(1 for r in rows if r[6] and (r[6][0] or r[6][1]))} (採れば 468u / 468d が赤 —— 目印の付け替えは合議)")
     from prepare_version_freeze import size
