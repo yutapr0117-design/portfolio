@@ -214,6 +214,8 @@ ACD-1.4: [§2.3](ACD-1.4.txt#L149) · [§5.2](ACD-1.4.txt#L280) · [§10.1](ACD-
 
 A photographer applies ACD to a self-portrait that also shows another identifiable person. Compare a claim based on the photographer’s own likeness with a claim by the bystander. Section 5.2(d) is a promise about the Dedicator’s own conduct, with an exception for false representation. Section 11.4 excludes a grant of privacy or publicity rights. Identify the claimant as well as the proposed use before relying on the promise.
 
+**Who owns the right being asserted?** Assume a permitted use without false endorsement. The photographer asks an agency to pursue the photographer’s own publicity right. [Section 5.2(d)](ACD-1.4.txt#L298-L304) covers authorising or assisting someone else to assert that right. Now the bystander invokes the bystander’s own right and asks the photographer for a date. The assistance language in that paragraph is tied to a right held by the Dedicator. It cannot, on its own, bar the bystander’s claim or decide every duty the photographer may have.
+
 ACD-1.4: [§5.2](ACD-1.4.txt#L280) · [§11.3](ACD-1.4.txt#L511) · [§11.4](ACD-1.4.txt#L519).
 
 ### Must a recipient first challenge the patent licence?
