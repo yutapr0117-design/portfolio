@@ -563,6 +563,8 @@ Compare the public-discussion and candidate texts: [1.0 §15.1](ACD-1.0.txt#L512
 
 An old release contains the words Autonomous Commons Dedication without a number or identifier. The public-discussion notice provision refers to the Dedication by name. The candidate specifies name and version for that route. Recover the release history and any accompanying text before assigning a version in a software inventory.
 
+**A perfect match inside a negative test.** A licence scanner ships a fixture containing the literal `LicenseRef-ACD-1.4` to test rejection of a misplaced tag. Its expected result is stored beside it. Before treating the fixture as a grant over the scanner, ask whether the Dedicator placed a notice applying to that program under [§§16.1–16.2](ACD-1.4.txt#L635-L661). A release notice independently identifying the scanner would change the evidence. Matching the bytes alone settles neither the speaker nor the target.
+
 Compare the public-discussion and candidate texts: [1.0 §16.2](ACD-1.0.txt#L564) · [1.4 §16.2](ACD-1.4.txt#L648).
 
 ### A renamed licence retaining the original name
