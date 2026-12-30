@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "Thus a modifier may distribute\n  their changes under ACD-1.4 alongside the original code under ACD-1.4.",
+  "prior_17": "Thus a modifier may distribute\n  their changes under ACD-1.7 alongside the original code under ACD-1.7, by placing a notice of their own; leaving the original notice in place does not by itself dedicate the changes (§10.2).",
+  "proposal_18": "A modifier can distribute the adaptation under the original terms (§4.3). For example, a modifier with rights in a new function can identify it in a §10.1 notice and publish it with that notice (§§10.2–10.3). Leaving the old header alone does not by itself dedicate that function. Publishing the changes under ACD remains optional.",
+  "evidence": {
+    "4.3": "any terms You choose",
+    "10.2": "Leaving in place a notice received with material",
+    "10.3": "potentially holding rights of their own"
+  },
+  "review": "OSD 3",
+  "reason": "原作者の通知を残しただけでは改変者の新しい部分まで同条件にした根拠が弱い。逆に新しい通知を元のコードの再頒布条件にすると過剰になる。",
+  "case": "元ファイルを残したまま関数を追加した人が、関数を指定して公開する場合と元のヘッダーを残すだけの場合を比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
