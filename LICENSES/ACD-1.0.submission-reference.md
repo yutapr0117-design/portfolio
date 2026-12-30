@@ -322,10 +322,10 @@ not — *"In the countries where moral rights apply, the Licensor waives his rig
 moral right to the extent allowed by law"*. That is a precedent for addressing moral rights expressly, not a determination that
 ACD-1.4’s distinct waiver, covenant and consent will work in every jurisdiction. Section 12.2
 gives the covenant and consent for every jurisdiction; Section 12.4 states whom they bind,
-to the extent the law permits. EUPL — two of the 141
-approved texts, its versions 1.1 and 1.2 — is the only approved licence that mentions moral rights
+to the extent the law permits. The search found two matches among 141 SPDX entries,
+EUPL-1.1 and EUPL-1.2, for express references to moral rights
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
-Spanish and Quebec-French terms as well: no other text refers to them).
+Spanish and Quebec-French terms as well). That count gives no result for the eight additional entries or for provisions achieving similar effects through different words.
 
 The enumerated acts differ: [0BSD](https://opensource.org/license/0bsd) uses the broad
 verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additionally names
