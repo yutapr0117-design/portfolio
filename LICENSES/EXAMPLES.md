@@ -82,6 +82,8 @@ ACD-1.4: [§11.3](ACD-1.4.txt#L511) · [§12.5](ACD-1.4.txt#L557).
 
 A researcher asks downstream users to cite an ACD dataset in publications. A recipient distributes a processed copy without the requested citation. Even if the Dedicator writes “please cite this dataset in every publication”, §10.3 treats that language as a request. Omitting the citation creates no breach under ACD and leaves the permission to redistribute the dataset in force. Section 10.2 also permits omission of the notice itself. If the distribution also includes an independently licensed dataset, inspect its terms separately before applying the conclusion to the entire package.
 
+**Two decisions by a journal.** For double-anonymous review an editor asks authors to mask a self-citation. On acceptance an independent journal requests a complete bibliography. Under [ACD-1.4 §§10.2–10.4](ACD-1.4.txt#L475-L490), the Dedicator’s citation preference does not become a licence condition at either stage. An editor may still decline publication under an independent policy. If the Dedicator itself uses the journal to condition reuse of the dataset elsewhere, examine [§5.2(b)](ACD-1.4.txt#L287-L293) separately.
+
 ACD-1.4: [§10.2](ACD-1.4.txt#L475) · [§10.3](ACD-1.4.txt#L480) · [§2.7](ACD-1.4.txt#L184).
 
 ### A transfer during insolvency proceedings
