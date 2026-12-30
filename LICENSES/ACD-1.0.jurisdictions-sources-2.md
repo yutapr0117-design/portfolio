@@ -160,6 +160,7 @@ the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) 
 > - **Kenya.** A non-exclusive licence *"[may be written or oral, or may be inferred from conduct](rounds/2026-12-11-ke-copyright-act-s31-s33-3-rev-2022-snapshot.txt#L22-L22)"* (section 33(4)).
 > - **India.** An owner may grant an interest *"[by licence in writing by him or by his duly authorised agent](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L33-L33)"* (section 30). A notice is in writing. This section does not mention a signature; the one on
 >   [assignments](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L18-L18) (section 19) does.
+>   A Contribution under Section 2.6, which the contributor never writes out as a licence, is the weaker case (1.6 ledger LH-71).
 > - **Brazil.** An assignment is [always in writing](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L32-L32) (Article 50). A total and permanent transfer needs [a written contract term](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L24-L24), and without one the longest period is
 >   [five years](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L25-L25) (Article 49, which names licensing among the ways to transfer). A notice is written, but we do not know whether it is the *contractual* term these items mean.
 >
@@ -181,13 +182,13 @@ the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) 
 > check for one, and no permission depends on it. That gives better proof where a law asks for writing. It would not surely satisfy the
 > Indian section, if that needs both sides to execute the document; and a licence that made each recipient execute one would run into criterion 7 itself. [`ADOPTING.md`](ADOPTING.md) tells authors about signing, and about registration in India.
 >
-> **Other licences.** MIT and Apache-2.0 are also applied by a file that nobody signs, so we see no reason why their patent permission would fare better under these two laws. We have not checked every approved text, and this does not make ACD-1.4 stronger.
+> **Other licences.** MIT and Apache-2.0 are also applied by a file that nobody signs, so we see no reason why Apache-2.0's patent licence (MIT has no express one) would fare better under these two laws. We have not checked every approved text, and this does not make ACD-1.4 stronger.
 > Section 13.2 says that no Section is warranted to be effective in any jurisdiction. Five countries read, no survey, and no lawyer has read this answer.
 
 **なぜこう答えるか**: 「承諾も署名も要らない」（§2.3）は、受け手の側では OSD 7 の理由にそのまま合う。同じ性質が、許す側に書面を求める法では弱点になる。強い側だけを見せると、特許を売りにする版で、特許の許諾が効かないかもしれない国を審査者に先に見つけられる。
 
 **有利な側**: (1) 米国の定義とケニアの条は、非独占の許諾に署名した書面を求めない。(2) §2.5 の約束は方式の欠けを名指している。(3) §8.6 の約束は許諾の無効を待たない。(4) 直しは本文でなく、適用する人の署名 1 つで近づく。
 
-**逆側**: (1) インド特許法 69 条 5 項は、登録の無い文書を権原の証拠に採らないとも定める（[写し](rounds/2026-12-05-in-patents-act-1970-s68-s69-writing-registration-snapshot.txt#L18-L18)）。署名しても、登録の問いは残る。(2) ブラジルの 49 条は、許諾（*licenciamento*）を移転の手段に数えるので、「4 条は許諾だから書面の限りに当たらない」とは書けない。4 条は著作権の行為を狭く読めと定める（[写し](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L17-L17)）。(3) フランスの写しは 1992 年から施行と表示された版で、2026-12-11 に取られた物。いまの版は確かめていない。(4) 著作権のフランス法（L131-2・L131-3）はここでは扱っていない。実務家への問い（`QUESTIONS-FOR-COUNSEL-LAW.md`）が持つ。(5) Perens 氏の文は受け手の署名の話で、許す側の署名には触れていない。
+**逆側**: (1) インド特許法 69 条 5 項は、登録の無い文書を権原の証拠に採らないとも定める（[写し](rounds/2026-12-05-in-patents-act-1970-s68-s69-writing-registration-snapshot.txt#L18-L18)）。署名しても、登録の問いは残る。(2) ブラジルの 49 条は、許諾（*licenciamento*）を移転の手段に数えるので、「4 条は許諾だから書面の限りに当たらない」とは書けない。4 条は著作権の行為を狭く読めと定める（[写し](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L17-L17)）。(3) フランスの写しは 1992 年から施行と表示された版で、2026-12-11 に取られた物。いまの版は確かめていない。(4) 著作権のフランス法（L131-2・L131-3）はここでは扱っていない。実務家への問い（`QUESTIONS-FOR-COUNSEL-LAW.md`）が持つ。(5) Perens 氏の文は受け手の署名の話で、許す側の署名には触れていない。(6) §2.6 の寄与は、寄与者が許諾として書き出す物ではないので、インドの 30 条の「本人による書面の許諾」には作者の通知よりさらに遠い（1.6 の台帳 LH-71）。
 
 **本文の候補にするか**: しない。1.6 の台帳の LH-42 と LH-71 が同じ型を「語では閉じない」側に置いている。方式は国の法が決めるので、語を足しても満たせない。

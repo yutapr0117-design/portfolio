@@ -209,7 +209,7 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 
 ### 2h. 作者や寄与者が 18 歳未満のとき、献呈は取り消せるか —— 日本・ドイツ・カリフォルニアと、出す版 ACD-1.4（2026-12-29 追記・#22092）
 
-問いの出所: ACD に向けて問われた記録は無い。年少の書き手が居る事情は、FOSDEM 2018 の発表（"Too young to rock'n'roll (and to contribute)"・Dominik George 氏と Niels Hradek 氏）が主題にしている。1.6 と 1.7 の英語の開示は寄与の場合だけを名指し（*Contributions by minors*）、出す版の側と、作者本人が未成年の場合は書いていなかった。
+問いの出所: ACD に向けて問われた記録は無い。年少の書き手が居る事情は、FOSDEM 2018 の発表（"Too young to rock'n'roll (and to contribute)"・Dominik George 氏と Niels Hradek 氏）が主題にしている。1.6 と 1.7 の英語の開示は寄与の場合だけを名指し（*Contributions by minors*）、出す版の側と、作者本人が未成年の場合は書いていなかった（日本語の台帳 LH-120 は 2026-12-19 の補記で作者本人の場合も書いている）。
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
 >
@@ -246,7 +246,7 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 > **Other licences.** We see no reason why MIT or Apache-2.0 would fare better: the rule attaches to the person and not to the
 > wording. We have not checked every approved text for a term about age. No lawyer has read this answer.
 
-**なぜこう答えるか**: 「撤回できない」を 8 か所で言う本文に、それが届かない場合を 1 つ、先に自分から示す。1.4 の約束が名指すのは約因と方式で、行為能力は字の上で入っていない。語を足しても閉じない（1.6 の台帳 LH-120 が同じ結論で、語で閉じない行に置いている）ので、次の版の本文の候補にはしない。
+**なぜこう答えるか**: §2.2・2.5・3.1・4.1・8.1 で撤回できないと言う本文に、それが届かない場合を 1 つ、先に自分から示す。1.4 の約束が名指すのは約因と方式で、行為能力は字の上で入っていない。語を足しても閉じない（1.6 の台帳 LH-120 が同じ結論で、語で閉じない行に置いている）ので、次の版の本文の候補にはしない。
 
 **有利な側**: (1) 献呈者ごとに分かれて働く文（§1.4）が、失敗を 1 人の分に留める。(2) 日本では、取り消せる期間に終わりが在る（126 条）。(3) 日本の 5 条 3 項は、親が処分を許した財産なら未成年者が自由に処分できるとする。自分の書いたコードがそれに入るかは条文からは決まらない。
 

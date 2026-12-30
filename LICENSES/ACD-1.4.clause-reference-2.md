@@ -48,7 +48,7 @@ conduct. It says nothing about licences or the Open Source Definition.
 |---|---|---|
 | Do the people targeted lose the licence? | **No.** The licence is not conditioned on *"any restriction as to persons, groups, technologies, endeavours, or jurisdictions"* (§4.3), and no permission terminates under the Dedication, for any reason (§10.4) | Good |
 | Does code that picks its victims by country make the *licence* discriminate? | Not in our reading. OSD 5 speaks of what the licence does, and no term here treats one country differently. The code is part of the Work, not a term. The same is true of MIT | Good, but it is no comfort to the victim |
-| May a user take the hostile code out? | **Yes.** §4.2 permits any change. If the code locks the user out, §5.2 authorises getting round *"any technological measure that is applied at any time by or on behalf of the Dedicator"* | Good |
+| May a user take the hostile code out? | **Yes.** §4.2 permits any change. If the code locks the user out, §5.2 authorises, to the fullest extent the law permits and in a use the Dedication permits, getting round *"any technological measure that is applied at any time by or on behalf of the Dedicator"* | Good |
 | Does the text forbid the Dedicator to plant it? | **No.** Nothing in ACD-1.4 is a promise about what the Work does. §13.1 gives the Work *"AS IS"*, and §13.3 leaves the Dedicator no duty to correct it | Neutral. We know of no approved licence that forbids it, but have not searched them all |
 | Is the author's liability still limited? | §14.1 leaves out *"WILFUL MISCONDUCT"* and *"GROSS NEGLIGENCE"*, but only *"WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*. German law does not permit it for intent ([BGB section 276(3)](rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt#L15-L16)). Where a law did permit it, the words would cover even harm done on purpose | **Bad.** The text could have said that deliberate harm is never covered |
 | What about innocent contributors? | Each Dedicator acts *"severally"* (§1.4). In our reading, one person's deliberate act does not cost the others their own limit | Good, untested |
@@ -160,7 +160,7 @@ Added for issue #22137. Nobody has put this question to ACD. Lawrence Rosen put 
 > **If the person who applied ACD did not hold the rights:**
 >
 > - **The owner has given nothing.** The Dedication *"reaches only rights the Dedicator holds, now or in future"* (§2.7), and §16.3 lets a person apply it to material in which they *"hold or may hold rights of their own"*. The owner can still object to your use.
-> - **ACD-1.4 gives you no claim against the person who applied it.** §14.1 excludes liability as far as the law permits. Where the law does not let wilful misconduct be excluded, that liability stays; where it does, the text does not keep it for you.
+> - **ACD-1.4 gives you no claim against the person who applied it.** §14.1 excludes liability as far as the law permits. Whether §14.1 even reaches a person who held no rights is open: §1.4 makes someone a Dedicator only "to the extent" they hold or may hold rights; if not, the general law decides. Where the law does not let wilful misconduct be excluded, that liability stays; where it does, the text does not keep it for you.
 > - **If that person obtains the rights later, they are covered then.** §1.5 and §8.1 both reach rights held *"now or in future"*.
 > - **Other people's grants stand.** Each Dedicator acts *"severally"* (§1.4), so one false notice does not undo what a real holder gave.
 >
@@ -219,7 +219,7 @@ the law of the place: the United States has a claim for a sender who knew that t
 promise can be broken without knowing it.
 
 **What a Dedicator can do.** Take the Work off the list of any automated rights tool before releasing it, tell anyone who enforces rights on
-its behalf, and withdraw a mistaken request as soon as it is noticed. A contributor is a Dedicator for its own Contribution (§2.6), so the same
+its behalf, and withdraw a mistaken request as soon as it is noticed. A contributor is a Dedicator for their own Contribution, unless they stated otherwise (§2.6), so the same
 holds there.
 
 **問いの出所と逆側**（日本語）: ACD に向けて審査者が問うた記録は無い。1.4 を起草したときの記録（T83 の逆側）が自分で「自動の削除要請が Work に当たると責任を負う」と書いていて、英語では理由の 1 枚の 1 行にしか無かった。(1) 採用をためらわせる点を自分から見せる。(2) 削除要請が「You に対する主張」に当たるは我々の読みで、相手は host だから当たらない、と争える。当たらなければ約束の違反も無い。(3) 約束の違反から損害賠償が生じるかは法域に依る（約因の要る国では約束が抗弁にしか働かないことが在る）。(4) 米国の虚偽の通知の請求（17 U.S.C. 512 条 (f)）は、Copyright Claims Board の手引きを読む道具を通して確かめただけで、条文の写しは置いていない。(5) 法律家は見ていない。(Issue 22103)
@@ -260,7 +260,7 @@ The example notice in Section 16.1 has one blank, for the place where the full t
 start with a line for the year and the holders ([*"Copyright (c) <YEAR> <COPYRIGHT HOLDERS>"*](rounds/2017-03-license-review-bsd-patent-smith-explicit-even-if-unnecessary-observed.txt#L41-L41)). ACD-1.4 has no such line, and no Section asks for one.
 
 **Why the permission does not need it.** The Dedicator is whoever applied the Dedication, to the extent that person holds rights
-(Section 1.4). An identifier alone is *"sufficient notice"* (Section 16.2). A recipient need not know of the Dedication or accept
+(Section 1.4). Where a Dedicator has applied it, an identifier alone is *"sufficient notice"* (Section 16.2). A recipient need not know of the Dedication or accept
 it (Section 2.3). There is also a reason not to print a copyright line for everybody: ACD-1.4 is written for works in which no
 copyright may exist, and it makes *"no representation that any right subsists"* (Section 9.2). A holder line would suggest that one does.
 
@@ -271,7 +271,7 @@ copyright may exist, and it makes *"no representation that any right subsists"* 
 | Situation | What is missing |
 |---|---|
 | Somebody says: *I own this, and I never released it* | The notice does not say who placed it. Only a notice placed by somebody who holds the right gives anything (Sections 1.4 and 2.7), and ACD-1.4 does not warrant that the Dedicator holds one (Section 13.2) |
-| The copyright is sold to a buyer in the United States who denies the permission | Section 2.8 says that a buyer takes subject to it. The federal priority rule helps a non-exclusive licence that is evidenced [*"by a written instrument signed by the owner"*](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt#L16-L16) (17 U.S.C. §205(e)). A bare tag shows neither an owner nor a signature |
+| The copyright is sold to a buyer in the United States who denies the permission | Section 2.8 says that a buyer takes subject to it, to the fullest extent the law permits. The federal priority rule helps a non-exclusive licence that is evidenced [*"by a written instrument signed by the owner"*](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt#L16-L16) (17 U.S.C. §205(e)). A bare tag shows neither an owner nor a signature |
 | An author wants to end the grant under US law after thirty-five years | The period runs [*"from the date of execution of the grant"*](rounds/2026-12-11-us-17-usc-203-a3-a4-notice-recordation-snapshot.txt#L14-L14), or from publication if the grant covers it. The notice gives neither date |
 
 **Where a recipient can look instead.** In the history of the repository, the record of the package registry, a signed release, or a
