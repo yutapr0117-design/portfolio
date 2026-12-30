@@ -1,7 +1,7 @@
 ---
 file: LICENSES/APPROVED-LICENCES-DISCLAIMER-PARTIES.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-17
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (LH-137) / LICENSES/ACD-1.6.known-limits.md / LICENSES/ACD-1.6-CHANGELIST-4.md (議題 128)
 ---
 
@@ -199,3 +199,29 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md (LH-137) / LICENSES/ACD
 | Zlib | 134 | 2a | no | — |
 | ZPL-2.0 | 345 | 2a | no | contributors が未定義（2b の条件の定義が無いので 2a） |
 | ZPL-2.1 | 320 | 2a | no | — |
+
+## 本文を出した人（steward）は守られるのか、責任を負うのか（2026-12-31・issue #24121）
+
+上の表は、否認が守る相手を「権利者・寄与者・配る者」で分けた。もう 1 人、ライセンスの**文そのもの**を出した人が居る。Bruce Perens 氏は `license-review` 2018-06-13 に、依頼人でない開発者へ自分のライセンスを勧める法律家について [*"what is the lawyer's responsibility in law, and in"*](rounds/2018-06-license-review-notes-for-submitters-perens-law-naive-developer-observed.txt#L36-L38) *"ethics?"* と問うた。ACD は AI が起草し、法律家が読んでいない。同じ問いは、もっと強く当たる。
+
+> **English (ACD-1.4): if the words of the licence turn out to be defective, who carries the loss, and does the steward answer for it?**
+>
+> **The people who relied on the text carry it. ACD-1.4 gives them no claim against whoever wrote or publishes it, and it does not say that they have none.**
+>
+> | Who | What ACD-1.4 says | What that leaves |
+> |---|---|---|
+> | The person who applied it | Nothing promises them that the text does what they expect. The gift cannot be taken back (Section 2.2) | They keep the loss. A corrected version helps only for material they apply it to |
+> | A person who uses the Work | The Dedicator does not warrant that any Section is effective anywhere (Section 13.2), and excludes liability arising out of the Dedication as far as the law permits (Section 14.1) | Mostly the design: three separate footings (Section 2.4), and the Dedicator's promise not to argue that the text fails for want of consideration or formality (Section 2.5) |
+> | The Steward | Named only in Sections 16.4 to 16.6, which are about the name of the text. No duty, no promise, and **no exclusion of liability**: Section 14.1 protects the Dedicator alone | Whether any country's law gives a claim. We have not researched that |
+>
+> Our reviewer's page says that the steward *"answers for it"*. That sentence is not a term of ACD-1.4 and gives nobody an indemnity. Whether the steward would accept any liability is for them to say; this page does not say it for them.
+>
+> **Is this unusual?** Not among the approved texts we checked for it. Apache-2.0, GPL-2.0, GPL-3.0, MPL-1.1 and MPL-2.0 disclaim for authors, holders or contributors, and none has a sentence about the liability of the body that publishes the licence. CC0-1.0, which OSI has not approved, does have one: it opens with *"CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM"* and disclaims liability *"FOR DAMAGES RESULTING FROM THE USE OF THIS DOCUMENT"*. **What is unusual here is what stands behind the text.** Those bodies had lawyers. ACD has had no legal review, so a reader should expect a defect to be more likely.
+>
+> **Which failure would hurt whom?** Perens gave Bob Jacobsen as the example: an author whose licence a lower court read [as a public-domain dedication](rounds/2018-06-license-review-notes-for-submitters-perens-law-naive-developer-observed.txt#L32-L35), so that conditions they relied on were in danger. An author who applies ACD has no conditions to lose. Two other failures remain. A user may find a permission narrower than it reads. An owner may have given more than they understood, above all in patents (Section 8.4), and cannot undo it.
+>
+> **What we do about it.** The known defects are published in [the errata](ACD-1.0.errata.md), with the versions they affect, and [the adoption guide](ADOPTING.md) says when another licence is the better choice. Neither pays for a loss. If a mistake in the text would cost you more than you can bear, take advice first, or use an approved licence that lawyers wrote.
+
+**根拠と読み方**: 5 本と CC0-1.0 は、Debian の `/usr/share/common-licenses/` の写しを 2026-12-31 に検索して読んだ（本文を出す団体の名・*steward*・*law firm*・*legal* の語）。残りの承認済みの本文は、この問いでは見ていない。
+**逆側**: (1) 「損は頼った人が負う」と自分から書くので、「だから法律家を使え」（[`against-2.md`](ACD-1.0.against-2.md) #262・#347）の側を強くする。(2) 「その団体には法律家が居た」は一般に知られていることで、本ごとの出所は付けていない。(3) steward を守る文を条に足すと、受け手でなく出す側を守る文が増え、§14 の相手も増える。足すかどうかは決めていない。
+**本文**: 直さない。凍結した版にも草案にも触れていない。
