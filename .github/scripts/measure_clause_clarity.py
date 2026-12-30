@@ -245,24 +245,43 @@ def diff(here):
     return shown
 
 
-def comparison_versions(fixed, packet):
-    """Select the review target even if the deployed licence has moved on.
+def locate_long(text):
+    r"""Map the measured sentences to the frozen file, including wrapped lines.
 
-    >>> p = '<!-- SUBMISSION-TARGET: ACD-1.4 -->'
-    >>> comparison_versions(['1.0', '1.4', '1.6'], p)
-    ['1.0', '1.4', '1.6']
-    >>> comparison_versions(['1.0', '1.4'], p)
-    ['1.0', '1.4']
-    >>> comparison_versions(['1.0', '1.4'], p + p)
-    Traceback (most recent call last):
-    ...
-    ValueError: expected one frozen SUBMISSION-TARGET
+    >>> sample = "1. DEFINITIONS\n\n  1.1 " + "x " * 44 + "\n\n  1.2 " + "y " * 44 + "\n       end.\n\nEND OF TERMS"
+    >>> locate_long(sample)
+    [('1.2', 5, 6, 46)]
+    >>> long = "A " + "word " * 45 + "end."
+    >>> locate_long("1. DEFINITIONS\n\n  2.3 A short sentence.\n\n" + long + "\n\n" + long + "\nEND OF TERMS")
+    [('2.3', 5, 5, 47), ('2.3', 7, 7, 47)]
     """
-    targets = re.findall(r"(?m)^<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->$", packet)
-    if (len(targets) != 1 or targets[0] not in fixed
-            or len(re.findall(r"<!--\s*SUBMISSION-TARGET\b", packet)) != 1):
-        raise ValueError("expected one frozen SUBMISSION-TARGET")
-    return list(dict.fromkeys((fixed[0], targets[0], fixed[-1])))
+    part = body(text)
+    first = text[:text.index(part)].count("\n") + 1
+    clause = None
+    words, where = [], []
+    for lineno, line in enumerate(part.split("\n"), first):
+        match = re.match(r"^  (\d+\.\d+)(?:\s|$)", line)
+        if match:
+            clause = match[1]
+        elif re.match(r"^\d+\.\s", line):
+            clause = None
+        for word in line.split():
+            where.append((clause, lineno))
+            words.append(word)
+    offset, found = 0, []
+    for sentence in sentences(part):
+        # Skip short fragments discarded by sentences(), preserving duplicates.
+        tokens = sentence.split()
+        size = len(tokens)
+        while offset < len(words) and words[offset:offset + size] != tokens:
+            offset += 1
+        if offset == len(words):
+            raise ValueError("測定文を元の行に照合できない")
+        start, offset = offset, offset + size
+        if size > 45:
+            label, lo = where[start]
+            found.append((label or "?", lo, where[offset - 1][1], size))
+    return found
 
 
 def run():
@@ -273,7 +292,20 @@ def run():
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
     ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
     ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
+    ap.add_argument("--locate-long", metavar="ACD-N.M",
+                    help="指定の確定本文で45語を超えた各文の条番号・ファイル行・語数を表示する")
     args = ap.parse_args()
+    if args.locate_long is not None:
+        if args.fetch or args.diff or args.self_test or args.self_test_source:
+            ap.error("--locate-long must be used alone")
+        if not re.fullmatch(r"ACD-[0-9]+\.[0-9]+", args.locate_long):
+            ap.error("expected ACD-N.M")
+        path = pathlib.Path(__file__).resolve().parents[2] / "LICENSES" / (args.locate_long + ".txt")
+        entries = locate_long(path.read_text(encoding="utf-8"))
+        print(f"{path.name}   >45 words   {len(entries)}")
+        for number, first, last, count in entries:
+            print(f"§{number}  L{first}-L{last}  {count} words")
+        return 0
     if args.self_test_source:
         if args.fetch or args.diff:
             ap.error("--self-test-source cannot be combined with --fetch or --diff")
@@ -295,10 +327,10 @@ def run():
             ap.error(str(exc))
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rows = []
-    # 出す版と最新の凍結版は異なることがある。
+    # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
+    # 確定した日に出す版の行が消える (2026-11-07: 1.1 を名指していたので、1.4 確定後の表に 1.4 が出なかった)。
     _v, _prev, _fixed = versions(here)
-    packet = pathlib.Path(here, "LICENSES", "ACD-1.0.submission.md").read_text(encoding="utf-8")
-    for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in comparison_versions(_fixed, packet)] + [
+    for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in dict.fromkeys((_fixed[0], _fixed[-1]))] + [
             (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")]:
         with open(os.path.join(here, path), encoding="utf-8") as fh:
             rows.append(row(name, body(fh.read())))
