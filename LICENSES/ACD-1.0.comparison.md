@@ -287,6 +287,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 >   describes over that work, and section 4 puts conditions on redistributing the work and
 >   derivative works. GPL-3.0 has conditions and a termination section too. The amended text would
 >   reach models and outputs, but not without conditions or termination.
+>   This assumes the added grant falls under [Apache §3](https://opensource.org/license/apache-2-0) for that Work. If a separate instrument grants the same claim independently, ending the Apache grant need not end the separate one. The latter's own terms decide that question. Section 4 still applies when redistributing the Apache Work.
 >
 > **The other side.** A permission added to 0BSD is a shorter path than a new licence, and a reviewer may
 > prefer it: in January 2026 Shuji Sado asked another submitter why approved licences *"plus additional
