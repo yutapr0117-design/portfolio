@@ -133,22 +133,6 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 
 - **Check who set any text-and-data-mining reservation.** Under ACD-1.4 §6.3 you withdraw a reservation made before or after application only to the extent you are able, and disclaim reliance on it in every case. If another rightsholder reserved their own rights, applying ACD gives you no power to withdraw that reservation.
 
-## What nobody can tell you yet
-
-- **Applying ACD does not establish rights in generated material.** Under ACD-1.4 §§9.2–9.3, existing freedom is preserved wherever no right subsists. If a right within ACD's scope does subsist, ACD applies to it. Recipients need not classify each part as machine-generated to use the permissions.
-- **No lawyer has read this text**, and no court has tested it. If it matters to you, take advice.
-- **It is not OSI-approved** and not on the SPDX License List, so scanners may call it unknown
-  ([FAQ A11](FAQ.md)).
-- **No independent project is known to use it.** You would not have anyone else's experience to
-  rely on.
-- **In the United Kingdom there is no procedure for abandoning copyright.** The Copyright,
-  Designs and Patents Act 1988 lists the ways copyright passes — assignment, testamentary
-  disposition, operation of law (s.90(1)) — and abandonment is not among them, and there is no
-  register for recording one as there is in the United States. Whether §3.1 puts the Work in the
-  public domain in the UK is not established; what protects a recipient there is the §4.1 licence
-  and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
-  ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
-
 ## If you act for a government, a city or another public body
 
 **Check first whether you may give the rights away at all.** Section 16.3 of ACD-1.4 lets anyone apply it
@@ -183,6 +167,22 @@ not ACD's: the German rule on letting others use an asset is worded widely enoug
 public bodies do publish open source software. We have not studied the grounds on which
 they do. We read these rules in extracts, on 2026-12-30, in five places only, and no lawyer has checked
 any of it. ([Extracts and addresses](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt))
+
+## What nobody can tell you yet
+
+- **Applying ACD does not establish rights in generated material.** Under ACD-1.4 §§9.2–9.3, existing freedom is preserved wherever no right subsists. If a right within ACD's scope does subsist, ACD applies to it. Recipients need not classify each part as machine-generated to use the permissions.
+- **No lawyer has read this text**, and no court has tested it. If it matters to you, take advice.
+- **It is not OSI-approved** and not on the SPDX License List, so scanners may call it unknown
+  ([FAQ A11](FAQ.md)).
+- **No independent project is known to use it.** You would not have anyone else's experience to
+  rely on.
+- **In the United Kingdom there is no procedure for abandoning copyright.** The Copyright,
+  Designs and Patents Act 1988 lists the ways copyright passes — assignment, testamentary
+  disposition, operation of law (s.90(1)) — and abandonment is not among them, and there is no
+  register for recording one as there is in the United States. Whether §3.1 puts the Work in the
+  public domain in the UK is not established; what protects a recipient there is the §4.1 licence
+  and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
+  ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
 
 ## When something else is better
 
