@@ -174,7 +174,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 未読数の母数になる候補のスレッドの一覧 | [`THREAD-CANDIDATES.txt`](THREAD-CANDIDATES.txt) —— 1 行 1 件名。一度候補になったら外さない。道具の `--pin` が足す |
 | 2 通以下の会話で決める側が長く書いたものの一覧（議題 152） | [`SMALL-THREAD-CANDIDATES.txt`](SMALL-THREAD-CANDIDATES.txt) —— 1 行 1 会話・決定の形に `D` の印。一度入ったら外さない。道具の `--pin` が足す |
 | 理事会の議事録の頁の一覧（議題 155） | [`MINUTES-PAGES.txt`](MINUTES-PAGES.txt) —— 1 行 1 頁・読みの種類（写し・語で当てた・一致 0 の行だけ・記録なし）つき。提出のゲートは数えない |
-| **審査の場がどう働き、誰がそこで書いているか**（pre-review としての `license-discuss` / 沈黙の比較 / 書き手の記録 / moderator が引いた CoC） | [`ACD-1.0.review-venue.md`](ACD-1.0.review-venue.md) —— `reviewer-positions.md` から 2026-09-24 に切り出した（§1.67 以降・節番号は不変） |
+| **審査の場がどう働き、誰がそこで書いているか**（pre-review としての `license-discuss` / 沈黙の比較 / 書き手の記録 / moderator が引いた CoC） | [`ACD-1.0.review-venue.md`](ACD-1.0.review-venue.md) —— 2026-09-24 に切り出した正本（§1.67 以降・節番号は不変）。2026-12-30 に venue evidence gate（source class と沈黙の限界）を追記。 |
 | リストが我々の類型に付ける呼び名（「クレヨン」「vanity」）と、それが実際に指している害 | [`ACD-1.0.review-labels.md`](ACD-1.0.review-labels.md) |
 | 提出judgment と**残る弱点** | [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md) |
 | **いまどの段階か / 凍結の状態** | [`FROZEN.md`](FROZEN.md) |
