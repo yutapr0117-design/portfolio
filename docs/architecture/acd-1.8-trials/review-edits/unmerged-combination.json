@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.comparison.md",
+  "old_text": "BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 does not name (errata E95).",
+  "prior_17": "BSD-2-Clause-Patent names a contribution combined with the work it was added to, a case ACD-1.4 did not name (errata E95); ACD-1.7 names it too (§2.3, last paragraph), for claims the contributor controls. For a person who gives only Contributions, the only combination §2.3(a) reaches is that of each Contribution with the material it was submitted for inclusion in, as that material stood when the Contribution was first included or, if it never was, when it was submitted; BSD-2-Clause-Patent likewise looks to the time the contribution is added and does not apply to any other combinations.",
+  "proposal_18": "[BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) tests necessary infringement for the combination when the contribution is added. In §2.3(a) of the 1.8 wording, take each Contribution dedicated solely under §10.4 separately. Use its target at first inclusion, or at submission if never included. A rejected patch therefore still has a reference point. This identifies the combination to test. Control and infringement remain separate questions.",
+  "evidence": {
+    "2.3": "or, if never included in it, at that Contribution's submission",
+    "10.4": "obliges no one to submit or accept anything"
+  },
+  "review": "新規基準 7",
+  "reason": "取り込まれた時点だけを見ると、採用されていない寄与にも組合せの基準時がある違いが消える。1.8の限定は投稿者の全活動を一括判定しない。",
+  "case": "提案は受理されず、後から別の版が同じコードを独自に実装した。寄与の単体と組合せの基準時を分ける。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
