@@ -512,6 +512,20 @@ disclosed**, and this list is the wrong place to argue.
   **Cost:** a translation may drift in meaning while carrying the same name and identifier.
   Section 15.4 makes English authoritative, but **a reader who relies on the translation is
   misled in fact even where the text is right in law.**
+  <a id="acd-translation-approval"></a>**What an approval would cover** *(added 2026-12-29, #22059)*. The English text of ACD-1.4 and nothing else. On 2026-06-29 the OSI Board
+  adopted the policy that it [*"will not approve translations for approved licenses"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L71), noting that it
+  *"cannot certify translations and in many cases check if the translations are valid"*, and on the same day rejected a translation
+  of the ISC licence. We submit no translation and ask for none to be approved. Nor is there an official text in another language:
+  the Japanese pages in this repository comment on the clauses and are not a version of them. That was the Board's concern
+  about TOPPERS in 2015, where a [*"Japanese-language license that governs"*](rounds/2015-09-license-review-toppers-fontana-official-japanese-counterpart-observed.txt#L33) might have stood beside the English one. Carlo Piana, in the Mulan PSL
+  review, asked for [one authoritative version](rounds/2019-12-license-review-mulan-psl-piana-translation-glitch-observed.txt#L34-L36) and left the choice of language to the author; Section 15.4 makes that choice.
+  A notice that names ACD-1.4 beside a translation still applies the English text, because the name denotes *"this document"*
+  (Sections 1.1, 15.4 and 16.2).
+  **Against us:** Section 16.4 lets a translation carry the identifier as well as the name. It must say that it is a translation and
+  that the English prevails; it need not say who made it, or that OSI has not reviewed it. If ACD-1.4 were approved, a poor
+  translation headed "ACD-1.4" could look approved, and nothing in the text prevents that. The Steward can say so on the page that
+  carries the English text, but that reaches only people who look there. In some countries a consumer who was given only the
+  translation may not be held to the English ([`ACD-1.6.known-limits.md`](ACD-1.6.known-limits.md), Section 3, item 10, on the same rule in a later version). No lawyer has read this.
 - **No trademark licence.** Section 11.1 grants no general right in the Dedicator’s
   marks or name. Section 11.2 nevertheless provides that Section 11.1 does not restrict truthful nominative reference,
   including identifying the Work, its origin and its maker. **Cost:** adopting the Work does
