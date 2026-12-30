@@ -1,0 +1,14 @@
+{
+  "file": "EXAMPLES.md",
+  "old_text": "Section 2.8 addresses a transferee of a Covered Right or a patent claim reached by §8, to the extent the law permits.",
+  "prior_17": "Section 7.2(b) addresses a person to whom a right, claim, or application that §7.5 describes, including a Covered Right or a Patent Claim, is transferred after the Dedication is applied, to the fullest extent the law permits.",
+  "proposal_18": "Identify the asset sold. Section 7.5 includes a claim reached by §2.5(b) and a right to enforce one. For a post-application transfer, §7.2(b) addresses the transferee to the extent permitted by law. For an exclusive licensee or secured party, also check when authority to enforce or recover for infringement against others arises.",
+  "evidence": {
+    "7.5": "a claim that Section 2.5(b) reaches, a right to enforce one",
+    "7.2": "if that licensee or secured party is or becomes entitled"
+  },
+  "review": "新規基準 3",
+  "reason": "旧案はPatent Claim全般を§7.5の例に挙げるが、1.8の列挙は§2.5(b)が届く請求項とその行使権を明記する。担保権者の条件を売買に一律適用するのも避ける。",
+  "case": "購入者が権利自体を取得する取引と、銀行が担保だけを得て後から回収権限を持つ場合を比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
