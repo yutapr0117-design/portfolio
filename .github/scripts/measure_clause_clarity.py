@@ -34,6 +34,7 @@
     だから本 script は記録を「誤り」とは言わず、**別の定義での値**を出す。
 
 使い方:
+    python3 .github/scripts/measure_clause_clarity.py --target-only  # 提出候補の条項だけ（外部取得・草案不要）
     python3 .github/scripts/measure_clause_clarity.py                # 手元のキャッシュで測る
     python3 .github/scripts/measure_clause_clarity.py --fetch        # 比較対象を SPDX から取得
     python3 .github/scripts/measure_clause_clarity.py --diff         # 作業中の草案と直前の確定版の差だけ (外部 fetch なし)
@@ -162,6 +163,13 @@ def long_sentence_changes(before, after):
     return sorted((a - b).items(), key=key), sorted((b - a).items(), key=key)
 
 
+def submission_row(here):
+    """提出資料の宣言・凍結値・Canonical text を照合した同じ本文の条項を測る。"""
+    from verify_submission_message import expected_attachment
+    target = expected_attachment(pathlib.Path(here))
+    return row(target.version, body(target.body.decode("utf-8")))
+
+
 def source_selftest():
     """実 --fetch の入出力で、別名の本文が比較表とキャッシュへ入らないことを確かめる。"""
     import contextlib
@@ -169,6 +177,9 @@ def source_selftest():
     import json
     import tempfile
     from unittest.mock import patch
+    # 提出候補が最新の凍結版と違っても、取得時・キャッシュ利用時とも同じ行が一度だけ出る。
+    target = submission_row(pathlib.Path(__file__).resolve().parents[2])
+    expected_row = list(map(str, target))
     cases = (("correct", "correct"), ("different licence", "MIT"), ("missing ID", "missing"),
              ("null ID", None), ("numeric ID", 2), ("empty ID", ""), ("list ID", ["Apache-2.0"]),
              ("second wrong", "second"), ("cached", "cached"))
@@ -199,13 +210,15 @@ def source_selftest():
                   patch.object(sys, "argv", [__file__, "--fetch"]),
                   contextlib.redirect_stdout(out), contextlib.redirect_stderr(err)):
                 try:
-                    main()
+                    code = main()
                 except SystemExit as exc:
                     code = exc.code
             table = "licence" in out.getvalue() and "sents" in out.getvalue()
             if value in ("correct", "cached"):
                 good = code == 0 and table and all((cache / (lid + ".txt")).read_text(encoding="utf-8") == text
                                                    for lid, text in expected.items())
+                matches = [ln.split() for ln in out.getvalue().splitlines() if ln.split()[:1] == [target[0]]]
+                good = good and matches == [expected_row]
                 if value == "cached":
                     good = good and not calls
             else:
@@ -247,6 +260,8 @@ def diff(here):
 
 def run():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--target-only", action="store_true",
+                    help="提出候補の条項だけを測る（比較表・外部取得なし）")
     ap.add_argument("--fetch", action="store_true",
                     help="比較対象の本文を SPDX から取得してキャッシュする")
     ap.add_argument("--diff", action="store_true",
@@ -254,6 +269,8 @@ def run():
     ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
     ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
     args = ap.parse_args()
+    if args.target_only and (args.fetch or args.diff or args.self_test or args.self_test_source):
+        ap.error("--target-only must be used alone")
     if args.self_test_source:
         if args.fetch or args.diff:
             ap.error("--self-test-source cannot be combined with --fetch or --diff")
@@ -268,20 +285,23 @@ def run():
     if args.diff:
         diff(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
         return 0
-    if args.fetch:
-        try:
-            fetch_peers()
-        except ValueError as exc:
-            ap.error(str(exc))
-    here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    root = pathlib.Path(__file__).resolve().parents[2]
+    target = submission_row(root)
+    if args.target_only:
+        print_table([target])
+        return 0
+    draft, _, fixed = versions(root)
     rows = []
-    # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
-    # 確定した日に出す版の行が消える (2026-11-07: 1.1 を名指していたので、1.4 確定後の表に 1.4 が出なかった)。
-    _v, _prev, _fixed = versions(here)
-    for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in dict.fromkeys((_fixed[0], _fixed[-1]))] + [
-            (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")]:
-        with open(os.path.join(here, path), encoding="utf-8") as fh:
-            rows.append(row(name, body(fh.read())))
+    # 最新の凍結版が提出候補とは限らない。重なるときは検証した行を一度だけ使う。
+    for name in dict.fromkeys((f"ACD-{fixed[0]}", target[0], f"ACD-{fixed[-1]}")):
+        if name == target[0]:
+            rows.append(target)
+        else:
+            rows.append(row(name, body((root / "LICENSES" / f"{name}.txt").read_text(encoding="utf-8"))))
+    draft_path = root / "LICENSES" / f"ACD-{draft}-DRAFT.txt"
+    rows.append(row(f"ACD-{draft} draft", body(draft_path.read_text(encoding="utf-8"))))
+    if args.fetch:
+        fetch_peers()
     missing = []
     for lid in PEERS:
         path = os.path.join(CACHE, lid + ".txt")
@@ -292,11 +312,15 @@ def run():
             rows.append(row(lid, fh.read()))
     if missing:
         raise ValueError(f"比較対象の本文が無い: {missing}。--fetch で取得してから比較する")
+    print_table(rows)
+    return 0
+
+
+def print_table(rows):
     hdr = ("licence", "sents", "mean", "median", "max", "45+%", "enum%", "sub2%")
     print(f"{hdr[0]:16}{hdr[1]:>6}{hdr[2]:>7}{hdr[3]:>8}{hdr[4]:>6}{hdr[5]:>7}{hdr[6]:>7}{hdr[7]:>7}")
     for r in rows:
         print(f"{r[0]:16}{r[1]:>6}{r[2]:>7}{r[3]:>8}{r[4]:>6}{r[5]:>7}{r[6]:>7}{r[7]:>7}")
-    return 0
 
 
 def main():
