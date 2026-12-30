@@ -360,6 +360,37 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 （`QUESTIONS-FOR-COUNSEL.md` 問 8・米国倒産法 §365(n) の保護が国をまたぐ事件で衡量に
 なった *Jaffé v. Samsung* を含む）。
 
+**当てる前から担保に入っていたとき**（2026-12-30 追加）。会社が融資を受け、著作権と特許を担保に入れた後で ACD を当てた。返せなくなって貸し手が権利を売ったら、使う人の許しは残るのか。上の売却と破産は**当てた後**の話で、これは**先に在った**権利の話である。英語で答える。
+
+> **English (ACD-1.4): the company had already pledged the copyright and patents to a lender. If the lender forecloses, do You keep the licence?**
+>
+> **ACD-1.4 cannot remove a lender's earlier interest, and it does not claim to.** Section 2.7 reaches *"only rights the Dedicator holds"*, and Section 13.2
+> does not promise that nobody else has a claim. In the United States a user may still keep the licence by one of the three routes below. We found no
+> decision that applies any of them to a licence offered to the public, open source or not.
+>
+> | Route (United States) | What it needs | Where it may fail for ACD |
+> |---|---|---|
+> | The lender agreed | A security interest continues after a licence *"unless the secured party authorized the disposition free of the security interest"* ([UCC 9-315(a)(1)](https://www.law.cornell.edu/ucc/9/9-315)) | The loan agreement decides, and a user cannot see it |
+> | Ordinary course of business | *"A licensee in ordinary course of business takes its rights under a nonexclusive license free of a security interest"* that the licensor created, *"even if the security interest is perfected and the licensee knows of its existence"* ([UCC 9-321](rounds/2026-12-05-us-ucc-9-321-licensee-ordinary-course-snapshot.txt)) | The licensor must be in the business of licensing that kind of thing, and the licence must fit usual practice. A company that often publishes open source fits better than one that gives away its only product as it fails |
+> | Signed writing | For copyright, a non-exclusive licence prevails over a conflicting transfer if a signed writing shows it and it was taken in good faith before the transfer was recorded and without notice of it ([17 U.S.C. 205(e)(2)](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt)). A mortgage of a copyright counts as a transfer ([17 U.S.C. 101](rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt#L32)) | An ACD notice need not be signed (Section 16.2), and a lender who recorded first is not displaced |
+>
+> **Which rules apply depends on registration.** In the Ninth Circuit, an interest in a registered copyright is perfected at the Copyright Office, and one in an
+> unregistered copyright under state law ([*World Auxiliary Power*](https://law.justia.com/cases/federal/appellate-courts/F3/303/1120/505704/), 2002). For patents the same court looked to state law
+> ([*Cybernetic Services*](https://law.justia.com/cases/federal/appellate-courts/F3/252/1039/500030/), 2001). Whether the ordinary-course rule also protects a licensee of a *registered* copyright is a question we have not found answered.
+>
+> **What the three footings add.** Little against the lender. The second route speaks of a non-exclusive licence, which is Section 4 (and Section 8 for patents), and not of
+> the surrender in Section 3. The promises in Section 5 bind the Dedicator. Section 2.8 binds a person to whom a right is later transferred only *"to the fullest
+> extent the law permits"*, and a buyer at a foreclosure sale can say that the lender's interest came first.
+>
+> **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence granted by a borrower meets the same rules, and none of them lifts a lien. One thing may be harder
+> here: giving up every right looks less like ordinary licensing than a permissive licence does.
+>
+> **What people can do.** A borrower should read the loan agreement before applying ACD, and get the lender's written release for the Work. The lender can
+> also apply the same Dedication to whatever it holds or may come to hold (Sections 1.4 and 16.3), which answers the question for its own rights. A user
+> need not ask: ACD-1.4 sets no such condition (Section 2.3). No lawyer has read this answer.
+
+**なぜ足すか**: 売却・相続・破産・後の独占の被許諾者には答えが在るのに、**ACD より先に在った担保**は、出す版の答えのどこにも無かった。**逆側**: (1) どのライセンスにも在る穴を、ACD の頁で先に見せる。(2) UCC は州ごとに採る模範の法で、字は州で違いうる。§9-315 と 2 つの判決は、2026-12-30 に道具がモデルを通して返した一部の字で読み、写しは `rounds/` に無い。(3) 「判決を見つけていない」は、英語で数回引いた範囲のことで、無いことの証明ではない。(4) 米国だけを扱う。日本（著作権法 63 条の 2 と質権の登録）、英国、ドイツの優先の規則は当てていない。(5) 上の表の「当たりにくい場面」は我々の読みである。
+
 **それでも残る限界を書く。** 人格権（§12）は法域によって**相続され、放棄も譲渡もできない**
 とされる。フランスのように人格権が強い法域では、相続人が氏名表示や同一性保持を主張する
 可能性そのものは条文で消せない。§12 は放棄可能な法域では放棄し（§12.1）、それとは別に、放棄が効くかに依らずどの法域でも
