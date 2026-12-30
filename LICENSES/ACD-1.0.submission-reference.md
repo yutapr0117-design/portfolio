@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -405,17 +405,28 @@ made from the work, with no condition (CERN-OHL-P-2.0 §4 conditions conveying a
 **Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
 BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
 not one of these?" — and until 2026-09-25 this section did not answer it.** All three are
-approved, all three grant patents expressly, and each asks for a notice (BlueOak-1.0.0 also asks the
-recipient to agree to its rules, in its *Acceptance* section; corrected 2026-12-24, this said each
-carries exactly one kind of condition):
+approved and grant patents expressly. The shorthand "one condition" is misleading here.
+The notices require different material, and BlueOak-1.0.0 also requires agreement to its
+rules under *Acceptance*.
 
 | | Condition | Patent grant reaches | Also |
 |---|---|---|---|
 | **UPL-1.0** | *"The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | the unmodified Software, and the *"Larger Work(s)"* **listed in `lrgrwrks.txt`** | licensed material is *"software, associated documentation and/or **data**"* |
-| **BlueOak-1.0.0** | *"You must ensure that everyone who gets a copy of any part of this software from you … also gets the text of this license or a link"*, with the *Excuse* safeguard: after written notice of noncompliance, taking all practical steps to comply within 30 days preserves the licence; failure to take those steps ends it ([official text](https://blueoakcouncil.org/license/1.0.0), checked 2026-11-30) | *"everything with this software that would otherwise infringe any patent claims they can license or become able to license"* | *"No contributor can revoke this license."* |
-| **BSD-2-Clause-Patent** | retention of the notice in source and binary redistributions (clauses 1–2) | Contributions alone, or in the combination they were added to *"at the time the Contribution is added"*; *"shall not apply to any other combinations"* | |
+| **BlueOak-1.0.0** | Everyone receiving a copy of any part from you, modified or unchanged, must also get the licence text or a link to <https://blueoakcouncil.org/license/1.0.0>. Under [*Excuse*](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L64-L77), if anyone gives written notice of a *Notices* failure, taking all practical steps to comply within 30 days after notice preserves the licence. Failure to take those steps ends it immediately. | *"everything with this software that would otherwise infringe any patent claims they can license or become able to license"* | *"No contributor can revoke this license."* |
+| **BSD-2-Clause-Patent** | Retain the copyright notice, conditions and disclaimer in source redistributions. For binaries reproduce all three in the documentation or other materials supplied with the distribution ([clauses 1–2](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L103-L105)). | Contributions alone, or in the combination they were added to *"at the time the Contribution is added"*; *"shall not apply to any other combinations"* | |
 
-**What this concedes, stated first.** (i) **BlueOak's patent grant is not limited by activity**:
+**When a short notice suffices.** Suppose a distributor passes on the entire unmodified binary.
+Each copy carries the original copyright notice and the full name and version of the applicable
+licence, with no link, licence text or other materials. Compare that delivery under each licence
+separately. Naming the Universal Permissive License v1.0 gives the [reference the UPL allows](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L33).
+The same format omits both alternatives under BlueOak and leaves out the conditions and disclaimer
+under BSD-2-Clause-Patent. Adding the specified link meets BlueOak's *Notices* rule, leaving
+*Acceptance* a separate question. If the distributor can keep that short notice, the UPL already
+solves this notice problem. If even that notice must go, [ACD-1.4 §§10.1–10.2](ACD-1.4.txt#L471-L478)
+require none from a distributor acting solely as a recipient. This tests only what must accompany
+a copy, assuming the necessary patent permissions in each case.
+
+**What this concedes on patents.** (i) **BlueOak's patent grant is not limited by activity**:
 training a model on the software is something done *"with this software"*, so the act of
 training is covered in terms — the difference from Section 8.4 is whether the grant also follows
 the resulting model once it is used apart from the software, which BlueOak does not say. On
