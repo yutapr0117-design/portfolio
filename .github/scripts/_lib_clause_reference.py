@@ -29,7 +29,7 @@ def adopted_trials(changelist: str) -> dict[str, list[str]]:
         m = ADOPTED.search(line)
         if m:
             first = line.split(" | ")[0]
-            out.setdefault(m.group(1).split("・")[0], []).extend(re.findall(r"\bT(\d{2,3})\b", first))
+            out.setdefault(m.group(1).split("・")[0], []).extend(re.findall(r"\bT([0-9]+)\b", first))
     return out
 
 
@@ -39,8 +39,13 @@ def missing_trials(changelist: str, clause_reference: str) -> dict[str, list[str
     >>> missing_trials('| §1.1（T301） | a | +1 | 草案へ入れた（議題 108）\n| §1.2（T2） | a | +1 | 草案へ入れた（議題 97）',
     ...                '| **1.2** | §1.2 | x | 1.6 で足した（T2・議題 97）。議題 108 の注 |')
     {'108': ['301']}
+    >>> row = '| §1.2（T2・T1000） | a | +1 | 草案へ入れた（議題 97） |'
+    >>> missing_trials(row, '（T2）')
+    {'97': ['1000']}
+    >>> missing_trials(row, '')
+    {'97': ['2', '1000']}
     """
-    named = set(re.findall(r"\bT(\d{2,3})\b", clause_reference))
+    named = set(re.findall(r"\bT([0-9]+)\b", clause_reference))
     out = {}
     for a, ts in adopted_trials(changelist).items():
         miss = sorted({t for t in ts if t not in named}, key=int)
