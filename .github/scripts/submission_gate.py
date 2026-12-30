@@ -114,10 +114,29 @@ def rejection_problems(day: str, stub: str | None, frozen_text: str, today: date
         bad.append("拒否の stub の path が無いか、file が無い")
     else:
         from _lib_rounds_inventory import all_text
-        name = re.escape(Path(stub).name)
-        if not re.search(rf"(?<![\w.-]){name}(?![\w.-])", all_text(root / "LICENSES" / "rounds")):
-            bad.append(f"拒否の stub {Path(stub).name} が rounds/ の在庫表 (INVENTORY-*.md) に無い")
+        # 私信の本文は求めず、記録の有無だけを見る。内容は診断にも出さない。
+        try:
+            if not (root / stub).read_text(encoding="utf-8-sig").strip():
+                bad.append(f"拒否の stub {Path(stub).name} が空")
+            if not _stub_listed(Path(stub).name, all_text(root / "LICENSES" / "rounds")):
+                bad.append(f"拒否の stub {Path(stub).name} が在庫表 (INVENTORY-*.md) の中身欄に無い")
+        except (OSError, UnicodeError):
+            bad.append(f"拒否の stub {Path(stub).name} または在庫表を UTF-8 で読めない")
     return bad
+
+
+def _stub_listed(name: str, inventory: str) -> bool:
+    """分冊の説明や venue での言及を、拒否の記録の在庫と数えない。"""
+    from _lib_rounds_inventory import ROW, row_problem, rows
+    ref = re.compile(rf"(?<![\w./-])(?:LICENSES/rounds/)?{re.escape(name)}(?![\w./-])")
+    for row in rows(inventory):
+        if not ROW.match(row) or row_problem(row.split("|", 2)[1].strip(), row):
+            continue
+        # insert_row と同じく、エスケープされた pipe で列を分けない。
+        content = re.split(r"(?<!\\)\|", row.replace("\\\\", ""))[-2]
+        if ref.search(content):
+            return True
+    return False
 
 
 def attachment(version: str) -> tuple[int, int, str]:
@@ -366,8 +385,26 @@ def clock_selftest_errors() -> list[str]:
         (lic / "ACD-9.9.txt").write_text(body, encoding="utf-8")
         table = "<!-- FREEZE-DATA: synthetic -->\n```\n" + hashlib.sha256(body.encode()).hexdigest() + "  LICENSES/ACD-9.9.txt\n```\n"
         stub = "LICENSES/rounds/synthetic-rejection.txt"
-        (root / stub).write_text("Synthetic rejection.\n", encoding="utf-8")
-        (rounds / "INVENTORY-2020-onward.md").write_text("synthetic-rejection.txt\n", encoding="utf-8")
+        inventory = rounds / "INVENTORY-2020-onward.md"
+        row = "| 2026-11 | moderation | received | `synthetic-rejection.txt` |\n"
+        record = b"Synthetic rejection.\n"
+        decision_text = "<!-- STAGE-6B-DECISION: 2026-11-30 proceed synthetic reason -->"
+        for label, data, entry, expected in (
+                ("empty", b"", row, "空"),
+                ("blank", b"\xef\xbb\xbf \t\n", row, "空"),
+                ("undecodable", b"\xff", row, "読めない"),
+                ("prose", record, "removed synthetic-rejection.txt", "中身欄"),
+                ("venue", record, "| 2026-11 | synthetic-rejection.txt | received | other.txt |", "中身欄"),
+                ("extra-cell", record, row.replace("received", "a | b"), "中身欄"),
+                ("other-path", record, row.replace("synthetic-", "other/synthetic-"), "中身欄"),
+                ("path", record, row.replace("synthetic-rejection.txt", stub).replace("received", r"a \| b"), None)):
+            (root / stub).write_bytes(data)
+            inventory.write_text(entry, encoding="utf-8")
+            errors = rejection_problems("2026-11-29", stub, decision_text, explicit, root)
+            if (errors != [] if expected is None else not any(expected in item for item in errors)):
+                bad.append(f"rejection evidence self-test {label}: {errors}")
+        (root / stub).write_bytes(record)
+        inventory.write_text(row, encoding="utf-8")
         draft = lic / "ACD-9.9-DRAFT.txt"
         with patch.object(module, "ROOT", root), patch.object(module, "L", lic), \
                 patch.object(module, "attachment_problems", return_value=[]), \
