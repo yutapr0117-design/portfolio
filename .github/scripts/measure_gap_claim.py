@@ -120,7 +120,9 @@ _OPPOSED = {
         r"\b(?:not|never) (?:be )?estopped\b|"
         r"\b(?:no|neither) (?:dedicator|grantor|licensor|contributor) is estopped\b"),
     "consideration": r"(?<!not )\bfail(?:s|ed)? for (?:want|lack|absence|failure) of consideration\b",
-    "rely / reliance": r"\breliance is not (?:the|a|an) purpose\b|\bpurpose (?:of [^,;]{1,60} )?is not reliance\b",
+    "rely / reliance": (
+        r"\breliance is not (?:the|a|an) purpose\b|\bpurpose (?:of [^,;]{1,60} )?is not reliance\b|"
+        r"\bintends? that\b[^,;.!?]{0,80}\b(?:not|never) (?:to )?rely\b"),
 }
 
 
@@ -192,6 +194,9 @@ _DIRECTION_CONTROLS = [
     ("This grant fails for want of consideration.", "consideration", "other"),
     ("This grant is offered without consideration.", "consideration", "other"),
     ("The purpose of this licence is to disclaim reliance.", "rely / reliance", "other"),
+    ("The licensor intends that recipients never rely on the grant.", "rely / reliance", "other"),
+    ("The licensor intends that users do not rely on this text.", "rely / reliance", "other"),
+    ("The licensor intends that users rely on this text, not the summary.", "rely / reliance", "ACD's direction"),
     ("Reliance is not the purpose of this licence.", "rely / reliance", "other"),
     ("The purpose of this licence is to prohibit reliance.", "rely / reliance", "other"),
     ("No fee is due when this grant is a fallback for another.", "fallback", "other"),
