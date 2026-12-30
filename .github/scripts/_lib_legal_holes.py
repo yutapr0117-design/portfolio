@@ -176,6 +176,9 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("LH-11 から後は `ACD-9.6-LEGAL-HOLES-REMAINING-2.md`\n" + h + r(3, "残る（政策で残す）") + r(12, "残る（x）"))
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(2, "残る（x）") + r(11, "残る（x）") + r(13, "閉じた（x）"))
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(h + r(4, "閉じた（x）"))
+    ...     (L / "ACD-9.6.txt").touch()
+    ...     (L / "ACD-9.7-DRAFT.txt").touch()
+    ...     assert misplaced_rows(L, "9.7") == misplaced_rows(L, "9.6")
     ...     misplaced_rows(L, "9.6")
     ['LH-5 (本冊・残る → REMAINING-2 へ)', 'LH-13 (REMAINING-2・閉じた → CLOSED（最後の CLOSED の冊・範囲を広げる） へ)', 'REMAINING の境 (LH-11 から後は次の冊) を越える行: LH-12 (→ REMAINING-2 へ)']
     >>> with tempfile.TemporaryDirectory() as td:  # 0 行の REMAINING-2 も行き先・境の行が無ければ名指す
@@ -190,32 +193,20 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     頭の別の文の「LH-<n> から後は」(冊を名指さない) は境に読まない。同じ冊へ番号の違う境が 2 つ在れば止める:
     >>> with tempfile.TemporaryDirectory() as td:
     ...     L = Path(td)
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES.md").write_text(h + r(1, "開いている"))
-    ...     edge = "LH-11 から後は `ACD-9.6-LEGAL-HOLES-REMAINING-2.md`\n"
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text("経緯: LH-4 から後は語が変わった。\n" + edge + h + r(3, "残る（x）") + r(10, "残る（x）"))
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(12, "残る（x）"))
-    ...     first = misplaced_rows(L, "9.6")
-    ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(edge + edge.replace("LH-11", "LH-9") + h + r(3, "残る（x）"))
-    ...     first, misplaced_rows(L, "9.6")
+    ...     _ = (L / "ACD-9.9-LEGAL-HOLES.md").write_text(h + r(1, "開いている"))
+    ...     edge = "LH-11 から後は `ACD-9.9-LEGAL-HOLES-REMAINING-2.md`\n"
+    ...     book = L / "ACD-9.9-LEGAL-HOLES-REMAINING.md"
+    ...     _ = book.write_text("経緯: LH-4 から後は語が変わった。\n" + edge + h + r(3, "残る（x）") + r(10, "残る（x）"))
+    ...     _ = (L / "ACD-9.9-LEGAL-HOLES-REMAINING-2.md").write_text(h + r(12, "残る（x）"))
+    ...     first = misplaced_rows(L, "9.9")
+    ...     (L / "ACD-9.9.txt").touch()  # 引き継ぎで版の桁が増えても冊名は変わらない (議題 142・147)
+    ...     (L / "ACD-9.10-DRAFT.txt").touch()
+    ...     assert misplaced_rows(L, "9.10") == []
+    ...     _ = book.write_text(edge.replace("9.9", "9.10") + h)
+    ...     assert "ACD-9.9-LEGAL-HOLES-REMAINING-2.md" in misplaced_rows(L, "9.10")[0]
+    ...     _ = book.write_text(edge + edge.replace("LH-11", "LH-9") + h + r(3, "残る（x）"))
+    ...     first, misplaced_rows(L, "9.10")
     ([], ['REMAINING の頭に、続きの冊 REMAINING-2 への境の行が 2 つ在り番号が違う (LH-9・LH-11)。1 つにする'])
-
-    引き継いだ冊の名は元の版のまま (議題 142・147)。草案名での誤った案内も、版の桁が増えたときの境越えも拾う。
-    >>> with tempfile.TemporaryDirectory() as td:
-    ...     L = Path(td)
-    ...     for source, draft in [("9.6", "9.7"), ("9.9", "9.10")]:
-    ...         (L / f"ACD-{source}.txt").touch()
-    ...         (L / f"ACD-{draft}-DRAFT.txt").touch()
-    ...         base = f"ACD-{source}-LEGAL-HOLES"
-    ...         (L / f"{base}.md").touch()
-    ...         first = L / f"{base}-REMAINING.md"
-    ...         _ = (L / f"{base}-REMAINING-2.md").write_text(h + r(2, "残る（x）"))
-    ...         edge = f"LH-11 から後は `{base}-REMAINING-2.md`\n"
-    ...         _ = first.write_text(edge + h + r(10, "残る（x）"))
-    ...         assert misplaced_rows(L, draft) == []
-    ...         _ = first.write_text(edge.replace(source, draft) + h)
-    ...         assert f"{base}-REMAINING-2.md" in misplaced_rows(L, draft)[0]
-    ...         _ = first.write_text(edge + h + r(11, "残る（x）"))
-    ...         assert "越える行: LH-11" in misplaced_rows(L, draft)[0]
     """
     vols = ledger_paths(licenses, version)
     if len(vols) < 2:
