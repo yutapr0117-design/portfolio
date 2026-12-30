@@ -1,0 +1,15 @@
+{
+  "file": "REVIEWERS.md",
+  "old_text": "§10.1's absence of conditions matches 0BSD's in effect",
+  "prior_17": "For a recipient who is neither a Dedicator nor a person §7.2 binds, §4.1's absence of conditions matches 0BSD's in effect (§4.1 also excepts what §8, the warranty disclaimer and the limit of liability, states; 0BSD carries a disclaimer too)",
+  "proposal_18": "For a recipient who simply passes on the program without a notice, §§4.1–4.2 offer no clear advantage over [0BSD](https://opensource.org/license/0bsd). Compare the express patent licence in §2.3 only where that extra assurance matters. Keep the separate roles in §7.2 and the liability rules in §8 in view",
+  "evidence": {
+    "4.1": "other than in Your capacity as a Dedicator",
+    "4.2": "reproduce notices",
+    "2.3": "Patent licence"
+  },
+  "review": "新規基準 7",
+  "reason": "無条件という性質だけを差別化に使うと、短い既存ライセンスで足りる場面を見落とす。比較単位を受領者の行為に絞りたい。",
+  "case": "受領したユーティリティーを表示なしで再配布するだけなら両者に何が必要か。特許の明示が必要な案件だけを次に検討する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
