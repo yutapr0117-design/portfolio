@@ -20,19 +20,22 @@ ACD 1.8 試案・[PR #22414 の固定版](https://github.com/yutapr0117-design/p
 
 ```diff
 - in respect of, use of the Work or of any Result.
-+ in respect of, use of Covered Material.
++ in respect of, use of the Work or of any Result, or use of anything derived from the Work.
 ```
 
-5169 → 5165 語（-4）。区切り線の下を空白で区切った単独試算。
+5169 → 5177 語（+8）。区切り線の下を空白で区切った単独試算。
 
 ## 判断と代償
 
-§1.13 の定義を使う案を推す。②に対して §5.1 の保護が明確になる。反面、原作の表現を残さない派生物についても寄与の相手が契約で調整できる余地を狭め得る。無関係な新作への適用は導かない。
+§1.13 で列挙される派生物を明記する案を推す。②に対して §5.1 の保護が明確になる。反面、原作の表現を残さない派生物についても寄与の相手が契約で調整できる余地を狭め得る。無関係な新作への適用は導かない。
 
 ## English review note
 
-A request for provenance concerns the patch. A delay on selling a fork regulates subsequent use. The proposed cross-reference protects derivatives expressly and could therefore narrow the space for negotiated embargoes.
+A request for provenance concerns the patch. A delay on selling a fork regulates subsequent use. The proposed addition protects derivatives expressly and could therefore narrow the space for negotiated embargoes.
 
 [新規ライセンスの審査基準](https://opensource.org/licenses/review-process) · [OSD](https://opensource.org/osd)
 
 作成　OpenAI Codex (ChatGPT) · AI-generated
+
+
+追試　初案は §5.4(d) の列挙（468u） を失ったため、既存の句を維持した。固定版で measure_trial.apply_edits を実行し、80桁で折り返して measure_clause_overlap.py --guard の終了値 0 を確認。
