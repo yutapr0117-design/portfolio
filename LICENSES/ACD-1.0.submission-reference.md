@@ -559,10 +559,13 @@ licence is one already in widespread use for several years by a number of unaffi
 everything else is a new licence. ACD-1.4 was fixed in 2026 and only the steward's own repository has applied it (§5), so it is
 unambiguously in the new-licence track and is expected to answer the questions that track asks:
 
-| What the track asks | Where it is answered |
+The [review process](https://opensource.org/licenses/review-process) carries the common submission information into the new-licence track. Use [§B.0 of the submission materials](ACD-1.0.submission.md) as a checklist. The owner writes the message.
+
+| Review question | Evidence for the submitter |
 |---|---|
-| What gap do existing licences not fill, compared with the most similar approved licence(s)? | §1 and §2 of this message; clause-level comparison in `ACD-1.0.comparison.md` |
-| What legal review has it had, and was it drafted by a lawyer? | §5 and §E.1 — **no legal review, not drafted by a lawyer**, stated without hedging |
+| What must accompany the new-licence case? | §B.0 item 2 lists the attachment, steward details, use history, identifiers and other common items. Check the individual submitter’s name and contact details separately if the roles differ. Item 3 supplies grounds for the submitter’s own affirmation of compliance with the OSD, specifically including 3, 5, 6 and 9. |
+| What gap do existing licences not fill, compared with the most similar approved licence(s)? | §B.0 item 4 for the submission target, with background in §§1–2 of this reference and a clause-level comparison in `ACD-1.0.comparison.md` |
+| What legal review has it had, and was it drafted by a lawyer? | §B.0 item 1 and §E.1 in the submission materials, with background in §5 here. **No lawyer drafted or reviewed the text.** |
 | Can others use it, or is it usable only by the submitter? | §4b below, with commands that verify each claim |
 
 **What is not being asked for.** Approval would place ACD-1.4 in the set of licences that meet
