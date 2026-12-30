@@ -1,0 +1,15 @@
+{
+  "file": "SUBMISSION-MATERIALS-DEVICES.md",
+  "old_text": "言える。UPL-1.0 の Larger Works は `lrgrwrks.txt` での指定を要し、2.3 は指定なしに Result へ届く —— この差は 1.6 の語でも同じ",
+  "prior_17": "限りを添えれば言える。UPL-1.0 の Larger Works は `lrgrwrks.txt` での指定を要し、1.7 の §2.3 は指定なしに Result へ届く。ただし届くのは Dedicator が control する請求項だけで（§1.7・§2.3）、所有するが自由に許諾できない請求項は §2.5(b) の約束だけになる。Result では、侵害する特徴が Work の教えるもの・体現するもの、または内容から抽出・学習されたものに限る（§2.3(b)）。変更の一覧の 1.7-18 は、この 2 つを受け手に狭い側と書く",
+  "proposal_18": "[UPL-1.0](https://opensource.org/license/UPL-1.0) では、まず未変更のソフトウェアの経路を確認する。Larger Work の経路では `lrgrwrks.txt` の指定と当該ソフトウェアの寄与を確認する。1.8 §2.3(b) は一覧への指定を求めず、支配する請求項と、侵害する特徴を作品が教えた・体現した・内容から抽出又は学習した関係を問う。単なる処理は足りない。どちらの経路が広いかは実例次第であり、将来のモデルというだけで UPL を除外できない",
+  "evidence": {
+    "2.3": "merely because the Work was processed",
+    "1.7": "without breaching an obligation",
+    "1.8": "resulting, directly or indirectly"
+  },
+  "review": "新規基準 7",
+  "reason": "UPLは後に生まれたモデルを全て除外するという比較では、指定済みのソフトウェアに該当し得る反例を落とす。",
+  "case": "対象を指定したが特徴を独立に開発したモデルと、指定はないが特徴を素材から学んだモデルを別々に検討する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
