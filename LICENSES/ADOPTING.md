@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -103,6 +103,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   the copy (ACD-1.6 Section 5.5(b)). Those words do not name a server that only hands out copies, so there
   still leave the line out of the terms. A ban on automated collection, or a duty to
   register, is still inside the promise. This is our reading of the words (2026-12-25); no lawyer has checked it.
+
+  **An app-store submission adds a separate contract question.** Apple’s public Standard EULA puts the end-user licence between the provider and the user and requires a non-transferable licence that bars transfer, redistribution and sublicensing. Google Play allows a developer to include a separate EULA, but its distribution agreement prevails where they conflict. If you apply ACD-1.4 to an app and submit it under those store terms, §5.2(b) may be read to forbid the provider-side restrictions as obligations in respect of the Work; on the other reading the store, not the Dedicator, imposes them. The text does not decide which. Record who imposes each condition and obtain a compatible custom agreement or leave the app out; this comparison is not legal advice (2026-12-30).
 - **If you also run the work as a service, your terms cannot restrict a copy of it that reaches your users.**
   In ACD-1.4, §5 leaves alone your rights in other material you make or make available, and the terms or measures
   you apply to it or to the use of a service through which you run the work without handing out a copy. But where such material contains a copy of the work
