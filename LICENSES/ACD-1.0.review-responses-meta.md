@@ -352,8 +352,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > wrote, they should be written ["in parallel structure so the reader can easily see how they fit
 > together"](rounds/2025-07-license-review-better-attribution-chestek-drafting-conventions-observed.txt#L96-L97).
 > Sections 3, 4 and 5.1 use one defined term, Covered Rights, for one Work, and do not divide those rights
-> between them, so a gap in one need not be a gap in the permission. Sections 6.1 and 7.2 mostly say again
-> what Section 4 already gives, in other words (Section 6.5 says so of Section 6), and that is where the
+> between them, so a gap in one need not be a gap in the permission. For database extraction, §7.2 overlaps §4.1. For Computational Use, §6.5 points back to
+> §§3–5 **and §8** while giving §6 independent force. Section 4 alone cannot explain §6.1's patent language because §1.5 excludes patents. The repeated treatment of the same acts is where the
 > criticism lands.
 >
 > That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
