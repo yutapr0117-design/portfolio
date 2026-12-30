@@ -96,6 +96,14 @@ def coordination_gaps(cb: dict, ca: dict) -> list[tuple[str, str, str, str]]:
     候補は 2 種: (i) A と、B を足した条への参照 ("Section 12.2") を同じ文に持ち B を持たない文、(ii) A を含む 3 つ以上の
     列挙 ("x, y, and A") で B を持たない文。どちらも読む候補であって欠陥の証拠ではない。
     返り値: [(条, A, B, 文の抜粋)]
+
+    >>> old = {"12.2": "The covenant lasts."}
+    >>> new = {"12.2": "The covenant and the consent last."}
+    >>> tail = "The covenant in Section 12.2 concerns a consenting party."
+    >>> [x[0] for x in coordination_gaps(old, {**new, "12.3": tail})]
+    ['12.3']
+    >>> coordination_gaps(old, {**new, "12.3": "The covenant in Section 12.2 includes consents."})
+    []
     """
     new_pairs = set()
     for k in ca:
@@ -116,10 +124,12 @@ def coordination_gaps(cb: dict, ca: dict) -> list[tuple[str, str, str, str]]:
         for k, text in ca.items():
             for s in re.split(r"(?<=[.;:])\s+(?=[A-Z(])", text):
                 sl = s.lower()
-                if not re.search(rf"\b{a}s?\b", sl) or re.search(rf"\b{b[:-1] if b.endswith('s') else b}", sl):
+                # consent と consenting のように語頭だけが一致しても列挙の相手を補わない。
+                forms = {b, b[:-1] if b.endswith("s") else b + "s"}
+                if not re.search(rf"\b{a}s?\b", sl) or any(re.search(rf"\b{word}\b", sl) for word in forms):
                     continue
                 listed = re.search(rf"(?:\b[a-z]+, ){{2,}}(?:and |or )?{a}s?\b|\b{a}s?, (?:[a-z]+, )+(?:and |or )?[a-z]+\b", sl)
-                if (ref.search(sl) and not re.search(rf"\b{a}\b (?:and|or|nor) (?:the |any )?{b}", sl)) or listed:
+                if ref.search(sl) or listed:
                     item = (k, a, b, " ".join(s.split())[:140])
                     if item not in out:
                         out.append(item)
