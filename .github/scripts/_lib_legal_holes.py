@@ -12,6 +12,7 @@
 """
 from __future__ import annotations
 
+import datetime
 import re
 from collections import Counter
 from pathlib import Path
@@ -555,6 +556,12 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     _n, _closed, _left, open_ = ledger_counts(text)
     done = [r for r in round_table(text) if r["confirmed"]]
     why = []
+    for r in done:
+        try:
+            datetime.date.fromisoformat(r["date"])
+            datetime.date.fromisoformat(r["confirmed"])
+        except ValueError:
+            why.append(f"{r['n']} 回目の日付が実在しない（読み {r['date']}・写し {r['confirmed']}）")
     if open_:
         why.append(f"開いている行 {open_}")
     found = DISCLOSURE_READING.findall(text)
@@ -638,7 +645,6 @@ def entrance_sites(root: Path, today: str | None = None) -> tuple[list[dict], li
     """入口の 3 冊の台帳の数の文 (議題 82 の条件・2026-12-05) を、台帳の実測と照らす sites と問題。
     sites は sync_stated_counts の形 (path / line / abs / start / end / old / new / what)。数が 1 つでも変われば、日付をその日 (UTC) にする。
     問題: 台帳を名指すのに数の文が無い冊 / N = M + K + O でない文。"""
-    import datetime
     L = root / "LICENSES"
     drafts = [p for p in L.glob("ACD-*-DRAFT.txt") if "HAS BEEN FROZEN" not in p.read_text(encoding="utf-8").split("\n", 1)[0]]
     if len(drafts) != 1:
@@ -799,7 +805,6 @@ def selftest_errors() -> list[str]:
         errs.append(f"読みの回ごとの数え (最も早い回・分けた行・重さ): {byr} / 回の無い行 {nor}")
     if exhausted(byr) or not exhausted({1: {"HIGH": 0, "MEDIUM": 0}, 2: {"HIGH": 0, "MEDIUM": 0}}) or exhausted({2: {"HIGH": 0, "MEDIUM": 0}}):
         errs.append("2 回続けて新しい HIGH・MEDIUM 0 の判定")
-    import tempfile
     with tempfile.TemporaryDirectory() as td:
         L = Path(td)
         (L / "ACD-9.6-LEGAL-HOLES.md").write_text(head + ok, encoding="utf-8")
@@ -854,6 +859,9 @@ def selftest_errors() -> list[str]:
         errs.append("開示の読みの印の名前つきの sha (raw で照らす・body は照らさない・読めない名前と崩れた形で止める)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
+    if exhausted_status(zero.replace("2026-12-10 | cccccccc", "2026-02-29 | cccccccc"))[0] \
+            or exhausted_status(disc.replace("— | 2026-12-09 |", "— | 2026-04-31 |"))[0]:
+        errs.append("読みの日・写しの確認日に実在しない日を許す")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
     import doctest  # 冊ごとの置き場所 (misplaced_rows・2026-12-13) の doctest
     _f = doctest.DocTestRunner(verbose=False)
