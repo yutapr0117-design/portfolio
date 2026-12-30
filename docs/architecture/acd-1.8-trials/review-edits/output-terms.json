@@ -1,0 +1,16 @@
+{
+  "file": "ACD-1.0.submission-reference.md",
+  "old_text": "**none.** §6.4: *\"You owe nothing under this Dedication in respect of any of them. … Nothing in this Dedication requires You to license, disclose, or attribute any such thing.\"*",
+  "prior_17": "**none on a recipient as such.** §4.1: *\"This Dedication imposes no condition, obligation, or restriction upon You in respect of Covered Material, other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states.\"* Covered Material includes any Result (§1.13), and a Result includes an output (§1.8). §4.2 adds that You need not *\"give attribution, reproduce notices, state changes, disclose source, license anything on any terms, or inform anyone of anything\"*. The three exceptions §4.1 names concern a Dedicator; a person Section 7.2 binds, such as a later owner of the rights or a trustee or receiver, so far as it binds that person; and the disclaimer and limit of liability in Section 8. None of them makes a recipient's permission to use an output depend on anything. A Dedicator, and a person Section 7.2 binds, do owe promises about Results, for example not to assert a Covered Right against the use of one (§2.5(a)) and not to impose terms on one by reason of its being a Result (§5.1). Section 5.5 takes the Dedicator's own other material, including a Result it makes itself, out of Sections 2.5(d), 5.1, and 5.2, so a Dedicator may set terms for that material; those terms are not terms of this Dedication, and they may not restrict what is done with a copy of the Work inside it (§5.6).",
+  "proposal_18": "**No output obligation follows from receipt alone.** Sections 1.8, 1.13 and 4.1 reach Results, subject to the Dedicator’s capacity, persons bound to the extent of §7.2 and the warranty and liability rules in §8. A Dedicator may set separate terms for its own other material, including a Result (§5.5). Section 5.6 protects the embedded copy of the Work. Extracting that copy does not clear rights in the rest of the output.",
+  "evidence": {
+    "1.8": "a copy contained in a Result",
+    "4.1": "so far as Section 7.2 binds You",
+    "5.5": "including a Result",
+    "5.6": "remains the Work"
+  },
+  "review": "新規基準 5",
+  "reason": "出力には義務なしという結論が、別素材に付く契約上の条件にまで及びかねない。§4.1の例外と§5.5の別素材を別々に示す。",
+  "case": "有料生成ツールの出力を受け取った人が、出力内にそのまま収録された元コードだけを抜き出す。残りの出力に対する条件まで消えない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
