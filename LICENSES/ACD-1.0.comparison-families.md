@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -156,6 +156,58 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > (Section 4.3). What it shares with them is being non-standard.
 
 **なぜこう答えるか**: 「独自ライセンス」という語が source-available 系を連想させることがある。**方向が正反対である**ことを一度言えば済むので、短く置く。
+
+### 4.1 「いまは閉じておき、決めた日に ACD になる」と書けるのか（時限の公開・BUSL の Change License）
+
+**問いの出所**: ACD に向けて問われた記録は無い。OSI は不承認のよくある理由の頁で、結果が時間で変わるライセンスとして BUSL を名指している（下の引用）。（2026-12-31 追加・issue 24305）
+
+> **English (ACD-1.4):**
+>
+> *A product is closed today, and its notice says that it becomes ACD-1.4 on a date in the future. Does
+> that work? Would approving ACD approve the practice?*
+>
+> **An author can plan it, but until that date nothing is given under ACD. Approving ACD would not make
+> such a product open source any earlier.**
+>
+> - *Before the date.* ACD-1.4 has no start date and no waiting period. The Work is "the material to
+>   which the Dedicator has applied this Dedication" (Section 1.3), and we do not read a promise to apply
+>   it later as applying it. The recipient has only the terms of the licence in force today. ACD is
+>   irrevocable once applied (Section 2.2), but that has not begun. Whether the author may drop the
+>   promise is a question for today's licence and the law, not for ACD.
+> - *If the product is sold before the date.* Section 2.8 binds a later owner to a dedication that has
+>   been made. A buyer who takes the rights earlier is not bound by ACD.
+> - *On the date.* The author should place the ACD notice with the material that day (Section 16.1). It
+>   then also reaches copies received earlier, because the Work is the material and not a particular copy
+>   (Sections 1.3 and 2.3). If the other licence only says that it turns into ACD by itself, we do not
+>   know whether a court would treat that as the Dedicator applying ACD. A notice removes the doubt.
+> - *As the Change License of BUSL-1.1.* That licence asks for GPL-2.0 or later, or a licence compatible
+>   with it ([text](https://mariadb.com/bsl11/)). We read ACD-1.4 as compatible, but the FSF has not been
+>   asked.
+>
+> **There is a trap in our own text.** Section 16.2 says that a reference to ACD "by name and version" is
+> "sufficient notice" and that "its terms apply in full". It speaks of material to which ACD has already
+> been applied, so naming ACD-1.4 as a future licence should not apply it today. But someone could argue
+> that it does, and a dedication cannot be taken back. Until the date, leave the ACD identifier out of
+> every licence tag, and say plainly that ACD does not apply yet, for example:
+>
+> ```
+> This version is not under ACD-1.4 today. We plan to apply ACD-1.4 to it on 2030-01-01.
+> SPDX-License-Identifier: <the licence in force today>
+> ```
+>
+> **What OSI has said about delay.** Its list of common reasons for rejection says: [*"Licenses with
+> variable outcomes like BUSL that delay availability of full software freedom won’t be approved because
+> we cannot be sure that they meet the OSD for all use cases at all
+> times."*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L36) That is about a licence whose own
+> result changes. The result of ACD-1.4 does not: it has no date and no condition (Sections 4.3 and
+> 10.1). What changes in this plan is which licence the author has applied. So "ACD from 2030" describes
+> an intention, and the product should not be called an ACD work, or open source, until the notice is
+> there.
+
+**なぜこう答えるか**: 「ACD には日付が無い」だけだと、計画として書いた人が §16.2 の語で今日から手放したと言われうることを落とす。案内にその危険と書き方を置く。
+**いちばん近い項との違い**: 上の §4 は BUSL を ACD と比べて「方向が逆だ」と言うだけで、BUSL の後に来るライセンスとして ACD を使う場合を扱っていない。`submission-osd.md` §3c は、ACD の本文がこの型でないことだけを言う。
+**逆側**: (1) ACD が承認されれば、ほかの承認済みの緩いライセンスと同じく、閉じた期間の後に来るライセンスとして名を使われる。本文はそれを防がない。(2) §16.2 の割れは本文の弱さである。悪い方で読まれると、計画を書いただけの作者が権利を失う。(3) BUSL の条件は、2026-12-30 に [SPDX の頁](https://spdx.org/licenses/BUSL-1.1.html) と MariaDB の採用者向けの頁をモデルを通して読んだ。逐語の写しは `rounds/` に無いので、引用せず言い換えた。OSI の [時限の公開の報告](https://opensource.org/dosp) も同じ読み方で、日付の前に約束を取り消せるかには触れていないと読んだ。(4) 日付の前の約束が契約や禁反言で縛るかは、国ごとに調べていない。
+**合否**: (1) 日付の前に ACD の許しが在るように読めないか。(2) §16.2 の割れを隠していないか。(3) 出す版を替える日に、条番号（§1.3・§2.2・§2.3・§2.8・§4.3・§10.1・§16.1・§16.2）を当て直したか。
 
 ---
 
