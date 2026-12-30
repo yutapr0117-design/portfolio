@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6-LEGAL-HOLES-REMAINING.md / LICENSES/ACD-1.6.txt
 ---
 
@@ -32,5 +32,5 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6-LEGAL-HOLES-RE
 
 ## Audience-specific notes
 
-- 審査者・第三者: 各行の根拠は「案」と「一次の法源」の欄。残る行は英語の一覧 `ACD-1.6.known-limits.md` に 1 行ずつ在る（Check 510）。
+- 審査者・第三者: 各行の根拠は「案」と「一次の法源」の欄。LH-144〜157 の英語の開示は版ごとに読む。1.6 は [1.6 の開示 §2 の 27〜40](../../../LICENSES/ACD-1.6.known-limits.md#L146-L159)、1.7 は [1.7 の開示 §2 の 27〜40](../../../LICENSES/ACD-1.7.known-limits.md#L169-L182) と照らす（Check 510）。議題 204 の (2) は編集する版を決めた。1.8 での個別の採否は、[合議の記録](../../../LICENSES/ACD-1.7-CHANGELIST.md) とその版の条文で確かめる。
 - AI（次のセッション）: 新しい「残る」の行はこの冊に、開いている行は本冊に足す。
