@@ -902,6 +902,6 @@ source licensing matters is what we cannot judge.
 
 In any form, on a list or privately. **Public answers are recorded word for word** in
 `LICENSES/rounds/`. **Private correspondence is not published**: only its date, its direction and a
-pointer to where the analysis uses it are recorded (`rounds/README.md`). Correction of any reading on this page is the most useful answer; agreement is the next most useful, because it moves B1. Please identify the licence version, clause, jurisdiction and factual assumptions your answer covers. We can then attribute a correction or agreement to that precise question and record separately whether a lawyer reviewed the instrument as a whole.
+pointer to where the analysis uses it are recorded (`rounds/README.md`). A correction, agreement or explanation of what remains uncertain is welcome. Please identify the version, clauses, jurisdiction and facts you assumed. Which materials did you examine? If one missing fact could reverse your conclusion, please name it. We record the scope you describe. Receiving a packet that includes the full text is insufficient evidence of a review of the whole licence.
 Nothing here asks a reader to take on any obligation, and a short answer to one question is worth
 more to us than a long one to all ten.
