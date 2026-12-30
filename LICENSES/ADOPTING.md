@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -148,6 +148,41 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   public domain in the UK is not established; what protects a recipient there is the §4.1 licence
   and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
   ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
+
+## If you act for a government, a city or another public body
+
+**Check first whether you may give the rights away at all.** Section 16.3 of ACD-1.4 lets anyone apply it
+to material in which they hold rights. It does not give a public body power that its own law
+withholds. Many public bodies may not part with public property for nothing, and copyright and patents can be
+public property. This is about the power to give; the [university item above](#what-you-cannot-get-back) is about whose patents are given.
+
+**What goes wrong if you had no power.** The Dedicator does not warrant that it holds any right or that any Section is
+effective (Section 13.2), so the people who relied on the notice carry the loss. Section 2.5 has the Dedicator
+promise not to call the Dedication ineffective *"for want of consideration or formality"*. A missing power
+is neither, and we do not claim that the promise cures it.
+
+**Three parts of ACD-1.4 can meet different answers.** Section 4.1 is a licence, Section 3.1 surrenders the right
+itself, and Sections 8.1 and 8.4 license patents. Section 3.1 goes only *"to the fullest extent permitted by the law of each jurisdiction"*, and
+the licence is granted *"whether or not Section 3 is effective"* (Section 4.4). So a law that
+allows the licence and forbids the surrender still leaves the recipient the licence.
+
+| Where | What the rule says | What it means for ACD-1.4, as we read it |
+|---|---|---|
+| Japan, local governments | A notice of 6 February 2026 from the Ministry of Internal Affairs and Communications treats copyright as public property ([第238条第１項第５号](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L23-L23)) and the work itself as outside the property rules ([制限には服しない](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L24-L24)). It concludes that the Local Autonomy Act does not stop a local government from opening its software to other local governments ([地方自治法上の制約はないものである](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L25-L25)). | **The licence looks possible; the surrender and the patents are open.** The notice describes open-sourcing as granting a licence *on certain conditions* ([一定の条件のもとでライセンスを付与し](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L27-L27)). It is technical advice, and speaks of use by other local governments. We found nothing in it on giving up the copyright or licensing patents. Giving property away without fair payment needs an ordinance or a vote of the assembly ([適正な対価なくしてこれを譲渡し](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L31-L31)). |
+| Japan, the State | State property may not be transferred or lent without fair payment unless a statute allows it ([適正な対価なくしてこれを譲渡し若しくは貸し付けてはならない](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L34-L34)). Copyright and patents are on the list of State property ([特許権、著作権、商標権](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L36-L36)). | The notice says that its reading is the same for State property ([国有財産に係る取扱いと同様](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L26-L26)). The same two points stay open. |
+| Germany, the Federation | Assets may be disposed of only at full value, and the same goes for letting others use them ([nur zu ihrem vollen Wert](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L39-L39); [gelten die Absätze 2 und 3 entsprechend](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L42-L42)). The budget plan can make exceptions, and so can the finance ministry where the value is low or the federal interest is pressing. | The 2026 Budget Act lets federal offices give their software free to *domestic public bodies*, *where that is mutual* ([unentgeltlich an Stellen der öffentlichen Verwaltung im Inland abgegeben wird](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L46-L46), [soweit Gegenseitigkeit besteht](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L47-L47)). ACD gives to everybody and asks nothing back, so that exception alone does not cover it. |
+| California | The Legislature may not make or authorise a gift of any public [money or thing of value](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L49-L49). The section has provisos that we have not read. State policy also asks for a copyleft licence on code the State releases as open source ([must attribute Copyleft licenses](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L53-L53)). | ACD is the opposite of copyleft, so it does not meet that policy. MIT and 0BSD do not either. |
+| France | Administrations choose from a list of licences set by decree ([fixée par décret](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L56-L56)). A licence outside the list must first be approved ([obtenir l'homologation](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt#L57-L57)). | **ACD is not on the list.** Apache-2.0, MIT and the two- and three-clause BSD licences are. Approval by OSI would not add ACD to it. An administration may contribute to a project that already carries another licence, under that licence. |
+
+**What we suggest.** If your legal office has not cleared a surrender of copyright and a patent grant to
+everybody, use a licence your rules already name, or one that only licenses, such as Apache-2.0 or EUPL-1.2.
+ACD-1.4 cannot be applied without its Section 3: a notice applies its terms *"in full"* (Section 16.2).
+
+**The other side.** This makes public bodies a harder audience for ACD than for MIT, and we say so. Part of the difficulty is
+not ACD's: the German rule on letting others use an asset is worded widely enough to reach any free licence, and
+public bodies do publish open source software. We have not studied the grounds on which
+they do. We read these rules in extracts, on 2026-12-30, in five places only, and no lawyer has checked
+any of it. ([Extracts and addresses](rounds/2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt))
 
 ## When something else is better
 
