@@ -103,13 +103,13 @@ Short Identifier:               ACD-1.4
 Copyleft:                       No
 Legacy or New:                  New License
 Drafted By Lawyer:              No
-Drafted By:                     An AI agent under the owner's direction (§E.1)
-Legal Review:                   None
 Approved or Used by Projects:   One — the submitter's own repository, from 2026-11-23 to
                                 2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
 Steward:                        Yuta Yokoi (横井雄太)
 Submitter:                      The steward in a personal capacity
+Drafted By:                     An AI agent under the owner's direction (§E.1)
+Legal Review:                   None
 Contact for both roles:         To be supplied by the owner before sending
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
 ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
@@ -190,7 +190,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 | An affirmation, in the submitter's own words, that the licence complies with the Open Source Definition, naming OSD 3, 5, 6 and 9 | The clauses behind it are in section 3 below; the affirmation itself is the owner's to make |
 | Any legal review, including whether a lawyer drafted it | None. No lawyer has drafted or reviewed any version |
 | Projects that use it | None now. `https://github.com/yutapr0117-design/portfolio` applied it from 2026-11-23 to 2026-12-04 and has applied a later version since |
-| Steward and submitter | Yuta Yokoi holds both roles. Include contact details for both (§A.0) |
+| Steward and contact | Yuta Yokoi holds both roles, steward and submitter. Include contact details for both (§A.0) |
 | Review by Debian, the FSF or Fedora | None |
 | SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. A ScanCode rule request for ACD-1.0 was sent on 2026-10-17, none for 1.4; look up its state on the day of sending. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
 | Proposed tags | None |
