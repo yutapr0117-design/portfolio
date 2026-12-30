@@ -354,8 +354,8 @@ the Contribution alone or by its combination with the Work to which it was submi
 Section 3 terminates patent licences for that Work when the recipient institutes patent
 litigation alleging direct or contributory infringement by the Work or an incorporated
 Contribution; it does not terminate them for every unrelated patent suit. Section 4 separately
-sets redistribution requirements, including a licence copy, change notices, retained notices
-and, where applicable, NOTICE attribution.
+requires a licence copy for recipients. Under [Apache §4](https://opensource.org/license/apache-2-0), modified files must flag changes. Source distributions of derivatives retain relevant upstream copyright, patent, trademark and attribution notices.
+If the Work includes NOTICE, distributed derivatives also carry applicable attributions in a permitted location. Dropping the sole module to which an attribution pertains can remove that item from the comparison.
 
 ACD-1.4 §§8.1 and 8.4 state their own claim and causal limits, §8.2 has no patent
 retaliation trigger, and §10.2 requires no notice retention. Whether a particular trained model
