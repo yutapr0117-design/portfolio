@@ -89,7 +89,7 @@ quotes the nearest OSI-approved text we found.
 
 The UPL designation point follows [Oracle’s UPL FAQ](https://opensource.oracle.com/licenses/upl/index.html), read on 2026-11-30: its guidance permits naming a project so that future versions are included.
 
-**The defined terms.** *Work*, *You* and *Contribution* are Apache-2.0's words; *Moral Rights* is
+**The defined terms.** *Work*, *You* and *Contribution* share labels with Apache-2.0. [Apache’s definition](https://opensource.org/license/apache-2-0) tests ownership or authority to submit. [ACD-1.4 §1.9](ACD-1.4.txt#L121-L128) does not make that test explicit. Section 2.7 separately leaves others’ rights untouched. *Moral Rights* is
 one of CC0's listed rights; *the Steward* follows EPL's *Agreement Steward*; *Reservation* is tied to Article 4(3) of
 Directive (EU) 2019/790. *Dedicator* plays the part of CC0's *Affirmer*: it surrenders rights (§3) and also licenses
 them (§4, granted independently and not as a fallback) and its patents (§8). *Licensor* would
