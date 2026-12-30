@@ -742,6 +742,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-26 | EU 司法裁判所（法務官の意見） | **観測（EU 司法裁判所 C-250/25 の法務官 Szpunar 氏の意見・45・92・99・109・124・148・149・151 項・WebFetch の逐語の片で、バイト単位の写しではない・拘束力なし）** | `2026-12-26-cjeu-c-250-25-ag-szpunar-opinion-tdm-training-snapshot.txt` |
 | 2026-12-26 | 米国の法律・欧州特許条約 | **観測（35 U.S.C. 102・282 条と EPC 54 条・WebFetch の逐語の片で、バイト単位の写しではない・米国の 2 条は law.cornell.edu）** | `2026-12-26-us-35-usc-102-282-epc-54-publication-novelty-snapshot.txt` |
 | 2026-12-26 | 条約・日本法・ドイツ法 | **観測（実用新案が特許・意匠と別の権利として並ぶ条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-utility-model-paris-1-5-jp-jitsuyo-1-2-3-14-de-gebrmg-1-11-snapshot.txt` |
+| 2026-12-30 | 法律事務所の記事・判例の索引・条文の頁 | 観測（相手方を助けない約束と証言 —— 豪州 2017 年の Sanofi 判決と英国 1979 年・2013 年の判決の要約・抜粋、日本の民事訴訟法 190 条・WebFetch の逐語の片で、判決そのものは読んでいない・バイト単位の写しではない） | `2026-12-30-promise-not-to-assist-witness-au-uk-jp-snapshot.txt` |
 | 2026-12-26 | ドイツの管理団体 | **観測（管理団体の約款の改定と、同意をみなす条・PDF から手元で取り出した。法令ではなく契約の見本）** | `2026-12-26-de-gema-berechtigungsvertrag-2026-17-27-snapshot.txt` |
 | 2026-12-26 | ドイツ民法典 | **観測（BGB 308 条 5 号の全文・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-de-bgb-308-nr5-full-snapshot.txt` |
 | 2026-12-26 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2015-10-14・条件の無い 0BSD を 8 対 0 で承認し、害を評価する見直しをすると注を付けた・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-26-osi-board-minutes-2015-10-14-snapshot.txt` |
