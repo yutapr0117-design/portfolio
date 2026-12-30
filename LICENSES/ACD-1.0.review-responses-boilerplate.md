@@ -166,9 +166,9 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > whose causal boundary was not defined in 1.0 to 1.3 (1.4 states a
 > test) — the uncertainty does not sit evenly: it resolves outward. A Dedicator
 > with a patent portfolio should assume the wider reading of Section 8.4, not the
-> narrower one, subject to whether a court gives effect to the direction. It is the
-> same cost Section 8.4 already carries — an organisation that wants to keep its
-> patents should not use this instrument — and Section 15.1 sharpens it rather
+> narrower one, subject to whether a court gives effect to the direction. Section 8.1 grants a non-exclusive licence, and §8.4 uses its terms.
+> The Dedicator can retain title to a patent while losing the ability to exclude a recipient
+> from a covered act. Section 8.3 preserves the act boundary. Section 15.1 sharpens that exposure rather
 > than creating it. It does not supply a missing causal fact: ACD-1.4 still
 > asks whether the feature results, in whole or in part, from the Work's content.
 >
