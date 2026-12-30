@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.objection-map.md",
+  "old_text": "**ACD asks for no assent (§2.3), so where this holds its disclaimers may not bind.**",
+  "prior_17": "**ACD asks for no assent (§4.2), so where this holds its disclaimers (§8) may not bind.** So far as the law requires acceptance, §4.2 makes the Dedication an irrevocable offer that a permitted act may accept, but it says so of a licence, consent, waiver or covenant and does not name the disclaimers, so we do not rely on it to answer this.",
+  "proposal_18": "**A recipient may use the code without seeing the disclaimer.** The offer in §4.2 expressly lists licences, consents, waivers and covenants. It leaves open whether using the program is enough to give the warranty disclaimer or liability limit effect against that recipient. Treat those §8 questions separately, even if the licence itself is effective.",
+  "evidence": {
+    "4.2": "for any licence, consent, waiver or covenant",
+    "8.1": "WITHOUT WARRANTY",
+    "8.2": "TO THE FULLEST EXTENT THE LAW PERMITS"
+  },
+  "review": "新規基準 2",
+  "reason": "申込みの列挙には免責が明記されていない。受け手に承諾を求めない設計で、許諾が成立すれば免責も当然に成立するとまでは示せない。",
+  "case": "免責を読まず複製を取得し、後で実行した受け手について、許諾の承諾と免責に対する同意を別々に問う。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
