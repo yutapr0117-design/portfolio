@@ -679,7 +679,19 @@ def uses(path: Path, terms: list[str]) -> int:
 
 
 def sentences(path: Path, top: int = 15) -> int:
-    """作用の条の文を語数の多い順に出す (2026-11-12・portfolio-aa の依頼: 長文を分ける試作の起点)。"""
+    """長い文から再読する。0 や負数をスライスに渡すと脱落に気付けない。
+
+    >>> sentences(Path("unused.txt"), 0)
+    Traceback (most recent call last):
+    ...
+    ValueError: --sentences の表示件数には正の整数が必要です
+    >>> sentences(Path("unused.txt"), -1)
+    Traceback (most recent call last):
+    ...
+    ValueError: --sentences の表示件数には正の整数が必要です
+    """
+    if top < 1:
+        raise ValueError("--sentences の表示件数には正の整数が必要です")
     rows = []
     for c, v in measured_clauses(path.read_text(encoding="utf-8"), str(path)).items():
         for sent in _SENT.split(" ".join(v.split())):
