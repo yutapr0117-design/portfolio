@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -299,6 +299,48 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 **Application (ACD-1.4).** A reseller receives a copy through two intermediaries and wants to rely on a covenant. Must it show a direct transfer from the Dedicator? Section 5.3 names direct and indirect recipients and identifies the covenants covered. Reliance as an intended beneficiary depends on the effect local law gives it. Sections 3 and 4 operate in the recipient's favour independently of Section 5.3. [§5.3](ACD-1.4.txt#L324-L329)
 
 **適用例（ACD-1.4）**　二つの仲介業者を経て複製を受け取った販売店も、§5.3 が列挙する約束について、適用法が認める範囲で受益者として援用できる。適用者から直接受け取ったことは条件に含まれない。§3 と §4 は、この受益者としての扱いとは独立して受領者にも効く。
+
+#### 許しを得たことを、後からどう示すのか（2026-12-31 追加・Claude Duet・Issue 24135）
+
+> **English (ACD-1.4; possible answer, not text to be sent).** *The question: nothing has to be kept with
+> a copy (§10.2). Ten years on, the repository is gone and a new owner of the copyright sues. Who has to
+> prove that the work was dedicated, and with what?*
+>
+> **In the places we checked, the person relying on the permission has to show it, and ACD does nothing
+> to change that.** Dropping the notice costs no permission, but it can cost the evidence.
+>
+> | Where | Who has to show the permission |
+> |---|---|
+> | United States | The user, first. A federal appeals court found it *"sensible to place upon that party the burden of coming forward with evidence of a license"* ([Bourne v. Walt Disney](https://law.justia.com/cases/federal/appellate-courts/F3/68/621/537518/), 2d Cir. 1995). The Ninth Circuit's [model jury instruction 17.27](https://www.ce9.uscourts.gov/jury-instructions/civil/chapter-16/17-27-copyright-affirmative-defense-express-license/) also puts an express licence on the defendant, and leaves the owner to show that a use went beyond it. [Instruction 17.24](https://www.ce9.uscourts.gov/jury-instructions/civil/chapter-17/17-24-copyright-affirmative-defense-abandonment/) treats abandonment, the nearest thing to §3, as a defence too |
+> | Germany | The user. In a case about a photograph reposted without a licence, the Munich I Regional Court wrote: *"Insofern trägt vorliegend die Beklagte die Beweislast für eine rechtmäßige Verwendung"* (here the defendant bears the burden of proving lawful use; [42 S 231/21](https://www.gesetze-bayern.de/Content/Document/Y-300-Z-GRURRS-B-2022-N-13963?hl=true), 20 June 2022, para. 43) |
+> | Japan, United Kingdom | We did not find a passage that says who bears it, in the few sources we opened |
+>
+> **What ACD-1.4 leaves You to prove is short.** That someone placed a notice (§16.2), that the notice
+> covered this material, and that the person held the rights (§§1.4, 2.7). You need not show that You
+> accepted or knew of it (§2.3), who passed the copy to You (§§4.6, 5.3), or that a copy of the text came
+> with it (§16.2). And a dispute about going beyond the permission has little to work with, because the
+> copyright licence has no condition (§4.3).
+>
+> **How to keep the evidence.** None of this is required by ACD.
+>
+> 1. **Leave the notice where You found it**, or put it in Your third-party list or SBOM with the version
+>    (ACD-1.4), the file, the source address, the commit hash and the date You fetched it.
+> 2. **Get a record that neither side controls.** A date inside a Git commit is written by whoever made the
+>    commit. Software Heritage lets anyone ask it to archive a public repository (*Save Code Now*), and says that a deleted
+>    repository's code stays (*"Yes, all software source code artifacts are preserved for the long-term"*,
+>    [its FAQ, 2.3](https://www.softwareheritage.org/?p=43442)). GitHub promises less: public
+>    repositories stay available *"unless you remove them"*
+>    ([its documentation](https://docs.github.com/en/repositories/archiving-a-github-repository/about-archiving-content-and-data-on-github)).
+> 3. **If You are the Dedicator**, put the notice in each file and tag the release. A signed notice helps
+>    against a later buyer in the United States ([`ADOPTING.md`](ADOPTING.md), "You may sign the notice").
+>
+> **What counts against us.** A licence such as MIT makes every compliant copy carry its own evidence,
+> and ACD gives that up. So do the approved 0BSD and the Unlicense, which is company and not a defence.
+> For a patent there is one more fact to show, that the infringing matter was in the Work as the
+> Dedicator made it available (§8.1; [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), "chain of custody").
+> An archive shows that a notice was there on a day, not that the person who placed it held the rights.
+
+**なぜこう答えるか**: 通知を残さなくてよいこと（§10.2）は売りだが、争いになれば許しは使う側が示すことになる。許しは消えないが証拠は消えうる、と先に認めて、残し方を示す。特許の許諾の来歴を問う Landley 氏の *chain of custody*（`ACD-1.0.against-2.md` #276）への答えは §8.1 の話で、著作権の許しを誰が示すかと、元の置き場が消えた後の示し方は書いていなかった。**根拠の限り**: 判決・陪審説示・FAQ は 2026-12-31 に WebFetch で開き、道具が逐語と返した短い片だけを引いた。日本は知財高裁・東京高裁・東京地裁の判決 4 件を開いたが、立証責任の所在を述べた箇所は返らなかった。英国は判決を読んでいない。
 
 ### A28. 個人データを含む作品に適用したい／そういう作品を学習に使いたい。何を確かめればよいか
 
