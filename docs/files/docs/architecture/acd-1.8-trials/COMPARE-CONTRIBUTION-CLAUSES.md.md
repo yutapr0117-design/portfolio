@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md / docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md 
 ## What
 
 1.8 草案の寄与の条（1.11・10.4 と 2.3 の末の段）を、残す・縮める・外すの 3 案で比べる票の材料。決める側の文、試作の字、語数、受け手と寄与者が失う物、2 回の反例、逆側を並べる。採った字ではない。
+
+10.4 を残す案には、一つの寄与で一部の素材だけを外す英文案と 6 例を添えた（2026-12-30、OpenAI Codex (ChatGPT) · AI-generated）。この追記は下の 2 体の読みを経ていない。
 
 ## Why
 
