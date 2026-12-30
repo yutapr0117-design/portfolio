@@ -145,6 +145,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
+  **A different interface for applying the licence.** An author distributes firmware
+  on a device with no network or screen. A printed insert names ACD-1.4 and identifies
+  the firmware by build number. Section 16.2 allows a name and version without a
+  machine-readable tag or a copy of the licence. If the same box holds two firmware
+  images, specify which build is covered. The ambiguity in a label such as “this
+  firmware” concerns the object of the notice, even when the delivery medium works.
 
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
