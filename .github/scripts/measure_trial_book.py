@@ -307,23 +307,28 @@ def joint(draft: str, after: str, ledger: str) -> None:
     def refs(c, k):
         return referenced_clauses(c.get(k, ""), set(c))
 
+    def items(c):
+        # referenced_clauses は条への依存を見るため 2.5(c) も 2.5(b) も 2.5 にまとめる。
+        return {k: item_marks(v) for k, v in c.items()}
+
     a, b = clauses(draft), clauses(after)
     changed = [k for k in a.keys() | b.keys() if refs(a, k) != refs(b, k)]
-    # referenced_clauses は条への依存を見るため 2.5(c) も 2.5(b) も 2.5 にまとめる。
-    marks_a = {k: item_marks(v) for k, v in a.items()}
-    marks_b = {k: item_marks(v) for k, v in b.items()}
     lost = mt.closed_basis_lost(draft, after, ledger)
     ids = sorted({s.split(":", 1)[0] for s in lost})
     print(f"語・45 語超の文・最長 {stats(draft)} → {stats(after)}")
     print(f"条数 {len(a)} → {len(b)}・条番号と順序の一致 {list(a) == list(b)}・参照先集合の変わる条 {sorted(changed)}")
-    print(f"小項目記号 (参照含む) の並びの一致 {marks_a == marks_b}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
-    for k in dict.fromkeys([*a, *b]):
-        if marks_a.get(k) != marks_b.get(k):
-            print(f"  §{k} 小項目 (参照含む) {marks_a.get(k, '条なし')} → {marks_b.get(k, '条なし')}")
+    print(f"小項目記号 (参照含む) の並びの一致 {items(a) == items(b)}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
     print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}")
     print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
     u, g = marker_losses(draft, after)
     print(f"468u の目印を消すもの {u}・468d の gap の中身が消えるもの {g}")
+    for k in dict.fromkeys([*a, *b]):
+        if a.get(k) == b.get(k):
+            continue
+        old = item_marks(a[k]) if k in a else "条なし"
+        new = item_marks(b[k]) if k in b else "条なし"
+        if old != new:
+            print(f"  §{k} 小項目 (参照含む) {old} → {new}")
 
 
 def main(argv: list[str]) -> int:
