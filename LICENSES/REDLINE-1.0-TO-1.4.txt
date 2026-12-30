@@ -11,32 +11,33 @@ Redline: ACD-1.0 -> ACD-1.4, clause by clause, in the order of ACD-1.4.
   Word differences are not differences of legal effect.
 
 Preamble: changed
-    Software and the works that surround it are increasingly produced by
-    machines, read by machines, and improved by machines. The legal tools in
-    common use were drafted for a world in which a human author held rights and
-    chose which of them to keep. That assumption now fails in three places at
-    once. It is unclear whether rights subsist in machine-generated material at
-    all. Permissive licences are silent on whether a work may be used to train a
-    model; silence is not refusal, but neither is it permission that an
-    automated system can rely on, because the question is unsettled in most
-    jurisdictions and, where a reservation mechanism exists, it can be operated
-    by parties other than the licensor through signals attached to the work. And
-    dedications to the public domain either withhold patent rights expressly or
-    say nothing about them at all, and both leave the recipient of software
-    exposed. This Dedication is written for works that are meant to be learned
-    from. It gives [-everything-] away, [-once,-] {+once and+} without
-    conditions, {+every right it reaches -- and Section 11 names the ones it
-    does not --+} and it speaks in the three places where [-the existing tools
-    are silent or hostile:-] {+that assumption fails:+} machine learning,
-    patents, and machine authorship. It does so on three footings that stand
-    side by side rather than in a queue. Section 3 surrenders the [-rights.-]
-    {+Covered Rights.+} Section 4 grants a licence over the same rights. Section
-    5 is a promise not to assert them. Each is given on its own terms, none is a
-    fallback for another, and a reader who needs only one of them may rely on
-    that one without deciding whether the others took effect. A public-domain
-    dedication that offered a licence only if the dedication failed would put
-    that decision on the reader; this one does not. Sections 1 to 16 are the
-    operative terms. This preamble is not, and nothing in it qualifies them.
+    (informative; not part of the operative terms) Software and the works that
+    surround it are increasingly produced by machines, read by machines, and
+    improved by machines. The legal tools in common use were drafted for a world
+    in which a human author held rights and chose which of them to keep. That
+    assumption now fails in three places at once. It is unclear whether rights
+    subsist in machine-generated material at all. Permissive licences are silent
+    on whether a work may be used to train a model; silence is not refusal, but
+    neither is it permission that an automated system can rely on, because the
+    question is unsettled in most jurisdictions and, where a reservation
+    mechanism exists, it can be operated by parties other than the licensor
+    through signals attached to the work. And dedications to the public domain
+    either withhold patent rights expressly or say nothing about them at all,
+    and both leave the recipient of software exposed. This Dedication is written
+    for works that are meant to be learned from. It gives [-everything-] away,
+    [-once,-] {+once and+} without conditions, {+every right it reaches -- and
+    Section 11 names the ones it does not --+} and it speaks in the three places
+    where [-the existing tools are silent or hostile:-] {+that assumption
+    fails:+} machine learning, patents, and machine authorship. It does so on
+    three footings that stand side by side rather than in a queue. Section 3
+    surrenders the [-rights.-] {+Covered Rights.+} Section 4 grants a licence
+    over the same rights. Section 5 is a promise not to assert them. Each is
+    given on its own terms, none is a fallback for another, and a reader who
+    needs only one of them may rely on that one without deciding whether the
+    others took effect. A public-domain dedication that offered a licence only
+    if the dedication failed would put that decision on the reader; this one
+    does not. Sections 1 to 16 are the operative terms. This preamble is not,
+    and nothing in it qualifies them.
 
 Heading of Section 1: unchanged
 
@@ -783,6 +784,10 @@ LICENSES/ACD-1.4-CHANGELIST.md, section on clause numbers 1.0 to 1.4).
 Summary: 32 unchanged, 64 changed, 1 new, 3 removed (of the removed, 2 moved
 into another section).
 
+  Regenerated 2026-12-30 with .github/scripts/make_redline.py at
+  f0017474482208112af7d31edb023d560afcffe9. The preamble heading now
+  retains its statement of status. The section counts are unchanged.
+  Previous generation record
   Generated with .github/scripts/make_redline.py LICENSES/ACD-1.0.txt
   LICENSES/ACD-1.4.txt on 2026-11-24 (regenerated after the tool learned to say
   where the content of a removed 1.0 clause now stands, from the table of clause
