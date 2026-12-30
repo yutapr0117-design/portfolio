@@ -97,7 +97,7 @@ def tools489(draft_version: str) -> tuple:
         (["renumber_refs.py", "--self-test-fences"], r"fenced-block self-test: 14 passed / 14"),
         (["_lib_clause_similarity.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_lib_errata_closure.py", "--self-test"], r"errata closure self-test: [1-9]\d* passed"),
-        (["_lib_spdx_population.py"], r"SPDX population self-test: 28 / 28 passed"),
+        (["_lib_spdx_population.py"], r"SPDX population self-test: 36 / 36 passed"),
         (["probe_draft_scanners.py"], r"self-test: [1-9]\d* passed"),
         (["update_binary_aio_rights.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["add_round.py", "--self-test-source-dates"], r"source-copy-dates self-test: 5 passed / 5"),
