@@ -77,6 +77,9 @@ def _pair(rb: list[dict], ra: list[dict]):
 def compare(before: str, after: str, reasoning: str | None = None) -> list[str]:
     b, a = tables(before), tables(after)
     out = []
+    if not b or not a:
+        missing = "・".join(side for side, data in (("変更前", b), ("変更後", a)) if not data)
+        out.append(f"{missing}の比較対象行が 0 件。判定の保持を確認できない")
     if set(b) != set(a):
         out.append(f"表の見出しが違う: 消えた {sorted(set(b) - set(a))} / 増えた {sorted(set(a) - set(b))}")
     sections = {}
@@ -120,6 +123,8 @@ def selftest_errors() -> list[str]:
         errs.append("判定の入れ替えを拾わない")
     if not any("記録の番号" in x for x in compare(before, before.replace("#5 / §1.52", "#5"))):
         errs.append("記録の番号の落としを拾わない")
+    if not compare("## Notes only", "## Replacement only") or not compare(before, ""):
+        errs.append("空の抽出結果を一致とした")
     moved = before.replace('| *"why another one?"* | B, list 2026-08-07 | **The reason to add one more.** More reasoning. | #6 |\n', "")
     moved = moved.replace("| The text stands alone. |\n", '| The text stands alone. |\n| *"why another one?"* | B, list 2026-08-07 | x |\n')
     if not any("動いた" in x for x in compare(before, moved)):
