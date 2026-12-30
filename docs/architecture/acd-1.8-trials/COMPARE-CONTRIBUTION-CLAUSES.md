@@ -114,14 +114,6 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 - 1.8 は議題 200〜202 で既に 1.7 より短い。C の −469 語は、上限のためには要らない。
 - 承認済みの Apache-2.0 第 5 条は、既定の受け入れの許諾を持つ。同じ条を持つ承認済みの本文が何本在るかは数えていない。
 
-## 票にかける時の問い
-
-1. A か C か。（B は、上の理由で外してよいか）
-2. C なら、授権の 1 文を本文に置くか、`ADOPTING.md` の寄与の規約のひな型に置くか。Berkus 氏の意見に最も近いのは後者、Chestek 氏に近いのは前者。
-3. C なら、組み合わせの限りが消えることを受け入れるか、2.3 に別の形で残すか。
-4. A なら、委員会の 2019 年の注を知った上で残した、と `CHANGES-FROM-1.7.md` に理由を書くか。
-5. A なら、二つのファイルを一緒に送ったとき、一方だけについて特許の許諾を断った人は、もう一方も献呈しなかったことになるか。下の案では、もう一方の献呈は残る。
-
 ## A を残す場合の 10.4 案（束 1b）—— 一人が一部の素材だけを外すとき
 
 **票の材料。未採用。** 作成者 OpenAI Codex (ChatGPT) · AI-generated。法律家の確認は受けていない。C で 10.4 を外すなら、この案も使わない。
@@ -150,3 +142,10 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 採る場合は [1.7-61 の第 1 文](../../../LICENSES/CHANGES-ACD-1.7.txt#L564-L566) を次の 1.4 からの比較でそのまま写さず、次のようにする。[1.4 の 2.6](../../../LICENSES/ACD-1.4.txt#L168-L176) は部分的な留保の効果を明記していないので、1.4 が必ず両方を外したとは書けない。
 
 > A contributor who withholds one permission for specified material withholds all permissions for that material. If the refusal is expressly limited to that material, it leaves the rest of the Contribution unaffected. This applies only to the person on whose behalf the refusal is made.
+
+## 票にかける時の問い
+
+1. A か C か。（B は、上の理由で外してよいか）
+2. C なら、授権の 1 文を本文に置くか、`ADOPTING.md` の寄与の規約のひな型に置くか。Berkus 氏の意見に最も近いのは後者、Chestek 氏に近いのは前者。
+3. C なら、組み合わせの限りが消えることを受け入れるか、2.3 に別の形で残すか。
+4. A なら、委員会の 2019 年の注を知った上で残した、と `CHANGES-FROM-1.7.md` に理由を書くか。
