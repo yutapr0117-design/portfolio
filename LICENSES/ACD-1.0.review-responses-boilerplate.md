@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -99,13 +99,13 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> Section 16.6 draws the line: Sections 16.4 and 16.5 govern *this text as a
-> document*, and Section 10.5 states that nothing in Section 16 is a condition on
-> Your use of the Work. ACD-1.4 §16.4 permits making a modified text and distributing it under a name that does not contain "Autonomous Commons Dedication" and an identifier that does not contain "ACD-" followed by a digit, regardless of case (the Steward's new versions aside). It also addresses translations and identified machine-readable re-encodings. The practical reason for the naming rule is straightforward: if "ACD-1.4" could name a modified text, the identifier would stop
-> carrying information, and Section 16.2 makes the identifier alone sufficient
-> notice. Section 16.4 lets a translation carry the name if it is identified as a
-> translation and states that the English text prevails, and Section 15.4 keeps English
-> authoritative so that a translation cannot change the terms.
+> [Sections 16.6](ACD-1.4.txt#L696-L698) and [10.5](ACD-1.4.txt#L492-L494) separate the licence document from the Work. Anyone may modify the document. To distribute a modified text outside the Steward exception, avoid names containing “Autonomous Commons Dedication” and identifiers containing “ACD-” followed by a digit, regardless of case ([§16.4](ACD-1.4.txt#L669-L681)).
+> The identifier alone can give [notice](ACD-1.4.txt#L648-L653), so it matters which text it identifies. A translation may keep the name and identifier if labelled as a translation and stating that English prevails ([§16.4](ACD-1.4.txt#L681-L684), [§15.4](ACD-1.4.txt#L618-L620)).
+>
+> **Can a word check miss a change?** Take two complete HTML copies, both labelled as re-encodings of ACD-1.4. In [§4.3](ACD-1.4.txt#L234-L240) one says `it is <span>not</span> conditioned on attribution`. In the other, replace only the wrapper with `<del>not</del>`. Both retain every word. HTML gives [span](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element) no meaning of its own but [del](https://html.spec.whatwg.org/multipage/edits.html#the-del-element) marks a removal. Accepting the deletion makes the sentence appear to require attribution, contradicting [§10.2](ACD-1.4.txt#L475-L478).
+>
+> [Section 16.4](ACD-1.4.txt#L684-L689) expressly allows differences in markup. Comparing only the concatenated text nodes would let both copies keep the identifier. Reading “words” as the words the document presents as current would exclude the second copy and better serve the one-text purpose of §16.4. The clause gives no rule for choosing between those tests.
+> For review, keep the [plain-text attachment](https://opensource.org/licenses/review-process) as the reference. Compare the words both before and after accepting marked edits against that text. A comparison can show the deletion separately. No edit mark in a copy adds a condition to the original grant.
 
 **続き —— 審査者は、本文の見え消し（redline）を配れるのか。（2026-12-26 追加・#21623）**
 
