@@ -604,7 +604,7 @@ so that the covenant stands on its own footing, as §2.4 says. If a court takes 
 falls with §4 in exactly the place it is meant to hold (`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.27, from
 portfolio-30). **ACD-1.4 answers it (trial T93):** §5.1 and §5.2(d) now say *"use of the Work
 that this Dedication permits or purports to permit"*, so on its words the covenant no longer depends on
-§4 taking effect (whether a jurisdiction gives effect to it is still for the law, §5.3).
+§4 taking effect (whether a jurisdiction gives effect to it is still for the law, §5.3). For an unpaid agreed delivery charge, compare a demand for the price with an injunction against reproducing the delivered copy until payment. Does the [§5.1 exception](ACD-1.4.txt#L274-L278) reach both remedies? How do §5.2(b) and the absence of termination under §10.4 affect that distinction?
 
 A seventh question is where the covenant stops when the harm is not the use of rights but what was done
 with a tool. Suppose a Dedicator releases a network scanner under ACD-1.4 and someone uses it to break into
