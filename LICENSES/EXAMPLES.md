@@ -190,6 +190,8 @@ ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§2.7](ACD-1.4.txt#L184) · [§13.2](ACD-1
 
 A recipient commissions a port after reading the release notice. The Dedicator later alleges the grant is revocable for lack of consideration. Preserve the notice, the timeline and the recipient’s expenditures. Section 2.5 addresses that specific assertion and makes the effect of estoppel depend on local law. Whether the port was commissioned in reliance on this release is a factual question distinct from the text’s statement of intent.
 
+**Change the order.** The buyer committed to the whole port before first learning of the release, then paid after reading the notice. A later invoice alone says little about what induced the earlier commitment. A new order for a second platform after reading the notice gives a separate decision to examine. Nothing in [§2.3](ACD-1.4.txt#L149-L152) makes knowledge or spending necessary to hold permission. Nor does a weak reliance record erase the Dedicator’s separate promise in §2.5 about challenges based on consideration or formality.
+
 ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§2.5](ACD-1.4.txt#L160).
 
 ### A right can be waived but cannot be surrendered
