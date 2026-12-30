@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_freeze_gates.py
 audience: ai, human (新卒), 監査人
-last-updated: 2026-12-02
+last-updated: 2026-12-31
 canonical-ref: docs/files/.github/scripts/prepare_version_freeze.py.md (本体の doc) / LICENSES/REVISION-PROTOCOL.md (§3.6 の段 6b・6c) / docs/architecture/file-size-budget.md (Check 365)
 ---
 
@@ -17,6 +17,7 @@ canonical-ref: docs/files/.github/scripts/prepare_version_freeze.py.md (本体�
 利用側は今までどおり本体の名を使う: `from prepare_version_freeze import gate_6c`（submission_gate.py）、`freeze.archive_cache_staleness(...)`（_lib_archive_clock_probe.py・checks_license_stated_counts.py）。本体は定義を全部終えた末尾でこの module を import し、薄い包み紙で名を再 export する。この module は本体の `L` / `RULE` / `working_draft` を取る —— 本体が `python3 prepare_version_freeze.py` として直接回っていれば `__main__` を使い（二重の読み込みで循環しないため）、そうでなければ import する。
 
 ## Constraints
+- 草案の拒否を読むときは `ACD-N.M-DRAFT.txt` の版・拒否日・stub を提出時と同じ関数に渡す。草案の節だけで拒否を記録できる。`FROZEN.md` に別の拒否の有効な印があれば、その判断を草案に流用しない。
 - C1〜C7 の対象外（配信するサイトに載らない道具）。
 - 機械強制: Check 489（確定の道具が動く）・Check 108（この doc との対）・Check 52 / 365（行数）・Check 468a〜（門の判定の文は本体の docstring と REVISION-PROTOCOL が持つ）。
 - import の順: 本体 → この module の順でも、この module → 本体の順でも動くこと（12-01 に両方を実測）。本体の冒頭でこの module を import してはならない（循環）。
