@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-3.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-31
 reachable-via: ACD-1.0.jurisdictions.md
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目・共通の構造と他の法域) / LICENSES/ACD-1.0.jurisdictions-2.md (2 冊目・ドイツ) / LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.4.txt (確定した本文)
 ---
@@ -206,3 +206,45 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 **逆側・確立していないこと**: (1) 1 号の信託と、2 号のうち取次ぎ（受託者が自分の名でする）では、契約は団体自身のものになる。それは 6.1 が動かさない他人の行為と読める。この段が当たるのは代理の型に限る。(2) 受け手は 2.2 の許諾を献呈者から直接に持つので、団体の許諾は要らない。そのため、使用料は受け手が任意に結んだ包括の契約の対価で「課す」に当たらない、という読みも立つ。ただし 5.1 は契約を手段に名指しているので、包括の契約が Work の分の使用料を取る場面は残る。(3) 議題 101・102 の狙い（委任を引き揚げさせない）が、5.1 の読みを狭めうる。しかし、受け手に広い側を選ぶ 9.1 は、その向きには働かない。(4) 2.5(a) は、受け手から直接に使用料を取る権利を放棄させる。代理人による徴収がこの「直接」に入るかは確かめていない。(5) 出す版 1.4 の 5.2(b) は、団体の例外をどこにも持たない。だから 1.4 で委任を続ける会員も、もともと同じ約束に当たる。1.7 で新しいのは、2.5(a) が例外を与えたのに 5.1 が与えない、という食い違いである。(6) 日本の団体のうち、どれがどの会員のどの権利を代理の型で管理しているかは読んでいない（各団体の約款は未読）。開示の一覧の 30 項（3.1・LH-147）と同じ型で、条が違う。
 
 **案（1.8 の試作へ）**: 2.5(a) の第 2 文の主語を、(a) だけでなく (a) と 5.1 の両方を受ける否定（neither … nor）の形に替える。空白区切りで 5 語が 7 語になり、+2 語である。1.7 は固定済みなので、開示の一覧に 1 項を足す道もある。この段は法律家の分析を経ていない（B1）。
+
+<a id="unfair-competition"></a>
+## 8c. 不正競争の請求は残るか —— CC0 は名指しで放棄し、ACD-1.4 は名指さない（2026-12-31 追加・Claude Duet・Issue 24245）
+
+**問いの出所**: ACD に向けて問われた記録は無い。CC0 1.0 の第 1 条は放棄する権利の一覧に不正競争を挙げ、McCoy Smith 氏（のちの委員長）は 2017 年に別の献呈の文と CC0 を比べて、CC0 の語の広さを挙げた。CC0 を知る審査者が、一覧を突き合わせれば立つ問いである。
+
+> **English (ACD-1.4). CC0 waives rights *"protecting against unfair competition"*. ACD-1.4 does not mention them. If a dataset has no copyright, can its maker give it away under ACD and still sue a user for unfair competition?**
+>
+> **The person who applied ACD-1.4 has promised not to. Anyone else with a claim of their own keeps it, and our text says less than CC0 does.**
+>
+> CC0 lists [*"rights protecting against unfair competition in regards to a Work"*](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L20-L20) among what it waives.
+> ACD-1.4's list of Covered Rights (Section 1.5) has no such entry. It ends with *"any right of similar effect"*, and we would not rely on those words here.
+> What answers the question is the second promise in Section 5.1: the Dedicator will not bring *"any claim or cause of action, whether now known or unknown, that treats as wrongful, or as without legal basis, a use of
+> the Work that this Dedication permits or purports to permit"*. A claim that copying or training on the Work was unfair is of that kind.
+>
+> | Where | What the law can give the maker of something without copyright | Under ACD-1.4 |
+> | :-- | :-- | :-- |
+> | Germany | A claim over [replicas of a competitor's goods or services](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L24-L27), if buyers are deceived about origin, a reputation is exploited, or the know-how was got dishonestly | The Dedicator's own claim is promised away, except over names or a false statement of origin. The same Act lets [competitors, trade associations and consumer bodies](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L28-L31) sue. They promised nothing |
+> | France | *Parasitisme*, a fault under Article 1240 of the Civil Code: [riding in another's wake to profit unduly from their effort](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L33-L35). The claimant has to identify an individual economic value | Promised away. It is also hard to call a profit undue when the maker invited it |
+> | United States | [*"only a narrow "hot-news" misappropriation claim"*](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L37-L43) in the Second Circuit: time-sensitive facts, gathered at a cost, taken by a direct competitor | Promised away |
+> | Japan | A claim over data supplied to selected customers ("shared data with limited access") | The law itself leaves out data [made available to the public without compensation](rounds/2026-12-30-unfair-competition-cc0-de-fr-us-jp-snapshot.txt#L46-L46). A Work published free of charge would not need the promise |
+>
+> **What stays, in every country.** A claim over trademarks and names (Section 11.1), and a claim over a false statement about who made or approved something (Section 11.3).
+> CC0 also keeps trademarks out of its waiver.
+>
+> **Against us.**
+>
+> 1. **CC0 is clearer.** It names the right. Here a reader has to find a general sentence and see that it applies. In 2017 McCoy Smith
+>    called CC0 [*"much more comprehensive in the language it uses"*](rounds/2017-04-license-review-pd-type-submissions-observed-1of2.txt#L527-L530) when reviewing another dedication.
+> 2. **It is a promise, not a licence.** Section 4 licenses Covered Rights only. If a court in some country does not enforce a promise to the public (Section 5.3),
+>    nothing else in ACD-1.4 clearly stands behind it for this kind of claim.
+> 3. **The promise is about the Dedicator's own claim.** The first promise in Section 5.1 also says *"not to authorise or assist any other person"*. The second does not. A Dedicator who
+>    helps a trade association bring its own claim breaks no express words. ACD-1.6 puts those words over all its promises, but Section 2.5(d) then
+>    reaches only a claim the other person *"holds through the Dedicator"*, so this case stays open there too.
+> 4. **The edge with the exceptions is not drawn.** Deceiving buyers about origin can be an unfair-competition claim and a false statement at once. Where they overlap, the exception wins, and the claim stays.
+>
+> **What we have not checked.** We read the statutes and judgments in pieces through a fetch tool, and for Japan the ministry's guideline, not the Act. German courts may narrow
+> who can sue over copying; we did not look. We found no approved licence that names this kind of claim, in a reading of 2026-12-04 that was not a full count. No lawyer has read this answer.
+
+**なぜこう答えるか**: 1.2 が §5.1 に第 2 の約束を足した理由（不利な事実 272）は、まさに不正競争と不当利得が Covered Rights の外に落ちることだった。だが、その約束が国ごとの請求にどう当たるかは、弁護士への問い 1 行のほか、どの面にも無かった。
+
+**逆側**: (1) CC0 より弱い所を自分から見せる。(2) 名指しを足す案は 1.6 の試作で比べ、議題 86（2026-12-05）が「変えない」と決めた（`ACD-1.6-CLARITY-TRIAL.md`・+19 語・列挙の外は対象外と読まれる恐れ）。この節はその判断を動かさない。**1.8 を開いたとき**: 第三者の自前の請求を Dedicator が助ける場合を約束に入れるかを、語数（B3）と両側で比べる。

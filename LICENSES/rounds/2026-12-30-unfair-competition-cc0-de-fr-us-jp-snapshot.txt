@@ -1,0 +1,48 @@
+Source: https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+        https://www.gesetze-im-internet.de/englisch_uwg/englisch_uwg.html
+        https://www.dalloz-actualite.fr/document/com-26-juin-2024-fs-br-n-23-13535
+        https://law.resource.org/pub/us/case/reporter/F3/105/105.F3d.841.96-9123.96-7983.96-7975.822.824.html
+        https://www.meti.go.jp/english/policy/economy/chizai/chiteki/pdf/guidelines_on_shared_data_with_limited_access.pdf
+Law: CC0 1.0; Germany UWG; France Cass. com. 26 June 2024 no. 23-13.535; NBA v. Motorola, 105 F.3d 841; Japan METI Guidelines on Shared Data with Limited Access
+Articles: CC0 1.0 Universal Sections 1 and 4(a), Germany, Act against Unfair Competition (UWG) section 4 no. 3 and section 8(3), France, Cour de cassation, chambre commerciale, 26 June 2024, no. 23-13.535, points 5 and 6, United States, National Basketball Ass'n v. Motorola, Inc., 105 F.3d 841 (2d Cir. 1997), Japan, METI Guidelines on Shared Data with Limited Access, II.6 and III.1 (5 sections below; 25 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-30 19:27:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: f596749fbfec9984469a7a2490aa01f187829c1dfa2d62af5c6785f3d39738ab (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.5, 5.1, 5.3, 11.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== CC0 1.0 Universal Sections 1 and 4(a) (the list of rights waived; what is left out) =====
+"moral rights retained by the original author(s) and/or performer(s);"
+"publicity and privacy rights pertaining to a person's image or likeness depicted in a Work;"
+"rights protecting against unfair competition in regards to a Work, subject to the limitations in paragraph 4(a), below;"
+"rights protecting the extraction, dissemination, use and reuse of data in a Work;"
+"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected by this document."
+===== Germany, Act against Unfair Competition (UWG) section 4 no. 3 and section 8(3) (copies of a competitor's goods; who may sue) =====
+"offers goods or services which are replicas of goods or services of a competitor if said person"
+"causes avoidable deception of the purchaser regarding their commercial origin;"
+"unreasonably exploits or impairs the assessment of the replicated goods or services; or"
+"dishonestly obtained the knowledge or documents needed for the replicas;"
+"The claims under subsection (1) vest in"
+"any competitor which supplies or demands goods or services not only to an insignificant extent and not only occasionally;"
+"those associations with legal personality which exist for the promotion of commercial or independent professional interests."
+"those qualified consumer associations which are included in the list."
+===== France, Cour de cassation, chambre commerciale, 26 June 2024, no. 23-13.535, points 5 and 6 (parasitism) =====
+"Le parasitisme économique est une forme de déloyauté, constitutive d'une faute au sens de l'article 1240 du code civil"
+"à se placer dans le sillage d'un autre afin de tirer indûment profit de ses efforts, de son savoir-faire"
+"d'identifier la valeur économique individualisée qu'il invoque"
+===== United States, National Basketball Ass'n v. Motorola, Inc., 105 F.3d 841 (2d Cir. 1997) (what is left of "hot news") =====
+"Our conclusion, therefore, is that only a narrow "hot-news" misappropriation claim survives preemption"
+"for actions concerning material within the realm of copyright."
+"(i) a plaintiff generates or gathers information at a cost; (ii) the information is time-sensitive;"
+"(iii) a defendant's use of the information constitutes free riding on the plaintiff's efforts;"
+"(iv) the defendant is in direct competition with a product or service offered by the plaintiffs;"
+"and (v) the ability of other parties to free-ride on the efforts of the plaintiff or others would so reduce"
+"the incentive to produce the product or service that its existence or quality would be substantially threatened."
+===== Japan, METI Guidelines on Shared Data with Limited Access, II.6 and III.1 (Unfair Competition Prevention Act Article 19(1)(viii)(b)) =====
+"Data legally provided free of charge to a wide range of users without specification or limitation"
+"The same shared data with limited access as information that has been made available to the public without compensation is not subjected to filing for injunctions, damages or other compensation, or other disposition (Article 19-1-8b of the Act)."
+(Note) This is the ministry's guideline in English, not the Act. The Act itself could not be opened on 2026-12-30.
+(Note) The tool answered most of these pages from a stored copy: CC0 and the German Act 2026-12-30; for the others it gave no date.
