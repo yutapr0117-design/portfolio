@@ -1,0 +1,17 @@
+{
+  "file": "ACD-1.0.review-responses-boilerplate.md",
+  "old_text": "In ACD-1.4 the Steward appears only\n> in Sections 16.4 and 16.5, which Section 16.6 says \"bind no one in respect of the Work\",",
+  "prior_17": "In ACD-1.7 the Steward appears only\n> in Sections 10.5 and 10.6, which Section 10.7 says \"impose nothing upon You in respect of the Work\",",
+  "proposal_18": "Section 1.1 confines the Dedication to Sections 1–10. Sections 10.5(c) and 10.6 identify who may publish a new version under the protected name. Section 10.7 confines that role to the document. No provision there lets a later FAQ add terms to an existing grant. Even the Dedicator’s own requests create no condition under §4.4,",
+  "evidence": {
+    "10.6": "the role's last assignee",
+    "10.5": "a new version that the Steward publishes",
+    "10.7": "impose nothing upon You in respect of the Work",
+    "4.4": "constitute no condition",
+    "1.1": "this document's Sections 1 to 10"
+  },
+  "review": "新規基準 8",
+  "reason": "管理者の解説を後から義務を補う手段と読むと、ライセンスの完結性に疑義が生じる。適用版の文言に戻って答えられるかが重要になる。",
+  "case": "管理者がFAQで新たな表示を求めた一方、受領者には以前の版の通知しか届かない。新しい版の公表と既存の許諾の変更を別に調べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
