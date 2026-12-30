@@ -357,9 +357,13 @@ which rights are covered, not the terms. A contributor's statement under §2.6 i
 - Chestek's sentence can be read more widely than the space in that text: any licence can be handed over with
   a line written beside it. Read that way MIT fails too, and we know of nobody who has said so; but that
   is our inference, not something the Committee has written.
-- A right the author entrusted to a collecting society before applying the Dedication is outside it, and
-  a recipient may be asked to pay the society (#341). The Dedication asks for no royalty, which is what OSD 1
-  speaks of, but the recipient's position differs from one Work to another, and ACD-1.4 does not say so.
+- **Who holds the right administered by a collecting society?** A mandate to collect and an
+  assignment of the right can both produce the same invoice (#341). If the author retained
+  the right, [§1.5](ACD-1.4.txt#L91-L100) bring it within scope, though a prior
+  commitment may affect what the author can deliver. If the society alone holds it, the
+  author's act cannot dispose of it ([§2.7](ACD-1.4.txt#L184-L188)). Check the instrument,
+  the territory and the period before treating the demand as a royalty required by the
+  licence. [§4.1](ACD-1.4.txt#L222-L224) requires none. The risk of an outside charge remains.
 
 **The 1.7 draft settles the first point in words**: Section 10.2 says that *"a notice that adds terms to
 this Dedication, or expresses anything Section 4.4 describes, puts nothing under other terms"*, so the
