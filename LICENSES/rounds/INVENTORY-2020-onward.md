@@ -746,6 +746,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-26 | ドイツ民法典 | **観測（BGB 308 条 5 号の全文・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-26-de-bgb-308-nr5-full-snapshot.txt` |
 | 2026-12-26 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2015-10-14・条件の無い 0BSD を 8 対 0 で承認し、害を評価する見直しをすると注を付けた・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-26-osi-board-minutes-2015-10-14-snapshot.txt` |
 | 2026-12-26 | opensource.org（AI の定義の FAQ・2026-10-17 の掘削の byte の写し） | **観測（パラメータについての 2 問・「明示を求める」の文・本文の欄だけ・モデルを通していない）** | `2026-12-26-osi-ai-faq-parameters-explicit-assertion-snapshot.txt` |
+| 2026-12-30 | 公式の FAQ・法令 | 観測（プログラムの出力と権利 —— GPL の FAQ の出力の項・GCC の例外の理由・米国特許法 271 条 (g)・日本の特許法 2 条 3 項と 4 項・Bayer 対 Housey の法律事務所の要約・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt` |
 | 2026-12-26 | opensource.org（講演のまとめの頁・2026-10-17 の掘削の byte の写し） | **観測（学習データのための新しいライセンス・講演者の見方で OSI の見解ではない・モデルを通していない）** | `2026-12-26-osi-webinar-licensing-initiatives-training-data-snapshot.txt` |
 | 2026-12-27 | 米国法典 | 観測（35 U.S.C. §209(f) の計画の要件と §202(c)(7)(B) の発明者への分配・Cornell LII・WebFetch の短い逐語の片と要約の注で、全文の写しではない） | `2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt` |
 | 2026-12-27 | OSI の blog と法案の要約 2 つ | 観測（審議中の法案 H.R. 11301・TRACE Act: OSI の反対の記事の短い逐語の片と、要約 2 つの注。法案の本文は読めていない） | `2026-12-27-us-hr-11301-trace-act-osi-blog-registration-snapshot.txt` |
