@@ -116,6 +116,14 @@ automated system reading the Work can determine what this Dedication does not co
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
 the text name one, or is naming none the right choice because the formats change?
 
+**Deduplication can erase the distinction.** Give records A and B identical payloads
+and distinct source IDs. The Dedicator's manifest marks B alone as excluded. After a
+content-based merge, inspect whether the single stored object still points back to both
+IDs and whether an export of B alone retrieves B's exclusion. Try the reverse input order.
+If the export changes with insertion order, the loader lost provenance. The collision of
+labels says nothing by itself about who holds rights in the shared bytes. This is a test
+of the proposed format, not a new record-keeping duty for recipients (§10.2).
+
 ---
 
 ## How to answer
