@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.review-responses-boilerplate.md",
+  "old_text": "§14.1 names gross negligence and wilful misconduct, but only *\"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED\"*, so it can be read as not making that clear.",
+  "prior_17": "§8.2(a) leaves *\"fraud, wilful misconduct, or gross negligence\"* outside the limit without any condition, which answers that wording point.",
+  "proposal_18": "Section 8.2(a) separates death or personal injury caused by negligence from fraud, wilful misconduct and gross negligence. The injury limb does not require gross negligence. Ordinary negligence causing data loss alone needs a separate check under §8.2(b)–(c). An exception leaves liability to be established on its own grounds.",
+  "evidence": {
+    "8.2": "death or personal injury resulting from negligence",
+    "8.1": "WITHOUT WARRANTY"
+  },
+  "review": "新規基準 4",
+  "reason": "旧案は重過失等を抜き出すため、死亡又は人身傷害も重過失を要するかのように見える。§8.2(a)の二つの経路を別に読む。",
+  "case": "人身傷害とデータ消失で、同じ通常過失を仮定する。例外から外れることを直ちに免責や賠償責任の成立と同一視しない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
