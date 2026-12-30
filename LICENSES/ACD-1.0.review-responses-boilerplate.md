@@ -313,8 +313,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > For example, the Dedicator's later silence is not, under this sentence, a
 > basis for narrowing a permission already granted. The sentence does not
-> create a grant over rights that the Dedicator did not hold or give away
-> (Sections 2.7 and 11). Nor does it by itself establish that a successor is
+> itself create rights in a third party's material. If the Dedicator later acquires copyright in an already identified part of the Work, check the future-rights language of §§1.5 and 2.7 and its legal effect. The possible change comes from acquisition, independently of silence.
+> Section 2.2 also cannot by itself establish that a successor is
 > bound: Section 2.8 states the intended succession rule and its legal limit.
 > The scope of each grant, the binding of a particular successor, and any
 > mandatory rule of law still need their own analysis.
