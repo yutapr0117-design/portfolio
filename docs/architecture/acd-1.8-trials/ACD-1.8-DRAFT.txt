@@ -232,10 +232,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        consents, at any time, even after the Dedicator's death, to every act or
        omission, by You or by anyone who receives Covered Material from anyone,
        that would otherwise infringe them, whether foreseen or not. Examples
-       include omitting authors' names, modifying, translating, training models
-       and combining with other material. This waiver, this consent and Section
-       2.5(c)'s covenant reach the Dedicator's other material, or any part of
-       it, only as contained in the Work.
+       include omitting authors' or performers' names, modifying, translating,
+       training models and combining with other material. This waiver, this
+       consent and Section 2.5(c)'s covenant reach the Dedicator's other
+       material, or any part of it, only as contained in the Work.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
        authorisation, withdrawal, disclaimer, limitation, and covenant in this
@@ -267,9 +267,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
   4.1  This Dedication imposes no condition, obligation, or restriction upon You
        in respect of Covered Material, other than in Your capacity as a
        Dedicator or, even if You are not one, so far as Section 7.2 binds You,
-       or as Section 8 states. No permission given here terminates or narrows,
-       under this Dedication, for any reason, including litigation by You
-       against anyone.
+       or as Section 8 states. No permission given here terminates, narrows or
+       is suspended, under this Dedication, for any reason, including litigation
+       by You against anyone.
 
   4.2  In particular, You need not know of or accept this Dedication, give
        attribution, reproduce notices, state changes, disclose source, license
@@ -341,7 +341,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             Contribution, other than one restricting, or imposing an obligation
             in respect of, use of the Work or of any Result.
 
-  5.5  Sections 2.5(d), 5.1, and 5.2 do not reach:
+  5.5  Sections 2.5(d), 4.3, 5.1, and 5.2 do not reach:
 
        (a)  the Dedicator's rights in material, other than the Work, that the
             Dedicator makes or makes available, including a Result; or
@@ -360,9 +360,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        claim that Section 2.5(b) or 2.5(d) reaches. The Dedicator covenants not
        to assert rights in that material against extracting or re-utilising what
        is the Work. The Dedicator waives any power under a law on circumvention
-       to forbid the circumvention of a measure it applies to that material, to
-       the extent the circumvention is done in order to exercise, as to what is
-       the Work, a permission this Dedication gives.
+       to forbid circumventing a measure it applies to that material, to the
+       extent done to exercise, as to what is the Work, a permission this
+       Dedication gives.
 
 6. LIMITS
 
@@ -573,17 +573,17 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        right the person held when it was submitted, and Sections 7.2 and 7.5
        then apply as from its submission. A Dedicator who includes with the
        Work, or causes to be included with it, material as to which a person
-       stated otherwise, or that Section 1.11 excludes, or that was submitted
-       for inclusion but is not a Contribution will identify that material and,
-       where it is excluded only as to some persons, those persons, and whether
-       any of them is not identified, in a form that accompanies the Work, so
-       that a person or an automated system can determine what this Dedication
-       does not cover. That undertaking binds that Dedicator, does not require
-       the Dedicator to make public an identity that those persons have not made
-       public, and imposes nothing upon anyone else. The Dedicator may identify
-       those persons by the name, pseudonym, or other identifier under which
-       they submitted the material. Section 10.4 obliges no one to submit or
-       accept anything.
+       stated otherwise, or that Section 1.11 or a narrower notice excludes, or
+       that was submitted for inclusion but is not a Contribution will identify
+       that material and, where it is excluded only as to some persons, those
+       persons, and whether any of them is not identified, in a form that
+       accompanies the Work, so that a person or an automated system can
+       determine what this Dedication does not cover. That undertaking binds
+       that Dedicator, does not require the Dedicator to make public an identity
+       that those persons have not made public, and imposes nothing upon anyone
+       else. The Dedicator may identify those persons by the name, pseudonym, or
+       other identifier under which they submitted the material. Section 10.4
+       obliges no one to submit or accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
        modify this text. Modified texts may be distributed under any name and
@@ -600,8 +600,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             unchanged; and
 
        (c)  a new version that the Steward publishes under a version number and
-            identifier that no earlier text published by the Steward or a former
-            Steward, other than a draft identified as such, has borne.
+            identifier neither of which any earlier version of this text
+            published by the Steward or a former Steward, other than a draft
+            identified as such, has borne.
 
   10.6 "The Steward" means the first publisher of this text under its name and
        identifier or, after assignment, the role's last assignee from the role's
