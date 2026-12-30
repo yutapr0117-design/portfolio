@@ -68,3 +68,25 @@ D の字（C への読み手の直しを当てた形）:
 ## 限り
 
 反例は形ごとに 1 体で、同じ形を 2 体に読ませていない。開示の英文は、別の読み手 1 体が条の字に当て、誤りは無し・言いすぎ 2 つと落とし 3 つ（取り消せないこと・相続人・2.5(d) の中身など）を直した。直した後の字は、もう一度は当てていない。zlib の本文とは照らしていない。5.2 の書き換えの許しは #21898 が見つけた点で、そちらの票の問い 2 と一緒に決めるのがよい。
+
+## 追加の検討案　元の表示を残したまま隣に虚偽の推薦文を添えると例外が広がるか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §6.3 を対象とする未採決案。受け取った表示を残すことが安全でも、その隣で別に書き加えた推奨まで保護する意図かを切り分けたい。
+
+**置換前**
+
+> Omitting attribution alone, or retaining a notice that accompanied or was contained in the Work, is no false statement or representation here.
+
+**置換案**（空白区切りで 22 語から 34 語、差は +12 語）
+
+> Omitting attribution alone or retaining a notice that accompanied or was contained in the Work does not by itself amount to a false representation. This does not protect a separate false claim of endorsement.
+
+改変版が原作者の表示をそのまま残し、その下に事実に反して「原作者がこの改変を推奨」と別に書く。後者を保持の一部とはしない。
+
+元の表示を残しただけの改変版や、出典を記さない版には、新たに注意書きや氏名の表示を求めない。
+
+**採用した場合の不利益**　別の表示か一体の表示かで争いが残り得る。受領者に元の通知を取り除く誘因を作らないか比べる。
+
+§2.5(c)・(d) と §2.6 の例外の範囲を扱う。著作者名の偽称一般を例外に加える案とは分ける。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
