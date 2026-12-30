@@ -25,6 +25,29 @@
 | 39（献呈者自身の役務とよそで得た写し） | 5.5(b) *"other than as to any copy of the Work"*・5.6 *"… what may be done with any copy of the Work"* | 212 | よそで得た写しにも役務の規約は及ばない、と 5.5(b) と 5.6 の両方を指して書く。*who* で入会を選ぶ（国籍・分野）のは配布者の選択として残り、役務が唯一の入手先なら実際上の差別と批判されうる（推測）。issue #21875・CX18 L039 の指し先 |
 | 41（寄与者が告げられないこと） | 1.11 *"(for an automated system, its operator)"* | 213 | 自動の系では、運用者がその場所で表示を見ていなければ Contribution にならない、と書く。**逆側を同じ項に**: このリポジトリへの PR は全部 AI が送っているので、運用者が表示を見ていない PR の特許許諾は生じない（B2 の事実） |
 
+### §3 の 7 への追案　公表済みの二つの名を、登録で初めて結び付けるとき
+
+議題 209・211 の後の [7.6 と 8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L443-L476) を読む。以下は未採決の案。作成者 OpenAI Codex（ChatGPT、AI生成）。
+
+献呈者は仮名 P で作品を出し、別の場で実名 N も自ら公表した。2.2 の許諾を受けた人が費用を持ち、登録に必要な書類への署名を求める。署名すれば「P は N である」と公簿に載り、他の方法はないと仮定する。変えるのは、**本人がその対応を既に公表したか**だけ。
+
+| 本人による対応の公表 | 7.6 の *"an identity"* を名ごとに読む | 仮名の人が誰かも含めて読む |
+| --- | --- | --- |
+| あり | 署名義務がある | 署名義務がある |
+| なし | どちらの名も公表済みなので署名義務がある | 初めて二つの名を結ぶ署名は断れる |
+
+10.1 の仮名は適用通知の例で、10.4 の識別は除外した人の表示。6.2・6.4 は氏名やプライバシーに関する許しを与えず、2.5(d) は請求を控える約束で、いずれも本人が何に署名するかを決めない。7.4 の受益者の定めと 9.1 の *"the reading giving You more"* は献呈者に署名義務がある読みを支えるが、後者は *"As to Covered Material"* と始まり、二つの名の対応まで作品についての問題と見るかが残る。9.1 は 8 に及ばない。署名を断ることが違反なら 8.2(c) の免責が及ばず、違反でなければこの拒否について同項を持ち出す前提がない。賠償が認められるかは別の問題。
+
+**対応の公表も断れるようにする案**（7.6 末文、議題 209 後の字に限る）
+
+前 *"The Dedicator need not thereby make public an identity the Dedicator has not made public."* → 後 *"The Dedicator need not thereby make public an identity the Dedicator has not made public. Unless the Dedicator has made it public that two names identify the Dedicator, the Dedicator need not make that fact public by signing."*
+
+採れば表の右列になる。非公開の本人確認だけで済む書類にはこの追加文を使えない。反面、公表を避けられない公簿では、依頼者が登録できず、後の取得者に許諾を主張しにくくなるおそれがある。採らず開示にとどめるなら、次の二文を §3 の 7 に足す。本人は対応を伏せたまま署名を断れると当てにできない。
+
+> Publishing a name and a pseudonym separately may leave it unclear whether Section 7.6 requires a signature that publicly connects them. If refusing to sign breaches that covenant, Section 8.2 does not limit liability for that breach.
+
+[OSI の新規基準 3](https://opensource.org/licenses/review-process) で問題にするのは署名義務が変わる点。どちらの読みでも 2.4 の許諾を得るのに登録は要らず、[OSD 7](https://opensource.org/osd) の追加許諾とは区別する。[米国著作権局の説明](https://www.copyright.gov/recordation/) は記録された文書の公開を、[Circular 32 の 2 頁](https://www.copyright.gov/circs/circ32.pdf#page=2) は仮名作品の著作権登録で実名を出す際の注意を示す。両手続は別で、米国でこの署名や両名の併記が必須との根拠には使わない。
+
 ## B. 1.8 で立てる項（受け手が失う物・選んだ線の費用）
 
 1. **議題 191**（割れではない・LH なし）: 一般の受け手は失わない。兼ねる立場の人（実演者である献呈者の遺族など 7.2(c) の人、7.2 が縛る譲受人・独占的被許諾者・担保権者・管財人）は、「著作者だけを名指す」読みと、行使だけできる請求項を献呈者の他の素材について主張・許諾・助力できる読みを失う。献呈者に重い: 適用前の契約が行使を義務づけても、2.5(b) 末文の例外は所有者への助力だけを救う。
