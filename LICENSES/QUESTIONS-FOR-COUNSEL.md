@@ -436,7 +436,7 @@ bind them to the fullest extent the law permits. Does an existing identification
 the original Dedicator’s failure to perform it, pass to any of those persons? Distinguish that question
 from a successor’s own act of including the material, and from merely receiving or redistributing a
 copy. Section 5.3’s list of intended-beneficiary covenants does not itself decide who succeeds to the
-§2.6 undertaking; we have not verified the effect of succession law.
+§2.6 undertaking; we have not verified the effect of succession law. A Dedicator supplies the exclusion list with every copy it sends. An independent mirror later removes that list. Does [§2.6](ACD-1.4.txt#L168-L182) require the Dedicator to restore it downstream despite §§10.2 and 13.3? Would instructions from the Dedicator to strip the list change the answer? Set aside duties under the excluded material’s own terms.
 
 A third question is about form. Lawrence Rosen wrote in 2005, of a licence that took an assignment of
 copyright from contributors, *"Nobody should rely on an unsigned copyright assignment, especially one
