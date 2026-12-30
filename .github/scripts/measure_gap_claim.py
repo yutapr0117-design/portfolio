@@ -130,6 +130,12 @@ def _direction(sentence: str, family: str, dirs: list[tuple[str, str]]) -> str:
     if len(labels) != 1:
         return "other"
     label = labels.pop()
+    # Backup and failover descriptions use the same word without discussing grants.
+    if family == "fallback" and not re.search(
+        r"\b(?:grants?|licen[cs]es?|permissions?|covenants?|waivers?|dedications?|sections? \d+)\b",
+        sentence, re.I
+    ):
+        return "other"
     if label.startswith("ACD's direction") and (
         not re.search(_ASSERTED[family], sentence, re.I)
         or re.search(_OPPOSED[family], sentence, re.I)
@@ -195,6 +201,8 @@ _DIRECTION_CONTROLS = [
     ("Reliance is not the purpose of this licence.", "rely / reliance", "other"),
     ("The purpose of this licence is to prohibit reliance.", "rely / reliance", "other"),
     ("No fee is due when this grant is a fallback for another.", "fallback", "other"),
+    ("The backup system is not a fallback for this service.", "fallback", "other"),
+    ("The permission is not a fallback for another.", "fallback", "ACD's direction"),
     ("The grant is not only a fallback for another.", "fallback", "other"),
     ("This grant is not a fallback for another.", "fallback", "ACD's direction"),
     ("Each grant has its own terms, none is a fallback for another.", "fallback", "ACD's direction"),
