@@ -369,7 +369,13 @@ def sibling_overlap(cb: dict[str, str], ca: dict[str, str], k: int = 4) -> list[
 
     T82 (2026-11-16) は §14.1 に「法が除外を許さない責任 … は第 14 節の何物も制限しない」を足し、同じ節の §14.2 の「法が除外または
     制限を許さない責任は、法の許す限り制限する」と同じ対象に逆を言った。機械の網はどれも緑で、人の読みで見つけた。同じ限定の句
-    (applicable law does not permit …) を同じ節の 2 つの条が持つときに出す。機能語だけの連なりは除く。"""
+    (applicable law does not permit …) を同じ節の 2 つの条が持つときに出す。機能語だけの連なりは除く。
+
+    >>> other = "Applicable. Law may limit claims. " + "An unrelated sentence. " * 6 + "Applicable law, may limit claims."
+    >>> rows = sibling_overlap({"8.2": other}, {"8.1": "Applicable law may limit claims.", "8.2": other})
+    >>> "Applicable law, may limit" in rows[0][3]
+    True
+    """
     out = []
     for c, a in ca.items():
         if cb.get(c) == a or "." not in c:
@@ -382,8 +388,21 @@ def sibling_overlap(cb: dict[str, str], ca: dict[str, str], k: int = 4) -> list[
             for g in sorted(new & _grams(other, k)):
                 if sum(w not in _FUNCTION_WORDS and len(w) >= 3 and w not in ("the", "and", "any", "for") for w in g.split()) < 2:
                     continue
-                i = " ".join(other.split()).lower().find(g.split()[0])
-                out.append((c, s, g, " ".join(other.split())[max(0, i - 30):i + 90]))
+                # 先頭語が前にも現れる場合も、同じ語列がある箇所から原文を切り出す。
+                flat = " ".join(other.split())
+                offset = 0
+                for seg in re.split(r"(?<=[.;:!?])\s+", flat):
+                    tokens = [(word, m.start(), m.end()) for m in re.finditer(r"\S+", seg)
+                              for word in _toks(m.group())]
+                    needle = g.split()
+                    hit = next((j for j in range(len(tokens) - k + 1)
+                                if [w for w, _, _ in tokens[j:j + k]] == needle), None)
+                    if hit is not None:
+                        start = offset + tokens[hit][1]
+                        end = offset + tokens[hit + k - 1][2]
+                        out.append((c, s, g, flat[max(0, start - 30):max(start + 90, end)]))
+                        break
+                    offset += len(seg) + 1
     # 同じ (条, 他の条) の組は最初の 3 句まで (長い句は 4 語の連なりが重なって並ぶ)
     seen, res = {}, []
     for x in out:
