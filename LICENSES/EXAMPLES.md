@@ -467,6 +467,8 @@ An editor selects three generated illustrations for a book and writes the captio
 
 A manufacturer dedicates a firmware image that includes a separable calibration table. A repairer copies only that table into a diagnostic tool. In both texts, §2.1 extends the dedication to every separable part of the Work. Compare the extracted bytes with the identified release. If the repairer instead obtained a different table from a separately supplied service, the firmware notice and §2.1 alone do not establish its coverage.
 
+**Check the form of the extracted table.** Under the [Boost Software License](https://opensource.org/license/BSL-1.0), a copy solely in qualifying machine-executable object form can escape the notice requirement. Suppose the distributor also sends a separate, protected plain-text copy of the licensed table for calibration. That file cannot borrow the executable’s exception just by travelling beside it. Under [ACD-1.4 §10.2](ACD-1.4.txt#L475-L478), the notice result for the covered table does not turn on how it was compiled. For an object-only shipment, this particular advantage may disappear.
+
 [ACD-1.0 §2.1](ACD-1.0.txt#L109) · [ACD-1.4 §2.1](ACD-1.4.txt#L140).
 
 ### An archive exports one public-domain status for every country
