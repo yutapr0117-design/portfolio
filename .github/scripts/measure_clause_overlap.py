@@ -578,6 +578,27 @@ def compare(before: Path, after: Path, n: int) -> None:
                 print(f"- {cat}: " + " / ".join(diffs))
 
 
+def identity_problem(text: str, lic: str, identifier: str) -> str:
+    r"""編集用の表紙があれば比較の両端を必須にする。末尾の用例で代用しない。
+
+    >>> sid = "Short identifier: ACD-9.9\n"
+    >>> hdr = "ACD-9.9 -- TRIAL\n" + "-" * 80 + "\n"
+    >>> fmt = r"(ACD)-(\d+\.\d+)"
+    >>> [bool(identity_problem(hdr + s, s, fmt)) for s in (sid, "", sid + sid, sid + "Short identifier: ?\n")]
+    [False, True, True, True]
+    >>> bool(identity_problem("unknown\n" + hdr, sid, fmt)), bool(identity_problem(sid, sid, fmt))
+    (True, False)
+    """
+    if not re.search(r"^-{80}$", text, re.M):
+        return ""
+    if not re.match(identifier + r" -- ", text):
+        return "冒頭の版を読めない"
+    rows = re.findall(r"^[ \t]*Short identifier:.*$", lic, re.M)
+    if len(rows) != 1 or not re.fullmatch(r"Short identifier: " + identifier + r"[ \t]*", rows[0]):
+        return "本文の Short identifier が一意の有効な宣言でない"
+    return ""
+
+
 def guard(path: Path) -> int:
     """468u の目印 (効果を運ぶ句) が該当条に在るか、468r の「いまの状態」の語が条に無いかを、草案や試作ファイルに
     当てて出す。一覧は Check と同じ 1 か所 (_lib_draft_markers.py) から読む (468r は 2026-11-12 に足した)。"""
@@ -649,6 +670,10 @@ def guard(path: Path) -> int:
     _uses = {(mm.group(1), mm.group(2)) for mm in re.finditer(r'(?:LicenseRef-|")' + _id + r'\b', lic)}
     _want = (_head.group(1), _head.group(2)) if _head else None
     idbad = [x for x in [*_sid, *sorted(_uses)] if x != _want] if _want else []
+    problem = identity_problem(_txt, lic, _id)
+    if problem:
+        print(f"#   ⚠ 識別子: {problem}")
+        return 1
     print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
     if idbad:
         print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
