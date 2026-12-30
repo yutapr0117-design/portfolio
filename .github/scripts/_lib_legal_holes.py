@@ -554,7 +554,8 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     本文を動かさず errata で開示する (状態は「残る」) ので、HIGH・MEDIUM の数は問わない。開いている行が残れば開示が終わっていない。"""
     _n, _closed, _left, open_ = ledger_counts(text)
     done = [r for r in round_table(text) if r["confirmed"]]
-    why = []
+    # ledger_counts は集計できない行を除く。提出判定ではその存在を失わない。
+    why = [f"{r['LH']}: {r['_bad']}" for r in rows(text) if "_bad" in r]
     if open_:
         why.append(f"開いている行 {open_}")
     found = DISCLOSURE_READING.findall(text)
