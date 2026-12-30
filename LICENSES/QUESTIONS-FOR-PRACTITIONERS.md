@@ -116,6 +116,8 @@ automated system reading the Work can determine what this Dedication does not co
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
 the text name one, or is naming none the right choice because the formats change?
 
+**An omitted field in an incremental release.** Start with one excluded record. In update A the producer sends only changed fields and omits the exclusion field. In update B the producer explicitly clears it. Does the loader distinguish inherited state, an asserted change and an unknown baseline? Even an explicit clear is evidence about the producer’s assertion. Ask what authority or new grant supports it under [§2.7](ACD-1.4.txt#L184-L188). Describe the result without assuming that [§2.6](ACD-1.4.txt#L168-L182) specifies an update protocol.
+
 ---
 
 ## How to answer
