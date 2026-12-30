@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -69,6 +69,7 @@ Filename links open the referenced document; the section, question and register 
 | §11 says no trademark right, but §16 makes the name carry meaning — which is it? | **Both, and §10.5 / §16.6 are the join.** §16's conditions bind the licence text, not the Work. [`clause-reference.md`](ACD-1.4.clause-reference-2.md) — the six clauses that disclaim being conditions form one mesh |
 | If the name of the software is a trademark, can the Dedicator use it to stop ordinary use, such as running the command? (raised on `license-discuss`, 2021-02-07, about a changed Apache-2.0) | **ACD-1.4 forbids no lawful use of a trademark (§§10.1, 11.1), but its promises leave trademark claims out (§§5.1, 5.2(b)), so the answer to a bad claim is trademark law.** §11.2 names nominative reference and not functional use. [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md), the last part of Section 11 |
 | Does §11.3 (no false attribution) discriminate? | No — it states a limit of reach, and says so in terms: *"it is not a condition upon You"*. Keeping an inherited notice is not such a representation, and §10.2 lets a recipient omit attribution. [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md), the row for 11.3 |
+| The project's logo is a picture in the repository. Must a distributor take it out first, as Debian did with Firefox? | **Not because of ACD-1.4.** The copyright in the picture is licensed (§§4.1, 4.2); the trademark is not (§11.1), and trademark claims stay outside the promises (§5.1). An unchanged copy is a matter of trademark law; for a changed copy, replace the logo. A logo file marked as under other terms is not licensed (§16.2). [`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md), the first question under Section 11 |
 | Export control and sanctions: OSD 5's annotation allows a warning and forbids a restriction. What does the text do, and may a Dedicator block some downloads? | **It has neither a restriction nor a warning, and export law still applies to You.** As we read §5.2(b), refusing to serve a country imposes no obligation on anyone and is not a breach; a page that makes You promise something first is the kind of click-through it names, with no exception for what a law requires. Two approved licences do put export compliance on the recipient. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on export control and sanctions |
 
 ## The text itself
