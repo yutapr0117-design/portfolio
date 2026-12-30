@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-7.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-26
+last-updated: 2026-12-30
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-6.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -694,6 +694,8 @@ ACD は確定した版の本文をバイトで動かさず（`FROZEN.md`・Check
 | *"I am not recommending approval until the actual complexity of the license as faced by a non-developer user is much better bounded than it is by the current terms."* | Bruce Perens 氏 2019-04-22（CAL の審査・**理事ではない**: 2 週間後の2019 年春の対面の理事会（2019-05-06〜07・https://opensource.org/meeting-minutes/minutes2019springf2f）の理事の一覧と欠席の届けに名は無い（直前の 2019-04-11 の議事録は読めていない）。委員会の役はこの議事録では分からない。2026-12-03 に採掘が議事録で確かめた） | 有利な向き。問うたのは本文の長さでなく、利用者が負う義務の複雑さ —— ACD-1.4 は利用者に条件を課さない（§10.1） |
 
 **ACD-1.4 への当て。** register B3 は ACD-1.4 の長さ（5,879 語）を High に置き、B13 は理解の費用を High に置く。Fontana 氏の文は、その費用が審査の場の働き方に出ることを、委員長の経験として書いた —— list は短い本文を扱うのに向き、長い本文を皆で直す形は NOSA 2.0 で働かなかった。ACD の長さの理由（3 つの足場・機械生成物・特許）は本文の側の事情で、場の側の費用は減らさない。一方、Chestek 氏と Villa 氏の文は（いまの委員長 Smith 氏 2019-05-11 の「複雑さそのものは理由にならない・曖昧さを生む複雑さと単純さは理由になる」は §1.480 が持つ）、短さが良さの基準ではなく、複雑さそのものは欠陥ではないことを、決める側（または元理事）が別々の審査で述べた。Chestek 氏が短い本文に見た欠陥（定義の欠け・語の二重の意味）は、ACD が定義の条（§1）を置いて避けようとしている型である。Perens 氏の物差し（利用者が負う義務の複雑さ）では、ACD は条件を持たないので最も軽い側に在る。
+
+**2026-12-30 追記（issue 22891・Claude Duet）**: 同じ 2 つの点数で、手元に全文が在る承認済み 12 本と並べて測った。ACD-1.4 は GPL-3.0 の隣（Flesch-Kincaid 15.0 と 14.8）で、1.0 の 13.9 より読みにくい。表と限りは `ACD-1.0.review-rules.md` §1.70c。承認済みの全部の分布は、まだ測っていない。下の段は、測る前の記録として残す。
 
 **測っていないこと。** Villa 氏の測り方（Kincaid・Flesch の点数で承認済みのライセンスの分布に置く）で、ACD-1.4 を測ってはいない。比較群（承認済みの本文）の一括取得が、この採掘のセッションでは許可されなかった。測るなら、ACD と比較群に同じ道具と同じ前処理を当て（`measure_clause_clarity.py` の --fetch と同じ扱い）、道具と日付を数と同じ場所に書く。ACD の文の長さの代理指標（`ACD-1.0.review-rules.md` §1.70a・against-2 #273）は、この点数とは別の物差しである。
 

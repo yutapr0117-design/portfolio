@@ -37,6 +37,12 @@
     python3 .github/scripts/measure_clause_clarity.py                # 手元のキャッシュで測る
     python3 .github/scripts/measure_clause_clarity.py --fetch        # 比較対象を SPDX から取得
     python3 .github/scripts/measure_clause_clarity.py --diff         # 作業中の草案と直前の確定版の差だけ (外部 fetch なし)
+    python3 .github/scripts/measure_clause_clarity.py --grade FILE… # 可読性の点数。凍結した ACD の全版と、渡した本文
+
+**--grade (2026-12-30・issue 22891)**: Luis Villa 氏が CAL の審査 (2019-05-10) で使った 2 つの点数を出す。
+Flesch-Kincaid = 0.39×(語/文) + 11.8×(音節/語) − 15.59 (低いほど易しい)、Flesch = 206.835 − 1.015×(語/文) − 84.6×(音節/語)
+(高いほど易しい)。文は `. ! ?` で切る (上の表は `; :` でも切るので、文の長さの値は一致しない)。語は英字で始まる並び、
+音節は母音の並びの数からの推定で、英語の辞書は引かない。推定の仕方で値は 1〜2 動くので、同じ道具で測った本文どうしだけを比べる。
 
 **--diff (2026-11-23・5e の依頼)**: 次版の方針「各変更は語数と 45 語超の割合の差を申告する」(1.5 の (B)) のために、
 作業中の草案と直前の確定版の本文 (条項部分) を同じ定義で測り、語数・文数・45 語超の割合の差と、45 語超の文のうち
@@ -96,6 +102,44 @@ def body(text, start="1. DEFINITIONS", end="END OF TERMS"):
     if len(starts) != 1 or len(ends) != 1 or starts[0].start() >= ends[0].start():
         raise ValueError("ACD の条項の開始・終了行を一意に確定できない")
     return text[starts[0].start():ends[0].start()]
+
+
+GRADE_SPLIT = re.compile(r'(?<=[.!?])\s+(?=[A-Z"(]|\d+\.\d|\d+\. )')
+GRADE_WORD = re.compile(r"[A-Za-z][A-Za-z'’-]*")
+
+
+def syllables(word):
+    """母音の並びの数から音節を推定する (辞書は引かない)。"""
+    word = re.sub(r"[^a-z]", "", word.lower())
+    if len(word) <= 3:
+        return 1
+    word = re.sub(r"(?:[^laeiouy]es|ed|[^laeiouy]e)$", "", word)
+    return max(1, len(re.findall(r"[aeiouy]{1,2}", re.sub(r"^y", "", word))))
+
+
+def grade(name, text):
+    """(名, 語, 文, 語/文, 音節/語, Flesch-Kincaid, Flesch)。"""
+    paras = [re.sub(r"\s+", " ", p).strip() for p in re.split(r"\n{2,}", text.replace("\r", ""))]
+    found = [GRADE_WORD.findall(s) for p in paras if p for s in GRADE_SPLIT.split(p)]
+    found = [words for words in found if len(words) > 2]
+    if not found:
+        raise ValueError(f"{name}: 測定できる文が無い")
+    words = [w for sentence in found for w in sentence]
+    per_sentence, per_word = len(words) / len(found), sum(map(syllables, words)) / len(words)
+    return (name, len(words), len(found), round(per_sentence, 1), round(per_word, 2),
+            round(0.39 * per_sentence + 11.8 * per_word - 15.59, 1),
+            round(206.835 - 1.015 * per_sentence - 84.6 * per_word, 1))
+
+
+def grades(here, files):
+    """凍結した ACD の全版と、渡した本文を、Flesch-Kincaid の低い順に並べる。"""
+    _draft, _previous, fixed = versions(here)
+    rows = [grade(f"ACD-{v}", body(pathlib.Path(here, "LICENSES", f"ACD-{v}.txt").read_text(encoding="utf-8")))
+            for v in fixed]
+    rows += [grade(pathlib.Path(f).name, pathlib.Path(f).read_text(encoding="utf-8", errors="replace")) for f in files]
+    print(f"{'text':22}{'words':>7}{'sents':>7}{'w/sent':>8}{'syl/w':>7}{'F-K':>7}{'Flesch':>8}")
+    for r in sorted(rows, key=lambda r: r[5]):
+        print(f"{r[0]:22}{r[1]:>7}{r[2]:>7}{r[3]:>8}{r[4]:>7}{r[5]:>7}{r[6]:>8}")
 
 
 def versions(here):
@@ -253,7 +297,14 @@ def run():
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
     ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
     ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
+    ap.add_argument("--grade", nargs="*", metavar="FILE",
+                    help="可読性の点数 (Flesch-Kincaid / Flesch) を凍結した ACD の全版と FILE に出す (外部 fetch なし)")
     args = ap.parse_args()
+    if args.grade is not None:
+        if args.fetch or args.diff or args.self_test or args.self_test_source:
+            ap.error("--grade cannot be combined with another mode")
+        grades(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), args.grade)
+        return 0
     if args.self_test_source:
         if args.fetch or args.diff:
             ap.error("--self-test-source cannot be combined with --fetch or --diff")
