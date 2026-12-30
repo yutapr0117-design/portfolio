@@ -470,7 +470,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > ACD's covenant is not imposed on an ordinary recipient merely because it redistributes
 > the Work. Section 4.5 permits that recipient to choose distribution terms; §5.2 also
 > separately authorises specified circumvention of measures applied by or on behalf of
-> the Dedicator. Compare these actors and measures before treating either licence as a
+> the Dedicator. If one host locks two copies, ask on whose behalf it applied each lock. The copy locked for the Dedicator can meet that part of §5.2. A lock applied for the host alone fails that test even on the same server. The authorisation remains limited to the stated uses and to what law permits. Neither the host's identity nor the presence of a lock establishes a
 > prohibition on applying DRM.
 
 **なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。そのうえで、DRM を掛ける行為、回避を禁じる法的な力の放棄、インストールに必要な情報を渡す義務は別の問いである。GPLv3 §3 を一般的な DRM 禁止の例にすると、同条の回避に関する手当てと、ACD の Dedicator による約束との比較を誤る。ACD でも、単なる受領者・自分の素材を献呈する配布者・権利の承継人を分けて読む。
