@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-09-09
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -44,3 +44,10 @@ Check 460 face (k) が `#N` / `E<n>` の解決性を、Check 459 が索引の網
 
 - **審査者**: ここは「あなたと同じ立場の人が過去に何と言ったか」の記録である
 - **後任 AI**: 主題が増えたら**条文の主題**と**提出の作法**で割る（disposition は予算表に記載）
+
+
+## Speaker-capacity boundary (2026-12-30)
+
+この公開ページは要約であり、全文の正本は `LICENSES/ACD-1.0.reviewer-positions.md` です。引用ごとに発言時点の役割と capacity（`BOARD-DECISION`、`ROLE-AT-EVENT`、`PERSONAL-CAPACITY`、`SUBMITTER-CLAIM`、`ROLE-UNKNOWN`）を記録します。後日の役職を過去へ遡及せず、個人発言や提出者の主張を OSI の規則・委員会勧告・理事会決定へ昇格させません。役割の不一致は両方を残して未解決とします。これは venue の source class とは別の speaker-role 軸です。
+
+作成: OpenAI Codex (ChatGPT) · AI-generated
