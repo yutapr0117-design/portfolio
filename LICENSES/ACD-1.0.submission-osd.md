@@ -63,6 +63,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
   A prominent link to a free download of the complete source, including the grammar, meets that test.
+  Check the release too. Suppose release R includes a fix to the grammar and the advertised download now serves a branch that reverted it. Can a recipient still retrieve the editable grammar used for R? A public release archive with the fix can supply that missing input. The later branch alone cannot. This test does not require identical bytes from two builds.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
