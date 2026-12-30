@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -354,6 +354,28 @@ patent licences, know where they stop.** In 1.0 to 1.4 a contributor is a Dedica
 once the contribution is merged into it can be read to fall outside the contributor's licence (errata
 [E95](ACD-1.0.errata-2.md)). Apache-2.0 names that case and ACD-1.4 does not; ACD-1.4's Section 15.1 takes the wider reading, and no
 lawyer has checked which reading a court would take. ACD-1.5, which this repository applied from 2026-12-04 to 2026-12-25, changes all three: passing on or recording another person's notice with the material it applies to applies nothing unless done to apply it (Section 10.2); material submitted to a repository or forum that puts such submissions under other terms is not a Contribution (Section 1.11); and the patent licence reaches the combination of a Contribution with the material it was submitted for inclusion in (Section 2.3(a)), without saying whether that material is taken as it stood at submission or as it grows later (errata E99). That last change means that a contributor, and under Section 10.4 each person on whose authority the contribution is submitted, gives more; at the gate of 2026-12-04 a reader found that ACD-1.5's list of changes does not say so (errata E98 to E105). ACD-1.4, the version to be submitted, keeps the text described above. **If you apply ACD-1.6 and collect contributions, put the notice where contributors see it.** Under ACD-1.6, material submitted to your project is a Contribution only where the place of submission offers the Work with a notice that states that submitted material is dedicated under the Dedication, including its patent licence (Section 1.11, trial T196, decided 2026-12-05). The example notice in Section 10.1 of ACD-1.6 ends with such a sentence (*"Material submitted for inclusion in this work is dedicated under ACD-1.6, including its patent licence."*, added 2026-12-05), so a notice copied from the example is enough where contributors see it. Otherwise put that sentence in CONTRIBUTING, the pull-request template, or the list's guidance on the day you apply the new version, so that it is shown, where the material is submitted, to the person submitting it before it is submitted; a file that person is not shown, or an automatic reply sent afterwards, does not count, so check each route, e-mail included. Without a notice so shown, submissions are not Contributions under the Dedication, and carry whatever terms the contributor states or, if none, whatever the law gives. ACD-1.4 and ACD-1.5 ask only for a notice of the Dedication.
+
+**If you work for a company: will its lawyers let you use this?** *(added 2026-12-31, issue 24122)* **Expect a person to have to look at it, before OSI approval and quite possibly after.** Companies work
+from lists, ACD is on none of those we read, and none of them says that OSI approval alone is enough. Read on 2026-12-30 ([copy](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt)):
+
+| Who | What the published rule says | ACD-1.4 today |
+|---|---|---|
+| Google | An unlisted licence needs approval, and that approval is required [*"for each usage"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L22). It lists 0BSD, CC0 and the Unlicense as "unencumbered", to be applied [*"with caution"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L26) | Unlisted: ask, every time |
+| GitLab | Licences rated [*"Gold , Silver , and Bronze"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L33) by the Blue Oak Council need no approval; one [*"not included on the Blue Oak Council list"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L35) needs legal review | Not rated: ask |
+| Apache Software Foundation | A licence [*"must meet the Open Source Definition"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L51) and add no significant restrictions beyond Apache-2.0. Public-domain works are accepted, including by [*"a suitable dedication"*](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L55) | Arguable, and nobody there has looked |
+
+**The kind of licence is not the obstacle.** The Blue Oak list puts 0BSD, CC0, the Unlicense and MIT-0 [in Bronze](rounds/2026-12-30-company-third-party-licence-policies-snapshot.txt#L43-L46), so a company that uses it accepts giving everything away. The obstacle is that the text is new and nobody has read it. Rob Landley, who wrote
+0BSD, said on OSI's list in 2021 that similar licences did not get approval [*"from the same corporate legal departments"*](rounds/2021-04-license-discuss-0bsd-naming-strategy-observed.txt#L38-L39) as 0BSD, and that the familiar name was chosen for that reason. ACD has an unfamiliar name and 5,879 words.
+
+**What to bring to the reviewer depends on what you want to do.**
+
+- **Use the work inside the company, or ship it in a product.** This is the easy case. No attribution, no source, no notice to keep (Section 10.2), no acceptance (Section 2.3), and Your own product terms are Yours to choose (Section 4.5). The risks to
+  name are that nobody promises the author owned everything in it (Sections 2.7, 13.2) and that no lawyer has read the text.
+- **Send a patch.** This is harder. A contributor becomes a Dedicator as to the patch unless they say otherwise when they send it (Section 2.6), and the patent licence covers claims the Dedicator owns now or later (Section 8.1). If the company is the
+  one contributing, that means the company's patents. Ask before the first patch, not after.
+- **Release your own work under it.** This is the hardest. Nothing can be taken back (Section 2.2), and Section 8.4 follows the work into models trained on it. A company with patents should expect its lawyers to refuse, and for most releases they would be right: see "When something else is better" above.
+
+If the answer is no, that is a normal answer. An author who wants to help such users can also offer the work under a licence already on those lists.
 
 There is nothing to register, and you do not need to tell us.
 

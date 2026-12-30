@@ -1,0 +1,55 @@
+Source: https://opensource.google/docs/thirdparty/licenses/
+        https://handbook.gitlab.com/handbook/legal/product/
+        https://blueoakcouncil.org/company-policy
+        https://blueoakcouncil.org/list
+        https://apache.org/legal/resolved
+Law: Published rules of three organisations and one licence list on which licences may be used (Google, GitLab, Apache Software Foundation, Blue Oak Council). Not a statute
+Articles: Google, "Third-party licenses", https://opensource.google/docs/thirdparty/licenses/, GitLab, "Product and Intellectual Property", https://handbook.gitlab.com/handbook/legal/product/, Blue Oak Council, "Example Open Source Policy", https://blueoakcouncil.org/company-policy, Blue Oak Council, "License List", https://blueoakcouncil.org/list, Apache Software Foundation, "ASF 3rd Party License Policy", https://apache.org/legal/resolved (5 sections below; 23 lines of verbatim passages, 11 note lines)
+Retrieved: 2026-12-30 15:29:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 21acc8f51b3c1f0213d7d96b068063ea7fd9e7ad75dad80c03ea0a628130c864 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.5, 8.1, 8.4, 10.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Google, "Third-party licenses", https://opensource.google/docs/thirdparty/licenses/ =====
+(Note) Fetched 2026-12-30. Google's public documentation of its own rules for third-party code. The tool returned long sentences in pieces, kept here one to a line.
+(Note) Under the heading for licences not listed:
+"If a license is not listed above in this section, then it requires approval from emailremoved@"
+(Note) "emailremoved@" stands in the text that the tool returned.
+"This approval is required *for each usage* of the license at Google"
+"you cannot assume that just because an unlisted license was approved for one usage"
+(Note) Under the heading "unencumbered", where the tool lists 0BSD, CC0, qmail Terms of Distribution and the Unlicense:
+"The `unencumbered` licenses include those often referred to as "Public Domain" or "free for any use.""
+"Apply this label with caution."
+"You must email emailremoved@ and ask for a special review before you check in public domain code."
+(Note) About Watcom-1.0:
+"This provision goes too far in restricting the exercise of Google's patent rights and is therefore prohibited at Google."
+(Note) Asked about OSI approval, the tool said that the page does not mention it as a criterion.
+===== GitLab, "Product and Intellectual Property", https://handbook.gitlab.com/handbook/legal/product/ =====
+(Note) The tool's stored copy is dated 2026-12-21 13:38 UTC; read 2026-12-30.
+"licenses rated Gold , Silver , and Bronze"
+"all licenses on the Exceptions list are pre-approved for use."
+"or licensed under a license not included on the Blue Oak Council list"
+"requires review by the Legal & Corporate Affairs team."
+===== Blue Oak Council, "Example Open Source Policy", https://blueoakcouncil.org/company-policy =====
+(Note) Fetched 2026-12-30. An example for other companies to adapt, not one company's policy.
+"This sample company open source policy shows how to use the council's license list."
+"You must get Legal approval for any license not on the Roadmap."
+===== Blue Oak Council, "License List", https://blueoakcouncil.org/list =====
+(Note) Fetched 2026-12-30, twice. The page calls itself Version 16. Asked for every name in order, the tool returned 121 names under Bronze and 72 under Lead.
+"BSD Zero Clause License"
+"Creative Commons Zero v1.0 Universal"
+"MIT No Attribution"
+"The Unlicense"
+(Note) The four names above stand under Bronze in both fetches. The next stands under Lead.
+"Do What The F*ck You Want To Public License"
+===== Apache Software Foundation, "ASF 3rd Party License Policy", https://apache.org/legal/resolved =====
+(Note) The tool's stored copy is dated 2026-12-30 06:17 UTC; read 2026-12-30.
+"The license must meet the Open Source Definition."
+"The license, as applied in practice, must not impose significant restrictions"
+"beyond those imposed by the Apache License 2.0."
+"You can include works in the public domain (or covered by a license treated similarly) within Apache products."
+"a suitable dedication (to the public domain) by the authors"
