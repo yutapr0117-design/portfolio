@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -445,6 +445,57 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A company practices a patent claim in the dedicated tool and in an unrelated device. Does coverage of the first use clear the second? Section 8.3 ties coverage to the acts described by §§8.1 and 8.4. Identify the product, feature and act for each use. A claim number shared by the two examples cannot substitute for that analysis. [§8.3](ACD-1.4.txt#L407-L409)
 
 **適用例（ACD-1.4）**　ACD を適用したツールと無関係な装置の双方で同じ特許請求項を実施しても、ツールについての許諾だけで装置の実施まで許諾されたとは判断できない。§8.3 に従い、それぞれの製品のどの機能について、どの行為が §8.1 または §8.4 に該当するかを確認する。
+
+<a id="interfaces"></a>**A32 の続き — ACD は、API に許しが要ると言っているのか。互換の実装を一から書く人は、ACD に頼る必要があるのか。**（2026-12-31 追加・Claude Duet・Issue 24243）
+
+**問いの出所**: ACD に向けて問われた記録は無い。2019 年の Cryptographic Autonomy License（CAL）の審査で、委員会が最初の推薦に残した論点である。
+
+> **English (ACD-1.4):**
+>
+> **No. ACD-1.4 never says that an interface is protected, and it asks nothing of a person who implements one. For
+> copyright this is settled by the text. For patents, a program written from scratch may fall outside the licence, and we say so.**
+>
+> In June 2019 the License Review Committee recommended against the first CAL. It gave other reasons, and listed this one as open:
+> [*"We are consequently uncomfortable endorsing an application of copyright law to APIs in any form without further discussion."*](rounds/2019-04-license-review-cal-approval-observed-18of61.txt#L636-L638)
+> The worry was copyleft reaching code [*"written from scratch"*](rounds/2019-04-license-review-cal-approval-observed-18of61.txt#L625-L625). ACD-1.4 has no copyleft to
+> extend (Section 4.3). The words "API" and "interface" do not appear in its terms. Section 9.2 makes no representation that any right
+> subsists in any part of the Work, and where none does, the Dedication *"adds nothing to Your existing freedom as to that right and takes nothing away"*.
+> If some country does protect an interface, that right is a Covered Right (Section 1.5) and is licensed with the rest. Richard Fontana
+> thought it [*"legitimate"*](rounds/2019-04-license-review-cal-approval-observed-7of61.txt#L73-L76) in that review for a licence to recognise the possibility on *"highly permissive"* terms.
+>
+> | How You made the compatible program | Copyright | The Dedicator's patents |
+> | :-- | :-- | :-- |
+> | Copied names and declarations out of the Work | Licensed, with no condition (Sections 4.1 to 4.3) | Licensed where what infringes is subject matter contained in the Work (Section 8.1) |
+> | Wrote it from the documentation, or by watching the program run, and copied no code | Nothing is needed where the law protects no interface. Where it does, licensed as above | **Open.** Section 8.1 covers *"the Work or anything derived from it"*, and this program may be neither |
+> | Had a model that was trained on the Work, or was given it, write the program | As above | Licensed as we read it. Section 8.4 reaches a model's *"output"*, and a feature the Work *"teaches or embodies"* counts as resulting from it |
+> | Learned the interface only from a service the Dedicator runs, and never had a copy | As above | **Open**, as in the second row. The terms of that service are also outside Section 5, so a term against building a competing product could bind You |
+>
+> **What the law says about interfaces differs, which is why the text takes no side.**
+>
+> | Where | Position |
+> | :-- | :-- |
+> | United States | Not decided. The Supreme Court assumed protection [*"purely for argument's sake"*](rounds/2026-12-30-interface-copyright-us-eu-jp-snapshot.txt#L18-L18) and found Google's reuse of the Java declarations fair |
+> | European Union | The ideas under a program's interfaces are [*"not protected by copyright under this Directive"*](rounds/2026-12-30-interface-copyright-us-eu-jp-snapshot.txt#L25-L26). In 2012 the Court of Justice said the same of [functionality and of a programming language](rounds/2026-12-30-interface-copyright-us-eu-jp-snapshot.txt#L31-L32) |
+> | Japan | Protection of a program does not reach the [programming language, the rules for using it, or the algorithm](rounds/2026-12-30-interface-copyright-us-eu-jp-snapshot.txt#L36-L39) (Copyright Act, Article 10(3)). Whether "rules" covers every interface is not something we checked |
+>
+> **Against us.**
+>
+> 1. **The patent gap in the second row is real.** "Derived" is not defined (errata [E41](ACD-1.0.errata.md); the
+>    [ACD-1.7 list of limits](ACD-1.7.known-limits.md), item 15). It is odd that a machine's rewrite is covered more clearly than a person's.
+> 2. **Section 4.2 lists *"study, inspect, analyse, reverse engineer"*.** A reader may take the list as a sign that these acts need permission. In the EU a
+>    lawful user may [observe, study or test](rounds/2026-12-30-interface-copyright-us-eu-jp-snapshot.txt#L27-L29) a program without asking. The list gives examples and claims nothing, but it does not say so.
+> 3. **Bruce Perens's objection was broader.** They said that applying copyright to APIs [*"would be a disaster for"*](rounds/2019-04-license-review-cal-approval-observed-20of61.txt#L284-L285)
+>    open source, and [the next day](rounds/2019-06-license-discuss-api-copyright-claiming-rights-observed.txt) that licences written for uncertain rights give courts examples to follow. ACD-1.4 names models, weights and outputs,
+>    where rights are also uncertain. It gives them up instead of using them, and that is our only answer.
+> 4. **This would probably not have decided the matter.** CAL was approved in February 2020 with that reach still in it; the committee
+>    [*"did not view any of the criticisms as barriers"*](rounds/2019-04-license-review-cal-approval-observed-52of61.txt#L460-L461).
+>
+> **What to do.** To be safe on patents, start from a copy of the Work, or ask the Dedicator. We read the sources in
+> pieces through a fetch tool, and the EU case only in the Court's press release. No lawyer has read this answer.
+
+**なぜこう答えるか**: 記録（`ACD-1.0.review-readings.md` §1.200）は CAL の会話を読んだだけで、審査者に返す答えはどの面にも無かった。委員会の推薦文の当の段落も引いていなかった。ACD は copyleft でないので懸念の本体は当たらないが、特許の側に隙が残ることを先に述べる。
+
+**逆側**: 互換の実装を書く人に「特許は開いている」と自分から言うことになる。承認済みの本文が同じ場面をどう扱うかは、ここでは当てていない。**1.8 を開いたとき**: §8.1 に当たる条を「Work が教える特徴を実施する物」まで広げるかは、議題 105 が「変えない」と決めた問いで、広げれば特許を持つ採用者の費用（B7）が増える。
 
 ### A33. ACD のファイルのタグを残したまま手を入れた。自分の改変分まで ACD になるのか
 

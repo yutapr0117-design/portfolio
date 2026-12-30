@@ -1,0 +1,40 @@
+Source: https://supreme.justia.com/cases/federal/us/593/18-956
+        https://homepages.ucl.ac.uk/~ucqnmve/laws/sd.html
+        https://curia.europa.eu/jcms/upload/docs/application/pdf/2012-05/cp120053en.pdf
+        https://www.cric.or.jp/db/domestic/doc/Copyright_Act_Effective_20260521.pdf
+Law: Google v. Oracle, 593 U.S. 1 (2021); Directive 2009/24/EC; CJEU Press Release 53/12 (C-406/10); Copyright Act of Japan
+Articles: Google LLC v. Oracle America, Inc., 593 U.S. 1 (2021), Directive 2009/24/EC Article 1(2) and Article 5(3), Court of Justice of the European Union, Press Release No 53/12, Case C-406/10 SAS Institute v World Programming, Copyright Act of Japan Article 10(3) (4 sections below; 19 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-30 19:25:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 0502b4e82b4e22db24027592f589471cc62c33962e4114b983d2a99ebbf77d8b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.1, 4.2, 8.1, 9.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Google LLC v. Oracle America, Inc., 593 U.S. 1 (2021) (copyright in an interface assumed, not decided; the holding) =====
+"In reviewing that decision, we assume, for argument's sake, that the material was copyrightable."
+"We shall assume, but purely for argument's sake, that the entire Sun Java API falls within the definition of"
+"Given the rapidly changing technological, economic, and business-related circumstances, we believe we should not answer"
+"more than is necessary to resolve the parties' dispute."
+"We reach the conclusion that in this case, where Google reimplemented a user interface, taking only what was needed"
+"to allow users to put their accrued talents to work in a new and transformative program,"
+"Google's copying of the Sun Java API was a fair use of that material as a matter of law."
+===== Directive 2009/24/EC Article 1(2) and Article 5(3) (ideas under an interface; observing a program) =====
+"Ideas and principles which underlie any element of a computer program, including those which underlie its interfaces,"
+"not protected by copyright under this Directive."
+"The person having a right to use a copy of a computer program shall be entitled,"
+"without the authorisation of the rightholder, to observe, study or test the functioning of the program"
+"in order to determine the ideas and principles which underlie any element of the program"
+===== Court of Justice of the European Union, Press Release No 53/12, Case C-406/10 SAS Institute v World Programming (2 May 2012) =====
+"neither the functionality of a computer program nor the programming language"
+"Accordingly, they do not enjoy copyright protection."
+"making it possible to monopolise ideas, to the detriment of technological progress and industrial development."
+(Note) This is the Court's press release, not the judgment. The judgment itself could not be opened on 2026-12-30.
+===== Copyright Act of Japan Article 10(3) (programming languages, rules and algorithms) =====
+「第一項第九号に掲げる著作物に対するこの法律による保護は、その著作物を作成するために用いるプログラム言語、規約及び解法に及ばない。」
+「一 プログラム言語 プログラムを表現する手段としての文字その他の記号及びその体系をいう。」
+「二 規約 特定のプログラムにおける前号のプログラム言語の用法についての特別の約束をいう。」
+「三 解法 プログラムにおける電子計算機に対する指令の組合せの方法をいう。」
+(Note) The tool answered some of these pages from a stored copy: Justia 2026-10-22, the Court's press release 2026-10-29, the Japanese Act 2026-12-30.
