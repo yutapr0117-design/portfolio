@@ -199,6 +199,23 @@ ACD が許諾していない素材については、その権利・別の許諾�
 述べていないなら誰が適用したのかを見る。ACD はそれを保証しない —— **保証しないことを
 §2.7 と §13.2 で正面から書いている**のであって、書き忘れているのではない。
 
+**配偶者・共有財産の同意（法域別の限界）。** ACD-1.4 の通知だけでは、配偶者が共有財産上の権利を持つか、その権利を一人の Dedicator が処分できるかは決まらない。適用者が他の権利者の権利を持たない場合、§2.7 はその権利に影響を及ぼさず、§13.2 は権利の帰属・有効性を保証しない。したがって、配偶者の同意がない場合に、受領者が通知だけを根拠に「全権利が確定した」と扱ってはいけない。
+
+**English answer (ACD-1.4).** A spouse's non-consent is not answered by the notice. The Dedication reaches only rights the Dedicator holds; it cannot prove that a community-property co-owner consented or enlarge the Dedicator's authority under local law. A spouse may have a property or authority objection, but the notice alone does not establish that every recipient's permission is automatically cancelled. The result depends on the rights involved, the marital-property rules, the recipient's knowledge and reliance, and the remedy available in the forum.
+
+| Jurisdiction | Primary rule relevant to the hypothetical | What ACD can and cannot say |
+|---|---|---|
+| California | California Family Code §1100(b) requires the other spouse's written consent for a gift of community personal property. *In re Marriage of Worth*, 195 Cal.App.3d 768 (1987), treated copyrights acquired during marriage as community property and the spouses as co-owners of undivided interests. | This creates a concrete authority objection where the copyright is community property. It does not, without a further legal analysis, prove automatic cancellation of every downstream permission or decide the remedy for this Dedication. |
+| Japan | Copyright Act (Act No. 48 of 1970) art. 65(1) requires the other co-owners' consent to transfer or pledge a share of a joint copyright, and art. 65(2) requires unanimous agreement to exercise it. | If the spouse is a co-owner, a unilateral application cannot be assumed to bind the spouse's share. Whether marital property makes the spouse a co-owner, and what remedy follows, are separate questions. |
+| France | Intellectual Property Code art. L121-9 keeps disclosure, exploitation conditions and integrity as the author spouse's own rights and says they are not acquired by the community. Civil Code art. 1422 bars either spouse from making an inter vivos gratuitous disposition of community property alone. | Moral rights and economic/community-property questions must be separated. The sources do not justify a blanket statement that a spouse can revoke every ACD permission, nor that the notice cures the missing consent. |
+| Texas | Family Code §§3.102(b)–(c) distinguish sole-management property from property subject to joint management; §3.104 protects certain third parties who rely without notice on apparent authority. | A spouse's objection may depend on the management category, notice and the transaction. ACD does not determine those facts or promise that a recipient is protected. |
+
+**Why permission may still remain for some recipients.** (1) ACD-1.4 operates severally for each Dedicator and is limited to that Dedicator's own rights; one person's failure to dedicate cannot enlarge another person's rights, but it need not erase a valid grant made by an authorized right-holder. (2) A spouse's claim about ownership, authority or the validity of a gift is distinct from the permission already granted by a person who had authority. Whether that claim defeats, limits or leaves a recipient's permission in place is a matter for the applicable law and facts, not a conclusion supplied by ACD. These are reasons not to assume automatic total cancellation, not a guarantee that permission survives.
+
+**Practical check.** Before relying on an ACD notice for jointly created or marital property, identify each right-holder and the relevant acquisition period; obtain written consent or documented authority from the co-owner(s); record which material and rights each person covers; and obtain local legal advice when the spouse disputes the gift or the recipient is on notice of the dispute. MIT, Apache-2.0 and other permissive licences likewise cannot grant rights their licensor does not hold; a different licence may change notice or conditions, but it does not solve the ownership question by itself.
+
+**Limit.** This is a source-based comparison, not a legal opinion. The four jurisdictions illustrate different rules; they do not exhaust matrimonial-property regimes, copyright co-ownership rules, creditor remedies, or third-party reliance doctrines. The cited sources and the retrieval date are recorded in `rounds/2026-12-30-spouse-community-property-sources.md`.
+
 **法域による差がある（結論は書かない）。** 日本の[著作権法 65 条](https://laws.e-gov.go.jp/law/345AC0000000048) 2 項は、
 共有著作権の行使に共有者全員の合意を求める。他方、4 項が準用する 64 条 3 項は代表して行使する者を
 定めることを認める。全員の合意と、全員が各自の通知で適用することは同じ要件ではない
