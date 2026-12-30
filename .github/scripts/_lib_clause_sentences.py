@@ -143,17 +143,40 @@ def universal_scope(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, s
     §5.3 が縛る約束 (§5.1・§5.2・§8.6) も「他の条」に入り、「この条と独立に働く」と読めた (50 の反例・ab54c5a5 で
     "other than those covenants" へ直した)。全称は同じ条が限定している条も呑むので、同じ条が名指す条を並べて人が読む。
     返り値: [(条, 全称の句, 同じ条が名指す条, 除外の句が同じ文に在るか, 文の抜粋)]
+
+    >>> once = {"5.3": "Every provision applies."}
+    >>> twice = {"5.3": "Every provision applies. Every provision binds the recipient."}
+    >>> [v[1] for v in universal_scope(once, twice)]
+    ['Every provision']
+    >>> universal_scope(once, {"5.3": "Every provision still applies."})
+    []
+    >>> universal_scope(twice, once)
+    []
     """
+    from collections import Counter
+    from _lib_sentence_occurrences import sentence_alignment
     out = []
-    for k, s in changed_sentences(cb, ca):
-        before_hits = {m.group(0).lower() for m in _UNIVERSAL.finditer(" ".join(cb.get(k, "").split()))}
-        for m in _UNIVERSAL.finditer(s):
-            if m.group(0).lower() in before_hits:
+    for k, text in ca.items():
+        if cb.get(k) == text:
+            continue
+        old, new, pairs = sentence_alignment(cb.get(k, ""), text, _SENT)
+        paired_old = set(pairs.values())
+        # 対応する不変文が既に使った全称を、別の新設文の相殺に回さない。
+        unused = Counter(m.group(0).lower() for i, sent in enumerate(old) if i not in paired_old
+                         for m in _UNIVERSAL.finditer(sent))
+        for j, s in enumerate(new):
+            if j in pairs:
                 continue
-            named = sorted({x for g in _SECTIONS.findall(" ".join(ca[k].split()))
-                            for x in re.findall(r"\d+(?:\.\d+)?", g)} - {k},
-                           key=lambda c: tuple(int(x) for x in c.split(".")))
-            out.append((k, m.group(0), named, bool(_EXCEPT.search(s)), s[max(0, m.start() - 40):m.end() + 60]))
+            for m in _UNIVERSAL.finditer(s):
+                key = m.group(0).lower()
+                if unused[key]:
+                    unused[key] -= 1
+                    continue
+                # 追加出現の位置を残す。
+                named = sorted({x for g in _SECTIONS.findall(" ".join(ca[k].split()))
+                                for x in re.findall(r"\d+(?:\.\d+)?", g)} - {k},
+                               key=lambda c: tuple(int(x) for x in c.split(".")))
+                out.append((k, m.group(0), named, bool(_EXCEPT.search(s)), s[max(0, m.start() - 40):m.end() + 60]))
     return out
 
 
