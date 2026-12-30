@@ -68,13 +68,21 @@ def compose(first: Path, second: Path) -> tuple[list[tuple[str, list[str], str]]
     >>> _ = (d / "bc3.tsv").write_text("2.1\t3.1\n2.1(a)\t3.1(a) 3.9\n2.2\t3.2\n2.3\t3.4\n", encoding="utf-8")
     >>> compose(d / "ab.tsv", d / "bc3.tsv")[0][0][1]
     ['3.1', '3.9', '3.2']
+    >>> _ = (d / "parts.tsv").write_text("2.1 前段\t3.1\tgrant\n2.1 後段\t3.2\tlimit\n2.2\t3.3\n2.3\t3.4\n", encoding="utf-8")
+    >>> "前段: grant・後段: limit" in compose(d / "ab.tsv", d / "parts.tsv")[0][0][2]
+    True
     >>> _ = (d / "bc2.tsv").write_text("2.1\t3.1\n", encoding="utf-8")
     >>> compose(d / "ab.tsv", d / "bc2.tsv")[1]
     ['B の §2.2(a) が B → C の表の左に無い', 'B の §2.3 が B → C の表の左に無い']
     """
     read_clause_map(first)                       # 全行の検証 (読めない行・重複・空の表は ValueError)
     bc = read_clause_map(second)
-    bc_notes = {label.split(" ", 1)[0]: note for label, _, note in _rows(second)}
+    bc_notes: dict[str, str] = {}
+    for source, _, reason in _rows(second):
+        key, _, part = source.partition(" ")
+        if reason:
+            entry = f"{part}: {reason}" if part else reason
+            bc_notes[key] = "・".join(filter(None, (bc_notes.get(key), entry)))
     rows, stop = [], []
     for label, targets, note in _rows(first):
         out, parts = [], []
