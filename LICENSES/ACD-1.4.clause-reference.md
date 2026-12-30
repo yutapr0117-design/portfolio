@@ -348,6 +348,49 @@ point to, because it asks the recipient for nothing. In the court records that w
 
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Nelson 氏の文は [`ACD-1.0.review-readings-5.md`](ACD-1.0.review-readings-5.md) の §1.400 で読み、逐条リファレンスの §5.3 の行へ反映すると書いたまま、審査者が読む英語の答えが無かった。**逆側**: 「約束しか無い」4 行は、我々が本文から拾った数で、法律家は確かめていない。§5.1 の第 2 文と §5.2(d) を黙っていれば気づかれにくいが、並べると弱い所が目に入る。
 
+### The Dedicator promises not to assert its rights. Can the state still prosecute a recipient for copying? (English, added 2026-12-30)
+
+*Reference material (issue #22358); the owner answers in their own words.*
+
+**Not for ordinary use of the Dedicator's own material, as we read the four laws below: the licence in Section 4 removes something that each of them needs. The promise in Section 5 alone would not do that,
+because it binds the Dedicator and not a prosecutor.**
+
+This was said against the Unlicense, the nearest approved text. Thorsten Glaser wrote on 2020-04-24, under the subject "veto against Unlicence":
+[*"Violation of copyright is still a criminal offence, even if not persecuted."*](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-April/004815.html)
+Josh Berkus asked for a *"qualified attorney"* to support the claim that
+[*"violation is a statutory crime even without prosecution"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L39-L39). None is on our record, and OSI approved the Unlicense.
+
+| Law | What the offence needs | Who can start a case |
+|---|---|---|
+| United States, [17 U.S.C. §506(a)](https://www.law.cornell.edu/uscode/text/17/506) | A person who *"willfully infringes a copyright"*, and more, such as commercial gain. Evidence of copying *"by itself"* does not prove that it was wilful | The government. We found no need for the owner's request in the section |
+| Germany, [Copyright Act, §§106 and 109](https://www.buzer.de/gesetz/4838/b13006.htm) | Copying or distributing *"ohne Einwilligung des Berechtigten"* (without the consent of the person entitled) | On request, or by the authority itself where it sees a special public interest |
+| United Kingdom, [CDPA 1988, s. 107(1)](https://www.legislation.gov.uk/ukpga/1988/48/section/107?view=plain) | An act *"without the licence of the copyright owner"*, with a copy that the person *"knows or has reason to believe"* is infringing | We did not check |
+| Japan, Copyright Act, [Article 123](rounds/2026-12-05-jp-chosakukenho-120-2-123-rmi-crime-complaint-snapshot.txt) | An infringement; a use within a permission is not one | For most of these offences, only on a complaint. There is an exception for some copying of works sold for a price |
+
+**What each part of ACD-1.4 does here.**
+
+- **The surrender (§3.1).** Where it works, no copyright is left to infringe.
+- **The licence (§4.1).** Where the surrender does not work, this is the licence or consent that the offence says is missing. It does not wait for the surrender to fail (§4.4). This is why Section 5 alone would not be enough.
+- **The promise (§5.1).** The Dedicator will not assert a Covered Right, or help another person to. We read that as covering a criminal complaint too, since §15.1 prefers the reading that gives You more, but **the text does not name one**.
+  If a Dedicator complained anyway, the promise would not stop the authority. The licence would still be the answer.
+
+**Where the answer is different.**
+
+- *Somebody else's material in the Work.* The Dedicator can license only its own rights (§2.7) and does not promise that the Work is clean (§13.2). For that material there is no licence from its owner, and the state of
+  mind that each law requires is what protects a recipient who did not know. MIT and Apache-2.0 leave the same gap.
+- *Offences that are not infringement*, such as those on circumvention or on removing rights information. §5.2 authorises circumvention of the Dedicator's own measures; for notices see the
+  [question on 17 U.S.C. §1202](ACD-1.0.review-responses-boilerplate.md). Some of these laws do not turn on the owner's permission.
+- *If a court held the licence itself to be revocable or void*, only the promise would be left for later acts. We do not claim that this cannot happen ([`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), the question on §2.5).
+
+**What supports this.** Stuart Langley, an attorney who had other doubts about the Unlicense, wrote:
+[*"I am not concerned of criminal charges or felony convictions from a practical standpoint."*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L41-L41) The Unlicense left it to argument whether it grants a licence; Section 4.1 says that the
+Dedicator *"grants You"* one. **What counts against it.** Langley added that this was not the view of a German, EU or criminal attorney, and neither is ours: no lawyer has checked this answer, and we
+found no judgment on a public dedication and the criminal law. A reviewer may also ask why Section 5 does not name a criminal complaint.
+
+**なぜ足すか**: Unlicense の審査で実際に出た反対なのに、ドシエには経過の記録だけが在り、ACD-1.4 の条で答える英文が無かった。**逆側**: (1) 誰も ACD に向けて問うていない問いを自分から出す。(2) 米・独・英の条文は 2026-12-30 に道具がモデルを通して返した一部の字で、写しは `rounds/` に無い（独は公式の頁でなく buzer.de の頁）。Glaser 氏の 2020-04-24 の通も同じ読み方で、`rounds/` に写しは無い。(3) 日本の行の「許しの範囲の利用は侵害でない」は我々の読みで、写しに在るのは 123 条（告訴）と 120 条の 2 だけである。(4) 「約束だけでは止まらない」と先に書くので、§5 の弱さが目に入る。
+
+**次の版で比べること（issue #22358）**: 1.7 草案の 2.5（請求・行使をしない約束）に、告訴や処罰の求めをしないことを名指すか。逆側: 名指すと、名指さない行為が外れると読む種になり、検察を縛れないことは変わらない。採否は 5 人の判断。
+
 ## §6. MACHINE LEARNING, TEXT AND DATA MINING, AND MODEL TRAINING
 
 機械学習・TDM。**許諾であって制限ではない** —— 近年この種のリストに来る AI 関連ライセンスの大半が制限であるため、最も誤読されやすい。番号は 1.0 と同じ。1.0 から変わったのは主に**射程の語**である。誰の権利についての許諾か（§6.1・E19）、他の権利者が自分の権利でした留保をどう扱うか（§6.3・1.1）、どの成果物を覆うか（§6.4・E47）、「何も負わない」がどこまで及ぶか（§6.4・E70）、§6 が何を言い直しているか（§6.5・E36）の 5 点。
