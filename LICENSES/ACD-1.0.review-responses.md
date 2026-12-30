@@ -316,6 +316,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > distribute the Work, and any adaptation or collection containing it, **under
 > any terms You choose**, including terms incompatible with these, and nothing
 > requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
+> Test the other direction too. A shop pays the Dedicator for one master copy, then
+> wants to give away discs containing that program and other programs. A suggested
+> resale price creates no obligation under Section 10.3. A binding minimum resale
+> price imposed by the Dedicator on the program would reach beyond payment for
+> supplying the master and engage Section 5.2(b). Keep the agreed price of the
+> master fixed in both cases. Neither comparison clears the other programs or
+> decides whether a separate contract is enforceable.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
