@@ -44,6 +44,8 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
     from moved_clauses import RULE
     problems = []
     head, sep, body = text.partition("\n" + RULE + "\n")
+    if not sep:
+        return text, ["草案に本文の区切りが無い (ハイフン 80 本)"]
     for i, e in enumerate(edits, 1):
         flags = re.I if e.get("nocase") else 0
         want = int(e.get("count", 1))
@@ -65,7 +67,7 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
                 problems.append(f"#{i}: 本文で {n} 回当たる (期待 {want}): {e['old'][:50]}")
                 continue
             body = pat.sub(lambda _m: e["new"], body)
-    return (head + sep + body if sep else body), problems
+    return head + sep + body, problems
 
 
 def _run(args: list[str]) -> str:
@@ -224,6 +226,10 @@ def selftest_errors() -> list[str]:
     draft = ("H\n" + RULE + "\n1. A\n\n  1.1  The Work or of any Result is free and\n       open to all.\n\n"
              "  1.2  THE WORK OR OF ANY RESULT IS PROVIDED.\n")
     errs = []
+    for broken in ("header only", draft.replace(RULE, RULE[:-1])):
+        unchanged, bad = apply_edits(broken, [])
+        if not bad or unchanged != broken:
+            errs.append("本文の境界を欠く原稿を失ったか、測れた扱いにした")
     out, probs = apply_edits(draft, [{"old": "The Work or of any Result is free and open", "new": "The Material is free and open"}])
     if probs or "The Material is free and open to all." not in " ".join(out.split()):
         errs.append(f"折り返しを跨ぐ置き換え: {probs}")
