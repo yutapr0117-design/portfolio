@@ -1,8 +1,8 @@
 ---
 file: LICENSES/ACD-1.0.review-venue.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-09-24
-canonical-ref: LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.review-corpus.md
+last-updated: 2026-12-30
+canonical-ref: LICENSES/ACD-1.0.review-venue.md (正本) / LICENSES/ACD-1.0.reviewer-positions.md / LICENSES/ACD-1.0.review-corpus.md
 ---
 
 # LICENSES/ACD-1.0.review-venue.md
