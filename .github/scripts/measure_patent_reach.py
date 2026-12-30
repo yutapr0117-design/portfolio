@@ -146,6 +146,36 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     return sources
 
 
+# §3.3(a) の通知維持を §1.2 の Compatible Licence の定義中の provided that より先に示す。
+# 両モードが既に拾う語の部分集合。新たな条件を数えない。
+CONVEY_NOTICE = re.compile(r"\bprovided that You: a\) retain Notices\b", re.I)
+
+
+def condition(text, patterns):
+    return CONVEY_NOTICE.search(text) or next((m for rx in patterns if (m := rx.search(text))), None)
+
+
+def excerpt(source, match, first_line=1):
+    """空白を畳んだ文字列の一致位置から、照合済みの原文の行と段落を引く。"""
+    if not match:
+        return "(none found)"
+    # 同じ語句が二度出ても、最初の語句を引き直さずに実際に一致した方を使う。
+    lines = source.splitlines()
+    word_lines = [i for i, line in enumerate(lines) for _ in line.split()]
+    start = word_lines[match.string.count(" ", 0, match.start())]
+    end = word_lines[match.string.count(" ", 0, match.end() - 1)]
+    lo, hi = start, end
+    while lo > 0 and lines[lo - 1].strip():
+        lo -= 1
+    while hi + 1 < len(lines) and lines[hi + 1].strip():
+        hi += 1
+    quote = " ".join(" ".join(lines[lo:hi + 1]).split())
+    if len(quote) > 800:
+        lo, hi = start, end
+        quote = f"… {match.group().strip()} …"
+    return f"[L{first_line + lo}-L{first_line + hi}] {quote}"
+
+
 def express(rows: list[str], sources: dict[str, str]) -> int:
     ids = []
     for ln in rows:
@@ -165,12 +195,13 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
             print("# Same bytes  " + ", ".join(names))
     missing = []
     for lid in sorted(ids):
-        t = " ".join(sources[lid].split())
-        boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", sources[lid])
-        if boundary:
-            t = " ".join(sources[lid][boundary.end():].split())
-        m = next((m for m in (rx.search(t) for rx in EXPRESS_COND) if m), None)
-        print(f"{lid}: {m.group(0) if m else '(none found)'}")
+        source = sources[lid]
+        boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", source)
+        offset = boundary.end() if boundary else 0
+        first_line = 1 + source.count("\n", 0, offset)
+        body = source[offset:]
+        m = condition(" ".join(body.split()), EXPRESS_COND)
+        print(f"{lid}: {excerpt(body, m, first_line)}")
         if not m:
             missing.append(lid)
     print(f"\n# Of {len(ids)} licences classified as having an express patent grant, no obligation pattern matched in: {len(missing)} {missing}")
@@ -201,6 +232,7 @@ def main() -> int:
     sources = verify_sources(meta, rows)
     if sources is None:
         return 2
+    print("# Excerpts cite lines in each cached SPDX text. Whitespace is normalized. Read the full terms for scope.")
     if "--express" in sys.argv:
         print(f"# SPDX licenseListVersion {meta.get('licenseListVersion')} / releaseDate {meta.get('releaseDate')} / "
               f"fetched {meta.get('fetched_at')} / OSI-approved and not deprecated: {len(rows)}")
@@ -224,12 +256,13 @@ def main() -> int:
     unconditional = []
     for lid in beyond:
         t = " ".join(sources[lid].split())
-        c = next((m for m in (rx.search(t) for rx in COND) if m), None)
-        e = next((match for match in TERM.finditer(t)
-                  if not re.search(r"(?:never|not)\s+$", t[:match.start()], re.I)), None)
+        c = condition(t, COND)
+        ends = [m for m in TERM.finditer(t) if not re.search(r"(?:never|not)\s+$", t[:m.start()], re.I)]
+        # CERN-OHL-P §6.1 の例外だけで止めず、§6.2 の終了事由を含む段落を優先する。
+        e = next((m for m in ends if "shall terminate" in m.group().lower()), ends[0] if ends else None)
         print(f"## {lid}")
-        print(f"- condition: {('> ' + c.group(0)) if c else '(none found)'}")
-        print(f"- termination: {('> ' + e.group(0)) if e else '(none found)'}")
+        print(f"- condition: {excerpt(sources[lid], c)}")
+        print(f"- termination: {excerpt(sources[lid], e)}")
         if not c:
             unconditional.append(lid)
     print()
@@ -253,6 +286,15 @@ def source_selftest() -> int:
     other = b"Redistribution is permitted without charge."
     cases = (
         ("valid", normal, other, 0, None),
+        ("notice over definition", b"Compatible licence provided that other terms apply.\n\n"
+         b"3.3 You may Convey changes provided that You:\n\n  a) retain Notices;\n", other, 0, None),
+        ("cure period", b"You must retain the notice.\r\n\r\nIf notified, cure within 30 days.\r\n"
+         b"Otherwise your license ends immediately.\r\n", other, 0, None),
+        ("repeated text", b"You must retain the notice.\n\nTERMS AND CONDITIONS\n\n"
+         b"You must retain the notice.\n", other, 0, None),
+        ("long paragraph", b"x " * 500 + b"You must retain this notice.", other, 0, None),
+        ("termination trigger", b"You must retain a copy unless terminated by the Licensor for cause.\n\n"
+         b"If you sue, permission shall terminate.", other, 0, None),
         ("empty unselected", normal, b"", 2, None),
         ("whitespace unselected", normal, b" \n\t", 2, None),
         ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
@@ -293,7 +335,16 @@ def source_selftest() -> int:
                       contextlib.redirect_stdout(output), contextlib.redirect_stderr(error)):
                     result = main()
                 text = output.getvalue()
-                if (result != wanted or (wanted == 2 and ("comparison is incomplete" not in error.getvalue()
+                expected = {
+                    "notice over definition": "[L3-L5] 3.3 You may Convey changes provided that You: a) retain Notices;",
+                    "cure period": "[L1-L1] You must retain the notice." if mode else
+                                   "[L3-L4] If notified, cure within 30 days. Otherwise your license ends immediately.",
+                    "repeated text": "[L5-L5] You must retain" if mode else "[L1-L1] You must retain",
+                    "long paragraph": "[L1-L1] … must retain this notice …",
+                    "termination trigger": "You must retain a copy" if mode else
+                                           "[L3-L3] If you sue, permission shall terminate.",
+                }.get(label, "")
+                if (expected not in text or result != wanted or (wanted == 2 and ("comparison is incomplete" not in error.getvalue()
                                                           or "This reproduces" in text or "REVIEW REQUIRED" in text))
                         or (wanted == 0 and "This reproduces" not in text)
                         or (wanted == 1 and "REVIEW REQUIRED" not in text)):
