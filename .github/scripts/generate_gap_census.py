@@ -70,6 +70,12 @@ def fetch():
         idx = json.loads(index_bytes)
         if not isinstance(idx, dict) or not isinstance(idx.get("licenses"), list):
             raise ValueError("SPDX の索引に licenses 一覧が無い")
+        version, released = idx.get("licenseListVersion"), idx.get("releaseDate")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError("SPDX の版を確定できない")
+        if not isinstance(released, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T.+)?", released):
+            raise ValueError("SPDX の公開日を確定できない")
+        datetime.date.fromisoformat(released[:10])
         try:
             approved = approved_spdx_rows(idx["licenses"])  # 承認・deprecated の flag を真偽値として検証する (#5851)
         except ValueError as exc:
@@ -153,7 +159,8 @@ def fetch_selftest_errors():
     import tempfile
     from unittest.mock import patch
     cases = ("success", "branch-moved", "resolve-failed", "bad-sha", "index-failed", "index-shape",
-             "duplicate", "unsafe-id", "empty-index", "text-failed", "empty-text", "bad-utf8")
+             "duplicate", "unsafe-id", "empty-index", "text-failed", "empty-text", "bad-utf8",
+             "no-version", "missing-date", "impossible-date")
     errors = []
     for case in cases:
         commit = "a" * 40
@@ -163,6 +170,9 @@ def fetch_selftest_errors():
         if case == "duplicate": idx["licenses"] *= 2
         if case == "unsafe-id": idx["licenses"][0]["licenseId"] = "../outside"
         if case == "empty-index": idx["licenses"] = []
+        if case == "no-version": idx["licenseListVersion"] = " "
+        if case == "missing-date": del idx["releaseDate"]
+        if case == "impossible-date": idx["releaseDate"] = "2000-02-30"
         index_bytes = json.dumps(idx).encode()
         requests = []
         def get(url):
@@ -195,7 +205,7 @@ def fetch_selftest_errors():
                 metadata = json.loads((cache / "_meta.json").read_text())
                 valid = valid and metadata["failed"] == ["Example"] and metadata["fetched"] == 0
             else:
-                valid = valid and not cache.exists()
+                valid = valid and not cache.exists() and len(requests) <= 2
             if not valid:
                 errors.append(f"{case}: rc={code}, requests={requests}")
     return errors
@@ -203,7 +213,7 @@ def fetch_selftest_errors():
 
 if args.self_test:
     errors = fetch_selftest_errors()
-    print(f"self-test: {12 - len(errors)} passed" + (f"; {errors}" if errors else ""))
+    print(f"self-test: {15 - len(errors)} passed" + (f"; {errors}" if errors else ""))
     raise SystemExit(1 if errors else 0)
 
 
