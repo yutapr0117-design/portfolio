@@ -423,6 +423,14 @@ approved and grant patents expressly. The shorthand "one condition" is misleadin
 The notices require different material, and BlueOak-1.0.0 also requires agreement to its
 rules under *Acceptance*.
 
+**Can one patent cover two models while [BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) covers only one sale?**
+The grant covers listed acts with the licensed software. It reaches present or later-acquired licensable claims necessarily infringed by the grantor's Contributions alone or by their combination with the work to which the grantor added them, if that addition made infringement necessary at that time. Other combinations are excluded. Failure to meet the conditions is an exception to irrevocability. The patent paragraph specifies no automatic termination date.
+Assume the sole author supplies a teacher model as software S, owns claim P and can license it. S is the author's sole Contribution and alone necessarily infringes P. Assume compliance and that selling either S or a separately distilled student M would infringe P without permission.
+
+- Selling S falls within the [BSD grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L100-L113). Under [ACD-1.4](ACD-1.4.txt#L388-L425) §8.1 it also falls within the grant if S is the Work and the infringement is caused by its content as supplied. A seller able to meet the BSD conditions may need nothing more.
+- Now the recipient sells M alone. Assume M is separate software outside S, contains none of S and has never been contributed back. P still passes the same claim test. That alone gives no express BSD grant to sell M. If M is itself the software supplied under BSD by the patent holder, test that grant afresh.
+- For ACD-1.4, assume S is the Work and M a separate result of [distillation](ACD-1.4.txt#L109-L115). Section 8.4 expressly reaches the sale if M's infringing feature came at least partly from S's content. A feature taught or embodied by S counts. Mere use of S in training proves no such link. A feature added to S itself goes to §8.1 alone.
+
 | | Condition | Patent grant reaches | Also |
 |---|---|---|---|
 | **UPL-1.0** | *"The above copyright notice and either this complete permission notice or at a minimum a reference to the UPL must be included in all copies or substantial portions of the Software."* | the unmodified Software, and the *"Larger Work(s)"* **listed in `lrgrwrks.txt`** | licensed material is *"software, associated documentation and/or **data**"* |
