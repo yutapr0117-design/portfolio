@@ -1,0 +1,15 @@
+{
+  "file": "ADOPTING.md",
+  "old_text": "The terms on the use of such a service stay yours (§5.2, final paragraph), and §5.2(b) excepts a payment\n  You agreed to make for providing a copy or for a service that is not permission to use the work. *(2026-11-29: matched to the ACD-1.4 text.)*",
+  "prior_17": "The terms on the use of such a service stay yours, other than as to a copy of the work that it provides; as to such a copy, Section 5.5(b) leaves you a term limiting only the rate of obtaining it, and Section 5.4(c) excepts a payment\n  the user agreed to make for a copy that you provide or for a service of yours, in either case not for permission to use the work. *(Matched to the ACD-1.7 text.)*",
+  "proposal_18": "For a service that runs the Work for others, distinguish charges for hosted computation from controls on copies you supply. Section 5.4(c) allows the agreed service price. Section 5.5(b) leaves room for a limit solely on how fast users obtain copies. A cap on local runs after download is a different condition. Check that cap against §5.1.",
+  "evidence": {
+    "5.5": "limiting only the rate of obtaining it",
+    "5.4": "a service of the Dedicator",
+    "5.1": "access condition"
+  },
+  "review": "新規基準 5",
+  "reason": "単にサービス提供者が利用条件を選べると答えると、配信する複製に対する制限が見えない。",
+  "case": "一時間のダウンロード数、取得後の実行回数、遠隔計算の利用料をそれぞれ別の契約条件として読む。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
