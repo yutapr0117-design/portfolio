@@ -67,6 +67,15 @@
 10. **5.6 の「抽出」の範囲**（割れ・LH を立てる。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100015 と §5.6 の場面 80 組・統合 b8fafd の下読み）: *"The Dedicator covenants not to assert rights in that material against extracting or re-utilising what is the Work"* は行為を名指すだけで、途中で失敗した抽出の試みと、作品の位置を探すために周りの素材を読む処理が入るかを言わない。受け手に広い向き（試みも抽出の行為）の読みが自然だが、字には無い。台帳の LH-127（回避の放棄の限り）と LH-46（DB 権）はこの場面を持たない。本文に *"reasonably necessary"* を足すと「何が合理的か」の争いが新しく生じるので、開示に留める。
 11. **2.5(a) の識別が素材ごとに分かれない**（開示の 1 文と想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100012 と §2.5(a) の場面 20 組）: *"the organisation, the material, and the rights it so assigned or entrusted"* は、1 団体が素材 X の複製権と素材 Y の送信権を持つとき、3 つを並べるだけでは「X の送信も委ねた」と読まれうる。これは献呈者の識別の約束で、識別を誤っても受け手の許しは狭まらない（4.1）。想定問答で「素材ごとに権利を対応づけて示す」と答える。逆側: 字で閉じる案（部分ごとの列挙・+2）は、項目の多い献呈者に費用を課す。E107（団体自身の徴収）は残る。
 12. **2.4 で、適用の後に成立した法人がいつから許諾を持つか**（想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-0461）: *"Each person holds these licences directly from the Dedicator … even without that person's prior receipt or action"* は始期を言わない。成立の前に持つことはできないので、成立の時から持つと読むのが自然で、字を足す要は低い。設立の前にした行為（発起人の行為）が誰に帰すかは会社の法の問い。逆側: 始期の文を足すと、成立の前に法人のためにした行為は許しの外だと読む種になる。
+   - **英語の想定問答（移す日にそのまま使う案）**:
+     > **Q.** If the Dedicator applies ACD-1.8 before a company is incorporated, when does that company hold the licences in Section 2.4?
+     >
+     > **A.** Section 2.4 says that each person holds the licences directly from the Dedicator without that person's prior receipt or action. It does not say that a non-existent company holds a licence before it exists. On these facts, the company holds the licences from its incorporation, not from a later receipt or acceptance. This timing answer does not decide whether a promoter's pre-incorporation act is attributed to the company or who is liable for it; those questions remain governed by the applicable company law.
+   - **三つの時点を分ける反例**:
+     1. ACD の適用が法人の成立前、法人の成立後に初めて利用する場合: 2.4 の許諾の保有は成立時からと読む。
+     2. 成立前に発起人が法人名義で行為した場合: その行為の帰属・責任は会社法の問いであり、2.4 の「prior receipt or action」を遡及的な法人の存在の根拠にしない。
+     3. 法人の成立後に ACD が適用された場合: 「成立時」と「適用時」を同一視せず、2.4 の直接の許諾が適用時から生じる読みと区別する。
+   - **境界**: ACD-1.8 の本文は *incorporation* を明記していない。この回答は「成立前から許諾を持つ」と誤読しないための開示で、始期を本文へ追加したり、発起人の行為の法的効果を断定したりしない。
 13. **10.5 で、markup が語を隠す写し**（開示の 1 文・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-1961）: *"Line breaks, indentation and markup are not modifications"* は、markup で一部の語を見えなくした写し（字は残るが読めない）を、無改変として ACD の名で配る読みを残す。害は名を使った誤認で、受け手の許しは変わらない（本文の字は全部残る）。逆側: *"visible"* を足すと、表示の環境（端末・スクリーンリーダー）で変わる語が新しい割れを作る。
 14. **7.5 で、既に生じた請求を別に譲る場面**（開示の 1 文・LH なし・E96 と並べる。材料の作成: OpenAI Codex（ChatGPT）LENS28-0042）: 許された行為にはもともと請求が生じないので、ここで問題になるのは、2.5(b) の約束だけが働く請求項の場面と、献呈の前の侵害の請求（E96）に限られる。7.5 は取得者を縛る約束で、請求だけを譲られた人を名指さない。本文の字は足さない（議題 192 で列を直した条で、束の外の新しい限りになる）。
 
