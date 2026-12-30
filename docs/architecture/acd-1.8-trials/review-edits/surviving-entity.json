@@ -1,0 +1,16 @@
+{
+  "file": "ACD-1.0.objection-map.md",
+  "old_text": "**Lands on ACD-1.4, whichever way its words are read, and the next version answers only Tzeng.** ACD-1.4 does not settle whether a company that absorbs the Dedicator licenses its own patents (errata E112): read widely, Tzeng's worry stands; read narrowly, a recipient is left without that licence. The 1.7 draft takes the narrow side in words (Sections 1.3 and 7.2(a)), so a buyer's own patents stay out, and a reviewer can set that beside Smith's sentence.",
+  "prior_17": "**Lands on Smith's side; the text answers Tzeng where another company absorbs the Dedicator.** ACD-1.7 settles in words that such a company does not, by that alone, license its own patents: *\"Neither succession to the Dedicator nor inclusion in Section 7.2 makes anyone a Dedicator\"* (Section 1.3), and a successor is bound, as successor, only *\"as to what they acquire from the Dedicator after this Dedication is applied\"* (Section 7.2(a)). So a buyer's own patents stay out and, in that case, Tzeng's *\"time bomb\"* does not arise from this text; the cost is that this Dedication gives a recipient no licence under those patents unless that company applies the Dedication itself. If instead the Dedicator is the company that survives and comes to own the other's patents, they are its own later patents and are reached (Section 1.7). A reviewer can set the first case beside Smith's sentence. ACD-1.4 had left the point open (errata E112); we chose the narrow side, and `ACD-1.7.known-limits.md` states it as a limit (Section 2, item 24).",
+  "proposal_18": "**The direction of the merger matters.** If the buyer survives, succession alone leaves its pre-existing portfolio outside the grant (§§1.3 and 7.2(a)). This addresses Tzeng’s concern at a cost to recipients who need the buyer’s patents. If the Dedicator survives and acquires patents, test later ownership under §1.7, then control and the infringement link under §2.3 for each claim. Ownership alone does not establish a licence. Compare Smith’s objection on that narrower basis. See also the separate covenant in §2.5(b).",
+  "evidence": {
+    "1.3": "Neither succession to a Dedicator nor inclusion in Section 7.2 makes a person a Dedicator",
+    "7.2": "as to what they acquire",
+    "1.7": "solely or jointly",
+    "2.3": "the Dedicator controls"
+  },
+  "review": "新規基準 2",
+  "reason": "旧回答は承継の定義を旧文のまま引用し、献呈者が存続すると後取得特許が直ちに許諾されるように読める。支配と侵害の関係を別に確認したい。",
+  "case": "同じ二社を使い、買い手が存続する場合と献呈者が存続する場合を入れ替える。許諾権限を欠く請求項を一つ入れて比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
