@@ -749,6 +749,34 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 >    ACD-1.4 states these points in Sections 8.1, 8.2, 8.4, 8.5 and 2.8, in the same document as
 >    the dedication and the copyright licence.
 >
+> **Would [0BSD](https://opensource.org/license/0bsd) plus that pledge suffice?** (Checked 2026-12-30.)
+> Consider two hypothetical releases of the same free software by Google, one under 0BSD
+> with the OPN pledge and one under ACD-1.4 alone. Assume Google owns a listed patent. Running
+> the unmodified program alone would infringe a claim because of the code Google supplied.
+> A user runs it before either event below. In the first case Google promises not to sue for
+> that use. In the second,
+> [Sections 8.1–8.2](ACD-1.4.txt#L388-L405) license it and
+> [Section 8.6](ACD-1.4.txt#L435-L443) adds a promise not to assert the claim.
+> Now change one fact at a time.
+>
+> - **The user takes a direct share of the proceeds of someone else's patent suit against
+>   Google over an unrelated product.** Even if the user never joins the suit, Google can
+>   elect defensive termination against that user (see the [OPN FAQ](https://www.google.com/patents/opnpledge/faq/)
+>   on financial interests and the pledge's Defensive Termination section). If exercised,
+>   termination treats the pledge as never extended to that user, even for the earlier use.
+>   It does not cancel 0BSD or decide infringement. Under Sections 8.2 and
+>   [10.4](ACD-1.4.txt#L487-L490) the user keeps the licence. The Dedicator gives up that leverage.
+> - **Instead, Google sells the patent and the buyer resells it.** In its pledge, Google
+>   undertakes to obtain the buyer's written agreement to honour the pledge and require the
+>   same of later buyers. [Section 2.8](ACD-1.4.txt#L190-L194) addresses transferees directly
+>   and [Section 5.3](ACD-1.4.txt#L324-L329) extends the covenant as far as the law allows.
+>   Neither requires that chain of written undertakings. The pledge adds a safeguard at sale.
+>   If the seller fails to obtain the writing, neither text alone tells us whether the user
+>   can enforce the promise against the buyer.
+>
+> These are differences in the promises. They leave open any independent patent defence
+> and do not rule out writing a separate grant that preserves both protections.
+>
 > Richard Fontana, writing from opensource.org, said of explicit patent language that the US
 > government might standardise on for use with CC0: *"I would welcome OSI review of that."*
 > (2016-12-13). ACD asks for a review of that general shape, a dedication with a patent grant in one
