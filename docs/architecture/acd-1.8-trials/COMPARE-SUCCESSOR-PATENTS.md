@@ -83,3 +83,25 @@ X が献呈した会社、Y が相手の会社。Y の特許が、X の公開し
 1. A のままでよいか。変えるなら D か。（B と C は、上の理由で外してよいか）
 2. A なら、1.8 の開示の 24 項に次の 2 文を足すか: *"The outcome depends on which company survives. If the other company is merged into the Dedicator and the Dedicator survives, the claims it thereby comes to own are licensed as any claim it acquires later (Section 1.7); if the Dedicator is merged into the other company, that company's own claims are not."*
 3. 同じ項に、受け手の本当の費用も書くか: *"What a recipient loses by the merger is not a licence it already held, but the prospect of a licence under patents the Dedicator would have obtained later had it stayed separate, including where the merger is only a reorganisation under the same owners."*
+
+## 追加の検討案　合併で出願だけを引き継ぎ、その後に特許が成立した場合に何が残るか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §7.2(a) を対象とする未採決案。出願を取得した時点では特許は存在せず、後の登録時には特許を付与するのは旧会社ではない。§1.7 の請求項の定義と §7.2 の誰を拘束するかは別に確認する必要がある。
+
+**置換前**
+
+> as to what they acquire from the Dedicator after this Dedication is applied;
+
+**置換案**（空白区切りで 13 語から 22 語、差は +9 語）
+
+> as to what they acquire from the Dedicator after this Dedication is applied, including a patent granted on an application so acquired;
+
+旧会社の出願を承継し、合併後にその出願に基づいて登録を受けた場合は、取得した出願との連続性を根拠に扱う。
+
+対照は、存続会社が合併前から独自に持つ別の出願。同じ技術分野でも今回の追加句だけでは含めない。
+
+**採用した場合の不利益**　承継人は登録後に出願との対応を追う負担を負う。分割出願まで含めるかはこの文では解消しない。
+
+受領者に届く許諾は §2.3 の支配と侵害の要件を別に満たす必要がある。§7.2(b)・§7.5 で既に同じ結果になるなら、加筆せずこの例を開示に残す。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
