@@ -173,7 +173,7 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 raise Stop("MIME のパート数または深さが検査上限を超えています")
             check_headers(part)
             name = part.get_filename() or ""
-            named_version = ACD_NAME.search(name)
+            named_version = ACD_NAME.search(name.strip())
             if part.is_multipart():
                 if named_version:
                     candidates.append((number, part, ancestors, None, named_version))
@@ -304,6 +304,9 @@ def self_test() -> int:
         ("renamed old UTF16 body", mixed([part(), part(body.replace(b"9.9", b"9.8").decode().encode("utf-16"), disposition='attachment; filename="old.txt"', charset="utf-16")]), False),
         ("renamed draft file", mixed([part(), part(b"ACD-9.8 -- DRAFT.\n\n" + body, disposition='attachment; filename="draft.txt"')]), False),
         ("other version", mixed([part(body.replace(b"9.9", b"9.8"))]), False),
+        ("space after old name", mixed([part(disposition='attachment; filename="ACD-9.8.txt "')]), False),
+        ("space before draft", mixed([part(disposition='attachment; filename=" ACD-9.9-DRAFT.txt"')]), False),
+        ("padded target", mixed([part(disposition='attachment; filename=" ACD-9.9.txt "')]), True),
         ("misleading filename", mixed([part(disposition='attachment; filename="ACD-9.8.txt"')]), False),
         ("misleading draft filename", mixed([part(disposition='attachment; filename="ACD-9.9-DRAFT.txt"')]), False),
         ("modified text", mixed([part(body + b"modified")]), False),
