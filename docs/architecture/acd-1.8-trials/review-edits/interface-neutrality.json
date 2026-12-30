@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "Section 2.3 requires no click-through\n  or other individual act of assent.",
+  "prior_17": "Sections 2.4 and 4.2 require no click-through\n  or other individual act of assent.",
+  "proposal_18": "The text prescribes no click, screen or protocol. Sections 1.4 and 2.4 cover an unattended transfer and the operator’s direct licence. Where law requires acceptance, §4.2 keeps an offer open and a permitted act may accept it. That leaves the effect of an automated act to the applicable law.",
+  "evidence": {
+    "2.4": "without that person's prior receipt or action",
+    "4.2": "may accept the offer",
+    "1.4": "extends equally to its operator"
+  },
+  "review": "OSD 10",
+  "reason": "個別の操作は一切不要と言い切ると、法が承諾を要求する場合に申込みを残す§4.2の後半を説明できない。",
+  "case": "画面のない装置が取得し、後から運用者が実行する。装置の取得を当然に法的承諾とは扱わない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
