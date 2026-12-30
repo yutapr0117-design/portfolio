@@ -599,7 +599,8 @@ def guard(path: Path) -> int:
         print(f"#   ⚠ 除外の句が §{s} に無い: {x!r}")
     # 468d の gap の目印も当てる (2026-11-16): 試作が §6 / §9 の中身か §8.4 の gap 語を落とすと、merge の後に 468d が RED に
     #   なるまで気付かなかった
-    gone = gap_losses(_txt.split("-" * 80, 1)[-1])
+    _vh = re.match(r"\S*?(\d+\.\d+) -- ", _txt)
+    gone = gap_losses(_txt.split("-" * 80, 1)[-1], _vh.group(1) if _vh else None)  # 版ごとの置き換え (2026-12-29)
     print(f"# {path.name}: 468d の gap の目印のうち消えたもの {len(gone)} 件")
     for g in gone:
         print(f"#   ⚠ {g}")
