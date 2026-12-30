@@ -72,6 +72,17 @@
 
 8. **寄与が触れない特許**（票の前・Claude Duet・issue 21879・LH なし）: 寄与だけをした会社の特許のうち、プロジェクトが寄与の前から侵害していて、寄与と関係の無いものは、2.3(a) の許諾にも 2.5(b) の約束にも入らない。1.7 の開示に項が無い。立てるなら 27 項の隣で、案は次の 1 文: *"A person who only contributes does not license a patent that the project already infringed before the Contribution and that the Contribution has nothing to do with; where the Contribution rewrites part of what infringes, it is split whether it causes the infringement."* 前例は両側に在る（MPL-2.0 §2.3(c) は外し、GPL-3.0 第 11 条は届く）。字で GPL の側へ広げるかは、寄与の条を残すかの票（issue 21871）の後に比べる。
 15. **10.4 の「誰が公開しても」**（割れ・LH を立てる。材料の作成: OpenAI Codex (ChatGPT) · AI-generated DIRECT2000 の DIRECT-1897・議題 210 で本文が開示へ回した）: *"first made available by anyone, with it included, as that Section states"* は、守秘に背いた人が無断で公開した時にも守秘の寄与が献呈される読み（*by anyone*）と、10.2 の *"that person, or another with that person's authority"* まで借りて献呈されない読みに割れる。前者では、流出した写しの中の寄与だけが献呈され、寄与者は *"Sections 7.2 and 7.5 then apply as from its submission"* の縛りを負う。逆側: 権限を要すると字にすると、誰も正式に出さない寄与の許しは流出の後も生じない。
+
+**開示へ移す採用候補（未採用・本文を決めない）**: 次の英文なら、二つの読みと費用を残したまま、審査者が再現できる。
+
+> Section 10.4 leaves unresolved whether “first made available by anyone” includes an unauthorised disclosure. If a Dedicator, or a person acting with that Dedicator’s authority, first makes the material available with the Contribution included, the stated timing rule applies on that reading. If a third party first discloses the material without that authority, the text does not say whether the disclosure alone applies this Dedication. The first reading can make a leak trigger the contributor’s grant and Sections 7.2 and 7.5; the second can leave the Contribution without this Dedication until an authorised release. This disclosure records the conflict; it does not decide it or turn a leak into authority.
+
+| 同じ写しに当てる履歴 | 「anyone」に無断公開を含める読み | 権限ある公開を要する読み |
+|---|---|---|
+| A: 権限を持つ Dedicator が初めて公開 | その時点で §10.4 の時点規則が働き、提出時から §7.2・§7.5 が働く | 同じ結論になる |
+| B: 第三者が無断で漏えい | 漏えいだけで守秘寄与者の献呈と下流義務が発生しうる | 漏えいだけでは発生せず、正式公開まで残る |
+
+**再現チェック**: 同一の Contribution と同一の写しを A/B に入れ、履歴だけを変える。どちらの読みも A/B を同じ結論に押し込めていないこと、権限の有無を本文が解決していないことを確認する。法域ごとの守秘義務・漏えいの効果、実際の公開権限、§7.2・§7.5 の法的執行可能性はこの開示では未検証である。
 16. **2.3 で、後から支配した請求項の許諾が支配の前の行為に届くか**（27 項の細い点・割れの数に入れない。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-2066 の 2066-0015）: *"controls for that act when this Dedication is applied or at any later time"* は、後から初めて支配した請求項の許諾が支配の前の行為まで届くかを言わない（届く読みに 9.1 が寄る）。どちらの読みでも、献呈者自身は 2.5(b) の *"whether or not the Dedicator controls it"* で主張できず、独占的被許諾者の請求は 6.1 でその人の物のまま。逆側: 始期を字にする案（+24）は受け手に不利な向きに閉じる。
 17. **10.1 の通知と、頭を落とした草案の写し**（47 項へ。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の N085 の残る 2 点・議題 210 で本文が開示へ回した）: 頭の *"a copy may leave it out"* により、頭を落とした草案の写しは確定版と字で見分けられない。確定版が無い間に置いた「…-1.8」の通知が草案を指すか後に出る確定版を指すかを、10.1 の *"identifies this Dedication and states its version"* は言わない。逆側: N085 の +10 語は、日付の無い過去の草案を持つ版で確定の番号を使えなくする。
 18. **5 項の証拠の規則**（5 項に 1 句。材料の作成: OpenAI Codex (ChatGPT) · AI-generated DIRECT2000 の DIRECT-0688）: *"The text does not decide the burden of proof"* に「何で示せるか（間接の証拠を含む）も決めず、それは法廷の規則による」を足す。逆側: 中身を足さない 1 句で、開示が長くなる。
