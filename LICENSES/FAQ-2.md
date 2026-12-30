@@ -441,6 +441,41 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 **適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
 
+**適用した本人が、後から「公正な報酬」を請求できるか**（2026-12-30 追加）。ドイツなどの法は、著作者の報酬の請求権を前もって放棄できないとする。英語で答える。
+
+> **English (ACD-1.4): some countries say that an author cannot give up fair pay in advance. Can the author come back and charge You?**
+>
+> **For software, the EU rules on fair pay leave computer programs out. For other material, EU and German law make room for an author
+> who gives the work to everybody for free. The case that stays open is an author who is not the Dedicator.**
+>
+> **What the text does.** ACD-1.4 asks for no payment (Sections 4.1 and 10.1). The author gives up *"any right to compensation,
+> remuneration, levy, or royalty arising from any use of the Work"* (Section 3.2), as far as the law allows (Section 3.1), and promises
+> not to bring a claim that treats a permitted use as wrongful, with a few named exceptions (Section 5.1). Those words cannot beat a law that
+> forbids giving up the claim, so the answer has to come from the law:
+>
+> | Law | The rule on pay | What it says about free licences |
+> |---|---|---|
+> | EU, Directive 2019/790 | Authors who license or transfer their exclusive rights are to receive *"appropriate and proportionate remuneration"* (Article 18), and may ask for more later (Article 20) | Recital 82: nothing in the Directive prevents *"non-exclusive free licences for the benefit of any users"*. Article 23(2): Articles 18 to 22 *"do not apply to authors of a computer program"* (copies: [18](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L14-L14), [23](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L24-L24), [82](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L30-L30)) |
+> | Germany, Copyright Act | The claims to fair pay and to a further share cannot be waived in advance ([Section 32](https://www.gesetze-im-internet.de/urhg/__32.html), [Section 32a](rounds/2026-12-13-de-urhg-32a-2-3-bgb-111-snapshot.txt#L16-L16)) | Subsection 3 of both says it in the same words: the author may grant everybody a simple (non-exclusive) right of use free of charge. [Section 69a(5)](https://www.gesetze-im-internet.de/urhg/__69a.html) takes computer programs out of Sections 32 to 32g altogether |
+> | India, Copyright Act | The author of a literary or musical work used in a film may not *"assign or waive the right to receive royalties"* that are shared with *"the assignee of copyright"* ([copy](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L15-L15)) | No sentence about free licences in the part we hold |
+>
+> The German sentence fits the licence in Section 4. It does not speak of the surrender in Section 3; Section 4 stands without it
+> (Section 4.4).
+>
+> **Where You could still be asked to pay.** A company applies ACD-1.4 to music or text that it bought cheaply from a freelancer. In
+> Germany, Section 32a(2) of the Copyright Act lets an author whose pay is strikingly low claim directly from a third party further down the licence chain who
+> earned the money. The exception for free licences is about what *the author* grants, and here the author granted nothing to the public.
+> The company cannot give up the author's claim (Section 2.7) and does not promise that there is none (Section 13.2). We do not know
+> how a court would treat a user who got the work for free. For programs, Section 69a(5) rules out this claim.
+>
+> **Is this special to ACD?** No. A company that releases the same music under MIT leaves the user in the same place, and the author's own free
+> licence is protected in the same way under either text.
+>
+> **Criterion 1 of the Open Source Definition** says that the license shall not require a royalty. ACD-1.4 requires none; a claim of this
+> kind comes from a statute. Collecting societies and levies on devices are a different question. No lawyer has read this answer.
+
+**なぜ足すか**: §3.2 は報酬の請求権まで手放すと書くので、「法が放棄を許さない国では、その文は空ではないか。作者は後から請求できるのか」と問われる。材料は日本語の記録（[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3・想定問答 meta の Q16 の追記）に在ったが、審査者が読む英語には無く、プログラムを外すドイツの 69a 条 5 項はどの冊にも無かった。**逆側**: (1) 会社が当てて作者が別に居る場面を、自分から 1 つ見せる。(2) 32 条 3 項と 69a 条 5 項は、2026-12-30 に道具がモデルを通して返した字で読んだ。写しは `rounds/` に無い。(3) 「プログラムには無い」は、指令 23 条 2 項とドイツの条文から言えることで、ほかの加盟国の国内法は 1 つずつ当てていない。前文 82 は条ではなく、裁判所を縛る字ではない。(4) インドの条文は譲り受けた人と分ける使用料の話で、無償で万人に許した場面に当たるかは確かめていない。
+
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
 **ACD は営業秘密を名指して許諾していない。ただし受け手に営業秘密を主張しない約束は届く。そして公開した時点で、秘密は事実として失われる。**
