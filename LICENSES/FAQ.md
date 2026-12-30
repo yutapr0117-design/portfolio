@@ -109,6 +109,22 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 *前の版*: 1.0 の §8.4 は因果の限定を持たず、モデル・出力に関わる請求項に広く届いた（1.1〜1.3 は 2 通りに読める・`against.md` #282）。「支配」の定義は 1.4 から（errata E39）。
 
+**Shared patent ownership.** A single co-owner's notice is not evidence that the other co-owner's patent interest has been licensed. Sections 8.1, 8.4 and 8.5 reach only claims that the Dedicator owns or controls and can license without breaching a duty or incurring a payment; §2.7 leaves another person's rights untouched. Do not infer a full patent grant from a co-owner's power to use the invention.
+
+The primary-law comparison below records the relevant boundary, not a legal opinion that an ACD notice is effective in every jurisdiction:
+
+| Jurisdiction | Primary rule relevant to co-ownership | Consequence for one co-owner's ACD notice |
+|---|---|---|
+| Japan | Patent Act Art. 73(3) requires the other co-owners' consent to set an exclusive licence or grant a non-exclusive licence. [e-Gov](https://laws.e-gov.go.jp/law/334AC0000000121) | A single co-owner should not be treated as granting the whole shared patent without the other owners' consent. |
+| United Kingdom | Patents Act 1977 s.36(2) permits each proprietor's own use, but s.36(3) bars granting a licence without the other proprietors' consent. [legislation.gov.uk](https://www.legislation.gov.uk/ukpga/1977/37/section/36) | Own use and third-party licensing are different; the former does not establish the latter. |
+| United States | 35 U.S.C. §262 expressly addresses each joint owner's use, sale and importation without consent; that provision alone does not establish a general public licence. [U.S. Code](https://uscode.house.gov/us/usc/119-120/t35/s262/) | Do not infer a broad ACD patent grant from §262 alone. The relevant licence authority and agreements still need separate review. |
+| China | Patent Law Art. 14 permits independent exploitation or a non-exclusive licence absent an agreement, but otherwise requires consent of all co-owners. [CNIPA English text](https://english.cnipa.gov.cn/art/2022/10/13/art_3068_179273.html) | A notice may have a narrower statutory route than ACD's unconditional wording; check the co-ownership agreement and the type of licence. |
+| France | Intellectual Property Code Art. L613-29(c) permits a co-owner to grant a non-exclusive exploitation licence for its benefit, while an exclusive exploitation licence requires all co-owners' agreement or court authorisation. [Légifrance](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000039279761/) | A single notice cannot safely be presented as an exclusive or whole-right grant; its effect depends on the permitted non-exclusive route and indemnity rules. |
+| Germany | BGB §744(1) places administration of a jointly held object with the co-owners jointly; §747 distinguishes a share from the joint object. [Federal Ministry of Justice](https://www.gesetze-im-internet.de/bgb/__744.html) | These provisions do not by themselves answer whether an ACD notice grants a patent licence. Treat the result as unresolved until patent-specific advice and any agreement are checked. |
+
+**Practical answer:** before applying ACD-1.4 to a Work that embodies a jointly owned patent, identify every co-owner, the governing co-ownership agreement, and the law governing the relevant claim and act. Have each necessary co-owner apply the Dedication or obtain the required authority. Until then, the notice should be described as covering no more than the applying Dedicator's own rights and enforceable commitments, not as clearing the other co-owner's share. This answer preserves the uncertainty where the cited primary law does not resolve the ACD-specific question; no legal review has been performed.
+
+
 **Application (ACD-1.4).** A distributor joins patent litigation against someone other than the Dedicator. Must its downstream engineers stop exercising the ACD patent licence? Section 8.2 expressly covers commencement of or participation in patent litigation against the Dedicator or anyone else. Such participation supplies no ACD termination trigger. The separate question whether a particular claim or act was ever licensed remains open. [§8.2](ACD-1.4.txt#L397-L405)
 
 **適用例（ACD-1.4）**　配布者が Dedicator 以外の者に対する特許訴訟に加わっても、§8.2 により、Dedicator はこの Dedication の下でそれを理由に §8.1・§8.4 の特許許諾を終わらせることはできない（Dedicator に対する訴訟でも同じ）。下流の利用者が特定の行為を続けられるかを判断する際は、その請求項と行為がもともと許諾の対象かを確認する。
