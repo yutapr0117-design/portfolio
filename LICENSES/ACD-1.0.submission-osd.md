@@ -144,7 +144,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   **What must the recipient do?** Section 2.3 requires no click-through
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
-  You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
+  You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)* Test the initial application too. A Dedicator places a printed slip naming the Autonomous Commons Dedication and version 1.4 with an identified program on tape. [Sections 16.1–16.2](ACD-1.4.txt#L635-L661) allow the name and version route even without a scanner, registry lookup or SPDX field. A recipient printing the same slip later cannot by that act establish that the upstream owner dedicated the program.
 
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
