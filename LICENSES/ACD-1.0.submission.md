@@ -91,19 +91,21 @@ discussion is visibly accounted for rather than repeated.
 
 **Check the public XML separately.** The XML linked in §A is this project's encoding.
 Its availability proves neither SPDX registration nor OSI approval. From the repository root,
-after checking the frozen files, compare that link with the pinned 1.4 XML before citing it.
+after checking the frozen files, compare that link with the XML's pin in `FROZEN.md` before citing it.
 
 ```sh
 (
-  set -e
-  tmp=$(mktemp -d)
-  trap 'rm -rf "$tmp"' EXIT
-  curl -fsSL https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.spdx.xml -o "$tmp/public.xml"
-  cmp LICENSES/ACD-1.4.spdx.xml "$tmp/public.xml"
+  set -eu
+  path=LICENSES/ACD-1.4.spdx.xml
+  pin=$(awk -v p="$path" '$2 == p && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ { n++; h=$1 } END { if (n != 1) exit 1; print h }' LICENSES/FROZEN.md)
+  tmp=$(mktemp)
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL -o "$tmp" "https://yutapr0117-design.github.io/portfolio/$path"
+  printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
 )
 ```
 
-Stop on a mismatch or fetch error. A passing comparison for the plain text in §D does
+Stop on a failed download, a missing or duplicate pin, or a mismatch. A passing comparison for the plain text in §D does
 not check this second URL. The XML cannot replace the plain-text attachment.
 
 ---
