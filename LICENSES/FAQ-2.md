@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -465,6 +465,67 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A maintainer includes a translation whose submitter expressly chose other terms. A mirror later redistributes the package. Who promised to identify the exception? The undertaking attaches to the Dedicator who included the material or caused its inclusion. It calls for identification accompanying the Work. Its text does not impose the undertaking on the mirror merely for receiving or redistributing the package. [§2.6](ACD-1.4.txt#L168-L182)
 
 **適用例（ACD-1.4）**　投稿者が提出時に別条件を指定した翻訳を作品に含める場合、§2.6 で対象外の素材を識別できる表示を約束しているのは、その翻訳を含めた、または含めさせた適用者である。完成したパッケージを受け取って再配布しただけのミラーには、この約束は課されない。
+
+<a id="published-fork"></a>**A33 の続き — ACD の作品に会社が自社の特許の機能を足し、patch は送らずに自分で公開した。その版を使う人は、会社から許されているのか。**（2026-12-30 追加・issue 24145）
+
+**問いの出所**: ACD に向けて問われた記録は無い。Carlo Piana 氏が 2025-12-01 に、寄与の出し方を定義していない別の提出で、受け取って広げて再配布することは寄与になるのか、特許の条はそれに及ぶのかと問うた。
+
+> **English (ACD-1.4):**
+>
+> **Not by ACD-1.4 alone. The original author's permission stays with You. The company has given You
+> nothing for its own additions unless it applied the Dedication to them.** A copy of the ACD-1.4 text at the top of the
+> company's repository does not show that it did.
+>
+> The question is Carlo Piana's, about another submission, in December 2025: [*"Would taking the software, extending it and redistribution make a contribution?"*](rounds/2025-12-license-review-qmdeve-piana-authors-contributors-observed.txt#L30-L30)
+> They asked whether the patent provision would then apply, since nobody had "contributed" to anyone in particular.
+>
+> A person gives rights under ACD-1.4 in one of two ways: by placing a notice in order to apply it (Sections 1.4 and 16.1), or by
+> submitting a Contribution (Sections 1.9 and 2.6). Publishing one's own version is not plainly either.
+>
+> | What the company did | Its own additions | The original Work inside its version |
+> | :-- | :-- | :-- |
+> | Kept the author's notice, and said nothing about its changes | **No permission that we can point to, for copyright or for patents** | Yours as before (Section 4.6) |
+> | Put its own ACD-1.4 notice on the changes, or on the whole version | Licensed. The company is a Dedicator of what it holds. Its patents are licensed where the feature in its version is what infringes (Section 8.1) | Yours as before |
+> | Sent the changes to the project as a patch | Licensed as a Contribution, unless it said otherwise when sending it (Section 2.6) | Yours as before |
+> | Published under its own terms, which Section 4.5 lets it do | Whatever those terms say | Yours as before |
+>
+> The author cannot fill the gap in the first row. Section 8.1 covers the author's own patents, and Section 2.7 says that
+> the Dedication reaches only rights the Dedicator holds.
+>
+> **Approved licences differ here, and the difference follows copyleft.**
+>
+> | Licence | Who gives a contributor's permission | Someone who only publishes a changed version |
+> | :-- | :-- | :-- |
+> | EPL-1.0 | [*"any person or entity that distributes the Program"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L33-L33) | Included |
+> | GPL-3.0 | [*"a copyright holder who authorizes use under this License of the Program or a work on which the Program is based"*](rounds/2026-12-22-approved-licences-holder-grantor-patent-control-spdx-snapshot.txt#L19-L19) | Included, because a changed version has to go out under the GPL |
+> | Apache-2.0 | Those whose Contribution [*"has been received by Licensor and subsequently incorporated within the Work"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L23-L23) | Not by that definition |
+> | ACD-1.4 | A Dedicator (Sections 1.4 and 2.6) | Not by staying silent |
+>
+> A licence that lets people publish changes on any terms cannot also make them license those changes. ACD-1.4 chose the
+> first (Section 4.5), as MIT and Apache-2.0 do. We see no conflict with OSD 3, which asks that derived works be
+> allowed under the same terms, or with OSD 7, because the rights the author attached still reach everyone.
+>
+> **Against us.**
+>
+> 1. **The recipient is easily misled.** They see "ACD-1.4" and read "every right given away, patents
+>    included". Nothing in ACD-1.4 warns them, and Section 10.2 lets the company leave its changes unmarked.
+> 2. **The words can be read the other way.** Pushing changes to one's own public repository might be called submitting them to
+>    *"a repository or forum"* that offers the Work with the notice (Section 1.9). A
+>    recipient may argue that, and Section 15.1 prefers the reading that grants more. We would not rely
+>    on it. The answer just above (A33) reads a kept tag in favour of the person who made the changes; this is the
+>    cost of the same reading, seen from the other side.
+> 3. **The later text settles it, against the recipient.** ACD-1.6 says that leaving a received notice in place,
+>    *"even where one adds material of one's own beside it"*, is not by itself applying the Dedication
+>    (its Section 10.2).
+>
+> **What to do.** Before You rely on a changed version, look for a notice that the publisher placed for its own changes, and ask for one if there is none. If
+> You publish a changed version and mean to give Your changes away, put Your own notice on them. A law may
+> also imply a permission when a patent owner hands out the program itself. That is outside this
+> text, it differs by country, and we have not settled it here. No lawyer has read this answer.
+
+**なぜこう答えるか**: 上の A33 は、手を入れた人の側（自分の改変まで手放したことになるのか）に答える。受け取った人の側（その改変は許されているのか）と特許は、どの面にも無かった。寄与の答え（A23・反論の地図 O31）は patch を送った会社だけを扱う。決める側の人が同じ形を別の提出で問うているので、隙を自分から先に述べる。
+
+**逆側**: (1) 「全部手放す」と読まれるライセンスの看板の下に、許されていない部分が在りうると自分から書くことになる。採用をためらわせる向きである。(2) 比べた 4 本は定義の文だけを写しで照らした。EPL-1.0 と GPL-3.0 の特許の許諾の条は、ここでは条の語に当てていない。(3) 表の 1 行目は我々の読みで、判決は無い。**1.8 を開いたとき**: 受け手への警告を本文に足すかは、語数（B3）と比べて決める。通知のひな型に「この通知が及ぶのは、置いた人の素材だけ」と 1 句足す案がいちばん短い。
 
 ### A34. 自分の作品の一部（例: `corpus/`）だけは学習に使わせたくない。opt-out の通知を置けば ACD から外れるか
 
