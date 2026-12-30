@@ -110,7 +110,7 @@ License URL:                    https://yutapr0117-design.github.io/portfolio/LI
 Steward:                        Yuta Yokoi (横井雄太)
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
 ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
-Third-party Endorsement:        None (no Debian, FSF or Fedora review)
+Third-party Endorsement:        None documented for ACD-1.4 (recheck before submission)
 Proposed Tags:                  None
 ```
 
