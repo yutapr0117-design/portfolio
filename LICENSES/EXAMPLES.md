@@ -455,6 +455,8 @@ A distributor’s checklist points translators to §16.5 for the conditions on u
 
 A museum names its metadata export in the ACD notice. Each row links to a digital image held elsewhere. Both definitions of Work explicitly include metadata and turn on the material to which the Dedicator applied the instrument. The public-discussion text also says in whole or in part. Its omission in the candidate does not itself add the linked images to the notice. Inspect what the museum actually identified before treating the collection as a single licensed object.
 
+**A private schema changes meaning.** In release A a field holds only a locator. The private schema’s next edition permits image data in that field. [ACD-1.4 §15.5](ACD-1.4.txt#L622-L626) addresses references to laws. It does not itself import each new edition of a private vocabulary into an old notice. For release B, inspect the actual payload and the scope of the [notice](ACD-1.4.txt#L648-L661). If legislation incorporates a schema, first identify which edition it adopts.
+
 [ACD-1.0 §1.2](ACD-1.0.txt#L43) · [ACD-1.4 §1.3](ACD-1.4.txt#L79).
 
 ### An editor selects generated illustrations
