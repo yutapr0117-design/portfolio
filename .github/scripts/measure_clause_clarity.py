@@ -77,6 +77,12 @@ def sentences(text):
 
 
 def row(name, text):
+    """
+    >>> row("at threshold", "word " * 45)[5]
+    0.0
+    >>> row("above threshold", "word " * 46)[5]
+    100.0
+    """
     ss = sentences(text)
     if not ss:
         raise ValueError(f"{name}: 測定できる文が無い")
@@ -230,7 +236,7 @@ def diff(here):
     ra, rb = row(a_name, a), row(b_name, b)
     wa, wb = len(a.split()), len(b.split())
     print("words = 条項部分 (1. DEFINITIONS 〜 END OF TERMS) の語数。草案冒頭の申告 (題名から) とは範囲が違う")
-    print(f"{'':16}{'words':>7}{'sents':>7}{'mean':>7}{'45+%':>7}{'sub2%':>7}")
+    print(f"{'':16}{'words':>7}{'sents':>7}{'mean':>7}{'>45%':>7}{'sub2%':>7}")
     for r, w in ((ra, wa), (rb, wb)):
         print(f"{r[0]:16}{w:>7}{r[1]:>7}{r[2]:>7}{r[5]:>7}{r[7]:>7}")
     print(f"{'diff':16}{wb - wa:>+7}{rb[1] - ra[1]:>+7}{round(rb[2] - ra[2], 1):>+7}{round(rb[5] - ra[5], 1):>+7}{round(rb[7] - ra[7], 1):>+7}")
@@ -292,7 +298,7 @@ def run():
             rows.append(row(lid, fh.read()))
     if missing:
         raise ValueError(f"比較対象の本文が無い: {missing}。--fetch で取得してから比較する")
-    hdr = ("licence", "sents", "mean", "median", "max", "45+%", "enum%", "sub2%")
+    hdr = ("licence", "sents", "mean", "median", "max", ">45%", "enum%", "sub2%")
     print(f"{hdr[0]:16}{hdr[1]:>6}{hdr[2]:>7}{hdr[3]:>8}{hdr[4]:>6}{hdr[5]:>7}{hdr[6]:>7}{hdr[7]:>7}")
     for r in rows:
         print(f"{r[0]:16}{r[1]:>6}{r[2]:>7}{r[3]:>8}{r[4]:>6}{r[5]:>7}{r[6]:>7}{r[7]:>7}")
