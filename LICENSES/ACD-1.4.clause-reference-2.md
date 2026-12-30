@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -20,6 +20,45 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **9.2** | **Work のどの部分についても権利が存在するとは表明しない**。機械生成物について権利も主張しない。権利が無ければ、利用者が既に持つ自由に、**その権利について**は何も足さず何も奪わない（1.3 で [*"as to that right"*](ACD-1.4.txt#L451-L456) を足した・E37）。**本 Dedication が届く権利**が存在する、または後に存在するとされたときは、*"this Dedication applies to it"*。何が届くかは §11.4 が述べる。1.0〜1.3 はここで §3〜§8 と §12 を列挙し、それらが全面的に適用されると書いていた。1.4 草案で今の形に替えた（E72・T34） | 権利の存在を前提にせず、存否のどちらに決まっても本 Dedication が働くように、両方の場合を書いた文。1.0 の参照はこれを「どちらに転んでも利用者の立場が変わらない」と説明していたが、**1.4 の文はそこまで言わない**。第 2 文は**その権利について**だけ述べ（E37）、第 3 文は**本 Dedication が届く権利**だけを拾う（E72）。存在しても届かない権利（§11.4 が外す Dedicator 以外の者の権利など）に §9.2 は何も与えない。人格権に届くのも *"Moral Rights to the extent stated in Section 12"* までなので、存否によって利用者の立場が変わる場面は残りうる。受領者がどの部分が機械生成物かを判定しなくてよいこと（どの許可もその答えに依らない）は §9.3 が受け持つ。**E37**: 全体についての言明と読むと、著作権の無い機械生成コードにも §8 の特許許諾と §5.2 の約束が働くことと食い違った。errata は、§9.3 と §15.1 で既に受領者に有利に解けるとしたうえで、解く必要そのものをなくしたとしている。**E72**: 列挙は §5 を「権利がある場合に働く節」の側に置き、§13・§14 を挙げていなかった。このため、権利の無い部分には §5.2(b) も免責も及ばないと読めた。errata は、§11.4・§13.1・§15.1 がどちらの読みにも答えるので、どちらも強くないとしている。列挙だけ外して「全面的に」を残すと、§15.1 と組んで §11.4 の *"It reaches nothing else"* と §12 の限定を越える読みを生むので、それも外した。§5・§13・§14 を名指す文を足す案は、同じ推論を §2・§10・§15・§16 について生むので採らなかった。**逆側**: 働く節を 1 文で示さなくなった。何が届くかを知るには §11.4 を読む必要がある |
 | **9.3** | **どの部分が機械生成物かを判定する義務を負わない**。どの許諾も、その問いにも、法域ごとの答えにも、答えが後で変わるかにも左右されない。1.0 から変わっていない | 実務上ここが最も重要。判定の義務があると、使うたびに調査の手間がかかる。§4.4 とともに「判定しなくてよい」と読者に告げる文で、1.2 では同じ形を §8.6・§12.2 にも写した（E26）。E72 で入った「届く権利か」も、条件は権利があるかどうかで、受領者に判定を求めるものではない。errata（E72 の逆側）はこの理由で §9.3 は崩れないとしている。**逆側**: 減るのは受領者の手間だけで、裁判所の解釈のばらつきは減らない（E26） |
 | **9.4** | §9 は**由来の事実を否定しない**。人が作成を指示したなら、法の上でどう扱われても、それは歴史上の事実として残る。そのことを述べる必要があるかは §10 が決め、**虚偽の著作者表示は §11.3 が扱う**（[*"Section 11.3 governs a false claim of authorship"*](ACD-1.4.txt#L463-L466)。1.0〜1.3 は §11.3 が「許せない理由」を述べると書いたが、T77 が §11.3 の理由の文を外したので、同じ T77 で語を替えた）。1.4 草案は、自分の節を指す語を *"Section 9"* と番号で書いた（E57・0 語） | 「権利が無い」ことと「誰が作ったか」は別の問題だと切り分ける。**E57**: 本文で自分を指す「この Section」は、ほとんどが自分の条を指す。ところがここでは §9 全体を指しており、同じ語が 2 つの範囲を指していた。番号で書けば、読み手は何も推し量らずに済む。**逆側**: §15.5 に規則を足す案もあった。ただし約 15 語かかり、§15.5 を読まない読み手には効かない |
+
+### An AI rewrites a GPL or LGPL program, and the maintainer puts ACD-1.4 on the result. Is the old licence gone? (English, added 2026-12-30)
+
+*Reference material (issue #22342); the owner answers in their own words.*
+
+**No. ACD-1.4 gives away what the Dedicator holds and nothing else (§2.7). Whether the old licence still reaches the new code is a question of copyright law, and
+putting a notice on the code does not answer it.**
+
+The question is a live one. In March 2026 the maintainer of chardet, a Python library, had an AI rewrite it and moved it from the LGPL to MIT. The first author called that
+[*"an explicit violation of the LGPL"*](https://lwn.net/Articles/1061534/); the maintainer called the result an independent work. Richard Fontana wrote on
+20 March: [*"I don't currently see any basis for concluding that chardet 7.0.0 is required to be released under the LGPL."*](https://github.com/chardet/chardet/issues/334)
+We know of no court decision on it. On `license-discuss`, Bruce Perens told readers to have an AI re-implement any program,
+[*"put it under a different license, and wonder"*](rounds/2026-09-05-license-discuss-weak-copyleft-thread-observed.txt#L54-L54) how much meaning copyright and licensing still have for open source.
+
+| What the new code is | What ACD-1.4 on it does |
+|---|---|
+| It holds **no** protected expression from the old program | The old licence has nothing to attach to. ACD-1.4 gives You whatever rights the Dedicator has in the new code, which may be none (§9.2) |
+| It **still holds** some, copied or adapted, whoever or whatever typed it | For that part ACD-1.4 gives You nothing unless its owner is also a Dedicator (§§1.4, 2.7). The old licence's terms still apply to it, and §4.5 does not let You ignore them, because it speaks only of the licence the Dedicator gave |
+| The Dedicator **wrote part of the old program**, and that part survives in the new one | The Dedicator's own rights in the part that survives are given, because it is in the Work (§§1.3, 1.5). The old program itself is not covered, and other contributors' parts are not |
+
+**Section 9.3 does not say otherwise.** It says that You need not work out which parts a machine wrote, because no permission *in ACD-1.4* depends on it. It does not say that the machine's
+output is free of other people's expression. That the model saw the old code in training does not decide it either; what matters is what is in the output.
+
+**Does ACD-1.4 make this easier to do than another licence?** In what it permits, no: MIT and 0BSD can be put on the same file, and chardet
+[went to MIT and then to 0BSD](https://heathermeeker.com/2026/04/09/the-chardet-controversy-open-source-and-the-ai-clean-room/). In what a later reader can see, somewhat: nothing in ACD-1.4 has to travel with
+the code (§10.2), so the fact that it began as a rewrite can be lost. And nothing in ACD-1.4 makes the Dedicator say so in the first place. The promise in §2.6 to identify other people's material covers contributions
+made on other terms, not text that a tool reproduced. The Dedicator does not warrant that using the Work infringes nobody's rights (§13.2).
+
+**Is that an Open Source Definition problem?** We do not think so. The ten criteria ask what a licence permits and forbids. None asks whether the person applying it owned everything, and no
+approved licence we know of can cure that by its own words. It is a reason to check a project, not a reason to prefer one text.
+
+**What people can do.** A Dedicator who used a tool to rewrite somebody's program should name that program and say how the rewrite was made. A file they are unsure of can be left out
+of the Dedication by a narrower notice (§16.2). A user who sees that a project changed licence with a rewrite should compare the two versions before relying on the new notice.
+
+**What this does not settle.** Where copying ends and an independent work begins differs by country, and no lawyer has read this answer.
+
+**なぜ足すか**: ACD は AI が書いた作品を対象にし、通知も帰属も求めない。だから「コピーレフトを洗い流す道具ではないか」と問われやすいのに、審査者向けの冊に答えが無かった（`against.md` #175 が *origin-laundering* に答えが無いと認めるだけ）。**逆側**: (1) 「見えにくくなる」と自分から認めるので、来歴を重く見る審査者には反対の材料になる。(2) 許しの中身が MIT・0BSD と変わらないと述べると、「それなら要らない」という重複の問いに戻る。違いは特許と学習の明示の許しで、この問いとは別である。(3) Fontana 氏の文は chardet の 1 件についてで、ACD についてではない。AI が作った物に MIT などを付けるのが合うかは、同氏も別の問いとしていた。(4) LWN・GitHub・Meeker 氏の頁は 2026-12-30 に道具がモデルを通して返した字で読み、写しは `rounds/` に無い。
+
+**次の版で比べること（issue #22342）**: 2.6 の約束を、Dedicator が**知っている**他人の素材（道具が写した分を含む）へ広げるか。逆側: 知らなければ約束は働かず、「知っていた」の争いを Dedicator に負わせ、語数もかかる。採否は 5 人の判断。
 
 ## §10. ABSENCE OF CONDITIONS
 
