@@ -57,6 +57,29 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   exclusivity, check the acts, territory and term it covers and any right you kept to license
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
   the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
+- **If you already license one of your patents for money, look for a "most favoured licensee" clause before you apply ACD.** *(2026-12-30)*
+  Such a clause promises an earlier licensee the benefit of any better terms you give to someone later. ACD is a free licence to everyone, so it may be such a term.
+
+  **It can cost real money.** In 2005 a bank bought a paid-up patent licence for $70 million. Its contract said that the bank
+  [*"will be entitled to the benefit of any and all more favorable terms with respect to such Licensed Patents"*](rounds/2026-12-30-us-ca5-datatreasury-most-favored-licensee-snapshot.txt#L17-L17).
+  Seven years later the patent owner licensed a smaller bank for far less. In 2016 a United States court of appeals held that the contract
+  [*"requires the court to apply the MFL clause retroactively and grant a refund"*](rounds/2026-12-30-us-ca5-datatreasury-most-favored-licensee-snapshot.txt#L21-L21):
+  $69 million. One judge disagreed about the refund. (The dates and amounts of the two licences are from [a law firm's note on the case](https://www.finnegan.com/en/insights/articles/most-favored-licensee-clause-entitles-paid-up-licensee-to-refund.html).)
+
+  **Who bears it under ACD-1.4, if your contract has such a clause** (the test of control came in with that version)**:**
+  - **You own the patent claim:** you do. The claim is licensed whatever your contract says (§8.1; §8.5's test does not reach claims you own, [E91](ACD-1.0.errata-2.md)), and you cannot
+    end that licence under ACD when the bill arrives (§8.2). People who use the work keep what you gave them.
+  - **You only control the claim, as an exclusive licensee for example:** perhaps the people who use the work. A claim counts as controlled only if you can license it
+    [*"without breaching an obligation to, or incurring a payment to, another person"*](ACD-1.4.txt#L431-L433). A refund looks like such a payment; a lower royalty from then on looks less like one.
+    If the test fails, the claim is outside the licence (§8.1, §8.4) and outside the promise not to assert (Section 8.6 of ACD-1.4), and nothing in ACD-1.4 makes you tell anyone.
+  - **If you apply ACD-1.6:** its licence asks the same test of claims you own as well (Sections 1.7 and 2.3), but its promise not to assert covers an owned claim whether or not the test is met (Section 2.5(b)).
+
+  **What to do.** Search your patent contracts for "most favoured", "more favourable terms" and a duty to report later licences. If you find one, settle it with that licensee
+  first, or leave out of the release what the patent covers. An approved licence with a free patent grant, such as Apache-2.0, raises the same question; ACD-1.4 raises it for more acts, because §8.4 also covers models and outputs.
+
+  **What points the other way.** ACD licenses the work and what comes from it, not everything the patent covers, so an owner can argue that it is no better term for the whole contract. The same court also quoted
+  a view that the earlier licensee may have to [*"accept all the terms of any later license, good and bad,"*](rounds/2026-12-30-us-ca5-datatreasury-most-favored-licensee-snapshot.txt#L26-L26) and ACD has
+  no bad terms to accept. We found no decision about an open source licence, in a short search. The case is one United States court reading one contract; we read passages, not the whole opinion. No lawyer has checked this.
 - **If you act for a university or a public laboratory, the grant is the institution's, not one team's.** In ACD-1.4 the licences of Sections 8.1 and 8.4 are under every claim the applying entity owns, whichever department made the invention, within what those Sections reach. If you can give only the author's own inventions, use ECL-2.0, an approved licence with that limit. Check your funding agreements and, for a US federal agency, 35 U.S.C. 209(f) before you apply ACD; the reasons are in [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §8, the question on universities.
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. In ACD-1.4 the exceptions cover patent infringement, trademark or name rights, false representations, and an agreed payment for providing a copy or a service other than permission to use the work. Read literally that reaches

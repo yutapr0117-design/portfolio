@@ -1,0 +1,30 @@
+Source: https://www.ca5.uscourts.gov/Opinions/pub/15/15-40905-CV0.pdf
+Law: JP Morgan Chase Bank, N.A. v. DataTreasury Corp., No. 15-40905 (5th Cir. May 19, 2016), on a most-favored-licensee clause in a patent license
+Articles: Q1, Q2, Q3, Q4, Q5 (5 sections below; 10 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-30 21:25:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 9ab277719f1d6adad52e8758a0c2b65d2488fcb3e329e09737bc3f54cd770113 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 8.1, 8.2, 8.4, 8.5, 8.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Q1: the clause (Section 9 of the parties' agreement), as quoted at page 4 of the opinion =====
+(Note) https://www.ca5.uscourts.gov/Opinions/pub/15/15-40905-CV0.pdf
+(Note) JP Morgan Chase Bank, N.A. v. DataTreasury Corp., No. 15-40905, United States Court of Appeals for the Fifth Circuit, filed 19 May 2016. DTC is the patent owner, JPMC the earlier licensee.
+"If DTC grants to any other Person a license to any of the Licensed Patents, it will so notify JPMC,"
+"JPMC will be entitled to the benefit of any and all more favorable terms with respect to such Licensed Patents."
+===== Q2: what the majority held, pages 12 to 13 =====
+(Note) On the owner's argument that the clause works only for the future.
+"reaches an unreasonable result"
+"the MFL clause requires the court to apply the MFL clause retroactively and grant a refund"
+===== Q3: the later license, page 4, quoting the district court =====
+"On October 1, 2012, DTC entered into such a license agreement with non-party Cathay General Bancorp (Cathay)."
+===== Q4: comparing two licenses, page 16, and taking the later one whole, pages 19 to 20, quoting Professor Dratler =====
+"two paid-up lump-sum licenses are much closer to an apples-to-apples comparison than a running royalty license"
+"require the favored licensee to accept all the terms of any later license, good and bad,"
+"as a condition of receiving the benefit of any more favorable terms."
+===== Q5: the purpose of such a clause, page 9 note 13, quoting a treatise =====
+"The purpose of a most-favored licensee clause is to protect a licensee from a competitive disadvantage"
+"resulting from more favorable terms granted to another licensee."
