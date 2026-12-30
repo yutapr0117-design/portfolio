@@ -214,7 +214,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > **Yes, and nobody has to keep track in order to use the result. What differs from part to part is how much each author promised.**
 >
 > **Why there is no conflict.** Two licences clash when one asks for something the other forbids. That can happen inside one family: a copyleft licence may ask that the whole program
-> be under that very version. Neither of these two asks a recipient for anything: ACD-1.4 says so in Sections 4.3, 4.5 and 10.1, and ACD-1.6 in Sections 4.1 and 4.3. So a part under ACD-1.4, a part under
+> be under that very version. Neither of these two asks a recipient for anything: ACD-1.4 says so in Sections 4.3, 4.5 and 10.1, and ACD-1.6 in Sections 4.1 and 4.3 (apart from what its Section 4.1 keeps for Sections 7.2 and 8). So a part under ACD-1.4, a part under
 > ACD-1.6 and your own code can go into one product, and the product can be under terms you choose. The one person with a limit is an author, who may not put restrictions back on their own part
 > (ACD-1.4 Section 4.5, last sentence; ACD-1.6 Section 4.3, last sentence).
 >
@@ -224,7 +224,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > |---|---|
 > | Alice's file names 1.4, Bob's names 1.6, and Carol ships both | You have 1.4 from Alice and 1.6 from Bob. Carol cannot change either (ACD-1.4 Section 2.7; ACD-1.6 Section 6.1) |
 > | Carol puts one notice, "ACD-1.6", on the whole package | It gives what Carol holds. It does not move Alice's part to 1.6, although a reader may think so |
-> | Alice later applies 1.6 to her own file as well | You keep 1.4, because it cannot be withdrawn (Section 2.2), and you get 1.6 in addition |
+> | Alice later applies 1.6 to that file as well | You keep 1.4, because it cannot be withdrawn (Section 2.2), and you get 1.6 in addition |
 > | A project changes its notice from 1.4 to 1.6 | Earlier contributions stay under 1.4 unless each contributor applies 1.6 too. Later ones follow the notice shown when they are sent |
 >
 > **Where the difference can matter.** Neither text gives more than the other everywhere. Two examples:
