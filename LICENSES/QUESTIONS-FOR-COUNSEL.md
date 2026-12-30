@@ -703,7 +703,7 @@ infringement side, so ACD-1.4 removed it. One consequence follows: that sentence
 that could be read as an implied choice of each place of use, so without it, on the contract side,
 Rome I Article 4(2) may point to the Dedicator’s habitual residence if its conditions are met;
 Article 4(3) can displace that result. Which connecting rule would govern ACD, and what cost or
-predictability would that produce for a recipient sued abroad?
+predictability would that produce for a recipient sued abroad? Two Dedicators resident in different states supply distinct routines in one file. Keep the forum, recipient and act fixed. Does the several operation in [§1.4](ACD-1.4.txt#L84-L89) require a separate connecting analysis for each grant under §15.3? Which facts could still point both to the same law?
 
 **The phrase "the law" in other clauses (added 2026-11-23).** Five places limit an effect *"to the fullest
 extent the law permits"* (§2.8, the paragraph of §5.2 after (d), §5.3, §6.4, §12.4); two say *"permitted by the law of each
