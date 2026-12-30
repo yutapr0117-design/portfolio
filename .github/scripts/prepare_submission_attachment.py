@@ -20,6 +20,8 @@ import re
 import sys
 import tempfile
 
+from _lib_freeze_data import freeze_rows
+
 if sys.version_info < (3, 10):
     raise SystemExit("ERROR: prepare_submission_attachment.py requires Python 3.10+")
 
@@ -41,14 +43,11 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     raw = source.read_bytes()
     inputs[source] = raw
     freeze_text = "\n".join(inputs[frozen].decode("utf-8").splitlines())
-    tables = re.findall(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", freeze_text, re.M | re.S)
     rel = f"LICENSES/{source.name}"
-    pins = [line.split() for table in tables for line in table.splitlines()
-            if line.split() and line.split()[-1] == rel]
-    if (len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", freeze_text)) != 1
-            or len(pins) != 1 or len(pins[0]) != 2 or not re.fullmatch(r"[0-9a-f]{64}", pins[0][0])):
+    pins = {path: sha for sha, path in freeze_rows(freeze_text)}
+    if rel not in pins:
         raise ValueError(f"FREEZE-DATA must pin {rel} exactly once")
-    if hashlib.sha256(raw).hexdigest() != pins[0][0]:
+    if hashlib.sha256(raw).hexdigest() != pins[rel]:
         raise ValueError(f"frozen source hash differs: {rel}")
 
     lines = raw.splitlines(keepends=True)
@@ -125,7 +124,7 @@ def self_test() -> int:
              "missing-pin", "duplicate-pin", "wrong-pin", "header-changed", "body-changed", "missing-separator",
              "duplicate-separator", "empty-body", "wrong-version", "wrong-lines", "wrong-words", "wrong-hash",
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
-             "malformed-freeze-block", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
+             "malformed-freeze-block", "unfinished-marker", "bad-pin-row", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
     failed = []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="acd-attachment-test-") as tmp:
@@ -156,6 +155,10 @@ def self_test() -> int:
             freeze = "<!-- FREEZE-DATA: synthetic -->\n```\n" + pins + "```\n"
             if case == "malformed-freeze-block":
                 freeze += "<!-- FREEZE-DATA: broken second block -->\nnot a table\n"
+            if case == "bad-pin-row":
+                freeze = freeze.replace(pin, pin + "incomplete pin\n")
+            if case == "unfinished-marker":
+                freeze += "<!-- FREEZE-DATA"
             (licenses / "FROZEN.md").write_text(freeze)
             marker = "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n"
             if case == "missing-target":
