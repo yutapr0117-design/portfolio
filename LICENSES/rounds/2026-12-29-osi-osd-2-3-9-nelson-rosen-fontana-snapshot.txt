@@ -1,0 +1,80 @@
+Source: https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/
+        https://lists.opensource.org/pipermail/license-review_lists.opensource.org/
+Law: Messages in the public archives of license-discuss and license-review about OSD 2, 3 and 9. Not a statute
+Articles: D1: Russell Nelson, license-discuss, Tue Sep 21 15:28:08 UTC 2004, D2: Russell Nelson, license-discuss, Tue Sep 21 15:57:19 UTC 2004, D3: Bob Scheifler, license-discuss, Tue Sep 21 16:15:10 UTC 2004, D4: Russell Nelson, license-discuss, Tue Sep 21 18:12:24 UTC 2004 and Wed Sep 22 05:47:49 UTC 2004, D5: Russell Nelson, license-discuss, Wed Sep 22 13:34:47 UTC 2004, D6: Russell Nelson and John Cowan, license-discuss, Wed Sep 22 18:11:06 UTC 2004 to Thu Sep 23 03:16:22 UTC 2004, D7: Lawrence Rosen, license-discuss, Sat Sep 27 15:32:14 UTC 2008, D8: Richard Fontana, license-review, Thu Aug 13 20:39:45 UTC 2026 (8 sections below; 40 lines of verbatim passages, 19 note lines)
+Retrieved: 2026-12-29 12:32:10 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2a428a040ddc32e59620e78a3768e3bd210379a064a7806053bc501702439e3f (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.2, 8.2, 10.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== D1: Russell Nelson, license-discuss, Tue Sep 21 15:28:08 UTC 2004 =====
+(Note) The page address of each message stands under its heading. The tool was given the page address and asked for the author's words sentence by sentence; for D8 it was also given the words "much of a stretch" from our earlier quotation, and then the opening words of sentences it had already returned. It returns long sentences in pieces of under 125 characters, kept here one to a line.
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008624.html
+(Note) The first two lines are Bob Scheifler's question, as Nelson quotes it. The answers are Nelson's.
+"For the avoidance of doubt (I hope), here's a more fleshed out license"
+"Does the Simplistic Compatibility License conflict with the OSD?"
+"Yes, because one of the modifications that a license has to allow people to make is a transformation"
+"from source to executable form."
+"Daniel J. Bernstein prohibits distribution of modified binaries, therefore his otherwise excellent code"
+"(qmail, djbdns, daemontools, ucspi-tcp, etc.) is not open source."
+===== D2: Russell Nelson, license-discuss, Tue Sep 21 15:57:19 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008625.html
+(Note) The first line is Lawrence Rosen's question about an example that Nelson had called approvable the day before (BSD terms for everybody except one named person, who must use the GPL). The rest is Nelson's answer.
+"Why would that be approvable?"
+"it wouldn't be."
+"/me needs to re-read the OSD every once in a while."
+"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."
+===== D3: Bob Scheifler, license-discuss, Tue Sep 21 16:15:10 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008626.html
+(Note) About the sketch. "Yes" answers the remark that the sketch seems to rule out non-compatible binary distributions.
+"Yes, the intent is to only permit distribution of compatible binaries."
+"I have no actual intent to use such a license."
+===== D4: Russell Nelson, license-discuss, Tue Sep 21 18:12:24 UTC 2004 and Wed Sep 22 05:47:49 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008639.html
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008644.html
+(Note) The first and third lines are Scheifler's, as Nelson quotes them. The second line answers the first, and the last two answer the third.
+"Is the intent of OSD#3 to require that open *source* licenses be open *source and binary* licenses?"
+"Yes, because translating source into binary is a modification."
+"OSD #2 says that redistribution of compiled binaries must be permitted;"
+"Typo, sorry, that's OSD #3."
+"A compiled binary is a derived work."
+===== D5: Russell Nelson, license-discuss, Wed Sep 22 13:34:47 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008647.html
+(Note) The first two lines are Bob Scheifler's, as Nelson quotes them. The answers are Nelson's.
+"OK, but my license sketch does allow distribution in compiled form, albeit with restrictions."
+"Does it violate OSD#2?"
+"Yes."
+"If you're free to do something, albeit with restrictions, then"
+"you're NOT free to do something because there are restrictions."
+===== D6: Russell Nelson and John Cowan, license-discuss, Wed Sep 22 18:11:06 UTC 2004 to Thu Sep 23 03:16:22 UTC 2004 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008655.html
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008673.html
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2004-September/008687.html
+(Note) The first two lines are Nelson's, of OSD 3 (the "latter" is the reading that a licence must allow all modifications and derived works). The next two are Cowan's reply. The last two are from Nelson's answer to Cowan.
+"Neither does it say "The license must allow all modifications and derived works.""
+"We, however, behave as if it says the latter, not the former."
+"We don't behave that way."
+"We call the GPL an open-source license, though it does not permit *every* sort of derivative work to be made."
+"Indeed, yes."
+"Were it a new license to be approved, I would have words with them about it."
+===== D7: Lawrence Rosen, license-discuss, Sat Sep 27 15:32:14 UTC 2008 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2008-September/016064.html
+"All of ASF's open source software includes source code which is available for free download."
+"If some other company were to apply the Apache License 2.0 to their own software but then"
+"not actually provide you with source code to that software, that's not open source as I understand it."
+===== D8: Richard Fontana, license-review, Thu Aug 13 20:39:45 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-August/006130.html
+(Note) On OpenMDW-1.1. The message then quotes the text of OSD 9 and the definition of "Model Materials"; those are left out.
+"BTW I think the concern I'm raising can be anchored to some degree in the OSD."
+"prevailing community interpretation of the GPL in mind."
+"I don't think it's much of a stretch to think of defensive termination provisions as "restrictions"."
+"Apache-2.0 was thought to be incompatible with GPLv2 was its patent termination provision, and (with"
+"OSD 9 was one of the main bases of concern about SSPL, because SSPLv1 seemed to require that"
+"The point I'm raising is that to have a copyright (and perhaps even patent) defensive termination"
+"provision apply across the whole set of conceptually distinct things, such that a claim against one"
+"item triggers termination of rights in another item, is possibly an OSD 9 violation, somewhat masked"
+"by the fact that the same license is being used for everything, by design."
