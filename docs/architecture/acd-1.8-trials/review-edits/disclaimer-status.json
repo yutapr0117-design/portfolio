@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.review-responses.md",
+  "old_text": "1.4 の §1.4 は Dedicator を *\"to the extent that person or entity holds or may hold\"* 権利と書くので、権利が何も無ければ適用者は Dedicator でなく、§13 と §14 が誰も守らない、と読まれうる（正誤表 E93・1.5 で閉じた）。*may hold* の語が大半に答えるが、上の英文の「免責を述べている」は、この読みが立たないことを前提にしている。",
+  "prior_17": "1.4 の §1.4 は Dedicator を、権利を持つ、または持ちうる限りで（*\"to the extent that person or entity holds or may hold\"*）定めていたので、権利が何も無ければ適用者は Dedicator でなく、§13 と §14 が誰も守らない、と読まれえた（正誤表 E93・1.5 で閉じた）。1.7 の §1.3 は *\"each person who applies this Dedication to the Work\"* とだけ書き、その限りの語が無いので、権利が何も無い素材でも、適用した者は Dedicator であり、§8.1 と §8.2 が守る相手になる。ただし §10.3 は、適用できる者を *\"Anyone holding or potentially holding rights of their own in material\"* と書くので、権利を持ちえない者の適用を問う余地は字の上に残る。免責を裁判所が効かせるかという上の問いも、そのまま残る。",
+  "proposal_18": "1.4 の §1.4 にあった権利保有の限りは、1.8 の §1.3 の定義にはない。適用者の特定では本人又は権限を受けた人による行為を見て、§10.3 ではその本人が自己の権利を持つか持ちうるかを別に問う。成立が不確かな場合は §8.1 が権利の存在を保証しない。一方、初めから何も持ちえない人の適用と、その人が §§8.1–8.2 の保護を受けるかには疑問が残る。裁判所がその免責を有効とするかはさらに別の問いである。",
+  "evidence": {
+    "1.3": "personally or through another with that person's authority",
+    "10.3": "holding or potentially holding rights of their own",
+    "8.1": "THE DEDICATOR DOES NOT WARRANT"
+  },
+  "review": "新規基準 1",
+  "reason": "権利保有を定義から外したことだけで、明らかに自己の権利を持ち得ない者も当然に免責されると読めてしまう。",
+  "case": "自分で制作したが権利の成立が不明な素材と、自己の権利を持ち得ない他人の素材を比較。いずれも免責の効力を断定しない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
