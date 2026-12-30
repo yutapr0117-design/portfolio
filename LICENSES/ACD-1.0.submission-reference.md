@@ -233,15 +233,16 @@ it is a refusal to represent rather than an information system**: it tells a rec
 Dedicator makes no representation that any right subsists in any part of the Work and asserts no right in Machine-Generated Material, which is a statement
 about the grant's own reach.
 
-**What would make this answer wrong.** If any section could be lifted out and applied to a
-different work, or to no work, without changing what the others do, then it is a separate purpose
-and belongs in a separate document. I do not think any of them can be, but that is the test, and
-it is the reviewer's to apply rather than mine to assert. On that test Section 16 is the case the
-text itself concedes: Sections 16.4 and 16.5 govern the licence text as a document, and a person
-can copy or modify that document without applying it to any Work (Sections 10.5 and 16.6). What
-keeps the grants in one file is Section 2.4, which gives each of them an independent footing over
-the same Work; the distinct subject matter of the document rules, and the possibility of
-separating them, remain costs of that choice.
+**Which provisions could stand alone?** Give a publisher the licence text and no Work.
+The publisher can distribute a modified licence under a different name and identifier
+within Section 16.4. No grant over a Work needs to operate for that example to matter.
+Sections 10.5 and 16.6 already separate the document rules from the permissions over
+the Work. That is a real case for setting out the document rules separately. A different
+question is whether to separate the grants over the same Work. Section 2.4 lets each
+operate even if another fails. It does not show that they must share a file. Keeping
+them together lets a reader see what one notice offers over that Work. It costs the
+reader a longer text. A shorter instrument offering the same rights with an equally
+clear account of their scope would weaken that reason for keeping them together.
 
 **⚠ Two objections in this family pull in opposite directions, and I cannot satisfy both.** Rob
 Landley has argued on this list that one instrument should carry one kind of right, which would
