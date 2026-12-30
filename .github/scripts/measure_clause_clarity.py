@@ -245,6 +245,26 @@ def diff(here):
     return shown
 
 
+def comparison_versions(fixed, packet):
+    """Select the review target even if the deployed licence has moved on.
+
+    >>> p = '<!-- SUBMISSION-TARGET: ACD-1.4 -->'
+    >>> comparison_versions(['1.0', '1.4', '1.6'], p)
+    ['1.0', '1.4', '1.6']
+    >>> comparison_versions(['1.0', '1.4'], p)
+    ['1.0', '1.4']
+    >>> comparison_versions(['1.0', '1.4'], p + p)
+    Traceback (most recent call last):
+    ...
+    ValueError: expected one frozen SUBMISSION-TARGET
+    """
+    targets = re.findall(r"(?m)^<!--\s*SUBMISSION-TARGET:\s*ACD-(\d+\.\d+)\s*-->$", packet)
+    if (len(targets) != 1 or targets[0] not in fixed
+            or len(re.findall(r"<!--\s*SUBMISSION-TARGET\b", packet)) != 1):
+        raise ValueError("expected one frozen SUBMISSION-TARGET")
+    return list(dict.fromkeys((fixed[0], targets[0], fixed[-1])))
+
+
 def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true",
@@ -275,10 +295,10 @@ def run():
             ap.error(str(exc))
     here = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rows = []
-    # 投稿した 1.0、最新の凍結版、作業中の草案を測る。出す版は申請の日に確定する最新版なので、版を決め打ちすると
-    # 確定した日に出す版の行が消える (2026-11-07: 1.1 を名指していたので、1.4 確定後の表に 1.4 が出なかった)。
+    # 出す版と最新の凍結版は異なることがある。
     _v, _prev, _fixed = versions(here)
-    for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in dict.fromkeys((_fixed[0], _fixed[-1]))] + [
+    packet = pathlib.Path(here, "LICENSES", "ACD-1.0.submission.md").read_text(encoding="utf-8")
+    for name, path in [(f"ACD-{v}", f"LICENSES/ACD-{v}.txt") for v in comparison_versions(_fixed, packet)] + [
             (f"ACD-{_v} draft", f"LICENSES/ACD-{_v}-DRAFT.txt")]:
         with open(os.path.join(here, path), encoding="utf-8") as fh:
             rows.append(row(name, body(fh.read())))
