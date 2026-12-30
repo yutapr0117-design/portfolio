@@ -253,7 +253,7 @@ _MUTATIONS_TAIL.append({
     "name": "Check 489: 変更の一覧が引く出す版の字を、凍結した本文に当てずに通す —— 1.4 に無い文を「1.4 が言う」と引いても緑の形"
             " (Check 468b の本体・議題 173・2026-12-25・機械層 b4c023)。_lib_draft_quotes の missing_quotes の doctest が外れて 489 の行が鳴る",
     "file": ROOT / ".github" / "scripts" / "_lib_draft_quotes.py",
-    "find": "            if had(pool) or (f\"ACD-{base}\" in sentence and had(old_all)):\n",
+    "find": "            if base_has_parts(pool, parts) or (f\"ACD-{base}\" in sentence and base_has_parts(old_all, parts)):\n",
     "replace": "            if True:\n",
     "check": CHECK,
 })
