@@ -3,7 +3,7 @@ r"""compare_objection_rows.py — objection-map の表を縮める前と後で�
 
 **なぜ在るか**: 議題 106 (c′) で、objection-map の 3 つの表の行を全部残したまま「原文の引用・誰・いつ・判定・1 文」に縮め、長い理由づけを
 別の file へ移す。統合の条件 (5) は「判定の列の前後を機械で突き合わせる (ドシエの自己申告にしない)」。照らすのは、表 (### の見出し) ごとに
-  (i)   行の集合 —— 鍵は最初の列の最初の引用 *"…"* (空白を均した頭の 60 字) と Source の列 (人と日付)。行を落とさない・表をまたいで動かない
+  (i)   行の集合 —— 鍵は Objection / Statement 列の全文 (空白を均す)。対応した行の Source 列 (人と日付) も照合する。行を落とさない・表をまたいで動かない
   (ii)  判定 —— 3 列目の頭の太字 **…** (無い行は照らさない)
   (iii) 記録の番号 —— Record の列が在る表では、その列の #N と §1.NN の集合
 縮めた 1 文が原文の言い換えか我々の判定か (条件 (6)) は道具が読めない —— ドシエの比べ読みと 472n。
@@ -55,6 +55,7 @@ def tables(text: str) -> dict[str, list[dict]]:
         full = get(iv)
         v = re.match(r"\*\*(.+?)\*\*", full)
         out.setdefault(head, []).append({
+            "source": " ".join(get(_col(cols, ("Source",))).split()),
             "key": " ".join(get(io).split()), "id": get(ii), "verdict": v.group(1).strip() if v else "", "full": full,
             "refs": frozenset(re.findall(r"#\d+|§1\.\d+", get(ir))) if ir is not None else None})
     return out
@@ -91,6 +92,8 @@ def compare(before: str, after: str, reasoning: str | None = None) -> list[str]:
         for r in new:
             out.append(f"[{h}] 行が増えた: {r['key'][:60]}")
         for rb_, ra_ in pairs:
+            if rb_["source"] != ra_["source"]:
+                out.append(f"[{h}] 出典が違う: {rb_['key'][:40]} — {rb_['source']} → {ra_['source']}")
             if rb_["verdict"] and rb_["verdict"] != ra_["verdict"]:
                 out.append(f"[{h}] 判定が違う: {rb_['key'][:40]} —— 前 **{rb_['verdict']}** / 後 **{ra_['verdict']}**")
             if rb_["refs"] is not None and rb_["refs"] != ra_["refs"]:
@@ -114,6 +117,10 @@ def selftest_errors() -> list[str]:
               '| *"partial licenses"* | C, list 2026-08-03 | The text stands alone. |\n')
     short = before.replace("A long reasoning follows here.", "True; see reasoning.").replace("More reasoning.", "Short.")
     errs = []
+    if not any("出典が違う" in x for x in compare(before, short.replace("A, list", "C, list"))):
+        errs.append("発言者だけの差を拾わない")
+    if compare(before, short.replace("A, list", "A,   list")):
+        errs.append("出典の空白だけで差が出た")
     if compare(before, short):
         errs.append(f"縮めただけで違いを出す: {compare(before, short)}")
     if not any("判定が違う" in x for x in compare(before, before.replace("**No legal review.**", "**Answered.**"))):
@@ -144,7 +151,7 @@ def main(argv: list[str]) -> int:
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"compare-objection-rows self-test: {6 - len(e)} passed / 6")
+        print(f"compare-objection-rows self-test: {len(e)} error(s)")
         return 1 if e else 0
     a = [x for x in argv if not x.startswith("--")]
     if len(a) not in (2, 3):
