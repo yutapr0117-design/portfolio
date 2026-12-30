@@ -1,0 +1,43 @@
+Source: https://www.oqlf.gouv.qc.ca/office/RDIPRP/demandes/AI2526-358/Document%206.pdf
+        https://axl.cefan.ulaval.ca/amnord/quebec-charte-titre-5.htm
+        https://axl.cefan.ulaval.ca/europe/franceloi-1994.htm
+Law: Charte de la langue française (Québec, RLRQ c. C-11); Loi n° 94-665 du 4 août 1994 (France)
+Articles: article 55, article 204.18, article 204.21, article 204.23, article 2, article 5 (6 sections below; 20 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-30 03:32:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 4ccefd573feeb61fb330fd9d3815e4e91b0bbc34df92b36321a57ed45c3c9bb4 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.3, 2.6, 13.1, 14.1, 15.4, 16.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Charte de la langue française, article 55 =====
+"Les contrats d’adhésion ainsi que les documents qui s’y rattachent sont rédigés en français."
+"Les parties à un tel contrat peuvent être liées seulement par sa version dans une autre langue que le français si,"
+"après que sa version française ait été remise à l’adhérent, telle est leur volonté expresse."
+（注）2・3 行目は 1 つの文。条の続き（費用を求めてはならない、ほか）と、規則に在る例外は置いていない。
+===== Charte de la langue française, article 204.18 =====
+"Les dispositions d’un contrat, d’une décision ou d’un autre acte qui causent un préjudice par leur contravention"
+"aux dispositions de la présente loi, autres que celles des articles 6.2 à 13, peuvent être frappées de nullité,"
+"à la demande de celui qui subit ce préjudice."
+===== Charte de la langue française, article 204.21 =====
+"En cas de contravention à l’article 55, l’adhérent qui invoque la nullité du contrat n’est pas tenu de prouver"
+"que cette contravention lui cause un préjudice."
+"Le tribunal accueille la demande de l’adhérent sauf si l’autre partie au contrat démontre"
+"que l’adhérent n’a subi aucun préjudice;"
+===== Charte de la langue française, article 204.23 =====
+"Les dispositions d’un document qui contreviennent aux dispositions de la présente loi,"
+"autres que celles des articles 6.2 à 13, ne peuvent être invoquées par son auteur;"
+"elles peuvent cependant être invoquées contre lui."
+===== Loi n° 94-665 du 4 août 1994, article 2 =====
+"Dans la désignation, l'offre, la présentation, le mode d'emploi ou d'utilisation,"
+"la description de l'étendue et des conditions de garantie d'un bien, d'un produit ou d'un service,"
+"ainsi que dans les factures et quittances, l'emploi de la langue française est obligatoire."
+===== Loi n° 94-665 du 4 août 1994, article 5 =====
+"Quels qu'en soient l'objet et les formes, les contrats auxquels une personne morale de droit public"
+"ou une personne privée exécutant une mission de service public sont parties sont rédigés en langue française."
+"Une partie à un contrat conclu en violation du premier alinéa ne pourra se prévaloir"
+"d'une disposition en langue étrangère qui porterait préjudice à la partie à laquelle elle est opposée."
+（注）1・2 行目が第 1 項の 1 文目、3・4 行目が第 4 項。第 3 項は、外国の相手と結ぶ契約に、フランス語のほかに同じ力を持つ外国語の版を置くことを許す（道具が返した条の要約）。
+（注）55 条は OQLF（ケベックのフランス語局）が情報公開で出した文書から、204 条の片はラヴァル大学の言語法の頁から、フランスの法は同じ大学の頁から取った。公式の LégisQuébec と Légifrance は道具で読めなかった。
