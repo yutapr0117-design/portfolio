@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*",
+  "prior_17": "Section 2.4 makes the licences in Sections 2.2 and 2.3 royalty-free, and Section 4.1 imposes no condition on a recipient in respect of Covered Material, other than in the capacity of a Dedicator, so far as Section 7.2 binds that recipient, or as Section 8 (warranty and liability) states. One limit is stated: where the Dedicator had assigned or entrusted a right to a collective management organisation before applying the Dedication, Section 2.5(a) does not require the Dedicator to withdraw it while that arrangement continues, so that organisation may still claim payment from a recipient; the Dedicator waives, so far as it can, collecting royalties directly from the recipient for the use of the Work, and undertakes to identify the organisation, the material and the rights (against #341). *([date]: matched to the ACD-1.7 text.)*",
+  "proposal_18": "§2.4 charges no royalty for that resale. An agreed price for a copy supplied by the Dedicator (§5.4(c)) buys the copy. A separate risk remains under §2.5(a). For qualifying prior collective arrangements the Dedicator need not withdraw the right, must identify the organisation, material and rights, and waives direct collection as far as it can. The organisation could still demand payment. Its authority and the charge need separate examination (against #341).",
+  "evidence": {
+    "2.4": "worldwide, royalty-free",
+    "2.5": "collective management organisation",
+    "5.4": "not for permission to use the Work"
+  },
+  "review": "OSD 1",
+  "reason": "無償許諾だけを示すと、販売時の費用が全て消えると読める。直接の徴収を放棄する主体、既存の管理団体、契約上の売価を分けたい。",
+  "case": "同じ有償ディスクで、販売店の値付け、献呈者の複製代金、既存の管理団体の請求のどれを§2.4が排除するか。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
