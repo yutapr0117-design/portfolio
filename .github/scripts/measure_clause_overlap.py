@@ -308,6 +308,12 @@ def refs_to(cl: dict[str, str], target: str) -> list[tuple[str, str, bool]]:
     []
     >>> refs_to({'2.1': 'Section 8.1 states why it matters.', '8.1': 'Term.'}, '8.1')[0][2]
     True
+    >>> refs_to({'2.1': 'A rule applies. See Section 8.1. It works.', '8.1': 'Term.'}, '8.1')[0][2]
+    False
+    >>> refs_to({'2.1': 'See Section 8.1. Section 4.1 states why.', '8.1': 'Term.'}, '8.1')[0][2]
+    False
+    >>> refs_to({'2.1': 'The rule in Section 8.1 applies.', '8.1': 'Term.'}, '8.1')[0][2]
+    True
     """
     out = []
     for k, v in cl.items():
@@ -319,7 +325,9 @@ def refs_to(cl: dict[str, str], target: str) -> list[tuple[str, str, bool]]:
                 ctx = v[max(0, m.start() - 70):m.end() + 25]
                 # 内容を述べる語は参照の前にも後ろにも来る ("the purpose stated in Section 6.5" /
                 #   "Section 6.5 states why it matters")。前だけを見た初版は後者を単なる指し先にした。
-                _win = v[max(0, m.start() - 45):m.start()] + " " + v[m.end():m.end() + 35]
+                left = re.split(r"(?<=[.!?])\s+", v[:m.start()])[-1]
+                right = re.split(r"(?<=[.!?])\s+", v[m.end():], maxsplit=1)[0]
+                _win = left[-45:] + " " + right[:35]
                 out.append((k, ctx, bool(_DESCRIPTIVE.search(_win))))
     return out
 
