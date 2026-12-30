@@ -549,7 +549,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > **What it does not stop.** Trademark rights and rights in a name; a payment You agreed to make
 > for a copy, or for a service that is not permission to use the Work; the Dedicator's terms for its
 > own other material; and its terms for a service through which it runs the Work for others without
-> providing a copy. The last two end where they restrict what may be done with a copy of the Work.
+> providing a copy. The last two end where they restrict what may be done with a copy of the Work. Consider a hosted compiler that also delivers a separable ACD runtime to the browser. Separate a quota on remote jobs from a ban on copying that downloaded runtime. The final paragraph of §5.2 reaches the latter to the extent it restricts the copy. A mixed service cannot simply be assumed to satisfy the no-copy description.
 >
 > **What stays open.** Where *"in respect of the Work"* ends and a term about a server begins is not
 > drawn sharply: a rate limit written into terms of service can be read as inside the promise
