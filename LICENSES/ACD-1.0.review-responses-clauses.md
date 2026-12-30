@@ -625,13 +625,30 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 >
 > **What the law can still do, as we read it. No lawyer has checked this.**
 >
-> - **United States, copyright.** Under 17 U.S.C. §203 an author, or the statutory successors,
->   can end a licence during a five-year window that normally opens 35 years after the grant,
->   by written notice in advance and [*"notwithstanding any agreement to the contrary"*](rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt#L18).
->   A work made for hire is outside it. The section can reach the licence in §4. By its words
->   (it speaks of a grant of a transfer or licence) it does not reach the surrender in §3, if that surrender is
->   effective, which is itself unsettled. Whether the covenants in §5 would survive is open. It
->   does not reach the patent licences in §8.
+> - **United States, copyright.** [17 U.S.C. §203(a)](https://www.copyright.gov/title17/92chap2.html)
+>   can reach the U.S. copyright grant in §4 [*"notwithstanding any agreement to the contrary"*](rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt#L18).
+>   Assume a sole author makes this grant after 1977, outside a will, for a work not made for hire.
+>   There is no automatic expiry at year 35. If the grant covers publication, the five-year
+>   window starts at the earlier of 35 years from publication under the grant and 40 years
+>   from execution. Otherwise it starts 35 years from execution. The author or qualifying successors
+>   must have proper written notice served 2–10 years before the chosen effective date
+>   in that window. A copy must be recorded with the Copyright Office before that date
+>   (§203(a)(3)–(4)).
+>
+>   **Can a maintainer still fork the code?** Assume valid termination and no other basis
+>   for using the protected code. Future rights vest when notice is served
+>   (§203(b)(2)), but the rights revert on the effective date (§203(b)).
+>   A maintainer who prepares a derivative fork
+>   under [§4.2](ACD-1.4.txt#L226-L232) **after service but before that date** may keep
+>   using that fork on the grant’s terms (§203(b)(1)). That exception does **not** authorise
+>   preparing a new derivative work based on the original code after that date.
+>   Whether a particular patch creates such a work is a separate question. For OSD 3,
+>   §4.2 expressly permits modification. The limit here comes from statute.
+>
+>   §2.4 treats the grants independently. An effective §3 surrender appears outside
+>   §203’s transfer or licence language, but its effectiveness and the survival of the
+>   §5 covenants remain open. §203(b)(5) leaves patent rights untouched. An ACD §8 patent
+>   licence cannot supply missing copyright permission.
 > - **Germany and France, if a court treated the grant as a gift.** The donor may revoke a gift
 >   for serious misconduct by the recipient, against that recipient only (`errata-2.md` E86).
 > - **Anywhere.** A court may hold a section ineffective, and §13.2 does not warrant "that any
