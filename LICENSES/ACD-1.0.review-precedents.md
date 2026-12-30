@@ -900,7 +900,7 @@ Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well a
 **2026-12-24 補い（`ACD-1.0.review-readings-14.md` §1.602）**: 審査の 1 か月後の理事会の記録。委員会の担当の Fogel 氏は 2012-04-04 の報告に [*"Added agenda item for face-to-face meeting to talk about how we do license review, spurred by CC0 result (in which I do not have confidence)."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L76-L76) と書き、[*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) と問うた。**逆側**: どこに自信が無いのかは書かれていない。同氏は 1 か月前に不承認を勧めると報告していた。CC0 は提出者の取り下げで終わり、理事会が却下を議決した記録は無い（§1.602 の逆側 4）。
 
 
-## 1.139 先例の日付・発話主体・決定状態の証拠レベル（2026-12-30）
+## 1.614 先例の日付・発話主体・決定状態の証拠レベル（2026-12-30）
 
 **先例の読みは、引用の意味だけでなく、その出来事がいつ・誰の立場で・どの状態まで確認できるかを分けて記録する。** 一次資料の写しがあること、提出者の記録に日付があること、理事会が決定したことは同じではない。日付や資格を一つでも推測で補って「OSI の先例」と呼ぶと、反対・承認の重みを過大に見積もる。
 
@@ -921,4 +921,6 @@ Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well a
 
 **未確認・不利な側**: この台帳は個別の先例を増やさず、OSI の判断を推測せず、法律家の確認を代替しない。保存写しの欠落、リンク切れ、役職の時点差、アーカイブの非公開部分、委員会と理事会の記録差は残る。証拠レベルが高くても、ACD の条文が同じ結果になることや承認を保証しない。
 
-**作成: OpenAI Codex (ChatGPT) · AI-generated**
+**作成: OpenAI Codex (ChatGPT) · AI-generated**（元 PR 22151 の §1.139 を、gap-measurements の既存 §1.139 との重なりのため §1.614 に付け直した・Claude（採掘））
+
+**反映**: なし（記録の規則で、審査者の読みではない）

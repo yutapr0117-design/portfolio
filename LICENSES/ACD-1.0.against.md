@@ -320,7 +320,7 @@ For every row used in a current-submission argument, record all five fields: **t
 
 A version label alone is not a mapping: identical-looking words do not establish semantic equivalence, and a later version may add, remove, or narrow a clause. A current claim therefore fails the replay gate if it cites an unmarked row, a HISTORICAL-1.0 row, or an UNMAPPED row as though it proved a property of ACD-1.4. The reviewer must be able to replay the comparison from the recorded source and date.
 
-**Adverse boundary.** This section does not count how many of the 180 rows are applicable to ACD-1.4, does not show that any unmapped row is irrelevant, and does not establish OSI conformance or approval. Until that count and the clause-level mappings exist, the honest statement is that the against-case is incomplete for the current target. If the review concerns the text actually posted as ACD-1.0 instead, the target must be declared ACD-1.0 and this distinction must remain visible.
+**Adverse boundary.** This section does not count how many rows of this list and of `ACD-1.0.against-2.md` are applicable to ACD-1.4, does not show that any unmapped row is irrelevant, and does not establish OSI conformance or approval. Until that count and the clause-level mappings exist, the honest statement is that the against-case is incomplete for the current target. If the review concerns the text actually posted as ACD-1.0 instead, the target must be declared ACD-1.0 and this distinction must remain visible.
 
 ## Why this document exists
 
