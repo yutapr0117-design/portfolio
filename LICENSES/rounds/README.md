@@ -105,3 +105,8 @@ canonical-ref: LICENSES/REVISION-PROTOCOL.md (§1 の ① 受領 / §3 のゲー
 変わる**。示せなければ、提出は「前の議論を無視してもう一度出してきた」ように見える。
 そのとき示す材料は、要約ではなく**原文**である必要がある —— 要約の正しさは、原文が在って初めて
 確かめられる。
+
+
+## 一次資料の出所監査（2026-12-31）
+
+API／インターフェースの著作権性を扱う回答では、二次配信元の抜粋を一次判断と混同しないよう、[2026-12-31-interface-copyright-primary-source-audit.md](2026-12-31-interface-copyright-primary-source-audit.md) に米国最高裁、CJEU、e-Gov の一次 URL と各資料の限界を整理した。C-406/10 の事件記録と公式プレス発表は別物として扱い、日本の著作権法10条3項から全 API の結論を導かない。これは ACD-1.4 の凍結本文、適用版、SUBMISSION-TARGET、ゲート結果を変更しない。
