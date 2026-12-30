@@ -92,6 +92,14 @@ content? Consider a feature present in the base checkpoint before fine-tuning on
 
 For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
 
+**Two sources teach the same feature.** Suppose a second corpus independently teaches
+the identical procedure. Compare four otherwise matched runs using neither source, each
+alone, and both together. If the feature appears in all but the first run, removing the
+Work from the combined run leaves the feature intact. That observation alone cannot
+distinguish redundant causes from no contribution. Identify the passage said to teach
+the feature and separately report what the runs show. Would §8.4's “teaches or embodies”
+sentence change the answer even if the combined run cannot be attributed to one source?
+
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
 §6.2 says that *"no notice, marking, metadata, protocol element, header, robots directive, or
