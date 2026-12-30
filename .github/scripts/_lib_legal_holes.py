@@ -198,11 +198,29 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
     ...     _ = (L / "ACD-9.6-LEGAL-HOLES-REMAINING.md").write_text(edge + edge.replace("LH-11", "LH-9") + h + r(3, "残る（x）"))
     ...     first, misplaced_rows(L, "9.6")
     ([], ['REMAINING の頭に、続きの冊 REMAINING-2 への境の行が 2 つ在り番号が違う (LH-9・LH-11)。1 つにする'])
+
+    引き継いだ冊の名は元の版のまま (議題 142・147)。草案名での誤った案内も、版の桁が増えたときの境越えも拾う。
+    >>> with tempfile.TemporaryDirectory() as td:
+    ...     L = Path(td)
+    ...     for source, draft in [("9.6", "9.7"), ("9.9", "9.10")]:
+    ...         (L / f"ACD-{source}.txt").touch()
+    ...         (L / f"ACD-{draft}-DRAFT.txt").touch()
+    ...         base = f"ACD-{source}-LEGAL-HOLES"
+    ...         (L / f"{base}.md").touch()
+    ...         first = L / f"{base}-REMAINING.md"
+    ...         _ = (L / f"{base}-REMAINING-2.md").write_text(h + r(2, "残る（x）"))
+    ...         edge = f"LH-11 から後は `{base}-REMAINING-2.md`\n"
+    ...         _ = first.write_text(edge + h + r(10, "残る（x）"))
+    ...         assert misplaced_rows(L, draft) == []
+    ...         _ = first.write_text(edge.replace(source, draft) + h)
+    ...         assert f"{base}-REMAINING-2.md" in misplaced_rows(L, draft)[0]
+    ...         _ = first.write_text(edge + h + r(11, "残る（x）"))
+    ...         assert "越える行: LH-11" in misplaced_rows(L, draft)[0]
     """
     vols = ledger_paths(licenses, version)
     if len(vols) < 2:
         return []
-    base = f"ACD-{version}-LEGAL-HOLES"
+    base = vols[0].stem  # ledger_paths の先頭は実際に読んだ本冊。引き継ぐと草案と版が違う。
     name = {p: (p.stem[len(base) + 1:] if p.stem != base else "") for p in vols}
     # 続きの冊の家族 (2026-12-23・議題 147): REMAINING / REMAINING-<N> は「残る」、CLOSED / CLOSED-<N> は「閉じた」の行だけを持つ。
     #   以前は REMAINING を名で引き (want = {"REMAINING": "残る"})、REMAINING-2 を足すとその冊の行の置き場を照らさなかった
