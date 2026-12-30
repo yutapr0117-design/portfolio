@@ -1,8 +1,8 @@
 ---
 file: LICENSES/README.md
 audience: 誰でも（ライセンス関連の入口）, ai, 監査人, 採用検討者
-last-updated: 2026-12-01
-canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LICENSES/ACD-1.4.txt (提出予定の版の本文・2026-11-23〜12-04 はこのリポジトリが適用した版) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
+last-updated: 2026-12-30
+canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文) / LICENSES/ACD-1.4.txt (提出対象。SUBMISSION-TARGET は ACD-1.4 で、未提出) / LICENSES/ACD-1.6.txt (このリポジトリの適用版。2026-12-25 から) / LICENSES/ACD-1.7-DRAFT.txt (現在の編集可能な草案。適用・提出していない) / LICENSES/FROZEN.md (凍結と投稿先の単一ソース) / LICENSES/FAQ.md (§C に同種の逆引き表)
 ---
 
 # LICENSES/README.md
@@ -10,6 +10,18 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストに投稿した版の本文) / LIC
 ## What
 
 `LICENSES/` の**入口となる索引**。3 つの切り口で並べる。
+
+## Version roles
+
+This mirror is informational; the source README and these four files are the role boundaries for this revision.
+
+| Role | Source of truth |
+| --- | --- |
+| Applied here | [`LICENSE`](../../LICENSE) → ACD-1.6 |
+| Submission target | [`ACD-1.0.submission.md`](../../../LICENSES/ACD-1.0.submission.md) `SUBMISSION-TARGET` → ACD-1.4 (not submitted) |
+| Editable draft | [`ACD-1.7-DRAFT.txt`](../../../LICENSES/ACD-1.7-DRAFT.txt) (not in force/applied) |
+| Future plan | Agenda 199 records a later ACD-1.8 candidate; no `ACD-1.8-DRAFT.txt` exists in this tree |
+
 
 1. **目的別**（「知りたいこと → 見る場所」の表）
 2. **立場別の読み順**（使うか決めたい人 / レビューする人・批判したい人 / 監査する人）
