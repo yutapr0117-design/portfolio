@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.reviewer-positions.md
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出ごとの記録) / LICENSES/ACD-1.0.objection-map.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -49,5 +49,16 @@ Check 460 face (k) が `#N` / `E<n>` の解決性を、Check 459 が索引の網
 ## Speaker-capacity boundary (2026-12-30)
 
 この公開ページは要約であり、全文の正本は `LICENSES/ACD-1.0.reviewer-positions.md` です。引用ごとに発言時点の役割と capacity（`BOARD-DECISION`、`ROLE-AT-EVENT`、`PERSONAL-CAPACITY`、`SUBMITTER-CLAIM`、`ROLE-UNKNOWN`）を記録します。後日の役職を過去へ遡及せず、個人発言や提出者の主張を OSI の規則・委員会勧告・理事会決定へ昇格させません。役割の不一致は両方を残して未解決とします。これは venue の source class とは別の speaker-role 軸です。
+
+
+## Role provenance correction (2026-12-31)
+
+正本の役職ドシエにある補いを、審査者向け要約にも明記する。これは speaker-capacity の一般表を置き換えず、役職の時点と根拠を限定するための記録である。
+
+- OSI の [ATO 2026: Open Source Licensing 101](https://opensource.org/blog/ato-2026-open-source-licensing-101)（掲載 2026-11-24）は、2026-10 の講演時点の McCoy Smith 氏を “Chair of OSI’s License Committee” と記す。この資料はその時点の役職を支えるが、就任月やそれ以前の発言の権威までは確定しない。
+- OSI の 2025-01-17 理事会議事録は Josh Berkus 氏を新しい License Review Committee chair に任命する動議を記録するが、効力日は記載しない。2026 年の議事録が Berkus 氏を過去形で労い、Smith 氏の委員会報告を記すことから、開始月を逆算しない。
+- したがって、発言ごとに `ROLE-AT-EVENT` と `PERSONAL-CAPACITY` を分け、後日の役職を過去へ遡及しない。リスト上で委員長署名が見つからないことは探索範囲の観測であり、役職不在の証明ではない。
+
+この補いは、個人発言を OSI の規則・委員会勧告・理事会決定へ昇格させないという既存の境界を具体例で再現可能にする。
 
 作成: OpenAI Codex (ChatGPT) · AI-generated
