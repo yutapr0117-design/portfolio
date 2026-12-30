@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED-2.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-13
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6.txt
 ---
 
@@ -13,7 +13,7 @@ canonical-ref: LICENSES/ACD-1.6-LEGAL-HOLES.md / LICENSES/ACD-1.6.txt
 
 ## Why
 
-閉じた冊 `ACD-1.6-LEGAL-HOLES-CLOSED.md` が byte の advisory（100,000）を越え、ceiling（160,000）の手前に来た（145,306 バイト）。行の本文を変えずに移した（2026-12-13）。Check 504 の数え・閉じた根拠の照らし・入口の数は、`_lib_legal_holes.ledger_paths` が `ACD-1.6-LEGAL-HOLES-*.md` を集めて 4 冊を合わせて読む。
+閉じた冊 `ACD-1.6-LEGAL-HOLES-CLOSED.md` が byte の advisory（100,000）を越え、ceiling（160,000）の手前に来た（145,306 バイト）。行の本文を変えずに移した（2026-12-13）。Check 504 の数え・閉じた根拠の照らし・入口の数は、`_lib_legal_holes.ledger_paths` が `ACD-1.6-LEGAL-HOLES-*.md` を集める。議題 142・147 により 1.7 の草案も 1.6 の冊名を引き継ぎ、残る行の 2 冊目を含む 5 冊を合わせて読む。
 
 ## How (usage)
 
@@ -23,10 +23,11 @@ LH-61 以上の行が閉じたらこの冊へ、LH-60 までは前の冊へ移�
 
 - 行の本文は本冊と同じ規律（写しの無い法源で「穴でない」と書かない・語で閉じない行は rounds/ の写しを名指す）。
 - この冊に開いている行や残る行、LH-60 までの行を置かない。
+- [LH-108](../../../LICENSES/ACD-1.6-LEGAL-HOLES-CLOSED-2.md#L49) のように根拠の語が変わったら、旧版の引用は履歴として `**根拠**:` の前に残す。Check 504 は「効果が 1 つに決まる」とした行で、印の後の引用（`*"…"*` の形、12 文字以上）のうち省略記号で区切った 3 語以上の断片を作業中の草案に照らす。共有持分の例外では、待機の始点・終点を含む一文と、相続人がどの持分について縛られるかを併せて確かめる。
 
 ## Change impact
 
-行の状態が変わったら、その状態の冊へ移す（同じ PR で）。入口の数の文（Check 504）は 4 冊の合計を言う。
+行の状態が変わったら、その状態の冊へ移す（同じ PR で）。入口の数の文（Check 504）は 5 冊の合計を言う。
 
 ## Audience-specific notes
 
