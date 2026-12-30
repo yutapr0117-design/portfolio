@@ -146,6 +146,15 @@ The following analysis tests those provisions against the [Open Source Definitio
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
 
+  **Does changing the file format change which part was dedicated?** Suppose the
+  Dedicator marks one routine in a source listing under [§16.2](ACD-1.4.txt#L648-L661).
+  A converter drops the comment markers when printing a book containing that routine
+  and a second author's example. The printer may omit notices under §4.3. A reader
+  can compare the marked original with the book to trace the first routine. If the
+  original is lost, the boundary may be hard to prove. That evidentiary problem neither
+  requires use of the converter nor brings the second example under the first author's
+  grant (§2.7).
+
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
 The list above says why each criterion is met. This one says where the meeting is arguable, so
