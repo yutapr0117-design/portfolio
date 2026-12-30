@@ -362,6 +362,8 @@ retaliation trigger, and §10.2 requires no notice retention. Whether a particul
 is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
 It cannot be settled by borrowing the wording of Apache’s copyright grant.
 
+**An unmerged patch.** Assume an author with a licensable claim sends an original patch for inclusion and makes no separate agreement or opt-out. Under [Apache-2.0 §§1, 3 and 5](https://opensource.org/license/apache-2-0), the default terms of submission and the identity of a patent grantor are different questions. For someone other than the Licensor, check incorporation before relying on Contributor status. Section 5 still matters to the terms on which the patch was offered. In ACD-1.4, [§1.9](ACD-1.4.txt#L121-L128) and [§2.6](ACD-1.4.txt#L168-L182) turn on a qualifying submission to a destination offering the Work with the requisite notice. [Acceptance of the patch](ACD-1.4.txt#L168-L182) is unnecessary. This can burden an unsuccessful contributor. It does not establish that a claim covers the finished program under [§8.1](ACD-1.4.txt#L388-L395).
+
 **Closest on "reaches beyond copyright": CAL-1.0.** This is the comparison a reviewer who knows
 the approved list will reach for, and it is the one that most narrows the claim above.
 CAL-1.0 §3.1(a) grants permission to *"take any action with the Work that would infringe the
