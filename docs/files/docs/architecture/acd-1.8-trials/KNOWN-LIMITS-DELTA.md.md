@@ -19,6 +19,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES
 
 ドシエの役が書く。字と票の権威は `CHANGES-FROM-1.7.md`。各行に議題の番号と票の状態、材料の作成者（OpenAI Codex）と取り込み（Claude）を書く。
 
+C の補足は 10.5(c) の未採用の比較。版番号、短い識別子、通知の別表記のいずれが一致するかを独立に変える。採用済みの字として開示に移さない。
+
 ## Constraints
 
 1.7 の開示（`LICENSES/ACD-1.7.known-limits.md`）には 1.8 の字を書かない（議題 2′）。法律家は見ていない。
