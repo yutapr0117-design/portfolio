@@ -274,6 +274,25 @@ def simultaneous(draft: str, rows: list) -> str:
     return "".join(parts) + body[pos:]
 
 
+def item_marks(text: str) -> list[str]:
+    r"""小項目の並びを、条番号付きの参照はその番号ごと、折り返しに依らずに読む。
+
+    >>> item_marks("(c) for Sections 2.5(c) and 2.6, anyone")
+    ['(c)', '2.5(c)']
+    >>> item_marks("Sections 2.5(c),\n   2.5(d), and 2.6")
+    ['2.5(c)', '2.5(d)']
+    >>> item_marks("Section 2.5(c)'s covenant and paragraph (a) or (b)")
+    ['2.5(c)', '(a)', '(b)']
+    >>> item_marks("Section 2.5(c)") == item_marks("Section 2.5(b)")
+    False
+    >>> item_marks("Section 2.5(b)") == item_marks("Section 2.3(b)")
+    False
+    >>> item_marks("Section 2.5 and Section 2.6")
+    []
+    """
+    return re.findall(r"(?<![\w.])\d+\.\d+\([a-z]\)|(?<!\S)\([a-z]\)", text)
+
+
 def joint(draft: str, after: str, ledger: str) -> None:
     """選択全体で再計測する。差は読み直す箇所であり、採否を判定しない。"""
     import measure_trial as mt
@@ -288,17 +307,19 @@ def joint(draft: str, after: str, ledger: str) -> None:
     def refs(c, k):
         return referenced_clauses(c.get(k, ""), set(c))
 
-    def items(c):
-        # 置換が折り返しを消すので、字下げを使わず条内の参照も含めて比べる。
-        return {k: re.findall(r"(?<!\S)\(([a-z])\)", v) for k, v in c.items()}
-
     a, b = clauses(draft), clauses(after)
     changed = [k for k in a.keys() | b.keys() if refs(a, k) != refs(b, k)]
+    # referenced_clauses は条への依存を見るため 2.5(c) も 2.5(b) も 2.5 にまとめる。
+    marks_a = {k: item_marks(v) for k, v in a.items()}
+    marks_b = {k: item_marks(v) for k, v in b.items()}
     lost = mt.closed_basis_lost(draft, after, ledger)
     ids = sorted({s.split(":", 1)[0] for s in lost})
     print(f"語・45 語超の文・最長 {stats(draft)} → {stats(after)}")
     print(f"条数 {len(a)} → {len(b)}・条番号と順序の一致 {list(a) == list(b)}・参照先集合の変わる条 {sorted(changed)}")
-    print(f"小項目記号 (参照含む) の並びの一致 {items(a) == items(b)}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
+    print(f"小項目記号 (参照含む) の並びの一致 {marks_a == marks_b}・§8.2 の文の一致 {'8.2' in a and a['8.2'] == b.get('8.2')}")
+    for k in dict.fromkeys([*a, *b]):
+        if marks_a.get(k) != marks_b.get(k):
+            print(f"  §{k} 小項目 (参照含む) {marks_a.get(k, '条なし')} → {marks_b.get(k, '条なし')}")
     print(f"504 {len(ids)} 行 / {len(lost)} 断片 {ids}")
     print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
     u, g = marker_losses(draft, after)
