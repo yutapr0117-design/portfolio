@@ -97,6 +97,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
   terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
+  **Keep the build number fixed.** A maintainer changes the source, builds it and distributes both forms as an independent build with the old numeric version. Sections 4.2 and 10.2 require neither a new software version nor a patch file. Now change only the distribution claim to an untrue assertion that the Dedicator approved that build. Section 11.3 leaves that assertion outside the grant. No right to obtain the manufacturer's signing key follows from permission to ship the executable. Whether a device will boot it is a separate factual question.
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
