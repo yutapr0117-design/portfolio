@@ -238,6 +238,8 @@ ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§6.1](ACD-1.4.txt#L333) · [§15.5](ACD-
 
 A vendor publishes benchmark results that identify the upstream library and its author. Section 11.2 addresses truthful statements about origin even though §11.1 grants no trademark right. Check the factual attribution and any separate use of logos in marketing. A truthful source credit does not establish that the author endorses the vendor or its performance figures.
 
+**A ban on negative results.** A Dedicator says a report may use the program’s name only for favourable results. Ask whether the demand rests on a right in the name or on a separate restriction on reporting use of the Work. [Section 5.2(b)](ACD-1.4.txt#L287-L293) excepts the former. A term that still bars the same report after all names are removed needs another explanation. Section 11.2 preserves truthful reference under ACD. It does not decide an external claim about misleading results. A critical result alone says nothing about endorsement.
+
 ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](ACD-1.4.txt#L511).
 
 ### A patch written by an AI agent with no human author
