@@ -106,6 +106,9 @@ def linkwrap(path: str, blocks, root: Path) -> list[str]:
                     lines.append(f"  {kind[:7]} MISSING-FILE {target}")
                     continue
                 text = fp.read_text(encoding="utf-8", errors="replace").splitlines()
+                if not 1 <= a1 <= b1 <= len(text):
+                    lines.append(f"  NOT-AT-LINE invalid range {target}#L{a1}-L{b1} ({len(text)} lines)")
+                    continue
                 seg = " ".join(text[max(0, a1 - 2):b1 + 1])
                 ok = norm(q) in norm(seg) or norm(q) in norm(re.sub(r"-\s+", "", seg))
                 quoted = any(t.lstrip().startswith(">") for t in text[a1 - 1:b1])
@@ -272,6 +275,9 @@ def self_test() -> int:
         q = '*"The licence reaches models."*'
         cases = [
             ("包むだけ・行に在る", diff(f"see {q} here", f"see [{q}](rounds/r.txt#L2) here"), ["PURE OK", "from=alice"], ["Q-", "NOT-AT-LINE"]),
+            ("0 行目", diff("", 'see [*"From: alice"*](rounds/r.txt#L0)'), ["NOT-AT-LINE invalid range"], []),
+            ("末尾の外", diff("", 'see [*"last line"*](rounds/r.txt#L5)'), ["NOT-AT-LINE invalid range"], []),
+            ("逆順", diff("", f"see [{q}](rounds/r.txt#L3-L2)"), ["NOT-AT-LINE invalid range"], []),
             ("行が違う", diff(f"see {q} here", f"see [{q}](rounds/r.txt#L4) here"), ["NOT-AT-LINE"], []),
             ("他人の引用の行", diff('see *"quoted by Bob"* x', 'see [*"quoted by Bob"*](rounds/r.txt#L3) x'), ["QUOTED>"], []),
             ("包みと一緒に文を変える", diff(f"see {q} here", f"so [{q}](rounds/r.txt#L2) here"), ["CHANGED"], []),
