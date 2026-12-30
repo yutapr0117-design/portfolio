@@ -205,6 +205,10 @@ def verify_message(raw: bytes, expected: Expected) -> int:
             raise Stop("ACD 添付が text/plain の単一パートでありません")
         if named_version and ("ACD-" + named_version[1] != expected.version or named_version[2]):
             raise Stop("添付名が現在の提出対象とは別の ACD 版を示しています")
+        # RFC 3676 section 4.4 allows space-unstuffing after transfer decoding.
+        # This local check is confined to the proposed licence attachment.
+        if str(part.get_param("format", "fixed")).strip().lower() == "flowed":
+            raise Stop("ACD 添付の format=flowed を外して固定のプレーンテキストを照合してください")
         if data != expected.body:
             raise Stop("復号した添付 bytes が現在の提出対象の本文と一致しません（改行も照合）")
         try:
@@ -309,6 +313,9 @@ def self_test() -> int:
         ("modified text", mixed([part(body + b"modified")]), False),
         ("CRLF conversion", mixed([part(body.replace(b"\n", b"\r\n"))]), False),
         ("entire frozen file", mixed([part(b"description\n" + b"-" * 80 + b"\n" + body)]), False),
+        ("flowed licence", mixed([part(kind="text/plain; format=Flowed")]), False),
+        ("fixed licence", mixed([part(kind="text/plain; format=fixed")]), True),
+        ("flowed prose", mixed([part(b"letter", disposition=None, kind="text/plain; format=flowed"), part()]), True),
         ("html", mixed([part(kind="text/html")]), False),
         ("octet stream", mixed([part(kind="application/octet-stream")]), False),
         ("alternative attachment", mixed([prose, part()], "alternative"), False),
