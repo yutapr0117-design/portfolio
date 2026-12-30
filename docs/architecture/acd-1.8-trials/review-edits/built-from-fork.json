@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section\n  16.4 concerns the text of the licence *as a document*, not the licensed work; Sections\n  10.5 and 16.6 state this expressly.",
+  "prior_17": "A fork may ship a complete modified source tree under §2.2. ACD requires neither a separate patch file nor a change notice (§4.2). Section\n  10.5 concerns the text of the licence *as a document*, not the licensed work; Section\n  10.7 states this expressly.",
+  "proposal_18": "Section 2.2 permits a modified source tree and distribution of the executable built from it. It covers adaptations in source and object form. A separate patch file is optional and §4.2 requires no change log. The naming rule in §10.5 concerns revisions to the licence document (§10.7). It does not require renaming the modified program.",
+  "evidence": {
+    "2.2": "distribute, lend, rent, sell, and sublicense the Work and any adaptation",
+    "4.2": "state changes",
+    "10.7": "concern this text as a document"
+  },
+  "review": "OSD 4",
+  "reason": "改変済みソースの例だけでは、そこからビルドした実行形式を配れるというOSD 4後段の回答が抜ける。",
+  "case": "同じ修正をソース一式、差分、修正済みの実行ファイルで渡す。本文の改名規則がソフトの名前に移らないことも確認する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
