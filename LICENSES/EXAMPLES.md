@@ -275,6 +275,8 @@ ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§1.6](ACD-1.4.txt#L102) · [§2.2](ACD-1.
 
 A project invites fixes through a forge operated by a volunteer. A contributor submits a patch for inclusion. In the public-discussion text, the repository or forum route names a place maintained by the Dedicator. The candidate asks whether the Work was offered there with the dedication notice to the public or to invited contributors. Preserve the invitation and the notice visible at submission time. The forge operator’s identity alone cannot settle the candidate’s test.
 
+**Separate the requested translation from its memory file.** A translator intentionally submits new strings for inclusion. The export automatically bundles a translation memory for context. [ACD-1.4 §1.9](ACD-1.4.txt#L121-L128) mentions accompanying material but still asks what was submitted for inclusion. Compare a request to install both files with one naming just the strings. If the memory is later shipped, check third-party segment rights under [§2.7](ACD-1.4.txt#L184-L188). Do not assume that every incidental attachment falls within the two express identification triggers in [§2.6](ACD-1.4.txt#L168-L182).
+
 [ACD-1.0 §1.9](ACD-1.0.txt#L90) · [ACD-1.4 §1.9](ACD-1.4.txt#L121).
 
 ### Indexing when another grant is disputed
