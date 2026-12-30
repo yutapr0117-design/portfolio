@@ -300,8 +300,7 @@ this one should be listed.
    existence or a passing `npm run verify` alone is not the submission-day gate.
 2. The published copies resolve:
    `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+3. `npm run verify` exits 0. See the [script list](../package.json) for the repository checks and lint tasks it runs. A pass covers the assertions implemented there. Check the public copy in step 2 separately and compare the actual attachment with §A. Neither delivery nor agreement of every external reference follows from a local pass.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    The [published review process](https://opensource.org/licenses/review-process) requires the
