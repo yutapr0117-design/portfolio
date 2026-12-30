@@ -398,6 +398,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **10. Licence must be technology-neutral.** No term depends on a technology,
 > interface or medium. Section 2.3 requires no click-through or other act of
 > assent. Section 4.2 allows redistribution in any medium and by any means. ACD names technologies such as robots directives in §6.2, but holding the permission requires no particular interface or signalling protocol.
+> Compare two indexers operating on the same lawfully obtained offline copy.
+> One parses an archived robots directive and the other cannot. Under
+> Sections 6.2 and 6.3 the Dedicator's position on its own rights does not
+> turn on which client parsed the signal. A second rightsholder's reservation
+> is a separate question. Neither indexer gains a promise of continued server
+> access from the permission to process the copy (Section 13.3).
 
 **オーナー向けの注（OSD 2・英語ブロックの外）**: 配布物がバイナリだけのときは、OSD 2 の主張をする前に、改変に適した形への公表された経路を特定する。ACD の許諾だけではソースは供給されない。
 
