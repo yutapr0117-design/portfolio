@@ -1,5 +1,5 @@
 ---
-file: LICENSES/rounds/2026-12-30-spouse-community-property-sources.md
+file: LICENSES/ACD-1.0.jurisdictions-spouse-sources.md
 audience: 監査人 / 審査者 / 次の実装者
 last-updated: 2026-12-30
 status: source register; not legal advice; not license text
@@ -16,7 +16,7 @@ This register records the primary or reported primary sources used for Issue #22
 | Japan | [Copyright Act, e-Gov](https://laws.e-gov.go.jp/law/345AC0000000048) | arts. 64–65 | Joint moral-rights and joint-copyright exercise/transfer rules. The Japanese text is controlling; the marital-property classification is separate. |
 | France | [Code de la propriété intellectuelle, art. L121-9](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006278902/) | author spouse's personal rights and community | Separates the author's personal rights from matrimonial property. |
 | France | [Code civil, art. 1422](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006439555) | gratuitous inter vivos disposition of community property | Requires both spouses for the stated community-property disposition; it does not decide ACD's legal characterization. |
-| Texas | [Texas Family Code ch. 3](https://statutes.capitol.texas.gov/?chapter=FA.3&code=FA) | §§3.102–3.104 | Distinguishes sole/joint management and third-party reliance; it is not a universal spouse-consent rule. |
+| Texas | [Texas Family Code ch. 3](https://statutes.capitol.texas.gov/?chapter=FA.3&code=FA) | sections 3.102 to 3.104 | Distinguishes sole/joint management and third-party reliance; it is not a universal spouse-consent rule. |
 
 ## Verification boundary
 
