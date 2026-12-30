@@ -405,7 +405,7 @@ A distributor spends money localising a release. Its author later argues that th
 
 ### A project requires an agreement before accepting a patch
 
-A maintainer asks an author to sign an additional contributor agreement before accepting a patch. The public-discussion text expressly bars requiring a separate instrument as a condition of acceptance. The candidate says ACD itself needs no separate instrument to place a Contribution under it and leaves additional requests to project governance. Check which version the project offered at submission. The candidate does not establish that the author accepted the proposed agreement.
+A maintainer asks an author to sign an additional contributor agreement before accepting a patch. The public-discussion text expressly bars requiring a separate instrument as a condition of acceptance. The candidate says ACD itself needs no separate instrument to place a Contribution under it and leaves additional requests to project governance. Check which version the project offered at submission. The candidate does not establish that the author accepted the proposed agreement. Suppose the project rejects the patch and the author had opted out at submission. The author can still apply ACD-1.4 to rights the author holds in the patch under [§§16.1–16.3](ACD-1.4.txt#L635-L667) and distribute a fork under the same terms. The permission to distribute the adapted original comes separately from [§§4.2–4.6](ACD-1.4.txt#L226-L263).
 
 [ACD-1.0 §2.6](ACD-1.0.txt#L135) · [ACD-1.4 §2.6](ACD-1.4.txt#L168).
 
