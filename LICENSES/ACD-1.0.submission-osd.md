@@ -86,7 +86,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   is met expressly as well**: OSD 3 requires that derived works be allowed *"to be distributed
   **under the same terms as the license of the original software**"*, and §16.3 permits anyone
   to apply this text to *"any material in which they hold or may hold rights of their own"*. Thus a modifier may distribute
-  their changes under ACD-1.4 alongside the original code under ACD-1.4. **Checked word for word against the source on 2026-09-13**; the earlier rendering
+  their changes under ACD-1.4 alongside the original code under ACD-1.4. The same route works for an in-place rewrite of one function in a single file. The modifier distributes the adaptation under §4.5 and applies the same version to their own changes by notice (§§16.1–16.3). Section 4.6 preserves the upstream grant. No submission back to the original project is needed. **Checked word for word against the source on 2026-09-13**; the earlier rendering
   answered the first limb only. We read the second limb as a permission the licence must give, not a term it must
   impose. Two individual messages on `license-discuss`, neither written as a statement by OSI, bear on this: Russ Nelson, 2004-09-21, *"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."*;
   and, on a separate point, Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications, since a licence may limit them to those that can be distributed under the original licence
