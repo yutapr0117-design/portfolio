@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.comparison.md",
+  "old_text": "§3 surrender, §4 licence",
+  "prior_17": "§2.1 surrender (a co-owner's share is excepted if surrender would pass it to another co-owner, until every other co-owner has applied the Dedication or is bound by it; a right held only under a licence is not surrendered), §2.2 licence (as to a right held under a licence, only what the Dedicator may grant without breaching an obligation to, or incurring a payment to, another person), §2.5(a) covenant (it does not require withdrawing a right assigned or entrusted to a collective management organisation before the Dedication was applied)",
+  "proposal_18": "§2.1 defers surrender of a share that would pass to another co-owner until every other co-owner has applied the text to its share or is bound under §7.2. Rights held under licence are excluded from surrender. Check §2.2 separately for authority to grant, including its upstream limits, and §2.5(a) for non-assertion (§2.7)",
+  "evidence": {
+    "2.1": "if surrender would pass it to another co-owner",
+    "2.2": "without breaching an obligation",
+    "2.7": "in its own right"
+  },
+  "review": "新規基準 5",
+  "reason": "共有なら常に放棄を留保するかのような説明は広い。持分が別の共有者へ移る場合に限定したうえで許諾との独立性も残したい。",
+  "case": "二人のうち先に一人だけが献呈する。放棄で残りの一人に持分が移る場合に限って例外の終点を追う。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
