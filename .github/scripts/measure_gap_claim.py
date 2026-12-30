@@ -237,6 +237,9 @@ def self_test() -> int:
     corpus_cases = [([], None), ([("empty", " \n ")], None),
                     ([("same", "first text"), ("same", "second text")], None),
                     ([("wrapped", "machine\nlearning; text and\ndata mining")], {"machine learning": 1, "text and data mining": 1}),
+                    ([("right edge", "outputs" + " " + "x" * 242 + " patent")], {"output near patent": 1}),
+                    ([("left edge", "patent " + "x" * 242 + " output")], {"output near patent": 1}),
+                    ([("outside", "output " + "x" * 243 + " patent")], {"output near patent": 0}),
                     ([("hyphenated", "machine-\ngenerated material; this grant is not a fall-\nback.")], {"machine-generated": 1, "fallback": 1}),
                     ([("no-match", "Ordinary permission for use.")], {"machine learning": 0, "machine-generated": 0})]
     for rows, expected in corpus_cases:
@@ -373,9 +376,9 @@ def main() -> int:
         for term in TERMS:
             if term in text:
                 hits[term].append(lid)
-        # §8.4 の枝: 特許の近傍に output が現れるか (250 字窓)
+        # §8.4: output(s) 自体を除く左右各250字。patent 全体が窓に入るときだけ数える。
         for m in re.finditer(r"\boutputs?\b", text):
-            if "patent" in text[max(0, m.start() - 250):m.start() + 250]:
+            if "patent" in text[max(0, m.start() - 250):m.start()] or "patent" in text[m.end():m.end() + 250]:
                 near_patent_output.append(lid)
                 break
 
