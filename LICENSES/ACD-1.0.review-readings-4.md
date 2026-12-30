@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-4.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-11-29
+last-updated: 2026-12-29
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-2.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 発言 | 誰が | ACD への当たり方 |
 | :-- | :-- | :-- |
 | *"The grant-back creates a situation that discriminates against parties who wish to make their own distribution of OVPL-licensed code."*、*"This, we adjudge, violates the "No Discrimination against persons or groups of persons" term of the Open Source Definition."* | Russell Nelson 氏 2005-11-11（理事会の決定の告知） | **§16.4 の Steward 例外への最も近い先例（区別できる）。** 否決の理由は、最初の開発者だけが**寄与されたコード**を受け取る還元の義務である。ACD の例外は、Steward だけが名前の下で新しい版を出せるという**本文の名前**についての区別で、Work の頒布にも寄与にも何も課さない（§16.6 *"no one in respect of the Work"*）。理事会の線は「自分の頒布をしたい人を差別する」ことに引かれており、ACD はその人に何も求めない |
-| *"I agree that such differences in rights is not discrimination under the OSD. Many of the existing licenses are not perfectly recipricol."* | Mark Radcliffe 氏 2005-09-14（後の OSI の法律顧問） | **有利な面。** Radcliffe 氏は当該の権利差を差別とみなさず、既存ライセンスにも完全な相互性を持たない例が多いと述べた。これは参加者の見解であり、OVPL の grant-back については直前の理事会の否決理由と併せて読む |
+| *"I agree that such differences in rights is not discrimination under the OSD. Many of the existing licenses are not perfectly recipricol."* | Mark Radcliffe 氏 2005-09-14（当時の OSI の General Counsel —— 理事会の議事録 2005-07-15・09-12・11-09 の出席者の欄。2026-12-29 訂正: 「後の」と書いていた） | **有利な面。** Radcliffe 氏は当該の権利差を差別とみなさず、既存ライセンスにも完全な相互性を持たない例が多いと述べた。これは参加者の見解であり、OVPL の grant-back については直前の理事会の否決理由と併せて読む |
 | *"under today's OSD, I've told others privately, the OVPL should be approved."*、*"I've also told people privately that I don't like such special privileges in open source licenses. I prefer equal reciprocity."* | Lawrence Rosen 氏 2005-09-14 | 両面。Rosen 氏は当時の OSD の下で OVPL は承認されるべきだと考え、同時に好まないと述べる。理事会は結局否決した —— 委員の私見と決定は別である |
 | *"An additional rights grant is not discriminatory under OSD #5 if the parties to whom the rights are NOT granted are still getting sufficient rights for it to otherwise be considered an Open Source license."* | Bruce Perens 氏 2005-04-11 | **有利な面（OSD 5 の試験の形）。** §16.4 の例外を受けない者（Steward 以外）も、Work について全部の許諾を持つ（§4・§10.1）。名前の下で新しい版を出す権利が無いだけである |
 | *"What if we made a mistake *then*?  Should we be required to make the same mistake forever on?  As a guiding principle I must reject this."* | Nelson 氏 2005-11-12（QPL の前例を挙げた提出者への返信） | Nelson 氏は、仮に以前の承認が誤りなら繰り返す義務はないと答えた。この返信は QPL の承認を誤りと認定したものではない。先例だけで承認を求められないという点で、 Piana 氏 2024 の *"but license x does the same"* と同じ線が 2005 年に既に在った（`REVIEWERS.md` の有利な記録の表の前置き） |
@@ -27,7 +27,9 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 
 **逆側。** 審査者は「1 人だけが持つ権利」という形の類似で OVPL を思い出しうる。区別は §16.6 を読めば立つが、読まれる前に「これは OVPL の還元とは違う」と言う場所が要る（`submission-osd.md` §3b-i の OSD 5 の段）。また Rosen 氏の「好まない」は、委員の私見として今も現れうる。
 
-**この節が establish しないこと。** 理事会の議事録は読んでいない（告知の通だけ）。§16.4 の例外が OSD 5 に適うことを、この記録は保証しない。
+**追記（2026-12-29・issue 21942・Claude Duet）。** 告知を取り直して、上の表が引いていない 2 文が理由の芯だと分かった: *"These parties can never be an "Original Contributor"."*・*"No matter how large their contribution, they will always be required to give their code back"* *"to the Original Contributor."*。翌日の Nelson 氏の返信は *"The OVPL blesses *one* party as the recipient of a license to all contributions."* とも書く（`rounds/2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt`・逐語の片で byte の写しではない）。**ACD に当てると 2 つに分かれる。** (1) 「決してなれない」は Steward にも当たる —— 役は今の持ち主が譲るときだけ移る（§16.5）。上の「読み」の「この線の手前にある」は、この文を見ずに書いた。区別を助けるのは、3 日後（2005-11-14）の Nelson 氏の返信である: 「決してなれない」を問われて *"It's not the existance of an Original Contributor. Many licenses name one such. It's the rights granted to the contributor."* と答えた。ただし理事 1 人の返信で、理事会の文ではない。(2) 寄与の側（§2.6）は、寄与が 1 人でなく全員の You へ行く。同じ返信は、寄与を全部 BSD 型の許諾の下に置く形について *"Probably not, because anybody could then do what they wanted with them."* と書き、これが §2.6 の形に当たる（`rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt` の 436〜489 行・この写しは前から在ったが、提出の材料へ運んでいなかった）。上の表は §2.6 を当てていなかった。議事録（2005-11-09）は、OSD の差別の条を理由に断る文の起草を General Assent で可決と書く。ただし同じ議事録の見出しは *"no quorum present so no motions passed"* とも書き、2 つは食い違う。**反映**: `ACD-1.0.submission-osd.md` §3b-i の OVPL の段を書き直した。
+
+**この節が establish しないこと。** 理事会の議事録は 2026-11-15 の時点では読んでいなかった（2026-12-29 の追記で読んだ）。§16.4 の例外が OSD 5 に適うことを、この記録は保証しない。
 
 **反映**: `ACD-1.0.submission-osd.md` §3b-i（OSD 5 の段）に OVPL の否決との区別を 1 段（50）。Nelson 氏 2005-08 の増殖への懸念は register の B10（30 へ渡した）。
 
