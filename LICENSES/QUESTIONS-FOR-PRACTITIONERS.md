@@ -114,7 +114,7 @@ automated system reading the Work can determine what this Dedication does not co
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
-the text name one, or is naming none the right choice because the formats change?
+the text name one, or is naming none the right choice because the formats change? Join records `abc`, `de`, `f` and split every two characters. If `de` is excluded, both `cd` and `ef` mix sources. Filtering first yields `ab`, `cf`. Can the loader trace spans well enough to avoid keeping excluded text or silently losing `c` and `f`? The example tests identification under [§2.6](ACD-1.4.txt#L168-L182), without prescribing a filter.
 
 ---
 
