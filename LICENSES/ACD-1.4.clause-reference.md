@@ -206,7 +206,7 @@ because those keep the copyright and license it, while Section 3.1 *"places the 
   Dedicator and those who take from the Dedicator (§2.8), not the state. Section 3.2 gives up any *"remuneration, levy, or royalty"*, but only the Dedicator's own.
 
 **Is that an Open Source Definition problem?** Not in our reading. OSD 1 and 3 ask what *the license* requires. ACD-1.4 requires no payment and permits every change (§§4.1 to 4.3, 10.1). A state's fee is not one of
-its terms, and it would reach an MIT program too once its copyright runs out. The Unlicense, which OSI approved in 2020, also dedicates to the public domain and says nothing about this.
+its terms, and it would reach an MIT program too once its copyright runs out. The Unlicense, which OSI approved in 2020, also dedicates to the public domain and says nothing about this. Uruguay's fidelity rule is also the state's, not a term of ACD-1.4.
 
 **The honest cost.** For as long as the copyright would have lasted, a licence that gives nothing up does not raise the question at all. Here ACD is worse off than MIT, and a user in Argentina who wants certainty
 has to ask the fund. A few searches in English and Spanish returned no report of a fee charged on software whose author gave it up.
@@ -378,7 +378,7 @@ Josh Berkus asked for a *"qualified attorney"* to support the claim that
 
 - *Somebody else's material in the Work.* The Dedicator can license only its own rights (§2.7) and does not promise that the Work is clean (§13.2). For that material there is no licence from its owner, and the state of
   mind that each law requires is what protects a recipient who did not know. MIT and Apache-2.0 leave the same gap.
-- *Offences that are not infringement*, such as those on circumvention or on removing rights information. §5.2 authorises circumvention of the Dedicator's own measures; for notices see the
+- *Offences that are not infringement*, such as those on circumvention or on removing rights information. §5.2 authorises, to the fullest extent the law permits, circumvention of measures applied by or on behalf of the Dedicator, in a use the Dedication permits; for notices see the
   [question on 17 U.S.C. §1202](ACD-1.0.review-responses-boilerplate.md). Some of these laws do not turn on the owner's permission.
 - *If a court held the licence itself to be revocable or void*, only the promise would be left for later acts. We do not claim that this cannot happen ([`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), the question on §2.5).
 
@@ -407,7 +407,7 @@ found no judgment on a public dedication and the criminal law. A reviewer may al
 
 *Reference material (issue #22360); the owner answers in their own words. The third row below is a point the text leaves open.*
 
-**Not for the Work. Section 6.1 permits the training, so there is no infringement for the author to be paid for, and we read a claim filed for the Work as breaking the promise in Section 5.1.
+**Not for the Work. Section 6.1 permits the training so far as the author's own rights go (§2.7), so there is no infringement of those rights for the author to be paid for, and we read a claim filed for the Work as breaking the promise in Section 5.1.
 ACD-1.4 does not say what an author must do who is counted in a class without asking. Whatever the author does, the company keeps its permission.**
 
 In a United States class action, a few people sue [*"as representative parties on behalf of all members"*](https://www.law.cornell.edu/rules/frcp/rule_23). Where the class seeks damages under Rule 23(b)(3), anyone who does not ask to
@@ -425,7 +425,7 @@ be left out stays in. An author can be a plaintiff without having decided to be 
 | Sues as a named plaintiff, or files a claim form, for the Work | **Breaks §5.1**, as we read it: that is asserting a Covered Right over a use of the Work. Section 14 does not limit the author's liability for it (§14.2) |
 | Helps the plaintiffs' case about the Work, for example by a statement that the author never agreed to training | **Breaks §5.1**, as we read it: *"not to authorise or assist any other person to assert"* a Covered Right in the Work. The statement would also be untrue (§6.1) |
 | Gets a notice and does nothing | **Not settled.** Silence is not an ordinary way to authorise someone, but a representative is then pressing the author's claim, and §15.1 prefers the reading that gives You more. Asking to be left out avoids the question |
-| Is sent a share because a co-owner or a publisher filed | §3.2 gives up any *"right to compensation"* from a use of the Work. The author has no right to the share; the text does not say what to do with money that arrives |
+| Is sent a share because a co-owner or a publisher filed | §3.2 gives up any *"right to compensation"* from a use of the Work, as far as the surrender takes effect (§3.1). The author has no right to the share; the text does not say what to do with money that arrives |
 | Joins, helps or is paid for the author's **other** works | **Free to do so.** The promise is about the Work; Section 5 *"does not reach the Dedicator's rights in material, other than the Work"*, even against the same company |
 | Helps other authors with **their** works | **Free to do so.** §5.1 is about rights that the Dedicator holds. It does not silence the author |
 

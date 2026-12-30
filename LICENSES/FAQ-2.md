@@ -42,7 +42,7 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 > |---|---|
 > | Before applying ACD-1.4, and the mandate is exclusive and still runs | Nothing for the rights in the mandate. Section 2.7 reaches *"only rights the Dedicator holds, now or in future"* |
 > | Before, but the rights come back later | The rights that came back: Section 1.5 covers every right the Dedicator *"holds or may come to hold"* |
-> | After applying ACD-1.4 | Everything Sections 3 and 4 gave. The society takes subject to it, *"to the fullest extent the law permits"* (Section 2.8) |
+> | After applying ACD-1.4 | Everything Sections 3 and 4 gave. Section 2.8 binds a person to whom a Covered Right *"is transferred"*, to the fullest extent the law permits; 1.4 does not name an exclusive licensee, and a society's mandate is often one (errata E103), so whether the society is bound is not settled by the words |
 > | Before, but the mandate leaves some uses to the member | Those uses only. In the EU a member may keep [*"the right to grant licences for non-commercial uses"*](rounds/2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt#L34-L34); a use for profit stays with the society |
 > | Never, but a law puts a levy on devices or media | You pay the levy when You buy the device, whatever the licence says. Section 3.2 gives up the Dedicator's own claims, not the levy |
 >
@@ -311,7 +311,7 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 > **English (ACD-1.4): the author is married, and the spouse never agreed. Can the spouse undo the Dedication?**
 >
-> **We found no court that has decided this for any free licence. In France the law favours You. In California the question is open,
+> **We found no court that has decided this for any free licence. In France the law favours You, as we read Article L121-9. In California the question is open,
 > and ACD-1.4 cannot close it. A work applied by the company that owns the rights does not raise it.**
 >
 > Some laws treat what a couple earns during the marriage as belonging to both, and do not let one of them give it away alone. ACD-1.4 is
@@ -319,10 +319,10 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 >
 > | Where | Who controls the copyright | Can one spouse give it away? |
 > |---|---|---|
-> | France | The author alone. Article L121-9 of the Intellectual Property Code keeps with the author, whatever the marriage contract says, the right to disclose the work and *"to fix the conditions of its exploitation"*; only the money earned follows the couple's property rules ([translation](https://french-business-law.com/french-legislation-art/article-l121-9-of-the-french-intellectual-property-code)) | A spouse cannot give away common property alone (Civil Code, Article 1422), but Article L121-9 takes the decision to license out of that rule, as we read it |
+> | France | The author alone. Article L121-9 of the Intellectual Property Code keeps with the author, whatever the marriage contract says, the right to disclose the work and *"to fix the conditions of its exploitation"*; only the money earned follows the couple's property rules ([translation](https://french-business-law.com/french-legislation-art/article-l121-9-of-the-french-intellectual-property-code)) | A spouse cannot give away common property alone (Civil Code, Article 1422) (summary; no copy in rounds/), but Article L121-9 takes the decision to license out of that rule, as we read it |
 > | Louisiana | The author alone. *Rodrigue v. Rodrigue*, 218 F.3d 432 (5th Cir. 2000): only the author-spouse may [*"transfer, alienate, and encumber the copyright"*](https://www.ca5.uscourts.gov/Opinions/pub/99/99-30334.cv0.wpd.pdf); the other spouse shares in the money | The case is not about gifts, and it left open what duty of care the author owes the other spouse |
 > | California | A copyright on a work written during the marriage is community property (*[In re Marriage of Worth](https://law.justia.com/cases/california/court-of-appeal/3d/195/768.html)*, 1987). The court did not discuss control | **Open.** [Family Code 1100(b)](https://california.public.law/codes/ca_fam_code_section_1100) forbids a gift of community personal property *"without the written consent of the other spouse"*. Under an earlier version of the rule, such a gift was valid until the spouse acted, and could then be undone: all of it during the marriage, half of it afterwards (*[Harris v. Harris](https://scocal.stanford.edu/opinion/harris-v-harris-29854)*, 57 Cal.2d 367 (1962)) |
-> | Japan | What a spouse acquires in their own name during the marriage is that spouse's own property (Civil Code, Article 762(1)) | Yes, as we read it |
+> | Japan | What a spouse acquires in their own name during the marriage is that spouse's own property (Civil Code, Article 762(1)) (summary; no copy in rounds/) | Yes, as we read it |
 >
 > **Two reasons why You may keep the licence even in California.** Neither has been tested on a free licence.
 >
@@ -336,7 +336,7 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 >
 > **What the text says about the spouse.** Nothing by name. Section 2.7 reaches *"only rights the Dedicator holds"*, so a share that belongs to
 > the spouse is not given by the author's notice, and Section 13.2 does not promise that there is no such share. A spouse who receives the
-> copyright later, for example in a divorce, takes it subject to the Dedication, *"to the fullest extent the law permits"* (Section 2.8).
+> copyright later, for example in a divorce, takes it subject to the Dedication, *"to the fullest extent the law permits"* (Section 2.8). A share the spouse already held as community property was never the Dedicator's to give (Section 2.7), and Section 2.8 does not reach it.
 >
 > **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence given for nothing by a married author meets the same rule. One thing is
 > harder here: Section 3 gives the right itself away, which looks more like a gift than a licence does.
@@ -379,7 +379,7 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 > ([*Cybernetic Services*](https://law.justia.com/cases/federal/appellate-courts/F3/252/1039/500030/), 2001). Whether the ordinary-course rule also protects a licensee of a *registered* copyright is a question we have not found answered.
 >
 > **What the three footings add.** Little against the lender. The second route speaks of a non-exclusive licence, which is Section 4 (and Section 8 for patents), and not of
-> the surrender in Section 3. The promises in Section 5 bind the Dedicator. Section 2.8 binds a person to whom a right is later transferred only *"to the fullest
+> the surrender in Section 3. The promises in Section 5 bind the Dedicator. Section 2.8 binds a person to whom a Covered Right, or a patent claim that Section 8 reaches, is transferred only *"to the fullest
 > extent the law permits"*, and a buyer at a foreclosure sale can say that the lender's interest came first.
 >
 > **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence granted by a borrower meets the same rules, and none of them lifts a lien. One thing may be harder
@@ -627,7 +627,7 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 >
 > **The sale before grant.** This is a real gap, not only a doubtful reading. An application can be sold separately from the patent
 > it may become: Article 33(1) of Japan's Patent Act and [Article 71](rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt#L14-L14) of the European Patent Convention say so. ACD-1.4 does not make the
-> Dedicator promise to sell it only subject to the Dedication. ACD-1.6 and the 1.7 draft close this part: they count a patent
+> Dedicator promise to sell it only subject to the Dedication. ACD-1.6 and the 1.7 draft close this part (the licence only where the Dedicator controls the claim at some time; the promise either way — known-limits #25): they count a patent
 > granted on an application the Dedicator owned or controlled, and they bind the person who takes the application
 > (Sections 1.7, 7.2(b) and 7.5). They leave the charge for the time before grant to each country's law.
 >

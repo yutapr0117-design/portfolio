@@ -86,7 +86,7 @@ first when several of them qualify.
 3. §2.8 binds a person to whom *"a Covered Right, or a patent claim"* is transferred. It does not name someone who buys only the right in the outputs.
 
 **Later versions.** In ACD-1.6, which this repository applies, clause 2.5(d) covers a claim that treats *"a use of the Work or of any Result"* as wrongful, and an output is a Result (clause 1.8). Clauses 7.2(b) and 7.5 deal with a later
-buyer of the right behind such a claim. The 1.7 draft keeps all four. That answers points 1 and 2, and point 3 as far as the law lets a promise bind a buyer.
+buyer of the right behind such a claim. The 1.7 draft keeps all four. That answers points 1 and 2 for a claim made *"by reason of its being such a use or of what the Work contains"* and one the Dedicator *"holds or controls, or that another person holds through the Dedicator"* (1.6 clause 2.5(d)); point 3 as far as the law lets a promise bind a buyer.
 
 **Does this touch the Open Source Definition?** Not in our reading. ACD-1.4 puts no condition on outputs, and *"Nothing in this Dedication requires You to license, disclose, or attribute any such thing"* (§6.4). The doubt is whether a rule of one
 country gives the author of a model a claim that the text did not foresee. That author would have the same claim under a licence that says nothing about outputs.
@@ -132,7 +132,7 @@ other changes, so Debian renamed the browser ([LWN, 2016-02-24](https://lwn.net/
 | Case | Copyright in the picture | Trademark |
 |---|---|---|
 | You pass on an **unchanged** copy, for money or not | Licensed. The picture is part of the Work if the notice covers it (§§1.3, 2.1), and §§4.1 and 4.2 let You copy and sell it | No licence (§11.1), and no promise not to sue (§5.1 leaves claims *"under trademark rights"* out). Pamela Chestek wrote of another licence that [*"trademark law allows the resale of genuine"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L53) *"product without any kind of license"*, and drew the same conclusion for [*"unaltered software"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L55). That is one US lawyer's general statement; it was not about ACD |
-| You **change** the program and keep the logo | Licensed, and You may alter the picture too (§4.2). The Dedicator's moral rights are waived or not used against You (§§12.1, 12.2) | The risk is real: the logo may tell people that the Dedicator made or approved Your version. ACD-1.4 does not permit that (§11.3). Replace the logo. Saying plainly whose version it is (§11.2) helps, and may not be enough |
+| You **change** the program and keep the logo | Licensed, and You may alter the picture too (§4.2). The Dedicator's moral rights are waived or not used against You (§§12.1, 12.2), except as to conduct within §11.3 (§12.5) | The risk is real: the logo may tell people that the Dedicator made or approved Your version, and that is outside what ACD-1.4 reaches (§11.3). Replace the logo. Saying plainly whose version it is (§11.2) helps, and may not be enough |
 | The Dedicator marked the logo file as **under other terms** | Not licensed by ACD-1.4: a narrower notice keeps that file out (§16.2). Follow that file's terms or leave it out | The same as above |
 
 **Does this breach the Open Source Definition?** Not in our reading. OSD 1 and 3 ask what *the license* restricts, and ACD-1.4 puts no condition on selling or
@@ -141,7 +141,7 @@ Apache-2.0 [*"does not grant permission to use the trade names, trademarks"*](ro
 
 **Where a Dedicator could still get in the way.** A trademark policy may say that nobody may charge for an unchanged copy. Mozilla's [distribution
 policy](https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/) has such a rule for its own marks. Under ACD-1.4 such a rule holds only as far as trademark law itself supports it: §5.2(b) spares an
-obligation *"under trademark rights"*, not every rule in a document with that title. A distributor who wants no argument can take the logo out, and loses no permission by doing so (§10.2).
+obligation *"under trademark rights"*, not every rule in a document with that title. A distributor who wants no argument can take the logo out, and loses no permission by doing so (§§2.3, 10.2).
 
 **What this does not settle.** We have not checked, country by country, when trademark law lets a stranger pass on a copy that shows the logo, and no lawyer has read this answer.
 The same gap is in ACD-1.6 and in the 1.7 draft: their Section 5.4(a) returns three kinds of claim to the promises (keeping a notice, omitting attribution, nominative reference), and passing on a copy with the logo in it is not named.
@@ -264,13 +264,13 @@ meant a government that *uses* a work. The case here is a government that *gives
 
 | What happens | What You have |
 |---|---|
-| The public body sues You for copying, changing, selling or training on the Work | **The licence is Your defence.** It took effect without any act of Yours (§2.3) and covers those acts (§§4.1, 6.1). For patents, §8.1 does the same. Defending Yourself is not suing the state |
-| You want to claim money back in that same case, because the lawsuit broke §5.1 | **Often possible in the United States.** A US state that sues on its patents in federal court is treated as consenting to counterclaims *"arising from the same transaction or occurrence"* ([*Regents of the University of New Mexico v. Knight*](https://law.justia.com/cases/federal/appellate-courts/F3/321/1111/539715/), Fed. Cir. 2003). A foreign state that sues in a US court has no immunity for such a counterclaim ([28 U.S.C. 1607](https://www.law.cornell.edu/uscode/text/28/1607)) |
+| The public body sues You for copying, changing, selling or training on the Work | **The licence is Your defence.** It took effect without any act of Yours (§2.3) and covers those acts (§§4.1, 6.1). For patents, §§8.1 and 8.4 do the same. Defending Yourself is not suing the state |
+| You want to claim money back in that same case, because the lawsuit broke §5.1 or, for a patent suit, §8.6 | **Often possible in the United States.** A US state that sues on its patents in federal court is treated as consenting to counterclaims *"arising from the same transaction or occurrence"* ([*Regents of the University of New Mexico v. Knight*](https://law.justia.com/cases/federal/appellate-courts/F3/321/1111/539715/), Fed. Cir. 2003). A foreign state that sues in a US court has no immunity for such a counterclaim ([28 U.S.C. 1607](https://www.law.cornell.edu/uscode/text/28/1607)) |
 | Nobody has sued. You want a court to declare that You are licensed, or to award damages for a threat | **Perhaps not, against a US state in federal court.** In [*University of Florida Research Foundation v. Medtronic*](https://production.jdsupra.com/legalnews/licensees-stymied-by-sovereign-immunity-44265) (N.D. Fla. 2016) the court found the foundation to be an arm of the state that had not given up immunity. It sent the case, with the licensees' claims, back to the state court. What a state court may hear depends on that state's law |
 | The Dedicator is an international organisation | **It depends on the treaty that set it up.** One such body, ECMWF, publishes under Apache-2.0 and adds that it *"does not waive the privileges and immunities granted to it"* ([its licence page](https://confluence.ecmwf.int/spaces/SUP/pages/22910466/License)). We read a line like that beside an ACD notice as allowed: it asks nothing of You (§10.1) and takes back no permission (§2.2) |
 
 **What this costs a user.**
-1. §14.2 keeps a Dedicator fully liable for bringing a claim that it promised not to bring. Where no court can hear Your claim, that sentence gives You nothing.
+1. §14.2 says Section 14 does not limit a Dedicator's liability for bringing a claim in breach of a covenant in Section 2.5, 5, 8.6 or 12.2. Where no court can hear Your claim, that sentence gives You nothing.
 2. §15.3 names no law and no forum, so the text does not contain the consent to a court that a state could give by contract.
 3. Nothing in the notice tells You that the Dedicator is a body of this kind.
 
@@ -278,8 +278,8 @@ meant a government that *uses* a work. The case here is a government that *gives
 rarely that person. It would also keep public bodies from using the text. The opposite clause, one that keeps a government's immunity, was put to OSI in that 2015 review. Josh Berkus answered that if governments already have immunity the clause is not needed, and if
 they do not the clause is bad: [*"Either way, it is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L28-L28) [*"something OSI should be endorsing."*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L29-L29) ACD-1.4 has neither.
 
-**Is this special to ACD?** The rule is not: a state university that publishes under MIT or Apache-2.0 is just as hard to sue. ACD-1.4 loses more by it, because it relies on promises (§§2.5, 5, 8.6, 12.2) where those texts have only a licence. That is
-one reason why §4 is a licence in its own right (§4.4) and does not wait for a promise to be enforced. The text also gives a public body nothing that another Dedicator lacks, so we see no question under OSD 5.
+**Is this special to ACD?** The rule is not: a state university that publishes under MIT or Apache-2.0 is just as hard to sue. ACD-1.4 loses more by it, because it relies on promises (§§2.5, 5, 8.6, 12.2) where those texts have only a licence. §4.4 matters
+here: the licence does not wait for a promise to be enforced. The text also gives a public body nothing that another Dedicator lacks, so we see no question under OSD 5.
 
 **What this does not settle.** We read the *Knight* opinion, the statute and the pages above through a tool that returns short quotations, and the *Medtronic* case only in a law firm's article. We have not looked at the law outside the United States,
 or at a suit against a state's officials. No lawyer has read this answer.
