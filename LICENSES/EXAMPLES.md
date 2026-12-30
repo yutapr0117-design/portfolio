@@ -114,7 +114,7 @@ ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1
 
 ### Charging for a copy distributed on physical media
 
-A publisher sells a drive containing an ACD program. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or for a service that is not permission to use the Work. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions.
+A publisher that dedicated a program sells it on a drive. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or for a service that is not permission to use the Work. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions. If an independent reseller sells the same drive, §5.2(b) alone does not bind that reseller as Dedicator. Its own terms under [§§4.5–4.6](ACD-1.4.txt#L248-L263) cannot narrow the original grant. Assess a separate payment promise on its own terms.
 
 ACD-1.4: [§4.1](ACD-1.4.txt#L222) · [§4.2](ACD-1.4.txt#L226) · [§5.2](ACD-1.4.txt#L280).
 
