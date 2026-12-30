@@ -733,6 +733,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-24 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2013-07-17・委員会の担当が「客観的で再現できる人気の測り」を作る話を再開・CeCILL 2.1 を承認して掲載・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-24-osi-board-minutes-2013-07-17-snapshot.txt` |
 | 2026-12-24 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2015-05-13・14・対面・ケベックのライセンスに認証つきの英訳と「local」の分類・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-24-osi-board-minutes-2015-05-13-14-f2f-snapshot.txt` |
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2024-11-22・Adversary Public License 1.0 を承認しない決議・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2024-11-22-snapshot.txt` |
+| 2026-12-30 | 米国の連邦控訴裁判所の判決 | 観測（特許の許諾契約の最恵待遇の条項 —— JP Morgan Chase 対 DataTreasury・第 5 巡回区 2016-05-19・後の安い許諾を理由に払い済みの 7,000 万ドルから 6,900 万ドルを返させた判決の片・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-30-us-ca5-datatreasury-most-favored-licensee-snapshot.txt` |
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2024-12-20・ライセンスの決議は無い・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2024-12-20-snapshot.txt` |
 | 2026-12-25 | opensource.org（理事会の議事録・2026-10-17 の掘削の byte の写し） | **観測（理事会の議事録 2025-03-21・独語の OSC License v1 を International の分類で承認・タグを剥がして本文だけ置いた・モデルを通していない）** | `2026-12-25-osi-board-minutes-2025-03-21-snapshot.txt` |
 | 2026-12-26 | 法令・条約（米 1202 条 (c)(4)(5)・WPPT 19 条 (2)） | 観測（実演家・レコード製作者・映像作品の脚本家と監督の名も管理情報に入れる定義・WebFetch の逐語の片で、バイト単位の写しではない・1.7 草案 5.2 の閉じた列に無い人） | `2026-12-26-us-1202-c-4-5-wppt-19-2-performer-rmi-snapshot.txt` |
@@ -752,7 +753,6 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | EU 指令 | 観測（EU の製造物責任指令 2024/2853 の第 2・4(7)・6・12・15 条と前文 13〜15・54・WebFetch の逐語の片で、バイト単位の写しではない・第 12 条と第 15 条は EUR-Lex ではなく streamlex.eu） | `2026-12-27-eu-product-liability-2024-2853-integrator-recourse-snapshot.txt` |
 | 2026-12-27 | 米国法典 | 観測（米国政府の作品と著作権 17 U.S.C. §105・国外の保護についての下院の報告書・偽の著作権表示 §506(c)・連邦の発明の許諾と計画 35 U.S.C. §209(f)・Cornell LII・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-27-us-government-works-105-506c-209f-snapshot.txt` |
 | 2026-12-27 | opensource.org（blog）・EU 規則 | **観測（OSI の blog の記事 Openly Shared・Simon Phipps 氏・2024-04-26 と、CRA 3 条 (48) の FOSS の定義・WebFetch の逐語の片で、バイト単位の写しではない・3 条の片は公式でない公開元から）** | `2026-12-27-osi-blog-openly-shared-cra-3-48-foss-definition-snapshot.txt` |
-| 2026-12-30 | 米国の連邦控訴裁判所の判決 | 観測（特許の許諾契約の最恵待遇の条項 —— JP Morgan Chase 対 DataTreasury・第 5 巡回区 2016-05-19・後の安い許諾を理由に払い済みの 7,000 万ドルから 6,900 万ドルを返させた判決の片・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-30-us-ca5-datatreasury-most-favored-licensee-snapshot.txt` |
 | 2026-12-27 | ドイツ法 | **観測（肖像の死後 10 年の遺族の同意・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-de-kunsturhg-22-relatives-snapshot.txt` |
 | 2026-12-27 | ドイツの管理団体 | **観測（管理団体が会員のために TDM の留保を宣言した文書・PDF から手元で取り出した。法令ではない）** | `2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt` |
 | 2026-12-27 | opensource.org・SPDX | **観測（OSD 5 の注釈の輸出規制の 2 文と、承認済みの CDDL-1.0 第 9 条・RPSL-1.0 第 12.7 条の輸出の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt` |
