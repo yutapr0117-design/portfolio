@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -123,6 +123,40 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **15.4** | **英語が正文**。翻訳は便宜のためのもので、食い違えば英語の本文が優先する（1.0 の 15.8 条。変わったのは番号だけ） | §16.4 は、翻訳であることと英語が優先することを示せば、翻訳を同じ名称・識別子で配布できるとする。その英語優先をこの条に結び付けている（1.0 では §16.5 の役割だったが、1.1 で §16.4 へ統合した）。この条が無いと、名称・識別子の下で配られる翻訳のどれが本文なのかが決まらない。それは、各名称・識別子が 1 つの固定テキストを指すという §16.4 の目的と食い違う |
 | **15.5** | 解釈規則。単数と複数は互いを含む。*"\"person\" includes an entity"*。*"including"* と *"in particular"* は例を示すだけで、前にあるものを限定しない。法令への言及は、改正・置換・再制定後の法令も含む（1.0 の §15.2）。経緯: 1.1 で削除し、1.2 で戻したが *"in particular"* が抜けていたため、1.3 で 1.0 と逐語一致に戻した（E24）。person の規則は 1.4 草案で足した（E58） | 1.1 は MIT・0BSD・Unlicense が持たないことを理由に削ったが、それらのライセンスには列挙がほとんど無い。この本文で *"without limitation"* と自ら言う列挙は §4.2 と §13.1（大文字の無保証文）だけで、gap を担う定義（§1.3・§1.5・§1.7・§1.10）の *"including"* の列挙はどれも言わない。規則が無いと、それらの列挙が網羅的と読まれうる（expressio unius）。単数形の *"Covered Right"* や、§1.10 の EU 指令への参照もこの規則に頼っている。定義は *"person or entity"* と書き分けている。そのため person の規則が無いと、§5.1・§8.6 の *"assist any other person to assert"*、§2.8 の譲受人、§12.2 の受領者から会社が抜ける読みが成り立つ。**逆側**: 1.2 の復元で +43 語、1.3 の *"in particular"* で +3 語、1.4 草案の person の規則で +4 語かかり、B3 の費用になる。定義側の *"or entity"* は冗長になるが、規則 1 つのために定義 3 つ（§1.4・§1.6・§16.5）を変えることはしていない |
 | **15.6** | 曖昧さを**起草者に不利に解する規則（contra proferentem）も、授与を被授与者に不利に狭く解する規則も適用しない**（1.0 の §15.3 を 1.2 で一字一句そのまま戻した。E25） | §15.1 は読む*方向*を決める規則で、これらの canon を止めない。止める語を持つのは、適用しないと定めるこの条である（裁判所がそれに従うかは、記録も述べていない）。1.1 は §15.1 と重複するとして削った。しかし E20 で §15.1 が著作物に限られたため、§16 の上で両方の canon を止める語はこの条だけだった。この条が無いと、§16.4 の制限を狭く読む力と、§16.4 の許諾（逐語複製・翻訳・再符号化）を狭く読む力が同時に働き、どちらが優先するかを決める語が無い。交渉も対価も義務も無いので規則の前提が欠けている、という立場である。**逆側**: +28 語で B3 の費用になる。起草者が保護規則から自分を守ろうとしていると読まれうる —— §13・§14（Dedicator を守る条）については、その読みは当たっている。疑いを損失を受けた人の側に解く準則も、この条が外すからである（2026-12-25 訂正。旧文は「保護のための規則を無効にしようとするものではない」と言い切っていた・`ACD-1.0.review-responses-boilerplate.md` Q23） |
+
+### A state university or a government body applies it and then breaks the promise. Can a user sue? (English, added 2026-12-30)
+
+*Reference material (issue #22380); the owner answers in their own words.*
+
+**You can use ACD-1.4 as a shield if that body sues You. You may not be able to go to court first. The permissions do not depend on that; the promises are worth less.**
+
+**The rule behind the question.** In many countries a state cannot be sued without its consent (sovereign immunity). It came up in a review in September 2015, about a licence with terms that favoured governments. Lawrence Rosen asked on `license-review`:
+*"What do you suggest we do to enforce our copyright licenses against government agencies"* ([message](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2015-September/002565.html)). They
+meant a government that *uses* a work. The case here is a government that *gives* one.
+
+| What happens | What You have |
+|---|---|
+| The public body sues You for copying, changing, selling or training on the Work | **The licence is Your defence.** It took effect without any act of Yours (§2.3) and covers those acts (§§4.1, 6.1). For patents, §8.1 does the same. Defending Yourself is not suing the state |
+| You want to claim money back in that same case, because the lawsuit broke §5.1 | **Often possible in the United States.** A US state that sues on its patents in federal court is treated as consenting to counterclaims *"arising from the same transaction or occurrence"* ([*Regents of the University of New Mexico v. Knight*](https://law.justia.com/cases/federal/appellate-courts/F3/321/1111/539715/), Fed. Cir. 2003). A foreign state that sues in a US court has no immunity for such a counterclaim ([28 U.S.C. 1607](https://www.law.cornell.edu/uscode/text/28/1607)) |
+| Nobody has sued. You want a court to declare that You are licensed, or to award damages for a threat | **Perhaps not, against a US state in federal court.** In [*University of Florida Research Foundation v. Medtronic*](https://production.jdsupra.com/legalnews/licensees-stymied-by-sovereign-immunity-44265) (N.D. Fla. 2016) the court found the foundation to be an arm of the state that had not given up immunity. It sent the case, with the licensees' claims, back to the state court. What a state court may hear depends on that state's law |
+| The Dedicator is an international organisation | **It depends on the treaty that set it up.** One such body, ECMWF, publishes under Apache-2.0 and adds that it *"does not waive the privileges and immunities granted to it"* ([its licence page](https://confluence.ecmwf.int/spaces/SUP/pages/22910466/License)). We read a line like that beside an ACD notice as allowed: it asks nothing of You (§10.1) and takes back no permission (§2.2) |
+
+**What this costs a user.**
+1. §14.2 keeps a Dedicator fully liable for bringing a claim that it promised not to bring. Where no court can hear Your claim, that sentence gives You nothing.
+2. §15.3 names no law and no forum, so the text does not contain the consent to a court that a state could give by contract.
+3. Nothing in the notice tells You that the Dedicator is a body of this kind.
+
+**Why the text has no clause on it.** A clause by which every Dedicator gives up immunity would often fail, because only someone whom the state's own law allows can give it up (*Ford Motor*, U.S. 1945, [as summarised here](https://patentdefenses.com/sovereign-immunity/)), and the person who puts a notice in a repository is
+rarely that person. It would also keep public bodies from using the text. The opposite clause, one that keeps a government's immunity, was put to OSI in that 2015 review. Josh Berkus answered that if governments already have immunity the clause is not needed, and if
+they do not the clause is bad: [*"Either way, it is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L28-L28) [*"something OSI should be endorsing."*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L29-L29) ACD-1.4 has neither.
+
+**Is this special to ACD?** The rule is not: a state university that publishes under MIT or Apache-2.0 is just as hard to sue. ACD-1.4 loses more by it, because it relies on promises (§§2.5, 5, 8.6, 12.2) where those texts have only a licence. That is
+one reason why §4 is a licence in its own right (§4.4) and does not wait for a promise to be enforced. The text also gives a public body nothing that another Dedicator lacks, so we see no question under OSD 5.
+
+**What this does not settle.** We read the *Knight* opinion, the statute and the pages above through a tool that returns short quotations, and the *Medtronic* case only in a law firm's article. We have not looked at the law outside the United States,
+or at a suit against a state's officials. No lawyer has read this answer.
+
+**次の版で比べること（issue #22380）**: 条は足さない側で書いた。足すなら、免除の放棄ではなく「公の機関が当てるときに通知へ書き添えられる 1 行」の例が候補になる。**逆側**: 例を置くと、免除を言い立てる文を勧めることになり、約束の価値を下げる。
 
 ## §16. APPLYING THIS DEDICATION, AND THE STATUS OF THIS TEXT
 
