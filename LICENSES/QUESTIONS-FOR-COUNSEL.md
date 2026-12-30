@@ -241,7 +241,11 @@ that nobody has to accept, or must leave that open as well. An answer to (q) wou
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6701.)* For a concrete claim, identify the act covered by [§8.1](ACD-1.4.txt#L388-L395) or [§8.4](ACD-1.4.txt#L411-L425), the act-specific limit in [§8.3](ACD-1.4.txt#L407-L409), and who owns or controls the claim under [§8.5](ACD-1.4.txt#L427-L433). **The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
+*(Reading aid, added 2026-12-03 from another AI's PR 6701.)* For a concrete claim, identify the act covered by [§8.1](ACD-1.4.txt#L388-L395) or [§8.4](ACD-1.4.txt#L411-L425), the act-specific limit in [§8.3](ACD-1.4.txt#L407-L409), and who owns or controls the claim under [§8.5](ACD-1.4.txt#L427-L433).
+
+**Two production runs for counsel.** Assume the same dedicated design, patent claim and territory. A factory fills an order for 100 units, then builds ten identical units for its own stock. Which acts can the customer justify under the right to have the design made? For which acts can the factory itself invoke the right to make it as [You](ACD-1.4.txt#L102-L107)? Would any restriction on overruns come from the order rather than the patent grant? Identify the actor and act for each answer.
+
+**The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
 in future"* infringed by making, using, selling or importing the Work or a derivative, *"where the
 infringement is caused by subject matter contained in the Work as made available"*. §8.4 licenses
 claims (in ACD-1.3) infringed by Computational Use or by making or using *"any model, parameter set, weight,
