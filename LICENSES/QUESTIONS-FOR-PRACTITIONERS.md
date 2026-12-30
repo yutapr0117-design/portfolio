@@ -92,6 +92,8 @@ content? Consider a feature present in the base checkpoint before fine-tuning on
 
 For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
 
+**After an unlearning request.** A builder deletes a record, applies an unlearning procedure and ships a new checkpoint. Which operation changed the claimed feature, if any? Compare the feature before and after the intervention with a run that never used the record, where available. A missing quotation in the output tests recall of the quotation. It does not establish loss of a different feature. If the feature persists, test the separate teaching or embodiment language in [§8.4](ACD-1.4.txt#L411-L425) before inferring anything from a deletion certificate.
+
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
 §6.2 says that *"no notice, marking, metadata, protocol element, header, robots directive, or
