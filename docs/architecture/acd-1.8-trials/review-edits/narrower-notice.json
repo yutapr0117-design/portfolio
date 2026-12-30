@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "| The addition makes it *\"a narrower notice\"* that *\"assigns\"* the material *\"to other terms\"* (§16.2), so the Dedication was not applied to it |",
+  "prior_17": "| A narrower notice, placed by the Dedicator no later than the time the Dedication is applied to the material or, for a Contribution, the time it is submitted, puts the material *\"under other terms instead of this Dedication\"* (Section 10.2), for example a different licence named for one file |",
+  "proposal_18": "| A narrower notice by the relevant Dedicator places a file wholly under other terms instead, or expressly identifies this Dedication and puts the file wholly outside it (§10.2). It must be in place by application, or by submission for a Contribution. A preference, a bare reservation or a later edit does not do this |",
+  "evidence": {
+    "10.2": "is wholly outside this Dedication",
+    "4.4": "requests, preferences and expectations"
+  },
+  "review": "新規基準 5",
+  "reason": "旧案の表には別条件で全面的に置き換える経路しか見えない。1.8では献呈を特定して全面除外を示す経路もある。",
+  "case": "同じサブフォルダーで、権利留保だけを書く、名指しで全面除外する、後日除外する、の三つを比較する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
