@@ -321,29 +321,43 @@ Chestek had written of that space that [*"Anything at all could be added here"*]
 use it for profit" being the one example given, and that neither this standard nor the one on ambiguous terms is met [*"where there is a possibility
 that more terms"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L305) could be added.
 
-**ACD-1.4 has no such space.** No clause is optional and none leaves a blank. The one blank is in the
-example notice of §16.1, for the location of the text. Someone who edits the clauses themselves may not
-distribute the result under the ACD name or an ACD identifier (§16.4).
+**ACD-1.4 has no such space.** The blank in the [example notice](ACD-1.4.txt#L635-L646) is for the location of the text.
+The [Steward exception](ACD-1.4.txt#L669-L679) concerns issuing a new version, not adding terms to this one.
 
-**What an adopter can still do is write more in the notice**, "ACD-1.4, non-commercial use only" for
-example. ACD-1.4 says what follows only where the addition is a request (§10.3) or a Reservation
-(§16.2). For any other added term, two readings are open:
+**Narrower than which notice?** On first publication the sole rights holder distributes two programs,
+`a.c` and `b.c`. The owner writes “ACD-1.4, non-commercial use only” in a comment in `a.c`, intending
+a restriction beyond a [request](ACD-1.4.txt#L480-L485) or a mining reservation. Change only whether
+the same owner also places a package notice at release.
 
-| Reading | What the recipient has | Is there a limit on use under the Dedication? |
+- **File notice alone.** There is no broader notice for this one to displace. Limiting uses does
+  not by itself narrow the set of files. The question is whether the mixed wording applies ACD
+  at all. [§16.2](ACD-1.4.txt#L648-L661) begins by assuming application when it says the identifier suffices.
+- **Same comment plus “ACD-1.4 applies to both programs” at the package root.** The comment now covers
+  less material. Excluding `a.c` from the package notice requires the comment to assign the file
+  to other terms. That exclusion would settle only the scope of the package notice. Does the comment
+  itself apply ACD to `a.c`?
+
+| Reading of the comment | Does the comment allow commercial use of `a.c` under ACD? | Effect of the package notice if present |
 |---|---|---|
-| The notice applies the Dedication, and the addition does nothing: §10.1 imposes no condition, §2.2 permits the Dedicator to add none to a copy that has been made available, and §16.2 says the terms *"apply in full"* | Everything the Dedication gives | No |
-| The addition makes it *"a narrower notice"* that *"assigns"* the material *"to other terms"* (§16.2), so the Dedication was not applied to it | Nothing under the Dedication | No; the material is not under it |
+| It applies ACD and tries to add a restriction | Yes. [§§4.1–4.3](ACD-1.4.txt#L222-L240) allow any purpose and rule out a field-of-use condition. | The package notice confirms the same permission. |
+| The qualification prevents the comment from applying ACD | No. | The file falls outside the package grant if the comment assigns it to separate non-commercial terms. Otherwise the package grant still covers it. |
 
-So in our reading, which is not a lawyer's, every notice that applies ACD-1.4 gives either the whole
-Dedication or none of it, and none gives a Dedication with a field of use taken out. That is why we say
-the standard is met for notices. The same holds for two other ways an application can differ: a part of a file left out by a
+[§2.2](ACD-1.4.txt#L143-L147) bars withdrawal once ACD applies. [§4.5](ACD-1.4.txt#L248-L255) preserves
+the [§5.2(b)](ACD-1.4.txt#L287-L293) bar on imposing that restriction by collateral means. Neither decides
+initial application. [§15.1](ACD-1.4.txt#L604-L607) favours the wider grant when construing the Dedication,
+but does not say how to construe the owner's extra words.
+
+If ACD itself could be applied with the restriction intact, that variation would fail
+[OSD 6](https://opensource.org/osd). We read §§4.1–4.3 as ruling out that variation under standard 5. The uncertainty under
+[standard 3](https://opensource.org/licenses/review-process) is whether the business gets any ACD permission for `a.c`.
+
+Two other differences in application do not change the terms: a part of a file left out by a
 notice (§16.2), and a Dedicator who holds fewer rights (§1.4, §8.5). What differs is which material and
 which rights are covered, not the terms. A contributor's statement under §2.6 is less certain, and is the second point below.
 
 **What stays against us.**
 
-- A recipient who sees "ACD-1.4, non-commercial use only" cannot tell from the text which reading
-  holds, and the two differ by everything. Another standard says that ambiguity
+- For the file notice alone the two readings differ by the entire grant. Standard 3 says ambiguity
   *"must not have a material effect"*, and Chestek's message of 2026-01-16 said that IDCIYMI-1.0, with its space for added words, did not meet that one either; a reviewer may say the same here. We have no
   answer in the words of ACD-1.4.
 - **A contributor's statement that holds back only part is not provided for** *(added 2026-12-29; until then this section listed §2.6 among the
