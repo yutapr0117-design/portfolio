@@ -101,6 +101,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
   effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question. The annotation to OSD 5 lets a licence warn about export restrictions but not incorporate them; ACD-1.4 does neither. What that costs, and what a Dedicator who must block some downloads has promised, is answered in [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) (the question on export control and sanctions).
+  **Does a patent opponent lose access?** Compare two firms using the same code in
+  the same way. One joins a patent action against the Dedicator. [§8.2](ACD-1.4.txt#L397-L405)
+  expressly covers participation as well as bringing the action. The firm's existing
+  patent permissions survive under ACD, and [§10.4](ACD-1.4.txt#L487-L490) supplies no way
+  to withdraw its copyright permission in response. Check which claims were licensed
+  in the first place under §§8.1 and 8.4. Equal treatment cannot supply a missing grant.
 - **OSD 6 (No discrimination against fields of endeavour).** <a id="acd-osd-6-rationale"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
