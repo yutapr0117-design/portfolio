@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "Section 16.2\n  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it.",
+  "prior_17": "Sections 10.1\n  and 10.2 make a notice that bears the identifier *\"ACD-1.7\"* or *\"LicenseRef-ACD-1.7\"*, such as an SPDX tag, sufficient notice of the Dedication when a Dedicator places it with material that the Dedicator, or another person with the Dedicator's authority, makes available to the public or to someone who receives it neither on the Dedicator's behalf nor under an obligation of confidence.",
+  "proposal_18": "Consider an authorised public release with a notice identifying the code and bearing `LicenseRef-Autonomous-Commons-Dedication-1.8` (§§10.1–10.2). That is one way to apply the text. Section 2.4 gives each person the licences directly, even if a later recipient cannot parse the identifier or execute another licence.",
+  "evidence": {
+    "10.1": "LicenseRef-Autonomous-Commons-Dedication-1.8",
+    "10.2": "identifiers match regardless of case",
+    "2.4": "whoever supplied Covered Material"
+  },
+  "review": "OSD 7",
+  "reason": "移行表にある短縮識別子を1.8でも例示すると、元の適用経路が正しいかと、受け手が別途署名を要するかが混ざる。",
+  "case": "本人が全文名の識別子で公開し、再配布先が識別子を読み取れない場合。元の適用行為と再受領の効果を順に判定する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
