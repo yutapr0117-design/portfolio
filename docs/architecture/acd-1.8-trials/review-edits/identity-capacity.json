@@ -1,0 +1,16 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "§4.3 states the licence is not\n  conditioned \"on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to\n  persons, groups, technologies, endeavours, or jurisdictions.\"",
+  "prior_17": "§4.2 states that the Dedication\n  *\"limits no permission by field of endeavour, jurisdiction, purpose, scale, or any person's, group's or technology's identity.\"* It no longer names a user's character, size or revenue, or the number of users served, as ACD-1.4 did; none of these is made a condition, because §4.1 imposes no condition or restriction upon You in respect of the Work, other than in Your capacity as a Dedicator, so far as §7.2 binds You, or as §8 states.",
+  "proposal_18": "Section 4.2 protects identity and scale even though the examples of revenue and headcount in ACD-1.4 are gone. An entity counts as a person (§1.12). If the same company later acquires the Dedicator’s rights, §§4.1 and 7.2 can bind it in that capacity. Neither company size nor group membership triggers that change. Section 8 addresses warranty and liability.",
+  "evidence": {
+    "1.12": "person\" includes an entity",
+    "4.2": "purpose, scale",
+    "4.1": "even if You are not one",
+    "7.2": "as to what they acquire"
+  },
+  "review": "OSD 5",
+  "reason": "旧版にあった収益規模等の列挙を落とした後、法人が負う義務の根拠を規模と解釈すると差別条項のように見える。",
+  "case": "同じ法人が複製だけを受け取る場合と、その後に元の権利も譲り受ける場合。規模は変わらない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
