@@ -116,6 +116,8 @@ ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1
 
 A publisher sells a drive containing an ACD program. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or for a service that is not permission to use the Work. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions.
 
+**Who made the next copy?** Assume the publisher is the Dedicator. Compare two identical invoices for ten extra drives. In one sale the publisher supplies ten more drives. In the other the buyer duplicates the first drive and owes the publisher a fee per duplicate even though the publisher supplies nothing further. The first fits the agreed price for providing copies. In the second, calling the charge “delivery” does little to bring it within [§5.2(b)](ACD-1.4.txt#L287-L293). On these facts it prices the buyer’s exercise of §4.2. Failure to pay does not terminate that permission under [§10.4](ACD-1.4.txt#L487-L490). A dispute over the original sale can still remain.
+
 ACD-1.4: [§4.1](ACD-1.4.txt#L222) · [§4.2](ACD-1.4.txt#L226) · [§5.2](ACD-1.4.txt#L280).
 
 ### Repeated exports of a changing database
