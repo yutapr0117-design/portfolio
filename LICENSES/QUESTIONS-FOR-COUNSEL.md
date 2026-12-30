@@ -665,7 +665,7 @@ the rule altogether?
 
 *The paragraph on what the law already settles in the European Union for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 6: the law side" (moved unchanged on 2026-11-30).*
 
-Consider a host that emits a reservation header by default. If the host also controls rights in one component of the dataset, which rights and materials does the signal concern? Please distinguish the host’s authority from the Dedicator’s ability to withdraw a reservation under §6.3.
+Consider a host that emits a reservation header by default. If the host also controls rights in one component of the dataset, which rights and materials does the signal concern? Please distinguish the host’s authority from the Dedicator’s ability to withdraw a reservation under §6.3. If the Dedicator later acquires the other owner’s right and the power to withdraw its earlier Reservation, does [§6.3](ACD-1.4.txt#L348-L355) then operate automatically or require a fresh act? Distinguish withdrawal from the disclaimer of reliance and from the treatment of later-acquired rights under §§1.5 and 2.7.
 
 **An answer would change** whether §6.2 and §6.3 can stay as statements of the Dedicator's own
 position, and whether the §16.2 rule does what it is meant to do or should be dropped; an answer to the second
