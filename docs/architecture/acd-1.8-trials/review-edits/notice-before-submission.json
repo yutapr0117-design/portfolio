@@ -1,0 +1,15 @@
+{
+  "file": "ADOPTING.md",
+  "old_text": "The example notice in Section 10.1 of ACD-1.6 ends with such a sentence (*\"Material submitted for inclusion in this work is dedicated under ACD-1.6, including its patent licence.\"*, added 2026-12-05), so a notice copied from the example is enough where contributors see it.",
+  "prior_17": "The example notice in Section 10.1 of ACD-1.7 contains such a sentence (*\"Material submitted for inclusion in this work is dedicated under ACD-1.7, including its patent licence.\"*; the ACD-1.6 example has the same sentence with its own version number, added 2026-12-05), so a notice copied from the example is enough where it is shown to contributors at the place of submission before they submit. A copy in a file they are not shown, or a bare identifier or SPDX line, is not enough.",
+  "proposal_18": "The §10.1 example says “Material submitted for inclusion in this work is dedicated under the same Dedication, including its patent licence.” Keep the reference to the identified version visible with that sentence. Show it at the submission point before sending. A receipt sent afterwards, an unseen file or a bare identifier cannot supply that advance statement. Check §1.11 exclusions and each person’s §10.4 decision separately.",
+  "evidence": {
+    "10.1": "under the same Dedication, including its patent licence",
+    "1.11": "before it is submitted",
+    "10.4": "withholding any part"
+  },
+  "review": "新規基準 6",
+  "reason": "旧例文の版名が1.8では同一の献呈を指す表現に変わった。一文だけを切り出すと、何を指すか送信者が確かめられない。",
+  "case": "フォーム送信前に全文例を表示する場合と、受領メールに同じ一文を載せる場合。対照として、議論限定の明示がある投稿も試す。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
