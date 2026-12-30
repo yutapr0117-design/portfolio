@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -128,7 +128,13 @@ The following analysis tests those provisions against the [Open Source Definitio
   has the same two parts: its definition begins [*"any work of authorship"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19), and its Section 5
   covers what is [*"intentionally submitted for inclusion in the Work"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L57) unless the sender states otherwise. In the
   Zeppelin review Pamela Chestek gave Apache's definition as the example of [a licence that defines the word](rounds/2023-11-license-review-zeppelin-chestek-contributions-not-defined-observed.txt#L28-L30).
-- **OSD 10 (Licence must be technology-neutral).** <a id="acd-osd-10-rationale"></a>[Reviewer objection](#acd-osd-10-objection). Section 2.3 requires no click-through
+- **OSD 10 (Licence must be technology-neutral).** <a id="acd-osd-10-rationale"></a>[Reviewer objection](#acd-osd-10-objection). **Can the Dedicator comply offline?** A sender marks `extras/read.c` as *not a Contribution* under [§1.9](ACD-1.4.txt#L121-L128) and separately permits distribution. The Dedicator ships it alongside the Work’s `src/read.c` on a disc.
+  [Section 2.6](ACD-1.4.txt#L168-L182) requires the Dedicator to identify excluded material in a form accompanying the Work. Listing the bare filename `read.c` matches both files. Listing the path `extras/read.c` from the disc root in plain text lets a person and a script pick out just one.
+
+  **Would the same path on paper alone suffice?** Section 2.6 says *"a person or an automated system"*. A human reader may suffice, though the reference to [§6.5](ACD-1.4.txt#L366-L371) suggests a program should also be able to identify the file.
+  The list on disc works on either reading. We see no conflict here with [OSD 10](https://opensource.org/osd) because [§16.2](ACD-1.4.txt#L648-L661) gives examples and §2.6 prescribes no particular technology or interface.
+
+  **What must the recipient do?** Section 2.3 requires no click-through
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
