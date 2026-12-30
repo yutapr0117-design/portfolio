@@ -126,7 +126,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   contributions under the licence without defining the word, and the Committee's rationale, among its reasons, said that a contribution [*"might not be a derivative
   work of the original work, which would violate OSD 9"*](rounds/2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt#L50-L51). ACD-1.4 has a sentence of the same kind (§2.6), so the question comes to us, and
   a definition does not answer it by itself: §1.9 says *"any work of authorship"*, which includes a separate work that is not derivative. Our answer is whose
-  rights move. A person who sends material on purpose *"for inclusion in the Work"* (§1.9) dedicates only the rights that person holds in it (§1.4), and
+  rights move. Suppose a sender supplies a fix *"for inclusion in the Work"* and a separate diagnostic tool solely for discussion in the same upload to a qualifying repository. Even if the sender owns both, §1.9 excludes the discussion tool. For the fix, a sender who meets §1.9 dedicates only the rights they hold (§§1.4, 2.7), and
   can keep those out by saying so when sending it (§2.6). Anyone else's rights in the material are untouched (§2.7), so the sender dedicates
   nobody else's rights. Software that is only shipped beside the Work is never a Contribution. The approved Apache-2.0
   is close in form: its definition also begins [*"any work of authorship"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19), and its Section 5
