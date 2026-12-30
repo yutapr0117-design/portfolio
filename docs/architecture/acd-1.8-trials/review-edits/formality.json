@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.objection-map-reasoning.md",
+  "old_text": "§2.5 calls reliance the purpose of the Dedication, which is meant to support the estoppel in the same clause.",
+  "prior_17": "§7.1 says that the Dedicator *\"intends others to rely on it\"*, which is meant to support the estoppel in §5.3.",
+  "proposal_18": "Section 7.1 invites reliance. Section 5.3 limits the Dedicator’s own challenge based on missing consideration or formality and invokes estoppel to the extent permitted. Neither supplies a missing formality or guarantees that a court will give effect to the instrument (§8.1).",
+  "evidence": {
+    "5.3": "for want of consideration or formality",
+    "7.1": "intends others to rely on it",
+    "8.1": "neither of those Sections warrants"
+  },
+  "review": "新規基準 6",
+  "reason": "起草意図と禁反言を一続きに書くと、方式要件が満たされた証拠に見える。担保できない場合に何が残るかを示す。",
+  "case": "署名の方式が争われた場合、献呈者自身の主張と、裁判所が独自に方式を審査する場合を分けて読む。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
