@@ -298,8 +298,22 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
+2. Check the published file from the checkout used for submission. Stop on a failed
+   download, a missing or duplicate pin, or a mismatch. This compares the **whole**
+   published file, including its header. Use the separate §A value for the attachment.
+   When switching versions, change the filename below as well.
+
+   ```sh
+   (
+     set -eu
+     path=LICENSES/ACD-1.4.txt
+     pin=$(awk -v p="$path" '$2 == p && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ { n++; h=$1 } END { if (n != 1) exit 1; print h }' LICENSES/FROZEN.md)
+     tmp=$(mktemp)
+     trap 'rm -f "$tmp"' EXIT
+     curl -fsSL -o "$tmp" "https://yutapr0117-design.github.io/portfolio/$path"
+     printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
+   )
+   ```
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
