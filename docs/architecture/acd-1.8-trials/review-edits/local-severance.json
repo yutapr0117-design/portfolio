@@ -1,0 +1,14 @@
+{
+  "file": "SUBMISSION-MATERIALS-DECIDERS.md",
+  "old_text": "ACD-1.4 の §15.2 は同じ 2 段で、切り離しを *\"as to that jurisdiction only\"* と法域に限る。",
+  "prior_17": "ACD-1.7 の §9.2 は同じ 2 段で、切り離しを *\"it is treated as severed there only\"* と法域に限る（単独で立つ条の一部だけを改める・切り離すこともできる）。",
+  "proposal_18": "1.8 の §9.2 では、無効・執行不能とされた条又は独立できる一部について、その法域で許されるなら、目的を保ち有効性と執行可能性に必要な最小限だけ直す。許諾を狭めるのもその法域が求める限りにとどまる。直せなければその法域でのみ切り離し、残りを維持する。他の法域に同じ切離しを広げる根拠にはならない。",
+  "evidence": {
+    "9.2": "as little as necessary",
+    "2.7": "cumulatively, for every jurisdiction"
+  },
+  "review": "新規基準 5",
+  "reason": "単に修正して無理なら切り離すという要約は、最小限の変更という制約と他の法域への波及防止を落とす。",
+  "case": "一つの法域で単独で立つ一節だけに問題がある。修正が可能な場合と不可能な場合を分け、他国の残りの文を動かさない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
