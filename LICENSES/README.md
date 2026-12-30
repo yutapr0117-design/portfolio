@@ -30,7 +30,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 |---|---|
 | **条文そのもの** | 議論された版 [`ACD-1.0.txt`](ACD-1.0.txt) / 出す版 [`ACD-1.4.txt`](ACD-1.4.txt) / 適用中の版 [`ACD-1.6.txt`](ACD-1.6.txt)（2026-12-25 から。2026-12-04 からその日までは [`ACD-1.5.txt`](ACD-1.5.txt)。版の一覧は下の表） |
 | この条項は何のためにあるのか（**全 82 条**） | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) |
-| ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§8）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§9〜§16） |
+| ACD-1.4（確定・提出対象）の条項は何のためにあるのか | [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md)（§1〜§7）・[`ACD-1.4.clause-reference-2.md`](ACD-1.4.clause-reference-2.md)（§8〜§16） |
 | 「**1.4 と 1.5 の効果はどこで違うのか・誰がどう確かめたか**」（文脈の無い読み手の読みと仕分け・門の印は無い） | [`ACD-1.5-EFFECT-DIFF.md`](ACD-1.5-EFFECT-DIFF.md) |
 | 「**1.4 と 1.6 の効果はどこで違うのか**」（門の読み 2026-12-25 の 2 席が挙げた差と仕分け・門は不合格で、印は無い） | [`ACD-1.6-EFFECT-DIFF.md`](ACD-1.6-EFFECT-DIFF.md) |
 | 確定した 1.5 の条項は何のためにあるのか・1.4 のどの条から来たか | [`ACD-1.5.clause-reference.md`](ACD-1.5.clause-reference.md) |
