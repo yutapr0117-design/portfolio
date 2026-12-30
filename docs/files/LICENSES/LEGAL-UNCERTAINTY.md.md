@@ -54,7 +54,7 @@ clarity-trial-blob: d723d3bf6fa93c0aed6e33db4125dfad0c0f444a
 counsel-questions-blob: 6391bdd155cc9fad3003ad173d42d1cf3fb60267
 practitioner-questions-blob: f96705cddc5ea14a2a6213b5d88253967358c965
 errata-1-blob: b5680f6ee1ced7523734feab4eb86c70f49a1a4b
-errata-2-blob: 772a626f262ac7bd3f1077d0f9f6c4580a349c20f9
+errata-2-blob: 772a626f262ac7bd3f1077d0f9f6c4580a349c20
 jurisdictions-blobs: ACD-1.0.jurisdictions.md=a45b23ce15c52cfc513fc1dbc3a2d66fa7c32527; ACD-1.0.jurisdictions-2.md=aaf8ca9693b8e4d6e146cd0bfa2afbfab8901bd0; ACD-1.0.jurisdictions-3.md=3a1855b870898db639d6a45e32d37a3007c04289; ACD-1.0.jurisdictions-sources.md=986c33af052b46b052b062bfc4a608196c44337f; ACD-1.0.jurisdictions-sources-2.md=c121f8fba50d272339ec098dfcaacafb53bae083
 measured-at: 2026-12-30
 ```
