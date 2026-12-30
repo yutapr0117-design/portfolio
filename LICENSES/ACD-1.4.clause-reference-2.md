@@ -208,9 +208,9 @@ wrote two days later that [*"there seems to be a large risk for this broad paten
 The submitter answered on 18 April that the same is true of an employee's unauthorised contribution under any licence, and that
 [*"there may really be no license at all in that case"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L319).
 Ingo replied: [*"Yes, but what is different is the surprise element."*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L322)
-UPL-1.0 was approved after a revision that, he wrote, had
+UPL-1.0 was approved after a revision that, Ingo wrote, had
 [*"the effect of greatly limiting the scope of the patent grant"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L652-L653).
-His case turned on a separate file that a contributor would not open, and ACD has none. What carries over is narrower:
+Ingo's case turned on a separate file that a contributor would not open, and ACD has none. What carries over is narrower:
 a person may not expect one line to license patents, or §8.4 to reach models.
 
 | What happened | What ACD-1.4 does |
