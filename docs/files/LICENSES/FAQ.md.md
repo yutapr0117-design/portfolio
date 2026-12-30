@@ -1,20 +1,24 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-01
-last-updated: 2026-11-30
-canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-04 から ACD-1.5 を適用し、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ACD-1.4.clause-reference.md (逐条) / LICENSES/ACD-1.0.comparison.md (族比較) / LICENSES/ACD-1.0.jurisdictions.md (法域) / LICENSES/FROZEN.md (投稿先の単一ソース)
+last-updated: 2026-12-28
+clause-numbers: ACD-1.4
+canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えをこの本文に当てる。root LICENSE は 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
 
-# LICENSES/FAQ.md
+# ACD — 実務 FAQ（使う人・法務・観察者向け・ACD-1.4 に当てて）
 
 ## What
 
-**レビュアではなく「実際に使うかもしれない人」の疑問**に答える FAQ。3 部構成・2 冊（A22〜A35 は `FAQ-2.md`）。**2026-11-26 に `ACD-1.0.faq.md` から改名し、答えを適用中の ACD-1.4 に当てて書き直した**（議題 13。1.0〜1.3 で答えが違う所は各問の末の「前の版」）。
+**レビュアではなく「実際に使うかもしれない人」の疑問**に答える FAQ。3 部構成・2 冊（A22〜A35 は `FAQ-2.md`）。**2026-12-28 時点の正本**をこのミラーが案内する（議題 13 以降の追記を含む）。
 
-- **A. 使う側**（35 問）—— うち A22〜A35 は 2026-12-01 から [`FAQ-2.md`](FAQ-2.md)（行数の予算 900 を越えたので番号の範囲で分けた・番号と文言は無改変）: 適用の仕方 / 帰属表示 / 改変再配布 / 用途制限 / GPL・Apache との組み合わせ（**逆向きは別の話**）/ 特許を持っている場合 / データ・モデル / 学習と出力 / 作者の死亡・破産 / **SPDX 未登録時の表記** / **依存スキャナが未知と言う場合** / 法務への説明材料
+- **A. 使う側**（35 問）—— A22〜A35 は `FAQ-2.md`（行数の予算 900 を越えたため番号の範囲で分けた・番号と文言は無改変）
 - **B. プロセス**（5 問）: 現在の段階 / 却下や無反応 / SPDX の時期 / 次の版の作り方 / 連絡先
 - **C. リポジトリのどこを見れば何が分かるか**（逆引き 11 行）
+
+### Current version boundary
+
+この FAQ と本ミラーは非規範です。回答は提出対象として記録された ACD-1.4 に当てていますが、root `LICENSE` が示す適用版は 2026-12-25 から ACD-1.6 です（2026-12-04〜12-25 は ACD-1.5）。したがって、このミラーを適用版・提出可否・OSI の承認状態の根拠として読まず、各版の本文、`LICENSES/FROZEN.md`、`SUBMISSION-TARGET` を確認してください。
 
 ## Why
 
