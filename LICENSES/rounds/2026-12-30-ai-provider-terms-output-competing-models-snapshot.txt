@@ -1,0 +1,43 @@
+Source: https://www.anthropic.com/legal/consumer-terms
+        https://www.anthropic.com/legal/commercial-terms
+        https://www.openai.com/policies/terms-of-use/
+        https://www.apache.org/legal/generative-tooling.html
+        https://apache.org/legal/generative-tooling-terms.html
+        https://apache.org/legal/generative-tooling-terms-reviewed.html
+Law: Terms of service of Anthropic and OpenAI, and the Apache Software Foundation's generative tooling pages (not a law)
+Articles: Section 3, Section 4, Section D.4, Section B, OpenAI Terms of Use, condition 1, generative tooling terms, generative tooling terms reviewed (8 sections below; 12 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-30 03:24:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: e1ceb92154c6ae80247d5cc9b43e71de49f0ef028d7fc753676f376fcc3984fe (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.7, 5.2, 6.1, 9.2, 10.1, 13.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Anthropic Consumer Terms of Service, Section 3 (use of our Services) =====
+"To develop any products or services that compete with our Services,"
+"including to develop or train any artificial intelligence or machine learning algorithms or models or resell the Services."
+（注）頁は、してはならない使い方の一覧の 1 項として載せる。頁の日付は Oct 8, 2025（道具の答え）。2 行は 1 つの文の続きで、道具が分けて返した。
+===== Anthropic Consumer Terms of Service, Section 4 (Outputs) =====
+"Subject to your compliance with our Terms, we assign to you all of our right, title, and interest—if any—in Outputs."
+===== Anthropic Commercial Terms of Service, Section D.4 (Use Restrictions) =====
+"Customer may not and must not attempt to (a) access the Services to build a competing product or service"
+（注）文は続き、競合するモデルの学習と再販売も挙げる（道具の要約で、逐語では取れていない）。頁の日付は Effective Jun 17, 2025。
+===== Anthropic Commercial Terms of Service, Section B (Customer Content) =====
+"hereby assigns to Customer its right, title and interest (if any) in and to Outputs."
+（注）道具の要約では、この譲渡にも、顧客が規約を守っていることが前提として付く。
+===== OpenAI Terms of Use (what you cannot do; ownership of content) =====
+"Use Output to develop models that compete with OpenAI"
+"We hereby assign to you all our right, title, and interest, if any, in and to Output."
+（注）頁の日付は Effective: January 1, 2026。譲渡は適用される法が許す範囲で、ほかの利用者の出力には及ばない（道具の要約）。"Output" の定義の文は取っていない。
+===== ASF Generative Tooling Guidance, condition 1 =====
+"The terms and conditions of the generative AI tool do not place any restrictions on use of the output"
+"that would be inconsistent with the Open Source Definition,"
+（注）ASF のプロジェクトへ AI の出力を寄与するときの条件の 1 つ目。2 行は 1 つの文の続き。頁は 2026 年 8 月の時点の指針だと書く。
+===== ASF draft page, generative tooling terms =====
+"This page is a draft under review on legal-discuss. It is not yet ASF guidance."
+"Restrictions on how you use the service itself are normal and are not the problem."
+===== ASF draft page, generative tooling terms reviewed =====
+"contained no restriction following the generated output."
+（注）下書きの一覧の 1 つ目の表の説明。道具の答えでは、Claude（Free・Pro・Max と Team・API）と ChatGPT（Free・Plus・Pro）・OpenAI API の行がこの表に在り、見た日は 2026-08-11 と記されている。
