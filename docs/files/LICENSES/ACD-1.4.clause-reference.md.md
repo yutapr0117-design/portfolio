@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 
 ## What
 
-確定した ACD-1.4（2026-11-23 に凍結・このリポジトリに適用している版）の逐条リファレンスの前半（§0 と §1〜§8）。各条について「何を定めるか」と「なぜ必要か / 無いとどうなるか」を 1 行ずつ書き、1.0 と番号が違う条には 1.0 の番号を添える。§9〜§16 は 2026-11-30 に `ACD-1.4.clause-reference-2.md` へ 1 字も変えずに移した（byte の advisory を越えたため）。草案の段階で書き、確定の日に名前から -DRAFT を外した。
+確定した ACD-1.4（2026-11-23 に凍結・このリポジトリに適用している版）の逐条リファレンスの前半（§0 と §1〜§7・§8 は 2026-12-30 に -2 へ移した）。各条について「何を定めるか」と「なぜ必要か / 無いとどうなるか」を 1 行ずつ書き、1.0 と番号が違う条には 1.0 の番号を添える。§9〜§16 は 2026-11-30 に `ACD-1.4.clause-reference-2.md` へ 1 字も変えずに移した（byte の advisory を越えたため）。草案の段階で書き、確定の日に名前から -DRAFT を外した。
 
 ## Why
 
@@ -36,7 +36,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/ACD-1.0.clause-reference.md / LIC
 - §6.2 は、有効な許諾に依る利用と DSM 指令 4 条の例外に依る利用を分けて説明する。留保をしない立場を明示することを、既存の許諾では一律に足りない証拠にしない。
 
 - 1.4 の本文は凍結されているので、行を直すのは読みの誤りを見つけたときと、後から見つかった errata を条の行に足すとき（範囲が 1.4 を含む errata は「欠陥（errata EN）」と次版の草案での扱いを足す・Check 464b・2026-11-30 から）。写すときは errata の題・記述・重さ・逆側の 4 つを当てる。
-- 入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）は 2026-11-23（PR 3959）からこの file を指す。§9〜§16 の行を名指す参照は `-2.md` を指す。
+- 入口（submission.md・REVIEWERS.md・README.md・QUESTION-INDEX.md）は 2026-11-23（PR 3959）からこの file を指す。§8〜§16 の行を名指す参照は `-2.md` を指す。
 - 1.5 を確定してこのリポジトリに適用する日には、464b が読む版も 1.5 の逐条へ移る（`LICENSE` の SPDX-License-Identifier の行から導く —— APPLIED_ID と同じ導き方）。
 
 ## Audience-specific notes
