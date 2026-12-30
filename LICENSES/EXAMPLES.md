@@ -431,6 +431,8 @@ A distributor leases devices implementing a design supplied under ACD. The publi
 
 A migration guide names the upstream project to identify the source of an example. The public-discussion clause describes nominative reference as unaffected. The candidate identifies §11.1 as the provision that does not restrict that reference. Check that the source statement is accurate. A separate advertising statement that upstream recommends the guide needs its own factual basis; permission to identify a source does not verify a recommendation.
 
+**Move the sentence to a sales page.** A true account of where a component came from may also promote a derived product. The [NCSA licence](https://opensource.org/license/ncsa) specifically addresses promotional use of the named institution’s or contributors’ names and asks for prior written permission. For [ACD-1.4 §§11.1–11.3](ACD-1.4.txt#L499-L517), ask separately what is necessary to identify origin, whether the layout implies an association and whose name rights are involved. Accuracy alone does not grant a right to use a name in advertising.
+
 [ACD-1.0 §11.2](ACD-1.0.txt#L421) · [ACD-1.4 §11.2](ACD-1.4.txt#L507).
 
 ### A catalogue describes a waiver as effective everywhere
