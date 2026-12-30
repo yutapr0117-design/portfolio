@@ -307,6 +307,44 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 > **English.** A normal case is a written consent or a separate application by every person who holds the relevant rights; the notice then covers each person's own rights, subject to applicable law. The counterexample is a single notice applied to marital or jointly owned material without the other holder's consent. The notice cannot enlarge the applying person's authority. It also does not, by itself, establish that every permission already granted by an authorized holder is automatically cancelled. Ownership, authority, recipient knowledge or reliance, and the available remedy remain jurisdiction-specific questions.
 
 **Primary-source map.** California Family Code §1100(b) and *In re Marriage of Worth* (195 Cal.App.3d 768) are recorded with the California source; Japan Copyright Act arts. 64–65, France Intellectual Property Code art. L121-9 and Civil Code art. 1422, and Texas Family Code sections 3.102 to 3.104 are recorded in [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md). The register distinguishes what each source says from what cannot be inferred about ACD. No legal opinion or OSI determination is implied.
+**作者が結婚していて、配偶者は同意していないとき**（2026-12-30 追加）。夫婦の財産を共有とする法が在る所で、無償の献呈は「贈与」として取り消されうるのか。英語で答える。
+
+> **English (ACD-1.4): the author is married, and the spouse never agreed. Can the spouse undo the Dedication?**
+>
+> **We found no court that has decided this for any free licence. In France the law favours You. In California the question is open,
+> and ACD-1.4 cannot close it. A work applied by the company that owns the rights does not raise it.**
+>
+> Some laws treat what a couple earns during the marriage as belonging to both, and do not let one of them give it away alone. ACD-1.4 is
+> given for nothing, so one can ask whether it is a gift of that kind.
+>
+> | Where | Who controls the copyright | Can one spouse give it away? |
+> |---|---|---|
+> | France | The author alone. Article L121-9 of the Intellectual Property Code keeps with the author, whatever the marriage contract says, the right to disclose the work and *"to fix the conditions of its exploitation"*; only the money earned follows the couple's property rules ([translation](https://french-business-law.com/french-legislation-art/article-l121-9-of-the-french-intellectual-property-code)) | A spouse cannot give away common property alone (Civil Code, Article 1422), but Article L121-9 takes the decision to license out of that rule, as we read it |
+> | Louisiana | The author alone. *Rodrigue v. Rodrigue*, 218 F.3d 432 (5th Cir. 2000): only the author-spouse may [*"transfer, alienate, and encumber the copyright"*](https://www.ca5.uscourts.gov/Opinions/pub/99/99-30334.cv0.wpd.pdf); the other spouse shares in the money | The case is not about gifts, and it left open what duty of care the author owes the other spouse |
+> | California | A copyright on a work written during the marriage is community property (*[In re Marriage of Worth](https://law.justia.com/cases/california/court-of-appeal/3d/195/768.html)*, 1987). The court did not discuss control | **Open.** [Family Code 1100(b)](https://california.public.law/codes/ca_fam_code_section_1100) forbids a gift of community personal property *"without the written consent of the other spouse"*. Under an earlier version of the rule, such a gift was valid until the spouse acted, and could then be undone: all of it during the marriage, half of it afterwards (*[Harris v. Harris](https://scocal.stanford.edu/opinion/harris-v-harris-29854)*, 57 Cal.2d 367 (1962)) |
+> | Japan | What a spouse acquires in their own name during the marriage is that spouse's own property (Civil Code, Article 762(1)) | Yes, as we read it |
+>
+> **Two reasons why You may keep the licence even in California.** Neither has been tested on a free licence.
+>
+> 1. *Rodrigue* reasons from the federal Copyright Act, and a California court could follow it.
+> 2. Even if the spouse is a co-owner, the US Copyright Office describes the general rule as follows: one co-owner may [*"grant a nonexclusive license to
+>    use the entire work without the consent of other co-owners"*](https://www.copyright.gov/policy/pro-licensing.pdf), and owes them a share of what was paid.
+>    Section 4 is a non-exclusive licence. The surrender in Section 3 gets no help from this rule, and does not carry Section 4 with it (Section 4.4).
+>
+> The author has also promised not to *"authorise or assist any other person to assert"* a Covered Right against You (Section 5.1). That
+> promise binds the author, not the spouse.
+>
+> **What the text says about the spouse.** Nothing by name. Section 2.7 reaches *"only rights the Dedicator holds"*, so a share that belongs to
+> the spouse is not given by the author's notice, and Section 13.2 does not promise that there is no such share. A spouse who receives the
+> copyright later, for example in a divorce, takes it subject to the Dedication, *"to the fullest extent the law permits"* (Section 2.8).
+>
+> **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence given for nothing by a married author meets the same rule. One thing is
+> harder here: Section 3 gives the right itself away, which looks more like a gift than a licence does.
+>
+> **What people can do.** The spouse can sign a one-line consent, or apply the same Dedication to whatever share they have (Sections 1.4 and
+> 16.3). A user need not ask: ACD-1.4 sets no such condition, and we know of no project that checks. No lawyer has read this answer.
+
+**なぜ足すか**: 献呈は撤回できないと 8 か所で言い、贈与として読まれる場合の取り消し（忘恩・方式・債権者）には答えが在るのに、**作者の配偶者**はどの冊にも出てこなかった。**逆側**: (1) どのライセンスにも在る穴を、ACD の頁で先に見せる。(2) 判決と条文は、2026-12-30 に道具がモデルを通して返した字か要約で読んだ。写しは `rounds/` に無い。フランスの 1422 条は[解説](https://www.actu-juridique.fr/civil/nullite-dune-donation-de-bien-commun-par-un-seul-des-epoux-outrepassant-ses-pouvoirs/)が引く字、日本の 762 条 1 項は[弁護士の頁](https://www.mc-law.jp/rikon/27378/)が引く字である。(3) 「判決を見つけていない」は、英語とフランス語で数回引いた範囲のことで、無いことの証明ではない。(4) 特許は扱っていない。カリフォルニアでは特許も夫婦の財産と推定された例が在る（Enovsys v. Nextel・連邦巡回区 2010・[解説](https://ipwatchdog.com/2011/11/07/what-if-the-spouse-of-every-inventor-living-in-a-community-property-state-has-an-undivided-interest-in-an-invention/id=20257/)で読んだ）。(5) テキサス・スペイン・イタリアなど、ほかの共有制の法は当てていない。
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
