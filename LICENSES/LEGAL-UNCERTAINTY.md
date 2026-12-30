@@ -1,7 +1,7 @@
 ---
 file: LICENSES/LEGAL-UNCERTAINTY.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-11-30
+last-updated: 2026-12-30
 canonical-ref: .github/scripts/measure_legal_uncertainty.py（数える道具）/ LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/ACD-1.0.jurisdictions.md
 ---
 

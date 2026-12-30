@@ -688,7 +688,7 @@ pertinent to the substance of the license**."*
 **読み。** (1) 特許に黙る本文は、あの問いの後も通り続けた。**だから ACD の §8 は、承認に必要な物でも、それだけで新しいライセンスを出す理由でもない**（B10）。(2) Open MPI の審査で Carlo Piana 氏は、足された文を [*"referring only to third parties patents"*](rounds/2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt#L42-L42) と読み、[*"therefore it is not a patent-carve-out provision"*](rounds/2025-07-license-review-open-mpi-chestek-in-current-use-observed.txt#L42-L42) と書いた。他人の特許を保証しない免責と、自分の特許を渡さないという文は、別の物として扱われた。1.4 の §13.1 の *non-infringement* の否認は前の型で、§8 の許諾を引かない。(3) 13 件のうち、新しく起草されて古い本文の変種でも legacy でもないのは Blue Oak だけで、それは許諾を持つ。
 
 **この節が establish しないこと。** 1 件から「新しい本文には許諾が要る」は出ない。黙る 9 件は、どれも古い本文かその小さな変種で、ACD とは型が違う。議事録が許諾の有無を承認の理由に挙げた例は見ていない。Smith 氏は Open MPI の採決を棄権したが、理由は書かれていない。議事録の写しは 2026-07 と 08 の回を欠く。その後に加わった名が無いことは、[2026-12-24 の OSI の一覧](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt)でだけ見た（一覧は遅れて載りうる）。Los Alamos の「語が無い」は道具が頁を読んだ結果で、byte の写しではない。
-## 1.127 審査結果の状態を混同しないための状態遷移ゲート（2026-12-30）
+## 1.615 審査結果の状態を混同しないための状態遷移ゲート（2026-12-30）
 
 本書には勧告、委員会の推薦、委員長の通知、理事会の動議、理事会の決定、撤回、延期が同じ語りの中に現れる。これらを同一の「承認結果」として数えると、審査者が同じ資料を再生しても別の結論になる。ここでの分類は OSI の公式用語を新設するものではなく、保存した資料を再生するためのリポジトリ内の記録規則である。
 
@@ -705,4 +705,6 @@ pertinent to the substance of the license**."*
 
 このゲートは §1.126 の事例数や B14 の手続評価を変更しない。目的は、同じ一次資料から「推薦」「通知」「決定」を別々に再現できるようにし、ACD の審査資料が状態を飛び越して承認を主張しないことにある。
 
-作成: OpenAI Codex (ChatGPT) · AI-generated
+作成: OpenAI Codex (ChatGPT) · AI-generated（元 PR 22207 の §1.127 を、review-doctrine の既存 §1.127 との重なりのため §1.615 に付け直した・Claude（採掘））
+
+**反映**: なし（記録の規則で、審査者の読みではない）
