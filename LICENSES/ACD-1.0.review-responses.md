@@ -562,9 +562,11 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > own repository, from 2026-11-23 to 2026-12-04. It then applied ACD-1.5, and since 2026-12-25 its
 > [root licence](../LICENSE) has named ACD-1.6. Both are different texts. What it released under
 > ACD-1.4 in that period stays dedicated under ACD-1.4 (§2.2). No independent project is known to apply any version. OSI asks a submitter to
-> identify the projects already using the licence, and for ACD-1.4 today the answer is none. "One
-> project uses it" is true only on a day when the root licence names the version submitted, and it is
-> then use by the steward, not independent adoption.
+> identify the projects already using the licence. We know of no current application of ACD-1.4.
+> For a reported adoption, check the scope of the actual release. A maintainer can apply ACD-1.4
+> to their own module by a file notice (§16.2) under a different root licence. Count that as scoped use.
+> Merely mirroring the steward’s unchanged files shows redistribution. A plan to adopt shows intent.
+> Neither alone documents an independent application.
 >
 > The Committee's rationale for MIT-0 (2020) says of non-use that
 > [*"this is not a basis for rejection"*](rounds/2020-08-04-license-review-mit0-committee-rationale-observed.txt#L51)
