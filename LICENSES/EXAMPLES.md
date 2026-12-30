@@ -48,6 +48,8 @@ ACD-1.4: [§1.9](ACD-1.4.txt#L121) · [§2.6](ACD-1.4.txt#L168).
 
 A vendor ships an ACD library alongside an extension it wrote and offers a paid licence for the extension. Trace the original library, the vendor’s new code and the contract separately. Under §§4.5–4.6 the vendor can choose distribution terms, while the library’s original Dedicator has already granted rights to each recipient. Suppose the vendor also applies ACD to a connector it wrote for the extension. The last sentence of §4.5 refers back to §5 for material the vendor itself dedicated. A paid licence for the vendor’s remaining code therefore raises a different question from a fee the vendor demands for permission to use that connector.
 
+**Expose the package console.** Compare the same embedded engine with and without a console that directly exposes the package to users. [Artistic-2.0 §8](https://opensource.org/license/Artistic-2.0) makes that fact matter to its embedding route. A console calls for checking the other distribution routes before concluding that shipment is forbidden. Under [ACD-1.4 §4.5](ACD-1.4.txt#L248-L255), adding a console is not itself a switch to different distribution terms. Rights in the console still need their own source.
+
 ACD-1.4: [§4.5](ACD-1.4.txt#L248) · [§4.6](ACD-1.4.txt#L257) · [§5.2](ACD-1.4.txt#L280).
 
 ### A reservation made by another rightsholder
