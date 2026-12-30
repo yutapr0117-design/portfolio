@@ -60,7 +60,7 @@ summary, and the third column is our reading, not a lawyer's.
 | [15. Construction](ACD-1.4.txt#L602-L630) | The reading that grants more to You prevails (15.1). An invalid term is reformed or cut only where it is invalid (15.2). No governing law or court is named (15.3). English prevails (15.4). Ordinary reading rules (15.5). No reading against the drafter, and no narrow reading of a grant (15.6) | It settles doubts in one direction. Without 15.1 and 15.6, a wording that can be read two ways would be left to each country's rules, some of which read a grant narrowly |
 | [16. Using the text](ACD-1.4.txt#L633-L698) | A model notice (16.1). What counts as a notice, and to which files it applies (16.2). Anyone may use the Dedication (16.3). The text may be copied; a modified text may not be distributed under this name, except a new version by the Steward (16.4). Who the Steward is (16.5). 16.4 and 16.5 are not terms of the Work (16.6) | It is about the document, so that one name and number always mean one fixed text. 16.2 is the exception: it decides which files are given away |
 
-**If You read only part of it.** What a recipient may do is in 4.1, 4.3, 8.1, 8.4 and 10.1, and what the
+**If You read only part of it.** What a recipient may do is in 4.1, [4.2](ACD-1.4.txt#L226-L232) (modify and sell), 4.3, [4.5 and 4.6](ACD-1.4.txt#L248-L263) (downstream terms and direct rights), 8.1, 8.4 and 10.1, and what the
 Dedicator promises or consents to is in 5.1, 5.2, 8.6 and 12.2. What the text does not give is in 2.7, 8.5,
 11.1, 11.3 and 11.4. Sections 13 and 14 say what the Dedicator does not answer for. The rest supports those clauses, or protects someone
 other than the recipient.
