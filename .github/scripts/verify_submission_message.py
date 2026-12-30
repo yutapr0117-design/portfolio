@@ -201,6 +201,14 @@ def verify_message(raw: bytes, expected: Expected) -> int:
             raise Stop("ACD が独立した添付でなく本文の代替・転送・別添付の内部にあります")
         if not part.is_attachment() or not (part.get_filename() or "").strip():
             raise Stop("ACD のパートに attachment と非空の filename の両方がありません")
+        # RFC 2183 §2.3。ディレクトリを除いても保存候補名が残るかを確認する。
+        # get_filename() は端の改行も落とすため、復号済みのパラメーターで検査する。
+        filename = part["Content-Disposition"].params.get("filename", "")
+        if not filename and "Content-Type" in part:
+            filename = part["Content-Type"].params.get("name", "")
+        leaf = filename.replace("\\", "/").rsplit("/", 1)[-1].strip()
+        if leaf in ("", ".", "..") or re.search(r"[\x00\r\n]", filename):
+            raise Stop("ACD 添付の保存名が空・ディレクトリ名だけか、NUL または改行を含んでいます")
         if "Content-Type" not in part or part.get_content_type() != "text/plain" or data is None:
             raise Stop("ACD 添付が text/plain の単一パートでありません")
         if named_version and ("ACD-" + named_version[1] != expected.version or named_version[2]):
@@ -296,6 +304,15 @@ def self_test() -> int:
         ("inline", mixed([prose, part(disposition='inline; filename="ACD-9.9.txt"')]), False),
         ("no filename", mixed([prose, part(disposition="attachment")]), False),
         ("empty filename", mixed([prose, part(disposition='attachment; filename=""')]), False),
+        ("directory only", mixed([part(disposition='attachment; filename="folder/"')]), False),
+        ("split directory", mixed([part(disposition="attachment; filename*0*=utf-8''dir; filename*1*=%5C")]), False),
+        ("dot", mixed([part(disposition='attachment; filename="."')]), False),
+        ("legacy parent", mixed([part(disposition="attachment", kind='text/plain; name="folder/.."')]), False),
+        ("embedded NUL", mixed([part(disposition=f"attachment; filename*=utf-8''{private}%00.txt")]), False),
+        ("initial CR", mixed([part(disposition="attachment; filename*=utf-8''%0Dlicense.txt")]), False),
+        ("final LF", mixed([part(disposition="attachment; filename*=utf-8''license.txt%0A")]), False),
+        ("usable leaf", mixed([part(disposition="attachment; filename*=utf-8''dir%2F%E8%A8%B1%E8%AB%BE.txt")]), True),
+        ("literal percent", mixed([part(disposition='attachment; filename="%00.txt"')]), True),
         ("two copies", mixed([prose, part(), part()]), False),
         ("two names", mixed([part(), part(disposition='attachment; filename="licence.txt"')]), False),
         ("two versions", mixed([part(), part(body.replace(b"9.9", b"9.8"), disposition='attachment; filename="ACD-9.8.txt"')]), False),
