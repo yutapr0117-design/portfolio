@@ -276,7 +276,13 @@ def report_regressions() -> list[str]:
             with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as output:
                 code = main()
             rendered[verbose] = (code, output.getvalue())
+        (Path(tmp) / "Damaged.txt").write_bytes(b"machine le\xffarning")
+        with patch.object(sys, "argv", ["measure_gap_claim.py", "--texts", tmp]), \
+                contextlib.redirect_stdout(io.StringIO()) as invalid_out, contextlib.redirect_stderr(io.StringIO()):
+            invalid_code = main()
     bad = []
+    if invalid_code != 2 or "machine learning" in invalid_out.getvalue():
+        bad.append("invalid UTF-8 produced a corpus measurement")
     detail = rendered[True][1]
     if not all(text in detail for text in texts):
         bad.append("verbose output omitted a matching sentence or truncated its qualifier")
@@ -303,7 +309,7 @@ def _corpus(argv: list[str]):
     if "--texts" in argv:
         d = Path(argv[argv.index("--texts") + 1])
         files = sorted(d.glob("*.txt"))
-        return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8", errors="replace")) for f in files]
+        return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8")) for f in files]
     if "--wp-json" in argv:
         pages, digests = [], []
         for f in argv[argv.index("--wp-json") + 1:]:
@@ -339,7 +345,7 @@ def main() -> int:
     verbose = "--verbose" in sys.argv
     try:
         label, rows = _corpus(sys.argv)
-    except ValueError as exc:
+    except (ValueError, OSError) as exc:
         print(f"STOP: {exc}; no complete measurement was calculated", file=sys.stderr)
         return 2
     print(label)
