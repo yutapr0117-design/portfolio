@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-31
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -39,6 +39,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 複数の `STAGE-6B-DECISION` を先頭の一件だけで判断しない。過去の判断を記録する場合も、有効な marker は一つにする。
 未来の日付・存在しない日付・未在庫の stub は、証拠が整ったこととして通さない。
 投稿 marker の不正な日付・形も、例外で落ちたり黙って無視したりせず停止理由として返す。
+
+`STAGE-6B-DECISION` は版を名指さない。拒否の経路では、現行の `POSTING-REJECTED` が別の版・拒否日・stub を指していれば、一つの判断の対象を決められないため止まる。過去の記録は在庫に残し、現行の拒否と判断の対応を確認する。版と日付と stub が一致しても、判断理由の妥当性までは証明しない。通常の公開到達による待期は変わらない。
 
 出す版と、このリポジトリが適用している版 (root の `LICENSE` の SPDX tag・`_lib_applied_license` が読む) が違うとき、または一意に読めないときは `NOTE:` の 1 行を出す (2026-12-24・issue 13570)。終了コードは変えない —— 止める項目にするかは合議で決める。承認は特定の字に付くので、違う日に「使っているプロジェクトは 1 件」と書けば、承認を求める字については偽になる (`REVISION-PROTOCOL.md` §2 の 2026-12-23 の追記・register の B2)。
 

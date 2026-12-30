@@ -105,11 +105,19 @@ def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date
     return []
 
 
-def rejection_problems(day: str, stub: str | None, frozen_text: str, today: datetime.date, root: Path | None = None) -> list[str]:
+def rejection_problems(day: str, stub: str | None, frozen_text: str, today: datetime.date,
+                       root: Path | None = None, *, version: str | None = None) -> list[str]:
     """確定時と提出時が同じ拒否の証拠・在庫・決定を確かめる。未来の出来事や複数の決定を成功として読まない
     (凍結前の gate_6b と提出前の gate が同じ根拠を要する)。"""
     root = root or ROOT  # 既定は呼んだ時点の ROOT (clock self-test が一時の tree へ差し替える)
     bad = rejection_decision_problems(day, frozen_text, today)
+    # 判断には版も証拠の名もない。草案だけの記録なら marker は不要だが、
+    # 別の拒否が併記されていれば、どちらへの proceed かを日付順で推測しない。
+    records = REJECTED.findall(frozen_text)
+    if len(records) != len(re.findall(r"<!--\s*POSTING-REJECTED:", frozen_text)):
+        bad.append("POSTING-REJECTED の形が壊れていて判断の対象を確かめられない")
+    elif any(record != (version, day, stub) for record in records):
+        bad.append("STAGE-6B-DECISION の対象が曖昧 —— 版・拒否日・stub が異なる POSTING-REJECTED がある")
     if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (root / stub).is_file():
         bad.append("拒否の stub の path が無いか、file が無い")
     else:
@@ -254,7 +262,7 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
         day, stub = max(rejs)
-        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today, ROOT)]
+        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today, ROOT, version=version)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
@@ -396,6 +404,18 @@ def clock_selftest_errors() -> list[str]:
                                 bad.append(f"clock self-test {local_zone}/{name}/{label}: {got}")
                             if call(explicit):
                                 bad.append(f"clock self-test {local_zone}/{name}/{label}: explicit today was ignored")
+                    if name == "valid-decision":
+                        # 版だけ異なる現行記録を加えても一つの判断を使い回さない。
+                        other = f"<!-- POSTING-REJECTED: ACD-9.8 {day} {stub} -->"
+                        (lic / "FROZEN.md").write_text(table + marker + other + "\n", encoding="utf-8")
+                        for label, result in (("submission", gate("ACD-9.9")), ("freeze", freeze.gate_6b())):
+                            if not any("対象が曖昧" in item for item in result):
+                                bad.append(f"cross-version rejection self-test {label}: {result}")
+                        # 同じ版でも、別の日または別の証拠への判断を草案に流用しない。
+                        for changed in (marker.replace(day, "2026-11-29", 1), marker.replace(stub, stub + ".txt", 1)):
+                            (lic / "FROZEN.md").write_text(table + changed, encoding="utf-8")
+                            if not any("対象が曖昧" in item for item in freeze.gate_6b()):
+                                bad.append("draft rejection self-test: mismatched evidence")
     return bad
 
 

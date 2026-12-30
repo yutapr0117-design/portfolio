@@ -128,7 +128,8 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     # 提出の gate (submission_gate.gate) と Check 453c の投稿日検査と同じ UTC。JST の日境界で待期や未来の決定を先に通さない。
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     from _lib_draft_counts import with_changes
-    head = with_changes(working_draft()).split(RULE, 1)[0]
+    draft = working_draft()
+    head = with_changes(draft).split(RULE, 1)[0]
     anchor = "Changes since the version posted on "
     records = list(re.finditer(re.escape(anchor) + r"(\d{4}-\d{2}-\d{2})(?=:|\s|$)", head))
     if head.count(anchor) != len(records):
@@ -161,7 +162,8 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
         from submission_gate import rejection_problems
         stub = re.search(r"(LICENSES/rounds/[\w.\-]+\.txt)", sec)
         bad = rejection_problems(rej.group(1), stub.group(1) if stub else None,
-                                 (L / "FROZEN.md").read_text(encoding="utf-8"), today)
+                                 (L / "FROZEN.md").read_text(encoding="utf-8"), today,
+                                 version=draft.name.removesuffix("-DRAFT.txt"))
         return [f"段 6b (拒否の道): {x}" for x in bad]
     u = re.search(r"https://lists\.opensource\.org/pipermail/license-discuss_lists\.opensource\.org/(\d{4}-[A-Z][a-z]+)/\d+\.html", sec)
     if not u:
