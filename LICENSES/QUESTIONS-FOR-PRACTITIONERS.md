@@ -57,6 +57,8 @@ and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3
 is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
 
+**A record that never reaches training.** Suppose the Work is the document body. Compare a job that skips it using only a separate manifest with one that caches and normalises its text before discarding it as a duplicate. Which job actually reads the body? The second already performs acts named in [§1.7](ACD-1.4.txt#L109-L115) or [§4.2](ACD-1.4.txt#L226-L232) even if the training log omits the record. Report the stage at which it was dropped. That observation alone cannot connect any feature of the final model to the text under §8.4.
+
 ## 2. Which pipeline artefacts fall within ACD-1.4’s list ending in “other data”? (§1.7, §6.4, §8.4)
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
