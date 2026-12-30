@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -172,6 +172,7 @@ Filename links open the referenced document; the section, question and register 
 | May somebody else put their own name on my work and say that they wrote it? (plagiarism was raised on `license-review`, 2026-12-17, in the review of another licence) | **No text makes it true; what the author keeps differs by version.** We read ACD-1.4 (§9.4, §11.3, §12.5) as leaving the author any moral right against that claim; from ACD-1.5 on, including ACD-1.6, which this repository applies, the author waives it too, so far as the law allows. The approved zlib licence forbids the claim. [`FAQ-2.md`](FAQ-2.md) A25 |
 | Research and teaching? | [`faq.md`](FAQ.md) A25 — nothing required (§10.2: no attribution, no notice), but licence terms are not citation norms: a journal may ask its authors for citations under its own rules, and omitting a credit is a different thing from falsely claiming authorship (§11.3) |
 | Images, audio, embedded metadata? | [`faq.md`](FAQ.md) A22 — in scope as far as the Dedicator's notice identifies them and the Dedicator holds rights in them; the medium does not decide. A font separately identified under another licence stays under it, even when bundled; fonts loaded from elsewhere are not part of the Work |
+| Would a company's legal team let its engineers use this, and would OSI approval settle it? (the author of 0BSD described that gate on `license-discuss`, 2021) | **A person would have to look, and approval would not settle it by itself.** Google asks for approval of an unlisted licence at each use; GitLab sends anything off the Blue Oak list to legal review; the ASF tests against the OSD. ACD is on none of these lists, though 0BSD, CC0 and the Unlicense are accepted by them. Using a work is the easy case, sending a patch is harder, and releasing under ACD is the hardest for a patent holder. [`ADOPTING.md`](ADOPTING.md), near the end |
 ## Process
 
 | Question | Where |
