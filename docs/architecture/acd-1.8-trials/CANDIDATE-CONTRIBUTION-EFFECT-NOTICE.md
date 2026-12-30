@@ -41,6 +41,12 @@ This is a candidate replacement for the notice condition in §1.11. It is delibe
 
 > with a notice, shown, where the material is submitted, before it is submitted to the person submitting it and, where the submission is made on another person's authority, to that person or the person acting for that authority, that states that material submitted for inclusion is dedicated under this Dedication and that this includes its patent licence, and that, subject to Section 2.7, the Dedication contains the waiver and consent in Section 2.6, the covenant in Section 2.5(d), and the rules in Sections 1.7 and 7.5 concerning later Patent Claims and transfers.
 
+**Reading the two addressees.** The words “submitted to the person submitting it” can make the sender sound like the destination of the patch. An alternative opening, up to “that states”, is:
+
+> with a notice shown at the place of submission, before submission, both to the submitter (for an automated system, its operator) and, if the submitter acts on another person's authority, to that person or an agent authorised to receive the notice for that person,
+
+A build operator may be authorised to upload a patch without being authorised to receive notices for its owner. On this wording, showing the operator the notice once suffices for both roles only if the operator also has that second authority. Keeping the operator language is a separate drafting choice. Neither the upload nor the display proves that authority.
+
 ### Effect
 
 - A contributor can see that the patent sentence is not the whole legal effect.
