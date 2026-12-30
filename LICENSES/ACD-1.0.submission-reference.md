@@ -327,6 +327,8 @@ approved texts, its versions 1.1 and 1.2 — is the only approved licence that m
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
 
+The rest of [EUPL-1.2 Article 2](https://opensource.org/license/eupl-1-2) connects that waiver of exercise to making the enumerated economic rights effective. Consider a permitted translation that also changes the tone of a work. Ask how far that purpose takes the translator before treating the waiver as comprehensive. ACD-1.4 adds [consent even if waiver fails](ACD-1.4.txt#L535-L546), confined to [the Work and subject to the false-representation limit](ACD-1.4.txt#L548-L560). Neither wording establishes that a particular objection to the translation fails under local law.
+
 The enumerated acts differ: [0BSD](https://opensource.org/license/0bsd) uses the broad
 verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additionally names
 sublicensing, communication to the public, public performance and display, rental and adaptation.
