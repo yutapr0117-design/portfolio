@@ -111,6 +111,60 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **14.1** | 故意・重過失・死亡・身体の傷害の責任は、**それぞれ**法が除外を許さない場合には、§14 はそれを制限しない（T82・T102 の [*"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*](ACD-1.4.txt#L585-L592) で条件が 4 つすべてに掛かる）。そのうえで、法が許す最大限、Dedicator は、You に対しても他の誰に対しても、どの法理によっても、**この Dedication または Work の使用から生じる損害**（直接・間接・付随的・結果的・懲罰的（punitive）・懲戒的（exemplary）・特別の損害）について**責任を負わない**。その損害の可能性を知らされていた場合も同じ。この本体の語は 1.0 から変わっていない。1.0〜1.3 では §9.2 の列挙が §14 を挙げていなかったため、権利の無い機械生成物には免責が及ばないと主張する余地があった。この点は 1.4 草案で §9.2 側の列挙を外して手当てした（E72・T34） | 標準的な責任制限。全大文字は顕著性（conspicuous）表示（UCC の慣行）で、本文に在って初めて意味を持つとして、1.1 でも附属文書へ移さず維持した。**開いた問い**: *"ARISING OUT OF THIS DEDICATION"* は字面では、Dedicator 自身の約束（§5・§8.6・§12.2）の違反まで含み、GPL-3.0 の 16 条より広い。1.4 では、T83 で §14.2 の末文が約束（§2.5・§5・§8.6・§12.2）に反する主張や行使の責任を §14 の外に置き（T88 で §2.5 も）、§14.1 は法が除外を許さない故意・重過失・死亡・身体傷害の責任を外に置く —— 起草で決めた（§14.2 の行）。末文は責任を §14 の制限の外に置くだけで、救済の請求そのものを生む文ではない。残る問いは、請求の主張も権利の行使も伴わない §5.2(b) の違反と、§14.1 が誰を守るかで、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 第 9 問）に在る。**⚠ 逆側**: 狭めれば、効力の誤認など「この Dedication から生じた」別の請求に Dedicator がさらされうる。主語の *THE DEDICATOR* が、§1.4 の *to the extent* により保守者の権利の無い部分では保守者を免責しないと読める問い（T42）は、§13.2 との組で読むとして本文を変えなかった（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.19・問 9 (b)）。**T82（2026-11-16）**: 故意・重過失・死亡・身体の傷害の責任を先に除いた —— 縮減を認めない法域（ドイツ BGB 309 条 7 号（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`））で全部免責が全体として落ちる読みを避ける。先例は EUPL-1.2 §8 と Apache-2.0 §8（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.22） |
 | **14.2** | **§14.1 に従い**、法が**除外を許さない**責任は、**その法が許す最大限まで制限**される。§14 の残りは引き続き適用される。§2.5・§5・§8.6・§12.2 の約束に反して請求し、または権利を行使した責任は、§14 は制限しない（T83・T88）。第 1 文の *"Subject to Section 14.1, where applicable law does not permit a liability to be excluded, …"* は T126 による（1.0〜1.3 と T126 の前は *"does not permit the exclusion or limitation of a liability"* で、否定が除外と制限の両方に掛かり、続く「制限する」と食い違った。*Subject to Section 14.1* は、§14.1 が除いた故意・重過失・死亡・身体傷害の責任を §14.2 が制限し直さないため —— ドイツ BGB 309 条 7 号の除外も制限も禁じる線と合う）。1.4 草案は、1.0〜1.3 の自己参照（this Section）を *"Section 14"* と名指しにした（E57・0 語） | **条項全体が無効になるのを防ぐための**局所的救済で、§15.2（1.0 の §15.4）と同じ技法。旧い語は §14.2 だけを指すと読むと、指す先が無かった。名指しにした。T87 で残りの *this Section* も番号にし、1.4 に *this Section* は無い。**⚠ 逆側**: §15.5 に解釈規則を足す案は約 15 語かかり、その規則を読む人にしか効かない。**T83（2026-11-16）**: 末に *"Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 5, 8.6, or 12.2."*（T83 の時点の語。確定した 1.4 は [*"Section 2.5, 5, 8.6, or 12.2"*](ACD-1.4.txt#L594-L599)・T88 で §2.5 を足した・2026-11-27 注。§12.2 の *exercise* の約束のために *exercising a right* を足した・portfolio-30。*asserting a claim* に絞り、§5.2(b) の気づかずに破りうる約束を外した・portfolio-50）—— §14.1 の *"ARISING OUT OF THIS DEDICATION"* が Dedicator 自身の約束の違反まで免責すると読める問い（法律家への問い 9 (a)）を、起草で決めた（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.24） |
 
+### §14.1 says the Dedicator is not liable *"to You or to any other person"*. Can a notice take away a stranger's claim? (English, added 2026-12-30)
+
+*Reference material (issue #24149); the owner answers in their own words.*
+
+**No. A person who never used the Work has agreed to nothing, and this text cannot make them. The words set out
+the Dedicator's position; whether a stranger has a claim is decided by the law of the place, not by §14.1.** We would rather say
+this than defend the sentence as it reads.
+
+The question comes from an example. In February 2023 Pamela Chestek, [*"speaking personally"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L38-L38), imagined
+a contributor who puts code in a project to bring down an electric grid, and asked whether that person should escape
+the electric companies' claims [*"because of a"*](rounds/2023-02-license-discuss-unless-required-chestek-unwaivable-observed.txt#L56-L56) *"waiver in the license"*. The
+question was about intentional harm. The example also has a second point: the companies may never have received the software.
+
+| Who suffers the loss | Did they get anything under ACD-1.4? | What §14.1 can do |
+|---|---|---|
+| Someone who runs or changes the Work | Yes, permissions (§1.6), without agreeing to anything (§2.3) | The ordinary case. That nobody has to see or accept the text already weakens it |
+| A customer of a service built on the Work, who never had a copy | No, for that use | Very little. They were given nothing, and usually have a contract with the service, not with the Dedicator |
+| A bystander, such as the electric companies in the example | No | Nothing, in our reading, except to say what the Dedicator hopes for |
+| The owner of code copied into the Work without permission | No | Nothing. §2.7 says the Dedication *"neither affects nor purports to affect those rights"* |
+
+**The sentence limits itself, but not in plain words.** It applies only *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE
+LAW"*, and it leaves out wilful misconduct, gross negligence, death and personal injury where the law does not let them be
+excluded. So where the law gives a stranger a claim that a notice cannot remove, §14.1 gives way. It does not tell
+the stranger so. At least one statute speaks to notices of this kind: in the United Kingdom, a person acting in the course of
+a business cannot rely on [*"a notice given to persons generally"*](rounds/2026-11-16-ucta-1977-s1-s2-legislation-gov-uk-snapshot.txt#L24-L24)
+to exclude liability for death or personal injury caused by negligence, and for other loss the notice has to be reasonable.
+
+**Approved licences are divided.**
+
+| Wording | Licences |
+|---|---|
+| Not liable to anyone at all | Blue Oak 1.0.0: [*"will be liable to anyone for any damages"*](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L93-L93). CAL-1.0: [*"no Licensor or contributor will be liable to anyone"*](rounds/2020-02-license-review-cal-chestek-text-severability-7-6-observed.txt#L377-L377). MPL-1.1 §9: *"LIABLE TO ANY PERSON"* (for the losses it lists; read in the copy that Debian ships) |
+| Not liable to You | Apache-2.0 §8, MPL-2.0 §7, GPL-3.0 §16 |
+
+ACD-1.4 is in the first group. MPL moved from the first wording to the second between its versions; we have not looked for the reason.
+
+**What this does not touch.** No permission depends on §14.1, and it asks nothing of a stranger or of You (§10.1), so we see
+no question under the Open Source Definition. The complaint is about clear and honest drafting.
+
+**Against us.**
+
+- A person who has been harmed may read the capitals and give up a claim that they have.
+- A Dedicator may read them and believe that they are protected from everybody. They are not. ACD-1.4 has no
+  indemnity either, so nobody else has promised to pay such a claim.
+- The words could have been left out. ACD-1.5 and later texts drop them: ACD-1.6 says only that *"THE DEDICATOR IS NOT
+  LIABLE"*, without saying to whom (its Section 8.2). The text prepared for submission, ACD-1.4, keeps the older
+  wording in §14.1.
+- Dropping them did not solve the problem. A sentence that names nobody can also be read as speaking to everybody.
+
+**What we have not checked.** We read one country's statute, in a copy made through a fetch tool, and no case law. The
+approved texts in the table are the ones we looked at, not a count of all. No lawyer has read this answer.
+
+**1.8 を開いたとき（issue #24149）**: 免責の条に「Work を使わない人の請求には触れない」の 1 句を足すかを、語数（B3）と両側で比べる。逆側: 足すと、使う人の請求は消えると強く読まれる。
+
 ## §15. CONSTRUCTION AND SEVERABILITY
 
 解釈と可分性。**法域差・言語差に関わる条**（§15.2〜§15.4）と、**解釈の規則**（曖昧さの行き先は §15.1・§15.6、語の読み替えは §15.5）が集まっている。1.0 では 8 条あったが、1.1 で 4 条に減り、1.2 から 6 条になって、番号が動いた。1.0 の §15.5（Dedicator の作為・不作為・沈黙を、手放したものの復活・留保・縮小と読まない）は 1.1 で §2.2 に吸収され、§15.6（代理・組合の否認）は 1.1 で削られた。同じ 1.1 で削った 1.0 の §15.2・§15.3 は、1.2 で §15.5・§15.6 として戻した（E24・E25）。
