@@ -527,6 +527,8 @@ Compare the public-discussion and candidate texts: [1.0 §6.4](ACD-1.0.txt#L280)
 
 A publisher extracts an entire catalogue containing independently licensed entries. The public-discussion extraction clause ends after granting repeated, unconditional extraction. The candidate expressly limits that sentence to the Dedicator’s Covered Rights and refers to §2.7. Test the database maker’s rights and rights in individual entries independently when evaluating the publisher’s proposed release.
 
+**Let the public query a live catalogue.** A gateway stores no permanent replica but lets outsiders retrieve the entire catalogue page by page. Assume the applicable database right treats that service as re-utilisation. [ACD-1.4 §§7.1–7.2](ACD-1.4.txt#L376-L383) address that act expressly within the Dedicator’s rights. A gateway displaying only a locally calculated count presents a different factual question about what content it makes available. Neither example creates a right to demand an API account from the operator.
+
 Compare the public-discussion and candidate texts: [1.0 §7.2](ACD-1.0.txt#L299) · [1.4 §7.2](ACD-1.4.txt#L380).
 
 ### An unprotected fact beside a protected illustration
