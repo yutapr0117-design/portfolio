@@ -437,10 +437,6 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 （`ACD-1.4-CHANGELIST.md`「外部の AI による敵対的レビューを当てた結果（2026-11-01）」節）。
 **審査者が同じ問いを立てうることは変わらない** —— 1 条だけ読む読者のために、ここに書く。
 
-**Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
-
-**適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
-
 **適用した本人が、後から「公正な報酬」を請求できるか**（2026-12-30 追加）。ドイツなどの法は、著作者の報酬の請求権を前もって放棄できないとする。英語で答える。
 
 > **English (ACD-1.4): some countries say that an author cannot give up fair pay in advance. Can the author come back and charge You?**
@@ -475,6 +471,10 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 > kind comes from a statute. Collecting societies and levies on devices are a different question. No lawyer has read this answer.
 
 **なぜ足すか**: §3.2 は報酬の請求権まで手放すと書くので、「法が放棄を許さない国では、その文は空ではないか。作者は後から請求できるのか」と問われる。材料は日本語の記録（[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3・想定問答 meta の Q16 の追記）に在ったが、審査者が読む英語には無く、プログラムを外すドイツの 69a 条 5 項はどの冊にも無かった。**逆側**: (1) 会社が当てて作者が別に居る場面を、自分から 1 つ見せる。(2) 32 条 3 項と 69a 条 5 項は、2026-12-30 に道具がモデルを通して返した字で読んだ。写しは `rounds/` に無い。(3) 「プログラムには無い」は、指令 23 条 2 項とドイツの条文から言えることで、ほかの加盟国の国内法は 1 つずつ当てていない。前文 82 は条ではなく、裁判所を縛る字ではない。(4) インドの条文は譲り受けた人と分ける使用料の話で、無償で万人に許した場面に当たるかは確かめていない。
+
+**Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
+
+**適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
 
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
