@@ -95,8 +95,12 @@ Directive (EU) 2019/790. *Dedicator* plays the part of CC0's *Affirmer*: it surr
 them (§4, granted independently and not as a fallback) and its patents (§8). *Licensor* would
 name only the second role. *Dedication* is CC0's
 word. *Covered Rights* is ours: MPL's *Covered* names software, ours names the rights, so that one
-term reaches copyright, neighbouring and database rights together. *Computational Use* and
-*Machine-Generated Material* are new, and name what ACD adds.
+term reaches copyright, neighbouring and database rights together. *Computational Use* names
+acts (§1.7). *Machine-Generated Material* describes origin (§1.8), even where a person
+selected the result. For instance, a human editor may select a generated file without
+settling whether copyright subsists in it. Recipients need no classification to exercise
+the permissions (§9.3). Section 9.2 leaves subsistence open and §9.4 preserves the facts of
+origin. Neither label by itself demonstrates a gap in existing licences.
 
 **Why a new licence at all.** Bruce Perens wrote to submitters in 2018, as a personal view and not
 an OSI rule, that licences *"duplicative of other licenses in their effect should not be accepted
