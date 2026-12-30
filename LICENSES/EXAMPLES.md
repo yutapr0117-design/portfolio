@@ -100,6 +100,8 @@ ACD-1.4: [§8.6](ACD-1.4.txt#L435) · [§14.1](ACD-1.4.txt#L585) · [§14.2](ACD
 
 A distributor ships a Japanese rendering of ACD-1.4 with a software package. For use of the original licence name and identifier, check whether the document is identified as a translation and states that the English text prevails. Section 16.4 spells out those requirements. Section 16.6 confines the document rules to the licence text. Review the package’s own coverage notice separately.
 
+**Could both texts govern?** A bilingual procurement team needs to rely on a local version without giving English priority. [EUPL-1.2 Article 13](https://opensource.org/license/EUPL-1.2) gives equal value to language versions approved by the European Commission. A private translation does not gain that status merely by being accurate. [ACD-1.4 §15.4](ACD-1.4.txt#L618-L620) resolves conflicts in favour of English. If equal authority for two available official languages is essential, EUPL may fit this requirement better. Permission to circulate a translation cannot close that gap.
+
 For example, a Japanese rendering might say recipients must preserve a copyright notice. A reviewer can compare that sentence with §10.2 in the English text. Section 15.4 gives the English wording priority in a conflict, so the translated sentence supplies no ACD notice-retention condition for the software.
 
 ACD-1.4: [§15.4](ACD-1.4.txt#L618) · [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696) · [§10.2](ACD-1.4.txt#L475).
