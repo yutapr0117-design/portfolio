@@ -359,6 +359,9 @@ this one should be listed.
     an unread conversation of three messages or more, and on a shorter one that has the form of a
     decision; the other short conversations are counted and reported until read, and do not stop
     the gate. Both counts are in `AS-OF.md` (the two rows headed 未読スレッドの残り, in Japanese).
+    For example, with zero blocking threads and one advisory thread still unread, the automated check
+    can pass while this project’s checklist remains open. Read that thread, record its disposition and
+    repeat the count before marking item 10 complete (`SUBMISSION-MATERIALS.md` §0a).
     Every reading must record where its finding went, or why nowhere, with none left "to be
     decided" (sections from 1.242 on, in a closing line; earlier ones, in a table still being
     built) (`REVISION-PROTOCOL.md` §3.6, row 6c). The owner set this on 2026-11-15: a
