@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES/ACD-1.7.known-limits.md
 ---
 
@@ -22,6 +22,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES
 ## Constraints
 
 1.7 の開示（`LICENSES/ACD-1.7.known-limits.md`）には 1.8 の字を書かない（議題 2′）。法律家は見ていない。
+
+B の議題 220 は、最初の公開時と後の再配布時とで同じファイルが欠けた二例を比べる。開示と ADOPTING の英文は移す日の案。本文を維持する決定と区別する。
 
 ## Change impact
 
