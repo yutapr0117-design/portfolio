@@ -599,8 +599,8 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
 >
-> **Yes, as to effect: Section 7 could be cut without narrowing what a recipient may do.** Section 1.5 already counts sui generis database rights among
-> the Covered Rights, so Sections 3 to 5 reach them. Section 7.1 repeats that. The texts after ACD-1.4 have no such Section.
+> **There is overlap where the general grant works.** Section 1.5 already counts sui generis database rights among
+> the Covered Rights, so Sections 3 to 5 reach them. Section 7.1 confirms that treatment. But suppose §4.1 alone fails and the database right remains. Section 2.4 makes permissions independent, so the express permission in §7.2 may still matter for extracting the whole database. Deleting it would remove that argument. Whether it would succeed depends on the reason for the failure.
 >
 > **What Section 7.2 adds is words a European reader looks for.** Article 7(1) of Directive 96/9/EC lets the maker of a database prevent extraction and
 > re-utilisation of "the whole or of a substantial part" of its contents. Section 7.2 permits those acts by name. We claim no difference in effect from
