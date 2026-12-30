@@ -37,3 +37,8 @@ moderator が引いた CoC 条項（§1.67 / §1.68 / §1.69 / §1.92 / §1.99 /
 - **AI（次のセッション）**: 「主題について誰が何と言ったか」は `reviewer-positions.md`、
   「場がどう働くか」はここ。
 - **第三者**: ここに書いてあるのは我々の観測と読みであって、OSI の見解ではない。
+## Venue evidence gate (2026-12-30)
+
+`PROCESS-PAGE`、`LICENSE-REVIEW-THREAD`、`LICENSE-DISCUSS-THREAD`、`MODERATOR-NOTICE`、`BOARD-MINUTES/BOARD-DECISION`、`SILENCE/NOT-FOUND` を別の source class として記録する。手順ページは手順だけ、各リストのスレッドは発言だけ、moderator 通知は措置の範囲だけ、議事録/決定は明記された対象・採決・日付だけを確定できる。沈黙や未発見から受領・拒否・承認を推論しない。各観測にチャンネル、対象版、役割、イベント日・取得時点、`rounds/` または公式 URL、該当箇所を付し、source class 間の不一致は両方を残して未解決とする。
+
+作成: OpenAI Codex (ChatGPT) · AI-generated
