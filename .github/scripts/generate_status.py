@@ -212,9 +212,26 @@ def build_status() -> str:
         frozen_vers = sorted(set(re.findall(r"(?m)^[0-9a-f]{64}  LICENSES/ACD-(\d+\.\d+)\.txt$", frozen_txt)),
                              key=lambda v: tuple(int(x) for x in v.split(".")))
         # 版の数で並べる (file 名の辞書順だと 1.10 が 1.9 より前に来る)
-        drafts = [d for d in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"),
-                                    key=lambda d: tuple(int(x) for x in re.findall(r"\d+", d.name)[:2]))
-                  if "HAS BEEN FROZEN" not in d.read_text(encoding="utf-8").split("\n", 1)[0]]
+        # The active workbench may temporarily live outside LICENSES while a
+        # previous version's gate is stopped or being moved.  Include that explicit
+        # trial location and choose by semantic version; when both paths contain the
+        # same version during migration, the canonical LICENSES path wins.
+        def _draft_sort_key(path):
+            version = tuple(int(x) for x in re.findall(r"\d+", path.name)[:2])
+            canonical = 1 if path.parent == ROOT / "LICENSES" else 0
+            return (version, canonical)
+
+        license_drafts = [
+            d for d in (ROOT / "LICENSES").glob("ACD-*-DRAFT.txt")
+            if "HAS BEEN FROZEN" not in d.read_text(encoding="utf-8").split("\n", 1)[0]
+        ]
+        trial_dir = ROOT / "docs" / "architecture" / "acd-1.8-trials"
+        trial_drafts = [
+            d for d in trial_dir.glob("ACD-*-DRAFT.txt")
+            if "TRIAL DRAFT" in d.read_text(encoding="utf-8").split("\n", 1)[0]
+            and "NOT IN FORCE" in d.read_text(encoding="utf-8").split("\n", 1)[0]
+        ] if trial_dir.exists() else []
+        drafts = sorted(license_drafts + trial_drafts, key=_draft_sort_key)
         draft = drafts[-1] if drafts else None
         # 提出対象（submission.md の SUBMISSION-TARGET・2026-11-23 に 1.0 から 1.4 へ・議題 3）。適用版と提出対象は別の印で、
         # 片方だけを見ると「1.4 を出す」ことがオーナーの BLUF 面に映らない (6d)。提出できるかは別で、下の段 6b の行と submission_gate が持つ。
