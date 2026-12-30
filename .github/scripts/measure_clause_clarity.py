@@ -245,6 +245,45 @@ def diff(here):
     return shown
 
 
+def locate_long(text):
+    r"""Map the measured sentences to the frozen file, including wrapped lines.
+
+    >>> sample = "1. DEFINITIONS\n\n  1.1 " + "x " * 44 + "\n\n  1.2 " + "y " * 44 + "\n       end.\n\nEND OF TERMS"
+    >>> locate_long(sample)
+    [('1.2', 5, 6, 46)]
+    >>> long = "A " + "word " * 45 + "end."
+    >>> locate_long("1. DEFINITIONS\n\n  2.3 A short sentence.\n\n" + long + "\n\n" + long + "\nEND OF TERMS")
+    [('2.3', 5, 5, 47), ('2.3', 7, 7, 47)]
+    """
+    part = body(text)
+    first = text[:text.index(part)].count("\n") + 1
+    clause = None
+    words, where = [], []
+    for lineno, line in enumerate(part.split("\n"), first):
+        match = re.match(r"^  (\d+\.\d+)(?:\s|$)", line)
+        if match:
+            clause = match[1]
+        elif re.match(r"^\d+\.\s", line):
+            clause = None
+        for word in line.split():
+            where.append((clause, lineno))
+            words.append(word)
+    offset, found = 0, []
+    for sentence in sentences(part):
+        # Skip short fragments discarded by sentences(), preserving duplicates.
+        tokens = sentence.split()
+        size = len(tokens)
+        while offset < len(words) and words[offset:offset + size] != tokens:
+            offset += 1
+        if offset == len(words):
+            raise ValueError("測定文を元の行に照合できない")
+        start, offset = offset, offset + size
+        if size > 45:
+            label, lo = where[start]
+            found.append((label or "?", lo, where[offset - 1][1], size))
+    return found
+
+
 def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fetch", action="store_true",
@@ -253,7 +292,20 @@ def run():
                     help="作業中の草案と直前の確定版の差だけを出す (外部 fetch なし)")
     ap.add_argument("--self-test", action="store_true", help="長文差分の対照だけを外部取得なしで実行する")
     ap.add_argument("--self-test-source", action="store_true", help="取得応答の識別子の対照だけを外部取得なしで実行する")
+    ap.add_argument("--locate-long", metavar="ACD-N.M",
+                    help="指定の確定本文で45語を超えた各文の条番号・ファイル行・語数を表示する")
     args = ap.parse_args()
+    if args.locate_long is not None:
+        if args.fetch or args.diff or args.self_test or args.self_test_source:
+            ap.error("--locate-long must be used alone")
+        if not re.fullmatch(r"ACD-[0-9]+\.[0-9]+", args.locate_long):
+            ap.error("expected ACD-N.M")
+        path = pathlib.Path(__file__).resolve().parents[2] / "LICENSES" / (args.locate_long + ".txt")
+        entries = locate_long(path.read_text(encoding="utf-8"))
+        print(f"{path.name}   >45 words   {len(entries)}")
+        for number, first, last, count in entries:
+            print(f"§{number}  L{first}-L{last}  {count} words")
+        return 0
     if args.self_test_source:
         if args.fetch or args.diff:
             ap.error("--self-test-source cannot be combined with --fetch or --diff")
