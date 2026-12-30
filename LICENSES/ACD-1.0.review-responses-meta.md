@@ -155,7 +155,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > assigned the text does not say who may publish the next ACD version. Anyone may
 > still write a successor and distribute it, because Section 16.4 restricts
 > neither making a modified text nor distributing one under a different name and
-> identifier. That successor would need its own review, and works already
+> identifier that avoid both reserved patterns. For example, a distinct name paired with `Project-acd-2-test` still fails the identifier rule. The substring counts regardless of case. Check the name separately for the full protected phrase ([16.4](ACD-1.4.txt#L669-L680)). That successor would need its own review, and works already
 > dedicated would stay under the version applied to them.
 >
 > One limit on the first point. Section 16.4 is a rule about copying the text; no
