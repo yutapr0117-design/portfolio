@@ -9,6 +9,22 @@ from __future__ import annotations
 import re
 
 
+def _web_link471l(target):
+    """HTTP(S) と //host/path は手元の写しではない。取得も到達性の判定もしない。"""
+    return bool(re.match(r"(?:https?:)?//[^/\s]+/", target, re.IGNORECASE))
+
+
+def _line_report471l(links, pairs, web, ranges, bad):
+    """手元の範囲の不備を引用の推定より先に示す。外部は照合の母数から分ける。"""
+    scope = f"手元の行リンク {links} 本・引用との組 {pairs} 本"
+    if web:
+        scope += f"。外部は未検証 {len(web)} 本（先頭 3 件まで {web[:3]}）"
+    return (not ranges and not bad,
+            f"Check 471l: {scope}。手元の範囲と引用の頭が一致",
+            f"Check 471l (ADVISORY): {scope}。範囲の不備 {len(ranges)} 件、引用・対照の不一致 {len(bad)} 件。"
+            f"範囲を先に最大 5 件 {(ranges + bad)[:5]}。行番号と引用の対応を確認する")
+
+
 def _line_span471l(text, first, last):
     """実在する 1-based の行範囲と前後 1 行。終端改行は余分な行を作らない。"""
     lines = [line.removesuffix("\r") for line in text.split("\n")]
@@ -30,8 +46,18 @@ def _line_span_regressions471l():
              ("one\ftwo\n", 2, 2, 1, None),
              ("one\u2028two\n", 2, 2, 1, None),
              ("one\ntwo\nthree\nfour\nfive\n", 3, 3, 5, ["two", "three", "four"])]
-    return [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
-            if _line_span471l(text, first, last) != (count, span)]
+    paths = [("https://example.org/a.txt", True), ("HTTP://example.org/a.md", True),
+             ("//example.org/a.txt", True), ("rounds/a.txt", False), ("../missing.md", False),
+             ("https:/missing.txt", False), ("rounds/https-example.org.txt", False)]
+    errors = [f"行リンク種別対照 {path}" for path, web in paths if _web_link471l(path) != web]
+    ok, good, _ = _line_report471l(1, 1, ["remote.txt"], [], [])
+    if not ok or "未検証 1" not in good:
+        errors.append("外部の未検証を手元の不備と分けていない")
+    ok, _, warn = _line_report471l(7, 6, [], ["missing.md"], ["quote"] * 6)
+    if ok or "missing.md" not in warn or "quote" not in warn:
+        errors.append("引用の不一致が多いときにファイル欠落か引用を表示していない")
+    return errors + [f"行範囲対照 {i}" for i, (text, first, last, count, span) in enumerate(cases, 1)
+                     if _line_span471l(text, first, last) != (count, span)]
 
 
 def _norm471l(text):

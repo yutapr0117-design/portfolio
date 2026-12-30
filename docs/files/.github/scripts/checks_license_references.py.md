@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -69,6 +69,8 @@ face (d) の照合は `_lib_named_references.py` に置く。2026-11-30 の隔�
 現行資料に対する本 module の 7 判定は変更前後で同一だった。
 
 ## Constraints
+
+471l は手元の行リンクと引用の組を数え、外部は未検証として件数と先頭 3 件までの参照元を示す。例えば `AS-OF.md` の CERN の比較で外部の原文を「file が無い」とは判定しない。警告の例は最大 5 件で、引用の推定より先に欠落ファイル・範囲外を示す。
 
 - **471l の行リンクは 1 行目から実在する最終行までを検査する。** 終端の改行を架空の 1 行として数えず、0 行目・逆順・末尾超過・空ファイルを未解決にする。空の最終行は `\n\n` のように実在する場合だけ数える。引用の頭を前後 1 行で探す既存の近似は保持し、12 件の合成対照を同じ Check で毎回実行する。
 
