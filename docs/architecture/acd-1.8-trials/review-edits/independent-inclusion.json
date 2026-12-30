@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "§1.9 says *\"any work of authorship\"*, which includes a separate work that is not derivative.",
+  "prior_17": "§1.11 says *\"any material intentionally submitted\"*, which includes a separate work that is not derivative, and it covers material sent for inclusion in the Work or in other material offered with a notice of the Dedication.",
+  "proposal_18": "A separate viewer could qualify under §1.11 even if independently written. Check intentional submission for inclusion, the receiving venue, advance notice including the patent licence, and exclusions. Merely bundling the viewer provides none of the necessary evidence of the author’s submission or authority (§10.4). No choice of licence for a neighbour is prescribed by §4.2.",
+  "evidence": {
+    "1.11": "before it is submitted",
+    "10.4": "on whose authority",
+    "4.2": "license anything on any terms"
+  },
+  "review": "OSD 9",
+  "reason": "「意図的な提出」だけを引用すると、同じ媒体に収録する独立ソフトも自動で寄与になるかのように読める。",
+  "case": "別作者のビューアを単に収録する場合と、その作者が特許を含む事前通知を見て組込み目的で送る場合を比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
