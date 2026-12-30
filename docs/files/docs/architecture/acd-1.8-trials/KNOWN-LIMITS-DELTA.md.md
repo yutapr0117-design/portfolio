@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES/ACD-1.7.known-limits.md
 ---
 
@@ -10,6 +10,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/KNOWN-LIMITS-DELTA.md / LICENSES
 ## What
 
 1.8 草案の字が、1.7 の開示のどの項を閉じ、どの項を立て、どこの言い換えを直させるかの作業の表。開示そのものではない。
+
+D の 11 項への追案は、議題 219 後の商標の例外と不行使の約束を、同じ二つの行為について請求を分けた場合とまとめた場合で比べる。作成者 OpenAI Codex（ChatGPT、AI生成）。採決した本文と未採決の案を区別する。
 
 ## Why
 
