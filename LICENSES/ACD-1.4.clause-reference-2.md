@@ -60,6 +60,42 @@ of the Dedication by a narrower notice (§16.2). A user who sees that a project 
 
 **次の版で比べること（issue #22342）**: 2.6 の約束を、Dedicator が**知っている**他人の素材（道具が写した分を含む）へ広げるか。逆側: 知らなければ約束は働かず、「知っていた」の争いを Dedicator に負わせ、語数もかかる。採否は 5 人の判断。
 
+### A country gives a special right in things a program made. Can the author of a model claim a right in what users generate with it? (English, added 2026-12-30)
+
+*Reference material (issue #22376); the owner answers in their own words.*
+
+**In ACD-1.4 the Dedicator promises not to. The promise in §5.1 carries that answer, not the licence, and the sentence written for outputs (§6.4) misses this right.
+ACD-1.6 and the 1.7 draft say it in words.**
+
+**The law.** Section 9 leaves open whether anyone has a right in what a machine makes. Ukraine has answered for part of it. Article 33 of its copyright law (No. 2811-IX, in force since 2023-01-01;
+[English text on WIPO Lex](https://wipolex-resources-eu-central-1-358922420655.s3.amazonaws.com/edocs/lexdocs/laws/en/ua/ua210en_1.pdf)) gives a *sui generis* right in a *"non-original object"* that a computer program
+generated *"without the direct participation of an individual"*. It lasts 25 years and carries no moral rights. A work that a person makes with a computer is not such an object. Article 33(2) names as
+possible holders the program's authors, their heirs, those to whom they transferred the economic rights, *"or lawful users of the computer program"*, and lets an agreement decide otherwise. It does not say who comes
+first when several of them qualify.
+
+| Case | Does ACD-1.4 deal with the right? |
+|---|---|
+| The Work contains a file that a program made, and the **Dedicator** holds the right in it | **Yes: given up, licensed and covered by the promise.** It is a right *"in the Work"* and *"of similar effect"*, *"whether or not presently known"* (§1.5), so §§3, 4 and 5 reach it. §9.2 says so for any such right *"later held to subsist"* |
+| The same file, but the right belongs to the **maker of the tool** | **No.** The Dedicator cannot give what it does not hold (§2.7) and does not promise that it holds everything (§13.2). The tool's own terms decide. Any licence leaves this open |
+| The Work is itself a program or a model, and **You generate something with it** | **By the promise, in our reading.** You may be the holder Yourself, as a lawful user. If the Dedicator is one too, as the program's author, §5.1 has it promise not to bring any claim that treats a permitted use of the Work as wrongful. Making, distributing and using an *"output"* is Computational Use (§1.7), which §6.1 permits |
+| The Dedicator generates something with its own model and publishes it on **other terms** | **No, on purpose.** Section 5 leaves out *"material, other than the Work, that the Dedicator itself makes"* (§5.2, last paragraph) |
+
+**Where the third row is weak.** Three points count against us.
+1. §6.4 says that no claim arises against You *"under any Covered Right of the Dedicator"* in respect of an output. A Covered Right is a right *in the Work* (§1.5). A right that exists only in the output is not one, so §6.4 and the licence in §4.1 do not reach it.
+2. The promise depends on reading the sale of an output as a *"use of the Work"*. §1.7 supports that and §15.1 prefers it, but a court could call it a use of something else.
+3. §2.8 binds a person to whom *"a Covered Right, or a patent claim"* is transferred. It does not name someone who buys only the right in the outputs.
+
+**Later versions.** In ACD-1.6, which this repository applies, clause 2.5(d) covers a claim that treats *"a use of the Work or of any Result"* as wrongful, and an output is a Result (clause 1.8). Clauses 7.2(b) and 7.5 deal with a later
+buyer of the right behind such a claim. The 1.7 draft keeps all four. That answers points 1 and 2, and point 3 as far as the law lets a promise bind a buyer.
+
+**Does this touch the Open Source Definition?** Not in our reading. ACD-1.4 puts no condition on outputs, and *"Nothing in this Dedication requires You to license, disclose, or attribute any such thing"* (§6.4). The doubt is whether a rule of one
+country gives the author of a model a claim that the text did not foresee. That author would have the same claim under a licence that says nothing about outputs.
+
+**What this does not settle.** We read an English translation of the 2023 text through a tool that returns short quotations; a consolidated text of 2026-07-31 exists and we have not read it. We know of no court decision on
+Article 33, and have not looked for similar rights in every country. No lawyer has read this answer.
+
+**次の版と正誤表で比べること（issue #22376）**: 1.4 の §6.4 が、出力だけに在る権利に届かない点に正誤表の番号を付けるか。**逆側**: §5.1 と §15.1 で答えが出るので、番号を付けると「知っていて直さない所」が 1 つ増える。1.6 以後は 2.5(d) が *Result* を名指すので、本文を変える必要は無い。
+
 ## §10. ABSENCE OF CONDITIONS
 
 条件の不在。「何をしなくてよいか」を列挙し、慣習からの推測を封じる。ほかの条（§11.3・§11.4・§16.4 など）が「条件ではない」と述べるときは、§10.1 か §10.5 を経由してここへ戻ってくる（§4.3 のように自分で条件の不在を述べる条もある）。5 条とも番号は 1.0 と同じで、1.0 から語が変わったのは §10.4 第 2 文（1.1・E9）で、1.4 では §10.1 の *"other than in Your capacity as a Dedicator"*（T120）、§10.3（T40）、§10.4 第 1 文の *"under it"*（T81）と第 2 文（T114・T134）も変わった（2026-11-27 訂正・確定した 1.4 の本文に当てた）。1.4 では §10 を引く側の条も変わった。§10.1 の限定 *"in respect of the Work"* を §2.8・§11.4・§16.6 へ広げ（E49・E44・E48）、§16.4 の 2 つの但し書きについての断りを §10.5 を引く 1 文にまとめた。また、§8.4 末文の、§10.1 を引いていた理由を改めた。
