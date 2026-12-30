@@ -364,10 +364,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > for any purpose, and Section 4.3 excludes any condition on field of use or
 > endeavour; Section 6.1 states expressly that computational use is
 > permitted for any purpose. There is no non-commercial, non-military,
-> ethical-use or AI-related carve-out. **The AI provisions of Section 6 are
-> permissions, not restrictions** — this is the point I most expect to be
-> misread, given that most licences mentioning AI in the last three years have
-> been restrictive ones. In ACD-1.4 Section 6.1, permission extends to the Dedicator’s Covered Rights and the patent claims reached by §8. These limits identify whose rights and which claims are granted; they impose no field-of-use condition.
+> ethical-use or AI-related carve-out. Consider the same classifier run in a
+> research lab and in a paid insurance service. Under ACD-1.4 §§4.3 and 6.1
+> neither the sector nor the commercial purpose changes the permission within
+> the Dedicator’s Covered Rights and the patent claims reached by §8. Whether
+> the operator may process a customer's personal data is a separate question
+> under applicable law (§11.4).
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
 > without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
@@ -403,7 +405,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 
 **出す版を 1.7 か 1.8 へ替える日（英語ブロックの外・2026-12-22・issue 10574）**: 上の英語の参考は ACD-1.4 の条番号と語で書いてある。替える日は、`SUBMISSION-MATERIALS-DEVICES.md` の末の表と `ACD-1.6-CHANGELIST-3.md` の OSD 逐条の表から当て直す（1.6 の条番号と語はここに写さない・`ACD-1.5-CHANGELIST.md` の議題 64 (5)）。そのまま写すと出す版に無い語を引く所がある。例えば OSD 1 の太字の句は 1.6 草案で前置詞が替わり、OSD 5 の You の定義は「許しを行使する人」でなくなり、OSD 6 の「Section 6.1 states expressly」の文は 1.6 草案に無い。
 
-**なぜこう答えるか**: OSD 6 が最大の誤読ポイントである。近年この種のリストに来る「AI を扱うライセンス」の大半は**制限**（学習禁止・用途制限）であり、レビュアはその前提で読み始める。**「§6 は許諾であって制限ではない」を OSD 6 の項で先に言う**のが最も効く。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any material in which they hold or may hold rights of their own"* は 1.4 §16.3 の第 1 文に拠る。1.5 と 1.6 では §10.3 が同じ趣旨を述べ、**無いのは 1.4 §16.3 の第 2 文**（*"It is not specific to any project, person, organisation, jurisdiction, or field of endeavour."*）である（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
+**なぜこう答えるか**: OSD 6 は同じ分類器を研究所と有料の保険サービスで動かして比べる。§4.3 と §6.1 が用途を制限するかと、§11.4 が顧客のデータに関する権限をどこまで与えるかを分けて答える。OSD 8 については、本文とプロジェクトへの適用宣言が別ファイルであることと、Check 441g が列挙したプロジェクト名等のパターンを検査することを示す。**2026-11-30 訂正**: 旧文の「偶然にプロジェクト固有の内容が入ることはできない」は保証が広すぎた。列挙外の名称や固有の条件まで不在と証明する検査ではない。**2026-12-22 追記（issue 10856）**: 英文の 441g の型に、ドメインと、条文の指示語（*this repository*・*our project* など）を足した。指示語は名を残さないので名の型では見つからず、1 つ入れば次の採用者は本文を書き換えないと使えない（承認基準の *without changing the terms*）。441g は 2026-12-22（issue 10586）から条文にこの型を当てており、審査者が自分で確かめるコマンドは `submission-reference.md` §4b の表に足した。英文の *"Section 16.3 states that it may be applied by anyone, to any material in which they hold or may hold rights of their own"* は 1.4 §16.3 の第 1 文に拠る。1.5 と 1.6 では §10.3 が同じ趣旨を述べ、**無いのは 1.4 §16.3 の第 2 文**（*"It is not specific to any project, person, organisation, jurisdiction, or field of endeavour."*）である（1.5-18）。出す版を 1.7 か 1.8 へ替える日には、この文を外し、OSD 8 を構造（固有名・URL・置換テキスト・指示語が条文に無いこと）と §4b の表で答える。逆側: 構造の証拠は列挙した語しか見ず、条文の宣言が無くなる分、審査者が自分で読んで確かめる量は増える。
 
 #### 10 条の先の裁量 —— 10 条に合うとして、それは open source の採用と利用を進めるのか、妨げるのか
 
