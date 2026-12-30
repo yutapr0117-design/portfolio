@@ -1,52 +1,50 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
-audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
-canonical-ref: LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (議事録からの分析)
+audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
+last-updated: 2026-12-30
+canonical-ref: LICENSES/ACD-1.0.review-outcomes.md (blob db48800328775cf1d48782edef4c3850d4949252, 2026-12-27) / LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.board-decisions.md / LICENSES/ACD-1.0.against.md
 ---
 
 # LICENSES/ACD-1.0.review-outcomes.md
 
 ## What
 
-**OSI 側が何をしたか・何を述べたか**の記録 —— 理事会の議決とその理由、委員長の手続き運用、
-**承認後にどう扱われるか**、そして**決まらない場合（留め置き）**。
-§1.88 / §1.108 / §1.116 / §1.118 の 4 節。
+OSI 側が何をしたか・何を述べたかを記録する文書である。理事会の議決と理由、委員長の手続き運用、
+承認後の扱い、決まらない場合（留め置き）を、メーリングリスト上の言動と一次資料から読む。
+逐語引用の権威は `LICENSES/rounds/` の無改変保存であり、この文書は OSI の公式説明ではない。
 
-## Why
+`review-precedents.md` は提出そのものの読み、`board-decisions.md` は議事録からの分析であり、
+本書と同じ決定を扱う場合がある。§1.108 のように提出の読みと OSI 側の言動が重なる節もあるため、
+この分類は用途上の境界であって排他的な分類ではない。
 
-**`ACD-1.0.review-precedents.md` が 1,002 行で Check 365 の 1,000 行上限を越えたので切り出した。**
-**割る線は行数ではなく主題で選んだ** —— 残した側は「**提出そのものの読み**」
-（その instrument が何を試み、リストが条文に何と言ったか）、本書は「**OSI 側の言動**」。
+## Current map
 
-**`board-decisions.md` との違いは資料の種類である** —— あちらは**議事録**という一次資料からの分析、
-ここは**メーリングリスト上に現れた OSI 側の言動**。**同じ決定を両方から見ることがある。**
+- **§1.88**: 承認済みライセンスの削除手続きが当時は無く、内部議論も「当面は行動しない」とされた記録と限界。
+- **§1.108**: Mulan Open Works の不承認理由（open-culture の主題、ソフトウェアとの境界、特許 carve-out）、
+  複数提出の扱い、決定期限の実例。ACD が不適格だという結論ではなく、`against.md` の関係する反例への導線である。
+- **§1.116**: Open Logistics の準拠法条項に関する理事会のコメント、法律事務所同伴でも複数版・長期審査になった事例、
+  vanity / widespread need の議論、改訂を撤回・再提出として扱う運用。
+- **§1.118**: NOSA 2.0 の長期留め置きと、OSD・明瞭な方針・未成文化の品質基準をめぐる有利／不利の両面。
+- **§1.126**: CAL の理由書、曖昧さへの回答の型、8つの批判への応答、勧告後メールの扱い、弁護士・版数・採用実績の限界、
+  2023-08-15 以降の承認例における特許許諾の語の集計。単一の先例から一般則を導かない。
+- **状態遷移ゲート（§1.615）**: `COMMITTEE-RECOMMENDATION`、`NOTICE`、`BOARD-MOTION`、
+  `BOARD-DECISION`、`WITHDRAWN`、`DEFERRED`、`UNVERIFIED`、`CONFLICTED` を分ける。
+  推薦・通知・動議・沈黙・一覧未掲載を承認や却下と推論せず、対象版・決定本文・出典が一致する場合だけ確定扱いにする。
 
-## How
+## Limits and use
 
-Mulan の所要日数は、勧告文が記す提出日と、リンク先の公開投稿の Date ヘッダーを分けて読む。2 月 20 日起点の 207 日と 2 月 10 日起点の 217 日は異なる資料の起点であり、どちらかを唯一の正式期間としない。引用された決定期限は改変しない（2026-11-30 訂正）。
+- 歴史的な発言は発言者の役割、対象版、イベント日・通知日、採決の有無を分ける。過去の承認を ACD の承認保証や
+  stare decisis と扱わない。
+- 議事録・通知・提出者の発表が食い違う場合は `CONFLICTED` として双方を残し、片方を消して単一の結果にしない。
+- 審査の所要日数、引用の数、特許語の集計は取得範囲の測定であり、OSI の全体母数や将来の判断を保証しない。
+- 本書は他案件の OSI 側の言動を扱う資料であり、ACD-1.0 への OSI の回答ではない。法的意見、OSD 適合、承認確率を
+  ここから推論しない。
+- 凍結済み本文、提出資料、適用中 LICENSE、`SUBMISSION-TARGET` は変更しない。
 
-**節番号は変えていない**ので `§1.88` 等の参照は番号として解決する。
-**file 名を添えていた参照 2 件は同じ commit で向け直し、mutation anchor 1 件も移動先へ付け替えた**
-（「解決する」だけでは正しい対象を打っている証拠にならないため）。
+## Update rule
 
-## Constraints
-
-- **分類は排他ではない。** §1.108 は「Mulan の提出の読み」でもある ——
-  **境界は読み手の用途で引いてあり、論理的な分類ではない。**
-- 逐語引用の出典は `rounds/` の無改変保存。**ここで引用を書き換えない。**
-
-## Change impact
-
-節を足すときの行き先は「**提出そのものの読みか / OSI 側の言動か**」で決める。
-迷ったら `review-precedents.md` へ置き、本書からは番号で参照する。
-
-## Audience-specific notes
-
-- **監査人**: 各節は逐語引用と出典（`rounds/` の file 名）を持つ。
-- **第三者**: **ここに在るのは他人の提出についての OSI の言動であって、ACD-1.0 への応答ではない。**
-## State-transition gate (2026-12-30)
-
-`COMMITTEE-RECOMMENDATION`, `NOTICE`, `BOARD-MOTION`, `BOARD-DECISION`, `WITHDRAWN`, `DEFERRED`, `UNVERIFIED`, `CONFLICTED` を別状態として記録する。推薦・通知・動議は承認確定ではなく、`BOARD-DECISION` も対象版・決定本文・出典が一致する場合だけ確定扱いにする。撤回・延期・出典不足・資料間の不一致は承認として数えない。各記録に対象ライセンス/版、状態、イベント日・通知日、役割、`rounds/` または公式 URL、該当箇所、取得時点を持たせ、沈黙や一覧未掲載から結論を推論しない。
+新しい記録を追加するときは、対象ライセンスと版、イベント日・通知日、発信者の役割、一次資料の URL または
+`rounds/` の file 名、該当箇所、取得時点を記録する。状態を変更する場合は旧状態と根拠を削除せず、`CONFLICTED`
+や `UNVERIFIED` を隠さない。ミラーは正本の全文ではなく、現行の節と状態分類へ到達する索引である。
 
 作成: OpenAI Codex (ChatGPT) · AI-generated
