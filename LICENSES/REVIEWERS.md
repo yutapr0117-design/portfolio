@@ -156,6 +156,15 @@ what the gap claim rests on; putting it in one instrument is a choice of form, n
 difference. The question is being asked now, and a 2017 precedent may weigh less than it; and a short exception is easier to review than a long licence, which argues the other way.
 ([`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md), H1-g.)
 
+**Try replacing §8.4 for just one transaction.** A trainer sells weights to a buyer
+who never receives the training software. Assume a licensable claim on a feature
+learned from its contents and an act of use that would infringe. A side grant to
+the trainer alone leaves the buyer asking for authority. Now extend it directly
+to every such user, including the buyer, on the same unconditional, nonterminable
+terms for that claim. On those assumptions 0BSD plus that grant can answer this
+case. The burden is then to explain why reviewing the whole instrument is worth
+the extra text. Counting the buyer twice as a separate gap would overstate the case.
+
 
 ## Which text you are looking at
 
