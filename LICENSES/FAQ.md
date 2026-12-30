@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -112,6 +112,48 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 **Application (ACD-1.4).** A distributor joins patent litigation against someone other than the Dedicator. Must its downstream engineers stop exercising the ACD patent licence? Section 8.2 expressly covers commencement of or participation in patent litigation against the Dedicator or anyone else. Such participation supplies no ACD termination trigger. The separate question whether a particular claim or act was ever licensed remains open. [§8.2](ACD-1.4.txt#L397-L405)
 
 **適用例（ACD-1.4）**　配布者が Dedicator 以外の者に対する特許訴訟に加わっても、§8.2 により、Dedicator はこの Dedication の下でそれを理由に §8.1・§8.4 の特許許諾を終わらせることはできない（Dedicator に対する訴訟でも同じ）。下流の利用者が特定の行為を続けられるかを判断する際は、その請求項と行為がもともと許諾の対象かを確認する。
+
+#### A6 の続き. 特許を 2 社で共有している。1 社だけが当てたら、使う人は許されるのか（2026-12-31・issue #24126）
+
+共同開発の相手や大学と 1 件の特許を持ち合うことは多い。以下は、別の権利者が別々の特許を持つ話でも、共著の著作権の話（A26）でもない。
+
+> **English (ACD-1.4): two companies own one patent together, and only one of them applies ACD. Am I licensed?**
+>
+> **It depends on the country, and in some countries you are not safe from the other owner.** In Japan and the United Kingdom one
+> co-owner cannot license a patent without the other's consent. ACD-1.4 cannot change that: it reaches only rights the
+> Dedicator holds and leaves other people's rights alone (Section 2.7), and it warrants nothing about them (Section 13.2).
+>
+> | Country | May one co-owner license alone, if they have agreed nothing else? | What one co-owner's ACD gives You |
+> |---|---|---|
+> | United States | Yes. A co-owner may use the invention without the others' consent ([35 U.S.C. §262](https://www.law.cornell.edu/uscode/text/35/262)) and may license it without their consent ([*Ethicon v. U.S. Surgical*](https://law.justia.com/cases/federal/appellate-courts/F3/135/1456/507580/), Fed. Cir. 1998) | A licence for the future. It does not release damages already owed to the other owner (the same case) |
+> | China | Yes, by an ordinary licence; royalties charged are shared ([Patent Law, Article 14](https://english.cnipa.gov.cn/art/2022/8/25/art_3039_1.html)) | A licence, as we read it. ACD charges nothing, so there is nothing to share; whether the other owner could still object is open |
+> | France | Yes, if it is not exclusive, but the draft licence must first be notified to the other owners, who may stop it by buying the share, and they are owed fair compensation ([L613-29](https://french-business-law.com/rench-legislation-art/article-l613-29-of-the-french-intellectual-property-code), unofficial translation) | Open. A notice in a repository does none of those steps |
+> | Germany | Commentary says that the others must consent ([Ladas & Parry](https://ladas.com/rights-co-owners-license-patent-rights/amp/), 2016); [BGB §744(1)](https://www.gesetze-im-internet.de/bgb/__744.html) gives the management of a shared asset to the owners together | Probably only the promise described below |
+> | Japan | [No](rounds/2026-12-04-jp-tokkyoho-73-shohisha-8-tsusokuho-8-chosakukenho-113-minpo-109-snapshot.txt#L20) (Patent Act, Article 73(3)) | Only the promise described below |
+> | United Kingdom | [No](rounds/2026-12-08-uk-cdpa-s173-patents-act-1977-s36-co-ownership-snapshot.txt#L25) (Patents Act 1977, s.36(3)) | Only the promise described below |
+>
+> **What You keep everywhere is the Dedicator's own promise.** In Section 8.6 the Dedicator promises not to assert the claims
+> that Sections 8.1 and 8.4 reach, *"and not to authorise or assist any other person to assert"* them. We read it as needing nobody's consent, because it
+> binds only the person who makes it. It helps most in the United States, where co-owners must ordinarily all join an infringement
+> suit (*Ethicon* again). Elsewhere the other owner may be able to sue without the Dedicator.
+>
+> **The words of ACD-1.4 say more than the law delivers here.** Sections 8.1 and 8.4 license every claim *"owned or controlled"* by the Dedicator.
+> They do not say whether a share counts as *owned*, and nothing requires the Dedicator to tell You that a co-owner
+> exists. [Errata E91](ACD-1.0.errata-2.md) records that they grant an owned claim even where a co-owner's consent is missing. ACD-1.6 separates the two parts: the
+> licence covers only claims the Dedicator is able to license, and the promise also covers those it owns, *"solely or jointly"*, but cannot license
+> (its Sections 1.7, 2.3 and 2.5(b)). That makes the text more accurate. It does not bind the other owner either.
+>
+> **Would an approved licence do better?** Not against the other owner. Apache-2.0 grants claims *"licensable by such Contributor"*, and MPL-2.0
+> defines *Licensable* as having the right to grant, so a claim that needs a missing consent simply falls outside them. GPL-3.0 uses
+> *"owned or controlled"*, as ACD does. The difference is one of honesty: Apache's and MPL's words do not promise a licence that the grantor cannot give.
+>
+> **What to do.** If you own a patent together with someone, get their written consent, or have them apply ACD too (each Dedicator's act
+> stands by itself, Section 1.4), or leave the patented feature out. If you use a Work whose patents matter to you, ask the Dedicator whether anyone
+> else owns a share: the notice does not say. No lawyer has read this answer.
+
+**根拠と読み方**: 日本と英国の条は `rounds/` の写し（道具を通した抜粋）に当てた。米・中・仏・独の条と Ethicon 判決は、2026-12-31 に道具（モデルを通す）が返した一部の字で読んだだけで、写しは置いていない。Apache-2.0・MPL-2.0・GPL-3.0 の語は Debian の `/usr/share/common-licenses/` の写しで確かめた。どの国でも、共有者どうしの契約が在ればそれが先に決める。
+**逆側**: (1) 特許の許諾は ACD が足す核なので、共有の特許では届かない国が在ると自分から言うのは痛い。(2) ドイツの行は 2016 年の事務所の解説が元で、判決は読んでいない。(3) 「約束に同意は要らない」は我々の読みで、確かめた判決は無い。(4) 献呈した共有者が、相手との契約に背いたとして責められることは在りうる。ここでは扱っていない。
+**本文**: 直さない。1.6 が語の側を直しており、残るのは法が決める所である。
 
 ### A7. データセットやモデルに使えるか
 
