@@ -386,6 +386,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > material, such as *"this repository"*.
 > A pass supports that limited check; it does not prove that no other
 > project-specific wording could enter the text. Reusability still needs reading.
+> Test a single concatenated source file. A Dedicator marks the start and end
+> of a self-contained function under Section 16.2. The function has never had
+> a file of its own. Moving it intact to a different package still tests
+> separability under Section 2.1, not retention of the original container.
+> Extend the cut by one adjacent helper written and owned by somebody else.
+> The same package-independent grant for the function does not establish
+> permission for that helper (Section 2.7).
 >
 > **9. Licence must not restrict other software.** Under ACD-1.4, bundling an independent utility with the Work does not require licensing the utility under ACD ([Sections 4.5–4.6](ACD-1.4.txt#L248-L263), [10.1–10.2](ACD-1.4.txt#L471-L478)).
 > Suppose the utility’s author sends it to the Dedicator, explicitly marks it as not being a Contribution and separately permits a packager to ship it. The packager is only a recipient of the ACD program.
