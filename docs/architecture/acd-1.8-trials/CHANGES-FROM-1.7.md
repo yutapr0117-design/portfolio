@@ -59,8 +59,12 @@
 | 50 | 10.4 | 示す約束に "or that Section 1.11 or a narrower notice excludes"。**効果が変わる（献呈者に重い）** | +4 | 議題 217（5/0/0） | clause18-1228.md の採決の順 #11。組み・反例: Claude |
 | 51 | 7.2(c) | "anyone entitled, on any basis, to exercise or enforce"。効果同じ・掛かりの確かめ済み | −1 | 議題 218（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD18-TX18-2080・組 TX18-0029 を直した字・行き先の照らし: 機械層）。反例: Claude |
 | 52 | 7.3 | "or an officer's act in one."（"in one" の掛かりが act に寄った）。効果同じ・掛かりの確かめ済み | −2 | 議題 218（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD18-REVISE18-2072・組 REVISE18-0040 を直した字・行き先の照らし: 機械層）。反例: Claude |
+| 53 | 4.2 | "A rejection or counter-offer leaves the offer open."。**効果が変わる（受け手に広い）** | +2 | 議題 219（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-SCOPE18-2106・組 2080・統合の下読み）。反例: Claude |
+| 54 | 4.2 | "made on behalf of each person, to the extent Section 7.2 binds that person"。**効果が変わる（受け手に狭い・4.1 の "so far as Section 7.2 binds You" の型に揃う）** | +6 | 議題 219（2 版目・5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-J18-2064・組 J18-12-I を直した字・採掘の下読み）。反例: Claude |
+| 55 | 5.4(a) | "other than a claim, or part of one, that rests only on"。**効果が変わる（受け手に広い）** | +4 | 議題 219（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-TEXT29-2024・組 Z07・統合の下読み・この zip の README は「OpenAI Codex（ChatGPT）」で AI-generated の語が無い。同じ所を DIRECT-1189）。反例: Claude |
+| 56 | 10.4 | "withholds all of it, as to the Contribution concerned, for the person on whose behalf it is made"。効果は狭い読みに確定（受け手に広い側） | +5 | 議題 219（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-J18-2064・組 W31 を直した字・採掘の下読み）。反例: Claude |
 
-**いまの語数**: 5,152。
+**いまの語数**: 5,169。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -141,6 +145,11 @@
 **51・52（議題 218）**: 「同じ効果なら短い方」の 3 本目の束。機械層が照らし 0 で語が減るとした 9 組を独立の反例に当て、7 組を退けた（TX18-0024 の unforeseen は §31a の未知の利用の手がかりを失う、REVISE18-0031 の this grant は目的の範囲が縮む、TX18-0028 の may affect は限りが無い、REVISE18-0027 は Reservation が手段から行為に、REVISE18-0029 は本文に無い "the time of application"、REVISE18-0032・0033 は 206 で退けた at application と小文字の patent claim）。残る 2 組も Codex の字のままでは効果が動いた（7.2(c) の "may" は権原とも将来とも読める、7.3 の "comparable proceedings" は手続を経ない解散まで含む）ので、直した字で出した。206 の見落としの後なので、掛かりを確かめた（採掘）: (1) "on any basis" は entitled に掛かる読みが自然で、後ろの to exercise に掛けても縛る人（主語 anyone entitled）は広がらない。(2) 旧の "in one" は officer にも act にも掛かりえたが、新は act に寄る —— 7.3 は行為の場を問わないので効果同じ。後で 7.2(d) を触る人はこの寄りを見る。
 逆側: (1) 語数の得は 3 だけ。(2) "on any basis" は「権原の由来を問わない」を「根拠を問わない」と言い換える —— 契約上と法定の権原を区別しない点は旧と同じで悪化しない（ドシエ）。
 
+**53〜56（議題 219）**: 4.2 の拒絶 —— T347/LH-116 と議題 209 が閉じたのは条件付きの答えだけで、単純な拒絶の記録は無かった。英米法では拒絶で承諾の力が消えるのが原則で、一度「ACD は受けない」と書いた会社が後で使っても承諾できる道を語で置く。有利な材料の候補（未照合・記憶で引かない）: Restatement (Second) of Contracts §38(1) の拒絶の原則の「申込者が反対の意思を表した場合を除く」の限り（採掘・写しを取ってから引く）。4.2 の 7.2 の人 —— 7.2(c) の人（遺族など）は 2.5(c)・2.6 についてだけ縛られるのに、4.2 では申込み全体の申込者と読め、9.1 が広い読みを支ええた。known-limits 22 の「共同の申込者」の読みは 7.2(a) の相続人の分で残る。1 版目の "so far as" は 468r が「いまの状態」の語として拾うので "to the extent" にした（機械層・語数同じ）。"binds" で閉じるので 7.2 の外の人は拾わない（採掘）。5.4(a) —— 表示の保持と独立の行為の両方に立つ請求は "only" に当たらず、保持の分まで丸ごと約束の外に出た。9.2 の "any part of one" と同じ型。関係節は claim にも part にも掛かりうるが、どちらでも保持の分だけが約束の内に残る（採掘）。10.4 —— "all of it" の先は "what this Dedication gives" で寄与に限る語が同じ文に無く、前後の寄与まで拒むと読む足場が残った（狭く読む見込みは高かった・推測）。
+退けた（同じ反例）: SCOPE18-2077（2.5(a) の委任が地域の一部で終わる場面）—— 割れは弱い（"a right" 単数で権利ごとに測る）。残る割れ（会員が同意して一部の地域を引き上げると残る地域の例外まで消えるか）は known-limits 30 と同じ型で、"while and where that assignment or entrustment continues"（+2）も "only for each right and territory in which …"（+7）も閉じない。LH-147 の行に 2077 の字を候補として残す（統合）。
+別の議題: J18 W30（10.2 の解けない名指し）→ 議題 220。
+逆側: (1) 計 +17。(2) 54 は受け手に狭い（差の冊 B）、53・55・56 は広い（差の冊 A）—— 向きが混ざるので向きごとに書く（採掘・ドシエ）。(3) 53 は拒絶の効果を語で外せるかを各法が決めるので、効かない読みが残る（開示に 1 文・ドシエ）。(4) 56 の "the Contribution concerned" は寄与でない素材の言明に掛からないが、その場面は 1.11 で 10.4 が掛からない（推測）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -175,3 +184,4 @@
 - 41〜44: 開示 39 項の書き直し（PR 21982 の差の冊の A・ドシエ）、issue #21875 を閉じる時の指し先、OSD 5 の 1 文、4.3 の想定問答の 1 行、206 の行に「214・215・216 で直した」の 1 文。
 - 45〜50: 開示 32 項（LH-149）を献呈者側へ・43 項に「献呈者自身の狭い通知で外した素材も一覧に入る」・想定問答の停止の 1 行（ドシエ）、差の冊 B の件数の数え直し（統合）。
 - 51・52: 開示と想定問答の 7.2(c)・7.3 の逐語の引用を grep し、差の冊の E へ（ドシエ）。
+- 53〜56: 開示 22 項（共同の申込者は 7.2(a) の分で残る）・35・42 項の当て直し・53 の 1 文・差の冊 A と B へ向きごとに（ドシエ）、LH-147 に SCOPE18-2077 の字を候補として（統合）、Restatement §38(1) の写し（Mac 組の取得の後・採掘）。
