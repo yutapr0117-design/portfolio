@@ -333,8 +333,12 @@ this one should be listed.
      printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
    )
    ```
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+3. Run `npm run verify` on the proposed revision. A passing reference check can
+   still point to an existing clause that now answers a different question.
+   Compare each assertion in the owner's final material with the target text,
+   including its exceptions (see [the version check](SUBMISSION-MATERIALS.md),
+   step 3b). In particular, a citation to the patent licence for the Work alone
+   does not establish the grant for models. Resolve any mismatch before sending.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    The [published review process](https://opensource.org/licenses/review-process) requires the
