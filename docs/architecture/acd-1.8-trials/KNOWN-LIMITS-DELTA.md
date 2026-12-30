@@ -50,6 +50,29 @@
 - **SPDX**: `spdx/license-list-data` の `json/licenses.json`（licenseListVersion e8ed352・releaseDate 2026-12-27・745 件。最新の release は v3.29.0・2026-09-16）と `json/exceptions.json`（86 件）を 2026-12-28 に `gh api` で取り、識別子と名に *autonomous*・*commons-dedication*・*commons dedication*・*acd* を小文字の部分一致で当てて、当たりは 0（ドシエ c6f743）。
 - **商標の登録簿**: 全名と語 *Autonomous Commons* は**引けていない**。2026-12-28 11:5x UTC 頃に採掘 d23fd4 が web-fetch で 4 つの道を 1 回ずつ試した —— USPTO tmsearch（JS の殻だけ・API の道は 404）、EUIPO eSearch（ECONNRESET）、WIPO Global Brand Database（本文 0 字）、J-PlatPat（"Loading..." だけ）。前の *ACD* の登録は Claude Duet がブラウザで読んだ物で、同じ道でなければ引けない。**2026-12-29 の補い（Claude Duet・issue 21889）**: ブラウザで引けた。EU は 0 件、日本は *AUTONOMOUS* を含む 29 件に *COMMON* を含む物が 0。米国の両語の検索は拒否されて未確認。隣の *Creative Commons* は EU の登録商標で、ライセンスの文書を作る役務を指定している（B6 の「全名の登録簿」の段）。
 
+### C の補足　議題 217 の後で、通知の別表記も比べるか（10.5(c)・未採用）
+
+[変更 47](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L56) は、[10.5(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L602-L605) で版番号と識別子を別々に比べ、現・旧 Steward が出したこの本文の先行版に比較を限った。ここではこの二点を保つ。基準は作業ブランチの `c949b21d02`（5,169 語）。main にある 34 語の (c) に直接足す案ではない。
+
+**反例。** [10.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L499-L502) は短い識別子のほかに `LicenseRef-Autonomous-Commons-Dedication-1.8` も認め、[10.2](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L549-L551) は大小文字を区別しない。仮にこの字で確定し、後の版が新しい版番号と短い識別子を持ちながら、移行用に `licenseref-autonomous-commons-dedication-1.8` だけでも適用できるとしたら、同じ通知が両方に合う。識別子の欄だけを比べればこの重なりは見えない。10.2 が既に別表記を含めて (c) にも働くなら、追記は要らない。
+
+**候補。** 議題 217 の (c) の末尾 *“has borne.”* の後に、次の 1 文を足す（+26 語）。
+
+> Paragraph (c) applies only if no identifier accepted for applying the new version matches, regardless of case, any identifier accepted for applying such an earlier version.
+
+| 条件（他の点に重なりはない） | この案で新版が (c) に入るか |
+| :-- | :-- |
+| 同じ名のまま旧 Steward の確定版の番号を再使用 | 入らない。議題 217 の効果 |
+| 短い識別子だけを再使用 | 入らない。議題 217 の効果 |
+| 版番号も短い識別子も新しく、適用に使える別表記だけが大小文字を除き一致 | 入らない。ここを明記する |
+| 先行例が草案と明示されたものだけ | 入る。草案中に配った写しの問題は残る（1.7 の開示 47 項） |
+| 先行例が現・旧 Steward の公表でない、または同じ Steward の無関係な文書だけ | 入る |
+| 新版が履歴の説明で古い識別子に言及するだけ | 入る。新版を適用できる識別子ではない |
+
+**短い案（+8 語）** は *“For this comparison, identifiers match regardless of case.”*。比較する欄が決まらない。**通知一つから確定版を一つに決めるなら、26 語案を勧める。** Steward は旧版と同じ通知を新版にも使えるようにする移行策を失い、受け手はその通知だけで新版を指せなくなる。いまの名称を続けて毎回番号を更新すれば起きにくい問題で、語を増やさず明記を見送る理由にもなる。採る場合は、変更 47 との差と草案の例外を開示し、(c) の末尾を検査する Check 468m と変異試験も見直す。10.7 のとおり Work の利用者に確認を求めない。
+
+作成者 OpenAI Codex (ChatGPT) · AI-generated（2026-12-30）。独立の読みと採決は未了。
+
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
 
 すべて作成は OpenAI Codex（ChatGPT）の zip、取り込みと条文の照合は Claude（ドシエ c6f743）。PR 21836 と `docs/limits17-h-1228` の枝。

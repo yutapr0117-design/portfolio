@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B6.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-15
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md / LICENSES/README.md
 ## How (usage)
 
 新しい追記はこの file に書く。切り出し元の file には、ここを指す 1 段だけが残っている。
+
+通知が一つの本文を指すかは、版番号と、適用に使える各識別子を独立に照らす。草案の例外と、別の確定版に同じ通知が使える仮例を分ける。
 
 ## Constraints
 
