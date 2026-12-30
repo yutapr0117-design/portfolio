@@ -40,7 +40,8 @@ LIMIT = 20 * 1024 * 1024
 PARAM = re.compile(r';\s*((?:filename|name)(?:\*\d+)?\*?)\s*=\s*("(?:\\.|[^"\\])*"|[^;\s]*)', re.I)
 ACD_NAME = re.compile(r"(?:^|[/\\])ACD-(\d+\.\d+)(-DRAFT)?\.txt$", re.I)
 ACD_TITLE = re.compile(r"\A\s*(?:Autonomous Commons Dedication\s*\r?\n\s*Version\s+\d+\.\d+\b"
-                       r"|ACD-\d+\.\d+\s+--\s+(?:FROZEN TEXT|DRAFT)\b)")
+                       r"|ACD-\d+\.\d+\s+--\s+(?:FROZEN TEXT|DRAFT)\b"
+                       r"|Autonomous-Commons-Dedication-\d+\.\d+\s+--\s+TRIAL DRAFT\b)")
 LIMITATION = "配信・受信側の表示・人間の読了・提出可能性は、この照合では証明しません。"
 
 
@@ -303,6 +304,12 @@ def self_test() -> int:
         ("renamed old frozen file", mixed([part(), part(b"ACD-9.8 -- FROZEN TEXT.\n\n" + body, disposition='attachment; filename="old.txt"')]), False),
         ("renamed old UTF16 body", mixed([part(), part(body.replace(b"9.9", b"9.8").decode().encode("utf-16"), disposition='attachment; filename="old.txt"', charset="utf-16")]), False),
         ("renamed draft file", mixed([part(), part(b"ACD-9.8 -- DRAFT.\n\n" + body, disposition='attachment; filename="draft.txt"')]), False),
+        ("renamed long-id trial", mixed([part(), part(
+            b"Autonomous-Commons-Dedication-1.8 -- TRIAL DRAFT. NOT IN FORCE.\nNOT SUBMITTED. NOT APPLIED.\n",
+            disposition='attachment; filename="other.txt"')]), False),
+        ("trial mentioned in notes", mixed([part(), part(
+            b"Changes to Autonomous-Commons-Dedication-1.8 -- TRIAL DRAFT.",
+            disposition='attachment; filename="changes.txt"')]), True),
         ("other version", mixed([part(body.replace(b"9.9", b"9.8"))]), False),
         ("misleading filename", mixed([part(disposition='attachment; filename="ACD-9.8.txt"')]), False),
         ("misleading draft filename", mixed([part(disposition='attachment; filename="ACD-9.9-DRAFT.txt"')]), False),
