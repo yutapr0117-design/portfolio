@@ -51,8 +51,14 @@
 | 42 | 5.5(b) | "(b) terms or measures, other than as to any copy of the Work, that the Dedicator applies to that material or to a service through which the Dedicator runs the Work for others, or a term or measure limiting only who may obtain a copy from the service, when, or at what rate."。**効果が変わる（受け手に広い・献呈者は入会・時期・速さの限りを保つ）** | +7 | 議題 212（4 版目・5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2040・組 R18-E15 を直した字）。組み・反例 3 回: Claude |
 | 43 | 10.5(b) | "(b) a re-encoding or excerpt identified as such and leaving the words unchanged;"。**効果が変わる（受け手に広い）** | +2 | 議題 212（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-2000・組 E143、同じ所を zip ACD-1.8-2144・組 T-S1）。組み・反例: Claude |
 | 44 | 4.3 | "even ones incompatible with this Dedication"（1.7 の "incompatible with this Dedication" へ戻す・206 の短縮で指す先が消えた）。効果同じ | +3 | 議題 216（5/0/0・発議 本文・見つけた人 採掘） | 字の組み: Claude |
+| 45 | 2.6 | "omitting authors' or performers' names"。効果同じ（1.5・7.2(c) の "author or performer" に揃える） | +2 | 議題 217（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-TEXT29-2070・組 R023）と clause18-1228.md の採決の順 #17。組み・反例: Claude |
+| 46 | 4.1 末文 | "terminates, narrows or is suspended"。**効果が変わる（受け手に広い）** | +2 | 議題 217（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-TEXT29-2070・組 R029、同じ所を zip ACD-1.8-BODY18-2000・組 0002）。組み・反例: Claude |
+| 47 | 10.5(c) | "neither of which any earlier version of this text published by the Steward"。**効果が変わる（Steward の番号の自由を狭める）** | +5 | 議題 217（5/0/0） | clause18-1228.md の採決の順 #27（反例で "earlier text" を "earlier version of this text" に直した）。組み・反例: Claude |
+| 48 | 5.5 頭 | "Sections 2.5(d), 4.3, 5.1, and 5.2 do not reach:"。**効果が変わる（受け手に狭い）** | +1 | 議題 217（5/0/0） | clause18-1228.md の採決の順 #16。組み・反例: Claude |
+| 49 | 5.6 末文 | "to forbid circumventing a measure it applies to that material, to the extent done to exercise,"。効果同じ | −7 | 議題 217（5/0/0） | 材料の作成: OpenAI Codex (ChatGPT) · AI-generated（zip ACD-1.8-TEXT29-2070・組 R045 の別形、同じ所を zip ACD-1.8-BODY18-2000・組 1201）。組み・反例: Claude |
+| 50 | 10.4 | 示す約束に "or that Section 1.11 or a narrower notice excludes"。**効果が変わる（献呈者に重い）** | +4 | 議題 217（5/0/0） | clause18-1228.md の採決の順 #11。組み・反例: Claude |
 
-**いまの語数**: 5,148。
+**いまの語数**: 5,155。
 
 ### 変更ごとの損と条件（合議の条件を同じ所に書く）
 
@@ -127,6 +133,9 @@
 **41〜44（議題 212・216）**: 5.6 —— 前の字は "that copy"（献呈者の別の素材の中の写し）だけを縛り、よそで得た写しを縛る規約は 5.5(b) の除外に残った（OSD 9 の側の穴・issue #21875）。5.5(b) —— 反例の筋: (1) 統合の条件で 5.5(b) の側を当て、"other than as to a copy of the Work that the service provides" が役務の写しだけを名指しで戻すので、それ以外の写しは除外に残る読みが弱く残ると分かった（2 版目で "any copy of the Work" に）。R18-E15 の "independently of the service" は「役務とつながる使い方なら縛れる」と読む種なので退けた。(2) 2 版目には統合の条件「入ることの条件（登録・会員・料金）が 5.1 に戻る」が立った —— 5.1 は access condition / registration requirement を名指しで禁じ、残す例外が rate だけだった（前の字でも同じ読みが既に立っていた）。採掘の条件「除外の句が直前の runs the Work for others に掛かる」も同時に取り、3 版目で句を terms or measures の直後へ寄せ、who / when / rate だけを限る規約を (b) の列に足した。統合の向き "except a term on access to the service itself" は「入る条件として再配布しない約束」まで含みうるので採らない。(3) 3 版目の反例の 2 穴: "term" だけで measure を含まずペイウォールが 5.2 の回避許可を受ける（→ "term or measure"）、入会の資格を写しの使い方で決める形（「再配布した者は退会」）が "only who" に入る（→ 5.6 の "or condition obtaining a copy on"）。"or measure" を戻す句に入れた結果、ログインの門・速度の絞りは 5.5 の頭により 5.2 の外になり、5.2 の回避の授権（献呈者が提供した写しに付けた手段）とは対象が分かれる（統合の条件・照合は 215 の後の字で）。200 の束 7 で 5.5(b) を替えないと決めたのは速度の例外の字で、212 が足すのは「どの写しに掛かるか」の限り —— 200 の決定を覆さない（採掘）。"who may obtain" は OSD 5 を招かない: 5.5(b) は献呈者の役務の規約の場面で、Work の許諾（2.2・4.2）は誰にでも在る（採掘）。前例: 0/56（GPL 系 5 本は縛る相手が違う・採掘）。10.5(b) —— 抜粋を標準の本文の写しに含め、全文を載せない記事・教材が標準の本文の改変版と読まれない。4.3 —— 206 の短縮が消した指す先を戻す（214・215・216 はどれも 206 の短縮の見落とし）。
 逆側: (1) 212 の +18 は 206 の短縮の 15% を返す（5.5・5.6 は審査者が OSD 9 との関係で引く条なので、閉じる価値が上回る・統合）。(2) 5.6 の "or condition obtaining a copy on" は役務の入会で「Work の写しでしないこと」を約束させる道も閉じ、献呈者の役務の契約の自由は 1.7 より狭い（ドシエ）。(3) "who" で国籍・分野の入会差別は配布者の選択として残る —— 役務が唯一の入手先なら実際上の差別と批判されうる（推測・開示 39 項）。(4) "at what rate" は速度とも料金とも読めるが、どちらも救う側。(5) 216 の "incompatible with this Dedication" は字にすると目立ち、copyleft との両立の問いを持ち出されうる —— 答えは 4.3 の次の文が持つ（開示の想定問答に 1 行・採掘・ドシエ）。
 
+**45〜50（議題 217）**: 2 つの Codex の zip（TEXT29-2070・BODY18-2000）が独立に指した所と、前の本文の採決の順（clause18-1228.md）の残り。4.1 —— 7.3 だけが "suspended" を名指すので、反対解釈で 4.1 は停止（訴えたら止まる等）を許すと読めた。4.1 の主語の範囲は "for any reason" のまま（7.3 の「手続きで」と列が揃っても 4.1 は手続きに限らない・採掘）。10.5(c) —— 番号と識別子の「組」が未使用ならよいと読めた。"earlier text" のままだと Steward が無関係の文書を「2.0」で出していれば番号だけで塞がる。5.5 頭 —— 5.6 第 3 文の限りは Section 2 だけで 4.3 に掛からず、Result や献呈者の翻案を collection/adaptation containing it と読み 9.1 で押す道が（弱く）在った。失う読みは 5.5(a) の Result・献呈者の翻案に 4.3 の再配布の許しが届く読みだけで、Work の部分の再配布は 5.6 第 2 文で残る（採掘）。5.5(b) のサービスの条件を 4.3 で縛れない側に倒れる（意図どおり・機械層）。known-limits 32（LH-149）を献呈者側へ寄せる。10.4 —— 寄与者が提出時に付けた狭い通知（「この file は MIT のみ」）は 10.4 の不適用の陳述ではない（10.2 で別物）ので、示す約束が無かった。動詞が 10.2 の "A narrower notice excludes only material it identifies" と揃う。献呈者自身の狭い通知は 10.2 により素材を既に識別しており、その通知が Work に伴う限り 10.4 の示す約束をそのまま満たす —— 手間が増えるのは狭い通知を Work から離れた所にだけ置いた場合だけ（採掘）。"a narrower notice of another person"（+3）は負担が軽いが、受け手は一覧だけで外れた素材を知れなくなるので採らない（ドシエ）。
+逆側: (1) 計 +7。(2) 48（受け手に狭い）と 50（献呈者に重い）が 1.8 に足される —— 差の冊 B の「受け手に狭くなった所」の件数を道具で数え直して入口の数と揃える（統合）。(3) 4.1 の停止は想定問答で「停止は 7.3 の場面だけ」と答える（ドシエ）。(4) 10.5(c) の "published by the Steward" は Steward が出していない旧い非公式の版の番号を塞がない（ドシエ）。(5) 50 は vendor/ を GPL に置くだけの献呈者にも一覧の義務が及び、書き漏らしやすい（ドシエ）。機械: 468u の §5.5 の目印を 1.8 の表で付け替える（機械層・次の commit）。
+
 ### 1.8 を LICENSES へ移す日に当て直す所（ドシエが一覧を持つ）
 - 1: known-limits §2 の 26・28 と §3 の 28、CHANGES-ACD-1.7.txt の 1.7-22・1.7-48、CHANGES-ACD-1.7-FROM-1.0.txt 219 行の括弧、LH-142・LH-143 の行。
 - 2: LH-27（"when it is transferred or licensed" を逐語で引き、7.2(b) との対応を閉じた理由にする —— 対応は transferred で残る）、LH-8、UNIQUE-READING の T255・T339、ACD-1.7-UNIQUE-READING.md の §7.2（trim 169）、1.7 の開示 37 項の第 2 点（ORDER17-0045・担保の時点）を「1.8 で閉じる」へ。
@@ -159,3 +168,4 @@
 - 38: 開示の 41 項に「自動の系では運用者がその場所で表示を見ていなければ Contribution にならない」、B2 の事実（このリポジトリの PR は全部 AI が送る）、依存の更新のボットの 1 行（ドシエ）。
 - 39・40: 206 の行に「214・215・216 で直した」の 1 文（採掘の条件）。
 - 41〜44: 開示 39 項の書き直し（PR 21982 の差の冊の A・ドシエ）、issue #21875 を閉じる時の指し先、OSD 5 の 1 文、4.3 の想定問答の 1 行、206 の行に「214・215・216 で直した」の 1 文。
+- 45〜50: 開示 32 項（LH-149）を献呈者側へ・43 項に「献呈者自身の狭い通知で外した素材も一覧に入る」・想定問答の停止の 1 行（ドシエ）、差の冊 B の件数の数え直し（統合）。
