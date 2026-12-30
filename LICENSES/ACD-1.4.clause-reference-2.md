@@ -162,6 +162,14 @@ This is why the answer cannot be reduced to “keep every logo” or “remove e
 | **16.5** | §16.4 でいう "the Steward" を定義する。この本文をその名前と識別子の下で最初に公表した者を指し、役割が譲渡されたあとは、その時点で役割を持つ者から最後に割り当てられた者を指す（T45 で累積の *"and any"* を改めた。§15.5 により共同の Steward も置ける）。適用範囲は [*"In Section 16.4"*](ACD-1.4.txt#L691-L694) に限られる。1.1 で新設した（1.0 の §16.5 は翻訳の但し書きで、いまは §16.4 の中にある）。1.2 で、2 つ目の代名詞を *"that role"* に改めた（E27） | §16.4 の例外（E14 を閉じたときに置いた）が誰を指すかを、本文の中で決めるための条。E27: 同じ 1 文の中で代名詞が 2 回出て、指す先がそれぞれ違っていた。**注意**: 1.0 を対象にした文書が翻訳の規則を「§16.5」として引いている箇所は、1.4 では別の条を指してしまう。**承認済みの先例**: [CPL-1.0 §7](https://opensource.org/license/CPL-1.0) は初期の Agreement Steward として IBM を、[EPL-1.0 §7](https://www.eclipse.org/org/documents/epl-1.0/) は Eclipse Foundation を名指し、それぞれが *"a suitable separate entity"* へ役割を譲れると定める。Fontana 氏 2010-09-06 が引用した IBM の文は CPL のもので、EPL の譲渡者は同じ名ではない（`review-readings-2.md` §1.226。別の AI（PR 5806 の作者）が 2026-11-30 に公式の CPL / EPL §7 を開いたと書く。我々の写しは Fontana 氏の通の CPL の引用のみで、EPL の本文は読んでいない —— rounds の 2016-01 の通は <<some organization>> の雛形）。役割を譲れる点は §16.5 に近い。ただし ACD は初回公表者で最初の役を決め、譲渡後はその時点の保有者から最後に役を譲られた person or entity とし、両先例の suitable separate entity という譲受人の限定は書いていない。この差も比較する必要があり、名称保護の広さだけが先例との相違ではない。**逆側**: 先例の Steward は大きな組織で、ACD は個人（B12）。**有利な材料**: Tiemann 氏は *"I would agree that "GPLv2 or later" is outside our scope, because we cannot predict whether future versions of the GPL will be OSD-compliant or not."* と書いた（`license-discuss` 2007-12-15・`review-readings-5.md` §1.402）—— ACD は or later の条を持たず、新しい版は、Steward または前の Steward が公表した前の本文（草案と表示したものを除く）が付けていない版番号と識別子で出る（名は Autonomous Commons Dedication のまま） |
 | **16.6** | §16.4・§16.5 が規律するのは**文書としての本文**である。どちらも Work の条項ではなく、[*"they bind no one in respect of the Work"*](ACD-1.4.txt#L696-L698)。§10.5 が適用される。**変更**: 1.0 の「Work の受領者を拘束しない」という言い方を改めた（1.4・E48） | §10.5 と対になる条。§16.4 の制限が Work の利用条件と読まれ、「オープンソースではない」とされるのを防ぐ。E48: §16.4 は、改変した本文を名前や識別子の下で頒布する者と、翻訳を頒布する者の**誰に対しても**働く。受領者もその頒布者になりうるので、「受領者は拘束しない」は §16.4 と食い違っていた。Work の使用への条件ではない点（§10.5）は変わらない。**逆側**: 受領者を安心させる言い方としては、1.0 より抽象的になった |
 
+**Does taking over a repository transfer the licence name?** A new maintainer can apply the unchanged
+text to eligible material under [§16.3](ACD-1.4.txt#L663-L667). To publish changed terms under the
+protected name, trace the licence role from the first publisher through assignments by the holder at each
+step ([§16.5](ACD-1.4.txt#L691-L694)). Control of the project account alone proves no such assignment.
+Even the holder must check the new number and identifier against prior publications, including those by
+earlier holders and the identified-draft exception ([§16.4](ACD-1.4.txt#L669-L689)). None of that limits
+a fork of the program ([§16.6](ACD-1.4.txt#L696-L698)).
+
 ### Do the drafting faults the License Committee has named reach ACD-1.4? (English, added 2026-12-28)
 
 *Reference material; the owner answers in their own words.*
