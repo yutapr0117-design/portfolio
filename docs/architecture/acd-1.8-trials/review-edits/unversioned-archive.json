@@ -1,0 +1,15 @@
+{
+  "file": "FAQ.md",
+  "old_text": "**Application (ACD-1.4).** An old package says only \"Autonomous Commons Dedication\", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.4 §16.2 counts the identifier, a tag, or a reference by name *and version* as sufficient notice (FAQ A1). A name without a version does not by itself show that 1.4 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not accept anything to hold the permission (§2.3).",
+  "prior_17": "**Application (ACD-1.7).** An old package says only \"Autonomous Commons Dedication\", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.7 §10.1 asks for a notice that names the Dedication by name *and version*, or that bears the identifier \"ACD-1.7\" or \"LicenseRef-ACD-1.7\", and §10.2 makes such a notice, placed by a Dedicator, sufficient (FAQ A1). A name without a version does not by itself show that 1.7 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not know of or accept the Dedication to have its licences (§2.4, §4.2); so far as the law requires acceptance for a licence to arise, §4.2 makes the Dedication an irrevocable offer to everyone, which an act it permits may accept.",
+  "proposal_18": "**Application to an undated archive.** A package labelled only “Autonomous Commons Dedication” supplies no evidence of which version to record. Look for a contemporaneous notice, the accompanying text or a versioned release. The 1.8 wording in §10.1 calls for identification with a version or a specified identifier. Case folding under §10.2 supplies no missing version. Keep unresolved provenance visible in the inventory. Section 2.4 does not require a recipient to complete that investigation to receive a grant already made.",
+  "evidence": {
+    "10.1": "identifies this Dedication and states its version",
+    "10.2": "identifiers match regardless of case",
+    "2.4": "prior receipt or action"
+  },
+  "review": "新規基準 4",
+  "reason": "製品名しか残らない旧パッケージに、現在の識別子を推定で付けると適用版の証拠にならない。大小文字の許容は版の省略を補わない。",
+  "case": "版名を失った同名のアーカイブが二つある。元通知と同梱本文を追い、証拠がなければ未特定のままにする。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
