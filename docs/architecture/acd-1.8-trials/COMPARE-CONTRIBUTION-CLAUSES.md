@@ -106,6 +106,25 @@ C の献呈の道は新しいものではない。1.3 と 10.2 は今も、本�
 
 B では、直しのたびに A の語が戻った。10.4 の長さは飾りではなく、1 句ずつが割れを塞いでいる。**短くするなら、縮めるのではなく仕組みごと外すほかない**、というのが 2 回の反例から言えることである。
 
+## A の 10.4　別紙の通知だけを外すと、転送者自身の特許まで許すか
+
+甲が献呈したファイル X を、乙が甲の通知（別紙）とともに受け取る。乙は X の著作権を持たないが、ある特許を単独で所有し、1.7 の意味でその請求項を支配する。許諾がなければ X 単体の実行がその請求項を侵害すると仮定する。甲はその請求項を所有も支配もしない。乙は自分の判断で X を一字も変えず公開の Work への組込みを意図して自ら提出する。提出先は [1.11 の特許を含む事前表示](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L97-L111) を乙に見せた。守秘、別条件、留保、除外の表示、乙自身の適用通知、別途の同意の記録はない。
+
+**提出先の表示は同じ。** 次の二つは別々の仮定で、どちらも Contribution になる。[10.4 第 1 文](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L563) の *with* を転送時に読むと、次の差が出る。
+
+| 乙が提出する物 | 乙も X の献呈者になるか | X 単体を実行する人が乙から得る物 |
+| :-- | :-- | :-- |
+| X と甲の別紙 | ならない。甲の通知ごと渡しただけ | この提出からは許諾も不行使の約束も得ない |
+| X だけ | なる。受領時にはあった別紙が提出時にはない | 2.3(a)・2.4 の直接の特許許諾と 2.5(b) の不行使の約束 |
+
+1.3 により甲の献呈はどちらも残る。10.2 の通知を残すだけの規定は、寄与による適用を消さない。[2.3 末段](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L174-L179) が限るのは組合せで、単体で足りる例には効かない。[4.1・4.2](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L267-L278) は受け手に通知の複製を求めないが、献呈者としての立場を別に扱う。9.1 も献呈者としての乙を優先しない。組込みのための提出をせず単に再配布するだけなら、どちらも 10.4 は働かない。C ならこの例では授権の記録がないためどちらも乙の許諾はない。
+
+**合議用の一案（未採決）。** 受領時の通知でも足りるようにするなら、A の 10.4 第 1 文で次を置き換える。
+
+前 *"material that the person only passed on with another person's notice of this Dedication"* → 後 *"material that the person only passed on with another person's notice of this Dedication or only passed on unchanged after receiving it with such a notice"*
+
+採ると、乙は別紙を省いても献呈者にならない。反面、受け手は下段の特許許諾と約束を失い、同じ X だけを見ても乙が何を受け取ったかを確かめにくい。10.4 末段の識別の約束も、この転送例外だけでは発動しない。採らないと、提出物で判別できる代わりに、この提出で乙が自分の特許を許諾せずに済むには別紙を残すか明示的に断る必要がある。[新規基準 3・4](https://opensource.org/licenses/review-process) に照らし、例外を決める時点を提出時に限る意図かを問いたい。上の LBNL BSD の勧告はこの事例の判断ではない。
+
 ## 逆側
 
 - **C は受け手から取り上げる。** 審査者が最初に見るのは受け手の自由で、寄与の既定は受け手に広い側の仕組みである。「1.4 に在った物を 1.8 で外した」は、差の一覧で不利な向きの項になる。
