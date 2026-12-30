@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.comparison.md",
+  "old_text": "much the same permissions as ACD-1.4\n> Sections 4 and 8.",
+  "prior_17": "much the same permissions as ACD-1.7\n> Sections 2.2, 2.3 and 2.5(b).",
+  "proposal_18": "a similar practical outcome. [CC0 §4(a)](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) leaves patents untouched. Read the separate promise for the ability to sublicense (§2.4), the reach of a covenant where control is missing (§2.5(b)), and transfer safeguards (§7.5). If these line up, packaging alone makes a weak case for a new licence.",
+  "evidence": {
+    "2.4": "sublicensable, and transferable",
+    "2.5": "whether or not the Dedicator controls it",
+    "7.5": "only subject to this Dedication"
+  },
+  "review": "新規基準 7・8",
+  "reason": "一文書に収めたことだけでは新規ライセンスの必要性を示せない。二文書の組合せで同じ結果になる具体的な条件を出す。",
+  "case": "別紙に不行使だけがある場合と再許諾可能な特許ライセンスまである場合。譲渡後に同じ権利を主張できるかも照合する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
