@@ -371,16 +371,33 @@ that no approved licence reaches these rights.** (Nor is it true that none treat
 WordNet grants *"Permission to use, copy, modify and distribute this software and database"*,
 though it names no right beyond that list; a full-text scan of the 141 approved licences finds
 `sui generis` and `database right` in none —
-[`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
-that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
-§4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
-permission to claims embodied in the Work as distributed, and §3.2(a) excludes claims infringed
-only because of modification or combination with another component. A trained model is not
-automatically an excluded combination: one must identify the relevant Work, modification or
-combination, and patent claim. Those limitations may exclude a claim that ACD-1.4 §8.4 reaches,
-but the comparison must establish that result for the particular case. CAL’s conditions and
-ACD’s absence of recipient conditions remain a separate textual difference.
+[`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences matter for ACD-1.4.
+
+**Who can demand a copy of an output?** [CAL-1.0](https://opensource.org/license/CAL-1.0)
+§3.1 makes permission conditional on §4. Suppose a service operator exercises that permission
+and makes part of the Work perceptible over a network to a non-Affiliate customer. The customer
+is a Recipient (§§4, 4.4). The Work generates a settings profile for that customer. The operator
+holds it and can use it with the Work. If the profile is necessary for substantially identical
+use in an equivalent context chosen by the customer, it qualifies as User Data (§4.2).
+Generation for the customer is one way to qualify even if the customer does not own the data.
+Throughout the exercise of those permissions, §4.2.1 requires the operator to give
+that customer a free copy in a commonly used electronic form. If the same profile is optional
+for that use, §4.2.1 imposes no duty to copy it. Source and notice duties (§§4.1, 4.3) remain.
+
+[ACD-1.4 §6.4](ACD-1.4.txt#L357-L364) requires no disclosure of outputs of Computational Use.
+[Sections 10.1–10.2](ACD-1.4.txt#L471-L478) give the customer no corresponding right to
+obtain the profile from the operator. The operator avoids a duty at a cost to the customer.
+Where independent use depends on getting that data back, CAL offers the stronger safeguard.
+
+**What does the patent licence permit?** An output’s status as User Data does not settle
+patent coverage. CAL §3.1(b) covers acts with the Work under claims the Licensor can license
+now or later, to the extent embodied in the Work as distributed by the Licensor. Section 3.2(a)
+excludes claims infringed only through modification or combination with another component.
+A trained model is not automatically such a combination. [ACD-1.4 §§8.4–8.5](ACD-1.4.txt#L411-L433)
+expressly include using an output of Computational Use under claims the Dedicator owns or
+controls, only where the infringing feature results at least in part from the Work’s content.
+Section 8.1 alone governs an added feature of the Work. A difference in coverage still requires
+identifying the act, the claim and how the feature arose.
 
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most
@@ -391,9 +408,10 @@ Source **and Products**"*, and §1.4 defines a Product as *"any device, componen
 physical object, whether in finished or intermediate form, arising from the use, application
 or **processing** of Covered Source"*. **A reviewer can fairly read a model trained on Covered
 Source as such a Product**, and nothing in the text excludes that reading. **So "no approved
-licence grants patents that reach a trained model" should not be asserted. What can be
-asserted is narrower**: no approved licence *names* models, parameters or outputs (census,
-[`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). The remaining differences are the same kind
+licence grants patents that reach a trained model" should not be asserted.** The
+[census](ACD-1.0.gap-census.md#L265-L285) found no grant explicitly naming trained models,
+parameters or weights. It records several mentions of output, including CAL’s definition of
+User Data. The remaining differences are of the same kind
 as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 permits it
 *"provided that You ensure that the recipient of the Product has access to any Notices
 applicable to the Product"* — a notice obligation that would travel with a model — whereas
