@@ -338,9 +338,10 @@ this one should be listed.
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
-   Three points, not the whole log. If the log is empty, say the thread drew no response —
-   that is also a fact about the licence, and stating it is better than implying a debate
-   that did not happen.
+   Select up to three substantive points. If the log is empty, check the list, posted version,
+   archive coverage and last retrieval date. Identify any gap in coverage. Limit a negative finding
+   to replies visible in the checked archive by that date and note the moderation history in step 5.
+   Silence on ACD-1.0 cannot establish support for ACD-1.4.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
 9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
