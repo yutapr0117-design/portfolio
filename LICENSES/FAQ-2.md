@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -93,6 +93,55 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 **Application (ACD-1.4).** A project invites three contributors to a private repository that offers the Work with an ACD notice. Is a patch excluded just because the public cannot see the repository? The definition includes a recipient that offers the Work to those invited to contribute. A patch sent for inclusion can qualify there. A private note offered solely for discussion is expressly excluded even if sent to the same repository. [§1.9](ACD-1.4.txt#L121-L128)
 
 **適用例（ACD-1.4）**　提出先（Dedicator またはリポジトリ）が招待した開発者に ACD の通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと印したものは定義から除かれる。
+
+#### I run a tool that is under ACD and sell what it makes. Am I licensed for what it makes? (English, added 2026-12-30・issue #24290)
+
+*Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
+
+**For copyright, yes. For the Dedicator's patents, we read ACD-1.4 as saying yes, but it does not say so in plain words, and a patent owner can argue the other side.**
+Think of a compiler and the program it builds, or a video encoder and the file it writes.
+
+**Copyright.** What the tool makes from your material is mostly not the tool author's to license. The Free Software Foundation says so of the GPL:
+[*"copyright law does not give you any say in the use of the output people make from their data using your program."*](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L19-L19)
+The exception is a tool that [*"copies part of itself into the output."*](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L20-L20)
+GCC needs a written exception for that reason. ACD-1.4 needs none: a copied part is still part of the Work (§2.1), and the Work comes with no condition to
+carry over (§10.1). A part that belongs to somebody else keeps its own terms (§2.7).
+
+**Patents.** Running the tool is using the Work, and §8.1 licenses that. Selling what it made can be a separate act:
+
+| Law | What it says about a thing made by a patented process |
+|---|---|
+| United States, 35 U.S.C. 271(g) | A person who sells [*"a product which is made by a process patented in the United States shall be liable as an infringer"*](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L28-L28). A law firm's note on *Bayer v. Housey* (2003) says that this [*"is limited to physical manufactured goods"*](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L38-L38), so plain information is outside it |
+| Japan, Patent Act, Article 2(3)(iii) | For an invention of a process that produces a thing, using, selling or importing [「その方法により生産した物」](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L34-L34) (the thing made by it) is working the invention. In that Act [「物（プログラム等を含む。以下同じ。）」](rounds/2026-12-30-program-output-gpl-faq-us-271g-jp-patent-2-snapshot.txt#L32-L32), a "thing" includes a program |
+
+A patent can also claim the thing itself, such as a file in a certain format. Then its sale needs a licence whoever made it, and with whatever tool.
+
+**Two clauses can carry the licence to what the tool made. Each turns on a word that ACD-1.4 does not define.**
+
+| Clause | The reading that covers You | The reading that does not |
+|---|---|---|
+| **§8.4** licenses selling any *"output, or other data, in each case resulting from Computational Use of the Work"* | Computational Use is [*"any automated processing of the Work"*](ACD-1.4.txt#L109-L115). A computer that runs a program reads and carries out its instructions, so it processes the program. An encoding method that the tool embodies is [*"taken so to result"*](ACD-1.4.txt#L421-L423) | When a tool runs, what is processed is the user's data, not the tool. None of the examples in §1.7 is simply running a program |
+| **§8.1** licenses selling the Work [*"or anything derived from it"*](ACD-1.4.txt#L391-L395), where what infringes is in the Work | A file that only this method could make comes from the Work that holds the method | "Derived from" means a changed version of the Work, and the file is not one. If the tool copied part of itself in, at least that part is covered |
+
+**Why we give the first reading.** §15.1 says that where words can be read in more than one way, [*"the reading that grants more to You prevails"*](ACD-1.4.txt#L604-L607).
+The promise in §8.6 follows the same two clauses, so it stands or falls with them. Whoever You sell to has the same licence in their own right (§4.6 says this of the whole Dedication).
+
+**What counts against this answer.**
+
+- ACD is offered as a text whose patent licence reaches outputs. For the oldest kind of output, what a program writes when it runs, it leaves the reader to work that out. One word, such as "running", would have settled it.
+- A physical thing is weaker still. The list in §8.4 ends in *"or other data"*, and a machined part or a printed object is not data. That leaves §8.1.
+- The later texts keep the gap. Where ACD-1.4 has §1.7, ACD-1.6 and the 1.7 draft have §1.8, and both still speak of [*"automated processing of the Work"*](ACD-1.6.txt#L94-L98).
+- We looked for no court decision on how such a clause is read, and we read the *Bayer* case only in a law firm's words.
+
+**What counts for it.** The gap is not special to ACD. The patent licence of the approved ECL-2.0 covers acts that [*"otherwise transfer the Work"*](rounds/2026-12-25-approved-licences-acquirer-patents-legal-entity-affiliates-spdx-snapshot.txt#L45-L45)
+and does not mention what the Work makes. ACD-1.4 names outputs and leaves one kind open. Nor does ACD claim that an output is a derivative of the tool. Pamela Chestek
+wrote in December 2025, of another licence, that calling a compiled work a derivative of the compiler when it is not makes
+[*"a significant interpretation problem"*](rounds/2025-12-license-discuss-trpl-functional-output-observed.txt#L324-L326). §6.4 leaves open whether any right exists in an output.
+
+**If you need certainty**, ask the Dedicator to say in writing that running the tool is a Computational Use. If you are the Dedicator, you can say so next to your notice.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。問いは GPL の FAQ に昔から在る項と、Chestek 氏が 2025-12 に別のライセンスのコンパイラの出力について書いた文から立てた。
+正誤表に行は無い（番号を付けるか、1.8 の Computational Use か Result の定義に「走らせること」を足すかは 5 人の判断）。Chestek 氏の文は ACD についてのものではない。
 
 ### A24. 「無保証・免責」は、消費者保護法のある国でも本当に効くのか
 
