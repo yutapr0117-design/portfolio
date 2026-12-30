@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "What ACD-1.4 removes is the legal force: no permission *\"terminates under it, for any reason\"* (§10.4); the Dedicator may not *\"assert rights in respect of any technological measure\"* or invoke circumvention law against You (§5.2(a)); circumvention of a measure *\"applied at any time\"* is authorised (§5.2, closing paragraph); and removing the code is a modification §4.2 permits.",
+  "prior_17": "What ACD-1.7 removes is the legal force: no permission *\"terminates or narrows, under this Dedication, for any reason\"* (Section 4.1); *\"no further term or restriction\"* narrows what the Dedication gives *\"for any copy of the Work made available\"* (Section 7.1); the Dedicator may not *\"assert rights concerning any technological measure\"* restricting access to or use of such a copy, or invoke circumvention law against You (Section 5.2); circumvention of a measure *\"applied or attached, at any time, by or on behalf of the Dedicator\"* to such a copy is authorised *\"for the purpose of any use this Dedication permits or purports to permit\"* (Section 5.2); and removing the code is a modification Section 2.2 permits.",
+  "proposal_18": "Under §§4.1 and 7.1 a timer cannot by itself revoke the permission. Section 2.2 permits modifying the code. Section 5.2 adds a covenant against assertion and an authorisation to circumvent qualifying measures applied by or for the Dedicator to an available copy for a covered purpose. Check who applied the measure. None of this supplies a missing server, a key or a right against an unrelated provider (§§6.1 and 8.1).",
+  "evidence": {
+    "5.2": "by or on behalf of the Dedicator",
+    "8.1": "keep available the Work",
+    "7.1": "narrows what this Dedication gives"
+  },
+  "review": "新規基準 6",
+  "reason": "旧案が法的な効力を全て除くと表現する箇所は、依存サーバーも復旧できるという誤解を招く。第三者が付けた対策と献呈者の授権も分けたい。",
+  "case": "試用期限をローカルで検査する実行形式と、外部から演算結果を受け取る実行形式を比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
