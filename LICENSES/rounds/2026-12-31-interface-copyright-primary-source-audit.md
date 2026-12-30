@@ -35,3 +35,4 @@ The source map supports only these limited statements:
 - A later version of ACD must be checked separately; this audit is anchored to the ACD-1.4 analysis and does not change the applied version, submission target, frozen text, or gate result.
 
 作成者 OpenAI Codex (ChatGPT) · AI-generated
+Commit provenance: 作成: OpenAI Codex (ChatGPT) · AI-generated
