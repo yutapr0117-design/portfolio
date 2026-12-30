@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **518** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **519** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -159,6 +159,7 @@ Filename links open the referenced document; the section, question and register 
 | Question | Where |
 |---|---|
 | How do I apply it? | §16.1 — its notice says to write `LicenseRef-ACD-1.4` while ACD-1.4 is not on the SPDX License List (the ACD-1.0 notice did not: [`errata.md`](ACD-1.0.errata.md) E1) |
+| Does OSI approval automatically let my employer use ACD? | **No.** OSI approval of a named version and an employer's internal allow-list are separate decisions. Google says an unlisted licence needs approval for each usage; GitLab requires legal approval for an unlisted or Lead-rated licence before installation; Blue Oak's example policy is narrower and says Bronze-or-better internal use needs no Legal approval. These are examples, not universal rules. For use, a patch contribution, or your own release, check the applicable policy and record the decision. [ADOPTING.md](ADOPTING.md#organizational-approval-is-separate-from-osi-approval) · [rounds/2026-12-31-adoption-policy-sources.md](rounds/2026-12-31-adoption-policy-sources.md) |
 | How do I write it in an SBOM while unregistered? | [`FAQ.md`](FAQ.md) A10, A16 — `LicenseRef-ACD-1.4` for a component released under ACD-1.4, with the matching text; `LicenseRef-ACD-1.0` only for one that carries 1.0. A scanner that detects the family name alone has not established the version |
 | Will a licence scanner recognise it? | **Not as a whole, today.** We know of no scanner that holds a full-text rule for ACD, so a tool reports an unknown licence or pieces of other licences. ACD-1.4 itself has not been scanned. [`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q34, with what GitHub and ScanCode returned |
 | Can I relicense derivatives under anything? | Yes (§4.5), except that a Dedicator may not use it to impose on its own material what §5 forbids. [`faq.md`](FAQ.md) A23 — and what that does *not* change upstream: recipients keep the original Dedicator's grant (§4.6), so identify which part came from upstream before saying what the fork's terms govern |
