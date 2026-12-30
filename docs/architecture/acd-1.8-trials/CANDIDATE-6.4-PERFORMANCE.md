@@ -62,3 +62,25 @@ D は 55 条のまま −3 語で、重複の数は同じ。先行詞の無い�
 2. 1.4 の §11.4 を正誤表の行に立てるか（番号はその日の正誤表で確かめる。2027-01-03 の門は議題 204 で解いた）。
 
 採った日に当て直す所: `CHANGES-FROM-1.7.md` の表の行（向き: 受け手に同じか広い）、1.7 の開示 48 項の写し。
+
+## 追加の検討案　実演者の代理権を別に持つ場合まで同意の権限を否定するか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §6.4 を対象とする未採決案。that law の参照先を直す方法に加え、同意の代理権をどの行為から得たかを明示する方法を比べたい。
+
+**置換前**
+
+> For another person's personal data, likeness, voice, or performance in the Work, the Dedicator cannot grant any permission required by that law merely by being the Dedicator.
+
+**置換案**（空白区切りで 27 語から 28 語、差は +1 語）
+
+> Applying this Dedication alone gives no authority to consent on another person's behalf to the use of that person's personal data, likeness, voice, or performance in the Work.
+
+制作会社が実演の録音の権利だけを取得した場合と、別途本人から同意の代理権も授かった場合を区別する。
+
+後者の代理権も献呈だけからは発生しない。会社が保有する録音の権利は §1.6 と §2.2 により別に判定する。
+
+**採用した場合の不利益**　代理による同意に焦点を絞るため、同意以外の許可や本人の同意を要しない利用の説明が弱くなる可能性がある。
+
+§6.4 第一文の不許諾は維持し、別の委任の存在・有効性や法令上の例外はこの文で決定しない。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
