@@ -90,7 +90,7 @@ the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a thresh
 builder, or a court with expert help, decide that a feature results from particular training
 content? Consider a feature present in the base checkpoint before fine-tuning on the Work. Which comparison would distinguish its prior existence from a change attributable to the Work? State which checkpoints or run records were actually available. If the causal question remains unresolved, does the second half (*"teaches or embodies"*) do the work on its own?
 
-For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
+For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately. Keep weights and input fixed. A raw prediction of −1 appears as 0 when a serving wrapper clips negative predictions. With clipping disabled, does the alleged feature persist? Locate the effect before asking whether the Work teaches it. This comparison alone establishes neither infringement nor the legal reach of [§8.4](ACD-1.4.txt#L411-L425).
 
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
