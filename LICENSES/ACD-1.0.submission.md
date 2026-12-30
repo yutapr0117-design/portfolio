@@ -478,7 +478,7 @@ for every use. §4 is first to be reformed as little as necessary (§15.2). If t
   permission, consent and covenant its own footing. Read widely, as §15.1 asks, §§6.1 and 7.2 may cover much
   copying and distribution. We do not rely on that: the heading of §7 speaks of database rights only.
 - *It depends on why §4 fell.* A reason found only in §4 does not touch the others. A reason in words that §8.1 shares with
-  §4.1 (for example *"irrevocable, perpetual"*) reaches the patent licences too. A reason that goes to what this
+  §4.1 (for example *"irrevocable, perpetual"*) requires a separate test for the patent licences. A rule confined to copyright grants may stop there. A rule covering both types of grant could defeat both despite §2.4. Test the independent promise in §8.6 separately. A reason that goes to what this
   instrument is, for example that a notice addressed to everyone cannot grant a licence, reaches every
   permission above, and might reach the promises.
 
