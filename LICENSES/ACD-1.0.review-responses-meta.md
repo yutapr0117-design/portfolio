@@ -717,8 +717,10 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 
 ### Q34. ライセンススキャナが検出できるテキストなのか（SPDX matching guidelines）
 
-> **English (ACD-1.4):** Not as a whole, today. We know of no scanner that holds a full-text rule for ACD, so a tool
-> will report an unknown licence, or pieces of other licences.
+> **English (ACD-1.4).** Detection of the submission text remains untested. We know of no full-text rule for this version.
+> To test it, record the scanner and rule-set versions and the exact input digest. Scan the frozen file and the proposed
+> plain-text attachment separately. Use the root notice as a separate control. Report full matches, fragments and
+> unmatched text for each input. A fragment matching another licence cannot establish the terms of the whole file.
 >
 > - **GitHub** returns `NOASSERTION` for this repository's `LICENSE` (API, 2026-12-25). That file is the notice that applies ACD-1.6, not a licence text.
 > - **ScanCode 32.5.0** was run on ACD-1.0 to a draft of 1.2 on 2026-10-17. It put together fragments: *public domain*,
