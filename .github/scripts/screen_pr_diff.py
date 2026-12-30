@@ -150,7 +150,11 @@ def content(blocks, root: Path, corpus_cache: dict, path: str = "") -> list[str]
             flags.append(f"Q+?  {q[:90]}")
     for s in gone:
         kept = any(norm(s)[:25] in norm(x) for x in new)
-        if ADVERSE.search(s) and not kept:
+        # A matching prefix can survive the deletion of a final qualification.
+        markers = set(ADVERSE.findall(s))
+        if markers and not any(
+            norm(s)[:25] in norm(x) and markers <= set(ADVERSE.findall(x)) for x in new
+        ):
             flags.append(f"ADV- {s[:110]}")
         if ROLE.search(s) and not kept:
             flags.append(f"ROLE- {s[:110]}")
@@ -278,6 +282,8 @@ def self_test() -> int:
             ("逐語が消える", diff(f"A says {q}.", "A says that."), ["Q-"], []),
             ("写しに無い逐語を足す", diff("A says that.", 'A says *"something never said"*.'), ["Q+?"], []),
             ("不利な文が消える", diff("前の文。ただし反例が在る。", "前の文。"), ["ADV-"], []),
+            ("末尾の留保", diff("この版の特許請求項を対象にした比較表の例を一件調べたが原典とは未照合。", "この版の特許請求項を対象にした比較表の例を一件調べた。"), ["ADV-"], []),
+            ("空白だけ", diff("ただし 原典は未照合。", "ただし  原典は未照合。"), [], ["ADV-"]),
             ("役の語が消える", diff("委員長の発言である。次。", "次。"), ["ROLE-"], []),
             ("数が消える", diff("141 本のうち 0 本", "多くのうち 0 本"), ["NUM-"], []),
             ("太字の結論が消える", diff("前の文。**両方が我々に当たる。** 次。", "前の文。次。"), ["BOLD-"], []),
