@@ -582,12 +582,13 @@ def guard(path: Path) -> int:
     """468u の目印 (効果を運ぶ句) が該当条に在るか、468r の「いまの状態」の語が条に無いかを、草案や試作ファイルに
     当てて出す。一覧は Check と同じ 1 か所 (_lib_draft_markers.py) から読む (468r は 2026-11-12 に足した)。"""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from _lib_draft_markers import EFFECT_MARKERS_468U, gap_losses, state_hits
+    from _lib_draft_markers import gap_losses, markers_for, state_hits
     from _lib_draft_counts import with_changes
     _txt = with_changes(path)  # 外へ出した変更の一覧も冒頭として読む (2026-11-20・案 A の準備)
     cl = measured_clauses(_txt, str(path))
-    lack = [(s, mk) for s, mk in EFFECT_MARKERS_468U if mk not in cl.get(s, "")]
-    print(f"# {path.name}: 468u の目印 {len(EFFECT_MARKERS_468U)} 件のうち欠けているもの {len(lack)} 件")
+    _mks = markers_for(path.read_text(encoding="utf-8"))  # 版ごとの置き換え (2026-12-28)
+    lack = [(s, mk) for s, mk in _mks if mk not in cl.get(s, "")]
+    print(f"# {path.name}: 468u の目印 {len(_mks)} 件のうち欠けているもの {len(lack)} 件")
     for s, mk in lack:
         print(f"#   ⚠ §{s}: {mk!r}")
     hits, miss = state_hits(cl)
@@ -639,7 +640,19 @@ def guard(path: Path) -> int:
         print(f"#   ⚠ 468g: {deon}")
     if badsec:
         print(f"#   ⚠ 節番号: {secs}")
-    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec else 0
+    # 識別子の形と版の揃い (2026-12-28・機械層 d39bc1・議題 196): 1 行目の「X-N.M -- 」・`Short identifier:`・本文の
+    #   LicenseRef-X-N.M と "X-N.M" (X は ACD か Autonomous-Commons-Dedication) が 1 つの形と版に揃う。形を替える採用で
+    #   一部だけ替え残すと、利用者が付ける tag と本文が名乗る識別子が食い違う (版を名指さない 10.5 の "ACD-" は数えない)
+    _id = r"(ACD|Autonomous-Commons-Dedication)-(\d+\.\d+)"
+    _head = re.match(_id + r" -- ", _txt)
+    _sid = re.findall(r"^Short identifier: " + _id + r"\s*$", _txt, re.M)
+    _uses = {(mm.group(1), mm.group(2)) for mm in re.finditer(r'(?:LicenseRef-|")' + _id + r'\b', lic)}
+    _want = (_head.group(1), _head.group(2)) if _head else None
+    idbad = [x for x in [*_sid, *sorted(_uses)] if x != _want] if _want else []
+    print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
+    if idbad:
+        print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
+    return 1 if lack or hits or miss or gone or undefd or dang or wide or deon or nonascii or badsec or idbad else 0
 
 
 def uses(path: Path, terms: list[str]) -> int:

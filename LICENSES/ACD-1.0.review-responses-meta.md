@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-meta.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -221,7 +221,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > contained "Commons", and all 59 came from those two organisations. In March 2026 Simon Phipps, in a personal capacity, raised
 > that kind of concern about another proposal, whose [*"license name implies an association with"*](rounds/2026-03-license-discuss-ai-mit-phipps-name-implies-association-observed.txt#L25)
 > an institution it did not come from. Here the word has its ordinary meaning: Section 12.3 speaks of a Work
-> its Dedicator "has chosen to place in the commons". The two also differ where OSI's review of CC0 stopped: CC0
+> its Dedicator "has chosen to place in the commons". *Creative Commons* is also a registered trademark: the EU register
+> lists it (003723971) for services that include [*"creating licensing documents and descriptive data"*](rounds/2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt#L34),
+> which is the field this text is in. Searched on 2026-12-28, neither the EU nor the Japanese register had a mark joining
+> "Autonomous" and "Commons"; the US search for both words did not open. So the full name is not a registered mark in the two
+> registers we could search, and it shares one word with one that is. No lawyer has advised us on that. The two also differ where OSI's review of CC0 stopped: CC0
 > withholds patent rights, and Section 8.1 of ACD-1.4 grants a patent licence.
 >
 > **The short form is another company's claimed trademark.** ACD Systems International Inc., which makes the
@@ -427,7 +431,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 |---|---|
 | 既存の承認済みライセンス 1 本が、現在の提出対象について `ACD-1.0.submission.md` §B.0 の 4 が主張する組合せを、同じ射程・限界で満たすと示された | 現在の gap の根拠が崩れるので、既存を使い撤回するという事前方針に当たる。旧 Q1 の 3 つの説明をそれぞれ独立した gap として要求しない。§6・§7・§9 は現在の資料では独自性の根拠に数えていない |
 | dedication 形式そのものを OSI が扱わないと committee が述べた | テキストをどう直しても通らない。1.1 を作る意味も無い |
-| §4 が独立の許諾として機能しないと指摘され、反論できなかった | 多層構成の土台が崩れ、公有化否定の法域で利用者に残るのは §5 の不行使の約束だけになる |
+| §4 が独立の許諾として機能しないと指摘され、反論できなかった | 多層構成の土台が崩れ、放棄（§3.1）も waive（§3.3）も効かない法域では、利用の全般を許す明示の著作権の許諾が無くなる。1.4 で残るのは、不行使の約束（§5.1・特許は §8.6）と、使い方を限った許し（§6.1・§7.2・§8.1・§8.4）である。§4 が崩れた理由が「万人への通知では許諾を与えられない」なら、使い方を限った許しも一緒に崩れ、約束（§5・§12.2）にも及びうる（2026-12-29 訂正: 旧文は「§5 の不行使の約束だけになる」。英語は `ACD-1.0.submission.md` §E.2） |
 | 実使用 1 件では審査対象外だと述べられた | 反論すべきでない。実績を作ってから出し直す |
 
 **この表の位置付け。** これは提出者側の事前方針の記録であって、OSI の公表する却下要件の一覧ではない。

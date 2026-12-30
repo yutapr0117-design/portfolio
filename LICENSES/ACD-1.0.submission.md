@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -56,7 +56,7 @@ version or the rejected message, and promised fixes in ACD-1.1, which was itself
 **The disclosures belong with whatever is posted**, including the `license-discuss` thread that is already open: §B.0, item 1
 has the current ones, and section E records how the one on AI drafting came to be added.
 
-Anticipated objections and prepared answers (55 worked entries plus a table of 10 short answers, across five files) are in
+Anticipated objections and prepared answers (56 worked entries plus a table of 10 short answers, across five files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-clauses-2` / `-meta` / `-boilerplate` companions.
 
 A clause-by-clause reference covering **all 80 clauses of ACD-1.4** — what each one is for, and what
@@ -159,7 +159,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**3,393 words**, measured 2026-12-28 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**3,660 words**, measured 2026-12-28 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when they write their own message to `license-review` in their own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -210,7 +210,10 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Nearest approach: CERN-OHL-P-2.0's patent licence (its §6.1) reaches Products, and its §1.4 defines a Product as what arises *"from the use, application or processing of Covered Source"*, which can be read to reach a model. It does not name models, and it has conditions (`ACD-OSI-BOTTLENECKS-B10.md`, `ACD-1.0.gap-measurements.md`).
 - Nearest approved licences: in effect, the Unlicense, MIT-0 and 0BSD (and CC0, which is not approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, each of which asks for a notice (BlueOak-1.0.0 also asks the recipient to agree to its rules). Why each does not fit, CC0 included, and where the three patent licences give more than ACD-1.4, is in `ACD-1.0.comparison.md` §1.
 - Derived from: no licence was taken as a base. Measured on 2026-09-14, for the text first posted to `license-discuss`, against the 149 OSI-approved texts on the SPDX list, it shares seven 8-word runs in all, each a standard formula (`submission-reference.md`, eight-word overlap). (That 149 counts SPDX's marks in September, deprecated identifiers included; it is not the 141 and eight above.) ACD-1.4 keeps all seven. Measured on 2026-12-24 against 22 of the approved texts, among them MIT, Apache-2.0, MPL-2.0, GPL-3.0 and 0BSD, it shares one 8-word run, *even if advised of the possibility of such*. A second run on 2026-12-28 added 19 more, among them EPL-2.0, CDDL-1.0, AFL-2.1, Artistic-2.0 and OFL-1.1: every run shared with them is one of the seven, and none of the 3,163 runs that ACD-1.4 adds to 1.0 is in any of these 41 texts. The remaining approved texts have not been compared with the added words, so run the whole list on the day. Its cost: `ACD-1.0.against.md` #184. (The third of the three things Bruce Perens listed for a serious submission, 2010-04-05: `review-readings-10.md` §1.554 item 1.)
-- Who it is for: an author who wants a work to be learned from, by machines and people, keeping nothing back and with a patent licence that reaches models and outputs (the preamble and §8.4 of ACD-1.4). The one project that has applied it is this repository, until 2026-12-04 (item 1). (Asked of a submitter by Josh Berkus before a vote, 2023-01-26: `review-readings-10.md` §1.554 item 1.)
+- Who it is for: an author who wants a work to be learned from, by machines and people, who sets no condition on its use, and who is willing to license the patents they own or control as far as models and outputs (the preamble and §8.4 of ACD-1.4). The one project that has applied it is this repository, until 2026-12-04 (item 1).
+- Who benefits, and how. Josh Berkus asked a submitter before a vote (`license-review`, 2023-01-26): [*"Why is this necessary?  Who is it benefitting, and how?"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L543) The recipient does. They need not decide whether the dedication or the licence took effect (§4.4), or whether the author's own rights allow training on the work (§6.1), and they hold the Dedicator's patent licence for a model made from it (§8.4).
+- Do not write that the author keeps nothing back; the text does not say so. The preamble says *"every right it reaches -- and Section 11 names the ones it does not"*. Not given: trademarks and names (§11.1); leave to make a false claim of authorship or endorsement (§11.3); rights other people hold (§2.7, §11.4); a patent claim that someone else owns and the Dedicator could license only by breaching a duty or paying (§8.5); a claim infringed only because of a feature someone added to the Work (§8.1, §8.4); and the Dedicator's other material and services (§5.2, last paragraph).
+- Who it does not suit: an author who has licensed the work exclusively or entrusted it to a collecting society, and a patent holder who wants to keep a way to answer a patent suit (§8.2; `ADOPTING.md`). The other side: Berkus's message adds that others *"have been doing open source under other licenses that do not have this for decades"*, and that can be said of ACD; and McCoy Smith wrote on another submission (2025-05-14) that patent holders [*"would be reluctant to"*](rounds/2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt#L61) give an open-ended patent licence, which goes to use and, in Smith's words, not to the OSD (`ACD-1.0.against.md` #107).
 
 **5. History on these lists**
 
@@ -456,8 +459,29 @@ Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.
 
 - the Committee says that OSI does not review a dedication in this form, because no rewording would then help;
 - it is shown, and cannot be answered, that §4 does not work as a grant in its own right, because where a
-  surrender has no effect only the covenant in §5 would be left;
+  surrender has no effect, copying, changing and distributing the Work in general would then rest on no express
+  general licence of copyright (what would be left is set out below);
 - the Committee says that a licence nobody uses yet is outside its review. The course is then to come back with use to show.
+
+**If §4 fell in some country, what would be left there in ACD-1.4?** More than one promise, and less than an express licence
+for every use. §4 is first to be reformed as little as necessary (§15.2). If that cannot be done:
+
+- *For use in general:* the surrender where it works (§3.1); a waiver where the law does not let a Covered Right
+  be surrendered but lets it be waived (§3.3), and nothing from §3 where it allows neither; and the promise not to
+  assert (§5.1), which binds later holders of the rights as far as the law permits (§§2.8, 5.3).
+- *For particular uses:* the permissions for Computational Use (§6.1) and for extracting and re-utilising the
+  contents (§7.2), and the patent licences (§§8.1, 8.4) with their own promise (§8.6). §2.4 gives every grant,
+  permission, consent and covenant its own footing. Read widely, as §15.1 asks, §§6.1 and 7.2 may cover much
+  copying and distribution. We do not rely on that: the heading of §7 speaks of database rights only.
+- *It depends on why §4 fell.* A reason found only in §4 does not touch the others. A reason in words that §8.1 shares with
+  §4.1 (for example *"irrevocable, perpetual"*) reaches the patent licences too. A reason that goes to what this
+  instrument is, for example that a notice addressed to everyone cannot grant a licence, reaches every
+  permission above, and might reach the promises.
+
+The ground for withdrawal stays as it was. Where neither a surrender nor a waiver has effect, use in general would rest on a
+promise, and we do not claim that a promise alone answers the Open Source Definition. *(Until 2026-12-29 this section said
+that "only the covenant in §5 would be left", which left out the rest of this list. This is a reading of the text by an AI. No
+lawyer has looked at the question, and we know of no court that has.)*
 
 Those are the submitter's advance policies, not a list of OSI eligibility requirements.
 The source and procedural status of an objection matter: distinguish an individual's comment,
@@ -492,7 +516,7 @@ Explanations alone, however good, would put ACD in the same column.
 |---|---|---|
 | A shorter text | 5,879 words, 80 clauses | **Change.** Every later text is shorter: 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
 | No separate section on database rights | §7 | **Change.** Already gone from 1.5 on; the right stays in the definition of Covered Rights |
-| A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost: a Dedicator could then put a copy behind a gate |
+| A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost. A Dedicator may already charge for providing a copy or for a service, though not for permission to use the Work. With a narrower ban it could also ask for something else before giving a copy, such as registration or agreement to terms on using the Work |
 | No default that a contribution is dedicated | §2.6 | **Can change**, at a cost: each project would have to collect a statement from each contributor |
 | Less protection for the name | §16.4 | **Can change** back to the shorter form of 1.0, which reopens three recorded errata (E76, E77, E80) |
 | No patent licence for models and outputs | §8.4 | **No change.** It is the main part of the difference claimed in §B.0 item 4. Without it, as we read E.2, there would be no reason left to keep the submission |

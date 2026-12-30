@@ -292,7 +292,9 @@ def run(ctx):
         if _mv468j:
             _v468j = _mv468j.group(1)
             _tv468j = re.findall(r"^\s+Version (\d+\.\d+)\s*$", _lic468, re.M)
-            _sid468j = re.findall(r"^Short identifier: ACD-(\d+\.\d+)\s*$", _lic468, re.M)
+            # 2 つの形 (2026-12-28・議題 196 乙): 1.8 から名を略さない形。短い形しか読まないと、1.8 を LICENSES/ へ移した日に
+            #   版が合っていても「一致しない」と出る (形の揃いは measure_clause_overlap --guard が見る)
+            _sid468j = re.findall(r"^Short identifier: (?:ACD|Autonomous-Commons-Dedication)-(\d+\.\d+)\s*$", _lic468, re.M)
             if _tv468j != [_v468j]:
                 _bad468.append(f"468j: 題名行の版数が file 名の版 {_v468j} と一致しない: {_tv468j}")
             if _sid468j != [_v468j]:

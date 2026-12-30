@@ -448,6 +448,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2025-10 | `license-review` | **観測（OSN-1.0 の提出への返信から 1 通・Chestek 氏 2025-10-26・不要・循環・冗長な節）** | `2025-10-license-review-osn-chestek-unnecessary-circular-redundant-observed.txt` |
 | 2025-10 | `license-discuss` | **観測（`license-discuss` 2025-10 から 1 通・PUWL への Fontana 氏の返事・「ライセンス自体の要点が見えない。組み合わせた許諾を 1 つずつ調べることになる」・参考資料 §1 の出典）** | `2025-10-license-discuss-puwl-fontana-point-of-the-license-observed.txt` |
 | 2024-12-23 | `license-review`（観測）| **OSC License の提出の 1 通 → 観測保存** | *"there are currently no projects using the license. However, it is planned that the license will be used in mid/late January."* 計画段階の利用で承認された例である（`board-decisions.md` §2c）|
+| 2024-12 | `license-review` | **観測（license-review 2024-12 から 1 通・McCoy Smith 氏・PBZC v2.0）** | `2024-12-license-review-pbzc-smith-cc0-backstop-not-necessarily-fatal-observed.txt` |
 | 2025-01 | `license-review` | **観測（Mulan PSL v2 から Chestek 氏の 1 通・より良い慣行と承認されうるものは違う・2025-01-22）** | `2025-01-license-review-mulan-v2-chestek-better-practice-vs-acceptable-observed.txt` |
 | 2025-01 | `license-review` | **観測（Berkeley Artistic V5 の委員会の勧告と理由書 1 通・interpretation problems with its drafting）** | `2025-01-license-review-berkeley-artistic-v5-committee-rationale-drafting-observed.txt` |
 | 2025-01 | `license-review` | **観測（Accountable Resolver の委員会の勧告と理由書 1 通・poorly drafted・ambiguous term）** | `2025-01-license-review-accountable-resolver-committee-rationale-poorly-drafted-observed.txt` |
@@ -762,3 +763,5 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-28 | USPTO・EUIPO | **観測（米国と EU の商標の登録簿の、語「ACD」の 2 件・登録簿の頁をブラウザで開いて読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-28-us-eu-trademark-registers-acd-snapshot.txt` |
 | 2026-12-28 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（後の版や終了があっても既に持つ物の許しが残る条 —— 15 本に在り、14 本は公表か受け取った物に限る（版 9・終了 5）・限りの無いのは CAL-1.0 の撤回の 1 本のスクリプトの数え・15 本の行を byte のまま・議題 198 の §7.1 の前例）** | `2026-12-28-approved-licences-no-narrowing-limited-to-copies-spdx-snapshot.txt` |
 | 2026-12-28 | license-discuss・license-review・OSI のブログ | **観測（反論の地図の写しの無かった 19 の引用ほかを、OSI の公開アーカイブの通に 1 通ずつ当てた逐語の片・WebFetch の出力で、バイト単位の写しではない）** | `2026-12-28-osi-lists-cited-quotations-webfetch-snapshot.txt` |
+| 2026-12-28 | 商標の登録簿 | **観測（EU・日本・米国の商標の登録簿を、全名の語 *Autonomous Commons* で引いた結果と、EU の *Creative Commons* の登録・ブラウザで読んだ片で、バイト単位の写しではない）** | `2026-12-28-full-name-trademark-registers-eu-jp-us-snapshot.txt` |
+| 2026-12-28 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（解釈の規則を持つ 8 本は全部「起草者に不利に読む規則を外す」型・「受け手に有利な読みが勝つ」型は 0・"AS IS" の文に data を名指すのは Unicode-3.0 の 1 本で対象そのもの・許諾の外の出力や結果まで免責を広げる本は 0 のスクリプトの数え・9 本の行を byte のまま・1.8 の §9.1 と §8.1 の案の前例）** | `2026-12-28-approved-licences-construction-rule-and-warranty-scope-spdx-snapshot.txt` |

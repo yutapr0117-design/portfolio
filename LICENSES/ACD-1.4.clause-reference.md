@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・2026-11-23 に凍結・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (1.0 の逐条・凍結版の説明として残す) / LICENSES/ACD-1.4-CHANGELIST.md (1.3 からの各変更の理由) / LICENSES/ACD-1.0.errata.md (1.0 の欠陥と、どの版で閉じたか)
 ---
 
@@ -153,6 +153,46 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 | **4.5** | 条件が無いので、Work と、それを含む翻案物・集合物を**任意の条件で**頒布できる。自分の受領者に条件を課すものや、本 Dedication と両立しないものも含む。その条件の内容を制限せず、本文の再掲を求めず、自分の受領者について義務も負わせない。ただし、その人が Dedicator である素材について §5 が禁じることを課すことは許さない（[*"Section 4.5 does not permit a person to impose what Section 5 forbids on material as to which that person is a Dedicator."*](ACD-1.4.txt#L248-L255)・T121 —— §2.6 で寄与の Dedicator になった者が、受け手として §4.5 を使って自分の寄与を縛り直す道を閉じた）。第 1 文の骨格は 1.0 から変わらない | GPL 系プロジェクトへ取り込める根拠。OSD 1・9 に対応する。OSAID はコピーレフトを許すが求めはしないので、条件ゼロと矛盾しない。**逆側**: かつて相互参照を見送ったが、確定した §4.5 には T121 の末文があり、その人が Dedicator である素材について、§5 が禁じることを課すのを §4.5 は許さないと明示する（*"Section 4.5 does not permit a person to impose what Section 5 forbids on material as to which that person is a Dedicator"*）。§5 が何を禁じるかの具体的な範囲は、除外を含む §5.2(b) と §5.2 末段を併せて読む必要がある。**欠陥（errata [E97](ACD-1.0.errata-2.md)・重さ Low）**: 第 2 文 *"Nothing here limits what those terms may be"* の *here* を本文の用法どおり Dedication 全体と読むと、§16.4（改変した本文の名の制限）と、Dedicator でもある配布者には §5.2(b) と食い違い、末文とは同じ条の中でぶつかる。効果は末文と §10.1 の特別の文が決め、§10.5・§16.6 が §16 を Work の条件にしない（1.4 UNIQUE-READING の「§4.5 第 2 文 (here)」の行）。1.0 から在る文。1.5 草案の 4.3 はこの文を持たない（述べ直しで閉じた）。逆側: *here* を §4.5 だけと読めば食い違いは無く、欠陥は語が両方の読みを許すことにある |
 | **4.6** | §4.5 で足した条件は**自分が与えるもの**を規律するだけで、受領者と本 Dedication の関係を切らず、Dedicator が既に与えたものを狭めない。根拠は 3 つ。ここでの許諾を行使する者はそれ自体 You であること（§1.6・1.0 では §1.4）、covenant は Work を直接・間接に受け取った誰もが *"on the terms Section 5.3 states"* で援用できること、受諾が要らないこと（§2.3）。1.1 でこの *"on the terms Section 5.3 states"* を足した。1.4 では冒頭の 1 文と指示語 *It* を外し、[*"Section 4.5 does not cut"*](ACD-1.4.txt#L257-L263) と名指した（−7 語） | 再頒布者が「自分の条件だけが適用される」と主張して下流を締め出す経路を塞ぐ。1.1 の変更の理由: E17 で §5.3 に「依拠を認める法域に限る」限定を足したのに、§4.6 は限定なしで要約していた。効果は変わらず、遠い受領者が読む文を正確にした。1.4 の変更は、*It* が §4.5 とも「足す条件」とも読めた分岐を消すため。ここでいう covenant を §5.3 の条件で読むと、確定した同条が列挙する §2.5・§5.1・§5.2・§8.6 が対象になる。したがって §8.6 には、各受領者が You として受ける経路に加え、§5.3 が述べる法域上の限度に従って受益者として援用する経路もある。§12.2 は相手を自分で名指し（*"against You or against any person who receives the Work from You"*）、承継は §12.4 が扱う |
 
+### Everyone holds a licence directly. Why is it also sublicensable? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words.*
+
+**Because an intermediary may want to give its own licence, not because anyone needs one. The direct licence is
+the main route, and on one respectable view the word could be left out.**
+
+In October 2025 Pamela Chestek, a former chair of the License Committee, wrote of another licence that
+[*"nowadays sublicenses are generally disfavored in open"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L56) *"source licenses and the better practice is that everyone is a direct licensee"*,
+and advised its author to [*"take out the concept of sublicensing altogether"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L59).
+In 2014 Lawrence Rosen had put the question to the author of a new licence: why allow a distributor
+[*"to sublicense my work given that I've already directly granted you"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L261-L262) and everyone downstream the same rights?
+Rosen asked for [*"a better case than"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L264-L265) *"I want it."* Neither was writing about ACD. ACD-1.4 does have both,
+in §4.1, §4.2 and §8.1, so the question reaches it.
+
+| What was said | What ACD-1.4 does |
+|---|---|
+| Everyone should be a direct licensee (Chestek, 2025) | **Met.** Whoever exercises a permission *"is You in their own right"* (§4.6, §1.6), without accepting anything (§2.3), and a distributor's terms *"do not narrow what the Dedicator has already given"* |
+| A sublicensee is not bound by the licence's promises, because it has no contract with the licensor ([Chestek, 2014](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L31-L33)) | **Nothing is lost.** ACD-1.4 has no promise by a recipient to enforce (§10.1). The promises run the other way, from the Dedicator, and §5.3 lets a person who receives the Work indirectly rely on them, to the extent the law gives effect to that |
+| Sublicensing helps only a distributor who ships [*"commercial software with hidden FOSS"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L82) components (Rosen, 2014) | **Not prevented, and we do not claim it is.** §4.5 allows any terms and §10.2 allows the notice to be dropped, so a buyer may never learn that the direct licence exists. MIT-0 allows the same. Removing *sublicensable* would not change it |
+
+**What the word is for.** (1) A distributor can put the Work under one licence together with the rest of its
+product. The author of the UPL gave that reason in the same 2014 thread: a file under the MIT License goes into a GPL-2.0 program,
+and the recipient must get [*"each and every part"*](rounds/2014-09-license-review-sublicensing-privity-observed.txt#L318) under GPL-2.0. (2) If a court somewhere doubted that a notice reaches a
+person the Dedicator never dealt with, that person would still have what the distributor gave. (3) Leaving it out also draws comment:
+in January 2026 McCoy Smith wrote that they would argue the curl licence is [*"a worse version of MIT"*](rounds/2026-01-03-license-discuss-curl-license-observed.txt#L157) because it omits *"most notably "sell" and "sublicense""*.
+
+**Approved licences go both ways.** MIT-0 lists [*"sublicense"*](rounds/2026-12-05-no-condition-licences-disclaimer-0bsd-mit0-unlicense-spdx-snapshot.txt#L28), and the UPL allows its rights to be sublicensed
+[*"on either these or other terms"*](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L29). GPL-3.0 says [*"Sublicensing is not allowed; section 10"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L207) *"makes it unnecessary"*.
+In 2017 Smith described [*"two camps on this one"*](rounds/2017-03-license-review-bsd-patent-smith-apache-eclipse-model-observed.txt#L29), those who want the right stated and those who think it unnecessary, and expected a
+licence without it to work.
+
+**What this does not settle.** Reason (2) is our reading; no lawyer has checked it, and whether a non-exclusive
+licensee can grant further rights is an open question for Germany (question 1(o) in [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)). A person who gives a
+sublicence can give only what that person has, so it never adds a right the Dedicator did not hold (§2.7). *Transferable* is open to
+the same criticism. ACD-1.4 is frozen with both words, and the 1.7 draft keeps them (its Section 2.4) beside an express sentence that each person
+holds the licences directly from the Dedicator.
+
+**1.8 を開いたとき（issue #21805）**: 直接の許諾を書いた文が在るので、*sublicensable* と *transferable* を残すかを両側で比べる。読みの元は `ACD-1.0.review-readings.md` §1.208 と `ACD-1.0.review-readings-7.md` の「再許諾」の行。Chestek 氏と Smith 氏の文は向きが逆で、どちらも個人の発言であって委員会の決定ではない。
+
 ## §5. COVENANT NOT TO ASSERT
 
 不行使の約束。§3（放棄）・§4（許諾）と並ぶ 3 つ目の足場で、どれも他の失敗を条件にしない（§2.4・前文）。**Dedicator 自身の行為を縛る約束**であって利用者への制限ではない。§11.4 も、§5 の約束は Dedicator 自身の行為についての約束で、射程を定める自分の文には縛られないと明記している（*"are not limited by this sentence"*）。条は 1.0 と同じ 3 つ。ただし 1.2 で §5.1 の第 2 の約束と §5.2(d) が足され、Covered Rights の外へ届くようになった。そこで 1.4 草案は、届く範囲の外側（特許・商標・虚偽の言明・対価・Dedicator 自身の素材とサービス）を本文の語で区切った。
@@ -241,8 +281,18 @@ sui generis データベース権。著作権とは別の権利なので、明�
 
 *Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
 
-**For running, copying or selling the Work by itself, no, as we read Section 8.1, and that includes infringement by an
-equivalent. ACD-1.4 leaves one case open: a claim that is infringed only when the Work is combined with something else.**
+**For a patent claim that the Dedicator owns, or may license without breaking an agreement or paying someone (§8.5), no, as we
+read Section 8.1, when You run, copy or sell the Work by itself; that includes infringement by an equivalent. The answer is not "no" for every claim.**
+
+We know of four places where it stops. Only the first needs something besides the Work; the other three can meet someone who runs the Work exactly as published.
+
+1. *Combinations.* A claim that is infringed only when the Work is combined with something else is left open (the fourth row below).
+2. *A Dedicator who is an exclusive licensee*, and could license others only by paying the patent's owner or breaking a promise to the owner.
+   That claim is not licensed (§8.5), and the promise in §8.6 stops where the licence does. Such a Dedicator could still sue.
+3. *An application sold before the patent was granted.* The Dedicator never owns that patent, so the buyer could sue (errata E106).
+4. *A company that absorbs the Dedicator.* ACD-1.4 does not say whether the patents it held before are licensed (errata E112).
+
+*(Corrected 2026-12-29. This answer said that ACD-1.4 "leaves one case open", which the next part of this page contradicted.)*
 
 The question was put to another licence, MGB 1.0, in 2025. Its drafter wanted to hold back claims that the code
 infringes only by an equivalent. McCoy Smith, who chairs the License Committee now, wrote on 2025-02-10 that to reserve such rights against
@@ -261,7 +311,7 @@ potential claim for [*"infringement under any infringement theory"*](rounds/2025
 | The claim belongs to someone else, or the Dedicator may not license it without breaking an agreement or paying | **Not licensed**, if the Dedicator does not own it (§2.7, §8.5). You may have no way to see this from the Work | Not licensed; clause 2.5(b) adds a promise about some claims that the Dedicator may enforce. For a claim that the Dedicator owns but may not freely license, ACD-1.4 grants the licence and the draft gives only the promise in clause 2.5(b) |
 
 **What counts against this answer.** ACD-1.4 is frozen without the words "on any theory", which every later text has. A reviewer
-who holds to Chestek's sentence may say that the third and fourth rows fail it. **What counts for it.** On 2025-02-14, six days before
+who holds to Chestek's sentence may say that the third and fourth rows fail it, and places 2 to 4 above as well. **What counts for it.** On 2025-02-14, six days before
 the message quoted above, Chestek wrote that OSI will accept a grant limited to the claims that a contribution necessarily infringes,
 [*"(alone or in combination with the preexisting software)"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90).
 That accepts a limit on combinations, though not one in ACD's words. MGB's drafter had also said that the gap was
@@ -295,11 +345,12 @@ and that license-review will not approve a licence that allows a patent claim
 | A patent granted later on an application that the Dedicator had already sold | Not reached: the Dedicator never owns that patent (errata E106) | **Licensed.** ACD-1.6 and the 1.7 draft include it (clause 1.7) | **Yes, from the buyer.** The words of ACD-1.4 miss it |
 | A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed as a patent in the later texts** (clause 1.12 of the 1.7 draft), which E115 records as narrower than the Covered-Right reading that §15.1 favours for ACD-1.4 | Not on the reading meant |
 | A contributor's claim on a combination with other material that the contributor designed or expected, or that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, decided for ACD-1.6 (agenda 119), after ACD-1.4 was frozen; the words of ACD-1.4 leave it open (E95). The 1.7 draft keeps it out (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
+| A contributor's patent covers something the project already did before the patch, and the patch does not touch it | Not licensed: the contributor is a Dedicator "as to that Contribution" (§2.6), and an unrelated patch causes no infringement (§8.1) | **No recorded choice.** The later texts give the same result (clause 2.3), and one of our records wrongly said that they license it ([O31](ACD-1.0.objection-map-reasoning.md#o31), added 2026-12-29) | **Yes, from that contributor**, as before the patch. MPL-2.0 leaves the case out too; GPL-3.0 covers it |
 | A company absorbs the Dedicator and holds patents of its own | Open (errata E112) | **Kept out, on purpose**, since ACD-1.5: otherwise a merger would bind the other company's whole portfolio (clause 1.3 of the 1.7 draft) | **Yes**, on the reading the later texts chose |
 | The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Not licensed, on purpose, in ACD-1.4** (§8.5; errata E39): the Dedicator may not have that licence to give, and its contract may require it to enforce. That the promise does not reach it either is a gap the records treat as a defect (LH-67, closed in the 1.6 draft by T232), not a choice. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
 
 **What counts against this answer.** The last two rows are cases where a user of the unmodified Work can meet a claim, and we say that the result was
-chosen. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
+chosen. The row above them, on a patent that the patch does not touch, is a third, and there we have no record of a choice. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
 also in a personal capacity, that a licence should not be approved if there is a risk, [*"especially if it is intentional"*](rounds/2025-02-license-review-mgb-phipps-all-rights-necessary-risk-observed.txt#L39-L39), that some
 rights are not delivered. The later texts could also be offered as evidence of how ACD-1.4 was understood.
 

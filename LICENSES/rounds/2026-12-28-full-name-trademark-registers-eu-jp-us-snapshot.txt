@@ -1,0 +1,57 @@
+Source: https://euipo.europa.eu/eSearch/#details/trademarks/003723971
+        https://www.j-platpat.inpit.go.jp/t0100
+        https://tmsearch.uspto.gov/search/search-information
+Law: EU, Japanese and US trade mark registers, searched for the words of the full name Autonomous Commons Dedication. Not a statute
+Articles: EUIPO eSearch plus, basic search for "autonomous commons", EUIPO eSearch plus, basic search for "creative commons" (control), EUIPO eSearch plus, EU trade mark 003723971, J-PlatPat, 商標検索, 商標(検索用) = ？ＡＵＴＯＮＯＭＯＵＳ？, result list, J-PlatPat, 商標検索, 商標(検索用) = ？オートノマスコモンズ？ or ？自律コモンズ？, result list, USPTO Trademark Search, wordmark search for "autonomous commons" (6 sections below; 31 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-28 18:27:30 UTC by Claude Duet, with a browser, reading the text of each register page.
+Form: NOT A BYTE COPY. Passages were taken from the text of the page as the browser rendered it, without a model
+        in between; the cells of one table row, or a label and its value, are joined on one line here.
+        Searches for the words of the name only: marks that look or sound like it were not gone through.
+Body-SHA256: 483e29cb1c398634fe4460123694a534ef05768f71557d19faf353802f2e194b (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 11.1, 16.1, 16.4
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== EUIPO eSearch plus, basic search for "autonomous commons" =====
+"Trade marks (0)"
+"Designs (0)"
+"Owners (0)"
+"No results were found using the criteria introduced."
+===== EUIPO eSearch plus, basic search for "creative commons" (control) =====
+"Trade marks (2)"
+"003723947 - cc creative commons"
+"003723971 - Creative Commons"
+(Note) This second search is the control: the same box, used the same way, finds a two-word mark that is in the register.
+===== EUIPO eSearch plus, EU trade mark 003723971 =====
+"Name Creative Commons"
+"Filing number 003723971"
+"Type Word"
+"Nice classes 35, 41, 42"
+"Registration date 14/08/2006"
+"Expiry date 23/03/2034"
+"Trade mark status Registered"
+"Internet-based provision of non-downloadable software for authors, persons eligible for performance protection and owners of rights to digital contents with the aim of creating licensing documents and descriptive data relating to the terms and conditions for dissemination of such contents;"
+"licensing of contents in digital formats;"
+"providing Internet pages containing information on copyright and licensing models;"
+"Creative Commons Corporation"
+(Note) The three service passages are taken from a longer class 42 list. Classes 35 and 41 cover managing database contents, and teaching and publishing in the field of intellectual property rights. The figurative mark 003723947 has the same owner, classes, filing date and status; its list was not opened.
+===== J-PlatPat, 商標検索, 商標(検索用) = ？ＡＵＴＯＮＯＭＯＵＳ？, result list =====
+"検索ヒット件数 (29)"
+"登録5961842 ＡＵＴＯＮＯＭＯＵＳ ＳＥＣＵＲＩＴＹ 09 42 カランバ セキュリティ リミテッド 存続-登録-継続"
+"登録6438310 Ａｕｔｏｎｏｍｏｕｓ ＢａｃｋＯｆｆｉｃｅ 35 36 42 株式会社マネーフォワード 存続-登録-継続"
+"登録6843729 Ｄｅｃｅｎｔｒａｌｉｚｅｄ Ａｕｔｏｎｏｍｏｕｓ Ｆｉｎａｎｃｉａｌ Ｐｌａｔｆｏｒｍ 09 35 36 … 株式会社ペイクル 存続-登録-継続"
+"登録7040691 ＡＩ ａｇｅｎｔ Ｂａｓｅｄ Ａｕｔｏｎｏｍｏｕｓ Ｃｏｍｍｕｎｉｃａｔｉｏｎ 35 42 ネットイヤーグループ株式会社 存続-登録-継続"
+"商願2026-131485 ＥＲＰ Ａｕｔｏｎｏｍｏｕｓ Ｄｅｌｉｖｅｒｙ Ｏｒｃｈｅｓｔｒａｔｏｒ 09 35 42 ＰｗＣコンサルティング合同会社 係属-出願-審査待ち"
+(Note) Five of the 29 rows; columns are number, mark as indexed for search, Nice classes, owner, status. All 29 rows were read: none contains COMMON or COMMONS in any case. The question marks are the register's wildcard.
+===== J-PlatPat, 商標検索, 商標(検索用) = ？オートノマスコモンズ？ or ？自律コモンズ？, result list =====
+"検索ヒット件数 (0)"
+"検索結果は0件でした。検索条件を変更して、再度検索を行ってください。"
+(Note) The search box also held ？オートノマス？コモンズ？; whether the register reads a wildcard in the middle of a word was not tested.
+===== USPTO Trademark Search, wordmark search for "autonomous commons" =====
+"807 results for "autonomous commons""
+"COMMONS Live Registered IC 009: Downloadable software for tracking and reducing individual... 97609371 Joro Tech, Inc."
+"COMMONS Live Pending IC 042: Software as a service (SaaS) services featuring... 99769446 Robin Voice, Inc"
+"AUTONOMOUS Live Pending IC 009: Telepresence robots; Computer workstations comprising of... 90317961 Autonomous Inc."
+"You do not have permission to access this resource, page, or directory."
+(Note) This search returns marks that contain either word, so the 807 results do not answer the question. The search that asks for both words (CM:autonomous AND CM:commons) was refused twice with the last message above. The US register is therefore not settled for the full name.

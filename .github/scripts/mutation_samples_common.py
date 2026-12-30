@@ -30,6 +30,12 @@ def _current_draft():
 CURRENT_DRAFT = _current_draft()
 _m = re.match(r"ACD-(\d+)\.(\d+)-DRAFT\.txt$", CURRENT_DRAFT.name)
 CURRENT_DRAFT_VER = f"{_m.group(1)}.{_m.group(2)}" if _m else "0.0"
+# trials の草案 (2026-12-28・機械層 d39bc1): LICENSES/ の外で編集する次版 (docs/architecture/acd-N.M-trials/ACD-N.M-DRAFT.txt)。
+#   版の名を "file" に直書きすると、その版を LICENSES/ へ移した日に 479e が RED になり (作業中の版の直書き)、trials の
+#   file が無くなれば 362 が RED になる。一番新しい trials の草案を指し、無ければ作業中の草案 (移した後の同じ本文) を指す
+_trials = sorted((ROOT / "docs" / "architecture").glob("acd-*-trials/ACD-*-DRAFT.txt"),
+                 key=lambda p: tuple(int(x) for x in re.findall(r"\d+", p.name)))
+TRIALS_DRAFT = _trials[-1] if _trials else CURRENT_DRAFT
 # 草案の冒頭の変更一覧は 2026-11-20 に草案の外へ出した (CHANGES-ACD-N.M.txt・案 A)。一覧の文を find にする mutation はここを向く
 CURRENT_CHANGES = CURRENT_DRAFT.with_name("CHANGES-" + CURRENT_DRAFT.name.replace("-DRAFT.txt", ".txt"))
 # 第 1 部 (直前の確定版からの変更の箇条) の在りか (議題 93): CHANGES の案内の行が名指す冊が在ればそれ、無ければ CHANGES そのもの

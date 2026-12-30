@@ -3,7 +3,7 @@
 rotate_mutation_samples.py が受け皿の余裕を実測して選び、埋まったら次を起こす。
 **新しい mutation は mutation_samples.py の tail へ足すこと** (ここは退避先)。
 """
-from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_DRAFT_VER, CURRENT_CHANGES, CURRENT_CHANGES_LIST, PREVIOUS_VER, FROZEN_PREVIOUS, UNIQUE_READING, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK, NO_OTHER_SIDE  # noqa: F401 (entry 内で参照)
+from mutation_samples_common import ROOT, CHECK, CURRENT_DRAFT, CURRENT_DRAFT_VER, CURRENT_CHANGES, CURRENT_CHANGES_LIST, PREVIOUS_VER, FROZEN_PREVIOUS, UNIQUE_READING, APPLIED_ID, APPLIED_DATE, SUBMISSION_TARGET, NEXT_CHECK, NO_OTHER_SIDE, TRIALS_DRAFT  # noqa: F401 (entry 内で参照)
 
 MUTATIONS_ARCHIVE8 = [
 
@@ -906,9 +906,26 @@ MUTATIONS_ARCHIVE8 = [
     {
     "name": "Check 513: 1.8 の試しの草案の本文に義務語 must を入れる —— LICENSES/ の外の trials の草案は 468 系が読まないので、"
             "採用した字が「本文に shall と must は 0 回」を破っても緑で入る形 (2026-12-28・機械層 d39bc1)。--guard の 468g が拾い 513 の warning が出る",
-    "file": ROOT / "docs" / "architecture" / "acd-1.8-trials" / "ACD-1.8-DRAFT.txt",
+    "file": TRIALS_DRAFT,
     "find": "constitute no condition",
     "replace": "must constitute no condition",
+    "advisory": True,
+    "check": CHECK,
+},
+    {
+    "name": "Check 441e: SPDX tag の reader から名を略さない形 LicenseRef-Autonomous-Commons-Dedication-N.M を外す —— 議題 196 乙で"
+            "識別子を替えた日に、LICENSE の新しい tag を読めず配線が切れる形 (2026-12-28・機械層 d39bc1)。正負対照の long form が外れて 441e が鳴る",
+    "file": ROOT / ".github" / "scripts" / "_lib_applied_license.py",
+    "find": "LicenseRef-(ACD|Autonomous-Commons-Dedication)-",
+    "replace": "LicenseRef-(ACD)-",
+    "check": CHECK,
+},
+    {
+    "name": "Check 513: 1.8 の 2.3 末段から「only as Section 10.4 states」を消す —— 10.4 の道の限りが落ち、版ごとの置き換えの目印 (議題 202) が欠ける形"
+            " (2026-12-28・機械層 d39bc1)。markers_for が 1.8 に新しい字を返さないと、--guard は古い字の欠けしか言わず、この削除を見逃す",
+    "file": TRIALS_DRAFT,
+    "find": "Contribution only as\n       Section 10.4 states, the only material in paragraph (a) with which",
+    "replace": "Contribution,\n       the only material in paragraph (a) with which",
     "advisory": True,
     "check": CHECK,
 },

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses-2.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-28
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (条項別の 1 冊目・§2〜§11) / LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -361,10 +361,31 @@ of copyright** or words of the same purport **that such person knows to be false
 > what they answer for. Most other one-sided provisions run against the Dedicator: §3 gives up
 > rights, §§4 and 8 grant them, §12 gives up the enforcement of moral rights, and under §§10.1 and
 > 10.4 a recipient is asked for nothing in respect of the Work and can lose no permission under the
-> Dedication. The other thing kept on the grantor's side is §16.4, which reserves the name and the
-> identifier, on a modified text, to the Steward. Section 14.2 limits the protection: it leaves in
+> Dedication. Section 14.2 limits the protection: it leaves in
 > place the Dedicator's liability for asserting a claim, or exercising a right, in breach of the
 > covenants it lists.
+>
+> **Those two are not all that stays on the Dedicator's side.** In the text of ACD-1.4 we find four more
+> things (the limits of the patent licence, such as §8.5, are answered under §8):
+>
+> - *Names and trademarks.* §11.1 grants no right in them, and §§5.1 and 5.2(b) leave the Dedicator free to
+>   rely on them.
+> - *Agreed payments.* The same two covenants except a payment You agreed to make for a copy, or for a
+>   service that is not permission to use the Work.
+> - *The Dedicator's other material and its own service.* The last paragraph of §5.2 keeps Section 5 off the
+>   terms the Dedicator sets there, for example on a model it trained on the Work (errata E67, E68).
+> - *Answers to a false statement.* §§5.1, 5.2(d) and 12.5 leave the Dedicator's own claims open where someone
+>   says falsely that the Dedicator made or endorsed something (§11.3).
+>
+> The first three leave the Dedicator where every recipient already is. No covenant binds a recipient as such, and
+> §4.5 lets a recipient distribute the Work under any terms, so a recipient may also keep its marks, charge
+> for a copy, and set terms on its own model or service. The fourth is about truth, not about the Work. None
+> of the four takes back a permission. A reviewer may still count them.
+>
+> §16.4 is a different matter. It reserves the name and the identifier, on a modified text, to **the Steward**:
+> whoever first published the text, or the person the role was last assigned to (§16.5). A Dedicator who is
+> not the Steward gets nothing from it. It is the one term that lets a role do what nobody else
+> may, and it concerns the text as a document (§16.6).
 >
 > **Approved licences do not all have this form.** Until 2026-12-25 this answer said that every
 > approved licence carries the same disclaimers. That was wrong. Of the 141 OSI-approved licences on
@@ -378,6 +399,31 @@ of copyright** or words of the same purport **that such person knows to be false
 > made the same contrast about another licence, in their personal capacity, on 2024-04-20:
 > [*"the disclaimer only benefits copyright holders and not all who distribute"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L616).
 > They added that it was [*"not meant to raise any objection"*](rounds/1999-2024-license-review-w3c-software-license-observed-5of7.txt#L618).
+>
+> **In 2017 Piana had asked for more, and the text does not give it.** On an earlier version of the same
+> licence, Piana wrote: [*"I would like to see this point addressed by all submitters"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L44-L45).
+> Piana doubted that it bears on the OSD, and named three people who can be liable without holding copyright.
+> Under ACD-1.4:
+>
+> - *Someone who only hosts the Work* is not protected by Section 14.1, which names the Dedicator alone.
+>   Section 13.1 says that the Work is provided "AS IS" without saying by whom; we do not count on it for a host.
+> - *Someone whose changes are too small for copyright* is protected only as a Dedicator. Section 1.4 makes a
+>   person one to the extent that they hold "or may hold" rights in the material. Where it is clear that they
+>   hold none, that is open to dispute (errata E93).
+> - *Someone who builds the Work into a separate project* is in the position of the host as to the Work.
+>
+> **A disclaimer of their own is a weaker answer than it looks.** Piana wrote that such terms would rest
+> [*"on contractual or quasi-contractual grounds"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L43), on [*"much less solid terrain"*](rounds/2017-08-license-review-w3c-piana-contra-proferentem-observed.txt#L44).
+> That applies to ACD-1.4 with full force: a recipient holds the permission without accepting anything (Section
+> 2.3), so nothing in ACD-1.4 makes a recipient agree to a host's terms. Section 4.5 allows a host's notice; it
+> does not make the notice effective. A Dedicator who wants hosts and packagers covered by the licence itself
+> should choose one that names them, such as GPL-3.0 (section 16) or MPL-2.0 (section 7).
+>
+> **The gap is a choice, and the later drafts keep it.** On 2026-12-17 the AI sessions that maintain the text
+> considered naming distributors in the 1.6 draft and voted not to. A Dedicator would then be disclaiming for
+> people who are not parties to the Dedication, and two questions would open: whether the exceptions for wilful
+> misconduct and personal injury bind those people too, and what happens when a distributor has promised more.
+> GPL-3.0 and MPL-2.0 show that such wording can be approved. The 1.7 draft (Section 8.2) still names only the Dedicator.
 >
 > **Why the requirement is thought not to reach them, and how far that goes.** In the one application
 > read for this dossier (ModelGo Attribution 2.0, 2026-09-22), the requirement was about the **rights
@@ -403,10 +449,13 @@ of copyright** or words of the same purport **that such person knows to be false
 （`APPROVED-LICENCES-DISCLAIMER-PARTIES.md`・モデルの読み）では、否認の無いものが 2 本、配る者や改変者まで名指して守るものが 40 本あり、
 長い側 62 本では 39 本がそうで、**ACD は少数派の 23 本の側**である（`against.md` #353 は 1.6 の番号で同じ事実を記録している）。
 Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添える）も同じ所を突く。
+**2026-12-28 の補い（issue 21801）**: 上の英語は、同じ Piana 氏の弱い方の通（2024 年・異議ではない）だけを引いていた。2017-08-09 の通は、すべての提出者がこの点に答えることを望み、「配る者が自分の否認を足せばよい」という逃げ道を、契約の上の弱い地盤だと退けている —— 我々の答えが頼っていた所そのものである。3 つの場合（置くだけ・著作権に足りない変更・部品として組み込む）に 1 つずつ答え、足りない所を先に書いた。
+**逆側**: (1) 氏は同じ段で OSD への影響は *"arguably no impact"*（ただし *"or has it?"* と続く）と書き、承認の条件にはしていない。その W3C のライセンスの審査の結果は、この答えの根拠に使っていない。(2) 「配る者を守りたければ GPL-3.0 か MPL-2.0 を」と書くので、ACD を選ばない理由を 1 つ渡している。(3) §13.1 が誰の提供かを言わないことを、配る者に有利に読む余地は在る。我々はそれに頼らないと書いただけで、読めないとは言っていない。(4) 直すかは 1.8 の材料で、議題 128 が挙げた 2 つの割れに答える形が要る。
 **基準が当たらないと考える理由は、当てられた形にある** —— 2026-09-22 の適用
 （`review-doctrine.md` §1.123）は**許諾する権利の配分**についてのもので、ACD には条件も終了も無い。
 **この答えが示さないこと**: 免責にこの基準を当てた判断は見つかっていないだけで、当たらないと決まったのではない。承認済みの前例は OSI を縛らない。
 一人称の文は、合議 議題 30 により事実の文へ替えた。
+**2026-12-29 訂正（issue 21917）**: 旧文は、免責のほかに献呈者の側に残る物を「もう 1 つ、§16.4」とだけ書いていた。誤りは 2 つ。(1) 1.4 の字では、名前と商標（§11.1・§5.1・§5.2(b)）、合意した支払い（§5.1・§5.2(b)）、献呈者の他の素材と自分の役務（§5.2 の末の段）、虚偽の表示への請求（§5.1・§5.2(d)・§12.5）も残る。(2) §16.4 は Steward の物で、Steward でない献呈者には何も残さない。入口（`REVIEWERS.md`）の基準の表と `submission-osd.md` §3b-i の表は §5.2 の末の段を既に挙げており、この答えだけが少なく数えていた。**逆側**: 優位に見える項を自分から増やして渡すことになる。「受け手も同じことができる」は我々の読みで、この基準をこの 4 つに当てた記録は見つけていない。
 
 **Q. EU のサイバーレジリエンス法は、製造者と *open-source software steward* に脆弱性への対処を求める。ACD を当てると、そのどちらかになるのか。§13.3 はその義務を外すのか。（2026-12-27 追加・issue 21722）**
 
@@ -811,6 +860,12 @@ ACD はどちらも構造的に回避しているが、**回避しているこ�
 > finds the word. The list is also uneven: it does not say "broadcast" or name the recording of a
 > performance, although Section 1.5 names both kinds of right, and the database verbs stand in Section 7.
 > Section 4.1 covers those acts, but a reader who takes the scope from the verbs would not see it there.
+> One clause also pulls the other way on performances. Section 11.4 says of another person's performance that
+> *"any permission those laws require is not the Dedicator's to give and this Dedication does not purport to give it"*.
+> Take a producer who holds the performers' rights by assignment and dedicates the recording. We read the licence as covering those rights:
+> Section 1.5 names them, Section 11.4 opens by saying that the Dedication *"reaches Covered Rights"*, and *"those laws"* are the ones the sentence before lists, which are data protection, privacy,
+> publicity, personality, and rights *"held by a person other than the Dedicator"*. A reader could take
+> the sentence to cover the performers' rights as well, and nothing in Section 11 says expressly that it takes nothing from Section 4.
 > ACD-1.4 is frozen, so this stays. No lawyer has read this answer.
 
 **1.7 草案では**: 許諾は 2.2 の 1 つの条にまとまり、*"exercise all Covered Rights for any purpose"* の後に *"It includes the right to use, study, reverse engineer, reproduce, extract, re-utilise, adapt, …"* と続く。1.4 に無かった *broadcast* が入り、データベース権の動詞も同じ列に在る。上の「列が不揃い」のうち 2 つはこれで消え、実演の固定に当たる動詞は無いままである。
