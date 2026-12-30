@@ -26,6 +26,8 @@
 
 ### A を残す場合の 1.11　共同運用する二人のうち、一人だけに通知したら
 
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 213 の逆側 (3) が「its operator が誰か」の割れを受け入れて 1.4 と同じ所に寄せており、この案は一人に示し漏れると二人分の許諾を失わせ受け手に狭いので、草案に当てない。開示 41 項の英文の案だけを受ける。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22313）
+
 [議題 213 の変更 38](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L47) を反映した [1.11](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L97-L111) で試す。[採った理由と逆側](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L133-L135) にある「誰が運用者か」「設定時の一度で足りるか」は固定する。発端は [依存の更新を自動で送る例](../../../LICENSES/rounds/2025-12-license-discuss-contributor-clauses-smith-manifestation-observed.txt#L52-L54) だが、次の二人の例はこの比較のために作った。
 
 甲と乙は一つのボットを共同で運用する。二人ともこの送信の運用者であり、各自の権限で一緒に書いた更新用コードを公開プロジェクトに送らせる。互いの通知受領の代理人ではない。二人の別々の特許請求項が、各人が献呈する場合にそれぞれ [2.3(a)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L154-L168) の要件を満たすと仮定する。辞退・守秘・別の適用通知はなく、提出先と取り込まれるコードも同じ。提出先は送信直前に献呈と特許許諾の両方を表示する。
@@ -36,7 +38,7 @@
 | 甲だけ | 乙にも 10.4 が及ぶ | 素材が Contribution にならず、甲からも乙からもこの経路で特許許諾は来ない |
 | ボットだけ | この経路では二人とも適用しない | 同じ |
 
-[1.12](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L113-L120) は単数に複数を含めるが、一人への表示で足りるかは書かない。[1.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L48-L50) が運用者に広げるのは許しで、表示の事実ではない。[10.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L556-L568) の *Each person* は素材が Contribution になってから働く。[1.3](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L41-L46) は各人の適用を分け、1.11 末文も辞退を人ごとに扱うが、表示の欠落にも同じ扱いをするとは書かない。「甲だけが献呈した」とは即断できない。[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) は受け手の許しが広い「一人で足りる」との読みを支え得るが、乙に示さず特許まで献呈させると議題 213 の理由に逆らう。
+[1.12](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L113-L120) は単数に複数を含めるが、一人への表示で足りるかは書かない。[1.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L48-L50) が運用者に広げるのは許しで、表示の事実ではない。[10.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L568) の *Each person* は素材が Contribution になってから働く。[1.3](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L41-L46) は各人の適用を分け、1.11 末文も辞退を人ごとに扱うが、表示の欠落にも同じ扱いをするとは書かない。「甲だけが献呈した」とは即断できない。[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) は受け手の許しが広い「一人で足りる」との読みを支え得るが、乙に示さず特許まで献呈させると議題 213 の理由に逆らう。
 
 **全員に示す案（未採決）**　議題 213 後の 1.11 だけに当てる。
 
