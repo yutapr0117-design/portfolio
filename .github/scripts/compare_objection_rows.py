@@ -82,6 +82,9 @@ def compare(before: str, after: str, reasoning: str | None = None) -> list[str]:
     sections = {}
     if reasoning is not None:
         for m in re.finditer(r"(?ms)^### (O\d+)\s*\n(.*?)(?=^### |\Z)", reasoning):
+            if m.group(1) in sections:
+                out.append(f"理由の節が重複: {m.group(1)}")
+                continue
             sections[m.group(1)] = " ".join(m.group(2).split())
     for h in sorted(set(b) & set(a)):
         pairs, lost, new = _pair(b[h], a[h])
@@ -129,6 +132,11 @@ def selftest_errors() -> list[str]:
              .replace('| *"you need a lawyer"*', '| O1 | *"you need a lawyer"*').replace('| *"why another one?"*', '| O2 | *"why another one?"*'))
     after = after.replace("True; see reasoning.", "True. [Full reasoning](r.md#o1)")  # O1 は縮めた行 (リンクあり)・O2 は id だけ
     reason = "### O1\n\n**No legal review.** A long reasoning follows here.\n"
+    duplicate = "### O1\n\nDifferent assessment.\n\n" + reason
+    if not any("重複" in x for x in compare(before, after, duplicate)):
+        errs.append("後の理由で同じ番号の異なる説明が隠れた")
+    if compare(before, after, reason + "\n### O10\n\nSeparate.\n"):
+        errs.append("別の番号を重複とした")
     if compare(before, after, reason):
         errs.append(f"id の列を足した後の形と理由の file で違いを出す: {compare(before, after, reason)}")
     if not any("無改変" in x for x in compare(before, after, reason.replace("A long reasoning", "An edited reasoning"))):
