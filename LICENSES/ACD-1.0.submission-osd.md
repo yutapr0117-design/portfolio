@@ -45,7 +45,7 @@ at the time of submission, or because §1.9 excludes it from being a Contributio
 
 The following analysis tests those provisions against the [Open Source Definition](https://opensource.org/osd).
 
-- **OSD 1 (Free redistribution).** <a id="acd-osd-1-rationale"></a>[Reviewer objection](#acd-osd-1-objection). Consider a vendor selling a collection containing an ACD utility and independently licensed programs. Section 4.2 expressly permits collective works and sale, so inclusion in the collection requires no separate sale permission from the Dedicator;
+- **OSD 1 (Free redistribution).** <a id="acd-osd-1-rationale"></a>[Reviewer objection](#acd-osd-1-objection). A vendor bundles an ACD utility with programs from two other suppliers. It sells the disc at retail and gives identical discs to schools. [Section 4.2](ACD-1.4.txt#L226-L232) covers both transactions expressly through the rights to create collective works, distribute and sell. Neither transaction triggers a fee to the Dedicator under ACD.
   Section 4.1 makes the licence royalty-free and Section 4.3 attaches no condition to it. *(2026-11-27: matched to the ACD-1.4 text.)*
   **"Any party" includes the Dedicator** *(added 2026-12-27)*. The vendor above only received the utility. OSD 1 says the licence *"shall not restrict any party"*,
   and ACD-1.4 does bind one party: the Dedicator, which a contributor becomes for what they contributed (§2.6). Take a company that sends a patch to an ACD project and later
