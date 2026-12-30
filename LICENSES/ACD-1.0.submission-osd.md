@@ -110,7 +110,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   their own right, so rights attach to every recipient without further action. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
-  was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
+  was applied to. A distribution can itself qualify as a collection under §1.3 of ACD-1.4. A compiler who holds rights only in the selection or arrangement cannot grant someone else’s rights in the files (§2.7). Section 2.1 applies the Dedication to the
   Work as a whole and to every separable part of it, and Section 4.6 makes each person who
   exercises a permission You in their own right *(2026-11-27: matched to the ACD-1.4 text.)*, so the rights do not depend on the Work staying in any
   particular distribution. For example, a recipient may extract a separable parser and ship it in a different product. Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
