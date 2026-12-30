@@ -66,6 +66,19 @@ EXPRESS_COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,150}", re.I) for p i
 )]
 
 
+def obligation_candidate(t: str, patterns: list[re.Pattern]):
+    """否定主語の直後を義務の証拠にせず、同じ種類の次の候補も調べる。"""
+    negative = r"\b(?:no|neither) (?:recipient|licensee|user|distributor)s?\s+$"
+    for rx in patterns:
+        pos = 0
+        while (hit := rx.search(t, pos)) is not None:
+            if not re.search(negative, t[:hit.start()], re.I):
+                return hit
+            # 抜粋の末尾まで飛ばすと、同じ文の後半にある肯定を落とす。
+            pos = hit.start() + 1
+    return None
+
+
 def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     """全数が揃っていなければ結論を出さない。照合した bytes の本文を返し、計測でも同じものを使う。
 
@@ -169,7 +182,7 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
         boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", sources[lid])
         if boundary:
             t = " ".join(sources[lid][boundary.end():].split())
-        m = next((m for m in (rx.search(t) for rx in EXPRESS_COND) if m), None)
+        m = obligation_candidate(t, EXPRESS_COND)
         print(f"{lid}: {m.group(0) if m else '(none found)'}")
         if not m:
             missing.append(lid)
@@ -224,7 +237,7 @@ def main() -> int:
     unconditional = []
     for lid in beyond:
         t = " ".join(sources[lid].split())
-        c = next((m for m in (rx.search(t) for rx in COND) if m), None)
+        c = obligation_candidate(t, COND)
         e = next((match for match in TERM.finditer(t)
                   if not re.search(r"(?:never|not)\s+$", t[:match.start()], re.I)), None)
         print(f"## {lid}")
@@ -258,6 +271,9 @@ def source_selftest() -> int:
         ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
         ("invalid UTF-8 selected", normal + b"\xff", other, 2, None),
         ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
+        ("negated duty", b"No recipient must retain this notice.", other, 1, None),
+        ("same sentence", b"No recipient must retain it, but distributors must retain this notice.", other, 0, None),
+        ("later duty", b"No recipient must retain it. You must include this copy.", other, 0, None),
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
