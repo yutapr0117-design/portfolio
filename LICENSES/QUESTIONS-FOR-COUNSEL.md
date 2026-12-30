@@ -423,6 +423,15 @@ submission."* A Contribution is a work of authorship *"intentionally"* submitted
 an intent to contribute is not obviously an intent to surrender. Inbound-equals-outbound works
 for licences such as Apache-2.0 (§5), but a public-domain surrender may need more than a default.
 
+**Where does the notice phrase attach?** Read “in either case offering the Work”
+in §1.9 with the two destinations. A maintainer accepts a patch by direct email.
+Only the project forum displays a public ACD-1.4 notice. Did the maintainer
+also offer the Work with that notice through the forum, or must the offer be
+tied to the address that took the patch? Compare a forum operated by the
+maintainer with an unaffiliated mirror. Hold the sender's intent to include
+the patch constant. Identify whose offer satisfies the participle in each
+reading before considering the separate question of intent to surrender.
+
 A second question runs the other way. *"Unless they state otherwise"* names no addressee, so a
 contributor can opt out by telling someone who is not a Dedicator. No Dedicator then knows, and the
 undertaking in §2.6 to identify such material, which has no knowledge condition, binds a Dedicator who cannot keep it. We considered requiring the statement
