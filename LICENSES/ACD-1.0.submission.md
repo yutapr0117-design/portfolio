@@ -86,7 +86,7 @@ discussion is visibly accounted for rather than repeated.
 | Reusable by others | Yes, without editing the text — Section 16.3 states it is not specific to any project, person, organisation, jurisdiction, or field. OSI's standard also asks that the terms not *"achieve a different result for a different licensor"*. The terms are the same for all, but what they give depends on which patents the Dedicator holds and on the law on moral rights; `REVIEWERS.md` gives the answer and its limit *(added 2026-12-25, issue 21504)* |
 | Submission category | **New License.** OSI's process defines a *Legacy License* as one "in use for at least five years by more than twenty projects maintained by different unrelated entities". ACD-1.4 meets none of the three: it was drafted in 2026, and the only project that has applied it is the steward's own (until 2026-12-04). **This is the harder track and it is the correct one** (§4a) |
 | SPDX identifier | **Not registered.** `LicenseRef-ACD-1.4` is the conforming expression until it is (§16.1 of ACD-1.4 names it; errata E1 records the 1.0 history) *(2026-11-29: matched to the ACD-1.4 text.)* |
-| ScanCode identifier | **None assigned; one was requested.** On 2026-10-17 a full-text rule for ACD-1.0 was requested from ScanCode ([issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368); the request names ACD-1.1 for reference and discloses the single adopter and the AI drafting). None has been requested for ACD-1.4. On 2026-12-24 a code search of ScanCode's repositories found no mention of ACD (`FAQ.md` A11); the state of the request itself was not checked. Look again on the day of sending. OSI's process asks for the [*"unique identifier by other projects, like SPDX or ScanCode"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) if any exists, and none does *(2026-12-25, issue 21553: this row said that no entry had been requested, which had not been true since 2026-10-17.)* |
+| ScanCode identifier | **No assigned key known for ACD-1.4.** [ScanCode issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368) opened on 2026-10-17. The [2026-10-18 update](https://github.com/aboutcode-org/scancode-toolkit/issues/5368#issuecomment-6245999205) requests separate full-text rules for ACD-1.0, ACD-1.1 and ACD-1.2. The issue discloses single-project use and AI drafting. The request was open when checked on 2026-12-30. Its suggested keys are proposals, and the request does not cover ACD-1.4. On 2026-12-24 a code search of ScanCode's repositories found no mention of ACD (`FAQ.md` A11). Recheck the issue and assigned identifiers on the day of sending. OSI's process asks for the [*"unique identifier by other projects, like SPDX or ScanCode"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) if any exists. None is known here for the target *(2026-12-25, issue 21553: this row said that no entry had been requested, which had not been true since 2026-10-17.)* |
 | Proposed tags | **None proposed.** The [OSI process](https://opensource.org/licenses/review-process) asks for proposed tags when available; its License Tagging section says that the list of tags is not yet available (checked 2026-11-30). The proposed-tags item sits in the legacy-request requirements, which the New License requirements incorporate; it is separate from proliferation categories. The process states no minimum adopter count for proposing a tag. Re-check the available tags on submission day |
 
 ---
@@ -109,7 +109,7 @@ Approved or Used by Projects:   One — the submitter's own repository, from 202
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
 Steward:                        Yuta Yokoi (横井雄太)
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
-ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
+ScanCode Identifier:            None known for 1.4 (request 5368 covers 1.0, 1.1 and 1.2)
 Third-party Endorsement:        None (no Debian, FSF or Fedora review)
 Proposed Tags:                  None
 ```
@@ -184,7 +184,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 | Projects that use it | None now. `https://github.com/yutapr0117-design/portfolio` applied it from 2026-11-23 to 2026-12-04 and has applied a later version since |
 | Steward and contact | The owner (name and e-mail address as published on the repository) |
 | Review by Debian, the FSF or Fedora | None |
-| SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. A ScanCode rule request for ACD-1.0 was sent on 2026-10-17, none for 1.4; look up its state on the day of sending. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
+| SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. ScanCode [issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368) opened on 2026-10-17 and now covers ACD-1.0 through 1.2 only. Recheck its current status on the day of submission. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
 | Proposed tags | None |
 | The gap it fills (rationale) | Section 4 below |
 | The nearest approved licence, and how this differs | Section 4 below |

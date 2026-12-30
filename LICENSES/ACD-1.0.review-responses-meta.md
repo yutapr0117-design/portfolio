@@ -481,7 +481,7 @@ Committee が権限に基づいて行う対応・勧告、Board の正式決定�
 >
 > - **Projects that use it: none now.** The steward's own repository applied ACD-1.4 from 2026-11-23 to 2026-12-04 and has applied later versions since, ACD-1.6 since 2026-12-25. We know of no independent project that applies any version. In September 2025 the License Committee deferred its recommendation on another licence [*"because it is a close variant of an existing license, and"*](rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt#L25) [*"there have been no demonstrated uses or planned uses of the license."*](rounds/2025-09-11-license-review-tiwaz-committee-deferral-observed.txt#L26) The second half of that fits ACD-1.4 as it stands. Whether the first half does is the question about the gap. The Committee said that one project using the licence, or expressing an interest in using it, would lift the hold; we have neither to show.
 > - **If nobody uses it, who would?** Pamela Chestek put that to a submitter in October 2025: [*"If not, who is your intended user?"*](rounds/2025-10-license-review-osn-chestek-unnecessary-circular-redundant-observed.txt#L26) The answer for ACD is in [`submission-reference.md`](ACD-1.0.submission-reference.md) §4b. It shows that others *could* use the text without editing it. It does not show that anyone will.
-> - **SPDX identifier: none, and none has been asked for.** SPDX looks for [*"actual, substantial use"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L54) and says that use [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56) is not that. Until the licence is listed, the form to write is `LicenseRef-ACD-1.4`. A rule request was sent to ScanCode for ACD-1.0 in October 2026, and none for 1.4.
+> - **SPDX identifier: none, and none has been asked for.** SPDX looks for [*"actual, substantial use"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L54) and says that use [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56) is not that. Until the licence is listed, the form to write is `LicenseRef-ACD-1.4`. The [October 2026 ScanCode request](https://github.com/aboutcode-org/scancode-toolkit/issues/5368) covers ACD-1.0, 1.1 and 1.2. It does not cover 1.4.
 > - **Support from outside: none.** We know of no distribution, foundation or company that has reviewed or endorsed it, and the steward is one person ([`against.md`](ACD-1.0.against.md) #10).
 > - **What the page does require of a new licence** is the gap, the nearest approved licences, and any legal review. The first two are in [`submission-reference.md`](ACD-1.0.submission-reference.md) §§1 and 2. The third is: none, and no lawyer drafted it. Having written the first two down does not mean that the gap is enough; that is for the reviewers.
 
@@ -727,7 +727,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 >   the Unlicense, which has the same phrase, were each recognised whole. ACD-1.4 Section 6.1 says "whether or not
 >   commercial"; in a trial on the 1.2 draft that wording removed the match. **ACD-1.4 itself has not been scanned.**
 >
-> A full-text rule for ACD-1.0 was requested from ScanCode on 2026-10-17; none has been requested for ACD-1.4. On
+> [ScanCode issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368) opened on 2026-10-17. Its [update](https://github.com/aboutcode-org/scancode-toolkit/issues/5368#issuecomment-6245999205) requests one rule each for ACD-1.0, ACD-1.1 and ACD-1.2. It was open on 2026-12-30 and does not cover 1.4. On
 > 2026-12-24 ScanCode's code did not mention ACD. If OSI approves a version, SPDX lists it without its own review.
 >
 > The text is built to be matched. Nothing in it is filled in per project except the location in the notice form of
@@ -739,7 +739,7 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 **根拠**: 測定の記録は [`ACD-1.2-CHANGELIST.md`](ACD-1.2-CHANGELIST.md) の §6.1 の行と、branch `claude/osi-oct-fetch-raw` の `fetch/2026-10-17/scancode-run/`（入力の sha256 と出力。照合は道具の中の関数を直接呼んだもので、コマンドの出力と完全に同じとは限らないと自ら書く）。SPDX の近道は[指針の 28〜31 行](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L28-L31)、ScanCode の検索は `FAQ.md` A11、SPDX へ出していない理由は Q18。
 
 **逆側**: (1) 未知と出る限り、一覧に無いライセンスを断る組織では使えない（B2 の費用）。断片が並ぶ結果は、読む人には「複数のライセンスが混ざった file」に見えうる。
-(2) ScanCode へ頼んだのは 1.0 の全文で、出す版 1.4 ではない。通っても 1.4 が丸ごと一致するとは限らない。依頼の今の状態は確かめていない。
+(2) 申請が対象とするのは 1.0・1.1・1.2 の各全文で、出す版 1.4 は含まない。受理されても 1.4 が丸ごと一致するとは限らない。申請の状態と実際の検出結果は別々に確かめる。
 (3) 未登録と未収録は別である。SPDX に載っても、個々の道具が収録する時期は道具ごとに違う。
 
 
