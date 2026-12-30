@@ -104,6 +104,7 @@ Short Identifier:               ACD-1.4
 Copyleft:                       No
 Legacy or New:                  New License
 Drafted By Lawyer:              No
+Legal Review of ACD-1.4:       None reported (see §§B.0 and E.1 for drafting history)
 Approved or Used by Projects:   One — the submitter's own repository, from 2026-11-23 to
                                 2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
