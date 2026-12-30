@@ -396,7 +396,7 @@ asserted is narrower**: no approved licence *names* models, parameters or output
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). The remaining differences are the same kind
 as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 permits it
 *"provided that You ensure that the recipient of the Product has access to any Notices
-applicable to the Product"* — a notice obligation that would travel with a model — whereas
+applicable to the Product"* — a duty to provide access to applicable notices when conveying such a model — whereas
 ACD-1.0 imposes none (4.3, 10.1). Second, §6.2 terminates all rights on patent litigation
 alleging that the Covered Source *or a Product* infringes; ACD-1.0 has no retaliation
 provision (8.2). **Third, and against us**: CERN-OHL was drafted for hardware, where "things
@@ -415,6 +415,32 @@ made from the work, with no condition (CERN-OHL-P-2.0 §4 conditions conveying a
 *"or where terminated by the Licensor for cause"*, §6.2) — and no approved licence has all three
 (`ACD-1.0.gap-measurements.md` §1.133 partitions the 141 approved texts). The breadth is also the cost: it is recorded in `ACD-1.0.against.md`
 #16, which a patent-holding organisation is likely to refuse.
+
+**Who has to do what if the buyer only uses the model?** Assume a trained model qualifies as
+a Product and both grants cover the same patented use. The seller gives access to applicable
+Notices. The buyer exercises only the permission to use an already running model. Exclude
+loading or configuring it (see [Make, 1.5](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L55-L57)),
+any further distribution and patent litigation. The buyer is neither a Dedicator nor a person
+bound under ACD-1.4 §2.8. The buyer gets permission directly from the original grantor
+([CERN-OHL-P-2.0, 1.7 and 2.2](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L65-L84),
+[6.1](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L165-L174),
+[ACD-1.4 §1.6](ACD-1.4.txt#L102-L106) and [§8.4](ACD-1.4.txt#L411-L425)).
+The seller has no sublicensing step to perform for the buyer.
+
+- **No onward delivery.** [CERN clause 4](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L123-L127)
+  gives the buyer no notice to pass on for use alone. Under [2.1 and 2.3](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L76-L87),
+  exercising a right counts as irrevocable acceptance, and the buyer must refrain from trying
+  to restrict another licensee's rights. Clause 2.1 specifies no separate signature.
+- **Change just one fact.** The buyer now tries, by contract, to stop another licensee exercising
+  that same patent permission on its own copy of the model. CERN 2.3 addresses the attempt even if it fails.
+  [Clause 7.4](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L214-L216)
+  reserves enforcement to a Licensor acting as such. The other licensee gains no third-party
+  enforcement right from this prohibition.
+- **ACD-1.4** requires [no acceptance](ACD-1.4.txt#L149-L152) and places
+  [no corresponding duty on this buyer](ACD-1.4.txt#L357-L364). The [contract covenant](ACD-1.4.txt#L280-L294)
+  binds the Dedicator, subject to [§2.8](ACD-1.4.txt#L190-L194). This gives the buyer more latitude
+  but gives the other licensee less protection against the attempt. This comparison does not decide
+  the separate contract's validity or establish a wider patent grant.
 
 **Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
 BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
