@@ -356,8 +356,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > what Section 4 already gives, in other words (Section 6.5 says so of Section 6), and that is where the
 > criticism lands.
 >
-> That does not make the size free. Automated checks confirm that all 86 internal references in ACD-1.4
-> resolve and that no defined term goes unused. They cannot see a sentence that is well formed and wrong,
+> That does not make the size free. The [ACD-1.4 audit](ACD-1.0.submission-reference.md#4c-what-was-verified-mechanically-since-it-was-not-verified-legally) resolves 88 references to 37 distinct clause targets
+> (excluding references to whole sections) and finds no unused defined term. It cannot detect a sentence that is well formed and wrong,
 > and reading has found several (`REVIEWERS.md` counts the wordings known to read two ways). Two examples: Section 5.1 excepts false statements and Section 5.2(b) does not (erratum
 > E87). The second and last sentences of Section 4.5 can be read against each other (erratum E97). Both are
 > what a long text with parallel clauses invites.

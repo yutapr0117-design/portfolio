@@ -36,7 +36,8 @@ from measure_quote_drift import _current_draft_version as current_draft_version
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 LIC = ROOT / "LICENSES"
-ITEM = r"\d+(?:\.\d+)+(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
+# 節全体も列の要素として消費する。§4c の件数に入れるのは条・段だけ。
+ITEM = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
 REFERENCES = re.compile(r"\bSections?\s+(" + ITEM
                         + r"(?:\s*(?:,\s*(?:and|or)?|and|or|to|through|[–—-])\s*(?:Sections?\s+)?" + ITEM + r")*)")
 
@@ -44,6 +45,16 @@ REFERENCES = re.compile(r"\bSections?\s+(" + ITEM
 def reference_targets(text: str, clauses: dict[str, str]) -> list[str]:
     """列と範囲の全対象を返す。範囲の中間が本文から消えていても照合する。
 
+    >>> reference_targets('Section 2.5, 5, 8.6, or 12.2.', {})
+    ['2.5', '8.6', '12.2']
+    >>> reference_targets('Sections 3 to 5 and 8.1 to 8.3.', {})
+    ['8.1', '8.2', '8.3']
+    >>> reference_targets('Sections 5 and 2.5(d), or Section 99.9.', {})
+    ['2.5(d)', '99.9']
+    >>> reference_targets('Sections 1.1 to 2.', {})
+    Traceback (most recent call last):
+    ...
+    ValueError: 範囲の条番号を読めない: 1.1 to 2
     >>> reference_targets('Sections 1.1, 1.2, and 9.9.', {})
     ['1.1', '1.2', '9.9']
     >>> reference_targets('Sections 1.1 to 1.3 apply.', {'1.1': '', '1.3': ''})
@@ -58,12 +69,16 @@ def reference_targets(text: str, clauses: dict[str, str]) -> list[str]:
     out = []
     for match in REFERENCES.finditer(" ".join(text.split())):
         tokens = list(re.finditer(ITEM, match.group(1)))
-        out.append(tokens[0].group())
+        if "." in tokens[0].group():
+            out.append(tokens[0].group())
         for first, last in zip(tokens, tokens[1:]):
             gap = match.group(1)[first.end():last.start()]
             if not re.search(r"\b(?:to|through)\b|[–—-]", gap):
-                out.append(last.group())
+                if "." in last.group():
+                    out.append(last.group())
                 continue
+            if "." not in first.group() and "." not in last.group():
+                continue  # Sections 1 to 16 など。節と条の混在範囲は下で拒否する。
             a = re.fullmatch(r"(\d+)\.(\d+)(?:\(([a-z])\))?", first.group())
             b = re.fullmatch(r"(\d+)\.(\d+)(?:\(([a-z])\))?", last.group())
             if not a or not b:
