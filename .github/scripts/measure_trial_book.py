@@ -138,6 +138,27 @@ def measure(book: str, draft: str, ledger: str, lo: int, hi: int) -> list[tuple[
     return rows
 
 
+def window_problem(book: str, lo: int, hi: int) -> str | None:
+    r"""範囲に実在する節だけを測る。空・二重計上を成功扱いしない。
+
+    >>> b = '## 3. A\n## 5. B\n'
+    >>> window_problem(b, 3, 5) is None
+    True
+    >>> [bool(window_problem(b, *w)) for w in [(5, 3), (4, 4), (0, 3)]]
+    [True, True, False]
+    >>> window_problem(b + b, 5, 5)
+    '節番号が重複: §5'
+    """
+    if hi < lo:
+        return f"範囲が逆: {lo}-{hi}"
+    seen = set()
+    for n, _, _ in sections(book, lo, hi):
+        if n in seen:
+            return f"節番号が重複: §{n}"
+        seen.add(n)
+    return None if seen else f"範囲 {lo}-{hi} に測れる節が無い"
+
+
 def measure_all(book: str, draft: str, lo: int, hi: int) -> tuple[int, list[str]]:
     r"""範囲の全部の節の組を **まとめて** 当てた語数の差と、当たらない組の理由。節ごとの差の和と違えば、組どうしが重なる
     (後の組の「前」が先の組で消える・同じ句を 2 つの節が書き換える) —— 和でなくこの数を申告と比べる。
@@ -341,6 +362,10 @@ def main(argv: list[str]) -> int:
             return 1
         return 0
     lo, hi = a.lo or 0, a.hi if a.hi is not None else 10 ** 6
+    problem = window_problem(book, lo, hi)
+    if problem:
+        print(problem, file=sys.stderr)
+        return 1
     rows = measure(book, draft, ledger, lo, hi)
     bad = 0
     for n, t, lost, mc, ml, dw, mk in rows:
