@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -270,11 +270,21 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > from being a Contribution by Section 1.9"*, and a patch that fails the definition is not among the
 > two kinds Section 1.9 says are excluded.
 >
-> **How far it reaches.** Only material with no human author at all. The same court said that the rule
+> **Which part has no human author?** The same court said that the rule
 > does not bar copyright in work made by or with the assistance of artificial intelligence, so a patch
 > that a person shaped with such a tool can still be a work of authorship; how much shaping is enough
 > is not settled. Dedications made by placing a notice (Sections 1.3 and 16.2) are not affected:
 > they speak of *"material"*.
+>
+> **One submission, two files ([E114](ACD-1.0.errata-2.md#L71)).** A developer intentionally submits an original manual they wrote and a machine-written routine together for inclusion in a repository offering the project publicly under ACD-1.4. There is no opt-out or separate grant.
+> Assume the manual qualifies on its own. The routine has no human author and no copyright. Running it alone necessarily infringes a patent claim the developer alone owns and can license. The manual neither teaches nor uses the method. Can a downstream user discard the manual and run the routine?
+>
+> - [§1.3](ACD-1.4.txt#L79-L82) allows a collection to be a Work. If the pair qualifies as one [Contribution](ACD-1.4.txt#L121-L128), [§2.6](ACD-1.4.txt#L168-L170) makes the developer a Dedicator of both files. [§2.1](ACD-1.4.txt#L140-L141) keeps the separable routine covered, and [§8.1](ACD-1.4.txt#L388-L395) licenses that use.
+> - If each file must qualify separately, the narrow reading covers only the manual. Section 2.1 cannot add material to an existing Work. The [project's own grant](ACD-1.4.txt#L184-L188) cannot supply the developer's patent, and [§8.6](ACD-1.4.txt#L435-L443) protects only claims the patent grants reach. The user may need separate permission even before discarding the manual.
+>
+> Sending the files separately removes the argument based on a single submission. The wide reading still covers the routine either way. [§9.3](ACD-1.4.txt#L458-L461) supports it, but presupposes a permission already granted.
+>
+> **Where an approved licence is clearer.** Suppose instead the developer contributes the routine under BSD-2-Clause-Patent as part of the licensed software and the user complies. [Paragraph (a)](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L107-L111) expressly includes non-copyrightable additions. The routine alone suffices on those facts. Mere receipt does not establish that the developer granted the licence.
 >
 > **What a project can do under 1.4.** Ask the submitter to identify just the patch by notice under Sections 16.1 and 16.2, using markers within a shared file. This bypasses Section 1.9.
 > Section 2.6 covers only the Contribution. A [file-wide notice](EXAMPLES.md#a-patch-written-by-an-ai-agent-with-no-human-author) can also license the submitter’s own patent claims on pre-existing code under Section 8.1.
