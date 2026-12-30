@@ -440,10 +440,20 @@ def comparison_problem(va: str, vb: str, pa: Path, pb: Path, coverage_mode: bool
     True
     >>> comparison_problem("1.0", "1.4", p, p, True) is not None
     True
+    >>> comparison_problem("1.4", "1.6", p, p) is not None
+    True
+    >>> comparison_problem("1.4", "1.4", p, p) is None
+    True
     """
     vk = lambda v: tuple(int(x) for x in v.split("."))
     lower, upper = sorted((vk(va), vk(vb)))
     directories = {ROOT / "LICENSES", pa.resolve().parent, pb.resolve().parent}
+    # 1.5 の全面改番は、対応表を含まない配布物でも起きた事実。
+    if lower < (1, 5) <= upper and not any(
+        (directory / "CLAUSE-MAP-1.4-1.5.tsv").is_file() for directory in directories
+    ):
+        return ("ACD-1.5 renumbered the clauses and CLAUSE-MAP-1.4-1.5.tsv is missing. "
+                "Use the full texts and the published concordance instead of matching numbers.")
     for cm in sorted({cm for directory in directories for cm in directory.glob("CLAUSE-MAP-*-*.tsv")}):
         match = re.fullmatch(r"CLAUSE-MAP-(\d+\.\d+)-(\d+\.\d+)\.tsv", cm.name)
         if match and lower <= vk(match[1]) and vk(match[2]) <= upper:
