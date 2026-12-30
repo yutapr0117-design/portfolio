@@ -219,6 +219,21 @@ def source_selftest():
     return 1 if failures else 0
 
 
+def long_previews(changes):
+    """Expand only ambiguous previews, without treating copies as distinct edits.
+
+    >>> stem = "words " * 45
+    >>> a, b = stem + "except.", stem + "including."
+    >>> long_previews([(a, 1), (b, 1)]) == {a: a, b: b}
+    True
+    >>> long_previews([(a, 2)])[a].endswith(" …")
+    True
+    """
+    short = {s: " ".join(s.split()[:14]) + " …" for s, _ in changes}
+    counts = Counter((len(s.split()), label) for s, label in short.items())
+    return {s: s if counts[len(s.split()), label] > 1 else label for s, label in short.items()}
+
+
 def diff(here):
     """作業中の草案と直前の確定版の差 (--diff)。返り値は表示した行の数 (テスト用)。"""
     _v, prev, _fixed = versions(here)
@@ -235,12 +250,13 @@ def diff(here):
         print(f"{r[0]:16}{w:>7}{r[1]:>7}{r[2]:>7}{r[5]:>7}{r[7]:>7}")
     print(f"{'diff':16}{wb - wa:>+7}{rb[1] - ra[1]:>+7}{round(rb[2] - ra[2], 1):>+7}{round(rb[5] - ra[5], 1):>+7}{round(rb[7] - ra[7], 1):>+7}")
     removed, added = long_sentence_changes(a, b)
+    previews = long_previews(removed + added)
     shown = 3
     print("長文の出現回数の差。変更前後の文を対応付けた結果ではなく、閾値を跨いだかは判定しない")
     for label, only in (("追加された 45 語超の文", added), ("削除された 45 語超の文", removed)):
         print(f"\n{label}: {sum(count for _, count in only)}")
         for s, count in only:
-            print(f"  [{len(s.split())} words × {count}] {' '.join(s.split()[:14])} …")
+            print(f"  [{len(s.split())} words × {count}] {previews[s]}")
             shown += 1
     return shown
 
