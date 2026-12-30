@@ -220,6 +220,8 @@ ACD-1.4: [§5.2](ACD-1.4.txt#L280) · [§11.3](ACD-1.4.txt#L511) · [§11.4](ACD
 
 A manufacturer facing a demand from the Dedicator invokes §8.6 without first asking a court to invalidate the patent licence. Under the text, the covenant is given independently of a finding that either patent licence is ineffective. Its scope still depends on the claim and act described by §§8.1 and 8.4. Record those facts before considering remedies or enforceability.
 
+**Put the generated code back.** Assume an independently distributed output implements a feature taught by the Work. Test the output under [§8.4](ACD-1.4.txt#L411-L425). Now use the same code to add that feature to the Work itself. The sentence assigning added features to §8.1 alone matters even when a machine wrote the addition. Ask whether subject matter in the Work **as supplied by the Dedicator** causes the infringement. A teaching may be evidence on that question, but the deeming rule in §8.4 does not answer it. Apply §8.6 only after identifying the claim and act on each route.
+
 ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.4](ACD-1.4.txt#L411) · [§8.6](ACD-1.4.txt#L435).
 
 ### Editing an author’s separately published sequel
