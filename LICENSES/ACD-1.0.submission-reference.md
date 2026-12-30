@@ -522,9 +522,9 @@ disclosed**, and this list is the wrong place to argue.
   rules in place rather than choosing one jurisdiction for all recipients.
 - **No anti-DRM condition on the licensee.** Section 5.2 gives a different and
   narrower protection: in (a) the Dedicator promises not to assert the specified rights in
-  technological measures or invoke anti-circumvention law against You, and its closing
-  paragraph, to the fullest extent the law permits, authorises circumvention, in a use the Dedication permits, of measures applied
-  by or on its behalf to a copy of the Work. ACD-1.0 to 1.3 instead promised not to apply such measures.
+  technological measures or invoke anti-circumvention law against You, and the [paragraph after (d)](ACD-1.4.txt#L306-L312),
+  to the fullest extent the law permits, authorises circumvention in a use the Dedication permits or purports to permit. It covers measures restricting access to or use of a copy
+  when applied to that copy by or on behalf of the Dedicator. The [closing paragraph](ACD-1.4.txt#L314-L322) separately delimits Section 5. ACD-1.0 to 1.3 instead promised not to apply such measures.
   **Cost:** this is not a prohibition on access controls imposed by every downstream
   recipient. A recipient may add controls, and a platform’s measure applied on its own
   account falls outside that authorisation (`against.md` #171). Section 2.7 also limits
