@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.comparison-families.md",
+  "old_text": "under Section 4.5, You may distribute the Work, and any adaptation of it, under terms *\"that\n> are incompatible with this Dedication\"*.",
+  "prior_17": "under Section 4.3, You may distribute the Work, and any adaptation or collection containing it, on any terms You choose,\n> *\"including terms incompatible with this Dedication\"*, except that the Section permits no person to impose what Section 5 forbids that person to impose.",
+  "proposal_18": "a distributor may keep its own improvements private or distribute an adaptation on different terms (§§4.2–4.3). Recipients retain their direct grant for the original Work (§2.4), subject to its scope. They gain no corresponding right to demand the new source. Section 4.3 leaves §5 in force for anyone bound by those promises.",
+  "evidence": {
+    "4.3": "Those terms govern what You give",
+    "2.4": "directly from the Dedicator",
+    "4.2": "disclose source"
+  },
+  "review": "新規基準 2",
+  "reason": "互換性のない条件を付けられるという説明だけでは、改良者が元の部分の権利まで回収できるかのように読まれる。",
+  "case": "改良版の配布者が自作部分のソースを非公開にした。受け手が原版の機能だけを再利用する自由と、改良の入手可能性を別判定する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
