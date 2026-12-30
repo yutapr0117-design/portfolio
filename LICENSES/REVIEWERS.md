@@ -415,24 +415,29 @@ the part of `ACD-1.4.txt` below the line of 80 hyphens: the lines above it descr
 the file itself says they are not part of the Dedication and that a copy may leave them out
 (decision 4 of the five, `ACD-1.0.submission.md` §A, Canonical text). So it has its own digest,
 derived from the pinned file. Save the attachment without changing its contents and set
-`ACD_ATTACHMENT` to the actual path of that saved file before running these commands:
+`ACD_ATTACHMENT` to the actual path of that saved file before running this block.
+
+Only a final `MATCH` and exit status 0 confirm that the saved attachment equals the body of
+the pinned public file. A successful download alone says nothing about the saved attachment.
 
 ```sh
-shasum -a 256 "$ACD_ATTACHMENT"
-# expect ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f
-curl -s https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md \
-  | grep -E '^[0-9a-f]{64}  LICENSES/ACD-1\.4\.txt$'
-# the pinned digest of the whole file: 6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615
-# Download once in a fresh temporary directory. Stop on a download or checksum error.
 (
-  set -e
-  check_dir=$(mktemp -d)
-  cd "$check_dir"
-  curl -fsSL -o ACD-1.4.txt https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
-  echo '6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615  ACD-1.4.txt' | shasum -a 256 -c
-  sed '1,/^-\{80\}$/d' ACD-1.4.txt | shasum -a 256
+  [ -f "${ACD_ATTACHMENT:-}" ] || { echo 'Set ACD_ATTACHMENT to the saved file' >&2; exit 1; }
+  check_dir=$(mktemp -d) || exit 1
+  trap 'rm -f "$check_dir/pins" "$check_dir/full" "$check_dir/body"; rmdir "$check_dir"' EXIT
+  curl -qfsSL --proto '=https' -o "$check_dir/pins" https://yutapr0117-design.github.io/portfolio/LICENSES/FROZEN.md || exit 1
+  pin=$(grep -E '^[0-9a-f]{64}  LICENSES/ACD-1\.4\.txt$' "$check_dir/pins") || exit 1
+  full=6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615
+  [ "$pin" = "$full  LICENSES/ACD-1.4.txt" ] || { echo 'Check the published pin' >&2; exit 1; }
+  curl -qfsSL --proto '=https' -o "$check_dir/full" https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt || exit 1
+  sum=$(shasum -a 256 < "$check_dir/full") || exit 1
+  [ "${sum%% *}" = "$full" ] || { echo 'Public file differs from pin' >&2; exit 1; }
+  sed '1,/^-\{80\}$/d' "$check_dir/full" > "$check_dir/body" || exit 1
+  sum=$(shasum -a 256 < "$check_dir/body") || exit 1
+  [ "${sum%% *}" = ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f ] || exit 1
+  cmp -s "$check_dir/body" - < "$ACD_ATTACHMENT" || { echo 'Check the saved attachment' >&2; exit 1; }
+  echo 'MATCH'
 )
-# must equal the digest of the attachment (as of 2026-11-24, both values computed from the pinned file)
 ```
 
 ```sh
