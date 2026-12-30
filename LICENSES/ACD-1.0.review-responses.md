@@ -348,7 +348,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
-> be distributed under any terms the distributor chooses (§4.5). In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
+> be distributed on terms the distributor chooses, subject to the last sentence of ACD-1.4 §4.5. For example, a translator can apply ACD-1.4 to rights it holds in its translation (§16.3) and distribute the adaptation on the same terms as the original. Having done so, it cannot require approval for further edits to that dedicated text (§5.2(b)). The translator could instead keep its new material under separate terms. In either case §4.6 preserves the original grant.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
 > is imposed (Section 10.2). This criterion permits, but does not require, such
