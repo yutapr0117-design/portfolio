@@ -568,10 +568,10 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
 >
-> **No. ACD-1.4 has no indemnity clause, and nobody owes the Dedicator anything for using the Work.** Section 10.1 imposes
+> **No. ACD-1.4 itself requires no recipient indemnity for using the Work.** Section 10.1 imposes
 > no obligation upon You in respect of the Work, other than in Your capacity as a Dedicator, and none is an indemnity
-> there either: a person who contributes a patch does not indemnify anyone. The Dedicator may not add one beside the licence (Section
-> 5.2(b), above). A distributor may ask its own recipients for one under its own terms (Section 4.5), and that binds only those who agree to it.
+> there either: contributing a patch creates no indemnity under ACD. The Dedicator may not add one beside the licence (Section
+> 5.2(b), above). For a distributor's separate indemnity demand, map the material first. Section 4.5 allows added terms on an upstream component received from others. Its final sentence preserves §5 for the distributor's own dedicated patch. A blanket demand covering both therefore needs separate scrutiny, as does the enforceability of any agreement.
 >
 > **Reviewers have raised this clause in other licences for more than twenty years.** In February 2004 the committee's report on
 > the NASA Open Source Agreement 1.1 called the recipient's duty to indemnify the government
