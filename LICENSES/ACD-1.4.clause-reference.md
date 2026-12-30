@@ -393,10 +393,11 @@ that does not depend on those words. In *Quanta v. LG* (2008) the Supreme Court 
 [*"The authorized sale of an article that substantially embodies a patent exhausts the patent holder's rights"*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L18).
 The patents there were met only when licensed chips were combined with memory and buses from other makers, and the licence said that it gave third parties no right to such
 combinations. The patent holder still lost. Giving the article away does not avoid the rule: a court of appeals applied it to medical meters most of which had been handed out
-free (*LifeScan v. Shasta*, Fed. Cir. 2013, two judges to one). So if a Dedicator hands over a copy of the Work on a disc or in a device, and that copy already carries everything
-inventive in the claim, the Dedicator cannot use the patent to stop the recipient from running that copy with an ordinary part from elsewhere.
+free (*LifeScan v. Shasta*, Fed. Cir. 2013, two judges to one). So, as we read these cases, if a Dedicator hands over a copy of the Work on a disc or in a device, and that copy already
+carries everything inventive in the claim, the Dedicator cannot use the patent to stop the recipient from running that copy with an ordinary part from elsewhere.
 
 **Where that rule stops, and the row stays open.** (1) Where the combination is itself the invention, *Quanta* does not help, and that is the case a reviewer is likeliest to put.
+It also relied on the chips having no reasonable use except in practising the patents; a program with other intended uses is a weaker case.
 (2) The rule covers the particular copy handed over: the sale [*"does not allow the purchaser to make new copies of the patented invention."*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L21)
 Most software is downloaded, so that the copy is made at the recipient's end, and nothing we read decides that case. For new copies the recipient needs §8.1 itself.
 (3) This is United States law only. (4) *LifeScan* reversed a preliminary injunction, and the dissent disagreed both on which part carried the invention and on applying the rule to a gift.
