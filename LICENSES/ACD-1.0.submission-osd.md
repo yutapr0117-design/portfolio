@@ -92,6 +92,13 @@ The following analysis tests those provisions against the [Open Source Definitio
   and, on a separate point, Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications, since a licence may limit them to those that can be distributed under the original licence
   (`ACD-1.0.review-readings-7.md` §1.477). In ACD-1.4, §16.3 reaches the parts in which the modifier holds
   rights, and §4.6 keeps the original parts under the original Dedication.
+  **What if the edit consists entirely of deletions?** A maintainer removes an optional
+  feature and distributes the remaining code. Assume the deletion creates no new right.
+  The maintainer can rely on §§4.2 and 4.5. Section 4.6 keeps the original grant for what
+  remains. Section 16.3 need not manufacture an interest for the maintainer to dedicate.
+  If the edit also introduces protectable replacement code, the maintainer must consider
+  that separate interest to offer the whole revision on the same terms. Neither case
+  requires submission to the original project (§2.6).
 - **OSD 4 (Integrity of the author's source code).** <a id="acd-osd-4-rationale"></a>[Reviewer objection](#acd-osd-4-objection). A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
