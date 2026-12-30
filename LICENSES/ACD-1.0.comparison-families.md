@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -204,3 +204,42 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > is permitted.
 
 **なぜこう答えるか**: Work がソフトウェアに限られないので、**データ族を無視すると「そこは考えていない」と見なされる**。§7 の存在理由がそのまま答えになる。
+
+### CC BY と CC BY-SA の素材を、ACD の作品と混ぜられるか（2026-12-31 追加・Claude Duet・Issue 24133）
+
+> **English (ACD-1.4; possible answer, not text to be sent):**
+>
+> **ACD material can go into a Creative Commons work. Creative Commons material does not become ACD
+> material by going the other way.** Creative Commons recommends against its licences for software but
+> says that they *"may be used for software documentation"* ([its FAQ](https://creativecommons.org/faq/index.html)),
+> and answers on Stack Overflow are under CC BY-SA ([its help page](https://stackoverflowteams.com/help/licensing)),
+> so both cases come up in an ordinary code repository.
+>
+> | What you want to do | ACD-1.4 | What the Creative Commons side asks |
+> |---|---|---|
+> | Put ACD text or data into a CC BY or CC BY-SA 4.0 work | **Yes.** No condition travels with it (§10.1), and You may pass it on under any terms (§4.5) | Nothing that ACD gets in the way of: BY-SA forbids extra terms that restrict its recipients (section 3(b)(3)), and ACD adds none |
+> | Put unchanged CC BY or CC BY-SA text beside ACD files | **Yes, as someone else's material.** The notice does not reach it (§2.7), so identify it and keep its own notice | Attribution and a licence notice stay with that text (section 3(a)) |
+> | Adapt CC BY text and put your own additions under ACD | **Your additions only.** | Your terms *"must not prevent recipients of the Adapted Material from complying with this Public License"* ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode), section 3(a)(4)). ACD prevents nothing, but the borrowed part still needs its credit |
+> | Adapt CC BY-SA 4.0 text and release the result under ACD | **No.** ACD gives nobody a right to do it (§2.7) | Even your own additions *"may only be licensed under"* BY-SA or a licence on [Creative Commons' list](https://creativecommons.org/compatiblelicenses). For 4.0 that list has two outside licences, the Free Art License 1.3 and GPL-3.0; for 3.0 it has none |
+>
+> The last row is not special to ACD: MIT, Apache-2.0 and 0BSD are not on that list either.
+>
+> **Two things to watch.**
+>
+> 1. **"No attribution" in §10.2 is about the Dedicator's rights only.** A reader who sees an ACD notice
+>    on a repository and copies a CC BY-SA answer out of it still owes that answer's author credit and
+>    ShareAlike. §2.6 makes a Dedicator identify material that a submitter marked as not being under
+>    ACD; it does not clearly reach text that the Dedicator copied in alone. So mark such text, or
+>    leave it out.
+> 2. **Patents stop at the boundary, except the Dedicator's.** Both CC licences say *"Patent and trademark
+>    rights are not licensed under this Public License"* (section 2(b)(2)). Someone who receives ACD
+>    material inside a CC BY-SA work keeps the Dedicator's patent licence for the ACD part, because it
+>    comes straight from the Dedicator (§§4.6, 8.1), but gets no patent licence from the person who made
+>    the larger work.
+>
+> **What counts against us.** ACD-1.4's definition of the Work reaches documentation, data and
+> audiovisual material (§1.3), where Creative Commons licences are common, and the text itself says
+> nothing about them. An author who mainly wants to exchange text with Wikipedia-style projects in both
+> directions is better served by CC BY-SA. We have not asked Creative Commons to look at ACD.
+
+**なぜこう答えるか**: 出す版の対象は文書とデータも含む（§1.3）のに、その分野でよく使われる CC BY / CC BY-SA との組み合わせを述べた答えが、このディレクトリに無かった（GPL との答えは `ACD-1.0.review-responses.md` §7 と `FAQ.md` A5 に在る）。向きを分けないと、「条件が無い」という説明が「混ぜた物は全部自由」と読まれる。**根拠の限り**: CC の 4 頁と Stack Overflow の案内は 2026-12-31 に WebFetch で読んだ。道具はモデルを通して返すので、引用は短い片に限り、バイト単位では照らしていない。
