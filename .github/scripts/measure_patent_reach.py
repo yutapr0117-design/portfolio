@@ -50,7 +50,22 @@ COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,160}", re.I) for p in (
     r"you must",
 )]
 TERM = re.compile(r"(shall terminate|license ends immediately|terminated by the Licensor for cause|"
-                  r"will terminate|terminates? automatically|rights .{0,40} terminate)[^.]{0,120}", re.I)
+                  r"will terminate|terminates? automatically|rights [^.]{0,40}? terminate)[^.]{0,120}", re.I)
+
+def termination_example(text):
+    """Look for an affirmative example. Keep negation inside a rights match in scope."""
+    for match in TERM.finditer(text):
+        lead = text[max(0, match.start() - 32):match.start()]
+        verb = re.search(r"\b(?:terminate(?:s|d)?|ends)\b", match[0], re.I)
+        if not verb:
+            continue
+        clause = match[0][:verb.start()]
+        if re.search(r"\b(?:never|not)\s+$", lead, re.I):
+            continue
+        if re.search(r"\b(?:not|never|cannot)\b", clause, re.I):
+            continue
+        return match
+    return None
 
 
 # 義務の形の語を優先し、TERMS AND CONDITIONS のような見出しに一致しないよう素の conditions は置かない。
@@ -225,8 +240,7 @@ def main() -> int:
     for lid in beyond:
         t = " ".join(sources[lid].split())
         c = next((m for m in (rx.search(t) for rx in COND) if m), None)
-        e = next((match for match in TERM.finditer(t)
-                  if not re.search(r"(?:never|not)\s+$", t[:match.start()], re.I)), None)
+        e = termination_example(t)
         print(f"## {lid}")
         print(f"- condition: {('> ' + c.group(0)) if c else '(none found)'}")
         print(f"- termination: {('> ' + e.group(0)) if e else '(none found)'}")
@@ -263,6 +277,15 @@ def source_selftest() -> int:
         ("cache replaced after verified read", normal, other, 0, "replace"),
     )
     bad, total = [], 0
+    for sample, expected in (
+        ("Your rights will not terminate.", None),
+        ("Rights never terminate. This grant shall terminate on appeal.", "shall terminate"),
+        ("Rights under this agreement terminate automatically.", "Rights under"),
+    ):
+        total += 1
+        found = termination_example(sample)
+        if (found is None) != (expected is None) or (found and not found[0].startswith(expected)):
+            bad.append(sample)
     read_bytes = Path.read_bytes
     for label, selected, rest, wanted, alteration in cases:
         for mode in ([], ["--express"]):
