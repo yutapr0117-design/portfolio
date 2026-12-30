@@ -39,7 +39,7 @@ body:
     id: why
     attributes:
       label: Why this licence (optional)
-      description: What it does for you that another licence did not.
+      description: Which licence did you consider, and what specific use or distribution would it have left uncovered? Say whether this happened in a release or is a requirement you are still evaluating. A public example is welcome. Please omit confidential details.
   - type: checkboxes
     id: confirm
     attributes:
