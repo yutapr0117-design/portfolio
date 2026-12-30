@@ -354,11 +354,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > is imposed (Section 10.2). This criterion permits, but does not require, such
 > a term. Section 4.2 permits distribution of the modified source tree and its compiled form. ACD imposes no patch-only distribution scheme. The naming rule for a modified licence document is confined to that document (§§10.5, 16.6).
 >
-> **5. No discrimination against persons or groups.** "You" is defined in
-> Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
-> excluded anywhere in the text, and Section 4.3 says in terms that the licence
-> is not conditioned on the identity, character or purpose of the user or on any
-> restriction as to persons or groups.
+> **5. No discrimination against persons or groups.** In ACD-1.4 the definition
+> of You is in Section 1.6 (Section 1.4 in ACD-1.0). A person running a tool
+> locally can exercise the grant. If a contractor operates the automated tool
+> for a cooperative, Section 1.6 extends the permission it exercises equally to
+> the operator and the cooperative. Financing the contractor alone does not
+> establish either role. A financier may still exercise its own permission.
+> Section 4.3 imposes no test of identity, character, size, revenue or purpose.
 >
 > **6. No discrimination against fields of endeavour.** Section 4.1 is granted
 > for any purpose, and Section 4.3 excludes any condition on field of use or
