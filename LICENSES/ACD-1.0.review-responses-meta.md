@@ -915,10 +915,13 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > **The text lets an agency apply it, and what it does then differs by country. Its patent grant is
 > the part that may not work. We know of no agency that has used it.**
 >
-> - *In the United States.* Work of the United States Government has no copyright under 17 U.S.C.
->   105(a). You needed no licence before, and Section 9.2 says that nothing changes: "Where a right does
->   not subsist, this Dedication adds nothing to Your existing freedom as to that right and takes nothing
->   away." No term is added either (Section 10.1).
+> - *In the United States.* Start with the general rule in [17 USC 105(a)](https://www.law.cornell.edu/uscode/text/17/105).
+>   Where it leaves a government work without US copyright, no licence for that right is needed (§9.2).
+>   Check subsections (b)–(d) before applying that answer to accompanying scholarship. A qualifying
+>   civilian faculty author at a listed institution can own copyright in a qualifying literary work
+>   prepared in employment for scholarly publication. A government-purpose licence under (c) alone
+>   does not demonstrate authority to dedicate the author’s rights (§2.7). Check the software and
+>   the paper separately. Faculty status alone does not put every program within the exception.
 > - *In other countries.* The House Report on section 105 says that the rule "is not intended to have any
 >   effect on protection of these works abroad". Where a copyright exists there, the worldwide licence in
 >   Section 4.1 covers it, and does so whether or not the surrender in Section 3 works (Section 4.4).
