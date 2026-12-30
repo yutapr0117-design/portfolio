@@ -140,6 +140,38 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 | **3.2** | §3.1 の放棄と §3.3 の waiver は**存続期間全体**（期間の延長・回復・復活を含む）について行われ、Work の利用から生じる**補償・報酬・課金（levy）・使用料の請求権**も含む | 期間の延長・回復で後から生える権利や、私的録音録画補償金のような**後から生える請求権**を残さないための条。EU の Directive 2006/115/EC 5 条は、著作者・実演家が録音物・映画の貸与権を製作者に移転した場合について、貸与の衡平な報酬請求権を放棄できないと定める（5 条 2 項）。§3.2 は *"The surrender in Section 3.1, and any waiver under Section 3.3, are made"*（T117 で §3.3 の放棄も名指した） と §3.1 に錨を下ろしている。記録はそこから、§3.1 の限定（*"to the fullest extent permitted by the law of each jurisdiction"*）がそのまま及ぶと読み、本文を変えていない。**逆側**: 単独で読むと、指令が放棄できないとするものまで手放すと読める。そこで記録は、その条文を審査者より先に引いている。国内法には指令より先へ進むものがある（ドイツは貸与・公貸に報酬請求権を与える）。情報社会指令 2001/29 の 5 条 2 項 (a)(b) は、紙への複写・私的複製の各例外に公正な補償の条件を置くが、補償を放棄できるかは言わない（2026-11-30 に原典を当てた・`ACD-1.0.jurisdictions.md` §6a）。**私的複製の補償**については、別の AI（ChatGPT・PR 5848 の作者）が [Luksan 判決の公式全文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0277)を読んだと書く（2026-12-01・我々は未読・写しは rounds に無い）。同 AI の読みでは、89・99・100〜107 段落と主文 3・4 により、映画の主たる監督の 5 条 2 項 (b) の補償は放棄できず、製作者への移転の推定も許されない。この射程の補償には §3.1 の法の限定が働くという材料で、他の報酬すべてへ一般化しない。旧記録の判決未読と今回の AI の照合は区別し、本人・弁護士の検討済みとはしない（`ACD-1.0.jurisdictions.md` §6a）。どの国内法がどこまで及ぶかは判断していない。**例**（2026-11-30・別の AI（ChatGPT）の PR 4578 の場面を 72 が本文に当てて載せた）: 保護期間が後に復活しても、§3.2 は [*"including any extension, restoration, or revival of term"*](ACD-1.4.txt#L210-L214) で放棄と waiver を復活した期間にまで及ぼす。復活した権利が Covered Rights に当たるか、復活が生じたかは本文が決めない。surrender は §3.1 に従い、その法域の法が許す限りで与える。surrender を認めず waiver を認める法域では §3.3 の waiver が別に働き、§3.2 はその waiver も復活した期間へ及ぼす。waiver にまで §3.1 の公有化の成功を要件として加えない（PR 5709）。**欠陥（errata E96・2026-11-30）**: *"arising from any use of the Work"* に時の限りが無く、*"for the full term"* は権利の続く長さを言うだけなので、適用の前の侵害についての損害の請求も放棄すると読める。既に生じた請求をこの形で放棄できるかは法の問いで、法律家に確かめていない（`QUESTIONS-FOR-COUNSEL.md` の問い 1 (n)）。重さは Low —— 受け手を害さず、過去の侵害者への請求を残すつもりの Dedicator を驚かせうる。逆側: 過去の請求も含めて全部手放すのが献呈の意図どおりという読みがあり、時点の句を足すと、前の受け手への請求は残るという読みを開く（T174 の逆側）。採用者には `ADOPTING.md` の「What you cannot get back」と FAQ A13 が適用の前に知らせる。1.5 草案でも開いている（試作 T174・門の読みの後の議題） |
 | **3.3** | Covered Right の放棄（surrender）は許さないが **waiver は許す**法域では、Dedicator はその権利を waive する | surrender は許さず waiver は許す、という法域差を条文の側で拾う。waiver も許されない法域で条が無効とされれば、§15.2（1.0 の §15.4）が適用される。まずその法域で有効になる最小限の改変を行い、それができなければその法域に限って切り離す。§4 は §3 が有効かに関わらず与えられる（§4.4・T128 で *takes effect* を外した）。1.4 の確定前検証の前倒しは、§3.3 の条件を他の条の失敗ではなく**法域の法の状態**と見た。§3.1 は自分で射程を限っているので、「失敗する」のではなく「届かない」からである。だから §2.4 の *"none is conditioned on another being effective or on another's failure"* には当たらないとした。**逆側**: これは読みであり、§2.4 を文言どおりに当てる審査者は同じ問いを立てうる。§2.4 に約 15 語を足す案は、語数の費用（B3）と引き換えになるので採らなかった。記録と想定問答で答える。**例**（2026-11-30・別の AI（ChatGPT）の PR 4579 の場面を 72 が 1.4 の本文に当てて載せた）: 公有化は許さないが waiver は許す法域では、§3.3 が waive する。そこで Work を public domain と呼ぶかを決めなくても、独立に与えられた §4 の許諾を使える（§4.4）。waiver も許されない法域では、どちらの呼び方も他の許しの効果を決めない |
 
+### If a law makes AI developers pay rightsholders for training, is training on an ACD-1.4 work still free? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**The licence would still ask for nothing. A payment that a statute orders is another matter, and ACD-1.4 cannot switch it off.**
+
+**Why a reviewer may ask.** ACD-1.4 permits training expressly, and such laws are being discussed. In India a government committee proposed in
+December 2025 a mandatory licence with statutory remuneration: rightsholders could not opt out, and one body would collect a share of
+revenue ([our notes on that paper](ACD-1.0.jurisdictions-3.md), §8b). It was still described as a proposal [on 26 October 2026](https://www.legal500.com/intelligence/india/intellectual-property/can-a-publisher-say-no-to-ai-indias-copyright-debate-after-ani-v-openai).
+In the EU, [Parliament's resolution of 10 March 2026](https://data.europarl.europa.eu/distribution/doc/TA-10-2026-0066_en.pdf) asks for fair remuneration for training, past uses included (paragraph 21);
+[the Commission's reply](https://data.europarl.europa.eu/distribution/doc/SP-2026-07-27-TA-10-2026-0066_en.pdf) speaks of exploring measures and promises no such law. We have not surveyed other countries.
+
+| Question | ACD-1.4 |
+|---|---|
+| Does the licence ask for a fee? | **No.** It is "royalty-free" (§4.1) and imposes no obligation on You in respect of the Work (§10.1). OSD 1 speaks of what the licence requires, so a statutory charge is not a failure of OSD 1. The same charge would fall on software under MIT or Apache-2.0 |
+| What does the Dedicator give up? | "any right to compensation, remuneration, levy, or royalty arising from any use of the Work" (§3.2). A right created by a later law is meant to be included: §1.5 covers rights the Dedicator "may come to hold", known or not. Whether a new statutory claim counts as a right "in the Work" is our reading |
+| What if the law says that the right cannot be waived? | **Then the surrender stops there** (§3.1, "to the fullest extent permitted by the law of each jurisdiction"). Such rules exist for other uses: the EU's rental right says that the remuneration ["cannot be waived by authors or performers"](rounds/2026-12-10-eu-rental-directive-2006-115-art5-unwaivable-remuneration-snapshot.txt#L14) |
+| What if a collecting body charges the developer whatever the author wants? | **The developer may owe it.** §5.1 binds the Dedicator, not the body, and what the developer owes comes from the statute |
+| May the Dedicator then register and collect a share? | **Not settled by the words.** §5.1 promises not to assert a Covered Right "against You", nor to "authorise or assist any other person" to do so. Joining a scheme that charges You looks like that. Taking a share of a fund that charges You anyway may not be, and no clause says that the Dedicator must refuse it or pass it on |
+
+**What this costs us.** The model notice says that machine learning is "expressly permitted" (§16.1). That is a statement about permission and not about price, and a reader could take it
+for both. Under a scheme like the Indian proposal, choosing ACD would not lower a developer's bill unless the law made room for works that are given away. SFLC.in, which works on free software law in India,
+[made the general point in its comments](https://sflc.in/comments-on-dpiit-working-paper-on-generative-ai-and-copyright-part-1/) (February 2026): the model "ignores Free and Open Source Software (FOSS) and open licenses". ACD has no remedy for that, and neither has any licence.
+
+**What ACD still adds in that case.** If such a law lets an author decline payment or exempt a work, §3.2 is a written statement that this author has done so. A licence that says only "without charge", or nothing, leaves that to be argued.
+Whether a scheme would accept a public notice as that statement is for the scheme.
+
+**What this does not settle.** The Indian, EU and SFLC.in pages were read through a fetch tool on 2026-12-29, and we hold no byte copy. No lawyer has checked this. It is not known that anyone has put the question to ACD.
+
+**なぜここに置くか・逆側**（日本語）: §3.2 が報酬・補償金を手放すと書くので、学習への法定の報酬が出来たときの帰結をその条の隣に置いた。放棄できない報酬の事実は不利な事実 #156 が、管理団体に預けた権利は E107 と #341 が、インドの提案は `ACD-1.0.jurisdictions-3.md` §8b が持つ。ここが足すのは、学習を許す側（AI の開発者）が払うことになるか、OSD 1 に当たるか、の答えである。
+**逆側**: (1)「払うことになりうる」と先に書くので、学習のために ACD を選ぶ理由が弱く見える。(2) 献呈者が分配を受けられるかを「決まらない」と書くのは、5.1 の弱い所を 1 つ見せる。(3) 法はどれも案か決議で、出来たときには書き直しが要る。
+
 ## §4. LICENCE OF COVERED RIGHTS
 
 ライセンス。**§3 の失敗を条件にしない独立の許諾**であり、本文は §3 が効く法域でも並行して立つものとして書いている。条番号は 1.0 から動いていない。語が変わったのは §4.4（1.1・1.2）、§4.6（1.1・1.4）、§4.2・§4.3（1.4）、§4.4（1.4・T128 / T132）、§4.5 の第 1 文（*with this Dedication*・T97）と末文（T121）で（2026-11-27 訂正・確定した 1.4 の本文に当てた）、記録はどの変更も受領者が得るものを変えないとしている。放棄と許諾を同じ権利に並べられるかは、法律家への問い 1 として開いたままである。
