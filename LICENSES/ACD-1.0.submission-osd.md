@@ -62,7 +62,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
-  A prominent link to a free download of the complete source, including the grammar, meets that test.
+  A prominent link to a free download of the complete source, including the grammar, meets that test. If that link now serves only version 3 and its grammar lacks a rule shipped in version 2, it no longer establishes access for recipients of version 2. A public release selector offering the complete editable sources for both versions would resolve this. The test concerns the sources for the distributed program, without requiring byte-identical rebuilds.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
