@@ -208,7 +208,7 @@ ACD のどの版も、適用したのは steward 自身のこのリポジトリ�
    **2026-11-30 整理**: 旧文は 1.1〜1.4 の確定履歴に「申請の日に確定する最新版」という指示を重ねていた。
    確定の履歴は `FROZEN.md`、現在の提出対象と切替の条件は上記の単一ソースで確かめる。
 6. **（未実施）** OSI の**承認申請**は `license-review@lists.opensource.org`（[公式の購読ページ](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)で登録し、確認メールへの応答を済ませてから投稿）。
-   公開規則は提出者に購読と質問への応答を求める。購読できたことと投稿が公開アーカイブに届いたことは別で、後者は `submission.md` §D の手順 5 で確かめる。
+   公開規則は提出者に購読と質問への応答を求める。購読できたことと投稿が公開アーカイブに届いたことは別で、後者は `submission.md` §D の手順 5 で確かめる。 到達後は質問ごとに公開スレッドの位置、対象版と条、本人の回答が掲載された位置、残った問いを対応させる。一通で特許範囲と利用実績を聞かれて前者だけに答えた場合は後者を残す。再質問は先の回答に結び付け、返信が途絶えたことから同意を推定しない。これは整理の例で、[公開規則](https://opensource.org/licenses/review-process)が記録様式や個別の回答期限を指定しているという意味ではない。
    SPDX の窓口は https://tools.spdx.org/app/submit_new_license/
    —— 現在開いているのは `license-discuss` のスレッドであり、**この 6 は行っていない**
 7. **（6 の `license-review` 提出を行った場合の話）** [公開規則](https://opensource.org/licenses/review-process)の通常の
