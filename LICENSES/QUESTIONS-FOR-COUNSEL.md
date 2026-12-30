@@ -814,6 +814,16 @@ covenant; it does not name filing a suit as a requirement. For terms imposed in 
 or another act outside court satisfies that test, and whether any liability arises, remain questions under
 the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
+**Test the asymmetry on an unchanged copy.** Assume a Dedicator D and a mirror M
+both supply the same defective file to a customer. M has contributed nothing,
+made no separate warranty and added no disclaimer. Section 13.1 describes the
+condition of the Work. Section 14.1 instead names the Dedicator as the person
+whose liability is limited. Can M rely on either sentence against a claim based
+on its own distribution? Compare a second mirror that added an independent
+disclaimer under §4.5. The ability to add a defence does not establish that M
+received D's defence automatically. Would that difference affect a concrete
+claim under the law you apply?
+
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims
 in it"*. A maintainer who distributes a Work containing contributors' code, third-party material, or
