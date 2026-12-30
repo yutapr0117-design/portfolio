@@ -204,30 +204,3 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > is permitted.
 
 **なぜこう答えるか**: Work がソフトウェアに限られないので、**データ族を無視すると「そこは考えていない」と見なされる**。§7 の存在理由がそのまま答えになる。
-
----
-
-### CC BY / CC BY-SA — compatibility is directional, not automatic
-
-> **English:**
->
-> CC BY and CC BY-SA are common for documents and data, both of which can be a Work under
-> ACD-1.4 §1.3. The absence of recipient conditions in ACD-1.4 §10.1 does not erase a
-> third-party licence. Record the provenance and keep the grants separate until the exact
-> object (a collection, an unchanged copy, or an adaptation) is identified.
->
-> | Case | Safe reading for an ACD-1.4 release | Minimum record before sharing |
-> |---|---|---|
-> | CC BY material copied unchanged into an ACD collection | Do not replace CC BY with an ACD-only notice. The CC BY attribution, licence link, modification indication, and other applicable notices remain attached to that material. | Identify the CC material and its licensor; keep its CC BY notice alongside the ACD notice. |
-> | CC BY-SA material copied unchanged into an ACD collection | Do not call the collection “ACD only”. Whether the result is a collection or an adaptation is material; if it is Adapted Material that is Shared, CC BY-SA attribution and ShareAlike terms still have to be met. | Identify the source, version, changes, and the terms that govern the CC BY-SA part. |
-> | ACD material added to a CC BY work | A contributor may choose CC BY for material they are authorised to license, but that label does not turn the upstream ACD grant into a CC BY-only grant or remove its provenance. | Mark which contribution is ACD and who has authority to apply CC BY to the added or combined material. |
-> | ACD material added to a CC BY-SA adaptation | Do not infer that ACD is a BY-SA Compatible License. The CC compatibility list is version-specific and narrow; a BY-SA adaptation needs its own documented licensing route, or the parts should remain separately licensed. | State whether the ACD contribution is separately licensed, expressly relicensed by someone with authority, or excluded from the adaptation. |
->
-> Two cautions limit this table. First, CC BY/CC BY-SA are content/data instruments, not an OSI software-licence finding; the medium does not decide whether a particular combination is an adaptation. Second, Creative Commons' compatibility list is not a blanket approval for every mixed work or every CC BY-SA version, and this note does not decide the carried-over CC BY-SA 2.5/3.0 questions or model-training/output cases.
->
-> The adverse side is practical: a mixed release needs provenance, separate notices, and a version-specific analysis. That is more work and can make a single downstream licence unattractive. This comparison is a review aid, not legal advice; where the classification or authority is uncertain, obtain permission or use material with a compatible grant.
->
-> Sources: [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en), [CC BY-SA 4.0 legal code](https://creativecommons.org/licenses/by-sa/4.0/legalcode.en), and Creative Commons' [BY-SA compatible-licence list](https://creativecommons.org/compatible-licenses/).
-
-**なぜこう答えるか**: ACD の「受領者に条件を課さない」と、第三者が既に与えた CC 条件を区別しないと、CC 素材を含む一つのファイル全体が ACD だけで自由になるという誤読が残る。向きごとに、条件が残る場所と、別ライセンスへ付け替える権限の所在を記録するのが審査で再現できる最小単位である。
-
