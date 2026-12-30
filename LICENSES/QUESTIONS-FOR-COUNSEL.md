@@ -147,7 +147,7 @@ reliance that matured before the owner's objection. It did not make a licence ir
 an ACD-type promise to the public, or establish protection for a later recipient who had not relied.
 The question for counsel is therefore which estoppel doctrine could protect which ACD recipient,
 on what facts, and with what scope after a purported revocation. It is not exhausted by whether
-Restatement section 90 reaches a bare licence.
+Restatement section 90 reaches a bare licence. Suppose an operator reads the notice and recommends a deployment, while its client alone pays for it without reading the notice. Both are within [§1.6](ACD-1.4.txt#L102-L107). Whose knowledge and expenditure count under §2.5? Would swapping the payer change either party’s ability to invoke the covenant under §5.3?
 
 *The England and Wales paragraphs for (i) — estoppel as a shield (Harvey v Dunbar Assets), deeds (Law of Property (Miscellaneous Provisions) Act 1989 section 1), consideration (Collier v P & MJ Wright) and the revocation of a gratuitous licence (Fisher v Brooker, CDPA sections 16(2) and 92(1)) — were moved unchanged on 2026-12-02, when this file passed 1,000 lines; they are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side".*
 
