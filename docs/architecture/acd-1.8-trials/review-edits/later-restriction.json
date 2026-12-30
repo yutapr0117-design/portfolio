@@ -1,0 +1,14 @@
+{
+  "file": "FAQ-2.md",
+  "old_text": "一方 §2.2 は、\nDedicator が既に公開した写しについて「さらなる条件・制限を課すこと」を、この Dedication の何も許さない\nと述べ（*\"Nothing in this Dedication permits the Dedicator … to impose any further term, condition, or\nrestriction\"* —— 禁止の文ではなく、許す根拠が無いという文・2026-11-27 に言い換えを本文に寄せた）、",
+  "prior_17": "一方 §7.1 は、公開された写しについて、Dedicator が後から足す条件や制限は、与えたものを狭めない\nと述べ（*\"Under its terms, no further term or restriction, silence, delay or non-enforcement by the Dedicator\nnarrows what it gives for any copy of the Work made available\"* —— 課すことを禁じる文ではなく、課しても狭まらないという文）、",
+  "proposal_18": "一方 §7.1 では、献呈者が後から足した条件・制限、沈黙、遅れ、不行使は、この献呈の与えるものを狭めない。既に公開した特定の写しだけに限る語はない。ただし別の素材に新たな許しを生む規定でもない。ここで定めるのは、制限を足した場合の献呈上の効果であり、",
+  "evidence": {
+    "7.1": "no further term or restriction, silence, delay or non-enforcement by the Dedicator narrows what this Dedication gives",
+    "5.1": "collateral means"
+  },
+  "review": "新規基準 2",
+  "reason": "従来の案は§7.1を既に公開した写しに限る。1.8ではその限定がなく、条文が与えるものを対象とする。",
+  "case": "再取得しないまま条件改定を知った人と改定後に同じ対象を得た人で、後から許しを削れるという結論が出ないか。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
