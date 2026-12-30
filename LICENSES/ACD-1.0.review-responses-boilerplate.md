@@ -371,7 +371,7 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > Josh Berkus called the wording for copies already distributed [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L32-L37).
 > Berkus explained that revocation would be hard to carry out unless it followed automatically from stated terms.
 > Berkus also [knew of no attempt to claw back old versions](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L37-L39).
-> This leaves the practical need for repetition unproven.
+> We know of no such case involving a dedication, so the repeated words are caution, not a response to an event.
 > Whether "irrevocable" holds under a given law is a separate question (`ACD-1.0.review-responses-clauses.md`, §2).
 
 **根拠と逆側（2026-12-28・issue #21788）**: 3 通とも MIT-I の審査（`license-review` 2025-08-14・15）の通で、ACD 宛てではない。
