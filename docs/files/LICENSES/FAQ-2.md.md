@@ -19,7 +19,7 @@ canonical-ref: LICENSES/FAQ.md (1 冊目) / LICENSES/ACD-1.4.txt (答えを当�
 ## How
 
 - 各問の形は 1 冊目と同じ（答えの材料になる英文 + 日本語の補足 + 「前の版」「1.5 草案では」の注）。
-- Check 460 (b)(d)(t) は FAQ の項番を 2 冊を連結して数える（`checks_license_self_reporting.py`・2026-12-01）。`review-responses.md` の「使う側 35 問 / プロセス 5 問」と 1 冊目の mirror の「A. 使う側（35 問）」は 2 冊の合計。
+- Check 460 (b)(d)(t) は FAQ の項番を 2 冊を連結して数える（`checks_license_self_reporting.py`・2026-12-01）。`review-responses.md` の「使う側 35 問 / プロセス 6 問」と 1 冊目の mirror の「A. 使う側（35 問）」は 2 冊の合計。
 - 他の冊から A22〜A35 を引くときは `FAQ-2.md` を名指す（`FAQ.md` A24 の形は 2026-12-01 に `FAQ-2.md` A24 へ直した。文の形「FAQ A24」は冊を名指さないのでそのまま）。
 
 ## Constraints
