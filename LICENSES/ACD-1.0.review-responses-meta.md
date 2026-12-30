@@ -100,8 +100,8 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > McCoy Smith's argument about the termination clause, wrote that Smith was ["forcing a legal outcome, implicitly saying that developers don't have a claim so
 > their opposition is unreasonable, when many, many strongly disagree with that
 > position"](rounds/2026-08-license-review-openmdw-chestek-cmi-removal-appeal-forcing-outcome-observed.txt#L110-L112).
-> They were writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a person who uses the Work can bring
-> whatever claim they have over training on their own work and lose nothing here. The text does not say
+> They were writing about a licence that ends when the recipient sues for copyright infringement. In ACD-1.4 no permission terminates under it, for any reason (Section 10.4), so a recipient who sues over training on a separate, undedicated work keeps the permissions received here.
+> If the claimant also dedicated the material in dispute, §§5.1 and 6.1 may constrain that claim. Keeping an incoming permission says nothing about the merits of an outgoing claim. The text does not say
 > whether training needs permission.
 >
 > Two things do reach other people, and they should be told. A contributor's material goes in on the
