@@ -116,6 +116,7 @@ EFFECT_MARKERS_468U_BY_VERSION: dict[str, dict[tuple[str, str], str]] = {
         ("2.7", "need not determine which of them is effective"): "You need not determine which is effective anywhere",
         ("6.5", "takes away nothing that another Section gives by its words"): "takes away nothing another Section gives by its words",
         ("9.2", "treated as severed there only"): "is severed there only",
+        ("5.5", "Sections 2.5(d), 5.1, and 5.2 do not reach"): "Sections 2.5(d), 4.3, 5.1, and 5.2 do not reach",  # 議題 217 (4.3 を列に足した)
     },
 }
 
