@@ -101,3 +101,25 @@
 > If a contractor applies a measure to a collection at the Dedicator’s direction, Section 5.6 may leave open whether the Dedicator has waived the power to forbid circumvention to exercise permissions over the Work inside it. Section 5.2 expressly addresses measures applied for the Dedicator to a copy of the Work.
 
 [GPL-3.0 §3](https://opensource.org/license/gpl-3.0) は頒布する側の放棄を対象作品の権利行使に結び、設置者をこの形で限定しない。[米国法 17 USC §1201(a)(3)(A)](https://www.law.cornell.edu/uscode/text/17/1201) の権限の有無と、D が禁じる力を放棄したかも別である。据え置きでも追案でも回避の適法性は断定できない。[OSD 3](https://opensource.org/osd) に関わる改変の許し自体は 2.2 に残る。[新規基準 3](https://opensource.org/licenses/review-process) に照らし、改変に必要な取り出しを D が禁じ得るかを比べる。
+
+## 追加の検討案　一つの管理番号で複数の作品を指す場合に番号全体の削除まで許せるか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §5.2 を対象とする未採決案。付した人と、その番号が表す情報を許諾できる人は一致しないことがある。設置の委託とは別の問題になる。
+
+**置換前**
+
+> including numbers or codes representing that information.
+
+**置換案**（空白区切りで 7 語から 33 語、差は +26 語）
+
+> including numbers or codes representing that information. If a code identifies several works, the Dedicator authorises its removal or alteration only to the extent the Dedicator may do so for all of them.
+
+一つのカタログ番号が自作プログラムと他社の音声をまとめて示す。献呈者が番号を付けても、他社の情報を消す権限まで推定しない。
+
+同じ形式の番号が自作プログラムだけを指し、献呈者に全ての権限があるなら従来の許しを残す。
+
+**採用した場合の不利益**　分離不能の識別子を持つ受領者には、どこまで変更できるか調べる費用が増える。§6.1 と重なる可能性もある。
+
+§5.2 の許可と不行使の約束を別に読む。第三者の権利があるとの推定や、識別子の保存義務は設けない。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
