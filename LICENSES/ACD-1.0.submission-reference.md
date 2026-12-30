@@ -625,6 +625,8 @@ not uniquely usable only by the submitter", which attributed the item to the cur
 OSI's 2023 announcement and the Working Group's recommendation, not in that page; `ACD-1.0.review-readings-13.md`
 §1.591, whose reading (3) quotes the earlier sentence.)*
 
+**Try changing just the licensor (ACD-1.4).** In two hypothetical releases of the same program, give the Steward in one and an unrelated publisher in the other the same rights, power to license the same patent claim and applicable law. Give each the same §16.2 notice and have a recipient sell the same build. Sections 4.2 and 8.1 use the act, the subject matter and the rights held. Where would the identity switch change that recipient's permission? Now ask each publisher to distribute a *modified licence text* under the reserved name. Section 16.4 does distinguish them, subject to its version rule. The argument for reuse depends on the separation in §16.6. If distributing the program required that second act, the argument would fail. Section 10.2 lets the recipient omit the licence text altogether.
+
 **Structural evidence (verifiable in one command each).**
 
 | Property | How to check | Result |
