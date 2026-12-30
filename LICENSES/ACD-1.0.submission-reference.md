@@ -563,7 +563,7 @@ unambiguously in the new-licence track and is expected to answer the questions t
 |---|---|
 | What gap do existing licences not fill, compared with the most similar approved licence(s)? | §1 and §2 of this message; clause-level comparison in `ACD-1.0.comparison.md` |
 | What legal review has it had, and was it drafted by a lawyer? | §5 and §E.1 — **no legal review, not drafted by a lawyer**, stated without hedging |
-| Can others use it, or is it usable only by the submitter? | §4b below, with commands that verify each claim |
+| How is reusability assessed under new-licence standard 1? | §4b tests whether an adopter needs edits and considers whether a change of licensor changes the result. Its examples illustrate potential uses. The [current submission checklist](https://opensource.org/licenses/review-process) does not separately request such examples, and the commands verify textual features only. |
 
 **What is not being asked for.** Approval would place ACD-1.4 in the set of licences that meet
 the Open Source Definition. It would not make it recommended, popular, or preferred; those are
