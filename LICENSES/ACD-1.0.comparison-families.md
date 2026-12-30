@@ -34,6 +34,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   behalf a system acts. Whether a particular trained model or output is a covered work,
 >   and which act triggers an obligation, must be assessed separately. A model's inability
 >   to perform a legal act does not establish that its operator cannot supply source.
+> - **Unmodified hosted software.** Under [OSL 3.0 §§1(c), 5](https://opensource.org/license/osl-3-0), letting an outside customer use even the Original Work over a network can count as External Deployment and must then be treated as distribution under §1(c). Use confined to the licensee does not meet that external-user test. Under ACD-1.4 §§10.1–10.2 a recipient operating the same program incurs no duty to license it onward or disclose source merely by admitting that customer. A service operator that is also the Dedicator should separately check the copy and service boundary in §5.2.
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
 >   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
 >   patent infringement claim alleging that a Contributor Version infringes — other than a
