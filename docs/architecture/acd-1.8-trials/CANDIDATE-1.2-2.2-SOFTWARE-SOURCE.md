@@ -64,3 +64,25 @@ B は 55 条のまま +2 語で、重複の数は同じ、許可の声・全称�
 2. 2.2 を「帰結で決める」と先に決めておくか。
 
 採った日に当て直す所: `CHANGES-FROM-1.7.md` の表の行（効果は 1.7 と同じと書く）、B15 の語の表に 1.8 の列。
+
+## 追加の検討案　実際の編集対象がソースコードと呼ばれない視覚的な開発環境を含められるか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §2.2 を対象とする未採決案。source と object という二語を残すかだけでは、図式のプロジェクトを編集しコードを出力する環境で、何を変更し配布できるかが伝わりにくい。
+
+**置換前**
+
+> in any form (including source and object code), by any present or future means.
+
+**置換案**（空白区切りで 14 語から 24 語、差は +10 語）
+
+> in any form, including source code, object code and the form a programmer prefers for modifying the Work, by any present or future means.
+
+制御処理を図で編集し、生成したコードと実行形式を同梱する。編集用の図自体も Work として指定した場合に §2.2 が及ぶことを明示する。
+
+図が最初から対象外である場合に、その図の提供を要求したり第三者の編集ツールに対する権利を追加したりしない。
+
+**採用した場合の不利益**　具体例を足すことで、開発者ごとに好む形式が違う場合に、どれを指すか判断する負担が増え得る。
+
+[OSD 2](https://opensource.org/osd) の編集形式への関心を可視化する案。個別リリースで編集物を実際に入手できるかは §4.2 の下でも別途確認する。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
