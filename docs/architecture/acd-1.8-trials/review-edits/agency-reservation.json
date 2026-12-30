@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.review-responses-clauses.md",
+  "old_text": "§6.3 撤回はできないが、*\"the disclaimer of reliance is given in every case\"*",
+  "prior_17": "§3.1 *\"The Dedicator withdraws any Reservation in respect of the Work that the Dedicator has the power to withdraw, whenever made, and disclaims reliance on every Reservation in respect of the Work.\"*（撤回は Dedicator に撤回の力が在る留保に限り、依拠の否認はすべての留保に及ぶ。他の権利者が自分の権利についてした留保を打ち消すものではない —— §6.1）",
+  "proposal_18": "§3.1 の撤回は、献呈者が他人の代理人としてだけ持つ撤回権を除く。同一の信号でも本人として撤回できる部分を確かめる。留保がいつ置かれたかは問わず、献呈者自身は作品に関するどの留保にも依拠しない。他人の権利に対する効力は §6.1 の限りで読む。",
+  "evidence": {
+    "3.1": "otherwise than solely as another person's representative",
+    "6.1": "affects no right held by anyone other than the Dedicator"
+  },
+  "review": "新規基準 3",
+  "reason": "1.7の撤回文には単に代理人としてだけ持つ権限を除く語がない。代理受託者が他人の留保まで消すとの説明は広すぎる。",
+  "case": "出版社が自社分と委託者分に同じ信号を出す。独自の撤回権がある部分と代理権しかない部分を分け、依拠の否認も別に判定する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
