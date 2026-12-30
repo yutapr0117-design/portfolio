@@ -120,3 +120,26 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 2. C なら、授権の 1 文を本文に置くか、`ADOPTING.md` の寄与の規約のひな型に置くか。Berkus 氏の意見に最も近いのは後者、Chestek 氏に近いのは前者。
 3. C なら、組み合わせの限りが消えることを受け入れるか、2.3 に別の形で残すか。
 4. A なら、委員会の 2019 年の注を知った上で残した、と `CHANGES-FROM-1.7.md` に理由を書くか。
+
+## 追加の検討案　非公開の招待制フォーラムで議論専用の表示を添えた場合に公開記録が要るか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §1.11 を対象とする未採決案。招待制の場を条文は含む一方、published with it を一般公開と読むと非公開の添え状だけに書いた表示の扱いが変わる。
+
+**置換前**
+
+> Material is excluded if it is marked, when sent, in the material or a record published with it, as being for discussion only,
+
+**置換案**（空白区切りで 23 語から 26 語、差は +3 語）
+
+> Material is excluded if, when sent, it is marked for discussion only in the material or in a record sent with it to the same destination,
+
+招待制の窓口へパッチと同時に「議論専用」と書いた添え状を渡し、どちらも参加者だけが読める場合を対象とする。
+
+同時刻でも投稿先とは無関係の相手への私信や後日の書き込みは、この変更だけでは提出記録に含めない。
+
+**採用した場合の不利益**　提出者を保護する一方、後の受領者は公開されない添え状を自分では確認できない。§10.4 の除外情報を提供する側の負担が増える。
+
+本人ごとの不参加表示と議論専用の表示は別。後者だけを変えると二つの証拠要件が分かれるので、併せて変えるかは別に判断する。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
+
