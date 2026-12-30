@@ -539,6 +539,8 @@ Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369)
 
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
 
+**An automatic trigger needs a term to breach.** Under clause 6 of the [PSF agreement for Python in the Python-2.0 text](https://opensource.org/license/Python-2.0), identify a material breach of that agreement before invoking automatic termination. A missed deadline in an unrelated supply contract does not establish one. For ACD-1.4, suppose a recipient becomes a Dedicator and breaches its own [§2.6](ACD-1.4.txt#L168-L182) identification undertaking. [§10.4](ACD-1.4.txt#L487-L490) supplies no forfeiture of the recipient’s upstream permissions. That leaves enforcement of the undertaking as a distinct question.
+
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
 
 ### A claim invoking the Dedicator’s own likeness
