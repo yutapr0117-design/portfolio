@@ -191,9 +191,9 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
 逐語は `rounds/2026-09-14-external-review-acd-1.1-draft-received.txt`。
 **リストには届いていない。公開アーカイブに無い。我々が発注したものでもない。**
 
-**レビューされたテキストは確かめた（仮定ではなく）**: オーナーが渡した現物は、
-**`LICENSES/ACD-1.1.txt` と byte 一致**
+**照合した対象は当時の草案。** [受領記録](rounds/2026-09-14-external-review-acd-1.1-draft-received.txt#L13-L20) によれば、オーナーが渡した現物は 2026-09-14 時点の `LICENSES/ACD-1.1-DRAFT.txt` と byte 一致した
 （`sha256 e61f9f6a278d8fa636cac01c887f3fd6b70c24e31e7b8587002e78c98a9bc3ba` / 38,432 bytes）。
+後に凍結した [ACD-1.1.txt](ACD-1.1.txt) は 35,203 bytes で、[凍結表](FROZEN.md) の SHA-256 は `79f54dc6cea8bde42df651ebbcccbf60aa943e44bf8219aed7e4caf4a2223b38`。以下の分類が対象にしたのは草案であり、1.1 確定版や提出候補 1.4 にも同じ指摘が当たるかは各版で照らし直す。
 **下の分類はすべて「現行の草案に当てて確かめた」結果なので、もし読まれたのが旧版だったなら、
 全部が別の成果物についての測定になっていた。**
 **⚠ そしてこの照合は分類を書いた*後*に行った** ——**書いている間、レビュー対象の同一性は
