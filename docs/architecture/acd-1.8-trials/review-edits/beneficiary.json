@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.review-responses-clauses.md",
+  "old_text": "- **Standing: not stated.** Section 5.3 lists the covenants a recipient may rely on as an intended beneficiary, and Section 2.6 is not on that list either.",
+  "prior_17": "- **Standing: stated.** Section 7.4 lets anyone who receives the Work rely on *\"every covenant and undertaking in this Dedication as an intended beneficiary, to the fullest extent the law permits\"*. Section 10.4 calls its duty an undertaking, so it is included. Whether a country's law gives effect to such reliance is for that law.",
+  "proposal_18": "- **Who may rely on the undertaking?** Section 7.4 includes recipients of Covered Material and persons who obtain, even indirectly, something made by a §2.3 act. It names them as intended beneficiaries to the extent law permits. The identification undertaking in §10.4 falls within that wording. A local right of action and the remedy available for a missing label still require separate analysis.",
+  "evidence": {
+    "7.4": "directly or indirectly, anything made by an act described in Section 2.3",
+    "10.4": "That undertaking binds that Dedicator",
+    "8.2": "an order to perform"
+  },
+  "review": "新規基準 6",
+  "reason": "受益者と明記されることを、損害賠償や差止めを確実に得られることと同一視させない。製品を間接取得した人も検討対象になる。",
+  "case": "装置の二次取得者は元のファイルを受け取っていない。§2.3の行為で作られた物かを先に確認し、表示の履行と金銭賠償は別に検討する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
