@@ -285,12 +285,12 @@ This question comes before the others, so it is answered first. The quotations a
 
 **If the list's view is that Section 4 does not make this a licence**, ACD-1.4 is not a candidate for approval in its present form. `ACD-1.0.review-responses-meta.md` Q20 records that as a ground for withdrawing, not for redrafting during the review.
 
-### 2. How ACD-1.0 differs from the closest OSI-approved licences
+<a id="2-how-acd-10-differs-from-the-closest-osi-approved-licences"></a>
+### 2. How ACD-1.4 differs from the closest OSI-approved licences
 
 **The gap, in one sentence, stated so that it can be falsified.** No OSI-approved instrument
 grants all three of these at once (section numbers of ACD-1.4, as in part 1): **(i)** a **patent
-licence that survives the transformation of the work into a model** and the outputs of that model
-(§8.4); **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
+licence for covered acts involving models and outputs where the infringing feature results at least in part from the content of the Work** ([§8.4](ACD-1.4.txt#L411-L425), including features the Work teaches or embodies). Merely using a training file does not establish the origin of an independently developed feature. The remaining tests are **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
 (§10.1); and **(iii)** **no way for the licensor to end that patent licence under the licence's own
 terms** (§8.2). **Each has a neighbour among approved licences. The three together do not.** Naming
 the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
