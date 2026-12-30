@@ -190,7 +190,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > terms, including Section 4's redistribution requirements where applicable. If
 > both are offered together (AND), adding CC0 does not delete the terms governing
 > Apache's patent grant. The offer and the rights held still need to be identified;
-> attaching two files is not a complete description of that arrangement.
+> attaching two files is not a complete description of that arrangement. Consider a repository with an Apache-2.0 engine and a separately authored CC0 examples directory. This allocation by component gives no choice of two licences for the examples. For a patent on a method taught only there, identify an Apache Contributor and a qualifying contribution under §3 before relying on the engine's patent terms. Sharing an archive establishes neither.
 >
 > The difference relevant to ACD's gap claim is therefore an express patent grant
 > without those conditions or termination, including the defined computational-use
