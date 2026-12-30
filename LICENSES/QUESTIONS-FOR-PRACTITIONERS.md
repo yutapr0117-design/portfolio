@@ -79,6 +79,8 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+**A toolpath and a part.** A program processes an ACD drawing, writes machine instructions and cuts a spare part. Can you identify which features of the part came from the drawing and which came from the operator’s independent settings? A file of instructions may be data under §1.7. Calling the file an output does not put the physical part in the list of data in §8.4. For manufacture, [§8.1](ACD-1.4.txt#L388-L395) raises separate questions about derivation and the subject matter causing any infringement. Record an unresolved answer if you lack the drawing or the relevant claim.
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
