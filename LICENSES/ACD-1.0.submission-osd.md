@@ -652,3 +652,43 @@ view rather than ours. Under the moderators' notice (register B14) the owner, no
 questions.
 
 **Added 2026-11-16 — a lead to the FSF's own record, not the FSF's words.** Mike Linksvayer, who said in the message to be then working at Creative Commons, on `license-discuss` 2011-08-08: [*"The exception that proves the rule is the CC0 public domain dedication, which is GPL-compatible and with the FSF we recently recommended for software if public domain is the intention."*](rounds/2011-08-license-discuss-dual-licence-linksvayer-cc0-fsf-observed.txt#L49-L52) ([`review-readings-2.md` §1.253](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings-2.md?plain=1#L594), portfolio-2f). This is Linksvayer mentioning a joint recommendation by CC and the FSF in a list discussion, not a statement issued by CC; the FSF's own statement of 2011, and what it said later about CC0's patent exclusion, are still to be read from FSF sources before the self-check above relies on them. **Checked against the list on 2026-11-16**: the FSF's current entry for CC0 says (in the fetch tool's summary, not word for word) that it does not recommend CC0 for software because CC0 expressly grants no patent licences. If the 2011 joint recommendation happened as Linksvayer described it, the FSF's position has since moved on CC0 for software, and the reason it gives is the one ACD's §8 answers.
+
+### 3f. The same pre-flight for Fedora: would it accept code under ACD-1.4? (added 2026-12-30, issue 23140)
+
+**Why Fedora has a section of its own.** OSI's review page gives
+[*"approval of the license by Debian, the FSF or the Fedora Project"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)
+as an example of helpful information, and §3e covers only the first two. Fedora also matters more to
+our argument than the others: its 2022 decision to stop accepting CC0 for code is the clearest harm we can point to when asked
+why another text is needed ([`objection-map.md`](ACD-1.0.objection-map.md) O50). A reviewer can fairly ask
+whether the project we cite would accept ours.
+
+**The short answer: as far as we know, nobody at Fedora has looked at it. On the one ground Fedora gave for dropping CC0, ACD-1.4 is on
+the other side of the line. On the general test Fedora keeps the judgement to itself, and we cannot say how it would come out.**
+This is our own reading, not Fedora's. The passages are from Fedora's licence documentation and data as
+fetched on 2026-11-07 ([copy](rounds/2022-07-fedora-legal-cc0-classification-observed.txt)); that copy holds some passages and not the whole page.
+
+| What Fedora says | ACD-1.4 | Our reading |
+|---|---|---|
+| The 2022 reason, as LWN prints it: [*"licenses that preclude any form of patent licensing or patent forbearance cannot be considered FOSS"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L7) | It licenses patent claims (§§8.1, 8.4) and promises not to assert them (§8.6) | **On the right side.** One sentence needs reading to the end: §1.5 says that Covered Rights [*"exclude patent rights, which Section 8 addresses"*](ACD-1.4.txt#L91-L104). Someone looking for CC0's exclusion may stop at the first three words |
+| Fedora asks whether a licence [*"provides software freedom"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L224) without [*"burdens on users' exercise of its permissions"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L225-L226) that depart from community norms | No condition on You in respect of the Work, other than in Your capacity as a Dedicator (§10.1) | **No burden that we can find.** The norms are Fedora's to judge, and it calls them *"evolving"* |
+| All code in Fedora [*"must be governed by an _allowed_ license"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L230-L231) | It is not on Fedora's list | **Not met today.** A package under ACD-1.4 could not go in until Fedora had classified it |
+| Dedications to the public domain | §3 surrenders, §4 licenses independently (§4.4) | **The form is no bar.** The Unlicense and [Fedora's own public-domain entry](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L115) are `allowed` |
+| A trademark exclusion | §11.1 grants no trademark right | **No bar.** The same exclusion in CC0 is called [*"nonproblematic from a FOSS licensing norms standpoint"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L41) in the press report of the announcement |
+| Content, which for Fedora includes [*"machine learning model files containing trained parameters"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L248), may be under a licence that gives no patent licence | §8.4 gives one for models | **More than Fedora asks for.** For model files this criterion gives §8.4 no support |
+
+**What stays against us.**
+
+- **Fedora's decision does not show that a text like ours is needed.** Asked what to use in place of CC0, Richard Fontana named
+  [MIT-0](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L27-L29), which says nothing about patents. The word in the criterion is *"preclude"*, and silence does not preclude
+  ([`against.md`](ACD-1.0.against-2.md) #290). ACD-1.4 clears a bar that approved licences already clear.
+- **OSI approval would not carry Fedora with it.** CERN-OHL-P-2.0 is approved by OSI, and Fedora's data lists it as
+  [`allowed-content`](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L210-L213), not for code. The two bodies do differ.
+- **A classification can change.** Fedora writes that its treatment of a licence [*"may change as"*](rounds/2022-07-fedora-legal-cc0-classification-observed.txt#L266) community
+  standards evolve. CC0 itself went from `allowed` to content only.
+- **The patent licence reaches only what the Dedicator can give without breaching a duty to someone else or paying them** (§8.5). A packager cannot tell from the
+  text whether a given author holds any claim, or one that they cannot license.
+- **There is no package to classify.** As we understand it, Fedora looks at a licence when a contributor brings it with something meant for Fedora
+  ([`OSI-APPROVAL-PLAN.md`](OSI-APPROVAL-PLAN.md) §3.6, in Japanese). No project uses ACD-1.4 now, so that door is closed until one does.
+
+**How to use this.** State that Fedora has not reviewed ACD. Cite the 2022 decision for what it shows: a widely used text was
+dropped for code because it withheld patents. Do not cite it as Fedora's support for this one.
