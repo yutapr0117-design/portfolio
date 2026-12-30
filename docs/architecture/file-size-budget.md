@@ -199,7 +199,7 @@ Status        : 本 increment で新設。Check 52 が本ファイルの BUDGET-
 | `.github/scripts/_lib_draft_counts.py` | 830 | 850 | `advisory` | Check 468n / 468s / 460 (x) の本体（語数・束・費用・件数同期）。2026-12-01 の束ね（#5404・#5405・#5785・#5799・#5929・#5995）で 560 → 821 行になり Check 454 の危険域へ入ったので登録した。次に鳴ったら予算を上げず、`*_selftest*` を別 helper へ移す。 |
 | `.github/scripts/scan_draft_ambiguity.py` | 643 | 875 | `advisory` | 草案の読みが割れる型 (a)〜(u) の候補を出す道具（Check 468ab / 468ah / 468af が関数を読み、measure_trial と measure_pr_tree が試作・PR の木で数える）。2026-12-17 に型 (u)（1 つの句の中の *X and Y or Z*・Hermes の issue 8995）を足して 763 → 824 行になり Check 454 の危険域へ入ったので登録した。次に鳴ったら予算を上げず、型ごとの関数（(r)・(s)・(u) など doctest つきの判定）を `_lib_ambiguity_types.py` へ無改変で移し re-export する。2026-12-23 に 832 行で advisory の手前に来たので、議題 125 の型 (v) を足す前にその形で分けた: `re` 以外に依らない型 (k) の 2 関数（`limiter_gaps`・`limiter_general_only`・199 行）を移して 636 行（出力は旧と byte で同じ・probe_draft_scanners は写す一覧を読み込みの時の import の閉包にした）。 |
 | `index.html` | 1364 | — | `protected` | CSP / JSON-LD / AI meta / AIO anchor の中核。整理する場合は C6 の 3 不変条件 (真実性 / 全公開面での整合 / digest 再生成) を満たすこと |
-| `llms-full.txt` | 1073 | — | `protected` | AIO 正本（ground truth）。削らない |
+| `llms-full.txt` | 1076 | — | `protected` | AIO 正本（ground truth）。削らない |
 | `AI2AI.md` | 915 | — | `protected` | AIO 正本（canonical）。削らない |
 | `docs/session-records/AI2AI-archive.md` | 865 | — | `archive-growth-ok` | セッション証跡。削らない |
 | `ChatGPT2ChatGPT.md` | 970 | — | `archive-growth-ok` | AI 間対話証跡。削らない |
