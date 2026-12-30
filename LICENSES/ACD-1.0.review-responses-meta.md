@@ -669,8 +669,8 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > version, the permissions already given stay as they were: the Dedication is irrevocable (Section 2.2)
 > and no permission terminates under it (Section 10.4).
 >
-> **If a notice does say "ACD-1.4 or later", the recipient can rely on 1.4.** The notice carries the
-> identifier, and Section 16.2 makes that sufficient notice of this version. ACD-1.4 gives the words
+> **First establish that the Dedicator is applying 1.4 to this material.** A changelog quoting an old “ACD-1.4 or later” notice may describe a removed component. For a present offer of 1.4 with an added option, the notice carries the
+> identifier, and Section 16.2 makes that sufficient notice of this version. ACD-1.4 itself assigns the words
 > "or later" no meaning. What they add, if anything, depends on the notice and the law that applies to
 > it. A Dedicator who wants a later version to apply can apply it when it exists, to material in which
 > they hold rights. That does not move a contributor's material for them.
