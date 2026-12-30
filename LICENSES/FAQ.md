@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -596,6 +596,58 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 
 **本文は、Dedicator に Work の保守・支援を義務づけない。** §13.3 は保守・更新・修正・サポート・防御と、提供を続ける義務を置かない。EU のサイバーレジリエンス法のように、法が公に対して課す義務は別で、§13.3 はそれを外さない（[英語の答え](ACD-1.0.review-responses-clauses-2.md)の、この法の問い）。
 §10.4 は、この Dedication の下で許諾が終了したり復活したりする仕組みを置かない。**本文による許諾を維持するために、更新や復活の手続を誰かへ依頼する仕組みは無い**、という範囲の説明である。第三者の許諾が必要な利用（§2.7・§11.4）や、素材の入手・来歴の確認・保守支援のために、他者の行動が必要になるかは別である。
+
+### B6. ACD を承認したら、OSI は次に何を通す約束をしたことになるのか（前例としての重さ）
+
+**問いの出所**: ACD に向けて問われた記録は無い。OSI の決める側は、別の提出で前例の重さを少なくとも 4 通で述べている（下の答えの引用）。（2026-12-31 追加・issue 24307）
+
+> **English (ACD-1.4):**
+>
+> *Addressed to a reviewer: "you" below is OSI.*
+>
+> **An approval would not bind OSI to anything, going by what its own decision-makers have written. But
+> it would be quoted at you, and we cannot prevent that.**
+>
+> People who decided these reviews have said how much an approval weighs. Russ Nelson, then chair of the
+> approval committee, wrote in 2008 that [*"Precedent is a bad word to
+> use"*](rounds/2008-05-license-review-iggy-nelson-precedent-is-a-bad-word-observed.txt#L23) and that
+> [*"if we've made a mistake, don't expect us to repeat
+> it"*](rounds/2008-05-license-review-iggy-nelson-precedent-is-a-bad-word-observed.txt#L29). In 2011 he
+> wrote that [*"precedents are instructive but not
+> limiting"*](rounds/2011-05-to-08-license-review-python-license-changes-observed.txt#L107). Pamela
+> Chestek wrote in 2025: *"We don't have stare decisis, but we strive for consistency and it's always
+> challenging to explain inconsistency to license submitters"*
+> ([lines 107 to 110](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L107-L110)).
+> That cost is real, and it would fall on you, not on us.
+>
+> These are the features of ACD-1.4 that a later submitter could point to, and what an approval would
+> and would not show about each.
+>
+> | Feature | What a later submitter might say | What the ACD-1.4 decision would not show |
+> |---|---|---|
+> | It names machine learning and grants permission for it (Sections 6.1 and 8.4) | "You approve licences with AI terms." | Anything about a licence that puts a condition on training, on models or on outputs. ACD-1.4 has no condition (Sections 4.3 and 10.1), so there was none to approve. |
+> | An AI wrote the words, and no lawyer has reviewed them | "Neither was a problem last time." | That either is safe. Both are disclosed as weaknesses. Another text would have its own defects. |
+> | A dedication, a licence and a promise not to sue stand side by side (Sections 3 to 5) | "A dedication is enough." | That a dedication without a licence would pass. ACD-1.4 grants a licence that does not wait for the dedication to fail (Section 4.4). |
+> | The patent licence has no retaliation clause (Section 8.2) | "Then a licence may be silent on patents." | Anything about a licence that is silent on patents; ACD-1.4 grants a patent licence (Section 8.1). Leaving out a power to end a licence takes nothing from the recipient; leaving out the patent licence may. |
+> | A patch is under ACD by default (Section 2.6) | "Inbound terms in an outbound licence are accepted." | This is the weakest row. The committee already declined to let one approval stand for that; see below. |
+> | One steward, one adopting repository | "Use is not required." | That a text with neither use nor a new purpose should be approved. |
+>
+> **You can say so in the decision.** In 2019 the committee recommended the LBNL BSD License with this
+> note about its default inbound licence: *"We would not encourage others to copy this mechanism or to
+> treat its approval as precedential"*
+> ([lines 44 to 46](rounds/2019-06-license-review-lbnl-bsd-chestek-inbound-broader-consistent-freedom-observed.txt#L44-L46)).
+> A note of that kind would change no word of ACD-1.4 and no permission under it.
+>
+> **The same limit applies to us.** These materials cite earlier approvals, among them the Unlicense and
+> the LBNL BSD License. By the statements above, those show what was accepted once, for another text.
+> They do not oblige anyone to accept this one, and we cannot use the LBNL approval as a precedent for
+> Section 2.6 at all.
+
+**なぜこう答えるか**: 「前例にはならない」だけでは、2011 年に Karl Fogel 氏が書いた実感（[*"just the same language as there, so we'd be hard pressed to reject the"*](rounds/2011-05-to-08-license-review-python-license-changes-observed.txt#L102)）に答えていない。引かれることは認め、何が示されないかを特徴ごとに言う。
+**いちばん近い項との違い**: [想定問答 Q35](ACD-1.0.review-responses-meta.md) は、裁判で承認を引かれる場合（OSI の外）を扱う。ここは、次の提出者が審査で承認を引く場合（OSI の中）を扱う。`against.md` と `against-2.md` は同じ Nelson 氏の文を、我々が前例を引くときの弱みとして記録していて、審査者の側の心配には答えていなかった。
+**逆側**: (1) Chestek 氏の同じ通は、許諾者の意図が全部の権利を与えないことだと知っていて承認するのは *"a bad precedent"* だと書いた。前例の害を承認しない理由に数える人が居る、ということである。ACD-1.4 には特許の許諾が狭く読める所が在り（索引の "Where the patent licence can be read narrowly"）、この理由は当たりうる。(2) McCoy Smith 氏（いまの委員長・当時は委員長ではない）は 2020-02-07 に、前例として引かれてきた古い承認を、いまの基準で見直すよう求めた（[該当の行](rounds/2019-04-license-review-cal-approval-observed-51of61.txt#L295)）。承認が後の提出で現に引かれていることの証拠で、「引かれても重さは無い」とは言えない。(3) 表の右の列は我々の読みで、決める側が認めた記録は無い。(4) LBNL の注は、長く使われてきた文を *legacy* として通したときのものである。新しい本文にその型の注を付けて承認した例を、我々は探していない。
+**合否**: (1) 「前例にならない」と言い切っていないか。(2) §2.6 の行を弱いまま示しているか。(3) 出す版を替える日に、条番号（§2.6・§3・§4.3・§4.4・§5・§6.1・§8.2・§8.4・§10.1）を当て直したか —— 1.8 で寄与の条を外せば、その行は消す。
+
 
 ---
 

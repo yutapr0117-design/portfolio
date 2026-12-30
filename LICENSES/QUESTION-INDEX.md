@@ -8,7 +8,7 @@ canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md
 
 # If you were going to ask — where the answer already is
 
-There are **518** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **519** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -192,6 +192,7 @@ Filename links open the referenced document; the section, question and register 
 | **What would show that your reading is wrong?** | **[`AS-OF.md`](AS-OF.md)** — a table of six readings (silence, B14, the gap, dedication-plus-licence, length, "B1 is a product of submitting") with **the observation that would falsify each**. Written before any reply arrived, so it cannot be fitted to one afterwards |
 | What would make you withdraw? | Four grounds, recorded in advance: [`submission.md`](ACD-1.0.submission.md) §E.2; [`against.md`](ACD-1.0.against.md) closing section |
 | If OSI approves this, will an AI company cite the approval in court? (put to the submitter of another licence on `license-review`, 2026-08-28) | **It could be quoted, and nothing in the text can stop that.** The question was about a termination clause; ACD-1.4 has none (§10.4). An approval would not decide who owns a work or whether a training use is lawful. [`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q35 |
+| If we approve this, what have we agreed to approve next? | **An approval would not bind OSI, going by what its own decision-makers have written, but it would be quoted at you.** Six features a later submitter could point to, with what the approval would not show about each; the default terms for patches (§2.6) are the weakest. The committee put a note against that use on one approval in 2019, and could do so here. [`FAQ.md`](FAQ.md) B6 |
 | How long do you expect this to take? | We do not set a figure. [`submission-reference.md`](ACD-1.0.submission-reference.md) §4a — the published rule is 60 days, the two AI-model licences in review this year took longer, and neither has an announced outcome in the archive we last fetched |
 | It is 5,879 words. Does someone who only wants to use the work have to read it, or ask a lawyer? | **Not to keep to the terms: they ask nothing of a user (§§2.3, 10.1, 10.2).** What the text cannot tell them is whether other people's material, personal data or patents are involved (§§2.7, 8.5, 11.4), and the §16.1 notice does not mention the first. A contributor, or an author applying it, should read it. [`review-responses.md`](ACD-1.0.review-responses.md) A3b |
 | Why is copyright, patents, trademarks and moral rights all in one document? | **[`against.md`](ACD-1.0.against.md) #102** — Rob Landley (author of 0BSD) holds they belong in separate instruments. §1.5 does separate them: Covered Rights excludes patents (§8), trademarks (§11) and moral rights (§12) by name. The live question is whether separate must mean a separate **document** — Apache-2.0 says no |
