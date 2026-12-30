@@ -97,6 +97,13 @@ The following analysis tests those provisions against the [Open Source Definitio
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
   terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
+  **What if the original author objects to the fork?** Keep the original file header in a
+  complete replacement source tree. [§11.3](ACD-1.4.txt#L511-L517) expressly distinguishes
+  keeping that notice from claiming the author approved the rewrite. Add a false approval
+  claim to the release notes and the interest protected by [§12.5](ACD-1.4.txt#L557-L560)
+  remains. Removing the claim requires no change to the source tree. ACD gives the author
+  no power under those clauses to insist on patch-only distribution. Local limits on
+  waiver still matter under [§12.1](ACD-1.4.txt#L535-L536).
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
