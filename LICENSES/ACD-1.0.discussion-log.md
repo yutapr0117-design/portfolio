@@ -159,7 +159,8 @@ found by pattern, so a lower bound; `ACD-1.0.review-readings-12.md` §1.585, in 
 **Why that is weaker than it looks.** MPL 2.0 revised an approved licence that thousands of projects used, had Mozilla's lawyers behind it, and had been
 discussed on a public list of its own. ACD is a new text with one adopter, the steward's own repository, and no lawyer's review. The MPL case shows
 that going on after silence was not held against that licence; it does not show the same for a new one. Five of the 15
-messages are from 2026, as many as in any year, so the advice to go to `license-discuss` first is not fading. And part of our silence may be
+messages are from 2026. That establishes recent examples. Five messages could concern one submission or five.
+To infer a trend we would need distinct submissions receiving the advice and the total eligible each year, with comparable archive coverage. Part of our silence may be
 non-delivery: at least three of the project's posts were rejected in moderation, one of them the request about ACD-1.1 (`ACD-1.0.against.md` #215).
 
 **What a submission should therefore say, as facts for the owner to put in their own words:** when each text was posted and whether it arrived, that no one
