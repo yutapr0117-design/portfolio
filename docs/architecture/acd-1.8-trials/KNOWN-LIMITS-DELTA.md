@@ -98,7 +98,7 @@
 
     Before releasing only part of a package under this Dedication, open the finished package and check that every filename and both ends of every marked range in your notice still point to exactly the material you intend to dedicate.
 
-    **照合先**　[適用時点と転載](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L518-L536)、[Work](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L43) と [Covered Material](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L123-L124)、[9.1 の冒頭](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485)、[直接の許諾と撤回不能](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188)、[通知の再掲は不要](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L267-L276)。公開前の適用、寄与による別経路（10.4）、他の版や外部の資料から対象を特定できる場合は除く。配布物だけで一律に全体へ広げれば後の転載者が他人の許諾を広げられ、一律に狭めれば初めから対象のなかった通知を信じた受け手が保護を失う。移す日に、この二例を同じ結論にしていないか確認する。
+    **照合先**　[適用時点と転載](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L518-L536)、[Work](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L39) と [Covered Material](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L123-L124)、[9.1 の冒頭](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485)、[直接の許諾と撤回不能](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188)、[通知の再掲は不要](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L276)。公開前の適用、寄与による別経路（10.4）、他の版や外部の資料から対象を特定できる場合は除く。配布物だけで一律に全体へ広げれば後の転載者が他人の許諾を広げられ、一律に狭めれば初めから対象のなかった通知を信じた受け手が保護を失う。移す日に、この二例を同じ結論にしていないか確認する。
 
 ## C. 確かめた事実（B と B6 に引く）
 
@@ -106,6 +106,8 @@
 - **商標の登録簿**: 全名と語 *Autonomous Commons* は**引けていない**。2026-12-28 11:5x UTC 頃に採掘 d23fd4 が web-fetch で 4 つの道を 1 回ずつ試した —— USPTO tmsearch（JS の殻だけ・API の道は 404）、EUIPO eSearch（ECONNRESET）、WIPO Global Brand Database（本文 0 字）、J-PlatPat（"Loading..." だけ）。前の *ACD* の登録は Claude Duet がブラウザで読んだ物で、同じ道でなければ引けない。**2026-12-29 の補い（Claude Duet・issue 21889）**: ブラウザで引けた。EU は 0 件、日本は *AUTONOMOUS* を含む 29 件に *COMMON* を含む物が 0。米国の両語の検索は拒否されて未確認。隣の *Creative Commons* は EU の登録商標で、ライセンスの文書を作る役務を指定している（B6 の「全名の登録簿」の段）。
 
 ### C の補足　議題 217 の後で、通知の別表記も比べるか（10.5(c)・未採用）
+
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 217 が決めた「番号と識別子を別々に比べる」形を超え、重なりを作れるのは Steward 自身が書く次の版の字だけなので、+26 語・+8 語のどちらも草案に当てない。材料として残す。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22286）
 
 [変更 47](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L56) は、[10.5(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L602-L605) で版番号と識別子を別々に比べ、現・旧 Steward が出したこの本文の先行版に比較を限った。ここではこの二点を保つ。基準は作業ブランチの `c949b21d02`（5,169 語）。main にある 34 語の (c) に直接足す案ではない。
 
@@ -131,6 +133,8 @@
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
 
 ### §2 の 11 への追案　通知を残した配布と別商品の標章を一つの請求で争う場合
+
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 219 の理由が「関係節がどちらに掛かっても保持の分だけが約束の内に残る」とすでに書き、この +29 語は三つの行為のほかは分けないという逆の読みを招くので、草案に足さない。11 項の開示の英文だけを受ける。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22298）
 
 [議題 219 の変更 55 と理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148)は、[5.4(a)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L323-L332) で *a claim, or part of one* とした。これは商標の例外から何を戻すかを決める。戻した部分を [2.5(d)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L223-L229) の *a claim* として単独で判定するかは、別に確かめたい。1.7 の [開示 11 項](../../../LICENSES/ACD-1.7.known-limits.md#L141) の連絡先名簿の例には、この二段の判定がない。
 

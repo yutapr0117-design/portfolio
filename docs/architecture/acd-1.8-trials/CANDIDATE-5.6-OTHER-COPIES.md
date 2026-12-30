@@ -92,6 +92,8 @@
 
 ## 1. 議題 212 への追案 —— 5.6 の第 2 文の直後に 1 文を足す
 
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 212 の理由（CHANGES-FROM-1.7.md・変更 41 の行）が「再配布した者を外す」型を "or condition obtaining a copy on" で閉じたと書いており、役務を開く前の再配布も同じ型で 9.1 が受け手に広い側へ倒すので、草案に足さない。開示 39 項の英文の案だけを受ける。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22290）
+
 前 *"what may be done with any copy of the Work."* → 後 *"what may be done with any copy of the Work. Nor does Section 5.5 let a term or measure disqualify anyone from obtaining a copy for having distributed the Work as permitted here."*
 
 議題 212 の字にだけ当てる。過去に Work を配布したことを失格理由にする場合に絞った。5.5 の例外が使えなければ 5.1 などを当て直す。5.1 違反なら [8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L460-L476) の責任制限の除外にも関わる。これだけで契約の有効性や個別の救済は決まらない。
