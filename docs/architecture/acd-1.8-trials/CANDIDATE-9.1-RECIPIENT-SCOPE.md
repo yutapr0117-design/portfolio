@@ -41,7 +41,7 @@ If §9.1 is recipient-specific, X can be selected for A while Y is selected for 
 
 > For each person separately, and only in that person's capacity as a recipient of Covered Material, the reading giving that person more permission and imposing less obligation prevails. This rule does not choose a reading by comparing one person's benefit with another person's burden.
 
-**Measured change:** +32 whitespace-delimited words in the proposed addition.
+**Measured change:** +44 whitespace-delimited words in the proposed addition.
 
 **Effect**
 
@@ -60,7 +60,7 @@ If §9.1 is recipient-specific, X can be selected for A while Y is selected for 
 
 > For Covered Material, the reading that gives every recipient the widest permission and imposes on no person more obligation than another reading allowed by these words prevails; a benefit to one person does not by itself justify an additional obligation upon another.
 
-**Measured change:** +26 whitespace-delimited words compared with the current second sentence.
+**Measured change:** +33 whitespace-delimited words compared with the current second sentence.
 
 **Effect**
 
@@ -79,7 +79,7 @@ Do not change §9.1. Add an English question and a known-limit entry stating:
 
 > Section 9.1 does not state whether “the reading giving You more” is chosen separately for each recipient of the same Covered Material or by a single comparison for all recipients. It therefore does not, by itself, resolve a conflict in which one reading gives A more permission but gives B a wider obligation.
 
-**Measured change:** +40 whitespace-delimited words in the disclosure sentence.
+**Measured change:** +53 whitespace-delimited words in the disclosure sentence.
 
 **Effect**
 
