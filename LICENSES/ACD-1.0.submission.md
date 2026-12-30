@@ -304,6 +304,11 @@ this one should be listed.
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
+   Check the identity and contact details in the outgoing message for both the
+   submitter and the known steward. If one person fills both roles, label both
+   roles beside the same monitored contact. Otherwise check each route with
+   its owner. Use details cleared for the public archive. Never infer consent
+   to publish an address from a commit or a private reply.
    The [published review process](https://opensource.org/licenses/review-process) requires the
    submitter to join and respond to questions. Subscription does not establish that a message
    passed moderation or reached the public archive; verify that separately in step 5.
