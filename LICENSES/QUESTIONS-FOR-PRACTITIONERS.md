@@ -101,7 +101,7 @@ Covered Rights and patent claims are concerned. Section 6.3 addresses reservatio
 **The question:** which signals do your systems actually read (robots.txt and its AI-specific
 user agents, `ai.txt`, TDMRep, licence fields in a model card or dataset card, C2PA assertions,
 HTTP headers), and when a work carries both this Dedication and such a signal, would your system
-see the Dedication at all? For one tool and version, report the signal it parsed, the action it took (fetch, skip, flag or defer), and whether that action came from a default or a local policy. If it would not, the clause speaks to a court but not to the machine
+see the Dedication at all? For one tool and version, report the signal it parsed, the action it took (fetch, skip, flag or defer), and whether that action came from a default or a local policy. Compare two saved responses with identical URL and body but different client profiles. Only one carries a reservation header. Which response did the loader see, and did it reuse a cached decision from the other profile? Neither observation identifies the rightsholder on its own. If the loader missed the Dedication, the clause speaks to a court but not to the machine
 it is written for (§6.5: *"a permission that an automated system cannot determine is, for the
 purposes of a work meant to be learned from, no permission at all"*).
 
