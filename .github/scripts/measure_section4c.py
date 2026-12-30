@@ -89,9 +89,18 @@ def resolved_reference(target: str, clauses: dict[str, str]) -> bool:
     >>> cs = {'1.2': 'A grant.\n       (a) First paragraph.\n'}
     >>> [resolved_reference(t, cs) for t in ('1.2', '1.2(a)', '1.2(z)', '1.2.3')]
     [True, True, False, False]
+    >>> cs["1.2"] += "       (a) Another paragraph.\n       (b) Only once.\n"
+    >>> cs["2.1"] = "Another clause.\n       (a) Its own paragraph.\n"
+    >>> [resolved_reference(t, cs) for t in ("1.2(a)", "1.2(b)", "2.1(a)", "1.2")]
+    [False, True, True, True]
     """
     m = re.fullmatch(r"(\d+\.\d+)(?:\(([a-z])\))?", target)
-    return bool(m and m[1] in clauses and (not m[2] or re.search(r"(?m)^[ \t]+\(" + m[2] + r"\)\s", clauses[m[1]])))
+    if not m or m[1] not in clauses:
+        return False
+    if not m[2]:
+        return True
+    labels = re.findall(r"(?m)^[ \t]+\(" + m[2] + r"\)\s", clauses[m[1]])
+    return len(labels) == 1
 
 
 def _path(ver: str) -> pathlib.Path:
