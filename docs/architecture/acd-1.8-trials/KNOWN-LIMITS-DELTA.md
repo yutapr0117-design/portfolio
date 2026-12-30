@@ -67,6 +67,33 @@
 
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
 
+### §2 の 11 への追案　通知を残した配布と別商品の標章を一つの請求で争う場合
+
+[議題 219 の変更 55 と理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148)は、[5.4(a)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L323-L332) で *a claim, or part of one* とした。これは商標の例外から何を戻すかを決める。戻した部分を [2.5(d)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L223-L229) の *a claim* として単独で判定するかは、別に確かめたい。1.7 の [開示 11 項](../../../LICENSES/ACD-1.7.known-limits.md#L141) の連絡先名簿の例には、この二段の判定がない。
+
+甲と乙はそれぞれ、P に含まれる商標入り通知を変えずに P を再配布し、別に P と無関係な商品にもその印を自社のブランドとして付けた。献呈者は商標権者であり、通知を残して P を配ったこと自体を違法だと主張する。商品の方は出所を説明するための言及ではない。行為も求める救済も同じで、**請求の組み方だけ**を変える。
+
+| 請求 | 5.4(a) の後で 2.5(d) をどう当てるか |
+| :-- | :-- |
+| 甲には通知を残した配布の中止と商品の標章の使用中止を別々に請求 | 通知だけを根拠にする前者は、許された配布をその内容ゆえに違法とする請求として約束が届く。商品の方は商標の例外に残る |
+| 乙には同じ二つを一つの請求の中で求める | 変更 55 の理由どおり部分ごとに読めば甲と同じ。献呈者は逆に、2.5(d) は請求全体を見るので、別商品も理由とする以上、通知の分にも約束が届かないと主張し得る |
+
+[1.12](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L113-L120) の単複は一件の内訳を決めない。[4.2](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L286) は表示を残す義務を課さず、[6.2・6.3](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L378-L388) は商標権を与えず、通知の保持を虚偽扱いしない。いずれも請求を分ける規則ではない。2.5(d) の *by reason of* に *only* はなく、別の根拠が加わるだけで約束が消えるという読みには難がある。[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) は通知の保持について甲と乙を同じに扱う読みを支えるが、8 自体には適用されない。不行使違反かどうかは [8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L460-L476) の責任制限の除外にも響く。商標法上の請求の成否はここでは決めない。
+
+**本文案（未採決・議題 219 反映後だけ）**　2.5(d) 末尾で、通知の保持・帰属の省略・指示的な言及の三つの行為に限って判定を分ける。
+
+前 *"holds through the Dedicator."* → 後 *"holds through the Dedicator. For this paragraph, if part of a claim rests only on one or more of the three acts listed in Section 5.4(a), that part counts as a separate claim."*
+
+一つの根拠が通知と新たな包装を合わせて初めて成り立つ場合に、通知だけによる部分を作り出す案ではない。採ると、商標以外の請求でもこの三行為だけに立つ部分を分ける一方、他の行為には分けないという反対の読みを招く。また、[7.5](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L435-L441) は譲渡時に 2.5(d) が届く請求の根拠になっている権利を扱う。部分を分けて約束が届くなら、訴え方に加えて、その商標権を献呈に従わせて譲る約束にも影響し得る。5.4(a) の列を変える時は数も見直す。
+
+**字を足さず開示する案**　請求の組み方で結論が変わる危険は残る。11 項に次を足す。
+
+> Section 5.4(a) singles out the part of a trade mark claim based solely on keeping the original notice. We read Section 2.5(d) as testing that part separately even if the same claim also challenges branding unrelated goods. Section 2.5(d) does not expressly say to split the claim. The promise gives no right to brand those goods.
+
+作成者 OpenAI Codex（ChatGPT、AI生成）。独立の読み合わせ・採決・法律家の確認は未了。
+
+### 1.7 から移す項
+
 すべて作成は OpenAI Codex（ChatGPT）の zip、取り込みと条文の照合は Claude（ドシエ c6f743）。PR 21836 と `docs/limits17-h-1228` の枝。
 - §2 の 37: 提出と公開の間だけ持った権利（ORDER17-0024）。担保権の時点（ORDER17-0045）は A のとおり 1.8 で閉じる。
 - §2 の 38: 支配だけを失った請求項（AC17X-0046）。§2 の 3: 管理団体の相互管理（SELECT28-0018）。§2 の 11: まとめた請求（SELECT28-0019）。§2 の 10: 狭い読みの主張と 2.5・5.3（RLY17-0016・SWITCH17 7113）。§2 の 22: 7.2 の全体（SWITCH17 7115）と持分（VCTR17-0011）。§2 の 21: 提供者が寄与者でない時（VCTR17-0012）。§2 の 27: 寄与ごとに測る −13 語の書き換えを採らない理由（FOCUS28-0004）。
