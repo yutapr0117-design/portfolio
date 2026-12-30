@@ -510,6 +510,10 @@ def round_table_problems(text: str) -> list[str]:
                                      for r in rows(text) if "_bad" not in r):
         out.append("台帳に読みの回の行 (発見元が「N 回目・」) が在るのに、読みの回の表が無い (議題 98)")
     for r in round_table(text):
+        # 同じ回の分類は排他的。理由の括弧内は lh_ids が除いている。
+        for left, right in (("high", "medium"), ("high", "skip"), ("medium", "skip")):
+            for x in sorted(set(r[left]) & set(r[right])):
+                out.append(f"読みの回 {r['n']} 回目の LH-{x} が {left} と {right} の両方に在る")
         for col in ("high", "medium", "skip"):
             for x in r[col]:
                 if x not in have:
