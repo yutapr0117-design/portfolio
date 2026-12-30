@@ -392,6 +392,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > - **The packager adds the utility independently.** Neither the packager nor the Dedicator takes on an identification duty under [Section 2.6](ACD-1.4.txt#L168-L182) just because the programs travel together.
 > - **The Dedicator directs the packager to add it.** The same two programs ship, but the Dedicator now causes the excluded utility to be included and undertakes to identify it in a form accompanying the Work. The duty concerns other software, yet it sets no terms for using that software and does not pass to the packager.
+> - **The Dedicator omits the identification in that second case.** Keep the author's express exclusion fixed. The omission raises a question about the Dedicator's undertaking under §2.6. It cannot supply the author's rights ([§2.7](ACD-1.4.txt#L184-L188)). A later mirror should check whether the separate permission given to the packager also covers the mirror. Section 10.2 of ACD cannot answer that question for the utility.
 >
 > The harder [OSD 9 objection](ACD-1.0.submission-osd.md#acd-osd-9-objection) concerns submission itself. If the author instead intentionally offers the utility for inclusion through a repository offering the Work publicly with an ACD-1.4 notice, without opting out, even a non-derivative utility can qualify under [Section 1.9](ACD-1.4.txt#L121-L128). Section 2.6 then makes the author a Dedicator for that contribution, within the limits of [Section 2.7](ACD-1.4.txt#L184-L188).
 >
