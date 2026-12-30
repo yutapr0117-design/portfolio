@@ -303,7 +303,7 @@ A manufacturer receives a demand under a claim within §8.1. No court has held t
 
 ### A Dedicator supplies a locked copy
 
-A Dedicator distributes a copy on locked media. The public-discussion text expressly promises in §5.2(a) that the Dedicator will not apply a restrictive technological measure. The candidate removes that verb from paragraph (a) and separately authorises circumvention, to the extent the law permits, for a permitted use of a copy protected by or on behalf of the Dedicator. Identify who applied the lock and what use the recipient proposes before invoking that authorisation.
+A Dedicator distributes a copy on locked media. The public-discussion text expressly promises in §5.2(a) that the Dedicator will not apply a restrictive technological measure. The candidate removes that verb from paragraph (a) and separately authorises circumvention, to the extent the law permits, for a permitted use of a copy protected by or on behalf of the Dedicator. Now keep the medium and purpose fixed, but let an independent distributor apply the measure on its own account. [Section 5.2(a)](ACD-1.4.txt#L283-L285) still addresses the Dedicator’s conduct. The [separate authorisation](ACD-1.4.txt#L306-L312) refers to measures applied by or on behalf of the Dedicator. It supplies no assurance about that distributor’s rights. Neither setting makes a particular device a condition of the [§4.2 grant](ACD-1.4.txt#L226-L232).
 
 [ACD-1.0 §5.2](ACD-1.0.txt#L238) · [ACD-1.4 §5.2](ACD-1.4.txt#L280).
 
