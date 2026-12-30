@@ -398,7 +398,7 @@ as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 p
 *"provided that You ensure that the recipient of the Product has access to any Notices
 applicable to the Product"* — a notice obligation that would travel with a model — whereas
 ACD-1.0 imposes none (4.3, 10.1). Second, §6.2 terminates all rights on patent litigation
-alleging that the Covered Source *or a Product* infringes; ACD-1.0 has no retaliation
+alleging that the Covered Source *or a Product* infringes. [Section 6.2](https://opensource.org/license/cern-ohl-p-2.0) also reaches proceedings seeking a declaration of invalidity or unenforceability of a patent licensed to the challenger under that licence, even without an infringement allegation. Merely voicing doubts or challenging a different, unlicensed patent does not satisfy that second trigger. [ACD-1.4 §8.2](ACD-1.4.txt#L397-L405) and [10.4](ACD-1.4.txt#L487-L490) contain no corresponding loss of permission. ACD-1.0 has no retaliation
 provision (8.2). **Third, and against us**: CERN-OHL was drafted for hardware, where "things
 made from the source" is the central case, so its authors had already solved in general terms
 the structural problem Section 8.4 solves for one artefact, so the idea of a grant that
