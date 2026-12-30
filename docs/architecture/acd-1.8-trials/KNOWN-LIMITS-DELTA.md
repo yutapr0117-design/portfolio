@@ -179,3 +179,25 @@
 - **swap 表の字の動いた条の数え直し**: 上の 855 行は 12-28 の枝で 6 条を数えた数。12-29 の `honbun/18-adopt-205-1228` で数えると字の動いた条は 18 で、該当は 1,975 行（ドシエの読み手）。`honbun/18-adopt-206-207-1229` で条ごとに比べると 30 条（REVIEW18 の読み手）。数は枝ごとに増えるので、移す日の草案で数え直す。REVIEW18-2108 の D 1,125 行のうち、2.3 の 61 行の照合語 *"that the Dedicator controls when this Dedication is applied"* は議題 207 の字で当たらない。
 - **数え方の注**（指摘の作成: OpenAI Codex (ChatGPT) · AI-generated IMPACT18-2153 の reports/IMPACT.md）: `swap.json` の clause17 欄には版の表記が混じる（例「逐条表の 1.7 の行」・版らしい字を含む行が 131）。条番号の直の一致で数えると多めに出る。上の 855・1,975 はこの数え方による。移す日に数え直すときは、版の表記を外し、1.1〜1.11 のような範囲を展開してから数える（Codex の調整では 1,987 が 1,949 になった。差は約 2% で、当て直しの規模は変わらない）。
 - 197 の (a)(c) で LH を立てたら、台帳（`ACD-1.6-LEGAL-HOLES-REMAINING*.md`）に同じ番号の行を足す（Check 510 が開示と LH を 1 対 1 で照らす）。次の LH の番号は、その日の台帳で確かめる。
+
+## F. 議題202（LH-150）の想定問答と未解決範囲
+
+A-19 の「想定問答へ」を、移す日にそのまま転記できる最小の記録にする。この節は本文・凍結ファイル・固定中の 1.7 の字を決めない。3.1 の *"otherwise than solely as another person's representative"* をそのまま読み、遺言執行者という資格を条文へ勝手に追加しない。
+
+### 再現できる反例
+
+- **本人としての行為**: 遺言執行者 E が、自分自身の Covered Rights に付いた Reservation を撤回する。E はこの場面では自分の権利の主体であり、他人の *representative* としてだけ行為していない。
+- **他人の代理としての行為**: E が被相続人 D の Work について、D の権利を管理する権限だけで同じ撤回をする。この場面は *another person's representative* と読めるが、E が遺言執行者であることだけから結論は出ない。
+- **同一行為の混在**: E が一つの通知で自分の権利と D の権利を同時に扱う。どの部分が 3.1 の撤回に入り、どの部分が Section 6.1 で他人の権利として残るかを本文は分けていない。
+
+受け手は、同じ通知を見ても ACD の許諾範囲を再現できず、撤回後の Reservation が残る前提で利用計画を立てるか、逆に残らないと誤認する。**採らない補い字**は *"including an executor or administrator"* のように資格名を本文へ足す案である。資格の成立・権限は準拠法ごとに異なり、固定本文の意味を変えるため、この作業表では採らない。**勧め**は、移す日の known-limits にこの三場面を残し、個別の法域を断定せず、受け手に「本人分と代理分を分けて確認する」よう明記すること。
+
+### 移す日に置く想定問答（2 問）
+
+1. **Q: Does “another person's representative” in Section 3.1 include an executor?**  
+   **A:** The 1.8 draft does not decide that status. An executor acting only for the deceased person's rights is a possible representative reading; an executor acting on the executor's own rights is not. The disclosure must state the uncertainty and must not treat the title alone as a rule.
+
+2. **Q: If one notice withdraws a Reservation for the executor's rights and for the deceased person's Work, what is withdrawn?**  
+   **A:** Do not infer a single result. Record the notice in two capacities, apply the 3.1 reading separately, and preserve the Section 6.1 limitation for rights of others. The transfer-day document should identify which capacity and which Work each statement concerns.
+
+移す日には、この2問を A-19（LH-150）と `LICENSES/ACD-1.7.known-limits.md` §33 の参照の直後へ転記し、**「遺言執行者を含む／含まない」と解決済みとは書かない**。#21885 の広い作業項目に含まれる表 A の行そのものは重複して直さず、ここでは失われていた反例・不利益・回答だけを固定する。
