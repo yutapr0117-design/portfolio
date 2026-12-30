@@ -241,8 +241,8 @@ analysis in this directory, much of which was written against 1.0; this page cit
 ## Status
 
 **ACD-1.0 was posted to `license-discuss` on 2026-08-26 and received ([the message as sent](rounds/2026-08-26-license-discuss-sent.txt)). No responses in the archive when last read, 2026-12-28 02:27 UTC.** (The November archives held seven on `license-discuss` and one on `license-review`, all on other licences. The December `license-discuss` archive held six, on two other topics; the December `license-review` archive held forty-two, on other licences — see `OSI-EVENTS-2026-12.md`.) That list is for general
-discussion — it is **not** the approval venue. Nothing has been submitted to `license-review`
-or to SPDX, whose October 2026 guidelines do not count use
+discussion — it is **not** the approval venue. No ACD approval request has gone to `license-review`. [Comments on other proposals](ACD-1.0.submission.md#L47-L50) do not open an ACD review. No ACD listing request has gone
+to SPDX, whose October 2026 guidelines do not count use
 [*"only by the license drafter"*](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L56-L56): only the steward's
 own project has applied ACD. OSI-approved licences [skip that review](rounds/2026-11-07-spdx-license-inclusion-guidelines-snapshot.txt#L30-L30).
 
