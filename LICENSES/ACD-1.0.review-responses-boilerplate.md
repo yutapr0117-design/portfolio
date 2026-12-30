@@ -180,8 +180,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > **Why the clause stays anyway.** Two reasons, and the second matters more for this review.
 > First, an instrument whose whole claim is that it imposes no condition cannot also have its
 > ambiguities resolved against the recipient; that would defeat the thing it exists to do.
-> Second, **a construction rule that fixes the direction is how ambiguity is kept from having
-> substantive effect.** Without Section 15.1 an ambiguous clause could be argued to
+> Second, **the rule helps when one reading includes every permission the other gives and adds another.**
+> If one reading allowed only making and another only selling, a recipient doing both would still need an answer. Section 15.1 supplies no ranking for that hypothetical. With nested readings, an ambiguity could otherwise
 > narrow a permission; with it, the text says the wider reading prevails in respect of the
 > Work, and Section 5.2(c) bars the Dedicator from asserting the narrower one. Removing the
 > rule would make the text look simpler and make its permissions less certain.
