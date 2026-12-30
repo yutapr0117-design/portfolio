@@ -365,6 +365,8 @@ A developer studies an old ACD executable to reproduce its file format. The publ
 
 After a business profits from permitted reuse, the Dedicator demands a share on the theory that the use lacked a legal basis. The public-discussion covenant addresses assertion of Covered Rights. The candidate also addresses a cause of action treating a permitted or purportedly permitted use as wrongful or without legal basis, and expressly excepts certain claims. Ask what the demand is for: an agreed payment for a supplied copy falls within a stated exception; a demand based solely on profitable reuse needs its own analysis.
 
+**Who made the demand?** Suppose the Dedicator supplies an expert valuation to a third party seeking restitution solely for the value of reuse. The first sentence of [ACD-1.4 §5.1](ACD-1.4.txt#L268-L278) covers assistance in asserting a Covered Right. The next sentence addresses the Dedicator’s own assertion of a wider class of claims. If the demand asserts no Covered Right, importing the first sentence’s assistance language into the second needs an argument. Check for a disguised assertion by the Dedicator before relying on that distinction.
+
 [ACD-1.0 §5.1](ACD-1.0.txt#L234) · [ACD-1.4 §5.1](ACD-1.4.txt#L268).
 
 ### A patent administrator needs the owner’s approval
