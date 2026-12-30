@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -127,6 +127,48 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   what the Dedicator can give, and not a condition on You.
 
 **なぜこう答えるか**: **表面の類似（AI に言及する）が反転を隠している**。この誤読は放置すると OSD 6 の議論全体を汚染するので、§3 の OSD 逐条でも先回りしているが、族比較としても独立に置く。「その直感は正しいが、この文書には当てはまらない」と述べるのが最短。**2026-12-26**: 直感が正しいことは我々の言い分だけで述べていたので、OSI の記事・審査での返信・理事会の議事録を並べた。前の 2 つが退けたのは制限であって、機械学習を名指すことではない。議事録は、AI 向けのライセンスが承認されることを前提に書いている。一人称と 1.0 の語は外した。逆側（承認された例が無いこと・条件が無いことは OSD 5 と 6 にしか答えないこと）は、英語の側に置いた —— 審査者が読むのはそちらである。
+
+### 制限つきのモデルを自分の素材で調整し、できた重みに ACD を当てたら、受け手は自由に使えるのか（2026-12-31 追加）
+
+> **English (ACD-1.4):**
+>
+> **No, not on the strength of the ACD notice alone.** The notice gives what the person who
+> tuned the model holds. The terms on the base model stay. If those terms restrict users or
+> fields of use, the whole model is not open source, whatever the label says. Approval of ACD
+> would not change that: OSI approves a licence, not each thing it is put on.
+>
+> Take Llama 3.3 as the base, and a tuned model published as one file of merged weights.
+>
+> | Question | Answer |
+> |---|---|
+> | What does the base licence ask? | Whoever distributes the Llama Materials, a derivative work, or another model that contains them must [*"provide a copy of this Agreement with any such Llama Materials"*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L19-L19). A model made or tuned with them must carry [*"“Llama” at the beginning of any such AI model name."*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L22-L22) Its acceptable-use policy is [*"incorporated by reference into this Agreement"*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L24-L24). |
+> | What does ACD-1.4 give on top? | The tuner's own rights, if there are any: the Llama licence leaves the tuner [*"the owner of such derivative works and modifications"*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L26-L26), as between the two of them. Section 2.7 says that ACD-1.4 reaches only rights the Dedicator holds and does not affect another person's. |
+> | Can a recipient separate the two? | Not in merged weights. Every number may owe something to both. An adapter file that is published apart, or the tuning data and code, can be separated. |
+> | Does the text make the tuner say that the base is restricted? | **No, and this is a weak point.** The promise in Section 2.6 to identify material covers what somebody submitted under other terms, or what Section 1.9 excludes. As we read it, a base model that the Dedicator took in is neither. |
+> | Does the notice mislead? | **It can.** The form in Section 16.1 says *"No rights in this work are reserved and no conditions are imposed in respect of it"*. Put on merged weights, a reader may take that for the whole file. Section 13.2 gives no warranty that use infringes nobody's rights, so the loss falls on the reader. |
+> | Would the tuner break Section 5.2(b) by passing on the Llama terms? | **Not by enclosing them, as we read it.** The Dedicator promises not to *"impose"* an obligation in respect of the Work, and these come from Meta. A model page on which the tuner requires them of users in the tuner's own name is closer to the line. |
+>
+> **What a tuner should do.** Put ACD on the part that is theirs, and say what is not. For example:
+> *"The adapter weights and training scripts in this repository are released under ACD-1.4. The
+> base model is not; it stays under the Llama 3.3 Community License."* A notice applies ACD to the material that
+> it identifies (Section 16.2). If the weights are merged, do not present the file as an ACD release.
+> The naming rule above follows the tuner even for an adapter, because it binds whoever used the Llama Materials.
+> Where the base model is under MIT or Apache-2.0, merged weights can be passed on, with that licence's notices kept.
+>
+> **This is not special to ACD.** A preprint of 2025 that compared models with the software that uses them
+> found [*"35.5% of model-to-application transitions eliminate restrictive license clauses"*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L29-L29).
+> Another, of 2026, warns that [*"Practitioners cannot assume permissive labels confer the rights they claim:"*](rounds/2026-12-30-restricted-base-model-llama-3-3-and-licence-drift-preprints-snapshot.txt#L33-L33)
+> MIT put on the same weights has the same gap.
+>
+> **What counts against us.** ACD-1.4 is written for works that are meant to be learned from, so tuned models are where people
+> will want to use it. Its notice is more emphatic than MIT's, which makes a wrong label more
+> misleading. Nothing in the text warns the tuner. And whether weights carry any right at all is open (Section 9.2);
+> if they carry none, the base licence binds as a contract at most, and a person who never agreed to it may be freer
+> than this answer says. We have read one base licence, in extracts, and the two preprints in their
+> abstracts only. No lawyer has checked this.
+
+**なぜこう答えるか**: 上の節は「ACD は制限の側ではない」と述べるだけで、制限の側のモデルから作った物に ACD を付けた場合に答えていなかった。モデルに使うと名乗る本文で、いちばん起きやすい誤用である。「承認しても中身は開かれない」と先に言う。
+**逆側**: §2.6 と §16.1 の弱い所を自分から見せる。次版で、献呈者が自分で入れた他人の素材も名指す約束へ広げるか、通知の文を「私の権利は」に絞るかは、5 人の判断に残す。
 
 ---
 
