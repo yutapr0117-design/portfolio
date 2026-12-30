@@ -422,9 +422,34 @@ selects the first outcome for that sender. It does not settle the question for 1
 | **No number yet** §5, closing paragraph | The contract for the Dedicator's own paid service may tell the customer not to run, sell, or compete with a copy of the Work that the customer got elsewhere | OSD 1 and 6 | No. The licence itself carries no such limit: the permissions of §§4 and 8 stay on both readings, and so does every other person's. What would be lost is a promise about the Dedicator's separate contracts, which MIT and Apache-2.0 do not make at all. We think the words of §5.2(b) and §2.2 forbid the term, but a reviewer who looks for a ban on competing will stop here (added 2026-12-29) |
 | **E107** §3.2 | A society to which the author had entrusted the right may still ask for payment. This is a point the text leaves undecided, not one that has two readings: §3.2 cannot surrender what the author no longer holds | OSD 1 | No. The Dedication asks for no fee. The recipient's position can still be worse, as 3b-ii says |
 | **E96** §3.2 | None is worse for a recipient. The doubt is whether the Dedicator keeps claims for the past | OSD 1 | No |
-| **E92** §1.2 | A performer's moral rights are not waived | OSD 3 | No. The text asks for nothing, and many approved licences do not mention moral rights |
+| **E92** [§1.2](ACD-1.4.txt#L72-L77) | A performer's right to object to distortion falls outside both defined classes | OSD 3 | No condition is imposed. Whether the performer can block [distribution of the edited recording](#acd-e92-voice) remains open |
 | **E90** §16.2, **E108** §1.4 | Some material, or some person's rights, turn out not to be under the Dedication | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii). The recipient may not know which |
 | **E93** §1.4 | A person who publishes material in which no right subsists is a Dedicator to no extent, so the promise in §5.2(b) binds nobody and the disclaimers of §§13 and 14 protect nobody | None directly | No. No permission is lost; what is lost is a promise and a disclaimer. *"May hold"* answers most of it, because nobody can be sure that no right subsists anywhere |
+
+<a id="acd-e92-voice"></a>**E92. Change only the voice prompt.** A programmer dedicates the code and a performer
+who did not write the public-domain script dedicates the recorded prompt bundled with it. The performer holds
+all rights in the performance and recording. A fork fixes a bug and distributes the result under ACD-1.4
+([§§4.1–4.2](ACD-1.4.txt#L222-L232) and [§4.6](ACD-1.4.txt#L257-L263) for the originals,
+[§16.3](ACD-1.4.txt#L663-L667) for its own changes). Leaving the prompt and its playback intact raises no
+distortion claim. Now splice the prompt in the same fork. Assume the performer could otherwise object to
+that distortion and neither release makes a [false representation](ACD-1.4.txt#L511-L517).
+
+[The three readings of E92](ACD-1.0.errata-2.md#L49) give different answers. If the right counts among
+[Covered Rights in performances](ACD-1.4.txt#L91-L100), §4 covers the edit and distribution. If it counts
+as a Moral Right, [§12.2 supplies consent](ACD-1.4.txt#L535-L546) even where the waiver fails. But §1.2
+speaks of authors. If the performer's right instead falls under the personality exclusion in §1.5,
+neither route supplies permission.
+
+The strongest reply is that [§11.4](ACD-1.4.txt#L519-L530) expressly preserves §5. Both
+[§5.1](ACD-1.4.txt#L268-L278) and [§5.2(d)](ACD-1.4.txt#L298-L304) extend even to uses the Dedication
+only *purports* to permit. Read that test by **act** and §4's permission to edit and distribute the
+recording suffices. The performer promises not to assert the right. [§15.1](ACD-1.4.txt#L604-L607)
+favours this reading where the words allow it. Read the test **right by right** and §11.4 expressly
+declines to grant personality rights, so even a purported permission under that right is hard to find.
+
+A statutory limit alone does not establish an [OSD 3](https://opensource.org/osd) failure.
+The question under [new licence standard 3](https://opensource.org/licenses/review-process) is whether
+the wording leaves a distributor needing separate consent for the second release.
 
 **E89, the one that matters.** The phrase was meant to fix *which content* counts: what was in the Work when the
 Dedicator released it. It can also be read to fix *who handed over the copy*. Pamela Chestek read a
