@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -446,6 +446,47 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > sentence of Section 2.9 beginning "No insolvency", as 1.0 and 1.1 wrote it, stated a result rather than producing it
 > (errata E30; rewritten in 1.2). That is recorded against
 > us at `against.md` #178.
+
+#### Q25 の続き. 借金を抱えた作者が当てた。債権者は、ただで手放した行為として取り消せるのか（2026-12-30・issue #24116）
+
+上の答えは、管財人が契約の履行を**拒む**話（§365）である。これは、献呈という**行為そのもの**を取り消す話で、使う法も期限も違う。担保を持つ貸し手の話でもない。
+
+> **English (ACD-1.4): the author was in debt when they applied ACD. Can the creditors, or a trustee in bankruptcy, undo it?**
+>
+> **In some cases, yes, and nothing in ACD-1.4 can prevent it.** "Irrevocably" (Sections 2.2, 3.1) binds the Dedicator. Creditors and courts
+> act under laws that no licence text can switch off, and those laws are hardest on gifts. ACD is given for nothing: You need
+> not accept, pay or do anything (Sections 2.3, 10.1).
+>
+> | Law | Who can act, and how far back | What must be shown | What protects a recipient who paid nothing |
+> |---|---|---|---|
+> | United States, [11 U.S.C. §548](https://www.law.cornell.edu/uscode/text/11/548) | The trustee; within 2 years before the petition | Intent to defraud; **or** less than *"reasonably equivalent value"* and a financial test, such as insolvency. The second route needs no bad intent | Little: §548(c) protects a person who took *"for value"* and in good faith |
+> | Germany, [InsO §134](https://www.gesetze-im-internet.de/inso/__134.html); outside insolvency, [AnfG §4](https://www.gesetze-im-internet.de/anfg_1999/__4.html) | The administrator, or a creditor; 4 years | That the performance was gratuitous (*"unentgeltliche Leistung"*). These two sections ask for no bad intent | In insolvency, a recipient gives back only what still enriches them, until they know, or must know from the circumstances, that creditors are harmed ([InsO §143(2)](https://www.gesetze-im-internet.de/inso/__143.html)) |
+> | United Kingdom, [Insolvency Act 1986 s.423](https://www.legislation.gov.uk/ukpga/1986/45/section/423) | A victim of the transaction, whether or not the debtor is insolvent; the subsections we read set no period | A gift or an undervalue, **and** the purpose of putting assets out of a claimant's reach or otherwise harming them | Little: [s.425(2)](https://www.legislation.gov.uk/ukpga/1986/45/section/425) protects a person who gave value in good faith without notice |
+> | Japan, Civil Code [Art. 424](https://laws.e-gov.go.jp/law/129AC0000000089); Bankruptcy Act [Art. 160(3)](rounds/2026-12-05-jp-hasanho-160-gratuitous-act-avoidance-snapshot.txt) | A creditor: 2 years from learning of it, 10 years from the act (Art. 426). The estate: gratuitous acts after payments stopped, or within 6 months before | Art. 424: the debtor knew that it would harm creditors. Art. 160(3) names no such knowledge | Art. 424(1): a recipient who did not know of the harm is safe |
+>
+> **What a user would face.** We found no decision that undid a licence offered to the public, open source or not; we searched once, which does not
+> show that none exists. These laws were written for a gift with one recipient who can hand it back. How a court would apply them to a
+> permission that anyone may already have used is open. A claim would most likely aim at what still has value: future use, and the right to sell the code again.
+>
+> **What the three footings add: a little.** The surrender in Section 3 gives away the asset itself. The licence in Section 4 is
+> non-exclusive and stands apart from it (Sections 2.4, 4.4), so a creditor who undoes the surrender must still deal with the licence. But the
+> licence was also given for nothing, so the same argument can be made against it, and Section 2.8 binds a later holder only *"to the fullest extent
+> the law permits"*. Section 2.9 says that nothing in the Dedication is, *"under its terms"*, suspended or revived by an insolvency. It says
+> nothing about a result that the law imposes.
+>
+> **Is this special to ACD?** Not in kind. MIT, Apache-2.0 and 0BSD are also given without payment, and none of them stops a creditor. **In degree, ACD
+> is weaker here.** It gives up every right it reaches, including later patents (Sections 3.1, 8.1), while a permissive licensor keeps the
+> copyright. A company that publishes one library in its ordinary work looks different from one that gives away its only product as it
+> fails, and ACD makes the second gift larger.
+>
+> **What people can do.** A company that cannot pay its debts should take advice before it applies ACD to anything valuable. A user need not
+> investigate: no permission depends on it (Section 2.3), and Section 13.2 already says that no Section is promised to be effective in any
+> jurisdiction. No lawyer has read this answer.
+
+**根拠と読み方**: 米・独・英の条と民法 424 条・426 条は、2026-12-30 に道具（モデルを通す）が返した一部の字で読んだ。米・独・英の多くは道具が数日前に蓄えた写しからで、民法 424 条は 2026-10-21 に蓄えた写しからである。原文の写しは `rounds/` に無い。破産法 160 条 3 項だけは写しが在る（これも道具を通した抜粋）。
+**逆側**: (1) 「撤回できない」を売りにする本文の弱点を、審査者より先に見せる。(2) 「ACD の方が弱い」は大きさについての我々の読みで、判決は無い。(3) 米国の州法、英国の s.238・s.339、フランス（[L632-1 の写し](rounds/2026-12-08-fr-code-de-commerce-l632-1-periode-suspecte-snapshot.txt)は在る）は、この表に入れていない。
+(4) 非独占の許諾が米国法の *transfer* に当たるかは確かめていない。当たらなければ §548 の行の危険は小さくなる。
+**本文**: 直さない。法が決める結果で、どの版の語でも閉じない（1.7 の開示の一覧は同じ点を 15 項に置く）。
 
 ### Q26. §5.2(a) の反 DRM 条項は、利用者への制限ではないのか
 
