@@ -475,9 +475,13 @@ from the complete repository file. The local check prints `OK` for all nineteen 
 
 ```sh
 # Use a fresh source cache for both commands; stop if the fetch fails.
-export GAP_CENSUS_CACHE="$(mktemp -d)"
-python3 .github/scripts/generate_gap_census.py --fetch &&
-  python3 .github/scripts/measure_patent_reach.py
+(
+  GAP_CENSUS_CACHE=$(mktemp -d) || exit 1
+  export GAP_CENSUS_CACHE
+  printf 'Comparison cache at %s\n' "$GAP_CENSUS_CACHE"
+  python3 .github/scripts/generate_gap_census.py --fetch &&
+    python3 .github/scripts/measure_patent_reach.py
+)
 ```
 
 The result line reads `# S2 or S3 with no condition pattern found: 0 []`, and the
