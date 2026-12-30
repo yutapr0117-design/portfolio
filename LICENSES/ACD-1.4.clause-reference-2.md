@@ -153,6 +153,69 @@ their own. (4) We read three countries' statutes, in short passages returned by 
 | **14.1** | 故意・重過失・死亡・身体の傷害の責任は、**それぞれ**法が除外を許さない場合には、§14 はそれを制限しない（T82・T102 の [*"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*](ACD-1.4.txt#L585-L592) で条件が 4 つすべてに掛かる）。そのうえで、法が許す最大限、Dedicator は、You に対しても他の誰に対しても、どの法理によっても、**この Dedication または Work の使用から生じる損害**（直接・間接・付随的・結果的・懲罰的（punitive）・懲戒的（exemplary）・特別の損害）について**責任を負わない**。その損害の可能性を知らされていた場合も同じ。この本体の語は 1.0 から変わっていない。1.0〜1.3 では §9.2 の列挙が §14 を挙げていなかったため、権利の無い機械生成物には免責が及ばないと主張する余地があった。この点は 1.4 草案で §9.2 側の列挙を外して手当てした（E72・T34） | 標準的な責任制限。全大文字は顕著性（conspicuous）表示（UCC の慣行）で、本文に在って初めて意味を持つとして、1.1 でも附属文書へ移さず維持した。**開いた問い**: *"ARISING OUT OF THIS DEDICATION"* は字面では、Dedicator 自身の約束（§5・§8.6・§12.2）の違反まで含み、GPL-3.0 の 16 条より広い。1.4 では、T83 で §14.2 の末文が約束（§2.5・§5・§8.6・§12.2）に反する主張や行使の責任を §14 の外に置き（T88 で §2.5 も）、§14.1 は法が除外を許さない故意・重過失・死亡・身体傷害の責任を外に置く —— 起草で決めた（§14.2 の行）。末文は責任を §14 の制限の外に置くだけで、救済の請求そのものを生む文ではない。残る問いは、請求の主張も権利の行使も伴わない §5.2(b) の違反と、§14.1 が誰を守るかで、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 第 9 問）に在る。**⚠ 逆側**: 狭めれば、効力の誤認など「この Dedication から生じた」別の請求に Dedicator がさらされうる。主語の *THE DEDICATOR* が、§1.4 の *to the extent* により保守者の権利の無い部分では保守者を免責しないと読める問い（T42）は、§13.2 との組で読むとして本文を変えなかった（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.19・問 9 (b)）。**T82（2026-11-16）**: 故意・重過失・死亡・身体の傷害の責任を先に除いた —— 縮減を認めない法域（ドイツ BGB 309 条 7 号（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`））で全部免責が全体として落ちる読みを避ける。先例は EUPL-1.2 §8 と Apache-2.0 §8（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.22） |
 | **14.2** | **§14.1 に従い**、法が**除外を許さない**責任は、**その法が許す最大限まで制限**される。§14 の残りは引き続き適用される。§2.5・§5・§8.6・§12.2 の約束に反して請求し、または権利を行使した責任は、§14 は制限しない（T83・T88）。第 1 文の *"Subject to Section 14.1, where applicable law does not permit a liability to be excluded, …"* は T126 による（1.0〜1.3 と T126 の前は *"does not permit the exclusion or limitation of a liability"* で、否定が除外と制限の両方に掛かり、続く「制限する」と食い違った。*Subject to Section 14.1* は、§14.1 が除いた故意・重過失・死亡・身体傷害の責任を §14.2 が制限し直さないため —— ドイツ BGB 309 条 7 号の除外も制限も禁じる線と合う）。1.4 草案は、1.0〜1.3 の自己参照（this Section）を *"Section 14"* と名指しにした（E57・0 語） | **条項全体が無効になるのを防ぐための**局所的救済で、§15.2（1.0 の §15.4）と同じ技法。旧い語は §14.2 だけを指すと読むと、指す先が無かった。名指しにした。T87 で残りの *this Section* も番号にし、1.4 に *this Section* は無い。**⚠ 逆側**: §15.5 に解釈規則を足す案は約 15 語かかり、その規則を読む人にしか効かない。**T83（2026-11-16）**: 末に *"Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 5, 8.6, or 12.2."*（T83 の時点の語。確定した 1.4 は [*"Section 2.5, 5, 8.6, or 12.2"*](ACD-1.4.txt#L594-L599)・T88 で §2.5 を足した・2026-11-27 注。§12.2 の *exercise* の約束のために *exercising a right* を足した・portfolio-30。*asserting a claim* に絞り、§5.2(b) の気づかずに破りうる約束を外した・portfolio-50）—— §14.1 の *"ARISING OUT OF THIS DEDICATION"* が Dedicator 自身の約束の違反まで免責すると読める問い（法律家への問い 9 (a)）を、起草で決めた（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.24） |
 
+### If I sell support or a warranty for my ACD project, does §14 cancel what I promised? (English, added 2026-12-30)
+
+**問い**（issue 22218）: 作者（Dedicator）が有料の保守や保証を別に約束したら、§14 はその約束まで消すのか。受け取った人は、自分で保証を売ってよいのか。
+
+**問いの出所**: ACD に向けて問われた記録は無い。Josh Berkus 氏は 2026-03-17 に、保守を約束させる別の提出へ [*"addressing technical defects is a matter for the support contract?"*](rounds/2026-03-to-04-license-review-first-questions-observed.txt#L123-L124) と返した。保守は別の契約に置く、という見方である。その契約をライセンスの免責が消すと読めるなら、保守を売る会社は採れない。
+
+> **English (ACD-1.4):**
+>
+> **A recipient may sell a warranty. A Dedicator's own paid promise should survive Section 14, but
+> ACD-1.4 does not say so, and Apache-2.0 and GPL-3.0 do.**
+>
+> **Where the gap is.** A company releases a program under ACD-1.4 and sells support for it. The support
+> contract says that the company pays if a fault in the program destroys the customer's data. That
+> happens. Section 14.1 says that the Dedicator is not liable *"on any legal theory"* for loss
+> *"arising out of this Dedication or the use of the Work"* (it is in capitals in the text). It leaves out
+> wilful misconduct, gross negligence, death and personal injury where the law does not let them be excluded,
+> and Section 14.2 leaves out some breaches of the Dedication's own covenants. Neither names a liability that the
+> Dedicator took on in another document.
+>
+> - **The support contract stands (we think this is the better reading).** The Dedication is *"this
+>   document"* (Section 1.1), and it takes effect with no agreement by anyone (Section 2.3). The support contract is
+>   a separate promise, about the same program, made to one customer for money. Sections 5.1 and 5.2(b)
+>   expect such dealings: both speak of *"a payment You agreed to make ... for a service that is not
+>   permission to use the Work"*. Section 13.3 says that there is no duty to support the Work; it does not say that
+>   the Dedicator may not take one on.
+> - **The company can argue the other way.** The words *"on any legal theory"* are not limited to
+>   claims under this document. Section 15.1 prefers the reading that gives the *"widest permission and the
+>   least obligation"*, and a claim for damages is neither. Section 15.6 switches off the rule that resolves doubt
+>   against the drafter, which would otherwise help the customer.
+>
+> No permission to use the Work depends on the answer, so we see no criterion of the Definition that it touches. It
+> matters to a company deciding whether to build a business on an ACD work.
+>
+> **What approved licences do:**
+>
+> | Licence | A promise made separately | A recipient who sells a warranty |
+> | :-- | :-- | :-- |
+> | Apache-2.0 | Kept: both the disclaimer and the limit apply unless *"agreed to in writing"* (sections 7 and 8) | May, but must indemnify the contributors for it (section 9) |
+> | GPL-3.0 | Kept: [*"except when otherwise stated in writing"*](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L44) and [*"or agreed to in writing"*](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L48) (sections 15 and 16) | May, for a fee (section 4) |
+> | MPL-2.0 | Not stated in sections 6 and 7 | May, on its own behalf only, and must indemnify the contributors (section 3.5) |
+> | MIT, BSD-3-Clause | Not stated | Not stated |
+> | **ACD-1.4** | **Not stated** | **May; no indemnity is asked (Sections 4.5 and 10.1)** |
+>
+> So ACD-1.4 is in the position of MIT here, and behind the two licences that companies most often compare it
+> with. Pamela Chestek described the Apache wording in 2022 as the way such clauses are generally written:
+> [*"We generally address it in the way that the Apache license does"*](rounds/2022-04-license-review-open-logistics-license-observed-12of15.txt#L494).
+>
+> **A recipient's own warranty is not limited by Section 14.** That Section protects *"the Dedicator"*
+> alone. Someone who passes the Work on and promises that it works answers for that promise.
+>
+> **What a Dedicator who sells support should do.** Put one sentence in the support contract: "Sections 13 and
+> 14 of ACD-1.4 do not limit what we promise in this agreement." A customer should ask for it.
+>
+> ACD-1.4 is fixed and cannot be repaired. Section 8.2 of ACD-1.5, of ACD-1.6 and of the 1.7 draft has the same gap. No
+> lawyer has read this answer.
+
+**なぜこう答えるか**: 「別の契約だから当然残る」だけでは、Apache-2.0 と GPL-3.0 がわざわざ書いている理由を問い返される。先に、書いていないことと、比べて劣る 2 本を言う。契約の側の 1 文で塞げるので、採る人には実害の小さい形を示せる。
+
+**有利な材料**: MIT と BSD-3-Clause も書いていない。受け手が保証を売るときに、ACD は Apache-2.0 と MPL-2.0 が求める補償を求めない。
+
+**逆側**: (1) 1.0 から 1.8 草案までのどの版にも在る隙で、正誤表に行が無い。番号を付けるかは 5 人体制の判断とした（「2 通りに読める所」の数を書く面が一緒に動く）。(2) 「契約が残る」は我々の読みで、どの国の法や判決にも当てていない。後の個別の合意が先の一般の免責に勝つという規則に頼れるかは、契約の準拠法しだいである。(3) §15.1 が責任の条に働くかは 1.4 の字に無い（1.6 の 9.1 は、免責の 8 条に働かないと書いて閉じた）。(4) Chestek 氏の文は、ドイツ法の下で *"to the extent permitted by law"* 型の免責が無効になるかを問う通の中の 1 文で、*agreed to in writing* の部分だけを勧めたものではない。(5) MPL-2.0・Apache-2.0・BSD-3-Clause の条は Debian の配布に入っている写しで、MIT は審査の通に引かれた本文で確かめた。写しを `rounds/` に新しく置いていない。
+出す版を替える日は、条番号（1.6 の本文では 8.1・8.2・5.4・9.1）と表を当て直す。
+
 ## §15. CONSTRUCTION AND SEVERABILITY
 
 解釈と可分性。**法域差・言語差に関わる条**（§15.2〜§15.4）と、**解釈の規則**（曖昧さの行き先は §15.1・§15.6、語の読み替えは §15.5）が集まっている。1.0 では 8 条あったが、1.1 で 4 条に減り、1.2 から 6 条になって、番号が動いた。1.0 の §15.5（Dedicator の作為・不作為・沈黙を、手放したものの復活・留保・縮小と読まない）は 1.1 で §2.2 に吸収され、§15.6（代理・組合の否認）は 1.1 で削られた。同じ 1.1 で削った 1.0 の §15.2・§15.3 は、1.2 で §15.5・§15.6 として戻した（E24・E25）。
