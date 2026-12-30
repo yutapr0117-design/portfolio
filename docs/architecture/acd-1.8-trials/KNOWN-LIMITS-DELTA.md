@@ -57,7 +57,7 @@
 5. **議題 197**（採った・束 1a・草案に当たっている）:
    - (1) **一番上に**（選んだ線の費用・LH なし）: 献呈者が公開の時までに置いた全部否定の通知（"not under ACD-1.8"・"not under ACD"）に当たるファイルは外れる。初公開の前の 1 行でファイルの著作権と 2.3 の特許の許諾が外れ、献呈者自身の手直しを含みうる。
    - 要望が混じった通知（"MIT instead of ACD-1.8; please cite us"）は他の条件に置く道を失い、ファイルは献呈に残る。MIT のつもりだった献呈者の側の費用。
-   - (a)（割れ・LH を立てる）: 古い版の否定 "not under ACD-1.6" が 1.8 を識別するか。議題 196 で乙が決まれば ACD は 1.8 の名でなくなり、識別はさらに弱まる（受け手に有利の向き）。(b) 素材を特定しない "Some files are not under ACD" は何も外さない（受け手に有利な推測）—— (a) の項の中の 1 文にし、割れの数に入れない。
+   - (a)（割れ・LH を立てる）: 古い版の否定 "not under ACD-1.6" が 1.8 を識別するか。議題 196 は乙を採った。略称の問題を除くため、同じファイルに “Outside the Autonomous Commons Dedication 1.6” と正式名で書いた場合も試す。版違いだけを切る未採用の文案は、10.2 の *"identifying this Dedication"* を *"identifying this Dedication without naming a different version"* に替える形（+5 語）。旧版だけを名指す文は現行版を外せなくなる。反面、新旧の両方を明示して除外する文まで無効になるので、この形は採らない。開示案は “Check the version the exclusion actually names, including a notice that names more than one version.” とする。(b) 素材を特定しない "Some files are not under ACD" は何も外さない（受け手に有利な推測）—— (a) の項の中の 1 文にし、割れの数に入れない。
    - (c)（割れ・LH を立てる）: 守秘の寄与では 10.2 の時は公開へずれ、10.4 の statement は提出の時のまま。
    - 1a は 10.2 の Reservation の 2 文と 10.4 を 1.7 の字のまま残すので、その割れ（1b 側の失う物）は 1.8 の開示にそのまま残る。外へ「10.2 を閉じた」と書かない。
 6. **議題 198**（採った・草案に当たっている）: 7.1 から *"for any copy of the Work made available"* を消すと、本文に残る *made available* は 5.2 の 2 か所と 10.4 の 1 か所になる（10.4 は守秘の寄与が献呈される時を決める語。2026-12-29 訂正: 旧文は「5.2 の 2 か所だけ」で、10.4 を落としていた。指摘の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の DISCLOSURE-SYNC、照合: Claude ドシエ c6f743 の読み手）。2 項（LH-4）に英語で 1 文: 7.1 で消したのは 5.2 を狭める意図ではない。5.4(a) で、7.2 に入る人と提出者は、義務を 5.4(a) の外に置く読みを失う。
