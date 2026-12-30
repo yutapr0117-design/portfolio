@@ -95,7 +95,7 @@ screens has done what §4.2 permits, so the question is what is left to sue on.
 | Copyright in the screens, icons, style sheets | A Covered Right: surrendered (§3.1), licensed (§4.1), and not to be asserted (§5.1) | Good |
 | Registered design | The words leave three readings, disclosed as [E115](ACD-1.0.errata-2.md) | Open |
 | Imitation as such, with no need to show confusion. Japan: supplying goods that imitate [*「他人の商品の形態」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L24) (the form of another's goods), for three years [*「日本国内において最初に販売された日から」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L28) (from the first sale in Japan). Germany: taking unfair advantage of [*"die Wertschätzung der nachgeahmten Ware"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L33) (the reputation of the imitated product) | **Inside the promise, in our reading.** The second sentence of §5.1 covers *"any claim or cause of action, whether now known or unknown, that treats as wrongful"* a permitted use of the Work, and this claim is under none of the four exceptions: it is not a patent, a trademark or a name, a false statement, or an agreed payment | Good |
-| The look as a sign of origin. United States: [*"trade dress infringement"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17). Japan: a [*「商品の容器若しくは包装」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L23) (a container or package) that shows whose goods they are, where confusion follows. Germany: an imitation that causes [*"eine vermeidbare Täuschung der Abnehmer"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L32) (an avoidable deception of buyers) about its origin | **It can be read two ways.** §5.1 excepts claims *"under trademark rights or rights in a name"* | Bad, until settled |
+| The look as a sign of origin. United States: [*"trade dress infringement"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17). Japan: a [*「商品の容器若しくは包装」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L23) (a container or package) that shows whose goods they are, where confusion follows. Germany: an imitation that causes [*"eine vermeidbare Täuschung der Abnehmer"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L32) (an avoidable deception of buyers) about its origin | **It can be read two ways.** §5.1 excepts claims *"under trademark rights or rights in a name"*, and also claims *"for a false statement or representation (Section 11.3)"*, which reaches a false statement that the Dedicator *"is associated with a work"* | Bad, until settled |
 
 **The two readings of the last row.** *The promise covers it:* §11.1 lists *"any trademark, service mark, trade name,
 logo, or personal name"* and leaves trade dress out, and §15.1 prefers *"the reading that grants more to You"*. *It does
@@ -179,8 +179,9 @@ their own. (4) We read three countries' statutes, in short passages returned by 
 >   permission to use the Work"*. Section 13.3 says that there is no duty to support the Work; it does not say that
 >   the Dedicator may not take one on.
 > - **The company can argue the other way.** The words *"on any legal theory"* are not limited to
->   claims under this document. Section 15.1 prefers the reading that gives the *"widest permission and the
->   least obligation"*, and a claim for damages is neither. Section 15.6 switches off the rule that resolves doubt
+>   claims under this document. Section 15.1 is not on its side: it prefers the *"widest permission and the least obligation
+>   upon You"*, and here the customer, not the company, stands as You. The company's argument rests
+>   on the words of §14.1 alone. Section 15.6 switches off the rule that resolves doubt
 >   against the drafter, which would otherwise help the customer.
 >
 > No permission to use the Work depends on the answer, so we see no criterion of the Definition that it touches. It
