@@ -98,7 +98,7 @@ other than the recipient.
 
 *Reference material; the owner answers in their own words.*
 
-**We count nine. For eight of them, neither reading takes from You a freedom that the Open Source Definition asks for. The ninth, *made available* in §8.1, would touch
+**We count nine groups (thirteen words), at least; *trademark rights* and *rights in a name* (§§1.5, 5.1, 5.2(b)), *technological measure* (§5.2(a)) and *owned* (§8.1, where only *controlled* is defined in §8.5) are also left undefined. For eight of the nine groups, neither reading takes from You a freedom that the Open Source Definition asks for. The ninth, *made available* in §8.1, would touch
 criterion 7 if its worse reading were right.**
 
 The question has decided a submission. On 19 January 2024 the Board did not approve the Zeppelin Public License, and the first example its committee gave of poor drafting was that
@@ -393,8 +393,8 @@ point to, because it asks the recipient for nothing. In the court records that w
 
 *Reference material; the owner answers in their own words. No lawyer has checked it.*
 
-> **On the words of ACD-1.4, the author may have. We did not intend that, and every text since ACD-1.5 takes it out. Only the
-> person who applied the Dedication is affected: nobody else's claim is, and no recipient loses anything.**
+> **On the words of ACD-1.4, the author may have. We did not intend that, and every text since ACD-1.5 takes it out. Only a
+> Dedicator (including a contributor, §2.6) is affected: nobody else's claim is, and no recipient loses anything.**
 >
 > **How it happens.** An author releases a network scanner under ACD-1.4, and somebody uses it to break into the author's own server.
 > Section 4.1 licenses use *"for any purpose whatsoever"*. In the second sentence of Section 5.1 the Dedicator promises not to assert any claim,

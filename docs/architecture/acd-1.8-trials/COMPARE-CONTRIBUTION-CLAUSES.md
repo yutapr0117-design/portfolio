@@ -149,6 +149,8 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 
 [10.4 の第 2 文](ACD-1.8-DRAFT.txt#L564-L575) の *all of it* が指すのが許しの全部なら、a.c について著作権の許しまで失う。寄与全体なら b.c も失う。[10.2 の狭い通知](ACD-1.8-DRAFT.txt#L544-L556) が扱う、素材を丸ごと別の条件に置く場合とも、丸ごと本献呈の外と書く場合とも違う。ここで断ったのは特許だけである。[1.7 の開示 35 項](../../../LICENSES/ACD-1.7.known-limits.md#L177) はファイルを別送する回避策を示す。
 
+> 注（本文 94fccd・2026-12-30・照合で足した）: この節が引く 10.4 は main の草案の字である。議題 211 で第 3 文は *"Each person applying this Dedication under Section 10.4 adopts the submission and the notice of the place to which it is submitted as that person's signature"* に、議題 219 で第 2 文は *"withholds all of it, as to the Contribution concerned, for the person on whose behalf it is made"* に替わった（枝 honbun/18-adopt-209-213-1229・どちらも 5/0/0）。その字では *all of it* は当の寄与に限られ、b.c を失う読みは字で外れる。a.c で著作権の許しまで失う割れは残る。下の +16 語の案は、219 の "as to the Contribution concerned" の上に乗せる改正として読む（足す位置は「署名の文の前」）。
+
 **第 2 文の直後、*The submitter adopts* の前に 1 文を足す案（+16 語）**
 
 > A statement expressly confined to specified material withholds nothing under Section 10.4 as to other material.

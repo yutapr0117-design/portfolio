@@ -145,7 +145,8 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 >
 > **Later versions keep the rule and warn first.** ACD-1.6 treats a submission as a Contribution only if
 > the place of submission shows, before it is sent, a notice that says submitted material is dedicated and
-> that this includes a patent licence (its Section 1.11). Its Section 2.3 names the case in words:
+> that this includes a patent licence (its Section 1.11). Its Section 2.3, where it sets what a
+> Contribution is taken to be combined with, names the case in words:
 > *"if that Contribution was never included in it, when that Contribution was submitted"*. ACD-1.4 has
 > no such warning. No lawyer has read this answer.
 
@@ -514,9 +515,9 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 >
 > | Part | After the owner closes the next version |
 > |---|---|
-> | Versions already published under ACD-1.4 | The permissions stay (§§2.2, 10.4). Anyone may continue from the last one, under any terms (§4.5). The owner need not keep it online, so keep a copy. The project's name may be a trademark, and ACD gives no right in it (§11.1) |
+> | Versions already published under ACD-1.4 | The permissions stay (§§2.2, 10.4). Anyone may continue from the last one, under any terms (§4.5). The owner need not keep it online (§13.3), so keep a copy. The project's name may be a trademark, and ACD gives no right in it (§11.1) |
 > | What the owner writes from then on | Not covered. The Work is only the material to which the Dedicator applied the Dedication (§1.3) |
-> | The owner's **own** earlier code, inside the closed product | **It stays free.** The owner's terms may not restrict it, by §5.2(b), the last sentence of §4.5, and the last paragraph of §5.2 (*"A copy of the Work ... contained in that material remains the Work"*) |
+> | The owner's **own** earlier code, inside the closed product | **It stays free.** The owner's terms may not restrict it, by §5.2(b), the last sentence of §4.5, and the last paragraph of §5.2 (*"A copy of the Work ... contained in that material remains the Work"*). Two limits remain: that paragraph does not reach the terms of a service through which the owner runs the Work without handing over a copy, and §5.2(b) keeps the owner's trademarks and any payment You agreed to make |
 > | The **contributors'** earlier code, inside the closed product | The owner may put restrictive terms on the copy it sells, like any other recipient (§4.5). Each contributor's own permission still reaches the buyer directly (§4.6) |
 > | A patch sent after the notice is taken down | Not a Contribution. §1.9 asks for a place that offers the Work *"with a notice of this Dedication"* |
 >
