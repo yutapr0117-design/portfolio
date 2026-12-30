@@ -604,10 +604,13 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 >   for data information and parameters. No version of ACD is approved, so code or data information
 >   offered only under ACD does not meet that today. Approval would be needed first, and that is our
 >   difficulty, not a reason to approve.
-> - **The release itself.** The definition also requires a full account of the training data, the
->   complete training code and the parameters. ACD requires nobody to publish source or anything else
->   (§10.2). Weights released alone under ACD are not Open Source AI in that sense, and the notice
->   does not say so.
+> - **The release itself.** Check the [preferred form](https://opensource.org/ai/open-source-ai-definition)
+>   for modification. Inspect the parameters, the source used both to train **and run** the system,
+>   and the data information separately. Publishing training scripts and weights while withholding
+>   custom inference code still leaves a gap. Describe even unshareable training data, including its
+>   provenance and preparation, and list where public and third-party data can be obtained. This does
+>   not demand redistribution of every raw record. ACD §10.2 supplies no duty to publish these items.
+>   A weights-only release cannot establish conformity.
 > - **Other people's rights.** The grant is only the Dedicator's own (§2.7), and §11.4 leaves out
 >   privacy, publicity and data protection. Training data often involves both.
 >
