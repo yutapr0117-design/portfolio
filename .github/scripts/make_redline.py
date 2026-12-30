@@ -9,7 +9,7 @@ CHANGES-ACD-1.6-FROM-1.0.txt を使う・`SUBMISSION-MATERIALS.md` §0e)。差�
 
 **出すもの**: 新しい版の条の順に、条ごとに (a) 変わらない / (b) 変わった (語の差を `[-旧-]{+新+}` で) /
 (c) 新設 / (d) 前の版にだけ在る、を出す。前文と節の見出しも同じ扱い。各行は 80 桁以内、ASCII のまま。
-冒頭に 2 つの入力の file 名・sha256・語数を書く (どの本文の差かを読み手が確かめられるように)。
+冒頭に 2 つの入力の file 名・全体の sha256・区切り線の後から END OF TERMS の前までの語数を書く (どの本文の差かを読み手が確かめられるように)。
 
 **条の対応**: 1.0 → 1.1 は条番号が並べ替えられた。対応は `LICENSES/ACD-1.1-CHANGELIST.md` §0.5 の表を読む
 (確定版に当て直した表・単一の出所。この道具に写さない)。1.1〜1.4 は条番号が同じ。1.5 の総替えは
@@ -50,12 +50,24 @@ HEAD = re.compile(r"^(\d+)\.\s+(\S.*)$", re.M)
 MAP_TABLE = ROOT / "LICENSES" / "ACD-1.1-CHANGELIST.md"
 
 
-def parts(text: str) -> dict[str, str]:
-    """{key: 空白を正規化した本文}。key は "preamble" / "head N" / "N.M"。区切り線より上 (草案の注記) は読まない。"""
+def terms_text(text: str) -> str:
+    r"""One span for clause extraction and the two headline word counts.
+
+    >>> terms_text("draft" + RULE + "first word\nEND OF TERMS\nnotes").split()
+    ['first', 'word']
+    >>> terms_text("first word")
+    'first word'
+    >>> terms_text("mention END OF TERMS in a sentence")
+    'mention END OF TERMS in a sentence'
+    """
     body = text.split(RULE, 1)[1] if RULE in text else text
     end = re.search(r"^END OF TERMS[ \t]*\r?$", body, re.M)
-    if end:
-        body = body[:end.start()]
+    return body[:end.start()] if end else body
+
+
+def parts(text: str) -> dict[str, str]:
+    """{key: 空白を正規化した本文}。key は "preamble" / "head N" / "N.M"。区切り線より上 (草案の注記) は読まない。"""
+    body = terms_text(text)
     out: dict[str, str] = {}
     def add(key: str, value: str):
         if key in out:
@@ -605,8 +617,7 @@ def main(argv: list[str]) -> int:
         return 2
     to_new.update({o: nk for o, (nk, _r) in by_text.items()})
     from_old = {v: k for k, v in to_new.items() if v}
-    wa = len((ta.split(RULE, 1)[1] if RULE in ta else ta).split())
-    wb = len((tb.split(RULE, 1)[1] if RULE in tb else tb).split())
+    wa, wb = len(terms_text(ta).split()), len(terms_text(tb).split())
     print(f"Redline: ACD-{va} -> ACD-{vb}, clause by clause, in the order of ACD-{vb}.")
     print(f"  Old: {pa.name}  sha256 {ha[:16]}  {wa} words")
     print(f"  New: {pb.name}  sha256 {hb[:16]}  {wb} words")
