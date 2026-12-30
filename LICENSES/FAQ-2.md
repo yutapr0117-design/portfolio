@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -93,6 +93,66 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 **Application (ACD-1.4).** A project invites three contributors to a private repository that offers the Work with an ACD notice. Is a patch excluded just because the public cannot see the repository? The definition includes a recipient that offers the Work to those invited to contribute. A patch sent for inclusion can qualify there. A private note offered solely for discussion is expressly excluded even if sent to the same repository. [§1.9](ACD-1.4.txt#L121-L128)
 
 **適用例（ACD-1.4）**　提出先（Dedicator またはリポジトリ）が招待した開発者に ACD の通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと印したものは定義から除かれる。
+
+<a id="refused-contribution"></a>**A23 の続き — 送った patch が断られた、または自分で取り下げた。取り込まれなかったのに、手放したことになるのか。特許も出したことになるのか。**（2026-12-30 追加・issue 22217）
+
+**問いの出所**: ACD に向けて問われた記録は無い。同じ形は UPL の審査で挙がっている。Henrik Ingo 氏は 2014-04-17 に、広い特許の許諾の欠点として [*"I have licensed all of my patents to Java even if my actual patch was rejected"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L39-L41) と書き、小さな会社の開発者が 1 行の直しを送る例を続けた。UPL はその後、2015-02-20 に承認された。
+
+> **English (ACD-1.4):**
+>
+> **Yes, the patch is given when it is submitted, whether or not anyone takes it. The rest of the
+> submitter's patents are not.** This costs a contributor more than Apache-2.0 does, so we say it first.
+>
+> Section 1.9 defines a Contribution by the act of submitting: material *"that a person intentionally
+> submits ... for inclusion in the Work"*. The words describe the purpose of the submission, and nothing in
+> them asks that the material be included in the end. Section 2.6 then says that a Contribution *"is
+> submitted under this Dedication"* and that the person *"becomes a Dedicator as to that Contribution,
+> unless they state otherwise at the time of submission"*. Section 2.2 makes that irrevocable.
+>
+> | What happened | Is the patch under ACD-1.4? |
+> | :-- | :-- |
+> | The maintainer closes the pull request without merging it | Yes. Anyone who has a copy of the patch may use it |
+> | The submitter withdraws it an hour later, or deletes the branch | Yes. Deleting removes a copy; no clause takes the permission back |
+> | The submitter says "on second thoughts, all rights reserved" the next day | Yes. The words are *"at the time of submission"* |
+> | The submitter wrote "not under ACD" or "Not a Contribution" when sending it | No (Sections 1.9 and 2.6) |
+> | It was sent *"for discussion only"* | No (Section 1.9). ACD-1.4 does not say how that is shown; a draft pull request is not by itself a statement of it, so write the words |
+> | It was pushed to the wrong repository by mistake | We read this as no. Section 1.9 asks for a submission made *"for that purpose"*. The submitter may have to show the mistake |
+>
+> **Patents.** The concern raised about UPL was that a refused one-line patch would license a whole
+> portfolio. ACD-1.4 does not do that. The submitter is a Dedicator *"as to that Contribution"* only, so
+> the Work they license is the patch, and Section 8.1 reaches a claim only where the infringement is
+> *"caused by subject matter contained in the Work"*. A patch that carries a complete patented method does license
+> that method. A spelling fix licenses nothing of value. Section 8.4 adds features that a model takes
+> from the content of the patch. An employee who has no authority over the employer's patents does not
+> give them (Section 1.4: *"to the extent that person or entity holds or may hold"* them).
+>
+> **The project owes nothing in return.** Section 2.6 obliges no Dedicator to accept anything, and Section
+> 13.3 gives no duty to keep the pull request online.
+>
+> **Compared with approved licences:**
+>
+> - **Apache-2.0 is lighter on the submitter.** Its Section 5 also attaches to a Contribution
+>   *"intentionally submitted for inclusion"*, but the copyright and patent licences come from "each
+>   Contributor", and a Contributor is a person on whose behalf a Contribution has been received
+>   [*"and subsequently incorporated within the Work"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L23).
+>   Its words leave open what a refused patch is licensed for.
+> - **MPL-2.0 does not wait for the merge either.** The licences for a contribution [*"become effective for
+>   each Contribution on the date the Contributor first distributes such Contribution"*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L209-L211).
+>
+> **Why ACD does it this way.** A recipient who finds the patch in a pull request, a mailing list or a
+> training corpus cannot tell from the file whether it was merged. A permission that depended on that
+> would have to be researched file by file.
+>
+> **Later versions keep the rule and warn first.** ACD-1.6 treats a submission as a Contribution only if
+> the place of submission shows, before it is sent, a notice that says submitted material is dedicated and
+> that this includes a patent licence (its Section 1.11). Its Section 2.3 names the case in words:
+> *"if that Contribution was never included in it, when that Contribution was submitted"*. ACD-1.4 has
+> no such warning. No lawyer has read this answer.
+
+**なぜこう答えるか**: 「提出の時に別段を述べればよい」だけでは、断られた後に気づいた人への答えにならない。先に「なる」と言い、Ingo 氏の懸念のうち当たらない側（会社の特許の全部）と当たる側（patch そのもの・予告が無いこと）を分ける。
+
+**逆側**: (1) 取り込まれなかった物まで取り消せずに手放させるのは、寄与者に重い。Apache-2.0 の定義には取り込みの語が在るので、「承認済みと同じ」とは言えない。(2) 1.4 は、提出の前に知らせることを求めない。通知は寄与先に置かれていれば足り、読まなかった人も Dedicator になる読みが立つ。(3) 「patch の Work は patch だけ」は §2.6 と §1.4 からの我々の読みで、寄与がプロジェクトと組み合わさって初めて侵害になる場合の割れ（正誤表 E95）は、断られた patch にも残る。(4) 非公開の宛先へ送った patch が、§8.1 の *"as made available by the Dedicator"* を満たすかは、1.4 の字では決まらない。(5) Apache-2.0 の側は定義の字だけの読みで、公式の解説や判決は当てていない。MPL-2.0 は 2011-12 に提出された本文の写しで、公表版と照合していない。(6) Ingo 氏は決める側ではない。
+出す版を替える日は、条番号（1.6 の本文では 1.11・2.3・10.4）と表を当て直す。
 
 ### A24. 「無保証・免責」は、消費者保護法のある国でも本当に効くのか
 
