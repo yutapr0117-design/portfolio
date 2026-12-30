@@ -62,7 +62,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
-  A prominent link to a free download of the complete source, including the grammar, meets that test.
+  A prominent link to a free download of the complete source, including the grammar, meets that test. Keep access and cost fixed but replace the files with deliberately obfuscated versions that still compile. A successful build does not cure the obfuscation excluded by [OSD 2](https://opensource.org/osd), even if a determined reader can edit the files.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
