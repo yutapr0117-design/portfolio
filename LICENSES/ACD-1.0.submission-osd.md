@@ -476,6 +476,37 @@ harmless: three of them cost the person who dedicates or contributes, and that i
 - ACD-1.5 closed 3zd to 3zh and ACD-1.6 closed 3zj. ACD-1.4 is frozen, so none of that answers for ACD-1.4.
 - The six are what we have found, and an AI model did the sorting. If a reviewer holds that a promise the drafter did not intend is itself a drafting fault, all six count, whatever the last column says.
 
+#### 3b-v. A warning about dangerous uses, set against OSD 6 (added 2026-12-30, issue 22887)
+
+**The question.** Authors often add a line about nuclear plants, aircraft or medical devices beside their
+disclaimer. Is that a restriction on a field of endeavour?
+
+**A warning is not. A line that says the permission stops there would be, if it had effect, and ACD-1.4 does not say clearly that it has none.** Everything depends on the words the author picks:
+
+| What the author writes beside an ACD-1.4 notice | What it does | Is a field of use taken out? |
+|---|---|---|
+| "Not designed or tested for medical devices or nuclear plants." | It states a fact, and it fits §13.1, which already gives no warranty of fitness | **No** |
+| "Please do not use this in a medical device." | It is [*"a request and not a condition"*](ACD-1.4.txt#L483) (§10.3). A hospital that uses the Work anyway loses nothing | **No** |
+| "You agree not to use this in a medical device." | Nobody has to agree to anything to hold the permission (§2.3), and §10.1 imposes no such duty. If the author makes it a term of a download page, the author breaks the promise in §5.2(b) | **No** |
+| "Not licensed for use in a medical device." | **Two readings are open**, the same two as in 3b-ii. Either the line does nothing, or it is [*"a narrower notice"*](ACD-1.4.txt#L658) that sends the material to other terms, and nothing in it is under ACD | No on either reading; but the reader cannot tell whether they have everything or nothing |
+
+**The line between the first row and the last is an old one.** Russell Nelson, who then chaired OSI's licence approval committee, wrote in
+September 2005 that a licence that said [*"If you're running a nuclear power plant, you can't use my software"*](rounds/2005-09-license-discuss-committee-report-three-criteria-observed.txt#L664-L665)
+*"would not pass muster"*. The approved Apple Public Source License 2.0 has the other form: its Section 8 has the recipient acknowledge that the code is
+"not intended for use in the operation of nuclear facilities" and in aircraft navigation, among others ([text on opensource.org](https://opensource.org/?p=370), read 2026-12-30).
+SPDX keeps two variants of one BSD licence apart on this point: [one](https://spdx.org/licenses/BSD-3-Clause-No-Nuclear-License) says that the software is not *licensed* for a nuclear facility, and the other says only that it is not designed or intended for one.
+
+**The text of ACD-1.4 itself names no dangerous use.** The licence is given for any purpose (§4.1) and is [not conditioned on field of use](ACD-1.4.txt#L236-L239) (§4.3).
+
+**What stays against us.**
+
+- **The last row is a real gap in the words.** An author who copies the "not licensed" sentence from another project makes the status of the whole Work
+  unclear, and ACD-1.4 has no sentence that settles it. The 1.7 draft does (its Section 10.2, quoted at the end of 3b-ii); ACD-1.4 is frozen, and a repair in a later text is no answer about ACD-1.4.
+- **A warning can be lost on the way.** Nobody has to pass it on (§10.2), so the engineer who needs it may never see it. Licences that require the disclaimer to be kept do better here. That is a cost of having no conditions.
+- **A warning is not a shield.** §14.1 leaves in place liability for death or personal injury where the law does not let it be excluded. Whether a warning reduces that liability is a question of
+  each country's law, and we have not looked at it. No lawyer has checked this section.
+- Nelson's sentence is one message, about a licence and not about a line written beside one. The Apple text was approved in the early years of the process (submitted in August 2003), and the approval does not show that anyone discussed that sentence.
+
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
 **Source, read 2026-09-07**: `https://opensource.org/licenses/common-reasons-for-rejection-of-licenses`,
