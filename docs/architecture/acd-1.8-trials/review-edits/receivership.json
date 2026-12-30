@@ -1,0 +1,15 @@
+{
+  "file": "EXAMPLES.md",
+  "old_text": "Section 2.9 treats the receiver as a transferee for §2.8 and specifies that opening proceedings does not itself suspend the Dedication under its terms.",
+  "prior_17": "Section 7.2(d) names the receiver directly among those the Dedication binds, to the fullest extent the law permits, and §7.3 specifies that, under its terms, nothing the Dedication gives ends, narrows or is suspended because of the proceeding or an act of an officer in it.",
+  "proposal_18": "Start before any sale. Section 7.2(d) addresses the receiver directly to the extent permitted by law. Under §7.3 neither appointment in such a proceeding nor the officer’s act by itself suspends permissions under the text. Hosting could still stop (§8.1). Local insolvency law remains a separate question.",
+  "evidence": {
+    "7.2": "trustee, receiver, or similar officer",
+    "7.3": "or an act of an officer in one",
+    "8.1": "keep available the Work"
+  },
+  "review": "新規基準 5",
+  "reason": "買い手への移転から説明すると、売却がなかった場合に管財人の行為で許諾が止まるのかが抜ける。",
+  "case": "管財人就任、配布停止、売却の三時点で、契約上の継続と入手可能性を分ける。強行法による効果を断定しない。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
