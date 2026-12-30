@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.review-responses-clauses-2.md",
+  "old_text": "(2) EUPL-1.2 の承認を、§12.2 の先例として使っていないか。",
+  "prior_17": "(2) EUPL-1.2 の承認を、§2.6 の同意と §2.5(c) の約束の先例として使っていないか。",
+  "proposal_18": "(2) [EUPL-1.2 §2](https://opensource.org/license/EUPL-1.2) は経済的権利の許諾を実効的にするため法の許す範囲で行使を放棄する点に限って比べたか。1.8 の §2.6 の作為・不作為への同意と §2.5(c) の不行使は、放棄が効かない場合にも §2.7 で独立に検討し、EUPL の承認から両者の有効性を導いていないか。",
+  "evidence": {
+    "2.5": "any Moral Rights in the Work",
+    "2.6": "to every act or omission",
+    "2.7": "whether or not another is effective"
+  },
+  "review": "新規基準 7",
+  "reason": "放棄の前例から、同意や不行使の約束も審査済みと読み替える余地がある。仕組みごとに比較する。",
+  "case": "ある法域で放棄だけが無効だと仮定する。同意と不行使は個別に成立を判断する必要が残る。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
