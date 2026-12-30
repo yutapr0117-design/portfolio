@@ -80,6 +80,19 @@
 21. **2.3(b) の「処理されただけ」と、2.7 の独立の許諾**（5 項に 1 文・§3 の 14 項に 1 文。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の L005・L063）: 5 項に、2.3(b) が *"merely because the Work was processed, or was the starting point for what was made"* では学習も抽出もしたことにならないと言うことを足す（入力に在ったという記録だけでは学習を示さない。台帳 LH-24 には字が在るが、開示の項に無かった）。§3 の 14 項に、2.7 で 2.2 の許諾は放棄が効くかどうかと独立に効くので、残る問いは方式だけ、を足す。
 22. **5.4(c) で、写しの代金と許しの代金を 1 枚の請求書にまとめた時**（28 項の近くに 1 文・LH なし。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-REVIEW29-2008 の T03-71・73・74・79）: 例外が残すのは、献呈者の写しか役務への支払いのうち *"not for permission to use the Work"* の物だけ。1 枚の請求書が 2 つを分けていない時、どれだけが例外の外かを字は言わない。どの許諾も支払いに依らない（2.4・4.1）。逆側: 献呈者自身の販売の事実の問いで、開示が長くなる。
 23. **1.11 で、寄与を別の行き先へ回した時と、8.2 で外と内の損害が混じる請求**（それぞれ 1 文・LH なし。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-TEXT29-2016 の W08・W28・採掘 d23fd4 が回した）: PR を別の repo へ移す、fork へ送り直す、の時に、元の場所で見せた通知が新しい行き先で効くか。議題 213 の後の *"where the material is submitted"* は行き先ごとに見せると読める（見せていない行き先では Contribution でない）。8.2 は、1 つの請求に免責の外の損害（8.2(a)〜(c)）と内の損害が混じる時に、項目ごとに分けるかを言わない。分けるのは準拠法の通常の扱い（推測・法律家は見ていない）。
+
+   **転送境界の再現（項目23の補足・本文案は未採決）**: R への投稿時には ACD 通知が投稿者に表示され、同じ commit を F が mirror する時には表示されない、という二つの履歴を分ける。前者は R での Contribution の条件を満たし得るが、F の再投稿が新しい submitted event なのか、R の成立をそのまま運ぶのかを本文は明記しない。F から G に patch を送り直す場合も同じである。
+
+   | ケース | 投稿先で観察できる事実 | 審査上の確認点 |
+   | :-- | :-- | :-- |
+   | 反例（R→F→G） | R では通知を表示、F は通知なしで mirror、G は別条件を全面適用 | R の成立が F/G に及ぶのか、F/G で §1.11 の除外に入るのかが残る |
+   | 正常例 | R・F の各投稿画面で通知を表示し、どちらも別条件を全面適用しない | 各 submitted event の表示・規約・対象素材を個別に記録できる |
+
+   **開示候補（45 語・未採決）**:
+
+   > Section 1.11 tests the notice shown at the submission that makes material a Contribution. Copying or forwarding that material to another repository does not by itself show whether the later destination is a new submission under this section; check the receiving repository's notice and terms.
+
+   受け手には、fork や mirror の表示だけで特許ライセンスの成立を推定しない確認点が増える。献呈者には、同じ素材の再投稿を毎回確認する負担が生じる一方、最初の投稿で成立した Contribution を転送だけで失わせない読みを残せる。反対に「各転送を必ず新しい投稿」と固定すると、機械的 mirror や同一 commit の再配置まで再表示を要求し、§1.11 の他条件が全面適用される repository/forum の除外と衝突し得る。本文の採否、法的効果、OSI の判定はここでは決めない。
 24. **9.1 が、一人に広く別の一人に狭い読みを決めない**（1 文・LH なし。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-TEXT29-2024 の Z22・統合 b8fafd が回した）: 9.1 は *"the reading that gives more"* を選ぶが、ある読みが受け手 A に多く、受け手 B（たとえば A の素材の寄与者でもある人）に少ない時、誰にとっての「多く」かを言わない。逆側: 多くの場面で受け手は同じ向きに得るので、細い点として書き、割れに数えない。
 25. **1.7 で、出願中の請求項の「支配」をどう測るか**（§3 の 25 項へ・細い点で割れに数えない。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-IMPACT18-2153 の E008。前の WEAVE17-0593〜0597 と同じ所だが、開示に無かった）: 1.7 の末文 *"an application the Dedicator owned or controlled"* の *controlled* は第 2 文の定義で測る。出願はまだ *"claim of a patent"* ではないので、*"otherwise to make as to it the covenant in Section 2.5"* の枝で測る読みと、登録の後に許諾できたかを前倒しで測る読みに割れる。逆側: 後者を字にする案（+24）は仮定の事実を要する。どちらの読みでも、2.5(b) の約束は登録の後の請求項に届く。想定問答に 1 問（"How does Section 1.7 test control of a pending application?"）。
 26. **受け手が Work を自作と偽る時**（新しい項・LH を立てるかは台帳を見る日に決める。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-D18-2000 の D18-0006。同じ点を Claude Duet の PR 21900 の読みでも見つけた。1.6 と 1.7 の開示・台帳を plagiar・authorship・claims to have authored で grep して 0）: 6.3 の除外は *"a false representation that the Dedicator authored, endorsed, approved, sponsored or is associated with a work"* だけで、2.6 は人格権を侵すはずの行為の全部に同意する。だから、受け手が Work を自作と偽っても、献呈者は人格権を主張できないと読める。人格権でない請求が 2.5(d) の *"by reason of its being such a use"* に入るかは割れ、BGH I ZR 179/22 の側の法では 2.6 が及ばない読みも残る。同じ項に 6.1 の *"affects no right held by anyone other than the Dedicator"* も書く（学術の規範や刑事の法は残る —— 開示が「盗用を許す」と宣伝する文に読まれないため）。逆側: 盗用を除外に足す案（+14）は、許された翻案を「自分の作」と名乗る場面との境界の争いを生み、受け手への約束を狭める。1.6 を適用しているので、1.6 の開示にも同じ項を置く（次の PR・ドシエ）。
