@@ -105,6 +105,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  **Change the field without changing the user.** A public laboratory takes a tool
+  it ran for research and starts using it to operate a paid testing service. For the same
+  acts with the same Work, §§4.1 and 4.3 require no second grant. Section 6.1 expressly
+  includes commercial computational use. A later change in the technical process could
+  raise a new patent question under §§8.1 and 8.4. The change in business purpose alone
+  does not establish that a different patent claim is practised.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
