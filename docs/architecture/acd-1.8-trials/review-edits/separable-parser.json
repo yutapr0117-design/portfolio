@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission.",
+  "prior_17": "Section 1.2 identifies the parser as covered, and §2.2 supplies the distribution permission.",
+  "proposal_18": "The parser remains a separable part (§1.2) with the same direct licence (§§2.2 and 2.4). Moving it to another package changes no grant. If adding a decoder first practises a different patent claim, test that new combination under §2.3(a), including the special baseline for a contribution made solely via §10.4.",
+  "evidence": {
+    "1.2": "each separable part",
+    "2.3": "that Contribution's first inclusion",
+    "2.4": "whoever supplied Covered Material"
+  },
+  "review": "OSD 8",
+  "reason": "パーサーの例に一般許諾だけを挙げると、別製品への組込みで初めて問題になる特許まで一律に許諾されたように見える。",
+  "case": "パーサーだけを別媒体で渡す場合と、新しいデコーダーを追加して新たな請求項を実施する場合を対比する。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
