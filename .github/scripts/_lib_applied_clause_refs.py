@@ -62,7 +62,7 @@ def bad_refs(text: str, licenses: Path, cache: dict, sentence: bool = True, defa
         if sent is None:
             continue
         start = text.find(sent, pos) if sent else pos
-        pos = max(pos, start)
+        pos = max(pos, start + len(sent))
         vers = [m for m in _VER.finditer(sent)]
         names = {m.group(1) for m in vers}
         refs: list[tuple[str, int, str, str | None]] = []
@@ -107,6 +107,9 @@ def selftest_errors(licenses: Path | None = None) -> list[str]:
             ("file の名は版の名でない", "Read ACD-9.4.txt (§2.1).", []),
             ("日本語の文", "ACD-9.5 §6.2 が述べる。ACD-9.4 §11.2 は別。", []),
         ]
+        repeated = "See ACD-9.5 §11.2."
+        if [line for line, _ in bad_refs(repeated + "\n\n" + repeated, lic, {})] != [1, 3]:
+            errors.append("同じ誤引用を別の段落で繰り返したときの行が違う")
         for name, text, want in cases:
             got = [r for _, r in bad_refs(text, lic, {})]
             if got != want:
