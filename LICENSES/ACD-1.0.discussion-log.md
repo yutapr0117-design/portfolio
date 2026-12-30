@@ -93,15 +93,16 @@ OSI の通常の順序は **`license-discuss`（議論）→ `license-review`（
 2. **こちらが認めた点**（誠実さの証拠になり、かつ相手の労力に報いる）
 3. **テキストに影響した点**（あるなら。無ければ「変更には至らなかった」と書く）
 
-英文の型:
+要約に入れる根拠（投稿文は本人が書く。B14・`REVISION-PROTOCOL.md` ゲート 0）:
 
-> **What came out of the license-discuss thread.** I raised this on license-discuss on
-> <date>. The strongest objection was <X>; my answer is in <section>. I accepted <Y> and
-> have recorded it as a change for a successor version — the text under review here is
-> unchanged, because I did not want the document being read to drift while it was being
-> read. Nothing raised there has been left unanswered; the full log is at <URL>.
+| その指摘について確かめたこと | 残す記録 |
+| :-- | :-- |
+| どの版のどの主張が争われたか | 元の投稿と該当箇所。別の版への指摘ならそう明記 |
+| 答えは相手に届いたか | 公開された返信の所在。下書き・送信控え・審査待ちは未確認のまま |
+| 対応は何か | 変更先と版、据え置いた理由、または未決の点。将来の候補と採用済みを分ける |
 
-**「答えていない指摘がある」場合は、それも書く。** 隠すと、指摘した本人が review 側にいた場合に必ず露見する。
+一通の質問が二つあり、一方にだけ返信したなら、他方は未回答と記す。
+要約の三点から外れた問いも元のログで照らす。全件の回答を確かめる前に完答とは書かない。
 
 ## 3.5 これまでの経緯（事実の記録）
 
