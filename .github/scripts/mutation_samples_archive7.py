@@ -632,7 +632,7 @@ MUTATIONS_ARCHIVE7 = [
     {
     "name": "Check 470b: 逐条の §8.4 の行が引く 1.4 §8.3 第 2 文から *as to those acts* を落とし、T99 より前の文を「いまの文」として引く形に"
             "戻す (2026-11-23 に 470b を足したとき main に在った 1 件)",
-    "file": ROOT / "LICENSES" / "ACD-1.4.clause-reference.md",  # 2026-11-23 に改名 (合議の小議題)
+    "file": ROOT / "LICENSES" / "ACD-1.4.clause-reference-2.md",  # 2026-11-23 に改名 (合議の小議題)・2026-12-30 に §8 を -2 へ移した
     "find": "*\"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach.\"*（*as to those acts* は T99 で入った）",
     "replace": "*\"Nothing in this Dedication reserves, preserves, or leaves unaffected any patent claim they reach.\"*",
 },

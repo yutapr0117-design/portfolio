@@ -43,7 +43,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | `ACD-1.0.gap-measurements.md` 1.153 | against #311 / 入口（`SUBMISSION-MATERIALS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-2f） |
 | `ACD-1.0.gap-measurements.md` 1.154 | B1 / against #305・#312 / 入口（`SUBMISSION-MATERIALS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-2f） |
 | `ACD-1.0.gap-measurements.md` 1.160 | 入口（`SUBMISSION-MATERIALS-OBJECTIONS.md` §2 の表・2026-11-29 に親から移した） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-2f） |
-| `ACD-1.0.gap-measurements.md` 1.161 | 1c（`ACD-1.4.clause-reference.md` の §8.1・§8.4 の行・本文は変えない —— §8.1 の主題の限定と §8.4 の E66 の文が、Cowan 氏 2002 の「無関係なモジュールを足して許諾を主張する」手口を既に閉じている） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-16・portfolio-1c） |
+| `ACD-1.0.gap-measurements.md` 1.161 | 1c（`ACD-1.4.clause-reference-2.md` の §8.1・§8.4 の行（2026-12-30 に §8 を -2 へ移した）・本文は変えない —— §8.1 の主題の限定と §8.4 の E66 の文が、Cowan 氏 2002 の「無関係なモジュールを足して許諾を主張する」手口を既に閉じている） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-16・portfolio-1c） |
 | `ACD-1.0.gap-measurements.md` 1.162 | 入口（`ACD-1.0.review-responses-meta.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-2f） |
 | `ACD-1.0.gap-measurements.md` 1.163 | against #309 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-15・portfolio-2f） |
 | 1.164 | B10（`ACD-OSI-BOTTLENECKS-B10.md` の G1 の出典の段） | PR 3263 で反映先に番号を書いたことを grep で確かめた（2026-11-16・portfolio-30） |
@@ -95,7 +95,7 @@ canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-rea
 | 1.210 | B1 / B14 / B2（`ACD-OSI-BOTTLENECKS.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.211 | 1c（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.39 の §1.3）/ B10 / B15（`ACD-OSI-BOTTLENECKS.md`）/ against #46 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.212 | B1 / B10 / B11 / B13 / B14 / B2 / B3（`ACD-OSI-BOTTLENECKS.md`）/ 入口（`ACD-1.0.review-responses-clauses.md`） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
-| 1.213 | 1c（`ACD-1.4.clause-reference.md` の §8.1 の行・Piana 氏 2012 の滑りやすい坂）/ B4（Rosen 氏の放棄の効果） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-16・portfolio-1c） |
+| 1.213 | 1c（`ACD-1.4.clause-reference-2.md` の §8.1 の行（2026-12-30 に §8 を -2 へ移した）・Piana 氏 2012 の滑りやすい坂）/ B4（Rosen 氏の放棄の効果） | この PR で反映先にこの節の番号を書き、grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.214 | B1 / B14 / B2 / B3 / B4（`ACD-OSI-BOTTLENECKS.md`）/ against #270 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.215 | 1c（`ACD-1.4.clause-reference.md` の §2.6 の行・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.43） | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
 | 1.216 | 1c（`ACD-1.4.clause-reference-2.md` の §10.2 の行（2026-11-30 に移した）・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.43）/ against #326 | 反映先の文書がこの節の番号を引いていることを grep で確かめた（2026-11-16・portfolio-1c） |
