@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -136,6 +136,7 @@ Filename links open the referenced document; the section, question and register 
 | Question | Where |
 |---|---|
 | What happens where abandonment is ineffective? | [`jurisdictions.md`](ACD-1.0.jurisdictions.md) — questions, not conclusions, by jurisdiction. In the text: where surrender is unavailable but waiver is possible, §3.3 waives; the §4.1 licence is granted independently of §3, and You *"are not required to determine whether Section 3 is effective in any jurisdiction"* (§4.4) |
+| Some countries charge a fee for using works in the public domain. Does giving up the copyright expose recipients to it? | **Probably not in Senegal, Paraguay or Uruguay, as we read their laws; open in Argentina.** ACD-1.4 asks for no fee (§§4.1, 10.1), and where the surrender in §3.1 has no effect the copyright stays and the licence applies. Where a state does charge, no clause here can stop it, and a licence that surrenders nothing does not raise the question. [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md), the question under §3 |
 | If a court treats this as a bare licence given for nothing, can the Dedicator revoke it? (the argument is from `license-discuss`, 2004) | **Open, and we do not claim otherwise.** §§2.2, 3.1 and 4.1 say that the grant is irrevocable, and in §2.5 the Dedicator promises not to call it revocable for want of consideration. Whether any of these survives that argument is not decided by the three judgments we record. [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), the question on §2.5; [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md), question 1 |
 | **Has a lawyer looked at it, and what would you ask one?** | **No legal review yet.** [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) — ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
 | Germany specifically? | [`jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3 — including that §15.2's reformation and severance may not work there as written, and why the outcome is meant to hold anyway: the §4.1 licence is granted independently of §3 (§4.4), so a surrender that fails there does not take the licence with it. Their local effect is a question for counsel ([`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md)) |
