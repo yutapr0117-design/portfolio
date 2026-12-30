@@ -217,12 +217,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > the reading that grants more to You prevails.
 >
 > The first — contra proferentem, which resolves ambiguity against the drafter —
-> runs *in the recipient's favour*, because the drafter here is the party giving
-> everything away. For the permissions it points the same way as Section 15.1,
+> can favour the recipient if applicable law treats the Dedicator as the drafter. An unrelated adopter may use the fixed wording under §16.3 without writing it.
+> On that assumption, for permissions it points the same way as Section 15.1,
 > not against it, so there the clause does no work that Section 15.1 does not
 > already do.
 >
-> For the disclaimers it does work, and in the Dedicator's favour. Sections 13
+> On the same assumption, excluding that rule can favour the Dedicator on disclaimers. Sections 13
 > and 14 protect the Dedicator. Where a rule against the drafter applies, it
 > would resolve a doubt in those Sections for the person who suffered the loss.
 > Section 15.6 disapplies the rule for the whole Dedication, those Sections
