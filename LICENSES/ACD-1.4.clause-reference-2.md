@@ -21,6 +21,14 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **9.3** | **どの部分が機械生成物かを判定する義務を負わない**。どの許諾も、その問いにも、法域ごとの答えにも、答えが後で変わるかにも左右されない。1.0 から変わっていない | 実務上ここが最も重要。判定の義務があると、使うたびに調査の手間がかかる。§4.4 とともに「判定しなくてよい」と読者に告げる文で、1.2 では同じ形を §8.6・§12.2 にも写した（E26）。E72 で入った「届く権利か」も、条件は権利があるかどうかで、受領者に判定を求めるものではない。errata（E72 の逆側）はこの理由で §9.3 は崩れないとしている。**逆側**: 減るのは受領者の手間だけで、裁判所の解釈のばらつきは減らない（E26） |
 | **9.4** | §9 は**由来の事実を否定しない**。人が作成を指示したなら、法の上でどう扱われても、それは歴史上の事実として残る。そのことを述べる必要があるかは §10 が決め、**虚偽の著作者表示は §11.3 が扱う**（[*"Section 11.3 governs a false claim of authorship"*](ACD-1.4.txt#L463-L466)。1.0〜1.3 は §11.3 が「許せない理由」を述べると書いたが、T77 が §11.3 の理由の文を外したので、同じ T77 で語を替えた）。1.4 草案は、自分の節を指す語を *"Section 9"* と番号で書いた（E57・0 語） | 「権利が無い」ことと「誰が作ったか」は別の問題だと切り分ける。**E57**: 本文で自分を指す「この Section」は、ほとんどが自分の条を指す。ところがここでは §9 全体を指しており、同じ語が 2 つの範囲を指していた。番号で書けば、読み手は何も推し量らずに済む。**逆側**: §15.5 に規則を足す案もあった。ただし約 15 語かかり、§15.5 を読まない読み手には効かない |
 
+**Can a reviewer skip the history of a mixed file?** A maintainer rewrites part of a generated driver.
+Nobody can reconstruct how much of the generator’s text remains. [§9.3](ACD-1.4.txt#L458-L461) lets a
+recipient use the permissions without resolving the threshold in [§1.8](ACD-1.4.txt#L117-L119). Now a
+contributor identifies a copied routine owned by a stranger. Its provenance matters under
+[§2.7](ACD-1.4.txt#L184-L188) even if a machine inserted every line. [§9.2](ACD-1.4.txt#L451-L456) deals
+with rights that turn out to exist within the grant. It supplies no assurance of title
+([§13.2](ACD-1.4.txt#L574-L577)).
+
 ## §10. ABSENCE OF CONDITIONS
 
 条件の不在。「何をしなくてよいか」を列挙し、慣習からの推測を封じる。ほかの条（§11.3・§11.4・§16.4 など）が「条件ではない」と述べるときは、§10.1 か §10.5 を経由してここへ戻ってくる（§4.3 のように自分で条件の不在を述べる条もある）。5 条とも番号は 1.0 と同じで、1.0 から語が変わったのは §10.4 第 2 文（1.1・E9）で、1.4 では §10.1 の *"other than in Your capacity as a Dedicator"*（T120）、§10.3（T40）、§10.4 第 1 文の *"under it"*（T81）と第 2 文（T114・T134）も変わった（2026-11-27 訂正・確定した 1.4 の本文に当てた）。1.4 では §10 を引く側の条も変わった。§10.1 の限定 *"in respect of the Work"* を §2.8・§11.4・§16.6 へ広げ（E49・E44・E48）、§16.4 の 2 つの但し書きについての断りを §10.5 を引く 1 文にまとめた。また、§8.4 末文の、§10.1 を引いていた理由を改めた。
