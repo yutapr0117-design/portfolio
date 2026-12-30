@@ -684,6 +684,14 @@ choice of law provisions are necessary or advisable in open source licenses"* (`
 the dossier records that as a cost: #23 is answered only in part, and #170 lists national rules a
 forum could apply against several clauses.
 
+**One forum, two issues.** A recipient distributes a copy in State A. The Dedicator
+sues there for infringement. The recipient seeks damages for breach of §5.1 in the
+same proceeding. Would that forum select the same law for the scope of the local
+right, the existence of permission, and the covenant remedy? If it selects different
+laws, identify which ruling would engage §15.2 and where that ruling would operate.
+A second suit elsewhere need not be assumed to expose the issue. Section 15.4 picks
+a language, which supplies no answer to this choice of law.
+
 The board's sentence is not alone. In the December 2022 thread on choice of law, Carlo Piana wrote *"I
 strongly invite drafters NOT to include choice-of-law provisions in their licenses."*, noting *"Another
 notable license dropping it for good is Creative Commons (v3 -> v4)"*, and Mike Milinkovich, steward of
