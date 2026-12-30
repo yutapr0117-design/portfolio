@@ -1,0 +1,17 @@
+{
+  "file": "ACD-1.0.comparison-families.md",
+  "old_text": "ACD-1.4 is not permission for everything. Section 11.4 says that it grants none under data\n>   protection law, under rights of privacy, publicity, or personality, or under rights held by\n>   others, so a particular use can still need someone else's permission.",
+  "prior_17": "ACD-1.7 is not permission for everything. Section 6.4 says that it grants none under data\n>   protection law or under a right of privacy, publicity, or personality, and Section 6.1 says that,\n>   except as Sections 2.3, 2.5(d), and 7.2 state, it affects no right held by anyone other than the\n>   Dedicator, so a particular use can still need someone else's permission.",
+  "proposal_18": "A recording may contain the Dedicator’s voice and a bystander’s voice. Indexing it counts as Computational Use (§1.9). Section 6 sets limits on what is granted without conditioning that use (§6.5). Section 6.4 supplies no data protection or personality permission for either. Check the claims within the Dedicator’s promise under §2.5(d) separately. That promise cannot supply the bystander’s consent or decide the legal basis for processing.",
+  "evidence": {
+    "6.4": "grants no such permission",
+    "2.5": "the Dedicator holds or controls",
+    "6.1": "affects no right held by anyone other than the Dedicator",
+    "6.5": "Section 6 imposes no condition upon You",
+    "1.9": "including reproduction, indexing, retrieval"
+  },
+  "review": "新規基準 5",
+  "reason": "プライバシーの許諾がないという説明だけでは、§2.5(d)の不行使が第三者の同意を代替するとの誤解が残る。",
+  "case": "音声サンプルに献呈者と通行人の声が入っている。利用の法的根拠と、誰がどの請求を控えるかを独立に確かめる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
