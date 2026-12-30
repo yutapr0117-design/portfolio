@@ -534,7 +534,7 @@ For the rows that can change, trial wording goes back with the reply once two pe
 - "The next version" is a promise until it exists. While 1.4 is under review, a reader of the list sees comments and no revised text.
 - That a shorter successor is already drafted invites the question why 1.4 is submitted at all. If a later version is
   chosen as the target instead, this table has to be redone for its clauses.
-- A new version restarts the wait: the process sets its normal date at 30 days after a revision, and never earlier than 60 days after the first submission.
+- Under the [published timetable](https://opensource.org/licenses/review-process), count the initial submission to `license-review` as day 0. A revision on day 10 leaves the normal Decision Date at day 60. A revision on day 45 moves it to day 75. Take the later of day 60 and the revision date plus 30 days. The committee may extend discussion. Neither example predicts a Board vote or counts the separate `license-discuss` interval.
 - One person answers for ACD, and two of our substantive messages to `license-review` were rejected in moderation
   (§D step 5). A reply that does not arrive looks like no reply.
 - Chestek wrote in 2023 that review [*"is not for workshopping"*](rounds/1999-to-2026-license-lists-unread-threads-cited-observed-2of5.txt#L704-L705) a licence.
