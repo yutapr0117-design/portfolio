@@ -75,3 +75,25 @@ Simon Phipps 氏（個人の立場・`license-review` 2025-02-25・MGB 1.0）は
 ## 限り
 
 反例は 1 回・1 体で、最後に選んだ D の字を選んだ後には誰も読んでいない。許諾の下の権利が *Covered Right* に当たるかは、2.1 と 2.2 の末文が前提にしているだけで、国の法では決めていない。
+
+## 追加の検討案　上流の許諾条件がある素材にも見本の「無条件」が及ぶように見える
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §10.1 を対象とする未採決案。権利者が他にもいるとの付記だけでは、直前の全面的な無留保の宣言をどう読むかが残る。二文の主語自体を限定する案を比べる。
+
+**置換前**
+
+> No rights in this work are reserved. No conditions are imposed on the work.
+
+**置換案**（空白区切りで 14 語から 19 語、差は +5 語）
+
+> This Dedication imposes no conditions on recipients acting only as recipients. Rights held by others may require separate permission.
+
+利用はできるが再許諾できないフォントを含む配布物では、上流の許可が届くと通知だけから判断しない。
+
+全て自作のソフトで §10.1 の識別子だけを使う場合、例文や権利一覧の添付を新たな成立要件にしない。
+
+**採用した場合の不利益**　無留保を目立たせた簡潔な宣言を失う。§7.2 によって拘束される承継人は単なる受領者ではない旨も説明する必要がある。
+
+§2.2 末文と §6.1 が定める範囲は変えない。機械向け通知を再生成する場合にも、草案の採決前に凍結した旧版へ遡らせない。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
