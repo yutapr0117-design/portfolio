@@ -812,7 +812,7 @@ Dedicator's liability for asserting a claim, or exercising a right, in breach of
 that claim away; whether the claim exists is for the law (and for a later recipient, §5.3 applies only to the extent a jurisdiction gives effect to such reliance). The exception asks whether the Dedicator asserted a claim or exercised a right in breach of a listed
 covenant; it does not name filing a suit as a requirement. For terms imposed in breach of §5.2(b), whether a demand
 or another act outside court satisfies that test, and whether any liability arises, remain questions under
-the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
+the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open. A defect and a claim asserted in breach of §5.1 each contribute to the same outage. Assuming liability can be established on each ground, how would a court allocate overlapping loss between [§14.1 and §14.2](ACD-1.4.txt#L585-L599)? Would the answer change if the repair alone would have taken the entire downtime?
 
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims
