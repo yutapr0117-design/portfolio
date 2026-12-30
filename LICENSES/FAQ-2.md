@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -445,6 +445,66 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A company practices a patent claim in the dedicated tool and in an unrelated device. Does coverage of the first use clear the second? Section 8.3 ties coverage to the acts described by §§8.1 and 8.4. Identify the product, feature and act for each use. A claim number shared by the two examples cannot substitute for that analysis. [§8.3](ACD-1.4.txt#L407-L409)
 
 **適用例（ACD-1.4）**　ACD を適用したツールと無関係な装置の双方で同じ特許請求項を実施しても、ツールについての許諾だけで装置の実施まで許諾されたとは判断できない。§8.3 に従い、それぞれの製品のどの機能について、どの行為が §8.1 または §8.4 に該当するかを確認する。
+
+#### A32 の続き —— 適用したとき、特許はまだ出願中だった。登録の前の利用の分を後から請求できるのか。出願を売られたら、買った側は利用者を止められるのか（2026-12-30 追加・issue 22291）
+
+> **English (ACD-1.4):**
+>
+> **If the Dedicator still holds the application when the patent is granted, the patent licence covers You from then on. A charge
+> for the time before grant is not named, and we read the promises as reaching it. If the application is sold before grant, ACD-1.4
+> has a gap, and we say so (errata E106).**
+>
+> Section 8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or in future, that those acts would
+> infringe"*. It does not use the word *application*. Suppose a company releases a compression library under ACD-1.4 while its
+> patent application on the method is pending.
+>
+> | What happens next | Can You be charged or stopped? |
+> |---|---|
+> | The patent is granted to the company | No, for acts Sections 8.1 and 8.4 reach. A claim that comes into being later is owned *"in future"*, and nobody has to apply the Dedication again |
+> | The company asks for a royalty for the months between publication of the application and grant | We read it as promised away, but no sentence names it; see below |
+> | The company sells the application, and the patent is granted to the buyer | **Perhaps yes, by the buyer.** The company never owned the granted patent. Section 2.8 binds a person to whom *"a patent claim that Section 8 reaches"* is transferred, and whether a claim in an application is one already is not settled by the words |
+> | The company sells the patent after grant | The buyer takes subject to the licence, *"to the fullest extent the law permits"* (Section 2.8) |
+>
+> **The time before grant.** Some laws give an applicant money for that period. In the United States a patent includes
+> [*"the right to obtain a reasonable royalty from any person who,"*](rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt#L14-L14) after publication and before issue, makes, uses or sells the invention with
+> actual notice of the application. Japan's Patent Act has a similar claim, against a person who works the invention as a business
+> after a warning or with knowledge ([Article 65(1)](rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt#L35-L35)); it can be used only after registration ([Article 65(2)](rounds/2026-12-14-jp-tokkyoho-65-2-3-34-2-e-gov-api-v2-snapshot.txt#L15-L15)).
+> Such a claim is not one for infringement, so it may fall outside Section 8.1. That is also why the second sentence of
+> Section 5.1 matters. There the Dedicator promises not to assert any claim that treats a permitted use of the Work as wrongful
+> *"or as without legal basis"*. What it leaves out is a claim *"for patent infringement (Section 8)"*. A claim that is not for
+> infringement stays inside the promise, and Section 15.1 prefers the reading that grants more to You.
+>
+> The other reading is that the exception means patents as a whole, since it points to Section 8, and that a statutory payment
+> does not call the use wrongful. The words do not exclude it.
+>
+> **The sale before grant.** This is a real gap, not only a doubtful reading. An application can be sold separately from the patent
+> it may become: Article 33(1) of Japan's Patent Act and [Article 71](rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt#L14-L14) of the European Patent Convention say so. ACD-1.4 does not make the
+> Dedicator promise to sell it only subject to the Dedication. ACD-1.6 and the 1.7 draft close this part: they count a patent
+> granted on an application the Dedicator owned or controlled, and they bind the person who takes the application
+> (Sections 1.7, 7.2(b) and 7.5). They leave the charge for the time before grant to each country's law.
+>
+> **Do approved licences say more?** Not the ones we checked for this answer. Apache-2.0, MPL-2.0 and GPL-3.0 grant patent
+> licences, and none of the three mentions a patent application. One licence sent to `license-review` in 2013 did: its definition covered
+> [*"all claims in issued patents or pending patent applications"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L92-L92). It was not approved; its submitter stopped the process. In
+> the messages we keep, one concern is that patent provision's
+> [*"broad reach across the UC system"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L51-L51), a university's. Nobody objected to naming applications.
+>
+> **The Open Source Definition.** No criterion asks a licence to bind a person who is not the licensor. The gap is a limit on what the
+> grant achieves, and it is the same kind of limit as a patent held by a stranger (Section 8.5).
+>
+> **What people can do.** A Dedicator with an application pending can say so next to the notice, and can sell the application only
+> in writing and subject to the Dedication. A recipient who cares can search published applications under the Dedicator's
+> name; an application that is not yet published cannot be found. No lawyer has read this answer.
+
+**なぜこの答えを足すか**: 特許の条を読む審査者は、「後から出てくる特許」を最初に試す。正誤表 E106 は 2026-12 に欠陥として記録したが、問いの形では、想定問答にも質問の索引にも無かった。書く途中で、E106 (ii)（補償金の請求）は §8.1 だけを当てていて、§5.1 第 2 文を当てていなかったと分かった。例外の語は「特許」ではなく「特許の侵害の請求」なので、侵害でない請求は約束の中に残る読みが立つ。同じ日に E106 へ 1 文足した。
+
+**逆側**:
+
+- **穴を 1 つ、審査者の索引に載せる。** 出願の売却（E106 (i)）は 1.4 では閉じず、読みでも救えない。
+- **§5.1 の読みは弱い所が在る。** 「§8」と括弧で指すので、例外は特許の全部だと読む人は出る。§1.5 も特許の権利を Covered Rights の外に置き §8 へ送る。米国の実施料は発行された特許の一部とされるので、逆に §8.6 の不行使の約束が届く読みも在り（E106 の逆側）、どの道で守られるかは定まらない。
+- **日本の 65 条 3 項は助けになるかもしれないが、当てていない。** 仮通常実施権を持つ者には補償金を請求できないと定める。通知だけの許諾が仮通常実施権に当たるかは確かめていない。
+- 「出願」の語が無いことを確かめたのは、手元の全文 3 本（Apache-2.0・MPL-2.0・GPL-3.0）だけで、承認済みの全部ではない。
+- Tidepool が提出者の側で止まったことは [`ACD-1.0.review-readings.md`](ACD-1.0.review-readings.md) §1.166 の記録による。出願の語が理由だったとは書いていない。
 
 ### A33. ACD のファイルのタグを残したまま手を入れた。自分の改変分まで ACD になるのか
 
