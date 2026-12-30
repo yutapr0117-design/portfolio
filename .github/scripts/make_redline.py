@@ -329,12 +329,20 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     'named'
     >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "use".'])[0][2]
     'quote'
+    >>> changes = {'2.5': 'reaches all rights', '7.5': 'reaches all rights'}
+    >>> note = 'Section 7.5 now says “Section 2.5 reaches all rights”.'
+    >>> [r[2] for r in coverage({}, changes, [note])]
+    ['none', 'quote']
+    >>> [r[2] for r in coverage({}, changes, [note.replace('“', '"').replace('”', '"')])]
+    ['none', 'quote']
     """
     named = []
     known = {key for key in set(A) | set(B) if re.fullmatch(r"\d+\.\d+", key)}
     for b in bullets:
-        keys = referenced_clauses(b, known) | ({"preamble"} if re.search(r"\bPreamble\b", b) else set())
-        keys |= {f"head {n}" for n in re.findall(r"[Hh]eading of Section (\d+)\b(?!\.\d)", b)}  # 節の見出し ("The heading of Section 11 …")
+        # 引用の中の参照先は、その条を変更したという説明ではない。
+        subject = re.sub(r'"[^"]+"|“[^”]+”', " … ", b)
+        keys = referenced_clauses(subject, known) | ({"preamble"} if re.search(r"\bPreamble\b", subject) else set())
+        keys |= {f"head {n}" for n in re.findall(r"[Hh]eading of Section (\d+)\b(?!\.\d)", subject)}  # 節の見出し ("The heading of Section 11 …")
         quotes = " | ".join(" ".join(_words(q)) for q in (m.group(1) or m.group(2) for m in re.finditer(r'"([^"]+)"|“([^”]+)”', b)))
         named.append((keys, quotes, b))
     out = []
