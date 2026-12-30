@@ -8,9 +8,9 @@ canonical-ref が「LICENSES/ACD-1.4.txt (このリポジトリが適用する�
 
 **照らす形**: LICENSES/*.md と docs/files/LICENSES/*.md の冒頭 (最初の --- から次の --- まで) の canonical-ref: の行で、
 「ACD-x.y.txt (注)」の注が現在形の適用を述べ (このリポジトリが適用する・適用している・適用中・applied here・applies)、
-日付 (YYYY-MM-DD) を持たない (日付つきは経緯の記述) とき、x.y が適用している版と違えば古い。
+日付 (YYYY-MM-DD) を持たないか現在の適用を明示するとき、x.y が適用している版と違えば古い。
 
-**逆側**: 注の現在形の語の形だけを見る (言い換えた主張は拾わない)。日付を持つ注は見ない。
+**逆側**: 日付を持つ注は、現在の適用を明示する形だけ照らす。日付だけでは継続中か判定しない。
 """
 from __future__ import annotations
 
@@ -19,6 +19,9 @@ from pathlib import Path
 
 _ENTRY = re.compile(r"ACD-(\d+\.\d+)\.txt\s*\(([^()]*)\)")
 _CLAIM = re.compile(r"(?i)このリポジトリが適用する|適用している|適用中|applied here(?! from)|\bthis repository applies|\bwe apply\b")
+
+
+_ONGOING = re.compile(r"(?i)(?<!not )\bcurrently applied here\b|現在(?:も)?適用中(?!だった|であった)")
 
 
 def stale_claims(texts: dict[str, str], applied: str) -> list[str]:
@@ -34,7 +37,8 @@ def stale_claims(texts: dict[str, str], applied: str) -> list[str]:
                 continue
             for m in _ENTRY.finditer(line):
                 note = m.group(2)
-                if _CLAIM.search(note) and not re.search(r"\d{4}-\d\d-\d\d", note) and f"ACD-{m.group(1)}" != applied:
+                current = _ONGOING.search(note) or (_CLAIM.search(note) and not re.search(r"\d{4}-\d\d-\d\d", note))
+                if current and f"ACD-{m.group(1)}" != applied:
                     out.append(f"{name}: ACD-{m.group(1)}.txt ({note[:60]})")
     return out
 
@@ -54,6 +58,10 @@ def selftest_errors() -> list[str]:
         # 日付の除外だけが外す形 (2026-12-04・確定の後の mutation の当て直しで、上の例は「applied here from」の除外で先に外れ、日付の除外を
         #   外す mutation が SURVIVED だった)
         ("日付つきの現在形の語も経緯として通す", fm.format(v="1.4", note="適用中だった版・2026-11-23〜2026-12-04"), []),
+        ("現在も適用", fm.format(v="1.4", note="2026-11-23 から現在も適用中"), ["x.md: ACD-1.4.txt"]),
+        ("継続の明記", fm.format(v="1.4", note="currently applied here since 2026-11-23"), ["x.md: ACD-1.4.txt"]),
+        ("継続する現行版", fm.format(v="1.5", note="currently applied here since 2026-12-04"), []),
+        ("現在形の否定", fm.format(v="1.4", note="not currently applied here, 2026-11-23"), []),
         ("出す版の注は通す", fm.format(v="1.4", note="出す版・答えはこの本文に当てる"), []),
         ("本文の段落は見ない", "---\nfile: x\n---\nACD-1.4.txt (このリポジトリが適用する)\n", []),
     ]
