@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.review-responses-clauses.md",
+  "old_text": "承認済みの Apache-2.0 の定義も同じ語で始まる（[*\"any work of authorship, including the original version of the Work\"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19)）。同じ隙は、広く使われる承認済みの本文にも在る。",
+  "prior_17": "承認済みの Apache-2.0 の定義は *\"any work of authorship\"* で始まる（[*\"any work of authorship, including the original version of the Work\"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19)）。ACD-1.7 §1.11 の *\"any material\"* は、素材の種類についてはそれより広く、人の著作者がいるかを問わない。ただし §1.11 は、提出の前に通知を見せることを求めるので、寄与になる場面の全体が広いとは言わない。",
+  "proposal_18": "[Apache-2.0 §1](https://opensource.org/license/apache-2-0) の Contribution は著作物を起点に、権利者又はその授権による提出を扱う。1.8 §1.11 は素材を出発点にするので、著作物性が不明な機械生成の設定表も検討に入る。ただし事前通知、組込みの意図、提出権限と除外は別に確かめる（§10.4）。素材に入ることは権利が成立した証拠にならない（§3.2）。",
+  "evidence": {
+    "1.11": "any material intentionally submitted",
+    "3.2": "makes no representation that any right subsists",
+    "10.4": "on whose authority"
+  },
+  "review": "新規基準 1",
+  "reason": "素材の定義が広いことと、権限や提出方法を含めて寄与の成立が容易なこととは別の論点になる。",
+  "case": "機械が出力した短い設定表を権限者が送る例で、作品性、通知、実際に許諾できる権利を順に切り分ける。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
