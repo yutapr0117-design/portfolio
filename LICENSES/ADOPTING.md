@@ -149,6 +149,26 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
   ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
 
+**Until OSI approves a version, do not call your work "open source" because of ACD.** *(added 2026-12-30, issue 24117)* OSI's [FAQ](https://opensource.org/faq) answers
+the question for any licence it has not approved: [*"Please don’t do that."*](rounds/2026-12-30-osi-calling-it-open-source-before-approval-snapshot.txt#L17) [*"If you call it “Open Source” without using an approved license, you will confuse people."*](rounds/2026-12-30-osi-calling-it-open-source-before-approval-snapshot.txt#L18)
+Its [2017 article](https://opensource.org/blog/ensuring-openness-through-and-in-open-source-licensing) adds that individuals and companies [*"may not assert or imply OSI Approved Open Source License status outside this process."*](rounds/2026-12-30-osi-calling-it-open-source-before-approval-snapshot.txt#L26)
+Our own argument that ACD-1.4 meets the Open Source Definition is an argument, not a decision.
+
+| You may write | Do not write |
+|---|---|
+| "Released under ACD-1.4. OSI has not reviewed or approved this licence." | "Open source, under ACD-1.4" |
+| "You may use, change, share and train on this work without conditions, as far as my own rights go (ACD-1.4)." | "OSI-approved", "OSI-compliant" or an OSI logo |
+| "ACD-1.4, a public dedication with a licence and a patent grant" | "Open source (approval pending)": no version has been submitted for approval |
+
+If your work also carries an approved licence that covers all of it, and the reader may choose that one, the term rests on that licence and not on ACD.
+
+This costs you something. In 2020 McCoy Smith, in the review of another licence, called it [*"a Catch 22"*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L455): a licence should be in use
+before it is submitted, but people adopt less readily what they may not call open source. Smith asked for [*"an interim term"*](rounds/2019-04-license-review-cal-approval-observed-47of61.txt#L458). We know of no agreed one, so
+the left column describes the permissions and claims no status. Some people on OSI's lists have disagreed: one
+[wrote in 2007](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2007-January/012096.html) that OSI cannot restrict the label for a licence that meets the definition, and another
+[wrote in 2001](https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2001-October/004254.html) that the phrase has no legal protection.
+We follow the FAQ anyway, because it is the request of the body whose approval this text will need.
+
 ## When something else is better
 
 - **Your work is ordinary software, you hold no patents, no text-and-data-mining opt-out is in play,

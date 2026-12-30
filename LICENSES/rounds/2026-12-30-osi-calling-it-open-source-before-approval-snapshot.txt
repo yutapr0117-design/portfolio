@@ -1,0 +1,37 @@
+Source: https://opensource.org/faq
+        https://opensource.org/blog/ensuring-openness-through-and-in-open-source-licensing
+        https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2007-January/012096.html
+        https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2001-October/004254.html
+Law: OSI FAQ, OSI blog article and license-discuss messages
+Articles: OSI FAQ, OSI blog, license-discuss 2007-01-03, license-discuss 2001-10-31 (4 sections below; 11 lines of verbatim passages, 4 note lines)
+Retrieved: 2026-12-30 14:34:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: c6bf6f69a840a34060f3b059850accbfee779045250bcb279dbdc829b6a12c88 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 16.1, 16.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== OSI FAQ "Can I call my program 'Open Source' even if I don't use an approved license?" =====
+"Please don’t do that."
+"If you call it “Open Source” without using an approved license, you will confuse people."
+"This is not merely a theoretical concern — we have seen this confusion happen in the past,"
+"and it’s part of the reason we have a formal license approval process."
+"See also our page on license proliferation for why this is a problem."
+(Note) https://opensource.org/faq (the same page is served at https://opensource.org/?p=479). The tool answered from a copy it had stored on 2026-12-29 22:39 UTC. The lines are consecutive, as the tool returned them.
+
+===== OSI blog "Ensuring Openness Through and In Open Source Licensing" (OSI Policy Team, October 30, 2017) =====
+"In other words, it is not good business to falsely claim open source compliance."
+"Individuals, corporations and SDOs may not assert or imply OSI Approved Open Source License status outside this process."
+(Note) The tool answered from a copy it had stored on 2026-12-08 03:11 UTC. The two sentences are not consecutive.
+
+===== license-discuss 2007-01-03 (a message signed DShofi, in "Use of 'open source'") =====
+"please don't call it open source unless/until OSI approves it."
+"the OSI is in no position to restrict anyone's labelling and use of a license as "open source""
+(Note) The first line is the sentence of an earlier message, by Matthew, that the second line answers. Neither writer is on our list of people on the deciding side.
+
+===== license-discuss 2001-10-31 (Karsten M. Self, in "Can anyone say his or her software is open source?") =====
+"From a legal standpoint, no."
+"Despite the lack of a legal claim to the phrase, its use should be made clear."
+(Note) The first line answers whether a licence must meet the Open Source Definition before the phrase is used. A participant's view, not a decision of the OSI.
