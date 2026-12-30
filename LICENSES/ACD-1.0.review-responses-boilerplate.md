@@ -232,14 +232,31 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > words. On the disclaimers, then, a reviewer can fairly say that the clause
 > keeps the drafter clear of a protective rule.
 >
-> Three things bound that. The law may apply its own rule whatever the clause
-> says: for consumer contracts, EU and UK law make the reading most favourable to
-> the consumer prevail. ACD-1.4 Section 14.1 leaves outside the limit certain
-> liability that the law does not permit to be excluded, and Section 14.2 leaves
-> outside it the liability for breaking the covenants in Sections 2.5, 5, 8.6 and
-> 12.2. And an approved licence does the same: MPL-2.0 Section 9 says that such a
-> rule "shall not be used to construe this License against a Contributor", with
-> no exception for its own disclaimers.
+> The law may apply its own rule whatever the clause says.
+> For consumer contracts, EU and UK law can require the reading most favourable
+> to the consumer.
+>
+> Section 14.1 leaves certain non-excludable liabilities untouched.
+> [ACD-1.4 §14.2](ACD-1.4.txt#L594-L599) lifts the Section 14 limit for **asserting a
+> claim or exercising a right** in breach of a covenant in §2.5, §5, §8.6 or §12.2.
+> The covenant and the conduct both matter.
+>
+> Suppose the Dedicator tells users in a FAQ that §4 forbids commercial sales.
+> That contradicts §§4.1–4.3 and can breach [§5.2(c)](ACD-1.4.txt#L295-L296)
+> by asserting a narrower reading than §15.1 allows. Is the statement itself
+> a claim? It asserts a position, but a bare explanation might neither make
+> a demand nor exercise a right. Compare a letter from the same Dedicator
+> asserting copyright infringement against You solely for selling an authorised
+> copy. If that claim breaches §5.1, §14.2 lifts the limit for it even without
+> a lawsuit. Neither act changes the permission
+> to sell. The uncertainty concerns the limit on damages, not what You may do.
+> Section 14.2 itself supplies no remedy.
+>
+> If the law treats the Dedicator as drafter, §15.6 would remove one way to
+> resolve that doubt in Your favour. A broad reading of “claim” could lift the
+> limit for the FAQ too. The approved [MPL-2.0 §9](https://www.mozilla.org/en-US/MPL/2.0/)
+> also excludes that rule when used against a Contributor. That precedent does
+> not settle the scope of §14.2 or justify both exclusions in §15.6.
 >
 > The clause also does work on this document. Section 16 governs the text of this
 > Dedication as a document and is no condition on Your use of the Work (Section 10.5);
@@ -276,7 +293,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 | 適用中の ACD-1.6 §9.1 | 同じ規則を言い直した文（*"No rule construing this Dedication against its drafter or a grant narrowly against the grantee applies"*）を持つが、末文が *"Section 9.1 does not apply to Section 8"* と書く | 文の上では外れない。法の準則が残る（`ACD-1.0.jurisdictions-2.md` の 8.2(c) の段の (2) と同じ読み） |
 
 **根拠**: 審査の基準 3（曖昧さが重大な効果を持たないこと）と B1。法律家が最初に見る所で、直前の答えが「保護規則から逃げていない」と言い切っていれば、1 問で崩れる。法の側は、独 BGB 305c 条 2 項・EU 指令 93/13 第 5 条（`rounds/2026-11-19-bgb-305c-directive-93-13-art5-berne-5-2-snapshot.txt`）と英 CRA 2015 の 69 条 1 項（`rounds/2026-12-13-uk-consumer-rights-act-2015-s69-1-contra-proferentem-snapshot.txt`）。先例は MPL-2.0 §9（[提出の本文](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L423-L425)）。
-**逆側**: (1) 不利な事実が 1 つ、答えの中で先に見える。(2) 受け手に有利な読みもある —— §15.1 の「You に最も小さい義務」を、損失を負わされないことまで含むと読めば、§14 の疑いも受け手に寄る。答えはこれを採らず *may not* と書いた。(3) §14 の語に、いま結果を分ける割れが在ると示したわけではない。準則が外れることの話で、割れを見つけた話ではない。(4) 1.4 は凍結しているので直せない。ACD-1.6 はこの形で確定したが、門に不合格の適用の版で、出す版ではない。(5) 3 つの版の読みは我々のもので、法律家は見ていない。
+**逆側**: (1) 不利な事実が 1 つ、答えの中で先に見える。(2) 受け手に有利な読みもある —— §15.1 の「You に最も小さい義務」を、損失を負わされないことまで含むと読めば、§14 の疑いも受け手に寄る。答えはこれを採らず *may not* と書いた。(3) 追記（2026-12-31） 問いを §14.2 の *asserting a claim* に絞った。§5.2(c) が禁じる狭い読みの公表だけでも「主張」だが、相手に何も求めない説明まで「請求の主張」に入るか。販売を理由とする著作権侵害の請求と比べると、§15.1 が販売の許しを広く読ませても、責任制限の適否までは決まらない。Q30 と同じく、違反・免責の射程・救済の成立を分ける。(4) 1.4 は凍結しているので直せない。ACD-1.6 はこの形で確定したが、門に不合格の適用の版で、出す版ではない。(5) 3 つの版の読みは我々のもので、法律家は見ていない。
 
 **主張しないこと**: **この条項が有効だとは述べていない。** 述べているのは、**無い場合に何が起きるか**
 ——§16 の上で順序の定まらない 2 つの canon が同じ条文を反対向きに引く —— だけである。
