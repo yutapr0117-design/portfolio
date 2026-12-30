@@ -348,7 +348,7 @@ this one should be listed.
    feedback on license-discuss before submitting to license-review"*, in the same message as a
    *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
    date the submitted version (or its difference from 1.0) appeared in the public archive, and
-   point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
+   identify changes since that exact posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). For the 1.0 discussion text against frozen 1.4, use the [cumulative redline](REDLINE-1.0-TO-1.4.txt) and [reasons](REASONS-1.0-TO-1.4.md). The [1.4 header](ACD-1.4.txt#L19-L22) points only to changes since 1.3. If the posted baseline differs, compare against that baseline. If the posting was rejected in
    moderation, say so rather than counting the days from the attempt.
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
