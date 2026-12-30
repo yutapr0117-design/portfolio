@@ -265,6 +265,8 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 ### (c) 特許（その他の権利）の許諾が、学習済みモデル・パラメータ・出力に及ぶこと
 
 **モデル・パラメータ・重みを名指しする許諾は 0 本**（`model` 11 件・`param` 6 件は全て誤命中）。
+
+**名称検索が落とす有力な反例。** [CERN-OHL-P-2.0](https://opensource.org/license/CERN-OHL-P-2.0) では、学習したモデルが §1.4 の Product に入ると仮定しても、§6.1 の「その提供者が渡した Covered Source について権利を行使すると必然的に侵害する請求項」という側の判断が残る。例えば二つの実装経路のうち任意の最適化だけが侵害を生むなら、その最適化を使わない経路でも侵害する理由を示せるか。ACD-1.4 §8.4 では、その特徴を Work が教えているか等を別に問う。いずれも許諾できる権利の存在が前提。Product の広さだけでも、語の不在だけでも、許諾の同等性は決まらない。
 `明示` 系 65 本の範囲は `S1` 58 / `S2` 3 / `S3` 4 で、**大半は作品（または寄与）とその寄与時点の組合せに閉じている**。代表形:
 
 - `Apache-2.0`: *"where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such…"*
