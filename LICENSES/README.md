@@ -53,6 +53,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | レビューで来るであろう指摘への回答（総論・OSD・認める弱点） | [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) |
 | 同・条項別 | [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) |
 | 同・条項別の 2 冊目（§12 以降） | [`ACD-1.0.review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) |
+| 同・条項別の 3 冊目（2 冊目の末尾から移した問い） | [`ACD-1.0.review-responses-clauses-3.md`](ACD-1.0.review-responses-clauses-3.md) |
 | 同・定型条項と解釈条項への攻撃（Q22〜Q33）| [`ACD-1.0.review-responses-boilerplate.md`](ACD-1.0.review-responses-boilerplate.md) |
 | 同・起草の出自 / 名称 / 運用（**LLM 起草の扱い・撤回条件**） | [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) |
 | 同・1.7 草案の条番号で答える冊（出す版は 1.4 のまま・答えは版の間で移さない） | [`ACD-1.7.review-responses.md`](ACD-1.7.review-responses.md) |
@@ -216,7 +217,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 2. [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) §4「認める項目」——
    **弱点は先に自分から出してある**
 3. [`READY-TO-SUBMIT.md`](READY-TO-SUBMIT.md)「残る弱点」
-4. 提出対象への反論は [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) で引く。条項ごとの回答は [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md)（§12 以降は [`-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md)）で確認し、回答が名指す版の本文に当てる（同じ条番号が版によって違う条を指すので、1.0 の回答を 1.4 へそのまま当てない）。1.0 から 1.4 への語の差は [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で確認できる
+4. 提出対象への反論は [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) で引く。条項ごとの回答は [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md)（§12 以降は [`-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md)、その続きは [`-clauses-3.md`](ACD-1.0.review-responses-clauses-3.md)）で確認し、回答が名指す版の本文に当てる（同じ条番号が版によって違う条を指すので、1.0 の回答を 1.4 へそのまま当てない）。1.0 から 1.4 への語の差は [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt) で確認できる
 
 ### 監査する人
 
