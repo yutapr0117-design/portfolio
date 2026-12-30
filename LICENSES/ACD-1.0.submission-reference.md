@@ -41,7 +41,7 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 2. **It puts no condition on the recipient** in respect of the Work, other than in the recipient's capacity as a Dedicator (§10.1).
 3. **It gives the licensor no way to end the patent licence under its own terms**, including when the recipient sues (§8.2).
 
-**Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135). And if the seller passes on the model but no copy of any part of the code, that sale does not trigger the notice conditions of BlueOak-1.0.0 or UPL-1.0. What then differs from those two is the reach of the patent grant (for BlueOak, whether selling or using the model is something done *"with this software"*; for UPL, whether the model is listed in `lrgrwrks.txt`, and that the grant is made to a *"person obtaining a copy"*, which such a buyer is not), and BlueOak's requirement to agree to its rules.
+**Where it would matter.** An author publishes code that teaches a method on which the author holds a patent. Someone trains a model on the code and sells the model, and the model, or what it writes, carries out the method. Under 0BSD, MIT-0 or the Unlicense nothing is said about patents, and whether a permission is implied, and whether it follows the method into a model that is sold, is left to the law of each country. Under ACD-1.4 the author has licensed the claim in words, with nothing for the seller or the buyers to comply with. The difference lies in what happens after training. For the training run alone, the patent grant of BlueOak-1.0.0 can be wider than ACD's ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.135). Suppose the model contains no part of the original software, documentation or data and the seller delivers only the model. That delivery alone triggers neither the BlueOak nor the UPL notice requirement. BlueOak still asks for agreement to its rules, and whether the buyer uses the model *"with this software"* remains open. For UPL, **what the seller delivers today does not tell us what the buyer already obtained**. Part 2 below tests the same sale with and without a separate copy or a sublicence.
 
 **How it was checked.** The grant clauses of 149 texts were read: the 141 that SPDX marks as OSI-approved, and eight that are only on OSI's own page.
 
@@ -451,11 +451,36 @@ Section 8.4 reaches a claim only where the infringing feature *"results, in whol
 grant to designated downstream works** — a licensor could list a model in `lrgrwrks.txt`,
 or use a designation covering future versions or a group of projects, as the
 [official UPL FAQ](https://oss.oracle.com/licenses/upl/) explains. It need not be a separate act
-for every future work. The difference is the need for that designation; Section 8.4 states its
-own scope for Computational Use results. Neither text grants patents beyond its stated limits.
-(iii) **The remaining difference on every row is the condition.**
-ACD-1.0 has none (4.3, 10.1), and where the patent grants overlap, that is the whole of the case against these three — not the
-patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
+for every future work. Designation alone does not settle whether the licensor contributed the
+Software to that Larger Work.
+
+**Can the buyer use the model under UPL?** Give UPL its strongest case. Assume the model
+qualifies as a listed Larger Work, the contribution requirement is met, the licensor owns
+a patent covering that model and the seller received the Software under UPL and complied.
+The [UPL grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L29)
+covers both making and selling that Larger Work. **UPL can reach further here.** Change only
+the patented feature. Assume the model architecture owes nothing to the original Work.
+If the patent still covers the listed model, UPL can still reach it ([Oracle FAQ](https://opensource.oracle.com/licenses/upl/index.html), patent portfolio).
+On these facts neither the [subject matter test](ACD-1.4.txt#L388-L395) nor the
+[content test](ACD-1.4.txt#L411-L425) in ACD-1.4 reaches it.
+
+Return to the method taught by the code in part 1. Hold the model-only delivery fixed.
+The same UPL grant identifies the recipient and allows sublicensing. The [notice clause](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L31-L33)
+asks a different question about copies or substantial portions of the Software.
+
+| What else happened? | Basis for the buyer's use of the patented feature |
+| :-- | :-- |
+| The buyer never obtained the Software and received no sublicence. | The listing covers the object. It does not by itself establish a direct grant to this buyer. |
+| Change only the copy history. The buyer already obtained a compliant copy of the same Software under UPL from the author. | The buyer can rely on the direct grant, subject to its condition. The seller need not send another copy. |
+| Return to the first case. The seller expressly sublicenses the covered patent right to use the model. | The buyer can rely on that sublicence within its terms. The power to sublicense alone does not show that the seller exercised it. |
+
+In the last two cases UPL may suffice. In the first, [ACD-1.4 §1.6](ACD-1.4.txt#L102-L107)
+and [§8.4](ACD-1.4.txt#L411-L425) give the buyer a direct route without obtaining the
+original code or relying on the seller. This assumes a model resulting from Computational Use,
+a claim the Dedicator [owns or controls](ACD-1.4.txt#L427-L433) and an infringing feature attributable at least in part
+to the content of the Work. The example does not resolve patent exhaustion or implied rights.
+
+(iii) **Each of the three texts contains a notice condition.** ACD-1.0 has none (4.3, 10.1). *(Limit added 2026-12-27.)* The three notices attach to copies of the
 software: UPL-1.0's to *"all copies or substantial portions of the Software"*, BlueOak's to *"a copy of any part of this software"*
 passed on, BSD-2-Clause-Patent's to redistributions in source or binary form. Whoever passes on only a model that contains no such
 copy may owe no notice for that delivery. What is then left is BlueOak's requirement to agree to its rules, and how far each patent
