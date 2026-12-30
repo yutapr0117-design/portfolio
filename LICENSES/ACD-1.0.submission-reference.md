@@ -440,6 +440,8 @@ solves this notice problem. If even that notice must go, [ACD-1.4 §§10.1–10.
 require none from a distributor acting solely as a recipient. This tests only what must accompany
 a copy, assuming the necessary patent permissions in each case.
 
+**A second delivery to a headless device.** A vendor ships firmware with a printed manual bearing all three items in [clause 2](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L103-L105). No device display is needed. A separate repair shop then distributes the same binary to new owners who never received that manual. What documentation or other materials does the shop supply with its copy? The vendor’s earlier delivery alone cannot answer that question. For the same two deliveries under [ACD-1.4 §10.2](ACD-1.4.txt#L475-L478), neither distributor acting solely as a recipient needs to reproduce a notice under ACD. The practical difference is clearest on the second delivery.
+
 **What this concedes on patents.** (i) **BlueOak's patent grant is not limited by activity**:
 training a model on the software is something done *"with this software"*, so the act of
 training is covered in terms — the difference from Section 8.4 is whether the grant also follows
