@@ -167,6 +167,10 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
     True
     >>> sent_license_problems(one + '\n' + four + '\ntrailing text', texts)[1] != []
     True
+    >>> sent_license_problems(four + '\n----- end verbatim -----\nsignature', texts)
+    (1, [])
+    >>> sent_license_problems(four + '\nextra\n----- end verbatim -----\n', texts)[1] != []
+    True
     """
     bad = []
     headers = list(LICENSE_HEADER.finditer(sent))
@@ -185,6 +189,10 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
         # A file may contain multiple bundled messages. Bound each license body at the
         # next version header so an extra trailer cannot be silently accepted as a prefix.
         end = headers[index + 1].start() if index + 1 < len(headers) else len(sent)
+        # 送った 1 通は本文を "----- end verbatim -----" の行で閉じる (2026-08-26 の通)。閉じの行と、その後の
+        # 署名などは本文の外 —— 閉じの行より後ろは数えない (2026-12-30・機械層 d39bc1・#22039 の上の直し)
+        closing = re.compile(r"^-{3,}\s*end verbatim\s*-{3,}\s*$", re.M | re.I).search(sent, header.start(), end)
+        end = closing.start() if closing else end
         actual = sent[header.start():end].split()
         mismatch = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b), None)
         if mismatch is not None:
