@@ -244,7 +244,7 @@ _COMPARE = re.compile(r"\b(?:the same|same|such|similar(?:ly)?|likewise|equally|
 # 「is or becomes entitled」のように is と動詞の間に or becomes が入る形も数える (2026-12-04・T185 (a′) の測定で、(a) の "is entitled"
 #   は ⚠ で出たのに (a′) の "is or becomes entitled" は 0 —— (a′) が許可の声を持たないのではなく取りこぼしだった)
 _PERMIT = re.compile(r"\b(?:is|are)(?: or (?:becomes?|will be|may become))? (?:permitted|allowed|entitled|authori[sz]ed)\b"
-                     r"|(?<!\bwhat )(?<!\bwhich )(?<!\bor )\bmay\b", re.I)
+                     r"|(?<!\bwhat )(?<!\bwhich )(?<!\bor )\bmay\b(?!\s+(?:not|never)\b)", re.I)
 _AS_MAY = re.compile(r"\bas (?:an? |the )?\w+(?: \w+)? may\b", re.I)
 
 
@@ -272,6 +272,12 @@ def permit_count(s: str) -> int:
     >>> permit_count("an act that this Dedication permits may accept it")
     0
     >>> permit_count("You may distribute the Work")
+    1
+    >>> permit_count("You may not distribute the Work.")
+    0
+    >>> permit_count("You may never sell the text but You may copy the Work.")
+    1
+    >>> permit_count("You may notify the author.")
     1
 
     >>> permit_count("exclusively licensed if the licensee is entitled to enforce it")
