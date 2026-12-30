@@ -45,3 +45,8 @@ Mulan の所要日数は、勧告文が記す提出日と、リンク先の公�
 
 - **監査人**: 各節は逐語引用と出典（`rounds/` の file 名）を持つ。
 - **第三者**: **ここに在るのは他人の提出についての OSI の言動であって、ACD-1.0 への応答ではない。**
+## State-transition gate (2026-12-30)
+
+`COMMITTEE-RECOMMENDATION`, `NOTICE`, `BOARD-MOTION`, `BOARD-DECISION`, `WITHDRAWN`, `DEFERRED`, `UNVERIFIED`, `CONFLICTED` を別状態として記録する。推薦・通知・動議は承認確定ではなく、`BOARD-DECISION` も対象版・決定本文・出典が一致する場合だけ確定扱いにする。撤回・延期・出典不足・資料間の不一致は承認として数えない。各記録に対象ライセンス/版、状態、イベント日・通知日、役割、`rounds/` または公式 URL、該当箇所、取得時点を持たせ、沈黙や一覧未掲載から結論を推論しない。
+
+作成: OpenAI Codex (ChatGPT) · AI-generated
