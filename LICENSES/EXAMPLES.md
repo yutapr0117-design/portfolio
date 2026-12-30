@@ -443,6 +443,8 @@ A catalogue labels an artwork as carrying an unconditional worldwide waiver of a
 
 A distributor hosts files in one country for users in several others and asserts that ACD selects the courts at the server’s location. Both versions expressly specify no governing law and no forum. The public-discussion text also describes the intention that the dedication operate under the law of each place of use. The candidate omits that explanation. Neither wording supplies the claimed choice of court; check separately for an agreement between the parties.
 
+**Where the budget assumption comes from.** Suppose the original software carries a notice specifying a venue. [CDDL-1.0 §9](https://opensource.org/license/CDDL-1.0) directs the reader to such a notice and assigns litigation costs to the losing party, including reasonable legal fees. [ACD-1.4 §15.3](ACD-1.4.txt#L616) selects neither a forum nor governing law. It supplies no promise that each party pays its own lawyers. Silence avoids a prescribed venue but leaves a small distributor with less information for pricing a dispute.
+
 [ACD-1.0 §15.7](ACD-1.0.txt#L543) · [ACD-1.4 §15.3](ACD-1.4.txt#L616).
 
 ### Following a translation checklist after a version change
