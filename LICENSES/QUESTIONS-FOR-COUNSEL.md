@@ -724,7 +724,7 @@ insolvency or similar proceeding in respect of the Dedicator, and an insolvency 
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
 §5 reach transferees only through §5.3's narrower list, and §7.2 and §2.5 are left out (errata E46,
 E49). ACD-1.4 binds the whole Dedication as it concerns the Work (§2.8), and §5.3 and §12.4 bind *"the persons Section 2.8 names"*.
-A draft of 2026-11-02 also said that §5.3 and §12.4 did not narrow §2.8; trial T76 removed that sentence, and ACD-1.4 has none. *(2026-11-29: matched to the ACD-1.4 text.)*
+A draft of 2026-11-02 also said that §5.3 and §12.4 did not narrow §2.8; trial T76 removed that sentence, and ACD-1.4 has none. Suppose the officer closes the only download service without challenging an existing licence. Under [§13.3](ACD-1.4.txt#L579-L580), can a prospective user demand a new copy? Separately, what could prevent a prior recipient from redistributing its saved copy under §§4.2 and 4.6? Identify any external power needed beyond §2.9. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** Whether a trustee can reject the licence as an executory contract is for the
 forum's insolvency law, and *Jaffé v. Samsung* (4th Cir. 2013) shows that protection under
