@@ -368,6 +368,14 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > permissions, not restrictions** — this is the point I most expect to be
 > misread, given that most licences mentioning AI in the last three years have
 > been restrictive ones. In ACD-1.4 Section 6.1, permission extends to the Dedicator’s Covered Rights and the patent claims reached by §8. These limits identify whose rights and which claims are granted; they impose no field-of-use condition.
+> Hold the licensable claim and the implementation fixed. A firm runs the
+> identical sorting routine for a seed bank and for a retailer. Changing the
+> customer's sector alone supplies no new restriction. Now add a separately
+> invented hardware scheduler only to the retail version. For that addition,
+> ask what subject matter in the supplied Work causes the infringement under
+> Section 8.1. Calling the scheduler a retail feature proves neither patent
+> coverage nor a restriction on retail use. Section 8.4 sends features added
+> to the Work back to Section 8.1.
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
 > without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
