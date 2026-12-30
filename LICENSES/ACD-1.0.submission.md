@@ -56,7 +56,7 @@ version or the rejected message, and promised fixes in ACD-1.1, which was itself
 **The disclosures belong with whatever is posted**, including the `license-discuss` thread that is already open: §B.0, item 1
 has the current ones, and section E records how the one on AI drafting came to be added.
 
-Anticipated objections and prepared answers (56 worked entries plus a table of 10 short answers, across five files) are in
+Anticipated objections and prepared answers (57 worked entries plus a table of 10 short answers, across five files) are in
 `LICENSES/ACD-1.0.review-responses.md` and its `-clauses` / `-clauses-2` / `-meta` / `-boilerplate` companions.
 
 A clause-by-clause reference covering **all 80 clauses of ACD-1.4** — what each one is for, and what

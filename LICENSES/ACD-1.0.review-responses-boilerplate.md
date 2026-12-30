@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -860,6 +860,60 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 - **実質でない直しには、OSI が同じ版のまま応じた記録も在る。** Q38 の 2 通（2013・2015）である。上の Fontana 氏の文は個人の見解と断っていて、同じ会話の Villa 氏は *"roughly right"* とし、標準の本文の無い BSD・MIT の系統を例外に挙げた。「一字でも直せば必ず再審査」と言い切る根拠ではない。
 - **§16.4 が縛るのは本文の配布だけである。** OSI や SPDX の頁が、違う版の本文を同じ名で載せることは止められない（Q33 の追記・`against.md` #210）。Mulan の食い違いも、見つかったのは OSI の頁の側だった。
 - **1.7 の草案では、対応する条は 10.5(c) と 10.6、撤回できないことは 2.1・2.4・7.1 に在る。** 1.7 か 1.8 を出す日に、英文の条番号と版の数を当て直す。
+
+### Q41. 次の版が出たら、承認された版は退役させるのか。誰も使わない 1 行が、承認の一覧に残るのではないか
+
+**問いの出所**: ACD に向けて問われた記録は無い。型は、審査の中で OSI が実際に扱ったものである。いまの委員長 McCoy Smith 氏は 2026-03-17 に、新しい版の Python のライセンスを出すなら、同時に古い版を *"Voluntarily Retired"* にするよう勧めた（[該当の行](rounds/2026-03-license-discuss-python-201-berkus-chestek-smith-observed.txt#L151-L157)）。版が承認されたときにほかの版がどうなるかは上の Q32、版の数は meta の冊の Q39 が答える。ここが答えるのは、承認された版そのものの、その後である。（2026-12-30 追加・issue 23641）
+
+> **English (ACD-1.4):**
+>
+> **It can be retired, but only the Steward could ask for that, and no promise to ask is on record. Retiring it
+> would take nothing away from anyone who already relies on it.**
+>
+> **OSI has dealt with this before, sometimes in the same decision.**
+>
+> - In January 2008 the Board accepted its committee's recommendation on the Reciprocal Public License 1.5:
+>   [*"Recommend to approve pending retirement of previous version (RPL
+>   1.1)"*](rounds/2026-12-24-osi-board-minutes-2008-01-09-snapshot.txt#L56).
+> - In May 2020 one motion approved the PHP License 3.01 and said that version 3.00 [*"shall be moved to the
+>   “superseded” category of licenses"*](rounds/2026-12-23-osi-board-minutes-2020-05-11-snapshot.txt#L397).
+>   In May 2026 the PHP Group itself gave notice of [*"the voluntary retirement of the PHP License
+>   3.01"*](rounds/2026-05-04-license-review-php-license-retirement-observed.txt#L19).
+> - OSI's process page, as archived in March 2023, said of a request to retire a licence: [*"This request can
+>   only be made by the license steward"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L51).
+>   Our copy of the [current page](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28), from September 2026,
+>   does not mention retirement.
+>
+> **What it would change.** The entry would be marked as retired or superseded, as OSI's page for the
+> [Jabber licence](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt#L157) is.
+> It would probably stay on the list: the CUA Office Public License, which the Board voted to
+> [retire in 2018](rounds/2026-12-23-osi-board-minutes-2018-10-11-snapshot.txt#L98), was
+> [still listed](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt#L55) in
+> December 2026.
+>
+> **What it would not change.** A Work already dedicated under ACD-1.4 stays dedicated: Section 2.2 makes that
+> irrevocable, and Section 10.4 ends no permission. No text moves a Work to a later version. Nor would retirement
+> stop new use. Section 16.3 lets anyone apply ACD-1.4 *"without permission from, notice to, or any relationship
+> with the authors of this Dedication"*, so the Steward can advise against it and cannot forbid it.
+>
+> **What counts against us.**
+>
+> - Seven versions were frozen in 123 days and a later one is being drafted. If ACD-1.4 were approved and then
+>   replaced, OSI would have reviewed a text for a very short life.
+> - The Steward is one person and no successor is named. In 2019 Bruce Perens asked OSI to retire CPAL 1.0, whose
+>   steward [*"was a business that does not appear to exist any
+>   longer"*](rounds/2019-08-license-review-cpal-retirement-request-perens-unused-observed.txt#L20-L21). CPAL is
+>   still marked as approved in SPDX's list. If the Steward of ACD were gone, nobody might be able to ask.
+> - Retirement marks an entry; it does not undo the review. The surest way to avoid an unused entry is to submit
+>   only a version that is meant to last.
+
+**なぜこう答えるか**: 退役の道が在ることは有利な事実だが、それだけを言うと「だから承認しても害は無い」という軽い答えに読める。道を使えるのは steward 1 人で、使う約束も無い。両方を同じ答えに置く。**この答えは、退役を頼むとオーナーの代わりに約束しない。** 申請の文に書くかどうかは、オーナーが決める。
+
+**ほかの根拠**: 前の版を新しい版の承認に合わせて動かした記録は、ほかにも在る —— 2006-01-06（OSL・AFL の v3。承認の知らせの前に、古い版の扱いの伝え方を Rosen 氏と決めるよう求めた・[議事録](rounds/2026-12-24-osi-board-minutes-2006-01-06-snapshot.txt#L70)）、2011-12（MPL 2.0 の提出者の側が、承認されたら 1.1 を置き換え済みに移すよう求めた・[写し](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L28-L29)）、2021-06-25（ZPL 2.1・[議事録](rounds/2026-12-23-osi-board-minutes-2021-06-25-snapshot.txt#L54)）。承認の取り消しと退役の違いは `against.md` #146・#209 が記録している。
+
+**逆側**: (1) 並べた例の前の版が、承認からどれだけ使われた後に替わったかは確かめていない。ACD-1.4 が承認の直後に替われば、使う人がほとんどいないまま退役する形になり、その形の例は見つけていない。(2) CUA の退役は [2008-05 の議事録](rounds/2026-12-24-osi-board-minutes-2008-05-14-snapshot.txt#L57)に用紙を送るとあり、動議は 2018-10 である。退役は速くも確かでもない。(3) 「一覧に残る」は、2026-12-24 に一覧の名を道具が写したものから読んだ。退役の印が付いているかまでは、CUA については確かめていない（Jabber の頁には印が在る）。(4) PHP の退役の知らせに OSI の Vidal 氏は歓迎の返事をしたが、理事会の動議は手元の写しに無い。
+
+**合否**: (1) 退役を約束していると読めないか。(2) 退役させれば許しが消える、または新しい利用が止まると読めないか。(3) 出す版を替える日に、条番号（§2.2・§10.4・§16.3）と版の数を当て直したか。
 
 ---
 
