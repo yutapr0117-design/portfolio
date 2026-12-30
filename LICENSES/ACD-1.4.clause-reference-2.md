@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -123,6 +123,31 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **15.4** | **英語が正文**。翻訳は便宜のためのもので、食い違えば英語の本文が優先する（1.0 の 15.8 条。変わったのは番号だけ） | §16.4 は、翻訳であることと英語が優先することを示せば、翻訳を同じ名称・識別子で配布できるとする。その英語優先をこの条に結び付けている（1.0 では §16.5 の役割だったが、1.1 で §16.4 へ統合した）。この条が無いと、名称・識別子の下で配られる翻訳のどれが本文なのかが決まらない。それは、各名称・識別子が 1 つの固定テキストを指すという §16.4 の目的と食い違う |
 | **15.5** | 解釈規則。単数と複数は互いを含む。*"\"person\" includes an entity"*。*"including"* と *"in particular"* は例を示すだけで、前にあるものを限定しない。法令への言及は、改正・置換・再制定後の法令も含む（1.0 の §15.2）。経緯: 1.1 で削除し、1.2 で戻したが *"in particular"* が抜けていたため、1.3 で 1.0 と逐語一致に戻した（E24）。person の規則は 1.4 草案で足した（E58） | 1.1 は MIT・0BSD・Unlicense が持たないことを理由に削ったが、それらのライセンスには列挙がほとんど無い。この本文で *"without limitation"* と自ら言う列挙は §4.2 と §13.1（大文字の無保証文）だけで、gap を担う定義（§1.3・§1.5・§1.7・§1.10）の *"including"* の列挙はどれも言わない。規則が無いと、それらの列挙が網羅的と読まれうる（expressio unius）。単数形の *"Covered Right"* や、§1.10 の EU 指令への参照もこの規則に頼っている。定義は *"person or entity"* と書き分けている。そのため person の規則が無いと、§5.1・§8.6 の *"assist any other person to assert"*、§2.8 の譲受人、§12.2 の受領者から会社が抜ける読みが成り立つ。**逆側**: 1.2 の復元で +43 語、1.3 の *"in particular"* で +3 語、1.4 草案の person の規則で +4 語かかり、B3 の費用になる。定義側の *"or entity"* は冗長になるが、規則 1 つのために定義 3 つ（§1.4・§1.6・§16.5）を変えることはしていない |
 | **15.6** | 曖昧さを**起草者に不利に解する規則（contra proferentem）も、授与を被授与者に不利に狭く解する規則も適用しない**（1.0 の §15.3 を 1.2 で一字一句そのまま戻した。E25） | §15.1 は読む*方向*を決める規則で、これらの canon を止めない。止める語を持つのは、適用しないと定めるこの条である（裁判所がそれに従うかは、記録も述べていない）。1.1 は §15.1 と重複するとして削った。しかし E20 で §15.1 が著作物に限られたため、§16 の上で両方の canon を止める語はこの条だけだった。この条が無いと、§16.4 の制限を狭く読む力と、§16.4 の許諾（逐語複製・翻訳・再符号化）を狭く読む力が同時に働き、どちらが優先するかを決める語が無い。交渉も対価も義務も無いので規則の前提が欠けている、という立場である。**逆側**: +28 語で B3 の費用になる。起草者が保護規則から自分を守ろうとしていると読まれうる —— §13・§14（Dedicator を守る条）については、その読みは当たっている。疑いを損失を受けた人の側に解く準則も、この条が外すからである（2026-12-25 訂正。旧文は「保護のための規則を無効にしようとするものではない」と言い切っていた・`ACD-1.0.review-responses-boilerplate.md` Q23） |
+
+
+### A Work contains a logo image. Must a distributor remove it? (English, added 2026-12-30)
+
+*Reference material for issue #22329; this explains the fixed ACD-1.4 text and does not change it.*
+
+**ACD alone does not command removal, and ACD does not grant the mark.** Three cases must be separated:
+
+| Case | What ACD-1.4 gives / does not give |
+|---|---|
+| The image is part of the Work and the Dedicator owns the copyright in the drawing | §§4.1–4.2 license the Covered Right in that drawing. Section 11.1 still grants no trademark, name, or logo right. ACD therefore does not by itself require a distributor to remove the image; applicable trademark, publicity, or other law may still constrain a particular use. |
+| The image is passed on unchanged and the notice is retained | §10.2 makes retaining a notice or attribution unnecessary as a condition. Retaining a truthful notice is not, by itself, the false-authorship or endorsement claim addressed by §11.3. Passing on the image is still not a trademark licence and does not imply Dedicator sponsorship. |
+| The image or mark was excluded, or belongs to a third party | Section 11.4 leaves third-party rights outside the grant. ACD cannot turn another owner's mark into permission. A distributor may need to remove, replace, or obtain permission for the particular use, depending on applicable law. |
+
+This is why the answer cannot be reduced to “keep every logo” or “remove every logo.” Mozilla's official trademark policy says that open-source code licensing does not itself grant Mozilla trademark permission and separately regulates distribution of branded or modified software. Debian's official policy likewise treats its word and logo marks as a separate trademark-policy question. Those policies are examples of rightsholder rules, not ACD terms and not a universal rule for every jurisdiction:
+
+- [Mozilla Trademark Guidelines](https://www.mozilla.org/en-US/foundation/trademarks/policy/)
+- [Mozilla Distribution Policy for Mozilla Software](https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/)
+- [Debian Trademark Policy](https://www.debian.org/trademark)
+
+**Normal example:** a recipient makes an unchanged copy of a Work containing a drawing whose copyright the Dedicator owns. ACD's copyright permission can cover the drawing, while the recipient must still avoid presenting a mark as its own or as an endorsement where applicable law forbids that use.
+
+**Counterexample:** a third party's logo is bundled into the Work without a grant from that third party, or a modified distribution uses the mark to imply endorsement. ACD does not cure that problem; the distributor must handle the third-party or trademark issue separately.
+
+**Reverse risk and limit:** requiring removal of every logo would overstate trademark law and narrow verbatim redistribution; saying that every logo may remain would imply a trademark grant. The fixed text deliberately does neither. Country-specific treatment of an unchanged logo-bearing copy remains unresolved and needs separate legal review.
 
 ## §16. APPLYING THIS DEDICATION, AND THE STATUS OF THIS TEXT
 
