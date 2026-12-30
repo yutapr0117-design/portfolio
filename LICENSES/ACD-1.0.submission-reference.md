@@ -454,8 +454,7 @@ or use a designation covering future versions or a group of projects, as the
 for every future work. The difference is the need for that designation; Section 8.4 states its
 own scope for Computational Use results. Neither text grants patents beyond its stated limits.
 (iii) **The remaining difference on every row is the condition.**
-ACD-1.0 has none (4.3, 10.1), and where the patent grants overlap, that is the whole of the case against these three — not the
-patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
+ACD-1.4 imposes none on recipients as such in respect of the Work (§§4.3, 10.1). A recipient who also dedicates a patch still makes promises about that patch (§§2.6, 5). Where the patent grants overlap, compare what each recipient must do on delivery. *(Limit added 2026-12-27.)* The three notices attach to copies of the
 software: UPL-1.0's to *"all copies or substantial portions of the Software"*, BlueOak's to *"a copy of any part of this software"*
 passed on, BSD-2-Clause-Patent's to redistributions in source or binary form. Whoever passes on only a model that contains no such
 copy may owe no notice for that delivery. What is then left is BlueOak's requirement to agree to its rules, and how far each patent
