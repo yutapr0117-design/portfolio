@@ -96,7 +96,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
-  terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
+  terms of the Work. The same provision is numbered §16.6 in 1.1 through 1.4. For the document rules in 1.5 and 1.6, see §10.5 of each text.)*
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
