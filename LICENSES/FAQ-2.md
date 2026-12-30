@@ -198,6 +198,53 @@ Maine の例は、主に個人・家族・家庭用に使用・購入される�
 **確立していないこと**: ACD が約款や消費者契約に当たるか、どの法域で §14 のどこまでが残るか。法律家は読んでいない
 （[`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) の問い 9・[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3）。事業として適用する人は、ここを自国の法律家に確かめる。
 
+**本文は英語だけだ。フランス語で書けと求める法が在る所で、誰かがこの本文を外せるのか（2026-12-30 に足した・issue 22245）**
+
+> **English (ACD-1.4):** ACD has one official text, in English (Section 15.4), and there is no French version.
+> Some laws require certain contracts to be in French.
+>
+> **In Quebec this could matter, and the weak points are contributions and the disclaimer.** The permissions a
+> recipient relies on are the least exposed part.
+>
+> *What the law says.* Article 55 of Quebec's Charter of the French Language requires
+> "contrats d’adhésion", contracts drawn up by one side and not open to negotiation, to be in French. A version
+> in another language binds only if the French version was handed over first and the parties then expressly
+> chose the other one ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L16-L18)).
+> If that was not done, the person who did not write the contract can ask a court to annul it without proving harm;
+> the author can defend by proving that there was none
+> ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L25-L28)). Terms that break the rule cannot be used by
+> their author, but can be used against them
+> ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L30-L32)).
+>
+> *Does it reach ACD?* We do not know. Section 2.3 asks nobody to accept anything, so ACD may not be a contract
+> at all. We have read no Quebec decision on a public licence. If a court did treat it as such a contract:
+>
+> - *Someone who uses the Work* keeps what the Dedicator gave, because only the user, and not the Dedicator, could raise the point.
+> - *The Dedicator* might not be able to rely on Sections 13 and 14 against that user.
+> - *Someone in Quebec who sent a contribution* is the hardest case. Section 2.6 puts the contribution under
+>   terms the contributor did not write. If they had those terms annulled, their part would no longer be covered, and
+>   later users would lose the permission for it.
+>
+> **In France** the rule we found that speaks of contracts covers those of public bodies and of private bodies with a public-service task: they
+> must be in French, and a party who broke that rule cannot use a foreign-language term to the other's
+> detriment ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L38-L41)). A separate rule asks for French when goods, products or
+> services are offered and their warranty terms described; we have not found how it applies to free software.
+>
+> **What to do.** A project that takes contributions from Quebec can offer a French translation first and ask the contributor to say
+> that they choose the English. Section 16.4 allows a translation under the ACD name if it says that it is one and that
+> the English prevails; whether that last statement holds against the contributor is also open. A public body in
+> Quebec that needs a French text has better choices. OSI approved three French-language licences from
+> Quebec's government in 2016, among them the permissive LiLiQ-P-1.1; the Board's minutes give as the main reason for submission
+> [*"to provide native French language licenses"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L78-L78).
+>
+> The same question arises for any licence that exists only in English, so it is no reason to prefer ACD or to avoid it. None of
+> the ten OSD criteria speaks of the language of the text. We read the laws on a university's and the language office's pages, not in the
+> official publication, and no lawyer has checked this answer.
+
+**なぜここに足すか**: 免責が読まれた国でそのまま効くとは限らない、というこの問いの、言語の側の場合である。民法の申込みの規則は [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) に在るが、言語の規則はどの冊にも無かった。
+
+**逆側**: (1) 寄与が外れうる場面を、自分から 1 つ増やして見せる。(2) 「利用者の許しは残る」は、204.23 条を作者の側だけを縛る文と読んだ我々の読みである。(3) 附合契約に当たるか、州とのどんなつながりが要るか、規則の例外が何を外すかは確かめていない。(4) 2016 年の承認は言語の必要が認められた例で、ACD はその必要に応えていない。
+
 **Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 
 **適用例（ACD-1.4）**　適用者が §8.6 の約束に反して §8.1・§8.4 が届く特許請求項を主張した場合、§14.2 により、その行使に伴う適用者の責任には §14 の責任制限が及ばない。§14.2 は、違反があったか、どんな損害が生じたか、その法域でどの救済が得られるかまでは決めない。

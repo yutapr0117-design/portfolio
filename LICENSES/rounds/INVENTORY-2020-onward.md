@@ -771,3 +771,4 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-30 | Apple・Google の開発者向けの契約 | 観測（Apple の標準の利用許諾と自前の利用許諾の最低条件、Google Play の配布契約 5.3 の短い逐語の片・WebFetch 経由で、バイト単位の写しではない） | `2026-12-30-app-store-user-terms-apple-google-play-snapshot.txt` |
 | 2026-12-30 | カリフォルニア州法 | 観測（カリフォルニア AI 透明性法の受け手の条の短い逐語の片・改正後と成立時・CalMatters と Orrick の編纂・WebFetch 経由で、公式の条文でもバイト単位の写しでもない） | `2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt` |
 | 2026-12-30 | AI の会社の規約・ASF | 観測（Anthropic と OpenAI の利用規約の、競合するモデルの制限と出力の権利の譲渡の短い片・ASF の生成 AI の指針と下書きの頁の片・WebFetch 経由で、バイト単位の写しではない） | `2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt` |
+| 2026-12-30 | ケベック州法・フランス法 | 観測（ケベックのフランス語憲章 55・204.18・204.21・204.23 条とフランスの法 94-665 号 2・5 条の短い片・大学と OQLF の頁・WebFetch 経由で、公式の条文でもバイト単位の写しでもない） | `2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt` |
