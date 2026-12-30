@@ -395,6 +395,8 @@ A buyer asks whether moving a component from ACD-1.0 to ACD-1.4 supplies its req
 
 A museum restoring a film invokes both a copyright licence and the author’s consent to alterations. The public-discussion independence clause names Sections 3 through 6. The candidate expressly extends independence to every grant, permission, consent and covenant. Assess the consent on its own terms, including its subject matter and applicable law; evidence that the copyright licence operates does not establish that the consent is enforceable.
 
+**Invalidate just one mechanism.** Assume a court rejects advance consent to recolouring the film but says nothing about a promise not to sue. [ACD-1.4 §12.6](ACD-1.4.txt#L562-L564) protects other sections. It does not by itself settle the fate of the covenant in that same section. Identify the defective words, apply [§15.2](ACD-1.4.txt#L609-L614) and test the covenant independently under [§2.4](ACD-1.4.txt#L154-L158). A rule invalidating both mechanisms would change the outcome.
+
 [ACD-1.0 §2.4](ACD-1.0.txt#L121) · [ACD-1.4 §2.4](ACD-1.4.txt#L154).
 
 ### A distributor relies on an unsigned release
