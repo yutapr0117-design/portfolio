@@ -146,6 +146,52 @@ def load_sources(meta):
     if errors:
         raise ValueError("; ".join(errors))
     return sources
+
+
+def census_comparison_lines(document):
+    """再取得で動く値だけを除く。行の位置・本数・出典の種類は照合する。"""
+    date = r"[0-9]{4}-[0-9]{2}-[0-9]{2}"
+    # #21798: 同じ本文を別の上流 commit から取得してもよい。
+    # 実在や同一性の検証ではない。出典の欠落や書式の破損は見逃さない。
+    patterns = (
+        rf"(last-updated: ){date}",
+        rf"(# ACD-1\.0 gap census —— [^\n]+)（{date}）",
+        rf"(- \*\*取得\*\*: ){date}T[0-9]{{2}}:[0-9]{{2}}:[0-9]{{2}}Z"
+        r"(（UTC）。SPDX `license-list-data` commit `)[0-9a-f]{40}(` の `json/licenses\.json`)",
+    )
+    result = []
+    for line in document.split("\n"):
+        for pattern in patterns:
+            match = re.fullmatch(pattern, line)
+            if match:
+                result.append(match.groups())
+                break
+        else:
+            result.append(line)
+    return result
+
+
+if args.self_test:
+    title = "# ACD-1.0 gap census —— OSI 承認済み 141 本に 3 つの gap を当てた（2026-12-03）"
+    source = ("- **取得**: 2026-12-03T01:52:18Z（UTC）。SPDX `license-list-data` "
+              f"commit `{'a' * 40}` の `json/licenses.json`")
+    sample = f"last-updated: 2026-12-03\n{title}\n{source}\n"
+    controls = [
+        ("refetch", sample.replace("2026-12-03", "2026-12-04").replace("01:52:18", "11:10:00"), True),
+        ("other commit", sample.replace("a" * 40, "b" * 40), True),
+        ("population", sample.replace("141", "149"), False),
+        ("missing title", sample.replace(title + "\n", ""), False),
+        ("missing source", sample.replace(source + "\n", ""), False),
+        ("duplicate source", sample + source + "\n", False),
+        ("invalid commit", sample.replace("a" * 40, "main"), False),
+        ("different index", sample.replace("licenses.json", "exceptions.json"), False),
+    ]
+    failures = [name for name, changed, same in controls
+                if (census_comparison_lines(sample) == census_comparison_lines(changed)) != same]
+    if failures:
+        raise SystemExit(f"census comparison failed: {failures}")
+
+
 def fetch_selftest_errors():
     """取得中の上流更新と失敗を、実出典や既存キャッシュへ触れずに確認する。"""
     import contextlib
@@ -760,11 +806,7 @@ w("")
 _new = "\n".join(out)
 if args.check:
     _cur = OUTFILE.read_text(encoding="utf-8") if OUTFILE.exists() else ""
-    # 取得時刻だけで変わる 3 行は比較しない。含めると、取り直すたびに分類が同じでも DRIFT になり、
-    # gap-measurements.md §1.133 の再現手順が毎回失敗する (2026-11-04・bb)。
-    def _sans_fetch(t):
-        return [ln for ln in t.split("\n") if not ln.startswith(("last-updated:", "# ACD-1.0 gap census", "- **取得**:"))]
-    if _sans_fetch(_cur) == _sans_fetch(_new):
+    if census_comparison_lines(_cur) == census_comparison_lines(_new):
         print("OK: the census matches what the cached SPDX sources generate")
         raise SystemExit(0)
     print("DRIFT: the census differs from what the cached SPDX sources generate (edited by hand, or a different version of the list)")
