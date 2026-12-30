@@ -401,6 +401,25 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 
 ## Checking the claims yourself
 
+### Do not treat a skipped workflow as a pass
+
+The local command and GitHub Actions answer different questions. Run `npm run verify` locally for the
+checkout you inspected, and record its commit SHA and exit status separately from the Actions result.
+For the relevant Actions run, inspect the blocking job rather than the colour shown on the pull request:
+
+- `success`: the job ran to completion and passed;
+- `failure` or `cancelled`: it did not pass;
+- `skipped`: no validation ran for that job, so it is **not** a pass and must never be reported as
+  “CI passed”;
+- `neutral` or an unavailable run: record it as unverified.
+
+The current [architecture-validation workflow](../.github/workflows/architecture-validation.yml) deliberately
+skips its blocking job for individual `codex/` and `acd17/` pull requests. A skipped individual PR
+therefore needs a separate successful run on the bundle PR or on `main` that includes the changed
+files; it is not evidence for the individual diff. In a review note, record the run URL, commit SHA,
+job conclusion, and whether the check was local or hosted. Do not replace a skipped hosted check with
+a local result or call a run “green” without stating which job actually executed.
+
 Every structural claim in the submission is meant to be verifiable in one command. A few:
 
 **These commands assume you have the repository.** One line gets it, and nothing here needs a
