@@ -362,6 +362,8 @@ retaliation trigger, and §10.2 requires no notice retention. Whether a particul
 is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
 It cannot be settled by borrowing the wording of Apache’s copyright grant.
 
+**Who sued first?** A recipient sued for patent infringement counterclaims that the Work itself infringes a patent. [Apache-2.0 §3](https://opensource.org/license/apache-2.0) expressly includes counterclaims meeting its allegation test. The consequence is loss of patent licences for that Work. [CAL-1.0 §5.3](https://opensource.org/license/CAL-1.0) expressly spares counterclaims responding to patent litigation. [ACD-1.4 §8.2](ACD-1.4.txt#L397-L405) preserves its patent licences in this example too. ACD has no advantage over CAL on that fact alone. Change the same allegation to an initiating action against the licensor and CAL’s exception for a response drops out.
+
 **Closest on "reaches beyond copyright": CAL-1.0.** This is the comparison a reviewer who knows
 the approved list will reach for, and it is the one that most narrows the claim above.
 CAL-1.0 §3.1(a) grants permission to *"take any action with the Work that would infringe the
