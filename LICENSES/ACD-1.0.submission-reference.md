@@ -445,6 +445,15 @@ grant reaches (the table, (i) and (ii)). Whether a given model contains such a c
 a burden worth a new licence has answered the question against us, and that is a fair answer**
 (see [`ACD-1.0.board-decisions.md`](ACD-1.0.board-decisions.md) on *"duplicative"*, and #84 on fungibility).
 
+**Can a human contributor license a patent through a change that carries no copyright? (ACD-1.4, 2026-12-30)**
+
+A developer adds a device routine. Running it alone necessarily infringes a claim only that developer owns and can license. Vary only the freedom to implement the same function. In A the developer writes original code and owns its copyright. In B the hardware dictates every instruction. Assume no copyright in B. The [US Copyright Office, Circular 61, p. 4](https://www.copyright.gov/circs/circ61.pdf#page=4) illustrates the distinction for revisions. It does not define a Contribution.
+
+- **BSD+Patent.** Assume the developer grants under this licence, the routine is part of the licensed software and the recipient complies. [Paragraph (a)](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L107-L111) counts both licensed copyrights in A and *"non-copyrightable additions of contributors"* in B. No combination is needed. The [2016 review question about who grants](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L280-L283) addressed [earlier wording](rounds/2016-01-license-review-bsd-plus-patent-approval-observed-1of10.txt#L71), which spoke only of copyrighted material in (a).
+- **ACD-1.4 by submission alone.** In both cases the developer intentionally submits the addition to a repository offering the Work publicly with an ACD-1.4 notice, for inclusion in that Work. The developer neither opts out nor places a separate notice. In A, [§1.9](ACD-1.4.txt#L121-L128) and [§2.6](ACD-1.4.txt#L168-L170) make the developer a Dedicator of the routine, so [§8.1](ACD-1.4.txt#L388-L395) reaches the claim. In B, *"any modification"* and [§15.1](ACD-1.4.txt#L604-L607) favour inclusion. But if *"work of authorship"* requires expressive authorship even for a modification, submission alone supplies no grant from the developer. Lack of copyright alone does not settle that reading. [§2.7](ACD-1.4.txt#L184-L188) prevents reliance on the project’s own dedication for that claim.
+
+**Practical limit.** The developer can apply ACD independently of §1.9 with a [notice on the routine](ACD-1.4.txt#L648-L667). [§§1.3–1.4](ACD-1.4.txt#L79-L89) refer to material and expressly count patent holders. BSD+Patent is clearer on B once granted. Neither this comparison nor receipt of the code proves the developer granted it.
+
 ### 3. Open Source Definition conformance → [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md)
 
 **この節は 2026-09-25 に `ACD-1.0.submission-osd.md` へ移した**（節番号はそのまま）。
