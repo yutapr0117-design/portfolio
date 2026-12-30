@@ -554,9 +554,9 @@ disclosed**, and this list is the wrong place to argue.
 
 ### 4a. Which track this submission is on, and what it does not ask for
 
-**This is a new licence, not a legacy one.** The review process distinguishes the two: a legacy
-licence is one already in widespread use for several years by a number of unaffiliated entities;
-everything else is a new licence. ACD-1.4 was fixed in 2026 and only the steward's own repository has applied it (§5), so it is
+**This is a new licence, not a legacy one.** Under the [review process](https://opensource.org/licenses/review-process), a legacy
+licence needs at least five years of use across more than twenty projects maintained by separate, unrelated entities.
+ACD-1.4 was fixed in 2026. Its sole known use was in the steward's repository from 2026-11-23 until 2026-12-04 (§5). It is
 unambiguously in the new-licence track and is expected to answer the questions that track asks:
 
 | What the track asks | Where it is answered |
