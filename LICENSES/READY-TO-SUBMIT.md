@@ -6,7 +6,7 @@ clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
 
-# ACD 提出準備メモ — 現行提出対象 ACD-1.4（レビュー準備の判断）
+# ACD-1.0 — 申請可能と判断した記録（2026-08-24・歴史）／現行の提出対象 ACD-1.4 は未提出（`.github/scripts/submission_gate.py` で停止中）
 
 > **⚠ 発信の状態はここに書かない。単一ソースは `FROZEN.md` の `POSTING-STATUS` marker である。**
 > **2026-09-22 実測では `active`** ——**2026-09-17 に再開しており**（`git log` の
@@ -26,7 +26,7 @@ canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.aga
 対象本文     : LICENSES/ACD-1.4.txt（2026-11-23 に確定・凍結。FROZEN.md の SHA-256 管理下）
 提出用 XML   : LICENSES/ACD-1.4.spdx.xml（本文から生成・CI が同期を強制）
 適用版       : ACD-1.6（ルート `LICENSE`）
-次版草案     : LICENSES/ACD-1.7-DRAFT.txt
+次版草案     : docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt（1.7-DRAFT は議題 204 で止めた土台）
 当時の判断（2026-08-24）: ACD-1.0.txt (16 節 / 82 項 / 597 行 / 純 ASCII)
 送る内容     : オーナーが自分の言葉で書く。材料は LICENSES/ACD-1.0.submission.md (英文の事実の箇条。送る文ではない。**凍結中の 1.0 をそのまま出す計画ではない** —— 現行対象は上記 ACD-1.4)
 根拠         : docs/architecture/acd-license-rationale.md

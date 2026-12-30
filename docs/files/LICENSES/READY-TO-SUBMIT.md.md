@@ -5,18 +5,18 @@ last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.txt / LICENSES/ACD-1.0.submission.md / docs/architecture/acd-license-rationale.md §5.2
 ---
 
-# LICENSES/READY-TO-SUBMIT.md — 現行提出対象 ACD-1.4
+# LICENSES/READY-TO-SUBMIT.md
 
 ## What
 
-現行提出対象 ACD-1.4 について「**レビュー結果を見たいと思える水準に達した**」という判断を、**ファイルの存在**という外形で表すマーカー。判断日・対象の実測値（節数 / 項数 / 行数 / 純 ASCII）・判断根拠・
+ACD-1.0 について 2026-08-24 に下した「**レビュー結果を見たいと思える水準に達した**」という判断（1.4 について同じ判断はしていない）を、**ファイルの存在**という外形で表すマーカー。判断日・対象の実測値（節数 / 項数 / 行数 / 純 ASCII）・判断根拠・
 機械強制されている内容・**残る弱点**・人間が行う手順を持つ。
 
 ## Current target
 
 `LICENSES/ACD-1.0.submission.md` の `SUBMISSION-TARGET` は `ACD-1.4`。
 対象本文は `LICENSES/ACD-1.4.txt`、提出用 XML は `LICENSES/ACD-1.4.spdx.xml`。
-ルートで適用中なのは ACD-1.6、次版の作業場は `LICENSES/ACD-1.7-DRAFT.txt`。
+ルートで適用中なのは ACD-1.6、次版の作業場は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt`（1.7-DRAFT は議題 204 で止めた土台）。
 `ACD-1.0` の 2026-08-24 時点の測定値は歴史記録であり、現行添付の指定ではない。
 
 ## Why

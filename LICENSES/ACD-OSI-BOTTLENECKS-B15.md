@@ -176,7 +176,7 @@ AI の許諾を通常の審査で見るかについて、事務局の文が 1 �
 
 B15 の結論は版ごとに読み直す必要がある。現行の単一ソースでは、提出対象は ACD-1.4（LICENSES/ACD-1.0.submission.md の SUBMISSION-TARGET）、適用中は ACD-1.6（LICENSES/FROZEN.md）、次版の候補は ACD-1.7-DRAFT.txt と、1.7 の gate 後に移す docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt である。草案や適用版を、提出対象が切り替わったという根拠に使わない。
 
-区切り線より下の本文を、語の有無だけを測る簡易監査（2026-12-30、出典 SHA はファイル自身）に通した結果は次のとおりである。
+区切り線より下の本文を、語の有無だけを測る簡易監査（2026-12-30、括弧内は git blob id（git hash-object）で、FROZEN.md の SHA-256 とは別の値）に通した結果は次のとおりである。
 
 | 本文 | software | source code | object code | audiovisual |
 |---|---:|---:|---:|---:|

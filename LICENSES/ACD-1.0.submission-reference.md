@@ -380,9 +380,9 @@ is a Recipient (§§4, 4.4). The Work generates a settings profile for that cust
 holds it and can use it with the Work. If the profile is necessary for substantially identical
 use in an equivalent context chosen by the customer, it qualifies as User Data (§4.2).
 Generation for the customer is one way to qualify even if the customer does not own the data.
-Throughout the exercise of those permissions, §4.2.1 requires the operator to give
+Throughout the exercise of those permissions, CAL section 4.2.1 requires the operator to give
 that customer a free copy in a commonly used electronic form. If the same profile is optional
-for that use, §4.2.1 imposes no duty to copy it. Source and notice duties (§§4.1, 4.3) remain.
+for that use, CAL section 4.2.1 imposes no duty to copy it. Source and notice duties (§§4.1, 4.3) remain.
 
 [ACD-1.4 §6.4](ACD-1.4.txt#L357-L364) requires no disclosure of outputs of Computational Use.
 [Sections 10.1–10.2](ACD-1.4.txt#L471-L478) give the customer no corresponding right to
@@ -498,7 +498,7 @@ original code or relying on the seller. This assumes a model resulting from Comp
 a claim the Dedicator [owns or controls](ACD-1.4.txt#L427-L433) and an infringing feature attributable at least in part
 to the content of the Work. The example does not resolve patent exhaustion or implied rights.
 
-(iii) **Each of the three texts contains a notice condition.** ACD-1.0 has none (4.3, 10.1). *(Limit added 2026-12-27.)* The three notices attach to copies of the
+(iii) **Each of the three texts contains a notice condition.** ACD-1.0 has none (4.3, 10.1), and where the patent grants overlap, that is the whole of the case against these three — not the patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
 software: UPL-1.0's to *"all copies or substantial portions of the Software"*, BlueOak's to *"a copy of any part of this software"*
 passed on, BSD-2-Clause-Patent's to redistributions in source or binary form. Whoever passes on only a model that contains no such
 copy may owe no notice for that delivery. What is then left is BlueOak's requirement to agree to its rules, and how far each patent

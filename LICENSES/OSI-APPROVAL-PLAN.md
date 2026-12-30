@@ -168,8 +168,8 @@ OSI に承認され得るかの自問自答と、より承認されやすくす�
 |---|---|---|---|
 | OSI review process | https://opensource.org/licenses/review-process | 現行手続の入口。第三者一覧の評価ではなく、OSI提出の要件を定める | **規範**。外部団体の採否ではない |
 | FSF license list | https://www.gnu.org/licenses/license-list.html | 2026-11-16 の読みを `review-readings-4.md` に記録。ACDについてFSFへ照会した記録は無い | FSFの自由ソフトウェア上の評価。OSI承認ではない |
-| Debian license information | https://www.debian.org/legal/licenses/ | 2026-12-30 に再確認。debian-legal は助言で、実際の採否はftpmasters/パッケージ保守者。ACDへの照会・採用は無い | **助言/個別パッケージ判断**。抽象ライセンスの承認ではない |
-| Fedora licensing guidance | https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/ | 旧Wikiは上記の現行Docsへ移転する旨を表示。ACDをFedoraへ照会・採用した記録は無い | Fedoraのパッケージ方針。OSI承認ではない |
+| Debian license information | https://www.debian.org/legal/licenses/ | 2026-11-16 の写し（`rounds/2026-11-16-fsf-license-list-and-debian-dfsg-public-domain-snapshot.txt`）がある。助言と採否の分担は写しに無く、未検証（2026-12-30 の取得は rounds/ に未保存）。ACDへの照会・採用は無い | **助言/個別パッケージ判断**。抽象ライセンスの承認ではない |
+| Fedora licensing guidance | https://docs.fedoraproject.org/en-US/packaging-guidelines/LicensingGuidelines/ | 写しは rounds/ に無い（未検証）。ACDをFedoraへ照会・採用した記録は無い | Fedoraのパッケージ方針。OSI承認ではない |
 
 **記録の限界**: 上表はURL・確認日・役割の境界を固定するだけで、第三者の見解、採用実績、法的結論を作らない。各サイトの改訂・移転・moderation・照会結果は、取得したURLと時刻を `rounds/` に保存してから状態を更新する。未照会の経路は常に「未使用」と書き、要約を承認や採用の証拠に昇格させない。
 

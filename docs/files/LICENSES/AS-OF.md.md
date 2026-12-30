@@ -42,7 +42,7 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 
 ## 返信不在の最新確認
 
-2026-12-28 02:27 UTC の再確認では、公開アーカイブの 12 月分は `license-discuss` 6 通、`license-review` 42 通で、ACD-1.0 への返信は確認されなかった。これはその時点の公開アーカイブについての観測であり、非公開・未配信の通信や将来の返信を推測するものではない。詳細な一次記録は `LICENSES/AS-OF.md` と `LICENSES/REVIEWERS.md` を参照する。
+時刻と件数は `LICENSES/REVIEWERS.md` の Status と `LICENSES/AS-OF.md` の行が持つ（写しには書き写さない）。
 
 ## Constraints
 
