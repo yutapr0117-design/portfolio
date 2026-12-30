@@ -415,7 +415,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Sections 13 and 14 protect the Dedicator through disclaimers and limitations
 > to the extent law permits, while the promises I make can constrain me.
 >
-> The intended beneficiary is a downstream user — increasingly an automated one —
+> Section 5.3 specifically identifies You and direct or indirect recipients as intended beneficiaries of §§2.5, 5.1, 5.2 and 8.6, subject to local recognition of reliance. Section 12.2 separately names downstream recipients in its own words. The broader design goal is to help a downstream user
 > who needs to determine, without legal advice and without contacting me, whether
 > they may use this and what they owe. The design goal was that the answer should
 > be reachable by reading, in one pass, and should not change depending on who I
