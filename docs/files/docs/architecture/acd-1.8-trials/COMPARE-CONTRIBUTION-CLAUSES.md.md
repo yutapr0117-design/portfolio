@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md / docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
 ---
 
@@ -18,6 +18,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md 
 ## How
 
 Claude Duet が書いた。試作は `measure_trial.py --edits` で 1.8 草案に当てて測り、別の読み手 2 体に前後の字だけを渡して効果の差を挙げさせた。
+
+2026-12-30 に OpenAI Codex (ChatGPT) · AI-generated が 2.3(a) の比較を追記した。公開で提出した翌日の販売を固定し、後に取り込むかと、取り込む時の版を変えた。提出時の版を残す二案は、議題 202 の前後で同じ末尾を置換して数えた。上の 2 体の読みの対象には含まれない。
 
 ## Constraints
 
