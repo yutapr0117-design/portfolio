@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_section4c.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (§4c の表) / LICENSES/ACD-1.1-CHANGELIST.md (§0.13 確定手順) / .github/scripts/checks_license_self_reporting.py (Check 460 face (n))
 ---
 
@@ -40,6 +40,7 @@ python3 -m doctest .github/scripts/measure_section4c.py
 - 定義は条文内の `"語" means` を拾い、第1節に限定しない。定義した条を番号で除いて使用回数を測る。冠詞 `The / the` だけは文頭の大小を同じに扱い、他の綴りの大小は保持する。0語でも測定を中断しない。
 - 内部参照は `Sections 1.1, 1.2, and 1.3` の末尾も、`to / through / – / — / -` の範囲の中間も含める。段の範囲は同じ条の `(a)`〜`(c)` を展開し、引用先にその段があるか確認する。数字の長い参照を短い条番号へ切り詰めない。
 - 参照件数は範囲を展開した対象の延べ数、括弧内は重複を除いた対象数である。逆向きや条と段を混ぜた展開不能な範囲は、部分的な監査表を出す前に exit 2 で停止する。
+- 本文の条見出し（行頭の空白2個に続く `N.M`）が同じ番号を二度使うと、本文と記述子の参照先を一つに定められない。後の条で上書きせず、重複した番号を stderr に示し、表を出す前に exit 2 で停止する。同じ条を何度も引用することは許す。
 - 番号付きの節・条を読めない入力も exit 2 で停止する。定義語が0個の有効な条文と、条文を読み取れなかった状態を分ける。
 - authoritative language は「authoritative」の語で決める（English + translation で探すと §16 の翻訳の文を拾った）。
 - 記述子が存在する場合は、表を出す前に `_lib_descriptor_references` で版・clause の型・非空性を照合する。

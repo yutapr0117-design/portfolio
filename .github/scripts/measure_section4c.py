@@ -168,6 +168,31 @@ def authoritative_language_clause(text: str) -> bool:
                           ' '.join(text.split())))
 
 
+def numbered_clauses(body: str) -> dict[str, str]:
+    r"""同じ番号への参照は繰り返せるが、参照先の条は一つに定まる必要がある。
+
+    >>> numbered_clauses("  1.1  See Section 1.2.\n  1.2  See Section 1.2.")
+    {'1.1': 'See Section 1.2.\n', '1.2': 'See Section 1.2.'}
+    >>> numbered_clauses("  8.1  No patent rights.\n  8.1  A patent grant.")
+    Traceback (most recent call last):
+    ...
+    ValueError: 条番号 §8.1 が重複
+    >>> numbered_clauses("  8.1\n  8.1  A patent grant.")
+    Traceback (most recent call last):
+    ...
+    ValueError: 条番号 §8.1 が重複
+    """
+    # 番号の後で空白を読み進めると、空の条に続く次の条の字下げまで消える。
+    heading = r"^  (\d+\.\d+)(?=\s|\Z)"
+    clauses = {}
+    for match in re.finditer(heading + r"(.*?)(?=" + heading + r"|^\d+\.\s|\Z)", body, re.M | re.S):
+        number = match[1]
+        if number in clauses:
+            raise ValueError(f"条番号 §{number} が重複")
+        clauses[number] = match[2].lstrip()
+    return clauses
+
+
 def main() -> int:
     ver = sys.argv[1] if len(sys.argv) > 1 else _current_draft_version()
     path = _path(ver)
@@ -179,7 +204,11 @@ def main() -> int:
     body = text.split(sep, 1)[1] if sep in text else text
     body = re.split(r"(?m)^END OF TERMS\b", body, maxsplit=1)[0]
 
-    clauses = dict(re.findall(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", body, re.M | re.S))
+    try:
+        clauses = numbered_clauses(body)
+    except ValueError as exc:
+        print(f"STOP: {exc}", file=sys.stderr)
+        return 2
     sections = [int(n) for n in re.findall(r"^(\d+)\. [A-Z]", body, re.M)]
     if not clauses or not sections:
         print("STOP: 番号付きの節と条を読めない。空の本文を監査結果にしない", file=sys.stderr)
