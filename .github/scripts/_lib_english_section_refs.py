@@ -10,6 +10,67 @@ SECTION_REFERENCE = re.compile(r"\bSections?\s+(" + _REF_ITEM +
                   r"(?:(?:,\s*(?:(?:and|or)\s+)?|\s+(?:and|or)\s+)" + _REF_ITEM + r")*)(?![\w.]\d)")
 
 
+def numbering_errors(body: str, baseline: str = "") -> list[str]:
+    r"""Spot lost or duplicated clause and paragraph numbers in the operative text.
+
+    Check source order, independently of whether the missing text is cited.
+    With an explicit baseline also check missing tails, without pinning counts.
+
+    >>> doc = '1. TERMS\n  1.1  One\n       (a)  A\n            (a) does not count.\n       (b)  B\n  1.2  Two'
+    >>> numbering_errors(doc + '\n2. USE\n  2.1  Use\n       (a)  A')
+    []
+    >>> numbering_errors(doc.replace('  1.2', '  1.3'))
+    ['expected 1.2, found 1.3']
+    >>> numbering_errors(doc.replace('  1.2', '  2.2'))
+    ['expected 1.2, found 2.2']
+    >>> numbering_errors(doc.replace('(b)  B', '(a)  B'))
+    ['expected 1.1(b), found 1.1(a)']
+    >>> numbering_errors(doc.replace('(a)  A\n', ''))
+    ['expected 1.1(a), found 1.1(b)']
+    >>> numbering_errors(doc.split('  1.2')[0], doc)
+    ['missing from baseline numbering: 1.2']
+    >>> numbering_errors(doc.replace('       (b)  B', ''), doc)
+    ['missing from baseline numbering: 1.1(b)']
+    >>> numbering_errors(doc, doc)
+    []
+    >>> numbering_errors(doc, 'pointer only')
+    ['cannot read baseline numbering']
+    >>> numbering_errors('  4.3  Standalone clause')
+    []
+    """
+    present, errors = _numbering(body)
+    if baseline:
+        expected, problems = _numbering(baseline)
+        if problems or not expected:
+            errors.append("cannot read baseline numbering")
+        elif expected - present:
+            errors.append("missing from baseline numbering: " + ", ".join(sorted(expected - present)))
+    return errors
+
+
+def _numbering(body: str) -> tuple[set[str], list[str]]:
+    present, errors = set(), []
+    section = parent = None
+    for line in body.splitlines():
+        if match := re.match(r"^(\d+)\. [A-Z]", line):
+            section, parent, minor = match[1], None, 1
+        elif section and (match := re.match(r"^  (\d+)\.(\d+)(?:\s|$)", line)):
+            parent = match[1] + "." + match[2]
+            present.add(parent)
+            expected = f"{section}.{minor}"
+            if parent != expected:
+                errors.append(f"expected {expected}, found {parent}")
+            # Resynchronise after a gap so later valid labels do not all fail.
+            minor = int(match[2]) + 1
+            letter = "a"
+        elif parent and (match := re.match(r"^ {7}\(([a-z])\)(?: {2,}|$)", line)):
+            present.add(f"{parent}({match[1]})")
+            if match[1] != letter:
+                errors.append(f"expected {parent}({letter}), found {parent}({match[1]})")
+            letter = chr(ord(match[1]) + 1)
+    return present, errors
+
+
 def referenced_clauses(expression: str, clause_ids) -> set[str]:
     """Expand only clauses present in the supplied text; a section includes its actual clauses.
 
