@@ -89,6 +89,23 @@ discussion is visibly accounted for rather than repeated.
 | ScanCode identifier | **None assigned; one was requested.** On 2026-10-17 a full-text rule for ACD-1.0 was requested from ScanCode ([issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368); the request names ACD-1.1 for reference and discloses the single adopter and the AI drafting). None has been requested for ACD-1.4. On 2026-12-24 a code search of ScanCode's repositories found no mention of ACD (`FAQ.md` A11); the state of the request itself was not checked. Look again on the day of sending. OSI's process asks for the [*"unique identifier by other projects, like SPDX or ScanCode"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) if any exists, and none does *(2026-12-25, issue 21553: this row said that no entry had been requested, which had not been true since 2026-10-17.)* |
 | Proposed tags | **None proposed.** The [OSI process](https://opensource.org/licenses/review-process) asks for proposed tags when available; its License Tagging section says that the list of tags is not yet available (checked 2026-11-30). The proposed-tags item sits in the legacy-request requirements, which the New License requirements incorporate; it is separate from proliferation categories. The process states no minimum adopter count for proposing a tag. Re-check the available tags on submission day |
 
+**Check the public XML separately.** The XML linked in §A is this project's encoding.
+Its availability proves neither SPDX registration nor OSI approval. From the repository root,
+after checking the frozen files, compare that link with the pinned 1.4 XML before citing it.
+
+```sh
+(
+  set -e
+  tmp=$(mktemp -d)
+  trap 'rm -rf "$tmp"' EXIT
+  curl -fsSL https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.spdx.xml -o "$tmp/public.xml"
+  cmp LICENSES/ACD-1.4.spdx.xml "$tmp/public.xml"
+)
+```
+
+Stop on a mismatch or fetch error. A passing comparison for the plain text in §D does
+not check this second URL. The XML cannot replace the plain-text attachment.
+
 ---
 
 ### A.0 The header block, in the form this list is used to seeing
