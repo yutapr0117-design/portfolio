@@ -94,6 +94,17 @@ def resolved_reference(target: str, clauses: dict[str, str]) -> bool:
     return bool(m and m[1] in clauses and (not m[2] or re.search(r"(?m)^[ \t]+\(" + m[2] + r"\)\s", clauses[m[1]])))
 
 
+def obligation_word_counts(body: str) -> dict[str, int]:
+    """大文字を含めて語の出現を数える。義務の存否は判定しない。
+
+    >>> obligation_word_counts("Shall MUST must shallower mustard")
+    {'shall': 1, 'must': 2}
+    >>> obligation_word_counts("MUST-NOT; shall.")
+    {'shall': 1, 'must': 1}
+    """
+    return {w: len(re.findall(r"\b%s\b" % w, body, re.IGNORECASE)) for w in ("shall", "must")}
+
+
 def _path(ver: str) -> pathlib.Path:
     p = LIC / f"ACD-{ver}.txt"
     return p if p.exists() else LIC / f"ACD-{ver}-DRAFT.txt"
@@ -208,7 +219,7 @@ def main() -> int:
     dangling = sorted(r for r in refs if not resolved_reference(r, clauses))
 
     # 6. 義務語
-    deontic = {w: len(re.findall(r"\b%s\b" % w, body)) for w in ("shall", "must")}
+    deontic = obligation_word_counts(body)
 
     # 記述子が存在するなら、表を出す前に読む。壊れた clause を「0 件・未解決 0」にしない。
     md = LIC / f"ACD-{ver}.machine.json"
