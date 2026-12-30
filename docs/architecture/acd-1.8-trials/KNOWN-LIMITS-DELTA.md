@@ -113,13 +113,6 @@
 
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
 
-すべて作成は OpenAI Codex（ChatGPT）の zip、取り込みと条文の照合は Claude（ドシエ c6f743）。PR 21836 と `docs/limits17-h-1228` の枝。
-- §2 の 37: 提出と公開の間だけ持った権利（ORDER17-0024）。担保権の時点（ORDER17-0045）は A のとおり 1.8 で閉じる。
-- §2 の 38: 支配だけを失った請求項（AC17X-0046）。§2 の 3: 管理団体の相互管理（SELECT28-0018）。§2 の 11: まとめた請求（SELECT28-0019）。§2 の 10: 狭い読みの主張と 2.5・5.3（RLY17-0016・SWITCH17 7113）。§2 の 22: 7.2 の全体（SWITCH17 7115）と持分（VCTR17-0011）。§2 の 21: 提供者が寄与者でない時（VCTR17-0012）。§2 の 27: 寄与ごとに測る −13 語の書き換えを採らない理由（FOCUS28-0004）。
-- 第 3 節の 17: 7.4 の受益者の外の人（RLY17-0018）。第 3 節の 25: 分割・継続の出願（CQ17R 75019）。
-- 12-28 の後半（PR 21858）: §2 の 7 の側（第 3 節 7 項・8.2(a) は請求の根拠を作らない・DV17-0004）、§2 の 29 の第 3 点（議題 200）、§2 の 41（空欄・前もって印の付いた書式・DUO28）、§2 の 44（2.3(a) の "documented"・RULING28 F22）、§2 の 16（CHANGES 1.7-28・TERMS17-0007）。想定問答 2 問（通知の "A patent licence is granted"・SCOPE28 90001／2 つの版を名指す通知・RULING28 A13）。B10 に 2 段（DV17-0112・REPLAY28 の反証可能な例）。
-- 「The same check on Section 10」の 3 つの言い換え（AC17X-0001・0002・0003、VCTR17-0008）と、OSD の節の条番号（AC17X-0005）、26 項の 2.5(b) の言い換え（AC17X-0008）。
-
 ### §2 の 11 への追案　通知を残した配布と別商品の標章を一つの請求で争う場合
 
 [議題 219 の変更 55 と理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148)は、[5.4(a)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L323-L332) で *a claim, or part of one* とした。これは商標の例外から何を戻すかを決める。戻した部分を [2.5(d)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L223-L229) の *a claim* として単独で判定するかは、別に確かめたい。1.7 の [開示 11 項](../../../LICENSES/ACD-1.7.known-limits.md#L141) の連絡先名簿の例には、この二段の判定がない。
@@ -144,6 +137,15 @@
 > Section 5.4(a) singles out the part of a trade mark claim based solely on keeping the original notice. We read Section 2.5(d) as testing that part separately even if the same claim also challenges branding unrelated goods. Section 2.5(d) does not expressly say to split the claim. The promise gives no right to brand those goods.
 
 作成者 OpenAI Codex（ChatGPT、AI生成）。独立の読み合わせ・採決・法律家の確認は未了。
+
+### 1.7 から移す項
+
+すべて作成は OpenAI Codex（ChatGPT）の zip、取り込みと条文の照合は Claude（ドシエ c6f743）。PR 21836 と `docs/limits17-h-1228` の枝。
+- §2 の 37: 提出と公開の間だけ持った権利（ORDER17-0024）。担保権の時点（ORDER17-0045）は A のとおり 1.8 で閉じる。
+- §2 の 38: 支配だけを失った請求項（AC17X-0046）。§2 の 3: 管理団体の相互管理（SELECT28-0018）。§2 の 11: まとめた請求（SELECT28-0019）。§2 の 10: 狭い読みの主張と 2.5・5.3（RLY17-0016・SWITCH17 7113）。§2 の 22: 7.2 の全体（SWITCH17 7115）と持分（VCTR17-0011）。§2 の 21: 提供者が寄与者でない時（VCTR17-0012）。§2 の 27: 寄与ごとに測る −13 語の書き換えを採らない理由（FOCUS28-0004）。
+- 第 3 節の 17: 7.4 の受益者の外の人（RLY17-0018）。第 3 節の 25: 分割・継続の出願（CQ17R 75019）。
+- 12-28 の後半（PR 21858）: §2 の 7 の側（第 3 節 7 項・8.2(a) は請求の根拠を作らない・DV17-0004）、§2 の 29 の第 3 点（議題 200）、§2 の 41（空欄・前もって印の付いた書式・DUO28）、§2 の 44（2.3(a) の "documented"・RULING28 F22）、§2 の 16（CHANGES 1.7-28・TERMS17-0007）。想定問答 2 問（通知の "A patent licence is granted"・SCOPE28 90001／2 つの版を名指す通知・RULING28 A13）。B10 に 2 段（DV17-0112・REPLAY28 の反証可能な例）。
+- 「The same check on Section 10」の 3 つの言い換え（AC17X-0001・0002・0003、VCTR17-0008）と、OSD の節の条番号（AC17X-0005）、26 項の 2.5(b) の言い換え（AC17X-0008）。
 
 ## E. 移す日の当て直しの一覧（`CHANGES-FROM-1.7.md` の「当て直す所」とこの表を突き合わせる）
 
