@@ -36,6 +36,7 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
+    arrivals: dict[str, str] = {}
     records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
     if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
         bad.append("POSTED-VERSION: 閉じていないか入れ子になった marker がある")
@@ -59,6 +60,9 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
         elif u.group(1) != posted_day.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
+        elif arrivals.setdefault(url, day) != day:
+            bad.append(f"POSTED-VERSION {ver}: 同じ公開アーカイブの通に異なる到達日がある"
+                       f" ({arrivals[url]} / {day}, {url})")
     return bad
 
 
