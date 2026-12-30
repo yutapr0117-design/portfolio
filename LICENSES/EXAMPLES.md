@@ -293,6 +293,8 @@ Suppose a jurisdiction permits waiver of a Covered Right in an archive and later
 
 A service using an ACD library grows from a pilot to a million users. A procurement reviewer asks whether crossing that threshold triggers a licence payment. Both texts grant the §4.1 licence without conditions. The candidate specifically names revenue, scale of use and number of users served. Those additions give the reviewer direct wording for the procurement question without implying that the earlier version imposed a threshold.
 
+**Hold the user count at one.** Replace a developer running a modified service privately with one unrelated customer able to use it online. [OSL-3.0 §5](https://opensource.org/license/OSL-3.0) treats External Deployment as distribution under §1(c), even where no executable is handed over. For [ACD-1.4 §4.3](ACD-1.4.txt#L234-L240), changing the audience does not itself trigger reciprocal licensing or a [source offer](ACD-1.4.txt#L475-L478). The operator gains latitude. A customer who needs the modifications gains no corresponding delivery right.
+
 [ACD-1.0 §4.3](ACD-1.0.txt#L202) · [ACD-1.4 §4.3](ACD-1.4.txt#L234).
 
 ### Invoking the patent covenant before a ruling
