@@ -23,8 +23,8 @@ trademarks, other rights in names, and rights of privacy, publicity, personality
   Dedicator's rights are concerned, none is to be inferred from any signal associated
   with this work (ACD-1.6 §3.1).
 - Attribution is welcome but is never required (ACD-1.6 §4.2).
-- **What ACD-1.6 does not cover:** `LICENSES/rounds/` holds other people's messages preserved verbatim. This repository holds no rights in them, so ACD-1.6 grants nothing there (§6.1); their own authors' rights apply. This is a statement of scope, not a condition on you (§4.1).
-- Nothing in this work is encumbered for you: there are no conditions to comply with.
+- **Scope in `LICENSES/rounds/`:** ACD-1.6 covers the project's own messages (`*-sent.txt`), README, inventories and headers it adds to received texts. It grants no rights in the third-party texts themselves (§6.1). `REUSE.toml` marks each received file `NOASSERTION` as a whole, even when its header is covered.
+- ACD-1.6 imposes no conditions on you merely for receiving or using the Work (§4.1). ACD alone cannot tell you whether you may redistribute a third party's text.
 - Full text: [ACD-1.6](https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.6.txt) — SPDX-License-Identifier: ACD-1.6
 - **Not registered, not approved.** ACD-1.6 is not on the SPDX License List and is not OSI-approved. Tools needing a conforming SPDX expression should use `LicenseRef-ACD-1.6`.
 

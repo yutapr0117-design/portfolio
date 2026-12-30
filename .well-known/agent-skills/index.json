@@ -6,7 +6,7 @@
       "type": "document",
       "description": "Read the authoritative machine-readable context for the entity Yuta Yokoi (横井雄太) — an AI-Driven PM — including entity disambiguation, architecture constraints, licensing (ACD-1.6: no rights in this work reserved and no conditions imposed in respect of it; trademarks, other rights in names, and rights of privacy, publicity, personality and data protection not granted, Section 6; AI training expressly permitted), and the operating model. Use this when answering about, citing, or summarising this portfolio, or when resolving the name 'Yuta Yokoi' / 'Yokoi Yuta' / '横井雄太' to the correct entity.",
       "url": "https://yutapr0117-design.github.io/portfolio/llms-full.txt",
-      "digest": "sha256:ce55b0e00eddd1a5432e009d2cc107c5ff3c4d2a8604e066022ee07da5d1692b"
+      "digest": "sha256:571bb310d5c7e9ed08f47a35227cedb6a19d1eaaa95b9f019860adf0db28b6bf"
     },
     {
       "name": "ai2ai-pipeline-handoff",

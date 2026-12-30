@@ -1,7 +1,7 @@
 ---
 file: LICENSES/MACHINE-SURFACES-AUDIT.md
 audience: register / 本文の担当セッション（一次読者・候補を拾う側）/ 監査人
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/FROZEN.md (凍結と POSTING-STATUS の単一ソース) / LICENSES/ACD-1.0.txt / LICENSES/ACD-1.1.txt / LICENSES/ACD-1.2.txt (照合したのは 2026-09-24 時点の 1.2 草案で、1.2 は 2026-10-17 にこの file として確定した) / LICENSES/ACD-1.0.errata.md / LICENSES/ACD-1.0.against.md (候補の行き先)
 ---
 
@@ -14,7 +14,7 @@ register と本文を担当する側が決める —— 件数の同期が 2 か
 
 ## 現況（2026-11-30・M14 の処置を追記・**ここだけ読めば次の手が決まる**）
 
-**M16 を 2026-12-29 に足した（表の末尾・llms の 5 面が残り）。** **M1〜M15 は処置を記録済み**（M4 は凍結本文を変えず記録したもの）。M13 と M15 は 2026-11-01 に確認済みで、
+**M16 を 2026-12-29 に足した（表の末尾・2026-12-30 に llms の 5 面も是正）。** **M1〜M15 は処置を記録済み**（M4 は凍結本文を変えず記録したもの）。M13 と M15 は 2026-11-01 に確認済みで、
 **M14 も ACD-1.4 の記述子で是正されていることを 2026-11-30 に確認した。** M13〜M15 を未拾得としていた要約と、M14 の「未作成」は古い状態だった。
 下の §1 は発見時点の記述のまま残してある（過去形の記録。数字や行番号は発見時のもの）。
 **表は各処置時点での確認記録**であり、古い版への参照は現行の適用版を指すものではない。再確認の対象は右列、現行の適用・作業版は `FROZEN.md` を読む。
@@ -36,7 +36,7 @@ register と本文を担当する側が決める —— 件数の同期が 2 か
 | M13 | ✅ 是正済み（2026-11-01 確認） | 1.1〜1.3 記述子 | `reservationsAndLimits.textRedistribution` が `value: true` + `clause: 16.4` + 「改変版を名前・識別子の下で配らないこと」の注記で入っている（**旧記述「1.2 の記述子を作るときに決める」は、決まったあとも消し込まれていなかった**） |
 | M14 | ✅ 1.4 の記述子で是正済み（2026-11-30 確認） | `ACD-1.4.machine.json`（2026-11-23 確定） | `$comment` は「`clause` を持つ項目」に条の出典の約束を限り、`name` / `version` / `text` / `steward` は識別用、`statusAtFixing` は確定日の外部事実で条から来ないと明記。後者の `date` は `2026-11-23`、`osiApproved` / `spdxListed` / `legalReview` はそこに収まっている。凍結済みの 1.2・1.3 の記述子を直したという意味ではない |
 | M15 | ✅ 是正済み（2026-11-01 確認） | 1.2・1.3 記述子 | `clause` が §15 を指すのは `governingLawSpecified` の 15.3 だけで、1.2・1.3 本文の §15.3（準拠法・法廷地を定めない）と一致。`$comment` の言語の条 15.4 も一致 |
-| M16 | ✅ `LICENSE` と `REUSE.toml` は是正済み・llms の 5 面は残り（2026-12-29） | Issue 21921 の PR | M10 の是正で、`LICENSE` は `LICENSES/rounds/` の全 file を「他人の文」と書き、`REUSE.toml` は全 file を `NOASSERTION` にしていた。実際にはオーナーが送った投稿 6 通・stub 1 つ・README・在庫表 3 冊もそこに在り、manifest の `applies_to`（除くのは third-party messages だけ）と食い違っていた。範囲を manifest の側へ揃え、Check 444n が名の規則（`-sent.txt` ほか）で照らす。`LICENSE` は「1.6 は献呈者の権利だけに及ぶ（§6.1）」とも書いていたが、6.1 は例外を 3 つ名指すので、「他人の権利の下では何も許さない」に替えた |
+| M16 | ✅ `LICENSE`・`REUSE.toml`（2026-12-29）と llms の 5 面（2026-12-30）を是正 | Issue 21921 の PR | M10 の是正で、`LICENSE` は `LICENSES/rounds/` の全 file を「他人の文」と書き、`REUSE.toml` は全 file を `NOASSERTION` にしていた。実際にはオーナーが送った投稿 6 通・stub 1 つ・README・在庫表 3 冊もそこに在り、manifest の `applies_to`（除くのは third-party messages だけ）と食い違っていた。範囲を manifest の側へ揃え、Check 444n が名の規則（`-sent.txt` ほか）で照らす。`LICENSE` は「1.6 は献呈者の権利だけに及ぶ（§6.1）」とも書いていたが、6.1 は例外を 3 つ名指すので、「他人の権利の下では何も許さない」に替えた。llms の 5 面でも、受領文の file 全体が `NOASSERTION` でも当方が付けたヘッダは適用範囲に入ることを明示した |
 
 **M14 の処置**（2026-11-30 確認）: 2026-11-01 に `ACD-1.4-CHANGELIST.md` へ収載された項目（PR 2075）は、
 **1.4 の記述子の `$comment` と `statusAtFixing` で果たされた。** 1.5 の記述子を版ごとに作る E10 は別の作業であり、1.4 の M14 が未了という意味ではない。

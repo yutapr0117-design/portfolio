@@ -89,6 +89,25 @@ discussion is visibly accounted for rather than repeated.
 | ScanCode identifier | **None assigned; one was requested.** On 2026-10-17 a full-text rule for ACD-1.0 was requested from ScanCode ([issue 5368](https://github.com/aboutcode-org/scancode-toolkit/issues/5368); the request names ACD-1.1 for reference and discloses the single adopter and the AI drafting). None has been requested for ACD-1.4. On 2026-12-24 a code search of ScanCode's repositories found no mention of ACD (`FAQ.md` A11); the state of the request itself was not checked. Look again on the day of sending. OSI's process asks for the [*"unique identifier by other projects, like SPDX or ScanCode"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28) if any exists, and none does *(2026-12-25, issue 21553: this row said that no entry had been requested, which had not been true since 2026-10-17.)* |
 | Proposed tags | **None proposed.** The [OSI process](https://opensource.org/licenses/review-process) asks for proposed tags when available; its License Tagging section says that the list of tags is not yet available (checked 2026-11-30). The proposed-tags item sits in the legacy-request requirements, which the New License requirements incorporate; it is separate from proliferation categories. The process states no minimum adopter count for proposing a tag. Re-check the available tags on submission day |
 
+**Check the public XML separately.** The XML linked in §A is this project's encoding.
+Its availability proves neither SPDX registration nor OSI approval. From the repository root,
+after checking the frozen files, compare that link with the XML's pin in `FROZEN.md` before citing it.
+
+```sh
+(
+  set -eu
+  path=LICENSES/ACD-1.4.spdx.xml
+  pin=$(awk -v p="$path" '$2 == p && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ { n++; h=$1 } END { if (n != 1) exit 1; print h }' LICENSES/FROZEN.md)
+  tmp=$(mktemp)
+  trap 'rm -f "$tmp"' EXIT
+  curl -fsSL -o "$tmp" "https://yutapr0117-design.github.io/portfolio/$path"
+  printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
+)
+```
+
+Stop on a failed download, a missing or duplicate pin, or a mismatch. A passing comparison for the plain text in §D does
+not check this second URL. The XML cannot replace the plain-text attachment.
+
 ---
 
 ### A.0 The header block, in the form this list is used to seeing
@@ -298,10 +317,28 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+2. Check the published file from the checkout used for submission. Stop on a failed
+   download, a missing or duplicate pin, or a mismatch. This compares the **whole**
+   published file, including its header. Use the separate §A value for the attachment.
+   When switching versions, change the filename below as well.
+
+   ```sh
+   (
+     set -eu
+     path=LICENSES/ACD-1.4.txt
+     pin=$(awk -v p="$path" '$2 == p && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ { n++; h=$1 } END { if (n != 1) exit 1; print h }' LICENSES/FROZEN.md)
+     tmp=$(mktemp)
+     trap 'rm -f "$tmp"' EXIT
+     curl -fsSL -o "$tmp" "https://yutapr0117-design.github.io/portfolio/$path"
+     printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
+   )
+   ```
+3. Run `npm run verify` on the proposed revision. A passing reference check can
+   still point to an existing clause that now answers a different question.
+   Compare each assertion in the owner's final material with the target text,
+   including its exceptions (see [the version check](SUBMISSION-MATERIALS.md),
+   step 3b). In particular, a citation to the patent licence for the Work alone
+   does not establish the grant for models. Resolve any mismatch before sending.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    The [published review process](https://opensource.org/licenses/review-process) requires the
@@ -337,19 +374,26 @@ this one should be listed.
    every revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
-7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
-   Three points, not the whole log. If the log is empty, say the thread drew no response —
-   that is also a fact about the licence, and stating it is better than implying a debate
-   that did not happen.
+7. **Summarise the discussion on the target text.** Use §3 of
+   [the discussion log](ACD-1.0.discussion-log.md) for up to three points.
+   An empty §2 establishes only that no entry was made. Check the version, list,
+   delivery and observation date against §§2.5 and 3.5 and the public archive.
+   A missing forward, no reply found in a dated search, and a post that never
+   reached the list are different observations. Report only the one supported.
+   Keep private feedback separate. None of these establishes agreement.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
-9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
+9. **Check the project’s discussion window for the submission version.**
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
-   *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
-   date the submitted version (or its difference from 1.0) appeared in the public archive, and
-   point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
-   moderation, say so rather than counting the days from the attempt.
+   *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. For this project's
+   step 6b, use the latest recorded public posting for that version (including a
+   qualifying description of its changes). Count 30 days from public arrival.
+   Cite that posting and the actual changes, not a presumed draft header.
+   Only if no such posting is recorded does the gate consider documented rejection
+   and a later decision to proceed. A rejection alone starts no clock and proves
+   no public discussion. Check step 1 in either case. This is a project safeguard,
+   not a waiting period specified by OSI's [published process](https://opensource.org/licenses/review-process).
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
     What the count covers changed on 2026-12-23 (agenda 152). Until then the candidates were only
@@ -457,6 +501,17 @@ licence and withdraw. Stating that criterion makes clear that the submission is 
 rather than an advocacy exercise. Compare the actual texts and effects before treating a candidate as
 equivalent. The former reference to "all three properties in section 1" came from the older
 Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current submission material.
+
+Test the practical alternative separately from exact equivalence. Fix one
+software release, one patent holder and one downstream act. First ask whether
+a recipient may redistribute a binary without carrying a notice. Then ask
+whether the holder expressly licenses sale of a model with no copied code
+whose infringing feature was learned from that release (§§8.4, 8.5). Repeat
+with a feature designed independently and never taught or embodied by the
+release. Check termination on suit in both texts (§8.2). Identify which
+difference changes the proposed user's conduct. If none does, record the
+alternative even if its wording or outer limits differ. That weakens the
+case for a new licence without by itself meeting the withdrawal rule.
 
 Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md)
 **Q20**, in Japanese; that entry holds the full set):

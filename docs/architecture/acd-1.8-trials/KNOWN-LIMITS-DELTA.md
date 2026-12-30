@@ -170,6 +170,17 @@
 
 ## E. 移す日の当て直しの一覧（`CHANGES-FROM-1.7.md` の「当て直す所」とこの表を突き合わせる）
 
+### 議題 210・211　登録への署名と識別の書き漏らしを分ける
+
+A の §3 の 7 だけを直すと、[1.7 の開示の冒頭](../../../LICENSES/ACD-1.7.known-limits.md#L96) が、署名拒否の損害も免責の内と言い続ける。[変更表の 36](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L45) と [作業枝の 8.2(c)・末文](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L470-L476) が移す日の本文に残る場合に限り、1.8 の開示で次の三つを一緒に直す。開示案の作成は OpenAI Codex (ChatGPT) · AI-generated。本文の票は議題 211 で 5/0/0、以下の英文は未採用。
+
+1. *Lists in the draft that leave something out* の *Section 8.2(c) lists* で始まる箇条を丸ごと替える。識別をしないことだけを取り上げ、別の違反が重なる場合まで免責としない。
+
+   > Section 8.2(c) leaves out a failure merely to identify what Sections 2.5(a) and 10.4 require. Damages for that omission remain subject to the limit, except as Section 8.2(a) and (b) provide. Breach of the promise to sign for a public register (Section 7.6) is outside the limit. In all three cases Section 8.2 leaves orders to perform or to restrain a breach untouched. The law decides what relief is available.
+
+2. [§3 の 3（LH-8）](../../../LICENSES/ACD-1.7.known-limits.md#L199) では *only subject to the Dedication, with liability for breach not limited (Sections 7.5 and 8.2(c))* を *only subject to the Dedication (Section 7.5)* に替え、二つの約束の後に *Section 8.2(c) does not limit liability for breach of either promise.* を置く。未登録のまま権利が移る例と、後の取得者に対抗できるかの留保は残す。
+3. [§3 の 7（LH-12）](../../../LICENSES/ACD-1.7.known-limits.md#L207) では次の対で確かめる。依頼者の許諾を記録するため公簿が署名を求め、依頼者が頼んで費用を持ち、未公表の身元を公にする必要もない。この署名を怠って 7.6 に違反すれば 8.2(c) の例外に入る。同じ書類を取引相手だけが求め、公簿が求めなければ、この拒否だけでは 7.6 違反にならない。前者でも、損害の発生や賠償が認められることまで 8.2(c) からは言えない。
+
 `CHANGES-FROM-1.7.md` の 1〜3 の群に加えて、ドシエが持つ物:
 - A の 4 行と、B の 1〜7 の項を立てたら、「How Section 9.1 …」の箇条（どの項が割れを述べ、どれが数えない細い点か）と、冒頭の「LH の行の無い項」の範囲を数え直す（`sync_stated_counts.py --apply` で揃わない所は手で）。
 - **外向きの冊の対応表（1.4 → 1.7 の `swap-to-1.7/swap.json.xz`）のうち、1.8 で当て直しの要る行**（2026-12-28・ドシエ c6f743 が数えた）: 表の 3,201 行のうち、1.7 の条の列が 1.7 → 1.8 で字の動いた条（本文の枝 `honbun/18-adopt-191-192-1228` の草案と 1.7 草案を条ごとに語で比べて 2.2・5.6・6.1・7.2・7.5・10.1）を指す行は **855 行**（2.2 が 449・6.1 が 180・7.2 が 151・10.1 が 102・5.6 が 57・7.5 が 36。種類は 番号だけ 311・弱めて言う 260・引用の字が変わる 117・もっと言える 66・言えなくなる 63・数を測り直す 38）。番号だけの 311 行は 1.8 でも条の番号が同じなら、そのまま当たる。残りの 544 行は、替えた後の字を 1.8 の条に当て直す。限り: 数えたのはその時点の本文の枝で、196〜198 の決定で動く条は入っていない。出す版を 1.8 と決めた日（議題 199）に、確定した 1.8 で数え直す。
