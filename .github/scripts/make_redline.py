@@ -68,6 +68,15 @@ def parts(text: str) -> dict[str, str]:
         add(f"head {m.group(1)}", m.group(2))
     for m in CLAUSE.finditer(body):
         add(m.group(1), m.group(2))
+    # 同じ番号の条でも配置が動けば、どの節に属するかが変わり得る。
+    labels = [(m.start(), "head " + m[1]) for m in HEAD.finditer(body)]
+    labels.extend((m.start(), m[1]) for m in CLAUSE.finditer(body))
+    section = None
+    for _, key in sorted(labels):
+        if key.startswith("head "):
+            section = key[5:]
+        elif section is not None and key.partition(".")[0] != section:
+            raise ValueError(f"clause {key} appears under heading {section}; check its scope")
     return out
 
 
