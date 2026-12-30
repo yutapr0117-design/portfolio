@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.comparison-families.md",
+  "old_text": "Section 7 exists precisely because the sui generis database right is a *different* right\n> with its own vocabulary (extraction, re-utilisation).",
+  "prior_17": "The sui generis database right is a *different* right with its own vocabulary (extraction,\n> re-utilisation). ACD-1.7 has no separate Section for it: Section 1.6 names sui generis database\n> rights and rights against unfair extraction among the Covered Rights, and Section 2.2 licenses\n> You to extract and re-utilise the Work.",
+  "proposal_18": "Separate the maker’s database right from copyright in individual records. Section 1.6 expressly includes sui generis database rights and §2.2 covers extraction and re-use. A database maker’s grant can cover an index while leaving third-party photographs in its rows uncleared (§6.1). Check the two layers independently.",
+  "evidence": {
+    "1.6": "sui generis database rights",
+    "2.2": "extract, re-utilise",
+    "6.1": "free of such rights"
+  },
+  "review": "新規基準 5",
+  "reason": "データベース権が明記されていても個々のレコードに第三者の著作権が含まれる。表で一つのyesに丸めないようにする。",
+  "case": "自作の索引と外部提供の写真が入ったデータベースを再利用する。索引の抽出ができても写真の公開権限は別に確かめる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
