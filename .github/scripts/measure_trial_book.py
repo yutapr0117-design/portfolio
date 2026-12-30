@@ -305,6 +305,15 @@ def joint(draft: str, after: str, ledger: str) -> None:
     print(f"468u の目印を消すもの {u}・468d の gap の中身が消えるもの {g}")
 
 
+def combined_status(bad: int, problems: list[str]) -> int:
+    """個別と合算の片方でも当たらない組があれば、全案の測定成功にしない。
+
+    >>> [combined_status(n, p) for n, p in [(0, []), (1, []), (0, ["overlap"])]]
+    [0, 1, 1]
+    """
+    return int(bool(bad or problems))
+
+
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         import doctest
@@ -363,7 +372,7 @@ def main(argv: list[str]) -> int:
     w = size(draft)[0]
     print(f"# 全部の節をまとめて当てる: 語 {w} → {w + total} ({total:+d})・節ごとの差の和 {sum(r[5] for r in rows if r[5] is not None):+d}"
           + (f"・当たらない組 {len(probs)} (組どうしが重なる): {[p[:80] for p in probs]}" if probs else "・当たらない組 0"))
-    return 1 if bad else 0
+    return combined_status(bad, probs)
 
 
 if __name__ == "__main__":
