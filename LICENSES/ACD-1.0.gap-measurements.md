@@ -289,7 +289,7 @@ ACD-1.4 は [§1.5](ACD-1.4.txt#L91-L100) でこれらを Covered Rights から�
 
 **きっかけ（2026-11-04）**: 別の AI の見解をオーナーが渡した（オーナーの指示ではない）。その見解が置いた成功条件は「既存ライセンスでは達成できない ACD 固有の法的効果を、
 少なくとも 1 件、比較対象の原典と具体的な条文で裏付けること。立証できなければ未達と記録する」。
-**分担**: 25 = 条文の対置と分割の証明（この節）/ bb = 敵対仮説 6 本の反証と B15（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B10「2026-11-04 原典による立証」）/
+**分担**: 25 = 条文の対置と分割の証明（この節）/ bb = 敵対仮説 6 本の検討と B15（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B10「2026-11-04 原典による立証」）/
 5a = SPDX 原文の取得の再現と逐語照合（census を最新の SPDX で生成し直し、141 本の判定は 1 件も変わらない）。
 
 **原典**: SPDX `license-list-data`（licenseListVersion `8791eda`・releaseDate 2026-10-28・OSI 承認かつ非 deprecated 141 本・取得失敗 0・
@@ -298,7 +298,7 @@ ACD-1.4 は [§1.5](ACD-1.4.txt#L91-L100) でこれらを Covered Rights から�
 ### 主張（1 文）
 
 **ACD は、Work の計算的利用（学習）と、そこから生じたモデル・出力を作り・使い・売り・輸入する行為について、Dedicator の特許請求項を（ACD-1.4 では、侵害する特徴が Work の内容から生じるものに限って）、
-条件なしに、どの理由でも終了しない形で許諾する。承認済み 141 本のどれも、この 3 つ（範囲・無条件・終了なし）を同時に与えない。**
+条件なしに、Dedicator がこの献呈の下で終了できない形で許諾する。比較した承認済み 141 本に、この 3 つ（範囲・無条件・終了不能）を同時に明記したものはない。**
 
 **⚠ 2026-11-04 後半に訂正した（25 の指摘と bb の再検査）**: この節の初版は主張を「その利用が実際に侵害する請求項」と書き、下の場面を 1.0 の文で組んでいた。1.1 以降の §8.4 には因果の限定があり、**請求項の範囲で CERN-OHL-P に差を付ける根拠にならない**。主張の強さの分類は下の「独立の再検証」にある。
 
@@ -318,7 +318,7 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 
 | 組 | 本数 | 欠くもの | 原文の根拠 |
 |---|---|---|---|
-| P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。黙示の許諾が及ぶとしてもそのソフトウェアの使用についてで、そこから生じたモデルの販売へ及ぶ根拠は条文に無い |
+| P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。明文の有無から黙示の許諾を使用だけに限ることはできない。同じモデルを売る者でも、特許権者の働きかけを受けた者と公開物だけを得た者では同意を推認する材料が異なる（[B10 の H1-e](ACD-OSI-BOTTLENECKS-B10.md)・2026-12-30）|
 | P1 範囲が作品・寄与に閉じる（S1）| 58 | **範囲** | 代表: Apache-2.0 *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。モデルの性質や学習の手法についての請求項で、寄与が実施しないものは外れる |
 | P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）** | 下表 |
 | P3 作品を超える対象を名指す（S3）| 4 | **範囲 + 条件（+ 終了）** | 下表 |
@@ -374,7 +374,7 @@ python3 .github/scripts/measure_patent_reach.py --express  # 明示の 65 本す
 
 ### 敵対仮説 —— 既存ライセンスでも実現できるか
 
-bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P / H1-c UPL / H1-d Apache・BSD-2-Clause-Patent / H1-e 黙示の許諾 / H1-f 承認済みライセンス + 別の特許の誓約 —— 表は EXTERNAL B10）。
+bb が 6 本を立てて原文で検討した（H1-a BlueOak / H1-b CERN-OHL-P / H1-c UPL / H1-d Apache・BSD-2-Clause-Patent / H1-e 黙示の許諾 / H1-f 承認済みライセンス + 別の特許の誓約 —— 表は [B10](ACD-OSI-BOTTLENECKS-B10.md)・H1-e の黙示の許諾は未反証）。
 **H1-f は承認済み本文だけの比較の外にあるが、代替案としては残る。** 別個の誓約でも受益者や承継の条項を定められるので、下流への効力を文書が別という理由だけでは否定できない。25 が 1 本足す:
 
 | 敵対仮説 | 反証 | 判定 |
@@ -461,7 +461,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 | §6.2 / §6.3 留保をしない | EU（DSM 指令 4 条 3 項）・Dedicator 自身の留保・例外に依る学習 | 沈黙 | 沈黙 | 沈黙 | **限定つきの差**。受領者が例外に依る場面か許諾が無効とされた場面でだけ効く（EXTERNAL の G3）|
 | §6.4 モデル・出力を縛らない | 全法域・Dedicator・モデルの頒布 | notice の条件 *"in all copies or substantial portions"* がモデルに及ぶかは未解決 | 条件が無いので差なし | 条件が無いので差なし | **MIT に対してだけ差**（解釈依存）|
 | §7 データベース権 | EU（指令 96/9）・Dedicator・抽出と再利用 | 許可は著作権に限らないが名指さない | 同じ | §1 が *"database rights (such as those arising under Directive 96/9/EC"* と *"rights protecting the extraction, dissemination, use and reuse of data in a Work"* を名指す | **効果の差は立証できない。独自性の根拠から除外**（承認済みに対して残るのは名指しだけ・EXTERNAL の G2）|
-| §8.4 + §8.2 特許 | 全法域・Dedicator の特許・学習とモデルの製造販売 | 特許の語が無い（黙示の許諾は判例に依存し、モデルの販売へ及ぶ根拠は条文に無い）| 同じ | §4(a) *"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected"* が**明示に除く** | **差あり**（§1.133。CC0 に対しては正反対の条文で最も明確）|
+| §8.4 + §8.2 特許 | 全法域・Dedicator の特許・学習とモデルの製造販売 | 特許の語が無い（別のモデルの販売に黙示の特許許諾が及ぶかは未判定・§1.133 P0）| 同じ | §4(a) *"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected"* が**明示に除く** | **明文に差あり**（§1.133。CC0 に対しては正反対の条文で最も明確）|
 | §9 機械生成物 | 全法域・Dedicator・権利の存否が不明な部分 | 権利が在れば許可し、無ければ不要 | 同じ | 同じ | **差なし。独自性の根拠から除外**（§9.2 自身が *"adds nothing"* と述べる）|
 | §12 人格権 | 日本（著作権法 59 条）ほか・著作者・人格権の行使 | 沈黙 | 沈黙 | §1 が *"moral rights retained by the original author(s)"* を名指す | **MIT / 0BSD に対して差**（不行使の約束の有効性は解釈依存・承認済みでは EUPL に先例）|
 
