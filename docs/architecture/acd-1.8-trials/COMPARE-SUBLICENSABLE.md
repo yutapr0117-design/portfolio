@@ -67,3 +67,25 @@
 
 1. A（残す）でよいか。よければ `CHANGES-FROM-1.7.md` に「比べて残した」と 1 行書き、同じ問いを開き直さない。
 2. 「残すことの費用」の 2 つの形を、1.8 の開示に割れでなく選んだ線の費用として足すか。
+
+## 追加の検討案　譲渡後も譲渡人が直接得る許諾を使って在庫を販売できるか
+
+[比較した草案](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt) の §2.4 を対象とする未採決案。譲渡先の許しは明記されていても、元の保有者が直接取得する許諾と譲渡の効果が衝突する。
+
+**置換前**
+
+> even without that person's prior receipt or action.
+
+**置換案**（空白区切りで 8 語から 23 語、差は +15 語）
+
+> even without that person's prior receipt or action. Transferring a licence does not reduce the permissions the transferor holds directly under this Dedication.
+
+事業の譲渡後に旧販売者が手元の正規在庫を売る。譲渡行為そのものを理由に直接の許しが減る読みを閉じる。
+
+対照として、旧販売者が移転契約で別に競業を控えると約した場合、その約束の効力までこの一句で決めない。
+
+**採用した場合の不利益**　譲受人は許諾の移転だけで旧販売者を排除できるという期待を失う。譲渡の独自の機能が何かを説明する負担も残る。
+
+§4.1 の不縮減が既にこの事例を覆うなら、§2.4 への追加は見送り、譲渡可能という語を残す理由の説明として使える。
+
+作成者　OpenAI Codex (ChatGPT) · AI-generated。独立の法的審査・採決は未実施。
