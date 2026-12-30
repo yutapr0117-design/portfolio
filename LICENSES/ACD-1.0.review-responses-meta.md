@@ -275,7 +275,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > held by another person. Where the person depicted or described is the Dedicator,
 > Section 5.2(d) gives a separate, limited promise about the Dedicator's own
 > conduct, with an exception for a false statement or representation. It is not a
-> grant and does not change Section 11.4 or another person's rights.
+> grant and does not change Section 11.4 or another person's rights. For a generated clip containing the voices of the Dedicator and a guest, run that inquiry twice. The Dedicator's promise may constrain the Dedicator's own assertions. It supplies no consent on the guest's behalf. Section 6.4's treatment of the clip as an output changes neither conclusion.
 >
 > The user therefore receives the permissions and promises within their defined
 > reach, not freedom from every claim by me. In particular, Section 8.4 reaches
