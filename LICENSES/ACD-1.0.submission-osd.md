@@ -336,20 +336,45 @@ first reading holds, and only a notice that puts the material under other terms 
 Dedication keeps it out. A contributor's statement has its own rule (Section 10.4: withholding part
 withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer about ACD-1.4.
 
-#### 3b-iii. The two-way readings recorded in ACD-1.4, set against the ten criteria (added 2026-12-28)
+#### 3b-iii. The open questions recorded in ACD-1.4, set against the ten criteria (added 2026-12-28)
 
 **Why this is asked.** Allison Randal of the OSI Board wrote in June 2018 that one of the two reasons the Board
 asks for changes is a text that is [*"ambiguous, and while it might comply with the"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L32)
 [*"OSD, it also might not, and so we can't approve it"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L33).
 In February 2026 the Board rejected Project Tick GPL because [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
-Our own errata record sixteen places (fifteen [rows](ACD-1.0.errata-2.md), and one [described before the table](ACD-1.0.errata.md) that has no number yet) where the frozen words of ACD-1.4 leave a
-Our own [errata](ACD-1.0.errata-2.md) record sixteen places where the frozen words of ACD-1.4 leave a
-point open or can be read two ways. We checked later drafts this way before, but not the version prepared for submission.
+The table covers sixteen [numbered entries](ACD-1.0.errata-2.md) and one [unnumbered question about service terms](ACD-1.0.errata.md#L26-L29).
+These are seventeen questions about the frozen ACD-1.4 text. Some have more than two possible answers.
 
-**What we found.** One of the sixteen would fail a criterion if its second reading were right: E89, on OSD 7.
-We think that reading is wrong, and the reason is in the words of other clauses, but a reviewer has called
-a similar phrase in another licence not acceptable. On the other fifteen, neither reading takes away a freedom that the
-criteria ask for.
+**What we found.** E89 is the one case where changing only the supplier of a copy could cost a recipient a right.
+We argue against that reading below. E116 raises a different [OSD 7](https://opensource.org/osd) question. Could **every** recipient
+need a separate licence? We cannot rule this out by comparing recipients with one another.
+
+<a id="acd-e116-patch"></a>**E116. Keep the patch and the patent fixed.** A contributor submits an original, independently
+runnable program for inclusion in a project. As in 3b-ii, the sender says on submission,
+“I submit this under ACD-1.4, but I give no patent licence”.
+The project wants to redistribute that file unchanged.
+Assume it qualifies under [§1.9](ACD-1.4.txt#L121-L128), the sender owns the copyright and a patent that running the program
+as submitted would infringe, and the sender has given no separate permission. No combination with project code is needed (unlike E95).
+Read [§2.6](ACD-1.4.txt#L168-L182) three ways, as in [E116](ACD-1.0.errata-2.md#L73).
+
+1. **Nothing from this sender.** Our preferred reading. The project cannot rely on ACD to distribute the patch.
+   Under §2.6 a Dedicator who includes it must identify the exclusion. Identification supplies no permission. Other Dedicators' grants
+   stand [independently](ACD-1.4.txt#L84-L89).
+2. **The statement has no effect.** The sender gives both the [copyright licence](ACD-1.4.txt#L222-L232) and the
+   [patent licence](ACD-1.4.txt#L388-L405). The recipient need sign [nothing further](ACD-1.4.txt#L149-L152).
+3. **Only the patent licence is withheld.** The copyright licence still permits distribution, but
+   [Covered Rights exclude patents](ACD-1.4.txt#L91-L100). Does the claim still count as one the patent sections *reach*? If scope is tested
+   by the acts and claims described in §§8.1 and 8.4, the independent [§8.6 promise](ACD-1.4.txt#L435-L443) may still protect the user,
+   and [§6.1](ACD-1.4.txt#L333-L336) separately permits Computational Use within that scope. If an actual grant is
+   required, neither provision supplies patent protection here. [§8.3](ACD-1.4.txt#L407-L409) itself uses the disputed
+   test. [§2.4](ACD-1.4.txt#L154-L157) separates the promises from the grants but does not define their scope.
+
+[Chestek's objection on Mulan OWLs, 15 August 2023](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L25-L43) bears on that last outcome.
+If running the program requires fresh permission from the contributor, redistribution alone does not give the recipient freedom to run it. The contrary argument is that OSD 7 passes on rights already
+attached to the program. The objection was not a ruling on ACD. Even on that narrower view, whether the project can
+distribute the patch at all is material under [new licence standard 3](https://opensource.org/licenses/review-process).
+Under standard 5, a partial grant allowed by §2.6 would itself have to meet the OSD. [ACD-1.6 §10.4](ACD-1.6.txt#L583-L592)
+selects the first outcome for that sender. It does not settle the question for 1.4.
 
 | Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
 |---|---|---|---|
@@ -359,7 +384,7 @@ criteria ask for.
 | **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
 | **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No. The Dedicator's promise in §5.1 not to call a permitted use of the Work wrongful is left. A later buyer of the design alone may not be bound by it; that matters for icons and product drawings, and hardly for source code |
 | **E114** §1.9 with §2.6 | A patch that a machine wrote, with no human author, is not a *"work of authorship"*, so submitting it applies nothing and the submitter's own patent licence (§§8.1 and 8.4) is not given | OSD 7 | No, for the same reason as E95. The gap is the same for every recipient. ACD-1.4 names machine authorship in its preamble, so a reader may expect more of it |
-| **E116** §2.6 | A contributor who holds back only the patent licence gives nothing at all from that contribution (first reading), or gives everything (second) | OSD 7 | No. Either way the same rule holds for every recipient, and what a contributor never gave is not a freedom the criteria ask a licence to supply. ACD-1.6 (Section 10.4) takes the first reading |
+| **E116** [§2.6](ACD-1.4.txt#L168-L182) | The sender withholds only the patent licence. The patch may be outside this sender's dedication, fully covered, or covered without that licence | OSD 7 | **Unresolved on the third reading.** Equal treatment does not tell us whether everyone needs a further licence. [Compare all three outcomes](#acd-e116-patch) |
 | **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
 | **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
 | **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
@@ -389,7 +414,7 @@ ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-
 **What stays against us.**
 
 - In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
-- The list is what we have found. Sixteen entries are not a proof that there is no seventeenth; until 2026-12-29 this line said fifteen and sixteenth, and the one about §5 was the sixteenth.
+- This inventory is open. Count numbered questions, not table rows (E90 and E108 share one), and include the unnumbered service question separately.
 - This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
