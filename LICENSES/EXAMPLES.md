@@ -503,6 +503,8 @@ A purchaser requests a change log before accepting a patched binary. Both texts 
 
 A user alleges injury from a device running ACD software. The public-discussion limitation opens with a general applicable-law qualification. The candidate expressly names death, personal injury, wilful misconduct and gross negligence, qualifying each by whether applicable law permits exclusion. Identify the alleged harm and governing rule before describing the limitation. Naming an injury in the candidate does not itself establish fault, causation or liability.
 
+**A second dispute after the injury.** A seller’s distribution of incorrect installation instructions causes a third party to sue an upstream contributor. Under [EPL-2.0 §4](https://opensource.org/license/EPL-2.0), consider the commercial contributor’s responsibility to defend and indemnify to the extent its distribution conduct caused the loss. Check prompt written notice, control of the defence and cooperation. An IP infringement claim is expressly outside that provision. [ACD-1.4 §14](ACD-1.4.txt#L585-L599) limits the Dedicator’s liability without allocating that defence to the seller. A distributor wanting that protection would need a separate basis.
+
 [ACD-1.0 §14.1](ACD-1.0.txt#L499) · [ACD-1.4 §14.1](ACD-1.4.txt#L585).
 
 ### A foundation is described as a person in a review
