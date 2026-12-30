@@ -55,6 +55,15 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > not approved — Creative Commons withdrew it from review in 2012 over its express exclusion
 > of patent rights.
 >
+> **A later database extraction.** Assume a rights holder releases a search tool
+> with a separately protected index. A recipient extracts the entire index without
+> copying any program expression. The [Unlicense](https://opensource.org/license/unlicense)
+> speaks of relinquishing copyright in software. Its broad permission warrants consideration,
+> but that wording alone does not tell us whether the separate database right was included.
+> Under ACD-1.4, first establish that the index was identified as part of the Work (§16.2).
+> Sections 1.5 and 7 then expressly address the Dedicator's database right. If no such right
+> exists, there is no extra permission to obtain on this ground.
+>
 > | | Conditions on You | Express patent grant | ML / TDM addressed | Reservation signals | Rights may not subsist | Moral rights | Binds successors |
 > |---|---|---|---|---|---|---|---|
 > | **MIT-0** | none | no | no | no | no | no | no |
