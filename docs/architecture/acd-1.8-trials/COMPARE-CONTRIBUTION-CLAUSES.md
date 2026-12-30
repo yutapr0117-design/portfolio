@@ -94,7 +94,9 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 
 [10.4 の第 2 文](ACD-1.8-DRAFT.txt#L564-L575) の *all of it* が指すのが許しの全部なら、a.c について著作権の許しまで失う。寄与全体なら b.c も失う。[10.2 の狭い通知](ACD-1.8-DRAFT.txt#L544-L556) が扱う、素材を丸ごと別の条件に置く場合とも、丸ごと本献呈の外と書く場合とも違う。ここで断ったのは特許だけである。[1.7 の開示 35 項](../../../LICENSES/ACD-1.7.known-limits.md#L177) はファイルを別送する回避策を示す。
 
-**第 2 文の直後、*The submitter adopts* の前に 1 文を足す案（+16 語）**
+**議題 219 を取り込んだ後にも残るか。** [本文担当の枝の 10.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L568) にある *as to the Contribution concerned* は、[変更 56 の理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148) どおり、別の寄与への波及を止める。a.c と b.c を別々に提出すれば b.c は残る。ところが一つの寄与とした上の例では、同じ語がかえって b.c まで外す読みを支える。議題 210 の [10.2 の追加文](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L541-L546) は狭い通知の対象を限るが、特許だけの留保がその通知に当たるとは限らない。
+
+**10.4 第 2 文の末尾 *another person's application of this Dedication.* の直後に 1 文を足す案（+16 語）**
 
 > A statement expressly confined to specified material withholds nothing under Section 10.4 as to other material.
 
