@@ -161,10 +161,15 @@ def authoritative_language_clause(text: str) -> bool:
     True
     >>> authoritative_language_clause('a translation that states that the English text prevails')
     False
+    >>> authoritative_language_clause('This English   text prevails over translations.')
+    True
+    >>> authoritative_language_clause('a translation identified as such and stating that the English text prevails')
+    False
     >>> authoritative_language_clause('English translations are available.')
     False
     """
-    return bool(re.search(r"English is the authoritative language|This English text prevails over any translation",
+    return bool(re.search(r"English is the authoritative language|"
+                          r"This English text prevails over (?:any translation|translations)\b",
                           ' '.join(text.split())))
 
 
