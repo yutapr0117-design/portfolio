@@ -604,8 +604,8 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 >   for data information and parameters. No version of ACD is approved, so code or data information
 >   offered only under ACD does not meet that today. Approval would be needed first, and that is our
 >   difficulty, not a reason to approve.
-> - **The release itself.** The definition also requires a full account of the training data, the
->   complete training code and the parameters. ACD requires nobody to publish source or anything else
+> - **The release itself.** [OSAID 1.0](https://opensource.org/ai/open-source-ai-definition) requires detailed training-data information,
+>   the parameters and complete source for training **and running** the system. Publishing training scripts and weights while withholding the inference code leaves the code requirement unmet. ACD requires nobody to publish source or anything else
 >   (§10.2). Weights released alone under ACD are not Open Source AI in that sense, and the notice
 >   does not say so.
 > - **Other people's rights.** The grant is only the Dedicator's own (§2.7), and §11.4 leaves out
