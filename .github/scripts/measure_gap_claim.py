@@ -117,6 +117,7 @@ _OPPOSED = {
         r"(?:is|are)(?: granted)? independent(?:ly)? of\b"),
     "fallback": r"\b(?:this|the|a|an) (?:grant|licen[cs]e|permission|covenant) is (?:a )?fall-?back\b",
     "estoppel / estopped": (
+        r"\b(?:recipients?|licen[cs]ees?|grantees?|you) (?:is|are|shall be|will be) estopped\b|"
         r"\b(?:not|never) (?:be )?estopped\b|"
         r"\b(?:no|neither) (?:dedicator|grantor|licensor|contributor) is estopped\b"),
     "consideration": r"(?<!not )\bfail(?:s|ed)? for (?:want|lack|absence|failure) of consideration\b",
@@ -188,6 +189,10 @@ _DIRECTION_CONTROLS = [
     ("The licence is not granted independently of another licence.", "independent(ly) of", "other"),
     ("None of these grants are independent of another grant.", "independent(ly) of", "other"),
     ("The Dedicator is not estopped from denying the grant.", "estoppel / estopped", "other"),
+    ("The recipient is estopped from challenging the licence.", "estoppel / estopped", "other"),
+    ("Licensees shall be estopped from denying the grant.", "estoppel / estopped", "other"),
+    ("The grantee is estopped from denying the grant.", "estoppel / estopped", "other"),
+    ("The licensor is estopped from denying the grant.", "estoppel / estopped", "ACD's direction"),
     ("No grantor is estopped from denying the grant.", "estoppel / estopped", "other"),
     ("This grant fails for want of consideration.", "consideration", "other"),
     ("This grant is offered without consideration.", "consideration", "other"),
