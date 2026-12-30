@@ -117,6 +117,11 @@ EFFECT_MARKERS_468U_BY_VERSION: dict[str, dict[tuple[str, str], str]] = {
         ("6.5", "takes away nothing that another Section gives by its words"): "takes away nothing another Section gives by its words",
         ("9.2", "treated as severed there only"): "is severed there only",
         ("5.5", "Sections 2.5(d), 5.1, and 5.2 do not reach"): "Sections 2.5(d), 4.3, 5.1, and 5.2 do not reach",  # 議題 217 (4.3 を列に足した)
+        # 議題 221 (Muse の短縮の束・材料の作成: Muse・2026-12-30): 同じ限りを短い字で
+        ("10.4", "That undertaking binds that Dedicator, does not require the Dedicator to make public an identity that those persons have not made public, and imposes nothing upon anyone else"):
+            "Only that Dedicator is bound by this undertaking. It does not require the Dedicator to make public an identity those persons have not made public",  # F M-054
+        ("10.2", "unless done in a way that a reasonable recipient would understand as applying it"):
+            "only if done in a way that a reasonable recipient would understand as applying it",  # D M-047
     },
 }
 
@@ -188,7 +193,9 @@ GAP_WORDS_468D = ("model", "parameter set", "weight", "embedding", "output")
 # 468d の版ごとの置き換え (2026-12-29・機械層 d39bc1・議題 209): 468u の EFFECT_MARKERS_468U_BY_VERSION と同じ規律
 #   (版を確定した日に基本へ畳む)。{版: {(節, 旧い句): 新しい句}}
 GAP_MARKERS_468D_BY_VERSION: dict[str, dict[tuple[int, str], str]] = {
-    "1.8": {(3, "need not determine which parts of the Work"): "need not determine which parts are so generated"},  # 議題 209 (3.2 の of the Work を落とした)
+    "1.8": {(3, "need not determine which parts of the Work"): "need not determine which parts are so generated",  # 議題 209 (3.2 の of the Work を落とした)
+            (1, "permission for text and data mining or for the development of a machine learning model"):
+                "permission for text and data mining or for machine learning model development"},  # 議題 221 の C (M-011)
 }
 
 
