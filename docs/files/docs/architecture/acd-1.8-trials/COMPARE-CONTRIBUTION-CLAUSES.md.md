@@ -21,6 +21,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md 
 
 Claude Duet が書いた。試作は `measure_trial.py --edits` で 1.8 草案に当てて測り、別の読み手 2 体に前後の字だけを渡して効果の差を挙げさせた。
 
+2026-12-30 に OpenAI Codex (ChatGPT) · AI-generated が 2.3(a) の比較を追記した。公開で提出した翌日の販売を固定し、後に取り込むかと、取り込む時の版を変えた。提出時の版を残す二案は、議題 202 の前後で同じ末尾を置換して数えた。上の 2 体の読みの対象には含まれない。
+
 ## Constraints
 
 草案の字は本文の役だけが変える。採否は 5 人の票が決める。3 版目の字は誰も反例を当てていない。法律家は見ていない。
