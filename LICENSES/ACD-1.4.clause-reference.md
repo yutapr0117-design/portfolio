@@ -250,7 +250,7 @@ holds the licences directly from the Dedicator.
 Dedicator’s copyright with helping someone pursue a different theory of wrongfulness. The first sentence
 of [§5.1](ACD-1.4.txt#L268-L278) expressly includes assistance with assertion of a Covered Right. The
 second sentence covers additional claims but repeats only the promise against assertion. For a privacy
-right held by the Dedicator, [§5.2](ACD-1.4.txt#L280-L295)(d) expressly brings assistance back in,
+right held by the Dedicator, [§5.2](ACD-1.4.txt#L280-L322)(d) expressly brings assistance back in,
 subject to its false-representation exception. For another theory, identify a separate basis before
 counting assistance alone as a breach.
 
