@@ -1,0 +1,14 @@
+{
+  "file": "SUBMISSION-MATERIALS-CASE.md",
+  "old_text": "ACD-1.4 の §15.3 は準拠法と法廷地を定めないとだけ述べ（1.3 までの第 2 文「使われる各法域の法の下で働く」は T92 で外した）",
+  "prior_17": "ACD-1.7 の §9.3 の第 1 文は準拠法も法廷地も定めないとだけ述べ（*\"specifies neither governing law nor forum\"*。1.3 までの第 2 文「使われる各法域の法の下で働く」は 1.4 で外し、1.7 にも無い）",
+  "proposal_18": "1.8 の §9.3 は準拠法も法廷地も選ばない。同条後段で英語を優先するのは訳との不一致についてである。§2.4 の worldwide は許諾の地理的範囲を述べるにとどまり、どの裁判所がどの法を用いるかは本文の外に残る",
+  "evidence": {
+    "9.3": "specifies neither governing law nor forum",
+    "2.4": "worldwide"
+  },
+  "review": "新規基準 1",
+  "reason": "英語が優先することを英語圏の裁判地の指定と混同すると、海外採用者に実際にはない条件を伝える。",
+  "case": "当事者の国と配布先の国が異なる案件で、正文の選択から管轄や準拠法を決められないことを確かめる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
