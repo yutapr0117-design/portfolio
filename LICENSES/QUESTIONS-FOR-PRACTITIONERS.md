@@ -77,7 +77,7 @@ output is left out on purpose, to avoid suggesting that manufacture is licensed 
 processing in your work that is neither data nor an output? For an agent, answer for each part: the
 model, the prompts and configuration, and any tool code that was generated. §1.3 names *"source code,
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
-data, an output, or neither. *(Last two sentences added 2026-12-24.)*
+data, an output, or neither. *(Last two sentences added 2026-12-24.)* Take the word counts from `red blue` plus `red`, then from `red red` plus `blue`. Both yield two reds and one blue. If only the first corpus contains the Work, what evidence beyond the matching counts would connect a saved table to that run under [§6.4](ACD-1.4.txt#L357-L364)? No logging duty is proposed.
 
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
