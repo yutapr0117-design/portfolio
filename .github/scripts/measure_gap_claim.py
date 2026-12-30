@@ -30,6 +30,9 @@ ACD-1.0 §6 / §8.4 / §9 が扱う主題の語が現れるか。
         出力に各 file の sha256 の先頭を出すので、取得の記録（日付と sha256）と結べる
     python3 .github/scripts/measure_gap_claim.py --self-test     # 向きの仕分けを固定の文で確かめる（ネットワーク不要）
 
+--wp-json では同じ記事 id が複数回現れたら slug が違っても停止する。id を省いた保存記録は
+警告して slug で照合する。全ページが揃ったかは取得時の X-WP-Total / X-WP-TotalPages と別に照合する。
+
 既定はネットワークが要る（SPDX の公開 JSON を取得する）。CI では走らせない
 —— **外部サービスへの定期取得は壊れやすい**（`CLAUDE.md` §7 の方針）。
 """
@@ -224,10 +227,43 @@ _DIRECTION_CONTROLS = [
 ]
 
 
+def wp_identity_regressions() -> list[str]:
+    """Run the saved-page path without HTTP, including a rename across files."""
+    import contextlib
+    import io
+    import tempfile
+    from unittest.mock import patch
+
+    bad = []
+    with tempfile.TemporaryDirectory(prefix="gap-wp-") as tmp:
+        a, b = Path(tmp) / "first.json", Path(tmp) / "second.json"
+        content = {"rendered": "machine learning"}
+        a.write_text(json.dumps([{"id": 17, "slug": "old", "content": content}]), encoding="utf-8")
+        for name, fields, expected in [
+            ("renamed", {"id": 17}, 2), ("distinct", {"id": 18}, 0),
+            ("legacy", {}, 0), ("boolean", {"id": True}, 2), ("null", {"id": None}, 2),
+        ]:
+            b.write_text(json.dumps([dict(fields, slug="new", content=content)]), encoding="utf-8")
+            argv = ["measure_gap_claim.py", "--wp-json", str(a), str(b)]
+            with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as out, \
+                    contextlib.redirect_stderr(io.StringIO()) as err:
+                code = main()
+            if (code != expected or (expected and "machine learning" in out.getvalue())
+                    or (not expected and not re.search(r"^  machine learning\s+2\b", out.getvalue(), re.M))
+                    or ("slug-only" in err.getvalue()) != (name == "legacy")):
+                bad.append(f"WordPress identity check failed: {name}")
+    return bad
+
+
 def self_test() -> int:
     import contextlib
     import io
     from unittest.mock import patch
+    identity_errors = wp_identity_regressions()
+    if identity_errors:
+        for error in identity_errors:
+            print("FAIL:", error)
+        return 1
     bad = []
     cases = _SELF_TEST + _DIRECTION_CONTROLS
     for text, family, want in cases:
@@ -296,6 +332,27 @@ def _get(url: str) -> str:
     return urllib.request.urlopen(req, timeout=60).read().decode("utf-8", "replace")
 
 
+def _check_wp_ids(pages: list[dict]) -> None:
+    """A post can change slug between saved batches. Never choose a revision silently."""
+    seen: dict[int, str] = {}
+    missing = 0
+    for page in pages:
+        slug = page["slug"]
+        if "id" not in page:  # Older extracts may contain only slug and content.
+            missing += 1
+            continue
+        post_id = page["id"]
+        if type(post_id) is not int or post_id <= 0:
+            raise ValueError(f"WordPress post {slug!r}: expected a positive integer id")
+        if post_id in seen:
+            raise ValueError(f"Duplicate WordPress post id {post_id} "
+                             f"({seen[post_id]!r}, {slug!r}). Check for overlapping snapshots")
+        seen[post_id] = slug
+    if missing:
+        print(f"WARNING: {missing} WordPress record(s) without id: slug-only checks "
+              "cannot detect a renamed post for these records.", file=sys.stderr)
+
+
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
     if "--texts" in argv and "--wp-json" in argv:
@@ -319,6 +376,7 @@ def _corpus(argv: list[str]):
             raise SystemExit("A WordPress licence page has no slug; cannot attribute its evidence.")
         rows = [(p["slug"], html.unescape(re.sub(r"<[^>]+>", " ", (p.get("content") or {}).get("rendered", ""))))
                 for p in pages]
+        _check_wp_ids(pages)
         return (f"opensource.org WP API license pages: {len(rows)} ({'; '.join(digests)})\n"
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
 
