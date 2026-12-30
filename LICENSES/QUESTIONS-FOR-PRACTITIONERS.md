@@ -120,7 +120,7 @@ the text name one, or is naming none the right choice because the formats change
 
 ## How to answer
 
-A reply to one question is enough. Identify the ACD version, the pipeline stage or tool tested and the observed result. Where possible, provide a minimal example another practitioner can run, with the expected and actual behaviour. Label hypothetical examples so the dossier can distinguish them from observations. Public answers on `license-discuss` are recorded verbatim in
+A reply to one question is enough. Identify the ACD version, the pipeline stage or tool tested and the observed result. Where possible, provide a minimal example another practitioner can run, with the expected and actual behaviour. Label hypothetical examples so the dossier can distinguish them from observations. If a step was skipped, record it as untested. If it ran but left no inspectable result, mark the result unknown. Count a missed signal only when the tool received it and its handling could be observed. Public answers on `license-discuss` are recorded verbatim in
 `rounds/`; a private answer is recorded only as a dated stub (`rounds/README.md`), and nothing
 from it is quoted. An answer that a clause does not match practice is recorded and tested against
 the current successor draft named in `README.md`, with the answer as its source. Record that
