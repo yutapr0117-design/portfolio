@@ -395,9 +395,14 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > The harder [OSD 9 objection](ACD-1.0.submission-osd.md#acd-osd-9-objection) concerns submission itself. If the author instead intentionally offers the utility for inclusion through a repository offering the Work publicly with an ACD-1.4 notice, without opting out, even a non-derivative utility can qualify under [Section 1.9](ACD-1.4.txt#L121-L128). Section 2.6 then makes the author a Dedicator for that contribution, within the limits of [Section 2.7](ACD-1.4.txt#L184-L188).
 >
-> **10. Licence must be technology-neutral.** No term depends on a technology,
-> interface or medium. Section 2.3 requires no click-through or other act of
-> assent. Section 4.2 allows redistribution in any medium and by any means. ACD names technologies such as robots directives in §6.2, but holding the permission requires no particular interface or signalling protocol.
+> **10. Licence must be technology-neutral.** Compare a person saving a file
+> through a graphical interface with an unattended client copying the same file.
+> Neither must click, register or transmit a signal to hold permission (§2.3).
+> Sections 4.1–4.2 allow copying in either medium. ACD-1.4 does describe
+> technologies. Section 1.7 defines activities relevant to the additional
+> patent grant in §8.4. A claim about a resulting model requires checking the
+> acts and the origin of the feature there. That inquiry adds no interface
+> requirement to the permission to copy the file.
 
 **オーナー向けの注（OSD 2・英語ブロックの外）**: 配布物がバイナリだけのときは、OSD 2 の主張をする前に、改変に適した形への公表された経路を特定する。ACD の許諾だけではソースは供給されない。
 
