@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **518** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **519** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -164,6 +164,7 @@ Filename links open the referenced document; the section, question and register 
 | Can I relicense derivatives under anything? | Yes (§4.5), except that a Dedicator may not use it to impose on its own material what §5 forbids. [`faq.md`](FAQ.md) A23 — and what that does *not* change upstream: recipients keep the original Dedicator's grant (§4.6), so identify which part came from upstream before saying what the fork's terms govern |
 | Is it GPL-compatible? | **In our reading, yes, into GPL-2.0 and GPL-3.0; the FSF has not been asked.** ACD-1.4 asks nothing of a recipient (§10.1), so there is no term for the GPL to forbid. A Dedicator who puts their own ACD material into their own GPL program keeps the promise in §5.2(b) for that part (§4.5, last sentence), and should say that the part is also under ACD-1.4. [`review-responses.md`](ACD-1.0.review-responses.md) §7 |
 | Multiple rightsholders? | [`faq.md`](FAQ.md) A26 — each applies for what they hold; §2.7 keeps it honest. One contributor's notice cannot dispose of a colleague's rights; where several apply it, §1.4 makes it operate severally, so one act's failure does not undo another's |
+| If two people co-own a patent and only one applies ACD-1.4, does the patent grant cover the whole patent? | **Not automatically.** Sections 2.7, 8.1 and 8.5 do not transfer another person's rights, and the answer depends on the jurisdiction's rule for the particular licence (including whether only a non-exclusive licence is available). [`FAQ.md`](FAQ.md) A6 gives the six-jurisdiction primary-law comparison and its limits |
 | If an AI agent puts the notice on a release, who is the Dedicator? | **The person it acted for, if that person told it to; if not, ACD-1.4 does not settle it.** §1.6 names automated systems on the receiving side only; §1.4 speaks of a *“person or entity applying this Dedication”*. ACD-1.6 and the 1.7 draft add *“with that person's authority”*. This repository's own notice was written by an AI under the owner's delegation. A worked case is in [`EXAMPLES.md`](EXAMPLES.md) section 3 |
 | Is a patch that a machine wrote, with no human author, a Contribution? | [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §2 — ACD-1.4 leaves it open: §1.9 says *“work of authorship”*, so on the narrow reading submitting the patch gives no licence from the submitter. What that costs, the notice that avoids it, and the later versions that changed the word. A worked case is in [`EXAMPLES.md`](EXAMPLES.md) section 3 |
 | Does any use of the Work require a relationship with the Dedicator? (the test Simon Phipps offered on `license-discuss`, 2025-11-06, about another licence) | **By the text, no: nothing to accept, ask or report (§2.3, §10.2), and no fee, since the licences are royalty-free (§§4.1, 8.1); the only payments outside the promises are ones You agreed to make for a copy or a service (§§5.1, 5.2(b)), whoever gave You the copy (§1.6, §4.6).** Five places where one can come back are listed, the first being a reading of §8.1 on patents (E89). [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md), after the table for §2 |
