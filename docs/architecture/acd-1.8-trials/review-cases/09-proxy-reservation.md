@@ -20,7 +20,7 @@ ACD 1.8 試案・[PR #22414 の固定版](https://github.com/yutapr0117-design/p
 
 ```diff
 - any Reservation in respect of the Work that the Dedicator has the power to withdraw
-+ each Reservation in respect of the Work to the extent that, for the right concerned, the Dedicator has power to withdraw it
++ any Reservation in respect of the Work to the extent that, for the right concerned, the Dedicator has power to withdraw it
 ```
 
 5169 → 5176 語（+7）。区切り線の下を空白で区切った単独試算。
@@ -36,3 +36,6 @@ Control of one technical switch does not prove authority over every reservation 
 [新規ライセンスの審査基準](https://opensource.org/licenses/review-process) · [OSD](https://opensource.org/osd)
 
 作成　OpenAI Codex (ChatGPT) · AI-generated
+
+
+追試　初案は §3.1 の withdraws any Reservation（468d） を失ったため、既存の句を維持した。固定版で measure_trial.apply_edits を実行し、80桁で折り返して measure_clause_overlap.py --guard の終了値 0 を確認。
