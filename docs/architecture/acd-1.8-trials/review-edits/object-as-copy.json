@@ -1,0 +1,15 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "old_text": "ACD-1.4 names object form in §1.3 and §4.2, so that reading reaches it.",
+  "prior_17": "ACD-1.7 names object code in the grant (§2.2) and in §1.8, though no longer in its definition of the Work (§1.2), so that reading reaches it.",
+  "proposal_18": "That objection reaches the express grant for source and object code in §2.2. Section 1.8 does a different job. It treats compiled object code as a copy even if a build was automated. Neither sentence supplies the preferred form for editing, and §4.2 leaves source disclosure optional. A binary release needs its own source-availability evidence.",
+  "evidence": {
+    "1.8": "object code compiled from it",
+    "2.2": "including source and object code",
+    "4.2": "disclose source"
+  },
+  "review": "OSD 2",
+  "reason": "§1.8と§2.2が共にobject codeに触れる。両方を許諾規定として数えると、変更に用いるソースの実在を示したように見える。",
+  "case": "同じバイナリで、編集可能なソースを公開した配布元と逆アセンブルだけを案内する配布元を比べる。",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
