@@ -359,7 +359,7 @@ which rights are covered, not the terms. A contributor's statement under §2.6 i
   is our inference, not something the Committee has written.
 - **Who holds the right administered by a collecting society?** A mandate to collect and an
   assignment of the right can both produce the same invoice (#341). If the author retained
-  the right, [§1.5](ACD-1.4.txt#L91-L100) bring it within scope, though a prior
+  the right, [§1.5](ACD-1.4.txt#L91-L100) can bring it within scope, though a prior
   commitment may affect what the author can deliver. If the society alone holds it, the
   author's act cannot dispose of it ([§2.7](ACD-1.4.txt#L184-L188)). Check the instrument,
   the territory and the period before treating the demand as a royalty required by the
