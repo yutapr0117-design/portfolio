@@ -74,6 +74,25 @@
 15. **10.4 の「誰が公開しても」**（割れ・LH を立てる。材料の作成: OpenAI Codex (ChatGPT) · AI-generated DIRECT2000 の DIRECT-1897・議題 210 で本文が開示へ回した）: *"first made available by anyone, with it included, as that Section states"* は、守秘に背いた人が無断で公開した時にも守秘の寄与が献呈される読み（*by anyone*）と、10.2 の *"that person, or another with that person's authority"* まで借りて献呈されない読みに割れる。前者では、流出した写しの中の寄与だけが献呈され、寄与者は *"Sections 7.2 and 7.5 then apply as from its submission"* の縛りを負う。逆側: 権限を要すると字にすると、誰も正式に出さない寄与の許しは流出の後も生じない。
 16. **2.3 で、後から支配した請求項の許諾が支配の前の行為に届くか**（27 項の細い点・割れの数に入れない。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-2066 の 2066-0015）: *"controls for that act when this Dedication is applied or at any later time"* は、後から初めて支配した請求項の許諾が支配の前の行為まで届くかを言わない（届く読みに 9.1 が寄る）。どちらの読みでも、献呈者自身は 2.5(b) の *"whether or not the Dedicator controls it"* で主張できず、独占的被許諾者の請求は 6.1 でその人の物のまま。逆側: 始期を字にする案（+24）は受け手に不利な向きに閉じる。
 17. **10.1 の通知と、頭を落とした草案の写し**（47 項へ。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の N085 の残る 2 点・議題 210 で本文が開示へ回した）: 頭の *"a copy may leave it out"* により、頭を落とした草案の写しは確定版と字で見分けられない。確定版が無い間に置いた「…-1.8」の通知が草案を指すか後に出る確定版を指すかを、10.1 の *"identifies this Dedication and states its version"* は言わない。逆側: N085 の +10 語は、日付の無い過去の草案を持つ版で確定の番号を使えなくする。
+
+**補足開示案（未採決・本文を変更しない）**: 同じ識別子を持つ写しでも、先頭を落とした草案と後日の確定版を通知だけで同一視しないため、次の英文を合議へ渡す。
+
+> A notice that names this Dedication or its version does not by itself show whether an accompanying copy is a draft or a finalized text when the copy omits the text's heading. Compare the copy with the complete text identified by a commit-pinned URL or immutable hash. Without that comparison, do not infer that a draft copy is the finalized version or that a later finalized text is the text previously accompanied.
+
+| 同じ通知を伴う物 | 実際に確認できること | 確認できないこと |
+| :-- | :-- | :-- |
+| 確定前の草案コピー（本文の先頭・固定参照なし） | その通知を付けた人が 1.8 系を意図した可能性 | 確定版の全文が当時伴っていたこと、後日の確定版との byte 同一性 |
+| 確定版＋固定 URL または hash | 指定した本文を第三者が再取得できること | 将来の改訂版まで同じ対象になること |
+| 通知と本文が異なる hash | 通知と本文の対応が未確認であること | どちらかを推測で正本と扱うこと |
+
+受け手にとっては、固定参照があれば通知の対象を再現でき、無ければ草案を確定版と扱わない安全側の確認が必要になる。献呈者にとっては、版番号を草案の先行配布で永久に使えなくするという結論を避け、固定参照を付けた確定版だけを明示できる。将来の Steward にとっては、識別子の再利用を禁止するのではなく、通知と本文の対応を記録する負担が残る。
+
+逆側は、固定 URL・hash を必須と読むと、軽い配布通知や先行説明まで適用通知として扱いにくくなり、既存の「版番号だけで足りる」という読みを狭め得ること、また hash の取得不能だけで権利の有無を決める法的根拠をこの資料は与えないことである。ここではいずれの読みも採用せず、草案と確定版を分けて再現するための開示に留める。
+
+**実測**: §10.1 の notice/identifier 文、先頭を省ける文、項目17の既存反例を main の同一 SHA から再取得し、草案コピー（見出しなし）と固定参照付き確定版の二例を同じ英文案に当てた。前者は版状態を確定できず、後者だけが指定本文を再取得できることを確認した。本文・凍結版・提出指定・適用版・GATE 判定はこの差分で変更しない。
+
+**未検証**: OSI の採否、法域ごとの通知効力、固定 URL/hash が無い場合の裁判上の扱い、実際の ACD-1.8 確定時の本文は別途の合議・法務確認が必要である。
+
 18. **5 項の証拠の規則**（5 項に 1 句。材料の作成: OpenAI Codex (ChatGPT) · AI-generated DIRECT2000 の DIRECT-0688）: *"The text does not decide the burden of proof"* に「何で示せるか（間接の証拠を含む）も決めず、それは法廷の規則による」を足す。逆側: 中身を足さない 1 句で、開示が長くなる。
 19. **献呈者が別の契約で与える保証**（新しい項・LH を立てる。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の N073・ドシエの grep で台帳 0）: 8.1 はあらゆる明示の保証を否定し、8.2 は *"the use of the Work"* から生じる損害の責任を限る。献呈者自身が別の契約（5.4(c) が許す有償の役務など）で与えた保証や支援の約束に 8 が及ぶかを、字は言わない。一方の読みでは、4.3 の *"govern what You give"* のとおりその契約が自分の約束を決める。もう一方の読みでは、その契約が別に言わない限り 8 がそれも限る。費用を負うのは約束に払った顧客で、約束を縛るつもりの献呈者は「8 はこれを限らない」とその契約に書くべき。逆側: 後の個別の契約が通常は勝ち、Apache-2.0 §9 は保証の申し出を別に許す。N073 の案は 8.1 だけを直すので、8.2 の *"use of the Work"* が残り、案としては足りない。
 20. **2.2 の限りが外す素材を名指す約束が無い**（19 項の末に 1 文と想定問答 1 問・LH なし。同じ所を独立に指した組: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-CX18-2000 の N008、REVIEW18-2108 の T010、ACD-1.8-2066 の 2066-0004、ACD18-CQ18R-2055 の E0004 の 4 つ）: 2.5(a) は管理団体に残る権利の識別を、10.4 は献呈しない素材の識別を求める。2.2 の末文が許諾の外に置く素材（献呈者が知っていても）を名指す約束は無く、受け手は献呈者が言う時にしか知らない。逆側: 識別の約束は、上流の契約に守秘を負う献呈者にも負担を課す。小さな配布者は上流の全部の許諾を監査できない。
