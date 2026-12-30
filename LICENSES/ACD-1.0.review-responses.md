@@ -349,6 +349,13 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **3. Derived works.** Section 4.2 includes the rights to reproduce, adapt,
 > modify and distribute; Section 4.3 attaches no condition, so derivatives may
 > be distributed under any terms the distributor chooses (§4.5). In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
+> For example, a localiser may translate the program's menus and apply ACD-1.4
+> to the rights they hold in the translation. Shipping the localised program
+> under those same terms does not require translating the licence. If the
+> localiser also distributes a Japanese rendering of the licence under its
+> original name, Section 16.4's translation route calls for labelling the
+> translation and stating that English prevails. That rule concerns the
+> accompanying legal document. It does not require a label on each menu.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
 > is imposed (Section 10.2). This criterion permits, but does not require, such
