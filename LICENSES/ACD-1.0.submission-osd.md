@@ -107,7 +107,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
-  their own right, so rights attach to every recipient without further action. Section 16.2
+  their own right, so the Covered Rights licence needs no further act. Patent scope poses a separate question. If [§8.1](ACD-1.4.txt#L388-L395) identifies the supplier rather than the content, an identical mirrored copy could lose patent coverage. We favour the content reading for the four reasons under E89 in 3b-iii below. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
   was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
