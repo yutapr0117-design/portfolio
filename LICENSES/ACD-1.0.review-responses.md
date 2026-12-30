@@ -268,9 +268,11 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 > statements of authorship or endorsement (Sections 11.3 and 12.5), and patent claims outside Section
 > 8. It also disclaims warranty and limits liability (Sections 13 and 14). Whether that answers them is for them to say.
 >
-> If the Committee would rather read only the licence, the text allows it. Section 2.4 makes Sections 3
-> to 6 independent, so Section 4 can be evaluated by itself, with Section 8 for patents. Creative
-> Commons asked for the same treatment of CC0, ["requesting that the OSI evaluate the public license
+> A reviewer can assume surrender fails and still test the copyright licence (§§2.4, 4.4).
+> The [complete-licence standard](https://opensource.org/licenses/review-process) concerns the entire
+> instrument, Sections 1 to 16 (§1.1). Section 4 needs the definitions in §1 and refers expressly to §5.
+> Patent permissions require §8. We seek no separate approval of §4. In the earlier CC0 discussion,
+> Creative Commons took a different approach, ["requesting that the OSI evaluate the public license
 > fallback section"](rounds/2026-11-06-osi-faq-public-domain-cc0-snapshot.txt#L7); the FAQ
 > gives the patent clause, not that request, as the most serious concern. The request did not end in
 > approval: the same FAQ says that the Committee "was unable to reach consensus that it should be
