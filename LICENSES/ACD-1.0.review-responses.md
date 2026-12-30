@@ -792,6 +792,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
 > | CERN-OHL-P-2.0 | Yes, over *Products*, i.e. work *"arising from the … processing of Covered Source"* — readable as reaching a model | No | No | No | Notices (Sec. 3.1) and conditions on conveying a Product (Sec. 4); termination by the Licensor for cause (Sec. 6.1) and on patent litigation (Sec. 6.2) |
 > | ACD-1.0 | Yes, extended to models, parameters and outputs (Sec. 8.4) | Yes (Sec. 6.1) | Yes (Sec. 6.2) | Yes (Sec. 9) | **None** (Sec. 10.1) |
+> | **ACD-1.4 (review target)** | §§8.1 and 8.4. A feature added to the Work goes to §8.1 alone. For a model, §8.4 requires the feature’s link to content, including what the Work teaches or embodies | §6.1, within its rights limits | §§6.2–6.3 preserve other rightsholders’ reservations | §§9.1–9.3 leave subsistence open | No ordinary recipient conditions on the Work. A submitter may become a Dedicator (§2.6) and then bears duties in that role (§§5, 10.1) |
 >
 > The rows that matter are the first and the four after Apache-2.0. No approved
 > instrument in the public-domain-dedication family grants patents (CC0 is not
