@@ -120,3 +120,33 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 2. C なら、授権の 1 文を本文に置くか、`ADOPTING.md` の寄与の規約のひな型に置くか。Berkus 氏の意見に最も近いのは後者、Chestek 氏に近いのは前者。
 3. C なら、組み合わせの限りが消えることを受け入れるか、2.3 に別の形で残すか。
 4. A なら、委員会の 2019 年の注を知った上で残した、と `CHANGES-FROM-1.7.md` に理由を書くか。
+5. A なら、二つのファイルを一緒に送ったとき、一方だけについて特許の許諾を断った人は、もう一方も献呈しなかったことになるか。下の案では、もう一方の献呈は残る。
+
+## A を残す場合の 10.4 案（束 1b）—— 一人が一部の素材だけを外すとき
+
+**票の材料。未採用。** 作成者 OpenAI Codex (ChatGPT) · AI-generated。法律家の確認は受けていない。C で 10.4 を外すなら、この案も使わない。
+
+一人が `a.c` と `b.c` を一つの寄与として送り、添えた公開記録に *“For a.c alone, I withhold the patent licence.”* と書く。二つとも本人の作品で、[1.11 の予告](ACD-1.8-DRAFT.txt#L99-L113) を受けており、他の適用・除外はないとする。争点は **この人から b.c を複製する許しも失うか** である。
+
+[10.4 の第 2 文](ACD-1.8-DRAFT.txt#L564-L575) の *all of it* が指すのが許しの全部なら、a.c について著作権の許しまで失う。寄与全体なら b.c も失う。[10.2 の狭い通知](ACD-1.8-DRAFT.txt#L544-L556) が扱う、素材を丸ごと別の条件に置く場合とも、丸ごと本献呈の外と書く場合とも違う。ここで断ったのは特許だけである。[1.7 の開示 35 項](../../../LICENSES/ACD-1.7.known-limits.md#L177) はファイルを別送する回避策を示す。
+
+**第 2 文の直後、*The submitter adopts* の前に 1 文を足す案（+16 語）**
+
+> A statement expressly confined to specified material withholds nothing under Section 10.4 as to other material.
+
+許諾を一つ断ればその人からの許しは全部外れる。その効果を、本人が明示して区切った素材に限る。ファイルの置き場所だけで区切りを推定しない。
+
+| 提出の時に変える事実 | この案で読み取る範囲 |
+| :-- | :-- |
+| 留保なし | 本人から a.c、b.c の両方に適用。 |
+| 上の一文で a.c だけの特許を留保 | 本人から a.c には著作権の許しも来ない。b.c への適用は残る。両方を取り込む献呈者が 10.4 後半で除外を示すのは a.c。 |
+| *“I withhold the patent licence for this entire Contribution.”* | 両方について本人からの許しが全部外れる。 |
+| 共同の寄与で、甲だけが自分の a.c の特許許諾を上の形で断る | 甲は b.c のみ、何も断らなかった乙は両方に適用。a.c の除外は甲についてだけと示す。 |
+| a.c の特許、b.c の複製の許しを本人が別々の文でそれぞれ留保 | 各文を別々に当てる。どちらも本人からの許しは残らない。 |
+| a.c の冒頭に *All rights reserved* とだけ書く | それが拒否か、何を指すかはなお決まらない。35 項のこの点は残す。 |
+
+**逆側。** 寄与者は a.c の留保を理由に b.c まで外す読みを失う。逆に、a.c が外れても、b.c と組み合わせた行為に特許の許諾が一切ないとは言えない。[2.3](ACD-1.8-DRAFT.txt#L157-L182) は b.c がもたらす内容と組合せを別に問う。ここで決めたのはどの素材に 10.4 が適用されるかだけである。別の時に 10.2 で自ら公開する道も変えない。
+
+採る場合は [1.7-61 の第 1 文](../../../LICENSES/CHANGES-ACD-1.7.txt#L564-L566) を次の 1.4 からの比較でそのまま写さず、次のようにする。[1.4 の 2.6](../../../LICENSES/ACD-1.4.txt#L168-L176) は部分的な留保の効果を明記していないので、1.4 が必ず両方を外したとは書けない。
+
+> A contributor who withholds one permission for specified material withholds all permissions for that material. If the refusal is expressly limited to that material, it leaves the rest of the Contribution unaffected. This applies only to the person on whose behalf the refusal is made.
