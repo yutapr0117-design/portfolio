@@ -1,0 +1,58 @@
+Source: https://www.soumu.go.jp/main_content/001054971.pdf
+        https://www.pref.saga.lg.jp/kiji00356866/3_56866_150478_up_j6om6bd8.pdf
+        https://hourei.net/law/322AC0000000034
+        https://hourei.net/law/323AC0000000073
+        https://www.gesetze-im-internet.de/bho/__63.html
+        https://www.gesetze-im-internet.de/hg_2026/__8.html
+        https://law.justia.com/constitution/california/article-xvi/section-6/
+        https://www.dgs.ca.gov/Resources/SAM/TOC/4900/4984-2
+        https://www.data.gouv.fr/pages/legal/licences
+Law: Public-property and licensing rules for public bodies: Japan, Germany, California, France
+Articles: 総務省の通知 総行行第52号, 地方自治法 第96条第1項第6号, 財政法 第9条第1項, 国有財産法 第2条第1項第5号, Bundeshaushaltsordnung (Germany) § 63(3), (4), Haushaltsgesetz 2026 (Germany) § 8(1), California Constitution Article XVI Section 6, California State Administrative Manual 4984.2, France, data.gouv.fr, Licences de réutilisation (9 sections below; 24 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-30 20:26:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 463e723bcf39bfcb22108fea86114c66aa770174fb961dd60ab1ca0e2d1d59cc (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 2.5, 2.7, 3.1, 4.1, 4.4, 13.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 総務省の通知 総行行第52号（令和8年2月6日・「地方公共団体におけるソフトウェア等のオープンソース化について」） =====
+「従前、地方公共団体によるオープンソース化に関しては、地方自治法に定める財産の管理及び処分に関する規定との関係から、その可否について疑義が寄せられてきたところです。」
+「著作権法に定める著作権は公有財産とされ（地方自治法第238条第１項第５号）、これを公用又は公共用に供される行政財産に分類する場合には、原則として貸付けや私権の設定等ができない（第238条の４第１項）。」
+「他方、著作物は公有財産等のいずれにも該当しないことから、財産の管理及び処分に関する制限には服しない。」
+「したがって、地方公共団体が開発したソフトウェア等をオープンソース化し、他の地方公共団体に利用させることには、地方自治法上の制約はないものである。」
+「なお、以上の解釈は、国有財産に係る取扱いと同様であることを申し添える。」
+「ソフトウェアのソースコード（プログラムの動作を記述したテキストファイル）を、一定の条件のもとでライセンスを付与し、その条件下において、閲覧、利用、変更、配布できるように公開することをいう。」
+「本通知は、地方自治法第245条の４第１項に基づく技術的な助言であることを申し添えます。」
+（注）最後から 2 つ目の片は、通知が「オープンソース化」を定める文である。通知は「ソフトウェア等」を定めていない。著作権の譲渡や放棄については書いていない、と読み取りの道具は返した。
+===== 地方自治法 第96条第1項第6号（佐賀県の資料が載せる条文） =====
+「条例で定める場合を除くほか、財産を交換し、出資の目的とし、若しくは支払手段として使用し、又は適正な対価なくしてこれを譲渡し、若しくは貸し付けること。」
+（注）議会が議決しなければならない事件の 1 つ。資料に第237条と第238条の条文は無い。
+===== 財政法 第9条第1項 =====
+「国の財産は、法律に基く場合を除く外、これを交換しその他支払手段として使用し、又は適正な対価なくしてこれを譲渡し若しくは貸し付けてはならない。」
+===== 国有財産法 第2条第1項第5号 =====
+「特許権、著作権、商標権、実用新案権その他これらに準ずる権利」
+（注）国有財産の範囲を定める項の 1 つの号。
+===== Bundeshaushaltsordnung (Germany) § 63(3), (4) =====
+"Vermögensgegenstände dürfen nur zu ihrem vollen Wert veräußert werden. Ausnahmen können im Haushaltsplan zugelassen werden."
+"Ist der Wert gering oder besteht ein dringendes Bundesinteresse, so kann das Bundesministerium"
+"der Finanzen Ausnahmen zulassen."
+"Für die Überlassung der Nutzung eines Vermögensgegenstandes gelten die Absätze 2 und 3 entsprechend."
+===== Haushaltsgesetz 2026 (Germany) § 8(1) =====
+"Nach § 63 Absatz 3 Satz 2 der Bundeshaushaltsordnung wird zugelassen, dass Software,"
+"die von Bundesdienststellen im Bereich der Datenverarbeitung entwickelt worden ist,"
+"unentgeltlich an Stellen der öffentlichen Verwaltung im Inland abgegeben wird,"
+"soweit Gegenseitigkeit besteht."
+===== California Constitution Article XVI Section 6 =====
+"nor shall it have power to make any gift or authorize the making of any gift, of any public money or thing of value"
+"to any individual, municipal or other corporation whatever;"
+(Note) "It" is the Legislature. The section goes on with provisos that were not read.
+===== California State Administrative Manual 4984.2 (revised 12/2024) =====
+"State entities must attribute Copyleft licenses (e.g. GPL v.3) to all custom-developed code made OSS"
+"to prohibit the creation of proprietary derivative software."
+===== France, data.gouv.fr, Licences de réutilisation (Code des relations entre le public et l'administration, D.323-2-1 and D.323-2-2) =====
+"la création d’une liste, fixée par décret, de licences qui peuvent être utilisées par les administrations"
+"doivent auparavant en obtenir l'homologation dans les conditions prévues à l'article D.323-2-2"
+(Note) For source code the page lists Apache-2.0, BSD-2-Clause, BSD-3-Clause, CECILL-B and MIT as permissive, and CECILL-2.1, CECILL-C, GPL-3.0-or-later, LGPL-3.0-or-later, AGPL-3.0-or-later, MPL-2.0, EPL-2.0 and EUPL-1.2 as reciprocal. The page says that an administration may contribute to a project that already carries another licence under that licence.

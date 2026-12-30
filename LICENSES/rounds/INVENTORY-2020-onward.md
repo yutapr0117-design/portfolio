@@ -757,6 +757,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | opensource.org・SPDX | **観測（OSD 5 の注釈の輸出規制の 2 文と、承認済みの CDDL-1.0 第 9 条・RPSL-1.0 第 12.7 条の輸出の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt` |
 | 2026-12-28 | J-PlatPat | **観測（日本の商標の登録簿の、語「ＡＣＤ」で引いた 4 件と、うち 2 件の指定商品・J-PlatPat の頁をブラウザで開いて読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-28-jp-trademark-register-acd-snapshot.txt` |
 | 2026-12-27 | 日本法・EU の指令 | **観測（録音・録画・複製の定義と、放送の許しに録音・録画が含まれないと定める条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-jp-chosakukenho-2-63-4-91-98-103-eu-fixation-reproduction-snapshot.txt` |
+| 2026-12-30 | 日・独・米（加州）・仏の法令と通知 | **観測（国・自治体の財産を無償で手放すことを限る日・独・加州の規定と、行政が使えるライセンスの一覧を定める仏の頁・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-30-public-bodies-giving-away-rights-jp-de-us-ca-fr-snapshot.txt` |
 | 2026-12-27 | 米国の判決 | **観測（米国第 9 巡回区の判決 Doe v. GitHub・2026-09-16・17 U.S.C. §1202(b) の output の理論と、判断されなかった学習の段の理論・WebFetch の逐語の片で、バイト単位の写しではない・EFF の頁の写しから）** | `2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt` |
 | 2026-12-28 | 米国法典 | **観測（35 U.S.C. §271(a)〜(c)・govinfo の PDF から手元で取り出した字）** | `2026-12-28-us-35-usc-271-a-b-c-govinfo-snapshot.txt` |
 | 2026-12-28 | 企業の頁・Justia | **観測（ACD Systems International Inc. が「ACD」を自社の商標だと述べる頁と、米国の登録の記録の写し 2 件・WebFetch の逐語の片で、バイト単位の写しではない・商標の登録簿は直接には引いていない）** | `2026-12-28-acd-systems-trademark-notice-snapshot.txt` |
