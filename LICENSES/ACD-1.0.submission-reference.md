@@ -637,6 +637,16 @@ OSI's 2023 announcement and the Working Group's recommendation, not in that page
 
 The practical consequence: adopting ACD-1.4 requires **no edit to the licence text at all**. This repository applied ACD-1.4 by reference from 2026-11-23 to 2026-12-04, applied ACD-1.5 the same way until 2026-12-25, and applies ACD-1.6 since. Section 16.4 also permits identified translations and machine-readable re-encodings on its stated terms, so identical bytes across all adopters are unnecessary. The name fits a rule proposed on `license-discuss` in 2005 that OSI did not adopt, [*""The name of the license may not include a the name of an individual,"*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L26-L26) [*"corporation, or other trademark.""*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L27-L27), on the view that a licence is an [*"abstract (and intended to be re-used) device"*](rounds/2005-03-license-discuss-behlendorf-no-names-in-license-name-observed.txt#L35-L35), while most companies are probably used to certification processes that validate the company itself. The name *Autonomous Commons Dedication* carries no person's, company's or product's name. (Brian Behlendorf, 2005-03-09; the message does not state their role, and they had written as a board member in 1999. A reply in the same conversation objected that good existing names, BSD, GNU and Apache among them, contain such names. The readings numbered 1.598 in `ACD-1.0.review-readings-13.md`, in Japanese.)
 
+
+**Change only the licensor.** Give the Steward and an unrelated company equivalent
+rights in equivalent programs under the same law. Have each apply the unchanged
+ACD-1.4 text. Neither needs the other's consent (§16.3), and neither receives an
+extra power over the program under §§4 or 8 by being the Steward. Now have each
+publish a revision of the licence itself under the protected name. Section 16.4
+does distinguish them, within its version limits. The case for reuse therefore
+depends on §16.6's distinction between the software and this document. A reviewer
+applying the standard to the entire document can still object.
+
 **Who else might value its express wording, and where an effect beyond approved licences is shown.**
 
 | Possible adopter | What the comparison establishes, and what it does not |
