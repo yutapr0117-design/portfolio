@@ -316,7 +316,7 @@ space in the text for the user's own words. ACD-1.4 has no such space, but it do
 happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
 and what stays against us, are in [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-ii.
 
-**The complete adverse record** is [`ACD-1.0.against.md`](ACD-1.0.against.md); the objections that land
+**The complete adverse record** spans [the index, #1–14 and #82–222](ACD-1.0.against.md), [#15–81](ACD-1.0.against-3.md) and [#223 onward](ACD-1.0.against-2.md); the objections that land
 come first in [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md). What the record already says in
 ACD's favour, point by point with the speaker and the date, and the reasons that earlier versions gave
 in their own words and ACD-1.4 does not, are on their own page:
@@ -351,7 +351,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 
 ## What to open first
 
-**Reading order.** If you have ten minutes: the table under *The new language* above (what is new, next to the nearest approved text), the objection map, then the licence. If you are deciding: add what was actually sent, and the errata. **The case against spans [the first volume](ACD-1.0.against.md) and [its continuation](ACD-1.0.against-2.md)** — it is where the objection map points, not a substitute for it. Nothing in it is summarised away anywhere else, and **nothing in it will be shortened**: this directory treats a shrinking adverse list as erasure rather than improvement (`REVISION-PROTOCOL.md` §2).
+**Reading order.** If you have ten minutes: the table under *The new language* above (what is new, next to the nearest approved text), the objection map, then the licence. If you are deciding: add what was actually sent, and the errata. **The case against spans [the first volume](ACD-1.0.against.md), [the volume for #15–81](ACD-1.0.against-3.md) and [the continuation from #223](ACD-1.0.against-2.md)** — it is where the objection map points, not a substitute for it. Nothing in it is summarised away anywhere else, and **nothing in it will be shortened**: this directory treats a shrinking adverse list as erasure rather than improvement (`REVISION-PROTOCOL.md` §2).
 
 | | File | Note |
 |---|---|---|
@@ -361,7 +361,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 | **What was actually sent** | [`rounds/2026-08-26-license-discuss-sent.txt`](rounds/2026-08-26-license-discuss-sent.txt) | The `license-discuss` post of 2026-08-26, verbatim from the public archive. 5,778 words |
 | The packet prepared for `license-review` | [`ACD-1.0.submission.md`](ACD-1.0.submission.md) | English, **not yet sent anywhere**. Gap statement, comparison, OSD conformance, disclosures, and what is deliberately absent |
 | **Looking for a specific answer** | [`QUESTION-INDEX.md`](QUESTION-INDEX.md) | 518 worked entries, indexed by the question rather than the filename |
-| **The case against** | [`ACD-1.0.against.md`](ACD-1.0.against.md) | **The complete record, and the largest document here — about twenty times the length of the licence.** All 363 adverse facts, written by us. Some have no answer, #1 and #2 first among them |
+| **The case against** | [Index and #1–14, #82–222](ACD-1.0.against.md) · [#15–81](ACD-1.0.against-3.md) · [#223 onward](ACD-1.0.against-2.md) | **The complete record across three files.** All 363 adverse facts, written by us. Some have no answer, #1 and #2 first among them |
 | **Which facts have gone stale** | [`AS-OF.md`](AS-OF.md) | Dated checks of external claims. Match the specific assertion to its entry and source before relying on the recorded date. An unlisted assertion has no verification date established by this register |
 | **What we would ask a lawyer** | [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) | ACD has had no legal review. Ten questions on which a lawyer's reading would most change the text, ranked by consequence, each answerable on its own |
 | **What we would ask someone who builds ML systems** | [`QUESTIONS-FOR-PRACTITIONERS.md`](QUESTIONS-FOR-PRACTITIONERS.md) | The review record asks for this reader by name. Five questions on whether the machine-learning clauses (§1.7, §6.2, §6.3, §6.4, §8.4, §2.6) match a real pipeline, each answerable on its own |
