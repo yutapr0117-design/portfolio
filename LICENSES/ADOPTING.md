@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -148,6 +148,20 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   public domain in the UK is not established; what protects a recipient there is the §4.1 licence
   and the covenants in Section 5 of ACD-1.4 (and, for moral rights, Section 12.2), not the surrender alone
   ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §7).
+
+## Organizational approval is separate from OSI approval
+
+**OSI approval would name a particular licence text; it would not add that text to an employer's internal allow-list.** The public policies below are examples, not a universal rule and not a promise that any organization will accept ACD.
+
+| Intended act | Check before acting | What the public examples show |
+|---|---|---|
+| **Use ACD in an employer's code or data** | The employer's allow-list and legal/compliance route. | Google's public documentation says an unlisted licence needs approval for each usage. GitLab's public handbook says an unlisted or Lead-rated licence needs legal approval before installation. |
+| **Send a patch or other contribution** | Both the employer's contribution policy and the recipient project's terms. | Permission to use a licence is not evidence that an employee may contribute on the employer's behalf. Obtain the required internal authorization and record the project's terms. |
+| **Apply ACD to your own release** | Authority over every included right, employer or funder rules, and the version actually applied. | OSI review and an organization's release approval answer different questions. Applying ACD yourself does not make that version OSI-approved or make a recipient's employer accept it. |
+
+The public examples also differ in their scope. [Blue Oak Council's example company policy](https://blueoakcouncil.org/company-policy) says that internal use of licences rated Bronze or better does not need Legal approval, while distribution can trigger separate analysis. The [Apache Software Foundation policy](https://apache.org/legal/resolved.html) uses Category A/B/X guidance and directs licensing questions to its Legal Affairs Committee. Those are policy examples, not substitutes for the policy that governs your work.
+
+Before using ACD at work, ask the relevant policy owner and keep the decision with the project record. If no one has approved the use, use an approved alternative or wait; do not infer permission from OSI's future review. The source wording and retrieval date are recorded in [rounds/2026-12-31-adoption-policy-sources.md](rounds/2026-12-31-adoption-policy-sources.md).
 
 ## When something else is better
 
