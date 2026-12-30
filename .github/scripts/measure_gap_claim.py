@@ -94,7 +94,9 @@ _NONASSERT = r"\b(?:(?:will|shall) not assert|covenants? not to assert)\b"
 _ASSERTED = {
     "independent(ly) of": (
         r"\b(?:is(?: granted)?|are|stands?|operates?(?: in (?:their|its) favou?r)?) "
-        r"independent(?:ly)? of\b"),
+        r"independent(?:ly)? of (?:the |an? |any |each |another |other |that |this |these |those )*"
+        r"(?:(?:patent|copyright|separate) )?(?:grants?|licen[cs]es?|permissions?|covenants?|"
+        r"waivers?|dedications?|surrenders?|sections? \d+)\b"),
     "fallback": r"\bnot (?:as )?(?:a )?fall-?back\b|\bnone is (?:a )?fall-?back\b",
     "estoppel / estopped": (
         r"\b(?:is|are|shall be|will be) estopped from (?:denying|challenging)\b[^.;]{0,80}"
@@ -186,6 +188,9 @@ _SELF_TEST = [
 _DIRECTION_CONTROLS = [
     ("No licence is granted independently of another licence.", "independent(ly) of", "other"),
     ("The licence is not granted independently of another licence.", "independent(ly) of", "other"),
+    ("This grant is independent of the device format.", "independent(ly) of", "other"),
+    ("This grant is independent of another licence.", "independent(ly) of", "ACD's direction"),
+    ("The licence is independent of the surrender.", "independent(ly) of", "ACD's direction"),
     ("None of these grants are independent of another grant.", "independent(ly) of", "other"),
     ("The Dedicator is not estopped from denying the grant.", "estoppel / estopped", "other"),
     ("No grantor is estopped from denying the grant.", "estoppel / estopped", "other"),
