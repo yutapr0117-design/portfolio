@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
@@ -177,6 +177,7 @@ Filename links open the referenced document; the section, question and register 
 | Question | Where |
 |---|---|
 | Is any of this out of date? | **[`AS-OF.md`](AS-OF.md)** — every claim about the outside world (submission status, SPDX, adoption, other instruments) with the date it was last verified and how to re-check it. **If a date is old, treat the claim as unverified** |
+| The repository has about a thousand open issues. Are they admitted defects, who wrote them, and must I read them? | **No, AI systems did, and no.** On 2026-12-30 there were 1,016 open issues and 1,005 open pull requests, all but one posted from the owner's account, and each of those names an AI system in its text; do not read them as the owner's words. They are mostly proposals that nobody has decided on. What we admit is in the errata and in `against.md`. An open issue may still describe a real defect, and quoting one is fair. [`REVIEWERS.md`](REVIEWERS.md), "The issue tracker is not part of the reading" |
 | What has actually been submitted, and where? | [`REVIEWERS.md`](REVIEWERS.md) — **the licence**: discussion only; no version has been submitted to license-review (the version prepared for submission is ACD-1.4), nothing to SPDX. **The steward** is a different question — see the next row |
 | Does a small unknown submitter get ignored on license-review? | **All 12 submissions in the recorded sample drew replies.** The 8 September 2026 measurement selected small solo submissions from the January 2023–September 2026 `license-review` archives: median 4 responders and 27.7 h to the first reply. The table and its limits are in [`PEER-REVIEW-WATCH.md`](PEER-REVIEW-WATCH.md). This is evidence of responses to those submissions, not a guarantee for every submitter or a measure of why our post on `license-discuss` received no reply |
 | Has anyone on the OSI lists replied to you? | **Two answers, and conflating them flatters us.** To *ACD-1.0*: nobody, since 2026-08-26 ([`AS-OF.md`](AS-OF.md)). To *the steward*, on `license-review`, in other people's threads: three people between 2026-09-03 and 09-05, including both stewards of the instruments this dossier watches. Full texts in `rounds/`; what that is and is not evidence of is in [`AS-OF.md`](AS-OF.md) |
