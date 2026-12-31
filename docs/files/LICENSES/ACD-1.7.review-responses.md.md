@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.7.review-responses.md
 audience: ai, human (提出者), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (草案・唯一の権威) / LICENSES/ACD-1.7.known-limits.md (残した隙の一覧)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (草案・唯一の権威) / LICENSES/
 
 ## What
 
-1.7 草案の字と条番号で答える **想定問答** の冊。無くてよいと見える語（句の反復・10.4 の末文・7.3・4.4・4.2）、語が届く範囲（自動システム・Computational Use・登録意匠・controls・出力の使用）、各層の役目と費用（層ごとの表・特許を持つ会社・自分の声）の 3 部から成る。
+1.7 草案の字と条番号で答える **想定問答** の冊。無くてよいと見える語（句の反復・10.4 の末文・7.3・4.4・4.2）、語が届く範囲（自動システム・Computational Use・登録意匠・controls・出力の使用）、各層の役目と費用（層ごとの表・特許を持つ会社・自分の声）、OSD 7 の再配布と追加ライセンス（§2.4・§4.1〜§4.3・§10.2・§10.4）の 4 部から成る。
 
 ## Why
 
