@@ -49,6 +49,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 **README に「引用してください」と書いてあった場合も同じ**である。§10.3 が、本 Dedication の下では、Work について Dedicator が述べた依頼・希望は、どこでどう述べられても依頼であって条件ではなく、義務を作らず、従わなくても違反でなく、どの許諾も限らず終わらせない、と述べている。
 
+**表示を残した場合。** 受け取ったファイルの作者表示をそのまま残す行為と、改変版の販売ページに事実に反して「原作者公認」と加える行為を区別する。[§11.3](ACD-1.4.txt#L511-L517) は前者をそのような表明とは扱わず、後者に許諾を与えない。虚偽表示が範囲外であることから、コピーの改変許諾まで失効するとは読まない（[§10.4](ACD-1.4.txt#L487-L490)）。
+
 **Application (ACD-1.4).** A copy arrives on an offline drive. The recipient never sees the original download site's acceptance screen. Is its ACD permission missing? The permission requires no knowledge, signature, registration or assent. The evidentiary question is whether this copy was dedicated. An acceptance record is not a condition of the permission. [§2.3](ACD-1.4.txt#L149-L152)
 
 **適用例（ACD-1.4）**　媒体で受け取った人が元のサイトの同意画面を見ていなくても、許諾は欠けない。§2.3 により、ここで与えられる許諾を持つのに、ACD を知ることも、署名・登録・同意も要らない。同意の記録は許諾の条件ではない。確かめるべきは、この複製が ACD を適用された素材かである。
