@@ -673,7 +673,7 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >   licence in Section 8.4 and the absence of conditions in Section 10.
 > - **Sections 6.2 and 6.3** (reservations) say something the other sections do not: that no notice,
 >   header or robots directive on the Work is to be read as the Dedicator reserving text and data
->   mining rights, and that any earlier reservation is withdrawn as far as the Dedicator can. For a
+>   mining rights, and that §6.3 addresses reservations made before or after application. The Dedicator withdraws what it can and disclaims reliance even on a reservation it cannot withdraw. For a
 >   use the licence validly covers, that changes nothing. It matters to a person who relies on a
 >   statutory exception, such as Article 4 of EU Directive 2019/790, where what counts is whether the
 >   rightsholder has reserved, and to a person who finds a signal beside the Work and has to decide
