@@ -111,8 +111,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        it, as not being a Contribution is excluded as to that person and anyone
        with whose authority that person marks it.
 
-  1.12 The singular includes the plural and the reverse; "person" includes an
-       entity, and so do "anyone", "everyone", "someone", and "whoever";
+  1.12 Singular and plural include each other without combining different
+       persons' authority; "person" includes an entity, and so do "anyone",
+       "everyone", "someone", and "whoever";
        "patent" includes a utility model and a registered design, and the design
        that a registered design protects is its claim; "include", "including",
        and "in particular" are non-exhaustive. Laws include their amended and
