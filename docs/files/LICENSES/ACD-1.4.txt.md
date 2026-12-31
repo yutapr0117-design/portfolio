@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.txt
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人, 後任 AI
-last-updated: 2026-12-01
+last-updated: 2027-01-01
 canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 
 ## What
 
-**ACD-1.4 の確定テキスト。凍結日は 2026-11-23。** この版は現在の提出対象として保持されているが、現在の適用版ではない。現在の適用版はルート `LICENSE` が示す ACD-1.6、次版の作業場は `LICENSES/ACD-1.7-DRAFT.txt` である。本文の SHA-256 は `LICENSES/FROZEN.md` に公開される。
+**ACD-1.4 の確定テキスト。凍結日は 2026-11-23。** この版は現在の提出対象として保持されているが、現在の適用版ではない。現在の適用版はルート `LICENSE` が示す ACD-1.6、1.7 は gate reading のため固定中で、次版の trial 作業場は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt` である。本文の SHA-256 は `LICENSES/FROZEN.md` に公開される。
 
 ## Why
 
@@ -21,7 +21,7 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 
 ## Constraints
 
-- **本文は 1 byte も変えない**（`FROZEN.md` の FREEZE-DATA に sha256 で pin・Check 453）。欠陥は `ACD-1.5-DRAFT.txt` で直し、`ACD-1.0.errata-2.md` の末尾に記録する（1.0 に同じ文が無ければ `ACD-1.1-SELF-AUDIT.md`）。
+- **本文は 1 byte も変えない**（`FROZEN.md` の FREEZE-DATA に sha256 で pin・Check 453）。欠陥は現在の trial 作業場 `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt` で検討し、対象版の errata または known-limits に版と条番号を記録する。
 - 引用時は 1.4 と条番号を併記する。凍結したファイルをダウンロードした場合は、公開されている SHA-256 と照合できる。
 - 純 ASCII。
 
@@ -32,4 +32,4 @@ canonical-ref: LICENSES/ACD-1.4.txt / LICENSES/FROZEN.md / LICENSE
 
 ## Audience-specific notes
 
-- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。現在の適用版は 1.6、提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET が示す 1.4、次版の作業場は 1.7 である。1.4 の 1.0 との差はまだ `license-discuss` に出していない（段 6b）。この mirror の 1.4 固有の説明は 2026-11-23 の凍結時点の記録として読み、現在の状態は `LICENSE` と `LICENSES/FROZEN.md` で照合する。
+- **審査者向け**: `license-discuss` で議論の対象として投稿したのは 1.0（凍結のまま）。現在の適用版は 1.6、提出対象は `ACD-1.0.submission.md` の SUBMISSION-TARGET が示す 1.4、1.7 は gate reading のため固定中、次版の trial 作業場は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt` である。1.4 の 1.0 との差はまだ `license-discuss` に出していない（段 6b）。この mirror の 1.4 固有の説明は 2026-11-23 の凍結時点の記録として読み、1.7 の gate 状態と 1.8 trial の未確定性を含む現在の状態は `LICENSE`、`LICENSES/FROZEN.md`、`STATUS.md` で照合する。
