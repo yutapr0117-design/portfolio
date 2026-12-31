@@ -154,6 +154,8 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     if opened:
         fences.append((opened[0], len(line)))
     spans, start = list(fences), 0
+    # 明示した Markdown 引用行。引用符なしの発言・多重引用も改番しない。
+    spans.extend(m.span() for m in re.finditer(r"(?m)^ {0,3}>[^\n]*", line))
     spans.extend(m.span() for m in re.finditer(r"(?:\A|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+", line))
     spans.extend(m.span(1) for m in re.finditer(r"\]\(([^()\s]+)\)", line))
     inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”|「[^」]*」|『[^』]*』')
