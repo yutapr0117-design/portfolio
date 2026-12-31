@@ -2,7 +2,6 @@
 file: LICENSES/SUBMISSION-MATERIALS-OBJECTIONS.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-01
-last-updated: 2026-11-30
 canonical-ref: LICENSES/SUBMISSION-MATERIALS.md / LICENSES/ACD-1.0.against.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 

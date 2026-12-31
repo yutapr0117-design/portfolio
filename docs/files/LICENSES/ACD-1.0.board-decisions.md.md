@@ -2,7 +2,6 @@
 file: LICENSES/ACD-1.0.board-decisions.md
 audience: ai, human (新卒), 監査人, 第三者全般
 last-updated: 2026-12-01
-last-updated: 2026-11-30
 canonical-ref: LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt (逐語) / LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-OSI-BOTTLENECKS.md (B2 / B10)
 ---
 

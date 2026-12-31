@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/check_deployed_freshness.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: .github/workflows/aio-monitoring.yml / .github/scripts/generate_status.py / docs/architecture/check-repository-consistency-map.md
 ---
 
@@ -96,6 +96,12 @@ binary は対象外にしてある（同じ URL の到達性は前段が見て�
 ここで測るのは *配信されているか* という別の層（**存在 ≠ 配信**）。
 
 ## How (usage)
+
+週次の凍結表の検査では、取得前に提出資料の4か所の URL を照合する。同じ版の機械向け JSON や XML も別の凍結ファイルなので、版番号だけで判定しない。本文の取得は従来の凍結表の巡回を使い、通信を追加しない。
+
+`python3 .github/scripts/check_deployed_freshness.py --submission-text` で提出する版に絞って単独でも実行できる。添付生成器の読み取り処理で提出対象、凍結した全文の SHA-256、添付欄の宣言を確認する。§A、§A.0、§B.0、§C の本文 URL が現在の版の公開先とすべて一致したときだけ、その URL を取得する。公開されたファイルはヘッダーを含めて照合する。失敗時は終了 1。週次の全体検査、実際のメールの検証、提出可否の判定は別に行う。
+
+`--dossier-self-test` は従来の到達性の対照に加え、合成した凍結版と HTTP 応答を使い、週次・単独の両方で取得先と回数、終了値、後続検査への移行を確かめる。欄名や URL の書式を変える場合は `_check_submission_text` と対照も一緒に更新する。
 
 ```
 python3 .github/scripts/check_deployed_freshness.py

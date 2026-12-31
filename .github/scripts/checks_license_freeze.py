@@ -38,9 +38,15 @@ def draft_posting_selftest_errors() -> list[str]:
     from pathlib import Path
     from unittest.mock import patch
     import prepare_version_freeze as freeze
+    import _lib_freeze_gates as gates
+    import submission_gate
     old = ("  Changes since the version posted on 2000-01-01:\n"
            "    https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2000-January/000001.html\n")
     recent = old.replace("2000-01-01", "2000-01-29").replace("000001.html", "000002.html")
+    stub = "LICENSES/rounds/synthetic-rejection.txt"
+    posting = recent.split("\n", 1)[0] + "\n"
+    rejection = f"    Posting rejected by moderation on 2000-01-29 {stub}\n"
+    stale = rejection.replace("2000-01-29", "2000-01-28")
     cases = [("old", old, None), ("recent", recent, "あと 28 日"),
              ("old-first", old + "\n" + recent, "あと 28 日"),
              ("recent-first", recent + "\n" + old, "あと 28 日"),
@@ -49,6 +55,14 @@ def draft_posting_selftest_errors() -> list[str]:
              ("future-later", old + recent.replace("2000-01-29", "2000-02-01").replace("2000-January", "2000-February"), "あと 31 日"),
              ("duplicate-latest", old + recent + recent, "一意に選べない"),
              ("no-url-latest", recent.split("\n", 1)[0] + "\n" + old, "同じ節に無い"),
+             ("same-day", old + posting + rejection, None),
+             ("next-day", posting + rejection.replace("2000-01-29", "2000-01-30") + old, None),
+             ("stale-rejection", old + posting + stale, "投稿の日 2000-01-29 より前"),
+             ("future-post", posting.replace("2000-01-29", "2000-02-01") + rejection, "投稿の日 2000-02-01 より前"),
+             ("two-rejections", posting + rejection + stale, "拒否の日を一意に"),
+             ("invalid-rejection", posting + rejection.replace("2000-01-29", "2000-02-30"), "実在する日付でない"),
+             ("missing-date-with-url", old + rejection.replace("2000-01-29", "unknown"), "拒否の日を一意に"),
+             ("bad-rejection-with-url", old + rejection.replace("2000-01-29", "2000-01-290"), "拒否の日を一意に"),
              ("no-posting", "Synthetic unposted draft.\n", "記録が草案の冒頭に無い")]
     problems = []
     with tempfile.TemporaryDirectory() as directory:
@@ -56,7 +70,13 @@ def draft_posting_selftest_errors() -> list[str]:
         lic = root / "LICENSES"
         lic.mkdir()
         draft = lic / "ACD-1.5-DRAFT.txt"
-        with patch.object(freeze, "ROOT", root), patch.object(freeze, "L", lic), patch.object(freeze, "working_draft", return_value=draft):
+        rounds = lic / "rounds"
+        rounds.mkdir()
+        (root / stub).write_text("Synthetic rejection.\n", encoding="utf-8")
+        (rounds / "INVENTORY-1999-2012.md").write_text("| 2000-01 | moderation | test | synthetic-rejection.txt |\n", encoding="utf-8")
+        (lic / "FROZEN.md").write_text("<!-- STAGE-6B-DECISION: 2000-01-31 proceed synthetic review -->\n", encoding="utf-8")
+        with patch.object(gates, "L", lic), patch.object(gates, "working_draft", return_value=draft), \
+                patch.object(submission_gate, "ROOT", root):
             for name, header, expected in cases:
                 draft.write_text("ACD-1.5 -- DRAFT.\n\n" + header + "\n" + freeze.RULE + "Synthetic body.\n", encoding="utf-8")
                 result = freeze.gate_6b(datetime.date(2000, 1, 31))
@@ -177,12 +197,13 @@ def run(ctx):
     # 453c — FROZEN.md の投稿の記録 (POSTED-VERSION marker) が、凍結した版を名指し、届いた日と公開アーカイブの URL の月が合うこと
     #   (2026-11-23・6d の指摘・fc)。凍結済みの版を出す日の段 6b は `submission_gate.py` が marker から 30 日を数えるので、
     #   marker の形の誤りは提出の日まで見えない。書いた日に止める。本体は submission_gate.posted_problems
-    from submission_gate import posted_problems as _pp453c
+    from submission_gate import posted_marker_selftest_errors, posted_problems as _pp453c
     _fz453c = ROOT / "LICENSES" / "FROZEN.md"
     _bad453c = _pp453c(_fz453c.read_text(encoding="utf-8")) if _fz453c.exists() else []
+    _bad453c += posted_marker_selftest_errors()
     _bad453c += draft_posting_selftest_errors()
-    from submission_gate import clock_selftest_errors, decision_selftest_errors
-    _bad453c += decision_selftest_errors() + clock_selftest_errors()
+    from submission_gate import clock_selftest_errors, decision_selftest_errors, marker_timeline_selftest_errors
+    _bad453c += decision_selftest_errors() + clock_selftest_errors() + marker_timeline_selftest_errors()
     check(not _bad453c, "Check 453c: FROZEN.md の投稿の記録 (POSTED-VERSION) の形が正しい (無ければ照らすものは無い)",
           f"Check 453c: {_bad453c}。段 6b の 30 日は submission_gate.py がこの記録から数える", blocking=True)
 

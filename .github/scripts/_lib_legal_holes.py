@@ -464,6 +464,9 @@ ROUND_ROW = re.compile(r"(?m)^\|\s*(\d+) 回目\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|[
                        r"([^|]*)\|([^|]*)\|([^|]*)\|[ \t]*([^|\n]*?)[ \t]*\|[ \t]*$")
 ROUND_LIKE = re.compile(r"(?m)^\|\s*\d+ 回目\s*\|.*$")
 
+LH_NOTE = re.compile(r"（[^）]*）|\([^)]*\)")
+LH_LIST = re.compile(r"LH-(\d+)((?:\s*[・,、]\s*(?:LH-)?\d+|\s*[〜~-]\s*\d+)*)")
+
 
 def lh_ids(cell: str) -> list[int]:
     """表の LH の列の番号 (括弧の中は除く)。
@@ -475,9 +478,9 @@ def lh_ids(cell: str) -> list[int]:
     >>> lh_ids("—")
     []
     """
-    flat = re.sub(r"（[^）]*）|\([^)]*\)", " ", cell)
+    flat = LH_NOTE.sub(" ", cell)
     out: list[int] = []
-    for m in re.finditer(r"LH-(\d+)((?:\s*[・,、]\s*(?:LH-)?\d+|\s*[〜~-]\s*\d+)*)", flat):
+    for m in LH_LIST.finditer(flat):
         cur = int(m.group(1))
         out.append(cur)
         for sep, n in re.findall(r"\s*([・,、〜~-])\s*(?:LH-)?(\d+)", m.group(2)):
@@ -485,6 +488,18 @@ def lh_ids(cell: str) -> list[int]:
             out += list(range(cur + 1, n + 1)) if sep in "〜~-" else [n]
             cur = n
     return out
+
+
+def finding_cell_problems(text: str) -> list[str]:
+    """新しい行の 2 列だけを全体で照合する。数えない行の理由は自由記述のまま。"""
+    problems = []
+    for m in ROUND_ROW.finditer(text):
+        for label, cell in (("HIGH", m[6]), ("MEDIUM", m[7])):
+            if cell.strip() in ("", "—"):
+                continue
+            if not LH_LIST.fullmatch(LH_NOTE.sub(" ", cell).strip()):
+                problems.append(f"読みの回 {m[1]} 回目の {label} 欄を読めない（LH-番号の列挙、0 件なら — か空欄）")
+    return problems
 
 
 def round_table(text: str) -> list[dict]:
@@ -498,18 +513,25 @@ def round_table(text: str) -> list[dict]:
 FIRST_STAGE = r"(?:LH-\d+ の .*?から分けた(?:（[^）]*）)?・)?{n} 回目・"
 
 
+def duplicate_rounds(table: list[dict]) -> list[int]:
+    """確認日や本文の違いにかかわらず、冊をまたいで同じ回を二度数えない。"""
+    return [n for n, count in Counter(r["n"] for r in table).items() if count > 1]
+
+
 def round_table_problems(text: str) -> list[str]:
     """表の LH が台帳に在るか・同じ LH が 2 つの回の新しい行に無いか (BLOCKING の材料)。"""
     have = {int(r["LH"].split("-")[1]) for r in rows(text) if "_bad" not in r}
-    out, seen = [], {}
+    out, seen = finding_cell_problems(text), {}
     # 読めない表の行と、表の無い台帳 (無いと黙らない・安全網の規律 (3)・2026-12-08 ドシエの問い)
     parsed = {m.start() for m in ROUND_ROW.finditer(text)}
     out += [f"読みの回の表の行が読めない (列の数・sha・語数の形): {m.group(0)[:80]}" for m in ROUND_LIKE.finditer(text)
             if m.start() not in parsed]
-    if not round_table(text) and any(re.match(r"(?:LH-\d+ の .*?から分けた(?:（[^）]*）)?・)?\d+ 回目・", r["発見元"])
-                                     for r in rows(text) if "_bad" not in r):
+    table = round_table(text)
+    out += [f"{n} 回目が複数行ある" for n in duplicate_rounds(table)]
+    if not table and any(re.match(r"(?:LH-\d+ の .*?から分けた(?:（[^）]*）)?・)?\d+ 回目・", r["発見元"])
+                         for r in rows(text) if "_bad" not in r):
         out.append("台帳に読みの回の行 (発見元が「N 回目・」) が在るのに、読みの回の表が無い (議題 98)")
-    for r in round_table(text):
+    for r in table:
         for col in ("high", "medium", "skip"):
             for x in r[col]:
                 if x not in have:
@@ -553,10 +575,15 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     表に在り写しで確かめ済みで最後の回・(body_sha を渡せば) その回の本文の sha が提出する本文と一致。その回の新しい行は
     本文を動かさず errata で開示する (状態は「残る」) ので、HIGH・MEDIUM の数は問わない。開いている行が残れば開示が終わっていない。"""
     _n, _closed, _left, open_ = ledger_counts(text)
-    done = [r for r in round_table(text) if r["confirmed"]]
+    table = round_table(text)
+    # 確認済みだけに絞る前に照らす。開示の回でも、同じ番号の先頭行だけを採らない。
+    if duplicate_rounds(table):
+        return False, "まだ（読みの回の番号が一意でない）"
+    done = [r for r in table if r["confirmed"]]
     why = []
     if open_:
         why.append(f"開いている行 {open_}")
+    why.extend(finding_cell_problems(text))
     found = DISCLOSURE_READING.findall(text)
     marks = [m for m, _attrs in found]
     if marks:
@@ -570,7 +597,6 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
             why.append(f"開示の読みの印の raw-sha256 が 8〜64 字の 16 進でない: {raw[:20]}")
         elif raw and body_sha and not body_sha.startswith(raw):
             why.append(f"開示の読みの印の raw-sha256 {raw[:8]} が提出する版の本文 (区切り線より下の bytes) {body_sha[:8]} と違う")
-        table = round_table(text)
         hit = [r for r in table if r["n"] == n]
         if len(set(marks)) > 1:
             why.append(f"開示の読みの印が 2 つ以上: {sorted(set(marks))}")
@@ -817,9 +843,17 @@ def selftest_errors() -> list[str]:
     noted = led.replace("| aaaaaaaa・3,000 語 |", "| aaaaaaaa・3,000 語（読み手に渡した形・main 0a116401e） |")
     if len(round_table(noted)) != 2 or round_table_problems(noted):
         errs.append("sha の欄の注を許さない")
-    if not any("読めない" in x for x in round_table_problems(led.replace("| aaaaaaaa・3,000 語 |", "| aaaaaaaa |"))) \
+    # 番号が取れない欄を「新しい行 0」と扱わない。開示の読みでも壊れた列挙は止める。
+    empty = ("| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 5 席 | — | — | — | 2026-12-04 |\n"
+             "| 2 回目 | 2026-12-05 | aaaaaaaa・3,000 語 | 5 席 | — |  | — | 2026-12-05 |\n")
+    broken = [empty.replace("| — |  |", cell) for cell in ("| LH–1 |  |", "| — | 確認中 |", "| LH-1, LH–2 |  |")]
+    missed = any(not any("欄を読めない" in x for x in round_table_problems(t))
+                 or exhausted_status(t)[0] or exhausted_status(t + "<!-- DISCLOSURE-READING: 2 -->")[0]
+                 for t in broken)
+    if not exhausted_status(empty)[0] or missed \
+            or not any("読めない" in x for x in round_table_problems(led.replace("| aaaaaaaa・3,000 語 |", "| aaaaaaaa |"))) \
             or not any("表が無い" in x for x in round_table_problems(head + rd)):
-        errs.append("読めない表の行・表の無い台帳を黙って通す")
+        errs.append("読めない HIGH・MEDIUM 欄や表の行・表の無い台帳を黙って通す")
     if not round_table_problems(led.replace("| LH-4 | — | — |", "| LH-4, LH-99 | — | — |")) \
             or not round_table_problems(led.replace("| LH-4 | — | — |", "| LH-1 | — | — |")):
         errs.append("表の LH が台帳に無い・2 つの回に在る、を拾わない")
@@ -830,15 +864,19 @@ def selftest_errors() -> list[str]:
             "| 4 回目 | 2026-12-10 | cccccccc・4,700 語 | 5 席 | — | — | — | 2026-12-10 |\n")
     if unobtainable_rows(head + ok.replace("| DE | rounds/law.txt | 本文へ |", "| DE | 写しが取れない（官報が有料） | 本文へ |")) != ["LH-3"]:
         errs.append("写しが取れない行の数え")
+    repeated = zero.replace("| 4 回目 |", "| 3 回目 |")
     if not exhausted_status(zero, "cccccccc" + "0" * 56)[0] or exhausted_status(zero, "dddddddd" + "0" * 56)[0] \
-            or exhausted_status(zero.replace("| — | — | — | 2026-12-10 |", "| — | — | — |  |"))[0] or exhausted_status(led)[0]:
-        errs.append("潰し尽くしたの判定 (最後の 2 回・sha・確かめた日・開いている行)")
+            or exhausted_status(zero.replace("| — | — | — | 2026-12-10 |", "| — | — | — |  |"))[0] or exhausted_status(led)[0] \
+            or not round_table_problems(repeated) or exhausted_status(repeated, "c" * 64)[0]:
+        errs.append("潰し尽くしたの判定 (最後の異なる 2 回・sha・確かめた日・開いている行)")
     # 開示の読みの印 (2026-12-13): 最後の回が新しい HIGH を出していても、開いている行 0 なら印の回で満たす。印の回の後に回が在る・
     # sha が違う・確かめた日が空・開いている行が在る・印の回が表に無い、のどれでも満たさない
     disc = (closed + "| 3 回目 | 2026-12-09 | cccccccc・4,700 語 | 5 席 | LH-4 | — | — | 2026-12-09 |\n"
             "<!-- DISCLOSURE-READING: 3 -->\n").replace("| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | LH-4 |", "| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | — |")
+    conflict = disc + "| 3 回目 | 2026-12-09 | dddddddd・4,700 語 | 5 席 | — | — | — |  |\n"
     if not exhausted_status(disc, "cccccccc" + "0" * 56)[0] or exhausted_status(disc, "dddddddd" + "0" * 56)[0] \
             or exhausted_status(disc.replace("| LH-4 | — | — | 2026-12-09 |", "| LH-4 | — | — |  |"))[0] \
+            or exhausted_status(conflict, "c" * 64)[0] \
             or exhausted_status(disc.replace("DISCLOSURE-READING: 3", "DISCLOSURE-READING: 2"))[0] \
             or exhausted_status(disc.replace("DISCLOSURE-READING: 3", "DISCLOSURE-READING: 9"))[0] \
             or exhausted_status(led + "<!-- DISCLOSURE-READING: 2 -->\n")[0] \

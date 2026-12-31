@@ -153,8 +153,18 @@ def gate_6b(today: "datetime.date | None" = None) -> list[str]:
     nxt = re.search(r"\n\s*\n\s*[*-] |\n\S", sec[1:])
     sec = sec[: nxt.start() + 1] if nxt else sec
     d = datetime.date.fromisoformat(m.group(1))
-    rej = re.search(r"Posting rejected by moderation on (\d{4}-\d{2}-\d{2})", sec)
-    if rej:
+    marker = "Posting rejected by moderation"
+    if marker in sec:
+        # 拒否日は最新の投稿に属する。壊れた拒否記録を URL による待期の道へ流さない。
+        rej = re.search(re.escape(marker) + r" on (\d{4}-\d{2}-\d{2})(?=[:\s]|$)", sec)
+        if sec.count(marker) != 1 or not rej:
+            return [f"段 6b (拒否の道): {latest} の投稿の拒否の日を一意に YYYY-MM-DD で読めない"]
+        try:
+            rejected = datetime.date.fromisoformat(rej.group(1))
+        except ValueError:
+            return [f"段 6b (拒否の道): 拒否の日 {rej.group(1)} が実在する日付でない"]
+        if rejected < d:
+            return [f"段 6b (拒否の道): 拒否の日 {rejected} が投稿の日 {d} より前"]
         # 拒否の道 (段 6b の (3)・50 の提案・2026-11-16): 拒否された投稿は届いていないので 30 日は数えない。拒否の stub
         #   (B14 の off-list の stub と同じ形・本文を置かない) が rounds/ に実在して在庫に載り、FROZEN.md の
         #   STAGE-6B-DECISION marker が拒否の日より後に「proceed」と決めていれば通す。判断が記録に残ることが条件

@@ -474,11 +474,22 @@ from the complete repository file. The local check prints `OK` for all nineteen 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
 ```sh
-# Use a fresh source cache for both commands; stop if the fetch fails.
-export GAP_CENSUS_CACHE="$(mktemp -d)"
-python3 .github/scripts/generate_gap_census.py --fetch &&
+# Reproduce the published comparison at the SPDX commit recorded in the census.
+(
+  set -e
+  GAP_CENSUS_CACHE="$(mktemp -d)"
+  export GAP_CENSUS_CACHE
+  unset GAP_CENSUS_FILE
+  python3 .github/scripts/generate_gap_census.py --fetch-recorded
+  python3 .github/scripts/generate_gap_census.py --check
   python3 .github/scripts/measure_patent_reach.py
+)
 ```
+
+For a **current survey**, repeat the block in a fresh cache with `--fetch` in place of
+`--fetch-recorded`. The list version or release date alone can cause `--check` to report
+`DRIFT`. Compare those fields, the IDs and the text digests before attributing a difference
+to licence terms. Reproducing the earlier result says nothing about later approvals.
 
 The result line reads `# S2 or S3 with no condition pattern found: 0 []`, and the
 tool exits 0. If the condition patterns find no match in an S2 or S3 text, the tool prints `REVIEW REQUIRED` and exits 1. Read the licence before calling it a counterexample. Exit 2 indicates missing or inconsistent source evidence. The
@@ -503,11 +514,11 @@ them and would have sent a reviewer away from material they can read.
 | [`ACD-1.0.comparison-families.md`](ACD-1.0.comparison-families.md) | **English**, with notes in Japanese | The four more distant families: copyleft, AI use restrictions, source-available, and data licences |
 | [`ACD-1.0.clause-reference.md`](ACD-1.0.clause-reference.md) / [`ACD-1.4.clause-reference.md`](ACD-1.4.clause-reference.md) | Japanese, with some parts in English | All 82 clauses of 1.0, and all 80 of ACD-1.4, one line each, with what each is for. In English, for ACD-1.4: a table of its 16 sections, before §1 of that file; the verbatim English change list in the appendix to [`ACD-1.4-CHANGELIST.md`](ACD-1.4-CHANGELIST.md), also identified by the [frozen pointer](CHANGES-ACD-1.4.txt) and "The new language, next to the nearest approved text" above |
 | [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) | Japanese | Where the questions differ by jurisdiction (JP, DE, FR, US, EU, UK). **Questions, not conclusions** — no legal opinion is offered |
-| [`FAQ.md`](FAQ.md) | Mixed; each answer has an English block | Practical questions from the adopter's side (SPDX notation, scanners, explaining it to a legal team, academic use, consumer-law limits) |
-| [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) | Mixed; **every answer is given in English**, with Japanese notes on why it is phrased that way | Anticipated objections: the four weaknesses stated first, then OSD clause by clause |
+| [`FAQ.md`](FAQ.md) / [`FAQ-2.md`](FAQ-2.md) (A22 to A35) | Mixed; each answer has an English block, except A12, B1, B2, B4 and B5 of the first file *(checked 2026-12-29)* | Practical questions from the adopter's side (SPDX notation, scanners, explaining it to a legal team, academic use, consumer-law limits) |
+| [`ACD-1.0.review-responses.md`](ACD-1.0.review-responses.md) | Mixed; **every main answer is given in English**, with Japanese notes on why it is phrased that way; the table of short answers in §7 is in Japanese | Anticipated objections: the four weaknesses stated first, then OSD clause by clause |
 | [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) | **English** | Anticipated objections at the clause level |
 | [`ACD-1.0.review-responses-boilerplate.md`](ACD-1.0.review-responses-boilerplate.md) | **English** | Anticipated objections to the boilerplate and construction provisions — whether a court will give them the effect they claim |
-| [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) | Mixed; answers in English | Objections about the instrument's provenance, name, stewardship, versioning and machine-readability |
+| [`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md) | Mixed; answers in English, except Q18, Q20, Q21, Q32c, Q32e and Q38, which are in Japanese only *(checked 2026-12-29)* | Objections about the instrument's provenance, name, stewardship, versioning and machine-readability |
 | [`ACD-1.7.review-responses.md`](ACD-1.7.review-responses.md) | **English**, with short Japanese notes | Anticipated objections to the 1.7 draft, which is not the version to be submitted |
 | [`ACD-1.0.discussion-log.md`](ACD-1.0.discussion-log.md) | Japanese | Reserved for **actual** feedback once it arrives. Deliberately not filled with guesses |
 

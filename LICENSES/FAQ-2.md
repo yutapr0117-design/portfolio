@@ -16,6 +16,14 @@ canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) 
 
 ### A22. コード以外（画像・音声・埋め込みメタデータ）も対象か。第三者の資産はどうなるか
 
+> **English:** *Does it cover images, sound and embedded metadata? What about other people's material?*
+> Yes, for whatever the Dedicator holds. Section 1.3 names data, metadata and audiovisual material beside code,
+> in any medium. The notice decides which files are covered (Section 16.2). It gives nothing over another person's
+> rights (Section 2.7), so someone else's photograph, typeface or quotation in the same folder needs a permission
+> of its own, and the notice does not say that everything there is clear. **One point is open:** where the Work is a
+> recording of the Dedicator's own performance, ACD-1.4 does not decide whether the personal rights of a performer
+> are given up (erratum E92).
+
 **媒体だけで ACD-1.4 の対象外になるわけではない。** §1.3 の "Work" は
 source / object / documentation に加えて **data / metadata / audiovisual** を明示的に含む。
 ただし、対象は適用通知が指す素材で、許諾が届くのは Dedicator が持つ権利までである（§2.7）。
@@ -50,6 +58,15 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 **適用例（ACD-1.4）**　写真目録の索引と写真の選択に編集者がACDを適用しても、外部の写真家が持つ個々の写真の権利には及ばない。写真について判断するには、まず通知がどの素材を指すか（§1.3）、次にその素材について編集者が実際に持つ権利はどれか（§2.7）を確認する。目録に付けた通知は、写真家の権利の帰属も写真家の同意も与えない。
 
 ### A23. 派生物に別のライセンスを付けてよいか。逆に、他人の貢献はどう扱われるか
+
+> **English:** *May I put another licence on what I make from it? And what happens to a contribution?*
+> Yes. You may distribute the Work, and an adaptation or collection containing it, under any terms, including terms incompatible with ACD
+> (Section 4.5). Your terms govern what you give; the people who receive it keep what the Dedicator gave (Section 4.6).
+> If you are also a Dedicator of some of the material, Section 4.5 does not let you impose on that part what Section 5 forbids.
+> In the other direction, a Contribution comes in under ACD unless the person sending it says otherwise at the
+> time (Section 2.6). It has to be sent for inclusion, to the Dedicator, a repository or a forum that offers the Work with an ACD notice. Material sent for discussion only, or marked as not being a Contribution, is not one
+> (Section 1.9). Whether the law holds a contributor to that default may depend on what they were told, so a
+> project should say it where people contribute.
 
 **受領者として、別の条件で配ってよい。** §4.5 は、Work とそれを含む翻案物・集合物を、
 ACD と両立しないものを含む任意の条件で頒布することを許す。copyleft のような「同じ条件で配れ」という
@@ -95,6 +112,17 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 **適用例（ACD-1.4）**　提出先（Dedicator またはリポジトリ）が招待した開発者に ACD の通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと印したものは定義から除かれる。
 
 ### A24. 「無保証・免責」は、消費者保護法のある国でも本当に効くのか
+
+> **English:** *Do "no warranty" and the limit on liability hold where consumer law applies?*
+> Not always, and the text does not claim that they do. Section 14.1 goes only as far as the applicable law permits, and
+> leaves out wilful misconduct, gross negligence, death and personal injury where that law does not let them be
+> excluded. Section 14.2 limits any other liability that cannot be excluded, as far as the law permits,
+> and leaves unlimited the Dedicator's liability for asserting a claim, or exercising a right, in breach of the promises in Sections 2.5, 5, 8.6 and 12.2. **Whether an invalid
+> disclaimer is trimmed or dropped whole is decided by that law, not by this text.** If ACD were read as standard terms in
+> Germany, the statute would take the place of an invalid term. In Japan, in a contract between a business and a
+> consumer, a total exclusion is void, and so is a partial exclusion that does not make clear that it covers ordinary negligence only is void. Whether applying
+> ACD makes such a contract at all is not settled. If a disclaimer falls, the permissions stay, because Sections 4 and 8
+> do not depend on it, and the cost falls on the Dedicator. No lawyer has checked this.
 
 **全部そのまま効くとは限らない。そう書いてある。** §14.1 は故意・重過失・死亡・人身傷害の責任を、適用法が排除を認めない場合に限って先に除き、残りを "TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW" と条件を付けて免責する。§14.2 は「適用法が排除を認めない責任は、その法が認める最大限まで制限され、§14 の残りは効き続ける」と述べ、さらに、§2.5・§5・§8.6・§12.2 の約束に反して請求を主張し、または権利を行使した Dedicator の責任を限らない（§13.1 の無保証はこの句をどの版でも持たない —— 2026-11-24 に本文に当てて訂正。旧文は §13.1 も持つと書いていた）。
 **効かない可能性を否認していない**のがこの条項群の設計である。
@@ -143,6 +171,13 @@ Maine の例は、主に個人・家族・家庭用に使用・購入される�
 **適用例（ACD-1.4）**　適用者が §8.6 の約束に反して §8.1・§8.4 が届く特許請求項を主張した場合、§14.2 により、その行使に伴う適用者の責任には §14 の責任制限が及ばない。§14.2 は、違反があったか、どんな損害が生じたか、その法域でどの救済が得られるかまでは決めない。
 
 ### A25. 研究・教育で使いたい。引用は要るのか、論文やデータセットに含めてよいか
+
+> **English:** *I want to use it in research or teaching. Must I cite it? May I put it in a paper or a dataset?*
+> ACD asks for no citation and no credit (Section 10.2), and it does not sort uses by purpose (Section 4.3). As far as the
+> Dedicator's rights go, you may quote it, change it, teach from it, and put it in a training set (Section 6.1).
+> A line in a README asking to be cited is a request and not a condition (Section 10.3). **Two other duties to give
+> credit can still apply.** Your field's and institution's rules on plagiarism are one. The other: if you copy another person's material
+> from the same repository under a statutory quotation exception, the law that gives the exception may require you to name the source.
 
 **ACD 自体は帰属表示や学術上の引用を条件にしない。法令上の表示義務と学術の作法は別に確認する。**
 次の表は、ACD の許諾が有効に及ぶ範囲で、ACD が要求することを説明している。
@@ -222,6 +257,14 @@ ACD が許諾していない素材については、その権利・別の許諾�
 
 ### A26. 権利者が複数いる作品（共同著作物・多数の貢献者）に適用できるか
 
+> **English:** *Can it be applied to a work with several rightsholders?*
+> Yes, by each of them, for what each holds (Sections 1.4 and 2.7). The Dedication works separately for each Dedicator, so a
+> failure of one act does not undo another's. One person's notice does not dispose of a colleague's rights.
+> **Whether one co-owner alone can free a jointly owned work depends on the country**, and the text does not answer it. In Japan,
+> for example, a jointly owned copyright can be exercised only with the agreement of all the co-owners. To free the
+> whole, make sure that the notices, agreements or authority together cover every rightsholder. A recipient should
+> look at who applied the notice: ACD does not warrant that everyone did (Section 13.2).
+
 **適用できるが、届くのは適用した人が持つ権利までである。** §2.7 が明示している ——
 「この Dedication は Dedicator が現在または将来保有する権利にのみ及ぶ。作品が他人の権利のある素材を
 取り込んでいる場合、この Dedication はその権利に影響せず、影響させようともせず、その素材が
@@ -266,6 +309,14 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
+> **English:** *What happens to my permission if the Dedicator dies, or the company is sold or goes bankrupt?*
+> The text keeps it in place as far as law allows. Section 2.8 binds heirs, successors, and anyone to whom a Covered Right, or a patent
+> claim that Section 8 reaches, is transferred, to the fullest extent the law permits. Section 2.9 says that nothing in the Dedication is,
+> under its terms, conditioned on or suspended by an insolvency. You do not have to ask again (Section 2.3).
+> **What a text cannot do is decide how far a country's law holds an heir, a buyer or a trustee to it.** That is most
+> open for moral rights, which some countries let heirs exercise; Section 12.4 binds them only as far as the law permits.
+> No lawyer has checked this.
+
 **本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Work について Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者や遺産管理人（personal representatives）**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— 法の許す限り、Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が団体（entity）を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
 
 *前の版*: 1.0〜1.3 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§7.2（データベースの抽出の許可）と §2.5（禁反言）を名指していなかった（errata E46・E49）。*person* が法人を含む規定も無かった（errata E58）。1.4 は列挙をやめ、§15.5 に *"person" includes an entity* を足した（§15.5 そのものは 1.2 から）。
@@ -302,6 +353,14 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 ### A28. 個人データを含む作品に適用したい／そういう作品を学習に使いたい。何を確かめればよいか
 
+> **English:** *The Work contains personal data. Does ACD make it lawful to use, or to train on?*
+> No. Section 11.4 grants no permission under data protection law, or under a right of privacy, publicity or
+> personality, whoever the person is. Section 5.2(d) is the Dedicator's promise not to assert their own privacy, publicity and
+> personality rights against a permitted use, other than for a false statement or representation (Section 11.3); it is not a consent under data protection law. So there are two questions. What the Dedicator's rights
+> allow is answered by ACD. **Whether your processing has a lawful basis is answered by the law that applies to you and your
+> purpose, and not by any licence.** Someone who applies ACD to such material can help by saying what personal data is in it, where it
+> came from, and on what basis it was collected. ACD does not require that.
+
 **ACD の適用だけで、個人データの処理が適法だとは判断できない。** §11.4 は、データ保護法に基づく許可を与えないと明記している。この文は Dedicator 本人のデータにも当たり、その次にある「他人の許諾を Dedicator は与えられない」という文だけに限られない。本人の privacy・publicity・personality の権利についての §5.2(d) は、不行使の約束（§11.3 の虚偽の言明と表示は除く）であり、データ保護法上の同意を与える文ではない。
 
 **同意を撤回できることと、同意が法的根拠になることは両立する。** GDPR では、要件を満たす同意は処理の法的根拠の一つであり、撤回前に GDPR に従って行われた処理の適法性は、撤回だけでは失われない。撤回後は同意だけに依拠していた処理を止める必要がある。他の目的について適法な別の根拠に基づく処理まで、撤回だけで止まるとは限らない。ACD の権利許諾が不可撤回であることから、この同意まで不可撤回にはならない（[EDPB Guidelines 05/2020](https://www.edpb.europa.eu/system/files/documents/files/file1/edpb_guidelines_202005_consent_en.pdf) ¶¶2–5, 113, 117–118 —— 2026-12-01 に我々が PDF から字を取り出して段落を照らした: `rounds/2026-12-01-eu-edpb-guidelines-05-2020-consent-withdrawal-snapshot.txt`。指針は法そのものではない）。
@@ -334,6 +393,13 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 ### A29. 作品に第三者が付けた「学習禁止」シグナルは、このライセンスで無効になるのか
 
+> **English:** *Someone else attached a "no training" signal to the Work. Does ACD cancel it?*
+> **Only for the Dedicator's own rights.** So far as those are concerned, no signal is to be read as a Reservation, whoever put
+> it there (Section 6.2), and the Dedicator withdraws any Reservation that they are able to withdraw (Section 6.3).
+> Where another rightsholder made it for rights of their own, Section 6.3 says that the Dedicator has no power to
+> withdraw it, and ACD leaves it alone. Before you train on a Work, check whether it contains material that belongs to
+> someone else, and what that person has said.
+
 **ならない。§6.3 が「撤回する」と書いているのは、Dedicator が撤回できる Reservation についてだけである。**
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reservationsAndLimits.tdmReservation.value` を読むとき、false は適用者自身の立場（§6.2）を示す。他の権利者が自らの権利に基づいて付した留保を無効と判定する値ではない。配信ヘッダーを読む際は、誰の権利を行使した留保なのかを特定する（§6.3）。
@@ -364,6 +430,14 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 **適用例（ACD-1.4）**　配信事業者が既定で付ける学習拒否ヘッダーは、§6.2 により、適用者の Covered Rights と特許請求項に関する限り、Reservation とは読まない。配信事業者が自ら持つ権利を行使して留保した場合、適用者にはそれを撤回する力が無く、§6.3 もその力を与えようとしない。依拠しない旨の宣言はこの場合も与えられる（§6.3）。
 
 ### A30. 適用した本人が、同じ作品を別のライセンス（GPL・商用ライセンス等）でも配ってよいか
+
+> **English:** *May the Dedicator also offer the same Work under the GPL or a commercial licence?*
+> Yes, but the second licence takes nothing away. Everyone may still use the Work under ACD (Sections 2.2 and 4.6).
+> The Dedicator has promised not to impose, by contract or other collateral means, an obligation in respect of the Work that ACD
+> does not impose. Three things are outside that promise: trademark and name rights; a payment you agreed to make for a copy, or for a
+> service that is not permission to use the Work (Section 5.2(b)); and the terms of a service through which the Dedicator runs the Work
+> for others without providing a copy (the end of Section 5.2). New material to which the Dedicator has not applied ACD can carry any terms. So the
+> Dedicator can sell additions, copies, support or a warranty, **but not the permission itself**.
 
 **配ってよい。ただし、その別ライセンスは ACD を狭めない。** 本人（Dedicator）も、作品を
 受け取って配る側としては「You」に当たり、§4.5 により好きな条件で頒布できる（ただし §4.5 の末文は、Dedicator である素材に §5 が禁じることを課すことまでは許さない）。一方 §2.2 は、
@@ -399,6 +473,13 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
+> **English:** *I have kept my model's weights as a trade secret. What happens if I publish them under ACD?*
+> **Publication ends the secrecy, with or without ACD.** As to the text: Section 1.5 does not name trade secrets among the
+> Covered Rights, and whether its open words take them in is not settled. The promise in Section 5.1 is wider. It covers any claim that treats a permitted
+> use of the Work as wrongful, and trade secrets are not among its exceptions, so on its words you have promised not
+> to bring such a claim against a permitted use. Another person's trade secret inside the material is untouched
+> (Section 2.7). If a secret is worth keeping, do not publish it.
+
 **ACD は営業秘密を名指して許諾していない。ただし受け手に営業秘密を主張しない約束は届く。そして公開した時点で、秘密は事実として失われる。**
 
 - **許諾の面**: §1.5 の Covered Rights は著作権・実演・放送と録音録画・データベース権・不正な抽出に対する権利と
@@ -432,6 +513,14 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 見え方がこの境界を隠すと指摘したので、使う側の問いとしてここに置いた。
 
 ### A32. 特許を持っている。その方法を説明した文書に ACD を付けてよいか
+
+> **English:** *I hold a patent on a method. May I apply ACD to a document that explains it?*
+> You may, **but it comes close to giving the patent away**. Section 8.4 licenses models and outputs that result from
+> Computational Use of the Work, under claims you own or control, where the infringing feature results from the content of the Work, and it says that
+> a feature the Work teaches is taken so to result. If someone trains a model on the document and the model writes
+> code that carries out the method, that code is licensed. You cannot end that licence under the Dedication (Section 8.2), and you have promised
+> not to assert the claim against the acts that Sections 8.1 and 8.4 describe (Section 8.6). To keep the patent, do not apply ACD to the document. An organisation with patents should
+> check this point first.
 
 **付けてよいが、その方法の特許を手放すことに近い。** ACD-1.4 の §8.4 は、Work が教える特徴について、学習から生じたモデルと出力に特許許諾を及ぼす。
 

@@ -9,16 +9,23 @@ def approved_spdx_rows(licenses: list[dict]) -> list[dict]:
     An absent deprecated flag retains the established false default; an explicit
     null or a non-boolean value never means false. Validate before filtering.
     """
+    # Filtering first would hide a second row denying the same ID's approval.
+    seen: dict[tuple[str, str], tuple[int, bool]] = {}
     approved = []
     for position, row in enumerate(licenses, 1):
         if not isinstance(row, dict):
             raise ValueError(f"SPDX license row {position} is not an object")
+        lid = row.get("licenseId")
         for name, default in (("isOsiApproved", None), ("isDeprecatedLicenseId", False)):
             value = row.get(name, default)
             if type(value) is not bool:
                 label = row.get("licenseId", f"row {position}")
                 detail = repr(value) if name in row else "missing"
                 raise ValueError(f"SPDX {label}: {name} must be a JSON boolean ({detail})")
+            if isinstance(lid, str) and lid:
+                first, original = seen.setdefault((lid, name), (position, value))
+                if original != value:
+                    raise ValueError(f"SPDX {lid}: conflicting {name} in rows {first} and {position}")
         if row["isOsiApproved"]:
             approved.append(row)
     return approved
@@ -52,15 +59,26 @@ def self_test() -> int:
              ("deprecated zero", "isDeprecatedLicenseId", 0, False, None),
              ("deprecated one", "isDeprecatedLicenseId", 1, False, None),
              ("deprecated string", "isDeprecatedLicenseId", "false", False, None)]
-    failures, count = [], 0
+    fixtures = []
     for name, field, value, valid, counts in cases:
         subject = {"licenseId": "Subject", "isOsiApproved": True, "isDeprecatedLicenseId": False}
         if value is missing:
             del subject[field]
         else:
             subject[field] = value
+        fixtures.append((name, [subject], counts, None if valid else "must be a JSON boolean"))
+    for field in ("isOsiApproved", "isDeprecatedLicenseId"):
+        original = {"licenseId": "Subject", "isOsiApproved": True, "isDeprecatedLicenseId": False}
+        changed = {**original, field: not original[field]}
+        for pair in ([original, changed], [changed, original]):
+            fixtures.append((f"{field} conflict, first={pair[0][field]}", pair, None,
+                             f"SPDX Subject: conflicting {field} in rows 2 and 3"))
+
+    failures, count = [], 0
+    for name, subjects, counts, diagnostic in fixtures:
+        valid = diagnostic is None
         index = {"licenseListVersion": "fixture", "releaseDate": "2000-01-01", "licenses": [
-            {"licenseId": "Ordinary", "isOsiApproved": True, "isDeprecatedLicenseId": False}, subject]}
+            {"licenseId": "Ordinary", "isOsiApproved": True, "isDeprecatedLicenseId": False}, *subjects]}
         for number, program in enumerate(("measure_gap_claim.py", "generate_gap_census.py")):
             with tempfile.TemporaryDirectory(prefix="spdx-flags-") as directory:
                 cache, requests = Path(directory), []
@@ -75,7 +93,7 @@ def self_test() -> int:
                     elif url.endswith("/licenses.json"):
                         data = json.dumps(index).encode()
                     elif url.endswith(".json"):
-                        data = json.dumps({"licenseText": "Ordinary terms permit use."}).encode()
+                        data = json.dumps({"licenseId": Path(url).stem, "licenseText": "Ordinary terms permit use."}).encode()
                     else:
                         data = b"Ordinary terms permit use.\n"
                     return io.BytesIO(data)
@@ -97,7 +115,7 @@ def self_test() -> int:
                     ok = ok and (f"OSI-approved: {counts[0]}" in out.getvalue() if not number else
                                  json.loads(marker.read_text())["approved_nondeprecated"] == counts[1])
                 else:
-                    ok = ok and "STOP:" in err.getvalue() and "must be a JSON boolean" in err.getvalue()
+                    ok = ok and "STOP:" in err.getvalue() and diagnostic in err.getvalue()
                     ok = ok and not out.getvalue() and len(requests) == (2 if number else 1)  # census は commit の解決 + 索引の 2 要求
                     ok = ok and marker.read_text() == "existing cache metadata\n" and list(cache.iterdir()) == [marker]
                 if not ok:

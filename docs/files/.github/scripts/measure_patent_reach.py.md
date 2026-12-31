@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_patent_reach.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md (§1.133・B10 の立証) / LICENSES/ACD-1.0.gap-census.md (範囲の分類) / .github/scripts/generate_gap_census.py (原文の取得)
 ---
 
@@ -17,11 +17,21 @@ B10 の立証（`gap-measurements.md` §1.133）——「OSI 承認済み・非 
 
 ## How
 
+公表中の表に記録された SPDX commit を使う。取得と照合の両方が通ったときだけ測定する。
+
+```sh
+(
+  set -e
+  GAP_CENSUS_CACHE="$(mktemp -d)"
+  export GAP_CENSUS_CACHE
+  unset GAP_CENSUS_FILE
+  python3 .github/scripts/generate_gap_census.py --fetch-recorded
+  python3 .github/scripts/generate_gap_census.py --check
+  python3 .github/scripts/measure_patent_reach.py
+)
 ```
-python3 .github/scripts/generate_gap_census.py --fetch   # SPDX の原文を取得（ネットワーク要・一度だけ）
-python3 .github/scripts/generate_gap_census.py --check   # census が取得した原文から再現するか
-python3 .github/scripts/measure_patent_reach.py
-```
+
+新しい承認や本文の変更を探すときは別の空のキャッシュで `--fetch` を使う。以下は当時の実測記録で、表を更新した後の `--fetch-recorded` は更新後の表の出典を参照する。
 
 2026-11-04 の実行（SPDX 8791eda・2026-10-28）: 調べた 7 本の内訳は S2 が 3 本（BlueOak / EUPL-1.1・1.2）、S3 が 4 本（CERN-OHL-P・S・W / UPL）、7 本すべてに条件、UPL 以外の 6 本に終了の定め、両立する本は 0 本。
 
@@ -33,10 +43,13 @@ python3 .github/scripts/measure_patent_reach.py
 
 - 全数の本文を UTF-8 として厳密に読み、空・空白だけ・復号不能なら、hash が一致していても exit 2 で止める。特許の比較に選ばれない行の本文も同じ入力条件を満たす必要がある。
 - hash を照合した bytes から得た文字列を両モードの計測に渡す。照合後にキャッシュのファイルを読み直さないため、別プロセスの更新が途中にあっても、記録した hash と別の本文で結論を出さない。
-- `--self-test-sources` は実 `main()` と一時資料を使う18対照。空・復号不能・hash 不一致、正常な Unicode、条件あり・なし、および照合した読みの直後のキャッシュ置換を両モードで確かめる。Check 489 が実行し、正式な比較表や判定は変更しない。
+- 出力の `[L開始-L終了]` は取得した `<SPDX ID>.txt` の 1 始まりの行番号。照合済みの本文から一致を含む段落を空白だけ正規化して示す。800 文字を超える段落は一致部分を `…` で囲み、その部分の行を示す。引用は条全体を示すとは限らない。
+- 例として CERN-OHL-S / W では Compatible Licence の定義中の `provided that` より、改変ソースを渡す場合の §3.3(a) の通知維持を優先する。後続の (b) 以下も原文で確認する。終了欄は CERN-OHL-P なら §6.2 の発動事由、BlueOak なら Excuse の書面通知と 30 日の記述を一緒に読める。選んだ例だけが義務や終了事由のすべてとは限らない。
+- `--self-test-sources` は実 `main()` と一時資料を使う28対照。定義と通知、是正期間、見出し前後の同文、長い段落、終了事由の 5 例を両モードで照合する。空・復号不能・hash 不一致、正常な Unicode、条件あり・なし、および照合した読みの直後のキャッシュ置換を両モードで確かめる。Check 489 が実行し、正式な比較表や判定は変更しない。
 - **分類（S1 / S2 / S3）は census の読みの判定で、この道具は検証しない。** S1 の本が実はモデルに届くと読めるなら、結論は変わりうる（§1.133「確立しないこと 2」）。
 - 分類を読み落とした結果を空の比較対象にしないため、許諾・範囲の列の存在と定義済みの値を確かめる。`明示` / `明示（不行使）` は `S1` / `S2` / `S3` を、それ以外の定義済みの許諾分類は `—` を持つ。空欄・未知値・食い違う組は exit 2 とし、主張を再現したとは出さない。これは分類の入力の整合性であり、法的な読みの正しさを検証するものではない。
-- 全数表の11列が揃わない行や余計な列も exit 2。`--express` で明示許諾が1本も選ばれなければ、空集合を全本の条件を確かめた結果にせず exit 2 とする。Check 489c の16対照で、既定モードの正常な対象なしとは区別して確かめる。
+- 全数表の11列が揃わない行や余計な列も exit 2。`--express` で明示許諾が1本も選ばれなければ、空集合を全本の条件を確かめた結果にせず exit 2 とする。Check 489c の22対照で、既定モードの正常な対象なしとは区別して確かめる。
+- 全行の `patent` 欄を照合済みの原文で数え直す。生成器同様に大小文字を区別せず部分一致で数え、空欄と `0` はゼロとする。語がないときに限り許諾分類は `0` になる。原文に語があるのに分類が `0` なら、範囲が `—` でも比較から外す前に exit 2 で止める。語がある行どうしの分類の取り違えは検出できないため、生成器の `--check` と人による原文確認は引き続き必要。
 - 表の11列・既知の許諾分類・範囲分類の組は確認する。明示の許諾に範囲が無い行や、分類を欠く行を
   対象外として飛ばし「0本・主張を再現」と報告しない。不足・未知・矛盾した分類、読めない表やmanifestは
   結論を出す前に exit 2 とする。分類の記入が完全であることと、その法的な読みが正しいことは別である。

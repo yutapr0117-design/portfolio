@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_clarity.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.70a / §1.70b (測定の記録と二度の訂正) / LICENSES/ACD-OSI-BOTTLENECKS.md (register の冒頭で使う) / .github/scripts/verify_dossier_quotations.py (同じ「CI に載せない道具」の先例)
 ---
 
@@ -9,9 +9,10 @@ canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.70a / §1.70b (測定の記
 
 ## What
 
-投稿した ACD-1.0 / 最新の凍結版 / 作業中の草案（各版を導出）と、比較対象の承認済みライセンス 5 本について、**文の長さと従属の重なり**を
-最初の確定版 / 最新の確定版 / 作業中の草案（現行の版を導出）と、比較対象の承認済みライセンス 5 本について、**文の長さと従属の重なり**を
-測って 1 つの表にする道具。**Check ではない**（比較対象の取得に外部 fetch が要る）。
+最初の確定版、提出候補、最新の確定版、作業中の草案と、比較対象の承認済みライセンス 5 本について、**文の長さと従属の重なり**を
+測る。提出候補は `ACD-1.0.submission.md` の `SUBMISSION-TARGET` から選び、凍結値と Canonical text 欄を
+`verify_submission_message.expected_attachment` で照合した本文を使う。同じ版は一度だけ表示する。
+宣言や照合に問題があれば、取得や表の出力の前に終了 2 で止まる。
 
 出力は 7 列: 文数 / 平均 / 中央値 / 最長 / 45 語超の割合 / うち列挙型 / うち従属節 2 つ以上。
 
@@ -53,6 +54,7 @@ ACD 側は `1. DEFINITIONS` から `END OF TERMS` までの**条項部分だけ*
 `/tmp/lic` にキャッシュ）。
 
 ```
+python3 .github/scripts/measure_clause_clarity.py --target-only  # 提出候補だけ。草案・SPDX キャッシュ不要。順位は測れない
 python3 .github/scripts/measure_clause_clarity.py           # 手元のキャッシュで
 python3 .github/scripts/measure_clause_clarity.py --fetch   # 比較対象を SPDX から取得
 ```
@@ -68,14 +70,10 @@ python3 .github/scripts/measure_clause_clarity.py --fetch   # 比較対象を SP
 - 草案は一意に定まることを求める。`--diff` の直前版は実在する確定本文の最大の下位版から選び、
   マイナー番号の減算で存在しない版を作らない。正常完了はexit 0で、法的な明晰さの判定を意味しない。
 - SPDXから本文が返らなかった場合は空のキャッシュを保存しない。文の切り方と3指標の定義は変えていない。
-  `verify_dossier_quotations.py` と同じ扱いで、比較対象の取得と比較表の確認は手で行う。Check 489 はローカル入力での起動と差分の自己試験だけを確かめる。
+  `verify_dossier_quotations.py` と同じ扱いで、比較対象の取得と比較表の確認は手で行う。Check 489 はローカルで差分と合成応答を検査する。
 - `--fetch` は各 SPDX 応答の `licenseId` を要求した識別子と照合してから本文を保存する。別 ID、欠落、型違いの応答では終了2とし、その本文のキャッシュも比較表も作らない。取得済みのテキストキャッシュを再認証する仕組みではないため、古い取得の帰属はこれだけでは保証しない。
-- `--self-test-source` は実 `--fetch` の入出力を一時キャッシュと合成の応答で9通り照合する。正しい5本文の保持、別 ID と欠落等の拒否、2件目の不一致、既存キャッシュの再利用を確認する。Check 489 はこの通信しない対照を実行する。
-- **比較対象の外部取得は CI に入れない（意図的）。** 比較対象の本文取得に外部 fetch が要り、CLAUDE.md §7 が
-  「自動監視は CI に入れない（外部フォーラムの定期取得は壊れやすい）」と定めている。
-  `verify_dossier_quotations.py` と同じ扱いで、比較本文の取得と比較表の確認は手で行う。Check 489 はローカルの起動と合成応答の自己試験だけを確かめる。
-- **比較対象が欠けたまま出した表を「比較した」と読まないこと。** 欠けている場合は stderr に
-  警告が出る。
+- `--self-test-source` は実 `--fetch` の入出力を一時キャッシュと合成の応答で9通り照合する。正しい5本文の保持、別 ID と欠落等の拒否、2件目の不一致、既存キャッシュの再利用を確認する。取得成功時とキャッシュ再利用時は提出候補の行が測定値どおり一度だけ出ることも確認する。
+- `--target-only` は単独で指定する。比較対象の欠落時に自動的にこのモードへ切り替わることはない。
 - **この道具は「どちらの数字が正しいか」を決めない。** 決めるのは「方法を書いた指標では
   何が出るか」だけである。
 
@@ -91,4 +89,4 @@ python3 .github/scripts/measure_clause_clarity.py --fetch   # 比較対象を SP
   数字が結論を運んでしまったからである。
 - **監査人**: §1.70a（一度目の訂正・文の切り方）と §1.70b（二度目・列の定義）は**どちらも
   残してある**。誤った数を出した記録の方が、出したことを隠した記録より価値がある。
-- **第三者**: 再実行できる。定義は上の表に、実装は 1 ファイルにある。
+- **第三者**: 再実行できる。定義は上の表にある。提出候補の照合には同じディレクトリの `verify_submission_message.py` も使う。

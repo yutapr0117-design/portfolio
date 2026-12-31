@@ -36,6 +36,16 @@ body:
     validations:
       required: false
   - type: textarea
+    id: scope
+    attributes:
+      label: What does or would ACD cover? (optional)
+      description: |
+        For current use, name the release, files or component and link to the public licence notice at that revision if available.
+        For a plan, say what it would cover and whether it depends on OSI approval or another decision.
+        If you are still deciding, you can leave this blank.
+    validations:
+      required: false
+  - type: textarea
     id: why
     attributes:
       label: Why this licence (optional)

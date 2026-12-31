@@ -11,7 +11,8 @@ READY-TO-SUBMIT の「人間が行うこと」2 は、実際の MIME パート�
 SUBMISSION-TARGET、FREEZE-DATA の全文 hash、Canonical text 欄の本文値を照らし、
 MIME 復号後の添付 bytes と比較する。改行・文字コードを正規化して一致にはしない。
 添付名の綴りは自由。ただし別版の ACD 名、重複、本文・転送メール内だけのコピー、
-曖昧な MIME は止める。診断だけを出し、入力本文・宛先・件名・実ファイル名を出さない。
+同じ親の別の attachment との同名、曖昧な MIME は止める。
+診断だけを出し、入力本文・宛先・件名・実ファイル名を出さない。
 EML や repo に書かず、送信・配信確認・読了記録・提出ゲートの更新をしない。
 
 仕様: Python email.parser / email.message、RFC 2045 (転送符号化)、RFC 2183
@@ -81,17 +82,32 @@ def expected_attachment(root: Path) -> Expected:
     if len(cuts) != 1:
         raise Stop("凍結ファイルの本文区切りが一意でありません")
     body = b"".join(lines[cuts[0] + 1:])
-    rows = [line for line in sub.splitlines() if line.startswith("| Canonical text |")]
-    row = rows[0] if len(rows) == 1 else ""
-    paths = re.findall(r"`([^`]+)`", row)
-    values = re.findall(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not body or not paths or paths[0] != rel or len(values) != 1:
-        raise Stop("Canonical text 欄が提出対象の本文を一意に示していません")
+    from prepare_submission_attachment import canonical_text_row, declared_measurement
+    try:
+        claimed = declared_measurement(canonical_text_row(sub, rel))
+    except ValueError:
+        raise Stop("Canonical text 欄の提出対象または実測値の組を一意に読めません") from None
+    if not body.strip():
+        raise Stop("添付する本文が空です")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
-    claimed = (int(values[0][0].replace(",", "")), int(values[0][1].replace(",", "")), values[0][2])
     if claimed != measured:
         raise Stop("Canonical text 欄の行数・語数・本文 hash が一致しません")
     return Expected(version, body)
+
+
+def has_acd_title(data: bytes, text: str) -> bool:
+    """添付候補の識別だけ。charset の読みが成功しても、生の題名や BOM を見落とさない。"""
+    if ACD_TITLE.match(text.lstrip("\ufeff")):
+        return True
+    # UTF-32LE の BOM は UTF-16LE の BOM で始まる。長い方を先に照合する。
+    if data.startswith((codecs.BOM_UTF32_LE, codecs.BOM_UTF32_BE)):
+        encoding = "utf-32"
+    elif data.startswith((codecs.BOM_UTF16_LE, codecs.BOM_UTF16_BE)):
+        encoding = "utf-16"
+    else:
+        encoding = "utf-8-sig"
+    # 無関係なバイナリの復号失敗はエラーにしない。置換した字を本文一致には使わない。
+    return bool(ACD_TITLE.match(data.decode(encoding, errors="replace")))
 
 
 def check_headers(part) -> None:
@@ -127,6 +143,33 @@ def check_headers(part) -> None:
                         raise Stop("MIME の filename の文字コードが未知です") from None
 
 
+def check_top_level_version(message) -> None:
+    """RFC 2045 §4。重複・parser の不備は check_headers で検査済み。"""
+    field = message.get("MIME-Version")
+    if field is None:
+        raise Stop("メール最上位に MIME-Version がありません")
+    # email の .version は 01.0 も 1.0 に直す。コメントと空白だけを除いて綴りを照らす。
+    # 入れ子と quoted-pair を扱い、コメント内の 1.0 は宣言として数えない。
+    level = 0
+    escaped = False
+    value = ""
+    for char in str(field):
+        if escaped:
+            escaped = False
+        elif level and char == "\\":
+            escaped = True
+        elif char == "(":
+            level += 1
+        elif level and char == ")":
+            level -= 1
+        elif not level and char not in " \t":
+            value += char
+            if len(value) > 3:
+                break
+    if level or value != "1.0" or field.version != "1.0":
+        raise Stop("メール最上位の MIME-Version が 1.0 ではありません")
+
+
 def decoded_payload(part) -> bytes:
     """CTE を厳しく復号。寛容な b64/QP decoder の無言の補修は採用しない。"""
     cte = str(part.get("Content-Transfer-Encoding", "7bit")).strip().lower()
@@ -157,6 +200,16 @@ def decoded_payload(part) -> bytes:
     return data
 
 
+def check_signed_structure(part, children) -> None:
+    """RFC 1847 §2.1 の外形だけを照合する。署名の有効性は判定しない。"""
+    params = part["Content-Type"].params
+    protocol = params.get("protocol", "").lower()
+    if len(children) != 2 or not protocol or not params.get("micalg", "").strip():
+        raise Stop("multipart/signed には 2 つのパートと protocol・micalg が必要です")
+    if "Content-Type" not in children[1] or children[1].get_content_type() != protocol:
+        raise Stop("multipart/signed の第 2 パートの型が protocol と一致しません")
+
+
 def verify_message(raw: bytes, expected: Expected) -> int:
     """成功時は独立した添付の part 番号を返す。診断に入力を埋め込まない。"""
     if not raw or len(raw) > LIMIT:
@@ -172,14 +225,22 @@ def verify_message(raw: bytes, expected: Expected) -> int:
             if number > 1000 or depth > 50:
                 raise Stop("MIME のパート数または深さが検査上限を超えています")
             check_headers(part)
+            if part is msg:
+                check_top_level_version(msg)
             name = part.get_filename() or ""
             named_version = ACD_NAME.search(name)
             if part.is_multipart():
                 if named_version:
                     candidates.append((number, part, ancestors, None, named_version))
                 children = part.get_payload()
-                context = ancestors + ((part.get_content_type(), part.is_attachment()),)
-                stack.extend((child, context, depth + 1) for child in reversed(children))
+                kind = part.get_content_type()
+                if kind == "multipart/signed":
+                    check_signed_structure(part, children)
+                # 制御部も重複検出のため走査するが、その子孫も提出用添付にはできない。
+                for index in reversed(range(len(children))):
+                    control = kind == "multipart/signed" and index == 1
+                    context = ancestors + ((kind, part.is_attachment(), control),)
+                    stack.append((children[index], context, depth + 1))
                 continue
             data = decoded_payload(part)
             # 通常本文内の語やリンクを添付と数えない。名前付きまたは attachment の part だけ。
@@ -191,13 +252,15 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                     text = data.decode(charset)
                 except (LookupError, UnicodeError):
                     raise Stop("名前付きパートの charset 宣言で内容を正確に読めません") from None
-                if named_version or data == expected.body or ACD_TITLE.match(text.lstrip("\ufeff")):
+                if named_version or data == expected.body or has_acd_title(data, text):
                     candidates.append((number, part, ancestors, data, named_version))
         if len(candidates) != 1:
             raise Stop("ACD 添付候補が 1 件でありません（欠落・重複・複数版を確認）")
         number, part, ancestors, data, named_version = candidates[0]
+        if any(control for _, _, control in ancestors):
+            raise Stop("ACD が multipart/signed の署名制御部にあり、独立した本文添付ではありません")
         if not ancestors or any(kind not in ("multipart/mixed", "multipart/signed") or attached
-                                for kind, attached in ancestors):
+                                for kind, attached, _ in ancestors):
             raise Stop("ACD が独立した添付でなく本文の代替・転送・別添付の内部にあります")
         if not part.is_attachment() or not (part.get_filename() or "").strip():
             raise Stop("ACD のパートに attachment と非空の filename の両方がありません")
@@ -212,6 +275,15 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 raise ValueError("different decoded text")
         except (LookupError, UnicodeError, ValueError):
             raise Stop("添付の charset 宣言で本文を正確に読めません") from None
+        # RFC 2183 §2.3 の保存候補名で本文を選べるよう、復号後の同名を検出する。
+        # 別の転送メールの中など、親の違う添付名までは予約しない。
+        filename = part.get_filename()
+        for parent in msg.walk():
+            if parent.is_multipart() and part in parent.get_payload():
+                if any(other is not part and other.is_attachment() and other.get_filename() == filename
+                       for other in parent.iter_parts()):
+                    raise Stop("ACD と同じ添付名の別のファイルがあります。異なる名前にしてください")
+                break
         return number
     except Stop:
         raise
@@ -266,6 +338,10 @@ def self_test() -> int:
             headers += f"Content-Disposition: {disposition}\r\n"
         return (headers + extra + "\r\n").encode() + encoded
 
+    def binary_copy(data):
+        return part(data, kind="application/octet-stream", disposition='attachment; filename="copy.bin"')
+
+    old = body.replace(b"9.9", b"9.8")
     prose = part(private.encode(), disposition=None)
 
     def mixed(parts, subtype="mixed", boundary="fixture"):
@@ -282,6 +358,19 @@ def self_test() -> int:
         ("8bit preserves LF", mixed([prose, part(cte="8bit")]), True),
         ("binary preserves LF", mixed([prose, part(cte="binary")]), True),
         ("renamed attachment", mixed([prose, part(disposition='attachment; filename="licence.txt"')]), True),
+        ("same filename after licence", mixed([
+            part(disposition='attachment; filename="licence.txt"'),
+            part(private.encode(), disposition='attachment; filename="licence.txt"')]), False),
+        ("same decoded filename before licence", mixed([
+            part(private.encode(), disposition="attachment; filename*=utf-8''licence%2Etxt"),
+            part(disposition='attachment; filename="licence.txt"')]), False),
+        ("same name in forwarded message", mixed([
+            part(disposition='attachment; filename="licence.txt"'),
+            b"Content-Type: message/rfc822\r\n\r\n" + mixed([
+                part(b"notes", disposition='attachment; filename="licence.txt"')], boundary="forward")]), True),
+        ("unrelated duplicate names", mixed([
+            part(), part(b"one", disposition='attachment; filename="notes.txt"'),
+            part(b"two", disposition='attachment; filename="notes.txt"')]), True),
         ("RFC2231", mixed([prose, part(disposition="attachment; filename*=utf-8''%E8%A8%B1%E8%AB%BE.txt")]), True),
         ("RFC2231 continuation", mixed([prose, part(disposition="attachment; filename*0*=utf-8''ACD-; filename*1*=9.9.txt")]), True),
         ("legacy MIME name", mixed([prose, part(disposition="attachment", kind='text/plain; name="ACD-9.9.txt"')]), True),
@@ -290,6 +379,13 @@ def self_test() -> int:
         ("conflicting MIME names", mixed([prose, part(kind='text/plain; name="licence.txt"')]), False),
         ("body alternatives", mixed([mixed([prose, part(b"<p>body</p>", disposition=None, kind="text/html")], "alternative", "alt"), part()]), True),
         ("other file", mixed([prose, part(b"change list", disposition='attachment; filename="changes.txt"'), part()]), True),
+        ("old ASCII under wrong charset", mixed([part(), part(old.ljust(len(old) + len(old) % 2),
+            disposition='attachment; filename="copy.txt"', charset="utf-16le")]), False),
+        ("old UTF8 BOM in binary", mixed([binary_copy(codecs.BOM_UTF8 + old), part()]), False),
+        ("old UTF16 BE in binary", mixed([part(), binary_copy(codecs.BOM_UTF16_BE + old.decode().encode("utf-16be"))]), False),
+        ("old UTF32 LE in binary", mixed([binary_copy(codecs.BOM_UTF32_LE + old.decode().encode("utf-32le")), part()]), False),
+        ("unrelated binary", mixed([part(), binary_copy(b"\xff\xfe\x00")]), True),
+        ("quoted title in binary", mixed([binary_copy(("Notes\n" + old.decode()).encode("utf-16")), part()]), True),
         ("no attachment", mixed([prose]), False),
         ("licence only in body", mixed([part(disposition=None)]), False),
         ("top level", part(), False),
@@ -321,6 +417,16 @@ def self_test() -> int:
         ("7bit nonascii", mixed([part(body + b"\xff", cte="7bit")]), False),
         ("unknown charset", mixed([part(charset="no-such-charset")]), False),
         ("misdeclared charset", mixed([part(charset="utf-16")]), False),
+        ("missing MIME version", good.removeprefix(b"MIME-Version: 1.0\r\n"), False),
+        ("child MIME version only", mixed([prose, part(extra="MIME-Version: 1.0\r\n")])
+         .removeprefix(b"MIME-Version: 1.0\r\n"), False),
+        ("duplicate MIME version", b"MIME-Version: 1.0\r\n" + good, False),
+        ("other MIME version", good.replace(b"1.0", b"2.0 (1.0)", 1), False),
+        ("nonliteral MIME version", good.replace(b"1.0", b"01.0", 1), False),
+        ("malformed MIME version", good.replace(b"1.0", b"1.0 (unfinished", 1), False),
+        ("commented MIME version", good.replace(b"1.0", b"(before) 1.(inside)0 (after)", 1), True),
+        ("folded MIME version", good.replace(b"1.0", b"1.\r\n (outer (inner \\) text))0", 1), True),
+        ("child MIME version optional", mixed([prose, part(extra="MIME-Version: 1.0\r\n")]), True),
         ("duplicate content type", mixed([part(extra="Content-Type: text/html\r\n")]), False),
         ("duplicate CTE", mixed([part(extra="Content-Transfer-Encoding: 7bit\r\n")]), False),
         ("duplicate filename", mixed([part(disposition='attachment; filename="ACD-9.9.txt"; filename="other.txt"')]), False),
@@ -332,6 +438,24 @@ def self_test() -> int:
         ("missing start boundary", good.replace(b'boundary="fixture"', b'boundary="absent"'), False),
         ("empty", b"", False),
     ]
+    # RFC 1847 §2.1 の配置だけを試す。署名の生成・検証はしない。
+    def signed(parts, params='protocol="application/pgp-signature"; micalg=pgp-sha256'):
+        return mixed(parts, "signed; " + params, "signed-boundary")
+
+    control = part(b"fixture", kind="application/pgp-signature", disposition=None)
+    plain_control = 'protocol="text/plain"; micalg=test'
+    cases.extend([
+        ("signed mixed content", signed([good, control]), True),
+        ("signed attachment", signed([part(), control]), True),
+        ("signed control as attachment", signed([prose, part()], plain_control), False),
+        ("signed control subtree", signed([prose, good], 'protocol="multipart/mixed"; micalg=test'), False),
+        ("signed missing control", signed([good]), False),
+        ("signed extra child", signed([good, control, prose]), False),
+        ("signed missing protocol", signed([good, control], "micalg=test"), False),
+        ("signed missing micalg", signed([good, control], 'protocol="application/pgp-signature"'), False),
+        ("signed wrong control type", signed([good, prose]), False),
+        ("signed duplicate in control", signed([good, part()], plain_control), False),
+    ])
     count = 0
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
@@ -361,6 +485,8 @@ def self_test() -> int:
             ("duplicate target", "ACD-1.0.submission.md", "<!-- SUBMISSION-TARGET: ACD-9.9 -->", "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n<!-- SUBMISSION-TARGET: ACD-9.9 -->"),
             ("wrong row version", "ACD-1.0.submission.md", "`LICENSES/ACD-9.9.txt`", "`LICENSES/ACD-9.8.txt`"),
             ("duplicate canonical row", "ACD-1.0.submission.md", sub, sub + sub.splitlines()[1] + "\n"),
+            ("indented other version", "ACD-1.0.submission.md", sub, sub + "  " + sub.splitlines()[1].replace("9.9", "9.8") + "\n"),
+            ("bad grouping", "ACD-1.0.submission.md", " lines,", ", lines,"),
             ("wrong body hash", "ACD-1.0.submission.md", expected.sha, "0" * 64),
             ("wrong whole hash", "FROZEN.md", hashlib.sha256(source).hexdigest(), "0" * 64),
             ("changed whole file", "ACD-9.9.txt", "Synthetic header", "Changed header"),

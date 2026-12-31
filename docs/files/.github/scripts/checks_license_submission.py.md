@@ -41,7 +41,7 @@ Check 472 は `renumber_refs.rewrite_regressions()` も呼び、版を名乗る�
   （`against.md` #189）
 - 移動は**逐語**で、条文ロジックは 1 バイトも変えていない
 
-Check 477 は貼り付け本文の Version 行で正本を選び、凍結ファイル冒頭の管理ヘッダを除いた本文を空白正規化して比べる。全版共通の表題だけで1.0を選ばない。未知版・語の改変・途中の切断は停止し、本文のない通常の投稿は対象外とする。`python3 -m doctest .github/scripts/checks_license_submission.py` で版別の正例と異常系を検証できる。
+Check 477 は貼り付け本文の Version 行で正本を選び、凍結ファイル冒頭の管理ヘッダを除いた本文を空白正規化して比べる。全版共通の表題だけで1.0を選ばない。未知版・語の改変・途中の切断・正本の後に付いた余分な本文は停止し、本文のない通常の投稿は対象外とする。複数メッセージを束ねた記録は、次の Version 行を境界に各本文を個別に照合する。`python3 -m doctest .github/scripts/checks_license_submission.py` で版別の正例と異常系を検証できる。
 
 Check 472b の過去版の明示は、`§ 1.3` や `Sections 1.2 and 1.3` の条番号列を除いてから判定する。条番号そのものを別の版の名乗りと数え、現在の提出対象にない引用を黙って許さない。切り出しは `clause_ref_lint.without_clause_numbers` と共用する。
 

@@ -24,7 +24,7 @@ Self-integrity: aggregated by _aggregate_check_numbers() via CHECK_SOURCE_FILES
        期待どおりに仕分けること。ネットワーク無しで走る。語族ごとに ACD の向きの文を 1 つは持つこと。
        **476e (2026-11-11)**: census の「誤命中」節の判定 (`ml` は Multics の組織名、など) が、表の列 (0 でない行)・
        判定の行の列挙・生成器の `READ_MISHITS` の 3 つで同じ本の集合を指すこと。生成器は集合が違えば止まるが、
-       それは取得し直した日にしか走らないので、CI で同期を見る。
+       それは取得し直した日にしか走らないので、CI で同期を見る。特許の S2・S3 も生成器の辞書と識別子を照合する。
        どの Check も気付かない。** 本数を名乗る数が、実測済みの版の値（`_SPDX476`）の
        どれかであることを強制する。新しい版を測ったら `_SPDX476` に足す（足すこと自体が
        「その版を実際に測った」という記録になる）。単一の登録済み版を名指した行では、別の版の値で代用しない。(BLOCKING)
@@ -558,14 +558,17 @@ def run(ctx):
     #   誤命中の判定の文は、生成器が固定の文で書く。生成器は命中の集合が READ_MISHITS と違えば止まるが、それは
     #   取得し直した日にしか走らない。ここでは census の表の列 (0 でない行)・判定の行の列挙・READ_MISHITS の
     #   3 つが同じ集合であることを CI で見る (art4 は表の列が無いので、判定の行と READ_MISHITS の 2 つ)
-    from _lib_census_constants import read_mishits, read_mishits_failures
+    from _lib_census_constants import patent_scope_errors, patent_scope_failures, read_mishits, read_mishits_failures
     _cs476e = ROOT / "LICENSES" / "ACD-1.0.gap-census.md"
     _gn476e = ROOT / ".github" / "scripts" / "generate_gap_census.py"
-    _bad476e, _read476e = read_mishits_failures(), {}
+    _bad476e, _read476e = read_mishits_failures() + patent_scope_failures(), {}
     try:
-        _read476e = read_mishits(_gn476e.read_text(encoding="utf-8"))
+        _src476e = _gn476e.read_text(encoding="utf-8")
+        _read476e = read_mishits(_src476e)
+        # B10: 本数を保って S1 と S3 を入れ替えると、比較する原文が変わる。分類自体の当否は人が読む。
+        _bad476e.extend(patent_scope_errors(_src476e, _rows476))
     except (OSError, SyntaxError, ValueError) as _e:
-        _bad476e.append(f"生成器の READ_MISHITS が読めない ({type(_e).__name__}: {_e})")
+        _bad476e.append(f"生成器の分類が読めない ({type(_e).__name__}: {_e})")
     _ct476e, _rows476e = _text476, _rows476
     _col476e = {"tdm": 6, "ml": 7, "train": 8, "model": 9, "param": 10}
     for _k in ("tdm", "ml", "train", "model", "param", "art4"):
@@ -588,9 +591,9 @@ def run(ctx):
             _bad476e.append(f"{_k}: " + " / ".join(f"{_n} {sorted(_v)}" for _n, _v in _sets.items()))
     check(
         not _bad476e,
-        f"Check 476e: census の誤命中の判定が、表の列と生成器の READ_MISHITS と同じ本を指す ({', '.join(f'{_k} {len(_v)}' for _k, _v in _read476e.items())})",
-        (f"Check 476e: census の誤命中の判定と表・生成器が食い違う: {_bad476e}。(a) / (c) の結論文は読んだ集合を固定の文で書くので、"
-         "集合が変わったら本文を読み直し、結論文・判定の文・READ_MISHITS を同じ commit で直せ"),
+        f"Check 476e: census の誤命中と特許範囲 S2・S3 が生成器と同じ本を指す ({', '.join(f'{_k} {len(_v)}' for _k, _v in _read476e.items())})",
+        (f"Check 476e: census の誤命中または特許範囲が生成器と食い違う: {_bad476e}。(a) / (c) の結論文は読んだ集合を固定の文で書くので、"
+         "集合が変わったら本文を読み直し、生成器の該当する分類・表・結論文を同じ commit で直せ"),
         blocking=True,
     )
 

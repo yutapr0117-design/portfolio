@@ -1,7 +1,6 @@
 ---
 file: LICENSES/SUBMISSION-MATERIALS.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
 last-updated: 2026-12-01
 canonical-ref: LICENSES/ACD-1.0.submission.md / LICENSES/ACD-1.0.review-rules.md / LICENSES/OSI-APPROVAL-PLAN.md
 ---

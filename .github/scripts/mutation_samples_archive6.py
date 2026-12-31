@@ -502,8 +502,8 @@ MUTATIONS_ARCHIVE6 = [
     {
     "name": 'Check 472i: 入口の表の言語の表示を Bilingual にする —— English / Japanese 以外の表示は黙って照合から外れていた',
     "file": ROOT / 'LICENSES' / 'REVIEWERS.md',
-    "find": '| Mixed; each answer has an English block |',
-    "replace": '| Bilingual; each answer has an English block |',
+    "find": '| Mixed; each answer has an English block, except',
+    "replace": '| Bilingual; each answer has an English block, except',
 },
     {
     "name": 'Check 498 (e): B4 の分類に 12 を足す —— 集計行の「構造的拒否候補 0」は分類の列から導出できるのに、読む層が無かった',

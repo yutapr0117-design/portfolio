@@ -26,6 +26,16 @@ if sys.version_info < (3, 10):
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def declared_target(submission: str) -> str:
+    """Require one complete marker on its own line, including for the submission gate."""
+    markers = re.findall(r"^<!--[ \t]*SUBMISSION-TARGET:[ \t]*(ACD-\d+\.\d+)[ \t]*-->\r?$",
+                         submission, re.MULTILINE)
+    # Count openings separately so a second, unfinished declaration cannot disappear.
+    if len(markers) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET:", submission)) != 1:
+        raise ValueError("SUBMISSION-TARGET must declare exactly one version on its own line")
+    return markers[0]
+
+
 def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     """Read the target, full-file pin and attachment declaration before any output."""
     licenses = root / "LICENSES"
@@ -33,10 +43,7 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     frozen = licenses / "FROZEN.md"
     inputs = {p: p.read_bytes() for p in (packet, frozen)}
     submission = inputs[packet].decode("utf-8")
-    markers = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", submission)
-    if len(markers) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET:", submission)) != 1:
-        raise ValueError("SUBMISSION-TARGET must declare exactly one version")
-    version = markers[0]
+    version = declared_target(submission)
     source = licenses / f"{version}.txt"
     raw = source.read_bytes()
     inputs[source] = raw
@@ -59,19 +66,37 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     if not body.strip():
         raise ValueError("the attachment below the header separator is empty")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
-    rows = [line.strip() for line in submission.splitlines()
-            if re.match(r"\|[ \t]*Canonical text[ \t]*\|", line.strip())]
-    if len(rows) != 1:
-        raise ValueError("Canonical text must have exactly one declaration row")
-    spans = re.findall(r"`([^`\n]+)`", rows[0])
-    number = r"(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)"
-    values = re.findall(rf"\(({number}) lines, ({number}) words, SHA-256 `([0-9a-f]{{64}})`\)", rows[0])
-    if not spans or spans[0] != rel or len(values) != 1:
-        raise ValueError("Canonical text must identify the target and one attachment measurement")
-    said = (int(values[0][0].replace(",", "")), int(values[0][1].replace(",", "")), values[0][2])
+    row = canonical_text_row(submission, rel)
+    said = declared_measurement(row)
     if said != measured:
         raise ValueError("attachment bytes differ from Canonical text's lines, words or SHA-256")
     return version, body, inputs
+
+
+def canonical_text_row(submission: str, rel: str) -> str:
+    """Count indented copies too. The first code span identifies the source."""
+    rows = [line for line in submission.splitlines()
+            if re.match(r"\|[ \t]*Canonical text[ \t]*\|", line.strip())]
+    if len(rows) != 1 or not rows[0].startswith("|"):
+        raise ValueError("Canonical text must have exactly one unindented declaration row")
+    spans = re.findall(r"`([^`\n]+)`", rows[0])
+    if not spans or spans[0] != rel:
+        raise ValueError("Canonical text must identify the target as its first code span")
+    return rows[0]
+
+
+def declared_measurement(row: str) -> tuple[int, int, str]:
+    """Exactly one count/hash tuple, with either plain or thousands-grouped counts."""
+    # Count candidate tuples before validating the numbers. A malformed first
+    # tuple must not vanish when an editor appends a corrected one beside it.
+    values = re.findall(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([^`]+)`\)", row)
+    if len(values) != 1:
+        raise ValueError("Canonical text must have exactly one attachment measurement")
+    lines, words, sha = values[0]
+    number = r"(?:0|[1-9][0-9]*|[1-9][0-9]{0,2}(?:,[0-9]{3})+)"
+    if not (re.fullmatch(number, lines) and re.fullmatch(number, words) and re.fullmatch(r"[0-9a-f]{64}", sha)):
+        raise ValueError("Canonical text has an invalid count or SHA-256")
+    return int(lines.replace(",", "")), int(words.replace(",", "")), sha
 
 
 def save(root: Path, directory: Path, version: str, body: bytes, inputs: dict[Path, bytes]) -> Path:

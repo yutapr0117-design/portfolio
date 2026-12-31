@@ -55,6 +55,28 @@ def inventory_selftest_errors():
                 path.write_text(changes[case], encoding="utf-8")
             if bool(reading_inventory_problems(base)) != (case != "valid"):
                 failures.append(f"inventory self-test: {case}")
+            if case == "valid":
+                # 読了時刻は会話を識別する鍵に含めない。診断の種類も照らす。
+                read_path = split_file_for("READ-THREADS", "2011", base)
+                row = "2011-01-01\tExample conversation"
+                early, late = row + "\t2011-01-02T10:00Z", row + "\t2011-01-02T10:20:05Z"
+                duplicate = "同じ会話が重複"
+                for name, rows, reason in (
+                    ("timed", [early], None),
+                    ("different start", [early, late.replace("2011-01-01", "2011-01-02")], None),
+                    ("tab in subject", [early, row + "\tupdate\t2011-01-02T10:00Z"], None),
+                    ("early then late", [early, late], duplicate),
+                    ("late then early", [late, early], duplicate),
+                    ("legacy and timed", [row, early], duplicate),
+                    ("empty subject", ["2011-01-01\t\t2011-01-02T10:00Z"], "日付と件名"),
+                    ("invalid clock", [early.replace("10:00", "25:00")], "読了時刻"),
+                    ("invalid date", [late.replace("01-02T", "02-29T")], "読了時刻"),
+                ):
+                    read_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+                    issues = reading_inventory_problems(base)
+                    ok = not issues if reason is None else len(issues) == 1 and reason in issues[0]
+                    if not ok:
+                        failures.append(f"inventory self-test: {name}: {issues}")
     return failures
 
 

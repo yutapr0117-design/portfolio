@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_legal_holes.py
 audience: ai, human, auditors
-last-updated: 2026-12-23
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY の枝) / LICENSES/ACD-1.6-DRAFT.txt (照らす草案)
 ---
 
@@ -18,9 +18,11 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 ## How (usage)
 
 - `python3 .github/scripts/_lib_legal_holes.py` —— いまの草案の台帳の数と外れ
-- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 16 対照（Check 489 の表・Check 504b の自己検査にも入る）
+- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 30 対照（Check 489 の表・Check 504b の自己検査にも入る）
 
 ## Constraints
+
+- 読みの回の表は全冊を通じて 1 回につき 1 行とする。同じ回が複数行あれば、確認日の空欄を除く前に「潰し尽くした」の判定を止める。開示の読みでも先頭行を選ばない。写しと照らして該当の回を 1 行に直す。別の回で日付や本文が同じでも、番号が違えば重複とはしない。
 
 - 案の欄の T<n> は照らさない（これから出す試作を先に名指してよい）。照らすのは閉じた行の状態の欄だけ。
 - 台帳が無い版では照らさない（OK で「置かれていない」と出す）。
@@ -55,3 +57,5 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 
 - 2026-12-23（機械層・本文の注）: REMAINING の境の行は、次の冊の file 名（`ACD-<版>-LEGAL-HOLES-REMAINING-<N>.md`）を同じ行に名指すものだけを読む。それまでの読みは頭の最初の「LH-<n> から後は」を拾ったので、頭の別の文（経緯の段など）に同じ句があれば、それを境に読んで偽の RED になった。同じ冊へ番号の違う境が 2 つ在れば、どちらを境にするかを黙って選ばずに止める。実の冊（1.6）の境は LH-141 → REMAINING-2 のままで、照らしの結果は 0 件で変わらない。mutation 2 本（行をまたぐ読み・2 つの境の最初を使う）は、どちらも 504b が misplaced_rows の doctest で拾う。
 - 2026-12-23（機械層・議題 154）: `ledger_notes`（続きの冊に置いた「前の冊の行への注」を読む: 注の在る LH の番号と、一覧の行と注の段落の食い違い・台帳に行の無い LH への注）と `note_mark`（LH の札に「注あり」を添える）を足した。Check 504 の ADVISORY は、食い違いを照らしの外れに数え、注の在る行の数と番号を頭に出す。doctest 7 例を self-test が回す。
+
+- 2026-12-30（議題 98・114）: 読みの回の「新しい HIGH の行」「新しい MEDIUM の行」は、0 件なら空欄か `—`、項目があれば `LH-121, LH-122` や `LH-121・122` の形で書く。たとえば `LH–121`（ダッシュ違い）や `確認中` は 0 件の根拠にならない。表の検査と提出前の判定が示す回・列を読みの記録に照らして直す。開示の読みでは新しい項目があってもよいが、列の一部だけを読んで通さない。「数えない行」の理由は自由記述のまま。

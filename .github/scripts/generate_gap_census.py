@@ -11,14 +11,16 @@
 （読まずに既定値 `明示` / `S1` に落ちるのを防ぐため、`patent` を含むのに未分類の本があれば止まる）。
 
 使い方:
-    python3 .github/scripts/generate_gap_census.py --fetch   # SPDX から取得してキャッシュへ（ネットワーク要）
+    python3 .github/scripts/generate_gap_census.py --fetch-recorded  # 表に記録した時点の入力を取得
+    python3 .github/scripts/generate_gap_census.py --fetch   # SPDX の現在の main から取得
     python3 .github/scripts/generate_gap_census.py           # キャッシュから census を生成
     python3 .github/scripts/generate_gap_census.py --check   # 生成結果が現在の census と一致するか（書き換えない）
     python3 .github/scripts/generate_gap_census.py --self-test  # 固定応答だけの取得テスト
 
 キャッシュ: 環境変数 `GAP_CENSUS_CACHE`（既定 `/tmp/gap-census-cache`）。
-取得元は SPDX `license-list-data` の main を取得開始時に commit SHA へ解決し、索引と全本文を
-その同じ commit から取る（`spdx.org` は一部の環境から 403 になるため GitHub 上の同一データを使う）。
+取得にはネットワークが必要。どちらも SPDX `license-list-data` の同じ commit から索引と全本文を取る。
+--fetch-recorded は既存の表の取得行だけを参照する。取得後は --check で表を照合する。
+Use --fetch-recorded then --check to reproduce the published census. Use --fetch for a fresh survey.
 **CI では外部取得を走らせない** —— `--self-test` は一時キャッシュと固定応答だけで検証する。
 """
 import argparse
@@ -39,7 +41,8 @@ parser = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter,
                                  allow_abbrev=False)
 modes = parser.add_mutually_exclusive_group()
-modes.add_argument("--fetch", action="store_true", help="SPDX の写しを取得する")
+modes.add_argument("--fetch", action="store_true", help="SPDX の現在の main から取得する")
+modes.add_argument("--fetch-recorded", action="store_true", help="表に記録した SPDX commit から取得する")
 modes.add_argument("--check", action="store_true", help="キャッシュから照合する（書き換えない）")
 modes.add_argument("--self-test", action="store_true", help="固定応答と一時キャッシュで取得処理を対照する")
 modes.add_argument("--self-test-reviewed", action="store_true", help="手読本文 hash の対照を回す")
@@ -58,13 +61,29 @@ def _get(url):
     return urllib.request.urlopen(req, timeout=60).read()
 
 
-def fetch():
+def recorded_commit():
+    """生成器の取得行を一意に読めないときは、通信前に止める。"""
+    rows = [line for line in OUTFILE.read_text(encoding="utf-8").splitlines()
+            if line.startswith("- **取得**:")]
+    if len(rows) != 1:
+        raise ValueError(f"expected one census source row, found {len(rows)}")
+    match = re.fullmatch(r"- \*\*取得\*\*: \S+（UTC）。SPDX `license-list-data` commit "
+                         r"`([0-9a-f]{40})` の `json/licenses.json`", rows[0])
+    if not match:
+        raise ValueError("no valid SPDX commit in the census source row")
+    return match[1]
+
+
+def fetch(*, recorded=False):
     """同じ上流 commit の索引・本文を取り、commit と sha256 と取得時刻を記録する。"""
     try:
-        resolved = json.loads(_get(HEAD_URL))
-        commit = resolved.get("sha") if isinstance(resolved, dict) else None
-        if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
-            raise ValueError("SPDX main の commit SHA を確定できない")
+        if recorded:
+            commit = recorded_commit()
+        else:
+            resolved = json.loads(_get(HEAD_URL))
+            commit = resolved.get("sha") if isinstance(resolved, dict) else None
+            if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit):
+                raise ValueError("SPDX main の commit SHA を確定できない")
         base = BASE + commit + "/"
         index_bytes = _get(base + "json/licenses.json")
         idx = json.loads(index_bytes)
@@ -111,7 +130,7 @@ def fetch():
         "sha256": sha,
     }
     (CACHE / "_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    print(f"fetched {len(sha)}/{len(ok)} (failed {len(failed)}) → {CACHE}")
+    print(f"fetched {len(sha)}/{len(ok)} (failed {len(failed)}) → {CACHE} (SPDX commit {commit})")
     return 1 if failed else 0
 
 
@@ -153,10 +172,13 @@ def fetch_selftest_errors():
     import tempfile
     from unittest.mock import patch
     cases = ("success", "branch-moved", "resolve-failed", "bad-sha", "index-failed", "index-shape",
-             "duplicate", "unsafe-id", "empty-index", "text-failed", "empty-text", "bad-utf8")
+             "duplicate", "unsafe-id", "empty-index", "text-failed", "empty-text", "bad-utf8",
+             "recorded-ok", "recorded-missing", "recorded-duplicate", "recorded-invalid",
+             "recorded-no-file", "recorded-unavailable")
     errors = []
     for case in cases:
-        commit = "a" * 40
+        recorded = case.startswith("recorded-")
+        commit = ("b" if recorded else "a") * 40
         idx = {"licenseListVersion": "fixture-old", "releaseDate": "2000-01-01",
                "licenses": [{"licenseId": "Example", "isOsiApproved": True}]}
         if case == "index-shape": idx["licenses"] = None
@@ -169,9 +191,9 @@ def fetch_selftest_errors():
             requests.append(url)
             if url == HEAD_URL:
                 if case == "resolve-failed": raise OSError("fixture unavailable")
-                return json.dumps({"sha": "main" if case == "bad-sha" else commit}).encode()
+                return json.dumps({"sha": "main" if case == "bad-sha" else "a" * 40}).encode()
             if url.endswith("json/licenses.json"):
-                if case == "index-failed": raise OSError("fixture index unavailable")
+                if case in ("index-failed", "recorded-unavailable"): raise OSError("fixture index unavailable")
                 return index_bytes
             if case == "text-failed": raise OSError("fixture source unavailable")
             if case == "empty-text": return b" \n"
@@ -180,30 +202,42 @@ def fetch_selftest_errors():
             return b"old upstream text\n"
         with tempfile.TemporaryDirectory(prefix="gap-fetch-test-") as d:
             cache = pathlib.Path(d) / "cache"
-            with patch.dict(fetch.__globals__, CACHE=cache, _get=get), \
+            census = pathlib.Path(d) / "census.md"
+            if recorded and case != "recorded-no-file":
+                row = f"- **取得**: 2000-01-01T00:00:00Z（UTC）。SPDX `license-list-data` commit `{commit}` の `json/licenses.json`\n"
+                if case == "recorded-duplicate": row *= 2
+                if case == "recorded-invalid": row = row.replace(commit, "main")
+                if case == "recorded-missing": row = f"unrelated commit `{commit}`\n"
+                census.write_text(row, encoding="utf-8")
+            with patch.dict(fetch.__globals__, CACHE=cache, OUTFILE=census, _get=get), \
                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                code = fetch()
-            good = case in ("success", "branch-moved")
+                code = fetch(recorded=recorded)
+            good = case in ("success", "branch-moved", "recorded-ok")
             valid = code == (0 if good else 1)
             if good:
                 metadata = json.loads((cache / "_meta.json").read_text())
                 valid = valid and metadata["source_commit"] == commit and metadata["licenseListVersion"] == "fixture-old"
                 valid = valid and metadata["source_index_sha256"] == hashlib.sha256(index_bytes).hexdigest()
                 valid = valid and (cache / "Example.txt").read_bytes() == b"old upstream text\n"
-                valid = valid and all(url.startswith(BASE + commit + "/") for url in requests[1:])
+                expected = [] if recorded else [HEAD_URL]
+                expected += [BASE + commit + "/" + name for name in ("json/licenses.json", "text/Example.txt")]
+                valid = valid and requests == expected
             elif case in ("text-failed", "empty-text", "bad-utf8"):
                 metadata = json.loads((cache / "_meta.json").read_text())
                 valid = valid and metadata["failed"] == ["Example"] and metadata["fetched"] == 0
             else:
                 valid = valid and not cache.exists()
+                if recorded:
+                    expected = [BASE + commit + "/json/licenses.json"] if case == "recorded-unavailable" else []
+                    valid = valid and requests == expected
             if not valid:
                 errors.append(f"{case}: rc={code}, requests={requests}")
-    return errors
+    return errors, len(cases)
 
 
 if args.self_test:
-    errors = fetch_selftest_errors()
-    print(f"self-test: {12 - len(errors)} passed" + (f"; {errors}" if errors else ""))
+    errors, total = fetch_selftest_errors()
+    print(f"self-test: {total - len(errors)} passed" + (f"; {errors}" if errors else ""))
     raise SystemExit(1 if errors else 0)
 
 
@@ -355,9 +389,9 @@ REVIEWED_TEXT_SHA256 = {
 }
 
 
-def reviewed_text_problems(cache, identifiers, expected):
+def reviewed_text_problems(sources, expected):
     """取得の整合性だけでなく、手読判定の対象だった本文との一致を確かめる。"""
-    actual_ids = set(identifiers)
+    actual_ids = set(sources)
     problems = []
     if actual_ids != set(expected):
         problems.append(f"判定した集合と異なる (追加={sorted(actual_ids - set(expected))}, 欠落={sorted(set(expected) - actual_ids)})")
@@ -366,11 +400,9 @@ def reviewed_text_problems(cache, identifiers, expected):
         if not isinstance(wanted, str) or not re.fullmatch(r"[0-9a-f]{64}", wanted):
             problems.append(f"{identifier}: 手読判定の本文hashが不正")
             continue
-        try:
-            actual = hashlib.sha256((cache / (identifier + '.txt')).read_bytes()).hexdigest()
-        except OSError:
-            problems.append(f"{identifier}: 判定対象の本文を読めない")
-            continue
+        # load_sources は改行を変えず UTF-8 で厳密に復号する。キャッシュの更新後も
+        # 集計・引用に渡す本文そのものを手読時の固定値と照合する。
+        actual = hashlib.sha256(sources[identifier].encode("utf-8")).hexdigest()
         if actual != wanted:
             problems.append(f"{identifier}: 取得本文が手読判定時の本文と異なる")
     return problems
@@ -381,33 +413,49 @@ def reviewed_text_problems(cache, identifiers, expected):
 def reviewed_text_selftest_errors():
     """取得metaを更新しても、手読本文の同一性が別の条件であることを対照する。"""
     import tempfile
+    from unittest.mock import patch
     errors = []
-    baseline = b'This is the reviewed source text.\n'
+    baseline = "Reviewed text ©\r\n".encode("utf-8")
+    changed = baseline + b"Changed meaning.\n"
     expected = {'Example': hashlib.sha256(baseline).hexdigest()}
-    cases = ('same', 'changed', 'added', 'removed', 'missing', 'bad-pin', 'same-again')
+    cases = ('same', 'changed', 'added', 'removed', 'missing', 'bad-pin', 'restored', 'replaced')
     for case in cases:
         with tempfile.TemporaryDirectory() as directory:
             cache = pathlib.Path(directory)
-            identifiers, wanted = ['Example'], dict(expected)
+            path = cache / 'Example.txt'
+            data = changed if case in ('changed', 'restored') else baseline
             if case != 'missing':
-                (cache / 'Example.txt').write_bytes(baseline if case != 'changed' else baseline + b'Changed meaning.\n')
-            if case == 'added': identifiers.append('New')
-            if case == 'removed': identifiers.clear()
-            if case == 'bad-pin': wanted['Example'] = 'invalid'
-            problems = reviewed_text_problems(cache, identifiers, wanted)
-            if bool(problems) != (case not in ('same', 'same-again')):
-                errors.append(f'{case}: {problems}')
-    return errors
+                path.write_bytes(data)
+            meta = dict(approved_nondeprecated=1, fetched=1, failed=[],
+                        sha256={'Example': hashlib.sha256(data).hexdigest()})
+            with patch.dict(load_sources.__globals__, CACHE=cache):
+                try:
+                    sources = load_sources(meta)
+                except ValueError as exc:
+                    if case != 'missing':
+                        errors.append(f'{case}: {exc}')
+                    continue
+                # 取得時の照合が済んだ直後に別の取得が同じパスを更新した場合。
+                if case == 'restored': path.write_bytes(baseline)
+                if case == 'replaced': path.write_bytes(changed)
+                if case == 'added': sources['New'] = 'New text'
+                if case == 'removed': sources.clear()
+                wanted = dict(expected)
+                if case == 'bad-pin': wanted['Example'] = 'invalid'
+                problems = reviewed_text_problems(sources, wanted)
+                if bool(problems) != (case not in ('same', 'replaced')):
+                    errors.append(f'{case}: {problems}')
+    return len(cases), errors
 
 
 if args.self_test_reviewed:
-    errors = reviewed_text_selftest_errors()
-    print(f'self-test: {7 - len(errors)} passed' + (f'; {errors}' if errors else ''))
+    total, errors = reviewed_text_selftest_errors()
+    print(f'self-test: {total - len(errors)} passed' + (f'; {errors}' if errors else ''))
     raise SystemExit(1 if errors else 0)
 
 
-if args.fetch:
-    raise SystemExit(fetch())
+if args.fetch or args.fetch_recorded:
+    raise SystemExit(fetch(recorded=args.fetch_recorded))
 
 OSI = str(CACHE) + "/"
 if not (CACHE / "_meta.json").exists():
@@ -423,7 +471,7 @@ except ValueError as exc:
 ids = sorted(sources, key=str.lower)
 
 
-_reviewed_problems = reviewed_text_problems(CACHE, ids, REVIEWED_TEXT_SHA256)
+_reviewed_problems = reviewed_text_problems(sources, REVIEWED_TEXT_SHA256)
 if _reviewed_problems:
     raise SystemExit("STOP: 過去の手読判定を別の本文へ引き継げない: " + "; ".join(_reviewed_problems)
                      + "。変更本文を再読し、分類・誤命中の説明・結論を見直してから固定値を更新する。"

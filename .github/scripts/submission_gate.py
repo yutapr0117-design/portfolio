@@ -12,7 +12,7 @@ gate_6c で見る。止まれば理由を出して非 0 で終わる。何も書
     <!-- POSTED-VERSION: ACD-1.4 2026-12-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/123456.html -->
 拒否された投稿 (届いていない) の道:
     <!-- POSTING-REJECTED: ACD-1.4 2026-12-01 LICENSES/rounds/<stub>.txt -->  と、その日より後の
-    <!-- STAGE-6B-DECISION: <日付> proceed … -->  (gate_6b の拒否の道と同じ形)
+    <!-- STAGE-6B-DECISION: <日付> proceed <理由> -->  (gate_6b の拒否の道と同じ形)
 
 使い方:
     python3 .github/scripts/submission_gate.py ACD-1.4
@@ -32,13 +32,44 @@ POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
 
 
+def posting_timeline_problems(frozen_text: str) -> list[str]:
+    """同じ版の投稿・拒否の証拠が混在したまま、古い投稿だけで 6b を通さない。
+
+    A rejected re-send after an older accepted marker is a real timeline fork: gate
+    used to prefer posts and silently ignored the rejection. A second marker of
+    either kind is likewise ambiguous, so keep the single current proof in FROZEN.md
+    and preserve older attempts in LICENSES/rounds/ instead.
+    """
+    problems: list[str] = []
+    versions = {v for v, _d, _u in POSTED.findall(frozen_text)} | {v for v, _d, _s in REJECTED.findall(frozen_text)}
+    for version in sorted(versions):
+        posted = [(d, u) for v, d, u in POSTED.findall(frozen_text) if v == version]
+        rejected = [(d, s) for v, d, s in REJECTED.findall(frozen_text) if v == version]
+        if len(posted) > 1:
+            problems.append(f"POSTED-VERSION {version}: 複数の投稿 marker があり、どの 30 日の起点か一意に読めない")
+        if len(rejected) > 1:
+            problems.append(f"POSTING-REJECTED {version}: 複数の拒否 marker があり、どの拒否の道か一意に読めない")
+        if posted and rejected:
+            problems.append(f"{version}: POSTED-VERSION と POSTING-REJECTED が混在し、古い投稿を新しい拒否より優先できない")
+    return problems
+
 def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
-    """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
+    """POSTED-VERSION marker の形と版ごとの一意性を検証する (Check 453b が毎回見る・確定の日まで待たない)。
+
+    同じ版の公開到達日が複数あると gate() は最新の日だけを採用して古い証拠を黙って
+    捨てるため、履歴の混在を「30 日経過」と誤って扱える。版ごとに marker を 1 件へ
+    限定し、どの公開記録を根拠にするかが一意になるようにする。
+    """
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
     records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
     if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
         bad.append("POSTED-VERSION: 閉じていないか入れ子になった marker がある")
+    parsed_versions = [match.group(1) for raw in records if (match := POSTED.fullmatch(raw))]
+    for ver in sorted(set(parsed_versions)):
+        count = parsed_versions.count(ver)
+        if count > 1:
+            bad.append(f"POSTED-VERSION {ver}: 同じ版の marker が {count} 件ある —— 公開到達の根拠を 1 件に絞る")
     for raw in records:
         marker = POSTED.fullmatch(raw)
         if not marker:
@@ -59,14 +90,39 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
         elif u.group(1) != posted_day.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
+    bad.extend(posting_timeline_problems(frozen_text))
     return bad
 
 
+def posted_marker_selftest_errors() -> list[str]:
+    """版ごとの marker 一意性を、単一・重複・別版の合成資料で対照する。"""
+    import tempfile
+    from unittest.mock import patch
+
+    errors = []
+    with tempfile.TemporaryDirectory(prefix="acd-posted-marker-") as directory:
+        root = Path(directory)
+        (root / "ACD-9.8.txt").write_text("fixture\n", encoding="utf-8")
+        (root / "ACD-9.9.txt").write_text("fixture\n", encoding="utf-8")
+        url98 = "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/000098.html"
+        url99 = "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/000099.html"
+        marker98 = f"<!-- POSTED-VERSION: ACD-9.8 2026-11-30 {url98} -->"
+        marker99 = f"<!-- POSTED-VERSION: ACD-9.9 2026-12-01 {url99} -->"
+        with patch(__name__ + ".L", root):
+            cases = (("single", marker99, False), ("duplicate", marker99 + "\n" + marker99, True),
+                     ("different versions", marker98 + "\n" + marker99, False))
+            for label, text, expect_duplicate in cases:
+                problems = posted_problems(text, datetime.date(2026, 12, 30))
+                actual_duplicate = any("同じ版の marker" in item for item in problems)
+                if actual_duplicate != expect_duplicate:
+                    errors.append(f"{label}: duplicate detection mismatch ({problems})")
+    return errors
+
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
-    """拒否と決定は実在する過去の日付で、決定は一意の proceed であること。
+    """拒否と決定は実在する過去の日付で、決定は理由を記した一意の proceed であること。
 
     >>> now = datetime.date(2026, 11, 30)
-    >>> decision = '<!-- STAGE-6B-DECISION: 2026-01-02 proceed -->'
+    >>> decision = '<!-- STAGE-6B-DECISION: 2026-01-02 proceed 代替の確認を完了 -->'
     >>> rejection_decision_problems('2026-01-01', decision, now)
     []
     >>> bool(rejection_decision_problems('2026-01-01', decision.replace('2026-01-02', '2027-01-02'), now))
@@ -93,9 +149,12 @@ def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date
         return ["STAGE-6B-DECISION に閉じていないか入れ子になった marker がある"]
     if len(records) != 1:
         return [f"STAGE-6B-DECISION の有効な決定を一意に読めない ({len(records)} 件)"]
-    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*?-->", records[0], re.S)
+    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)(?:\s(.*?))?-->", records[0], re.S)
     if not match:
         return ["STAGE-6B-DECISION の日付・判断の形が不正"]
+    # OSI-APPROVAL-PLAN §4 段 6b (3)。理由の妥当性は人が読む。
+    if match[2] == "proceed" and (match[3] or "").strip() in {"", "…", "<理由>"}:
+        return ["STAGE-6B-DECISION の proceed に理由が無いか記入例のまま"]
     try:
         decided = datetime.date.fromisoformat(match[1])
     except ValueError:
@@ -131,14 +190,24 @@ def attachment(version: str) -> tuple[int, int, str]:
 
 
 def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[str]]:
-    """Canonical text は一意の行で、その最初の code span が添付の source path を名指す。"""
+    """提出日には引数、Check 472p では先頭の宣言だけを信じず、添付生成と同じ版を照らす。"""
+    from prepare_submission_attachment import declared_target
+    try:
+        target = declared_target(submission)
+    except ValueError:
+        return "", ["添付: SUBMISSION-TARGET の宣言は独立した行に正しい形で 1 件必要"]
+    if target != version:
+        return "", [f"添付: 提出対象 SUBMISSION-TARGET は {target}、検査する版は {version}"]
     rows = [line for line in submission.splitlines() if re.match(r"^\|\s*Canonical text\s*\|", line)]
     if len(rows) != 1:
         return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
-    row = rows[0]
-    first = re.search(r"`([^`]+)`", row)
-    if not first or first.group(1) != f"LICENSES/{version}.txt":
-        return row, [f"添付: Canonical text の先頭の source が LICENSES/{version}.txt でない (別の版・後ろの URL やコマンドで代用しない)"]
+    # 提出用の表には従来どおり行頭の欄が必要。字下げした別の欄も重複に数える。
+    from prepare_submission_attachment import canonical_text_row, declared_measurement
+    try:
+        row = canonical_text_row(submission, f"LICENSES/{version}.txt")
+        declared_measurement(row)  # Check 472p も先頭の実測値だけで通さない。
+    except ValueError as exc:
+        return "", [f"添付: {exc}"]
     return row, []
 
 
@@ -155,10 +224,17 @@ def attachment_selftest_errors() -> list[str]:
         with patch.dict(globals(), L=licenses):
             lines, words, sha = attachment("ACD-1.4")
             values = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
+            marker = "<!-- SUBMISSION-TARGET: ACD-1.4 -->\n"
+            other = marker.replace("1.4", "1.6")
             row = f"| Canonical text | `LICENSES/ACD-1.4.txt` {values} |"
             cases = (
                 ("valid", row, False),
                 ("same target later", row + " `LICENSES/ACD-1.4.txt`", False),
+                ("two measurements", row.replace(values, values + " " + values.replace("1 lines", "2 lines")), True),
+                ("identical measurements", row.replace(values, values + " " + values), True),
+                ("corrected beside malformed", row.replace(values, values.replace("2 words", "2, words") + " " + values), True),
+                ("indented second row", row + "\n  " + row, True),
+                ("bad grouping", row.replace("2 words", "2, words"), True),
                 ("source suffix", row.replace(".txt`", ".txt.invalid`"), True),
                 ("other primary", row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
                 ("other primary with target aside", row.replace("ACD-1.4.txt", "ACD-1.0.txt") + " `LICENSES/ACD-1.4.txt`", True),
@@ -168,7 +244,19 @@ def attachment_selftest_errors() -> list[str]:
                 ("incorrect hash", row.replace(sha, "0" * 64), True),
                 ("incorrect count", row.replace(f"{words} words", f"{words + 1} words"), True),
             )
-            for name, text, bad in cases:
+            packets = [(name, marker + text, bad) for name, text, bad in cases]
+            # Keep the correct path and measurements in every case. Only the declaration varies.
+            packets.extend([
+                ("missing target", row, True),
+                ("different target", other + row, True),
+                ("duplicate target", marker * 2 + row, True),
+                ("conflicting target", marker + other + row, True),
+                ("malformed second target", marker + "<!-- SUBMISSION-TARGET: unknown -->\n" + row, True),
+                ("unfinished target", marker + row + "\n<!-- SUBMISSION-TARGET:", True),
+                ("inline example", "Example " + marker + row, True),
+                ("different label", marker + "<!-- SUBMISSION-TARGET-NOTE: old -->\n" + row, False),
+            ])
+            for name, text, bad in packets:
                 (licenses / "ACD-1.0.submission.md").write_text(text, encoding="utf-8")
                 with contextlib.redirect_stdout(io.StringIO()):
                     actual = attachment_problems("ACD-1.4")
@@ -191,10 +279,8 @@ def attachment_problems(version: str) -> list[str]:
     row, problems = canonical_attachment_row(sub, version)
     if problems:
         return problems
-    m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not m:
-        return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
-    said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
+    from prepare_submission_attachment import declared_measurement
+    said = declared_measurement(row)
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
 
@@ -309,11 +395,28 @@ def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
     return out
 
 
+def marker_timeline_selftest_errors() -> list[str]:
+    """同じ版の投稿・拒否 marker を一意に保つ合成対照。"""
+    posted = "<!-- POSTED-VERSION: ACD-9.9 2026-11-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-November/1.html -->"
+    rejected = "<!-- POSTING-REJECTED: ACD-9.9 2026-11-02 LICENSES/rounds/rejected.txt -->"
+    cases = ((posted, False), (posted + posted, True), (rejected + rejected, True), (posted + rejected, True))
+    return [f"marker timeline self-test: {text!r}" for text, expected in cases
+            if bool(posting_timeline_problems(text)) != expected]
+
 def decision_selftest_errors() -> list[str]:
     """判断の重複・wait・未来の日付で進めないことを確認する。"""
     today = datetime.date(2026, 11, 30)
-    marker = lambda day, action: f"<!-- STAGE-6B-DECISION: {day} {action} -->\n"
+
+    def marker(day: str, action: str, reason: str = " 合成の理由 ") -> str:
+        return f"<!-- STAGE-6B-DECISION: {day} {action}{reason}-->\n"
+
     cases = [(marker("2026-11-29", "proceed"), False),
+             (marker("2026-11-29", "proceed", ""), True),
+             (marker("2026-11-29", "proceed", "\n\t\u3000"), True),
+             (marker("2026-11-29", "proceed", " … "), True),
+             (marker("2026-11-29", "proceed", " <理由> "), True),
+             (marker("2026-11-29", "proceed-later"), True),
+             (marker("2026-11-29", "proceed", "\n  理由を\n  複数行で記録"), False),
              (marker("2026-11-29", "proceed") + marker("2026-11-30", "wait"), True),
              (marker("2026-11-29", "wait") + marker("2026-11-30", "proceed"), True),
              (marker("2026-11-30", "wait") + marker("2026-11-29", "proceed"), True),
@@ -386,7 +489,7 @@ def clock_selftest_errors() -> list[str]:
                             header += f"    {url}\n"
                         else:
                             marker = (f"<!-- POSTING-REJECTED: ACD-9.9 {day} {stub} -->\n"
-                                      f"<!-- STAGE-6B-DECISION: {decision} proceed -->\n")
+                                      f"<!-- STAGE-6B-DECISION: {decision} proceed 合成の理由 -->\n")
                             header += f"    Posting rejected by moderation on {day} {stub}\n"
                         (lic / "FROZEN.md").write_text(table + marker, encoding="utf-8")
                         draft.write_text(header + "\n" + freeze.RULE + "Synthetic body.\n", encoding="utf-8")
