@@ -45,8 +45,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        makes a person a Dedicator.
 
   1.4  "You" means every person or automated system, whether or not exercising a
-       permission given here. Each permission an automated system exercises
-       extends equally to its operator and anyone it acts for.
+       permission given here. For each act of an automated system, its operator
+       and anyone it acts for have the permissions given here for that act, even
+       if the system cannot hold rights.
 
   1.5  "Moral Rights" means the rights of authors or performers to be
        identified, to object to derogatory treatment and to control first
