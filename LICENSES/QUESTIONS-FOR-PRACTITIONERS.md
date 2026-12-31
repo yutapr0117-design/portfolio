@@ -114,7 +114,7 @@ automated system reading the Work can determine what this Dedication does not co
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
-the text name one, or is naming none the right choice because the formats change?
+the text name one, or is naming none the right choice because the formats change? Suppose a join puts covered text and an excluded annotation into the same row. Can the loader identify just the annotation after a field rename? If it can only drop the whole row, say which usable text is lost. A tool’s choice to drop the row does not determine what the Dedicator covered.
 
 ---
 
