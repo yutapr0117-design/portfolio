@@ -216,9 +216,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             Section 2.3 describes, in respect of that thing. Paragraph (b) does
             not prevent the Dedicator from assisting the owner of a claim of a
             patent that the Dedicator is entitled to enforce but does not own,
-            to assert or exercise it, as required by a contract the Dedicator
-            made before applying this Dedication, as that contract stood when
-            the Dedicator applied this Dedication;
+            to assert or exercise it, as required by a pre-existing contract the
+            Dedicator made, on its terms at application of this Dedication. This
+            exception never authorises the Dedicator to join as a claimant;
 
        (c)  any Moral Rights in the Work; or
 
