@@ -278,14 +278,15 @@ def main(argv: list[str]) -> int:
     from moved_clauses import working_draft
     draft = Path(opt("--draft") or working_draft())
     edits = json.loads(Path(opt("--edits")).read_text(encoding="utf-8"))
-    text, probs = apply_edits(draft.read_text(encoding="utf-8"), edits)
+    original = draft.read_text(encoding="utf-8")
+    text, probs = apply_edits(original, edits)
     for p in probs:
         print(f"STOP: {p}")
     if probs:
         return 2
     tmp = Path(tempfile.mkdtemp(prefix="measure-trial-"))
     before = tmp / "before-draft.txt"   # 名は大文字小文字で区別しない file system でも衝突しない形 (B.txt / b.txt の上書きを避ける)
-    before.write_text(draft.read_text(encoding="utf-8"), encoding="utf-8")
+    before.write_text(original, encoding="utf-8")
     after = Path(opt("--out") or tmp / "after-draft.txt")
     after.write_text(text, encoding="utf-8")
     print(f"# 置き換え {len(edits)} 件を {draft.name} に当てた → {after}")
