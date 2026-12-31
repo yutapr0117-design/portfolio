@@ -1,0 +1,32 @@
+Subject: [PATCH proposal] §7.4 複製の受領を伴わず許しを行使する人を受益者に含める
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-45 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +5 words (5254 total)
+
+判断理由　§1.4 は受領を問わないのに、受益者の条文は素材または成果物を受け取った人を名指す。保存も成果の受領もしない遠隔操作の実施者は約束を援用できるか不明確になる。
+
+対照例　ホストの機材を遠隔操作して対象特許を実施する人と、単にサービス料金表を閲覧した人を比較する。追加する類型には実際の許しの行使を要する。
+
+受け手への影響・留保　約束に依拠できる人が増える。サービスへのアクセス権や訴訟上の適格を保証せず、§5.5 の既存の除外は残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -432,10 +432,11 @@
+        suspended because of an insolvency, dissolution or similar proceeding, or
+        an act of an officer in one.
+ 
+-  7.4  Anyone receiving Covered Material or obtaining, directly or indirectly,
+-       anything made by an act described in Section 2.3 may rely on every
+-       covenant and undertaking in this Dedication as an intended beneficiary,
+-       to the fullest extent the law permits.
++  7.4  To the fullest extent the law permits, intended beneficiaries of every
++       covenant and undertaking here include anyone receiving Covered
++       Material, anyone directly or indirectly obtaining anything made by an
++       act described in Section 2.3, and anyone exercising a permission here
++       without receiving a copy.
+ 
+   7.5  The Dedicator covenants to transfer, exclusively license, or grant a
+        security interest in a Covered Right, a claim that Section 2.5(b)
