@@ -3,6 +3,7 @@
 
 Usage:
     python3 .github/scripts/prepare_submission_attachment.py --check
+    python3 .github/scripts/prepare_submission_attachment.py --compare-file /path/to/ACD-1.4.txt
     python3 .github/scripts/prepare_submission_attachment.py --out-dir /path/to/attachments
 
 The directory must already exist outside this repository. The output name comes
@@ -96,6 +97,8 @@ def main(argv: list[str], root: Path = ROOT) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--check", action="store_true", help="check the exact attachment without writing it")
+    action.add_argument("--compare-file", type=Path, metavar="FILE",
+                        help="compare the selected local attachment with the exact expected bytes, without writing")
     action.add_argument("--out-dir", type=Path, help="existing external directory for the attachment")
     action.add_argument("--self-test", action="store_true", help="exercise synthetic inputs only")
     args = parser.parse_args(argv)
@@ -103,6 +106,14 @@ def main(argv: list[str], root: Path = ROOT) -> int:
         return self_test()
     try:
         version, body, inputs = prepare(root)
+        if args.compare_file is not None:
+            candidate = args.compare_file
+            if not candidate.is_file():
+                raise ValueError("select an existing attachment file")
+            with candidate.open("rb") as selected:
+                if selected.read(len(body) + 1) != body:
+                    raise ValueError(f"selected attachment differs from the prepared body of {version}")
+            print(f"Selected attachment matches: {candidate}")
         output = save(root, args.out_dir, version, body, inputs) if args.out_dir else None
     except (OSError, ValueError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
@@ -126,6 +137,7 @@ def self_test() -> int:
              "duplicate-separator", "empty-body", "wrong-version", "wrong-lines", "wrong-words", "wrong-hash",
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
              "malformed-freeze-block", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
+    cases.extend(["compare", "compare-header", "compare-short", "compare-trailing", "compare-missing"])
     failed = []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="acd-attachment-test-") as tmp:
@@ -200,7 +212,16 @@ def self_test() -> int:
                 output.symlink_to(sentinel)
             before = {p: p.read_bytes() for p in licenses.iterdir()}
             try:
-                if case == "changed-input":
+                if case.startswith("compare"):
+                    sample = {"compare": body, "compare-header": raw, "compare-short": body[:-1],
+                              "compare-trailing": body + b"X"}.get(case)
+                    selected = case_dir / "selected.txt"
+                    if sample is not None:
+                        selected.write_bytes(sample)
+                    with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
+                        rc = main(["--compare-file", str(selected)], root)
+                    assert (selected.read_bytes() if selected.exists() else None) == sample
+                elif case == "changed-input":
                     version, prepared, inputs = prepare(root)
                     packet.write_bytes(packet.read_bytes() + b"Changed.\n")
                     before[packet] = packet.read_bytes()
@@ -214,11 +235,11 @@ def self_test() -> int:
                     args = ["--check"] if case == "check" else ["--out-dir", str(root if case == "internal-directory" else out)]
                     with redirect_stdout(StringIO()), redirect_stderr(StringIO()):
                         rc = main(args, root)
-                good = case in {"normal", "crlf", "no-final-newline", "check"}
+                good = case in {"normal", "crlf", "no-final-newline", "check", "compare"}
                 assert rc == (0 if good else 2)
                 assert before == {p: p.read_bytes() for p in licenses.iterdir()}
                 assert sentinel.read_bytes() == b"keep"
-                if good and case != "check":
+                if good and case not in {"check", "compare"}:
                     assert output.read_bytes() == body
                 elif case in {"existing-file", "existing-symlink"}:
                     assert output.read_bytes() == b"keep"
