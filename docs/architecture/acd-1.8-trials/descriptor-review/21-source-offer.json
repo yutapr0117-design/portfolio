@@ -1,0 +1,26 @@
+{
+  "field": "requirements.sourceDisclosure",
+  "review": "OSD 2",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "10.2"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "trial_clauses": [
+    "2.2",
+    "4.2",
+    "8.1"
+  ],
+  "example": "A project edits grammar files, generates a parser and publishes only generated C and a binary. Both compile, but contributors make every change in the missing grammar.",
+  "proposed_note": "Separate permission to distribute source, the lack of an ACD disclosure condition and evidence of actual availability. For this release request the grammar or a verified route to the preferred modification form before recording a positive OSD 2 finding.",
+  "reject_if": "Reject both a source-available badge based on a successful build alone and a claim that ACD automatically requires publication of the missing grammar.",
+  "evidence_sha256": {
+    "cf5664b5": "9419082944ac447fed5067067870b392ff53defb2399e520913cce4f210500a5",
+    "PR 22414 at 5684b8d5": "11dd5206728b3947d27fbd4162eb44b28d548afb59568d8cd1f750972c9083d0"
+  }
+}
