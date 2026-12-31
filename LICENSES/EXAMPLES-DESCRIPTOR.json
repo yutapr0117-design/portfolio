@@ -42,9 +42,9 @@
       "observedValue": true,
       "descriptorClause": "8.4",
       "relatedClause": "8.5",
-      "scenario": "The Work is one input among many in a training corpus.",
-      "supportedReading": "The Dedicator grants the patent permission within the scope §8.4 specifies.",
-      "unsupportedInference": "Every patent claim practised by the trained model is covered merely because the Work was processed."
+      "scenario": "A single sentence of the Work teaches the step that infringes a patent claim in a trained model. Another input accounts for almost all tokens but teaches no part of that step.",
+      "supportedReading": "For a claim the Dedicator owns or controls and an act described in section 8.4, a feature taught by the Work satisfies the stated causal test. No minimum token share applies. Processing an unrelated input in bulk does not by itself meet that test for its dedicator.",
+      "unsupportedInference": "Only the largest contributor to the training corpus can supply a relevant patent licence, or every input licenses every feature."
     },
     {
       "version": "ACD-1.4",
