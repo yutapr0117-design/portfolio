@@ -262,9 +262,9 @@
       "observedValue": true,
       "descriptorClause": "4.2",
       "relatedClause": "16.6",
-      "scenario": "A maintainer edits both the application and the wording of its licence before publishing a fork.",
-      "supportedReading": "Section 4.2 permits modification of the Work.",
-      "unsupportedInference": "The same flag authorises redistribution of altered licence wording under the original identifier."
+      "scenario": "A fork edits the application and also changes one operative sentence of the licence document. Its packager keeps the original licence identifier on the edited document.",
+      "supportedReading": "Flag distribution of the edited document under that identifier for separate review under section 16.4. Under sections 10.5 and 16.6 that document rule is no condition on modifying the application under section 4.2.",
+      "unsupportedInference": "A document naming defect automatically cancels the Work’s modification permission, or the modification flag approves the altered licence identifier."
     },
     {
       "version": "ACD-1.4",
