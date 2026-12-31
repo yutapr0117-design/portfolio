@@ -132,10 +132,12 @@ the Work. ACD-1.4 has no such express promise ([E113](ACD-1.0.errata-2.md#L70)).
 *"the making, distribution, and use of any model, parameter set, weight, embedding, output, or other
 data that results from that processing"* (ACD-1.0 to 1.3 end the list at *"or output"*; quotation corrected 2026-11-27 —
 it had carried the wording of a pre-freeze draft of 1.4). That defines acts so that §6.1 can permit them; it does not say outputs are
-derivative works. §6.4 of ACD-1.4, in a sentence that opens *"To the fullest extent the law permits"*: *"You owe nothing under this Dedication in respect of any of them"*, and
-*"Whether a right subsists in any such thing is not decided here and does not need to be."* A
-licence that deems outputs derivative and puts its terms on them (TRPL, `license-discuss`
-2025-12) runs the other way.
+derivative works. [§6.4](ACD-1.4.txt#L357-L364) demands no publication, licence or credit
+for the output. Its bar on claims names the Dedication and the Dedicator's Covered Rights.
+Patents are outside that definition (§1.5). If an output implements a patented feature, test
+§§8.4–8.5 separately, even when no protected expression survives. The output's own
+copyright status is left open. TRPL (`license-discuss`, 2025-12) would instead treat
+outputs as derivatives subject to its terms.
 
 **Why not an approved licence plus an additional permission?** Shuji Sado asked a submitter in
 2026 for *"a brief explanation of why existing OSI-approved licenses plus additional
