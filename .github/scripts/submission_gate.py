@@ -233,6 +233,19 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
     return []
 
 
+def latest_rejections(records: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """最新日の記録をパスの辞書順で一つに絞らない。
+
+    >>> rows = [("2026-12-01", "old"), ("2026-12-02", "b"), ("2026-12-02", "a")]
+    >>> latest_rejections(rows + rows)
+    [('2026-12-02', 'a'), ('2026-12-02', 'b')]
+    >>> latest_rejections(rows[::-1]) == latest_rejections(rows)
+    True
+    """
+    latest = max(day for day, _ in records)
+    return sorted({(day, stub) for day, stub in records if day == latest})
+
+
 def gate(version: str, today: datetime.date | None = None) -> list[str]:
     # Check 453c の投稿日検査と同じ UTC。JST の日境界で待期や未来の決定を先に通さない。
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
@@ -253,8 +266,8 @@ def gate(version: str, today: datetime.date | None = None) -> list[str]:
         if left > 0:
             out.append(f"段 6b: {version} が license-discuss に届いた {day} から 30 日の窓が、あと {left} 日残っている")
     elif rejs:
-        day, stub = max(rejs)
-        out += [f"段 6b (拒否の道): {x}" for x in rejection_problems(day, stub, frozen, today, ROOT)]
+        for day, stub in latest_rejections(rejs):
+            out += [f"段 6b (拒否の道): {x} ({stub})" for x in rejection_problems(day, stub, frozen, today, ROOT)]
     else:
         out.append(f"段 6b: {version} を license-discuss に出した記録 (FROZEN.md の POSTED-VERSION marker) が無い —— 30 日の窓が"
                    "始まっていない。投稿はオーナーが自分の言葉で書く (B14)。届いたら公開アーカイブの URL と日付を marker に書く")
