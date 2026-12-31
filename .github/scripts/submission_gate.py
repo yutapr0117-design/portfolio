@@ -212,9 +212,12 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
     ...     variants = [table, table + table, table + '<!-- FREEZE-DATA: unfinished',
     ...                 table.replace(row, row + row), 'LICENSES/ACD-1.4.txt is frozen']
     ...     print([not frozen_text_problems('ACD-1.4', value, lic) for value in variants])
+    ...     damaged = table.replace(row, row + 'bad  LICENSES/ACD-1.4.txt\n')
+    ...     print(bool(frozen_text_problems('ACD-1.4', damaged, lic)))
     ...     _ = path.write_text('changed text\n', encoding='utf-8')
     ...     print(not frozen_text_problems('ACD-1.4', table, lic))
     [True, False, False, False, False]
+    True
     False
     """
     path = (licenses if licenses is not None else L) / f"{version}.txt"
@@ -222,6 +225,12 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
     if len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", frozen)) != 1:
         return ["FREEZE-DATA の表が一意の完了したブロックでない"]
     row = rf"^([0-9a-f]{{64}})  LICENSES/{re.escape(path.name)}$"
+    # Count paths independently of digest syntax. A damaged duplicate must
+    # not disappear merely because the strict row parser skipped it.
+    target = f"LICENSES/{path.name}"
+    entries = [line for line in tables[0].splitlines() if target in line.split()]
+    if len(entries) > 1:
+        return [f"FREEZE-DATA に {target} の行が {len(entries)} 件ある（書式不正の行を含む）"]
     hashes = re.findall(row, tables[0], re.MULTILINE)
     # 案は別の AI の PR 4518 (ChatGPT・2026-11-30): 旧版は FROZEN.md のどこかに path の文字列が在れば通し (説明文にだけ path が在る形)、
     #   区切り線より上の bytes の違いも見なかった。CI では Check 453 が同じ表を照らすが、この道具は提出の日に手で回すので、ここでも照らす
