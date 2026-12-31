@@ -469,8 +469,8 @@ grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
 # The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
 awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
-# Verify that the text you are reading is the text that is pinned      → 19× OK
-grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
+# Require 19 distinct paths including the target before checking their recorded digests.
+awk '/^[0-9a-f]+  / && length($1)==64 {p=substr($0,67); if (seen[p]++) bad=1; n++} END {exit (bad || n!=19 || !seen["LICENSES/ACD-1.4.txt"])}' LICENSES/FROZEN.md && grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
 ```
 
 The last command checks the local files against the expected digests in `LICENSES/FROZEN.md`.
