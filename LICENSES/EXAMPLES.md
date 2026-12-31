@@ -539,6 +539,8 @@ Compare the public-discussion and candidate texts: [1.0 §9.2](ACD-1.0.txt#L369)
 
 A distributor invokes a separate agreement and says ACD permissions have ended. The public-discussion text opens with an unqualified statement about termination. The candidate adds an instrument-specific limit in its first sentence and confines its description of termination provisions to the Work. Ask which instrument and which permission the distributor means before assessing the demand.
 
+A release also contains a separately licensed program. For that program [GPL 3.0 §8](https://opensource.org/license/gpl-3-0) distinguishes, among other routes to permanent reinstatement, a 60-day period without timely notice after cessation and a cure before 30 days after a qualifying first notice from that holder. Keep both dates with that program. For the ACD component, omission of an attribution request does not trigger a cure period under §§10.2–10.4.
+
 Compare the public-discussion and candidate texts: [1.0 §10.4](ACD-1.0.txt#L405) · [1.4 §10.4](ACD-1.4.txt#L487).
 
 ### A claim invoking the Dedicator’s own likeness
