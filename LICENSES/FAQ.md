@@ -483,9 +483,7 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 > controls**, and Section 8.5 says that Sections 8.1 to 8.4 reach only such claims. Section 8.5
 > defines control: a claim is controlled *"if, and only if, at the time in question, the
 > Dedicator has the right to grant these licences under it without breaching an obligation to,
-> or incurring a payment to, another person"*. A claim the Dedicator **owns** is granted without
-> that test, so a claim already licensed exclusively, or committed to a standards body, is
-> still granted as far as the Dedicator can grant it (errata E91, examined and left as it is).
+> or incurring a payment to, another person"*. Ownership satisfies the ownership limb without that control test. It still takes a covered act and the causal connection in §8.1 or §8.4. For example, a declared claim triggered solely by an optional extension that the user wrote independently and added to the Work does not pass §8.1 merely because it appears in a standards declaration. For a claim that does pass, the effect of an earlier commitment on the power to grant remains open (E91).
 >
 > This states the structure rather than the conclusion, because how a prior commitment interacts
 > with a later unconditional grant is exactly the kind of question no lawyer has looked at
