@@ -365,9 +365,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
        material against extracting or re-utilising what is the Work. The
        Dedicator waives any power under a law on circumvention to forbid the
-       circumvention of a measure it applies to that material, to the extent the
-       circumvention is done in order to exercise, as to what is the Work, a
-       permission this Dedication gives.
+       circumvention of a measure applied to that material by or on behalf of
+       the Dedicator, to the extent the circumvention is done in order to
+       exercise, as to what is the Work, a permission this Dedication gives.
 
 6. LIMITS
 
