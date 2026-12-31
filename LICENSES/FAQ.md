@@ -361,8 +361,7 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > mirroring, and forking are all ordinary uses. If You are also a Dedicator of material in that
 > distribution, Section 4.5's last sentence does not permit You to impose on that material
 > anything Section 5 forbids. Section 10.1 likewise excepts Your capacity as a Dedicator.
-> Keeping the original notice in place is not, by itself, a statement that You dedicate Your own
-> changes or additions. If You want them dedicated, put Your own notice on them; if You do not, mark them.
+> For a private fork, separate the upstream notice from evidence that You applied ACD to additions (§16.2). If You later submit that same patch for inclusion to a qualifying repository, check §§1.9 and 2.6 again. Even without adding Your own notice, a qualifying Contribution carries a default at submission. State any contrary intention then. A decision made when the patch is merged may be too late.
 
 **ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めず、
 **受領者と本 Dedication の関係を切らない**。fork を閉じた条件で配っても、元の Work に
