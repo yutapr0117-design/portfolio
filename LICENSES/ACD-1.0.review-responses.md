@@ -489,8 +489,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > alone, and Sections 13 and 14 protect the contributor for it as they protect the first
 > author. So it is not open to the objection Carlo Piana made in December 2025 to another text,
 > that its wording [*"creates two different sets of copyright holders"*](rounds/2025-12-license-review-qmdeve-piana-authors-contributors-observed.txt#L22).
-> Three differences may still be raised. Sections 13 and 14 do not protect someone
-> who only passes the Work on. Only the Steward may publish a new version under the name
+> Three differences may still be raised. Section 13 speaks about the Work and the Dedicator.
+> Section 14 limits the Dedicator’s liability. A distributor acting only as a conduit is not named
+> as a protected party in §14. A distributor who dedicates a patch may hold that role for the patch
+> without acquiring it for the entire upstream codebase (§§1.4, 2.6). Only the Steward may publish a new version under the name
 > (Section 16.4). And a project may ask its contributors for more in a separate agreement,
 > because Section 2.6 leaves that to the project. The first two are examined in
 > [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-i.
