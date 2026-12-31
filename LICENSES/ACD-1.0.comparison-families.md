@@ -37,9 +37,13 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
 >   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
 >   patent infringement claim alleging that a Contributor Version infringes — other than a
->   declaratory judgment action, counter-claim or cross-claim — loses the section 2.1 grants
->   of every contributor ([text](https://www.mozilla.org/en-US/MPL/2.0/)). Section 8.2 explains that the absence of retaliation
->   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+>   declaratory judgment action, counter-claim or cross-claim — loses
+>   the MPL §2.1 grants from all contributors for the Covered Software.
+>   [MPL §5.3](https://opensource.org/license/mpl-2.0) preserves qualifying
+>   end-user agreements validly granted before termination by that party
+>   or its distributors. It excludes distributors and resellers from
+>   this protection. ACD-1.4 uses direct recipient rights (§4.6) and
+>   has no corresponding patent-litigation trigger (§§8.2, 10.4).
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
 >   is a genuinely good idea and Section 16.4 borrows the spirit — translations may circulate
