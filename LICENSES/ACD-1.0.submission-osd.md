@@ -578,7 +578,7 @@ to distinguish from the definition that was declined.**
 
 **Why we have not narrowed §1.3, stated as a cost rather than a defence.** The gap this instrument
 claims is about material that is trained on and produced by machines: datasets (§1.3 names data and metadata) are in that enumeration, and model weights and
-outputs are reached through §1.7, §6.4 and §8.4. *(2026-11-29: matched to the ACD-1.4 text.)* The words *"audiovisual material"* are an example in §1.3's non-exhaustive list: the definition
+outputs can play either of two roles. A weight file may itself be the Work if the Dedicator identifies it (§§1.3, 16.2). A weight file produced by training on a different Work may instead be a result (§§1.7, 6.4). The latter route alone places no ACD notice on the weights. For §8.4 also trace the infringing feature to the training Work. *(2026-11-29: matched to the ACD-1.4 text.)* The words *"audiovisual material"* are an example in §1.3's non-exhaustive list: the definition
 first reaches material in any medium and form. Removing that example alone would not exclude such
 material or establish software-specific scope. An actual narrowing would require changing the
 operative definition and checking its effect on the intended uses. **The current definition stays
