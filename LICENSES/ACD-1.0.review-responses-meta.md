@@ -152,7 +152,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > The cost that remains is future versions under this name. Section 16.5 lets the
 > Steward assign the role. No successor is named, and if the role is never
-> assigned the text does not say who may publish the next ACD version. Anyone may
+> assigned, [§16.5](ACD-1.4.txt#L691-L694) still points to the first publisher. If that holder can no longer act, the text supplies no substitute appointment mechanism. Anyone may
 > still write a successor and distribute it, because Section 16.4 restricts
 > neither making a modified text nor distributing one under a different name and
 > identifier. That successor would need its own review, and works already
