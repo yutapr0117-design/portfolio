@@ -185,7 +185,7 @@ narrow band where those assumptions fail together.
 
    Two questions to choose by:
    - Do you want the text this repository's own files are under (ACD-1.6), or the text closest to what OSI will review (ACD-1.4 today, a later version on the day of submission)?
-   - Do you need the version OSI approves? If so, wait for the version that is submitted.
+   - Does your project require an OSI-approved licence? Check the approval record for the exact name and version you plan to use. A submission, an open discussion or a recommendation alone cannot establish that approval. If no matching decision is available, leave the requirement unmet and consider the approved alternatives above.
 
    Record the version in your notice. Section numbers in this guide are ACD-1.4's; [`CLAUSE-MAP-1.4-1.5.tsv`](CLAUSE-MAP-1.4-1.5.tsv) maps them to ACD-1.5, and
    [`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv) from there to ACD-1.6, which keeps ACD-1.5's numbers and adds three clauses (1.13, 7.5, 7.6); the notes in both tables are in Japanese. The header above
