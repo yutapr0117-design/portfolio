@@ -1,0 +1,28 @@
+{
+  "field": "reservationsAndLimits.textRedistribution",
+  "review": "New licence criterion 8 / OSD 4",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "16.4",
+      "note": "The text of this Dedication may be copied and distributed verbatim by anyone. Making a modified text is not restricted; what is restricted is distributing one under any name that contains \"Autonomous Commons Dedication\", regardless of case, or under any identifier that contains \"ACD-\", regardless of case, followed by a digit, except by the Steward (section 16.5). That exception reaches only a new version under a version number and identifier that no earlier text the Steward or a former Steward has published, other than a draft identified as such, has borne. A modified text may be distributed under a different name. A translation identified as one that states that the English text prevails, and a re-encoding with the words unchanged that is identified as one, are not modified texts for this purpose; differences of line breaking, indentation, or markup are not modifications. This restriction concerns the text of this Dedication as a document; it is not a condition upon any use of the Work (sections 10.5 and 16.6)."
+    },
+    "1.6": {
+      "value": true,
+      "clause": "10.5",
+      "note": "Anyone may copy and distribute the text of this Dedication verbatim. A modified text may not be distributed under a name that contains \"Autonomous Commons Dedication\" or an identifier that contains \"ACD-\" followed by a digit, in either case regardless of case. Making a modified text is not restricted, and one may be distributed under any other name and identifier. Differences of line breaking, indentation, or markup are not modifications. Not modified texts: a translation that is identified as one and states that the English text prevails; a re-encoding that is identified as one and leaves the words unchanged; and a new version that the Steward publishes under a version number and identifier that no earlier text published by the Steward or a former Steward, other than a draft identified as such, has borne. This restriction concerns the text of this Dedication as a document; it is not a term of the Work (section 10.7)."
+    }
+  },
+  "trial_clauses": [
+    "10.5",
+    "10.7",
+    "1.2"
+  ],
+  "example": "A third party changes an operative word and publishes under a new display name with identifier Lab-Autonomous-Commons-Dedication-X. Compare an unchanged text with indentation only.",
+  "proposed_note": "For a modified instrument check the long hyphenated identifier as well as the legacy short pattern and protected name, ignoring case. Distinguish formatting from textual changes. PR 22414 also treats identified unchanged-word excerpts separately. None of these checks applies to naming a software fork.",
+  "reject_if": "Reject a checker accepting the modified document solely because its identifier lacks the short pattern, or applying that document rule to a renamed program.",
+  "evidence_sha256": {
+    "cf5664b5": "e8ed2d91398f49cef6ed8078d12b3b1e83f21f2408b5b8fef0869b564a36b779",
+    "PR 22414 at 5684b8d5": "7ae9bcf6d90c5db5880b6bcb4ea3d4293cdf7076f087d394d47d23f7ec494337"
+  }
+}
