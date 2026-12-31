@@ -112,6 +112,9 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   (§5.2, final paragraph); we read a service's output as such material. The terms on the use of such a service stay yours (§5.2, final paragraph), and §5.2(b) excepts a payment
   You agreed to make for providing a copy or for a service that is not permission to use the work. *(2026-11-29: matched to the ACD-1.4 text.)* 1.0 to 1.3 have no such carve-out: their §5.2(b) bars any
   obligation in respect of the work imposed by terms of service, without exception for a service.
+
+  A practical test under ACD-1.4 [§5.2(b)](ACD-1.4.txt#L286-L293) is to cancel renewal and keep the delivered copy offline. Does the customer lose future deliveries only, or does the contract also forbid running the saved copy? A charge agreed for delivery fits the payment exception. Calling a charge for permission to keep using that copy a ‘renewal’ does not bring it within that exception. Check the contract independently of what the software actually disables.
+
 - **Check your site's terms of service before you apply it.** In every version you promise (§5.2(b) in ACD-1.0 to 1.4; Section 5.1 in ACD-1.5 and ACD-1.6, subject to their Sections 5.4 to 5.6) not to
   impose, by contract or terms of service, any obligation in respect of the work that the Dedication does
   not impose itself. ACD-1.4 excepts your trademarks or name and a payment; 1.0 to 1.3 except nothing; ACD-1.5 (Section 5.4(a)) excepts rights in a trademark or a name only where they are not rights of privacy, publicity, or personality, so for most individuals, whose rights in their own name are of that kind, a clause resting on that name breaks the promise under ACD-1.5. Under
