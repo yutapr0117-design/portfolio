@@ -145,6 +145,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
+  **A disconnected device.** The same indexing tool receives identical covered code from a web server and from an offline archive. [Section 1.10](ACD-1.4.txt#L130-L136) classifies signals a rightsholder may use. It specifies no lookup protocol. The general grant [covers future means](ACD-1.4.txt#L226-L232), and [§2.3](ACD-1.4.txt#L149-L152) requires no request to acquire permission. This does not resolve competing rights of another party in an archived file under [§2.7](ACD-1.4.txt#L184-L188).
 
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
