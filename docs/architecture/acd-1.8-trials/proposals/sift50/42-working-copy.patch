@@ -1,0 +1,36 @@
+Subject: [PATCH proposal] §5.6 取り出しに必要な中間コピーを不行使の対象として限定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-42 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +10 words (5259 total)
+
+判断理由　アーカイブ内の原作だけを取り出すにも展開時に別素材が一時的に複製される場合がある。最終的に選んだファイルだけを見る解釈では、取り出す約束が実行段階で役に立たない。
+
+対照例　逐次展開が必要な書庫で一時領域に解凍して原作だけを残す場合と、別素材も恒久的に保存して再配布する場合を分ける。後者はこの追加語で保護しない。
+
+受け手への影響・留保　献呈者が別素材について主張できる権利を一部狭める。第三者の権利は残り、合理的必要性には個別判断が要る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -362,12 +362,13 @@
+        restrict what may be done with that copy. Section 2 grants, surrenders,
+        or covenants nothing as to a right in such material other than a right in
+        the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(b)
+-       or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
+-       material against extracting or re-utilising what is the Work. The
+-       Dedicator waives any power under a law on circumvention to forbid the
+-       circumvention of a measure it applies to that material, to the extent the
+-       circumvention is done in order to exercise, as to what is the Work, a
+-       permission this Dedication gives.
++       or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
++       material against extracting or re-utilising what is the Work, including
++       temporary copying of the material reasonably necessary for extraction.
++       The Dedicator waives any power under a law on circumvention to forbid
++       the circumvention of a measure it applies to that material, to the
++       extent the circumvention is done in order to exercise, as to what is
++       the Work, a permission this Dedication gives.
+ 
+ 6. LIMITS
+ 
