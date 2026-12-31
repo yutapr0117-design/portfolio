@@ -105,7 +105,7 @@ see the Dedication at all? For one tool and version, report the signal it parsed
 it is written for (§6.5: *"a permission that an automated system cannot determine is, for the
 purposes of a work meant to be learned from, no permission at all"*).
 
-Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
+Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? Now take a redirect. The catalogue response carries an opt-out, the storage host’s final response carries none, and the file contains the Dedication. Which response, if either, stops retrieval? Record the last response the loader actually saw. If it stopped at the catalogue, mark the file notice as unobserved. What evidence links each signal to a rightsholder under [§§6.2–6.3](ACD-1.4.txt#L338-L355)?
 
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
