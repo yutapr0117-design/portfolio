@@ -389,6 +389,8 @@ An audit reclassifies a module previously marked machine-generated as human-writ
 
 A buyer asks whether moving a component from ACD-1.0 to ACD-1.4 supplies its requested warranty that the supplier owns the necessary rights and that use is free of third-party infringement. Compare the frozen texts: §13.2 has identical wording on both points. The buyer must identify a separate assurance if it needs one. A licence-version update in the bill of materials supplies no evidence that the supplier made that assurance.
 
+A reseller offers paid support. Compare its own signature with a promise signed for every upstream author. [MPL 2.0 §3.5](https://opensource.org/license/mpl-2-0) expressly confines additional obligations of that kind to the offering party’s own behalf. ACD §4.5 permits choices about distribution terms, while §4.6 confines them to what the reseller gives. Nothing in §13 appoints it to speak for the Dedicator. Check for separate authority before naming another warrantor.
+
 [ACD-1.0 §13.2](ACD-1.0.txt#L488) · [ACD-1.4 §13.2](ACD-1.4.txt#L574).
 
 ### Testing two permissions for a restoration
