@@ -1,0 +1,31 @@
+Subject: [PATCH proposal] §1.10 転送速度の上限だけを定める信号を権利留保から外す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-20 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +2 words (5251 total)
+
+判断理由　技術信号を広く例示する定義と、取得速度だけに関する条項を区別する §5.5(b) が併存する。サーバー負荷の調整が、取得済み作品の利用を禁じる意思と推定されると機械処理の判断が不安定になる。
+
+対照例　一秒あたりのバイト数だけを決める応答と、同じ数値に学習拒否の意思表示を加えた応答を比較する。後者の拒否部分は独立に §3.1 で扱う。
+
+受け手への影響・留保　ゼロに近い速度を使った実質的な利用禁止が solely に当たるかは残る。§5.1 に反する条件を当然に許す変更はしない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -90,10 +90,10 @@
+ 
+   1.10 "Reservation" means any measure (including acts, notices, metadata,
+        protocol elements, signals and contractual terms) whereby a rightsholder
+-       purports to withhold, or opt out of, permission for text and data mining
+-       or for the development of a machine learning model. Reservations include
+-       those under Article 4(3) of Directive (EU) 2019/790 or laws of similar
+-       effect.
++       purports to withhold, or opt out of, permission for text and data
++       mining or machine learning model development, including under Article
++       4(3) of Directive (EU) 2019/790 or similar laws. A limit solely on
++       transfer speed is not a Reservation.
+ 
+   1.11 "Contribution" means any material intentionally submitted, by or on
+        behalf of a person, for inclusion in the Work of a Dedicator or in
