@@ -95,6 +95,45 @@ def requirement_row_failures():
             if duplicate_requirement_rows(rows, requirements, flags=flags) != expected]
 
 
+def submission_table_rows(section: str) -> list[list[str]]:
+    """§B.0 の正式な二列表だけを読む。見出しが一意でなければ採用しない。"""
+    lines = section.splitlines()
+    headers = [i for i, line in enumerate(lines)
+               if re.fullmatch(r" {0,3}\|\s*OSI asks for\s*\|\s*Fact for [^|]+\|\s*", line)]
+    if len(headers) != 1:
+        return []
+    start = headers[0] + 1
+    if start >= len(lines) or not re.fullmatch(r" {0,3}\|(?:\s*:?-+:?\s*\|){2}\s*", lines[start]):
+        return []
+    rows = []
+    for line in lines[start + 1:]:
+        if not re.match(r" {0,3}\|", line):
+            break
+        cells = re.split(r"(?<!\\)\|", line.strip())[1:]
+        if cells and cells[-1] == "":
+            cells.pop()
+        rows.append([cell.strip() for cell in cells])
+    return rows
+
+
+def submission_table_failures() -> list[str]:
+    header = "| OSI asks for | Fact for ACD-X.Y |\n| :-- | :-- |\n"
+    row = "| Any legal review | None |\n"
+    other = "| Notes | Example |\n| --- | --- |\n" + row
+    answer = ["Any legal review", "None"]
+    cases = [
+        ("only the facts table", other + "\n" + header + row + "\n" + other, [answer]),
+        ("no substitute after a break", header + "\n" + other, []),
+        ("after prose", header + row + "Notes\n" + row, [answer]),
+        ("different header", other, []),
+        ("missing separator", header.splitlines()[0] + "\n" + row, []),
+        ("two facts tables", (header + row + "\n") * 2, []),
+        ("keep duplicates", header + row * 2, [answer, answer]),
+        ("escaped pipe", header + r"| Notes | A \| B |", [["Notes", r"A \| B"]]),
+    ]
+    return [name for name, section, expected in cases if submission_table_rows(section) != expected]
+
+
 def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     """(不一致の一覧, 要求項目の数, 申請日の 1 枚の行見出しの数)。ACD-1.0.submission.md が在るときに呼ぶ。"""
     _sb463 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
@@ -122,18 +161,19 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     # #6019 (2026-12-01・書き直し 2026-12-03): 同じ必須項目に複数の行が在ると、旧版は 1 行が満たせば緑 (§B.0) か、辞書の先勝ちで
     #   後の行を消していた (463b)。矛盾する 2 つの答え (「レビューなし」と「独立弁護士がレビュー済み」) を 1 つの回答済みに畳まない
     _bad463.extend(f"材料行の一意性の対照が失敗: {_case}" for _case in requirement_row_failures())
+    _bad463.extend(f"§B.0 の表の範囲の対照が失敗: {_case}" for _case in submission_table_failures())
     if _i463 < 0 or _j463 < 0:
         _bad463.append("§B.0 (Facts for the owner's message) / §B.1 の見出しが見つからない (材料と参考資料の境界が失われている)")
     else:
-        _b0 = _t463[_i463:_j463]
-        _rows463 = [[_c.strip() for _c in re.split(r"(?<!\\)\|", _l.strip())[1:-1]] for _l in _b0.splitlines()
-                    if _l.startswith("| ") and not _l.startswith(("| OSI asks for", "| :--"))]
+        _rows463 = submission_table_rows(_t463[_i463:_j463])
+        if not _rows463:
+            _bad463.append("§B.0 の OSI asks for 表を確認できない (見出しの欠落・重複、区切り行の不備、または空の表)")
         _miss463 = []
         for _n, _left, _fact in _req463:
             _hit = [_r for _r in _rows463 if len(_r) >= 2 and re.search(_left, _r[0], re.I)]
             if not _hit or not any(submission_fact_matches(_r[1], _fact) for _r in _hit):
                 _miss463.append(_n)
-        if _miss463:
+        if _rows463 and _miss463:
             _bad463.append(f"§B.0 の材料の表に OSI 要求項目の行が無いか、事実の列が空: {_miss463}")
         _dup463 = duplicate_requirement_rows(_rows463, [(_n, _left) for _n, _left, _fact in _req463], flags=re.I)
         if _dup463:
