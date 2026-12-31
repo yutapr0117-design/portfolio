@@ -104,7 +104,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 6 (No discrimination against fields of endeavour).** <a id="acd-osd-6-rationale"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
-  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  for a condition. If an author asks researchers to publish negative results, declining that request does not terminate ACD permission (§§10.3–10.4). An undertaking made independently to a research sponsor would need its own analysis. ACD does not require a sponsor or a publication commitment. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
