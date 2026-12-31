@@ -79,7 +79,11 @@ def version_of(path: Path, text: str) -> str:
     '1.4'
     >>> version_of(Path("trial.txt"), "Short identifier: ACD-1.0\n" + RULE + "\n" + sample)
     '1.4'
-    >>> for bad in (sample.replace("ACD-1.4", "ACD-1.4.1"),
+    >>> trial = "Version 1.8\nShort identifier: Autonomous-Commons-Dedication-1.8\n"
+    >>> version_of(Path("trial.txt"), trial)
+    '1.8'
+    >>> for bad in (trial.rstrip() + ".1", trial.replace("Version 1.8", "Version 1.7"),
+    ...             sample.replace("ACD-1.4", "ACD-1.4.1"),
     ...             sample.replace("ACD-1.4", "ACD-1.4 (note)"),
     ...             sample.replace("Version 1.4", "Version 1.3"),
     ...             "Short identifier: ACD-1.4\n" + sample,
@@ -95,12 +99,14 @@ def version_of(path: Path, text: str) -> str:
     rejected
     rejected
     rejected
+    rejected
+    rejected
     """
     body = text.split(RULE, 1)[1] if RULE in text else text
     title = re.split(r"(?m)^(?:PREAMBLE\b|[0-9]+\.[ \t]|  [0-9]+\.[0-9]+\b|END OF TERMS\b)", body, maxsplit=1)[0]
     lines = [line.strip() for line in title.splitlines()]
     identifiers = [line for line in lines if line.startswith("Short identifier")]
-    match = re.fullmatch(r"Short identifier: ACD-([0-9]+\.[0-9]+)", identifiers[0]) if len(identifiers) == 1 else None
+    match = re.fullmatch(r"Short identifier: (?:ACD|Autonomous-Commons-Dedication)-([0-9]+\.[0-9]+)", identifiers[0]) if len(identifiers) == 1 else None
     if not match:
         raise ValueError(f"{path}: the terms' title must contain one complete Short identifier")
     version = match[1]
