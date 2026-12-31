@@ -462,7 +462,10 @@ SCOPE_BEYOND = {"UPL-1.0": "Larger Works（`lrgrwrks.txt` に列挙した組合�
 SCOPE_ACTIVITY = {"BlueOak-1.0.0": "対象は this software・行為は無限定（*everything*）",
                   "EUPL-1.1": "Work の利用に必要な範囲（*to the extent necessary*）",
                   "EUPL-1.2": "Work の利用に必要な範囲（*to the extent necessary*）"}
-DEP13 = sorted(meta['deprecated_approved'])
+# 3.28.0 の実測内訳（gap-census.md「141 と 149」）。現在の除外数は meta から別に示す。
+DEP13 = ['AGPL-3.0', 'GPL-2.0', 'GPL-2.0+', 'GPL-3.0', 'GPL-3.0+',
+         'GPL-3.0-with-GCC-exception', 'LGPL-2.0', 'LGPL-2.0+', 'LGPL-2.1', 'LGPL-2.1+',
+         'LGPL-3.0', 'LGPL-3.0+', 'wxWindows']
 NEW5 = ['BSD-ask-to-endorse', 'CDDL-1.1', 'CNRI-Python-GPL-Compatible', 'Python-2.0.1', 'curl']
 PD_EQUIV = ["0BSD", "MIT-0", "Unlicense"]  # §1.97 の条件ゼロ 3 本
 
