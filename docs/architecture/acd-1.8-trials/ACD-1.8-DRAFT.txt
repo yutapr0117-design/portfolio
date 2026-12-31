@@ -66,11 +66,13 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   1.7  "Patent Claims" means claims of patents that the Dedicator owns, solely
        or jointly, or controls, when applying this Dedication or at any later
-       time. The Dedicator controls a claim or right if, and only if, at the
-       time in question, the Dedicator has the right, without breaching an
-       obligation to, or incurring a payment to, another person, to license it
-       as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
-       to make as to it the covenant in Section 2.5. A claim the Dedicator owns,
+       time. The Dedicator controls a claim or right if, and only if, the
+       Dedicator has authority at the time in question to do the following
+       without breaching an obligation to another person or incurring a payment
+       to another person. For a patent claim the Dedicator needs the authority
+       to license it as Sections 2.3 and 2.4 state. For any other claim or right
+       the Dedicator needs the authority to give the Section 2.5 covenant for
+       it. A claim the Dedicator owns,
        solely or jointly, when applying this Dedication or at any later time
        remains a Patent Claim after the Dedicator ceases to own it, and a claim
        of a patent later granted on an application the Dedicator owned or
