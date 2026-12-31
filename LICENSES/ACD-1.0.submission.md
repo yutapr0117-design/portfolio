@@ -517,10 +517,12 @@ for every use. §4 is first to be reformed as little as necessary (§15.2). If t
   contents (§7.2), and the patent licences (§§8.1, 8.4) with their own promise (§8.6). §2.4 gives every grant,
   permission, consent and covenant its own footing. Read widely, as §15.1 asks, §§6.1 and 7.2 may cover much
   copying and distribution. We do not rely on that: the heading of §7 speaks of database rights only.
-- *It depends on why §4 fell.* A reason found only in §4 does not touch the others. A reason in words that §8.1 shares with
-  §4.1 (for example *"irrevocable, perpetual"*) reaches the patent licences too. A reason that goes to what this
-  instrument is, for example that a notice addressed to everyone cannot grant a licence, reaches every
-  permission above, and might reach the promises.
+- *Identify the reason for failure.* A defect confined to copyright may leave §8 intact.
+  Where §4.1 and §8.1 share wording such as *"irrevocable, perpetual"*, ask whether the
+  same rule applies to patents and whether §15.2 can preserve the affected part there.
+  Check §8.4 separately because it imports §8.1's terms. A rule against granting by
+  public notice could affect several permissions at once. Test §8.6 separately under
+  the rules for promises. Its independence under §2.4 cannot cure a shared defect.
 
 The ground for withdrawal stays as it was. Where neither a surrender nor a waiver has effect, use in general would rest on a
 promise, and we do not claim that a promise alone answers the Open Source Definition. *(Until 2026-12-29 this section said
