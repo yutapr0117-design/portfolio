@@ -131,6 +131,9 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
         _miss463 = []
         for _n, _left, _fact in _req463:
             _hit = [_r for _r in _rows463 if len(_r) >= 2 and re.search(_left, _r[0], re.I)]
+            for _label, _answer, *_ in _hit:
+                if _problem := section_reference_problem(_t463[_i463:_j463], _label, _answer):
+                    _bad463.append(f"§B.0 {_n}: {_problem}")
             if not _hit or not any(submission_fact_matches(_r[1], _fact) for _r in _hit):
                 _miss463.append(_n)
         if _miss463:
@@ -178,3 +181,39 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
             _bad463.append(f"463b: SUBMISSION-MATERIALS.md の要件表で同じ必須項目に複数の行がある: {_dup463b}")
     return _bad463, len(_req463), len(_rows463b)
 
+
+
+def section_reference_problem(b0: str, label: str, answer: str) -> str | None:
+    r"""事実欄が節への案内だけなら、同じ §B.0 の後方に一意の本文が要る。
+    b0 は requirement_source 適用後。内容の正しさや説明の十分さは人が判断する。
+
+    >>> row = "| Gap | Section 4 below |\n"
+    >>> head = "**4. Comparison**\n"
+    >>> facts = head + "- Example.\n"
+    >>> later = "**5. History**\n- Different facts.\n"
+    >>> def fails(text):
+    ...     return bool(section_reference_problem(requirement_source(text), "Gap", "Section 4 below"))
+    >>> [fails(row + body + later) for body in (facts, "", head, facts * 2,
+    ...     head + "<!-- note -->\n", head + "~~~\nexample\n~~~\n", head + "- —\n")]
+    [False, True, True, True, True, True, True]
+    >>> fails(facts + row), fails("  " + row + facts)
+    (True, False)
+    >>> section_reference_problem(row, "Gap", "Answer given here.") is None
+    True
+    """
+    ref = re.fullmatch(r"Section\s+([0-9]+)\s+below\.?", answer, re.I)
+    if not ref:
+        return None
+    headings = list(re.finditer(r"^\*\*([0-9]+)\.[ \t]+.+\*\*[ \t]*$", b0, re.M))
+    matches = [i for i, heading in enumerate(headings) if heading[1] == ref[1]]
+    if len(matches) != 1:
+        return f"{answer} の参照先が {len(matches)} 件 (1 件が必要)"
+    i = matches[0]
+    heading = headings[i]
+    row = rf"^ {{0,3}}\|[ \t]*{re.escape(label)}[ \t]*\|[ \t]*{re.escape(answer)}[ \t]*(?:\||$)"
+    if not re.search(row, b0[:heading.start()], re.M):
+        return f"{answer} の参照先が要件行より後に無い"
+    end = headings[i + 1].start() if i + 1 < len(headings) else len(b0)
+    if not any(c.isalnum() for c in b0[heading.end():end]):
+        return f"{answer} の参照先に本文が無い"
+    return None
