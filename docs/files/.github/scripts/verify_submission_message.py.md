@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -28,6 +28,12 @@ python3 .github/scripts/verify_submission_message.py --self-test
 `--eml` はメーラーから手元へ書き出したファイルを一度だけ読む。提出対象は入力メールの自己申告から選ばず、
 `ACD-1.0.submission.md` の一意の SUBMISSION-TARGET から選ぶ。FREEZE-DATA の一意の全文 pin を確かめ、
 80 ハイフンの区切りより下の生 bytes を Canonical text 欄の版・行数・語数・SHA-256 と照合する。
+
+[RFC 2045 §4](https://www.rfc-editor.org/rfc/rfc2045#section-4) に従い、メール最上位の `MIME-Version: 1.0` を確認する。
+コメント（入れ子・エスケープを含む）と折り返しの空白は許す。子パートへの同じ宣言は任意で、
+子だけにあっても最上位の代わりにはならない。宣言がないと受信側が別の方法で本文を扱えるため、
+添付の bytes が一致しても止める。版を数値に直すと同じになる `01.0` もこの検査では止める。
+これは送信前に MIME の解釈を揃えるための検査で、OSI が独自に指定した書式ではない。
 
 MIME をパースして base64・quoted-printable・7bit・8bit・binary を復号する。ACD の名前、本文の冒頭、
 期待本文との一致から名前付きまたは attachment の候補を探す。凍結ファイルの説明ヘッダ・草案ヘッダも識別する。候補は 1 件で、multipart/mixed または

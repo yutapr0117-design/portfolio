@@ -127,6 +127,33 @@ def check_headers(part) -> None:
                         raise Stop("MIME の filename の文字コードが未知です") from None
 
 
+def check_top_level_version(message) -> None:
+    """RFC 2045 §4。重複・parser の不備は check_headers で検査済み。"""
+    field = message.get("MIME-Version")
+    if field is None:
+        raise Stop("メール最上位に MIME-Version がありません")
+    # email の .version は 01.0 も 1.0 に直す。コメントと空白だけを除いて綴りを照らす。
+    # 入れ子と quoted-pair を扱い、コメント内の 1.0 は宣言として数えない。
+    level = 0
+    escaped = False
+    value = ""
+    for char in str(field):
+        if escaped:
+            escaped = False
+        elif level and char == "\\":
+            escaped = True
+        elif char == "(":
+            level += 1
+        elif level and char == ")":
+            level -= 1
+        elif not level and char not in " \t":
+            value += char
+            if len(value) > 3:
+                break
+    if level or value != "1.0" or field.version != "1.0":
+        raise Stop("メール最上位の MIME-Version が 1.0 ではありません")
+
+
 def decoded_payload(part) -> bytes:
     """CTE を厳しく復号。寛容な b64/QP decoder の無言の補修は採用しない。"""
     cte = str(part.get("Content-Transfer-Encoding", "7bit")).strip().lower()
@@ -172,6 +199,8 @@ def verify_message(raw: bytes, expected: Expected) -> int:
             if number > 1000 or depth > 50:
                 raise Stop("MIME のパート数または深さが検査上限を超えています")
             check_headers(part)
+            if part is msg:
+                check_top_level_version(msg)
             name = part.get_filename() or ""
             named_version = ACD_NAME.search(name)
             if part.is_multipart():
@@ -321,6 +350,16 @@ def self_test() -> int:
         ("7bit nonascii", mixed([part(body + b"\xff", cte="7bit")]), False),
         ("unknown charset", mixed([part(charset="no-such-charset")]), False),
         ("misdeclared charset", mixed([part(charset="utf-16")]), False),
+        ("missing MIME version", good.removeprefix(b"MIME-Version: 1.0\r\n"), False),
+        ("child MIME version only", mixed([prose, part(extra="MIME-Version: 1.0\r\n")])
+         .removeprefix(b"MIME-Version: 1.0\r\n"), False),
+        ("duplicate MIME version", b"MIME-Version: 1.0\r\n" + good, False),
+        ("other MIME version", good.replace(b"1.0", b"2.0 (1.0)", 1), False),
+        ("nonliteral MIME version", good.replace(b"1.0", b"01.0", 1), False),
+        ("malformed MIME version", good.replace(b"1.0", b"1.0 (unfinished", 1), False),
+        ("commented MIME version", good.replace(b"1.0", b"(before) 1.(inside)0 (after)", 1), True),
+        ("folded MIME version", good.replace(b"1.0", b"1.\r\n (outer (inner \\) text))0", 1), True),
+        ("child MIME version optional", mixed([prose, part(extra="MIME-Version: 1.0\r\n")]), True),
         ("duplicate content type", mixed([part(extra="Content-Type: text/html\r\n")]), False),
         ("duplicate CTE", mixed([part(extra="Content-Transfer-Encoding: 7bit\r\n")]), False),
         ("duplicate filename", mixed([part(disposition='attachment; filename="ACD-9.9.txt"; filename="other.txt"')]), False),
