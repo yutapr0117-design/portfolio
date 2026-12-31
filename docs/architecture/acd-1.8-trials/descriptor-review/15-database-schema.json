@@ -1,0 +1,27 @@
+{
+  "field": "permissions.databaseExtraction",
+  "review": "OSD 8 / New licence criterion 3",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "7.2"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "1.6",
+    "2.2",
+    "5.6",
+    "6.1"
+  ],
+  "example": "A publisher dedicates a postcode table. An unrelated vendor builds a relational catalogue around it. A customer exports the postcodes, the vendor's join definitions and editorial rankings.",
+  "proposed_note": "The grant names extraction and re-utilisation within Covered Rights. Inventory the table, catalogue structure and rankings separately. The Dedicator's extraction covenant alone cannot clear the independent vendor's layer.",
+  "reject_if": "Fail any export report that clears the full relational dump merely because a query returned at least one dedicated row.",
+  "evidence_sha256": {
+    "cf5664b5": "55fa272b9bee5b538eddc5882da6aa60cb8a8de16d14a3f4bff068902476f020",
+    "PR 22414 at 5684b8d5": "17e1c34571a7376fe6531fa2d8b0fcf9d806db4fb7c333faf15e9e5f27edaabc"
+  }
+}
