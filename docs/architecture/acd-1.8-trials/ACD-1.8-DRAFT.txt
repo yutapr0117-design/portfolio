@@ -572,24 +572,26 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        on whose behalf it is made, and does not affect another person's
        application of this Dedication. The submitter adopts the submission and
        the notice of the place to which it is submitted as the submitter's
-       signature, to the fullest extent the law permits. A Contribution
-       submitted under an obligation of confidence is, for Section 10.2,
-       submitted when the material it was submitted for inclusion in is first
-       made available by anyone, with it included, as that Section states; the
-       Dedication so applied reaches every right the person held when it was
-       submitted, and Sections 7.2 and 7.5 then apply as from its submission. A
-       Dedicator who includes with the Work, or causes to be included with it,
-       material as to which a person stated otherwise, or that Section 1.11
-       excludes, or that was submitted for inclusion but is not a Contribution
-       will identify that material and, where it is excluded only as to some
-       persons, those persons, and whether any of them is not identified, in a
-       form that accompanies the Work, so that a person or an automated system
-       can determine what this Dedication does not cover. That undertaking binds
-       that Dedicator, does not require the Dedicator to make public an identity
-       that those persons have not made public, and imposes nothing upon anyone
-       else. The Dedicator may identify those persons by the name, pseudonym, or
-       other identifier under which they submitted the material. Section 10.4
-       obliges no one to submit or accept anything.
+       signature, to the fullest extent the law permits. For a Contribution
+       submitted under an obligation of confidence, Section 10.2 alone treats
+       submission as occurring on first release. Here, first release means the
+       first time anyone makes available, as Section 10.2 describes, the
+       material for which the Contribution was intended, with that Contribution
+       included. For each person applying this Dedication, it then reaches every
+       right that person held at actual submission. Sections 7.2 and 7.5 then
+       apply from actual submission. A Dedicator who includes with the Work, or
+       causes to be included with it, material as to which a person stated
+       otherwise, or that Section 1.11 excludes, or that was submitted for
+       inclusion but is not a Contribution will identify that material and,
+       where it is excluded only as to some persons, those persons, and whether
+       any of them is not identified, in a form that accompanies the Work, so
+       that a person or an automated system can determine what this Dedication
+       does not cover. That undertaking binds that Dedicator, does not require
+       the Dedicator to make public an identity that those persons have not made
+       public, and imposes nothing upon anyone else. The Dedicator may identify
+       those persons by the name, pseudonym, or other identifier under which
+       they submitted the material. Section 10.4 obliges no one to submit or
+       accept anything.
 
   10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
        modify this text. Modified texts may be distributed under any name and
