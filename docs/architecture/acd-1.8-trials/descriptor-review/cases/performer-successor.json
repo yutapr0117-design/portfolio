@@ -1,0 +1,24 @@
+{
+  "focus": "Moral rights · posthumous exercise",
+  "question": "A performer dedicates a recording. A designated non-heir can exercise personal interests after death. Must that person first qualify as an heir?",
+  "fields": {
+    "/outOfScope/3": {
+      "1.4": [
+        "12.2",
+        "moral rights, beyond the waiver and covenant stated"
+      ],
+      "1.6": [
+        "2.6",
+        "moral rights, beyond the waiver and covenant stated"
+      ]
+    }
+  },
+  "trial": {
+    "1.5": "rights of authors or performers",
+    "2.6": "even after the Dedicator's death",
+    "7.2": "personal interests as author or performer",
+    "2.5": "any Moral Rights in the Work"
+  },
+  "reading": "Read the definition for performers, the consent and covenant, then the specific rule for posthumous exercise, however entitlement arose. Check legal effect locally and confine the inquiry to the Work.",
+  "reject": "Only heirs can be named by the posthumous rule, and every performance by the same person is included."
+}
