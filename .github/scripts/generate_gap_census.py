@@ -355,7 +355,7 @@ REVIEWED_TEXT_SHA256 = {
 }
 
 
-def reviewed_text_problems(cache, identifiers, expected):
+def reviewed_text_problems(cache, identifiers, expected, *, snapshot=None):
     """取得の整合性だけでなく、手読判定の対象だった本文との一致を確かめる。"""
     actual_ids = set(identifiers)
     problems = []
@@ -367,8 +367,10 @@ def reviewed_text_problems(cache, identifiers, expected):
             problems.append(f"{identifier}: 手読判定の本文hashが不正")
             continue
         try:
-            actual = hashlib.sha256((cache / (identifier + '.txt')).read_bytes()).hexdigest()
-        except OSError:
+            data = (snapshot[identifier].encode("utf-8") if snapshot is not None
+                    else (cache / (identifier + '.txt')).read_bytes())
+            actual = hashlib.sha256(data).hexdigest()
+        except (OSError, KeyError, UnicodeError):
             problems.append(f"{identifier}: 判定対象の本文を読めない")
             continue
         if actual != wanted:
@@ -395,6 +397,12 @@ def reviewed_text_selftest_errors():
             if case == 'removed': identifiers.clear()
             if case == 'bad-pin': wanted['Example'] = 'invalid'
             problems = reviewed_text_problems(cache, identifiers, wanted)
+            if case == 'same':
+                for data, wrong in ((baseline, False), (baseline + b'changed', True)):
+                    result = reviewed_text_problems(cache, identifiers, wanted,
+                                                    snapshot={'Example': data.decode('utf-8')})
+                    if bool(result) != wrong:
+                        errors.append(f'snapshot: {result}')
             if bool(problems) != (case not in ('same', 'same-again')):
                 errors.append(f'{case}: {problems}')
     return errors
@@ -423,7 +431,7 @@ except ValueError as exc:
 ids = sorted(sources, key=str.lower)
 
 
-_reviewed_problems = reviewed_text_problems(CACHE, ids, REVIEWED_TEXT_SHA256)
+_reviewed_problems = reviewed_text_problems(CACHE, ids, REVIEWED_TEXT_SHA256, snapshot=sources)
 if _reviewed_problems:
     raise SystemExit("STOP: 過去の手読判定を別の本文へ引き継げない: " + "; ".join(_reviewed_problems)
                      + "。変更本文を再読し、分類・誤命中の説明・結論を見直してから固定値を更新する。"
