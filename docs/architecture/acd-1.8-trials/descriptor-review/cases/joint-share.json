@@ -1,0 +1,16 @@
+{
+  "focus": "Dedication · co-ownership",
+  "question": "A and B share a right. Surrender by A would vest its share in B. B later becomes bound as an assignee. When should the exception be checked again?",
+  "fields": {},
+  "baseline": {
+    "3.1": "relinquishes all Covered Rights in the Work"
+  },
+  "trial": {
+    "2.1": "but only until every other co-owner of that right",
+    "7.2": "assigns, heirs, and personal representatives",
+    "2.7": "whether or not another is effective",
+    "2.2": "a licence to exercise all Covered Rights"
+  },
+  "reading": "Verify the vesting premise first. Recheck every other co-owner of that particular right when B becomes bound. Assess A’s independent licensing power throughout and avoid inferring power over B’s share.",
+  "reject": "One outstanding share suspends all permissions for all rights until unanimous dedication."
+}
