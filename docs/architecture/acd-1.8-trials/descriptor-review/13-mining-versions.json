@@ -1,0 +1,27 @@
+{
+  "field": "permissions.textAndDataMining",
+  "review": "OSD 6 / New licence criterion 5",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "6.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "1.9",
+    "1.12",
+    "3.1",
+    "10.2"
+  ],
+  "example": "An archive contains a January manual and a February replacement. The publisher dedicates only the February release. Both are crawled behind the same site-wide metadata.",
+  "proposed_note": "Determine which material the notice identifies, then record the time of application for each item. Mining the covered release is express. A common hostname or signal cannot supply an application decision for the earlier manual.",
+  "reject_if": "Flag a result that clears both revisions from a crawl date or denies both because the site label conflicts with the February dedication.",
+  "evidence_sha256": {
+    "cf5664b5": "e00d64e7f7da01a30bc50e091892d93636146d0ec03d9efbc03f673db200e9ef",
+    "PR 22414 at 5684b8d5": "df9527ec8824dc04c7258a4a643265571f05b47d8d46b24cbfca1da2304e0045"
+  }
+}
