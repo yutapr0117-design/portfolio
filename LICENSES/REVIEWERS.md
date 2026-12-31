@@ -405,9 +405,9 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   not write the clauses, so they answer from the record rather than from having drafted it. The word
   was *ideally*; it is not a requirement. What they answer from is the documented decisions in the change list, trial drafts, errata and adverse record. A reviewer can ask which entry explains a particular choice; where there is no entry, the steward can identify that gap, and decides what changes in answer to a
   question. We state this here so that you can weigh it before the first question, not after.
-- **One adopter: this repository, and not of the version to be submitted.** It applied ACD-1.5 from 2026-12-04 and has applied ACD-1.6 since 2026-12-25, so no project applies ACD-1.4 now, and no other project is known to have applied any version. The repository calls itself a public
-  experiment in AI orchestration; the licence is not a text written for discussion but the terms
-  the repository applies to its own material (ACD-1.6, applied 2026-12-25; ACD-1.5 was applied from 2026-12-04 to 2026-12-25, and ACD-1.4 from 2026-11-23 to 2026-12-04). The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records. Anyone can apply the same text to material covered by §16.3.
+- **One known adopter, with historical use of the proposed version.** This repository applied ACD-1.4 from 2026-11-23 until the change on 2026-12-04. [The dated notices and file annotation](https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/LICENSES/ACD-1.0.submission.md?plain=1#L84) document use by the steward's own project. It applied ACD-1.5 from 2026-12-04 and has applied ACD-1.6 since 2026-12-25, so we know of no project applying ACD-1.4 now or of any independent adopter of any version.
+  The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records.
+  Use of ACD on the portfolio software supplies no evidence of third-party demand for the §8.4 patent grant. Anyone can apply the text as §16.3 provides.
 - These are stated at length in `ACD-1.0.submission-reference.md` §5 and `ACD-1.0.submission.md` §E.1, not buried.
 
 ## Checking the claims yourself
