@@ -160,6 +160,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   claims of yours that ACD-1.4 §8.4 does not.
 - **You want changes to stay open**: a copyleft licence.
 
+- **You need guaranteed access to future builds or fixes.** Plan a separate support arrangement. Under ACD-1.4 [§13.3](ACD-1.4.txt#L579-L580), a maintainer can stop hosting or maintaining the Work as far as this text is concerned. Test that against a recipient with a saved copy. Taking the download down does not itself withdraw the permissions already given ([§2.2](ACD-1.4.txt#L143-L147)). A separate support promise needs its own review.
+
 [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
 narrow band where those assumptions fail together.
 
