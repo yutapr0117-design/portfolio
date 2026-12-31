@@ -56,7 +56,7 @@ THIRD（`ACD-1.4-THIRD-CLARITY-TRIAL.md`）にあった第 19 節を 2026-11-18 
 - §4.3 第 2 文 | 別の読み: *"In particular"* の後の列挙が、条件の無いことを列挙した種類に限る | 一意 | 根拠: §4.3 第 1 文 *"subject to no condition of any kind"*
 - §4.4 第 2 文 | 別の読み: *"no permission granted here"* の *here* が §4.4 だけを指す | 一意 | 根拠: §4.4 第 1 文が §4.1 の licence を受け、*here* はその licence を含む Dedication の許し —— §9.3・§12.2 の同じ型の文と揃う
 
-- §1.9(c)（3 巡目・scan の候補） | 別の読み: *"any work of authorship"* の *any work* が Work と同じ範囲を持つ | 一意 | 根拠: §1.9 —— *any work of authorship* は提出物の種類を言い、Work への取り込みは同じ文の *"for inclusion in the Work"* が受ける
+- §1.9(c)（3 巡目・scan の候補） | 別の読み: *"any work of authorship"* の *any work* が Work と同じ範囲を持つ | 一意 | 根拠: §1.9 —— *any work of authorship* は提出物の種類を言い、Work への取り込みは同じ文の *"for inclusion in the Work"* が受ける。**凍結後の照合（1.4）**　人が意図して取り込みを申し出た二つの修正で、一方だけが人の著作を含まないと仮定する。送信の意思は同じでも *work of authorship* が種類をいうか、著作者の存在を求めるかで後者の §2.6 への入口が変わる。提出者が対象の特許を持つときは §8.1 まで影響を追う（[E114](ACD-1.0.errata-2.md#L71)）。
 - §1.10(c)（3 巡目・scan の候補） | 別の読み: *"any provision of national or international law of similar effect"* の *similar effect* が、形の似た規定だけを数える | 一意 | 根拠: §1.10 —— *of similar effect* は Article 4(3) と同じ働き（留保を許す働き）を数える語で、形は問わない
 - §2.6(c)（3 巡目・scan の候補） | 別の読み: *"will identify it"* の *will* が予測（将来そうなる）で、約束でない | 一意 | 根拠: §2.6 の次の文 *"This undertaking binds that Dedicator"* が約束と定める
 
