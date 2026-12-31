@@ -258,11 +258,11 @@ def source_selftest() -> int:
         ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
         ("invalid UTF-8 selected", normal + b"\xff", other, 2, None),
         ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
-        ("prefix of together", b"Patent terms. The files are required together.", other, 1, None),
-        ("prefix of mustard", b"Patent terms. Does this give you mustard?", other, 1, None),
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
+        ("prefix of together", b"Patent terms. The files are required together.", other, 1, None),
+        ("prefix of mustard", b"Patent terms. Does this give you mustard?", other, 1, None),
     )
     bad, total = [], 0
     read_bytes = Path.read_bytes
