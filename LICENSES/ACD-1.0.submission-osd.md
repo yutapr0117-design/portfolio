@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -567,14 +567,22 @@ organizational policy change and therefore not a routine license approval."*
 *"somewhat equivocal"*. The same day McCoy Smith wrote *"I'm not sure I agree that a "content" license is not approvable"*: unless such a license
 expressly says that it must not or cannot be used for software, Smith saw *"no reason why it shouldn't be approved if it could be used with software equally with content."*
 
-**Why we say this falls on the near side of that line, and what is our reading rather than theirs.**
-The Mulan definition does not name software, though its list is open too (the words before the ones quoted above are
-*"including but not limited to"*), and the submitter wrote that the licences *"can be used for software (but not suggested)"*; §1.3 begins with source code and object code, the
-preamble's first sentence is *"Software and the works that surround it"*, and the work the
-instrument is applied to is a software repository. Chestek's carve-out — a licence that crosses
-over into data *when tied to software* — describes that shape. **But that is our reading of them
-sentence, not a ruling, and the risk is not structural: it is that §1.3, read on its own, is hard
-to distinguish from the definition that was declined.**
+**What the historical use shows.** The Mulan definition does not name software, though its list is open too
+(*"including but not limited to"*) and the submitter wrote that the licences *"can be used for software (but not suggested)"*.
+ACD-1.4's preamble opens with *"Software and the works that surround it"* and §1.3 names source and object code.
+On 23 November 2026 the steward's [root notice](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/LICENSE#L4-L11) and [file annotations](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/REUSE.toml#L48-L60)
+identified ACD-1.4 for [`main.js`](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/main.js#L630-L650), where `render()` checks the user's reduced-motion preference.
+The [current root notice](../LICENSE) names ACD-1.6. This is one project's history, with no known current ACD-1.4 adopter ([submission facts](ACD-1.0.submission.md)).
+
+**Take the code out of the portfolio.** Suppose a recipient extracts the separable rendering routine, changes when it starts a transition and distributes the modified source with another application.
+[§2.1](ACD-1.4.txt#L140-L141) reaches the separable part and [§§4.1–4.3](ACD-1.4.txt#L222-L240) permit modification and distribution outside the original site ([OSD 3 and 8](https://opensource.org/osd)).
+This assumes rights the steward holds ([§2.7](ACD-1.4.txt#L184-L188)). It proves neither ownership nor that the routine runs without its dependencies.
+
+**Hold the material and the notice constant.** A filmmaker applies ACD-1.4 by name and version to their own short film.
+A decoder project uses the film as a test fixture. The filmmaker also offers it alone, with the same notice, for screenings.
+Only the first use has the tie to software that Chestek described. Yet [§1.3](ACD-1.4.txt#L79-L82) and [§§16.2–16.3](ACD-1.4.txt#L648-L667) require no such tie in either case.
+The Mulan objection therefore survives even if the first use is accepted.
+The code example shows one software use. OSI could still find the instrument too broad for review.
 
 **Why we have not narrowed §1.3, stated as a cost rather than a defence.** The gap this instrument
 claims is about material that is trained on and produced by machines: datasets (§1.3 names data and metadata) are in that enumeration, and model weights and
@@ -591,7 +599,7 @@ section prevents that conclusion.
 *"Although software is not the primary use case for the license, and the licenses include some unusual
 terminology that make the licenses more difficult to interpret, they are written such that they can be
 used for software, so they are appropriate for the OSI's review."* §1.3 names source code and object
-code, and this text is applied to a software repository. These facts support examining its use for
+code, and the historical example above shows how §4.2 works on code. These facts support examining its use for
 software; they do not by themselves show that every operative provision is usable for software or
 settle the boundary described in Mulan. §16.3 also permits use beyond this repository. Three limits: §1.3 is wider than
 CERN's [*"designs that includes both hardware and software"*](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L59-L60), the statement predates the 2023 refusal, and
@@ -611,7 +619,7 @@ the preamble). If that version, or one built on it, is submitted instead:
   speaks of software. The 2023 rationale quoted a definition with no software in it; on the words alone, that
   difference from the Mulan licences would be gone.
 - **No longer needed:** the paragraph on *audiovisual material*. The word the 2023 rationale also used is gone.
-- **Still true:** the work the text is applied to is a software repository, and the 2021 CERN-OHL rationale looked at whether those licences
+- **Check afresh:** the ACD-1.4 snapshot supplies no evidence of use of a later draft. The [2021 CERN-OHL rationale](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L56-L64) looked at whether those licences
   were written so that they could be used for software; it says nothing about whether the word has to appear. The draft's Section 2.2 licenses use
   in source and object code and names reverse engineering; its Section 1.8 counts object code compiled from the Work as a
   copy of it; its Section 10.2 deals with notices in comments and file names.
