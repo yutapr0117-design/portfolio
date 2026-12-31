@@ -388,9 +388,9 @@
       "field": "reservationsAndLimits.fieldOfUseRestriction",
       "observedValue": false,
       "descriptorClause": "4.3",
-      "scenario": "A research institute and a commercial team use the same ACD component in different fields.",
-      "supportedReading": "The licence grant does not condition permission on the field of use.",
-      "unsupportedInference": "The field-of-use flag supplies rights in separate proprietary inputs chosen by either team."
+      "scenario": "A company moves the same installation from research to production. A later deployment also imports a proprietary customer dataset.",
+      "supportedReading": "Section 4.3 requires no new permission for the change of purpose. At the later step, examine the rights in the new input independently. The relevant difference is the material introduced, not the department running the software.",
+      "unsupportedInference": "Moving to production triggers reapproval under ACD, or permission to run in production covers the new customer dataset."
     },
     {
       "version": "ACD-1.4",
