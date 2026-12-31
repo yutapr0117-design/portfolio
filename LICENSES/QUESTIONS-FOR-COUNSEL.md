@@ -329,6 +329,14 @@ Section 12.1 has effect there"*, with no trigger. §12.3 limits the covenant and
 Moral Rights in the Work after the Dedicator's death"*, to the fullest extent the law permits. §12.5 keeps conduct falling within §11.3 outside the
 waiver, the covenant and the consent. *(2026-11-29: matched to the ACD-1.4 text.)*
 
+**First publication without alteration.** A developer gives a single tester an
+unpublished source file with a §16.2 notice. Assume the notice is effective and that
+private delivery did not itself exercise the right of first publication. The tester
+then publishes the exact file, with no claim of endorsement. If the waiver fails,
+does §12.2 give sufficient consent to the timing and means of that first public
+release? Compare an identical file the developer already published. This isolates
+the §1.2 disclosure interest from integrity, credit and the §11.3 exception.
+
 **Meant to do.** Remove the integrity right as an obstacle to modifying the Work, in the form that
 Japanese practice already uses (a covenant not to exercise rights that Article 59 of the Copyright
 Act makes inalienable), without reaching other works. Berne Article 6bis(1) protects two distinct
