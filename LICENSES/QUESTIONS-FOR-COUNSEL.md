@@ -797,11 +797,11 @@ the circumstances must know, that the gratuitous act prejudices creditors (secti
 *"Gläubiger benachteiligt."*, items 16 to 18 of `rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`; another AI, the author
 of PR 5670, writes that it checked the [official text](https://www.gesetze-im-internet.de/inso/__143.html) on 2026-11-30). Lack of actual knowledge
 alone is therefore insufficient; this return rule does not itself decide whether the grant can be avoided.
-Is applying ACD a gratuitous performance that an
-administrator can avoid if the Dedicator becomes insolvent within four years? If so, does avoidance reach the
-permissions of recipients who already hold copies, or only future use? §2.9 cannot prevent this, because the
-statute gives the administrator the power (`jurisdictions-2.md` §3; the statutory text is in
-`rounds/2026-11-16-inso-103-129-134-143-gesetze-im-internet-snapshot.txt`).
+Is application of ACD a gratuitous act prejudicing creditors under [InsO §129](https://www.gesetze-im-internet.de/inso/__129.html)
+and [§134](https://www.gesetze-im-internet.de/inso/__134.html)? Identify the relevant act and measure the four years back from
+the court's receipt of the relevant application to open proceedings under [§139](https://www.gesetze-im-internet.de/inso/__139.html).
+If there were several applications, which controls? If avoidance succeeds, distinguish rights already exercised,
+continued use of existing copies and grants to later recipients. Section 2.9 addresses the instrument's own terms.
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
