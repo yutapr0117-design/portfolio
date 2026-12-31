@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_english_section_refs.py
 audience: AI implementers, reviewers, auditors
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/measure_clause_overlap.py / LICENSES/ACD-1.4.txt §§6.5, 7.1, 8.5
 ---
 
@@ -19,12 +19,14 @@ canonical-ref: .github/scripts/measure_clause_overlap.py / LICENSES/ACD-1.4.txt 
 
 `SECTION_REFERENCE` は英語の Section / Sections と、単一・列挙・to / through の範囲を読む。`referenced_clauses()` は実在する条番号だけを返す。節の範囲はその節に属する条を含み、同じ深さの条番号の範囲は整数のタプルで比較する。
 
+`unresolved_references(clauses, body)` は検査用に各参照を列挙の要素ごとに読む。例えば `Sections 2.2 and 2.9` のうち 2.2 だけが存在すれば、依存の一覧には 2.2 が残り、検査は 2.9 を報告する。範囲は両端と順序を調べる。小項目の照合には、元の改行と字下げを保った本文を渡す。現行草案の 7 字下げの見出し（例 `(c)` の後に空白 2 字）を条ごとに区別する。書式を替えたらこの条件も見直す。
+
 ## Constraints
 
 - 存在しない番号を生成しない。逆向きの範囲や節と条が混在する範囲を補って推測しない。
 - 法的な依存の強さを判定する道具ではなく、本文が名指す範囲を再読の候補へ保持する。
 - 数字の前方一致で 8.1 と 8.12 を同一視しない。
-- Check 489 が呼ぶ `measure_clause_overlap.py --self-test-references` で、本 helper と実際の依存抽出の計17例を実行する。
+- Check 489 が呼ぶ `measure_clause_overlap.py --self-test-references` で、依存抽出と参照の欠けを一緒に検査する。
 
 ## Change impact
 

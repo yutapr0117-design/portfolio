@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_overlap.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.4-DRAFT.txt (測る対象) / LICENSES/ACD-OSI-BOTTLENECKS.md (B3 / B13)
 ---
 
@@ -47,7 +47,7 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 ## Constraints
 
 - 2026-12-23: 文の単位の分析 16 個（`changed_sentences`・`pronoun_shift`・`dangling`・`coordination_gaps`・`universal_scope`・`universal_mark` と、`_SENT` ほか正規表現の定数 10）は `_lib_clause_sentences.py` へ無改変で移した（935 → 788 行）。ここは同じ名前で import し直すので、`--compare` の出力と、`_lib_sentence_occurrences` の `from measure_clause_overlap import _SENT, changed_sentences, pronoun_shift` は変わらない。
-- `refs_to` は `Sections 8.1 to 8.4` の途中の条、`Sections 3 to 5 and 8` の節全体も読む。実在する条の集合へ展開し、表示する文脈は範囲全体を含める。`--self-test-references` の17例は Check 489 から外部取得なしで実行する。
+- `refs_to` は `Sections 8.1 to 8.4` の途中の条、`Sections 3 to 5 and 8` の節全体も読む。実在する条の集合へ展開し、表示する文脈は範囲全体を含める。`--self-test-references` は Check 489 から外部取得なしで実行する。
 
 - **測っていないもの: 法的効果。** 語の一致は同じ働きの証拠ではなく、語の消失は効果の消失の証拠ではない。出すのは「人が読んで確かめるべき箇所の一覧」まで。
 - 効果を運ぶ語の語彙は網羅ではない。ここに無い語の消失は拾わない。
@@ -75,7 +75,7 @@ python3 -m doctest .github/scripts/measure_clause_overlap.py   # 節見出し・
 
 - **AI**: 試作が出たら比較モードを回し、減った「効果を運ぶ語」を反例探しの起点として渡す。数字は Before / After の両方を同じ道具で出す（片方だけ別の数え方にしない）。
 
-**`--guard` は 1.8 の trials の草案にも 468 系の字の照らしを当てる（2026-12-28・機械層）**: 1.8 の草案は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt`（LICENSES/ の外）に置くので、作業中の草案だけを読む 468 系の Check を受けない。字だけで決まる 3 つ —— 使われない定義語（`_lib_draft_counts.defined_term_uses`・468 と同じ関数）・在る条を 1 つも指さない Section の参照（`referenced_clauses` が空）・区切り線より下の 80 桁を越える行 —— を `--guard` が出し、どれかが在れば exit 1。1.7 の草案と本文の 1.8 の草案は 0 件、参照を 2.95 にし定義語を Wurk にし 1 行を伸ばした変異は 3 種とも出た。 **同じ日に 468 の残りの字の照らし 3 つも足した**: 本文側の義務語（468g の型・一覧は `_lib_draft_markers.DEONTIC_468G` を Check 468g と共有）・非 ASCII・節番号の連番。shall を入れ・節番号を飛ばし・é を足した変異で 3 つとも出た。
+**`--guard` は 1.8 の trials の草案にも 468 系の字の照らしを当てる（2026-12-28・機械層）**: 1.8 の草案は `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt`（LICENSES/ の外）に置くので、作業中の草案だけを読む 468 系の Check を受けない。字だけで決まる 3 つ —— 使われない定義語（`_lib_draft_counts.defined_term_uses`・468 と同じ関数）・Section の参照の欠け（2026-12-29 から `unresolved_references` が列挙の各番号・範囲の両端と順序・同じ条の小項目の見出しを確認）・区切り線より下の 80 桁を越える行 —— を `--guard` が出し、どれかが在れば exit 1。1.7 の草案と本文の 1.8 の草案は 0 件、参照を 2.95 にし定義語を Wurk にし 1 行を伸ばした変異は 3 種とも出た。 **同じ日に 468 の残りの字の照らし 3 つも足した**: 本文側の義務語（468g の型・一覧は `_lib_draft_markers.DEONTIC_468G` を Check 468g と共有）・非 ASCII・節番号の連番。shall を入れ・節番号を飛ばし・é を足した変異で 3 つとも出た。
 
 **`--guard` は 468r も当てる（2026-11-12）**: 468u の目印に加えて、作用の条の「いまの状態」の語と、条から消えた除外の句を出す（一覧は `_lib_draft_markers.py`・Check 468 と共有）。どれかが在れば exit 1。
 
