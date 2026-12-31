@@ -414,8 +414,11 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 
 Every structural claim in the submission is meant to be verifiable in one command. A few:
 
-**These commands assume you have the repository.** One line gets it, and nothing here needs a
-build or a network beyond that:
+**Choose a check.** With a local checkout you can count headings and blanks
+and compare tracked files with the local pins offline. The standalone attachment
+check downloads two public files and needs no clone. Rebuilding the comparison
+corpus at the end needs network access even with a clone. If a download fails,
+leave that result unverified. To obtain a checkout for the local checks:
 
 ```sh
 git clone --depth 1 https://github.com/yutapr0117-design/portfolio && cd portfolio
