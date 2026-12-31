@@ -1,0 +1,13 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "source": "- A right the author entrusted to a collecting society before applying the Dedication is outside it, and\n  a recipient may be asked to pay the society (#341). The Dedication asks for no royalty, which is what OSD 1\n  speaks of, but the recipient's position differs from one Work to another, and ACD-1.4 does not say so.",
+  "prior": "- A right the author assigned or entrusted to a collecting society before applying the Dedication stays with\n  the society, and a recipient may be asked to pay it (#341). The Dedication asks for no royalty, which is\n  what OSD 1 speaks of, but the recipient's position differs from one Work to another. ACD-1.7 says so:\n  under Section 2.5(a) the Dedicator need not withdraw the right from the society or act against it while\n  that arrangement continues on the terms then agreed, or as later changed without the Dedicator's\n  agreement. The Dedicator waives, so far as it can, any right to collect royalties directly from You for\n  the use of the Work, but may go on receiving what the society distributes, including out of what You pay\n  it. The Dedicator must identify the society, the material and the rights in a form that accompanies the\n  Work; where a Dedicator does not do that, the recipient cannot tell from the Work.",
+  "trial": "- Section 2.4 makes the licences royalty-free. A society may still seek payment under an earlier assignment or management arrangement (#341). Entrusting a right does not by itself tell us who owns it. Under §2.5(a) the Dedicator need not withdraw the right or act against the society while the arrangement continues on the original terms or on terms changed without the Dedicator’s agreement. Recheck that exception after an agreed change. The Dedicator waives direct collection as far as it can and must identify the organisation, material and rights with the Work. That disclosure does not determine what the society can collect.",
+  "evidence": {
+    "2.5": "assigned or entrusted it before applying this Dedication",
+    "2.4": "worldwide, royalty-free",
+    "6.1": "makes no representation that the Work is free of such rights"
+  },
+  "risk": "従来案の stays with the society は委託についても所有権の移転を前提とし、管理団体に対する行動の例外を広く見せる。直接徴収の放棄だけで第三者の請求は解決しない。",
+  "test": "委託後の料率変更を本人が承諾した場合と承諾しない場合を対照する。例外の適用を再確認する場面と、管理団体が現実に徴収できるかを区別する。"
+}
