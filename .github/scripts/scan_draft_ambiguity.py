@@ -150,6 +150,19 @@ def priority_graph(flat: dict[str, str]):
     return mentions, edges
 
 
+def term_used(term: str, text: str) -> bool:
+    """定義語の先頭の定冠詞だけは文頭と文中で形が変わる。
+
+    >>> [term_used("The Steward", s) for s in
+    ...  ("The Steward", "by the Steward", "the steward", "the Stewardship", "a former Steward")]
+    [True, True, False, False, False]
+    >>> term_used("Work", "their works")
+    False
+    """
+    pattern = r"[Tt]he " + re.escape(term[4:]) if term.startswith("The ") else re.escape(term)
+    return bool(re.search(r"\b" + pattern + r"s?\b", text))
+
+
 def defined_terms(text: str) -> dict[str, str]:
     """{語: 定義した条}。'"X" means' / '"X" includes' / '(the "X")' の形。"""
     out = {}
@@ -603,7 +616,7 @@ def main(argv: list[str]) -> int:
         found["v"].append(f"§{k}: 「{c[:140]}」 —— 最後の Y は列の項か、前置詞の目的語か")
     # (c) 使われない定義
     for t, k in terms.items():
-        uses = [c for c, v in flat.items() if c != k and re.search(r"\b" + re.escape(t) + r"s?\b", v)]
+        uses = [c for c, v in flat.items() if c != k and term_used(t, v)]
         if not uses:
             found["c"].append(f"「{t}」 (§{k} で定義・他の条で使われない)")
     # (j) 優先の連鎖
