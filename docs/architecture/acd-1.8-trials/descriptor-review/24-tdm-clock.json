@@ -1,0 +1,26 @@
+{
+  "field": "reservationsAndLimits.tdmReservation",
+  "review": "OSD 6 / New licence criterion 4",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "6.2"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "3.1"
+    }
+  },
+  "trial_clauses": [
+    "1.10",
+    "3.1",
+    "8.2"
+  ],
+  "example": "After release the Dedicator posts a site-wide exclusion without naming works. Later it adds the exact Work identifier. Compare reliance on each signal with the act of issuing it.",
+  "proposed_note": "Test whether a signal identifies the Work before calling its creation a covenant breach. Separately test the broader disclaimer of reliance and the power to withdraw. A site-wide rule might identify a work by context. Preserve that uncertainty when assessing remedies.",
+  "reject_if": "Reject inferring identical breach and remedy results for every signal solely from a common no-reservation flag.",
+  "evidence_sha256": {
+    "cf5664b5": "c983fdc6125268f5d3191e8d87d236d16a44b82569f27758d9fc903764373720",
+    "PR 22414 at 5684b8d5": "0f64ae7d41e34f1ccd7a3fff60afa25a142a70cd91df4f33126a8bb7e1cb36a8"
+  }
+}
