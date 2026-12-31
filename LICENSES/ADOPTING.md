@@ -196,7 +196,7 @@ narrow band where those assumptions fail together.
    at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
    later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
    repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
-   marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to
+   marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material. Section 2.1 also covers each separable part of the identified Work. If you dedicate a toolkit, a recipient may extract and redistribute its standalone converter under Section 4.2. A sibling plug-in that your narrower notice assigns to other terms keeps those terms. Keep a root index pointing to
    it so a buyer still sees it. In the United Kingdom a licence
    binds a later owner except a purchaser in good faith for value without notice of it, or a person
    deriving title from such a purchaser (CDPA 1988 s.90(4)), and a buyer who never saw the notice is
