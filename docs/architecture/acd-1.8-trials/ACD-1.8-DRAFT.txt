@@ -469,8 +469,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        OR THE USE OF THE WORK OR OF ANY RESULT, EVEN IF ADVISED OF ITS
        POSSIBILITY. Section 8.2 does not limit:
 
-       (a)  liability for death or personal injury resulting from negligence, or
-            for fraud, wilful misconduct, or gross negligence;
+       (a)  liability for death or personal injury resulting from negligence,
+            including negligence for which the Dedicator is vicariously liable,
+            or for fraud, wilful misconduct, or gross negligence;
 
        (b)  any other liability that the law does not permit to be limited; or
 
