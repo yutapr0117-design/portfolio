@@ -1,0 +1,22 @@
+{
+  "focus": "Construction · law and forum",
+  "question": "A translation conflicts with the English text and a court in one country finds a clause unenforceable. What applies in another country?",
+  "fields": {
+    "/reservationsAndLimits/governingLawSpecified": {
+      "1.4": [
+        "15.3",
+        false
+      ],
+      "1.6": [
+        "9.3",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "9.3": "neither governing law nor forum. This English text prevails over translations",
+    "9.2": "If it cannot be reformed, it is treated as severed there only"
+  },
+  "reading": "Use English to resolve the textual conflict. Do not select a governing law or forum from that rule. Evaluate local reformation first, with severance confined to that jurisdiction if reformation fails.",
+  "reject": "English priority selects English courts and a local holding automatically removes the clause worldwide."
+}
