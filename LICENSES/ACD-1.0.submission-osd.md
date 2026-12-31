@@ -105,6 +105,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  **Hold the field fixed.** Two publishers index the same manual, one by hand and the other by an automated process. Both can reproduce and adapt the manual within [§§4.1–4.3](ACD-1.4.txt#L222-L240). Automated indexing is named in [§1.7](ACD-1.4.txt#L109-L115). A wholly manual index cannot rely on that fact for the result provisions in §§6.4 and 8.4. The objection worth testing is whether those additional assurances give one method an advantage. The shared permission answers the field question without assuming identical patent coverage.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
