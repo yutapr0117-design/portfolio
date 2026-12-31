@@ -1,0 +1,33 @@
+{
+  "focus": "Names · nominative reference",
+  "question": "A compatibility table truthfully identifies the upstream program. Marketing then places the upstream logo on an approval badge. Are these uses equivalent?",
+  "fields": {
+    "/reservationsAndLimits/trademarkGrant": {
+      "1.4": [
+        "11.1",
+        false
+      ],
+      "1.6": [
+        "6.2",
+        false
+      ]
+    },
+    "/outOfScope/0": {
+      "1.4": [
+        "11.1",
+        "trademarks, service marks, trade names, logos, personal names"
+      ],
+      "1.6": [
+        "6.2",
+        "trademarks, service marks, trade names, logos, personal names"
+      ]
+    }
+  },
+  "trial": {
+    "6.2": "does not restrict nominative reference",
+    "5.4": "on nominative reference that Section 6.2 describes",
+    "6.3": "endorsed, approved, sponsored"
+  },
+  "reading": "Keep the absence of a trademark grant beside the nominative-reference language. Evaluate the badge separately for a claim of endorsement and any rights needed for the logo.",
+  "reject": "A truthful compatibility reference is prohibited merely because no trademark licence is granted, or it authorises an approval badge."
+}
