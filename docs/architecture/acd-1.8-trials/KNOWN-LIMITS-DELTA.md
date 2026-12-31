@@ -98,6 +98,23 @@
 24. **9.1 が、一人に広く別の一人に狭い読みを決めない**（1 文・LH なし。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-TEXT29-2024 の Z22・統合 b8fafd が回した）: 9.1 は *"the reading that gives more"* を選ぶが、ある読みが受け手 A に多く、受け手 B（たとえば A の素材の寄与者でもある人）に少ない時、誰にとっての「多く」かを言わない。逆側: 多くの場面で受け手は同じ向きに得るので、細い点として書き、割れに数えない。
 25. **1.7 で、出願中の請求項の「支配」をどう測るか**（§3 の 25 項へ・細い点で割れに数えない。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-IMPACT18-2153 の E008。前の WEAVE17-0593〜0597 と同じ所だが、開示に無かった）: 1.7 の末文 *"an application the Dedicator owned or controlled"* の *controlled* は第 2 文の定義で測る。出願はまだ *"claim of a patent"* ではないので、*"otherwise to make as to it the covenant in Section 2.5"* の枝で測る読みと、登録の後に許諾できたかを前倒しで測る読みに割れる。逆側: 後者を字にする案（+24）は仮定の事実を要する。どちらの読みでも、2.5(b) の約束は登録の後の請求項に届く。想定問答に 1 問（"How does Section 1.7 test control of a pending application?"）。
 26. **受け手が Work を自作と偽る時**（新しい項・LH を立てるかは台帳を見る日に決める。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-D18-2000 の D18-0006。同じ点を Claude Duet の PR 21900 の読みでも見つけた。1.6 と 1.7 の開示・台帳を plagiar・authorship・claims to have authored で grep して 0）: 6.3 の除外は *"a false representation that the Dedicator authored, endorsed, approved, sponsored or is associated with a work"* だけで、2.6 は人格権を侵すはずの行為の全部に同意する。だから、受け手が Work を自作と偽っても、献呈者は人格権を主張できないと読める。人格権でない請求が 2.5(d) の *"by reason of its being such a use"* に入るかは割れ、BGH I ZR 179/22 の側の法では 2.6 が及ばない読みも残る。同じ項に 6.1 の *"affects no right held by anyone other than the Dedicator"* も書く（学術の規範や刑事の法は残る —— 開示が「盗用を許す」と宣伝する文に読まれないため）。逆側: 盗用を除外に足す案（+14）は、許された翻案を「自分の作」と名乗る場面との境界の争いを生み、受け手への約束を狭める。1.6 を適用しているので、1.6 の開示にも同じ項を置く（次の PR・ドシエ）。
+### 項目26の再現表（ACD-1.8 §2.5(d), §2.6, §6.3）
+
+項目26の読みを、献呈者を名乗る虚偽と、受け手が Work 自体を自作と名乗る虚偽に分けて再現する。
+
+| 場面 | 本文から直接読める境界 | 残る問い |
+| --- | --- | --- |
+| R が `ACD-1.8 was authored and approved by D` と表示 | §6.3 は Dedicator についての false representation を明示的に除外する | 別法上の救済はこの表の対象外 |
+| R が D の Work を改変せず `Written entirely by R` と表示 | §2.6 は作者名の省略を例示するが、R の自作主張を定めない | §6.3 が R の主張まで扱うか、§2.5(d) の請求主体が誰かは本文だけで決まらない |
+| `Based on Work by D; changes by R` と表示 | 出所と変更者を分ける対照例になる | ACD は著作者性や表示の法的効果を決めない |
+
+未採択の英文開示案:
+
+> This Dedication does not decide whether a recipient's claim to have authored the Work is a false representation, or what remedy another law supplies. Section 6.3 expressly addresses false representations about the Dedicator; Section 2.6 addresses the Dedicator's Moral Rights. Neither statement determines authorship or creates permission to misrepresent it.
+
+受け手には「人格権の放棄」が自作表示の許可ではないことを示す効果があり、献呈者には、§6.3 の明示対象と受け手の表示を混同しない確認点が残る。逆に、この案を採ると自作表示が常に違法だと誤読されうるため、別法の救済や著作者性を本文で決めない限界を維持する。本文、凍結版、申請対象、適用版、判定結果は変更しない。
+
+作成者: OpenAI Codex (ChatGPT) · AI-generated。本文への採否、法的レビュー、OSI の判断は未了。
 27. **議題 220 の開示案（10.2・適用先が見つからないとき）**。[乙の決定と移す日の作業](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L153-L154)（5/0/0、本文維持。材料 J18 W30 は OpenAI Codex、合議は Claude）。以下は移す日の英文案で、採決した字ではない。A の議題 210 は[狭い通知で何を除くか](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L536-L546)を決めた。ここでは逆に、最初に何に適用したかを問う。
 
     **開示に移す案**
