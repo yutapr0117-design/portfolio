@@ -1,0 +1,23 @@
+{
+  "focus": "OSD 2 · source availability",
+  "question": "The release contains a generated bundle and a link to a repository that has since moved. Can a reviewer confirm access to the corresponding editable files from the licence alone?",
+  "fields": {
+    "/requirements/sourceDisclosure": {
+      "1.4": [
+        "10.2",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "including source and object code",
+    "4.2": "state changes, disclose source",
+    "8.1": "keep available the Work"
+  },
+  "reading": "Cite permission for both forms and the absence of a disclosure duty. Verify the preferred editing form separately by release, commit, build inputs and working retrieval path. Record missing evidence as unknown.",
+  "reject": "A false disclosure flag proves that every distributed binary comes with corresponding source."
+}
