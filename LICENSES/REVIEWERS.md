@@ -452,10 +452,18 @@ the pinned public file. A successful download alone says nothing about the saved
 ```
 
 ```sh
-# Counts lines matching the listed names or HTTP(S) URL prefixes only; other
-# names need inspection (grep exits 1 when nothing matches).
-# None of the listed names or URL prefixes appears in the licence body  → expect 0
-grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
+# Count matching lines only below the 80-hyphen separator. Expect 0.
+# Other names still need inspection. Treat a missing separator or read
+# error as a failure, including when running under sh -e.
+LC_ALL=C awk '
+  /^-+$/ && length == 80 { separators++; next }
+  separators && tolower($0) ~ /yokoi|portfolio|github|https?:\/\// { hits++ }
+  END {
+    if (separators != 1) exit 2
+    print hits + 0
+    exit (hits != 0)
+  }
+' LICENSES/ACD-1.4.txt
 
 # Placeholders, each blank counted once, in <...> or [...] form: only
 # §16.1's notice template, which the adopter fills in
