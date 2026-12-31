@@ -164,7 +164,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (a)  as to the Work or anything derived from it, where the infringement
             is caused by subject matter in the Work, alone or combined with
             material with which it is designed, documented, or reasonably
-            expected to be used; or
+            expected to be used, but not where the other material alone causes
+            the infringement; or
 
        (b)  as to Computational Use or a Result, where the infringing feature is
             one that the Work teaches or embodies, that is extracted from its
