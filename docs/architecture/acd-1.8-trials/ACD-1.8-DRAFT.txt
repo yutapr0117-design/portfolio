@@ -381,8 +381,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   6.2  This Dedication grants no right in a trademark, trade name, logo, or
        personal name. Section 6.2 does not restrict nominative reference,
-       including stating truthfully what the Work is, where it came from, and
-       who made it.
+       including truthfully identifying the Work, its origin, its makers or the
+       version tested in a comparison.
 
   6.3  Sections 2.5(c), 2.5(d), and 2.6 do not reach a false representation that
        the Dedicator authored, endorsed, approved, sponsored or is associated
