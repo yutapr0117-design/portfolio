@@ -72,8 +72,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > **English:** None. Section 4.3 excludes conditions on field of use, on *"the identity,
 > character, size, revenue, or purpose of the user"*, on the scale of use, and on any
 > restriction as to persons, groups, technologies, endeavours, or jurisdictions. Section 6.1
-> permits Computational Use for any purpose, so far as the Dedicator's Covered Rights and the patent claims Section 8 reaches are concerned. There is no acceptable-use policy and no scale
-> threshold.
+> permits Computational Use for any purpose, so far as the Dedicator's Covered Rights and the patent claims Section 8 reaches are concerned. ACD sets no acceptable-use policy or scale threshold for your copy. A provider running the Work without supplying a copy can set rules for that service (§5.2, final paragraph). A restriction on running your own copy raises a separate §5.2(b) question if the Dedicator imposed it.
 
 **Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
 
