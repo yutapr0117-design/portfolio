@@ -130,9 +130,9 @@
       "observedValue": true,
       "descriptorClause": "4.1",
       "relatedClause": "11.4",
-      "scenario": "A business sells a product containing a recording of an identifiable speaker.",
-      "supportedReading": "The Covered Rights licence permits commercial purposes.",
-      "unsupportedInference": "The commercial-use flag establishes the speaker's consent to an advertising campaign."
+      "scenario": "A paid advertisement reuses a recording with two voices, the Dedicator’s and a guest’s. Assume the advertisement makes no false representation.",
+      "supportedReading": "The commercial purpose is allowed under the Covered Rights licence. Assess the Dedicator’s own conduct under section 5.2(d) separately. Section 11.4 grants no publicity right in either voice and the promise does not bind the guest.",
+      "unsupportedInference": "A commercial-use flag can be copied into both speakers’ release forms as consent to advertising."
     },
     {
       "version": "ACD-1.4",
