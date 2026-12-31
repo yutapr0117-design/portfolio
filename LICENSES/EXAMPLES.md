@@ -140,6 +140,8 @@ A recipient already practising an ACD-licensed invention brings an unrelated pat
 
 Now suppose the recipient joins litigation against a third party concerning the same invention. Section 8.2 also names participation in patent litigation against any other person. The change of defendant and the subject of the dispute therefore supply no ACD termination trigger. The separate question of which acts were licensed still turns on §§8.1 and 8.4.
 
+Suppose A and B contributed and each supplied a patent licence. The recipient brings a patent claim against A alone alleging infringement by the software. [MS-PL §3(B)](https://opensource.org/license/ms-pl) ends the patent licence from that contributor. It does not say B’s grant ends with it. Under ACD-1.4 §8.2 the litigation itself ends neither grant. This says nothing about which claims were covered initially.
+
 ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.5](ACD-1.4.txt#L427) · [§8.4](ACD-1.4.txt#L411).
 
 ### Uncertain authorship in a generated module
