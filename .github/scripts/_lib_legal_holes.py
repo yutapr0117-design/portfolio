@@ -561,7 +561,12 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     marks = [m for m, _attrs in found]
     if marks:
         n = int(marks[-1])
-        attrs = dict(a.split("=", 1) for a in found[-1][1].split())
+        pairs = [a.split("=", 1) for a in found[-1][1].split()]
+        attrs = dict(pairs)
+        if len(pairs) != len(attrs):
+            why.append("開示の読みで同じ属性が複数回指定されている")
+        if any(not value for _, value in pairs):
+            why.append("開示の読みで値が空の属性がある")
         unknown = sorted(set(attrs) - set(DISCLOSURE_KEYS))
         if unknown:  # 読めない名前は黙って捨てない (綴りの誤りで照らしが外れる)
             why.append(f"開示の読みの印に読めない名前: {unknown} (使えるのは {list(DISCLOSURE_KEYS)})")
@@ -847,6 +852,9 @@ def selftest_errors() -> list[str]:
     # 名前つきの sha (2026-12-15): raw-sha256 は提出の本文と照らし、body-sha256 は照らさない (記録)。読めない名前・形の崩れた raw は止める
     named = lambda attrs: disc.replace("<!-- DISCLOSURE-READING: 3 -->", f"<!-- DISCLOSURE-READING: 3 {attrs} -->")
     good = "cccccccc" + "0" * 56
+    for attr in ("raw-sha256=dddddddd raw-sha256=cccccccc", "raw-sha256=", "body-sha256="):
+        if exhausted_status(named(attr), good)[0]:
+            errs.append(f"開示の読みの不完全な属性を受理: {attr}")
     if not exhausted_status(named("raw-sha256=cccccccc0000 body-sha256=eeeeeeee"), good)[0] \
             or exhausted_status(named("raw-sha256=dddddddd body-sha256=eeeeeeee"), good)[0] \
             or exhausted_status(named("raw-sha=cccccccc"), good)[0] \
