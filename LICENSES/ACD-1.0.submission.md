@@ -330,6 +330,8 @@ this one should be listed.
        raise SystemExit(f"Check the License URL in A.0 against {url}")
    expected = inputs[root / "LICENSES" / f"{version}.txt"]
    with urlopen(url, timeout=30) as response:
+       if response.geturl() != url:
+           raise SystemExit("Public URL redirected. Check the final location before filing.")
        if response.status != 200:
            raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
        if response.read(len(expected) + 1) != expected:
