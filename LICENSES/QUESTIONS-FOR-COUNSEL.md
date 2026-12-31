@@ -283,9 +283,9 @@ expressly address trained models and outputs, which none of the 141 approved lic
 equivalents. ACD-1.4 now defines it in §8.5 (a claim the Dedicator can license, at the time
 in question, without breaching an obligation to or paying another person; errata E39) — whether
 that definition is the right one is part of the question.
-(b) A causal limit with no threshold may be read as too indefinite to operate, or as reaching any
-model that has once processed the Work; the 1.4 wording tests the infringing feature rather than the
-model, and a licensee must show that the feature results, in whole or in part, from the content of the Work, or that the Work teaches or embodies it. (c) We have not examined how an unconditional,
+(b) Section 8.4 tests the infringing feature. It must derive at least in part from the Work's content.
+A feature the Work teaches or embodies qualifies on that point. If training records are unavailable, who bears the burden
+of proof in the forum, and what other evidence could establish that connection? (c) We have not examined how an unconditional,
 non-terminable patent licence to the public interacts with the Dedicator's other patent licensing.
 One form of that interaction was raised against CC0 in 2012: Bruce Perens wrote that a party that
 *"has licensed a patent and dedicates the software exercising that patent is obligated to help the
