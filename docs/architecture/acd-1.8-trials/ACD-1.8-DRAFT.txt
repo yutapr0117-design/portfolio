@@ -311,15 +311,14 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        measure restricting access to or use of a copy of the Work made
        available, or invoke against You any law concerning circumvention of such
        a measure. The Dedicator authorises the circumvention of any such
-       measure, and the removal or alteration of any information that identifies
-       the Work, its author, a holder of a right in it, or terms of its use,
-       including any number or code representing that information (except an
-       alteration making a false representation described in Section 6.3), in
-       each case applied or attached, at any time, by or on behalf of the
-       Dedicator to a copy of the Work that has been made available, for the
-       purpose of any use this Dedication permits or purports to permit. The
-       Dedicator waives any power under such a law or a law concerning such
-       information to forbid either.
+       measure, and the removal or alteration of information identifying the
+       Work, its author, a rightsholder or terms of use (including numbers or
+       codes representing that information), except for alterations that make a
+       false representation under Section 6.3, in each case applied or attached,
+       at any time, by or on behalf of the Dedicator to a copy of the Work that
+       has been made available, for the purpose of any use this Dedication
+       permits or purports to permit. The Dedicator waives any power under such
+       a law or a law concerning such information to forbid either.
 
   5.3  The Dedicator covenants not to assert that, for want of consideration or
        formality, this Dedication is revocable or ineffective. To the fullest
