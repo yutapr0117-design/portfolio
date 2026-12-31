@@ -1,0 +1,28 @@
+{
+  "field": "permissions.modelAndOutputUnencumbered",
+  "review": "New licence criterion 2 / OSD 9",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "6.4"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "4.1"
+    }
+  },
+  "trial_clauses": [
+    "1.8",
+    "4.1",
+    "5.1",
+    "5.5",
+    "5.6"
+  ],
+  "example": "Compare weights a recipient derives from a dedicated program with weights the Dedicator independently supplies under a paid model service. In both cases a verbatim code fragment can be recovered.",
+  "proposed_note": "No ACD condition follows merely from producing a Result as recipient. Recheck rights in separately supplied material, especially the Dedicator's own model. Isolate any actual Work copy before applying that distinction.",
+  "reject_if": "Reject both universal clearance of the paid model and a restriction on reusing the copied program solely because it arrived inside that model.",
+  "evidence_sha256": {
+    "cf5664b5": "48cf22e6c35e1628313b976f960ba463709dc6072e8d7685bf625d862a7a735f",
+    "PR 22414 at 5684b8d5": "147abe17a1f7e786b25c3e69736895d3913c6fa65f73fee5d83af8f523a07971"
+  }
+}
