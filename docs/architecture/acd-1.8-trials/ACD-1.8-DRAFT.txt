@@ -363,11 +363,11 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        or covenants nothing as to a right in such material other than a right in
        the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(b)
        or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
-       material against extracting or re-utilising what is the Work. The
-       Dedicator waives any power under a law on circumvention to forbid the
-       circumvention of a measure it applies to that material, to the extent the
-       circumvention is done in order to exercise, as to what is the Work, a
-       permission this Dedication gives.
+       material against locating the Work in that material for extraction,
+       extracting it or re-utilising it. The Dedicator waives any power under a
+       law on circumvention to forbid the circumvention of a measure it applies
+       to that material, to the extent the circumvention is done in order to
+       exercise, as to what is the Work, a permission this Dedication gives.
 
 6. LIMITS
 
