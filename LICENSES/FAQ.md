@@ -362,7 +362,10 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > distribution, Section 4.5's last sentence does not permit You to impose on that material
 > anything Section 5 forbids. Section 10.1 likewise excepts Your capacity as a Dedicator.
 > Keeping the original notice in place is not, by itself, a statement that You dedicate Your own
-> changes or additions. If You want them dedicated, put Your own notice on them; if You do not, mark them.
+> changes or additions. For a fork you distribute independently, identifying the scope of your own
+> additions can help readers. ACD does not require you as a recipient to mark changes (§10.2).
+> If you later submit the additions for inclusion upstream, check §§1.9 and 2.6 at submission time.
+> A qualifying Contribution is dedicated by default unless you state otherwise when submitting it.
 
 **ただし §4.6** —— あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めず、
 **受領者と本 Dedication の関係を切らない**。fork を閉じた条件で配っても、元の Work に
