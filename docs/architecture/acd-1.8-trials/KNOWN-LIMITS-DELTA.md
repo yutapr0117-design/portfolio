@@ -66,6 +66,36 @@
 9. **議題 200 の束 7 の残り**（5.5(b) の字は変えない）: 1.7 の 29 項に 12-28 に足した第 3 の点（写しを配るだけで何も動かさないサーバ）を、1.8 の 29 項へそのまま運ぶ。
 10. **5.6 の「抽出」の範囲**（割れ・LH を立てる。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100015 と §5.6 の場面 80 組・統合 b8fafd の下読み）: *"The Dedicator covenants not to assert rights in that material against extracting or re-utilising what is the Work"* は行為を名指すだけで、途中で失敗した抽出の試みと、作品の位置を探すために周りの素材を読む処理が入るかを言わない。受け手に広い向き（試みも抽出の行為）の読みが自然だが、字には無い。台帳の LH-127（回避の放棄の限り）と LH-46（DB 権）はこの場面を持たない。本文に *"reasonably necessary"* を足すと「何が合理的か」の争いが新しく生じるので、開示に留める。
 11. **2.5(a) の識別が素材ごとに分かれない**（開示の 1 文と想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100012 と §2.5(a) の場面 20 組）: *"the organisation, the material, and the rights it so assigned or entrusted"* は、1 団体が素材 X の複製権と素材 Y の送信権を持つとき、3 つを並べるだけでは「X の送信も委ねた」と読まれうる。これは献呈者の識別の約束で、識別を誤っても受け手の許しは狭まらない（4.1）。想定問答で「素材ごとに権利を対応づけて示す」と答える。逆側: 字で閉じる案（部分ごとの列挙・+2）は、項目の多い献呈者に費用を課す。E107（団体自身の徴収）は残る。
+
+### 項目11の再現例（対応表を省いた記録）
+
+次の記録は、同じ管理団体 O が、素材 X では複製権だけ、素材 Y では公衆送信権だけを受託した事実を表すものとする。
+
+| 記録 | 素材 | 権利 |
+| --- | --- | --- |
+| O | X, Y | reproduction, communication |
+
+この平たい列挙は、正常な対応 (O, X, reproduction) / (O, Y, communication) と、誤った対応 (O, X, communication) / (O, Y, reproduction) の両方を許してしまう。受け手と自動システムは、どの素材について直接の徴収が残り得るのかを、記録だけから再現できない。
+
+対照として、素材ごとに一つの組を記録する場合は対応が一意になる。
+
+| organisation | material | rights assigned or entrusted |
+| --- | --- | --- |
+| O | X | reproduction |
+| O | Y | communication |
+
+同じ団体に同じ権利を複数素材について委ねた場合は、その権利を各素材の行に明示する。これは管理団体との契約の有効性や、どの法域で徴収が許されるかを決めるものではなく、§2.5(a) の同梱識別を読み手が同じ入力から再現するための記録形式である。
+
+**合議へ渡す未採決の英文開示案**（本文へ採用済みとは扱わない）:
+
+> The identification required by this paragraph is a set of records, each naming one organisation, one material, and the rights that organisation assigned or entrusted in that material; listing those categories separately is not enough to identify their correspondence.
+
+- **受け手**: 行ごとの対応なら、直接徴収の放棄が及ぶかを素材単位で再確認できる。平たい列挙なら過少・過大の両方の読みが残る。
+- **献呈者**: 形式を明確にすれば誤った権利範囲の表示を避けられる一方、素材が多い場合の記録負担が増える。
+- **自動システム**: 3列の対応表を入力単位として扱い、集合の順番や並びから対応を推測しない。これは機械に法的結論を委任する提案ではない。
+- **逆側のリスク**: 本文に行形式を義務付けると、同等に明確な別形式を不必要に排除し、管理団体の記録費用を増やす。採否は合議と本文手続に委ね、ここでは再現可能な開示に留める。
+
+作成者: OpenAI Codex (ChatGPT) · AI-generated。独立の法律家レビュー、合議、本文への採用は未了。
 12. **2.4 で、適用の後に成立した法人がいつから許諾を持つか**（想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-0461）: *"Each person holds these licences directly from the Dedicator … even without that person's prior receipt or action"* は始期を言わない。成立の前に持つことはできないので、成立の時から持つと読むのが自然で、字を足す要は低い。設立の前にした行為（発起人の行為）が誰に帰すかは会社の法の問い。逆側: 始期の文を足すと、成立の前に法人のためにした行為は許しの外だと読む種になる。
 
 **英語の想定問答（再現用）**
