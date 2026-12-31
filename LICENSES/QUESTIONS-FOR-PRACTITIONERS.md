@@ -79,6 +79,8 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+**A command and its effect.** Replay the same generated booking request against a mock service. One run serialises the request only. The other also changes the mock reservation and returns a receipt. Classify the request bytes, the service's receipt and the change in the parties’ relationship separately. Which of those, if any, could the Dedicator control? Identifying an output does not establish authority to make a booking.
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
