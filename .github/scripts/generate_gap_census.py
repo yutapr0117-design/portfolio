@@ -136,11 +136,12 @@ def load_sources(meta):
             continue
         try:
             data = (CACHE / (lid + ".txt")).read_bytes()
-            if not data.strip():
+            body = data.decode("utf-8")
+            if not body.strip():
                 raise ValueError("本文が空")
             if hashlib.sha256(data).hexdigest() != digest.lower():
                 raise ValueError("本文の sha256 が _meta.json と違う")
-            sources[lid] = data.decode("utf-8")
+            sources[lid] = body
         except (OSError, UnicodeError, ValueError) as exc:
             errors.append(f"{lid}: {exc}")
     if errors:
