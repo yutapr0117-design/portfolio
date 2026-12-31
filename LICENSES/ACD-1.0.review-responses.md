@@ -873,8 +873,9 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > sentences. The result for a recipient is the same, because ACD-1.4 adds no restriction; the Dedicator
 > has only the plain statement above to rely on.
 >
-> The other direction does not work. GPL code does not become free of the GPL by being placed in a work
-> under ACD-1.4 (Section 2.7).
+> In the other direction, distinguish the owners. Section 2.7 cannot remove a third party’s GPL terms.
+> If the sole owner independently offers its own contribution under ACD-1.4 (§16.3), the recipient
+> can rely on that separate permission for that contribution. A GPL-only dependency stays outside it.
 
 **2026-12-26 に書いた（issue 21619）**: 旧い短答は ACD-1.0 の §4.5 を引き、「妨げる条件は見当たらない」で止まっていた。1.4 の §4.5 には 1.0 に無い末文（Dedicator である素材に §5 が禁じることを課せない）が在り、自分の素材を自分の GPL のプログラムに入れる人には、旧い答えが足りない。
 **根拠**: 両立は審査で実際に問われてきた。BSD-2-Clause-Patent は、特許の許諾を明示しながら GPL-2.0 と両立する寛容型が要ることを提出の理由にして承認された（[提出の文](rounds/2011-to-2017-license-lists-cc0-patents-and-bsd-patent-cited-observed-1of2.txt#L595)・`against-2.md` #235）。ACD が埋めると言う隙もその隣に在るので、両立しなければ隙の主張も弱くなる。GPL-3.0 の本文は、2007-06-29 に `license-discuss` へ提出された写しに当てた（5 条と 7 条は、別に持つ GPL-3.0 の配布物と空白を除いて一致した）。
