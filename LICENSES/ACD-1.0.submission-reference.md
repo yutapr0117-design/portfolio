@@ -350,7 +350,7 @@ although UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent below carry fewer kinds 
 [Apache-2.0](https://opensource.org/license/apache-2.0) §2 grants copyright permission over
 the Work and Derivative Works. Its **patent** grant is different: §3 licenses the listed acts
 with the Work only under claims licensable by the Contributor and necessarily infringed by
-the Contribution alone or by its combination with the Work to which it was submitted.
+the Contribution alone or by its combination with the Work to which it was submitted. The identity of “You” can differ too. For a corporate group, check the control relationships in [Apache §1](https://opensource.org/license/apache-2.0) before applying §3. [ACD-1.4 §§1.4 and 1.6](ACD-1.4.txt#L84-L107) do not define one licensee by combining entities under common control. A sister company’s filing therefore tests both the identity of the litigant and the separate question of termination.
 Section 3 terminates patent licences for that Work when the recipient institutes patent
 litigation alleging direct or contributory infringement by the Work or an incorporated
 Contribution; it does not terminate them for every unrelated patent suit. Section 4 separately
