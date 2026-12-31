@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -208,6 +208,10 @@ ACD のどの版も、適用したのは steward 自身のこのリポジトリ�
    **2026-11-30 整理**: 旧文は 1.1〜1.4 の確定履歴に「申請の日に確定する最新版」という指示を重ねていた。
    確定の履歴は `FROZEN.md`、現在の提出対象と切替の条件は上記の単一ソースで確かめる。
 6. **（未実施）** OSI の**承認申請**は `license-review@lists.opensource.org`（[公式の購読ページ](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)で登録し、確認メールへの応答を済ませてから投稿）。
+   **本申請の宛先を確かめる任意の照合**（2026-12-31）　手順 2 の最終 EML に
+   `python3 .github/scripts/verify_submission_message.py --eml /path/to/message.eml --review-destination`
+   を使うと、添付に加え To/Cc に申請先があるか、事前相談先にも同報していないかを調べられる。
+   宛先を変えたら書き出し直す。別名や Bcc だけの送付は手元で確認する。事前相談ではこのオプションを外す。
    公開規則は提出者に購読と質問への応答を求める。購読できたことと投稿が公開アーカイブに届いたことは別で、後者は `submission.md` §D の手順 5 で確かめる。
    SPDX の窓口は https://tools.spdx.org/app/submit_new_license/
    —— 現在開いているのは `license-discuss` のスレッドであり、**この 6 は行っていない**
