@@ -166,6 +166,9 @@ def attachment_selftest_errors() -> list[str]:
                 ("identical duplicate", row + "\n" + row, True),
                 ("missing row", "", True),
                 ("incorrect hash", row.replace(sha, "0" * 64), True),
+                ("embedded grouping", row.replace(f"{words} words", f",{words} words"), True),
+                ("separator alone", row.replace(f"{lines} lines", ", lines"), True),
+                ("oversized", row.replace(f"{lines} lines", "9" * 5000 + " lines"), True),
                 ("incorrect count", row.replace(f"{words} words", f"{words + 1} words"), True),
             )
             for name, text, bad in cases:
@@ -194,6 +197,9 @@ def attachment_problems(version: str) -> list[str]:
     m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
     if not m:
         return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
+    for value in m.group(1, 2):
+        if len(value) > 32 or not re.fullmatch(r"[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+", value):
+            return ["添付: 行数と語数は数字のみ、または 3 桁ごとのカンマ区切りが必要"]
     said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
