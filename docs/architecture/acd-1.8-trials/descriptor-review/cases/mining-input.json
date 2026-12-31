@@ -1,0 +1,23 @@
+{
+  "focus": "Text and data mining · inputs",
+  "question": "A corpus includes dedicated articles and an appendix placed wholly under other terms by the same publisher at release. Can a single job treat both as dedicated?",
+  "fields": {
+    "/permissions/textAndDataMining": {
+      "1.4": [
+        "6.1",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.9": "text and data mining",
+    "2.2": "any Computational Use of the Work",
+    "10.2": "a narrower notice puts wholly under other terms"
+  },
+  "reading": "Identify each item under §10.2 before applying the mining definition and grant. Retain the separate basis for the appendix. The boundary follows the notice and its timing even if the job processes one archive.",
+  "reject": "A dataset-level mining permission overrides every timely, narrower exclusion inside the archive."
+}
