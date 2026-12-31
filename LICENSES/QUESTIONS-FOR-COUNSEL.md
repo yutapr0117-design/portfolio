@@ -27,7 +27,7 @@ The ten questions lower the cost of asking a lawyer, but they do not define when
 | Field | Required record | If absent |
 |---|---|---|
 | Reviewer | Name, professional role, and permission to identify them | Keep status **NO LEGAL REVIEW** |
-| Text reviewed | Exact version, commit, and SHA-256 of the complete text | Treat every answer as unbound to a version |
+| Text reviewed | Version, commit and SHA-256 of the bytes examined. Distinguish the repository file, the attachment below the separator and any extract. For an extract identify its clauses and parent text | Leave any unverified link to a frozen version open. A matching extract establishes only the scope reviewed |
 | Scope | Whole licence or selected questions/clauses; jurisdictions and factual assumptions | Do not generalise a partial answer |
 | Independence | Any client relationship or conflict relevant to the opinion | Record the limitation before relying on it |
 | Findings | Per-question conclusion, contrary reading, and proposed wording or “no change” | Do not mark the corresponding question closed |
