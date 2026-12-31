@@ -28,6 +28,7 @@
 - **外向きの冊の対応表**: `swap-to-1.7/swap.json.xz` の 3,201 行（25 冊）。2026-12-28 に数えた限りでは、そのうち 855 行が 1.7 → 1.8 で字の動いた 6 条（2.2・5.6・6.1・7.2・7.5・10.1）を指す。番号だけの 311 行を除くと、当て直しは 544 行（`KNOWN-LIMITS-DELTA.md` の E）。**この数は 12-28 の枝の 6 条に限る。** 12-29 の枝では字の動いた条が 18（議題 205 の後）・30（206・207 の後）に増えた（E）。移す日の草案で数え直し、古い数との差を並べて残す（指摘の作成: OpenAI Codex (ChatGPT) · AI-generated IMPACT18-2153 の E005）。手順は `swap-to-1.7/README.md` の「その日の順」と同じで、`compose_clause_map.py` に 1.4 → 1.7 と 1.7 → 1.8 の 2 段の表を重ねて渡す。**後から `renumber_refs.py` を回さない**（同じ README）。
 - **`ACD-1.0.submission.md`**:
   - front matter の `clause-numbers` と `canonical-ref`
+  - §A の **Reusable by others** では、1.4 の §16.3 第2文を §10.3 の逐語として運ばない。起草者と無関係な団体が自分の権利に適用できる例で確かめる。*Section 10.3 allows a person who holds or may hold rights of their own to apply the text without asking or notifying its authors. The former express list of project, person, organisation, jurisdiction and field has gone.* 同じ文を使えるかと、異なる権利者でも同じ結果かは分け、後者には §1.7 の支払制約と §2.6 の効力の限界を残す。
   - 「Status of the licence itself」の段
   - §A の Canonical text の欄。行数・語数・SHA-256 は、欄に書いた `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.8.txt | shasum -a 256` を CI で実際に回した値にする（Check 472p。空の値 e3b0c442… は RED）
   - SPDX の Full name と識別子。議題 196 で名か識別子の形が変わった場合は、その形にする（Check 444）
