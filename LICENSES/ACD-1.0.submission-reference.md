@@ -285,14 +285,14 @@ This question comes before the others, so it is answered first. The quotations a
 
 **If the list's view is that Section 4 does not make this a licence**, ACD-1.4 is not a candidate for approval in its present form. `ACD-1.0.review-responses-meta.md` Q20 records that as a ground for withdrawing, not for redrafting during the review.
 
-### 2. How ACD-1.0 differs from the closest OSI-approved licences
+### 2. How ACD-1.4 differs from the closest OSI-approved licences
 
-**The gap, in one sentence, stated so that it can be falsified.** No OSI-approved instrument
-grants all three of these at once (section numbers of ACD-1.4, as in part 1): **(i)** a **patent
-licence that survives the transformation of the work into a model** and the outputs of that model
-(§8.4); **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
-(§10.1); and **(iii)** **no way for the licensor to end that patent licence under the licence's own
-terms** (§8.2). **Each has a neighbour among approved licences. The three together do not.** Naming
+**What would disprove the comparison?** One approved licence supplying all three effects would suffice.
+**(i)** ACD-1.4 grants a separate patent licence for models and outputs resulting from Computational Use.
+For each claim, check whether the Work's content supplied at least part of the infringing feature
+and whether the Dedicator owns or controls the claim (§§8.4–8.5). **(ii)** Recipients face no conditions
+on the Work in that capacity (§10.1). **(iii)** The Dedicator cannot terminate the patent licence
+under ACD (§8.2). **We found precedents for the parts but no match for the combination.** Naming
 the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
 unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134), and is not counted. This is
 checkable from the grant clauses themselves rather than from what the texts omit, and the
