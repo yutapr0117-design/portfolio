@@ -587,9 +587,9 @@ unambiguously in the new-licence track and is expected to answer the questions t
 
 | What the track asks | Where it is answered |
 |---|---|
-| What gap do existing licences not fill, compared with the most similar approved licence(s)? | §1 and §2 of this message; clause-level comparison in `ACD-1.0.comparison.md` |
-| What legal review has it had, and was it drafted by a lawyer? | §5 and §E.1 — **no legal review, not drafted by a lawyer**, stated without hedging |
-| Can others use it, or is it usable only by the submitter? | §4b below, with commands that verify each claim |
+| Which need remains after comparison with approved alternatives? | Parts 1 and 2 of this reference and the [clause comparison](ACD-1.0.comparison.md) |
+| Who drafted and legally reviewed this version? | Part 5 and [the submission packet](ACD-1.0.submission.md) §E.1 record AI drafting and no legal review. |
+| Could another licensor use it unchanged? | Part 4b separates checks on the text from hypothetical applications. Those examples supply no evidence of actual uptake. |
 
 **What is not being asked for.** Approval would place ACD-1.4 in the set of licences that meet
 the Open Source Definition. It would not make it recommended, popular, or preferred; those are
