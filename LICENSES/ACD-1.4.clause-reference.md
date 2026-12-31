@@ -236,6 +236,47 @@ holds the licences directly from the Dedicator.
 
 **1.8 を開いたとき（issue #21805）**: 直接の許諾を書いた文が在るので、*sublicensable* と *transferable* を残すかを両側で比べる。読みの元は `ACD-1.0.review-readings.md` §1.208 と `ACD-1.0.review-readings-7.md` の「再許諾」の行。Chestek 氏と Smith 氏の文は向きが逆で、どちらも個人の発言であって委員会の決定ではない。
 
+### A stranger claims the Work as theirs and sends its users bills or removal requests. What does ACD leave them? (English, added 2026-12-30)
+
+*Reference material; the owner answers in their own words.*
+
+**The users' permission stands, because the stranger never had the power to give it or take it away. What ACD-1.4 weakens is the
+author's side: someone who applies it cannot step in by suing for copyright infringement.** Nobody has put this question to ACD. It is an
+obvious objection to giving work away entirely, and it has happened.
+
+**A real case.** The photographer Carol Highsmith dedicated a large collection to the public through the Library of Congress. A licensing
+agent later [demanded $120](https://torrentfreak.com/1bn-getty-images-public-domain-photograph-dispute-is-over-161125/) for the use of one of those photographs, and the demand went to Highsmith. Highsmith sued Getty Images and others.
+On 28 October 2016 a federal court in New York dismissed all the federal claims, and in November the case ended without a ruling on the rest. Getty had
+[argued](https://assets.documentcloud.org/documents/3104590/Getty-Highsmith.pdf) that Highsmith owned no copyright in the photographs, having dedicated them. We found no published reasons, so we do not say that the court agreed.
+
+| Person | What ACD-1.4 leaves them | Good or bad for ACD |
+|---|---|---|
+| A user who received the original Work | Everything. The licence runs from the Dedicator to You (§4.1), nothing You fail to do can lose it (§2.3), and another person's terms *"do not narrow what the Dedicator has already given in respect of the Work"* (§4.6) | Good |
+| A user who received the stranger's changed version | The same permission for the part that is the Work. The stranger may hold real rights in what they added, and may put terms on it (§4.5) | Mixed. A bill for the whole can hide a small claim that is real |
+| The author, as the holder of the copyright | Little or nothing. The rights are surrendered (§3.1), and, on its own footing (§2.4), the author has promised not to assert them against You (§5.1) — and the stranger, who uses the Work, is a You too (§1.6). In the United States only [*"the legal or beneficial owner of an exclusive right"*](rounds/2000-09-license-discuss-opensales-rosen-exclusive-licensee-standing-observed.txt#L18-L19) can sue for infringement, as Lawrence Rosen wrote on `license-discuss` in 2000 | **Bad.** This is the price of giving everything away |
+| The author, as the person who made it | Telling the truth in public, and any claim the law gives against the false statement itself. §5.1 leaves out claims *"for a false statement or representation (Section 11.3)"*, §9.4 sends *"a false claim of authorship"* to that Section, and §12.5 keeps moral rights out of the waiver only for conduct within §11.3 | Good, with a doubt: the falsehoods that §11.3 lists are all about the Dedicator, so a narrower reading is open |
+
+**What the user can do without the author.** Show the notice and an early public copy. In the United States, a person who knowingly makes a material
+misstatement in a removal request can be liable to the person accused, and that person need not own the copyright (17 U.S.C. 512(f)). The word
+*knowingly* makes this hard to prove, and it does not cover a bill sent directly.
+
+**Would another approved licence do better?** Some would, and we say so.
+
+- **MIT** requires its notice to be kept. A stranger who strips it and sells the work as their own is outside the permission, and the author, who still
+  holds the copyright, can sue.
+- **[zlib](https://opensource.org/license/zlib)** goes further: *"you must not claim that you wrote the original software"*. It is approved. So the Open Source Definition does not stop a licence from
+  forbidding this, and ACD's silence is a choice, not something the Definition requires.
+- **MIT-0 and 0BSD** ask for no notice, so taking the notice off breaks nothing there either. ACD-1.4 is in their company.
+
+**Why ACD-1.4 chooses otherwise.** A condition against false claims is still a condition. Whoever broke it could lose the permission, and
+later holders might have to ask what an earlier one had done. §10.1 and §10.4 avoid that by attaching no condition and ending no
+permission. The cost is the one above. An author who wants to be able to pursue people who strip the name should use MIT or zlib.
+
+**What an author can do before releasing.** Keep a dated copy in a public place that others control, such as a tagged release that an archive
+has captured, and put the notice in each file. Then anyone who receives a bill can answer it without having to find the author.
+
+**この答えの逆側**（日本語・Issue 22149）: (1) 著作権で止めに入れる人が居なくなることを自分から見せるので、帰属や名を大事にする作者は MIT か zlib へ行く。(2) zlib の条件は承認済みなので、「条件を置けなかった」とは言えない。(3) Highsmith 氏の事件は当事者の一方の書面と報道を読む道具を通して見た物で、判決の理由は見つからなかった。氏の献呈は ACD ではなく図書館への寄贈の書面である。(4) 17 U.S.C. 512 条 (f) は Cornell の頁を読む道具の要約で確かめただけで、条文の写しは置いていない。米国以外は調べていない。(5) §11.3 が他人の作者の主張に届くかは 2 つの読みが在る（#21899）。(6) 法律家は見ていない。
+
 ## §5. COVENANT NOT TO ASSERT
 
 不行使の約束。§3（放棄）・§4（許諾）と並ぶ 3 つ目の足場で、どれも他の失敗を条件にしない（§2.4・前文）。**Dedicator 自身の行為を縛る約束**であって利用者への制限ではない。§11.4 も、§5 の約束は Dedicator 自身の行為についての約束で、射程を定める自分の文には縛られないと明記している（*"are not limited by this sentence"*）。条は 1.0 と同じ 3 つ。ただし 1.2 で §5.1 の第 2 の約束と §5.2(d) が足され、Covered Rights の外へ届くようになった。そこで 1.4 草案は、届く範囲の外側（特許・商標・虚偽の言明・対価・Dedicator 自身の素材とサービス）を本文の語で区切った。

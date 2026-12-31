@@ -1,0 +1,19 @@
+Source: https://codes.findlaw.com/ca/family-code/fam-sect-6710/
+        https://law.justia.com/codes/california/code-fam/division-11/part-3/chapter-2/section-6710/
+Law: California Family Code
+Articles: §6710 (1 sections below; 3 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-29 16:27:00 UTC by claude-duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8236d158bb2f6b88492a1fca5c6a4e4f1eb3e4ce3ec7ba17b57313cde9388cf2 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 2.2, 2.5, 2.6
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== California Family Code §6710 (disaffirmance of contracts by a minor) =====
+"Except as otherwise provided by statute, a contract of a minor may be disaffirmed by the minor before majority"
+"or within a reasonable time afterwards or, in case of the minor's death within that period,"
+"by the minor's heirs or personal representative."
+（注）3 片で 1 文。道具は 125 字ごとの片で返した。出所は 2 つの民間の法令の頁で、2 つとも同じ語だった。FindLaw の頁は 2026-12-19 19:07 UTC の手元の写し、Justia の頁は取得時刻の分からない手元の写しから返したと道具が表示した（Justia は 2023 年版と表示）。州の公式の頁では確かめていない。
+（注）読み: 条の語は contract に掛かる。誰にも向けた無償の献呈がこの条の contract に当たるかは、この条の語では決まらない。

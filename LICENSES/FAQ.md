@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -148,6 +148,39 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > and 6.1 give the Dedicator's. The fuller answer, law by law, is in
 > [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md).
 
+> **What if I used the Work, or trained a model on it, before its author applied ACD-1.4?** (added 2026-12-29, issue 22077)
+> **For what you do from now on, you hold every permission the text gives. What you did before is reached by several of its
+> promises, but only §6.3 mentions the date, and the rest leaves points open.** In our reading, claim by claim:
+>
+> | The claim over your earlier act | What ACD-1.4 says | Reaches the past? |
+> |---|---|---|
+> | Copyright, database or performance rights that the author still holds, including a claim for breaking an earlier licence | A promise not to assert them *"against You in respect of any use of the Work"* (§5.1), and a surrender that includes *"any right to compensation, remuneration, levy, or royalty arising from any use of the Work"* (§3.2), as far as the law permits (§3.1). Neither says *from now on* | **Yes, by the words**: the promise if you are a *You* (see below), the surrender either way. The licence in §4.1 is weaker here: whether a licence given today makes yesterday's copying lawful is for the law of each place |
+> | You trained while the author's opt-out was in force | The author withdraws it *"whether before or after this Dedication was applied"* and *"disclaims reliance on it"*, as far as the author is able (§6.3) | **Yes, in terms.** Another rightsholder's opt-out stays |
+> | The model you already made | *"no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator"* in respect of it, to the fullest extent the law permits (§6.4) | **Yes for keeping, using and sharing it now.** Whether *arises* also covers a claim that already exists is less clear, so §5.1 does more of the work |
+> | A patent the author owns or controls, over training or a model | §8.4 licenses both, without the limit in §8.1 to the Work *"as made available by the Dedicator"*, and §8.6 promises not to assert the patent *"in respect of any act that those Sections describe"* | **The promise, by the words**, where the infringing feature results from the content of the Work (§8.4). The licence is weaker, like §4.1 |
+> | The same, over any other act | §8.1 and §8.6, with that limit | **Open** where the Work had not been made available when you acted |
+> | The author's moral rights | A waiver (§12.1), a promise not to exercise them against You, and a consent (§12.2) | **The waiver and the promise, by the words.** Not a false claim of authorship or endorsement (§§11.3, 12.5) |
+> | A contract you broke earlier, or a technical measure you got past | §5.1 bars claims that treat as wrongful *"a use of the Work that this Dedication permits or purports to permit"*, with exceptions, one of them a payment you agreed to make for a copy or a service. §5.2(a) promises not to invoke circumvention law, with no date | **Open for the contract**: the text does not say whether it permits a use that was already over |
+> | A right that someone else holds: a co-author who has not applied ACD, a publisher, a person who bought the claim before the notice | Nothing (§2.7). A later buyer of the right is bound, as far as the law permits (§2.8) | **No** |
+>
+> **The widest open point is who "You" is.** §1.6 defines *You* as a person *"exercising permissions under this Dedication"*. Anyone who still uses
+> the Work, or a model made from it, fits that, and need not know of the notice (§2.3). Someone who used it once and stopped before the notice was placed
+> may not, and the licences and nearly all the promises above are made to *You*. The surrender (§3), the waiver of moral rights (§12.1) and the
+> permission in §6.1 (*"by any person or automated system"*) are not, but §3 does not reach patents (§1.5). §15.1, which prefers the reading that
+> grants more to *You*, may help. **ACD-1.6 decides it for works under ACD-1.6**: its *You* is every person or automated system, *"whether or not
+> exercising a permission given here"* (its §1.4), and its §2.1 surrenders rights to compensation *"whether it arose before or
+> after this Dedication was applied"*. ACD-1.4 is frozen and keeps both gaps; the second is errata [E96](ACD-1.0.errata-2.md), written there as a
+> risk for the author.
+>
+> **Next to other texts.** CC0 1.0 says it in words: it waives claims, *"including existing as well as future claims and
+> causes of action"* ([its §2, as quoted on `license-review` in 2012](rounds/2012-02-license-review-cc0-ingo-section2-claims-existing-future-observed.txt#L28-L29)).
+> CC0 is not OSI-approved. We looked through three approved texts, Apache-2.0, MPL-2.0 and GPL-3.0, and found none that gives up claims
+> for acts before the licence; MPL-2.0 (§2.2) even starts its grants on the day a contribution is first distributed.
+>
+> **What this does not settle.** Whether a claim that already exists can be given up by a public notice is a question for each country's
+> law; we have not checked it, and no lawyer has read this. If what you used was an earlier version that never
+> carried the notice, only what is also in the Work is covered (§§1.3, 2.1). If much depends on the past, ask the author for a written release.
+
 **学習に許しが要ると言っているのか**: いいえ。要るかどうかは法域の法が決め、ACD は立場をとらない。要らない所では ACD に頼る必要が無く、要る所では §4.1 と §6.1 が Dedicator の許しを与える。
 
 **届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身が持つプライバシー・パブリシティ・人格の権利の主張には、許された使い方について §5.2(d) の約束が及ぶ —— §11.3 の虚偽の言明と表示は除く）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
@@ -202,6 +235,33 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > identifier is registered.
 
 *前の版*: 1.0 の §16.1 は `SPDX-License-Identifier: ACD-1.0` だけを示し、`LicenseRef-` の形は本文に無かった（1.1 から *LicenseRef-ACD-1.x while not on the SPDX License List* の形が在る）。識別子は適用する版の番号で書く。
+
+**パッケージの登録所（npm・PyPI・crates.io・NuGet）では、この字を欄に書けない所がある（2026-12-29 に足した・issue 22076）。**
+
+> **English: can I publish a package under ACD-1.4, and what goes in the licence field?** **Yes, but on
+> three of these four registries the field cannot carry ACD's identifier while ACD is unlisted.** Point the field
+> to a file instead, and put the ACD notice in that file.
+>
+> | Registry | `LicenseRef-ACD-1.4` in the licence field | What to write | How we know |
+> |---|---|---|---|
+> | npm (`package.json`) | npm's own checker rejects it, and bare `ACD-1.4` too. It asks for *"a valid SPDX license expression (without "LicenseRef"), "UNLICENSED", or "SEE LICENSE IN &lt;filename&gt;""* | `"license": "SEE LICENSE IN LICENSE"` (never `UNLICENSED`, which says that no rights are granted) | Ran `validate-npm-package-license` 3.0.4, as shipped in npm 10.9.9. It returns a warning; we did not test whether a publish is stopped |
+> | PyPI (`pyproject.toml`) | **Accepted.** Bare `ACD-1.4` is refused as an unknown licence | `license = "LicenseRef-ACD-1.4"` and `license-files = ["LICENSE"]` | Ran `packaging` 26.3; the [License Expression specification](https://packaging.python.org/en/latest/specifications/license-expression/) defines `LicenseRef-[idstring]` |
+> | crates.io (`Cargo.toml`) | Not in the documented list: *"The name must be a known license from the SPDX license list 3.20"* | `license-file = "LICENSE"`, without `license` | [The Cargo manifest reference](https://doc.rust-lang.org/cargo/reference/manifest.html); not tried |
+> | NuGet.org (`.nuspec`) | *"NuGet.org only accepts license expressions that are approved by the Open Source Initiative or the Free Software Foundation."* | `<license type="file">LICENSE.txt</license>` | [The .nuspec reference](https://learn.microsoft.com/en-us/nuget/reference/nuspec); not tried |
+>
+> **When the field only points to a file, the file has to do the work.** Section 16.2 counts the identifier, a tag, or
+> a reference by name and version as sufficient notice, and *"SEE LICENSE IN LICENSE"* is none of these. Put the
+> Section 16.1 notice, or at least `SPDX-License-Identifier: LicenseRef-ACD-1.4`, at the head of the file it points to.
+> Write one identifier, not the whole last line of the model notice: its words in brackets explain the choice and
+> are not part of an expression.
+>
+> **Name what the package holds that is not yours.** A field for a whole package says nothing about
+> bundled third-party files. Section 2.7 leaves their owners' rights alone, but your users cannot see that from the field.
+>
+> **What this says about adoption.** None of this is special to ACD: an unlisted licence meets the same limits.
+> But on NuGet.org the missing approval (OSI's or the FSF's) is itself the barrier, and an SPDX listing alone would not lift it. That is a cost of
+> using ACD today, not a reason for anyone to approve it. We read the pages and ran the checkers on 2026-12-29 (the
+> NuGet page as a copy retrieved on 2026-11-10); we published nothing, and registries change their rules.
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
 
@@ -490,6 +550,49 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 > This states the structure rather than the conclusion, because how a prior commitment interacts
 > with a later unconditional grant is exactly the kind of question no lawyer has looked at
 > (`ACD-1.0.jurisdictions.md` §10).
+
+#### Can a company that holds patents on a standard publish the reference implementation under ACD and still charge for the patents? (English, added 2026-12-30)
+
+> Added for issue #22163; reference material, and the owner answers in their own words. We know of nobody who has put this to ACD, but `license-review` has discussed the
+> case. In 2009 the MXM Public License, a version of the MPL with some patent terms removed, was submitted for the reference implementation of an MPEG standard.
+> The submitter explained the removal:
+> [*"none of the contributors would have accepted to encapsulate their patents in a FOSS license without the ability to ask for a license separately from the copyright"*](rounds/2009-04-license-review-mxm-public-license-observed-1of4.txt#L35-L37).
+> Russ Nelson wrote that the text [*"obviously does not comply with the Open Source Definition's term #7"*](rounds/2009-04-license-review-mxm-public-license-observed-2of4.txt#L655-L655),
+> Richard Fontana that it [*"clearly puts the user on notice"*](rounds/2009-04-license-review-mxm-public-license-observed-1of4.txt#L457-L458) that royalties may be due, and Lawrence Rosen that the
+> [*"patent owners intend to demand royalties and a separate patent license"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L379-L380).
+> The committee's report to the Board ended its MXM entry [*"Recommend: no approval"*](rounds/2009-09-to-11-license-review-committee-report-and-falcon-observed.txt#L26-L26).
+> Our record holds no Board vote, and the other quotations are individual opinions.
+>
+> **Not for its own patents that the published code practises, if that company is the one that applies ACD-1.4. Patents that others hold, and most of the rest of the standard, stay outside.**
+>
+> | Who holds the patent, and what is done | Under ACD-1.4 |
+> | :-- | :-- |
+> | The Dedicator owns it, and the code as published practises it | **Free**, for the code and for anything derived from it, as far as the infringement comes from what the published code contains (§8.1). §8.6 adds a promise not to assert the claim, or help anyone else to, for those acts |
+> | The Dedicator put it in a patent pool and still owns it | **The same, if the pool holds only a non-exclusive right.** §8.5 asks whether another agreement stands in the way only when the Dedicator *controls* a claim without owning it (errata E91) |
+> | The Dedicator gave the pool or anyone else an exclusive licence before applying ACD | Granted on the words, but **the exclusive licensee may still be able to sue**. ACD cannot take back what that person already has |
+> | Another member of the standards group, or a separate company in the same group, holds it | **Not granted**, unless the Dedicator has the right to license it without breach or payment (§8.5). The text says in general that others' rights may be infringed (§8.5, §13.2); nobody has to name a patent they know of. A member who sent in code as a Contribution, and did not state otherwise, licenses its own claims as to that Contribution (§2.6), not its other patents |
+> | A part of the standard that the published code does not contain, written by someone else | **Not covered by §8.1**, which asks that the infringement be *"caused by subject matter contained in the Work as made available by the Dedicator"* |
+> | Only the specification document is under ACD | Code that an automated system produces from it: **on the words, covered.** §8.4 reaches an *"output"* of Computational Use, including *"a feature that the Work teaches"*. Code written by hand from it: **unclear, and we would not rely on it**, because whether such code is *"derived from"* the document (§8.1) is open |
+>
+> **So does the MXM problem come back?** Half of it does not. The MXM text kept the licensor's own patents back, apart from a limited promise. ACD-1.4 has no such
+> words, and whoever applies it licenses its own claims for the acts that §§8.1 and 8.4 describe and cannot end that licence under ACD (§8.2).
+> **The other half can.** Bruce Perens pointed out in the same review that
+> [*"Other organizations are participating, and they are the patent holders"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L275-L275). Under ACD-1.4, too, a group can have a
+> member without patents apply the text while the holders stay outside ([`against-2.md`](ACD-1.0.against-2.md) #310). On its words Apache-2.0 reaches further here: it counts companies
+> under common control as one licensor. UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent do not, and none of them reaches a holder outside the company.
+> Nelson's own answer to whose patents a licence must cover was
+> [*"The licensor.  We have no control over third-party patents"*](rounds/2009-04-license-review-mxm-public-license-observed-4of4.txt#L101-L101); Perens was disagreeing with that.
+>
+> **What OSI says about the standard itself.** OSI's policy team (2012) and Simon Phipps, on OSI's blog (2023), object to standards whose patents an implementer
+> can use only after dealing with the patent holder (paraphrased; read through a tool on 2026-12-30:
+> [2012](https://opensource.org/blog/frand-and-open-standards), [2023](https://opensource.org/blog/why-open-source-should-be-exempt-from-standard-essential-patents)).
+> Putting ACD on one implementation does not turn such a standard into an open one. That needs a patent promise for the standard, from every holder.
+>
+> **Before a patent holder applies it.** The licence is irrevocable, it goes to competitors as much as to volunteers, and it also reaches what automated systems produce
+> from the Work (§8.4), which can include a new implementation. A company that lives on royalties for a standard should not put ACD-1.4 on code that practises it.
+> Whether doing so would break a pool agreement or a promise to a standards body, no lawyer has checked.
+
+**この答えの逆側**: (1) 「ほかの持ち主の特許は何も許されない」と自分から書くので、見本の実装に使えば特許が片付くと期待した採用者には弱く見える。(2) 持ち主を分ける形は §1.4 と §8.5 では防げない。関連会社を定義に入れない判断と、その点で Apache-2.0 より狭いことは `ACD-1.4-CLOSED-CLARITY-TRIAL.md` 14.12 に在り、ここでは変えていない。(3) MXM は理事会の議決に至っておらず、委員会の勧めと個人の意見である。(4) 仕様書だけに付けた場合の 2 つの読み（自動の生成物は §8.4 の語では入る・手書きは割れる）は我々の読みである。§8.4 の側は、特許を持つ採用者には重い費用になる（`against.md` #16）。(5) E91 は 1.4 には残り、1.6 で閉じた。
 
 **構造だけ述べて結論を述べていない**のは、`jurisdictions.md` と同じ姿勢による。**助言を得ていない領域で断定しない。** FRAND の約束を持つ請求項を持つなら、適用する前に約束の相手と自分の法務に確かめること（**A32**）。
 

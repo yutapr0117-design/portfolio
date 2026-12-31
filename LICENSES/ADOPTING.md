@@ -193,7 +193,9 @@ narrow band where those assumptions fail together.
    your copy may leave it out. Keeping a local copy gives recipients a stable reference. Under ACD-1.4 Section 16.2, an accompanying identifier or reference by name and version is sufficient even if the full text does not travel with the material.
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
-   at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
+   at its head: the text speaks of applying the Dedication by a notice (§16.1). For a package, check the
+   registry first: npm's checker, crates.io and NuGet.org do not take `LicenseRef-ACD-1.4` in their licence field, so the
+   field has to point to that file ([FAQ A10](FAQ.md) says what to write for each). Put the notice where a
    later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
    repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
    marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to

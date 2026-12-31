@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-3.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-29
 reachable-via: ACD-1.0.jurisdictions.md
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目・共通の構造と他の法域) / LICENSES/ACD-1.0.jurisdictions-2.md (2 冊目・ドイツ) / LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.4.txt (確定した本文)
 ---
@@ -206,3 +206,48 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 **逆側・確立していないこと**: (1) 1 号の信託と、2 号のうち取次ぎ（受託者が自分の名でする）では、契約は団体自身のものになる。それは 6.1 が動かさない他人の行為と読める。この段が当たるのは代理の型に限る。(2) 受け手は 2.2 の許諾を献呈者から直接に持つので、団体の許諾は要らない。そのため、使用料は受け手が任意に結んだ包括の契約の対価で「課す」に当たらない、という読みも立つ。ただし 5.1 は契約を手段に名指しているので、包括の契約が Work の分の使用料を取る場面は残る。(3) 議題 101・102 の狙い（委任を引き揚げさせない）が、5.1 の読みを狭めうる。しかし、受け手に広い側を選ぶ 9.1 は、その向きには働かない。(4) 2.5(a) は、受け手から直接に使用料を取る権利を放棄させる。代理人による徴収がこの「直接」に入るかは確かめていない。(5) 出す版 1.4 の 5.2(b) は、団体の例外をどこにも持たない。だから 1.4 で委任を続ける会員も、もともと同じ約束に当たる。1.7 で新しいのは、2.5(a) が例外を与えたのに 5.1 が与えない、という食い違いである。(6) 日本の団体のうち、どれがどの会員のどの権利を代理の型で管理しているかは読んでいない（各団体の約款は未読）。開示の一覧の 30 項（3.1・LH-147）と同じ型で、条が違う。
 
 **案（1.8 の試作へ）**: 2.5(a) の第 2 文の主語を、(a) だけでなく (a) と 5.1 の両方を受ける否定（neither … nor）の形に替える。空白区切りで 5 語が 7 語になり、+2 語である。1.7 は固定済みなので、開示の一覧に 1 項を足す道もある。この段は法律家の分析を経ていない（B1）。
+
+### 2h. 作者や寄与者が 18 歳未満のとき、献呈は取り消せるか —— 日本・ドイツ・カリフォルニアと、出す版 ACD-1.4（2026-12-29 追記・#22092）
+
+問いの出所: ACD に向けて問われた記録は無い。年少の書き手が居る事情は、FOSDEM 2018 の発表（"Too young to rock'n'roll (and to contribute)"・Dominik George 氏と Niels Hradek 氏）が主題にしている。1.6 と 1.7 の英語の開示は寄与の場合だけを名指し（*Contributions by minors*）、出す版の側と、作者本人が未成年の場合は書いていなかった（日本語の台帳 LH-120 は 2026-12-19 の補記で作者本人の場合も書いている）。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **In some countries, yes, unless a parent or guardian consented. ACD-1.4 does not prevent it, and as we read these laws no wording of ours could.**
+>
+> Section 2.2 says the Dedication is irrevocable. Section 2.5 adds a promise not to call it revocable or ineffective, but only
+> *"for want of consideration or formality"*. The age of the person who made it is neither. A promise by the same person not to
+> raise their age would meet the same rule, because it is a promise by a minor too.
+>
+> Three laws we have read:
+>
+> - **Japan.** A person comes of age at 18 (Civil Code, Article 4). A minor needs the consent of a legal representative for a
+>   juridical act, except one that merely acquires a right or releases the minor from a duty. An act without that consent
+>   [「取り消すことができる。」](rounds/2026-12-29-jp-minpo-4-5-121-124-126-minors-e-gov-api-v2-snapshot.txt#L24-L24) (may be rescinded), and a rescinded act counts as void
+>   [「初めから」](rounds/2026-12-29-jp-minpo-4-5-121-124-126-minors-e-gov-api-v2-snapshot.txt#L30-L30) (from the beginning; Article 121). The power to rescind lapses five years after the person could ratify, or twenty
+>   years after the act (Article 126). We read giving away rights as outside the exception.
+> - **Germany.** A minor needs consent for a declaration that is not *merely* to their legal advantage (BGB section 107). Without it
+>   a [contract waits for the representative's approval](rounds/2026-12-13-de-bgb-107-108-minor-consent-snapshot.txt#L20-L21) (section 108), and a
+>   [one-sided act has no effect](rounds/2026-12-13-de-urhg-32a-2-3-bgb-111-snapshot.txt#L21-L21) (section 111). Which of the two a dedication is, we do not know.
+> - **California, as one US example.** The section says that *"[a contract of a minor may be disaffirmed by the minor before majority](rounds/2026-12-29-us-ca-family-code-6710-minor-disaffirm-snapshot.txt#L15-L15)"* or within
+>   a reasonable time afterwards (Family Code section 6710). Whether a permission given to everybody for
+>   nothing is one is a separate question.
+>
+> **What a recipient keeps.**
+>
+> - **Everybody else's part.** Section 1.4 makes the Dedication operate severally: *"the failure or ineffectiveness of any one
+>   Dedicator's act does not affect another's."* One young contributor who withdraws takes out that contribution only. Removing it may still be
+>   work, and the text does not tell a recipient which contribution it is.
+> - **The recipient's own age does not matter to the terms.** Nothing has to be accepted (Section 2.3) and nothing is owed (Section 10.1).
+>
+> **If the only author was a minor and acted without consent, nothing in ACD-1.4 saves the permission in a country where the law lets it be undone.**
+> Section 13.2 says that no Section is warranted to be effective in any jurisdiction.
+>
+> **Other licences.** We see no reason why MIT or Apache-2.0 would fare better: the rule attaches to the person and not to the
+> wording. We have not checked every approved text for a term about age. No lawyer has read this answer.
+
+**なぜこう答えるか**: §2.2・2.5・3.1・4.1・8.1 で撤回できないと言う本文に、それが届かない場合を 1 つ、先に自分から示す。1.4 の約束が名指すのは約因と方式で、行為能力は字の上で入っていない。語を足しても閉じない（1.6 の台帳 LH-120 が同じ結論で、語で閉じない行に置いている）ので、次の版の本文の候補にはしない。
+
+**有利な側**: (1) 献呈者ごとに分かれて働く文（§1.4）が、失敗を 1 人の分に留める。(2) 日本では、取り消せる期間に終わりが在る（126 条）。(3) 日本の 5 条 3 項は、親が処分を許した財産なら未成年者が自由に処分できるとする。自分の書いたコードがそれに入るかは条文からは決まらない。
+
+**逆側**: (1) 日本の民法 5 条には、錯誤の 95 条 4 項のような、善意で過失の無い第三者を守る文が無い。事情を知らない受け手も守られない読みが立つ。(2) 「ほかのライセンスも同じだ」は我々の読みで、数えていない。(3) 献呈が契約か単独行為かは、この答えの中でも決めていない。(4) 日本とカリフォルニアの写しは、道具がモデルを通して返した逐語の片で、州の公式の頁では確かめていない。(5) ほかの州と英国は見ていない。

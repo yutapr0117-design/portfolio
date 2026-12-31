@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -204,3 +204,47 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > is permitted.
 
 **なぜこう答えるか**: Work がソフトウェアに限られないので、**データ族を無視すると「そこは考えていない」と見なされる**。§7 の存在理由がそのまま答えになる。
+
+## 5b. 自分の族 —— ACD の違う版どうしを 1 つの製品に混ぜられるか（2026-12-30・Claude Duet）
+
+問いの出所: ACD に向けて問われた記録は無い。凍結した本文が 7 つ在り、このリポジトリが適用した版だけでも 1.0・1.3・1.4・1.5・1.6 と替わったので、「版の間で両立するのか」は増殖の問いの次に来る。*or later* の問い（meta の Q33）と、承認がどの版に及ぶかの問い（boilerplate の Q32）には答えが在るが、版の違う部品を受け取った人が何を持つかを書いた所は無かった。
+
+> **English (ACD-1.4 and ACD-1.6; reference material, the owner answers in their own words):**
+>
+> **Yes, and nobody has to keep track in order to use the result. What differs from part to part is how much each author promised.**
+>
+> **Why there is no conflict.** Two licences clash when one asks for something the other forbids. That can happen inside one family: a copyleft licence may ask that the whole program
+> be under that very version. Neither of these two asks a recipient for anything: ACD-1.4 says so in Sections 4.3, 4.5 and 10.1, and ACD-1.6 in Sections 4.1 and 4.3 (apart from what its Section 4.1 keeps for Sections 7.2 and 8). So a part under ACD-1.4, a part under
+> ACD-1.6 and your own code can go into one product, and the product can be under terms you choose. The one person with a limit is an author, who may not put restrictions back on their own part
+> (ACD-1.4 Section 4.5, last sentence; ACD-1.6 Section 4.3, last sentence).
+>
+> **What you hold.** Each part stays under the version its author named, and you hold that version's permissions from that author.
+>
+> | Situation | Result |
+> |---|---|
+> | Alice's file names 1.4, Bob's names 1.6, and Carol ships both | You have 1.4 from Alice and 1.6 from Bob. Carol cannot change either (ACD-1.4 Section 2.7; ACD-1.6 Section 6.1) |
+> | Carol puts one notice, "ACD-1.6", on the whole package | It gives what Carol holds. It does not move Alice's part to 1.6, although a reader may think so |
+> | Alice later applies 1.6 to that file as well | You keep 1.4, because it cannot be withdrawn (Section 2.2), and you get 1.6 in addition |
+> | A project changes its notice from 1.4 to 1.6 | Earlier contributions stay under 1.4 unless each contributor applies 1.6 too. Later ones follow the notice shown when they are sent |
+>
+> **Where the difference can matter.** Neither text gives more than the other everywhere. Two examples:
+>
+> - *Wider in ACD-1.6.* Suppose a patent is infringed only when Alice's code works together with other material. ACD-1.6 names that case: its patent licence covers the Work *"alone or combined with material with which it is
+>   designed, documented, or reasonably expected to be used"* (Section 2.3(a)). ACD-1.4 speaks of *"subject matter contained in the Work"* (Section 8.1), and for a contributor that can be read not to cover the combination (errata E95).
+>   Bob's 1.6 notice does not fill that gap for Alice's patent. (For a person who only sent a contribution, ACD-1.6 counts the project as it stood when the contribution went in.)
+> - *Narrower in ACD-1.6.* ACD-1.6 lets an author leave rights with a collecting society that already had them (Section 2.5(a)). The promises in ACD-1.4 contain no such exception.
+>
+> **What stays against us.**
+>
+> 1. **Approval would not cover the mix.** OSI approves one text at a time. If ACD-1.4 were approved, only the parts whose notice names ACD-1.4 could be described as under an approved licence.
+> 2. **The burden falls on whoever cares about patents.** Using the product needs no bookkeeping. Finding out what each patent holder promised needs the notice of each part, and nobody is obliged to keep notices (ACD-1.4 Section 10.2).
+> 3. **We made the versions.** Seven texts were frozen in 123 days. One stable text would make this answer unnecessary.
+>
+> **Practice.** Leave each author's notice where it is, and name the version in each file. For a file that holds parts of both, the SPDX expression is `LicenseRef-ACD-1.4 AND LicenseRef-ACD-1.6` until SPDX lists them.
+> Do not replace somebody else's version number with a newer one. No lawyer has read this answer.
+
+**なぜこう答えるか**: 増殖の懸念は「また 1 つ増える」だけでなく、「同じ名の版が互いに合わない」にも在る。無条件の族では合わないことが起きない、と先に言える。そのうえで、合うことと同じ強さであることは別だと、2 つの例で示す。
+
+**逆側**: (1) 「どの版も受け手に何も求めない」は、1.4 と 1.6 の条に当てた。1.0〜1.3 と 1.5 は、この答えのためには読み直していない。(2) 1.6 の結合の文は、寄与だけで適用した人には、寄与が入った時点の素材に限る（§2.3 の末の段）。英語の答えは括弧の 1 文でそう断っている。(3) 1.4 の会員が管理団体に譲った権利は、もともと献呈者の手元に無いので（§2.7）、2 つ目の例の差は、手元に残した権利や団体への協力の場面に限られる。(4) 1 枚の通知を全体に掛けた Carol が、他人の部品まで 1.6 だと偽ったことになるかは、国の法による。
+
+**本文の候補にするか**: しない。どの版の字からも導けるので、足す語が無い。

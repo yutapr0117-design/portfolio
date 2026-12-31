@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-sources-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-18
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.jurisdictions-sources.md (1 冊目・2026-12-05 にここへ分けた元) / LICENSES/ACD-1.0.jurisdictions.md (法域ごとの読み)
 ---
 
@@ -140,3 +140,55 @@ the question it answers. [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) 
 アルメニア著作権・関連権法（2006-06-15 採択）について、Muse が 2026-12-11 に知的財産庁掲載の英訳（https://karavarum.aipa.am/en/CopyrightLaw/ ）と WIPO Lex 収録本文（https://www.wipo.int/wipolex/en/text/490044 ）を直接読んで突き合わせた。WIPO Lex 本文の表示は 2013-04-13 改正までであり、同国別ページは同法（Law No. HO-142-N）を 2013-09-30 までの改正とするが、その改正本文は本照合では読んでおらず、第 13 条・第 39 条・第 40 条に触れるかは未確認である。2013 年より後の改正、原語正文、英訳の公式性、民法典、判例も未確認であり、「現行」とは書かない。読んだのは第 1〜17 条と第 32〜41 条であり、第 18〜31 条（第 22〜26 条の例外の中身を含む）と第 48 条以降は読んでいない。著作者は自然人であり（第 6 条）、職務著作物の経済的権利は契約に別段がなければ雇用者に属する（第 33 条第 1 項）。第 13 条第 3 項は、著作者が第 22〜26 条・第 36 条の場合を除き各利用態様につき報酬請求権を持つとし、報酬を放棄する契約は *"shall be null and void"* とする。第 39 条第 1 項は第三者の利用を、法に別段がなければ、経済的権利者（著作者又は適法に権利を得た第三者）の同意に基づく著作者契約によるとし、第 2 項は著作者契約が *"shall be compensative"* で排他的又は非排他的であるとする。第 39 条第 7 項は契約締結時に *"unknown work"* である著作物の利用権を著作者契約の対象にできないとする。第 40 条は、権利の範囲・利用方法・期間・報酬額等を契約で定めること（第 1 項）、固定額の報酬が政府の最低率を下回れないこと（第 2 項）、地域の定めがなければ契約の効力がアルメニアの領域に限られること（第 3 項）、契約に定めのない権利が権利者に留保されること（第 4 項）、期間の定めがなければ *"considered 5 years"* とされ経済的権利の満了で終了すること（第 5 項）、第三者への移転が契約に直接の定めがある場合に限られること（第 6 項）、法に反する条件が無効であること（第 7 項）、書面形式（第 8 項）を定める。〔2026-12-20 補い（採掘）: 写しは `rounds/2026-12-20-am-copyright-law-art13-39-40-remuneration-waiver-author-contract-snapshot.txt`（知的財産庁の英訳の頁・取得の道具はモデルを通すので、1 片 125 字以内の短い逐語の片だけ）。この段の斜体の 4 つは写しに在る（*"shall be null and void"* は 14 行目、*"shall be compensative"* は 17 行目、*"unknown work"* は 18 行目、*"considered 5 years"* は 24 行目）。ただし 39 条 (2) の片の主語を、道具は "licence contract" と言い換えた。主語が著作者契約か許諾の契約かは写しでも確かめていない（写しの 29 行目の注）。頁の改正の注は 25 条の下の 2013-04-13 だけで、法の全体の版の表示は無い〕
 
 **ACD への当てはめの限り**: 既定値の面は草案の明示で文面上避けられている。§2.4 は許諾を *"worldwide, royalty-free"* とし再許諾と移転を認め、権利の全期間について撤回不能とするので、第 40 条第 3 項の地域限定・第 5 項の 5 年・第 6 項の明示なき移転不可のいずれの既定値にも文面上当たらない。第 39 条第 7 項も未知の著作物の規定であり、§1.2 の特定された素材への適用は文面上当たらず、§2.2 の未知の利用方法の禁止として読まない。残るのは無償性である。§2.1 は報酬・使用料等への権利を含む放棄を置き、§2.4 は無償を明示するので、ACD が著作者契約と性質決定されれば、第 13 条第 3 項の報酬放棄契約の無効と第 39 条第 2 項・第 40 条第 1 項と第 2 項の有償性に正面から当たる。ただしその性質決定は本照合では未確認である。〔2026-12-20 補い（ドシエ）: 39 条 (2) の主語は写しでも決まらない —— 取得の道具はその片の主語を "licence contract" と言い換えた（上の採掘の補い・写しの 29 行目の注）。主語が許諾の契約一般なら、有償性の要件は「著作者契約」という性質決定を経ずに、ACD が許諾の契約と性質決定されるだけで掛かりうる —— この段の条件はその分だけ狭すぎうる。**逆側**: アルメニア法の著作者契約が許諾の契約そのもの（39 条 (1) が第三者の利用を著作者契約によるとする）なら、2 つの読みは同じことになり、条件は変わらない。13 条 3 項の報酬放棄の無効は主語が別（報酬を放棄する契約）なので、どちらの読みでも変わらない。原語正文での確認は残る〕§2.1 は *"transfers no right to any person"* とする一方的放棄の文面であり、§4.2 の申込みと許された行為による承諾の構成がアルメニア法上の著作者契約になるか、無償の公衆向け許諾の受け皿が例外条文や民法典にあるかは、読んだ範囲では決まらない。無効の単位も、第 13 条第 3 項は報酬放棄の契約、第 40 条第 7 項は法に反する条件であり、ACD 全体が無効とは書かない。§2.7 の独立構成が分離可能性として効くか、§5.3 の対価欠缺を主張しない約束が法定の無効に対してどう働くかも未確認である。主体の区別も残る。第 13 条第 3 項は著作者、第 39 条は雇用者等を含む権利者の規定であり、雇用者が適用者の場合に著作者の報酬請求権がどう残るかは未確認である。§1.6 の将来の権利が第 40 条第 4 項の定めのある権利になるか、電子的な表示が第 40 条第 8 項の書面に当たるかも未確認である。したがってアルメニアは、期間・地域・移転の明示が既に効く面と、契約と性質決定された場合の有償性の強行規定が残る面を分けて書く法域である。
+
+### 9r. 許諾に書面や署名を求める国で、署名の無い通知は効くのか —— 米国・ケニア・ブラジル・インド・フランスの条文を、出す版 ACD-1.4 に当てた（2026-12-30・Claude Duet）
+
+問いの出所: ACD に向けて問われた記録は無い。`license-discuss` では 2000 年 3 月に、米国法 205 条 (e) の「署名した書面」が GPL について論じられた（[写し](rounds/2000-03-license-discuss-gpl-revocation-cphack-observed.txt#L177-L186)）。条文の写しは国ごとに別の冊に在ったが、出す版 1.4 に当てて英語で答える所が無かった。1.6 の英語の開示（known-limits の 12 と 21）が述べるのは、人格権の放棄と寄与の場合だけである。採用の手引き（`ADOPTING.md`）は、適用する人にインドの特許の書面と登録を知らせているが、審査者の問いの索引からは届かない。
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **For copyright, usually yes. For patents, not surely: in India and France the law asks for a written patent licence, and a public notice may not be the kind of writing it means.**
+>
+> ACD-1.4 is applied by a notice (Section 16.1). Nobody signs it, and Section 2.3 says that a recipient need not *"sign, register, notify, request, or agree to anything"*.
+> We chose that on purpose. Bruce Perens, who wrote the Open Source Definition, gave this as the reason for criterion 7: *"[The license must be automatic, no signature](rounds/2000-11-license-discuss-osd7-perens-automatic-no-signature-observed.txt#L30-L31)
+> [required](rounds/2000-11-license-discuss-osd7-perens-automatic-no-signature-observed.txt#L30-L31)."* That is about the person who receives the software. Some laws also look at the person who gives it.
+>
+> **Copyright.**
+>
+> - **United States.** A transfer needs a signed writing (17 U.S.C. §204(a), [copy](rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt#L68-L70)), but the definition of a transfer leaves out *"[a nonexclusive license](rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt#L34-L34)"* (§101). So the licence in
+>   Section 4 needs none. A signed writing still matters if the author later sells the copyright: §205(e) puts a nonexclusive licence ahead of the buyer only if it [is evidenced by one](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt#L15-L18).
+> - **Kenya.** A non-exclusive licence *"[may be written or oral, or may be inferred from conduct](rounds/2026-12-11-ke-copyright-act-s31-s33-3-rev-2022-snapshot.txt#L22-L22)"* (section 33(4)).
+> - **India.** An owner may grant an interest *"[by licence in writing by him or by his duly authorised agent](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L33-L33)"* (section 30). A notice is in writing. This section does not mention a signature; the one on
+>   [assignments](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L18-L18) (section 19) does.
+>   A Contribution under Section 2.6, which the contributor never writes out as a licence, is the weaker case (1.6 ledger LH-71).
+> - **Brazil.** An assignment is [always in writing](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L32-L32) (Article 50). A total and permanent transfer needs [a written contract term](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L24-L24), and without one the longest period is
+>   [five years](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L25-L25) (Article 49, which names licensing among the ways to transfer). A notice is written, but we do not know whether it is the *contractual* term these items mean.
+>
+> **Patents. This is the weak side.**
+>
+> - **India.** A patent licence is not valid unless *"[the agreement between the parties concerned is reduced to the form of a document embodying all the terms and conditions governing their rights and obligations and duly
+>   executed](rounds/2026-12-05-in-patents-act-1970-s68-s69-writing-registration-snapshot.txt#L14-L14)"* (Patents Act, section 68). ACD-1.4 is a document with all the terms, but there are no two parties who executed it.
+> - **France.** Acts that carry a patent licence, exclusive or not, *"[sont constatés par écrit, à peine de nullité](rounds/2026-12-29-fr-cpi-l613-8-patent-licence-in-writing-snapshot.txt#L17-L17)"* (are recorded in writing, or are void; Article L613-8). The article does not mention a signature.
+>
+> If a court held that the notice does not meet such a rule, the patent licences in Sections 8.1 and 8.4 would fail there. What would be left is the promise not to assert the same claims. Section 8.6 gives it *"for every jurisdiction"* and says that it does
+> *"not wait for either licence to be held ineffective"*. We do not know whether a court would treat that promise as a licence under another name, and apply the same rule to it.
+>
+> **Can the Dedicator use the missing signature against you?** Section 2.5 is a promise not to: the Dedicator will not assert that the Dedication is revocable or ineffective *"for want of consideration or formality"*. Sections 2.8 and 5.3 extend it to
+> a later owner, *"to the fullest extent the law permits"*. A court that finds a grant void by law may not need anyone to raise the point, so this promise helps but does not settle it.
+>
+> **Moral rights** are a separate case. The United Kingdom asks for a [signed writing](rounds/2026-11-16-cdpa-1988-s87-s90-legislation-gov-uk-snapshot.txt#L17-L17) to waive them; see the question on Section 12.
+>
+> **What an author can do.** Sign. Section 16.1 accepts a notice in *"substantially the following form"*, so a name, a date and a signature may be added, and a patent owner can keep a signed copy of the full text with the release. No recipient has to
+> check for one, and no permission depends on it. That gives better proof where a law asks for writing. It would not surely satisfy the
+> Indian section, if that needs both sides to execute the document; and a licence that made each recipient execute one would run into criterion 7 itself. [`ADOPTING.md`](ADOPTING.md) tells authors about signing, and about registration in India.
+>
+> **Other licences.** MIT and Apache-2.0 are also applied by a file that nobody signs, so we see no reason why Apache-2.0's patent licence (MIT has no express one) would fare better under these two laws. We have not checked every approved text, and this does not make ACD-1.4 stronger.
+> Section 13.2 says that no Section is warranted to be effective in any jurisdiction. Five countries read, no survey, and no lawyer has read this answer.
+
+**なぜこう答えるか**: 「承諾も署名も要らない」（§2.3）は、受け手の側では OSD 7 の理由にそのまま合う。同じ性質が、許す側に書面を求める法では弱点になる。強い側だけを見せると、特許を売りにする版で、特許の許諾が効かないかもしれない国を審査者に先に見つけられる。
+
+**有利な側**: (1) 米国の定義とケニアの条は、非独占の許諾に署名した書面を求めない。(2) §2.5 の約束は方式の欠けを名指している。(3) §8.6 の約束は許諾の無効を待たない。(4) 直しは本文でなく、適用する人の署名 1 つで近づく。
+
+**逆側**: (1) インド特許法 69 条 5 項は、登録の無い文書を権原の証拠に採らないとも定める（[写し](rounds/2026-12-05-in-patents-act-1970-s68-s69-writing-registration-snapshot.txt#L18-L18)）。署名しても、登録の問いは残る。(2) ブラジルの 49 条は、許諾（*licenciamento*）を移転の手段に数えるので、「4 条は許諾だから書面の限りに当たらない」とは書けない。4 条は著作権の行為を狭く読めと定める（[写し](rounds/2026-12-05-br-lei-9610-art4-49-50-transfer-licence-limits-snapshot.txt#L17-L17)）。(3) フランスの写しは 1992 年から施行と表示された版で、2026-12-11 に取られた物。いまの版は確かめていない。(4) 著作権のフランス法（L131-2・L131-3）はここでは扱っていない。実務家への問い（`QUESTIONS-FOR-COUNSEL-LAW.md`）が持つ。(5) Perens 氏の文は受け手の署名の話で、許す側の署名には触れていない。(6) §2.6 の寄与は、寄与者が許諾として書き出す物ではないので、インドの 30 条の「本人による書面の許諾」には作者の通知よりさらに遠い（1.6 の台帳 LH-71）。
+
+**本文の候補にするか**: しない。1.6 の台帳の LH-42 と LH-71 が同じ型を「語では閉じない」側に置いている。方式は国の法が決めるので、語を足しても満たせない。
