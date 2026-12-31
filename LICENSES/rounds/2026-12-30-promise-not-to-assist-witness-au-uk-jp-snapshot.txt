@@ -1,0 +1,44 @@
+Source: https://www.cbp.com.au/insights/insights/2017/september/non-assistance-clauses-in-settlement-agreements-in
+        https://www.spruson.com/patents/another-small-victory-for-australian-government-in-pursuit-of-damages-for-pbs-over-payments/
+        https://swarb.co.uk/?p=139936
+        https://www.hsfkramer.com/notes/litigation/2013-04/commercial-court-considers-principle-that-there-is-no-property-in-a-witness
+        https://law-lib.jp/subjects/4/provisions/4090
+Law: Notes and excerpts on whether a promise not to help another party reaches evidence given to a court (Australia, England) and one article of the Japanese Code of Civil Procedure
+Articles: P1, P2, P3, P4, P5 (5 sections below; 13 lines of verbatim passages, 10 note lines)
+Retrieved: 2026-12-30 21:24:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2171cc6226aac914295350da172438852b7bc83f17d330647d1aef23e56a37e6 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 5.1, 5.2, 8.6, 12.2, 14.2, 15.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== P1: Commonwealth of Australia v Sanofi (formerly Sanofi-Aventis) [2017] FCA 382, as summarised by Colin Biggers & Paisley, September 2017 =====
+(Note) https://www.cbp.com.au/insights/insights/2017/september/non-assistance-clauses-in-settlement-agreements-in
+(Note) A law firm's article. The judgment itself was not read. The first pieces are clause 6 of the settlement deed as the article sets it out.
+"Otherwise than by compulsion of law, the Applicants agree not to voluntarily assist in any way or encourage:"
+"a) the Commonwealth in relation to the Commonwealth Compensation Claim by way of waiving any claim for legal"
+"professional privilege that any or all of the Applicants may have, or releasing any third person from any obligation"
+"of confidence in respect of information relevant to the Commonwealth Compensation Claim or the Apotex Compensation Claim,"
+"or by the provision of documents."
+===== P2: the same decision, as summarised by Spruson & Ferguson, 2017 =====
+(Note) https://www.spruson.com/patents/another-small-victory-for-australian-government-in-pursuit-of-damages-for-pbs-over-payments/
+(Note) The first two pieces are the article's words, the third is the article's quotation of Nicholas J.
+"would not give any voluntary assistance to the Government in its ongoing claim against Sanofi."
+"held that term of the settlement deed to be unenforceable because it was contrary to the public interest."
+"It is a matter for each of the Apotex witnesses to decide whether he or she wishes to participate in any interview."
+===== P3: Harmony Shipping Co SA v Saudi Europe Line Ltd [1979] 1 WLR 1380, Court of Appeal of England and Wales, Lord Denning MR, as excerpted by swarb.co.uk =====
+(Note) https://swarb.co.uk/?p=139936
+(Note) An excerpt on a case-law index. The report itself was not read. The index's headnote, not the judge, says that a contract to give evidence for one side only would be against public policy.
+"So far as witnesses of fact are concerned, the law is as plain as can be."
+"There is no property in a witness."
+"The reason is because the court has a right to every man's evidence."
+===== P4: Versloot Dredging BV v HDI Gerling Industrie Versicherung AG [2013] EWHC 581 (Comm), as noted by Herbert Smith Freehills, 16 April 2013 =====
+(Note) https://www.hsfkramer.com/notes/litigation/2013-04/commercial-court-considers-principle-that-there-is-no-property-in-a-witness
+(Note) From the note's list of principles: before trial a witness decides whether to cooperate with either side, with this exception.
+"(absent a subpoena or any relevant contractual or fiduciary obligations)"
+===== P5: Japan, Code of Civil Procedure (Act No. 109 of 1996), Article 190 =====
+(Note) https://law-lib.jp/subjects/4/provisions/4090
+(Note) A private law library's page, not the government's.
+"裁判所は、特別の定めがある場合を除き、何人でも証人として尋問することができる。"

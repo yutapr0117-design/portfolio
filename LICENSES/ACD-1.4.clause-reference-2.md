@@ -92,6 +92,53 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **12.5** | §12.1 の放棄と §12.2 の約束・同意は、§11.3 に当たる行為（Dedicator が作者である・是認した・承認した・後援した・関係があると、事実に反して表すこと）には及ばず、[*"so the interest that Moral Rights protect against false attribution survives all three"*](ACD-1.4.txt#L557-L560)（放棄・約束・同意のどれも越えて残る・T122）。1.4 草案で 2 文を 1 文へ縮めた（[E53](ACD-1.0.errata.md)・−11 語） | **虚偽の帰属に対抗する利益は残す**。名前を書かないことは約束の内。約束の外に出るのは §11.3 の語に当たる行為、すなわち Dedicator について事実に反してそう表すことである。除外は §12.1 の放棄にも掛かる（T122・2026-11-20）。それより前の草案は除外を §12.2 にだけ掛け、§12.1 の放棄が働く法域ではこの利益も放棄されるとし、それを「放棄と保持の両方を取っている」という反論への答えとして意図した非対称と書いていた。出所をたどると、その反論（Chestek 氏の *"you can't have it both ways"*・errata E53・`against.md` #118）は公有の献呈と許諾を両方置くことについての発言で、人格権の放棄と保持の話ではなかった。しかも §11.3 は偽の帰属を Dedication 全体の外に置くので、非対称は本文の中で §11.3 と食い違っていた。§12.5 が留保するのは、§11.3 に当たる虚偽の表示に対して各法域の Moral Rights が守る利益で、特定の国の権利一つに限らない（我々の読み・法律家の確認なし）。英国 CDPA 84 条・87 条 2 項はその例である。米国にも 17 U.S.C. §106A(a)(1)(B) が、本人の作らなかった美術著作物に著作者としてその名を使わせない権利を置き、(e)(1) は署名書面と作品・利用の特定を伴う放棄を定める（[米国議会の公式本文](https://uscode.house.gov/us/usc/119-120/t17/s106A/)に別の AI（PR 5710 の作者）が 2026-11-30 に当てたと書く。我々が持つのは 2026-11-16 の WebFetch の逐語の片（`rounds/INVENTORY-2020-onward.md` の行）だけで、バイト単位の写しは無く、同法の本文は読んでいない）。**追加の照合（2026-12-09・Muse）:** 上の「本文は読んでいない」について、Cornell LII の条文ページで §106A の (a)(1) と (e)(1) を直接読んだ。(a)(1)(B) は著作者に *"to prevent the use of his or her name as the author of any work of visual art which he or she did not create"* という権利を与え、(e)(1) は *"those rights may be waived if the author expressly agrees to such waiver in a written instrument signed by the author"* とし、その書面は *"shall specifically identify the work, and uses of that work, to which the waiver applies"* と定める——上の記述（作らなかった美術著作物への名の使用を防ぐ権利・署名した書面と作品・利用の特定を伴う放棄）と一致する。**版と範囲の限り:** 本照合で読んだ範囲は (a)(1) と (e)(1) であり、(a)(2)(3)・(b)〜(d) は読み直していない。取得頁で版の表示は確認していないので「現行」とは書かない。出典は Cornell LII の掲載本文であり、公式本文そのものでの再確認は残る。ただし対象の美術著作物・行為・例外は同法で判断し、すべてのソフトウェアやデータにこの権利があるとは扱わない。旧 2 文目の「放棄を求めない」という言い切りは、その法域では偽だった。範囲を §12.1 へ広げる案は、この答えを崩すので一度は退けたが、その後 T122 で §12.5 は *"Neither the waiver in Section 12.1 nor the covenant and the consent in Section 12.2"* と §12.1 の放棄も名指した（2026-11-27 訂正・確定した 1.4 の本文に当てた）。**逆側**: 旧文は Dedicator への安心でもあった。§12.2 が働く法域では今も真だが、本文からは消えた。1.4 で同意も名指した（T67 の時点の語は *"Neither the covenant nor the consent in Section 12.2 extends …, … survives both"*。確定した 1.4 の §12.5 は §12.1 の放棄も名指して *"Neither the waiver in Section 12.1 nor the covenant and the consent in Section 12.2 extend to conduct falling within Section 11.3, so the interest that Moral Rights protect against false attribution survives all three."*） |
 | **12.6** | §12.2 が一部または全部無効とされた法域では §15.2（可分性・1.0 の §15.4）が働き、[*"the invalidity is to be treated as affecting no other Section"*](ACD-1.4.txt#L562-L564)（T130 で §15.2 の T129 と同じ解釈の指示の形に。1.0〜1.3 と T130 の前は *the invalidity affects no other Section*） | 人格権条項は最も法域差が大きいので、切り離しを明示する（1.4 では §12.2 が §12.1 の効力に関わらず全法域で与えられて §12.1 と並んで立ち（§12.1 は各法域の法の許す限りで働く）、§12.6 は §12.2 が無効とされたときに他の条を巻き込まない。1.0〜1.3 では §12.1 → §12.2 → §12.6 が受け皿の連鎖だった）。§15.2 と §2.4 の言い直しではあるが、1 条だけ読む読者に帰結を条の直後で示す働きがあるため、1.4 の明瞭化でも残した |
 
+### The Dedicator promised not to "assist" anyone else's claim. What if a court orders them to testify? (English, added 2026-12-30)
+
+*Reference material. The owner answers in their own words. No lawyer has checked it, and nobody has put this question to ACD.*
+
+**The words have no exception for help that the law compels, and ACD-1.4 should have had one. As we read it, the promise does not stop a witness
+from obeying a court; it is aimed at help given by choice. It is also narrower than it sounds: for copyright and patents it covers only the Dedicator's own rights.**
+
+**Whose claim the Dedicator may not help.**
+
+| Clause | The right that nobody may be helped to use | Help for a stranger who enforces a right of their own |
+|---|---|---|
+| §5.1, first sentence ([L268-L270](ACD-1.4.txt#L268-L270)) | *"any Covered Right"*: a right the Dedicator holds or may come to hold (§1.5). The usual case is a buyer of the Dedicator's copyright | Not covered |
+| §5.1, second sentence | None. That sentence binds the Dedicator alone and does not mention helping | Not covered |
+| §5.2(d) | A privacy, publicity or personality right *"held by the Dedicator"* | Not covered |
+| §8.6 | The patent claims that §§8.1 and 8.4 reach, so claims the Dedicator owns or controls | Not covered |
+| §12.2 ([L538-L542](ACD-1.4.txt#L538-L542)) | *"Moral Rights in the Work"*. **It does not say whose** | **Covered, on the words**: a co-author, or an employee who wrote the Work |
+
+So a Dedicator who gives evidence for an unrelated patent owner breaks nothing in ACD-1.4. The question is real in two cases: the Dedicator's own right
+after someone else has taken it over, and another author's moral rights in the same Work.
+
+**What the Dedicator may do in those two cases.**
+
+| What happens | Our reading |
+|---|---|
+| A court orders the Dedicator to testify or to produce a document | No breach. The clause says *assist*, and obeying an order is not choosing a side. If a court read the clause to forbid it, §15.2 would cut it back *"to the minimum extent necessary"* |
+| A side asks for an interview, and no order exists | **Open.** Agreeing to be interviewed looks like help |
+| The Dedicator pays for the case, hands over files unasked, or lends its name | A breach. This is what the clause is for |
+
+**What courts have said about promises of this kind, from summaries only.** In Australia, one side of a settled patent case had promised the other not to help the
+government in its own claim, [*"Otherwise than by compulsion of law"*](rounds/2026-12-30-promise-not-to-assist-witness-au-uk-jp-snapshot.txt#L20-L20). Even with that exception the Federal Court, in 2017,
+[*"held that term of the settlement deed to be unenforceable because it was contrary to the public interest"*](rounds/2026-12-30-promise-not-to-assist-witness-au-uk-jp-snapshot.txt#L29-L29),
+so far as it kept witnesses from the government. One of the two summaries we read says that the part about documents and privileged papers stood. In England, Lord Denning said in 1979 that
+[*"There is no property in a witness."*](rounds/2026-12-30-promise-not-to-assist-witness-au-uk-jp-snapshot.txt#L35-L35)
+In Japan a court may examine anyone as a witness unless a special rule says otherwise (Code of Civil Procedure, Article 190).
+
+**What this means for You.** You lose little: evidence that a court orders was never something a licence could keep out. What You keep is the part that matters,
+that the Dedicator will not lend the right, the money or the files to a person who sues You over what the Dedicator gave away.
+
+**What counts against this answer.** (1) The Australian settlement wrote the exception down; ACD-1.4 did not, in any of the four clauses. (2) The later texts do so only in part.
+ACD-1.6 still promises without an exception (clause 2.5) and puts
+[*"other than as the law requires"*](ACD-1.6.txt#L497-L499) only in the clause on damages (8.2(c)): help that the law compels stays under the limit on liability. (3) A promise can still bind a witness before trial: an English note of 2013
+lets a witness decide whether to talk to a side [*"(absent a subpoena or any relevant contractual or fiduciary obligations)"*](rounds/2026-12-30-promise-not-to-assist-witness-au-uk-jp-snapshot.txt#L40-L40).
+(4) A Dedicator who is a law firm, an expert or an employer may meet §12.2 in ordinary work, because that clause does not say whose moral rights it means.
+(5) We have not read the judgments, and we have read nothing on this point from the United States or the European Union.
+
+**問いの出所と限り**（日本語）: 審査の場で ACD に問われた記録は無い。我々の試作の記録が 2 度「*assist* は証言まで入ると読まれうる」と書き、確かめないまま残していた（`ACD-1.4-THIRD-CLARITY-TRIAL.md` の T115 の反例 (iii)、`ACD-1.6-CLARITY-TRIAL.md` の反例 (3)）。ここはその答え。豪州の判決は法律事務所の記事 2 本、英国の判決は索引の抜粋と記事で読み、判決そのものは開いていない。条文の頁は私設の法令集で、政府の頁ではない。
+
 ## §13. NO WARRANTY
 
 無保証。**4 つの否定**（権利の存在・保有・条項の有効性・非侵害）を並べるのは珍しく、意図的。**本文は 1.0 から 1.4 草案まで一字も変わっておらず、条番号も同じ**。1.4 草案で変わったのは周りの条だけである。(1) §2.7・§8.5・§11.4 から §13.2 への案内の文を外したので、§13.2 を指す案内は本文に 1 つも無い。(2) 1.0〜1.3 の §9.2 第 3 文は、権利がある場合に働く節を列挙しながら §13・§14 を挙げていなかった。そのため、権利の無い機械生成物には免責が付かないと読む筋が立った（記録はこの読みを強くないとしている）。1.4 草案は列挙をやめ、*"this Dedication applies to it"* で結んだ（errata E72。試作での項目は T34）。
