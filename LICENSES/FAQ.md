@@ -223,11 +223,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 **「自分が全ての権利を持っているか」で答えが変わる。**
 
-> **English:** If you hold all the rights, yes — Section 16.3 lets anyone apply this, without
-> permission from the authors of this Dedication, to material in which they hold or may hold rights of their own. If other people have contributed, you cannot relicense their
-> contributions unilaterally. You need either their agreement, or a prior licence that
-> already permits what you are about to do (a permissive licence generally lets you
-> sublicense; a copyleft one generally does not let you drop its conditions).
+> **English:** Yes for rights you hold and can dedicate (§16.3). For someone else’s contribution, check the exact permission and its conditions. The [MIT License](https://opensource.org/license/mit) permits sublicensing, yet it requires its copyright and permission notices in copies or substantial portions. If you distribute an intact MIT library with your own ACD code, retain those notices for the library. ACD §10.2 removes no duty owed to its authors (§2.7). A switch that would drop that duty needs separate authority.
 >
 > Three things are worth saying plainly:
 >
