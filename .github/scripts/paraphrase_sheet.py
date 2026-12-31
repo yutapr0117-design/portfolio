@@ -128,6 +128,8 @@ def sentences(text: str) -> list[tuple[int, str]]:
     [(1, 'Section 6.2 applies'), (3, 'only to this example.')]
     >>> sentences('> - Section 6.2 applies\n>   to the rights.\n> - Section 6.3 differs.')
     [(1, '- Section 6.2 applies to the rights.'), (3, '- Section 6.3 differs.')]
+    >>> sentences('## ACD-1.0\nSection 6.2 applies\nonly here.')
+    [(1, '## ACD-1.0'), (2, 'Section 6.2 applies only here.')]
     >>> sentences('> ## Heading\n> Section 6.2 applies.')
     [(1, '## Heading'), (2, 'Section 6.2 applies.')]
     >>> sentences('> Section 6.2 applies\n>> only in another quote.\n> Section 6.3 differs.')
@@ -168,7 +170,7 @@ def sentences(text: str) -> list[tuple[int, str]]:
         if not line.strip():
             i += 1
             continue
-        if line.lstrip().startswith("|") or (depth and re.match(r"^\s*#{1,6}\s", line)):
+        if line.lstrip().startswith("|") or re.match(r"^\s*#{1,6}\s", line):
             out.append((i + 1, line))
             i += 1
             continue
