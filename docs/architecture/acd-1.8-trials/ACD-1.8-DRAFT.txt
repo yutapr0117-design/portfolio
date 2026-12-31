@@ -372,9 +372,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 6. LIMITS
 
   6.1  This Dedication gives no patent licence by implication beyond what its
-       words give, and leaves exhaustion, statutory exceptions and statutory
-       limitations on rights intact. It nevertheless excludes no licence that
-       the law implies from the Dedicator's own supply of the Work or of
+       words give, and preserves prior express licences, exhaustion and
+       statutory exceptions and limitations. It nevertheless excludes no licence
+       that the law implies from the Dedicator's own supply of the Work or of
        anything else. Except as Sections 2.3, 2.5(d), and 7.2 state, this
        Dedication affects no right held by anyone other than the Dedicator. It
        makes no representation that the Work is free of such rights.
