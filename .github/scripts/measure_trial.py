@@ -40,10 +40,24 @@ def _pat(old: str) -> str:
 
 
 def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
-    """置き換えを順に当てる。問題 (当たる回数の違い・条が無い) は止めずに並べて返し、その置き換えは当てない。"""
+    r"""置き換えを順に当てる。問題のある置換は飛ばし、終端の後の例示には触らない。
+
+    >>> from moved_clauses import RULE
+    >>> d = "H\n" + RULE + "\n  1.1  Quote END OF TERMS here. Sell.\nEND OF TERMS\nSell. Appendix.\n"
+    >>> out, problems = apply_edits(d, [{"old": "Sell.", "new": "Rent."}])
+    >>> problems, out.endswith("here. Rent.\nEND OF TERMS\nSell. Appendix.\n")
+    ([], True)
+    >>> out, problems = apply_edits(d, [{"old": "Appendix.", "new": "Gone."}])
+    >>> out == d, bool(problems)
+    (True, True)
+    """
     from moved_clauses import RULE
     problems = []
     head, sep, body = text.partition("\n" + RULE + "\n")
+    end = re.search(r"(?m)^END OF TERMS[ \t]*\r?$", body)
+    tail = ""
+    if end:
+        body, tail = body[:end.start()], body[end.start():]
     for i, e in enumerate(edits, 1):
         flags = re.I if e.get("nocase") else 0
         want = int(e.get("count", 1))
@@ -65,7 +79,7 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
                 problems.append(f"#{i}: 本文で {n} 回当たる (期待 {want}): {e['old'][:50]}")
                 continue
             body = pat.sub(lambda _m: e["new"], body)
-    return (head + sep + body if sep else body), problems
+    return (head + sep + body if sep else body) + tail, problems
 
 
 def _run(args: list[str]) -> str:
