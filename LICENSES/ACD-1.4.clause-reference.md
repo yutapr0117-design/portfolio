@@ -314,6 +314,49 @@ point to, because it asks the recipient for nothing. In the court records that w
 
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Nelson 氏の文は [`ACD-1.0.review-readings-5.md`](ACD-1.0.review-readings-5.md) の §1.400 で読み、逐条リファレンスの §5.3 の行へ反映すると書いたまま、審査者が読む英語の答えが無かった。**逆側**: 「約束しか無い」4 行は、我々が本文から拾った数で、法律家は確かめていない。§5.1 の第 2 文と §5.2(d) を黙っていれば気づかれにくいが、並べると弱い所が目に入る。
 
+### If someone attacks the author with the author's own tool, has the author promised not to sue? (English, added 2026-12-30)
+
+*Reference material; the owner answers in their own words. No lawyer has checked it.*
+
+> **On the words of ACD-1.4, the author may have. We did not intend that, and every text since ACD-1.5 takes it out. Only the
+> person who applied the Dedication is affected: nobody else's claim is, and no recipient loses anything.**
+>
+> **How it happens.** An author releases a network scanner under ACD-1.4, and somebody uses it to break into the author's own server.
+> Section 4.1 licenses use *"for any purpose whatsoever"*. In the second sentence of Section 5.1 the Dedicator promises not to assert any claim,
+> *"whether now known or unknown, that treats as wrongful ... a use of the Work that this Dedication permits or purports to permit"*.
+> There are four exceptions: patents, trademarks and names, false statements, and an agreed payment. A break-in is none of them.
+>
+> | What happened | Does an ACD-1.4 promise reach the author's own claim? | Section 2.5(d) of ACD-1.5, ACD-1.6 and the 1.7 draft |
+> |---|---|---|
+> | A break-in, made with a tool the author released | **On the words, yes** (§5.1) | We read it as outside: the claim is about the break-in, not about the use being a use |
+> | A fake picture of the author, made with the author's image generator | **On the words, yes** (§5.2(d)), unless the picture is itself a false statement or representation (§11.3) | Outside: the picture is not *"what the Work contains"* |
+> | A recording of the author that is part of the Work, used in a way the author dislikes | Yes, and that is the purpose of §5.2(d) | Yes |
+> | The same break-in, made with somebody else's tool | No | No |
+> | The victim is a customer, a colleague or anyone else who applied no Dedication | No. Only a Dedicator promises (§§2.7, 11.4) | No |
+>
+> **Is there a narrower reading?** One can say that the Dedication permits running the program and never permitted entering a server, so the claim
+> treats the entry as wrongful and not the use. We would not rely on it. Section 11.4 says that the covenants in Section 5 are not limited by its
+> own statement that the Dedication *"reaches nothing else"*, and Section 15.1 prefers the reading that grants more to You.
+>
+> **Would a court enforce the promise there?** In at least one country, not for deliberate harm. German law says that liability for intent
+> cannot be waived in advance ([*"Die Haftung wegen Vorsatzes kann dem Schuldner nicht im Voraus erlassen werden."*](rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt#L16-L16)). We have
+> not checked other countries. A prosecutor's case is not a claim of the Dedicator, so we read the promise as leaving it alone.
+>
+> **Why the sentence is there.** Without it, a Dedicator who can no longer sue for infringement could bring the same complaint as unjust enrichment or
+> unfair competition. CC0 closes that gap in a tighter form. It gives up
+> [*"claims and causes of action, whether now known or unknown"*](rounds/2012-02-license-review-cc0-ingo-section2-claims-existing-future-observed.txt#L28-L28), and it ties them to rights
+> [*"in the Work."*](rounds/2012-02-license-review-cc0-ingo-section2-claims-existing-future-observed.txt#L29-L29) ACD-1.4 has no such tie, and that is the defect.
+>
+> **Does it touch the Open Source Definition?** We see no criterion that it fails: it gives recipients more, not less. The later repair does not
+> create a problem under criterion 6 either. It adds no limit on what the software may be used for; it only stops promising away
+> a claim that has another ground.
+>
+> **What an author can do.** If you release a security tool or a generator of images or voices, and this matters to you, do not choose ACD-1.4.
+> [`ADOPTING.md`](ADOPTING.md), "What you cannot get back", says so before you apply it.
+
+**問いの出所と限り**（日本語・issue 22229）: ACD に向けて問われた記録は無い。欠陥は [`ACD-1.1-SELF-AUDIT.md`](ACD-1.1-SELF-AUDIT.md) の §3zf と §3zh（1.2 で入り、1.5 で閉じた）、法律家への問いは [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) の問い 5 の 7 つ目に在り、審査者が開く英語の面に無かった。
+**逆側**: (1) 出す版に在る欠陥を、索引から 1 つ多く見せる。(2) 1.5 から後の語にも費用が在る —— 使用の仕方や結果を理由とする請求（サーバの負荷など）は約束の外と読まれうるので、受け手には 1.4 より狭い。(3) 「使用であることを理由とする」の境は裁判所が決める。(4) 当てた法はドイツの 1 条だけで、約束がその国で契約として成り立つかは別の問いである（上の「会ったことのない人への約束」の節）。(5) 寄与した人も、自分の寄与については Dedicator なので（§2.6）、同じ約束をしている。
+
 ## §6. MACHINE LEARNING, TEXT AND DATA MINING, AND MODEL TRAINING
 
 機械学習・TDM。**許諾であって制限ではない** —— 近年この種のリストに来る AI 関連ライセンスの大半が制限であるため、最も誤読されやすい。番号は 1.0 と同じ。1.0 から変わったのは主に**射程の語**である。誰の権利についての許諾か（§6.1・E19）、他の権利者が自分の権利でした留保をどう扱うか（§6.3・1.1）、どの成果物を覆うか（§6.4・E47）、「何も負わない」がどこまで及ぶか（§6.4・E70）、§6 が何を言い直しているか（§6.5・E36）の 5 点。
