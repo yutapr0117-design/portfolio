@@ -86,6 +86,10 @@ def prompts(gate_text: str, out: str) -> dict[str, str]:
     >>> gate = '<!-- GATE-PROMPT -->\n### A\nRead <DIR>.\n### B\nCheck <DIR>.\n<!-- /GATE-PROMPT -->'
     >>> prompts(gate, '/tmp/reading')
     {'A': 'Read /tmp/reading.', 'B': 'Check /tmp/reading.'}
+    >>> prompts(gate.replace('Check <DIR>.', 'Read\n <DIR>.'), '/tmp/reading')
+    Traceback (most recent call last):
+    ...
+    ValueError: 指示文 A / B が空白以外で同一
     >>> prompts(gate.replace('### B', '### A'), '/tmp/reading')
     Traceback (most recent call last):
     ...
@@ -108,6 +112,8 @@ def prompts(gate_text: str, out: str) -> dict[str, str]:
     for i in range(1, len(parts) - 1, 2):
         if not parts[i + 1].strip() or "<DIR>" not in parts[i + 1]:
             raise ValueError(f"指示文 {parts[i]} が空か <DIR> を持たない")
+    if parts[2].split() == parts[4].split():
+        raise ValueError("指示文 A / B が空白以外で同一")
     return {parts[i]: parts[i + 1].strip().replace("<DIR>", out) for i in range(1, len(parts) - 1, 2)}
 
 
