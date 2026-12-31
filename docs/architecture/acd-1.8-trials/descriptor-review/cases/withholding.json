@@ -1,0 +1,15 @@
+{
+  "focus": "Contribution · withholding",
+  "question": "A and B authorise one submission. A alone withholds patent rights in its published submission record. B makes no such statement. Can a tracker mark the entire patch excluded?",
+  "fields": {},
+  "baseline": {
+    "2.6": "unless they state otherwise at the time of submission"
+  },
+  "trial": {
+    "1.3": "This Dedication operates severally",
+    "10.4": "withholding any part of what this Dedication gives withholds all of it for the person",
+    "1.11": "anyone with whose authority that person marks it"
+  },
+  "reading": "Identify whose behalf the statement covers. For the §10.4 route, withholding part withholds the whole for A. Evaluate B independently, then identify the affected material and persons without forcing disclosure of a private identity.",
+  "reject": "A patent-only objection leaves A’s copyright dedication intact under this route or automatically withdraws B’s rights."
+}
