@@ -407,6 +407,8 @@ A distributor spends money localising a release. Its author later argues that th
 
 A maintainer asks an author to sign an additional contributor agreement before accepting a patch. The public-discussion text expressly bars requiring a separate instrument as a condition of acceptance. The candidate says ACD itself needs no separate instrument to place a Contribution under it and leaves additional requests to project governance. Check which version the project offered at submission. The candidate does not establish that the author accepted the proposed agreement.
 
+Hold the patch and the absence of any side agreement fixed. [QPL 1.0 §3(b)](https://opensource.org/license/qpl-1-0) gives the initial developer a specific route to include modifications released under that licence in future versions that remain available under those terms. For an ACD-1.4 Contribution with no opt-out, both the original project and an independent fork can rely on §§2.6 and 4.1–4.2. Accepting changes into one repository is a separate decision.
+
 [ACD-1.0 §2.6](ACD-1.0.txt#L135) · [ACD-1.4 §2.6](ACD-1.4.txt#L168).
 
 ### Relying on the licence where surrender succeeds
