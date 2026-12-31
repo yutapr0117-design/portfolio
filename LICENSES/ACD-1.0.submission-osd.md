@@ -101,6 +101,11 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
   effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question. The annotation to OSD 5 lets a licence warn about export restrictions but not incorporate them; ACD-1.4 does neither. What that costs, and what a Dedicator who must block some downloads has promised, is answered in [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) (the question on export control and sanctions).
+  **An anonymous recipient.** Compare a named company and a person using a pseudonym
+  who each obtain the same file from a mirror. Under §§1.6 and 2.3 neither has to
+  register or give a name to exercise §4.1. Identifying the claimant in proceedings
+  to enforce a covenant may be necessary under local rules. That possible difficulty
+  in obtaining a remedy supplies no registration requirement in the grant itself.
 - **OSD 6 (No discrimination against fields of endeavour).** <a id="acd-osd-6-rationale"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
