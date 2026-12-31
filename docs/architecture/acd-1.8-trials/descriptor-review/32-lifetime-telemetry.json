@@ -1,0 +1,28 @@
+{
+  "field": "covenants.noCollateralObligationByDedicator",
+  "review": "OSD 10 / New licence criterion 2",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "5.2",
+      "note": "Section 5.2, paragraph (b)."
+    },
+    "1.6": {
+      "value": true,
+      "clause": "5.1"
+    }
+  },
+  "trial_clauses": [
+    "5.1",
+    "5.5",
+    "5.6",
+    "4.2"
+  ],
+  "example": "A provider asks users to register for hosted builds. Its form also demands a monthly usage report for every local copy, even after the account is closed. The same code can be obtained from a mirror.",
+  "proposed_note": "Test what the registration actually governs. Keep control of the hosted service separate from an ongoing duty tied to local use. Check the anti-collateral covenant and the recipient's freedom from reporting, including for independently sourced copies.",
+  "reject_if": "Reject treating indefinite telemetry as merely a term about obtaining a hosted build, or a prohibition on all account systems.",
+  "evidence_sha256": {
+    "cf5664b5": "e9de4014a7146396bc38a48785efa902cc03164224245a98945d768cebd4b5a6",
+    "PR 22414 at 5684b8d5": "de61db64d71740531f3d5c5ce5ab37177d795311479f2c58e19335f15cfc9ce5"
+  }
+}
