@@ -29,7 +29,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 INFLECT = {frozenset(p) for p in (("rest", "rests"), ("rests", "rested"), ("rest", "rested"), ("is", "was"),
                                    ("applies", "applied"), ("is", "has been"))}
 # *only subject to this Dedication* は 7.5 の約束の末 (限りの句ではない —— 2026-12-12 の議題 112 の予行で誤って 1 件出た)
-LIMIT = re.compile(r"^,?\s*(?:to the extent|so far as|only\b(?! subject to this Dedication)|except|other than|unless|provided|in each case|as to)", re.I)
+LIMIT = re.compile(r"^,?\s*(?:to the extent|so far as|only(?! subject to this Dedication\b)|except|other than|unless|provided|in each case|as to)\b", re.I)
 
 
 def _tok(s: str) -> list[str]:
@@ -62,6 +62,8 @@ def asymmetries(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
     ...             'Section 5.6 describes, to the extent that Section 5.6 states it, only subject to this Dedication.'}
     >>> [(a, b, x, y[:18]) for a, b, x, y in asymmetries(f)]
     [('7.2', '7.5', '〔区域の直後の限り〕', 'to the extent that')]
+    >>> [bool(LIMIT.match(x)) for x in ("except where", "exceptions", "as to", "as tokens", "only subject to this Dedication")]
+    [True, False, True, False, False]
     >>> g = dict(f); g['7.5'] = g['7.5'].replace('Section 5.6 describes, to the extent that Section 5.6 states it, only', 'Section 5.6 reaches, only')
     >>> ('describes', 'reaches') in [(x, y) for a, b, x, y in asymmetries(g)]
     True
