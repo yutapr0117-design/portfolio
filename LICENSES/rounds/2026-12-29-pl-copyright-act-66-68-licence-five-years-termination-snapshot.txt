@@ -1,0 +1,37 @@
+Source: https://www.wipo.int/wipolex/en/text/129377
+        https://arslege.pl/wypowiedzenie-licencji/k442/a36802/
+        https://codozasady.pl/en/p/licence-for-an-unlimited-time-in-the-assessment-of-the-court
+        https://itwiz.pl/czy-mozna-wypowiedziec-umowe-open-source/
+Law: Act of 4 February 1994 on Copyright and Related Rights (Poland)
+Articles: Article 66, Article 68 (4 sections below; 13 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-29 23:24:00 UTC by claude-duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 885d46d815d2aca30f0d114ba1975fa0874ed3a55e85f7875ece089fb63ddb2e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 2.3, 2.5, 3.1, 4.1, 5.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Polish Copyright Act (4 February 1994) Article 66 (licence with no stated term) =====
+"Unless provided otherwise, a contract of licence shall authorize the use of the work for five years"
+"on the territory of the state in which the licensee has its seat."
+"After the time limit specified in paragraph 1 the right received under the contract of licence shall expire."
+（注）WIPO Lex の英訳（2010-10-21 までの改正）の 1 項（2 片）と 2 項。出所 https://www.wipo.int/wipolex/en/text/129377 。英訳は公式の本文ではなく、いまの版でもない。
+===== Polish Copyright Act (4 February 1994) Article 68 (termination of a licence for an indefinite period) =====
+"Jeżeli umowa nie stanowi inaczej, a licencji udzielono na czas nieoznaczony, twórca może ją wypowiedzieć"
+"z zachowaniem terminów umownych, a w ich braku na rok naprzód, na koniec roku kalendarzowego."
+"Licencję udzieloną na okres dłuższy niż pięć lat uważa się,"
+"po upływie tego terminu, za udzieloną na czas nieoznaczony."
+（注）arslege.pl の 68 条の頁の 1 項（2 片）と 2 項（2 片）。頁は出典を Dz.U.2025.0.24 t.j. と示す。官報そのものは読んでいない。道具の要約: 契約に別段が無く、期間の定めの無い許諾なら、作者は契約の予告期間を守り、無ければ 1 年前に、暦年の末に終わるように解約できる。5 年を超える期間の許諾は、5 年が過ぎた後は、期間の定めの無い許諾とみなす。
+===== Article 68 in court: Warsaw Court of Appeal, 17 December 2015, VI ACa 1735/14 (as reported by a law firm, not the judgment) =====
+"the agreement concluded by the parties permitting use of the photos excluded the right to terminate the licence."
+"excluding or limiting the right to terminate the licence would be an invalid provision."
+"the phrase “if not otherwise provided by the agreement” permits the parties to regulate the period"
+"excluding the possibility of terminating the agreement did not harm the interests of the author of the works"
+（注）出所 https://codozasady.pl/en/p/licence-for-an-unlimited-time-in-the-assessment-of-the-court （Norbert Walasek・Wardyński & Partners・2016-07-07）。1 片目は判決の認定を伝える文、2 片目は「民法 365 条の 1 により、解約を外す条は無効だ」という論者の見方、3 片目は「68 条の字が別段の定めを許す」という見方、4 片目は記事の評。判決の本文は読んでいない。事案は写真の非独占の許諾で、公衆への許諾ではない。
+===== Can an open source licence be terminated under Article 68? (Polish commentary, 2021, not law) =====
+"Dotychczas nie pojawiło się jednoznaczne stanowisko w tym zakresie"
+"niemożliwe jest wypowiedzenie licencji open source na podst. art. 68 Prawa autorskiego"
+（注）出所 https://itwiz.pl/czy-mozna-wypowiedziec-umowe-open-source/ （Artur Piechocki・Natalia Polańska・2021-01-27）。1 片目は「この点に一義の立場はまだ無い」、2 片目は、記事が紹介する見方の 1 つ（68 条でオープンソースの許諾を解約することはできない）。記事は、68 条が強行法なので解約できるという厳しい見方も並べる（要約）。
+（注）取得: 4 つの頁とも WebFetch の道具がモデルを通して返した片で、道具は手元の写しから返したと表示した頁がある（WIPO Lex は 2026-12-28 20:44 UTC、arslege.pl は 2026-10-27 14:42 UTC の写し）。ヘッダの Retrieved は道具を呼んだ時刻。
