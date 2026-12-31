@@ -1,0 +1,23 @@
+{
+  "focus": "Warranty · reliance",
+  "question": "A distributor relies on the dedication and D later objects solely for lack of formality. Does the warranty disclaimer settle the objection?",
+  "fields": {
+    "/warranty": {
+      "1.4": [
+        "13.1",
+        false
+      ],
+      "1.6": [
+        "8.1",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "8.1": "Section 8.1 does not limit Section 5.3 or the reliance that Section 7.1 invites",
+    "5.3": "for want of consideration or formality",
+    "7.1": "intends others to rely on it"
+  },
+  "reading": "Read the express savings for §§5.3 and 7.1. Distinguish D’s undertaking from a warranty that a particular court will enforce the instrument. Preserve the legal-effect limit.",
+  "reject": "Either the disclaimer cancels the reliance undertaking or reliance guarantees validity everywhere."
+}
