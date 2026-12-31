@@ -1,0 +1,30 @@
+Subject: [PATCH proposal] §2.6 初公表についての同意を人格権の例示と結び付ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-31 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +9 words (5258 total)
+
+判断理由　定義には初公表を決める権利があるのに、同意の例は既に公開された物でも行える操作が中心になる。限られた受領者への提供で成立した献呈では初公表がまだ残り得る。
+
+対照例　守秘義務のない一人に未公表の録音を渡して献呈したとき、その録音の初公表と、渡していない同一公演の別録音を分ける。
+
+受け手への影響・留保　例示の追加で公表前の献呈の負担が目立つ。第三者の人格権や強行法上同意できない範囲は残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -234,9 +234,10 @@
+        the Work. The Dedicator consents, at any time, even after the Dedicator's
+        death, to every act or omission, by You or by anyone who receives Covered
+        Material from anyone, that would otherwise infringe them, whether
+-       foreseen or not. Examples include omitting authors' names, modifying,
+-       translating, training models and combining with other material. This
+-       waiver, this consent and Section 2.5(c)'s covenant exclude the
++       foreseen or not. Examples include first publication of an unpublished
++       part of the Work, omission of credit, modification, translation, model
++       training and combination with other material. This waiver, this consent
++       and Section 2.5(c)'s covenant exclude the
+        Dedicator's other material, except as to any part of it as contained in
+        the Work.
+ 
