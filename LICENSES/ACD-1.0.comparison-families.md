@@ -40,6 +40,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   declaratory judgment action, counter-claim or cross-claim — loses the section 2.1 grants
 >   of every contributor ([text](https://www.mozilla.org/en-US/MPL/2.0/)). Section 8.2 explains that the absence of retaliation
 >   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+> - [MS-RL §3(A)](https://opensource.org/license/ms-rl) allows different terms for a separate original file containing no licensed code. Copy a licensed routine into it and distribute the file, and the reciprocal rule applies to the file, including source and a licence copy. ACD-1.4 §§4.5–4.6 and 10.2 impose no such file-wide rule on a recipient. The original direct grant survives for the routine.
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
 >   is a genuinely good idea and Section 16.4 borrows the spirit — translations may circulate
