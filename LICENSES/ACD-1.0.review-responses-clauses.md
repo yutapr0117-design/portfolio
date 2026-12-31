@@ -755,9 +755,11 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 
 > **English:**
 >
-> Section 11.3 does not restrict anything, and it is drafted to make that
-> unmistakable: "This Section states a limit of the Dedication's reach; it is not
-> a condition upon You, and Section 10.1 is unaffected by it."
+> Read [§11.3](ACD-1.4.txt#L511-L517) with [§10.4](ACD-1.4.txt#L487-L490).
+> A false endorsement in an advertisement falls outside the grant. The
+> advertisement does not trigger forfeiture of permission to use the
+> software. Section 12.5 separately preserves the interest in preventing
+> false attribution within the bounds of §11.3.
 >
 > Under ACD-1.4 §11.3, false representations of authorship, endorsement or association fall outside the Dedication’s reach. Merely retaining an accompanying notice does not constitute such a representation. Section 11.2 preserves truthful identification of origin. Whether someone can bring a claim for a misleading statement is a separate question.
 
