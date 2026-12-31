@@ -75,9 +75,9 @@
       "observedValue": false,
       "descriptorClause": "6.2",
       "relatedClause": "6.3",
-      "scenario": "A third-party rightsholder independently reserves mining rights in a supplied table.",
-      "supportedReading": "The Dedicator declines to reserve its own text-and-data-mining rights under ACD.",
-      "unsupportedInference": "The Dedicator has withdrawn the supplier’s reservation under the supplier’s own rights."
+      "scenario": "A content network sends one mining opt-out header for a table. It hosts the Dedicator’s data and also relays a supplier’s independent reservation over annotations.",
+      "supportedReading": "For the Dedicator’s Covered Rights and patent claims, who transmitted the signal makes no difference under section 6.2. The Dedicator disclaims reliance even where it cannot withdraw the supplier’s reservation under section 6.3.",
+      "unsupportedInference": "The network operator’s identity determines whose rights are reserved, or an inability to withdraw a signal also eliminates the disclaimer of reliance."
     },
     {
       "version": "ACD-1.4",
