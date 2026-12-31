@@ -114,6 +114,37 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 - 1.8 は議題 200〜202 で既に 1.7 より短い。C の −469 語は、上限のためには要らない。
 - 承認済みの Apache-2.0 第 5 条は、既定の受け入れの許諾を持つ。同じ条を持つ承認済みの本文が何本在るかは数えていない。
 
+## A を残す場合の 10.4 案（束 1b）—— 一人が一部の素材だけを外すとき
+
+**票の材料。未採用。** 作成者 OpenAI Codex (ChatGPT) · AI-generated。法律家の確認は受けていない。C で 10.4 を外すなら、この案も使わない。
+
+一人が `a.c` と `b.c` を一つの寄与として送り、添えた公開記録に *“For a.c alone, I withhold the patent licence.”* と書く。二つとも本人の作品で、[1.11 の予告](ACD-1.8-DRAFT.txt#L99-L113) を受けており、他の適用・除外はないとする。争点は **この人から b.c を複製する許しも失うか** である。
+
+[10.4 の第 2 文](ACD-1.8-DRAFT.txt#L564-L575) の *all of it* が指すのが許しの全部なら、a.c について著作権の許しまで失う。寄与全体なら b.c も失う。[10.2 の狭い通知](ACD-1.8-DRAFT.txt#L544-L556) が扱う、素材を丸ごと別の条件に置く場合とも、丸ごと本献呈の外と書く場合とも違う。ここで断ったのは特許だけである。[1.7 の開示 35 項](../../../LICENSES/ACD-1.7.known-limits.md#L177) はファイルを別送する回避策を示す。
+
+**議題 219 を取り込んだ後にも残るか。** [本文担当の枝の 10.4](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L568) にある *as to the Contribution concerned* は、[変更 56 の理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148) どおり、別の寄与への波及を止める。a.c と b.c を別々に提出すれば b.c は残る。ところが一つの寄与とした上の例では、同じ語がかえって b.c まで外す読みを支える。議題 210 の [10.2 の追加文](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L541-L546) は狭い通知の対象を限るが、特許だけの留保がその通知に当たるとは限らない。
+
+**10.4 第 2 文の末尾 *another person's application of this Dedication.* の直後に 1 文を足す案（+16 語）**
+
+> A statement expressly confined to specified material withholds nothing under Section 10.4 as to other material.
+
+許諾を一つ断ればその人からの許しは全部外れる。その効果を、本人が明示して区切った素材に限る。ファイルの置き場所だけで区切りを推定しない。
+
+| 提出の時に変える事実 | この案で読み取る範囲 |
+| :-- | :-- |
+| 留保なし | 本人から a.c、b.c の両方に適用。 |
+| 上の一文で a.c だけの特許を留保 | 本人から a.c には著作権の許しも来ない。b.c への適用は残る。両方を取り込む献呈者が 10.4 後半で除外を示すのは a.c。 |
+| *“I withhold the patent licence for this entire Contribution.”* | 両方について本人からの許しが全部外れる。 |
+| 共同の寄与で、甲だけが自分の a.c の特許許諾を上の形で断る | 甲は b.c のみ、何も断らなかった乙は両方に適用。a.c の除外は甲についてだけと示す。 |
+| a.c の特許、b.c の複製の許しを本人が別々の文でそれぞれ留保 | 各文を別々に当てる。どちらも本人からの許しは残らない。 |
+| a.c の冒頭に *All rights reserved* とだけ書く | それが拒否か、何を指すかはなお決まらない。35 項のこの点は残す。 |
+
+**逆側。** 寄与者は a.c の留保を理由に b.c まで外す読みを失う。逆に、a.c が外れても、b.c と組み合わせた行為に特許の許諾が一切ないとは言えない。[2.3](ACD-1.8-DRAFT.txt#L157-L182) は b.c がもたらす内容と組合せを別に問う。ここで決めたのはどの素材に 10.4 が適用されるかだけである。別の時に 10.2 で自ら公開する道も変えない。
+
+採る場合は [1.7-61 の第 1 文](../../../LICENSES/CHANGES-ACD-1.7.txt#L564-L566) を次の 1.4 からの比較でそのまま写さず、次のようにする。[1.4 の 2.6](../../../LICENSES/ACD-1.4.txt#L168-L176) は部分的な留保の効果を明記していないので、1.4 が必ず両方を外したとは書けない。
+
+> A contributor who withholds one permission for specified material withholds all permissions for that material. If the refusal is expressly limited to that material, it leaves the rest of the Contribution unaffected. This applies only to the person on whose behalf the refusal is made.
+
 ## 票にかける時の問い
 
 1. A か C か。（B は、上の理由で外してよいか）
