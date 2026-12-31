@@ -48,6 +48,13 @@ develop a machine learning model"*.
 **Our reading.** The general words come first and the list only illustrates them, so an act that
 is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. For the retrieval, prompt assembly and generation steps, identify the input each component receives: a passage, a reference to it, or only an earlier component’s result. At which step is it unclear whether that component processes the Work itself?
 
+**Trace a cache hit.** Run the same query twice. On the first run the worker reads the Work
+and computes a score. On the second, a different worker receives only a cache key and returns
+the stored score. Check whether the key contains any of the Work. Record both the last read of
+the Work and the first reuse of the score. Does the second worker perform an act on the Work,
+use data resulting from processing it under the last limb of §1.7, or do both?
+An empty file-read trace alone cannot distinguish those answers.
+
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
 the list as the boundary. **For the ACD-1.4 text addressed here, §15.5 answers that reading**:
 "including" and "in particular" *"introduce examples and do not limit what precedes them"*.
@@ -79,6 +86,13 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+**A reproducible boundary case for “other data”.** Save a data-dependent token table and a
+build timestamp in the same checkpoint. Hold the clock fixed and change the input text.
+Then freeze the input and vary only the clock. Which fields change in each run? A timestamp
+can be generated during processing without describing anything about the Work. Explain
+whether timing alone makes it data “resulting from” that processing under §6.4. Keep that
+question separate from the content test for an infringing feature in §8.4.
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
@@ -91,6 +105,14 @@ builder, or a court with expert help, decide that a feature results from particu
 content? Consider a feature present in the base checkpoint before fine-tuning on the Work. Which comparison would distinguish its prior existence from a change attributable to the Work? State which checkpoints or run records were actually available. If the causal question remains unresolved, does the second half (*"teaches or embodies"*) do the work on its own?
 
 For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
+
+**Two sources teach the same feature.** Suppose a second corpus independently teaches
+the identical procedure. Compare four otherwise matched runs using neither source, each
+alone, and both together. If the feature appears in all but the first run, removing the
+Work from the combined run leaves the feature intact. That observation alone cannot
+distinguish redundant causes from no contribution. Identify the passage said to teach
+the feature and separately report what the runs show. Would §8.4's “teaches or embodies”
+sentence change the answer even if the combined run cannot be attributed to one source?
 
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
@@ -107,6 +129,13 @@ purposes of a work meant to be learned from, no permission at all"*).
 
 Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
 
+**Test the scope of a signal at a redirect.** In a fixture, let one origin issue a
+redirect with a restrictive header and another serve the file and its ACD notice without
+that header. Repeat with the header only on the final response. Keep the file identical.
+Which URL and response supplied the signal your tool retained? If it stores just one value
+for the entire chain, can you still tell which party's authority needs checking under §6.3?
+Neither a redirect nor the identity of the server establishes ownership.
+
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
 §2.6 binds a Dedicator who includes excluded material, or causes it to be included, to identify it *"so that a person or an
@@ -115,6 +144,14 @@ automated system reading the Work can determine what this Dedication does not co
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
 the text name one, or is naming none the right choice because the formats change?
+
+**Deduplication can erase the distinction.** Give records A and B identical payloads
+and distinct source IDs. The Dedicator's manifest marks B alone as excluded. After a
+content-based merge, inspect whether the single stored object still points back to both
+IDs and whether an export of B alone retrieves B's exclusion. Try the reverse input order.
+If the export changes with insertion order, the loader lost provenance. The collision of
+labels says nothing by itself about who holds rights in the shared bytes. This is a test
+of the proposed format, not a new record-keeping duty for recipients (§10.2).
 
 ---
 

@@ -47,6 +47,15 @@ to decide first whether the waiver failed. What *judged* requires,
 and the legal effect of each route, remain questions of interpretation; the difference in grant
 structure does not settle them.
 
+**Partial surrender within one release.** Suppose the same Dedicator holds copyright in
+a program and a separate database right in an accompanying table. Assume only the first
+can be surrendered, and the second can neither be surrendered nor waived. A distributor
+extracts the table and publishes a modified program without it. For each act, identify
+the right, what remains for §4.1 to license (§7.1 for the table), and the defence under
+§5.1 if the grant fails. Would a court's finding that the program is in the public
+domain answer the extraction question? Compare the outcome if the table belongs to a
+different person (§2.7).
+
 **Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4): it stands on its own footing beside §3 and §5, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
@@ -258,6 +267,15 @@ reach to "any act that those Sections describe"; ACD-1.3 says "any use of the Wo
 resulting from Computational Use of it", and in a patent covenant "use" may name only one of the
 acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 
+**Separate two permissions in the supply chain.** Suppose D can license a claim for
+making a device but owes a third party a royalty only when granting a right to import.
+Assume D controls no broader rights and does not own the claim. The same firm has the
+device made abroad and imports it. Does “the right to grant these licences” in §8.5
+test the entire bundle or each act separately? Does §8.3 limit acts only after control
+has been established? Give the result for manufacture and import under each reading,
+then check whether §8.6 reaches either act if control fails. A single answer for the
+device would conceal the difference.
+
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
 expressly address trained models and outputs, which none of the 141 approved licences in the [comparison census](ACD-1.0.gap-census.md) names (SPDX isOsiApproved, 2026-11-04; the eight listed only on OSI's page were checked by hand, `ACD-1.0.gap-measurements.md` §1.133). The census reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
 
@@ -328,6 +346,14 @@ below), and since trial T101 gives the covenant and the consent *"for every juri
 Section 12.1 has effect there"*, with no trigger. §12.3 limits the covenant and the consent to the Work. §12.4 binds the persons §2.8 names and *"any person entitled to exercise or enforce
 Moral Rights in the Work after the Dedicator's death"*, to the fullest extent the law permits. §12.5 keeps conduct falling within §11.3 outside the
 waiver, the covenant and the consent. *(2026-11-29: matched to the ACD-1.4 text.)*
+
+**First publication without alteration.** A developer gives a single tester an
+unpublished source file with a §16.2 notice. Assume the notice is effective and that
+private delivery did not itself exercise the right of first publication. The tester
+then publishes the exact file, with no claim of endorsement. If the waiver fails,
+does §12.2 give sufficient consent to the timing and means of that first public
+release? Compare an identical file the developer already published. This isolates
+the §1.2 disclosure interest from integrity, credit and the §11.3 exception.
 
 **Meant to do.** Remove the integrity right as an obstacle to modifying the Work, in the form that
 Japanese practice already uses (a covenant not to exercise rights that Article 59 of the Copyright
@@ -684,6 +710,14 @@ choice of law provisions are necessary or advisable in open source licenses"* (`
 the dossier records that as a cost: #23 is answered only in part, and #170 lists national rules a
 forum could apply against several clauses.
 
+**One forum, two issues.** A recipient distributes a copy in State A. The Dedicator
+sues there for infringement. The recipient seeks damages for breach of §5.1 in the
+same proceeding. Would that forum select the same law for the scope of the local
+right, the existence of permission, and the covenant remedy? If it selects different
+laws, identify which ruling would engage §15.2 and where that ruling would operate.
+A second suit elsewhere need not be assumed to expose the issue. Section 15.4 picks
+a language, which supplies no answer to this choice of law.
+
 The board's sentence is not alone. In the December 2022 thread on choice of law, Carlo Piana wrote *"I
 strongly invite drafters NOT to include choice-of-law provisions in their licenses."*, noting *"Another
 notable license dropping it for good is Creative Commons (v3 -> v4)"*, and Mike Milinkovich, steward of
@@ -890,7 +924,7 @@ acronym before voting to approve it."* (`review-readings-2.md` §1.254). They sp
 non-lawyer, and that clash was in the same field; whether a mark held by a company outside open
 source licensing matters is what we cannot judge.
 
-**An answer would change** whether the identifier should change before the version to be submitted is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it before the version is fixed costs only the draft and the dossier. ACD-1.4, the current submission target, is already frozen, so for 1.4 a change would mean a separately identified successor; the version submitted can still change only through `ACD-1.5-GATE.md`. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
+**An answer would change** whether the identifier should change before the version to be submitted is fixed. Keep notices that identify a fixed release tied to its text. A new identifier on an old notice could point to different terms. ACD-1.4, the current submission target, is already frozen. A change would require a separately identified successor and a separate decision to change the target (see the [working transition plan](../docs/architecture/acd-1.8-trials/SUBMISSION-SWAP-1.8.md), steps 3, 4 and 9). For each use that raises a concern, distinguish historical identification of an existing release from branding a new release. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
 
 *(Added 2026-12-28, issue 21809.)* **What the registers say.** We have now opened two register entries. In the United States the word mark *ACD* is registered to ACD Systems International Inc. (registration 2929945, live, renewed on 2025-07-22) for image and document software, program libraries and related services. In the European Union the word mark *ACD* is registered to another company, aerodyn consulting Singapore pte ltd (016669947, to 2027-05-03), for wind power, including software for wind power installations ([passages](rounds/2026-12-28-us-eu-trademark-registers-acd-snapshot.txt#L17-L49)). Neither list names a licence or a legal text. So the question is narrower than the one above: is putting *ACD-1.4*, or *LicenseRef-ACD-1.4*, in the notice of a software file, as Section 16.1 asks, a use that the owner of either registration could object to, and does the risk fall on the adopter as well as on the Steward? We have not read the Canadian or Japanese registers.
 
