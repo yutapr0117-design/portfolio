@@ -1,0 +1,15 @@
+{
+  "focus": "Contribution · prior notice",
+  "question": "A web form displays the patent notice before upload. A separate mail intake silently adds that notice to its receipt. Both submissions seek inclusion. Do they have equal evidence?",
+  "fields": {},
+  "baseline": {
+    "1.9": "to the public or to those invited to contribute, for inclusion in the Work"
+  },
+  "trial": {
+    "1.11": "to the person submitting it before it is submitted",
+    "10.4": "a Contribution is submitted applies this Dedication to it",
+    "10.1": "including its patent licence"
+  },
+  "reading": "Preserve what the submitter was shown at each intake and when. A later receipt alone cannot establish the pre-submission display. Test §10.4 only after qualifying the Contribution and check any independent application separately.",
+  "reject": "An after-the-fact confirmation proves prior notice for all submission channels."
+}
