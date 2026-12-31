@@ -1,0 +1,34 @@
+Subject: [PATCH proposal] §7.2(b) 譲受人と行使権が条件になる二類型を分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-44 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +6 words (5255 total)
+
+判断理由　一文の終わりで初めて行使または回収の条件が現れる。訴訟を別の者に任せた譲受人が、訴権を自分で持たないため拘束も受けないと主張する余地を減らしたい。
+
+対照例　譲受人が回収を委託した場合と、担保権者がまだ行使も回収もできない場合で、条件を確認するのは後者と独占的被許諾者。後に回収権だけ取得する場合も残す。
+
+受け手への影響・留保　専用の許諾や担保が成立した時点の判断は外部の法に依存する。出願に関する行使可能性は別の問題として残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -413,11 +413,12 @@
+             representatives, as to what they acquire from the Dedicator after
+             this Dedication is applied;
+ 
+-       (b)  any person to whom a right, claim, or application that Section 7.5
+-            describes is, after this Dedication is applied, transferred, or
+-            exclusively licensed, or in whose favour a security interest in it
+-            is granted if that licensee or secured party is or becomes entitled
+-            to enforce it or recover for its infringement against others;
++       (b)  as to a right, claim or application described in Section 7.5,
++            anyone to whom it is transferred after this Dedication is
++            applied. An exclusive licensee or secured party acquiring its
++            interest after this Dedication is applied is also bound if that
++            party is or becomes entitled to enforce the right, claim or
++            application or recover for its infringement against others;
+ 
+        (c)  for Sections 2.5(c) and 2.6, anyone entitled, however that
+             entitlement arose, to exercise or enforce after the Dedicator's
