@@ -414,8 +414,9 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 
 Every structural claim in the submission is meant to be verifiable in one command. A few:
 
-**These commands assume you have the repository.** One line gets it, and nothing here needs a
-build or a network beyond that:
+**Choose which evidence to check.** The local counts and frozen-file checks below work offline in a checkout. Record `git rev-parse HEAD` there so that another reader can check the same revision. A new shallow clone selects the current tip, which may have moved. The attachment comparison fetches two published files over HTTPS, even if you already have a checkout. The patent comparison fetches a separate licence corpus. A network failure in either comparison leaves that question open.
+
+To start without a checkout, run
 
 ```sh
 git clone --depth 1 https://github.com/yutapr0117-design/portfolio && cd portfolio
