@@ -78,9 +78,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
-       automated processing of the Work. A copy of the Work in any form,
-       including object code compiled from it and a copy contained in a Result,
-       is not itself a Result.
+       automated processing of the Work. A copy of the Work, in any form
+       including compiled object code, is not itself a Result. If a Result
+       contains such a copy, that exclusion applies to the copy alone.
 
   1.9  "Computational Use" means any automated processing of the Work, including
        reproduction, indexing, retrieval, analysis, text and data mining, and
