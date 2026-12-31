@@ -258,6 +258,12 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 `LICENSES/rounds/` に保存した第三者の言葉は、このリポジトリの献呈から除外している（A22・A23）。
 採用者は、実装者の人数や生成方法から推測せず、対象素材ごとの権利と適用通知を確認する。
 
+**Source boundary for the spouse question (2026-12-30; follow-up to #22315).** The primary-law rules below show why the question is real; they do not decide whether an ACD-1.4 dedication is void, voidable, or fully effective. A legal rule about community-property management, joint copyright, or the author's personal rights must be kept separate from the effect of ACD-1.4. Sections 2.7 and 13.2 do not turn a notice into proof that every right-holder consented.
+
+> **English.** A normal case is a written consent or a separate application by every person who holds the relevant rights; the notice then covers each person's own rights, subject to applicable law. The counterexample is a single notice applied to marital or jointly owned material without the other holder's consent. The notice cannot enlarge the applying person's authority. It also does not, by itself, establish that every permission already granted by an authorized holder is automatically cancelled. Ownership, authority, recipient knowledge or reliance, and the available remedy remain jurisdiction-specific questions.
+
+**Primary-source map.** California Family Code §1100(b) and *In re Marriage of Worth* (195 Cal.App.3d 768) are recorded with the California source; Japan Copyright Act arts. 64–65, France Intellectual Property Code art. L121-9 and Civil Code art. 1422, and Texas Family Code sections 3.102 to 3.104 are recorded in [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md). The register distinguishes what each source says from what cannot be inferred about ACD. No legal opinion or OSI determination is implied.
+
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
 **本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Work について Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者や遺産管理人（personal representatives）**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— 法の許す限り、Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が団体（entity）を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。

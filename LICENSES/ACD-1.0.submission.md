@@ -81,7 +81,7 @@ discussion is visibly accounted for rather than repeated.
 | Submitter | **The steward in person, a natural person.** OSI's process says of a new licence that [*"The submitter must be a natural person"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28), and prefers the steward. The steward submits in a personal capacity, not for an organisation. An AI agent drafted the clauses (§E.1); it is not the submitter, and under gate 0 of `REVISION-PROTOCOL.md` the steward writes and sends every message and reply. **What this does not settle:** the line is about who submits, so it answers neither the moderators' notice about AI-written posts (B14) nor whether the submitter can explain every clause. On 2026-12-22 Pamela Chestek proposed to defer another submitter's licences because the comments on an earlier one had gone unanswered: [*"It seems there may not be a"*](rounds/2026-12-license-review-ef-nitrogen-1-0-smith-phipps-chestek-defer-human-in-loop-observed.txt#L476) [*"human in the loop."*](rounds/2026-12-license-review-ef-nitrogen-1-0-smith-phipps-chestek-defer-human-in-loop-observed.txt#L477) Answering in person, on the list, is what shows it *(added 2026-12-28)* |
 | Canonical text | **Attached to the message as plain text: the part of `LICENSES/ACD-1.4.txt` below the line of 80 hyphens, which the file's header names as the end of its description** (674 lines, 5,879 words, SHA-256 `ce76f3ab337c367741a6a1cea237657d371a3a193b43aa9fd2d34fdcfa8b962f`). OSI's process asks for "a copy of the license as an attachment in simple text format", and a reviewer's first response to a 2026 submission that gave only a repository link was *"we need a version that isn't subject to dynamic changes to evaluate"*. The published copy is at `https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`; it also carries the header, so its own SHA-256 is the one `LICENSES/FROZEN.md` pins. **A reviewer can confirm the attachment is that text**: `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.4.txt \| shasum -a 256` reproduces the value above, and `grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md \| shasum -a 256 -c` checks the file |
 | SPDX XML | `https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.spdx.xml` |
-| Project using it | **None applies ACD-1.4 now.** The steward's own repository, `https://yutapr0117-design.github.io/portfolio/` (source: `https://github.com/yutapr0117-design/portfolio`), applied it from 2026-11-23 to 2026-12-04, applied ACD-1.5 until 2026-12-25, and has applied ACD-1.6 since (root `LICENSE`). The plan is to apply the version submitted here on the day it is fixed (`REVISION-PROTOCOL.md` §2); read the root `LICENSE` on the day of sending and state what it names *(2026-12-24: this row named the repository as using ACD-1.4 for 20 days after it had stopped.)* |
+| Project using it | **None applies ACD-1.4 now.** The steward's own [portfolio](https://yutapr0117-design.github.io/portfolio/) ([source](https://github.com/yutapr0117-design/portfolio)) applied [ACD-1.4 from 2026-11-23](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/LICENSE#L4-L11), [ACD-1.5 from 2026-12-04](https://github.com/yutapr0117-design/portfolio/blob/cbd5804e23397b044d91a2c8f19ffc52447616c6/LICENSE#L4-L14) and [ACD-1.6 from 2026-12-25](https://github.com/yutapr0117-design/portfolio/blob/02490932e4c527a7258e65a57aa232baf07aeef4/LICENSE#L4-L15). The links are to snapshots of the root notice on those dates. In the first snapshot, [the file annotation](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/REUSE.toml#L48-L60) assigns `LicenseRef-ACD-1.4` to files including [`main.js`](https://github.com/yutapr0117-design/portfolio/blob/0e5ca6baabf474724f80b2b76bdd894bdb817f63/main.js) and marks `LICENSES/rounds/**` as `NOASSERTION`. This is one project's history. It supplies no evidence of independent adoption or demand for the patent grant. The plan is to apply the version submitted here on the day it is fixed (`REVISION-PROTOCOL.md` §2). On the day of sending, count this project as a current user only if the [current root `LICENSE`](../LICENSE) names the version submitted. *(2026-12-24: this row named the repository as using ACD-1.4 for 20 days after it had stopped.)* |
 | OSI-approved | Not yet (this submission) |
 | Reusable by others | Yes, without editing the text — Section 16.3 states it is not specific to any project, person, organisation, jurisdiction, or field. OSI's standard also asks that the terms not *"achieve a different result for a different licensor"*. The terms are the same for all, but what they give depends on which patents the Dedicator holds and on the law on moral rights; `REVIEWERS.md` gives the answer and its limit *(added 2026-12-25, issue 21504)* |
 | Submission category | **New License.** OSI's process defines a *Legacy License* as one "in use for at least five years by more than twenty projects maintained by different unrelated entities". ACD-1.4 meets none of the three: it was drafted in 2026, and the only project that has applied it is the steward's own (until 2026-12-04). **This is the harder track and it is the correct one** (§4a) |
@@ -93,9 +93,8 @@ discussion is visibly accounted for rather than repeated.
 
 ### A.0 The header block, in the form this list is used to seeing
 
-Submissions to `license-review` typically open with a short labelled block. Reproducing that shape
-costs nothing and spares a reviewer from hunting for the same facts in prose. **Filled in honestly,
-including where the answer is the weak one:**
+Submissions to `license-review` often open with a short block of facts. These are working notes
+for the owner. **The contact field is still open.** The owner supplies it in their own message.
 
 ```
 License Name:                   Autonomous Commons Dedication
@@ -108,15 +107,24 @@ Approved or Used by Projects:   One — the submitter's own repository, from 202
                                 2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
 Steward:                        Yuta Yokoi (横井雄太)
+Submitter:                      The steward in a personal capacity
+Drafted By:                     An AI agent under the owner's direction (§E.1)
+Legal Review:                   None
+Contact for both roles:         To be supplied by the owner before sending
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
 ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
 Third-party Endorsement:        None (no Debian, FSF or Fedora review)
 Proposed Tags:                  None
 ```
 
-**Two limitations are disclosed in that block:** no lawyer drafted or reviewed the licence,
-and no project applies this version now: the only one that has is the submitter's own. They are reasons to prepare substantive
-answers, not a prediction that reviewers will focus on those two lines or overlook other issues.
+The [OSI review process](https://opensource.org/licenses/review-process) asks for the identity
+and contact details of the submitter and, if known, the steward. Here one person serves both
+roles. Give a current address the owner is willing to publish and say it covers both roles.
+If the roles separate, name the submitter and steward separately and give a contact for each.
+
+**Check drafting and review separately.** AI authorship says nothing about subsequent legal
+review. No lawyer has reviewed this version. If that changes, describe the scope and version
+reviewed in the submission and update both this block and §B.0.
 
 ### A.1 Affirmation of OSD compliance — the owner's to make
 
@@ -159,7 +167,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 ---
 
-### B.0 Facts for the owner's message (**4,372 words**, measured 2026-12-30 from the line after this heading to §B.1; **material, not a message to send**)
+### B.0 Facts for the owner's message (**4,375 words**, measured 2026-12-30 from the line after this heading to §B.1; **material, not a message to send**)
 
 > **This is not a message.** It is a list of facts and sources, drafted by an AI, for the owner to draw on when they write their own message to `license-review` in their own words (B14, gate 0 of `REVISION-PROTOCOL.md`). It has no greeting, no first-person sentences and no signature, on purpose. Decision 3b of the five (2026-11-23, 5/0/0) replaced the letter that stood here; that letter, drafted for ACD-1.0, is kept as a record in the history of this file at commit `87c52107474d` and is not to be sent.
 
@@ -182,7 +190,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 | An affirmation, in the submitter's own words, that the licence complies with the Open Source Definition, naming OSD 3, 5, 6 and 9 | The clauses behind it are in section 3 below; the affirmation itself is the owner's to make |
 | Any legal review, including whether a lawyer drafted it | None. No lawyer has drafted or reviewed any version |
 | Projects that use it | None now. `https://github.com/yutapr0117-design/portfolio` applied it from 2026-11-23 to 2026-12-04 and has applied a later version since |
-| Steward and contact | The owner (name and e-mail address as published on the repository) |
+| Steward and contact | Yuta Yokoi holds both roles, steward and submitter. Include contact details for both (§A.0) |
 | Review by Debian, the FSF or Fedora | None |
 | SPDX or ScanCode identifier | None; `LicenseRef-ACD-1.4` is the conforming form until it is listed. A ScanCode rule request for ACD-1.0 was sent on 2026-10-17, none for 1.4; look up its state on the day of sending. SPDX XML: `LICENSES/ACD-1.4.spdx.xml` (fixed with the text) |
 | Proposed tags | None |
@@ -205,13 +213,13 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 - What differs in effect is one combination: a patent licence that reaches models and outputs of computational use (§8.4), with no condition on You in respect of the Work, other than in Your capacity as a Dedicator (§10.1), and no termination by the Dedicator under this Dedication (§8.2); §8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work.
 - Of the 141 texts SPDX marks OSI-approved (list of 2026-11-25, deprecated identifiers excluded), the three with no condition on the licensee — 0BSD, MIT-0, the Unlicense — never use the word *patent*, and all seven whose patent grant reaches beyond the work (four) or keeps to the work with looser limits (three) carry a condition (`ACD-1.0.gap-measurements.md` §1.97, §1.133). One caution: EUPL's *Work* includes Derivative Works, so where the law treats a trained model as one, its patent licence may follow into the model; EUPL still has conditions and an ending (`submission-reference.md` part 1).
-- SPDX's marks are not OSI's own list, in either direction. OSI's page (126 entries, as a fetch tool counted them on 2026-12-24) has eight texts outside those 141: MIT-CMU, NIST-Software, eCos-2.0, GPL-1.0, wxWindows, the Jabber licence, the MITRE CVW licence and the Los Alamos BSD-3 variant. And 23 of the 141 identifiers are not on OSI's page: SPDX marks older versions and variants one by one (the *-or-later* forms, AFL-1.x, APSL-1.x) where OSI's page has one line, so the two lists count in different units and neither is missing approvals for that reason. The count holds over the 141 and these eight, 149 texts. None of the eight changes the result: each carries a condition; six never use the word *patent*; the Jabber licence's patent grant covers the work, and the MITRE CVW licence has an express one only under the Mozilla terms it lets the user choose (its other choice, GPL version 2, has none), also for the work (`ACD-1.0.gap-measurements.md` §1.133). Three of the eight were read as SPDX's text files (`rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt`); the other five (eCos-2.0, wxWindows, Jabber, MITRE CVW, Los Alamos) only on OSI's pages, through a tool that returns text through a model, not as bytes (`rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt`). Compare the page again on the day.
+- SPDX's marks are not OSI's own list, in either direction. OSI's page (126 entries, as a fetch tool counted them on 2026-12-24) has eight texts outside those 141: MIT-CMU, NIST-Software, eCos-2.0, GPL-1.0, wxWindows, the Jabber licence, the MITRE CVW licence and the Los Alamos BSD-3 variant. And 23 of the 141 identifiers are not on OSI's page: SPDX marks older versions and variants one by one (the *-or-later* forms, AFL-1.x, APSL-1.x) where OSI's page has one line, so the two lists count in different units and neither is missing approvals for that reason. All eight carry conditions, preserving the result across 149 texts. Six omit *patent*. [Jabber](https://opensource.org/license/jabberpl) §§1(b) and 2 name Contributor patents and Modifications. Section 3 limits the grant without establishing coverage of the original product supplied by the Licensor. Section 4(a) requires a licence copy with each distributed Modification. MITRE CVW offers an express patent grant for the work only under its Mozilla option, not GPL version 2 (`ACD-1.0.gap-measurements.md` §1.133). Three of the eight were read as SPDX's text files (`rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt`); the other five (eCos-2.0, wxWindows, Jabber, MITRE CVW, Los Alamos) only on OSI's pages, through a tool that returns text through a model, not as bytes (`rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt`). Compare the page again on the day.
 - §6, §7 and §9 state what a broad permission may already give (§6.5: §6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*, while it *"operates on its own footing"*); they are not grounds of uniqueness. None of the 141 names machine learning or text and data mining.
 - Nearest approach: CERN-OHL-P-2.0's patent licence (its §6.1) reaches Products, and its §1.4 defines a Product as what arises *"from the use, application or processing of Covered Source"*, which can be read to reach a model. It does not name models, and it has conditions (`ACD-OSI-BOTTLENECKS-B10.md`, `ACD-1.0.gap-measurements.md`).
 - Nearest approved licences: in effect, the Unlicense, MIT-0 and 0BSD (and CC0, which is not approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent, each of which asks for a notice (BlueOak-1.0.0 also asks the recipient to agree to its rules). Why each does not fit, CC0 included, and where the three patent licences give more than ACD-1.4, is in `ACD-1.0.comparison.md` §1.
 - Derived from: no licence was taken as a base. Measured on 2026-09-14, for the text first posted to `license-discuss`, against the 149 OSI-approved texts on the SPDX list, it shares seven 8-word runs in all, each a standard formula (`submission-reference.md`, eight-word overlap). (That 149 counts SPDX's marks in September, deprecated identifiers included; it is not the 141 and eight above.) ACD-1.4 keeps all seven. Measured on 2026-12-24 against 22 of the approved texts, among them MIT, Apache-2.0, MPL-2.0, GPL-3.0 and 0BSD, it shares one 8-word run, *even if advised of the possibility of such*. A second run on 2026-12-28 added 19 more, among them EPL-2.0, CDDL-1.0, AFL-2.1, Artistic-2.0 and OFL-1.1: every run shared with them is one of the seven, and none of the 3,163 runs that ACD-1.4 adds to 1.0 is in any of these 41 texts. The remaining approved texts have not been compared with the added words, so run the whole list on the day. Its cost: `ACD-1.0.against.md` #184. (The third of the three things Bruce Perens listed for a serious submission, 2010-04-05: `review-readings-10.md` §1.554 item 1.)
 - Who it is for: an author who wants a work to be learned from, by machines and people, who sets no condition on its use, and who is willing to license the patents they own or control as far as models and outputs (the preamble and §8.4 of ACD-1.4). The one project that has applied it is this repository, until 2026-12-04 (item 1).
-- Who benefits, and how. Josh Berkus asked a submitter before a vote (`license-review`, 2023-01-26): [*"Why is this necessary?  Who is it benefitting, and how?"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L543) The recipient does. They need not decide whether the dedication or the licence took effect (§4.4), or whether the author's own rights allow training on the work (§6.1), and they hold the Dedicator's patent licence for a model made from it (§8.4).
+- Who benefits, and how. Josh Berkus asked a submitter before a vote (`license-review`, 2023-01-26): [*"Why is this necessary?  Who is it benefitting, and how?"*](rounds/2022-04-license-review-open-logistics-license-observed-14of15.txt#L543) The Covered Rights licence permits training even if the surrender fails (§4.4, §6.1). Suppose selling one resulting model infringes two claims the Dedicator owns. §8.4 covers the claim on a sorting method the Work teaches. It does not cover the claim on a compression method drawn solely from elsewhere, which the Work neither teaches nor embodies.
 - Do not write that the author keeps nothing back; the text does not say so. The preamble says *"every right it reaches -- and Section 11 names the ones it does not"*. Not given: trademarks and names (§11.1); leave to make a false claim of authorship or endorsement (§11.3); rights other people hold (§2.7, §11.4); a patent claim that someone else owns and the Dedicator could license only by breaching a duty or paying (§8.5); a claim infringed only because of a feature someone added to the Work (§8.1, §8.4); and the Dedicator's other material and services (§5.2, last paragraph).
 - Who it does not suit: an author who has licensed the work exclusively or entrusted it to a collecting society, and a patent holder who wants to keep a way to answer a patent suit (§8.2; `ADOPTING.md`). The other side: Berkus's message adds that others *"have been doing open source under other licenses that do not have this for decades"*, and that can be said of ACD; and McCoy Smith wrote on another submission (2025-05-14) that patent holders [*"would be reluctant to"*](rounds/2025-05-license-review-modelgo-smith-patent-termination-overbroad-observed.txt#L61) give an open-ended patent licence, which goes to use and, in Smith's words, not to the OSD (`ACD-1.0.against.md` #107).
 
@@ -225,7 +233,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 **6. Points a reviewer is likely to raise, with the record**
 
-- Output: Pamela Chestek (2025-12-15, ModelGo) wrote that mentioning model output creates *"ambiguity about the legal status of the output"* and is *"not worth including"*. ACD-1.4 keeps §6.4; §6.5 gives the reason: silence *"leaves it to be inferred whether this is permitted"*, and a permission an automated system cannot determine is, for the purposes of a work meant to be learned from, no permission. Their question was whether the mention implies that the right to create output was withheld: in ACD-1.4 making and using an output is itself permitted (§1.7, §6.1) and licensed as to patents (§8.4). §6.4 does leave open whether a right subsists in an output, and they added that they would not reject a licence for this (`ACD-1.0.objection-map-reasoning.md` O17).
+- Output: Pamela Chestek (2025-12-15, ModelGo) wrote that mentioning model output creates *"ambiguity about the legal status of the output"* and is *"not worth including"*. They asked whether the reference implies that permission to create output was withheld. ACD-1.4 expressly permits making and using output within the limits of §6.1 (§1.7). For each act, §8.4 covers only claims the Dedicator owns or controls (§8.5) where the infringing feature derives at least partly from the Work's content. Under §6.5, silence *"leaves it to be inferred whether this is permitted"*. §6.4 leaves open whether rights subsist in the output. Chestek would not reject ModelGo on this ground alone (`ACD-1.0.objection-map-reasoning.md` O17).
 - Patent scope, the grant for the Work (§8.1): it reaches claims the Dedicator owns or controls (§8.5) where the infringement is caused by *"subject matter contained in the Work as made available by the Dedicator"*. Two participants have described a limit of that kind, in other words. Bruce Perens, asked about a CC0 with a patent grant added, recommended a grant of patents *"necessarily practiced in the work as issued by the grantor"* (`license-discuss`, 2024-04-06; `ACD-1.0.review-corpus.md` §1.79). Pamela Chestek, in their personal capacity, wrote on 2025-02-14 that OSI will accept a grant [*"limited to only the claims that are necessarily infringed by the patentee's contribution (alone or in combination with the preexisting software) and temporally limited to only what was granted at the time of the contribution"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90). Do not call §8.1 the same limit: it says *caused by*, not *necessarily*, and it covers claims acquired later (*"now or in future"*). The wording dates from 2026-08-23, before either message had been read (repository history).
   - **Do not use those two statements for §8.4.** §8.4 carries the difference claimed in section 4 (the reach to models and outputs), and it leaves the §8.1 limit out on purpose (*"deliberately absent from Section 8.4"*). We have found no one close to the decision who has supported a patent grant that reaches a model or its output (`ACD-1.0.against-2.md` #305; objection map O101). What can be said from the text: Perens's reason for a limit was that, without one, anyone could change the work so that it uses any other patent the grantor owns, and §8.4 leaves a feature added to the Work to §8.1 alone; it reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work, but *"a feature that the Work teaches or embodies is taken so to result"* and *"no threshold of how much of the Work was used is imposed"* —— so §8.4 reaches further than §8.1 does. What can be said from the record: a grant wider than the work is not new. Lawrence Rosen wrote in the review of UPL-1.0 (2014-04-15) that many licences add wider terms [*"to be more generous than the OSD requires"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-1of3.txt#L619-L620), and UPL-1.0 was approved in 2015. Neither was about models.
   - **Three points against §8.1, all from Chestek.** (1) Of a grant limited to claims infringed by the software *"as delivered by the Licensor"*, they wrote on 2025-10-23 that it can be read to license only those who receive the software directly from the patent holder, and [*"That's not acceptable in an open source license."*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L45-L46) They pointed to Apache-2.0's wording instead. The closing words of §8.1 have that shape (errata E89). ACD-1.4's answer is elsewhere in the text: the licence runs to You, any person exercising a permission (§1.6), and a recipient further down the chain is You in their own right (§4.6). Whether that is enough is for the reviewer. (2) The form they said OSI will accept covers the contribution in combination with the software it joins; for a contributor, §8.1 does not name the combination (§2.6, errata E95). (3) On 2025-03-13, in their personal capacity: [*"License-review is not going to approve a license that allows a patent infringement claim against a user of the licensor's unmodified version of the software under any theory."*](rounds/2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt#L18-L20) §8.1 licenses use and selects claims by infringement, but it does not say *on any theory*, and its words do not settle a claim that is infringed only when the unmodified Work is used together with something else (`SUBMISSION-MATERIALS-OBJECTIONS.md`). Later drafts reword all three; ACD-1.4 is fixed and keeps them.
@@ -239,9 +247,9 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 - Demand: Bradley Kuhn (2022) asked submitters to show a widespread need and that it is wholly unserved. The second limb is what the measurement above addresses; the first cannot be shown with one adopter.
 - Note for the writer, not a statement to send: do not present the small number of users as a small risk, or approval as a recommendation to use (`review-readings-10.md` §1.553 item 2).
 
-**7. What is checked mechanically, on every pull request**
+**7. What the repository checks (§4c of `ACD-1.0.submission-reference.md`)**
 
-- Contiguous clause numbering, resolution of every internal cross-reference, use of every defined term, absence of the enumerated obligation-imposing and project-specific constructions, pure-ASCII text. Each is a floor rather than a proof.
+- The checks cover clause numbering, internal references, defined terms, selected obligation-imposing and project-specific constructions, and ASCII. The validation job skips individual `codex/` and `acd17/` pull requests. These checks cannot establish legal effect.
 
 **8. The earlier `license-discuss` thread (re-measure on the day)**
 
@@ -298,26 +306,47 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. Check the published file from the checkout used for submission. Stop on a failed
-   download, a missing or duplicate pin, or a mismatch. This compares the **whole**
-   published file, including its header. Use the separate §A value for the attachment.
-   When switching versions, change the filename below as well.
+2. **Check the public copy against the frozen file.** Run this at the repository root.
+   It checks the License URL in §A.0 against the declared target and compares the download
+   byte for byte with the local file verified against `FROZEN.md`. The public file includes
+   the header. The plain-text attachment in §A omits it. After the download, recheck
+   the packet, freeze record and source against the bytes used for this comparison.
+   Stop on any error and check the URL, deployment and checkout before sending.
 
    ```sh
-   (
-     set -eu
-     path=LICENSES/ACD-1.4.txt
-     pin=$(awk -v p="$path" '$2 == p && length($1) == 64 && $1 ~ /^[0-9a-f]+$/ { n++; h=$1 } END { if (n != 1) exit 1; print h }' LICENSES/FROZEN.md)
-     tmp=$(mktemp)
-     trap 'rm -f "$tmp"' EXIT
-     curl -fsSL -o "$tmp" "https://yutapr0117-design.github.io/portfolio/$path"
-     printf '%s  %s\n' "$pin" "$tmp" | shasum -a 256 -c
-   )
+   python3 - <<'PY'
+   from pathlib import Path
+   import re
+   import sys
+   from urllib.request import urlopen
+
+   sys.path.insert(0, ".github/scripts")
+   from prepare_submission_attachment import prepare
+
+   root = Path.cwd()
+   version, _, inputs = prepare(root)
+   packet = inputs[root / "LICENSES/ACD-1.0.submission.md"].decode("utf-8")
+   url = f"https://yutapr0117-design.github.io/portfolio/LICENSES/{version}.txt"
+   if re.findall(r"^License URL:[ \t]*(\S+)[ \t]*$", packet, re.M) != [url]:
+       raise SystemExit(f"Check the License URL in A.0 against {url}")
+   expected = inputs[root / "LICENSES" / f"{version}.txt"]
+   with urlopen(url, timeout=30) as response:
+       if response.status != 200:
+           raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
+       if response.read(len(expected) + 1) != expected:
+           raise SystemExit(f"Public copy differs from frozen {version}")
+   if any(path.read_bytes() != before for path, before in inputs.items()):
+       raise SystemExit("Submission inputs changed during download. Check the target and retry.")
+   print(f"OK: {url} matches the frozen file ({len(expected)} bytes)")
+   PY
    ```
+
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
+   Check the outgoing message against §A.0. Does it give a working contact for both roles?
+   Does it say who drafted the submitted version and what legal review, if any, it received?
    The [published review process](https://opensource.org/licenses/review-process) requires the
    submitter to join and respond to questions. Subscription does not establish that a message
    passed moderation or reached the public archive; verify that separately in step 5.

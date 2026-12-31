@@ -751,16 +751,16 @@ ACD に向けて問われた記録は無い。物差しは OSD の側に在る�
 > | :-- | :-- | :-- |
 > | A patent, as a design patent is in the United States | Section 8.1: a *"patent claim owned or controlled by the Dedicator"* | A licence and a covenant, where subject matter in the Work as made available causes the infringement |
 > | A separate right, and a right *in the Work* | Section 1.5: a Covered Right | Everything: surrender, licence and covenant, for any use |
-> | A separate right, but a right in the product made from the drawing and not *in the Work* | Neither by name | Only the second promise in Section 5.1: not to assert a claim that treats as wrongful *"a use of the Work that this Dedication permits or purports to permit"* |
+> | A separate right, but a right in the product made from the drawing and not *in the Work* | Neither by name | The [second promise in Section 5.1](ACD-1.4.txt#L268-L278) may bar a claim treating a permitted use as wrongful, subject to the last paragraph of Section 5.2 |
 >
 > Section 15.1 prefers the reading that grants more among those the words allow, so we read the second
 > row as the better one for a right of that kind. That is our reading and not a settled one.
 >
-> **Where the third reading would hurt.** Whether making the thing is *"a use of the Work"* is itself
-> open. And Section 2.8 names a person to whom *"a Covered Right, or a patent claim that Section 8 reaches, is transferred"*.
-> Someone who buys only the registered design holds neither on that reading, and could say that the
-> Dedicator's promise does not bind them. Section 2.8 also names the Dedicator's *"assigns"*, which
-> points the other way.
+> **Test the third reading.** The Dedicator applies ACD-1.4 only to a CAD drawing. Is making the enclosure a permitted use of the drawing? Even assuming it is, check [Section 5.2, last paragraph](ACD-1.4.txt#L314-L322).
+> - If the recipient makes the enclosure and the Dedicator neither makes one nor makes one available, this exclusion does not by itself defeat Section 5.1.
+> - Now suppose the Dedicator also makes a prototype in-house. Even without a sale, a design right solely in that separate material may fall outside **all of Section 5** (errata E67). If that material contains a copy of the drawing, Section 5 still reaches terms restricting the copy.
+>
+> Transfer is a further question. A buyer of the design alone receives neither right specified in [Section 2.8](ACD-1.4.txt#L190-L194) on this reading, but might still count as one of the Dedicator's assigns.
 >
 > **Approved licences have dealt with this in more than one way.** The Open Logistics License, approved as version
 > 1.3 [in March 2023](rounds/2026-12-23-osi-board-minutes-2023-03-17-snapshot.txt#L32), says that its right of use includes

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・2026-11-23 に凍結・唯一の権威) / LICENSES/ACD-1.0.clause-reference.md (1.0 の逐条・凍結版の説明として残す) / LICENSES/ACD-1.4-CHANGELIST.md (1.3 からの各変更の理由) / LICENSES/ACD-1.0.errata.md (1.0 の欠陥と、どの版で閉じたか)
 ---
 
@@ -388,7 +388,22 @@ the message quoted above, Chestek wrote that OSI will accept a grant limited to 
 That accepts a limit on combinations, though not one in ACD's words. MGB's drafter had also said that the gap was
 intended. For the claims that ACD-1.4 reaches, §8.3 says the opposite. The next part says, case by case, which gaps in ACD-1.4 were meant.
 
+**The fourth row in the United States: a rule outside the text narrows it** *(added 2026-12-30)*. The row is open on the words of §8.1. United States patent law adds a rule
+that does not depend on those words. In *Quanta v. LG* (2008) the Supreme Court held that
+[*"The authorized sale of an article that substantially embodies a patent exhausts the patent holder's rights"*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L18).
+The patents there were met only when licensed chips were combined with memory and buses from other makers, and the licence said that it gave third parties no right to such
+combinations. The patent holder still lost. Giving the article away does not avoid the rule: a court of appeals applied it to medical meters most of which had been handed out
+free (*LifeScan v. Shasta*, Fed. Cir. 2013, two judges to one). So, as we read these cases, if a Dedicator hands over a copy of the Work on a disc or in a device, and that copy already
+carries everything inventive in the claim, the Dedicator cannot use the patent to stop the recipient from running that copy with an ordinary part from elsewhere.
+
+**Where that rule stops, and the row stays open.** (1) Where the combination is itself the invention, *Quanta* does not help, and that is the case a reviewer is likeliest to put.
+It also relied on the chips having no reasonable use except in practising the patents; a program with other intended uses is a weaker case.
+(2) The rule covers the particular copy handed over: the sale [*"does not allow the purchaser to make new copies of the patented invention."*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L21)
+Most software is downloaded, so that the copy is made at the recipient's end, and nothing we read decides that case. For new copies the recipient needs §8.1 itself.
+(3) This is United States law only. (4) *LifeScan* reversed a preliminary injunction, and the dissent disagreed both on which part carried the invention and on applying the rule to a gift.
+
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Chestek 氏の文への日本語の答えは [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) の「どの侵害の理論でも」の行に在る。ここは、そこに無かった Smith 氏の 2025-02-10 の文（均等論の留保と OSD 7）を足し、審査者が読める英語の表にした。**逆側**: 均等の行を「許諾される」と読むのは、*infringe* が均等による侵害を含むという前提に立つ。間接侵害の開いた点は [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) 問 2 (h4) に在る。
+**消尽の 2 段の出所と限り**（2026-12-30・Hermes）: *Quanta*（No. 06-937）は法廷意見の全文を [Cornell LII](https://www.law.cornell.edu/supct/html/06-937.ZO.html) で読んだ。*LifeScan*（No. 2013-1271・2013-11-04）は多数意見と反対意見の全文を [連邦巡回区控訴裁判所の PDF](https://www.cafc.uscourts.gov/opinions-orders/13-1271.opinion.10-31-2013.1.pdf) で読んだ（写しの外なので言い換えだけにした・取得 2026-12-30）。*Bowman*（No. 11-796）は消尽を論じた段だけを読んだ。*LifeScan* のその後の扱いと、ダウンロードで渡したソフトウェアに特許の消尽を当てた判決は調べていない。米国の外は未読。当てはめは我々の読みで、法律家は見ていない。
 
 ### Where the patent licence can be read narrowly, which reading do you mean? (English, added 2026-12-28)
 

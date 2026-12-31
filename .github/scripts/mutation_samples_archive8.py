@@ -929,4 +929,13 @@ MUTATIONS_ARCHIVE8 = [
     "advisory": True,
     "check": CHECK,
 },
+    {
+    "name": "Check 513: 1.8 の見本の通知の Full text: の行を前の行に繋げる —— 議題 208 の +9 語の折り直しで起きうる形"
+            " (2026-12-29・機械層 d39bc1)。445e は `Full text:` で始まる行だけを可変部として除くので、繋がると確定の日に XML の header と食い違う",
+    "file": TRIALS_DRAFT,
+    "find": "the full text governs.\n           Full text:",
+    "replace": "the full text governs. Full text:",
+    "advisory": True,
+    "check": CHECK,
+},
 ]

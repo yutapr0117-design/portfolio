@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -124,6 +124,31 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **15.5** | 解釈規則。単数と複数は互いを含む。*"\"person\" includes an entity"*。*"including"* と *"in particular"* は例を示すだけで、前にあるものを限定しない。法令への言及は、改正・置換・再制定後の法令も含む（1.0 の §15.2）。経緯: 1.1 で削除し、1.2 で戻したが *"in particular"* が抜けていたため、1.3 で 1.0 と逐語一致に戻した（E24）。person の規則は 1.4 草案で足した（E58） | 1.1 は MIT・0BSD・Unlicense が持たないことを理由に削ったが、それらのライセンスには列挙がほとんど無い。この本文で *"without limitation"* と自ら言う列挙は §4.2 と §13.1（大文字の無保証文）だけで、gap を担う定義（§1.3・§1.5・§1.7・§1.10）の *"including"* の列挙はどれも言わない。規則が無いと、それらの列挙が網羅的と読まれうる（expressio unius）。単数形の *"Covered Right"* や、§1.10 の EU 指令への参照もこの規則に頼っている。定義は *"person or entity"* と書き分けている。そのため person の規則が無いと、§5.1・§8.6 の *"assist any other person to assert"*、§2.8 の譲受人、§12.2 の受領者から会社が抜ける読みが成り立つ。**逆側**: 1.2 の復元で +43 語、1.3 の *"in particular"* で +3 語、1.4 草案の person の規則で +4 語かかり、B3 の費用になる。定義側の *"or entity"* は冗長になるが、規則 1 つのために定義 3 つ（§1.4・§1.6・§16.5）を変えることはしていない |
 | **15.6** | 曖昧さを**起草者に不利に解する規則（contra proferentem）も、授与を被授与者に不利に狭く解する規則も適用しない**（1.0 の §15.3 を 1.2 で一字一句そのまま戻した。E25） | §15.1 は読む*方向*を決める規則で、これらの canon を止めない。止める語を持つのは、適用しないと定めるこの条である（裁判所がそれに従うかは、記録も述べていない）。1.1 は §15.1 と重複するとして削った。しかし E20 で §15.1 が著作物に限られたため、§16 の上で両方の canon を止める語はこの条だけだった。この条が無いと、§16.4 の制限を狭く読む力と、§16.4 の許諾（逐語複製・翻訳・再符号化）を狭く読む力が同時に働き、どちらが優先するかを決める語が無い。交渉も対価も義務も無いので規則の前提が欠けている、という立場である。**逆側**: +28 語で B3 の費用になる。起草者が保護規則から自分を守ろうとしていると読まれうる —— §13・§14（Dedicator を守る条）については、その読みは当たっている。疑いを損失を受けた人の側に解く準則も、この条が外すからである（2026-12-25 訂正。旧文は「保護のための規則を無効にしようとするものではない」と言い切っていた・`ACD-1.0.review-responses-boilerplate.md` Q23） |
 
+
+### A Work contains a logo image. Must a distributor remove it? (English, added 2026-12-30)
+
+*Reference material for issue #22329; this explains the fixed ACD-1.4 text and does not change it.*
+
+**ACD alone does not command removal, and ACD does not grant the mark.** Three cases must be separated:
+
+| Case | What ACD-1.4 gives / does not give |
+|---|---|
+| The image is part of the Work and the Dedicator owns the copyright in the drawing | §§4.1–4.2 license the Covered Right in that drawing. Section 11.1 still grants no trademark, name, or logo right. ACD therefore does not by itself require a distributor to remove the image; applicable trademark, publicity, or other law may still constrain a particular use. |
+| The image is passed on unchanged and the notice is retained | §10.2 makes retaining a notice or attribution unnecessary as a condition. Retaining a truthful notice is not, by itself, the false-authorship or endorsement claim addressed by §11.3. Passing on the image is still not a trademark licence and does not imply Dedicator sponsorship. |
+| The image or mark was excluded, or belongs to a third party | Section 11.4 leaves third-party rights outside the grant. ACD cannot turn another owner's mark into permission. A distributor may need to remove, replace, or obtain permission for the particular use, depending on applicable law. |
+
+This is why the answer cannot be reduced to “keep every logo” or “remove every logo.” Mozilla's official trademark policy says that open-source code licensing does not itself grant Mozilla trademark permission and separately regulates distribution of branded or modified software. Debian's official policy likewise treats its word and logo marks as a separate trademark-policy question. Those policies are examples of rightsholder rules, not ACD terms and not a universal rule for every jurisdiction:
+
+- [Mozilla Trademark Guidelines](https://www.mozilla.org/en-US/foundation/trademarks/policy/)
+- [Mozilla Distribution Policy for Mozilla Software](https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/)
+- [Debian Trademark Policy](https://www.debian.org/trademark)
+
+**Normal example:** a recipient makes an unchanged copy of a Work containing a drawing whose copyright the Dedicator owns. ACD's copyright permission can cover the drawing, while the recipient must still avoid presenting a mark as its own or as an endorsement where applicable law forbids that use.
+
+**Counterexample:** a third party's logo is bundled into the Work without a grant from that third party, or a modified distribution uses the mark to imply endorsement. ACD does not cure that problem; the distributor must handle the third-party or trademark issue separately.
+
+**Reverse risk and limit:** requiring removal of every logo would overstate trademark law and narrow verbatim redistribution; saying that every logo may remain would imply a trademark grant. The fixed text deliberately does neither. Country-specific treatment of an unchanged logo-bearing copy remains unresolved and needs separate legal review.
+
 ## §16. APPLYING THIS DEDICATION, AND THE STATUS OF THIS TEXT
 
 適用方法と本文の地位を定める節。**識別子が意味を運ぶ**ための仕組みがここにある。1.4 では §16.1・§16.2 に語を足し、識別子・SPDX のタグ・名前と版による参照だけでも適用できること（§16.1 が §16.2 の形を挙げる）と、その通知がどの素材に及ぶかを条文で決めた。採用者がファイル単位やパッケージ単位で使うとき、意図しない素材を撤回不能に出さないための語である。§16.2 の識別子は、大小を区別せずに照合する（E69）。1.0 の §16.5（翻訳の但し書き）は 1.1 で §16.4 に統合された。空いた §16.5 には Steward の定義が入っている。§16.4・§16.5 が扱うのは本文という文書で、Work の利用条件ではない（§16.6・§10.5）。
@@ -170,6 +195,55 @@ last point in it. One thing counts the other way: the term the committee called 
 approved ("the non-patent intellectual property laws of any jurisdiction", [§3.1(a)](ACD-1.0.gap-measurements.md)).
 
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。7 本は [`review-readings-11.md`](ACD-1.0.review-readings-11.md) が「承認しない決定の理由書が起草を名指す」と数えたもので、Orivex（2025-12-19 の議事録に *multiple drafting problems* とだけ在り、中身が無い）は入れていない。Q38b の表は審査者がリストに書いた指摘、この表は委員会が理由書に書いた指摘で、重みが違うので分けた。**逆側**: 6 行を「当たらない」と読んだのは我々で、いちばん重いのは 1 行目である —— 1.7 草案では同じ形が著作権の許諾の側にも広がっている。番号の数は本文（§1〜§16、1.7 は 1〜10 条）で *Section* に続く番号を機械で数えた値で、列挙は 1 つずつ数えた。
+
+### Can someone dedicate a work by accident, and when does ACD-1.4 take effect? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**Yes, it can happen. One line is enough (§16.2), no clause makes publication a condition, and none lets the Dedicator take the gift
+back (§2.2).**
+
+**The nearest objection we have found was made to UPL-1.0**, first by Gervase Markham (`license-review`, 2014-04-15). Henrik Ingo
+wrote two days later that [*"there seems to be a large risk for this broad patent license to happen inadvertently"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L51-L52).
+The submitter answered on 18 April that the same is true of an employee's unauthorised contribution under any licence, and that
+[*"there may really be no license at all in that case"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L319).
+Ingo replied: [*"Yes, but what is different is the surprise element."*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L322)
+UPL-1.0 was approved after a revision that, Ingo wrote, had
+[*"the effect of greatly limiting the scope of the patent grant"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L652-L653).
+Ingo's case turned on a separate file that a contributor would not open, and ACD has none. What carries over is narrower:
+a person may not expect one line to license patents, or §8.4 to reach models.
+
+| What happened | What ACD-1.4 does |
+|---|---|
+| The notice was put in a file, and the file was never released | **Not settled.** *Wider reading*: §16.1 asks only for a notice placed "with the Work", §2.3 needs no acceptance or knowledge, the surrender in §3.1 names no recipient, and §15.1 prefers the reading that grants more. *Narrower reading*: the model notice says "released" (§16.1), §8.1 measures the patent licence by the Work "as made available by the Dedicator", and a notice nobody can see notifies nobody. The difference matters when a copy leaks |
+| One notice sits at the top of a release that also holds files its author forgot | **They are dedicated, as far as the author's own rights go.** A notice that identifies no material covers "the material it accompanies" (§16.2). A narrower notice that puts a file under other terms keeps it out, and other people's rights are untouched (§2.7). We think that this is the likeliest accident |
+| You changed a file and left its ACD tag in place | **Not applied to your changes, in our reading.** The text does not say so (errata [E90](ACD-1.0.errata-2.md), [FAQ A33](FAQ-2.md)) |
+| You named ACD-1.4 in a comparison, an SBOM or a third-party notices file | **The same answer, and the same gap** (E90). §16.2 is about a notice that "a Dedicator places" |
+| You sent a one-line patch | **If it is a Contribution, it is dedicated when you submit it, even if it is rejected**, unless you said otherwise then (§§1.9, 2.6). It is one only if it is a "work of authorship", which one line may not be, intentionally submitted for inclusion to a place that offers the Work with the notice. In our reading, claims infringed only by the rest of the project stay yours; the text does not say in terms that a contributor's Work is the contribution alone (errata [E95](ACD-1.0.errata-2.md)) |
+| An employee or an agent placed the notice without authority | **That person gives only rights of their own** (ACD-1.4 §§1.4, 2.7, 16.3). The text does not say when an employee's act is the employer's; that is for the law of agency. If the employer is not bound, it can still assert its rights, and the recipient has no warranty of title to rely on (§13) |
+
+**Afterwards.** §2.2 permits no withdrawal. In §2.5 the Dedicator promises not to argue, "for want of consideration or formality",
+that the gift is "revocable or ineffective", and in §5.1 not to bring a claim that treats a permitted use as "wrongful, or as
+without legal basis". None of these names mistake, fraud or lack of authority, and if the act itself was void, the promises may
+fall with it. So what the general law of a place allows stays open ([question 4 for counsel](QUESTIONS-FOR-COUNSEL.md)). A Dedicator
+should not count on it, and a recipient should not assume that it is excluded.
+
+**Next to an approved licence.** Apache-2.0 also grants "irrevocable" licences and names no starting date, but it defines the Work as one
+[*"made available under the License"*](rounds/2026-12-22-approved-licences-notice-statement-and-placement-spdx-snapshot.txt#L37),
+and §1.3 of ACD-1.4 has no such words. ACD-1.4 also gives more, for example a surrender, a waiver of moral rights, and patent
+claims that reach models and outputs. A mistake therefore costs more.
+
+**What later texts changed.** ACD-1.5 says that passing on or mentioning a notice applies nothing unless done to apply it. ACD-1.6
+(Section 10.2) settles the first row too: the Dedication applies only when that person, or another with that person's authority,
+makes the material available with the notice to the public, or to someone who does not receive it on that person's behalf or in
+confidence, or when it is submitted as a Contribution. For the last row, authority becomes the test. The second row is unchanged.
+Recipients pay for this: a notice that they can see may have applied nothing. ACD-1.4 is frozen and keeps the gaps, so
+[`ADOPTING.md`](ADOPTING.md) tells adopters to add the notice at release and to name the files it covers.
+
+**What this does not settle.** This is our reading, and no lawyer has checked it. We have not searched for a court decision on
+when a dedication made by a notice in an unreleased file takes effect.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Markham 氏と Ingo 氏の文は UPL の特許の許諾の広さへのもので、撤回できない献呈への文ではない。寄与の側は不利な事実 [#313](ACD-1.0.against-2.md) と反論の地図 O54 が扱い、ここは適用する側（通知を置く人）を足した。1 行目（公表していない file に置いた通知の時点）は、1.6 では台帳の LH-64 を閉じた変更（1.7 の変更の一覧の 1.7-59）として在るが、1.4 の側の割れとしては正誤表に行が無い（2026-12-29 に LH-64 と公表の語で当てた）。別の AI の読み手 1 人に本文へ当てさせ、12 か所を直した。**逆側**: 「事故で手放しうる」と自分から書くので、採用をためらわせる材料にもなる。
 
 ---
 

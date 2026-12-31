@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-clauses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -276,8 +276,8 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > is not settled. Dedications made by placing a notice (Sections 1.3 and 16.2) are not affected:
 > they speak of *"material"*.
 >
-> **What a project can do under 1.4.** Ask the submitter to place the notice of Section 16.1 on the
-> submitted file. That applies the Dedication to the file directly, without Section 1.9.
+> **What a project can do under 1.4.** Ask the submitter to identify just the patch by notice under Sections 16.1 and 16.2, using markers within a shared file. This bypasses Section 1.9.
+> Section 2.6 covers only the Contribution. A [file-wide notice](EXAMPLES.md#a-patch-written-by-an-ai-agent-with-no-human-author) can also license the submitter’s own patent claims on pre-existing code under Section 8.1.
 >
 > **Later versions.** ACD-1.5 changed the definition to *"any material"* (its Section 1.11), and ACD-1.6
 > and the 1.7 draft keep that. No lawyer has read this answer.

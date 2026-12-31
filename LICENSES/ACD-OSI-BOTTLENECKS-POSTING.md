@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-POSTING.md
 audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-17
+last-updated: 2026-12-24
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計の単一 canonical) / LICENSES/ACD-1.0.against.md #119 / #125 / #126
 ---
@@ -15,6 +15,8 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計の単�
 **割る線は測ってから選んだ** ——B14 は 262 行で、単独でこの file の 4 分の 1 を占めていた。
 
 **索引・分類・集計は `ACD-OSI-BOTTLENECKS.md` が単一 canonical である。** ここには分析だけを置く。
+
+**観測の終端（2026-12-24）。** この冊で追加した一次資料の最新は `ACD-1.0.review-readings-14.md` §1.606（2026-12-24）である。ここに記した観測はその日までの証拠に限る。現在の投稿可否・返信状態を示す権威は `LICENSES/FROZEN.md` の `POSTING-STATUS` marker と `REVIEWERS.md` であり、この冊の日付から現在状態を推測しない。
 
 ## B14 —— 提出経路そのものが閉じうる（2026-09-09・moderator 通知）
 

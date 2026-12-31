@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -59,9 +59,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   (the cost is [`against.md`](ACD-1.0.against.md) #17). Someone who wants to sell permissions in their own code should not dedicate it. (2) The company has to leave its own patch out of the
   restrictions in its agreement. A standard agreement that bans reverse engineering of the whole product would break the promise so far as it reaches the patch, so the company needs a record of what it contributed.
   (3) The text does not say how one price for a whole product divides between the copy and a permission. We read the price of a product as payment for the copy and for the company's other material; the words do not say so expressly.
-- **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). If developers edit a grammar and generate a parser, publishing only the generated listing leaves a reviewer asking where to obtain the grammar in its preferred editable form. The licence permits distribution in source form, object form,
-  or any other form (§4.2). For a binary release, a reviewer can ask where recipients can obtain
-  the preferred form for modification. Section 10.2 permits redistribution without disclosing
+- **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
+  Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
+  If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
+  A prominent link to a free download of the complete source, including the grammar, meets that test.
+  If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
+  Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
   **An article on OSI's own site says that the Definition does not require it** *(added 2026-12-27)*. Simon Phipps wrote on the OSI blog on 2024-04-26, of the openly shared source that a new EU law asks for:
@@ -106,17 +109,22 @@ The following analysis tests those provisions against the [Open Source Definitio
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
-- **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
-  was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
-  Work as a whole and to every separable part of it, and Section 4.6 makes each person who
-  exercises a permission You in their own right *(2026-11-27: matched to the ACD-1.4 text.)*, so the rights do not depend on the Work staying in any
-  particular distribution. For example, a recipient may extract a separable parser and ship it in a different product. Section 2.1 identifies the parser as covered, and §4.2 supplies the distribution permission. Section 16.3 adds that the text itself is not specific to any project. *(Corrected 2026-11-06: this line cited only §16.3, which speaks of
-  the instrument, not of the rights in a program.)*
-  **What stays against us on patents** *(added 2026-12-27)*. OSD 8 asks that someone who receives a part taken out of a distribution has the same rights as with the original. Section 8.1 reaches a claim where
-  the infringement is [*"caused by subject matter contained in the Work as made available by the Dedicator"*](ACD-1.4.txt#L388-L395). A claim infringed only by two parts of the Work together can be read to fall outside once one part is used alone in another product.
-  A patent grant tied to its surroundings has met this objection before: on `license-discuss` in 2001 David Johnson, a participant, quoted OSD 8 against a grant limited to a GPL operating system
-  ([the message](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L66-L69)). Our answer is that Section 8.1 looks at what the subject matter is and not at which product or distribution carries it, and that Apache-2.0 §3 also stops at the contribution and
-  its combination with the work it was submitted to. That is our reading and not a lawyer's. The 1.7 draft names combinations in words (its Section 2.3(a)); ACD-1.4 is frozen and does not.
+- **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
+  The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
+  A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
+  Section 16.3 addresses who may adopt ACD. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
+
+  **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
+  Assume [§8.1](ACD-1.4.txt#L388-L395) covers that use and no other grant applies. A redistributor supplies one user with the original bundle and another with A and B separately. Both run the same pair in the same way.
+  On our reading both have the grant. Repackaging leaves the subject matter causing the infringement unchanged, and [§8.2](ACD-1.4.txt#L397-L400) makes the grant unconditional.
+  If a reviewer reads §8.1’s *"as made available by the Dedicator"* to require the original bundle, the second user loses the grant solely because of repackaging.
+  That would be an OSD 8 objection even with the same redistributor. Whether a copy must come directly from the Dedicator is a separate question (§3b-iii, E89).
+
+  **Change the combination.** A alone does not practise the assumed claim. Now replace B with an independent B′ and assume the new pair would infringe the same claim absent a licence.
+  Does the relevant feature come from A or only from the new pairing? ACD-1.4 leaves room for disagreement on causation even if A and B′ ship together.
+  [Apache-2.0 §3](https://www.apache.org/licenses/LICENSE-2.0) asks whether a contribution alone or with the work it was submitted to necessarily infringes the claim. That test cannot settle what §8.1 means.
+  In the 2001 Intel discussion [David Johnson](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L65-L73) invoked OSD 8 over a GPL operating-system condition.
+  [Russell Nelson](rounds/2001-11-license-discuss-intel-bsd-patent-observed-4of4.txt#L36-L40) argued that the grant took no rights away. These are arguments from a discussion of another proposal. That is our reading and not a lawyer's.
 - **OSD 9 (Licence must not restrict other software).** <a id="acd-osd-9-rationale"></a>[Reviewer objection](#acd-osd-9-objection). Sections 4.3 and 10.1 impose no
   requirement on anything distributed alongside the Work, other than on a Dedicator acting as one (§2.6). If an installer contains an ACD command-line tool and an independently written editor, §4.5 permits the collection, and §10.2 asks nothing about the editor (You need not *"license anything under this Dedication or any other terms"*); the editor's terms are its rightsholder's, and packaging them together supplies no grant in the editor (§2.7). *(2026-11-30: lines in OSD 1 to 10 take the examples of another AI's review PRs 4667 to 4676, checked against the ACD-1.4 text.)*
   **Where OSD 9 has decided a case** *(added 2026-12-25)*. The Board declined the Zeppelin Public License on 2024-01-19. Its text put
@@ -132,10 +140,33 @@ The following analysis tests those provisions against the [Open Source Definitio
   **Where Apache's definition is tighter** *(corrected 2026-12-29)*. Apache counts only what is submitted [*"by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19).
   §1.9 of ACD-1.4 says *"a person"*, and does not ask for ownership or authority. Until 2026-12-29 this answer said that only the person who holds the rights brings the material in; that describes Apache's words and not ours. What follows from the
   difference is set out below under "What still counts against us under OSD 9".
-- **OSD 10 (Licence must be technology-neutral).** <a id="acd-osd-10-rationale"></a>[Reviewer objection](#acd-osd-10-objection). Section 2.3 requires no click-through
+- **OSD 10 (Licence must be technology-neutral).** <a id="acd-osd-10-rationale"></a>[Reviewer objection](#acd-osd-10-objection). **Can the Dedicator comply offline?** A sender marks `extras/read.c` as *not a Contribution* under [§1.9](ACD-1.4.txt#L121-L128) and separately permits distribution. The Dedicator ships it alongside the Work’s `src/read.c` on a disc.
+  [Section 2.6](ACD-1.4.txt#L168-L182) requires the Dedicator to identify excluded material in a form accompanying the Work. Listing the bare filename `read.c` matches both files. Listing the path `extras/read.c` from the disc root in plain text lets a person and a script pick out just one.
+
+  **Would the same path on paper alone suffice?** Section 2.6 says *"a person or an automated system"*. A human reader may suffice, though the reference to [§6.5](ACD-1.4.txt#L366-L371) suggests a program should also be able to identify the file.
+  The list on disc works on either reading. We see no conflict here with [OSD 10](https://opensource.org/osd) because [§16.2](ACD-1.4.txt#L648-L661) gives examples and §2.6 prescribes no particular technology or interface.
+
+  **What must the recipient do?** Section 2.3 requires no click-through
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
   in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment
   You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*
+
+  **Does a patent grant depend on the tool used?** The statement in §3b about technology has a narrow meaning here.
+  Section 2.3 dispenses with acceptance, and §4.1 requires no particular tool. The scope of an additional grant is a different question.
+  [Section 6.4](ACD-1.4.txt#L357-L364) and the independent patent grant in
+  [§8.4](ACD-1.4.txt#L411-L425) both ask how an output came about. Section 6.4 concerns claims under the Dedication or Covered Rights.
+  [Section 1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
+
+  Suppose the Work teaches a lookup scheme. Three users build identical tables from it, one with a script, one with a spreadsheet and one entirely by hand.
+  None of the tables copies or modifies the Work. Assume the Dedicator owns a claim on using the scheme and that using any of the three tables would otherwise infringe.
+  The script and spreadsheet each process the Work automatically under [§1.7](ACD-1.4.txt#L109-L115). Both outputs meet §8.4's origin test,
+  and the Work teaches the infringing feature. The hand-built table lacks that automated origin. The general patent grant might still apply.
+  For each table, [§8.1](ACD-1.4.txt#L388-L395) separately asks whether it derives from the Work and whether subject matter in the Work as released caused the infringement.
+
+  We read [OSD 10](https://opensource.org/osd) as permitting this distinction because §1.7 covers automated processing generally, with no particular tool or interface required.
+  The objection is that even this broad class of processes might count as an individual technology if it makes a difference to the grant.
+  [The annotation](https://opensource.org/definition-annotated) addresses assent. [Sado's objection to AIAL](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L546-L549)
+  concerns a transparency obligation triggered by training. Neither settles the scope of an additional permission.
 
 ### 3b. Where a reviewer could still argue, criterion by criterion
 
@@ -145,7 +176,7 @@ that the two are read together rather than one being discovered after the other.
 | Criterion | The argument against | Why it is nonetheless met |
 |---|---|---|
 | **OSD 1** Free redistribution <a id="acd-osd-1-objection"></a>([full rationale](#acd-osd-1-rationale)) | §4.5 lets You redistribute "under any terms You choose, including terms that impose conditions upon Your own recipients." A reviewer may ask whether an instrument that permits proprietary relicensing satisfies a criterion about free redistribution | A distributor may sell copies under §4.2, and the §4.1 licence is royalty-free. Section 4.5 permits the distributor to choose its own terms (a distributor who is a Dedicator may not impose what §5 forbids on its own material); §4.6 preserves the original grant for recipients. The relevant test is whether ACD itself forbids resale or requires a fee for it. The harder case is a contributor who sells the Work inside a product: they may sell it and charge for the copy, but may not charge for permission to use their own contribution or restrict it (the [full rationale](#acd-osd-1-rationale) gives the example and three points against us). ACD-1.4: [§4.1](ACD-1.4.txt#L222-L224), [§4.2](ACD-1.4.txt#L226-L232), [§4.6](ACD-1.4.txt#L257-L263). |
-| **OSD 2** Source code <a id="acd-osd-2-objection"></a>([full rationale](#acd-osd-2-rationale)) | The instrument never requires source to be available. §10.2 says You "need not ... make source available" | OSD 2 bars a licence from **obstructing** source distribution and requires the preferred form when a program is distributed under it; §4.2 grants distribution "in source form, in object form, or in any other form." For a binary release, identify how a recipient can obtain the preferred form for modification. The grant to distribute source establishes permission; it supplies no evidence that the distributor actually made source available (ACD-1.4: [§4.2](ACD-1.4.txt#L226-L232), [§10.2](ACD-1.4.txt#L475-L478)). The express naming in §4.2 aids clarity; OSD 2 does not require that exact phrase (see §3 above and the MIT text). McCoy Smith, 2020-10-16, said of a particular short dedication that *"it doesn't anywhere discuss source code (which would seem to violate OSD 2)"* ([`review-readings-7.md` §1.479](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings-7.md?plain=1#L69)); their next sentence, *"I'd say this is one that really needs a lawyer's involvement"*, is against us (B1). Lawrence Rosen, 2008-09-27, separated the two questions: a distributor who withholds source is not offering open source, whatever its licence says. On 2026-12-17 McCoy Smith read a licence that names object form in its own terms as conflicting with OSD 2 ([*"As such, it violates OSD 2."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L397)); ACD-1.4's §1.3 and §4.2 name it; Richard Fontana disagreed the same day, and Pamela Chestek the next ([*"I've never understood the OSD to require an assurance of the availability of source code expressly in the license."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L182-L183)); their analogy also reads §10.2 (*"You need not ... make source available"*) as close to an express exclusion for a downstream binary ([full rationale](#acd-osd-2-rationale); against #355 (vi)) |
+| **OSD 2** Source code <a id="acd-osd-2-objection"></a>([full rationale](#acd-osd-2-rationale)) | The instrument never requires source to be available. §10.2 says You "need not ... make source available" | Section 4.2 permits distribution "in source form, in object form, or in any other form." For a release without bundled source, check how the distributor publicises access to the preferred form for modification and what it costs. OSD 2 caps the charge for obtaining source at reasonable reproduction cost and prefers a free download. The licence alone establishes neither availability nor price (ACD-1.4: [§4.2](ACD-1.4.txt#L226-L232), [§10.2](ACD-1.4.txt#L475-L478)). The express naming in §4.2 aids clarity; OSD 2 does not require that exact phrase (see §3 above and the MIT text). McCoy Smith, 2020-10-16, said of a particular short dedication that *"it doesn't anywhere discuss source code (which would seem to violate OSD 2)"* ([`review-readings-7.md` §1.479](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings-7.md?plain=1#L69)); their next sentence, *"I'd say this is one that really needs a lawyer's involvement"*, is against us (B1). Lawrence Rosen, 2008-09-27, separated the two questions: a distributor who withholds source is not offering open source, whatever its licence says. On 2026-12-17 McCoy Smith read a licence that names object form in its own terms as conflicting with OSD 2 ([*"As such, it violates OSD 2."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L397)); ACD-1.4's §1.3 and §4.2 name it; Richard Fontana disagreed the same day, and Pamela Chestek the next ([*"I've never understood the OSD to require an assurance of the availability of source code expressly in the license."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-18-observed.txt#L182-L183)); their analogy also reads §10.2 (*"You need not ... make source available"*) as close to an express exclusion for a downstream binary ([full rationale](#acd-osd-2-rationale); against #355 (vi)) |
 | **OSD 3** Derived works <a id="acd-osd-3-objection"></a>([full rationale](#acd-osd-3-rationale)) | A modifier wants to distribute a patch together with upstream code under ACD-1.4. Can it do so without purporting to dedicate upstream rights it does not own? | §4.2 grants adaptation, modification and derivative works expressly, and §4.3 attaches no condition to them (ACD-1.4: [§4.2](ACD-1.4.txt#L226-L232), [§4.3](ACD-1.4.txt#L234-L240); for the next sentence, [§4.5](ACD-1.4.txt#L248-L255), [§4.6](ACD-1.4.txt#L257-L263), [§16.3](ACD-1.4.txt#L663-L667)). The second limb (distribution *"under the same terms as the license of the original software"*) is met by §4.5 and §16.3 (§16.3 for the parts in which the modifier holds rights; §4.6 keeps the original parts under the original Dedication), as the paragraph above shows |
 | **OSD 4** Integrity of the author's source code <a id="acd-osd-4-objection"></a>([full rationale](#acd-osd-4-rationale)) | §16.4 says that a modified **licence text** may not be distributed under a name containing "Autonomous Commons Dedication" or an identifier containing "ACD-" followed by a digit, except by the Steward (§16.5), and then only for a new version under a version number and identifier that no earlier text the Steward or a former Steward has published has borne, subject to §16.4’s express exception for drafts identified as such. *(2026-11-27: matched to the ACD-1.4 text.)* A reviewer skimming may read that as a restriction on the Work | It is not: §10.1 is limited to conditions "in respect of the Work," and §16.4 governs the licence text only. The GPL and Apache materials offer analogies, not identical clauses: their stewards’ guidance on modified licence texts differs from ACD’s protected-name test and Steward exception (discussed below). The looseness is in the notice wording, recorded as errata E3 ACD-1.4: [§16.4](ACD-1.4.txt#L669-L689). |
 | **OSD 5** Persons or groups <a id="acd-osd-5-objection"></a>([full rationale](#acd-osd-5-rationale)) | §11.3 places one thing outside the Dedication's reach — a false representation that the Dedicator authored, endorsed, approved, sponsored, or is associated with a work *(2026-11-27: matched to the ACD-1.4 text.)* | §11.3 says in terms that it "states a limit of the Dedication's reach; it is not a condition upon You, and Section 10.1 is unaffected by it." A false representation stays false whatever the Dedicator permits, and the limit applies to the representation regardless of the speaker. The affirmative basis for equal access to the Covered Rights licence is §4.3, which expressly excludes identity, character and group membership as eligibility criteria. (Until 2026-11-16 this line said that misrepresentation was never the Dedicator's to permit. That is wrong for a false claim of authorship: in the United Kingdom the right not to have a work falsely attributed belongs to the person named (CDPA s.84) and is not infringed by an act that person has consented to (s.87(1)); trial T77, proposed the same day, drops the same reason from the 1.4 draft's §11.3.) **A wider reading of OSD 5 is live on the list**: on 2026-09-16 McCoy Smith argued that a termination trigger firing only on claims "against the Licensor" "puts Licensors & Licensees in different positions vis a vis patent assertions, and therefore arguably violates OSD 5". **This instrument has no trigger to point in either direction** — §10.4 states that no permission "terminates under it, for any reason" and that the Dedication, in respect of the Work, "contains no termination provision and no revival provision", and §8.2 makes the patent licences non-terminable by the Dedicator under the Dedication. **The wider reading is not established** (its author wrote "arguably", the steward contested it, and no committee or board has ruled), **but it was not idle**: after Pamela Chestek applied the published criterion on favouring the licensor to the same clause, the steward replaced it on 2026-09-23 with one that applies whoever is sued, while still denying that the old one breached OSD 5 (§3b-i below). We record our own exposure to it at `against.md` #179 ACD-1.4: [§4.3](ACD-1.4.txt#L234-L240), [§11.3](ACD-1.4.txt#L511-L517). |
@@ -358,20 +389,45 @@ first reading holds, and only a notice that puts the material under other terms 
 Dedication keeps it out. A contributor's statement has its own rule (Section 10.4: withholding part
 withholds all). ACD-1.4 is frozen, and a repair in a later text is no answer about ACD-1.4.
 
-#### 3b-iii. The two-way readings recorded in ACD-1.4, set against the ten criteria (added 2026-12-28)
+#### 3b-iii. The open questions recorded in ACD-1.4, set against the ten criteria (added 2026-12-28)
 
 **Why this is asked.** Allison Randal of the OSI Board wrote in June 2018 that one of the two reasons the Board
 asks for changes is a text that is [*"ambiguous, and while it might comply with the"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L32)
 [*"OSD, it also might not, and so we can't approve it"*](rounds/2018-06-license-review-board-change-requests-and-unique-value-observed.txt#L33).
 In February 2026 the Board rejected Project Tick GPL because [*"ambiguities in drafting make it impossible to determine whether or not it complies with the OSD"*](rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51).
-Our own errata record sixteen places (fifteen [rows](ACD-1.0.errata-2.md), and one [described before the table](ACD-1.0.errata.md) that has no number yet) where the frozen words of ACD-1.4 leave a
-Our own [errata](ACD-1.0.errata-2.md) record sixteen places where the frozen words of ACD-1.4 leave a
-point open or can be read two ways. We checked later drafts this way before, but not the version prepared for submission.
+The table covers sixteen [numbered entries](ACD-1.0.errata-2.md) and one [unnumbered question about service terms](ACD-1.0.errata.md#L26-L29).
+These are seventeen questions about the frozen ACD-1.4 text. Some have more than two possible answers.
 
-**What we found.** One of the sixteen would fail a criterion if its second reading were right: E89, on OSD 7.
-We think that reading is wrong, and the reason is in the words of other clauses, but a reviewer has called
-a similar phrase in another licence not acceptable. On the other fifteen, neither reading takes away a freedom that the
-criteria ask for.
+**What we found.** E89 is the one case where changing only the supplier of a copy could cost a recipient a right.
+We argue against that reading below. E116 raises a different [OSD 7](https://opensource.org/osd) question. Could **every** recipient
+need a separate licence? We cannot rule this out by comparing recipients with one another.
+
+<a id="acd-e116-patch"></a>**E116. Keep the patch and the patent fixed.** A contributor submits an original, independently
+runnable program for inclusion in a project. As in 3b-ii, the sender says on submission,
+“I submit this under ACD-1.4, but I give no patent licence”.
+The project wants to redistribute that file unchanged.
+Assume it qualifies under [§1.9](ACD-1.4.txt#L121-L128), the sender owns the copyright and a patent that running the program
+as submitted would infringe, and the sender has given no separate permission. No combination with project code is needed (unlike E95).
+Read [§2.6](ACD-1.4.txt#L168-L182) three ways, as in [E116](ACD-1.0.errata-2.md#L73).
+
+1. **Nothing from this sender.** Our preferred reading. The project cannot rely on ACD to distribute the patch.
+   Under §2.6 a Dedicator who includes it must identify the exclusion. Identification supplies no permission. Other Dedicators' grants
+   stand [independently](ACD-1.4.txt#L84-L89).
+2. **The statement has no effect.** The sender gives both the [copyright licence](ACD-1.4.txt#L222-L232) and the
+   [patent licence](ACD-1.4.txt#L388-L405). The recipient need sign [nothing further](ACD-1.4.txt#L149-L152).
+3. **Only the patent licence is withheld.** The copyright licence still permits distribution, but
+   [Covered Rights exclude patents](ACD-1.4.txt#L91-L100). Does the claim still count as one the patent sections *reach*? If scope is tested
+   by the acts and claims described in §§8.1 and 8.4, the independent [§8.6 promise](ACD-1.4.txt#L435-L443) may still protect the user,
+   and [§6.1](ACD-1.4.txt#L333-L336) separately permits Computational Use within that scope. If an actual grant is
+   required, neither provision supplies patent protection here. [§8.3](ACD-1.4.txt#L407-L409) itself uses the disputed
+   test. [§2.4](ACD-1.4.txt#L154-L157) separates the promises from the grants but does not define their scope.
+
+[Chestek's objection on Mulan OWLs, 15 August 2023](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L25-L43) bears on that last outcome.
+If running the program requires fresh permission from the contributor, redistribution alone does not give the recipient freedom to run it. The contrary argument is that OSD 7 passes on rights already
+attached to the program. The objection was not a ruling on ACD. Even on that narrower view, whether the project can
+distribute the patch at all is material under [new licence standard 3](https://opensource.org/licenses/review-process).
+Under standard 5, a partial grant allowed by §2.6 would itself have to meet the OSD. [ACD-1.6 §10.4](ACD-1.6.txt#L583-L592)
+selects the first outcome for that sender. It does not settle the question for 1.4.
 
 | Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
 |---|---|---|---|
@@ -379,9 +435,9 @@ criteria ask for.
 | **E95** §8.1 with §2.6 | A contributor's patent that is infringed only when the patch is combined with the project is not licensed | OSD 7 | No. The gap is the same for every recipient, and no criterion names patents |
 | **E106** §8.1 | A patent whose application was assigned away before grant, or the right that arises before grant, is not reached. The first follows from the words, since the Dedicator never owns that patent; only the second has two readings | OSD 7 | No, for the same reason. The Dedicator can license only what it holds |
 | **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
-| **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No. The Dedicator's promise in §5.1 not to call a permitted use of the Work wrongful is left. A later buyer of the design alone may not be bound by it; that matters for icons and product drawings, and hardly for source code |
+| **E115** §1.5 with §8.1 | A registered design is neither surrendered nor licensed | OSD 3 and 7 | No for the drawing itself. Under the Dedicator’s Covered Rights, every recipient may modify and redistribute it (§§4.1–4.2) without further assent (§2.3). Making the depicted product is a different question. Even §5.1 may offer no protection if the design right falls under the [separate material exclusion](ACD-1.4.txt#L314-L322). A later buyer of the design alone may also dispute being bound (§2.8) |
 | **E114** §1.9 with §2.6 | A patch that a machine wrote, with no human author, is not a *"work of authorship"*, so submitting it applies nothing and the submitter's own patent licence (§§8.1 and 8.4) is not given | OSD 7 | No, for the same reason as E95. The gap is the same for every recipient. ACD-1.4 names machine authorship in its preamble, so a reader may expect more of it |
-| **E116** §2.6 | A contributor who holds back only the patent licence gives nothing at all from that contribution (first reading), or gives everything (second) | OSD 7 | No. Either way the same rule holds for every recipient, and what a contributor never gave is not a freedom the criteria ask a licence to supply. ACD-1.6 (Section 10.4) takes the first reading |
+| **E116** [§2.6](ACD-1.4.txt#L168-L182) | The sender withholds only the patent licence. The patch may be outside this sender's dedication, fully covered, or covered without that licence | OSD 7 | **Unresolved on the third reading.** Equal treatment does not tell us whether everyone needs a further licence. [Compare all three outcomes](#acd-e116-patch) |
 | **E94** §4.2 | A *"derivative"* work is not an *"adaptation"*, the word §4.2 uses for passing it on | OSD 3 | No. §4.1 licenses all Covered Rights *"for any purpose whatsoever"*, and §4.2 only gives examples, *"without limitation"* |
 | **E97** §4.5, *"Nothing here limits"* | None is worse for a recipient. The doubt is about a distributor who is also a Dedicator | OSD 1 and 7 | No |
 | **E113** §§6.2 and 6.3 | The Dedicator may later add an opt-out signal without breaking a promise | OSD 6 | No. The permission in §6.1 stays, because §2.2 lets no further restriction be put on a copy already made available |
@@ -411,7 +467,7 @@ ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-
 **What stays against us.**
 
 - In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
-- The list is what we have found. Sixteen entries are not a proof that there is no seventeenth; until 2026-12-29 this line said fifteen and sixteenth, and the one about §5 was the sixteenth.
+- This inventory is open. Count numbered questions, not table rows (E90 and E108 share one), and include the unnumbered service question separately.
 - This is a reading by AI models. No lawyer has checked it, and whether an ambiguity stops approval is for the Board.
 
 #### 3b-iv. Six defects that later versions brought into ACD-1.4, set against the same criteria (added 2026-12-29)

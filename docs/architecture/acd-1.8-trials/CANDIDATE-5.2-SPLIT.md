@@ -82,3 +82,22 @@
 
 1. 候補を採る（+13）か、据え置いて *"either"* の割れを開示に立てるか。
 2. 著作者名を別人の名へ書き換える改変まで許すのは、意図か。意図なら 1.8 の開示にそう書く。1.7 の開示の 18 項にも足すか。
+
+## 議題 215・217 の後の問い　同じ措置を献呈者の指示で別の人が施すとき
+
+作成者 OpenAI Codex（ChatGPT、AI生成）・2026-12-30。以下は未採決の追案。上の分割案や反例の回数には含めない。[作業枝の 5.2](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L306-L317) は *"by or for the Dedicator"* と *"either authorised action"* を使う。ところが、[5.6 末文](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L345-L366) で別素材について禁じる力を放棄するのは *"a measure it applies to that material"* についてである。
+
+献呈者 D は、ACD のプログラム P を別の有料資料集に収めて提供する。受け手は代金を払い、P だけを取り出して改変する。資料集全体に掛かる一つの措置も、これを選び、禁じる力を持つ D も同じ。甲では D が施す。乙では **D の具体的な指示で委託先が施す**。委託先に独自の権利はないとする。
+
+- **甲乙とも放棄する読み**　人を使って施すのも D が施すことだ。5.6 は P の部分を Work のまま残し、抽出と再利用に対して別素材の権利を主張しないと約束する。[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) も P について受け手に広い読みを支える。
+- **甲だけとする読み**　5.2 が他者による設置も明記するのに対し、5.6 はそう書かない。5.2 の冒頭の不行使の約束には設置者の限りがなく、P の写しへの措置ならそれも授権も効き得る。だが 5.5(a) は別素材についての D の権利を 5.2 の外に置く。5.5(b) の *"that the Dedicator applies"* も乙を外すと読めば、その経路では逆に 5.2 が残る。そこで問うのは、**別素材について 5.2 が届かない場合にも 5.6 自身の放棄が残るか**。抽出に対する権利の不行使と、回避を禁じる力の放棄は [2.7](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L240-L245) の下で別に働く。資料集の独立部分まで 9.1 の *"As to Covered Material"* に入るとは限らない。
+
+**乙も明記するなら**、議題 217 の変更 49 を反映した 5.6 末文の一部だけを替える。
+
+前 *"to forbid circumventing a measure it applies to that material, to the extent done to exercise,"* → 後 *"to forbid circumventing a measure applied to that material by or at the direction of the Dedicator, to the extent done to exercise,"*
+
+5.5(b) に同じ語を足すと、5.2 などの**除外**まで広げかねない。ここでは 5.6 の放棄だけを変える。採る前に [7.5 と 8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L435-L474) も当て直す。5.6 が制限する権利の移転と、5.6 に反する権利行使への責任制限に響き得るためで、放棄だけで賠償が決まるわけではない。配信者が自分の判断で施す場合は追加句に入らず、[6.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L370-L377) の第三者の権利も動かさない。別素材の独立部分を使う許しは足さない。採れば D は乙で禁じる余地を失い、指示のない包括委託は逆に外れるとの読みも招く。据え置くなら、開示の反回避法の項に次の限りを残す案がある。
+
+> If a contractor applies a measure to a collection at the Dedicator’s direction, Section 5.6 may leave open whether the Dedicator has waived the power to forbid circumvention to exercise permissions over the Work inside it. Section 5.2 expressly addresses measures applied for the Dedicator to a copy of the Work.
+
+[GPL-3.0 §3](https://opensource.org/license/gpl-3.0) は頒布する側の放棄を対象作品の権利行使に結び、設置者をこの形で限定しない。[米国法 17 USC §1201(a)(3)(A)](https://www.law.cornell.edu/uscode/text/17/1201) の権限の有無と、D が禁じる力を放棄したかも別である。据え置きでも追案でも回避の適法性は断定できない。[OSD 3](https://opensource.org/osd) に関わる改変の許し自体は 2.2 に残る。[新規基準 3](https://opensource.org/licenses/review-process) に照らし、改変に必要な取り出しを D が禁じ得るかを比べる。

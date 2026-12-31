@@ -75,3 +75,42 @@
 1. 5.6 に候補（+44）を足すか、字を足さずに開示するか。
 2. 開示にするなら、1.8 の開示の 39 項に次を足すか: *"It is split whether such terms may also restrict a copy of the Work that You obtained elsewhere, for example by forbidding You to run or resell it. Section 5.1 forbids that by its words, and Section 9.1 prefers that reading; but Sections 5.5(b) and 5.6 name only a copy that the service provides or that is in the Dedicator's other material. On both readings the licences of Sections 2.2 and 2.3 remain, and only a contract You made with the Dedicator could be invoked."*
 3. 出す版 1.4 の §5.2 の末の段（*"Section 5 does not reach the Dedicator's rights in material…"*・314〜322 行）も、守る写しを *"that copy"* とだけ書く。正誤表に行を立てるか。
+
+## 議題 212 の後に残る問い　過去に再配布した人だけを、次の配布から外せるか
+
+**規約を出す前に終わった再配布**で試す。上の +44 語案と違い、ここでは [議題 212 の第 4 案を反映した作業枝](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L345-L365)を使う。[変更表の第 41・42 項](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L50-L51)は全ての写しを守り、役務から写しを得る人、時、速さの制限は残した。[同じ議題の理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L139)は「再配布した者は退会」を挙げている。
+
+1. 会社が P に献呈を適用する。月曜に甲と乙は同じ P を別の配布元から得る。甲だけが火曜に許されたとおり P を再配布する。
+2. 金曜に会社が初めて、利用者のために P を動かし P の写しも提供する役務を開く。料金、時刻、取得回数は二人とも同じ。
+3. 規約に「開設前に P を再配布したことがある人は P をダウンロードできない」とある。乙は取得でき、甲は断られる。二人とも今後の再配布は自由である。
+
+**規約が 5.5(b) の例外に入る読み**　開設前の事実はもう変えられない。資格だけを決める *who may obtain* に当たり、5.6 の *what may be done* が指す今後の行為には何も課さない。
+
+**入らない読み**　5.6 は「今後」とは書いていない。許された行為をしたかどうかで取得を決めるのも、写しの使い方に条件を付けることだ。[5.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L300-L304) は利用の条件や登録要件も扱い、[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) は受け手に広い読みを支持する。
+
+分かれるのは**献呈者がその規約を 5.5 で正当化できるか**である。どちらでも甲の[再配布の許し](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L148)は [4.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L267-L272) により狭まらない。[8.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L450-L458) は会社に P の提供を続ける義務を置いていない。[OSD 1](https://opensource.org/osd) の再配布の自由と、特定の役務から再度受け取ることは分けて判断する。[OSI 新規ライセンス基準 3](https://opensource.org/licenses/review-process) で問うべき点は、この読みの差が献呈者の約束の範囲を変えるかである。
+
+## 1. 議題 212 への追案 —— 5.6 の第 2 文の直後に 1 文を足す
+
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 212 の理由（CHANGES-FROM-1.7.md・変更 41 の行）が「再配布した者を外す」型を "or condition obtaining a copy on" で閉じたと書いており、役務を開く前の再配布も同じ型で 9.1 が受け手に広い側へ倒すので、草案に足さない。開示 39 項の英文の案だけを受ける。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22290）
+
+前 *"what may be done with any copy of the Work."* → 後 *"what may be done with any copy of the Work. Nor does Section 5.5 let a term or measure disqualify anyone from obtaining a copy for having distributed the Work as permitted here."*
+
+議題 212 の字にだけ当てる。過去に Work を配布したことを失格理由にする場合に絞った。5.5 の例外が使えなければ 5.1 などを当て直す。5.1 違反なら [8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L460-L476) の責任制限の除外にも関わる。これだけで契約の有効性や個別の救済は決まらない。
+
+| 会社が置く条件・措置 | この 1 文が変える所 |
+| :-- | :-- |
+| 開設前に P を再配布した甲だけを規約で除外 | 5.5 の例外から明示的に外す |
+| 同じ履歴で自動的に取得を拒む | 措置も同じ。規約を画面から消しても変わらない |
+| 今後 P を配布しないと約束した人だけに渡す | 既に議題 212 の 5.6 が扱う。追記に頼らない |
+| 有料会員だけに 1 時間に 1 回渡す | 配布歴を問わない資格と頻度はそのまま |
+| 全員への提供を終了する | 8.1 はそのまま。提供を再開せよとは書かない |
+| P の再配布者が料金も滞納している | 配布歴と独立の未払いを根拠にする余地は残る。理由が混在する時の立証までは決めない |
+
+**採否の費用**　会社は、既に配布を担う人を除いて新しい配布先だけを募る制度にも、同じ例外を使えなくなる。逆に *any past use* と広げると、過去のダウンロード数を根拠とする頻度制限まで巻き込み得る。今回の案は改変歴や学習歴だけによる選別を解決しない。
+
+**本文を増やさない場合**　1.8 の開示の 39 項には、よそで得た写しについての説明に続けて次の留保を置ける。
+
+> A service opens on Friday. It offers copies to everyone except those who redistributed the Work before Friday. Does that rule merely identify who can obtain a copy, or does it penalise an exercise of the permission to distribute? Sections 5.5(b) and 5.6 leave room for both readings. The earlier distribution remains permitted. Section 8.1 does not require continued supply.
+
+作成　OpenAI Codex（ChatGPT、AI 生成）　2026-12-30。議題 212 への追案。本文への追加は 23 語。独立の読み合わせ、採決、法律家の審査は未了。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-precedents.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-27
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (条項レベルの比較はこちら) / LICENSES/PEER-REVIEW-WATCH.md (手続きの観測) / LICENSES/AS-OF.md (日付つきの外部事実)
 ---
 
@@ -898,3 +898,29 @@ Evans 氏 2012-02-25: *"an instrument that is succinct, covers patents as well a
 **言えること**: 最も近い先例で、記録に残る反対は特許に集まっていた。ACD はそこを明示的な許諾へ置き換えている。**言えないこと**: 特許を足せば通る、とは言えない。同じ形を審査した記録は無い。
 
 **2026-12-24 補い（`ACD-1.0.review-readings-14.md` §1.602）**: 審査の 1 か月後の理事会の記録。委員会の担当の Fogel 氏は 2012-04-04 の報告に [*"Added agenda item for face-to-face meeting to talk about how we do license review, spurred by CC0 result (in which I do not have confidence)."*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L76-L76) と書き、[*"the actual number of qualified lawyers chiming in is very small. If we had professional help, would the CC0 outcome have been the same?"*](rounds/2026-12-23-osi-board-minutes-2012-04-04-snapshot.txt#L123-L123) と問うた。**逆側**: どこに自信が無いのかは書かれていない。同氏は 1 か月前に不承認を勧めると報告していた。CC0 は提出者の取り下げで終わり、理事会が却下を議決した記録は無い（§1.602 の逆側 4）。
+
+
+## 1.614 先例の日付・発話主体・決定状態の証拠レベル（2026-12-30）
+
+**先例の読みは、引用の意味だけでなく、その出来事がいつ・誰の立場で・どの状態まで確認できるかを分けて記録する。** 一次資料の写しがあること、提出者の記録に日付があること、理事会が決定したことは同じではない。日付や資格を一つでも推測で補って「OSI の先例」と呼ぶと、反対・承認の重みを過大に見積もる。
+
+| token | 最低限の証拠 | 言えること | 言えないこと |
+|---|---|---|---|
+| PRIMARY-CONFIRMED | 原文 URL または保存した逐語写し、取得日、発話主体の署名・役職を照合済み | その文がその日時・主体から出たという限定的な事実 | OSI 全体の規則、委員会・理事会の決定、ACD への同一適用 |
+| SECONDARY-RECORDED | 本ドシエや別資料に日付・要約があるが、原文をこの回に再確認していない | 既存記録にそう書かれているという履歴 | 原文の逐語、正確な日付・資格、承認／却下の根拠 |
+| UNCONFIRMED | 原文・写し・決定記録のいずれかが欠ける、または状態が推測 | 未確認の問いとして残っていること | 先例、規則、承認理由、確率の根拠 |
+
+### 適用と反例
+
+1. 先例の行ごとに token、根拠 URL／写し、取得日、発話主体（個人・委員・理事・委員長・理事会）を置く。役職が当時のものか不明なら UNCONFIRMED とする。
+2. 「提出」「審査中の返信」「撤回」「委員会勧告」「理事会決定」を別状態にする。後の状態を、前の状態が起きた証拠として推測しない。
+3. PRIMARY-CONFIRMED でも、その人の個人意見を OSI の公表規則へ昇格させない。規則は公式ページ、決定は決定記録で別に照合する。
+4. 後から原文を取得できたら、過去の SECONDARY／UNCONFIRMED の表示を消さず、取得日と差分を追記する。反対向きの文が見つかっても先の有利な文を隠さない。
+
+**具体例（AI-MIT / AIAL-1.0）**: 2026-03-12 の提出と 2026-03-15／17 の返信は原文リンクで確認できる一方、2026-03-19 の撤回日はこの回に撤回原文を再取得できていない。撤回日を PRIMARY-CONFIRMED として「7 日で審査が終わった」とは書かず、SECONDARY-RECORDED または UNCONFIRMED のまま、提出・事前議論・撤回確認を分離する。
+
+**未確認・不利な側**: この台帳は個別の先例を増やさず、OSI の判断を推測せず、法律家の確認を代替しない。保存写しの欠落、リンク切れ、役職の時点差、アーカイブの非公開部分、委員会と理事会の記録差は残る。証拠レベルが高くても、ACD の条文が同じ結果になることや承認を保証しない。
+
+**作成: OpenAI Codex (ChatGPT) · AI-generated**（元 PR 22151 の §1.139 を、gap-measurements の既存 §1.139 との重なりのため §1.614 に付け直した・Claude（採掘））
+
+**反映**: なし（記録の規則で、審査者の読みではない）

@@ -5,6 +5,18 @@
 #   read (2026-12-25, none became a section); - = no record of a reading.
 # An advisory only: the submission gate 6c does not count these pages. Meetings after 2026-10-17 are outside the list.
 2020-01-10	11	3	W	§1.601・1.603
+# Provenance correction (2026-12-30)
+# This file is cumulative, not one undivided 2026-10-17 fetch.
+# base-census-cutoff: 2026-10-17
+# later-enrichment-cutoff: 2026-12-25
+# source-commit: 16b9971caf906ba5f0b03176ef7ec6d70f1f1d41
+# Rows whose kind is S and whose source names a 2026-12-23, 2026-12-24, or 2026-12-25 snapshot
+# are later enrichments. They must not be described as part of the base census without that
+# snapshot's immutable source. Rows marked W or L retain their narrower meaning; '-' is no record.
+# Completeness boundary: meetings after 2026-10-17 are not covered unless an explicit row and
+# source snapshot is present. Counts from this file are page-census evidence, not a complete
+# board-decision census and not evidence of approval.
+
 2020-02-14	4	3	W	§1.601・1.603
 2020-03-13,minutes20200313	4	3	W	§1.601・1.603
 2020-03-20	0	0	W	§1.601・1.603

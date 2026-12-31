@@ -1,7 +1,7 @@
 ---
 file: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md
 audience: ai, 監査人, 次のセッションの実装者
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md / docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
 ---
 
@@ -26,6 +26,8 @@ Claude Duet が書いた。試作は `measure_trial.py --edits` で 1.8 草案�
 ## Change impact
 
 この file を変えても草案も開示も動かない。採ったら `CHANGES-FROM-1.7.md` に行を足し、台帳の閉じた行を読み直す。
+
+議題 213 後の共同運用の比較（作成者 OpenAI Codex（ChatGPT、AI生成））は、通知を示した相手だけを変える。全員への表示を選ぶ場合、1.11 に加えて開示 41 項と 10.4 の対象外素材の表示例も見直す。
 
 ## Audience-specific notes
 

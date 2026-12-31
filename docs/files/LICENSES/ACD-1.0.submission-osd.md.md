@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md / LICENSES/ACD-1.0.submission.md
 ---
 
@@ -21,8 +21,10 @@ canonical-ref: LICENSES/ACD-1.0.submission-reference.md / LICENSES/ACD-1.0.submi
 
 ## How
 
+- OSD 1 の行は、Dedicator も「any party」に含まれるか、§5.2(b) の支払・サービス例外が販売制限にならないかを分ける（2026-12-27 追記）。
+- OSD 2 の行は、OSI公式ブログの一般論と、2026-12-17〜18 の license-review における相反する個人見解を分ける。どちらも Board の決定として扱わず、ACD §4.2 の許諾と §10.2 の source 不提供を別々に検討する。
+- OSD 5・7・9 の行は、2026-12-25〜29 に追加された反対側の例、Zeppelin の不承認記録、§5.2 末段の未解決の読みを含む。未決着の論点を「適合済み」と要約しない。
 - OSD 10 の行は、特定技術・インターフェースへの依存と同意手順一般を分ける。受諾の全面撤廃を OSD の要求とせず、ACD §2.3 自身の設計として説明する。
-OSD 2 の説明では、source / object の形での頒布を許す効果と、そのための特定の表現を分ける。Smith 氏の個別の懸念を、source form の句を必ず残す公式要件にしない。
 
 - 節番号は動かしていない
 - 切り出し元の同じ位置に**案内見出し**（`### 3b. … → submission-osd.md`）を残したので、
@@ -33,11 +35,11 @@ OSD 2 の説明では、source / object の形での頒布を許す効果と、�
 ## Constraints
 
 - Check 459 が索引（`LICENSES/README.md`）からの到達性を、Check 461c が `last-updated` を強制
-- 凍結本文（`FROZEN.md` の FREEZE-DATA が列挙するもの。切り出した 2026-09-25 の時点では 1.0 と 1.1）には触れていない
+- 凍結本文には触れていない。現在の正本は ACD-1.4 を提出対象としているが、2026-12-28 の議題199で ACD-1.8 を予定しているため、版を切り替える日は OSD 1〜10 の表を再読する。
 
 ## Change impact
 
-OSD の節を足すときはここへ。切り出し元に同じ節を二重に書かない（案内見出しは本文を持たない）。
+OSD の節を足すときはここへ。切り出し元に同じ節を二重に書かない（案内見出しは本文を持たない）。2026-12-29: 正本の 12 月更新（OSD 1・2・5・9 と版切替の限界）を公開ミラーへ反映した。正本の日付を更新したときは、この要約と反対側の読みの記録を同じ変更で確認する。
 
 ## Audience-specific notes
 

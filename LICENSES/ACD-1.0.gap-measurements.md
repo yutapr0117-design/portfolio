@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -33,7 +33,7 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 | **0BSD** | *"Permission to **use, copy, modify, and/or distribute** this software for any purpose"* | **著作権の動詞を列挙している。** *extraction* / *re-utilisation* は無い |
 | **Unlicense** | *"dedicate any and all **copyright interest**"* ＋ 許可の文 *"Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"*（2026-11-04 訂正: 旧版は語順を変え compile / sell を落とした形で逐語の記法に入れていた・5a の照合） | **自ら「copyright interest」と限定している** |
 | **Apache-2.0 §2** | *"**copyright license** to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"* | **明示的に copyright license である** |
-| **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **Work に限定。** 訓練で生じたモデル・出力には届かない |
+| **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **許諾の目的語は Work。** 例えば同じ重みを単独で渡す場合と、元の推論コードも同梱する場合を分ける。後者でコードを動かす行為は Work についての比較に残す。重みだけの利用については、訓練した事実だけでは Work への該当も請求項の要件も決まらない。ACD-1.4 §8.4 がモデルを別に名指す点までが文言上の差である |
 | **CAL-1.0 §3.1(a)** | *"Take any action with the Work that would infringe the **non-patent intellectual property laws of any jurisdiction**"* | **非特許 IP 全般に及ぶ** ——**database 権にも届く。ただし §3.1 は「§4 の遵守を条件とする」** |
 | **CAL-1.0 §3.1(b)/§3.2(a)** | claims *"embodied in the Work as distributed by Licensor"*、かつ **combination で初めて侵害されるクレームは明示的に除外** | 除外は modification / combination **によってのみ侵害される請求項**に限られる。§2.1 は原則として Modified Work も Work に含めるため、モデルという分類だけで特許許諾の内外は決まらない。§3.1(b) と §3.2(a) を請求項ごとに適用する（[原文](https://opensource.org/license/CAL-1.0)） |
 
@@ -45,7 +45,7 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 
 **3 つのうち 2 つまでは存在する。**
 
-- **条件ゼロで広い**（0BSD / MIT-0 / Unlicense）——しかし **grant は著作権の語彙で書かれ、特許が無い。**
+- **条件ゼロで広い**（0BSD / MIT-0 / Unlicense）——しかし **3 本とも特許許諾を明記しない。** 例えば MIT-0 の広い許しが個別の特許にも及ぶと読めても、どの請求項が学習後のモデルに及ぶかを本文が名指すかは別に調べられる。
 - **非著作権の権利に届く**（CAL-1.0）——条件を伴い、特許は変更・結合によってのみ侵害される請求項を除外する。結合物やモデルの全てを対象外にする文ではない。
 - **特許がある**（Apache-2.0）——しかし **copyright license と自称し**、**特許は Work に限定される。**
 
@@ -109,7 +109,7 @@ SPDX の `license-list-data` から **`isOsiApproved` かつ非 deprecated の 1
 
 **§1.96 の 1 文はこれで下支えされる** ——(i) データについての非著作権の権利、(ii) モデルへの変換後も
 残る特許許諾、(iii) 条件ゼロ、**の 3 つを同時に満たすものが無い**のは、
-**我々が 6 本を選んだからではなく、141 本のうち条件ゼロが 3 本しか無く、その 3 本が他の 2 つを持たないから**である。
+**我々が 6 本を選んだからではなく、141 本のうち条件ゼロが 3 本しか無く、その 3 本が他の 2 つを明記していないから**である。
 
 ### ⚠ 逆側 —— 同じ重さで
 
@@ -187,7 +187,9 @@ gate の穴ではない。** 空き番号を実測してから付けること。
 （`PEER-REVIEW-WATCH.md` が外部フォーラムの定期取得について同じ判断をしている）。
 **次に gap 論を書き換えるときは、この 6 行を手で当て直すこと。**
 
-## 1.129 献呈の文言が「CC0 並みに comprehensive か」は、委員会側が言葉にした試験である —— 当てると 5 要素中 4 つが被覆、1 つが未対応（2026-09-28）
+## 1.129 CC0 の放棄と ACD の 5 項目を比べる（公開討議版 1.0 と提出候補 1.4）
+
+<a id="cc0-waiver-comparison"></a>
 
 **`license-review` の全期間 census（199 か月・2026-09-28 実行）が挙げた我々の類型 27 件のうち、
 ドシエ未言及だった 2 件を読んだ**（逐語は
@@ -214,27 +216,27 @@ FPL/0BSD?**"*（2017-04-13）。**#84 は 2026 年に初めて出た問いでは
 | **CC0 §2（Waiver）** | **173 語**（SPDX の `licenseText` から実測・2026-09-28）|
 | **ACD-1.0 §3（放棄）** | **114 語**（3 条）|
 
-**語数では短い。** だが**要素で当てるのが正しい測り方**である ——
-CC0 §2 が明文で挙げる 5 要素を ACD の全文へ当てると:
+**「5 項目中 4 つ」は 2026-09-28 に ACD-1.0 を読んだ結果。** 5 項目は [CC0 1.0 §2](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) を比べるためにここで選んだ。Smith 氏が挙げた採点基準ではない。2026-12-30 に提出候補を右列に当て直した。
 
-| CC0 §2 の要素 | ACD ではどこか |
-| :-- | :-- |
-| 全世界・最大期間（延長・復活を含む）| **§3.1「各法域の法が許す最大限まで」＋ §3.2「延長・回復・復活を含む全期間」**。**さらに ACD は §3.2 で補償金・使用料・徴収金まで明示しており、CC0 §2 にはこの語が無い** |
-| 現在または将来のあらゆる媒体・形式 | **§4.2** *"in object form, or in any other form, in any medium, and by any means now known or later devised"* |
-| 目的を問わない | **§4.1** *"for any purpose whatsoever"* |
-| 相続人・承継人に及ぶ | **§2.8**（§3 / §4 / §6 / §8 が承継人・譲受人・相続人を拘束する）|
-| **付随する請求権および訴訟原因（既知・未知を問わない）** | **無い。§5.1 の不行使の約束は Covered Rights に限られる**（`against.md` #272）|
+| CC0 §2 の放棄で確かめる点 | 公開討議版 ACD-1.0 | 提出候補 ACD-1.4 |
+|---|---|---|
+| 地域と期間 | [§§3.1–3.3](ACD-1.0.txt#L173-L185) 各法域の法が許す限り手放す。§3.2 は surrender の全期間（延長・回復・復活を含む）と補償金等を明記 | [§§3.1–3.3](ACD-1.4.txt#L205-L217) §3.2 は同じ範囲を §3.3 の waiver にも明記 |
+| 現在・将来の媒体 | [§4.2](ACD-1.0.txt#L194-L200) 許諾が媒体を問わない | [§4.2](ACD-1.4.txt#L226-L232) 同じく許諾の範囲 |
+| 利用目的 | [§4.1](ACD-1.0.txt#L190-L192) あらゆる目的に許諾 | [§4.1](ACD-1.4.txt#L222-L224) 同じ。[§4.4](ACD-1.4.txt#L242-L246) により §3 の成否を待たない |
+| 相続人・承継人 | [§2.8](ACD-1.0.txt#L148-L151) は第 3・4・6・8 節を列挙 | [§2.8](ACD-1.4.txt#L190-L194) は献呈全体を指し、[§5.3](ACD-1.4.txt#L324-L329) は不行使の約束も法が許す限り及ぼす |
+| 付随する既知・未知の請求権と訴訟原因 | [§5.1](ACD-1.0.txt#L234-L236) の不行使は Covered Rights に限られ、一般の請求に対応する文がない | [§5.1 第 2 文](ACD-1.4.txt#L268-L278) は、献呈が許すか許すと称する利用を不当または法的根拠なしとする請求について、不行使を約束する。特許侵害、商標・名称、虚偽の表示、複製物の提供や利用許諾以外のサービスに対して合意した支払いを除く |
 
-**⚠ 5 要素のうち 4 つは、§3 の外に在るが在る。** **「§3 が短い」は「文書が言っていない」ではない。**
-**残る 1 つは実際に無い** —— しかも **§1.5 は Covered Rights から特許を除いている**ので、
-**そこから外れる請求権（不当利得・不正競争など）には §5.1 が届かない。**
+CC0 §2 は本人の Copyright and Related Rights とそれに付随する請求を放棄の対象にする。ACD-1.4 §5.1 第 2 文は請求の不行使を約束する。この違いは権利者を替えるとどう見えるか。
 
-### この節が establish しないこと
+**ソフトに同梱した写真をそのまま再配布する場合。** 写真の作者がその写真に CC0 または ACD-1.4 を適用し、自分を写した写真の著作権と肖像に関する権利を持つとする。再配布に虚偽の表示はない。
+[CC0 §§1(iii)・2–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) は写った人の肖像に関する publicity・privacy の権利も定義に含め、本人が持つ分を法が許す限り放棄する。放棄が無効等と判断された範囲には許諾を置き、その許諾も一部無効等と判断された場合には目的に反する残余の権利行使や請求をしないと述べる。
+ACD-1.4 は [§1.5](ACD-1.4.txt#L91-L100) でこれらを Covered Rights から外す。[§5.2(d)](ACD-1.4.txt#L298-L304) がこの再配布について作者自身の権利の行使を抑えても、[§11.4](ACD-1.4.txt#L519-L530) はその権利の許諾を与えない。
 
-**McCoy 氏の試験は 2017 年の 1 通であり、委員会の公式基準ではない。**
-**そして「4 つ被覆」は我々の読みであって、審査者の読みではない** ——
-**審査者は §3 だけを読んで「quite brief」と判定しうる**（危険は構造ではなく読まれ方に在る、
-という `ACD-OSI-BOTTLENECKS-EXTERNAL.md` の B15 節と同じ形）。
+**写っているのが第三者なら。** 作者が写真の著作権だけを持つ場合、どちらを選んでも第三者の肖像に必要な同意は得られない（CC0 §4(c)、ACD-1.4 §11.4）。逆に本人の写真でも、推薦を偽れば §5.2(d) の例外に当たる（[§11.3](ACD-1.4.txt#L511-L516)）。
+
+**この節が establish しないこと。** Smith 氏の 2017-04-14 の通は 1 通の問いで、委員会の公式基準ではない。対応する文が在るというのは我々の読みで、審査者は §3 だけを読んで *"quite brief"* と判定しうる（危険は構造でなく読まれ方に在る・`ACD-OSI-BOTTLENECKS-EXTERNAL.md` の B15 節）。（2026-12-30 の書き換えで落ちた 2 文を戻した・Claude（採掘））
+
+[不利な事実 #272](ACD-1.0.against-2.md#L67) と[提出資料 §4c](ACD-1.0.submission-reference.md#L787) の「5 項目」は、対応する文があるかを示す。権利の範囲や法的効果の一致、各法域での有効性、OSI 承認済みライセンスで埋まらない差までは示さない。
 
 ## 1.130 審査者が何を言うかは厚く読んだが、通った提出者が*どう振る舞ったか*は一度も測っていなかった（2026-09-28）
 
@@ -289,7 +291,7 @@ CC0 §2 が明文で挙げる 5 要素を ACD の全文へ当てると:
 
 **きっかけ（2026-11-04）**: 別の AI の見解をオーナーが渡した（オーナーの指示ではない）。その見解が置いた成功条件は「既存ライセンスでは達成できない ACD 固有の法的効果を、
 少なくとも 1 件、比較対象の原典と具体的な条文で裏付けること。立証できなければ未達と記録する」。
-**分担**: 25 = 条文の対置と分割の証明（この節）/ bb = 敵対仮説 6 本の反証と B15（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B10「2026-11-04 原典による立証」）/
+**分担**: 25 = 条文の対置と分割の証明（この節）/ bb = 敵対仮説 6 本の検討と B15（`ACD-OSI-BOTTLENECKS-EXTERNAL.md` B10「2026-11-04 原典による立証」）/
 5a = SPDX 原文の取得の再現と逐語照合（census を最新の SPDX で生成し直し、141 本の判定は 1 件も変わらない）。
 
 **原典**: SPDX `license-list-data`（licenseListVersion `8791eda`・releaseDate 2026-10-28・OSI 承認かつ非 deprecated 141 本・取得失敗 0・
@@ -298,7 +300,7 @@ CC0 §2 が明文で挙げる 5 要素を ACD の全文へ当てると:
 ### 主張（1 文）
 
 **ACD は、Work の計算的利用（学習）と、そこから生じたモデル・出力を作り・使い・売り・輸入する行為について、Dedicator の特許請求項を（ACD-1.4 では、侵害する特徴が Work の内容から生じるものに限って）、
-条件なしに、どの理由でも終了しない形で許諾する。承認済み 141 本のどれも、この 3 つ（範囲・無条件・終了なし）を同時に与えない。**
+条件なしに、Dedicator がこの献呈の下で終了できない形で許諾する。比較した承認済み 141 本に、この 3 つ（範囲・無条件・終了不能）を同時に明記したものはない。**
 
 **⚠ 2026-11-04 後半に訂正した（25 の指摘と bb の再検査）**: この節の初版は主張を「その利用が実際に侵害する請求項」と書き、下の場面を 1.0 の文で組んでいた。1.1 以降の §8.4 には因果の限定があり、**請求項の範囲で CERN-OHL-P に差を付ける根拠にならない**。主張の強さの分類は下の「独立の再検証」にある。
 
@@ -318,7 +320,7 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 
 | 組 | 本数 | 欠くもの | 原文の根拠 |
 |---|---|---|---|
-| P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。黙示の許諾が及ぶとしてもそのソフトウェアの使用についてで、そこから生じたモデルの販売へ及ぶ根拠は条文に無い |
+| P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。明文の有無から黙示の許諾を使用だけに限ることはできない。同じモデルを売る者でも、特許権者の働きかけを受けた者と公開物だけを得た者では同意を推認する材料が異なる（[B10 の H1-e](ACD-OSI-BOTTLENECKS-B10.md)・2026-12-30）|
 | P1 範囲が作品・寄与に閉じる（S1）| 58 | **範囲** | 代表: Apache-2.0 *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。モデルの性質や学習の手法についての請求項で、寄与が実施しないものは外れる |
 | P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）**（EUPL の範囲は、モデルが派生著作物でない場合に限って欠ける・2026-12-29）| 下表 |
 | P3 作品を超える対象を名指す（S3）| 4 | **範囲 + 条件（+ 終了）** | 下表 |
@@ -367,9 +369,16 @@ python3 .github/scripts/measure_patent_reach.py --express  # 明示の 65 本す
 
 2026-11-04 の実行結果: S2 / S3 は 7 本、7 本すべてに条件の文、UPL-1.0 以外の 6 本に終了の文があり、**「作品を超える特許許諾 ∧ 条件が見つからない」は 0 本**（5a・`measure_patent_reach.py`）。**道具は S1 / S2 / S3 の分類そのものは検証しない**（上の「確立しないこと 2」と同じ限界）。
 
+**終了の文がある 6 本という数から、配布者が違反すると受領者も許諾を失うとは言えない。** 上の (2) で、誰の許諾がいつ終わるかを [EUPL-1.2 第 5・12 条](https://opensource.org/license/EUPL-1.2) で確かめる。モデルの扱いに左右されないよう、ここでは D の著作権表示がある未改変のソースだけを渡す。D はその実行に必要な特許を持つ。各文書を別々に適用し、R と S がそのコードを実行する行為はそれぞれの特許許諾に入ると仮定する。
+
+- **R が違反する前に受け取った S**　R は必要な表示と許諾文を添え、EUPL の条件をすべて満たして S に配った。S も同じ許諾の下で受け取った。その後、R が別の人に著作権表示を落として配ると、EUPL 第 12 条の第 1 段落で R の許諾は終わる。だが、条件を守り続ける S の許諾は第 2 段落によりその終了の影響を受けない。**R が後に違反しても S の許諾を残すだけなら EUPL で足りる。** R から表示のない複製を初めて受け取った人の扱いは、この例からは決まらない。
+- **S 自身が著作権表示を落として再配布する場合**　今度は S 自身が第 5 条に違反し、第 12 条で S の許諾が終わる。ACD-1.4 では、R も S も献呈者の立場でなく受け取った作品を配る限り、[§§10.1–10.2](ACD-1.4.txt#L471-L478) は表示の維持を求めず、[§8.2](ACD-1.4.txt#L397-L404) と [§10.4](ACD-1.4.txt#L487-L490) の下でこの省略により許諾を失わない。
+
+ただし、**終了しないことと、S が最初から特許許諾を得たことは別**である。[§4.6](ACD-1.4.txt#L257-L262) は許しを行使する後の受領者も自ら You に当たるとするが、[§8.1](ACD-1.4.txt#L388-L395) を D から直接受け取った人に限ると読むなら、S について冒頭の仮定が崩れる。[E89 と OSD 7 の反対の読み](ACD-1.0.submission-osd.md#L349-L363) は、終了条項の比較では解消しない。
+
 ### 敵対仮説 —— 既存ライセンスでも実現できるか
 
-bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P / H1-c UPL / H1-d Apache・BSD-2-Clause-Patent / H1-e 黙示の許諾 / H1-f 承認済みライセンス + 別の特許の誓約 —— 表は EXTERNAL B10）。
+bb が 6 本を立てて原文で検討した（H1-a BlueOak / H1-b CERN-OHL-P / H1-c UPL / H1-d Apache・BSD-2-Clause-Patent / H1-e 黙示の許諾 / H1-f 承認済みライセンス + 別の特許の誓約 —— 表は [B10](ACD-OSI-BOTTLENECKS-B10.md)・H1-e の黙示の許諾は未反証）。
 **H1-f は承認済み本文だけの比較の外にあるが、代替案としては残る。** 別個の誓約でも受益者や承継の条項を定められるので、下流への効力を文書が別という理由だけでは否定できない。25 が 1 本足す:
 
 | 敵対仮説 | 反証 | 判定 |
@@ -390,8 +399,12 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 ### 独立の再検証（2026-11-04 後半・オーナーが渡した別の AI の見解を材料に、3 人が判断して行った）
 
-**① 母集団は再現できるが、141 本は OSI のリストそのものではなかった。** `--fetch` を取り直すと分類は同じ（141 本・明示 65・S1 58 / S2 3 / S3 4）で、census の差は取得時刻の 1 行だけだった（`--check` はこの 1 行で DRIFT を返す）。一方 **OSI の一次リスト（`/licenses` の 126 頁・`/api/licenses`・取得 2026-10-29）と突き合わせると、census に無いテキストが 8 本ある**: SPDX が OSI 承認と標示しない MIT-CMU / NIST-Software / eCos-2.0 / GPL-1.0、deprecated の wxWindows、SPDX ID の無い Jabber / MITRE CVW / Los Alamos BSD-3 Variant。**8 本とも当たった**（SPDX 原文 5 本・OSI の頁 3 本）: MIT-CMU / NIST-Software / eCos-2.0 / GPL-1.0 / wxWindows / Los Alamos は *patent* の語が無く、Jabber と CVW は作品に限る特許許諾に条件と終了を持つ。**結論は変わらない** —— 「141 本」は「SPDX の標示で 141 本 + OSI の頁だけに在る 8 本」と読む。逆に 141 本のうち 30 本（`-only` / `-or-later` の別名など）は OSI の頁に 1 対 1 で無い。**`/api/licenses` の `approved` は BlueOak-1.0.0 でも false で、承認の判定に使えない**（126 件中 true は 7 件）。
-**〔2026-12-24 に OSI の頁で照らし直した〕** `/licenses` の頁は 126 件のままで、その名簿を census の 141 の識別子に当てると、外れるのは同じ 8 本だけだった（ModelGo と OpenMDW は載っていない）。10-29 の記録は 8 本の*特許*だけを述べ、*条件の有無*を書いていなかったので、8 本の頁を開いて条件を確かめた —— MIT-CMU [*"provided that the above copyright notice appears in all copies"*](rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt#L25)、NIST-Software [*"provided that you keep intact this entire notice"*](rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt#L34)、Los Alamos は BSD-3 の 3 条件、GPL-1.0・eCos-2.0（GPL-2.0 以後 + 例外）・wxWindows（Library GPL 2 以後 + 例外）は copyleft、Jabber はソースの提供と通知、CVW は §1 の著作権表示の再現と、選ぶ GPL-2.0 か MPL-1.0 の条件。**だから「条件の無い承認済みは 0BSD・MIT-0・Unlicense の 3 本」は、OSI の頁に在る全部を足しても動かない。** 頁は要約を返す道具（WebFetch）で読んだもので、byte の写しではない（`rounds/` に置いていない）。CVW の *patent* の語は、選べる GPL-2.0 と MPL-1.0 の本文の側に在る。外向きの文（`REVIEWERS.md`・`submission.md` §B.0・`comparison.md` §1）は 141 だけを「承認済みの全部」と書いていたので、この日に 8 本を足した。〔同日の補い（ドシエ・議題 162）: MIT-CMU・NIST-Software・GPL-1.0 の 3 本は、SPDX の本文を byte のまま置いた（`rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt`・上の 2 つの引用の link をそこへ向けた・3 本とも *patent* の語は 0 回）。OSI の一覧の頁の 126 件の名と識別子、SPDX に本文が無い 5 本（eCos-2.0・wxWindows・Jabber・MITRE CVW・Los Alamos）の頁の片は `rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt` に置いた —— web-fetch の道具がモデルを通して返した字で、byte の写しではなく、126 も道具の数えである。一覧を SPDX の `licenses.json`（commit 8ef412df51e7・byte）とスクリプトで突き合わせた: 頁に在って 141 に無いのは同じ 8 本。**逆の向きも在る** —— 141 のうち 23 の識別子が頁の一覧に無い（AFL-1.1〜2.1・APSL-1.0〜1.2・OSL-2.0・-or-later の 6 つ ほか）。SPDX が印を付ける単位（古い版・-or-later・RFN の有無を 1 つずつ）と、OSI の頁が 1 行にする単位が違うためで、どちらかの一覧が承認を落としているという意味ではない（採掘の指摘）。「SPDX の印 ≠ OSI の頁」は両方向で、上の数えが成り立つ母数は 141 と 8 本を合わせた 149 本である。条件の無い 3 本（0BSD・MIT-0・Unlicense）は、141 にも頁の一覧にも在る。字のまま比べると 9 本に見える（頁は `NOKIA`・SPDX は `Nokia`）ので、大小文字を無視して比べた。Jabber の本文は *patent* を 12 回持ち、許諾は *"No patent license is granted separate from the Licensed Product"* の限りつきで作品に届く。Los Alamos・eCos-2.0・wxWindows の頁は分類の印 *Non-Reusable* を持つ（道具の読み）。CVW の頁は後半を逐語で読めていない。〕
+**① 母集団は再現できるが、141 本は OSI のリストそのものではなかった。** `--fetch` を取り直すと分類は同じ（141 本・明示 65・S1 58 / S2 3 / S3 4）で、census の差は取得時刻の 1 行だけだった（`--check` はこの 1 行で DRIFT を返す）。一方 **OSI の一次リスト（`/licenses` の 126 頁・`/api/licenses`・取得 2026-10-29）と突き合わせると、census に無いテキストが 8 本ある**: SPDX が OSI 承認と標示しない MIT-CMU / NIST-Software / eCos-2.0 / GPL-1.0、deprecated の wxWindows、SPDX ID の無い Jabber / MITRE CVW / Los Alamos BSD-3 Variant。**8 本とも当たった**（SPDX 原文 5 本・OSI の頁 3 本）: MIT-CMU / NIST-Software / eCos-2.0 / GPL-1.0 / wxWindows / Los Alamos は *patent* の語が無く、Jabber と CVW は作品に限る特許許諾に条件と終了を持つと整理した（Jabber の範囲は下の補正を参照）。**結論は変わらない** —— 「141 本」は「SPDX の標示で 141 本 + OSI の頁だけに在る 8 本」と読む。逆に 141 本のうち 30 本（`-only` / `-or-later` の別名など）は OSI の頁に 1 対 1 で無い。**`/api/licenses` の `approved` は BlueOak-1.0.0 でも false で、承認の判定に使えない**（126 件中 true は 7 件）。
+**〔2026-12-24 に OSI の頁で照らし直した〕** `/licenses` の頁は 126 件のままで、その名簿を census の 141 の識別子に当てると、外れるのは同じ 8 本だけだった（ModelGo と OpenMDW は載っていない）。10-29 の記録は 8 本の*特許*だけを述べ、*条件の有無*を書いていなかったので、8 本の頁を開いて条件を確かめた —— MIT-CMU [*"provided that the above copyright notice appears in all copies"*](rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt#L25)、NIST-Software [*"provided that you keep intact this entire notice"*](rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt#L34)、Los Alamos は BSD-3 の 3 条件、GPL-1.0・eCos-2.0（GPL-2.0 以後 + 例外）・wxWindows（Library GPL 2 以後 + 例外）は copyleft、Jabber はソースの提供と通知、CVW は §1 の著作権表示の再現と、選ぶ GPL-2.0 か MPL-1.0 の条件。**だから「条件の無い承認済みは 0BSD・MIT-0・Unlicense の 3 本」は、OSI の頁に在る全部を足しても動かない。** 頁は要約を返す道具（WebFetch）で読んだもので、byte の写しではない（`rounds/` に置いていない）。CVW の *patent* の語は、選べる GPL-2.0 と MPL-1.0 の本文の側に在る。外向きの文（`REVIEWERS.md`・`submission.md` §B.0・`comparison.md` §1）は 141 だけを「承認済みの全部」と書いていたので、この日に 8 本を足した。〔同日の補い（ドシエ・議題 162）: MIT-CMU・NIST-Software・GPL-1.0 の 3 本は、SPDX の本文を byte のまま置いた（`rounds/2026-12-24-osi-page-only-licences-mit-cmu-nist-software-gpl-1-0-full-text-spdx-snapshot.txt`・上の 2 つの引用の link をそこへ向けた・3 本とも *patent* の語は 0 回）。OSI の一覧の頁の 126 件の名と識別子、SPDX に本文が無い 5 本（eCos-2.0・wxWindows・Jabber・MITRE CVW・Los Alamos）の頁の片は `rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt` に置いた —— web-fetch の道具がモデルを通して返した字で、byte の写しではなく、126 も道具の数えである。一覧を SPDX の `licenses.json`（commit 8ef412df51e7・byte）とスクリプトで突き合わせた: 頁に在って 141 に無いのは同じ 8 本。**逆の向きも在る** —— 141 のうち 23 の識別子が頁の一覧に無い（AFL-1.1〜2.1・APSL-1.0〜1.2・OSL-2.0・-or-later の 6 つ ほか）。SPDX が印を付ける単位（古い版・-or-later・RFN の有無を 1 つずつ）と、OSI の頁が 1 行にする単位が違うためで、どちらかの一覧が承認を落としているという意味ではない（採掘の指摘）。「SPDX の印 ≠ OSI の頁」は両方向で、上の数えが成り立つ母数は 141 と 8 本を合わせた 149 本である。条件の無い 3 本（0BSD・MIT-0・Unlicense）は、141 にも頁の一覧にも在る。字のまま比べると 9 本に見える（頁は `NOKIA`・SPDX は `Nokia`）ので、大小文字を無視して比べた。Jabber の本文は *patent* を 12 回持ち、許諾は *"No patent license is granted separate from the Licensed Product"* の限りつきで作品に届くと読んだ（下で補正）。Los Alamos・eCos-2.0・wxWindows の頁は分類の印 *Non-Reusable* を持つ（道具の読み）。CVW の頁は後半を逐語で読めていない。〕
+
+**〔2026-12-29 補正・Jabber の許諾の上限と対象〕** [OSI 掲載の Jabber 1.0](https://opensource.org/license/jabberpl)（Voluntarily retired）の License Terms を読む。[保存した抜粋](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt#L156-L164)には第 3 条が Licensed Product から独立した特許許諾を除くとある。ここから原製品全体の許諾は導けない。第 1 条冒頭の許諾者は Licensor だが、同条 (b) は特許の保有・支配者として第 2 条と同じく Contributor を挙げ、行為の対象に Modifications 又はその一部を挙げる。どの請求項が必要かを絞る箇所には、その派生物も出る。抜粋では対象まで読めないので、上の頁の両条で確かめる。
+- **反例。** 改変の寄与が一つもない原製品を受け取り、そのまま使う行為が、許諾がなければ Licensor だけが持つ特許を侵害すると仮定する。第 2 条の Contributor となる改変者を指せない。第 1 条の見出しから Licensor 自身の特許も広く読む余地を残しても、第 3 条だけではこの受領者の許諾の有無は決まらない。ACD-1.4 では同じ Licensor が Dedicator として原製品に適用し、その中身が侵害の原因なら、その Dedicator の当該特許の下での使用は [§8.1](ACD-1.4.txt#L388-L395) で検討できる（[§8.5](ACD-1.4.txt#L427-L433) の限界内）。
+- **比較に必要な範囲。** 仮に Jabber の許諾を広く読んでも、第 4 条 (a) は改変を配布する人に、その各コピーにライセンスを添えるよう求める。使用だけの受領者にはこの添付義務は生じない。それでも配布条件があるため、Jabber は無条件の組合せに該当しない。原製品を使う例であり、[§8.4](ACD-1.4.txt#L411-L425) のモデルへの到達をこれで証明するものではない。
 
 **② 法的効果 —— 末文に 2 つの読みがある（2026-11-04 に bb が見つけ、25 が条文側で検討中）。** *"it does not license a claim that would be infringed by a model … produced without any use of the Work"* は、請求項単位に読むと、モデルの構造や性質を読む請求項の大半を外す（Work を使わないモデルでも侵害されるから）。場面単位に読むと、同じ請求項でも Work から作った M には許諾される。**前者なら「モデルの販売に届く」は学習の方法の請求項と product-by-process に縮む。** §15.1 は後者へ解決するが、gap の柱を解釈規則に預けている。
 **1.4 草案は限定を侵害する特徴の単位へ書き直した**（`ACD-1.4-CLARITY-TRIAL.md` §9.5〜§9.7・`ACD-1.1-SELF-AUDIT.md` §3t）。§6.1 の超過も同時に閉じた。**1.1〜1.3 の読みの割れは凍結のまま残る。** **2026-11-24 追記（確定した ACD-1.4 に当てた・cd）**: 確定した 1.4 の §8.4 は *"Section 8.4 reaches a claim only where the feature that infringes it results, in whole or in part, from the content of the Work; a feature that the Work teaches or embodies is taken so to result."* で、割れの元だった末文（*"… produced without any use of the Work"*）は無い。限定は請求項でも場面でもなく、その M の中の侵害する特徴の単位で問うので、② の 2 つの読みの分岐は 1.4 の文には無い（我々の読み）。下の「前半と後半の割れ」の請求項 K も、技法 X を Work が教えたなら *"taken so to result"* で内側に入り、X を別の経路で持つモデルが在りうることは問われない。**逆側**: (i) *"results, in whole or in part, from"* の因果をどこまで遡るか（埋め込みを入力にした 2 段目のモデル）は 1.4 でも答えていない（想定問答の 6 件目）。(ii) *"teaches or embodies"* は広く読まれうるので、範囲の分岐が消えた代わりに、範囲が広すぎるという #16 の費用は増えうる。 (iii) *"a question of causation"* は、法域によっては「それが無ければ生じなかったか」（but-for）の試験を呼び込む。Work と他のデータの両方から十分に生じた特徴（重複原因）で、Work が教えも具えもしない特徴については、「Work が無くても生じた」という反事実の問いが場面ごとに戻る余地がある。*"in part"* とみなし規定がその範囲を狭め、残るのはその組み合わせだけで、程度は Low（5e の反例・2026-11-24。法律家への問い 2 (h2)）。
@@ -452,7 +465,7 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 | §6.2 / §6.3 留保をしない | EU（DSM 指令 4 条 3 項）・Dedicator 自身の留保・例外に依る学習 | 沈黙 | 沈黙 | 沈黙 | **限定つきの差**。受領者が例外に依る場面か許諾が無効とされた場面でだけ効く（EXTERNAL の G3）|
 | §6.4 モデル・出力を縛らない | 全法域・Dedicator・モデルの頒布 | notice の条件 *"in all copies or substantial portions"* がモデルに及ぶかは未解決 | 条件が無いので差なし | 条件が無いので差なし | **MIT に対してだけ差**（解釈依存）|
 | §7 データベース権 | EU（指令 96/9）・Dedicator・抽出と再利用 | 許可は著作権に限らないが名指さない | 同じ | §1 が *"database rights (such as those arising under Directive 96/9/EC"* と *"rights protecting the extraction, dissemination, use and reuse of data in a Work"* を名指す | **効果の差は立証できない。独自性の根拠から除外**（承認済みに対して残るのは名指しだけ・EXTERNAL の G2）|
-| §8.4 + §8.2 特許 | 全法域・Dedicator の特許・学習とモデルの製造販売 | 特許の語が無い（黙示の許諾は判例に依存し、モデルの販売へ及ぶ根拠は条文に無い）| 同じ | §4(a) *"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected"* が**明示に除く** | **差あり**（§1.133。CC0 に対しては正反対の条文で最も明確）|
+| §8.4 + §8.2 特許 | 全法域・Dedicator の特許・学習とモデルの製造販売 | 特許の語が無い（別のモデルの販売に黙示の特許許諾が及ぶかは未判定・§1.133 P0）| 同じ | §4(a) *"No trademark or patent rights held by Affirmer are waived, abandoned, surrendered, licensed or otherwise affected"* が**明示に除く** | **明文に差あり**（§1.133。CC0 に対しては正反対の条文で最も明確）|
 | §9 機械生成物 | 全法域・Dedicator・権利の存否が不明な部分 | 権利が在れば許可し、無ければ不要 | 同じ | 同じ | **差なし。独自性の根拠から除外**（§9.2 自身が *"adds nothing"* と述べる）|
 | §12 人格権 | 日本（著作権法 59 条）ほか・著作者・人格権の行使 | 沈黙 | 沈黙 | §1 が *"moral rights retained by the original author(s)"* を名指す | **MIT / 0BSD に対して差**（不行使の約束の有効性は解釈依存・承認済みでは EUPL に先例）|
 
@@ -510,8 +523,10 @@ bb が 6 本を立てて原文で反証した（H1-a BlueOak / H1-b CERN-OHL-P /
 **分かったこと**:
 
 1. **類型 A の学習行為を特許許諾が覆うことだけでは ACD の優位を示せず、請求項の範囲は BlueOak の方が広い場面がある。** BlueOak の許諾は *"any patent claims they can license or become able to license"* で因果の限定が無い。R が複製を配らず学習するだけなら Notices の通知条件は発動しないが、Acceptance の合意要件は別に読む（§1.133 の ②′）。1.4 草案の ACD は P1 に及ばない。**§1.133 の組み合わせは「作品を超える対象」で立つので結論は変わらないが、学習の実行そのものを差として言ってはならない。**
-2. **効果の差が立つのは類型 C と D である。** モデルの販売と出力の利用について、ACD と CERN-OHL-P は許諾が届く読みを持ち、CERN-OHL-P は §4 の条件と §6.2 の終了を持つ。モデルを Larger Works として指定する UPL の構成も、後掲 §1.136 の R6 のとおり排除できないが、通知条件は残る（2026-11-30 訂正）。
-3. **買い手の位置**: ACD の買い手は §1.6 の You として §8.4 の *use* の許諾を直接受ける。R からの再許諾を要しない。CERN-OHL-P も §2.2 で Licensor から直接許諾されるが、同じ条件が付く。
+2. **効果の差が立つのは類型 C と D である。** モデルの販売と出力の利用について、ACD と CERN-OHL-P は許諾が届く読みを持つ。CERN-OHL-P の 6.2 の終了規定はどちらにもあるが、4 の通知の条件は Product を作る・渡す行為に結び付く。モデルを Larger Works として指定する UPL の構成も、後掲 §1.136 の R6 のとおり排除できないが、通知条件は残る（2026-11-30 訂正）。
+3. **類型 C の買い手と売り手を分ける**（2026-12-29）。モデルが Product に当たり、同じ特許請求項についてモデルの利用が両方の許諾に入ると仮定する。買い手は ACD-1.4 §1.6・§8.4 でも CERN-OHL-P-2.0 の 1.7・2.2・6.1 でも直接許諾を受ける。売り手 R が該当する通知を閲覧できるようにした後、買い手が稼働中のモデルを使うだけなら（[Make の定義](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L55-L57) に照らし、読み込み・設定も除く）、[CERN の 4](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L123-L127) から買い手に通知を渡す作業は生じない。出力を使うだけの類型 D も同様。
+   - **それでも残る差**。買い手は献呈者でも ACD-1.4 §2.8 の承継人等でもないとする。[CERN の 2.1〜2.3](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L76-L87) では権利行使が撤回できない同意になり、同じライセンスが他の利用者に与えた権利を契約などで制限しようとすることも禁じる。ACD-1.4 は同意を要さず（§2.3）、この買い手に同じ禁止を課さない（§6.4・§10.1。§5.2(b) は献呈者の約束）。
+   - **逆側**。買い手が別の利用者にその人が持つ同じモデルの利用を禁じようとする例では、その試みを止める約束が ACD には一つ少ない。ただし [CERN の 7.4](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L214-L216) も、その別の利用者に第三者受益者としての執行権を与えない。契約が有効か、どちらの特許許諾が広いかは別の問い（[英語の対照](ACD-1.0.submission-reference.md) §2）。
 4. **別個の誓約は 4 類型すべてで同じ効果を出せる**（0BSD + 無条件の特許の不行使の誓約・§1.133 の ⑥・`against.md` #276 (e)）。差は審査済みの 1 本の本文かどうかで、効果の差ではない。
 
 **分類**: この節は**説明の改善**である。主張を類型 C / D へ絞り、法的効果は変えていない。同じ検証で出た本文の分岐（§5.1 の第 2 肢・§8.4 の方法の請求項・§8.6 の *described*）は**効果の改善**の候補で、`ACD-1.4-SECOND-CLARITY-TRIAL.md` §13 に置く。

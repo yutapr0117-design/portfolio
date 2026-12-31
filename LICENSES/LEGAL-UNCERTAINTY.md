@@ -1,7 +1,7 @@
 ---
 file: LICENSES/LEGAL-UNCERTAINTY.md
 audience: 次のセッションの実装者（一次読者）/ 監査人 / 法律家
-last-updated: 2026-11-30
+last-updated: 2026-12-30
 canonical-ref: .github/scripts/measure_legal_uncertainty.py（数える道具）/ LICENSES/QUESTIONS-FOR-COUNSEL.md / LICENSES/ACD-1.0.jurisdictions.md
 ---
 
@@ -45,3 +45,36 @@ R = THIRD の第 18 節 の記録の行（① どこでも真 / ② 語を変え
 15 1 0 2 0 0 0 0 0 0
 16 1 0 0 0 0 0 0 0 0
 -->
+
+## Measurement identity gate (2026-12-30)
+
+The 2026-11-16 BASELINE-DATA block stores counts and, after the later pin change, item keys, but it does not store the source commit or blob identities. It is therefore a historical measurement, not evidence that the current submission text has the same uncertainty. The purpose statement names ACD-1.4-DRAFT, while the submission packet identifies ACD-1.4 as the target and FROZEN.md says that ACD-1.6 is currently applied. A delta must not cross that boundary silently.
+
+The current input identity recorded for a future re-measurement is:
+
+<!-- MEASUREMENT-CONTEXT
+status: CONTEXT-ONLY (not a replacement baseline)
+source-commit: 16b9971caf906ba5f0b03176ef7ec6d70f1f1d41
+target-version: ACD-1.4
+target-path: LICENSES/ACD-1.4.txt
+target-blob: 1b7d6e8d94283ff2002d86813c6dea6029724213
+target-pointer: LICENSES/ACD-1.4-DRAFT.txt
+target-pointer-blob: ba4e6cbd3c778e8db1ed4d0abb135779c8bda6a0
+clarity-trial: LICENSES/ACD-1.4-THIRD-CLARITY-TRIAL.md
+clarity-trial-blob: d723d3bf6fa93c0aed6e33db4125dfad0c0f444a
+counsel-questions-blob: 6391bdd155cc9fad3003ad173d42d1cf3fb60267
+practitioner-questions-blob: f96705cddc5ea14a2a6213b5d88253967358c965
+errata-1-blob: b5680f6ee1ced7523734feab4eb86c70f49a1a4b
+errata-2-blob: 772a626f262ac7bd3f1077d0f9f6c4580a349c20
+jurisdictions-blobs: ACD-1.0.jurisdictions.md=a45b23ce15c52cfc513fc1dbc3a2d66fa7c32527; ACD-1.0.jurisdictions-2.md=aaf8ca9693b8e4d6e146cd0bfa2afbfab8901bd0; ACD-1.0.jurisdictions-3.md=3a1855b870898db639d6a45e32d37a3007c04289; ACD-1.0.jurisdictions-sources.md=986c33af052b46b052b062bfc4a608196c44337f; ACD-1.0.jurisdictions-sources-2.md=c121f8fba50d272339ec098dfcaacafb53bae083
+measured-at: 2026-12-30
+-->
+
+Replay requirements:
+
+1. Before comparing counts, verify the target version, source commit, and every input identity. If any differs, label the result a new measurement and do not call it a change from the 2026-11-16 baseline.
+2. A lower Q/P/J/E count is not a legal conclusion. Report the changed keys, the source text or authority that narrowed each question, and the unresolved remainder together.
+3. A baseline created without these identities remains historical; this block does not retroactively certify it. Re-pin only after a human decision records the exact target and inputs.
+4. The repository-applied ACD-1.6 and the ACD-1.4 submission target are separate contexts. A result from one cannot be presented as a result for the other.
+
+This gate makes a numerical improvement falsifiable without claiming that the number itself proves legal certainty or OSI approval.

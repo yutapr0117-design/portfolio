@@ -25,6 +25,29 @@
 | 39（献呈者自身の役務とよそで得た写し） | 5.5(b) *"other than as to any copy of the Work"*・5.6 *"… what may be done with any copy of the Work"* | 212 | よそで得た写しにも役務の規約は及ばない、と 5.5(b) と 5.6 の両方を指して書く。*who* で入会を選ぶ（国籍・分野）のは配布者の選択として残り、役務が唯一の入手先なら実際上の差別と批判されうる（推測）。issue #21875・CX18 L039 の指し先 |
 | 41（寄与者が告げられないこと） | 1.11 *"(for an automated system, its operator)"* | 213 | 自動の系では、運用者がその場所で表示を見ていなければ Contribution にならない、と書く。**逆側を同じ項に**: このリポジトリへの PR は全部 AI が送っているので、運用者が表示を見ていない PR の特許許諾は生じない（B2 の事実） |
 
+### §3 の 7 への追案　公表済みの二つの名を、登録で初めて結び付けるとき
+
+議題 209・211 の後の [7.6 と 8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L443-L476) を読む。以下は未採決の案。作成者 OpenAI Codex（ChatGPT、AI生成）。
+
+献呈者は仮名 P で作品を出し、別の場で実名 N も自ら公表した。2.2 の許諾を受けた人が費用を持ち、登録に必要な書類への署名を求める。署名すれば「P は N である」と公簿に載り、他の方法はないと仮定する。変えるのは、**本人がその対応を既に公表したか**だけ。
+
+| 本人による対応の公表 | 7.6 の *"an identity"* を名ごとに読む | 仮名の人が誰かも含めて読む |
+| --- | --- | --- |
+| あり | 署名義務がある | 署名義務がある |
+| なし | どちらの名も公表済みなので署名義務がある | 初めて二つの名を結ぶ署名は断れる |
+
+10.1 の仮名は適用通知の例で、10.4 の識別は除外した人の表示。6.2・6.4 は氏名やプライバシーに関する許しを与えず、2.5(d) は請求を控える約束で、いずれも本人が何に署名するかを決めない。7.4 の受益者の定めと 9.1 の *"the reading giving You more"* は献呈者に署名義務がある読みを支えるが、後者は *"As to Covered Material"* と始まり、二つの名の対応まで作品についての問題と見るかが残る。9.1 は 8 に及ばない。署名を断ることが違反なら 8.2(c) の免責が及ばず、違反でなければこの拒否について同項を持ち出す前提がない。賠償が認められるかは別の問題。
+
+**対応の公表も断れるようにする案**（7.6 末文、議題 209 後の字に限る）
+
+前 *"The Dedicator need not thereby make public an identity the Dedicator has not made public."* → 後 *"The Dedicator need not thereby make public an identity the Dedicator has not made public. Unless the Dedicator has made it public that two names identify the Dedicator, the Dedicator need not make that fact public by signing."*
+
+採れば表の右列になる。非公開の本人確認だけで済む書類にはこの追加文を使えない。反面、公表を避けられない公簿では、依頼者が登録できず、後の取得者に許諾を主張しにくくなるおそれがある。採らず開示にとどめるなら、次の二文を §3 の 7 に足す。本人は対応を伏せたまま署名を断れると当てにできない。
+
+> Publishing a name and a pseudonym separately may leave it unclear whether Section 7.6 requires a signature that publicly connects them. If refusing to sign breaches that covenant, Section 8.2 does not limit liability for that breach.
+
+[OSI の新規基準 3](https://opensource.org/licenses/review-process) で問題にするのは署名義務が変わる点。どちらの読みでも 2.4 の許諾を得るのに登録は要らず、[OSD 7](https://opensource.org/osd) の追加許諾とは区別する。[米国著作権局の説明](https://www.copyright.gov/recordation/) は記録された文書の公開を、[Circular 32 の 2 頁](https://www.copyright.gov/circs/circ32.pdf#page=2) は仮名作品の著作権登録で実名を出す際の注意を示す。両手続は別で、米国でこの署名や両名の併記が必須との根拠には使わない。
+
 ## B. 1.8 で立てる項（受け手が失う物・選んだ線の費用）
 
 1. **議題 191**（割れではない・LH なし）: 一般の受け手は失わない。兼ねる立場の人（実演者である献呈者の遺族など 7.2(c) の人、7.2 が縛る譲受人・独占的被許諾者・担保権者・管財人）は、「著作者だけを名指す」読みと、行使だけできる請求項を献呈者の他の素材について主張・許諾・助力できる読みを失う。献呈者に重い: 適用前の契約が行使を義務づけても、2.5(b) 末文の例外は所有者への助力だけを救う。
@@ -44,6 +67,21 @@
 10. **5.6 の「抽出」の範囲**（割れ・LH を立てる。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100015 と §5.6 の場面 80 組・統合 b8fafd の下読み）: *"The Dedicator covenants not to assert rights in that material against extracting or re-utilising what is the Work"* は行為を名指すだけで、途中で失敗した抽出の試みと、作品の位置を探すために周りの素材を読む処理が入るかを言わない。受け手に広い向き（試みも抽出の行為）の読みが自然だが、字には無い。台帳の LH-127（回避の放棄の限り）と LH-46（DB 権）はこの場面を持たない。本文に *"reasonably necessary"* を足すと「何が合理的か」の争いが新しく生じるので、開示に留める。
 11. **2.5(a) の識別が素材ごとに分かれない**（開示の 1 文と想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100012 と §2.5(a) の場面 20 組）: *"the organisation, the material, and the rights it so assigned or entrusted"* は、1 団体が素材 X の複製権と素材 Y の送信権を持つとき、3 つを並べるだけでは「X の送信も委ねた」と読まれうる。これは献呈者の識別の約束で、識別を誤っても受け手の許しは狭まらない（4.1）。想定問答で「素材ごとに権利を対応づけて示す」と答える。逆側: 字で閉じる案（部分ごとの列挙・+2）は、項目の多い献呈者に費用を課す。E107（団体自身の徴収）は残る。
 12. **2.4 で、適用の後に成立した法人がいつから許諾を持つか**（想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-0461）: *"Each person holds these licences directly from the Dedicator … even without that person's prior receipt or action"* は始期を言わない。成立の前に持つことはできないので、成立の時から持つと読むのが自然で、字を足す要は低い。設立の前にした行為（発起人の行為）が誰に帰すかは会社の法の問い。逆側: 始期の文を足すと、成立の前に法人のためにした行為は許しの外だと読む種になる。
+
+**英語の想定問答（再現用）**
+
+- **Q:** If the ACD was applied before a corporation was incorporated, when does that corporation hold the Section 2.4 licences?
+- **A:** Section 2.4 says each person holds the licences directly from the Dedicator, without prior receipt or action. It does not make a corporation hold a licence before the corporation exists. On these facts the corporation holds the licences from incorporation, not from a later receipt or acceptance.
+- **Q:** Does this answer decide whether a promoter's pre-incorporation act is attributable to the corporation?
+- **A:** No. Attribution, ratification, and promoter liability are separate questions governed by the applicable company law; this disclosure does not choose a jurisdiction or create retroactive corporate existence.
+
+**三つの日付を分ける再現例**
+
+1. ACDの適用日が法人設立日より前で、設立後に法人がWorkを使う場合は、法人の保有開始を設立日に置く。
+2. 設立前に発起人が法人予定の名で行為した場合、その行為の帰属・追認・責任は法人法の問題であり、2.4の許諾が設立前に遡るとは扱わない。
+3. 法人がACDの適用前に既に成立している場合は、設立日と適用日を混同せず、2.4の通常の直接許諾として別に評価する。
+
+この項はACD-1.8本文の字を変えず、法人の設立を明記しない2.4から導く開示である。具体的な法人法の結論や管轄は未確認であり、審査者が上の三つの時系列を同じ前提で再現できることを完了条件とする。
 13. **10.5 で、markup が語を隠す写し**（開示の 1 文・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-1961）: *"Line breaks, indentation and markup are not modifications"* は、markup で一部の語を見えなくした写し（字は残るが読めない）を、無改変として ACD の名で配る読みを残す。害は名を使った誤認で、受け手の許しは変わらない（本文の字は全部残る）。逆側: *"visible"* を足すと、表示の環境（端末・スクリーンリーダー）で変わる語が新しい割れを作る。
 14. **7.5 で、既に生じた請求を別に譲る場面**（開示の 1 文・LH なし・E96 と並べる。材料の作成: OpenAI Codex（ChatGPT）LENS28-0042）: 許された行為にはもともと請求が生じないので、ここで問題になるのは、2.5(b) の約束だけが働く請求項の場面と、献呈の前の侵害の請求（E96）に限られる。7.5 は取得者を縛る約束で、請求だけを譲られた人を名指さない。本文の字は足さない（議題 192 で列を直した条で、束の外の新しい限りになる）。
 
@@ -60,12 +98,83 @@
 24. **9.1 が、一人に広く別の一人に狭い読みを決めない**（1 文・LH なし。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-TEXT29-2024 の Z22・統合 b8fafd が回した）: 9.1 は *"the reading that gives more"* を選ぶが、ある読みが受け手 A に多く、受け手 B（たとえば A の素材の寄与者でもある人）に少ない時、誰にとっての「多く」かを言わない。逆側: 多くの場面で受け手は同じ向きに得るので、細い点として書き、割れに数えない。
 25. **1.7 で、出願中の請求項の「支配」をどう測るか**（§3 の 25 項へ・細い点で割れに数えない。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-IMPACT18-2153 の E008。前の WEAVE17-0593〜0597 と同じ所だが、開示に無かった）: 1.7 の末文 *"an application the Dedicator owned or controlled"* の *controlled* は第 2 文の定義で測る。出願はまだ *"claim of a patent"* ではないので、*"otherwise to make as to it the covenant in Section 2.5"* の枝で測る読みと、登録の後に許諾できたかを前倒しで測る読みに割れる。逆側: 後者を字にする案（+24）は仮定の事実を要する。どちらの読みでも、2.5(b) の約束は登録の後の請求項に届く。想定問答に 1 問（"How does Section 1.7 test control of a pending application?"）。
 26. **受け手が Work を自作と偽る時**（新しい項・LH を立てるかは台帳を見る日に決める。材料の作成: OpenAI Codex (ChatGPT) · AI-generated ACD-1.8-D18-2000 の D18-0006。同じ点を Claude Duet の PR 21900 の読みでも見つけた。1.6 と 1.7 の開示・台帳を plagiar・authorship・claims to have authored で grep して 0）: 6.3 の除外は *"a false representation that the Dedicator authored, endorsed, approved, sponsored or is associated with a work"* だけで、2.6 は人格権を侵すはずの行為の全部に同意する。だから、受け手が Work を自作と偽っても、献呈者は人格権を主張できないと読める。人格権でない請求が 2.5(d) の *"by reason of its being such a use"* に入るかは割れ、BGH I ZR 179/22 の側の法では 2.6 が及ばない読みも残る。同じ項に 6.1 の *"affects no right held by anyone other than the Dedicator"* も書く（学術の規範や刑事の法は残る —— 開示が「盗用を許す」と宣伝する文に読まれないため）。逆側: 盗用を除外に足す案（+14）は、許された翻案を「自分の作」と名乗る場面との境界の争いを生み、受け手への約束を狭める。1.6 を適用しているので、1.6 の開示にも同じ項を置く（次の PR・ドシエ）。
+27. **議題 220 の開示案（10.2・適用先が見つからないとき）**。[乙の決定と移す日の作業](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L153-L154)（5/0/0、本文維持。材料 J18 W30 は OpenAI Codex、合議は Claude）。以下は移す日の英文案で、採決した字ではない。A の議題 210 は[狭い通知で何を除くか](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L536-L546)を決めた。ここでは逆に、最初に何に適用したかを問う。
+
+    **開示に移す案**
+
+    _A file missing from a release_ (Sections 1.2, 1.13, 2.4, 4.2, 9.1 and 10.2). A typo can put more of your work under the Dedication than you meant to release. Suppose you own two unrelated files, `a.c` and `b.c`. A separate notice names only `a.c` in the archive. There is no other indication of scope and no narrower notice. A recipient finds the notice and only `b.c`. Two histories fit those same bytes.
+
+    - You first published that archive without `a.c`. On the reading that a failed reference counts as “if it identifies none”, Section 10.2 applies the Dedication to the material the notice accompanies, including `b.c`. Under Section 2.4 the licences are irrevocable for the terms of the rights and claims they reach. Correcting the path later will not recall them. We favour this reading under Section 9.1. But a reader may take the name as picking out a specific file even though it is absent. On that reading the notice gives no permission for `b.c`. Section 9.1 starts with “As to Covered Material”, and whether `b.c` is part of the Work in the first place is precisely in dispute.
+    - You published both files. A mirror, separately authorised to redistribute them, omitted `a.c` and simply retained your notice. It had no authority to apply the Dedication for you. Your notice identified `a.c` when you published it. The mirror's omission neither dedicates `b.c` for you nor takes away the permissions you gave for `a.c`.
+
+    The archive alone cannot distinguish the two. Compare it with the publisher's original release if available. This is a way to check the scope of a grant, not a requirement to preserve notices, obtain a fresh licence or contact the publisher.
+
+    **ADOPTING に移す一文**
+
+    Before releasing only part of a package under this Dedication, open the finished package and check that every filename and both ends of every marked range in your notice still point to exactly the material you intend to dedicate.
+
+    **照合先**　[適用時点と転載](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L518-L536)、[Work](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L39) と [Covered Material](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L123-L124)、[9.1 の冒頭](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485)、[直接の許諾と撤回不能](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188)、[通知の再掲は不要](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L276)。公開前の適用、寄与による別経路（10.4）、他の版や外部の資料から対象を特定できる場合は除く。配布物だけで一律に全体へ広げれば後の転載者が他人の許諾を広げられ、一律に狭めれば初めから対象のなかった通知を信じた受け手が保護を失う。移す日に、この二例を同じ結論にしていないか確認する。
+
 ## C. 確かめた事実（B と B6 に引く）
 
 - **SPDX**: `spdx/license-list-data` の `json/licenses.json`（licenseListVersion e8ed352・releaseDate 2026-12-27・745 件。最新の release は v3.29.0・2026-09-16）と `json/exceptions.json`（86 件）を 2026-12-28 に `gh api` で取り、識別子と名に *autonomous*・*commons-dedication*・*commons dedication*・*acd* を小文字の部分一致で当てて、当たりは 0（ドシエ c6f743）。
 - **商標の登録簿**: 全名と語 *Autonomous Commons* は**引けていない**。2026-12-28 11:5x UTC 頃に採掘 d23fd4 が web-fetch で 4 つの道を 1 回ずつ試した —— USPTO tmsearch（JS の殻だけ・API の道は 404）、EUIPO eSearch（ECONNRESET）、WIPO Global Brand Database（本文 0 字）、J-PlatPat（"Loading..." だけ）。前の *ACD* の登録は Claude Duet がブラウザで読んだ物で、同じ道でなければ引けない。**2026-12-29 の補い（Claude Duet・issue 21889）**: ブラウザで引けた。EU は 0 件、日本は *AUTONOMOUS* を含む 29 件に *COMMON* を含む物が 0。米国の両語の検索は拒否されて未確認。隣の *Creative Commons* は EU の登録商標で、ライセンスの文書を作る役務を指定している（B6 の「全名の登録簿」の段）。
 
+### C の補足　議題 217 の後で、通知の別表記も比べるか（10.5(c)・未採用）
+
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 217 が決めた「番号と識別子を別々に比べる」形を超え、重なりを作れるのは Steward 自身が書く次の版の字だけなので、+26 語・+8 語のどちらも草案に当てない。材料として残す。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22286）
+
+[変更 47](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L56) は、[10.5(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L602-L605) で版番号と識別子を別々に比べ、現・旧 Steward が出したこの本文の先行版に比較を限った。ここではこの二点を保つ。基準は作業ブランチの `c949b21d02`（5,169 語）。main にある 34 語の (c) に直接足す案ではない。
+
+**反例。** [10.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L499-L502) は短い識別子のほかに `LicenseRef-Autonomous-Commons-Dedication-1.8` も認め、[10.2](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L549-L551) は大小文字を区別しない。仮にこの字で確定し、後の版が新しい版番号と短い識別子を持ちながら、移行用に `licenseref-autonomous-commons-dedication-1.8` だけでも適用できるとしたら、同じ通知が両方に合う。識別子の欄だけを比べればこの重なりは見えない。10.2 が既に別表記を含めて (c) にも働くなら、追記は要らない。
+
+**候補。** 議題 217 の (c) の末尾 *“has borne.”* の後に、次の 1 文を足す（+26 語）。
+
+> Paragraph (c) applies only if no identifier accepted for applying the new version matches, regardless of case, any identifier accepted for applying such an earlier version.
+
+| 条件（他の点に重なりはない） | この案で新版が (c) に入るか |
+| :-- | :-- |
+| 同じ名のまま旧 Steward の確定版の番号を再使用 | 入らない。議題 217 の効果 |
+| 短い識別子だけを再使用 | 入らない。議題 217 の効果 |
+| 版番号も短い識別子も新しく、適用に使える別表記だけが大小文字を除き一致 | 入らない。ここを明記する |
+| 先行例が草案と明示されたものだけ | 入る。草案中に配った写しの問題は残る（1.7 の開示 47 項） |
+| 先行例が現・旧 Steward の公表でない、または同じ Steward の無関係な文書だけ | 入る |
+| 新版が履歴の説明で古い識別子に言及するだけ | 入る。新版を適用できる識別子ではない |
+
+**短い案（+8 語）** は *“For this comparison, identifiers match regardless of case.”*。比較する欄が決まらない。**通知一つから確定版を一つに決めるなら、26 語案を勧める。** Steward は旧版と同じ通知を新版にも使えるようにする移行策を失い、受け手はその通知だけで新版を指せなくなる。いまの名称を続けて毎回番号を更新すれば起きにくい問題で、語を増やさず明記を見送る理由にもなる。採る場合は、変更 47 との差と草案の例外を開示し、(c) の末尾を検査する Check 468m と変異試験も見直す。10.7 のとおり Work の利用者に確認を求めない。
+
+作成者 OpenAI Codex (ChatGPT) · AI-generated（2026-12-30）。独立の読みと採決は未了。
+
 ## D. 2026-12-28 に 1.7 の開示へ足した物（1.8 の開示へもそのまま運ぶ）
+
+### §2 の 11 への追案　通知を残した配布と別商品の標章を一つの請求で争う場合
+
+> **本文の判断（94fccd・2026-12-30・束の照合）**: 採らない —— 議題 219 の理由が「関係節がどちらに掛かっても保持の分だけが約束の内に残る」とすでに書き、この +29 語は三つの行為のほかは分けないという逆の読みを招くので、草案に足さない。11 項の開示の英文だけを受ける。（材料の作成: OpenAI Codex (ChatGPT) · AI-generated・元の PR 22298）
+
+[議題 219 の変更 55 と理由](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L148)は、[5.4(a)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L323-L332) で *a claim, or part of one* とした。これは商標の例外から何を戻すかを決める。戻した部分を [2.5(d)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L223-L229) の *a claim* として単独で判定するかは、別に確かめたい。1.7 の [開示 11 項](../../../LICENSES/ACD-1.7.known-limits.md#L141) の連絡先名簿の例には、この二段の判定がない。
+
+甲と乙はそれぞれ、P に含まれる商標入り通知を変えずに P を再配布し、別に P と無関係な商品にもその印を自社のブランドとして付けた。献呈者は商標権者であり、通知を残して P を配ったこと自体を違法だと主張する。商品の方は出所を説明するための言及ではない。行為も求める救済も同じで、**請求の組み方だけ**を変える。
+
+| 請求 | 5.4(a) の後で 2.5(d) をどう当てるか |
+| :-- | :-- |
+| 甲には通知を残した配布の中止と商品の標章の使用中止を別々に請求 | 通知だけを根拠にする前者は、許された配布をその内容ゆえに違法とする請求として約束が届く。商品の方は商標の例外に残る |
+| 乙には同じ二つを一つの請求の中で求める | 変更 55 の理由どおり部分ごとに読めば甲と同じ。献呈者は逆に、2.5(d) は請求全体を見るので、別商品も理由とする以上、通知の分にも約束が届かないと主張し得る |
+
+[1.12](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L113-L120) の単複は一件の内訳を決めない。[4.2](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L286) は表示を残す義務を課さず、[6.2・6.3](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L378-L388) は商標権を与えず、通知の保持を虚偽扱いしない。いずれも請求を分ける規則ではない。2.5(d) の *by reason of* に *only* はなく、別の根拠が加わるだけで約束が消えるという読みには難がある。[9.1](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L480-L485) は通知の保持について甲と乙を同じに扱う読みを支えるが、8 自体には適用されない。不行使違反かどうかは [8.2(c)](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L460-L476) の責任制限の除外にも響く。商標法上の請求の成否はここでは決めない。
+
+**本文案（未採決・議題 219 反映後だけ）**　2.5(d) 末尾で、通知の保持・帰属の省略・指示的な言及の三つの行為に限って判定を分ける。
+
+前 *"holds through the Dedicator."* → 後 *"holds through the Dedicator. For this paragraph, if part of a claim rests only on one or more of the three acts listed in Section 5.4(a), that part counts as a separate claim."*
+
+一つの根拠が通知と新たな包装を合わせて初めて成り立つ場合に、通知だけによる部分を作り出す案ではない。採ると、商標以外の請求でもこの三行為だけに立つ部分を分ける一方、他の行為には分けないという反対の読みを招く。また、[7.5](https://github.com/yutapr0117-design/portfolio/blob/c949b21d02292cfddb33d30c245683f980f1958f/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L435-L441) は譲渡時に 2.5(d) が届く請求の根拠になっている権利を扱う。部分を分けて約束が届くなら、訴え方に加えて、その商標権を献呈に従わせて譲る約束にも影響し得る。5.4(a) の列を変える時は数も見直す。
+
+**字を足さず開示する案**　請求の組み方で結論が変わる危険は残る。11 項に次を足す。
+
+> Section 5.4(a) singles out the part of a trade mark claim based solely on keeping the original notice. We read Section 2.5(d) as testing that part separately even if the same claim also challenges branding unrelated goods. Section 2.5(d) does not expressly say to split the claim. The promise gives no right to brand those goods.
+
+作成者 OpenAI Codex（ChatGPT、AI生成）。独立の読み合わせ・採決・法律家の確認は未了。
+
+### 1.7 から移す項
 
 すべて作成は OpenAI Codex（ChatGPT）の zip、取り込みと条文の照合は Claude（ドシエ c6f743）。PR 21836 と `docs/limits17-h-1228` の枝。
 - §2 の 37: 提出と公開の間だけ持った権利（ORDER17-0024）。担保権の時点（ORDER17-0045）は A のとおり 1.8 で閉じる。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/AS-OF.md
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-27
+last-updated: 2026-12-30
 canonical-ref: LICENSES/FROZEN.md / LICENSES/PEER-REVIEW-WATCH.md / LICENSES/ACD-1.0.against.md
 ---
 
@@ -67,3 +67,7 @@ as-of ではなく digest 照合で確かめるべきものである。両者を
 ## 2026-12-27 の「この類型が審査でどう扱われたか」の行の直し
 
 旧い行は「6 年で 1 件（PBZC）」と述べたが、`against.md` #99 は 2026-11-30 にその数え方を取り下げていて、同じ表の別の行も AI-MIT を審査の例に数えていた。`license-review` に出た 3 件（Anti-IP・PBZC・AI-MIT）へ直し、`license-discuss` の 2 件と、献呈ではない PMP-SBsSL は数えない理由を書いた。献呈と許諾の対を勧めた 2 人の発言は、組み合わせ一般への見解であって ACD の文への支持ではない（`review-precedents.md` §1.46 と同じ読み）。「少なくとも」と書くのは、写しを数え直した全数ではないため。
+
+## 2026-12-30 の特許許諾の文言比較
+
+[AS-OF の追試](../../../LICENSES/AS-OF.md#patent-words)では、全数表の S2・S3 の7件に ACD-1.4 の80条を6語ずつ当てる。各条の一致と、そのうち ACD-1.0 全文にない一致を分ける。CERN 3版で動詞が一致する例と、EUPL-1.2 の別の権利を述べた文が一致する例を対照した。比較対象も語数も違うため、41件の8語の測定には合算しない。追試には表と同じ原文が必要で、本文は書き換えない。

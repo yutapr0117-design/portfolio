@@ -889,3 +889,22 @@ Blue Oak Model License 1.0.0 の審査（`rounds/2023-11-to-2024-01-license-revi
 | *"It's a double-edged sword -- when you enumerate, then you risk failing to grant rights under some regime that has different enumerations."*（2025-05-14・権利の語について） | §8.1 は行為を列挙したうえで *"and otherwise practise or transfer"* で受ける（E64）。列挙の害を受け皿で抑える形である |
 
 **この節が establish しないこと。** どれも別のライセンスの審査での個人の発言で、OSI の決定ではない。
+
+
+## 付録 A　発言者の役割と権威の境界（2026-12-30）
+
+本書は「審査者がこの主題について何と言ったか」を記録するが、発言者の肩書だけで OSI の決定や規則を作ってはならない。役割は発言時点のものとして記録し、後日の就任・退任を過去の発言へ遡及させない。これは `review-venue.md` の source class（どの場の資料か）とは別の軸である。
+
+| speaker-capacity | そのラベルで確定できること | そのラベルだけでは確定できないこと |
+|---|---|---|
+| `BOARD-DECISION` / `COMMITTEE-RECORDED` | 議事録または決定記録が明記した役割・対象・日付・結論 | 記録にない動機、後続版への自動的な波及 |
+| `ROLE-AT-EVENT` | 発言日に資料で確認できる役割（例: 委員、理事、moderator） | その発言が組織の決定・公式見解だったこと |
+| `PERSONAL-CAPACITY` | 個人としての見解・提案 | OSI の規則、委員会勧告、理事会決定 |
+| `SUBMITTER-CLAIM` | 提出者が自分の提出・目的について述べた事実 | 第三者の採用、承認、OSI の評価 |
+| `ROLE-UNKNOWN` | 役割をこの時点の資料で確認できないこと | 肩書、権威、意思決定権の推測 |
+
+各引用に、発言者、発言日時点の役割、capacity、イベント日、取得時点、`rounds/` の不変保存ファイルまたは公式 URL、該当箇所を記録する。役割が資料間で食い違う場合は片方を捨てず両方を残し、未解決として扱う。役割不明の発言を「OSI が言った」へ昇格させず、個人発言を決定根拠として数えない。
+
+この付録は引用の再現性と権威の過大評価を抑えるための本リポジトリの記録規律であり、OSI の公式用語・審査結果・法的結論を新設しない。
+
+作成: OpenAI Codex (ChatGPT) · AI-generated
