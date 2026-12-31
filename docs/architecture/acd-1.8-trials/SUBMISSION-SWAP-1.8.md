@@ -31,6 +31,7 @@
   - 「Status of the licence itself」の段
   - §A の Canonical text の欄。行数・語数・SHA-256 は、欄に書いた `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.8.txt | shasum -a 256` を CI で実際に回した値にする（Check 472p。空の値 e3b0c442… は RED）
   - SPDX の Full name と識別子。議題 196 で名か識別子の形が変わった場合は、その形にする（Check 444）
+  - **§E.2 の取下げ判断**。1.4 の §4 が働かない場合の段は 1.4 の分析として残す。1.8 ではまず §9.2 の補正と部分分離を見る。*If all of §2.2 fails locally, its express permissions for computational use and extraction cannot also be counted as separate surviving grants. Test surrender or waiver under §2.1, patents under §2.3 and non-assertion under §2.5 on their own grounds.* 共通の原因で複数の条が効かない可能性も残す。約束だけで一般の著作権許諾を代替できるとはしない。
 - **`READY-TO-SUBMIT.md`**: 1.8 についての判断と、残る弱点。1.4 の判断は歴史として残す。
 - **`REVIEWERS.md`**: Status の行、語数、検証コマンドと digest（Check 472h）。
 - **開示**: `ACD-1.8.known-limits.md` を `KNOWN-LIMITS-DELTA.md` の A〜E から作る。1.7 の開示を写し、A の行を閉じ、B の項を立てる。Check 510 が開示と LH を 1 対 1 で照らす。
