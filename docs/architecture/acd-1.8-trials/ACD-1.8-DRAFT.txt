@@ -99,17 +99,17 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        behalf of a person, for inclusion in the Work of a Dedicator or in
        material offered with a notice of this Dedication, to a Dedicator,
        repository, or forum offering that Work or material to the public or to
-       those invited to contribute, with a notice, shown, where the material is
-       submitted, to the person submitting it before it is submitted, that
-       states that material submitted for inclusion is dedicated under this
-       Dedication and that this includes its patent licence. Material is
-       excluded if it is marked, when sent, in the material or a record
-       published with it, as being for discussion only, or is submitted to a
-       repository or forum that puts such submissions wholly under other terms
-       instead. A Section 5.4(d) term alone does not do so. Material that a
-       person marks, when submitted, in the material or a record published with
-       it, as not being a Contribution is excluded as to that person and anyone
-       with whose authority that person marks it.
+       those invited to contribute, provided the following notice is shown to
+       the submitter at the place of submission before submission. That notice
+       expressly states both that material submitted for inclusion is dedicated
+       under this Dedication and that the dedication includes its patent
+       licence. Material is excluded if it is marked, when sent, in the material
+       or a record published with it, as being for discussion only, or is
+       submitted to a repository or forum that puts such submissions wholly
+       under other terms instead. A Section 5.4(d) term alone does not do so.
+       Material that a person marks, when submitted, in the material or a record
+       published with it, as not being a Contribution is excluded as to that
+       person and anyone with whose authority that person marks it.
 
   1.12 The singular includes the plural and the reverse; "person" includes an
        entity, and so do "anyone", "everyone", "someone", and "whoever";
