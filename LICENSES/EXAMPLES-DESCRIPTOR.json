@@ -229,9 +229,9 @@
       "observedValue": true,
       "descriptorClause": "4.2",
       "relatedClause": "13.3",
-      "scenario": "A team studying an ACD library requests the author's unpublished benchmark harness.",
-      "supportedReading": "The recipient may study and analyse the released library.",
-      "unsupportedInference": "The study permission obliges the author to supply tools, support or ongoing access."
+      "scenario": "A team studies a library using published timings. The benchmark harness is private at first. The author later releases the harness with its own ACD notice.",
+      "supportedReading": "The library grant covers analysis of the library and creates no duty to supply the harness. After the separate release, examine that notice to identify the harness covered by its own study permission. Support remains optional.",
+      "unsupportedInference": "The library’s study flag compels delivery of the private harness or permanently excludes the harness from analysis even after its own dedication."
     },
     {
       "version": "ACD-1.4",
