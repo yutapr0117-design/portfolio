@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -62,7 +62,8 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
-  A prominent link to a free download of the complete source, including the grammar, meets that test.
+  A prominent free download can meet that test if it includes the complete source in the form actually preferred for editing.
+  Keep the release, price and URL fixed. Suppose the published grammar replaces every descriptive name with a random token solely to obstruct reading, while maintainers edit the original. Even if both generate the same parser, the download fails the preferred-form and deliberate-obfuscation tests. A terse grammar the developers actually edit is a different case. Difficulty alone does not show deliberate obfuscation.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
