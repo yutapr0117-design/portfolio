@@ -295,10 +295,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Take Germany, where copyright is not alienable and an outright abandonment of
 > it is generally regarded as ineffective. In that jurisdiction:
 >
-> - If Section 3 does not achieve a surrender, Section 3.3 waives the right where the law permits a waiver.
->   Section 15.4 calls for reform or, failing that, severance in that jurisdiction
->   (Section 15.2 in ACD-1.4). That direction does not establish that German law gives
->   either mechanism the stated effect; the standard-terms question remains open.
+> - If surrender is unavailable but waiver is permitted, §3.3 supplies a
+>   waiver. If a provision is held invalid or unenforceable, follow
+>   [ACD-1.4 §15.2](ACD-1.4.txt#L609-L614) (§15.4 in ACD-1.0).
+>   That direction on reform and severance does not settle its effect
+>   under German standard-terms law.
 > - **Section 4 is granted independently of Section 3.** It does not wait for
 >   Section 3 to fail (Section 4.4). This describes the terms of the grant, not a
 >   finding that the licence is valid, irrevocable or otherwise unaffected under German law.
