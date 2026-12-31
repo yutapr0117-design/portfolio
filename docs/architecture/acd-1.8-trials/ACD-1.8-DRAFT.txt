@@ -495,8 +495,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
   9.2  A Section, or any part of one that can stand alone, held invalid or
        unenforceable in a jurisdiction is, where lawful, reformed there as
        little as necessary for validity and enforceability while preserving its
-       purpose. Reformation narrows Your permissions only as that jurisdiction
-       requires. If it cannot be reformed, it is treated as severed there only.
+       purpose. Reformation may neither narrow Your permissions nor add
+       obligations on You beyond what that jurisdiction requires. If reformation
+       is impossible, the affected provision is treated as severed there only.
        The rest remains fully effective everywhere.
 
   9.3  This Dedication specifies neither governing law nor forum. This English
