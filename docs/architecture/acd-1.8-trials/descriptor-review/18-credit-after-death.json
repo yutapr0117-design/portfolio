@@ -1,0 +1,27 @@
+{
+  "field": "requirements.attribution",
+  "review": "OSD 4 / New licence criterion 3",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "10.2"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "trial_clauses": [
+    "4.2",
+    "2.6",
+    "7.2",
+    "6.3"
+  ],
+  "example": "A performer dedicates a tutorial recording. After death an accessible edition omits credits. A second speaker on the track never joined the dedication. No endorsement is asserted.",
+  "proposed_note": "ACD imposes no general credit condition. Check the first performer's waiver, consent and post-death enforcement separately, to the extent allowed. Identify the second speaker before assuming those protections cover both voices.",
+  "reject_if": "Fail a conclusion that every performer consented to omission, or that a surviving external claim makes credit an ACD condition.",
+  "evidence_sha256": {
+    "cf5664b5": "2f993ba7df006c9b5f39f541b6ef73d717840bb6cf8be854e4a1a5a3eb51af65",
+    "PR 22414 at 5684b8d5": "5fb8f93cf548e56c531f4612164c447501ac43d2eec26265bf67792a639d94ce"
+  }
+}
