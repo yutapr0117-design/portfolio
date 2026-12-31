@@ -198,7 +198,7 @@ def changelist_table_total(path: Path):
         if not ln.startswith("|"):
             break
         table.append(ln)
-    rows = [ln for ln in table if not ln.startswith(("| 対象", "| :--", "|---"))]
+    rows = [ln for ln in table[1:] if not ln.startswith(("| :--", "|---"))]
     total, unread = 0, []
     for ln in rows:
         cells = [c.strip() for c in re.split(r"(?<!\\)\|", ln.strip().strip("|"))]
