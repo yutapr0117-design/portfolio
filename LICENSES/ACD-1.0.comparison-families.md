@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -35,10 +35,11 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   and which act triggers an obligation, must be assessed separately. A model's inability
 >   to perform a legal act does not establish that its operator cannot supply source.
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
->   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
->   patent infringement claim alleging that a Contributor Version infringes — other than a
->   declaratory judgment action, counter-claim or cross-claim — loses the section 2.1 grants
->   of every contributor ([text](https://www.mozilla.org/en-US/MPL/2.0/)). Section 8.2 explains that the absence of retaliation
+>   a patent grant and **patent retaliation**. If You sue for patent infringement alleging that a
+>   Contributor Version infringes directly or indirectly, [MPL §5.2](https://www.mozilla.org/en-US/MPL/2.0/)
+>   ends all Contributors’ §2.1 grants to You for the Covered Software. Declaratory judgment
+>   actions, counter-claims and cross-claims are excluded. See the corporate example below.
+>   Section 8.2 explains that the absence of retaliation
 >   *"follows from the structure of this Dedication rather than from a policy preference expressed here"*. *(2026-11-29: matched to the ACD-1.4 text.)*
 > - **EUPL-1.2** is a copyleft licence published in the official EU languages, all equally
 >   authentic, with a compatibility list for other copyleft licences. Its multilingual design
@@ -52,6 +53,15 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > improve it, and share nothing back. That is a real cost, and the text accepts it openly:
 > under Section 4.5, You may distribute the Work, and any adaptation of it, under terms *"that
 > are incompatible with this Dedication"*.
+
+**Who is “You” when only a sister company sues?** (ACD-1.4 comparison, OpenAI Codex, AI-generated, 2026-12-31)
+
+Company A uses and distributes the software. Only company B sues, alleging in its initial complaint that a Contributor Version directly infringes B’s patent. [MPL-2.0 §§1.14 and 5.2](https://www.mozilla.org/en-US/MPL/2.0/) use the same defined term for who sues and whose rights end.
+
+- **One parent owns 100% of each company.** Common control puts B within A’s “You”. On that reading, B’s suit triggers termination for A too. The grants at stake include both distribution of the Contributions under §2.1(a) and the patent licence under §2.1(b) for the Covered Software.
+- **The parent owns exactly 50% of each.** Assume no further beneficial ownership, no power to direct either company and no other control link. The ownership test requires more than half. B’s suit alone then gives no basis under §5.2 to end A’s grants.
+
+Under [ACD-1.4 §1.6](ACD-1.4.txt#L102-L107), A exercises its own permissions. In both cases, even if A sues, [§8.2](ACD-1.4.txt#L397-L405) and [§10.4](ACD-1.4.txt#L487-L490) leave A’s patent and [distribution permissions](ACD-1.4.txt#L222-L231) in place. The Dedicator loses that deterrent. Whether the Dedicator can license B’s patent is a separate [§8.5](ACD-1.4.txt#L427-L433) question.
 
 **2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
 
