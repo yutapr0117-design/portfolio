@@ -172,6 +172,8 @@ ACD-1.4: [§16.4](ACD-1.4.txt#L669) · [§16.6](ACD-1.4.txt#L696).
 
 A maintainer publishes version A with an ACD-1.4 notice, then ships version B with a different notice. Preserve both release identifiers and compare the files and notices. Section 2.2 addresses copies already made available; §16.2 identifies what material a notice covers. A new notice alone is insufficient evidence that permissions over the earlier copy vanished or that newly added material was previously covered.
 
+Now keep the release fixed and publish only a later licence text. [CDDL 1.0 §4.2](https://opensource.org/license/cddl-1-0) expressly gives a later-version option subject to a specified Initial Developer notice. Under ACD, even in the absence of such a notice, §16.4 concerns publication of a new document. It supplies no equivalent election over the original grant. Record the version actually applied under §16.2 and analyse separate downstream terms under §§4.5–4.6.
+
 If the maintainer also removes version A from its download server, §13.3 imposes no duty to keep hosting it. A recipient who saved A can still identify the original notice and invoke §2.2 for that copy. The missing download therefore answers a question about availability, while the archived notice supplies evidence of the permission already given.
 
 ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§16.2](ACD-1.4.txt#L648) · [§13.3](ACD-1.4.txt#L579).
