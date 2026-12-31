@@ -2,13 +2,13 @@
 file: LICENSES/EXAMPLES.md
 audience: reviewers, adopters, legal, ai, human
 clause-numbers: ACD-1.4
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an example and the text differ, the text governs) / LICENSES/ACD-1.0.txt (the text posted to license-discuss, compared in section 4) / LICENSES/FAQ.md (questions and answers)
 ---
 
 # ACD-1.4 — worked examples (hypothetical)
 
-These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, and “An AI agent puts the notice on a release” on 2026-12-28, after that check.
+These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, “An AI agent puts the notice on a release” on 2026-12-28, and “A competitor writes its own version of a patented feature” on 2026-12-31, after that check.
 
 The facts are invented. These are examples of reading the text, not legal advice, and they do not decide how a court in any jurisdiction would apply it. Where an example and the text differ, the text governs.
 
@@ -141,6 +141,26 @@ A recipient already practising an ACD-licensed invention brings an unrelated pat
 Now suppose the recipient joins litigation against a third party concerning the same invention. Section 8.2 also names participation in patent litigation against any other person. The change of defendant and the subject of the dispute therefore supply no ACD termination trigger. The separate question of which acts were licensed still turns on §§8.1 and 8.4.
 
 ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.5](ACD-1.4.txt#L427) · [§8.4](ACD-1.4.txt#L411).
+
+### A competitor writes its own version of a patented feature
+
+A company owns a patent on a cache and the method it uses, and releases a library that practises it under ACD-1.4. May it still enforce the patent against a competitor that does not use the library? The patent licence follows the library, so the answer depends on where the competitor's product came from.
+
+- **Written without the library, and without a tool that processed it.** Not licensed. Section 8.1 covers acts with *"the Work or anything derived from it"*, and Section 8.4 covers Computational Use of the Work and what results from it. The company can still sue.
+- **Written with an AI tool that was given the library.** Licensed. That is automated processing of the Work (Section 1.7), and Section 8.4 reaches a feature that *"results, in whole or in part, from the content of the Work"*, including one that the Work *"teaches or embodies"*.
+- **Written with an AI tool whose model was trained on the library.** Arguably licensed too, even if the competitor never saw the library. Training is Computational Use, and Section 8.4 sets *"no threshold of how much of the Work was used"*. The feature must still result from the library's content, and who has to prove that is not settled. The company should expect this defence.
+- **Written by a person who read the library.** Not settled. Section 8.4 probably does not apply, because the new code came from the person and not clearly from automated processing. Whether it is *"derived from"* the library in Section 8.1 is open; Section 15.1 favours the reading that grants more.
+- **The competitor drops its own version and ships the library.** Licensed from then on for what the library contains, with no condition (Sections 8.1 and 8.2; Section 4.3 for copyright), even in a closed product. Its earlier sales of its own version are not cleared, and neither is a claim infringed only by what it adds.
+
+**What the company really gives up.** Anyone can take the last route, so in practice the patent is left for use against those who will not use the library, and for past sales.
+
+**A cost in the United States, where the patent covers a product.** A patent owner whose patented products are sold without a patent marking recovers no damages for the time before the infringer was notified ([*"In the event of failure so to mark, no damages shall be recovered"*](rounds/2026-12-31-us-35-usc-287-a-arctic-cat-marking-licensees-snapshot.txt#L16)), and [*"A patentee's licensees must also comply with § 287."*](rounds/2026-12-31-us-35-usc-287-a-arctic-cat-marking-licensees-snapshot.txt#L22) In that case the licence itself said that the licensee had [*"no obligation to mark."*](rounds/2026-12-31-us-35-usc-287-a-arctic-cat-marking-licensees-snapshot.txt#L24) ACD-1.4 does not require recipients to mark (Sections 10.1 and 10.2), and the company may not add that duty by contract (Section 5.2(b)). It may ask, but nobody has to comply (Section 10.3). So if recipients' unmarked products count, the company may lose damages against the independent competitor too, up to the day it gives notice or sues. Courts [*"may consider whether the patentee made reasonable efforts"*](rounds/2026-12-31-us-35-usc-287-a-arctic-cat-marking-licensees-snapshot.txt#L23) to have others mark; whether asking would be enough is not known.
+
+We know of no judgment that applies this rule to people who received software under a public licence. The rule does [*"not apply to patents directed to processes or methods."*](rounds/2026-12-31-us-35-usc-287-a-arctic-cat-marking-licensees-snapshot.txt#L20) How it treats a patent that claims both a product and a method, as here, we have not checked. This is not special to ACD: we know of no common permissive licence that requires recipients to mark. Apache-2.0 Section 4(c) does have existing patent notices kept, in the source form only; ACD-1.4 lets even those go (Section 10.2).
+
+A company that needs its patent for more than this should not apply ACD to code that practises it. We read the statute and the judgment in extracts, looked at no other country, and no lawyer has checked this case.
+
+ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§5.2](ACD-1.4.txt#L280) · [§8.1](ACD-1.4.txt#L388) · [§8.2](ACD-1.4.txt#L397) · [§8.4](ACD-1.4.txt#L411) · [§10.2](ACD-1.4.txt#L475) · [§10.3](ACD-1.4.txt#L480) · [§15.1](ACD-1.4.txt#L604).
 
 ### Uncertain authorship in a generated module
 

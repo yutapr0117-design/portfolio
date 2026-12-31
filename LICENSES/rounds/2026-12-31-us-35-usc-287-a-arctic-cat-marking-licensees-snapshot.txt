@@ -1,0 +1,24 @@
+Source: https://www.law.cornell.edu/uscode/text/35/287
+        https://caselaw.findlaw.com/court/us-federal-circuit/2049313.html
+Law: 35 U.S.C. 287(a) (patent marking) and Arctic Cat Inc. v. Bombardier Recreational Products Inc. BRP, No. 2019-1080 (Fed. Cir. 2020)
+Articles: 35 U.S.C. 287(a), Arctic Cat Inc. v. Bombardier Recreational Products Inc. BRP (2 sections below; 9 lines of verbatim passages, 0 note lines)
+Retrieved: 2026-12-31 06:28:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 2c8e63b1e00f0b40b1ae85d3813357b6bf8e09f95b5bece69cfce3a74b6207f0 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 8.1, 8.4, 10.1, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 35 U.S.C. 287(a) (Legal Information Institute, Cornell Law School; stored copy of 2026-12-18 13:27 UTC) =====
+"Patentees, and persons making, offering for sale, or selling within the United States any patented article for or under them"
+"In the event of failure so to mark, no damages shall be recovered by the patentee in any action for infringement,"
+"except on proof that the infringer was notified of the infringement and continued to infringe thereafter,"
+"Filing of an action for infringement shall constitute such notice."
+===== Arctic Cat Inc. v. Bombardier Recreational Products Inc. BRP, No. 2019-1080 (Fed. Cir. Feb. 19, 2020) (FindLaw; stored copy of 2026-12-13 04:29 UTC) =====
+"The notice provisions of § 287 do not apply to patents directed to processes or methods."
+"Nor do they apply when a patentee never makes or sells a patented article."
+"A patentee's licensees must also comply with § 287."
+"While courts may consider whether the patentee made reasonable efforts to ensure third parties' compliance"
+"Arctic Cat's license agreement with Honda expressly states that Honda had no obligation to mark."
