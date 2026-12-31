@@ -503,7 +503,7 @@ def measurement_self_test() -> tuple[int, list[str]]:
     import tempfile
     from unittest.mock import patch
     cases = ("zero", "unresolved", "missing-ledger", "missing-heading", "empty-ledger", "malformed-row",
-             "child-failed", "child-empty", "missing-source")
+             "child-failed", "child-empty", "missing-source", "mixed-ledger")
     bad = []
     for case in cases:
         with tempfile.TemporaryDirectory() as directory:
@@ -524,6 +524,8 @@ def measurement_self_test() -> tuple[int, list[str]]:
                 unique = "## 19. Synthetic reading\n"
             elif case == "malformed-row":
                 unique = "## 19. Synthetic reading\n- §1.1 | malformed row\n"
+            elif case == "mixed-ledger":
+                unique += "- §1.2 | 別の読み: 反例あり | 試作 T120 | 根拠未記入\n"
             if case != "missing-ledger":
                 (lic / "ACD-1.4-UNIQUE-READING.md").write_text(unique, encoding="utf-8")
             if case == "missing-source":
@@ -747,6 +749,8 @@ def main(argv: list[str]) -> int:
     for x in NO_SRC:
         print(f"#   ・ {x}")
     c19, bad19 = section19()
+    if bad19 and options.pin:
+        errs.append(f"§19 に直すべき行が {len(bad19)} 件あるため、完全な測定として記録できない")
     if not c19["行"]:
         errs.append("§19 の行を 1 つも読めない。UNIQUE-READING の存在・§19 の見出し・行の形を確かめる（未測定を合格としない）")
     print(f"# §19（本文の語の割れ）: {c19['行']} 行 —— 一意 {c19['一意']} / 試作 {c19['試作']}（本文に入ったか退けた {c19['試作で閉じた']}・"
