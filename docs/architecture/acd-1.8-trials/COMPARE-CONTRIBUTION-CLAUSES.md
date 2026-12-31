@@ -68,6 +68,12 @@
 
 C の献呈の道は新しいものではない。1.3 と 10.2 は今も、本人の授権を受けた人が通知を付けて公開すれば、その人の献呈になると書いている。C はその道だけを残し、何が授権に当たるかを 1 文で足す。
 
+**OSD 10 で投稿窓口を変えても寄与の判断は再現できるか**　[OSD 10](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L97–105](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L97-L105) · [L274–280](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L280) · [L557–569](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L569) · [L574–586](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L574-L586) を使った追加検討（未採用）。
+
+同じ運用者が同じ修正を送る。ウェブの入力欄と、送信前に端末へ告知を出す送信ツールで、投稿場所・対象版・特許を含む告知・表示時点・提出意思をそろえる。A の 1.11 で画面の種類だけを理由に結論を変える語は見当たらない。\n\n対照として、送信完了後の応答で初めて告知する場合は時点が違う。ここでは 10.4 による適用を推定せず、取り込む側の識別と、既存コードを受け取る側の 4.2 を別に調べる。
+
+C では同じ事前表示だけから同意の記録を推定しない。どの案でも投稿経路を通らない受け手に画面操作を求めないことを確かめる。
+
 ### C の試作の字
 
 1.11、2.3 の末の段、10.1 の例の *"Material submitted for inclusion …"* の文、10.2 の寄与に触れる 3 つの句を消す。残りは次のとおり。
