@@ -248,10 +248,33 @@ def self_test() -> int:
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
             bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
+    # 実際の索引と詳細の読取り経路を通し、2 件目が別の本文でも部分集計を出さない。
+    index = {"licenses": [{"licenseId": lid, "isOsiApproved": True} for lid in ("First", "Second")]}
+    first = {"licenseId": "First", "licenseText": "Ordinary permission."}
+    second = {"licenseId": "Second", "licenseText": "Machine learning."}
+    detail_cases = [(second, 0), (first, 2), ({"licenseText": "Other text."}, 2),
+                    (dict(second, licenseId=None), 2), (dict(second, licenseId="second"), 2),
+                    ({"licenseId": "Second"}, 1)]
+    for detail, want in detail_cases:
+        replies = {INDEX: index, DETAIL.format("First"): first, DETAIL.format("Second"): detail}
+        with patch.object(sys, "argv", ["measure_gap_claim.py", "--verbose"]), \
+                patch.dict(main.__globals__, _get=lambda url: json.dumps(replies[url])), \
+                contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+            code = main()
+        output = out.getvalue()
+        if (code != want or (want == 2 and (output or "SPDX Second:" not in err.getvalue()))
+                or (want == 0 and not re.search(r"machine learning\s+1 .*\['Second'\]", output))
+                or (want == 1 and "source failure" not in output)):
+            bad.append(f"SPDX detail: expected rc={want}, got rc={code} for {detail!r}")
+    with patch.object(sys, "argv", ["measure_gap_claim.py"]), \
+            patch.dict(main.__globals__, _get=lambda url: '{"licenses":[{"isOsiApproved":true}]}'), \
+            contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()) as err:
+        if main() != 2 or out.getvalue() or "SPDX index:" not in err.getvalue():
+            bad.append("approved index row without licenseId did not stop the measurement")
     bad.extend(report_regressions())
     for b in bad:
         print("FAIL:", b)
-    total = len(cases) + len(corpus_cases)
+    total = len(cases) + len(corpus_cases) + len(detail_cases) + 1
     print(f"self-test: {total - len(bad)} / {total} direction and corpus checks passed")
     return 1 if bad else 0
 
@@ -323,13 +346,20 @@ def _corpus(argv: list[str]):
                 f"  source: {WP_LICENSE_API.format('1, 2, …')}"), rows
 
     index = json.loads(_get(INDEX))
-    osi = [l["licenseId"] for l in approved_spdx_rows(index["licenses"])]
+    osi = [row.get("licenseId") for row in approved_spdx_rows(index["licenses"])]
+    if any(not isinstance(lid, str) or not lid or lid != lid.strip() for lid in osi):
+        raise ValueError("SPDX index: invalid or missing licenseId for an approved entry")
     rows = []
     for lid in osi:
         try:
-            rows.append((lid, json.loads(_get(DETAIL.format(lid))).get("licenseText") or ""))
+            detail = json.loads(_get(DETAIL.format(lid)))
         except Exception:            # noqa: BLE001 — 取得失敗は「未測定」として数える
             rows.append((lid, None))
+            continue
+        # 別の本文を要求した ID に帰属させない。取得失敗の例外処理の外で止める。
+        if not isinstance(detail, dict) or detail.get("licenseId") != lid:
+            raise ValueError(f"SPDX {lid}: detail licenseId missing or different from index")
+        rows.append((lid, detail.get("licenseText") or ""))
     return f"SPDX License List {index.get('licenseListVersion')} — OSI-approved: {len(osi)}", rows
 
 
