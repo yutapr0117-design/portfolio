@@ -295,9 +295,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        forbids that person to impose.
 
   4.4  Under this Dedication, the Dedicator's requests, preferences and
-       expectations about Covered Material, however phrased, including for
-       attribution or citation, constitute no condition, create no obligation
-       and limit no permission.
+       expectations about Covered Material, however phrased, including requests
+       for attribution, citation or display of a logo, constitute no condition,
+       create no obligation and limit no permission.
 
 5. FURTHER COVENANTS
 
