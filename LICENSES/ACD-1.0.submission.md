@@ -122,9 +122,12 @@ and contact details of the submitter and, if known, the steward. Here one person
 roles. Give a current address the owner is willing to publish and say it covers both roles.
 If the roles separate, name the submitter and steward separately and give a contact for each.
 
-**Check drafting and review separately.** AI authorship says nothing about subsequent legal
-review. No lawyer has reviewed this version. If that changes, describe the scope and version
-reviewed in the submission and update both this block and §B.0.
+**Check drafting and review separately.** No lawyer has reviewed this version.
+For any subsequent review, record the version and date, the provisions and
+jurisdictions examined, any unexamined issues, and whether a lawyer drafted any
+text. If the attachment has since changed, identify which changes were reviewed
+again. A review of §8 alone leaves the rest unreviewed. Keep this block, §A
+and §B.0 consistent and disclose only what the record supports.
 
 ### A.1 Affirmation of OSD compliance — the owner's to make
 
