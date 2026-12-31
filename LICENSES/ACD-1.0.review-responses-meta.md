@@ -854,8 +854,11 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > | A grant that does not clearly give all the rights (Chestek, on three of the four) | We read it as not reaching: Section 4.1 licenses "all Covered Rights in the Work for any purpose whatsoever" | The same (Section 2.2) |
 > | A name written into the terms (Chestek on one of the four, [Carlo Piana](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L25) on another) | Does not reach: no person, company or project is named | The same |
 >
-> **What this does not settle.** That a point reaches the text does not mean that it is serious; we
-> think each of these is minor, and no lawyer has checked that. Chestek also wrote that
+> **Materiality needs a separate test.** Take the two descriptions of a
+> changed work above. For the same modified program, test both making
+> and distributing it under §§4.1, 4.2 and 4.5. If a plausible reading
+> lets a recipient make the change but prevents distribution, the wording
+> affects a practical freedom. No lawyer has checked this. Chestek also wrote that
 > ["The OSI does not approve licenses that are poorly drafted, so these are"](rounds/2004-to-2026-license-lists-rule-census-cited-observed-5of6.txt#L132-L133) problems to
 > fix before submitting; that was about Project Tick. ACD-1.4 has not been submitted, and a reviewer
 > may ask why it would be, with these points known and a later draft that removes some of them. It is
