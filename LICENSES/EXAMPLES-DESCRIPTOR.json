@@ -251,9 +251,9 @@
       "observedValue": true,
       "descriptorClause": "4.2",
       "relatedClause": "11.4",
-      "scenario": "A media archive includes a recording containing personal information about interviewees.",
-      "supportedReading": "ACD permits reproduction under the Dedicator's Covered Rights.",
-      "unsupportedInference": "The reproduction flag records the interviewees' privacy consent for public dissemination."
+      "scenario": "An archive makes an internal backup of interviews containing personal information. No public release is planned.",
+      "supportedReading": "Reproduction and storage are within section 4.2 for the Dedicator’s Covered Rights. Even at the backup stage, section 11.4 supplies no data-protection permission. Whether another basis is needed depends on the applicable law and facts.",
+      "unsupportedInference": "A private-copy label turns the reproduction flag into authority for all processing of the interviewees’ personal data."
     },
     {
       "version": "ACD-1.4",
