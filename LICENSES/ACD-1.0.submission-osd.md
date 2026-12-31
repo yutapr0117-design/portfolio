@@ -97,6 +97,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
   terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
+  **Keeping a command name.** A fork ships its modified sources and a binary built from them under the old command name so existing scripts continue to run. [Section 4.2](ACD-1.4.txt#L226-L232) permits distribution of the adaptation in either form without a [change notice](ACD-1.4.txt#L475-L478). There is no rename or renumber requirement for the program. Check [§§11.1–11.3](ACD-1.4.txt#L499-L517) separately before using a protected brand or claiming endorsement.
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
