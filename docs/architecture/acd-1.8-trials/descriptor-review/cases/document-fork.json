@@ -1,0 +1,23 @@
+{
+  "focus": "Document reuse · modified identifiers",
+  "question": "An editor changes the terms, chooses a new display name and assigns the identifier lab-Autonomous-Commons-Dedication-preview. Does avoiding ACD followed by a digit settle the issue?",
+  "fields": {
+    "/reservationsAndLimits/textRedistribution": {
+      "1.4": [
+        "16.4",
+        true
+      ],
+      "1.6": [
+        "10.5",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "10.5": "or containing \"Autonomous-Commons-Dedication\", in each case regardless of case",
+    "10.7": "They are not terms of the Work",
+    "1.2": "excluding this Dedication's text"
+  },
+  "reading": "Test the modified identifier independently of its display name. The full hyphenated string is also reserved irrespective of case. Apply this test to the instrument as a document, separately from modifications of the Work.",
+  "reject": "Any modified text with a new display name and a digit-free identifier may be distributed under that identifier."
+}
