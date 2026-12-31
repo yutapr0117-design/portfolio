@@ -660,9 +660,9 @@ we have read, answer that question. In its [announcement of 10 December 2025](ht
 on 5 U 104/24, the court reports attributing an agency's reservation to the photographer because
 they used the agency to exploit their photographs; it also reports that the reservation lacked the
 required machine-readable form. Those findings concern attribution and form in that relationship,
-not an advance promise never to reserve or every host's independent signal. We have read the
-court's announcement, not the judgment (`jurisdictions-sources.md` §9a(9)). Whether ACD's promise
-is effective, and when a host's reservation is attributable to its rightsholder, need separate answers.
+and leave open how a later signal operates. We have read the court's announcement, not the judgment
+(`jurisdictions-sources.md` §9a(9)). Does §6.2 create any prospective undertaking beyond stating the Dedicator's position?
+Assess attribution of the host's signal separately from withdrawal and the disclaimer of reliance under §6.3.
 
 ACD-1.4 adds a rule on the Dedicator's own notices (§16.2, 2026-11-10): *"a notice that is
 only a Reservation assigns nothing to other terms (Section 6.2)"*. It is meant to stop an opt-out
