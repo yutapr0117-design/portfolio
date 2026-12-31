@@ -1,0 +1,23 @@
+{
+  "focus": "OSD 9 · aggregation",
+  "question": "An installer places an unchanged utility next to a separately licensed database server. Must the server adopt the utility’s terms?",
+  "fields": {
+    "/requirements/reciprocalLicensing": {
+      "1.4": [
+        "4.3",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "4.2": "license anything on any terms",
+    "4.3": "any adaptation or collection containing it",
+    "6.1": "affects no right held by anyone other than the Dedicator"
+  },
+  "reading": "For separate programs, read the absence of a duty to license anything alongside the collection permission. Leave the server’s independent terms for separate review and reassess if code is actually incorporated.",
+  "reject": "The installer forces the database onto ACD or extinguishes its own terms."
+}
