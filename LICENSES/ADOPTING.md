@@ -135,7 +135,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 
 ## What nobody can tell you yet
 
-- **Applying ACD does not establish rights in generated material.** Under ACD-1.4 §§9.2–9.3, existing freedom is preserved wherever no right subsists. If a right within ACD's scope does subsist, ACD applies to it. Recipients need not classify each part as machine-generated to use the permissions.
+- **Applying ACD does not establish rights in generated material.** Under ACD-1.4 §§9.2–9.3, existing freedom is preserved wherever no right subsists. If a right within ACD's scope does subsist, ACD applies to it. Recipients need not classify each part as machine-generated to use the permissions. A generated test file included in your release can itself be part of the Work (Sections 1.8 and 9.1). If users later generate test cases by processing the release, Section 6.4 addresses what they owe under ACD for those results. It leaves open whether any rights subsist in them.
 - **No lawyer has read this text**, and no court has tested it. If it matters to you, take advice.
 - **It is not OSI-approved** and not on the SPDX License List, so scanners may call it unknown
   ([FAQ A11](FAQ.md)).
