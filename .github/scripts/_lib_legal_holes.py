@@ -558,6 +558,11 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     if open_:
         why.append(f"開いている行 {open_}")
     found = DISCLOSURE_READING.findall(text)
+    starts = re.findall(r"<!--\s*DISCLOSURE-READING\b", text)
+    if len(starts) != len(found):
+        why.append("開示の読みの印が不完全で、判定方式を確定できない")
+    if len(found) > 1:
+        why.append("開示の読みの印が複数ある（同じ回の重複を含む）")
     marks = [m for m, _attrs in found]
     if marks:
         n = int(marks[-1])
@@ -844,6 +849,8 @@ def selftest_errors() -> list[str]:
             or exhausted_status(led + "<!-- DISCLOSURE-READING: 2 -->\n")[0] \
             or exhausted_status(disc.replace("| 閉じた（効果が 1 つに決まる） |", "| 開いている |", 1))[0]:
         errs.append("開示の読みの印の判定 (印の回・最後の回・sha・確かめた日・開いている行)")
+    if exhausted_status(zero + "<!-- DISCLOSURE-READING: 4")[0] or exhausted_status(disc + "<!-- DISCLOSURE-READING: 3 -->")[0]:
+        errs.append("壊れた開示の印または同一回の二重指定を受理")
     # 名前つきの sha (2026-12-15): raw-sha256 は提出の本文と照らし、body-sha256 は照らさない (記録)。読めない名前・形の崩れた raw は止める
     named = lambda attrs: disc.replace("<!-- DISCLOSURE-READING: 3 -->", f"<!-- DISCLOSURE-READING: 3 {attrs} -->")
     good = "cccccccc" + "0" * 56
