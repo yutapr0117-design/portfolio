@@ -391,11 +391,11 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        representation here.
 
   6.4  This Dedication grants no permission under data protection law or under a
-       right of privacy, publicity, or personality. For another person's
-       personal data, likeness, voice, or performance in the Work, the Dedicator
-       cannot grant any permission required by that law merely by being the
-       Dedicator. Section 2.5(d) is a promise not to assert; it grants no such
-       permission.
+       right of privacy, publicity, or personality. It designates no controller
+       or processor of personal data. For another person's personal data,
+       likeness, voice, or performance in the Work, the Dedicator cannot grant
+       any permission required by that law merely by being the Dedicator.
+       Section 2.5(d) is a promise not to assert; it grants no such permission.
 
   6.5  Section 6 imposes no condition upon You, and, except as Section 6.3
        states, takes away nothing that another Section gives by its words.
