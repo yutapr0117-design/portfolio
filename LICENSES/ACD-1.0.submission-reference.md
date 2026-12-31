@@ -697,7 +697,7 @@ properties, and the requirement here is the former.
   [*"person, entity or software or that have them "hard coded" into the"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-6of6.txt#L91) licence. ACD-1.4's title and terms name none.
 - **Without a different result: not in every respect.** The terms are the same for every Dedicator, and none of the terms on the
   Work names or sorts Dedicators. What they give still depends on what the Dedicator holds and on the law: a Dedicator with no
-  patents licenses none (§8.1, §8.5), and where moral rights cannot be waived the covenant and the consent do the work instead
+  patent ownership can still license a controlled claim. Compare two non-owners with authority to grant the same licences. If only one would owe a third party a payment for doing so, [§8.5](ACD-1.4.txt#L427-L433) distinguishes them on control, even with identical titles. Where moral rights cannot be waived, the text separately offers a covenant and consent
   (§12.1, §12.2). The Committee's 2020 recommendation to approve CAL met the patent kind of difference and did not count it
   against the licence, but it was written before this standard existed. The quotation and its limits are in the
   standards table of [`REVIEWERS.md`](REVIEWERS.md) and in `ACD-1.0.against.md` #129.
