@@ -60,10 +60,16 @@ def margin_line(version: str, texts: list[str], before: int, after: int) -> str:
     '# 語数の上限 (498 (m)・議題 114): 5511 → 5608 語 / 上限 5644 —— 余白 36 語'
     >>> margin_line("1.6", ["<!-- WORD-CAP: ACD-1.6 5644 -->"], 5511, 5700)
     '# 語数の上限 (498 (m)・議題 114): 5511 → 5700 語 / 上限 5644 —— **56 語超える（採用すると 498 (m) が RED）**'
+    >>> "確定できない" in margin_line("1.8", ["<!-- WORD-CAP: ACD-1.8 5644 -->", "<!-- WORD-CAP: ACD-1.7 5500 -->"], 5000, 5400)
+    True
+    >>> "2 つ以上" in margin_line("1.8", ["<!-- WORD-CAP: ACD-1.8 5644 -->", "<!-- WORD-CAP: ACD-1.8 5500 -->"], 5000, 5400)
+    True
     >>> margin_line("1.6", [], 1, 2)
     '# 語数の上限 (498 (m)・議題 114): ACD-1.6 の CHANGELIST に WORD-CAP の印が無い'
     """
-    c, _ = cap(version, texts)
+    c, errors = cap(version, texts)
+    if errors:
+        return f"# 語数の上限 (498 (m)・議題 114): ACD-{version} の上限を確定できない —— " + " / ".join(errors)
     if c is None:
         return f"# 語数の上限 (498 (m)・議題 114): ACD-{version} の CHANGELIST に WORD-CAP の印が無い"
     tail = f"余白 {c - after} 語" if after <= c else f"**{after - c} 語超える（採用すると 498 (m) が RED）**"
