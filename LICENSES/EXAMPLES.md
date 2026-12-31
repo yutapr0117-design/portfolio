@@ -182,6 +182,8 @@ ACD-1.4: [§2.2](ACD-1.4.txt#L143) · [§16.2](ACD-1.4.txt#L648) · [§13.3](ACD
 
 Two authors each apply ACD to a shared manual. One controls the rights in her diagrams; the other later discovers that his employer owns his chapter. Section 1.4 treats the two acts separately. Trace each asserted right to its holder and record who applied ACD for that holder. Failure of one act does not itself undo the other. Reuse of the complete manual still depends on rights in both components.
 
+Ask when the writer first learned of the employer’s interest. Under [EPL 2.0 §2(d)](https://opensource.org/license/epl-2-0), a Contributor makes a knowledge-qualified representation about sufficient copyright rights to grant its licence. An earlier warning could matter to that representation even with identical title in both cases. ACD §§1.4 and 13.2 give no such express assurance. Record any separate statement and verify actual authority independently.
+
 If the employer challenges reuse of the chapter, the recipient may ask the contributor to defend the claim. Section 13.2 disclaims a warranty of title or non-infringement, and §13.3 imposes no duty to defend. A separate undertaking by the contributor would need its own evidence; the other author’s act concerning the diagrams supplies none.
 
 ACD-1.4: [§1.4](ACD-1.4.txt#L84) · [§2.7](ACD-1.4.txt#L184) · [§13.2](ACD-1.4.txt#L574) · [§13.3](ACD-1.4.txt#L579).
