@@ -32,7 +32,7 @@ The ten questions lower the cost of asking a lawyer, but they do not define when
 | Independence | Any client relationship or conflict relevant to the opinion | Record the limitation before relying on it |
 | Findings | Per-question conclusion, contrary reading, and proposed wording or “no change” | Do not mark the corresponding question closed |
 | Whole-text conclusion | Whether the reviewer read the complete operative text, including definitions and exceptions | A question-by-question reply remains partial |
-| Date and record | Date, response location, and whether the reviewer authorised a public quotation | Do not publish or attribute a private response |
+| Date and record | For a public reply, give its date and source. Track permission for naming the reviewer, summarising the scope and quoting specific words separately. Keep the permissions for a private reply private. Under the [reply policy](#how-to-answer), record only its date, direction and a pointer to the analysis here. | Do not publish or attribute a private response |
 
 A response can be useful without satisfying every row. It must then be recorded as a **partial legal comment**, with the unanswered rows left visible. The status changes from **NO LEGAL REVIEW** only when the reviewer's identity and scope are confirmed from the reviewer's own record (a signed message or a published opinion); an AI summary, an inferred identity, or a response to this page is not that confirmation. This prevents the dossier from overstating B1 while making a future review easier to verify.
 
