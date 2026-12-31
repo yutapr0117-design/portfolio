@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -202,6 +202,65 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > identifier is registered.
 
 *前の版*: 1.0 の §16.1 は `SPDX-License-Identifier: ACD-1.0` だけを示し、`LicenseRef-` の形は本文に無かった（1.1 から *LicenseRef-ACD-1.x while not on the SPDX License List* の形が在る）。識別子は適用する版の番号で書く。
+
+**Q. 通知のリンクが切れ、steward のリポジトリも消えたら、本文はどこで読めるのか。手元の写しが本物だとどう確かめるのか（§16.1 / §16.2 / §16.4）。（2026-12-31 追加・issue 25637）**
+
+**問いの出所**: ACD に向けて問われた記録は無い。同じことは承認済みのライセンスで起きた。`license-discuss` 2024-03 で、Geoffrey Coram 氏が ECL-2.0 の付録の住所が死んでいると書き、付録を直してよいかと問うた。
+
+> **English (ACD-1.4):**
+>
+> **The permission does not end when a link dies, but the reader still needs the words. For ACD-1.4 we cannot point
+> to a copy held by anyone independent of us, so keep one with your work.**
+>
+> *Does a dead link matter to the permission?* Not by the text. Section 16.2 makes the name and version enough,
+> *"whether or not a copy of this text accompanies that material"*. That settles which terms apply. It does not show
+> anyone what they say, and a person who cannot read them has to rely on somebody who kept a copy.
+>
+> *Has this happened to an approved licence?* Yes. The appendix of ECL-2.0 gives a web address for the text. In 2024 a user reported on
+> `license-discuss` that it led to
+> [*"No Results Found."*](rounds/2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt#L26) and asked whether
+> that appendix could be changed. The reply called that
+> [*"a bad idea in general"*](rounds/2024-03-license-discuss-ecl-stale-link-ombredanne-observed.txt#L33), and
+> pointed to two other copies: a web archive and the OSI's page. ACD-1.4 has no web address in its text, so there is none in
+> it to go stale. But the two kinds of copy that the reply could point to are the ones ACD-1.4 cannot count on today.
+>
+> | Where the words are | ACD-1.0 | ACD-1.4 |
+> | :-- | :-- | :-- |
+> | This repository, its website, and copies adopters keep | yes | yes, but we know of no current adopter (this repository applied it from 2026-11-23 to 2026-12-04) |
+> | The OSI's public mailing-list archive | yes, whole: posted on 2026-08-26, and on 2026-09-07 the archived text matched ours line for line ([`AS-OF.md`](AS-OF.md)) | no, it has not been posted |
+> | A licence page at the OSI, or the SPDX License List | no: not approved, not registered | no, for the same reasons |
+> | A fork on GitHub, or a general web or source-code archive | not checked | not checked |
+>
+> **What to do if you apply it.** Put the text file beside the work and let the *"Full text:"* line of the Section 16.1
+> notice name that file. A web address can follow it, but should not stand alone. Later recipients may drop the file
+> (Section 10.2), so this protects the copies you make, not every copy.
+>
+> **How to check a copy.** Two numbers, for two purposes:
+>
+> 1. *The same file, byte for byte.* SHA-256 `6792e804486e59082b84fce663d2bc24c22d72720c6d1bab8af43a90c9e3b615`, also
+>    in [`FROZEN.md`](FROZEN.md).
+> 2. *The same words.* A copy may leave out the header above the title and may break its lines differently; Section 16.4 says that
+>    differences of line breaking, indentation or markup are not modifications. This command ignores both, for a plain-text copy:
+>
+>    ```sh
+>    awk '{gsub(/\r/,"")} /^ *Version 1\.4 *$/{f=1} f{for(i=1;i<=NF;i++)print $i}' ACD-1.4.txt | sha256sum
+>    ```
+>
+>    The right text gives `aab332a0fbde10e722ec848232aa291ee6bd94b21736f2f5bf5b41b01b154f54`. If your copy gives
+>    something else, compare it with a second copy before concluding that the terms were changed: words added after *END OF TERMS*
+>    also alter the result. The command starts at the line *Version 1.4*, so read the name above that line yourself.
+>
+> **What these numbers do not prove.** They are published in the same place as the text. Someone who controlled this
+> repository could replace both. A number you wrote down yourself when you adopted the text does not have that weakness.
+>
+> **What approval would change.** The text would be on a page the steward does not control. When the OSI renamed its
+> licence pages in March 2026 it said it was
+> [*"carefully preserving compatibility with the many links that already exist"*](rounds/2026-03-10-license-discuss-osi-spdx-url-adoption-observed.txt#L27-L28).
+> Until then this is a cost of being early, and it falls on adopters.
+
+**なぜこう答えるか**: §16.2 だけを引いて「名前で足りる」と答えると、読めない本文に何の値打ちが在るのかと返される。効くことと読めることを分け、1.4 の写しを持つ独立した所を挙げられないと先に認める。ECL-2.0 の例は、リンクが死ぬことがライセンスの欠陥でなく置き場の問題だと示す一方、返信が挙げた写しは OSI の頁と保存庫で、どちらも ACD には確かでない。
+**逆側**: (1) 承認や登録が無い本文は外に写しが無い、という指摘は、早く採る人への警告になる（B2 と B11 を重くする）。(2) 手元に置けと勧めるのは、通知 1 行で足りるという §16.2 の軽さを自分で減らす。(3) 2 つ目の数は我々が決めた数え方で、標準の道具ではない。(4) ECL-2.0 の元の投稿は、返信が引いた形で読んだ。
+**合否**: (1) 「リンクが切れても困らない」と書いていないか。(2) 1.0 の写しが在ることを 1.4 に広げていないか。(3) 上の 2 つの値が `ACD-1.4.txt` の実測と合うか。(4) 1.4 をリストに出した日、または承認・登録された日に表を直したか。
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
 
