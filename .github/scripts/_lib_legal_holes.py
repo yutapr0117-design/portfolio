@@ -304,7 +304,7 @@ def state_ok(state: str) -> bool:
 def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path, agendas: set[str] | None = None) -> list[str]:
     errs = []
     agendas = agendas if agendas is not None else agenda_numbers(root / "LICENSES")
-    trials = set(re.findall(r"\bT(\d+)", trial_text))
+    trials = set(re.findall(r"\bT(\d+[a-z′]*)(?![A-Za-z0-9′])", trial_text))
     for r in rows(text):
         lh = r["LH"]
         if "_bad" in r:
@@ -327,7 +327,7 @@ def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path, ag
             if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
                 errs.append(f"{lh}: 法源で閉じたのに一次の法源の欄が rounds/ の在る写しを名指さない")
         # 閉じた行が名指す試作だけを照らす (案の欄は、これから出す試作を先に名指してよい)
-        for t in re.findall(r"\bT(\d+)", r["状態"]):
+        for t in re.findall(r"\bT(\d+[a-z′]*)(?![A-Za-z0-9′])", r["状態"]):
             if t not in trials:
                 errs.append(f"{lh}: 試作 T{t} が試作の冊に無い")
         for sec, letter in re.findall(r"(?<![\d.-])(\d+\.\d+)(?:\(([a-z])\))?(?![\d-])", r["条"]):
