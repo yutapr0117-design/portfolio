@@ -317,9 +317,9 @@
       "observedValue": true,
       "descriptorClause": "6.1",
       "relatedClause": "2.7",
-      "scenario": "A search pipeline combines an ACD corpus with articles acquired separately from a news provider.",
-      "supportedReading": "The mining permission covers the Dedicator's rights in the ACD corpus.",
-      "unsupportedInference": "Combining inputs extends that grant to the independent provider's articles."
+      "scenario": "A miner deduplicates an ACD article and a provider’s copy with identical body text. It keeps the provider’s separately written subject tags.",
+      "supportedReading": "Track the ACD source for the body text and the provider for the additional tags. Section 6.1 covers mining within its stated scope. Section 2.7 leaves the provider’s independent rights untouched even after the records are joined.",
+      "unsupportedInference": "Matching article bodies gives the provider’s added annotations the same mining permission as the ACD source."
     },
     {
       "version": "ACD-1.4",
