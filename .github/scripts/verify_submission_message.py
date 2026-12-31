@@ -178,7 +178,9 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 if named_version:
                     candidates.append((number, part, ancestors, None, named_version))
                 children = part.get_payload()
-                context = ancestors + ((part.get_content_type(), part.is_attachment()),)
+                # RFC 2183 §§2.8–2.9: 未知の指定は multipart 全体の添付扱い。子の指定とは別に判定する。
+                bundled = part.get_content_disposition() not in (None, "inline")
+                context = ancestors + ((part.get_content_type(), bundled),)
                 stack.extend((child, context, depth + 1) for child in reversed(children))
                 continue
             data = decoded_payload(part)
@@ -313,7 +315,12 @@ def self_test() -> int:
         ("octet stream", mixed([part(kind="application/octet-stream")]), False),
         ("alternative attachment", mixed([prose, part()], "alternative"), False),
         ("forwarded attachment", mixed([b"Content-Type: message/rfc822\r\n\r\n" + good]), False),
-        ("nested attached multipart", mixed([b"Content-Disposition: attachment\r\n" + good]), False),
+        # 外側にも fixture を使うと、親の disposition を調べる前に構造エラーになる。
+        ("nested no disposition", mixed([good], boundary="outer"), True),
+        ("nested inline", mixed([b"Content-Disposition: InLiNe\r\n" + good], boundary="outer"), True),
+        ("nested attached multipart", mixed([b"Content-Disposition: attachment\r\n" + good], boundary="outer"), False),
+        ("nested unknown disposition", mixed([b"Content-Disposition: x-bundle\r\n" + good], boundary="outer"), False),
+        ("unrelated bundle", mixed([b"Content-Disposition: x-bundle\r\n" + mixed([prose]), part()], boundary="outer"), True),
         ("bad base64 alphabet", mixed([part(encoded=base64.b64encode(body) + b"!")]), False),
         ("bad base64 padding", mixed([part(encoded=base64.b64encode(body).rstrip(b"="))]), False),
         ("bad quoted-printable", mixed([part(cte="quoted-printable", encoded=b"=ZZ")]), False),
