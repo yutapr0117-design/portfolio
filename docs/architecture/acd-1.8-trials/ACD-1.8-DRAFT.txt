@@ -122,7 +122,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        the Dedicator applied it to that material.
 
   1.13 "Covered Material" means the Work, anything derived from it, or any
-       Result.
+       Result. Distribution alongside the Work does not by itself make other
+       software derived from it.
 
 2. DEDICATION, LICENCE, AND COVENANT
 
