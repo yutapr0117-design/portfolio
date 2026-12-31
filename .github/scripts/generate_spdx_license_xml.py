@@ -321,7 +321,7 @@ def build() -> str:
     )
     header = _standard_header(src)
 
-    return f"""<?xml version="1.0" encoding="UTF-8"?>
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!--
   自動生成 — 手で編集しないこと。
   単一ソース: {_rel}
@@ -349,6 +349,13 @@ def build() -> str:
   </license>
 </SPDXLicenseCollection>
 """
+    # バイトが一致しても、XML として読めなければ照合には使えない。
+    import xml.etree.ElementTree as ET
+    try:
+        ET.fromstring(xml)
+    except ET.ParseError as exc:
+        raise ValueError(f"生成した SPDX XML を読み戻せない ({exc})") from exc
+    return xml
 
 
 def frozen_output_problems(xml: str) -> list[str]:
