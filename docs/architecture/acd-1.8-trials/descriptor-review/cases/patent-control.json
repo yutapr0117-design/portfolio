@@ -1,0 +1,23 @@
+{
+  "focus": "Patent grant · claim control",
+  "question": "D jointly owns a patent on the shipped algorithm but must pay a partner for every licence. Can a builder rely on ownership alone?",
+  "fields": {
+    "/permissions/patentUse": {
+      "1.4": [
+        "8.1",
+        true
+      ],
+      "1.6": [
+        "2.3",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.7": "without breaching an obligation to, or incurring a payment to, another person",
+    "2.3": "a Patent Claim that the Dedicator controls",
+    "2.5": "whether or not the Dedicator controls it"
+  },
+  "reading": "Test control at application and later. An unavoidable payment defeats that route while it lasts. Separately check the act and causal link in §2.3(a) and the wider covenant in §2.5(b).",
+  "reject": "A joint owner always supplies a royalty-free patent licence for every practice of the code."
+}
