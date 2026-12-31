@@ -207,9 +207,9 @@
       "observedValue": true,
       "descriptorClause": "8.6",
       "relatedClause": "8.3",
-      "scenario": "A manufacturer receives a patent demand concerning a feature unrelated to the supplied Work.",
-      "supportedReading": "The non-assertion covenant covers the claims and acts identified by the patent grants.",
-      "unsupportedInference": "The Dedicator promises never to assert any patent in its portfolio against this manufacturer."
+      "scenario": "One line makes the Work under section 8.1. An unrelated production line practises the very same claim without using the Work, anything derived from it or any computational result.",
+      "supportedReading": "Pair the claim with the specific act. Section 8.6 protects the act within the grant on the first line. The claim match alone supplies no basis under sections 8.3 and 8.6 for the second line.",
+      "unsupportedInference": "Once the claim is marked covered, the Dedicator promises never to assert it against any activity of that manufacturer."
     },
     {
       "version": "ACD-1.4",
