@@ -479,8 +479,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
             breach of a covenant in Section 3.1, 5.1, or 7.5.
 
-       Section 8.2 does not limit an order to perform a covenant or undertaking
-       in this Dedication.
+       Section 8.2 does not limit any order requiring performance of, or
+       prohibiting breach of, a covenant or undertaking in this Dedication.
 
 9. CONSTRUCTION
 
