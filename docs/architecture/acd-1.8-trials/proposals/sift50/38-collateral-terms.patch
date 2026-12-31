@@ -1,0 +1,33 @@
+Subject: [PATCH proposal] §5.1 結果の地位を理由にする場合の限定を独立した文にする
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-38 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -3 words (5246 total)
+
+判断理由　現行文は Work、派生物、Result の長い列挙の末尾に理由の限定がある。この限定が全部を修飾する読みだと、普通のソフトウェア改変版を契約で縛る余地が生じる。
+
+対照例　手作業による改変物に登録条件を課す場合に、改変物が Result でもあることを立証させない。別の新規成果には結果であることを理由とする場合の限定を維持する。
+
+受け手への影響・留保　派生物と Result の両方に当たる場合には前文も働く。別素材とサービスに関する §5.5 の例外を維持する。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -301,11 +301,11 @@
+ 
+ 5. FURTHER COVENANTS
+ 
+-  5.1  The Dedicator covenants not to impose, by contract, terms of service,
+-       acceptable-use policy, access condition, registration requirement or any
+-       other collateral means, in respect of the Work, anything derived from it,
+-       or any Result by reason of its being a Result, a condition, obligation,
+-       or restriction that this Dedication does not itself impose.
++  5.1  The Dedicator covenants not to impose by contract, terms of service,
++       acceptable-use policy, access condition, registration requirement or
++       other collateral means any condition, obligation or restriction beyond
++       this Dedication on the Work or anything derived from it. The same
++       applies to a Result by reason of its being a Result.
+ 
+   5.2  The Dedicator covenants not to assert rights concerning any technological
+        measure restricting access to or use of a copy of the Work made
