@@ -29,12 +29,35 @@
 from __future__ import annotations
 
 import argparse
+import re
 import sys
 from pathlib import Path
 
 from _lib_clause_map import CLAUSE, read_clause_map
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def check_editions(path: Path, left: str, right: str) -> None:
+    r"""明記された版と引数を照合する。見出しのない試作は未照合のまま扱う。
+
+    >>> from tempfile import TemporaryDirectory
+    >>> with TemporaryDirectory() as tmp:
+    ...     f = Path(tmp) / "map.tsv"
+    ...     _ = f.write_text("1.1\t1.1\n", encoding="utf-8")
+    ...     check_editions(f, "1.4", "1.5")
+    ...     _ = f.write_text("# ACD-1.4 の条\tACD-1.5 草案の条\t注\n1.1\t1.1\n", encoding="utf-8")
+    ...     check_editions(f, "1.4", "1.5")
+    ...     check_editions(f, "1.5", "1.4")
+    Traceback (most recent call last):
+    ...
+    ValueError: map.tsv: 表は 1.4 → 1.5、指定は 1.5 → 1.4
+    """
+    header = re.compile(r"^#\s*ACD-(\d+\.\d+)[^\t]*\t\s*ACD-(\d+\.\d+)\b")
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = header.match(line.strip())
+        if match and match.groups() != (left, right):
+            raise ValueError(f"{path.name}: 表は {match[1]} → {match[2]}、指定は {left} → {right}")
 
 
 def _rows(path: Path) -> list[tuple[str, list[str], str]]:
@@ -170,6 +193,8 @@ def main(argv: list[str] | None = None) -> int:
     first = ROOT / "LICENSES" / f"CLAUSE-MAP-{a}-{b}.tsv"
     second = args.second or ROOT / "LICENSES" / f"CLAUSE-MAP-{b}-{c}.tsv"
     try:
+        check_editions(first, a, b)
+        check_editions(second, b, c)
         rows, stop = compose(first, second)
     except (OSError, ValueError) as e:
         print(f"ERROR: {e}", file=sys.stderr)
