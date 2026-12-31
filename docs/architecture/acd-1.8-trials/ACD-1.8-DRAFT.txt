@@ -275,14 +275,15 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        against anyone.
 
   4.2  In particular, You need not know of or accept this Dedication, give
-       attribution, reproduce notices, state changes, disclose source, license
-       anything on any terms, or inform anyone of anything. So far as the law
-       requires acceptance for any licence, consent, waiver or covenant here to
-       arise or bind, this Dedication is an irrevocable offer to everyone. The
-       Dedicator waives notice of acceptance. An act this Dedication permits may
-       accept the offer. The offer also binds and is made on behalf of everyone
-       Section 7.2 names. It survives any transfer or the Dedicator's death or
-       dissolution, and can be accepted for the full term of each right it
+       attribution, reproduce notices, state changes, disclose source, assign
+       rights in improvements, license anything on any terms, or inform anyone
+       of anything. So far as the law requires acceptance for any licence,
+       consent, waiver or covenant here to arise or bind, this Dedication is an
+       irrevocable offer to everyone. The Dedicator waives notice of acceptance.
+       An act this Dedication permits may accept the offer. The offer also binds
+       and is made on behalf of everyone Section 7.2 names. It survives any
+       transfer or the Dedicator's death or dissolution, and can be accepted for
+       the full term of each right it
        concerns, including a right on which rests a claim it concerns. A
        response that proposes different terms does not end the offer. This
        Dedication limits no permission by field of endeavour, jurisdiction,
