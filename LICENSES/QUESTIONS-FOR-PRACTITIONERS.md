@@ -71,7 +71,7 @@ be one of the five. **The question:** which artefacts would you put outside all 
 there a word that would cover them without reaching things that are not artefacts of processing?
 
 **The 1.4 draft answers this part (trial T95).** The list in §1.7, §6.4 and §8.4 now ends *"output, or
-other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. A physical product made from an
+other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. Take an intermediate score vector produced from the Work. One run passes it straight to a sampler and discards it. Another writes the same values to disk and reloads them. Would persistence change your classification under §§1.7 and 6.4, or only what you can inspect afterwards? A physical product made from an
 output is left out on purpose, to avoid suggesting that manufacture is licensed merely because the design came from an output. The particular claim, the infringing feature and the Dedicator’s ownership or control must still be assessed (§§8.4–8.5).
 *"artefact"* was tried first and dropped for that reason. **What remains:** is there an artefact of
 processing in your work that is neither data nor an output? For an agent, answer for each part: the
