@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -29,6 +29,50 @@ source / object / documentation に加えて **data / metadata / audiovisual** �
 | `e2e/.../homepage-baseline-chromium-linux.png` | 対象（テストの基準画像） |
 
 **自分の声や演奏を録音したものに適用するとき**（このリポジトリの BGM は AI が生成したもので、人の実演は入っていない）: 1.4 の §1.2 は Moral Rights を著作者の権利として定義する。財産的な実演家の権利は §1.5 の Covered Rights（*"rights in performances"*）に入るが、実演家の人格権（WPPT 5 条、日本の著作権法 90 条の 2・90 条の 3 など）が、Covered Rights として手放されるのか、§12 で放棄されるのか、§1.5 が除く *"personality"* の権利としてどちらにも触れられないのかを、本文が決めていない（errata E92）。確定した ACD-1.5 は Moral Rights に実演家の権利を含めた（1.5 の 1.5・CHANGES の 2）。
+
+**先に著作権の管理団体（GEMA・JASRAC など）へ預けた作品に適用したとき**（2026-12-30 追加・issue 22292）。英語で答える。
+
+> **English (ACD-1.4): the author belongs to a collecting society. Can the society still charge You, or object to training?**
+>
+> **For rights the author had already handed over, yes. ACD-1.4 cannot give what the author no longer holds, and it does not tell
+> You so (errata E107).** This matters for music, recordings, pictures and prose inside a Work. For program code we expect it to
+> be rare.
+>
+> | When the author joined the society | What ACD-1.4 gives You |
+> |---|---|
+> | Before applying ACD-1.4, and the mandate is exclusive and still runs | Nothing for the rights in the mandate. Section 2.7 reaches *"only rights the Dedicator holds, now or in future"* |
+> | Before, but the rights come back later | The rights that came back: Section 1.5 covers every right the Dedicator *"holds or may come to hold"* |
+> | After applying ACD-1.4 | Everything Sections 3 and 4 gave. Section 2.8 binds a person to whom a Covered Right *"is transferred"*, to the fullest extent the law permits; 1.4 does not name an exclusive licensee, and a society's mandate is often one (errata E103), so whether the society is bound is not settled by the words |
+> | Before, but the mandate leaves some uses to the member | Those uses only. In the EU a member may keep [*"the right to grant licences for non-commercial uses"*](rounds/2026-12-05-de-urhg-31-vgg-11-crm-directive-5-exclusive-and-cmo-snapshot.txt#L34-L34); a use for profit stays with the society |
+> | Never, but a law puts a levy on devices or media | You pay the levy when You buy the device, whatever the licence says. Section 3.2 gives up the Dedicator's own claims, not the levy |
+>
+> Section 3.2 does say that the surrender includes *"any right to compensation, remuneration, levy, or royalty arising from any use of the
+> Work"*. That sentence is about rights the Dedicator holds. It does not stop a society that holds them.
+>
+> **Training is the live case.** GEMA's model contract gives it the power to
+> [declare a text-and-data-mining reservation](rounds/2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt#L15-L15) for its members' works, and GEMA says it
+> [has done so publicly](rounds/2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt#L19-L19). Sections 6.2 and 6.3 do not remove it: a Reservation that another rightsholder made
+> *"in exercise of rights of their own"* is one the Dedicator *"has no power to withdraw"*. On 11 November 2025 a Munich court of first
+> instance ruled for GEMA against OpenAI over song lyrics held in a model (42 O 14139/24;
+> [report by the European Audiovisual Observatory](https://merlin.obs.coe.int/article/10428), which called the judgment not yet final). We cite it
+> only to show that a society does bring such claims; nothing we read says how the court would treat a work under an open licence.
+>
+> **Does the author break a promise by staying a member?** ACD-1.4 does not say. In Section 5.1 the Dedicator promises not to *"authorise or
+> assist"* anyone to assert a Covered Right, and one can ask whether paying members do that. ACD-1.6 answers it: a mandate that
+> stays on its old terms is allowed, and the Dedicator promises to name the society, the material and the rights (its Section 2.5(a)).
+>
+> **Is this special to ACD?** No. A song entrusted to a society and then released under MIT has the same problem. None of the 56 approved
+> texts we compared mentions collecting societies ([note](rounds/2026-12-09-cc-by-4-0-s2b3-collecting-society-cc0-contrast-spdx-snapshot.txt#L15-L15)). CC BY 4.0, which OSI has not reviewed, does: it waives royalties
+> [*"whether directly or through a collecting society"*](rounds/2026-12-09-cc-by-4-0-s2b3-collecting-society-cc0-contrast-spdx-snapshot.txt#L20-L20), to the extent possible.
+>
+> **Criterion 1 of the Open Source Definition** says that the *license* shall not require a royalty. ACD-1.4 requires none. The society's
+> claim comes from a right that the person applying the licence did not have.
+>
+> **What people can do.** An author should leave entrusted works out, or mark them with a notice that names their own terms
+> (Section 16.2; [`ADOPTING.md`](ADOPTING.md)). A user of music should look the title and the author up in the society's public catalogue, where there is one. A
+> notice of ACD-1.4 alone does not show that nobody else holds the rights (Section 13.2). No lawyer has read this answer.
+
+**なぜ足すか**: 正誤表 E107 と採用の手引きは、採る人に「預けた作品は外せ」と言う。利用者の側から「請求は来るのか」と問う審査者に、答える所が無かった。**逆側**: (1) 出す版に在る欠陥を、索引から 1 つ多く見せる。1.4 は、どの素材が預けられているかを知らせる約束も持たない。(2) ミュンヘンの判決は、今日 2026-12-30 に欧州視聴覚観測所の要約の頁で読んだだけで、判決の原文も、控訴の帰結も確かめていない。(3) JASRAC の約款は読んでいない。題に名を挙げたのは、日本の読者が最初に思い浮かべる団体だからである。(4) 後から会員になった場合に団体が服するかは、§2.8 の *"to the fullest extent the law permits"* が各国の法に預けている。米国では、署名の無い非独占の許諾が後の譲受人に勝つかが開いている（正誤表 E79）。
 
 **埋め込みメタデータを「別扱い」にしない**のは意図的である。AIO 層は「同じ主張がどの面でも
 一致していること」で成立しており、本文だけ自由でメタデータだけ許諾が違う、という状態は
@@ -264,6 +308,45 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 
 **Primary-source map.** California Family Code §1100(b) and *In re Marriage of Worth* (195 Cal.App.3d 768) are recorded with the California source; Japan Copyright Act arts. 64–65, France Intellectual Property Code art. L121-9 and Civil Code art. 1422, and Texas Family Code sections 3.102 to 3.104 are recorded in [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md). The register distinguishes what each source says from what cannot be inferred about ACD. No legal opinion or OSI determination is implied.
 
+**作者が結婚していて、配偶者は同意していないとき**（2026-12-30 追加）。夫婦の財産を共有とする法が在る所で、無償の献呈は「贈与」として取り消されうるのか。英語で答える。
+
+> **English (ACD-1.4): the author is married, and the spouse never agreed. Can the spouse undo the Dedication?**
+>
+> **We found no court that has decided this for any free licence. In France the law favours You, as we read Article L121-9. In California the question is open,
+> and ACD-1.4 cannot close it. A work applied by the company that owns the rights does not raise it.**
+>
+> Some laws treat what a couple earns during the marriage as belonging to both, and do not let one of them give it away alone. ACD-1.4 is
+> given for nothing, so one can ask whether it is a gift of that kind.
+>
+> | Where | Who controls the copyright | Can one spouse give it away? |
+> |---|---|---|
+> | France | The author alone. Article L121-9 of the Intellectual Property Code keeps with the author, whatever the marriage contract says, the right to disclose the work and *"to fix the conditions of its exploitation"*; only the money earned follows the couple's property rules ([translation](https://french-business-law.com/french-legislation-art/article-l121-9-of-the-french-intellectual-property-code)) | A spouse cannot give away common property alone (Civil Code, Article 1422) (summary; no copy in rounds/), but Article L121-9 takes the decision to license out of that rule, as we read it |
+> | Louisiana | The author alone. *Rodrigue v. Rodrigue*, 218 F.3d 432 (5th Cir. 2000): only the author-spouse may [*"transfer, alienate, and encumber the copyright"*](https://www.ca5.uscourts.gov/Opinions/pub/99/99-30334.cv0.wpd.pdf); the other spouse shares in the money | The case is not about gifts, and it left open what duty of care the author owes the other spouse |
+> | California | A copyright on a work written during the marriage is community property (*[In re Marriage of Worth](https://law.justia.com/cases/california/court-of-appeal/3d/195/768.html)*, 1987). The court did not discuss control | **Open.** [Family Code 1100(b)](https://california.public.law/codes/ca_fam_code_section_1100) forbids a gift of community personal property *"without the written consent of the other spouse"*. Under an earlier version of the rule, such a gift was valid until the spouse acted, and could then be undone: all of it during the marriage, half of it afterwards (*[Harris v. Harris](https://scocal.stanford.edu/opinion/harris-v-harris-29854)*, 57 Cal.2d 367 (1962)) |
+> | Japan | What a spouse acquires in their own name during the marriage is that spouse's own property (Civil Code, Article 762(1)) (summary; no copy in rounds/) | Yes, as we read it |
+>
+> **Two reasons why You may keep the licence even in California.** Neither has been tested on a free licence.
+>
+> 1. *Rodrigue* reasons from the federal Copyright Act, and a California court could follow it.
+> 2. Even if the spouse is a co-owner, the US Copyright Office describes the general rule as follows: one co-owner may [*"grant a nonexclusive license to
+>    use the entire work without the consent of other co-owners"*](https://www.copyright.gov/policy/pro-licensing.pdf), and owes them a share of what was paid.
+>    Section 4 is a non-exclusive licence. The surrender in Section 3 gets no help from this rule, and does not carry Section 4 with it (Section 4.4).
+>
+> The author has also promised not to *"authorise or assist any other person to assert"* a Covered Right against You (Section 5.1). That
+> promise binds the author, not the spouse.
+>
+> **What the text says about the spouse.** Nothing by name. Section 2.7 reaches *"only rights the Dedicator holds"*, so a share that belongs to
+> the spouse is not given by the author's notice, and Section 13.2 does not promise that there is no such share. A spouse who receives the
+> copyright later, for example in a divorce, takes it subject to the Dedication, *"to the fullest extent the law permits"* (Section 2.8). A share the spouse already held as community property was never the Dedicator's to give (Section 2.7), and Section 2.8 does not reach it.
+>
+> **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence given for nothing by a married author meets the same rule. One thing is
+> harder here: Section 3 gives the right itself away, which looks more like a gift than a licence does.
+>
+> **What people can do.** The spouse can sign a one-line consent, or apply the same Dedication to whatever share they have (Sections 1.4 and
+> 16.3). A user need not ask: ACD-1.4 sets no such condition, and we know of no project that checks. No lawyer has read this answer.
+
+**なぜ足すか**: 献呈は撤回できないと 8 か所で言い、贈与として読まれる場合の取り消し（忘恩・方式・債権者）には答えが在るのに、**作者の配偶者**はどの冊にも出てこなかった。**逆側**: (1) どのライセンスにも在る穴を、ACD の頁で先に見せる。(2) 判決と条文は、2026-12-30 に道具がモデルを通して返した字か要約で読んだ。写しは `rounds/` に無い。フランスの 1422 条は[解説](https://www.actu-juridique.fr/civil/nullite-dune-donation-de-bien-commun-par-un-seul-des-epoux-outrepassant-ses-pouvoirs/)が引く字、日本の 762 条 1 項は[弁護士の頁](https://www.mc-law.jp/rikon/27378/)が引く字である。(3) 「判決を見つけていない」は、英語とフランス語で数回引いた範囲のことで、無いことの証明ではない。(4) 特許は扱っていない。カリフォルニアでは特許も夫婦の財産と推定された例が在る（Enovsys v. Nextel・連邦巡回区 2010・[解説](https://ipwatchdog.com/2011/11/07/what-if-the-spouse-of-every-inventor-living-in-a-community-property-state-has-an-undivided-interest-in-an-invention/id=20257/)で読んだ）。(5) テキサス・スペイン・イタリアなど、ほかの共有制の法は当てていない。
+
 ### A27. 適用した人が亡くなったら／会社が売却・破産したら、受け取った許諾はどうなるか
 
 **本文は、法が許す最大限まで承継人等を拘束すると書く**（どこまで効くかは法域による・A9）。 §2.8 は *"This Dedication, in respect of the Work, binds"* と、Work について Dedication 全体で **Dedicator の承継人・譲受人・相続人・遺言執行者や遺産管理人（personal representatives）**、および Covered Right や §8 が届く特許請求項の移転先を、法の許す最大限まで拘束すると述べる。移転先は *"takes subject to it to that extent, Section 6 included"* —— 法の許す限り、Reservation（学習の opt-out）を置いて取り戻すこともできない。§15.5 は *"person"* が団体（entity）を含むと定めるので、会社が売却されて権利を受け取る法人も移転先である。
@@ -277,6 +360,37 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 （`ACD-1.0.jurisdictions.md` §5）。米国での個別の付与への否認の適用を含め、米国の外についても、**それで足りるかは我々には判断できず、法律家の確認は無い**
 （`QUESTIONS-FOR-COUNSEL.md` 問 8・米国倒産法 §365(n) の保護が国をまたぐ事件で衡量に
 なった *Jaffé v. Samsung* を含む）。
+
+**当てる前から担保に入っていたとき**（2026-12-30 追加）。会社が融資を受け、著作権と特許を担保に入れた後で ACD を当てた。返せなくなって貸し手が権利を売ったら、使う人の許しは残るのか。上の売却と破産は**当てた後**の話で、これは**先に在った**権利の話である。英語で答える。
+
+> **English (ACD-1.4): the company had already pledged the copyright and patents to a lender. If the lender forecloses, do You keep the licence?**
+>
+> **ACD-1.4 cannot remove a lender's earlier interest, and it does not claim to.** Section 2.7 reaches *"only rights the Dedicator holds"*, and Section 13.2
+> does not promise that nobody else has a claim. In the United States a user may still keep the licence by one of the three routes below. We found no
+> decision that applies any of them to a licence offered to the public, open source or not.
+>
+> | Route (United States) | What it needs | Where it may fail for ACD |
+> |---|---|---|
+> | The lender agreed | A security interest continues after a licence *"unless the secured party authorized the disposition free of the security interest"* ([UCC 9-315(a)(1)](https://www.law.cornell.edu/ucc/9/9-315)) | The loan agreement decides, and a user cannot see it |
+> | Ordinary course of business | *"A licensee in ordinary course of business takes its rights under a nonexclusive license free of a security interest"* that the licensor created, *"even if the security interest is perfected and the licensee knows of its existence"* ([UCC 9-321](rounds/2026-12-05-us-ucc-9-321-licensee-ordinary-course-snapshot.txt)) | The licensor must be in the business of licensing that kind of thing, and the licence must fit usual practice. A company that often publishes open source fits better than one that gives away its only product as it fails |
+> | Signed writing | For copyright, a non-exclusive licence prevails over a conflicting transfer if a signed writing shows it and it was taken in good faith before the transfer was recorded and without notice of it ([17 U.S.C. 205(e)(2)](rounds/2026-11-30-us-17-usc-205-e-snapshot.txt)). A mortgage of a copyright counts as a transfer ([17 U.S.C. 101](rounds/2026-11-19-us-title-17-35-and-dsm-2-3-7-snapshot.txt#L32)) | An ACD notice need not be signed (Section 16.2), and a lender who recorded first is not displaced |
+>
+> **Which rules apply depends on registration.** In the Ninth Circuit, an interest in a registered copyright is perfected at the Copyright Office, and one in an
+> unregistered copyright under state law ([*World Auxiliary Power*](https://law.justia.com/cases/federal/appellate-courts/F3/303/1120/505704/), 2002). For patents the same court looked to state law
+> ([*Cybernetic Services*](https://law.justia.com/cases/federal/appellate-courts/F3/252/1039/500030/), 2001). Whether the ordinary-course rule also protects a licensee of a *registered* copyright is a question we have not found answered.
+>
+> **What the three footings add.** Little against the lender. The second route speaks of a non-exclusive licence, which is Section 4 (and Section 8 for patents), and not of
+> the surrender in Section 3. The promises in Section 5 bind the Dedicator. Section 2.8 binds a person to whom a Covered Right, or a patent claim that Section 8 reaches, is transferred only *"to the fullest
+> extent the law permits"*, and a buyer at a foreclosure sale can say that the lender's interest came first.
+>
+> **Is this special to ACD?** No. MIT, Apache-2.0 and every other licence granted by a borrower meets the same rules, and none of them lifts a lien. One thing may be harder
+> here: giving up every right looks less like ordinary licensing than a permissive licence does.
+>
+> **What people can do.** A borrower should read the loan agreement before applying ACD, and get the lender's written release for the Work. The lender can
+> also apply the same Dedication to whatever it holds or may come to hold (Sections 1.4 and 16.3), which answers the question for its own rights. A user
+> need not ask: ACD-1.4 sets no such condition (Section 2.3). No lawyer has read this answer.
+
+**なぜ足すか**: 売却・相続・破産・後の独占の被許諾者には答えが在るのに、**ACD より先に在った担保**は、出す版の答えのどこにも無かった。**逆側**: (1) どのライセンスにも在る穴を、ACD の頁で先に見せる。(2) UCC は州ごとに採る模範の法で、字は州で違いうる。§9-315 と 2 つの判決は、2026-12-30 に道具がモデルを通して返した一部の字で読み、写しは `rounds/` に無い。(3) 「判決を見つけていない」は、英語で数回引いた範囲のことで、無いことの証明ではない。(4) 米国だけを扱う。日本（著作権法 63 条の 2 と質権の登録）、英国、ドイツの優先の規則は当てていない。(5) 上の表の「当たりにくい場面」は我々の読みである。
 
 **それでも残る限界を書く。** 人格権（§12）は法域によって**相続され、放棄も譲渡もできない**
 とされる。フランスのように人格権が強い法域では、相続人が氏名表示や同一性保持を主張する
@@ -393,6 +507,41 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 （`ACD-1.4-CHANGELIST.md`「外部の AI による敵対的レビューを当てた結果（2026-11-01）」節）。
 **審査者が同じ問いを立てうることは変わらない** —— 1 条だけ読む読者のために、ここに書く。
 
+**適用した本人が、後から「公正な報酬」を請求できるか**（2026-12-30 追加）。ドイツなどの法は、著作者の報酬の請求権を前もって放棄できないとする。英語で答える。
+
+> **English (ACD-1.4): some countries say that an author cannot give up fair pay in advance. Can the author come back and charge You?**
+>
+> **For software, the EU rules on fair pay leave computer programs out. For other material, EU and German law make room for an author
+> who gives the work to everybody for free. The case that stays open is an author who is not the Dedicator.**
+>
+> **What the text does.** ACD-1.4 asks for no payment (Sections 4.1 and 10.1). The author gives up *"any right to compensation,
+> remuneration, levy, or royalty arising from any use of the Work"* (Section 3.2), as far as the law allows (Section 3.1), and promises
+> not to bring a claim that treats a permitted use as wrongful, with a few named exceptions (Section 5.1). Those words cannot beat a law that
+> forbids giving up the claim, so the answer has to come from the law:
+>
+> | Law | The rule on pay | What it says about free licences |
+> |---|---|---|
+> | EU, Directive 2019/790 | Authors who license or transfer their exclusive rights are to receive *"appropriate and proportionate remuneration"* (Article 18), and may ask for more later (Article 20) | Recital 82: nothing in the Directive prevents *"non-exclusive free licences for the benefit of any users"*. Article 23(2): Articles 18 to 22 *"do not apply to authors of a computer program"* (copies: [18](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L14-L14), [23](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L24-L24), [82](rounds/2026-12-03-eu-dsm-2019-790-art-18-23-recitals-72-82-snapshot.txt#L30-L30)) |
+> | Germany, Copyright Act | The claims to fair pay and to a further share cannot be waived in advance ([Section 32](https://www.gesetze-im-internet.de/urhg/__32.html), [Section 32a](rounds/2026-12-13-de-urhg-32a-2-3-bgb-111-snapshot.txt#L16-L16)) | Subsection 3 of both says it in the same words: the author may grant everybody a simple (non-exclusive) right of use free of charge. [Section 69a(5)](https://www.gesetze-im-internet.de/urhg/__69a.html) takes computer programs out of Sections 32 to 32g altogether |
+> | India, Copyright Act | The author of a literary or musical work used in a film may not *"assign or waive the right to receive royalties"* that are shared with *"the assignee of copyright"* ([copy](rounds/2026-12-05-in-copyright-act-1957-s18-19-21-30-57-snapshot.txt#L15-L15)) | No sentence about free licences in the part we hold |
+>
+> The German sentence fits the licence in Section 4. It does not speak of the surrender in Section 3; Section 4 stands without it
+> (Section 4.4).
+>
+> **Where You could still be asked to pay.** A company applies ACD-1.4 to music or text that it bought cheaply from a freelancer. In
+> Germany, Section 32a(2) of the Copyright Act lets an author whose pay is strikingly low claim directly from a third party further down the licence chain who
+> earned the money. The exception for free licences is about what *the author* grants, and here the author granted nothing to the public.
+> The company cannot give up the author's claim (Section 2.7) and does not promise that there is none (Section 13.2). We do not know
+> how a court would treat a user who got the work for free. For programs, Section 69a(5) rules out this claim.
+>
+> **Is this special to ACD?** No. A company that releases the same music under MIT leaves the user in the same place, and the author's own free
+> licence is protected in the same way under either text.
+>
+> **Criterion 1 of the Open Source Definition** says that the license shall not require a royalty. ACD-1.4 requires none; a claim of this
+> kind comes from a statute. Collecting societies and levies on devices are a different question. No lawyer has read this answer.
+
+**なぜ足すか**: §3.2 は報酬の請求権まで手放すと書くので、「法が放棄を許さない国では、その文は空ではないか。作者は後から請求できるのか」と問われる。材料は日本語の記録（[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3・想定問答 meta の Q16 の追記）に在ったが、審査者が読む英語には無く、プログラムを外すドイツの 69a 条 5 項はどの冊にも無かった。**逆側**: (1) 会社が当てて作者が別に居る場面を、自分から 1 つ見せる。(2) 32 条 3 項と 69a 条 5 項は、2026-12-30 に道具がモデルを通して返した字で読んだ。写しは `rounds/` に無い。(3) 「プログラムには無い」は、指令 23 条 2 項とドイツの条文から言えることで、ほかの加盟国の国内法は 1 つずつ当てていない。前文 82 は条ではなく、裁判所を縛る字ではない。(4) インドの条文は譲り受けた人と分ける使用料の話で、無償で万人に許した場面に当たるかは確かめていない。
+
 **Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
 
 **適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
@@ -445,6 +594,66 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A company practices a patent claim in the dedicated tool and in an unrelated device. Does coverage of the first use clear the second? Section 8.3 ties coverage to the acts described by §§8.1 and 8.4. Identify the product, feature and act for each use. A claim number shared by the two examples cannot substitute for that analysis. [§8.3](ACD-1.4.txt#L407-L409)
 
 **適用例（ACD-1.4）**　ACD を適用したツールと無関係な装置の双方で同じ特許請求項を実施しても、ツールについての許諾だけで装置の実施まで許諾されたとは判断できない。§8.3 に従い、それぞれの製品のどの機能について、どの行為が §8.1 または §8.4 に該当するかを確認する。
+
+#### A32 の続き —— 適用したとき、特許はまだ出願中だった。登録の前の利用の分を後から請求できるのか。出願を売られたら、買った側は利用者を止められるのか（2026-12-30 追加・issue 22291）
+
+> **English (ACD-1.4):**
+>
+> **If the Dedicator still holds the application when the patent is granted, the patent licence covers You from then on. A charge
+> for the time before grant is not named, and we read the promises as reaching it. If the application is sold before grant, ACD-1.4
+> has a gap, and we say so (errata E106).**
+>
+> Section 8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or in future, that those acts would
+> infringe"*. It does not use the word *application*. Suppose a company releases a compression library under ACD-1.4 while its
+> patent application on the method is pending.
+>
+> | What happens next | Can You be charged or stopped? |
+> |---|---|
+> | The patent is granted to the company | No, for acts Sections 8.1 and 8.4 reach. A claim that comes into being later is owned *"in future"*, and nobody has to apply the Dedication again |
+> | The company asks for a royalty for the months between publication of the application and grant | We read it as promised away, but no sentence names it; see below |
+> | The company sells the application, and the patent is granted to the buyer | **Perhaps yes, by the buyer.** The company never owned the granted patent. Section 2.8 binds a person to whom *"a patent claim that Section 8 reaches"* is transferred, and whether a claim in an application is one already is not settled by the words |
+> | The company sells the patent after grant | The buyer takes subject to the licence, *"to the fullest extent the law permits"* (Section 2.8) |
+>
+> **The time before grant.** Some laws give an applicant money for that period. In the United States a patent includes
+> [*"the right to obtain a reasonable royalty from any person who,"*](rounds/2026-12-13-us-35-usc-154-d-provisional-rights-snapshot.txt#L14-L14) after publication and before issue, makes, uses or sells the invention with
+> actual notice of the application. Japan's Patent Act has a similar claim, against a person who works the invention as a business
+> after a warning or with knowledge ([Article 65(1)](rounds/2026-12-14-jp-tokkyoho-33-34-34-3-65-e-gov-api-v2-snapshot.txt#L35-L35)); it can be used only after registration ([Article 65(2)](rounds/2026-12-14-jp-tokkyoho-65-2-3-34-2-e-gov-api-v2-snapshot.txt#L15-L15)).
+> Such a claim is not one for infringement, so it may fall outside Section 8.1. That is also why the second sentence of
+> Section 5.1 matters. There the Dedicator promises not to assert any claim that treats a permitted use of the Work as wrongful
+> *"or as without legal basis"*. What it leaves out is a claim *"for patent infringement (Section 8)"*. A claim that is not for
+> infringement stays inside the promise, and Section 15.1 prefers the reading that grants more to You.
+>
+> The other reading is that the exception means patents as a whole, since it points to Section 8, and that a statutory payment
+> does not call the use wrongful. The words do not exclude it.
+>
+> **The sale before grant.** This is a real gap, not only a doubtful reading. An application can be sold separately from the patent
+> it may become: Article 33(1) of Japan's Patent Act and [Article 71](rounds/2026-12-13-epc-71-74-application-transfer-licence-law-applicable-snapshot.txt#L14-L14) of the European Patent Convention say so. ACD-1.4 does not make the
+> Dedicator promise to sell it only subject to the Dedication. ACD-1.6 and the 1.7 draft close this part (the licence only where the Dedicator controls the claim at some time; the promise either way — known-limits #25): they count a patent
+> granted on an application the Dedicator owned or controlled, and they bind the person who takes the application
+> (Sections 1.7, 7.2(b) and 7.5). They leave the charge for the time before grant to each country's law.
+>
+> **Do approved licences say more?** Not the ones we checked for this answer. Apache-2.0, MPL-2.0 and GPL-3.0 grant patent
+> licences, and none of the three mentions a patent application. One licence sent to `license-review` in 2013 did: its definition covered
+> [*"all claims in issued patents or pending patent applications"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L92-L92). It was not approved; its submitter stopped the process. In
+> the messages we keep, one concern is that patent provision's
+> [*"broad reach across the UC system"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L51-L51), a university's. Nobody objected to naming applications.
+>
+> **The Open Source Definition.** No criterion asks a licence to bind a person who is not the licensor. The gap is a limit on what the
+> grant achieves, and it is the same kind of limit as a patent held by a stranger (Section 8.5).
+>
+> **What people can do.** A Dedicator with an application pending can say so next to the notice, and can sell the application only
+> in writing and subject to the Dedication. A recipient who cares can search published applications under the Dedicator's
+> name; an application that is not yet published cannot be found. No lawyer has read this answer.
+
+**なぜこの答えを足すか**: 特許の条を読む審査者は、「後から出てくる特許」を最初に試す。正誤表 E106 は 2026-12 に欠陥として記録したが、問いの形では、想定問答にも質問の索引にも無かった。書く途中で、E106 (ii)（補償金の請求）は §8.1 だけを当てていて、§5.1 第 2 文を当てていなかったと分かった。例外の語は「特許」ではなく「特許の侵害の請求」なので、侵害でない請求は約束の中に残る読みが立つ。同じ日に E106 へ 1 文足した。
+
+**逆側**:
+
+- **穴を 1 つ、審査者の索引に載せる。** 出願の売却（E106 (i)）は 1.4 では閉じず、読みでも救えない。
+- **§5.1 の読みは弱い所が在る。** 「§8」と括弧で指すので、例外は特許の全部だと読む人は出る。§1.5 も特許の権利を Covered Rights の外に置き §8 へ送る。米国の実施料は発行された特許の一部とされるので、逆に §8.6 の不行使の約束が届く読みも在り（E106 の逆側）、どの道で守られるかは定まらない。
+- **日本の 65 条 3 項は助けになるかもしれないが、当てていない。** 仮通常実施権を持つ者には補償金を請求できないと定める。通知だけの許諾が仮通常実施権に当たるかは確かめていない。
+- 「出願」の語が無いことを確かめたのは、手元の全文 3 本（Apache-2.0・MPL-2.0・GPL-3.0）だけで、承認済みの全部ではない。
+- Tidepool が提出者の側で止まったことは [`ACD-1.0.review-readings.md`](ACD-1.0.review-readings.md) §1.166 の記録による。出願の語が理由だったとは書いていない。
 
 ### A33. ACD のファイルのタグを残したまま手を入れた。自分の改変分まで ACD になるのか
 

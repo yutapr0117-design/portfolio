@@ -183,6 +183,40 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 | **3.2** | §3.1 の放棄と §3.3 の waiver は**存続期間全体**（期間の延長・回復・復活を含む）について行われ、Work の利用から生じる**補償・報酬・課金（levy）・使用料の請求権**も含む | 期間の延長・回復で後から生える権利や、私的録音録画補償金のような**後から生える請求権**を残さないための条。EU の Directive 2006/115/EC 5 条は、著作者・実演家が録音物・映画の貸与権を製作者に移転した場合について、貸与の衡平な報酬請求権を放棄できないと定める（5 条 2 項）。§3.2 は *"The surrender in Section 3.1, and any waiver under Section 3.3, are made"*（T117 で §3.3 の放棄も名指した） と §3.1 に錨を下ろしている。記録はそこから、§3.1 の限定（*"to the fullest extent permitted by the law of each jurisdiction"*）がそのまま及ぶと読み、本文を変えていない。**逆側**: 単独で読むと、指令が放棄できないとするものまで手放すと読める。そこで記録は、その条文を審査者より先に引いている。国内法には指令より先へ進むものがある（ドイツは貸与・公貸に報酬請求権を与える）。情報社会指令 2001/29 の 5 条 2 項 (a)(b) は、紙への複写・私的複製の各例外に公正な補償の条件を置くが、補償を放棄できるかは言わない（2026-11-30 に原典を当てた・`ACD-1.0.jurisdictions.md` §6a）。**私的複製の補償**については、別の AI（ChatGPT・PR 5848 の作者）が [Luksan 判決の公式全文](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62010CJ0277)を読んだと書く（2026-12-01・我々は未読・写しは rounds に無い）。同 AI の読みでは、89・99・100〜107 段落と主文 3・4 により、映画の主たる監督の 5 条 2 項 (b) の補償は放棄できず、製作者への移転の推定も許されない。この射程の補償には §3.1 の法の限定が働くという材料で、他の報酬すべてへ一般化しない。旧記録の判決未読と今回の AI の照合は区別し、本人・弁護士の検討済みとはしない（`ACD-1.0.jurisdictions.md` §6a）。どの国内法がどこまで及ぶかは判断していない。**例**（2026-11-30・別の AI（ChatGPT）の PR 4578 の場面を 72 が本文に当てて載せた）: 保護期間が後に復活しても、§3.2 は [*"including any extension, restoration, or revival of term"*](ACD-1.4.txt#L210-L214) で放棄と waiver を復活した期間にまで及ぼす。復活した権利が Covered Rights に当たるか、復活が生じたかは本文が決めない。surrender は §3.1 に従い、その法域の法が許す限りで与える。surrender を認めず waiver を認める法域では §3.3 の waiver が別に働き、§3.2 はその waiver も復活した期間へ及ぼす。waiver にまで §3.1 の公有化の成功を要件として加えない（PR 5709）。**欠陥（errata E96・2026-11-30）**: *"arising from any use of the Work"* に時の限りが無く、*"for the full term"* は権利の続く長さを言うだけなので、適用の前の侵害についての損害の請求も放棄すると読める。既に生じた請求をこの形で放棄できるかは法の問いで、法律家に確かめていない（`QUESTIONS-FOR-COUNSEL.md` の問い 1 (n)）。重さは Low —— 受け手を害さず、過去の侵害者への請求を残すつもりの Dedicator を驚かせうる。逆側: 過去の請求も含めて全部手放すのが献呈の意図どおりという読みがあり、時点の句を足すと、前の受け手への請求は残るという読みを開く（T174 の逆側）。採用者には `ADOPTING.md` の「What you cannot get back」と FAQ A13 が適用の前に知らせる。1.5 草案でも開いている（試作 T174・門の読みの後の議題） |
 | **3.3** | Covered Right の放棄（surrender）は許さないが **waiver は許す**法域では、Dedicator はその権利を waive する | surrender は許さず waiver は許す、という法域差を条文の側で拾う。waiver も許されない法域で条が無効とされれば、§15.2（1.0 の §15.4）が適用される。まずその法域で有効になる最小限の改変を行い、それができなければその法域に限って切り離す。§4 は §3 が有効かに関わらず与えられる（§4.4・T128 で *takes effect* を外した）。1.4 の確定前検証の前倒しは、§3.3 の条件を他の条の失敗ではなく**法域の法の状態**と見た。§3.1 は自分で射程を限っているので、「失敗する」のではなく「届かない」からである。だから §2.4 の *"none is conditioned on another being effective or on another's failure"* には当たらないとした。**逆側**: これは読みであり、§2.4 を文言どおりに当てる審査者は同じ問いを立てうる。§2.4 に約 15 語を足す案は、語数の費用（B3）と引き換えになるので採らなかった。記録と想定問答で答える。**例**（2026-11-30・別の AI（ChatGPT）の PR 4579 の場面を 72 が 1.4 の本文に当てて載せた）: 公有化は許さないが waiver は許す法域では、§3.3 が waive する。そこで Work を public domain と呼ぶかを決めなくても、独立に与えられた §4 の許諾を使える（§4.4）。waiver も許されない法域では、どちらの呼び方も他の許しの効果を決めない |
 
+### Some countries charge a fee for using works in the public domain. Does giving up the copyright expose recipients to it? (English, added 2026-12-30)
+
+*Reference material (issue #22347); the owner answers in their own words.*
+
+**In three of the four laws we read, probably not. In Argentina we cannot say. ACD-1.4 itself asks for no fee, but it cannot stop a state from asking for one.**
+
+In a "paying public domain" country, a person who exploits a work after its copyright ends owes a fee to a public fund. The question touches ACD more than MIT or Apache-2.0,
+because those keep the copyright and license it, while Section 3.1 *"places the Work in the public domain in each jurisdiction that gives effect to such an act"*.
+
+| Country | What the law or the fund says | Does a surrendered program fall under it? |
+|---|---|---|
+| Senegal, [2008 law](https://oapi.int/wp-content/uploads/2025/04/Loisenegal.pdf), arts. 51 to 55 and 157 | The fee is due on works that entered the public domain *"à l'expiration des délais"*, when the terms run out | Not by those words: a surrender is not the end of a term |
+| Paraguay, [Law 1328/98](https://www.pj.gov.py/images/contenido/ddpi/leyes/ley-1328-del-98-derecho-de-autor-y-derechos-conexos.pdf), arts. 4, 54 and 55 | Programs are protected works. Exploiting a public domain work *"obligará al pago de una remuneración"* at a set tariff | Article 54 names one way in, the end of the terms. We found no article on surrender |
+| Uruguay, [Law 9739](https://impo.com.uy/bases/leyes/9739-1937), arts. 5, 14, 40 and 42 | Programs are protected works. Anyone may exploit a public domain work, but at the Council's tariffs and *"con toda fidelidad"* (faithfully) | Articles 14 and 40 name the end of a term, or no publication within ten years of the author's death. We found no article on surrender |
+| Argentina, [Resolution 15.850/77](https://www.argentina.gob.ar/sites/default/files/2023/02/resolucion-ndeg-15.850-77-y-modificatorias-y-complementarias.pdf) and the National Arts Fund's [page on who pays](https://www.argentina.gob.ar/cultura/fna/que-es/contribuyentes) | Under the heading "our contributors", the page lists *"titulares de licencias de programas de computación"* (holders of software licences), in a list that ends with all who use public domain works. It does not say on what ground the software companies pay | Open. The resolution speaks of works *"caídas en dominio público"* without saying how a work gets there. We found no rate for software in it |
+
+**What the text does in each case.**
+
+- **The country does not recognise the surrender.** Then the copyright stays, the Work is not in the public domain, and You hold the royalty-free licence in Section 4. There is nothing for the fee to attach to.
+- **The country recognises it and treats the Work like any other public domain work.** Then a fee could be due, and in Uruguay a changed copy could be challenged too. Sections 4 and 5 do not help, because they bind the
+  Dedicator and those who take from the Dedicator (§2.8), not the state. Section 3.2 gives up any *"remuneration, levy, or royalty"*, but only the Dedicator's own.
+
+**Is that an Open Source Definition problem?** Not in our reading. OSD 1 and 3 ask what *the license* requires. ACD-1.4 requires no payment and permits every change (§§4.1 to 4.3, 10.1). A state's fee is not one of
+its terms, and it would reach an MIT program too once its copyright runs out. The Unlicense, which OSI approved in 2020, also dedicates to the public domain and says nothing about this. Uruguay's fidelity rule is also the state's, not a term of ACD-1.4.
+
+**The honest cost.** For as long as the copyright would have lasted, a licence that gives nothing up does not raise the question at all. Here ACD is worse off than MIT, and a user in Argentina who wants certainty
+has to ask the fund. A few searches in English and Spanish returned no report of a fee charged on software whose author gave it up.
+
+**What this does not settle.** Algeria, Kenya, Rwanda, Côte d'Ivoire and the Republic of the Congo are [reported](https://en.wikipedia.org/wiki/Paying_public_domain) to have such a system; we have not read their laws. No lawyer has read this answer.
+
+**なぜ足すか**: 作者本人・管理団体・AI の対価の請求には答えが在るのに、**国の基金が「パブリックドメインに入ったこと」を理由に取る料金**は、法律家への問いの冊のパラグアイの 1 段落（`QUESTIONS-FOR-COUNSEL-LAW.md`）だけに在った。**逆側**: (1) MIT より不利になりうる国が在ると、自分から先に書く。(2) 4 か国の字は 2026-12-30 に道具がモデルを通して返した一部で、写しは `rounds/` に無い。セネガルの法は OAPI の頁に在る写しで読み、その後の改正は見ていない。(3) 「手放した作品は入らない」は、条文が期間の満了などを挙げることからの我々の読みで、判決も行政の答えも見つけていない。(4) アルゼンチンの頁の「プログラムのライセンスの保有者」は基金の納め手の一覧に在り、一覧の末尾が「パブリックドメインの作品を使う全員」である。プログラムの会社がこの料金を納めるのか、登録の料金など別の理由で納めるのかは、頁からは決まらない。
+
+**次の版で比べること（issue #22347）**: 手放す文（1.4 の §3.1、1.7 草案の 2.1）に、「パブリックドメインの作品の利用に料金を課す所では手放さず、許諾だけにする」を足すか。逆側: 受け手がその国の法を調べないと、手放されたのか許諾なのかが分からなくなる（いまの §4.4 は調べなくてよいと言う）。料金の無い国でも字が増える。採否は 5 人の判断。
+
 ## §4. LICENCE OF COVERED RIGHTS
 
 ライセンス。**§3 の失敗を条件にしない独立の許諾**であり、本文は §3 が効く法域でも並行して立つものとして書いている。条番号は 1.0 から動いていない。語が変わったのは §4.4（1.1・1.2）、§4.6（1.1・1.4）、§4.2・§4.3（1.4）、§4.4（1.4・T128 / T132）、§4.5 の第 1 文（*with this Dedication*・T97）と末文（T121）で（2026-11-27 訂正・確定した 1.4 の本文に当てた）、記録はどの変更も受領者が得るものを変えないとしている。放棄と許諾を同じ権利に並べられるかは、法律家への問い 1 として開いたままである。
@@ -314,6 +348,49 @@ point to, because it asks the recipient for nothing. In the court records that w
 
 **問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Nelson 氏の文は [`ACD-1.0.review-readings-5.md`](ACD-1.0.review-readings-5.md) の §1.400 で読み、逐条リファレンスの §5.3 の行へ反映すると書いたまま、審査者が読む英語の答えが無かった。**逆側**: 「約束しか無い」4 行は、我々が本文から拾った数で、法律家は確かめていない。§5.1 の第 2 文と §5.2(d) を黙っていれば気づかれにくいが、並べると弱い所が目に入る。
 
+### The Dedicator promises not to assert its rights. Can the state still prosecute a recipient for copying? (English, added 2026-12-30)
+
+*Reference material (issue #22358); the owner answers in their own words.*
+
+**Not for ordinary use of the Dedicator's own material, as we read the four laws below: the licence in Section 4 removes something that each of them needs. The promise in Section 5 alone would not do that,
+because it binds the Dedicator and not a prosecutor.**
+
+This was said against the Unlicense, the nearest approved text. Thorsten Glaser wrote on 2020-04-24, under the subject "veto against Unlicence":
+[*"Violation of copyright is still a criminal offence, even if not persecuted."*](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-April/004815.html)
+Josh Berkus asked for a *"qualified attorney"* to support the claim that
+[*"violation is a statutory crime even without prosecution"*](rounds/2020-05-to-06-license-review-unlicense-attorneys-cleared-observed.txt#L39-L39). None is on our record, and OSI approved the Unlicense.
+
+| Law | What the offence needs | Who can start a case |
+|---|---|---|
+| United States, [17 U.S.C. §506(a)](https://www.law.cornell.edu/uscode/text/17/506) | A person who *"willfully infringes a copyright"*, and more, such as commercial gain. Evidence of copying *"by itself"* does not prove that it was wilful | The government. We found no need for the owner's request in the section |
+| Germany, [Copyright Act, §§106 and 109](https://www.buzer.de/gesetz/4838/b13006.htm) | Copying or distributing *"ohne Einwilligung des Berechtigten"* (without the consent of the person entitled) | On request, or by the authority itself where it sees a special public interest |
+| United Kingdom, [CDPA 1988, s. 107(1)](https://www.legislation.gov.uk/ukpga/1988/48/section/107?view=plain) | An act *"without the licence of the copyright owner"*, with a copy that the person *"knows or has reason to believe"* is infringing | We did not check |
+| Japan, Copyright Act, [Article 123](rounds/2026-12-05-jp-chosakukenho-120-2-123-rmi-crime-complaint-snapshot.txt) | An infringement; a use within a permission is not one | For most of these offences, only on a complaint. There is an exception for some copying of works sold for a price |
+
+**What each part of ACD-1.4 does here.**
+
+- **The surrender (§3.1).** Where it works, no copyright is left to infringe.
+- **The licence (§4.1).** Where the surrender does not work, this is the licence or consent that the offence says is missing. It does not wait for the surrender to fail (§4.4). This is why Section 5 alone would not be enough.
+- **The promise (§5.1).** The Dedicator will not assert a Covered Right, or help another person to. We read that as covering a criminal complaint too, since §15.1 prefers the reading that gives You more, but **the text does not name one**.
+  If a Dedicator complained anyway, the promise would not stop the authority. The licence would still be the answer.
+
+**Where the answer is different.**
+
+- *Somebody else's material in the Work.* The Dedicator can license only its own rights (§2.7) and does not promise that the Work is clean (§13.2). For that material there is no licence from its owner, and the state of
+  mind that each law requires is what protects a recipient who did not know. MIT and Apache-2.0 leave the same gap.
+- *Offences that are not infringement*, such as those on circumvention or on removing rights information. §5.2 authorises, to the fullest extent the law permits, circumvention of measures applied by or on behalf of the Dedicator, in a use the Dedication permits; for notices see the
+  [question on 17 U.S.C. §1202](ACD-1.0.review-responses-boilerplate.md). Some of these laws do not turn on the owner's permission.
+- *If a court held the licence itself to be revocable or void*, only the promise would be left for later acts. We do not claim that this cannot happen ([`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md), the question on §2.5).
+
+**What supports this.** Stuart Langley, an attorney who had other doubts about the Unlicense, wrote:
+[*"I am not concerned of criminal charges or felony convictions from a practical standpoint."*](rounds/2020-05-license-review-unlicense-veto-observed.txt#L41-L41) The Unlicense left it to argument whether it grants a licence; Section 4.1 says that the
+Dedicator *"grants You"* one. **What counts against it.** Langley added that this was not the view of a German, EU or criminal attorney, and neither is ours: no lawyer has checked this answer, and we
+found no judgment on a public dedication and the criminal law. A reviewer may also ask why Section 5 does not name a criminal complaint.
+
+**なぜ足すか**: Unlicense の審査で実際に出た反対なのに、ドシエには経過の記録だけが在り、ACD-1.4 の条で答える英文が無かった。**逆側**: (1) 誰も ACD に向けて問うていない問いを自分から出す。(2) 米・独・英の条文は 2026-12-30 に道具がモデルを通して返した一部の字で、写しは `rounds/` に無い（独は公式の頁でなく buzer.de の頁）。Glaser 氏の 2020-04-24 の通も同じ読み方で、`rounds/` に写しは無い。(3) 日本の行の「許しの範囲の利用は侵害でない」は我々の読みで、写しに在るのは 123 条（告訴）と 120 条の 2 だけである。(4) 「約束だけでは止まらない」と先に書くので、§5 の弱さが目に入る。
+
+**次の版で比べること（issue #22358）**: 1.7 草案の 2.5（請求・行使をしない約束）に、告訴や処罰の求めをしないことを名指すか。逆側: 名指すと、名指さない行為が外れると読む種になり、検察を縛れないことは変わらない。採否は 5 人の判断。
+
 ## §6. MACHINE LEARNING, TEXT AND DATA MINING, AND MODEL TRAINING
 
 機械学習・TDM。**許諾であって制限ではない** —— 近年この種のリストに来る AI 関連ライセンスの大半が制限であるため、最も誤読されやすい。番号は 1.0 と同じ。1.0 から変わったのは主に**射程の語**である。誰の権利についての許諾か（§6.1・E19）、他の権利者が自分の権利でした留保をどう扱うか（§6.3・1.1）、どの成果物を覆うか（§6.4・E47）、「何も負わない」がどこまで及ぶか（§6.4・E70）、§6 が何を言い直しているか（§6.5・E36）の 5 点。
@@ -325,6 +402,50 @@ point to, because it asks the recipient for nothing. In the court records that w
 | **6.3** | Work についてされた Reservation を、**Dedicator がしたものでも他者がしたものでも**、適用の前後を問わず [*"to the fullest extent the Dedicator is able"*](ACD-1.4.txt#L348-L355) 撤回し、依拠を否認する。他の権利者が自分の権利でした留保については *"the Dedicator has no power to withdraw it"* と明記し、この条がその権限を与えるとも称さない。依拠の否認は *"the disclaimer of reliance is given in every case"*（この第 2 文は 1.1 で追加。T113 で *operates* を *is given* に替え、全法域で効くと言い切る形を外した —— §8.6・§12.2 と揃う） | Dedicator が実際に撤回できる第三者の留保（配布者の metadata、ホスティング側の既定の robots 指示など）は射程に残す。そのうえで、他者の権利まで処分するという誤読を消す。1.1 では「Dedicator の権限下の者が付けたもの」へ狭める案を採らず、撤回と依拠の否認を分けた。第 2 文が無いと、どの留保に届いたのかを確かめる負担が、それを知り得ない第三者と受領者に残る。扱うのは §1.10 の Reservation（TDM・学習の留保）だけで、それに当たらない第三者の契約やアクセス制御には及ばない（§2.7）。効果があるかどうかは問 6 で開いている |
 | **6.4** | 法の許す限り（[*"To the fullest extent the law permits"*](ACD-1.4.txt#L357-L364)・T131）、モデル・パラメータ・重み・埋め込み・出力・その他のデータで、それぞれ Computational Use から生じたもの（T95・T96）について、本 Dedication にも Dedicator の Covered Rights にも基づく強制可能な請求は You に対して生じず、*"You owe nothing under this Dedication in respect of any of them"*。後半の「何も負わない」は**本 Dedication の下での**ことに限られ（前半は本 Dedication と Dedicator の Covered Rights の両方）、Dedicator が本 Dedication の外に置く条件については述べない。それらに権利が生じるかは決めない（決める必要もない）。本 Dedication はライセンス・開示・帰属表示も求めない。1.0 は「何も付着しない」と書き、後半の「何も負わない」にも範囲の語が無かった。1.1 で前半を *"No enforceable claim arises against You"* へ改めた（E4）。1.4 での変更は 5 つ（下の 3 つに、*To the fullest extent the law permits*（T131）と *or other data, in each case*（T95 / T96））。§8.4 と同じ *"resulting from"* へ揃えた（E47・§1.7 は *"results from"*）。後半に *"under this Dedication"* を足した（E70・T33。+3 語）。1.1 で足した §9 への参照を外した | 「学習を許すなら成果物にも権利が及ぶ」という推論を、本 Dedication と Dedicator の Covered Rights について封じる。一部のライセンス的文書が実際にそう主張しているので、**沈黙は中立にならない**。ただし 1.4 の §6.4 は「成果物に何も付着させない」という条ではない。直した欠陥は 3 つ。1.0 の書き方は権利が存在しないと述べているようにも読めた（E4・#22）。1.0〜1.3 は成果物を §1.7・§8.4 と別の語で書いており、著作権側が特許側より狭いと読めた（E47）。1.0〜1.3 は後半に範囲の語が無く、Dedicator が Work を自分の推論サービスで動かすとき、その出力にかかる料金やサービスの条件まで消すと読めた（E70。§5.2 末尾の 2 文でサービスとその出力の条件を §5 の外に出しても、§6.4 の側に同じ読みが残っていた）。**逆側**: Dedicator が自分のサービス規約で、そのサービスが返す出力に付けた条件を、§6.4 はもう消さない（E70 の逆側。E67 の逆側で 1.4 草案が選んだ側）。ただし、別に置いた条件が何でも残るわけではない。Work について付属的な手段で義務を課すことは §5.2(b) が引き続き止める。§5 の除外は、Dedicator が自分で作り又は出す Work 以外の素材と、写しを渡さずに Work を動かす Dedicator 自身のサービスの利用に付ける条件・手段に限られる。そのため、他人が Work で学習したモデルの出力にダウンロード規約で条件を付けることは、§5.2(b) の側に残る（E67 で広い案を退けた理由）。残った条件が実際に強制できるかは開いており、法律家に確かめる点として問 5 の範囲に関わる。§9 への参照を外したので、出力が Work に入ったときの案内は消えるが、その場合 §9 は自分の条件で働く。特許の面は §8.4 が担う。**著作権の拡張への答え**: Perens 氏は *"Extension of copyright is bad for Open Source, even if it helps us enforce our licenses more effectively."* と書いた（2019・`review-readings-2.md` §1.250）。§6.4 の *"Whether a right subsists in any such thing is not decided here and does not need to be."* は、モデルや出力に権利が在ると主張しないことで、この懸念に当たらない（模擬委員会の Perens 氏の節・`ACD-1.4-THIRD-CLARITY-TRIAL.md` §16.4） |
 | **6.5** | §6 は**それ自身の足場で働き**（[*"Section 6 operates on its own footing (Section 2.4)"*](ACD-1.4.txt#L366-L371)・T108）、そのうえで *"Sections 3 to 5 and 8"* がいずれにせよ許すことを明示したものだと述べる（T108 の前は明示だけを述べ、§4 が効かない法域で §6 が独自の許しとして読まれる道を本文が封じていた —— §2.4 の「どの許しも独立」と食い違っていた）。明示する理由は 2 つ。*"silence on this subject leaves it to be inferred whether this is permitted"* であること（1.3 までは *"has proved ambiguous in practice"* で、出典を示せない主張だったので 1.4 で改めた）、そして *"a permission that an automated system cannot determine is, for the purposes of a work meant to be learned from, no permission at all"* であること。1.3 で *"and 8"* を足した（E36） | 冗長だという指摘を先に認めたうえで、明示する理由を本文に置く。1.0〜1.2 は §3〜§5 だけを挙げていた。そのため、特許に触れる §6.2 の語（1.1 からは §6.1 の語も）が余計だと読める余地があり、§8.4 自身の説明（*"Section 6.4 alone would leave Computational Use permitted as to the Covered Rights while exposed as to patents"*。引用は T54 で外す前の 1.4 草案の語）とも食い違っていた（E36）。第 2 文は理由の文で、許諾が成り立つ条件ではない。§6.5 を引くのは §2.6 の *"Section 6.5 states why it matters."* だけで、§8.4 は引かない（2026-11-27 訂正・確定した 1.4 の本文に当てた）。1.4 の試作では前半を外す案も出たが、外向きの文書が本文の言葉として引いていたので採らなかった。**T79（2026-11-16）**: 第 2 文前半を *"silence on this subject leaves it to be inferred whether this is permitted"* へ —— 旧い *"has proved ambiguous in practice"* は出典の無い経験の言明だった（`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.19）。**明示の理由の法の側（30 の読み・法律家の確認なし・条文の写しは `rounds/2026-11-16-urhg-31-5-gesetze-im-internet-snapshot.txt`）**: ドイツ UrhG 31 条 5 項の目的移転の原則（第 2 文は許諾があるかどうか自体にも当たる）のように、利用の種類を個別に明示しなければ許しを契約の目的で狭く読む法域がある。§6 と §4.2 が利用の種類を名指しで並べるのは、この読みに耐えるためでもある。**例**（2026-11-30・別の AI（ChatGPT）の PR 4928 の場面を 72 が 1.4 の本文に当てて載せた・議題 47）: 比較で、ある許容型のライセンス（例えば MIT）に「machine learning」の語が見つからないことを、新しいライセンスが要る証拠にしたい。語が無いことは禁止の証拠にならない —— MIT は技術を名指さずに使用・複製・改変・頒布を広く許す。比べるのは、作業の行為と相手の許諾の範囲、答えを変える明示の規則の有無で、語の検索の結果は法の比較と分けて記録する。ACD が §6.1〜§6.3 で計算の利用と留保を明示するのは、黙ると「推して知る」ことになるから（本条）で、黙った許諾が禁じるからではない。**明文を望んだ声（2026-12-28 に運んだ・`ACD-1.0.review-readings-6.md` §1.457）**: Ian Lance Taylor 氏 2001-03-28 は、受け手が実行してよいかに自分も確信が無く、[*"which is why I would be happier if the OSD had"*](rounds/2001-03-license-discuss-subscription-fees-taylor-run-observed.txt#L120) その明文が在ってほしい、と書いた。**逆側**: 決める側と確かめられていない人の 2001 年の 1 通で、望んだ先は OSD の文であって、個々のライセンスの条ではない。長さ（B3）の費用も残る |
+
+### An AI company is sued in a class action over training. May an author who applied ACD-1.4 stay in the class, or take the money? (English, added 2026-12-30)
+
+*Reference material (issue #22360); the owner answers in their own words. The third row below is a point the text leaves open.*
+
+**Not for the Work. Section 6.1 permits the training so far as the author's own rights go (§2.7), so there is no infringement of those rights for the author to be paid for, and we read a claim filed for the Work as breaking the promise in Section 5.1.
+ACD-1.4 does not say what an author must do who is counted in a class without asking. Whatever the author does, the company keeps its permission.**
+
+In a United States class action, a few people sue [*"as representative parties on behalf of all members"*](https://www.law.cornell.edu/rules/frcp/rule_23). Where the class seeks damages under Rule 23(b)(3), anyone who does not ask to
+be left out stays in. An author can be a plaintiff without having decided to be one.
+
+**Would a work under ACD be in the class at all?** That depends on how the class is defined. Two real cases went different ways:
+
+- *GitHub Copilot.* The [complaint](https://www.githubcopilotlitigation.com/pdf/07074/1-0-github_complaint.pdf) covers works offered under eleven named licences. Its footnote 4 leaves out CC0 and the Unlicense, because they
+  *"do not contain the necessary provisions nor do they even allow the owner to make copyright claims"* in most circumstances; a [later complaint](https://www.githubcopilotlitigation.com/pdf/06823/06823-98.pdf) in the main case leaves them out too. ACD is closer to those two than to the eleven.
+- *Books.* The settlement of Bartz v. Anthropic was finally approved on [20 July 2026](https://authorsguild.org/news/court-grants-final-approval-anthropic-copyright-settlement/). Its [notice](https://www.classaction.org/media/bartz-et-al-v-anthropic-pbc-notice.pdf) defines
+  the class by a list of registered books, not by their licence, in the parts we read. A registered book under ACD could have been on such a list.
+
+| What the author does | What ACD-1.4 says |
+|---|---|
+| Sues as a named plaintiff, or files a claim form, for the Work | **Breaks §5.1**, as we read it: that is asserting a Covered Right over a use of the Work. Section 14 does not limit the author's liability for it (§14.2) |
+| Helps the plaintiffs' case about the Work, for example by a statement that the author never agreed to training | **Breaks §5.1**, as we read it: *"not to authorise or assist any other person to assert"* a Covered Right in the Work. The statement would also be untrue (§6.1) |
+| Gets a notice and does nothing | **Not settled.** Silence is not an ordinary way to authorise someone, but a representative is then pressing the author's claim, and §15.1 prefers the reading that gives You more. Asking to be left out avoids the question |
+| Is sent a share because a co-owner or a publisher filed | §3.2 gives up any *"right to compensation"* from a use of the Work, as far as the surrender takes effect (§3.1). The author has no right to the share; the text does not say what to do with money that arrives |
+| Joins, helps or is paid for the author's **other** works | **Free to do so.** The promise is about the Work; Section 5 *"does not reach the Dedicator's rights in material, other than the Work"*, even against the same company |
+| Helps other authors with **their** works | **Free to do so.** §5.1 is about rights that the Dedicator holds. It does not silence the author |
+
+A contributor is a Dedicator for the contribution (§2.6), so the same table applies to a contributor. A co-author, a publisher or anyone else with rights of their own has promised nothing (§2.7), and may claim.
+
+**What the company can rely on.** Its permission comes from §§4.1 and 6.1. It does not have to know of the Dedication (§2.3), and nothing the author does ends it (§§2.2, 10.4). If a claim is filed for the Work anyway, the notice on the Work is a
+defence. Training done before the notice was placed is a separate question.
+
+**Why a reviewer may ask.** On `license-review` in August 2026, about OpenMDW, Rob Landley objected that a licence which ends when its user sues would punish an author for
+[*"participating in the class action lawsuit"*](rounds/2026-03-and-08-license-review-ai-drafting-and-endorsement-observed.txt#L247-L247). ACD-1.4 has no such clause: an author who joins a case about other works loses no permission under anybody's ACD
+notice (§§8.2, 10.4). What ACD asks is narrower and comes earlier: the author gives up the claim for the Work itself, before any case exists.
+
+**What counts against this answer.** (1) That is a real loss for an author or a contributor who did not think of it. The model notice (§16.1) says that training is permitted; it does not say that a share in a settlement is given up.
+(2) The text never mentions class actions, and the third row is open. (3) Whether a court would enforce the promise for a company that the author never met is a [question of its own](#can-the-dedicator-make-a-promise-to-people-it-has-never-met-english-added-2026-12-28).
+(4) ACD was drafted by a model made by Anthropic, the defendant in the second case, and an answer that favours the company sued deserves a sceptical reading. The register says so already ([`against-2.md`](ACD-1.0.against-2.md) #319).
+(5) We looked only at the United States, and no lawyer has checked this.
+
+**なぜ足すか**: 法律が払わせる対価・管理団体の請求への答えは別に用意されているが、**作者が何もしなくても原告の側に数えられる**集団訴訟については、どの冊にも答えが無かった。**逆側**: (1) 作者と寄与者が何を失うかを、自分から具体的に見せる。(2) 規則 23 条・訴状・通知・承認の日は 2026-12-30 に道具がモデルを通して返した一部の字で、写しは `rounds/` に無い。訴状は 2 つ（別の番号の事件の最初の訴状と、もとの事件の後の訴状）を見て、同じ除外が在った。その後の訴状が在るかは確かめていない。(3) 表の 1・2 行目は §5.1 の字からの我々の読みで、判決は見つけていない。
+
+**次の版で比べること（issue #22360）**: (a) 1.7 草案の 2.5(a) に「集団の請求に数えられたら抜ける」を作者の約束として足すか。逆側: 作者に見張りの務めを負わせ、知らずに残った作者を約束違反にする。(b) 見本の通知に「学習についての和解金も求めない」を足すか。逆側: 通知が長くなる。採否は 5 人の判断。
 
 ## §7. SUI GENERIS DATABASE RIGHTS
 

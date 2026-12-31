@@ -21,6 +21,81 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **9.3** | **どの部分が機械生成物かを判定する義務を負わない**。どの許諾も、その問いにも、法域ごとの答えにも、答えが後で変わるかにも左右されない。1.0 から変わっていない | 実務上ここが最も重要。判定の義務があると、使うたびに調査の手間がかかる。§4.4 とともに「判定しなくてよい」と読者に告げる文で、1.2 では同じ形を §8.6・§12.2 にも写した（E26）。E72 で入った「届く権利か」も、条件は権利があるかどうかで、受領者に判定を求めるものではない。errata（E72 の逆側）はこの理由で §9.3 は崩れないとしている。**逆側**: 減るのは受領者の手間だけで、裁判所の解釈のばらつきは減らない（E26） |
 | **9.4** | §9 は**由来の事実を否定しない**。人が作成を指示したなら、法の上でどう扱われても、それは歴史上の事実として残る。そのことを述べる必要があるかは §10 が決め、**虚偽の著作者表示は §11.3 が扱う**（[*"Section 11.3 governs a false claim of authorship"*](ACD-1.4.txt#L463-L466)。1.0〜1.3 は §11.3 が「許せない理由」を述べると書いたが、T77 が §11.3 の理由の文を外したので、同じ T77 で語を替えた）。1.4 草案は、自分の節を指す語を *"Section 9"* と番号で書いた（E57・0 語） | 「権利が無い」ことと「誰が作ったか」は別の問題だと切り分ける。**E57**: 本文で自分を指す「この Section」は、ほとんどが自分の条を指す。ところがここでは §9 全体を指しており、同じ語が 2 つの範囲を指していた。番号で書けば、読み手は何も推し量らずに済む。**逆側**: §15.5 に規則を足す案もあった。ただし約 15 語かかり、§15.5 を読まない読み手には効かない |
 
+### An AI rewrites a GPL or LGPL program, and the maintainer puts ACD-1.4 on the result. Is the old licence gone? (English, added 2026-12-30)
+
+*Reference material (issue #22342); the owner answers in their own words.*
+
+**No. ACD-1.4 gives away what the Dedicator holds and nothing else (§2.7). Whether the old licence still reaches the new code is a question of copyright law, and
+putting a notice on the code does not answer it.**
+
+The question is a live one. In March 2026 the maintainer of chardet, a Python library, had an AI rewrite it and moved it from the LGPL to MIT. The first author called that
+[*"an explicit violation of the LGPL"*](https://lwn.net/Articles/1061534/); the maintainer called the result an independent work. Richard Fontana wrote on
+20 March: [*"I don't currently see any basis for concluding that chardet 7.0.0 is required to be released under the LGPL."*](https://github.com/chardet/chardet/issues/334)
+We know of no court decision on it. On `license-discuss`, Bruce Perens told readers to have an AI re-implement any program,
+[*"put it under a different license, and wonder"*](rounds/2026-09-05-license-discuss-weak-copyleft-thread-observed.txt#L54-L54) how much meaning copyright and licensing still have for open source.
+
+| What the new code is | What ACD-1.4 on it does |
+|---|---|
+| It holds **no** protected expression from the old program | The old licence has nothing to attach to. ACD-1.4 gives You whatever rights the Dedicator has in the new code, which may be none (§9.2) |
+| It **still holds** some, copied or adapted, whoever or whatever typed it | For that part ACD-1.4 gives You nothing unless its owner is also a Dedicator (§§1.4, 2.7). The old licence's terms still apply to it, and §4.5 does not let You ignore them, because it speaks only of the licence the Dedicator gave |
+| The Dedicator **wrote part of the old program**, and that part survives in the new one | The Dedicator's own rights in the part that survives are given, because it is in the Work (§§1.3, 1.5). The old program itself is not covered, and other contributors' parts are not |
+
+**Section 9.3 does not say otherwise.** It says that You need not work out which parts a machine wrote, because no permission *in ACD-1.4* depends on it. It does not say that the machine's
+output is free of other people's expression. That the model saw the old code in training does not decide it either; what matters is what is in the output.
+
+**Does ACD-1.4 make this easier to do than another licence?** In what it permits, no: MIT and 0BSD can be put on the same file, and chardet
+[went to MIT and then to 0BSD](https://heathermeeker.com/2026/04/09/the-chardet-controversy-open-source-and-the-ai-clean-room/). In what a later reader can see, somewhat: nothing in ACD-1.4 has to travel with
+the code (§10.2), so the fact that it began as a rewrite can be lost. And nothing in ACD-1.4 makes the Dedicator say so in the first place. The promise in §2.6 to identify other people's material covers contributions
+made on other terms, not text that a tool reproduced. The Dedicator does not warrant that using the Work infringes nobody's rights (§13.2).
+
+**Is that an Open Source Definition problem?** We do not think so. The ten criteria ask what a licence permits and forbids. None asks whether the person applying it owned everything, and no
+approved licence we know of can cure that by its own words. It is a reason to check a project, not a reason to prefer one text.
+
+**What people can do.** A Dedicator who used a tool to rewrite somebody's program should name that program and say how the rewrite was made. A file they are unsure of can be left out
+of the Dedication by a narrower notice (§16.2). A user who sees that a project changed licence with a rewrite should compare the two versions before relying on the new notice.
+
+**What this does not settle.** Where copying ends and an independent work begins differs by country, and no lawyer has read this answer.
+
+**なぜ足すか**: ACD は AI が書いた作品を対象にし、通知も帰属も求めない。だから「コピーレフトを洗い流す道具ではないか」と問われやすいのに、審査者向けの冊に答えが無かった（`against.md` #175 が *origin-laundering* に答えが無いと認めるだけ）。**逆側**: (1) 「見えにくくなる」と自分から認めるので、来歴を重く見る審査者には反対の材料になる。(2) 許しの中身が MIT・0BSD と変わらないと述べると、「それなら要らない」という重複の問いに戻る。違いは特許と学習の明示の許しで、この問いとは別である。(3) Fontana 氏の文は chardet の 1 件についてで、ACD についてではない。AI が作った物に MIT などを付けるのが合うかは、同氏も別の問いとしていた。(4) LWN・GitHub・Meeker 氏の頁は 2026-12-30 に道具がモデルを通して返した字で読み、写しは `rounds/` に無い。
+
+**次の版で比べること（issue #22342）**: 2.6 の約束を、Dedicator が**知っている**他人の素材（道具が写した分を含む）へ広げるか。逆側: 知らなければ約束は働かず、「知っていた」の争いを Dedicator に負わせ、語数もかかる。採否は 5 人の判断。
+
+### A country gives a special right in things a program made. Can the author of a model claim a right in what users generate with it? (English, added 2026-12-30)
+
+*Reference material (issue #22376); the owner answers in their own words.*
+
+**In ACD-1.4 the Dedicator promises not to. The promise in §5.1 carries that answer, not the licence, and the sentence written for outputs (§6.4) misses this right.
+ACD-1.6 and the 1.7 draft say it in words.**
+
+**The law.** Section 9 leaves open whether anyone has a right in what a machine makes. Ukraine has answered for part of it. Article 33 of its copyright law (No. 2811-IX, in force since 2023-01-01;
+[English text on WIPO Lex](https://wipolex-resources-eu-central-1-358922420655.s3.amazonaws.com/edocs/lexdocs/laws/en/ua/ua210en_1.pdf)) gives a *sui generis* right in a *"non-original object"* that a computer program
+generated *"without the direct participation of an individual"*. It lasts 25 years and carries no moral rights. A work that a person makes with a computer is not such an object. Article 33(2) names as
+possible holders the program's authors, their heirs, those to whom they transferred the economic rights, *"or lawful users of the computer program"*, and lets an agreement decide otherwise. It does not say who comes
+first when several of them qualify.
+
+| Case | Does ACD-1.4 deal with the right? |
+|---|---|
+| The Work contains a file that a program made, and the **Dedicator** holds the right in it | **Yes: given up, licensed and covered by the promise.** It is a right *"in the Work"* and *"of similar effect"*, *"whether or not presently known"* (§1.5), so §§3, 4 and 5 reach it. §9.2 says so for any such right *"later held to subsist"* |
+| The same file, but the right belongs to the **maker of the tool** | **No.** The Dedicator cannot give what it does not hold (§2.7) and does not promise that it holds everything (§13.2). The tool's own terms decide. Any licence leaves this open |
+| The Work is itself a program or a model, and **You generate something with it** | **By the promise, in our reading.** You may be the holder Yourself, as a lawful user. If the Dedicator is one too, as the program's author, §5.1 has it promise not to bring any claim that treats a permitted use of the Work as wrongful. Making, distributing and using an *"output"* is Computational Use (§1.7), which §6.1 permits |
+| The Dedicator generates something with its own model and publishes it on **other terms** | **No, on purpose.** Section 5 leaves out *"material, other than the Work, that the Dedicator itself makes"* (§5.2, last paragraph) |
+
+**Where the third row is weak.** Three points count against us.
+1. §6.4 says that no claim arises against You *"under any Covered Right of the Dedicator"* in respect of an output. A Covered Right is a right *in the Work* (§1.5). A right that exists only in the output is not one, so §6.4 and the licence in §4.1 do not reach it.
+2. The promise depends on reading the sale of an output as a *"use of the Work"*. §1.7 supports that and §15.1 prefers it, but a court could call it a use of something else.
+3. §2.8 binds a person to whom *"a Covered Right, or a patent claim"* is transferred. It does not name someone who buys only the right in the outputs.
+
+**Later versions.** In ACD-1.6, which this repository applies, clause 2.5(d) covers a claim that treats *"a use of the Work or of any Result"* as wrongful, and an output is a Result (clause 1.8). Clauses 7.2(b) and 7.5 deal with a later
+buyer of the right behind such a claim. The 1.7 draft keeps all four. That answers points 1 and 2 for a claim made *"by reason of its being such a use or of what the Work contains"* and one the Dedicator *"holds or controls, or that another person holds through the Dedicator"* (1.6 clause 2.5(d)); point 3 as far as the law lets a promise bind a buyer.
+
+**Does this touch the Open Source Definition?** Not in our reading. ACD-1.4 puts no condition on outputs, and *"Nothing in this Dedication requires You to license, disclose, or attribute any such thing"* (§6.4). The doubt is whether a rule of one
+country gives the author of a model a claim that the text did not foresee. That author would have the same claim under a licence that says nothing about outputs.
+
+**What this does not settle.** We read an English translation of the 2023 text through a tool that returns short quotations; a consolidated text of 2026-07-31 exists and we have not read it. We know of no court decision on
+Article 33, and have not looked for similar rights in every country. No lawyer has read this answer.
+
+**次の版と正誤表で比べること（issue #22376）**: 1.4 の §6.4 が、出力だけに在る権利に届かない点に正誤表の番号を付けるか。**逆側**: §5.1 と §15.1 で答えが出るので、番号を付けると「知っていて直さない所」が 1 つ増える。1.6 以後は 2.5(d) が *Result* を名指すので、本文を変える必要は無い。
+
 ## §10. ABSENCE OF CONDITIONS
 
 条件の不在。「何をしなくてよいか」を列挙し、慣習からの推測を封じる。ほかの条（§11.3・§11.4・§16.4 など）が「条件ではない」と述べるときは、§10.1 か §10.5 を経由してここへ戻ってくる（§4.3 のように自分で条件の不在を述べる条もある）。5 条とも番号は 1.0 と同じで、1.0 から語が変わったのは §10.4 第 2 文（1.1・E9）で、1.4 では §10.1 の *"other than in Your capacity as a Dedicator"*（T120）、§10.3（T40）、§10.4 第 1 文の *"under it"*（T81）と第 2 文（T114・T134）も変わった（2026-11-27 訂正・確定した 1.4 の本文に当てた）。1.4 では §10 を引く側の条も変わった。§10.1 の限定 *"in respect of the Work"* を §2.8・§11.4・§16.6 へ広げ（E49・E44・E48）、§16.4 の 2 つの但し書きについての断りを §10.5 を引く 1 文にまとめた。また、§8.4 末文の、§10.1 を引いていた理由を改めた。
@@ -43,6 +118,35 @@ canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯�
 | **11.2** | **§11.1 は名指しの言及（nominative reference）を制限しない**。Work が何であるか・どこから来たか・誰が作ったかを真実として述べること、そのために Dedicator の名を挙げることを含む（*"Section 11.1 does not restrict nominative reference, including …"*）。1.0〜1.3 と T100 の前は *"Nominative reference is unaffected. You may state truthfully …"* で、*You may* が商標の付与と読まれる道と、効果を言い切る形（権利が要らないかは法が決める）を T100 で外した | §11.1 が「出所や作者を語ってはいけない」と読まれるのを防ぐ。§11.3 と対になり、§11.1 自体が制限しない真実の名指しの言及と、献呈の範囲外に置く虚偽の関与表示を分ける。前者に商標法上の許可が別に要るかまで本条は決めず、§11.1 の不付与は残る |
 | **11.3** | 本 Dedication は**虚偽を真にしない**。ある著作物について、Dedicator が著作した・是認した・承認した・後援した・関係があると事実に反して表示することは、**届く範囲の外**にある（1.0〜1.3 は理由として「もともと Dedicator が許せるものではない」を述べたが、作者の表示では誤りなので 1.4 で外した・T77）。対象は *"a work"* と小文字で書かれ、Work に限らない。限界の表示であって条件ではなく、§10.1 には影響しない（この骨格は 1.0 から変わらない）。付いていた表示（Work に添えられていたか、中に在った作者の行など）を**残すことはこの表明に当たらない**（[*"Retaining a notice that accompanied or was contained in the Work is not such a representation."*](ACD-1.4.txt#L511-L517)・T123 —— §10.2 が改変の表示を求めないので、作者の行を残したまま改変版を配る受け手が §11.3 に入る読みを閉じた。新たに「改変していない原本」と言う行為は *retaining* でなく §11.3 に残る）。 | 虚偽の関与表示を主に扱うのは商標法・不正競争法の領域である。1.0〜1.3 の条文は範囲外である理由を「もともと Dedicator が許せるものではない」と述べた（1.4 は T77 で外し、第 1 文の「虚偽を真にしない」が残る）。帰属表示は要らない（§10.2）が、虚偽の帰属は本 Dedication の届く範囲の外に残る。この区別を別の条に置いている（§9.4 もここを指す）。§12.5 はこの行為を §12.1 の放棄と §12.2 の約束・同意のすべてから除く（T122）。1.4 は §5.1 第 2 文と §5.2(d) でも *"for a false statement or representation (Section 11.3)"* を約束から除いた。§11.3 第 2 文の表示は著作・是認・承認・後援・関係に限られるので、その表示だけを除く形では足りなかった。学習済みモデルの出力が Dedicator について虚偽を述べる場合の請求（名誉毀損など）が約束に入ると読めたので、除外を第 1 文の語（虚偽の言明）まで広げた。**有利な材料**: Tiemann 氏（当時の OSI の会長）は *"the operative aspect of attribution is not that it be preserved, but that it not be misrepresented, which OSD #4 covers"* と書いた（`license-discuss` 2006-11-29・`review-readings-5.md` §1.401）—— ACD は表示を求めず、偽ることだけを献呈の外に置く。**T77（2026-11-16）**: 理由の文 *"because it was never the Dedicator's to permit"* を外した —— 作者の表示は同意で真にならず、英国 CDPA s.84・s.87(1) では本人の同意で侵害でなくなるので、理由は法の命題として誤りだった（portfolio-30・`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.17。§15.16 の「変えない」を覆した）。**範囲の外である理由**（本文から移した・portfolio-50 の勧め）: Dedication が許すのは Work についての行為で、Dedicator を作者・支持者と偽る表示は Work の利用ではなく Dedicator 自身についての虚偽である。第 1 文 *"This Dedication does not make a false statement true"* はその帰結だけを述べ（理由の文は本文から外した）、Dedicator が別に同意を与えることは妨げない（同意は Dedication の外で与える） |
 | **11.4** | 本 Dedication が **Work について**届くのは、Covered Rights・[*"the patent claims Section 8 reaches"*](ACD-1.4.txt#L519-L530)・§12 の範囲の人格権**だけ**である。ただし §5 の約束は Dedicator 自身の行為についての約束で、この文には縛られない。データ保護法・privacy・publicity・personality の権利・**Dedicator 以外の者**の権利の下では許可を与えない。Work が **Dedicator 以外の者**の個人データ・肖像・声・実演を含むとき、それらの法が求める許可は Dedicator が与えられるものではなく、本 Dedication はそれを与えるとも称しない。末文は §11.3 と同じ（限界の表示であって条件ではなく、§10.1 には影響しない）。**変更**: §5 の但し書きは 1.2 で足した。1.4 での変更は次のとおり。*"in respect of the Work"* を第 1 文の主語の直後に置いた（E44）。「Dedicator が与えられない」と述べる対象を Dedicator 以外の者に限り（[E43](ACD-1.0.errata.md)）、その限定が個人データにも掛かる語順にした。「§8 が述べる」を「§8 が届く」に改めた。理由の文と、§2.7・§13.2 への案内を外し、末文を §11.3 の末文と番号を除いて同じにした | **学習されるための著作物はしばしば人に関するデータ**なので、本 Dedication がどこで止まるかを示す。但し書きが無いと、§5.1 第 2 文・§5.2(d) と食い違う。この 2 つは Covered Rights・特許・人格権の外へ届くからである。§5.2(d) は、虚偽の言明・表示（§11.3）を除き、本 Dedication が許す（許すとする）Work の使用について、Dedicator 本人の privacy・publicity・personality の権利を主張せず、他人に主張させず助けもしない約束で、許可ではない。§5.2(d) は §11.4 を、§11.4 は §5 の約束を名指して、両者が両立すると述べる（他人の権利は残る）。*in respect of the Work* の限定が無いと、本文という文書を扱う §16.4 と字面で食い違う（E44）。旧文は Dedicator 本人の肖像・声についても「与えられない」と述べていて偽で、§5.2(d) とも食い違っていた（E43）。外した理由の文は「人のデータでない Work では限界が効かない」という反対解釈を作っていた。特許請求項にどの行為について届くかは、§8.3 第 1 文が 1 回で定める。**逆側**: errata E43 の見立てでは、データ保護法上の同意は撤回できる（GDPR 7 条 3 項）。だから本人のデータについても、変わったのは理由づけだけで、受領者ができることは変わらない。データ保護法等の下で許可を与えないことは、本文が全員について述べたままである。E44 で足した 5 語は語数（B3）の費用になる |
+
+### The project's logo is a picture in the repository. Must a distributor take it out first, as Debian did with Firefox? (English, added 2026-12-30)
+
+*Reference material (issue #22329); the owner answers in their own words.*
+
+**ACD-1.4 never makes You take it out. It licenses the copyright in the picture, not the trademark. For an unchanged copy the rest is a matter of trademark law; for a
+changed copy, replacing the logo is the safe course, and ACD-1.4 lets You do it.**
+
+What happened to Firefox shows the two layers. The logo files came under terms *"prohibiting modification"*, and the trademark policy asked for approval of
+other changes, so Debian renamed the browser ([LWN, 2016-02-24](https://lwn.net/Articles/676234/)). ACD-1.4 removes the first layer and leaves the second.
+
+| Case | Copyright in the picture | Trademark |
+|---|---|---|
+| You pass on an **unchanged** copy, for money or not | Licensed. The picture is part of the Work if the notice covers it (§§1.3, 2.1), and §§4.1 and 4.2 let You copy and sell it | No licence (§11.1), and no promise not to sue (§5.1 leaves claims *"under trademark rights"* out). Pamela Chestek wrote of another licence that [*"trademark law allows the resale of genuine"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L53) *"product without any kind of license"*, and drew the same conclusion for [*"unaltered software"*](rounds/2013-09-license-discuss-beanbooks-chestek-trademark-good-practice-observed.txt#L55). That is one US lawyer's general statement; it was not about ACD |
+| You **change** the program and keep the logo | Licensed, and You may alter the picture too (§4.2). The Dedicator's moral rights are waived or not used against You (§§12.1, 12.2), except as to conduct within §11.3 (§12.5) | The risk is real: the logo may tell people that the Dedicator made or approved Your version, and that is outside what ACD-1.4 reaches (§11.3). Replace the logo. Saying plainly whose version it is (§11.2) helps, and may not be enough |
+| The Dedicator marked the logo file as **under other terms** | Not licensed by ACD-1.4: a narrower notice keeps that file out (§16.2). Follow that file's terms or leave it out | The same as above |
+
+**Does this breach the Open Source Definition?** Not in our reading. OSD 1 and 3 ask what *the license* restricts, and ACD-1.4 puts no condition on selling or
+changing the Work (§§4.3, 10.1). OSD 4 lets a licence require a changed version to carry a different name; ACD-1.4 does not go that far. Approved licences also keep trademarks out:
+Apache-2.0 [*"does not grant permission to use the trade names, trademarks"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19).
+
+**Where a Dedicator could still get in the way.** A trademark policy may say that nobody may charge for an unchanged copy. Mozilla's [distribution
+policy](https://www.mozilla.org/en-US/foundation/trademarks/distribution-policy/) has such a rule for its own marks. Under ACD-1.4 such a rule holds only as far as trademark law itself supports it: §5.2(b) spares an
+obligation *"under trademark rights"*, not every rule in a document with that title. A distributor who wants no argument can take the logo out, and loses no permission by doing so (§§2.3, 10.2).
+
+**What this does not settle.** We have not checked, country by country, when trademark law lets a stranger pass on a copy that shows the logo, and no lawyer has read this answer.
+The same gap is in ACD-1.6 and in the 1.7 draft: their Section 5.4(a) returns three kinds of claim to the promises (keeping a notice, omitting attribution, nominative reference), and passing on a copy with the logo in it is not named.
+
+**次の版で比べること（issue #22329）**: 「受け取ったままの写しを、含まれる標章ごと渡すこと」を 1.8 の 5.4(a) の 3 つに足すか。逆側: 献呈者は、古い版や壊れた版を自分のロゴつきで配る人を商標で止められなくなり、偽物を見分ける手がかりも弱くなる。語数もかかる。採否は 5 人の判断。
 
 ### If the software's name is a trademark, can the Dedicator use it to stop ordinary use? (English, added 2026-12-28)
 
@@ -148,6 +252,39 @@ This is why the answer cannot be reduced to “keep every logo” or “remove e
 **Counterexample:** a third party's logo is bundled into the Work without a grant from that third party, or a modified distribution uses the mark to imply endorsement. ACD does not cure that problem; the distributor must handle the third-party or trademark issue separately.
 
 **Reverse risk and limit:** requiring removal of every logo would overstate trademark law and narrow verbatim redistribution; saying that every logo may remain would imply a trademark grant. The fixed text deliberately does neither. Country-specific treatment of an unchanged logo-bearing copy remains unresolved and needs separate legal review.
+### A state university or a government body applies it and then breaks the promise. Can a user sue? (English, added 2026-12-30)
+
+*Reference material (issue #22380); the owner answers in their own words.*
+
+**You can use ACD-1.4 as a shield if that body sues You. You may not be able to go to court first. The permissions do not depend on that; the promises are worth less.**
+
+**The rule behind the question.** In many countries a state cannot be sued without its consent (sovereign immunity). It came up in a review in September 2015, about a licence with terms that favoured governments. Lawrence Rosen asked on `license-review`:
+*"What do you suggest we do to enforce our copyright licenses against government agencies"* ([message](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2015-September/002565.html)). They
+meant a government that *uses* a work. The case here is a government that *gives* one.
+
+| What happens | What You have |
+|---|---|
+| The public body sues You for copying, changing, selling or training on the Work | **The licence is Your defence.** It took effect without any act of Yours (§2.3) and covers those acts (§§4.1, 6.1). For patents, §§8.1 and 8.4 do the same. Defending Yourself is not suing the state |
+| You want to claim money back in that same case, because the lawsuit broke §5.1 or, for a patent suit, §8.6 | **Often possible in the United States.** A US state that sues on its patents in federal court is treated as consenting to counterclaims *"arising from the same transaction or occurrence"* ([*Regents of the University of New Mexico v. Knight*](https://law.justia.com/cases/federal/appellate-courts/F3/321/1111/539715/), Fed. Cir. 2003). A foreign state that sues in a US court has no immunity for such a counterclaim ([28 U.S.C. 1607](https://www.law.cornell.edu/uscode/text/28/1607)) |
+| Nobody has sued. You want a court to declare that You are licensed, or to award damages for a threat | **Perhaps not, against a US state in federal court.** In [*University of Florida Research Foundation v. Medtronic*](https://production.jdsupra.com/legalnews/licensees-stymied-by-sovereign-immunity-44265) (N.D. Fla. 2016) the court found the foundation to be an arm of the state that had not given up immunity. It sent the case, with the licensees' claims, back to the state court. What a state court may hear depends on that state's law |
+| The Dedicator is an international organisation | **It depends on the treaty that set it up.** One such body, ECMWF, publishes under Apache-2.0 and adds that it *"does not waive the privileges and immunities granted to it"* ([its licence page](https://confluence.ecmwf.int/spaces/SUP/pages/22910466/License)). We read a line like that beside an ACD notice as allowed: it asks nothing of You (§10.1) and takes back no permission (§2.2) |
+
+**What this costs a user.**
+1. §14.2 says Section 14 does not limit a Dedicator's liability for bringing a claim in breach of a covenant in Section 2.5, 5, 8.6 or 12.2. Where no court can hear Your claim, that sentence gives You nothing.
+2. §15.3 names no law and no forum, so the text does not contain the consent to a court that a state could give by contract.
+3. Nothing in the notice tells You that the Dedicator is a body of this kind.
+
+**Why the text has no clause on it.** A clause by which every Dedicator gives up immunity would often fail, because only someone whom the state's own law allows can give it up (*Ford Motor*, U.S. 1945, [as summarised here](https://patentdefenses.com/sovereign-immunity/)), and the person who puts a notice in a repository is
+rarely that person. It would also keep public bodies from using the text. The opposite clause, one that keeps a government's immunity, was put to OSI in that 2015 review. Josh Berkus answered that if governments already have immunity the clause is not needed, and if
+they do not the clause is bad: [*"Either way, it is not"*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L28-L28) [*"something OSI should be endorsing."*](rounds/2015-09-license-review-oset-ns-berkus-not-needed-observed.txt#L29-L29) ACD-1.4 has neither.
+
+**Is this special to ACD?** The rule is not: a state university that publishes under MIT or Apache-2.0 is just as hard to sue. ACD-1.4 loses more by it, because it relies on promises (§§2.5, 5, 8.6, 12.2) where those texts have only a licence. §4.4 matters
+here: the licence does not wait for a promise to be enforced. The text also gives a public body nothing that another Dedicator lacks, so we see no question under OSD 5.
+
+**What this does not settle.** We read the *Knight* opinion, the statute and the pages above through a tool that returns short quotations, and the *Medtronic* case only in a law firm's article. We have not looked at the law outside the United States,
+or at a suit against a state's officials. No lawyer has read this answer.
+
+**次の版で比べること（issue #22380）**: 条は足さない側で書いた。足すなら、免除の放棄ではなく「公の機関が当てるときに通知へ書き添えられる 1 行」の例が候補になる。**逆側**: 例を置くと、免除を言い立てる文を勧めることになり、約束の価値を下げる。
 
 ## §16. APPLYING THIS DEDICATION, AND THE STATUS OF THIS TEXT
 
