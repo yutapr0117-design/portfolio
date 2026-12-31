@@ -432,10 +432,11 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > *that* is MPL-2.0's clause, which ends the copyright grants too. ACD keeps no such company out.
 >
 > **What the Dedicator still has.** §8.1 and §8.4 reach patent claims only as to the acts they
-> describe (§8.3), and §5.1 leaves patent infringement to Section 8. A Dedicator who is sued can
-> still assert a claim of its own that those grants do not reach. It cannot take back what it has
-> granted. Someone who wants that deterrent should use Apache-2.0 or MPL-2.0. No lawyer has
-> checked this reading.
+> describe (§8.3). Check the counterclaim against those acts and the
+> parallel promise in §8.6. A counterclaim about an unrelated process
+> may fall outside both. Section 5.1 leaves patent infringement to §8,
+> which supplies no affirmative right to sue and cannot settle separate
+> agreements. The suit itself triggers no termination under §8.2.
 
 **なぜこう答えるか**: 費用を先に認め、それを負うのが受領者でなく適用者だと言う。次に、同じ問いが承認の前に出て、問うた本人が異議ではないと言った先例を引く。最後に、先例と違う所（ACD の側が多く手放す）を自分から言う。構造の理由は「持てない」であって「無い方が良い」ではない（`ACD-1.0.against.md` #174・`ACD-1.0.submission-reference.md` §4）。
 
