@@ -1,0 +1,31 @@
+Subject: [PATCH proposal] §1.12 行為を参照する包括定義と個別の許諾範囲の向きを明示する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-22 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +13 words (5262 total)
+
+判断理由　§2.3 自身が use と書き、§1.12 が §2.2 を参照する。列挙された行為を含めることだけで、翻訳や展示の過程にある任意の特許まで一巡して許諾されたように読まれ得る。
+
+対照例　翻訳という行為を §2.2 から読めても、翻訳装置固有の請求項が §2.3(a)(b) のどちらも満たさないなら use の定義だけで取り込まない。
+
+受け手への影響・留保　行為の範囲を縮める根拠にはしない。権利の範囲と行為が重なる境界にはなお解釈が要る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -116,9 +116,11 @@
+        "patent" includes a utility model and a registered design, and the design
+        that a registered design protects is its claim; "include", "including",
+        and "in particular" are non-exhaustive. Laws include their amended and
+-       replacement versions. In this Dedication, use of the Work or of a Result
+-       includes every act that Section 2.2 or 2.3 names. A time stated by
+-       reference to applying this Dedication is, as to any material, the time
++       replacement versions. In this Dedication, use of the Work or of a
++       Result includes every act named in Section 2.2 or 2.3. Naming an act
++       does not extend either licence beyond the rights it covers. A time
++       stated by reference to applying this Dedication is, as to any material,
++       the time
+        the Dedicator applied it to that material.
+ 
+   1.13 "Covered Material" means the Work, anything derived from it, or any
