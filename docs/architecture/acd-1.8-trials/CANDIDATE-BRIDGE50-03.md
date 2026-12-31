@@ -34,8 +34,8 @@
 
 -  5.3  The Dedicator covenants not to assert that, for want of consideration or
 -       formality, this Dedication is revocable or ineffective. To the fullest
-+  5.3 The Dedicator covenants neither to assert nor to direct another to assert
-+       that, for want of consideration or formality, this Dedication is
++  5.3  The Dedicator covenants neither to assert nor to direct another to
++       assert that, for want of consideration or formality, this Dedication is
 +       revocable or ineffective. To the fullest
         extent the law permits, the Dedicator is estopped from doing so.
 
