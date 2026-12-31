@@ -99,7 +99,26 @@ def body(text, start="1. DEFINITIONS", end="END OF TERMS"):
 
 
 def versions(here):
-    """比較する草案を一意に選び、直前版は実在する確定本文から導く。"""
+    """比較する草案を一意に選び、直前版は実在する確定本文から導く。
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as work:
+    ...     folder = pathlib.Path(work, "LICENSES")
+    ...     folder.mkdir()
+    ...     for v in ("1.8", "1.9"):
+    ...         (folder / f"ACD-{v}.txt").touch()
+    ...     old = folder / "ACD-1.9-DRAFT.txt"
+    ...     old.touch()
+    ...     try:
+    ...         versions(work)
+    ...     except ValueError as err:
+    ...         print(err)
+    ...     _ = old.write_text("HAS BEEN FROZEN", encoding="utf-8")
+    ...     (folder / "ACD-1.10-DRAFT.txt").touch()
+    ...     print(versions(work)[:2])
+    作業中の草案 1.9 と同じ番号の確定本文がある
+    ('1.10', '1.9')
+    """
     lic = pathlib.Path(here, "LICENSES")
     drafts = [m[1] for p in lic.glob("ACD-*-DRAFT.txt")
               if (m := re.fullmatch(r"ACD-(\d+\.\d+)-DRAFT.txt", p.name))
@@ -108,6 +127,9 @@ def versions(here):
                     if (m := re.fullmatch(r"ACD-(\d+\.\d+).txt", p.name))), key=lambda v: tuple(map(int, v.split('.'))))
     if len(drafts) != 1 or not fixed:
         raise ValueError(f"作業中の草案または確定本文が定まらない: drafts={drafts}, fixed={fixed}")
+    active = tuple(map(int, drafts[0].split(".")))
+    if any(tuple(map(int, v.split("."))) == active for v in fixed):
+        raise ValueError(f"作業中の草案 {drafts[0]} と同じ番号の確定本文がある")
     previous = [v for v in fixed if tuple(map(int, v.split('.'))) < tuple(map(int, drafts[0].split('.')))]
     if not previous:
         raise ValueError("草案より前の確定本文が無い")
