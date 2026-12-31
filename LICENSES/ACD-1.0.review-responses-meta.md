@@ -685,10 +685,15 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > ACD's Steward is one individual. Without an upgrade clause, that person cannot change the terms of a
 > Work that somebody else has dedicated.
 >
-> **The cost is real.** A defect found in 1.4 stays in every Work under 1.4 until its Dedicator applies
-> a later version. Under a licence with an optional "or later" clause, a recipient can choose the
-> corrected text without waiting for anyone. Under ACD they cannot. If a Dedicator has died or stopped
-> answering, the Work stays under 1.4.
+> **Who can supply a fix after a transfer?** A recipient cannot elect a corrected version
+> merely by receiving a Work under 1.4. Suppose the original Dedicator no longer answers.
+> A buyer has acquired surviving rights in module A alone. Another contributor owns module B.
+> Section 2.8 binds the buyer to the existing dedication as far as the law permits. That
+> provision gives the buyer no authority over B. Under Sections 2.7 and 16.3 the buyer can
+> separately apply a corrected version to A to the extent of its own rights. Identify A
+> in the new notice (Section 16.2). The buyer cannot thereby replace 1.4 for existing
+> recipients or offer the contributor's rights in B. If no one able to offer the needed
+> rights acts, the recipient bears the cost of the defect in 1.4.
 
 **なぜこう答えるか**: 提出者は個人 1 人なので、「後の版で条件を変えられるのでは」と「古い版の欠陥をどう直すのか」の両方を問われる。1 つの設計が前の問いには有利に、後の問いには不利に働く。両方を同じ答えで言う。
 
