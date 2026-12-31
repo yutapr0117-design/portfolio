@@ -1,0 +1,28 @@
+Subject: [PATCH proposal] §10.5(a) 翻訳例外の原典を当該版の本文に限定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-50 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +13 words (5262 total)
+
+判断理由　訳であると表示し英語優先を告げる二条件だけが目に入ると、先に一条を削った別の英語版を訳して元の識別子を使う余地が生じる。別文書が正本と混同されると第三者が依拠する許しを誤る。
+
+対照例　同じ英語優先表示で、正式な本文を訳したものと、特許許諾を削った派生文書の訳を比べる。後者は翻訳という理由だけで元の名称の例外に入れない。
+
+受け手への影響・留保　軽微な誤訳の扱いはなお判断を要する。正当な翻訳の事前承認は求めず、作品本体の翻訳に名称制限を持ち込まない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -599,8 +599,9 @@
+        case. Line breaks, indentation and markup are not modifications. The
+        following are not modified texts and anyone may distribute them:
+ 
+-       (a)  a translation identified as such and stating that the English text
+-            prevails;
++       (a)  a translation of this text identified as such and stating that
++            the English text prevails. A translation of a modified text
++            remains a modified text;
+ 
+        (b)  a re-encoding identified as such and leaving the words unchanged;
+             and
