@@ -212,8 +212,16 @@ def build_status() -> str:
         frozen_vers = sorted(set(re.findall(r"(?m)^[0-9a-f]{64}  LICENSES/ACD-(\d+\.\d+)\.txt$", frozen_txt)),
                              key=lambda v: tuple(int(x) for x in v.split(".")))
         # 版の数で並べる (file 名の辞書順だと 1.10 が 1.9 より前に来る)
-        drafts = [d for d in sorted((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"),
-                                    key=lambda d: tuple(int(x) for x in re.findall(r"\d+", d.name)[:2]))
+        draft_candidates = list((ROOT / "LICENSES").glob("ACD-*-DRAFT.txt"))
+        draft_candidates.extend(
+            (ROOT / "docs" / "architecture").glob("acd-*-trials/ACD-*-DRAFT.txt")
+        )
+
+        def _draft_key(path: Path) -> tuple[int, int]:
+            version = re.findall(r"ACD-(\d+)\.(\d+)-DRAFT\.txt$", path.name)
+            return tuple(int(x) for x in version[0]) if version else (-1, -1)
+
+        drafts = [d for d in sorted(draft_candidates, key=_draft_key)
                   if "HAS BEEN FROZEN" not in d.read_text(encoding="utf-8").split("\n", 1)[0]]
         draft = drafts[-1] if drafts else None
         # 提出対象（submission.md の SUBMISSION-TARGET・2026-11-23 に 1.0 から 1.4 へ・議題 3）。適用版と提出対象は別の印で、

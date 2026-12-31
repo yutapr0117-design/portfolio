@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/generate_status.py
 audience: ai, human (新卒), 監査人, 採用担当, 学術研究者, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: STATUS.md (output) / Check 121 (freshness enforcement)
 ---
 
@@ -20,7 +20,7 @@ AI-only 自走リポジトリで、オーナーがコードを読まずに現況
 ```
 npm run status   →  python3 .github/scripts/generate_status.py  →  main() → STATUS.md 書き出し
 build_status()   →  AI2AI.md から Pipeline-Version / 最新 Session Record # を正規表現で抽出し
-                    エンティティ/運用モデル/ポインタを含む BLUF テキストを返す (決定論的・volatile 値なし)
+                    エンティティ/運用モデル/ポインタを含む BLUF テキストを返す (決定論的・volatile 値なし)\n                    ライセンスの作業場は LICENSES 直下だけでなく docs/architecture/acd-*-trials/ の\n                    ACD-*-DRAFT.txt も候補にし、版番号順で最新の未凍結 draft を表示する。
                  →  監査導線も **導出** する: CLAUDE.md の canonical URL から owner/repo を割り出し、
                     `.github/workflows/*.yml` を 2 群に分けて live badge + 実行履歴リンクにする。
                       (a) `pull_request:` で起動 = merge を守るゲート
