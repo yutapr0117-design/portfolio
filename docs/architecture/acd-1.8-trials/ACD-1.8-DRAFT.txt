@@ -58,9 +58,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        later hold anywhere, whether or not presently known or subsisting. These
        include copyright, rights in performances, recordings and broadcasts, sui
        generis database rights, rights against unfair extraction, and any
-       similar right. Covered Rights exclude patent rights, Moral Rights, rights
-       in trademarks and names, and data protection, privacy, publicity and
-       personality rights. A right that is a Covered Right when the Dedicator
+       similar right. Covered Rights exclude title to physical objects as such,
+       patent rights, Moral Rights, rights in trademarks and names, and data
+       protection, privacy, publicity and personality rights. A right that is a
+       Covered Right when the Dedicator
        applies this Dedication or at any later time remains one after the
        Dedicator ceases to hold it.
 
