@@ -56,7 +56,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 
 **Who is “You” when only a sister company sues?** (ACD-1.4 comparison, OpenAI Codex, AI-generated, 2026-12-31)
 
-Company A uses and distributes the software. Only company B sues, alleging in its initial complaint that a Contributor Version directly infringes B’s patent. [MPL-2.0 §§1.14 and 5.2](https://www.mozilla.org/en-US/MPL/2.0/) use the same defined term for who sues and whose rights end.
+Company A uses and distributes the software. Only company B sues, alleging in its initial complaint that a Contributor Version directly infringes B’s patent. [MPL-2.0 sections 1.14 and 5.2](https://www.mozilla.org/en-US/MPL/2.0/) use the same defined term for who sues and whose rights end.
 
 - **One parent owns 100% of each company.** Common control puts B within A’s “You”. On that reading, B’s suit triggers termination for A too. The grants at stake include both distribution of the Contributions under §2.1(a) and the patent licence under §2.1(b) for the Covered Software.
 - **The parent owns exactly 50% of each.** Assume no further beneficial ownership, no power to direct either company and no other control link. The ownership test requires more than half. B’s suit alone then gives no basis under §5.2 to end A’s grants.
