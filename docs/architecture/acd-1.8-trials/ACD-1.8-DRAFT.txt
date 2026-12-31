@@ -202,7 +202,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             Dedicator nevertheless waives, so far as it can, any right to
             collect royalties directly from You for the use of the Work. The
             Dedicator will identify, in a form that accompanies the Work, the
-            organisation, the material, the rights so assigned or entrusted and
+            organisation, the material, the rights so assigned or entrusted, and
             any territorial limits on that mandate, when it applies this
             Dedication to, or includes in the Work, that material, so that a
             person or an automated system can determine them;
