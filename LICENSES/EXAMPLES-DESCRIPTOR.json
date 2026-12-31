@@ -108,9 +108,9 @@
       "observedValue": false,
       "descriptorClause": "14.1",
       "relatedClause": "14.2",
-      "scenario": "A recipient alleges that the Dedicator asserted a patent claim in breach of the covenant in section 8.6.",
-      "supportedReading": "The descriptor records the general liability limitation in section 14.1.",
-      "unsupportedInference": "The flag establishes that the Dedicator has no liability for asserting a claim in breach of section 8.6. Section 14.2 expressly excludes this conduct from the section 14 limitation."
+      "scenario": "In one case the Dedicator asserts a licensed patent claim in breach of section 8.6. In another it only assists a third party to assert the claim.",
+      "supportedReading": "Section 14.2 leaves liability for the Dedicator’s own prohibited assertion outside section 14. Section 8.6 also addresses assistance. For assistance alone, examine whether the conduct amounts to asserting a claim or exercising a right within section 14.2.",
+      "unsupportedInference": "The liability flag resolves both cases identically just because the same covenant is at issue, or the carve-out itself establishes liability."
     },
     {
       "version": "ACD-1.4",
