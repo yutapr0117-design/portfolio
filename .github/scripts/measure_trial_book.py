@@ -242,6 +242,10 @@ def simultaneous(draft: str, rows: list) -> str:
     ValueError: §1 と §2 の置換が重なる
     >>> simultaneous(d, selected(b.replace("T2 —— 1.1", "T2 —— 1.2"), "1-2")).splitlines()[-2:]
     ['  1.1  A b x c.', '  1.2  A b.']
+    >>> simultaneous(d.replace("1.2  A b c.", "1.1  Other."), selected(b, "1"))
+    Traceback (most recent call last):
+    ...
+    ValueError: §1 の対象の条 1.1 が重複
     """
     import measure_trial as mt
     from moved_clauses import RULE
@@ -257,6 +261,8 @@ def simultaneous(draft: str, rows: list) -> str:
             if "clause" in e:
                 # measure_trial.apply_edits と同じ条の境界。位置は常に本文の先頭から。
                 clause = re.escape(e["clause"])
+                if len(re.findall(rf"(?m)^  {clause}(?=\s|$)", body)) > 1:
+                    raise ValueError(f"§{n} の対象の条 {e['clause']} が重複")
                 m = re.search(rf"(?ms)^  {clause}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
                 if not m:
                     raise ValueError(f"§{n} の対象の条が無い")
