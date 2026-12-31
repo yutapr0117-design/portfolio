@@ -2,6 +2,9 @@
 """
 check_deployed_freshness.py — 公開サイトがリポジトリと同じ版を配信しているかを検証する。
 
+--submission-text は提出日の確認専用。提出資料の URL を照合し、公開された凍結全文だけを取得する。
+--dossier-self-test は提出用の確認も含むオフラインの対照。引数なしでは従来の全体検査を行う。
+
 【なぜ必要か】
 デプロイ連鎖には「ジョブが成功したか」と「配信されている中身が現在のものか」という
 **別々の失敗モード**がある。前者は pages-build-deployment のバッジ (STATUS.md・Check 415) が
@@ -591,12 +594,46 @@ def _check_digests(base):
     return _check_frozen_licence(base)
 
 
+def _submission_source(base):
+    """Bind each packet field to the public full text before any download."""
+    from prepare_submission_attachment import prepare
+
+    version, _body, inputs = prepare(ROOT)
+    lic = ROOT / "LICENSES"
+    lines = [line.strip() for line in inputs[lic / "ACD-1.0.submission.md"].decode("utf-8").splitlines()]
+    url = f"{base}LICENSES/{version}.txt"
+    for field in ("Canonical text", "License URL:", "The licence text, attached as plain text", "Licence text URL"):
+        # Padding around a Markdown cell must neither hide a duplicate nor invalidate a single row.
+        if field == "License URL:":
+            matches = [line for line in lines if line.startswith(field)]
+        else:
+            matches = [line for line in lines if line.startswith("|") and line.split("|", 2)[1].strip() == field]
+        if len(matches) != 1 or re.findall(r"https?://[^\s`|]+", matches[0]) != [url]:
+            raise ValueError(f"{field} must identify {url} exactly once")
+    return url, inputs[lic / f"{version}.txt"]  # Full file already checked against FREEZE-DATA.
+
+
+def _check_submission_text(base):
+    """Run the packet check alone, without downloading the rest of the dossier."""
+    try:
+        url, frozen = _submission_source(base)
+        served = _fetch_bytes(url)
+    except (OSError, ValueError) as exc:
+        print(f"::error::Submission text check failed: {exc}", flush=True)
+        return 1
+    sha = hashlib.sha256(frozen).hexdigest()
+    if served != frozen:
+        print(f"::error::{url} full file differs: pinned={sha} served={hashlib.sha256(served).hexdigest()}")
+        return 1
+    print(f"OK: {url} matches the full frozen file (including header), SHA-256 {sha}")
+    return 0
+
+
 def _check_frozen_licence(base):
     """**審査者が読むテキストが、我々が pin したテキストと同じか。**
 
-    提出パケットが「the text」として示す URL、`ACD-1.0.machine.json` の `text` フィールド、
-    `ACD-1.0.spdx.xml` の crossRef —— この 3 つはすべて **公開された** `LICENSES/ACD-1.0.txt`
-    を指す。ところが凍結を強制する Check 453 が見ているのは**リポジトリ内の複製**だけである。
+    凍結版のうち提出資料が示す本文を先に特定し、週次の取得対象と照合する。
+    同じ版の機械向け JSON や XML も凍結表に載るため、版番号だけでは区別できない。
 
     つまり Pages が古い版や変質した版を配ると、**リポジトリの pin は全部緑のまま、審査者だけが
     別のテキストを読む**。これは凍結が防ごうとしている当のこと（読まれているテキストが動く）で
@@ -619,6 +656,16 @@ def _check_frozen_licence(base):
     if not pinned:
         print("::error::FROZEN.md に FREEZE-DATA 行が無い — 凍結中に公開テキストを照合できない",
               flush=True)
+        return 1
+
+    # Validate the four links without adding another HTTP request to the weekly run.
+    try:
+        url, frozen = _submission_source(base)
+    except (OSError, ValueError) as exc:
+        print(f"::error::Submission text check failed: {exc}", flush=True)
+        return 1
+    if [sha for path, sha in pinned if base + path == url] != [hashlib.sha256(frozen).hexdigest()]:
+        print(f"::error::Expected exactly one full-text pin for {url}", flush=True)
         return 1
 
     bad = []
@@ -652,7 +699,7 @@ def _check_dossier_reachable(base):
     ことを BLOCKING で強制している。**ただし Check 459 が見ているのはリポジトリ内の相対リンク
     だけ**で、審査者が読むのは公開された URL である。
 
-    `_check_frozen_licence` は凍結された 3 ファイルしか見ず、`_check_assets` は index.html の
+    `_check_frozen_licence` は凍結表にあるファイルだけを見て、`_check_assets` は index.html の
     参照と `.well-known/` と sitemap から導出する —— **ドシエはそのどの集合にも入っていない。**
     つまり **索引が指す先が公開面で 404 でも、リポジトリ側の Check は全部緑のまま**である。
     これは #93（審査者が実行できない検証コマンド）や #68（配信されるテキストの変質）と同じ
@@ -700,6 +747,69 @@ def _check_dossier_reachable(base):
 
     print(f"OK: ドシエ {len(out)} ファイルが公開面でリポジトリのbytesと一致している")
     return 0
+
+
+def _submission_text_selftest():
+    """Use the real attachment preparer and synthetic on-disk inputs, never a live URL."""
+    import contextlib
+    import io
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    base = "https://example.invalid/project/"
+    rel = "LICENSES/ACD-9.9.txt"
+    url = base + rel
+    body = b"Example body.\n"
+    raw = b"Frozen header\n" + b"-" * 80 + b"\n" + body
+    fields = [f"| Canonical text | `{rel}` (1 lines, 2 words, SHA-256 `{hashlib.sha256(body).hexdigest()}`) `{url}` |",
+              f"License URL: {url}", f"| The licence text, attached as plain text | `{url}` |",
+              f"| Licence text URL | {url} |"]
+    padded = fields[0].replace("| Canonical text |", "|  Canonical text  |")
+    cases = [("full text", fields, raw, 0, 1), ("body only", fields, body, 1, 1),
+             ("cell padding", [padded, *fields[1:]], raw, 0, 1),
+             ("padded duplicate", fields + [fields[-1].replace("| Licence text URL |", "|Licence text URL|")], raw, 1, 0),
+             ("stale text", fields, raw.replace(b"Example", b"Earlier"), 1, 1),
+             ("404", fields, urllib.error.HTTPError(url, 404, "missing", {}, None), 1, 1),
+             ("missing field", fields[:-1], raw, 1, 0), ("duplicate field", fields + fields[1:2], raw, 1, 0)]
+    for i, field in enumerate(fields):
+        wrong = fields.copy()
+        wrong[i] = field.replace(url, url.replace("9.9", "9.8"))
+        cases.append((f"wrong URL {i}", wrong, raw, 1, 0))
+
+    for label, replacement in (("same version metadata", url.replace(".txt", ".machine.json")),
+                               ("different site", url.replace("example.invalid", "other.invalid"))):
+        cases.append((label, [fields[0].replace(url, replacement), *fields[1:]], raw, 1, 0))
+
+    failures = []
+    with TemporaryDirectory(prefix="acd-submission-text-") as directory:
+        root = Path(directory)
+        lic = root / "LICENSES"
+        lic.mkdir()
+        (root / rel).write_bytes(raw)
+        (lic / "FROZEN.md").write_text(
+            f"<!-- FREEZE-DATA: test -->\n```\n{hashlib.sha256(raw).hexdigest()}  {rel}\n```\n", encoding="utf-8")
+        for name, rows, response, expected, requests in cases:
+            (lic / "ACD-1.0.submission.md").write_text(
+                "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n" + "\n".join(rows) + "\n", encoding="utf-8")
+            for check in (_check_submission_text, _check_frozen_licence):
+                output = io.StringIO()
+                with patch(__name__ + ".ROOT", root), patch(__name__ + "._fetch_bytes") as fetch, \
+                        patch(__name__ + "._check_dossier_reachable", return_value=0) as dossier, \
+                        contextlib.redirect_stdout(output):
+                    if isinstance(response, Exception):
+                        fetch.side_effect = response
+                    else:
+                        fetch.return_value = response
+                    result = check(base)
+                if (result != expected or [call.args[0] for call in fetch.call_args_list] != [url] * requests
+                        or dossier.called != (check is _check_frozen_licence and not expected)
+                        or ("::error::" in output.getvalue()) != bool(expected)):
+                    failures.append(f"{check.__name__}/{name}")
+    total = 2 * len(cases)
+    print(f"submission text self-test: {total - len(failures)} passed / {total}")
+    for name in failures:
+        print(f"submission text self-test failed: {name}", file=sys.stderr)
+    return int(bool(failures))
 
 
 def dossier_reachability_selftest():
@@ -757,6 +867,11 @@ if __name__ == "__main__":
     if any(_a in ("-h", "--help") for _a in _sys_help.argv[1:]):
         print(__doc__ or 'check_deployed_freshness.py (docstring なし)')
         _sys_help.exit(0)
+    if "--submission-text" in sys.argv[1:]:
+        if sys.argv[1:] != ["--submission-text"]:
+            print("--submission-text takes no other arguments", file=sys.stderr)
+            sys.exit(2)
+        sys.exit(_check_submission_text(_site_url()))
     if sys.argv[1:] == ["--dossier-self-test"]:
-        sys.exit(dossier_reachability_selftest())
+        sys.exit(dossier_reachability_selftest() | _submission_text_selftest())
     sys.exit(main())
