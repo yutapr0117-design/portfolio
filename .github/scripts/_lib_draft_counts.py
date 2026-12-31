@@ -585,7 +585,20 @@ def length_sites(lic: Path, skip, scope: str = "outward") -> tuple[list[dict], l
 
 
 def apply_sites(sites: list[dict]) -> int:
-    """全対象の old を確かめてから new を書く (同じ行の中は右から)。書き換えた場所の数を返す。"""
+    """全対象の old を確かめてから new を書く (同じ行の中は右から)。書き換えた場所の数を返す。
+
+    >>> from tempfile import TemporaryDirectory
+    >>> with TemporaryDirectory() as tmp:
+    ...     p = Path(tmp) / "report"
+    ...     _ = p.write_text("20", encoding="utf-8")
+    ...     for absolute in (True, False):
+    ...         try:
+    ...             apply_sites([dict(path=p, line=1, start=0, end=2, old="19", new="21", abs=absolute)])
+    ...         except AssertionError:
+    ...             print(p.read_text(encoding="utf-8"))
+    20
+    20
+    """
     by_file: dict = {}
     for s in sites:
         if s["old"] != s["new"]:
@@ -595,12 +608,14 @@ def apply_sites(sites: list[dict]) -> int:
         # file 全体の位置で持つ場所 ("abs") は先に後ろから、行の中の位置で持つ場所はその後に
         text = path.read_text(encoding="utf-8")
         for s in sorted((s for s in ss if s.get("abs")), key=lambda s: -s["start"]):
-            assert text[s["start"]:s["end"]] == s["old"], (path, s)
+            if text[s["start"]:s["end"]] != s["old"]:
+                raise AssertionError((path, s))
             text = text[:s["start"]] + s["new"] + text[s["end"]:]
         lines = text.split("\n")
         for s in sorted((s for s in ss if not s.get("abs")), key=lambda s: (s["line"], -s["start"])):
             ln = lines[s["line"] - 1]
-            assert ln[s["start"]:s["end"]] == s["old"], (path, s)
+            if ln[s["start"]:s["end"]] != s["old"]:
+                raise AssertionError((path, s))
             lines[s["line"] - 1] = ln[:s["start"]] + s["new"] + ln[s["end"]:]
         prepared[path] = "\n".join(lines)
     # 後の file の old 不一致や読取り失敗で、先の file だけを更新した状態を残さない。
