@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.0.submission.md (提出パケット) / LICENSES/READY-TO-SUBMIT.md (提出判断) / LICENSES/FROZEN.md (凍結宣言) / docs/architecture/acd-license-rationale.md (設計根拠)
 ---
 
@@ -787,11 +787,19 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | 0BSD / MIT-0 | Not addressed | No | No | No | None |
 > | MIT / BSD-2 | Not addressed | No | No | No | Notice |
 > | Apache-2.0 | Yes — §3 covers claims licensable by the Contributor and necessarily infringed by its Contribution alone or combined with the Work to which it was submitted; the listed acts concern the Work | No | No | No | Licence copy, change notices, retained notices and applicable NOTICE attribution (§4); the patent-termination trigger in §3 concerns litigation alleging infringement by the Work or an incorporated Contribution |
-> | BSD-2-Clause-Patent | Yes, to Contributions alone or in the combination they were added to | No | No | No | Notice |
+> | BSD-2-Clause-Patent | Yes, subject to the necessary-infringement test for the contribution alone or the specified combination at addition. [Paragraph (a)](https://opensource.org/license/bsd-2-clause-patent) includes contributors' non-copyrightable additions. | No | No | No | Notice |
 > | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Agreement to its rules (*Acceptance*); licence text or link; if notified in writing of a failure, 30 days after the notice to comply, or the licence ends (*Excuse*) |
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
 > | CERN-OHL-P-2.0 | Yes, over *Products*, i.e. work *"arising from the … processing of Covered Source"* — readable as reaching a model | No | No | No | Notices (Sec. 3.1) and conditions on conveying a Product (Sec. 4); termination by the Licensor for cause (Sec. 6.1) and on patent litigation (Sec. 6.2) |
 > | ACD-1.0 | Yes, extended to models, parameters and outputs (Sec. 8.4) | Yes (Sec. 6.1) | Yes (Sec. 6.2) | Yes (Sec. 9) | **None** (Sec. 10.1) |
+>
+> **A numerical constant supplied for inclusion.** Assume the addition lacks
+> copyright protection and the supplier holds a relevant patent. BSD+Patent
+> expressly accommodates that kind of addition. Its infringement test still
+> matters. In [ACD-1.4 §1.9](ACD-1.4.txt#L121-L128) the input must qualify as a
+> work of authorship for [§2.6](ACD-1.4.txt#L168-L182) to operate through that route.
+> Check a separate application under §16 before counting this supplier's patent
+> among the grants. Silence about authorship cannot establish that grant.
 >
 > The rows that matter are the first and the four after Apache-2.0. No approved
 > instrument in the public-domain-dedication family grants patents (CC0 is not
