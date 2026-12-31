@@ -558,8 +558,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        identifiers match regardless of case.
 
   10.3 Anyone holding or potentially holding rights of their own in material may
-       apply this Dedication to it, without permission from or notice to the
-       authors of this Dedication.
+       apply this Dedication to it, without obtaining permission from or giving
+       notice to the authors of this Dedication or the Steward.
 
   10.4 Each person on whose authority, the submitter's own included, a
        Contribution is submitted applies this Dedication to it, other than to
