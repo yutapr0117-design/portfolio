@@ -328,9 +328,9 @@
       "observedValue": true,
       "descriptorClause": "8.1",
       "relatedClause": "8.5",
-      "scenario": "A manufacturer relies on the patent-use flag when a claim held by a separate company is asserted.",
-      "supportedReading": "Section 8.1 grants a licence under the defined scope of claims owned or controlled by the Dedicator.",
-      "unsupportedInference": "The flag certifies freedom to operate under patents held by any company."
+      "scenario": "At release another company owns patents A and B. The Dedicator may grant the required licences under A without breach or payment but has no rights in B. Later it acquires B.",
+      "supportedReading": "Record control of A and later ownership of B as separate bases. Section 8.1 includes future holdings. Recheck the acts and source of infringement for each claim and keep the date of acquisition separate from any question about earlier acts.",
+      "unsupportedInference": "Because both patents now appear in the same portfolio, the later acquisition proves that B was already controlled at release or retrospectively settles every earlier use."
     },
     {
       "version": "ACD-1.4",
