@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -128,7 +128,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   a definition does not answer it by itself: §1.9 says *"any work of authorship"*, which includes a separate work that is not derivative. Our answer is whose
   rights move. A person who sends material on purpose *"for inclusion in the Work"* (§1.9) dedicates only the rights that person holds in it (§1.4), and
   can keep those out by saying so when sending it (§2.6). Anyone else's rights in the material are untouched (§2.7), so the sender dedicates
-  nobody else's rights. Software that is only shipped beside the Work is never a Contribution. The approved Apache-2.0
+  nobody else's rights. Packaging alone cannot make an independent utility a Contribution.
+  Its submission history can matter. Suppose its author intentionally submitted it for inclusion under §1.9
+  without opting out, the maintainer rejected it and a distributor later bundled it unchanged. Section 2.6
+  operates at submission and does not require acceptance. The earlier submission can therefore explain a
+  dedication even though the utility ships separately. With no such submission or other act of dedication,
+  the identical bundle supplies no such basis. The approved Apache-2.0
   is close in form: its definition also begins [*"any work of authorship"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19), and its Section 5
   covers what is [*"intentionally submitted for inclusion in the Work"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L57) unless the sender states otherwise. In the
   Zeppelin review Pamela Chestek gave Apache's definition as the example of [a licence that defines the word](rounds/2023-11-license-review-zeppelin-chestek-contributions-not-defined-observed.txt#L28-L30).
