@@ -163,9 +163,9 @@
       "observedValue": false,
       "descriptorClause": "4.3",
       "relatedClause": "4.6",
-      "scenario": "A vendor adds a separately owned plugin and sells the combined distribution.",
-      "supportedReading": "ACD imposes no requirement that the vendor license its own plugin under reciprocal terms.",
-      "unsupportedInference": "The vendor's chosen terms extinguish the upstream grant for copies of the original Work."
+      "scenario": "A distributor owns a plug-in under bespoke terms. An intake tool accepts different licences but blocks any plug-in absent from a compatibility allowlist.",
+      "supportedReading": "Section 4.3 rules out both reciprocal and compatible licensing conditions on the Covered Rights grant. A local allowlist is a separate policy. The plug-in terms still need their own review and do not narrow the Dedicator’s grant.",
+      "unsupportedInference": "ACD itself requires compatibility-list membership for independently licensed plug-ins whenever it does not require identical terms."
     },
     {
       "version": "ACD-1.4",
