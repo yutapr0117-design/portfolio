@@ -101,6 +101,9 @@ def check_headers(part) -> None:
             raise Stop("MIME の判定用 header が重複しています")
     if part.defects or any(getattr(value, "defects", ()) for _key, value in part.items()):
         raise Stop("MIME parser が構造または header の不備を検出しました")
+    version = part.get("MIME-Version")
+    if version is not None and (version.major, version.minor) != (1, 0):
+        raise Stop("この検査が扱う明示的な MIME-Version は 1.0 のみです")
     # get_filename() は disposition を優先する。もう一方の別名・別版を隠さない。
     names = [part[key].params[param] for key, param in (("Content-Disposition", "filename"), ("Content-Type", "name"))
              if key in part and param in part[key].params]
@@ -277,6 +280,9 @@ def self_test() -> int:
     good = mixed([prose, part()])
     cases = [
         ("base64", good, True),
+        ("MIME comment", good.replace(b"MIME-Version: 1.0", b"MIME-Version: 1.0 (mail)"), True),
+        ("unknown MIME version", good.replace(b"MIME-Version: 1.0", b"MIME-Version: 2.0"), False),
+        ("part MIME version", mixed([prose, part(extra="MIME-Version: 1.1\r\n")]), False),
         ("quoted-printable", mixed([prose, part(cte="quoted-printable")]), True),
         ("7bit preserves LF", mixed([prose, part(cte="7bit")]), True),
         ("8bit preserves LF", mixed([prose, part(cte="8bit")]), True),
