@@ -1,0 +1,24 @@
+{
+  "focus": "OSD 4 · integrity of source",
+  "question": "A packager replaces two files and distributes the complete edited tree without a patch log. Does omission of the log require switching to a patch-only release?",
+  "fields": {
+    "/requirements/stateChanges": {
+      "1.4": [
+        "10.2",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "prepare derivative and collective works",
+    "4.3": "You may distribute the Work, and any adaptation",
+    "4.2": "reproduce notices, state changes",
+    "6.3": "authored, endorsed, approved"
+  },
+  "reading": "Read the express change permission with distribution of the adaptation and the absence of a change-report duty. Separately check any assertion that the original author endorsed that build.",
+  "reject": "All changes must travel as separate patches unless the package names every edit."
+}
