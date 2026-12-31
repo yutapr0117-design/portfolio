@@ -102,9 +102,11 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 > Section 16.6 draws the line: Sections 16.4 and 16.5 govern *this text as a
 > document*, and Section 10.5 states that nothing in Section 16 is a condition on
 > Your use of the Work. ACD-1.4 §16.4 permits making a modified text and distributing it under a name that does not contain "Autonomous Commons Dedication" and an identifier that does not contain "ACD-" followed by a digit, regardless of case (the Steward's new versions aside). It also addresses translations and identified machine-readable re-encodings. The practical reason for the naming rule is straightforward: if "ACD-1.4" could name a modified text, the identifier would stop
-> carrying information, and Section 16.2 makes the identifier alone sufficient
-> notice. Section 16.4 lets a translation carry the name if it is identified as a
-> translation and states that the English text prevails, and Section 15.4 keeps English
+> carrying information, and §16.2 treats the identifier as sufficient
+> notice for covered material. A translation may carry **both the name
+> and the identifier** if labelled as a translation and accompanied by a
+> statement that English prevails. Labelling a substantive amendment a
+> translation cannot do that work. Section 15.4 keeps English
 > authoritative so that a translation cannot change the terms.
 
 **続き —— 審査者は、本文の見え消し（redline）を配れるのか。（2026-12-26 追加・#21623）**
