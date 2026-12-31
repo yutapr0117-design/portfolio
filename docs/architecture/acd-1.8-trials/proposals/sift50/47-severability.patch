@@ -1,0 +1,35 @@
+Subject: [PATCH proposal] §9.2 分離する単位を独立して存立できる最小部分に限定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-47 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -5 words (5244 total)
+
+判断理由　現行の a Section, or any part はどちらをまず選ぶか示さない。補正できない一部の規定を理由に、同じ条にある別個の同意や許しも外れると受領者に不利になる。
+
+対照例　一つの法域が人格権の放棄だけを無効とし、同意は独立して有効とする場合、補正できなくても当該法域で同意まで機械的に除かない。
+
+受け手への影響・留保　どの部分が単独で成り立つかは争われ得る。不可分なら広い切除が必要なこと、法域外に結論を広げないことは保つ。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -492,12 +492,12 @@
+        8, or operate in favour of a person in that person's capacity as a
+        Dedicator or as a person Section 7.2 binds.
+ 
+-  9.2  A Section, or any part of one that can stand alone, held invalid or
+-       unenforceable in a jurisdiction is, where lawful, reformed there as
+-       little as necessary for validity and enforceability while preserving its
+-       purpose. Reformation narrows Your permissions only as that jurisdiction
+-       requires. If it cannot be reformed, it is treated as severed there only.
+-       The rest remains fully effective everywhere.
++  9.2  Where lawful, a provision held invalid or unenforceable in a
++       jurisdiction is reformed there only as necessary to make it valid and
++       enforceable while preserving its purpose. Reformation narrows Your
++       permissions only as that jurisdiction requires. If reform is
++       impossible, only the smallest independent part containing the defect is
++       severed there. The rest remains fully effective everywhere.
+ 
+   9.3  This Dedication specifies neither governing law nor forum. This English
+        text prevails over translations.
