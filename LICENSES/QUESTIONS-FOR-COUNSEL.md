@@ -285,7 +285,9 @@ in question, without breaching an obligation to or paying another person; errata
 that definition is the right one is part of the question.
 (b) A causal limit with no threshold may be read as too indefinite to operate, or as reaching any
 model that has once processed the Work; the 1.4 wording tests the infringing feature rather than the
-model, and a licensee must show that the feature results, in whole or in part, from the content of the Work, or that the Work teaches or embodies it. (c) We have not examined how an unconditional,
+model. The feature must result, in whole or in part, from the content of the Work. A feature the Work teaches or embodies is taken to do so. Section 8.4 does not say who bears the burden of proof. Suppose the model exhibits that feature but the training logs no longer exist. Who must produce evidence and who bears the risk of uncertainty, both where the Work teaches the feature and where a contribution to it is disputed? This example assumes no duty to keep logs.
+
+(c) We have not examined how an unconditional,
 non-terminable patent licence to the public interacts with the Dedicator's other patent licensing.
 One form of that interaction was raised against CC0 in 2012: Bruce Perens wrote that a party that
 *"has licensed a patent and dedicates the software exercising that patent is obligated to help the
