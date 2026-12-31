@@ -1,0 +1,24 @@
+{
+  "focus": "Study · boundary of material",
+  "question": "A lab reads a published implementation and requests private validation notebooks to reproduce its benchmark. Does the right to study cover both?",
+  "fields": {
+    "/permissions/studyAndAnalysis": {
+      "1.4": [
+        "4.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "the right to use, study",
+    "1.9": "indexing, retrieval, analysis",
+    "1.2": "the material the Dedicator applied this Dedication to",
+    "10.2": "the material it identifies"
+  },
+  "reading": "Read study for the dedicated code and analysis for automated processing. Identify what the notice actually covers before including the notebooks. Neither word establishes a duty to supply unpublished records.",
+  "reject": "Everything useful for understanding a program becomes part of the Work when source is released."
+}
