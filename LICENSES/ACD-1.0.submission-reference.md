@@ -296,7 +296,7 @@ terms** (§8.2). **Each has a neighbour among approved licences. The three toget
 the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
 unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134), and is not counted. This is
 checkable from the grant clauses themselves rather than from what the texts omit, and the
-clause-by-clause reading is in `ACD-1.0.gap-measurements.md` §1.96.
+clause-by-clause reading is in `ACD-1.0.gap-measurements.md` §1.96. **How to challenge the combination.** Pick one candidate and follow the same patent claim through two deliveries by a recipient who is not a Dedicator. First sell a qualifying model with no code. Then supply the identical model together with a complete copy of the training program. If the rival requires a notice only in the second delivery, it may already suffice for the first buyer. Show which adopter needs both routes before treating the remaining difference as a reason for a new licence.
 
 **What this does not claim.** MIT's *"deal in the Software without restriction"* may well reach
 those rights by implication; this submission does not argue that it does not. It argues that the
