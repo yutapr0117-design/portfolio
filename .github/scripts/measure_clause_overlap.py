@@ -135,6 +135,32 @@ def preamble(text: str) -> str:
     return " ".join((b[:m.start()] if m else "").split())
 
 
+def trial_identity_errors(lic: str, notice: str, expected: tuple[str, str] | None) -> list[str]:
+    r"""Check the title and copyable §10.1 example separately from prose about older versions.
+
+    >>> title = "Version 1.8\nShort identifier: ACD-1.8\n1. DEFINITIONS"
+    >>> sample = "Autonomous Commons Dedication 1.8. SPDX-License-Identifier: LicenseRef-ACD-1.8"
+    >>> trial_identity_errors(title, sample, ("ACD", "1.8"))
+    []
+    >>> trial_identity_errors(title, sample.replace("1.8.", "1.7."), ("ACD", "1.8"))
+    ['§10.1 name']
+    >>> trial_identity_errors("Version 1.7\n" + title, sample, ("ACD", "1.8"))
+    ['Version']
+    """
+    if not expected:
+        return ["draft header"]
+    name, version = expected
+    identifier = f"{name}-{version}"
+    title = re.split(r"(?m)^1\. [A-Z]", lic, maxsplit=1)[0]
+    fields = [
+        ("Version", re.findall(r"(?m)^[ \t]*Version[ \t]+(.*)$", title), version),
+        ("Short identifier", re.findall(r"(?m)^[ \t]*Short identifier:[ \t]*(.*)$", title), identifier),
+        ("§10.1 name", [v.removesuffix(".") for v in re.findall(r"\bAutonomous Commons Dedication (\S+)", notice)], version),
+        ("§10.1 SPDX", re.findall(r"\bSPDX-License-Identifier: *(\S+)", notice), "LicenseRef-" + identifier),
+    ]
+    return [field for field, seen, want in fields if [s.strip() for s in seen] != [want]]
+
+
 def words(s: str) -> list[str]:
     return s.split()
 
@@ -649,6 +675,8 @@ def guard(path: Path) -> int:
     _uses = {(mm.group(1), mm.group(2)) for mm in re.finditer(r'(?:LicenseRef-|")' + _id + r'\b', lic)}
     _want = (_head.group(1), _head.group(2)) if _head else None
     idbad = [x for x in [*_sid, *sorted(_uses)] if x != _want] if _want else []
+    if "TRIAL DRAFT" in _txt.partition("\n")[0]:
+        idbad.extend(("trial", field) for field in trial_identity_errors(lic, cl.get("10.1", ""), _want))
     print(f"# {path.name}: 識別子の形と版 {'揃い' if not idbad else '食い違い ' + str(len(idbad))} (1 行目 {'-'.join(_want) if _want else 'なし'})")
     if idbad:
         print(f"#   ⚠ 識別子: {['-'.join(x) for x in idbad]}")
