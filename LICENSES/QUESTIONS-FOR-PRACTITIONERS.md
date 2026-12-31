@@ -116,6 +116,8 @@ automated system reading the Work can determine what this Dedication does not co
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
 the text name one, or is naming none the right choice because the formats change?
 
+**Column-level exclusion.** Join two small tables on a shared key. Only the second table’s caption column is excluded. Rename both input columns called ‘caption’ and project them in reverse order. Can a loader still point to just the excluded cells? Now drop that column. Check both errors separately, silently including the excluded values and continuing to flag an unrelated column after removal. These are diagnostic cases, not format requirements.
+
 ---
 
 ## How to answer
