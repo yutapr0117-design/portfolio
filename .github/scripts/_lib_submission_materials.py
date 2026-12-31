@@ -74,7 +74,26 @@ def duplicate_requirement_rows(rows, requirements, *, flags=0):
     return [(name, count) for name, count in counts if count > 1]
 
 
+def shared_fact_rows(rows):
+    """§B.0 の一つの見出しが複数の必須項目を兼ねる場合、該当項目を返す。"""
+    shared = []
+    for row in rows:
+        if len(row) < 2:
+            continue
+        matches = [name for name, pattern, _ in REQUIREMENTS_463 if re.search(pattern, row[0], re.I)]
+        if len(matches) > 1:
+            shared.append(matches)
+    return shared
+
+
 def requirement_row_failures():
+    # 同じ答えを別々の行に書けるが、見出しをまとめて一つの答えを二度数えない。
+    if shared_fact_rows([["Legal review and the nearest approved licence", "Section 4"]]) != [
+            ["legal review", "nearest approved licences"]]:
+        return ["shared fact row"]
+    if shared_fact_rows([["The gap it fills", "Section 4"], ["The nearest approved licence", "Section 4"],
+                         ["Any legal review", "See the nearest approved licence"], ["Notes", "None"]]):
+        return ["distinct fact rows"]
     cases = [
         ("single", [["Review", "None"]], [("review", r"^Review$")], 0, []),
         ("same answer twice", [["Review", "None"], ["Review", "None"]],
@@ -138,6 +157,8 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
         _dup463 = duplicate_requirement_rows(_rows463, [(_n, _left) for _n, _left, _fact in _req463], flags=re.I)
         if _dup463:
             _bad463.append(f"§B.0 の材料の表で同じ必須項目に複数の行がある (答えを一つに整理する): {_dup463}")
+        for _shared in shared_fact_rows(_rows463):
+            _bad463.append(f"§B.0 の材料の表で複数の必須項目が同じ行にある (項目ごとに行を分ける): {_shared}")
     # ── 463b: 申請日の 1 枚 (SUBMISSION-MATERIALS.md) の要件表が、各要件の行を持つこと ──
     #   §B.0 は 1.0 向けの文面で、申請の日に実際に使うと宣言されているのは
     #   `SUBMISSION-MATERIALS.md` の要件表 (「申請の日に使うのはこの 1 枚」)。そちらはどれかの行が

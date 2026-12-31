@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-31
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -11,8 +11,8 @@ Check 472 は `renumber_refs.rewrite_regressions()` も呼び、版を名乗る�
 
 ## What
 
-**LICENSES/ のうち「審査者が直接受け取る面」だけを検査する consistency Check module。**
-3 つの Check を持つ ——**463**（提出パケットの「送る文面」が OSI の要求項目を含むこと）/
+**LICENSES/ の提出準備と審査資料を検査する consistency Check module。**
+3 つの Check を持つ ——**463**（§B.0 の事実表で OSI の要求項目ごとに別々の行があること）/
 **472**（提出側の文書の条項引用が、提出対象の版に実在すること。472b 版の一致・472c 入口の検証コマンド・
 472d 入口の "In one screen" の位置・472e placeholder 0 の限定）/
 **473**（来歴の開示が、否定の半分だけで現れないこと）。
@@ -74,8 +74,8 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 
 ## Audience-specific notes
 
-- **審査者**: ここに在る 3 つは、あなたが実際に読む面（送る文面・条項引用と入口ページ・来歴の開示）を
-  機械で縛っている層である
+- **審査者**: Check 463 は、複数の要求を同じ見出しにまとめて一つの回答を二度数えると停止する。
+  別の行が同じ出典を指してもよい。オーナーが自分の言葉で書く送信文と実際の添付は別に確認する（B14・ゲート 0）。
 - **後任 AI**: **新しい Check の行き先はこの 2 分割で決める** ——
   審査者が受け取る面なら本 file、次版の草案なら `checks_license_draft.py`、運用の記録なら `checks_license_dossier.py`
 
