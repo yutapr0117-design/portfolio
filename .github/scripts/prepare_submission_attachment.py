@@ -118,6 +118,9 @@ def main(argv: list[str], root: Path = ROOT) -> int:
 
 def self_test() -> int:
     """Verify real preparation/output and refusals without real frozen or gate inputs."""
+    if not __debug__:
+        print("Attachment self-test needs assertions. Run without -O or PYTHONOPTIMIZE.", file=sys.stderr)
+        return 2
     from contextlib import redirect_stderr, redirect_stdout
     from io import StringIO
 
