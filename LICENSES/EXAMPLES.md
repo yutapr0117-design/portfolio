@@ -230,7 +230,7 @@ ACD-1.4: [§1.3](ACD-1.4.txt#L79) · [§12.2](ACD-1.4.txt#L538) · [§12.3](ACD-
 
 ### A computational use absent from the list of examples
 
-A researcher automatically converts an ACD text corpus into phonetic transcriptions for search. The named examples in §1.7 do not mention that exact transformation. Start with the definition’s general category of automated processing, then apply the treatment of illustrative lists in §15.5. Check separately whose rights are involved under §6.1; classifying a process does not establish ownership of its inputs.
+A researcher automatically converts an ACD text corpus into phonetic transcriptions for search. The named examples in §1.7 do not mention that exact transformation. Start with the definition’s general category of automated processing, then apply the treatment of illustrative lists in §15.5. A colleague produces identical transcriptions entirely by hand. Identical output cannot establish automation. For the manual work, check reproduction and adaptation under §4.2 even if §1.7 does not apply. For either route, identify the rights in the source material.
 
 ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§6.1](ACD-1.4.txt#L333) · [§15.5](ACD-1.4.txt#L622).
 
