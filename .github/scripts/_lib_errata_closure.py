@@ -17,6 +17,11 @@ def closure_matches(pattern: str, text: str) -> list[re.Match]:
     A directly attached parenthesized annotation (such as a closure date) and
     Markdown emphasis do not hide a negating suffix. Negation in another clause
     does not negate this marker. Unsupported prose still needs human review.
+
+    >>> closure_matches("閉じた", "閉じた（12月） (議題 7) とは言えない")
+    []
+    >>> len(closure_matches("閉じた", "閉じた（12月） (議題 7) | とは言えない"))
+    1
     """
     out = []
     for mark in re.finditer(pattern, text):
@@ -28,7 +33,9 @@ def closure_matches(pattern: str, text: str) -> list[re.Match]:
         # SELF-AUDIT's existing pattern includes the opening parenthesis.
         if mark.group(0).endswith(("（", "(")):
             after = mark.group(0)[-1] + after
-        after = re.sub(r"^[（(][^()（）|\n]*[）)]", "", after)
+        # Consecutive short annotations belong to the same marker. Do not
+        # cross a column separator, nested prose or a paragraph boundary.
+        after = re.sub(r"^(?:[（(][^()（）|\n]*[）)][ \t*\x60]*)+", "", after)
         after = re.sub(r"^[\s*\x60'\"”’」』]+", "", after)
         if re.match(r"(?:と(?:は)?(?:言|い)えない|わけで(?:は)?ない|という記録はない|ことにはならない)", after):
             continue
