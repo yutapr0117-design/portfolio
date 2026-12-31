@@ -174,6 +174,16 @@ def attachment_selftest_errors() -> list[str]:
                     actual = attachment_problems("ACD-1.4")
                 if bool(actual) != bad:
                     problems.append(name)
+            # 行数は LF の数。末尾 LF の無い一行も、改行だけの本文もあり得る。
+            for body, should_fail in (("Single line", False), (" \n\t\n", True)):
+                (licenses / "ACD-1.4.txt").write_text("Header\n" + "-" * 80 + "\n" + body, encoding="utf-8")
+                lines, words, sha = attachment("ACD-1.4")
+                value = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
+                (licenses / "ACD-1.0.submission.md").write_text(
+                    f"| Canonical text | `LICENSES/ACD-1.4.txt` {value} |", encoding="utf-8")
+                with contextlib.redirect_stdout(io.StringIO()):
+                    if bool(attachment_problems("ACD-1.4")) != should_fail:
+                        problems.append(f"attachment content {body!r}")
     return problems
 
 
@@ -185,7 +195,7 @@ def attachment_problems(version: str) -> list[str]:
     """
     n_lines, n_words, sha = attachment(version)
     print(f"添付: {version}.txt の区切り線より下 —— {n_lines} 行・{n_words:,} 語・SHA-256 {sha}")
-    if not n_lines:
+    if not n_words:
         return [f"添付: {version}.txt に区切り線 (- × 80) が無いか、その下が空"]
     sub = (L / "ACD-1.0.submission.md").read_text(encoding="utf-8")
     row, problems = canonical_attachment_row(sub, version)
