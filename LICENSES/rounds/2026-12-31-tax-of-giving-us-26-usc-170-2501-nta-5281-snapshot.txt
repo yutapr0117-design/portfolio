@@ -1,0 +1,39 @@
+Source: https://uscode.house.gov/us/usc/t26/s170/
+        https://uscode.house.gov/us/usc/t26/s2501/
+        https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5281.htm
+Law: Tax on giving without charge: 26 U.S.C. §§170, 2501 (United States Code, Title 26); 国税庁 タックスアンサー No.5281 (令和8年4月1日現在法令等)
+Articles: §170(c), §170(e)(1), §170(f)(3)(A), §2501(a)(1), No.5281 (5 sections below; 15 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-30 16:31:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: b428960793ff8facea6dab3e3c31515520e6113e8417c75990d4316d5bee854c (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.1, 3.2, 4.1, 10.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 26 U.S.C. §170(c) (charitable contribution defined) =====
+"For purposes of this section, the term “charitable contribution” means a contribution or gift to or for the use of"
+(1) "A State, a possession of the United States, or any political subdivision of any of the foregoing,"
+(2)(B) "organized and operated exclusively for religious, charitable, scientific, literary, or educational purposes,"
+（注）(c) の受け取り手の列は一部だけを取った。(1) と (2)(B) は列の項の書き出し。
+===== 26 U.S.C. §170(e)(1) (reduction for certain property) =====
+"the amount of gain which would have been long-term capital gain if the property contributed had been sold"
+"by the taxpayer at its fair market value (determined at the time of such contribution)."
+(B)(iii) "of any patent, copyright (other than a copyright described in section 1221(a)(3) or 1231(b)(1)(C)),"
+(B)(iii) "trademark, trade name, trade secret, know-how, software (other than software described in section 197(e)(3)(A)(i)),"
+（注）上の 2 行は、(B) に当たる寄付の額から引く額を定める文の一部。
+===== 26 U.S.C. §170(f)(3)(A) (partial interests) =====
+"In the case of a contribution (not made by a transfer in trust) of an interest in property"
+"which consists of less than the taxpayer's entire interest in such property, a deduction shall be allowed"
+"under this section only to the extent that the value of the interest contributed"
+"would be allowable as a deduction under this section if such interest had been transferred in trust."
+（注）(3)(B) に例外が在る。取っていない。
+===== 26 U.S.C. §2501(a)(1) (gift tax imposed) =====
+"A tax, computed as provided in section 2502, is hereby imposed for each calendar year on the transfer of property by gift"
+（注）文の残り（その年に居住者か非居住者かを問わず個人がした贈与に掛かる、という旨）は、道具が言い換えで返したので逐語で置かない。この条の取得物の日時は 2026-12-07T09:46Z。
+===== 国税庁 タックスアンサー No.5281 (寄附金の範囲と損金不算入額の計算) =====
+「寄附金とは、寄附金、拠出金、見舞金その他いずれの名義をもってするかを問わず、法人が行った金銭その他の資産または経済的利益の贈与または無償の供与をいいます。」
+「金銭その他の資産または経済的利益の贈与または無償の供与であっても、法人の事業遂行と直接関係のあると認められる広告宣伝および見本品の費用その他これらに類する費用ならびに交際費、接待費および福利厚生費とされるものは、寄附金から除かれます」
+「法人が支出した寄附金の額は、原則として一定額を超える部分の金額は損金の額に算入されないこととなっています。」
+（注）頁は「令和8年4月1日現在法令等」と書く。この頁の取得物の日時は 2026-12-30T05:29Z。

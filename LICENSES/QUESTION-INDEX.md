@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **519** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **520** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -172,6 +172,7 @@ Filename links open the referenced document; the section, question and register 
 | If a law makes the download page register users, does a Dedicator who obeys it break the promise not to? | **Open for a Dedicator who runs the page; the recipient's permission does not change.** §5.2(b) names a "registration requirement" and has no exception for what a law requires. Nobody need register to hold a permission (§2.3), and a platform that is not a Dedicator has promised nothing. [`faq.md`](FAQ.md) A14 |
 | Can a US federal agency use it for software its employees wrote, which has no US copyright? | **The text lets it, and the patent grant is the part that may not work.** In the United States §9.2 adds nothing and takes nothing away; where the work is protected abroad, the §4.1 licence covers it. 35 U.S.C. 209(f) bars an agency from licensing a federally owned invention without a plan from the person who asks, so §8 may fail there. No agency has used it, as far as we know. [`review-responses-meta.md`](ACD-1.0.review-responses-meta.md) Q40 |
 | May somebody else put their own name on my work and say that they wrote it? (plagiarism was raised on `license-review`, 2026-12-17, in the review of another licence) | **No text makes it true; what the author keeps differs by version.** We read ACD-1.4 (§9.4, §11.3, §12.5) as leaving the author any moral right against that claim; from ACD-1.5 on, including ACD-1.6, which this repository applies, the author waives it too, so far as the law allows. The approved zlib licence forbids the claim. [`FAQ-2.md`](FAQ-2.md) A25 |
+| Does giving rights away under ACD create a tax bill, or a deduction? | **The text says nothing about tax, and no permission depends on it (§§4.1, 10.1, 10.4). Do not plan on a deduction: in the United States that needs a listed recipient, and ACD-1.4 names none.** In Japan a company's giving without charge can be a donation that is only partly deductible. Unlike under MIT, the owner does not keep the copyright, so a company should ask its tax adviser first. [`FAQ-2.md`](FAQ-2.md) A30, the question on tax |
 | Research and teaching? | [`faq.md`](FAQ.md) A25 — nothing required (§10.2: no attribution, no notice), but licence terms are not citation norms: a journal may ask its authors for citations under its own rules, and omitting a credit is a different thing from falsely claiming authorship (§11.3) |
 | Images, audio, embedded metadata? | [`faq.md`](FAQ.md) A22 — in scope as far as the Dedicator's notice identifies them and the Dedicator holds rights in them; the medium does not decide. A font separately identified under another licence stays under it, even when bundled; fonts loaded from elsewhere are not part of the Work |
 ## Process

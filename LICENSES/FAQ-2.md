@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -396,6 +396,42 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
 
 **適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
+
+**Q. ただで手放すと、当てた人や会社に税は掛かるのか。寄附として控除できるのか。使う人の側はどうか（§3.1 / §4.1 / §10.1）。（2026-12-31 追加・issue 25638）**
+
+**問いの出所**: ACD に向けて問われた記録は無い。会社が当てる前に経理が投げる問いとして、こちらから立てた。OSD の条の問いではなく、採用する側の問いである。この日まで、ACD の資料のどこにも税についての答えが無かった。
+
+> **English (ACD-1.4):**
+>
+> **The text says nothing about tax, and no permission depends on it. Do not plan on a deduction. A company should ask
+> its tax adviser before it gives up rights that it carries as an asset.** We read only the provisions named below, for two countries. A few
+> web searches on 2026-12-31 turned up no ruling on a public licence or dedication; that is not proof that there is none. No tax adviser has read this answer.
+>
+> | Question | United States | Japan |
+> | :-- | :-- | :-- |
+> | Can the giver deduct it as a gift to charity? | A charitable contribution is a contribution or gift [*"to or for the use of"*](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L16) a listed recipient, such as a State or an organisation [*"operated exclusively for religious, charitable, scientific, literary, or educational purposes"*](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L18). ACD-1.4 names no recipient: it gives up the rights (Section 3.1) and licenses everyone (Section 4.1). We therefore read applying it, by itself, as no such contribution | For a company, a donation is assets or an economic benefit given without charge ([translated from the tax agency's page](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L36)). The part above a limit is in principle not deductible ([same page](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L38)). Advertising and similar costs directly connected with the business are not donations ([same page](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L37)). The passages we read do not mention software released to everyone |
+> | Can the giver owe tax for giving? | Gift tax falls on [*"the transfer of property by gift"*](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L33) made by an individual. The sentence does not say whether giving up a right towards everyone is such a transfer. We found no answer | For a company, the cost may show up as an amount it cannot deduct. We did not read the rules for individuals |
+> | Can someone who only uses the Work owe tax? | Not answered by the text; we did not look for the rule | The same |
+>
+> **What the text does settle.** The licences are royalty-free (Sections 4.1 and 8.1), and Section 10.1 puts no obligation on someone who only
+> uses the Work, so under the Dedication they owe the Dedicator nothing towards a tax bill. The other way round, a tax bill on the Dedicator does not
+> end anyone's permission: Section 10.4 says none ends under the Dedication, for any reason.
+>
+> **Is this different from MIT or Apache-2.0?** Partly. Under those licences the owner also gives permission for nothing, so the questions about
+> gifts are the same. But the owner keeps the copyright. Under Section 3.1 of ACD-1.4 the owner surrenders it, as far as the law allows. A
+> company that carries the software as an asset then has to decide what is left to carry. MIT does not raise that question in the same way.
+>
+> **If a deduction matters to you**, applying ACD is the wrong tool. Giving the rights themselves to a qualifying charity is a different act,
+> to be done before any dedication and with advice. In the United States the statute
+> can also cut the amount for patents, and, with exceptions, for copyrights and software ([§170(e)(1)](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L21-L24)), and a gift of only part of your interest is limited further, with exceptions we did not read
+> ([§170(f)(3)(A)](rounds/2026-12-31-tax-of-giving-us-26-usc-170-2501-nta-5281-snapshot.txt#L27-L30)).
+>
+> **What a company should write down on the day:** the date, which files and patents, whether they were on the books and at
+> what value, the business reason for releasing them, and who approved it. These are the facts an adviser will ask for.
+
+**なぜこう答えるか**: 「税は関係ない」と答えると、権利を資産として持つ会社の経理で止まる。本文が決めること（使う人は何も負わず、許しは終わらない）と、本文が決められないこと（税の扱い）を分け、控除は見込まないように先に言う。
+**逆側**: (1) MIT なら著作権が手元に残るので、「何が帳簿に残るか」の問いは ACD の方が重い。1 か所しか採用が無い（B2）中で、当てない理由を 1 つ増やす。(2) 米国の列は条文の片から我々が読んだもので、税務の当局や裁判所の判断は当てていない。(3) 国税庁の頁は会社の話で、個人が会社に向けて手放した形になる場合の規則は読んでいない。(4) 審査者がこの問いを立てる見込みは高くない。採用する側が先に当たる問いである。
+**合否**: (1) 「税は掛からない」と言い切っていないか。(2) 米国の寄附の定義から、税が掛かるか掛からないかまで導いていないか。(3) MIT と同じだと言って、著作権が残らない違いを落としていないか。
 
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 
