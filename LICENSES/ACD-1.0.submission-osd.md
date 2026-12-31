@@ -108,7 +108,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
-  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
+  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream. Now assume provenance is certain. A buyer first runs the original utility **after** the dealer’s thirty-day offer for the bundle has expired. By exercising the permission the buyer falls within §1.6 directly. Sections 2.3 and 4.6 require no renewal with the dealer, and §10.4 supplies no expiry under ACD. That conclusion leaves open both any separate payment promise and the right to run the dealer’s own extension.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
   was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
   Work as a whole and to every separable part of it, and Section 4.6 makes each person who
