@@ -347,7 +347,7 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > | §3.1, *"irrevocably surrenders"* | It speaks of the surrender, which is a different act from the licence. Given §2.2, the adverb could go |
 > | §2.2, *"made irrevocably"* | It covers what is not a grant: the promises in §§5, 8.6 and 12 and the consent in §12.2, whose own words do not say "irrevocable" |
 > | §2.2, *"permits the Dedicator to withdraw it"* | **Nothing that we can name.** In our reading, “irrevocably” already does this work, much as Smith argued for MIT-I. The rest of the sentence does other work: no further term may be put on a copy already made available |
-> | §2.5, the promise not to call the Dedication revocable *"for want of consideration or formality"* | A promise by the Dedicator, for the case where a court does not take the adjective at its word. It names those two grounds and no other |
+> | [§2.5](ACD-1.4.txt#L160-L166), consideration or formality | The Dedicator promises to assert neither revocability nor ineffectiveness on either ground. That includes a claim of failure from the outset. Estoppel depends on local law. The promise leaves a dispute over title open (§13.2) |
 > | [§8.2](ACD-1.4.txt#L397-L405), *"not terminable by the Dedicator under this Dedication on any ground"* | The Dedicator cannot terminate these patent licences under ACD even if the recipient sues over patents. |
 > | [§10.4](ACD-1.4.txt#L487-L490), no permission *"terminates under it, for any reason"* | This also rules out automatic termination under ACD. It covers all permissions, including the patent licences in §8.2 |
 >
