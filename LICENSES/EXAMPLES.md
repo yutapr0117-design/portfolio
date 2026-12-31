@@ -491,6 +491,8 @@ A testing service evaluates a model using an ACD benchmark and a customer’s se
 
 A company distributes an upstream ACD application and applies ACD to its own plug-in. The public-discussion no-conditions clause speaks of You in respect of the Work. The candidate expressly qualifies that statement for a person acting as a Dedicator. Assess a purported undertaking against the company’s role for the specific component: receiving the application and making a dedication for the plug-in are two different acts.
 
+Check what entered the plug-in object code from library headers. Under [LGPL 3.0 §3](https://opensource.org/license/lgpl-3-0), if the only header material incorporated is a small ten-line inline function, the extra notice and licence-copy steps in that section do not apply. An eleven-line inline function outside the other listed categories changes that answer. For a header supplied under ACD-1.4 alone, §10.2 supplies no line-count test.
+
 [ACD-1.0 §10.1](ACD-1.0.txt#L390) · [ACD-1.4 §10.1](ACD-1.4.txt#L471).
 
 ### A purchaser requests a change log for a patched binary
