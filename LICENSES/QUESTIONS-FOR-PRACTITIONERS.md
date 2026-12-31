@@ -86,6 +86,13 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+**A reproducible boundary case for “other data”.** Save a data-dependent token table and a
+build timestamp in the same checkpoint. Hold the clock fixed and change the input text.
+Then freeze the input and vary only the clock. Which fields change in each run? A timestamp
+can be generated during processing without describing anything about the Work. Explain
+whether timing alone makes it data “resulting from” that processing under §6.4. Keep that
+question separate from the content test for an infringing feature in §8.4.
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
