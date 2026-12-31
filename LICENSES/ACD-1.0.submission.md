@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -338,8 +338,15 @@ this one should be listed.
    PY
    ```
 
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+3. Run `npm run verify` on the checkout being reviewed. Record the commit and the exit
+   status. A pass is evidence for the checks that ran. Inspect the meaning of cross-references
+   separately, especially after renumbering. For example, read the last sentence of §9.4 in
+   ACD-1.4 and follow its reference concerning a false claim of authorship. Section 11.3
+   addresses representations about the Dedicator. Section 11.2 also exists, but addresses
+   nominative reference. A check that only asks whether a numbered destination exists could
+   accept either. For each reference relied on in the submission, record the source clause,
+   the destination and the proposition the destination actually supports. Flag any difference
+   in scope. A reference to §11.3 alone cannot resolve every possible authorship dispute.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    Check the outgoing message against §A.0. Does it give a working contact for both roles?
