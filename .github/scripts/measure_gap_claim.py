@@ -239,11 +239,15 @@ def self_test() -> int:
                     ([("wrapped", "machine\nlearning; text and\ndata mining")], {"machine learning": 1, "text and data mining": 1}),
                     ([("hyphenated", "machine-\ngenerated material; this grant is not a fall-\nback.")], {"machine-generated": 1, "fallback": 1}),
                     ([("no-match", "Ordinary permission for use.")], {"machine learning": 0, "machine-generated": 0})]
+    corpus_cases.append(([("read", "No matching expression."), ("unavailable", None)], None))
     for rows, expected in corpus_cases:
         with patch.object(sys, "argv", ["measure_gap_claim.py"]), \
                 patch.dict(main.__globals__, _corpus=lambda _argv: ("test corpus", rows)), \
                 contextlib.redirect_stdout(io.StringIO()) as out, contextlib.redirect_stderr(io.StringIO()):
             code = main()
+        if expected is None and any(re.search(r"^  " + re.escape(term) + r"\s+\d+", out.getvalue(), re.M)
+                                    for term in TERMS):
+            bad.append("partial input emitted a term count")
         if ((code == 0) != (expected is not None) or
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
@@ -379,6 +383,11 @@ def main() -> int:
                 near_patent_output.append(lid)
                 break
 
+    if failures:
+        print(f"INCOMPLETE: measured {len(rows) - len(failures)} of {len(rows)} texts. "
+              f"Unavailable or empty: {failures}. No corpus totals reported.", file=sys.stderr)
+        return 1
+
     for term, why in TERMS.items():
         found = hits[term]
         print(f"  {term:22} {len(found):3d}  {why}" + (f"  {found}" if verbose and found else ""))
@@ -395,8 +404,6 @@ def main() -> int:
             if verbose:
                 for lid, sent in v:
                     print(f"           {lid}: {sent}")
-    if failures:
-        print(f"  WARNING: {len(failures)} source failure(s) (unavailable or empty text). A failure is not counted as zero: {failures}")
 
     print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
           "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
