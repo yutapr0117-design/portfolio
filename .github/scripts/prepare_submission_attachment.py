@@ -33,7 +33,8 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     frozen = licenses / "FROZEN.md"
     inputs = {p: p.read_bytes() for p in (packet, frozen)}
     submission = inputs[packet].decode("utf-8")
-    markers = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", submission)
+    markers = re.findall(r"^<!--[ \t]*SUBMISSION-TARGET:[ \t]*(ACD-\d+\.\d+)[ \t]*-->\r?$",
+                         submission, re.M)
     if len(markers) != 1 or len(re.findall(r"<!--\s*SUBMISSION-TARGET:", submission)) != 1:
         raise ValueError("SUBMISSION-TARGET must declare exactly one version")
     version = markers[0]
@@ -121,7 +122,7 @@ def self_test() -> int:
     from contextlib import redirect_stderr, redirect_stdout
     from io import StringIO
 
-    cases = ["normal", "crlf", "no-final-newline", "check", "missing-target", "duplicate-target", "malformed-target",
+    cases = ["normal", "crlf", "no-final-newline", "check", "missing-target", "duplicate-target", "malformed-target", "example-only",
              "missing-pin", "duplicate-pin", "wrong-pin", "header-changed", "body-changed", "missing-separator",
              "duplicate-separator", "empty-body", "wrong-version", "wrong-lines", "wrong-words", "wrong-hash",
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
@@ -160,6 +161,8 @@ def self_test() -> int:
             marker = "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n"
             if case == "missing-target":
                 marker = ""
+            if case == "example-only":
+                marker = "Example: `" + marker.strip() + "`\n"
             if case == "duplicate-target":
                 marker *= 2
             if case == "malformed-target":
