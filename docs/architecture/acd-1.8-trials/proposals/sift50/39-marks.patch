@@ -1,0 +1,34 @@
+Subject: [PATCH proposal] §5.4(a) 通知保持等の再例外が商標と名称の側だけに掛かることを明記する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-39 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -5 words (5244 total)
+
+判断理由　一本の文の中で特許、商標、人格的権利、通知表示と不作為義務が other than で連なる。許諾のない特許と、出所の表示だけを根拠にする請求の切り分けを読み手に委ね過ぎている。
+
+対照例　同じ画面で製品名を表示し、対象外の特許も実施する場面を想定する。名称だけに基づく請求への保護が、独立の特許請求を消さない。
+
+受け手への影響・留保　権利の種類を明示しても、出所表示を含む複合的な請求をどこまで分けて扱うかは残る。商標の包括的許諾は与えない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -329,9 +329,10 @@
+ 
+-       (a)  a claim for patent infringement outside what Sections 2.3 and 2.5(b)
+-            reach, or anything done under rights in a trademark or a name used
+-            as an indication of origin (other than a right of privacy,
+-            publicity, or personality), other than a claim that rests only on
+-            retaining a notice that came with the Work, on omitting attribution,
+-            or on nominative reference that Section 6.2 describes, or other than
+-            an obligation not to do any of those things;
++       (a)  a patent infringement claim outside Sections 2.3 and 2.5(b), or
++            anything done under trademark rights or rights in a name used
++            as an indication of origin, excluding privacy, publicity and
++            personality rights. The trademark and name exception does not
++            cover a claim based solely on retaining a notice supplied with
++            the Work, omitting attribution or making a nominative reference
++            under Section 6.2, or an obligation to refrain from any of those
++            acts;
+ 
