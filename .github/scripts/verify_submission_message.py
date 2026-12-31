@@ -12,6 +12,7 @@ SUBMISSION-TARGET、FREEZE-DATA の全文 hash、Canonical text 欄の本文値�
 MIME 復号後の添付 bytes と比較する。改行・文字コードを正規化して一致にはしない。
 添付名の綴りは自由。ただし別版の ACD 名、重複、本文・転送メール内だけのコピー、
 曖昧な MIME は止める。診断だけを出し、入力本文・宛先・件名・実ファイル名を出さない。
+§B.0 の定型の申請件名に明記された版も添付と照合する。件名の書式は強制しない。
 EML や repo に書かず、送信・配信確認・読了記録・提出ゲートの更新をしない。
 
 仕様: Python email.parser / email.message、RFC 2045 (転送符号化)、RFC 2183
@@ -94,6 +95,24 @@ def expected_attachment(root: Path) -> Expected:
     return Expected(version, body)
 
 
+def check_approval_subject(msg, expected: Expected) -> None:
+    """§B.0 の申請件名が明示する添付版だけを照合する。任意の件名から版を推定しない。"""
+    subjects = msg.get_all("Subject", [])
+    for subject in subjects:
+        # policy.default が復号した最上位の件名だけ。旧版との差の説明や返信は対象外。
+        match = re.fullmatch(
+            r"For Approval: (?:Autonomous Commons Dedication (?:Version )?"
+            r"([0-9]+\.[0-9]+(?:-DRAFT)?)(?: \(ACD-([0-9]+\.[0-9]+(?:-DRAFT)?)\))?"
+            r"|ACD-([0-9]+\.[0-9]+(?:-DRAFT)?))",
+            " ".join(str(subject).split()), re.IGNORECASE | re.ASCII)
+        if not match:
+            continue
+        if len(subjects) != 1 or subject.defects:
+            raise Stop("申請件名が重複するか、版表示を一意に読めません")
+        if any("ACD-" + version != expected.version for version in match.groups() if version):
+            raise Stop("申請件名の版表示が現在の提出対象と一致しません")
+
+
 def check_headers(part) -> None:
     """寛容な email parser の回復を成功としない。例外や私的 header は表示しない。"""
     for name in ("Content-Type", "Content-Disposition", "Content-Transfer-Encoding", "MIME-Version"):
@@ -163,6 +182,7 @@ def verify_message(raw: bytes, expected: Expected) -> int:
         raise Stop("EML が空か、検査上限の 20 MiB を超えています")
     try:
         msg = BytesParser(policy=policy.default).parsebytes(raw)
+        check_approval_subject(msg, expected)
         candidates = []
         stack = [(msg, (), 0)]
         number = 0
@@ -275,6 +295,12 @@ def self_test() -> int:
         return head + b"".join(marker + b"\r\n" + p + b"\r\n" for p in parts) + marker + b"--\r\n"
 
     good = mixed([prose, part()])
+
+    def with_subject(value: bytes) -> bytes:
+        return good.replace(b"Subject: " + private.encode(), b"Subject: " + value, 1)
+
+    title = b"For Approval: Autonomous Commons Dedication "
+    old_subject = b"=?utf-8?b?" + base64.b64encode(b"For Approval: ACD-9.8") + b"?="
     cases = [
         ("base64", good, True),
         ("quoted-printable", mixed([prose, part(cte="quoted-printable")]), True),
@@ -288,6 +314,16 @@ def self_test() -> int:
         ("consistent MIME names", mixed([prose, part(kind='text/plain; name="ACD-9.9.txt"')]), True),
         ("conflicting MIME version names", mixed([prose, part(kind='text/plain; name="ACD-9.8.txt"')]), False),
         ("conflicting MIME names", mixed([prose, part(kind='text/plain; name="licence.txt"')]), False),
+        ("subject and identifier", with_subject(title + b"9.9 (ACD-9.9)"), True),
+        ("subject old", with_subject(title + b"9.8 (ACD-9.8)"), False),
+        ("subject old identifier", with_subject(title + b"9.9 (ACD-9.8)"), False),
+        ("subject old title", with_subject(title + b"9.8 (ACD-9.9)"), False),
+        ("subject folded", with_subject(title + b"9.9\r\n\t(ACD-9.8)"), False),
+        ("subject encoded", with_subject(old_subject), False),
+        ("subject draft", with_subject(b"For Approval: ACD-9.9-DRAFT"), False),
+        ("subject duplicate", with_subject(private.encode() + b"\r\nSubject: " + title + b"9.9"), False),
+        ("subject comparison", with_subject(b"Changes since ACD-9.8"), True),
+        ("subject absent", good.replace(b"Subject: " + private.encode() + b"\r\n", b"", 1), True),
         ("body alternatives", mixed([mixed([prose, part(b"<p>body</p>", disposition=None, kind="text/html")], "alternative", "alt"), part()]), True),
         ("other file", mixed([prose, part(b"change list", disposition='attachment; filename="changes.txt"'), part()]), True),
         ("no attachment", mixed([prose]), False),
