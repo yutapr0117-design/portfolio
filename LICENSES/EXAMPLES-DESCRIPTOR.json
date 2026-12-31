@@ -196,9 +196,9 @@
       "observedValue": true,
       "descriptorClause": "5.2",
       "relatedClause": "5.1",
-      "scenario": "A user agrees to pay for delivery of a physical copy and later invokes the no-collateral-obligation field.",
-      "supportedReading": "Section 5.2(b) addresses collateral obligations imposed by the Dedicator in respect of the Work and expressly distinguishes an agreed payment for a copy or separate service.",
-      "unsupportedInference": "The flag cancels an agreed delivery charge."
+      "scenario": "One checkout box covers both an agreed price for a physical copy and a monthly obligation to report uses of that copy to the Dedicator.",
+      "supportedReading": "Isolate each undertaking. The agreed copy price falls within the payment exception. The Dedicator cannot use the same box to impose a use-reporting duty under section 5.2(b). Section 5.1 separately addresses enforcement demands.",
+      "unsupportedInference": "Every term in a paid checkout inherits the payment exception, or the reporting restriction automatically erases the agreed price."
     },
     {
       "version": "ACD-1.4",
