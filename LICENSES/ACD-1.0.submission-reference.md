@@ -571,6 +571,16 @@ separate designations driven by adoption data, and this submission makes no clai
 Saying so up front is not modesty — conflating "conforms to the OSD" with "should be widely
 used" is a common way for a submission to overreach, and the honest position is the narrower one.
 
+**Can a reviewer decide what the submitted instrument grants on its own?** For the
+[complete-text standard](https://opensource.org/licenses/review-process), fix a file to which its
+sole rightsholder has applied 1.4. Put the project handbook, FAQ and this explanation aside.
+[§1.1](ACD-1.4.txt#L70) identifies the terms. [§4.1](ACD-1.4.txt#L222-L224) supplies the grant
+and [§4.3](ACD-1.4.txt#L234-L240) supplies its lack of conditions. A project's extra procedures
+for taking contributions ([§2.6](ACD-1.4.txt#L168-L182)) do not supply a missing part of that grant.
+A short [application notice](ACD-1.4.txt#L648-L661) identifies the instrument. It would be insufficient
+as the submission itself, as would an extract of §8.4 offered as an exception to an unspecified licence.
+Submit the full text. Evidence of application, separate agreements and third-party rights remain distinct inquiries.
+
 **Timeline expectations are the reviewers', not mine.** The published process normally sets the Decision Date at 60 days after
 the first submission, or 30 days after a revision but no earlier than 60 days after the first submission, and says it may be extended
 ([the page, as fetched on 2026-09-14](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)). The two licences for AI
