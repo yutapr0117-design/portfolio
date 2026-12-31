@@ -892,7 +892,7 @@ owner's voice; what the owner says to the committee is written by the owner.)*
 
 - **Legal review.** None: no lawyer has drafted or reviewed the text. Section 12 in particular depends
   on the position of moral rights under Japanese law (Copyright Act Articles 59 and 60), and its
-  two-step structure is a point where a reviewer's scrutiny would help.
+  waiver, covenant and consent call for separate review. If a court rejects only consent to a particular alteration, what remains of the undertaking against authorising someone else to act? [§12.6](ACD-1.4.txt#L562-L564) sends partial invalidity to [§15.2](ACD-1.4.txt#L609-L614). The instruction to preserve other sections does not determine how much of §12.2 itself survives.
 - **Evidence of use.** One repository, the steward's own, has applied ACD-1.4, from 2026-11-23 to
   2026-12-04; it applied ACD-1.5 until 2026-12-25 and applies ACD-1.6 since, so no project applies ACD-1.4 now, and no wider adoption is
   claimed. *(2026-12-24: this said that at the time of submission the licence is applied to one
