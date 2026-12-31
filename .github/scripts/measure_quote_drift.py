@@ -129,10 +129,18 @@ def measured_body(text: str, label: str = "input") -> str:
 
 
 def names_version(text: str, *versions: str) -> bool:
-    """行の版の名。§1.4 / Section 1.4 の条番号を ACD-1.4 の説明と取り違えない。"""
+    """Keep the end of a clause range out of the historical-version bucket.
+
+    >>> names_version("Sections 1.1—1.4 are relevant.", "1.4")
+    False
+    >>> names_version("§1.1–1.4 in ACD-1.4", "1.4")
+    True
+    >>> names_version("§1.1—§1.4", "1.4")
+    False
+    """
     number = r"\d+(?:\.\d+)?(?:\([a-z]+\))*"
     head = r"(?:§\s*|\bSections?\s+)"
-    join = r"(?:,\s*(?:(?:and|or)\s+)?|[、・/]\s*|\s+(?:and|or|to|through)\s+|\s*[〜～–-]\s*)"
+    join = r"(?:,\s*(?:(?:and|or)\s+)?|[、・/]\s*|\s+(?:and|or|to|through)\s+|\s*[〜～–—-]\s*)"
     # 「Sections 1.1, 1.4」の後半も条番号である。参照の列を除いてから版の名を読む。
     without_refs = re.sub(rf"{head}{number}(?:{join}(?:{head})?{number})*", " ", text, flags=re.I)
     return any(re.search(rf"(?<![A-Za-z0-9_.])(?:ACD-)?{re.escape(v)}(?![A-Za-z0-9_]|\.\d)", without_refs) for v in versions)
