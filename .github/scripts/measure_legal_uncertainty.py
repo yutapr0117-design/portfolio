@@ -400,7 +400,18 @@ def trial_closed(status: str) -> bool:
 
 
 def reading_rows(text: str) -> tuple[Counter, list[str]]:
-    """一つの版の §19 を同じ行の語法・根拠の記載形式で読む。版の選択や草案の計測はしない。"""
+    r"""一つの版の §19 を同じ行の語法・根拠の記載形式で読む。版の選択や草案の計測はしない。
+
+    >>> first = "## 19. A\n- §1.1 | 別の読み: X | 一意 | 根拠: §1.2\n"
+    >>> second = "## §19. B\n- §2.2 | 別の読み: Y | 試作 T2 | 根拠: Y\n"
+    >>> reading_rows(first)[0]["行"], reading_rows(second)[0]["試作で開いている"]
+    (1, 1)
+    >>> counts, errors = reading_rows(first + second)
+    >>> bool(counts), bool(errors)
+    (False, True)
+    """
+    if len(re.findall(r"^## (?:§)?19[ .]", text, re.M)) > 1:
+        return Counter(), ["§19 の見出しが複数あるため、解釈の行を確定できない"]
     section = re.search(r"^## (?:§)?19[ .].*?(?=^## (?:§)?\d+[ .]|\Z)", text, re.M | re.S)
     body19 = section.group(0) if section else ""
     c, bad = Counter(), []
