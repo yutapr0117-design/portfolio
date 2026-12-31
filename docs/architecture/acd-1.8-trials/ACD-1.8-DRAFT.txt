@@ -82,8 +82,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        including object code compiled from it and a copy contained in a Result,
        is not itself a Result.
 
-  1.9  "Computational Use" means any automated processing of the Work, including
-       reproduction, indexing, retrieval, analysis, text and data mining, and
+  1.9  "Computational Use" means automated processing of the Work, whether on
+       one system or divided among several, including reproduction, indexing,
+       retrieval, analysis, text and data mining, and
        use as input to train, fine-tune, evaluate, align, distil, or otherwise
        develop a machine learning model, and the making, distribution, and use
        of a Result.
