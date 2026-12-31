@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -441,6 +441,30 @@ The seller has no sublicensing step to perform for the buyer.
   binds the Dedicator, subject to [§2.8](ACD-1.4.txt#L190-L194). This gives the buyer more latitude
   but gives the other licensee less protection against the attempt. This comparison does not decide
   the separate contract's validity or establish a wider patent grant.
+
+**Does the buyer have to cover the Licensor's costs?** Return to the buyer who makes no
+attempt to restrict anyone. Assume the model is a Product but not itself
+[Covered Source](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L43-L53).
+The Licensor is the seller. A third party sues the Licensor over the buyer's deployment. The
+buyer's procurement rule bars even accepting a promise to hold a supplier harmless.
+Under [CERN 2.1](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L78-L81)
+the buyer accepts the terms by exercising the patent permission. That includes the promise
+at the end of [5.2](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L147-L160).
+This matters to procurement even if the Licensor never recovers a cent.
+
+- **Use alone.** Does “such use” reach the buyer's operation alone?
+  [5.1](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L132-L145)
+  puts the risk of Product use on the buyer, supporting a broad reading. But the nearer
+  list in 5.2 names Making and Conveyance of a Product and omits mere use. On that narrower
+  reading, ask how the claim relates to making or supplying the model before counting any costs.
+- **The buyer also configures the model.** Configuration counts as
+  [Making](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L55-L57).
+  A claim about that step now has an express link to the list. This does not settle liability.
+- **ACD-1.4.** In either case [§§13–14](ACD-1.4.txt#L569-L599) disclaim warranties and limit
+  liability without asking this buyer to cover the Dedicator's costs
+  ([§6.4](ACD-1.4.txt#L357-L364), [§10.1](ACD-1.4.txt#L471-L473)).
+  The Dedicator lacks that potential protection under ACD. The procurement rule is hypothetical,
+  so this example alone cannot show demand for a new licence.
 
 **Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
 BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
