@@ -11,8 +11,15 @@ def _unquote(line):
 
 
 def _paragraphs(text):
-    """(元の行番号, 引用記号を除いた行) の連続。構造が曖昧な行は追加照合しない。"""
+    """(元の行番号, 引用記号を除いた行) の連続。構造が曖昧な行は追加照合しない。
+
+    >>> list(_paragraphs("<!--\\nThe old\\nquote.\\n-->\\nLive text"))
+    [[(5, 'Live text')]]
+    >>> list(_paragraphs("One\\n<!-- memo -->\\nTwo"))
+    [[(1, 'One')], [(3, 'Two')]]
+    """
     group, depth, fence, list_depth = [], None, None, None
+    comment = False
     for ln, raw in enumerate(text.splitlines(), 1):
         current, line = _unquote(raw)
         if fence:
@@ -25,6 +32,13 @@ def _paragraphs(text):
                     fence = None
                 continue
             fence = None  # 引用 container が終わった。次の段落には繋げない
+        # Only standalone comment blocks. A fence has priority above.
+        if comment or re.match(r"^ {0,3}<!--", line):
+            if group:
+                yield group
+            group = []
+            comment = "-->" not in line
+            continue
         if current != depth:
             if group:
                 yield group
