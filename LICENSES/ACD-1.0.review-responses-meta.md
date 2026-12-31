@@ -139,8 +139,10 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Steward has borne, "so that each name and identifier in this family continues to
 > denote one fixed text". A draft identified as such does not use up its number. Separately from the clause, a checksum
 > test in this repository's CI fails if the frozen text or either of its two
-> machine-readable descriptors changes by a byte. No user depends on anyone
-> maintaining the text.
+> machine-readable descriptors changes by a byte. This checks integrity
+> in a surviving checkout. A recipient with only a version label may
+> still have to find the text if the host disappears. Keeping a local
+> copy helps verification and remains optional (§§10.2, 13.3, 16.2).
 >
 > Second, Section 10.1 places no condition on You in respect of the Work, other
 > than in Your capacity as a Dedicator, and under Section 10.4 no permission
