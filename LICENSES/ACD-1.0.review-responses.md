@@ -791,7 +791,8 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > | BlueOak-1.0.0 | Yes, *"everything with this software"* | No | No | No | Agreement to its rules (*Acceptance*); licence text or link; if notified in writing of a failure, 30 days after the notice to comply, or the licence ends (*Excuse*) |
 > | UPL-1.0 | Yes, to the Software and listed Larger Works | No (but names *data* as licensed material) | No | No | Notice |
 > | CERN-OHL-P-2.0 | Yes, over *Products*, i.e. work *"arising from the … processing of Covered Source"* — readable as reaching a model | No | No | No | Notices (Sec. 3.1) and conditions on conveying a Product (Sec. 4); termination by the Licensor for cause (Sec. 6.1) and on patent litigation (Sec. 6.2) |
-> | ACD-1.0 | Yes, extended to models, parameters and outputs (Sec. 8.4) | Yes (Sec. 6.1) | Yes (Sec. 6.2) | Yes (Sec. 9) | **None** (Sec. 10.1) |
+> | ACD-1.0 (discussion text) | Yes, extended to models, parameters and outputs (Sec. 8.4) | Yes (Sec. 6.1) | Yes (Sec. 6.2) | Yes (Sec. 9) | **None** (Sec. 10.1) |
+> | [ACD-1.4](ACD-1.4.txt) (submission candidate) | §§8.1, 8.4 and 8.5. Test added features under §8.1 alone. For resulting models or outputs, check the infringing feature’s link to the content under §8.4. No retaliation (§8.2) | Yes (§6.1) | §§6.2–6.3, limited by §2.7 | §9 leaves subsistence open | None for recipients as such (§10.1). Dedicators make commitments, including §5 |
 >
 > The rows that matter are the first and the four after Apache-2.0. No approved
 > instrument in the public-domain-dedication family grants patents (CC0 is not
