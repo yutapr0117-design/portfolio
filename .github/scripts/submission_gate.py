@@ -113,6 +113,11 @@ def rejection_problems(day: str, stub: str | None, frozen_text: str, today: date
     if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (root / stub).is_file():
         bad.append("拒否の stub の path が無いか、file が無い")
     else:
+        try:
+            if not (root / stub).read_bytes().strip():
+                bad.append("拒否の stub が空か空白のみで、記録を確認できない")
+        except OSError as exc:
+            bad.append(f"拒否の stub を読めない ({exc})")
         from _lib_rounds_inventory import all_text
         name = re.escape(Path(stub).name)
         if not re.search(rf"(?<![\w.-]){name}(?![\w.-])", all_text(root / "LICENSES" / "rounds")):
@@ -327,6 +332,17 @@ def decision_selftest_errors() -> list[str]:
         text = f"<!-- POSTED-VERSION: ACD-1.4 {day} https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/123456.html -->"
         if not any(reason in problem for problem in posted_problems(text, today)):
             bad.append(f"posted date self-test: {day}")
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        stub = "LICENSES/rounds/decision-test.txt"
+        (root / stub).parent.mkdir(parents=True)
+        (root / stub).with_name("INVENTORY-2020-onward.md").write_text("decision-test.txt\n", encoding="utf-8")
+        for data in (b"", b" \n\t", b"Rejection record"):
+            (root / stub).write_bytes(data)
+            found = rejection_problems("2026-11-28", stub, marker("2026-11-29", "proceed"), today, root)
+            if bool(found) != (not data.strip()):
+                bad.append(f"rejection stub self-test: {data!r} {found}")
     return bad
 
 
