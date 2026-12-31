@@ -250,10 +250,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 3. MACHINE LEARNING RESERVATIONS AND MACHINE-GENERATED MATERIAL
 
   3.1  The Dedicator makes no Reservation in respect of the Work, and covenants
-       to make none that identifies the Work. No notice, metadata, protocol
-       element, header, robots directive, or other signal associated with the
-       Work, whoever placed it, is to be read as a Reservation of the Covered
-       Rights or Patent Claims. The Dedicator withdraws any Reservation in
+       to make none that identifies the Work. No signal associated with the
+       Work, whoever placed it, reserves Covered Rights or Patent Claims on the
+       Dedicator's behalf. This applies to notices, metadata, protocol elements,
+       headers and robots directives. The Dedicator withdraws any Reservation in
        respect of the Work that the Dedicator has the power to withdraw
        otherwise than solely as another person's representative, whenever made,
        and disclaims reliance on every Reservation in respect of the Work.
