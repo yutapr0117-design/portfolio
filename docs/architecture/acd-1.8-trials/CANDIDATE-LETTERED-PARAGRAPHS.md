@@ -138,6 +138,12 @@
 
 *paragraph (a)* を *Section 2.3(a)* に替えたのは、甲で 10.4 にも (a) ができるから。乙を採らずに甲だけを採る時も、この 2 語は替える。
 
+**OSD 8 で寄与を単体に切り出すと特許の比較対象も入れ替わるか**　[OSD 8](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L154–165](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L154-L165) · [L174–179](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L174-L179) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L208–214](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L208-L214) を使った追加検討（未採用）。
+
+寄与 P は製品 A に初めて入った。P だけの配布を経て、丙は同じ版の A を自分でそろえて同じ組合せを再現する。比較相手は、丙が P と別系統の B を組み合わせ、B によって初めて別の請求項が問題になる場合とする。献呈は 10.4 の経路だけとする。\n\n前者では同梱を解いた事実だけで 2.4 の直接許諾や 2.3(a) の基準時は変わらない。後者では B が元の組合せに含まれないことが効く。
+
+乙案は 2.5(b) が参照する段落の範囲でも試す。組合せの違いから、取り出した P 自体の再配布を禁じる結論を出さない。
+
 ## 測り
 
 - 本文は 5,249 語から 5,261 語。増えた 12 は、記号 11（10.2 に 6、10.4 に 5）と番号 *8.3* だけで、文の語は増えない。上限は 5,644 語。
