@@ -31,9 +31,9 @@
       "observedValue": true,
       "descriptorClause": "7.2",
       "relatedClause": "7.1",
-      "scenario": "A catalogue combines a database held by the Dedicator with entries held by other suppliers.",
-      "supportedReading": "The Dedicator permits repeated extraction within the scope of its Covered Rights.",
-      "unsupportedInference": "Each supplier’s separate rights in individual entries are also licensed."
+      "scenario": "A catalogue is copied nightly into two regions. Assume a database right in the compilation exists in only one of them. Suppliers retain separate rights in entries.",
+      "supportedReading": "Where that right subsists and belongs to the Dedicator, section 7.2 permits even repeated systematic extraction of the whole catalogue. Elsewhere section 7.1 creates no such right. Check supplier rights in both places.",
+      "unsupportedInference": "A true extraction field proves the compilation is protected in both regions and all supplier rights have been licensed."
     },
     {
       "version": "ACD-1.4",
