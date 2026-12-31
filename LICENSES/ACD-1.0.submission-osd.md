@@ -109,6 +109,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
+  **Remove the intermediary.** A reseller supplies the Work and separately offers
+  a time-limited sublicense, then dissolves before renewal. Assume the original
+  Dedicator still exists. A buyer exercising permissions under §§1.6 and 4.1 can
+  still rely on §4.6 for the original Work. The reseller's expiry date cannot set
+  the term of that direct grant (§10.4). A proprietary add-on supplied solely
+  under the reseller's own licence has no such assurance (§2.7).
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). The Work is the material the Dedication
   was applied to, not a distribution (§1.2 in 1.0, §1.3 from 1.1). Section 2.1 applies it to the
   Work as a whole and to every separable part of it, and Section 4.6 makes each person who
