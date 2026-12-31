@@ -99,6 +99,19 @@ word. *Covered Rights* is ours: MPL's *Covered* names software, ours names the r
 term reaches copyright, neighbouring and database rights together. *Computational Use* and
 *Machine-Generated Material* are new, and name what ACD adds.
 
+These labels define acts and material; they do not themselves create a new
+category of Covered Right, Patent Claim, or condition on a recipient. A reviewer
+should ask two separate questions: whether an operative grant or covenant
+reaches the act or material, and what provenance the definition makes easier to
+identify. Calling something a Computational Use or Machine-Generated Material
+therefore does not, by itself, expand the rights granted or prove who authored
+it.
+
+For example, using a Work to train a model is a Computational Use for applying
+§8.4; that label is not an additional patent right. A model output may be
+Machine-Generated Material for a provenance question; that label is not proof
+that the Dedicator authored the output.
+
 **Why a new licence at all.** Bruce Perens wrote to submitters in 2018, as a personal view and not
 an OSI rule, that licences *"duplicative of other licenses in their effect should not be accepted
 any longer, unless it's to meet new developments in case law or solve an obvious legal deficit."*
