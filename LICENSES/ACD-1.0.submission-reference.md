@@ -881,7 +881,7 @@ here, and `ACD-1.0.jurisdictions.md` deliberately records them as **questions ra
 conclusions**.
 
 **Stability of these results.** The text is frozen for the duration of this discussion and CI
-pins the SHA-256 of the three licence files (Check 453), so the properties above hold for exactly
+pins the [1.4 text, descriptor and XML](FROZEN.md) among other files (Check 453). Those pins do not fix the audit scripts, comparator set or interpretive judgments. Keep the commit used for each run, even when the text is unchanged. The byte checks identify
 the text under discussion. If the freeze is lifted, they must be re-measured — a property
 verified once is not a property that stays true.
 
