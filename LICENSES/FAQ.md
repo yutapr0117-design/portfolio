@@ -289,9 +289,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > hold it (Section 2.3). A copy obtained elsewhere carries the same permission, and You may pass
 > it on (Sections 4.2 and 4.5). A law that applies to You still applies.
 >
-> **A platform that is not a Dedicator has promised nothing.** Section 5.2(b) speaks of what "the
-> Dedicator" will not do. Whether a host's own terms count as the Dedicator's, because the
-> Dedicator chose the host, is not settled.
+> **Check the platform’s other roles.** A host that merely stores a download makes no §5.2(b) promise by hosting alone. A platform that acquired a Covered Right from the Dedicator may be bound under §§2.8 and 5.3 to the extent the law permits. Check the chain of title before treating its registration screen as an independent third party’s act. Attribution of the host’s terms to the Dedicator that chose it remains open.
 >
 > **A Dedicator who runs the download page is the open case.** Section 5.2(b) names a
 > "registration requirement" among the means a Dedicator will not use to impose an obligation in
