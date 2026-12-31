@@ -122,12 +122,13 @@ def rejection_problems(day: str, stub: str | None, frozen_text: str, today: date
 
 def attachment(version: str) -> tuple[int, int, str]:
     """添付の範囲 (凍結本文の区切り線 - × 80 より下・議題 4) の (行数, 語数, SHA-256)。区切り線が無ければ (0, 0, "")。"""
-    lines = (L / f"{version}.txt").read_text(encoding="utf-8").split("\n")
-    cut = next((i for i, ln in enumerate(lines) if ln == "-" * 80), None)
+    # read_text() の改行変換で、実際には添付しないバイト列を照合しない。
+    raw = (L / f"{version}.txt").read_bytes()
+    cut = re.search(rb"(?m)^-{80}\r?\n", raw)
     if cut is None:
         return 0, 0, ""
-    att = "\n".join(lines[cut + 1:])
-    return att.count("\n"), len(att.split()), hashlib.sha256(att.encode("utf-8")).hexdigest()
+    att = raw[cut.end():]
+    return att.count(b"\n"), len(att.decode("utf-8").split()), hashlib.sha256(att).hexdigest()
 
 
 def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[str]]:
