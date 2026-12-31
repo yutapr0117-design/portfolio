@@ -1,0 +1,36 @@
+Subject: [PATCH proposal] §2.5(b) 後続取得者が受ける不行使の約束を製造行為と対応付ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-29 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -21 words (5228 total)
+
+判断理由　元の長文では、ある行為に関する特許請求と、別の行為で作られた製品の取得者が or で繋がり得る。製造時の請求項と受領した物を対応付け、行使権だけを持つ場合も落とさない。
+
+対照例　同じ請求項について対象となる工程から出た部品と、別の工程による無関係な物を同じ卸売業者が得た場合に、物ごとの保護を説明できる。
+
+受け手への影響・留保　他の工程で作った物まで広く保護する読みは狭まる。既存契約に基づく援助の例外は維持する。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -207,13 +207,12 @@
+             Work, that material, so that a person or an automated system can
+             determine them;
+ 
+-       (b)  any Patent Claim that an act Section 2.3 describes would infringe as
+-            paragraph (a) or (b) of Section 2.3 states, whether or not the
+-            Dedicator controls it, and any claim of a patent that the Dedicator
+-            is entitled to enforce and that such an act would infringe as
+-            Section 2.3 states, in respect of any such act, or against anyone
+-            who obtains, directly or indirectly, anything made by an act that
+-            Section 2.3 describes, in respect of that thing. Paragraph (b) does
++       (b)  for any act described in Section 2.3, either of the following
++            if that act would infringe it as Section 2.3(a) or (b) states:
++            any Patent Claim, whether controlled or not, or any other patent
++            claim the Dedicator is entitled to enforce. As to anything made
++            by that act, the same covenant protects anyone obtaining it
++            directly or indirectly. Paragraph (b) does
+             not prevent the Dedicator from assisting the owner of a claim of a
+             patent that the Dedicator is entitled to enforce but does not own,
+             to assert or exercise it, as required by a contract the Dedicator
