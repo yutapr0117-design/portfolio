@@ -105,7 +105,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
-- **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
+- **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). For the separate question whether the patent grant reaches a mirror recipient, see [E89](#acd-e89-mirror). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
@@ -409,7 +409,7 @@ selects the first outcome for that sender. It does not settle the question for 1
 
 | Errata row | The reading that is worse for the recipient | Criterion it comes nearest to | Does that reading fail it? |
 |---|---|---|---|
-| **E89** §8.1, *"as made available by the Dedicator"* | The patent licence covers only a copy that came from the Dedicator | **OSD 7** | **Yes, if it were right.** See below |
+| **E89** §8.1, *"as made available by the Dedicator"* | The §8.1 patent licence covers only a copy that came from the Dedicator | **OSD 7** | **Yes, if it were right.** [Compare two identical copies and the §8.6 promise](#acd-e89-mirror) |
 | **E95** §8.1 with §2.6 | A contributor's patent that is infringed only when the patch is combined with the project is not licensed | OSD 7 | No. The gap is the same for every recipient, and no criterion names patents |
 | **E106** §8.1 | A patent whose application was assigned away before grant, or the right that arises before grant, is not reached. The first follows from the words, since the Dedicator never owns that patent; only the second has two readings | OSD 7 | No, for the same reason. The Dedicator can license only what it holds |
 | **E112** §8.1 with §2.8 | A company that absorbs the Dedicator does not license the patents it held on its own | OSD 7 | No, for the same reason |
@@ -426,17 +426,14 @@ selects the first outcome for that sender. It does not settle the question for 1
 | **E90** §16.2, **E108** §1.4 | Some material, or some person's rights, turn out not to be under the Dedication | None directly | No. What is not covered gives nothing, and what is covered carries the whole Dedication (3b-ii). The recipient may not know which |
 | **E93** §1.4 | A person who publishes material in which no right subsists is a Dedicator to no extent, so the promise in §5.2(b) binds nobody and the disclaimers of §§13 and 14 protect nobody | None directly | No. No permission is lost; what is lost is a promise and a disclaimer. *"May hold"* answers most of it, because nobody can be sure that no right subsists anywhere |
 
-**E89, the one that matters.** The phrase was meant to fix *which content* counts: what was in the Work when the
-Dedicator released it. It can also be read to fix *who handed over the copy*. Pamela Chestek read a
-similar phrase that way in October 2025, *"as delivered by the Licensor"*, and wrote that someone who took
-the code from a mirror site [*"would not have the patent license. That's not acceptable"*](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L45).
-OSD 7 says that the rights must apply to everyone to whom the program is redistributed, without a further
-licence. Under the second reading, §8.1 would not do that. Four things in ACD-1.4 point the other way:
+<a id="acd-e89-mirror"></a>**E89, the one that matters.** We read [§8.1](ACD-1.4.txt#L388-L395) as fixing *which content* counts, namely what was in the Work when the Dedicator released it. A reader could instead take the last words to limit *who may supply the copy*. Pamela Chestek [objected to that reading of similar words in Orivex on 23 October 2025](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L40-L48). She [favoured direct licences and also quoted a grant to recipients for contributions](rounds/2025-10-license-review-orivex-chestek-as-delivered-by-and-non-binding-section-observed.txt#L52-L64). Naming recipients alone did not dispose of her objection. She was not reviewing ACD.
 
-- §8.1 grants the licence to *"You"*, and §1.6 makes that anyone who exercises a permission given here. Neither clause asks where the copy came from.
-- In §8.1 the phrase follows *"subject matter contained in the Work"*. It describes the Work, not the person who receives it.
-- §4.6 says that a later recipient *"is You in their own right"*.
-- §8.4, the patent licence for Computational Use, leaves the phrase out and says so.
+**Keep the notice. Change only the supplier.** Two recipients exercise the same [§4.2](ACD-1.4.txt#L226-L232) permission to inspect the code. A gets the program from the Dedicator, B from a mirror, byte for byte with the same notice. Each offers the unchanged program for sale. Assume the Dedicator owns and can license claim P, the offer would infringe P because of content in the original, and the offer itself involves neither automated processing nor a Computational Use result ([§1.7](ACD-1.4.txt#L109-L115), [§8.4](ACD-1.4.txt#L411-L425)). Neither recipient takes a separate sublicense.
+
+- **Content reading.** Both have the [§8.1 licence](ACD-1.4.txt#L388-L395). The disputed words qualify the description of the subject matter causing infringement. The grant runs to [You](ACD-1.4.txt#L102-L107), which includes B [in their own right](ACD-1.4.txt#L257-L263). [§2.3](ACD-1.4.txt#L149-L152) requires no acceptance. [§8.4](ACD-1.4.txt#L417-L420) expressly omits the disputed proviso but supplies no grant for the assumed offer.
+- **Direct delivery reading.** A has the express §8.1 licence and B lacks it, even though B is You. [§4.1](ACD-1.4.txt#L222-L224) grants Covered Rights, which [exclude patents](ACD-1.4.txt#L91-L100). Section 4.6 preserves what the Dedicator gave. If the grant itself excludes B, §4.6 has no §8.1 licence for B to preserve. Requiring B to obtain a further licence would fail [OSD 7](https://opensource.org/osd).
+
+**Could B rely on the patent promise anyway?** [§5.3](ACD-1.4.txt#L324-L329) expressly names §8.6 and includes indirect recipients as intended beneficiaries to the extent local law allows. [§2.4](ACD-1.4.txt#L154-L158) and [§8.6](ACD-1.4.txt#L435-L443) let the promise operate independently of the effectiveness of a licence. Its scope still turns on the claims and acts [the patent clauses reach](ACD-1.4.txt#L407-L409). If P and the offer qualify independently of the recipient, B has an argument against assertion even on the adverse reading. If §8.6 imports the same delivery limit for B's copy, that argument may fail too. [§5.1](ACD-1.4.txt#L268-L278) excepts patent infringement from its broader promise. Even a defence to assertion would not by itself establish that B received the same express power to sublicense as A.
 
 So we read ACD-1.4 as meeting OSD 7 here. We do not rest that on §15.1, the rule that the reading granting
 more prevails: a former chair of the License Committee wrote that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178)
