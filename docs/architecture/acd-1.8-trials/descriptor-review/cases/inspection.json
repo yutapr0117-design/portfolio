@@ -1,0 +1,23 @@
+{
+  "focus": "Reverse engineering · access",
+  "question": "An auditor has a lawful local copy of a program also offered through a hosted endpoint. Does permission to inspect the local copy supply credentials or an entitlement to the hosted service?",
+  "fields": {
+    "/permissions/reverseEngineering": {
+      "1.4": [
+        "4.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "study, reverse engineer",
+    "5.5": "a service through which the Dedicator runs the Work for others",
+    "5.6": "restrict what may be done with that copy"
+  },
+  "reading": "Locate the express reverse-engineering permission for the Work. Distinguish a service that runs it for others from a copy provided by that service. Keep the protection for the copy separate from access to the server.",
+  "reject": "Permission to inspect a local executable obliges the provider to admit auditors to its production system."
+}
