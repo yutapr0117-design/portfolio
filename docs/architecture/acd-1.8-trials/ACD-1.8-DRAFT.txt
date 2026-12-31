@@ -461,8 +461,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        HOLDING OF SUCH A RIGHT, OR ANY SECTION'S EFFECTIVENESS IN ANY
        JURISDICTION. Section 8.1 does not limit Section 5.3 or the reliance that
        Section 7.1 invites, and neither of those Sections warrants that any
-       Section is effective. The Dedicator need not maintain, support, defend or
-       keep available the Work.
+       Section is effective. This Section leaves separately agreed warranties
+       intact. This Dedication requires no maintenance, support, defence or
+       continued availability of the Work.
 
   8.2  TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON
        ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION
