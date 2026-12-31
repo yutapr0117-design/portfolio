@@ -1,0 +1,29 @@
+Subject: [PATCH proposal] §6.1 文書由来の黙示特許許諾と法定の制限を別文にする
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-43 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -8 words (5241 total)
+
+判断理由　特許に限定した否定と、権利一般の消尽・法定例外が and で接続されている。著作権の複製や頒布を考える読者は、それらの例外も特許の話と誤認しかねない。
+
+対照例　特許が存在しない作品の複製物の再譲渡でも権利制限を確認できるようにし、献呈者自身が物を供給したことで法が認める黙示許諾の経路を維持する。
+
+受け手への影響・留保　消尽がデジタル配信にも成立するとは断定しない。文を分けても法域ごとの結論は異なる。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -373,7 +373,7 @@
+ 
+-  6.1  This Dedication gives no patent licence by implication beyond what its
+-       words give, and leaves exhaustion, statutory exceptions and statutory
+-       limitations on rights intact. It nevertheless excludes no licence that
+-       the law implies from the Dedicator's own supply of the Work or of
+-       anything else. Except as Sections 2.3, 2.5(d), and 7.2 state, this
++  6.1  This Dedication itself implies no further patent licence. It leaves
++       intact exhaustion, statutory exceptions and statutory limitations on
++       rights. It excludes no licence implied by law from the Dedicator's own
++       supply of the Work or anything else. Except as Sections 2.3, 2.5(d),
++       and 7.2 state, this
+        Dedication affects no right held by anyone other than the Dedicator. It
