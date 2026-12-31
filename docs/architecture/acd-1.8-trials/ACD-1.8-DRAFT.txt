@@ -50,9 +50,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   1.5  "Moral Rights" means the rights of authors or performers to be
        identified, to object to derogatory treatment and to control first
-       publication, and all other rights of a personal character conferred on
-       them by law now or later. Moral Rights include rights the law declares
-       inalienable.
+       publication, and all other rights of a personal character that the law
+       now or later gives them as authors or performers. Moral Rights include
+       rights the law declares inalienable.
 
   1.6  "Covered Rights" means every right in the Work the Dedicator holds or may
        later hold anywhere, whether or not presently known or subsisting. These
