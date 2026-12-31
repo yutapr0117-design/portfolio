@@ -240,9 +240,9 @@
       "observedValue": true,
       "descriptorClause": "4.2",
       "relatedClause": "2.7",
-      "scenario": "A firmware image combines an ACD codec with an independently licensed radio stack.",
-      "supportedReading": "The Covered Rights licence permits reverse engineering the codec.",
-      "unsupportedInference": "The codec's descriptor supplies permission from the radio-stack owner for the rest of the image."
+      "scenario": "A debugger records one execution trace across an ACD codec and a separately licensed radio stack in a firmware image. The trace carries no component labels.",
+      "supportedReading": "Section 4.2 includes reverse engineering the codec in object form. Map the instructions examined to the covered component before assessing the radio stack under its own terms. A shared trace neither extends nor cancels the codec permission.",
+      "unsupportedInference": "A trace collected in one session carries a single permission for every instruction regardless of which component it came from."
     },
     {
       "version": "ACD-1.4",
