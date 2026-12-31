@@ -125,15 +125,23 @@ def reading_inventory_problems(licenses=None):
             for number, line in enumerate(lines, 1):
                 if not line.strip() or line.startswith("#"):
                     continue
-                date, sep, title = line.partition("\t")
+                # _list_rows と read_throughs は時刻を件名から外す。同じ会話の
+                # 2 行を別件と認めると、後の行が読了時刻を上書きしてしまう。
                 try:
+                    date, title, through = _split(line)
                     valid_date = datetime.date.fromisoformat(date).isoformat() == date
                 except ValueError:
-                    valid_date = False
-                key = _host().title_key(title)
-                if not sep or not valid_date or len(key) < 6:
                     bad.append(f"{path.name}:{number}: 日付と件名の行を読めない")
                     continue
+                key = _host().title_key(title)
+                if not valid_date or len(key) < 6:
+                    bad.append(f"{path.name}:{number}: 日付と件名の行を読めない")
+                    continue
+                if through:
+                    try:
+                        datetime.datetime.fromisoformat(through[:-1])  # THROUGH で末尾の Z と書式は確認済み
+                    except ValueError:
+                        bad.append(f"{path.name}:{number}: 読了時刻が実在しない")
                 if split_file_for(stem, date, base) != path:
                     bad.append(f"{path.name}:{number}: 会話の始まりの年と分冊が違う")
                 if (key, date) in seen:
