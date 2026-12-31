@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -159,6 +159,14 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   the licence. Its patent grant has no causal limit, so for training on your work it can reach
   claims of yours that ACD-1.4 §8.4 does not.
 - **You want changes to stay open**: a copyleft licence.
+- **You need the supplier to stand behind the chain of rights.** Compare
+  [AFL 3.0 §7](https://opensource.org/license/AFL-3.0). Its licensor warrants
+  ownership or authorised sublicensing of the copyrights and patent rights
+  specified there. A supplier unable to verify that chain takes a risk in
+  giving that warranty. It still leaves a separate question about infringement
+  of someone else's rights. [ACD-1.4 §§13.1–13.2](ACD-1.4.txt#L569-L577)
+  disclaims both title and non-infringement. A broad patent grant alone
+  cannot satisfy a procurement requirement for that warranty.
 
 [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
 narrow band where those assumptions fail together.
