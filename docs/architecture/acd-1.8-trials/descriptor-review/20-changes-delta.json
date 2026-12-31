@@ -1,0 +1,26 @@
+{
+  "field": "requirements.stateChanges",
+  "review": "OSD 4 / New licence criterion 6",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "10.2"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "trial_clauses": [
+    "4.2",
+    "10.4",
+    "1.11"
+  ],
+  "example": "A maintainer incorporates a patch marked for discussion only under a separate permission. A downstream packager then changes two unrelated functions. Neither publishes a revision history.",
+  "proposed_note": "Keep change reporting separate from the including Dedicator's undertaking to identify excluded material. Check the patch and the applicable role even with an empty changelog. The packager does not inherit that undertaking solely by receiving the work.",
+  "reject_if": "Reject an audit that treats a full changelog as sufficient identification without naming the excluded patch, or requires a changelog from every downstream packager.",
+  "evidence_sha256": {
+    "cf5664b5": "094db2b878f1c649180ad3701ff873b4596417b3e9068a88dee2b70cd8f0d868",
+    "PR 22414 at 5684b8d5": "4d4c50ac52dbe425cb72d776e499ada03c1c8ade8c551f42db86b597f4994dc9"
+  }
+}
