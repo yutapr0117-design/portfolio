@@ -41,6 +41,7 @@
 +            Moral Rights in the Work or any
              protection of the Dedicator's personal interests as author or
              performer; and
+
 ```
 
 OpenAI Codex (ChatGPT) · AI-generated
