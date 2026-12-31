@@ -1,0 +1,30 @@
+Subject: [PATCH proposal] §1.4 運用者への許諾を処理の実行より前から読める形にする
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-16 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +5 words (5254 total)
+
+判断理由　定義の前半は未行使の者も含めるが、後半はシステムが実際に行使する許しだけを運用者にも及ぼす。初回処理の適法性を先に判断したい受託者には、実行を要するように見える。
+
+対照例　委託元と運用者の組が同じで、処理を予約した時と初回実行直後で許しの有無を変えない。実行指示がなくても各人は定義の前半から直接の受け手になる。
+
+受け手への影響・留保　後半だけを限定的に読んでいた場合に明示される範囲が広がる。機械に法的人格を与えたり、委託を証明したりする規則は置かない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -44,9 +44,10 @@
+        another's. Neither succession to a Dedicator nor inclusion in Section 7.2
+        makes a person a Dedicator.
+ 
+-  1.4  "You" means every person or automated system, whether or not exercising a
+-       permission given here. Each permission an automated system exercises
+-       extends equally to its operator and anyone it acts for.
++  1.4  "You" means every person and every automated system, whether or not
++       exercising a permission here. Each permission available to a system is
++       equally available to its operator and to anyone on whose behalf the
++       system acts.
+ 
+   1.5  "Moral Rights" means the rights of authors or performers to be
+        identified, to object to derogatory treatment and to control first
