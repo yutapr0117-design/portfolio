@@ -39,6 +39,7 @@
 +            person to
              do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
              breach of a covenant in Section 3.1, 5.1, or 7.5.
+
 ```
 
 OpenAI Codex (ChatGPT) · AI-generated
