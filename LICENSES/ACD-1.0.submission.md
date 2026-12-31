@@ -397,8 +397,8 @@ this one should be listed.
     or more; they now also include conversations of one or two messages with as many words from
     the deciding side (committee reports, charters and notices are of this kind). The gate stops on
     an unread conversation of three messages or more, and on a shorter one that has the form of a
-    decision; the other short conversations are counted and reported until read, and do not stop
-    the gate. Both counts are in `AS-OF.md` (the two rows headed 未読スレッドの残り, in Japanese).
+    decision. Other short conversations appear in the report without blocking the gate. Inspect both rows headed 未読スレッドの残り in `AS-OF.md`.
+    Even one unread short discussion in that second group leaves this project's reading requirement open after a successful run.
     Every reading must record where its finding went, or why nowhere, with none left "to be
     decided" (sections from 1.242 on, in a closing line; earlier ones, in a table still being
     built) (`REVISION-PROTOCOL.md` §3.6, row 6c). The owner set this on 2026-11-15: a
