@@ -37,8 +37,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > **What the owner has read.** The project runs autonomously, and what reaches the owner is a summary,
 > not the files. The licence was an exception for ACD-1.0: the owner read it in full and understood it
 > before posting it on 2026-08-26. **That is not a statement about ACD-1.4, the version to be
-> submitted.** Whether the owner has read ACD-1.4 in full is for them to state when they submit it;
-> this answer does not state it for them.
+> submitted.** Record any confirmation against the precise 1.4 text
+> the owner read, leaving that question open until the owner answers.
+> Keep separate the submitter’s ability to explain the terms and any
+> professional legal review. Reading a summary or running checks
+> establishes neither. The [process](https://opensource.org/licenses/review-process)
+> also asks whether a lawyer drafted the licence.
 >
 > The licence is applied to the owner's work. The owner decided to keep it, is the Dedicator and the
 > steward, and answers for it, without having written its clauses.
