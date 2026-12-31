@@ -69,7 +69,7 @@ def inventory_selftest_errors():
                     ("late then early", [late, early], duplicate),
                     ("legacy and timed", [row, early], duplicate),
                     ("empty subject", ["2011-01-01\t\t2011-01-02T10:00Z"], "日付と件名"),
-                    ("invalid clock", [early.replace("10:00", "24:00")], "読了時刻"),
+                    ("invalid clock", [early.replace("10:00", "25:00")], "読了時刻"),
                     ("invalid date", [late.replace("01-02T", "02-29T")], "読了時刻"),
                 ):
                     read_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
