@@ -596,7 +596,7 @@ organisation, jurisdiction, or field of endeavour."* は**答えではあるが�
 > | Modify *"for any purpose, including to change its output"* | §4.2 *"modify"*; §6.4: no claim under the Dedicator's Covered Rights in a model or its output |
 > | Share, with or without modifications | §4.2, §4.5, with no condition (§4.3) |
 > | The freedoms reach *"discrete elements of a system"* | §2.1: the whole and every separable part |
-> | Parameters *"may be free by their nature"* or need a legal instrument | §9.2: the text applies if a right subsists and takes nothing away if none does |
+> | Parameters *"may be free by their nature"* or need a legal instrument | Check which parameters the notice covers (§1.3) and whose rights are at issue (§2.7). Section 9.2 reaches existing rights within that scope. Dedicating training inputs alone supplies neither another party’s rights in the weights nor access to them (§§6.4, 13.3) |
 >
 > **What it does not give.** Three things, and the first two are against us.
 >
