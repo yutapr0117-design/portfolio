@@ -58,6 +58,10 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     body = b"".join(lines[separators[0] + 1:])
     if not body.strip():
         raise ValueError("the attachment below the header separator is empty")
+    # A coherent set of hashes can still describe a file carrying an older identifier.
+    ids = re.findall(rb"(?m)^[ \t]*Short identifier:[ \t]*([^\r\n]*)", body)
+    if ids and [value.strip() for value in ids] != [version.encode("ascii")]:
+        raise ValueError(f"attachment short identifier disagrees with {version} or is repeated")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
     rows = [line.strip() for line in submission.splitlines()
             if re.match(r"\|[ \t]*Canonical text[ \t]*\|", line.strip())]
@@ -126,6 +130,7 @@ def self_test() -> int:
              "duplicate-separator", "empty-body", "wrong-version", "wrong-lines", "wrong-words", "wrong-hash",
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
              "malformed-freeze-block", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
+    cases.extend(["stale-id", "two-ids"])
     failed = []
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="acd-attachment-test-") as tmp:
@@ -135,6 +140,10 @@ def self_test() -> int:
             licenses.mkdir(parents=True)
             out.mkdir()
             body = b"Autonomous Commons Dedication 9.9\n\n  1.1 You may use the Work.\n"
+            if case == "stale-id":
+                body = b"Short identifier: ACD-9.8\n" + body
+            if case == "two-ids":
+                body = b"Short identifier: ACD-9.9\n" * 2 + body
             if case == "crlf":
                 body = body.replace(b"\n", b"\r\n")
             if case == "no-final-newline":
