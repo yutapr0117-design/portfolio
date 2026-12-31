@@ -9,9 +9,9 @@
       "observedValue": true,
       "descriptorClause": "4.5",
       "relatedClause": "4.6",
-      "scenario": "A reseller attaches its own terms to a package containing the Work.",
-      "supportedReading": "The reseller may choose terms for what it distributes.",
-      "unsupportedInference": "The reseller can cancel the original Dedicator’s grant to every later recipient."
+      "scenario": "A reseller bundles upstream code with a patch it has itself dedicated. Its checkout terms forbid redistribution of either component.",
+      "supportedReading": "Section 4.5 allows the reseller to choose terms for what it gives. For the patch, the reseller is also the Dedicator, so the last sentence sends the redistribution ban back to section 5.2(b). Upstream permissions survive under section 4.6.",
+      "unsupportedInference": "A single package-level value lets the reseller bind users against redistributing its own dedicated patch merely by selling both components together."
     },
     {
       "version": "ACD-1.4",
