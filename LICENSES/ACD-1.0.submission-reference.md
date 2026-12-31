@@ -396,7 +396,7 @@ asserted is narrower**: no approved licence *names* models, parameters or output
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). The remaining differences are the same kind
 as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 permits it
 *"provided that You ensure that the recipient of the Product has access to any Notices
-applicable to the Product"* — a duty to provide access to applicable notices when conveying such a model — whereas
+applicable to the Product"* — a duty tied to Conveying. [CERN §§1.9 and 4](https://opensource.org/license/CERN-OHL-P-2.0) include communication to the public. Compare publicly communicating the model itself with publishing only benchmark scores. Showing scores does not by itself establish that the model was Conveyed. For the model itself, [ACD-1.4 §6.4](ACD-1.4.txt#L357-L364) and [§10.2](ACD-1.4.txt#L475-L478) require no accompanying attribution from a mere recipient. This matches the earlier result —
 ACD-1.0 imposes none (4.3, 10.1). Second, §6.2 terminates all rights on patent litigation
 alleging that the Covered Source *or a Product* infringes; ACD-1.0 has no retaliation
 provision (8.2). **Third, and against us**: CERN-OHL was drafted for hardware, where "things
