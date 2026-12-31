@@ -591,13 +591,14 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        other identifier under which they submitted the material. Section 10.4
        obliges no one to submit or accept anything.
 
-  10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
-       modify this text. Modified texts may be distributed under any name and
-       identifier, but never under a name containing "Autonomous Commons
-       Dedication" or an identifier containing "ACD-" followed by a digit or
-       containing "Autonomous-Commons-Dedication", in each case regardless of
-       case. Line breaks, indentation and markup are not modifications. The
-       following are not modified texts and anyone may distribute them:
+  10.5 Anyone may copy and distribute this text verbatim, separately or in a
+       collection, free of charge or for a fee. Anyone may freely modify this
+       text. Modified texts may be distributed under any name and identifier,
+       but never under a name containing "Autonomous Commons Dedication" or an
+       identifier containing "ACD-" followed by a digit or containing
+       "Autonomous-Commons-Dedication", in each case regardless of case. Line
+       breaks, indentation and markup are not modifications. The following are
+       not modified texts and anyone may distribute them:
 
        (a)  a translation identified as such and stating that the English text
             prevails;
