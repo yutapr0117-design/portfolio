@@ -179,7 +179,7 @@ narrow band where those assumptions fail together.
 
    What follows from the choice:
    - ACD has no clause that moves your material to a later version; it stays under the version you name.
-   - To move it, apply the later version yourself.
+   - If you want to offer a later version, identify the rights you can license in each contribution before applying it. For example, publishing your own rewrite under a later version does not by itself put a retained third-party module under that version (ACD-1.4 Sections 1.4, 2.7 and 16.3). Earlier grants remain available on their own terms.
    - You may apply a later version in addition to an earlier one.
    - An approval, if one comes, names a version.
 
