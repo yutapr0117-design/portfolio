@@ -276,9 +276,12 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > capacity as a Dedicator (§10.1), and no termination by the Dedicator under the Dedication (§8.2).
 > Whether an amendment closes it depends on which licence is amended.
 >
-> - **Added to 0BSD or MIT-0, it closes.** Neither has a condition or a termination provision, so a
->   further patent permission written like §8.4, with none of its own, would give the same
->   combination. We have not found an answer to this, and our own register says so
+> - **An equivalent addition to 0BSD or MIT-0 could close it.** Copying
+>   §8.4 alone leaves references unresolved. Supply the §8.1 terms and
+>   §8.4’s rule for added features, define Computational Use and control (§§1.7,
+>   8.5), and preserve the causal limit without introducing a condition
+>   or termination right. A complete addition can match the claimed
+>   combination. Our register acknowledges that alternative
 >   ([B10](ACD-OSI-BOTTLENECKS-B10.md), H1-g, in Japanese). ACD-1.4 would then differ from the amended
 >   licence in other terms, such as the covenant against adding obligations by contract (§5.2(b)), but
 >   not in the difference we claim.
