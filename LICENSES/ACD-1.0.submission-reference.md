@@ -382,6 +382,8 @@ combination, and patent claim. Those limitations may exclude a claim that ACD-1.
 but the comparison must establish that result for the particular case. CAL’s conditions and
 ACD’s absence of recipient conditions remain a separate textual difference.
 
+**What can a reseller promise?** Under [CAL-1.0, clause 7.3](https://opensource.org/license/cal-1-0), a Recipient automatically receives a licence when the Work is provided, while the reseller has no power to sublicense under CAL. ACD-1.4 expressly permits [sublicensing](ACD-1.4.txt#L222-L232) and separately [preserves the direct route](ACD-1.4.txt#L257-L263). A buyer who needs only direct rights may see no advantage in the extra power. A reseller promising a sublicense should establish title to every addition separately.
+
 **Closest on "a patent grant that reaches things made from the work": CERN-OHL-P-2.0**
 (and its S and W variants, which share the definition). **This is the comparison that most
 narrows the claim that no approved licence carries a patent grant past the work itself, and
