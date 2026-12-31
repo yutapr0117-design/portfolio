@@ -58,7 +58,7 @@ def tools489(draft_version: str) -> tuple:
         (["measure_clause_clarity.py", "--self-test-source"], r"SPDX identity controls: 9/9 passed"),
         (["measure_legal_uncertainty.py", "--self-test-submission"], r"submission-reading-controls: 9/9 passed"),
         (["renumber_refs.py", "--read-inputs-self-test"], r"read-inputs self-test: 13 passed / 13"),
-        (["_selftest_reviewed_identity.py"], r"reviewed-identity self-test: 52/52 passed; source bytes unchanged=True"),
+        (["_selftest_reviewed_identity.py"], r"reviewed-identity self-test: 55/55 passed; source bytes unchanged=True"),
         (["update_binary_aio_organization.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_selftest_dossier_delivery.py"], r"dossier delivery self-test: 16 / 16 passed"),
         (["add_round.py", "--sender-self-test"], r"sender self-test: [1-9]\d* passed / 0 failed"),

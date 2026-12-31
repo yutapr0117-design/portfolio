@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_selftest_reviewed_identity.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: .github/scripts/identify_reviewed_text.py / .github/scripts/checks_ci_verify.py (Check489)
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/identify_reviewed_text.py / .github/scripts/check
 
 ## What
 
-受領本文の版特定CLIを、合成40条件と公開凍結資料12条件で確かめる自己検査。
+受領本文の版特定CLIを、合成43条件と公開凍結資料12条件で確かめる自己検査。
 
 ## Why
 
@@ -32,7 +32,7 @@ python3 .github/scripts/_selftest_reviewed_identity.py /path/to/checkout --json
 
 ## Change impact
 
-Check489 は52条件すべての成功を終了値と出力で要求する。新しい凍結版が増えても候補を増やせるが、既存公開版の期待hashを更新して変更を隠さない。
+別版の記述子や同じ版の XML の記録だけが抜けた場合と、記述子の記録を残して本文とその記録が消えた場合も検査する。Check489 は55条件すべての成功を終了値と出力で要求する。新しい凍結版が増えても候補を増やせるが、既存公開版の期待hashを更新して変更を隠さない。
 
 ## Audience-specific notes
 
