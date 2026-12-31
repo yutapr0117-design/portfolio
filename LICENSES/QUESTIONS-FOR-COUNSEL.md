@@ -27,7 +27,7 @@ The ten questions lower the cost of asking a lawyer, but they do not define when
 | Field | Required record | If absent |
 |---|---|---|
 | Reviewer | Name, professional role, and permission to identify them | Keep status **NO LEGAL REVIEW** |
-| Text reviewed | Exact version, commit, and SHA-256 of the complete text | Treat every answer as unbound to a version |
+| Text reviewed | Record the version, commit and SHA-256 of the text the reviewer saw. For ACD-1.4, identify whether the digest covers the frozen file with its status header or the [plain-text attachment](ACD-1.0.submission.md) below the divider. If the reviewer read only an excerpt, identify the excerpt and its parent text separately. | Treat every answer as unbound to a version |
 | Scope | Whole licence or selected questions/clauses; jurisdictions and factual assumptions | Do not generalise a partial answer |
 | Independence | Any client relationship or conflict relevant to the opinion | Record the limitation before relying on it |
 | Findings | Per-question conclusion, contrary reading, and proposed wording or “no change” | Do not mark the corresponding question closed |
