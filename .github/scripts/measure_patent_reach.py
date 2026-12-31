@@ -42,7 +42,7 @@ CENSUS = Path(os.environ.get("GAP_CENSUS_FILE", ROOT / "LICENSES" / "ACD-1.0.gap
 # 条件は優先順に探す: notice 等の具体的な義務 → 条件付きの許諾の言い回し → 汎用の must。
 # 汎用の "you must" を先にすると、BlueOak の受諾の文 ("you must agree to its rules") を拾い、
 # 立証の根拠として示すべき notice の義務を出さない (2026-11-04 の初版で実際にそうなった)。
-COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,160}", re.I) for p in (
+COND = [re.compile(r"\b(?:" + p + r")\b(?:[^.]|(?<=\d)\.(?=\d)){0,160}", re.I) for p in (
     r"must (?:ensure|be included|retain|include|reproduce)",
     r"subject to the following conditions?",
     r"provided that",
@@ -54,7 +54,7 @@ TERM = re.compile(r"(shall terminate|license ends immediately|terminated by the 
 
 
 # 義務の形の語を優先し、TERMS AND CONDITIONS のような見出しに一致しないよう素の conditions は置かない。
-EXPRESS_COND = [re.compile(p + r"(?:[^.]|(?<=\d)\.(?=\d)){0,150}", re.I) for p in (
+EXPRESS_COND = [re.compile(r"\b(?:" + p + r")\b(?:[^.]|(?<=\d)\.(?=\d)){0,150}", re.I) for p in (
     r"must (?:ensure|be included|retain|include|reproduce|be accompanied|cause|give|make|provide|keep|duplicate|inform)",
     r"(?:subject to|under) the following conditions?",
     r"provided that",
@@ -261,6 +261,8 @@ def source_selftest() -> int:
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
+        ("prefix of together", b"Patent terms. The files are required together.", other, 1, None),
+        ("prefix of mustard", b"Patent terms. Does this give you mustard?", other, 1, None),
     )
     bad, total = [], 0
     read_bytes = Path.read_bytes
