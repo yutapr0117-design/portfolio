@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -475,6 +475,43 @@ harmless: three of them cost the person who dedicates or contributes, and that i
 - **For 3zf and 3zh there is no answer in the words of ACD-1.4.** Many laws do not let someone give up in advance a claim for deliberate harm, but that is the law's limit, not the text's, and no lawyer has checked how far it goes.
 - ACD-1.5 closed 3zd to 3zh and ACD-1.6 closed 3zj. ACD-1.4 is frozen, so none of that answers for ACD-1.4.
 - The six are what we have found, and an AI model did the sorting. If a reviewer holds that a promise the drafter did not intend is itself a drafting fault, all six count, whatever the last column says.
+
+#### 3b-v. OSD 2 when an AI wrote the code: is the prompt the source? (added 2026-12-31, issue #24340)
+
+*Reference material; the owner answers in their own words. No lawyer has checked it.*
+
+**It depends on what people change next. If they go on changing the code, the code is the source. If they change a prompt or a specification and generate the code again, that is the source, and a release without it does not meet OSD 2. This is our reading. We found no OSI statement about prompts, and one Debian developer reads it the other way.**
+
+**Why ACD-1.4 will be asked.** Section 9 is written for work that a machine made, so an author who applies the text may have written nothing but prompts. [OSD 2](https://opensource.org/osd) asks for
+[*"the preferred form in which a programmer would modify the program"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L44) and refuses [*"Intermediate forms such as the output of a preprocessor or translator"*](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L44). Someone can say that generated code is such an output.
+
+**The question is real, and open.** LWN reports that in Debian's 2026 discussion of AI-assisted contributions Bdale Garbee asked
+[*"what is the preferred form of modification for code written by issuing chat prompts?"*](rounds/2026-12-31-prompts-as-source-preferred-form-debian-lwn-snapshot.txt#L17), and Lucas Nussbaum answered
+[*"the input to the tool, not the generated source code"*](rounds/2026-12-31-prompts-as-source-preferred-form-debian-lwn-snapshot.txt#L18). The article doubts that answer, [*"given that LLM output is not deterministic"*](rounds/2026-12-31-prompts-as-source-preferred-form-debian-lwn-snapshot.txt#L20). Debian took no decision.
+
+**Our test is OSD 2's own: which form would a programmer modify?** A member of OSI's staff used it for another odd case in 2025: [*"If assembly is the preferred form to modify the program, then that qualifies as source code."*](rounds/2025-06-osi-discourse-about-osd-observed.txt#L35)
+
+| How the project is changed | What a release must offer as source |
+|---|---|
+| People, or an AI tool, open the code in the repository and change it. The old prompts are not used again | The code. Running the old prompts again would give a different program, without the later fixes |
+| The project keeps a specification, changes that, and has a tool write the code again. Nobody edits the code | The specification, with the settings and tests that people edit. The code alone is close to a translator's output |
+| Some parts are changed one way and some the other | For each part, the form in which it is changed |
+| The code was made hard to read on purpose, by a prompt or otherwise | Not that code. OSD 2 refuses it, whoever wrote it |
+
+**What ACD-1.4 does about it: nothing, and MIT does nothing either.** Section 4.2 lets everyone change and pass on the Work *"in source form, in object form, or in any other form"*. No clause makes the Dedicator publish the prompts or say that they exist, and §10.2 asks nothing of a recipient.
+Prompts published with the Work under its notice are part of it (§§1.3, 16.2). Prompts kept private are not, and ACD gives nobody a right to see them. So whether a release has its source is a question about that release, as the OSD 2 entry in Section 3 says for binaries.
+
+**Our own case.** The first adopter is this repository. Its owner writes the design and the prompts, and AI writes all the code (constraint C5 in [`AI2AI.md`](../AI2AI.md)). Each change starts from the files in the repository, so by our test those files are the source. The full conversations with the AI are not published. A reviewer who agrees with Nussbaum would say that something is missing here.
+
+**What counts against this answer.**
+
+- If the prompt is the source, much AI-written code now called open source fails OSD 2 under every licence. ACD would be noticed first, because its text invites that use.
+- The way of working in the second row exists. One toolkit's documentation says that [*"specifications become executable, directly generating working implementations"*](rounds/2026-12-31-prompts-as-source-preferred-form-debian-lwn-snapshot.txt#L32). A speaker from OpenAI, in a transcript we have not checked against the recording, likened keeping the code and deleting the prompt to [*"shredding the source"*](rounds/2026-12-31-prompts-as-source-preferred-form-debian-lwn-snapshot.txt#L29).
+- A recipient cannot tell from the notice which row applies. ACD-1.4 does not ask the Dedicator to say.
+
+**Advice to a Dedicator.** If you would change the prompt or the specification rather than the code, publish it with the Work.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Debian の 2 人のメールは、置いてあるサイトが自動の取得を断るので読まず、LWN の記事が引く語だけを使った。OSI の側は、`rounds/` の写しの語の検索とウェブの検索で、指示文を source と扱うかを述べた文が見つからなかった、というだけである。適用中の ACD-1.6 と 1.7 草案にも、指示文を出せと求める条は無い。
 
 ### 3c. The OSI's own list of common reasons for rejection, item by item
 
