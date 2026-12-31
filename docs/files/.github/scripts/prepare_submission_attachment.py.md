@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/prepare_submission_attachment.py
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.submission.md (SUBMISSION-TARGET / Canonical text) / LICENSES/FROZEN.md (FREEZE-DATA) / LICENSES/SUBMISSION-MATERIALS.md
 ---
 
@@ -33,6 +33,8 @@ python3 .github/scripts/prepare_submission_attachment.py --self-test
 - --self-test は合成 9.9 の入力だけを一時ディレクトリへ作る。実在する固定草案や門の入力を変更しない。
 
 ## Change impact
+
+`canonical_text_row` と `declared_measurement` は提出日の検査、Check 472p の入口、EML 照合も使う。表の行は行頭の `|` から始め、字下げした写しも重複に数える。行数・語数・SHA-256 の組を訂正するときは古い組を消す。二つの組が同じ値でも、先の組の桁区切りだけが誤っていても止まる。整数は `5879` と `5,879` のどちらでもよい。
 
 SUBMISSION-TARGET / FREEZE-DATA / Canonical text の形式を変更した場合は、この生成器と対照も同じ変更で直す。Check 489 が合成入力の30条件を実行する。
 

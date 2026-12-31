@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-29
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -43,6 +43,8 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 出す版と、このリポジトリが適用している版 (root の `LICENSE` の SPDX tag・`_lib_applied_license` が読む) が違うとき、または一意に読めないときは `NOTE:` の 1 行を出す (2026-12-24・issue 13570)。終了コードは変えない —— 止める項目にするかは合議で決める。承認は特定の字に付くので、違う日に「使っているプロジェクトは 1 件」と書けば、承認を求める字については偽になる (`REVISION-PROTOCOL.md` §2 の 2026-12-23 の追記・register の B2)。
 
 ## Change impact
+
+添付欄の行と実測値は `prepare_submission_attachment.py` の共通関数で確かめる。従来の欄の10例に、値の違う二組・同じ二組・不正な数と訂正値の併記・字下げした重複行・桁区切りの誤りの5例を加えた。提出日と Check 472p のどちらでも、正しい組が一つ見つかっただけでは通さない。
 
 marker の形を変えたら `POSTED` / `REJECTED` の正規表現と Check 453c を同じ commit で直す。
 
