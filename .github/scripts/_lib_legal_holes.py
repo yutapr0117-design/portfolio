@@ -558,22 +558,22 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     if open_:
         why.append(f"開いている行 {open_}")
     found = DISCLOSURE_READING.findall(text)
-    marks = [m for m, _attrs in found]
-    if marks:
-        n = int(marks[-1])
-        attrs = dict(a.split("=", 1) for a in found[-1][1].split())
+    starts = re.findall(r"<!--\s*DISCLOSURE-READING\s*:", text)
+    if len(starts) != len(found) or len(found) > 1:
+        return False, f"まだ（開示の読みの印が不正または重複: 開始 {len(starts)}・読めた印 {len(found)}）"
+    if found:
+        n, fields = int(found[0][0]), found[0][1].split()
+        attrs = dict(a.split("=", 1) for a in fields)
         unknown = sorted(set(attrs) - set(DISCLOSURE_KEYS))
-        if unknown:  # 読めない名前は黙って捨てない (綴りの誤りで照らしが外れる)
-            why.append(f"開示の読みの印に読めない名前: {unknown} (使えるのは {list(DISCLOSURE_KEYS)})")
+        if unknown or len(attrs) != len(fields):
+            why.append(f"開示の読みの印に読めない名前: {unknown}" if unknown else "開示の読みの印の属性名が重複")
         raw = attrs.get("raw-sha256", "")
-        if raw and not re.fullmatch(r"[0-9a-f]{8,64}", raw):
+        if "raw-sha256" in attrs and not re.fullmatch(r"[0-9a-f]{8,64}", raw):
             why.append(f"開示の読みの印の raw-sha256 が 8〜64 字の 16 進でない: {raw[:20]}")
         elif raw and body_sha and not body_sha.startswith(raw):
             why.append(f"開示の読みの印の raw-sha256 {raw[:8]} が提出する版の本文 (区切り線より下の bytes) {body_sha[:8]} と違う")
         table = round_table(text)
         hit = [r for r in table if r["n"] == n]
-        if len(set(marks)) > 1:
-            why.append(f"開示の読みの印が 2 つ以上: {sorted(set(marks))}")
         if not hit:
             why.append(f"開示の読みの印の {n} 回目が読みの回の表に無い")
         else:
@@ -844,14 +844,14 @@ def selftest_errors() -> list[str]:
             or exhausted_status(led + "<!-- DISCLOSURE-READING: 2 -->\n")[0] \
             or exhausted_status(disc.replace("| 閉じた（効果が 1 つに決まる） |", "| 開いている |", 1))[0]:
         errs.append("開示の読みの印の判定 (印の回・最後の回・sha・確かめた日・開いている行)")
-    # 名前つきの sha (2026-12-15): raw-sha256 は提出の本文と照らし、body-sha256 は照らさない (記録)。読めない名前・形の崩れた raw は止める
     named = lambda attrs: disc.replace("<!-- DISCLOSURE-READING: 3 -->", f"<!-- DISCLOSURE-READING: 3 {attrs} -->")
     good = "cccccccc" + "0" * 56
+    bad = [named(x) for x in ("raw-sha256=dddddddd body-sha256=eeeeeeee", "raw-sha=cccccccc", "raw-sha256=zz",
+                              "raw-sha256=", "raw-sha256=dddddddd raw-sha256=cccccccc")]
+    bad += [named("raw-sha256=dddddddd") + "<!-- DISCLOSURE-READING: 3 -->", zero + "<!-- DISCLOSURE-READING: 4"]
     if not exhausted_status(named("raw-sha256=cccccccc0000 body-sha256=eeeeeeee"), good)[0] \
-            or exhausted_status(named("raw-sha256=dddddddd body-sha256=eeeeeeee"), good)[0] \
-            or exhausted_status(named("raw-sha=cccccccc"), good)[0] \
-            or exhausted_status(named("raw-sha256=zz"), good)[0]:
-        errs.append("開示の読みの印の名前つきの sha (raw で照らす・body は照らさない・読めない名前と崩れた形で止める)")
+            or any(exhausted_status(t, good)[0] for t in bad):
+        errs.append("開示の読みの印の名前つきの sha・重複・不正な印 (raw で照らす・body は記録)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
