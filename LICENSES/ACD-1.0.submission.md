@@ -338,8 +338,8 @@ this one should be listed.
    PY
    ```
 
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+3. Run `npm run verify` and require exit 0. Report the XML regeneration, reference and declaration checks with their scope.
+   Check the cited proposition against the English clause as well. A reproducible omission or a valid link to the wrong rule can survive a mechanical comparison.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    Check the outgoing message against §A.0. Does it give a working contact for both roles?
