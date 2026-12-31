@@ -79,6 +79,10 @@ decide what is worth translating, and gives you the commands to check the claims
 discuss those pieces."* (Bruce Perens, `license-discuss`, 2026-01-21, to the author of another
 licence.) Each row tests one part of the claim for **[ACD-1.4](ACD-1.4.txt)**,
 the submission target. A single approved licence matching **all three** would disprove that claim.
+A different objection needs no such match. Suppose the distributor ships an unchanged tool,
+the model is never passed on, and a notice is acceptable. ACD's extra reach for transferring
+a model buys that distributor nothing. For that case compare the tool itself and the acts
+performed with it before counting the extra grant as a reason to adopt ACD.
 
 | ACD-1.4 | Nearest approved text | The difference |
 | :-- | :-- | :-- |
