@@ -415,9 +415,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
        (b)  any person to whom a right, claim, or application that Section 7.5
             describes is, after this Dedication is applied, transferred, or
-            exclusively licensed, or in whose favour a security interest in it
-            is granted if that licensee or secured party is or becomes entitled
-            to enforce it or recover for its infringement against others;
+            exclusively licensed, including exclusively for part of a territory,
+            or in whose favour a security interest in it is granted if that
+            licensee or secured party is or becomes entitled to enforce it or
+            recover for its infringement against others;
 
        (c)  for Sections 2.5(c) and 2.6, anyone entitled, however that
             entitlement arose, to exercise or enforce after the Dedicator's
