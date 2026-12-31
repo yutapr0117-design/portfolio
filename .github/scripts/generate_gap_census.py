@@ -67,7 +67,15 @@ def fetch():
             raise ValueError("SPDX main の commit SHA を確定できない")
         base = BASE + commit + "/"
         index_bytes = _get(base + "json/licenses.json")
-        idx = json.loads(index_bytes)
+        def unique_fields(pairs):
+            row = {}
+            for field, value in pairs:
+                if field in row:
+                    raise ValueError(f"SPDX 索引でキーが重複している {field!r}")
+                row[field] = value
+            return row
+
+        idx = json.loads(index_bytes, object_pairs_hook=unique_fields)
         if not isinstance(idx, dict) or not isinstance(idx.get("licenses"), list):
             raise ValueError("SPDX の索引に licenses 一覧が無い")
         try:
