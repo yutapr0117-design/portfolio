@@ -135,6 +135,13 @@ The following analysis tests those provisions against the [Open Source Definitio
   **Where Apache's definition is tighter** *(corrected 2026-12-29)*. Apache counts only what is submitted [*"by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19).
   §1.9 of ACD-1.4 says *"a person"*, and does not ask for ownership or authority. Until 2026-12-29 this answer said that only the person who holds the rights brings the material in; that describes Apache's words and not ours. What follows from the
   difference is set out below under "What still counts against us under OSD 9".
+  **Unbundle the installer.** A Dedicator ships its ACD utility with its separately
+  licensed editor. The editor's licence allows installation only on one workstation.
+  If this limit applies only to the editor, §5.2's final paragraph leaves it outside
+  the covenant. If the installer purports to impose the same limit on the extracted
+  utility, §5.2(b) bears on the utility restriction. Removing that restriction requires
+  no change to the editor's own licensing terms. This answer depends on what the term
+  covers, even if both components share one installer and one publisher.
 - **OSD 10 (Licence must be technology-neutral).** <a id="acd-osd-10-rationale"></a>[Reviewer objection](#acd-osd-10-objection). **Can the Dedicator comply offline?** A sender marks `extras/read.c` as *not a Contribution* under [§1.9](ACD-1.4.txt#L121-L128) and separately permits distribution. The Dedicator ships it alongside the Work’s `src/read.c` on a disc.
   [Section 2.6](ACD-1.4.txt#L168-L182) requires the Dedicator to identify excluded material in a form accompanying the Work. Listing the bare filename `read.c` matches both files. Listing the path `extras/read.c` from the disc root in plain text lets a person and a script pick out just one.
 
