@@ -47,9 +47,9 @@ decide what is worth translating, and gives you the commands to check the claims
   MIT *"probably safer"*. ACD has both parts (§3, §4), with a licence
   granted worldwide, and licenses the Dedicator's patents (§8). Absence of recipient conditions
   (§10.1) does not establish OSD compliance.
-- **The gap it claims.** **No OSI-approved instrument grants all three of these
-  at once**: (i) a **patent licence reaching models and outputs whose feature comes from the Work** (§8.4); (ii) **no condition on you as a recipient** (§10.1); and (iii) **no way for the
-  Dedicator to end that patent licence under the Dedication** (§8.2).
+- **The claimed gap.** Our review of 149 texts found no single licence with this combination.
+  We looked for a patent grant for qualifying features in models and outputs (§§8.4–8.5), no conditions on recipients acting solely in that capacity (§10.1),
+  and no power for the Dedicator to terminate that grant under ACD (§8.2). An existing licence outside the sample could also answer the need.
   **Naming the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in
   what an unrestricted permission may already reach, so it is not one of the three.**
 - **Measured over 149 texts.** Of the **141 licences
