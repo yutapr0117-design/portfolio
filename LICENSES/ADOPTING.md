@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -191,9 +191,12 @@ narrow band where those assumptions fail together.
    [`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv) from there to ACD-1.6, which keeps ACD-1.5's numbers and adds three clauses (1.13, 7.5, 7.6); the notes in both tables are in Japanese. The header above
    the dividing line describes this repository's file and is not part of the Dedication (§1.1), so
    your copy may leave it out. Keeping a local copy gives recipients a stable reference. Under ACD-1.4 Section 16.2, an accompanying identifier or reference by name and version is sufficient even if the full text does not travel with the material.
-3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
-   text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
-   at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
+3. **Match the notice to the version you chose.** Use the notice provision in that file.
+   For [ACD-1.4 §§16.1–16.2](ACD-1.4.txt#L635-L661) the local identifier is `LicenseRef-ACD-1.4`.
+   For [ACD-1.6 §§10.1–10.2](ACD-1.6.txt#L527-L566) it is `LicenseRef-ACD-1.6`.
+   Use only the one you intend for that material. A notice naming the Dedication and version
+   also works. If you use an `SPDX-License-Identifier` line, check its version against the
+   title of the enclosed text before release. Put the notice where a
    later buyer of the copyright would see it — the head of the `LICENSE` file in the root of the
    repository, not a marker buried in one file of a large codebase. If you dedicate only one file or a
    marked portion, Section 16.2 of ACD-1.4 lets the notice identify that narrower material; keep a root index pointing to
