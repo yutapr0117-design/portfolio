@@ -58,6 +58,13 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     body = b"".join(lines[separators[0] + 1:])
     if not body.strip():
         raise ValueError("the attachment below the header separator is empty")
+    # A correctly pinned file can still carry a stale heading from an earlier edition.
+    # Read only the title block, never a version cited in a preamble or an example.
+    title = body.decode("utf-8").lstrip().splitlines()[:2]
+    if len(title) == 2 and title[0].strip() == "Autonomous Commons Dedication":
+        heading = re.fullmatch(r"Version[ \t]+([0-9]+\.[0-9]+)", title[1].strip())
+        if heading and f"ACD-{heading[1]}" != version:
+            raise ValueError(f"attachment heading Version {heading[1]} contradicts {version}")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
     rows = [line.strip() for line in submission.splitlines()
             if re.match(r"\|[ \t]*Canonical text[ \t]*\|", line.strip())]
@@ -127,6 +134,7 @@ def self_test() -> int:
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
              "malformed-freeze-block", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
     failed = []
+    cases.append("title-conflict")
     for case in cases:
         with tempfile.TemporaryDirectory(prefix="acd-attachment-test-") as tmp:
             case_dir = Path(tmp)
@@ -135,6 +143,10 @@ def self_test() -> int:
             licenses.mkdir(parents=True)
             out.mkdir()
             body = b"Autonomous Commons Dedication 9.9\n\n  1.1 You may use the Work.\n"
+            if case in ("normal", "title-conflict"):
+                edition = b"9.8" if case == "title-conflict" else b"9.9"
+                body = (b"\n   Autonomous Commons Dedication\n    Version " + edition
+                        + b"\n\nPrevious edition:\nVersion 9.7\n")
             if case == "crlf":
                 body = body.replace(b"\n", b"\r\n")
             if case == "no-final-newline":
