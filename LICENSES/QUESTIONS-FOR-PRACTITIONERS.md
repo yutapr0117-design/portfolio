@@ -129,6 +129,13 @@ purposes of a work meant to be learned from, no permission at all"*).
 
 Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
 
+**Test the scope of a signal at a redirect.** In a fixture, let one origin issue a
+redirect with a restrictive header and another serve the file and its ACD notice without
+that header. Repeat with the header only on the final response. Keep the file identical.
+Which URL and response supplied the signal your tool retained? If it stores just one value
+for the entire chain, can you still tell which party's authority needs checking under §6.3?
+Neither a redirect nor the identity of the server establishes ownership.
+
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
 §2.6 binds a Dedicator who includes excluded material, or causes it to be included, to identify it *"so that a person or an
