@@ -38,6 +38,7 @@
 +       rejection nor a proposal of different terms ends the offer. This
         Dedication limits no permission by field of endeavour, jurisdiction,
         purpose, scale, or any person's, group's or technology's identity.
+
 ```
 
 OpenAI Codex (ChatGPT) · AI-generated
