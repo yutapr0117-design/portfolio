@@ -86,6 +86,10 @@ def prompts(gate_text: str, out: str) -> dict[str, str]:
     >>> gate = '<!-- GATE-PROMPT -->\n### A\nRead <DIR>.\n### B\nCheck <DIR>.\n<!-- /GATE-PROMPT -->'
     >>> prompts(gate, '/tmp/reading')
     {'A': 'Read /tmp/reading.', 'B': 'Check /tmp/reading.'}
+    >>> prompts(gate.replace('Check <DIR>.', 'Check <DIR>.\n### C (notes)'), '/tmp/reading')
+    Traceback (most recent call last):
+    ...
+    ValueError: 指示文は A / B が各 1 つ必要
     >>> prompts(gate.replace('### B', '### A'), '/tmp/reading')
     Traceback (most recent call last):
     ...
@@ -102,7 +106,7 @@ def prompts(gate_text: str, out: str) -> dict[str, str]:
     blk = _block(gate_text, "GATE-PROMPT")
     if blk is None:
         raise ValueError("GATE-PROMPT の区切りが 1 組でない")
-    parts = re.split(r"(?m)^### ([A-Z])\s*$", blk)
+    parts = re.split(r"(?m)^ {0,3}###[ \t]+([A-Z](?:[ \t]+[^\n]*?)?)[ \t]*$", blk)
     if sorted(parts[1::2]) != ["A", "B"]:
         raise ValueError("指示文は A / B が各 1 つ必要")
     for i in range(1, len(parts) - 1, 2):
