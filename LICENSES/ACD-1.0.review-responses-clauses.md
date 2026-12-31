@@ -226,10 +226,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> Only "to the fullest extent the law permits" — Section 12.4 uses the same
-> formula, adding in ACD-1.0 "the Dedicator to bind them". The clause is doing two things. It states
-> the Dedicator's intent, which matters for construction under Section 15.1, and
-> it identifies the successors and transfers within §2.8. The text alone cannot show when a transferee learned of the dedication or whether a recipient relied on it. Section 2.9 addresses insolvency; ordinary assignments are separately covered by §2.8.
+> Section 2.8 binds successors only as far as the law permits. For a
+> patent transfer, first identify the claim transferred and the acts
+> reached by §8 (§8.3). Section 15.1 directs the reader to favour wider
+> permission within the words available. It supplies neither evidence of
+> transfer nor a rule of priority. Notice to the transferee and the effect
+> of local law remain separate questions.
 
 **2026-11-28 追記 — 米国の譲受人に対する優先は、署名のある書面が要る（`QUESTIONS-FOR-COUNSEL.md` 問 1 (j) の材料）**: [17 U.S.C. §205(e)](https://www.copyright.gov/title17/92chap2.html)（2026-11-30 に著作権局の掲載から逐語の片で取った写し `rounds/2026-11-30-us-17-usc-205-e-snapshot.txt` に当てた。それまでは別の AI Muse が uscode.house.gov で確かめたと書くだけで、我々は照合していなかった）は、非独占の許諾と競合する著作権の譲渡との優先を定める。その法定の要件は、許諾が *“a written instrument signed by the owner of the rights licensed or such owner’s duly authorized agent”* で示され、かつ譲渡の実行前に取得したか、譲渡の記録前に善意で譲渡を知らずに取得したこと。後者は語の上で、許諾を取得した時点で既に実行されていた譲渡にも当たる（前者が実行の前の許諾を扱うので）。条文は *“prevails … if”* と書き、優先の十分な条件を述べる（それ以前のこの段の「限る」は条文より強かった）。条文の照合は ACD への適用を確立するものではない。ACD-1.4 §16.1・§16.2 の通知だけの適用（署名なし）はこの形式を満たさない。したがって §2.8 の *“to the fullest extent the law permits”* は、この点では §205(e) の要件を当該書面・事実で示せない。譲受人に対する他の抗弁、承継人の約束、禁反言の可否は別問題である。
 
