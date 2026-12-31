@@ -1,0 +1,23 @@
+{
+  "focus": "Patent covenant · assistance",
+  "question": "D can enforce someone else’s patent. An old contract requires providing records to its owner. A new amendment asks D to bring suit. Does the same exception cover both?",
+  "fields": {
+    "/covenants/noAssertionOfLicensedPatentClaims": {
+      "1.4": [
+        "8.6",
+        true
+      ],
+      "1.6": [
+        "2.5",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.5": "as that contract stood when the Dedicator applied this Dedication",
+    "2.3": "that such an act would infringe, on any theory",
+    "1.7": "the Dedicator has the right, without breaching an obligation"
+  },
+  "reading": "First check whether the patent and act fit §2.5(b). Compare required assistance to the owner with the contract as it stood at application. Do not import a later amendment or treat D’s own assertion as mere assistance.",
+  "reject": "Every enforcement request by a pre-existing contracting party falls within the assistance exception."
+}
