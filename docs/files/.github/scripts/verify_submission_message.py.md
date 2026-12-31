@@ -49,6 +49,14 @@ multipart/signed の下に独立して置かれ、text/plain、Content-Dispositi
 - この道具は添付の照合だけである。送信・配信・受信側 UI・読了・法的評価・承認見込みは判定しない。
   POSTED-VERSION、ゲート、読了日、正式な送信記録を生成しない。公開アーカイブでの配信確認は別に行う。
 
+### 添付本文の転送時の行長（2026-12-30）
+
+ACD 添付の base64 と quoted-printable は、復号前の各行を改行を除き 76 文字までとする
+（[RFC 2045 §6.7](https://www.rfc-editor.org/rfc/rfc2045#section-6.7)・[§6.8](https://www.rfc-editor.org/rfc/rfc2045#section-6.8)）。
+quoted-printable のソフト改行の末尾の `=` は数える。復号できても送出時の上限を超える行があれば止める。
+メーラーで転送符号化をやり直し、書き出した EML を再検査する。凍結した本文自体は折り返さない。
+この上限は OSI 独自の要件ではなく、メール本文・他の添付・7bit 等の行長はこの検査の対象外。
+
 ## Change impact
 
 提出対象や凍結表・Canonical text 欄の書式を替える場合は expected_attachment と合成入力も更新する。

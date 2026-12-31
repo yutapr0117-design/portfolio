@@ -203,6 +203,10 @@ def verify_message(raw: bytes, expected: Expected) -> int:
             raise Stop("ACD のパートに attachment と非空の filename の両方がありません")
         if "Content-Type" not in part or part.get_content_type() != "text/plain" or data is None:
             raise Stop("ACD 添付が text/plain の単一パートでありません")
+        # RFC 2045 §§6.7–6.8 の送出時の上限。復号した本文や別の添付には適用しない。
+        cte = str(part.get("Content-Transfer-Encoding", "7bit")).strip().lower()
+        if cte in ("base64", "quoted-printable") and re.search(r"[^\r\n]{77}", part.get_payload()):
+            raise Stop("ACD 添付の転送符号化に 76 文字を超える行があります。折り返して再出力してください")
         if named_version and ("ACD-" + named_version[1] != expected.version or named_version[2]):
             raise Stop("添付名が現在の提出対象とは別の ACD 版を示しています")
         if data != expected.body:
@@ -274,6 +278,12 @@ def self_test() -> int:
         marker = b"--" + boundary.encode()
         return head + b"".join(marker + b"\r\n" + p + b"\r\n" for p in parts) + marker + b"--\r\n"
 
+    # 同一の本文を復号する。QP のソフト改行の = も 1 文字に数える。
+    b64 = base64.b64encode(body)
+    qp = b"".join(f"={c:02X}".encode() for c in body)
+    qp76 = qp[:75] + b"=\r\n" + qp[75:150] + b"=\r\n" + qp[150:]
+    qp77 = qp[:75] + body[25:26] + b"=\r\n" + qp[78:150] + b"=\r\n" + qp[150:]
+    assert quopri.decodestring(qp76) == quopri.decodestring(qp77) == body
     good = mixed([prose, part()])
     cases = [
         ("base64", good, True),
@@ -314,6 +324,12 @@ def self_test() -> int:
         ("alternative attachment", mixed([prose, part()], "alternative"), False),
         ("forwarded attachment", mixed([b"Content-Type: message/rfc822\r\n\r\n" + good]), False),
         ("nested attached multipart", mixed([b"Content-Disposition: attachment\r\n" + good]), False),
+        ("base64 76 CRLF", mixed([part(encoded=b64[:76] + b"\r\n" + b64[76:])]), True),
+        ("base64 single long line", mixed([part(encoded=b64)]), False),
+        ("base64 long last line", mixed([part(encoded=b64[:4] + b"\n" + b64[4:])]), False),
+        ("QP 76 including soft break", mixed([part(cte="quoted-printable", encoded=qp76)]), True),
+        ("QP 77 including soft break", mixed([part(cte="quoted-printable", encoded=qp77)]), False),
+        ("long unrelated prose", mixed([part(disposition=None, encoded=base64.b64encode(b"x" * 80)), part()]), True),
         ("bad base64 alphabet", mixed([part(encoded=base64.b64encode(body) + b"!")]), False),
         ("bad base64 padding", mixed([part(encoded=base64.b64encode(body).rstrip(b"="))]), False),
         ("bad quoted-printable", mixed([part(cte="quoted-printable", encoded=b"=ZZ")]), False),
