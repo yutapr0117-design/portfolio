@@ -646,6 +646,8 @@ The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the 
 
 ## 6. Do the text-and-data-mining declarations do anything? (§6.2, §6.3)
 
+**An accrued claim.** The sole rightsholder reserves mining, a reader mines once, the holder applies ACD, and the reader repeats the operation. The holder then sues only for the first run. Under [§6.3](ACD-1.4.txt#L348-L355), does declining to rely on the reservation affect that claim even if withdrawing the signal operates only prospectively? What additional words, if any, would be needed to release an accrued claim in the jurisdiction you address?
+
 *(Reading aid, added 2026-12-03 from another AI's PR 6705.)* For a reservation issued by a different rightsholder, apply the ownership limit in [§2.7](ACD-1.4.txt#L184-L188) to the withdrawal and disclaimer of reliance in [§6.3](ACD-1.4.txt#L348-L355). **The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
 one"*, and no signal associated with the Work is to be read as a Reservation *"so far as the
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
