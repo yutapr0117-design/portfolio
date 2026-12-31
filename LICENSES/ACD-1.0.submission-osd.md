@@ -107,7 +107,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
-  their own right, so rights attach to every recipient without further action. Section 16.2
+  their own right. Suppose a reseller’s one-year sublicence expires. A recipient redistributing the unchanged upstream component still invokes [§4.6](ACD-1.4.txt#L257-L263) and [§10.4](ACD-1.4.txt#L487-L490) without renewing with the reseller. This says nothing about rights in a proprietary extension or remedies on a separate contract. Section 16.2
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
   The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
