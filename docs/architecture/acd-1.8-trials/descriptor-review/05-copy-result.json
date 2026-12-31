@@ -1,0 +1,27 @@
+{
+  "field": "permissions.reproduction",
+  "review": "OSD 8",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.2"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "1.8",
+    "1.13",
+    "2.2",
+    "5.6"
+  ],
+  "example": "A migration tool emits an inferred mapping and appends a byte-for-byte copy of the input lookup table. A recipient extracts and reproduces only the appendix.",
+  "proposed_note": "Track the copied table as Work even inside a Result. The reproduction grant follows that table. Analyse rights in the independently inferred mapping separately before exporting the entire file.",
+  "reject_if": "Reject both classifying the copied appendix solely as a Result and extending the table's grant to the entire mapping.",
+  "evidence_sha256": {
+    "cf5664b5": "b1042a929be44b48d5e4c074321c7ed9c83e96c55351e879d680b0d84140d37d",
+    "PR 22414 at 5684b8d5": "0450ebbcccca9ebdf5cfb67f1a2ef73caaa0e0531893d412d384bdaae2db51fc"
+  }
+}
