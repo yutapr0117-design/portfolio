@@ -669,8 +669,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > - **Section 6.1** (the permission) adds nothing to the scope of Sections 4.1, 8.1 and 8.4. Section
 >   4.1 already licenses all Covered Rights *"for any purpose whatsoever"*.
-> - **Section 6.4** (models and outputs) mostly repeats the covenant in Section 5.1, the patent
->   licence in Section 8.4 and the absence of conditions in Section 10.
+> - **Section 6.4** addresses claims under the Dedication or the Dedicator’s Covered Rights in the
+>   resulting data. A recipient owes no disclosure or licence for an output under that clause.
+>   A patent on using that output requires a separate inquiry. Patents are outside Covered Rights
+>   (§1.5), and the feature causing infringement must satisfy §8.4 even if §6.4 applies.
 > - **Sections 6.2 and 6.3** (reservations) say something the other sections do not: that no notice,
 >   header or robots directive on the Work is to be read as the Dedicator reserving text and data
 >   mining rights, and that any earlier reservation is withdrawn as far as the Dedicator can. For a
