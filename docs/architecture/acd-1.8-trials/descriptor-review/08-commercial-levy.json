@@ -1,0 +1,27 @@
+{
+  "field": "permissions.commercialUse",
+  "review": "OSD 1 / OSD 6",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "2.2",
+    "2.4",
+    "2.5",
+    "5.4"
+  ],
+  "example": "A vendor sells a game containing a soundtrack previously entrusted to a collecting organisation. The distributor paid for delivery of the source archive and wants to price the game.",
+  "proposed_note": "Separate permission to sell, an agreed delivery charge, and a possible collective claim. The licence is royalty-free within its reach. Inspect the organisation, rights and material identified by the Dedicator before predicting total cost.",
+  "reject_if": "Reject a cost calculation that turns a delivery payment into a per-sale royalty or guarantees zero third-party charges.",
+  "evidence_sha256": {
+    "cf5664b5": "fd831c9703e5c58eb7cc0fb2d35156315050a5d2c33d29079afa3db8e5c47cde",
+    "PR 22414 at 5684b8d5": "be770e7a8c90a304a611204962874d89fd8b4fbcf0f8a166c096c6f5e2178359"
+  }
+}
