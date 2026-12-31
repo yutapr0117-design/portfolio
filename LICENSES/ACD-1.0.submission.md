@@ -329,11 +329,13 @@ this one should be listed.
    if re.findall(r"^License URL:[ \t]*(\S+)[ \t]*$", packet, re.M) != [url]:
        raise SystemExit(f"Check the License URL in A.0 against {url}")
    expected = inputs[root / "LICENSES" / f"{version}.txt"]
-   with urlopen(url, timeout=30) as response:
-       if response.status != 200:
-           raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
-       if response.read(len(expected) + 1) != expected:
-           raise SystemExit(f"Public copy differs from frozen {version}")
+    with urlopen(url, timeout=30) as response:
+        if response.status != 200:
+            raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
+        if response.geturl() != url:
+            raise SystemExit(f"Review redirect from {url} to {response.geturl()} before sending")
+        if response.read(len(expected) + 1) != expected:
+            raise SystemExit(f"Public copy differs from frozen {version}")
    print(f"OK: {url} matches the frozen file ({len(expected)} bytes)")
    PY
    ```
