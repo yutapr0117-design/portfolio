@@ -181,8 +181,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Contribution's submission.
 
   2.4  Terms of the licences. The licences in Sections 2.2 and 2.3 are
-       worldwide, royalty-free, non-exclusive, sublicensable, and transferable.
-       They are irrevocable for the full term of each Covered Right and Patent
+       worldwide, royalty-free, non-exclusive, sublicensable through successive
+       tiers, and transferable. They are irrevocable for the full term of each
+       Covered Right and Patent
        Claim they reach, including any extension, restoration or revival of that
        right or claim. None of these licences lapses because it is not
        exercised. Each person holds these licences directly from the Dedicator,
