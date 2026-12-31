@@ -1,0 +1,35 @@
+Subject: [PATCH proposal] §4.1 献呈者の約束違反と受領した許諾の終止を切り離す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-35 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +2 words (5251 total)
+
+判断理由　義務を負う人の例外と許しの不消滅が続けて書かれている。前文の例外が後文にも掛かると、別の人から得た原作の許諾まで失わせる読みになる。
+
+対照例　非寄与部分を表示し忘れた統合担当者に履行を求める場合、本人が別人から取得した原作の改変権が続くことを同時に示す。
+
+受け手への影響・留保　違反時の差止めや損害賠償が無くなるわけではない。原則を繰り返す分だけ長くなる。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -267,12 +267,12 @@
+ 
+ 4. NO CONDITIONS
+ 
+-  4.1  This Dedication imposes no condition, obligation, or restriction upon You
+-       in respect of Covered Material, other than in Your capacity as a
+-       Dedicator or, even if You are not one, so far as Section 7.2 binds You,
+-       or as Section 8 states. No permission given here terminates or narrows,
+-       under this Dedication, for any reason, including litigation by You
+-       against anyone.
++  4.1  This Dedication imposes no condition, obligation or restriction on You
++       concerning Covered Material except in Your capacity as a Dedicator, to
++       the extent Section 7.2 binds You even if You are not a Dedicator, or as
++       Section 8 states. No permission given here narrows or ends under this
++       Dedication for any reason, including breach of an undertaking or
++       litigation by You against anyone.
+ 
+   4.2  In particular, You need not know of or accept this Dedication, give
+        attribution, reproduce notices, state changes, disclose source, license
