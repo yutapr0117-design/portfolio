@@ -43,6 +43,12 @@ X が献呈した会社、Y が相手の会社。Y の特許が、X の公開し
 | 承認済みの本文での例（141 本・§1.612） | 結果が同じもの 1 本（OLFL-1.3） | ほとんど。後から得る特許に語で届く 33 本も、この場面は名指さない | 名指す例は 0。Apache-2.0 など 4 本は、そう読む余地のある定義を持つ | 0 |
 | 反例で残った重い割れ | 0 | 3 | 3 | 1 |
 
+**Unlicense の相続人への言及だけで合併後の特許を説明できるか**　[新規基準 7・B10](https://opensource.org/licenses/review-process) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L41–46](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L41-L46) · [L66–76](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L66-L76) · [L128–138](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L128-L138) · [L406–410](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L406-L410) を使った追加検討（未採用）。
+
+[Unlicense](https://opensource.org/license/unlicense) の献呈は相続人と承継人に触れ、将来分を含むソフトウェアの著作権を扱う。そこで比較する対象を二つに固定する。\n\n- X が持っていたコードの著作権を Y が取得する場面では、放棄が既に効いた分と、残って移る分を分ける。\n- Y が以前から持つ特許は X から移らない。Unlicense の承継人への言及から、その特許の許諾を引き出せない。A の 7.2(a) でも同じ資産移動はない。
+
+案 C の追加範囲を二行目で示し、既存の献呈型に承継人の発想がないという説明を避ける。両文書の放棄の有効性を同じとは仮定しない。
+
 **B の試作の字**: 1.3 の *"Neither succession … how they are bound."* と、7.2(a) の *"as to what they acquire from the Dedicator after this Dedication is applied"* を消す。
 
 **C の試作の字**（7.2 の末）: *"An entity into which a Dedicator is merged is, from the merger, bound by Sections 2.3 and 2.5(b) as if it were that Dedicator."*
