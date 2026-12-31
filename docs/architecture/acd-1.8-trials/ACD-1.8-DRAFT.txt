@@ -616,6 +616,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
   10.7 Sections 10.5 and 10.6 concern this text as a document. They are not
        terms of the Work and impose nothing upon You in respect of the Work.
        Section 6.1 does not limit the permissions in Sections 10.3 and 10.5,
-       which the authors of this text give irrevocably.
+       which the authors of this text give irrevocably. Those authors undertake
+       to transfer copyright in this text only subject to those permissions.
 
 END OF TERMS
