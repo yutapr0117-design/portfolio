@@ -1,0 +1,23 @@
+{
+  "focus": "Notices · responsible actor",
+  "question": "D includes a discussion-only sample. An unchanged mirror later republishes the package. Must each perform the same identification work?",
+  "fields": {
+    "/requirements/noticeRetention": {
+      "1.4": [
+        "10.2",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "1.11": "as being for discussion only",
+    "4.2": "reproduce notices",
+    "10.4": "That undertaking binds that Dedicator"
+  },
+  "reading": "Trace the identification undertaking to the Dedicator who includes the excluded sample. A mere mirror has no general duty under ACD to reproduce notices. Examine the sample’s own separate terms before redistribution.",
+  "reject": "Every downstream mirror inherits D’s identification duty or may ignore the excluded sample’s independent terms."
+}
