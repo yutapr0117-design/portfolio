@@ -545,17 +545,18 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Dedication to material a narrower notice puts wholly under other terms
        instead of this Dedication or, other than by a request, preference or
        expectation, states, identifying this Dedication, is wholly outside this
-       Dedication. This holds only for a narrower notice that the Dedicator
-       concerned placed with the material no later than the time Section 10.2
-       states, or, for a Contribution, the time it is submitted. Except as to a
-       statement that Section 10.4 describes, a notice that adds terms to this
-       Dedication, or expresses anything Section 4.4 describes, puts nothing
-       under other terms. A notice that is only a Reservation puts nothing under
-       other terms, and a copyright notice, or a statement that rights are
-       reserved, that the Dedicator placed and that names no other licence or
-       terms puts nothing under other terms. In Section 10.2, a notice placed
-       with a Dedicator's authority is placed by that Dedicator. Section 10.1
-       identifiers match regardless of case.
+       Dedication. An alternative licence offered alongside this Dedication does
+       not alone exclude the material. The exclusion requires a narrower notice
+       that the Dedicator concerned placed with the material no later than the
+       time Section 10.2 states, or, for a Contribution, the time it is
+       submitted. Except as to a statement that Section 10.4 describes, a notice
+       that adds terms to this Dedication, or expresses anything Section 4.4
+       describes, puts nothing under other terms. A notice that is only a
+       Reservation puts nothing under other terms, and a copyright notice, or a
+       statement that rights are reserved, that the Dedicator placed and that
+       names no other licence or terms puts nothing under other terms. In
+       Section 10.2, a notice placed with a Dedicator's authority is placed by
+       that Dedicator. Section 10.1 identifiers match regardless of case.
 
   10.3 Anyone holding or potentially holding rights of their own in material may
        apply this Dedication to it, without permission from or notice to the
