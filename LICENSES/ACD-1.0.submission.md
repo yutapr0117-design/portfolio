@@ -518,7 +518,13 @@ for every use. §4 is first to be reformed as little as necessary (§15.2). If t
   permission, consent and covenant its own footing. Read widely, as §15.1 asks, §§6.1 and 7.2 may cover much
   copying and distribution. We do not rely on that: the heading of §7 speaks of database rights only.
 - *It depends on why §4 fell.* A reason found only in §4 does not touch the others. A reason in words that §8.1 shares with
-  §4.1 (for example *"irrevocable, perpetual"*) reaches the patent licences too. A reason that goes to what this
+  §4.1 (for example *"irrevocable, perpetual"*) calls for a separate analysis of §8.1
+  and of §8.4, which incorporates its terms. If only duration is defective, try the minimum
+  local repair under §15.2 for each affected provision. If repair fails, determine what is
+  severed there. The shared words alone do not establish loss of the entire patent grant.
+  Assess the independent §8.6 promise separately, including whether the affected claims
+  can still be identified by reference to §§8.1 and 8.4.
+- *A defect common to the instrument:* A reason that goes to what this
   instrument is, for example that a notice addressed to everyone cannot grant a licence, reaches every
   permission above, and might reach the promises.
 
