@@ -474,11 +474,22 @@ from the complete repository file. The local check prints `OK` for all nineteen 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
 ```sh
-# Use a fresh source cache for both commands; stop if the fetch fails.
-export GAP_CENSUS_CACHE="$(mktemp -d)"
-python3 .github/scripts/generate_gap_census.py --fetch &&
+# Reproduce the published comparison at the SPDX commit recorded in the census.
+(
+  set -e
+  GAP_CENSUS_CACHE="$(mktemp -d)"
+  export GAP_CENSUS_CACHE
+  unset GAP_CENSUS_FILE
+  python3 .github/scripts/generate_gap_census.py --fetch-recorded
+  python3 .github/scripts/generate_gap_census.py --check
   python3 .github/scripts/measure_patent_reach.py
+)
 ```
+
+For a **current survey**, repeat the block in a fresh cache with `--fetch` in place of
+`--fetch-recorded`. The list version or release date alone can cause `--check` to report
+`DRIFT`. Compare those fields, the IDs and the text digests before attributing a difference
+to licence terms. Reproducing the earlier result says nothing about later approvals.
 
 The result line reads `# S2 or S3 with no condition pattern found: 0 []`, and the
 tool exits 0. If the condition patterns find no match in an S2 or S3 text, the tool prints `REVIEW REQUIRED` and exits 1. Read the licence before calling it a counterexample. Exit 2 indicates missing or inconsistent source evidence. The

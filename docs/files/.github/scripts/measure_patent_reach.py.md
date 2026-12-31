@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_patent_reach.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-25
+last-updated: 2026-12-29
 canonical-ref: LICENSES/ACD-1.0.gap-measurements.md (§1.133・B10 の立証) / LICENSES/ACD-1.0.gap-census.md (範囲の分類) / .github/scripts/generate_gap_census.py (原文の取得)
 ---
 
@@ -17,11 +17,21 @@ B10 の立証（`gap-measurements.md` §1.133）——「OSI 承認済み・非 
 
 ## How
 
+公表中の表に記録された SPDX commit を使う。取得と照合の両方が通ったときだけ測定する。
+
+```sh
+(
+  set -e
+  GAP_CENSUS_CACHE="$(mktemp -d)"
+  export GAP_CENSUS_CACHE
+  unset GAP_CENSUS_FILE
+  python3 .github/scripts/generate_gap_census.py --fetch-recorded
+  python3 .github/scripts/generate_gap_census.py --check
+  python3 .github/scripts/measure_patent_reach.py
+)
 ```
-python3 .github/scripts/generate_gap_census.py --fetch   # SPDX の原文を取得（ネットワーク要・一度だけ）
-python3 .github/scripts/generate_gap_census.py --check   # census が取得した原文から再現するか
-python3 .github/scripts/measure_patent_reach.py
-```
+
+新しい承認や本文の変更を探すときは別の空のキャッシュで `--fetch` を使う。以下は当時の実測記録で、表を更新した後の `--fetch-recorded` は更新後の表の出典を参照する。
 
 2026-11-04 の実行（SPDX 8791eda・2026-10-28）: 調べた 7 本の内訳は S2 が 3 本（BlueOak / EUPL-1.1・1.2）、S3 が 4 本（CERN-OHL-P・S・W / UPL）、7 本すべてに条件、UPL 以外の 6 本に終了の定め、両立する本は 0 本。
 
