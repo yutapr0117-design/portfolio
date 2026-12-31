@@ -461,7 +461,7 @@ Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current
 Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md)
 **Q20**, in Japanese; that entry holds the full set):
 
-- the Committee says that OSI does not review a dedication in this form, because no rewording would then help;
+- the Committee says it will not review a dedication in this form. Record which feature it rules out and where it says so. A request to change the title alone leaves open review of the dedication and independent [§4.4 grant](ACD-1.4.txt#L242-L246) together. An individual objection to the title does not establish the Committee's position on that structure.
 - it is shown, and cannot be answered, that §4 does not work as a grant in its own right, because where a
   surrender has no effect, copying, changing and distributing the Work in general would then rest on no express
   general licence of copyright (what would be left is set out below);
