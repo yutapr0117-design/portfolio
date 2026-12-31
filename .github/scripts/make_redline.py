@@ -203,22 +203,42 @@ TEXT_MATCH_MIN = 0.5
 MOVED_TABLE = ROOT / "LICENSES" / "ACD-1.4-CHANGELIST.md"  # 「条項の対応表（1.0 → 1.4）」の §15・§16 の表 (d7)
 
 
-def moved_from_10() -> dict[str, tuple[str, str]]:
-    """1.0 の条で、中身が 1.4 の別の条の一部へ移ったもの {1.0 の番号: (1.4 の番号, "the last sentence" か "")}。
+def parse_moved_from_10(text: str) -> dict[str, tuple[str, str]]:
+    r"""凍結した1.0から1.4への移動先。欠落・二重定義を削除と報告しない。
 
-    2026-11-24 (5e の案): redline は 1.0 §15.5 と §16.5 を「not in ACD-1.4」とだけ出し、list の審査者には不行使の規則と翻訳の
-    扱いが消えたように読めた。語の近さでは 1.0 §15.5 → 1.4 §2.2 (0.36) と誤った組 1.0 §15.6 → 1.4 §11.1 (0.36) を分けられない
-    ので、d7 が 1.0 と 1.4 の凍結した本文から作った対応表の「§X の末文」「§X の中」の行を読む。表が読めなければ空 (行き先を出さない)。
+    >>> head = "## 条項の対応表（1.0 → 1.4）\n"
+    >>> rows = "| §15.5 | a | §2.2 の末文 |\n| §16.5 | b | §16.4 の中 |\n"
+    >>> parse_moved_from_10(head + rows)
+    {'15.5': ('2.2', 'the last sentence of '), '16.5': ('16.4', '')}
+    >>> for bad in (rows, head, head + rows.splitlines()[0], head + rows * 2,
+    ...             head + rows.replace("§2.2", "§2.3"), head + rows.replace("末文", "中"),
+    ...             head + rows.replace("| §16.5", "## 別の節\n| §16.5")):
+    ...     try:
+    ...         parse_moved_from_10(bad)
+    ...     except ValueError:
+    ...         continue
+    ...     raise AssertionError("incomplete or conflicting move accepted")
     """
-    if not MOVED_TABLE.exists():
-        return {}
-    sec = MOVED_TABLE.read_text(encoding="utf-8").split("## 条項の対応表（1.0 → 1.4）", 1)
+    pieces = re.split(r"(?m)^## 条項の対応表（1.0 → 1.4）.*$", text)
+    if len(pieces) != 2:
+        raise ValueError("expected one 1.0 to 1.4 correspondence section")
+    section = re.split(r"(?m)^## ", pieces[1], maxsplit=1)[0]
     out: dict[str, tuple[str, str]] = {}
-    for row in (sec[1] if len(sec) > 1 else "").splitlines():
+    for row in section.splitlines():
         m = re.match(r"^\| §(\d+\.\d+) \|[^|]*\| §(\d+\.\d+) ?の(末文|中) \|", row)
         if m:
-            out[m.group(1)] = (m.group(2), "the last sentence of " if m.group(3) == "末文" else "")
+            if m[1] in out:
+                raise ValueError(f"duplicate move for ACD-1.0 {m[1]}")
+            out[m[1]] = (m[2], "the last sentence of " if m[3] == "末文" else "")
+    # These two relocations are specific to this frozen pair. A new mapping
+    # needs review against both texts and the checked-in redline.
+    if out != {"15.5": ("2.2", "the last sentence of "), "16.5": ("16.4", "")}:
+        raise ValueError("check the frozen moves of ACD-1.0 15.5 and 16.5")
     return out
+
+
+def moved_from_10() -> dict[str, tuple[str, str]]:
+    return parse_moved_from_10(MOVED_TABLE.read_text(encoding="utf-8"))
 
 
 def match_leftovers(A: dict[str, str], B: dict[str, str], to_new: dict[str, str | None]) -> dict[str, tuple[str, float]]:
@@ -597,6 +617,14 @@ def main(argv: list[str]) -> int:
         print(problem, file=sys.stderr)
         return 2
     m10 = map_from_10() if va == "1.0" and vb != "1.0" else {}
+    if m10 and vb == "1.4":
+        try:
+            moved = moved_from_10()
+        except (OSError, ValueError) as error:
+            print(f"ERROR: {MOVED_TABLE.name}: {error}", file=sys.stderr)
+            return 2
+    else:
+        moved = {}
     to_new = {k: (m10.get(k, k) if re.fullmatch(r"\d+\.\d+", k) else k) for k in A}
     try:
         by_text = match_leftovers(A, B, to_new) if m10 else {}
@@ -643,7 +671,6 @@ def main(argv: list[str]) -> int:
             print(f"{tag}: changed")
             print(fill(wdiff(A[old], B[key], context)))
             print()
-    moved = moved_from_10() if m10 and vb == "1.4" else {}
     for key in A:
         if to_new.get(key) not in B:
             counts["removed"] += 1
