@@ -1,0 +1,24 @@
+{
+  "focus": "OSD 8 · product independence",
+  "question": "A customer extracts a dedicated codec from an appliance and distributes it for a different board. Must recipients still obtain it through the appliance vendor?",
+  "fields": {
+    "/permissions/distribution": {
+      "1.4": [
+        "4.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.2": "including each separable part",
+    "2.2": "publish, distribute",
+    "2.4": "whoever supplied Covered Material",
+    "2.3": "designed, documented, or reasonably expected to be used"
+  },
+  "reading": "Identify the separable part and the direct grant regardless of supplier. For the new board, separately test the combination language in §2.3(a). Distribution permission alone cannot establish patent scope.",
+  "reject": "An independent mirror loses the permission to distribute unless it also ships the original appliance."
+}
