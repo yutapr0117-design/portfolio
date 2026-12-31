@@ -338,9 +338,9 @@
       "field": "statusAtFixing.osiApproved",
       "observedValue": false,
       "asOf": "2026-11-23",
-      "scenario": "A catalogue imports the descriptor months after the freeze.",
-      "supportedReading": "Report the approval flag with its recorded date. For a present-tense claim consult the current approval record.",
-      "unsupportedInference": "A false flag is evidence of an OSI rejection decision."
+      "scenario": "A dashboard maps every false approval flag to “rejected” or “pending” when it imports the descriptor months after fixing.",
+      "supportedReading": "Retain the observation date. At fixing, the ACD-1.4 file header separately reported no submission to license-review. Use a dated procedural record for later events and keep the submission stage separate from approval.",
+      "unsupportedInference": "The Boolean alone identifies a pending application, an adverse vote or the present review stage."
     },
     {
       "version": "ACD-1.4",
