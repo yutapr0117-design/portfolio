@@ -322,6 +322,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > (Section 10.2) — but neither does it restrict it. Like the approved permissive licences, the
 > text lets a recipient pass the Work on in any form (Section 4.2:
 > *"in source form, in object form, or in any other form"*); it conditions nothing on source.
+> For a patched executable, check where a programmer can obtain the preferred
+> form for editing **that version**, including the patch. A public link to
+> the unpatched release alone leaves the change unavailable. If source is
+> separate, check how the route is publicised and what obtaining it costs.
 > ACD permission alone does not supply the source.
 > Section 4.2 names object form. McCoy Smith, who chairs the License Committee, has read a licence that names
 > object form in its own terms as conflicting with OSD 2 (`license-review`, 2026-12-17) — one member's
