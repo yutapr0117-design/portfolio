@@ -225,6 +225,7 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 > |---|---|---|
 > | Copyright or a database right, for what You do after the notice | The licence in §4.1, beside the surrender in §3.1 | No. A licence gives permission in advance. It releases no old claim |
 > | A patent that §8 reaches, for what You do after the notice | The licences in §§8.1 and 8.4 | No, for the same reason |
+> | Moral rights, for what You do after the notice | The consent in §12.2, beside the waiver in §12.1 and the promise in §12.2 | No. The consent is given in advance. Whether a country lets an author give it is a different question |
 > | Copyright, for copies You made **before** the notice, which the Dedicator had not noticed | The promise in §5.1, first sentence (*"any use of the Work"*) | **This is where the objection is strongest.** The claim existed, and its owner did not know of it. That sentence does not say "unknown"; the second sentence of §5.1 does, and §3.2 also gives up *"any right to compensation"* for *"any use of the Work"*. Both help You, and neither removes the objection |
 > | A patent or moral-rights claim over something You did **before** the notice | The promises in §§8.6 and 12.2, and the waiver in §12.1 | The same doubt |
 > | Some other claim about Your use, such as breach of older terms or misuse of a secret | The promise in §5.1, second sentence | **Yes, if the claim already existed.** For a claim that can only arise from later use, section 1542 is probably not the obstacle, because it looks at the time of the release. You still have only a promise there, not a licence, and other rules can limit promises about future wrongs |
@@ -241,7 +242,7 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 >
 > **If the promise fails for such a claim,** the permissions for later use stand (§§2.4, 15.2). For that old claim You are where an approved licence that says nothing about it leaves You. So we do not see an effect on the ten points of the OSD. The fault is that ACD-1.4 promises more here than it can be sure to deliver.
 >
-> **What a Dedicator can do now.** Nothing in the text needs filling in. A Dedicator who wants to reduce the doubt can write beside the notice that they know of section 1542 and give up its protection for this Work. Naming the section helped in the 1992 case; it does not decide the matter. It adds nothing to what You must do.
+> **What a Dedicator can do now.** Nothing in the text needs filling in. A Dedicator who wants to reduce the doubt can write beside the notice that they know of section 1542 and give up its protection for this Work. Naming the section helped in the 1992 case; it does not decide the matter. Such a sentence adds nothing to what You must do.
 
 **なぜこう答えるか**: 1.6 の法の隙の台帳（`ACD-1.6-LEGAL-HOLES.md`）は、1542 条を「写しが取れない」として行に数えず、採掘へ渡したままにしていた。`QUESTION-INDEX.md` にも答えが無かった。米国の法律家は、知らなかった請求の放棄を見ると、まずこの条を思い出す。語の効き目を言い張らず、語に頼る所と頼らない所を先に分けた。
 
