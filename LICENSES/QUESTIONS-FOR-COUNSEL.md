@@ -811,8 +811,8 @@ THE USE OF THE WORK"*. §5.1 and
 §8.6 are promises by the Dedicator not to assert claims against You, and §12.2 a promise not to exercise Moral Rights against You with a consent; §5.3 lets You
 and later recipients rely on those in §2.5, §5.1, §5.2 and §8.6 as intended beneficiaries (to the extent a jurisdiction gives effect to such reliance), and §12.2 names *"any person who receives the Work from You"* in its own words. *(2026-11-29: matched to the ACD-1.4 text.)*
 
-**Our reading.** The covenants work chiefly as a defence: a recipient sued in breach of one points
-to it, and the claim fails. Damages for the breach are secondary: §14.2 says that Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in §2.5, §5, §8.6 or §12.2, and, subject to §14.1 (which leaves untouched liability for wilful misconduct, gross negligence, death or personal injury where it cannot be excluded), limits any other liability a jurisdiction does not allow to be excluded *"to the greatest extent that law permits"*. *(2026-11-29: matched to the ACD-1.4 text.)*
+**Our reading.** A recipient may raise the covenant in defence. Would the forum let this recipient rely on it (§5.3 where applicable), and would that defeat the particular claim?
+Consider damages separately. Section 14.2 leaves liability for asserting a claim or exercising a right in breach of the covenants it lists outside Section 14. It creates no remedy of its own. For other liability examine §14.1 before applying §14.2's residual limit.
 
 **Why we doubt it.** Read literally, "ARISING OUT OF THIS DEDICATION" includes a breach of the
 Dedication's own promises, so a recipient put to the cost of defending a suit the Dedicator
