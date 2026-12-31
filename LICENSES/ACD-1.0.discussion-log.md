@@ -93,13 +93,13 @@ OSI の通常の順序は **`license-discuss`（議論）→ `license-review`（
 2. **こちらが認めた点**（誠実さの証拠になり、かつ相手の労力に報いる）
 3. **テキストに影響した点**（あるなら。無ければ「変更には至らなかった」と書く）
 
-英文の型:
+選んだ各点について、内部で次の対応を残す。リストへ送る語はオーナーが書く（`REVISION-PROTOCOL.md` ゲート 0）。
 
-> **What came out of the license-discuss thread.** I raised this on license-discuss on
-> <date>. The strongest objection was <X>; my answer is in <section>. I accepted <Y> and
-> have recorded it as a change for a successor version — the text under review here is
-> unchanged, because I did not want the document being read to drift while it was being
-> read. Nothing raised there has been left unanswered; the full log is at <URL>.
+| 指摘の根拠 | 対応の根拠 | 未解決の扱い |
+|---|---|---|
+| 公開された元の通と対象版・条 | 返信の公開先、変更案の差分、または変更しなかった理由 | 未回答、返信の到達未確認、回答後も意見が割れる場合を分ける |
+
+変更案と採用した変更を区別する。要約に選ばなかった指摘も §2 と照合し、残る問いを別に示す。
 
 **「答えていない指摘がある」場合は、それも書く。** 隠すと、指摘した本人が review 側にいた場合に必ず露見する。
 
@@ -170,7 +170,7 @@ and going back to `license-discuss` is open to the steward, and no frozen text h
 ## 4. 現在の状態
 
 - **license-discuss**: 投稿済み・反応待ち（`LICENSES/FROZEN.md` の VENUE-DATA が単一ソース）
-- **license-review**: 未投稿。文面は `ACD-1.0.submission.md` §B にあるが、**§3 の要約を織り込んでから**送るのが望ましい
+- **license-review**: 未投稿。`ACD-1.0.submission.md` §B は事実を確認する資料。§3 の記録を参照し、オーナーが自分の言葉で書く。
 - **SPDX**: 未提出（実使用が薄いため意図的に見送り）
 - **本文**: 凍結中。ACD-1.0 が指すテキストは動かさない
 
