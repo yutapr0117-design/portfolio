@@ -307,6 +307,7 @@ ACD の各行為が具体的な共有関係でどこまで効くかは、これ�
 > **English.** A normal case is a written consent or a separate application by every person who holds the relevant rights; the notice then covers each person's own rights, subject to applicable law. The counterexample is a single notice applied to marital or jointly owned material without the other holder's consent. The notice cannot enlarge the applying person's authority. It also does not, by itself, establish that every permission already granted by an authorized holder is automatically cancelled. Ownership, authority, recipient knowledge or reliance, and the available remedy remain jurisdiction-specific questions.
 
 **Primary-source map.** California Family Code §1100(b) and *In re Marriage of Worth* (195 Cal.App.3d 768) are recorded with the California source; Japan Copyright Act arts. 64–65, France Intellectual Property Code art. L121-9 and Civil Code art. 1422, and Texas Family Code sections 3.102 to 3.104 are recorded in [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md). The register distinguishes what each source says from what cannot be inferred about ACD. No legal opinion or OSI determination is implied.
+
 **作者が結婚していて、配偶者は同意していないとき**（2026-12-30 追加）。夫婦の財産を共有とする法が在る所で、無償の献呈は「贈与」として取り消されうるのか。英語で答える。
 
 > **English (ACD-1.4): the author is married, and the spouse never agreed. Can the spouse undo the Dedication?**
