@@ -273,9 +273,9 @@
       "observedValue": true,
       "descriptorClause": "4.2",
       "relatedClause": "13.3",
-      "scenario": "A mirror can redistribute a release but expects the author to keep the original server online.",
-      "supportedReading": "Section 4.2 permits the mirror to distribute the Work.",
-      "unsupportedInference": "The distribution permission obliges the Dedicator to keep supplying a copy indefinitely."
+      "scenario": "The original download server closes. A library transfers its archived copy to a device that it lends, takes back and lends again.",
+      "supportedReading": "Section 4.2 expressly includes lending and permits distribution in any medium. Track the library’s retained copy independently of the supplier’s availability under section 13.3. The permission requires no working upstream URL at checkout.",
+      "unsupportedInference": "Once downloads stop the archive can keep a copy but cannot circulate it on loan, or circulation requires continued hosting by the Dedicator."
     },
     {
       "version": "ACD-1.4",
