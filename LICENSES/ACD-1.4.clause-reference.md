@@ -115,10 +115,7 @@ Piana was not writing about ACD. Put to ACD-1.4, **the remark lands on two of th
 | *Contribution* (§1.9) | Short of the everyday word: discussion, and anything marked as not a Contribution, is out | It protects the person who sends it |
 | *Reservation* (§1.10) | A little beyond: any signal by which a rightsholder *"purports to"* opt out, whether or not it works in law | It helps You: the Dedicator makes none (§6.2) |
 
-**Why the wide names do less harm here than in a licence with conditions.** Where a licence sets conditions, a
-definition wider than its name can widen what a recipient has to do. ACD-1.4 puts no condition on You in respect of the Work, other than in Your capacity as a Dedicator (§10.1), so
-a definition that is wider than its name widens a permission or a promise, not a duty. The two costs in the table fall elsewhere: on a
-contributor, and on the clarity of the text.
+**Who bears the cost of a broad definition?** A recipient reading an annotated dataset need not classify each item for compliance with §10.1. If that same recipient dedicates the collection and incorporates a discussion-only submission, a wider boundary for the Work can change which inclusions the Dedicator must identify (§§1.3, 1.9, 2.6). The duty turns on the role and the inclusion.
 
 **What this does not settle.** Whether a name misleads is for the reader to say, and we wrote the names. No lawyer has
 checked this table. The text is frozen, so ACD-1.4 keeps all ten. The name of the instrument itself was
