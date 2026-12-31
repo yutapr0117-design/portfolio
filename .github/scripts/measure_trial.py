@@ -260,6 +260,22 @@ def selftest_errors() -> list[str]:
 SELFTEST_CASES = 9
 
 
+def aliases_input(out: Path, *inputs: Path) -> bool:
+    """綴りが異なっても同じ入力を試作結果で置き換えない。
+
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     base = Path(folder)
+    ...     draft, edits, other = [base / x for x in ("draft", "edits", "other")]
+    ...     for p in (draft, edits, other):
+    ...         p.touch()
+    ...     link = base / "copy"
+    ...     link.hardlink_to(draft)
+    ...     print([aliases_input(p, draft, edits) for p in (draft, edits, link, other, base / "new")])
+    [True, True, True, False, False]
+    """
+    return out.exists() and any(out.samefile(p) for p in inputs)
+
+
 def main(argv: list[str]) -> int:
     if any(a in ("-h", "--help") for a in argv):
         print(__doc__)
@@ -282,6 +298,9 @@ def main(argv: list[str]) -> int:
     for p in probs:
         print(f"STOP: {p}")
     if probs:
+        return 2
+    if opt("--out") and aliases_input(Path(opt("--out")), draft, Path(opt("--edits"))):
+        print("STOP: --out が草案または置換の入力と同じ file です", file=sys.stderr)
         return 2
     tmp = Path(tempfile.mkdtemp(prefix="measure-trial-"))
     before = tmp / "before-draft.txt"   # 名は大文字小文字で区別しない file system でも衝突しない形 (B.txt / b.txt の上書きを避ける)
