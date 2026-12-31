@@ -49,7 +49,7 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 |---|---|---|
 | No condition on the licensee: 0BSD, MIT-0, the Unlicense | 3 | item 1: none of them uses the word *patent* |
 | A patent grant that names something beyond the work: CERN-OHL-P, S and W-2.0 (*Products*), UPL-1.0 (*Larger Works*) | 4 | item 2: each carries a condition. Item 3: all but UPL-1.0 also say when the permission ends. (Item 1: none of them names models, and UPL-1.0 reaches only what `lrgrwrks.txt` lists) |
-| A patent grant tied to the work, but not limited to the claims that the licensor's own contribution infringes: BlueOak-1.0.0, EUPL-1.1 and 1.2 | 3 | items 2 and 3: each carries a condition, and each says when the permission ends. (Item 1: how near each comes is set out below the table) |
+| A patent grant tied to the work, but not limited to the claims that the licensor's own contribution infringes: BlueOak-1.0.0, EUPL-1.1 and 1.2 | 3 | Item 2 excludes all three because each imposes a condition. For item 3, [Blue Oak](https://opensource.org/license/BlueOak-1.0.0) bars contributor revocation under *Reliability* even though a notice failure can lead to termination under *Excuse*. Compare ACD §§8.2 and 10.4 separately. See below for item 1. |
 | The other texts SPDX marks | 131 | items 1 and 2: each carries a condition, and any express patent grant stays with the work, the contribution or, in some, works derived from it (below) |
 | Only on OSI's page | 8 | item 2: each carries a condition |
 
