@@ -46,7 +46,10 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
     head, sep, body = text.partition("\n" + RULE + "\n")
     for i, e in enumerate(edits, 1):
         flags = re.I if e.get("nocase") else 0
-        want = int(e.get("count", 1))
+        want = e.get("count", 1)
+        if type(want) is not int or want < 0:
+            problems.append(f"#{i}: count は 0 以上の整数で指定する: {want!r}")
+            continue
         pat = re.compile(_pat(e["old"]), flags)
         if e.get("clause"):
             m = re.search(rf"(?ms)^  {re.escape(e['clause'])}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
