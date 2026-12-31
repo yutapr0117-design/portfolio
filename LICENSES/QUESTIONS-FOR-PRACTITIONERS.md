@@ -57,6 +57,8 @@ and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3
 is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
 
+**Federated training.** Keep the local training step fixed. In run A the coordinator receives only a combined update. In run B it also receives an example from the Work for debugging. Which process reads that example, and which only acts on an update? Report the data crossing the boundary, including any diagnostic channel. Treat whether the update itself contains part of the Work as a separate question. A diagram or synthetic record is enough.
+
 ## 2. Which pipeline artefacts fall within ACD-1.4’s list ending in “other data”? (§1.7, §6.4, §8.4)
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
