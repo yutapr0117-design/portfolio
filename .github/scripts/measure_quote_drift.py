@@ -177,11 +177,15 @@ def fragments(text: str):
     [(1, 'This permission is irrevocable and has no conditions'), (3, 'This permission is irrevocable and has no conditions')]
     >>> list(fragments('"short" then "' + q + '"'))
     [(1, 'This permission is irrevocable and has no conditions')]
+    >>> list(fragments('「' + q + '」 と 『' + q + '』'))
+    [(1, 'This permission is irrevocable and has no conditions')]
+    >>> list(fragments('「' + q + '」\n\n『' + q + '』'))
+    [(1, 'This permission is irrevocable and has no conditions'), (3, 'This permission is irrevocable and has no conditions')]
     """
     seen = set()
     for para in re.finditer(r"(?:[^\n]+\n?)+", text):
         # 1 文字ずつ置換して行と位置を保つ。norm() の空白圧縮を走査前には使わない。
-        quoted = para.group(0).translate(str.maketrans({'“': '"', '”': '"'}))
+        quoted = para.group(0).translate(str.maketrans(dict.fromkeys('“”「」『』', '"')))
         marks = [m.start() for m in re.finditer('"', quoted)]
         for a, b in zip(marks, marks[1:]):
             n = text.count("\n", 0, para.start() + a) + 1
