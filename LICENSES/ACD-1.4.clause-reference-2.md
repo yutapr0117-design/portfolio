@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 reachable-via: ACD-1.4.clause-reference.md
 canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
 ---
@@ -208,10 +208,23 @@ wrote two days later that [*"there seems to be a large risk for this broad paten
 The submitter answered on 18 April that the same is true of an employee's unauthorised contribution under any licence, and that
 [*"there may really be no license at all in that case"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L319).
 Ingo replied: [*"Yes, but what is different is the surprise element."*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L322)
-UPL-1.0 was approved after a revision that, Ingo wrote, had
-[*"the effect of greatly limiting the scope of the patent grant"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L652-L653).
-Ingo's case turned on a separate file that a contributor would not open, and ACD has none. What carries over is narrower:
-a person may not expect one line to license patents, or §8.4 to reach models.
+
+**Would narrowing the grant prevent surprise?** In April Ingo [described a proposal](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L327-L341)
+under which each contributor would have to add an entry to extend the grant to a larger work. He also saw possible drawbacks.
+The [approved UPL](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L29)
+uses a list of Larger Works but does not expressly require each contributor to append an entry.
+In August the submitter [explained how the list could still include future versions](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L637-L652).
+Ingo credited the change, **especially the example wording of the list**, with
+[*"the effect of greatly limiting the scope of the patent grant"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L654-L659).
+That comparison with the previous draft tells us little about whether a contributor will notice the grant.
+
+**Try the same release with two notices.** Suppose a patent holder deliberately applies ACD-1.4 to the same training code
+in each case. The [model notice](ACD-1.4.txt#L635-L646) mentions both machine learning and a patent licence.
+The [short identifier alone](ACD-1.4.txt#L648-L657) gives neither warning, yet the same terms apply in full.
+Neither form asks the holder to list future models. If selling a resulting model would infringe the holder's claim,
+[§8.4](ACD-1.4.txt#L411-L425) can cover that sale where the code teaches the infringing feature. Training on the code
+alone does not suffice if the feature came entirely from elsewhere and the code neither teaches nor embodies it.
+The risk here is overlooking the reach of a grant even when the decision to apply ACD was deliberate.
 
 | What happened | What ACD-1.4 does |
 |---|---|
