@@ -1,0 +1,39 @@
+Source: https://www.ecfr.gov/current/title-2/subtitle-A/chapter-II/part-200/subpart-D/subject-group-ECFR8feb98c2e3e5ad2/section-200.315
+        https://www.ecfr.gov/current/title-48/chapter-1/subchapter-H/part-52/subpart-52.2/section-52.227-14
+        https://www.ecfr.gov/current/title-48/chapter-18/subchapter-H/part-1852/subpart-1852.2/section-1852.227-14
+        https://www.nedo.go.jp/content/100956422.pdf
+        https://www.meti.go.jp/policy/economy/gijutsu_kakushin/innovation_policy/Bayh_Dole_QA.pdf
+Law: Funders' terms on software made with public money: United States federal grants and contracts, NASA, Japan (NEDO, METI)
+Articles: 2 CFR 200.315, FAR 52.227-14, NFS 1852.227-14, 第31条の5, 第23条, 問17 (6 sections below; 12 lines of verbatim passages, 5 note lines)
+Retrieved: 2026-12-31 00:26:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 8247a9aad5688f4a88a6f2f0c1cf334cf20af236ed85de99880667463fa9cdac (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 3.1, 4.1, 4.4, 13.2, 16.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== 2 CFR 200.315 (Intangible property — federal grants) =====
+(a) "must not encumber the property without the approval of the Federal agency or pass-through entity"
+(a) "When no longer needed for the originally authorized purpose, disposition of the intangible property must occur"
+(b) "may copyright any work that is subject to copyright"
+(b) "a royalty-free, nonexclusive, and irrevocable right to reproduce, publish, or otherwise use the work"
+（注）eCFR の頁・2026-10-22 の時点の版（道具が持っていた 2026-10-26 13:59 UTC の写し）。残りは 200.313(e) の処分の規則へ送る。その規則は読んでいない。
+===== FAR 52.227-14 (Rights in Data-General — federal contracts) =====
+(c)(1) "prior, express written permission of the Contracting Officer is required"
+（注）eCFR の頁・2026-10-14 の時点の版（2026-10-16 18:40 UTC の写し）。道具によれば、許しが要るのは契約で初めて作ったデータに著作権を主張することで、学術の論文は除かれる。(d) は、公開と配布を例外つきで許す。
+===== NFS 1852.227-14 (NASA contracts, adding paragraph (d)(4)) =====
+(d)(4)(i) "The Contractor agrees not to assert claim to copyright, publish or release to others any computer software"
+(d)(4)(i) "first produced in the performance of this contract unless the Contracting Officer"
+(d)(4)(i) "authorizes through a contract modification."
+（注）eCFR の頁・2026-10-01 の時点の版（2026-10-04 16:53 UTC の写し）。
+===== NEDO 業務委託契約標準契約書 (大学・国立研究開発法人等用) 第31条の5 (知的財産権放棄の届出) =====
+「乙は、委託業務の成果に係る知的財産権を放棄する場合は、当該知的財産権の放棄を行う前に、甲が別に定める知的財産権放棄届出書を甲に提出するものとする。」
+===== NEDO 業務委託契約標準契約書 (大学・国立研究開発法人等用) 第23条 (定義) =====
+第三号「「産業財産権等」とは、産業財産権を受ける権利、産業財産権及び著作権をいう。」
+第四号「「知的財産権」とは、産業財産権等及び第２９条第２項に規定するノウハウをいう。」
+（注）NEDO のサイトに在る PDF（100956422.pdf）。いまも使う最新の版かは確かめていない。
+===== METI 日本版バイ・ドール制度の事前承認制に関する Q&A 問17 =====
+「他の者に対し特許権等の移転または専用実施権の設定等を行う場合には委託者である経済産業省の事前承認を受けることを、当該第三者に約させる必要がある。」
+（注）令和 6 年 7 月の Q&A。道具によれば「放棄」「オープンソース」の語はこの Q&A に無い。
