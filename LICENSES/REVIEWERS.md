@@ -311,6 +311,8 @@ enough is yours to judge.
 | *"fill a gap that currently existing licenses do not fill"* | Compare the scope of the model and output patent grant (§§8.4–8.5), recipient conditions (§10.1), and the absence of patent termination by the Dedicator under the Dedication (§8.2) together against the same approved licence. Express database extraction and re-utilisation (§7.2) is a difference in what is stated, not one of the three. The comparison corpus and nearest alternatives are identified above |
 | *"complete license"* | One file, no outside terms incorporated, no overlay (§1.10 names Article 4(3) of Directive (EU) 2019/790 only to define a term) *(2026-11-27: matched to the ACD-1.4 text.)* |
 
+**When ambiguity changes who grants rights.** Try [§1.9](ACD-1.4.txt#L121-L128). An author sends an original patch directly to the Dedicator for inclusion, with no opt-out. Only an independent mirror offers the Work publicly with the notice. Does the recipient of the patch itself have to make the offer? Read “in either case” first against that recipient and then against publication anywhere. If only the second reading brings this patch under §2.6, both the author's covenants and a downstream user's basis for copying the patch turn on the answer. Repeat with the Dedicator itself offering the Work with the notice. This isolates the disputed fact.
+
 **On *"every possible variation"*:** the Board rejected a submission on this standard on 2026-02-20, over a
 space in the text for the user's own words. ACD-1.4 has no such space, but it does not say in words what
 happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
