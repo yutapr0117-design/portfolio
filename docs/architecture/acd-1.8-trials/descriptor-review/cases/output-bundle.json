@@ -1,0 +1,24 @@
+{
+  "focus": "Result · downstream restrictions",
+  "question": "D ships a separately authored model containing a recoverable copy of a dedicated parser. Does extracting the parser give the recipient the whole model?",
+  "fields": {
+    "/permissions/modelAndOutputUnencumbered": {
+      "1.4": [
+        "6.4",
+        true
+      ],
+      "1.6": [
+        "4.1",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.8": "a copy contained in a Result, is not itself a Result",
+    "4.1": "in respect of Covered Material",
+    "5.5": "material, other than the Work, that the Dedicator makes or makes available",
+    "5.6": "of any part of the Work in that material remains the Work"
+  },
+  "reading": "Identify the embedded copy as Work. Test the protection for extracting that copy separately from D’s rights in the surrounding model. The ordinary recipient rule concerns conditions imposed by this instrument.",
+  "reject": "The embedded parser makes the entire model free of independent rights and restrictions."
+}
