@@ -397,9 +397,15 @@ asserted is narrower**: no approved licence *names* models, parameters or output
 as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 permits it
 *"provided that You ensure that the recipient of the Product has access to any Notices
 applicable to the Product"* — a notice obligation that would travel with a model — whereas
-ACD-1.0 imposes none (4.3, 10.1). Second, §6.2 terminates all rights on patent litigation
-alleging that the Covered Source *or a Product* infringes; ACD-1.0 has no retaliation
-provision (8.2). **Third, and against us**: CERN-OHL was drafted for hardware, where "things
+ACD-1.0 imposes none (4.3, 10.1). Second, [CERN-OHL-P-2.0 §6.2](https://opensource.org/license/CERN-OHL-P-2.0)
+covers specified infringement litigation and a separate case. Suppose the licensee
+seeks a declaration that a patent licensed to it there is invalid or unenforceable,
+without alleging infringement. That request alone engages the second route to loss
+of all rights granted to that licensee under that licence when the process starts.
+A challenge to a wholly unrelated patent does not meet that description.
+ACD-1.0 §8.2 has no retaliation provision. In the proposed ACD-1.4, §§8.2 and
+10.4 likewise contain no corresponding termination mechanism.
+**Third, and against us**: CERN-OHL was drafted for hardware, where "things
 made from the source" is the central case, so its authors had already solved in general terms
 the structural problem Section 8.4 solves for one artefact, so the idea of a grant that
 follows what is made is not ours. **Fourth (added 2026-11-03; narrowed 2026-11-04, after the clause was set against all 141 approved texts)**: CERN-OHL-P-2.0 §6.1 grants the licence
