@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -52,6 +52,17 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > improve it, and share nothing back. That is a real cost, and the text accepts it openly:
 > under Section 4.5, You may distribute the Work, and any adaptation of it, under terms *"that
 > are incompatible with this Dedication"*.
+>
+> **Who gets the changes?** A distributor patches one MPL-covered source file,
+> adds an independent file containing no covered code and ships an executable.
+> Under [MPL 2.0 §§3.1–3.3](https://opensource.org/license/MPL-2.0), the distributor
+> may use different executable terms while preserving the source rights. Recipients
+> must be told how to obtain the covered source, including the patch. The independent
+> file can retain separate terms in a Larger Work. No upstream patch submission
+> follows from that example. Under [ACD-1.4 §10.2](ACD-1.4.txt#L475-L478),
+> the recipient may have permission to modify the original yet lack the distributor's
+> editable changes. For a project that needs those changes to travel, MPL offers
+> something the absence of recipient duties gives up.
 
 **2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
 
