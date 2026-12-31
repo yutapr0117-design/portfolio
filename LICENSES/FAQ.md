@@ -140,6 +140,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > corresponding patent licence, reaching a claim only where the infringing feature results, in whole
 > or in part, from the content of the Work.
 
+> **May a customer redistribute a generated report?** First ask whether the training material’s Dedicator can assert a Covered Right against the model operator over that output ([§6.4](ACD-1.4.txt#L357-L365)). Then ask who, if anyone, holds rights in the customer’s report and on what terms the customer received it. Section 6.4 leaves subsistence open and does not dedicate the report on the operator’s behalf. If the report also quotes a separately licensed source, check that source independently ([§2.7](ACD-1.4.txt#L184-L188)).
+
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲（適用者の Covered Rights について、法が許す限り）を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
 
 > **Does this mean that training needs permission?** No. ACD takes no position on that. In some
