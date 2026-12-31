@@ -1,0 +1,23 @@
+{
+  "focus": "Patent retaliation · litigation",
+  "question": "A licensee sues an unrelated supplier over an unrelated patent. Later the Dedicator alleges that an added module infringes a different claim. Did the lawsuit change the grant?",
+  "fields": {
+    "/reservationsAndLimits/patentRetaliation": {
+      "1.4": [
+        "8.2",
+        false
+      ],
+      "1.6": [
+        "4.1",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "4.1": "including litigation by You against anyone",
+    "2.4": "They are irrevocable for the full term",
+    "2.3": "where the infringement is caused by subject matter in the Work"
+  },
+  "reading": "Use §4.1 for the effect of litigation and §2.4 for duration. Assess the module under §2.3 on its own facts. A claim outside the original grant need not depend on a termination event.",
+  "reject": "No patent retaliation means every later infringement allegation is barred regardless of subject matter."
+}
