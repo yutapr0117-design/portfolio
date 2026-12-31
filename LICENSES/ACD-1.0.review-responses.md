@@ -364,10 +364,11 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > for any purpose, and Section 4.3 excludes any condition on field of use or
 > endeavour; Section 6.1 states expressly that computational use is
 > permitted for any purpose. There is no non-commercial, non-military,
-> ethical-use or AI-related carve-out. **The AI provisions of Section 6 are
-> permissions, not restrictions** — this is the point I most expect to be
-> misread, given that most licences mentioning AI in the last three years have
-> been restrictive ones. In ACD-1.4 Section 6.1, permission extends to the Dedicator’s Covered Rights and the patent claims reached by §8. These limits identify whose rights and which claims are granted; they impose no field-of-use condition.
+> ethical-use or AI-related carve-out. A publisher can analyse the Work
+> by hand to build a commercial index under §§4.1–4.2. Automating the
+> indexing also brings it within §§1.7 and 6.1. The special permission
+> leaves manual use available. Section 6.1 reaches only the Dedicator’s
+> Covered Rights and the patent claims within §8.
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
 > without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
