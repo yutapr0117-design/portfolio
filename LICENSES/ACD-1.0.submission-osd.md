@@ -97,6 +97,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
   terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
+  **Which version number?** A fork changes the parser but keeps its internal program version string. [§4.2](ACD-1.4.txt#L226-L232) permits distributing that modified source and its compiled form. ACD does not require a different program name or version number. The version rule in §16.4 concerns a changed dedication document. A separate limit remains even if the program version changes. ACD grants no trade mark rights in the original publisher’s brand ([§11.1](ACD-1.4.txt#L499-L505)).
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
   conditioned "on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to
   persons, groups, technologies, endeavours, or jurisdictions." §2.3 adds that the grant takes
