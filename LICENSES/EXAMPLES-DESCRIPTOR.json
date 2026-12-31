@@ -86,9 +86,9 @@
       "observedValue": false,
       "descriptorClause": "11.1",
       "relatedClause": "11.2",
-      "scenario": "An engineer accurately names an upstream project in a compatibility report.",
-      "supportedReading": "ACD grants no trademark right.",
-      "unsupportedInference": "The descriptor prohibits truthful reference to the origin of the Work."
+      "scenario": "A catalogue displays the upstream name as text in a provenance column and proposes using the upstream logo as the catalogue’s own application icon.",
+      "supportedReading": "Section 11.2 leaves truthful identification of origin unrestricted by section 11.1. Evaluate use of the logo as the catalogue’s own badge separately. The descriptor supplies no right in it.",
+      "unsupportedInference": "The catalogue must blank the provenance column, or identifying the project in that column also licenses adoption of its logo."
     },
     {
       "version": "ACD-1.4",
