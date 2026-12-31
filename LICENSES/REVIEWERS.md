@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.6.txt (applied since 2026-12-25; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -72,6 +72,24 @@ decide what is worth translating, and gives you the commands to check the claims
   non-use *"not a basis for rejection that the OSI has applied in the past"*.
 - **Anyone can adopt it** for material they hold or may hold rights in (§16.3).
 - **If you read one more thing**, read [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md).
+
+## The issue tracker is not part of the reading
+
+**An open issue here is not a defect we have admitted, and you need not read any of them.** *(added 2026-12-31, issue 24128)*
+The repository had 1,016 open issues and 1,005 open pull requests on 2026-12-30 at 16:34 UTC. Almost all of them concern ACD.
+
+- **By what the texts themselves say, AI systems wrote them.** All but one (an automatic dependency update) were posted from the owner's account, so **the account name does not tell you
+  who wrote an item; the text does, usually in its last lines.** Every one of those 2,020 items names an AI system in its text: 1,908 name OpenAI Codex (ChatGPT), 103 name only
+  Claude, and 9 name Hermes. Do not read one as the owner's own words unless it says so.
+- **Most are proposals or test questions.** They are open because nobody has decided on them yet. Some repeat others, and some will be declined.
+- **What we do admit is in the files on the `main` branch**: known defects in the [errata](ACD-1.0.errata.md) and [its continuation](ACD-1.0.errata-2.md), and the facts
+  against us in [`ACD-1.0.against.md`](ACD-1.0.against.md) and [its continuation](ACD-1.0.against-2.md). If an issue and those files differ, the files are our position.
+- **Two things count against us here.** An open issue may describe a real defect that nobody has assessed yet, so if you find one that matters, quoting it on the list
+  is fair, and "it was only a proposal" is not an answer to its substance. And a reader who objects to AI-written volume will find a great deal of it here. OSI's moderators
+  announced on 2026-09-09 that they reject posts written wholly or mostly by an AI; that is a rule for the lists, where these items were not sent, but the concern behind it applies to them too.
+
+*(Re-measure: `gh api 'repos/yutapr0117-design/portfolio/issues?state=open&per_page=100&page=N'` for each page; the reply marks pull requests with `pull_request`. We searched each
+text for `Codex`, `ChatGPT`, `Claude` and `Hermes`; the eight that name both Codex and Claude are in the first figure.)*
 
 ## The new language, next to the nearest approved text
 
