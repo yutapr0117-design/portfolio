@@ -1,0 +1,12 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "source": "| The addition makes it *\"a narrower notice\"* that *\"assigns\"* the material *\"to other terms\"* (§16.2), so the Dedication was not applied to it |",
+  "prior": "| A narrower notice, placed by the Dedicator no later than the time the Dedication is applied to the material or, for a Contribution, the time it is submitted, puts the material *\"under other terms instead of this Dedication\"* (Section 10.2), for example a different licence named for one file |",
+  "trial": "| A narrower notice placed by or with the authority of the Dedicator concerned by the §10.2 deadline (at submission for a Contribution) either puts the identified material wholly under other terms instead, or identifies the Dedication and states that the material is wholly outside it. A request, preference or expectation alone cannot serve as that exclusion (§§4.4, 10.2) |",
+  "evidence": {
+    "10.2": "puts wholly under other terms instead of this Dedication",
+    "4.4": "constitute no condition"
+  },
+  "risk": "従前の表セルは他の許諾への差替えのみを示す。1.8 の §10.2 では他の許諾を示さずに対象外だと明示する道もあるが、単なる希望や一部の条件追加では足りない。",
+  "test": "ファイルごとの全面的な別許諾、ACDを特定した全面除外、再利用しないでほしいとの希望を並べる。表の「対象外」に入れるのは先の二例だけで、提出時点の制限も残す。"
+}
