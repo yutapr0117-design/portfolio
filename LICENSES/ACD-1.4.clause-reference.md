@@ -264,7 +264,7 @@ of the Dedication (§2.3). The doubt still reaches it, because the two have neve
 | Not to assert a Covered Right (§5.1, first sentence) | The surrender (§3) and the licence (§4), which §2.4 makes independent of §5 |
 | Not to assert the patent claims that §§8.1 and 8.4 reach (§8.6) | The patent licences themselves (§§8.1, 8.4) |
 | Not to exercise Moral Rights (§12.2) | The waiver (§12.1) and the consent (§12.2), as far as each country allows them |
-| Not to call the Dedication revocable for want of consideration or formality (§2.5) | **No other clause answers that argument.** §2.2 says "irrevocably", which states the Dedicator's position and does not override the law |
+| Not to call the Dedication revocable for want of consideration or formality (§2.5) | §2.5 also records the intended reliance and invokes estoppel as far as local law permits. If the promise fails, ask whether the recipient knew of it and incurred expense in reliance. §2.3 requires no knowledge for permission. Whether estoppel helps an unaware recipient is a separate question |
 | Not to bring any other claim that treats a permitted use as wrongful (§5.1, second sentence) | **Nothing else in the text** |
 | Not to impose further obligations by contract, terms of service or registration (§5.2(b)) | The licence stays whole (§§2.2, 2.4). But a recipient who signed one **has only this promise** to answer a claim under it |
 | Not to assert the Dedicator's own rights of privacy, publicity or personality (§5.2(d)) | **Nothing else**: §11.4 grants no permission under those rights |
