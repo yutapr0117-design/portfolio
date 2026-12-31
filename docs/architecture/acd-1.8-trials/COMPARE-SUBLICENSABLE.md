@@ -51,6 +51,12 @@
 
 台帳の LH-67 (b) は「取消しできない再許諾を禁じる請求項」を挙げるが、語の *sublicensable* と *transferable* が原因になる形は挙げていない。LH-67 は 2.5(b) の約束が届くとして閉じており、上の 2 つはその約束の外に残る。
 
+**MIT-0 の再許諾で既に満たせる需要は何か**　[新規基準 7・B10](https://opensource.org/licenses/review-process) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L154–165](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L154-L165) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L370–374](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L370-L374) を使った追加検討（未採用）。
+
+[MIT-0](https://opensource.org/license/mit-0) で受け取ったプログラムを機器に組み込み、販売先に再許諾する。複製物を取得した人への許しは再許諾と販売を明記する。この行為だけなら案 A の独自性は出ない。\n\n次に、同じ販売先が、プログラムを実装した機器を別会社にも製造させるとする。必要なのが特定の特許についての明文なら、1.8 の 2.3 の行為と対象、その上で 2.4 の再許諾を照らす。
+
+MIT-0 に特許の個別規定が見えないことと、当事者間で黙示の許しも一切ないことは分ける。2.3 の範囲外なら A でもその需要に応えたと数えない。
+
 ## 審査者に渡せる英語（素材・オーナーが自分の言葉で書く）
 
 > Everyone holds the licences directly, so nobody needs a sublicence. We keep the words because the text also says that no patent licence arises by implication beyond its words (Section 6.1). If the patent licence were silent, that sentence would invite the reading that a distributor may not sublicense patents. A licence without such a sentence can afford the silence; this one cannot. The cost of keeping them is that a patent claim the Dedicator holds only under a licence that forbids further sublicensing or transfer falls outside the patent licence.
