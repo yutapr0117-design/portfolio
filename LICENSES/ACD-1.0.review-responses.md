@@ -370,7 +370,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > been restrictive ones. In ACD-1.4 Section 6.1, permission extends to the Dedicator’s Covered Rights and the patent claims reached by §8. These limits identify whose rights and which claims are granted; they impose no field-of-use condition.
 >
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
-> without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
+> without any act of acceptance. ACD-1.4 §16.2 concerns identifying the
+> material to which the Dedicator applied the text. It accepts, among other
+> forms, the name and version together. Suppose a mirror strips the tag
+> from a covered file. This may make coverage harder to prove. The mirror
+> need not retain the notice (§10.2), and the recipient exercises the
+> original grant directly (§4.6) without supplying a tag or signing again.
 >
 > **8. Licence must not be specific to a product.** The text speaks only of
 > "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
