@@ -59,7 +59,34 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
         elif u.group(1) != posted_day.strftime("%Y-%B"):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
+    bad.extend(archive_day_problems(frozen_text))
     return bad
+
+
+def archive_day_problems(frozen_text: str) -> list[str]:
+    """公開アーカイブの同じ一通に二つの到達日が付くと、版をまたいでも待期の根拠が割れる。
+
+    >>> base = "https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/"
+    >>> def entry(ver, day, number="000001"):
+    ...     return f"<!-- POSTED-VERSION: ACD-{ver} 2026-12-{day} {base}{number}.html -->"
+    >>> first, later = entry("1.4", 12), entry("1.6", 21)
+    >>> archive_day_problems(first + entry("1.6", 12))  # 一通に二つの版、同日
+    []
+    >>> archive_day_problems(first + entry("1.6", 21, "000002"))
+    []
+    >>> len(archive_day_problems(first + later))
+    1
+    >>> archive_day_problems(first + later) == archive_day_problems(later + first)
+    True
+    """
+    dates: dict[str, set[str]] = {}
+    for _ver, day, url in POSTED.findall(frozen_text):
+        if URL.fullmatch(url):
+            dates.setdefault(url, set()).add(day)
+    return [
+        f"POSTED-VERSION: 同じ通 {url} の到達日が一致しない ({', '.join(sorted(days))})"
+        for url, days in sorted(dates.items()) if len(days) > 1
+    ]
 
 
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
