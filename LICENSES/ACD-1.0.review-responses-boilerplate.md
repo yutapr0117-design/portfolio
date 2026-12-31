@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -665,6 +665,16 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > Section 14.1 leaves liability for wilful misconduct, gross negligence, death or personal injury untouched where the law does not permit it to be excluded. Section 14.2 describes the intended treatment if applicable law prevents an exclusion: subject to §14.1, the limitation goes only as far as the law permits. That is what the text asks for. Whether a court trims the limitation or drops it is for the law that applies. The final sentence of Section 14.2 also preserves liability for asserting a claim or exercising a right in breach of a covenant in §2.5, §5, §8.6 or §12.2. That carve-out removes the §14 limit for the specified conduct; establishing a breach and a remedy remains a separate question. (ACD-1.0 had no carve-out: its §14.2
 > limited those categories too, and its severance clause was §15.4.)
+>
+> **Keep the software fixed and change the source of loss.** A crash that
+> destroys data does not by itself establish the conduct singled out in
+> [ACD-1.4 §14.2](ACD-1.4.txt#L594-L599). If instead the Dedicator asserts
+> a covered patent in breach of [§8.6](ACD-1.4.txt#L435-L443), the last sentence
+> removes Section 14's shield for that assertion. Compare the broad exclusion
+> of damages in [Blue Oak 1.0.0, No Liability](https://opensource.org/license/BlueOak-1.0.0).
+> Its assurance against revocation supplies no express damages exception of
+> this kind. A claimant would still have to establish a remedy under the law
+> that governs the dispute.
 >
 > Some laws may drop it. If this text is read as standard terms in Germany, the statutory rule takes the place of an invalid term (BGB §306(2)), and courts there are understood not to cut such a term down to what is allowed. In Japan, where the Consumer Contract Act applies, a clause that excludes the whole of a business's liability to a consumer for non-performance is void (Article 8(1)(i)), and one that partly excludes it is void if it does not make clear that it covers only negligence short of gross negligence (Article 8(3)). §14.1 names gross negligence and wilful misconduct, but only *"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*, so it can be read as not making that clear. Of another submission's disclaimer, Carlo Piana, an Italian lawyer, wrote in May 2026, in a personal capacity, that Piana could name ["two principles under which it could be invalid under Italian Law"](rounds/2026-05-license-review-milenium-piana-disclaimer-null-italian-law-observed.txt#L35); the message does not say which. The Japanese Act does not reach someone who applies the text outside any business. Whether any of these rules reaches a public dedication at all is not settled, and no lawyer has checked these readings.
 >
