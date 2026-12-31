@@ -347,9 +347,8 @@ this one should be listed.
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
    *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
-   date the submitted version (or its difference from 1.0) appeared in the public archive, and
-   point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
-   moderation, say so rather than counting the days from the attempt.
+   date and archive link for the text or comparison actually discussed. For a discussion of 1.0 and a proposed submission of 1.4, use the [1.0 to 1.4 redline](REDLINE-1.0-TO-1.4.txt). The [frozen header](ACD-1.4.txt#L17-L23) points to the [changes from 1.3](ACD-1.4-CHANGELIST.md), which cover only the last step. If a different draft was discussed, compare against that exact text and identify later changes separately.
+   Keep the project’s discussion interval distinct from the [OSI review timetable](https://opensource.org/licenses/review-process). A rejected posting does not start the discussion interval (see `OSI-APPROVAL-PLAN.md` §4, step 6b).
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
     What the count covers changed on 2026-12-23 (agenda 152). Until then the candidates were only
