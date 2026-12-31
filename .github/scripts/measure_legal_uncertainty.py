@@ -353,7 +353,7 @@ def scan_uncovered() -> tuple[int, list[str]]:
     if not lines or not re.fullmatch(r"# [^:]+: 条 \d+・定義語 \d+ \([^\r\n]*\)", lines[0]):
         raise RuntimeError("scan_draft_ambiguity が未完了: 表題が読めない")
     heads = [m for m in re.finditer(r"^## \(([a-z])\) [^\r\n]+: (\d+)$", out, re.M)]
-    if [m.group(1) for m in heads] != list("abcdefghijklmnoqr"):
+    if [m.group(1) for m in heads] != list("abcdefghijklmnoqstruv"):
         raise RuntimeError("scan_draft_ambiguity が未完了: 期待する型の見出しがそろっていない")
     if out[out.find("\n") + 1:heads[0].start()].strip():
         raise RuntimeError("scan_draft_ambiguity が未完了: 最初の型の前に解釈できない出力がある")
@@ -374,6 +374,12 @@ def scan_uncovered() -> tuple[int, list[str]]:
             continue
         m = re.match(r"^- §(\d+\.\d+)", line)
         if not m:
+            # 未使用定義や循環の警告は条番号で始まらない。目視対象として残す。
+            if line.startswith("- "):
+                key = (typ, None, line)
+                if key not in seen:
+                    seen.append(key)
+                    miss.append(f"({typ}) {line[2:]} [要確認]")
             continue
         q = re.search(r"「([^」]+)」|'([^']+)'", line)
         tok = tok_of.get(typ) or (next(g for g in q.groups() if g) if q else "")
@@ -503,6 +509,7 @@ def measurement_self_test() -> tuple[int, list[str]]:
     import tempfile
     from unittest.mock import patch
     cases = ("zero", "unresolved", "missing-ledger", "missing-heading", "empty-ledger", "malformed-row",
+             "child-legacy", "warning",
              "child-failed", "child-empty", "missing-source")
     bad = []
     for case in cases:
@@ -531,16 +538,21 @@ def measurement_self_test() -> tuple[int, list[str]]:
                     "## 18. Synthetic sources\n- §1.1 | 命題: Synthetic | ③ | 状態: 出典あり | 法源: rounds/missing.txt\n", encoding="utf-8")
             scripts = root / ".github/scripts"
             scripts.mkdir(parents=True)
-            # 子の出力は表題と全型の見出し (a)〜(r) を持つ形で作る（scan_uncovered がその形を検証するため・5350）
+            order = "abcdefghijklmnoqr" if case == "child-legacy" else "abcdefghijklmnoqstruv"
+            candidates = {"a": "- §1.1「ambiguous」"} if case == "unresolved" else {}
+            if case == "warning":
+                candidates = {"c": "- 「Example」 (§1.1 で定義・他の条で使われない)", "s": "- ⚠ §1.1 ⇄ §1.2: 相互参照"}
             report = "# synthetic: 条 1・定義語 0 (fixture)\n" + "".join(
-                f"## ({c}) synthetic scan: {1 if c == 'a' and case == 'unresolved' else 0}\n"
-                + ("- §1.1「ambiguous」\n" if c == "a" and case == "unresolved" else "") for c in "abcdefghijklmnoqr")
+                f"## ({c}) synthetic scan: {int(c in candidates)}\n"
+                + (candidates[c] + "\n" if c in candidates else "") for c in order)
             child = "raise SystemExit(7)\n" if case == "child-failed" else "pass\n" if case == "child-empty" else f"print({report!r})\n"
             (scripts / "scan_draft_ambiguity.py").write_text(child, encoding="utf-8")
             output = io.StringIO()
             with patch.multiple(sys.modules[__name__], ROOT=root, L=lic, LEDGER=ledger), contextlib.redirect_stdout(output):
                 code = main(["--pin"])
-            complete = case in ("zero", "unresolved")
+            complete = case in ("zero", "unresolved", "warning")
+            if case == "warning" and "受けていないもの: 2 / 2" not in output.getvalue():
+                bad.append("scanner warnings were dropped")
             changed = ledger.read_text(encoding="utf-8") != original
             if code != (0 if complete else 1) or changed != complete or ("基準線を書き込んだ" in output.getvalue()) != complete:
                 bad.append(f"measurement self-test {case}: rc={code}, baseline_changed={changed}")
