@@ -120,9 +120,10 @@ def rejection_problems(day: str, stub: str | None, frozen_text: str, today: date
     return bad
 
 
-def attachment(version: str) -> tuple[int, int, str]:
+def attachment(version: str, licenses: Path | None = None) -> tuple[int, int, str]:
     """添付の範囲 (凍結本文の区切り線 - × 80 より下・議題 4) の (行数, 語数, SHA-256)。区切り線が無ければ (0, 0, "")。"""
-    lines = (L / f"{version}.txt").read_text(encoding="utf-8").split("\n")
+    lic = licenses if licenses is not None else L
+    lines = (lic / f"{version}.txt").read_text(encoding="utf-8").split("\n")
     cut = next((i for i, ln in enumerate(lines) if ln == "-" * 80), None)
     if cut is None:
         return 0, 0, ""
@@ -154,6 +155,11 @@ def attachment_selftest_errors() -> list[str]:
         (licenses / "ACD-1.4.txt").write_text("Header\n" + "-" * 80 + "\nFixture body.\n", encoding="utf-8")
         with patch.dict(globals(), L=licenses):
             lines, words, sha = attachment("ACD-1.4")
+            with tempfile.TemporaryDirectory() as other:
+                alternate = Path(other)
+                (alternate / "ACD-1.4.txt").write_text("H\n" + "-" * 80 + "\nOther.\n", encoding="utf-8")
+                if attachment("ACD-1.4", alternate)[2] != hashlib.sha256(b"Other.\n").hexdigest():
+                    problems.append("attachment used another tree")
             values = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
             row = f"| Canonical text | `LICENSES/ACD-1.4.txt` {values} |"
             cases = (
@@ -302,7 +308,7 @@ def exhausted_problems(version: str, licenses: Path | None = None) -> list[str]:
         return [f"潰し尽くした (議題 92・98): {version} の台帳 ACD-{num}-LEGAL-HOLES.md が無い"]
     text = ledger_text(lic, num)
     out = [f"潰し尽くした (議題 92・98): 読みの回の表 —— {x}" for x in round_table_problems(text)]
-    sha = attachment(version)[2] if (lic / f"{version}.txt").exists() else None  # 凍結した版の本文が無ければ sha は照らさない
+    sha = attachment(version, lic)[2] if (lic / f"{version}.txt").exists() else None  # 凍結した版の本文が無ければ sha は照らさない
     ok, why = exhausted_status(text, sha)
     if not ok:
         out.append(f"潰し尽くした (議題 92・98): {why}")
