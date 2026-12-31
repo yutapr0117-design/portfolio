@@ -185,9 +185,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        They are irrevocable for the full term of each Covered Right and Patent
        Claim they reach, including any extension, restoration or revival of that
        right or claim. None of these licences lapses because it is not
-       exercised. Each person holds these licences directly from the Dedicator,
-       whoever supplied Covered Material, from when the Dedicator applies this
-       Dedication, even without that person's prior receipt or action.
+       exercised. From application of this Dedication, each person holds these
+       licences directly from the Dedicator, without prior receipt or action.
+       They do not depend on a supplier having or exercising authority to
+       sublicense.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
