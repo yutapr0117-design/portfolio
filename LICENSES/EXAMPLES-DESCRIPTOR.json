@@ -97,9 +97,9 @@
       "observedValue": false,
       "descriptorClause": "9.3",
       "relatedClause": "9.2",
-      "scenario": "A recipient cannot distinguish generated code from later human edits.",
-      "supportedReading": "Permissions under ACD do not depend on the recipient classifying each part.",
-      "unsupportedInference": "All files in the repository are necessarily free of copyright."
+      "scenario": "A migration loses the line-by-line generation labels but retains a record of who directed the production of the module.",
+      "supportedReading": "Section 9.3 makes the lost classification irrelevant to holding the permissions. Section 9.4 preserves the historical fact of direction without making its disclosure a condition. Direction alone does not settle legal authorship.",
+      "unsupportedInference": "Missing line labels let the importer report that nobody directed production or certify that no copyright exists."
     },
     {
       "version": "ACD-1.4",
