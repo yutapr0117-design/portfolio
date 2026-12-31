@@ -8,7 +8,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (the text these examples read; where an exam
 
 # ACD-1.4 — worked examples (hypothetical)
 
-These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, and “An AI agent puts the notice on a release” on 2026-12-28, after that check.
+These short cases show how the text of ACD-1.4, the version to be submitted, reads when it meets particular facts (this repository has applied ACD-1.6 since 2026-12-25, and applied ACD-1.5 from 2026-12-04 until then; [`REVIEWERS.md`](REVIEWERS.md) sets the versions apart). Each case names the clauses it relies on and links to them. On 2026-12-03 every claim in these cases was checked sentence by sentence against the frozen ACD-1.4 text (and, in section 4, ACD-1.0), and no discrepancy was found; every link reaches the start of the clause it names. The case “A patch written by an AI agent with no human author” was added on 2026-12-26, and “An AI agent puts the notice on a release” on 2026-12-28, after that check. The hosted indexer example was revised on 2026-12-30.
 
 The facts are invented. These are examples of reading the text, not legal advice, and they do not decide how a court in any jurisdiction would apply it. Where an example and the text differ, the text governs.
 
@@ -108,9 +108,14 @@ ACD-1.4: [§15.4](ACD-1.4.txt#L618) · [§16.4](ACD-1.4.txt#L669) · [§16.6](AC
 
 ### Who receives permission when a hosted indexer runs?
 
-A university hires a service to index an ACD collection. The service operates the indexer on the university’s behalf. Section 1.6 expressly includes both the operator and the party on whose behalf the system acts. Section 1.7 names indexing and retrieval. Identify those parties and the material actually indexed before addressing rights in a separately supplied collection.
+A university hires a service to index a collection released under ACD-1.4. The service obtains the collection and operates the indexer on the university’s behalf. The university has received neither the collection nor the results. Under §§1.7 and 6.1, indexing is a permitted Computational Use within the rights those sections reach. Section 1.6 grants **the permission the system exercises** equally to the service and the university. Check a separately supplied collection against its own rights holders (§2.7).
 
-ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1.4.txt#L184).
+**Can the university also rely on the promise against patent claims?** Assume the Dedicator owns and can license a patent on an indexing step the collection teaches, and that indexing would infringe it. On those facts §8.4 reaches the step. Section 8.6 separately promises to refrain from asserting the claim against You for that act. Section 5.3 names that promise and gives two routes to reliance, each subject to local law.
+
+- **Before delivery.** If commissioning the run counts as exercising the permission through the system, the university is You under §1.6 and can invoke §5.3 on that basis. If only the service and system exercise it, the university still has the permission. The words “that permission is granted equally” alone do not say that the university has exercised it. It cannot yet point to receipt of the Work either.
+- **Change only delivery.** The service now sends the university a copy of the collection. Even before the university opens it, the university can point to receipt of the Work from someone exercising a permission. That supplies the second route under §5.3 without deciding who exercised the indexing permission. It adds no patent claims to §8.4.
+
+ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1.4.txt#L184) · [§5.3](ACD-1.4.txt#L324) · [§6.1](ACD-1.4.txt#L333) · [§8.4](ACD-1.4.txt#L411) · [§8.5](ACD-1.4.txt#L427) · [§8.6](ACD-1.4.txt#L435).
 
 ### Charging for a copy distributed on physical media
 
