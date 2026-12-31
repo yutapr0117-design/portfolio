@@ -1,0 +1,19 @@
+Source: https://llvm.org/docs/DeveloperPolicy.html
+Law: LLVM Developer Policy, sections Relicensing and Copyright (llvm.org)
+Articles: section Relicensing, section Copyright (2 sections below; 5 lines of verbatim passages, 0 note lines)
+Retrieved: 2026-12-31 03:36:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: a54c491dc3b3c90cd073c623e50a7e7e783c8b9923082e84974828404b36100e (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.4, 2.2, 2.6, 2.7, 4.5
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== LLVM Developer Policy, section Relicensing (stored copy of 2026-12-30 15:32 UTC) =====
+"we will be seeking approval from all of the copyright holders of code in the repository"
+"or potentially remove/rewrite code if we cannot."
+"Before this date, the project required all contributions to be made under both the new license and the legacy license."
+"Starting on 2024-06-01 (first of June 2024), new contributions only need to be covered by the new LLVM license, i.e. Apache-2.0 WITH LLVM-exception."
+===== LLVM Developer Policy, section Copyright =====
+"changing the LLVM license requires tracking down the contributors to LLVM and getting them to agree"
