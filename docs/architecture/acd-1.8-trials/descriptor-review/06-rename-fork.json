@@ -1,0 +1,27 @@
+{
+  "field": "permissions.modification",
+  "review": "OSD 3 / OSD 4",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.2"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "2.2",
+    "4.2",
+    "6.3",
+    "6.5"
+  ],
+  "example": "A downstream team changes the start screen of a code editor. Build A keeps a historical credit. Build B adds an untrue statement that the original Dedicator approved the redesign.",
+  "proposed_note": "Allow modification under the covered-rights grant. Separate the new factual assertion from retaining a supplied notice. Section 6.3 limits specified protections for a false representation without adding a general approval step to modification.",
+  "reject_if": "A test fails if either every changed screen needs the original author's sign-off or an invented approval automatically receives the moral-rights protections.",
+  "evidence_sha256": {
+    "cf5664b5": "3967336642c41767893a630d3755d9dc207ea844135beacc0ce0c2b6e2d3fd1a",
+    "PR 22414 at 5684b8d5": "cda12abe06093b016795ad46fe4ff00ae61547fbdb66162eb263ce873816fe5b"
+  }
+}
