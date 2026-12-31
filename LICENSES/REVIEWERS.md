@@ -316,6 +316,8 @@ space in the text for the user's own words. ACD-1.4 has no such space, but it do
 happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
 and what stays against us, are in [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-ii.
 
+**Can a Dedicator carry out §6.3 today?** Two rightsholders have independently reserved mining rights. Only A applies ACD. Would A need B to withdraw B's own reservation first? A withdraws to the extent able and disclaims reliance in every case. B's own reservation can remain. Check what power A actually has and what B retained under §2.7 before claiming clearance for mining. A's ability to perform its own undertaking cannot establish that clearance.
+
 **The complete adverse record** is [`ACD-1.0.against.md`](ACD-1.0.against.md); the objections that land
 come first in [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md). What the record already says in
 ACD's favour, point by point with the speaker and the date, and the reasons that earlier versions gave
