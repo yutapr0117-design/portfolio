@@ -343,9 +343,9 @@ Chestek had written of that space that [*"Anything at all could be added here"*]
 use it for profit" being the one example given, and that neither this standard nor the one on ambiguous terms is met [*"where there is a possibility
 that more terms"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L305) could be added.
 
-**ACD-1.4 has no such space.** No clause is optional and none leaves a blank. The one blank is in the
-example notice of §16.1, for the location of the text. Someone who edits the clauses themselves may not
-distribute the result under the ACD name or an ACD identifier (§16.4).
+**What can be filled in?** The location in §16.1 belongs in an adopter's notice. It supplies no slot for a rule in the licence.
+Section 16.4 restricts distribution of an edited instrument under protected names and identifiers. Its Steward exception requires
+a distinct version and identifier under the stated publication history test. It gives no power to replace the terms of 1.4.
 
 **What an adopter can still do is write more in the notice**, "ACD-1.4, non-commercial use only" for
 example. ACD-1.4 says what follows only where the addition is a request (§10.3) or a Reservation
