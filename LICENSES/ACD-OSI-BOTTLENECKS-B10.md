@@ -103,6 +103,30 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 
 **G1 の結論: 少なくとも 1 件、立証できた —— 立つのは 2 つの性質の組み合わせとしてである。** **(i) 作品・寄与を超える対象への特許許諾**を持つのは、census の分類（`generate_gap_census.py`・SPDX `8791eda`・2026-10-28・取得 2026-11-04。2026-12-03 に SPDX `4103e93`・2026-11-25 で取り直して作り直しても、141 本の分類は 1 件も動かず S2 / S3 は同じ 7 本）で S2 / S3 の **7 本**（BlueOak-1.0.0 / CERN-OHL-P / S / W-2.0 / EUPL-1.1 / EUPL-1.2 / UPL-1.0）で、**7 本すべてが原文で明示された条件を持ち**（BlueOak *"You must ensure that everyone who gets a copy … also gets the text of this license or a link to <https://blueoakcouncil.org/license/1.0.0>"*・CERN-OHL-P *"provided that You: a) retain Notices"*・CERN-OHL-S 第 4 条 / W 4.1 *"provided that You either provide each recipient with a copy of the Complete Source or ensure that each recipient is notified of the Source Location of the Complete Source"*・EUPL *"must include a copy of such notices and a copy of the Licence with every copy"*・UPL *"This license is subject to the following condition"*）、**UPL 以外の 6 本は終了の定めも持つ**（BlueOak は Excuse の書面通知と是正措置の条件つき・上表 H1-a、CERN *"terminated by the Licensor for cause"* / *"shall terminate as of the date such process is initiated"*・EUPL *"will terminate automatically upon any breach"*）。**よって 141 本のうち、(i) と (ii) 条件も終了の条も無いこと を同時に持つものは 0 本で、ACD §8.4 + §8.2 は両方を持つ**（5a が全数で機械的に確認）。**再現と固定**: この 0 本は `python3 .github/scripts/generate_gap_census.py --fetch` のあと `python3 .github/scripts/measure_patent_reach.py` で、条件と終了の文の逐語つきで出し直せる（5a・PR 2407）。効果を運ぶ句（§8.4 の 2 句と §8.2）は Check 468u が草案の中で固定する（PR 2405）。**限界**: S1 の 58 本が本当にモデル・出力に届かないかは census の分類（人が読んだ判定）に依拠しており、裁判所の解釈ではない。**請求項の範囲そのものの差は立証できない**（1.1〜1.3 の §8.4 の *"only claims whose infringement depends upon the use of the Work"*、ACD-1.4 の *"reaches a claim only where the feature that infringes it results, in whole or in part, from the content of the Work"* と、CERN の限定は、どれも因果で限るほぼ同じ形）。**⚠ 費用（同じ重さで）**: この広さと無条件は #16（特許を持つ組織は受け入れにくい）と #276（帰属ゼロ + 特許許諾は「特許の放棄に等しい」）の当の原因で、**gap であると同時に採用を下げる理由**（B7）でもある。 **そして組み合わせで立つこと自体に反論が在る** —— Berkus 氏 *"It's not the goal of the OSI to have licenses for every possible combination of conditions"*（2026-10-14・0BSD-P への返信で、ACD を名指したものではない・#276）。答えの範囲は `ACD-1.0.gap-measurements.md` §1.133「確立しないこと」6。 **同日後半の独立の再検証で 3 点動いた**（§1.133「独立の再検証」）: 母集団は OSI の頁だけに在る 8 本を足しても結論不変 / 既存ライセンスの組み合わせでは出ないが、別個の誓約では出る（gap は「不可能」ではなく「審査済みの 1 本に無い」）/ **§8.4 末文に 2 読みがあり、モデルの販売に届く範囲は解釈に依存する**。B15 との緊張は未解消で、条文比較・解釈・OSI 判断の 3 つに分けて置いた。
 
+**2026-12-31（UTC）補足・H1-b —— 改変したソースを配ると、誰の特許が加わるか。**
+上の比較は同じ人が許諾する場合。今度は機器の制御プログラムを受け取った M が、自作の制御処理を加え、
+改変版のソースを顧客に配る。処理を使えば必ず実施する請求項 P は M だけが持ち、自由に許諾できる。
+改変版の使用には必ずその処理が要る。元の版にはなく、原作者には P を許諾する権限がない。
+顧客は両方の例で同じ改変版を使い、該当する条件を満たす。モデルが Product かどうかは問わずに済む。
+
+- **CERN-OHL-P-2.0** で、M は改変した Covered Source を同じ許諾で、通知を保ち変更の通知も付けて配る。
+  [§§1.8–1.9](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L68-L73)・[§3.3](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L104-L111)
+  により M 自身も Licensor になる。[§6.1](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L165-L174)
+  で見るのは **M が配った版**。この仮定なら顧客の使用に M から P の許諾がある。原作者の許諾が広がったのではない。
+- **ACD-1.4** で、M は自分の追加分には献呈をせず、顧客に複製・改変の著作権上の許可だけを別に与える。
+  上流への収録のための提出も、[§2.8](ACD-1.4.txt#L190-L194) の承継もない。
+  [§§4.5–4.6](ACD-1.4.txt#L248-L263) で元の許しは顧客にも届くが、配っただけでは M は
+  [献呈者](ACD-1.4.txt#L84-L89)にならない。[§8.5](ACD-1.4.txt#L427-L433) により原作者からも P は出ない。
+  **顧客はこの文書だけでは P の明示許諾を示せない。**
+- **反例**。M がその追加分を、献呈の表示を掲げる原作者のリポジトリへ収録のため意図して提出し、
+  除外も別段の意思表示もしない場合は、[§1.9](ACD-1.4.txt#L121-L128)・[§2.6](ACD-1.4.txt#L168-L178)
+  で M もその分の献呈者になる。P を実施させる処理は追加分だけで完結するので、
+  [§8.1](ACD-1.4.txt#L388-L395) からも使用の許諾を追える。
+
+改変者が自分の特許を出さずに配れる自由は、顧客には許諾元を別に確かめる負担になる。
+この場面で顧客への明示許諾を優先するなら CERN で足りる。黙示許諾や消尽、別条件で配る CERN §3.4、
+組合せだけで実施する請求項は判定していない。G1 の独自性を一つ増やす根拠には数えない。
+
 **G2. §7 —— sui generis のデータベース権の抽出・再利用の許可**
 
 | 敵対仮説 | 条文 | 反証 | 判定 |
