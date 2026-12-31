@@ -235,7 +235,7 @@ about the grant's own reach.
 
 **What would make this answer wrong.** If any section could be lifted out and applied to a
 different work, or to no work, without changing what the others do, then it is a separate purpose
-and belongs in a separate document. I do not think any of them can be, but that is the test, and
+and deserves separate consideration. For ACD-1.4, lifting out §8.4 would lose the definition in §1.7, the incorporated grant terms in §8.1 and the control test in §8.5. The complete 1.4 text supplies all three without an external addendum. Independence of legal effect under §2.4 therefore need not imply that a clause can be reviewed in isolation. The editorial test is a separate one, and
 it is the reviewer's to apply rather than mine to assert. On that test Section 16 is the case the
 text itself concedes: Sections 16.4 and 16.5 govern the licence text as a document, and a person
 can copy or modify that document without applying it to any Work (Sections 10.5 and 16.6). What
