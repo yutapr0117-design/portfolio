@@ -348,9 +348,9 @@
       "field": "statusAtFixing.spdxListed",
       "observedValue": false,
       "asOf": "2026-11-23",
-      "scenario": "A package generator sees both an spdxId string and a dated listing flag.",
-      "supportedReading": "Preserve the distinction between the project's identifier and the listing status recorded on the freeze date.",
-      "unsupportedInference": "Presence of the identifier proves registration on the SPDX License List."
+      "scenario": "A tool removes the LicenseRef- prefix from LicenseRef-ACD-1.4 for local matching. The normalized text agrees with the descriptor’s spdxId.",
+      "supportedReading": "Section 16.2 recognises a notice form. Record the original spelling and dated listing flag separately. A claim about membership in a particular list release needs a check against that release.",
+      "unsupportedInference": "A successful local alias match promotes the identifier to an official list entry or changes the frozen observation."
     },
     {
       "version": "ACD-1.4",
