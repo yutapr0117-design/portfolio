@@ -1,0 +1,29 @@
+Subject: [PATCH proposal] §5.5(b) サービスからの取得と取得後の実行を別の文で規定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-41 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +20 words (5269 total)
+
+判断理由　一つのサブスクリプションにダウンロードとオフラインの実行回数が併記されると、取得回数の制限だけに認めた例外を、実行回数まで含む一契約全体に及ぼす危険がある。
+
+対照例　一日二回まで取得できるという条項と、取得後二回しか起動できないという条項が同じ文面にある場合に、起動制限を取得の制限として救わない。
+
+受け手への影響・留保　取得方法に関する規約を細かく分解する負担が増す。利用者にコピーを渡す義務や、サービス提供の継続義務までは作らない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -353,6 +353,8 @@
+ 
+-       (b)  terms or measures the Dedicator applies to that material or to a
+-            service through which the Dedicator runs the Work for others, other
+-            than as to a copy of the Work that the service provides, except a
+-            term limiting only the rate of obtaining it.
++       (b)  terms or measures the Dedicator applies to that material or to a
++            service through which the Dedicator runs the Work for others.
++            This exception does not cover terms or measures concerning a
++            copy of the Work the service provides, wherever imposed, save
++            for a term limiting only the rate of obtaining that copy. A
++            limit on using it after acquisition is not such a term.
+ 
