@@ -52,6 +52,8 @@ but permits it to be waived. §4.1 licenses the same rights *"for any purpose wh
 *"is granted independently of Section 3, and not as a fallback for it: it is granted whether
 or not Section 3 is effective."*
 
+**Change only the recipient’s knowledge.** Two recipients spend the same amount adapting identical copies. One read the dedication first. The other first learned of it after the expenditure. Assuming the surrender is ineffective, [§2.3](ACD-1.4.txt#L149-L152) dispenses with knowledge for holding a permission. Would that difference in timing affect the independent licence, the promise concerning formality or consideration in [§2.5](ACD-1.4.txt#L160-L166), or an estoppel under the applicable law? Please give a separate answer for each and specify the conduct, if any, that must have induced the expenditure.
+
 **Meant to do.** Give the recipient a footing that does not depend on whether the surrender works
 in a given jurisdiction, without making the licence conditional on the surrender failing.
 [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en#s3) takes the fallback form:
