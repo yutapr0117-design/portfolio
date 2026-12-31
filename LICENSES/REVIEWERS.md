@@ -485,8 +485,8 @@ from the complete repository file. The local check prints `OK` for all nineteen 
 **The strongest claim can be checked too, and this one needs a network** and Python 3.10 or later:
 
 ```sh
-# Use a fresh source cache for both commands; stop if the fetch fails.
-export GAP_CENSUS_CACHE="$(mktemp -d)"
+# Run the fetch and the measurement only with a freshly created directory.
+GAP_CENSUS_CACHE="$(mktemp -d)" && export GAP_CENSUS_CACHE &&
 python3 .github/scripts/generate_gap_census.py --fetch &&
   python3 .github/scripts/measure_patent_reach.py
 ```
