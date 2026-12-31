@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-responses-boilerplate.md
 audience: ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項別) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -116,6 +116,35 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 **なぜこう答えるか**: 抜粋と注釈は 2026-11-15 に検討し、本文を変えないと決めた（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.35）。その理由 (a) は「批評は本文を引く別の著作物で、改変した本文ではない」だったが、見え消しは変えた語そのものを本文の並びに載せるので、同じ理由では答えきれない。だから割れることを先に認め、割れに触れない配り方を示す。
 
 **⚠ 逆側**: (1) 例外を並べた条では、並んでいないものは外れると読まれやすい。上の「良い読み」は、目的の句（*so that …*）に頼っている。(2) Rosen 氏の文は自分の下書きの著作権についてで、見え消しを配ってよいと書いた文ではない。(3) 委員長の見え消しは 2 本とも ModelGo のもので、ACD についての発言ではない。(4) 名を付け替えれば済むという案内は、審査者に手間を求める。GPL-3.0 は、本文を変えることそのものを許していない（*"changing it is not allowed"*・`rounds/2026-11-18-gpl-3-0-header-spdx-snapshot.txt`）が、本文の改変を縛る文が承認を妨げなかったことを示すだけで、この割れには答えない。**1.7 の草案では**: 10.5 も (a) 翻訳・(b) 語を変えない再符号化・(c) Steward の新しい版だけを並べるので、同じ割れが残る。閉じるなら、語の候補は 10.5 に足す 1 項 *"a comparison that marks every change from this text"*（9 語。前後の *and* とセミコロンの組み替えが要る）である。まだ反例を当てていない。固定の前に条の設計は動かさないと決めた（合議の議題 187・2026-12-26）ので、1.7 には入れず、1.8 の材料とする。
+
+**続き —— 本文に条件を書き足して、ACD-1.4 と名乗る人が出たら。受け手は、足された条件を無視できるのか。（2026-12-31 追加・#24330）**
+
+> **English (ACD-1.4):** **It depends on who added the words, and where the Dedicator did it we cannot promise that You may ignore them.** This has happened to an approved licence.
+>
+> **The precedent.** Neo4j released software under the text of AGPL-3.0 with a restriction, the Commons Clause, added to it. A recipient took the addition out, relying on the AGPL's own rule about further restrictions. A United States district court refused: as OSI's blog reports it, Sections 7 and 10 [*"prohibit a licensee from imposing further restrictions, but do not prohibit a licensor from doing so."*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L19) Its order says that the licence [*"does not permit a licensee, such as Suhy, to remove the CMI"*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L27), the copyright notices that pointed to the added clause. OSI's own view of such a combination is that it [*"will create a new license that is neither OSI-approved nor likely one that can gain approval"*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L20). A court of appeals had already taken the same view in 2022, in an unpublished ruling on a preliminary injunction: the AGPL lets a recipient remove only restrictions [*"added by an upstream licensee"*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L34). The Software Freedom Conservancy argued in a second appeal that [*"the lower court erred"*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L30), but that appeal ended in a [*"voluntary dismissal on 2025-12-10"*](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt#L35), without a decision. (What the court of appeals did is from a secondary source; we could not open the court's own record.)
+>
+> **If somebody other than the Dedicator changed the words,** what the Dedicator gave You is not reduced. You hold it directly from the Dedicator (Section 4.6), and it does not depend on which copy of the text reached You (Section 16.2). The person who changed the words may set terms for what is their own (Section 4.5), but may not call the changed text ACD (Section 16.4).
+>
+> **If the Dedicator changed them,** for example by adding "non-commercial use only", there are two readings.
+> - *For You:* a tag or a sentence that names ACD-1.4 "is sufficient notice of this Dedication, and its terms apply in full" (Section 16.2). "This Dedication" is one fixed text (Sections 1.1 and 16.4). Under that text the Dedicator promised not to add an obligation (Section 5.2(b)).
+> - *Against You:* all of those are sentences in the real text, and the question is whether the Dedicator adopted the real text at all. Section 16.2 itself speaks of material "to which a Dedicator has applied this Dedication". A court can answer that by looking at the text the Dedicator published, as the court did with Neo4j. ACD-1.4 has no sentence that says what happens when the two differ.
+>
+> So treat a changed text as a different licence until the Dedicator says otherwise in writing. It is not the text we ask OSI to approve, whatever name it carries.
+>
+> **How to tell.** This compares the words and ignores line breaks. It needs `bash`, the file You received as `LICENSE`, and [the fixed text](ACD-1.4.txt), whose SHA-256 is in [`FROZEN.md`](FROZEN.md):
+>
+> ```bash
+> words() { sed -n '/^ *PREAMBLE/,/^ *END OF TERMS/p' "$1" | tr -s '[:space:]' '\n'; }
+> diff <(words LICENSE) <(words ACD-1.4.txt) && echo "same words"
+> ```
+>
+> It does not look above the preamble or below "END OF TERMS", or at other files. Read those yourself: an added restriction can sit there, as Neo4j's sat after the AGPL's text.
+>
+> **What the naming rule can and cannot do.** Section 16.4 forbids passing off a changed text as ACD. The GPL family has forbidden changing its text at all ([*"changing it is not allowed"*](rounds/2026-11-18-gpl-3-0-header-spdx-snapshot.txt)), and that did not prevent the Neo4j case. Whether anyone could enforce our rule in court is doubtful, because an AI wrote the text ([`QUESTION-INDEX.md`](QUESTION-INDEX.md), "The text itself"). No lawyer has checked this answer.
+
+**なぜこう答えるか**: 上の答えは「名が別の本文を指さないように §16.4 を置く」で止まり、守られなかったときに受け手がどうなるかを言っていなかった。OSI 自身が記事で警告した実例（[OSI の記事・裁判所の命令・SFC の知らせの片](rounds/2026-12-31-osi-altered-agpl-commons-clause-neo4j-snapshot.txt)）が在るので、審査者はすぐに思い当たる。先に「約束できない」と言い、足した人で場合を分け、確かめる手順を置いた。
+
+**⚠ 逆側**: (1) AGPL-3.0 には、足された制限を外してよいと言う文（7 条）が在ったのに、裁判所は受け手に認めなかった。1.4 にはその文も無いので、献呈者が自分で足した場合の受け手の足場は AGPL より強いとは言えない。(2) どちらの判断も ACD と違う本文についてで、控訴裁判所のものは非公表の覚書である。読んだのは道具が返した片だけで、控訴の側は二次の頁による。(3) 比べる命令は語の違いだけを見る。足した条件が別の file に在れば「same words」と出る。**後の版では**: 適用中の ACD-1.6 と 1.7 草案の 10.2 は、この献呈に条件を足す通知は素材をほかの条件に置かない、と書くので、*通知* に足した条件には答えが在る。*本文* を書き換えて同じ名で置いた場合は、どちらの版も名指していない。
 
 ---
 
