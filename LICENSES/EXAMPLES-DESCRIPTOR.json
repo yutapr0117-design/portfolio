@@ -152,9 +152,9 @@
       "observedValue": false,
       "descriptorClause": "10.2",
       "relatedClause": "11.3",
-      "scenario": "A distributor ships altered software and describes it as an unmodified release endorsed by upstream.",
-      "supportedReading": "The Dedication imposes no requirement to list the changes.",
-      "unsupportedInference": "A distributor may rely on this field as proof that its endorsement statement is true."
+      "scenario": "A packager omits a change log for a modified build. A release generator then explicitly credits all new patches to the upstream Dedicator who did not write them.",
+      "supportedReading": "Section 10.2 allows silence about modifications. The generated claim about who wrote the new patches must be evaluated separately under section 11.3. Its exclusion from the grant creates no change-log duty.",
+      "unsupportedInference": "A false stateChanges requirement validates an automatically populated authorship field for the new patches."
     },
     {
       "version": "ACD-1.4",
