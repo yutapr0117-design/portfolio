@@ -59,6 +59,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   (the cost is [`against.md`](ACD-1.0.against.md) #17). Someone who wants to sell permissions in their own code should not dedicate it. (2) The company has to leave its own patch out of the
   restrictions in its agreement. A standard agreement that bans reverse engineering of the whole product would break the promise so far as it reaches the patch, so the company needs a record of what it contributed.
   (3) The text does not say how one price for a whole product divides between the copy and a permission. We read the price of a product as payment for the copy and for the company's other material; the words do not say so expressly.
+  **Test the gift as well as the sale.** A charity buys one copy of the collection,
+  then duplicates it for free distribution. The charity did not agree to buy a new copy
+  from the Dedicator for each recipient. Section 4.2 permits reproduction and distribution.
+  The payment exception in §5.2(b) preserves the agreed price of the copy supplied to the
+  charity. By itself it supplies no claim to a payment for copies the charity makes.
+  Check the other programs separately. Section 2.7 gives the charity no rights in them.
 - **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
