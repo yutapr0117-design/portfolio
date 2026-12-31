@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.errata.md
 audience: OSI license-discuss / license-review participants, licence reviewers, a future drafter (LICENSES/README.md identifies the current draft)
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.txt (frozen text) / LICENSES/FROZEN.md (freeze + digests) / LICENSES/ACD-1.0.against.md (the full adverse case)
 ---
 
@@ -42,6 +42,46 @@ drafter thought about copies and named only one. ACD-1.0 to 1.3 have no such exc
 It is not counted above. It will get a number after the gate reading of 2027-01-03, because the list of open rows
 is repeated in the list of changes for the 1.7 draft, which is held unchanged until then. A sentence that would
 close it in 1.8 is before a vote (issue 21875).
+
+## Can this list be used against someone who relies on the licence?
+
+*Added 2026-12-31 (issue 25830). For ACD-1.4, the version prepared for submission.*
+
+A fair worry: the steward has published narrow readings of its own text, and a Dedicator who regrets the gift, or a
+company that buys the rights, may quote them against a user.
+
+**The Dedicator promised not to do that.** In Section 5.2(c) the Dedicator covenants not to *"assert that any permission
+granted here is narrower than Section 15.1 requires it to be read"*, and under Section 15.1 *"the reading that
+grants more to You prevails"*. So where a row below says that a permission can be read in two ways, arguing for the
+narrower one breaks that promise. It also binds successors and
+buyers of the rights, *"to the fullest extent the law permits"* (Sections 2.8 and 5.3), and Section 14 does not limit
+the Dedicator's liability for asserting a claim in breach of it (Section 14.2). Contributors are Dedicators for what they contributed
+(Section 2.6), so they make the same promise.
+
+**The list is not part of the licence.** It is the steward's opinion, and the steward is usually not a party to the
+dispute. On another submission Pamela Chestek wrote that a court need not consider statements outside the licence,
+[*"particularly when the author of the statements isn't a party to the"*](rounds/2004-to-2026-license-lists-bare-licence-and-extrinsic-statements-observed.txt#L246)
+lawsuit. That cuts both ways: our saying that a reading is the better one does not help a user either.
+
+**Reading the list costs no permission.** Under Section 2.3 *"nothing You do or fail to do can cause You to lose one"*.
+
+**What the promise does not reach:**
+
+- *Words that are missing.* Section 15.1 chooses among readings that the *"words allow"*. Where a row says that the text
+  leaves something out, there may be no wider reading to choose.
+- *Rows that are not about a permission.* Section 5.2(c) speaks only of permissions. It does not cover a dispute about the
+  name rule (Section 16.4) or about the disclaimers (Sections 13 and 14).
+- *The court.* It can reach the narrower reading on its own. A promise binds the person who made it, and only where the
+  law enforces it. We know of no judgment that has applied this clause.
+- *Reliance.* The licence does not depend on it (Sections 2.4 and 4.4). A user who falls back on estoppel (Section 2.5) may
+  find that harder after reading here that the point was doubtful.
+- *Later versions.* ACD-1.5, ACD-1.6 (which this repository applies) and the 1.7 draft keep the rule of
+  construction and not this promise ([`FAQ.md`](FAQ.md) A9). Under them the narrower reading can be argued without
+  breaking a covenant. On this point the later texts give a user less.
+
+**Why publish it all the same.** The words are public, and an opponent with a lawyer can find the same readings. Without the
+list, the user would be the one who does not know. Whether any of the readings fails the Open Source Definition is
+a separate question, answered in [`submission-osd.md`](ACD-1.0.submission-osd.md). No lawyer has checked this section.
 
 ## Why nothing is fixed
 
