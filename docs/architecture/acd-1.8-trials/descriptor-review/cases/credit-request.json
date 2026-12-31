@@ -1,0 +1,23 @@
+{
+  "focus": "Attribution · requests",
+  "question": "The project asks in emphatic language for a citation in every publication. A paper omits it without claiming the project’s support. What does this instrument require?",
+  "fields": {
+    "/requirements/attribution": {
+      "1.4": [
+        "10.2",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "4.2": "give attribution",
+    "4.4": "however phrased, including for attribution or citation",
+    "6.3": "Omitting attribution alone"
+  },
+  "reading": "Read §4.2 together with §4.4 even for a strongly phrased request. Check the omission rule in §6.3 and reserve separate questions about false endorsement or mandatory local law.",
+  "reject": "Emphasis in a citation request alone converts it into a licence condition."
+}
