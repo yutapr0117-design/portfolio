@@ -358,9 +358,9 @@
       "field": "statusAtFixing.legalReview",
       "observedValue": false,
       "asOf": "2026-11-23",
-      "scenario": "A dossier incorporates a legal opinion obtained after an earlier text was frozen.",
-      "supportedReading": "Attribute any later review to its date, reviewer and version; keep the frozen flag as a historical observation.",
-      "unsupportedInference": "A false flag at freezing proves that no later version has received legal review."
+      "scenario": "After the freeze a lawyer examines only section 8 of the exact ACD-1.4 text. A submission form asks about legal review and who drafted the licence.",
+      "supportedReading": "Describe the reviewer, date, exact text, provision examined and limits of the opinion. Keep authorship as a separate fact. The historical flag still describes the fixing date.",
+      "unsupportedInference": "A later section-specific opinion proves lawyer authorship or review of the entire instrument, or the frozen flag rules out the later opinion."
     },
     {
       "version": "ACD-1.4",
