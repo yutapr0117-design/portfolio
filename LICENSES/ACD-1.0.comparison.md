@@ -147,6 +147,37 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > anyone who later regrets choosing ACD can relicense outward freely, which made adopting it cheap to
 > reverse; that was wrong as to the copies already released.)*
 >
+> **Does a hosted user get a patent licence? (ACD-1.4, 2026-12-31)** Suppose running
+> a sole author's program necessarily infringes that author's patent absent a licence.
+> A host obtains the unmodified program and complies with the applicable licence.
+> Its automated system runs the program on a customer's behalf and returns only
+> a number. Assume the customer's own use would otherwise infringe, the customer
+> obtains no copy even through an agent, and no separate or implied licence applies.
+>
+> - **ACD-1.4.** [§8.1](ACD-1.4.txt#L388-L395) covers use of the supplied algorithm.
+>   [§1.6](ACD-1.4.txt#L102-L107) gives the system's permission equally to the
+>   operator and the customer it acts for. [§2.3](ACD-1.4.txt#L149-L152) requires
+>   no acceptance. Buying a number alone does not establish that the system
+>   acted on the buyer's behalf.
+> - **[UPL-1.0](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L23-L33).**
+>   The host qualifies for the grant covering unmodified Software. The customer
+>   lacks the copy specified for a direct grant. If the host actually sublicenses
+>   the use, UPL can suffice. No Larger Work designation is needed.
+> - **Blue Oak.** If the customer agrees to the [rules](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L50-L55),
+>   the [patent grant](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L81-L83)
+>   can cover that use without receipt of a copy. Sending only the number triggers
+>   no [notice to the customer](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L64-L69).
+> - **[BSD+Patent](rounds/2026-12-24-approved-licences-upl-blueoak-bsd-2-clause-patent-full-text-spdx-snapshot.txt#L101-L111).**
+>   The author's contribution is the whole program. The grant goes to
+>   those receiving **rights**, without expressly requiring receipt of a copy.
+>   If the permission to use in binary form already includes the remote user,
+>   this licence too can suffice. It does not expressly pair operator and customer.
+>
+> If only the host needs permission, all three alternatives can work. If the
+> customer needs its own grant, §1.6 expressly identifies both parties without
+> requiring a copy, a sublicense or agreement. That clarity alone proves neither
+> a unique outcome nor demand for a new licence. It gives no right to service.
+>
 > **The lasting cost of an approval decision (discussion recorded 2026-09-15).** The absence
 > of a notice-retention step does not establish that admitting an entry costs little. The
 > discussion below adds a different consideration: removing an approved entry. Richard Fontana,
