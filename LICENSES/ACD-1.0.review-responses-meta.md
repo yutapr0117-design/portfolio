@@ -272,10 +272,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > Section 11.4 states the rights for which the Dedication grants no permission,
 > including data-protection, privacy, publicity and personality rights and rights
-> held by another person. Where the person depicted or described is the Dedicator,
-> Section 5.2(d) gives a separate, limited promise about the Dedicator's own
-> conduct, with an exception for a false statement or representation. It is not a
-> grant and does not change Section 11.4 or another person's rights.
+> held by another person. Even for an image of the Dedicator, §5.2(d)
+> names the Dedicator’s own privacy, publicity and personality rights.
+> It excepts false statements or representations. Data protection is
+> separately listed in §11.4 and absent from that promise. A user cannot
+> infer a lawful basis for processing personal data from §5.2(d).
 >
 > The user therefore receives the permissions and promises within their defined
 > reach, not freedom from every claim by me. In particular, Section 8.4 reaches
