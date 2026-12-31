@@ -270,10 +270,19 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > differences that an amendment closes, and did not say what that does to the claim in the
 > submission materials.)*
 >
-> The materials claim one difference in effect, and it is a combination
-> ([`submission.md`](ACD-1.0.submission.md) §B.0 item 4): a patent licence that reaches models and
-> outputs of Computational Use (§8.4), no condition on You in respect of the Work other than in Your
-> capacity as a Dedicator (§10.1), and no termination by the Dedicator under the Dedication (§8.2).
+> The materials claim one combination
+> ([§B.0 item 4](ACD-1.0.submission.md)). Section 8.4 reaches models
+> and outputs subject to its feature test. Section 10.1 imposes no
+> condition in respect of the Work except in the role of Dedicator.
+> Section 8.2 bars termination of the patent licences by the Dedicator
+> under ACD.
+>
+> Test a challenge to validity alone. Under [CERN-OHL-P-2.0 §6.2](https://opensource.org/license/cern-ohl-p-2.0),
+> seeking a declaration that a licensed patent is invalid can terminate
+> all rights granted under that licence, even without an infringement
+> allegation. ACD-1.4 §§8.2 and 10.4 contain no corresponding trigger.
+>
+> Any proposed substitute needs to reproduce the combination above.
 > Whether an amendment closes it depends on which licence is amended.
 >
 > - **Added to 0BSD or MIT-0, it closes.** Neither has a condition or a termination provision, so a
