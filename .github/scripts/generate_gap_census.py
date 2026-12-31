@@ -355,9 +355,9 @@ REVIEWED_TEXT_SHA256 = {
 }
 
 
-def reviewed_text_problems(cache, identifiers, expected):
+def reviewed_text_problems(sources, expected):
     """取得の整合性だけでなく、手読判定の対象だった本文との一致を確かめる。"""
-    actual_ids = set(identifiers)
+    actual_ids = set(sources)
     problems = []
     if actual_ids != set(expected):
         problems.append(f"判定した集合と異なる (追加={sorted(actual_ids - set(expected))}, 欠落={sorted(set(expected) - actual_ids)})")
@@ -366,11 +366,9 @@ def reviewed_text_problems(cache, identifiers, expected):
         if not isinstance(wanted, str) or not re.fullmatch(r"[0-9a-f]{64}", wanted):
             problems.append(f"{identifier}: 手読判定の本文hashが不正")
             continue
-        try:
-            actual = hashlib.sha256((cache / (identifier + '.txt')).read_bytes()).hexdigest()
-        except OSError:
-            problems.append(f"{identifier}: 判定対象の本文を読めない")
-            continue
+        # load_sources は改行を変えず UTF-8 で厳密に復号する。キャッシュの更新後も
+        # 集計・引用に渡す本文そのものを手読時の固定値と照合する。
+        actual = hashlib.sha256(sources[identifier].encode("utf-8")).hexdigest()
         if actual != wanted:
             problems.append(f"{identifier}: 取得本文が手読判定時の本文と異なる")
     return problems
@@ -381,28 +379,44 @@ def reviewed_text_problems(cache, identifiers, expected):
 def reviewed_text_selftest_errors():
     """取得metaを更新しても、手読本文の同一性が別の条件であることを対照する。"""
     import tempfile
+    from unittest.mock import patch
     errors = []
-    baseline = b'This is the reviewed source text.\n'
+    baseline = "Reviewed text ©\r\n".encode("utf-8")
+    changed = baseline + b"Changed meaning.\n"
     expected = {'Example': hashlib.sha256(baseline).hexdigest()}
-    cases = ('same', 'changed', 'added', 'removed', 'missing', 'bad-pin', 'same-again')
+    cases = ('same', 'changed', 'added', 'removed', 'missing', 'bad-pin', 'restored', 'replaced')
     for case in cases:
         with tempfile.TemporaryDirectory() as directory:
             cache = pathlib.Path(directory)
-            identifiers, wanted = ['Example'], dict(expected)
+            path = cache / 'Example.txt'
+            data = changed if case in ('changed', 'restored') else baseline
             if case != 'missing':
-                (cache / 'Example.txt').write_bytes(baseline if case != 'changed' else baseline + b'Changed meaning.\n')
-            if case == 'added': identifiers.append('New')
-            if case == 'removed': identifiers.clear()
-            if case == 'bad-pin': wanted['Example'] = 'invalid'
-            problems = reviewed_text_problems(cache, identifiers, wanted)
-            if bool(problems) != (case not in ('same', 'same-again')):
-                errors.append(f'{case}: {problems}')
-    return errors
+                path.write_bytes(data)
+            meta = dict(approved_nondeprecated=1, fetched=1, failed=[],
+                        sha256={'Example': hashlib.sha256(data).hexdigest()})
+            with patch.dict(load_sources.__globals__, CACHE=cache):
+                try:
+                    sources = load_sources(meta)
+                except ValueError as exc:
+                    if case != 'missing':
+                        errors.append(f'{case}: {exc}')
+                    continue
+                # 取得時の照合が済んだ直後に別の取得が同じパスを更新した場合。
+                if case == 'restored': path.write_bytes(baseline)
+                if case == 'replaced': path.write_bytes(changed)
+                if case == 'added': sources['New'] = 'New text'
+                if case == 'removed': sources.clear()
+                wanted = dict(expected)
+                if case == 'bad-pin': wanted['Example'] = 'invalid'
+                problems = reviewed_text_problems(sources, wanted)
+                if bool(problems) != (case not in ('same', 'replaced')):
+                    errors.append(f'{case}: {problems}')
+    return len(cases), errors
 
 
 if args.self_test_reviewed:
-    errors = reviewed_text_selftest_errors()
-    print(f'self-test: {7 - len(errors)} passed' + (f'; {errors}' if errors else ''))
+    total, errors = reviewed_text_selftest_errors()
+    print(f'self-test: {total - len(errors)} passed' + (f'; {errors}' if errors else ''))
     raise SystemExit(1 if errors else 0)
 
 
@@ -423,7 +437,7 @@ except ValueError as exc:
 ids = sorted(sources, key=str.lower)
 
 
-_reviewed_problems = reviewed_text_problems(CACHE, ids, REVIEWED_TEXT_SHA256)
+_reviewed_problems = reviewed_text_problems(sources, REVIEWED_TEXT_SHA256)
 if _reviewed_problems:
     raise SystemExit("STOP: 過去の手読判定を別の本文へ引き継げない: " + "; ".join(_reviewed_problems)
                      + "。変更本文を再読し、分類・誤命中の説明・結論を見直してから固定値を更新する。"
