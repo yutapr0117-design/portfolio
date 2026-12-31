@@ -40,7 +40,7 @@ REFERENCE_PREFIX = r"(?:Sections?\s+|§{1,2}\s*)"
 GROUP = NUMBER + r"(?:\s*" + JOIN + r"\s*(?:" + REFERENCE_PREFIX + r")?" + NUMBER + r")*"
 REF = re.compile(r"\b((?:[A-Za-z][\w\-]* ){0,3}?(?:that |which |whom |those )?Sections? (" + GROUP + r") "
                  r"(names?|reach(?:es)?|describes?|binds?|covers?|governs?))\b")
-EXTENT = re.compile(r"\bto the (?:fullest )?extent (?:that )?(?:Sections? (" + GROUP + r")|the law permits|a jurisdiction)")
+EXTENT = re.compile(r"\b[Tt]o the (?:fullest )?extent (?:that )?(?:Sections? (" + GROUP + r")|the law permits|a jurisdiction)")
 # 語形を列挙する。裸の語幹 + \w* では programme を両側に、analysis / laboratory / organism を片側に数えていた。
 # 完全な辞書ではない。共通の programming / programmed、名詞にもなる practice / practices / analyses は候補から外す。
 SPELL = (
@@ -170,6 +170,13 @@ def reference_targets(group: str, known: set[str], *, complete: bool = False) ->
 
 
 def references(cl: dict[str, str]):
+    """限度句を前置しても、条を指す場合は借用元を記録する。
+
+    >>> references({'3.1': 'To the extent that Section 2.5 permits, act.'})['2.5']
+    [('3.1', 'To the extent that Section 2.5', '限度')]
+    >>> dict(references({'3.1': 'To the extent the law permits, act.'}))
+    {}
+    """
     refs = defaultdict(list)
     for k, v in cl.items():
         for m in REF.finditer(v):
