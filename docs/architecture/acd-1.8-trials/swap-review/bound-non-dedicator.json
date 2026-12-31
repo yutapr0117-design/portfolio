@@ -1,0 +1,13 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "source": "Section 10.1 of ACD-1.4 is narrower — *\"upon You in respect\nof the Work, other than in Your capacity as a Dedicator\"* — and what it leaves are a Dedicator's own undertakings: the one described next (§2.6), and the covenants of §5 as to material of which You are a Dedicator (§4.5).)",
+  "prior": "Section 4.1 of ACD-1.7 is narrower — *\"upon You in respect of Covered Material, other than in Your capacity as a Dedicator, so far as Section 7.2 binds You, or as Section 8 states\"* — and what it leaves are a Dedicator's own undertakings (among them the one described next, §10.4, and the covenants of §§2.5 and 5), the same Dedication as it binds a later owner of the Dedicator's rights and the others §7.2 names, and the disclaimer and limit of liability in §8.)",
+  "trial": "Section 4.1 of the 1.8 draft qualifies that statement. It preserves obligations in Your capacity as a Dedicator and, separately, “even if You are not one, so far as Section 7.2 binds You”. Succession alone does not make someone a Dedicator (§1.3). A successor under §7.2(a) is bound as to what it acquires from the Dedicator after application. The reference to §8 preserves the warranty and liability provisions.)",
+  "evidence": {
+    "4.1": "even if You are not one, so far as Section 7.2 binds You",
+    "1.3": "Neither succession to a Dedicator nor inclusion in Section 7.2 makes a person a Dedicator.",
+    "7.2": "as to what they acquire from the Dedicator after this Dedication is applied"
+  },
+  "risk": "移行表の旧引用は §7.2 の限定句が献呈者の資格にも掛かるように読める。承継だけで献呈者になるという前提なら、受領者の無条件性を過大にも過小にも説明できる。",
+  "test": "同じ複製物を取得するミラーと、権利を取得した承継人を比較する。前者を権利の承継だけを理由とする約束に巻き込まず、後者の拘束を取得範囲で説明できること。"
+}
