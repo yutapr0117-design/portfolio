@@ -37,6 +37,7 @@
 - **想定問答**: `ACD-1.8.review-responses.md`。1.7 の冊を写し、議題 200（1.3 の権限の規則の在りか）と 202（自分の分と代理の分を同じ行為で撤回した場合）の問いを足す。
 - **B6（名）**: 議題 196 の決定の後に段を足す。SPDX の一覧に当てた結果（`KNOWN-LIMITS-DELTA.md` の C）と、商標の登録簿は機械では取れず見ていないこと（4 つの道・2026-12-28）を書く。
 - **`ACD-1.0.objection-map.md`**: 引く条を 1.8 で確かめる（Check 472k）。
+- **§B.0 の特許の反論**。1.4 §8.4 の *Section 8.1 alone governs* を §2.3(a) の文として残さない。*For an automatically modified program, classify the copy under §1.8, test the derivation under §2.3(a), and examine the processing act separately under §2.3(b). Automation alone does not establish the link between the feature and the Work.* 自動変換後のプログラムに無関係な新機能を足した場合を逆側とする。作品そのものの写しが Result でないことから処理行為の許しまで否定しない。
 
 - **9 の日の前に、事実を 1 つずつ確かめる**（材料の作成: OpenAI Codex R27-0048「提出者が開示できる事実だけを残す」・取り込み: Claude ドシエ c6f743）: 出す版の確定と digest、提出する自然人と Steward、**その版の**実際の利用者（草案の試作・適用の版・提出の候補を同じ物と数えない）、レビューの来歴と法律家の関与の有無（無い、と書く）、既存の識別子、隙の証拠と最も近い代替（B10 の H1-f・H1-g）、OSD の 10 項（とくに 3・5・6・9）、解けていない読みの全部（1.8 の開示）。確かめられない物は書かない —— 書けば利用実績や法的レビューが架空になる。
 
