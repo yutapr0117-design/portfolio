@@ -671,7 +671,7 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 
 > **English:**
 >
-> Needed, no. Enough on their own, also no.
+> Separate the drafter’s choice from a recipient’s duties. A distributor of the Work may omit the notice (§10.2). Keeping the words but changing the display font raises a question of visibility. Section 16.4 separately governs distribution of the licence document. Capitals alone settle none of these questions.
 >
 > **Why ACD-1.4 uses them.** The point reviewers raise is whether a disclaimer is *conspicuous*. McCoy Smith, now chair of OSI's License Committee, [asked it of a submission in 2017](rounds/2017-09-license-review-license-zero-reciprocal-observed-17of22.txt#L314-L314), suggested to another in 2020 ["using a different color, or a box, or ALL CAPS"](rounds/2020-01-license-review-mulan-psl-smith-party-bare-license-observed.txt#L80-L80), and in December 2025 told a third that its disclaimers were not conspicuous. ACD-1.4 is plain ASCII text, where colour is not available. It puts §§13.1, 13.2 and 14.1 in capitals.
 >
