@@ -327,13 +327,13 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   5.4  Sections 2.5(d) and 5.1 do not reach:
 
-       (a)  a patent infringement claim outside Sections 2.3 and 2.5(b), or the
-            exercise of trademark or name rights indicating origin, excluding
-            privacy, publicity and personality rights. The trademark and name
-            exception does not cover claims based solely on keeping a notice
-            supplied with the Work, omitting attribution or making a nominative
-            reference under Section 6.2. Nor does it cover obligations to
-            refrain from any of those acts;
+       (a)  a claim for patent infringement outside what Sections 2.3 and 2.5(b)
+            reach, or the exercise of trademark or name rights indicating
+            origin, excluding privacy, publicity and personality rights. The
+            latter exception does not cover claims based solely on keeping a
+            notice supplied with the Work, omitting attribution or making a
+            nominative reference under Section 6.2. It also excludes obligations
+            to refrain from any of those acts;
 
        (b)  a claim for a false statement or representation described in Section
             6.3, or an obligation not to make such a false representation;
