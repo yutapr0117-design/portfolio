@@ -28,7 +28,7 @@ courtesy — a discussion whose subject changes underneath it is not a review of
 |---|---|---|
 | **① 受領** | **公開アーカイブを一次経路として自分で読む**（オーナーの転送を待たない）。`https://lists.opensource.org/pipermail/license-{review,discuss}_lists.opensource.org/` の索引から月次 `.txt` を**ブラウザ相当の UA** で取り、`LICENSES/rounds/<YYYY-MM-DD>-<venue>[-<thread>]-<sent\|<相手>-received>.txt` へ**無改変**で保存する。整形・要約・翻訳・並べ替えをしない | ここで手を入れると、以降のすべての判断が検証不能になる。**アーカイブの方が転送より速い**（オーナー 2026-09-07）。オーナーが貼った全文も同じ規則で保存するが、**出典はアーカイブを優先する** —— 送信控えは手元にしかなく審査者が確かめられないのに対し、アーカイブは**配送された形**であり読み手が実際に読むものだから |
 | **② 分解** | 指摘を 1 件 1 行へ分解し `ACD-1.0.discussion-log.md` に追記。**不利なものから先に**書く | 「同じ趣旨」でまとめない。まとめた瞬間に 1 件が消える |
-| **③ 分類** | 各件を `認めた` / `反論した` / `次版候補` / `撤回検討` / `未回答` のどれかへ（2026-09-28: 旧値 `1.1 候補`。行き先は**現在の草案**の CHANGELIST ＝ いまは `ACD-1.4-CHANGELIST.md`（2026-11-01 訂正: 旧文は `ACD-1.2-CHANGELIST.md` を名指しし、1.2・1.3 の確定後も古い行き先を指していた。**2026-11-23 追記**: 1.4 も 2026-11-23 に確定したので、いまの行き先は `ACD-1.5-CHANGELIST.md`。**2026-12-04 追記**: 1.5 も確定したので、いまの行き先は `ACD-1.6-CHANGELIST.md`）。テキストの欠陥は `errata.md` へ、不利な事実は `against.md` へ**行を足す**（既存行は消さない） | 反論できるからといって against から消さない。status を動かすだけ |
+| **③ 分類** | 各件を `認めた` / `反論した` / `次版候補` / `撤回検討` / `未回答` のどれかへ（2026-09-28: 旧値 `1.1 候補`。行き先は**現在の草案**の CHANGELIST ＝ いまは `ACD-1.4-CHANGELIST.md`（2026-11-01 訂正: 旧文は `ACD-1.2-CHANGELIST.md` を名指しし、1.2・1.3 の確定後も古い行き先を指していた。**2026-11-23 追記**: 1.4 も 2026-11-23 に確定したので、いまの行き先は `ACD-1.5-CHANGELIST.md`。**2026-12-04 追記**: 1.5 も確定したので、いまの行き先は `ACD-1.6-CHANGELIST.md`）。欠陥の文が 1.0 にも在れば `ACD-1.0.errata.md` へ、後継版で入ったなら `ACD-1.1-SELF-AUDIT.md` へ、不利な事実は `against.md` へ**行を足す**（既存行は消さない） | 反論できるからといって against から消さない。status を動かすだけ |
 | **④ 応答** | list へ返す。**答えていない件を答えたことにしない** | 未回答は未回答と書く |
 | **⑤ 改訂** | §2 の版管理に従って次版を作る。**1.0 は触らない** | 凍結解除＝1.0 を編集してよい、ではない |
 | **⑤b 改訂は我々が書く** | 指摘に同意したなら、**改訂版のテキストをこちらが起草して出す**。「直すべきだと思う」と述べるだけ、あるいは**他者に改訂を募る**のは、審査上は改訂していないのと同じ | **実例がある。** Berkeley Artistic V5 の否決理由は *"agreed that a revision was advisable … only solicited others to revise the license and **did not submit an amended version**"* （`review-corpus.md` §1.69）|
@@ -121,7 +121,7 @@ courtesy — a discussion whose subject changes underneath it is not a review of
 | — | `ACD-1.0.against.md`（全ラウンド通し。不利な事実を蓄積） |
 
 **`ACD-1.0` を含むファイル名だけで、内容が 1.0 に限定されると判断しない。**
-提出対象は `submission.md` の `SUBMISSION-TARGET`、欠陥の対象版は errata の各行で確認する。
+提出対象は `submission.md` の `SUBMISSION-TARGET`、欠陥の対象版は正誤表と `ACD-1.1-SELF-AUDIT.md` の各項で確認する。
 過去に送受信した実物は `rounds/` の日付つき記録に保存し、更新される提出材料を
 「その版で出した文面」の代わりにしない。private off-list correspondence は同 README の例外に従う。
 
@@ -293,7 +293,7 @@ ACD-1.0 向けの完成メールから、提出対象 ACD-1.4 の事実と根拠
 | # | 移る前に真であること | どう確かめるか |
 |---|---|---|
 | 1 | 知っていて開示していない不利な事実が無い | `against.md` —— 「不利は先に」の方式そのもの |
-| 2 | 本文の既知欠陥が全件 errata にあり、各々に次版でどうするかが書いてある（2026-09-28 訂正: 旧文は「1.1」と名指ししていたが、1.1 は 2026-09-17 に凍結済みで次版は 1.2）| `errata.md` |
+| 2 | 本文の既知欠陥を両方の記録で照合し、各々に次版でどうするかが書いてある。発見者を問わず、問題の文が 1.0 にもあれば正誤表、後継版からなら自己監査を引く（`FROZEN.md` の 2026-11-23 追記）。同じ指摘は既存の項へ結ぶ | `ACD-1.0.errata.md` と `ACD-1.1-SELF-AUDIT.md` |
 | 3 | 自己申告の件数がすべて実測と一致 | **Check 460**（機械強制。面は増えるので**数も範囲もここに書かない** —— 権威は `checks_license_self_reporting.py` の docstring。2026-09-09 に「面 a〜k」と書いてあったが実体は (l) まで在った）|
 | 4 | 外部の事実がすべて移動時点で再確認済み | `AS-OF.md` の各行の日付 |
 | 5 | `license-review` 宛の文面が、discuss で起きたことの要約を織り込んでいる | `submission.md` §B ＋ `discussion-log.md` §3（沈黙で終わったなら「反応は無かった」と書く） |
