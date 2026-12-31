@@ -546,11 +546,11 @@ disclosed**, and this list is the wrong place to argue.
   endorsement or association. It is therefore too broad to say an adopter cannot identify
   what it adopted. The historical notice also named the trademark carve-out while omitting
   the wider limits in Section 11.4 until errata E29 (`against.md` #173).
-- **No provenance or disclosure requirement for AI output.** Section 6.4 says that, to the fullest extent the law permits, no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of a model, output or other data resulting from Computational Use of the Work *(2026-11-29: matched to the ACD-1.4 text.)*; requiring their labelling would contradict the licence's central purpose.
-  **Cost:** it sits against the direction transparency regulation is moving, and a reviewer
-  may read it as the licence declining a duty the law is about to impose. **The answer is that
-  a licence condition and a statutory duty are different instruments — but the tension is
-  real, and it is not resolved by pointing at OSD 6.**
+- **AI output and disclosure.** For a copy of the Work embedded in an output, [§10.2](ACD-1.4.txt#L475-L478) requires no notice from a recipient.
+  For a resulting model or output, [§6.4](ACD-1.4.txt#L357-L364) expressly dispenses with disclosure and attribution under this Dedication. Its treatment of claims refers to this instrument and the Dedicator’s Covered Rights.
+  Neither provision decides whether a separate statute or a third party's rights require disclosure.
+  **Cost.** A buyer seeking a record of the origin of generated code cannot rely on ACD-1.4 to obtain it.
+  [Section 9.4](ACD-1.4.txt#L463-L466) preserves the facts of origin without supplying that record.
 
 ### 4a. Which track this submission is on, and what it does not ask for
 
