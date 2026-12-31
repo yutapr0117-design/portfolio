@@ -1,0 +1,32 @@
+Subject: [PATCH proposal] §10.2 受領者の合理的理解が権限や公開要件を代替しないことを示す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-49 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +6 words (5255 total)
+
+判断理由　unless が、受領者の合理的理解さえあれば代理権や所定の公開なしに適用できる独立経路にも見える。通知の写しを公開する資料庫と、本当に権限を持つ公開者を区別する必要がある。
+
+対照例　同じ見た目の資料ページで、保存のみを委任された者と、適用する権限まで与えられた者を比べる。受領者の外見上の理解をそろえても権限の確認は残る。
+
+受け手への影響・留保　外観に依拠した第三者への別法上の救済は判断しない。もとの権限ある献呈まで打ち消さない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -531,10 +531,11 @@
+        a Dedicator, is sufficient notice of this Dedication, whose terms apply
+        in full even without an accompanying copy of this text. The Dedicator
+        adopts such a notice as the Dedicator's signature, to the fullest extent
+-       the law permits. Neither passing on or recording another person's notice
+-       with the material it applies to, nor mentioning this Dedication, applies
+-       it to anything unless done in a way that a reasonable recipient would
+-       understand as applying it. Leaving in place a notice received with
++       the law permits. For application by notice, forwarding or recording
++       another person's notice with the material it covers, or mentioning this
++       Dedication, applies it only if a reasonable recipient would so
++       understand the act and the requirements above for authority and making
++       available are met. Leaving in place a notice received with
+        material, even when adding material of one's own beside it, is not by
+        itself making anything available with such a notice. At the time Section
+        10.2 states, a notice that a Dedicator places applies this Dedication to
