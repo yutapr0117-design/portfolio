@@ -80,7 +80,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        other data, in each case resulting, directly or indirectly, from
        automated processing of the Work. A copy of the Work in any form,
        including object code compiled from it and a copy contained in a Result,
-       is not itself a Result.
+       is not itself a Result. Only the copy is excluded.
 
   1.9  "Computational Use" means any automated processing of the Work, including
        reproduction, indexing, retrieval, analysis, text and data mining, and
