@@ -521,6 +521,12 @@ tdm, ml, train, model, param, output, art4 = (nz(k) for k in
     ("tdm", "ml", "train", "model", "param", "output", "art4"))
 mention = [r for r in rows if r[2].startswith("M-")]
 
+# 3.28.0 と 3.29.0 の差分説明を、現在の集計から逆算できる場合にだけ載せる。
+if ({i for i in NEW5 if i in cnt and cnt[i]["patent"]} != {"CDDL-1.1"}
+        or set(NEW5) - set(ids) or set(NEW5).intersection(output)
+        or (N - by["0"] - 1 + 11, len(output) + 12) != (92, 30)):
+    raise SystemExit("旧149件への換算が成立しない。追加5件の寄与と旧測定の説明を再確認すること")
+
 # **2026-09-25 に本文を読んで「語は在るが概念は無い」と判定した命中の全集合**（3.29.0）。
 #   下の「誤命中」節と (a) / (c) の結論文（「AI を名指しする本は 0 本」「モデル・パラメータを名指しする
 #   許諾は 0 本」「art4 の命中は全て自条番号」）は、**この集合を読んだ結果を固定の文で書いている**。
