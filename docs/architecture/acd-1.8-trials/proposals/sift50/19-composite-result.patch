@@ -1,0 +1,29 @@
+Subject: [PATCH proposal] §1.8 内包された複製とそれを含む独立した分析結果を別々に分類する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-19 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +6 words (5255 total)
+
+判断理由　同じ自動分析の出力に入力コードを一部添付したとき、複製の除外が外側の分析値にまで及ぶ読みでは、結果に関する許諾が包装方法に左右される。
+
+対照例　統計データだけの報告書と、その末尾に入力の抜粋もある報告書で統計部分の扱いをそろえる。コンパイルしただけのコードは引き続き複製として扱う。
+
+受け手への影響・留保　ほかのデータには依然として自動処理との因果関係が必要。原文を別ファイルに詰めるだけで新たな特許許諾を得る根拠にしない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -78,9 +78,9 @@
+ 
+   1.8  "Result" means any model, parameter set, weight, embedding, output, or
+        other data, in each case resulting, directly or indirectly, from
+-       automated processing of the Work. A copy of the Work in any form,
+-       including object code compiled from it and a copy contained in a Result,
+-       is not itself a Result.
++       automated processing of the Work. A copy of the Work in any form,
++       including object code compiled from it, is not itself a Result. Its
++       inclusion in other data does not disqualify those data as a Result.
+ 
+   1.9  "Computational Use" means any automated processing of the Work, including
+        reproduction, indexing, retrieval, analysis, text and data mining, and
