@@ -75,6 +75,12 @@ def fetch():
         except ValueError as exc:
             print(f"STOP: {exc}; no census sources were written", file=sys.stderr)
             return 2
+        version, released = idx.get("licenseListVersion"), idx.get("releaseDate")
+        if not isinstance(version, str) or not version.strip():
+            raise ValueError("SPDX の版が無い")
+        if not isinstance(released, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", released[:10]):
+            raise ValueError("SPDX の公開日が無いか形式が違う")
+        datetime.date.fromisoformat(released[:10])
         all_ids = [l.get("licenseId") for l in approved]
         if (any(not isinstance(lid, str) or not lid or "/" in lid or "\\" in lid for lid in all_ids)
                 or len(set(all_ids)) != len(all_ids)):
