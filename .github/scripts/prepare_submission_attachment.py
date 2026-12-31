@@ -86,6 +86,10 @@ def save(root: Path, directory: Path, version: str, body: bytes, inputs: dict[Pa
         temp.write(body)
         temp.flush()
         os.fsync(temp.fileno())
+        # Check what the same open file returns before exposing the final name.
+        temp.seek(0)
+        if temp.read(len(body) + 1) != body:
+            raise ValueError("attachment read-back differs from the frozen body")
         if any(path.read_bytes() != before for path, before in inputs.items()):
             raise ValueError("submission inputs changed during preparation; run again")
         os.link(temp.name, output)  # Fails for an existing file, directory or symlink, including a race.
@@ -228,6 +232,34 @@ def self_test() -> int:
                 assert not list(out.glob(".acd-attachment-*"))
             except (AssertionError, OSError, ValueError) as exc:
                 failed.append(f"{case}: {type(exc).__name__}: {exc}")
+
+    # Keep input bytes fixed. Simulate an output shorter than requested,
+    # and a different first byte with the original length.
+    from unittest.mock import patch
+    for label in ("short output", "same size, different bytes"):
+        cases.append(label)
+        with tempfile.TemporaryDirectory(prefix="acd-reread-") as tmp:
+            out = Path(tmp)
+            fixture = b"fixed attachment\n"
+
+            def change_output(fd):
+                if label == "short output":
+                    os.ftruncate(fd, len(fixture) - 1)
+                else:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    os.write(fd, b"X")
+
+            try:
+                with patch.object(os, "fsync", side_effect=change_output):
+                    save(out / "repo", out, "ACD-9.9", fixture, {})
+            except ValueError as error:
+                if str(error) != "attachment read-back differs from the frozen body":
+                    failed.append(f"{label}: unexpected diagnostic")
+            else:
+                failed.append(f"{label}: accepted")
+            if list(out.iterdir()):
+                failed.append(f"{label}: output or temporary file retained")
+
     print(f"attachment-self-test: {len(cases) - len(failed)}/{len(cases)} passed")
     for failure in failed:
         print(f"FAIL: {failure}")
