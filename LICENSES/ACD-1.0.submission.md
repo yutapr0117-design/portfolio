@@ -338,8 +338,10 @@ this one should be listed.
    PY
    ```
 
-3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+3. Run `npm run verify` and require exit 0. This checks the representations and references
+   covered by the repository tests. A consistent error can survive in all of them. Read the
+   proposed attachment itself against the claims in §B.0, especially the limits of §8.4.
+   If a summary gives wider rights than the attachment, correct the summary before sending.
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    Check the outgoing message against §A.0. Does it give a working contact for both roles?
