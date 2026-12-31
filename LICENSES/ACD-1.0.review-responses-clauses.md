@@ -294,7 +294,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 
 > **English:**
 >
-> It is not, and an earlier draft over-claimed here; that was corrected before submission. ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. ACD-1.4 Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
+> Identify whose rights the signal invokes. A host may set a header for the Dedicator or reserve rights of its own. Identical headers need not represent the same rightsholder. ACD-1.4 §6.2 states the Dedicator’s position for its own Covered Rights and patent claims. ACD-1.4 Section 6.3 distinguishes the power to withdraw a reservation from the Dedicator’s disclaimer of reliance. The disclaimer applies in every case. Another rightsholder’s reservation made under its own rights remains outside the Dedicator’s withdrawal power, even if both parties’ material appears in one dataset.
 
 **Q. §6.2 が扱っているのは仮想の問題ではないのか（誰が signal を置いたかなど、実際に争われるのか）。**
 
