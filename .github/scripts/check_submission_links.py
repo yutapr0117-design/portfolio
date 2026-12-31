@@ -42,12 +42,29 @@ PUBLIC_PATHS = {
     'opensource.oracle.com': ('/licenses/upl/',),
     'oss.oracle.com': ('/licenses/upl/',),
 }
+URL_TEMPLATES = {
+    'https://yutapr0117-design.github.io/portfolio/LICENSES/{version}.txt': 'template-version',
+    'https://lists.opensource.org/pipermail/license-review_lists.opensource.org/<YYYY>-<Month>.txt':
+        'template-archive-month',
+}
 START = re.compile(r'https?://', re.I)
 BARE_STOP = re.compile(r'[\s`<>"|\\\x00-\x1f\x7f。、「」『』（）]')
 
 
 def links(text: str, source: str) -> list[dict]:
-    """区切り内の値を全体で拾う。裸の URL だけは明示的な散文の区切りで終える。"""
+    """区切り内の値を全体で拾う。裸の URL だけは明示的な散文の区切りで終える。
+
+    >>> base = 'https://yutapr0117-design.github.io/portfolio/LICENSES/'
+    >>> links(base + '{version}.txt', 's')[0]['extraction_issue']
+    'template-version'
+    >>> links(base + 'ACD-1.4.txt', 's')[0]['extraction_issue'] is None
+    True
+    >>> allowed_url(base + '{typo}.txt')[1]
+    'unsupported-path-character'
+    >>> sample = 'https://lists.opensource.org/pipermail/license-review_lists.opensource.org/<YYYY>-<Month>.txt'
+    >>> links('`' + sample + '`', 's')[0]['extraction_issue']
+    'template-archive-month'
+    """
     out = []
     for match in START.finditer(text):
         start = match.start()
@@ -86,6 +103,9 @@ def links(text: str, source: str) -> list[dict]:
                 value = value[:-1]
             if value.endswith(('.', ',', ';')):
                 issue = 'ambiguous-terminal-punctuation'
+        # 置換前の例を誤植と区別する。check 対象には昇格させない。
+        if not issue:
+            issue = URL_TEMPLATES.get(value)
         out.append(dict(url=value, source=source, line=text.count('\n', 0, start) + 1,
                         extraction_issue=issue))
     return out
