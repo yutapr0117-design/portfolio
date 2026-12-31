@@ -81,7 +81,7 @@
 8. 1.7 の継続・分割の出願（+12）—— 2 度目の反例で「採らない」。開示の 25 項へ。
 
 語で閉じない（開示に残す）: 7.2(b) が買った特許の分だけ縛るか・速さの下限・先の譲渡や担保と後の献呈の優劣（LH-100・LH-104 の型）。
-- 3: "exhaustion of rights" を逐語で引く 5 か所（CHANGES-ACD-1.7.txt の 1.7-42・CHANGES-ACD-1.7-FROM-1.0.txt の 44・known-limits 34・ACD-1.7-UNIQUE-READING.md 78 行・ACD-1.7-FIRST-CLARITY-TRIAL.md 354 行の T493）、known-limits 26 の "when it first reaches the right" の言い換え。
+- 3: 消尽は `CHANGES-ACD-1.7.txt` の 1.7-43 と `CHANGES-ACD-1.7-FROM-1.0.txt` の 45 で照合する。どちらも “Exhaustion,” で始まる要約で逐語の置換は不要。開示 34 は消尽を引かず、供給に係る語を引く（9 と `KNOWN-LIMITS-DELTA.md` A）。逐語照合は ACD-1.7-UNIQUE-READING.md の当該行と ACD-1.7-FIRST-CLARITY-TRIAL.md の T493 で別に行う。2.2 の言い換えも別に確認する。
 - 4: 1.7 の known-limits の狭い通知の項と UNIQUE-READING の 10.2 の行、CHANGES-ACD-1.7.txt の 10.2 の項の言い換え、10.1 の "by name and version" を引く所。
 - 5: 1.8 の識別子を引く所すべて（FROZEN・SUBMISSION-TARGET・REUSE の注釈・適用の通知・SPDX の行・README と入口の版の名）。適用の通知を照らす道具は機械層が先に両方の形を読むよう直す。
 - 6: 開示 §2 の 2 項（7.1 を外して 5.2 だけに）・34 行の Item 2・LH-4（場所を 5.2 へ・7.1 は 1.8 で閉じた）・LH-118 の根拠の引用・ACD-1.6-UNIQUE-READING.md の 5.4(a) の行。
