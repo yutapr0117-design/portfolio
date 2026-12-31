@@ -322,8 +322,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        information to forbid either.
 
   5.3  The Dedicator covenants not to assert that, for want of consideration or
-       formality, this Dedication is revocable or ineffective. To the fullest
-       extent the law permits, the Dedicator is estopped from doing so.
+       formality, this Dedication or any part of it is revocable or ineffective.
+       To the fullest extent the law permits, the Dedicator is estopped from
+       doing so.
 
   5.4  Sections 2.5(d) and 5.1 do not reach:
 
