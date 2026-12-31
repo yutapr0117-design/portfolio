@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -490,6 +490,10 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 > This states the structure rather than the conclusion, because how a prior commitment interacts
 > with a later unconditional grant is exactly the kind of question no lawyer has looked at
 > (`ACD-1.0.jurisdictions.md` §10).
+
+**同じ規格を実装した2社を比べる。** A 社は請求項を所有し、B 社は所有せず再許諾の権限だけを持つとする。B 社が今回の許諾のため別人への支払いを負うなら、§8.5 の支配の定義を満たさない。A 社については所有が別の入口であり、支払いの有無だけでその入口を消す読みにはならない。先約に反する許諾の効力までこの区別で決まるわけではない。
+
+次に、同じ A 社の請求項でも、規格に含まれる別の機能についてのものを分ける。§8.1 又は §8.4 の行為・侵害・由来の要件を満たすかを個別に見る。規格番号が同じという情報だけでは足りない。相談時には宣言書、対象の請求項、実装箇所、許諾時点の支払い・先約の条項を対応させる。
 
 **構造だけ述べて結論を述べていない**のは、`jurisdictions.md` と同じ姿勢による。**助言を得ていない領域で断定しない。** FRAND の約束を持つ請求項を持つなら、適用する前に約束の相手と自分の法務に確かめること（**A32**）。
 
