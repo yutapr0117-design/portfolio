@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -36,6 +36,11 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 | **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **許諾の目的語は Work。** 例えば同じ重みを単独で渡す場合と、元の推論コードも同梱する場合を分ける。後者でコードを動かす行為は Work についての比較に残す。重みだけの利用については、訓練した事実だけでは Work への該当も請求項の要件も決まらない。ACD-1.4 §8.4 がモデルを別に名指す点までが文言上の差である |
 | **CAL-1.0 §3.1(a)** | *"Take any action with the Work that would infringe the **non-patent intellectual property laws of any jurisdiction**"* | **非特許 IP 全般に及ぶ** ——**database 権にも届く。ただし §3.1 は「§4 の遵守を条件とする」** |
 | **CAL-1.0 §3.1(b)/§3.2(a)** | claims *"embodied in the Work as distributed by Licensor"*、かつ **combination で初めて侵害されるクレームは明示的に除外** | 除外は modification / combination **によってのみ侵害される請求項**に限られる。§2.1 は原則として Modified Work も Work に含めるため、モデルという分類だけで特許許諾の内外は決まらない。§3.1(b) と §3.2(a) を請求項ごとに適用する（[原文](https://opensource.org/license/CAL-1.0)） |
+| **[CAL-1.0](https://opensource.org/license/CAL-1.0) §3.2(b)** | *"except to the extent necessary to comply with the attribution conditions in section 4.1 of this License"* | **上の「非特許 IP 全般」の限界。** §3.1(a) の法域は *"to which You are subject"* と続く。§3.1 は §3.2 に従い、許諾者の商標・サービスマーク・ロゴは左の必要な範囲を除いて許諾しない。 |
+
+**同じロゴを広告にも使えるか。** 甲も乙も同じ未改変の Work を同じ Recipient に渡し、ソース中の著作者表示に含まれる許諾者のロゴを含めてその表示を保持し、受領者に届ける。乙だけが自社の広告にもそのロゴを掲げる。
+CAL §4.1 はソース提供を扱い、§4.1.1 は Notices へのネットワーク経由のアクセスにも触れる。表示の保持・提供を求めるのは §4.3 である。§3.2(b) が名指すのは §4.1 のままである。仮に表示の保持に必要なロゴ利用を例外に含めても、乙の広告への追加利用までその例外では説明できない。
+[ACD-1.4 §10.2](ACD-1.4.txt#L475-L478) は表示の複製を求めず、[§§11.1–11.3](ACD-1.4.txt#L499-L517) はロゴの権利を与えない一方、出所を正しく名指すことを制限せず、元の表示を残すだけで虚偽の推薦表示とは扱わない。この例で確かめられる差は、表示を残す義務の有無である。広告の適法性も、データベース権の許諾が ACD に固有だという結論も、ここからは出ない。
 
 ### そこから出る gap —— 1 文で述べられる
 
