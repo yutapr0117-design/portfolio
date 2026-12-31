@@ -495,6 +495,19 @@ def _unread_guard():
 _unread_guard()
 
 
+def _check_patent_labels():
+    assigned = {}
+    for label, group in (("免責", MENTION_DISCLAIMER), ("留保", MENTION_RESERVE),
+                         ("方針", MENTION_POLICY), ("選択式", OPTIONAL), ("不行使", NONASSERT)):
+        for lid in sorted(group):
+            if lid in assigned:
+                raise SystemExit(f"特許区分の重複 {lid}: {assigned[lid]} / {label}")
+            assigned[lid] = label
+
+
+_check_patent_labels()
+
+
 def pclass(i):
     if cnt[i]["patent"] == 0: return "0"
     if i in MENTION_DISCLAIMER: return "M-免責"
