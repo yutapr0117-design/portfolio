@@ -470,6 +470,8 @@ def lh_ids(cell: str) -> list[int]:
 
     >>> lh_ids("LH-66・69・70・77（1 回目の LH-8・14・6 から分けた）・LH-82〜85（読みの回の外）")
     [66, 69, 70, 77, 82, 83, 84, 85]
+    >>> lh_ids("LH-7〜LH-10（LH-2 から分けた）・LH-12～14")
+    [7, 8, 9, 10, 12, 13, 14]
     >>> lh_ids("LH-67, LH-68")
     [67, 68]
     >>> lh_ids("—")
@@ -477,12 +479,12 @@ def lh_ids(cell: str) -> list[int]:
     """
     flat = re.sub(r"（[^）]*）|\([^)]*\)", " ", cell)
     out: list[int] = []
-    for m in re.finditer(r"LH-(\d+)((?:\s*[・,、]\s*(?:LH-)?\d+|\s*[〜~-]\s*\d+)*)", flat):
+    for m in re.finditer(r"LH-(\d+)((?:\s*[・,、]\s*(?:LH-)?\d+|\s*[〜～~-]\s*(?:LH-)?\d+)*)", flat):
         cur = int(m.group(1))
         out.append(cur)
-        for sep, n in re.findall(r"\s*([・,、〜~-])\s*(?:LH-)?(\d+)", m.group(2)):
+        for sep, n in re.findall(r"\s*([・,、〜～~-])\s*(?:LH-)?(\d+)", m.group(2)):
             n = int(n)
-            out += list(range(cur + 1, n + 1)) if sep in "〜~-" else [n]
+            out += list(range(cur + 1, n + 1)) if sep in "〜～~-" else [n]
             cur = n
     return out
 
