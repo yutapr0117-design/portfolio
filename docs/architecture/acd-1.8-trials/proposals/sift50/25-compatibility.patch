@@ -1,0 +1,31 @@
+Subject: [PATCH proposal] §2.3(a) 機材の併記と共同使用の記録を特許の組合せ要件で分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-25 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +8 words (5257 total)
+
+判断理由　documented は共同使用を記録する場合と、別々に説明した装置を一冊に載せる場合とで差がある。文書の編集で、同じコードの許諾が変わる読みを狭めたい。
+
+対照例　互換性を想定できず専用設計もない二機器について、資産台帳の並記と実際の接続手順を比較し、記録の対象が共同使用だった方だけをこの肢で拾う。
+
+受け手への影響・留保　判断対象を Work に固定するため、独立部品だけの設計を重く見る読みは弱まる。寄与者の組合せを限る末段は保つ。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -161,10 +161,10 @@
+        applied or at any later time, and that such an act would infringe, on any
+        theory:
+ 
+-       (a)  as to the Work or anything derived from it, where the infringement
+-            is caused by subject matter in the Work, alone or combined with
+-            material with which it is designed, documented, or reasonably
+-            expected to be used; or
++       (a)  as to the Work or anything derived from it, where subject matter
++            in the Work causes the infringement, alone or combined with
++            material for which the Work is designed, with which its use is
++            documented, or with which it is reasonably expected to be used; or
+ 
+        (b)  as to Computational Use or a Result, where the infringing feature is
+             one that the Work teaches or embodies, that is extracted from its
