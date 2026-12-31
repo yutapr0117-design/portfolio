@@ -355,10 +355,11 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > a term. Section 4.2 permits distribution of the modified source tree and its compiled form. ACD imposes no patch-only distribution scheme. The naming rule for a modified licence document is confined to that document (§§10.5, 16.6).
 >
 > **5. No discrimination against persons or groups.** "You" is defined in
-> Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
-> excluded anywhere in the text, and Section 4.3 says in terms that the licence
-> is not conditioned on the identity, character or purpose of the user or on any
-> restriction as to persons or groups.
+> [§1.6 of ACD-1.4](ACD-1.4.txt#L102-L107) (§1.4 in ACD-1.0).
+> [Section 4.3](ACD-1.4.txt#L234-L240) rules out conditions based on identity,
+> character, persons or groups. It also names size, revenue, scale of use
+> and users served. A small provider that grows into a large commercial
+> service crosses no licence threshold on any of those measures.
 >
 > **6. No discrimination against fields of endeavour.** Section 4.1 is granted
 > for any purpose, and Section 4.3 excludes any condition on field of use or
