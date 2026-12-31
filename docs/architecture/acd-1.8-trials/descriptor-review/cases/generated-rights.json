@@ -1,0 +1,23 @@
+{
+  "focus": "Generated material · later recognition",
+  "question": "A generated module was edited by a person and a court later recognises a right held by D. Did the earlier non-assertion establish that no such right could exist?",
+  "fields": {
+    "/machineGeneratedMaterial/rightAssertedByDedicator": {
+      "1.4": [
+        "9.2",
+        false
+      ],
+      "1.6": [
+        "3.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "3.2": "subsists or is later held to subsist",
+    "1.6": "whether or not presently known or subsisting",
+    "8.1": "DOES NOT WARRANT ANY RIGHT'S EXISTENCE"
+  },
+  "reading": "Keep non-assertion, absence of a representation and coverage of later-recognised rights distinct. Check the scope of Covered Rights and whether D holds the particular right. Preserve independent third-party claims for separate review.",
+  "reject": "A machine-generated label certifies public-domain status in all jurisdictions."
+}
