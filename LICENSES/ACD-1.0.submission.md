@@ -104,6 +104,7 @@ Short Identifier:               ACD-1.4
 Copyleft:                       No
 Legacy or New:                  New License
 Drafted By Lawyer:              No
+Legal Review of ACD-1.4:        None
 Approved or Used by Projects:   One — the submitter's own repository, from 2026-11-23 to
                                 2026-12-04; it applies a later version now, so none today
 License URL:                    https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt
@@ -113,6 +114,8 @@ ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-1
 Third-party Endorsement:        None (no Debian, FSF or Fedora review)
 Proposed Tags:                  None
 ```
+
+If advice arrives, update the review field and §B.0 item 2 together. Give the version, clauses and jurisdictions covered, and any limits on the opinion. Review of one clause need not change the drafting answer or establish review of the whole text.
 
 **Two limitations are disclosed in that block:** no lawyer drafted or reviewed the licence,
 and no project applies this version now: the only one that has is the submitter's own. They are reasons to prepare substantive
