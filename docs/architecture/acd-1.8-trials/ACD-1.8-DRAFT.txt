@@ -234,11 +234,11 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        the Work. The Dedicator consents, at any time, even after the Dedicator's
        death, to every act or omission, by You or by anyone who receives Covered
        Material from anyone, that would otherwise infringe them, whether
-       foreseen or not. Examples include omitting authors' names, modifying,
-       translating, training models and combining with other material. This
-       waiver, this consent and Section 2.5(c)'s covenant exclude the
-       Dedicator's other material, except as to any part of it as contained in
-       the Work.
+       foreseen or not. Examples include omitting authors' or performers' names,
+       modifying or translating the Work, adapting a recorded performance in it,
+       training models and combining materials. This waiver, this consent and
+       Section 2.5(c)'s covenant exclude the Dedicator's other material, except
+       as to any part of it as contained in the Work.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
        authorisation, withdrawal, disclaimer, limitation, and covenant in this
