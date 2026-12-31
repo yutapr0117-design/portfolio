@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -457,6 +457,17 @@ licence and withdraw. Stating that criterion makes clear that the submission is 
 rather than an advocacy exercise. Compare the actual texts and effects before treating a candidate as
 equivalent. The former reference to "all three properties in section 1" came from the older
 Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current submission material.
+
+**A practical substitute can undermine the case before this trigger is met.**
+Take the same supplier, patent claim, trained model and sale. Check what
+[0BSD](https://opensource.org/license/0BSD) supplies on its own. Then examine any
+separate patent permission actually offered, including who can give it, whether
+it covers that sale, who can rely on it and when it can end. Do not credit a
+hypothetical promise to a supplier who never made it. If the two instruments
+together meet the demonstrated need, record that result against the need for a
+new licence even if neither instrument alone meets the recorded withdrawal test.
+Approval of the base licence does not establish approval of the supplement.
+See [B10, H1-g](ACD-OSI-BOTTLENECKS-B10.md) and the [new-licence standards](https://opensource.org/licenses/review-process).
 
 Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md)
 **Q20**, in Japanese; that entry holds the full set):
