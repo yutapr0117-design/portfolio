@@ -146,6 +146,12 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
     return sources
 
 
+def terms_for_search(source: str) -> str:
+    """Use the same standalone heading rule for the scope and express-grant reports."""
+    boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", source)
+    return " ".join((source[boundary.end():] if boundary else source).split())
+
+
 def express(rows: list[str], sources: dict[str, str]) -> int:
     ids = []
     for ln in rows:
@@ -165,10 +171,7 @@ def express(rows: list[str], sources: dict[str, str]) -> int:
             print("# Same bytes  " + ", ".join(names))
     missing = []
     for lid in sorted(ids):
-        t = " ".join(sources[lid].split())
-        boundary = re.search(r"(?m)^\s*TERMS AND CONDITIONS\s*$", sources[lid])
-        if boundary:
-            t = " ".join(sources[lid][boundary.end():].split())
+        t = terms_for_search(sources[lid])
         m = next((m for m in (rx.search(t) for rx in EXPRESS_COND) if m), None)
         print(f"{lid}: {m.group(0) if m else '(none found)'}")
         if not m:
@@ -223,7 +226,7 @@ def main() -> int:
         return 2
     unconditional = []
     for lid in beyond:
-        t = " ".join(sources[lid].split())
+        t = terms_for_search(sources[lid])
         c = next((m for m in (rx.search(t) for rx in COND) if m), None)
         e = next((match for match in TERM.finditer(t)
                   if not re.search(r"(?:never|not)\s+$", t[:match.start()], re.I)), None)
@@ -258,6 +261,9 @@ def source_selftest() -> int:
         ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
         ("invalid UTF-8 selected", normal + b"\xff", other, 2, None),
         ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
+        ("preamble only", normal + b"\nTERMS AND CONDITIONS\n" + other, other, 1, None),
+        ("operative notice", other + b"\nTERMS AND CONDITIONS\n" + normal, other, 0, None),
+        ("inline heading words", normal + b" See TERMS AND CONDITIONS below.", other, 0, None),
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
