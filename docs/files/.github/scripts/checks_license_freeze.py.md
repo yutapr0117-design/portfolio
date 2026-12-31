@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-30
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/FROZEN.md
 ---
 
@@ -21,7 +21,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ## Constraints
 
-Check 453cは草案の再投稿の選択も10個の一時ファイルで検査する。記録の順序が変わっても最新の投稿から30日を数え、別の節のURLを借りず、不正または曖昧な投稿記録を古い記録で代用しない。
+Check 453c は一時ディレクトリで草案の投稿記録を検査する。投稿当日と翌日の拒否は通し、投稿に先立つ拒否（未来の投稿を含む）、同じ節の複数の拒否、URL に併記した壊れた拒否日では止まることを、仮の stub・在庫・決定を用いて確かめる。記録の順序が変わっても最新の投稿から30日を数え、別の節のURLを借りず、不正または曖昧な投稿記録を古い記録で代用しない。
 - Check 490 の節数導出は、CLAUSE-MAP が無い版は直前の節数を使う。不正な既存表は490cの誤りを残し、対応先がすべて `—` の表も検査を落とさず節の不足として照合する。
 - Check 453 / 453d は `_lib_freeze_data.freeze_rows` が読む一意で完了した表を使う。表外の pin で欠落を補わず、重複表・未完了表・不正行を拒否する。13条件の合成対照を Check 453 で実行し、次版の正当な追記も維持する。
 #5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
