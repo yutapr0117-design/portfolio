@@ -16,7 +16,7 @@ THIRD（`ACD-1.4-THIRD-CLARITY-TRIAL.md`）にあった第 19 節を 2026-11-18 
 ### 19.1 §1〜§4（portfolio-1c・main の 1.4 草案・T96 の前）
 
 - §1.3（1.0 では §1.2） | 別の読み: *"any collection or compilation of these"* の *these* が、列挙した種類でなく素材一般を指し、Work の外の素材との集合物まで Work になる | 一意 | 根拠: *these* は直前の列挙を受け、Work は *"the material to which the Dedicator has applied this Dedication"* に限られる（§2.7・§16.2 の適用の範囲。E61 で *in whole or in part* を外した）
-- §1.4 第 1 文 | 別の読み: *"holds or may hold … in it"* の *it* が Dedication を指す | 一意 | 根拠: Dedication に権利を持つ読みは意味を成さず、§1.5 の *"in the Work"* と揃う
+- §1.4 第 1 文 | 別の読み: *"holds or may hold … in it"* の *it* が Dedication を指す | 一意 | 根拠: Dedication に権利を持つ読みは意味を成さず、§1.5 の *"in the Work"* と揃う。**凍結後の照合（1.4）**　対象を Work と決めても、全てが機械生成で適用者に現在も将来も列挙された権利が無い場合には *to the extent* が残る。何も移らなくても適用者が約束を負う読みと、Dedicator となる範囲自体が空で §5.1 の約束も出ない読みがある。一部でも権利を持つ場合と分ける（[E93](ACD-1.0.errata-2.md#L50)）。
 - §1.6 第 3 文 | 別の読み: *"on whose behalf it acts"* の *it* が permission を指す | 一意 | 根拠: §1.6 の同じ文 —— *acts* の主語は同じ節の *an automated system*
 - §1.7 | 別の読み: 列挙の後ろの *"resulting from that processing"* が最後の *other data* だけに掛かる（last antecedent rule）—— どのモデルの作成・頒布・使用も Computational Use になる | 試作 T96 で入った | 根拠: §1.7 は *"other data that results from that processing"*（関係節が *any* の束ねる名詞の束に付く）、§6.4・§8.4 は *"in each case resulting from"*（30 の反例で §1.7 だけ形を変えた・§15.31）
 - §2.2 第 2 文 | 別の読み: *"any copy of the Work that has been made available"* の *that has been made available* が *Work* でなく *copy* に掛かり、Dedicator がまだ頒布していない写しには後から条件を付けられる | 一意 | 根拠: どちらの掛かり方でも、頒布された写しには条件を付けられない。*Work* に掛ける読みの方が受け手に多く与えるので、§15.1 *"the reading that grants more to You prevails"* がそれを選ぶ
