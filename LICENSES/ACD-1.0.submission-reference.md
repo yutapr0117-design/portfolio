@@ -218,7 +218,7 @@ machine-generated material (§9), moral rights (§12), and rules governing the d
 (§16). **That is a long list, and the objection is not answered by saying the list is long for
 good reasons.** It is answered, if at all, by what kind of thing each item is.
 
-**The objection has two parts, and the distinction below answers only the first.** The second is that applying a licence and optionally stating a waiver in the same document is an unnecessary complication. It can be read to reach ACD's dedication (§3) beside its licence (§4). The only reason this section gives for keeping those together is Section 2.4, below, and a reviewer may find that it does not answer the point.
+**The objection has two parts, and the distinction below answers only the first.** The second is that applying a licence and optionally stating a waiver in the same document is an unnecessary complication. It can be read to reach ACD's dedication (§3) beside its licence (§4). For the submission candidate, test a publisher willing to license but unwilling to surrender its rights. [Sections 3.1–3.3](ACD-1.4.txt#L205-L217) give it no election to omit surrender where effective. [Section 4.4](ACD-1.4.txt#L242-L246) lets a recipient rely on the licence without deciding whether surrender succeeded. The cost of that design is that the publisher cannot select a licence-only form of ACD-1.4.
 
 **The distinction I am relying on is between a purpose and a right.** What the first part names
 is a *provenance-identification system* — an informational mechanism that is not a grant, not a
