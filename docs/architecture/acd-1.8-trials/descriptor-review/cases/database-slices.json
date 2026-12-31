@@ -1,0 +1,23 @@
+{
+  "focus": "Database rights · repeated extraction",
+  "question": "A sync client extracts small daily deltas and recombines them into a public mirror. Where does each step find support in the trial?",
+  "fields": {
+    "/permissions/databaseExtraction": {
+      "1.4": [
+        "7.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.6": "sui generis database rights, rights against unfair extraction",
+    "2.2": "extract, re-utilise",
+    "6.1": "makes no representation that the Work is free of such rights"
+  },
+  "reading": "Locate the database and unfair-extraction rights in §1.6 and extraction and re-utilisation in §2.2. Check D’s rights in the collection separately from independent rights in each entry. Quote no carried-over quantity threshold.",
+  "reject": "The successor clause supplies a database licence and clears the copyright of every record."
+}
