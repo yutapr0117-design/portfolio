@@ -156,6 +156,9 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     spans, start = list(fences), 0
     spans.extend(m.span() for m in re.finditer(r"(?:\A|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+", line))
     spans.extend(m.span(1) for m in re.finditer(r"\]\(([^()\s]+)\)", line))
+    # 山括弧で囲まれた宛先や括弧付きアンカー、タイトル付きリンクでも宛先は原文のまま。
+    spans.extend(m.span(1) for m in re.finditer(
+        r"\]\(\s*(<[^<>\n]+>|(?:[^()\s]|\([^()\s]*\))+)(?=\s|\))", line))
     inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”|「[^」]*」|『[^』]*』')
     for a, b in [*fences, (len(line), len(line))]:
         spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
