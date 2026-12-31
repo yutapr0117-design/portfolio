@@ -49,10 +49,14 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
         want = int(e.get("count", 1))
         pat = re.compile(_pat(e["old"]), flags)
         if e.get("clause"):
-            m = re.search(rf"(?ms)^  {re.escape(e['clause'])}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
-            if not m:
+            matches = list(re.finditer(rf"(?ms)^  {re.escape(e['clause'])}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body))
+            if len(matches) > 1:
+                problems.append(f"#{i}: 条 {e['clause']} が草案に {len(matches)} 箇所あり対象を選べない")
+                continue
+            if not matches:
                 problems.append(f"#{i}: 条 {e['clause']} が草案に無い")
                 continue
+            m = matches[0]
             seg = m.group(0)
             n = len(pat.findall(seg))
             if n != want:
