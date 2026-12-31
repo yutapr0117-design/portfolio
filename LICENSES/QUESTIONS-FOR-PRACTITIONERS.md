@@ -98,6 +98,8 @@ For an example under §8.4, describe the observable behaviour and the evidence l
 other signal associated with the Work is to be read as a Reservation"*, so far as the Dedicator's
 Covered Rights and patent claims are concerned. Section 6.3 addresses reservations whoever made them, limits withdrawal to the Dedicator’s power and disclaims reliance in every case. For a host-supplied header, record who set the signal and whose rights it represents; the header alone does not answer either question.
 
+**Visible marking.** Use a synthetic scanned page with an opt-out printed inside the image and no separate text layer. Compare intake with text recognition disabled and enabled. At what stage is the message first legible, and can the program distinguish a quotation of someone else's notice from the publisher’s own statement? Record the pixels and extracted text separately. Recognition is evidence of visibility only.
+
 **The question:** which signals do your systems actually read (robots.txt and its AI-specific
 user agents, `ai.txt`, TDMRep, licence fields in a model card or dataset card, C2PA assertions,
 HTTP headers), and when a work carries both this Dedication and such a signal, would your system
