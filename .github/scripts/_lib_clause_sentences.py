@@ -96,6 +96,12 @@ def coordination_gaps(cb: dict, ca: dict) -> list[tuple[str, str, str, str]]:
     候補は 2 種: (i) A と、B を足した条への参照 ("Section 12.2") を同じ文に持ち B を持たない文、(ii) A を含む 3 つ以上の
     列挙 ("x, y, and A") で B を持たない文。どちらも読む候補であって欠陥の証拠ではない。
     返り値: [(条, A, B, 文の抜粋)]
+
+    >>> before = {"2.1": "The covenant.", "4.1": "Old."}
+    >>> trial = {"2.1": "The covenant and the consent.", "4.1": "New.",
+    ...          "6.1": "The covenant in Section 4.1.", "6.2": "The covenant in Section 2.1."}
+    >>> [k for k, *_ in coordination_gaps(before, trial)]
+    ['6.2']
     """
     new_pairs = set()
     for k in ca:
@@ -109,8 +115,9 @@ def coordination_gaps(cb: dict, ca: dict) -> list[tuple[str, str, str, str]]:
             if re.search(rf"\b{a}\b", before) and not re.search(rf"\b{a}\b (?:and|or|nor) (?:the |any )?{b}\b", before):
                 new_pairs.add((a, b, k))
     out = []
-    changed = [k for k in ca if ca[k] != cb.get(k)]
     for a, b in sorted({(a, b) for a, b, _k in new_pairs}):
+        # A reference to an unrelated edit is no evidence of this pair.
+        changed = sorted(k for x, y, k in new_pairs if (x, y) == (a, b))
         # 試作で変わった条のどれかを参照する文 (B は §12.2 に動詞で入り、対の形は §12.4 / §12.5 に在った)
         ref = re.compile(r"\bsections? (?:[\d.]+(?:, | and | or ))*(?:" + "|".join(re.escape(c) for c in changed) + r")\b")
         for k, text in ca.items():
