@@ -192,9 +192,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Apache's patent grant. The offer and the rights held still need to be identified;
 > attaching two files is not a complete description of that arrangement.
 >
-> The difference relevant to ACD's gap claim is therefore an express patent grant
-> without those conditions or termination, including the defined computational-use
-> reach — not an inherent contradiction in the combination. This follows the
+> For a jointly maintained release, identify the patent claims each
+> contributor can license under Apache §3. A release manager’s CC0
+> declaration cannot expand that set. For ACD-1.4 check each Dedicator
+> separately (§§1.4, 2.7, 8.5) before comparing §8.4 and the absence
+> of a retaliation clause. This follows the
 > OR/AND distinction in `gap-measurements.md` Section 1.133. Neither text expressly
 > addresses TDM Reservations, but silence alone does not prove an absence of
 > permission. An approved licence plus an additional patent permission remains
