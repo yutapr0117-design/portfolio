@@ -168,8 +168,29 @@ def authoritative_language_clause(text: str) -> bool:
                           ' '.join(text.split())))
 
 
+def audit_version(args: list[str]) -> str:
+    """Read one version, or use the active draft when no version is given.
+
+    >>> audit_version(["1.4"])
+    '1.4'
+    >>> audit_version(["1.4", "1.7"])
+    Traceback (most recent call last):
+    ...
+    ValueError: expected one N.M version
+    """
+    if not args:
+        return _current_draft_version()
+    if len(args) != 1 or not re.fullmatch(r"[0-9]+\.[0-9]+", args[0]):
+        raise ValueError("expected one N.M version")
+    return args[0]
+
+
 def main() -> int:
-    ver = sys.argv[1] if len(sys.argv) > 1 else _current_draft_version()
+    try:
+        ver = audit_version(sys.argv[1:])
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     path = _path(ver)
     if not path.exists():
         raise SystemExit(f"ERROR: {path.relative_to(ROOT)} does not exist")
