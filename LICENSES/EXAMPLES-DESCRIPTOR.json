@@ -218,9 +218,9 @@
       "observedValue": false,
       "descriptorClause": "13.1",
       "relatedClause": "13.2",
-      "scenario": "A distributor treats a scanned ACD descriptor as a clean-title certificate.",
-      "supportedReading": "The Work is supplied without warranty; section 13.2 addresses claims about the existence or ownership of rights.",
-      "unsupportedInference": "Reading the descriptor confirms clean title or third-party patent clearance."
+      "scenario": "A buyer verifies that the descriptor matches the published copy. Its intake report marks title, non-infringement and local enforceability as certified.",
+      "supportedReading": "A successful file comparison establishes a match. Section 13.2 withholds assurances about rights, ownership, the effect of any section in any jurisdiction and infringement of another person’s rights. Record each legal question independently of the file check.",
+      "unsupportedInference": "Authenticating the descriptor warrants the effectiveness of the dedication locally, or the absence of a warranty proves that a section fails there."
     },
     {
       "version": "ACD-1.4",
