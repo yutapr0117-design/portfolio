@@ -1,0 +1,23 @@
+{
+  "focus": "Reproduction · upstream licence",
+  "question": "D may cache a licensed manual internally. A later amendment permits royalty-free grants to others. What changes when the amendment takes effect?",
+  "fields": {
+    "/permissions/reproduction": {
+      "1.4": [
+        "4.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.1": "Neither reaches a right the Dedicator has under a licence",
+    "2.2": "when Section 2.2 first reaches that right or at any later time",
+    "1.6": "every right in the Work the Dedicator holds or may later hold"
+  },
+  "reading": "The surrender excludes rights held under licence. Test what D can grant under §2.2 at first reach and later, including payment and breach constraints. Do not assume authority for earlier copies from the new amendment.",
+  "reject": "A right to make an internal copy automatically carries a right to authorise public mirrors from day one."
+}
