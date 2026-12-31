@@ -1,0 +1,23 @@
+{
+  "focus": "OSD 6 · fields of endeavour",
+  "question": "A laboratory moves from a small free trial to industrial simulation on its own machines. Does the provider’s paid compute tier narrow the local permission?",
+  "fields": {
+    "/reservationsAndLimits/fieldOfUseRestriction": {
+      "1.4": [
+        "4.3",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "4.2": "jurisdiction, purpose, scale",
+    "5.1": "by contract, terms of service",
+    "5.4": "for a service of the Dedicator, in either case not for permission to use the Work"
+  },
+  "reading": "Check purpose and scale in §4.2 and the §5.1 covenant. An agreed charge for the provider’s service can fall within §5.4(c). That does not turn large-scale local execution into a paid field of use.",
+  "reject": "The hosted pricing tier creates a scale cap on all uses of a separately obtained copy."
+}
