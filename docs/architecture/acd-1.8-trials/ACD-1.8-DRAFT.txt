@@ -302,10 +302,11 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 5. FURTHER COVENANTS
 
   5.1  The Dedicator covenants not to impose, by contract, terms of service,
-       acceptable-use policy, access condition, registration requirement or any
-       other collateral means, in respect of the Work, anything derived from it,
-       or any Result by reason of its being a Result, a condition, obligation,
-       or restriction that this Dedication does not itself impose.
+       acceptable-use policy, access condition, registration requirement, rebate
+       conditional on refraining from redistribution, or other collateral means,
+       in respect of the Work, anything derived from it, or any Result by reason
+       of its being a Result, a condition, obligation, or restriction that this
+       Dedication does not itself impose.
 
   5.2  The Dedicator covenants not to assert rights concerning any technological
        measure restricting access to or use of a copy of the Work made
