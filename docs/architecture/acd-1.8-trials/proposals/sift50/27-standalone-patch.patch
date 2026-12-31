@@ -1,0 +1,30 @@
+Subject: [PATCH proposal] §2.3 末段 初回採用時の組合せ制限の及ぶ肢を特定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-27 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -12 words (5237 total)
+
+判断理由　寄与を元のプロジェクトへ入れる場合の制約が §2.3 全体の末尾にある。寄与だけを後に別資料と学習した結果についても、初回ホストと組み合わせない限り許諾されないと読まれるおそれがある。
+
+対照例　未採用のパッチから特徴を学習した場合、別製品への組込みを (a) で評価する作業と、成果の由来を (b) で評価する作業を独立に行える。
+
+受け手への影響・留保　特許の実施を (b) まで広げたくない寄与者には負担が明確になる。単なる別製品への取込みを学習とは扱わない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -175,8 +175,7 @@
+ 
+-       Where the Dedicator applies this Dedication to a Contribution only as
+-       Section 10.4 states, the only material in paragraph (a) with which
+-       subject matter in that Contribution is combined is the material that
+-       Contribution was submitted for inclusion in, taken as it stood at that
+-       Contribution's first inclusion in it or, if never included in it, at that
+-       Contribution's submission.
++       For a Contribution dedicated only under Section 10.4, the combination
++       limb of paragraph (a) permits only combinations with the material to
++       which it was submitted, as that material stood at first inclusion of
++       the Contribution or, if never included, at submission. This limit does
++       not affect paragraph (b).
+ 
