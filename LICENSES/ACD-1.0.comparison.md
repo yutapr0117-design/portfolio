@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -215,11 +215,36 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > | | question to compare | where ACD-1.4 addresses it expressly | what must be checked in an incumbent |
 > |---|---|---|---|
-> | **use** | is computational processing of the work permitted? | **§6.1** — Computational Use is named; the permission covers the Dedicator's Covered Rights and the patent claims Section 8 reaches, and nobody else's (§2.7) | the general grant's acts and scope; an AI-specific sentence is not necessary for a permitted act |
+> | **use** | is computational processing of the work permitted? | **§6.1** — Computational Use is named; the permission covers the Dedicator's Covered Rights and the patent claims Section 8 reaches, including claims the Dedicator controls without owning them (§§2.7, 8.5) | the general grant's acts and scope; an AI-specific sentence is not necessary for a permitted act |
 > | **output** | which rights reach a model, weights or output? | **§6.4** — no enforceable claim against You under this Dedication or under any Covered Right of the Dedicator, to the fullest extent the law permits; **§8.4** — a separate patent licence, reaching a claim only where the infringing feature results, in whole or in part, from the content of the Work | whether the result and its use fall within copyright or patent permissions, and whether conditions apply. Not every incumbent is silent: GPL-3.0 §2 and GPL-2.0 §0 say when a program's output is covered ([`gap-census.md`](ACD-1.0.gap-census.md)) |
 > | **the right itself** | what if a relevant right does not subsist? | **§9** — addresses subsistence expressly | the rights under which permission is needed and granted; absence of an express subsistence provision does not create a right |
 >
 > *(Until 2026-12-29 this table quoted ACD-1.0, whose words set none of these limits.)*
+>
+> **Can broader output coverage cost the user a licence to run the program?** Suppose D wrote the entire program and applies ACD-1.4 to it.
+> Running it necessarily practises a patented method that the program teaches. A separate model trained on the program learns that method
+> from its content and practises it without using the program. Assume the model falls under
+> [§8.4](ACD-1.4.txt#L411-L425) alone, outside §8.1's disputed reach to things derived from the Work.
+> A third party owns the claim and authorises D to grant both [§8.1](ACD-1.4.txt#L388-L395) and §8.4 in full without payment or breach. D then controls
+> the claim under [§8.5](ACD-1.4.txt#L427-L433). Both uses are covered.
+>
+> In an alternative release the owner withholds only authority for the separate model. D still has full §8.1 authority but cannot grant §8.4 in full.
+> Assume no later change or direct permission from the owner. Neither reading below clears the model. What about running the program?
+>
+> - **Test each grant separately.** This is the stronger reading. [§2.4](ACD-1.4.txt#L154-L158) makes the grants
+>   independent, §8.4 calls itself a grant in its own right and [§15.5](ACD-1.4.txt#L622-L626) lets the plural
+>   include the singular. D can license the program use. [§15.1](ACD-1.4.txt#L604-L607) favours this result.
+> - **Test control once for the claim.** §8.5 defines control using *"if, and only if"* and *"these licences"*.
+>   If authority for both is a prerequisite, neither grant reaches the claim. Independence after that test cannot
+>   help. [§8.6](ACD-1.4.txt#L435-L443) covers only claims reached. [§5.1](ACD-1.4.txt#L268-L278) excepts patent infringement.
+>   The [earlier reading](ACD-1.4-UNIQUE-READING.md#L141)
+>   identifies which two clauses grant licences, leaving this question of partial authority open.
+>
+> Compare an alternative release under [Apache-2.0 §§1–3](https://www.apache.org/licenses/LICENSE-2.0).
+> Assume D is the Contributor and has authority to grant §3 in full. The user complies and has triggered no termination.
+> Running D's contribution alone would necessarily infringe without permission. Section 3 can cover that use without authority to license
+> the separate model. On the second reading Apache therefore does more for the program user. This uncertainty
+> matters under [new licence criterion 3](https://opensource.org/licenses/review-process) even if the user never trains a model.
 >
 > **This is not a claim to be freer than 0BSD on these axes, and none of the three is by itself our
 > ground for a new licence.** (The one difference in effect that the submission claims is a
