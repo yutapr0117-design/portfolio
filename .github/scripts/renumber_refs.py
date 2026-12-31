@@ -156,6 +156,9 @@ def spans_to_skip(line: str) -> list[tuple[int, int]]:
     spans, start = list(fences), 0
     spans.extend(m.span() for m in re.finditer(r"(?:\A|\n[ \t]*\n)(?:(?: {4}|\t)[^\n]*(?:\n|$))+", line))
     spans.extend(m.span(1) for m in re.finditer(r"\]\(([^()\s]+)\)", line))
+    # 参照形式のリンク定義では、宛先の fragment は参照先が決めた番号。
+    definition = re.compile(r"(?m)^ {0,3}\[[^\]\r\n]+\]:[ \t]*(?:\r?\n[ \t]*)?(<[^>\r\n]+>|\S+)")
+    spans.extend(m.span(1) for m in definition.finditer(line))
     inline = re.compile(r'\*"[^"]*"\*|(?<!`)(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)|"[^"]*"|“[^”]*”|「[^」]*」|『[^』]*』')
     for a, b in [*fences, (len(line), len(line))]:
         spans.extend((start + m.start(), start + m.end()) for m in inline.finditer(line[start:a]))
@@ -313,6 +316,8 @@ def rewrite_regressions() -> list[str]:
                  "See [memo](memo.md) §1.206 and §2.7.", "See `memo.md#part` Sections 1.206 to §2.7.",
                  "See memo.md §1.206, §1.207, and\n§2.7."]
     protected.append("See [memo](memo.md#§2.7).")
+    protected.append("[proof]: https://docs.example/terms#§2.7")
+    protected.append("  [source]:\n  /archive#§2.7 'title'")
     protected.append("§2.7及び8.4")
     protected.append("See §2.7 of ACD-1.0.")
     protected.append("§2.7(b)")
@@ -329,6 +334,9 @@ def rewrite_regressions() -> list[str]:
                            ("See [memo](memo.md) §1.206. §2.7 applies.", "See [memo](memo.md) §1.206. §6.1 applies.")]:
         if rewrite(text, cmap)[0] != expected:
             bad.append(text)
+    sample = "[proof]: /terms#§2.7\n\nSee §2.7."
+    if rewrite(sample, cmap)[0] != "[proof]: /terms#§2.7\n\nSee §6.1.":
+        bad.append(sample)
     if rewrite("§5.2(c)", cmap)[1]["gone"] != 1:
         bad.append("empty subclause mapping must remain gone")
     # --list-versioned: 名乗る版は最も近い名乗り。後ろの「of ACD-1.N」が先 (2026-12-23)
