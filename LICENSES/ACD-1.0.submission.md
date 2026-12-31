@@ -309,8 +309,9 @@ this one should be listed.
 2. **Check the public copy against the frozen file.** Run this at the repository root.
    It checks the License URL in §A.0 against the declared target and compares the download
    byte for byte with the local file verified against `FROZEN.md`. The public file includes
-   the header. The plain-text attachment in §A omits it. Stop on any error and check the
-   URL, the deployment and the local checkout before sending.
+   the header. The plain-text attachment in §A omits it. After the download, recheck
+   the packet, freeze record and source against the bytes used for this comparison.
+   Stop on any error and check the URL, deployment and checkout before sending.
 
    ```sh
    python3 - <<'PY'
@@ -334,6 +335,8 @@ this one should be listed.
            raise SystemExit(f"Unexpected HTTP {response.status} for {url}")
        if response.read(len(expected) + 1) != expected:
            raise SystemExit(f"Public copy differs from frozen {version}")
+   if any(path.read_bytes() != before for path, before in inputs.items()):
+       raise SystemExit("Submission inputs changed during download. Check the target and retry.")
    print(f"OK: {url} matches the frozen file ({len(expected)} bytes)")
    PY
    ```
