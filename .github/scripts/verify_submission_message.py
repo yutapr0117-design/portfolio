@@ -58,6 +58,31 @@ class Expected:
         return hashlib.sha256(self.body).hexdigest()
 
 
+def check_name_sections(raw: str, field: str) -> None:
+    """RFC 2231 §3。番号なしの値を *0 の代わりに連結する parser の回復を止める。"""
+    # 引用符内や入れ子のコメント内の「; filename*1=」はパラメータではない。
+    if "*" not in raw:
+        return
+    outside = []
+    quoted = False
+    depth = 0
+    for match in re.finditer(r'\\[\s\S]|[()"]|[^\\()"]+', raw):
+        token = match[0]
+        if token == '"' and not depth:
+            quoted = not quoted
+            outside.append('"')
+        elif token == "(" and not quoted:
+            depth += 1
+            outside.append(" ")
+        elif token == ")" and depth:
+            depth -= 1
+        elif not quoted and not depth:
+            outside.append(token)
+    sections = re.findall(rf";\s*{field}(?:\*([0-9]+))?\*?\s*=", "".join(outside), re.I)
+    if "" in sections and any(sections):
+        raise Stop("MIME の添付名に番号なしの値と分割片が混在しています")
+
+
 def expected_attachment(root: Path) -> Expected:
     """公開 checkout の宣言と凍結 bytes を照合。添付生成や書き込みは行わない。"""
     lic = root / "LICENSES"
@@ -110,6 +135,7 @@ def check_headers(part) -> None:
     for key, raw in part.raw_items():
         if key.lower() not in ("content-type", "content-disposition"):
             continue
+        check_name_sections(raw, "filename" if key.lower() == "content-disposition" else "name")
         for name, value in PARAM.findall(raw):
             if not name.endswith("*"):
                 continue
@@ -324,6 +350,15 @@ def self_test() -> int:
         ("duplicate content type", mixed([part(extra="Content-Type: text/html\r\n")]), False),
         ("duplicate CTE", mixed([part(extra="Content-Transfer-Encoding: 7bit\r\n")]), False),
         ("duplicate filename", mixed([part(disposition='attachment; filename="ACD-9.9.txt"; filename="other.txt"')]), False),
+        ("unindexed filename with tail", mixed([part(disposition='attachment; filename=ACD-9.8.txt; filename*1=.bak')]), False),
+        ("unindexed encoded filename with tail", mixed([part(
+            disposition="attachment; FILENAME*1*=%2Ebak;\r\n (note) FILENAME*=utf-8''ACD-9.8.txt")]), False),
+        ("unindexed type name with tail", mixed([part(
+            disposition="attachment", kind="text/plain; name=ACD-9.8.txt; name*1=.bak")]), False),
+        ("reordered continuation", mixed([part(disposition='attachment; filename*1=9.9.txt; filename*0=ACD-')]), True),
+        ("quoted continuation lookalike", mixed([part(disposition='attachment; filename="file; filename*1=notes"')]), True),
+        ("comment continuation lookalike", mixed([part(
+            disposition='attachment; filename=ACD-9.9.txt (note (x); filename*1=notes)')]), True),
         ("RFC2231 missing piece", mixed([part(disposition="attachment; filename*0*=utf-8''ACD-; filename*2*=9.9.txt")]), False),
         ("RFC2231 invalid percent", mixed([part(disposition="attachment; filename*=utf-8''ACD%ZZ.txt")]), False),
         ("RFC2231 unknown charset", mixed([part(disposition="attachment; filename*=bogus''ACD-9.9.txt")]), False),
