@@ -1,50 +1,82 @@
 ---
 file: LICENSES/ACD-1.0.review-outcomes.md
-audience: OSI license-discuss / license-review participants, licence reviewers, 監査人
-last-updated: 2026-12-30
-canonical-ref: LICENSES/ACD-1.0.review-outcomes.md (blob db48800328775cf1d48782edef4c3850d4949252, 2026-12-27) / LICENSES/ACD-1.0.review-precedents.md / LICENSES/ACD-1.0.board-decisions.md / LICENSES/ACD-1.0.against.md
+audience: ai, human (新卒), 監査人, 第三者全般
+last-updated: 2026-12-31
+canonical-ref: LICENSES/ACD-1.0.review-outcomes.md (blob db48800328775cf1d48782edef4c3850d4949252) / LICENSES/ACD-1.0.review-precedents.md (提出そのものの読み) / LICENSES/ACD-1.0.board-decisions.md (議事録からの分析)
 ---
 
 # LICENSES/ACD-1.0.review-outcomes.md
 
 ## What
 
-OSI 側が何をしたか・何を述べたかを記録する文書である。理事会の議決と理由、委員長の手続き運用、
-承認後の扱い、決まらない場合（留め置き）を、メーリングリスト上の言動と一次資料から読む。
-逐語引用の権威は `LICENSES/rounds/` の無改変保存であり、この文書は OSI の公式説明ではない。
+**OSI 側が何をしたか・何を述べたか**の記録 —— 理事会の議決とその理由、委員長の手続き運用、
+**承認後にどう扱われるか**、そして**決まらない場合（留め置き）**。
+正本の各節と、承認・不承認を一次資料から照合する手順を下に示す。
 
-`review-precedents.md` は提出そのものの読み、`board-decisions.md` は議事録からの分析であり、
-本書と同じ決定を扱う場合がある。§1.108 のように提出の読みと OSI 側の言動が重なる節もあるため、
-この分類は用途上の境界であって排他的な分類ではない。
+## Why
 
-## Current map
+**`ACD-1.0.review-precedents.md` が 1,002 行で Check 365 の 1,000 行上限を越えたので切り出した。**
+**割る線は行数ではなく主題で選んだ** —— 残した側は「**提出そのものの読み**」
+（その instrument が何を試み、リストが条文に何と言ったか）、本書は「**OSI 側の言動**」。
 
-- **§1.88**: 承認済みライセンスの削除手続きが当時は無く、内部議論も「当面は行動しない」とされた記録と限界。
-- **§1.108**: Mulan Open Works の不承認理由（open-culture の主題、ソフトウェアとの境界、特許 carve-out）、
-  複数提出の扱い、決定期限の実例。ACD が不適格だという結論ではなく、`against.md` の関係する反例への導線である。
-- **§1.116**: Open Logistics の準拠法条項に関する理事会のコメント、法律事務所同伴でも複数版・長期審査になった事例、
-  vanity / widespread need の議論、改訂を撤回・再提出として扱う運用。
-- **§1.118**: NOSA 2.0 の長期留め置きと、OSD・明瞭な方針・未成文化の品質基準をめぐる有利／不利の両面。
-- **§1.126**: CAL の理由書、曖昧さへの回答の型、8つの批判への応答、勧告後メールの扱い、弁護士・版数・採用実績の限界、
-  2023-08-15 以降の承認例における特許許諾の語の集計。単一の先例から一般則を導かない。
-- **状態遷移ゲート（§1.615）**: `COMMITTEE-RECOMMENDATION`、`NOTICE`、`BOARD-MOTION`、
-  `BOARD-DECISION`、`WITHDRAWN`、`DEFERRED`、`UNVERIFIED`、`CONFLICTED` を分ける。
-  推薦・通知・動議・沈黙・一覧未掲載を承認や却下と推論せず、対象版・決定本文・出典が一致する場合だけ確定扱いにする。
+**`board-decisions.md` との違いは資料の種類である** —— あちらは**議事録**という一次資料からの分析、
+ここは**メーリングリスト上に現れた OSI 側の言動**。**同じ決定を両方から見ることがある。**
 
-## Limits and use
+## How
 
-- 歴史的な発言は発言者の役割、対象版、イベント日・通知日、採決の有無を分ける。過去の承認を ACD の承認保証や
-  stare decisis と扱わない。
-- 議事録・通知・提出者の発表が食い違う場合は `CONFLICTED` として双方を残し、片方を消して単一の結果にしない。
-- 審査の所要日数、引用の数、特許語の集計は取得範囲の測定であり、OSI の全体母数や将来の判断を保証しない。
-- 本書は他案件の OSI 側の言動を扱う資料であり、ACD-1.0 への OSI の回答ではない。法的意見、OSD 適合、承認確率を
-  ここから推論しない。
-- 凍結済み本文、提出資料、適用中 LICENSE、`SUBMISSION-TARGET` は変更しない。
+### 正本の10節をたどる
 
-## Update rule
+- [§1.88](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L28) 承認後の削除をめぐる当時の運用。[§1.108](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L79) Mulan Open Works の主題と不承認。
+- [§1.116](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L146) Open Logistics の承認に付された準拠法への留保。[§1.118](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L224) NOSA 2.0 の長期保留。
+- [§1.119](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L307) データファイルを含む先例と一般化。[§1.120](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L372) 英文の明瞭さ。[§1.121](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L466) 商標保全に関する当時の委員長の見解。
+- [§1.122](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L530) CAL の反対意見を条文と OSD に照らす手続。[§1.126](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L586) 同じ審査の勧告理由と曖昧さへの応答。
+- [§1.615](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.review-outcomes.md?plain=1#L691) 記録を照合するための本リポジトリの分類。節数は決定件数を表さない。
 
-新しい記録を追加するときは、対象ライセンスと版、イベント日・通知日、発信者の役割、一次資料の URL または
-`rounds/` の file 名、該当箇所、取得時点を記録する。状態を変更する場合は旧状態と根拠を削除せず、`CONFLICTED`
-や `UNVERIFIED` を隠さない。ミラーは正本の全文ではなく、現行の節と状態分類へ到達する索引である。
+### 議決を数え直す
+
+対象名・版（または動議が指定した一群）と決議日をそろえ、**動議が求めた処分**と**その動議の採否**を別々に読む。同じ決議を伝える通知・引用は出典として残し、決議を重複計上しない。
+
+| 照合対象 | 一次資料で確かめる点 | この対照での承認件数 |
+| --- | --- | --- |
+| CAL Beta 4 | [2月14日の通知と引用された2月9日の勧告](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L35-L60)を、[2020-02-14 の議事録](https://opensource.org/meeting-minutes/2020-02-14)の承認動議（賛成8・反対0・棄権1）に照合する。直後の Mulan PSL v2 は別の動議。 | 1 |
+| Mulan Open Works 一群 | [2023-09-15 の議事録](https://opensource.org/meeting-minutes/2023-09-15)で委員会が挙げた理由は open culture という主題。出席者が支持したのは不承認の動議。Mulan PSL v2 の結果は流用できない。 | 0 |
+| Project Tick GPL | [2026-02-20 の議事録](https://opensource.org/meeting-minutes/2026-02-20)と[保存本文](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/rounds/2026-09-13-osi-board-meeting-minutes-2025-06-to-2026-06.txt#L51)を照合する。曖昧さで OSD 適合を判定できないとして否決する動議が可決された。同じ行には NIST の承認動議もある。 | 0 |
+
+**反例**　3件すべてで動議が可決されたが、ライセンス承認は1件。対象を固定せず「Mulan」でまとめたり、採決結果だけを数えたりすると逆の結論が混じる。これは選んだ3動議の検算に限る。
+
+### ACD で残る問い
+
+[提出対象](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.0.submission.md?plain=1#L17)の ACD-1.4 は [§1.3](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.4.txt#L79-L82) でソースコードと映像素材の両方を挙げ、[§16.3](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-1.4.txt#L663-L667) で適用先を広く取る。ソフトウェアに同梱した映像と、同じ映像を単独で献呈する場合を比べる。前者のソフトウェアとの結び付きは後者には仮定できない。[B15 の反対材料](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/ACD-OSI-BOTTLENECKS.md?plain=1#L40)も併読し、主題の判断を [OSD](https://opensource.org/osd) 違反と混同しない。
+
+[CAL の勧告文中の応答](https://github.com/yutapr0117-design/portfolio/blob/6d39c4a4ffffdc798ec4b2ad1dd8a94a64d91c23/LICENSES/rounds/2019-04-license-review-cal-approval-observed-59of61.txt#L134-L138)と Project Tick GPL の否決理由は、[新規審査基準3](https://opensource.org/licenses/review-process) の検討材料になる。二通りの読みで誰が何をできるかが変わるかを記録する。議論の量や先例だけで ACD の結論は出せない。
+
+### 日付と参照の注意
+
+Mulan Open Works の所要日数は、勧告文が記す提出日と、リンク先の公開投稿の Date ヘッダーを分けて読む。2 月 20 日起点の 207 日と 2 月 10 日起点の 217 日は異なる資料の起点であり、どちらかを唯一の正式期間としない。引用された決定期限は改変しない（2026-11-30 訂正）。
+
+初回の分冊時に**節番号を維持した**ので `§1.88` 等の参照は番号として解決する。
+**file 名を添えていた参照 2 件は分冊時の commit で向け直し、mutation anchor 1 件も移動先へ付け替えた**
+（「解決する」だけでは正しい対象を打っている証拠にならないため）。
+
+## Constraints
+
+- **分類は排他ではない。** §1.108 は「Mulan の提出の読み」でもある ——
+  **境界は読み手の用途で引いてあり、論理的な分類ではない。**
+- 逐語引用の出典は `rounds/` の無改変保存。**ここで引用を書き換えない。**
+
+## Change impact
+
+照合用リンクは確認時の版に固定した。正本の更新時には節番号、対象版、動議の本文と採決を再確認し、異なる記録は両方残す。
+節を足すときの行き先は「**提出そのものの読みか / OSI 側の言動か**」で決める。
+迷ったら `review-precedents.md` へ置き、本書からは番号で参照する。
+
+## Audience-specific notes
+
+- **監査人**は事例の逐語引用と出典（`rounds/` の file 名）を正本で照合する。
+- **第三者**: **ここに在るのは他人の提出についての OSI の言動であって、ACD-1.0 への応答ではない。**
+
+## State-transition gate (2026-12-30)
+
+`COMMITTEE-RECOMMENDATION`, `NOTICE`, `BOARD-MOTION`, `BOARD-DECISION`, `WITHDRAWN`, `DEFERRED`, `UNVERIFIED`, `CONFLICTED` を別状態として記録する。推薦・通知・動議は承認確定ではなく、`BOARD-DECISION` も対象版・決定本文・出典が一致する場合だけ確定扱いにする。撤回・延期・出典不足・資料間の不一致は承認として数えない。各記録に対象ライセンス/版、状態、イベント日・通知日、役割、`rounds/` または公式 URL、該当箇所、取得時点を持たせ、沈黙や一覧未掲載から結論を推論しない。
 
 作成: OpenAI Codex (ChatGPT) · AI-generated
