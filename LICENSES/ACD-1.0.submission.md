@@ -525,7 +525,7 @@ Explanations alone, however good, would put ACD in the same column.
 | Less protection for the name | §16.4 | **Can change** back to the shorter form of 1.0, which reopens three recorded errata (E76, E77, E80) |
 | No patent licence for models and outputs | §8.4 | **No change.** It is the main part of the difference claimed in §B.0 item 4. Without it, as we read E.2, there would be no reason left to keep the submission |
 | Patent retaliation, or any termination | §8.2, §10.4 | **No change.** Either would act as a condition on the recipient, and §10.1 has none. The cost falls on the Dedicator |
-| An "or later" clause | none | **No change.** It would give one individual steward a blank cheque over later terms |
+| An "or later" clause | none | **No change.** Under [§16.4](ACD-1.4.txt#L669-L680), the Steward can publish another version. That power alone gives no election to move an old copy to new terms. A recipient who wants a fix in a later grant needs a basis for applying that grant to the material. In a project with many contributors, some may no longer be reachable. Automatic migration and a recipient's option to choose are different proposals. Neither is in this text. |
 
 For the rows that can change, trial wording goes back with the reply once two people have raised the same point.
 
