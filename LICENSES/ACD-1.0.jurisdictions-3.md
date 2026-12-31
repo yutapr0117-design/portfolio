@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-3.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-31
 reachable-via: ACD-1.0.jurisdictions.md
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目・共通の構造と他の法域) / LICENSES/ACD-1.0.jurisdictions-2.md (2 冊目・ドイツ) / LICENSES/ACD-1.0.txt (凍結中の本文) / LICENSES/ACD-1.4.txt (確定した本文)
 ---
@@ -11,6 +11,8 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目
 2 冊目 `ACD-1.0.jurisdictions-2.md` が byte の advisory（Check 495・180,000）を越えたので、2026-12-19 に、2 冊目に在った §8a（カナダ）・§8b（その他の法域の続き）・日本の §2d・§2f を、1 字も変えずにここへ移した（109,754 byte）。これらはもともと 1 冊目に在り、2026-12-03〜12-18 に 2 冊目へ移すか、2 冊目に足したものである。共通の構造（§1・互いに独立に並ぶ 5 つの層）と他の法域、この文書の限界（§10）は 1 冊目に、ドイツ（§3）は 2 冊目に在る。節の中の「上の」「下の」はこの節の中の段を指す。節の頭の注にある「§8 と §9 のあいだ」「§10」は 1 冊目の節の番号である。§8b の中の日本の小見出し（§2d・§2f）は、2 冊目にあった時と同じく §8b の後ろに置いたままにした（並べ替えると byte が変わる）。
 
 **逆側**: 法域の読みが 3 冊に分かれるので、1 冊目だけを読む読み手はカナダとドイツを見落としうる —— 1 冊目の §8a・§8・§2d・§3 の場所の行が、それぞれの冊を名指す。2026-12-19 より前の記録（台帳・議題の記録）が「`jurisdictions-2.md` のカナダ」と書く所は、この冊を指す。
+
+**2026-12-31 に足した**: §8c（知らなかった請求の放棄・英語）を末に置いた。移した塊には触れていない。
 
 **2026-12-21 に足した（議題 138）**: 1 冊目が別の AI の法令の紐付け（11 本・+約 22〜27 KB）で byte の advisory（270,000）を越えるので、その足しが当たらない 1 冊目の §4（フランス）と §8（その他の法域）を、1 字も変えずにこの冊の §8a の前へ移した。1 冊目には同じ見出しと、ここへの指し先を残した。**逆側**: フランス（人格権が最も強い法域）を 1 冊目だけで読む読み手は、場所の行を辿らなければ見落としうる。
 
@@ -206,3 +208,42 @@ s. 80(1): 録音物に収められた音楽著作物・その実演・それら�
 **逆側・確立していないこと**: (1) 1 号の信託と、2 号のうち取次ぎ（受託者が自分の名でする）では、契約は団体自身のものになる。それは 6.1 が動かさない他人の行為と読める。この段が当たるのは代理の型に限る。(2) 受け手は 2.2 の許諾を献呈者から直接に持つので、団体の許諾は要らない。そのため、使用料は受け手が任意に結んだ包括の契約の対価で「課す」に当たらない、という読みも立つ。ただし 5.1 は契約を手段に名指しているので、包括の契約が Work の分の使用料を取る場面は残る。(3) 議題 101・102 の狙い（委任を引き揚げさせない）が、5.1 の読みを狭めうる。しかし、受け手に広い側を選ぶ 9.1 は、その向きには働かない。(4) 2.5(a) は、受け手から直接に使用料を取る権利を放棄させる。代理人による徴収がこの「直接」に入るかは確かめていない。(5) 出す版 1.4 の 5.2(b) は、団体の例外をどこにも持たない。だから 1.4 で委任を続ける会員も、もともと同じ約束に当たる。1.7 で新しいのは、2.5(a) が例外を与えたのに 5.1 が与えない、という食い違いである。(6) 日本の団体のうち、どれがどの会員のどの権利を代理の型で管理しているかは読んでいない（各団体の約款は未読）。開示の一覧の 30 項（3.1・LH-147）と同じ型で、条が違う。
 
 **案（1.8 の試作へ）**: 2.5(a) の第 2 文の主語を、(a) だけでなく (a) と 5.1 の両方を受ける否定（neither … nor）の形に替える。空白区切りで 5 語が 7 語になり、+2 語である。1.7 は固定済みなので、開示の一覧に 1 項を足す道もある。この段は法律家の分析を経ていない（B1）。
+
+## 8c. 知らなかった請求の放棄 —— ACD-1.4 §5.1 の *"whether now known or unknown"* は、カリフォルニア州民法 1542 条の下で効くのか（2026-12-31 追加・issue #24886）
+
+*Reference material in English; the owner answers in their own words. No lawyer has checked it.*
+
+**The question.** In Section 5.1 of ACD-1.4 the Dedicator promises not to assert *"any claim or cause of action, whether now known or unknown"*. California has a statute about exactly that. Section 1542 of its Civil Code begins: [*"A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L22). Settlements there usually give up that section by name. ACD-1.4 does not mention it. Is the promise about unknown claims worth anything?
+
+> **Answer.** **For using the Work from now on, You do not need those words. For a claim that already existed when the notice was placed, and that the Dedicator did not know about, the words may not be enough. We do not promise that they are.**
+>
+> **Why the words alone are not a safe answer.** California's Supreme Court said in 1963 that the section was meant [*"to prevent the mere recital in the release to that effect from barring a claim for injuries later discovered"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L27), and that [*"the wording of the release is not conclusive"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L29). Whether the person meant to give up unknown claims is a question of fact. A later court did enforce such a release, where the document [*"shows Winet consciously understood the benefits conferred by section 1542"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L34) and he had a lawyer. Somebody who adds an ACD notice to a file shows neither.
+>
+> **What depends on the words, and what does not:**
+>
+> | The claim | What You rely on in ACD-1.4 | Does it depend on "known or unknown"? |
+> |---|---|---|
+> | Copyright or a database right, for what You do after the notice | The licence in §4.1, beside the surrender in §3.1 | No. A licence gives permission in advance. It releases no old claim |
+> | A patent that §8 reaches, for what You do after the notice | The licences in §§8.1 and 8.4 | No, for the same reason |
+> | Copyright, for copies You made **before** the notice, which the Dedicator had not noticed | The promise in §5.1, first sentence (*"any use of the Work"*) | **This is where the argument is strongest.** The claim existed, and its owner did not know of it. That sentence does not even say "unknown" |
+> | Some other claim about Your use, such as breach of older terms or misuse of a secret | The promise in §5.1, second sentence | **Yes, if the claim already existed.** If it could only arise from later use, there was nothing yet to know |
+>
+> **The arguments for You.** Section 1542 speaks of a *general release* and of a settlement. ACD-1.4 settles no dispute, and its promise covers only claims that treat a permitted use of the Work as wrongful. Section 2.5 says that the Dedicator intends others to rely on it. We found no decision that applies section 1542 to a public licence, and none that refuses to. Section 15.1 asks for the reading that gives You more, but a court that is applying a statute need not follow it.
+>
+> **Other countries ask the same question.**
+>
+> | Law | What we read | For §5.1 |
+> |---|---|---|
+> | England | A court [*"will be very slow to infer that a party intended to surrender rights and claims of which he was unaware"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L37), but this is [*"not a rule of law"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L38) | Better than California: §5.1 says "unknown" in terms, so nothing has to be inferred |
+> | Germany | A waiver [*"darf nicht vermutet werden"*](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L41) (must not be presumed), even where the words look clear, before all the circumstances are weighed | The words help, and do not settle it |
+> | Japan | An early accident settlement gave up only the loss [「示談当時予想していた」](rounds/2026-12-31-unknown-claims-release-1542-us-uk-de-jp-snapshot.txt#L46) (expected at the time) | A narrow case about injury. It shows that the wording can be cut back |
+>
+> **If the promise fails for such a claim,** the permissions for later use stand (§§2.4, 15.2). For that old claim You are where an approved licence that says nothing about it leaves You. So we do not see an effect on the ten points of the OSD. The fault is that ACD-1.4 promises more here than it can be sure to deliver.
+>
+> **What a Dedicator can do now.** Nothing in the text needs filling in. A Dedicator who wants to remove the doubt can write beside the notice that they know of section 1542 and give up its protection for this Work. That adds nothing to what You must do.
+
+**なぜこう答えるか**: 1.6 の法の隙の台帳（`ACD-1.6-LEGAL-HOLES.md`）は、1542 条を「写しが取れない」として行に数えず、採掘へ渡したままにしていた。`QUESTION-INDEX.md` にも答えが無かった。米国の法律家は、知らなかった請求の放棄を見ると、まずこの条を思い出す。語の効き目を言い張らず、語に頼る所と頼らない所を先に分けた。
+
+**逆側**: (1) *"known or unknown"* の型は CC0 1.0 の 2 条にも在り（[*"whether now known or unknown"*](rounds/2012-02-license-review-cc0-ingo-section2-claims-existing-future-observed.txt#L28)）、そこでも 1542 条は名指されていない。だが CC0 は承認されていないので、先例としては弱い。(2) §5.1 の約束は §8.6・§12.2 の約束と同じ性質なので、同じ反論は特許と人格権の過去の請求にも向く。上の表は許諾の在る所だけを「頼らない」と書いた。(3) 判決は道具が返した片だけを読んだ。英国の判決は 2 つの二次の頁が引く語で、判決そのものは開いていない。4 つの国の事件はどれも示談か清算で、公衆への許諾の事件ではない。(4) 「公衆への許諾に当てた判決は見つからなかった」は、ウェブの検索 3 回の範囲である。
+
+**後の版では**: 適用中の ACD-1.6 と 1.7 草案の 2.5(d) も *"any other claim, known or unknown"* と書き、どの法も名指さないので、同じ問いが残る。1.7 は固定済みなので、閉じるなら 1.8 の材料である。語の候補は *"even where a law would limit a release to claims the Dedicator knew of"*（14 語）。反例はまだ当てていない。

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.jurisdictions-3.md
 audience: ai, human (提出者), 監査人, 採用検討者, 学術研究者, 第三者全般
-last-updated: 2026-12-19
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目) / LICENSES/ACD-1.0.jurisdictions-2.md (2 冊目・ドイツ) / LICENSES/ACD-1.0.txt (凍結中の本文)
 ---
 
@@ -19,6 +19,7 @@ canonical-ref: LICENSES/ACD-1.0.jurisdictions.md (法域別の読みの 1 冊目
 
 - 節の番号（§8a・§8b・§2d・§2f）と中の小見出しは、2 冊目にあった時のまま。外からは「`jurisdictions-3.md` §8a「人格権」」の形で名指す。
 - 移した塊の sha256 は 12268c4a…（2 冊目での塊）、末の改行を 1 つに揃えた塊は 18aea04e… である。冒頭の注の後に、その塊がそのまま在る。
+- 2026-12-31 に、§8c（知らなかった請求の放棄と米カリフォルニア州民法 1542 条・英語）を冊の末に足した。移した塊には触れていない。
 - 逐語照合（470b・506）の面に入る（`checks_license_quotation.py` の `ACD-1.0.jurisdictions-[0-9]*.md`）。
 - 2026-12-19 より前の記録（台帳・議題の記録・CHANGELIST）が「`jurisdictions-2.md` のカナダ」「jurisdictions-2 の中南米」と書く所は、この冊を指す。生きている名指し（AS-OF の 7 行・台帳の 8 か所・README・rounds の鏡 2 本・1 冊目の注 3 つ）は、同じ PR でこの冊へ替えた。
 
