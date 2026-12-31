@@ -16,5 +16,14 @@ def loads_descriptor(text: str) -> object:
 
     RFC 8259 §4 は名前の一意性を SHOULD とする。重複名の扱いが実装で異なる入力を、
     ACD の照合では最後の値だけに縮めて測定しない。別 object の同名キーはそのまま残す。
+    >>> loads_descriptor('{"score": 0.5, "label": "NaN"}')
+    {'score': 0.5, 'label': 'NaN'}
+    >>> loads_descriptor('{"permissions": [NaN]}')
+    Traceback (most recent call last):
+    ...
+    ValueError: 記述子 JSON に非有限定数 NaN がある
     """
-    return json.loads(text, object_pairs_hook=_unique_object)
+    def reject_constant(value: str):
+        raise ValueError(f"記述子 JSON に非有限定数 {value} がある")
+
+    return json.loads(text, object_pairs_hook=_unique_object, parse_constant=reject_constant)
