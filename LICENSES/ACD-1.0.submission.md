@@ -337,10 +337,13 @@ this one should be listed.
    every revision restarts 60 days. **Measured time-to-decision, where a decision was reached at
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
-7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
-   Three points, not the whole log. If the log is empty, say the thread drew no response —
-   that is also a fact about the licence, and stating it is better than implying a debate
-   that did not happen.
+7. **Summarise the discussion on the target text.** Use §3 of
+   [the discussion log](ACD-1.0.discussion-log.md) for up to three points.
+   An empty §2 establishes only that no entry was made. Check the version, list,
+   delivery and observation date against §§2.5 and 3.5 and the public archive.
+   A missing forward, no reply found in a dated search, and a post that never
+   reached the list are different observations. Report only the one supported.
+   Keep private feedback separate. None of these establishes agreement.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
 9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
