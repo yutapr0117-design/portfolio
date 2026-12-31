@@ -469,8 +469,30 @@ grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
 # The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
 awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
 
-# Verify that the text you are reading is the text that is pinned      → 19× OK
-grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
+# Check the full set of 19 paths for this snapshot before reading any of them.
+# A missing or repeated row could otherwise leave every listed file marked OK.
+(
+  pins=$(LC_ALL=C awk '
+    BEGIN {
+      for (v=0; v<=6; v++) {
+        root="LICENSES/ACD-1." v
+        want[root ".txt"]=1
+        want[root ".machine.json"]=1
+        if (v==0 || v>=4) want[root ".spdx.xml"]=1
+      }
+      want["LICENSES/ACD-1.6-CHANGELIST-APPENDIX.md"]=1
+    }
+    /^[0-9a-f]+  / && length($1)==64 {
+      if (!($2 in want) || seen[$2]++ || $0 != $1 "  " $2) bad=1
+      print
+    }
+    END {
+      for (p in want) if (!seen[p]) bad=1
+      exit bad
+    }
+  ' LICENSES/FROZEN.md) || { echo 'Check the frozen path set' >&2; exit 1; }
+  printf '%s\n' "$pins" | shasum -a 256 -c
+)
 ```
 
 The last command checks the local files against the expected digests in `LICENSES/FROZEN.md`.
