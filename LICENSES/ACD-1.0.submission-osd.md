@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-osd.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 reachable-via: ACD-1.0.submission-reference.md
 canonical-ref: LICENSES/ACD-1.0.submission-reference.md (切り出し元・§1〜§2 / §4〜§5) / LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**)
@@ -343,9 +343,18 @@ Chestek had written of that space that [*"Anything at all could be added here"*]
 use it for profit" being the one example given, and that neither this standard nor the one on ambiguous terms is met [*"where there is a possibility
 that more terms"*](rounds/2004-to-2026-license-lists-rule-census-cited-observed-4of6.txt#L305) could be added.
 
-**ACD-1.4 has no such space.** No clause is optional and none leaves a blank. The one blank is in the
-example notice of §16.1, for the location of the text. Someone who edits the clauses themselves may not
-distribute the result under the ACD name or an ACD identifier (§16.4).
+**There is no blank in the terms of ACD-1.4.** The example notice in §16.1 has a place for
+the location of the text. Compare two copies bearing the same sufficient ACD-1.4 identifier
+placed by the Dedicator for the same material. One points to a working mirror and the other
+to a defunct mirror. Under §16.2 the terms apply in full even without an accompanying copy.
+A dead link makes verification harder. The location field does not select terms.
+
+Editing the text is a separate question. Section 16.4 restricts distribution of modified texts
+under specified names and identifiers. Even the Steward exception requires a new version
+with a fresh version number and identifier, subject to the stated draft exception. It cannot
+replace the terms of the published 1.4 under that identifier. Section 16.4 separately addresses
+translations and re-encodings. These document rules impose no condition on use of the Work
+(§§10.5 and 16.6).
 
 **What an adopter can still do is write more in the notice**, "ACD-1.4, non-commercial use only" for
 example. ACD-1.4 says what follows only where the addition is a request (§10.3) or a Reservation
