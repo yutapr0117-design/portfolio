@@ -167,8 +167,14 @@ def universal_mark(w: str, named: list[str], exc: bool) -> tuple[str, str]:
     covenants operates in their favour" は除外の句を持ったまま §13・§14・§16.4 を「受領者のために働く」と述べ、30 の反例で
     退けた・#3196)。除外の句が無く同じ条が名指す条があれば、それも入ることを添える (T70 の 2 つ目の形)。否定の全称
     ("Nothing in this Dedication …"・"any other Section" が "Nothing" の下にある形) は「減らさない」「求めない」を
-    述べるので「・」。1.0〜1.3 と 2026-11-15 の草案に ⚠ の形は 0 件。"""
-    if _ALL_PROVISIONS.fullmatch(w.split(" of this")[0].strip()):
+    述べるので「・」。1.0〜1.3 と 2026-11-15 の草案に ⚠ の形は 0 件。
+
+    >>> universal_mark("EVERY PROVISION OF THIS DEDICATION", [], False)[0]
+    '⚠'
+    >>> universal_mark("Nothing in this Dedication", [], False)[0]
+    '・'
+    """
+    if _ALL_PROVISIONS.fullmatch(w.casefold().split(" of this")[0].strip()):
         return "⚠", "全条を量化 —— 免責・責任の制限・文書の規律も含む" + ("" if exc else "・同じ条が名指す条も入る" if named else "")
     # (a) は肯定の全称だけに当てる: 草案の 121 commit を照らすと、否定の下の any (§11.1 "Nothing in this Section reduces
     #   what any other Section … gives"・b9966b06) が (a) の唯一の ⚠ で、1c の見立てどおり無害だった
