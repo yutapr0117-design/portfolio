@@ -1,0 +1,27 @@
+{
+  "field": "permissions.use",
+  "review": "OSD 5 / New licence criterion 5",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.2"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "2.2",
+    "2.1",
+    "1.6",
+    "2.7"
+  ],
+  "example": "A parser author owns the engine and holds the character table under a licence requiring a payment for each downstream grant. A later amendment removes the payment and permits free downstream grants.",
+  "proposed_note": "Check the two components and times separately. For a licensed-in right the grant is limited to what can be granted without breach or payment to another. Revisit the grant on amendment. Surrender and waiver still exclude rights held under licence.",
+  "reject_if": "Do not clear the table at release merely because the engine is usable, or mark the later grant impossible solely from the original fee.",
+  "evidence_sha256": {
+    "cf5664b5": "2c34c74c14213ab558cb63f849d482ede9bb5f49d42f1e7ac9dca224da29546d",
+    "PR 22414 at 5684b8d5": "7e38f70bcce8c290c4a900332a098a0fe48157bb6ca01abbedcbeba24e0e145f"
+  }
+}
