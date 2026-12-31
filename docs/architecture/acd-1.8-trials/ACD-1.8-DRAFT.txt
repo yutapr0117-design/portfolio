@@ -186,8 +186,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Claim they reach, including any extension, restoration or revival of that
        right or claim. None of these licences lapses because it is not
        exercised. Each person holds these licences directly from the Dedicator,
-       whoever supplied Covered Material, from when the Dedicator applies this
-       Dedication, even without that person's prior receipt or action.
+       whoever supplied Covered Material, from application of this Dedication,
+       even without prior receipt or action. No intermediate supplier's
+       authority to sublicense is needed.
 
   2.5  Covenant. The Dedicator covenants not to assert or exercise against You,
        and not to authorise or assist any other person to assert or exercise
