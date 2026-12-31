@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/record_read.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-07
+last-updated: 2026-12-29
 canonical-ref: LICENSES/READ-THREADS.txt (census の「読んだ」の唯一の源) / LICENSES/AS-OF.md (「未読スレッドの残り」) / LICENSES/READ-THREADS-LOG.md (読了の記録)
 ---
 
@@ -41,7 +41,7 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 
 - `--date` は実在する `YYYY-MM-DD` で、実行日以前を要求する。会話を読了に加える場合は `--start` も実在する同形式の日付で、読了日より後には置けない。書込や census の前に拒否するので、不正日付で一部の記録だけを更新しない。
 - 既定の読了日は従来どおり実行環境の当日。過去の読了日を明示する用途は残す。日付の整合だけを検査し、実際に全文を読んだという証明にはしない。
-- `--self-test-dates` は実 record CLI / census / 行数同期を一時資料上で実行する13対照。実在しない日付・未来日・会話開始前・形式違いの拒否と、過去日・閏日・既定日・dry-run の正常経路を照合する。Check 489 が毎回実行し、実際の読了記録は操作しない。
+- `--self-test-dates` は実 record CLI / census / 行数同期を一時資料上で実行する19対照。実在しない日付・未来日・会話開始前・形式違いの拒否と、過去日・閏日・既定日・dry-run の正常経路を照合する。読了の範囲も、分・秒の一致、存在しない秒、写しより後、明示・省略で読了日より後の6例で確かめる。Check 489 が毎回実行し、実際の読了記録は操作しない。
 
 - `--entry` は、AS-OF の一セルと LOG の一項目へそのまま書ける一行を渡す。空欄、改行、tab、ASCII 制御文字は読了一覧や候補を書き換える前に停止する。AS-OF へ入れる `|` は code span 内も `\|` として渡す。直前の backslash が偶数なら表区切りとして停止する。`--log-only` は AS-OF の entry を置き換えないため、LOG の普通の `|` を許す。
 - 本文を黙って連結・切断・escape せず、入力の修正を求める。内容の真実性や実際に読んだ事実はこの形式検査では認定しない。表の規則は [GFM §4.10](https://github.github.com/gfm/#tables-extension-) を参照する。
@@ -70,6 +70,8 @@ DOSSIER_ARCHIVE_CACHE=~/osi-archive-cache python3 .github/scripts/record_read.py
 ### For third parties / auditors
 
 件数は census の出力そのもので、手で数えていない。
+
+過去の日付で記録するときは、最後に読んだ通の Date を UTC に直して `--through` に渡す。指定した会話の中で、分指定ならその分、秒指定ならその秒の通が必要。省略時に写しの最後の通が読了日（UTC）より後なら、後から届いた返信を読了済みにしないよう停止する。同じ分の通を分指定で区別することはできない。
 
 2026-12-07: READ-THREADS の行に任意の 3 列目「どの通まで読んだか」（UTC の時刻）。record_read が書き（`--through`・省けば写しの最後の通）、読了の後に届いた通を読んだときは行の 3 列目だけを進める。census の threads は「読了の後に届いた通のある会話」と「3 列目の無い読了の行」を数え、ゲート 6c は前者が在れば止める（§1.522 の Apertus のスレッドの 5 通目が「読んだ」に隠れた型）。
 
