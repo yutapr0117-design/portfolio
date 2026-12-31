@@ -15,6 +15,12 @@ Check 463 の読み口。提出の材料（`ACD-1.0.submission.md` の §B.0）�
 
 `checks_license_submission.py` が advisory 900 行を越えていて、#6019 の直し（同じ必須項目に複数の行が在るとき、1 行が満たせば緑になる穴を閉じる）を足す余地が無かった。統合の (b) の判断で、Check 463 の本体をこの葉へ分けた（2026-12-03）。
 
+## §B.0 の提出対象
+
+`SUBMISSION-TARGET` の版を使い、英語の表の `Fact for ACD-<版>` と `Autonomous Commons Dedication, version <版>` を独立に照合する。両方が同じ旧版でも止める。各欄は一つとし、空白の連続はまとめる。正式名や欄の書式を変更するときは `submission_identity_problems` と対照例も見直す。
+
+照合するのは資料内の整合性だけ。利用実績に出る別版、コメント、コード例、申請日の和文の版記入欄は対象にしない。添付や送信メールは別に確認する。
+
 ## How
 
 - `REQUIREMENTS_463` は OSI の要求項目の表（1 項目 1 行）。Check 460 (s) が import して長さを数え、散文の「Check 463 は N 項目」と照らす。

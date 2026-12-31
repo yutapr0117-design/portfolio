@@ -37,6 +37,39 @@ REQUIREMENTS_463 = [
 ]
 
 
+def submission_identity_problems(section: str, target: str) -> list[str]:
+    """コメントと例を除いた §B.0 の表で、見出しと正式名を別々に照合する。"""
+    expected = {
+        "OSI asks for": f"Fact for {target}",
+        "License name and version": f"Autonomous Commons Dedication, version {target.removeprefix('ACD-')}",
+    }
+    seen = {label: [] for label in expected}
+    for line in section.splitlines():
+        if not re.match(r" {0,3}\|", line):
+            continue
+        cells = re.split(r"(?<!\\)\|", line.strip())
+        if len(cells) >= 3 and (label := cells[1].strip()) in expected:
+            seen[label].append(" ".join(cells[2].split()))
+    return [f"§B.0 {label}: SUBMISSION-TARGET に対応する「{value}」が一つ必要"
+            for label, value in expected.items() if seen[label] != [value]]
+
+
+def submission_identity_failures() -> list[str]:
+    header = "| OSI asks for | Fact for ACD-2.10 |\n"
+    row = "| License name and version | Autonomous Commons Dedication, version 2.10 |\n"
+    cases = [
+        ("一致", header + row, 0),
+        ("見出しだけ旧版", header.replace("2.10", "2.1") + row, 1),
+        ("正式名だけ旧版", header + row.replace("2.10", "2.1"), 1),
+        ("誤った名称", header + row.replace("Commons", "Common"), 1),
+        ("接尾辞", header + row.replace("2.10", "2.10-rc1"), 1),
+        ("両方が同じ旧版", (header + row).replace("2.10", "2.1"), 2),
+        ("履歴", header + row + "| Projects that use it | Previously 2.1 |\n", 0),
+    ]
+    return [name for name, text, count in cases
+            if len(submission_identity_problems(text, "ACD-2.10")) != count]
+
+
 def submission_fact_matches(value: str, pattern: str) -> bool:
     """A punctuation placeholder is not an answer; an explicit None/N/A is.
 
@@ -99,7 +132,8 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     """(不一致の一覧, 要求項目の数, 申請日の 1 枚の行見出しの数)。ACD-1.0.submission.md が在るときに呼ぶ。"""
     _sb463 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
     from _lib_submission_source import requirement_source, requirement_source_failures
-    _t463 = requirement_source(_sb463.read_text(encoding="utf-8"))
+    _raw463 = _sb463.read_text(encoding="utf-8")
+    _t463 = requirement_source(_raw463)
     # 2026-11-23 (議題 3b の C′・5/0/0): §B.0 は AI が書いた「そのまま送る手紙」から、オーナーが自分の言葉で書くための
     #   事実の材料 (OSI の要求 1 項目 1 行の表) に替わった (B14 のゲート 0)。463 は表の左の列に各要求の行が在り、右の列が
     #   空でないことを見る。旧版は手紙の **Subject:** から後を正規表現で探していた。
@@ -109,6 +143,13 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     _i463 = _t463.find("### B.0 Facts for the owner's message")
     _j463 = _t463.find("### B.1 ", _i463 + 1) if _i463 >= 0 else -1
     _bad463 = [f"事実欄の空欄対照: {_case}" for _case in submission_fact_failures()]
+    _bad463.extend(f"提出対象の照合対照: {_case}" for _case in submission_identity_failures())
+    # marker 自体は HTML コメントなので、表から例とコメントを除く前の原文で読む (472f と同じ)。
+    _target463 = re.search(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _raw463)
+    if not _target463:
+        _bad463.append("§B.0 の名前と版を照合する SUBMISSION-TARGET が無い")
+    elif 0 <= _i463 < _j463:
+        _bad463.extend(submission_identity_problems(_t463[_i463:_j463], _target463.group(1)))
     # レビューの有無を開示する項目であって、答えを None に固定する項目ではない。
     # 実際に表へ適用する条件を対照し、現在の不在も、将来の具体的な開示も通す。
     _legal463 = next(_fact for _name, _left, _fact in _req463 if _name == "legal review")
