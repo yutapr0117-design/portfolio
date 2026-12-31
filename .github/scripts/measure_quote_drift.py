@@ -193,6 +193,15 @@ def fragments(text: str):
                     yield n, frag
 
 
+def show_fragment(face: str, line: int, fragment: str) -> str:
+    """Keep a trailing proviso even when two passages share 160 characters.
+
+    >>> show_fragment("a.md", 7, "x" * 160 + " except patents").endswith(" except patents")
+    True
+    """
+    return f"  [{face}:{line}] {fragment}"
+
+
 def main() -> int:
     if sys.argv[1:] == ["--self-test"]:
         quote = "The Work is provided under this License without any warranty whatsoever"
@@ -243,11 +252,11 @@ def main() -> int:
                if not names_version(lines[f][n - 1], old) and not historical.search(lines[f][n - 1])]
     print(f"  うち、行が ACD-{old} を名乗らない (確定の日に書き換えるか旧版の引用と明示するかを決める): {len(unnamed)}")
     for face, n, frag in unnamed:
-        print(f"  [{face}:{n}] {frag[:160]}")
+        print(show_fragment(face, n, frag))
     print(f"  行が ACD-{old} を名乗る (旧版の引用として残せる): {len(lost) - len(unnamed)}")
     for face, n, frag in lost:
         if (face, n, frag) not in unnamed:
-            print(f"  [{face}:{n}] {frag[:160]}")
+            print(show_fragment(face, n, frag))
     return 0
 
 
