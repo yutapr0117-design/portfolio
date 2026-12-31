@@ -158,7 +158,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   UPL-1.0 or BSD-2-Clause-Patent. BlueOak-1.0.0 also makes agreeing to its rules a term of receiving
   the licence. Its patent grant has no causal limit, so for training on your work it can reach
   claims of yours that ACD-1.4 §8.4 does not.
-- **You want changes to stay open**: a copyleft licence.
+- **You want changes to stay open.** Consider a copyleft licence. ACD-1.4 permits distribution of modified binaries (Section 4.2) without requiring recipients to supply source (Section 10.2). To distribute your own release as open source, include the preferred form for editing or publicise how to obtain it for no more than a reasonable reproduction cost ([OSD 2](https://opensource.org/osd)). For a minified bundle built from modules, point to the editable modules for that release.
 
 [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
 narrow band where those assumptions fail together.
