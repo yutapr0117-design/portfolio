@@ -1,0 +1,26 @@
+{
+  "field": "reservationsAndLimits.governingLawSpecified",
+  "review": "New licence criterion 2 / New licence criterion 3",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "15.3"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "9.3"
+    }
+  },
+  "trial_clauses": [
+    "9.3",
+    "9.2",
+    "2.7"
+  ],
+  "example": "Two courts consider one translated term. One jurisdiction cannot reform it and severs it locally. A database infers an English forum from the language rule and suppresses the term worldwide.",
+  "proposed_note": "Store prevailing language, forum and governing law separately. Track reformation or severance by jurisdiction and provision. The English text's priority does not select a court or provide a conflict-of-laws determination.",
+  "reject_if": "Reject both a default forum inferred from language and global removal of an otherwise effective provision after one local decision.",
+  "evidence_sha256": {
+    "cf5664b5": "fafe8dc503785383a589fee9be63df75a9dda60074adf9d7622fcc8cccb8bae1",
+    "PR 22414 at 5684b8d5": "8dbce2b7c8a6c76599a857aeb5ab47f30f2f997a9482bdcf9f0cf288a6b68cb0"
+  }
+}
