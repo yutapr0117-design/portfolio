@@ -1,0 +1,24 @@
+{
+  "focus": "Third parties · exceptions",
+  "question": "A buyer acquires a covered right from D. A separate vendor owns an unrelated library in the same product. Can one outside-owner label decide both cases?",
+  "fields": {
+    "/outOfScope/2": {
+      "1.4": [
+        "2.7",
+        "rights held by anyone other than the Dedicator"
+      ],
+      "1.6": [
+        "6.1",
+        "rights held by anyone other than the Dedicator"
+      ]
+    }
+  },
+  "trial": {
+    "6.1": "Except as Sections 2.3, 2.5(d), and 7.2 state",
+    "7.2": "the Dedicator's successors, assigns, heirs",
+    "2.5": "another person holds through the Dedicator",
+    "2.3": "the Dedicator controls"
+  },
+  "reading": "Check the express §6.1 references to patent licences, the residual covenant and persons bound. Trace the buyer’s chain of title separately. Independent ownership of the library is no evidence that the vendor acquired anything from D.",
+  "reject": "Every right now held by someone other than D lies wholly outside every provision."
+}
