@@ -201,6 +201,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > equivalent). The tag is a notice form the Dedication defines; it is not a claim that the
 > identifier is registered.
 
+**二つの台帳を統合する場合の確認例。** 両方に `LicenseRef-ACD-1.4` があっても、各入力から参照先の全文を別々に取り出す。一方だけに独自の再配布条件が挿入されていれば、同じ版としてまとめず、元の文書名・対象部品・差分を保持して発行元に確認する。改行だけの違いは [§16.4](ACD-1.4.txt#L669-L689) が扱う体裁差と照らす。これは統合作業の検査例で、ACD が受領者に課す手順ではない。
+
 *前の版*: 1.0 の §16.1 は `SPDX-License-Identifier: ACD-1.0` だけを示し、`LicenseRef-` の形は本文に無かった（1.1 から *LicenseRef-ACD-1.x while not on the SPDX License List* の形が在る）。識別子は適用する版の番号で書く。
 
 ### A11. 依存関係スキャナが「未知のライセンス」と言う
