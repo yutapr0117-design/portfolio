@@ -210,8 +210,12 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > The absence of the words "AI", "training" or "TDM" does not itself exclude those activities.
 > [0BSD](https://opensource.org/license/0bsd) permits use, copying, modification and distribution
 > for any purpose. [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0), sections 2 and 3,
-> grants specified copyright and patent permissions. Whether a particular process or result is
-> within a grant depends on its acts, material, rights and applicable conditions.
+> grants specified copyright and patent permissions. Internal processing
+> alone does not trigger the redistribution example in Apache §4(d).
+> Distribute a derivative program from a Work supplied with a NOTICE
+> file, and applicable attributions must reach readers by a permitted
+> route. ACD-1.4 §10.2 omits that duty. Whether a trained model is such
+> a derivative is a different question.
 >
 > | | question to compare | where ACD-1.4 addresses it expressly | what must be checked in an incumbent |
 > |---|---|---|---|
