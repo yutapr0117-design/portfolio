@@ -354,7 +354,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (b)  terms or measures the Dedicator applies to that material or to a
             service through which the Dedicator runs the Work for others, other
             than as to a copy of the Work that the service provides, except a
-            term limiting only the rate of obtaining it.
+            term limiting only how fast that copy is obtained, not how many
+            copies may ever be obtained.
 
   5.6  Section 5.5 applies even to Computational Use of that material or
        service. A copy of any part of the Work in that material remains the
