@@ -105,6 +105,10 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  Consider a harder case. A payroll system and a political campaign use the same program
+  on personal data. The field changes, the software grant does not. Section 11.4 supplies
+  neither operator with data protection permission. Even a promise by the Dedicator under
+  §5.2(d) cannot supply another person's consent.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
