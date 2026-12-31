@@ -86,13 +86,21 @@ MODAL = re.compile(r"\b(shall|must|will)\b", re.I)
 ARCHAIC = re.compile(r"\b(herein|hereunder|hereby|hereto|thereof|therein|thereunder|aforesaid|aforementioned|said(?= [a-z]+\b(?! that)))\b", re.I)
 PRIORITY = re.compile(r"\b(subject to|notwithstanding|despite|prevails? over|takes? precedence over|does not (?:narrow|limit|affect|reduce))"
                       r" (?:anything in |any provision of |the |)Sections? (" + GROUP + r")", re.I)
-PRIORITY_SOURCE = re.compile(r"\bSections? (" + GROUP + r")\s+(?:(?:is|are|shall be|will be)\s+)?$", re.I)
+PRIORITY_SOURCE = re.compile(r"\bSections? (" + GROUP + r")\s+(?:(?:is|are|(?:shall|will)(?: be)?)\s+)?$", re.I)
 BARE_PRIORITY = re.compile(r"\bSections? (" + GROUP + r") (?:prevails?|takes? precedence)\b(?! over\b)", re.I)
 NEGATED_PRIORITY = re.compile(r"\b(?:not|never|neither|without(?: being)?)(?: (?:necessarily|ever))?\s+$", re.I)
 
 
 def priority_graph(flat: dict[str, str]):
     """明示された主語と向きを保つ。辺は下位の条から優先する条へ向ける。
+
+    >>> for modal in ("shall", "will"):
+    ...     _, e = priority_graph({'1.1': f'Section 2.1 {modal} prevail over Section 3.1.', '2.1': '', '3.1': ''})
+    ...     print(dict(e))
+    {'3.1': {'2.1'}}
+    {'3.1': {'2.1'}}
+    >>> dict(priority_graph({'1.1': 'Section 2.1 shall not prevail over Section 3.1.'})[1])
+    {}
 
     >>> _, edges = priority_graph({'1.1': 'This rule prevails over Section 2.1.', '2.1': 'Subject to Section 1.1.'})
     >>> dict(edges)
