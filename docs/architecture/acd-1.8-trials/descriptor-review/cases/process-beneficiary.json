@@ -1,0 +1,15 @@
+{
+  "focus": "Beneficiaries · physical products",
+  "question": "A factory runs dedicated control software. A wholesaler buys only the physical units and passes them on. What should the final buyer document?",
+  "fields": {},
+  "baseline": {
+    "5.3": "anyone who receives the Work from You, directly or indirectly"
+  },
+  "trial": {
+    "7.4": "obtaining, directly or indirectly, anything made by an act described in Section 2.3",
+    "2.5": "in respect of that thing",
+    "2.3": "make, have made, use, offer, sell"
+  },
+  "reading": "Identify the act described in §2.3, the thing made by it and the chain of acquisition. Test intended-beneficiary reliance in §7.4 and the relevant covenant separately. Leave unresolved whether the process in fact made the item.",
+  "reject": "A receipt for anything from the same factory proves a licence to all manufacturing patents."
+}
