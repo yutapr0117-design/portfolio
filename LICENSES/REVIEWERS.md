@@ -52,8 +52,8 @@ decide what is worth translating, and gives you the commands to check the claims
   Dedicator to end that patent licence under the Dedication** (§8.2).
   **Naming the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in
   what an unrestricted permission may already reach, so it is not one of the three.**
-- **Measured over 149 texts.** Of the **141 licences
-  SPDX marks OSI-approved, exactly three impose no condition on the licensee**
+- **Measured over 149 texts.** The [pinned census](ACD-1.0.gap-census.md#L22-L34) excludes deprecated identifiers. Of the **141 licences
+  flagged as OSI-approved in that SPDX snapshot, our reading finds exactly three without licensee conditions**
   (**0BSD, MIT-0 and the Unlicense**), and **none says** *patent*. Four grant patents beyond the work, three on the work with looser limits; **all seven carry a condition**. Eight more, only on OSI's page, change nothing (five read through a tool)
   ([`ACD-1.0.gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.97, §1.133).
 - **What this does not claim:** that existing licences forbid training. MIT's *"deal in the
