@@ -216,7 +216,7 @@ is currently being argued is answering a question nobody is asking.
 **OSD 7 is a specific objection for which we have prepared an answer.** Section 10.2 permits
 recipients to omit the notice, and the direct-grant provisions above explain why we consider the
 criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-retention duties;
-the resulting evidentiary cost remains recorded as an adverse fact. This does not predict which
+[MIT-0](https://opensource.org/license/mit-0) frames its grant around obtaining a copy, while [0BSD](https://opensource.org/license/0bsd) states the permitted acts without naming a class of recipients. For someone who received a copy without a notice, both comparisons speak to retention. Neither wording establishes who can enforce ACD’s promises as an intended beneficiary (§5.3). The evidentiary cost remains recorded as an adverse fact. This does not predict which
 criterion a reviewer will question, or displace the other open issues in the bottleneck register.
 
 #### 3b-i. The wide reading of OSD 5, applied
