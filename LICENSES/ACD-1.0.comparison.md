@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -64,7 +64,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > | **Apache-2.0** | redistribution duties (section 4); specified patent litigation ends the patent licences for that Work (section 3); accepting additional warranty or liability obligations while redistributing requires acting for oneself and indemnifying Contributors (section 9) ([text](https://www.apache.org/licenses/LICENSE-2.0)) | yes, limited to claims necessarily infringed | no | no | no | no | no |
 > | **ACD-1.4** (to be submitted) | none in respect of the Work, other than as a Dedicator (§10.1) | yes: the Work (§8.1), and computational use, models and outputs where the infringing feature results from the content of the Work (§8.4) | yes, affirmatively (§6.1), for the Dedicator's own rights and patent claims | declines to make one (§6.2) and withdraws any it made (§6.3) | permissions do not depend on whether a right subsists (§§9.2–9.3) | waiver (§12.1); covenant and consent in every jurisdiction (§12.2); none of these for false attribution (§12.5) | the whole Dedication (§2.8), and the moral-rights covenant and consent (§12.4), to the fullest extent the law permits |
 >
-> *(2026-12-26: the last row is now ACD-1.4's. Until then it was ACD-1.0's, and it differed from the text to be submitted in three places. In 1.0 the moral-rights covenant applied only where the waiver could not (1.0 §12.2); the row did not give the limit that 1.4 §8.4 puts on the patent grant; and it said "none" for conditions without the exception in 1.4 §10.1. The first makes ACD-1.4 look wider than the old row, the other two narrower.)*
+> *The table switched from ACD-1.0 to ACD-1.4 on 2026-12-26. Three differences matter. Under [1.0 §12.2](ACD-1.0.txt#L453-L457), any one of three grounds displaced §12.1 in a jurisdiction: moral rights personal to the author, inalienable, or incapable of waiver. Even a waivable right could trigger the covenant. [1.4 §12.2](ACD-1.4.txt#L538-L546) gives both the covenant and consent in every jurisdiction. The old row also omitted the limit on patent claims in 1.4 §8.4 and the Dedicator exception in 1.4 §10.1.*
 >
 > **CC0 moral-rights comparison, corrected 2026-11-30.** [CC0 1.0 §§1–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) include moral rights among Copyright and Related Rights. The text attempts a waiver, grants a fallback licence to the extent that waiver is judged invalid or ineffective, and affirms non-exercise of residual rights and associated claims contrary to its stated purpose if part of the licence is also judged invalid or ineffective. Describing only the waiver omitted those mechanisms. This does not establish that non-waivable moral rights can be licensed, or that the affirmation is effective, in any particular jurisdiction.
 >
@@ -739,20 +739,20 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 §11.3 に当たる行為（Dedicator が著作し、推奨し、承認し、後援し、または関係があるとの偽りの表示・2026-11-29 に本文の列に揃えた）へ §12.1 の放棄も §12.2 の約束と同意も及ばないと定め、
 その利益は *"survives all three"* と書く。
 
-**1.0 の形（記録として・書き換えない読み）**: 1.0 の §12.2 は「人格権が著作者に一身専属し、譲渡不能であり、または放棄不能であると法が定める法域では
-1.0 の §12.1 に代えて不行使を約束する」（2026-12-04: 1.0 の本文の 3 つの条件に合わせた。前は「放棄不能」だけを書いていた）で、1.0 の §12.5 が外すのはその約束だけだった。だから 1.0 では、
-放棄が有効な法域で虚偽の帰属に対抗する利益も**放棄されていて**、残るのは**法そのものが放棄を
-認めない法域だけ** ——つまり **どのみち渡せなかった場所でだけ残った**。
+**1.0 の分岐は「放棄できるか」だけでは決まらない。** [1.0 §§12.1–12.2](ACD-1.0.txt#L450-L457) では、法が人格権の一身専属性・譲渡不能・放棄不能のいずれかを定めると、§12.1 全体に代わって §12.2 の不行使の約束が働く。
+反例は[カナダ著作権法 §14.1(2)](https://laws-lois.justice.gc.ca/eng/acts/C-42/section-14.1.html) で、譲渡を認めず、全部または一部の放棄を認める。譲渡禁止を *inalienable* と読むなら、放棄できても 1.0 は約束の側に入る。
+例えば、受領者が手引書を改変し、改変者を正しく示す場合を考える。ほかに §11.3 の虚偽表示がなく、改変に人格権上の同意が要ると仮定する。1.0 のこの分岐で得るのは不行使の約束で、[1.4 §12.2](ACD-1.4.txt#L538-L546) には行為への同意もある。
+[OSD 3](https://opensource.org/osd) の改変の自由を検討するとき、この違いは放棄の可否だけを比べると見落とす。§12.2 の同意が各法域で有効かは別の問いである。
 
 ### この節が establish しないこと
 
 - **B4 は解決しない。** 献呈と許諾を並置してよいかは OSI の判断であり（class 10）、
   承認済みライセンスに名前の使用条件や商標等の不許諾があることは **ACD-1.4 が OSD に適合する証明にはならない**。
   適合はライセンスごとに判断される。
-- **1.0 には不利な読みが在った。** 虚偽の帰属に対抗する人格権が、パリでは残りカリフォルニアでは
-  放棄される —— **法域による非対称は、審査者が「一貫していない」と読みうる。**
-  1.0 の §12.1 / §12.2 の設計（人格権が一身専属・譲渡不能・放棄不能とされる法域以外では放棄し、そうした法域では不行使を約束する）から必然的に出るものだったが、
-  **必然であることは、そう読まれないことを意味しない。** 偽りの著作者表示に対抗する利益については、ACD-1.4 は §12.5 でこの非対称を外した。
+- **改変版を原著者自身が作ったと偽ったらどうか。** その表示が [1.0 §11.3](ACD-1.0.txt#L425-L430) に当たるとき、[1.0 §12.5](ACD-1.0.txt#L472-L475) が明文で除くのは §12.2 の約束だけである。
+  §12.2 の三つの要件のどれにも当たらず §12.1 が働く場合には、その放棄が虚偽の帰属に対抗する利益にまで及ぶとの読みが残った。
+  [1.4 §12.5](ACD-1.4.txt#L557-L560) は [§11.3](ACD-1.4.txt#L511-L517) の行為を放棄・約束・同意の三つから明示的に外す。
+  揃ったのは条文上の例外である。カナダの例は譲渡と放棄の違いを示すにとどまり、虚偽の帰属についてどの法域でどの請求が成立するかまでは示さない。
   **逆側**: §12.5 の外の人格権では、§12.1 の放棄が効くかどうかは今も法域で違う。ACD-1.4 の
   §12.2 の約束と同意は、§12.1 が効くかどうかに関わらずどの法域でも与えられる（*"whether or not Section 12.1 has effect there"*）ので、その差を埋めるが、約束・同意が放棄と同じ強さで効くかは法域の法による（B1）。
 
