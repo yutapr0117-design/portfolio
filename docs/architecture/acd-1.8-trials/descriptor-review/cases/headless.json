@@ -1,0 +1,15 @@
+{
+  "focus": "OSD 10 · technology neutrality",
+  "question": "An offline build agent executes for a client through an operator. No person sees the distribution portal. Who can rely on the exercised permission?",
+  "fields": {},
+  "baseline": {
+    "1.6": "whether human, organisational, or automated"
+  },
+  "trial": {
+    "1.4": "extends equally to its operator and anyone it acts for",
+    "2.4": "even without that person's prior receipt or action",
+    "4.2": "technology's identity"
+  },
+  "reading": "Trace the automated system, operator and principal separately. Read technology neutrality with direct holding without prior receipt. Keep any law-dependent acceptance analysis separate from requiring a particular user interface.",
+  "reject": "Only a human who clicked through the original portal can exercise an offline build permission."
+}
