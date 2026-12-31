@@ -88,12 +88,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        develop a machine learning model, and the making, distribution, and use
        of a Result.
 
-  1.10 "Reservation" means any measure (including acts, notices, metadata,
-       protocol elements, signals and contractual terms) whereby a rightsholder
-       purports to withhold, or opt out of, permission for text and data mining
-       or for the development of a machine learning model. Reservations include
-       those under Article 4(3) of Directive (EU) 2019/790 or laws of similar
-       effect.
+  1.10 "Reservation" means a rightsholder's purported withholding of, or opt-out
+       from, permission for text and data mining or for the development of a
+       machine learning model, or for its evaluation. Such measures include
+       acts, notices, metadata, protocol elements, signals, contractual terms
+       and reservations under Article 4(3) of Directive (EU) 2019/790 or laws of
+       similar effect.
 
   1.11 "Contribution" means any material intentionally submitted, by or on
        behalf of a person, for inclusion in the Work of a Dedicator or in
