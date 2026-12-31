@@ -351,8 +351,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > be distributed under any terms the distributor chooses (§4.5). In particular, a modifier may apply ACD to rights it holds in its changes (§16.3) and distribute the adaptation on the original ACD terms. Section 4.6 preserves the original grant.
 >
 > **4. Integrity of the author's source code.** No requirement to mark changes
-> is imposed (Section 10.2). This criterion permits, but does not require, such
-> a term. Section 4.2 permits distribution of the modified source tree and its compiled form. ACD imposes no patch-only distribution scheme. The naming rule for a modified licence document is confined to that document (§§10.5, 16.6).
+> is imposed (§10.2). Section 4.2 permits distribution of both the modified
+> source tree and the resulting binary without a patch-only rule. Keeping
+> the original notice does not itself represent endorsement
+> under §11.3. A false endorsement falls outside the permission. Section 11.1
+> grants no trademark rights. The naming rule in §16.4 governs changes to
+> the licence document itself (§§10.5, 16.6).
 >
 > **5. No discrimination against persons or groups.** "You" is defined in
 > Section 1.4 (Section 1.6 in ACD-1.4) as any person or entity exercising permissions; no class is
