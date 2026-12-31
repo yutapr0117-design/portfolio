@@ -1,0 +1,23 @@
+{
+  "focus": "Liability · available remedies",
+  "question": "D transfers a covered right without the promised qualification. Compare a damages claim for breach of §7.5 with an order to perform a different undertaking.",
+  "fields": {
+    "/liability": {
+      "1.4": [
+        "14.1",
+        false
+      ],
+      "1.6": [
+        "8.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "7.5": "only subject to this Dedication",
+    "8.2": "Section 8.2 does not limit an order to perform",
+    "9.1": "Section 9.1 does not apply to Section 8"
+  },
+  "reading": "Check the §7.5 carve-out in §8.2(c) separately from the final sentence on orders to perform. Keep non-limitable liability in view. Removing a limitation does not establish breach or guarantee a remedy.",
+  "reject": "The liability flag alone bars both damages and performance, or guarantees either remedy."
+}
