@@ -763,9 +763,9 @@ case was about patent licences under Chapter 15 and was decided before *Tempnolo
 Dedication is, *"under its terms"*, *"suspended by, or revived by"* such a proceeding or an officer's act would be read
 the same way under the applicable insolvency law, including United States rules beyond rejection.
 
-A second question is about the covenants. §365(n) protects a licensee; ACD's §5 covenants (and the
-patent covenant of §8.6) are promises not to sue, not licences. A drafting precedent exists for
-exactly this gap: the Open Web Foundation Agreement 1.0, drafted by lawyers, says in 3.1.4
+A second question concerns the covenants. A promise against asserting a covered patent claim (§8.6)
+differs from a promise against imposing collateral terms on a copy already supplied (§5.2(b)), which can matter without litigation.
+Could §365(n) treat them differently? One drafting precedent, the Open Web Foundation Agreement 1.0, says in 3.1.4
 *"Solely for purposes of Section 365(n) of Title 11, United States Bankruptcy Code and any
 equivalent law in any foreign jurisdiction, this promise will be treated as if it were a license"*
 (quoted by Lawrence Rosen on `license-discuss`, 2013-08-18). If a covenant might fall outside
