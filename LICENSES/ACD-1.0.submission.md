@@ -383,12 +383,17 @@ this one should be listed.
    that did not happen.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
-9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
+9. **Project checkpoint for the proposed version.** Allow at least 30 days on
+   `license-discuss`. This is the project's practice, based on advice to another submitter.
+   The [published new-licence process](https://opensource.org/licenses/review-process)
+   requires joining `license-review` and sets no such minimum on `license-discuss`.
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
    *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
    date the submitted version (or its difference from 1.0) appeared in the public archive, and
-   point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
+   compare that archived text with the proposed attachment. Identify subsequent changes by
+   version and clause, or record a match (`OSI-APPROVAL-PLAN.md` §4, step 6b). A redline
+   from 1.0 alone cannot show what changed since a later posting. If the posting was rejected in
    moderation, say so rather than counting the days from the attempt.
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
