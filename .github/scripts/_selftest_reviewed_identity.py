@@ -35,6 +35,7 @@ CASES = (
     "missing-frozen", "duplicate-table", "duplicate-pin", "bad-row", "unfinished-table",
     "unfinished-marker", "empty-table", "pin-outside-table", "missing-source", "changed-other-text",
     "changed-descriptor", "wrong-pin", "empty-text", "duplicate-separator", "empty-body",
+    "unpinned-descriptor", "unpinned-xml", "orphan-descriptor",
     "unpinned-text", "source-symlink", "ambiguous-full", "ambiguous-forms", "missing-input",
     "empty-input", "oversized-input",
 )
@@ -108,6 +109,12 @@ def synthetic(script: Path, case: str) -> dict:
             frozen = frozen.replace("".join(lines), "")
             if case == "pin-outside-table":
                 frozen += "".join(lines)
+        elif case in {"unpinned-descriptor", "unpinned-xml", "orphan-descriptor"}:
+            name = {"unpinned-descriptor": "ACD-9.8.machine.json",
+                    "unpinned-xml": "ACD-9.9.spdx.xml", "orphan-descriptor": "ACD-9.8.txt"}[case]
+            frozen = frozen.replace(f"{sha(files[name])}  LICENSES/{name}\n", "")
+            if case == "orphan-descriptor":
+                (licenses / name).unlink()
         elif case == "wrong-pin":
             frozen = frozen.replace(sha(RAW), "0" * 64)
         (licenses / "FROZEN.md").write_text(frozen, encoding="utf-8")

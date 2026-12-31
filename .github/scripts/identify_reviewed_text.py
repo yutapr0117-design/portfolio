@@ -77,12 +77,25 @@ def catalogue(root: Path) -> tuple[list[Candidate], dict[str, bytes]]:
         raise Stop("FREEZE-DATA has no frozen text candidates")
     # A deleted pin must not silently remove a still-present published version.
     try:
-        files = {f"LICENSES/{p.name}" for p in (root / "LICENSES").iterdir()
-                 if re.fullmatch(r"ACD-\d+\.\d+\.txt", p.name)}
+        entries = {f"LICENSES/{p.name}" for p in (root / "LICENSES").iterdir()}
+        files = {rel for rel in entries if TEXT.fullmatch(rel)}
     except OSError:
         raise Stop("the frozen-text directory cannot be enumerated") from None
     if paths != files:
         raise Stop("frozen text files and FREEZE-DATA text paths differ")
+    # A pinned companion is evidence of a version even if both its text and
+    # text row disappear. Conversely, Check 453b requires a pin for each
+    # existing descriptor/XML beside a frozen text (1.1–1.3 have no XML).
+    pinned = {rel for _sha, rel in rows}
+    for rel in sorted(pinned - paths):
+        version = re.match(r"LICENSES/ACD-\d+\.\d+", rel)
+        if not version or version[0] + ".txt" not in paths:
+            raise Stop(f"frozen artifact has no corresponding text: {rel}")
+    for text in sorted(paths):
+        for suffix in (".machine.json", ".spdx.xml"):
+            rel = text.removesuffix(".txt") + suffix
+            if rel in entries and rel not in pinned:
+                raise Stop(f"frozen companion missing from FREEZE-DATA: {rel}")
     inputs = {"LICENSES/FROZEN.md": frozen}
     sources = []
     for sha, rel in rows:
