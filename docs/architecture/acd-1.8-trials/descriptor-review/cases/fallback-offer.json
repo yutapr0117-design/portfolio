@@ -1,0 +1,23 @@
+{
+  "focus": "OSD 7 · acceptance",
+  "question": "A downstream recipient proposes different terms, hears nothing, then uses the Work. Has the alternative offer necessarily disappeared?",
+  "fields": {
+    "/requirements/actOfAcceptance": {
+      "1.4": [
+        "2.3",
+        false
+      ],
+      "1.6": [
+        "4.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "2.4": "Each person holds these licences directly from the Dedicator",
+    "4.2": "A response that proposes different terms does not end the offer",
+    "7.1": "delay or non-enforcement by the Dedicator narrows what this Dedication gives"
+  },
+  "reading": "Start with direct holding. Where law requires acceptance, §4.2 preserves an offer despite different proposed terms, waives notice and allows a permitted act to accept. Whether that act suffices remains law-dependent.",
+  "reject": "A counterproposal ends the fallback offer and the recipient must obtain a new signed licence."
+}
