@@ -187,6 +187,35 @@ def sent_license_problems(sent: str, texts: dict[str, str]) -> tuple[int, list[s
     return len(headers), bad
 
 
+def submission_license_ref_problems(packet: str, target: str) -> list[str]:
+    r"""472f: §A・§A.0・§B.0 の SPDX 欄にあるローカル識別子を照合する。
+    登録後も LicenseRef を必須にはしない。利用実績の旧版や ScanCode の依頼履歴は対象外。
+
+    >>> packet = ('| SPDX identifier | `LicenseRef-ACD-1.4` |\n'
+    ...           'SPDX Identifier: Not registered (LicenseRef-ACD-1.4)\n'
+    ...           '| SPDX or ScanCode identifier | `LicenseRef-ACD-1.4` (rule for ACD-1.0) |\n'
+    ...           '| Project using it | Previously `LicenseRef-ACD-1.0` |')
+    >>> submission_license_ref_problems(packet, 'ACD-1.4')
+    []
+    >>> submission_license_ref_problems(packet, 'ACD-1.6')
+    ['L1 LicenseRef-ACD-1.4', 'L2 LicenseRef-ACD-1.4', 'L3 LicenseRef-ACD-1.4']
+    >>> submission_license_ref_problems('SPDX Identifier: LicenseRef-ACD-1.4 / LicenseRef-ACD-1.40', 'ACD-1.4')
+    ['L1 LicenseRef-ACD-1.40']
+    >>> submission_license_ref_problems('SPDX Identifier: ACD-1.4', 'ACD-1.4')
+    []
+    """
+    field = re.compile(r"^\s*(?:\|\s*SPDX(?: or ScanCode)? identifier\s*\||SPDX Identifier:)", re.I)
+    bad = []
+    for number, line in enumerate(packet.splitlines(), 1):
+        match = field.match(line)
+        if match:
+            value = line[match.end():].split("|", 1)[0]
+            for ref in re.findall(r"\bLicenseRef-[\w.-]+", value):
+                if ref.removesuffix(".") != f"LicenseRef-{target}":
+                    bad.append(f"L{number} {ref}")
+    return bad
+
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -492,6 +521,7 @@ def run(ctx):
         _seen472f, _bad472f = 0, []
         if _mk472f:
             _tg472f = _mk472f.group(1)
+            _bad472f.extend(submission_license_ref_problems(_t472f, _tg472f))
             for _p in _pats472f:
                 # [2026-11-08] 欄ごとに 1 つ以上在ること。旧版は合計の下限 (10) だけで、欄の形が崩れると
                 #   その欄は比べられないまま黙って外れた (16 欄のうち 6 欄まで)
@@ -506,7 +536,7 @@ def run(ctx):
                             _bad472f.append(f"L{_ln} {_v}")
         check(
             bool(_mk472f) and _seen472f >= 10 and not _bad472f,
-            f"Check 472f: 提出パケットの版に紐づく欄 {_seen472f} 箇所が SUBMISSION-TARGET と一致",
+            f"Check 472f: 提出パケットの版に紐づく欄 {_seen472f} 箇所と SPDX 欄の LicenseRef が SUBMISSION-TARGET と一致",
             (f"Check 472f: 版に紐づく欄が提出対象と食い違う、または欄を見失った "
              f"(照合 {_seen472f} 箇所・不一致 {_bad472f})。**版を切り替えたら、識別子・Version・URL・件名・"
              "SPDX 依頼の Full name をすべて新版へ向ける** ——片側だけ直すと、審査者には旧版の URL と新版の本文が届く。"
