@@ -170,8 +170,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > **Where the law may still let the author end it (added 2026-12-24).** The text cannot remove these
 > rights. This is our reading, and no lawyer has checked how they apply to a free licence offered to everyone.
 >
-> - *United States*: the author may terminate a licence in a five-year window that opens thirty-five
->   years after the grant, whatever was agreed. Works made for hire are outside this (17 U.S.C. §203).
+> - *United States*: [17 U.S.C. §203(a)](https://www.copyright.gov/title17/92chap2.html#203) concerns eligible copyright grants executed by authors from 1978 onward, excluding wills and works made for hire. The five-year window ordinarily opens 35 years after execution. If the grant covers publication, use the earlier of 35 years after publication under it and 40 years after execution. A signed notice must be served two to ten years before the effective date and recorded with the Copyright Office before that date. Whether a particular ACD grant qualifies needs separate analysis.
 > - *Germany*: an author whose convictions have changed may recall a right of use, and cannot waive that
 >   in advance. The recall takes effect once the author has covered the holder's expenses, or once the
 >   holder lets three months pass without stating them (UrhG §42). An author may also revoke a grant for
@@ -184,7 +183,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 >
 > The first three concern any licence an author grants, so an approved licence such as MIT meets them too.
 
-**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。§2.2 の「撤回不能」は本文が撤回の道を置かないという意味で、法が著作者に与える権利までは消せない。米国では 17 U.S.C. §203 が 35 年後に許諾の撤回を許しうる（`ACD-1.0.jurisdictions.md` §5a）。ドイツの 42 条（確信の変化による撤回）は事前に放棄できないが、相手の費用を償うなどの条件が付く。31a 条の撤回は、適用の時に知られていなかった種類の利用だけに及ぶ。フランスでは、ソフトウェアの著作者は撤回の権利を行使できない（L121-7。著作者に有利な別段の定めが在れば別）。ソフトウェアでない作品には L121-4 の撤回の権利が残りうる（L121-4 の条文は写しに当てていない）。贈与と読まれたときの忘恩による撤回は、その相手 1 人にだけ及ぶ（`ADOPTING.md` の「What you cannot get back」）。写し: `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt`・`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-bgb-530-533-327-urhg-31a-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。**逆側**: 42 条と 31a 条が、誰にでも無償の許諾に及ぶかは条文が答えない（`ACD-1.0.jurisdictions-2.md` のドイツの段）。
+**どこまで拘束できるかは法域による**（`ACD-1.0.jurisdictions.md` 参照）。条文は「法が許す限り」と書いており、**拘束できると断言はしていない**。§2.2 の「撤回不能」は本文が撤回の道を置かないという意味で、法が著作者に与える権利までは消せない。米国の 17 U.S.C. §203(a) の対象となる許諾では、終了を効力発生させ得る 5 年間は原則として許諾の締結から 35 年後に始まる。出版権を含む場合は、その許諾による出版から 35 年と締結から 40 年の早い方が起点となる。事前通知と登録を要する（`ACD-1.0.jurisdictions.md` §5a）。ドイツの 42 条（確信の変化による撤回）は事前に放棄できないが、相手の費用を償うなどの条件が付く。31a 条の撤回は、適用の時に知られていなかった種類の利用だけに及ぶ。フランスでは、ソフトウェアの著作者は撤回の権利を行使できない（L121-7。著作者に有利な別段の定めが在れば別）。ソフトウェアでない作品には L121-4 の撤回の権利が残りうる（L121-4 の条文は写しに当てていない）。贈与と読まれたときの忘恩による撤回は、その相手 1 人にだけ及ぶ（`ADOPTING.md` の「What you cannot get back」）。写し: `rounds/2026-11-19-us-17-usc-203-1201-snapshot.txt`・`rounds/2026-11-29-urhg-42-44b-60d-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-29-urhg-42-abs3-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-bgb-530-533-327-urhg-31a-gesetze-im-internet-snapshot.txt`・`rounds/2026-11-16-cpi-l121-1-l121-7-legifrance-snapshot.txt`。**逆側**: 42 条と 31a 条が、誰にでも無償の許諾に及ぶかは条文が答えない（`ACD-1.0.jurisdictions-2.md` のドイツの段）。
 
 *前の版*: 1.0 の §2.8 は拘束する条を §3・§4・§6・§8 と列挙し、§2.5 の禁反言が列の外にあった（errata E49）。1.0 の §2.9 は *"fully performed"* として「未履行でない」と言い切っていた（1.1 で外れた・errata E5・E30）。
 
