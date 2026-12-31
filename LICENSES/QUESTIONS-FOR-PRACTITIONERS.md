@@ -46,7 +46,7 @@ including use of the Work *"as input to train, fine-tune, evaluate, align, disti
 develop a machine learning model"*.
 
 **Our reading.** The general words come first and the list only illustrates them, so an act that
-is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. For the retrieval, prompt assembly and generation steps, identify the input each component receives: a passage, a reference to it, or only an earlier component’s result. At which step is it unclear whether that component processes the Work itself?
+is not named can still be assessed under those words. Retrieval and indexing are expressly listed. For a retrieval-augmented system, distinguish those named operations from the later step of assembling a prompt with retrieved passages. For the retrieval, prompt assembly and generation steps, identify the input each component receives: a passage, a reference to it, or only an earlier component’s result. Repeat the query with a warm cache. Did the service read a cached passage, an earlier summary, or only a lookup key? If no step reads the Work again, which act, if any, would you still describe as using data resulting from the earlier processing under [§1.7](ACD-1.4.txt#L109-L115)?
 
 **Why we doubt it.** A reader looking for their own act in the list and not finding it may take
 the list as the boundary. **For the ACD-1.4 text addressed here, §15.5 answers that reading**:
