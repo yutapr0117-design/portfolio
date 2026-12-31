@@ -44,7 +44,7 @@ canonical-ref: LICENSES/ACD-1.0.txt (リストで議論された本文・ドシ�
 | 「**理事会は実際に何を決めたのか**」 | [`ACD-1.0.board-decisions.md`](ACD-1.0.board-decisions.md) —— **公開議事録という別の一次資料**から読める決定（承認 7・否決 9・取り下げ 2／公開 12 回の範囲）。**最も重いのは、公表されていない第 3 の帰結** ——*reject* ではなく *"not approved … if it is **duplicative and not used by a project**"*。**委員長のリスト上の決定通知も照合し、どちらか一方を帰結の全数とは扱わない。** §9 からは [`ACD-1.0.board-decisions-2.md`](ACD-1.0.board-decisions-2.md) に続く（2026-11-15・advisory を越えたため）。 |
 | 「うちの国では効かないのでは」 | [`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) |
 | 同じ問いのドイツ（§3・2026-12-09 に移した 2 冊目）と、その末の 1.6 草案の読み | [`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) |
-| 同じ問いのカナダ（§8a）・§8 の続き（§8b）・日本の §2d・§2f（2026-12-19 に 2 冊目から分けた 3 冊目） | [`ACD-1.0.jurisdictions-3.md`](ACD-1.0.jurisdictions-3.md) |
+| 同じ問いのカナダ（§8a）・§8 の続き（§8b）・知らなかった請求の放棄と米カリフォルニア州民法 1542 条（§8c・英語）・日本の §2d・§2f（2026-12-19 に 2 冊目から分けた 3 冊目） | [`ACD-1.0.jurisdictions-3.md`](ACD-1.0.jurisdictions-3.md) |
 | その法域の読みが頼る、外から届いた法源と原典の読み | [`ACD-1.0.jurisdictions-sources.md`](ACD-1.0.jurisdictions-sources.md) |
 | 同じ法源の 2 冊目（§9d 以降・2026-12-04 からの法域ごとの条文の照合・2026-12-05 に分けた） | [`ACD-1.0.jurisdictions-sources-2.md`](ACD-1.0.jurisdictions-sources-2.md) |
 | 配偶者・共有財産と献呈の権限についての法源の一覧（リンクと条の番号だけ・2026-12-30・材料の作成: OpenAI Codex (ChatGPT) · AI-generated・PR 22318） | [`ACD-1.0.jurisdictions-spouse-sources.md`](ACD-1.0.jurisdictions-spouse-sources.md) |

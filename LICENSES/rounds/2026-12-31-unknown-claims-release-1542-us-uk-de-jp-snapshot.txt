@@ -1,0 +1,47 @@
+Source: https://law.justia.com/codes/california/2022/code-civ/division-3/part-1/title-4/chapter-6/section-1542
+        https://www.cooley.com/news/insight/2019/2019-02-05-california-legislature-amends-required-ccp-1542-language
+        https://scocal.stanford.edu/opinion/casey-v-proctor-27185
+        https://law.justia.com/cases/california/court-of-appeal/4th/4/1159.html
+        https://www.hsfkramer.com/notes/litigation/2021-09/high-court-finds-settlement-agreement-released-unknown-fraud-claims-despite-absence-of-express-words-covering-fraud
+        https://www.cambridge.org/core/product/66ABE6D1C013343E28A248356C12CCF2/core-reader
+        https://lexetius.com/2006,441
+        https://www.courts.go.jp/app/files/hanrei_jp/980/053980_hanrei.pdf
+        https://law-lib.jp/subjects/2/precedents/760
+Law: Release of unknown claims: California Civil Code §1542 and court decisions from California, England, Germany and Japan
+Articles: California Civil Code §1542, Casey v. Proctor, Winet v. Price, BCCI v Ali, Bundesgerichtshof, 昭和43年3月15日 (6 sections below; 15 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-31 02:26:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 3c7b3d15bc7c808d48df53c34d711c70d67b0013c431966ef6be43d310bc1727 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.5, 4.1, 5.1, 8.6, 12.2, 15.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== California Civil Code §1542 (text in force from 2019-01-01, as shown by Justia and Cooley) =====
+"A general release does not extend to claims that the creditor or releasing party does not know or suspect to exist"
+"in his or her favor at the time of executing the release"
+"if known by him or her, would have materially affected his or her settlement with the debtor or released party."
+（注）1 行目は Justia（2022 年版の法典）と Cooley の両方が返した。2・3 行目は Cooley の頁。Justia の改正の行は "Amended by Stats. 2018, Ch. 157, Sec. 2. (SB 1431) Effective January 1, 2019."
+===== Casey v. Proctor, 59 Cal.2d 97 (Supreme Court of California, 1963) =====
+p.109 "to prevent the mere recital in the release to that effect from barring a claim for injuries later discovered"
+p.110 "The question remains as one of fact whether the releaser actually intended to discharge such claims"
+p.112 "the wording of the release is not conclusive"
+（注）自動車の事故の示談で、署名のときに誰も知らなかった身体の傷の請求の件。
+===== Winet v. Price, 4 Cal.App.4th 1159 (California Court of Appeal, 1992) =====
+p.1168 "Winet expressly assumed the risk of unknown claims"
+p.1170 "to prevent a releasor from inadvertently waiving unknown claims merely by signing a general release"
+p.1171 "shows Winet consciously understood the benefits conferred by section 1542"
+（注）道具によれば、放棄書は 1542 条を名指し、当事者は法律家の助言を受けていて、裁判所は知らなかった請求の放棄を認めた。
+===== BCCI v Ali (House of Lords, [2001] UKHL 8, [2002] 1 AC 251), as quoted by HSF Kramer and a Cambridge Legal Studies article =====
+"will be very slow to infer that a party intended to surrender rights and claims of which he was unaware."
+"not a rule of law"
+（注）1 行目は Lord Bingham の語として 2 つの頁が引く。2 行目は HSF Kramer の頁が Maranello Rosso v Lohomij [2021] EWHC 2452 (Ch) を紹介して書く語。判決そのものは開いていない。
+===== Bundesgerichtshof, Urteil vom 7. 3. 2006, VI ZR 54/05, Rn. 13 =====
+"An die Feststellung eines Verzichtswillens sind strenge Anforderungen zu stellen, er darf nicht vermutet werden"
+"Selbst bei einer eindeutig erscheinenden Erklärung des Gläubigers darf ein Verzicht nicht angenommen werden,"
+"ohne dass bei der Feststellung zum erklärten Vertragswillen sämtliche Begleitumstände berücksichtigt worden sind"
+（注）2 行目と 3 行目は 1 つの文の前半と後半。交通事故の損害の清算の件。
+===== 最高裁判所第二小法廷 昭和43年3月15日判決 =====
+「示談によつて被害者が放棄した損害賠償請求権は、示談当時予想していた損害についてのもののみと解すべき」
+（注）裁判所の PDF の片。日付は law-lib.jp の頁による。早い時期に少額で結んだ示談と、予想できなかった後遺症の件。
