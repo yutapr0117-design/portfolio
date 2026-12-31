@@ -68,6 +68,8 @@ ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.3](ACD-1.4.txt#L407) · [§8.4](ACD-1
 
 A subsidiary publishes a library. Its parent owns a patent practised by the library. Compare two agreements: one authorises the subsidiary to grant the relevant licence without a payment or breach; the other requires payment to the parent for each grant. Section 8.5 makes decisive whether, at the relevant time, the Dedicator has the right to grant the licences without breaching an obligation to, or incurring a payment to, another person. Verify the agreement and the particular claim before attributing the parent’s rights to the subsidiary.
 
+Change only the parent’s shareholding from 49% to 50%, assuming no other basis of control. The ownership limb of the Legal Entity definition in [Apache 2.0 §§1 and 3](https://opensource.org/license/apache-2-0) now applies, while §3 still asks which claims are licensable. Under ACD-1.4 the percentage alone supplies no §8.5 licensing authority. Keep the intercompany agreement in the record.
+
 Even under the first agreement, identify the subject matter of the library as supplied. If infringement arises solely from a downstream engineer’s independently designed addition, authority over the parent’s claim answers the §8.5 question but leaves §8.1’s requirement that infringement be caused by subject matter in the supplied Work unsatisfied.
 
 ACD-1.4: [§8.1](ACD-1.4.txt#L388) · [§8.5](ACD-1.4.txt#L427).
