@@ -289,10 +289,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        purpose, scale, or any person's, group's or technology's identity.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
-       it, on any terms You choose, including terms incompatible with this
-       Dedication. Those terms govern what You give and do not narrow what the
-       Dedicator gives. Section 4.3 permits no person to impose what Section 5
-       forbids that person to impose.
+       it, with no additional terms or on any terms You choose, including terms
+       incompatible with this Dedication. Those terms govern what You give and
+       do not narrow what the Dedicator gives. Section 4.3 permits no person to
+       impose what Section 5 forbids that person to impose.
 
   4.4  Under this Dedication, the Dedicator's requests, preferences and
        expectations about Covered Material, however phrased, including for
