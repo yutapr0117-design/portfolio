@@ -81,10 +81,12 @@ def expected_attachment(root: Path) -> Expected:
     if len(cuts) != 1:
         raise Stop("凍結ファイルの本文区切りが一意でありません")
     body = b"".join(lines[cuts[0] + 1:])
-    rows = [line for line in sub.splitlines() if line.startswith("| Canonical text |")]
+    rows = [line.strip() for line in sub.splitlines()
+            if re.match(r"\|[ \t]*Canonical text[ \t]*\|", line.strip())]
     row = rows[0] if len(rows) == 1 else ""
     paths = re.findall(r"`([^`]+)`", row)
-    values = re.findall(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
+    number = r"(?:0|[1-9]\d*|[1-9]\d{0,2}(?:,\d{3})+)"
+    values = re.findall(rf"\(({number}) lines, ({number}) words, SHA-256 `([0-9a-f]{{64}})`\)", row)
     if not body or not paths or paths[0] != rel or len(values) != 1:
         raise Stop("Canonical text 欄が提出対象の本文を一意に示していません")
     measured = (body.count(b"\n"), len(body.decode("utf-8").split()), hashlib.sha256(body).hexdigest())
@@ -361,6 +363,9 @@ def self_test() -> int:
             ("duplicate target", "ACD-1.0.submission.md", "<!-- SUBMISSION-TARGET: ACD-9.9 -->", "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n<!-- SUBMISSION-TARGET: ACD-9.9 -->"),
             ("wrong row version", "ACD-1.0.submission.md", "`LICENSES/ACD-9.9.txt`", "`LICENSES/ACD-9.8.txt`"),
             ("duplicate canonical row", "ACD-1.0.submission.md", sub, sub + sub.splitlines()[1] + "\n"),
+            ("spaced duplicate", "ACD-1.0.submission.md", sub, sub + "  |  Canonical text  | other |\n"),
+            ("bad lines", "ACD-1.0.submission.md", " lines,", ", lines,"),
+            ("bad words", "ACD-1.0.submission.md", " words,", ", words,"),
             ("wrong body hash", "ACD-1.0.submission.md", expected.sha, "0" * 64),
             ("wrong whole hash", "FROZEN.md", hashlib.sha256(source).hexdigest(), "0" * 64),
             ("changed whole file", "ACD-9.9.txt", "Synthetic header", "Changed header"),
