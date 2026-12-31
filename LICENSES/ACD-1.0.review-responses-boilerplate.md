@@ -512,11 +512,12 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 > GPL's separate §6 Installation Information requirements must be assessed on their own
 > terms; they are not a general DRM ban in §3.
 >
-> ACD's covenant is not imposed on an ordinary recipient merely because it redistributes
-> the Work. Section 4.5 permits that recipient to choose distribution terms; §5.2 also
-> separately authorises specified circumvention of measures applied by or on behalf of
-> the Dedicator. Compare these actors and measures before treating either licence as a
-> prohibition on applying DRM.
+> Simply redistributing a copy does not make the recipient a party to
+> this promise. For a covered use, §5.2 also authorises circumvention of
+> a lock applied by or for the Dedicator as far as law permits. A user
+> with a tool can evaluate that authority. A user without one has no
+> promise here that the Dedicator will build or support such a tool
+> (§13.3).
 
 **なぜこう答えるか**: この誤読は**高確率で起きる**。「anti-DRM 条項」という語から copyleft 型の下流制限（GPLv3 §3 のような）を連想されるためである。**「Dedicator を縛る covenant であって You を縛る条件ではない」**を一文目で言い切る。そのうえで、DRM を掛ける行為、回避を禁じる法的な力の放棄、インストールに必要な情報を渡す義務は別の問いである。GPLv3 §3 を一般的な DRM 禁止の例にすると、同条の回避に関する手当てと、ACD の Dedicator による約束との比較を誤る。ACD でも、単なる受領者・自分の素材を献呈する配布者・権利の承継人を分けて読む。
 
