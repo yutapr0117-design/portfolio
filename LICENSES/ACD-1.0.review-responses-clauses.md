@@ -501,9 +501,12 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > What remains wider than Section 8.1 is this: a model may have an infringing feature that is not
 > contained in the Work, but came in part from its content. Section 8.4 reaches it.
 >
-> **What this costs.** A Dedicator who applies ACD-1.4 to a paper explaining its patented method
-> licenses that method in whatever a model trained on the paper produces. No quantity of use is
-> required. A patent holder unwilling to give that should not apply ACD to that paper
+> **What this costs.** Suppose the Dedicator owns a claim on a method
+> taught in a paper. Compare generated code implementing that method
+> with a bibliography from the same model. The teaching rule can bring
+> the feature in the code within §8.4 even after very little use of the
+> paper. The bibliography’s shared training history alone establishes
+> no infringing act. That breadth still matters to a patent holder
 > (`ACD-1.0.against.md` #16).
 >
 > **Where this sits among what reviewers have said.** Josh Berkus wrote in 2019 that a patent
