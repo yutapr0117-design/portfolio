@@ -469,9 +469,10 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > grant can follow what is made from the work — is what is new. The breadth
 > is also the cost. The
 > reasoning stood in Section 8.4's own text from ACD-1.0 to ACD-1.3; ACD-1.4 keeps the
-> grant and leaves the reasoning out. It is this: Section 1.5 excludes patents from
-> "Covered Rights", so Section 6.4 by itself leaves computational use permitted
-> as a matter of copyright while leaving a patent-shaped hole in the same place.
+> grant and omits that rationale. In ACD-1.4, §6.1 expressly permits
+> Computational Use within the rights specified there. Section 6.4 deals
+> with claims over results. Neither extends the patent grant. Patents
+> sit outside Covered Rights (§1.5), so the patent analysis needs §8.
 > ACD-1.0's Section 8.3 rejected any reading that reserves a patent right of the Dedicator in respect of the Work, so an
 > instrument that left that hole would have contradicted itself. ACD-1.4's Section 8.3 is narrower: it says that, as to the
 > acts Sections 8.1 and 8.4 describe, nothing reserves a claim they reach. In ACD-1.4 the hole is closed by the grant in Section 8.4 itself.
