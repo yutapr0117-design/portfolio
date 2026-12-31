@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -60,6 +60,13 @@ OSI asks the submitter of a new licence to [*"Describe what gap not filled by cu
 *(Corrected 2026-12-29: this table put all seven in one row, as grants that "can reach past the work". That did not match the count of four and three in `ACD-1.0.submission.md` §B.0 and `REVIEWERS.md`, and the point about derivative works was missing.)*
 
 The sorting is in `ACD-1.0.gap-measurements.md` §1.97 and §1.133, and the text-by-text table is in [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md). It is a reading by AI models, not by a lawyer, and five of the last eight were read through a tool that returns a page's text, not as files. A different reading of one grant clause could change the result.
+
+**Why the last row turns on conditions.** The [eCos and wxWindows notices](rounds/2026-12-24-osi-licenses-page-roster-126-and-five-page-only-licences-snapshot.txt#L183-L194) do not say *patent*. The terms they incorporate do. Take a distributor sending a customer complete, unchanged source.
+
+- **Version 2.** [GPL v2](https://opensource.org/license/gpl-2.0) §7 and [Library GPL v2](https://opensource.org/license/lgpl-2-0) §11 bar distribution if, for example, a patent licence prevents royalty-free redistribution and both sets of obligations cannot be met. Neither clause itself grants the missing rights. Each §1 requires notices and a licence copy. The [eCos](https://opensource.org/license/eCos-2.0) linking exception preserves a source requirement for the file itself. The [wxWindows](https://opensource.org/license/wxwindows) permission to use one's own terms for binary object code does not cover this source distribution.
+- **Elect a later version for eCos.** Suppose the sole copyright holder expressly authorises [GPL v3](https://opensource.org/license/gpl-3.0) use and owns a claim necessarily practised by running that unmodified contributor version. Section 11 expressly licenses that use. Check the authorisation separately, since §14 says the recipient's choice alone imposes no new obligations on the author. Even so, §4 conditions source conveyance and §8 provides for termination and reinstatement.
+
+For that use the GPL v3 grant may suffice. If the same holder instead dedicates the code under [ACD-1.4 §§8.1–8.2](ACD-1.4.txt#L388-L405), the recipient can also pass on the source without notices ([§§10.1–10.2](ACD-1.4.txt#L471-L478)). Neither grant alone clears third-party patents. This comparison establishes no reach into a separate model.
 
 **What is not offered as a reason.** ACD-1.4 also speaks about training and data mining (§6.1), database rights (§7) and machine-generated material (§9). None of the 141 texts names machine learning or data mining. But a missing word is not a missing permission: *"for any purpose"* may well cover training, and §6.5 says itself that §6 *"states expressly what Sections 3 to 5 and 8 would in any event permit"*. Two parts have a limited effect of their own, and neither is needed for the case: §§6.2 and 6.3, on opt-out signals, matter where a recipient relies on a statutory exception instead of the licence, and §12, on moral rights, has a precedent in EUPL. The effects are compared one by one in `ACD-1.0.gap-measurements.md` §1.134.
 
