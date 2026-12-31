@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "source": "What ACD-1.4 removes is the legal force: no permission *\"terminates under it, for any reason\"* (§10.4); the Dedicator may not *\"assert rights in respect of any technological measure\"* or invoke circumvention law against You (§5.2(a)); circumvention of a measure *\"applied at any time\"* is authorised (§5.2, closing paragraph); and removing the code is a modification §4.2 permits.",
+  "prior": "What ACD-1.7 removes is the legal force: no permission *\"terminates or narrows, under this Dedication, for any reason\"* (Section 4.1); *\"no further term or restriction\"* narrows what the Dedication gives *\"for any copy of the Work made available\"* (Section 7.1); the Dedicator may not *\"assert rights concerning any technological measure\"* restricting access to or use of such a copy, or invoke circumvention law against You (Section 5.2); circumvention of a measure *\"applied or attached, at any time, by or on behalf of the Dedicator\"* to such a copy is authorised *\"for the purpose of any use this Dedication permits or purports to permit\"* (Section 5.2); and removing the code is a modification Section 2.2 permits.",
+  "trial": "A server going offline can still stop the program. Sections 4.1 and 7.1 preserve permissions under the Dedication, and §2.2 permits modification. The 1.8 draft drops the copy qualifier from §7.1. Section 5.2 still addresses a copy made available, and its express authorisation to circumvent concerns a measure applied by or for the Dedicator for which circumvention serves a permitted or purportedly permitted use. Section 8.1 promises no continuing support.",
+  "evidence": {
+    "7.1": "narrows what this Dedication gives",
+    "5.2": "by or on behalf of the Dedicator to a copy of the Work that has been made available",
+    "8.1": "need not maintain, support, defend or keep available",
+    "2.2": "adapt, modify"
+  },
+  "risk": "旧案は §7.1 を提供された写しに限定して引用する。1.8 ではその限定が消えたが、§5.2 の技術的手段には写しと設置者に関する限定が残る。",
+  "test": "配布後に照会先が停止した場合と、無関係な配布業者が保護を追加した場合を比較する。権利の維持、改変の許可、回避の許可、保守の有無を別々に読めること。"
+}
