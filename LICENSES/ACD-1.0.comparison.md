@@ -66,6 +66,15 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > *(2026-12-26: the last row is now ACD-1.4's. Until then it was ACD-1.0's, and it differed from the text to be submitted in three places. In 1.0 the moral-rights covenant applied only where the waiver could not (1.0 §12.2); the row did not give the limit that 1.4 §8.4 puts on the patent grant; and it said "none" for conditions without the exception in 1.4 §10.1. The first makes ACD-1.4 look wider than the old row, the other two narrower.)*
 >
+> **Read the succession column in two steps.** If dedication effectively extinguishes
+> the author's copyright, there may be no such right left for an heir to exercise.
+> If copyright survives, ask separately what permission the recipient already has
+> and what binds the heir. The [Unlicense](https://opensource.org/license/unlicense)
+> mentions heirs in its dedication paragraph. That placement does not establish
+> expiry of its permission on death. ACD-1.4 addresses the independent licence in
+> §4.4 and successors in §2.8, expressly subject to legal limits. The contrast is
+> textual. Neither row proves an outcome against a particular heir.
+>
 > **CC0 moral-rights comparison, corrected 2026-11-30.** [CC0 1.0 §§1–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) include moral rights among Copyright and Related Rights. The text attempts a waiver, grants a fallback licence to the extent that waiver is judged invalid or ineffective, and affirms non-exercise of residual rights and associated claims contrary to its stated purpose if part of the licence is also judged invalid or ineffective. Describing only the waiver omitted those mechanisms. This does not establish that non-waivable moral rights can be licensed, or that the affirmation is effective, in any particular jurisdiction.
 >
 > **What ACD-1.4 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
