@@ -49,7 +49,7 @@ DOC_TOKEN = r"\d+(?:\.\d+)*(?:\([a-z]\))?(?![0-9A-Za-z]|\.\d|\()"
 DOC_REFS = re.compile(r"\.md(?:#[^\s`)]*)?`?\]?\)?\s*(?:§{1,2}\s*|[Ss]ections?\s+)" + DOC_TOKEN
                       + r"(?:\s*(?:,\s*(?:and|or)?|、|・|and\b|or\b|to\b|through\b|〜|～|–|—|−|及び|および|-|/)"
                       r"\s*(?:§{1,2}\s*|[Ss]ections?\s+)?(?:" + DOC_TOKEN + r"|\([a-z]\)(?![0-9A-Za-z(])))*")
-OTHER = re.compile(r"(?<![A-Za-z0-9])(?P<instrument>Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
+OTHER = re.compile(r"(?<![A-Za-z0-9])(?P<instrument>Apache(?:-2\.0)?|GPL(?:v?\d)?|AGPL|LGPL|MPL|EPL|CDDL|CC0|CC BY|CAL|OSL|CERN-OHL(?:-[PSW])?|OHL|CERN|UPL|Blue ?Oak|MIT|BSD|Unlicense|OSAID|OSD|EUPL|"
                    r"PSF|Artistic|Mulan|OpenMDW|ModelGo|PolyForm|17 U\.S\.C\.|UrhG|BGB|CDPA|Copyright Act|著作権法|民法|Directive)"
                    r"(?![A-Za-z0-9])(?P<version>[- ]v?\d+(?:\.\d+)*)?(?P<context>[^§.。|]{0,12})$")
 FOREIGN = re.compile(r"(?:\bArt(?:icle)?\.?\s?\d+[a-z]?|\bLei\s[\d.]+[^§]{0,12}|\bs\.\s?\d+\w*(?:\(\d+\))?|\d+\s*条(?:\s*\d+\s*項)?)\s*$")
@@ -187,6 +187,11 @@ def other_instrument_reference(before: str) -> bool:
 def external_reference(line: str, match: re.Match) -> bool:
     """ACD の対応表を別のライセンス・法令・文書の番号へ適用しない。
 
+    >>> all(external_reference(x, REF.search(x)) for x in
+    ...     ("CAL-1.0 §3.1(a)", "OSL-3.0 §3.1", "CERN-OHL-P-2.0 §3.1"))
+    True
+    >>> other_instrument_reference("Unlike CAL-1.0, ACD ")
+    False
     >>> text = "Apache-2.0 §4.2 requires preservation."
     >>> external_reference(text, REF.search(text))
     True
