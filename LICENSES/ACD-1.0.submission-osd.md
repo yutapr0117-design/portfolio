@@ -197,6 +197,8 @@ criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-r
 the resulting evidentiary cost remains recorded as an adverse fact. This does not predict which
 criterion a reviewer will question, or displace the other open issues in the bottleneck register.
 
+**First execution after dissolution.** A mirror supplies a copy before the Dedicator dissolves. The recipient runs it afterwards. [Section 2.3](ACD-1.4.txt#L149-L152) requires no signature from the recipient. [Sections 2.8–2.9](ACD-1.4.txt#L190-L201) address succession and suspension during dissolution, while [§4.6](ACD-1.4.txt#L257-L263) gives the user a direct route. ACD demands no replacement agreement with a liquidator. Whether the law binds a particular transferee remains open.
+
 #### 3b-i. The wide reading of OSD 5, applied
 
 A criterion is a text, and the people who vote are still arguing about how wide some of them
