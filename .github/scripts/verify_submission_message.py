@@ -157,6 +157,16 @@ def decoded_payload(part) -> bytes:
     return data
 
 
+def check_signed_structure(part, children) -> None:
+    """RFC 1847 §2.1 の外形だけを照合する。署名の有効性は判定しない。"""
+    params = part["Content-Type"].params
+    protocol = params.get("protocol", "").lower()
+    if len(children) != 2 or not protocol or not params.get("micalg", "").strip():
+        raise Stop("multipart/signed には 2 つのパートと protocol・micalg が必要です")
+    if "Content-Type" not in children[1] or children[1].get_content_type() != protocol:
+        raise Stop("multipart/signed の第 2 パートの型が protocol と一致しません")
+
+
 def verify_message(raw: bytes, expected: Expected) -> int:
     """成功時は独立した添付の part 番号を返す。診断に入力を埋め込まない。"""
     if not raw or len(raw) > LIMIT:
@@ -178,8 +188,14 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 if named_version:
                     candidates.append((number, part, ancestors, None, named_version))
                 children = part.get_payload()
-                context = ancestors + ((part.get_content_type(), part.is_attachment()),)
-                stack.extend((child, context, depth + 1) for child in reversed(children))
+                kind = part.get_content_type()
+                if kind == "multipart/signed":
+                    check_signed_structure(part, children)
+                # 制御部も重複検出のため走査するが、その子孫も提出用添付にはできない。
+                for index in reversed(range(len(children))):
+                    control = kind == "multipart/signed" and index == 1
+                    context = ancestors + ((kind, part.is_attachment(), control),)
+                    stack.append((children[index], context, depth + 1))
                 continue
             data = decoded_payload(part)
             # 通常本文内の語やリンクを添付と数えない。名前付きまたは attachment の part だけ。
@@ -196,8 +212,10 @@ def verify_message(raw: bytes, expected: Expected) -> int:
         if len(candidates) != 1:
             raise Stop("ACD 添付候補が 1 件でありません（欠落・重複・複数版を確認）")
         number, part, ancestors, data, named_version = candidates[0]
+        if any(control for _, _, control in ancestors):
+            raise Stop("ACD が multipart/signed の署名制御部にあり、独立した本文添付ではありません")
         if not ancestors or any(kind not in ("multipart/mixed", "multipart/signed") or attached
-                                for kind, attached in ancestors):
+                                for kind, attached, _ in ancestors):
             raise Stop("ACD が独立した添付でなく本文の代替・転送・別添付の内部にあります")
         if not part.is_attachment() or not (part.get_filename() or "").strip():
             raise Stop("ACD のパートに attachment と非空の filename の両方がありません")
@@ -332,6 +350,24 @@ def self_test() -> int:
         ("missing start boundary", good.replace(b'boundary="fixture"', b'boundary="absent"'), False),
         ("empty", b"", False),
     ]
+    # RFC 1847 §2.1 の配置だけを試す。署名の生成・検証はしない。
+    def signed(parts, params='protocol="application/pgp-signature"; micalg=pgp-sha256'):
+        return mixed(parts, "signed; " + params, "signed-boundary")
+
+    control = part(b"fixture", kind="application/pgp-signature", disposition=None)
+    plain_control = 'protocol="text/plain"; micalg=test'
+    cases.extend([
+        ("signed mixed content", signed([good, control]), True),
+        ("signed attachment", signed([part(), control]), True),
+        ("signed control as attachment", signed([prose, part()], plain_control), False),
+        ("signed control subtree", signed([prose, good], 'protocol="multipart/mixed"; micalg=test'), False),
+        ("signed missing control", signed([good]), False),
+        ("signed extra child", signed([good, control, prose]), False),
+        ("signed missing protocol", signed([good, control], "micalg=test"), False),
+        ("signed missing micalg", signed([good, control], 'protocol="application/pgp-signature"'), False),
+        ("signed wrong control type", signed([good, prose]), False),
+        ("signed duplicate in control", signed([good, part()], plain_control), False),
+    ])
     count = 0
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)

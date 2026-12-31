@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-29
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -40,6 +40,10 @@ multipart/signed の下に独立して置かれ、text/plain、Content-Dispositi
 - MIME parser の defects、判定用 header や filename の重複、復号不能、未知の文字コード、不正な RFC 2231
   符号化を回復済みの成功として扱わない。Content-Disposition の filename と Content-Type の name が両方あれば一致を求める。
   本文の代替・転送 message/rfc822・別添付の内部にあるコピーは独立添付ではない。
+- [RFC 1847 §2.1](https://www.rfc-editor.org/rfc/rfc1847#section-2.1) に従い、`multipart/signed` は
+  2 パート構成で `protocol` と `micalg` があり、第 2 パートの型が `protocol` と一致するかを確認する。
+  第 1 パートにある添付（その中の `multipart/mixed` を含む）は照合できる。第 2 パートは署名制御部で、
+  その配下も重複の検出対象に残すが、提出用添付とは認めない。署名の有効性や送信者の身元は検証しない。
 - 比較は復号後の bytes。改行・空白・文字コード・Unicode を正規化しない。CRLF に変換された添付も不一致にする。
   とくに quoted-printable の hard line break は輸送で変わり得るので、書き出した実 EML を照合する。
 - 入力は 20 MiB、MIME は 1,000 part・深さ 50 まで。超えた入力は検査しない。失敗は固定の診断で非 0 終了する。
