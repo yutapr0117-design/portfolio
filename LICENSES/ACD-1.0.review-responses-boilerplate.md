@@ -146,7 +146,11 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 >
 > **What the clause cannot do comes first.** It is not a substitute for clear words. A former chair of the License Committee wrote about another submission in June 2026 that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178) Having to invoke one already means the result may not be the one intended. That applies here too, and this document has its own example: in 1.0 to 1.3 the reach of Section 8.4 could be read more than one way, and the presence of Section 15.1 did not settle it. ACD-1.4 changed the words. So Section 15.1 is not offered as an answer to OSI's standard on ambiguity; an ambiguous clause has to be judged on its own words.
 >
-> **What it does do is narrower.** It fixes a direction for the doubt that is left after the words have been read: "the reading that grants more to You prevails". Under Section 5.2(c) the Dedicator agrees not to assert that a permission is narrower than Section 15.1 requires it to be read. Section 5.3 says who may rely on that covenant, and only so far as the jurisdiction gives effect to such reliance. And it speaks only "in respect of the Work".
+> **Who must do what?** Section 15.1 directs construction in respect of
+> the Work. Section 5.2(c) binds the Dedicator against asserting a narrower
+> permission than that direction allows. A distributor does not make that
+> promise merely by repeating an interpretation. Section 5.3 identifies
+> who may rely on the promise, subject to the law giving effect to reliance.
 >
 > **An approved licence does the same kind of thing.** GPL-3.0 Section 6 fixes a direction for doubt about one definition: [*"doubtful cases shall be resolved in favor of coverage"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L332). Its Section 17 goes further than Section 15.1 and addresses courts by name: if its disclaimers cannot take effect as written, [*"reviewing courts shall apply local law that most closely approximates an absolute waiver of all civil liability in connection with the Program"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L647-L649). These show that a text which speaks to its own construction is not a new device. They do not show that Section 15.1 is well drafted: each covers one point, and Section 15.1 covers every permission in the document.
 >
