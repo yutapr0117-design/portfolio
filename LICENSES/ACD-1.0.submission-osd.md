@@ -64,6 +64,11 @@ The following analysis tests those provisions against the [Open Source Definitio
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
   A prominent link to a free download of the complete source, including the grammar, meets that test.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
+  **A disappearing source route changes the release assessment.** A kiosk vendor points
+  to the Dedicator's only source mirror. The vendor keeps shipping executables after that
+  mirror closes. Check the route available to a buyer of the later shipment. Sections 4.1
+  and 4.2 let the vendor keep and republish the editable sources without fresh consent.
+  An archived screenshot of a working link cannot supply those sources to the buyer.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
