@@ -38,8 +38,9 @@ decide what is worth translating, and gives you the commands to check the claims
 
 ## In one screen
 
-- **What it is.** A dedication of copyright and neighbouring rights to the public, **plus a
-  licence granted independently of it** (§4.4), for works meant to be learned from.
+- **What it is.** For software and other works, §3 surrenders Covered Rights, §4 grants a licence
+  independently of surrender, and §5.1 promises non-assertion. If surrender works, there may be
+  no right left to exercise under §4. If it fails, §4 needs no finding of failure (§§2.4, 4.4).
 - **Why it should be approved.** OSI's own FAQ says of the public domain that it is
   *"still not a license"*, and that the *"most serious"* concern raised about CC0 had to do with its patent exclusion.
   An article on OSI's site (2017; one author) described *"a solution"*: *"disclaim ownership for the jurisdictions where
