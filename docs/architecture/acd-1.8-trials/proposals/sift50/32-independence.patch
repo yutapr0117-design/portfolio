@@ -1,0 +1,35 @@
+Subject: [PATCH proposal] §2.7 独立するのは効力であり各条に明示した限界は残ると書く
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-32 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -7 words (5242 total)
+
+判断理由　「どれが有効か判断しなくてよい」という結びが例外の検討まで不要に見える。たとえば §2.6 の同意と §6.3 を切断すると、虚偽の承認表示の扱いが変わる。
+
+対照例　放棄のみ効かない場合は許諾が残る。一方で虚偽の承認表示は、同意だけ単独で読むことを理由に例外の外へ出せない。
+
+受け手への影響・留保　明示の限定を改めて書くと、黙示の限界をどう扱うかが残る。許諾と放棄の成立の順序は設けない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -240,12 +240,12 @@
+        Dedicator's other material, except as to any part of it as contained in
+        the Work.
+ 
+-  2.7  Independence. Each surrender, grant, permission, waiver, consent,
+-       authorisation, withdrawal, disclaimer, limitation, and covenant in this
+-       Dedication is given in its own right, cumulatively, for every
+-       jurisdiction, and to the fullest extent the law permits, whether or not
+-       another is effective. You need not determine which of them is effective
+-       anywhere. None depends on the answer.
++  2.7  Independence. Each surrender, grant, permission, waiver, consent,
++       authorisation, withdrawal, disclaimer, limitation and covenant here
++       operates cumulatively on its own terms in every jurisdiction to the
++       fullest extent the law permits. None depends on another's
++       effectiveness. You need not determine which are effective. Express
++       limits on each still apply.
+ 
+ 3. MACHINE LEARNING RESERVATIONS AND MACHINE-GENERATED MATERIAL
+ 
