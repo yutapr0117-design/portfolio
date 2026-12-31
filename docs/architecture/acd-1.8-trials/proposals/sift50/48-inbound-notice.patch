@@ -1,0 +1,30 @@
+Subject: [PATCH proposal] §10.1 投稿の予告に対象の定義と除外を示す参照を組み込む
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-48 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +8 words (5257 total)
+
+判断理由　投稿者が最初に読む例示は提出物が一律に特許込みで献呈される形を取る。議論用の指定、本人ごとの拒否、狭い別通知の効き方を読む入口がないと、実際より重い参加条件になる。
+
+対照例　同じ窓口で明示的に拒否した投稿と通常の寄与を見比べる。どちらも事前に特許を含む説明に触れられ、前者が自動的に献呈されたとは要約しない。
+
+受け手への影響・留保　定義への参照で例示が少し長くなる。通知が投稿前に実際に示されたことは別に確認する必要がある。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -517,9 +517,10 @@
+            of privacy, publicity, or personality). Machine learning and text and
+            data mining are expressly permitted. A patent licence is granted. The
+            work comes as is, without warranty. Section 8 excludes or limits each
+-           Dedicator's liability. Material submitted for inclusion in this work
+-           is dedicated under the same Dedication, including its patent licence.
+-           This notice summarises; the full text governs.
++           Dedicator's liability. Material submitted for inclusion in this
++           work as a Contribution is dedicated under this Dedication,
++           including its patent licence, subject to Sections 1.11, 10.2
++           and 10.4. This notice summarises the governing text.
+            Full text: <location of this file>
+            SPDX-License-Identifier: LicenseRef-Autonomous-Commons-Dedication-1.8
+ 
