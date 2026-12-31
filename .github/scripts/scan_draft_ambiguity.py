@@ -323,7 +323,7 @@ def mixed_coordination_hits(flat: dict[str, str]) -> list[tuple[str, str]]:
     return out
 
 
-EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,200}?\bSections? (\d+\.\d+(?:\([a-z]\))?(?:(?:,? (?:and|or) |, )\d+\.\d+(?:\([a-z]\))?)*)", re.I)  # 窓 200 字 (2026-12-10: 2.1 の *except a share … under Section 7.2* は約 180 字)
+EXCEPTION = re.compile(r"\b(?:except(?: as (?:to|in))?|other than(?: as)?|save as|unless|but not)\b[^.;]{0,200}?\bSections? (\d+\.\d+(?:\([a-z]\))?(?:(?:,? (?:and|or) |, )(?:Sections? )?\d+\.\d+(?:\([a-z]\))?)*)", re.I)  # 窓 200 字 (2026-12-10: 2.1 の *except a share … under Section 7.2* は約 180 字)
 
 
 def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
@@ -343,6 +343,11 @@ def exception_cycles(flat: dict[str, str]) -> list[tuple[str, str]]:
     >>> exception_cycles({'6.1': 'Nothing is implied, except as Sections 2.3, 2.5(d), and 7.2 state.',
     ...                   '7.2': 'It binds successors, other than as Section 6.1 states.'})
     [('6.1', '7.2')]
+    >>> back = 'Other than as Section 6.1 states, the rule applies.'
+    >>> exception_cycles({'6.1': 'Except as Section 2.3 and Section 7.2 state, nothing is implied.', '7.2': back})
+    [('6.1', '7.2')]
+    >>> exception_cycles({'6.1': 'Except as Section 2.3 states; see Section 7.2.', '7.2': back})
+    []
     """
     edges: dict[str, set[str]] = {}
     for k, v in flat.items():
