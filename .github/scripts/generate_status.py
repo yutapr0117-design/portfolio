@@ -226,7 +226,7 @@ def build_status() -> str:
                 continue
             trial_text = trial_readme.read_text(encoding="utf-8")
             trial_head = " ".join(trial_text[:2500].split())
-            m_trial = re.search(r"\\b(acd-\\d+\\.\\d+)-trials\\b", trial_head, re.I)
+            m_trial = re.search(r"\b(acd-\d+\.\d+)-trials\b", trial_head, re.I)
             if not m_trial:
                 continue
             if not re.search(
