@@ -864,6 +864,7 @@ verified once is not a property that stays true.
 *(Facts in the third person since 2026-12-25. Until then these entries were written by the AI in the
 owner's voice; what the owner says to the committee is written by the owner.)*
 
+- **Authority to license.** [EUPL-1.2 Article 6](https://opensource.org/license/eupl-1-2) gives a recipient copyright assurances from the original Licensor and each Contributor for their respective material. Under ACD-1.4, [§2.7](ACD-1.4.txt#L184-L188) limits what can pass and [§§13.1–13.2](ACD-1.4.txt#L569-L578) disclaim warranties. If a contractor submits a client's routine without authority, the recipient lacks that express assurance. Even a warranty would not itself supply missing rights.
 - **Legal review.** None: no lawyer has drafted or reviewed the text. Section 12 in particular depends
   on the position of moral rights under Japanese law (Copyright Act Articles 59 and 60), and its
   two-step structure is a point where a reviewer's scrutiny would help.
