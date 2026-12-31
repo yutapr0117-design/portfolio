@@ -730,8 +730,12 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > A full-text rule for ACD-1.0 was requested from ScanCode on 2026-10-17; none has been requested for ACD-1.4. On
 > 2026-12-24 ScanCode's code did not mention ACD. If OSI approves a version, SPDX lists it without its own review.
 >
-> The text is built to be matched. Nothing in it is filled in per project except the location in the notice form of
-> Section 16.1, which the SPDX XML marks as replaceable. The notice and the licence text are separate files.
+> The XML for 1.4 contains two copies of the location prompt. In `standardLicenseHeader`,
+> `alt` with the name `fullTextLocation` marks the place for a project URL in a notice.
+> Inside `text`, the same prompt is literal wording in the specimen in Section 16.1.
+> For example, put the project's URL in the separate notice if using that form. Keep the
+> specimen intact when comparing the licence itself. This distinction describes the XML,
+> without predicting how a scanner will recognise either file.
 
 **なぜこう答えるか**: OSI は提出に、在れば SPDX や ScanCode の識別子を書くよう求める（[手順の頁の写し](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28-L28)）。続けて「道具は何と言うのか」と問われたら、測った結果で答える。
 *（2026-12-25・issue 21553: 旧い答えは「検出しやすい側の性質を持っている」で始まり、2026-10-17 の実測に触れず、`LICENSE` の識別子を ACD-1.0 と書いていた。）*
