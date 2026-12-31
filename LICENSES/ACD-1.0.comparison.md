@@ -850,11 +850,19 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 
 > **English:**
 >
-> If you are deciding whether ACD-1.0 is the right choice, first check three reasons not to choose it:
+> These three questions address **ACD-1.4**, the version analysed below.
+> Check the version before using the third question. [Section 8.3 in 1.0](ACD-1.0.txt#L321-L326)
+> speaks broadly of patents in respect of the Work. [Sections 8.3 and 8.4 in 1.4](ACD-1.4.txt#L407-L425)
+> tie the inquiry to particular acts and, for §8.4, the source of the infringing feature.
+> If a model processes a manual but gets the feature solely from another source and the
+> manual neither teaches nor embodies it, processing alone falls short under 1.4 §8.4.
+> [Version 1.0](ACD-1.0.txt#L328-L344) lacks that express feature test.
+>
+> Three reasons to choose another licence
 >
 > 1. **Do you want anything back?** If yes — attribution, source, share-alike — do not use
->    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.0
->    asks for nothing and Section 10.3 says that a request is not a condition.
+>    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.4
+>    §10.3 gives requests no binding force. Section 10.1 distinguishes the Dedicator’s own role.
 > 2. **Do you want to restrict any use?** If yes — non-commercial, non-military, no-AI, no
 >    managed service — do not use this. Sections 4.1–4.3 grant broad permissions and
 >    do not reserve those uses. The scope of a grant and conditions on exercising it are
