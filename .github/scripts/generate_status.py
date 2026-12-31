@@ -218,7 +218,7 @@ def build_status() -> str:
         )
 
         def _draft_key(path: Path) -> tuple[int, int]:
-            version = re.findall(r"ACD-(\d+)\.(\d+)-DRAFT\\.txt$", path.name)
+            version = re.findall(r"ACD-(\d+)\.(\d+)-DRAFT\.txt$", path.name)
             return tuple(int(x) for x in version[0]) if version else (-1, -1)
 
         drafts = [d for d in sorted(draft_candidates, key=_draft_key)
