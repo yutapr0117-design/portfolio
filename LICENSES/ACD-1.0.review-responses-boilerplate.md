@@ -571,8 +571,11 @@ Work, binds …"* としたので、上の答えも列挙をやめた。本文�
 >
 > **What the promise stops.** The Dedicator will not add, beside the licence, what the licence does
 > not impose: not *"by contract, terms of service, acceptable-use policy, access condition,
-> click-through, registration requirement, or any other collateral means"*. A recipient may rely on
-> the promise, to the extent a jurisdiction gives effect to such reliance (Section 5.3).
+> click-through, registration requirement, or any other collateral means"*.
+> Section 5.3 addresses reliance on that promise where local law allows.
+> If the parties had already signed a separate agreement, §5.2(b) supplies
+> no automatic cancellation mechanism. Identify the earlier obligation,
+> its parties and the conduct alleged to breach the later promise.
 >
 > **What it is for: a case the list has discussed.** The clause is older than this case (ACD-1.0 has
 > it, from August 2026), but the case shows it at work. On 2 December 2026 Stefano Maffulli, a former
