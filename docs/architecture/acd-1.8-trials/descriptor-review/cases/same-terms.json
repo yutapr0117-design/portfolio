@@ -1,0 +1,24 @@
+{
+  "focus": "OSD 3 · derivative works",
+  "question": "A maintainer rewrites a scheduler and wants to publish the fork on the same terms. Does the power to edit decide how the new lines are licensed?",
+  "fields": {
+    "/permissions/modification": {
+      "1.4": [
+        "4.2",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "adapt, modify, translate",
+    "4.3": "on any terms You choose",
+    "10.3": "rights of their own in material",
+    "10.2": "Leaving in place a notice received with material"
+  },
+  "reading": "Use §2.2 for adaptation, §4.3 for the choice of distribution terms and §10.3 for applying the same text to the maintainer’s own rights. Check the actual application step under §10.2.",
+  "reject": "Saving the inherited licence notice automatically dedicates every line added to a fork."
+}
