@@ -1,0 +1,15 @@
+{
+  "focus": "Recordation · anonymity",
+  "question": "A registry requires a public legal name. The Dedicator has used only a pseudonym. Does inability to secure the entry prevent a recipient from holding the licence?",
+  "fields": {},
+  "baseline": {
+    "2.3": "sign, register, notify, request, or agree to anything"
+  },
+  "trial": {
+    "7.6": "need not thereby disclose publicly any identity",
+    "2.4": "Each person holds these licences directly",
+    "4.2": "need not know of or accept this Dedication"
+  },
+  "reading": "Distinguish holding the licence from recording it. Check necessity, request and requester expense. Preserve the limit on newly public identity disclosure. Treat actual recordability and effects against third parties as separate unresolved questions.",
+  "reject": "Registration is a precondition to permission and D promises a successful public filing under a legal name."
+}
