@@ -64,7 +64,7 @@ def tools489(draft_version: str) -> tuple:
         (["add_round.py", "--sender-self-test"], r"sender self-test: [1-9]\d* passed / 0 failed"),
         (["add_round.py", "--output-self-test"], r"output self-test: [1-9]\d* passed / 0 failed"),
         (["add_round.py", "--selector-self-test"], r"round selector self-test: [1-9]\d* passed"),
-        (["prepare_submission_attachment.py", "--self-test"], r"attachment-self-test: 30/30 passed"),
+        (["prepare_submission_attachment.py", "--self-test"], r"attachment-self-test: 32/32 passed"),
         (["rotate_mutation_samples.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["_selftest_rule_length.py"], r"rule length self-test: 12 / 12 passed"),
         (["_selftest_mbox_envelopes.py"], r"mbox envelope self-test: 64/64 passed; protected unchanged=True"),
