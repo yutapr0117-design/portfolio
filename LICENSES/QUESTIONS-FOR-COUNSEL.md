@@ -267,6 +267,15 @@ reach to "any act that those Sections describe"; ACD-1.3 says "any use of the Wo
 resulting from Computational Use of it", and in a patent covenant "use" may name only one of the
 acts (making, selling, importing) that §8.1 and §8.4 license (errata E45).
 
+**Separate two permissions in the supply chain.** Suppose D can license a claim for
+making a device but owes a third party a royalty only when granting a right to import.
+Assume D controls no broader rights and does not own the claim. The same firm has the
+device made abroad and imports it. Does “the right to grant these licences” in §8.5
+test the entire bundle or each act separately? Does §8.3 limit acts only after control
+has been established? Give the result for manufacture and import under each reading,
+then check whether §8.6 reaches either act if control fails. A single answer for the
+device would conceal the difference.
+
 **Meant to do.** Close the gap on which CC0 stopped at OSI (patent rights expressly withheld), and
 expressly address trained models and outputs, which none of the 141 approved licences in the [comparison census](ACD-1.0.gap-census.md) names (SPDX isOsiApproved, 2026-11-04; the eight listed only on OSI's page were checked by hand, `ACD-1.0.gap-measurements.md` §1.133). The census reports its population and search terms. An alternative grant could reach the same use with different wording; identifying such a grant would bear directly on this question.
 
