@@ -10,8 +10,8 @@
 **測っているもの**: SPDX License List の `isOsiApproved` な全ライセンス本文に、
 ACD-1.0 §6 / §8.4 / §9 が扱う主題の語が現れるか。
 
-**測っていないもの（重要）**: **効果**。permissive ライセンスは「すべての利用」を許すことで
-機械学習を暗黙に許している。**語の不在は効果の不在ではない。**
+**測っていないもの（重要）**: **効果**。広い利用許諾が機械学習にも及ぶことはあり得る。
+許諾する権利と行為、その条件は原文で確かめる。**語の不在は効果の不在ではない。**
 0 件は、選んだ本文集合で指定の語やパターンに一致しなかったことを示す。別の表現で同じ主題を明示した条項があるかどうかは、原文で確認する。
 
 **向き（2026-11-11・portfolio-aa の依頼）**: §2.4 / §4.4（許諾を互いに頼らせない）と §2.5（信頼を目的と
@@ -286,6 +286,9 @@ def report_regressions() -> list[str]:
         if code or not re.search(r"^  rely / reliance\s+1\b", output, re.M) or not re.search(
                 r"^\s+1  disclaims reliance(?:  \[|$)", output, re.M):
             bad.append(f"verbose={verbose}: sentence count replaced distinct licence count")
+    if any("cannot establish whether training is permitted" not in result
+           for _, result in rendered.values()):
+        bad.append("term count lost its limit on inference")
     if any(text in rendered[False][1] for text in texts):
         bad.append("summary output unexpectedly includes the verbose sentences")
     return bad
@@ -398,8 +401,9 @@ def main() -> int:
     if failures:
         print(f"  WARNING: {len(failures)} source failure(s) (unavailable or empty text). A failure is not counted as zero: {failures}")
 
-    print("\nWhat this output does not establish: that machine learning is not permitted. A permissive licence "
-          "permits it implicitly by permitting every use. The absence of a word is not the absence of an effect.")
+    print("\nA term count cannot establish whether training is permitted. Read the grant, "
+          "the rights it covers and its conditions. A general permission may cover training "
+          "without naming it.")
     return 1 if failures else 0
 
 
