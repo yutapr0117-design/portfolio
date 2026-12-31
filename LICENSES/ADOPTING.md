@@ -210,6 +210,12 @@ narrow band where those assumptions fail together.
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
    single licence expression for a whole package says which licences are mixed in, not where.
 
+**If you want to warn people about dangerous uses, describe the work and do not limit the permission.** Write "Not designed or
+tested for medical devices, aircraft or nuclear plants." Do not write "not *licensed* for" those uses: under ACD-1.4 a reader
+could take that as putting the material under other terms, and could not tell whether they hold every permission or none. Nobody
+has to pass your warning on (ACD-1.4 Section 10.2), and it does not by itself decide whether you are liable for an injury
+(ACD-1.4 Section 14.1). The four wordings are compared in [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) §3b-v.
+
 **You may sign the notice, and in the United States you may record it (optional).** The Dedication
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; Section 10.2 of ACD-1.5). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
