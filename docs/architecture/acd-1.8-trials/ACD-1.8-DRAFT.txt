@@ -132,7 +132,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        domain wherever such an act is given effect. A co-owner's share is
        excepted if surrender would pass it to another co-owner, but only until
        every other co-owner of that right has applied this Dedication to its
-       share or is bound by it under Section 7.2. Surrender transfers no rights.
+       share or is bound by it under Section 7.2. This exception affects only
+       surrender. Surrender transfers no rights.
        The Dedicator likewise waives any Covered Right the law permits to be
        waived but not surrendered. The surrender and the waiver include any
        right, whether it arose before or after this Dedication was applied,
