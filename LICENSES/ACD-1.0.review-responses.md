@@ -372,10 +372,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **7. Distribution of licence.** Section 2.3: the Dedication takes effect
 > without any act of acceptance; §4.6 gives each recipient exercising permission the benefit of the original grant directly. Section 16.2 separately identifies sufficient notice for dedicated material: an SPDX identifier or a reference by name (ACD-1.0; by name **and version** from ACD-1.3, Section 16.2 of ACD-1.4) is sufficient notice. Rights attach to the recipient without any further instrument; a recipient need not execute a further licence.
 >
-> **8. Licence must not be specific to a product.** The text speaks only of
-> "the Work", "the Dedicator" and "You". Section 16.3 states that it may be
-> applied by anyone, to any material in which they hold or may hold rights of
-> their own. Section 2.1 applies the Dedication to every
+> **8. Licence must not be specific to a product.** Section 16.3 lets
+> unrelated projects apply this text. First fix the boundary under §16.2.
+> A plug-in assigned other terms by the Dedicator’s narrower notice was
+> outside the grant even inside the product. Section 2.1 covers every
 > separable part of the Work: someone extracting a dedicated component may
 > redistribute it under Section 4.2, and Section 4.6 preserves the original
 > grant, so those rights travel with the component when it leaves the original
