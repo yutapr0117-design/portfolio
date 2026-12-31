@@ -458,6 +458,17 @@ rather than an advocacy exercise. Compare the actual texts and effects before tr
 equivalent. The former reference to "all three properties in section 1" came from the older
 Q1 argument; §6, §7 and §9 are no longer grounds of uniqueness in the current submission material.
 
+Test the practical alternative separately from exact equivalence. Fix one
+software release, one patent holder and one downstream act. First ask whether
+a recipient may redistribute a binary without carrying a notice. Then ask
+whether the holder expressly licenses sale of a model with no copied code
+whose infringing feature was learned from that release (§§8.4, 8.5). Repeat
+with a feature designed independently and never taught or embodied by the
+release. Check termination on suit in both texts (§8.2). Identify which
+difference changes the proposed user's conduct. If none does, record the
+alternative even if its wording or outer limits differ. That weakens the
+case for a new licence without by itself meeting the withdrawal rule.
+
 Three further grounds were recorded in advance ([`ACD-1.0.review-responses-meta.md`](ACD-1.0.review-responses-meta.md)
 **Q20**, in Japanese; that entry holds the full set):
 
