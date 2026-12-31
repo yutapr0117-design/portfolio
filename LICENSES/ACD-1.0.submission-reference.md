@@ -362,6 +362,14 @@ retaliation trigger, and §10.2 requires no notice retention. Whether a particul
 is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
 It cannot be settled by borrowing the wording of Apache’s copyright grant.
 
+**Change only the reseller's undertaking.** For ordinary redistribution, do not
+list indemnification as a universal Apache condition. If the reseller also
+accepts a paid warranty while redistributing, [Apache §9](https://opensource.org/license/apache-2.0)
+requires it to act for itself and protect the other contributors against claims
+arising from that acceptance. ACD-1.4 §§10.1–10.2 and 13 impose no corresponding
+indemnity on a mere recipient. They do not supply the promised warranty or
+determine what the reseller owes its customer under a separate agreement.
+
 **Closest on "reaches beyond copyright": CAL-1.0.** This is the comparison a reviewer who knows
 the approved list will reach for, and it is the one that most narrows the claim above.
 CAL-1.0 §3.1(a) grants permission to *"take any action with the Work that would infringe the
