@@ -135,6 +135,15 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > costs a new licence usually imposes, compatibility analysis and notice bookkeeping, were near zero;
 > only the notice step is shown by the text.)*
 >
+> **A distributor who needs to sublicense.** Hold the notice burden at zero and ask
+> whether the distributor must give its customer a sublicense in the distributor's
+> own name. [0BSD](https://opensource.org/license/0bsd) expressly permits copying,
+> modifying and distributing for a fee. It does not separately enumerate sublicensing.
+> ACD-1.4 §§4.1–4.2 expressly do. Silence does not establish a prohibition.
+> A customer satisfied with direct permission needs no such instrument, and
+> [MIT-0](https://opensource.org/license/mit-0) already names sublicensing.
+> This difference from 0BSD cannot carry the proliferation argument.
+>
 > **The absence of a notice requirement cuts both ways.** If no ACD notice must be carried
 > when combining material, then an author who wants ACD-1.4's four properties for *their own*
 > work is well served, but a *downstream* project gains little from the licence's presence in the
