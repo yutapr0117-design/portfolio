@@ -74,7 +74,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        solely or jointly, when applying this Dedication or at any later time
        remains a Patent Claim after the Dedicator ceases to own it, and a claim
        of a patent later granted on an application the Dedicator owned or
-       controlled at such a time is a Patent Claim.
+       controlled at such a time is a Patent Claim. Reissue of a patent
+       preserves that status for each claim unchanged in scope.
 
   1.8  "Result" means any model, parameter set, weight, embedding, output, or
        other data, in each case resulting, directly or indirectly, from
