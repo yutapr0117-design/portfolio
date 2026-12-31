@@ -355,7 +355,7 @@ Section 3 terminates patent licences for that Work when the recipient institutes
 litigation alleging direct or contributory infringement by the Work or an incorporated
 Contribution; it does not terminate them for every unrelated patent suit. Section 4 separately
 sets redistribution requirements, including a licence copy, change notices, retained notices
-and, where applicable, NOTICE attribution.
+and, where applicable, NOTICE attribution. Under [Apache §4(d)](https://opensource.org/license/apache-2.0), adding “no commercial use” to the NOTICE file cannot amend the licence through that file. The comparison with [ACD-1.4 §10.3](ACD-1.4.txt#L480-L485) concerns a different mechanism. A request made **after** a valid dedication creates no condition. A mixed initial application notice raises the separate issue in [§3b-ii](ACD-1.0.submission-osd.md).
 
 ACD-1.4 §§8.1 and 8.4 state their own claim and causal limits, §8.2 has no patent
 retaliation trigger, and §10.2 requires no notice retention. Whether a particular trained model
