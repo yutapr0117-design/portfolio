@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -250,6 +250,70 @@ ACD が許諾していない素材については、その権利・別の許諾�
 ACD の各行為が具体的な共有関係でどこまで効くかは、これらの原則だけでは確定しない。
 つまり「1 人が単独で全体を献呈できるか」は法域ごとの問いで、ここでは答えない
 （`ACD-1.0.jurisdictions.md` が結論ではなく問いを置いているのと同じ姿勢）。
+
+**寄与した人が大勢いる。後の版が承認されたら、全員の同意が無くても移れるのか（2026-12-31 に足した・issue 25133）**
+
+> **English (ACD-1.4):** A project has used ACD-1.4 for a year and has forty contributors. OSI then
+> approves a later version. Can the project move to it, and may it then say that all of its code is under
+> an approved licence?
+>
+> **It can move without asking anyone. It cannot make the contributors apply the new version.**
+>
+> *Moving the project.* Section 4.5 lets You distribute the Work, and any adaptation of it, "under any terms You
+> choose". The project may release its next version under the later text. ACD-1.4 gives no contributor a
+> ground to object to the change of terms itself; rights it does not reach stay outside (Sections 2.7 and 11), and a
+> Dedicator cannot impose on their own material what Section 5 forbids. What ACD-1.4 already gave stays given
+> (Sections 2.2 and 10.4).
+>
+> *Bringing the contributors.* Each contributor who did not state otherwise is a separate Dedicator for what they
+> sent, as far as they hold the rights (Sections 1.4, 2.6 and 2.7), and gave what ACD-1.4 says. The project can sublicense those copyright and patent
+> permissions under other terms (Sections 4.1, 4.5 and 8.1). That does not make the contributor a Dedicator under the
+> later version, or add promises they did not make. Code from before the project used ACD needs its own check. Where
+> several people jointly own the same lines, the local law decides what one of them can give.
+>
+> | Whose part of the code | What a user has from that person after the move |
+> |---|---|
+> | A maintainer who applies the later version | ACD-1.4, and the later version |
+> | A contributor who also applies it | The same |
+> | A contributor who does not answer or refuses, or who has died and whose successor does not apply it | ACD-1.4 only. By its terms, nothing is lost and nothing is added |
+> | A new contributor, after the project's notice has changed | What the later version says about contributions |
+>
+> **So the honest statement can be a mixed one.** Where every person with rights in a part has applied the
+> approved version, that part is under an approved licence. For the rest, the project offers the part under the approved
+> version's terms, while the contributor's own permission still comes from ACD-1.4, which that approval would not
+> cover. If the rules a project follows require each contributor's own grant to be under an approved licence, it has to
+> get those answers or replace that code. Whether a sublicence is enough is for those rules to say.
+>
+> **Other licences have the same work to do.** When LLVM changed its licence, its policy said that it would seek
+> [*"approval from all of the copyright holders of code in the repository"*](rounds/2026-12-31-llvm-relicensing-contributor-approval-snapshot.txt#L14-L14)
+> [*"or potentially remove/rewrite code if we cannot."*](rounds/2026-12-31-llvm-relicensing-contributor-approval-snapshot.txt#L15-L15)
+> During the change it took contributions
+> [*"under both the new license and the legacy license."*](rounds/2026-12-31-llvm-relicensing-contributor-approval-snapshot.txt#L16-L16)
+> ACD-1.4 is easier in one way: it has no condition for the new terms to conflict with, so code from a contributor who
+> never answers can stay where it is. It is harder in another: a text with an "or later" clause would let the project take the new version
+> without asking, and ACD-1.4 has no such clause.
+>
+> **What this costs, and it is our doing.** Seven texts of this family were fixed between August and December
+> 2026, and the current plan is to submit a later one. A project that adopts a version today should expect to do
+> this once. A project that needs an approved licence and expects many contributors does better to wait for the
+> approval, or to use an approved licence now.
+>
+> **If you adopt before then, four habits keep the move small.**
+>
+> 1. Keep a public record of who contributed, and how to reach them.
+> 2. When the later version is out, ask each contributor to say in public that they apply it, by name and version,
+>    to what they sent. An "I agree" with no version named is weak.
+> 3. Record per file, and per contributor where several wrote it, who applied which version. A tag that joins two
+>    identifiers with `AND` does not show that everyone applied both.
+> 4. Do not ask contributors to accept future versions in advance. Nobody can read a text that is not
+>    written yet, and ACD cannot be taken back.
+>
+> This repository has moved from one version to the next several times, but one person applies its notice, so it shows nothing about a project with many contributors. We know of no
+> such project that has made this move. No lawyer has checked this answer.
+
+**なぜここに足すか**: 想定問答 Q33 は *or later* の条が無いことを、比較の冊は版の違う部品を混ぜることを扱う。1 冊目の B4 は、識別子の書き換えだけでは元の権利者が新版の Dedicator にならないことを日本語で述べている。英語の答えと、移した後に「全体が承認済み」と言えるか、先に採用する人が何をしておけばよいかは、どの冊にも無かった。出す予定の版は、いま使える版のどれとも違うので、先に採用した人は必ずここを通る。
+
+**逆側**: (1) 「承認を待つか、承認済みのライセンスを使う方がよい」と自分から書くので、いまの採用を減らす側に働く。(2) 版を何度も固めたことの費用が、起草者でなく採用した人に掛かると認めている。(3) *or later* の条が在れば要らない手間である（条を置かない理由は Q33）。(4) LLVM の方針は抜粋で読み、同意がどれだけ集まったかは確かめていない。
 
 **人格権には別の規則がある。** 米国では、法律上の *work of visual art* に該当する共同作品につき、共同著作者の一人が作品と対象用途を特定した書面に署名して明示的に放棄すると、その用途について全員の §106A(a) の権利に効く。ただし人格権（§106A）の話で、共同著作者全員の著作財産権を献呈する効果は伴わない（[17 U.S.C. §§101, 106A(e)(1)–(2)](https://www.copyright.gov/title17/92chap1.html#106a)・§106A(e)(1) の冒頭の文は `rounds/2026-11-16-us-ucc-vara-and-eu-trademark-snapshot.txt`）。
 
