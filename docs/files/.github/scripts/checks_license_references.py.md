@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_references.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / .github/scripts/checks_license_dossier.py (切り出し元) / LICENSES/AUDIT-LEDGER.md §7 (出自)
 ---
 
@@ -20,6 +20,10 @@ canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK
 | (d) `` `file.md` `` §N.M | 530（2026-09-28。旧 94 はフル名の分だけ） | **文書を名指しした節参照**。短い名前は `ACD-1.0.` 付きに解決し、リンク形式も見る。内部のフル名が無い場合と、既知の内部名と対応する単純な相対 destination の実体が違う場合も拒否する |
 | (e) 裸の `§N.M` | 3,190 | 上記以外のすべての節参照 |
 | (i) 英語の `section B.0` | 1 | **§ を付けずに英語で書いた英字節参照**（2026-09-25 追加。SPDX 提出文の「section B.2 above」が分割で消えた節を指していた） |
+
+**471o（ADVISORY）** は 471l の先頭 40 字・前後 1 行の照合を補う。LICENSES 直下の Markdown で、単一の直接引用が
+`rounds/*.txt` の行リンクのラベルになっていれば、引用全体を指定行内で探す。短い引用（正規化後 12 字未満）・省略記号付き・
+角括弧を含むラベルやトップレベルのコードフェンスは対象外。指定行外と要確認の各件数と先頭 12 例（文書名と行 → 引用先の指定行）を示す。引用の解釈や出典の妥当性は人が判断する。
 
 ## Why
 

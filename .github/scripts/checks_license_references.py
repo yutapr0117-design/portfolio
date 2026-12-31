@@ -58,6 +58,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        2026-12-21: 写しの行の頭の返信の引用の印（`> `）も、繋ぐ前に外す（`_join_span471l`）—— against.md:452 と
        review-readings-10.md:422 が、行は正しいのに *"by the > open source"* と繋がって外れと出ていた（採掘の報告）。
 
+       **471o (ADVISORY)**: rounds/ の行リンクのラベルが単一の直接引用なら、指定行内で引用の末尾まで照合する。
+       前後 1 行を足して初めて一致する例を分ける。番号を補った抜粋等も要確認になり得るので誤引用とは断定しない。
+
        **471m (ADVISORY)・2026-12-03**: 「ACD-1.N-CHANGELIST(-K).md の議題 M」と冊と議題を並べた名指しが、その議題の行
        (`| 日付 | M.`) か「議題 M」を含む見出しを持つ冊を指すこと (`_lib_agenda_refs.py`)。合議の記録の冊が分かれるたびに古くなる。
 
@@ -598,6 +601,30 @@ def run(ctx):
             f"Check 471m: 冊と議題を並べた名指し {_n471m} か所が、その議題の行か見出しを持つ冊を指す",
             (f"Check 471m (ADVISORY): 名指した冊にその議題の行も見出しも無い: {_bad471m[:5]}。合議の記録の冊が分かれたら、"
              "名指しを議題の行が在る冊へ直す (門で固定した GATE.md は門の読みの後に直す)"),
+            blocking=False,
+        )
+        # 471o (ADVISORY): 471l が既に読んだ写しだけで、直接引用の後半と着地点を照らす
+        import doctest as _dt471o
+        import _lib_line_links as _ll471o
+        _n471o, _bad471o = 0, {"指定行外": [], "要確認": []}
+        for _md471o in sorted(_lic471.glob("*.md")):
+            _text471o = "\n".join(visible_fence_lines(_md471o.read_text(encoding="utf-8")))
+            for _row, _path, _first, _last, _quote in _ll471o._direct_quotes471o(_text471o):
+                _source471o = _cache471l.get((_lic471 / _path).resolve())
+                _result471o = _ll471o._direct_match471o(_source471o, _first, _last, _quote)
+                if _result471o is None:
+                    continue
+                _n471o += 1
+                if _result471o != "一致":
+                    _bad471o[_result471o].append(f"{_md471o.name}:{_row} → L{_first}-L{_last}")
+        if _dt471o.testmod(_ll471o, verbose=False).failed:
+            _bad471o["要確認"].insert(0, "_lib_line_links の doctest が失敗")
+        _report471o = " / ".join(f"{k} {len(v)} 件 {v[:12]}" for k, v in _bad471o.items())
+        check(
+            _n471o > 0 and not any(_bad471o.values()),
+            f"Check 471o: 直接引用 {_n471o} 件が指定行内で末尾まで一致",
+            (f"Check 471o (ADVISORY): 直接引用 {_n471o} 件。{_report471o}。"
+             "指定行外は前後 1 行で一致。要確認は編集・抜粋も含む。0 件なら抽出対象を確認"),
             blocking=False,
         )
     else:

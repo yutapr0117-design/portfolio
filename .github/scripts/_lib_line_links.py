@@ -113,3 +113,56 @@ def _quote_key_regressions471l():
     if _last_quote471l(far, far.index("](b.txt")) is not None:
         out.append("300 字を越えて離れた引用をラベルが条の名のリンクに当てた")
     return out
+
+
+def _direct_quotes471o(text):
+    r"""単一の引用が rounds/ の行リンクのラベルになっている形だけを拾う。
+
+    >>> link = '[*"**The** "same"\n> words again"*](rounds/a.txt#L3-L4)'
+    >>> list(_direct_quotes471o('title\n' + link))
+    [(2, 'rounds/a.txt', 3, 4, 'the "same" words again')]
+    >>> list(_direct_quotes471o(link.replace('rounds/', 'https://example.org/rounds/')))
+    []
+    >>> list(_direct_quotes471o(link.replace('again', 'again"*, *"another quotation')))
+    []
+    >>> list(_direct_quotes471o('[*"short"*](rounds/a.txt#L1) [*"an omission … here"*](rounds/b.txt#L1)'))
+    []
+    """
+    pattern = r'\[\*"([^\[\]]+?)"\*\]\((rounds/[^/\\)\s#]+\.txt)#L(\d+)(?:-L(\d+))?\)'
+    for m in re.finditer(pattern, text):
+        label, path, first, last = m.groups()
+        if '"*' in label or '\n\n' in label:
+            continue
+        quote = _norm471l(_join_span471l(label.split("\n")).replace("**", "").replace(r"\*", "*"))
+        if len(quote) >= 12 and "..." not in quote:
+            yield text.count("\n", 0, m.start()) + 1, path, int(first), int(last or first), quote
+
+
+def _direct_match471o(source, first, last, quote):
+    r"""正規化済みの引用全体を指定行で探す。±1 行はずれの診断だけに使う。
+
+    >>> source = '\r\n> An example with the same first forty characters\r\n> is permitted.\r\n'
+    >>> q = 'an example with the same first forty characters is permitted.'
+    >>> _direct_match471o(source, 2, 3, q)
+    '一致'
+    >>> _direct_match471o(source, 2, 2, q)
+    '指定行外'
+    >>> _direct_match471o(source, 1, 1, q.split(' is ')[0])
+    '指定行外'
+    >>> changed = q.replace('is permitted', 'is prohibited')
+    >>> _quote_key471l(q) == _quote_key471l(changed)
+    True
+    >>> _direct_match471o(source, 2, 3, changed)
+    '要確認'
+    >>> _direct_match471o(source, 2, 4, q) is None
+    True
+    """
+    if source is None:
+        return None
+    _, span = _line_span471l(source, first, last)
+    if span is None:
+        return None  # 範囲の不備は 471l が報告する
+    start = 1 if first > 1 else 0
+    if quote in _norm471l(_join_span471l(span[start:start + last - first + 1])):
+        return "一致"
+    return "指定行外" if quote in _norm471l(_join_span471l(span)) else "要確認"
