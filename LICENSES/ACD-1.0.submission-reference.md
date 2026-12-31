@@ -416,6 +416,8 @@ made from the work, with no condition (CERN-OHL-P-2.0 §4 conditions conveying a
 (`ACD-1.0.gap-measurements.md` §1.133 partitions the 141 approved texts). The breadth is also the cost: it is recorded in `ACD-1.0.against.md`
 #16, which a patent-holding organisation is likely to refuse.
 
+**Who can invoke a promise?** Assume a customer receives the Work through a reseller. [CERN-OHL-P-2.0, clause 7.4](https://opensource.org/license/cern-ohl-p-2-0) reserves enforcement to a Licensor acting in that capacity and excludes third-party beneficiary rights. This is compatible with a direct licence under clause 2.2 of the CERN licence. [ACD-1.4 §5.3](ACD-1.4.txt#L324-L329) expressly contemplates reliance by indirect recipients on listed covenants, including §8.6, where local law gives effect to it. Do not infer from either text alone that the customer will recover damages.
+
 **Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
 BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
 not one of these?" — and until 2026-09-25 this section did not answer it.** All three are
