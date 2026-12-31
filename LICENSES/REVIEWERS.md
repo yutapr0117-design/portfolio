@@ -457,12 +457,20 @@ the pinned public file. A successful download alone says nothing about the saved
 # None of the listed names or URL prefixes appears in the licence body  → expect 0
 grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
 
-# Placeholders, each blank counted once, in <...> or [...] form: only
-# §16.1's notice template, which the adopter fills in
-# their own notice — the licence text itself needs no editing            → expect 1
-grep -oE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt | grep -c .
-# To see that line (the Full text field of §16.1's sample notice):
-grep -nE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt
+# One template field, on the Full text line inside §16.1. Expect 1.
+# A moved field, a second field or different wording should trigger review.
+LC_ALL=C awk '
+  /^  16[.]1 +/ { sample=1; starts++ }
+  /^  16[.]2 +/ { sample=0; stops++ }
+  /<[^>]*>|\[[^]]*\]|YYYY/ {
+    if (!sample || $0 !~ /^ +Full text: <location of this file>$/) bad=1
+    fields++
+  }
+  END {
+    print fields + 0
+    exit (starts != 1 || stops != 1 || sample || fields != 1 || bad)
+  }
+' LICENSES/ACD-1.4.txt
 
 # Section count                                                       → expect 16
 grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
