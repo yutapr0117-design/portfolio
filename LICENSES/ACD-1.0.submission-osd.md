@@ -569,11 +569,11 @@ expressly says that it must not or cannot be used for software, Smith saw *"no r
 
 **Why we say this falls on the near side of that line, and what is our reading rather than theirs.**
 The Mulan definition does not name software, though its list is open too (the words before the ones quoted above are
-*"including but not limited to"*), and the submitter wrote that the licences *"can be used for software (but not suggested)"*; §1.3 begins with source code and object code, the
-preamble's first sentence is *"Software and the works that surround it"*, and the work the
-instrument is applied to is a software repository. Chestek's carve-out — a licence that crosses
-over into data *when tied to software* — describes that shape. **But that is our reading of them
-sentence, not a ruling, and the risk is not structural: it is that §1.3, read on its own, is hard
+*"including but not limited to"*), and the submitter wrote that the licences *"can be used for software (but not suggested)"*; §1.3 lists source code and object code first, the
+informative preamble opens with *"Software and the works that surround it"*, and this
+repository contains software. Its current release uses [ACD-1.6](ACD-1.6.txt). The proposed ACD-1.4 can be tested on the same source tree, but present use of 1.6 is no evidence of present deployment of 1.4. Chestek's example of a licence that crosses
+over into data *when tied to software* fits that example on our reading. **That is an interpretation of the
+comment. The objection remains that §1.3, read on its own, is hard
 to distinguish from the definition that was declined.**
 
 **Why we have not narrowed §1.3, stated as a cost rather than a defence.** The gap this instrument
