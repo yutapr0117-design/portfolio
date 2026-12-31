@@ -342,9 +342,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             or for a service of the Dedicator, in either case not for permission
             to use the Work; or
 
-       (d)  a term, asked of the person submitting a Contribution, about that
-            Contribution, other than one restricting, or imposing an obligation
-            in respect of, use of the Work or of any Result.
+       (d)  a term, asked of the person submitting a Contribution, solely about
+            that Contribution, excluding commitments to submit future work and
+            any term restricting, or imposing an obligation in respect of, use
+            of the Work or of any Result.
 
   5.5  Sections 2.5(d), 5.1, and 5.2 do not reach:
 
