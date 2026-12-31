@@ -404,8 +404,10 @@ def affirmative_promises(flat: dict[str, str]) -> list[tuple[str, str, str, str]
             #   条の全体で読むと、同じ条の別の肢の文で別の約束まで order に数える
             end = re.compile(r";\s*(?:and |or )?\([a-z]\)\s").search(v, m.end())
             span = v[m.start():end.start() if end else len(v)]
+            subject = any(not NEGATED_PRIORITY.search(span[:hit.start()])
+                          for hit in re.finditer(r"\bsubject to Section 8\b", span))
             kind = ("order" if re.search(r"\bdoes not limit an order to perform\b", span)
-                    else "subject" if re.search(r"\bsubject to Section 8\b", span) else None)
+                    else "subject" if subject else None)
             # 条の側に何も無く (行為の型でもなく)、免責の条の一般の文だけが受ける約束は "general" と分けて数える (2026-12-14・機械層の
             #   逆側: 一般の文が在る限り、後で足した約束も黙って閉じたと数えられる —— Check 468ah の OK の文が別に名指す)
             out.append((k, m.group(1), kind or ("act" if LIMITED_ACTS.match(m.group(1)) else "general" if general else "gap"),
@@ -422,6 +424,14 @@ def affirmative_gaps(flat: dict[str, str]) -> list[tuple[str, str, str]]:
     [('2.5', 'identify', 'and will identify the rights it assigned.')]
     >>> affirmative_gaps({'10.4': 'That Dedicator will identify it. That undertaking binds that Dedicator, is subject to Section 8.', '8.2': limit})
     []
+    >>> for prefix in ('not ', 'never ', 'not necessarily ', '', 'not only '):
+    ...     sentence = 'The Dedicator will identify it. That undertaking is ' + prefix + 'subject to Section 8.2.'
+    ...     print(bool(affirmative_gaps({'10.4': sentence, '8.2': limit})))
+    True
+    True
+    True
+    False
+    False
     >>> affirmative_gaps({'5.6': 'The Dedicator will not assert a right.', '3.1': 'The Dedicator will make none.', '8.2': limit})
     []
     """
