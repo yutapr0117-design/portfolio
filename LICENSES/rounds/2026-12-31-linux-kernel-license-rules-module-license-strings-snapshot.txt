@@ -1,0 +1,40 @@
+Source: https://docs.kernel.org/process/license-rules.html
+        https://codebrowser.dev/linux/linux/include/linux/license.h.html
+        https://lore.kernel.org/all/4F8187B0.1000804@broadcom.com/t/
+Law: Linux kernel licensing rules, the license strings the module loader accepts, and the 2012 proposal for GPL-Compatible
+Articles: Linux kernel licensing rules, include/linux/license.h, linux-kernel 2012-04-07 (3 sections below; 20 lines of verbatim passages, 3 note lines)
+Retrieved: 2026-12-31 01:31:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 697e8a71b97f9331d2e8ab0124d835d0d389b55ab262948e5e3ba15472214bd8 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 4.5, 4.6, 5.2, 10.1, 10.2, 16.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Linux kernel licensing rules (docs.kernel.org) =====
+"individual source files can have a different license which is required to be compatible with the GPL-2.0"
+"individual files can be provided under a dual license, e.g. one of the compatible GPL variants"
+"All SPDX license identifiers and exceptions must have a corresponding file in the LICENSES subdirectories."
+"These licenses should only be used to dual license code with another license in addition to a preferred license."
+"The sole purpose of this tag is to provide sufficient information whether the module is free software"
+"or proprietary for the kernel module loader and for user space tools."
+"Module is licensed under GPL version 2."
+"The exact license information can only be determined via the license information in the corresponding source files."
+"'Proprietary' is to be understood only as 'The license is not compatible to GPLv2'."
+"Modules tagged that way are tainting the kernel with the 'P' flag when loaded and the kernel module"
+"loader refuses to link such modules against symbols which are exported with `EXPORT_SYMBOL_GPL()`."
+（注）4 行目は「Dual Licensing Only」の段（例は MPL-1.1 と Apache-2.0）。5・6 行目は MODULE_LICENSE() の目的、7・8 行目は文字列 "GPL" の説明、9〜11 行目は "Proprietary" の説明。
+===== include/linux/license.h (codebrowser.dev の掲載) =====
+"static inline int license_is_gpl_compatible(const char *license)"
+"return (strcmp(license, "GPL") == 0"
+"|| strcmp(license, "GPL v2") == 0"
+"|| strcmp(license, "GPL and additional rights") == 0"
+"|| strcmp(license, "Dual BSD/GPL") == 0"
+"|| strcmp(license, "Dual MIT/GPL") == 0"
+"|| strcmp(license, "Dual MPL/GPL") == 0);"
+（注）関数の全体。版は確かめていない。
+===== linux-kernel, 2012-04-07 (patch "module: Clarify GPL-Compatible is OK") =====
+""GPL compatible" is not a license; it's a set of licenses."
+"In contrast "GPL-compatible" tells you nothing at all."
+（注）文字列 "GPL-Compatible" を足す提案への返信で、1 行目は Al Viro 氏、2 行目は Linus Torvalds 氏の文。道具はスレッドの頁の末まで読んでいない。上の関数にこの文字列は無い。
