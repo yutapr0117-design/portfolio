@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission.md
 audience: OSI license-discuss / license-review participants, SPDX submitters, the human who sends the message
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (the submission target; not yet submitted) / LICENSES/REVIEWERS.md (English entry point) / LICENSES/ACD-1.0.against.md (the adverse case)
 ---
@@ -338,9 +338,11 @@ this one should be listed.
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
-   Three points, not the whole log. If the log is empty, say the thread drew no response —
-   that is also a fact about the licence, and stating it is better than implying a debate
-   that did not happen.
+   Select up to three points and link each to its source. If the log is empty,
+   check the public archive for the relevant period, including replies under a
+   changed subject. Record the list, dates covered and last successful check.
+   Report only what was visible within that coverage. Mark an unavailable month
+   or an unverified continuation as unknown. Silence does not establish consent.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
 9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
