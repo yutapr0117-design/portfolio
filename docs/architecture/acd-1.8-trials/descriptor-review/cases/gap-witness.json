@@ -1,0 +1,18 @@
+{
+  "focus": "Non-duplication · falsification",
+  "question": "An approved alternative reaches a model only under one option and waives notice only under another. What evidence would actually displace the claimed combination?",
+  "fields": {},
+  "baseline": {
+    "8.4": "from the content of the Work",
+    "10.1": "other than in Your capacity as a Dedicator",
+    "8.2": "are not terminable by the Dedicator"
+  },
+  "trial": {
+    "1.8": "any model, parameter set, weight, embedding, output",
+    "2.3": "one that the Work teaches or embodies",
+    "4.1": "No permission given here terminates or narrows",
+    "2.4": "irrevocable for the full term"
+  },
+  "reading": "Hold the ordinary recipient, learned feature, controlled claim and distribution event constant. Seek one available set of terms covering that feature with no recipient condition and no grantor termination power. If one qualifies, reopen the gap claim. Check role exceptions before calling ACD itself a match.",
+  "reject": "Combining favourable clauses from mutually exclusive options proves equivalence, or lack of an exact phrase proves uniqueness."
+}
