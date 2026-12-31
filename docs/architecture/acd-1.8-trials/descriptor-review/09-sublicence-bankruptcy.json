@@ -1,0 +1,27 @@
+{
+  "field": "permissions.sublicensing",
+  "review": "OSD 7 / New licence criterion 7",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.4"
+    }
+  },
+  "trial_clauses": [
+    "2.4",
+    "7.3",
+    "6.1"
+  ],
+  "example": "A reseller sublicenses an editor with paid support and later enters insolvency. The customer keeps a local copy and has never contacted the original Dedicator.",
+  "proposed_note": "Record the direct licence from the Dedicator independently of the reseller's contract. Check the support agreement separately. Sublicensing alone is a weak distinction because MIT-0 also names it. Do not predict the effect of mandatory insolvency rules.",
+  "reject_if": "Fail if losing the support agreement is treated as loss of the direct grant, or if the descriptor promises uninterrupted maintenance.",
+  "comparator": "https://opensource.org/license/mit-0",
+  "evidence_sha256": {
+    "cf5664b5": "221cf750e13333c6d945eac0765b867ae04b76b7ceeaa4733a798ed89c0fc608",
+    "PR 22414 at 5684b8d5": "12faf99993a47fc8e74bb75404b8109df1c50f062c99e0e6e99bd917583652f1"
+  }
+}
