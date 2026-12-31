@@ -462,7 +462,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        JURISDICTION. Section 8.1 does not limit Section 5.3 or the reliance that
        Section 7.1 invites, and neither of those Sections warrants that any
        Section is effective. The Dedicator need not maintain, support, defend or
-       keep available the Work.
+       keep available the Work. This does not excuse identification required by
+       Sections 2.5(a) and 10.4.
 
   8.2  TO THE FULLEST EXTENT THE LAW PERMITS, THE DEDICATOR IS NOT LIABLE, ON
        ANY LEGAL THEORY, FOR ANY LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION
