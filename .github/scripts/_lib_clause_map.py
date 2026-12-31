@@ -31,6 +31,8 @@ def read_clause_map(path: Path, *, collapse_subclauses: bool = False) -> dict[st
         targets = [] if right == "—" else right.split()
         if right != "—" and (not targets or any(not re.fullmatch(CLAUSE, t) for t in targets)):
             raise ValueError(f"{path.name}:{number}: 右欄は条番号の列または — でなければならない")
+        if len(set(targets)) != len(targets):
+            raise ValueError(f"{path.name}:{number}: 一つの右欄に同じ条番号が複数ある")
         key = source.group(1)
         base = key.split("(", 1)[0]
         if collapse_subclauses:
@@ -54,6 +56,7 @@ def clause_map_self_test() -> tuple[list[str], int]:
     from _lib_draft_counts import clause_map
 
     positives = [
+        ("1.1\t2.5(a) 2.5(b)\n", {"1.1": ["2.5(a)", "2.5(b)"]}, {"1.1": ["2.5", "2.5"]}),
         ("1.1\t2.1\n", {"1.1": ["2.1"]}, {"1.1": ["2.1"]}),
         ("1.1\t2.1 2.2(a)\tnote\n", {"1.1": ["2.1", "2.2(a)"]}, {"1.1": ["2.1", "2.2"]}),
         ("1.1(a)\t2.1(b)\n", {"1.1(a)": ["2.1(b)"], "1.1": ["2.1(b)"]}, {"1.1": ["2.1"]}),
@@ -63,6 +66,7 @@ def clause_map_self_test() -> tuple[list[str], int]:
         ("1.1(a)\t—\n1.1(b)\t2.2\n", {"1.1(a)": [], "1.1": ["2.2"], "1.1(b)": ["2.2"]}, {"1.1": ["2.2"]}),
     ]
     negatives = [
+        "1.1\t2.5(a) 2.5(a)\n", "1.1\t2.5 2.6 2.5\n",
         "", "# header\n", "1.1 2.1\n", "broken\t2.1\n", "1.1oops\t2.1\n",
         "1.1.2\t2.1\n", "1.1(a)x\t2.1\n", "1.1(a)(b)\t2.1\n", "0.1\t2.1\n",
         "01.1\t2.1\n", "1.1\t\n", "1.1\t2.1oops\n", "1.1\t2.1.2\n", "1.1\t2.1(a)x\n",
