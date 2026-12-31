@@ -1,0 +1,23 @@
+{
+  "focus": "Collateral terms · download rates",
+  "question": "A service sends a copy at most twice per hour. Its terms also limit how often that copy can run offline. Does the same exception support both clauses?",
+  "fields": {
+    "/covenants/noCollateralObligationByDedicator": {
+      "1.4": [
+        "5.2",
+        true
+      ],
+      "1.6": [
+        "5.1",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "5.1": "access condition, registration requirement",
+    "5.5": "a term limiting only the rate of obtaining it",
+    "5.6": "restrict what may be done with that copy"
+  },
+  "reading": "Test the narrow rate-of-obtaining exception for downloads. Separately apply §5.6 to use of the delivered copy and §5.1 to the Dedicator’s proposed local restriction. Identify who imposed each term.",
+  "reject": "Permission to meter downloads automatically permits an offline execution quota."
+}
