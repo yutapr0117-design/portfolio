@@ -71,21 +71,37 @@ CLAUSES_1_5 = {
 
 def recite_1_5(d: dict) -> None:
     """記述子の clause を 1.5 の番号へ。key が一覧に無ければ止める (古い番号のまま残すと 451 が別の条を指す記述子を通しうる)。"""
+    # Validate the entire plan before mutating an entry shared with the caller.
+    updates = []
     for part in [d] + [x for x in d.values() if isinstance(x, dict)]:
         for k, x in part.items():
             if isinstance(x, dict) and "clause" in x:
                 if k not in CLAUSES_1_5:
                     raise SystemExit(f"記述子の key {k} の 1.5 の条が CLAUSES_1_5 に無い")
-                x["clause"] = CLAUSES_1_5[k]
-                if k != "textRedistribution" and "Section 5.2" in x.get("note", ""):
-                    del x["note"]
+                drop = k != "textRedistribution" and "Section 5.2" in x.get("note", "")
+                updates.append((x, CLAUSES_1_5[k], drop))
     recite_out_of_scope(d["outOfScope"])
+    for entry, target, drop in updates:
+        entry["clause"] = target
+        if drop:
+            entry.pop("note", None)
 
 
 def selftest_errors() -> list[str]:
     """Exercise all 24 legal orders and reject missing, duplicate or unknown identities."""
     from copy import deepcopy
     from itertools import permutations
+
+    for tail in ({"unknown": {"clause": "old"}}, {"outOfScope": []}):
+        probe = {"use": {"clause": "old", "note": "Section 5.2"}, **tail}
+        before = deepcopy(probe)
+        try:
+            recite_1_5(probe)
+        except SystemExit:
+            if probe != before:
+                return ["failed recitation mutated the input"]
+        else:
+            return ["incomplete recitation accepted"]
 
     expected = dict(OUT_OF_SCOPE_1_5)
     original = [{"what": name, "clause": "old", "note": "keep"} for name in expected]
