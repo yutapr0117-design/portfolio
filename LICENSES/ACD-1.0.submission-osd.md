@@ -144,7 +144,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   [Section 2.6](ACD-1.4.txt#L168-L182) requires the Dedicator to identify excluded material in a form accompanying the Work. Listing the bare filename `read.c` matches both files. Listing the path `extras/read.c` from the disc root in plain text lets a person and a script pick out just one.
 
   **Would the same path on paper alone suffice?** Section 2.6 says *"a person or an automated system"*. A human reader may suffice, though the reference to [§6.5](ACD-1.4.txt#L366-L371) suggests a program should also be able to identify the file.
-  The list on disc works on either reading. We see no conflict here with [OSD 10](https://opensource.org/osd) because [§16.2](ACD-1.4.txt#L648-L661) gives examples and §2.6 prescribes no particular technology or interface.
+  The list on disc works on either reading. We see no conflict here with [OSD 10](https://opensource.org/osd) because [§16.2](ACD-1.4.txt#L648-L661) gives examples and §2.6 prescribes no particular technology or interface. One further check is format conversion. [§16.4](ACD-1.4.txt#L684-L689) addresses a machine-readable re-encoding of the licence document. The distributor’s plain-text exclusion list names files and reproduces no licence words. It need not identify itself as a re-encoding merely because software can read it.
 
   **What must the recipient do?** Section 2.3 requires no click-through
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
