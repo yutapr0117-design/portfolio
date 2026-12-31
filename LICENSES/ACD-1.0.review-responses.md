@@ -498,9 +498,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > **Extensibility of terms: the notes do not say what was meant.** If the worry is that
 > somebody can add terms later, the Dedication is Sections 1 to 16 (Section 1.1), and
 > nothing in it lets the Dedicator add a term to a copy already made available (Section
-> 2.2). It has no "or later version" clause, so a new version changes nothing for a Work
-> already dedicated. A recipient may put their own terms on what they pass on (Section
-> 4.5), as with MIT, and the people downstream keep the original grant (Section 4.6).
+> 2.2). Publication of a successor alone cannot update a prior grant. A fresh act by a rightsholder
+> can put later changes under the successor. Check both notices when an old file and a new patch
+> travel together (§§16.1–16.3). A distributor’s additional terms under §4.5 leave the original
+> grant intact (§4.6) and remain subject to §4.5’s final sentence for its own dedicated material.
 >
 > **What this does not show.** The notes are more than nine years old, and we do not say
 > that today's Board would name the same three. The nearest published criterion now is
