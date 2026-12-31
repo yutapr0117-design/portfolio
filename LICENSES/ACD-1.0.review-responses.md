@@ -646,8 +646,10 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 > checked it for them. Second, the notice in §16.1 says *"No rights in this work are reserved"* and
 > lists trademarks, names, privacy and data protection as not granted, but it does not say that the
 > Work may contain other people's material. A person who reads only the notice will not see §2.7.
-> Third, someone who agreed to pay for a copy or a service still has that agreement to keep
-> (§§5.1, 5.2(b)).
+> Third, distinguish a bill for delivering a copy from a recurring fee for permission to keep using it.
+> Sections 5.1 and 5.2(b) except agreed payments for delivery or for services distinct from permission.
+> Calling a licence fee a service charge does not by itself bring it within those exceptions.
+> Whether a separate agreement is enforceable requires its own analysis.
 
 **なぜこう答えるか**: A3 は長さを認める答えで、「長いと誰が困るのか」には答えていない。決める側は、使うだけの人にかかる負担を長さと別に問うてきた。Phipps 氏と Perens 氏の通は日本語の記録（`review-readings-10.md` §1.552 項 8・`review-readings-7.md`・`gap-measurements.md`）で読んでいるが、英語の面には引いていなかった。答えの芯は「求めることは無い」で、同じ表に「本文が教えられないこと」を並べた。前だけを書けば、Phipps 氏の言う確かさを満たしたと読めてしまうからである。
 
