@@ -47,8 +47,11 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > **The nearest OSI-approved licences.** MIT-0 and 0BSD are the closest by effect: both are
 > permissive grants with the notice condition removed, so like ACD-1.4 they ask nothing of a
 > recipient (ACD-1.4 §10.1 excepts a recipient who is also a Dedicator). The Unlicense is the closest by *form*: it combines a public-domain dedication
-> with a broad permission paragraph, approved in 2020 on a legacy request. That permission is not
-> expressly conditioned on the dedication failing ([text](https://opensource.org/license/unlicense)).
+> with a broad permission paragraph, approved in 2020 on a legacy request.
+> Take a distributor compiling and selling a binary. The [Unlicense](https://opensource.org/license/unlicense)
+> already names compilation, sale and compiled binaries. Its permission
+> does not expressly depend on the dedication failing. For that ordinary
+> transaction, ACD-1.4 §§4.2 and 4.4 show no need for a new licence.
 > The FSF's licence list describes it as an *"additional lax license that helps cover any cases
 > where the dedication is inadequate"* (`submission-osd.md`); that is the FSF's account of its
 > purpose, while the Unlicense's own words attach no such condition. CC0 is the closest by *intent* but is
