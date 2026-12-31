@@ -155,7 +155,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   2.3  Patent licence. The Dedicator grants You a licence under the Patent
        Claims to make any Computational Use of the Work, and to make, have made,
-       use, offer, sell, lend, lease, import, export, keep, possess, and
+       use, repair, offer, sell, lend, lease, import, export, keep, possess, and
        otherwise practise or transfer Covered Material. The licence reaches only
        a Patent Claim that the Dedicator controls when this Dedication is
        applied or at any later time, and that such an act would infringe, on any
