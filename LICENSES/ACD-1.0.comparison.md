@@ -68,10 +68,14 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 >
 > **CC0 moral-rights comparison, corrected 2026-11-30.** [CC0 1.0 §§1–3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en) include moral rights among Copyright and Related Rights. The text attempts a waiver, grants a fallback licence to the extent that waiver is judged invalid or ineffective, and affirms non-exercise of residual rights and associated claims contrary to its stated purpose if part of the licence is also judged invalid or ineffective. Describing only the waiver omitted those mechanisms. This does not establish that non-waivable moral rights can be licensed, or that the affirmation is effective, in any particular jurisdiction.
 >
-> **What ACD-1.4 adds, stated as narrowly as it can be.** Four differences relevant to this use case: a patent
-> grant that names computational use, models and outputs, for claims whose infringing feature results from the content of the Work (§8.4); an affirmative statement about
-> machine learning and text-and-data-mining, including a refusal to make a reservation (§6); a
-> construction that does not assume any right subsists in the first place (§9); and provisions that
+> **What ACD-1.4 adds, stated as narrowly as it can be.** Timing alone is
+> no distinction. [BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) also
+> names later-acquired claims. For a claim acquired after a contribution,
+> check its necessary-infringement test separately from ACD’s content test.
+> Four differences relevant to this use case include a patent grant for
+> computational use, models and outputs within §8.4, an express position on
+> machine learning and TDM reservations (§6), a treatment of rights that
+> may never subsist (§9), and provisions that
 > follow the rights when they change hands, for the licence, the patent grant and the
 > machine-learning statement and not only for the dedication (§2.8; the Unlicense and CC0 already say their
 > dedication binds heirs and successors). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences. Moral rights are not offered as a reason of their own: a shorter no-notice licence built around them, PMP-SBsSL 1.1, has been in review since 2026-12-15 ([`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) 1f sets the two side by side), and the approved EUPL already waives them.
