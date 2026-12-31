@@ -443,7 +443,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        transferred or dealt with, a claim that Section 2.5(d) reaches, an
        application on which a claim Section 2.5(b) would reach may be granted,
        or, to the extent that Section 5.6 limits it, a right in material that
-       Section 5.6 describes, only subject to this Dedication.
+       Section 5.6 describes, only subject to this Dedication. The same covenant
+       applies when granting an option to acquire any of those assets.
 
   7.6  The Dedicator covenants to sign, on request and at the requester's
        expense, any document that a public register requires to record the
