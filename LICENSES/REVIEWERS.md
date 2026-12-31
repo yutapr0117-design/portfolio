@@ -152,9 +152,11 @@ BSD-2-Clause-Patent was submitted as *"a simple permissive license that is compa
 GNU General Public License (GPL), version 2, but which also has an express patent grant
 included"* and approved in 2017 as a licence of its own; we found no post in that thread asking
 for BSD-2-Clause plus an exception instead (its stated reason was GPLv2 compatibility, which is
-not ours). The rest of ACD — the surrender (§3), the covenants (§5), moral rights (§12) — is not
-what the gap claim rests on; putting it in one instrument is a choice of form, not a claim of
-difference. The question is being asked now, and a 2017 precedent may weigh less than it; and a short exception is easier to review than a long licence, which argues the other way.
+not ours). [OSI's standard 8](https://opensource.org/licenses/review-process) asks for a
+complete licence. Compare the **combined** 0BSD and patent text as one alternative. Approval
+of 0BSD alone would not decide the added grant, and approval of an isolated supplement is
+not the route described there. If the shorter combination suffices, the cost of reviewing
+§§3, 5 and 12 counts against ACD. Those provisions are outside our gap claim.
 ([`ACD-OSI-BOTTLENECKS-B10.md`](ACD-OSI-BOTTLENECKS-B10.md), H1-g.)
 
 
