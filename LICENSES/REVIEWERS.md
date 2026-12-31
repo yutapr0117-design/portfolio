@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.6.txt (applied since 2026-12-25; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -452,22 +452,26 @@ the pinned public file. A successful download alone says nothing about the saved
 ```
 
 ```sh
-# Counts lines matching the listed names or HTTP(S) URL prefixes only; other
-# names need inspection (grep exits 1 when nothing matches).
-# None of the listed names or URL prefixes appears in the licence body  → expect 0
-grep -icE "yokoi|portfolio|github|https?://" LICENSES/ACD-1.4.txt
-
-# Placeholders, each blank counted once, in <...> or [...] form: only
-# §16.1's notice template, which the adopter fills in
-# their own notice — the licence text itself needs no editing            → expect 1
-grep -oE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt | grep -c .
-# To see that line (the Full text field of §16.1's sample notice):
-grep -nE "<[^>]+>|\[[^]]*\]|YYYY" LICENSES/ACD-1.4.txt
-
-# Section count                                                       → expect 16
-grep -cE "^[0-9]+\. [A-Z]" LICENSES/ACD-1.4.txt
-# The headings must run 1 through 16 in order (awk exits 1 on a duplicate or gap):
-awk '/^[0-9]+\. [A-Z]/ { print $1; if ($1 != ++n ".") bad=1 } END { exit (bad || n != 16) }' LICENSES/ACD-1.4.txt
+# Inspect the terms. Keep the file header out of all three counts.
+python3 - <<'PY'
+from pathlib import Path
+import re
+lines = Path("LICENSES/ACD-1.4.txt").read_text(encoding="utf-8").splitlines()
+rule = "-" * 80
+if lines.count(rule) != 1 or lines.count("END OF TERMS") != 1:
+    raise SystemExit("Check the body delimiters")
+start, end = lines.index(rule) + 1, lines.index("END OF TERMS")
+if start >= end:
+    raise SystemExit("Empty or reversed body")
+body = list(enumerate(lines[start:end], start + 1))
+# This tests only the listed names and URL prefixes. Inspect other names manually.
+hits = [i for i, s in body if re.search(r"yokoi|portfolio|github|https?://", s, re.I)]
+blanks = [(i, x) for i, s in body for x in re.findall(r"<[^>]+>|\[[^]]*\]|YYYY", s)]
+heads = [s.split()[0] for _, s in body if re.match(r"^[0-9]+\. [A-Z]", s)]
+print("Matching lines", hits, "Notice fields", blanks, "Headings", heads)
+if hits or [x for _, x in blanks] != ["<location of this file>"] or heads != [f"{i}." for i in range(1, 17)]:
+    raise SystemExit("Check the listed names, notice field or section sequence")
+PY
 
 # Verify that the text you are reading is the text that is pinned      → 19× OK
 grep -E "^[0-9a-f]{64}  " LICENSES/FROZEN.md | shasum -a 256 -c
