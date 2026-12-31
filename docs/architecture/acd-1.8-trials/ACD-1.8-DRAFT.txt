@@ -486,11 +486,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   9.1  As to Covered Material, this Dedication is to be construed to give the
        widest permission and impose the least obligation upon You that its words
-       allow. For Covered Material, the reading giving You more prevails. No
-       rule construing this Dedication against its drafter or construing grants
-       narrowly against grantees applies. Section 9.1 does not apply to Section
-       8, or operate in favour of a person in that person's capacity as a
-       Dedicator or as a person Section 7.2 binds.
+       allow. For Covered Material, the reading giving You more permission
+       prevails. Where permissions are equal, the reading imposing less on You
+       prevails. No rule construing this Dedication against its drafter or
+       construing grants narrowly against grantees applies. Section 9.1 does not
+       apply to Section 8, or operate in favour of a person in that person's
+       capacity as a Dedicator or as a person Section 7.2 binds.
 
   9.2  A Section, or any part of one that can stand alone, held invalid or
        unenforceable in a jurisdiction is, where lawful, reformed there as
