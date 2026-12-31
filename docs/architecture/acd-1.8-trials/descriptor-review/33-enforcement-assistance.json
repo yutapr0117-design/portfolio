@@ -1,0 +1,26 @@
+{
+  "field": "covenants.noAssertionOfLicensedPatentClaims",
+  "review": "New licence criterion 3 / New licence criterion 6",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "8.6"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.5"
+    }
+  },
+  "trial_clauses": [
+    "2.5",
+    "2.3",
+    "8.2"
+  ],
+  "example": "A non-owner has enforcement authority. A pre-dedication contract requires production of records to the owner. A later amendment asks for voluntary litigation funding concerning the same covered act.",
+  "proposed_note": "Evaluate the covenant even where the grant fails for lack of control. Check ownership, entitlement to enforce and the assistance actually required by the contract as it stood at application. Treat direct assertion and later funding separately.",
+  "reject_if": "Reject an exception covering every later request from the patent owner. Do not convert a non-assertion promise into a patent licence.",
+  "evidence_sha256": {
+    "cf5664b5": "7dc088687d873beb5984cc7dbdab161b6d01a87359edbee060e4ffbc9e2ac56c",
+    "PR 22414 at 5684b8d5": "e932b5373c3c31bb98ed2fd538edaf12822050e1a6049163cfa7dfa9850731f6"
+  }
+}
