@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威) / docs/architecture/acd-license-rationale.md (§2 に無条件系との比較と 0BSD/Apache 逐条差分) / LICENSES/ACD-1.0.review-responses.md (総論の想定問答・索引)
 ---
 
@@ -113,6 +113,17 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > comes entirely from elsewhere and S neither teaches nor embodies it, §8.4 does not
 > reach that claim. The first UPL case can still cover the sale. Neither comparison
 > decides whether training alone counts as contributing S to M under UPL.
+>
+> **What if the recipient extracts a table?** The [UPL grant](https://opensource.org/license/upl-1.0)
+> includes associated data in the material it calls Software. It expressly
+> identifies copyright and patent rights. If copying a protected selection is
+> the only issue, the copyright permission may suffice, subject to the notice
+> rule. Now assume a distinct database right also governs repeated extraction.
+> [ACD-1.4 §§7.1–7.2](ACD-1.4.txt#L374-L384) addresses that right expressly
+> where the Dedicator holds it. Including data in a definition settles neither
+> the existence of that right nor its treatment by implication under UPL.
+> Where no separate right applies, this example supplies no extra reason to
+> adopt ACD.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
