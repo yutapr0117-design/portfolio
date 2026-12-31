@@ -64,9 +64,9 @@
       "observedValue": false,
       "descriptorClause": "10.2",
       "relatedClause": "16.2",
-      "scenario": "An archive contains an upstream component stripped of its original notice.",
-      "supportedReading": "ACD permits redistribution without retaining the notice.",
-      "unsupportedInference": "The absent notice establishes which ACD version was applied or that the entire archive is under ACD."
+      "scenario": "A bundler strips comments and joins two routines. In the original source the Dedicator’s notice used markers delimiting just the first routine.",
+      "supportedReading": "Section 10.2 requires no retention by the recipient. Reconstruct the original marker boundaries under section 16.2 to identify the routine covered by that notice. Joining the routines supplies no additional notice for the second.",
+      "unsupportedInference": "Finding one upstream ACD identifier lets a scanner assign ACD to the full flattened file even when the original markers identified less."
     },
     {
       "version": "ACD-1.4",
