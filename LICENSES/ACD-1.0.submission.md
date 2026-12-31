@@ -513,6 +513,10 @@ Explanations alone, however good, would put ACD in the same column.
 3. If words must change, the changes are gathered, 1.4 is withdrawn, and one new version is submitted with a redline.
    That is the order Chestek gave another submitter on 2026-03-15: [*"withdraw the previous version and resubmit a newer"*](rounds/2026-03-license-review-ai-mit-chestek-withdraw-and-resubmit-observed.txt#L25-L28)
    one, after waiting for more comments, *"so you can do it cumulatively"*.
+   Compare the proposed replacement with the exact text last submitted for review.
+   A diff from the earlier discussion post answers a different question. Record
+   both endpoints and distinguish changes prompted by reviewers from intervening
+   edits. Check that the replacement attachment includes every disclosed change.
 
 **Which requests would change the words.** This was decided before any review, so that it is not decided in an argument.
 
