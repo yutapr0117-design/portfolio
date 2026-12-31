@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2027-01-01
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -82,6 +82,8 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 ## 2026-09-26: 472f
 
 提出パケットの**版に紐づく欄**（識別子・Version・版付き URL・件名・SPDX 依頼の Full name）が `SUBMISSION-TARGET` と一致することを強制する。確定手順 (3) は「Check 444 が一致を強制する」と書いていたが、444 は `submission.md` を読んでいなかった。照合数の下限（10）は、欄の書式が変わって検出器が見失ったときに黙って緑になるのを防ぐ。
+
+§A の「SPDX identifier」、§A.0 の「SPDX Identifier:」、§B.0 の「SPDX or ScanCode identifier」に `LicenseRef-` 形式の値があれば、一つずつ `LicenseRef-<SUBMISSION-TARGET の値>` と照合する。例えば提出対象が ACD-1.4 のとき、ルートの適用版を写した `LicenseRef-ACD-1.6` はその行で止まる。利用実績の行や旧版の ScanCode 申請履歴にある版番号は比べない。登録状況は判定せず、ローカル識別子の記載も必須にしない。この追加照合は既存の下限に算入しない。
 
 ## Check 463 の事実欄の空欄判定
 
