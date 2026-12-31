@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -62,6 +62,10 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > You need not mark changes (Section 10.2).
 
 ただし §4.6 が、**あなたが付けた条件は「あなたが与えるもの」を規律し、Dedicator が既に与えたものを狭めない**、受領者と本 Dedication の関係を切らない、と定めている。ここで与えられた許諾を行使する受領者は、自分の権利として §1.6 の "You" になる。**あなた自身がその素材の Dedicator でもある**とき（自分の寄与を含めて配るときなど）は、§4.5 の末文は、§5 が禁じることをその素材に課すことまでは許さない。
+
+**One file, two sources of permission (ACD-1.4).** Suppose a vendor adds a separately protected routine to an existing file, licenses only the addition on restrictive terms and makes no dedication of it. A customer who also has the original file can redistribute that original under [§§4.2 and 4.6](ACD-1.4.txt#L226-L263). Distributing the combined file requires a basis for the new routine too. If the vendor applies ACD to its own routine under [§16.3](ACD-1.4.txt#L663-L667), the customer can rely on both grants.
+
+**同じファイルに二つの許諾がある例（1.4）**　販売者が自作の関数だけに別の制限を付けても、元のファイルを別途持つ人は元の許諾でそれを再配布できる。一方、独立に保護される関数を残したまま配るならその分の根拠も要る。販売者が自作分にも ACD を適用すれば、両方の許諾を使える。
 
 **Application (ACD-1.4).** A vendor has only the object version of a dedicated program and proposes a translated build. Does the text reserve adaptation to recipients of source code? Section 4.2 enumerates reverse engineering, translation and modification, including in object form. Permission to perform those acts is distinct from a duty to supply buildable source or continuing support. [§4.2](ACD-1.4.txt#L226-L232) [§13.3](ACD-1.4.txt#L579-L580)
 
