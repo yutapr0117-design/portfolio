@@ -284,9 +284,9 @@
       "observedValue": true,
       "descriptorClause": "4.1",
       "relatedClause": "4.6",
-      "scenario": "An intermediary grants a sublicense and later stops trading.",
-      "supportedReading": "A recipient may sublicense the Covered Rights licence under section 4.1.",
-      "unsupportedInference": "Every downstream recipient relies exclusively on a sublicense from the intermediary and loses the original grant if the intermediary disappears."
+      "scenario": "An integrator signs a one-year sublicense covering a package and its own add-on. A customer also exercises permissions in the underlying ACD Work.",
+      "supportedReading": "Track the instrument supporting each permission. Section 4.1 permits sublicensing. Under section 4.6 the customer exercises the Dedicator’s grant in its own right. The add-on depends on its own terms.",
+      "unsupportedInference": "The sublicense expiry date belongs on the original ACD grant, or the original grant extends the term for the add-on."
     },
     {
       "version": "ACD-1.4",
