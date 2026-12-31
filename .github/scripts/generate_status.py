@@ -216,6 +216,28 @@ def build_status() -> str:
                                     key=lambda d: tuple(int(x) for x in re.findall(r"\d+", d.name)[:2]))
                   if "HAS BEEN FROZEN" not in d.read_text(encoding="utf-8").split("\n", 1)[0]]
         draft = drafts[-1] if drafts else None
+        # Parallel trial trees are not formal LICENSES drafts. Surface only README files
+        # that explicitly mark the trial as non-operative, so version boundaries stay clear.
+        trial_entries = []
+        trial_root = ROOT / "docs" / "architecture"
+        for trial_dir in sorted(trial_root.glob("acd-*-trials")):
+            trial_readme = trial_dir / "README.md"
+            if not trial_readme.is_file():
+                continue
+            trial_text = trial_readme.read_text(encoding="utf-8")
+            trial_head = " ".join(trial_text[:2500].split())
+            m_trial = re.search(r"\\b(acd-\\d+\\.\\d+)-trials\\b", trial_head, re.I)
+            if not m_trial:
+                continue
+            if not re.search(
+                r"(?:NOT IN FORCE|NOT SUBMITTED|NOT APPLIED|提出する本文ではなく)",
+                trial_head,
+                re.I,
+            ):
+                continue
+            trial_entries.append(
+                f"{m_trial.group(1).upper()} ({trial_dir.relative_to(ROOT).as_posix()}/)"
+            )
         # 提出対象（submission.md の SUBMISSION-TARGET・2026-11-23 に 1.0 から 1.4 へ・議題 3）。適用版と提出対象は別の印で、
         # 片方だけを見ると「1.4 を出す」ことがオーナーの BLUF 面に映らない (6d)。提出できるかは別で、下の段 6b の行と submission_gate が持つ。
         sub_txt = _read("LICENSES/ACD-1.0.submission.md") or ""
