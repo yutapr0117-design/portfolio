@@ -48,6 +48,29 @@
 
 [OSI の新規基準 3](https://opensource.org/licenses/review-process) で問題にするのは署名義務が変わる点。どちらの読みでも 2.4 の許諾を得るのに登録は要らず、[OSD 7](https://opensource.org/osd) の追加許諾とは区別する。[米国著作権局の説明](https://www.copyright.gov/recordation/) は記録された文書の公開を、[Circular 32 の 2 頁](https://www.copyright.gov/circs/circ32.pdf#page=2) は仮名作品の著作権登録で実名を出す際の注意を示す。両手続は別で、米国でこの署名や両名の併記が必須との根拠には使わない。
 
+### §3 の 3 と 7 への追案　申請書は必須で、署名を別の証拠で代えられるとき
+
+[議題 211](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/CHANGES-FROM-1.7.md#L130) の免責の例外を説明する前に、[7.6](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L443-L476) の約束がどこまで及ぶかを §3 の 3 に書く。未採決。作成者 OpenAI Codex（ChatGPT、AI生成）。
+
+作品を受け取り 2.3 の許諾を得た人が費用を持ち、必須の同じ申請書に初めて署名を求める。記載は正確で、追加の約束も身元の初公開もない。公簿が**献呈者の署名に代わる証拠を認めるか**だけを変える。
+
+| 公簿の扱い | 書類が必要なら署名する読み | 署名自体が必要なときだけ署名する読み |
+| :-- | :-- | :-- |
+| 署名なしでは記録しない | 署名する | 署名する |
+| 同じ書類に別の証拠を添えてもよい | 署名する | 断れる |
+
+*"requires"* の目的語は書類なので左の読みが強い。7.4 の受益者である受け手に有利な 9.1 の読みも、登録協力に及ぶ限り左を支える。一方、署名済みの書類と、別の証拠を添えた献呈者の署名のない書類を別物と数えれば、公簿は前者を必須としておらず、右になる。9.1 は 8 条には働かない。議題 211 後の 8.2(c) は違反があれば免責を外すが、署名の要否も賠償の成立も決めない。
+
+実例は [英国特許庁の手引 32.09](https://www.gov.uk/guidance/manual-of-patent-practice-mopp/section-32-register-of-patents-etc)。許諾者が申請人でないとき、紙の Form 21 に許諾者本人かその代理人の署名があれば通常は証拠として足り、なければ別の証拠を添える。オンライン申請もあり、英国でこの用紙が常に必須とも、ACD の許諾が登録できるとも仮定しない。
+
+**左を明記する案**（7.6 第 1 文の後半。身元の例外を残す）
+
+前 *"any document that a public register requires to record the requester's licence under Section 2.2 or 2.3."* → 後 *"any document that a public register requires to record the requester's licence under Section 2.2 or 2.3. This includes a required form on which the register accepts the Dedicator's signature as an alternative to other evidence of the licence."*
+
+採れば、別の証拠を出せる依頼者のためにも小さな献呈者が署名する負担を負う。採らなければ、証拠を用意できない人ほど署名を断られた場合に記録が難しくなる。[新規基準 3](https://opensource.org/licenses/review-process) ではこの負担の差を示す。[OSD 7](https://opensource.org/osd) との関係では、どちらの読みでも受け手は許諾を得るために追加の契約を結ぶ必要はない。議題 211 の字を移し、7.6 を保つ場合の開示案（§3 の 3 から 7 へ）：
+
+> A register may require a form but accept other evidence instead of the Dedicator's signature on it. Section 7.6 appears to require signing the form even then. If a refusal breaches that promise, Section 8.2(c) leaves liability for the breach outside the limit (item 7). Registration is not a condition of the direct licence under Section 2.4.
+
 ## B. 1.8 で立てる項（受け手が失う物・選んだ線の費用）
 
 1. **議題 191**（割れではない・LH なし）: 一般の受け手は失わない。兼ねる立場の人（実演者である献呈者の遺族など 7.2(c) の人、7.2 が縛る譲受人・独占的被許諾者・担保権者・管財人）は、「著作者だけを名指す」読みと、行使だけできる請求項を献呈者の他の素材について主張・許諾・助力できる読みを失う。献呈者に重い: 適用前の契約が行使を義務づけても、2.5(b) 末文の例外は所有者への助力だけを救う。
