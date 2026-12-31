@@ -58,6 +58,12 @@ B は 55 条のまま +2 語で、重複の数は同じ、許可の声・全称�
 - **語の数で主題の適格が決まると書いた記録は無い。** ACD について語が無いと言った審査者も居ない。
 - **2026 年の読みには 2 人が反対した**（Fontana 氏・Chestek 氏）。2.2 を変えずに通る見込みも在る。
 
+**0BSD で足りるソフトウェア配布を新規性の根拠から外せるか**　[新規基準 7・B15](https://opensource.org/licenses/review-process) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L37–39](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L39) · [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L167–172](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L167-L172) を使った追加検討（未採用）。
+
+[0BSD](https://opensource.org/license/0bsd) を対照にする。自作の小さな変換器を、無償で受け取った人が直して有償で配る。必要なのがこの範囲だけなら、0BSD は目的と料金の有無を問わず使用、複製、変更、配布を認める。B で software と書くだけでは追加の必要性は示せない。\n\n次に、変換器の内容から学んだ機能を別の成果物に実装し、献呈者の特許について明文が必要と仮定する。問う条が 1.2 から 2.3(b) に変わる。
+
+前者しか実需がなければ B15 の読みやすさだけを利点に残す。後者も想定事例のままでは採用実績にならず、0BSD の沈黙だけでは法的効果の差まで立証できない。
+
 ## 5 人に見てほしい点
 
 1. 1.2 に 2 語を戻すか。
