@@ -161,20 +161,26 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 >
 > **Yes, as far as the Dedicator's rights go, whichever way a court describes the model.**
 >
-> - *If the model, or its output, contains a copy of the Work:* the copy is the Work. You may
->   reproduce, store and distribute it (Section 4.2), and You need not reproduce any notice
->   (Section 10.2).
-> - *If it does not:* no enforceable claim arises under any Covered Right of the Dedicator in respect
->   of the model or its output, to the fullest extent the law permits (Section 6.4).
+> - *If the model, or its output, contains a copy of the Work:* the copy is the Work, or part of
+>   it (Section 2.1). You may reproduce, store and distribute it (Section 4.2), and You need not
+>   reproduce any notice (Section 10.2).
+> - *Whether or not it does:* no enforceable claim arises under any Covered Right of the Dedicator in
+>   respect of a model or output resulting from Computational Use of the Work, to the fullest extent the
+>   law permits (Section 6.4).
 >
-> **Courts do not agree on which of the two it is.** The Munich Regional Court held in November 2025 that song
+> Patents are licensed separately (Sections 8.1 and 8.4), and moral rights are waived or not exercised, as
+> far as the law permits (Sections 12.1 and 12.2). Saying falsely that the Dedicator wrote or
+> endorsed an output is not covered (Sections 11.3 and 12.5).
+>
+> **Which of the two a court finds may depend on the model, the facts and the country.** The Munich Regional Court held in November 2025 that song
 > texts memorised in OpenAI's models were reproduced in them, and that the exception for text and data
 > mining did not cover this
 > ([*"Diese Vervielfältigung in den Modellen sei weder"*](rounds/2026-12-31-de-uk-ai-memorised-copy-gema-openai-suno-getty-snapshot.txt#L19-L19)). It
 > held the same of Suno's music models in July 2026
 > ([*"Durch die Memorisierung sei eine Verletzung"*](rounds/2026-12-31-de-uk-ai-memorised-copy-gema-openai-suno-getty-snapshot.txt#L24-L24)).
-> Neither judgment was final when announced. In December 2026 the Court of Appeal in London rejected Getty's claim
-> against Stability AI, but on other facts: Getty accepted that the model
+> Neither judgment was final when announced. The OpenAI judgment is reported to have been appealed; we could
+> not confirm the outcome. In December 2026 the Court of Appeal in London rejected Getty's claim
+> for secondary copyright infringement against Stability AI, but on other facts: Getty accepted that the model
 > [*"does not contain any copy"*](rounds/2026-12-31-de-uk-ai-memorised-copy-gema-openai-suno-getty-snapshot.txt#L28-L28)
 > of its works, and the judgment itself says that
 > [*"different claims on different facts might lead to different outcomes."*](rounds/2026-12-31-de-uk-ai-memorised-copy-gema-openai-suno-getty-snapshot.txt#L31-L31)
@@ -183,8 +189,11 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > "included in all copies or substantial portions of the Software". If a model contains such a portion,
 > someone can argue that the notice has to travel with the weights and with the output. We know of no
 > judgment that decides this. In *Doe v. GitHub* the claims for breach of contract were not before the appeal court and
-> [*"remain pending."*](rounds/2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt#L22-L22) ACD-1.4 has no
-> such condition, so the question does not arise.
+> [*"remain pending."*](rounds/2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt#L22-L22) On a separate US
+> claim, for removing copyright information, that court read the statute against the plaintiffs: a person who
+> creates a new work without the information
+> [*"cannot be said to have"*](rounds/2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt#L26-L26)
+> removed it. ACD-1.4 has no notice condition, so the question does not arise under it.
 >
 > **This is not a reason for a new licence.** On copyright, MIT-0 and 0BSD ask for no notice either, and
 > give the same result here. What we claim as different is the patent licence together with the absence of
@@ -192,20 +201,21 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 >
 > **What stays open, and part of it counts against us.**
 >
-> - *Nobody can tell from the output.* Because no notice is required, a repeated passage arrives without a name. A
->   user cannot see whether it came from an ACD work, or from a GPL work whose conditions do apply.
+> - *The output may not show its source.* ACD requires no notice, so it gives no help here. A user may be
+>   unable to tell whether a passage came from an ACD work or from, say, a GPL work whose conditions may
+>   apply.
 > - *Only the Dedicator's rights.* If the passage was somebody else's before it was in the Work, ACD does not
 >   reach it (Section 2.7).
 > - *Terms set by others.* The company that runs the model may still set terms for its service (Section 4.5).
 >   Only a Dedicator is held back: a copy of the Work inside the Dedicator's own model "remains the Work", and
 >   the Dedicator's terms may not restrict what is done with that copy (Section 5.2, last paragraph).
 >
-> We read the two Munich rulings through the court's press releases and the London one in extracts. No
+> We read the two Munich rulings through the court's press releases, and the London and US ones in extracts. No
 > lawyer has checked this answer.
 
-**なぜここに足すか**: A8 は「学習して作ったモデルや出力は自由か」に §6.4 だけで答えていた。§6.4 は計算利用から*生じた物*の条で、裁判所が「モデルの中に作品の写しが在る」と言ったとき、その写しに効くのは §4.2 と §10.2 である。2 つの道のどちらでも答えが同じになることを、どの冊も書いていなかった。
+**なぜここに足すか**: A8 は「学習して作ったモデルや出力は自由か」に §6.4 だけで答えていた。§6.4 は計算利用から*生じた物*の条で、裁判所が「モデルの中に作品の写しが在る」と言ったとき、その写しに直接効くのは §4.2 と §10.2 で、§6.4 も重ねて働く（§2.4）。どちらと言われても答えが同じになることを、どの冊も書いていなかった。
 
-**逆側**: (1) 通知を求めないので、丸ごと出た一節の出所は受け手に分からない、と自分から書く。来歴の面では、通知を残させる MIT や GPL の方が筋が良いという審査者を強くする。(2) MIT の通知がモデルに及ぶという読みは議論であって、決めた判決は知らない。(3) 著作権の面では MIT-0・0BSD と同じ結果なので、新しいライセンスの理由は増えない。(4) OpenAI の判決は控訴されたと報じられている。控訴審の結果らしい題の頁を検索で 1 つ見たが、開けず、確かめていない。
+**逆側**: (1) 通知を求めないので、丸ごと出た一節の出所を知る助けにならない、と自分から書く。来歴の面では、通知を残させる MIT や GPL の方が筋が良いという審査者を強くする。(2) MIT の通知がモデルに及ぶという読みは議論であって、決めた判決は知らない。(3) 著作権の面では MIT-0・0BSD と同じ結果なので、新しいライセンスの理由は増えない。(4) OpenAI の判決は控訴されたと報じられている。控訴審の結果らしい題の頁を検索で 1 つ見たが、開けず、確かめていない。
 
 **Application (ACD-1.4).** A person edits one machine-generated chapter and writes another from scratch. Must a recipient sort every sentence by origin before using the book? The definition applies by part and can include human-reviewed generation. Section 9.3 removes any duty under ACD to classify the parts as a prerequisite to permission. Human involvement is a fact distinct from whether rights subsist. [§1.8](ACD-1.4.txt#L117-L119) [§9.3](ACD-1.4.txt#L458-L461)
 
