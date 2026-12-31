@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-rules.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md (アーカイブ全体の測定) / LICENSES/ACD-1.0.review-precedents.md (個別スレッドの読み) / LICENSES/ACD-1.0.board-decisions.md (理事会の決定) / LICENSES/rounds/ (原典の保存)
 ---
 
@@ -176,6 +176,54 @@ corpus は**メーリングリストのアーカイブ全体を測った記録**
 **短い文は明晰であることを意味しない。** 文長は代理指標であって明晰さそのものではなく、
 **非母語話者の起草に固有の誤り（冠詞・前置詞・時制の一致）はこの測定に一切現れない。**
 **弁護士のレビューが無いという事実（B1）は、この測定では 1 ミリも動かない。**
+
+#### 1.70c Is ACD-1.4 harder to read than the licences OSI has approved? (added 2026-12-30, issue 22891)
+
+**On the two scores that were used in an OSI review, the version to be submitted lands beside GPL-3.0. It is a little harder than most of the
+approved texts we could measure, and harder than the ACD-1.0 we posted for discussion.**
+
+**Where the question comes from.** In the review of the Cryptographic Autonomy License, Luis Villa answered a complaint about complexity by scoring the text:
+[*"CAL and (A)GPLv3 are fairly similar in reading complexity when scored using objective reading tests, and all three are more complex than the median open source license."*](rounds/2019-04-license-review-cal-approval-observed-14of61.txt#L132-L134)
+The two scores were Flesch-Kincaid (roughly, years of schooling; lower is easier) and Flesch (higher is easier). CAL was approved in 2020.
+
+**The same two scores for ACD**, from `measure_clause_clarity.py --grade` on 2026-12-30. The method is in its docstring. One tool and one way of splitting sentences were used for every row.
+
+| Text | Words | Words per sentence | Flesch-Kincaid | Flesch |
+|---|---|---|---|---|
+| BlueOak-1.0.0 | 237 | 19.8 | 10.3 | 56.1 |
+| *ACD-1.5* | 3,343 | 23.1 | 12.7 | 45.1 |
+| CERN-OHL-P-2.0 | 1,269 | 24.9 | 13.6 | 42.1 |
+| *ACD-1.0 (posted for discussion)* | 4,365 | 25.2 | 13.9 | 40.3 |
+| *ACD-1.6 (applied to this repository)* | 5,217 | 25.8 | 13.9 | 41.3 |
+| MPL-2.0 | 2,264 | 24.6 | 14.0 | 38.7 |
+| GPL-2.0 | 2,938 | 28.5 | 14.1 | 44.8 |
+| LGPL-2.1 | 4,332 | 27.9 | 14.4 | 41.9 |
+| LGPL-3.0 | 1,209 | 28.1 | 14.6 | 40.5 |
+| GPL-3.0 | 5,596 | 28.4 | 14.8 | 39.7 |
+| **ACD-1.4 (to be submitted)** | 5,308 | 28.7 | **15.0** | **38.5** |
+| UPL-1.0 | 297 | 29.7 | 15.0 | 40.2 |
+| MPL-1.1 | 3,569 | 27.2 | 15.4 | 33.2 |
+| BSD-3-Clause | 223 | 27.9 | 16.7 | 25.3 |
+| Apache-2.0 | 1,575 | 30.9 | 17.0 | 27.9 |
+| BSD-2-Clause-Patent | 376 | 34.2 | 19.4 | 16.7 |
+
+Of the twelve approved texts, seven score easier than ACD-1.4 on Flesch-Kincaid, one the same and four harder. On Flesch, eight are easier and four harder.
+CC0-1.0, which is not OSI-approved, scores 20.4 and 18.5, the hardest of all.
+
+**What this does not show.**
+
+- **Twelve texts are not the approved list.** They are the ones we hold in full: four in `rounds/`, and eight in the `base-files` package of Ubuntu (13ubuntu10.5). From here we could not fetch the rest.
+  Villa put GPL-3.0 above the median, so ACD-1.4 is probably above it too. That is an inference and we have not measured the median.
+- **The numbers cannot be set beside anybody else's.** Syllables are estimated from vowels and not looked up. Villa used a program called `style`, and a
+  [2013 table made with it](https://gondwanaland.com/mlog/2013/09/22/license-readability/) gives GPL-3.0 13.7 where we get 14.8, and BSD-3-Clause 12.5 where we get 16.7. Texts made of long lists move most. Compare rows of our table only with each other.
+- **The scores count the length of sentences and words, and nothing else.** They do not see an undefined term, two clauses that disagree, or a cross-reference. On cross-references ACD-1.4 is the heaviest text we have compared ([`against.md`](ACD-1.0.against.md) #151), and none of that is in this table.
+- **They are not the standard.** OSI asks that a licence be grammatically and syntactically clear to a speaker of its language. A score is evidence about effort, not a finding that a text is clear.
+
+**What stays against us.** The changes from ACD-1.0 to ACD-1.4 made the text harder to read, by 1.1 on Flesch-Kincaid. The later versions
+went back (12.7 and 13.9), and neither is the one to be submitted. A reviewer may ask why the easier text is not the one submitted. The answer is not about reading: ACD-1.5 and ACD-1.6 did not pass their own gates, and
+[ACD-1.8 is the version planned for submission](REVIEWERS.md) in place of ACD-1.4. The comparison with GPL-3.0 is also not flattering by itself: GPL-3.0 asks a great deal of its reader, and a text that asks nothing of a user has less excuse for being as hard.
+
+**測り方の限り（日本語）**: GPL・LGPL・Apache・MPL は、前文と適用の手引きも含む file の全部、ACD は条文だけ（1 条から *END OF TERMS* まで）を測った。文を `;` と `:` でも切る別の切り方では、ACD-1.4 と GPL-3.0 はどちらも 14.7 で、隣という結論は動かない。2013 年の表の値は頁をモデルを通して読んだもので、写しは置いていない。
 
 ## 1.76 要件リストを原典で 1 項目ずつ当てたら、1 件だけ答えていなかった
 

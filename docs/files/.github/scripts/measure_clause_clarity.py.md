@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/measure_clause_clarity.py
 audience: ai, human (新卒), 監査人, 学術研究者, 第三者全般
-last-updated: 2026-11-30
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.0.review-corpus.md §1.70a / §1.70b (測定の記録と二度の訂正) / LICENSES/ACD-OSI-BOTTLENECKS.md (register の冒頭で使う) / .github/scripts/verify_dossier_quotations.py (同じ「CI に載せない道具」の先例)
 ---
 
@@ -55,7 +55,12 @@ ACD 側は `1. DEFINITIONS` から `END OF TERMS` までの**条項部分だけ*
 ```
 python3 .github/scripts/measure_clause_clarity.py           # 手元のキャッシュで
 python3 .github/scripts/measure_clause_clarity.py --fetch   # 比較対象を SPDX から取得
+python3 .github/scripts/measure_clause_clarity.py --grade FILE…  # 可読性の点数（外部取得なし）
 ```
+
+`--grade`（2026-12-30・issue 22891）は、CAL の審査で使われた 2 つの点数（Flesch-Kincaid と Flesch）を、凍結した ACD の全版と
+渡した本文に出す。文は `. ! ?` だけで切り、音節は母音の並びから推定する。推定の仕方で値が動くので、**同じ道具で測った行どうしだけを
+比べる**。ほかの道具が公表した値とは並べない。結果と限りは `LICENSES/ACD-1.0.review-rules.md` §1.70c。
 
 ## Constraints
 
