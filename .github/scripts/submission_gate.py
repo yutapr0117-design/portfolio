@@ -32,19 +32,6 @@ POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
 
 
-def archive_month(day: datetime.date) -> str:
-    """Archive directory names are English even when LC_TIME is not.
-
-    >>> archive_month(datetime.date(2026, 12, 31))
-    '2026-December'
-    >>> archive_month(datetime.date(2027, 1, 1))
-    '2027-January'
-    """
-    names = ("January", "February", "March", "April", "May", "June",
-             "July", "August", "September", "October", "November", "December")
-    return f"{day.year:04d}-{names[day.month - 1]}"
-
-
 def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
@@ -73,6 +60,19 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
         elif u.group(1) != archive_month(posted_day):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
     return bad
+
+
+def archive_month(day: datetime.date) -> str:
+    """Archive directory names are English even when LC_TIME is not.
+
+    >>> archive_month(datetime.date(2026, 12, 31))
+    '2026-December'
+    >>> archive_month(datetime.date(2027, 1, 1))
+    '2027-January'
+    """
+    names = ("January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December")
+    return f"{day.year:04d}-{names[day.month - 1]}"
 
 
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
