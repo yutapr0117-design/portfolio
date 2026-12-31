@@ -295,9 +295,9 @@
       "observedValue": true,
       "descriptorClause": "6.1",
       "relatedClause": "11.4",
-      "scenario": "A team indexes a dataset containing another person's voice samples for speaker identification.",
-      "supportedReading": "Automated indexing fits the computational-use permission within the scope of the Dedicator's rights.",
-      "unsupportedInference": "The computational-use flag supplies all permissions concerning the speakers' personal data."
+      "scenario": "A service indexes voice samples and then distributes a derived embedding index to customers without sending the recordings.",
+      "supportedReading": "Section 1.7 includes distribution of embeddings resulting from the processing. Section 6.1 applies within its stated rights and patent scope. Reassess personal-data issues under section 11.4 even when customers receive no audio.",
+      "unsupportedInference": "Computational Use ends when indexing finishes, or removing the recordings automatically supplies every permission needed for the embeddings."
     },
     {
       "version": "ACD-1.4",
