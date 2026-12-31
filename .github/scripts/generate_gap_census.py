@@ -550,6 +550,19 @@ def _mishit_guard():
 
 _mishit_guard()
 
+# output には実質的な例もあるので誤命中に入れない。§(c) の引用候補を全数表と揃える。
+OUTPUT_IDS = {
+    "AGPL-3.0-only", "AGPL-3.0-or-later", "Artistic-1.0",
+    "Artistic-1.0-cl8", "Artistic-1.0-Perl", "CAL-1.0",
+    "CAL-1.0-Combined-Work-Exception", "GPL-2.0-only", "GPL-2.0-or-later",
+    "GPL-3.0-only", "GPL-3.0-or-later", "LGPL-2.0-only",
+    "LGPL-2.0-or-later", "LGPL-2.1-only", "LGPL-2.1-or-later",
+    "LGPL-3.0-only", "LGPL-3.0-or-later", "OGTSL",
+}
+if set(output) != OUTPUT_IDS:
+    raise SystemExit(f"出力の判定を再確認: 追加={sorted(set(output) - OUTPUT_IDS)} "
+                     f"消失={sorted(OUTPUT_IDS - set(output))}")
+
 def q(i, pat, before=0, after=260):
     t = text(i); m = re.search(pat, t)
     assert m, (i, pat)
