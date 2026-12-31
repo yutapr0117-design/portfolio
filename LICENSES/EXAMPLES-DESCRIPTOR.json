@@ -398,9 +398,9 @@
       "field": "reservationsAndLimits.termination",
       "observedValue": false,
       "descriptorClause": "10.4",
-      "scenario": "A supplier terminates a separately purchased support contract.",
-      "supportedReading": "Check which instrument and permission the termination concerns. ACD contains no termination mechanism for permissions in respect of the Work.",
-      "unsupportedInference": "The flag guarantees indefinite paid support after an independent service contract ends."
+      "scenario": "Paid support lapses in April and resumes in June. The customer continues running a previously obtained copy during May.",
+      "supportedReading": "Section 10.4 supplies neither a termination event in April nor a revival event in June for the Work permissions. Check access to support or later releases under the separate service arrangement.",
+      "unsupportedInference": "The May use requires retroactive reinstatement under ACD, or continuous Work permissions guarantee continuous support."
     },
     {
       "version": "ACD-1.4",
