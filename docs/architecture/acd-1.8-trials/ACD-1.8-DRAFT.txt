@@ -208,17 +208,16 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             determine them;
 
        (b)  any Patent Claim that an act Section 2.3 describes would infringe as
-            paragraph (a) or (b) of Section 2.3 states, whether or not the
-            Dedicator controls it, and any claim of a patent that the Dedicator
-            is entitled to enforce and that such an act would infringe as
-            Section 2.3 states, in respect of any such act, or against anyone
-            who obtains, directly or indirectly, anything made by an act that
-            Section 2.3 describes, in respect of that thing. Paragraph (b) does
-            not prevent the Dedicator from assisting the owner of a claim of a
-            patent that the Dedicator is entitled to enforce but does not own,
-            to assert or exercise it, as required by a contract the Dedicator
-            made before applying this Dedication, as that contract stood when
-            the Dedicator applied this Dedication;
+            Section 2.3(a) or (b) states, controlled or not, and any patent
+            claim the Dedicator is entitled to enforce that such an act would so
+            infringe. Both categories are equally covered for such acts and, as
+            to anything made by an act described in Section 2.3, for anyone
+            obtaining it directly or indirectly. Paragraph (b) does not prevent
+            the Dedicator from assisting the owner of a claim of a patent that
+            the Dedicator is entitled to enforce but does not own, to assert or
+            exercise it, as required by a contract the Dedicator made before
+            applying this Dedication, as that contract stood when the Dedicator
+            applied this Dedication;
 
        (c)  any Moral Rights in the Work; or
 
