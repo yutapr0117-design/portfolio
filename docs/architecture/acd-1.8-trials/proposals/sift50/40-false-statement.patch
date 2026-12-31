@@ -1,0 +1,23 @@
+Subject: [PATCH proposal] §5.4(b) 請求と契約上の禁止が参照する虚偽表示を一つにそろえる
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-40 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -2 words (5247 total)
+
+判断理由　§5.4(b) の請求側だけに statement があり、義務と §6.3 の冒頭では representation になる。作者との関係を偽る行為と、製品仕様の誤記を同じ例外で扱う理由はない。
+
+対照例　性能値の転記ミスと、献呈者がその性能を承認したとの虚偽表示を比べる。§5.4(b) で扱うのは §6.3 の後者であり、請求と義務のどちらでも同じ範囲にする。
+
+受け手への影響・留保　仕様の誤記に関する独立の請求を放棄させる案ではない。§2.5(d) の適用や他の根拠は別に残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -337,4 +337,4 @@
+ 
+-       (b)  a claim for a false statement or representation described in Section
+-            6.3, or an obligation not to make such a false representation;
++       (b)  a claim for making a false representation described in Section
++            6.3 or an obligation not to make such a representation;
+ 
