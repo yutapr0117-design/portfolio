@@ -1,0 +1,27 @@
+Subject: [PATCH proposal] §8.2 作為の履行だけでなく違反行為を止める命令も残す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-46 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +7 words (5256 total)
+
+判断理由　perform は文書に署名するなど積極的な行為には読みやすいが、行使しないという約束の履行は行為を止めることで達する。損害の立証より先に請求の停止を求める場面がある。
+
+対照例　名簿への署名を命じる場合と、約束に反する権利主張を中止させる場合で、§8.2 が命令を制限しない点は共通する。金銭請求は別途 (a)〜(c) で判定する。
+
+受け手への影響・留保　裁判所に特定の命令を出す権限を与える案ではない。仮処分の要件や救済の可否は引き続き法域に依存する。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -479,8 +479,8 @@
+             do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
+             breach of a covenant in Section 3.1, 5.1, or 7.5.
+ 
+-       Section 8.2 does not limit an order to perform a covenant or undertaking
+-       in this Dedication.
++       Section 8.2 does not limit an order to perform a covenant or
++       undertaking here, including an order to stop conduct that breaches it.
+ 
+ 9. CONSTRUCTION
+ 
