@@ -125,6 +125,56 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 | **15.6** | 曖昧さを**起草者に不利に解する規則（contra proferentem）も、授与を被授与者に不利に狭く解する規則も適用しない**（1.0 の §15.3 を 1.2 で一字一句そのまま戻した。E25） | §15.1 は読む*方向*を決める規則で、これらの canon を止めない。止める語を持つのは、適用しないと定めるこの条である（裁判所がそれに従うかは、記録も述べていない）。1.1 は §15.1 と重複するとして削った。しかし E20 で §15.1 が著作物に限られたため、§16 の上で両方の canon を止める語はこの条だけだった。この条が無いと、§16.4 の制限を狭く読む力と、§16.4 の許諾（逐語複製・翻訳・再符号化）を狭く読む力が同時に働き、どちらが優先するかを決める語が無い。交渉も対価も義務も無いので規則の前提が欠けている、という立場である。**逆側**: +28 語で B3 の費用になる。起草者が保護規則から自分を守ろうとしていると読まれうる —— §13・§14（Dedicator を守る条）については、その読みは当たっている。疑いを損失を受けた人の側に解く準則も、この条が外すからである（2026-12-25 訂正。旧文は「保護のための規則を無効にしようとするものではない」と言い切っていた・`ACD-1.0.review-responses-boilerplate.md` Q23） |
 
 
+### Does it cover the right in a chip layout (mask rights)? (English, added 2026-12-30, issue 23146)
+
+*Reference material; the owner answers in their own words. No lawyer has checked it.*
+
+**問いの出所**: ACD に向けて問われた記録は無い。Bruce Perens 氏は、[意匠と実用新案の問い](ACD-1.0.review-responses-clauses-2.md)（§1.5 / §8.1）が引くのと同じ 2019-03-16 の通で、別の提出の許諾に欠けている権利を 3 つ名指した。人格権・mask rights・放送の権利である。1.4 は 1 つ目を §12 で、3 つ目を §1.5 で名指すが、2 つ目はどこにも名が無い。
+
+> **Yes, for a right the Dedicator holds in a chip layout that is part of the Work. ACD-1.4 does not name
+> this right, so the answer rests on general words. Nothing here matters for ordinary software.**
+>
+> The right protects the layout of a semiconductor chip against copying. It is called a mask work in the United
+> States, a topography in the European Union and a circuit layout right in Japan. Bruce Perens listed *"mask rights"* in 2019 among the
+> rights that another draft failed to grant, and asked for [*"a general grant of other necessary rights excluding trademark"*](rounds/2019-04-license-review-cal-approval-observed-1of61.txt#L225-L229).
+> GPL-3.0, which OSI has approved, deals with it in its first definitions. There the word "copyright" also covers similar laws for
+> [*"other kinds of works, such as semiconductor masks"*](rounds/2007-06-license-discuss-gplv3-dibona-submission-patent-downstream-recipients-observed.txt#L108-L109).
+>
+> **Why the general words reach it.** Section 1.5 takes *"every right that the Dedicator holds or may come to hold in the Work"*,
+> *"however arising"*, and its list is only of examples (Section 15.5). The exclusions are patents, trademarks and names, moral rights, and
+> data protection, privacy and personality. A layout right is none of them: United States law, for one,
+> [lists it apart from patents](rounds/2026-11-19-us-11-usc-101-35a-intellectual-property-snapshot.txt#L18).
+> So the three-way doubt about registered designs ([errata E115](ACD-1.0.errata-2.md)) does not arise in the same form.
+>
+> | What the Work contains | Is a layout right given? |
+> | :-- | :-- |
+> | A layout file, or the masks themselves | **Yes**, so far as the Dedicator holds the right: surrendered (Section 3), licensed (Section 4) and covered by the promise in Section 5.1 |
+> | A layout that the Dedicator registers after placing the notice | **Yes.** Section 1.5 includes a right the Dedicator *"may come to hold"*. This matters because in Japan the right [begins with registration](https://www.shugiin.go.jp/internet/itdb_housei.nsf/html/houritsu/10219850531043.htm) (Article 10), and in the United States an owner has [two years from the first commercial exploitation](https://www.govinfo.gov/link/uscode/17/908) to apply |
+> | Only source code in a hardware language, from which You or a chip maker draw the layout | **There is none in the Work to give.** Whoever draws that layout may hold a right of their own in it (Section 2.7) |
+> | The same source code, and the Dedicator also sells a chip with a layout of its own | **Not that layout**, unless it is in the Work too. Copying the Dedicator's chip is not using the Work |
+>
+> **What stays against us.**
+>
+> - **The right is not named.** GPL-3.0 names it and ACD-1.4 leaves the reader to find it in Section 1.5.
+> - **In the United States a licence of this right is made by a signed document.** The statute speaks of [a written
+>   instrument signed by the owner or the owner's agent](https://www.govinfo.gov/link/uscode/17/903) (17 U.S.C. §903(b)). An ACD notice carries no signature.
+>   If the licence failed for that reason, the surrender (Section 3) and the promises (Sections 5.1 and 2.5) would be left; Section 2.5 is a promise not to argue
+>   that the Dedication fails for want of formality. We have found no ruling on this. Someone who dedicates a layout can sign the notice
+>   ([`ADOPTING.md`](ADOPTING.md)).
+> - **A buyer of the right in Japan may not be bound.** Article 21(2) of the 1985 Act, as enacted, gives a non-exclusive licence effect against a later owner once the licence
+>   is registered. Someone who relies on an ACD notice has no such registration. Section 2.8 binds a buyer only *"to the fullest extent the law permits"*.
+> - **It raises the question whether this is a software licence** ([`submission-osd.md`](ACD-1.0.submission-osd.md) §3d). The answer above should be given when asked, not volunteered as a
+>   reason to approve.
+>
+> We read the statutes on 2026-12-30 through a tool that returns extracts, for the United States from copies it had stored in October and November 2026. For the European Union we rely only on the
+> [1987 directive](https://www.wipo.int/wipolex/en/text/126794), not on any national law, and for Japan on the text as first enacted.
+
+**なぜこう答えるか**: Perens 氏の 3 つのうち 2 つには名の在る条が答える。残る 1 つだけ黙っていると、同じ文を引いた意匠の答えが、都合のよい所だけに答えたように見える。
+
+**逆側**: (1) 「Work の中の権利」と言えるのは、配置そのものが Work に入っているときだけである。意匠の答えの表の 3 行目と同じ型の疑い（権利は製品の側に在る）は、配置を入れていない Work には残る。(2) 名を足せば済むとは言えない。列に 1 つ足すと、名の無いほかの権利が外れる読みを強めうる（[1.6 の試作の 4 冊目](ACD-1.6-FOURTH-CLARITY-TRIAL.md#L322)が回路配置を例に記録し、「似た権利」の語が残るので弱いとも書いている）。足すかは次の版の判断である。
+
+**限り**: 承認済みのライセンスの何本がこの権利を名指すかは数えていない（GPL-3.0 の 1 本だけを示した）。日本の法は 1985 年の制定の時の条文で、その後の改正を当てていない。EU の加盟国の法と、米国の判決は読んでいない。
+
 ### A Work contains a logo image. Must a distributor remove it? (English, added 2026-12-30)
 
 *Reference material for issue #22329; this explains the fixed ACD-1.4 text and does not change it.*
