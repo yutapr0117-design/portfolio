@@ -105,6 +105,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
   for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  Consider an extension moved from qualifying internal research to routine payroll processing in the same firm. Under [RPL 1.5 §§1.2 and 6.1](https://opensource.org/license/rpl-1-5), ordinary internal business use can be deployment, with source availability duties for deployed Extensions even if no customer receives a copy. ACD-1.4 §§4.3 and 10.2 attach no source duty to that move. A disclosure trigger and a prohibition on payroll use are separate questions.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
