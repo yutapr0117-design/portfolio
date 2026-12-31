@@ -34,6 +34,7 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >   behalf a system acts. Whether a particular trained model or output is a covered work,
 >   and which act triggers an obligation, must be assessed separately. A model's inability
 >   to perform a legal act does not establish that its operator cannot supply source.
+> - **Who must seek assent?** Consider an unattended mirror that communicates copies without a dialogue. [OSL 3.0 §9](https://opensource.org/license/osl-3-0) asks the distributor to make a reasonable effort in the circumstances to secure express assent. That duty and success in obtaining assent are distinct questions. ACD-1.4 §2.3 addresses receipt without acceptance. Sections 4.6 and 10.2 also leave an ordinary mirror with no duty to solicit an answer. Check §2.6 separately if the mirror also acts as a Dedicator.
 > - **LGPL** and **MPL-2.0** are weaker but still conditional: MPL is file-level copyleft with
 >   a patent grant and **patent retaliation**: under its section 5.2, a party that brings a
 >   patent infringement claim alleging that a Contributor Version infringes — other than a
