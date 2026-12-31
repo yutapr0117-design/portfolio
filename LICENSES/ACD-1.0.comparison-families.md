@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
@@ -56,6 +56,41 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 **2026-11-30 訂正**: 旧答えは、機械は条件を受諾できずモデルはソースを配れないことを理由にしていた。ACD の §1.6 は運用者と委託者にも許諾を与え、GPL-3.0 も個人・組織を licensee としている。学習を行うことだけで全ての copyleft 条件が発動する、または運用者が遵守できない、とは本文から言えない。対象物・行為・主体を分けたうえで、ACD が受領者に条件を課さないという差を述べる。
 
 **なぜこう答えるか**: copyleft 支持者に対して「条件は悪」と言うと議論が価値観の衝突になる。**「あなたの選択が誤りだとは言っていない。この作品には合わないだけだ」**と述べ、**失うもの（還元されない）を自分から認める**のが唯一噛み合う形である。EUPL の多言語設計を褒めているのは追従ではなく、§16.4 が実際にその方向を採っているからである。
+
+### 2.1 The strict case: can ACD-1.4 code go into the Linux kernel, or load as a module? (added 2026-12-31, issue #24343)
+
+*Reference material; the owner answers in their own words. No lawyer has checked it, and no kernel developer has been asked.*
+
+**Yes in our reading, if the file is also offered under GPL-2.0. A file that names only ACD-1.4 fits neither the kernel's published rules nor its module loader today, even though ACD asks for nothing that the GPL forbids.**
+
+That ACD-1.4 can go into a GPL program is argued in [`review-responses.md`](ACD-1.0.review-responses.md) §7. The kernel is a harder test, because it has written rules, and a program that compares words applies one of them.
+
+| Where the code goes | What the kernel asks | ACD-1.4 alone |
+|---|---|---|
+| Into the kernel's own source | A file's licence must be [*"compatible with the GPL-2.0"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L16), and every identifier [*"must have a corresponding file in the LICENSES subdirectories"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L18) | No. In our reading the licence is compatible, but we know of no file for it there, and ACD-1.4 is not on the SPDX list |
+| Into a module kept outside the kernel | The module declares a string, `MODULE_LICENSE()`. The loader accepts [six strings](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L30-L35), which name the GPL, or the GPL with BSD, MIT or MPL | No. A module marked "Proprietary" makes the kernel record itself as tainted, and the loader [*"refuses to link such modules"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L26) to functions reserved for GPL modules. We expect a string outside the six to be treated the same way; we read the function that compares the strings, not the code that calls it |
+
+**What to write instead.** Offer the same file under GPL-2.0 as well, and say both:
+
+```c
+// SPDX-License-Identifier: GPL-2.0-only
+/* This file is also released under ACD-1.4 (LicenseRef-ACD-1.4). */
+MODULE_LICENSE("GPL");
+```
+
+- **For the Dedicator** this is a second offer. It takes nothing back from what ACD-1.4 gave (§2.2), and the second line is a sufficient notice (§16.2). A GPL line alone could read as if the GPL were the only licence; [`review-responses.md`](ACD-1.0.review-responses.md) §7 says why that matters for a Dedicator.
+- **For somebody else** who ports ACD code, §4.5 allows distribution *"under any terms You choose"*, the GPL included, so the first and third lines need no permission from the Dedicator. Keeping the second line is a courtesy (§10.2).
+- **Do not write "Dual MIT/GPL"** unless the file really is under MIT too. And do not write "Proprietary": the kernel's rules explain it as [*"The license is not compatible to GPLv2"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L24), which is not our reading of ACD.
+
+**Would OSI approval change this? No.** The six strings name licence families, not approved licences. In 2012 a developer proposed adding one string, "GPL-Compatible", for all the others. Linus Torvalds objected that it [*"tells you nothing at all"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L39), and the function we read does not contain it. Apache-2.0, which OSI approved long ago, has no string of its own either, and the kernel's rules list it among the licences for [*"dual license code"*](rounds/2026-12-31-linux-kernel-license-rules-module-license-strings-snapshot.txt#L19) only.
+
+**What counts against ACD here.**
+
+- "Put one line on your work" is not enough for a kernel developer. MIT and BSD authors have a string ready. An ACD author has to add the GPL.
+- Once the file is in the kernel, other people's changes come in under GPL-2.0. The kernel's version is then no longer ACD as a whole, and only the Dedicator's own part stays free of conditions (§4.6).
+- Someone may delete the second line, and §10.2 lets them. Later readers will then see the GPL alone and may not know that they have more.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。GPL と両立すると答える以上、いちばん決まりの細かい GPL のプロジェクトで試した。カーネルの頁と関数は道具が返した片で読み、関数の版と、6 つの文字列の外を渡したときの呼び出し側のコードは確かめていない。2012 年のスレッドは最後まで読んでいない。適用中の ACD-1.6 でも同じ答えになると読むが、条番号は違う（条件を課さないのは §4.1）。
 
 ---
 
