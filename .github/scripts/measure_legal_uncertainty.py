@@ -411,6 +411,9 @@ def reading_rows(text: str) -> tuple[Counter, list[str]]:
             bad.append(f"{line[2:line.find(' |') if ' |' in line else 40][:40]}: 行の形に合わない（「- §x.y | 別の読み: … | 一意 / 試作 Tnn / 法の側 | 根拠: …」—— 分類の太字・見出しの括弧は外す）。数えていないので、合格の線を偽に満たしうる")
     for m in ROW19.finditer(body19):
         kind, rest, why = m.group(3), m.group(4), m.group(5)
+        if not m.group(2).strip():
+            bad.append(f"§{m.group(1)}: 別の読みが空欄")
+            continue
         c["行"] += 1
         c[kind] += 1
         # 一意の根拠は辿れること: 閉じている条 (§N.M / Section N.M)、本文の引用 (*"…"*)、文の構造 (主語・同じ文・先行詞)、
@@ -430,7 +433,14 @@ def reading_rows(text: str) -> tuple[Counter, list[str]]:
 
 
 def submission_reading(version: str, lic: Path) -> tuple[Counter, list[str]]:
-    """提出対象の版の台帳を検証する。新しい草案の台帳で代用しない。"""
+    r"""提出対象の版の台帳を検証する。新しい草案の台帳で代用しない。
+
+    >>> row = "- §1.1 | 別の読み: {} | 一意 | 根拠: §1.2\n"
+    >>> sample = "## 19. X\n" + row.format("別の定義") + row.format("　 ")
+    >>> counts, errors = reading_rows(sample)
+    >>> counts["一意"], errors
+    (1, ['§1.1: 別の読みが空欄'])
+    """
     path = lic / f"{version}-UNIQUE-READING.md"
     try:
         text = path.read_text(encoding="utf-8")
