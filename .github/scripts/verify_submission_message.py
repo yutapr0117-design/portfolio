@@ -107,10 +107,17 @@ def check_headers(part) -> None:
     if len(set(names)) > 1:
         raise Stop("Content-Disposition と Content-Type の添付名が一致しません")
     # RFC 2231 の未知 charset / 不正な % は parser が defect にしない場合がある。
+    # 同じヘッダー内の重複パラメータも parser が黙って一つに畳むため、
+    # get_filename() の結果だけを信じると曖昧な添付名を成功扱いしてしまう。
     for key, raw in part.raw_items():
         if key.lower() not in ("content-type", "content-disposition"):
             continue
+        slots = []
         for name, value in PARAM.findall(raw):
+            parameter = re.fullmatch(r"(filename|name)(?:\*(\d+))?(\*)?", name, re.I)
+            if parameter:
+                family, index, _encoded = parameter.groups()
+                slots.append((family.lower(), int(index) if index is not None else None))
             if not name.endswith("*"):
                 continue
             value = value.strip('"')
@@ -125,6 +132,11 @@ def check_headers(part) -> None:
                         codecs.lookup(fields[0])
                     except LookupError:
                         raise Stop("MIME の filename の文字コードが未知です") from None
+        if len(slots) != len(set(slots)) or (
+                any(index is None for _family, index in slots)
+                and any(index is not None for _family, index in slots)
+        ):
+            raise Stop("MIME の添付名パラメータが同一ヘッダー内で重複または混在しています")
 
 
 def decoded_payload(part) -> bytes:
@@ -324,6 +336,9 @@ def self_test() -> int:
         ("duplicate content type", mixed([part(extra="Content-Type: text/html\r\n")]), False),
         ("duplicate CTE", mixed([part(extra="Content-Transfer-Encoding: 7bit\r\n")]), False),
         ("duplicate filename", mixed([part(disposition='attachment; filename="ACD-9.9.txt"; filename="other.txt"')]), False),
+        ("duplicate MIME name", mixed([prose, part(kind='text/plain; name="ACD-9.9.txt"; name="other.txt"')]), False),
+        ("duplicate RFC2231 index", mixed([prose, part(disposition="attachment; filename*0*=utf-8''ACD-; filename*0*=utf-8''BAD-; filename*1*=9.9.txt")]), False),
+        ("mixed plain and RFC2231", mixed([prose, part(disposition='attachment; filename="ACD-9.9.txt"; filename*0*=utf-8\'\'ACD-; filename*1*=9.9.txt')]), False),
         ("RFC2231 missing piece", mixed([part(disposition="attachment; filename*0*=utf-8''ACD-; filename*2*=9.9.txt")]), False),
         ("RFC2231 invalid percent", mixed([part(disposition="attachment; filename*=utf-8''ACD%ZZ.txt")]), False),
         ("RFC2231 unknown charset", mixed([part(disposition="attachment; filename*=bogus''ACD-9.9.txt")]), False),
