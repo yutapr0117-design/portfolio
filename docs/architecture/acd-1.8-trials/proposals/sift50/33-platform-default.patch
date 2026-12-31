@@ -1,0 +1,32 @@
+Subject: [PATCH proposal] §3.1 拒否表示の生成者と拒否設定を選んだ人を分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-33 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +7 words (5256 total)
+
+判断理由　信号が誰のものでも許しを狭めないことと、献呈者が新たな留保を作らない約束を守ったかは別問題。管理画面の選択では発信者名だけを見ても判断できない。
+
+対照例　ホストが一律に付けた表示と、献呈者が対象作品を指定して有効にした同じ表示で、受領者への許しは保ち、後者で約束違反を検討する。
+
+受け手への影響・留保　自動設定を把握できない献呈者に常時監視を課さない。設定を黙認した場合や事前の一括設定の扱いはなお残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -249,10 +249,11 @@
+ 
+ 3. MACHINE LEARNING RESERVATIONS AND MACHINE-GENERATED MATERIAL
+ 
+-  3.1  The Dedicator makes no Reservation in respect of the Work, and covenants
+-       to make none that identifies the Work. No notice, metadata, protocol
+-       element, header, robots directive, or other signal associated with the
+-       Work, whoever placed it, is to be read as a Reservation of the Covered
++  3.1  The Dedicator makes no Reservation in respect of the Work and covenants
++       to make none identifying it, including by selecting a platform setting
++       that does so. No notice, metadata, protocol element, header, robots
++       directive or other signal associated with the Work, whoever placed it,
++       is to be read as a Reservation of the Covered
+        Rights or Patent Claims. The Dedicator withdraws any Reservation in
+        respect of the Work that the Dedicator has the power to withdraw
+        otherwise than solely as another person's representative, whenever made,
