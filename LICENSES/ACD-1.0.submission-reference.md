@@ -794,11 +794,11 @@ The results are **6,087 / 5,879 / 5,542**. All count whitespace-delimited tokens
 python3 - <<'PYCONDITIONS'
 import re
 terms = ' '.join(open('LICENSES/ACD-1.4.txt', encoding='utf-8').read().split('\n' + '-' * 80 + '\n', 1)[1].split())
-words = ('shall;must;required to;obliged;obligations?;provided that;on condition;only if;subject to;may not;agree to;'
-         'undertake to;covenant to;in exchange;in consideration;conditioned on;so long as;unless you;failure to;'
-         'is required;requirements?;condition(?:s|ed)?').split(';')
+words = ('shall;must;required to;obliged;obligations?;provided that;on condition;only if;subject to;may not;agree to;undertake to;covenant to;'
+         'in exchange;in consideration;conditioned on;so long as;unless you;failure to;is required;requirements?;condition(?:s|ed)?').split(';')
 hits = {w: {m.start() for m in re.finditer(rf'\b{w}\b', terms, re.I)} for w in words}
 print({w: len(h) for w, h in hits.items() if h}, 'places:', len(set().union(*hits.values())))
+for p in sorted(set().union(*hits.values())): print(p, terms[max(0, p-36):p+60])
 PYCONDITIONS
 ```
 
