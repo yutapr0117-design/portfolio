@@ -1,0 +1,30 @@
+Subject: [PATCH proposal] §2.5(d) 請求権が由来する経路を共通の依頼主から分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-30 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +9 words (5258 total)
+
+判断理由　through が請求権の由来と業務連携のどちらにも見える。共通の委託元から独立の権限を得た別会社まで不行使に服すると読めば、受領者は存在しない免責に依存しかねない。
+
+対照例　同じ発注者から独立に受任した二社と、献呈者から請求権を承継した別会社を比べる。後者のみが由来という理由で範囲に入る。支配関係は別に判定する。
+
+受け手への影響・留保　並行して権利を得た者への防御は保証されない。実際に献呈者が支配する権利まで外す意図はなく、法的拘束にはなお別の問いが残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -226,9 +226,10 @@
+             any Result, which this Dedication permits or purports to permit, as
+             wrongful, or as without legal basis, by reason of its being such a
+             use or of what the Work contains, including claims under a right of
+-            privacy, publicity, or personality. Paragraph (d) reaches only a
+-            claim that the Dedicator holds or controls, or that another person
+-            holds through the Dedicator.
++            privacy, publicity, or personality. Paragraph (d) reaches only
++            claims held or controlled by the Dedicator or derived through the
++            Dedicator. Acting for the same client alone does not give a claim
++            that origin.
+ 
+   2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
+        the Work. The Dedicator consents, at any time, even after the Dedicator's
