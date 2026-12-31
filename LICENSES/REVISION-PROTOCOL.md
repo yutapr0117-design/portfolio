@@ -412,8 +412,8 @@ ACD-1.0 向けの完成メールから、提出対象 ACD-1.4 の事実と根拠
 
 5. **人格ではなく条文について書く。** 同じスレッドで人身攻撃が問題になっていた。
 
-7. **他者のライセンスについて述べるときは、1 行で利害を開示する。** 例:
-   *"Disclosure: I am the steward of ACD-1.0, which is under discussion on license-discuss."*
+7. **他者のライセンスについて述べるときは、1 行で利害を開示する。** オーナーが当日の事実を自分の言葉で書く。管理者としての立場に加え、比較対象が承認されると ACD の必要性の主張が弱まるなど、その論点と利害のつながりを確かめる。
+   版や討議先を挙げるなら `LICENSES/FROZEN.md` と公開記録を照合する。以前の討議、現在の提出候補、審査中の案件を混ぜず、審査中と確認できないものにその表現を使わない。
    **根拠は Code of Conduct の "Disclose potential conflicts"** ——*"conflicted due to … **other
    projects they are involved in**"* / ***"When in doubt, over-disclose."*** **2026-09-13 に実測した
    ところ、他者のライセンスについて述べた 4 通すべてで開示していなかった**（`against.md` #137）。
