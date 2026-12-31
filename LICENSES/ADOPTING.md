@@ -210,6 +210,8 @@ narrow band where those assumptions fail together.
    `REUSE.toml`, and the `license` field of a dataset or model card naming the files it covers. A
    single licence expression for a whole package says which licences are mixed in, not where.
 
+   **Collections.** Suppose you compiled a catalogue of other people’s photographs. Make two entries in your rights inventory. First identify your rights, if any, in extracting and re-using the catalogue as a whole. Then pick one photograph and identify who can authorise its republication. ACD-1.4 [§7](ACD-1.4.txt#L374-L384) can reach the first layer without clearing the second ([§2.7](ACD-1.4.txt#L184-L188)). A package label alone cannot answer both questions.
+
 **You may sign the notice, and in the United States you may record it (optional).** The Dedication
 asks for no signature: an unsigned notice applies it (Section 16.2 of ACD-1.4; Section 10.2 of ACD-1.5). But a signed, dated
 writing that identifies the Work can help where the law asks for one signature:
