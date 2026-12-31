@@ -1,0 +1,27 @@
+{
+  "field": "reservationsAndLimits.fieldOfUseRestriction",
+  "review": "OSD 5 / OSD 6",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "4.3"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "trial_clauses": [
+    "4.2",
+    "5.1",
+    "5.5",
+    "5.6"
+  ],
+  "example": "An operator offers downloads to accredited schools only. A school redistributes the software to a commercial translator. The operator then tries to prohibit commercial translation with that copy.",
+  "proposed_note": "Separate selection at the service from use of the copy received elsewhere. PR 22414 expressly discusses who may obtain copies and guards use of any copy. The main trial's express rate exception alone cannot establish the same access policy.",
+  "reject_if": "Reject a rule that imports the operator's customer list as an ACD eligibility list. Also flag any claim that a use permission guarantees access to that particular server.",
+  "evidence_sha256": {
+    "cf5664b5": "f0b22aba1af69ea777fefbe141960ef61798c8e1d26e3dd11ef3411195dbe86d",
+    "PR 22414 at 5684b8d5": "f5edf6bf8164ff70f2f74c18c807dde989827d4333b89a84c70eb02907e23118"
+  }
+}
