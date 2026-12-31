@@ -168,6 +168,23 @@
 - 12-28 の後半（PR 21858）: §2 の 7 の側（第 3 節 7 項・8.2(a) は請求の根拠を作らない・DV17-0004）、§2 の 29 の第 3 点（議題 200）、§2 の 41（空欄・前もって印の付いた書式・DUO28）、§2 の 44（2.3(a) の "documented"・RULING28 F22）、§2 の 16（CHANGES 1.7-28・TERMS17-0007）。想定問答 2 問（通知の "A patent licence is granted"・SCOPE28 90001／2 つの版を名指す通知・RULING28 A13）。B10 に 2 段（DV17-0112・REPLAY28 の反証可能な例）。
 - 「The same check on Section 10」の 3 つの言い換え（AC17X-0001・0002・0003、VCTR17-0008）と、OSD の節の条番号（AC17X-0005）、26 項の 2.5(b) の言い換え（AC17X-0008）。
 
+## D 補. 寄与者に求める条件（第 2 節の 48・49 項、2026-12-29）
+
+[1.7 の開示](../../../LICENSES/ACD-1.7.known-limits.md)の 48 項は、献呈者の別の成果物に学習を禁じる条件が付きうると述べる。隣の 49 項は Result の利用を縛る条件を一律に退けている。[PR 21983 の案](https://github.com/yutapr0117-design/portfolio/blob/61250366444ae81217d44dec011f9c7b8f8c1b0f/LICENSES/ACD-1.7.known-limits.md#L188-L189) は利用に関する義務も拾ったが、5.4(d) の外なら 5.1 が禁じると結んだ。ここで [草案](ACD-1.8-DRAFT.txt) の 5.5 をもう一度当てる。5.4(d) と 5.5 はどちらも 5.1 の例外で、一方の外でも他方の中に入る。
+
+**49 項の差し替え案**　寄与者が約束することと、受け手に課せる条件を分ける。
+
+> 49. _Extra terms asked of contributors_ (Sections 5.1, 5.4(d), 5.5 and 5.6). A project may ask a submitter for a warranty of origin or an indemnity about the Contribution. The project alone may receive that benefit. If the submitter dedicates the Contribution under Section 10.4 and later assigns the rights, Section 7.2 binds the assignee to the extent the law permits. Section 5.4(d) does not exempt a term that restricts use of the Work or any Result or imposes a duty concerning that use. Section 5.5 can still exempt limits on using separate test data the Dedicator produces as a Result (item 48). That exception cannot restrict use of a copy of the Work in those data (Section 5.6).
+
+**読み直す二例**　献呈者が Work を自動処理して作り、寄与者に渡したテストデータ（§1.8 の Result）につき「このパッチの試験にだけ使うこと」と求める。
+
+- データ自体が対象なら、寄与についての条件だとしても、5.4(d) だけでは判定が終わらない。5.5(a)・(b) が別の素材に付ける条件を 5.1 の外へ置く。5.6 の初文は自動処理も含める。
+- データに含まれる Work の写しを取り出して使うときまで同じ制限を求めたら、写しは §1.8 の末文で Result から外れ、5.6 が 5.5 を根拠にする道を閉じる。他の例外がなければその制限は 5.1 の約束に反する。どちらの例でも寄与者への依頼がそのまま下流の義務になることはない（4.1・4.2）。
+
+[OSI の新規ライセンス審査基準](https://opensource.org/licenses/review-process)の第 2・3 項に照らし、プロジェクトだけが受ける利益と、利用者の自由が変わる境を示す。契約の有効性や個々のデータが写しに当たるかはこの例では決めない。移す日に寄与の仕組みや 5.5・5.6 が変わっていれば、二例から読み直す。
+
+作成　OpenAI Codex (ChatGPT) / AI-generated。49 項の先行案は WEAVE17-0015・RULE17-0023。
+
 ## E. 移す日の当て直しの一覧（`CHANGES-FROM-1.7.md` の「当て直す所」とこの表を突き合わせる）
 
 `CHANGES-FROM-1.7.md` の 1〜3 の群に加えて、ドシエが持つ物:
