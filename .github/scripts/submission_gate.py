@@ -57,9 +57,22 @@ def posted_problems(frozen_text: str, today: datetime.date | None = None) -> lis
         u = URL.fullmatch(url)
         if not u:
             bad.append(f"POSTED-VERSION {ver}: URL が license-discuss の公開アーカイブの通の形でない ({url[:80]})")
-        elif u.group(1) != posted_day.strftime("%Y-%B"):
+        elif u.group(1) != archive_month(posted_day):
             bad.append(f"POSTED-VERSION {ver}: 届いた日 {day} と URL の月 {u.group(1)} が合わない")
     return bad
+
+
+def archive_month(day: datetime.date) -> str:
+    """Archive directory names are English even when LC_TIME is not.
+
+    >>> archive_month(datetime.date(2026, 12, 31))
+    '2026-December'
+    >>> archive_month(datetime.date(2027, 1, 1))
+    '2027-January'
+    """
+    names = ("January", "February", "March", "April", "May", "June",
+             "July", "August", "September", "October", "November", "December")
+    return f"{day.year:04d}-{names[day.month - 1]}"
 
 
 def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date) -> list[str]:
