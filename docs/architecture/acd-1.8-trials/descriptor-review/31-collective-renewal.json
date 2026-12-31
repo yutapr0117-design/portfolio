@@ -1,0 +1,26 @@
+{
+  "field": "covenants.noAssertionOfCoveredRights",
+  "review": "New licence criterion 6",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "5.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.5"
+    }
+  },
+  "trial_clauses": [
+    "2.5",
+    "1.6",
+    "7.5"
+  ],
+  "example": "A managing society adjusts reporting dates without the Dedicator's agreement. Later the Dedicator signs an expanded collection mandate. The same recording remains in circulation.",
+  "proposed_note": "Log the original mandate and each later assent. A unilateral change can fit the express continuation language. Reassess that exception after an agreed expansion. Loss of an exception by itself establishes neither an automatic withdrawal duty nor release of the society's rights.",
+  "reject_if": "Reject a perpetual exception keyed only to the organisation's name, and reject a claim that the organisation is bound simply because it was identified.",
+  "evidence_sha256": {
+    "cf5664b5": "ac049611f07a786e126b4628a7361b9a197c6e97e43bd8d2e0a2f696ec4bde84",
+    "PR 22414 at 5684b8d5": "387a603021275b508896369c0b2d81375935eb9989d5387efa5f479b63e0202c"
+  }
+}
