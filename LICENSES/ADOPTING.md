@@ -129,7 +129,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   the law permits, only in a use the Dedication permits or purports to permit, and only if a login or a
   click-through counts as a technological measure where you are, which no lawyer has checked. Whether a host's own terms,
   which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
-  impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
+  impose. No lawyer has checked that reading (2026-11-30). Consider a user who obtains the same file from a mirror using a command-line client with no login screen. Under ACD-1.4 Section 2.3, that user needs no registration or click to hold a permission. Access to a particular host is a separate question.
 
 - **Check who set any text-and-data-mining reservation.** Under ACD-1.4 §6.3 you withdraw a reservation made before or after application only to the extent you are able, and disclaim reliance on it in every case. If another rightsholder reserved their own rights, applying ACD gives you no power to withdraw that reservation.
 
