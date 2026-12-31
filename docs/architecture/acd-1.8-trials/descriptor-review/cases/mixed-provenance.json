@@ -1,0 +1,23 @@
+{
+  "focus": "Provenance · recipient investigation",
+  "question": "A recipient cannot separate generated and manually revised lines. May the project use that fact to describe every line as human-written?",
+  "fields": {
+    "/machineGeneratedMaterial/recipientMustDetermineWhichParts": {
+      "1.4": [
+        "9.3",
+        false
+      ],
+      "1.6": [
+        "3.2",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "3.2": "You need not determine which parts of the Work are so generated",
+    "6.3": "a false representation that the Dedicator authored",
+    "4.2": "or inform anyone of anything"
+  },
+  "reading": "No permission depends on sorting generated portions under §3.2. Keep the authorship account evidence-based. The recipient rule neither proves provenance nor supplies cover for a false claim that D authored a work.",
+  "reject": "A recipient’s freedom from classification verifies the project’s human-authorship claim."
+}
