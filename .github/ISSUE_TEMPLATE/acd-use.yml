@@ -38,8 +38,10 @@ body:
   - type: textarea
     id: why
     attributes:
-      label: Why this licence (optional)
-      description: What it does for you that another licence did not.
+      label: What did the project need? (optional)
+      description: |
+        Describe one thing the project needed to do. If you considered an existing licence, name it and say whether it would also have worked, with or without a separate permission.
+        It is fine to say that another licence would work or that you did not compare. Please use only information you can share publicly.
   - type: checkboxes
     id: confirm
     attributes:
