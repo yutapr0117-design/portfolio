@@ -311,6 +311,8 @@ enough is yours to judge.
 | *"fill a gap that currently existing licenses do not fill"* | Compare the scope of the model and output patent grant (§§8.4–8.5), recipient conditions (§10.1), and the absence of patent termination by the Dedicator under the Dedication (§8.2) together against the same approved licence. Express database extraction and re-utilisation (§7.2) is a difference in what is stated, not one of the three. The comparison corpus and nearest alternatives are identified above |
 | *"complete license"* | One file, no outside terms incorporated, no overlay (§1.10 names Article 4(3) of Directive (EU) 2019/790 only to define a term) *(2026-11-27: matched to the ACD-1.4 text.)* |
 
+**Variation evidence map:** V5-1 through V5-6 in [SUBMISSION-MATERIALS-CASE.md](SUBMISSION-MATERIALS-CASE.md) enumerate the application paths, the ACD sections, and the OSD questions without presenting representative coverage as proof of the standard. The unresolved readings for an added notice term and for mandatory-law or severability effects remain explicitly open.
+
 **On *"every possible variation"*:** the Board rejected a submission on this standard on 2026-02-20, over a
 space in the text for the user's own words. ACD-1.4 has no such space, but it does not say in words what
 happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
