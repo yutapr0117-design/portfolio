@@ -32,6 +32,8 @@ def closure_matches(pattern: str, text: str) -> list[re.Match]:
         after = re.sub(r"^[\s*\x60'\"”’」』]+", "", after)
         if re.match(r"(?:と(?:は)?(?:言|い)えない|わけで(?:は)?ない|という記録はない|ことにはならない)", after):
             continue
+        if re.match(r"(?:と(?:は)?(?:断定|確認)できない|か(?:どうか)?は未確認)", after):
+            continue
         out.append(mark)
     return out
 
@@ -52,6 +54,10 @@ def _self_test() -> int:
         (jp, "1.5 草案で閉じた", True, True),
         (jp, "**1.5 草案で閉じた（2026-11-25）**", True, True),
         (jp, "1.5 草案で閉じたとは言えない", True, False),
+        (jp, "1.5 草案で閉じたとは断定できない", True, False),
+        (jp, "**1.5 草案で閉じた（確認日）**とは確認できない", True, False),
+        (jp, "1.5 草案で閉じたかは未確認", True, False),
+        (jp, "1.5 草案で閉じた。次の版の採否は未確認", True, True),
         (jp, "1.5 草案で閉じたと言えない", True, False),
         (jp, "1.5 草案で閉じたとはいえない", True, False),
         (jp, "1.5 草案で閉じたわけではない", True, False),
@@ -85,6 +91,7 @@ def _self_test() -> int:
         if actual != (old, new):
             failures.append(f"marker {i}: {actual!r} != {(old, new)!r}")
     ordered = [
+        ("1.5 草案で閉じたかどうかは未確認。1.6 草案で閉じた。", ["1.6"]),
         ("1.2 草案で閉じた。1.3 草案で閉じた。", ["1.2", "1.3"]),
         ("1.2 草案で閉じたとは言えない。1.3 草案で閉じた。", ["1.3"]),
         ("1.2 草案で閉じた。1.3 草案で閉じたとは言えない。", ["1.2"]),
