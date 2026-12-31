@@ -1,7 +1,7 @@
 ---
 file: LICENSES/READY-TO-SUBMIT.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-discuss・license-review participants / 監査人
-last-updated: 2026-12-25
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (提出物) / LICENSES/ACD-1.0.against.md (不利な事実) / LICENSES/ACD-1.0.errata.md (既知の欠陥)
 ---
@@ -228,6 +228,10 @@ ACD のどの版も、適用したのは steward 自身のこのリポジトリ�
    **審査中に読まれているテキストが動くと議論そのものが無意味になるから**である
    （`REVISION-PROTOCOL.md` §2 が述べる理由。1.4 の §16.4 が述べるのは別の理由 —— 名前と識別子のそれぞれが 1 つの固定した本文を指し続けること —— で、議論には触れない・2026-11-29 に本文に当てて直した）。
    `license-discuss` は議論の場なので決定という概念自体が無く、この期限は当てはまらない
+
+   **承認の表示を変える根拠**　[公開手続の Issuing the final decision](https://opensource.org/licenses/review-process) に沿い、委員会の勧告を伝えるメールと、理事会の決定を報告するメールを区別する。
+   勧告だけが届いた段階では「勧告」と記す。理事会の決定が報告されたら、対象の名称・版と結論を照合して報告へのリンクを残し、承認が確認できた版だけを承認済みと表示する。
+   ウェブ一覧の反映日は別に記録する。掲載が遅れても日付から却下を推測せず、資料間で版や結論が食い違えばその点は未確認とする。
 
 ## このファイルの意味しないこと
 
