@@ -18,6 +18,7 @@
 | [`CANDIDATE-5.6-OTHER-COPIES.md`](CANDIDATE-5.6-OTHER-COPIES.md) | 有料の役務の契約が、よそで得た Work まで縛れる読みを 5.6 で閉じる候補（+44 語・反例 6 回・Claude Duet）。採った字ではない |
 | [`COMPARE-FALSE-AUTHORSHIP.md`](COMPARE-FALSE-AUTHORSHIP.md) | 他人が「自分が作った」と名乗ることへの異議を 6.3 で作者に残すかを、4 つの形と反例 3 回で比べた票の材料（Claude Duet）。勧めは字を変えず開示に立てること。採った字ではない |
 | [`KNOWN-LIMITS-DELTA.md`](KNOWN-LIMITS-DELTA.md) | 1.8 の字が 1.7 の開示のどの項を閉じ・立て・言い換えを直させるかの作業の表（ドシエ）。開示そのものではない |
+| [`CANDIDATE-2.3B-2.7-INDEPENDENCE.md`](CANDIDATE-2.3B-2.7-INDEPENDENCE.md) | §2.3(b) の「処理だけ」と学習・抽出された特徴を §2.7 の独立性と分ける未採用候補。3例、反例、英文開示案、逆側のリスクを収録 |
 | [`COMPARE-SUBLICENSABLE.md`](COMPARE-SUBLICENSABLE.md) | 票の材料: 2.4 の *sublicensable, and transferable* を残す・外すの比べ。採った字ではない |
 | [`SUBMISSION-SWAP-1.8.md`](SUBMISSION-SWAP-1.8.md) | 出す版を 1.4 から 1.8 へ替える日の順序と、同じ PR で替える提出の材料の一覧（ドシエ・議題 199）。いまは使わない |
 | [`CANDIDATE-LETTERED-PARAGRAPHS.md`](CANDIDATE-LETTERED-PARAGRAPHS.md) | 10.2（384 語）と 10.4（339 語）の 1 段落を、語を足さずに記号つきの段落へ割る候補と反例（Claude Duet・票の前）。採った字ではない |
