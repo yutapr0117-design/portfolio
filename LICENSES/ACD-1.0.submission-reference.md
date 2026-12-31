@@ -235,13 +235,13 @@ about the grant's own reach.
 
 **What would make this answer wrong.** If any section could be lifted out and applied to a
 different work, or to no work, without changing what the others do, then it is a separate purpose
-and belongs in a separate document. I do not think any of them can be, but that is the test, and
-it is the reviewer's to apply rather than mine to assert. On that test Section 16 is the case the
-text itself concedes: Sections 16.4 and 16.5 govern the licence text as a document, and a person
-can copy or modify that document without applying it to any Work (Sections 10.5 and 16.6). What
-keeps the grants in one file is Section 2.4, which gives each of them an independent footing over
-the same Work; the distinct subject matter of the document rules, and the possibility of
-separating them, remain costs of that choice.
+and is a candidate for separate publication. ACD-1.4 supplies a real example.
+A publisher can use the [copying and naming rules](ACD-1.4.txt#L669-L698) to issue a
+translation without dedicating any Work. Moving only those rules out would leave
+[the application notices](ACD-1.4.txt#L635-L661) in place, but a translator would then
+have to find the separate authority for distributing the text. [Section 2.4](ACD-1.4.txt#L154-L158)
+explains independence of legal effects. It cannot prove that one file is necessary.
+The current proposal includes the rules, so reviewers can assess the entire instrument.
 
 **⚠ Two objections in this family pull in opposite directions, and I cannot satisfy both.** Rob
 Landley has argued on this list that one instrument should carry one kind of right, which would
