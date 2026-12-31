@@ -1,0 +1,34 @@
+Subject: [PATCH proposal] §2.5(a) 集中管理の自動継続と改めて選んだ更新を分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-28 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / +7 words (5256 total)
+
+判断理由　従前と同一の約款で新たに一年更新する場合、変更の有無だけを見れば契約を何度選び直しても当初の例外が残り得る。献呈者の後日の選択が受領者に及ぶ。
+
+対照例　元の契約で更新が自動のときと、新たな同意がなければ終了するときとで、同じ約款でも区別する。団体自身をこの文言だけで拘束しない。
+
+受け手への影響・留保　更新に同意した献呈者が団体との関係を調整する負担を負う。約款上どの行為が新たな同意になるかは残る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -194,11 +194,12 @@
+        against You:
+ 
+        (a)  any Covered Right for any use of the Work or any Result. Paragraph
+-            (a) does not require the Dedicator to withdraw a right from, or to
+-            act against, a collective management organisation to which the
+-            Dedicator assigned or entrusted it before applying this Dedication,
+-            while that assignment or entrustment continues on the terms then
+-            agreed or as later changed without the Dedicator's agreement. The
++            (a) does not require the Dedicator to withdraw a right from, or
++            act against, a collective management organisation to which the
++            Dedicator assigned or entrusted it before applying this
++            Dedication, while the arrangement continues on its original terms
++            or on terms changed without the Dedicator's agreement. Renewal
++            requiring fresh assent by the Dedicator is a new arrangement. The
+             Dedicator nevertheless waives, so far as it can, any right to
+             collect royalties directly from You for the use of the Work. The
+             Dedicator will identify, in a form that accompanies the Work, the
