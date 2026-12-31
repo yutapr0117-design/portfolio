@@ -70,7 +70,28 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
 
 def _run(args: list[str]) -> str:
     r = subprocess.run([sys.executable, "-B", *args], cwd=ROOT, capture_output=True, text=True)
+    if not completed_scan(args, r.returncode, r.stdout):
+        raise SystemExit(f"STOP: {Path(args[0]).name} {args[1]} の測定が未完了 (exit {r.returncode})\n"
+                         + (r.stderr or r.stdout)[-1000:])
     return r.stdout + r.stderr
+
+
+def completed_scan(args: list[str], status: int, output: str) -> bool:
+    r"""指摘を報告した 1 と、例外で落ちた 1 を区別する。
+
+    >>> guard = ["measure_clause_overlap.py", "--guard"]
+    >>> integrity = ["scan_draft_integrity.py", "--compare"]
+    >>> [completed_scan(guard, n, out) for n, out in [(0, ""), (1, ""), (1, "#   ⚠ x"), (2, "#   ⚠ x")]]
+    [True, False, True, False]
+    >>> completed_scan(integrity, 1, "# 判定: x"), completed_scan(integrity, 1, "partial")
+    (True, False)
+    """
+    if status != 1:
+        return status == 0
+    if args[1] == "--guard":
+        return any(line.startswith("#   ⚠") for line in output.splitlines())
+    return Path(args[0]).name == "scan_draft_integrity.py" and any(
+        line.startswith("# 判定:") for line in output.splitlines())
 
 
 # `--compare` の見出しのうち報告に入れるもの。見出しの後の「#   ・」「#   ⚠」の行は、見出しごとに cap 行まで
