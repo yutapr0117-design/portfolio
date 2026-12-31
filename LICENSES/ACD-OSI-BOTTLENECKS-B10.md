@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-OSI-BOTTLENECKS-B10.md
 audience: 次のセッションの実装者（一次読者）/ OSI license-review participants / 監査人
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 reachable-via: ACD-OSI-BOTTLENECKS-EXTERNAL.md
 canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあちらが canonical) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (切り出し元・他の外部依存の項目) / LICENSES/ACD-1.0.gap-measurements.md
 ---
@@ -63,7 +63,7 @@ canonical-ref: LICENSES/ACD-OSI-BOTTLENECKS.md (索引・分類・集計はあ�
 | §6.2 / §6.3 / §5.2(b) | **新しい** —— Dedicator 自身の留保の否認・依拠の放棄・付随条件を課さない約束（商標・名と、合意した支払いを除く）。範囲は Dedicator 自身の行為に限られる |
 | §6.4 | MIT の notice 条件がモデルに及ぶかという不確実性を除く。0BSD に対しては明示だけ |
 | §7 データベース権 | **明示としては新しい。作用としては**、MIT / 0BSD の無限定の許可（著作権に限られていない）が及ぶ読みを**反証できない**（2026-11-04 訂正・下の「原典による立証」H2。旧文は「新しい —— 承認済みの許諾は copyright と patent に限られる」）|
-| §8.1 | BSD-2-Clause-Patent / UPL / BlueOak と作用は同じ。差は条件の有無だけ（#241 (2)）|
+| §8.1 | **明示の特許許諾がある点は共通する。射程まで同じとはいえない。** 例えば通知を全て守り、元の機能を保った移植版を売るとする。[1.4 §8.1](ACD-1.4.txt#L388-L395) は派生物も挙げ、侵害の原因が提供時の Work の内容かを問う（§8.5 の限り）。[BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) は寄与単独又は追加時の特定の組合せによる必要侵害、[UPL](https://opensource.org/license/upl-1.0) は無改変の Software 又は指定された Larger Work を覆う特許か、[Blue Oak](https://opensource.org/license/BlueOak-1.0.0) はそのソフトウェアを使った行為かを問う。変更しただけで一律に外れるとも、全て同じとも置けない。組合せの明示は 1.4 の弱点（E95）。|
 | §8.4 | **明示としては新しい**（モデル・出力を名指す）。**請求項の範囲の差（§8.1 型の内容の限定を外した点）は立証できない** —— CERN-OHL-P の *"necessarily infringed by exercising rights under the Covered Source"* は、学習を権利の行使と読めば、1.1〜1.3 の §8.4 の *"only claims whose infringement depends upon the use of the Work"* とほぼ同じ形になる（ACD-1.4 は *"reaches a claim only where the feature that infringes it results, in whole or in part, from the content of the Work"* で、侵害する特徴の単位で限る。どちらも Work との因果で限る点は同じ・2026-11-24 に 1.4 の語へ当て直した）。**作用として立つのは「作品を超える対象への特許許諾 ∧ 条件も終了の条も無い」の組み合わせ**（2026-11-04 訂正・下の「原典による立証」G1）。費用は #16 |
 | §9 | 付与としての作用は無く、宣言（主張しない）と、許諾がその問いに依らないという定め（§9.3）にとどまる |
 | §12 | 人格権への明文の対処は EUPL に先例（#241 (3)）。ACD の放棄・独立した誓約・同意という構造まで同一という意味ではない（2026-12-01・説明訂正）|
