@@ -114,6 +114,12 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > reach that claim. The first UPL case can still cover the sale. Neither comparison
 > decides whether training alone counts as contributing S to M under UPL.
 >
+> **If the seller uses a sales agent**, [UPL](https://opensource.org/license/upl-1.0)
+> expressly includes *have sold*. ACD-1.4 names *sell* and *have made*.
+> Test the agent’s own sale under §8.4 and the principal’s authority
+> separately, including sublicensing under §8.1. A difference in the
+> verbs alone does not establish narrower protection.
+>
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
 > `license-discuss`. Rob Landley's reply put the category argument in a frame this document had
