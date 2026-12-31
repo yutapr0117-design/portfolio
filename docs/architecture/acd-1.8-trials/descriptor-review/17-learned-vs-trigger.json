@@ -1,0 +1,27 @@
+{
+  "field": "permissions.patentUseForTraining",
+  "review": "New licence criterion 7 / New licence criterion 3",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "8.4"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.3"
+    }
+  },
+  "trial_clauses": [
+    "1.8",
+    "2.3",
+    "2.5",
+    "1.7"
+  ],
+  "example": "Keep the training code fixed. In run A labels encode the claimed ranking rule. In run B shuffled labels trigger a fallback implementing the same rule already in the engine. Assume claim coverage and control are otherwise unchanged.",
+  "proposed_note": "Investigate what taught or supplied the claimed feature. Preserve the rule's provenance, fallback path and counterfactual run. Processing alone does not establish the learning link. Test separate Work and covenant routes before reporting a negative result.",
+  "reject_if": "Reject automatic equivalence based on the two runs emitting the same ranking. A changed outcome is evidence to inspect, never a legal causation test by itself.",
+  "evidence_sha256": {
+    "cf5664b5": "9dcf6a030a33f86b07898aab2c0ce0b4e1537a6052cc20102c56d3763e8f76ae",
+    "PR 22414 at 5684b8d5": "46d8ee9c1583bee98651dea0e0e549ee672c5e1cbc10f754abd10c04baa1b7bd"
+  }
+}
