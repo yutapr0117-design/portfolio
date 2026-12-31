@@ -528,6 +528,11 @@ Explanations alone, however good, would put ACD in the same column.
 | An "or later" clause | none | **No change.** It would give one individual steward a blank cheque over later terms |
 
 For the rows that can change, trial wording goes back with the reply once two people have raised the same point.
+That count governs when to show trial wording. Answer the first request for information and explain
+the disposition of the first constructive comment even if nobody seconds it. For example, one
+counterexample can establish a defect. Record it under step 2 and follow step 3 if correction
+requires different words. Conversely, two requests for a change in a “No change” row still call
+for reasons and an account of the cost, without implying a promise to adopt the change.
 
 **Against us.**
 
