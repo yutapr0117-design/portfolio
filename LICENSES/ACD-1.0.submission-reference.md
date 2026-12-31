@@ -148,7 +148,7 @@ Two objections raised there do not reach ACD-1.4: neither its name nor its terms
 
 *(Rewritten 2026-12-25, issue 21532, in the words of **ACD-1.4**, the version to be submitted. Until then this part said that under Section 6 "no reservation is made, and none will be". The second half is not in the text: see the fourth row of the table.)*
 
-**The warning.** In the review of OpenMDW, Stefano Maffulli wrote that the training-data question "is the center of the whole open source ai definition debate and IMO won't be solved by a license but needs to be solved at the policy level", and that a licence review should not be "encumbered by policy discussions" ([`ACD-1.0.against.md`](ACD-1.0.against.md) #38). Section 6 is the part of ACD that the warning could reach.
+**The warning.** In the review of OpenMDW, Stefano Maffulli wrote that the training-data question "is the center of the whole open source ai definition debate and IMO won't be solved by a license but needs to be solved at the policy level", and that a licence review should not be "encumbered by policy discussions" ([objection 38](ACD-1.0.against-3.md)). This comment concerned OpenMDW. To test it here, separate the permission a supplier gives to process its own material (§6.1) from the policy question of which datasets a developer should collect. The former can be assessed without resolving the latter.
 
 **The answer.** Section 6 does not say how text and data mining ought to be regulated. It says what one Dedicator does with that Dedicator's own rights, and Section 2.7 limits the whole text in the same way.
 
