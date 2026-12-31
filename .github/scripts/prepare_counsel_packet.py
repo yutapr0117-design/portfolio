@@ -119,6 +119,10 @@ def fixed_links(text: str, source: str, commit: str) -> str:
 
 
 def prepare(root: Path, revision: str, requested: list[int]) -> tuple[str, dict]:
+    """Extract questions for the exact primary filename in canonical-ref.
+
+    A suffix such as .txt.bak must not select the neighbouring frozen file.
+    """
     if not requested or any(number < 1 for number in requested) or len(requested) != len(set(requested)):
         raise ValueError('choose one or more distinct positive question numbers')
     commit = git(root, 'rev-parse', '--verify', '--end-of-options', revision + '^{commit}').decode().strip()
@@ -140,7 +144,7 @@ def prepare(root: Path, revision: str, requested: list[int]) -> tuple[str, dict]
         raise ValueError(f'unknown question numbers: {unknown}')
     versions = re.findall(r'\*\*Which text\.\*\*[^\n]*?\*\*ACD-(\d+\.\d+)\*\*', intro)
     declarations = re.findall(r'^canonical-ref:[^\n]*$', question_text[:body_start(question_text)], re.M)
-    canonical = re.match(r'canonical-ref: LICENSES/ACD-(\d+\.\d+)\.txt\b', declarations[0]) if len(declarations) == 1 else None
+    canonical = re.match(r'canonical-ref: LICENSES/ACD-(\d+\.\d+)\.txt(?=\s|$)', declarations[0]) if len(declarations) == 1 else None
     if intro.count('**Which text.**') != 1 or len(versions) != 1 or not canonical or versions[0] != canonical[1]:
         raise ValueError('Which text and canonical source do not identify the same fixed version')
     if not all(marker in intro for marker in ('**ACD has had no legal review.**', '**Who wrote this page.**')):
