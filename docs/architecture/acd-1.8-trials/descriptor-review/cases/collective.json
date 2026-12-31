@@ -1,0 +1,23 @@
+{
+  "focus": "Covenant · collective management",
+  "question": "A track is entrusted to a collecting organisation before dedication. The organisation later changes terms without D’s agreement. Can the user assume withdrawal?",
+  "fields": {
+    "/covenants/noAssertionOfCoveredRights": {
+      "1.4": [
+        "5.1",
+        true
+      ],
+      "1.6": [
+        "2.5",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.5": "the organisation, the material, and the rights it so assigned or entrusted",
+    "1.6": "rights in performances, recordings and broadcasts",
+    "6.1": "affects no right held by anyone other than the Dedicator"
+  },
+  "reading": "Check the prior mandate, continuity and consent to later changes. Distinguish relief from having to withdraw from D’s waiver of direct collection so far as possible. Require identification of organisation, material and rights in the review record.",
+  "reject": "D must cancel every earlier mandate and the organisation can never collect."
+}
