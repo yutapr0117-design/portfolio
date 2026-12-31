@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-measurements.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 後任 AI
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (切り出し元・条項比較) / LICENSES/ACD-1.0.gap-census.md (同じ 141 本への 3 gap の全数表)
 ---
 
@@ -321,9 +321,14 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 | 組 | 本数 | 欠くもの | 原文の根拠 |
 |---|---|---|---|
 | P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。明文の有無から黙示の許諾を使用だけに限ることはできない。同じモデルを売る者でも、特許権者の働きかけを受けた者と公開物だけを得た者では同意を推認する材料が異なる（[B10 の H1-e](ACD-OSI-BOTTLENECKS-B10.md)・2026-12-30）|
-| P1 範囲が作品・寄与に閉じる（S1）| 58 | **範囲** | 代表: Apache-2.0 *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。モデルの性質や学習の手法についての請求項で、寄与が実施しないものは外れる |
+| P1 請求項を作品・寄与に結び付ける（S1）| 58 | **範囲は請求項ごとに確認。派生物を一律には外せない** | Apache-2.0 §3 は *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。許諾の対象物と請求項の限定を分けた反例は下記 |
 | P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）**（EUPL の範囲は、モデルが派生著作物でない場合に限って欠ける・2026-12-29）| 下表 |
 | P3 作品を超える対象を名指す（S3）| 4 | **範囲 + 条件（+ 終了）** | 下表 |
+
+**P1 の反例（2026-12-31）。** [56 本の記録](rounds/2026-12-09-approved-licences-derived-definition-patent-reach-spdx-snapshot.txt#L98-L104) の「派生物に特許許諾が届くのは OSL-3.0・AFL-3.0・NPOSL-3.0 だけ」という結論は使えない。[同じ標本の 2 本](rounds/2026-12-09-approved-licences-derived-definition-patent-reach-spdx-snapshot.txt#L70-L71) は[著作権法への参照を数える C 欄](rounds/2026-12-09-approved-licences-derived-definition-patent-reach-spdx-snapshot.txt#L33-L37)でも 0 だが、[MS-PL](https://opensource.org/license/ms-pl) と [MS-RL](https://opensource.org/license/ms-rl) はともに §1 で派生物の意味を米国著作権法に委ね、§2(B) で寄与の派生物の販売まで特許許諾に含める。§1 の *read directly on its contribution* が絞るのは**請求項**である。
+
+- **同じ請求項で改変版を売る。** D が単独で作って配布した圧縮プログラムそのものに D の特許請求項が直接当たり、通常の受領者 R が画面だけを変えた派生物の販売もその請求項を侵害すると仮定する。条件を守れば両ライセンスで売れる。[ACD-1.4 §8.1](ACD-1.4.txt#L388-L395) でも元の圧縮処理が侵害の原因なら許諾に入る。R が独自に追加した画面だけで初めて侵害する D の別の請求項には、どのライセンスでも D の許諾が及ばない（[§8.4](ACD-1.4.txt#L418-L425) も Work への追加には §8.1 だけを適用する）。
+- **元のコードを含むファイルを配る。** 既存の著作権表示を消せば MS-PL §3(C)・MS-RL §3(D) の保持条件を満たさない。MS-RL §3(A) ではそのファイルのソースとライセンスの写しも要る。通常の受領者に [ACD-1.4 §§10.1–10.2](ACD-1.4.txt#L471-L478) はどちらも課さない。この例では派生物の販売を許す点は共通し、配布条件に差が残る。学習済みモデルが派生物かは仮定していない。
 
 **P2・P3 の 7 本（逐語）**:
 
@@ -389,7 +394,7 @@ bb が 6 本を立てて原文で検討した（H1-a BlueOak / H1-b CERN-OHL-P /
 
 1. **この効果が裁判所で実現するか**は別問題である —— 一方的な文書による無条件の特許許諾の有効性は法域ごとに違い、法的レビューは受けていない（register B1）。
    **立証したのは「本文が与えると述べる効果を、既存のどのライセンスの本文も与えない」ことまで**。
-2. **範囲だけで比べる主張は census の S1 判定に依拠している。連言の結論は依拠しない** —— 明示の 65 本すべてに義務の文が在ることを `--express` が範囲の分類なしで再現する（5a）。S1 判定の依拠は（1 本ずつ sha256 つきで記録され、誰でも当て直せる。census は 2026-11-04 に**この節と同じ取得**（8791eda）から生成し直され、141 本の判定は 9 月の 3.29.0 版と 1 件も変わらない。2026-12-03 に SPDX `4103e93`（2026-11-25）で取り直して作り直しても、差は版の文字列と日付だけで判定は 1 件も動かない）。この節で逐語に当てたのは P2・P3 の 7 本と Apache-2.0 だけ。
+2. **範囲だけで比べる主張は census の S1 判定に依拠している。連言の結論は依拠しない** —— 明示の 65 本すべてに義務の文が在ることを `--express` が範囲の分類なしで再現する（5a）。S1 判定の依拠は（1 本ずつ sha256 つきで記録され、誰でも当て直せる。census は 2026-11-04 に**この節と同じ取得**（8791eda）から生成し直され、141 本の判定は 9 月の 3.29.0 版と 1 件も変わらない。2026-12-03 に SPDX `4103e93`（2026-11-25）で取り直して作り直しても、差は版の文字列と日付だけで判定は 1 件も動かない）。P1 では Apache-2.0 に加え MS-PL・MS-RL の特許条項を照合した。58 本の派生物への到達を再集計したものではない。
 3. **残余の広い読みが 2 つある**（bb）: BlueOak の *"with this software"* を「ソフトウェアを用いて作ったものについても」と読む余地、CERN-OHL の *"exercising rights under the Covered Source"* に「Products を使う権利の行使」が含まれるかの読み。
    どちらの読みを取っても、**条件と終了は残る**ので、3 つ同時の主張は崩れない。崩れるのは「範囲だけで比べたときの差」である。
 4. **gap を示すことは、必要を示すことではない** —— Kuhn 氏の vanity の判定は *"widespread need"* と *"wholly unserved"* の連言で（#255）、この節が示すのは後者の 1 件だけである。
