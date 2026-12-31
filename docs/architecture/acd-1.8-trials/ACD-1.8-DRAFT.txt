@@ -85,8 +85,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
   1.9  "Computational Use" means any automated processing of the Work, including
        reproduction, indexing, retrieval, analysis, text and data mining, and
        use as input to train, fine-tune, evaluate, align, distil, or otherwise
-       develop a machine learning model, and the making, distribution, and use
-       of a Result.
+       develop a machine learning model. Computational Use also includes making,
+       distributing and using a Result, whether by automated means or otherwise.
 
   1.10 "Reservation" means any measure (including acts, notices, metadata,
        protocol elements, signals and contractual terms) whereby a rightsholder
