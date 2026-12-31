@@ -98,8 +98,6 @@ Material for the second and fifth questions, with its limitation.
         run('selected questions with shared law dependency', ['--question', '1', '--question', '5'],
             expected=['Why we doubt it', '## 1. First question', '## 5. Fifth question',
                       '## Question 1: the law side', '## Question 2: the law side'], absent=['## 2. Second question'])
-        run('fifth question uses second law section', ['--question', '5'], expected=['## Question 2: the law side'],
-            absent=['## Question 1: the law side'])
         (root / 'LICENSES/QUESTIONS-FOR-COUNSEL.md').write_text('Uncommitted altered text')
         stable = run('working changes excluded', ['--question', '3'])
         assert stable.stdout == single.stdout
@@ -116,6 +114,17 @@ Material for the second and fifth questions, with its limitation.
         link.symlink_to(out)
         run('symlink output protected', ['--question', '1', '--output', str(link)], good=False)
         assert out.read_bytes() == saved
+        # Like the committed Q5, reference section 2 by title and section 5 by shorthand.
+        short = '(See [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), question 5).'
+        mixed = questions.replace('## How to answer', short + '\n' + short + '\n\n## How to answer')
+        extended = law + '\n## Question 5: the law side\nRights-management information and limits.\n'
+        commit({'LICENSES/QUESTIONS-FOR-COUNSEL.md': mixed, 'LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md': extended})
+        packet = run('fifth question needs both law sections', ['--question', '5'],
+                     expected=['## Question 2: the law side', 'Rights-management information and limits.'],
+                     absent=['## Question 1: the law side', '## 2. Second question'])
+        assert packet.stdout.count('## Question 5: the law side') == 1
+        manifest = json.loads(packet.stdout.rsplit('```json\n', 1)[1].split('\n```', 1)[0])
+        assert manifest['law_sections'] == [2, 5]
         mutations = [
             ('duplicate question', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.replace('## 2. Second', '## 1. Second'), '1'),
             ('missing answer instructions', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.split('## How to answer')[0], '1'),
@@ -126,10 +135,10 @@ Material for the second and fifth questions, with its limitation.
             ('repeated canonical declaration', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.replace('canonical-ref:', 'canonical-ref: LICENSES/ACD-1.4.txt\ncanonical-ref:'), '3'),
             ('missing AI disclosure', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.replace('**Who wrote this page.**', 'Authorship:'), '1'),
             ('missing legal review disclosure', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.replace('**ACD has had no legal review.**', ''), '1'),
-            ('missing named law section', 'LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md', law.split('## Question 2:')[0], '5'),
+            ('missing shorthand section despite valid section 2', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', mixed, '5'),
             ('duplicate named law section', 'LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md', law.replace('Question 2:', 'Question 1:'), '5'),
             ('law file missing', 'LICENSES/QUESTIONS-FOR-COUNSEL-LAW.md', None, '5'),
-            ('ambiguous law reference', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', questions.replace('Question 2: the law side', 'law-side material'), '5'),
+            ('ambiguous law reference', 'LICENSES/QUESTIONS-FOR-COUNSEL.md', mixed.replace('question 5).', 'question unknown).'), '5'),
             ('bad frozen hash', 'LICENSES/FROZEN.md', frozen.replace(digest, '0' * 64), '3'),
             ('conflicting second freeze table', 'LICENSES/FROZEN.md', frozen + frozen.replace(digest, '0' * 64), '3'),
             ('repeated freeze table', 'LICENSES/FROZEN.md', frozen + frozen, '3'),
