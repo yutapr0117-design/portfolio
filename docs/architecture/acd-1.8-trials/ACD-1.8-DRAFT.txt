@@ -344,7 +344,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
        (d)  a term, asked of the person submitting a Contribution, about that
             Contribution, other than one restricting, or imposing an obligation
-            in respect of, use of the Work or of any Result.
+            in respect of, use of the Work or of any Result. This exception
+            excludes any commitment to submit future work.
 
   5.5  Sections 2.5(d), 5.1, and 5.2 do not reach:
 
