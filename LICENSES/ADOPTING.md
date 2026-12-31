@@ -191,6 +191,9 @@ narrow band where those assumptions fail together.
    [`CLAUSE-MAP-1.5-1.6.tsv`](CLAUSE-MAP-1.5-1.6.tsv) from there to ACD-1.6, which keeps ACD-1.5's numbers and adds three clauses (1.13, 7.5, 7.6); the notes in both tables are in Japanese. The header above
    the dividing line describes this repository's file and is not part of the Dedication (§1.1), so
    your copy may leave it out. Keeping a local copy gives recipients a stable reference. Under ACD-1.4 Section 16.2, an accompanying identifier or reference by name and version is sufficient even if the full text does not travel with the material.
+
+   **If you distribute a translation of ACD-1.4 under its name and identifier**, label the document as a translation and state that the English text prevails ([§16.4](ACD-1.4.txt#L679-L689)). Check the translated file on its own, as it may circulate without your release page. The rule governs distribution of the licence document. It does not require a recipient who translates the Work to label that translation under ACD ([§16.6](ACD-1.4.txt#L695-L697)).
+
 3. **Add the notice** from §16.1 of that text, with the location of your copy. If you only place the licence
    text in a `LICENSE` file, put the notice, or at least the line `SPDX-License-Identifier: LicenseRef-ACD-1.4`,
    at its head: the text speaks of applying the Dedication by a notice (§16.1). Put the notice where a
