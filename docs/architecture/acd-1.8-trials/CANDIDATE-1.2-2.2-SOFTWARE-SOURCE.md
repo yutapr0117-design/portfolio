@@ -32,6 +32,12 @@
 | **E** | 4.2 から *"disclose source"* を外す | −2 | 非ソースを許すと明示する所が減る | binary を配る人への一番はっきりした答えが消える。4.1 が在るので効果は同じ |
 | **F** | B に加え、2.2 を *"(including source code)"* に | 0 | B の得に加え、許諾が *object code* を名指さなくなる | OSD 2 の *"compiled form"* に、*any form* と 1.8 の 2 段で答えることになる |
 
+**OSD 2 の確認で編集用ソースと生成した中間物を見分けられるか**　[OSD 2](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L274–280](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L280) を使った追加検討（未採用）。
+
+開発者は文法ファイルを編集し、そこから大きな C ファイルを自動生成して実行形式を作る。C と実行形式だけを公開した例と、同じ物に文法ファイルの公開取得先を添えた例を比べる。生成した C を誰も編集に使わないと仮定する。\n\nどちらでも 2.2 は改変と各形式の配布を許す。前者で `.c` という拡張子を根拠に編集用の原本が手に入るとは言えない。後者でも取得先の告知、実際の入手と費用を確認する。
+
+案 B が補うソフトウェアへの適用、案 D が明示する配布形式、実例のソース入手性を別々に評価する。4.2 の開示義務の不在を入手性の証拠にはしない。
+
 ## PMP-SBsSL の帰結が出たら
 
 | 帰結 | 2.2 |
