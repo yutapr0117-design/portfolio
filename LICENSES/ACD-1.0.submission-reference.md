@@ -554,10 +554,12 @@ disclosed**, and this list is the wrong place to argue.
 
 ### 4a. Which track this submission is on, and what it does not ask for
 
-**This is a new licence, not a legacy one.** The review process distinguishes the two: a legacy
-licence is one already in widespread use for several years by a number of unaffiliated entities;
-everything else is a new licence. ACD-1.4 was fixed in 2026 and only the steward's own repository has applied it (§5), so it is
-unambiguously in the new-licence track and is expected to answer the questions that track asks:
+**This is a new licence, not a legacy one.** Under the [published criteria](https://opensource.org/licenses/review-process),
+legacy status requires at least five years of use and more than twenty projects maintained by different,
+unrelated entities. Exactly five years can satisfy the time test. Exactly twenty projects cannot satisfy
+the project test. Multiple repositories run by one steward do not demonstrate unrelated maintenance.
+ACD-1.4 was fixed in 2026. At this assessment the time test already rules out legacy status, regardless of how many
+additional users a survey might find. The new-licence track therefore applies:
 
 | What the track asks | Where it is answered |
 |---|---|
