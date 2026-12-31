@@ -66,7 +66,7 @@
 9. **議題 200 の束 7 の残り**（5.5(b) の字は変えない）: 1.7 の 29 項に 12-28 に足した第 3 の点（写しを配るだけで何も動かさないサーバ）を、1.8 の 29 項へそのまま運ぶ。
 10. **5.6 の「抽出」の範囲**（割れ・LH を立てる。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100015 と §5.6 の場面 80 組・統合 b8fafd の下読み）: *"The Dedicator covenants not to assert rights in that material against extracting or re-utilising what is the Work"* は行為を名指すだけで、途中で失敗した抽出の試みと、作品の位置を探すために周りの素材を読む処理が入るかを言わない。受け手に広い向き（試みも抽出の行為）の読みが自然だが、字には無い。台帳の LH-127（回避の放棄の限り）と LH-46（DB 権）はこの場面を持たない。本文に *"reasonably necessary"* を足すと「何が合理的か」の争いが新しく生じるので、開示に留める。
 11. **2.5(a) の識別が素材ごとに分かれない**（開示の 1 文と想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）TERMS28 100012 と §2.5(a) の場面 20 組）: *"the organisation, the material, and the rights it so assigned or entrusted"* は、1 団体が素材 X の複製権と素材 Y の送信権を持つとき、3 つを並べるだけでは「X の送信も委ねた」と読まれうる。これは献呈者の識別の約束で、識別を誤っても受け手の許しは狭まらない（4.1）。想定問答で「素材ごとに権利を対応づけて示す」と答える。逆側: 字で閉じる案（部分ごとの列挙・+2）は、項目の多い献呈者に費用を課す。E107（団体自身の徴収）は残る。
-12. **2.4 で、適用の後に成立した法人がいつから許諾を持つか**（想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-0461）: *"Each person holds these licences directly from the Dedicator … even without that person's prior receipt or action"* は始期を言わない。成立の前に持つことはできないので、成立の時から持つと読むのが自然で、字を足す要は低い。設立の前にした行為（発起人の行為）が誰に帰すかは会社の法の問い。逆側: 始期の文を足すと、成立の前に法人のためにした行為は許しの外だと読む種になる。
+12. **2.4 で、適用の後に成立した法人がいつから許諾を持つか**（想定問答 1 問・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-0461）: *"Each person holds these licences directly from the Dedicator, whoever supplied Covered Material, from when the Dedicator applies this Dedication, even without that person's prior receipt or action."* は原則の始期を適用時と明記している。明記していないのは、その時に未成立の法人の扱い。成立の前に持つことはできないので、成立の時から持つと読むのが自然で、字を足す要は低い。設立の前にした行為（発起人の行為）が誰に帰すかは会社の法の問い。逆側: 始期の文を足すと、成立の前に法人のためにした行為は許しの外だと読む種になる。
 
 **英語の想定問答（再現用）**
 
