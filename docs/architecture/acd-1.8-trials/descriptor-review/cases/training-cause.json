@@ -1,0 +1,23 @@
+{
+  "focus": "Patent scope · computational use",
+  "question": "A pipeline learns an encoding from a small sample. A second pipeline uses the same sample only for timing and gets the encoding from a plug-in. Do the logs prove the same patent coverage?",
+  "fields": {
+    "/permissions/patentUseForTraining": {
+      "1.4": [
+        "8.4",
+        true
+      ],
+      "1.6": [
+        "2.3",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "1.9": "fine-tune, evaluate, align, distil",
+    "2.3": "A feature is not learned or extracted from the Work merely because the Work was processed",
+    "1.8": "resulting, directly or indirectly, from automated processing"
+  },
+  "reading": "For a controlled claim, test what the Work teaches, embodies or supplies through extraction or learning. A small sample may suffice. Mere processing in the timing run cannot by itself supply that link.",
+  "reject": "Every model evaluated against the Work is licensed for every patented feature in the model."
+}
