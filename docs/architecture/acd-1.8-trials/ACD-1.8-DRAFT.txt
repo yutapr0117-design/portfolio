@@ -197,11 +197,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             (a) does not require the Dedicator to withdraw a right from, or to
             act against, a collective management organisation to which the
             Dedicator assigned or entrusted it before applying this Dedication,
-            while that assignment or entrustment continues on the terms then
-            agreed or as later changed without the Dedicator's agreement. The
-            Dedicator nevertheless waives, so far as it can, any right to
-            collect royalties directly from You for the use of the Work. The
-            Dedicator will identify, in a form that accompanies the Work, the
+            while that assignment or entrustment continues on the original
+            terms, including any automatic renewal under them, or on terms later
+            changed without the Dedicator's agreement. The Dedicator
+            nevertheless waives, so far as it can, any right to collect
+            royalties directly from You for the use of the Work. The Dedicator
+            will identify, in a form that accompanies the Work, the
             organisation, the material, and the rights it so assigned or
             entrusted, when it applies this Dedication to, or includes in the
             Work, that material, so that a person or an automated system can
