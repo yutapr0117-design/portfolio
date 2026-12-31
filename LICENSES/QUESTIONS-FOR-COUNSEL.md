@@ -47,6 +47,15 @@ to decide first whether the waiver failed. What *judged* requires,
 and the legal effect of each route, remain questions of interpretation; the difference in grant
 structure does not settle them.
 
+**Partial surrender within one release.** Suppose the same Dedicator holds copyright in
+a program and a separate database right in an accompanying table. Assume only the first
+can be surrendered, and the second can neither be surrendered nor waived. A distributor
+extracts the table and publishes a modified program without it. For each act, identify
+the right, what remains for §4.1 to license (§7.1 for the table), and the defence under
+§5.1 if the grant fails. Would a court's finding that the program is in the public
+domain answer the extraction question? Compare the outcome if the table belongs to a
+different person (§2.7).
+
 **Our reading.** §4 is granted *"whether or not Section 3 is effective"* (§4.4): it stands on its own footing beside §3 and §5, cumulatively where more than one operates (§2.4), and the recipient need not decide whether §3 took effect. *(2026-11-29: matched to the ACD-1.4 text.)*
 
 **Why we doubt it.** (a) A reviewer has asked of a similar instrument, *"Which is it, a dedication
