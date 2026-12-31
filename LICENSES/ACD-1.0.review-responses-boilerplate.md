@@ -931,10 +931,11 @@ verified when. [`ACD-1.0.against.md`](ACD-1.0.against.md) is the case against ap
 > it was exercised because the actor was not a person.** It is belt and braces, not a theory of
 > machine personhood.
 >
-> **What it would cost to remove it.** The sentence that begins "Where an automated system"
-> would still place the permission in the operator and the principal, so the practical effect is the same. What would be lost is
-> the answer to the argument itself — and that argument is cheap to make and expensive to
-> rebut once a dispute has started.
+> **Which deletion?** Removing only *automated* from the first sentence
+> of §1.6 would leave the second sentence naming the operator and principal.
+> Removing that sentence too would lose the express link to both. Section
+> 6.1 names automated systems for Computational Use but does not identify
+> those two people. Neither provision establishes who actually ran a job.
 
 **2026-11-12 訂正**: 英文の "The second sentence" は誤りだった。1.0 の §1.4 でも 1.4 草案の §1.6 でも、許可を運用者と委託者に置く文は 3 文目である（2 文目は *"Your" is construed accordingly.*）。文の数え違いを避けるため、文の書き出しで名指す形に直した（portfolio-00 が T55 の反例を当てる途中で見つけた）。
 
