@@ -45,6 +45,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > notice, state that the Work was modified, make source available, license anything under this
 > Dedication or any other terms, **retain this file**, or inform anyone of anything.
 
+**A shared notice file.** If a build concatenates notices from an ACD module and an independently licensed font, trace the two entries to their components before pruning the file. [§10.2](ACD-1.4.txt#L475-L478) imposes no retention duty for the module. It gives no answer about the font licensor’s terms ([§2.7](ACD-1.4.txt#L184-L188)). A build that merges the entries does not merge the grants.
+
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `requirements.noticeRetention.value` を読むとき、false は受領者に通知の保存を求めない §10.2 を示す。一方、提出時に別段を述べた寄与や Contribution から除かれた素材（§1.9）を作品に含めた適用者が対象外部分を識別できるようにする約束は §2.6 にある。同じ配布物でも、ミラーとして再配布する人と素材を組み込んだ適用者を区別する。
 
 **README に「引用してください」と書いてあった場合も同じ**である。§10.3 が、本 Dedication の下では、Work について Dedicator が述べた依頼・希望は、どこでどう述べられても依頼であって条件ではなく、義務を作らず、従わなくても違反でなく、どの許諾も限らず終わらせない、と述べている。
