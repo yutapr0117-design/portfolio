@@ -1,0 +1,16 @@
+{
+  "focus": "Contribution · confidential delivery",
+  "question": "A patch is submitted in confidence in March, assigned in April and first included in a qualifying public release in May. Which events must the audit preserve?",
+  "fields": {},
+  "baseline": {
+    "2.6": "the person making it becomes a Dedicator as to that Contribution"
+  },
+  "trial": {
+    "10.4": "Sections 7.2 and 7.5 then apply as from its submission",
+    "10.2": "nor under an obligation of confidence",
+    "7.2": "to the fullest extent the law permits",
+    "7.5": "transfer, exclusively license, or grant a security interest"
+  },
+  "reading": "Keep the March rights inventory and the April assignment. Identify the qualifying release with inclusion for §10.2. Test the express reach back to submission for §§7.2 and 7.5 separately, subject to legal effect against the assignee.",
+  "reject": "The May publication erases the intervening transaction or automatically validates every pre-release use."
+}
