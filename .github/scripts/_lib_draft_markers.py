@@ -31,10 +31,13 @@ def clause_by_lead(text, leads):
 # 468g の義務語の型 (2026-12-28 に checks_license_draft.py から移した・機械層): 1.8 の草案は LICENSES/ の外の trials で
 #   書くので 468g を受けない。measure_clause_overlap.py --guard が同じ一覧を当てる (2 か所に持つと食い違う)。
 #   本文側 (区切り線より下) だけに当てる。ヘッダの「must」は草案についての注記で条文ではない (468g の WHY)。
-DEONTIC_468G = (r"\b(shall|must)\b", r"You are required\b", r"provided that\b",
+# 語間は横の空白か、字下げを含む 1 度の折り返し。空行を越えて別の段落をつながない。
+# 一覧中の空白はすべて語の境界。468g と --guard のどちらも改行を残した本文を渡す。
+DEONTIC_468G = tuple(p.replace(" ", r"(?:[ \t]+|[ \t]*\r?\n[ \t]*)") for p in (
+                r"\b(shall|must)\b", r"You are required\b", r"provided that\b",
                 r"on condition\b", r"You agree\b", r"You may not\b",
                 r"\bYou (?:will|should|undertake|are to|have to|need to|are obliged|are bound)\b",
-                r"\b(?:unless|only if|provided) You\b", r"\b(?:so|as) long as\b", r"\bin (?:consideration|return) for\b")
+                r"\b(?:unless|only if|provided) You\b", r"\b(?:so|as) long as\b", r"\bin (?:consideration|return) for\b"))
 
 # 468u の目印 (条, 句)。checks_license_draft.py (Check 468u) と measure_clause_overlap.py --guard が同じ一覧を import して
 # 試作ファイルに当てる (2 か所に持つと食い違う)。2026-11-24 に 1.5 の書き直し (議題 15) の番号と文へ付け替えた ——
@@ -283,7 +286,21 @@ def self_test():
     for name, text, expected in boundary_cases:
         if gap_losses(text) != expected:
             failed.append(name)
-    return len(cases) + len(boundary_cases), failed
+    # 同じ禁止・条件を 80 桁で折ったときの見落としと、許諾への誤検出を対照する。
+    deontic_cases = [
+        ("sale restriction", "You may not sell the Work.", True),
+        ("wrapped prohibition", "You may\n       not sell the Work.", True),
+        ("wrapped subject", "You\r\n       may not sell the Work.", True),
+        ("wrapped condition", "only\n       if You give notice", True),
+        ("wrapped duty", "YOU ARE\n       REQUIRED to give notice.", True),
+        ("separate paragraphs", "You may\n\n       not", False),
+        ("permission", "You may\n       distribute the Work.", False),
+        ("no duty", "You need not\n       give attribution.", False),
+    ]
+    for name, text, expected in deontic_cases:
+        if any(re.search(p, text, re.I) for p in DEONTIC_468G) != expected:
+            failed.append(name)
+    return len(cases) + len(boundary_cases) + len(deontic_cases), failed
 
 
 if __name__ == "__main__":
@@ -292,6 +309,6 @@ if __name__ == "__main__":
         count, failed = self_test()
         for name in failed:
             print(f"FAIL: {name}")
-        print(f"self-test: {count - len(failed)} / {count} operative-boundary checks passed")
+        print(f"self-test: {count - len(failed)} / {count} checks passed")
         raise SystemExit(1 if failed else 0)
     print(__doc__)

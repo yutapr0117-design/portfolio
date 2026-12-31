@@ -157,7 +157,7 @@ def tools489(draft_version: str) -> tuple:
         (["discourse_posts.py", "--self-test"], r"discourse self-test: [1-9]\d* passed\n"),  # 2026-12-23・Discourse の取得・受領文・見張り
         (["clause_ref_lint.py", "--self-test-declaration"], r"declaration self-test: [1-9]\d* passed"),
         (["moved_clauses.py", "--command-self-test"], r"command-self-test: 26/26 passed"),
-        (["_lib_draft_markers.py", "--self-test"], r"self-test: 18 / 18 operative-boundary checks passed"),
+        (["_lib_draft_markers.py", "--self-test"], r"self-test: 26 / 26 checks passed"),
         (["generate_gap_census.py", "--self-test"], r"self-test: 12 passed"),
         (["measure_law_coverage.py", "--self-test"], r"self-test: [1-9]\d* passed"),
         (["find_quote_retractions.py", "--self-test-sender"], r"sender self-test: [1-9]\d* passed"),
