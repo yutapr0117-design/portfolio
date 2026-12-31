@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -149,6 +149,52 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md).
 
 **学習に許しが要ると言っているのか**: いいえ。要るかどうかは法域の法が決め、ACD は立場をとらない。要らない所では ACD に頼る必要が無く、要る所では §4.1 と §6.1 が Dedicator の許しを与える。
+
+**AI の会社の規約が「出力で競合するモデルを作るな」と言うのに、AI が書いた作品をどのモデルの学習にも使ってよいと許せるのか（2026-12-30 に足した・issue 22243）**
+
+> **English (ACD-1.4):** ACD-1.4 was written with an AI model, and so was much of the one repository whose
+> steward uses the family. The terms of AI companies forbid some uses that help a competitor. Can such a work be
+> opened to training any model?
+>
+> **ACD carries no such limit to You.** Section 6.1 permits Computational Use "for any purpose" as far as
+> the Dedicator's rights go, and Section 10.1 imposes no condition. The company's terms are a contract with
+> its customer. They are not part of ACD, and a Dedicator may not pass them on to You by contract or "any other
+> collateral means" (Section 5.2(b)). In our reading, a person who only receives the Work has not agreed to them.
+> So the licence has no field-of-use limit for OSD 6 to catch.
+>
+> **What the terms say.** Anthropic's consumer terms list, among the things a customer may not use the service for,
+> [*"To develop any products or services that compete with our Services,"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L19-L19)
+> training models included. OpenAI's wording looks at the output itself: a user may not
+> [*"Use Output to develop models that compete with OpenAI"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L31-L31).
+> Both assign to the customer whatever rights the company has in the output, "if any".
+>
+> **Three things ACD does not settle.**
+>
+> - *The Dedicator's own contract.* Whether publishing an AI-written work and inviting everyone to train on it
+>   keeps a promise made to the AI company is between those two. A Dedicator should read the terms of
+>   the account they used before applying ACD.
+> - *A right the company kept.* Anthropic's assignment is
+>   [*"Subject to your compliance with our Terms"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L23-L23).
+>   If a customer broke them, a right the company has, if there is one, may not have passed. ACD would then not
+>   reach that right (Section 2.7), and the Dedicator gives no warranty that it did (Section 13.2).
+> - *Your own account.* If You use the same company's service, You have Your own contract with it. ACD does not
+>   release You from that.
+>
+> **How another project tests this.** The Apache Software Foundation accepts AI-written contributions only if
+> the tool's terms put no restriction on the output
+> [*"that would be inconsistent with the Open Source Definition,"*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L36-L36)
+> among other conditions. A draft list on its site, dated 11 August 2026, puts Claude and ChatGPT among the tools whose terms
+> [*"contained no restriction following the generated output."*](rounds/2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt#L42-L42)
+> The list says of itself that it is not yet ASF guidance, and it is not about ACD. A reader who looks at
+> OpenAI's words "Use Output" may well disagree with it.
+>
+> This is not a point in favour of ACD. The same question arises for AI-written code under MIT or
+> Apache-2.0; ACD only makes it easier to notice, because it names training. Which terms applied when this
+> repository was written is for its owner to say. No lawyer has checked this answer.
+
+**なぜここに足すか**: 本文は学習を名指して許し、起草に AI を使ったことも自分から開示している。2 つを並べた審査者が最初に問う所なのに、規約の中身に触れた冊が無かった。
+
+**逆側**: (1) 作者の側の契約が開いたままだと自分から書く。作者が規約を破っていたとしても受け手の許しは条の上では残るが、会社が権利を持っていれば、その分は初めから届いていない。(2) 「受け手は規約に合意していない」は我々の読みで、確かめた判決は無い。(3) ASF の一覧は下書きで、OpenAI の規約が "Output" を主語にする点を ASF がどう読んだかは書かれていない。(4) 規約は変わる。ここに引いたのは 2026-12-30 に道具で読んだ片で、ほかの会社の規約は読んでいない。
 
 **届かないもの**: 他の権利者の権利（§2.7）、個人データ・肖像の法の下の許諾（§11.4・**A28**。Dedicator 自身が持つプライバシー・パブリシティ・人格の権利の主張には、許された使い方について §5.2(d) の約束が及ぶ —— §11.3 の虚偽の言明と表示は除く）、他の権利者が自分の権利について置いた opt-out（§6.2 の末・**A29**）。
 
@@ -315,6 +361,50 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 **逆側**: (1) 弱い所を自分から見せる。例外が無いことは、受け手には有利に、Dedicator には不利に働く。(2) 承認済みの本文には、法と条件の衝突を語で扱うものが在る —— MPL-2.0 の第 4 条は、法令・裁判所の命令・規則のために守れないとき *"to the maximum extent possible"* 守り、守れない所を書き残せと定め、GPL-3.0 の第 12 条は、両方を満たせないなら *"you may not convey it at all"* とする。どちらも受け手の義務の条で、許諾者の約束の条ではないが、ACD がどの形も置いていないことは変わらない。(3) MIT や Apache-2.0 にはこの約束が無いので、この問い自体が起きない。(4) 許諾に条件は付かないので、定義の 10 条のどれにも触れないと読んでいるが、これも我々の読みである。(5) 法案が通るかは分からず、対象の範囲は要約で読んだ。MPL-2.0 と GPL-3.0 の語は、Debian の `common-licenses` の写しで確かめた。
 
+**法が、受け手の許しを終わらせるよう作者に求めたら（2026-12-30 に足した）**
+
+> **English (ACD-1.4):** Suppose a recipient changes an AI model so that it no longer marks its
+> output as AI-made, and a law tells the model's maker to end that recipient's licence.
+> **ACD-1.4 gives the maker no way to end it.** No permission "terminates under it, for any reason"
+> (Section 10.4; see also Sections 4.1 and 8.2).
+>
+> **California's law came close to this, and then changed.** As passed in 2024 (SB 942), it said that a
+> covered provider who learned of such a change
+> [*"shall revoke the license within 96 hours"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L32-L32).
+> A maker bound by that text could not have used ACD-1.4 for the model. The amendment of
+> 30 September 2026 (SB 1000) lets the maker choose. Within 72 hours the maker may
+> [*"Terminate the licensees authorization"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L15-L15), or
+> [*"Notify the licensee"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L16-L16) instead. The licensee must then bring the
+> system into line or stop, and report which. If it does not, the maker reports that to the Attorney General.
+>
+> **In our reading, a maker who chooses to notify keeps both the law and ACD-1.4.** The duty to fix or stop is
+> imposed by the statute, not by the Dedicator through a contract or "other collateral means" (Section 5.2(b)).
+> The Dedicator asserts no Covered Right by sending the notice or the report (Section 5.1). The maker must
+> also tell licensees of their duties under the law. That should be written as information, not as a term of use.
+>
+> **For the recipient,** ACD-1.4 takes nothing away and shields nobody from the statute. It imposes
+> no condition (Section 10.1), so removing the marks breaches nothing in it; whether the law allows it is a
+> separate question.
+>
+> **Where this leaves a weakness.** If a law offers only termination, as the 2024 text did, a maker it binds
+> should not put ACD on that system. The covenants in Section 5 have no exception for what a law requires. The difficulty is not
+> special to ACD: in June 2026 GitHub, Hugging Face, Mozilla and Black Forest Labs objected to
+> the revocation rule on behalf of open source licensing generally
+> ([report](https://www.govinfosecurity.com/open-source-coalition-pushes-california-to-rework-ai-act-a-32067)). Not everyone agreed: a
+> [letter template](https://sfconservancy.org/static/docs/sb-1000-2026-ai-transparency-act-senator-letter.pdf) on Software Freedom
+> Conservancy's site answers that GPLv2 section 7 and GPLv3 section 12 already deal with such laws. Those sections tell a
+> recipient who cannot obey both to stop distributing. ACD-1.4 has no such section.
+>
+> **Who it concerns.** The law binds a person who makes a generative AI system
+> [*"publicly accessible within the geographic boundaries of the state"*](rounds/2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt#L24-L24). Most
+> works under ACD, such as libraries, documents and data, are not such systems.
+>
+> We read the law through a bill tracker and a law firm's compilation, not the official code, and no lawyer has checked this.
+
+**なぜここに足すか**: 終わらない許しは ACD の芯で、「法が終了を求めたら」は、そこに直に当たる問いである。当ては [`jurisdictions.md`](ACD-1.0.jurisdictions.md) §5f に日本語で在ったが、審査者の読む英語が無かった。OSI の政策担当も、2026-10 の講演でこの改正を取り上げている（[`review-readings-8.md`](ACD-1.0.review-readings-8.md) §1.522）。
+
+**逆側**: (1) 「法が終了だけを求めるなら使えない」と自分から書く。(2) 通知を選べばよいという読みは、条文の片からの我々の読みで、州の当局の見解ではない。(3) 受け手が誰か分からないとき、義務をどう知らせれば足りるかは、条文の片からは決まらない。(4) 載せる場（Hugging Face など）の義務は 2027-01-01 からとされるが、その条文は読んでいない。
+
 ### A15. 公共調達・組織のポリシーで「OSI 承認済み」が要件になっている
 
 **その場合は使えない。** ACD は**どの版も OSI 承認を受けていない**（1.0 を `license-discuss` へ投稿した段階で、承認申請の窓口である `license-review` へは未提出）。
@@ -322,7 +412,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > **English:** If your policy requires an OSI-approved licence, ACD does not qualify today, and
 > nobody should argue otherwise on its behalf. The current status is recorded in
 > `LICENSES/FROZEN.md`. Waiting, or using an approved licence, is better than spending your own
-> credibility on an unapproved one.
+> credibility on an unapproved one. If the author offers the same work under an approved licence as well, rely on that one
+> (see the question after A16).
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `statusAtFixing.osiApproved` の記録日は同じオブジェクトの date にある。固定日の記録を現在の認定状況として取り込むと、後日の変更を検出できない。調達要件を判定するときは、対象版と照会日を照合し、OSI の一覧で確認した結果を別に記録する。
 
@@ -352,6 +443,36 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 おり（ACD-1.4 は §8.3 で、§8.1・§8.4 の行為について、それらが及ぶ特許の請求項を留保しないと書く —— その逆）、丸めると SBOM が**実態と逆のことを記録する**。
 
 **Application (ACD-1.4).** An old package says only "Autonomous Commons Dedication", with no version, and an inventory tool must decide which version was applied. ACD-1.0 to ACD-1.2 counted a reference by name as sufficient notice; ACD-1.4 §16.2 counts the identifier, a tag, or a reference by name *and version* as sufficient notice (FAQ A1). A name without a version does not by itself show that 1.4 was applied, so look for the original notice, the text that came with it, or a versioned release before recording an SPDX reference. Separately, a recipient need not accept anything to hold the permission (§2.3). (A scene from another AI's (ChatGPT's) PR 4922, checked against the 1.0 and 1.4 texts on 2026-11-30, agenda 47.)
+
+#### If a project writes `MIT OR LicenseRef-ACD-1.4`, does the recipient choose, or does ACD apply anyway? (English, added 2026-12-30)
+
+> Added for issue #22169; reference material, and the owner answers in their own words. MIT stands here for any approved licence.
+>
+> **In our reading the line applies ACD-1.4, so you hold everything it gives without choosing, and the author's own MIT terms bind nobody who does not want them. What `OR` adds is a separate grant under a licence that is already approved and well known. The rows below follow that reading; the second one says where it can be argued.**
+>
+> | Question | ACD-1.4 |
+> | :-- | :-- |
+> | Must you pick one, or tell anyone? | No. The Dedication *"takes effect without any act of acceptance by You"*, and you need not know of it (§2.3). In SPDX, `OR` marks a choice between licences ([Annex D.4.2](https://spdx.github.io/spdx-spec/v2.3.1/SPDX-license-expressions/)); ACD does not wait for one |
+> | Does the line count as a notice of ACD at all? | **In our reading yes, but the text does not say so in terms.** §16.2 accepts the identifier *"ACD-1.4"* accompanying the material, and names the plain tags; it does not mention an expression with `OR`. Someone could argue that the line only offers ACD to those who pick it. A recipient who then picks ACD loses little. One who took MIT, or never chose, could not count on §§3, 5 or 8. §15.1 does not settle it: it construes this Dedication, not the author's line. **An author who wants no doubt adds the §16.1 notice** |
+> | Can the author still insist that copies carry the MIT notice? | **No.** §10.2 says you need not reproduce any notice, and in §5.1 the author promises not to assert copyright against any use of the Work. An author who wants the notice to be a duty should use MIT alone |
+> | What about files that somebody else wrote and released only under MIT? | Their notice duty stays (§2.7). The line is wrong for those files, and they need their own |
+> | Do you get the patent licence if you say you took MIT? | On the words, yes: it depends on no condition (§8.2) and on no choice (§2.3) |
+> | Under which terms do contributions come in? | Under ACD, if the line counts as a notice (second row) and the contributor does not say otherwise (§§1.9, 2.6). ACD does not put them under MIT as well. Unless the hosting service's terms do, a project that wants both should say so |
+> | Is `AND` the same? | No. `AND` means that both sets of terms apply at once (Annex D.4.3). It suits a package with ACD parts and somebody else's MIT parts |
+>
+> **Does offering MIT break the promise not to add obligations (§5.2(b))?** Not in our reading: a licence that you may ignore imposes nothing. Suing you for ignoring it would break §5.1.
+>
+> **If the two can be offered together, why ask for approval?** Richard Fontana put that to another submitter in 2013, who planned to offer GPLv3 beside a new licence:
+> [*"your software will be Open Source by definition"*](rounds/2013-10-to-12-license-review-tidepool-health-data-observed-1of2.txt#L215-L216).
+> John Cowan had written in 2008 that anything under several licences, one of them compliant,
+> [*"is obviously open source"*](rounds/2008-07-to-09-license-review-miros-licence-approval-observed.txt#L441-L441).
+> **That counts against us, and we accept it as far as it goes:** a project that offers MIT beside ACD does not need ACD to be approved in order to be open source.
+> Approval matters to the project that wants ACD alone, and to the recipient who relies on what MIT does not state, such as the patent licence (§8), and wants to know
+> whether OSI finds that those terms meet the Definition. Whether that is reason enough is for the reviewers.
+>
+> **Until then,** users whose policy asks for an OSI-approved licence can rely on the MIT side. ACD itself still does not meet such a policy (A15), and a tool may flag the `LicenseRef`. No lawyer has read this answer.
+
+**この答えの逆側**: (1) 「承認が無くても並べて出せる」は、必要性の説明を自分で弱くする。隠すと、同じ問いを審査で初めて受けることになる。(2) `OR` の行が通知として効くかを「割れる」と書いた。1.4 の試作の記録（`ACD-1.4-SECOND-CLARITY-TRIAL.md` の S7）は「適用」と読むが、理由は「受領者が ACD を選べるので効果は同じ」で、選ばない人までは答えていない。`ACD-1.5-UNIQUE-READING.md` の「一意」は 1.5 の語 *bears* についてで、1.4 の語は *accompanied by* である。どちらの記録も「結果は同じ」と読むが、ここでは、選ばなかった人の §5・§8 と、§3.1 の献呈で差が出ると読んだ。(3) Cowan 氏は議論の参加者で、Fontana 氏の文も個人の問いである。どちらも ACD に向けたものではない。(4) SPDX の頁は道具を通して読んだ（2026-12-30）。
 
 ### A17. fork / vendoring / ミラーは自由か
 

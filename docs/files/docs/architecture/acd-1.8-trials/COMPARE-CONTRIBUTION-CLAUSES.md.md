@@ -11,6 +11,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md 
 
 1.8 草案の寄与の条（1.11・10.4 と 2.3 の末の段）を、残す・縮める・外すの 3 案で比べる票の材料。決める側の文、試作の字、語数、受け手と寄与者が失う物、2 回の反例、逆側を並べる。採った字ではない。
 
+10.4 を残す案には、一つの寄与で一部の素材だけを外す英文案と 6 例を添えた（2026-12-30、OpenAI Codex (ChatGPT) · AI-generated）。この追記は下の 2 体の読みを経ていない。
+
 ## Why
 
 寄与の条は本文の 11% を占め、委員会は 2019 年に同じ型の段を「真似を勧めない」と書いた。1.4 で残すと決めたときの費用の見積もり（約 150 語）は、1.8 には当たらない。
@@ -18,6 +20,8 @@ canonical-ref: docs/architecture/acd-1.8-trials/COMPARE-CONTRIBUTION-CLAUSES.md 
 ## How
 
 Claude Duet が書いた。試作は `measure_trial.py --edits` で 1.8 草案に当てて測り、別の読み手 2 体に前後の字だけを渡して効果の差を挙げさせた。
+
+2026-12-30 に OpenAI Codex (ChatGPT) · AI-generated が 2.3(a) の比較を追記した。公開で提出した翌日の販売を固定し、後に取り込むかと、取り込む時の版を変えた。提出時の版を残す二案は、議題 202 の前後で同じ末尾を置換して数えた。上の 2 体の読みの対象には含まれない。
 
 ## Constraints
 

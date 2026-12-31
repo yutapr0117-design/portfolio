@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ-2.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-29
+last-updated: 2026-12-30
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/FAQ.md (1 冊目・A1〜A21 / B / C と答えの前提) / LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -94,6 +94,67 @@ ACD と両立しないものを含む任意の条件で頒布することを許�
 
 **適用例（ACD-1.4）**　提出先（Dedicator またはリポジトリ）が招待した開発者に ACD の通知付きで作品を提供している場合、その開発者が取り込みを意図して送ったパッチは、リポジトリが非公開でも §1.9 の Contribution に該当しうる。同じ場所に送った資料でも、議論だけを目的とするものや、寄与ではないと印したものは定義から除かれる。
 
+<a id="refused-contribution"></a>**A23 の続き — 送った patch が断られた、または自分で取り下げた。取り込まれなかったのに、手放したことになるのか。特許も出したことになるのか。**（2026-12-30 追加・issue 22217）
+
+**問いの出所**: ACD に向けて問われた記録は無い。同じ形は UPL の審査で挙がっている。Henrik Ingo 氏は 2014-04-17 に、広い特許の許諾の欠点として [*"I have licensed all of my patents to Java even if my actual patch was rejected"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L39-L41) と書き、小さな会社の開発者が 1 行の直しを送る例を続けた。UPL はその後、2015-02-20 に承認された。
+
+> **English (ACD-1.4):**
+>
+> **Yes, the patch is given when it is submitted, whether or not anyone takes it. The rest of the
+> submitter's patents are not.** This costs a contributor more than Apache-2.0 does, so we say it first.
+>
+> Section 1.9 defines a Contribution by the act of submitting: material *"that a person intentionally
+> submits ... for inclusion in the Work"*. The words describe the purpose of the submission, and nothing in
+> them asks that the material be included in the end. Section 2.6 then says that a Contribution *"is
+> submitted under this Dedication"* and that the person *"becomes a Dedicator as to that Contribution,
+> unless they state otherwise at the time of submission"*. Section 2.2 makes that irrevocable.
+>
+> | What happened | Is the patch under ACD-1.4? |
+> | :-- | :-- |
+> | The maintainer closes the pull request without merging it | Yes. Anyone who has a copy of the patch may use it |
+> | The submitter withdraws it an hour later, or deletes the branch | Yes. Deleting removes a copy; no clause takes the permission back |
+> | The submitter says "on second thoughts, all rights reserved" the next day | Yes. The words are *"at the time of submission"* |
+> | The submitter wrote "not under ACD" or "Not a Contribution" when sending it | No (Sections 1.9 and 2.6) |
+> | It was sent *"for discussion only"* | No (Section 1.9). ACD-1.4 does not say how that is shown; a draft pull request is not by itself a statement of it, so write the words |
+> | It was pushed to the wrong repository by mistake | We read this as no. Section 1.9 asks for a submission made *"for that purpose"*. The submitter may have to show the mistake |
+>
+> **Patents.** The concern raised about UPL was that a refused one-line patch would license a whole
+> portfolio. ACD-1.4 does not do that. The submitter is a Dedicator *"as to that Contribution"* only, so
+> the Work they license is the patch, and Section 8.1 reaches a claim only where the infringement is
+> *"caused by subject matter contained in the Work"*. A patch that carries a complete patented method does license
+> that method. A spelling fix licenses nothing of value. Section 8.4 adds features that a model takes
+> from the content of the patch. An employee who has no authority over the employer's patents does not
+> give them (Section 1.4: *"to the extent that person or entity holds or may hold"* them).
+>
+> **The project owes nothing in return.** Section 2.6 obliges no Dedicator to accept anything, and Section
+> 13.3 gives no duty to keep the pull request online.
+>
+> **Compared with approved licences:**
+>
+> - **Apache-2.0 is lighter on the submitter.** Its Section 5 also attaches to a Contribution
+>   *"intentionally submitted for inclusion"*, but the copyright and patent licences come from "each
+>   Contributor", and a Contributor is a person on whose behalf a Contribution has been received
+>   [*"and subsequently incorporated within the Work"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L23).
+>   Its words leave open what a refused patch is licensed for.
+> - **MPL-2.0 does not wait for the merge either.** The licences for a contribution [*"become effective for
+>   each Contribution on the date the Contributor first distributes such Contribution"*](rounds/2011-12-license-review-mpl2-fogel-submission-text-contributor-version-observed.txt#L209-L211).
+>
+> **Why ACD does it this way.** A recipient who finds the patch in a pull request, a mailing list or a
+> training corpus cannot tell from the file whether it was merged. A permission that depended on that
+> would have to be researched file by file.
+>
+> **Later versions keep the rule and warn first.** ACD-1.6 treats a submission as a Contribution only if
+> the place of submission shows, before it is sent, a notice that says submitted material is dedicated and
+> that this includes a patent licence (its Section 1.11). Its Section 2.3, where it sets what a
+> Contribution is taken to be combined with, names the case in words:
+> *"if that Contribution was never included in it, when that Contribution was submitted"*. ACD-1.4 has
+> no such warning. No lawyer has read this answer.
+
+**なぜこう答えるか**: 「提出の時に別段を述べればよい」だけでは、断られた後に気づいた人への答えにならない。先に「なる」と言い、Ingo 氏の懸念のうち当たらない側（会社の特許の全部）と当たる側（patch そのもの・予告が無いこと）を分ける。
+
+**逆側**: (1) 取り込まれなかった物まで取り消せずに手放させるのは、寄与者に重い。Apache-2.0 の定義には取り込みの語が在るので、「承認済みと同じ」とは言えない。(2) 1.4 は、提出の前に知らせることを求めない。通知は寄与先に置かれていれば足り、読まなかった人も Dedicator になる読みが立つ。(3) 「patch の Work は patch だけ」は §2.6 と §1.4 からの我々の読みで、寄与がプロジェクトと組み合わさって初めて侵害になる場合の割れ（正誤表 E95）は、断られた patch にも残る。(4) 非公開の宛先へ送った patch が、§8.1 の *"as made available by the Dedicator"* を満たすかは、1.4 の字では決まらない。(5) Apache-2.0 の側は定義の字だけの読みで、公式の解説や判決は当てていない。MPL-2.0 は 2011-12 に提出された本文の写しで、公表版と照合していない。(6) Ingo 氏は決める側ではない。
+出す版を替える日は、条番号（1.6 の本文では 1.11・2.3・10.4）と表を当て直す。
+
 ### A24. 「無保証・免責」は、消費者保護法のある国でも本当に効くのか
 
 **全部そのまま効くとは限らない。そう書いてある。** §14.1 は故意・重過失・死亡・人身傷害の責任を、適用法が排除を認めない場合に限って先に除き、残りを "TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW" と条件を付けて免責する。§14.2 は「適用法が排除を認めない責任は、その法が認める最大限まで制限され、§14 の残りは効き続ける」と述べ、さらに、§2.5・§5・§8.6・§12.2 の約束に反して請求を主張し、または権利を行使した Dedicator の責任を限らない（§13.1 の無保証はこの句をどの版でも持たない —— 2026-11-24 に本文に当てて訂正。旧文は §13.1 も持つと書いていた）。
@@ -137,6 +198,53 @@ Maine の例は、主に個人・家族・家庭用に使用・購入される�
 耐えると我々は読む（1.0〜1.3 には無い）。1.6 草案の 8.2(a) は、この種の責任を条件なしに外している。
 **確立していないこと**: ACD が約款や消費者契約に当たるか、どの法域で §14 のどこまでが残るか。法律家は読んでいない
 （[`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) の問い 9・[`ACD-1.0.jurisdictions-2.md`](ACD-1.0.jurisdictions-2.md) §3）。事業として適用する人は、ここを自国の法律家に確かめる。
+
+**本文は英語だけだ。フランス語で書けと求める法が在る所で、誰かがこの本文を外せるのか（2026-12-30 に足した・issue 22245）**
+
+> **English (ACD-1.4):** ACD has one official text, in English (Section 15.4), and there is no French version.
+> Some laws require certain contracts to be in French.
+>
+> **In Quebec this could matter, and the weak points are contributions and the disclaimer.** The permissions a
+> recipient relies on are the least exposed part.
+>
+> *What the law says.* Article 55 of Quebec's Charter of the French Language requires
+> "contrats d’adhésion", contracts drawn up by one side and not open to negotiation, to be in French. A version
+> in another language binds only if the French version was handed over first and the parties then expressly
+> chose the other one ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L16-L18)).
+> If that was not done, the person who did not write the contract can ask a court to annul it without proving harm;
+> the author can defend by proving that there was none
+> ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L25-L28)). Terms that break the rule cannot be used by
+> their author, but can be used against them
+> ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L30-L32)).
+>
+> *Does it reach ACD?* We do not know. Section 2.3 asks nobody to accept anything, so ACD may not be a contract
+> at all. We have read no Quebec decision on a public licence. If a court did treat it as such a contract:
+>
+> - *Someone who uses the Work* keeps what the Dedicator gave, because only the user, and not the Dedicator, could raise the point.
+> - *The Dedicator* might not be able to rely on Sections 13 and 14 against that user.
+> - *Someone in Quebec who sent a contribution* is the hardest case. Section 2.6 puts the contribution under
+>   terms the contributor did not write. If they had those terms annulled, their part would no longer be covered, and
+>   later users would lose the permission for it.
+>
+> **In France** the rule we found that speaks of contracts covers those of public bodies and of private bodies with a public-service task: they
+> must be in French, and a party who broke that rule cannot use a foreign-language term to the other's
+> detriment ([copy](rounds/2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt#L38-L41)). A separate rule asks for French when goods, products or
+> services are offered and their warranty terms described; we have not found how it applies to free software.
+>
+> **What to do.** A project that takes contributions from Quebec can offer a French translation first and ask the contributor to say
+> that they choose the English. Section 16.4 allows a translation under the ACD name if it says that it is one and that
+> the English prevails; whether that last statement holds against the contributor is also open. A public body in
+> Quebec that needs a French text has better choices. OSI approved three French-language licences from
+> Quebec's government in 2016, among them the permissive LiLiQ-P-1.1; the Board's minutes give as the main reason for submission
+> [*"to provide native French language licenses"*](rounds/2026-12-24-osi-board-minutes-2016-01-13-snapshot.txt#L78-L78).
+>
+> The same question arises for any licence that exists only in English, so it is no reason to prefer ACD or to avoid it. None of
+> the ten OSD criteria speaks of the language of the text. We read the laws on a university's and the language office's pages, not in the
+> official publication, and no lawyer has checked this answer.
+
+**なぜここに足すか**: 免責が読まれた国でそのまま効くとは限らない、というこの問いの、言語の側の場合である。民法の申込みの規則は [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md) に在るが、言語の規則はどの冊にも無かった。
+
+**逆側**: (1) 寄与が外れうる場面を、自分から 1 つ増やして見せる。(2) 「利用者の許しは残る」は、204.23 条を作者の側だけを縛る文と読んだ我々の読みである。(3) 附合契約に当たるか、州とのどんなつながりが要るか、規則の例外が何を外すかは確かめていない。(4) 2016 年の承認は言語の必要が認められた例で、ACD はその必要に応えていない。
 
 **Application (ACD-1.4).** The Dedicator asserts a covered patent contrary to §8.6 and invokes the general limitation of liability. Does §14 answer every damages question in its favour? Section 14.2 excludes liability for assertion or exercise in breach of specified covenants from the limitation, expressly listing §8.6. The carve-out removes that limitation. It does not determine breach, loss or the remedy available in a jurisdiction. [§14.2](ACD-1.4.txt#L594-L599)
 
@@ -396,6 +504,44 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 **Application (ACD-1.4).** A distributor wants to authorize its production contractor before the contractor receives any copy. Does ACD require every authorization to pass through the original author? The Covered Rights licence is expressly sublicensable and transferable. A recipient exercising permission can also have rights directly from the Dedicator. Identify which route is being invoked and the rights that the Dedicator held in the first place. [§4.1](ACD-1.4.txt#L222-L224)
 
 **適用例（ACD-1.4）**　配布者が作業を委託するとき、§4.1 の Covered Rights の許諾は再許諾も移転も認めている。委託先が配布者から再許諾を受ける場合と、自ら許しを行使する者（§1.6・§4.6 の You）として適用者の許諾を直接行使する場合のどちらかを確認する。いずれも出発点は適用者が持つ権利である。
+
+#### A30 の続き —— 作者が次の版から ACD をやめて閉じた製品にしたら、何が残るか（2026-12-30・issue 22233）
+
+> **English (ACD-1.4):** *Can the owner of a project stop using ACD and close the next version? What happens to the contributors' code?*
+>
+> **Yes, the next version can be closed. The versions already published stay free for everyone, for good. The contributors' code can go into
+> the closed product too, and no contributor agreement is needed for that. ACD-1.4 does not prevent it. If that is what you want to
+> prevent, choose a copyleft licence.**
+>
+> | Part | After the owner closes the next version |
+> |---|---|
+> | Versions already published under ACD-1.4 | The permissions stay (§§2.2, 10.4). Anyone may continue from the last one, under any terms (§4.5). The owner need not keep it online (§13.3), so keep a copy. The project's name may be a trademark, and ACD gives no right in it (§11.1) |
+> | What the owner writes from then on | Not covered. The Work is only the material to which the Dedicator applied the Dedication (§1.3) |
+> | The owner's **own** earlier code, inside the closed product | **It stays free.** The owner's terms may not restrict it, by §5.2(b), the last sentence of §4.5, and the last paragraph of §5.2 (*"A copy of the Work ... contained in that material remains the Work"*). Two limits remain: that paragraph does not reach the terms of a service through which the owner runs the Work without handing over a copy, and §5.2(b) keeps the owner's trademarks and any payment You agreed to make |
+> | The **contributors'** earlier code, inside the closed product | The owner may put restrictive terms on the copy it sells, like any other recipient (§4.5). Each contributor's own permission still reaches the buyer directly (§4.6) |
+> | A patch sent after the notice is taken down | Not a Contribution. §1.9 asks for a place that offers the Work *"with a notice of this Dedication"* |
+>
+> **The practical limit.** The owner owes the buyer neither the source nor a notice (§10.2). A buyer who gets only a compiled program may not know that
+> part of it is free, and cannot easily take that part out. The earlier published source is what makes the permission usable.
+>
+> **This objection was made to another licence. Does it apply here?** Bruce Perens gave it in 2018 as the main reason to reject C-FSL 1.1, a text that was never approved. That text let
+> *"an arbitrarily chosen group"*, the original licensors, [*"take the work of others private and release it"*](rounds/2018-10-license-review-cfsl-phipps-open-issues-observed.txt#L49-L49)
+> on terms that are not open source, without the [*"process of a contributor license agreement"*](rounds/2018-10-license-review-cfsl-phipps-open-issues-observed.txt#L51-L51).
+>
+> - **The first half does not apply.** ACD-1.4 chooses no group. A contributor, a competitor or a stranger may do with the whole project exactly
+>   what the owner may do (§4.5). The one person with less freedom over a piece of code is the person who dedicated it.
+> - **The second half does.** A contributor gives the permission by submitting (§2.6), with nothing to sign. MIT and BSD projects run the same risk.
+>   ACD goes further than they do, because the closed product need not even name the contributor. A project should say this where it receives
+>   patches.
+>
+> **Compared with other licences.** Under MIT the owner may close its own earlier code in the new product as well; under ACD-1.4 it may not. Under the GPL, an owner who
+> holds no agreement from the contributors cannot close their code at all. ACD-1.4 is a little stronger than MIT for users, and much weaker than the GPL for
+> contributors.
+>
+> No lawyer has checked this.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Perens 氏の文は、Simon Phipps 氏（当時の理事）が 2018-10-15 に未解決の点をまとめた通の中の引用で、氏自身の通ではない。C-FSL が承認されなかった理由をこの 1 点とは書かない（同じ通は起草の粗さと準拠法の条も挙げる。経過は [`ACD-1.0.review-readings-2.md`](ACD-1.0.review-readings-2.md) の §1.230）。OSI の理事会は 2021-01-19 の声明（<https://opensource.org/blog/the-sspl-is-not-an-open-source-license>）で、会社が条件を選び直すこと自体は認め、オープンソースと名乗り続けることと、外の寄与が閉じた製品に入ることを批判した —— この段は要約の道具を通して読んだもので、逐語の写しは置いていない。
+**逆側**: (1) 「どんな条件でも配ってよい」は §4.5 の目的そのもので、寄与した人を守らないことの裏返しである。隠さずに言う。(2) 自分の古い部分を縛れないという約束が、閉じた製品の中でどこまで裁判で通るかは確かめていない。部分に分けられない製品では争いになる。(3) 法が作者に残す撤回の権利（A9）は、この表の 1 行目の外に在る。(4) 1.5 から後の版は条の番号も語も違うので、出す版を替える日に当て直す。
 
 ### A31. モデルの重みを営業秘密として守ってきた。ACD を付けて公開すると、営業秘密はどうなるのか
 

@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-28
+last-updated: 2026-12-30
 canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -191,6 +191,9 @@ checked them ourselves. On that report, termination on notice and nullity are di
 fixed and indefinite terms are different categories. Which classification would an ACD grant receive,
 including a grant linked to the relevant rights' duration? The cited case is not about public licences,
 and we have still not checked the Italian provisions on agreements of no fixed duration.
+**Updated 2026-12-30:** Poland has a statutory rule of this kind (Copyright Act, Article 68; passages in
+`rounds/2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt`). Can its
+*"if the contract does not say otherwise"* be met by §4.1's *"irrevocable"* and §2.2, and would the rule reach §5.1?
 
 (l) A licence against a later purchaser in the United Kingdom (added 2026-11-29). *CDPA section 90(4), the cases and our reading for (l) are in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 1: the law side" (moved unchanged on 2026-12-03, when this file stood at 986 of its 1,000 lines). What it asks:* First, is a paid exclusive licensee a *"purchaser"* for section 90(4)? Second, what inquiries must a purchaser of copyright in publicly distributed software reasonably make? Third, does §5's covenant not to sue count as a *"licence"* for section 90(4) at all? Fourth, who bears the burden of proof when the purchaser's exception is litigated: does the two-stage allocation that an 1872 land case gives the plea of purchase for value without notice apply to a statutory exception such as section 90(4)?
 

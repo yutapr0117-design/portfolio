@@ -755,6 +755,7 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-27 | ドイツ法 | **観測（肖像の死後 10 年の遺族の同意・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-de-kunsturhg-22-relatives-snapshot.txt` |
 | 2026-12-27 | ドイツの管理団体 | **観測（管理団体が会員のために TDM の留保を宣言した文書・PDF から手元で取り出した。法令ではない）** | `2026-12-27-de-gema-tdm-reservation-7-2-snapshot.txt` |
 | 2026-12-27 | opensource.org・SPDX | **観測（OSD 5 の注釈の輸出規制の 2 文と、承認済みの CDDL-1.0 第 9 条・RPSL-1.0 第 12.7 条の輸出の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-osd-5-annotation-export-cddl-9-rpsl-12-7-snapshot.txt` |
+| 2026-12-29 | ポーランドの法 | 観測（ポーランドの著作権法 66 条と 68 条・WIPO Lex の英訳と arslege.pl の原語・判決を伝える法律事務所の記事と 2021 年の解説・WebFetch の逐語の片で、バイト単位の写しではない） | `2026-12-29-pl-copyright-act-66-68-licence-five-years-termination-snapshot.txt` |
 | 2026-12-28 | J-PlatPat | **観測（日本の商標の登録簿の、語「ＡＣＤ」で引いた 4 件と、うち 2 件の指定商品・J-PlatPat の頁をブラウザで開いて読んだ逐語の片で、バイト単位の写しではない）** | `2026-12-28-jp-trademark-register-acd-snapshot.txt` |
 | 2026-12-27 | 日本法・EU の指令 | **観測（録音・録画・複製の定義と、放送の許しに録音・録画が含まれないと定める条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-27-jp-chosakukenho-2-63-4-91-98-103-eu-fixation-reproduction-snapshot.txt` |
 | 2026-12-27 | 米国の判決 | **観測（米国第 9 巡回区の判決 Doe v. GitHub・2026-09-16・17 U.S.C. §1202(b) の output の理論と、判断されなかった学習の段の理論・WebFetch の逐語の片で、バイト単位の写しではない・EFF の頁の写しから）** | `2026-12-27-us-ca9-doe-v-github-1202-output-theory-snapshot.txt` |
@@ -766,3 +767,8 @@ canonical-ref: LICENSES/rounds/README.md (置き方の規約と、分冊の一�
 | 2026-12-28 | SPDX が保持する OSI 承認済みのライセンスの本文（56 本） | **観測（解釈の規則を持つ 8 本は全部「起草者に不利に読む規則を外す」型・「受け手に有利な読みが勝つ」型は 0・"AS IS" の文に data を名指すのは Unicode-3.0 の 1 本で対象そのもの・許諾の外の出力や結果まで免責を広げる本は 0 のスクリプトの数え・9 本の行を byte のまま・1.8 の §9.1 と §8.1 の案の前例）** | `2026-12-28-approved-licences-construction-rule-and-warranty-scope-spdx-snapshot.txt` |
 | 2026-12-29 | opensource.org | **観測（OSI の Open Standards Requirement 2006-07-24 の特許の基準「許諾か、不行使の約束」と、承認済みの CeCILL 2.1 の受諾と特許の条・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-29-osi-osr-patent-promise-cecill-2-1-acceptance-snapshot.txt` |
 | 2026-12-29 | `license-discuss` | **観測（OVPL の不承認の告知と翌日の返信 —— Nelson 氏、決定の前の Radcliffe・Rosen・Perens 各氏の見方、本文の改変についての Nelson・Behlendorf 両氏の各 1 通・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-29-osi-ovpl-decision-2005-original-contributor-snapshot.txt` |
+| 2026-12-29 | 米国・日本・ドイツの法 | **観測（見た目の請求 —— 米 15 U.S.C. 1125(a)(3) の trade dress・日本の不正競争防止法 2 条 1 項 1 号と 3 号・19 条の 3 年・独 UWG 4 条 3 号・WebFetch の逐語の片で、バイト単位の写しではない）** | `2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt` |
+| 2026-12-30 | Apple・Google の開発者向けの契約 | 観測（Apple の標準の利用許諾と自前の利用許諾の最低条件、Google Play の配布契約 5.3 の短い逐語の片・WebFetch 経由で、バイト単位の写しではない） | `2026-12-30-app-store-user-terms-apple-google-play-snapshot.txt` |
+| 2026-12-30 | カリフォルニア州法 | 観測（カリフォルニア AI 透明性法の受け手の条の短い逐語の片・改正後と成立時・CalMatters と Orrick の編纂・WebFetch 経由で、公式の条文でもバイト単位の写しでもない） | `2026-12-30-us-ca-sb-1000-ai-transparency-licensee-notice-snapshot.txt` |
+| 2026-12-30 | AI の会社の規約・ASF | 観測（Anthropic と OpenAI の利用規約の、競合するモデルの制限と出力の権利の譲渡の短い片・ASF の生成 AI の指針と下書きの頁の片・WebFetch 経由で、バイト単位の写しではない） | `2026-12-30-ai-provider-terms-output-competing-models-snapshot.txt` |
+| 2026-12-30 | ケベック州法・フランス法 | 観測（ケベックのフランス語憲章 55・204.18・204.21・204.23 条とフランスの法 94-665 号 2・5 条の短い片・大学と OQLF の頁・WebFetch 経由で、公式の条文でもバイト単位の写しでもない） | `2026-12-30-qc-charter-french-language-55-204-fr-law-94-665-snapshot.txt` |

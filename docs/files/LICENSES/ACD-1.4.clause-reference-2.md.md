@@ -17,7 +17,7 @@ canonical-ref: LICENSES/ACD-1.4.clause-reference.md / LICENSES/ACD-1.4.txt / LIC
 
 ## How (usage)
 
-§9〜§16 の条の行を読む・直す・errata を足すときはこの冊。§0（本書の性質と凡例）と §1〜§8 は元の冊に在り、元の冊の末尾の見出しがここを指す。
+§8〜§16 の条の行を読む・直す・errata を足すときはこの冊（§8 は 2026-12-30 に移した）。§0（本書の性質と凡例）と §1〜§7 は元の冊に在り、元の冊の末尾の見出しがここを指す。
 
 ## Constraints
 

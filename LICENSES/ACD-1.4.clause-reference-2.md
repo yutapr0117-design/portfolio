@@ -3,12 +3,128 @@ file: LICENSES/ACD-1.4.clause-reference-2.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
 last-updated: 2026-12-30
 reachable-via: ACD-1.4.clause-reference.md
-canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§8 と、この文書の書き方の説明)
+canonical-ref: LICENSES/ACD-1.4.txt (この文書が説明する確定版・唯一の権威) / LICENSES/ACD-1.4.clause-reference.md (§0〜§7 と、この文書の書き方の説明)
 ---
 
-# ACD-1.4 — 逐条リファレンス（§9〜§16）
+# ACD-1.4 — 逐条リファレンス（§8〜§16）
 
 `ACD-1.4.clause-reference.md` から 2026-11-30 に切り出した後半（§9〜§16）。**節と行の本文は 1 字も変えていない。** 書き方・本書の性質・凡例は元の file の §0 に在る。切り出したのは、凍結した 1.4 の逐条が後から見つかる errata を条の行に足し続けて byte の advisory（Check 495）を越えたため。
+
+§8 は 2026-12-30 に同じ理由（byte の上限・Check 495a）で元の file から移した。節と行の本文は 1 字も変えていない。
+
+## §8. PATENT LICENCE AND COVENANT
+
+特許。**CC0 が明示的に除外した部分**であり、学習済みモデルと出力にまで及ぶ点が新しい。許諾（§8.1 / §8.4）と不行使の約束（§8.6）の 2 本の足を持つ。1.4 草案は許諾の目的語を請求項から行為へ移し（E64・T17）、届き方を §8.3 で 1 回だけ定め、§8.6 を §5 と同じ並行の約束にした（E42）。§8.4 が出力まで届くべきか（E6）は、検討して狭めないと決めたうえで開いたまま残っている。
+
+| 条 | 定めること | なぜ必要か / 無いとどうなるか |
+|---|---|---|
+| **8.1** | Dedicator が保有・支配する（現在・将来の）特許クレームのうち、その行為が侵害することになるものの下で（[*"under every patent claim owned or controlled by the Dedicator, now or in future, that those acts would infringe"*](ACD-1.4.txt#L388-L395)）、Work と *"anything derived from it"* を製造し、製造させ、使用し、申出をし、販売し、貸し渡し、賃貸し、輸入し、輸出し、保管し、所持し、*"otherwise practise or transfer"* する（行為の列挙は T94 で各国の特許法の語に揃えた。*offer* は販売の申出に限らない）、全世界・無償・非独占・取消不能・永久・再許諾可能・譲渡可能のライセンス。侵害が、Dedicator が提供したままの Work に含まれる主題に起因する場合に限る。この限定は 1.0 からある。語は *"every"* だが、届くのは掲げた行為が侵害する請求項のうちこの限定の内側だけで、Dedicator の「全特許クレーム」の許諾ではない。1.4 草案は許諾の目的語を請求項から**行為**へ移し（E64・T17）、定義の無い「derivative」を平易な語へ改めた（E41） | CC0 が明示的に**除外**した部分で、ACD と CC0 を分ける最大の差。1.0〜1.3 では行為が請求項を選ぶ関係節にあるだけで、Work を使わない者が「拾われた請求項」の許諾を主張する読みを語で閉じられなかった（E64）。E41 は、法域で意味の変わる著作権の「derivative work」を特許の許諾に持ち込まないため。**逆側**: 行為を列挙すると、国の法が名指す行為（輸出・貸渡し＝特許法 2 条 3 項、所持＝PatG 9 条）が漏れうる。*"otherwise practise"* はそのために置いたが試されておらず、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 2(g)）として開いている。*sublicensable* を §4.1 と同じく残す理由と逆側は §4.1 の行に書いた（Rosen 氏 2014・`review-readings.md` §1.208・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.38）。**有利な材料**: 今の委員の Piana 氏は CC0 の特許の議論で *"if we start saying that a license that limits its scope to the copyright domain would qualify as "open source", then we will go down a very slippery slope"* と書いた（2012-03-06・`review-readings.md` §1.213）—— §8.1 は特許を許諾し、CC0 を止めた側に立たない。**許諾者の特許が空になる懸念への答え**: Cowan 氏は、許諾が何にでも伸びるなら *"an unscrupulous person wishing to practice absolutely unrelated patent B would simply have to add an utterly irrelevant module to the licensed software"* と書いた（`license-discuss` 2002-11-22・Apache-2.0 の前夜・`gap-measurements.md` §1.161）。§8.1 の *"subject matter contained in the Work as made available by the Dedicator"* はこの懸念に答える形で、Rosen 氏の OSL の *"embodied in the Original Work as furnished by the Licensor"* と同じ先例を持つ。**欠陥（errata [E89](ACD-1.0.errata-2.md)・[E91](ACD-1.0.errata-2.md)・[E95](ACD-1.0.errata-2.md)）**: E89 —— *"as made available by the Dedicator"* は、主題をいつ測るかを決める語だが、写しを誰から受けたかを決める語とも読める（§1.6 と §4.6 がどの経路で受けた人も You とするので、この読みは弱い・重さ Low to Medium）。E91 —— 所有する claim は、別の契約が許諾を禁じていても（既に独占許諾した場合など）語の上で許諾される（*controlled* には E39 の定義があるが *owned* には無い）。検討の上そのまま（重さ Low・採用者の側の問題）—— 許諾できる claim（*licensable*）の形にすると、職務発明の法定の補償（ドイツの ArbnErfG・日本の特許法 35 条）のような他人への支払いで所有者の claim が落ちるので、所有する claim は条件なしに入れ、既に独占許諾した所有者は適用の前に確かめる。逆側: そういう所有者はどちらかの約束を破り、本文はそれを警告しない。E95 —— §2.6 の寄与の claim が、寄与だけでは侵害されず、寄与を出した先の素材と組み合わせて初めて侵害されるとき、許諾の外と読める（重さ Medium）。逆側: *"caused by"* は「だけ」と言わず、§15.1 は受け手に広い読みを取るので、組み合わせた project は届く見込みが高い。ただし §8.4 は *"results, in whole or in part"* と言い §8.1 は言わないので、その差を意図と読む人はいる。1.5 草案は E89 と E95 を閉じ（CHANGES の 5）、E91 は検討の上そのまま（草案の冒頭の Still open）。 |
+| **8.2** | §8.1・§8.4 のライセンスは**条件なし**で、Dedicator は**本 Dedication の下では**いかなる理由でも**終了できない**（*under this Dedication*・T85。法が残す撤回 —— 贈与の忘恩による撤回など —— について本文は述べない）。You が Dedicator その他の者に対して特許訴訟を提起し、またはそれに参加したことも理由にならない（§8.2 の [*"This Dedication contains no patent retaliation provision."*](ACD-1.4.txt#L397-L405)）。1.2 で「不在は意図的」という表明を**理由の形**へ改めた。報復条項は既に与えた許可への条件として働き、§10.1 は条件を認めないので、不在は本 Dedication の構造から従う、という理由である（効力は不変） | Apache-2.0 3 条の防御的終了とは逆の設計。条件を 1 つでも入れると §10.4（*"No permission granted by this Dedication terminates under it, for any reason"*、理由は *"because it attaches no condition to any permission in respect of the Work"*）が崩れる。1.2 の記録によれば、「意図的である」と言うだけでは適合の問いに答えたことにならない。理由の形なら、読み手が §10.1 を見て自分で確かめられる。**逆側**: 手放しているのは licensor を守る機構の方である。理由の文の費用は +30 語（長さ・B3） |
+| **8.3** | [*"Sections 8.1 and 8.4 reach a patent claim only as to the acts they describe."*](ACD-1.4.txt#L407-L409) で届き方を 1 回だけ定め、両条が届く請求項を、**その行為について**、本 Dedication のどこも留保・温存・不変のまま残さないと述べる（*"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."*。T99 で *as to those acts* を足し、句を主語の直後に置いて 3 つの動詞すべてに掛けた。足す前は第 2 文が行為の限定を持たず、請求全体を残さないと読める余地があった）。この 2 文は、§8.1・§8.4 が届く請求項と行為に範囲を結び、その範囲について本 Dedication の他の語を特許の留保として読ませない。著作権だけを与えて特許を残すことへの理由づけは、削除前の第 3・第 4 文の説明であり（1.0〜1.3 はその結果を生む読み方を**拒絶**していた。1.4 で外した・T71・E85）、確定した §8.3 自身は述べない。1.4 草案は、留保しない対象を「Work についての特許権」から「両条が届く請求項」へ改め、E64（T17）で届き方を行為の単位にそろえた。その後この語を独立の第 1 文にし、届き方をここで 1 回だけ定めた（§6.1・§11.4 は請求項の単位の短い語のまま） | 著作権だけ与えて特許を残すと、受領者は露出したままになる（CC0 4(a) 型の結果）。これが §8.4 の存在理由そのもの。届き方を請求項の単位でしか述べないと、ある出力で §8.4 が届いた請求項について、Work の内容から生じていない別の出力まで §6.1 が許すと読めた（§11.4 も同じ請求項の単位の語を持つ）。旧文の「Work についての特許権」は、§8.4 が外す請求項まで含むと読めた。**逆側**: CC0 の除外と対比する語が少し弱くなる。**1.4 で第 3・第 4 文を外した**（T71・E85・`ACD-1.4-THIRD-CLARITY-TRIAL.md` の 15.7 節）: 理由の文が *software* を名指し、解釈の規則をソフトウェアの Work に限る読みを生んだ（E78 と同じ型）。曖昧なときの向きは §15.1 が持ち、説明は前文に残る |
+| **8.4** | §8.1 の条件で（[*"on the terms of Section 8.1"*](ACD-1.4.txt#L411-L425)）与える特許ライセンス。対象は、Work を Computational Use に供すること、および**モデル・パラメータ集合・重み・埋め込み・出力・その他のデータで、それぞれ Computational Use から生じるもの**（T95・T96）を製造し、製造させ、使用し、申出をし、販売し、貸し渡し、賃貸し、輸入し、輸出し、保管し、所持し、その他実施・移転すること（行為の列挙は T94 で各国の特許法の語に揃えた）で、その行為が侵害することになる、Dedicator が保有・支配する現在・将来の請求項（*"owned or controlled by the Dedicator"*）に及ぶ。§8.1 の明確化ではなく *"a grant in its own right"* である。§8.1 の「Work に含まれる主題」の限定は *"deliberately absent"* とする。Work に足した機能は、手で足しても自動処理で足しても §8.1 だけが決める（*"Section 8.1 alone governs a feature added to the Work, by whatever means."*）。そのうえで、侵害する特徴が *"results, in whole or in part, from the content of the Work"* ときだけ請求項に届き、Work が教える（teaches）か具現する（embodies）特徴はそう生じたものとみなす。全部でなく一部でも足り、量の閾値は置かない（*"That is a question of causation and not of quantity"*。理由の句 *since You could not determine whether one had been crossed (Section 6.5)* は T80 で外したので、確定した 1.4 は理由を述べない（2026-11-27 訂正・確定した 1.4 の本文に当てた））。1.0 からの変更: 因果の限定（1.1 で E15 を閉じて入れ、1.4 で請求項の単位から特徴の単位へ書き換え、由来を Work の「use」から「content」へ。「in whole or in part」もこの書き換えで入った。1.1〜1.3 は Work の使用に侵害が依存する請求項に限る形だった）、行為の語を §8.1 にそろえた（E40・E64/T17）、説明文の「a derivative of it」を「derived from it」へ（E41）、*"as to the Covered Rights"*（E56）、足した機能の文（E66・T18）。1.4 では理由の文を外した（T54・−105 語・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.28）—— 必要性の文（E56 が直した文を含む）、法の未決を述べる文、§8.1 の限定が無い理由の文で、作用の文（独立の許諾・限定が無いこと）は残した。外した説明は右の列が持つ | §1.5 が特許を Covered Rights から除くので、§6.4 だけでは Covered Rights の側は許され、特許の側は露出する（1.0〜1.3 は本文の第 3 文がこれを述べていた。1.4 は外し、この結論はいまは §8.3 第 2 文 *"Nothing in this Dedication, as to those acts, reserves, preserves, or leaves unaffected any patent claim they reach."*（*as to those acts* は T99 で入った） と §6.5 が持つ（*"Any reading … is to be rejected."* の文は 2026-11-07 の「本文の読みで残った 5 件」の commit `5b1d487b` で §8.3 から外れた）。必要性で許諾を根拠づけると、述べた必要の範囲へ許諾を縮める読みが立つので外した）。訓練したモデルが「Work」か Work から派生したものかは決まっておらず、§8.1 の確認と読まれると、確かめたかった読みと一緒に狭められる —— だから独立の許諾と書く。**学習で得たモデルは一般に「Work に含まれる主題」ではない**ので、§8.1 の限定を持ち込むと救済が消える（Work 自体がモデルである場面は問 2(h) が開いている）。**逆側**（PR 5722・2026-11-30）: 訓練後のモデルにある特徴が「Work に含まれる主題」による侵害に当たるかは、モデルという種類だけでは決まらず、Work 自体がモデルである場合は §8.1 がモデルを一律に外すわけではない。§8.4 の独立性と異なる限定は、個別の Work・行為・侵害する特徴を §8.1 と §8.4 のそれぞれに当てて説明する。因果の限定が無いと、ごく少量を混ぜただけで広い許諾を主張する読みが立つ（E15）。1.1 の請求項単位の文は、生成コードが請求項を実施する場面まで外し、許諾をほぼ空にする読みがあった。E66 の文は、Dedicator が特許を持つ新機能のように、手で足せば §8.1 の末尾の限定で外れる機能が、コーディングモデルに足させると「出力」になり、そのコードが一部は Work から生じたと言えて §8.4 に戻る読みを閉じるために足した。E15（どれだけ少量か）とは別の問題である。Work で学習・fine-tune したモデルは §8.4 に残る（初案の「adapted」は fine-tune も含むので採らなかった）。Dedicator 自身が後の版で足した機能は、Work に足したものではなく Work の一部だと記録は読む（§1.3。疑いは §15.1）。Work 自体がモデルである場面を含めてこの線を保てるかは、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 2(h)）として開いている。記録が閾値を置かない理由は、多くの場合、超えたかどうかを You が判定できないからである（確定した 1.4 の本文は理由を述べない・T80。§6.5。1.1〜1.3 の「閾値は条件だから」という理由は、射程と条件を混同していたとして差し替えた）。**逆側**: 少量の Work を含む大規模モデルにも届く読みは残り、特許を持つ採用者にとって費用になる（B7）。特許の方法を説明した文書に適用すると、それで学習した者の成果物に許諾が及ぶと読める。*"teaches"* も *"feature"* も定義語ではない。閾値の無い因果の限定が働くほど明確か（同 2(b)）、外した限定を因果の限定で戻したと読まれないか（同 2(f)）、出力まで届く必要があるか（E6）は開いている。Cowan 氏 2002 の「無関係なモジュールを足して許諾を主張する」手口（`gap-measurements.md` §1.161）は、E66 の *"Section 8.1 alone governs a feature added to the Work, by whatever means"* が §8.4 の側でも閉じる。因果の限定がモデルと出力の伸びを抑えるかは法律家への問い 2(b) で開いている。**T80（2026-11-16）**: 閾値を置かない理由の句 *"since You could not determine whether one had been crossed (Section 6.5)"* を外した —— 自分のデータで学習する者は Work をどれだけ使ったかを知りうるので一部の場合に偽で、*always* を足す案は「判定できる者には閾値」の足場を作った（portfolio-50・`ACD-1.4-THIRD-CLARITY-TRIAL.md` §15.20）。**閾値を置かない理由（本文から移した）**: 特徴が Work の内容から生じたかは因果の問いで、量の閾値は因果を測らない。また、モデルを使う者は学習に Work がどれだけ使われたかを知らないことが多く、閾値は §6.5 の言う「自動の仕組みが判定できる許可」を崩す。**欠陥（errata [E91](ACD-1.0.errata-2.md)）**: §8.1 と同じく、所有する claim は既に独占許諾していても語の上で許諾される。1.5 草案でも検討の上そのまま。**例**（2026-11-30・別の AI（ChatGPT）の PR 4893 の場面を 72 が 1.4 の本文に当てて載せた・議題 47）: 同じ Work の素材を学習に使った 2 つのモデル。一方では素材がその特徴を教え、他方では開発者が学習の後に同じ特徴を独立に足した。前者は *"a feature that the Work teaches or embodies is taken so to result"* で届き、量の下限は無い。後者も、同じ Work がその特徴を教えるか含むなら、このみなしの文で届く —— 独立に足したことは、それだけでは外す理由にならない。届かないのは、Work が教えも含みもせず、Work の中身から生じてもいない特徴である（素材を学習に含めただけでは、その事実を示せない）。§15.1 の広く読む向きは、欠けた事実を補わない（2026-11-30 訂正: 旧文は後者を届かないと書いていた）。特許を Dedicator 以外が持つなら §8.5 の所有・支配も問う |
+| **8.5** | §8.1〜§8.4 は §2.7 に従う。Dedicator が [*"owns or controls, now or in future"*](ACD-1.4.txt#L427-L433) 請求項にしか及ばず、非侵害の表明・保証でもない。「controlled」は *"if, and only if"* の形で定義する（その時点で、他者への義務違反も支払いも無しに許諾できる権利を持つこと）。1.4 草案で定義を足し（E39）、時点の語を足し（E60）、§13.2 への案内の文を外した | 特許ライセンスの射程を誤読させないための限界表示。定義が無いと、Dedicator が所有せず、第三者に支払わなければ再許諾できない請求項や、関連会社の請求項まで control に含むと読めた（E39）。「if」だけでは十分条件にとどまり、上流へ料金を払う独占的実施権者のような通常の意味の control が残った。時点の語が無いと「適用時点に固定」と読む余地があり、同じ節の §8.1・§8.4 と食い違う（E60）。§13.1 が非侵害を含むすべての保証を否認し、§13.2 は独立した無保証の条なので、案内の文を外しても保証に隙間は生じないと読める。**逆側**: 支払いの無いことは **controls の定義の要件**であり、別の肢である **owns の要件ではない**。Dedicator が所有せず、第三者への支払いを負わなければ再許諾できない請求項は、この定義による control には入らない。一方、所有する請求項は、他者への義務や支払いがあっても語の上では owns の側に残る（E91・§8.1 の行）。その場合に有効な許諾を与えられるかは別の問いであり、支払いの有無だけで「対象外」又は「受領者に不利益が無い」とは結論できない。関連会社が持つというだけで請求項は含まれない。ただし Dedicator がその請求項を §8.5 の定義どおり支配していれば、§8.1・§8.4 の要件の範囲で届きうる。[Apache-2.0 §§1・3](https://www.apache.org/licenses/LICENSE-2.0) は Legal Entity に支配関係にある主体を含めるが、特許許諾は Contributor が許諾でき、寄与単独又は提出先の Work との組合せで必然的に侵害される請求項に限る。両者とも「関連会社の全特許」が自動的に入るわけではない。それが欠陥か（`QUESTIONS-FOR-COUNSEL.md` 2(i)）、まだ持たない権利への事前の許諾が効くか（同 1(d)）は開いている。上流に払う独占的実施権者の請求項が外に残ることは、敵対的な読み（試作 §14.26）でも反証に残り、変えない理由は §8.6 の行に書いた。Rosen 氏 *"Of course a contributor can't give patent rights it doesn't own."*（IETF の寄与の方針・2007-01-19・`review-readings-5.md` §1.403）と同じ線で、持つか支配する請求項だけに及ぶ |
+| **8.6** | §8.1・§8.4 が届く請求項を、[*"any act that those Sections describe"*](ACD-1.4.txt#L435-L443) について You に主張せず、他人の主張を許可も援助もしない**不行使の約束**。*"the covenants in Section 5"* と同じ足場に立ち、*"does not wait for either licence to be held ineffective"*。全法域**について与えられる**（*it is given for every jurisdiction*・T86。効くとは言い切らない）。You はいずれかの許諾がどの法域で有効かを判定しなくてよく、本 Dedication が許すことは、その問いにもその答え方にも依存しない。1.0 からの変更: 「無効と判断された法域で生じる」形を並行の約束へ（E42）、射程を「use」から両条の行為へ（E45）、§5 を単数から複数形で呼ぶ（E71）、判定不要の文（1.2・E26）。E71 の複数形のあと、第 2 文末の *"alongside them"* は §5 の約束とも読め、許諾と読めば「許諾が在る限りで並ぶ」とも読めたので外した（T56・−2 語・`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.31）。並んで働くことは *"does not wait"* と §2.4 第 2 文が持つ。1.0〜1.3 の第 3 文（著作権は「3 度守られている」）は、1.4 草案がまず E54 で主語を Covered Rights に、語を前文の「三つの足場」に改め、その後、説明は前文が持つとして文ごと外した（−33 語）。E54 の言い直しは 1.4 草案の本文に残っていない | 許諾という構成が否定されても実効を保つための第 2 の足場。1.0〜1.3 では約束が無効の**判断**によって初めて生じるので、その判断を生む最初の主張の時点では約束がまだ無かった（E42・#279）。特許の語で「use」は行為の 1 つにすぎず、販売・申出・輸入をする頒布者に約束が届かない読みが立った（E45・#280）。単数の「covenant」は、§5.1 と §5.2 のどちらの約束かを問わせた。§5 の約束はどれも §5.3 が述べる同じ足場に立つので、読みは変わらない（E71）。1.0〜1.3 の第 3 文は、主語の著作権が §3〜§5 の働く Covered Rights（§7.1 のデータベース権を含む）より狭く、「守られる」が Dedicator の著作権を守ると読めた（E54）。言い直した文まで外したのは、作用が第 1・第 2・最終文にあり、三つの足場は前文が述べるからで、条の中の説明の文には審査者の異議がある（#295）。前文は自らを作用条項でないと述べる（*"informative; not part of the operative terms"*）。**逆側**: 許諾と約束が同時に働く範囲は広がる。§2.4 の累積はその並存を説明するが、負担が増えないことまでは意味しない。1.0〜1.3 では無効判断まで生じなかった約束が最初の主張にも及ぶため、Dedicator は判断前の主張についても約束違反を問われ得る。これは E42 を閉じるために採った効果の変更である。同じ請求項に許諾と約束が並び立つか、約束が許諾と共に落ちるかは、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 1・2(d)）に移っただけで答えは出ていない。範囲は §8.1・§8.4 が届く請求項に結んであるので、上流に払う独占的実施権者として Dedicator が持つ請求項（§8.5 の *"if, and only if"* の外）は約束の外に残る。本文は不行使の約束を許諾とは別に置くが、約束と名付ければ常に許諾と異なる法的効果になり、上流の制約なしに与えられるとは限らない。*TransCore v. Electronic Transaction Consultants*（563 F.3d 1271, 1275–76 (Fed. Cir. 2009)・我々の写しは `rounds/2026-12-01-us-transcore-v-etc-2009-fed-cir-exhaustion-covenant-snapshot.txt`、読みは `FAQ-2.md` A35）は、和解における無条件の不提訴約束が販売を許諾し、その販売で特許が消尽すると判断した。これは ACD 全体や全法域の有効性の判断ではないが、名称だけでは二つを切り離せない反例である。**逆側**（`FAQ-2.md` A35）: TransCore の約束は 450 万ドルの和解金と交換で対価があり、無償の公の約束の取消不能性はどの判決も決めておらず、のちに委員長になった Smith 氏は TransCore の系統を *"quite murky"* と書いた（`license-review` 2016-01-21）。約束を与える権限と上流契約への適合は別に確認を要する。ACD が範囲を広げていない理由としては、上流との契約が権利行使を求める場合と B7 の費用が残る（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.26）。下流の受け手が受益者として依拠できることは、1.4 で §5.3 が明示する（T66・E83・§14.44） |
+
+### If You run the Work exactly as published, can the Dedicator still claim patent infringement? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words. It answers in ACD-1.4's own words, and no lawyer has checked it.*
+
+**For a patent claim that the Dedicator owns, or may license without breaking an agreement or paying someone (§8.5), no, as we
+read Section 8.1, when You run, copy or sell the Work by itself; that includes infringement by an equivalent. The answer is not "no" for every claim.**
+
+We know of four places where it stops. Only the first needs something besides the Work; the other three can meet someone who runs the Work exactly as published.
+
+1. *Combinations.* A claim that is infringed only when the Work is combined with something else is left open (the fourth row below).
+2. *A Dedicator who is an exclusive licensee*, and could license others only by paying the patent's owner or breaking a promise to the owner.
+   That claim is not licensed (§8.5), and the promise in §8.6 stops where the licence does. Such a Dedicator could still sue.
+3. *An application sold before the patent was granted.* The Dedicator never owns that patent, so the buyer could sue (errata E106).
+4. *A company that absorbs the Dedicator.* ACD-1.4 does not say whether the patents it held before are licensed (errata E112).
+
+*(Corrected 2026-12-29. This answer said that ACD-1.4 "leaves one case open", which the next part of this page contradicted.)*
+
+The question was put to another licence, MGB 1.0, in 2025. Its drafter wanted to hold back claims that the code
+infringes only by an equivalent. McCoy Smith, who chairs the License Committee now, wrote on 2025-02-10 that to reserve such rights against
+the code a licensor releases [*"likely violates OSD 7 explicitly or implicitly"*](rounds/2025-02-license-review-mgb-smith-cannot-contract-around-patent-exhaustion-observed.txt#L37-L39),
+since [*"the concept of open source"*](rounds/2025-02-license-review-mgb-smith-cannot-contract-around-patent-exhaustion-observed.txt#L47-L50)
+is that a user need get no further rights from the author. Pamela Chestek, a former chair, wrote on 2025-02-20, in a personal capacity, that the licensee must be free of any
+potential claim for [*"infringement under any infringement theory"*](rounds/2025-02-license-review-mgb-chestek-free-under-any-infringement-theory-observed.txt#L24-L26). Neither was writing about ACD.
+
+| The claim | ACD-1.4 | The ACD-1.7 draft (its own clause numbers) |
+|---|---|---|
+| The Work meets every element of the patent claim | Licensed: §8.1 names *use*, *make*, *sell* and the rest, for claims "that those acts would infringe" | Licensed (clause 2.3) |
+| The Work meets it by an equivalent | Licensed, as we read it. The test in §8.1 is infringement, not a literal match, and §8.3 says that nothing "reserves, preserves, or leaves unaffected" a claim it reaches, as to those acts. The word *equivalent* is not in the text | Licensed: "on any theory" (clause 2.3) |
+| You are said to help someone else infringe | Closed, as we read it: each recipient has a licence of their own (§1.6, §4.6), so a use that it covers is no infringement to help with. **The text does not say this.** United States law makes the helper [*"liable as a contributory infringer"*](rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt#L30-L30), and a reader could say that "those acts would infringe" means only the acts that infringe by themselves | "On any theory", and the promise in clause 2.5(b) also covers whoever obtains what was made |
+| The claim is met only by the Work together with something else | **Open.** §8.1 asks that the infringement be "caused by subject matter contained in the Work", and does not say whether a shared cause is enough. §15.1 prefers the reading that gives You more | Covered for what the Work "is designed, documented, or reasonably expected to be used" with (clause 2.3(a)); not beyond |
+| The Dedicator changes their mind, or You sue them | The licence stays: §8.2 allows the Dedicator no ground for ending it. Smith called one broad kind of termination clause [*"disfavored"*](rounds/2025-02-license-review-mgb-smith-cannot-contract-around-patent-exhaustion-observed.txt#L59-L60) in the same message; ACD has none | The same (clause 2.4, clause 4.1) |
+| The claim belongs to someone else, or the Dedicator may not license it without breaking an agreement or paying | **Not licensed**, if the Dedicator does not own it (§2.7, §8.5). You may have no way to see this from the Work | Not licensed; clause 2.5(b) adds a promise about some claims that the Dedicator may enforce. For a claim that the Dedicator owns but may not freely license, ACD-1.4 grants the licence and the draft gives only the promise in clause 2.5(b) |
+
+**What counts against this answer.** ACD-1.4 is frozen without the words "on any theory", which every later text has. A reviewer
+who holds to Chestek's sentence may say that the third and fourth rows fail it, and places 2 to 4 above as well. **What counts for it.** On 2025-02-14, six days before
+the message quoted above, Chestek wrote that OSI will accept a grant limited to the claims that a contribution necessarily infringes,
+[*"(alone or in combination with the preexisting software)"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90).
+That accepts a limit on combinations, though not one in ACD's words. MGB's drafter had also said that the gap was
+intended. For the claims that ACD-1.4 reaches, §8.3 says the opposite. The next part says, case by case, which gaps in ACD-1.4 were meant.
+
+**The fourth row in the United States: a rule outside the text narrows it** *(added 2026-12-30)*. The row is open on the words of §8.1. United States patent law adds a rule
+that does not depend on those words. In *Quanta v. LG* (2008) the Supreme Court held that
+[*"The authorized sale of an article that substantially embodies a patent exhausts the patent holder's rights"*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L18).
+The patents there were met only when licensed chips were combined with memory and buses from other makers, and the licence said that it gave third parties no right to such
+combinations. The patent holder still lost. Giving the article away does not avoid the rule: a court of appeals applied it to medical meters most of which had been handed out
+free (*LifeScan v. Shasta*, Fed. Cir. 2013, two judges to one). So, as we read these cases, if a Dedicator hands over a copy of the Work on a disc or in a device, and that copy already
+carries everything inventive in the claim, the Dedicator cannot use the patent to stop the recipient from running that copy with an ordinary part from elsewhere.
+
+**Where that rule stops, and the row stays open.** (1) Where the combination is itself the invention, *Quanta* does not help, and that is the case a reviewer is likeliest to put.
+It also relied on the chips having no reasonable use except in practising the patents; a program with other intended uses is a weaker case.
+(2) The rule covers the particular copy handed over: the sale [*"does not allow the purchaser to make new copies of the patented invention."*](rounds/2026-12-04-us-quanta-bowman-specht-snapshot.txt#L21)
+Most software is downloaded, so that the copy is made at the recipient's end, and nothing we read decides that case. For new copies the recipient needs §8.1 itself.
+(3) This is United States law only. (4) *LifeScan* reversed a preliminary injunction, and the dissent disagreed both on which part carried the invention and on applying the rule to a gift.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Chestek 氏の文への日本語の答えは [`SUBMISSION-MATERIALS-OBJECTIONS.md`](SUBMISSION-MATERIALS-OBJECTIONS.md) の「どの侵害の理論でも」の行に在る。ここは、そこに無かった Smith 氏の 2025-02-10 の文（均等論の留保と OSD 7）を足し、審査者が読める英語の表にした。**逆側**: 均等の行を「許諾される」と読むのは、*infringe* が均等による侵害を含むという前提に立つ。間接侵害の開いた点は [`QUESTIONS-FOR-COUNSEL.md`](QUESTIONS-FOR-COUNSEL.md) 問 2 (h4) に在る。
+**消尽の 2 段の出所と限り**（2026-12-30・Hermes）: *Quanta*（No. 06-937）は法廷意見の全文を [Cornell LII](https://www.law.cornell.edu/supct/html/06-937.ZO.html) で読んだ。*LifeScan*（No. 2013-1271・2013-11-04）は多数意見と反対意見の全文を [連邦巡回区控訴裁判所の PDF](https://www.cafc.uscourts.gov/opinions-orders/13-1271.opinion.10-31-2013.1.pdf) で読んだ（写しの外なので言い換えだけにした・取得 2026-12-30）。*Bowman*（No. 11-796）は消尽を論じた段だけを読んだ。*LifeScan* のその後の扱いと、ダウンロードで渡したソフトウェアに特許の消尽を当てた判決は調べていない。米国の外は未読。当てはめは我々の読みで、法律家は見ていない。
+
+### Where the patent licence can be read narrowly, which reading do you mean? (English, added 2026-12-28)
+
+*Reference material; the owner answers in their own words, and here above all, because the question is what the person who submits the licence means. No lawyer has checked it.*
+
+**In four of the eight cases below, the reading that gives You more is the one our records say was meant. In one, the later texts
+took a route that our errata record as narrower than the reading §15.1 favours for ACD-1.4. In three, the narrower result was
+chosen, in a later text or in ACD-1.4 itself. Anyone who presents ACD-1.4 should say all of this, and should not say that no patent right is held back.**
+
+The third column is the intent shown by later texts and by our records. The words of ACD-1.4 settle it only in the last row; elsewhere they leave it open or miss it.
+
+Reviewers have weighed the answer to this question, not only the text. About MGB 1.0, whose submitter said that some patent claims were
+meant to stay outside, McCoy Smith (who chairs the License Committee now) wrote in February 2025 that
+[*"the intent should play into approval even if the text itself doesn't effectuate the intent"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L43-L44).
+Pamela Chestek (chair until March 2025, writing in a personal capacity) told the same submitter on 2025-03-13:
+[*"when you insist that your intention is */not /*to grant all rights necessary, I am inclined to take you at your word"*](rounds/2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt#L26-L27),
+and that license-review will not approve a licence that allows a patent claim
+[*"against a user of the licensor's unmodified version of the software under any theory"*](rounds/2025-03-license-review-mgb-chestek-take-you-at-your-word-observed.txt#L19-L20).
+
+| The case | The words of ACD-1.4 | What the records say was meant | Can someone who uses the Work as published still meet the claim? |
+|---|---|---|---|
+| The copy came from a mirror, not from the Dedicator | §8.1, "as made available by the Dedicator", can be read as a limit on the channel (errata E89) | **Licensed.** The phrase was meant to fix which content counts. The 1.7 draft says "whoever supplied" it (clause 2.4) | Not on the reading meant |
+| The claim is infringed by an equivalent, or by helping others to infringe | §8.1 says "would infringe" and names no theory | **Licensed**, on our reading of "infringe"; helping others to infringe is open (QUESTIONS-FOR-COUNSEL.md, question 2). The 1.7 draft says "on any theory" (clause 2.3) | Not on the reading meant |
+| A contributor's claim that only the contribution and the project together infringe, as the project stood when the contribution went in | Open (errata E95) | **Licensed.** The 1.7 draft names it (clause 2.3, last paragraph) | Not on the reading meant |
+| A patent granted later on an application that the Dedicator had already sold | Not reached: the Dedicator never owns that patent (errata E106) | **Licensed.** ACD-1.6 and the 1.7 draft include it (clause 1.7) | **Yes, from the buyer.** The words of ACD-1.4 miss it |
+| A registered design or a utility model | Open: a Covered Right, a patent, or neither (errata E115) | **Licensed as a patent in the later texts** (clause 1.12 of the 1.7 draft), which E115 records as narrower than the Covered-Right reading that §15.1 favours for ACD-1.4 | Not on the reading meant |
+| A contributor's claim on a combination with other material that the contributor designed or expected, or that the project first infringes as it grows later; or, for any Dedicator, a claim on a combination that nobody designed or expected | Open (errata E95) | **Kept out, on purpose**, decided for ACD-1.6 (agenda 119), after ACD-1.4 was frozen; the words of ACD-1.4 leave it open (E95). The 1.7 draft keeps it out (clause 2.3) | Possibly, for a later version of the project or for such a combination; not for the Work alone |
+| A contributor's patent covers something the project already did before the patch, and the patch does not touch it | Not licensed: the contributor is a Dedicator "as to that Contribution" (§2.6), and an unrelated patch causes no infringement (§8.1) | **No recorded choice.** The later texts give the same result (clause 2.3), and one of our records wrongly said that they license it ([O31](ACD-1.0.objection-map-reasoning.md#o31), added 2026-12-29) | **Yes, from that contributor**, as before the patch. MPL-2.0 leaves the case out too; GPL-3.0 covers it |
+| A company absorbs the Dedicator and holds patents of its own | Open (errata E112) | **Kept out, on purpose**, since ACD-1.5: otherwise a merger would bind the other company's whole portfolio (clause 1.3 of the 1.7 draft) | **Yes**, on the reading the later texts chose |
+| The Dedicator is an exclusive licensee that must pay the patent's owner, or break a promise to the owner, to license others | Not licensed (§8.5), and not in the promise either: §8.6 covers only what §§8.1 and 8.4 reach, and §5.1 leaves patents to §8 | **Not licensed, on purpose, in ACD-1.4** (§8.5; errata E39): the Dedicator may not have that licence to give, and its contract may require it to enforce. That the promise does not reach it either is a gap the records treat as a defect (LH-67, closed in the 1.6 draft by T232), not a choice. The 1.7 draft adds a promise not to assert (clause 2.5(b)), with an exception for helping the owner under an earlier contract | **Yes, from that Dedicator** |
+
+**What counts against this answer.** The last two rows are cases where a user of the unmodified Work can meet a claim, and we say that the result was
+chosen. The row above them, on a patent that the patch does not touch, is a third, and there we have no record of a choice. That is the case Chestek's sentence names, unless the company that absorbs a Dedicator is not "the licensor". Simon Phipps wrote about MGB,
+also in a personal capacity, that a licence should not be approved if there is a risk, [*"especially if it is intentional"*](rounds/2025-02-license-review-mgb-phipps-all-rights-necessary-risk-observed.txt#L39-L39), that some
+rights are not delivered. The later texts could also be offered as evidence of how ACD-1.4 was understood.
+
+**What counts for it.** Carlo Piana, who sits on the committee, answered Smith that the committee
+[*"should interpret the license for what it says"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L60-L60), whatever its drafter meant. Piana made one exception, a stated goal against the OSD,
+and counted [*"carving out any rights"*](rounds/2025-02-license-review-mgb-chestek-colloquy-admissible-bad-precedent-observed.txt#L65-L65) that using the grant in full requires as such a goal; a reviewer may put the last three rows to that exception. A grant that stops at what the grantor may license is a familiar limit: MPL-2.0 grants what a contributor has the right
+to grant (its "Licensable"), and it is approved. In §5.2(c) the Dedicator promises not to argue
+that a permission is narrower than §15.1 requires it to be read, and §15.1 prefers the reading that gives You more. Whether that promise holds a
+company that absorbed the Dedicator depends on §2.8 and on the law.
+
+**問いの出所と限り**（日本語）: ACD に向けて問われた記録は無い。Smith 氏の文は、Chestek 氏の 2025-02-24 の通が引く形で写しに在る。「意図」の欄は、正誤表の行・1.5 以後の本文・試作の冊（§14.26）に書かれた理由から取った。**意図はオーナーが自分の言葉で述べる（B14）。この表はその材料で、狭い側の 3 行は後の版の本文か 1.4 の §8.5 が字で決めているので、述べなくても読める。** 表の 3 列目は後の版と記録が示す意図で、1.4 の字がそれを決めるのは最後の行だけで、ほかは開いているか届かない。2026-12-28 に本文 94fccd（Claude の照合）が直した: 意匠・実用新案の行は後の版の道が E115 の記録で受け手に狭いので「受け手に多い側が意図された」から外して 5 → 4、寄与者の行に設計・予想された組み合わせを足し議題 119 の決定と書いた、独占的実施権者の行の約束の側は LH-67・T232 の欠陥で選択ではない。**逆側**: この表を公開すること自体が、狭い読みの証拠を増やす（不利な事実 #351）。それでも書くのは、後の版の本文が同じことを既に字で決めていて、黙っていても読めるからである。
 
 ## §9. MACHINE-GENERATED MATERIAL AND AUTHORSHIP
 
@@ -79,6 +195,48 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 
 **1.8 を開いたとき（issue #21807）**: §11.2 に当たる文（1.7 草案 6.2）へ、氏が改善として挙げた [*"This section does not prohibit any lawful use."*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L90) の型の 1 文を足すかを、語数（B3）と両側で比べる。逆側: 足すと「適法な使用は約束の内か」という新しい問いが立つ。氏は同じ通で、商標の節ごと削る方がよいとも書いている（[*"improvement to the license would be to delete Section 6 altogether"*](rounds/2021-02-license-discuss-modified-apache-chestek-reasonable-customary-ambiguity-observed.txt#L52)）。
 
+### Can the Dedicator stop a version that keeps the look of the Work? (English, added 2026-12-29)
+
+*Reference material; the owner answers in their own words.*
+
+**Mostly no, with one opening. ACD-1.4 gives away the copyright in the screens and promises not to bring a claim that
+copying them is unfair. But where the look itself works as a sign of who made the product (in the United States, trade
+dress), the promise may stop short. The text never mentions trade dress, and we do not say how a court would read it.**
+
+Interfaces, icons and packaging are where this matters. A person who changes the name of a program but keeps its
+screens has done what §4.2 permits, so the question is what is left to sue on.
+
+| Kind of claim about the look | Under ACD-1.4 | Good or bad for the recipient |
+|---|---|---|
+| Copyright in the screens, icons, style sheets | A Covered Right: surrendered (§3.1), licensed (§4.1), and not to be asserted (§5.1) | Good |
+| Registered design | The words leave three readings, disclosed as [E115](ACD-1.0.errata-2.md) | Open |
+| Imitation as such, with no need to show confusion. Japan: supplying goods that imitate [*「他人の商品の形態」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L24) (the form of another's goods), for three years [*「日本国内において最初に販売された日から」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L28) (from the first sale in Japan). Germany: taking unfair advantage of [*"die Wertschätzung der nachgeahmten Ware"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L33) (the reputation of the imitated product) | **Inside the promise, in our reading.** The second sentence of §5.1 covers *"any claim or cause of action, whether now known or unknown, that treats as wrongful"* a permitted use of the Work, and this claim is under none of the four exceptions: it is not a patent, a trademark or a name, a false statement, or an agreed payment | Good |
+| The look as a sign of origin. United States: [*"trade dress infringement"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17). Japan: a [*「商品の容器若しくは包装」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L23) (a container or package) that shows whose goods they are, where confusion follows. Germany: an imitation that causes [*"eine vermeidbare Täuschung der Abnehmer"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L32) (an avoidable deception of buyers) about its origin | **It can be read two ways.** §5.1 excepts claims *"under trademark rights or rights in a name"*, and also claims *"for a false statement or representation (Section 11.3)"*; §11.3 reaches a false statement that the Dedicator *"is associated with a work"* | Bad, until settled |
+
+**The two readings of the last row.** *The promise covers it:* §11.1 lists *"any trademark, service mark, trade name,
+logo, or personal name"* and leaves trade dress out, and §15.1 prefers *"the reading that grants more to You"*. *It does
+not:* the United States statute speaks of trade dress [*"not registered on the principal register"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L17),
+which takes for granted that trade dress can be registered there as marks are, so a Dedicator can call it a trademark
+right. A careful recipient should plan for the second reading.
+
+**What the law itself takes away from the claim.** In the United States, for trade dress that is not registered, the claimant must prove that
+the matter [*"is not functional"*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L19). Japan's imitation rule leaves out a form that is [*「機能を確保するために不可欠」*](rounds/2026-12-29-look-and-feel-us-1125-a3-jp-fukyoho-2-19-de-uwg-4-3-snapshot.txt#L24) (indispensable to the function).
+
+**A worked example.** A Dedicator releases a photo editor called FOO under ACD-1.4. You ship it as BAR with the same
+toolbar, colours and icons. No copyright claim is left to the Dedicator, and a claim that BAR is an unfair copy breaks
+§5.1. A claim that buyers take the look alone to mean "made by the Dedicator" may survive. Changing the splash screen
+and the icon that serves as a logo removes most of that risk; ACD-1.4 does not require it (§10.1).
+
+**How this compares.** Apache-2.0 keeps back [*"the trade names, trademarks, service marks, or product names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19). It does not
+name trade dress either, and it makes no promise about unfair-copying claims. So the opening is not special to ACD, and
+the third row is something ACD-1.4 adds.
+
+**Against us.** (1) A text that says it gives away every right it reaches, and is written for non-lawyers, should say
+whether the look is included; this one does not. (2) The later texts keep the opening: ACD-1.6 §5.4(a) excepts
+*"anything done under rights in a trademark or a name used as an indication of origin"* and does not mention trade dress
+either. (3) The promise binds the Dedicator and those who take over the rights (§§2.8, 5.3), not a stranger with a look of
+their own. (4) We read three countries' statutes, in short passages returned by a fetch tool, and no case law. No lawyer has read this answer.
+
 ## §12. MORAL RIGHTS
 
 人格権。法域差が最も大きく、放棄（§12.1）と、不行使の約束と同意（§12.2）を並べる。§12.2 は *"for every jurisdiction, whether or not Section 12.1 has effect there"* に与えられ、放棄が効かない法域でだけ働く二段構えではない（1.0〜1.3 の §12.2 はその二段構えで、1.4 の T101 が引き金を外した・2026-11-29 訂正）。特許の §8 が許諾と約束（§8.6）を並べるのと同じく、放棄と約束・同意を並べる（§12.5 は放棄・約束・同意を 3 つと数える）。対象は §1.2（1.0 の §1.6）の定義で、1.4 草案は *"now or in future"* を足し、後の法が与える人格的な権利も §12 の外に落ちないようにした（E50）。1.3 からは人格権だけを持つ者も Dedicator に入る（§1.4・E35）。不行使の約束がどこまで・誰に対して効くかについて助言は得ておらず、`QUESTIONS-FOR-COUNSEL.md` 問 3 で**未解決のまま**である。 **米国の審査者には要らない条に見えうる**: Pamela Chestek 氏 2020-03-01 [*"There is no legally cognizable moral right in software in the US."*](rounds/2020-03-license-discuss-author-attachment-chestek-moral-right-observed.txt#L24-L24)（`review-readings-2.md` §1.252）。答えは 2 つで、人格権を持つ法域の作者と受け手のために要ること、Work はソフトウェアに限らない（§1.3）ので米国でも視覚芸術の作品には法が在ること。**逆側**: その米国の法（17 U.S.C. §106A）の放棄は署名した書面を求めるので、§12.1 の通知だけでは足りない（`against.md` #152）。
@@ -110,6 +268,70 @@ attribution, or on nominative reference falls back inside the promises (its Sect
 |---|---|---|
 | **14.1** | 故意・重過失・死亡・身体の傷害の責任は、**それぞれ**法が除外を許さない場合には、§14 はそれを制限しない（T82・T102 の [*"IN EACH CASE WHERE APPLICABLE LAW DOES NOT PERMIT IT TO BE EXCLUDED"*](ACD-1.4.txt#L585-L592) で条件が 4 つすべてに掛かる）。そのうえで、法が許す最大限、Dedicator は、You に対しても他の誰に対しても、どの法理によっても、**この Dedication または Work の使用から生じる損害**（直接・間接・付随的・結果的・懲罰的（punitive）・懲戒的（exemplary）・特別の損害）について**責任を負わない**。その損害の可能性を知らされていた場合も同じ。この本体の語は 1.0 から変わっていない。1.0〜1.3 では §9.2 の列挙が §14 を挙げていなかったため、権利の無い機械生成物には免責が及ばないと主張する余地があった。この点は 1.4 草案で §9.2 側の列挙を外して手当てした（E72・T34） | 標準的な責任制限。全大文字は顕著性（conspicuous）表示（UCC の慣行）で、本文に在って初めて意味を持つとして、1.1 でも附属文書へ移さず維持した。**開いた問い**: *"ARISING OUT OF THIS DEDICATION"* は字面では、Dedicator 自身の約束（§5・§8.6・§12.2）の違反まで含み、GPL-3.0 の 16 条より広い。1.4 では、T83 で §14.2 の末文が約束（§2.5・§5・§8.6・§12.2）に反する主張や行使の責任を §14 の外に置き（T88 で §2.5 も）、§14.1 は法が除外を許さない故意・重過失・死亡・身体傷害の責任を外に置く —— 起草で決めた（§14.2 の行）。末文は責任を §14 の制限の外に置くだけで、救済の請求そのものを生む文ではない。残る問いは、請求の主張も権利の行使も伴わない §5.2(b) の違反と、§14.1 が誰を守るかで、弁護士への問い（`QUESTIONS-FOR-COUNSEL.md` 第 9 問）に在る。**⚠ 逆側**: 狭めれば、効力の誤認など「この Dedication から生じた」別の請求に Dedicator がさらされうる。主語の *THE DEDICATOR* が、§1.4 の *to the extent* により保守者の権利の無い部分では保守者を免責しないと読める問い（T42）は、§13.2 との組で読むとして本文を変えなかった（`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.19・問 9 (b)）。**T82（2026-11-16）**: 故意・重過失・死亡・身体の傷害の責任を先に除いた —— 縮減を認めない法域（ドイツ BGB 309 条 7 号（`rounds/2026-11-16-bgb-276-307-309-521-524-gesetze-im-internet-snapshot.txt`））で全部免責が全体として落ちる読みを避ける。先例は EUPL-1.2 §8 と Apache-2.0 §8（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.22） |
 | **14.2** | **§14.1 に従い**、法が**除外を許さない**責任は、**その法が許す最大限まで制限**される。§14 の残りは引き続き適用される。§2.5・§5・§8.6・§12.2 の約束に反して請求し、または権利を行使した責任は、§14 は制限しない（T83・T88）。第 1 文の *"Subject to Section 14.1, where applicable law does not permit a liability to be excluded, …"* は T126 による（1.0〜1.3 と T126 の前は *"does not permit the exclusion or limitation of a liability"* で、否定が除外と制限の両方に掛かり、続く「制限する」と食い違った。*Subject to Section 14.1* は、§14.1 が除いた故意・重過失・死亡・身体傷害の責任を §14.2 が制限し直さないため —— ドイツ BGB 309 条 7 号の除外も制限も禁じる線と合う）。1.4 草案は、1.0〜1.3 の自己参照（this Section）を *"Section 14"* と名指しにした（E57・0 語） | **条項全体が無効になるのを防ぐための**局所的救済で、§15.2（1.0 の §15.4）と同じ技法。旧い語は §14.2 だけを指すと読むと、指す先が無かった。名指しにした。T87 で残りの *this Section* も番号にし、1.4 に *this Section* は無い。**⚠ 逆側**: §15.5 に解釈規則を足す案は約 15 語かかり、その規則を読む人にしか効かない。**T83（2026-11-16）**: 末に *"Section 14 does not limit the Dedicator's liability for asserting a claim, or exercising a right, in breach of a covenant in Section 5, 8.6, or 12.2."*（T83 の時点の語。確定した 1.4 は [*"Section 2.5, 5, 8.6, or 12.2"*](ACD-1.4.txt#L594-L599)・T88 で §2.5 を足した・2026-11-27 注。§12.2 の *exercise* の約束のために *exercising a right* を足した・portfolio-30。*asserting a claim* に絞り、§5.2(b) の気づかずに破りうる約束を外した・portfolio-50）—— §14.1 の *"ARISING OUT OF THIS DEDICATION"* が Dedicator 自身の約束の違反まで免責すると読める問い（法律家への問い 9 (a)）を、起草で決めた（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` §15.24） |
+
+### If I sell support or a warranty for my ACD project, does §14 cancel what I promised? (English, added 2026-12-30)
+
+**問い**（issue 22218）: 作者（Dedicator）が有料の保守や保証を別に約束したら、§14 はその約束まで消すのか。受け取った人は、自分で保証を売ってよいのか。
+
+**問いの出所**: ACD に向けて問われた記録は無い。Josh Berkus 氏は 2026-03-17 に、保守を約束させる別の提出へ [*"addressing technical defects is a matter for the support contract?"*](rounds/2026-03-to-04-license-review-first-questions-observed.txt#L123-L124) と返した。保守は別の契約に置く、という見方である。その契約をライセンスの免責が消すと読めるなら、保守を売る会社は採れない。
+
+> **English (ACD-1.4):**
+>
+> **A recipient may sell a warranty. A Dedicator's own paid promise should survive Section 14, but
+> ACD-1.4 does not say so, and Apache-2.0 and GPL-3.0 do.**
+>
+> **Where the gap is.** A company releases a program under ACD-1.4 and sells support for it. The support
+> contract says that the company pays if a fault in the program destroys the customer's data. That
+> happens. Section 14.1 says that the Dedicator is not liable *"on any legal theory"* for loss
+> *"arising out of this Dedication or the use of the Work"* (it is in capitals in the text). It leaves out
+> wilful misconduct, gross negligence, death and personal injury where the law does not let them be excluded,
+> and Section 14.2 leaves out some breaches of the Dedication's own covenants. Neither names a liability that the
+> Dedicator took on in another document.
+>
+> - **The support contract stands (we think this is the better reading).** The Dedication is *"this
+>   document"* (Section 1.1), and it takes effect with no agreement by anyone (Section 2.3). The support contract is
+>   a separate promise, about the same program, made to one customer for money. Sections 5.1 and 5.2(b)
+>   expect such dealings: both speak of *"a payment You agreed to make ... for a service that is not
+>   permission to use the Work"*. Section 13.3 says that there is no duty to support the Work; it does not say that
+>   the Dedicator may not take one on.
+> - **The company can argue the other way.** The words *"on any legal theory"* are not limited to
+>   claims under this document. Section 15.1 is not on its side: it prefers the *"widest permission and the least obligation
+>   upon You"*, and here the customer, not the company, stands as You. The company's argument rests
+>   on the words of §14.1 alone. Section 15.6 switches off the rule that resolves doubt
+>   against the drafter, which would otherwise help the customer.
+>
+> No permission to use the Work depends on the answer, so we see no criterion of the Definition that it touches. It
+> matters to a company deciding whether to build a business on an ACD work.
+>
+> **What approved licences do:**
+>
+> | Licence | A promise made separately | A recipient who sells a warranty |
+> | :-- | :-- | :-- |
+> | Apache-2.0 | Kept: both the disclaimer and the limit apply unless *"agreed to in writing"* (sections 7 and 8) | May, but must indemnify the contributors for it (section 9) |
+> | GPL-3.0 | Kept: [*"except when otherwise stated in writing"*](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L44) and [*"or agreed to in writing"*](rounds/2026-12-09-approved-licences-evidence-scope-and-extent-of-law-spdx-snapshot.txt#L48) (sections 15 and 16) | May, for a fee (section 4) |
+> | MPL-2.0 | Not stated in sections 6 and 7 | May, on its own behalf only, and must indemnify the contributors (section 3.5) |
+> | MIT, BSD-3-Clause | Not stated | Not stated |
+> | **ACD-1.4** | **Not stated** | **May; no indemnity is asked (Sections 4.5 and 10.1)** |
+>
+> So ACD-1.4 is in the position of MIT here, and behind the two licences that companies most often compare it
+> with. Pamela Chestek described the Apache wording in 2022 as the way such clauses are generally written:
+> [*"We generally address it in the way that the Apache license does"*](rounds/2022-04-license-review-open-logistics-license-observed-12of15.txt#L494).
+>
+> **A recipient's own warranty is not limited by Section 14.** That Section protects *"the Dedicator"*
+> alone. Someone who passes the Work on and promises that it works answers for that promise.
+>
+> **What a Dedicator who sells support should do.** Put one sentence in the support contract: "Sections 13 and
+> 14 of ACD-1.4 do not limit what we promise in this agreement." A customer should ask for it.
+>
+> ACD-1.4 is fixed and cannot be repaired. Section 8.2 of ACD-1.5, of ACD-1.6 and of the 1.7 draft has the same gap. No
+> lawyer has read this answer.
+
+**なぜこう答えるか**: 「別の契約だから当然残る」だけでは、Apache-2.0 と GPL-3.0 がわざわざ書いている理由を問い返される。先に、書いていないことと、比べて劣る 2 本を言う。契約の側の 1 文で塞げるので、採る人には実害の小さい形を示せる。
+
+**有利な材料**: MIT と BSD-3-Clause も書いていない。受け手が保証を売るときに、ACD は Apache-2.0 と MPL-2.0 が求める補償を求めない。
+
+**逆側**: (1) 1.0 から 1.8 草案までのどの版にも在る隙で、正誤表に行が無い。番号を付けるかは 5 人体制の判断とした（「2 通りに読める所」の数を書く面が一緒に動く）。(2) 「契約が残る」は我々の読みで、どの国の法や判決にも当てていない。後の個別の合意が先の一般の免責に勝つという規則に頼れるかは、契約の準拠法しだいである。(3) §15.1 が責任の条に働くかは 1.4 の字に無い（1.6 の 9.1 は、免責の 8 条に働かないと書いて閉じた）。(4) Chestek 氏の文は、ドイツ法の下で *"to the extent permitted by law"* 型の免責が無効になるかを問う通の中の 1 文で、*agreed to in writing* の部分だけを勧めたものではない。(5) MPL-2.0・Apache-2.0・BSD-3-Clause の条は Debian の配布に入っている写しで、MIT は審査の通に引かれた本文で確かめた。写しを `rounds/` に新しく置いていない。
+出す版を替える日は、条番号（1.6 の本文では 8.1・8.2・5.4・9.1）と表を当て直す。
 
 ## §15. CONSTRUCTION AND SEVERABILITY
 

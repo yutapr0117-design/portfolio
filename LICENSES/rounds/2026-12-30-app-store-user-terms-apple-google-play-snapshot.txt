@@ -1,0 +1,33 @@
+Source: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+        https://www.apple.com/legal/internet-services/itunes/dev/minterms/
+        https://play.google.com/about/developer-distribution-agreement.html
+Law: App store terms between a developer and a user (contracts, not laws)
+Articles: opening paragraph and section a, items 1, 2 and 10, section 5.3 (3 sections below; 14 lines of verbatim passages, 2 note lines)
+Retrieved: 2026-12-30 00:23:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 78246eefca6aae43fa28cfe4bfa1bc3765b843fd4a561d50dabbd03fc503d596 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.2, 4.5, 5.1, 5.2, 14.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== Apple Licensed Application End User License Agreement (the opening paragraph and section a) =====
+"Apps made available through the App Store are licensed, not sold, to you."
+"is granted by the Application Provider of that Third Party App."
+"You may not transfer, redistribute or sublicense the Licensed Application and,"
+"You may not copy (except as permitted by this license and the Usage Rules), reverse-engineer, disassemble,"
+"attempt to derive the source code of, modify, or create derivative works of the Licensed Application,"
+"is prohibited by applicable law or to the extent as may be permitted by the licensing terms governing use"
+"of any open-sourced components included with the Licensed Application)."
+（注）1 行目と 2 行目は冒頭の段、3 行目からは a（Scope of License）の片。例外の文は「写す・解析する・改変する」の文の括弧の中に在り、「譲渡・再配布・再許諾」の文の側には無い。
+===== Apple Instructions for Minimum Terms of Developer's End-User License Agreement (items 1, 2 and 10) =====
+"You and the End-User must acknowledge that the EULA is concluded between You and the End-User only"
+"The license granted to the End-User for the Licensed Application must be limited to a non-transferable license"
+"to use the Licensed Application on any Apple-branded Products that the End-User owns or controls"
+"Apple, and Apple’s subsidiaries, are third party beneficiaries of the EULA"
+"to enforce the EULA"
+===== Google Play Developer Distribution Agreement (section 5.3) =====
+"You grant to the user a nonexclusive, worldwide, and perpetual license to perform, display, and use the Product."
+"If You choose, You may include a separate end user license agreement (“EULA”) in Your Product"
+（注）道具は、この契約の発効日を 2024 年 2 月 5 日と返した。取得した写しの時刻は道具が示さなかった。Apple の 2 頁の道具の写しの時刻は 2026-12-29 21:37 UTC と 04:39 UTC。

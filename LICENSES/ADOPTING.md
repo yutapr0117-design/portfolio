@@ -130,6 +130,39 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   click-through counts as a technological measure where you are, which no lawyer has checked. Whether a host's own terms,
   which you do not set, count as your imposing them is not settled: the clause says the Dedicator will not
   impose. Read this as our reading of the words (2026-11-30); no lawyer has checked it.
+- **If you publish your own app through an app store, look at whose terms the user accepts.** *(Added 2026-12-30, for ACD-1.4.)*
+  **The user's permission does not shrink, but on one reading you break your own promise in §5.2(b) by publishing there.**
+  - *Apple's App Store.* If you supply no terms of your own, Apple's
+    [standard agreement](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/) applies. It says that the licence to
+    a third-party app *"is granted by the Application Provider of that Third Party App"*, which is you, and that the user
+    *"may not transfer, redistribute or sublicense the Licensed Application"*. The sentence against copying and modifying makes an exception for
+    what the licence of an open-source component permits; the sentence just quoted does not. Your own agreement does not remove the problem: Apple's
+    [minimum terms](https://www.apple.com/legal/internet-services/itunes/dev/minterms/) say that it is concluded
+    *"between You and the End-User only"* (item 1), that the licence *"must be limited to a non-transferable license"* for
+    Apple-branded products (item 2), and that Apple may enforce it against the user (item 10).
+  - *Why it matters.* §5.2(b) promises that you will not impose, *"by contract"*, an obligation in respect of the work that
+    the Dedication does not impose. Its exceptions are your trademarks or name and an agreed payment. A ban on
+    passing the app on is such an obligation, and here you are the party to the contract, not only the store's customer.
+    The other reading is that the store dictates the terms, so you do not *impose* them. The words do not settle it, and
+    ACD-1.4 (Section 15.1) prefers the reading that gives the user more, which is the first.
+  - *What the user keeps.* Everything the Dedication gives (§§2.2, 2.3). You have also promised not to bring a claim that treats a permitted use as wrongful
+    (§5.1), and that covers a claim under the store agreement for passing the work on. You cannot make that promise
+    for Apple. The same work obtained elsewhere, for example from your repository, does not come under the store's terms.
+  - *What you can do.* Publish the source, and a build where you can, outside the store as well, and say in the app or its
+    listing that the work is under ACD-1.4 and that you will not hold anyone to a store term that takes away what it gives. That
+    keeps the user's position clear; it does not settle whether publishing broke the promise. If that risk is not acceptable to you, MIT-0
+    or 0BSD makes no such promise, so the question does not arise.
+  - *Google Play.* The [agreement](https://play.google.com/about/developer-distribution-agreement.html) (section 5.3) has you grant the user a licence to
+    *"perform, display, and use the Product"* and lets you add an agreement of your own. In our reading, a grant takes
+    nothing away, so if you add no agreement this problem does not arise there.
+  - *Somebody else's app.* A person who is not a Dedicator of the work has made no promise and may publish it in any store
+    on any terms (§4.5). This is where ACD differs from the GPL, whose holders objected to VLC in Apple's store
+    [in 2010](https://www.computerworld.com/article/1347653/gplv2-blocks-vlc-from-apple-s-app-store.html).
+  - *Later versions.* ACD-1.6 and the 1.7 draft make the same promise in Section 5.1, with no exception for a store, and there
+    a breach falls outside the limit on your liability (Section 8.2(c)). In ACD-1.4 the limit is lifted only for asserting a claim or
+    exercising a right (its Section 14.2).
+
+  We read the store pages on 2026-12-30 through a tool, not in full. We have not read the terms of other stores. No lawyer has checked this.
 
 - **Check who set any text-and-data-mining reservation.** Under ACD-1.4 §6.3 you withdraw a reservation made before or after application only to the extent you are able, and disclaim reliance on it in every case. If another rightsholder reserved their own rights, applying ACD gives you no power to withdraw that reservation.
 
