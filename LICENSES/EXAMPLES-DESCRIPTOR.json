@@ -141,9 +141,9 @@
       "observedValue": false,
       "descriptorClause": "10.2",
       "relatedClause": "11.3",
-      "scenario": "A downstream vendor removes a credit and labels the upstream author as a sponsor.",
-      "supportedReading": "ACD imposes no attribution requirement in respect of the Work.",
-      "unsupportedInference": "The absence of an attribution requirement supplies permission to claim sponsorship."
+      "scenario": "A vendor keeps the credit in an upstream notice. A storefront separately adds the same name to a list of sponsors without a factual basis.",
+      "supportedReading": "Attribution is optional. Section 11.3 expressly distinguishes retaining the accompanying notice from a new false representation of sponsorship. A name match alone cannot classify the two displays.",
+      "unsupportedInference": "The retained credit is itself a claim of sponsorship, or retaining it substantiates the storefront’s separate sponsor listing."
     },
     {
       "version": "ACD-1.4",
