@@ -1,0 +1,29 @@
+Subject: [PATCH proposal] §4.3 原条件での改変版配布を明記しつつ別条件も残す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-37 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -3 words (5246 total)
+
+判断理由　任意条件の例が非互換条件だけであるため、同じ条件で配布できることを審査者が一般語から復元する必要がある。OSD 3 に対応する経路を短く明示できる。
+
+対照例　改変者が自己の追加分にも同版を適用する場合と独自条件にする場合を並べる。原部分に対する直接の許しがどちらでも変わらない。
+
+受け手への影響・留保　同じ条件を選ぶ人が追加分の献呈者として引き受ける約束は消えない。本人の権限がない部分を献呈できるとも述べない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -290,7 +290,7 @@
+ 
+-  4.3  You may distribute the Work, and any adaptation or collection containing
+-       it, on any terms You choose, including terms incompatible with this
+-       Dedication. Those terms govern what You give and do not narrow what the
+-       Dedicator gives. Section 4.3 permits no person to impose what Section 5
+-       forbids that person to impose.
++  4.3  You may distribute the Work and any adaptation or collection containing
++       it on any terms You choose, including these same terms or incompatible
++       ones. Your terms govern what You give and cannot narrow what the
++       Dedicator gives. Section 4.3 does not authorise anything Section 5
++       forbids You to impose.
+ 
