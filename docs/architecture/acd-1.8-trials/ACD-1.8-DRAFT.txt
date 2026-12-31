@@ -193,8 +193,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        and not to authorise or assist any other person to assert or exercise
        against You:
 
-       (a)  any Covered Right for any use of the Work or any Result. Paragraph
-            (a) does not require the Dedicator to withdraw a right from, or to
+       (a)  any Covered Right for any use of Covered Material. Paragraph (a)
+            does not require the Dedicator to withdraw a right from, or to
             act against, a collective management organisation to which the
             Dedicator assigned or entrusted it before applying this Dedication,
             while that assignment or entrustment continues on the terms then
