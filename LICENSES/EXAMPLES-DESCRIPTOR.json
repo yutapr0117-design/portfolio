@@ -119,9 +119,9 @@
       "observedValue": true,
       "descriptorClause": "16.3",
       "relatedClause": "2.7",
-      "scenario": "A maintainer wants to apply ACD to a package containing another author's module.",
-      "supportedReading": "Anyone may use the instrument for material in which they hold or may hold rights.",
-      "unsupportedInference": "Selecting ACD in the package metadata licenses the other author's rights."
+      "scenario": "A maintainer is unsure whether rights subsist in a generated module they directed. A separate module belongs to another author.",
+      "supportedReading": "Section 16.3 allows application to material in which the maintainer may hold rights of their own without asking the instrument’s authors. If no relevant right exists, section 9.2 adds nothing. The other author’s rights remain separate.",
+      "unsupportedInference": "The chooser must demand proof of existing copyright before allowing selection, or selecting the instrument creates title to both modules."
     },
     {
       "version": "ACD-1.4",
