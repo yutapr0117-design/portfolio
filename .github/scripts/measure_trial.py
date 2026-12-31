@@ -287,6 +287,9 @@ def main(argv: list[str]) -> int:
     before = tmp / "before-draft.txt"   # 名は大文字小文字で区別しない file system でも衝突しない形 (B.txt / b.txt の上書きを避ける)
     before.write_text(draft.read_text(encoding="utf-8"), encoding="utf-8")
     after = Path(opt("--out") or tmp / "after-draft.txt")
+    if after.exists() and any(after.samefile(p) for p in (draft, Path(opt("--edits")))):
+        print("STOP: --out が草案または置換指示と同じファイルを指す", file=sys.stderr)
+        return 2
     after.write_text(text, encoding="utf-8")
     print(f"# 置き換え {len(edits)} 件を {draft.name} に当てた → {after}")
     print(report(before, after, draft))
