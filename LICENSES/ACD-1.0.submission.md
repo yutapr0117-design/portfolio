@@ -135,9 +135,12 @@ submission had not done — *"Affirmatively state that the license complies with
 Definition, including specifically affirming it meets OSD 3, 5, 6 and 9."*
 (`PEER-REVIEW-WATCH.md`; `ACD-1.0.against.md` #97). **The affirmation is the owner's
 to make, in their own words** (decision 3b of the five, extended to this section on 2026-11-23); the
-clauses behind it, criterion by criterion, are in §B.0 section 3, and
-[`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) sets out, for each of the ten criteria,
-**where a reviewer could still argue the opposite** — the affirmation is not offered in place of that.
+clauses behind it, criterion by criterion, are in §B.0 section 3. For a concrete check, let
+a competing company sell an adapted build under the same terms alongside an unrelated closed
+program. Can it distribute the adaptation on those terms (3), regardless of who it is (5)
+or the business it is in (6), without licensing the neighbour (9)? See §§4.2–4.5 and 10.2.
+Also check all ten criteria and the objections in
+[`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md). A single example cannot prove compliance.
 
 
 ---
