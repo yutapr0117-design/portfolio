@@ -298,8 +298,19 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
+2. Compare the published file, including its header, with the verified local file.
+   From the repository root, stop on a failed download or comparison.
+
+   ```sh
+   (
+     copy=$(mktemp) || exit 1
+     trap 'rm -f "$copy"' EXIT
+     curl -qfsSL --proto '=https' -o "$copy" https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt &&
+       cmp LICENSES/ACD-1.4.txt "$copy"
+   )
+   ```
+
+   Check the attachment separately against the portion specified in §A.
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
