@@ -71,18 +71,22 @@ def compose(first: Path, second: Path) -> tuple[list[tuple[str, list[str], str]]
     >>> _ = (d / "bc2.tsv").write_text("2.1\t3.1\n", encoding="utf-8")
     >>> compose(d / "ab.tsv", d / "bc2.tsv")[1]
     ['B の §2.2(a) が B → C の表の左に無い', 'B の §2.3 が B → C の表の左に無い']
+    >>> _ = (d / "sibling.tsv").write_text("2.1\t3.1\n2.2(b)\t3.2\n2.3\t3.4\n", encoding="utf-8")
+    >>> compose(d / "ab.tsv", d / "sibling.tsv")[1]
+    ['B の §2.2(a) が B → C の表の左に無い']
     """
     read_clause_map(first)                       # 全行の検証 (読めない行・重複・空の表は ValueError)
     bc = read_clause_map(second)
     bc_notes = {label.split(" ", 1)[0]: note for label, _, note in _rows(second)}
     rows, stop = [], []
+    explicit = {label.split(" ", 1)[0] for label, _, _ in _rows(second)}
     for label, targets, note in _rows(first):
         out, parts = [], []
         for t in targets:
             base = t.split("(", 1)[0]
             if t in bc:
                 to, how = bc[t], f"{t}: {bc_notes.get(t, '')}".rstrip(": ")
-            elif base in bc:
+            elif base in bc and base in explicit:
                 to = bc[base]
                 how = f"{t} は親の {base} へ畳んだ（B → C の表は小項の行を持たない）: {bc_notes.get(base, '')}".rstrip(": ")
             else:
