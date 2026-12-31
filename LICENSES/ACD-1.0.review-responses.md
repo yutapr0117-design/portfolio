@@ -51,6 +51,7 @@ Status        : OSI `license-discuss` (一般的な議論リスト) へ投稿済
 
 > **English reference material (the owner writes the opening in their own words):**
 >
+> The [review clock](https://opensource.org/licenses/review-process) starts with submission to license-review. The 2026-08-26 discussion on license-discuss cannot shorten the normal 60-day floor. For example, a revision submitted on day 10 would ordinarily reach that floor on day 60, even though 30 days after the revision is day 40. Extensions remain possible.
 > What was asked for, in the post of 2026-08-26 on license-discuss, is discussion and criticism of
 > ACD-1.0, not approval. No version has been submitted to license-review: whether this instrument
 > should exist at all is better found out before anyone is asked to approve it. No version has been
