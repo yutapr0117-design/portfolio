@@ -90,7 +90,7 @@ the Work was used is imposed."* (ACD-1.3 gave the reason *"because such a thresh
 builder, or a court with expert help, decide that a feature results from particular training
 content? Consider a feature present in the base checkpoint before fine-tuning on the Work. Which comparison would distinguish its prior existence from a change attributable to the Work? State which checkpoints or run records were actually available. If the causal question remains unresolved, does the second half (*"teaches or embodies"*) do the work on its own?
 
-For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
+Suppose the Work serves only as an evaluation set to select one of two fixed checkpoints. Neither receives an update. What do the candidates and selection logs show about **which model shipped**, and what do they show about **where its feature came from**? Say separately whether the Work itself teaches or embodies that feature under [§8.4](ACD-1.4.txt#L411-L425). If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
 
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
