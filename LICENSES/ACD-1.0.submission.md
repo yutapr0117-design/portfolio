@@ -529,6 +529,15 @@ Explanations alone, however good, would put ACD in the same column.
 
 For the rows that can change, trial wording goes back with the reply once two people have raised the same point.
 
+The two-person trigger is a project practice for sharing trial wording. Answer the first
+substantive objection on its merits. Record the clause, the concrete consequence the commenter
+identifies and the reason for changing or keeping it. Log a confirmed defect even if nobody
+seconds it. For example, one reviewer may want explicit consent for every contribution and
+another may want to retain automatic inclusion with a clearer opt-out. Both concern §2.6.
+They do not agree on a remedy. Reply to each, identify the remaining disagreement and check
+that both replies reached the list. If different terms are needed, use the withdrawal and
+resubmission procedure above. A count of comments does not establish OSI consensus.
+
 **Against us.**
 
 - "The next version" is a promise until it exists. While 1.4 is under review, a reader of the list sees comments and no revised text.
