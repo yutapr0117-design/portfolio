@@ -409,11 +409,16 @@ Most software is downloaded, so that the copy is made at the recipient's end, an
 
 *Reference material; the owner answers in their own words, and here above all, because the question is what the person who submits the licence means. No lawyer has checked it.*
 
-**In four of the eight cases below, the reading that gives You more is the one our records say was meant. In one, the later texts
-took a route that our errata record as narrower than the reading §15.1 favours for ACD-1.4. In three, the narrower result was
-chosen, in a later text or in ACD-1.4 itself. Anyone who presents ACD-1.4 should say all of this, and should not say that no patent right is held back.**
+**Read the nine rows by the evidence for intent.** The first four record a reading in favour of
+coverage, with assistance still open in the second and a gap in the frozen words in the fourth.
+The design and utility-model row records a narrower classification in later texts. Three rows
+record deliberate limits on licensing (combinations, the acquirer's own patents and an exclusive
+licensee's constrained authority). The remaining row, on a patent unrelated to a patch, records
+**no choice**. The absence of a licence in that case cannot establish intent.
 
-The third column is the intent shown by later texts and by our records. The words of ACD-1.4 settle it only in the last row; elsewhere they leave it open or miss it.
+Read the second column for ACD-1.4 and the third for the history. In the last row, distinguish
+the decision to limit the licence from the separate omission in the covenant. The records treat
+the latter as a defect.
 
 Reviewers have weighed the answer to this question, not only the text. About MGB 1.0, whose submitter said that some patent claims were
 meant to stay outside, McCoy Smith (who chairs the License Committee now) wrote in February 2025 that
