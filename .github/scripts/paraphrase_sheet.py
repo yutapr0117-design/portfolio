@@ -255,10 +255,17 @@ def reference_numbers(match: re.Match, known: dict[str, str]) -> list[str]:
     return reference_keys(match, known)
 
 
-def mapped_refs(key: str, mapping: dict[str, list[str]]) -> list[str]:
-    """小項目の明示行を優先する。空の行き先を条全体の行き先で置き換えない。"""
+def mapped_refs(key: str, mapping: dict[str, list[str]], target: dict[str, str] | None = None) -> list[str]:
+    """小項目の明示行を優先する。空の行き先を条全体の行き先で置き換えない。
+
+    >>> target = {"2.5": "(a) first; (b) second"}
+    >>> mapped_refs("1.1", {"1.1": ["2.5(a)", "2.5(c)"]}, target)
+    ['2.5(a)']
+    >>> mapped_refs("1.1(a)", {"1.1": ["2.5"], "1.1(a)": []}, target)
+    []
+    """
     values = mapping[key] if key in mapping else mapping.get(key.split("(")[0], [])
-    return list(dict.fromkeys(values))
+    return list(dict.fromkeys(v for v in values if target is None or has_ref(v, target)))
 
 
 def reference_regressions() -> list[str]:
@@ -328,7 +335,7 @@ def sheet(path: Path, cl: dict[str, str], version: str, to: "tuple[str, dict[str
             v2, cl2, mp = to
             parts, seen = [], set()
             for x in refs:
-                ys = [y for y in mapped_refs(x, mp) if y.split("(")[0] in cl2]
+                ys = mapped_refs(x, mp, cl2)
                 # 複数の条が同じ条へ写る (1.4 §9.1〜9.3 → 1.5 §3.2) ときは、本文を 1 度だけ並べる
                 parts += ([f"**§{x}（{version}）→ §{y}（{v2}）** " + ("（上と同じ条）" if y.split("(")[0] in seen or seen.add(y.split("(")[0]) else cl2[y.split("(")[0]]) for y in ys]
                           or [f"**§{x}（{version}）→ {v2} に行き先が無い**（CLAUSE-MAP-{version}-{v2}.tsv の注を読む）"])
