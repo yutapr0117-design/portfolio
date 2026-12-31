@@ -198,7 +198,7 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > OR/AND distinction in `gap-measurements.md` Section 1.133. Neither text expressly
 > addresses TDM Reservations, but silence alone does not prove an absence of
 > permission. An approved licence plus an additional patent permission remains
-> another alternative (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g).
+> another alternative (`ACD-OSI-BOTTLENECKS-B10.md`, H1-g). To test it, take a data publisher with copyright and a different patent owner. Which party signed up to the extra patent permission? A grant from that owner could solve a problem that the publisher alone applying ACD could not solve under [§8.5](ACD-1.4.txt#L427-L433). Compare again with a single owner before attributing the difference to licence design.
 >
 > Whether these differences justify another licence is for the reviewers to decide.
 
