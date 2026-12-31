@@ -93,7 +93,7 @@ def rejection_decision_problems(day: str, frozen_text: str, today: datetime.date
         return ["STAGE-6B-DECISION に閉じていないか入れ子になった marker がある"]
     if len(records) != 1:
         return [f"STAGE-6B-DECISION の有効な決定を一意に読めない ({len(records)} 件)"]
-    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)\b.*?-->", records[0], re.S)
+    match = re.fullmatch(r"<!--\s*STAGE-6B-DECISION:\s*(\d{4}-\d{2}-\d{2})\s+(proceed|wait)(?=\s|-->).*?-->", records[0], re.S)
     if not match:
         return ["STAGE-6B-DECISION の日付・判断の形が不正"]
     try:
@@ -314,6 +314,9 @@ def decision_selftest_errors() -> list[str]:
     today = datetime.date(2026, 11, 30)
     marker = lambda day, action: f"<!-- STAGE-6B-DECISION: {day} {action} -->\n"
     cases = [(marker("2026-11-29", "proceed"), False),
+             (marker("2026-11-29", "proceed with a recorded reason"), False),
+             (marker("2026-11-29", "proceed-pending"), True),
+             (marker("2026-11-29", "proceed/wait"), True),
              (marker("2026-11-29", "proceed") + marker("2026-11-30", "wait"), True),
              (marker("2026-11-29", "wait") + marker("2026-11-30", "proceed"), True),
              (marker("2026-11-30", "wait") + marker("2026-11-29", "proceed"), True),
