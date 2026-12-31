@@ -102,10 +102,11 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        those invited to contribute, with a notice, shown, where the material is
        submitted, to the person submitting it before it is submitted, that
        states that material submitted for inclusion is dedicated under this
-       Dedication and that this includes its patent licence. Material is
-       excluded if it is marked, when sent, in the material or a record
-       published with it, as being for discussion only, or is submitted to a
-       repository or forum that puts such submissions wholly under other terms
+       Dedication and that this includes its patent licence. For each submission
+       separately, material is excluded if marked, when sent, in the material or
+       a record published with it, as being for discussion only, or is submitted
+       to a repository or forum that puts such submissions wholly under other
+       terms
        instead. A Section 5.4(d) term alone does not do so. Material that a
        person marks, when submitted, in the material or a record published with
        it, as not being a Contribution is excluded as to that person and anyone
