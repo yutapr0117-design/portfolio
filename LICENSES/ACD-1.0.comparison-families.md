@@ -22,12 +22,14 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 >
 > - **GPL-2.0 / GPL-3.0** attach copyleft and source obligations when covered works are
 >   distributed or conveyed ([GPL-2.0 §§2–3](https://opensource.org/license/gpl-2.0),
->   [GPL-3.0 §§5–6](https://opensource.org/license/gpl-3.0)). **AGPL-3.0** also addresses network
->   use: under its section 13, a modified version that supports remote interaction must offer
->   its remote users the corresponding source ([text](https://opensource.org/license/agpl-3.0)).
->   ACD chooses not to impose those obligations on a recipient in respect of the Work
->   (Section 10.1; ACD-1.4 excepts Your capacity as a Dedicator).
->   That is a difference in terms, not proof that automated use makes compliance impossible.
+>   [GPL-3.0 §§5–6](https://opensource.org/license/gpl-3.0)).
+>   For [AGPL-3.0 §13](https://opensource.org/license/agpl-3.0), compare
+>   a client interacting over a network with a modified program and a
+>   colleague receiving only the client’s exported figures. The modifier
+>   must prominently offer the client free network access to the version’s
+>   Corresponding Source. Forwarding the figures alone establishes no
+>   interaction by the colleague. Check any distributed code separately.
+>   ACD-1.4 §10.2 imposes no corresponding source duty on a recipient.
 >   GPL-3.0 §0 addresses individuals and organisations as licensees; §9 requires no acceptance
 >   merely to receive or run a copy, while modification or propagation indicates acceptance.
 >   ACD-1.4 §1.6 likewise gives permission to the operator and the person or entity on whose
