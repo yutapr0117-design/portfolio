@@ -1,0 +1,31 @@
+Subject: [PATCH proposal] §2.3(b) 反例からの学習と単なる処理履歴を特許条項で分ける
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-26 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -17 words (5232 total)
+
+判断理由　成功例の模倣だけを learned と読むと、欠陥例の対比からモデルが学んだ特徴が落ちる。逆に失敗ログが一行入っているだけで全特徴に許しを広げると新規性の説明を損なう。
+
+対照例　同一の故障記録を使って故障を回避する規則を学んだ場合と、既に同じ規則のあるモデルに重複ログを読ませただけの場合を比較する。後者には処理の事実以外の根拠が要る。
+
+受け手への影響・留保　訓練履歴だけで因果関係を立証できるとはしない。反例を明記すると献呈者が想定しなかった特許も対象になり得る。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -168,8 +168,8 @@
+ 
+-       (b)  as to Computational Use or a Result, where the infringing feature is
+-            one that the Work teaches or embodies, that is extracted from its
+-            content, or that is learned from its content by processing it alone
+-            or with other material, however much or little of the Work was used.
+-            A feature is not learned or extracted from the Work merely because
+-            the Work was processed, or was the starting point for what was made.
++       (b)  as to Computational Use or a Result, where the Work teaches or
++            embodies the infringing feature, or the feature is extracted or
++            learned from its content, alone or with other material, in any
++            quantity. Learning includes learning from counterexamples. Merely
++            processing the Work or using it as a starting point is insufficient
++            to show extraction or learning.
+ 
