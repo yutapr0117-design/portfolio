@@ -1,0 +1,34 @@
+Source: https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2025/11.php
+        https://www.justiz.bayern.de/gerichte-und-behoerden/landgericht/muenchen-1/presse/2026/16.php
+        https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599
+Law: Memorised copies in AI models: LG München I, GEMA v OpenAI (42 O 14139/24) and GEMA v SUNO (42 O 763/25), press releases; Court of Appeal (England and Wales), Getty Images v Stability AI [2026] EWCA Civ 1599
+Articles: Pressemitteilung 11 vom 11.11.2025, Pressemitteilung 16 vom 31.07.2026, [2026] EWCA Civ 1599, paragraph 2, [2026] EWCA Civ 1599, paragraphs 74 and 110 (4 sections below; 16 lines of verbatim passages, 0 note lines)
+Retrieved: 2026-12-31 03:25:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: 9a9a6fa64f292e4a43ab4b2599370c977ef27a9b9dcd32d9e07c7c845caf7319 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 1.7, 4.2, 5.2, 6.4, 10.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== LG München I, Pressemitteilung 11 vom 11.11.2025 (GEMA gegen Open AI, Az. 42 O 14139/24; stored copy of 2026-12-30 20:05 UTC) =====
+"Eine solche liege vor, wenn die Sprachmodelle beim Training dem Trainingsdatensatz nicht nur Informationen entnähmen,"
+"sondern sich in den nach dem Training spezifizierten Parametern eine vollständige Übernahme der Trainingsdaten finde."
+"Durch die Memorisierung sei eine Verkörperung als Voraussetzung der urheberrechtlichen"
+"Diese Vervielfältigung in den Modellen sei weder durch die Schrankenbestimmungen des Text und Data Mining"
+"Hierfür seien die Beklagten und nicht die Nutzer verantwortlich."
+"Das Urteil ist nicht rechtskräftig."
+===== LG München I, Pressemitteilung 16 vom 31.07.2026 (GEMA gegen SUNO, Az. 42 O 763/25; stored copy of 2026-12-30 04:05 UTC) =====
+"sondern sich in den nach dem Training spezifizierten Parametern eine Übernahme auch des Inhalts"
+"Durch die Memorisierung sei eine Verletzung des Vervielfältigungsrechts nach § 16 UrhG gegeben."
+"Diese Vervielfältigung in den Modellen sei nicht durch die Schrankenbestimmungen des Text und Data Mining"
+"Das Urteil ist nicht rechtskräftig."
+===== Getty Images v Stability AI [2026] EWCA Civ 1599, paragraph 2 (10 December 2026; stored copy of 2026-12-30 11:12 UTC) =====
+"In particular, as explained in more detail below, Getty accept that the Model does not contain any copy"
+"of the whole or any substantial part of any of the Copyright Works."
+"the Model has "memorised" any of the Copyright Works, whether as a result of overfitting or otherwise."
+"different claims on different facts might lead to different outcomes."
+===== Getty Images v Stability AI [2026] EWCA Civ 1599, paragraphs 74 and 110 =====
+"The Model Weights are information."
+"Getty’s claim for secondary infringement cannot succeed."
