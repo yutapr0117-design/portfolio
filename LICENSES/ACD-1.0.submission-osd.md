@@ -94,7 +94,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   rights, and §4.6 keeps the original parts under the original Dedication.
 - **OSD 4 (Integrity of the author's source code).** <a id="acd-osd-4-rationale"></a>[Reviewer objection](#acd-osd-4-objection). A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
-  10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
+  10.5 and 16.6 state this expressly. Consider a program that displays a verbatim copy of the licence in an About panel. Replacing the panel’s rendering code changes the program. Rewriting the terms displayed under the original licence identifier also changes the licence document, even if the two edits sit in the same source file. Section 16.4 addresses the latter distribution. Its markup allowance matters if only the display format changed. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
   ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not
   terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*
 - **OSD 5 (No discrimination against persons or groups).** <a id="acd-osd-5-rationale"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not
