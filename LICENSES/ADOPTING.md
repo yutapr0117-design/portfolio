@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ADOPTING.md
 audience: anyone thinking of applying ACD to their own work
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 canonical-ref: LICENSE (names the version this repository applies) / LICENSES/FAQ.md (the adopter's questions in full) / LICENSES/ACD-1.0.comparison.md (the alternatives) / LICENSES/ACD-1.0.against.md (the adverse record)
 ---
 
@@ -58,6 +58,26 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   others. ACD's wording alone cannot establish what rights a recipient can enforce against
   the earlier licensee or whether a further grant breaches your agreement. See [E91](ACD-1.0.errata-2.md).
 - **If you act for a university or a public laboratory, the grant is the institution's, not one team's.** In ACD-1.4 the licences of Sections 8.1 and 8.4 are under every claim the applying entity owns, whichever department made the invention, within what those Sections reach. If you can give only the author's own inventions, use ECL-2.0, an approved licence with that limit. Check your funding agreements and, for a US federal agency, 35 U.S.C. 209(f) before you apply ACD; the reasons are in [`ACD-1.0.review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §8, the question on universities.
+- **If public money paid for the work, look for a rule on giving up rights, not only a rule on licensing.** *(2026-12-31)*
+  A funder's terms can allow you to license software and still ask something of you before you surrender the copyright. ACD-1.4 does both: Section 4.1 licenses,
+  Section 3.1 surrenders. A notice applies its terms *"in full"* (Section 16.2), so you cannot take the licence and leave out the surrender. MIT, 0BSD and Apache-2.0 only license.
+
+  - **Japan, a standard contract on NEDO's site for universities and research institutes:** if the contractor abandons intellectual property that came out of the work, it must file a form *before* it does so
+    ([当該知的財産権の放棄を行う前に](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L32-L32), Article 31-5). The definition includes copyright ([産業財産権及び著作権をいう](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L34-L34)). We read Section 3.1 as such an abandonment.
+    The economy ministry's Q&A on this kind of contract asks for approval of transfers and exclusive patent licences ([事前承認を受けること](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L38-L38)), which ACD does not make.
+  - **United States, federal grants:** the recipient [*"may copyright any work that is subject to copyright"*](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L20-L20), and the agency keeps a non-exclusive right to use it. A free licence fits that.
+    But the same rule says that the recipient [*"must not encumber the property without the approval of the Federal agency or pass-through entity"*](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L18-L18), and it has a separate step for disposing of the property.
+    Whether a surrender to the public is either of these, we do not know. Ask the grants office.
+  - **United States, federal contracts:** in the general clause (FAR 52.227-14), [*"prior, express written permission of the Contracting Officer is required"*](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L24-L24) before the contractor asserts copyright in most of what it first produces. NASA's clause goes further:
+    without a contract change, the contractor agrees [*"not to assert claim to copyright, publish or release to others any computer software"*](rounds/2026-12-31-funder-terms-software-surrender-us-jp-snapshot.txt#L27-L27). That stops MIT as much as ACD.
+
+  **If you apply it and the funder's terms did not allow it.** You answer to the funder. People who use the work still have the licence, which does not depend on the surrender (Section 4.4), as far as you held
+  the right to give it; where you did not, the notice does not tell them, and Section 13.2 gives no warranty that you did.
+
+  **What to do.** Search the agreement for "abandon", "dispose", "encumber" and 放棄, and get any consent in writing before you publish. If the answer is no or slow, use a licence that surrenders nothing. For patents, read the item above on universities as well.
+
+  **What points the other way.** This is one more case where MIT is the easier choice. CC0 and the Unlicense give up copyright too, so the question is not ACD's alone. We found no case in which a funder objected
+  to such a surrender, and we did not look long. We read passages of five documents, not the whole of any; we did not check whether NEDO's form is the current one; we have not read the European Union's rules. No lawyer has checked this.
 - **You give up some claims that are not about copyright.** In 1.2 to 1.4, §5.1 also promises not to
   assert claims that treat a permitted use as wrongful, with listed exceptions. In ACD-1.4 the exceptions cover patent infringement, trademark or name rights, false representations, and an agreed payment for providing a copy or a service other than permission to use the work. Read literally that reaches
   a claim against someone who attacks you with a tool you released
