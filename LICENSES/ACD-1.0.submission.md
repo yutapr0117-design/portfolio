@@ -383,8 +383,8 @@ this one should be listed.
    that did not happen.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
-9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
-   Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
+9. **Project prerequisite for this version.** Allow at least 30 days on `license-discuss` for the submission target. The [OSI process](https://opensource.org/licenses/review-process) encourages advance discussion without prescribing that interval.
+   This project follows Pamela Chestek's January 2026 advice to another submitter to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
    *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
    date the submitted version (or its difference from 1.0) appeared in the public archive, and
