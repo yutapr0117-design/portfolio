@@ -337,9 +337,14 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English (reference material; the owner answers in their own words):**
 >
-> Counted by definitions, no. ACD-1.4 defines 11 terms; Apache-2.0 defines 10 and MPL-2.0 defines 14.
-> Counted by structure, it is a fair criticism. ACD-1.4 has 16 sections and 80 clauses, where Apache-2.0
-> has 9 sections and MPL-2.0 has 10, and it is longer than both put together.
+> Our count of 11 for ACD-1.4 includes ten entries in §1 and the
+> Steward in §16.5. It excludes interpretive rules such as the use of
+> *person* in §15.5. For comparison, the definitions sections
+> in [Apache-2.0](https://opensource.org/license/apache-2.0) and
+> [MPL-2.0](https://opensource.org/license/mpl-2.0) contain 10 and 14
+> entries respectively. Counts alone miss the cost of finding rules.
+> ACD-1.4 has 16 sections and 80 clauses. A reader must look beyond
+> the definitions section to understand who may issue a new version.
 >
 > The sharper form of the question is how many times it gives the same permission. In 2025 Pamela Chestek
 > wrote of another submission that ["there are five different sections that carve up rights under copyright
