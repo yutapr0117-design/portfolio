@@ -1,0 +1,23 @@
+{
+  "focus": "Reservations · representative authority",
+  "question": "A publisher manages a shared metadata feed, both in its own capacity and solely as an author’s agent for a separate article. Which reservations can it withdraw here?",
+  "fields": {
+    "/reservationsAndLimits/tdmReservation": {
+      "1.4": [
+        "6.2",
+        false
+      ],
+      "1.6": [
+        "3.1",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "1.10": "whereby a rightsholder purports to withhold",
+    "3.1": "otherwise than solely as another person's representative",
+    "6.1": "affects no right held by anyone other than the Dedicator"
+  },
+  "reading": "Distinguish the rule for reading signals about Covered Rights from the power to withdraw an existing reservation. Test authority per Work. Sole representative power is carved out of the withdrawal wording.",
+  "reject": "The publisher’s dedication automatically withdraws every reservation the feed lets it edit."
+}
