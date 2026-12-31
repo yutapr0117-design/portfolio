@@ -1,0 +1,28 @@
+{
+  "field": "permissions.machineLearningTraining",
+  "review": "New licence criterion 7 / OSD 6",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "6.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "1.9",
+    "2.2",
+    "3.1",
+    "6.1"
+  ],
+  "example": "Hold the software and author constant. A lab runs an immutable model against test programs without updating weights. Compare a grant under 0BSD and an ACD trial with a conflicting mining signal attached by the author.",
+  "proposed_note": "Evaluation is included even without training. Broad software permission under 0BSD makes simple permission to run a weak gap argument. Test whether express handling of reservations adds a practical difference for this workflow and document any reliance on it.",
+  "reject_if": "Reject a claimed gap based only on the absence of the word training in the comparator. Without a consequential signal or a demonstrated user need leave necessity open.",
+  "comparator": "https://opensource.org/license/0bsd",
+  "evidence_sha256": {
+    "cf5664b5": "dc72dd8094433b8bab34b33d34b887d6a8e2a01de3fd24322fbd4e2e57deb676",
+    "PR 22414 at 5684b8d5": "dc72dd8094433b8bab34b33d34b887d6a8e2a01de3fd24322fbd4e2e57deb676"
+  }
+}
