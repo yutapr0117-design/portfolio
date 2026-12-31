@@ -830,6 +830,8 @@ covenant; it does not name filing a suit as a requirement. For terms imposed in 
 or another act outside court satisfies that test, and whether any liability arises, remain questions under
 the covenant and the applicable law. The questions in (b) below and about the T82 exception also remain open.
 
+**Omission without an assertion.** A contributor expressly opts out. The Dedicator includes the file without the identification promised by [§2.6](ACD-1.4.txt#L168-L177). A recipient incurs replacement costs but the Dedicator never asserts a claim. Section 2.6 makes its undertaking subject to §14, and [§14.2](ACD-1.4.txt#L594-L599) does not list §2.6. Could this recipient seek correction of the identification, recover those costs, or do neither? For each remedy please separate the source of the duty, the recipient’s standing and the effect of the limitation. Would a correction order even fall within “loss or damage”?
+
 (b) A second question about the same clause concerns whom it protects. §1.4 defines the Dedicator
 *"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims
 in it"*. A maintainer who distributes a Work containing contributors' code, third-party material, or
