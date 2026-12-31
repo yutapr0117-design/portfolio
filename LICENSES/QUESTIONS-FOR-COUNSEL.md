@@ -1,7 +1,7 @@
 ---
 file: LICENSES/QUESTIONS-FOR-COUNSEL.md
 audience: a lawyer asked to read ACD, or reading it on license-review / license-discuss; the steward, when asking one
-last-updated: 2026-12-29
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.4.txt (the version to be submitted; clause numbers here are its) / LICENSES/ACD-1.6.txt (the latest fixed text, applied to this repository since 2026-12-25) / LICENSES/ACD-1.5.txt (applied here from 2026-12-04 until then) / LICENSES/ACD-1.7-DRAFT.txt (the successor draft) / LICENSES/ACD-1.0.jurisdictions.md (where we think each question sits, by jurisdiction) / LICENSES/ACD-OSI-BOTTLENECKS-EXTERNAL.md (B1)
 ---
 
@@ -729,6 +729,20 @@ for example the Dedicator's by Rome I Article 4(2) on the contract side? A revie
 *"invites challengers to find some distinction between the two"* (Pamela Chestek, `license-review` 2022-07-04).
 
 For an example involving a Dedicator and a recipient in different countries, identify the forum assumed, the legal issue being characterised and the connecting fact used to select the applicable law. If the copyright and contractual issues point to different laws, please state the conclusion for each.
+
+**A test for the word “there” in §15.2.** Suppose a court sitting in A hears a dispute about
+the same recipient distributing the same build in A and B. Assume it applies the law of B to
+one covenant for acts in B and holds the covenant unenforceable as written under that law.
+Which jurisdiction does “there” identify for reformation, and which does “that jurisdiction
+only” identify for severance? Would the answer change if a court sitting in B applied the
+same law to the same acts?
+
+Please distinguish the power of the court to reform a term from its power to shape a remedy.
+If the term cannot be reformed, identify what would be severed, what if anything would change
+for the acts in A, and which independent permissions would still support distribution in B
+(§2.4). Give the local authority for each conclusion, or identify the missing fact. This
+hypothetical assumes a choice of law for one issue only. It makes no assumption about
+recognition elsewhere of a judgment from A.
 
 **An answer would change** whether the dossier should tell adopters that the contract side may follow
 the Dedicator's law. It would also change whether the five clauses should say *"the law of each jurisdiction"*, as §3.1 and §12.1 do. Whether §15.3 keeps its second sentence is settled in ACD-1.4 by T92.
