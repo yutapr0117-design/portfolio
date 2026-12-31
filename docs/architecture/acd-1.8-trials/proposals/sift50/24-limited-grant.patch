@@ -1,0 +1,32 @@
+Subject: [PATCH proposal] §2.2 上流由来の権利の限りを利用行為ごとに判定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-24 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -1 words (5248 total)
+
+判断理由　一件の契約で異なる利用行為が束ねられていると、§2.2 の what を列挙の全部をまとめて与えられるかと読む余地がある。明示的な許諾範囲と、権利者から得ていない部分を識別したい。
+
+対照例　無条件で再許諾できる複製と別途有償の翻案を比べる。後者が不足でも前者を残す。後日、双方を無償で認められるようになったときの経路も保つ。
+
+受け手への影響・留保　部分的な許ししか出せない素材がオープンソースとして配布可能になるとは限らない。上流の条件が分離を禁じる場合にはそれにも従う。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -148,10 +148,11 @@
+        communicate to the public, publish, distribute, lend, rent, sell, and
+        sublicense the Work and any adaptation of it. The purpose of this
+        Dedication is to permit every use, known or unknown, as fully as if no
+-       Covered Right subsisted. As to a Covered Right the Dedicator has under a
+-       licence, Section 2.2 reaches only what, when Section 2.2 first reaches
+-       that right or at any later time, the Dedicator may grant without
+-       breaching an obligation to, or incurring a payment to, another person.
++       Covered Right subsisted. For a Covered Right held under a licence,
++       Section 2.2 applies to each act to the extent the Dedicator can
++       authorise it, when Section 2.2 first reaches the right or later,
++       without breaching an obligation to, or incurring a payment to, another
++       person.
+ 
+   2.3  Patent licence. The Dedicator grants You a licence under the Patent
+        Claims to make any Computational Use of the Work, and to make, have made,
