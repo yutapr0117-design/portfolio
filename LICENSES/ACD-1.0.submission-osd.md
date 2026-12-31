@@ -92,6 +92,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   and, on a separate point, Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications, since a licence may limit them to those that can be distributed under the original licence
   (`ACD-1.0.review-readings-7.md` §1.477). In ACD-1.4, §16.3 reaches the parts in which the modifier holds
   rights, and §4.6 keeps the original parts under the original Dedication.
+  **One ineffective dedication.** Two authors add independently owned routines and each purports to apply ACD-1.4. If one act fails, [§1.4](ACD-1.4.txt#L84-L89) preserves the other. A distributor can still use the original grant and the effective addition on the same terms. Where permission for the remaining routine is needed, obtain it or leave that routine out, if separable. [Section 2.7](ACD-1.4.txt#L184-L188) supplies no substitute rights in it.
 - **OSD 4 (Integrity of the author's source code).** <a id="acd-osd-4-rationale"></a>[Reviewer objection](#acd-osd-4-objection). A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
