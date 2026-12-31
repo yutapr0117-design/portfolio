@@ -131,6 +131,13 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
             continue
         if not text.strip():
             issues.append(f"{lid}: the SPDX source is empty")
+        # generate_gap_census.py の TERMS / pclass と同じ部分一致。未選択行も原文で照らす。
+        # 語の存在は許諾の証明ではない。分類 0（語が無い）との境界だけが機械で決まる。
+        hits = len(re.findall("patent", text, re.I))
+        if (c[3] or "0") != str(hits):
+            issues.append(f"{lid}: census patent count differs from the source (expected {hits})")
+        if (grant == "0") != (hits == 0):
+            issues.append(f"{lid}: patent-grant classification {grant!r} conflicts with {hits} patent matches")
         sources[lid] = text
         actual = hashlib.sha256(data).hexdigest()
         if lid in digests and actual != digests[lid]:
@@ -269,7 +276,8 @@ def source_selftest() -> int:
             total += 1
             with tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
-                data = {"Selected": selected, "Other": rest}
+                # 合成の明示許諾にも表の patent 欄に対応する語を 1 回置く。
+                data = {"Selected": selected + b"\n\nPatent licence.", "Other": rest}
                 sha = {lid: hashlib.sha256(raw).hexdigest() for lid, raw in data.items()}
                 for lid, raw in data.items():
                     (root / f"{lid}.txt").write_bytes(raw)
