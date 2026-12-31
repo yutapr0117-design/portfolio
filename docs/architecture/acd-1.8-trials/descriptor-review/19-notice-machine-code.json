@@ -1,0 +1,26 @@
+{
+  "field": "requirements.noticeRetention",
+  "review": "OSD 4 / New licence criterion 4",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "10.2"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.2"
+    }
+  },
+  "trial_clauses": [
+    "4.2",
+    "5.2",
+    "6.3"
+  ],
+  "example": "A package contains a code representing the author's name and a second code attached independently by a reseller. A repackager proposes substituting its own name for both.",
+  "proposed_note": "Distinguish absence of a retention duty from affirmative permission to alter identifying information. Establish who attached each code, the released copy and purpose, and screen for false representations before invoking the authorisation.",
+  "reject_if": "Fail an instruction to replace both codes solely from the retention field. Do not infer that the external code creates a new ACD notice condition.",
+  "evidence_sha256": {
+    "cf5664b5": "c7c8faa761363b94be4f61a0da34874dd864594ca1aa905285d19bdebfcc8c15",
+    "PR 22414 at 5684b8d5": "7b1224e4a798e334c97b8b62cc50771443b47ea4f95688d54ea72d333a2e804e"
+  }
+}
