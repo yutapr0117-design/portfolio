@@ -441,10 +441,10 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > The protection is the machinery, not the classification. Where it is
 > effective, Section 3 is a completed surrender, and the licence in Section 4 is granted alongside it
 > whether or not Section 3 is effective (Section 4.4: not as a fallback),
-> and Section 2.9's second
-> sentence treats the officer as a transferee for Section 2.8 under the
-> instrument. Whether that treatment binds the officer is for applicable
-> insolvency law. In the United States the question has also narrowed since
+> and §2.9 treats the officer as a transferee for §2.8. That treatment
+> can be relevant before a sale. It supplies no evidence of title or
+> independent authority for the officer to dedicate new material (§16.3).
+> Applicable insolvency law controls the effect. In the United States the question has also narrowed since
 > 1.0: *Mission Product
 > Holdings v. Tempnology* (2019) held that rejection of a contract *"operates not
 > as a rescission but as a breach"* and *"cannot rescind rights that the contract
