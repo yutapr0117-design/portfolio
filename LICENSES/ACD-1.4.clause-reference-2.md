@@ -68,10 +68,7 @@ sell the tool, and the file named `foo` may be copied as part of the Work (§§4
 as ACD-1.4 is concerned (§11.2). Selling your version *as* FOO is another matter: ACD-1.4 gives no permission for it. If the
 Dedicator says that even the command must be renamed, ACD-1.4 neither supports nor forbids that demand.
 
-**Why the exception is there.** Without it, a Dedicator who gives away the code could lose the means to stop a
-stranger from passing off other software as theirs. An approved licence draws the line in the same place:
-Apache-2.0 [*"does not grant permission to use the trade names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19), with one exception for describing origin. It carries no
-promise about trademark claims either, so on this point ACD-1.4 leaves You no worse off.
+**Why the exception is there.** A Dedicator may have a separate claim against someone selling unrelated software under its mark. [Apache-2.0 §6](https://opensource.org/license/apache-2.0) expressly accommodates reasonable and customary use in describing origin and reproducing NOTICE content. In ACD-1.4, §11.2 leaves nominative reference unrestricted by §11.1, and §11.3 says retaining a received notice is no false representation. Neither sentence expressly licenses marks in a reproduced credit. Test that use separately before claiming equal protection.
 
 **What this does not settle.** We have not checked the functional-use rule against the law of any country, and no lawyer has read
 this answer. The 1.7 draft narrows the exception: a claim that rests only on keeping a notice, on omitting
