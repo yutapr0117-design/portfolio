@@ -136,6 +136,12 @@ def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[s
     if len(rows) != 1:
         return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
     row = rows[0]
+    # A stray table separator can hide the source or measurements in a third
+    # cell. Escaped pipes in the verification commands belong to the value.
+    visible = re.match(r"^\|\s*Canonical text\s*\|(?:\\.|[^\\|])*", row)
+    if not visible:
+        return row, ["添付: Canonical text の値の列を読めない"]
+    row = visible[0]
     first = re.search(r"`([^`]+)`", row)
     if not first or first.group(1) != f"LICENSES/{version}.txt":
         return row, [f"添付: Canonical text の先頭の source が LICENSES/{version}.txt でない (別の版・後ろの URL やコマンドで代用しない)"]
@@ -159,6 +165,9 @@ def attachment_selftest_errors() -> list[str]:
             cases = (
                 ("valid", row, False),
                 ("same target later", row + " `LICENSES/ACD-1.4.txt`", False),
+                ("command pipe", row[:-1] + r" cmd \| hash |", False),
+                ("source in extra cell", row.replace("text |", "text | pending |"), True),
+                ("measurements in extra cell", row.replace(values, "| " + values), True),
                 ("source suffix", row.replace(".txt`", ".txt.invalid`"), True),
                 ("other primary", row.replace("ACD-1.4.txt", "ACD-1.0.txt"), True),
                 ("other primary with target aside", row.replace("ACD-1.4.txt", "ACD-1.0.txt") + " `LICENSES/ACD-1.4.txt`", True),
