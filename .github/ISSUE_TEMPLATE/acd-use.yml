@@ -36,6 +36,16 @@ body:
     validations:
       required: false
   - type: textarea
+    id: applied_scope
+    attributes:
+      label: Public evidence of application (optional)
+      description: |
+        If already applied, link to the notice in a particular release or commit and name the files it covers.
+        Say whether it covers your project's own work, only a third-party component, or both.
+        Leave this blank for plans or interest. Include public information only.
+    validations:
+      required: false
+  - type: textarea
     id: why
     attributes:
       label: Why this licence (optional)
