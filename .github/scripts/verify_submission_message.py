@@ -78,7 +78,8 @@ def check_name_sections(raw: str, field: str) -> None:
             depth -= 1
         elif not quoted and not depth:
             outside.append(token)
-    sections = re.findall(rf";\s*{field}(?:\*([0-9]+))?\*?\s*=", "".join(outside), re.I)
+    # email は属性名の後の空白・コメントを読み飛ばしてから分割番号を読む。
+    sections = re.findall(rf";\s*{field}(?:\s*\*(?:([0-9]+)\*?)?)?\s*=", "".join(outside), re.I)
     if "" in sections and any(sections):
         raise Stop("MIME の添付名に番号なしの値と分割片が混在しています")
 
@@ -355,6 +356,9 @@ def self_test() -> int:
             disposition="attachment; FILENAME*1*=%2Ebak;\r\n (note) FILENAME*=utf-8''ACD-9.8.txt")]), False),
         ("unindexed type name with tail", mixed([part(
             disposition="attachment", kind="text/plain; name=ACD-9.8.txt; name*1=.bak")]), False),
+        ("space before section", mixed([part(disposition="attachment; filename=ACD-9.8.txt; filename *1=.bak")]), False),
+        ("comment before section", mixed([part(
+            disposition="attachment", kind="text/plain; name (note) *1=.bak; name=ACD-9.8.txt")]), False),
         ("reordered continuation", mixed([part(disposition='attachment; filename*1=9.9.txt; filename*0=ACD-')]), True),
         ("quoted continuation lookalike", mixed([part(disposition='attachment; filename="file; filename*1=notes"')]), True),
         ("comment continuation lookalike", mixed([part(
