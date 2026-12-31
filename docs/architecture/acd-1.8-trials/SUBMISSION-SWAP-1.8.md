@@ -29,6 +29,7 @@
 - **`ACD-1.0.submission.md`**:
   - front matter の `clause-numbers` と `canonical-ref`
   - 「Status of the licence itself」の段
+  - §B.0 の **OSD 7** で 1.4 の *no act of acceptance* をそのまま結論にしない。*Section 2.4 gives a direct licence without prior receipt or action. Where acceptance is legally needed, §4.2 keeps an offer open, waives notice of acceptance and allows a permitted act to count as acceptance.* 行為が実際に受諾となるかと、配布者との追加契約を求めるかを分ける。まだ何もしていない人について受諾済みとは書かない。
   - §A の Canonical text の欄。行数・語数・SHA-256 は、欄に書いた `sed '1,/^-\{80\}$/d' LICENSES/ACD-1.8.txt | shasum -a 256` を CI で実際に回した値にする（Check 472p。空の値 e3b0c442… は RED）
   - SPDX の Full name と識別子。議題 196 で名か識別子の形が変わった場合は、その形にする（Check 444）
 - **`READY-TO-SUBMIT.md`**: 1.8 についての判断と、残る弱点。1.4 の判断は歴史として残す。
