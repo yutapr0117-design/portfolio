@@ -52,6 +52,11 @@ def reference_problems(inventory_rows: list[str], files: list[str]) -> list[str]
     """明示した受領文は実在し、1 ファイルを指す行は別の行と同じ受領文を名乗らない。
 
     >>> row = '| 2026-01 | archive | observed | `2026-01-a.txt` |'
+    >>> linked = '| 2026-01 | list | observed | [source](./2026-01-a.txt#L4) |'
+    >>> bool(reference_problems([linked], []))
+    True
+    >>> reference_problems([linked], ['2026-01-a.txt'])
+    []
     >>> reference_problems([row], ['2026-01-a.txt'])
     []
     >>> bool(reference_problems([row], []))
@@ -76,6 +81,10 @@ def reference_problems(inventory_rows: list[str], files: list[str]) -> list[str]
             continue
         # 日付始まりの具体的な file 名だけ。{1,2} / * などの略記や ACD の本文への参照は推測しない。
         names = set(re.findall(r"`(?:LICENSES/rounds/)?(\d{4}-[\w.-]+\.txt)`", cells[3]))
+        # A local link is also an explicit reference. Ignore remote targets,
+        # wildcard abbreviations and prose in the label.
+        names.update(re.findall(
+            r"\]\((?:\./|LICENSES/rounds/)?(\d{4}-[\w.-]+\.txt)(?:#[^()\s]*)?\)", cells[3]))
         bad += [f"在庫表が名指す受領文 {name} が無い" for name in sorted(names - have)]
         # 複数の写しを説明するセルは、その行がどれの在庫なのか決めつけない。参照先の実在だけを見る。
         if len(names) == 1:
