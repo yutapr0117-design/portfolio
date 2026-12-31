@@ -36,7 +36,12 @@ canonical-ref: LICENSES/ACD-1.0.review-responses-clauses.md (第 1 層・条項�
 
 > **English:**
 >
-> For ACD-1.0, yes. Its notice used the bare identifier; the frozen text and erratum E1 preserve that historical defect. For the submission candidate, the notice ACD-1.4 §16.1 recommends reads `SPDX-License-Identifier: ACD-1.4 (LicenseRef-ACD-1.4 while not on the SPDX License List)`, and a notice in a form §16.2 names also suffices. Section 16.2 separately describes sufficient notice under ACD. That provision establishes neither a future SPDX identifier nor how any particular scanner will classify a file.
+> For ACD-1.0, yes. Its notice used the bare identifier (erratum E1).
+> The [ACD-1.4 example](ACD-1.4.txt#L645-L646) puts the parenthetical
+> guidance on a separate line. While unlisted, the local tag it points to
+> is `SPDX-License-Identifier: LicenseRef-ACD-1.4`. Keep the parenthesis
+> out of the identifier. What counts as notice under §16.2 is separate
+> from registration or detection by a scanner.
 
 **なぜこう答えるか**: **自分の文書が読み手に誤った行動を指示している**のは、精度の問題では
 なく実害である。隠して指摘されるより、severity を自分で「最も高い」と述べたうえで、
