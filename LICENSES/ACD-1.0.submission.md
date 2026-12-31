@@ -298,8 +298,9 @@ this one should be listed.
    Also complete `SUBMISSION-MATERIALS.md`
    §0 for the posting and policy prerequisites outside those mechanical checks. File
    existence or a passing `npm run verify` alone is not the submission-day gate.
-2. The published copies resolve:
-   `curl -sI https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`
+2. Fetch the public text and compare it with the full frozen file checked in step 1. For ACD-1.4, from the repository root in a POSIX shell, run
+   `(f=$(mktemp) && trap 'rm -f "$f"' EXIT && curl -fsSL https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt -o "$f" && cmp "$f" LICENSES/ACD-1.4.txt)`.
+   On failure, distinguish a failed download from a different body. Resolve any mismatch before relying on that URL. The attachment in §A excludes the descriptive header and has its own digest. If the target changes, change both paths together.
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
    resolve, and every declaration surface agrees).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
