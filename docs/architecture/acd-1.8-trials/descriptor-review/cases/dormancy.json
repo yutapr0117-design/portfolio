@@ -1,0 +1,23 @@
+{
+  "focus": "Duration · interruption",
+  "question": "An archive resumes distribution after ten years of inactivity during D’s insolvency. Which textual protections exist and where do they stop?",
+  "fields": {
+    "/reservationsAndLimits/termination": {
+      "1.4": [
+        "10.4",
+        false
+      ],
+      "1.6": [
+        "4.1",
+        false
+      ]
+    }
+  },
+  "trial": {
+    "2.4": "None of these licences lapses because it is not exercised",
+    "7.3": "suspended because of an insolvency",
+    "7.2": "any trustee, receiver, or similar officer"
+  },
+  "reading": "Check nonuse in §2.4, the proceeding in §7.3 and the officer in §7.2(d). State the full-term limit and reserve mandatory insolvency effects for jurisdiction-specific review.",
+  "reject": "The text guarantees enforceability after expiry of the underlying right or against every insolvency rule."
+}
