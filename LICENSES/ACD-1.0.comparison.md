@@ -76,12 +76,15 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > machine-learning statement and not only for the dedication (§2.8; the Unlicense and CC0 already say their
 > dedication binds heirs and successors). These four points explain the comparison with MIT-0 and 0BSD. The table also identifies separate provisions on moral rights (§12); the four points do not exhaust the textual differences. Moral rights are not offered as a reason of their own: a shorter no-notice licence built around them, PMP-SBsSL 1.1, has been in review since 2026-12-15 ([`ACD-1.0.submission-reference.md`](ACD-1.0.submission-reference.md) 1f sets the two side by side), and the approved EUPL already waives them.
 >
-> **When the approved alternatives are the better choice — which is most of the time.** If the
-> work is ordinary software, if the author holds no patents, if no text-and-data-mining opt-out
-> regime is in play, and if authorship is not in doubt, then **MIT-0 or 0BSD is the better
-> licence**, and this submission says so plainly. They are shorter, they are approved, licence
-> scanners recognise them, and a reader's legal team has seen them before. ACD earns its
-> existence only in the narrow band where those four assumptions fail together — which is not where most projects sit.
+> **When the shorter alternatives can suffice.** For ordinary software, compare
+> [MIT-0](https://opensource.org/license/mit-0) or 0BSD first. If the author wants broad
+> permission without a notice condition and needs no express patent commitment,
+> their brevity is a real advantage. Check actual scanner and review costs locally.
+> A count of patents held today is an incomplete screen. Suppose the author later
+> acquires a claim covering the supplied implementation. ACD-1.4 §8.1 expressly
+> addresses future holdings, subject to causation and §8.5. Silence in MIT-0 does
+> not decide implied rights. A future grant can be a cost to the author even if
+> it benefits users. Neither possibility proves demand for a new licence.
 > This repository applies ACD (its LICENSE names the version) to demonstrate the choice; that does
 > not show §8.4 matters to an implementation, which would need a claim the Dedicator owns or controls, an act it would cover, and an
 > infringing feature that results from the content of the Work.
