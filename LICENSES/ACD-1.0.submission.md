@@ -383,13 +383,17 @@ this one should be listed.
    that did not happen.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
    provenance one (E.1) is the disclosure most likely to be discovered independently.
-9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
+9. **Check the project’s discussion window for the submission version.**
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
-   *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. Give the
-   date the submitted version (or its difference from 1.0) appeared in the public archive, and
-   point to the section of the draft's header that lists the changes made since that posting (`OSI-APPROVAL-PLAN.md` §4, step 6b). If the posting was rejected in
-   moderation, say so rather than counting the days from the attempt.
+   *"hard "no""* ([`review-readings.md` §1.206](https://github.com/yutapr0117-design/portfolio/blob/76e30c3af72d0de86b0fc440c11ce67142094a2d/LICENSES/ACD-1.0.review-readings.md?plain=1#L768)). Only 1.0 has reached the list so far. For this project's
+   step 6b, use the latest recorded public posting for that version (including a
+   qualifying description of its changes). Count 30 days from public arrival.
+   Cite that posting and the actual changes, not a presumed draft header.
+   Only if no such posting is recorded does the gate consider documented rejection
+   and a later decision to proceed. A rejection alone starts no clock and proves
+   no public discussion. Check step 1 in either case. This is a project safeguard,
+   not a waiting period specified by OSI's [published process](https://opensource.org/licenses/review-process).
 10. **No thread in the archive's list of candidates is left unread, and every reading has been
     acted on.** Re-run the census on an archive fetched that day: the unread count must be 0.
     What the count covers changed on 2026-12-23 (agenda 152). Until then the candidates were only
