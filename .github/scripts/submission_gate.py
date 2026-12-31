@@ -212,9 +212,14 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
     ...     variants = [table, table + table, table + '<!-- FREEZE-DATA: unfinished',
     ...                 table.replace(row, row + row), 'LICENSES/ACD-1.4.txt is frozen']
     ...     print([not frozen_text_problems('ACD-1.4', value, lic) for value in variants])
+    ...     mixed = table.replace(row, row + 'bad  LICENSES/ACD-1.4.txt\n')
+    ...     print(bool(frozen_text_problems('ACD-1.4', mixed, lic)))
+    ...     print(frozen_text_problems('ACD-1.4', mixed.replace('bad  LICENSES/ACD-1.4.txt', 'bad  LICENSES/ACD-1.4.txt.sha256'), lic))
     ...     _ = path.write_text('changed text\n', encoding='utf-8')
     ...     print(not frozen_text_problems('ACD-1.4', table, lic))
     [True, False, False, False, False]
+    True
+    []
     False
     """
     path = (licenses if licenses is not None else L) / f"{version}.txt"
@@ -222,6 +227,10 @@ def frozen_text_problems(version: str, frozen: str, licenses: Path | None = None
     if len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", frozen)) != 1:
         return ["FREEZE-DATA の表が一意の完了したブロックでない"]
     row = rf"^([0-9a-f]{{64}})  LICENSES/{re.escape(path.name)}$"
+    rel = f"LICENSES/{path.name}"
+    candidates = [s for s in tables[0].splitlines() if s.split()[-1:] == [rel]]
+    if len(candidates) > 1:
+        return [f"{version} の凍結表に対象パスが複数ある (不正な値を含め {len(candidates)} 行)"]
     hashes = re.findall(row, tables[0], re.MULTILINE)
     # 案は別の AI の PR 4518 (ChatGPT・2026-11-30): 旧版は FROZEN.md のどこかに path の文字列が在れば通し (説明文にだけ path が在る形)、
     #   区切り線より上の bytes の違いも見なかった。CI では Check 453 が同じ表を照らすが、この道具は提出の日に手で回すので、ここでも照らす
