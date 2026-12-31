@@ -111,7 +111,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
   The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
-  A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
+  A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6. Suppose the extracted parser expects a lookup table that the original suite generated on installation. A recipient may modify the parser to build its own table (§4.2). The need to replace missing data to make it run does not make the permission conditional on the suite. Check separately who holds rights in any table copied from the suite (§2.7).
   Section 16.3 addresses who may adopt ACD. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
 
   **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
