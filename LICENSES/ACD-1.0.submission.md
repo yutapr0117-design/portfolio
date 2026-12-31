@@ -416,10 +416,11 @@ the checks before a formal submission. No completed first-person paragraph is su
 - **Where the owner's own account is.** In a message of 2026-09-14 whose sentences on this point are
   quoted in `ACD-1.0.against.md` #216. The message was private correspondence and its text was
   withdrawn from the files here, so the quotation cannot be checked against a file a reviewer can open.
-- **What the owner has read.** The recorded full reading is of ACD-1.0, before it was posted on
-  2026-08-26. No full reading of ACD-1.4 by the owner is recorded here; whether there has been one is
-  for the owner to state (§B.0, item 1). The record also says that the owner does not review the
-  repository and receives summaries rather than the files.
+- **What the owner has read.** The recorded full reading concerns ACD-1.0 before the 2026-08-26 posting.
+  This record describes the owner receiving summaries and contains no confirmation of a full reading of ACD-1.4.
+  For the version actually proposed, distinguish reading the entire attachment, a redline, selected clauses or a summary.
+  If the extent is unknown, leave it unknown. Only the owner can update this account (§B.0, item 1).
+  Reading a draft also establishes neither authorship of its clauses nor legal review.
 - **Who answers for it.** The owner is the Dedicator and the steward, applies the licence to their own
   work and answers for it. The project states publicly that it operates this way: the human role is
   direction and audit, not implementation.
