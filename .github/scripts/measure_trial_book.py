@@ -71,11 +71,25 @@ def new_mixed(before: str, after: str) -> list[tuple[str, str]]:
     [('1.1', 'The name and version or the identifier')]
     >>> new_mixed("1. X\n\n  1.1  The name and version or the identifier.\n", "1. X\n\n  1.1  The name and version or the identifier.\n")
     []
+
+    >>> d = "1. X\n  1.1  The name and version or the identifier.\n"
+    >>> new_mixed(d, d + "  1.2  The name and version or the identifier.\n")
+    [('1.2', 'The name and version or the identifier')]
+    >>> new_mixed(d, d + "       The name and version or the identifier.\n")
+    [('1.1', 'The name and version or the identifier')]
     """
+    from collections import Counter
     from moved_clauses import clauses
     from scan_draft_ambiguity import mixed_coordination_hits
-    seen = {" ".join(c.split()) for _, c in mixed_coordination_hits(clauses(before))}
-    return [(k, c) for k, c in mixed_coordination_hits(clauses(after)) if " ".join(c.split()) not in seen]
+    seen = Counter((k, " ".join(c.split())) for k, c in mixed_coordination_hits(clauses(before)))
+    extra = []
+    for k, c in mixed_coordination_hits(clauses(after)):
+        key = (k, " ".join(c.split()))
+        if seen[key]:
+            seen[key] -= 1
+        else:
+            extra.append((k, c))
+    return extra
 
 
 def word_delta(before: str, after: str) -> int:
