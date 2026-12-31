@@ -1,0 +1,23 @@
+{
+  "focus": "Privacy · performer and subject",
+  "question": "A studio dedicates a recording of an independent speaker. A developer reuses the clip in a speech corpus. What follows from the studio’s act?",
+  "fields": {
+    "/outOfScope/1": {
+      "1.4": [
+        "11.4",
+        "data protection, privacy, publicity, personality rights"
+      ],
+      "1.6": [
+        "6.4",
+        "data protection, privacy, publicity, personality rights"
+      ]
+    }
+  },
+  "trial": {
+    "1.6": "rights in performances, recordings and broadcasts",
+    "2.5": "a claim that the Dedicator holds or controls",
+    "6.4": "Section 2.5(d) is a promise not to assert"
+  },
+  "reading": "Trace the studio’s recording rights. Test the holder and basis of any claim under §2.5(d). Check the speaker’s independent interests and any required data permissions separately. A promise by the studio cannot establish the speaker’s consent.",
+  "reject": "A grant covering the recording also clears every use of the speaker’s identity."
+}
