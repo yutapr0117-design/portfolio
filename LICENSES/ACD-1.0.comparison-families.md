@@ -1,13 +1,13 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (提出者), 監査人, 採用検討者, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §7 はそこに) / LICENSES/ACD-1.0.txt (凍結中の本文・唯一の権威)
 ---
 
 # ACD-1.0 —— 遠い 4 族との比較（copyleft・AI 用途制限・source-available・データ）
 
-[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) の §2〜§5 を、2026-12-25 に移した（節番号も同じ）。**2026-12-26（Claude Duet）**: 答えの主語を、出す版 ACD-1.4 とその条に揃え、§3 に OSI の側の記録を足した（それまでは 1.0 の名で答え、1.4 の語を継ぎ足していた）。なぜ族ごとに答えを分けるかはあちらの §0、最も近い無条件系との比較は §1、族をまたぐ判断基準は §6 に在る。
+[`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) の §2〜§5 を、2026-12-25 に移した（節番号も同じ）。**2026-12-31（Claude Duet）**: ライセンスではない隣、信号の規格（robots.txt・TDMRep・AIPREF・RSL）との関係を §5.6 に足した。**2026-12-26（Claude Duet）**: 答えの主語を、出す版 ACD-1.4 とその条に揃え、§3 に OSI の側の記録を足した（それまでは 1.0 の名で答え、1.4 の語を継ぎ足していた）。なぜ族ごとに答えを分けるかはあちらの §0、最も近い無条件系との比較は §1、族をまたぐ判断基準は §6 に在る。
 
 > **この文書の声は誰か**: 英語の引用ブロックは、AI のモデル（Claude）が書いた想定の答えで、オーナー（横井雄太）の言葉ではない。リストへ送る文でもない（B14）。2026-12-26 に一人称を外した。**In English:** an AI model wrote the quoted blocks below as possible lines of answer. It is not the steward speaking, and it is not text to be sent to a list.
 
@@ -204,3 +204,40 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md (元の文書・§0 と §6 と §
 > is permitted.
 
 **なぜこう答えるか**: Work がソフトウェアに限られないので、**データ族を無視すると「そこは考えていない」と見なされる**。§7 の存在理由がそのまま答えになる。
+
+---
+
+## 5.6 信号の規格（robots.txt / TDMRep / AIPREF / RSL）—— ライセンスではない隣（2026-12-31 追加・issue #24923）
+
+> **English (ACD-1.4; reference material, the owner answers in their own words):**
+>
+> **The question.** Section 6.5 says that *"a permission that an automated system cannot determine is, for the purposes of a work meant to be learned from, no permission at all"*. Does any crawler or training pipeline read ACD? If none does, is this not a job for a signal such as `robots.txt`, rather than for a licence?
+>
+> **Answer: we have found none that does, and a licence does not replace a signal.** The two do different jobs. A signal tells a machine what the publisher wants, and it is what web crawlers check. A licence is what gives the permission. ACD gives the permission; a Dedicator who wants machines to act on it has to publish a signal as well.
+>
+> | What a machine reads | What its own documents say | How much of ACD-1.4 it can carry |
+> |---|---|---|
+> | `robots.txt`, for example for GPTBot | [*"Disallowing GPTBot indicates a site's content should not be used in training generative AI foundation models."*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L21) The page does not mention reading a licence | Almost nothing. Not refusing a crawler is not a grant |
+> | TDMRep, a W3C community report, [*"not a W3C Standard"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L27) | Value 0 means [*"TDM rights are not reserved."*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L25) | The first sentence of §6.2, and no more |
+> | AIPREF, drafts at the IETF; the contents of the vocabulary draft [*"DO NOT REFLECT CONSENSUS"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L34) | A site can write [*"Content-Usage: train-ai=y"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L37). The reader [*"has a choice whether to follow those preferences"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L31), and agreements [*"might override statements of preference"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L33) | A wish about training. As we read the drafts, not a permission |
+> | RSL 1.0, an industry format | It can name a [*"shared license framework"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L41) by URL, with Creative Commons and open-source frameworks given [as examples](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L43), and say [*"No payment or attribution required"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L44) | The most: it can point at the text. But readers must treat the URL [*"as an opaque identifier"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L42), so the URL alone tells a machine nothing unless it already knows it. RSL also has its own words for permitting training |
+> | The licence found for code, from repository data or from licence files, as The Stack v2 did | Its list of permissive licences came from those [*"approved by the Blue Oak Council"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L46) and those ScanCode calls [*"Permissive" or "Public Domain"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L47) | Nothing yet. ACD is on neither list: the Blue Oak list (version 16, read 2026-12-31, no copy kept) does not have it, and we know of no scanner rule for it ([Q34](ACD-1.0.review-responses-meta.md)) |
+>
+> **The last row is the uncomfortable one.** That corpus included [*"both permissively licensed and unlicensed files"*](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L49). By those rules, as we read them, code in a repository with no licence at all could be taken in, while the same code beside an ACD licence file could be left out, because a scanner reports an unknown licence or pieces of other licences (Q34). We have not tested this with ACD and know of nobody who has. Any new licence starts in the same place, and CC0 does not: scanners recognise it, and Hugging Face [lists it](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L54).
+>
+> **So is Section 6.5 wrong?** It gives a reason for writing the permission down. It does not say that machines read ACD today, and nobody should present it as saying so. By its own test, ACD tells a tool that matches known licences nothing until the tool knows the name. (A language model can read the plain words of the notice, but we have no evidence that any corpus is chosen that way.) Two things in the text make the name easy to teach to a tool: one name means one fixed text (§16.4), and nothing in the text has to be filled in. **Your permission does not wait for it:** under §2.3 You hold it whether or not anybody, or anything, has read the notice.
+>
+> **What a Dedicator can do today.** None of these changes the licence.
+>
+> 1. Put the tag `LicenseRef-ACD-1.4` in the files (§16.2), and the text in a licence file, where such tools look.
+> 2. Do not turn AI crawlers away in `robots.txt`. ACD-1.4 says that such a line is not to be read as a Reservation of the Dedicator's own rights (§6.2), but the crawler will stay away all the same.
+> 3. On a web page, publish `tdm-reservation` with the value 0, for example in an HTML `meta` tag.
+> 4. On Hugging Face, use `license: other`, put the text in a `LICENSE` file, and [give the name](rounds/2026-12-31-ai-crawler-signals-and-corpus-licence-rules-snapshot.txt#L52-L53).
+>
+> **Our own case.** This repository, the only adopter we know of, does the first two, with the tag of the version it applies (ACD-1.6). It publishes no TDMRep, AIPREF or RSL file, and its `robots.txt` notes that it is not at the root of the site's address, so it is [*"not a guaranteed origin-wide robots control"*](../robots.txt), and a crawler may never read it.
+>
+> **What counts against this answer.** An author whose only wish is to be trained on today is better served by CC0 or 0BSD, which the tools already know. What ACD-1.4 adds is in what it gives, such as the patent licence that reaches models (§8.4). It is not in being easier for a machine to read.
+
+**なぜこう答えるか**: 似た指摘は、ほかの AI ライセンスの審査で 1 度出ている（Maffulli 氏 2026-03-30・AIAL v2・[`review-precedents.md`](ACD-1.0.review-precedents.md) §1.54）。ACD に向けて問われた記録は無い。§6.5 は自分で「機械が判定できない許し」という物差しを置くので、審査者がそれを ACD 自身に当てるのは自然である。実務家への問い（`QUESTIONS-FOR-PRACTITIONERS.md` §4）は同じことを人に尋ねていたが、我々の答えはどこにも無かった。
+
+**逆側**: (1) 「見つからない」は、上の 7 つの頁とウェブの検索の範囲である。ACD を読む私的な道具が無いとは言えない。(2) The Stack v2 は 2024 年の集まりで、いまの会社の決め方は公開されていないものが多い。(3) 規格は動いている。AIPREF の草案 2 本は 2027 年 2 月と 6 月に期限が来る。提出の日に取り直す。(4) 頁は道具を通して読んだ片で、版と日付は写しの頭に在る。
