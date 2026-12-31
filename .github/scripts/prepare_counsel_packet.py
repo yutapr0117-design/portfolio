@@ -47,10 +47,19 @@ def body_start(text: str) -> int:
 
 
 def sections(text: str, law: bool = False):
-    """Read full level-two sections, never individual subquestions or paragraphs.
+    r"""Read full level-two sections, never individual subquestions or paragraphs.
 
     A document with ambiguous headings is rejected rather than partially exported.
     Fenced examples and HTML comments do not define question headings.
+
+    >>> src = "---\ntitle: x\n---\n## 1. One\nfirst\n  ## 2. Two\nsecond\n   ## How to answer\nreply\n"
+    >>> _, parts, _ = sections(src)
+    >>> (sorted(parts), 'second' in parts[1])
+    ([1, 2], False)
+    >>> sections(src.replace('reply', ''))
+    Traceback (most recent call last):
+    ...
+    ValueError: questions or common answer instructions are missing
     """
     start = body_start(text)
     heads, fence, comment, offset = [], None, False, 0
@@ -71,7 +80,7 @@ def sections(text: str, law: bool = False):
                 end = mark + (3 if comment else 4)
                 visible += ' ' * (end - position) if comment else line[position:mark] + ' ' * 4
                 position, comment = end, not comment
-            heading = re.match(r'^## ([^\n]+)\n?$', visible)
+            heading = re.match(r'^ {0,3}## ([^\n]+)\n?$', visible)
             if heading:
                 heads.append((offset, heading[1].rstrip(), len(line.rstrip('\n'))))
         offset += len(line)
@@ -94,7 +103,7 @@ def sections(text: str, law: bool = False):
             answer = segment
         else:
             raise ValueError(f'unsupported or misplaced question heading: {heading[1]}')
-    if not found or (not law and (answer is None or not answer[len('## How to answer'):].strip())):
+    if not found or (not law and (answer is None or not answer[heads[-1][2]:].strip())):
         raise ValueError('questions or common answer instructions are missing')
     return text[start:heads[0][0]], found, answer
 
