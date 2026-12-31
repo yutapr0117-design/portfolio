@@ -368,9 +368,9 @@
       "field": "reservationsAndLimits.textRedistribution",
       "observedValue": true,
       "descriptorClause": "16.4",
-      "scenario": "A packager changes a sentence of the licence and ships the edited text with the original identifier.",
-      "supportedReading": "Read the note alongside the Boolean. Verbatim distribution, identified translations, re-encodings and substantive edits are treated separately.",
-      "unsupportedInference": "A true flag permits a substantive edit to be distributed under the unchanged identifier by any packager."
+      "scenario": "A non-Steward distributes a substantive edit under a new, unrelated name and tries two identifiers, vendor-aCd-7-test and vendor-aCd-x7-test.",
+      "supportedReading": "Section 16.4 tests for the sequence anywhere, without regard to case. The first identifier contains ACD- immediately followed by a digit. The second fails that specific test. Check the distributed name independently as well.",
+      "unsupportedInference": "Only identifiers beginning with uppercase ACD- matter, or a digit anywhere later in the identifier is enough to trigger the rule."
     },
     {
       "version": "ACD-1.4",
