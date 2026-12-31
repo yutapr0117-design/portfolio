@@ -28,6 +28,7 @@
 | **1.7-48** | 50 | *"become entitled to enforce the right"*（担保権者）・*"as an author"* | 7.2(b) *"is or becomes entitled to enforce it or recover for its infringement"*、7.2(c) *"as author or performer"* | 不足（議題 191・192）。条の語に揃える。「広い」のまま |
 | **1.7-25** | 28 | *"That another rightsholder's Reservation is not defeated is no longer said here"*（1.0 の側は *"still withdraws any Reservation it has the power to withdraw"* も） | 3.1 *"otherwise than solely as another person's representative"* | 言いすぎ。代理の分だけは言うようになった。狭い側の差は、新しい項に立てる（英文 D） |
 | — | 69 | *"any identifier containing "ACD-" followed by a digit"* | 10.5 *"or containing "Autonomous-Commons-Dedication""* | 不足。1.4 からの一覧では末尾の「効果は同じ」に在る（下） |
+| 10.5 末尾 | 70 | 10.5(b)・[#22414 L588–600](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L588-L600) を反映する場合 | An excerpt identified as an excerpt and retaining the words unchanged falls outside the modified-text rule. That exception does not cover a paraphrase. | 1.4 起点では E の識別子制限とは逆向きの変更。1.0 起点では 70 の再符号化の隣に置く。いずれも文書だけの扱い。 |
 
 **末尾の列挙**
 
