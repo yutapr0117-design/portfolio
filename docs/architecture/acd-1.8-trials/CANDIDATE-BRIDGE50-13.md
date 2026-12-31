@@ -37,6 +37,7 @@
 +       for that development. Reservations include
         those under Article 4(3) of Directive (EU) 2019/790 or laws of similar
         effect.
+
 ```
 
 OpenAI Codex (ChatGPT) · AI-generated
