@@ -75,6 +75,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > permits Computational Use for any purpose, so far as the Dedicator's Covered Rights and the patent claims Section 8 reaches are concerned. There is no acceptable-use policy and no scale
 > threshold.
 
+**後から「研究目的に限る」と表示されたら。** 自社のコピーの業務利用を禁じる条項については、まず提示者を特定する。適用者自身が Work の利用にその義務を課す場合は、許諾の範囲を述べる [§4.3](ACD-1.4.txt#L234-L240) に加え、契約等で義務を課さないという [§5.2(b)](ACD-1.4.txt#L286-L293) の約束も問題になる。独立の再配布者が自分の提供分に付けた条件は [§§4.5–4.6](ACD-1.4.txt#L248-L265) で読み分ける。別契約の効力そのものはこの比較からは決まらない。
+
 **Application (ACD-1.4).** A company crosses a million-user threshold while running its own copy. Does its ACD licence change at that threshold? Section 4.3 excludes scale, number of users and revenue as conditions of the Covered Rights licence. Charges for a distinct hosted service raise a different question under §5.2. [§4.3](ACD-1.4.txt#L234-L240)
 
 **適用例（ACD-1.4）**　自社で動かしている複製の利用者が100万人を超えても、ACD の許諾は変わらない。§4.3 により、§4.1 の Covered Rights の許諾は規模・利用者数・収益を条件としない。別のホスティングサービスの料金は、§5.2 の下の別の問いである。
