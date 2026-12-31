@@ -1,0 +1,32 @@
+Subject: [PATCH proposal] §4.2 許しに依拠しない行為を承諾の唯一の根拠から外す
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-36 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -1 words (5248 total)
+
+判断理由　行為による承諾の例は、引用のように独立した法的根拠がある行為も含み得る。承諾不要の原則と、承諾が必要な場合に備えた申込みの区別が受領者に分かりにくい。
+
+対照例　法が単独で許す短い引用だけの場合と、別途全文の再配布許諾を行使した場合を比べる。前者しかないことを理由に後の申込みを失わせない。
+
+受け手への影響・留保　独立の根拠がある行為だけで許諾契約の成立を主張したい受領者には不利になり得る。受諾方法を署名に限定しない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -278,10 +278,11 @@
+        attribution, reproduce notices, state changes, disclose source, license
+        anything on any terms, or inform anyone of anything. So far as the law
+        requires acceptance for any licence, consent, waiver or covenant here to
+-       arise or bind, this Dedication is an irrevocable offer to everyone. The
+-       Dedicator waives notice of acceptance. An act this Dedication permits may
+-       accept the offer. The offer also binds and is made on behalf of everyone
+-       Section 7.2 names. It survives any transfer or the Dedicator's death or
++       arise or bind, this Dedication is an irrevocable offer to everyone. The
++       Dedicator waives notice of acceptance. Exercising a permission here may
++       accept the offer. Conduct independently lawful without this Dedication
++       does not by itself signify acceptance. The offer also binds and is made
++       on behalf of everyone
+        dissolution, and can be accepted for the full term of each right it
+        concerns, including a right on which rests a claim it concerns. A
+        response that proposes different terms does not end the offer. This
