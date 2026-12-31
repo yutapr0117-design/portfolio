@@ -418,9 +418,10 @@ def reading_rows(text: str) -> tuple[Counter, list[str]]:
         if kind == "一意" and not re.search(r"§\d|Section \d|\*\"|\"[A-Za-z]|主語|同じ文|先行詞|文法|どちらの読みでも|定義", why):
             bad.append(f"§{m.group(1)}: 一意 だが根拠が辿れない（閉じている条・本文の引用・文の構造のどれも無い）")
         if kind == "試作":
-            if not re.search(r"T\d+", rest + why):
-                bad.append(f"§{m.group(1)}: 試作 だが T 番号が無い")
-            if trial_closed(rest):
+            if not re.search(r"(?<![A-Za-z0-9_])T[0-9]+(?![A-Za-z0-9_])", rest):
+                bad.append(f"§{m.group(1)}: 試作 だが分類欄に T 番号が無い")
+                c["試作で開いている"] += 1
+            elif trial_closed(rest):
                 c["試作で閉じた"] += 1
             else:
                 c["試作で開いている"] += 1
@@ -571,6 +572,10 @@ def trial_state_errors() -> list[str]:
     with tempfile.TemporaryDirectory() as directory:
         lic = Path(directory)
         (lic / "ACD-1.5-DRAFT.txt").write_text("fixture\n" + "-" * 80 + "\n  2.1 Synthetic clause.\n", encoding="utf-8")
+        counts, errors = reading_rows(
+            "## 19. Synthetic readings\n- §2.1 | 別の読み: 例 | 試作 退けた | 根拠: T165 は別案。\n")
+        if not errors or counts["試作で閉じた"] or counts["試作で開いている"] != 1:
+            bad.append("a different trial in the rationale supplied a missing decision ID")
         ledger = lic / "ACD-1.5-UNIQUE-READING.md"
         for status, reason, closed in cases:
             ledger.write_text("## 19. Synthetic readings\n- §2.1 | 別の読み: 時点が不明 | 試作 " + status + " | 根拠: " + reason + "\n", encoding="utf-8")
@@ -641,7 +646,7 @@ def main(argv: list[str]) -> int:
         return bool(bad)
     if argv == ["--self-test-trials"]:
         bad = trial_state_errors()
-        print("trial-state-controls: " + ("failed " + repr(bad) if bad else "12/12 passed"))
+        print("trial-state-controls: " + ("failed " + repr(bad) if bad else "13/13 passed"))
         return bool(bad)
     if argv == ["--self-test"]:
         from unittest.mock import patch
