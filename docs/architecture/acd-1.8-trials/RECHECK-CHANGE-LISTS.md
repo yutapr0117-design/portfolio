@@ -16,6 +16,7 @@
 
 | 1.4 | 1.0 | いまの文 | 1.8 の字 | 直し |
 | :-- | :-- | :-- | :-- | :-- |
+| 1.7-7・18 | 9・20 | 1.7・2.3・[#22414 L66–76](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L66-L76) を反映する場合 | A claim can qualify through control for one act. Section 2.3 tests control again for the act in question. Permission to make need not entail permission to import. | 製造だけを無償で許せる例で比べる。輸入の許諾が届かなくても 2.5(b) の不行使は別に残り得る。 |
 | **1.7-46** | 48 | *"is stated for a copy of the Work that has been made available"*・*"Section 4.1 says, without that limit"* | 7.1 *"narrows what this Dedication gives"* | **誤り。向きも変わる。** 写しの限りは消えた。1.4 からの項は「狭い」から「広い」へ（下の英文 A）。1.0 からの項は、限りの 2 句だけを外し、残りは「狭い」のまま。1.7-29 と、1.0 からの一覧の 32 も読み直す（どちらも 7.1 の項を指す） |
 | **1.7-22** | 24 | *"(Section 5.6 can be read to leave out …)"* の括弧 | 5.6 *"a claim that Section 2.5(b) or 2.5(d) reaches"* | **誤り。** 括弧を消す（議題 191）。向きは「広い」のまま |
 | **1.7-18** | 20 | *"a person who gives only Contributions licenses no combination except that of each Contribution …"* | 2.3 末段 *"applies this Dedication to a Contribution only as Section 10.4 states"* | **誤り。** 限りは人でなく寄与ごとに掛かり、別の素材を通知で献呈した人の寄与にも掛かる。*for each Contribution dedicated only as Section 10.4 states* の形にする。「狭い」のまま |
