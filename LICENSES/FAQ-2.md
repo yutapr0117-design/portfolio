@@ -460,9 +460,9 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 > | :-- | :-- | :-- |
 > | Copy, change and publish the design files | The Work may be material *"in any medium and in any form"* (Section 1.3), licensed *"for any purpose whatsoever"* (Section 4.1) | Nothing particular to hardware |
 > | Make the object and sell it: copyright | If making it is an act that copyright controls, the same licence covers it (Section 4.1; Section 4.2 adds *"in any other form, in any medium"*) | Registered designs are a separate question ([errata E115](ACD-1.0.errata-2.md)) |
-> | Make the object and sell it: the Dedicator's patents | Section 8.1 licenses You to make, have made, use, offer, sell and import *"the Work or anything derived from it"*, where the infringement is caused *"by subject matter contained in the Work as made available by the Dedicator"* | Whether a board is *"derived from"* its drawing. The phrase is not defined. In ordinary words it is, and Section 15.1 prefers the reading that grants more; a patent owner can answer that only another version of the files is. The Japanese part of this entry records the same doubt for a document that describes a patented method |
+> | Make the object and sell it: the Dedicator's patents | Section 8.1 licenses You to make, have made, use, offer, sell and import *"the Work or anything derived from it"*, where the infringement is caused *"by subject matter contained in the Work as made available by the Dedicator"* | Whether a board is *"derived from"* its drawing. The phrase is not defined. In ordinary words it is, making it may also be *"practising"* the Work itself, and Section 15.1 prefers the reading that grants more; a patent owner can answer that only another version of the files is. The Japanese part of this entry records the same doubt for a document that describes a patented method |
 > | Use a manufacturing method, or a part you chose, that the design does not show | Nothing, if that is what infringes: it is not subject matter contained in the Work | The Dedicator's patents on it, like anyone else's, need their own licence |
-> | Make an object from a design that a model trained on the Work produced | Section 8.4 licenses the design as an output, where what infringes results from the content of the Work. Its list ends in *"other data"*, and an object is not data | Section 8.1 helps only if the object is derived from the Work and what infringes was already in the Work |
+> | Make an object from a design that a model trained on the Work produced | Section 8.4 licenses the design as an output, where what infringes results from the content of the Work. Its list ends in *"other data"* and was drafted to leave objects out; *"output"* is not defined, so a wider reading can be argued | Section 8.1 helps only if the object is derived from the Work and what infringes was already in the Work |
 >
 > **How the approved licence says it.** CERN-OHL-P-2.0 defines a [*"Product"*](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L51-L53)
 > as *"any device, component, work or physical object"* arising from the use of the source, and
@@ -473,17 +473,21 @@ restriction"* —— 禁止の文ではなく、許す根拠が無いという�
 >
 > **The disclaimers are less explicit too.** CERN-OHL-P-2.0 disclaims warranties for *"The Covered Source
 > and any Products"*. Section 13.1 of ACD-1.4 names only the Work. Section 14.1 reaches loss *"arising out
-> of"* the use of the Work, which can be read to include a board built from it, and does not say so.
+> of"* the use of the Work, which can be read to include a board built from it, and does not say so. It leaves liability for death or
+> personal injury in place where the law does not permit excluding it, and with a physical product that is
+> the case that matters most. CERN-OHL-P-2.0 also names product liability, and has the recipient hold the
+> licensor harmless (Section 5.2); ACD-1.4 does neither.
 >
 > **Is this for OSI to review?** ACD is put forward for software. The committee took the CERN licences,
 > written mainly for hardware, because ["they are written such that they can be used for software"](rounds/2021-01-09-license-review-cern-ohl-committee-rationale-observed.txt#L63-L64);
-> Simon Phipps had said that they must be reviewed as ["licenses suitable for use with software"](rounds/2020-07-license-review-cern-ohl-phipps-reviewed-as-suitable-for-software-observed.txt#L35-L36).
+> It recommended them in the *"Special Purpose category"*. Simon Phipps had said that they must be reviewed as ["licenses suitable for use with software"](rounds/2020-07-license-review-cern-ohl-phipps-reviewed-as-suitable-for-software-observed.txt#L35-L36).
 > ACD-1.4 can be used for software on its face: Section 1.3 names source code and object code. That it
 > can also be put on a circuit diagram does not take it outside that test, and we claim no
 > special fitness for hardware.
 >
-> The 1.7 draft keeps the words *"the Work or anything derived from it"* in Section 2.3(a), so it does
-> not settle the point. No lawyer has read this answer.
+> The 1.7 draft keeps the words *"the Work or anything derived from it"* in Section 2.3(a). Its
+> Section 2.5(b) adds a promise that covers anything made by an act that Section 2.3 describes; whether making
+> the board is such an act still turns on the same words. No lawyer has read this answer.
 
 **なぜこう答えるか**: §8.4 の列は 1.4 の起草で物理の物を意図して外した（`ACD-1.4-CLOSED-CLARITY-TRIAL.md` 15.30・T95）。その記録は「§8.1 の Work 自体からの派生でない限り外れる」と書くが、§8.1 が設計図から作った物に届くかは答えていなかった。「作れます」とだけ答えると、定義の無い *derived from* を開かれた所で崩れる。
 **逆側**: (1) 承認済みの 1 本の方が明確だと自分から書くので、「では CERN-OHL-P を使え」と返される。ACD を勧める理由（条件が無い・学習を名指す）は、この問いでは働かない。(2) *derived from* を物まで読むのは我々の読みで、判決も文献も当てていない。1.4 が著作権の「derivative」を避けてこの語を選んだこと（E41）は広い読みを助けるが、物を考えて選んだ記録は無い。(3) §13.1 が作った物を名指さない差は、この項で初めて書いた弱さである。§13.1 は Dedicator が渡した物への保証を外す条なので、受け手が自分で作った物に Dedicator の保証が生じる道は狭い、という反論は立つ。
