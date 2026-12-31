@@ -116,6 +116,8 @@ ACD-1.4: [§1.6](ACD-1.4.txt#L102) · [§1.7](ACD-1.4.txt#L109) · [§2.7](ACD-1
 
 A publisher sells a drive containing an ACD program. The buyer agrees to pay for delivery and then redistributes the program. Section 5.2(b) preserves an agreed payment for providing a copy or for a service that is not permission to use the Work. Section 4.1 describes a royalty-free licence. Check what the invoice charges for: a delivery fee and a recurring charge for permission to exercise ACD rights raise different questions.
 
+Keep the price for delivery constant and remove every other program from the drive. Section 4.2 still permits sale of the Work itself. The distinction matters in practice. For Font Software, [OFL 1.1, conditions 1–2](https://opensource.org/license/ofl-1-1) bars a sale on its own and permits a sale with software subject to notice and licence requirements. ACD does not need a bundle to supply permission to sell.
+
 ACD-1.4: [§4.1](ACD-1.4.txt#L222) · [§4.2](ACD-1.4.txt#L226) · [§5.2](ACD-1.4.txt#L280).
 
 ### Repeated exports of a changing database
