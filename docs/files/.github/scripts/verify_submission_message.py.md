@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -35,6 +35,20 @@ multipart/signed の下に独立して置かれ、text/plain、Content-Dispositi
 を持つ必要がある。RFC 2231 の符号化・分割 filename と従来の Content-Type の name を読む。
 任意の添付名を許すが、別の ACD 版を名乗る名前は止める。添付名の固定を OSI の規則とは扱わない。
 
+### 本申請先の任意照合
+
+[OSI の手続](https://opensource.org/licenses/review-process)で承認を求める先は
+[license-review](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)。
+事前相談の [license-discuss](https://lists.opensource.org/mailman/listinfo/license-discuss_lists.opensource.org)
+への返信では添付が正しくても本申請にならない。
+
+`--eml /path/to/message.eml --review-destination` で添付に加えて最上位の
+[宛先欄](https://www.rfc-editor.org/rfc/rfc5322#section-3.6.3)を調べる。To/Cc のメールボックスに
+公式の投稿先があることを確認し、To/Cc/Bcc に相談先もあれば止める。表示名、Reply-To、転送した
+メールの中の To は数えない。別名や Bcc のみ、重複欄、再送ヘッダーは手動確認に戻す。
+これは取り違えを防ぐためのローカルな選択で、OSI が To/Cc の使い方を指定しているわけではない。
+書き出し時に消えた Bcc、他の宛先の妥当性、配送時の宛先や購読状態は分からない。
+
 ## Constraints
 
 - MIME parser の defects、判定用 header や filename の重複、復号不能、未知の文字コード、不正な RFC 2231
@@ -43,10 +57,10 @@ multipart/signed の下に独立して置かれ、text/plain、Content-Dispositi
 - 比較は復号後の bytes。改行・空白・文字コード・Unicode を正規化しない。CRLF に変換された添付も不一致にする。
   とくに quoted-printable の hard line break は輸送で変わり得るので、書き出した実 EML を照合する。
 - 入力は 20 MiB、MIME は 1,000 part・深さ 50 まで。超えた入力は検査しない。失敗は固定の診断で非 0 終了する。
-  私的本文・宛先・件名・実添付名・入力の例外文字列は出力しない。成功は公開の対象版・本文 hash と part 番号だけを出す。
+  私的本文・宛先・件名・実添付名・入力の例外文字列は出力しない。成功時は公開の対象版・本文 hash と part 番号を出す。任意照合の結果も固定文で出す。
 - 合成データの `--self-test` は一時ディレクトリだけを使う。Check 489 がこの経路を実行し、正常・異常入力の結果と
   検査前後の入力ファイル一式の不変を確かめる。実際の私信・送信控えを repo や CI に保存しない。
-- この道具は添付の照合だけである。送信・配信・受信側 UI・読了・法的評価・承認見込みは判定しない。
+- 既定は添付の照合だけである。送信・配信・受信側 UI・読了・法的評価・承認見込みは判定しない。
   POSTED-VERSION、ゲート、読了日、正式な送信記録を生成しない。公開アーカイブでの配信確認は別に行う。
 
 ## Change impact

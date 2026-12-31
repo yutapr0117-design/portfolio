@@ -6,6 +6,7 @@ READY-TO-SUBMIT の「人間が行うこと」2 は、実際の MIME パート�
 メーラーが選んだ添付・転送符号化・本文との区別は別に確認する必要がある。
 
     python3 .github/scripts/verify_submission_message.py --eml /path/to/message.eml
+    python3 .github/scripts/verify_submission_message.py --eml /path/to/message.eml --review-destination
     python3 .github/scripts/verify_submission_message.py --self-test
 
 SUBMISSION-TARGET、FREEZE-DATA の全文 hash、Canonical text 欄の本文値を照らし、
@@ -157,7 +158,29 @@ def decoded_payload(part) -> bytes:
     return data
 
 
-def verify_message(raw: bytes, expected: Expected) -> int:
+def check_review_destination(msg) -> None:
+    """本申請用の任意照合。最上位の宛先だけを見る（RFC 5322 §§3.6.3, 3.6.6）。"""
+    if any(key.lower().startswith("resent-") for key in msg.keys()):
+        raise Stop("再送ヘッダーがあります。最終的な宛先を手元で確認してください")
+    visible = False
+    for field in ("To", "Cc", "Bcc"):
+        headers = msg.get_all(field, [])
+        if not headers:
+            continue
+        if len(headers) != 1 or headers[0].defects:
+            raise Stop("宛先欄が重複しているか、一意に読めません")
+        for address in headers[0].addresses:
+            if address.domain.lower() != "lists.opensource.org":
+                continue
+            if address.username.lower() == "license-discuss":
+                raise Stop("事前相談先が宛先に含まれます。本申請と相談の送り先を確認してください")
+            if field != "Bcc" and address.username == "license-review":
+                visible = True
+    if not visible:
+        raise Stop("To または Cc に公式の承認申請先を確認できません")
+
+
+def verify_message(raw: bytes, expected: Expected, *, review_destination: bool = False) -> int:
     """成功時は独立した添付の part 番号を返す。診断に入力を埋め込まない。"""
     if not raw or len(raw) > LIMIT:
         raise Stop("EML が空か、検査上限の 20 MiB を超えています")
@@ -212,6 +235,8 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 raise ValueError("different decoded text")
         except (LookupError, UnicodeError, ValueError):
             raise Stop("添付の charset 宣言で本文を正確に読めません") from None
+        if review_destination:
+            check_review_destination(msg)
         return number
     except Stop:
         raise
@@ -224,14 +249,18 @@ def main(argv: list[str], root: Path = ROOT) -> int:
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--eml", type=Path, help="手元の EML。送信・保存・本文表示は行わない")
     mode.add_argument("--self-test", action="store_true", help="合成入力だけで自己対照")
+    parser.add_argument("--review-destination", action="store_true",
+                        help="本申請用に To/Cc の申請先と相談先への同報の有無も確認する")
     args = parser.parse_args(argv)
+    if args.review_destination and args.self_test:
+        parser.error("--review-destination は --eml と使ってください")
     if args.self_test:
         return self_test()
     try:
         expected = expected_attachment(root)
         with args.eml.open("rb") as stream:
             raw = stream.read(LIMIT + 1)
-        number = verify_message(raw, expected)
+        number = verify_message(raw, expected, review_destination=args.review_destination)
     except Stop as exc:
         print(f"STOP: {exc}")
         print(LIMITATION)
@@ -240,6 +269,8 @@ def main(argv: list[str], root: Path = ROOT) -> int:
         print("STOP: EML または公開 checkout の検証入力を読み取れません")
         print(LIMITATION)
         return 1
+    if args.review_destination:
+        print("OK: 本申請先を To/Cc に確認（実際の配送先は未確認）")
     print(f"OK: {expected.version} 本文と MIME 添付 1 件（part {number}）の bytes が一致: SHA-256 {expected.sha}")
     print(LIMITATION)
     return 0
@@ -356,6 +387,31 @@ def self_test() -> int:
             assert (result == 0) == wanted, (label, result, output.getvalue())
             assert private not in output.getvalue() and "owner@example.invalid" not in output.getvalue(), label
             assert before == {p.relative_to(root): p.read_bytes() for p in root.rglob("*") if p.is_file()}, label
+            count += 1
+        # 本申請の宛先を替えても添付は同一。表示名、返信先、転送元は根拠にしない。
+        review = "license-review@lists.opensource.org"
+        discuss = "license-discuss@lists.opensource.org"
+        for label, fields, ok in (
+            ("to", f"To: {private} <{review}>", True),
+            ("folded cc", f"To: owner@example.invalid\r\nCc: Team:\r\n license-review@LISTS.OPENSOURCE.ORG;", True),
+            ("no recipient", "", False),
+            ("display only", f'To: "{review}" <owner@example.invalid>', False),
+            ("reply only", f"Reply-To: {review}", False),
+            ("blind only", f"Bcc: {review}", False),
+            ("discuss", f"To: {discuss}", False),
+            ("both", f"To: {review}\r\nCc: {discuss}", False),
+            ("blind copy", f"To: {review}\r\nBcc: {discuss}", False),
+            ("duplicate to", f"To: {review}\r\nTo: {review}", False),
+            ("resent", f"To: {review}\r\nResent-To: owner@example.invalid", False),
+        ):
+            raw = (fields + "\r\n").encode() + good if fields else good
+            eml.write_bytes(raw)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(output):
+                result = main(["--review-destination", "--eml", str(eml)], root)
+            if (result != (0 if ok else 1) or eml.read_bytes() != raw
+                    or any(value in output.getvalue() for value in (private, "owner@example.invalid", review, discuss))):
+                raise AssertionError(label)
             count += 1
         for label, file, old, new in (
             ("duplicate target", "ACD-1.0.submission.md", "<!-- SUBMISSION-TARGET: ACD-9.9 -->", "<!-- SUBMISSION-TARGET: ACD-9.9 -->\n<!-- SUBMISSION-TARGET: ACD-9.9 -->"),
