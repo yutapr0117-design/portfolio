@@ -455,6 +455,7 @@ def exhausted(by_round: dict[int, dict[str, int]]) -> bool:
     return len(last) == 2 and all(d["HIGH"] + d["MEDIUM"] == 0 for d in last)
 
 
+CONFIRM_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 # 読みの回の表 (議題 98・2026-12-08): 新しい行が 0 の回は台帳に行が残らないので、回そのものを表に置く。どの行がその回の新しい行かは
 #   ドシエの判断 (1 回目の行から分けた行・読みの回の外の行を数えない) で、発見元の書き方からは決まらない —— 判断は表に、照らしは道具に。列は
 #   | N 回目 | 日付 | 草案の sha (区切り線より下の本文の SHA-256 の頭)・語数 | 読み手 | 新しい HIGH の行 | 新しい MEDIUM の行 | 数えない行 (理由) | 写しで確かめた日 |
@@ -491,7 +492,7 @@ def round_table(text: str) -> list[dict]:
     """表の行 [{n, date, sha, words, readers, high, medium, skip, confirmed}] (回の順・high / medium / skip は LH の番号の list)。"""
     out = [{"n": int(m.group(1)), "date": m.group(2), "sha": m.group(3), "words": int(m.group(4).replace(",", "")),
             "readers": m.group(5).strip(), "high": lh_ids(m.group(6)), "medium": lh_ids(m.group(7)), "skip": lh_ids(m.group(8)),
-            "confirmed": m.group(9) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", m.group(9)) else ""} for m in ROUND_ROW.finditer(text)]
+            "confirmed": m.group(9) if CONFIRM_DATE.fullmatch(m.group(9)) else ""} for m in ROUND_ROW.finditer(text)]
     return sorted(out, key=lambda r: r["n"])
 
 
@@ -555,6 +556,10 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     _n, _closed, _left, open_ = ledger_counts(text)
     done = [r for r in round_table(text) if r["confirmed"]]
     why = []
+    # 年で始まる日付の誤記を「未確認」として捨てると、直近の指摘が消えて古い 2 回だけで通る。
+    for m in ROUND_ROW.finditer(text):
+        if re.match(r"\d{4}", m[9].strip()) and not CONFIRM_DATE.fullmatch(m[9]):
+            why.append(f"{m[1]} 回目の写しの確認日を YYYY-MM-DD で読めない")
     if open_:
         why.append(f"開いている行 {open_}")
     found = DISCLOSURE_READING.findall(text)
@@ -854,6 +859,9 @@ def selftest_errors() -> list[str]:
         errs.append("開示の読みの印の名前つきの sha (raw で照らす・body は照らさない・読めない名前と崩れた形で止める)")
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
+    latest = zero + "| 5 回目 | 2026-12-11 | cccccccc・4,700 語 | 5 席 | LH-5 | — | — | 2026-12-1 |\n"
+    if exhausted_status(latest)[0] or not exhausted_status(latest.replace("2026-12-1 |", "— |"))[0]:
+        errs.append("確認日の誤記で直近の HIGH が消える、または未確認と区別できない")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
     import doctest  # 冊ごとの置き場所 (misplaced_rows・2026-12-13) の doctest
     _f = doctest.DocTestRunner(verbose=False)
