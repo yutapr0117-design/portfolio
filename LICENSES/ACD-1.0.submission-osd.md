@@ -64,6 +64,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
   A prominent link to a free download of the complete source, including the grammar, meets that test.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
+  **Check the release, too.** Keep the price and publicity fixed. The link now resolves to the next release’s grammar, from which a production used by the shipped parser has been removed. Ask for the revision of the grammar actually used for that binary and a public route to it. A successful download of a different revision leaves the original question open. Recording the revision is a way to check the example, not a new obligation under [§10.2](ACD-1.4.txt#L475-L478).
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
