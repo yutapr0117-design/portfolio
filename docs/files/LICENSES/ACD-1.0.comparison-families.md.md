@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.comparison-families.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-26
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md
 ---
 
@@ -19,6 +19,7 @@ ACD-1.0 と遠い 4 族（copyleft 系・AI 用途制限系・source-available �
 
 - 節番号（§2〜§5）は動かしていない。§0・§1・§5.5・§6・§7 は切り出し元に残した
 - 切り出し元には、番号で始まらない案内の節を残した
+- 2026-12-31 に §5.6（信号の規格 —— robots.txt・TDMRep・AIPREF・RSL との関係・英語）を末に足した。§5.5 は切り出し元に在るので、番号は §5.6 から
 
 ## Constraints
 

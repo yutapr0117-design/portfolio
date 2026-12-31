@@ -1,0 +1,54 @@
+Source: https://developers.openai.com/api/docs/bots
+        https://w3c.github.io/cg-reports/tdmrep/CG-FINAL-tdmrep-20240510/
+        https://datatracker.ietf.org/doc/html/draft-ietf-aipref-vocab-09
+        https://datatracker.ietf.org/doc/html/draft-ietf-aipref-attach
+        https://rslstandard.org/rsl
+        https://cms-media.roblox.com/assets/starcoder-2-and-the-stack-v2-the-next-generation.pdf
+        https://huggingface.co/docs/hub/repositories-licenses
+Law: How crawlers and training corpora learn what they may use: OpenAI GPTBot, TDMRep, IETF AIPREF drafts, RSL 1.0, The Stack v2, Hugging Face. Not a statute
+Articles: OpenAI, TDM Reservation Protocol, IETF, draft-ietf-aipref-vocab-09, IETF, draft-ietf-aipref-attach-05, Really Simple Licensing, StarCoder 2 and The Stack v2, Hugging Face (7 sections below; 23 lines of verbatim passages, 6 note lines)
+Retrieved: 2026-12-31 02:32:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: ff8200ff6de0e0d5c8ee621e2ff8cfc72fe59d585bda02439082292b886bd7cd (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 2.3, 6.2, 6.5, 10.3, 16.2
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== OpenAI, "Bots" (GPTBot) =====
+"is used to crawl content that may be used in training our generative AI foundation models."
+"Disallowing GPTBot indicates a site's content should not be used in training generative AI foundation models."
+（注）道具によれば、この頁はライセンスを読むことに触れていない。
+===== TDM Reservation Protocol (TDMRep), Final Community Group Report, 2024-05-10 =====
+"TDM rights are reserved."
+"TDM rights are not reserved."
+"tdm-policy is a URL pointing to a TDM Policy set by the rightsholder."
+"not a W3C Standard nor is it on the W3C Standards Track."
+（注）1 行目は値 1、2 行目は値 0 の意味。
+===== IETF, draft-ietf-aipref-vocab-09 (2026-12-14) =====
+"Using an asset to modify the learned parameters of a generative AI model."
+"An entity that receives usage preferences has a choice whether to follow those preferences."
+"expressing preferences is without prejudice to applicable laws, including the applicability of exceptions and limitations to copyright."
+"Contractual agreements or other specific arrangements might override statements of preference."
+"DO NOT REFLECT CONSENSUS of the Working Group."
+（注）1 行目は AI Training（札は train-ai）の定義。作業部会の草案で、規格になっていない。
+===== IETF, draft-ietf-aipref-attach-05 (2026-08-19) =====
+"Content-Usage: train-ai=y"
+（注）robots.txt の書き方の例のうち、学習を許す例。
+===== Really Simple Licensing (RSL) 1.0 (2025-12-10) =====
+"Really Simple Licensing (RSL) is an open, XML-based standard."
+"The value of the `<standard>` element MUST be a URL that serves as a unique identifier for a shared license framework."
+"License consumers MUST treat the URL string as an opaque identifier when comparing or matching licenses."
+"such as a Creative Commons, open source, or commercial licensing framework."
+"`free`: No payment or attribution required."
+===== StarCoder 2 and The Stack v2 (the paper), pp. 3-4 =====
+p.4 "This list was compiled from the licenses approved by the Blue Oak Council"
+p.4 "categorized as "Permissive" or "Public Domain" by ScanCode"
+p.4 "whether the file is permissively licensed, non-permissively licensed, or unlicensed"
+"we include both permissively licensed and unlicensed files."
+（注）1・2 行目は、許容型と数えるライセンスの一覧の作り方。道具によれば、許容型でないと判定した file は学習の集まりから外す。
+===== Hugging Face, "Licenses" (repositories-licenses) =====
+"In case of `license: other` please add the license's text to a `LICENSE` file inside your repo"
+"(or contact us to add the license you use to this list), and set a name for it in `license_name`."
+（注）道具によれば、一覧には cc0-1.0 と unlicense が在る。
