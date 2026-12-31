@@ -148,6 +148,13 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
     ['5.1']
     >>> limiter_gaps({'5.1': promise['5.1'], '14.1': limit + ' Section 14 does not limit an order to perform a covenant.'})[0][2]
     ['5.1']
+
+    >>> neg = {'5.1': 'The Dedicator undertakes not to sue You.',
+    ...        '8.2': limit + ' Section 8.2 does not limit an order to perform a covenant or undertaking.'}
+    >>> limiter_gaps(neg)[0][2]
+    ['5.1']
+    >>> limiter_gaps({**neg, '5.1': 'The Dedicator undertakes to sign it.'})
+    []
     """
     out = []
     # 責任を外す条だけ (保証の否認と依拠の否認は約束の違反の責任を外さないので数えない・初版は §6.3 と §13.2 で 26 件の雑音)
@@ -216,7 +223,7 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
         general_here = re.search(r"\bSection " + target + r" does not limit an order to perform (?:a|any|every) covenant or undertaking\b", sib)
         # 一般の文が守るのは履行の命令だけで、損害の責任ではない (2026-12-15・週次 probe の MISATTRIBUTED 2 件): 否定の約束 (主張しない・
         #   留保をしない・課さない) を持つ条は、8.2(c) の列に無ければ違反の責任が免責の内に残る —— 一般の文では閉じない
-        negative = re.compile(r"\b(?:covenants? not to|will not|covenants? that it will not|agrees? not to|(?:covenants? to|will) make none)\b", re.I)
+        negative = re.compile(r"\b(?:(?:covenants?|undertakes?) not to|will not|covenants? that it will not|agrees? not to|(?:covenants? to|will) make none)\b", re.I)
         open_ = [pk for pk in promises if pk != lk and
                  (pk in split_gaps or ((not general_here or negative.search(flat[pk])) and pk not in named
                                        and pk.split(".")[0] not in named and not re.search(treatment, flat[pk], re.I)))]
