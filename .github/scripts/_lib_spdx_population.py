@@ -9,6 +9,7 @@ def approved_spdx_rows(licenses: list[dict]) -> list[dict]:
     An absent deprecated flag retains the established false default; an explicit
     null or a non-boolean value never means false. Validate before filtering.
     """
+    seen_ids = set()
     approved = []
     for position, row in enumerate(licenses, 1):
         if not isinstance(row, dict):
@@ -19,6 +20,11 @@ def approved_spdx_rows(licenses: list[dict]) -> list[dict]:
                 label = row.get("licenseId", f"row {position}")
                 detail = repr(value) if name in row else "missing"
                 raise ValueError(f"SPDX {label}: {name} must be a JSON boolean ({detail})")
+        lid = row.get("licenseId")
+        if isinstance(lid, str) and lid:
+            if lid in seen_ids:
+                raise ValueError(f"SPDX duplicate licenseId at row {position}: {lid!r}")
+            seen_ids.add(lid)
         if row["isOsiApproved"]:
             approved.append(row)
     return approved
@@ -52,6 +58,8 @@ def self_test() -> int:
              ("deprecated zero", "isDeprecatedLicenseId", 0, False, None),
              ("deprecated one", "isDeprecatedLicenseId", 1, False, None),
              ("deprecated string", "isDeprecatedLicenseId", "false", False, None)]
+    cases.extend([("duplicate yes/no", "isOsiApproved", False, False, None),
+                  ("duplicate no/yes", "isOsiApproved", True, False, None)])
     failures, count = [], 0
     for name, field, value, valid, counts in cases:
         subject = {"licenseId": "Subject", "isOsiApproved": True, "isDeprecatedLicenseId": False}
@@ -61,6 +69,10 @@ def self_test() -> int:
             subject[field] = value
         index = {"licenseListVersion": "fixture", "releaseDate": "2000-01-01", "licenses": [
             {"licenseId": "Ordinary", "isOsiApproved": True, "isDeprecatedLicenseId": False}, subject]}
+        duplicate = name.startswith("duplicate ")
+        if duplicate:
+            subject["licenseId"] = "Ordinary"
+            index["licenses"][0]["isOsiApproved"] = not value
         for number, program in enumerate(("measure_gap_claim.py", "generate_gap_census.py")):
             with tempfile.TemporaryDirectory(prefix="spdx-flags-") as directory:
                 cache, requests = Path(directory), []
@@ -97,7 +109,8 @@ def self_test() -> int:
                     ok = ok and (f"OSI-approved: {counts[0]}" in out.getvalue() if not number else
                                  json.loads(marker.read_text())["approved_nondeprecated"] == counts[1])
                 else:
-                    ok = ok and "STOP:" in err.getvalue() and "must be a JSON boolean" in err.getvalue()
+                    reason = "duplicate licenseId" if duplicate else "must be a JSON boolean"
+                    ok = ok and "STOP:" in err.getvalue() and reason in err.getvalue()
                     ok = ok and not out.getvalue() and len(requests) == (2 if number else 1)  # census は commit の解決 + 索引の 2 要求
                     ok = ok and marker.read_text() == "existing cache metadata\n" and list(cache.iterdir()) == [marker]
                 if not ok:
