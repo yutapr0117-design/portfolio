@@ -71,6 +71,9 @@ decide what is worth translating, and gives you the commands to check the claims
   criteria: the chair called legal review *"not a blocker"*, and a Committee rationale (2020) calls
   non-use *"not a basis for rejection that the OSI has applied in the past"*.
 - **Anyone can adopt it** for material they hold or may hold rights in (§16.3).
+  A maintainer can identify just one function inside a file (§16.2). Anyone can then
+  redistribute that function without the marker (§10.2). Removing the marker may make the
+  scope harder to prove, but does not dedicate the neighbouring code (§2.7).
 - **If you read one more thing**, read [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md).
 
 ## The new language, next to the nearest approved text
