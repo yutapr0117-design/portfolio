@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_legal_holes.py
 audience: ai, human, auditors
-last-updated: 2026-12-23
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY の枝) / LICENSES/ACD-1.6-DRAFT.txt (照らす草案)
 ---
 
@@ -18,9 +18,11 @@ canonical-ref: .github/scripts/checks_license_gate.py (Check 504 の ADVISORY �
 ## How (usage)
 
 - `python3 .github/scripts/_lib_legal_holes.py` —— いまの草案の台帳の数と外れ
-- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 16 対照（Check 489 の表・Check 504b の自己検査にも入る）
+- `python3 .github/scripts/_lib_legal_holes.py --self-test` —— 30 対照（Check 489 の表・Check 504b の自己検査にも入る）
 
 ## Constraints
+
+- 読みの回の表は全冊を通じて 1 回につき 1 行とする。同じ回が複数行あれば、確認日の空欄を除く前に「潰し尽くした」の判定を止める。開示の読みでも先頭行を選ばない。写しと照らして該当の回を 1 行に直す。別の回で日付や本文が同じでも、番号が違えば重複とはしない。
 
 - 案の欄の T<n> は照らさない（これから出す試作を先に名指してよい）。照らすのは閉じた行の状態の欄だけ。
 - 台帳が無い版では照らさない（OK で「置かれていない」と出す）。
