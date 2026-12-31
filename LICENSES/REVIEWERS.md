@@ -1,7 +1,7 @@
 ---
 file: LICENSES/REVIEWERS.md
 audience: OSI license-discuss / license-review participants, licence reviewers, anyone arriving from the mailing list
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.txt (the text posted) / LICENSES/ACD-1.4.txt (to be submitted) / LICENSES/ACD-1.6.txt (applied since 2026-12-25; not for submission) / LICENSES/FROZEN.md (freeze + venue, single source) / LICENSES/rounds/2026-08-26-license-discuss-sent.txt (what was actually sent) / LICENSES/ACD-1.0.submission.md (the packet prepared for license-review)
 ---
@@ -97,6 +97,14 @@ name only the second role. *Dedication* is CC0's
 word. *Covered Rights* is ours: MPL's *Covered* names software, ours names the rights, so that one
 term reaches copyright, neighbouring and database rights together. *Computational Use* and
 *Machine-Generated Material* are new, and name what ACD adds.
+
+**Two companies under common control.** [Apache 2.0 §1](https://opensource.org/license/Apache-2.0)
+defines the legal entity exercising permissions to include companies under common
+control. [ACD-1.4 §§1.4–1.6](ACD-1.4.txt#L84-L107) uses a different unit.
+Each company may exercise permissions for itself. If one applies ACD, the shared
+parent alone does not tell us whether it can grant a licence under the other's
+patent. Check ownership and licensing power under [§8.5](ACD-1.4.txt#L427-L433).
+The borrowed terms tell us where the vocabulary came from.
 
 **Why a new licence at all.** Bruce Perens wrote to submitters in 2018, as a personal view and not
 an OSI rule, that licences *"duplicative of other licenses in their effect should not be accepted
