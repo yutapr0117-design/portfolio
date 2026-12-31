@@ -279,14 +279,15 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        anything on any terms, or inform anyone of anything. So far as the law
        requires acceptance for any licence, consent, waiver or covenant here to
        arise or bind, this Dedication is an irrevocable offer to everyone. The
-       Dedicator waives notice of acceptance. An act this Dedication permits may
-       accept the offer. The offer also binds and is made on behalf of everyone
-       Section 7.2 names. It survives any transfer or the Dedicator's death or
-       dissolution, and can be accepted for the full term of each right it
-       concerns, including a right on which rests a claim it concerns. A
-       response that proposes different terms does not end the offer. This
-       Dedication limits no permission by field of endeavour, jurisdiction,
-       purpose, scale, or any person's, group's or technology's identity.
+       Dedicator waives notice of acceptance. You may accept by any act this
+       Dedication permits, without a separate sign-in, click or reply. The offer
+       also binds and is made on behalf of everyone Section 7.2 names. It
+       survives any transfer or the Dedicator's death or dissolution, and can be
+       accepted for the full term of each right it concerns, including a right
+       on which rests a claim it concerns. A response that proposes different
+       terms does not end the offer. This Dedication limits no permission by
+       field of endeavour, jurisdiction, purpose, scale, or any person's,
+       group's or technology's identity.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
