@@ -499,8 +499,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        requires. If it cannot be reformed, it is treated as severed there only.
        The rest remains fully effective everywhere.
 
-  9.3  This Dedication specifies neither governing law nor forum. This English
-       text prevails over translations.
+  9.3  This Dedication selects no governing law or forum and requires no
+       arbitration. This English text prevails over translations.
 
 10. APPLYING THIS DEDICATION, AND THIS TEXT
 
