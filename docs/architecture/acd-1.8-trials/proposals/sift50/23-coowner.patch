@@ -1,0 +1,31 @@
+Subject: [PATCH proposal] §2.1 共同所有の例外の単位を移る持分に限定する
+
+ACD-1.8 検討用・未採用 / ACD-SIFT50-23 / OpenAI Codex（ChatGPT） · AI-generated
+Base: cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e / -1 words (5248 total)
+
+判断理由　ひとつの作品に録音の単独所有と曲の共同所有が重なるとき、例外が適用者全体に付く読みでは単独所有の録音まで待機対象になる。対象となる持分と待つ期間を一文で指定できる。
+
+対照例　共同著作者への帰属が生じる持分だけを留保し、同じ人が単独で持つ独立した録音の権利は通常どおり評価する。共同所有者の同意を §2.2 の事前条件にしない。
+
+受け手への影響・留保　放棄による移転が起こるかは外部の法に依存する。別の持分の処分や共有物全体についての実施権は保証しない。
+
+この差分は試作用。採る場合は現行の候補との競合を確認し、採否と語数を変更一覧に記録する。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -129,10 +129,10 @@
+   2.1  Dedication. Subject to the exception that follows, the Dedicator
+        irrevocably surrenders all Covered Rights, for their full terms including
+        any extension, restoration or revival, and places the Work in the public
+-       domain wherever such an act is given effect. A co-owner's share is
+-       excepted if surrender would pass it to another co-owner, but only until
+-       every other co-owner of that right has applied this Dedication to its
+-       share or is bound by it under Section 7.2. Surrender transfers no rights.
++       domain wherever such an act is given effect. If surrender would pass a
++       share to another co-owner, only that share is excepted, and only until
++       each other co-owner of that right has applied this Dedication to its
++       share or is bound by Section 7.2. Surrender transfers no rights.
+        The Dedicator likewise waives any Covered Right the law permits to be
+        waived but not surrendered. The surrender and the waiver include any
+        right, whether it arose before or after this Dedication was applied,
