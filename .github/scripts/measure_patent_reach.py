@@ -131,6 +131,10 @@ def verify_sources(meta: dict, rows: list[str]) -> dict[str, str] | None:
             continue
         if not text.strip():
             issues.append(f"{lid}: the SPDX source is empty")
+        # generate_gap_census.TERMS["patent"] is a substring count, including plurals.
+        mentions = len(re.findall(r"patent", text, re.I))
+        if (c[3] or "0") != str(mentions) or (grant == "0") != (mentions == 0):
+            issues.append(f"{lid}: patent count or zero classification conflicts with the source")
         sources[lid] = text
         actual = hashlib.sha256(data).hexdigest()
         if lid in digests and actual != digests[lid]:
@@ -249,7 +253,7 @@ def source_selftest() -> int:
     import io
     import tempfile
     from unittest.mock import patch
-    normal = b"You must retain this notice."
+    normal = b"Patent licence. You must retain this notice."
     other = b"Redistribution is permitted without charge."
     cases = (
         ("valid", normal, other, 0, None),
@@ -257,7 +261,9 @@ def source_selftest() -> int:
         ("whitespace unselected", normal, b" \n\t", 2, None),
         ("invalid UTF-8 unselected", normal, b"\xffOrdinary text.", 2, None),
         ("invalid UTF-8 selected", normal + b"\xff", other, 2, None),
-        ("counterexample", b"Redistribution is unrestricted.", other, 1, None),
+        ("counterexample", b"Patent licence. Redistribution is unrestricted.", other, 1, None),
+        ("count drift", normal + b" Other patents.", other, 2, None),
+        ("hidden mention", normal, b"PATENTS are reserved.", 2, None),
         ("valid Unicode", normal, "Les droits sont accordés.".encode(), 0, None),
         ("wrong hash", normal, other, 2, "wrong hash"),
         ("cache replaced after verified read", normal, other, 0, "replace"),
@@ -279,7 +285,7 @@ def source_selftest() -> int:
                     "approved_nondeprecated": 2, "fetched": 2, "failed": [], "sha256": sha}), encoding="utf-8")
                 census = root / "census.md"
                 census.write_text(f"| `Selected` | `{sha['Selected'][:12]}` | 1 | 明示 | S3 | | | | | | |\n"
-                                  f"| `Other` | `{sha['Other'][:12]}` | 0 | 0 | — | | | | | | |\n", encoding="utf-8")
+                                  f"| `Other` | `{sha['Other'][:12]}` | {'1' if label == 'hidden mention' else ''} | 0 | — | | | | | | |\n", encoding="utf-8")
 
                 def read(path):
                     raw = read_bytes(path)
