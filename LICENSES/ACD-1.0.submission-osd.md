@@ -104,7 +104,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 6 (No discrimination against fields of endeavour).** <a id="acd-osd-6-rationale"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes
   conditioning "on field of use." §6 goes further in one direction only — it permits Computational Use, which §1.7
   defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out
-  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.
+  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6. For patents, hold the method and claim fixed. A university and a payroll firm use the same indexer to implement a feature taught by the Work, one for research and the other for paying clients. [Section 8.4](ACD-1.4.txt#L411-L425) asks the same causation question in both cases. If the firm replaces that feature with one wholly independent of the content and neither taught nor embodied by it, the answer may change because the feature changed. Moving the original indexer into commerce alone does no such work.
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
