@@ -200,8 +200,7 @@ approved ("the non-patent intellectual property laws of any jurisdiction", [§3.
 
 *Reference material; the owner answers in their own words.*
 
-**Yes, it can happen. One line is enough (§16.2), no clause makes publication a condition, and none lets the Dedicator take the gift
-back (§2.2).**
+**An unintended application is possible.** One line can be sufficient notice under §16.2. Whether a person applied the Dedication at all, and when, are distinct questions. For example, inserting an identifier in an unreleased build raises a timing question even when its author had authority. If application took effect, §2.2 provides no withdrawal route.
 
 **The nearest objection we have found was made to UPL-1.0**, first by Gervase Markham (`license-review`, 2014-04-15). Henrik Ingo
 wrote two days later that [*"there seems to be a large risk for this broad patent license to happen inadvertently"*](rounds/2014-04-to-2015-02-license-review-upl-cited-observed-2of3.txt#L51-L52).
