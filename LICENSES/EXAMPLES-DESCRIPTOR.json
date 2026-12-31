@@ -306,9 +306,9 @@
       "observedValue": true,
       "descriptorClause": "6.1",
       "relatedClause": "6.4",
-      "scenario": "A trainer publishes a model and a customer asks whether the weights themselves carry ACD.",
-      "supportedReading": "The Work can be used as training input within the scope of section 6.1.",
-      "unsupportedInference": "The training permission automatically applies ACD to the resulting weights."
+      "scenario": "A lab uses the Work only to score candidate teachers and selects one for distillation. It never uses the Work for a gradient update.",
+      "supportedReading": "Evaluation itself is listed in section 1.7 and falls within section 6.1. If resulting weights fall within section 6.4, that provision imposes no obligation to release or license them. Record the relationship to the Work before classifying the result.",
+      "unsupportedInference": "No gradient update means evaluation is outside Computational Use, or a positive training flag automatically dedicates the student model."
     },
     {
       "version": "ACD-1.4",
