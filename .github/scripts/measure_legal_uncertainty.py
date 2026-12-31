@@ -117,16 +117,24 @@ def items_match_counts(items, counts) -> bool:
 
 
 def sections(text: str) -> set[int]:
-    """§ の参照を節番号の集合に畳む。"§12.1 to §12.5" と "Sections 3 to 8" は範囲として広げる。"""
+    """§ の参照を節番号の集合に畳む。
+
+    >>> sorted(sections("Sections 2, 4, and 8 through 10"))
+    [2, 4, 8, 9, 10]
+    >>> sorted(sections("Sections 2.3(a), 4.2, or 8.2(c)"))
+    [2, 4, 8]
+    >>> sorted(sections("§2.3・§4.2 and Sections 6 to 8"))
+    [2, 4, 6, 7, 8]
+    """
     out = set()
     part = r"\d+(?:\.\d+)?(?:\([a-z]\))?"
-    for match in re.finditer(r"(?:§\s*|\bSections?\s+)(" + part + r"(?:\s*(?:,|、|・|and|or|to|〜|–|-)\s*§?\s*" + part + r")*)", text, re.I):
+    for match in re.finditer(r"(?:§\s*|\bSections?\s+)(" + part + r"(?:\s*(?:,(?:\s*(?:and|or)\b)?|、|・|and|or|to|through|〜|–|-)\s*§?\s*" + part + r")*)", text, re.I):
         group = match.group(1)
         refs = list(re.finditer(part, group))
         for i, ref in enumerate(refs):
             n = int(re.match(r"\d+", ref.group(0)).group(0))
             out.add(n)
-            if i and re.search(r"\bto\b|[〜–-]", group[refs[i - 1].end():ref.start()], re.I):
+            if i and re.search(r"\b(?:to|through)\b|[〜–-]", group[refs[i - 1].end():ref.start()], re.I):
                 a = int(re.match(r"\d+", refs[i - 1].group(0)).group(0))
                 out.update(range(a, n + 1))
     return {n for n in out if 1 <= n <= 16}
