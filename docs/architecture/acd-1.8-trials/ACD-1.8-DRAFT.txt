@@ -271,8 +271,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        in respect of Covered Material, other than in Your capacity as a
        Dedicator or, even if You are not one, so far as Section 7.2 binds You,
        or as Section 8 states. No permission given here terminates or narrows,
-       under this Dedication, for any reason, including litigation by You
-       against anyone.
+       under this Dedication, for any reason, including Your breach of a
+       separate agreement or litigation by You against anyone.
 
   4.2  In particular, You need not know of or accept this Dedication, give
        attribution, reproduce notices, state changes, disclose source, license
