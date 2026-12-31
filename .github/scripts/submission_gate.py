@@ -9,7 +9,7 @@ on <日付>" を読む。1.4 は list に出す前に `--not-for-submission` で
 gate_6c で見る。止まれば理由を出して非 0 で終わる。何も書き換えない。
 
 投稿の記録 (オーナーの投稿が公開アーカイブに届いたのを確かめた人が FROZEN.md に足す。送信控えでなくアーカイブの URL):
-    <!-- POSTED-VERSION: ACD-1.4 2026-12-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/123456.html -->
+<!-- POSTED-VERSION: ACD-1.4 2026-12-01 https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-December/123456.html -->
 拒否された投稿 (届いていない) の道:
     <!-- POSTING-REJECTED: ACD-1.4 2026-12-01 LICENSES/rounds/<stub>.txt -->  と、その日より後の
     <!-- STAGE-6B-DECISION: <日付> proceed … -->  (gate_6b の拒否の道と同じ形)
@@ -32,10 +32,35 @@ POSTED = re.compile(r"<!--\s*POSTED-VERSION:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{
 REJECTED = re.compile(r"<!--\s*POSTING-REJECTED:\s*(ACD-\d+\.\d+)\s+(\d{4}-\d{2}-\d{2})\s+(LICENSES/rounds/[\w.\-]+\.txt)\s*-->")
 
 
+def example_post(text: str) -> bool:
+    """A quoted example cannot start a discussion period. Require a standalone record.
+
+    >>> marker = "<!-- POSTED-VERSION: ACD-1.4 2026-12-01 x -->"
+    >>> [example_post(x) for x in (marker, "  " + marker, "> " + marker, "`" + marker + "`",
+    ...                            "    " + marker, "~~~md\\n" + marker + "\\n~~~")]
+    [False, False, True, True, True, True]
+    """
+    fence = ""
+    for line in text.splitlines():
+        if fence:
+            if re.fullmatch(r" {0,3}" + fence + fence[0] + r"*[ \t]*", line):
+                fence = ""
+            elif re.search(r"<!--\s*POSTED-VERSION:", line):
+                return True
+        elif re.search(r"<!--\s*POSTED-VERSION:", line):
+            if not re.fullmatch(r" {0,3}<!--\s*POSTED-VERSION:[^\n]*?-->[ \t]*", line):
+                return True
+        elif opening := re.match(r" {0,3}(`{3,}|~{3,})", line):
+            fence = opening.group(1)
+    return False
+
+
 def posted_problems(frozen_text: str, today: datetime.date | None = None) -> list[str]:
     """POSTED-VERSION marker の形の誤り (Check 453b が毎回見る・確定の日まで待たない)。"""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     bad = []
+    if example_post(frozen_text):
+        bad.append("POSTED-VERSION: 例示や引用から到達日を採れない。記録はコード欄の外の独立した一行に置く")
     records = re.findall(r"<!--\s*POSTED-VERSION:.*?-->", frozen_text, re.S)
     if len(re.findall(r"<!--\s*POSTED-VERSION:", frozen_text)) != len(records):
         bad.append("POSTED-VERSION: 閉じていないか入れ子になった marker がある")
