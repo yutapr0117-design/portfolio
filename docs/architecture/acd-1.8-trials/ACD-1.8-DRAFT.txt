@@ -386,7 +386,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   6.3  Sections 2.5(c), 2.5(d), and 2.6 do not reach a false representation that
        the Dedicator authored, endorsed, approved, sponsored or is associated
-       with a work. Omitting attribution alone, or retaining a notice that
+       with a work. Approval of one version alone implies no approval of
+       another. Omitting attribution alone, or retaining a notice that
        accompanied or was contained in the Work, is no false statement or
        representation here.
 
