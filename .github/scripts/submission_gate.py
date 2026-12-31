@@ -191,9 +191,11 @@ def attachment_problems(version: str) -> list[str]:
     row, problems = canonical_attachment_row(sub, version)
     if problems:
         return problems
-    m = re.search(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row)
-    if not m:
-        return [f"添付: submission.md の Canonical text の欄が {version}.txt と (N lines, N words, SHA-256 `…`) を述べていない"]
+    # 一行でも測定値が複数あれば、先頭の正しい値で古い値を隠さない。
+    matches = list(re.finditer(r"\(([\d,]+) lines, ([\d,]+) words, SHA-256 `([0-9a-f]{64})`\)", row))
+    if len(matches) != 1:
+        return [f"添付: Canonical text の (N lines, N words, SHA-256 `…`) が {len(matches)} 組 (1 組が必要)"]
+    m = matches[0]
     said = (int(m.group(1).replace(",", "")), int(m.group(2).replace(",", "")), m.group(3))
     return [] if said == (n_lines, n_words, sha) else [f"添付: 欄 {said[0]} 行・{said[1]} 語・{said[2][:12]}… / {version} の実測 "
                                                      f"{n_lines} 行・{n_words} 語・{sha[:12]}…"]
