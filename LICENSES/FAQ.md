@@ -437,6 +437,10 @@ CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使え�
 > with you under applicable law, and your dedication reaches only rights you hold
 > now or in future (Sections 1.4 and 2.7).
 >
+> **One release, two authorship questions.** For a Japanese employer’s release of a program with a separately written manual, examine [Copyright Act Art. 15](https://laws.e-gov.go.jp/law/345AC0000000048) for each. Paragraph 1 includes a corporate-name publication criterion for a non-program work. Paragraph 2 omits it for programs. Check initiative, duties and contrary terms at creation in both cases. Establish the power to dedicate each item before placing one notice over both.
+>
+> 日本でプログラムと別に書いた解説書を同梱するときは、解説書につき著作権法15条1項の法人等の著作名義による公表の要件も検討する。同条2項でプログラムの著作者が決まっても、解説書に同じ結論を移せない。
+>
 > The instrument does not warn you about this and cannot: Section 13.2 disclaims any warranty
 > that the Dedicator holds any right in the Work. **Check before you apply it, not after.**
 
