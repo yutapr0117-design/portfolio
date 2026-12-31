@@ -35,13 +35,22 @@ def defined_terms(text: str) -> list[str]:
 def lists_in(sentence: str, terms: list[str]) -> list[tuple[frozenset, str]]:
     r"""1 つの文の中の、定義語が 2 つ以上並ぶ列 [(組み合わせ, 言い方)]。
 
+    >>> lists_in("a Patent Claim or a Covered Right", ["Patent Claims", "Covered Rights"])[0][1]
+    'Patent Claim or Covered Right'
+    >>> lists_in("the Work or a Patent Claimant", ["Work", "Patent Claims"])
+    []
     >>> t = ["Work", "Result"]
     >>> [(sorted(b), s) for b, s in lists_in("in respect of the Work or of any Result.", t)]
     [(['Result', 'Work'], 'Work or Result')]
     >>> [(sorted(b), s) for b, s in lists_in("received the Work, anything derived from it, or a Result, from anyone.", t)]
     [(['Result', 'Work'], 'Work, anything derived from it, or Result')]
     """
-    alt = "|".join(re.escape(t) + "s?" for t in terms) + "|" + re.escape(DERIVED)
+    # ACD defines rights and claims in the plural but also uses the singular.
+    # Admit exactly those two forms, never a prefix of a different word.
+    forms = [re.escape(t[:-1] if t.endswith((" Rights", " Claims")) else t)
+             + ("" if t.endswith("s") and not t.endswith((" Rights", " Claims")) else "s?")
+             for t in terms]
+    alt = r"\b(?:" + "|".join([*forms, re.escape(DERIVED)]) + r")\b"
     item = rf"(?:(?:the|a|an|any|each|every|of|its)\s+)*(?:{alt})"
     pat = re.compile(rf"{item}(?:\s*,\s*(?:or\s+|and\s+)?{item}|\s+(?:or|and)\s+{item})+")
     out = []
