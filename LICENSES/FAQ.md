@@ -334,6 +334,8 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 SPDX 2.3.1 では、たとえば `licenseDeclared` に `LicenseRef-ACD-1.4` を置き、同じ文書の `hasExtractedLicensingInfos` に同じ `licenseId` と全文を入れた `extractedText` を置く。[SPDX 2.3.1 §10](https://spdx.github.io/spdx-spec/v2.3.1/other-licensing-information-detected/)
 
+**二つの SPDX 文書を一つにまとめるとき。** [SPDX 2.3.1 §10.1](https://spdx.github.io/spdx-spec/v2.3.1/other-licensing-information-detected/) では識別子の一意性は文書内で決まる。甲と乙がともに `LicenseRef-Local` を使い、甲の全文は 1.4、乙は 1.6 と確認できたとする。元の文書ごとに参照先を引き、統合先では例えば `LicenseRef-ACD-1.4` と `LicenseRef-ACD-1.6` の二つの定義を置く。式内の該当する参照もそれぞれに付け替え、各部品から元と同じ全文を引けることを確かめる。部品の適用通知は変更しない。元の全文を確認できなければ、同名だけで併合しない。
+
 CycloneDX 1.6 JSON では、コンポーネントで次の `licenses` を使える。`license.name` にはリスト外の名称を書ける。`license.id` は規格の SPDX 列挙値に限られる。[CycloneDX 1.6 JSON Schema](https://cyclonedx.org/schema/bom-1.6.schema.json)
 
 ```json
