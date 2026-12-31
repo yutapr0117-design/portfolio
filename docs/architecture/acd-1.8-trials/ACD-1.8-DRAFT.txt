@@ -504,9 +504,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
 10. APPLYING THIS DEDICATION, AND THIS TEXT
 
-  10.1 To apply this Dedication, place with the material a notice that
-       identifies this Dedication and states its version, or that bears the
-       identifier "Autonomous-Commons-Dedication-1.8" or
+  10.1 A date in the notice alone cannot change the time set by Section 10.2. To
+       apply this Dedication, place with the material a notice that identifies
+       this Dedication and states its version, or that bears the identifier
+       "Autonomous-Commons-Dedication-1.8" or
        "LicenseRef-Autonomous-Commons-Dedication-1.8", for example:
 
            [Name or pseudonym] released this work on [date] under the Autonomous
