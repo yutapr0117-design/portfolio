@@ -1,0 +1,24 @@
+{
+  "focus": "OSD 1 · free redistribution",
+  "question": "A retailer charges per USB drive. D asks the retailer for a further fee per resale, calling it a delivery charge although D delivers nothing. Are these the same payment?",
+  "fields": {
+    "/permissions/commercialUse": {
+      "1.4": [
+        "4.1",
+        true
+      ],
+      "1.6": [
+        "2.2",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.2": "distribute, lend, rent, sell",
+    "2.4": "worldwide, royalty-free",
+    "5.4": "a payment You agreed to make for a copy that the Dedicator provides",
+    "5.1": "a condition, obligation, or restriction that this Dedication does not itself impose"
+  },
+  "reading": "Trace who supplies each copy. The grant includes sale and is royalty-free. Test an agreed payment for a copy D provides separately from a fee D would impose for exercising redistribution rights.",
+  "reject": "The copy-price exception automatically permits the Dedicator to tax every downstream sale."
+}
