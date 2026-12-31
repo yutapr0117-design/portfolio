@@ -312,10 +312,12 @@ OSD への適合は提出者が**自分から**述べるべきものである。
 >
 > **1. Free redistribution.** The licence in Section 4.1 is worldwide,
 > royalty-free, non-exclusive and irrevocable, and Section 4.3 attaches no
-> condition to it. Section 4.5 states the consequence for redistribution: You may
-> distribute the Work, and any adaptation or collection containing it, **under
-> any terms You choose**, including terms incompatible with these, and nothing
-> requires those terms to reproduce this text. Section 4.2 expressly permits sale. A distributor may sell the Work in a collection without owing a resale royalty under ACD. ACD-1.4 Section 5.2(b) also excepts a payment You agreed to make for providing a copy.
+> condition to it. Section 4.2 permits sale. A distributor can set terms for
+> a bundle containing the Work (§4.5) and sell it without owing
+> the Dedicator a resale royalty. If the distributor also dedicates its own
+> extension, the last sentence of §4.5 matters. For that extension §5.2(b)
+> allows an agreed price for supplying a copy but gives the distributor no
+> route to charge for permission to resell it.
 >
 > **2. Source code.** The instrument imposes no obligation upon You in respect of the Work
 > (Section 10.1) and in particular does not require source to be made available
