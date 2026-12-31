@@ -25,11 +25,10 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 ### A1. 自分の作品に使ってよいか
 
-> **English:** Yes, without asking, if you hold rights in it. Section 16.3 says that the
+> **English:** You may apply it to material in which you hold or may hold rights of your own. Section 16.3 says that the
 > Dedication may be applied by anyone, *"to any material in which they hold or may hold rights
 > of their own"*, without permission from, notice to, or any relationship with its authors.
-> Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
-> reference by name and version is sufficient notice.
+> Where a release contains a public-domain base and new annotations, identify the annotations in the notice (§16.2). If no right subsists in the base, §9.2 leaves its existing freedom intact. If someone else holds a right there, §2.7 leaves that right intact too. The same notice cannot tell these two cases apart.
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `reusableByAnyone.value` を読むとき、true は誰でもこの文書を採用できるという意味である。社内のファイルにこの値があっても、従業員が会社の著作権を処分できるという証拠にはならない。§16.3 は適用者が自ら権利を持つ、または持つ可能性のある素材を対象とする（職務著作は **A20**）。
 
