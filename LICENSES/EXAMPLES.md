@@ -82,6 +82,8 @@ ACD-1.4: [§11.3](ACD-1.4.txt#L511) · [§12.5](ACD-1.4.txt#L557).
 
 A researcher asks downstream users to cite an ACD dataset in publications. A recipient distributes a processed copy without the requested citation. Even if the Dedicator writes “please cite this dataset in every publication”, §10.3 treats that language as a request. Omitting the citation creates no breach under ACD and leaves the permission to redistribute the dataset in force. Section 10.2 also permits omission of the notice itself. If the distribution also includes an independently licensed dataset, inspect its terms separately before applying the conclusion to the entire package.
 
+Take a data file whose sole permission notice is in an accompanying manual. [Unicode License v3, permission notice](https://opensource.org/license/unicode-3-0) permits notice with every copy or in associated documentation. On redistributing the file alone with no associated documentation, recheck the first route. For a recipient copying data supplied solely under ACD-1.4, §10.2 needs neither placement. Retaining a record can still help prove provenance.
+
 ACD-1.4: [§10.2](ACD-1.4.txt#L475) · [§10.3](ACD-1.4.txt#L480) · [§2.7](ACD-1.4.txt#L184).
 
 ### A transfer during insolvency proceedings
