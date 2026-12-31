@@ -21,10 +21,17 @@ import re
 _ANAPHORA = re.compile(r"\b(those|these|that|such|the said) (Sections?|provisions?|clauses?|paragraphs?)\b(?! \d)", re.I)
 
 
-_SECREF = re.compile(r"\bSections? \d+\.\d+")
+_SECREF = re.compile(r"\bSections?\s+\d+(?:\.\d+)?(?![\w]|\.\d)")
 
 
 def dangling(cl: dict[str, str]) -> list[tuple[str, str]]:
+    """Recognize numbered sections as well as decimal clauses.
+
+    >>> dangling({"2.1": "Sections 3 and 4 apply. Those Sections survive."})
+    []
+    >>> len(dangling({"2.1": "Section 3rd is unclear. Those Sections survive."}))
+    1
+    """
     out = []
     for k, v in cl.items():
         for m in _ANAPHORA.finditer(v):
