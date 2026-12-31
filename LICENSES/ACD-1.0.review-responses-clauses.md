@@ -696,8 +696,9 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > whether an agency can give the licence of Section 8 at all is a question for that agency's
 > counsel. A nonprofit that made the invention with federal funds must accept
 > [*"a requirement that the contractor share royalties with the inventor"*](rounds/2026-12-27-us-35-usc-209-f-202-c-7-institution-patents-snapshot.txt#L20-L20).
-> A royalty-free licence leaves no royalty to share, and whether giving one is allowed depends on
-> the funding agreement and the institution's own rules.
+> A royalty-free licence leaves no royalty to share. The standard clause, [37 CFR 401.14](https://www.ecfr.gov/current/title-37/section-401.14), asks the university to share the royalties it collects (paragraph (k)(2)), and we found nothing in it that forbids a free, non-exclusive licence. Its rule on manufacture in the United States covers exclusive licences only (paragraph (i)). It does ask for reasonable efforts to attract small businesses as licensees (paragraph (k)(4)). An agency may use other terms, so the funding agreement and the institution's own rules still decide.
+>
+> **The larger risk is losing title.** Under the same clause the agency may require the university to hand over title to an invention that it did not report, or did not elect to keep, in time (paragraphs (c) and (d)). Publishing the code can lead the agency to shorten the time to elect. After the handover the university keeps a licence of its own, with only a narrow right to sublicense, and keeps none if it did not report in time (paragraph (e)(1)). A licence it gave earlier stands better: the federal licensing rules say that they do not affect licences existing when the Government acquires title ([37 CFR 404.1(a)(2)](https://www.ecfr.gov/current/title-37/section-404.1)). But ACD-1.4 licenses patent claims, and an invention handed over before anyone files has none yet. The Government, not the university, would own the patent, and Section 8 may not reach it (errata E106 records the same gap). A university should report the invention and elect title before it publishes. The agency need not ask for title (paragraph (d)(2)), and we have not looked for cases.
 >
 > **This is an old question.** On `license-discuss` in 2016, about a US Army laboratory's
 > proposed licence, Nigel Tzeng thought it would want
@@ -717,7 +718,8 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 - **限りを本文に入れることには反対も在った。** Brian Behlendorf 氏は ECL の審査で、誰の特許を集めたかという細部を [*"unnecessarily pushing"*](rounds/2007-04-license-discuss-ecl-1-0-behlendorf-employers-observed.txt#L43-L43) していると書き、個人を寄与者にする運用を勧めた（2007-04-30）。限りが無いこと自体は欠陥とは限らない。ただし ECL-2.0 は承認された。
 - **ACD だけの広さではない所も在る。** Apache-2.0 も、許諾する者を動いた機関と同じ支配の下の組織の全部と定めるので、部門をまたぐ点は同じである。違いは、Apache-2.0 が届く請求を自分の寄与が必ず侵害するものに絞ることと、§8.4 がモデルと出力へ伸びることである。
 - **特許を別の法人が持つ場合は扱いが変わる。** 大学の特許を技術移転の会社が持つなら、その会社は適用した者ではない。1.4 が届くのは、大学が *controlled* の定義（§8.5）に当たる請求だけである。
-- 米国の 2 つの条は、道具が返した短い片で読んだ（2026-12-27 に別の読み手が同じ頁で確かめ、字は合った。209 条の (a) は独占の許諾だけの条件だが、(f) は *any license* なので、独占でない許諾にも掛かる）。規則（37 CFR part 404）は頁の本文が返らず、読めていない。日本の大学と国立研究開発法人の規則は調べていない。
+- 米国の 2 つの条は、道具が返した短い片で読んだ（2026-12-27 に別の読み手が同じ頁で確かめ、字は合った。209 条の (a) は独占の許諾だけの条件だが、(f) は *any license* なので、独占でない許諾にも掛かる）。規則（37 CFR part 404）は 2026-12-27 には読めなかった。日本の大学と国立研究開発法人の規則は調べていない。
+- **（2026-12-31 追加・Hermes 作成）資金の契約の標準条項を全文で読んだ。** 読んだのは 35 U.S.C. 202 条の (a)〜(d)、37 CFR 401.14 の全文、37 CFR part 404 の全文（eCFR の API・2026-12-28 の版・2026-12-31 に取得）。`rounds/` に在るのは 202 条 (c)(7) の片だけで、2 つの規則は置いていない。判例は、発明の権利が法律だけで大学へ移ることは無いとした Stanford 対 Roche（563 U.S. 776・2011）の判決要旨と理由の一部だけを Cornell LII で読んだ。**有利な側**: 標準条項に、無償で独占でない許諾を禁じる語は見当たらない。part 404 は、政府が権利を得た時に在った許諾に影響しないと自ら定める。公開から 1 年の期間を過ぎれば米国の特許は原則として取れないので、機関が権利を求めて出願する余地は時間でも狭い。同じ危険は Apache-2.0 など特許を許諾するほかのライセンスにも在る。**不利な側**: 出願の前に発明ごと政府へ移ると、大学は特許の請求項を一度も持たない。1.6 と 1.7・1.8 の草案の 1.7 は、献呈者が持っていた出願から生まれた特許を拾うが、出願の前の発明は名指さない。譲受人を縛る 7.2(a) がここを救うかは、語だけでは決まらない。先に在った許諾が、まだ無い請求項について「在った」と言えるかも確かめていない。
 
 ### §9 MACHINE-GENERATED MATERIAL
 
