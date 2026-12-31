@@ -56,6 +56,11 @@ def _regions(blocks, gap: int = 30, big: int = 10, small: int = 3):
 def asymmetries(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
     """[(条 A, 条 B, A の側, B の側)] —— 共有の区域の中の語の違いと、区域の直後の片方だけの限りの句。
 
+    >>> tail = "assert any claim against a person who receives a copy of the Work."
+    >>> asymmetries({"1.1": "shall " + tail, "1.2": "shall not " + tail})
+    [('1.1', '1.2', '〔直前に否定なし〕', 'not')]
+    >>> asymmetries({"1.1": "shall not " + tail, "1.2": "will not " + tail})
+    []
     >>> f = {'7.2': 'binds any person to whom a Covered Right, a Patent Claim that Section 2.5(b) reaches, or a right in material that '
     ...             'Section 5.6 describes, is transferred.',
     ...      '7.5': 'covenants to transfer a Covered Right, a Patent Claim that Section 2.5(b) reaches, or a right in material that '
@@ -71,6 +76,14 @@ def asymmetries(flat: dict[str, str]) -> list[tuple[str, str, str, str]]:
         ta, tb = _tok(flat[a]), _tok(flat[b])
         sm = difflib.SequenceMatcher(None, ta, tb, autojunk=False)
         for a0, a1, b0, b1 in _regions(sm.get_matching_blocks()):
+            # A one-sided negation before a shared grant can reverse its scope.
+            # Do not cross punctuation, infer synonyms or compare whole prefixes.
+            left = ta[a0 - 1] if a0 else ""
+            right = tb[b0 - 1] if b0 else ""
+            neg = {"not", "never", "no"}
+            if (left.lower() in neg) != (right.lower() in neg):
+                out.append((a, b, left if left.lower() in neg else "〔直前に否定なし〕",
+                             right if right.lower() in neg else "〔直前に否定なし〕"))
             for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ta[a0:a1], tb[b0:b1], autojunk=False).get_opcodes():
                 if op == "equal":
                     continue
