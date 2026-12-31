@@ -85,12 +85,19 @@ def named_version_has(before: str, frag: str, texts: dict[str, str]) -> bool:
     通さず、その版の本文に当てる。
 
     >>> T = {"1.5": "that the work was processed, or was the starting point", "1.6": "a feature is not learned"}
+    >>> named_version_has("ACD-1.5 Section 1.6 says ", "a feature is not learned", T)
+    False
+    >>> named_version_has("ACD-1.6 clause 1.5 says ", "a feature is not learned", T)
+    True
     >>> named_version_has("Under ACD-1.6 x. 1.5 §2.3(b) also says: ", "that the work was processed", T)
     True
     >>> [named_version_has(b, "that the work was processed", T) for b in ("1.5 says x; ACD-1.6 says: ", "the draft says: ", "§1.5 says: ")]
     [False, False, False]
     """
-    names = re.findall(r"(?<![\d.§])(?:ACD-)?(1\.\d)(?!\d)", before)
+    # A decimal clause after an English label cannot change the version
+    # that owns the quote. Keep an explicit ACD- identifier authoritative.
+    without_sections = re.sub(r"\b(?:sections?|clauses?)\s+1\.\d+\b", " ", before, flags=re.I)
+    names = re.findall(r"(?<![\d.§])(?:ACD-)?(1\.\d)(?!\d)", without_sections)
     return bool(names) and frag in texts.get(names[-1], "")
 
 
