@@ -64,6 +64,12 @@ The following analysis tests those provisions against the [Open Source Definitio
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
   A prominent link to a free download of the complete source, including the grammar, meets that test.
   If the only route is an unadvertised link known to insiders, it fails on publicity. Access only through a support plan priced above the reproduction limit fails on cost.
+  **A source link can work and still fail.** Suppose an author maintains a readable
+  program but publishes only a deliberately obfuscated copy of that same source, with
+  identifiers erased and control flow obscured. The files compile and the download is
+  free. Neither fact answers the express objection to deliberate obfuscation in OSD 2.
+  Compare the form actually used to make a change. A stripped copy alongside that
+  editable form poses a different question from a stripped copy offered in its place.
   Section 10.2 permits redistribution without disclosing
   source, so the licence alone does not establish that a particular release supplies it. That is the line
   Lawrence Rosen drew on `license-discuss` (2008-09-27, on Apache-2.0): *"If some other company were to apply the Apache License 2.0 to their own software but then not actually provide you with source code to that software, that's not open source as I understand it."*
