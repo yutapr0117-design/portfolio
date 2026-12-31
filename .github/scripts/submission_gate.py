@@ -113,6 +113,11 @@ def rejection_problems(day: str, stub: str | None, frozen_text: str, today: date
     if not stub or not re.fullmatch(r"LICENSES/rounds/[\w.\-]+\.txt", stub) or not (root / stub).is_file():
         bad.append("拒否の stub の path が無いか、file が無い")
     else:
+        try:
+            if not (root / stub).read_text(encoding="utf-8-sig").strip():
+                bad.append("拒否の stub の記載が空")
+        except (OSError, UnicodeError):
+            bad.append("拒否の stub を UTF-8 として読めない")
         from _lib_rounds_inventory import all_text
         name = re.escape(Path(stub).name)
         if not re.search(rf"(?<![\w.-]){name}(?![\w.-])", all_text(root / "LICENSES" / "rounds")):
@@ -323,6 +328,18 @@ def decision_selftest_errors() -> list[str]:
              (marker("2026-11-29", "proceed") + marker("2026-11-30", "unknown"), True)]
     bad = [f"decision self-test: {text!r}" for text, expected in cases
            if bool(rejection_decision_problems("2026-11-28", text, today)) != expected]
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as folder:
+        root = Path(folder)
+        stub = "LICENSES/rounds/test-rejected.txt"
+        (root / stub).parent.mkdir(parents=True)
+        (root / stub).with_name("INVENTORY-2020-onward.md").write_text(
+            "| 2026-11-28 | synthetic | test | test-rejected.txt |\n", encoding="utf-8")
+        for i, data in enumerate((b"", b" \t\n", b"\xef\xbb\xbf \n", b"\xff", b"Rejection recorded.\n")):
+            (root / stub).write_bytes(data)
+            problems = rejection_problems("2026-11-28", stub, marker("2026-11-29", "proceed"), today, root)
+            if bool(problems) != (i < 4):
+                bad.append(f"decision self-test: stub case {i}")
     for day, month, reason in (("2026-11-31", "2026-November", "実在する日付でない"), ("2027-01-01", "2027-January", "未来")):
         text = f"<!-- POSTED-VERSION: ACD-1.4 {day} https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/{month}/123456.html -->"
         if not any(reason in problem for problem in posted_problems(text, today)):
