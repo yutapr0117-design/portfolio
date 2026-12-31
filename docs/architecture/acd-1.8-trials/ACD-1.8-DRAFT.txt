@@ -286,7 +286,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        concerns, including a right on which rests a claim it concerns. A
        response that proposes different terms does not end the offer. This
        Dedication limits no permission by field of endeavour, jurisdiction,
-       purpose, scale, or any person's, group's or technology's identity.
+       place of incorporation, purpose, scale, or any person's, group's or
+       technology's identity.
 
   4.3  You may distribute the Work, and any adaptation or collection containing
        it, on any terms You choose, including terms incompatible with this
