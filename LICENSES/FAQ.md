@@ -1,7 +1,7 @@
 ---
 file: LICENSES/FAQ.md
 audience: 採用検討者, 法務, ai, human (提出者), 監査人, 第三者全般
-last-updated: 2026-12-28
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当てる。このリポジトリは 2026-12-25 から ACD-1.6 を適用し、2026-12-04 からその日までは ACD-1.5、2026-11-23〜12-04 は 1.4 を適用した) / LICENSES/ADOPTING.md (採用の手順) / LICENSES/ACD-1.0.comparison.md (族ごとの比較) / LICENSES/ACD-1.0.jurisdictions.md (法域別の問い)
 ---
@@ -494,6 +494,45 @@ Dedicator は権利を持つ（または持ちうる）限りの者なので、�
 **構造だけ述べて結論を述べていない**のは、`jurisdictions.md` と同じ姿勢による。**助言を得ていない領域で断定しない。** FRAND の約束を持つ請求項を持つなら、適用する前に約束の相手と自分の法務に確かめること（**A32**）。
 
 *前の版*: 1.0〜1.3 は「支配」を定義しなかった（errata E39）。
+
+**Q. §5.1 と §8.6 は「不行使の約束」だ。公正取引委員会が Microsoft の契約で違法とした条と同じ型ではないのか。ただで配るのは不当廉売ではないのか（§5.1 / §8.6 / §4.1）。（2026-12-31 追加・issue 25139）**
+
+**問いの出所**: ACD に向けて問われた記録は無い。条の名（*covenant not to assert* と *non-assertion provision*）が同じなので、競争法を見る法務が最初に並べる例を、こちらから当てた。OSD の条の問いではなく、採用する側の問いである。
+
+> **English (ACD-1.4):**
+>
+> **The promise an authority objected to was one that a strong company took from others. In ACD-1.4 the
+> Dedicator makes the promise, and people who only use the Work promise nothing.** That answers the
+> resemblance. It does not clear every way of using the text, and no lawyer has read this answer.
+>
+> | What was looked at | What was objected to | ACD-1.4 |
+> | :-- | :-- | :-- |
+> | Japan Fair Trade Commission, *Microsoft*, 2008 | PC makers *"agreed not to initiate any lawsuit against the Respondent or any other licensee"*. The Commission found that they were [*"forced"*](rounds/2026-12-31-competition-law-jftc-microsoft-nap-wallace-ibm-eu-2026-877-snapshot.txt#L17-L19) to accept this, and that it weakened their incentive to do research | The direction is reversed. In Sections 5.1 and 8.6 it is the Dedicator who promises not to assert. Section 10.1 puts no obligation on You, *"other than in Your capacity as a Dedicator"* |
+> | EU Regulation 2026/877, Article 5(1) | It leaves outside its exemption, which is not the same as prohibiting, a licensee's duty to grant an exclusive licence or assign rights, and a duty [*"not to challenge the validity"*](rounds/2026-12-31-competition-law-jftc-microsoft-nap-wallace-ibm-eu-2026-877-snapshot.txt#L30-L31) of the other side's rights | Neither is in the text. You may challenge a Dedicator's patent and keep the licence: Section 8.2 lets the Dedicator end it on no ground |
+> | *Wallace v. IBM*, US Seventh Circuit, 2006 | Nothing. The claim attacked the GPL's price of zero. The court considered it as predatory pricing and as price fixing, and rejected both: [*"The GPL and open-source software have nothing to fear from the antitrust laws."*](rounds/2026-12-31-competition-law-jftc-microsoft-nap-wallace-ibm-eu-2026-877-snapshot.txt#L27) | Section 4.1 is royalty-free too, but see the first point below |
+>
+> **What is not in our favour:**
+>
+> 1. *The court's reason does not carry over whole.* It relied on the GPL keeping the
+>    [*"price low forever"*](rounds/2026-12-31-competition-law-jftc-microsoft-nap-wallace-ibm-eu-2026-877-snapshot.txt#L23).
+>    ACD-1.4 does that for the version that was dedicated, which it does not let the Dedicator withdraw (Section 2.2). It does not do it
+>    for later versions: anyone may close and sell an adaptation (Section 4.5). MIT and Apache-2.0 allow the same.
+> 2. *Someone can be made to become a Dedicator.* If a customer with market power makes its suppliers put their own
+>    work and patents under ACD, the suppliers are the ones promising, as the PC makers were. The text does not require it
+>    (Section 2.6 obliges no one to submit anything), and it does not prevent it either. The question then is about the
+>    contract between those two. Japan's 2026 guidelines treat a waiver of moral rights imposed by a stronger buyer
+>    in that way ([`jurisdictions-3.md`](ACD-1.0.jurisdictions-3.md) §2d, in Japanese).
+> 3. *If such a dedication were undone, we do not know what happens to people who already hold the Work.* ACD-1.4 does not
+>    say. Their footing would be Sections 2.2 and 2.5 and whatever the law gives to those who relied on it.
+> 4. *A dominant company can break competition law by what it gives away.* That turns on its conduct and its market,
+>    and no licence text settles it.
+>
+> We looked only at these sources. For Japan we read the English press release and not the decision; for the
+> EU, a copy of the regulation on a third party's site. We read no authority from any other country.
+
+**なぜこう答えるか**: 「競争法は関係ない」と答えると、条の名が同じことと、力の差で当てさせられる場面を開かれた所で崩れる。向きの違いは §10.1 で確かめられるので先に言い、残る場面を自分から挙げる。
+**逆側**: (1) 2 の場面は ACD に限らない。Apache-2.0 の寄与でも同じことは起きるが、ACD は特許の許しが広く（§8.4）、終わらせる道も無いので、当てさせられた側の損は大きい。(2) Wallace は米国の 1 つの控訴審の判断で、GPL の事案である。ほかの国の不当廉売の規律は、費用を下回る価格そのものを問う形を取りうる。(3) 公取委の発表は英語の要約の片で、審決の本文は読んでいない。EU の規則は第三者の頁に在る写しの片である。(4) 誰も問うていない弱点を書くことになる。
+**合否**: (1) 「競争法に触れない」と言い切っていないか。(2) Wallace の理由をそのまま ACD に当てていないか。(3) 公取委が不行使の約束一般を違法としたと書いていないか。
 
 ### A12. 法務に説明するとき、何を見せればよいか
 

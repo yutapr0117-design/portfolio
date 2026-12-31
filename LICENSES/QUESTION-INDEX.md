@@ -1,14 +1,14 @@
 ---
 file: LICENSES/QUESTION-INDEX.md
 audience: OSI license-discuss / license-review participants, licence reviewers
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/REVIEWERS.md (entry point) / LICENSES/ACD-1.0.against.md (the adverse case) / LICENSES/ACD-1.4.txt (the licence prepared for submission; applied here from 2026-11-23 to 2026-12-04, then ACD-1.5 until 2026-12-25, and ACD-1.6 since) / LICENSES/ACD-1.0.txt (the text posted for discussion)
 ---
 
 # If you were going to ask — where the answer already is
 
-There are **519** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
+There are **520** worked entries across this directory (the number is kept equal to the count by Check 460 on every build; the list is append-only, so treat it as a floor). This page exists so that you do not have to
 find them by guessing which filename they are in. **It is organised by the question, not by the
 document.**
 
@@ -155,6 +155,7 @@ Filename links open the referenced document; the section, question and register 
 | EU product liability law (Directive (EU) 2024/2853, for products from 9 December 2026) cannot be excluded by contract. What does §14 do then, and who is liable for a defective component under ACD? | **Towards an injured person, nothing: §14 stops where the law stops it.** The Directive does not apply to free and open-source software supplied outside a commercial activity; a manufacturer that builds it into a product can be liable (recital 15). A business that releases under ACD in the course of a commercial activity can be covered even if it charges nothing, and a small one should not count on §14.1 as the contractual waiver of recourse in Article 12(2). [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on EU product liability |
 | Does applying ACD make me a "manufacturer" or an "open-source software steward" under the EU Cyber Resilience Act, and does §13.3 remove those duties? | **No to both.** What decides is what a person does with the software, not which licence they chose, and no licence can waive a duty owed to the public. A company that publishes a component and also builds it into its own product should check first. "The Steward" in §16.5 is a different thing. [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md), the question on that Act |
 | Does this licence make anyone else give up a claim? | **No, and §11.4 says so in terms.** It reaches the Dedicator's Covered Rights, the §8 patent claims and §12 moral rights, and *"It reaches nothing else"* (save that the §5 covenants are promises about the Dedicator's own conduct), and grants no permission under any right held by another person; §2.7 leaves independently held rights untouched — someone who later takes a right from the Dedicator is a different case (§2.8). (1.0's "reaches nothing else" was unqualified while §16 reaches the licence text itself — [`errata.md`](ACD-1.0.errata.md) E44; 1.4 adds *"in respect of the Work"*.) [`review-responses-clauses.md`](ACD-1.0.review-responses-clauses.md) §11 — with the honest carve-out that §13/§14 *are* a contractual disclaimer, of the ordinary kind |
+| The Japan Fair Trade Commission struck at a "non-assertion provision" in Microsoft's contracts. Isn't §5.1 or §8.6 the same thing? And is giving software away predatory pricing? | **That promise was taken from others by a strong company. In ACD-1.4 the Dedicator makes it, and people who only use the Work promise nothing (§10.1).** A US appeals court rejected the pricing claim against the GPL, for a reason that carries over only in part. A supplier made to apply ACD by a powerful customer is the case that stays open. [`FAQ.md`](FAQ.md) A21, the question on competition law |
 ## Using it
 
 | Question | Where |
