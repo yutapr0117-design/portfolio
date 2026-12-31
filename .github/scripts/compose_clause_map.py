@@ -77,9 +77,9 @@ def compose(first: Path, second: Path) -> tuple[list[tuple[str, list[str], str]]
     """
     read_clause_map(first)                       # 全行の検証 (読めない行・重複・空の表は ValueError)
     bc = read_clause_map(second)
-    explicit = {label.split(" ", 1)[0] for label, _, _ in _rows(second)}
     bc_notes = {label.split(" ", 1)[0]: note for label, _, note in _rows(second)}
     rows, stop = [], []
+    explicit = {label.split(" ", 1)[0] for label, _, _ in _rows(second)}
     for label, targets, note in _rows(first):
         out, parts = [], []
         for t in targets:
