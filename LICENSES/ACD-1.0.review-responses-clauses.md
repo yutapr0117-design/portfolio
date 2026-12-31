@@ -44,9 +44,10 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > definitions of Dedicator (§1.4) and Covered Rights (§1.5), and on the patent side
 > *"owned or controlled by the Dedicator"* (§8.1). Two answers follow.
 >
-> First, on any reading the true owner loses nothing: ACD-1.4 §11.4 grants no
-> permission *"under any right held by a person other than the Dedicator"*, so a
-> recipient never gets more than the owner permitted.
+> First, separate the rights. A recordist who applies ACD-1.4 may hold
+> rights in a recording yet have no authority to license the composition.
+> Section 11.4 leaves the composer’s rights untouched. Uncertainty about
+> those rights does not decide the grant over the recording (§§1.4–1.5, 2.7).
 >
 > Second, whether a non-exclusive licensee who applies ACD-1.4 passes anything
 > is not settled by the words of 1.4. On one reading the recipient receives a
