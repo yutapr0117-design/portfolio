@@ -183,7 +183,7 @@ ACD のどの版も、適用したのは steward 自身のこのリポジトリ�
    MIME 構造を実測: text/plain の送り状 + その text/html 代替 + **本文を載せた第 2 の text/plain
    パート**。送り状の 2 つの代替は語単位で一致し、本文はそれとは別のパートに在る）。
    **アーカイブから確かめられないのは 1 点だけ** —— そのパートが filename を持っていたか、
-   すなわち受信側が「添付ファイル」として見たか「続きの本文」として見たか。オーナーは
+   という送信側の事実である。受信側の表示は別問題。[RFC 2183 §2.3](https://datatracker.ietf.org/doc/html/rfc2183#section-2.3) は inline にも filename を許すため、名前だけでは添付表示を証明できない。送信時の名前と Content-Disposition はオーナーが
    送信控えで確かめられる。**確かめたうえで、次の提出でも同じ形を取る。**
    **現在の提出対象の添付を、実際の EML で照合する（2026-12-01）**: メーラーから送信前の文面を
    EML として手元へ書き出し、`python3 .github/scripts/verify_submission_message.py --eml /path/to/message.eml`
