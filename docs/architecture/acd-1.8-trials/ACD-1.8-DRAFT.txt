@@ -611,7 +611,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   10.6 "The Steward" means the person who first published this text under its
        name and identifier or, following assignment, the role's last assignee
-       from the role's holder.
+       from the role's holder. A vacancy suspends only the power to publish
+       under Section 10.5(c).
 
   10.7 Sections 10.5 and 10.6 concern this text as a document. They are not
        terms of the Work and impose nothing upon You in respect of the Work.
