@@ -131,7 +131,14 @@ def attachment(version: str) -> tuple[int, int, str]:
 
 
 def canonical_attachment_row(submission: str, version: str) -> tuple[str, list[str]]:
-    """Canonical text は一意の行で、その最初の code span が添付の source path を名指す。"""
+    """提出日には引数、Check 472p では先頭の宣言だけを信じず、添付生成と同じ版を照らす。"""
+    from prepare_submission_attachment import declared_target
+    try:
+        target = declared_target(submission)
+    except ValueError:
+        return "", ["添付: SUBMISSION-TARGET の宣言は独立した行に正しい形で 1 件必要"]
+    if target != version:
+        return "", [f"添付: 提出対象 SUBMISSION-TARGET は {target}、検査する版は {version}"]
     rows = [line for line in submission.splitlines() if re.match(r"^\|\s*Canonical text\s*\|", line)]
     if len(rows) != 1:
         return "", [f"添付: Canonical text の行が {len(rows)} 個 (1 個が必要)"]
@@ -155,6 +162,8 @@ def attachment_selftest_errors() -> list[str]:
         with patch.dict(globals(), L=licenses):
             lines, words, sha = attachment("ACD-1.4")
             values = f"({lines} lines, {words} words, SHA-256 `{sha}`)"
+            marker = "<!-- SUBMISSION-TARGET: ACD-1.4 -->\n"
+            other = marker.replace("1.4", "1.6")
             row = f"| Canonical text | `LICENSES/ACD-1.4.txt` {values} |"
             cases = (
                 ("valid", row, False),
@@ -168,7 +177,19 @@ def attachment_selftest_errors() -> list[str]:
                 ("incorrect hash", row.replace(sha, "0" * 64), True),
                 ("incorrect count", row.replace(f"{words} words", f"{words + 1} words"), True),
             )
-            for name, text, bad in cases:
+            packets = [(name, marker + text, bad) for name, text, bad in cases]
+            # Keep the correct path and measurements in every case. Only the declaration varies.
+            packets.extend([
+                ("missing target", row, True),
+                ("different target", other + row, True),
+                ("duplicate target", marker * 2 + row, True),
+                ("conflicting target", marker + other + row, True),
+                ("malformed second target", marker + "<!-- SUBMISSION-TARGET: unknown -->\n" + row, True),
+                ("unfinished target", marker + row + "\n<!-- SUBMISSION-TARGET:", True),
+                ("inline example", "Example " + marker + row, True),
+                ("different label", marker + "<!-- SUBMISSION-TARGET-NOTE: old -->\n" + row, False),
+            ])
+            for name, text, bad in packets:
                 (licenses / "ACD-1.0.submission.md").write_text(text, encoding="utf-8")
                 with contextlib.redirect_stdout(io.StringIO()):
                     actual = attachment_problems("ACD-1.4")

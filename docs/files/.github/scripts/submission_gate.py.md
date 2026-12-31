@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/submission_gate.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-24
+last-updated: 2026-12-29
 canonical-ref: LICENSES/REVISION-PROTOCOL.md (§3.6 の 6b・6c) / LICENSES/FROZEN.md (POSTED-VERSION marker) / .github/scripts/prepare_version_freeze.py (gate_6b・gate_6c)
 ---
 
@@ -25,7 +25,9 @@ python3 .github/scripts/submission_gate.py ACD-1.4
 
 ## Constraints
 
-添付の `Canonical text` 欄は1行だけとし、先頭の code span が提出版の `LICENSES/ACD-N.M.txt` を完全な path で名指す。後ろの URL や再現コマンドに正しい版があっても、先頭の別版・接尾辞付きの別ファイル・重複する欄を補わない。同じ判定を Check 472p でも使い、実測の行数・語数・SHA-256とともに照合する。10個の一時ファイル対照は正常な欄、重複・別版・接尾辞・値の誤りを確認する。
+`ACD-1.0.submission.md` の独立した行にある唯一の `SUBMISSION-TARGET` を、添付生成と共通の `prepare_submission_attachment.declared_target` で読む。提出日の引数と違えば停止する。たとえば宣言だけを新版に替えた日には、旧版の引数と旧版の添付欄が一致していても通さない。同じ版の宣言が二つある場合も、正しい宣言の後に壊れた宣言がある場合も、Check 472p と提出日の両方で止める。
+
+添付の `Canonical text` 欄は1行だけとし、先頭の code span が提出版の `LICENSES/ACD-N.M.txt` を完全な path で名指す。後ろの URL や再現コマンドに正しい版があっても、先頭の別版・接尾辞付きの別ファイル・重複する欄を補わない。同じ判定を Check 472p でも使い、実測の行数・語数・SHA-256とともに照合する。一時ファイルで欄の10例と、欄を正しいまま宣言だけを変える8例を確認する。
 
 #5102 の対照をこの実装へ統合した。Check 453c が判断の重複・実在しない日付・未来の日付など12例を実行し、投稿・拒否の壊れたmarkerは停止理由として返す。
 
