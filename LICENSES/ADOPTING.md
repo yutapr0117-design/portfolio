@@ -165,6 +165,18 @@ narrow band where those assumptions fail together.
 
 ## How to apply it
 
+**What a release proves.** Suppose a project once tagged a release under ACD-1.4, now publishes
+under a later version, and keeps an ACD-1.4 copy in a test fixture. The old release is evidence
+of use of that version at that time. The fixture alone says nothing about the terms chosen for the
+current project. A downstream package may still contain the old release. Record that as downstream
+distribution unless the packager also chose ACD for its own material.
+
+For a voluntary report of present use, a useful pair of links is the project's current release and
+the notice covering the named files in that release. State which version and which part each link
+supports. If the links disagree, leave the present version unconfirmed. Two mirrors of the same
+release still document one project. This is evidence for the [review file](ACD-OSI-BOTTLENECKS.md)
+(B2). Using ACD requires no report, account or public link.
+
 1. **Identify the rightsholder and your authority.** Determine which rights you hold or may hold,
    and which your employer holds. If acting for the employer, establish that authority and identify
    whose rights the notice dedicates ([FAQ A20](FAQ.md)). Rights you retain yourself are a separate
