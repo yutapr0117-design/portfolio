@@ -197,7 +197,8 @@ ACD のどの版も、適用したのは steward 自身のこのリポジトリ�
 4. **パケット中の URL がすべて解決することを確認する**（同じ 2026-07 の実例で、審査者の
    別の返信が「**your links are broken**」だった。`REVISION-PROTOCOL.md` ゲート 7b）
    `python3 .github/scripts/check_submission_links.py` は、材料の `submission.md` と `REVIEWERS.md` にある絶対 URL を所在行つきで列挙する（通信なし）。`--check` を付けると、限定した公開所在へ匿名 GET を行い、HTTP の失敗・未取得・通信不能を区別する。雛形の `<YYYY>-<Month>.txt`、未対応の表記、範囲外の URL は取得せず成功にしない。過去の所在も消さず表示するので、現在使うリンクかどうかを行で確認する。相対リンク・fragment・取得したページの中身と、**実際にオーナーが書いた文面の URL は別に確認する**。この診断だけでゲート 7b の達成や送信可否を記録しない。
-5. **テキストは既に凍結されている**（2026-08-24〜・`LICENSES/FROZEN.md` の存在が凍結を意味し、
+5. **テキストは既に凍結されている**（2026-08-24〜・対象版の本文パスが `LICENSES/FROZEN.md` の FREEZE-DATA に一度だけ載り、
+   ヘッダーを含むファイル全体の SHA-256 がその行に一致することを確かめる。提出対象は別途 SUBMISSION-TARGET で確かめる。
    Check 453 が `FROZEN.md` の FREEZE-DATA に列挙した全 file の sha256 を pin する ——**2026-11-01 訂正**: 旧文は「3 file」で、1.1〜1.3 の確定により 9 file になっていた）。**提出時にすることは凍結ではなく、凍結を解かない
    こと**である。**現在の提出対象は、2026-11-23 に確定・凍結した ACD-1.4**
    （`ACD-1.0.submission.md` の SUBMISSION-TARGET）であり、提出のためにもう一度確定しない。
