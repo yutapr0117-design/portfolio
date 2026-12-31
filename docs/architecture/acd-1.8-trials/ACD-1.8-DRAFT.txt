@@ -230,8 +230,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             claim that the Dedicator holds or controls, or that another person
             holds through the Dedicator.
 
-  2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
-       the Work. The Dedicator consents, at any time, even after the Dedicator's
+  2.6  Moral Rights. The Dedicator waives all its Moral Rights in the Work,
+       including any right to withdraw the Work from circulation. The Dedicator
+       consents, at any time, even after the Dedicator's
        death, to every act or omission, by You or by anyone who receives Covered
        Material from anyone, that would otherwise infringe them, whether
        foreseen or not. Examples include omitting authors' names, modifying,
