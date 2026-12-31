@@ -69,4 +69,39 @@ def archive_clock_selftest_errors() -> list[str]:
                         got = freeze.archive_cache_staleness(explicit)
                     if (got != [] if expected is None else len(got) != 2 or not all(expected in item for item in got)):
                         bad.append(f"archive clock self-test {name}/{local_zone}: {got}")
+    return bad + _missing_month_errors()
+
+
+def _missing_month_errors() -> list[str]:
+    """月初の猶予と 404 は、日次で取れた今月の本文を census に写さなかった場合には使えない。"""
+    key = "license-review_2027-January.txt"
+    digest = "a1b2c3d4"
+    cases = (
+        # 判定日・成功記録・当日の観測・止めるリスト
+        (1, {}, {key: digest}, ["review"]),
+        (3, {key: digest}, {key: "取得失敗 OSError"}, ["review"]),
+        (3, {"license-discuss_2027-January.txt": digest}, {}, ["discuss"]),
+        (3, {"license-review_2026-December.txt": digest}, {key: "HTTP 404"}, []),
+        (4, {key: digest}, {key: "HTTP 404", "license-discuss_2027-January.txt": "HTTP 404"}, ["review"]),
+    )
+    bad = []
+    for day, baseline, observation, expected in cases:
+        today = datetime.date(2027, 1, day)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            watch = root / "osi-fetch" / "watch"
+            (watch / today.isoformat()).mkdir(parents=True)
+            (watch / "baseline.json").write_text(json.dumps(baseline), encoding="utf-8")
+            (watch / today.isoformat() / "summary.json").write_text(json.dumps(observation), encoding="utf-8")
+            cache = root / "cache"
+            cache.mkdir()
+            stamp = datetime.datetime(2027, 1, day, tzinfo=datetime.timezone.utc).timestamp()
+            for lst in ("review", "discuss"):
+                path = cache / f"license-{lst}-2026-December.txt"
+                path.write_text("fixture", encoding="utf-8")
+                os.utime(path, (stamp, stamp))
+            with patch.dict(os.environ, DOSSIER_ARCHIVE_CACHE=str(cache)), patch.object(Path, "home", return_value=root):
+                got = freeze.archive_cache_staleness(today)
+            if len(got) != len(expected) or any(f"license-{lst}-2027-January.txt" not in msg for lst, msg in zip(expected, got)):
+                bad.append(f"missing month {today}/{expected}: {got}")
     return bad

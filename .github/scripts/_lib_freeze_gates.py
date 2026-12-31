@@ -32,20 +32,43 @@ L, RULE, working_draft = _host.L, _host.RULE, _host.working_draft
 def _month_404_recently(lst: str, d, today) -> bool:
     """日次の取得 (fetch_osi_watch.py・~/osi-fetch/watch/<日付>/summary.json) が 3 日以内に、そのリストの今月を HTTP 404 と
     記録したか。pipermail は月の最初の投稿が来るまで月のページを作らない (2026-11-16: 両リストとも 11 月は 16 日間 404)。"""
+    return _recent_month_observation(lst, d, today) == "HTTP 404"
+
+
+def _watch_value(path: Path, key: str):
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    if not isinstance(data, dict):
+        raise ValueError(path)
+    return data.get(key)
+
+
+def _recent_month_observation(lst: str, d, today) -> str | None:
+    """直近の 404 と取得成功を区別する。通信失敗はどちらの証拠にもならない。"""
     import datetime
-    import json
+    key = f"license-{lst}_{d.strftime('%Y-%B')}.txt"
     root = Path.home() / "osi-fetch" / "watch"
     for k in range(4):
         s = root / (today - datetime.timedelta(days=k)).isoformat() / "summary.json"
-        if s.exists():
-            observed = json.loads(s.read_text(encoding="utf-8")).get(f"license-{lst}_{d.strftime('%Y-%B')}.txt")
-            if observed == "HTTP 404":
-                return True
-            # fetch_osi_watch.summarize は取得成功した月次本文をsha256の先頭8桁で記録する。
-            # より新しい本文が在るなら、それ以前の404を「今月は投稿なし」の根拠に使わない。
-            if isinstance(observed, str) and re.fullmatch(r"[0-9a-f]{8}", observed):
-                return False
-    return False
+        observed = _watch_value(s, key)
+        if observed == "HTTP 404":
+            return observed
+        if isinstance(observed, str) and re.fullmatch(r"[0-9a-f]{8}", observed):
+            return "取得済み"
+    return None
+
+
+def _missing_month_allowed(lst: str, today) -> bool:
+    # 日次取得と --to-cache は別。成功後の再取得に失敗すると同日の summary は上書きされるが、
+    # fetch_osi_watch は baseline に成功した対象を残す。別の月・別のリストの成功は使わない。
+    key = f"license-{lst}_{today.strftime('%Y-%B')}.txt"
+    previous = _watch_value(Path.home() / "osi-fetch" / "watch" / "baseline.json", key)
+    if previous is not None:
+        return False
+    observed = _recent_month_observation(lst, today, today)
+    return observed == "HTTP 404" or (today.day <= 3 and observed is None)
 
 
 def month404_history_selftest_errors() -> list[str]:
@@ -79,8 +102,8 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     """census の写しが提出の日に新しいか (6c の逆側「未読 0 は写しの上の数」を手順でなく止めにする・2026-11-16)。
 
     先月の両リストは月が終わった後に取ったもの、今月の両リストは 3 日以内に取ったものが写しに在ること。今月の初め 3 日は、
-    投稿が無いと月の file が無い (404) ので今月を求めない。それより後でも、日次の取得が 3 日以内に今月を 404 と記録して
-    いれば、投稿が無いとして満たす (_month_404_recently)。写しが無い機械では「写しが無い」と止まる。
+    投稿が無いと月の file が無いので、未観測でも今月の欠落を許す。その後も直近 3 日以内の 404 なら許す。
+    ただし日次取得で今月の本文を取得済みなら、月初でも写しを要する。写しが無い機械では「写しが無い」と止まる。
     取得日が判定日より未来なら、期限内の取得の証拠として使わず止める。
     """
     import datetime
@@ -96,8 +119,6 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
     out = []
     for lst in ("review", "discuss"):
         for d, need_after in ((prev, first), (today, today - datetime.timedelta(days=3))):
-            if d is today and today.day <= 3:
-                continue
             f = cache / f"license-{lst}-{d.strftime('%Y-%B')}.txt"
             got = datetime.datetime.fromtimestamp(f.stat().st_mtime, JST).date() if f.exists() else None
             if got is not None and got > today:
@@ -105,8 +126,13 @@ def archive_cache_staleness(today: "datetime.date | None" = None) -> list[str]:
                 out.append(f"写しの {f.name} の取得日 {got} が判定日 {today} より未来 —— "
                            "取得環境の時計を確認し、fetch_osi_watch.py --to-cache で取り直す")
                 continue
-            if got is None and d is today and _month_404_recently(lst, d, today):
-                continue  # 今月はまだ投稿が無い (日次の取得が 3 日以内に 404 と記録した)。置く物が無いのは古さではない
+            if got is None and d is today:
+                try:
+                    if _missing_month_allowed(lst, today):
+                        continue
+                except (OSError, ValueError):
+                    out.append(f"写しの {f.name} が無く、日次の取得記録が読めない —— baseline.json と summary.json を確認する")
+                    continue
             if got is None or got < need_after:
                 out.append(f"写しの {f.name} が{'無い' if got is None else f' {got} の取得で古い'} —— "
                            "fetch_osi_watch.py --to-cache で取り直し、census を --pin で回し直して未読を確かめる")
