@@ -1,0 +1,27 @@
+{
+  "field": "permissions.relicensingUnderAnyTerms",
+  "review": "OSD 3 / OSD 9",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "4.5"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "4.3"
+    }
+  },
+  "trial_clauses": [
+    "4.3",
+    "5.1",
+    "1.3",
+    "5.5"
+  ],
+  "example": "A packager distributes an upstream engine, its own previously dedicated patch and a private interface. A new contract limits use of all three to one workstation.",
+  "proposed_note": "Separate what the packager offers from what each Dedicator already gives. Check the packager's own Section 5 covenant on the patch and any separate rights in the interface. Preserve upstream permissions when evaluating the bundle.",
+  "reject_if": "Reject a single switch that validates the workstation restriction for all three components or automatically dedicates the private interface.",
+  "evidence_sha256": {
+    "cf5664b5": "c562a04789a157fcd1101b6dee5ab66cead466a98cbe79f5df19992f0586580c",
+    "PR 22414 at 5684b8d5": "0b5a6ae31c668df7ca47cbfa17e1a1da4e97f5368a37399c6eec40ebe7439fb5"
+  }
+}
