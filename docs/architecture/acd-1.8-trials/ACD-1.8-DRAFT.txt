@@ -169,9 +169,10 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (b)  as to Computational Use or a Result, where the infringing feature is
             one that the Work teaches or embodies, that is extracted from its
             content, or that is learned from its content by processing it alone
-            or with other material, however much or little of the Work was used.
-            A feature is not learned or extracted from the Work merely because
-            the Work was processed, or was the starting point for what was made.
+            or with other material. No minimum amount of the Work is required in
+            any of these cases. A feature is not learned or extracted from the
+            Work merely because the Work was processed, or was the starting
+            point for what was made.
 
        Where the Dedicator applies this Dedication to a Contribution only as
        Section 10.4 states, the only material in paragraph (a) with which
