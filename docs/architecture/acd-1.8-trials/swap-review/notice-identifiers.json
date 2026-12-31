@@ -1,0 +1,14 @@
+{
+  "file": "ACD-1.0.submission-osd.md",
+  "source": "Section 16.2\n  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it.",
+  "prior": "Sections 10.1\n  and 10.2 make a notice that bears the identifier *\"ACD-1.7\"* or *\"LicenseRef-ACD-1.7\"*, such as an SPDX tag, sufficient notice of the Dedication when a Dedicator places it with material that the Dedicator, or another person with the Dedicator's authority, makes available to the public or to someone who receives it neither on the Dedicator's behalf nor under an obligation of confidence.",
+  "trial": "For the initial application, §10.1 allows identification of the Dedication with its version or a notice bearing “Autonomous-Commons-Dedication-1.8” or “LicenseRef-Autonomous-Commons-Dedication-1.8”. Case does not matter for those identifiers (§10.2). The notice must accompany a qualifying release by or with the authority of the person applying it. A later recipient need not execute another licence or reproduce the notice (§§2.4, 4.2).",
+  "evidence": {
+    "10.1": "LicenseRef-Autonomous-Commons-Dedication-1.8",
+    "10.2": "identifiers match regardless of case",
+    "2.4": "Each person holds these licences directly from the Dedicator",
+    "4.2": "reproduce notices"
+  },
+  "risk": "1.7 の二つの短縮形で数字だけ替えると、§10.1 に列挙されていない文字列を安全な通知例にしてしまう。元の適用と再配布時の権利取得も別の問題になる。",
+  "test": "版番号だけ置換した LicenseRef-ACD-1.8 は列挙例として通さない。正式な長い識別子の大小文字だけを変えた場合には §10.2 を適用し、別経路の名称と版の表示も残す。"
+}
