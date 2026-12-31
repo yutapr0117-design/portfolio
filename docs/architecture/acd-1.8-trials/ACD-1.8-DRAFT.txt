@@ -472,8 +472,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        (a)  liability for death or personal injury resulting from negligence, or
             for fraud, wilful misconduct, or gross negligence;
 
-       (b)  any other liability to the extent the law prohibits its exclusion or
-            limitation; or
+       (b)  any other liability that the law does not permit to be limited or
+            excluded, to the extent of that prohibition; or
 
        (c)  liability for asserting a claim or exercising a right, or, other
             than as the law requires, authorising or assisting another person to
