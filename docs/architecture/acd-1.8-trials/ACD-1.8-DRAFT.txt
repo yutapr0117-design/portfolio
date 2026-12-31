@@ -272,7 +272,7 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Dedicator or, even if You are not one, so far as Section 7.2 binds You,
        or as Section 8 states. No permission given here terminates or narrows,
        under this Dedication, for any reason, including litigation by You
-       against anyone.
+       against anyone or Your breach of a separate agreement.
 
   4.2  In particular, You need not know of or accept this Dedication, give
        attribution, reproduce notices, state changes, disclose source, license
