@@ -87,9 +87,11 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > violates OSD 5, no discrimination against any person or groups of
 > persons."](rounds/2026-12-license-review-mitncr-1-0-osd5-withdrawn-observed.txt#L136-L137) The
 > submitter had already withdrawn it that day, before that message, giving as the primary reason that
-> the need for a separate OSI-approved license was not established. An author who wants to refuse training altogether is, on our reading,
-> outside what OSI approves. Conditions such as a notice may still apply to training or to outputs;
-> that is disputed, and ACD-1.4 has no such condition.
+> the need for a separate OSI-approved license was not established.
+> Excluding one named company concerns who can use the program (OSD 5).
+> Barring training by everyone raises a separate field-of-use question
+> (OSD 6). The second point is our analysis, outside the scope of the
+> quoted response. ACD-1.4 §§4.3 and 6.1 impose neither exclusion.
 >
 > What ACD-1.4 adds is that it says it, for the Dedicator's own rights only. Section 6.2 makes no
 > Reservation in respect of the Work, and "does not purport to defeat a Reservation made by another
