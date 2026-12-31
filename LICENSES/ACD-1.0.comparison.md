@@ -850,11 +850,13 @@ ACD-1.4 の §12.1 は各法域の法の許す限りで人格権を**放棄**し
 
 > **English:**
 >
-> If you are deciding whether ACD-1.0 is the right choice, first check three reasons not to choose it:
+> For the submission candidate ACD-1.4, test three reasons to choose another licence.
 >
-> 1. **Do you want anything back?** If yes — attribution, source, share-alike — do not use
->    this. Use a permissive licence with a notice condition, or a copyleft licence. ACD-1.0
->    asks for nothing and Section 10.3 says that a request is not a condition.
+> 1. **Must recipients preserve your notice?** The [PostgreSQL License](https://opensource.org/license/postgresql)
+>    requires specified notices and paragraphs in copies. That gives no
+>    general right to a marketing credit. ACD-1.4 §§10.2–10.3 require
+>    neither. If sharing modified source is the goal, compare copyleft
+>    terms instead.
 > 2. **Do you want to restrict any use?** If yes — non-commercial, non-military, no-AI, no
 >    managed service — do not use this. Sections 4.1–4.3 grant broad permissions and
 >    do not reserve those uses. The scope of a grant and conditions on exercising it are
