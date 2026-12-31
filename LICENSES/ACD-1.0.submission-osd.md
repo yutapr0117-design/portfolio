@@ -91,7 +91,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   impose. Two individual messages on `license-discuss`, neither written as a statement by OSI, bear on this: Russ Nelson, 2004-09-21, *"#3 says explicitly that a license has to allow redistribution under the same terms as the license of the original software."*;
   and, on a separate point, Bruce Perens, 2022-09-19, that the OSD does not require a licence to permit *all* modifications, since a licence may limit them to those that can be distributed under the original licence
   (`ACD-1.0.review-readings-7.md` §1.477). In ACD-1.4, §16.3 reaches the parts in which the modifier holds
-  rights, and §4.6 keeps the original parts under the original Dedication.
+  rights, and §4.6 keeps the original parts under the original Dedication. Suppose a maintainer only deletes a diagnostic and acquires no new rights in that edit. Sections 4.2 and 4.5 allow distribution of the shortened version on the original terms. The next recipient can rely on §4.6 for the surviving code. There is nothing new for the maintainer to dedicate. If the maintainer instead writes a replacement diagnostic in which they hold rights, §16.3 supplies a route to put that addition on the same terms.
 - **OSD 4 (Integrity of the author's source code).** <a id="acd-osd-4-rationale"></a>[Reviewer objection](#acd-osd-4-objection). A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section
   16.4 concerns the text of the licence *as a document*, not the licensed work; Sections
   10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said "10.5 and 16.5"; in
