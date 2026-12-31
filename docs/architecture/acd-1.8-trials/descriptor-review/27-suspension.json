@@ -1,0 +1,27 @@
+{
+  "field": "reservationsAndLimits.termination",
+  "review": "OSD 7 / New licence criterion 4",
+  "baseline": {
+    "1.4": {
+      "value": false,
+      "clause": "10.4"
+    },
+    "1.6": {
+      "value": false,
+      "clause": "4.1"
+    }
+  },
+  "trial_clauses": [
+    "2.4",
+    "4.1",
+    "7.1",
+    "7.3"
+  ],
+  "example": "A dormant package is restored after a decade. A vendor describes the licence as paused until reactivation. In a second variant an insolvency officer suspends service delivery.",
+  "proposed_note": "Non-use does not lapse the direct licences. PR 22414 also expressly addresses suspension in Section 4.1. Check Section 7.3 for proceedings. An interrupted service and any external restriction on remedies need independent records.",
+  "reject_if": "Reject a reactivation requirement inferred from elapsed time, and do not guarantee continuous service or an immediately available remedy.",
+  "evidence_sha256": {
+    "cf5664b5": "4e31eca90df4fc90ff5707f014e6b63d5913cc37fc14e0d630450f2b922838b2",
+    "PR 22414 at 5684b8d5": "908f073bd6aa47b9278303f17c00ffd8bbc94241c992f350e1692a6e949f8114"
+  }
+}
