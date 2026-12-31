@@ -1,0 +1,23 @@
+{
+  "focus": "Sublicensing · direct rights",
+  "question": "A reseller’s support and sublicense agreement expires. Which rights should the customer check before deleting a copy of the original component?",
+  "fields": {
+    "/permissions/sublicensing": {
+      "1.4": [
+        "4.1",
+        true
+      ],
+      "1.6": [
+        "2.4",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "2.4": "non-exclusive, sublicensable, and transferable",
+    "4.3": "Those terms govern what You give and do not narrow what the Dedicator gives",
+    "2.2": "the Dedicator may grant without breaching an obligation"
+  },
+  "reading": "Separate reseller support and add-ons from the original component. Check the direct licences from D under §2.4 and the limit on additional terms in §4.3. Establish the scope of D’s upstream rights first.",
+  "reject": "Expiry of the reseller agreement automatically extinguishes every permission from the original Dedicator."
+}
