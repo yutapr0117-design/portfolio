@@ -148,12 +148,17 @@ def closed_basis_lost(before: str, after: str, ledger: str) -> list[str]:
 def mutation_anchors_lost(before: str, after: str, muts: list[dict] | None = None) -> list[str]:
     """作業中の草案に錨 (find) を置く consistency の mutation のうち、before では当たり after では当たらないものの名 (2026-12-17)。
     採用の PR で錨が消えると Check 362 (孤立した錨・BLOCKING) が赤くなる —— 議題 123 の T427 (4.3 の *does not permit a person*) が
-    468ab の mutation (archive7) の錨を消すことを、測りの外の grep で見つけた。錨の照らし方は probe と同じ find_spans (空白を均す)。"""
-    from mutation_samples_common import CURRENT_DRAFT, find_spans
+    468ab の mutation (archive7) の錨を消すことを、測りの外の grep で見つけた。錨の照らし方は probe と同じ find_spans。"""
+    from mutation_samples_common import CURRENT_DRAFT, TRIALS_DRAFT, find_spans
     if muts is None:
         from mutation_samples import MUTATIONS as muts
+    # 冊からの呼び出しではパスが無い。共通の句で別の版の錨を拾わないよう、置換前の先頭行で対象を選ぶ。
+    version = re.match(r"(?:ACD|Autonomous-Commons-Dedication)-(\d+\.\d+) -- ", before)
+    target = CURRENT_DRAFT
+    if version and TRIALS_DRAFT.name == f"ACD-{version.group(1)}-DRAFT.txt":
+        target = TRIALS_DRAFT
     return [m["name"] for m in muts
-            if Path(m["file"]) == CURRENT_DRAFT and find_spans(m, before) and not find_spans(m, after)]
+            if Path(m["file"]) == target and find_spans(m, before) and not find_spans(m, after)]
 
 
 def report(before: Path, after: Path, source: Path | None = None) -> str:
@@ -254,10 +259,21 @@ def selftest_errors() -> list[str]:
     fake = [{"name": "M1", "file": CURRENT_DRAFT, "find": "is free and open"}, {"name": "M2", "file": Path("x.py"), "find": "is free and open"}]
     if mutation_anchors_lost(d0, d0.replace("free and open", "free"), fake) != ["M1"] or mutation_anchors_lost(d0, d0, fake):
         errs.append("草案に錨を置く mutation の錨が試作で消えるのを返さない (別の file の mutation を数える)")
+    from unittest.mock import patch
+    trial = Path("trials/ACD-99.2-DRAFT.txt")
+    both = fake + [{"name": "T", "file": trial, "find": "is free and open"}]
+    with patch("mutation_samples_common.TRIALS_DRAFT", trial):
+        for label, expected in (("ACD-99.1", ["M1"]), ("ACD-99.2", ["T"]), ("Autonomous-Commons-Dedication-99.2", ["T"])):
+            text = label + " -- DRAFT\n" + d0
+            if mutation_anchors_lost(text, text.replace("free and open", "free"), both) != expected:
+                errs.append(f"{label} の錨を別の版と取り違えた")
+        unchanged = "ACD-99.2 -- DRAFT\n" + d0
+        if mutation_anchors_lost(unchanged, unchanged, both):
+            errs.append("試作前後で残った錨を消失に数えた")
     return errs
 
 
-SELFTEST_CASES = 9
+SELFTEST_CASES = 13
 
 
 def main(argv: list[str]) -> int:
