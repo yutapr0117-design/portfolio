@@ -222,13 +222,12 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
        (c)  any Moral Rights in the Work; or
 
-       (d)  any other claim, known or unknown, treating a use of the Work or of
-            any Result, which this Dedication permits or purports to permit, as
-            wrongful, or as without legal basis, by reason of its being such a
-            use or of what the Work contains, including claims under a right of
-            privacy, publicity, or personality. Paragraph (d) reaches only a
-            claim that the Dedicator holds or controls, or that another person
-            holds through the Dedicator.
+       (d)  any other claim, known or unknown, treating permitted or purportedly
+            permitted use of the Work or any Result as wrongful, or as without
+            legal basis, by reason of its being such a use or of what the Work
+            contains. This includes privacy, publicity and personality claims.
+            Paragraph (d) reaches only a claim that the Dedicator holds or
+            controls, or that another person holds through the Dedicator.
 
   2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
        the Work. The Dedicator consents, at any time, even after the Dedicator's
