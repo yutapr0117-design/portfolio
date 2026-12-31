@@ -248,6 +248,11 @@ def build_status() -> str:
         lic_lines.append(f"- **適用している版**: **{m_app.group(1) if m_app else '(LICENSE に SPDX 行が無い)'}**"
                          f"（ルートの `LICENSE` から導出）／凍結済み: {' / '.join(frozen_vers) or '(なし)'}"
                          f"／次版の作業場: `{draft.relative_to(ROOT) if draft else '(なし)'}`")
+        if trial_entries:
+            lic_lines.append(
+                "- **並行試案**: " + ", ".join(trial_entries)
+                + "（未確定・未提出・未適用。LICENSES の正式な次版作業場とは別）"
+            )
         # 段 6b (出す版の新しい語を license-discuss に 30 日) はオーナーにしかできない行為で、提出の前提である。
         # 投稿の記録は作業中の草案の冒頭の "Changes since the version posted on" の節 (gate_6b が読むのと同じ所)。
         # 投稿の記録は 2 か所に在りうる: 凍結済みの版を出す道は FROZEN.md の POSTED-VERSION marker (submission_gate.py
