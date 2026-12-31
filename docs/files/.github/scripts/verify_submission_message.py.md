@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_submission_message.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: LICENSES/READY-TO-SUBMIT.md / LICENSES/ACD-1.0.submission.md / LICENSES/FROZEN.md
 ---
 
@@ -28,6 +28,16 @@ python3 .github/scripts/verify_submission_message.py --self-test
 `--eml` はメーラーから手元へ書き出したファイルを一度だけ読む。提出対象は入力メールの自己申告から選ばず、
 `ACD-1.0.submission.md` の一意の SUBMISSION-TARGET から選ぶ。FREEZE-DATA の一意の全文 pin を確かめ、
 80 ハイフンの区切りより下の生 bytes を Canonical text 欄の版・行数・語数・SHA-256 と照合する。
+
+添付の版を示す件名も照合する。たとえば提出対象と添付が 1.4 でも、
+`For Approval: Autonomous Commons Dedication 1.4 (ACD-1.6)` なら停止する。
+[申請材料 §B.0](../../../../LICENSES/ACD-1.0.submission.md#L186) の形で、長い名前の後の版
+（直前の `Version` は任意）と括弧内の識別子を別々に見る。括弧なしと `For Approval: ACD-1.4`
+も対象。版に `-DRAFT` が付く場合や対象の件名が他の Subject と併存する場合も止める。
+
+最上位の Subject を [RFC 2047](https://www.rfc-editor.org/rfc/rfc2047) 対応の標準パーサーで復号し、
+空白をまとめて全体が上記の形に合うときだけ検査する。これは手元の取り違え防止で、OSI の書式要件ではない。
+件名なし、返信、説明を追記した件名、自由文中の旧版への言及は判定しない。成功しても送信者が件名と本文を読み合わせる。
 
 MIME をパースして base64・quoted-printable・7bit・8bit・binary を復号する。ACD の名前、本文の冒頭、
 期待本文との一致から名前付きまたは attachment の候補を探す。凍結ファイルの説明ヘッダ・草案ヘッダも識別する。候補は 1 件で、multipart/mixed または
