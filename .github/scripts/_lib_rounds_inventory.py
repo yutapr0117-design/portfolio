@@ -66,12 +66,17 @@ def reference_problems(inventory_rows: list[str], files: list[str]) -> list[str]
     []
     >>> reference_problems(['以前の行は `2026-01-a.txt` を名指していた。'], [])
     []
+    >>> escaped = row.replace('archive ', 'archive ' + chr(92) * 2)
+    >>> bool(reference_problems([escaped], []))
+    True
+    >>> reference_problems([escaped], ['2026-01-a.txt'])
+    []
     """
     have, seen, bad = set(files), set(), []
     for row in inventory_rows:
         if not re.match(r"^\|\s*\d{4}", row):
             continue
-        cells = re.split(r"(?<!\\)\|", row.strip())[1:-1]
+        cells = re.split(r"(?<!\\)\|", row.strip().replace("\\\\", ""))[1:-1]
         if len(cells) != 4:
             continue
         # 日付始まりの具体的な file 名だけ。{1,2} / * などの略記や ACD の本文への参照は推測しない。
