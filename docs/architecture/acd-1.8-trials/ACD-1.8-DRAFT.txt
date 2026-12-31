@@ -241,8 +241,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        the Work.
 
   2.7  Independence. Each surrender, grant, permission, waiver, consent,
-       authorisation, withdrawal, disclaimer, limitation, and covenant in this
-       Dedication is given in its own right, cumulatively, for every
+       authorisation, withdrawal, disclaimer, limitation, covenant and
+       undertaking in this Dedication is given in its own right, cumulatively,
+       for every
        jurisdiction, and to the fullest extent the law permits, whether or not
        another is effective. You need not determine which of them is effective
        anywhere. None depends on the answer.
