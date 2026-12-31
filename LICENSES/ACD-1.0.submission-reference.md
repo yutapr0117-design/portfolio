@@ -591,11 +591,11 @@ unambiguously in the new-licence track and is expected to answer the questions t
 | What legal review has it had, and was it drafted by a lawyer? | §5 and §E.1 — **no legal review, not drafted by a lawyer**, stated without hedging |
 | Can others use it, or is it usable only by the submitter? | §4b below, with commands that verify each claim |
 
-**What is not being asked for.** Approval would place ACD-1.4 in the set of licences that meet
-the Open Source Definition. It would not make it recommended, popular, or preferred; those are
-separate designations driven by adoption data, and this submission makes no claim to them.
-Saying so up front is not modesty — conflating "conforms to the OSD" with "should be widely
-used" is a common way for a submission to overreach, and the honest position is the narrower one.
+**Scope of the request.** The proposed review concerns ACD-1.4 as a software licence.
+A favourable decision would address that text. It would leave each project to weigh
+its own needs, including whether contributors can make the patent commitments.
+Evidence of use belongs in the adoption record. Other versions need their own
+review before any claim of approval for those versions.
 
 **Timeline expectations are the reviewers', not mine.** The published process normally sets the Decision Date at 60 days after
 the first submission, or 30 days after a revision but no earlier than 60 days after the first submission, and says it may be extended
