@@ -1,0 +1,27 @@
+{
+  "field": "permissions.computationalUse",
+  "review": "OSD 5 / OSD 6",
+  "baseline": {
+    "1.4": {
+      "value": true,
+      "clause": "6.1"
+    },
+    "1.6": {
+      "value": true,
+      "clause": "2.2"
+    }
+  },
+  "trial_clauses": [
+    "1.4",
+    "1.9",
+    "2.2",
+    "5.5"
+  ],
+  "example": "A library asks a hosted search agent to index a released thesaurus. Its operator merges a private synonym index. The library later requests both indexes as a dump.",
+  "proposed_note": "Identify the agent, operator and principal for the indexing permission. Processing the thesaurus is named. Retest the operator's independent material and hosting terms before treating a complete index dump as available.",
+  "reject_if": "Reject a rule requiring the principal to run the agent locally or entitling it to the operator's separate index simply by requesting processing.",
+  "evidence_sha256": {
+    "cf5664b5": "c3836cf0ba8330f046ce46d18e15bdc583e4237f684bd3be8a70f831b725192f",
+    "PR 22414 at 5684b8d5": "80dba02dfc101b235ce13ac707f58da4c5175b6c4990b9bcba2abb302c004482"
+  }
+}
