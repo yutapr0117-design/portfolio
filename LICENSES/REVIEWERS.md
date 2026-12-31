@@ -38,8 +38,12 @@ decide what is worth translating, and gives you the commands to check the claims
 
 ## In one screen
 
-- **What it is.** A dedication of copyright and neighbouring rights to the public, **plus a
-  licence granted independently of it** (§4.4), for works meant to be learned from.
+- **What it is.** ACD-1.4 combines a public dedication with an independent
+  licence (§§3, 4.4). For software, §1.3 includes source and object code and
+  §4.2 permits modification and distribution in either form. An executable
+  alone does not show that the preferred source is available. The definition
+  also covers other material. Review of the licence would establish nothing
+  about the completeness of any particular dataset or model release.
 - **Why it should be approved.** OSI's own FAQ says of the public domain that it is
   *"still not a license"*, and that the *"most serious"* concern raised about CC0 had to do with its patent exclusion.
   An article on OSI's site (2017; one author) described *"a solution"*: *"disclaim ownership for the jurisdictions where
