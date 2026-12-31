@@ -33,7 +33,7 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 | **0BSD** | *"Permission to **use, copy, modify, and/or distribute** this software for any purpose"* | **著作権の動詞を列挙している。** *extraction* / *re-utilisation* は無い |
 | **Unlicense** | *"dedicate any and all **copyright interest**"* ＋ 許可の文 *"Anyone is free to copy, modify, publish, use, compile, sell, or distribute this software"*（2026-11-04 訂正: 旧版は語順を変え compile / sell を落とした形で逐語の記法に入れていた・5a の照合） | **自ら「copyright interest」と限定している** |
 | **Apache-2.0 §2** | *"**copyright license** to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work"* | **明示的に copyright license である** |
-| **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **Work に限定。** 訓練で生じたモデル・出力には届かない |
+| **Apache-2.0 §3** | *"patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer **the Work**"*、かつ *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with **the Work**"* | **Work についての行為に限定。** 学習の結果というだけでは入らず、出力が Work そのものなら外れるとも言えない。[§1 の Work と §3 の請求項の限定](https://www.apache.org/licenses/LICENSE-2.0) を別々に当てる（§1.133 の C3） |
 | **CAL-1.0 §3.1(a)** | *"Take any action with the Work that would infringe the **non-patent intellectual property laws of any jurisdiction**"* | **非特許 IP 全般に及ぶ** ——**database 権にも届く。ただし §3.1 は「§4 の遵守を条件とする」** |
 | **CAL-1.0 §3.1(b)/§3.2(a)** | claims *"embodied in the Work as distributed by Licensor"*、かつ **combination で初めて侵害されるクレームは明示的に除外** | 除外は modification / combination **によってのみ侵害される請求項**に限られる。§2.1 は原則として Modified Work も Work に含めるため、モデルという分類だけで特許許諾の内外は決まらない。§3.1(b) と §3.2(a) を請求項ごとに適用する（[原文](https://opensource.org/license/CAL-1.0)） |
 
@@ -47,11 +47,9 @@ machine learning が **0 件**）。**その caveat は我々自身が同じ節�
 
 - **条件ゼロで広い**（0BSD / MIT-0 / Unlicense）——しかし **grant は著作権の語彙で書かれ、特許が無い。**
 - **非著作権の権利に届く**（CAL-1.0）——条件を伴い、特許は変更・結合によってのみ侵害される請求項を除外する。結合物やモデルの全てを対象外にする文ではない。
-- **特許がある**（Apache-2.0）——しかし **copyright license と自称し**、**特許は Work に限定される。**
+- **特許がある**（Apache-2.0）——§2 は著作権の許諾。§3 は別に特許を許諾するが、Work が教える方法を別のプログラムで実施するところまで当然には及ばない。
 
-**ACD はこの 3 つを同時に満たす**（§1.5 が Covered Rights に sui generis database 権を含め、
-§7 がその行為の語（*extract / re-utilise*）で許し、§8.4 がモデル・パラメータ・出力へ届き、
-§10.1 が条件を置かない）。
+**提出候補 ACD-1.4 での限り**　§§1.5・7 は献呈者のデータベース権に基づく抽出・再利用を許す。§§8.4–8.5 がモデルや出力について許諾するのは、献呈者が保有・支配し、侵害する特徴が Work の内容から全部又は一部生じる請求項に限る。§10.1 は受領者に作品について条件を課さない（献呈者としての立場を除く）。
 
 ### ⚠ 逆側 —— この節が establish しないこと（同じ重さで書く）
 
@@ -356,7 +354,12 @@ D は 3 つの請求項を持つ。C1 は R が選んだ学習の手法の請求
 | BlueOak-1.0.0 | M の販売は *"everything with this software"* の外と読むのが素直。仮に内と読む場合、(2) は Notices の不履行だが、**その事実だけでは Excuse による終了は決まらない**。書面による違反通知の後 30 日以内に遵守のため実行可能なすべての措置を取れば許諾を保持でき、それをしなければ終了する。設例は通知の方式と是正措置を定めていない |
 | EUPL-1.2 | M が Work の派生著作物でなければ、C は *"necessary to make use of the rights granted on the Work"* ではない。M を派生著作物と見る国の法では、M の頒布と使用に必要な C3 だけでなく C2 も許諾に入りうる（因果の限定が無いので、その場合の範囲は ACD-1.4 より広い。C1 は決めていない・2026-12-29 訂正: 旧文は場合を分けずに「ではない」と書いていた）。どちらでも (2) は Attribution right の違反で *"terminate automatically"* |
 | UPL-1.0 | この例では M が lrgrwrks.txt の指定に入らないと仮定する。指定に入る場合は §1.136 の R6 の読みが残るが、(2) は条件の違反 |
-| Apache-2.0 | C は寄与が必然的に侵害する請求項ではない。(3) は Work の侵害を主張する訴訟なら終了（*"alleging that the Work … constitutes direct or contributory patent infringement"*）|
+| Apache-2.0 | (1) M の販売と、M の出力を使う行為を分ける。M 自体が Work でなければ §3 は M の販売を名指さない。C1・C2 は寄与単独でも提出先の Work との組合せでも必然の侵害がなければ対象外。C3 は下で分ける。(2) §4(a) はライセンスの写しを求め、§4(d) は NOTICE のある Work の派生物を配るときに関係する帰属表示を求める。(3) 別件の提訴だけでは終了しない。Work 又はそこに組み込まれた Contribution による直接・寄与侵害を主張して提訴すると、その Work について §3 で受けた特許許諾が提訴日に終了する |
+
+**C3 の反例（2026-12-30・[Apache-2.0 §§1, 3](https://www.apache.org/licenses/LICENSE-2.0) と [ACD-1.4 §§8.4–8.5](ACD-1.4.txt#L411-L433)）。** D は C3 を保有し許諾できる寄与者（ACD では献呈者）。R は Work で学習した M の出力を手元で実行して C3 の方法を実施する。再配布・提訴の前で、他の条件は満たすとする。上の P1 でいう寄与の判定には、寄与単独と提出先の Work との組合せの両方を含める。
+- **重なる場合**　D の寄与と提出先のコードがそろって初めて、実行すれば必ず C3 を実施する。出力がその Work 全体の無改変の写しなら、R は Work を使っており、組合せの要件も満たす。Apache §3 でも許諾を説明できる。これだけで M 自体の販売まで許されるとは言えない。
+- **出力だけを替える**　同じ方法を実施する独立のコードで、Work を含まず、その実行にも Work を使わない。請求項の判定は同じでも、Apache §3 が列挙する Work についての行為からはこの実行の許諾を導けない。
+- **寄与も替える**　D は方法を説明する文書だけを寄せ、単独でも提出先の Work と合わせても C3 を実施しない。今度は必然の侵害も欠く。ACD-1.4 §8.4 では 3 例とも、Work が教え又は具体化する侵害の特徴はその内容から生じたものと扱われ、出力の実行に許諾が及ぶ。
 
 ### 再現（審査者が自分で確かめる手順）
 
