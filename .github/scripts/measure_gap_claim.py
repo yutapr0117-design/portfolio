@@ -248,6 +248,13 @@ def self_test() -> int:
                 any(not re.search(r"^  " + re.escape(term) + rf"\s+{count}\b", out.getvalue(), re.M)
                     for term, count in (expected or {}).items())):
             bad.append(f"corpus measurement: expected {expected}, got rc={code} for {rows!r}")
+    for args in (["--texts"], ["--texts", "first", "--texts", "second"],
+                 ["--wp-json", "part1", "--wp-json", "part2"]):
+        try:
+            _corpus(["measure_gap_claim.py", *args])
+        except ValueError:
+            continue
+        bad.append(f"ambiguous corpus accepted: {args}")
     bad.extend(report_regressions())
     for b in bad:
         print("FAIL:", b)
@@ -298,10 +305,16 @@ def _get(url: str) -> str:
 
 def _corpus(argv: list[str]):
     """(母集団の説明, [(id, 本文 or None)])。None は取得の失敗 (0 として数えない)。"""
+    for flag in ("--texts", "--wp-json"):
+        if argv.count(flag) > 1:
+            raise ValueError(f"Repeated {flag}: select one corpus explicitly")
     if "--texts" in argv and "--wp-json" in argv:
         raise SystemExit("Select one corpus: --texts DIR or --wp-json FILE...")
     if "--texts" in argv:
-        d = Path(argv[argv.index("--texts") + 1])
+        pos = argv.index("--texts") + 1
+        if pos >= len(argv) or argv[pos].startswith("--"):
+            raise ValueError("--texts needs a directory")
+        d = Path(argv[pos])
         files = sorted(d.glob("*.txt"))
         return f"{len(files)} text file(s) in {d}", [(f.stem, f.read_text(encoding="utf-8", errors="replace")) for f in files]
     if "--wp-json" in argv:
