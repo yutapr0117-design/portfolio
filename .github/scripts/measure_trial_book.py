@@ -27,7 +27,7 @@ r"""measure_trial_book.py — 試作の冊の各節の「前 *"…"* → 後 *"�
     python3 .github/scripts/measure_trial_book.py <冊> --select 262-264,267-270,272-275,281-282,285,288
     python3 .github/scripts/measure_trial_book.py <冊> --select 262-264,275:2+3+5,281   # §275 は 2・3・5 番目の組だけ
     python3 .github/scripts/measure_trial_book.py --self-test
-終了コード: 当たらない節、または --select の不成立で 1。引数の併用エラーは 2。
+終了コード: 空の範囲、当たらない節、または --select の不成立で 1。引数の併用エラーは 2。
 """
 from __future__ import annotations
 
@@ -306,6 +306,18 @@ def joint(draft: str, after: str, ledger: str) -> None:
 
 
 def main(argv: list[str]) -> int:
+    r"""空の範囲から語数差を報告しない。
+
+    >>> import contextlib, io, tempfile
+    >>> with tempfile.TemporaryDirectory() as folder:
+    ...     sample = Path(folder) / "ACD-1.8-test.md"
+    ...     _ = sample.write_text("## 1. T1\n", encoding="utf-8")
+    ...     out, err = io.StringIO(), io.StringIO()
+    ...     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+    ...         rc = main([str(sample), "--draft", str(sample), "--from", "2"])
+    ...     print(rc, bool(out.getvalue()), "測れる節が無い" in err.getvalue())
+    1 False True
+    """
     if argv == ["--self-test"]:
         import doctest
         res = doctest.testmod(sys.modules[__name__])
@@ -342,6 +354,9 @@ def main(argv: list[str]) -> int:
         return 0
     lo, hi = a.lo or 0, a.hi if a.hi is not None else 10 ** 6
     rows = measure(book, draft, ledger, lo, hi)
+    if not rows:
+        print(f"指定範囲 {lo}〜{hi} に測れる節が無い", file=sys.stderr)
+        return 1
     bad = 0
     for n, t, lost, mc, ml, dw, mk in rows:
         if mc is None:
