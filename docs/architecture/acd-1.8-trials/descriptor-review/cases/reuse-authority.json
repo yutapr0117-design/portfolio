@@ -1,0 +1,23 @@
+{
+  "focus": "Reuse · independent adopters",
+  "question": "A contractor wants to apply the text to its own adapter and to a customer-owned library in the same repository. Whose permission matters for each?",
+  "fields": {
+    "/reusableByAnyone": {
+      "1.4": [
+        "16.3",
+        true
+      ],
+      "1.6": [
+        "10.3",
+        true
+      ]
+    }
+  },
+  "trial": {
+    "10.3": "without permission from or notice to the authors of this Dedication",
+    "1.3": "through another with that person's authority",
+    "10.2": "another with that person's authority, makes the material available"
+  },
+  "reading": "The authors of the instrument need no notice from an adopter. Check the contractor’s own rights for the adapter and actual authority to act for the customer separately. Keep the two applications severable.",
+  "reject": "Anyone able to publish a repository can dedicate every right represented in it."
+}
