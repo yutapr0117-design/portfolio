@@ -207,17 +207,17 @@ Short identifier: Autonomous-Commons-Dedication-1.8
             Work, that material, so that a person or an automated system can
             determine them;
 
-       (b)  any Patent Claim, controlled or not, or any patent claim the
-            Dedicator may enforce, in each case if an act described in Section
-            2.3 would infringe it as Section 2.3(a) or (b) states. For both
-            categories the covenant covers each such act and protects anyone who
-            directly or indirectly obtains anything made by an act described in
-            Section 2.3, in respect of that thing. Paragraph (b) does not
-            prevent the Dedicator from assisting the owner of a claim of a
-            patent that the Dedicator is entitled to enforce but does not own,
-            to assert or exercise it, as required by a contract the Dedicator
-            made before applying this Dedication, as that contract stood when
-            the Dedicator applied this Dedication;
+       (b)  any Patent Claim that an act Section 2.3 describes would infringe as
+            Section 2.3(a) or (b) states, controlled or not, and any patent
+            claim the Dedicator is entitled to enforce that such an act would so
+            infringe. Both categories are equally covered for such acts and, as
+            to anything made by an act described in Section 2.3, for anyone
+            obtaining it directly or indirectly. Paragraph (b) does not prevent
+            the Dedicator from assisting the owner of a claim of a patent that
+            the Dedicator is entitled to enforce but does not own, to assert or
+            exercise it, as required by a contract the Dedicator made before
+            applying this Dedication, as that contract stood when the Dedicator
+            applied this Dedication;
 
        (c)  any Moral Rights in the Work; or
 
