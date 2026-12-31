@@ -497,6 +497,8 @@ A company distributes an upstream ACD application and applies ACD to its own plu
 
 A purchaser requests a change log before accepting a patched binary. Both texts expressly dispense with stating that the Work was modified. A reviewer can therefore distinguish two records: the ACD release notice identifies the permission to redistribute, while a purchase order may separately describe what the supplier promised to deliver. The absence of a change log alone establishes no ACD breach.
 
+A second request might be for a way back to the original. A prose log can explain every change without enabling replacement. [IPA Font License art. 3(1)(2)](https://opensource.org/license/ipa) calls for a means of replacing a redistributed Derived Program with the Original Program. The unconditional ACD-1.4 §§4.2–4.3 grant does not require a rollback mechanism.
+
 [ACD-1.0 §10.2](ACD-1.0.txt#L393) · [ACD-1.4 §10.2](ACD-1.4.txt#L475).
 
 ### A user reports an injury involving a licensed device
