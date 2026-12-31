@@ -552,6 +552,15 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     <!-- DISCLOSURE-READING: <回> --> が在れば、読みの回を止めて開示に切り替えた後の形で照らす —— 開いている行 0・印の回が
     表に在り写しで確かめ済みで最後の回・(body_sha を渡せば) その回の本文の sha が提出する本文と一致。その回の新しい行は
     本文を動かさず errata で開示する (状態は「残る」) ので、HIGH・MEDIUM の数は問わない。開いている行が残れば開示が終わっていない。"""
+    from datetime import date
+    for reading in round_table(text):
+        for field in ("date", "confirmed"):
+            value = reading[field]
+            if value:
+                try:
+                    date.fromisoformat(value)
+                except ValueError:
+                    return False, f"まだ（{reading['n']} 回目の {field} が実在する日でない: {value}）"
     _n, _closed, _left, open_ = ledger_counts(text)
     done = [r for r in round_table(text) if r["confirmed"]]
     why = []
@@ -828,6 +837,8 @@ def selftest_errors() -> list[str]:
     closed = led.replace("| 開いている |", "| 閉じた（効果が 1 つに決まる） |").replace("| 開いている（起草の問い・欠陥ではない） |", "| 閉じた（効果が 1 つに決まる） |")
     zero = (closed + "| 3 回目 | 2026-12-09 | cccccccc・4,700 語 | 5 席 | — | — | — | 2026-12-09 |\n"
             "| 4 回目 | 2026-12-10 | cccccccc・4,700 語 | 5 席 | — | — | — | 2026-12-10 |\n")
+    if exhausted_status(zero.replace("2026-12-10 |\n", "2026-02-29 |\n"))[0]:
+        errs.append("実在しない確認日を数えた")
     if unobtainable_rows(head + ok.replace("| DE | rounds/law.txt | 本文へ |", "| DE | 写しが取れない（官報が有料） | 本文へ |")) != ["LH-3"]:
         errs.append("写しが取れない行の数え")
     if not exhausted_status(zero, "cccccccc" + "0" * 56)[0] or exhausted_status(zero, "dddddddd" + "0" * 56)[0] \
