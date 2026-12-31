@@ -420,6 +420,14 @@ _MUTATIONS_TAIL += [{
     "replace": "",
     "check": CHECK,
 }]
+_MUTATIONS_TAIL.append({
+    "name": "Check 471o: 直接引用の照合で前後 1 行の一致も指定行内と扱うと、空行を指す引用が通る",
+    "file": ROOT / ".github" / "scripts" / "_lib_line_links.py",
+    "find": '    return "指定行外" if quote in _norm471l(_join_span471l(span)) else "要確認"',
+    "replace": '    return "一致" if quote in _norm471l(_join_span471l(span)) else "要確認"',
+    "advisory": True,
+    "check": CHECK,
+})
 MUTATIONS = MUTATIONS_ARCHIVE8 + MUTATIONS_ARCHIVE7 + MUTATIONS_ARCHIVE6 + MUTATIONS_ARCHIVE5 + MUTATIONS_ARCHIVE4 + MUTATIONS_ARCHIVE3 + MUTATIONS_ARCHIVE + MUTATIONS_ARCHIVE2 + _MUTATIONS_TAIL
 
 _E2E_TAIL = [
