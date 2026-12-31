@@ -446,8 +446,9 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        Section 5.6 describes, only subject to this Dedication.
 
   7.6  The Dedicator covenants to sign, on request and at the requester's
-       expense, any document that a public register requires to record the
-       requester's licence under Section 2.2 or 2.3. The Dedicator need not
+       expense, the documents a public register requires to record the
+       requester's Section 2.2 or 2.3 licence, without any terms added by the
+       requester beyond what the register requires. The Dedicator need not
        thereby disclose publicly any identity the Dedicator has not already
        disclosed publicly.
 
