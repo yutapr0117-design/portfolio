@@ -11,7 +11,8 @@ READY-TO-SUBMIT の「人間が行うこと」2 は、実際の MIME パート�
 SUBMISSION-TARGET、FREEZE-DATA の全文 hash、Canonical text 欄の本文値を照らし、
 MIME 復号後の添付 bytes と比較する。改行・文字コードを正規化して一致にはしない。
 添付名の綴りは自由。ただし別版の ACD 名、重複、本文・転送メール内だけのコピー、
-曖昧な MIME は止める。診断だけを出し、入力本文・宛先・件名・実ファイル名を出さない。
+同じ親の別の attachment との同名、曖昧な MIME は止める。
+診断だけを出し、入力本文・宛先・件名・実ファイル名を出さない。
 EML や repo に書かず、送信・配信確認・読了記録・提出ゲートの更新をしない。
 
 仕様: Python email.parser / email.message、RFC 2045 (転送符号化)、RFC 2183
@@ -212,6 +213,15 @@ def verify_message(raw: bytes, expected: Expected) -> int:
                 raise ValueError("different decoded text")
         except (LookupError, UnicodeError, ValueError):
             raise Stop("添付の charset 宣言で本文を正確に読めません") from None
+        # RFC 2183 §2.3 の保存候補名で本文を選べるよう、復号後の同名を検出する。
+        # 別の転送メールの中など、親の違う添付名までは予約しない。
+        filename = part.get_filename()
+        for parent in msg.walk():
+            if parent.is_multipart() and part in parent.get_payload():
+                if any(other is not part and other.is_attachment() and other.get_filename() == filename
+                       for other in parent.iter_parts()):
+                    raise Stop("ACD と同じ添付名の別のファイルがあります。異なる名前にしてください")
+                break
         return number
     except Stop:
         raise
@@ -282,6 +292,19 @@ def self_test() -> int:
         ("8bit preserves LF", mixed([prose, part(cte="8bit")]), True),
         ("binary preserves LF", mixed([prose, part(cte="binary")]), True),
         ("renamed attachment", mixed([prose, part(disposition='attachment; filename="licence.txt"')]), True),
+        ("same filename after licence", mixed([
+            part(disposition='attachment; filename="licence.txt"'),
+            part(private.encode(), disposition='attachment; filename="licence.txt"')]), False),
+        ("same decoded filename before licence", mixed([
+            part(private.encode(), disposition="attachment; filename*=utf-8''licence%2Etxt"),
+            part(disposition='attachment; filename="licence.txt"')]), False),
+        ("same name in forwarded message", mixed([
+            part(disposition='attachment; filename="licence.txt"'),
+            b"Content-Type: message/rfc822\r\n\r\n" + mixed([
+                part(b"notes", disposition='attachment; filename="licence.txt"')], boundary="forward")]), True),
+        ("unrelated duplicate names", mixed([
+            part(), part(b"one", disposition='attachment; filename="notes.txt"'),
+            part(b"two", disposition='attachment; filename="notes.txt"')]), True),
         ("RFC2231", mixed([prose, part(disposition="attachment; filename*=utf-8''%E8%A8%B1%E8%AB%BE.txt")]), True),
         ("RFC2231 continuation", mixed([prose, part(disposition="attachment; filename*0*=utf-8''ACD-; filename*1*=9.9.txt")]), True),
         ("legacy MIME name", mixed([prose, part(disposition="attachment", kind='text/plain; name="ACD-9.9.txt"')]), True),
