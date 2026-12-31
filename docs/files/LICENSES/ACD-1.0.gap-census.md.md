@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.gap-census.md
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2026-12-31
 canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 ---
 
@@ -17,8 +17,9 @@ canonical-ref: LICENSES/ACD-1.0.comparison.md / LICENSES/ACD-OSI-BOTTLENECKS.md
 
 gap 論は「既存は X を持たない」という全称の主張で、**比較対象を選ぶのが我々である限り検証にならない**。
 `gap-measurements.md` §1.97 は同じ 141 本で「条件の有無」を数えたが、**gap そのものを 1 本ずつ当てた表は無かった**。
-全数で当てると、**有利な結論（(a)・(c) で名指しする本は 0）と同時に、不利な材料**
-（許容型 ＋ 明示特許は既に在る / 作品から作った物へ特許を及ぼす CERN-OHL / 出力を外に置く GPL 系）が出る。
+(c) の「0 本」は学習済みモデル・パラメータ・重みを名指しする許諾についての判定。出力一般には広げられない。
+Artistic-1.0 と OGTSL の各 §6 は対象となるスクリプト等の販売と同梱を認める。GPL は出力の内容を問う。
+これらと、作品を超える対象に特許許諾が届き得る CERN-OHL の Products を分けて読む。
 
 ## How
 

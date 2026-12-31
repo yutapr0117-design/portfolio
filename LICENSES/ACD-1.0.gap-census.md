@@ -15,9 +15,9 @@ canonical-ref: LICENSES/ACD-1.0.gap-measurements.md §1.97 (条件の有無を�
 > **先に結論（有利・不利を同じ重さで）**: (a) TDM・機械学習を名指しする承認済みライセンスは **0 本**。
 > (b) 公有等価の 3 本（`0BSD`、`MIT-0`、`Unlicense`）は**特許の語を 1 回も使わない**。**ただし特許を明示許諾する
 > 許容型は既に在る**（`BSD-2-Clause-Patent` / `BlueOak-1.0.0` / `UPL-1.0` ——いずれも条件を持つ）。
-> (c) 学習済みモデル・パラメータ・出力を名指しする許諾は **0 本**。**ただし「作品を超えて及ぶ」特許許諾は
-> 4 本在り（UPL の Larger Works / CERN-OHL の Products）、**「実行の出力はライセンスの外」という
-> 規定は GPL 系・Artistic-1.0 系に古くから在る**。gap は「誰も考えなかった」ではなく**「誰もこの対象に向けて書かなかった」**である。
+> (c) 学習済みモデル・パラメータ・重みを名指しする許諾は **0 本**。出力一般にこの数は使えない。
+> `Artistic-1.0` と `OGTSL` の各 §6 は出力されたスクリプト等の販売を明記する。
+> また、作品を超える対象を名指す特許許諾は **4 本**ある（UPL の Larger Works / CERN-OHL の Products）。
 
 ## 方法
 
@@ -276,13 +276,13 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 1. **作品を超える対象を名指す許諾は既に在る**（`S3` 4 本）:
    - `UPL-1.0`: *"permission is hereby granted to any person obtaining a copy of this software, associated documentation and/or data (collectively the "Software"), free of charge and under…"* ——**data を対象に含め**、特許は `lrgrwrks.txt` に列挙した Larger Works にも及ぶ。
    - `CERN-OHL-S-2.0`: *"each Licensor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in subsections 7.2 and 8.4) patent license to Make, have Made, use, offer to sell, sell, import, and otherwise transfer the Covered Source and Products, where such…"* ——そして Product の定義は *"'Product' means any device, component, work or physical object, whether in finished or intermediate form, arising from the use, application or processing of Covered Source."*。**定義に *work* と *processing* が入っているので、Covered Source で学習したモデルを Product と読むことを本文は排除しない。** **(c) に対する最も強い反例候補**で、ACD との差は**名指しの有無・条件（Product を渡すとき Notice への到達を求める P の §4）・報復条項（P の §6.2 / S・W の §7.2）**に縮む。
-2. **出力をライセンスの外に置く規定は古くから在る**（`output` 18 件のうち実質的なもの）:
+2. **出力について何を認めるか**（`output` 18 件から）。GPL の次の二条は、実行した事実だけでなく出力の内容を問う。
    - `GPL-3.0-only` §2: *"The output from running a covered work is covered by this License only if the output, given its content, constitutes a covered work. This…"*
    - `GPL-2.0-only` §0: *"the output from the Program is covered only if its contents constitute a work based on the Program (independent of having been made by…"*
-   - `Artistic-1.0` §6 / `OGTSL` §6: *"The scripts and library files supplied as input to or produced as output from the programs of this Package do not automatically fall under the copyright of this Package, but belong…"*
-   ——**ACD-1.0 §6.4 の「出力は縛られない」は新規の発想ではない。** 新しいのは対象（学習済みモデル・パラメータ）を名指したことだけである。
+   - [`Artistic-1.0`](https://opensource.org/license/Artistic-1.0) §6 と [`OGTSL`](https://opensource.org/license/ogtsl) §6 は、入出力のスクリプトとライブラリファイルについて、Package の著作権が自動的には及ばないとし、販売（*may be sold commercially*）と同梱（*may be aggregated with this Package*）の両方を明記する。
+   - たとえば、プログラム本体を含まない生成スクリプトを単体で売るなら、どちらの §6 もその販売を認めている。同じスクリプトに本体を同梱しても、本体自体の代金まで取れるとはいえない（各 §5）。この販売の文言から、スクリプトの実行に必要な特許まで明示的に許諾されたとは読めない。
 3. **行為を無限定に許す特許許諾**（`S2`）: `BlueOak-1.0.0` の *everything with this software* は、学習という行為を**文言上排除しない**。**(c) の gap は「モデルという対象の名指し」であって「学習という行為の許諾」ではない。**
-4. **`CAL-1.0` は出力を*義務*の側で扱う**: *""User Data" means any data that is an input to or an output from the Work"* ——出力を**名指す承認済みライセンスは在り**、それは許諾ではなく**受領者のデータ返還義務**の定義である。
+4. **`CAL-1.0` は出力を義務の側でも扱う**。§4.2 の定義冒頭（*"User Data" means any data that is an input to or an output from the Work*）には続きがある。受領者が選ぶ同等の環境で実質的に同じ利用をするための必要性と、受領者の権利や生成経緯等の要件がある。§4.2.1 はサービス提供者が保有し作品と併用できる当該受領者の User Data の無償提供を求める。
 
 ### 補助 —— データベース権（sui generis）
 
@@ -309,7 +309,7 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 ## 我々に不利な材料（まとめ）
 
 1. **(b) は連言でしか立たない。** 許容型 ＋ 明示特許は `BSD-2-Clause-Patent` / `BlueOak-1.0.0` / `UPL-1.0` が既に持つ。
-2. **(c) の構造には先例がある。** 作品から作られたもの（定義上 *work* を含み、モデルに届く読みが成り立つ）へ特許を及ぼす型（CERN-OHL の Products）と、出力を外に置く型（GPL 系 / Artistic-1.0 系）。
+2. **(c) の構造には先例がある。** 作品を超える特許許諾（CERN-OHL の Products）、出力内容による適用範囲の限定（GPL）、特定の出力の販売・同梱（Artistic-1.0 / OGTSL）を区別する。
 3. **(a) の 0 は明示の 0 であって許諾の 0 ではない。** 無限定の *use* が TDM を含む読みは成り立つ。
 4. **判定は人が読んだ。** 分類 `M-*` の 16 本と `選択式` 1 本は読んで決めたもので、**別の読み手は `CECILL-2.1` の不行使約束を `明示` に入れない**かもしれない。
 5. **語の 0 は英語の語の 0 である。** 非英語の本文（`gap-measurements.md` §1.97 が 18 本と数えた）では、**同じ概念を別の語で述べている可能性を排除していない**。
@@ -319,6 +319,6 @@ gap は**許諾の不在**ではなく**明示の不在**であり、4 条の文
 - **提出文・入口ページで gap を述べるとき**の、全数で下支えされた 1 文:
   > *Of the 141 OSI-approved, non-deprecated licenses (SPDX list 4103e93), none names text and data mining, machine learning, trained models, or model parameters; the three that impose no conditions (0BSD, MIT-0, Unlicense) do not use the word "patent".*
   **この文と対で必ず置く逆側**: *Permissive licenses with an express patent grant already exist (BSD-2-Clause-Patent, BlueOak-1.0.0, UPL-1.0); the gap is the conjunction, not either half.*
-- **「出力の扱いは新しくない」を先に認める**（GPL-3.0 §2 / Artistic-1.0 §6）——審査者が引く前に引く。
+- **出力の利用に触れるだけでは差にならない。** ACD-1.0 §6.4 の比較を 1.4 に使う際は、[1.4 §6.4](ACD-1.4.txt#L357-L364) が出力に権利が成立するかを決めない点に注意する。生成スクリプト単体の販売についても、[§§8.4–8.5](ACD-1.4.txt#L411-L433) の特許許諾には、作品の計算利用から生じた出力で、侵害する特徴が作品の内容に少なくとも一部由来し、献呈者がその請求項を保有又は支配することが必要。特徴が別の入力だけに由来し、作品がそれを教えも体現もしなければ、§8.4 はその請求項に及ばない。比較すべきは、この範囲の許諾と、献呈者としての立場を除き作品について条件を課さず、献呈者が本献呈に基づき許諾を終了できないことの組合せ（§§10.1、8.2）である。
 - **CERN-OHL の Products 条項**は (c) の最も近い先例。**提出参考資料 `submission-reference.md` §2 と入口 `REVIEWERS.md` へは 2026-09-25 に還元済み**（「承認済みライセンスでモデルに届く特許許諾は無い」とは書かず、「モデルを名指しするものは無い」に狭めた）。`against.md` / `comparison.md` への登録は各所有者の判断に委ねる。
 - **再現**: `python3 .github/scripts/generate_gap_census.py --fetch` で取得し、引数なしで本書を生成する（`--check` は書き換えずに一致だけを見る）。**本文中の件数はすべてこのスクリプトが表を数えて出したもの**で、手で判定した分類はスクリプト内にデータとして置いてある。**数が違ったら、それは我々の誤りか、リストの版の差である。**
