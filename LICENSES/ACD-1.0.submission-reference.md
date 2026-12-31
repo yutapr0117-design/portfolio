@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.submission-reference.md
 audience: OSI license-review participants / licence reviewers / 監査人 / 次のセッションの実装者
-last-updated: 2026-12-30
+last-updated: 2026-12-31
 clause-numbers: ACD-1.4
 canonical-ref: LICENSES/ACD-1.0.submission.md (事実の箇条は §B.0・送る文はオーナーが書く。**これを貼らない**) / LICENSES/ACD-1.0.against.md / LICENSES/AS-OF.md
 ---
@@ -287,13 +287,22 @@ This question comes before the others, so it is answered first. The quotations a
 
 ### 2. How ACD-1.0 differs from the closest OSI-approved licences
 
-**The gap, in one sentence, stated so that it can be falsified.** No OSI-approved instrument
-grants all three of these at once (section numbers of ACD-1.4, as in part 1): **(i)** a **patent
-licence that survives the transformation of the work into a model** and the outputs of that model
-(§8.4); **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
-(§10.1); and **(iii)** **no way for the licensor to end that patent licence under the licence's own
-terms** (§8.2). **Each has a neighbour among approved licences. The three together do not.** Naming
-the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
+**The gap, stated so that it can be falsified.** Among the approved texts examined in the
+comparison below and in `ACD-1.0.gap-measurements.md` §1.96, we have found none combining
+all three features of ACD-1.4. They are **(i)** an **express patent licence** for the specified acts
+with models and outputs resulting from Computational Use, within §§8.3–8.5, **(ii)** **no condition
+on the recipient in respect of the Work** outside the role of Dedicator (§10.1), and **(iii)**
+**no power for the Dedicator to terminate that patent licence under these terms** (§8.2).
+One approved text with all three would defeat this comparison, including a text we missed.
+
+**Test the first feature.** Hold fixed the act and a claim the Dedicator owns. In a resulting
+model, a feature the Work teaches counts as resulting from its content. In another model
+trained on the same Work, suppose the infringing feature comes solely from an independent
+source and the Work neither teaches nor embodies it. Training alone does not bring that
+feature within §8.4. A feature added to the Work itself has a different test under §8.1 alone.
+This distinction matters even if both models use exactly the same amount of the Work.
+
+Naming the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
 unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134), and is not counted. This is
 checkable from the grant clauses themselves rather than from what the texts omit, and the
 clause-by-clause reading is in `ACD-1.0.gap-measurements.md` §1.96.
