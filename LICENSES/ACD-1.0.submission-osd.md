@@ -458,7 +458,7 @@ licence. Under the second reading, §8.1 would not do that. Four things in ACD-1
 - §8.1 grants the licence to *"You"*, and §1.6 makes that anyone who exercises a permission given here. Neither clause asks where the copy came from.
 - In §8.1 the phrase follows *"subject matter contained in the Work"*. It describes the Work, not the person who receives it.
 - §4.6 says that a later recipient *"is You in their own right"*.
-- §8.4, the patent licence for Computational Use, leaves the phrase out and says so.
+- [§8.4](ACD-1.4.txt#L411-L425) expressly drops the subject-matter proviso while importing the terms of §8.1. This helps locate the disputed phrase in that proviso. It cannot cure a supplier test for a feature added to the Work itself, which §8.4 expressly leaves to §8.1 alone.
 
 So we read ACD-1.4 as meeting OSD 7 here. We do not rest that on §15.1, the rule that the reading granting
 more prevails: a former chair of the License Committee wrote that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178)
