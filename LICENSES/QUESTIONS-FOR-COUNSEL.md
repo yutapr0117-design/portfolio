@@ -257,6 +257,8 @@ that nobody has to accept, or must leave that open as well. An answer to (q) wou
 
 ## 2. Does the patent licence reach what it is meant to reach? (§8.1, §8.4, §8.6)
 
+**Selection without training.** A benchmark drawn from the Work selects one of two pre-existing models. Only the winner already implements the patented feature. The benchmark neither describes that feature nor alters either model. Under [§8.4](ACD-1.4.txt#L411-L425), does causing the choice of model count as causing the feature? Would it matter if the score instead prompted a subsequent change that introduced the feature? Please separate selling the model from running the benchmark.
+
 *(Reading aid, added 2026-12-03 from another AI's PR 6701.)* For a concrete claim, identify the act covered by [§8.1](ACD-1.4.txt#L388-L395) or [§8.4](ACD-1.4.txt#L411-L425), the act-specific limit in [§8.3](ACD-1.4.txt#L407-L409), and who owns or controls the claim under [§8.5](ACD-1.4.txt#L427-L433). **The clauses.** In ACD-1.3, §8.1 licenses *"every patent claim owned or controlled by the Dedicator, now or
 in future"* infringed by making, using, selling or importing the Work or a derivative, *"where the
 infringement is caused by subject matter contained in the Work as made available"*. §8.4 licenses
