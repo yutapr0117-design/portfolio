@@ -274,6 +274,25 @@ def simultaneous(draft: str, rows: list) -> str:
     return "".join(parts) + body[pos:]
 
 
+def item_marks(text: str) -> list[str]:
+    r"""小項目の並びを、条番号付きの参照はその番号ごと、折り返しに依らずに読む。
+
+    >>> item_marks("(c) for Sections 2.5(c) and 2.6, anyone")
+    ['(c)', '2.5(c)']
+    >>> item_marks("Sections 2.5(c),\n   2.5(d), and 2.6")
+    ['2.5(c)', '2.5(d)']
+    >>> item_marks("Section 2.5(c)'s covenant and paragraph (a) or (b)")
+    ['2.5(c)', '(a)', '(b)']
+    >>> item_marks("Section 2.5(c)") == item_marks("Section 2.5(b)")
+    False
+    >>> item_marks("Section 2.5(b)") == item_marks("Section 2.3(b)")
+    False
+    >>> item_marks("Section 2.5 and Section 2.6")
+    []
+    """
+    return re.findall(r"(?<![\w.])\d+\.\d+\([a-z]\)|(?<!\S)\([a-z]\)", text)
+
+
 def joint(draft: str, after: str, ledger: str) -> None:
     """選択全体で再計測する。差は読み直す箇所であり、採否を判定しない。"""
     import measure_trial as mt
@@ -289,8 +308,8 @@ def joint(draft: str, after: str, ledger: str) -> None:
         return referenced_clauses(c.get(k, ""), set(c))
 
     def items(c):
-        # 置換が折り返しを消すので、字下げを使わず条内の参照も含めて比べる。
-        return {k: re.findall(r"(?<!\S)\(([a-z])\)", v) for k, v in c.items()}
+        # referenced_clauses は条への依存を見るため 2.5(c) も 2.5(b) も 2.5 にまとめる。
+        return {k: item_marks(v) for k, v in c.items()}
 
     a, b = clauses(draft), clauses(after)
     changed = [k for k in a.keys() | b.keys() if refs(a, k) != refs(b, k)]
@@ -303,6 +322,13 @@ def joint(draft: str, after: str, ledger: str) -> None:
     print(f"(u) {new_mixed(draft, after)}・mutation の錨を失うもの {mt.mutation_anchors_lost(draft, after)}")
     u, g = marker_losses(draft, after)
     print(f"468u の目印を消すもの {u}・468d の gap の中身が消えるもの {g}")
+    for k in dict.fromkeys([*a, *b]):
+        if a.get(k) == b.get(k):
+            continue
+        old = item_marks(a[k]) if k in a else "条なし"
+        new = item_marks(b[k]) if k in b else "条なし"
+        if old != new:
+            print(f"  §{k} 小項目 (参照含む) {old} → {new}")
 
 
 def main(argv: list[str]) -> int:
