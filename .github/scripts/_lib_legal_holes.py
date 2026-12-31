@@ -320,11 +320,11 @@ def problems(text: str, clauses: dict[str, str], trial_text: str, root: Path, ag
                 errs.append(f"{lh}: 政策で残す行が合議の記録に在る議題の番号を名指さない ({ag or 'なし'})")
         if m.group(1) == "語で閉じない":
             src = re.findall(r"rounds/[\w./-]+", r["一次の法源"])
-            if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
+            if not src or not all((root / "LICENSES" / s.rstrip(".")).is_file() for s in src):
                 errs.append(f"{lh}: 語で閉じない (法の限りが残る) 行の一次の法源の欄が rounds/ の在る写しを名指さない")
         if m.group(2) == "受け皿・法源で確かめた":
             src = re.findall(r"rounds/[\w./-]+", r["一次の法源"])
-            if not src or not all((root / "LICENSES" / s.rstrip(".")).exists() for s in src):
+            if not src or not all((root / "LICENSES" / s.rstrip(".")).is_file() for s in src):
                 errs.append(f"{lh}: 法源で閉じたのに一次の法源の欄が rounds/ の在る写しを名指さない")
         # 閉じた行が名指す試作だけを照らす (案の欄は、これから出す試作を先に名指してよい)
         for t in re.findall(r"\bT(\d+)", r["状態"]):
