@@ -152,6 +152,19 @@ def internal_references(text: str, known_clauses: set[str] | None = None) -> tup
     return found, unmeasured
 
 
+def audit_body(text: str) -> str:
+    r"""Split physical lines without changing the raw byte audit.
+
+    >>> head = "must remain draft" + "\n" + "-" * 80 + "\n"
+    >>> [audit_body((head + "Terms").replace("\n", sep)) for sep in ("\n", "\r\n", "\r")]
+    ['Terms', 'Terms', 'Terms']
+    >>> audit_body("Body without a status block")
+    'Body without a status block'
+    """
+    normalized = text.replace("\r\n", "\n").replace("\r", "\n")
+    return normalized.split("\n" + "-" * 80 + "\n", 1)[-1]
+
+
 def authoritative_language_clause(text: str) -> bool:
     """正文の言語を直接定める既知の文型を拾い、翻訳に求める表示と区別する。
 
@@ -175,8 +188,7 @@ def main() -> int:
         raise SystemExit(f"ERROR: {path.relative_to(ROOT)} does not exist")
     raw = path.read_bytes()
     text = raw.decode("utf-8")
-    sep = "\n" + "-" * 80 + "\n"
-    body = text.split(sep, 1)[1] if sep in text else text
+    body = audit_body(text)
     body = re.split(r"(?m)^END OF TERMS\b", body, maxsplit=1)[0]
 
     clauses = dict(re.findall(r"^  (\d+\.\d+)\s+(.*?)(?=^  \d+\.\d+\s|^\d+\.\s|\Z)", body, re.M | re.S))
