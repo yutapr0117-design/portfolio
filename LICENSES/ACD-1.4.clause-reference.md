@@ -173,6 +173,36 @@ Phipps called it a [*"rule-of-thumb"*](rounds/2025-11-license-discuss-tero-gl-ph
 
 **問いの出所と限り**（日本語・issue 21839）: ACD に向けて問われた記録は無い。同じ文への日本語の 1 項は [`SUBMISSION-MATERIALS-DECIDERS.md`](SUBMISSION-MATERIALS-DECIDERS.md) に在り、「場面は本文に無い」と言い切っていた。ここは、関係が戻ってきうる 5 か所を足した英語の答えである。**逆側**: 1 の読みを退けるのは我々の読みで、審査者（Chestek 氏 2025-10-23）は似た語を「許容できない」とした。
 
+### Only some files in a repository are under ACD. Is a patch to the other files dedicated too? (English, added 2026-12-30)
+
+*Reference material (issue #22405); the owner answers in their own words.*
+
+**No. It follows the file and not the repository. A change to a file that is not under ACD is not a Contribution, and the Dedication takes nothing in it.**
+
+Two definitions decide this. The Work is the material *"to which the Dedicator has applied this Dedication"* (Section 1.3), so in such a repository it is the ACD files only. A Contribution is what a person intentionally submits *"for inclusion in the Work"* (Section 1.9), so a change meant for another file is outside it.
+
+| What You send | What happens to it under ACD-1.4 |
+|---|---|
+| A change to a file under MIT | **Nothing.** Its terms are whatever You state, or what the project or the site that hosts it lays down |
+| A change to a file under ACD | **It is dedicated, unless You say otherwise when You send it** (Section 2.6). That includes the patent licence of Section 8 |
+| One pull request that changes both | **Each part follows its own file.** You need not split it or say anything. If You put the same function into both files, the copy sent for the ACD file is dedicated, and anyone may use it from there |
+| A new file with no notice in it | **It depends on what the project's own notice covers** (Section 16.2). If the notice names a directory, a file elsewhere is outside. If the notice covers the whole project except files marked otherwise, the new file is a Contribution. If there are two licence files at the top and nothing says which covers what, the words do not settle it |
+
+**Under OSD 9**, the Dedication therefore puts no term on the other files in the repository, even when one person changes both in one submission. This line does not depend on whether the change is a derivative work, which was the doubt in the Zeppelin case.
+
+**The line is not our invention.** Apache-2.0 uses the same words: a Contribution is work *"intentionally submitted to Licensor for inclusion in the Work"* ([Section 1](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19-L19)).
+
+**What stays against us.**
+
+1. **A mistake costs the sender more here.** Under ACD-1.4 the sender gives up copyright and grants a patent licence that a lawsuit does not end (Section 8.2). The only sign may be one line at the top of the file. ACD-1.4 does not ask the project to show the sender a notice; ACD-1.6 does (its Section 1.11).
+2. **Code can move later.** If a maintainer copies Your MIT patch into an ACD file, You have dedicated nothing, and Your MIT terms still apply to it (Section 2.7). But a reader of that file may not find out. The promise in Section 2.6 to mark what is not covered is about material whose sender *"states otherwise"* and material that Section 1.9 *"excludes"*. As we read it, a patch that was never meant for the Work is neither.
+3. The other direction is open: ACD code may go into the MIT file (Section 4.5), and the permission given for it stays.
+
+**What a project can do:** put an identifier in every file, and write in the contributing guide which licence a new file gets. No lawyer has checked this answer, and no court has read these words.
+
+**なぜこう答えるか**: ACD に向けて問われた記録は無い。理事会が 2024-01 に Zeppelin Public License を承認しなかった理由の型である: 寄与をその下に置く文が在るのに [*"?contribution? is not defined, which means it might not be a derivative"*](rounds/2024-02-license-review-zeppelin-chestek-contribution-not-defined-observed.txt#L50-L50) work であり、OSD 9 に反しうる。隣のファイルまで及ぶかは、その理由がいちばん具体的に当たる場面になる。 本文の 2 つの定義を続けて読むだけで出る答えで、OSD 9 の行（`ACD-1.0.submission-osd.md` の 3）が「横に置いただけのソフトウェアは Contribution ではない」と書いた所を、1 つのリポジトリの中まで進めた。
+**逆側**: (1) 混ざったリポジトリで何が ACD かを決めるのは Dedicator の通知で、通知が曖昧なら答えも曖昧になる。4 行目に書いた。(2) 1.7 草案 1.11 の Contribution は *"or in material offered with a notice of this Dedication"* を足していて、Work の外の素材への差し入れも入りうる。提出する前に見せる通知を求めるので黙って広がりはしないが、出す版を替える日は 1 行目を当て直す。(3) リポジトリを置く場の規約が寄与に何を定めるかは、ここでは読んでいない。
+
 ## §3. DEDICATION OF COVERED RIGHTS
 
 放棄（public domain 化）。§4（許諾）・§5（不行使の約束）と並ぶ三つの footing の 1 本目で、順に控える受け皿ではなく並置である（前文の *"three footings that stand side by side rather than in a queue"*・§4.4。§2.4 は §6 も加えた §3〜§6 を互いに独立とし、それぞれが自分の足場に立つと言う）。だから受領者は §3 が効いたかを判定しなくてよい（§4.4）。公有化が効くかは法域ごとに確かでない（ドイツのように、完全な放棄は認められないと広く理解されている法域もある）。そのため、単独では足りないことを前提に書かれている。3 条とも 1.0 から 1.4 草案まで語は変わっていない、と書いたが、§3.2 は T117 で *"The surrender in Section 3.1, and any waiver under Section 3.3, are made"* へ変わった（2026-11-27 訂正・確定した 1.4 の本文に当てた）。1.4 で動いたのは §3.2（T117）と、§3 を説明する前文の語で、*"Section 3 surrenders the Covered Rights"* とした（errata **E55**）。三つの footing に立つのは Covered Rights だけで、特許と人格権は 2 本だからである。
