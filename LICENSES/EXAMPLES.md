@@ -238,6 +238,8 @@ ACD-1.4: [§1.7](ACD-1.4.txt#L109) · [§6.1](ACD-1.4.txt#L333) · [§15.5](ACD-
 
 A vendor publishes benchmark results that identify the upstream library and its author. Section 11.2 addresses truthful statements about origin even though §11.1 grants no trademark right. Check the factual attribution and any separate use of logos in marketing. A truthful source credit does not establish that the author endorses the vendor or its performance figures.
 
+Move the upstream name from the benchmark caption into the fork’s product name. [PHP License 3.01 §4](https://opensource.org/license/php-3-01) supplies a specific naming restriction and illustrates a permitted compatibility formulation. ACD §§11.1–11.3 prescribe no such word order for software. A true comparison does not clear the proposed brand. The name controls in §16.4 concern a changed licence document.
+
 ACD-1.4: [§11.1](ACD-1.4.txt#L499) · [§11.2](ACD-1.4.txt#L507) · [§11.3](ACD-1.4.txt#L511).
 
 ### A patch written by an AI agent with no human author
