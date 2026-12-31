@@ -730,6 +730,8 @@ for example the Dedicator's by Rome I Article 4(2) on the contract side? A revie
 
 For an example involving a Dedicator and a recipient in different countries, identify the forum assumed, the legal issue being characterised and the connecting fact used to select the applicable law. If the copyright and contractual issues point to different laws, please state the conclusion for each.
 
+**Once the applicable law is identified.** Suppose two readings of a grant remain possible. Under the law you would apply, can [§15.6](ACD-1.4.txt#L628-L630) displace each of the following separately — a rule resolving doubt against the drafter, and a rule construing grants narrowly against grantees? If only one can be displaced, would the affirmative instruction to prefer wider permission in [§15.1](ACD-1.4.txt#L604-L607) still affect the result? Please identify the mandatory rule, if any, and the particular words whose effect changes.
+
 **An answer would change** whether the dossier should tell adopters that the contract side may follow
 the Dedicator's law. It would also change whether the five clauses should say *"the law of each jurisdiction"*, as §3.1 and §12.1 do. Whether §15.3 keeps its second sentence is settled in ACD-1.4 by T92.
 
