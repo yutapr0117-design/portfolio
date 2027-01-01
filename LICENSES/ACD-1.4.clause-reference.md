@@ -104,7 +104,7 @@ Piana was not writing about ACD. Put to ACD-1.4, **the remark lands on two of th
 
 | Name | Does the definition go beyond the name, or stop short of it? | Whom the difference helps, and whom it costs |
 |---|---|---|
-| *Dedication* (§1.1) | **Beyond.** It is the whole document: a surrender, a licence, patent grants and promises. The name says only the first | It costs the text itself: a reader may take it for a public-domain statement and nothing more. §4.4 says the licence does not wait for the surrender to work |
+| *Dedication* (§1.1) | **Beyond.** It comprises Sections 1–16, including the surrender, licences and promises. The opening account of machine authorship is informative. The name says only the first | It costs the text itself: a reader may take it for a public-domain statement and nothing more. §4.4 says the licence does not wait for the surrender to work |
 | *Moral Rights* (§1.2) | A little beyond: also other rights of a personal character that the law gives an author | It helps You: the waiver and the promise in §12 reach further |
 | *Work* (§1.3) | A little beyond: any material the notice is applied to, data included, whether or not it is a "work" in law | It helps You |
 | *Dedicator* (§1.4) | As named: whoever applies the Dedication. By §2.6 that includes a person who sends a Contribution | It costs a contributor who does not expect the word to mean them. §2.6 says so in terms |
