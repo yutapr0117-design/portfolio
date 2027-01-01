@@ -208,7 +208,7 @@ Los Alamos / ESA-PL / Milenium / BOS / PSF-2.0 / CompanioNation / NIST / UPD）�
 **2026-09-22 にここを「委員長は Pamela Chestek 氏であり、McCoy 氏ではない」と訂正したが、その訂正のほうが誤りだった** —— 議事録 2026-02-20 が Berkus 氏の委員長職を過去形で労い同じ回で McCoy 氏が委員会の状況を報告し、2026-03-20 に *"McCoy reports for the Licensing Committee"*。2026-10-17 に再訂正・#186 の訂正注記）の
 *"We work on a **two-month review cycle**"*（2026-08-28）と、process ページの
 *"Decision date: due no later than the first Board meeting after \<提出 + 60 日\>"*。〔2026-12-23 訂正（採掘）: この句は process ページの語ではなく、委員会の理由書の書式の語である（例: Mulan の理由書 2023-09-13・`rounds/2023-02-license-review-mulanowl-open-works-observed-3of11.txt` の 117 行）。旧い process 頁（2023-03 の写し）は [*"No later than the next available Board meeting after the Decision Date"*](rounds/2026-12-23-osi-website-archive-2023-03-approval-page-snapshot.txt#L62-L62) と書き、いまの頁に Board meeting の語は無い —— `review-readings-13.md` §1.590〕
-**どちらも規則であって実績ではない。**
+**委員会が述べた審査の周期も、理由書の期日の書式も、理事会が実際に決めるまでの日数とは区別する。**
 
 **方法**（2026-09-11）: `license-review` 2024-01〜2026-09 の 804 通を**件名で正規化してスレッドに束ね**、
 **各スレッドの最初の日付**と、**そのスレッド内で理事会の決定を告知した本文の日付**の差を取った。
@@ -230,15 +230,15 @@ Los Alamos / ESA-PL / Milenium / BOS / PSF-2.0 / CompanioNation / NIST / UPD）�
 
 **中央値 101 日・範囲 59〜139 日 —— およそ 2 か月から 4 か月半、中央値でほぼ 3 か月。**
 
-**規則と実績の関係**: 60 日は**下限を作る規則**であって所要時間ではない。
-**実測の最短が 59 日**であることは、**規則どおり「60 日後の最初の理事会」で決まった場合が
-実際に存在する**ことを示す。**中央値がその 1.7 倍であることは、多くの場合そこまでに決まらない
-ことを示す。** どちらも同じ記録から読める。
+**Decision Date と理事会の採決日。** [OSI の公表手順](https://opensource.org/licenses/review-process)では、通常の Decision Date は初回提出の 60 日後。改訂時は初回の 60 日後と改訂版提出の 30 日後のうち遅い方で、延長もありうる。
+委員会が合意に達すると委員長が勧告し、理事会が採決する。公表手順は「初回提出から最低 60 日待って採決する」とは定めていない。
+表の最短例 BSD-3-Clause-Open-MPI は [2025-05-20 に提出](https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-May/005785.html)され、[07-18 の理事会で承認](https://opensource.org/meeting-minutes/2025-07-18)された。
+日付の差は 59 日。両端を含めれば 60 日目だが、提出の 60 日後は 07-19 であり、この例を「60 日後の最初の理事会」で決まった証拠には使えない。
 
-**この測定が establish しないもの**: **決定が告知されなかった提出は入っていない**
-（§1.69 のとおり 21 の提出型スレッドのうち告知は 8 件）。**撤回・停止・沈黙で終わったものは
-「時間がかかった」ではなく「決まらなかった」であり、この中央値には現れない。**
-**したがってこれは「決まった場合の所要時間」であって「出せば 3 か月で決まる」ではない。**
+**ACD の日程に使える範囲。** 表の 10 件のうち 9 件は 60 日を超えた。中央値 101 日（60 日の約 1.7 倍）はこの 10 件の中央の 93 日と 109 日の平均である。
+§1.68 の初回集計で告知を拾えたのは提出型スレッド 21 件中 8 件だが、残りに決定がなかったとは言えない。§1.69 で後に承認を確認した Blue Oak もこの表には入っていない。
+撤回・停止で決定に至らない場合の待ち時間も測っていない。
+提出前の確認（`ACD-1.0.submission.md` §D 第 6 項）では、この中央値から ACD への回答予定日や次の理事会までに決まる確率を推定しない。
 
 ## 1.74 **モデルの出力に条件を課すことは OSD 9 違反である**と Chestek 氏（委員・元委員長）が述べている —— ACD は条件ではなく放棄で扱っている
 
