@@ -378,7 +378,7 @@ this one should be listed.
    all, has a median of 101 days** (§1.72) — and *"not approved"* without a decision is a
    status the board has said it may leave a licence in (`board-decisions.md` §2).
 7. **Fold in the license-discuss summary** (section 3 of `LICENSES/ACD-1.0.discussion-log.md`).
-   Three points, not the whole log. If the log is empty, say the thread drew no response —
+   Three points, not the whole log. An empty local log alone establishes no public silence. Check the archived thread, follow-ups under changed subjects and the date through which the archive is available. If those checks find no reply, report that bounded finding —
    that is also a fact about the licence, and stating it is better than implying a debate
    that did not happen.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
