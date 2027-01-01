@@ -735,7 +735,9 @@ the Dedicator's law. It would also change whether the five clauses should say *"
 
 ## 8. Does the Dedication survive the Dedicator's insolvency? (§2.9)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6707.)* Identify the rights whose transferees [§2.8](ACD-1.4.txt#L190-L194) binds and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override. **The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
+*(Reading aid, added 2026-12-03 from another AI's PR 6707.)* Identify the rights whose transferees [§2.8](ACD-1.4.txt#L190-L194) binds and the effect that [§2.9](ACD-1.4.txt#L196-L201) assigns to the proceeding under the instrument’s own terms before assessing any statutory override. Two Dedicators own separate modules and only one enters insolvency. Assume a statutory power defeats a grant from that estate. Could it also disturb the solvent party’s separate act under §1.4? Distinguish continued permission for the second module from the practical ability to distribute a build that needs both grants.
+
+**The clause.** Nothing in the Dedication is, *"under its terms"*, conditioned on, suspended by, or revived by an
 insolvency or similar proceeding in respect of the Dedicator, and an insolvency officer is a transferee bound under §2.8. What the officer
 is bound to differs by version: in ACD-1.3, §2.8 binds Sections 3, 4, 6 and 8, so the covenants in
 §5 reach transferees only through §5.3's narrower list, and §7.2 and §2.5 are left out (errata E46,
