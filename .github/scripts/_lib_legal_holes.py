@@ -459,9 +459,12 @@ def exhausted(by_round: dict[int, dict[str, int]]) -> bool:
 #   ドシエの判断 (1 回目の行から分けた行・読みの回の外の行を数えない) で、発見元の書き方からは決まらない —— 判断は表に、照らしは道具に。列は
 #   | N 回目 | 日付 | 草案の sha (区切り線より下の本文の SHA-256 の頭)・語数 | 読み手 | 新しい HIGH の行 | 新しい MEDIUM の行 | 数えない行 (理由) | 写しで確かめた日 |
 #   LH の列は「LH-67, LH-68」「LH-66・69・70」「LH-82〜85」の形。括弧の中 (理由) の LH は数えない。空は — か空欄
-# sha の欄は注を許す (欄の中の「<sha>・N 語」を探す・2026-12-08: ドシエが「（区切り線より下・main 67faf43d）」の注を足し、表を 0 行と読んだ)
-ROUND_ROW = re.compile(r"(?m)^\|\s*(\d+) 回目\s*\|\s*(\d{4}-\d{2}-\d{2})\s*\|[^|]*?([0-9a-f]{8,64})・([\d,]+) 語[^|]*\|([^|]*)\|"
-                       r"([^|]*)\|([^|]*)\|([^|]*)\|[ \t]*([^|\n]*?)[ \t]*\|[ \t]*$")
+# 本文の sha・語数は欄の先頭の 1 組。後ろの注（例: 区切り線より下・main 67faf43d）は残せるが、
+# 注の中の比較用の値や、長すぎる値の末尾を読んだ本文の sha にしない。行をまたいで欄を補わない。
+ROUND_ROW = re.compile(r"(?m)^\|[ \t]*(\d+) 回目[ \t]*\|[ \t]*(\d{4}-\d{2}-\d{2})[ \t]*\|"
+                       r"[ \t]*([0-9a-f]{8,64})・([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+) 語"
+                       r"(?:[ \t]*(?:（[^|\n）]*）|\([^|\n)]*\)))*[ \t]*\|"
+                       r"([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|([^|\n]*)\|[ \t]*([^|\n]*?)[ \t]*\|[ \t]*$")
 ROUND_LIKE = re.compile(r"(?m)^\|\s*\d+ 回目\s*\|.*$")
 
 
@@ -557,6 +560,9 @@ def exhausted_status(text: str, body_sha: str | None = None) -> tuple[bool, str]
     why = []
     if open_:
         why.append(f"開いている行 {open_}")
+    # 読めない最新行を飛ばすと、古い 2 回や古い開示の印だけで「満たす」になる。
+    if any(not ROUND_ROW.fullmatch(m.group(0)) for m in ROUND_LIKE.finditer(text)):
+        why.append("読みの回の表の行が読めない（列の数・sha・語数の形）")
     found = DISCLOSURE_READING.findall(text)
     marks = [m for m, _attrs in found]
     if marks:
@@ -809,6 +815,21 @@ def selftest_errors() -> list[str]:
         (L / "ACD-9.6-LEGAL-HOLES-CLOSED.md").write_text(head + "| LH-5 | L1 | 9.3 | x | y | 全般 | — | — | 閉じた（効果が 1 つに決まる） |\n", encoding="utf-8")
         if not duplicate_rows(L, "9.6"):
             errs.append("2 冊に在る同じ LH の番号を拾わない")
+    # 先の 2 回だけなら通る。3 回目の本文を注から補うことも、3 回目を無視することもできない。
+    cell = "aaaaaaaa・4,700 語"
+    reading = "| {} 回目 | 2026-12-09 | {} | 5 席 | — | — | — | 2026-12-09 |\n"
+    pair = reading.format(1, cell) + reading.format(2, cell)
+    marker = "<!-- DISCLOSURE-READING: {} -->\n"
+    target = "a" * 64
+    for bad_cell in ("bbbbbbbb（比較 " + cell + "）", "f" + target + "・4,700 語", cell + " / bbbbbbbb・4,701 語",
+                     "bbbbbbbb\n" + cell, "aaaaaaaa・, 語"):
+        broken = pair + reading.format(3, bad_cell)
+        if not round_table_problems(broken) or any(exhausted_status(broken + mark, target)[0]
+                                                   for mark in ("", marker.format(3), marker.format(2))):
+            errs.append(f"本文を特定できない読みの回を通した: {bad_cell!r}")
+    valid = pair + reading.format(3, cell + "（比較 bbbbbbbb・4,701 語・main 67faf43d）")
+    if round_table_problems(valid) or not exhausted_status(valid + marker.format(3), target)[0]:
+        errs.append("本文の sha・語数の後ろの注を本文と取り違えた")
     tab = ("| 1 回目 | 2026-12-04 | aaaaaaaa・3,000 語 | 3 席 | LH-4 | — | — | 2026-12-04 |\n"
            "| 2 回目 | 2026-12-05 | bbbbbbbb・4,071 語 | 5 席 | LH-1 | — | LH-3（LH-1 の 1 回目から分けた） | 2026-12-05 |\n")
     led = head + tab + rd
