@@ -33,6 +33,14 @@
 | **D** | *transferable* だけ外す | −1 | 移転の明示（影響は小さい） | 移転だけを禁じられた請求項が許諾に入る |
 | **E** | C に加え、2.4 の末に *"and so needs no sublicence or transfer of either"* | +7 | C と同じ | C と同じ |
 
+**OSD 3 の同条件配布は改変者の新しい部分にも自動で届くか**　[OSD 3](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L288–291](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L288-L291) · [L526–531](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L526-L531) · [L553–555](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L553-L555) を使った追加検討（未採用）。
+
+原作者の関数を改変し、改変者自身が権利を持つ新しい検査処理を足す。元の通知だけを残す場合と、改変者が自分の追加にも同じ版を明示して公開する場合を比べる。どちらでも 2.2 の改変・配布と 2.4 の直接許諾が原作者の分を支える。
+
+前者の通知の放置だけでは追加分への適用を示せない。後者は 10.2、10.3 の道を使う。4.3 が配布条件の選択を認めるため、原作者の権利を再許諾する行為に依存せず同条件を選べる例になる。
+
+案 B でも残る道と、B で明示を失う再許諾を分ける。改変者が持たない第三者の権利まで同じ条件にできるとは書かない。
+
 ## 反例（3 回・別の読み手 1 体ずつ）
 
 1. **C の一番重い割れ。** 2.2 は *sublicense* を挙げ、2.3 は挙げない。6.1 は *"This Dedication gives no patent licence by implication beyond what its words give"* と書く。1.4〜1.7 に在った語を 1.8 で消した記録も残る。合わせて読むと「特許は再許諾できない」になる（MEDIUM〜HIGH）。9.1 の「受け手に多い読み」は語が在って初めて働き、2.3 には働く語が無い。実害は小さい（客は直接に許諾を持つ）が、審査者の問いを 1 つ減らして 1 つ増やす。
