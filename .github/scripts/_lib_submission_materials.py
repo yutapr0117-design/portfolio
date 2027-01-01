@@ -47,19 +47,32 @@ def submission_fact_matches(value: str, pattern: str) -> bool:
 
 
 def attachment_source_matches(value: str, target: str) -> bool:
-    """§A と同様に最初のコード片を照合し、後続の公開 URL で別版を補わない。
+    """§B.0 の添付元と直後の切り出し指定を一緒に読む。
 
-    >>> attachment_source_matches("Part of `LICENSES/ACD-2.10.txt` below the line", "ACD-2.10")
+    >>> attachment_source_matches("Part of `LICENSES/ACD-2.10.txt` below the line of 80 hyphens, ...", "ACD-2.10")
     True
-    >>> attachment_source_matches("`LICENSES/ACD-2.1.txt` and `LICENSES/ACD-2.10.txt`", "ACD-2.10")
+    >>> attachment_source_matches("`LICENSES/ACD-2.1.txt` and `LICENSES/ACD-2.10.txt` below the line of 80 hyphens", "ACD-2.10")
     False
-    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt.invalid`", "ACD-2.10")
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt.invalid` below the line of 80 hyphens", "ACD-2.10")
     False
-    >>> attachment_source_matches("`https://example.org/LICENSES/ACD-2.10.txt`", "ACD-2.10")
+    >>> attachment_source_matches("`https://example.org/LICENSES/ACD-2.10.txt` below the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` above the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` below the line of 8 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` (see `old.md`) below the line of 80 hyphens", "ACD-2.10")
+    True
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` above the line of 80 hyphens, then below the line of 80 hyphens", "ACD-2.10")
     False
     """
     first = re.search(r"`([^`]+)`", value)
-    return first is not None and first[1] == f"LICENSES/{target}.txt"
+    if not first or first[1] != f"LICENSES/{target}.txt":
+        return False
+    tail = " ".join(value[first.end():].split()).lower()
+    # 最初の区切り線の説明を読む。後出の正しい説明で誤りを隠さない。
+    cut = re.search(r"\b\w+ the line of \d+ hyphens?\b", tail)
+    return cut is not None and cut[0] == "below the line of 80 hyphens"
 
 
 def submission_fact_failures() -> list[str]:
@@ -159,7 +172,7 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
             _bad463.append("§B.0 の添付元を照合する SUBMISSION-TARGET が一意でない")
         elif any(not attachment_source_matches(row[1], _targets[0]) for row in _rows463
                  if len(row) >= 2 and re.search(_label, row[0], re.I)):
-            _bad463.append(f"§B.0 の添付元（回答の最初のコード片）が LICENSES/{_targets[0]}.txt でない")
+            _bad463.append(f"§B.0 の添付元は最初のコード片に `LICENSES/{_targets[0]}.txt` を置き、続けて below the line of 80 hyphens と指定する")
         _dup463 = duplicate_requirement_rows(_rows463, [(_n, _left) for _n, _left, _fact in _req463], flags=re.I)
         if _dup463:
             _bad463.append(f"§B.0 の材料の表で同じ必須項目に複数の行がある (答えを一つに整理する): {_dup463}")
