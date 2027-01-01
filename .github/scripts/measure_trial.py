@@ -60,12 +60,27 @@ def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
                 continue
             body = body[:m.start()] + pat.sub(lambda _m: e["new"], seg) + body[m.end():]
         else:
-            n = len(pat.findall(body))
+            limit = _terms_end(body)
+            n = len(pat.findall(body[:limit]))
             if n != want:
                 problems.append(f"#{i}: 本文で {n} 回当たる (期待 {want}): {e['old'][:50]}")
                 continue
-            body = pat.sub(lambda _m: e["new"], body)
+            body = pat.sub(lambda _m: e["new"], body[:limit]) + body[limit:]
     return (head + sep + body if sep else body), problems
+
+
+def _terms_end(body: str) -> int:
+    """本文の外にある例や注記は置換の回数に含めない。
+
+    >>> from moved_clauses import RULE
+    >>> t = chr(10).join(["note", RULE, "copy", "END OF TERMS", "copy"])
+    >>> apply_edits(t, [dict(old="copy", new="sell")]) == (t.replace("copy", "sell", 1), [])
+    True
+    >>> _terms_end("short example")
+    13
+    """
+    end = re.search(r"(?m)^END OF TERMS[ \t]*\r?$", body)
+    return end.start() if end else len(body)
 
 
 def _run(args: list[str]) -> str:
