@@ -56,6 +56,6 @@ This document does not determine whether a licence is valid, whether a corporati
 - Compared against the current `docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt` §2.4 and the matching entry in `KNOWN-LIMITS-DELTA.md` on base `cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e`.
 - Confirmed that the candidate is disclosure-only and does not edit the ACD-1.8 draft, frozen files, submission target, applied version, or gate materials.
 - The OSI License Review Process is cited as a procedural clarity source: https://opensource.org/licenses/review-process
-- Not verified: jurisdiction-specific corporate law, legal enforceability, independent legal review,consensus vote, full repository CI, and OSI's decision.
+- Not verified: jurisdiction-specific corporate law, legal enforceability, independent legal review, consensus vote, full repository CI, and OSI's decision.
 
 If the candidate is adopted, the trial's change log and known-limits table must be updated in the same decision. Adoption is not implied by this file.
