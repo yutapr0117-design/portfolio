@@ -112,6 +112,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
   The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
   A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
+  If the extracted parser still reads a catalogue installed by the original package, distinguish a missing runtime input from a product tie in the licence. Supply an independently written compatible catalogue. A purported rule that only purchasers of the original package may then run the parser would restrict the same code despite removal of the technical dependency. No such qualification appears in §§2.1, 4.1 or 4.3. Rights in the original catalogue remain a separate inquiry.
   Section 16.3 addresses who may adopt ACD. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
 
   **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
