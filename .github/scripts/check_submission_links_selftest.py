@@ -116,6 +116,36 @@ def main() -> int:
         rc, data, _, _ = run(root, ['--check'], lambda u, t: (404, [], False) if u == A else (200, [], True))
         check('one failure retains the other result', rc == 1 and len(data['results']) == 2
               and data['results'][1]['result'] == 'http-200')
+        # 先頭の応答と、そのために未取得になった所在を区別する。別 host は続行。
+        other = A + '/blob/main/LICENSES/REVIEWERS.md'
+        sources(A + '\n' + other, B + '\n' + A + '#same')
+        for status in (429, 403):
+            rc, data, calls, _ = run(root, ['--check'],
+                                     lambda u, t: (status, [], False) if u == A else (200, [], True))
+            first, held, independent, cached = data['results']
+            check('pause github.com ' + str(status), rc == 1 and calls == [A, B]
+                  and first['result'] == 'http-status' and first['status'] == status
+                  and held['result'] == 'not-requested' and held['reason'] == 'host-paused'
+                  and held['hops'] == [] and held['paused_after'] == status
+                  and independent['result'] == 'http-200' and cached['status'] == status
+                  and not data['all_urls_http_200'])
+        rc, data, calls, _ = run(root, ['--check'], lambda u, t: (404, [], False) if u == A else (200, [], True))
+        check('404 leaves sibling available in a new run', calls == [A, other, B]
+              and data['results'][1]['result'] == 'http-200')
+
+        # A → B が 429。別の入口から B へ向かう場合も、B に直接向かう場合も止める。
+        sources(A + '\n' + other, B)
+        def limited_target(url, timeout):
+            return (429, [], False) if url == B else (302, [B], False)
+        rc, data, calls, _ = run(root, ['--check'], limited_target)
+        first, via, direct = data['results']
+        check('pause actual redirect target', rc == 1 and calls == [A, B, other]
+              and first['status'] == 429 and via['reason'] == direct['reason'] == 'host-paused'
+              and via['hops'] == [dict(url=other, status=302)] and direct['hops'] == []
+              and via['paused_host'] == direct['paused_host'] == 'opensource.org')
+        sources(B, B + '/other')
+        rc, data, calls, _ = run(root, ['--check'], lambda u, t: (403, [], False))
+        check('ordinary 403 is local to the URL', calls == [B, B + '/other'])
         for value in [v for v in invalid if v != A + '\n']:
             sources(value, value)
             rc, data, calls, _ = run(root, ['--check'])
