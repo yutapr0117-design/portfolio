@@ -1,0 +1,48 @@
+ACD 1.8 working text | ACD-REASON18-28 | Section 5.1
+再販業者に顧客から別製品の購入保証を取らせる迂回条件を明記する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L304-L308
+OSD 1・9 | https://opensource.org/osd
+
+Problem
+再販業者自身には購入義務を課さず、配布前に別のソフトの購入を顧客に約束させる。誰に対する義務かをずらしただけで§5.1を逃れ得るか。
+
+Reading for review
+The distributor is asked to procure a commitment as the price of permission to
+distribute. Treat that procurement requirement as a restriction on distribution.
+An independent offer of an optional companion product remains possible.
+
+Cost and counterexample
+The Dedicator has less room to bundle mandatory customer commitments with
+copies. Section 5.4(c) still requires analysis where a genuine copy or service
+price is involved.
+
+採否の判断
+顧客の別製品購入を保証できないと再販を認めない例に適用する。再販の許しと切り離された任意のセット販売は妨げない。
+
+Trial word count  5249 -> 5255 (+6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/28-customer-pledge.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -303,7 +303,8 @@
+
+-  5.1  The Dedicator covenants not to impose, by contract, terms of service,
+-       acceptable-use policy, access condition, registration requirement or any
+-       other collateral means, in respect of the Work, anything derived from it,
+-       or any Result by reason of its being a Result, a condition, obligation,
+-       or restriction that this Dedication does not itself impose.
++  5.1  The Dedicator covenants neither to impose nor to require a distributor
++       to obtain from customers any condition, obligation or restriction beyond
++       this Dedication in respect of the Work, anything derived from it or a
++       Result by reason of its being a Result. This applies to contracts,
++       service terms, use policies, access or registration requirements and all
++       other collateral means.
+
