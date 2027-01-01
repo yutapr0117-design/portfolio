@@ -90,7 +90,7 @@ the submission target. A single approved licence matching **all three** would di
 We found no approved licence that names this right. CC0 1.0, which is **not** OSI-approved, lists *"database rights (such as those arising under Directive 96/9/EC"* among the rights it waives.
 An unrestricted permission may already reach this right. ACD-1.4 uses the Directive's own verbs. The right exists in the EU and the UK; the United States has no EU-style general sui generis database right, so there §7 has no such right to reach, and copyright in a compilation falls to §§3–6. Original selection, coordination or arrangement may be protected separately from copyright in individual contents; facts are not protected as such. Other independently applicable rights or claims are not thereby excluded ([U.S. Copyright Office, Automated Databases](https://www.copyright.gov/register/tx-databases.html)). Japan also protects "limited-provision data" under its Unfair Competition Prevention Act (Art. 2(7)); whether §1.5 / §7.1 reach it is not settled here.
 
-**The defined terms.** *Work*, *You* and *Contribution* are Apache-2.0's words; *Moral Rights* is
+**Definitions.** ACD explicitly includes automated systems in *You*, unlike Apache-2.0; *Moral Rights* is
 one of CC0's listed rights; *the Steward* follows EPL's *Agreement Steward*; *Reservation* is tied to Article 4(3) of
 Directive (EU) 2019/790. *Dedicator* plays the part of CC0's *Affirmer*: it surrenders rights (§3) and also licenses
 them (§4, granted independently and not as a fallback) and its patents (§8). *Licensor* would
