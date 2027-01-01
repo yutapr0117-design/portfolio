@@ -419,6 +419,42 @@ def appendix_problem(changelist: str, header: str) -> str | None:
     return None
 
 
+def historical_rewrite_paths(tree: Path, paths: list[str], nxt_draft: str, today: str) -> list[str]:
+    r"""Find dated historical notes that were rewritten to name the next draft.
+
+    The freeze rehearsal must inspect every changed UTF-8 text file, not just Markdown:
+    round logs and other disclosure ledgers may be .txt files. A dated note is
+    historical evidence and must not be rewritten when the next draft is created.
+
+    >>> import tempfile
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     root = Path(directory)
+    ...     (root / "round.txt").write_text("**2026-12-01 追記**: ACD-9.10-DRAFT.txt\\n", encoding="utf-8")
+    ...     historical_rewrite_paths(root, ["round.txt"], "ACD-9.10-DRAFT.txt", "2026-12-15")
+    ['round.txt:1 (2026-12-01)']
+    >>> with tempfile.TemporaryDirectory() as directory:
+    ...     root = Path(directory)
+    ...     (root / "round.txt").write_text("**2026-12-20 追記**: ACD-9.10-DRAFT.txt\\n", encoding="utf-8")
+    ...     historical_rewrite_paths(root, ["round.txt"], "ACD-9.10-DRAFT.txt", "2026-12-15")
+    []
+    """
+    rewritten = []
+    for rel in paths:
+        path = tree / rel
+        if not path.exists():
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").split("\\n")
+        except UnicodeDecodeError:
+            continue
+        for n, line in enumerate(lines, 1):
+            for hit in re.finditer(re.escape(nxt_draft), line):
+                marks = re.findall(r"(\\d{4}-\\d{2}-\\d{2})[^|]{0,12}?(?:追記|訂正)", line[:hit.start()])
+                if marks and marks[-1] < today:
+                    rewritten.append(f"{rel}:{n} ({marks[-1]})")
+    return rewritten
+
+
 def rehearse(tree: Path) -> list[str]:
     # 調べるのはコピー先の HEAD。呼出元の未commit変更を期待値へ混ぜない。
     drafts = [p for p in sorted((tree / "LICENSES").glob("ACD-*-DRAFT.txt"))
@@ -493,15 +529,12 @@ def rehearse(tree: Path) -> list[str]:
     #   次版の草案を名指すのは書き換えられた歴史である。468k は行の最後の名前しか見ないので、consistency では見えない
     today = freeze_day
     nxt_draft = f"ACD-{major}.{int(minor) + 1}-DRAFT.txt"
-    rewritten = []
-    for path in git("diff", "-z", "--name-only", "HEAD", cwd=tree).split("\0"):
-        if not path.endswith(".md") or not (tree / path).exists():
-            continue
-        for n, line in enumerate((tree / path).read_text(encoding="utf-8").split("\n"), 1):
-            for hit in re.finditer(re.escape(nxt_draft), line):
-                marks = re.findall(r"(\d{4}-\d{2}-\d{2})[^|]{0,12}?(?:追記|訂正)", line[:hit.start()])
-                if marks and marks[-1] < today:
-                    rewritten.append(f"{path}:{n} ({marks[-1]})")
+    rewritten = historical_rewrite_paths(
+        tree,
+        list(filter(None, git("diff", "-z", "--name-only", "HEAD", cwd=tree).split("\\0"))),
+        nxt_draft,
+        today,
+    )
     if rewritten:
         return [f"確定の道具が日付つきの追記の中の作業場の名前を {nxt_draft} へ書き換えた: {rewritten[:5]}"]
     git("add", "--", *filter(None, git("ls-files", "-z", "--others", "--exclude-standard", cwd=tree).split("\0")), cwd=tree)
