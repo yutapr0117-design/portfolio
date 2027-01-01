@@ -1,0 +1,52 @@
+ACD 1.8 working text | ACD-REASON18-19 | Section 2.5(d)
+行政機関への利用停止申立ても不行使の約束に含むか明示する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L225-L231
+OSD 5・6 | https://opensource.org/osd
+
+Problem
+民事訴訟の代わりに、作品を商業目的で解析したという事実だけを理由に行政機関に停止を求める。claim に含むかによって、同じ利用でも手続の選び方で保護が変わる。
+
+Reading for review
+Follow the ground of the request. A petition seeking to stop an otherwise
+permitted commercial analysis on that basis alone is different from evidence of
+an independent wrong. Preserve the control test, Sections 5.4 and 5.5 and
+applicable limits on enforceability.
+
+Cost and counterexample
+Explicit coverage of petitions risks chilling legitimate reports. A mandatory
+factual report or an agency acting on its own authority must not become a
+controlled claim merely because the Dedicator supplied facts.
+
+採否の判断
+比較対象を、商用解析それ自体を止める請求と、独立の不正について報告義務を履行する場合に固定する。後者まで禁止する読みが残れば採用を見送る。
+
+Trial word count  5249 -> 5241 (-8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/19-petition.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -224,9 +224,9 @@
+
+-       (d)  any other claim, known or unknown, treating a use of the Work or of
+-            any Result, which this Dedication permits or purports to permit, as
+-            wrongful, or as without legal basis, by reason of its being such a
+-            use or of what the Work contains, including claims under a right of
+-            privacy, publicity, or personality. Paragraph (d) reaches only a
+-            claim that the Dedicator holds or controls, or that another person
+-            holds through the Dedicator.
++       (d)  any other claim, known or unknown, that a use of the Work or a
++            Result permitted or purportedly permitted here is wrongful or lacks
++            legal basis because of that use or the Work's content. This includes
++            privacy, publicity and personality claims and applications for
++            administrative relief on any such ground. Paragraph (d) reaches only
++            claims the Dedicator holds or controls or another person holds
++            through the Dedicator.
+
