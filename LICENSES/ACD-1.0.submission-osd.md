@@ -112,7 +112,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
   The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
   A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
-  Section 16.3 addresses who may adopt ACD. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
+  Suppose the original bundle is discontinued. Section 13.3 allows supply to stop. Section 10.4 provides no corresponding end to permission for the extracted parser. A later recipient of that parser from a mirror can still rely on §4.6. Section 16.3 addresses adoption. The patent grant needs separate analysis because [§1.5](ACD-1.4.txt#L91-L100) excludes patents from Covered Rights.
 
   **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
   Assume [§8.1](ACD-1.4.txt#L388-L395) covers that use and no other grant applies. A redistributor supplies one user with the original bundle and another with A and B separately. Both run the same pair in the same way.
