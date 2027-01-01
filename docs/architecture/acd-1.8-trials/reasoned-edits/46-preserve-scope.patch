@@ -1,0 +1,52 @@
+ACD 1.8 working text | ACD-REASON18-46 | Section 9.2
+補正不能な権限の限定を切り離しても、対象外の素材を新たに取り込まない
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L495-L500
+新規基準 3・5 | https://opensource.org/licenses/review-process
+
+Problem
+通知による除外の一部がある法域で無効と仮定する。残部をそのまま効かせると、本人が献呈の対象にしなかった素材まで含める結果にならないか。
+
+Reading for review
+Separate the validity of wording from the original subject of the act. The
+remaining grant can apply to the original module even where a defective
+provision cannot be repaired. An unrelated module for which the person lacked
+authority stays separate.
+
+Cost and counterexample
+A recipient may lose a broad fallback argument. Check whether the disputed
+phrase actually identified excluded material, as opposed to an extra restriction
+on material already dedicated. The second case must not shrink the Work.
+
+採否の判断
+別素材を名指す当初の範囲指定と、既に対象であるコードに対する商用禁止の追記を区別する。後者を有効な範囲指定へ変換しない。
+
+Trial word count  5249 -> 5266 (+17)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/46-preserve-scope.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -494,8 +494,10 @@
+
+-  9.2  A Section, or any part of one that can stand alone, held invalid or
+-       unenforceable in a jurisdiction is, where lawful, reformed there as
+-       little as necessary for validity and enforceability while preserving its
+-       purpose. Reformation narrows Your permissions only as that jurisdiction
+-       requires. If it cannot be reformed, it is treated as severed there only.
+-       The rest remains fully effective everywhere.
++  9.2  A Section, or any part of one that can stand alone, held invalid or
++       unenforceable in a jurisdiction is, where lawful, reformed there as
++       little as necessary for validity and enforceability while preserving its
++       purpose. Reformation narrows Your permissions only as that jurisdiction
++       requires. If it cannot be reformed, it is treated as severed there only.
++       The rest remains fully effective everywhere. Neither reformation nor
++       severance supplies authority to act for another or applies this
++       Dedication to additional material.
+
