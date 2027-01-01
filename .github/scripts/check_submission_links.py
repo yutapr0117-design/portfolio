@@ -165,7 +165,18 @@ def check_url(value: str, timeout: float, request=request_once) -> dict:
         if status in (301, 302, 303, 307, 308):
             if len(locations) != 1 or not locations[0]:
                 return dict(result='ambiguous-redirect', hops=hops)
-            current = urljoin(url, locations[0])
+            location = locations[0]
+            # urljoin strips control characters and may silently supply the
+            # original host for a malformed absolute or network-path reference.
+            if '\\' in location or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in location):
+                return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
+            try:
+                target = urlsplit(location)
+                if (target.scheme or location.startswith('//')) and not target.netloc:
+                    return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
+                current = urljoin(url, location)
+            except ValueError:
+                return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
             continue
         return dict(result='http-status', status=status, hops=hops)
     return dict(result='redirect-limit', hops=hops)
