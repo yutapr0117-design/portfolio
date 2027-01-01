@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.1-SELF-AUDIT.md
 audience: a future drafter (the current draft is the one the 「次版の草案」 row of `LICENSES/README.md` names), OSI license-review participants, licence reviewers
-last-updated: 2026-12-29
+last-updated: 2027-01-01
 canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (the current draft; ACD-1.2.txt frozen 2026-10-17, ACD-1.3.txt frozen 2026-10-25, ACD-1.4.txt frozen 2026-11-23 and applied to this repository) / LICENSES/ACD-1.1.txt (frozen 2026-09-17) / LICENSES/ACD-1.5-CHANGELIST.md (all other changes for the current draft; ACD-1.1〜1.4-CHANGELIST.md are the closed records for those versions) / LICENSES/ACD-1.0.errata.md (defects in 1.0)
 ---
 
@@ -424,11 +424,13 @@ T48（2026-11-09）は、*"Paragraphs (a) and (b) do not reach a service through
 
 ## 3zg. 1.4 が持ち込んだ欠陥 —— ACD の通知つきの素材を取り込んだ別ライセンスのリポジトリへの patch が、書いた人の知らないうちに Contribution になる（2026-11-24）
 
-**なに**: 1.0〜1.3 の §1.9 は宛先を *"the Dedicator or … a repository or forum the Dedicator maintains"* に限っていた。1.4 は errata E65（保守者が替わると寄与でなくなる）を閉じるため、宛先を *"a repository or forum, in either case offering the Work with a notice of this Dedication"* に替えた。MIT のリポジトリが ACD の通知つきファイルを取り込み（§4.5 が許す）、通知を残して公開すると、そのリポジトリは「Work を通知つきで提供する」宛先に当たる。そこへ、そのファイルを直す patch を MIT のつもりで出した人は、提出のときに別段のことを述べなければ、§2.6 で Dedicator になり、特許の許諾を含めて取り消せない。リポジトリの全体のライセンスや寄与の規約は「本人が述べた」ことに当たらない。
+**なに**: 1.0〜1.3 の §1.9 は宛先を *"the Dedicator or … a repository or forum the Dedicator maintains"* に限っていた。1.4 は errata E65（保守者が替わると寄与でなくなる）を閉じるため、宛先の記述に [*"a repository or forum, in either case offering the Work with a notice of this Dedication"*](ACD-1.4.txt#L123-L124) を採った。MIT のリポジトリが ACD の通知つきファイルを取り込み（§4.5 が許す）、通知を残して公開すると、そのリポジトリは「Work を通知つきで提供する」宛先に当たる。そこへ、そのファイルを直す patch を MIT のつもりで出した人は、提出のときに別段のことを述べなければ、§1.9 の要件を満たせば §2.6 でその寄与について Dedicator になる。取り消せない特許許諾の対象は [§8.1](ACD-1.4.txt#L388-L395)・[§8.4](ACD-1.4.txt#L411-L425) で別に判定する。リポジトリ全体のライセンスや寄与の規約だけでは「本人が述べた」ことに当たらないとここでは読む。
 
-**及ぶ範囲**: ACD の素材への取り込みを目的とする patch（*"for inclusion in the Work"*）だけで、MIT の側のファイルへの patch は当たらない。ファイルの頭に通知が在るので、気づく手掛かりはある。
+**及ぶ範囲**: ACD の素材への取り込みを目的とする patch（[*"for inclusion in the Work"*](ACD-1.4.txt#L125-L126)）だけで、MIT の側のファイルへの patch は当たらない。ファイルの頭に通知が在るのは上の例の前提にすぎない。
 
-**重さ**: Medium（採用と公平）。errata E65 の採用のとき、*"maintains or has maintained"* を「後で再ライセンスされたリポジトリの寄与者を知らないうちに Dedicator にする」という同じ理由で退けていた —— 採った語も別の経路で同じ結果を生む。`ACD-1.0.against.md` #313（Markham 氏 2014・Ingo 氏 2014 *"the surprise element"*）と同じ型の懸念である。
+**通知の位置と対象（2027-01-01 追試）**　[§16.2](ACD-1.4.txt#L648-L661) により、元の献呈者が同梱の別紙で `src/read.c` を名指ししてもよい。独立した二つの関数のうち後者だけを直す同じ patch で比べる。同じファイル全体を指定したまま頭の表示を同梱の別紙へ移すと、ソースだけを見る人には手掛かりが消える。公開先がその別紙と一緒に提供している限り、[§1.9](ACD-1.4.txt#L121-L128) の通知要件はなお満たし得る。逆に頭の表示が同じファイルの区切られた前者だけを指定したら、区切り外の独立した MIT 部分だけに入れる修正はその Work への寄与にならない。本人が自作の著作物を取り込み用に送り、除外も別段の意思表示もないときでも、[§2.6](ACD-1.4.txt#L168-L170) を当てる前にどの部分への修正かを確かめる。
+
+**重さ**: Medium（採用と公平）。errata E65 の採用のとき、*"maintains or has maintained"* を「後で再ライセンスされたリポジトリの寄与者を知らないうちに Dedicator にする」という同じ理由で退けていた —— 採った語も別の経路で同じ結果を生む。[反論集 #313](ACD-1.0.against-2.md#L108)（Markham 氏 2014・Ingo 氏 2014 *"the surprise element"*）と同じ型の懸念である。
 
 **見つけ方**: 縮約の本文だけを読む独立の読み手（portfolio-6c・第三者の意見ではない）。1.0 の語には無いので errata ではなくここに記録する。
 
