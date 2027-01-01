@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-17",
+  "topic": "新規基準1・再利用性",
+  "question": "許諾者の交代だけで効果が変わるかを同一権利で比較する",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    86,
+    86
+  ],
+  "predecessor_index": 1599,
+  "predecessor_sha256": "d1ea25c25d736c08ee01b5289a10db77253888b438a10018c6b6b03c8c3d5b96",
+  "context_sha256": "3a85f3a71fca6278362cf532c26d31a80ed70436ba781eb68360d00986fd5a13",
+  "before": "| Reusable by others | Yes, without editing the text — Section 16.3 states it is not specific to any project, person, organisation, jurisdiction, or field. OSI's standard also asks that the terms not *\"achieve a different result for a different licensor\"*. The terms are the same for all, but what they give depends on which patents the Dedicator holds and on the law on moral rights; `REVIEWERS.md` gives the answer and its limit *(added 2026-12-25, issue 21504)* |",
+  "after": "| Reusable by others | Section 10.3 requires no permission from the text’s authors. Hold claim control (§1.7), material and route fixed and change an individual publisher to a company. Section 2.3 sets the same test. Now change only the route to application solely under §10.4. Section 2.3 limits the combination in paragraph (a). A reviewer could still view that role difference as material to reuse. |",
+  "reason": "同じ文書を誰でも使えるという説明だけでは、同じ権利を持つ別の許諾者に結果が再現するかが分かりません。",
+  "control": "同じ許諾権限と公開方法で個人を法人に替える例と、権限を固定したまま寄与経路へ替える例を分け、後者の不利な点を隠さないこと。",
+  "clauses": {
+    "10.3": "229b49f8eef62e9a2b12d48fdf0fd57f25779d25bef5538f0b3a5ddfffb1cde0",
+    "1.7": "420c58c1cfce63c03c58c8df52a00b3c95ece0680d62a8167947fbfac8413eff",
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "10.4": "abdb18eadb6d2b3078d8a5058abcfd2d98a9fbcce188a180ac20284d18bbf1de"
+  }
+}
