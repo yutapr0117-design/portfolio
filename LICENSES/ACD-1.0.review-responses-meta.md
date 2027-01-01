@@ -899,8 +899,15 @@ Nick Vidal 氏が、**ACD-1.0 を名指しして 5 問**を steward へ直接送
 > materials do not claim that it is. None of the seven has been submitted to
 > `license-review`, and only the first reached `license-discuss`. What is
 > submitted will be one text, frozen before it is sent. A work already
-> dedicated under an earlier version stays under that version. That the
-> versions have stopped is something only time can show."
+> dedicated under an earlier version retains the permissions given there."
+>
+> **Readiness is a separate question.** If answering an objection to 1.4 requires
+> words found only in a later draft, identify the affected act and give the answer
+> available under 1.4 alone. If that answer remains materially uncertain, defer
+> submission while deciding which single text to defend. Once under review,
+> [the procedure](https://opensource.org/licenses/review-process) calls for withdrawal
+> and resubmission to change wording. A long quiet interval cannot repair the missing
+> words, and the interval from the SSPL discussion supplies no automatic waiting rule.
 
 **答え**: 日付と間隔を自分から先に言い、「起草は終わった」と言わない。SSPL と違う所は 2 つある。(1) 7 つのどれも `license-review` に出しておらず、審査者に版の差し替えを追わせていない。(2) 使っているのは起草者のリポジトリだけで、置き換えで条件が変わった第三者はいない（知る限り）。前の版の許諾はその版のまま残る（Q33）。
 
