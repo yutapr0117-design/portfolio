@@ -39,7 +39,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 1.4 (ACD-1.0 Section 1.3)
 
 - `… entity holds or may hold Covered [-Rights-] {+Rights, Moral Rights, or patent claims+} in it. Where the Work has …`
-- Changes: [1.3#2](#v13-2), [1.1#8](#v11-8)
+- Changes: [1.3#2](#v13-2), [1.1#8](#v11-8) · [1.0 §1.3](ACD-1.0.txt#L48-L52) uses Covered Rights as the entry test. [1.4 §1.4](ACD-1.4.txt#L84-L89) also names patent claims. If one developer holds only patents, which acts would [§8.1](ACD-1.4.txt#L388-L395) cover under that developer’s claims?
 
 ### Section 1.5
 
