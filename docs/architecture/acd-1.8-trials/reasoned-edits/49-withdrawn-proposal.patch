@@ -1,0 +1,60 @@
+ACD 1.8 working text | ACD-REASON18-49 | Section 10.4
+公開寄与の審査取り下げと、既に成立した献呈の撤回を切り分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L564-L573
+新規基準 3・6 | https://opensource.org/licenses/review-process
+
+Problem
+事前通知があり、拒否も守秘義務もない公開投稿を、提出者が採用前に取り下げた。収録の意思を取り消すことで、提出時の許諾まで消えるのか。
+
+Reading for review
+Test status immediately before withdrawal. An effective public submission
+remains subject to its existing terms. The project can stop considering it. For
+a confidential submission whose trigger has not occurred, the new sentence
+supplies no trigger.
+
+Cost and counterexample
+A submitter may expect withdrawal to recover control of a public patch. The cost
+is real and should be clear before submission. Preserve the exclusions at
+submission and the ability to challenge lack of authority.
+
+採否の判断
+公開済み寄与の審査をやめても既発効分は維持する。議論用と明示した投稿や未発効の秘密投稿に対して、この文自体を適用根拠にしない。
+
+Trial word count  5249 -> 5261 (+12)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/49-withdrawn-proposal.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -563,12 +563,14 @@
+
+-  10.4 Each person on whose authority, the submitter's own included, a
+-       Contribution is submitted applies this Dedication to it, other than to
+-       material that the person only passed on with another person's notice of
+-       this Dedication, and becomes a Dedicator as to it, unless that person, or
+-       another with that person's authority, states at submission, in the
+-       Contribution or a record published with it, that that person does not
+-       apply this Dedication to it. For Section 10.4, a statement withholding
+-       any part of what this Dedication gives withholds all of it for the person
+-       on whose behalf it is made, and does not affect another person's
+-       application of this Dedication. The submitter adopts the submission and
++  10.4 Each person on whose authority, the submitter's own included, a
++       Contribution is submitted applies this Dedication to it, other than to
++       material that the person only passed on with another person's notice of
++       this Dedication, and becomes a Dedicator as to it, unless that person, or
++       another with that person's authority, states at submission, in the
++       Contribution or a record published with it, that that person does not
++       apply this Dedication to it. For Section 10.4, a statement withholding
++       any part of what this Dedication gives withholds all of it for the person
++       on whose behalf it is made, and does not affect another person's
++       application of this Dedication. Withdrawing a request for inclusion does
++       not undo an application already effective. The submitter adopts the
++       submission and
+        the notice of the place to which it is submitted as the submitter's
