@@ -1,0 +1,49 @@
+ACD 1.8 working text | ACD-REASON18-04 | Section 1.7
+無償で許諾できても別発明の相互許諾を強いられる場合の支配を定める
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L69-L73
+新規基準 3・6 | https://opensource.org/licenses/review-process
+
+Problem
+包括契約により、無償の特許許諾を一度行うと、他の発明まで相手方にライセンスする債務が新たに生じる。違反でも金銭の支払でもない反対給付が、§1.7の支配にどう響くか。
+
+Reading for review
+Test whether this grant itself creates a new reciprocal duty. A standing
+cross-licence already fully performed is different. The extra exclusion concerns
+control. Ownership and the independent non-assertion test in Section 2.5(b)
+still require separate readings.
+
+Cost and counterexample
+Some recipients lose an express licence under Section 2.3, and a hidden
+agreement may be difficult to inspect. Reject if preserving that licence
+outweighs avoiding a new obligation over an unrelated invention.
+
+採否の判断
+区別するのは新たに生じる義務。無償の既存相互許諾だけで失格にしない。所有する請求項について§2.5(b)まで自動的に外さない。
+
+Trial word count  5249 -> 5249 (0)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/04-reciprocal-grant.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -68,7 +68,8 @@
+        or jointly, or controls, when applying this Dedication or at any later
+-       time. The Dedicator controls a claim or right if, and only if, at the
+-       time in question, the Dedicator has the right, without breaching an
+-       obligation to, or incurring a payment to, another person, to license it
+-       as Sections 2.3 and 2.4 state if it is a claim of a patent, and otherwise
+-       to make as to it the covenant in Section 2.5. A claim the Dedicator owns,
++       time. The Dedicator controls a claim or right if and only if, at that
++       time, the Dedicator has authority to license that claim under Sections
++       2.3 and 2.4 or, for any other right, to give the Section 2.5 covenant,
++       without breaching an obligation to another person, incurring a payment to
++       another person or becoming obliged to license a different invention to
++       another person. A claim the Dedicator owns,
+        solely or jointly, when applying this Dedication or at any later time
