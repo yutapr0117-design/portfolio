@@ -471,6 +471,8 @@ text does? The converse matters as much: if carrying a notice never applies it, 
 
 A fifth question separates intent from authority. For one patch, consider a submission made by its individual author and one made by an employee whose employer holds the relevant rights. Which record would establish intent to submit, and which would establish authority to dedicate the contribution? Please identify which fact changes the answer under the applicable law (§1.9 requires intentional submission; §2.7 and §1.4 reach only rights the person applying the Dedication holds or may hold, now or in future).
 
+**Delegated automation.** A customer retains a vendor, the vendor hires an independent operator, and that operator runs the system which tests a patch. In [§1.6](ACD-1.4.txt#L102-L108), who operates the system and on whose behalf does it act? Does the answer include the intermediate vendor if it neither runs the system nor uses the Work itself? Now let the system send the patch upstream. Which further fact would authorise it to dedicate the customer’s rights? Identify the basis for holding a permission separately from any authority to submit under [§1.9](ACD-1.4.txt#L121-L129).
+
 **An answer would change** whether §2.6 should require an affirmative statement, at a cost to
 projects that accept contributions informally, whether the opt-out needs an addressee, whether adopters
 should be told to keep a signed statement from contributors, and whether the rule on notices needs words
