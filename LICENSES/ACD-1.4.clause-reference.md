@@ -267,7 +267,7 @@ of the Dedication (§2.3). The doubt still reaches it, because the two have neve
 | Not to call the Dedication revocable for want of consideration or formality (§2.5) | **No other clause answers that argument.** §2.2 says "irrevocably", which states the Dedicator's position and does not override the law |
 | Not to bring any other claim that treats a permitted use as wrongful (§5.1, second sentence) | **Nothing else in the text** |
 | Not to impose further obligations by contract, terms of service or registration (§5.2(b)) | The licence stays whole (§§2.2, 2.4). But a recipient who signed one **has only this promise** to answer a claim under it |
-| Not to assert the Dedicator's own rights of privacy, publicity or personality (§5.2(d)) | **Nothing else**: §11.4 grants no permission under those rights |
+| Not to assert the Dedicator's own rights of privacy, publicity or personality (§5.2(d)) | Section 11.4 grants no such rights. Test the particular allegation separately under §5.1. If all promises fail, that route fails too. Even a surviving §5.2(d) expressly excepts a false representation (§11.3) |
 
 The promise about technological measures (§5.2(a)) stands between the two groups: Section 5.2 also authorises circumvention, to the fullest extent the law permits.
 
