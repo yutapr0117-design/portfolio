@@ -46,6 +46,35 @@ def submission_fact_matches(value: str, pattern: str) -> bool:
     return any(char.isalnum() for char in value) and re.search(pattern, value) is not None
 
 
+def attachment_source_matches(value: str, target: str) -> bool:
+    """§B.0 の添付元と直後の切り出し指定を一緒に読む。
+
+    >>> attachment_source_matches("Part of `LICENSES/ACD-2.10.txt` below the line of 80 hyphens, ...", "ACD-2.10")
+    True
+    >>> attachment_source_matches("`LICENSES/ACD-2.1.txt` and `LICENSES/ACD-2.10.txt` below the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt.invalid` below the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`https://example.org/LICENSES/ACD-2.10.txt` below the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` above the line of 80 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` below the line of 8 hyphens", "ACD-2.10")
+    False
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` (see `old.md`) below the line of 80 hyphens", "ACD-2.10")
+    True
+    >>> attachment_source_matches("`LICENSES/ACD-2.10.txt` above the line of 80 hyphens, then below the line of 80 hyphens", "ACD-2.10")
+    False
+    """
+    first = re.search(r"`([^`]+)`", value)
+    if not first or first[1] != f"LICENSES/{target}.txt":
+        return False
+    tail = " ".join(value[first.end():].split()).lower()
+    # 最初の区切り線の説明を読む。後出の正しい説明で誤りを隠さない。
+    cut = re.search(r"\b\w+ the line of \d+ hyphens?\b", tail)
+    return cut is not None and cut[0] == "below the line of 80 hyphens"
+
+
 def submission_fact_failures() -> list[str]:
     cases = [
         ("empty", "", r"\S", False),
@@ -99,7 +128,8 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     """(不一致の一覧, 要求項目の数, 申請日の 1 枚の行見出しの数)。ACD-1.0.submission.md が在るときに呼ぶ。"""
     _sb463 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
     from _lib_submission_source import requirement_source, requirement_source_failures
-    _t463 = requirement_source(_sb463.read_text(encoding="utf-8"))
+    _raw463 = _sb463.read_text(encoding="utf-8")
+    _t463 = requirement_source(_raw463)
     # 2026-11-23 (議題 3b の C′・5/0/0): §B.0 は AI が書いた「そのまま送る手紙」から、オーナーが自分の言葉で書くための
     #   事実の材料 (OSI の要求 1 項目 1 行の表) に替わった (B14 のゲート 0)。463 は表の左の列に各要求の行が在り、右の列が
     #   空でないことを見る。旧版は手紙の **Subject:** から後を正規表現で探していた。
@@ -135,6 +165,14 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
                 _miss463.append(_n)
         if _miss463:
             _bad463.append(f"§B.0 の材料の表に OSI 要求項目の行が無いか、事実の列が空: {_miss463}")
+        # 版の宣言はコメントを除く前の原文から、添付元は表示される回答から読む。
+        _targets = re.findall(r"<!--\s*SUBMISSION-TARGET:\s*(ACD-\d+\.\d+)\s*-->", _raw463)
+        _label = next(left for name, left, _ in _req463 if name == "attachment")
+        if len(_targets) != 1:
+            _bad463.append("§B.0 の添付元を照合する SUBMISSION-TARGET が一意でない")
+        elif any(not attachment_source_matches(row[1], _targets[0]) for row in _rows463
+                 if len(row) >= 2 and re.search(_label, row[0], re.I)):
+            _bad463.append(f"§B.0 の添付元は最初のコード片に `LICENSES/{_targets[0]}.txt` を置き、続けて below the line of 80 hyphens と指定する")
         _dup463 = duplicate_requirement_rows(_rows463, [(_n, _left) for _n, _left, _fact in _req463], flags=re.I)
         if _dup463:
             _bad463.append(f"§B.0 の材料の表で同じ必須項目に複数の行がある (答えを一つに整理する): {_dup463}")
