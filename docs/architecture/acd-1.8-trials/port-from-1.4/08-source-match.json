@@ -1,0 +1,25 @@
+{
+  "id": "ACD-PORT18-08",
+  "topic": "OSD 2・編集に用いる形式",
+  "question": "ソースの提供先で生成済みファイルと実際の編集元を突き合わせる",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    62,
+    63
+  ],
+  "predecessor_index": 1167,
+  "predecessor_sha256": "4122ae6cec66f5f00596f37a87b51e07e99a8641302b8abc01e478889e3c8adc",
+  "context_sha256": "a4d4e55b5ead2b1970c7e1e53d94e73c34227f0a720c07970b9dabe701ff11b9",
+  "before": "- **OSD 2 (Source code).** <a id=\"acd-osd-2-rationale\"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.\n  Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.",
+  "after": "- **OSD 2 (Source code).** <a id=\"acd-osd-2-rationale\"></a>[Reviewer objection](#acd-osd-2-objection). Under §2.2 a distributor may supply source and object code. A machine-generated listing may be part of the Work (§1.2) without being the source a programmer edits.\n  For a generated parser, match the editable grammar and generation inputs to the binary release. A public archive of the next release alone cannot establish that match.",
+  "reason": "旧表の置換先は現行の文に一致しません。さらにソースを配ってよいことと、公開リンクが該当バイナリの編集元まで提供することは別の確認事項です。",
+  "control": "同じ公開URLでも、別版の文法だけを掲載した場合にはソースの確認を通さないこと。§4.2が提供を義務にしていない点も残すこと。",
+  "clauses": {
+    "2.2": "155812ae202bfc1f1cbad340e1551a5d37c9839d98c3d714f59784590bd5f4d0",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "1.2": "9f90c6805b9491221d92d409d111f668ee0ace506c9b068a8b237bd440c9a165"
+  }
+}
