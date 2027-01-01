@@ -1,0 +1,45 @@
+ACD 1.8 working text | ACD-REASON18-27 | Section 4.4
+翻訳を所定のポータルに還元してほしいという依頼を、別経路からの配布禁止にしない
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L297-L300
+OSD 6・10 | https://opensource.org/osd
+
+Problem
+翻訳を受け付ける公式ポータルに「ここから提供してください」とある。公式収録を希望する際の送り先と、独立した翻訳を公開する経路を区別したい。
+
+Reading for review
+A translator can distribute independently without using the requested channel. A
+maintainer can still choose which submissions to read. Section 1.11 and the
+opt-out rules apply separately if the translator actually submits for inclusion.
+
+Cost and counterexample
+A project may receive fewer translations centrally. The clause must not create a
+duty to accept submissions through other channels, provide server access or
+operate a portal indefinitely.
+
+採否の判断
+翻訳者自身の媒体で公開する場合は送付不要とし、公式収録を希望した場合だけ投稿先の受付方法が問題になること。
+
+Trial word count  5249 -> 5255 (+6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/27-courtesy-routing.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -296,6 +296,6 @@
+
+-  4.4  Under this Dedication, the Dedicator's requests, preferences and
+-       expectations about Covered Material, however phrased, including for
+-       attribution or citation, constitute no condition, create no obligation
+-       and limit no permission.
++  4.4  Under this Dedication, the Dedicator's requests, preferences and
++       expectations about Covered Material, however phrased, including requests
++       for attribution, citation or submission through a particular channel,
++       constitute no condition, create no obligation and limit no permission.
+
