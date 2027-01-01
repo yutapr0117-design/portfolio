@@ -108,7 +108,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **If you also run the work as a service, your terms cannot restrict a copy of it that reaches your users.**
   In ACD-1.4, §5 leaves alone your rights in other material you make or make available, and the terms or measures
   you apply to it or to the use of a service through which you run the work without handing out a copy. But where such material contains a copy of the work
-  or of part of it, §5 reaches your terms to the extent they restrict what may be done with that copy
+  or of part of it, §5 reaches your terms to the extent they restrict what may be done with that copy. For example, compare a service returning only a numerical score with one also supplying the browser a copy of the dedicated scoring program. The latter cannot assume the no-copy service exception covers the program
   (§5.2, final paragraph); we read a service's output as such material. The terms on the use of such a service stay yours (§5.2, final paragraph), and §5.2(b) excepts a payment
   You agreed to make for providing a copy or for a service that is not permission to use the work. *(2026-11-29: matched to the ACD-1.4 text.)* 1.0 to 1.3 have no such carve-out: their §5.2(b) bars any
   obligation in respect of the work imposed by terms of service, without exception for a service.
