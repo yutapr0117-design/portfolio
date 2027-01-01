@@ -60,7 +60,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 2.2
 
 - `This Dedication is [-irrevocable. The-] {+made irrevocably. Nothing in this Dedication permits the+} Dedicator [-may not-] {+to+} withdraw [-it, and may not-] {+it or to+} impose any further term, condition, or [-restriction, in respect of-] {+restriction on what may be done with+} any copy of the Work that has been made available. {+Silence, delay, or non-enforcement by the Dedicator does not revive, reserve, or narrow anything this Dedication gives away.+}`
-- Changes: [1.1#1](#v11-1), [1.2#6](#v12-6), [1.4#6](#v14-6), [1.4#65](#v14-65)
+- Changes: [1.1#1](#v11-1), [1.2#6](#v12-6), [1.4#6](#v14-6), [1.4#65](#v14-65) · [1.0 §2.2](ACD-1.0.txt#L112-L114) addresses withdrawal and added terms. [1.4 §2.2](ACD-1.4.txt#L143-L147) also addresses delay. After years of free redistribution, could silence revive a fee for using existing copies under the [§4.1](ACD-1.4.txt#L222-L224) grant?
 
 ### Section 2.3
 
