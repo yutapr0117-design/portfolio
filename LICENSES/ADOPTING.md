@@ -21,8 +21,8 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   Germany, an author whose convictions have changed may recall a right of use, and cannot waive that in
   advance; the recall takes effect once the author has covered the holder's expenses or given security
   for them, or once the holder lets three months pass without stating them (UrhG §42). A German author
-  may also revoke a grant for types of use that were unknown when it was made (UrhG §31a); training a
-  model is a known one. Neither section says whether it reaches a free licence offered to everyone. In
+  may also have a right of revocation for uses unknown at grant. [UrhG §31a(1)](https://www.gesetze-im-internet.de/urhg/__31a.html) expressly dispenses with writing for a non-exclusive right granted free to everyone. That form exception alone does not settle revocation. Training a
+  model is a known one. Whether either revocation route applies to a given ACD grant remains open. In
   France, the author of software cannot use the right to withdraw a work, unless a term more favourable
   to the author says so (CPI L121-7); for other works that right may apply. These rules concern any
   licence an author grants, so an approved one such as MIT meets them too. The copies we read are listed
