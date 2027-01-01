@@ -325,7 +325,7 @@ enough is yours to judge.
 **On *"every possible variation"*:** the Board rejected a submission on this standard on 2026-02-20, over a
 space in the text for the user's own words. ACD-1.4 has no such space, but it does not say in words what
 happens when an adopter adds a term in the notice ("ACD-1.4, non-commercial use only"). The two readings,
-and what stays against us, are in [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-ii.
+and what stays against us, are in [`submission-osd.md`](ACD-1.0.submission-osd.md) §3b-ii. Timing changes the issue. For a copy first released unambiguously under ACD-1.4, §§2.2 and 10.3 bar a later request from narrowing the existing grant. If the restriction appeared in the very first notice, a reviewer must first decide whether ACD was applied at all. Treating the restriction as an operative option within ACD would raise an OSD 6 objection.
 
 **The complete adverse record** is [`ACD-1.0.against.md`](ACD-1.0.against.md); the objections that land
 come first in [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md). What the record already says in
