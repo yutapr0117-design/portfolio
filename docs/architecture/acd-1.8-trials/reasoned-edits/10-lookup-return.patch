@@ -1,0 +1,48 @@
+ACD 1.8 working text | ACD-REASON18-10 | Section 1.8
+検索で選ばれた既存文書と生成された順位情報を区別する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L79-L83
+新規基準 3・7 | https://opensource.org/licenses/review-process
+
+Problem
+Workを検索条件に変換し、無関係の既存文書を一件返した。output と indirectly を合わせると、順位や選択記録のほかに、返された文書そのものまでResultとなり得る。
+
+Reading for review
+Distinguish the ordered list from its members. A ranking computed from a query
+derived from the Work can qualify even where each linked report predates the
+query. A generated abstract may independently qualify.
+
+Cost and counterexample
+A recipient loses a possible Result argument about the returned item under
+Sections 2.5(d) and 5.1. A previously generated Result should retain that status
+if it is later selected.
+
+採否の判断
+同じ文書を順位1位から2位に動かしても文書自体の分類は変えない。新たに生成した要約は別に評価し、第三者の文書の権利を付与しない。
+
+Trial word count  5249 -> 5258 (+9)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/10-lookup-return.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -78,7 +78,8 @@
+
+-  1.8  "Result" means any model, parameter set, weight, embedding, output, or
+-       other data, in each case resulting, directly or indirectly, from
+-       automated processing of the Work. A copy of the Work in any form,
+-       including object code compiled from it and a copy contained in a Result,
+-       is not itself a Result.
++  1.8  "Result" means any model, parameter set, weight, embedding, output or
++       other data resulting directly or indirectly from automated processing of
++       the Work. Selection alone does not make pre-existing material a Result,
++       but the selection or ranking itself may be one. A copy of the Work,
++       including compiled object code or a copy within a Result, is not itself a
++       Result.
+
