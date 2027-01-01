@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-18",
+  "topic": "新規基準3・特許の管理",
+  "question": "系列会社名義の特許で許諾権限と行使権限を区別する",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.objection-map-reasoning.md",
+  "source_lines": [
+    223,
+    223
+  ],
+  "predecessor_index": 194,
+  "predecessor_sha256": "636e9c25e5d5031a66978d67b0a695212e8d0b177515240bad9c7e637461e393",
+  "context_sha256": "6e20e8b0bd7efd7e00b04f46d33cbc5f121721168043347c4105acaa574df8aa",
+  "before": "**§8.5 reaches an affiliate's patent only if the Dedicator controls it** —— that is, can license it without breaching an obligation to, or incurring a payment to, another person; separate ownership alone does not settle [control](ACD-1.4.txt) under this definition, but a separate owner that withholds that power puts the patent outside. *(2026-11-29: matched to the ACD-1.4 text.)*",
+  "after": "**An affiliate’s claim needs its own authority check.** A Dedicator able to license it on the stated terms without breach or payment may control it under §1.7. The acts and subject matter must still satisfy §2.3. Mere power to enforce can instead engage §2.5(b), including its prior-contract qualification. That promise alone cannot establish a licence from the affiliate (§6.1).",
+  "reason": "企業集団であることから許諾が及ぶと見なすと、権利行使だけを委ねた場合に、受け手が特許ライセンスを得たと誤認します。",
+  "control": "追加支払なしで許諾可能な場合と、訴えを提起できるだけの場合で、不主張と積極的な許諾を別々に追えること。",
+  "clauses": {
+    "1.7": "420c58c1cfce63c03c58c8df52a00b3c95ece0680d62a8167947fbfac8413eff",
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "2.5": "7b28947e38215f1db3c1e2d4a60f6e7cc2635755613c571ad1f0297d7dd3bf47",
+    "6.1": "9034915b265a503d1c5f01c0b57516f14263f166795f9b1b01ca70b7f1f1ab59"
+  }
+}
