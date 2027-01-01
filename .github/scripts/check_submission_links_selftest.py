@@ -139,6 +139,24 @@ def main() -> int:
             return (status, [B], False) if url == A else (200, [], True)
         result = c.check_url(A, 5, redirect)
         check('follow allowed redirect ' + str(status), result['result'] == 'http-200' and calls == [A, B])
+    relative_calls = []
+    def relative_redirect(url, timeout):
+        relative_calls.append(url)
+        return (302, ['CERN-OHL-P-2.0'], False) if url == B else (200, [], True)
+    relative_result = c.check_url(B, 5, relative_redirect)
+    check('follow allowed relative redirect',
+          relative_result['result'] == 'http-200'
+          and relative_calls == [B, 'https://opensource.org/licenses/CERN-OHL-P-2.0'])
+    for location in [B + '\\t', 'https:/github.com/yutapr0117-design/portfolio']:
+        calls = []
+        def malformed_redirect(url, timeout, location=location):
+            calls.append(url)
+            return 302, [location], False
+        result = c.check_url(A, 5, malformed_redirect)
+        check('reject malformed raw redirect target',
+              result['result'] == 'not-requested'
+              and result['reason'] == 'invalid-redirect-location'
+              and calls == [A])
     for location in ['http://localhost/private', 'https://127.0.0.1/private',
                      'https://github.com/login', B + '?token=' + SECRET,
                      'https://user:' + SECRET + '@opensource.org/licenses/review-process']:
