@@ -45,7 +45,7 @@ decide what is worth translating, and gives you the commands to check the claims
   An article on OSI's site (2017; one author) described *"a solution"*: *"disclaim ownership for the jurisdictions where
   that is possible, and then grant a copyright license"*. Its example, CC0, *"remains unapproved"*, and it finds
   MIT *"probably safer"*. ACD has both parts (§3, §4), with a licence
-  granted worldwide, and licenses the Dedicator's patents (§8). Absence of recipient conditions
+  granted worldwide. Its patent licences reach particular acts and claims ([§§8.1–8.5](ACD-1.4.txt#L388-L433)). Owning a patent alone does not put every use of it within the grant. Absence of recipient conditions
   (§10.1) does not establish OSD compliance.
 - **The gap it claims.** **No OSI-approved instrument grants all three of these
   at once**: (i) a **patent licence reaching models and outputs whose feature comes from the Work** (§8.4); (ii) **no condition on you as a recipient** (§10.1); and (iii) **no way for the
