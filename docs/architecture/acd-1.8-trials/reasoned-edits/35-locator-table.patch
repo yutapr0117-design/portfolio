@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-35 | Section 5.6
+埋め込み部分を探すための位置表の参照と、表の再販売を分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L365-L370
+OSD 8・9 | https://opensource.org/osd
+
+Problem
+別売りのデータベースにWorkが格納され、位置表を読む権利を盾に抽出を止められる。直接の抽出だけを保護すると、どこにあるかを調べる段階で止まる。
+
+Reading for review
+The locator can be an independently made table. Consultation necessary to
+identify offsets is the proposed protected act. Distribution of the whole table,
+provision of credentials and access to a remote service require separate
+grounds.
+
+Cost and counterexample
+An index publisher loses an argument against targeted lookup. The qualification
+must prevent using the lookup as a pretext to republish the index. It gives no
+rights over a third party’s material.
+
+採否の判断
+同じ表で一行を参照して対象位置を知る行為と、全索引を別の検索商品として配る行為を分ける。照会のための新しいサービス提供義務を作らない。
+
+Trial word count  5249 -> 5261 (+12)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/35-locator-table.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -364,8 +364,9 @@
+        the Work, a Covered Right, a Patent Claim, or a claim that Section 2.5(b)
+-       or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
+-       material against extracting or re-utilising what is the Work. The
+-       Dedicator waives any power under a law on circumvention to forbid the
+-       circumvention of a measure it applies to that material, to the extent the
+-       circumvention is done in order to exercise, as to what is the Work, a
+-       permission this Dedication gives.
++       or 2.5(d) reaches. The Dedicator covenants not to assert rights in that
++       material against locating, extracting or re-utilising what is the Work,
++       including consulting an index to the extent necessary to locate it. The
++       Dedicator waives any power under a law on circumvention to forbid the
++       circumvention of a measure it applies to that material, to the extent the
++       circumvention is done in order to exercise, as to what is the Work, a
++       permission this Dedication gives.
+
