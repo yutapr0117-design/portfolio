@@ -45,7 +45,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 
 - `… or not presently subsisting. Covered Rights [-excludes-] {+exclude+} patent rights, which Section 8 addresses; …`
 - `… a name, which Section 11 addresses; [-and-] Moral Rights, which Section 12 {+addresses; and rights under the law of data protection or under a right of privacy, publicity, or personality, which Section 11.4+} addresses.`
-- Changes: [1.2#10](#v12-10), [1.2#12](#v12-12), [1.3#3](#v13-3), [1.4#2](#v14-2), [1.4#4](#v14-4)
+- Changes: [1.2#10](#v12-10), [1.2#12](#v12-12), [1.3#3](#v13-3), [1.4#2](#v14-2), [1.4#4](#v14-4) · Compare the exclusions in [1.0 §1.5](ACD-1.0.txt#L61-L69) and [1.4 §1.5](ACD-1.4.txt#L91-L100). If the Dedicator owns a recording, which permission under data protection law, if any, does [§11.4](ACD-1.4.txt#L519-L530) supply for profiling its speakers?
 
 ### Section 1.7
 
