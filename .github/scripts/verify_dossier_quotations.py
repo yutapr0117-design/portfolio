@@ -392,8 +392,8 @@ def present(quote, blob):
     >>> present("...", "anything")
     False
     """
-    # [sic] の挿入と appropri[ate] の補完を両方扱う。ただしどの読みでも全断片を要求する。
-    variants = (re.sub(r"\s*\[[^\]]*\]", "", quote), re.sub(r"[\[\]]", "", quote), quote)
+    annotated = re.sub(r"\[sic\]", " ", quote, flags=re.I)  # [not] などの語は照合から落とさない。
+    variants = dict.fromkeys((annotated, re.sub(r"[\[\]]", "", annotated), quote))
     sources = _source_segments(blob)
     joined, starts = _source_index(blob)
     for variant in variants:
@@ -757,7 +757,7 @@ def main():
         problems = normalization_selftest_errors()
         if problems:
             raise SystemExit("; ".join(problems))
-        print("self-test: 7 passed")
+        print("self-test: 13 passed")
         return 0
     # 自己検査（合成の fixture の対照）は verify_dossier_quotations_selftests.py に分けた（2026-12-01・Check 365 の 1,000 行）
     from verify_dossier_quotations_selftests import (summary_report_selftest, self_test_rounds, source_dates_selftest, long_quotes_selftest, fetch_scope_selftest, self_test_fetch)

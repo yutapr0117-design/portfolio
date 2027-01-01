@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/verify_dossier_quotations.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2027-01-02
 canonical-ref: LICENSES/AUDIT-LEDGER.md (結果の台帳) / LICENSES/rounds/README.md (一次資料の保存規約)
 ---
 
@@ -61,7 +61,9 @@ python3 .github/scripts/verify_dossier_quotations.py --fetch   # 不足月を導
 
 `present()` は省略記号の前後の全断片を、同じ source 内で順序どおりに照合する。1語の否定語も捨てず、`permitted` を `unpermitted` の途中へ当てない。`load_sources()` の区切り ` || ` をまたぐ断片の継ぎ合わせは確認済みとしない。空の引用も一致させない。角括弧の挿入（`[sic]`）と補完（`appropri[ate]`）の2通りは引き続き試す。
 
-`python3 -m doctest .github/scripts/verify_dossier_quotations.py` で、不正な4例と正しい省略・角括弧の対照を実行できる。取得物1件が月次アーカイブの全体なら、その中の差出人と年は引き続き `--attribution` で別に照合する。
+角括弧ごと除ける注記は `[sic]` だけ。たとえば `may [not] distribute` は原文にも `not` が必要で、`may distribute` だけでは確認済みにならない。説明のために語を足した場合は原文と補足を分ける。照合できないことだけでは補足の妥当性は決まらない。
+
+`python3 -m doctest .github/scripts/verify_dossier_quotations.py` で省略・角括弧の対照を、`python3 .github/scripts/verify_dossier_quotations.py --self-test-normalization` で取得元からの照合を実行できる。取得物1件が月次アーカイブの全体なら、その中の差出人と年は引き続き `--attribution` で別に照合する。
 
 自己引用の候補を読む `load_self()` も、引用抽出と同じ構文で引用の部分を取り除く。内側の引用符・段落内の改行・400文字を超える引用を残すと、未確認の外部引用が、それを書いたドシエ自体を根拠に自己引用へ分類されてしまう。引用の外にある地の文は引き続き候補に残す。
 
