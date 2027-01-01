@@ -200,7 +200,7 @@ approved ("the non-patent intellectual property laws of any jurisdiction", [§3.
 
 *Reference material; the owner answers in their own words.*
 
-**Yes, it can happen. One line is enough (§16.2), no clause makes publication a condition, and none lets the Dedicator take the gift
+**An accidental dedication is possible. A single identifying line can suffice (§16.2). For a file never released, the moment of effect is disputed below. Once it takes effect, no term lets the Dedicator take the gift
 back (§2.2).**
 
 **The nearest objection we have found was made to UPL-1.0**, first by Gervase Markham (`license-review`, 2014-04-15). Henrik Ingo
