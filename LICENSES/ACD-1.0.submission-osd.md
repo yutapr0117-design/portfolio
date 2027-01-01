@@ -108,7 +108,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 - **OSD 7 (Distribution of licence).** <a id="acd-osd-7-rationale"></a>[Reviewer objection](#acd-osd-7-objection). Section 2.3 makes the licence effective without any
   act of acceptance, and Section 4.6 makes each person who exercises a permission You in
   their own right, so rights attach to every recipient without further action. Section 16.2
-  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. If a mirror drops the tag, §10.2 permits that omission and §4.6 preserves the original grant. Establishing which version was applied can still require evidence from upstream.
+  makes an identifier or SPDX tag sufficient notice for material to which a Dedicator has applied it. A mirror may omit the tag (§10.2). Suppose its customer copies the file before learning of ACD. [Section 2.3](ACD-1.4.txt#L149-L152) dispenses even with knowledge, so later evidence can establish which terms already covered that first copy. Discovery starts no new grant.
 - **OSD 8 (Licence must not be specific to a product).** <a id="acd-osd-8-rationale"></a>[Reviewer objection](#acd-osd-8-objection). [OSD 8](https://opensource.org/osd) asks whether rights travel with a program extracted from a distribution.
   The Work is the material the Dedication covers, which can itself be a collection [under §1.3](ACD-1.4.txt#L79-L82). Even then, §2.1 covers each separable part.
   A recipient may extract a parser and redistribute it under §4.2. Each later user exercising a permission is You under §4.6.
