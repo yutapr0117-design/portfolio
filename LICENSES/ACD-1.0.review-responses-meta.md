@@ -48,8 +48,13 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > authority, and text that reads like law without doing legal work. What was done about them can be
 > checked:
 >
-> - **The text cites exactly one external instrument** — Article 4(3) of
->   Directive (EU) 2019/790, in Section 1.10 — and it cites it for what it says.
+> - **What the statutory citation supports.** Section 1.10 uses
+>   [Directive (EU) 2019/790, Article 4(3)](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019L0790)
+>   as an example. The paragraph concerns an express reservation made in an appropriate
+>   way for the Article 4(1) exception. The draft definition also captures measures
+>   that merely purport to reserve a use. Classifying a signal under the draft does
+>   not validate its form under national law or decide whether the distinct Article 3
+>   exception applies (Article 4(4)).
 > - **CI enforces specified structural checks, with a stated scope.** Check 441
 >   tests clause-number continuity, resolves the internal references its parser
 >   recognises, checks use of the Section 1 defined terms (ten in ACD-1.0 and in ACD-1.4), and
