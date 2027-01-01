@@ -71,7 +71,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 2.4
 
 - `… and 6 are independent of one [-another.-] {+another, as is every other grant, permission, consent, and covenant in this Dedication.+} Each [-is granted-] {+operates+} on its own [-footing-] {+footing,+} and none is conditioned on [-the failure of another.-] {+another being effective or on another's failure.+} Where more than one operates, they …`
-- Changes: [1.4#40](#v14-40), [1.4#63](#v14-63)
+- Changes: [1.4#40](#v14-40), [1.4#63](#v14-63) · [1.0 §2.4](ACD-1.0.txt#L121-L124) names four sections. [1.4 §2.4](ACD-1.4.txt#L154-L158) extends independence to every covenant. If a patent licence succeeds, does the recipient still have the separate promise in [§8.6](ACD-1.4.txt#L435-L443)?
 - ACD-1.1 also changed this clause (errata E18), and the ACD-1.1 list has no entry for it; see the note under the ACD-1.1 list.
 
 ### Section 2.5
