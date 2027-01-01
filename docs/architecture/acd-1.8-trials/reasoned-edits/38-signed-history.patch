@@ -1,0 +1,49 @@
+ACD 1.8 working text | ACD-REASON18-38 | Section 6.3
+上流の検証結果を履歴に残すことと、派生版の試験合格を主張することを分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L387-L391
+OSD 3・4 | https://opensource.org/osd
+
+Problem
+原版に添付された合格記録を改変版にも履歴として残す。notice を保持しただけの例外を、改変版自体も作者が合格認定したという新しい表示にまで使えるか。
+
+Reading for review
+Compare a report in the release history to an affirmative current-version
+certification. The last sentence separates the statements without presuming the
+second false. Independent evidence may show that an approval actually covered
+both versions.
+
+Cost and counterexample
+A distributor may face a harder boundary when a package manager displays
+inherited information under a current-version heading. No general relabelling,
+attribution or certification duty should follow.
+
+採否の判断
+原版の合格記録を保管する例と、改変版にも認定が及ぶと新しく表示する例を分ける。実際に両版が認定された場合を虚偽扱いしない。
+
+Trial word count  5249 -> 5260 (+11)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/38-signed-history.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -386,7 +386,8 @@
+
+-  6.3  Sections 2.5(c), 2.5(d), and 2.6 do not reach a false representation that
+-       the Dedicator authored, endorsed, approved, sponsored or is associated
+-       with a work. Omitting attribution alone, or retaining a notice that
+-       accompanied or was contained in the Work, is no false statement or
+-       representation here.
++  6.3  Sections 2.5(c), 2.5(d) and 2.6 do not reach a false representation that
++       the Dedicator authored, endorsed, approved, sponsored or is associated
++       with a work. Neither omitting attribution alone nor merely retaining a
++       notice that accompanied or appeared in the Work makes such a
++       representation. Claiming that an approval extends to a different version
++       is a separate representation.
+
