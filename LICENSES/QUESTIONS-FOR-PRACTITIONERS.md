@@ -114,7 +114,7 @@ automated system reading the Work can determine what this Dedication does not co
 
 **The question:** what would a dataset or model loader you use actually read — an SPDX
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
-the text name one, or is naming none the right choice because the formats change?
+the text name one, or is naming none the right choice because the formats change? Suppose the loader joins two catalogues that each assign record 42 to a different item. One catalogue excludes 42. Does its identifier retain the catalogue of origin, or will the loader incorrectly exclude both? This is a question about the sufficiency of the identification, without prescribing a format.
 
 ---
 
