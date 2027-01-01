@@ -473,6 +473,14 @@ the resulting model once it is used apart from the software, which BlueOak does 
 the act of training itself BlueOak can reach more: it has no causal limit, and ACD-1.4's
 Section 8.4 reaches a claim only where the infringing feature *"results, in whole or in part, from the content of the Work"*, a feature the Work teaches or embodies being taken so to result *(2026-11-27: matched to the ACD-1.4 text.)* (`gap-measurements.md`
 §1.135).
+
+**Later authority is a different variable.** Keep using the original software in
+training. Suppose a contributor who could not license a claim at release obtains an
+unrestricted right to license it a year later. [BlueOak](https://opensource.org/license/blueoak-1-0-0)
+expressly contemplates that change. If the contributor is also the relevant Dedicator,
+ACD-1.4 §§8.4–8.5 likewise look beyond the release date. Compare the next training run,
+assuming the content test is satisfied. Future authority alone does not distinguish ACD.
+Neither inference resolves liability for an earlier run.
 (ii) **UPL already names data as licensed material and already lets a licensor extend the patent
 grant to designated downstream works** — a licensor could list a model in `lrgrwrks.txt`,
 or use a designation covering future versions or a group of projects, as the
