@@ -1,0 +1,31 @@
+ACD-REVISION18-06   §1.7   共同権利者の承諾を得て初めて行使できる許諾権限の時点を明らかにする
+OpenAI Codex (ChatGPT) · AI-generated · 未採決の条文候補
+
+対象   https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L66-L76
+基準   新規基準 3・6   https://opensource.org/licenses/review-process
+語数   +8（空白区切り）
+理由   共同所有と支配は別の要件。承諾の取得を請求できる地位だけで既に許諾権限を持つようにも読める。
+反例   譲渡前から請求項を共有し、輸出への同意だけ後で得る。既に単独で許せた製造と、同意待ちだった輸出を区別する。
+不利益・留保   将来承諾を取り付け得るとの期待には依拠できない。支配のない請求項にも届き得る §2.5(b) は残す。
+
+本文役の比較用。上の版の作業用コピーで git apply --check を行う。
+本案のみで採用・法的効果・OSI 適合を確定しない。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -70,8 +70,8 @@
+        obligation to, or incurring a payment to, another person, to license it
+-       as Sections 2.3 and 2.4 state for an act that Section 2.3 describes if it
+-       is a claim of a patent, and otherwise to make as to it the covenant in
+-       Section 2.5. A Patent Claim remains one after the Dedicator ceases to own
+-       it, and a claim of a patent later granted on an application the Dedicator
+-       owned or controlled when applying this Dedication or at any later time is
+-       a Patent Claim.
++       as Sections 2.3 and 2.4 state for an act that Section 2.3 describes if
++       it is a claim of a patent, and otherwise to make as to it the covenant
++       in Section 2.5. A required consent must then be in effect. A Patent
++       Claim remains one after the Dedicator ceases to own it, and a claim of a
++       patent later granted on an application the Dedicator owned or controlled
++       when applying this Dedication or at any later time is a Patent Claim.
+ 
