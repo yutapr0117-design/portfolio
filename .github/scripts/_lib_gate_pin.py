@@ -100,14 +100,24 @@ def gate_file(v: str) -> Path:
 
 
 def report_problem(reference: str, root: Path) -> str | None:
-    """結果の生の報告が、repo 内で読める非空のテキストであることを確かめる。"""
+    """結果の生の報告が、repo 内で読める非空のテキストであることを確かめる。
+
+    >>> from tempfile import TemporaryDirectory
+    >>> with TemporaryDirectory() as d:
+    ...     root = Path(d)
+    ...     for msg in (" ", "Report"):
+    ...         _ = (root / "raw").write_text(msg, encoding="utf-8-sig")
+    ...         print(report_problem("raw", root) is None)
+    False
+    True
+    """
     try:
         path = (root / reference).resolve()
         if not path.is_relative_to(root.resolve()):
             return f"結果の報告 {reference} がリポジトリの外を指す"
         if not path.is_file():
             return f"結果の報告 {reference} が通常のファイルでないか存在しない"
-        if not path.read_text(encoding="utf-8").strip():
+        if not path.read_text(encoding="utf-8-sig").strip():
             return f"結果の報告 {reference} が空か空白だけ (生の出力が無い)"
     except (OSError, ValueError) as exc:
         return f"結果の報告 {reference} をテキストとして読めない: {exc}"
