@@ -1,0 +1,25 @@
+{
+  "id": "ACD-PORT18-19",
+  "topic": "新規基準5・寄与経路",
+  "question": "同じ寄与者の二つのパッチで結合時点を個別に決める",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.objection-map.md",
+  "source_lines": [
+    67,
+    67
+  ],
+  "predecessor_index": 269,
+  "predecessor_sha256": "baea894ed5a890647829641f0b550463564d4c31c0bc32b8226ac70c0acaf687",
+  "context_sha256": "5583fe52717d76a4ee76fbb23cf0cf04c4d8b090d16f2b1de8dbbf8c2f846e59",
+  "before": "**A contributor's patent licence in ACD-1.4.** The gap in ACD is a different one, and applying the sentence to it is our reading. [§8.1](ACD-1.4.txt) covers derivatives where the supplied subject matter causes infringement; a claim first infringed upon integration may therefore fall outside it (errata E95). **ACD-1.6 names that case** (2.3; agenda 119, 121, 122 and 124, 2026-12-14 to 12-17): where a Dedicator applies it only as a contributor (10.4), the licence reaches each Contribution combined with the material it was submitted for inclusion in, as that material stood when the Contribution was first included or, if it never was, when it was submitted. The material it is combined with is the one Apache-2.0 Section 3 names; Apache states no time, and the draft fixes one. The licence still reaches anything derived from the Work. The converse: for such a contributor, a claim infringed only when the Contribution is combined with other material it is designed or expected to be used with, or with the project as it grows later, is outside the licence ([items 1.6-1 and 1.6-92 to 1.6-95](CHANGES-ACD-1.6.txt)).",
+  "after": "**A separate snapshot for each Contribution.** Where §10.4 is the only route for that Contribution, §2.3(a) tests combination with its intended host at first inclusion. For a second patch by the same person that is never included, use the host at submission. Later growth alone cannot expand either snapshot. Control (§1.7) still matters, and the final paragraph does not impose this snapshot rule on §2.3(b). Under paragraph (a) two cases remain outside that combination rule — a different host and later additions to the same host.",
+  "reason": "1.7表は献呈者全体を寄与だけで適用する者として分類します。1.8の最終段落は適用経路を個々の寄与について問い、結合対象の時点も寄与ごとに変わります。",
+  "control": "同一人の採用済みパッチと不採用パッチに別々の基準時を割り当て、§2.3(a)の結合限定を(b)に流用しないこと。",
+  "clauses": {
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "10.4": "abdb18eadb6d2b3078d8a5058abcfd2d98a9fbcce188a180ac20284d18bbf1de",
+    "1.7": "420c58c1cfce63c03c58c8df52a00b3c95ece0680d62a8167947fbfac8413eff"
+  }
+}
