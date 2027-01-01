@@ -145,6 +145,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 
   **Would the same path on paper alone suffice?** Section 2.6 says *"a person or an automated system"*. A human reader may suffice, though the reference to [§6.5](ACD-1.4.txt#L366-L371) suggests a program should also be able to identify the file.
   The list on disc works on either reading. We see no conflict here with [OSD 10](https://opensource.org/osd) because [§16.2](ACD-1.4.txt#L648-L661) gives examples and §2.6 prescribes no particular technology or interface.
+  **One file, two regions.** If the same disc contains a single source file with an excluded excerpt, a path alone now overstates the exclusion. Paired delimiters around that excerpt, with a local legend identifying the excluded span, can travel with the file (§16.2). A fixed line range can drift on reformatting. Test the copy actually provided. These are examples for the integrating Dedicator, and §10.2 requires no downstream editor to preserve this layout.
 
   **What must the recipient do?** Section 2.3 requires no click-through
   or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation
