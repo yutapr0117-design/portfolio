@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -192,26 +193,44 @@ def live_cases(script: Path, repo: Path) -> list[dict]:
     rows = []
     with tempfile.TemporaryDirectory(prefix="acd-reviewed-live-") as tmp:
         source = Path(tmp) / "received.txt"
-        for v, (full_sha, body_sha) in LIVE.items():
-            raw = (licenses / f"ACD-{v}.txt").read_bytes()
-            assert sha(raw) == full_sha, f"public frozen source changed: {v}"
-            variants = [("full-file", raw, full_sha, 1)]
-            if body_sha:
-                # Public LF source contract: everything strictly after the sole separator.
-                assert raw.count(SEP) == 1
-                prefix, body = raw.split(SEP)
-                assert sha(body) == body_sha
-                first_line = prefix.count(b"\n") + 2
-                variants.append(("after-header", body, body_sha, first_line))
-            for form, data, expected_sha, first_line in variants:
+        # Enumerate public files independently of the CLI. LIVE keeps the original
+        # nine regression cases pinned, but must not limit the catalogue check.
+        expected = []
+        versions = []
+        for path in sorted(licenses.glob("ACD-*.txt")):
+            name = re.fullmatch(r"ACD-([0-9]+\.[0-9]+)\.txt", path.name)
+            if not name:
+                continue
+            v = name[1]
+            versions.append(path.stem)
+            raw = path.read_bytes()
+            full_sha = sha(raw)
+            variants = [("full-file", raw, 1)]
+            # Compute the byte range without importing the CLI's catalogue parser.
+            cuts = list(re.finditer(rb"(?m)^-{80}\r?\n", raw))
+            assert len(cuts) <= 1, path.name
+            body_sha = None
+            if cuts:
+                offset = cuts[0].end()
+                body = raw[offset:]
+                assert body.strip(), path.name
+                body_sha = sha(body)
+                variants.append(("after-header", body, raw[:offset].count(b"\n") + 1))
+            if v in LIVE:
+                assert (full_sha, body_sha) == LIVE[v], f"public frozen source changed: {v}"
+            for form, data, first_line in variants:
+                item = {"version": path.stem, "path": f"LICENSES/{path.name}", "form": form,
+                        "first_line": first_line, "through": "EOF", "bytes": len(data),
+                        "sha256": sha(data), "full_sha256": full_sha}
+                expected.append(item)
                 source.write_bytes(data)
                 result, report = invoke(script, repo, source)
-                assert result.returncode == 0 and report["status"] == "match", report
-                match = report["matches"][0]
-                assert (match["version"], match["form"], match["sha256"], match["first_line"]) == (
-                    f"ACD-{v}", form, expected_sha, first_line)
+                assert result.returncode == 0 and report["status"] == "match", (v, form, report)
+                assert report["matches"] == [item], (v, form, report["matches"])
                 assert source.read_bytes() == data
-                rows.append({"case": f"public-{v}-{form}", "returncode": 0, "status": "match", "unchanged": True})
+                if v in LIVE:
+                    rows.append({"case": f"public-{v}-{form}", "returncode": 0, "status": "match", "unchanged": True})
+        assert {f"ACD-{v}" for v in LIVE} <= set(versions), "missing historical frozen text"
         draft = working.read_bytes()
         forms = [("full", draft)] + ([("body", draft.split(SEP, 1)[1])] if SEP in draft else [])
         for label, data in forms:
@@ -222,8 +241,13 @@ def live_cases(script: Path, repo: Path) -> list[dict]:
             rows.append({"case": f"public-draft-{label}-excluded", "returncode": 1, "status": "no-match", "unchanged": True})
         result, report = invoke(script, repo, None)
         assert result.returncode == 0 and report["status"] == "catalogue-ok", report
-        assert set(report["versions_checked"]) >= {f"ACD-{v}" for v in LIVE}
-        rows.append({"case": "public-catalogue", "returncode": 0, "status": "catalogue-ok", "unchanged": True})
+        assert sorted(report["versions_checked"]) == versions, "catalogue versions differ"
+        assert report["forms_checked"] == len(expected), "catalogue form count differs"
+        assert len(report["candidates"]) == len(expected), "missing or extra catalogue entry"
+        for item in expected:
+            assert item in report["candidates"], (item["version"], item["form"], "catalogue record differs")
+        rows.append({"case": "public-catalogue", "returncode": 0, "status": "catalogue-ok",
+                     "unchanged": True, "forms_checked": len(expected), "versions_checked": versions})
     assert before == {str(p): sha(p.read_bytes()) for p in tracked}, "public source bytes changed"
     return rows
 
