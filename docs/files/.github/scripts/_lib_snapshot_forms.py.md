@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_snapshot_forms.py
 audience: ai, human, auditors
-last-updated: 2026-12-24
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/checks_license_entry.py (Check 472r) / .github/scripts/verify_dossier_quotations.py / LICENSES/rounds/README.md
 ---
 
@@ -18,6 +18,8 @@ rounds/ の写しの取り方を、頭の `Form:` の行から 3 つに読み分
 ## How
 
 `form_kind` は、頭の 3,000 字の内の `Form:` の行と字下げで続く行を読み、`NOT A BYTE COPY` を持ち *through a model* を持てば "model"、持たなければ "local"。`model_only_quotes` は、Check 472n と同じ集め方（`verify_dossier_quotations.entry_quotes`）で引用を取り、"model" の写しに在り、ほかのどの出所にも無いものを返す。確認済みの hash で解決する引用は数えない。
+
+`snapshot_sources(root)` は写しとライセンス本文だけを読み、モデル経由の個別の写しと、出所別の二つの照合用テキストを返す。入口の引用、確認済みの一覧、判定結果は含めない。通常はその都度構築し、472o の自己対照でだけ同じ資料を再利用する。
 
 ## Constraints
 

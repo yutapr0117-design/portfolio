@@ -53,14 +53,9 @@ def form_kind(text: str) -> str:
     return "model" if re.search(r"through a model", flat) else "local"
 
 
-def model_only_quotes(root: str = ".") -> tuple[int, list[tuple[str, str, str]]]:
-    """(入口の引用の数, [(冊:行, 引用の頭, 当たっている写しの名)]) —— モデルを通した片にしか当たらない引用。"""
-    here = os.path.dirname(os.path.abspath(__file__))
-    if here not in sys.path:
-        sys.path.insert(0, here)
+def snapshot_sources(root: str) -> tuple[list[tuple[str, str]], str, str]:
+    """引用の照合先だけを組み立てる。通常の検査では呼ぶたびに資料を読み直す。"""
     import verify_dossier_quotations as v
-    entry = v.entry_quotes(root)
-    keys, own = v.read_entry_manifest(root)
     model, other = [], []
     for path in sorted(glob.glob(f"{root}/LICENSES/rounds/*.txt")):
         text = open(path, encoding="utf-8", errors="replace").read()
@@ -70,6 +65,18 @@ def model_only_quotes(root: str = ".") -> tuple[int, list[tuple[str, str, str]]]
             other.append((os.path.basename(path), v.source_norm(open(path, encoding="utf-8", errors="replace").read())))
     model_blob = " || ".join(t for _f, t in model)
     other_blob = " || ".join(t for _f, t in other)  # present は出所を " || " でつないだ 1 本で受ける
+    return model, model_blob, other_blob
+
+
+def model_only_quotes(root: str = ".") -> tuple[int, list[tuple[str, str, str]]]:
+    """(入口の引用の数, [(冊:行, 引用の頭, 当たっている写しの名)]) —— モデルを通した片にしか当たらない引用。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import verify_dossier_quotations as v
+    entry = v.entry_quotes(root)
+    keys, own = v.read_entry_manifest(root)
+    model, model_blob, other_blob = snapshot_sources(root)
     out = []
     for quote, loc in entry.items():
         if v.entry_key(quote) in keys or v.norm(quote) in own:

@@ -392,15 +392,33 @@ def _self_test() -> int:
             loaded[key] = real_load(root, cache)
         return loaded[key]
 
+    # 472r が読む rounds/ とライセンス本文も、下で差し替える submission.md の行とは独立。
+    # 自己対照の間だけ照合先を共用する。引用と manifest は毎回読み、各引用の出所を判定する。
+    import _lib_snapshot_forms as forms
+    from functools import lru_cache
+    real_sources = forms.snapshot_sources
+    snapshot_blobs, snapshot_hits = [], {}
+
+    @lru_cache(maxsize=1)
+    def sources_once(root):
+        model, model_blob, other_blob = real_sources(root)
+        # present_once が参照を保持する束だけに既存のメモを使う。個々の写しは従来どおり照合する。
+        snapshot_blobs.extend((model_blob, other_blob))
+        return model, model_blob, other_blob
+
     def present_once(quote, blob):
-        # 覚えるのは loaded が持つ blob だけ (2026-12-23・採掘の指摘): id が使い回されないのは blob が loaded に残るから。一時の blob
+        # 覚えるのは loaded と snapshot_blobs が持つ blob だけ (2026-12-23・採掘の指摘): id が使い回されないのは参照が残るから。一時の blob
         #   (at_provenance の present(quote, norm(r.stdout)) のような) は解放の後に同じ id を次の文字列が取りうるので、覚えずに渡す
-        if not any(blob is b for b in loaded.values()):
+        if any(blob is b for b in loaded.values()):
+            memo = found
+        elif any(blob is b for b in snapshot_blobs):
+            memo = snapshot_hits
+        else:
             return real_present(quote, blob)
-        key = (quote, id(blob))   # blob は loaded が持ち続けるので id は使い回されない
-        if key not in found:
-            found[key] = real_present(quote, blob)
-        return found[key]
+        key = (quote, id(blob))
+        if key not in memo:
+            memo[key] = real_present(quote, blob)
+        return memo[key]
     # 固定した前の consumer の 472l は材料を親の 1 冊 (SUBMISSION-MATERIALS.md) だけから読む。2026-12-23 に親の §1c (OSI の
     #   FAQ の段) を分冊 -CASE へ移したので、前の側には移す前の 1 冊の形 (親 + CASE) で渡す —— 渡さないと前の側だけ 472l が
     #   件数の 8 を割り、472o の対照が 472l の偽の False で落ちる (#12396 の Check 489)。今の側は glob で両方を読む
@@ -429,7 +447,8 @@ def _self_test() -> int:
 
             reading[0] = mode
             with patch.object(Path, "read_text", substituted_read), patch.object(vdq, "load_sources", load_once), \
-                    patch.object(vdq, "present", present_once):
+                    patch.object(vdq, "present", present_once), \
+                    patch.object(forms, "snapshot_sources", sources_once):
                 consumer(SimpleNamespace(ROOT=root, check=check))
             required = {f"Check 472{letter}" for letter in "lmnop"}
             if set(outcomes) != required:
@@ -444,6 +463,9 @@ def _self_test() -> int:
         raise AssertionError("self-test modified the repository submission")
     if loads != [(str(root), False)] or not found:
         raise AssertionError(f"472n の照合先を 1 度だけ読む memo が働いていない: loads={loads}, present={len(found)}")
+    info = sources_once.cache_info()
+    if info.misses != 1 or info.hits != len(consumer_cases) - 1 or not snapshot_hits:
+        raise AssertionError(f"472r の照合先の構築は 1 回、引用の照合は現行側の全例で必要: {info}")
     print(json.dumps({"consumer_controls": evidence}, ensure_ascii=False))
     print(f"self-test: {count} passed (8 actual consumer cases, before and after)")
     return 0

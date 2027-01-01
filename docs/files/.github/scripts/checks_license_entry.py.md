@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_entry.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2026-12-29
 canonical-ref: .github/scripts/checks_license_submission.py (Check 472 の本体) / docs/architecture/check-repository-consistency-map.md (472)
 ---
 
@@ -39,6 +39,8 @@ Check 472p は `submission_gate.canonical_attachment_row` で欄の一意性と�
 - 完了状態の判定は 472c と `_lib_review_commands.py` を共有し、同じ Check から doctest を実行する。欄の対象選択と、利用可能な hash 道具への従来の代替は維持する。
 - 472m は `the licence` の行を一意に読み、そのリンク先の本文を `prepare_version_freeze.size()` と同じ範囲（凍結の説明ヘッダを除き、題名から）で数える。表の数と合計だけを互いに合わせても通らない。ドシエ全体の倍率の分母も、この本文の実測を使う。
 - 本文の欠損・空・複数の licence 行は照合不能として止める。本文の固定・hash を書き換えず、誤った申告を直す。正常・偽の語数・重複行・空本文・説明ヘッダの対照を 472m 内で毎回実行する。
+
+- Check 489 の 472o 自己対照では、変えるのは提出材料の文だけである。472r が読む写しとライセンス本文の束をこの自己対照の中でだけ一度組み立て、472n と同じ方法で束と引用の照合結果を再利用する。現行側の8例すべてで引用と manifest を読み、判定を行う。通常の検査や別の実行に結果を持ち越さない。
 
 ## Change impact
 
