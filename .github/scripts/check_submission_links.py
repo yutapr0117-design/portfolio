@@ -166,12 +166,17 @@ def check_url(value: str, timeout: float, request=request_once) -> dict:
             if len(locations) != 1 or not locations[0]:
                 return dict(result='ambiguous-redirect', hops=hops)
             location = locations[0]
-            # urljoin() strips tabs/newlines and repairs a one-slash scheme before
-            # allowed_url() can inspect it; reject those raw targets first.
-            if (any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in location)
-                    or re.match(r'^https?:/(?!/)', location, re.I)):
+            # urljoin strips control characters and may silently supply the
+            # original host for a malformed absolute or network-path reference.
+            if '\\' in location or any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in location):
                 return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
-            current = urljoin(url, location)
+            try:
+                target = urlsplit(location)
+                if (target.scheme or location.startswith('//')) and not target.netloc:
+                    return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
+                current = urljoin(url, location)
+            except ValueError:
+                return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
             continue
         return dict(result='http-status', status=status, hops=hops)
     return dict(result='redirect-limit', hops=hops)

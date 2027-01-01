@@ -132,13 +132,20 @@ def main() -> int:
             rc, data, calls, _ = run(root, ['--check'])
             check('missing inventory fails before network', rc == 2 and not calls and data['result'] == 'input-unconfirmed')
 
-    for status in (301, 302, 303, 307, 308):
-        calls = []
-        def redirect(url, timeout):
-            calls.append(url)
-            return (status, [B], False) if url == A else (200, [], True)
-        result = c.check_url(A, 5, redirect)
-        check('follow allowed redirect ' + str(status), result['result'] == 'http-200' and calls == [A, B])
+        canonical = 'https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt'
+        sources(canonical, B)
+        for location in ['ACD-1.\t6.txt', 'https:ACD-1.6.txt', '///portfolio/LICENSES/ACD-1.6.txt',
+                         'https://[' + SECRET]:
+            def malformed(url, timeout):
+                return (302, [location], False) if url == canonical else (200, [], True)
+            rc, data, calls, _ = run(root, ['--check'], malformed)
+            first, second = data['results']
+            check('no repaired target or lost report ' + repr(location), rc == 1
+                  and not data['all_urls_http_200'] and calls == [canonical, B]
+                  and first['result'] == 'not-requested' and first['reason'] == 'invalid-redirect-location'
+                  and first['hops'] == [dict(url=canonical, status=302)]
+                  and second['result'] == 'http-200' and SECRET not in json.dumps(data))
+
     relative_calls = []
     def relative_redirect(url, timeout):
         relative_calls.append(url)
@@ -147,7 +154,7 @@ def main() -> int:
     check('follow allowed relative redirect',
           relative_result['result'] == 'http-200'
           and relative_calls == [B, 'https://opensource.org/licenses/CERN-OHL-P-2.0'])
-    for location in [B + '\\t', 'https:/github.com/yutapr0117-design/portfolio']:
+    for location in [B + r'\t', B + '\t', 'https:/github.com/yutapr0117-design/portfolio']:
         calls = []
         def malformed_redirect(url, timeout, location=location):
             calls.append(url)
@@ -157,6 +164,14 @@ def main() -> int:
               result['result'] == 'not-requested'
               and result['reason'] == 'invalid-redirect-location'
               and calls == [A])
+
+    for status in (301, 302, 303, 307, 308):
+        calls = []
+        def redirect(url, timeout):
+            calls.append(url)
+            return (status, [B], False) if url == A else (200, [], True)
+        result = c.check_url(A, 5, redirect)
+        check('follow allowed redirect ' + str(status), result['result'] == 'http-200' and calls == [A, B])
     for location in ['http://localhost/private', 'https://127.0.0.1/private',
                      'https://github.com/login', B + '?token=' + SECRET,
                      'https://user:' + SECRET + '@opensource.org/licenses/review-process']:
