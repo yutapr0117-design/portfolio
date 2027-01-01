@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-05",
+  "topic": "新規基準3・出力の権利",
+  "question": "出力に含まれる原作の権利と新たな出力自体の権利を切り分ける",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.objection-map-reasoning.md",
+  "source_lines": [
+    80,
+    80
+  ],
+  "predecessor_index": 161,
+  "predecessor_sha256": "0f4e719d2933454182f974a4e755c8d20fd69dafdf7b5d8466704bdbc4f36738",
+  "context_sha256": "0f4e719d2933454182f974a4e755c8d20fd69dafdf7b5d8466704bdbc4f36738",
+  "before": "- The clause that names output says the opposite of a reservation: under §6.4 *\"no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of\"* an output, to the fullest extent the law permits.",
+  "after": "- The Dedicator promises not to assert Covered Rights over use of a Result (§2.5(a)). If generated documentation reproduces a source file, that copy remains the Work (§1.8). Sections 5.5 and 5.6 distinguish the surrounding material. Nothing in this argument determines whether new rights arise in the rest of the output.",
+  "reason": "旧説明の出力について一切請求が生じないという読みに、1.8の不主張条項を当てると、生成者が別途作った素材の権利まで消えて見えます。",
+  "control": "生成物に原作の一部がそのまま入る例で、原作部分、その他の出力、献呈者が約束した不主張の対象をそれぞれ示すこと。",
+  "clauses": {
+    "1.8": "80bc8b718c100d52b0a0dca656d6bc111b2a0580466de9e1807876b25f84a025",
+    "2.5": "7b28947e38215f1db3c1e2d4a60f6e7cc2635755613c571ad1f0297d7dd3bf47",
+    "5.5": "28a88585253705b013e3ce85249ae1c9db5ecabbb76fba89106d45e896270b84",
+    "5.6": "1a7758b7bde608532bce6357459914ff3101c6f74d18bdfcf8033ba6298d2abe"
+  }
+}
