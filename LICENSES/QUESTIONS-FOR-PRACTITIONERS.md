@@ -116,6 +116,8 @@ automated system reading the Work can determine what this Dedication does not co
 expression per file, a REUSE `.license` file, a field in a dataset card, a manifest — and should
 the text name one, or is naming none the right choice because the formats change?
 
+A manifest excludes the final letter of `A猫B`. Counting from zero, `B` starts at byte 4 in UTF-8 and at Unicode code point index 2. If a manifest gives only the number 2, what does your loader exclude? Can it flag the missing unit before treating the rest as covered? The example tests precision within one record. Section 2.6 prescribes no offset convention.
+
 ---
 
 ## How to answer
