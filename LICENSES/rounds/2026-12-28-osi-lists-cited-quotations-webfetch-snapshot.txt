@@ -1,0 +1,115 @@
+Source: https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/
+        https://lists.opensource.org/pipermail/license-review_lists.opensource.org/
+        https://opensource.org/blog/criteria-review-begins-by-license-consistency-working-group-to-update-licenses-to-current-standards
+Law: Messages in the public archives of license-discuss and license-review, and one post on the OSI blog. Not a statute
+Articles: O1: McCoy Smith, license-discuss, Fri Aug 7 15:31:16 UTC 2026, O2: Rob Landley, license-discuss, Fri Aug 7 15:47:00 UTC 2026, O3: Rob Landley, license-discuss, Wed Oct 14 16:21:02 UTC 2026, O3: Josh Berkus, license-discuss, Wed Oct 14 16:53:03 UTC 2026, O14: Pamela Chestek, license-discuss, Sun Mar 29 22:04:36 UTC 2026, O19: Bruce Perens, license-discuss, Sat Apr 6 19:57:58 UTC 2024, O21: Pamela Chestek, license-review, Fri Sep 11 17:33:07 UTC 2026, O32: McCoy Smith, license-discuss, Thu Oct 2 15:01:05 UTC 2025, O34: Bradley M. Kuhn, license-review, Thu Nov 22 16:55:52 UTC 2018, O37: Pamela Chestek, license-review, Tue Jun 16 18:24:15 UTC 2020 (the committee's recommendation on the Unlicense), O52: Richard Fontana, license-review, Sun Apr 13 17:19:11 UTC 2014, O66: Shuji Sado, license-review, Sat Jan 24 01:18:55 UTC 2026, O70: Carlo Piana, license-review, Mon Feb 24 08:00:03 UTC 2025, O88: Brian Behlendorf, license-discuss, Wed May 23 10:00:40 UTC 2007, First paragraph: Richard Fontana, license-discuss, Wed Mar 20 19:32:44 UTC 2019, First paragraph: Pamela Chestek, license-discuss, Wed Mar 20 20:38:41 UTC 2019, Record page: Russ Nelson, license-review, Wed Apr 4 06:07:40 UTC 2012, Record page: Josh Berkus, opensource.org blog, October 3, 2023, Record page: McCoy Smith, license-review, Wed Dec 18 16:05:08 UTC 2024, Record page: Lawrence Rosen, license-discuss, Wed Oct 3 19:44:33 UTC 2012, Record page: Karl Fogel, license-review, Mon Jun 30 16:40:53 UTC 2014, Record page: Allison Randal, license-review, Sun Jul 26 20:51:08 UTC 2015, Submission packet: Shuji Sado, license-discuss, Sat Mar 23 02:48:20 UTC 2024 (23 sections below; 53 lines of verbatim passages, 25 note lines)
+Retrieved: 2026-12-28 23:29:00 UTC by Claude Duet, with the WebFetch tool, one page at a time.
+Form: NOT A BYTE COPY. The fetch tool returns the text through a model. Only passages it returned as verbatim
+        quotes are kept; anything it summarised is left out. Re-fetch and compare before relying on the exact wording.
+Body-SHA256: c533b152d7341930fd99b239ee630bfb5527cca6be005dc9c003a8b3c787ed70 (of this file's text below the rule, not of the official source)
+Applied to: ACD-1.4 Sections 3.1, 4.1
+
+WHAT THIS FILE IS NOT. It is not legal advice and not a statement about ACD.
+
+----- begin fetched passages -----
+===== O1: McCoy Smith, license-discuss, Fri Aug 7 15:31:16 UTC 2026 =====
+(Note) The page address of each message stands under its heading. How these passages were asked for, for the whole file: the tool was given the page address and a topic, or one or more words to look for, and not our quotation. For O34, O37, O66 and McCoy Smith 2024 a second request named the opening or closing words of the sentence. The tool returns a long sentence in pieces of under 125 characters, kept here one to a line. For some pages it reported a stored copy.
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-August/022594.html
+"Although you say you've "tried your best" without the use of a lawyer, I think"
+"if you want to propose something that has any chance of being useable, and approvable,"
+"you'd likely need to have the help of a lawyer."
+"Waivers/disclaimers of IP rights are quite complex, particularly given international laws in that regard,"
+"and trying to do this on your own isn't likely to result in something functional."
+===== O2: Rob Landley, license-discuss, Fri Aug 7 15:47:00 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-August/022595.html
+"could you explain why you're doing another one?"
+===== O3: Rob Landley, license-discuss, Wed Oct 14 16:21:02 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-October/022613.html
+"The patent grant part kinda REALLY WANTS the attribution."
+"A patent grant with zero attribution seems equivalent to abandoning the patent."
+===== O3: Josh Berkus, license-discuss, Wed Oct 14 16:53:03 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-October/022614.html
+"It's not the goal of the OSI to have licenses for every possible combination of conditions"
+===== O14: Pamela Chestek, license-discuss, Sun Mar 29 22:04:36 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2026-March/022556.html
+"It seems that you are trying to do three different things with one document"
+===== O19: Bruce Perens, license-discuss, Sat Apr 6 19:57:58 UTC 2024 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2024-April/022245.html
+"CC0 was never all that strong. It is probably going to be parsed in court as a dedication to the public domain"
+(Note) The tool put the closing quotation mark after "domain" and gave the rest of the sentence, rather than a contract, outside it. In an earlier fetch the same day it returned, as a quote, the line below.
+"as a dedication to the public domain rather than a contract."
+"There is thus some question of how binding the terms could be on the grantor."
+===== O21: Pamela Chestek, license-review, Fri Sep 11 17:33:07 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-September/006264.html
+"You're putting the burden on the potentially wronged party to limit their choices"
+"You are also assuming the licensee has knowledge that will allow them to make an informed choice, but that's not the reality."
+"The OpenMDW-1.1 licensee is asked to agree to the license without having any knowledge"
+===== O32: McCoy Smith, license-discuss, Thu Oct 2 15:01:05 UTC 2025 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2025-October/022405.html
+"I've always thought there was room for a CC-0 less the disclaimer of patent rights."
+"I wouldn't counsel you try to do this yourself."
+"It's something I think that CC should do (CC0-2.0?)"
+===== O34: Bradley M. Kuhn, license-review, Thu Nov 22 16:55:52 UTC 2018 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2018-November/003842.html
+"Brendan's comments caused me to realize that OSI really does need to trust the license steward"
+"when an upgrade clause is in play."
+"I do think OSI should consider who the license steward is"
+"and what their motivations are as part of the license approval process."
+===== O37: Pamela Chestek, license-review, Tue Jun 16 18:24:15 UTC 2020 (the committee's recommendation on the Unlicense) =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2020-June/004890.html
+"The lawyers who opined on the issue, both US and non-US, agreed that the document would most likely be"
+"interpreted as a license and that the license met the OSD."
+"It is therefore recommended for approval."
+===== O52: Richard Fontana, license-review, Sun Apr 13 17:19:11 UTC 2014 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2014-April/002104.html
+"I almost feel like you wrote three different licenses here and combined them into one."
+===== O66: Shuji Sado, license-review, Sat Jan 24 01:18:55 UTC 2026 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2026-January/005998.html
+"Before a full OSD review, it would help to provide either a redline against GPLv3/AGPLv3"
+"or a short "innovations only" excerpt, along with a brief explanation of why existing OSI-approved licenses"
+"plus additional permissions/exceptions or guidance cannot achieve the same goals."
+===== O70: Carlo Piana, license-review, Mon Feb 24 08:00:03 UTC 2025 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2025-February/005681.html
+"Also, I would strongly advise against using "term", which would imply a time-based agreement of an unlimited duration,"
+"which in my jurisdiction, at least, would imply that you can terminate it with reasonable notice."
+===== O88: Brian Behlendorf, license-discuss, Wed May 23 10:00:40 UTC 2007 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2007-May/012793.html
+"I now would not encourage people to vote against its approval."
+"as I disagree that it adds clarity to the scope of the patent grant"
+===== First paragraph: Richard Fontana, license-discuss, Wed Mar 20 19:32:44 UTC 2019 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2019-March/020370.html
+"If the submitter is responsible for maintaining the PEP document,"
+"how can bias be avoided or minimized in the content of the document?"
+===== First paragraph: Pamela Chestek, license-discuss, Wed Mar 20 20:38:41 UTC 2019 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2019-March/020372.html
+"I was thinking that the public nature of the document would keep the recordkeeper honest."
+"the person with primary responsibility for its currency and completeness doesn't have to have final authority on its accuracy"
+"That lesser burden could reside in a volunteer third party or board member."
+===== Record page: Russ Nelson, license-review, Wed Apr 4 06:07:40 UTC 2012 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2012-April/001742.html
+"It's a good summary. Well done, Karl."
+===== Record page: Josh Berkus, opensource.org blog, October 3, 2023 =====
+(Note) https://opensource.org/blog/criteria-review-begins-by-license-consistency-working-group-to-update-licenses-to-current-standards
+"provisions like patent grants have been shown to be necessary."
+"We’ve also learned the value of non-proliferation."
+===== Record page: McCoy Smith, license-review, Wed Dec 18 16:05:08 UTC 2024 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2024-December/005597.html
+"Let's remember that CC-0 is also a public domain dedication and a license."
+"I sort of feel like it is not necessarily fatal to have the two concepts together in a single "license," but"
+"CC-0 makes it clearer that it operates in the way above -- complete dedication to public without restriction"
+"in places where that can be done, otherwise extremely permissive license without restrictions --"
+"and this license really doesn't."
+"So I sort of feel like that problem could be fixed with some redrafting along the lines of how CC-0 does it,"
+===== Record page: Lawrence Rosen, license-discuss, Wed Oct 3 19:44:33 UTC 2012 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2012-October/018004.html
+"That was my incentive to write section 16 of those licenses, which declared authorship but disclaimed control over changes."
+===== Record page: Karl Fogel, license-review, Mon Jun 30 16:40:53 UTC 2014 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2014-June/002183.html
+"I worry about building trademark-law-type provisions into licenses that are really about copyright"
+===== Record page: Allison Randal, license-review, Sun Jul 26 20:51:08 UTC 2015 =====
+(Note) https://lists.opensource.org/pipermail/license-review_lists.opensource.org/2015-July/002385.html
+"This is item #8 of the Open Source Definition, "License Must Not Be Specific to a Product"."
+===== Submission packet: Shuji Sado, license-discuss, Sat Mar 23 02:48:20 UTC 2024 =====
+(Note) https://lists.opensource.org/pipermail/license-discuss_lists.opensource.org/2024-March/022239.html
+"the Blue Oak license is not open source, at least not in Japan."
+"It is possible for an author to exercise author's moral rights to stop third parties from modifying the program."
