@@ -73,14 +73,20 @@ def _quote_body(text: str) -> str:
 
 
 def _draft_quote_present(quote: str, source: str | None) -> bool:
-    """省略の前後の全断片が、同じ本文に同じ順序・単語境界で在ること。"""
+    """省略の前後の全断片が、同じ本文に同じ順序・単語境界で在ること。
+
+    >>> _draft_quote_present("the Dedicator", "the Dedicator’s covenant")
+    False
+    >>> _draft_quote_present("the Dedicator’s", "the Dedicator’s covenant")
+    True
+    """
     parts = _parts(quote)
     if source is None or not parts:
         return False
     position = 0
     for part in parts:
-        left = r"(?<![\w'-])" if part[0].isalnum() else ""
-        right = r"(?![\w'-])" if part[-1].isalnum() else ""
+        left = r"(?<![\w'’-])" if part[0].isalnum() else ""
+        right = r"(?![\w'’-])" if part[-1].isalnum() else ""
         match = re.compile(left + re.escape(part) + right).search(source, position)
         if match is None:
             return False
