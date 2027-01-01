@@ -1,0 +1,43 @@
+ACD 1.8 working text | ACD-REASON18-40 | Section 7.2(a)
+相続財産を分割した後の中間承継でも引き継ぐ範囲を明示する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L412-L414
+新規基準 1・2 | https://opensource.org/licenses/review-process
+
+Problem
+最初に遺産管理者が取得し、その後に受遺者へ移った資産がある。from the Dedicator を直接取得だけと読むと、§7.5の列挙に入らない約束について中間移転が問題になる。
+
+Reading for review
+Trace the same acquired interest through the estate. This proposal addresses the
+source of the asset rather than imposing obligations on every recipient of a
+copy. Test paragraph (b) separately for its listed transactions.
+
+Cost and counterexample
+A remote successor may have fewer records and less notice. Preserve the
+legal-effect limit at the start of Section 7.2. Reject a reading that would
+capture the successor’s pre-existing portfolio.
+
+採否の判断
+祖先から引き継いだ対象資産と受遺者が自分で作った別資産を区別し、通常の頒布を財産の包括承継として扱わない。
+
+Trial word count  5249 -> 5251 (+2)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/40-split-succession.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -411,5 +411,5 @@
+
+-       (a)  the Dedicator's successors, assigns, heirs, and personal
+-            representatives, as to what they acquire from the Dedicator after
+-            this Dedication is applied;
++       (a)  the Dedicator's successors, assigns, heirs and personal
++            representatives, as to what they acquire after application directly
++            or through intervening successors from the Dedicator;
+
