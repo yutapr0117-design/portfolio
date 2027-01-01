@@ -66,7 +66,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 
 - `… any act of acceptance by You. {+To hold a permission granted here,+} You need not {+know of this Dedication,+} sign, register, notify, request, or agree …`
 - `… do can cause You to lose [-a permission granted here.-] {+one.+}`
-- Changes: [1.1#10](#v11-10), [1.4#7](#v14-7)
+- Changes: [1.1#10](#v11-10), [1.4#7](#v14-7) · [1.0 §2.3](ACD-1.0.txt#L116-L119) dispenses with acceptance. [1.4 §2.3](ACD-1.4.txt#L149-L152) expressly addresses knowledge. If a mirror omits the notice, must a user learn the terms before the first run for [§4.6](ACD-1.4.txt#L257-L263) to apply?
 
 ### Section 2.4
 
