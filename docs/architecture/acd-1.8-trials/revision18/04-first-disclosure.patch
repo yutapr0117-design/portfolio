@@ -1,0 +1,21 @@
+ACD-REVISION18-04   §1.5   公表前の実演を巡る三つの人格的利益を同じ構文で並べる
+OpenAI Codex (ChatGPT) · AI-generated · 未採決の条文候補
+
+対象   https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L52-L55
+基準   新規基準 3・4   https://opensource.org/licenses/review-process
+語数   +1（空白区切り）
+理由   rights to identification の直後に不定詞が続くため、異議申立てと初回公表の制御が本人確認の目的にも読める。
+反例   氏名を表示した録音を初めて公表する。表示済みでも初回公表に係る権利を §2.6 の検討から落とさない。
+不利益・留保   列挙の範囲を維持する案。実演者に各権利が存在するとの保証はなく、受け手に新たな救済はない。
+
+本文役の比較用。上の版の作業用コピーで git apply --check を行う。
+本案のみで採用・法的効果・OSI 適合を確定しない。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -51,3 +51,3 @@
+ 
+-  1.5  "Moral Rights" means authors' and performers' rights to identification,
++  1.5  "Moral Rights" means authors' and performers' rights to be identified,
+        to object to derogatory treatment and to control first publication, and
