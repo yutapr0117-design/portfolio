@@ -442,12 +442,7 @@ The seller has no sublicensing step to perform for the buyer.
   but gives the other licensee less protection against the attempt. This comparison does not decide
   the separate contract's validity or establish a wider patent grant.
 
-**Closest on "permissive, one condition, express patent grant": UPL-1.0, BlueOak-1.0.0 and
-BSD-2-Clause-Patent.** **This is the question a reviewer is most likely to ask first — "why
-not one of these?" — and until 2026-09-25 this section did not answer it.** All three are
-approved and grant patents expressly. The shorthand "one condition" is misleading here.
-The notices require different material, and BlueOak-1.0.0 also requires agreement to its
-rules under *Acceptance*.
+**Which permissive patent grant already fits the distribution?** UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent all grant patents expressly. Compare three decisions. Must the recipient agree to rules before relying on the licence? What must travel with a copy? What happens to the grant if a notice is missing? BlueOak expressly addresses all three. The short binary example below isolates the second. This comparison was first added on 2026-09-25.
 
 | | Condition | Patent grant reaches | Also |
 |---|---|---|---|
