@@ -2,7 +2,7 @@
 file: docs/architecture/acd-1.8-trials/CANDIDATE-2.3-MIXED-TRAINING-FEATURE.md
 audience: 票の材料 / 審査者 / 次のセッションの実装者
 status: candidate only; not adopted; not submitted
-canonical-ref: ACD-1.8-DRAFT.txt §1.7, §1.8, §2.3(b), §8.4
+canonical-ref: ACD-1.8-DRAFT.txt §1.7, §1.8, §2.3(b)
 ---
 
 # Candidate: mixed-training feature boundary in §2.3(b)
@@ -12,6 +12,14 @@ frozen text, the submission target, the applied version, or the result of
 any review. The question is whether a model feature can be treated as
 learned from the Work when the same feature is independently supplied by
 other material in the same processing run.
+
+## Version boundary
+
+ACD-1.8's operative patent-grant clause is §2.3(b). ACD-1.4's
+submission-target comparison may use a different clause numbering,
+including §8.4 in its comparison materials. Those clause numbers are not
+interchangeable. This candidate analyzes only the ACD-1.8 §2.3(b) boundary
+and does not amend any ACD-1.4 submission text.
 
 ## The existing boundary
 
@@ -65,8 +73,8 @@ language, not a new legal test.
 
 This blocks the clearest automatic-extension reading. Its cost is that
 “independently supplies” may be difficult to establish for a distributed
-training process, and it must not exclude a feature to which the Work made a
-real contribution.
+training process, and it must not exclude a feature to which the Work made
+a real contribution.
 
 ### Option 3 — leave the text unchanged and disclose the unresolved limit
 
@@ -89,17 +97,19 @@ whether the existing words are sufficiently clear.
 - This candidate does not license a Patent Claim the Dedicator does not
   control, does not turn a Result into a copy of the Work, and does not
   decide whether a claim is infringed under applicable law.
-- The candidate does not extend §8.4 to a model whose relevant feature is
-  supplied only by independent material. Conversely, it does not promise
-  that a Work-specific contribution can be disproved merely because the
-  run was mixed.
+- The candidate does not create an additional ACD-1.4 §8.4 grant, or extend
+  the ACD-1.8 §2.3(b) grant to a model whose relevant feature is supplied
+  only by independent material. Conversely, it does not promise that a
+  Work-specific contribution can be disproved merely because the run was
+  mixed.
 
 ## Verification performed
 
 At the base commit cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e:
 
-1. Read the operative text of §1.7, §1.8, §2.3(b), and §8.4 in
-   docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt.
+1. Read the operative text of ACD-1.8 §1.7, §1.8, and §2.3(b) in
+   docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt. The draft has no
+   §8.4; any ACD-1.4 §8.4 reference is kept explicitly version-scoped.
 2. Confirmed that this file is under docs/architecture/acd-1.8-trials/,
    so it is a trial note and not a LICENSES/ text.
 3. Confirmed that LICENSES/FROZEN.md, LICENSE, and
