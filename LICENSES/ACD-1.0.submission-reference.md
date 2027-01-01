@@ -369,7 +369,7 @@ CAL-1.0 §3.1(a) grants permission to *"take any action with the Work that would
 does reach a sui generis database right, expressly and without naming it. **So it is not true
 that no approved licence reaches these rights.** (Nor is it true that none treats a database as licensed material:
 WordNet grants *"Permission to use, copy, modify and distribute this software and database"*,
-though it names no right beyond that list; a full-text scan of the 141 approved licences finds
+though it names no right beyond that list. [WordNet 3.0](https://opensource.org/license/wordnet) requires its notices and statements even on copies modified for internal use. A recipient making a private working copy under ACD-1.4 §10.2 need not retain a notice. That operational difference does not establish the scope of a database right. A full-text scan of the 141 approved licences finds
 `sui generis` and `database right` in none —
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
