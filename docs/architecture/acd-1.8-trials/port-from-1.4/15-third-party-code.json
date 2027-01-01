@@ -1,0 +1,27 @@
+{
+  "id": "ACD-PORT18-15",
+  "topic": "OSD 9・他ソフトへの波及",
+  "question": "隣接配布と意図的な寄与で第三者コードの権限がどう違うかを示す",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    132,
+    137
+  ],
+  "predecessor_index": 1201,
+  "predecessor_sha256": "8353e8ac44e0922a6036fc8a4a62e1d9e00b708bb521e2bf2d2c82068b78f0e4",
+  "context_sha256": "1d32853c0cbf7633327015813db21ea79194a3a3032184dd1f213164d8b3505a",
+  "before": "ACD-1.4 has a sentence of the same kind (§2.6), so the question comes to us, and\n  a definition does not answer it by itself: §1.9 says *\"any work of authorship\"*, which includes a separate work that is not derivative. Our answer is whose\n  rights move. A person who sends material on purpose *\"for inclusion in the Work\"* (§1.9) dedicates only the rights that person holds in it (§1.4), and\n  can keep those out by saying so when sending it (§2.6). Anyone else's rights in the material are untouched (§2.7), so the sender dedicates\n  nobody else's rights. Software that is only shipped beside the Work is never a Contribution. The approved Apache-2.0\n  is close in form: its definition also begins",
+  "after": "The trial’s §1.11 can reach independent material. Packing a separate editor alongside the tool does not itself submit it for inclusion or require licensing it (§4.2). Intentional submission under the required advance notice can engage §10.4, subject to exclusions. A person submitting without the editor owner’s authority cannot by that act make the owner a Dedicator (§§1.3 and 6.1). With authority, an independent editor can enter by that route. The breadth of the definition remains open to review. The approved Apache-2.0 takes a different starting point. Its definition begins",
+  "reason": "旧表の「権利者だけが持ち込む」という前提は現行資料で訂正されています。提出できる者の定義と、他人を代理して権利を処分できることを分けます。",
+  "control": "同じ独立エディタを同梱する場合、権限なしに寄与する場合、権限を得て意図的に提出する場合を区別し、独立著作物が寄与に含まれる懸念を残すこと。",
+  "clauses": {
+    "1.11": "a4f8ce7211683882a7b6bd87320c49eaa435033d689b8453d8240d8dc3afd7bb",
+    "10.4": "abdb18eadb6d2b3078d8a5058abcfd2d98a9fbcce188a180ac20284d18bbf1de",
+    "1.3": "91ccabe19496b82618032c493d0b5f8ab9c3d0201134098bf25b19749a171a75",
+    "6.1": "9034915b265a503d1c5f01c0b57516f14263f166795f9b1b01ca70b7f1f1ab59",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2"
+  }
+}
