@@ -1,0 +1,47 @@
+ACD 1.8 working text | ACD-REASON18-08 | Section 1.5
+初回公表後に著作者が回収を求める権利を人格権の例に含める
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L51-L55
+OSD 3・4 | https://opensource.org/osd
+
+Problem
+翻訳版を公開した後、原著者が考えを変え、公表前の同意とは別に著作者としての回収を求めた。control first publication だけを例示すると、後発の権利を§2.6の外に読む誘因がある。
+
+Reading for review
+Put withdrawal in the examples only where the law confers a personal right in
+that capacity. The example directs a reader to the waiver, consent and covenant
+separately. It does not decide whether local law gives effect to any of them.
+
+Cost and counterexample
+An author may see an additional personal interest called out for waiver. A right
+to recall a defective physical product or end a supply contract must remain
+outside the example.
+
+採否の判断
+著作者としての回収と、製造物の欠陥を理由にした回収を入れ替える。後者を人格権として処理せず、前者も強行法より優先すると書かない。
+
+Trial word count  5249 -> 5249 (0)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/08-recall.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -50,7 +50,7 @@
+
+-  1.5  "Moral Rights" means the rights of authors or performers to be
+-       identified, to object to derogatory treatment and to control first
+-       publication, and all other rights of a personal character conferred on
+-       them by law now or later. Moral Rights include rights the law declares
+-       inalienable.
++  1.5  "Moral Rights" means all rights of a personal character that the law now
++       or later confers on authors or performers as such. They include rights to
++       identification, to object to derogatory treatment, to control first
++       publication and to withdraw a work from circulation, even where
++       inalienable.
+
