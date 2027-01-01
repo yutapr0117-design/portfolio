@@ -46,7 +46,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
 
   1.4  "You" means every person or automated system, whether or not exercising a
        permission given here. Each permission an automated system exercises
-       extends equally to its operator and anyone it acts for.
+       extends equally to each operator of that system and each person for whom
+       it acts.
 
   1.5  "Moral Rights" means the rights of authors or performers to be
        identified, to object to derogatory treatment and to control first
