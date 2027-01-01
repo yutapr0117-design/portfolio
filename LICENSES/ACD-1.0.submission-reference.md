@@ -597,8 +597,8 @@ separate designations driven by adoption data, and this submission makes no clai
 Saying so up front is not modesty — conflating "conforms to the OSD" with "should be widely
 used" is a common way for a submission to overreach, and the honest position is the narrower one.
 
-**Timeline expectations are the reviewers', not mine.** The published process normally sets the Decision Date at 60 days after
-the first submission, or 30 days after a revision but no earlier than 60 days after the first submission, and says it may be extended
+**Timing.** Discussion on `license-discuss` starts no clock. The usual Decision Date is 60 days after the initial
+`license-review` submission or, for a revision, 30 days after resubmission, subject to a minimum of 60 days from initial submission. Extensions are possible
 ([the page, as fetched on 2026-09-14](rounds/2026-09-14-osi-normative-pages-snapshot.txt#L28)). The two licences for AI
 models that were in review this year both took longer, and in the copy of the archive we last fetched
 (2026-12-26 08:35 UTC) neither has an announced outcome. Both drew real review.
