@@ -159,7 +159,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 
   Suppose the Work teaches a lookup scheme. Three users build identical tables from it, one with a script, one with a spreadsheet and one entirely by hand.
   None of the tables copies or modifies the Work. Assume the Dedicator owns a claim on using the scheme and that using any of the three tables would otherwise infringe.
-  The script and spreadsheet each process the Work automatically under [§1.7](ACD-1.4.txt#L109-L115). Both outputs meet §8.4's origin test,
+  Assume the script and spreadsheet each read and transform the Work itself. Using a spreadsheet solely to record a hand-calculated answer would leave that premise unproven. In the first two cases there is automated processing under [§1.7](ACD-1.4.txt#L109-L115). Both outputs meet §8.4's origin test,
   and the Work teaches the infringing feature. The hand-built table lacks that automated origin. The general patent grant might still apply.
   For each table, [§8.1](ACD-1.4.txt#L388-L395) separately asks whether it derives from the Work and whether subject matter in the Work as released caused the infringement.
 
