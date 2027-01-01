@@ -97,3 +97,47 @@ def sha256_result_problem(returncode: int, stdout: str, stderr: str,
     if match.group(1) != expected:
         return f"期待 SHA-256 {expected[:12]}… / 実行 {match.group(1)[:12]}…"
     return None
+
+
+def attachment_digest_problems(page: str, raw: bytes) -> list[str]:
+    r"""472h: clone 不要の照合手順にある、役割の異なる二つの値を読む。
+
+    >>> from hashlib import sha256
+    >>> raw = b'header\n' + b'-' * 80 + b'\nterms\n'
+    >>> full, body = (sha256(x).hexdigest() for x in (raw, b'terms\n'))
+    >>> page = ('```sh\nACD_ATTACHMENT=att\nfull=' + full +
+    ...         '\nsum=$(shasum -a 256 < "$check_dir/body") || exit 1\n'
+    ...         '[ "${sum%% *}" = ' + body + ' ] || exit 1\n```\n')
+    >>> attachment_digest_problems(page, raw)
+    []
+    >>> bool(attachment_digest_problems(page.replace(body, full) + body, raw))
+    True
+    >>> bool(attachment_digest_problems(page.replace(full, body) + full, raw))
+    True
+    >>> bool(attachment_digest_problems(page + page, raw))
+    True
+    >>> bool(attachment_digest_problems(page, raw.rstrip()))
+    True
+    """
+    import hashlib
+    import re
+
+    blocks = [b for b in re.findall(r"^```sh\n(.*?)^```[ \t]*$", page, re.M | re.S)
+              if "ACD_ATTACHMENT" in b]
+    if len(blocks) != 1:
+        return [f"REVIEWERS.md の添付照合用 sh ブロックが {len(blocks)} 件 (期待 1 件)"]
+    cut = re.search(rb"^-{80}\n", raw, re.M)
+    if not cut:
+        return ["提出対象に添付本文の区切り線が無い"]
+    # 本文の末尾改行も cmp の対象。read_text や splitlines で改行を変えない。
+    lines = [line.strip() for line in blocks[0].splitlines()]
+    problems = []
+    full = hashlib.sha256(raw).hexdigest()
+    if [line for line in lines if line.startswith("full=")] != ["full=" + full]:
+        problems.append("REVIEWERS.md の full= が提出対象ファイルの SHA-256 と一致しない")
+    body = hashlib.sha256(raw[cut.end():]).hexdigest()
+    checks = [lines[i + 1] for i, line in enumerate(lines[:-1])
+              if line == 'sum=$(shasum -a 256 < "$check_dir/body") || exit 1']
+    if checks != ['[ "${sum%% *}" = ' + body + ' ] || exit 1']:
+        problems.append("REVIEWERS.md の body の照合行が添付本文の SHA-256 と一致しない")
+    return problems
