@@ -287,12 +287,15 @@ This question comes before the others, so it is answered first. The quotations a
 
 ### 2. How ACD-1.0 differs from the closest OSI-approved licences
 
-**The gap, in one sentence, stated so that it can be falsified.** No OSI-approved instrument
-grants all three of these at once (section numbers of ACD-1.4, as in part 1): **(i)** a **patent
-licence that survives the transformation of the work into a model** and the outputs of that model
-(§8.4); **(ii)** **no condition on the recipient in respect of the Work**, other than as a Dedicator
-(§10.1); and **(iii)** **no way for the licensor to end that patent licence under the licence's own
-terms** (§8.2). **Each has a neighbour among approved licences. The three together do not.** Naming
+**A test for the claimed gap.** Fix one act of selling a model, one patent claim and
+one grantor able to license it. The model was trained on the Work and the Work teaches
+the infringing feature. Does an approved text cover that sale on those facts, without
+conditions on a mere recipient in respect of the Work or a power to terminate the patent
+licence under that text? If so, the sale does not establish a gap. ACD-1.4 relies on
+§§8.2–8.5 and 10.1. Now put the feature solely in an independent trainer, neither taught
+nor embodied by the Work and unrelated to its content. Even if the same model results,
+§8.4 supplies no permission for that feature on those facts. A claim that ACD covers
+the model as a whole would fail this control.
 the EU sui generis database right with its own verbs (§7.2) differs in what is stated, not in what an
 unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134), and is not counted. This is
 checkable from the grant clauses themselves rather than from what the texts omit, and the
