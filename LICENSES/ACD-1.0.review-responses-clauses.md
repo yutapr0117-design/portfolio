@@ -253,7 +253,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > by a human being ([*Thaler v. Perlmutter*](https://law.justia.com/cases/federal/appellate-courts/cadc/23-5233/23-5233-2025-03-18.html), D.C. Cir., March 18, 2025; the page refused our own check on 2026-12-26, so read the opinion before relying on this).
 >
 > - **Narrow reading.** A patch with no human author is not a "work of authorship", so submitting it
->   makes nobody a Dedicator. The examples after "including" do not help: they are examples of works
+>   does not by itself make the sender a Dedicator under §2.6. If a patent holder separately released that same patch with its own ACD-1.4 notice, test §§1.4 and 16.1–16.3 independently before concluding that §8 is unavailable. The examples after "including" do not help: they are examples of works
 >   of authorship.
 > - **Wide reading.** The words name the kind of thing submitted (code, text, data) and do not ask who
 >   made it. Section 9.1 says the Work may consist *"wholly or partly of Machine-Generated Material"*,
