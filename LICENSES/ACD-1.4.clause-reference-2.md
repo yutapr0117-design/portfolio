@@ -70,7 +70,7 @@ Dedicator says that even the command must be renamed, ACD-1.4 neither supports n
 
 **Why the exception is there.** Without it, a Dedicator who gives away the code could lose the means to stop a
 stranger from passing off other software as theirs. An approved licence draws the line in the same place:
-Apache-2.0 [*"does not grant permission to use the trade names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19), with one exception for describing origin. It carries no
+Apache-2.0 [*"does not grant permission to use the trade names"*](rounds/2026-12-09-approved-licences-trademark-origin-notice-endorse-spdx-snapshot.txt#L19), excepting origin descriptions and NOTICE reproduction. It carries no
 promise about trademark claims either, so on this point ACD-1.4 leaves You no worse off.
 
 **What this does not settle.** We have not checked the functional-use rule against the law of any country, and no lawyer has read
