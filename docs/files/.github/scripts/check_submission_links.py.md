@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/check_submission_links.py
 audience: ai, human, 監査人
-last-updated: 2026-12-01
+last-updated: 2027-01-01
 canonical-ref: LICENSES/READY-TO-SUBMIT.md (人間が行うこと 4) / LICENSES/REVISION-PROTOCOL.md (ゲート 7b)
 ---
 
@@ -30,6 +30,8 @@ canonical-ref: LICENSES/READY-TO-SUBMIT.md (人間が行うこと 4) / LICENSES/
 - 接続先はコードに列挙した公開 host/path の HTTPS・既定 port に限定し、userinfo・query・範囲外の redirect を送らない。Cookie、認証、環境 proxy は使わない。各 redirect は再検査し、循環・欠けた Location・複数 Location・回数超過を未確認にする。
 - DNS の事前照合で非 public address を拒否するが、urllib が接続時に再解決するため接続先 IP の固定までは保証しない。任意の host を受ける fetch API として使わない。
 - fragment の行き先、200 の本文が望んだ資料であること、ソフトエラーページでないこと、配信済みのメール、法的な正しさや送信可否は認定しない。実際にオーナーが書いた文面の URL は別に確認する。入力・正式な読了・GATE・投稿状態を更新しない。
+- 同じ実行で HTTP 429 を受けた host への以後の要求を止める。github.com は 403 でも止める（本文を読まず、制限か権限不足かを断定しない）。元の応答は `http-status` に残し、未取得分は `not-requested` / `host-paused` に停止先と契機（`paused_host`、`paused_after`）を付ける。転送途中の取得済み hop と同一 URL のキャッシュは残す。他の host は続ける。
+- 自動再試行も実行間の状態保存もしない。制限があれば再実行前にサービスの指示（Retry-After やリセット時刻）を確認して待つ。未取得はリンク切れの証拠にしない。
 
 ## Change impact
 

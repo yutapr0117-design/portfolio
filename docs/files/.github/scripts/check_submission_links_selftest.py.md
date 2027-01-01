@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/check_submission_links_selftest.py
 audience: ai, human, 監査人
-last-updated: 2026-12-01
+last-updated: 2027-01-01
 canonical-ref: .github/scripts/check_submission_links.py / .github/scripts/checks_ci_verify.py (Check 489)
 ---
 
@@ -26,6 +26,7 @@ canonical-ref: .github/scripts/check_submission_links.py / .github/scripts/check
 - 実 adapter は DNS と opener だけを合成し、匿名 GET、環境 proxy 不使用、1 byte の読取と close を確認する。取得成功を実インターネットの観測として記録しない。
 - subprocess の実 CLI は help・不正引数・公開資料の一覧だけで、`--check` は付けない。fixture の bytes と元の公開資料・FROZEN・GATE・Git index の SHA-256 が変わらないことを確認する。
 - 実資料の一覧に雛形などの未取得があることは、自己対照の失敗ではない。到達性を測っていないモードとして結果を保持する。
+- 429 と github.com の 403 の後に同一 host へ要求しないことを、転送先・直接の所在・キャッシュ・別 host の継続を含めて照合する。新しい実行に停止を持ち越さず、404 と他 host の 403 では次の所在も取得する。
 
 ## Change impact
 

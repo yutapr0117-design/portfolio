@@ -143,8 +143,11 @@ def request_once(url: str, timeout: float) -> tuple[int, list[str], bool]:
         return response.code, response.headers.get_all('Location', []), bool(response.read(1)) if response.code == 200 else False
 
 
-def check_url(value: str, timeout: float, request=request_once) -> dict:
+def check_url(value: str, timeout: float, request=request_once, *,
+              paused: dict[str, int] | None = None) -> dict:
     """各 hop を同じ範囲に限定する。到達不能・未対応・空の成功応答を区別して返す。"""
+    if paused is None:
+        paused = {}
     current = value
     visited = set()
     hops = []
@@ -154,12 +157,20 @@ def check_url(value: str, timeout: float, request=request_once) -> dict:
             return dict(result='not-requested', reason=reason, hops=hops)
         if url in visited:
             return dict(result='redirect-loop', hops=hops)
+        # 同じ実行内で、別 URL や redirect 経由でも停止した host へ再接続しない。
+        host = urlsplit(url).hostname
+        if host in paused:
+            return dict(result='not-requested', reason='host-paused', paused_host=host,
+                        paused_after=paused[host], hops=hops)
         visited.add(url)
         try:
             status, locations, content = request(url, timeout)
         except Exception as error:  # 診断に例外本文（応答本文や認証値を含みうる）を出さない。
             return dict(result='network-unconfirmed', error_type=type(error).__name__, hops=hops)
         hops.append(dict(url=url, status=status))
+        # GitHub の 403 は制限とは限らない。本文を読まないため安全側で中断する。
+        if status == 429 or (status == 403 and host == 'github.com'):
+            paused[host] = status
         if status == 200:
             return dict(result='http-200' if content else 'empty-http-200', hops=hops)
         if status in (301, 302, 303, 307, 308):
@@ -208,6 +219,7 @@ def main(argv=None, *, root=ROOT, request=request_once) -> int:
     for row in rows:
         groups.setdefault(row['url'], []).append(row)
     cache, results = {}, []
+    paused = {}
     for value, occurrences in groups.items():
         safe, blocked = allowed_url(value)
         result = dict(url=value if not blocked else None,
@@ -219,7 +231,7 @@ def main(argv=None, *, root=ROOT, request=request_once) -> int:
             result.update(result='not-requested', reason=blocked)
         elif args.check:
             if safe not in cache:
-                cache[safe] = check_url(safe, args.timeout, request)
+                cache[safe] = check_url(safe, args.timeout, request, paused=paused)
             result.update(cache[safe])
         else:
             result['result'] = 'not-checked'
