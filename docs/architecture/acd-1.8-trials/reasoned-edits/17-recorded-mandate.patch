@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-17 | Section 2.5(a)
+本人の委託がない法定集中管理を、事前の委託契約と同一視しない
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L196-L201
+新規基準 2・6 | https://opensource.org/licenses/review-process
+
+Problem
+権利者の意思と無関係に管理団体が徴収できると仮定する。自発的な委託がない場合も assigned or entrusted と扱うと、献呈者が誰に何を委ねたかを特定できない。
+
+Reading for review
+Separate the Dedicator’s own mandate from authority that arose solely by law.
+Where an actual prior mandate exists, retain the original rule for changes made
+without consent. Section 6.1 leaves independent third-party rights in place.
+
+Cost and counterexample
+A recipient can no longer expect this disclosure solely from statutory
+collection. The Dedicator might have less protection from a demand to act
+against a society whose authority arose by law. Independent collection risk
+should remain visible in disclosures.
+
+採否の判断
+同じ団体が著作権者から配信を受託し、放送分だけを法令で扱う例で、受託分の表示が残ること。法定徴収が消えるという説明は採らない。
+
+Trial word count  5249 -> 5252 (+3)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/17-recorded-mandate.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -195,8 +195,9 @@
+
+-       (a)  any Covered Right for any use of the Work or any Result. Paragraph
+-            (a) does not require the Dedicator to withdraw a right from, or to
+-            act against, a collective management organisation to which the
+-            Dedicator assigned or entrusted it before applying this Dedication,
+-            while that assignment or entrustment continues on the terms then
+-            agreed or as later changed without the Dedicator's agreement. The
++       (a)  any Covered Right for any use of the Work or any Result. For a
++            right the Dedicator assigned or entrusted to a collective management
++            organisation before applying this Dedication, paragraph (a) requires
++            neither withdrawal nor action against that organisation while the
++            mandate continues on the original terms or as changed without the
++            Dedicator's agreement. Authority arising solely by law is not such
++            an assignment or entrustment. The
+             Dedicator nevertheless waives, so far as it can, any right to
