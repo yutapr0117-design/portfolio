@@ -373,8 +373,7 @@ though it names no right beyond that list; a full-text scan of the 141 approved 
 `sui generis` and `database right` in none —
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
-§4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
+[§4](https://opensource.org/license/CAL-1.0) addresses notices, source access and *User Data*. For a service, §§4.2–4.2.1 ask which inputs or outputs are needed for equivalent use and how the Recipient is entitled or connected to them. The no-charge copy duty concerns qualifying data in the provider’s possession and available to it for use with the Work. ACD-1.4 §§6.4 and 10.2 impose no comparable delivery duty on a recipient. Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
 permission to claims embodied in the Work as distributed, and §3.2(a) excludes claims infringed
 only because of modification or combination with another component. A trained model is not
 automatically an excluded combination: one must identify the relevant Work, modification or
