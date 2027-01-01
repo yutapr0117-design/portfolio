@@ -130,7 +130,6 @@ def run(ctx):
         from _lib_freeze_data import freeze_rows, freeze_record_selftest_errors
         _txt453 = _fz453.read_text(encoding="utf-8")
         _bad453 = freeze_record_selftest_errors()
-        _bad453e = []
         try:
             _rows453 = freeze_rows(_txt453)
         except ValueError as _exc453:
@@ -191,10 +190,14 @@ def run(ctx):
         )
         # 453e — FROZEN.md 冒頭の版目録と FREEZE-DATA の凍結本文集合を一致させる。
         # 453 系は表の hash と入口の表を検査するが、冒頭見出しだけの版改変を見逃し得る。
+        _frozen_text_count453e = sum(
+            1 for _sha, _path in _rows453
+            if re.fullmatch(r"LICENSES/ACD-\d+\.\d+\.txt", _path)
+        )
         _bad453e = freeze_heading_errors(_txt453, _rows453) + freeze_heading_selftest_errors()
         check(
             not _bad453e,
-            f"Check 453e: FROZEN.md 冒頭の凍結版目録が FREEZE-DATA の凍結本文 {sum(1 for _sha, _path in _rows453 if re.fullmatch(r'LICENSES/ACD-\d+\.\d+\.txt', _path))} 版と一致",
+            f"Check 453e: FROZEN.md 冒頭の凍結版目録が FREEZE-DATA の凍結本文 {_frozen_text_count453e} 版と一致",
             f"Check 453e: {_bad453e}。見出しと FREEZE-DATA の集合を同時に更新せよ。",
             blocking=True,
         )
