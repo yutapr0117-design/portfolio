@@ -556,6 +556,20 @@ Explanations alone, however good, would put ACD in the same column.
 
 **Which requests would change the words.** This was decided before any review, so that it is not decided in an argument.
 
+**What “back to the shorter form” costs.** The name row assumes a full return to the
+[1.0 rule](ACD-1.0.txt#L575-L590). A request about names alone need not cost all three safeguards.
+Suppose a third party distributes a modified licence called *Autonomous Commons Dedication Plus* with an unrelated identifier.
+Matching only the whole name would let it through on the [E76 reading](ACD-1.0.errata-2.md#L34).
+Keep the [1.4 identifier rule](ACD-1.4.txt#L669-L675) and the same fork labelled `acd-1.4`
+would still be caught, consistent with [case-insensitive notice matching](ACD-1.4.txt#L648-L661)
+([E77](ACD-1.0.errata-2.md#L35)). Separately, after a transfer of the role alone, can a mirror
+redistribute the new Steward's official same-name release verbatim? The [sentence carrying permissions forward](ACD-1.4.txt#L675-L681) extends the verbatim permission to that release ([E80](ACD-1.0.errata-2.md#L38)).
+Copying just the old §16.4 would also lose the express rules for translations and re-encodings:
+[1.0 put translations in the next clause](ACD-1.0.txt#L582-L590), where [1.4 defines the Steward](ACD-1.4.txt#L691-L695).
+Check that a labelled XML conversion with unchanged words would still have the
+[express protection it has in 1.4](ACD-1.4.txt#L681-L689).
+These limits concern the licence document, not the distribution of modified software.
+
 | If the review asks for | In ACD-1.4 | Recorded course |
 |---|---|---|
 | A shorter text | 5,879 words, 80 clauses | **Change.** Every later text is shorter: 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
