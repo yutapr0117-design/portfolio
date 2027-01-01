@@ -449,7 +449,7 @@ def historical_rewrite_paths(tree: Path, paths: list[str], nxt_draft: str, today
             continue
         for n, line in enumerate(lines, 1):
             for hit in re.finditer(re.escape(nxt_draft), line):
-                marks = re.findall(r"(\\d{4}-\\d{2}-\\d{2})[^|]{0,12}?(?:追記|訂正)", line[:hit.start()])
+                marks = re.findall(r"(\d{4}-\d{2}-\d{2})[^|]{0,12}?(?:追記|訂正)", line[:hit.start()])
                 if marks and marks[-1] < today:
                     rewritten.append(f"{rel}:{n} ({marks[-1]})")
     return rewritten
