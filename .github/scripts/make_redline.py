@@ -313,7 +313,7 @@ def label(key: str) -> str:
 
 
 def _words(s: str) -> list[str]:
-    return [w for w in re.findall(r"[a-z0-9']+", s.lower())]
+    return re.findall(r"[0-9]+(?:\.[0-9]+)+|[a-z0-9']+", s.lower())
 
 
 def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[tuple[str, str, str, str]]:
@@ -325,6 +325,10 @@ def coverage(A: dict[str, str], B: dict[str, str], bullets: list[str]) -> list[t
     [('1.1', 'none')]
     >>> [(key, level) for key, _show, level, _hit in coverage({'1.1': 'Old words.'}, {}, [])]
     [('1.1', 'none')]
+    >>> coverage({}, {'1.1': 'Section 8.4'}, ['Section 1.1 says "Section 8 4".'])[0][2]
+    'named'
+    >>> coverage({}, {'1.1': 'Section 8.4'}, ['Section 1.1 says "Section 8.4."'])[0][2]
+    'quote'
     >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "abuse".'])[0][2]
     'named'
     >>> coverage({'1.1': 'old'}, {'1.1': 'use'}, ['Section 1.1 now says "use".'])[0][2]
