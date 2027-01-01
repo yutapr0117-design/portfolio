@@ -548,7 +548,7 @@ Explanations alone, however good, would put ACD in the same column.
 
 **What happens to a comment.**
 
-1. The reply opens with what will change, or, if nothing will, with what that costs and who bears it.
+1. Identify the disputed clause and explain the proposed decision to revise or retain it, including who loses which protection.
 2. A defect in the frozen text gets a numbered entry in [`ACD-1.0.errata.md`](ACD-1.0.errata.md), whoever found it.
 3. If words must change, the changes are gathered, 1.4 is withdrawn, and one new version is submitted with a redline.
    That is the order Chestek gave another submitter on 2026-03-15: [*"withdraw the previous version and resubmit a newer"*](rounds/2026-03-license-review-ai-mit-chestek-withdraw-and-resubmit-observed.txt#L25-L28)
