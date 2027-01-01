@@ -337,7 +337,9 @@ press, and if so, is a covenant by the Dedicator not to cause an affiliate to as
 
 ## 3. Are the moral-rights covenants enforceable where waiver is not? (§12.1 to §12.5)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6702.)* If a court declines to enforce the covenant or consent in [§12.2](ACD-1.4.txt#L538-L546), how would the specific severability provision in [§12.6](ACD-1.4.txt#L562-L564) interact with the general rule in [§15.2](ACD-1.4.txt#L609-L614)? **The clauses.** §12.1: *"To the fullest extent permitted by the law of each jurisdiction, the Dedicator waives and agrees not to assert Moral Rights in the Work."* In ACD-1.3 §12.2 replaces the
+*(Reading aid, added 2026-12-03 from another AI's PR 6702.)* If a court declines to enforce the covenant or consent in [§12.2](ACD-1.4.txt#L538-L546), how would the specific severability provision in [§12.6](ACD-1.4.txt#L562-L564) interact with the general rule in [§15.2](ACD-1.4.txt#L609-L614)? Assume consent to an unidentified future edit is invalid, while a promise to refrain from objecting could stand. Section 12.6 protects other Sections. Does §15.2 allow a court to narrow only the consent and keep the promise within the very same §12.2? If narrowing fails, what is the smallest provision the court could sever?
+
+**The clauses.** §12.1: *"To the fullest extent permitted by the law of each jurisdiction, the Dedicator waives and agrees not to assert Moral Rights in the Work."* In ACD-1.3 §12.2 replaces the
 waiver, where moral rights are inalienable, with a covenant not to exercise them against You. ACD-1.4
 adds, in a sentence of its own, the Dedicator's consent to the acts the rights would otherwise forbid ((e)
 below), and since trial T101 gives the covenant and the consent *"for every jurisdiction, whether or not
