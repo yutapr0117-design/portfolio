@@ -1,0 +1,46 @@
+ACD 1.8 working text | ACD-REASON18-34 | Section 5.5(b)
+サービスからの取得速度と、受領後に社内へ複製する速度を区別する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L354-L357
+OSD 1・10 | https://opensource.org/osd
+
+Problem
+配信元から毎秒10件という制限が、社内ミラーから各端末への配布にも及ぶと言われた。rate of obtaining it の測定地点が明示されていない。
+
+Reading for review
+Locate the transfer being measured. A client making ten upstream requests uses
+the service ten times. A cache hit that generates no upstream request does not
+consume the Dedicator’s delivery capacity.
+
+Cost and counterexample
+The service operator loses a possible argument for extending rate controls to
+independent distribution. The term must still concern only the rate. This
+provision does not promise a minimum speed or continued access.
+
+採否の判断
+キャッシュヒットと、毎回配信元へ要求を返す透過型プロキシで結論を変える。プロキシという技術の名称で判断しない。
+
+Trial word count  5249 -> 5255 (+6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/34-bandwidth-unit.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -353,6 +353,7 @@
+
+-       (b)  terms or measures the Dedicator applies to that material or to a
+-            service through which the Dedicator runs the Work for others, other
+-            than as to a copy of the Work that the service provides, except a
+-            term limiting only the rate of obtaining it.
++       (b)  terms or measures the Dedicator applies to that material or to a
++            service through which the Dedicator runs the Work for others, except
++            as to a copy the service provides. A term limiting only the rate of
++            obtaining that copy from that service remains excepted from Sections
++            2.5(d), 5.1 and 5.2.
+
