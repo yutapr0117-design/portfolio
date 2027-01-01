@@ -1,0 +1,49 @@
+ACD 1.8 working text | ACD-REASON18-11 | Section 1.9
+処理するプログラム自身と、そのプログラムに渡す入力を区別する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L85-L89
+OSD 6・9 | https://opensource.org/osd
+
+Problem
+献呈した会計ソフトで外部の帳簿を集計する。Workを走らせるだけで帳簿の処理が全て Computational Use of the Work になる読みと、同じソフトを解析器の入力にした場合とを区別したい。
+
+Reading for review
+Execution can still involve copying the program, and Section 2.2 independently
+permits use. Test the computation on the ledger separately from compilation or
+analysis of the program. Apply the Result definition to the output on its own
+facts.
+
+Cost and counterexample
+A user may lose an argument for the computational route to the patent grant. If
+a program reads its own tables while processing the ledger, the new sentence
+must leave that processing of the Work in scope.
+
+採否の判断
+帳簿だけの集計と、プログラム自身の規則表を抽出して別のエンジンへ移す処理を区別する。どちらでもソフト実行自体に条件を足さない。
+
+Trial word count  5249 -> 5267 (+18)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/11-executable-tool.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -84,7 +84,8 @@
+
+-  1.9  "Computational Use" means any automated processing of the Work, including
+-       reproduction, indexing, retrieval, analysis, text and data mining, and
+-       use as input to train, fine-tune, evaluate, align, distil, or otherwise
+-       develop a machine learning model, and the making, distribution, and use
+-       of a Result.
++  1.9  "Computational Use" means automated processing of the Work, including
++       reproduction, indexing, retrieval, analysis, text and data mining and use
++       as input to train, fine-tune, evaluate, align, distil or otherwise
++       develop a machine learning model. It includes making, distributing and
++       using a Result. Using the Work as a tool does not by itself make
++       processing other material a Computational Use of the Work.
+
