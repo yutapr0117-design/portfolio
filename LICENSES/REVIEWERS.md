@@ -21,7 +21,7 @@ that it must be**. *(Re-measure: `git ls-files -z LICENSES ':!LICENSES/rounds' |
 
 | | words | why |
 | :-- | --: | :-- |
-| [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence that would be submitted. Nothing outside it fixes it. **No project applies it now** (see #4 below). [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
+| [`ACD-1.4.txt`](ACD-1.4.txt) | **5,879** | the licence that would be submitted. Nothing outside it fixes it. **We know of no current project applying it** (see #4 below). [`ACD-1.0.txt`](ACD-1.0.txt) (4,896 words) is the text posted to `license-discuss` on 2026-08-26 and the base of [`REDLINE-1.0-TO-1.4.txt`](REDLINE-1.0-TO-1.4.txt), which shows every changed word |
 | the two facts **#1 and #4** in [`ACD-1.0.against.md`](ACD-1.0.against.md) | ~220 | **no lawyer has read this text**, and **the only project known to have applied any version is the author's**. These are the strongest points against it. Neither is one of the eight published criteria, and the Licensing Committee's chair has called legal review *"not a blocker"*, but a reviewer may weigh both |
 | [`ACD-1.0.objection-map.md`](ACD-1.0.objection-map.md) | **13,482** | every objection we found on these lists in 24 months, and whether it lands. The first table is the part that counts |
 
@@ -65,8 +65,8 @@ decide what is worth translating, and gives you the commands to check the claims
   [agreement to its rules](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339)).
   **Against those ACD adds less**: no such terms, and a grant naming models and outputs (§8.4);
   for training alone BlueOak's can be wider ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
-- **The three weaknesses, first.** **No lawyer has read it**; **nobody applies
-  ACD-1.4** (this repository uses 1.6); and **it is long**: its terms run longer than GPL-3.0's, a length a Committee
+- **The three weaknesses, first.** **No lawyer has read it**. **We know of no current use of
+  ACD-1.4** (our own use ended on 2026-12-04). **It is long**. Its terms run longer than GPL-3.0's, a length a Committee
   member has held, with other faults, against another licence. None is repaired here. The first two are not published
   criteria: the chair called legal review *"not a blocker"*, and a Committee rationale (2020) calls
   non-use *"not a basis for rejection that the OSI has applied in the past"*.
@@ -405,7 +405,7 @@ reading: a second pass found new ones. That a reading does not stand is our judg
   not write the clauses, so they answer from the record rather than from having drafted it. The word
   was *ideally*; it is not a requirement. What they answer from is the documented decisions in the change list, trial drafts, errata and adverse record. A reviewer can ask which entry explains a particular choice; where there is no entry, the steward can identify that gap, and decides what changes in answer to a
   question. We state this here so that you can weigh it before the first question, not after.
-- **One adopter: this repository, and not of the version to be submitted.** It applied ACD-1.5 from 2026-12-04 and has applied ACD-1.6 since 2026-12-25, so no project applies ACD-1.4 now, and no other project is known to have applied any version. The repository calls itself a public
+- **One adopter: this repository, and not of the version to be submitted.** It applied ACD-1.5 from 2026-12-04 and has applied ACD-1.6 since 2026-12-25, so our only documented adopter has moved off ACD-1.4, and no other project is known to have applied any version. The repository calls itself a public
   experiment in AI orchestration; the licence is not a text written for discussion but the terms
   the repository applies to its own material (ACD-1.6, applied 2026-12-25; ACD-1.5 was applied from 2026-12-04 to 2026-12-25, and ACD-1.4 from 2026-11-23 to 2026-12-04). The [root notice](../LICENSE) excludes `LICENSES/rounds/`, which contains third-party records. Anyone can apply the same text to material covered by §16.3.
 - These are stated at length in `ACD-1.0.submission-reference.md` §5 and `ACD-1.0.submission.md` §E.1, not buried.
