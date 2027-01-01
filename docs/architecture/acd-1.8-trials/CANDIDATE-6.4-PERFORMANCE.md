@@ -35,6 +35,14 @@
 | **C** | *"voice, or, except as to a Covered Right, performance"* | +6 | 言い切れる | 例外の付かない *voice* と *likeness* が、許諾の外だと読まれる。**比べた中で一番悪い** |
 | **D（勧め）** | *"cannot grant any such permission merely by being the Dedicator"* | −3 | 指す先が 1 つになる。4 つの語は全部残る | 下の反例 1 と 2 |
 
+**OSD 9 で同梱の音声素材の制約が無関係な再生ソフトに及ぶか**　[OSD 9](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L37–39](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L39) · [L57–64](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L57-L64) · [L288–291](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L288-L291) · [L389–397](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L389-L397) を使った追加検討（未採用）。
+
+専用の音声ライブラリにだけ適用する通知を置き、同じ配布物に独立の再生ソフトを入れる。再生ソフトには音声の一部も入っていないとする。6.4 のどちらの読みでも、音声に不足する許しを補うために再生ソフトを ACD で公開せよという条項はない。
+
+次に再生ソフトへ音声の断片を埋め込む。ここで再検討するのは断片を複製する権限で、再生ソフト自身の条件の変更ではない。
+
+各案の得失を音声の権利に限定して記録する。4.3 が認める集合物の配布条件の選択と、第三者の実演について必要な許しを別に示す。
+
 ## 反例（2 回・草案だけを渡した別の読み手 2 体）
 
 1. **1 体目（A・B・C）**: 重い指摘は無し。B は半分しか直らず、C が一番悪いとした。いまの字の悪い読みは LOW。形 D の字を出したのはこの読み手で、自分の順位は「変えずに開示」が 1 位、D が 2 位。
