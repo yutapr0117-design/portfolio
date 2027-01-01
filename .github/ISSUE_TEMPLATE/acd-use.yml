@@ -39,7 +39,7 @@ body:
     id: why
     attributes:
       label: Why this licence (optional)
-      description: What it does for you that another licence did not.
+      description: If useful, describe what you gain, what you give up, or what still blocks adoption. For example, would retaining the patent grant after a patent suit affect your decision? Please omit confidential details.
   - type: checkboxes
     id: confirm
     attributes:
