@@ -750,7 +750,8 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
             bad.append(f"{b}: \"Other side:\" の句が {seen[phrase]} と同じ文")
         seen[phrase] = b
         side = ja[b][ja[b].index("逆側"):]
-        anchors = set(re.findall(r"\b[A-Z][A-Za-z]{2,}\b|\b(?:19|20)\d\d\b", side)) - {"ACD", "OSI", "OSD", "The", "This", "Section"}
+        # 和文の助詞や「年」と直接接しても、英数字の一部分でなければ照合する。
+        anchors = set(re.findall(r"(?<![A-Za-z0-9_])(?:[A-Z][A-Za-z]{2,}|(?:19|20)[0-9]{2})(?![A-Za-z0-9_])", side)) - {"ACD", "OSI", "OSD", "The", "This", "Section"}
         if anchors and not any(re.search(r"\b" + re.escape(a) + r"\b", phrase) for a in anchors):
             bad.append(f"{b}: \"Other side:\" の句が、日本語の逆側の固有名か年 ({sorted(anchors)[:4]}) のどれも持たない")
     return targets, bad
