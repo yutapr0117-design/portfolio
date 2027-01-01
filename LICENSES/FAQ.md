@@ -25,7 +25,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 ### A1. 自分の作品に使ってよいか
 
-> **English:** Yes, without asking, if you hold rights in it. Section 16.3 says that the
+> **English:** Yes, without asking the authors of ACD, if you hold or may hold rights of your own in the material. That possibility supplies no authority over someone else’s rights (§2.7). Section 16.3 says that the
 > Dedication may be applied by anyone, *"to any material in which they hold or may hold rights
 > of their own"*, without permission from, notice to, or any relationship with its authors.
 > Section 16.1 gives a notice form, and Section 16.2 says that the identifier, an SPDX tag, or a
