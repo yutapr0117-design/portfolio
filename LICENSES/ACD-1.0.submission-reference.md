@@ -680,7 +680,7 @@ approved alternative is insufficient. The effect-based gap claim is the patent c
 as absence of permission and a requirement that copyright exist, and then called every example a gap.
 Those claims exceeded the comparison. None of the examples is evidence of actual third-party adoption.
 Evidence of demand would identify an independent adopter, the material it wants to release, and
-the specific requirement an existing licence leaves unmet.
+the specific requirement an existing licence leaves unmet. For the patent case, look for a decision on each side of the same release. Which downstream act would the closest approved text leave exposed, and would the patent holder actually grant that permission without retaliation? A user who wants the protection and a supplier who refuses to give it do not establish a viable adoption case.
 
 **A falsifiable test.** In an unrelated repository, use a file whose rights the adopter holds. Apply the notice in ACD-1.4 §16.1 to that file, using `SPDX-License-Identifier: LicenseRef-ACD-1.4` while unlisted and pointing to the frozen [ACD-1.4 text](ACD-1.4.txt). Check whether this requires changing the licence body. This tests the application procedure; it does not establish actual third-party use. If any step required editing the licence body, the claim in this section
 would be false. It does not.
