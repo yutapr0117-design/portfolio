@@ -730,7 +730,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > be true, and the user still has to work out what happens if it is not.
 > Section 9.3 is the operative part: You are not required to determine which
 > parts are machine-generated, and no permission depends on that question, or on
-> how any jurisdiction answers it, or on whether the answer changes. The
+> how any jurisdiction answers it, or on whether the answer changes. If a right is later recognised in the Dedicator, §9.2 brings it within the grant to the extent it falls within scope. Recognition of a third party’s right leaves §2.7 in place. The
 > uncertainty exists in the world; Section 9 keeps it off the user's path
 > instead of pretending it away.
 >
