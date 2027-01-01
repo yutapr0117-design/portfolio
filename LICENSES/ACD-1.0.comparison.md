@@ -112,7 +112,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > the sale without a list, subject to D’s ownership or control. Conversely, if the feature
 > comes entirely from elsewhere and S neither teaches nor embodies it, §8.4 does not
 > reach that claim. The first UPL case can still cover the sale. Neither comparison
-> decides whether training alone counts as contributing S to M under UPL.
+> decides whether training alone counts as contributing S to M under UPL. What if the buyer obtains only M? [UPL](https://opensource.org/license/UPL-1.0) addresses persons obtaining a copy of the Software. Check whether the buyer received S or a sublicense before inferring the buyer’s rights from the seller’s permission to sell.
 >
 > **The cost of another entry in this category, in the terms the list itself uses.** On
 > 2026-08-07 a solo author brought another public-domain-equivalent instrument to
