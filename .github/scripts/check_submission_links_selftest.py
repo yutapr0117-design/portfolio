@@ -132,6 +132,19 @@ def main() -> int:
             rc, data, calls, _ = run(root, ['--check'])
             check('missing inventory fails before network', rc == 2 and not calls and data['result'] == 'input-unconfirmed')
 
+        sources()
+        for location in [A + '/ACD-1.\t4.txt', '\x00' + B, 'https://[' + SECRET,
+                         'https:/yutapr0117-design/portfolio/other', '///yutapr0117-design/portfolio/other']:
+            def malformed(url, timeout):
+                return (302, [location], False) if url == A else (200, [], True)
+            rc, data, calls, _ = run(root, ['--check'], malformed)
+            first, second = data['results']
+            check('no repaired redirect or lost report ' + repr(location), rc == 1
+                  and not data['all_urls_http_200'] and calls == [A, B]
+                  and first['result'] == 'ambiguous-redirect'
+                  and first['hops'] == [dict(url=A, status=302)]
+                  and second['result'] == 'http-200' and SECRET not in json.dumps(data))
+
     for status in (301, 302, 303, 307, 308):
         calls = []
         def redirect(url, timeout):
@@ -152,6 +165,13 @@ def main() -> int:
     for locations in ([], [A, B], ['']):
         result = c.check_url(A, 5, lambda u, t: (302, locations, False))
         check('ambiguous Location stops', result['result'] == 'ambiguous-redirect')
+    for location in ['review-process/', '/licenses/review-process/',
+                     '//opensource.org/licenses/review-process/']:
+        def relative(url, timeout):
+            return (301, [location], False) if url == B else (200, [], True)
+        result = c.check_url(B, 5, relative)
+        check('valid relative redirect ' + location, result['result'] == 'http-200'
+              and result['hops'] == [dict(url=B, status=301), dict(url=B + '/', status=200)])
     check('redirect loop stops', c.check_url(A, 5, lambda u, t: (302, [A], False))['result'] == 'redirect-loop')
     calls = []
     def endless(url, timeout):
