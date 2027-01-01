@@ -113,7 +113,8 @@ Legal Review:                   None
 Contact for both roles:         To be supplied by the owner before sending
 SPDX Identifier:                Not registered (LicenseRef-ACD-1.4 is the conforming form)
 ScanCode Identifier:            None (a rule for ACD-1.0 was requested on 2026-10-17)
-Third-party Endorsement:        None (no Debian, FSF or Fedora review)
+Third-party Endorsement:        None documented for ACD-1.4. If this changes, identify the body,
+                                action, version and public record. Label individual comments separately.
 Proposed Tags:                  None
 ```
 
