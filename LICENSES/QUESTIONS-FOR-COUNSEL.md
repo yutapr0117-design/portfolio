@@ -439,9 +439,9 @@ submission."* A Contribution is a work of authorship *"intentionally"* submitted
 an intent to contribute is not obviously an intent to surrender. Inbound-equals-outbound works
 for licences such as Apache-2.0 (§5), but a public-domain surrender may need more than a default.
 
-A second question runs the other way. *"Unless they state otherwise"* names no addressee, so a
-contributor can opt out by telling someone who is not a Dedicator. No Dedicator then knows, and the
-undertaking in §2.6 to identify such material, which has no knowledge condition, binds a Dedicator who cannot keep it. We considered requiring the statement
+A second question runs the other way. The words *"unless they state otherwise"* do not specify an addressee.
+Suppose a contributor tells only an uninvolved colleague at submission that the patch is excluded.
+Is that an effective statement? If so, how could a Dedicator who includes the patch without knowing of the statement perform the identification undertaking in §2.6? The text gives no express knowledge qualification. We considered requiring the statement
 to be made *"in the submission or to the Dedicator to whom it is submitted"* and did not adopt it
 (`ACD-1.4-SECOND-CLARITY-TRIAL.md` §14.27, T53): it would treat an express refusal as ineffective
 because it reached the wrong person, and we do not know whether a court would do that.
