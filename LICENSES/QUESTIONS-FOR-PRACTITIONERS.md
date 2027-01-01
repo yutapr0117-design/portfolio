@@ -105,7 +105,7 @@ see the Dedication at all? For one tool and version, report the signal it parsed
 it is written for (§6.5: *"a permission that an automated system cannot determine is, for the
 purposes of a work meant to be learned from, no permission at all"*).
 
-Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
+Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? Now suppose a later request reuses an earlier cached copy. Identify when the tool last read the body and when it last read the signal. A fresh decision timestamp need not date either observation. Distinguish a surviving local opt-out from one observed anew at the source.
 
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
