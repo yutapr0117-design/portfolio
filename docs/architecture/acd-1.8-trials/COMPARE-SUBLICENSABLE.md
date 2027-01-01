@@ -14,7 +14,9 @@
 
 **OSD 7 で仲介者が再許諾を撤回した場合に何が残るか**　[OSD 7](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L274–284](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L284) · [L288–291](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L288-L291) を使った追加検討（未採用）。
 
-甲の原版と乙だけが権利を持つ拡張を、乙が丙に一括販売した。乙の契約上の再許諾だけが有効に終了したと仮定する。甲の 2.4 の直接許諾は乙の契約を経由しない。4.3 から乙の拡張まで同じ状態が続くとは言えない。\n\n受諾が法上必要な場合は 4.2 の申込みと許された行為による受諾の可能性を別に見る。乙が求める再署名は、甲の申込みへの受諾の通知とは別の行為である。
+甲の原版と乙だけが権利を持つ拡張を、乙が丙に一括販売した。乙の契約上の再許諾だけが有効に終了したと仮定する。甲の 2.4 の直接許諾は乙の契約を経由しない。4.3 から乙の拡張まで同じ状態が続くとは言えない。
+
+受諾が法上必要な場合は 4.2 の申込みと許された行為による受諾の可能性を別に見る。乙が求める再署名は、甲の申込みへの受諾の通知とは別の行為である。
 
 丙について原版と拡張の二行に分け、直接の根拠を各行で示す。丙が何も知らずに受領した事実だけで必要な受諾が全法域で済むとは断言しない。
 
