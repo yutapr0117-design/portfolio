@@ -298,12 +298,14 @@ unrestricted permission may already reach (`ACD-1.0.gap-measurements.md` §1.134
 checkable from the grant clauses themselves rather than from what the texts omit, and the
 clause-by-clause reading is in `ACD-1.0.gap-measurements.md` §1.96.
 
-**What this does not claim.** MIT's *"deal in the Software without restriction"* may well reach
-those rights by implication; this submission does not argue that it does not. It argues that the
-question is **left to interpretation**, and that for a work meant to be learned from — read by
-systems that cannot litigate an implication — an express grant and an implied one are not the
-same thing. That is a design argument, not a legal opinion, and no legal opinion has been
-obtained (§5).
+**How an implied grant could change the answer.** For [MIT](https://opensource.org/license/mit),
+take a sale of weights containing none of the licensed code. Identify the governing law,
+the grantor’s conduct, the claim and the facts supporting an implied permission to sell
+those weights. Permission to run the training software alone would leave the sale undecided.
+If an implied licence on those facts covers the sale on equivalent terms, record legal
+overlap for that use and argue separately for the value, if any, of express drafting.
+The absence of a patent heading proves neither result. No opinion resolving this example
+has been obtained (§5).
 
 **Closest on "zero conditions": 0BSD.** [0BSD](https://opensource.org/license/0bsd) grants permission to use, copy, modify and distribute software for any purpose. The comparison below uses **ACD-1.4, the submission target**. ACD-1.0 remains available as the historical text; its different numbering and mechanisms are not the current comparison. These are express textual provisions, not a finding that every silent comparator lacks the corresponding legal effect.
 
