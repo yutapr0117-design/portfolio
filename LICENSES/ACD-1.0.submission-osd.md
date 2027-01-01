@@ -116,7 +116,7 @@ The following analysis tests those provisions against the [Open Source Definitio
 
   **Change only the distribution.** Suppose the Dedicator releases parser A and library B as one Work and owns a claim that only their joint use would infringe.
   Assume [§8.1](ACD-1.4.txt#L388-L395) covers that use and no other grant applies. A redistributor supplies one user with the original bundle and another with A and B separately. Both run the same pair in the same way.
-  On our reading both have the grant. Repackaging leaves the subject matter causing the infringement unchanged, and [§8.2](ACD-1.4.txt#L397-L400) makes the grant unconditional.
+  We read §8.1’s reference to the Work as supplied as identifying the source of the infringing subject matter. That source is unchanged when A and B travel separately. [Section 8.2](ACD-1.4.txt#L397-L400) prevents a condition being added to an existing grant. It cannot decide whether that grant covered the separately shipped pair in the first place.
   If a reviewer reads §8.1’s *"as made available by the Dedicator"* to require the original bundle, the second user loses the grant solely because of repackaging.
   That would be an OSD 8 objection even with the same redistributor. Whether a copy must come directly from the Dedicator is a separate question (§3b-iii, E89).
 
