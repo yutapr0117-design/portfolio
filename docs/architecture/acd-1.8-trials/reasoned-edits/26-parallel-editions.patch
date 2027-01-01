@@ -1,0 +1,48 @@
+ACD 1.8 working text | ACD-REASON18-26 | Section 4.3
+同じ改変版の有償版と無償版を別々の条件で同時に提供できると明示する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L291-L295
+OSD 1・3 | https://opensource.org/osd
+Comparator  https://opensource.org/license/mit-0  (sale and sublicensing)
+
+Problem
+改変版を原版と同じ条件で公開した後、同じ版を有償サポート付きでも配る。on any terms You choose を一作品につき一回限りの選択と読まれると、先の受け手の権利も不明になる。
+
+Reading for review
+Compare two recipients of identical files. Each can rely on the original grant.
+Added services may differ. If the modifier has itself dedicated its changes, the
+modifier’s separate obligations under Section 5 still matter.
+
+Cost and counterexample
+A vendor cannot infer a power to revoke a grant already given or to charge for
+the Dedicator’s permission. The edit does not settle compatibility with the
+licence of any separately supplied dependency.
+
+採否の判断
+二経路を同じ日に開設しても、先に利用できた公開版の権利は消えないこと。自分の修正分を献呈した販売者には§5を残す。
+
+Trial word count  5249 -> 5250 (+1)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/26-parallel-editions.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -290,7 +290,7 @@
+
+-  4.3  You may distribute the Work, and any adaptation or collection containing
+-       it, on any terms You choose, including terms incompatible with this
+-       Dedication. Those terms govern what You give and do not narrow what the
+-       Dedicator gives. Section 4.3 permits no person to impose what Section 5
+-       forbids that person to impose.
++  4.3  You may distribute the Work and any adaptation or collection containing
++       it under these or other terms, even incompatible terms. You may offer the
++       same material on different terms concurrently. Those terms govern what
++       You give and do not narrow the Dedicator's grant. Section 4.3 permits
++       nothing Section 5 forbids You to impose.
+
