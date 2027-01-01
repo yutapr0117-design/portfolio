@@ -1,0 +1,42 @@
+ACD 1.8 working text | ACD-REASON18-31 | Section 5.4(b)
+虚偽表示を避ける約束からあらゆる広告の事前審査権が生じるのを防ぐ
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L338-L339
+OSD 3・6 | https://opensource.org/osd
+
+Problem
+改変版の虚偽推薦を防ぐという名目で、販売前に広告をすべて献呈者へ提出する義務を課す。虚偽表示をしない義務と、真実の広告まで事前許可にする義務を分けたい。
+
+Reading for review
+The false representation remains actionable to the extent other law allows. A
+prior review requirement covers truthful statements too. Classify any separate
+trademark licence under Section 5.4(a) on its own facts.
+
+Cost and counterexample
+A Dedicator loses a possible preventive control under this exception and may
+need to respond after publication. No permission to use a protected mark
+follows.
+
+採否の判断
+虚偽推薦への請求は残す。商標使用許諾が別に存在しない場面で、真実の説明まで一律に事前承認制にしない。
+
+Trial word count  5249 -> 5260 (+11)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/31-preclearance.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -337,4 +337,5 @@
+
+-       (b)  a claim for a false statement or representation described in Section
+-            6.3, or an obligation not to make such a false representation;
++       (b)  a claim for a false statement or representation described in
++            Section 6.3 or an obligation not to make one, but this exception
++            does not cover a duty to obtain prior approval of statements;
+
