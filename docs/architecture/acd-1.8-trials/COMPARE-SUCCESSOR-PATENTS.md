@@ -13,8 +13,8 @@ X が献呈した会社、Y が相手の会社。Y の特許が、X の公開し
 
 | 場面 | Y の特許は許諾されるか | 決める字 |
 | :-- | :-- | :-- |
-| X が Y に吸収され、Y が残る | されない | 1.3 *"Neither succession to the Dedicator …"*、7.2(a) *"as to what they acquire from the Dedicator"* |
-| **Y が X に吸収され、X が残る** | **される** | 1.7 *"claims of patents that the Dedicator owns … at any later time"* |
+| X が Y に吸収され、Y が残る | されない | 1.3 *"Neither succession to a Dedicator …"*、7.2(a) *"as to what they acquire from the Dedicator"* |
+| **Y が X に吸収され、X が残る** | **される**（X に §2.3 の支配があり、対象行為が同条の侵害要件を満たす場合） | 1.7 *"claims of patents that the Dedicator owns … at any later time"* |
 | Y が X の株を買い、X は子会社で残る | されない | X は Y の特許を持たず、1.7 の *controls* にも当たらない |
 | X と Y が新しい会社 Z になる | されない | 1 行目と同じ |
 | X が、同じ持ち主の空の会社 S に移り、S が後で出願する | されない | 1 行目と同じ |
@@ -83,3 +83,36 @@ X が献呈した会社、Y が相手の会社。Y の特許が、X の公開し
 1. A のままでよいか。変えるなら D か。（B と C は、上の理由で外してよいか）
 2. A なら、1.8 の開示の 24 項に次の 2 文を足すか: *"The outcome depends on which company survives. If the other company is merged into the Dedicator and the Dedicator survives, the claims it thereby comes to own are licensed as any claim it acquires later (Section 1.7); if the Dedicator is merged into the other company, that company's own claims are not."*
 3. 同じ項に、受け手の本当の費用も書くか: *"What a recipient loses by the merger is not a licence it already held, but the prospect of a licence under patents the Dedicator would have obtained later had it stayed separate, including where the merger is only a reorganisation under the same owners."*
+
+## Which corporation survives the merger?
+
+Keep the same patent and the same implementation. If X dedicated the code and survives, test the patent X acquires against both control and infringement. If Y survives, start with what Y acquired from X. Succession alone does not turn Y into a Dedicator of its own portfolio.
+
+Record the surviving entity and the source of its power to license. The second row assumes X can license the claim. Reopen that row if a pre-existing payment obligation defeats control.
+
+[New licences §3](https://opensource.org/licenses/review-process) · ACD 1.8 trial · Run from the repository root with Python assertions enabled.
+
+```sh
+python3 - <<'PY'
+from pathlib import Path
+import re
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8")
+
+source = read("docs/architecture/acd-1.8-trials/COMPARE-SUCCESSOR-PATENTS.md").split("\n## Which corporation survives the merger?\n", 1)[0]
+_, body = read("docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt").split("-" * 80)
+assert re.search(r"(?m)^ +Version 1\.8$", body)
+pairs = re.findall(r"^  (\d+\.\d+) +(.*?)(?=^  \d+\.\d+ |^\d+\. |^END OF TERMS|\Z)",
+                   body, re.M | re.S)
+c = {k: " ".join(v.split()) for k, v in pairs}
+assert len(c) == len(pairs) == 55
+assert "Neither succession to a Dedicator" in c["1.3"]
+assert "as to what they acquire from the Dedicator" in c["7.2"].split("(b)")[0]
+assert "or at any later time" in c["1.7"]
+assert "incurring a payment to" in c["1.7"]
+assert "only a Patent Claim that the Dedicator controls" in c["2.3"]
+assert "such an act would infringe" in c["2.3"]
+assert '1.3 *"Neither succession to a Dedicator' in source
+PY
+```
