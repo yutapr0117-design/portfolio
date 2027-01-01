@@ -79,6 +79,8 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+Suppose a model emits an explanation with twelve consecutive lines reproduced from the Work. Mark the matching span within the generated response. Would you classify the span itself as output under [§6.4](ACD-1.4.txt#L357-L364)? Check permission to reproduce it separately under [§4.2](ACD-1.4.txt#L226-L232). The express exclusion of copies in the comparison column belongs to the 1.7 draft.
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
