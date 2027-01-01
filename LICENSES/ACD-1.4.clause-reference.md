@@ -269,7 +269,7 @@ of the Dedication (§2.3). The doubt still reaches it, because the two have neve
 | Not to impose further obligations by contract, terms of service or registration (§5.2(b)) | The licence stays whole (§§2.2, 2.4). But a recipient who signed one **has only this promise** to answer a claim under it |
 | Not to assert the Dedicator's own rights of privacy, publicity or personality (§5.2(d)) | **Nothing else**: §11.4 grants no permission under those rights |
 
-The promise about technological measures (§5.2(a)) stands between the two groups: Section 5.2 also authorises circumvention, to the fullest extent the law permits.
+To the extent legally possible, §5.2 also authorises circumvention for covered uses of copies protected by measures applied by or for the Dedicator.
 
 **What supports the form.** Approved licences contain it. AFL-3.0, clause 15, says that the
 [*"Licensor promises not to interfere with or be responsible for such uses by You"*](rounds/2021-06-license-discuss-3d-slicer-rosen-drafting-not-for-amateur-observed.txt#L123-L123), and its author,
