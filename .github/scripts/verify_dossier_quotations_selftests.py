@@ -322,6 +322,12 @@ def normalization_selftest_errors():
         ('The setting value=41 applies to this work.', 'The setting value=41 applies to this work.', True),
         ('The licence grants permis=\nsion for this work.', 'The licence grants permission for this work.', False),
         ('The licence does not cover this work.', 'The licence does not cover this work.', True),
+        ('You may distribute the work.', 'You may [not] distribute the work.', False),
+        ('You may distribute the work.', 'You may distribute the work [only for research].', False),
+        ('You may distribute the work.', 'You may [sic] … [not] distribute the work.', False),
+        ('You may not distribute the work.', 'You may [not] distribute the work.', True),
+        ('You may distribute the work.', 'You may [sic] distrib[ute] the work.', True),
+        ('You may distribute the work.', 'You may […] the work.', True),
     ]
     errors = []
     with tempfile.TemporaryDirectory() as directory:
