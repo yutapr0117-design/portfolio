@@ -63,6 +63,16 @@
 - **6.1 の文の方を直す道もある。** 黙示の許諾を断つ文が無ければ、C の割れは弱まる。ただし 6.1 は特許の射程を語で読ませるために在り、2 語のために動かす釣り合いは無い。
 - 支配の測りから再許諾と譲渡の性質を除く形（1.7 を直す）なら費用も消える。語が増え、許諾できない性質を許諾すると書くことになるので、字は作っていない。
 
+**特許反訴を受けても残る許諾に実需があるか**
+
+配布者が受け手を訴え、受け手が当該 Work 自体の侵害を主張して特許反訴を出す。[Apache 2.0 §3](https://opensource.org/license/apache-2.0) では要件に当たる提訴日にその Work について与えられた特許許諾が終わる。無関係な製品だけの反訴へこの結論を広げない。
+
+1.8 の 4.1 は訴訟を理由に許諾を消さない。反訴前から 2.3 の外にある請求項はそのまま外に残る。
+
+継続の利益と、献呈者が防御に使える終了条項を失う費用を対にする。再許諾の語だけを消してもこの差が残るかを確認する。
+
+[新規基準 7・既存ライセンスとの差](https://opensource.org/licenses/review-process) · [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の試作 [L154–160](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L154-L160) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L267–272](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L267-L272)（追加検討・未採用）
+
 ## 票にかける時の問い
 
 1. A（残す）でよいか。よければ `CHANGES-FROM-1.7.md` に「比べて残した」と 1 行書き、同じ問いを開き直さない。
