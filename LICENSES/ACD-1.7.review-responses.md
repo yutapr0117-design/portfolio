@@ -68,7 +68,7 @@ canonical-ref: LICENSES/ACD-1.7-DRAFT.txt (この冊の答えが引く草案・�
 
 **Q. The Work sits inside other material of the Dedicator's. To take the Work out, a tool copies the whole for a moment. Is that copy of the other material allowed?**
 
-> **English (ACD-1.7 draft):** The words do not say so directly. Section 5.6 has the Dedicator promise *"not to assert rights in that material against extracting or re-utilising what is the Work"*, which covers the taking out, but it does not name a passing copy of the material around the Work. What covers it is outside this text: Section 6.1 *"excludes no licence that the law implies from the Dedicator's own supply of the Work or anything else"*, and many laws allow a transient copy made only to enable a lawful use; we have not checked each country.
+> **English (ACD-1.7 draft):** The words do not say so directly. Section 5.6 has the Dedicator promise *"not to assert rights in that material against extracting or re-utilising what is the Work"*, which covers the taking out, but it does not name a passing copy of the material around the Work. Section 6.1 preserves statutory exceptions and any licence the law implies from the Dedicator's own supply. A download from an independent mirror alone does not establish such supply. For a temporary copy of the surrounding material, identify the supplier and check whether the applicable law or a separate permission covers that step. This answer establishes neither.
 
 **逆側**: 本文に 15 語ほど足して一時の複製を名指すと、献呈者のほかの素材の権利を一般に削る向きに読まれうる（開示 39 項・LH-156 の線とぶつかる）。だから字は足さず、ここで答える。*（材料の作成: OpenAI Codex（ChatGPT）JOIN28 の 16B3・取り込みと条文の照合: Claude（ドシエ c6f743）・2026-12-28）*
 
