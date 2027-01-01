@@ -357,6 +357,8 @@ Contribution; it does not terminate them for every unrelated patent suit. Sectio
 sets redistribution requirements, including a licence copy, change notices, retained notices
 and, where applicable, NOTICE attribution.
 
+**Can a credit line change the grant?** [Apache §4](https://www.apache.org/licenses/LICENSE-2.0) treats NOTICE as informational and limits additions that could appear to change the licence. Under ACD-1.4 §10.3 a Dedicator’s request for credit remains voluntary even in emphatic wording. A distributor may separately license its own additions on other terms (§4.5). Those terms leave the original grant intact (§4.6).
+
 ACD-1.4 §§8.1 and 8.4 state their own claim and causal limits, §8.2 has no patent
 retaliation trigger, and §10.2 requires no notice retention. Whether a particular trained model
 is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
