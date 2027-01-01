@@ -20,8 +20,9 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
       (Docs 七 Phase 計画の Phase 7 骨格 — Phase 2-6 完了時に対象拡張)。新規 shipped ファイル
       追加時の doc 漏れを pre-commit fail で構造防止。(BLOCKING)
   97. docs/files/*.md frontmatter integrity: 各 1 対 1 doc が必須 frontmatter
-      (`file` / `audience` / `last-updated` / `canonical-ref`) を持ち、かつ `file:` 値が
+      (`file` / `audience` / `last-updated` / `canonical-ref`) を持ち、各キーが一意で、かつ `file:` 値が
       mirror 自身の派生ソースパス (docs/files/<path>.md → <path>) と一致することを機械強制。
+      提出パケットの mirror は正本の `last-updated` と一致させ、正本だけ更新される鮮度ドリフトを止める。
       copy-paste で `file:` 更新を忘れ「別ファイルを指す mirror」が通過する silent drift
       (Check 78/80 の name==identifier と同型) を閉じる。drift を pre-commit で防止。(BLOCKING)
   98. docs/files/*.md 5+1-axis section presence: 各 1 対 1 doc が必須 6 セクション見出し
@@ -294,11 +295,26 @@ def run(ctx):
                 _bad97.append(f"{_md.relative_to(_docs97_dir)}: no frontmatter")
                 continue
             _fm_body = _fm.group(1)
+            _keys97 = re.findall(r"^([A-Za-z0-9_-]+):", _fm_body, re.MULTILINE)
+            _dupes97 = sorted({k for k in _keys97 if _keys97.count(k) > 1})
+            if _dupes97:
+                _bad97.append(f"{_md.relative_to(_docs97_dir)}: duplicate frontmatter keys {_dupes97}")
             for _required in ["file:", "audience:", "last-updated:", "canonical-ref:"]:
                 if not re.search(rf"^{_required}", _fm_body, re.MULTILINE):
                     _bad97.append(f"{_md.relative_to(_docs97_dir)}: missing {_required}")
-            # file: self-coherence — 値が mirror 自身の派生ソースパスと一致するか
             _relmd97 = _md.relative_to(_docs97_dir).as_posix()
+            if _relmd97 == "LICENSES/ACD-1.0.submission.md.md":
+                _canonical97 = ROOT / "LICENSES" / "ACD-1.0.submission.md"
+                if _canonical97.is_file():
+                    _canonical_text97 = _canonical97.read_text(encoding="utf-8")
+                    _canonical_fm97 = re.match(r"^---\s*\n([\s\S]*?)\n---\s*\n", _canonical_text97)
+                    _canonical_date97 = re.search(r"^last-updated:\s*(\d{4}-\d{2}-\d{2})\s*$", _canonical_fm97.group(1), re.MULTILINE) if _canonical_fm97 else None
+                    _mirror_date97 = re.search(r"^last-updated:\s*(\d{4}-\d{2}-\d{2})\s*$", _fm_body, re.MULTILINE)
+                    if _canonical_date97 and _mirror_date97 and _canonical_date97.group(1) != _mirror_date97.group(1):
+                        _bad97.append(
+                            f"{_relmd97}: last-updated {_mirror_date97.group(1)} != canonical {_canonical_date97.group(1)}"
+                        )
+            # file: self-coherence — 値が mirror 自身の派生ソースパスと一致するか
             if _relmd97.endswith(".md"):
                 _derived97 = _relmd97[:-len(".md")]
                 _filefld97 = re.search(r"^file:\s*(\S+)", _fm_body, re.MULTILINE)
