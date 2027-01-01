@@ -46,7 +46,9 @@ steward read ACD-1.0 in full before posting it. Neither has been reviewed by a l
 
 ## 1. Can a surrender and a licence of the same rights stand side by side? (§2.3, §3, §4, §4.4)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6700.)* Read the independence rule in [§2.4](ACD-1.4.txt#L154-L158) together with the surrender in [§3.1](ACD-1.4.txt#L205-L208) and the separate licence in [§4.4](ACD-1.4.txt#L242-L246). Which of these mechanisms would remain available on the facts assumed? **The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
+*(Reading aid, added 2026-12-03 from another AI's PR 6700.)* Read the independence rule in [§2.4](ACD-1.4.txt#L154-L158) together with the surrender in [§3.1](ACD-1.4.txt#L205-L208) and the separate licence in [§4.4](ACD-1.4.txt#L242-L246). Which of these mechanisms would remain available on the facts assumed? Assume the same person holds copyright in the arrangement and a separate database right. In one jurisdiction only the former can be surrendered or waived. For a bulk extraction, what remains for §4 to license and §5 to protect under §§7.1–7.2? State the answer for each right, even if the acts overlap.
+
+**The clauses.** §3.1 surrenders all Covered Rights in the Work *"to the fullest extent permitted by the law of each jurisdiction"*, and places the Work in the public domain
 *"in each jurisdiction that gives effect to such an act"*; §3.3 waives where the law does not permit a Covered Right to be surrendered
 but permits it to be waived. §4.1 licenses the same rights *"for any purpose whatsoever"*, and §4.4 says the licence
 *"is granted independently of Section 3, and not as a fallback for it: it is granted whether
