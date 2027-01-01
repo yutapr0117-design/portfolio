@@ -58,7 +58,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   **What stays against us.** (1) The GPL leaves the owner of the code free to sell it under other terms as well. ACD-1.4 takes that from its Dedicator, even one who sent a single patch
   (the cost is [`against.md`](ACD-1.0.against.md) #17). Someone who wants to sell permissions in their own code should not dedicate it. (2) The company has to leave its own patch out of the
   restrictions in its agreement. A standard agreement that bans reverse engineering of the whole product would break the promise so far as it reaches the patch, so the company needs a record of what it contributed.
-  (3) The text does not say how one price for a whole product divides between the copy and a permission. We read the price of a product as payment for the copy and for the company's other material; the words do not say so expressly.
+  (3) A single invoice may cover delivery and other software. Would the Dedicator charge the buyer again just to reinstall the same patch, without supplying another copy or service? That would suggest a fee for permission. ACD supplies no formula for allocating the original price.
 - **OSD 2 (Source code).** <a id="acd-osd-2-rationale"></a>[Reviewer objection](#acd-osd-2-objection). Section 4.2 permits distribution in source and object form.
   Suppose developers edit a grammar to generate a parser. A free download of the generated listing alone omits the grammar they edit.
   If the binary ships without source, [OSD 2](https://opensource.org/osd) calls for a well-publicized way to get that version's editable source at no more than a reasonable cost of reproduction.
