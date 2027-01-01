@@ -745,8 +745,10 @@ A draft of 2026-11-02 also said that §5.3 and §12.4 did not narrow §2.8; tria
 **Why we doubt it.** Whether a trustee can reject the licence as an executory contract is for the
 forum's insolvency law, and *Jaffé v. Samsung* (4th Cir. 2013) shows that protection under
 11 U.S.C. §365(n) can turn on a balancing in a cross-border case. The text no longer asserts the
-result (errata E5, E30); whether its structure — no obligation on the licensee — keeps it outside
-"executory" is what we cannot judge.
+result (errata E5, E30). For this inquiry compare a recipient who only uses the Work with one who also
+contributed a patch under §2.6. Does any promise outstanding for the patch count as reciprocal performance
+for the grant over the original code, or must those acts be assessed separately? Section 10.1 distinguishes
+the two capacities. How does that distinction affect the analysis of an executory contract?
 
 *The paragraph on what the law already settles in the United States for this question (added 2026-11-16 or later) is in [`QUESTIONS-FOR-COUNSEL-LAW.md`](QUESTIONS-FOR-COUNSEL-LAW.md), under "Question 8: the law side" (moved unchanged on 2026-11-30).*
 
