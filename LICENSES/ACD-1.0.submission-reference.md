@@ -332,8 +332,7 @@ verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additiona
 sublicensing, communication to the public, public performance and display, rental and adaptation.
 That is a difference in express wording. In particular, 0BSD already permits modification;
 the absence of the word adaptation, or of the other listed verbs, does not by itself prove
-that the corresponding act falls outside its grant. The broader legal-effect claim would
-need a jurisdiction-specific analysis.
+that the corresponding act falls outside its grant. Take a paid rental. The fee alone is a poor discriminator because [0BSD](https://opensource.org/license/0bsd) expressly allows fees. The narrower question is whether its verbs cover the relevant rental right in the jurisdiction at issue. ACD-1.4 §4.2 expressly includes rental within the Dedicator’s Covered Rights.
 
 *Would 0BSD plus a separate patent grant do?* A sufficiently broad additional grant
 can provide the same patent permissions; that alternative is acknowledged in
