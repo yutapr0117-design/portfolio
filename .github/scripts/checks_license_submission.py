@@ -127,7 +127,7 @@ Check inventory (Check 45 enforces sync with the `# ── N.` sections in run()
        一致を強制する」と書いていたが **444 は `submission.md` を読んでいなかった**（存在しない強制の主張）。
        しかも (3) は §B.0 しか挙げず、§A 表・§A.0・§C・§D の 11 行が版の切り替えで 1.0 のまま残る形だった。
 """
-import hashlib
+import _lib_review_commands
 import re
 from _lib_applied_license import applied_acd_match
 
@@ -526,7 +526,6 @@ def run(ctx):
     if _rv472c.exists():
         import subprocess as _sp472c
         import doctest
-        import _lib_review_commands
         _bad472c, _n472c = [], 0
         if doctest.testmod(_lib_review_commands).failed:
             _bad472c.append("検証コマンドの完了・失敗・grep 未一致の対照が失敗")
@@ -724,8 +723,9 @@ def run(ctx):
                               | {_v.replace("\\.", ".") for _v in re.findall(r"LICENSES/(ACD-\d+\\\.\d+)\\\.txt\$'", _t472d)})
             if _cmd472h != [_tg472h]:
                 _bad472h.append(f"検証コマンドの対象が {_tg472h} でない: {_cmd472h}")
-            if hashlib.sha256(_tp472h.read_bytes()).hexdigest() not in _t472d:
-                _bad472h.append(f"digest の値が {_tg472h} のものでない")
+            _bad472h.extend(_lib_review_commands.attachment_digest_problems(
+                _t472d, _tp472h.read_bytes()
+            ))
         _om472h = ROOT / "LICENSES" / "ACD-1.0.objection-map.md"
         if f"**Numbers.** Clause numbers are those of {_tg472h}," not in _om472h.read_text(encoding="utf-8"):
             _bad472h.append(f"objection-map の \"Numbers\" の基準が提出対象 {_tg472h} でない")

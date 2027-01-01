@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_submission.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2027-01-01
 canonical-ref: .github/scripts/check_repository_consistency.py (集約器) / docs/architecture/check-repository-consistency-map.md (全 Check の一覧) / docs/architecture/total-check-runbook.md §9 (総数の権威)
 ---
 
@@ -97,3 +97,9 @@ Check を足すときは docstring inventory + `# ── N.` + map + runbook §9
 
 §B.0 と申請日の資料は、`_lib_submission_source.requirement_source()` で fenced example と HTML comment を除いてから読む。例・非表示の表で正式な材料の欠落を補わず、不完全な例の後にある正式な表も読めるようにする。既存の必要項目と充足条件は維持し、17 条件の合成対照を同じ Check 463 に接続する。資料自体への追記や事実の判断は行わない。
 - 2026-12-24（機械層）: docstring の 472 の項に、472r（本体は checks_license_entry.py）の 2 行を足した。
+
+## Check 472h の添付照合
+
+`SUBMISSION-TARGET` のファイルをバイト列で読み、`_lib_review_commands.attachment_digest_problems()` で
+`REVIEWERS.md` の全体と添付本文の SHA-256 を別々に照らす。本文の比較値を全体の値に替えると、
+正しい添付でも審査者の手順が失敗する。ページの別の場所に正しい値があっても代用しない。

@@ -1,8 +1,8 @@
 ---
 file: .github/scripts/_lib_review_commands.py
 audience: ai, human, maintainer
-last-updated: 2026-12-01
-canonical-ref: .github/scripts/checks_license_submission.py (Check 472c) / .github/scripts/checks_license_entry.py (Check 472p)
+last-updated: 2027-01-01
+canonical-ref: .github/scripts/checks_license_submission.py (Checks 472c, 472h) / .github/scripts/checks_license_entry.py (Check 472p)
 ---
 
 # 審査者に案内する検証コマンドの完了確認
@@ -28,9 +28,13 @@ Check 472p は `sha256_result_problem()` に shell の終了コード・stdout�
 期待する digest の後の失敗・診断・追加行を、添付の確認済みとして扱わない。
 判定する終了コードは shell から返されたものであり、pipeline の各段の終了コードを個別に収集する関数ではない。
 
+Check 472h は `ACD_ATTACHMENT` を含む sh ブロックを一つ求め、`full=` の値と
+`$check_dir/body` の計算直後の比較行をそれぞれ照らす。添付はハイフン 80 個の区切り行の直後から
+最終改行を含む末尾まで。手順の書式を変えたら判定と doctest も見直す。
+
 ## Constraints
 
-この関数は実行結果だけを検証する。資料の事実やコマンドの意図が正しいかは別の確認である。
+472h は記載値の静的照合で、ダウンロードも shell の実行もしない。472c と 472p は実行結果を検証する。資料の事実やコマンドの意図が正しいかは別の確認である。
 実行対象の選択はそれぞれの Check に残す。472c のコマンドを改変しない規則と、472p の利用可能な hash 道具への代替を維持する。
 
 ## Change impact
