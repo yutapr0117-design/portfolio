@@ -61,7 +61,7 @@ in these words, and would you rely on the general words for them?
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
 output"*.
-§6.4 says that, to the fullest extent the law permits, no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of them; §8.4 grants a patent licence for them.
+§6.4 says that, to the fullest extent the law permits, no enforceable claim arises against You, under this Dedication or under any Covered Right of the Dedicator, in respect of them; the 1.3 patent grant in §8.4 turns on whether infringement depends on using the Work. For the 1.4 question below, identify the particular feature and apply that version’s test in question 3. An item’s place on either list alone cannot establish patent coverage.
 
 **Why we doubt it.** A reviewer has already warned that *"the vocabulary for AI is fluid and
 constantly changing"* (Pamela Chestek, 2025-12-06, `reviewer-positions.md` §1.159). Adapters
