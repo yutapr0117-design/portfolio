@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-12",
+  "topic": "OSD 6・利用分野",
+  "question": "学習をしない利用にも目的を問わない一般許諾が届くことを示す",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    104,
+    107
+  ],
+  "predecessor_index": 1186,
+  "predecessor_sha256": "092341a4380915fc5d04d85fc0ed6bef0290dac2bde5c80bb91cdb66f2d62004",
+  "context_sha256": "aac388688738d8dce12fb59515c0bd9f9a43cefce02b85fe5953034a08ad8347",
+  "before": "- **OSD 6 (No discrimination against fields of endeavour).** <a id=\"acd-osd-6-rationale\"></a>[Reviewer objection](#acd-osd-6-objection). The same sentence of §4.3 excludes\n  conditioning \"on field of use.\" §6 goes further in one direction only — it permits Computational Use, which §1.7\n  defines to include text and data mining and developing a machine learning model, expressly in order to **permit** them, not to single them out\n  for a condition. A developer using the Work in a conventional accounting program can rely directly on §§4.1–4.2 without fitting the use into a computational category in §6.",
+  "after": "- **OSD 6 (No discrimination against fields of endeavour).** <a id=\"acd-osd-6-rationale\"></a>[Reviewer objection](#acd-osd-6-objection). A commercial manual translation of code can rely on §2.2 even if no automated processing occurs. Automated evaluation is also covered (§1.9). Section 4.2 limits neither permission by field or purpose. A Dedicator’s expressed hope that the code will be used for research cannot narrow either path (§4.4).",
+  "reason": "機械学習への言及が多いほど、それが許諾を受ける前提や利用目的の指定に見えます。定義語に含まれない行為でも同じ結論になるか確認します。",
+  "control": "人手で行うプログラムの翻訳と自動評価を並べ、どちらにも学習用途や研究目的の申告が要らない根拠を示すこと。",
+  "clauses": {
+    "1.9": "9c481aa613b438fcdb8099e9280032ba32aad39aabf1f60ee02b89620df199bb",
+    "2.2": "155812ae202bfc1f1cbad340e1551a5d37c9839d98c3d714f59784590bd5f4d0",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "4.4": "49bf500746eb2d551b96fb701b3e0c773c5c8e8d29a4cc32c41eebd630c1b515"
+  }
+}
