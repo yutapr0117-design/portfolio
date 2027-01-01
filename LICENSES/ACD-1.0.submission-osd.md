@@ -464,6 +464,20 @@ So we read ACD-1.4 as meeting OSD 7 here. We do not rest that on §15.1, the rul
 more prevails: a former chair of the License Committee wrote that [*"Canons of contract interpretation do not save the day."*](rounds/2026-06-license-review-mutual-drafting-and-canons-observed.txt#L178)
 ACD-1.4 is frozen, so the phrase stays in the text that would be submitted. ACD-1.5 and later texts drop it.
 
+**E97. What does the buyer stand to lose?** In the table, “None is worse” concerns permission to resell.
+Vendors A and B redistribute the same program with the same patch. Both require the buyer to report the
+number of installations of the patch each quarter, even if zero. A dedicated the patch. B only redistributes it.
+Assume no assignment or succession. [Section 5.2(b)](ACD-1.4.txt#L287-L293) bars A from imposing the duty.
+B made no such promise.
+
+If *here* in [§4.5](ACD-1.4.txt#L248-L255) meant the whole Dedication and the general sentence prevailed,
+even A could impose the duty without breaking that promise. The buyer would lose the benefit of
+[§5.3](ACD-1.4.txt#L324-L329) for that duty where local law recognises such reliance. We follow
+[E97](ACD-1.0.errata-2.md#L54) because the last sentence expressly preserves the §5 limit and
+[§10.1](ACD-1.4.txt#L471-L473) singles out the Dedicator's capacity. On either reading ACD permits resale
+(§4.2, OSD 1) and the grant reaches the buyer without further assent ([§4.6](ACD-1.4.txt#L257-L263), OSD 7).
+Neither conclusion decides whether the separate reporting agreement binds the buyer.
+
 **What stays against us.**
 
 - In August 2023 Chestek argued that the [*"express withholding of a patent license"*](rounds/2023-08-license-review-mulan-owl-chestek-patent-withholding-osd-6-7-8-observed.txt#L29) breaches OSD 6, 7 and 8. ACD-1.4 withholds nothing expressly: §8.3 says that it reserves no claim the licences reach. But a reviewer who holds that view may say that a gap left by unclear words has the same effect, and E95, E106, E112, E114 and E115 are such gaps. We know of no decision that says so, or that says the opposite.
