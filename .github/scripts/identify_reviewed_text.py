@@ -110,6 +110,40 @@ def catalogue(root: Path) -> tuple[list[Candidate], dict[str, bytes]]:
     return candidates, inputs
 
 
+def check_labels(candidates: list[Candidate]) -> None:
+    r"""A matching pin alone cannot detect two editions filed under each other's names.
+
+    >>> def sample(data, form="full-file"):
+    ...     return Candidate("ACD-9.9", "fixture", form, 1, "", data)
+    >>> body = b"Autonomous Commons Dedication\nVersion 9.9\n\nShort identifier: ACD-9.9\n"
+    >>> check_labels([sample(body)])
+    >>> for wrong in (body.replace(b"9.9", b"9.8", 1), body.replace(b"ACD-9.9", b"ACD-9.8")):
+    ...     try:
+    ...         check_labels([sample(wrong)])
+    ...     except Stop as error:
+    ...         print(error)
+    frozen text and catalogue version disagree: fixture
+    frozen text and catalogue version disagree: fixture
+    >>> check_labels([sample(b"ACD-9.9 -- DRAFT."), sample(body, "after-header")])
+    Traceback (most recent call last):
+    ...
+    identify_reviewed_text.Stop: frozen header and catalogue version disagree: fixture
+    """
+    with_header = {c.path for c in candidates if c.form == "after-header"}
+    for c in candidates:
+        version = c.version.encode("ascii")
+        if c.form == "full-file" and c.path in with_header:
+            if not c.data.startswith(version + b" -- FROZEN TEXT."):
+                raise Stop(f"frozen header and catalogue version disagree: {c.path}")
+            continue
+        # Headerless editions (1.0) start at the title. Keep the match itself byte-exact.
+        lines = [line.strip() for line in c.data.splitlines() if line.strip()]
+        identifiers = [line for line in lines if line.startswith(b"Short identifier:")]
+        if (lines[:2] != [b"Autonomous Commons Dedication", b"Version " + version.removeprefix(b"ACD-")]
+                or identifiers and identifiers != [b"Short identifier: " + version]):
+            raise Stop(f"frozen text and catalogue version disagree: {c.path}")
+
+
 def unchanged(root: Path, inputs: dict[str, bytes]) -> None:
     if any(public_bytes(root, rel) != raw for rel, raw in inputs.items()):
         raise Stop("catalogue inputs changed during identification; run again")
@@ -152,6 +186,8 @@ def main(argv: list[str]) -> int:
             if received_bytes(args.file) != raw:
                 raise Stop("received file changed during identification; run again")
             rc = 0 if status == "match" else 1
+        if rc == 0:  # Preserve the ambiguity diagnostic when several byte ranges match.
+            check_labels(candidates)
         unchanged(args.root, inputs)
     except (OSError, Stop) as exc:
         # OSError outside the named read helpers must not expose a private input path.
