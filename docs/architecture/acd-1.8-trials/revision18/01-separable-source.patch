@@ -1,0 +1,23 @@
+ACD-REVISION18-01   §1.2   実行に別部品が要るソースも単独で取り出せると明記する
+OpenAI Codex (ChatGPT) · AI-generated · 未採決の条文候補
+
+対象   https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L37-L39
+基準   OSD 2・8   https://opensource.org/osd
+語数   +4（空白区切り）
+理由   separable を単体で動作することと読むと、ホストが必要なプラグインのソースを抜き出すときに Work が消える。
+反例   プラグインの編集用ソースだけを別の製品に移す。元のホストの利用権は追加されず、抽出したソースへの許諾は残る。
+不利益・留保   単独での動作を尺度から外す。境界自体を特定できない断片は別途判断が要る。
+
+本文役の比較用。上の版の作業用コピーで git apply --check を行う。
+本案のみで採用・法的効果・OSI 適合を確定しない。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -37,4 +37,4 @@
+   1.2  "Work" means the material the Dedicator applied this Dedication to, in
+-       any form and medium, including each separable part but excluding this
+-       Dedication's text.
++       any form and medium, including each separable part, even if unusable
++       alone, but excluding this Dedication's text.
+ 
