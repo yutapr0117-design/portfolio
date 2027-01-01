@@ -339,7 +339,7 @@ this one should be listed.
    ```
 
 3. `npm run verify` exits 0 (this proves the XML matches the text, the cross-references
-   resolve, and every declaration surface agrees).
+   resolve, and checked declaration surfaces agree).
 4. Join `license-review` through the [official subscription page](https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org)
    and complete its email confirmation before posting to `license-review@lists.opensource.org`.
    Check the outgoing message against §A.0. Does it give a working contact for both roles?
