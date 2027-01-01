@@ -40,13 +40,25 @@ def _pat(old: str) -> str:
 
 
 def apply_edits(text: str, edits: list[dict]) -> tuple[str, list[str]]:
-    """置き換えを順に当てる。問題 (当たる回数の違い・条が無い) は止めずに並べて返し、その置き換えは当てない。"""
+    """置き換えを順に当てる。問題 (当たる回数の違い・条が無い) は止めずに並べて返し、その置き換えは当てない。
+
+    >>> from moved_clauses import RULE
+    >>> t = chr(10).join(["H", RULE, "copy copy"])
+    >>> [bool(apply_edits(t, [dict(old="copy", new="use", count=n)])[1]) for n in (2, "2", 2.5, True, 0)]
+    [False, False, True, True, True]
+    >>> bool(apply_edits(t, [dict(old="absent", new="use", count=0)])[1])
+    True
+    """
     from moved_clauses import RULE
     problems = []
     head, sep, body = text.partition("\n" + RULE + "\n")
     for i, e in enumerate(edits, 1):
         flags = re.I if e.get("nocase") else 0
-        want = int(e.get("count", 1))
+        count = e.get("count", 1)
+        if type(count) not in (int, str) or not re.fullmatch(r"[1-9][0-9]*", str(count)):
+            problems.append(f"#{i}: 置き換えの回数は正の整数で指定する")
+            continue
+        want = int(count)
         pat = re.compile(_pat(e["old"]), flags)
         if e.get("clause"):
             m = re.search(rf"(?ms)^  {re.escape(e['clause'])}\s.*?(?=^  \d+\.\d+\s|^\d+\. [A-Z]|^END OF TERMS|\Z)", body)
