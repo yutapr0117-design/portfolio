@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-16",
+  "topic": "OSD 10・技術中立性",
+  "question": "オフラインの初回利用でクリック操作が必要との解釈を検証する",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    149,
+    152
+  ],
+  "predecessor_index": 1203,
+  "predecessor_sha256": "a4f4c7738425f557bd6c0ada8d867cc7fecc17517bd38fd7b108042694a7b074",
+  "context_sha256": "7b035e49116d0ac1b77033b9d81d24c1beb19141efdfb189cac676913133f130",
+  "before": "  **What must the recipient do?** Section 2.3 requires no click-through\n  or other individual act of assent. A recipient who obtains a copy on physical media can exercise the same permissions as one using a web download: §4.2 covers any medium and means of distribution. In Section 5.2(b) the Dedicator promises not to impose, by click-through or any other collateral means, an obligation\n  in respect of the Work that the Dedication does not itself impose, other than under trademark rights or rights in a name or for a payment\n  You agreed to make for a copy or for a service that is not permission to use the Work. *(2026-11-27: matched to the ACD-1.4 text.)*",
+  "after": "  **Can a disconnected recipient use the program?** Section 2.4 gives the same direct grant on disc and online. If local law requires acceptance, a permitted act may suffice under §4.2 without sending notice. No browser or callback is specified. For a Dedicator, §5.1 addresses registration as an extra condition on use. The agreed charge for supplying a disc under §5.4(c) is a separate transaction.",
+  "reason": "受領時にクリックを要求しないことと、地域法上の承諾をどう扱うかが一文に混在しています。媒体の違いを単独で変えた比較が必要です。",
+  "control": "通信できない端末の初回実行でも許諾の入手経路を示し、配布者による媒体代金の請求と利用許可のための登録要求を区別すること。",
+  "clauses": {
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "5.1": "dbcd12eb33651ee396c28d41af291b52007c3cbe423c29da1517092ba235ca21",
+    "5.4": "90d8ff2bb23be52d2c41676ac0fd59949cb0e479237de2eebae0701eb1924c0d",
+    "2.4": "3ebadf25491ca0ae9b9c3dcb17b1135f522d3bbba3076cf2d029e96045a689b1"
+  }
+}
