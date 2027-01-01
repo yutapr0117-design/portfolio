@@ -743,7 +743,8 @@ def register_other_side_misses(licenses_dir: Path) -> tuple[list[str], list[str]
         if not m:
             bad.append(f"{b}: 英語の行に \"Other side:\" の句が無い")
             continue
-        if len(phrase.split()) < 5 or _OTHER_BANNED.match(phrase):
+        # 整形だけの断片を語数に含めない。語中のハイフン等では分割しない。
+        if sum(any(ch.isalnum() for ch in w) for w in phrase.split()) < 5 or _OTHER_BANNED.match(phrase):
             bad.append(f"{b}: \"Other side:\" の句が 5 語未満か決まり文句 ({phrase[:40]!r})")
             continue
         if phrase in seen:
