@@ -1,0 +1,25 @@
+{
+  "id": "ACD-PORT18-13",
+  "topic": "OSD 7・下流への権利移転",
+  "question": "受領者が異なる条件を提案した後も直接許諾が残る根拠を示す",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    209,
+    209
+  ],
+  "predecessor_index": 1629,
+  "predecessor_sha256": "34154746c5cfa4b14199cb7cb06c5e0469331aae2b97768e282bdb4562092788",
+  "context_sha256": "c66e7d918079bdfd197aae6f06f51449593bae5c067dc0eba753ef41356e7875",
+  "before": "every recipient who exercises a permission holds the grant from the Dedicator directly, with no further licence and no act of acceptance — §1.6 makes You any person exercising a permission, §4.1 grants to You, §2.3 needs no acceptance, and §4.6 says that terms a distributor adds do not cut recipients off. §8.1 grants the patent licence to You in the same way, and §8.6 adds a covenant *\"on the same footing as the covenants in Section 5\"*.",
+  "after": "each person holds the licences directly, regardless of who supplied the material (§2.4). Distributor terms cannot narrow that grant (§4.3). If applicable law requires acceptance, §4.2 keeps the offer open even after a counterproposal. A permitted act may accept it and the Dedicator waives notice. No additional agreement with a mirror is prescribed.",
+  "reason": "無条件に承諾行為が無いと説明すると、法が承諾を必要とする場合の申込み規定と食い違います。再配布者が一度別条件を打診した後の扱いが曖昧になります。",
+  "control": "ミラー経由で入手した受領者が別条件を提案し、合意に至らず許された行為をした場合を通して申込みの存続と通知免除を明示すること。",
+  "clauses": {
+    "2.4": "3ebadf25491ca0ae9b9c3dcb17b1135f522d3bbba3076cf2d029e96045a689b1",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "4.3": "ca72d08c222ed0872bc0771c1aaf0ffee31ba390cd2974606103e180fe7e9be7"
+  }
+}
