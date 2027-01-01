@@ -558,7 +558,7 @@ Explanations alone, however good, would put ACD in the same column.
 
 | If the review asks for | In ACD-1.4 | Recorded course |
 |---|---|---|
-| A shorter text | 5,879 words, 80 clauses | **Change.** Every later text is shorter: 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
+| A shorter text | 5,879 words, 80 clauses | **Change.** Compare lengths on a common basis, then show the cost of the compression. For example, deleting a separate database section leaves the question whether repeated systematic re-use is still express. A lower word count alone cannot answer a clarity objection. For the measured successors, 1.5 has 3,479 words, 1.6 has 5,395, and the draft of 1.7 is shorter than 1.6 |
 | No separate section on database rights | §7 | **Change.** Already gone from 1.5 on; the right stays in the definition of Covered Rights |
 | A narrower ban on access conditions | §5.2(b) | **Can change**, at a cost. A Dedicator may already charge for providing a copy or for a service, though not for permission to use the Work. With a narrower ban it could also ask for something else before giving a copy, such as registration or agreement to terms on using the Work |
 | No default that a contribution is dedicated | §2.6 | **Can change**, at a cost: each project would have to collect a statement from each contributor |
