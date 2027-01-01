@@ -114,6 +114,16 @@ B では、直しのたびに A の語が戻った。10.4 の長さは飾りで�
 - 1.8 は議題 200〜202 で既に 1.7 より短い。C の −469 語は、上限のためには要らない。
 - 承認済みの Apache-2.0 第 5 条は、既定の受け入れの許諾を持つ。同じ条を持つ承認済みの本文が何本在るかは数えていない。
 
+**初回配布より先に公開投稿が取り下げられたら許諾は始まるか**
+
+月曜に事前告知のある窓口へ採用目的で送る。守秘義務はない。火曜に取下げを伝え、水曜の初回リリースには入らない。[MPL 2.0 §2.2](https://opensource.org/license/MPL-2.0) で見るのは寄与者の初回頒布日である。月曜の送信自体が頒布なら同日であり、リリース日だけから未発効とも言えない。
+
+1.8 の 1.11 と 10.4 の要件を月曜に全て満たしたなら、取込みと同意の撤回を同じ出来事として扱えない。
+
+月曜の送信が頒布に当たる場合と判断できない場合を併記する。1.8 では守秘下の提出に変えたときだけ 10.4 後段の時点を再検討する。
+
+[新規基準 7・既存ライセンスとの差](https://opensource.org/licenses/review-process) · [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の試作 [L97–111](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L97-L111) · [L518–523](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L518-L523) · [L557–574](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L574)（追加検討・未採用）
+
 ## 票にかける時の問い
 
 1. A か C か。（B は、上の理由で外してよいか）
