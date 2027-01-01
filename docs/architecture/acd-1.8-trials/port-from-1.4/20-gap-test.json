@@ -1,0 +1,27 @@
+{
+  "id": "ACD-PORT18-20",
+  "topic": "新規基準7・既存許諾との差",
+  "question": "特許・無条件・終了の三点を同じ受領者で比較できる形にする",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    214,
+    214
+  ],
+  "predecessor_index": 1630,
+  "predecessor_sha256": "3442923bd55f3a3c8562e28c708dddc3295a7d0f92f91a5c18c6dfa88a3d68ef",
+  "context_sha256": "ba47e0921a370747e6068133169793c1d2f1e9bdfb0ec3e53343ef8aaccbb6f1",
+  "before": "a patent licence that reaches models and outputs of computational use (§8.4), with no condition on You in respect of the Work, other than in Your capacity as a Dedicator (§10.1), and no termination by the Dedicator under this Dedication (§8.2);",
+  "after": "for one ordinary recipient of a model, compare express patent coverage of the relevant feature (§§1.8 and 2.3(b)), absence of use conditions for an ordinary recipient and survival even after litigation (§4.1). Keep persons bound under §7.2 and the liability rules in §8.2 visible. An approved text matching all three effects in that case would weaken the claimed gap.",
+  "reason": "比較対象ごとに受領者の立場や権利の種類を変えると、三つの特徴を組み合わせた新規性を過大に見積もります。単一の比較相手に同じ事実を当てる必要があります。",
+  "control": "同じモデルの受領者について、特許許諾、許諾条件、提訴時の終了を追い、全てを満たす承認済み文書があれば差異の主張を再検討すること。",
+  "clauses": {
+    "1.8": "80bc8b718c100d52b0a0dca656d6bc111b2a0580466de9e1807876b25f84a025",
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "4.1": "f8497fe8a6559c633fc231f26b3e58a571197b79898b9087c50f6e7ef600a25f",
+    "7.2": "1dc6db05a7ea95365899935ab0eeab5b261c1a2bbc7cb00bac78ba649ed97d01",
+    "8.2": "a265cc554e2dc8e7d5529109d9e69e3a18575b7e78ef1adf1c34cf4b0fa54442"
+  }
+}
