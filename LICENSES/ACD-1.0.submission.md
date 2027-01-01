@@ -135,7 +135,7 @@ submission had not done — *"Affirmatively state that the license complies with
 Definition, including specifically affirming it meets OSD 3, 5, 6 and 9."*
 (`PEER-REVIEW-WATCH.md`; `ACD-1.0.against.md` #97). **The affirmation is the owner's
 to make, in their own words** (decision 3b of the five, extended to this section on 2026-11-23); the
-clauses behind it, criterion by criterion, are in §B.0 section 3, and
+summary in §B.0(3) covers only criteria 1, 3, 5–7 and 9, and
 [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md) sets out, for each of the ten criteria,
 **where a reviewer could still argue the opposite** — the affirmation is not offered in place of that.
 
