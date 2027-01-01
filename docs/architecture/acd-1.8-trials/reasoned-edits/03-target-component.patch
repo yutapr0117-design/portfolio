@@ -1,0 +1,50 @@
+ACD 1.8 working text | ACD-REASON18-03 | Section 2.3 末段
+一つのリポジトリ内で寄与先と同居する別製品を特許の組合せ先から切り分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L176-L181
+OSD 8・9 | https://opensource.org/osd
+Comparator  https://opensource.org/license/bsd-2-clause-patent
+
+Problem
+個別に配布するデコーダ用の修正を、複数製品が同居する保管場所へ提出した。デコーダが読み込まない会計ソフトも、同じ場所にあるだけで組合せ先の material になるか。
+
+Reading for review
+Follow the stated integration target through a repository split. A change
+expressly submitted for the common runtime can still target the runtime. The
+separate accounting package does not enter the comparison simply because both
+have the same repository URL.
+
+Cost and counterexample
+An informal submission may identify its intended target poorly. A recipient who
+relied on the entire tree loses a convenient proxy. The last sentence must leave
+room for a submission intentionally directed to the whole suite.
+
+採否の判断
+保管場所を移しても対象を保ち、逆に投稿者が全製品を一体の対象として指定した例で、構成要素が複数という理由だけで狭めない。
+
+Trial word count  5249 -> 5241 (-8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/03-target-component.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -175,8 +175,7 @@
+
+-       Where the Dedicator applies this Dedication to a Contribution only as
+-       Section 10.4 states, the only material in paragraph (a) with which
+-       subject matter in that Contribution is combined is the material that
+-       Contribution was submitted for inclusion in, taken as it stood at that
+-       Contribution's first inclusion in it or, if never included in it, at that
+-       Contribution's submission.
++       Where the Dedicator applies this Dedication to a Contribution only under
++       Section 10.4, paragraph (a) considers only combinations with the material
++       for which that Contribution was submitted, as that material stood when it
++       first included the Contribution or, if it never did, at submission.
++       Shared storage alone does not identify such material.
+
