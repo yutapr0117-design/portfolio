@@ -481,7 +481,9 @@ or its rights pass to a successor.
 
 ## 5. How far does the covenant against "any claim or cause of action" reach? (§5.1, §5.2(d), §11)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6704.)* Compare the exceptions in [§5.1](ACD-1.4.txt#L268-L278) with the particular acts listed in [§5.2](ACD-1.4.txt#L280-L304). Which provision would govern the specific claim counsel is analysing? **The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
+*(Reading aid, added 2026-12-03 from another AI's PR 6704.)* Compare the exceptions in [§5.1](ACD-1.4.txt#L268-L278) with the particular acts listed in [§5.2](ACD-1.4.txt#L280-L304). Which provision would govern the specific claim counsel is analysing? Suppose the Dedicator supplies an already published Work and a confidential launch timetable under one agreement. A recipient publishes both. Would a claim confined to disclosure of the timetable survive if all references to copying the Work were removed? Assess imposing the undertaking under §5.2(b) separately from asserting the claim under §5.1.
+
+**The clause.** In ACD-1.3 §5.1 covenants not to assert *"any claim or cause of action, whether now
 known or unknown, arising from or relating to a use of the Work that this Dedication permits"*.
 ACD-1.4 reads *"any claim or cause of action, whether now known or unknown, that treats as
 wrongful, or as without legal basis, a use of the Work that this Dedication permits or purports to
