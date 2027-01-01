@@ -498,6 +498,15 @@ A developer adds a device routine. Running it alone necessarily infringes a clai
 
 **Practical limit.** The developer can apply ACD independently of §1.9 with a [notice on the routine](ACD-1.4.txt#L648-L667). [§§1.3–1.4](ACD-1.4.txt#L79-L89) refer to material and expressly count patent holders. BSD+Patent is clearer on B once granted. Neither this comparison nor receipt of the code proves the developer granted it.
 
+**Does the patent grant follow a generated encoder? (ACD-1.4)**
+
+A developer owns both the copyright in a compression routine and a patent claim embodied in it. A user feeds the routine to a tool that generates a standalone encoder implementing the same method from that input. Running it alone would infringe that claim without permission. Compare three alternative releases, assuming compliance throughout.
+
+- [AFL-3.0](https://opensource.org/license/AFL-3.0) and [OSL-3.0](https://opensource.org/license/OSL-3.0) §2 each cover **the claim**. They also specify **what the user may run**. A translation qualifying as a Derivative Work under §1(b) is covered. If the tool instead generates fresh code implementing only the method, and that code is neither the Original Work nor a Derivative Work, §§2 and 4 give no express permission to run it on its own.
+- ACD-1.4 [§1.7](ACD-1.4.txt#L109-L115) and [§8.4](ACD-1.4.txt#L411-L425) cover that use in both cases. The encoder is an output of automated processing and the routine embodies the infringing feature. For a feature added to the routine itself, [§8.1](ACD-1.4.txt#L388-L395) alone governs.
+
+**Where the difference disappears.** Even without copied lines the fresh code might qualify as a transformation under §1(b). Then all three cover this use. In that case §6 of both approved licences requires the user to mark the change prominently in the derivative source. Under [ACD-1.4 §10.2](ACD-1.4.txt#L475-L478) the user can omit that notice, leaving recipients less able to tell that the code has changed.
+
 ### 3. Open Source Definition conformance → [`ACD-1.0.submission-osd.md`](ACD-1.0.submission-osd.md)
 
 **この節は 2026-09-25 に `ACD-1.0.submission-osd.md` へ移した**（節番号はそのまま）。
