@@ -45,6 +45,14 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
     括弧の最後の区切り・英文の役が先・—— で離れる・表のセルの「・委員長」の 4 つを足した)。役の直後に別の人の名が続く形 (日付の括弧の中の
     「委員長 Chestek 氏の…」)、役を否定する形 (委員長ではない)、「」で囲んだ言及は外す。日付が名から離れた文と、名の無い「委員長は」は
     見えない。「元・のちの」は境目の月を除いた在任のまっただ中だけを誤りにする。
+
+    架空の表で前のセルの former を現在の肩書に掛けない。
+
+    >>> from unittest.mock import Mock
+    >>> doc = Mock()
+    >>> doc.read_text.return_value = "former|委員長 Chestek 2024-06"
+    >>> chair_term_misses([doc])
+    (1, [])
     """
     name = "|".join(CHAIR_TERMS)
     role = r"(?:委員長(?!では|でな|職)|(?:(?:License |Licensing )?Committee ?の|委員会の)(?:議)?長(?!官)|(?:as |the )?(?:(?:Licens(?:e|ing)(?: Review)? |the )?[Cc]ommittee )?[Cc]hair(?:ing|man|person)?\b)"
@@ -80,7 +88,9 @@ def chair_term_misses(files: list[Path]) -> tuple[int, list[str]]:
                 n += 1
                 lo, hi = CHAIR_TERMS[m["n"]]
                 inside = lo <= m["d"] <= hi
-                other = re.search(r"元 ?委員長|のちの|後の ?委員長|former", ln[max(0, m.start() - 8):m.end()])
+                # 前のセルや前の文に付いた「元」等を次の肩書に引き継がない。
+                prefix = re.split(r"[|。]", ln[max(0, m.start() - 8):m.start()])[-1]
+                other = re.search(r"元 ?委員長|のちの|後の ?委員長|former", prefix + m.group())
                 if (other and inside and m["d"] not in border) or (not other and not inside):
                     bad.append(f"{f.name}:{i} 「{m.group(0)[:50]}」")
     return n, bad
