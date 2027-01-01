@@ -297,7 +297,7 @@ accepts one in its rule for open standards. We found no case where OSI accepted 
   [*"It *still* wouldn't be open source"*](rounds/2009-04-license-review-mxm-public-license-observed-2of4.txt#L665-L666). MXM granted no patent licence, and its covenant left out anyone who distributed compiled code or exploited it commercially; ACD-1.4 licenses patents (§8), with no such exclusion.
 - The Open Standards Requirement is not a standard for approving a licence, and its promise need only cover open source software, a limit that would not fit a licence for any use. The FAQ says that OSI does
   *"not yet know what the legal mechanism will be"*, and that approved terms *"must assure the freedom to use, study, modify and share"*.
-- In the minutes of 2013 nobody discusses CeCILL's patent promise. The approval shows that it was no obstacle, not that it was tested.
+- The 2013 minutes record approval of CeCILL as a whole. They leave the reasoning of the Board about the specific patent promise undocumented.
 - CeCILL makes its promise to people whom it treats as having accepted the licence, for example by [*"downloading from a remote server"*](rounds/2026-12-29-osi-osr-patent-promise-cecill-2-1-acceptance-snapshot.txt#L31). ACD-1.4 asks for no acceptance (§2.3),
   so Nelson's doubt about strangers weighs more here than there.
 - All of this is about patents or model parameters. None of it supports the promises in §2.5, §5.1 (second sentence), §5.2(b) or §5.2(d), which rest on the promise alone.
