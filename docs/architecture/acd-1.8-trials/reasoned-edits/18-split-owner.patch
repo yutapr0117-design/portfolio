@@ -1,0 +1,50 @@
+ACD 1.8 working text | ACD-REASON18-18 | Section 2.5(b)
+他人の特許訴訟への協力中に共有持分を取得した時の例外の終期を決める
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L216-L221
+新規基準 2・3 | https://opensource.org/licenses/review-process
+
+Problem
+旧契約を結んだ時は行使権だけだったが、訴訟の途中で持分を取得する場合がある。所有の有無を契約日と援助日のどちらで見るかが争点になる。
+
+Reading for review
+Reassess ownership at each act of assistance. A later acquisition changes the
+exception prospectively. Keep the original contract date for the distinct
+question of what assistance the contract required.
+
+Cost and counterexample
+A Dedicator that acquires a small share may face conflicting undertakings.
+Reject if the rule would encourage nominal disposals merely to recover the
+exception. A prior act is not recategorised by later acquisition.
+
+採否の判断
+持分取得の前後に同一の協力を依頼する。前の行為まで違反に変えず、後の例外判断には取得済みの持分を反映する。
+
+Trial word count  5249 -> 5257 (+8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/18-split-owner.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -215,8 +215,9 @@
+             who obtains, directly or indirectly, anything made by an act that
+-            Section 2.3 describes, in respect of that thing. Paragraph (b) does
+-            not prevent the Dedicator from assisting the owner of a claim of a
+-            patent that the Dedicator is entitled to enforce but does not own,
+-            to assert or exercise it, as required by a contract the Dedicator
+-            made before applying this Dedication, as that contract stood when
+-            the Dedicator applied this Dedication;
++            Section 2.3 describes, in respect of that thing. Paragraph (b) does
++            not prevent the Dedicator from assisting the owner in asserting or
++            exercising a patent claim if, when assisting, the Dedicator can
++            enforce the claim but owns it neither solely nor jointly. This
++            exception applies only to assistance required by a contract made by
++            the Dedicator before applying this Dedication, on the terms in
++            effect when the Dedicator applied this Dedication;
+
