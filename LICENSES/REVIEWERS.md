@@ -137,6 +137,21 @@ derivative works. §6.4 of ACD-1.4, in a sentence that opens *"To the fullest ex
 licence that deems outputs derivative and puts its terms on them (TRPL, `license-discuss`
 2025-12) runs the other way.
 
+
+
+### Scope boundary: what the text grants, and what review still decides
+
+The following is a reading aid, not an OSD determination or a legal opinion. It keeps four questions separate: what the Dedicator's text says, what rights the Dedicator does not hold, what follows from a Result, and what OSI must decide. The OSI [License Review Process](https://opensource.org/licenses/review-process) says that a new license must meet the OSD and its eight additional standards; the [OSD](https://opensource.org/osd) remains the source for those criteria.
+
+| Surface | What ACD-1.4 says | What ACD-1.4 does not say | Review boundary |
+| :-- | :-- | :-- | :-- |
+| Work: code and non-code material | Section 1.3 defines the Work broadly, including source and object code, documentation, data, metadata and audiovisual material. Sections 3–4 operate only on rights the Dedicator can surrender or license. | A notice does not transfer a third party's copyright, database right, Moral Right, privacy right or patent. | The breadth of the definition is a design choice to be examined under the OSD; it is not a finding that every listed material is software. |
+| Computational Use and Result | Sections 6.1 and 6.4 address automated processing and the making, distribution and use of a Result. Section 6.4 expressly leaves the existence of rights in a Result undecided. | Naming a model, weight, embedding or output does not declare it a derivative work, does not transfer a third party's rights, and does not settle whether a right subsists. | A reviewer still decides whether every application of the license meets the OSD and the new-license standards. |
+| Patent claims | Section 8.4 names acts involving a model, parameter set, weight, embedding, output or other data resulting from Computational Use, subject to Section 8.1. Section 8.5 limits the grant to claims the Dedicator owns or controls. | Section 8 cannot license a patent held by another person, and the list of subject matter is not proof that a feature came from the Work or that a patent exists. | The patent-gap comparison is evidence for review, not an approval result and not a warranty of patent coverage. |
+| External inputs and tools | The text can operate on the Dedicator's Work and the rights that person holds or controls. | A third-party dataset, library, model, tool or output is not covered merely because it was processed together with the Work. | A concrete adoption must identify separate rights and facts instead of treating the ACD notice as a clearance for the whole pipeline. |
+
+**Normal and counterexample checks.** If a Dedicator owns the code and data placed in the Work, and a model is trained on that Work, the table directs the reader to §§6.1 and 6.4 for the computational use and to §8.4/§8.5 for the Dedicator's patent position. If the training run also uses a third-party dataset or tool, the ACD grant does not answer that third party's rights. If an output may have an independent right, §6.4 deliberately does not classify it. These examples clarify the boundary; they do not assert OSD compliance, OSI approval, legal clearance, or adoption.
+
 **Why not an approved licence plus an additional permission?** Shuji Sado asked a submitter in
 2026 for *"a brief explanation of why existing OSI-approved licenses plus additional
 permissions/exceptions or guidance cannot achieve the same goals"*. For the patent grant, the
