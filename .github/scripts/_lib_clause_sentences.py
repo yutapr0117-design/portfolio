@@ -129,7 +129,8 @@ def coordination_gaps(cb: dict, ca: dict) -> list[tuple[str, str, str, str]]:
 _UNIVERSAL = re.compile(r"\b(?:every|each|any|all|no)(?: other)? (?:provision|section)s?\b(?: of this dedication)?|\bnothing in this dedication\b", re.I)
 
 
-_SECTIONS = re.compile(r"\bSections? (\d+(?:\.\d+)?(?:(?:, (?:and |or )?| and | or | to )\d+(?:\.\d+)?)*)")
+_SECTIONS = re.compile(r"\bSections? (\d+(?:\.\d+)?(?:\([a-z]\))?"
+                       r"(?:(?:, (?:and |or )?| and | or | to )\d+(?:\.\d+)?(?:\([a-z]\))?)*)")
 
 
 _EXCEPT = re.compile(r"\b(?:other than|save that|except|excluding|apart from)\b", re.I)
@@ -143,6 +144,13 @@ def universal_scope(cb: dict[str, str], ca: dict[str, str]) -> list[tuple[str, s
     §5.3 が縛る約束 (§5.1・§5.2・§8.6) も「他の条」に入り、「この条と独立に働く」と読めた (50 の反例・ab54c5a5 で
     "other than those covenants" へ直した)。全称は同じ条が限定している条も呑むので、同じ条が名指す条を並べて人が読む。
     返り値: [(条, 全称の句, 同じ条が名指す条, 除外の句が同じ文に在るか, 文の抜粋)]
+
+
+    >>> trial = "Sections 2.5(d), 5.1, and 5.2 do not reach this. Every provision applies for 30 days."
+    >>> universal_scope({}, {"5.5": trial})[0][2]
+    ['2.5', '5.1', '5.2']
+    >>> universal_scope({}, {"6.3": "Sections 2.5(c), 2.5(d), and 2.6 apply. All sections apply."})[0][2]
+    ['2.5', '2.6']
     """
     out = []
     for k, s in changed_sentences(cb, ca):
