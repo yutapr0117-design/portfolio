@@ -1,0 +1,45 @@
+ACD 1.8 working text | ACD-REASON18-41 | Section 7.4
+成果物を受け取らず遠隔で操作する利用者にも約束を援用できる地位を明示する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L435-L438
+OSD 5・7 | https://opensource.org/osd
+
+Problem
+リモート環境でWorkを操作する人が複製物も生成物も持ち帰らない場合、§1.4ではYouでも§7.4の受益者かが判然としない。
+
+Reading for review
+Test a remote operator who actively uses the Work but receives no copy. This
+adds a route to intended beneficiary status. It does not compel the operator of
+a service to provide continued access under Section 5.5.
+
+Cost and counterexample
+Dedicators could face claims from a wider group and may dispute who actually
+used the Work. A bystander who merely hears about a service should not qualify
+on that fact alone.
+
+採否の判断
+同じサービスの操作者と広告を見ただけの人を区別する。受益者の範囲を広げてもサーバーの利用請求権は作らない。
+
+Trial word count  5249 -> 5249 (0)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/41-output-customer.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -434,6 +434,6 @@
+
+-  7.4  Anyone receiving Covered Material or obtaining, directly or indirectly,
+-       anything made by an act described in Section 2.3 may rely on every
+-       covenant and undertaking in this Dedication as an intended beneficiary,
+-       to the fullest extent the law permits.
++  7.4  Anyone using or receiving Covered Material or obtaining, directly or
++       indirectly, anything made by an act described in Section 2.3 may rely on
++       every covenant and undertaking here as an intended beneficiary to the
++       fullest extent the law permits.
+
