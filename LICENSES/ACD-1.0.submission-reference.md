@@ -479,6 +479,15 @@ or use a designation covering future versions or a group of projects, as the
 [official UPL FAQ](https://oss.oracle.com/licenses/upl/) explains. It need not be a separate act
 for every future work. The difference is the need for that designation; Section 8.4 states its
 own scope for Computational Use results. Neither text grants patents beyond its stated limits.
+
+**A hardware counterexample to preferring ACD.** A licensor contributes firmware to
+a board listed as a Larger Work under the [UPL](https://opensource.org/license/UPL-1.0).
+Assume its patent covers a board circuit, and the listing, authority and notice terms
+are satisfied. The UPL expressly addresses making that Larger Work. If the circuit
+came entirely from a separate board design, the firmware supplied none of the
+infringing subject matter, and the board is not a result of Computational Use of
+the firmware, §§8.1 and 8.4 of ACD-1.4 supply no equivalent basis on those facts.
+For a manufacturer who needs that coverage, designation can be an advantage.
 (iii) **The remaining difference on every row is the condition.**
 ACD-1.0 has none (4.3, 10.1), and where the patent grants overlap, that is the whole of the case against these three — not the
 patent grant, which they already have. *(Limit added 2026-12-27.)* The three notices attach to copies of the
