@@ -263,8 +263,8 @@ and repeat on the review comments — is the plan the owner has held from the ou
 confirmation, 2026-09-09). The owner sent ACD-1.1 to `license-discuss` on 2026-09-17, and **that
 message was rejected by moderation** (`ACD-1.0.against.md` #215), so the list has not received
 that text. **The version to be submitted will itself go to `license-discuss` first, for at least
-30 days, before anything goes to `license-review`**, as Pamela Chestek advised another submitter
-in January 2026. No frozen text moves while this is open.
+30 days, before anything goes to `license-review`**. This is our plan, following advice Pamela Chestek gave another submitter
+in January 2026. The [published process](https://opensource.org/licenses/review-process) encourages prior discussion without setting that minimum. No frozen text moves while this is open.
 Freezing a text is a promise about its bytes, not a statement about which version a project uses.
 
 **AI drafting and the lists.** On 2026-09-09 the OSI Moderators posted to both lists that they
