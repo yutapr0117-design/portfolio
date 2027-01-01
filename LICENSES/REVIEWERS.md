@@ -557,6 +557,6 @@ between this instrument and approval, which is the most self-critical thing here
 
 ## What is not being asked for
 
-Approval would mean the licence conforms to the Open Source Definition. It would not mean it is
+Approval covers this version’s OSD compliance, excluding products and later versions. It would not mean it is
 recommended, popular or preferred. This submission makes no claim to those, and the honest
 position is the narrow one.
