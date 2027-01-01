@@ -327,6 +327,15 @@ approved texts, its versions 1.1 and 1.2 — is the only approved licence that m
 ([`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md); re-measured 2026-09-28 with German, Italian,
 Spanish and Quebec-French terms as well: no other text refers to them).
 
+**A practical limit on that comparison.** A translator adapts the manual and accurately
+marks the translation as her own. Under [EUPL-1.2](https://opensource.org/license/EUPL-1.2)
+§§2 and 5, analyse the moral-rights waiver separately from the obligation to retain
+notices when distributing the adaptation. Under ACD-1.4 §§10.2 and 12.2 there is consent
+to the extent effective and no comparable retention condition. Now credit the original
+author falsely as the translator. Sections 11.3 and 12.5 leave that misrepresentation
+outside the moral-rights protections given to the user. Losing a notice requirement
+does not supply consent to that attribution.
+
 The enumerated acts differ: [0BSD](https://opensource.org/license/0bsd) uses the broad
 verbs use, copy, modify and distribute, for any purpose. ACD-1.4 §4.2 additionally names
 sublicensing, communication to the public, public performance and display, rental and adaptation.
