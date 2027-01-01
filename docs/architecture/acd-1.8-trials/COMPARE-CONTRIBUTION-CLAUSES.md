@@ -90,6 +90,16 @@ C の献呈の道は新しいものではない。1.3 と 10.2 は今も、本�
 3. 同意から公開までの間に売られた著作権や特許。A は提出の時に日付を合わせている。
 4. 1.7 の開示の 25 項（通知を見せない場で受けた patch は献呈されず、維持者が 1 つずつ示す義務を負う）が、同意の記録の無い patch 全部に広がる。
 
+**未採用パッチで組合せ特許を測る時点はいつか**
+
+[BSD+Patent](https://opensource.org/license/bsd-2-clause-patent) の組合せの枝は、寄与を加えた時にその追加が必要的な侵害を生むかを見る。単独では実施せず、ホスト H とだけ組み合わせるパッチ P を考える。P が加わらなければ、この枝で H の版は決まらない。
+
+1.8 では事前告知と権限を備え、公開で提出し、10.4 だけで適用した P が未採用なら、2.3 末段は提出時の H を選ぶ。後の初回取込みがあればその時の H で再計算する。
+
+H の機能を提出後に外して比較する。基準日の指定、請求項の支配、侵害の成否を別々に答え、未採用だけから特許許諾の有無を断定しない。
+
+[新規基準 7・既存ライセンスとの差](https://opensource.org/licenses/review-process) · [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の試作 [L97–108](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L97-L108) · [L174–179](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L174-L179) · [L557–566](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L557-L566)（追加検討・未採用）
+
 **C で寄与者が重くなる物**: 組み合わせの限りが消えるので、特許を持つ会社は、後の版との組み合わせまで許すと読まれうる。受け手にはその分広い。
 
 **C で寄与者が軽くなる物**: 黙っていても取り消せない献呈をしたことにはならない。
