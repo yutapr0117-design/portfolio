@@ -1,0 +1,50 @@
+ACD 1.8 working text | ACD-REASON18-07 | Section 1.3
+同じ献呈者の別々の公開物が一つのWorkとして扱われるのを防ぐ
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L40-L45
+新規基準 1・3 | https://opensource.org/licenses/review-process
+
+Problem
+一社が編集器と課金サーバーを別の通知で公開した。後で同じ配布サイトに置くと、For each Dedicator から二製品が当然に一つのWorkと読めて、§2.3(a)の組合せ条件を飛ばせないか。
+
+Reading for review
+Hold both the author and site constant. If each release identifies only one
+program, consider combination under Section 2.3(a). A later notice deliberately
+covering a suite can identify a larger Work without cancelling either earlier
+grant.
+
+Cost and counterexample
+A user may lose a broad combination argument where the author consistently
+released a suite one module at a time. A single notice identifying the whole
+suite should not be split merely because it points to many files.
+
+採否の判断
+片方の作者名を変えなくても二つの行為を区別できること。全体を名指す第三の通知を足すと、新たな一体の対象も成立し得ること。
+
+Trial word count  5249 -> 5242 (-7)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/07-separate-releases.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -39,8 +39,8 @@
+
+-  1.3  "Dedicator" means each person who applies this Dedication, personally or
+-       through another with that person's authority. For each Dedicator the Work
+-       is the material to which that person has applied it. This Dedication
+-       operates severally. Failure of one Dedicator's act does not affect
+-       another's. Neither succession to a Dedicator nor inclusion in Section 7.2
+-       makes a person a Dedicator.
++  1.3  "Dedicator" means each person applying this Dedication personally or
++       through an authorised representative. Determine the Work separately for
++       each Dedicator and each application. Distinct applications do not by
++       themselves unite their subject matter. Failure of one Dedicator's act
++       leaves the others unaffected. Neither succession nor Section 7.2 alone
++       makes anyone a Dedicator.
+
