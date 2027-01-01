@@ -240,7 +240,7 @@ OSI が新規ライセンスの提出者に求めるのは、**最も近い承�
 > discuss TDM reservation signals. Its grants still have to be read when deciding what a
 > recipient may do with the Work or a resulting model; a missing AI-specific provision is
 > not proof that only an external policy can answer. ACD's express no-Reservation provision
-> can be compared as such without treating Apache's general permissions as absent.
+> can be compared directly. Suppose a mirror adds a text-mining opt-out in a NOTICE file. [Apache §4](https://opensource.org/license/apache-2.0) gives NOTICE an informational function and bars additions construed as changing its terms. ACD §§6.2–6.3 address reliance on reservation signals, including ones outside the licence file. Neither comparison settles a separate owner’s rights.
 >
 > **The honest shape of the argument, stated with the concession first.** If GPLv4 or a revised
 > Apache License were announced tomorrow with TDM and model-output terms, the case for ACD-1.4
