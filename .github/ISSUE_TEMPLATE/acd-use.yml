@@ -14,7 +14,7 @@ body:
     id: project
     attributes:
       label: Project
-      description: A public URL, so that a reader can check it.
+      description: Link to the public project. If it is a mirror, a fork, or another release of a project already reported, you may name that relationship so readers can distinguish copies from independent adoption.
     validations:
       required: true
   - type: dropdown
