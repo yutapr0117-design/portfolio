@@ -61,7 +61,7 @@ decide what is worth translating, and gives you the commands to check the claims
   give, so **they are not grounds of uniqueness** (§1.134).
 - **Nearest approved licences.** In effect, the Unlicense, MIT-0 and 0BSD (and CC0,
   which is **not** OSI-approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and
-  BSD-2-Clause-Patent, which grant patents but ask for a notice (BlueOak also
+  BSD-2-Clause-Patent. For binaries the [BSD variant](https://opensource.org/license/bsd-2-clause-patent) requires the copyright notice, conditions and disclaimer in accompanying material. A bare URL would omit them. Each of these three has a notice requirement (BlueOak also
   [agreement to its rules](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339)).
   **Against those ACD adds less**: no such terms, and a grant naming models and outputs (§8.4);
   for training alone BlueOak's can be wider ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
