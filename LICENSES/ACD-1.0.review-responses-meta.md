@@ -192,6 +192,14 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 > Apache's patent grant. The offer and the rights held still need to be identified;
 > attaching two files is not a complete description of that arrangement.
 >
+> Compare a copyright permission needed for a sublicense in a place where waiver
+> fails. [CC0 §3](https://creativecommons.org/publicdomain/zero/1.0/legalcode.en)
+> supplies a fallback, effective from application, that cannot itself be sublicensed.
+> An affected downstream user may have a direct licence, which is a different route.
+> Apache §2 can supply sublicensing on its terms. ACD-1.4 §§4.1 and 4.4 give that
+> power independently of the waiver. If direct permission suffices, the absence of
+> sublicensing from CC0 alone does little to justify an additional licence.
+>
 > The difference relevant to ACD's gap claim is therefore an express patent grant
 > without those conditions or termination, including the defined computational-use
 > reach — not an inherent contradiction in the combination. This follows the
