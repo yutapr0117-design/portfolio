@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_freeze.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-23
+last-updated: 2027-01-01
 canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FILES と run 呼び出し) / LICENSES/FROZEN.md
 ---
 
@@ -9,7 +9,7 @@ canonical-ref: .github/scripts/check_repository_consistency.py (CHECK_SOURCE_FIL
 
 ## What
 
-ライセンスの凍結と確定を守る Check 群: **453**（凍結中のライセンス提出物が動かないこと —— `LICENSES/FROZEN.md` の FREEZE-DATA が pin した sha256・表の行数・対象 path の集合）/ **490**（確定した本文が、確定の作業で壊れていないこと —— 1 行目・題名・節の連番・冒頭の語数と条数の申告・CHANGELIST・申請する版の冒頭の時制）。
+ライセンスの凍結と確定を守る Check 群: **453**（凍結中のライセンス提出物が動かないこと —— `LICENSES/FROZEN.md` の FREEZE-DATA が pin した sha256・表の行数・対象 path の集合）/ **453e**（FROZEN.md 冒頭の凍結版目録と FREEZE-DATA の凍結本文集合）/ **490**（確定した本文が、確定の作業で壊れていないこと —— 1 行目・題名・節の連番・冒頭の語数と条数の申告・CHANGELIST・申請する版の冒頭の時制）。
 
 ## Why
 
@@ -35,5 +35,7 @@ Check 453c は `submission_gate.clock_selftest_errors()` の10条件も実行す
 
 - **ai**: sha256 を書き換えて 453 を黙らせない。本文の欠陥は errata に記録して次版の草案で直す（CLAUDE.md §7）。
 - **監査人**: 453 の対象の集合と行数も pin してあるので、対象を外す形の実質的な解除も RED になる。
+
+- 2027-01-01（機械層・Issue #27358）: Check 453e を追加。FROZEN.md 冒頭見出しから抽出した版集合を FREEZE-DATA の ACD-*.txt 行と照合し、版の欠落・余分・重複を検出する。見出しだけを 1.6 から削る／1.7 に替える self-test と正常例を実装した。凍結本文・hash・提出対象・適用版は変更しない。
 
 - 2026-12-23（機械層・議題 149）: Check 453d に札つきの面「凍結本文の表の行」（BLOCKING）を足した。入口の「There are <N> frozen texts」の直後の表の行の本文の名を、FREEZE-DATA の凍結本文と照らす。確定の道具は表に行を足さないので、確定の直後のこの RED は、`rehearse_version_freeze.py` の `EXPECTED_BRANCH`（`"453d": "凍結本文の表の行"`）が札で予期する。札の無い 453d（pin の数・列挙・版の数の語）は finish() が直すので、一覧の外のまま。
