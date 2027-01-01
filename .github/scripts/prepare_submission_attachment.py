@@ -43,12 +43,12 @@ def prepare(root: Path) -> tuple[str, bytes, dict[Path, bytes]]:
     freeze_text = "\n".join(inputs[frozen].decode("utf-8").splitlines())
     tables = re.findall(r"^<!-- FREEZE-DATA:[^\n]*-->\n```\n(.*?)^```$", freeze_text, re.M | re.S)
     rel = f"LICENSES/{source.name}"
-    pins = [line.split() for table in tables for line in table.splitlines()
+    pins = [line for table in tables for line in table.splitlines()
             if line.split() and line.split()[-1] == rel]
     if (len(tables) != 1 or len(re.findall(r"<!--\s*FREEZE-DATA:", freeze_text)) != 1
-            or len(pins) != 1 or len(pins[0]) != 2 or not re.fullmatch(r"[0-9a-f]{64}", pins[0][0])):
+            or len(pins) != 1 or not re.fullmatch(rf"[0-9a-f]{{64}}  {re.escape(rel)}", pins[0])):
         raise ValueError(f"FREEZE-DATA must pin {rel} exactly once")
-    if hashlib.sha256(raw).hexdigest() != pins[0][0]:
+    if hashlib.sha256(raw).hexdigest() != pins[0].split()[0]:
         raise ValueError(f"frozen source hash differs: {rel}")
 
     lines = raw.splitlines(keepends=True)
@@ -122,7 +122,7 @@ def self_test() -> int:
     from io import StringIO
 
     cases = ["normal", "crlf", "no-final-newline", "check", "missing-target", "duplicate-target", "malformed-target",
-             "missing-pin", "duplicate-pin", "wrong-pin", "header-changed", "body-changed", "missing-separator",
+             "missing-pin", "duplicate-pin", "wrong-pin", "single-space-pin", "tab-pin", "header-changed", "body-changed", "missing-separator",
              "duplicate-separator", "empty-body", "wrong-version", "wrong-lines", "wrong-words", "wrong-hash",
              "duplicate-row", "missing-row", "source-suffix", "spaced-duplicate-row", "malformed-lines", "malformed-words",
              "malformed-freeze-block", "existing-file", "existing-symlink", "internal-directory", "changed-input"]
@@ -151,6 +151,8 @@ def self_test() -> int:
             source.write_bytes(raw)
             pin = f"{hashlib.sha256(raw).hexdigest()}  LICENSES/ACD-9.9.txt\n"
             pins = "" if case == "missing-pin" else pin * (2 if case == "duplicate-pin" else 1)
+            if case in ("single-space-pin", "tab-pin"):
+                pins = pins.replace("  ", " " if case == "single-space-pin" else "\t")
             if case == "wrong-pin":
                 pins = "0" * 64 + "  LICENSES/ACD-9.9.txt\n"
             freeze = "<!-- FREEZE-DATA: synthetic -->\n```\n" + pins + "```\n"
