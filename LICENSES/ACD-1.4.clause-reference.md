@@ -360,7 +360,7 @@ We know of four places where it stops. Only the first needs something besides th
 1. *Combinations.* A claim that is infringed only when the Work is combined with something else is left open (the fourth row below).
 2. *A Dedicator who is an exclusive licensee*, and could license others only by paying the patent's owner or breaking a promise to the owner.
    That claim is not licensed (§8.5), and the promise in §8.6 stops where the licence does. Such a Dedicator could still sue.
-3. *An application sold before the patent was granted.* The Dedicator never owns that patent, so the buyer could sue (errata E106).
+3. *An application sold before the patent was granted.* Absent retained ownership or control (§8.5), the buyer might still sue (errata E106).
 4. *A company that absorbs the Dedicator.* ACD-1.4 does not say whether the patents it held before are licensed (errata E112).
 
 *(Corrected 2026-12-29. This answer said that ACD-1.4 "leaves one case open", which the next part of this page contradicted.)*
