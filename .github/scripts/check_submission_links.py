@@ -165,7 +165,13 @@ def check_url(value: str, timeout: float, request=request_once) -> dict:
         if status in (301, 302, 303, 307, 308):
             if len(locations) != 1 or not locations[0]:
                 return dict(result='ambiguous-redirect', hops=hops)
-            current = urljoin(url, locations[0])
+            location = locations[0]
+            # urljoin() strips tabs/newlines and repairs a one-slash scheme before
+            # allowed_url() can inspect it; reject those raw targets first.
+            if (any(c.isspace() or ord(c) < 32 or ord(c) == 127 for c in location)
+                    or re.match(r'^https?:/(?!/)', location, re.I)):
+                return dict(result='not-requested', reason='invalid-redirect-location', hops=hops)
+            current = urljoin(url, location)
             continue
         return dict(result='http-status', status=status, hops=hops)
     return dict(result='redirect-limit', hops=hops)
