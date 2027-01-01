@@ -22,6 +22,14 @@ X が献呈した会社、Y が相手の会社。Y の特許が、X の公開し
 | 吸収の後、Y が自分で通知を置いて新しい版を出す | その版について、される | 10.2。Y が献呈者になる |
 | 吸収の後、Y が X の通知を残したまま配る | されない（法が認める黙示の許諾は残る） | 10.2 *"Leaving in place a notice …"*、6.1 |
 
+**OSD 5 で合併相手と一般の受け手を同じ立場で比較できるか**　[OSD 5](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L41–46](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L41-L46) · [L267–272](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L267-L272) · [L285–286](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L285-L286) · [L406–416](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L406-L416) を使った追加検討（未採用）。
+
+Y と無関係の Z が同じプログラムを自社で使う。X を吸収した Y だけが X から権利も取得したとする。両社の使用許諾を 4.2 の属性の列に当て、その後で Y が取得した権利を第三者に行使する場面を 7.2(a) に当てる。
+
+会社の規模や競合関係を入れ替えても前者の根拠は同じ。後者の負担は承継した範囲を追う。1.3 により承継だけで Y が自分の全資産を献呈したことにはならない。
+
+A と C の比較では、Y が引き受ける範囲の差を残す。Y が利用者として許された行為まで失うとの反論には、失う行為とその根拠条項を特定してもらう。
+
 1 行目と 2 行目は、経済の上では同じ取引でも答えが逆になる。1.4 の §8.1 も *"now or in future"* と書くので、2 行目の答えは 1.4 でも同じである（1 行目は 1.4 では割れる・E112）。
 
 ## 受け手は、合併の前より悪くなるか
