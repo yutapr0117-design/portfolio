@@ -1,0 +1,53 @@
+ACD 1.8 working text | ACD-REASON18-22 | Section 3.1
+撤回済みの学習留保が旧バックアップから復元された場合に再び効くかを示す
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L252-L259
+OSD 6・10 | https://opensource.org/osd
+
+Problem
+古い配信設定を戻すと、以前撤回した留保が同じ主体からもう一度表示される。新しい留保か過去のコピーかを受け手に調べさせると、機械処理が止まりうる。
+
+Reading for review
+A restored header is subject to the same withdrawal and non-reliance rules.
+Reinstating a restriction through automated recovery should not give the
+Dedicator a fresh entitlement. Keep the existing limits on power to withdraw.
+
+Cost and counterexample
+A publisher must check old configurations when restoring a service. A mirror
+operated by a different rightsholder may still carry its own effective
+restriction. Restoration is not a promise to erase every cached copy.
+
+採否の判断
+公開を復旧した本人と、独立した第三者が別資料に付けた留保を区別する。クロールの可否やアクセス許可をこの変更で決めない。
+
+Trial word count  5249 -> 5238 (-11)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/22-reissued-signals.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -251,10 +251,10 @@
+
+-  3.1  The Dedicator makes no Reservation in respect of the Work, and covenants
+-       to make none that identifies the Work. No notice, metadata, protocol
+-       element, header, robots directive, or other signal associated with the
+-       Work, whoever placed it, is to be read as a Reservation of the Covered
+-       Rights or Patent Claims. The Dedicator withdraws any Reservation in
+-       respect of the Work that the Dedicator has the power to withdraw
+-       otherwise than solely as another person's representative, whenever made,
+-       and disclaims reliance on every Reservation in respect of the Work.
++  3.1  The Dedicator makes no Reservation respecting the Work and covenants to
++       make none identifying it. No associated notice, metadata, protocol
++       element, header, robots directive or other signal, whoever placed it,
++       denotes a Reservation of Covered Rights or Patent Claims. The Dedicator
++       withdraws every Reservation respecting the Work it can withdraw otherwise
++       than solely as another person's representative, whenever made or
++       reinstated, including by restoring a prior system configuration. The
++       Dedicator disclaims reliance on every Reservation respecting the Work.
+
