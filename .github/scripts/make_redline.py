@@ -64,7 +64,14 @@ def parts(text: str) -> dict[str, str]:
     pre = re.search(r"^PREAMBLE\b(.*?)(?=^1\.\s)", body, re.M | re.S)
     if pre:
         add("preamble", pre.group(1))
+    # HEAD は見出しの行だけを取り、CLAUSE は条番号から始まる。
+    # 間に残った文を直前の条に帰属させたり、差なしとして捨てたりしない。
+    nonblank = re.compile(r"^[ \t]*\S", re.M)
     for m in HEAD.finditer(body):
+        following = nonblank.search(body, m.end())
+        if "\n" in m[0] or (following and not HEAD.match(body, following.start())
+                            and not CLAUSE.match(body, following.start())):
+            raise ValueError(f"unparsed text at heading {m[1]}; no comparison was measured")
         add(f"head {m.group(1)}", m.group(2))
     for m in CLAUSE.finditer(body):
         add(m.group(1), m.group(2))
@@ -498,6 +505,13 @@ def redline_regressions() -> list[str]:
     valid = "1. HEADING\n\n  1.1 valid words\nEND OF TERMS\n"
     unreadable = ["", "1. HEADING\n", "1. HEADING\n\n  1.1 \nEND OF TERMS\n",
                   "1. HEADING\n\n  1.1\n\n  1.2 words\nEND OF TERMS\n"]
+    # 見出しと最初の条の間の文は、旧側なら削除、新側なら追加を隠す。
+    unreadable.extend([
+        valid.replace("  1.1", "  Commercial use is forbidden.\n  1.1"),
+        valid.replace("  1.1", " 1.0 You must register.\n  1.1"),
+        valid.replace("END OF TERMS", "2. LIMITS\n\n  No redistribution.\nEND OF TERMS"),
+        valid.replace("1. HEADING", "1.\n  No redistribution."),
+    ])
     with TemporaryDirectory() as directory:
         paths = [Path(directory) / f"ACD-{version}.txt" for version in ("1.3", "1.4")]
         for body in [valid, *unreadable]:
