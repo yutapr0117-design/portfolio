@@ -57,6 +57,8 @@ and has no §15.5. ACD-1.2 §15.5 restored the rule for "including", and ACD-1.3
 is exhaustive: read that version's grant and definition. **The question:** which acts in your pipelines would you not recognise
 in these words, and would you rely on the general words for them?
 
+**Human annotation.** A reader assigns a topic to each printed passage. The training program receives only topic counts. Repeat the exercise with the passages supplied alongside the labels. Which operation, if any, processes the Work automatically in each run? Identify what crossed the boundary from reader to program. The reader’s own copying can be assessed separately under §§4.1–4.2.
+
 ## 2. Which pipeline artefacts fall within ACD-1.4’s list ending in “other data”? (§1.7, §6.4, §8.4)
 
 In ACD-1.3 three clauses use the same closed list: *"model, parameter set, weight, embedding, or
