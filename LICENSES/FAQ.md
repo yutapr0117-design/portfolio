@@ -55,7 +55,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 ### A3. 改変して再配布するとき、何をすればよいか
 
-> **English:** Nothing is required. You may distribute the Work and any adaptation or
+> **English:** Modification and redistribution alone trigger no ACD marking duty. A Dedicator including material excluded under §§1.9 or 2.6 must separately examine the identification undertaking in §2.6. You may distribute the Work and any adaptation or
 > collection containing it under **any terms You choose**, including terms that impose
 > conditions on Your own recipients and terms incompatible with this Dedication (Section 4.5).
 > Where You are also a Dedicator of that material, Section 4.5 does not let You impose on it what Section 5 forbids.
