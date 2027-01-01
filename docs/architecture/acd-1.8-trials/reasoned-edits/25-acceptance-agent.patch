@@ -1,0 +1,55 @@
+ACD 1.8 working text | ACD-REASON18-25 | Section 4.2
+委託先の操作が誰の承諾になるかを当事者ごとに明示する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L277-L284
+OSD 7・10 | https://opensource.org/osd
+
+Problem
+外部のビルド事業者が顧客のために複製する。承諾が必要な法域という仮定で、その操作が事業者自身、顧客、関係のない再配布先の誰の行為になるのかを確認したい。
+
+Reading for review
+Capacity to run a build need not include authority to accept for the client.
+Distinguish the operator acting for itself, a representative authorised to
+accept and an unrelated downstream recipient. The offer to each remains
+available.
+
+Cost and counterexample
+An outsourcing customer may lose an easy inference of acceptance. The extra
+words must not imply that everyone needs an agent, a written delegation or a
+separate click.
+
+採否の判断
+顧客が承諾まで委任した場合だけを追加の経路にし、単なる発注者や将来の受領者を一律に拘束しない。承諾不要の場面に新しい操作を求めない。
+
+Trial word count  5249 -> 5261 (+12)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/25-acceptance-agent.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -276,10 +276,11 @@
+
+-  4.2  In particular, You need not know of or accept this Dedication, give
+-       attribution, reproduce notices, state changes, disclose source, license
+-       anything on any terms, or inform anyone of anything. So far as the law
+-       requires acceptance for any licence, consent, waiver or covenant here to
+-       arise or bind, this Dedication is an irrevocable offer to everyone. The
+-       Dedicator waives notice of acceptance. An act this Dedication permits may
+-       accept the offer. The offer also binds and is made on behalf of everyone
+-       Section 7.2 names. It survives any transfer or the Dedicator's death or
++  4.2  In particular, You need not know of or accept this Dedication, give
++       attribution, reproduce notices, state changes, disclose source, license
++       anything on any terms, or inform anyone of anything. So far as the law
++       requires acceptance for any licence, consent, waiver or covenant here to
++       arise or bind, this Dedication is an irrevocable offer to everyone. The
++       Dedicator waives notice of acceptance. A permitted act may accept the
++       offer for the actor or for a person on whose authority the actor accepts
++       it. The offer also binds and is made on behalf of everyone Section 7.2
++       names. It survives any transfer or the Dedicator's death or
+        dissolution, and can be accepted for the full term of each right it
