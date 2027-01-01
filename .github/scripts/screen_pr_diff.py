@@ -214,8 +214,9 @@ def bare_sections(blocks, heads: dict[str, dict[str, str]], declared: str | None
     heads = {v: h for v, h in heads.items() if v != "_roles"}
     if len(heads) < 2 or declared:
         return flags
-    minus = {x.strip() for ms, _, _ in blocks for m in ms for x in _split(m)}
-    for _, ps, _ in blocks:
+    for ms, ps, _ in blocks:
+        # A sentence moved to another block can lose its version context.
+        minus = {x.strip() for m in ms for x in _split(m)}
         for line in ps:
             named = None
             for s in (x.strip() for x in _split(line)):
@@ -288,6 +289,10 @@ def self_test() -> int:
             ("どの版でも同じ頭の § は旗にしない", diff("前の文。", "前の文。§4.3 が効く。"), [], ["SEC?"]),
             ("同じ行の前の文の名乗りを引き継ぐ", diff("前の文。", "ACD-1.5 §4.3 が効く。他方、§2.2 も効く。"), [], ["SEC?"]),
             ("日本語の名乗り（1.4 では §）", diff("前の文。", "前の文。1.0 では §2.2 が効く。"), [], ["SEC?"]),
+            ("別の段落へ移して版を失う",
+             diff("ACD-1.0 ではこう読む。§2.2 が効く。", "ACD-1.0 ではこう読む。")
+             .replace("@@ -1 +1 @@", "@@ -1,3 +1,3 @@") + " 区切り\n-別の文。\n+§2.2 が効く。\n",
+             ["SEC? §2.2"], []),
             ("変えていない文は旗にしない", diff("§2.2 の撤回不能が効く。前の文。", "§2.2 の撤回不能が効く。次の文。"), [], ["SEC?"]),
             ("冊が clause-numbers を宣言する", diff("前の文。", "前の文。§2.2 の撤回不能が効く。").replace("x.md", "decl.md"), [], ["SEC?"]),
             ("1.0 = 提出対象 ≠ 適用 は弱い旗", diff("前の文。", "前の文。§5.3 の約束が効く。"), ["SEC~ §5.3"], ["SEC? §5.3"]),
