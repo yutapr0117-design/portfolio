@@ -83,6 +83,8 @@
 
 この項はACD-1.8本文の字を変えず、法人の設立を明記しない2.4から導く開示である。具体的な法人法の結論や管轄は未確認であり、審査者が上の三つの時系列を同じ前提で再現できることを完了条件とする。
 13. **10.5 で、markup が語を隠す写し**（開示の 1 文・LH なし。材料の作成: OpenAI Codex（ChatGPT）LENS28-1961）: *"Line breaks, indentation and markup are not modifications"* は、markup で一部の語を見えなくした写し（字は残るが読めない）を、無改変として ACD の名で配る読みを残す。害は名を使った誤認で、受け手の許しは変わらない（本文の字は全部残る）。逆側: *"visible"* を足すと、表示の環境（端末・スクリーンリーダー）で変わる語が新しい割れを作る。
+
+    **確認用の三つの写し。** [§10.5](ACD-1.8-DRAFT.txt#L594-L606) の再符号化であると表示し、同じ英文から①改行だけを変えた版、②否定語を残して表示時だけ隠した版、③その否定語をソースからも削った版を作る。語順を保って元の文字列と比較し、次に画面表示と読み上げ結果をそれぞれ比較する。③は語が変わるため (b) の説明には頼れない。②は語の照合だけなら①と区別できず、表示差の扱いが残る。結果は文書の配布と識別の検討に限り、[§10.7](ACD-1.8-DRAFT.txt#L615-L618) のとおり Work の利用条件にしない。
 14. **7.5 で、既に生じた請求を別に譲る場面**（開示の 1 文・LH なし・E96 と並べる。材料の作成: OpenAI Codex（ChatGPT）LENS28-0042）: 許された行為にはもともと請求が生じないので、ここで問題になるのは、2.5(b) の約束だけが働く請求項の場面と、献呈の前の侵害の請求（E96）に限られる。7.5 は取得者を縛る約束で、請求だけを譲られた人を名指さない。本文の字は足さない（議題 192 で列を直した条で、束の外の新しい限りになる）。
 
 8. **寄与が触れない特許**（票の前・Claude Duet・issue 21879・LH なし）: 寄与だけをした会社の特許のうち、プロジェクトが寄与の前から侵害していて、寄与と関係の無いものは、2.3(a) の許諾にも 2.5(b) の約束にも入らない。1.7 の開示に項が無い。立てるなら 27 項の隣で、案は次の 1 文: *"A person who only contributes does not license a patent that the project already infringed before the Contribution and that the Contribution has nothing to do with; where the Contribution rewrites part of what infringes, it is split whether it causes the infringement."* 前例は両側に在る（MPL-2.0 §2.3(c) は外し、GPL-3.0 第 11 条は届く）。字で GPL の側へ広げるかは、寄与の条を残すかの票（issue 21871）の後に比べる。
