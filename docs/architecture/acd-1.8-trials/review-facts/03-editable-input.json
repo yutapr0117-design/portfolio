@@ -1,0 +1,53 @@
+{
+  "id": "03",
+  "topic": "The file developers actually edit",
+  "criterion": "OSD 2 · source",
+  "change": "The trial names source and object code in §2.2, even though §1.2 defines Work generically. Section 4.2 does not compel disclosure. For a software example, identify the editable input, release version and public route to it separately.",
+  "limit": "An open build log can document a generator without supplying the release-specific input that developers maintain.",
+  "test": "Publish the generated locale tables and the generator. Withhold the editable locale catalogue, then restore it at the advertised URL. The licence stays fixed while the source evidence changes.",
+  "evidence": [
+    {
+      "file": "osd",
+      "from": 62,
+      "to": 68,
+      "sha256": "83a36361926b6293d6176ade4702e85e533a2ed25082a06b13b0bed11b6aa289"
+    },
+    {
+      "file": "1.4",
+      "from": 79,
+      "to": 82,
+      "sha256": "dae2dd41ee358bfefcbe517373602507a501f75ce09dfa32b4466440c8324300"
+    },
+    {
+      "file": "1.4",
+      "from": 226,
+      "to": 232,
+      "sha256": "62f041568f00e66b9416b9aec4f1c202b0ef91950e6a9937fd03ce92cd48e4af"
+    },
+    {
+      "file": "1.4",
+      "from": 475,
+      "to": 479,
+      "sha256": "6c8c89d7932032509347643103e33112d4ea295e76aadd0388f2139a82824aa7"
+    },
+    {
+      "file": "trial",
+      "from": 36,
+      "to": 38,
+      "sha256": "92c9992dec7656e9ec6093cbc0952e1426021febe3eab51bbed8c19f5468eed2"
+    },
+    {
+      "file": "trial",
+      "from": 142,
+      "to": 149,
+      "sha256": "4ad0afe16eb9b7aac49b06d71d9920f3349ce85a3cf186a5e8c5a8621b2e11b9"
+    },
+    {
+      "file": "trial",
+      "from": 277,
+      "to": 280,
+      "sha256": "2043fd4db360c54371fc9ff71302d349703399d9d426b1963fa9ea2069ddf32e"
+    }
+  ],
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
