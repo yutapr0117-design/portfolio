@@ -173,7 +173,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > - *United States*: the author may terminate a licence in a five-year window that opens thirty-five
 >   years after the grant, whatever was agreed. Works made for hire are outside this (17 U.S.C. §203).
 > - *Germany*: an author whose convictions have changed may recall a right of use, and cannot waive that
->   in advance. The recall takes effect once the author has covered the holder's expenses, or once the
+>   in advance. [UrhG §42(1), (3)](https://www.gesetze-im-internet.de/urhg/__42.html) also requires that continued exploitation be unreasonable for the author. Recall takes effect on reimbursement of qualifying expenses or provision of security for them, or once the
 >   holder lets three months pass without stating them (UrhG §42). An author may also revoke a grant for
 >   types of use that were unknown when it was made (UrhG §31a). Uses known at that time, training
 >   included, are outside §31a.
