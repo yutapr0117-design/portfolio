@@ -427,6 +427,8 @@ bound under ACD-1.4 §2.8. The buyer gets permission directly from the original 
 [ACD-1.4 §1.6](ACD-1.4.txt#L102-L106) and [§8.4](ACD-1.4.txt#L411-L425)).
 The seller has no sublicensing step to perform for the buyer.
 
+**If the buyer reconfigures the installation.** Under [CERN §§1.5 and 6.1](https://opensource.org/license/cern-ohl-p-2-0), configuring a Product can count as making it. Identify the claim implicated by configuration before carrying over the conclusion about use. ACD-1.4 §§8.3–8.5 likewise require analysis of that act and feature. Reconfiguration on the buyer’s own machine alone establishes neither onward delivery nor infringement.
+
 - **No onward delivery.** [CERN clause 4](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L123-L127)
   gives the buyer no notice to pass on for use alone. Under [2.1 and 2.3](rounds/2026-12-24-approved-licences-cern-ohl-p-2-0-full-text-spdx-snapshot.txt#L76-L87),
   exercising a right counts as irrevocable acceptance, and the buyer must refrain from trying
