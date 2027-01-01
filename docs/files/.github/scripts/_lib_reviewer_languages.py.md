@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/_lib_reviewer_languages.py
 audience: ai, human, 監査人
-last-updated: 2026-12-01
+last-updated: 2027-01-01
 canonical-ref: .github/scripts/checks_license_submission.py (Check 472i)
 ---
 
@@ -13,14 +13,15 @@ REVIEWERS の「What to open first」と文書の言語の表から、File 欄�
 
 ## Why
 
-実際の言語表には、条別解説 2 面、審査者/ラベル 2 面、変更一覧 5 版を一つの File 欄へ並べた 3 行がある。旧検査の正規表現は単独リンクだけを想定し、この 9 ファイルを丸ごと外した。開く順の表も先頭リンクだけを読み、日本語の自己監査を 2 番目に置いた行の表示を見なかった。
+言語表では条別解説や各版の変更一覧を一つの File 欄に並べる。開く順の表でも、既知の欠陥の行は英語の正誤表の後に日本語の自己監査を案内する。先頭のリンクしか読まない場合や、行頭の縦棒がない行を飛ばす場合、残りの行で件数の下限を満たすため、誤った言語表示が検査を通ってしまう。
 
 ## How
 
-`file_entries(lines, file_column)` は、元の行・File 欄の参照一覧・3 セルと、読めなかった行の診断を返す。Check 472i が既存の文字比率で全参照を照らす。`file_entry_failures()` の 10 対照も同じ Check に接続する。
+`file_entries(lines, file_column)` は、元の行・File 欄の参照一覧・3 セルと、読めなかった行の診断を返す。Check 472i が既存の文字比率で全参照を照らす。`file_entry_failures()` の 16 対照も同じ Check に接続する。
 
 ## Constraints
 
+- File 見出しと区切り行に続く表では、[GFM §4.10](https://github.github.com/gfm/#tables-extension-) に従い、行ごとに外側の縦棒を省いても同じ参照を照合する。空行・ATX 見出し・コードフェンスで表の追跡を終える。
 - File 欄の全リンクを読む。説明欄や問いの欄のリンクを言語表示の対象へ足さない。
 - `#節` 付きリンク、強調された表示、エスケープした縦棒を保持する。見出し・表の区切り・fence 内の例は照合対象にしない。
 - File 欄の欠落や 3 列として読めない行は診断する。言語の空欄と未知の値、リンク先の不存在は呼出し元が診断する。
