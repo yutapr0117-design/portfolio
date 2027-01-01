@@ -133,7 +133,7 @@ The following analysis tests those provisions against the [Open Source Definitio
   a definition does not answer it by itself: §1.9 says *"any work of authorship"*, which includes a separate work that is not derivative. Our answer is whose
   rights move. A person who sends material on purpose *"for inclusion in the Work"* (§1.9) dedicates only the rights that person holds in it (§1.4), and
   can keep those out by saying so when sending it (§2.6). Anyone else's rights in the material are untouched (§2.7), so the sender dedicates
-  nobody else's rights. Software that is only shipped beside the Work is never a Contribution. The approved Apache-2.0
+  nobody else's rights. Consider a build helper sent solely so maintainers can reproduce a report. Even if they later ship it beside the Work, their packaging decision cannot supply the sender’s missing intent to submit it for inclusion. Check separate permission to ship it (§2.7) and the integrating Dedicator’s identification undertaking (§2.6). The approved Apache-2.0
   is close in form: its definition also begins [*"any work of authorship"*](rounds/2026-12-09-approved-licences-contributor-origin-on-behalf-spdx-snapshot.txt#L19), and its Section 5
   covers what is [*"intentionally submitted for inclusion in the Work"*](rounds/2005-08-license-discuss-ovpl-verbatim-reuse-observed.txt#L57) unless the sender states otherwise. In the
   Zeppelin review Pamela Chestek gave Apache's definition as the example of [a licence that defines the word](rounds/2023-11-license-review-zeppelin-chestek-contributions-not-defined-observed.txt#L28-L30).
