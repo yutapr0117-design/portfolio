@@ -47,8 +47,8 @@ python3 -m doctest .github/scripts/measure_section4c.py
 - この書式検査と、読み取れた参照先の実在は区別する。項目 8 は参照の延べ数と本文に無い番号の種類数を示す。実在を検査するのは 1.0 では Check 451a、他の版では 451d。
   終了コード0は法的正しさや提出可能性の判定ではない。`measure_descriptor_carryover.py --self-test` の
   20対照が、この入口にも架空の不正な記述子と正常・未作成の対照を通す。
-- 内部参照は `Section` / `Sections` の大小文字、折返し、Oxford comma を含む列挙の末尾まで読む。節番号と条番号が混在する列も読み、`N.M` の条への参照を数える。同じ節の `to` / `through` の範囲は中間の条も数えて存在を確かめる。節をまたぐ範囲・逆向きの範囲・節番号と条番号の範囲は未測定として名指し、終了コード 1 にする。両端だけを照らして「すべて解決」と読ませない。
-- この参照の読み手は `measure_citation_drift.py` と共有する。`§` と日本語の列挙・範囲記号も読む。drift 側で既知の条の集合を渡したときだけ、節をまたぐ範囲や節番号を含む範囲の中の実在する条も候補にする。
+- §4c の `reference_targets` は英文の `Section` / `Sections` で始まる列を読む。ACD-1.4 §14.2 の `Section 2.5, 5, 8.6, or 12.2` では節全体の 5 を数えず、その後の 8.6 と 12.2 も照合する。節だけの範囲は数えず、条をまたぐ範囲は中間も展開する。片端だけが節全体の範囲は exit 2 で止める。
+- `measure_citation_drift.py` が呼ぶ `internal_references` は別の読み手で、`§` と日本語の列挙・範囲記号も読む。条番号と未測定の範囲を対で返し、既知の条の集合を渡したときは節をまたぐ範囲や節番号を含む範囲の中の実在する条も候補にする。
 - 英語正文を直接定める文型を探す。1.0〜1.4 の `English is the authoritative language` と1.5 の `This English text prevails over any translation` を読む。翻訳に英語優先の表示を求める別の文は拾わない。語で探す候補であり、法的効果を判定するものではない。`python3 -m doctest .github/scripts/measure_section4c.py` で両文型と翻訳の表示・一般的な英語案内の対照を実行できる。
 
 ## Change impact
