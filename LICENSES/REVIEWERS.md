@@ -62,7 +62,7 @@ decide what is worth translating, and gives you the commands to check the claims
 - **Nearest approved licences.** In effect, the Unlicense, MIT-0 and 0BSD (and CC0,
   which is **not** OSI-approved); in patent terms, UPL-1.0, BlueOak-1.0.0 and
   BSD-2-Clause-Patent, which grant patents but ask for a notice (BlueOak also
-  [agreement to its rules](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339)).
+  [agreement to its rules](rounds/2023-11-to-2024-01-license-review-blue-oak-approval-observed.txt#L339)). [Blue Oak](https://opensource.org/license/BlueOak-1.0.0) bars contributor revocation. A notice failure can still end the licence if the recipient fails to take all practical steps to comply within 30 days after written notification. ACD-1.4 §10.4 addresses termination under the instrument as well as §8.2’s bar on termination by the Dedicator.
   **Against those ACD adds less**: no such terms, and a grant naming models and outputs (§8.4);
   for training alone BlueOak's can be wider ([`gap-measurements.md`](ACD-1.0.gap-measurements.md) §1.133, §1.135).
 - **The three weaknesses, first.** **No lawyer has read it**; **nobody applies
