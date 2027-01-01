@@ -307,7 +307,7 @@ AI 条項を実際に取り込んだとして、そのとき何が残るのか�
 > |---|---|
 > | Express permission for training and TDM | A clause can say this. Nothing structural prevents it |
 > | A statement that no TDM reservation is made | Same |
-> | Patent grant extending to models and outputs | Apache-2.0 already has the machinery; extending its scope is a drafting change. This closes the grant taken alone; for the combination, see above |
+> | Patent grant extending to models and outputs | [Apache §§1, 3 and 5](https://opensource.org/license/apache-2.0) distinguish the terms of submission from becoming a Contributor. Consider a patch sent for inclusion and used to train a model before the project accepts it. Adding models to §3 alone leaves the incorporation step in the definition of Contributor. ACD §2.6 can operate at submission. Match the grantor and timing too before counting this difference as closed |
 > | Database rights addressed | A clause can enumerate them |
 >
 > **Four of ACD-1.4's seven distinguishing features are of this kind.** If an amendment
