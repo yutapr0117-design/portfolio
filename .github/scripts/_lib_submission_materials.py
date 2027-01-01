@@ -14,6 +14,34 @@ from pathlib import Path
 from _lib_submission_source import requirement_source, requirement_source_failures
 
 
+def _day_sheet_rows(rows, labels):
+    """463b: 補足行を必須回答に数えない。空欄の行も重複には数える。"""
+    answers = {label: [] for label in labels}
+    for key, value in rows:
+        label = " ".join(key.split())
+        if label in answers:
+            answers[label].append(value)
+    missing = [label for label, values in answers.items()
+               if not any(re.search(r"[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]", v) for v in values)]
+    duplicates = [(label, len(values)) for label, values in answers.items() if len(values) > 1]
+    return missing, duplicates
+
+
+def _day_sheet_failures():
+    review = ("法的レビュー", "無い")
+    contact = ("法的レビューの依頼先", "未定")
+    osd = ("OSD 3", "改変")
+    cases = [
+        ("依頼先だけ", [contact, osd], (["法的レビュー"], [])),
+        ("補足の併記", [review, contact, osd], ([], [])),
+        ("番号の前方一致", [review, ("OSD 30", "説明")], (["OSD 3"], [])),
+        ("空白違いの重複", [review, osd, ("　OSD  3", "—")], ([], [("OSD 3", 2)])),
+        ("記号だけ", [("法的レビュー", "—"), osd], (["法的レビュー"], [])),
+    ]
+    return [name for name, rows, want in cases
+            if _day_sheet_rows(rows, ("法的レビュー", "OSD 3")) != want]
+
+
 # Check 463 の OSI の要求項目 (1 項目 1 行)。Check 460 (s) がこの長さを数え、散文の「Check 463 は N 項目」と照らす
 REQUIREMENTS_463 = [
     ("subject", r"^Subject line$", r"For Approval"),
@@ -148,8 +176,10 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
     _sm463 = ROOT / "LICENSES" / "SUBMISSION-MATERIALS.md"
     _rows463b = ("件名", "名前と版", "本文", "新規か legacy か", "OSD 準拠の明言", "OSD 3",
                  "OSD 5・6", "OSD 9", "使っているプロジェクト", "提出する人", "steward と連絡先",
-                 "SPDX / ScanCode 識別子", "第三者の承認", "提案する tag", "gap（",
-                 "最も近い承認済みライセンス", "法的レビュー", "来歴", "利益相反")
+                 "SPDX / ScanCode 識別子", "第三者の承認（Debian / FSF / Fedora）", "提案する tag",
+                 "gap（既存で埋まらないもの）",
+                 "最も近い承認済みライセンス", "法的レビュー", "来歴（AI の関与）", "利益相反")
+    _bad463.extend(f"463b: 必須行の照合対照が失敗: {case}" for case in _day_sheet_failures())
     if not _sm463.exists():
         _bad463.append("463b: LICENSES/SUBMISSION-MATERIALS.md が無い (申請日の 1 枚)")
     else:
@@ -166,14 +196,11 @@ def materials_problems(ROOT: Path) -> tuple[list[str], int, int]:
             _cells = [_c.strip().strip("\u3000").strip() for _c in _ln.strip().strip("|").split("|")]
             if len(_cells) >= 2:
                 _tbl463b.append(_cells[:2])
-        _lack463b = [_r for _r in _rows463b
-                     if not any(_k.startswith(_r) and re.search(r"[0-9A-Za-z\u3040-\u30ff\u4e00-\u9fff]", _v)
-                                for _k, _v in _tbl463b)]
+        _lack463b, _dup463b = _day_sheet_rows(_tbl463b, _rows463b)
         if _h463b is None:
             _bad463.append("463b: SUBMISSION-MATERIALS.md に要件表の見出し (| 項目 | 事実…) が無い (読めないまま黙らせない)")
         elif _lack463b:
             _bad463.append(f"463b: SUBMISSION-MATERIALS.md の要件表に行が無い (または事実が空): {_lack463b}")
-        _dup463b = duplicate_requirement_rows(_tbl463b, [(_r, '^' + re.escape(_r)) for _r in _rows463b])
         if _dup463b:
             _bad463.append(f"463b: SUBMISSION-MATERIALS.md の要件表で同じ必須項目に複数の行がある: {_dup463b}")
     return _bad463, len(_req463), len(_rows463b)
