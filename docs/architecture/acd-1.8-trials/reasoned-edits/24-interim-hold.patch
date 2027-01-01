@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-24 | Section 4.1
+紛争中の一時停止を許諾終了とは別に禁止する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L270-L275
+OSD 5・7 | https://opensource.org/osd
+Comparator  https://opensource.org/license/apache-2.0  (Section 3)
+
+Problem
+交渉や調停が終わるまで配布許諾を一時停止し、後で復活させるとの主張は、終了でも範囲の縮小でもないと説明され得る。§7.3は倒産手続についてだけ停止を明記する。
+
+Reading for review
+Test the interval while a dispute is unresolved. A neutral recipient should be
+able to rely on the grant during that interval under the text. Apache 2.0
+Section 3 is a useful contrast for specified patent litigation, not a rule about
+all disputes.
+
+Cost and counterexample
+The Dedicator loses a possible argument for a temporary contractual hold. This
+provision cannot nullify a court order or make an independent third-party claim
+disappear.
+
+採否の判断
+調停開始の通知だけで利用を止めない。独立の法的命令による制約を否定せず、他者の提訴を理由に利用者を区別しない。
+
+Trial word count  5249 -> 5252 (+3)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/24-interim-hold.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -269,8 +269,8 @@
+
+-  4.1  This Dedication imposes no condition, obligation, or restriction upon You
+-       in respect of Covered Material, other than in Your capacity as a
+-       Dedicator or, even if You are not one, so far as Section 7.2 binds You,
+-       or as Section 8 states. No permission given here terminates or narrows,
+-       under this Dedication, for any reason, including litigation by You
+-       against anyone.
++  4.1  This Dedication imposes no condition, obligation, or restriction upon
++       You in respect of Covered Material, other than in Your capacity as a
++       Dedicator or, even if You are not one, so far as Section 7.2 binds You,
++       or as Section 8 states. Under this Dedication no permission ends, narrows
++       or is suspended for any reason, including a dispute or litigation by You
++       against anyone.
+
