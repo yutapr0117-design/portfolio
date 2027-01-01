@@ -38,7 +38,7 @@ Replace the two sentences beginning `The offer also binds` with:
 
 ### Word count
 
-The current two sentences contain 39 words after normalizing line breaks. The proposed replacement contains 70 words. Net change: +31 words. Count method: ASCII whitespace split over the quoted paragraphs; punctuation remains attached to tokens.
+The current two sentences contain 47 words after normalizing line breaks. The proposed replacement contains 108 words. Net change: +61 words. Count method: ASCII whitespace split over the quoted paragraphs; punctuation remains attached to tokens.
 
 ## Candidate B — shorter disclosure
 
@@ -55,7 +55,7 @@ Replace the two sentences beginning `The offer also binds` with:
 
 ### Word count
 
-The proposed replacement contains 55 words. Net change against the current two sentences: +16 words using the same whitespace method.
+The proposed replacement contains 63 words. Net change against the current two sentences: +16 words using the same whitespace method.
 
 ## Controlled examples and counterexamples
 
