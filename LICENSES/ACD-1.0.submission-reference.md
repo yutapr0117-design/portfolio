@@ -394,12 +394,16 @@ Source as such a Product**, and nothing in the text excludes that reading. **So 
 licence grants patents that reach a trained model" should not be asserted. What can be
 asserted is narrower**: no approved licence *names* models, parameters or outputs (census,
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md)). The remaining differences are the same kind
-as with CAL-1.0. First, conveying a Product is conditioned: CERN-OHL-P-2.0 §4 permits it
-*"provided that You ensure that the recipient of the Product has access to any Notices
-applicable to the Product"* — a duty to provide access to applicable notices when conveying such a model — whereas
-ACD-1.0 imposes none (4.3, 10.1). Second, §6.2 terminates all rights on patent litigation
-alleging that the Covered Source *or a Product* infringes; ACD-1.0 has no retaliation
-provision (8.2). **Third, and against us**: CERN-OHL was drafted for hardware, where "things
+as with CAL-1.0. First, distinguish two objects in a single delivery under
+[CERN-OHL-P-2.0](https://opensource.org/license/cern-ohl-p-2.0). For the model assumed to
+be a Product, §4 calls for access to applicable Notices. If the vendor also conveys
+modified Covered Source under the same licence, §§3.2–3.3 separately require retention
+of applicable Notices and a dated notice briefly describing the modification. A link to
+Product Notices alone need not accomplish that. ACD-1.4 §§4.3 and 10.1–10.2 impose no
+corresponding condition on a mere redistributor of the Work. Second, CERN §6.2 ends
+rights on specified patent proceedings, including direct or contributory infringement
+allegations about the Covered Source or a Product. ACD-1.4 §8.2 has no such patent
+retaliation provision. **Third, and against us**: CERN-OHL was drafted for hardware, where "things
 made from the source" is the central case, so its authors had already solved in general terms
 the structural problem Section 8.4 solves for one artefact, so the idea of a grant that
 follows what is made is not ours. **Fourth (added 2026-11-03; narrowed 2026-11-04, after the clause was set against all 141 approved texts)**: CERN-OHL-P-2.0 §6.1 grants the licence
