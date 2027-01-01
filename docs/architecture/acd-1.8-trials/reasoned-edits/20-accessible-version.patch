@@ -1,0 +1,54 @@
+ACD 1.8 working text | ACD-REASON18-20 | Section 2.6
+アクセシビリティ対応で操作順や台詞を置き換える改変への同意を具体化する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L233-L241
+OSD 3・5 | https://opensource.org/osd
+
+Problem
+読み上げ対応のためソフトの操作順を入れ替え、映像の台詞を短縮した。翻訳でも単純な氏名省略でもない変更について、作者と実演家のどちらの同意を頼れるか。
+
+Reading for review
+Trace each change to the person who made the Dedication. An author may consent
+to changes in dialogue without speaking for the performer. A performer who also
+dedicates can give a separate consent. Section 6.4 still matters.
+
+Cost and counterexample
+The example could be mistaken for approval restricted to a socially favoured
+purpose. Keep the general consent and do not require users to prove a disability
+or give reasons for an edit.
+
+採否の判断
+アクセシビリティ対応と一般向けの同じ並べ替えを許すこと。作者だけが献呈したケースでは、独立の実演家の同意を作り出さない。
+
+Trial word count  5249 -> 5243 (-6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/20-accessible-version.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -232,11 +232,10 @@
+
+-  2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
+-       the Work. The Dedicator consents, at any time, even after the Dedicator's
+-       death, to every act or omission, by You or by anyone who receives Covered
+-       Material from anyone, that would otherwise infringe them, whether
+-       foreseen or not. Examples include omitting authors' names, modifying,
+-       translating, training models and combining with other material. This
+-       waiver, this consent and Section 2.5(c)'s covenant exclude the
+-       Dedicator's other material, except as to any part of it as contained in
+-       the Work.
++  2.6  Moral Rights. The Dedicator waives all the Dedicator's Moral Rights in
++       the Work and consents to any act or omission by You or any recipient of
++       Covered Material that would otherwise infringe them, even after the
++       Dedicator's death and whether foreseen or not. Examples include omitting
++       authors' names, modifying, translating, reordering interfaces, adapting
++       dialogue for accessibility, training models and combining with other
++       material. This waiver, consent and Section 2.5(c)'s covenant exclude the
++       Dedicator's other material except for parts contained in the Work.
+
