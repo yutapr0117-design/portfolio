@@ -414,8 +414,8 @@ reading: a second pass found new ones. That a reading does not stand is our judg
 
 Every structural claim in the submission is meant to be verifiable in one command. A few:
 
-**These commands assume you have the repository.** One line gets it, and nothing here needs a
-build or a network beyond that:
+The local structure and digest checks run offline in a checkout. The attachment check downloads two public
+files without a checkout. Refreshing the licence comparison needs both a checkout and a connection. To get the checkout, run
 
 ```sh
 git clone --depth 1 https://github.com/yutapr0117-design/portfolio && cd portfolio
