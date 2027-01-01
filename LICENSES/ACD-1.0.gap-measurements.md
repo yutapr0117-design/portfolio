@@ -322,7 +322,7 @@ census（`ACD-1.0.gap-census.md`）は各ライセンスの特許の扱いを「
 |---|---|---|---|
 | P0 特許の明示の許諾が無い | 76 | **範囲**（明示の特許許諾そのもの）| 条件の無い 3 本（0BSD / MIT-0 / Unlicense）は *patent* の語を 1 回も使わない（census (b)）。明文の有無から黙示の許諾を使用だけに限ることはできない。同じモデルを売る者でも、特許権者の働きかけを受けた者と公開物だけを得た者では同意を推認する材料が異なる（[B10 の H1-e](ACD-OSI-BOTTLENECKS-B10.md)・2026-12-30）|
 | P1 範囲が作品・寄与に閉じる（S1）| 58 | **範囲** | 代表: Apache-2.0 *"necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted"*。モデルの性質や学習の手法についての請求項で、寄与が実施しないものは外れる |
-| P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）**（EUPL の範囲は、モデルが派生著作物でない場合に限って欠ける・2026-12-29）| 下表 |
+| P2 行為の限定が緩い（S2）| 3 | **範囲 + 条件（+ 終了）**（EUPL では、原作品を含まない非派生モデルの販売に範囲が及ばないことから、学習時の許諾まで否定しない・2026-12-29 の補足を限定）| 下表 |
 | P3 作品を超える対象を名指す（S3）| 4 | **範囲 + 条件（+ 終了）** | 下表 |
 
 **P2・P3 の 7 本（逐語）**:
@@ -354,7 +354,7 @@ D は 3 つの請求項を持つ。C1 は R が選んだ学習の手法の請求
 | ACD-1.4 草案 | **C3 は持つ。C1・C2 は持たない**（侵害する特徴が Work の内容から生じない）。(2)(3) は許諾を終わらせない |
 | CERN-OHL-P-2.0 | C3 が *"necessarily infringed by exercising rights under the Covered Source"* に当たるかは読みに依存する。**当たるとしても** (2) の Covered Source の複製には [§3.1](https://opensource.org/license/cern-ohl-p-2.0) の Notice 保持が掛かる（Product を渡す条件は §4）。(3) が D を相手にするだけでは §6.2 の終了を導けない。Covered Source / Product の特許侵害、または許諾された特許の無効・執行不能という同項の対象に当たるかを別に確認する |
 | BlueOak-1.0.0 | M の販売は *"everything with this software"* の外と読むのが素直。仮に内と読む場合、(2) は Notices の不履行だが、**その事実だけでは Excuse による終了は決まらない**。書面による違反通知の後 30 日以内に遵守のため実行可能なすべての措置を取れば許諾を保持でき、それをしなければ終了する。設例は通知の方式と是正措置を定めていない |
-| EUPL-1.2 | M が Work の派生著作物でなければ、C は *"necessary to make use of the rights granted on the Work"* ではない。M を派生著作物と見る国の法では、M の頒布と使用に必要な C3 だけでなく C2 も許諾に入りうる（因果の限定が無いので、その場合の範囲は ACD-1.4 より広い。C1 は決めていない・2026-12-29 訂正: 旧文は場合を分けずに「ではない」と書いていた）。どちらでも (2) は Attribution right の違反で *"terminate automatically"* |
+| EUPL-1.2 | **学習時の C1**　R が D の原作品を複製して学習する時点では、[第 1・2 条](https://opensource.org/license/EUPL-1.2)の Work に原作品自体が含まれる。D の C1 がその使用・複製に必要かを問う（*"necessary to make use of the rights granted on the Work"*）。R がその手法を選んだだけでは必要性は示せず、M が派生著作物でないだけでも C1 を排除できない。**(1) の販売**　同じ学習、同じ M（原作品の写しを含まない）で、M の法的分類だけを変える。M が派生著作物でなければ、M 自体の販売を Work の頒布として特許許諾を導けない。派生著作物なら、頒布に必要な C2 は [ACD-1.4 §8.4](ACD-1.4.txt#L420-L425) のような特徴の由来を問わず許諾に入りうる。出力が C3 を実施しても、販売に C3 が必要とは限らない。どちらでも (2) で R が原作品の著作権表示を落とせば第 5・12 条により R の許諾は自動終了する（*"terminate automatically"*）。2026-12-29 訂正のうち、派生著作物の場合に届きうるとの読みは維持する |
 | UPL-1.0 | この例では M が lrgrwrks.txt の指定に入らないと仮定する。指定に入る場合は §1.136 の R6 の読みが残るが、(2) は条件の違反 |
 | Apache-2.0 | C は寄与が必然的に侵害する請求項ではない。(3) は Work の侵害を主張する訴訟なら終了（*"alleging that the Work … constitutes direct or contributory patent infringement"*）|
 
