@@ -73,7 +73,7 @@ there a word that would cover them without reaching things that are not artefact
 **The 1.4 draft answers this part (trial T95).** The list in §1.7, §6.4 and §8.4 now ends *"output, or
 other data"*, so a practitioner can ask which data resulted from Computational Use of the Work. For example, a checkpoint bundle may also carry a pre-existing configuration copied from another project. Identify which component was generated in the run and which was merely packaged alongside it. A physical product made from an
 output is left out on purpose, to avoid suggesting that manufacture is licensed merely because the design came from an output. The particular claim, the infringing feature and the Dedicator’s ownership or control must still be assessed (§§8.4–8.5).
-*"artefact"* was tried first and dropped for that reason. **What remains:** is there an artefact of
+*"artefact"* was tried first and dropped for that reason. Take a generated instruction file for a machine and a physical part made using that file. The file may qualify as output. Manufacturing the part calls for separate analysis under §8.1, including whether the part derives from the Work. Is there an artefact of
 processing in your work that is neither data nor an output? For an agent, answer for each part: the
 model, the prompts and configuration, and any tool code that was generated. §1.3 names *"source code,
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
