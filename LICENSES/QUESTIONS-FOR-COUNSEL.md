@@ -490,7 +490,7 @@ permit, other than for patent infringement (Section 8), under trademark rights o
 to make for providing a copy or for a service that is not permission to use the Work"*. §5.2(d) carries
 only one of those exceptions, the one for a false statement or representation (Section 11.3). §11.1
 grants no trademark right; §11.3 places misrepresentation of authorship or endorsement outside the
-Dedication's reach; §11.4 states that the §5 covenants are not limited by its own sentence on reach.
+Dedication's reach; §11.4 states that the §5 covenants are not limited by its own sentence on reach. If a recording contains both the Dedicator’s voice and a guest’s, compare objections by each speaker to the same reuse, assuming no false endorsement. Which claim, if any, does §5.2(d) restrain? Would a separate claim under data protection law require its own analysis under §§5.1 and 11.4?
 
 **Our reading.** Until 2026-11-16 ACD-1.4 said *"for a use"*, and trial T90 put this reading into
 the words. The covenant keeps the claims that attack the use itself: those that treat it as wrongful,
