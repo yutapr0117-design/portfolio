@@ -33,7 +33,9 @@ Simon Phipps 氏（個人の立場・`license-review` 2025-02-25・MGB 1.0）は
 
 **OSD 1 で複製ごとの上流支払いを再販売の条件と区別できるか**　[OSD 1](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L149–152](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L149-L152) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L337–339](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L337-L339) を使った追加検討（未採用）。
 
-同じツールを他社のアプリと一緒に有償配布する。組み込んだ辞書について、献呈者に再許諾権があり、既払の定額料以外に支払いが生じない場合と、再許諾の都度、献呈者に支払いが生じる場合を比べる。他の障害はないとする。\n\n前者では過去の支払いだけで 2.2 末文の支障を示せない。後者ではその再許諾を 2.2 から導けない。辞書の権利者が別途利用者に許した範囲は別に調べる。
+同じツールを他社のアプリと一緒に有償配布する。組み込んだ辞書について、献呈者に再許諾権があり、既払の定額料以外に支払いが生じない場合と、再許諾の都度、献呈者に支払いが生じる場合を比べる。他の障害はないとする。
+
+前者では過去の支払いだけで 2.2 末文の支障を示せない。後者ではその再許諾を 2.2 から導けない。辞書の権利者が別途利用者に許した範囲は別に調べる。
 
 通知案 D は辞書を特定しない。審査資料では 2.4 の無償性を実際に届く権利に限り、5.4(c) の写しの売価から辞書を再配布する権利を推定しない。
 
