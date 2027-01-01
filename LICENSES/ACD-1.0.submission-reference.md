@@ -345,6 +345,15 @@ the alternative cannot achieve the same legal effect. Neither arrangement guaran
 a downstream copy retains its notice: ACD-1.4 §10.2 itself requires no notice retention.
 Whether integration warrants another approved licence remains the reviewer’s question.
 
+**One licence and two documents answer different questions.** Suppose the same grantor
+publishes 0BSD and a matching patent grant. A project may be able to use both. For the
+[OSI review](https://opensource.org/licenses/review-process), identify what is being
+submitted. Approval of 0BSD does not decide the status of the companion grant, and
+standard 8 precludes review of an isolated overlay as a complete licence. Conversely,
+a combined instrument fit for review still has to justify the gap under standard 7.
+If the project needs only those permissions, the two documents may settle its practical
+problem even if nobody seeks a second approval.
+
 **The best-known express patent licence: Apache-2.0.** It is a useful comparator,
 although UPL-1.0, BlueOak-1.0.0 and BSD-2-Clause-Patent below carry fewer kinds of conditions.
 [Apache-2.0](https://opensource.org/license/apache-2.0) §2 grants copyright permission over
