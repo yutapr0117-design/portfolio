@@ -682,8 +682,7 @@ Those claims exceeded the comparison. None of the examples is evidence of actual
 Evidence of demand would identify an independent adopter, the material it wants to release, and
 the specific requirement an existing licence leaves unmet.
 
-**A falsifiable test.** In an unrelated repository, use a file whose rights the adopter holds. Apply the notice in ACD-1.4 §16.1 to that file, using `SPDX-License-Identifier: LicenseRef-ACD-1.4` while unlisted and pointing to the frozen [ACD-1.4 text](ACD-1.4.txt). Check whether this requires changing the licence body. This tests the application procedure; it does not establish actual third-party use. If any step required editing the licence body, the claim in this section
-would be false. It does not.
+**A falsifiable test on paper.** Imagine an unrelated maintainer who owns the rights in a fictional file. Can the maintainer identify that file and the frozen [ACD-1.4 text](ACD-1.4.txt) in a separate notice under §§16.1–16.3, with no edit to the terms? Any required edit would defeat this claim. We find none. Keep this hypothetical. Placing an actual notice beside real material can apply the Dedication under §16.2, and §2.2 provides no withdrawal. This exercise supplies no evidence of adoption.
 
 **What this section does not claim.** It does not claim adoption. No project applies ACD-1.4
 now: the only one that has is the steward's own repository, until 2026-12-04, as §5 below states. Reusability and adoption are different
