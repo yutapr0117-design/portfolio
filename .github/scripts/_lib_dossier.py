@@ -380,7 +380,7 @@ def section_heading_duplicates(licenses_dir: Path) -> tuple[int, list[str]]:
     """
     seen: dict[int, list[str]] = {}
     for p in sorted(licenses_dir.glob("*.md")):
-        for m in re.finditer(r"^## 1\.(\d+)\b", _mask_reflection_fences(p.read_text(encoding="utf-8")), re.M):
+        for m in re.finditer(r"^## 1\.(\d+)\b(?!\.\d)", _mask_reflection_fences(p.read_text(encoding="utf-8")), re.M):
             if int(m.group(1)) >= SECTION_SERIES_FLOOR:
                 seen.setdefault(int(m.group(1)), []).append(p.name)
     bad = [f"§1.{n}: {', '.join(v)}" for n, v in sorted(seen.items()) if len(v) > 1]
