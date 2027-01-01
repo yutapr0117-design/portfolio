@@ -268,8 +268,7 @@ _CENSUS_COLUMNS = ("識別子", "sha256", "patent", "許諾", "範囲", "tdm", "
 _CENSUS_GRANTS = {"0", "明示", "明示（不行使）", "選択式", "M-免責", "M-留保", "M-方針"}
 
 
-def census_table_rows(text):
-    """生成器の全数表を検証して読む。壊れた行を落として正常な母集団に見せない。"""
+def visible_census_text(text):
     # 見出しより前からコードフェンスを追う。例の中の「全数表」を実表にしない。
     visible, fence = [], None
     for line in text.splitlines():
@@ -283,7 +282,63 @@ def census_table_rows(text):
             visible.append("")
         else:
             visible.append(line)
-    text = "\n".join(visible)
+    return "\n".join(visible)
+
+
+def patent_summary_errors(text, rows):
+    """生成器の特許集計を476fの行から再計算する。分類自体の当否は扱わない。
+
+    >>> rows = [["", "A", "", "1", "明示（不行使）", "S3"], ["", "B", "", "2", "M-方針", "—"]]
+    >>> doc = '''## 全数表
+    ... ### 表から数えたもの
+    ... - 許諾の分類: `M-方針` **1** / `明示（不行使）` **1**
+    ... - `patent` の語を持つ本: **2**（うち積極的な許諾文を持つ `明示` 系: **1**・語だけ: **1**・選択式: **0**）
+    ... - `明示` 系の範囲: `S1` **0** / `S2` **0** / `S3` **1**'''
+    >>> patent_summary_errors(doc, rows)
+    []
+    >>> swapped = doc.replace("`S2` **0** / `S3` **1**", "`S2` **1** / `S3` **0**")
+    >>> bool(patent_summary_errors(swapped, rows))
+    True
+    >>> bool(patent_summary_errors(doc.replace("明示（不行使）", "明示"), rows))
+    True
+    >>> bool(patent_summary_errors(doc.replace("語だけ: **1**", "語だけ: **0**"), rows))
+    True
+    >>> bool(patent_summary_errors(doc + "\\n" + doc.splitlines()[-1], rows))
+    True
+    """
+    from collections import Counter
+    sections = re.split(r"(?m)^## 全数表[ \t]*$", visible_census_text(text))
+    if len(sections) != 2:
+        return ["特許集計の対象となる全数表が一意でない"]
+    section = re.split(r"(?m)^#{1,2} ", sections[1], maxsplit=1)[0]
+    parts = re.split(r"(?m)^### 表から数えたもの[ \t]*$", section)
+    if len(parts) != 2:
+        return ["全数表の特許集計の見出しが一意でない"]
+    lines = re.split(r"(?m)^### ", parts[1], maxsplit=1)[0].splitlines()
+    grants = Counter(row[4] for row in rows)
+    scopes = Counter(row[5] for row in rows)
+    express = grants["明示"] + grants["明示（不行使）"]
+    mentions = sum(n for name, n in grants.items() if name.startswith("M-"))
+    problems = []
+    for label, counts in (("許諾の分類", grants), ("`明示` 系の範囲", {s: scopes[s] for s in ("S1", "S2", "S3")})):
+        prefix = f"- {label}: "
+        found = [line[len(prefix):] for line in lines if line.startswith(prefix)]
+        expected = sorted(f"`{key}` **{value}**" for key, value in counts.items())
+        if len(found) != 1 or sorted(found[0].split(" / ")) != expected:
+            problems.append(f"{label}: 集計 {found} / 全数表 {expected}")
+    patent = [line for line in lines if line.startswith("- `patent` の語を持つ本:")]
+    totals = (len(rows) - grants["0"], express, mentions, grants["選択式"])
+    match = len(patent) == 1 and re.fullmatch(
+        r"- `patent` の語を持つ本: \*\*([0-9]+)\*\*（[^*]*`明示` 系: \*\*([0-9]+)\*\*"
+        r"・語だけ: \*\*([0-9]+)\*\*・選択式: \*\*([0-9]+)\*\*）", patent[0])
+    if not match or match.groups() != tuple(map(str, totals)):
+        problems.append(f"特許の内訳: 集計 {patent} / 全数表 (総数, 明示系, 語だけ, 選択式) {totals}")
+    return problems
+
+
+def census_table_rows(text):
+    """生成器の全数表を検証して読む。壊れた行を落として正常な母集団に見せない。"""
+    text = visible_census_text(text)
     headings = list(re.finditer(r"(?m)^## 全数表[ \t]*$", text))
     if len(headings) != 1:
         return [], [f"全数表の見出しが一意でない ({len(headings)})"]
@@ -461,6 +516,7 @@ def run(ctx):
         _col476c = lambda _k: sum(1 for _r in _rows476c if len(_r) > _k and _r[_k].strip() not in ("", "0"))
         _tdm476c, _ml476c = _col476c(6), _col476c(7)
         _bad476c = list(_pd476c)
+        _bad476c.extend(patent_summary_errors(_ct476c, _rows476c))
         # 「名指す本は 0」は census の結論文に依る。結論文の数が列と一致し、ml の誤命中を判定した行が在ること
         #   (portfolio-aa・2026-11-11): 生成器はこの文を固定の形で書くので、列が動いても文は 0 のまま残りうる
         _cc476c = re.search(r"\*\*(\d+) 本のうち、TDM・データマイニング・機械学習・AI を名指しする本は (\d+) 本\*\*"
