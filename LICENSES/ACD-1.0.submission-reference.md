@@ -466,11 +466,7 @@ solves this notice problem. If even that notice must go, [ACD-1.4 §§10.1–10.
 require none from a distributor acting solely as a recipient. This tests only what must accompany
 a copy, assuming the necessary patent permissions in each case.
 
-**What this concedes on patents.** (i) **BlueOak's patent grant is not limited by activity**:
-training a model on the software is something done *"with this software"*, so the act of
-training is covered in terms — the difference from Section 8.4 is whether the grant also follows
-the resulting model once it is used apart from the software, which BlueOak does not say. On
-the act of training itself BlueOak can reach more: it has no causal limit, and ACD-1.4's
+**What this concedes on patents.** (i) **Training with the software.** Assume the user has accepted [Blue Oak](https://opensource.org/license/BlueOak-1.0.0) and the contributor can license the relevant claim. We read training with the software as an act within the grant. A patent on the training equipment held solely by an outsider who has given the contributor no licensing power falls outside that assumption. Use of the resulting model apart from the software remains a separate question. For training itself BlueOak can reach more because it lacks ACD’s content test. In ACD-1.4,
 Section 8.4 reaches a claim only where the infringing feature *"results, in whole or in part, from the content of the Work"*, a feature the Work teaches or embodies being taken so to result *(2026-11-27: matched to the ACD-1.4 text.)* (`gap-measurements.md`
 §1.135).
 (ii) **UPL already names data as licensed material and already lets a licensor extend the patent
