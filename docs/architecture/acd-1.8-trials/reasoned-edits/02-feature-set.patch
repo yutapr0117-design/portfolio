@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-02 | Section 2.3(b)
+個々の既知機能と、学習で得た機能間の関係を分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L169-L174
+新規基準 3・7 | https://opensource.org/licenses/review-process
+
+Problem
+圧縮器の予測器と符号器は既製品だが、両者を切り替える規則だけをWorkから学んだ。逆に二つの部品を教材から得て、切替規則は独自に作った場合はどうか。
+
+Reading for review
+Assume the claim turns on the switching rule. Trace the rule rather than
+counting familiar components. The rule could itself be taught explicitly even
+where neither component was first acquired from this Work.
+
+Cost and counterexample
+A recipient relying on proof about separate parts loses an easier argument. A
+claimant could describe almost any implementation as a relationship. Require the
+reviewer to state which interaction actually matters to the assumed
+infringement.
+
+採否の判断
+請求項が切替規則を問題にするとの仮定で、規則の由来を入れ替えると判定が逆になること。単なる処理履歴を証明にしない。
+
+Trial word count  5249 -> 5241 (-8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/02-feature-set.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -168,8 +168,9 @@
+
+-       (b)  as to Computational Use or a Result, where the infringing feature is
+-            one that the Work teaches or embodies, that is extracted from its
+-            content, or that is learned from its content by processing it alone
+-            or with other material, however much or little of the Work was used.
+-            A feature is not learned or extracted from the Work merely because
+-            the Work was processed, or was the starting point for what was made.
++       (b)  as to Computational Use or a Result, where the Work teaches or
++            embodies the infringing feature, or that feature is extracted or
++            learned from its content, alone or with other material, however
++            little of the Work was used. If the feature is a relationship
++            between elements, this test applies to the relationship. Neither
++            processing the Work nor using it as a starting point suffices by
++            itself.
+
