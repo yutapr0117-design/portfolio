@@ -1,0 +1,44 @@
+ACD 1.8 working text | ACD-REASON18-33 | Section 5.4(d)
+寄与者限定の費用補償が下流の改変時に発生する場合を扱う
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L345-L347
+OSD 3・7 | https://opensource.org/osd
+
+Problem
+投稿者には無償で受け付けると告げつつ、別の人が改変版を出すたびに投稿者へ定額の負担を課す。投稿条件というだけで例外に入ると改変の流通を制約できる。
+
+Reading for review
+Identify the event creating the liability. A payment keyed solely to another
+person making a fork differs from a claim based on the submitter’s own false
+account of provenance. That claim still requires an independent basis.
+
+Cost and counterexample
+An integrator may have less room to negotiate indemnities tied to downstream
+use. A warranty concerning authority to submit should not become a use
+restriction simply because a defect is discovered after distribution.
+
+採否の判断
+改変がなくても虚偽申告自体で生じる責任と、申告が正確でも第三者の改変だけで生じる料金を分ける。後者を投稿条件の例外から外す。
+
+Trial word count  5249 -> 5257 (+8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/33-submission-bond.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -344,5 +344,6 @@
+
+-       (d)  a term, asked of the person submitting a Contribution, about that
+-            Contribution, other than one restricting, or imposing an obligation
+-            in respect of, use of the Work or of any Result.
++       (d)  a term asked of a person submitting a Contribution about that
++            Contribution, unless it restricts or imposes an obligation in
++            respect of anyone's use of the Work or of any Result, including a
++            payment triggered by another person's use.
+
