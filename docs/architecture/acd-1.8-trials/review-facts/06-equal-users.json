@@ -1,0 +1,53 @@
+{
+  "id": "06",
+  "topic": "One grant for a cooperative and a corporation",
+  "criterion": "OSD 5 · eligible users",
+  "change": "Replace the 1.4 revenue quotation with the chain in §§1.4, 1.12, 2.4 and 4.2. Person includes an entity, the grant is direct and the text excludes distinctions by identity or scale. The trial no longer needs the old list to make the scale point.",
+  "limit": "A right to use a copy does not promise a particular hosting arrangement or priority of access.",
+  "test": "Give both groups identical offline copies. Increase the corporation’s audience by a million users without changing the act. Identify any text that would require a new licence at that threshold.",
+  "evidence": [
+    {
+      "file": "osd",
+      "from": 100,
+      "to": 103,
+      "sha256": "60f1b1d4652ede4bd7188b2cc81fa90241df802c00968d4d9bc83ecc8990725e"
+    },
+    {
+      "file": "1.4",
+      "from": 102,
+      "to": 107,
+      "sha256": "c3ca70349e20b7c239c7a95bbf79682f50f13377655a4f9b08b275be5d13bfb6"
+    },
+    {
+      "file": "1.4",
+      "from": 234,
+      "to": 240,
+      "sha256": "6f34f5aec44cad45f16eb7ddeb073095499c8e1d8c2cc1d39bd0bd22a09d1106"
+    },
+    {
+      "file": "trial",
+      "from": 47,
+      "to": 49,
+      "sha256": "2f6cf65b0ba3fdc701b36cef4887ea4125008d7e9372f63c4a1afe311d5a6b0f"
+    },
+    {
+      "file": "trial",
+      "from": 114,
+      "to": 122,
+      "sha256": "31d1758b3a9e5a9a5828c36866343749d8fd31ecf369232b1158522b3386558c"
+    },
+    {
+      "file": "trial",
+      "from": 183,
+      "to": 190,
+      "sha256": "55be889f5efb1b0c4f9a271b71e6b0b45c3b6020e47b33096e51711905be4a67"
+    },
+    {
+      "file": "trial",
+      "from": 277,
+      "to": 289,
+      "sha256": "fec23a95d01e89427f49c8b507e620ea703b3d180a756a35d3a1343423390b7d"
+    }
+  ],
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
