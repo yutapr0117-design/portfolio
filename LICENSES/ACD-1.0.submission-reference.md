@@ -373,8 +373,12 @@ though it names no right beyond that list; a full-text scan of the 141 approved 
 `sui generis` and `database right` in none —
 [`ACD-1.0.gap-census.md`](ACD-1.0.gap-census.md).) Two differences remain, and they are the ones
 that matter here. First, CAL-1.0 §3.1 opens *"Conditioned on compliance with section 4"*, and
-§4 carries attribution, source-availability and Recipient-Data obligations; ACD-1.0 imposes no
-condition of any kind (4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
+§4 can require attribution, access to source and protection of User Data. Identify a
+non-Affiliate Recipient before counting those costs. If only an Affiliate receives the
+Work, that transfer alone does not meet §4’s Recipient test. If the same interface makes
+part of the Work perceptible to an independent customer under a licensed permission,
+apply §4 even without a binary download. ACD-1.4 imposes no analogous condition on
+a mere recipient (§§4.3, 10.1). Second, [CAL-1.0](https://opensource.org/license/CAL-1.0) §3.1(b) limits the patent
 permission to claims embodied in the Work as distributed, and §3.2(a) excludes claims infringed
 only because of modification or combination with another component. A trained model is not
 automatically an excluded combination: one must identify the relevant Work, modification or
