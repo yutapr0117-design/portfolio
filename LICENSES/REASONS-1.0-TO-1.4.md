@@ -34,7 +34,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 1.3 (ACD-1.0 Section 1.2)
 
 - `… the Dedicator has applied this Dedication, [-in whole or in part,-] in any medium and in any …`
-- Changes: [1.4#3](#v14-3), [1.1#8](#v11-8)
+- Changes: [1.4#3](#v14-3), [1.1#8](#v11-8) · [1.0 §1.2](ACD-1.0.txt#L43-L46) mentions partial application. [1.4 §1.3](ACD-1.4.txt#L79-L82) drops that phrase. If markers select one of two tables in a file, which table does [§16.2](ACD-1.4.txt#L648-L661) identify before [§2.1](ACD-1.4.txt#L140-L141) applies to separable parts?
 
 ### Section 1.4 (ACD-1.0 Section 1.3)
 
