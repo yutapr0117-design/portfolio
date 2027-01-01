@@ -87,6 +87,11 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
 
     本文が約束と名指す条 (7.4 の "the covenants in Sections …") は、主語の型に当たらなくても約束に数える (2026-12-05):
 
+    一つの小項だけを挙げた例外から親条全体を閉じず、列の後続は検査する。
+
+    >>> part = limit + ' Section 8.2 does not limit liability for a breach of a covenant in Sections 5.1(a) and 5.2.'
+    >>> limiter_gaps({'5.1': promise['5.1'], '5.2': promise['5.1'], '8.2': part})[0][2]
+    ['5.1']
     >>> declared = {'3.1': 'The Dedicator has made no reservation and will make none.',
     ...             '5.1': promise['5.1'], '7.4': 'Anyone may rely on the covenants in Sections 3.1 and 5.1.',
     ...             '8.2': 'THE DEDICATOR IS NOT LIABLE ARISING OUT OF THIS DEDICATION. Section 8.2 does not limit: '
@@ -189,9 +194,10 @@ def limiter_gaps(flat: dict[str, str]) -> list[tuple[str, str, list[str]]]:
                 acts, covenants = set(), set()
                 for kind, grp in re.findall(
                         r"\b(?:in|for) (?:a )?breach of( a covenant in)? Sections? "
-                        r"(\d+(?:\.\d+)?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?)*)",
+                        r"(\d+(?:\.\d+)?(?:\([a-z]\))?(?:(?:, | or | and |, or |, and )\d+(?:\.\d+)?(?:\([a-z]\))?)*)",
                         liability.group(1), re.I):
-                    (covenants if kind else acts).update(re.findall(r"\d+(?:\.\d+)?", grp))
+                    # 小項しか挙げない例外から親条全体の保護を推定しない。
+                    (covenants if kind else acts).update(re.findall(r"\d+(?:\.\d+)?(?:\([a-z]\))?", grp, re.I))
                 named.update(acts, covenants)
                 # 議題 116・T368 (c) の同じ肢に二つの列がある場合だけ。和集合では 5.1 の片落ちが見えず、
                 # 2.5 の消失も (a) の That undertaking is subject to ... で隠れる。旧版の単独の列には求めない。
