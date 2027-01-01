@@ -106,6 +106,7 @@ _ASSERTED = {
         r"\b(?:will|shall|does|do|must) not fail (?:for (?:want|lack|absence|failure) of|without) consideration\b"),
     "rely / reliance": (
         r"\breliance is (?:the|a|an) purpose\b|\bpurpose (?:of [^,;]{1,60} )?is reliance\b|"
+        r"^(?:(?:duration and persons bound )?7\.1 )?the dedicator irrevocably makes this dedication and intends others to rely on it\.$|"
         r"\b(?:intends? that|intending that|is intended to (?:induce|enable|support))\b"
         r"[^,;]{0,80}\brel(?:y|ies|ied|ying|iance)\b"),
 }
@@ -184,6 +185,16 @@ _SELF_TEST = [
 
 # 人工の対照。実在するライセンスの引用や法的評価として扱わない。
 _DIRECTION_CONTROLS = [
+    ("It is false that the Dedicator irrevocably makes this Dedication and intends others to rely on it.",
+     "rely / reliance", "other"),
+    ("The Dedicator irrevocably makes this Dedication and intends others to rely on it.",
+     "rely / reliance", "ACD's direction"),
+    ("The Dedicator irrevocably makes this Dedication and intends others to rely on it only after payment.",
+     "rely / reliance", "other"),
+    ("The Dedicator irrevocably makes this Dedication and intends others not to rely on it.",
+     "rely / reliance", "other"),
+    ("The Dedicator irrevocably makes this Dedication and intends others to rely on its warranty.",
+     "rely / reliance", "other"),
     ("No licence is granted independently of another licence.", "independent(ly) of", "other"),
     ("The licence is not granted independently of another licence.", "independent(ly) of", "other"),
     ("None of these grants are independent of another grant.", "independent(ly) of", "other"),
