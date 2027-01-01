@@ -20,9 +20,9 @@
       "observedValue": true,
       "descriptorClause": "6.4",
       "relatedClause": "2.7",
-      "scenario": "A generated slide reproduces a photograph owned by someone other than the Dedicator.",
-      "supportedReading": "ACD imposes no duty to license or disclose the slide as a computational output.",
-      "unsupportedInference": "The descriptor clears the photographer’s rights in the photograph."
+      "scenario": "A chart is generated from the Work. At export, a slide template inserts a separately licensed photograph beside the chart.",
+      "supportedReading": "Section 6.4 imposes no disclosure, licensing or attribution duty for the chart as a result of processing the Work. The photograph entered through the template and the photographer’s rights require a separate check.",
+      "unsupportedInference": "Rendering both layers into one bitmap makes the photograph a cleared output under the chart’s descriptor."
     },
     {
       "version": "ACD-1.4",
