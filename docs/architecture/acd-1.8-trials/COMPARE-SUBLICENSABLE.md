@@ -53,7 +53,9 @@
 
 **MIT-0 の再許諾で既に満たせる需要は何か**　[新規基準 7・B10](https://opensource.org/licenses/review-process) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L154–165](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L154-L165) · [L181–188](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L181-L188) · [L370–374](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L370-L374) を使った追加検討（未採用）。
 
-[MIT-0](https://opensource.org/license/mit-0) で受け取ったプログラムを機器に組み込み、販売先に再許諾する。複製物を取得した人への許しは再許諾と販売を明記する。この行為だけなら案 A の独自性は出ない。\n\n次に、同じ販売先が、プログラムを実装した機器を別会社にも製造させるとする。必要なのが特定の特許についての明文なら、1.8 の 2.3 の行為と対象、その上で 2.4 の再許諾を照らす。
+[MIT-0](https://opensource.org/license/mit-0) で受け取ったプログラムを機器に組み込み、販売先に再許諾する。複製物を取得した人への許しは再許諾と販売を明記する。この行為だけなら案 A の独自性は出ない。
+
+次に、同じ販売先が、プログラムを実装した機器を別会社にも製造させるとする。必要なのが特定の特許についての明文なら、1.8 の 2.3 の行為と対象、その上で 2.4 の再許諾を照らす。
 
 MIT-0 に特許の個別規定が見えないことと、当事者間で黙示の許しも一切ないことは分ける。2.3 の範囲外なら A でもその需要に応えたと数えない。
 
