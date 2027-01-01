@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-04",
+  "topic": "OSD 4・出所表示",
+  "question": "出所を正しく記す場合と後援を装う場合を商標比較で分ける",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.comparison.md",
+  "source_lines": [
+    703,
+    703
+  ],
+  "predecessor_index": 110,
+  "predecessor_sha256": "4ae9dcde42f3fe99132ef0bb7b9446426e983c9f9c9db916c60d220f0f36ea35",
+  "context_sha256": "f7cb2924a9421449f1e48e444a682ae7ff5db1348ccc66ff8314dc0f2261a6fc",
+  "before": "ACD-1.4 grants no trademark right (§11.1) but imposes no such restriction; a false statement of endorsement is outside its reach (§11.3).",
+  "after": "The trial grants no trade mark rights. It leaves truthful identification of the source unrestricted (§6.2). Retaining the supplied notice alone is no false representation (§6.3), while a false sponsorship claim falls within the exceptions in §§5.4(b) and 6.3. A request for credit creates no duty (§4.4).",
+  "reason": "比較欄の「商標権を与えない」だけでは、企業名を真実に即して紹介する場合にも事前承認が必要と読まれます。虚偽の後援表示と同じ扱いにはできません。",
+  "control": "原作者を事実通りに紹介する説明と、改変版を作者公認と偽る説明を対照し、原表示の保持だけで虚偽になるという推論を退けること。",
+  "clauses": {
+    "6.2": "82413b2a78160a7022ffaff3f8d6f7f72bec4a7ac9e899e6fed0973f5a9b9cce",
+    "6.3": "4a06576870ed93fd8a938ebf163d71549e5fe7288af3646e8f28b9dc0a3bdfdb",
+    "5.4": "90d8ff2bb23be52d2c41676ac0fd59949cb0e479237de2eebae0701eb1924c0d",
+    "4.4": "49bf500746eb2d551b96fb701b3e0c773c5c8e8d29a4cc32c41eebd630c1b515"
+  }
+}
