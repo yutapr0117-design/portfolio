@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-10",
+  "topic": "OSD 4・原作者のソース保全",
+  "question": "改変ソース一式と再ビルドした実行形式の頒布根拠を揃える",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    95,
+    99
+  ],
+  "predecessor_index": 1181,
+  "predecessor_sha256": "e729a9a57b24ef4e29b3265a9b6f9ccace5e382f759b7d7c3c59ba0393d37043",
+  "context_sha256": "2133b774a9a35d2158101fd1d8fce46b1fa49c076801030b525d65a1a4a23c60",
+  "before": "- **OSD 4 (Integrity of the author's source code).** <a id=\"acd-osd-4-rationale\"></a>[Reviewer objection](#acd-osd-4-objection). A fork may ship a complete modified source tree under §4.2. ACD requires neither a separate patch file nor a change notice (§10.2). Section\n  16.4 concerns the text of the licence *as a document*, not the licensed work; Sections\n  10.5 and 16.6 state this expressly. *(Corrected 2026-11-01: this said \"10.5 and 16.5\"; in\n  ACD-1.0 §16.5 is the translation rule and §16.6 is the clause that says §16.4 and §16.5 are not\n  terms of the Work. In 1.1 and later the same clause is §16.6 as well.)*",
+  "after": "- **OSD 4 (Integrity of the author's source code).** <a id=\"acd-osd-4-rationale\"></a>[Reviewer objection](#acd-osd-4-objection). Section 2.2 covers distribution of the complete modified source tree and binaries built from it. No patch-only channel or statement of changes is required (§4.2). Sections 10.5 and 10.7 govern the licence document. They supply no rule requiring a new program name or version for that build.",
+  "reason": "改変ソースの頒布だけでは、そこから作ったバイナリを頒布できる根拠が抜け落ちます。条文自体の改名規則との混同も起きます。",
+  "control": "差分ファイルだけを要求せず、改変したツリー全体とビルド結果を扱い、文書の名称制限をプログラム名に移さないこと。",
+  "clauses": {
+    "2.2": "155812ae202bfc1f1cbad340e1551a5d37c9839d98c3d714f59784590bd5f4d0",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "10.5": "927898494d6593185285a771fe906b7a100b18c3dab4a6ae39fef1add5f9616f",
+    "10.7": "9d5fe47afaec8f573f0d5888ef05cf15caff255c5ccb5fae013bed895360ab77"
+  }
+}
