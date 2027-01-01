@@ -29,6 +29,8 @@ Check 463 の読み口。提出の材料（`ACD-1.0.submission.md` の §B.0）�
 
 ## Change impact
 
+上の一般的な空欄検査に加え、§B.0 の添付欄では版も確かめる。§A の Canonical text と同じく、回答の最初のコード片を `LICENSES/<SUBMISSION-TARGET の値>.txt` と照合する。後ろの公開 URL が正しくても、手元で切り出すファイルの版が違えば止める。実際の添付内容は別途確認する。
+
 要求項目を足すか減らすときは `REQUIREMENTS_463` を直す。散文の項目数は Check 460 (s) が照らす。
 
 ## Audience-specific notes
