@@ -154,7 +154,7 @@ Two objections raised there do not reach ACD-1.4: neither its name nor its terms
 
 | Question | What ACD-1.4 says |
 |---|---|
-| Does the Dedicator reserve anything when applying the text? | No. The Dedicator *"makes no Reservation in respect of the Work and expressly declines to make one"* (§6.2) |
+| Does the Dedicator make a text-mining or model-development Reservation under [§1.10](ACD-1.4.txt#L130-L136) when applying the text? | No. The Dedicator *"makes no Reservation in respect of the Work and expressly declines to make one"* (§6.2) |
 | What of a signal around the Work, such as a robots directive or a header a host adds? | So far as the Dedicator's own rights are concerned it is not *"to be read as a Reservation, whatever its form and whoever placed it there"* (§6.2) |
 | What if a Reservation was made earlier, or is made later? | The Dedicator *"withdraws it and disclaims reliance on it, to the fullest extent the Dedicator is able"*, *"whether before or after this Dedication was applied"* (§6.3) |
 | Does the Dedicator **promise** not to make one later? | **No.** Declining is not a covenant, and Section 14.2, which keeps breaches of the covenants outside the limit of liability, does not name Section 6 (errata [E113](ACD-1.0.errata-2.md)). An opt-out imposed as a contractual term is different: Section 5.2(b) is a covenant not to impose, by contract, terms of service or any other collateral means, an obligation in respect of the Work. ACD-1.6, which is not submitted, adds the promise in its Section 3.1 |
