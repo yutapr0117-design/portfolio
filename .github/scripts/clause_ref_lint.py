@@ -37,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[2]
 VER = re.compile(r"(?<![\w.§-])(?:(?:ACD-|version\s+)\d+\.\d+|1\.\d+)(?![\dA-Za-z]|\.\d)", re.I)
 NUMBER = r"\d+\.\d+(?:\([a-z]\))?(?![\dA-Za-z]|\.\d)"
 REFERENCES = re.compile(rf"(?:§{{1,2}}|\bSections?)\s*{NUMBER}"
-                        rf"(?:\s*(?:[,、/・&–—~〜-]\s*(?:(?:and|or)\s+)?|\b(?:and|or|to)\b)\s*(?:§{{1,2}}\s*)?"
+                        rf"(?:\s*(?:[,、/・&–—~〜-]\s*(?:(?:and|or)\s+)?|\b(?:and|or|to|through)\b)\s*(?:§{{1,2}}\s*)?"
                         rf"{NUMBER}(?!\s*(?:草案|draft\b)))*", re.I)
 
 
@@ -128,6 +128,10 @@ def foreign_reference(text: str, position: int) -> bool:
 def declares_version(text: str) -> bool:
     """条番号を版名と取り違えない。番号の列・範囲はまとめて照合から外す。
 
+    >>> declares_version('Sections 1.2 through 1.6')
+    False
+    >>> declares_version('Sections 1.2 through 1.6 of ACD-1.4')
+    True
     >>> declares_version('See §1.3 and §15.3.')
     False
     >>> declares_version('Sections 2.5(d), 1.2, and 1.3')
