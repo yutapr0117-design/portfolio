@@ -24,6 +24,7 @@
 | [`RECHECK-CHANGE-LISTS.md`](RECHECK-CHANGE-LISTS.md) | 1.7 の変更の一覧 2 冊の全項を 1.8 の字に当て、誤りか不足になる項と直し・新しい項の英文の下書きを並べた作業の表（Claude Duet）。一覧そのものではない |
 | [`COMBINED-OPEN-CANDIDATES.md`](COMBINED-OPEN-CANDIDATES.md) | 判断待ちの候補 8 つを一緒に当てた時の、ぶつかる所・決めた字・語数・反例 3 回（票の材料・[Claude Duet]） |
 | [`CANDIDATE-6.4-PERFORMANCE.md`](CANDIDATE-6.4-PERFORMANCE.md) | 6.4 で、献呈者が持つ実演の権利まで渡せないと読める句を 3 語短くして閉じる候補と反例 2 回（票の材料・[Claude Duet]） |
+| [`CANDIDATE-2.4-CORPORATE-START.md`](CANDIDATE-2.4-CORPORATE-START.md) | §2.4 で、適用後に設立された法人のライセンス開始時点を、設立前行為の帰属と分けて示す候補（OpenAI Codex・AI-generated）。採った字ではない |
 
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
 
