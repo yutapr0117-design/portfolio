@@ -1,0 +1,56 @@
+ACD 1.8 working text | ACD-REASON18-09 | Section 1.6
+未登録の外観保護と登録意匠の二つの許諾経路を分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L57-L65
+新規基準 3・8 | https://opensource.org/licenses/review-process
+
+Problem
+同じソフトウェアの画面に独立した未登録の外観保護があり、後から登録意匠も成立したと仮定する。§1.12が登録意匠を特許に入れる一方で、先の権利についてはどの条項が働くか判別しにくい。
+
+Reading for review
+Treat an independent unregistered design right as a possible subject of
+surrender. Route the registered design through the patent provisions.
+Registration does not itself move a separate subsisting right into the narrower
+patent test.
+
+Cost and counterexample
+A designer may lose an argument against surrender. An unregistered claim that is
+actually a trademark right cannot enter by relabelling it. No assumption is made
+that both rights exist or coexist in any particular jurisdiction.
+
+採否の判断
+同一画面について独立した権利を二本立てで読む。単に登録申請中の権利を、別個の未登録意匠権が発生したものとみなさない。
+
+Trial word count  5249 -> 5243 (-6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/09-edition-rights.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -56,11 +56,11 @@
+
+-  1.6  "Covered Rights" means every right in the Work the Dedicator holds or may
+-       later hold anywhere, whether or not presently known or subsisting. These
+-       include copyright, rights in performances, recordings and broadcasts, sui
+-       generis database rights, rights against unfair extraction, and any
+-       similar right. Covered Rights exclude patent rights, Moral Rights, rights
+-       in trademarks and names, and data protection, privacy, publicity and
+-       personality rights. A right that is a Covered Right when the Dedicator
+-       applies this Dedication or at any later time remains one after the
+-       Dedicator ceases to hold it.
++  1.6  "Covered Rights" means all rights in the Work the Dedicator holds or
++       later holds anywhere, whether or not presently known or subsisting. They
++       include copyright, rights in performances, recordings and broadcasts, sui
++       generis database rights, rights against unfair extraction, unregistered
++       design rights and similar rights. They exclude patent rights (including
++       those in Section 1.12), Moral Rights, rights in trademarks and names, and
++       data protection, privacy, publicity and personality rights. A right
++       included at application or later remains included after the Dedicator
++       ceases to hold it.
+
