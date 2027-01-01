@@ -83,7 +83,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 > **English:** Yes. Because the licence imposes no condition, the Work and any adaptation or
 > collection containing it may be distributed under any terms, including a copyleft licence
-> (§4.5); nothing flows back from this instrument to constrain the combined work (a Dedicator may not use §4.5 to impose what Section 5 forbids on its own dedicated material — §4.5's last sentence). Recipients
+> (§4.5). Check who is distributing it. An independent distributor can choose the terms of its own grant. If the distributor dedicated part of the combined work, the last sentence of §4.5 preserves §5’s limits on the terms it may impose on that part. Recipients
 > keep the Dedicator's grant (§4.6), and the licence on third-party code still governs that
 > code (§2.7). For example, GPLv3 §5 lets independent programs share a distribution medium
 > in an aggregate. If instead you convey a modified GPLv3-covered program incorporating ACD
