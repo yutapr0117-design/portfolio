@@ -130,6 +130,9 @@ def _inserted(text: str, key: str, row: str, date_re: str) -> tuple[str, int]:
         #   初版は「その日付の最初の行」の直後へ差し込み、同じ日付の行が足した順の逆に並び、次の日付の行がその日付の途中に入った
         at = max(before, key=lambda r: (r.group(1), r.start())).end()
     elif found:
+        if found[0].start() == 0:
+            # 見出しを切り出した在庫の最初の行には、直前の改行がない。
+            return row + "\n" + text, 0
         at = found[0].start() - 1
     else:
         at = text.index(HEADER) + len(HEADER) - 1
