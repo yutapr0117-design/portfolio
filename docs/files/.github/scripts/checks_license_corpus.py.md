@@ -1,7 +1,7 @@
 ---
 file: .github/scripts/checks_license_corpus.py
 audience: ai, human (新卒), 監査人, 第三者全般
-last-updated: 2026-12-01
+last-updated: 2027-01-02
 canonical-ref: .github/scripts/check_repository_consistency.py (monolith / CHECK_SOURCE_FILES) / LICENSES/ACD-1.0.gap-census.md (数の権威) / docs/architecture/check-repository-consistency-map.md (476)
 ---
 
@@ -27,6 +27,9 @@ Check 476 は第三者の斜体引用を段落内の折り返しも含めて除�
 P0〜P3 の各分類を一度ずつ読む。同じ分類の行を辞書で上書きせず、未知の分類、欠損列、
 読めない本数を照合失敗にする。別の節やコードフェンス内の例で、立証表の欠落や誤った数を埋めない。
 26 の合成対照を既存の Check 476b 内で毎回実行する。
+
+476c は全数表の「表から数えたもの」にある許諾別件数、特許に言及する本数とその内訳、S1〜S3 の件数を 476f の行から再計算する。
+明示系の合計には不行使を含め、許諾別には分ける。合計を保った振り替えや集計行の重複も止める。個々の法的分類の妥当性は読み手が判断する。
 
 Check 476f は生成器の「全数表」だけを読み、見出し・連続した11列・一意な識別子・12桁のdigest・非負整数の語数・許諾分類と範囲を検証する。失敗した表は部分的にも集計せず、476b/c/e は同じ検証済み行を共有する。見出しの前からコードフェンスを追い、コード例や別節の表を母集団へ混ぜない。35個の合成対照を毎回実行し、重複・欠損・不正値と、異なる識別子が同じdigestを持つ正常な形を区別する。
 
