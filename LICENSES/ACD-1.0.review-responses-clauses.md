@@ -822,7 +822,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > intermediary distributes under its own terms; it does not prove that any
 > separate sublicense or transfer was authorised.
 >
-> What a recipient does have to show, if challenged, is a fact: that the
+> Section 8.1 of ACD-1.4 does not allocate a procedural burden of proof. The factual question for the scope of that grant is whether the
 > infringement alleged is "caused by subject matter contained in the Work as
 > made available by the Dedicator". That is a provenance question, and I accept
 > that Section 10.2 makes it harder to answer from the copy in hand, because
