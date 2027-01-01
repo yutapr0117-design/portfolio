@@ -1,0 +1,31 @@
+ACD-REVISION18-02   §1.3   代理公開を行う個人の保有特許まで本人の許諾に算入しない
+OpenAI Codex (ChatGPT) · AI-generated · 未採決の条文候補
+
+対象   https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L41-L46
+基準   新規基準 1・2   https://opensource.org/licenses/review-process
+語数   +3（空白区切り）
+理由   企業のために公開ボタンを押す技術者を personally の一語で共同の献呈者とすると、個人名義の特許にも影響する。
+反例   会社の権限だけで出す場合と、技術者が自著のモジュールを自ら適用して併載する場合を比べる。後者の自分の行為は残す。
+不利益・留保   受領者は代理行為だけを根拠に技術者本人の権利を主張できない。誰の名で出したかは事実認定を要する。
+
+本文役の比較用。上の版の作業用コピーで git apply --check を行う。
+本案のみで採用・法的効果・OSI 適合を確定しない。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -40,8 +40,8 @@
+ 
+-  1.3  "Dedicator" means each person who applies this Dedication, personally or
+-       through another with that person's authority. For each Dedicator the Work
+-       is the material to which that person has applied it. This Dedication
+-       operates severally. Failure of one Dedicator's act does not affect
+-       another's. Neither succession to a Dedicator nor inclusion in Section 7.2
+-       makes a person a Dedicator.
++  1.3  "Dedicator" means each person who applies this Dedication, on that
++       person's own behalf, directly or through an authorised representative.
++       For each Dedicator the Work is the material to which that person has
++       applied it. This Dedication operates severally. Failure of one
++       Dedicator's act does not affect another's. Neither succession to a
++       Dedicator nor inclusion in Section 7.2 makes a person a Dedicator.
+ 
