@@ -138,7 +138,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > weight, embedding, output or other data resulting from Computational Use of the Work, and that
 > You owe nothing under this Dedication in respect of any of them. Section 8.4 grants the
 > corresponding patent licence, reaching a claim only where the infringing feature results, in whole
-> or in part, from the content of the Work.
+> or in part, from the content of the Work. Suppose the model results from that processing but already had a particular feature before fine-tuning. Check what the Work teaches or embodies. Section 8.4 treats such a feature as resulting from its content even without a measured change. Section 8.5 still limits whose claims are covered.
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.modelAndOutputUnencumbered.value` を読むとき、true は、計算利用から生じた出力などについて §6.4 が定める範囲（適用者の Covered Rights について、法が許す限り）を要約する。個別の出力がパブリックドメインに属するという判定にも、第三者の素材を含まないという保証にも使えない。
 
