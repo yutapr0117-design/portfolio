@@ -100,7 +100,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > would infringe, where the infringement is caused by subject matter contained in the Work as
 > you made it available. Section 8.4 grants a licence for Computational Use and for models and
 > outputs, reaching a claim only where the infringing feature results, in whole or in part, from
-> the content of the Work. Section 8.3 says that, as to those acts, nothing in this Dedication reserves a claim those Sections reach. If you
+> the content of the Work. If you use a model to add a feature **to the Work**, §8.4 expressly routes that feature to §8.1 alone, however it was added. Analyse the model itself separately. Section 8.3 says that, as to those acts, nothing in this Dedication reserves a claim those Sections reach. If you
 > are not willing to do that, this is the wrong instrument.
 
 [ACD-1.4 の機械可読記述子](ACD-1.4.machine.json)の `permissions.patentUseForTraining.value` を読むとき、true は §8.4 の許諾が存在することを示す。ある学習システムについては、適用者が所有・支配する請求項か（§8.5）、侵害を生じる特徴が全部または一部でも作品の内容に由来するか（§8.4）を個別に照合する。
