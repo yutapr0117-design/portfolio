@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-22",
+  "topic": "新規基準4・許諾と前提",
+  "question": "生成を許す明文から許諾が常に必要との推論を取り除く",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    236,
+    236
+  ],
+  "predecessor_index": 1640,
+  "predecessor_sha256": "a283e6d8be24e62680bbc943a3040f949fe7894380ea915c2f2c328324f19e2b",
+  "context_sha256": "1ba466f0d10d88572759550bd2abe33f6abbd0a83b59f006a44c6a7bdc70a6b0",
+  "before": "ACD-1.4 expressly permits making and using output within the limits of §6.1 (§1.7). For each act, §8.4 covers only claims the Dedicator owns or controls (§8.5) where the infringing feature derives at least partly from the Work's content. Under §6.5, silence *\"leaves it to be inferred whether this is permitted\"*. §6.4 leaves open whether rights subsist in the output.",
+  "after": "Sections 1.9 and 2.2 include making and using a Result within the Covered Rights licence. Naming an act does not establish that it requires permission. Section 6.1 preserves statutory exceptions, and §3.2 makes no permission depend on identifying machine-generated parts of the Work.",
+  "reason": "比較対象についての発言と現行資料が更新され、旧表の原文が消えました。生成の許可を述べることから生成行為には常に許諾が必要と推論する危険を扱います。",
+  "control": "発言の帰属と評価を残し、機械生成された入力の権利が不明でも法定例外を排除しないことを示すこと。",
+  "clauses": {
+    "1.9": "9c481aa613b438fcdb8099e9280032ba32aad39aabf1f60ee02b89620df199bb",
+    "2.2": "155812ae202bfc1f1cbad340e1551a5d37c9839d98c3d714f59784590bd5f4d0",
+    "3.2": "7da1b52e5984c976b3728cfd3f029ab5d6a1c9a513241ebd1c3fee8eb42a9815",
+    "6.1": "9034915b265a503d1c5f01c0b57516f14263f166795f9b1b01ca70b7f1f1ab59"
+  }
+}
