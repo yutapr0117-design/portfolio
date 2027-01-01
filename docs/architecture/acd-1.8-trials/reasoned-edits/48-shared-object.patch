@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-48 | Section 10.2
+一つの内容を二つのファイル名で配る場合に格納方式だけで範囲を変えない
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L539-L544
+OSD 7・10 | https://opensource.org/osd
+
+Problem
+二つのファイルを別々に保存した版と、同一データを共有して二つの名前を付けた版を作る。片方を指す通知が共有後に別の編集履歴や付属資料まで及ぶのか。
+
+Reading for review
+Hold visible paths and contents constant while toggling deduplication. A licence
+already given for the identified expression is not confined to a particular disk
+location. Sharing a storage object does not add a separate revision history.
+
+Cost and counterexample
+A recipient may need evidence of what the visible notice identified. Do not give
+a second path the power to revoke permissions already attached to identical
+covered material. Keep the rule for narrower notices intact.
+
+採否の判断
+重複排除の有無だけで範囲が変わらないこと。同じ内容そのものに与えた許しは残し、もう一方の履歴や追加物を自動で取り込まない。
+
+Trial word count  5249 -> 5268 (+19)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/48-shared-object.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -538,8 +538,10 @@
+        material, even when adding material of one's own beside it, is not by
+-       itself making anything available with such a notice. At the time Section
+-       10.2 states, a notice that a Dedicator places applies this Dedication to
+-       the material it identifies, whether by its words, by its place in a
+-       comment within a file, by a filename referring to other material, or by
+-       markers delimiting part of a file, and, if it identifies none, to the
+-       material it accompanies. Neither it nor Section 10.4 applies this
++       itself making anything available with such a notice. At the time Section
++       10.2 states, a notice that a Dedicator places applies this Dedication to
++       the material it identifies, whether by its words, by its place in a
++       comment within a file, by a filename referring to other material, or by
++       markers delimiting part of a file, and, if it identifies none, to the
++       material it accompanies. Shared physical storage alone does not expand
++       what a notice identifies or limit permissions in the identified material.
++       Neither that notice nor Section 10.4 applies this
+        Dedication to material a narrower notice puts wholly under other terms
