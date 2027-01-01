@@ -112,7 +112,7 @@ Piana was not writing about ACD. Put to ACD-1.4, **the remark lands on two of th
 | *You* (§1.6) | Beyond the everyday word: it includes an automated system | It helps the person behind the system, who gets the same permission |
 | *Computational Use* (§1.7) | **Beyond.** It includes making, distributing and using the resulting model or output; distributing is not computing | It helps You in §§6.1, 6.4 and 8.4. It needed one exception: the last paragraph of §5.2 keeps the Dedicator's own other material outside the promises *"even where using that material is a Computational Use of the Work"* |
 | *Machine-Generated Material* (§1.8) | **Beyond in part.** It includes material made *"in substantial part"* by a system and then edited by a person | It helps You: the Dedicator *"asserts no right in Machine-Generated Material"* (§9.2), and You need not work out which parts those are (§9.3) |
-| *Contribution* (§1.9) | Short of the everyday word: discussion, and anything marked as not a Contribution, is out | It protects the person who sends it |
+| *Contribution* (§1.9) | A proposal sent solely for discussion is out. A request to include a patch and discuss its design may still qualify. An express non-Contribution marking excludes the patch | It protects the person who sends it |
 | *Reservation* (§1.10) | A little beyond: any signal by which a rightsholder *"purports to"* opt out, whether or not it works in law | It helps You: the Dedicator makes none (§6.2) |
 
 **Why the wide names do less harm here than in a licence with conditions.** Where a licence sets conditions, a
