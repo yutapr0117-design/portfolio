@@ -214,6 +214,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 >
 > **Read as "a licence for autonomous systems".** It is not one. In ACD-1.4 the word appears only in the name. An automated system and the person it acts for receive the same permission as anyone else (Section 1.6), and Section 16.3 says that the text "is not specific to any project, person, organisation, jurisdiction, or field of endeavour". Someone who has seen only the name has not seen that.
 >
+> A maintainer publishing an offline command-line utility could introduce the name
+> with a plain description such as “Software permissions for people and organisations,
+> including ordinary manual use”. A user who edits it by hand and distributes a
+> printed listing relies on §§4.1–4.3 without first satisfying the definition of
+> Computational Use. The description would be optional explanatory copy outside
+> the licence. It would neither rename the text nor require anyone to repeat it.
+>
 > **Read as one project's name.** On `license-review` in December 2026 Pamela Chestek wrote [*"I believe also that the OSI no longer approves licenses that are named for an entity."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-observed.txt#L179-L180) McCoy Smith, the committee's chair, wrote that [*"it is better for the title of the license to not use the brand of a particular steward, but I think it's more problematic when the text of the license is tied to the particular project, thus making it non-reuseable."*](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L290-L293) Both were writing about another submission. ACD's name contains no person, organisation, product or brand, and neither do its terms. What is true, and does not show in the name, is that its first word was chosen for how one project works, and that everyone who applies the text carries that word.
 >
 > **Read as a Creative Commons document.** It is not one, and neither Creative Commons nor Open Data Commons had
