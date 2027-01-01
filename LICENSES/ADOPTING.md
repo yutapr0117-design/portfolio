@@ -158,7 +158,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
   UPL-1.0 or BSD-2-Clause-Patent. BlueOak-1.0.0 also makes agreeing to its rules a term of receiving
   the licence. Its patent grant has no causal limit, so for training on your work it can reach
   claims of yours that ACD-1.4 §8.4 does not.
-- **You want changes to stay open**: a copyleft licence.
+- **You want changes to stay open**: first say which event matters to you. Must a private modification be disclosed, must a recipient of a distributed build get source, or should remote users get it? Check the trigger and beneficiaries in any copyleft alternative. ACD-1.4 §10.2 supplies no such source obligation.
 
 [`ACD-1.0.comparison.md`](ACD-1.0.comparison.md) gives the reasons. ACD earns its place only in the
 narrow band where those assumptions fail together.
