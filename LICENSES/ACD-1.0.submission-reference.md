@@ -357,6 +357,14 @@ Contribution; it does not terminate them for every unrelated patent suit. Sectio
 sets redistribution requirements, including a licence copy, change notices, retained notices
 and, where applicable, NOTICE attribution.
 
+**The defendant’s case.** Being sued does not itself trigger
+[Apache §3](https://opensource.org/license/apache-2-0). A defendant who files a
+counterclaim alleging that the Work directly infringes its patent can trigger §3 on
+filing even though it did not start the original action. That clause ends patent
+permissions for that Work, without itself ending the §2 copyright grant. ACD-1.4
+§8.2 preserves the patent permission in this defensive posture too. The corresponding
+cost is that a project cannot rely on that trigger to discourage a counterclaim.
+
 ACD-1.4 §§8.1 and 8.4 state their own claim and causal limits, §8.2 has no patent
 retaliation trigger, and §10.2 requires no notice retention. Whether a particular trained model
 is covered by Apache’s terms requires applying its definitions and §3 to that model and claim.
