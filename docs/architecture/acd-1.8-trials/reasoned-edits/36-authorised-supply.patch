@@ -1,0 +1,48 @@
+ACD 1.8 working text | ACD-REASON18-36 | Section 6.1
+本人の代理で行う引渡しにも黙示許諾を留保する文言を及ぼす
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L374-L378
+新規基準 1・3 | https://opensource.org/licenses/review-process
+
+Problem
+権利者が自ら販売した場合と、受注と配送を代理店に委ねた場合で own supply が反対に読める。販売形態だけで、法が認め得る別の根拠を先に切り捨てたくない。
+
+Reading for review
+Leave the inference to applicable law in both supply arrangements. Agency for
+delivery does not make the carrier a new Dedicator. An independent reseller
+buying for its own account is a separate case.
+
+Cost and counterexample
+The distinction between agency and independent distribution may itself be
+disputed. A recipient still has to establish any implication under applicable
+law. No additional express patent claim is licensed.
+
+採否の判断
+商品を持ち込むだけの運送人の特許に拡張しない。代理の有無にかかわらず、本文の明示許諾と消尽の扱いを保つ。
+
+Trial word count  5249 -> 5256 (+7)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/36-authorised-supply.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -373,7 +373,8 @@
+
+-  6.1  This Dedication gives no patent licence by implication beyond what its
+-       words give, and leaves exhaustion, statutory exceptions and statutory
+-       limitations on rights intact. It nevertheless excludes no licence that
+-       the law implies from the Dedicator's own supply of the Work or of
+-       anything else. Except as Sections 2.3, 2.5(d), and 7.2 state, this
++  6.1  This Dedication gives no patent licence by implication beyond what its
++       words give, and leaves exhaustion, statutory exceptions and statutory
++       limitations on rights intact. It nevertheless excludes no licence that
++       the law implies from supply of the Work or anything else by the Dedicator
++       or by someone acting on the Dedicator's behalf. Except as Sections 2.3,
++       2.5(d), and 7.2 state, this
+        Dedication affects no right held by anyone other than the Dedicator. It
