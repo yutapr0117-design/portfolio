@@ -1,0 +1,71 @@
+{
+  "id": "05",
+  "topic": "Rebuilt binaries under the original program name",
+  "criterion": "OSD 4 · modified builds",
+  "change": "Use §§2.2 and 4.2 for distributing a binary built from edited source without a separate patch or change log. Sections 1.2 and 10.7 separate the licence document from the Work. The reserved names in §10.5 concern a modified licence text.",
+  "limit": "Absence of a program-renaming condition supplies no rights in a brand under §6.2.",
+  "test": "Build an edited executable with an unchanged licence file. Then change only the licence wording while retaining its protected identifier. Flag the document issue only in the second build.",
+  "evidence": [
+    {
+      "file": "osd",
+      "from": 95,
+      "to": 99,
+      "sha256": "2133b774a9a35d2158101fd1d8fce46b1fa49c076801030b525d65a1a4a23c60"
+    },
+    {
+      "file": "1.4",
+      "from": 226,
+      "to": 232,
+      "sha256": "62f041568f00e66b9416b9aec4f1c202b0ef91950e6a9937fd03ce92cd48e4af"
+    },
+    {
+      "file": "1.4",
+      "from": 475,
+      "to": 479,
+      "sha256": "6c8c89d7932032509347643103e33112d4ea295e76aadd0388f2139a82824aa7"
+    },
+    {
+      "file": "1.4",
+      "from": 669,
+      "to": 680,
+      "sha256": "46df047431c59ec0ef386c2e3f9499bdea93b2ce3c554936aee7aa4ef18a4b03"
+    },
+    {
+      "file": "trial",
+      "from": 36,
+      "to": 38,
+      "sha256": "92c9992dec7656e9ec6093cbc0952e1426021febe3eab51bbed8c19f5468eed2"
+    },
+    {
+      "file": "trial",
+      "from": 142,
+      "to": 149,
+      "sha256": "4ad0afe16eb9b7aac49b06d71d9920f3349ce85a3cf186a5e8c5a8621b2e11b9"
+    },
+    {
+      "file": "trial",
+      "from": 277,
+      "to": 280,
+      "sha256": "2043fd4db360c54371fc9ff71302d349703399d9d426b1963fa9ea2069ddf32e"
+    },
+    {
+      "file": "trial",
+      "from": 382,
+      "to": 385,
+      "sha256": "c95fceda5ad66b2f888ab34cd10ff460ba66cd0078984ec0170bfa92a3a2b4ea"
+    },
+    {
+      "file": "trial",
+      "from": 594,
+      "to": 600,
+      "sha256": "0712050dba08d61795f05a279e3a99a593ac28e6282e07227bce009f0defb96e"
+    },
+    {
+      "file": "trial",
+      "from": 616,
+      "to": 619,
+      "sha256": "85c5f113f1688375d897a25789b18c9b814b9310e7348dfeb1e096505ed34943"
+    }
+  ],
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
