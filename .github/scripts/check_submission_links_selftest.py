@@ -69,7 +69,11 @@ def main() -> int:
              A + '/blob/main/LICENSES/%E6%97%A5%E6%9C%AC%E8%AA%9E.md']
     for value in valid:
         check('public scope ' + value[:40], c.allowed_url(value)[1] is None)
-    invalid = ['https://localhost/portfolio/', 'https://127.0.0.1/portfolio/',
+    review = 'https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org'
+    motion = 'https://opensource.org/meeting-minutes/2026-05-22'
+    invalid = [review.replace('license-review', 'license-discuss'), review + '/private',
+               motion.replace('05-22', '05-23'), motion + '/child', review + '?token=' + SECRET,
+               'https://localhost/portfolio/', 'https://127.0.0.1/portfolio/',
                'https://[::1]/portfolio/', 'https://github.com.evil.invalid/yutapr0117-design/portfolio',
                'https://github.com/yutapr0117-design/portfolio-other',
                'https://github.com/login', A + '/../../login', A + '/%2e%2e/login',
@@ -97,6 +101,10 @@ def main() -> int:
               and data['mode'] == 'inventory' and not stderr)
         rc, data, calls, _ = run(root, ['--check'])
         check('all literal URLs requested', rc == 0 and calls == [A, B] and data['all_urls_http_200'])
+        sources(f'[join]({review})\n{review}', f'[motion]({motion})')
+        rc, data, calls, _ = run(root, ['--check'])
+        check('OSI procedure pages checked once each', rc == 0 and calls == [review, motion]
+              and data['occurrences'] == 3 and data['all_urls_http_200'])
         sources(A + '\n' + A, A + '#one\n' + A + '#two')
         rc, data, calls, _ = run(root, ['--check'])
         check('dedup request preserves all occurrences', rc == 0 and calls == [A]
@@ -139,7 +147,8 @@ def main() -> int:
             return (status, [B], False) if url == A else (200, [], True)
         result = c.check_url(A, 5, redirect)
         check('follow allowed redirect ' + str(status), result['result'] == 'http-200' and calls == [A, B])
-    for location in ['http://localhost/private', 'https://127.0.0.1/private',
+    for location in [review + '/private', motion + '/child',
+                     'http://localhost/private', 'https://127.0.0.1/private',
                      'https://github.com/login', B + '?token=' + SECRET,
                      'https://user:' + SECRET + '@opensource.org/licenses/review-process']:
         calls = []

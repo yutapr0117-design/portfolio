@@ -28,6 +28,11 @@ SOURCES = ('LICENSES/ACD-1.0.submission.md', 'LICENSES/REVIEWERS.md')
 MAX_SOURCE = 2 * 1024 * 1024
 MAX_URLS = 100
 MAX_REDIRECTS = 5
+# 提出先の購読案内と応答義務の根拠。PUBLIC_PATHS に入れると子パスまで許可してしまう。
+EXACT_PUBLIC_URLS = {
+    'https://lists.opensource.org/mailman/listinfo/license-review_lists.opensource.org',
+    'https://opensource.org/meeting-minutes/2026-05-22',
+}
 # 任意の入力/host を fetch する道具ではない。URL を増やす際は公開の所在を確認して足す。
 PUBLIC_PATHS = {
     'yutapr0117-design.github.io': ('/portfolio/',),
@@ -115,10 +120,12 @@ def allowed_url(value: str) -> tuple[str | None, str | None]:
         return None, 'ambiguous-path'
     if any(p in ('.', '..') for p in decoded.split('/')) or '%' in decoded:
         return None, 'ambiguous-path'
-    if not any(decoded == prefix or decoded.startswith(prefix if prefix.endswith('/') else prefix + '/')
-               for prefix in PUBLIC_PATHS[part.hostname]):
+    target = urldefrag(value)[0]
+    if target not in EXACT_PUBLIC_URLS and not any(
+            decoded == prefix or decoded.startswith(prefix if prefix.endswith('/') else prefix + '/')
+            for prefix in PUBLIC_PATHS[part.hostname]):
         return None, 'path-not-in-public-scope'
-    return urldefrag(value)[0], None
+    return target, None
 
 
 class NoRedirect(HTTPRedirectHandler):
