@@ -1,0 +1,50 @@
+ACD 1.8 working text | ACD-REASON18-39 | Section 6.4
+別に取得した肖像利用の同意がACDの不主張と混同されるのを防ぐ
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L393-L398
+新規基準 3・8 | https://opensource.org/licenses/review-process
+
+Problem
+被写体本人が別の書面で特定媒体への掲載を許している。§6.4の否定文が、その書面まで無効にする読みと、同意の範囲を全ての用途に広げる読みを排除したい。
+
+Reading for review
+Read a separate permission on its own scope and duration. It may concern a
+particular use of an image. Neither the copyright licence nor the covenant
+supplies the missing data protection basis.
+
+Cost and counterexample
+The recipient cannot assume one document resolves every layer. A separate
+permission may be limited or withdrawn independently. Avoid presenting its
+continued validity as guaranteed.
+
+採否の判断
+本人が特定媒体だけに認めた利用を別媒体へ広げない。本人がその後に別同意を撤回できるかは、この条項で固定しない。
+
+Trial word count  5249 -> 5263 (+14)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/39-separate-consent.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -392,8 +392,9 @@
+
+-  6.4  This Dedication grants no permission under data protection law or under a
+-       right of privacy, publicity, or personality. For another person's
+-       personal data, likeness, voice, or performance in the Work, the Dedicator
+-       cannot grant any permission required by that law merely by being the
+-       Dedicator. Section 2.5(d) is a promise not to assert; it grants no such
+-       permission.
++  6.4  This Dedication grants no permission under data protection law or under
++       a right of privacy, publicity, or personality. For another person's
++       personal data, likeness, voice, or performance in the Work, the Dedicator
++       cannot grant any permission required by that law merely by being the
++       Dedicator. Section 2.5(d) is a promise not to assert; it grants no such
++       permission. This Section neither withdraws nor enlarges a separate
++       permission given by the person concerned.
+
