@@ -109,8 +109,10 @@ def row_problem(key: str, row: str) -> str | None:
     True
     >>> row_problem('2026-11', 'prefix | 2026-11 | archive | note | `source.txt` |') is not None
     True
+    >>> row_problem('2026-11', '| 2026-11 | source | a\u2028b | record |') is not None
+    True
     """
-    if "\n" in row or "\r" in row:
+    if row and row.splitlines() != [row]:
         return "在庫へ追加する文は1行に限る（改行を含めない）"
     # 偶数個の backslash は pipe を escape しない。文字列自体を書き換えず、列の境を数える時だけ畳む。
     cells = re.split(r"(?<!\\)\|", row.replace("\\\\", ""))
