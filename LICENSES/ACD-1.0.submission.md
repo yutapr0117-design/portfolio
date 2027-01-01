@@ -202,7 +202,7 @@ Also useful to state: the difference from the text posted to `license-discuss` �
 
 **3. Open Source Definition, the criteria most likely to be raised**
 
-- OSD 3: §4.2 grants adaptation, modification and derivative works expressly; §4.3 attaches no condition to them; §4.5 lets them be distributed *"under any terms You choose"*, except that a Dedicator may not impose on its own material what §5 forbids. Second limb (*"under the same terms as the license of the original software"*): §4.5 covers it, and §16.3 lets anyone apply this text to material in which they hold or may hold rights of their own, so a derived work may carry ACD-1.4 itself.
+- OSD 3: §4.2 grants adaptation, modification and derivative works expressly; §4.3 attaches no condition to them; §4.5 lets them be distributed *"under any terms You choose"*, except that a Dedicator may not impose on its own material what §5 forbids. Second limb (*"under the same terms as the license of the original software"*): §4.5 permits distribution of the combined work. The downstream modifier can apply ACD-1.4 to their own changes (§16.3), while recipients retain the original Dedicator’s grant over the upstream code under §4.6.
 - OSD 5 and 6: §4.3 says the licence is not conditioned on who the user is or on the purpose of use.
 - OSD 9: §10.1 imposes no condition upon You in respect of the Work (other than in Your capacity as a Dedicator), so nothing attaches to other software distributed with it, and §4.3 conditions the licence on nothing.
 - OSD 1: §4.1 grants a royalty-free licence; §4.2 includes distributing, selling and sublicensing; §4.3 attaches no condition.
