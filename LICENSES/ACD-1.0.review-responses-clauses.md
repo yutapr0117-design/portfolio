@@ -210,7 +210,7 @@ canonical-ref: LICENSES/ACD-1.0.review-responses.md (総論・索引) / LICENSES
 > - **Damages: no route in the text.** Section 2.6 makes the undertaking *"subject to Section 14"*. Section 14.1 excludes liability to the fullest extent the law permits, and the covenants that Section 14.2 takes out of that limit are those in Sections 2.5, 5, 8.6 and 12.2. Section 2.6 is not among them. What the law does not let anyone exclude, such as liability for wilful misconduct in some countries, remains.
 > - **Standing: not stated.** Section 5.3 lists the covenants a recipient may rely on as an intended beneficiary, and Section 2.6 is not on that list either.
 > - **An order to mark the material: not addressed.** Section 14.1 speaks of loss and damage. Whether a court would order the Dedicator to identify the material is left to the law that applies.
-> - **The other person's rights: unaffected.** If unmarked material belongs to someone who did not dedicate it, that person can still object to its use (Section 2.7), and Section 13.2 gives no warranty against that.
+> - **The other person's rights: unaffected.** If unmarked material belongs to someone who did not dedicate it, Section 2.7 leaves that person’s rights untouched. Ask whether the recipient already has permission for the same use from that person, for example under a separate licence for the identical file. A marking omission neither supplies nor cancels that permission. Section 13.2 gives no warranty of non-infringement.
 >
 > So the undertaking tells a careful maintainer what to do. It is not insurance for the recipient, and we do not offer it as a guarantee that everything unmarked is covered.
 >
