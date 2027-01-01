@@ -1,0 +1,24 @@
+{
+  "id": "ACD-PORT18-02",
+  "topic": "新規基準3・留保の撤回",
+  "question": "留保の撤回権限から代理人としてのみ持つ権限を除く",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.comparison.md",
+  "source_lines": [
+    65,
+    65
+  ],
+  "predecessor_index": 31,
+  "predecessor_sha256": "48cad5979c4624b22b2e960b485f237fef392a5c5d5699c29dc5f6181688cb51",
+  "context_sha256": "3da763c604896b0df5fb4cad9efae85f26f3360e4f8ef85d7f7df4b5f3114edb",
+  "before": "declines to make one (§6.2) and withdraws any it made (§6.3)",
+  "after": "makes no Reservation, promises no future one identifying the Work and disclaims reliance on all of them. Withdrawal reaches only those it can withdraw other than solely as someone else’s representative (§3.1)",
+  "reason": "比較表の旧移行案は、撤回権限さえあれば一律に撤回すると読めます。1.8で加わった solely の限定が抜けると、代理管理する別人の留保まで消したように見えます。",
+  "control": "同じ管理者が自分のためにも撤回できる場合と、本人の代理としてだけ撤回できる場合とで、撤回の説明が変わり、依拠しない旨は両方に残ること。",
+  "clauses": {
+    "3.1": "f4ad8b6fb8821a8189aca1cef020464e0c2e1c50e095bc2da56156dd896b8f79",
+    "1.10": "0dec116b864af48762edcc909f598a199ffad689132a0f5fdfa66bfced4f0d64"
+  }
+}
