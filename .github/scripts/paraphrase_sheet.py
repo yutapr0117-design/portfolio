@@ -91,6 +91,8 @@ def named_versions(s: str) -> set[str]:
 
     >>> sorted(named_versions("ACD-1.0 to ACD-1.3"))
     ['1.0', '1.1', '1.2', '1.3']
+    >>> sorted(named_versions("ACD-1.6 to ACD-1.4"))
+    ['1.4', '1.5', '1.6']
     >>> named_versions("§1.2 の見出し")
     set()
     """
@@ -98,7 +100,8 @@ def named_versions(s: str) -> set[str]:
     for m in VER.finditer(s):
         a = m["named"] or m["bare"]
         b = m["end"] or a
-        out |= {f"1.{k}" for k in range(int(a), int(b) + 1)}
+        lo, hi = sorted((int(a), int(b)))
+        out |= {f"1.{k}" for k in range(lo, hi + 1)}
     return out
 
 
