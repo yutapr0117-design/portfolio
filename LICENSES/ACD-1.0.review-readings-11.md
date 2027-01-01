@@ -1,7 +1,7 @@
 ---
 file: LICENSES/ACD-1.0.review-readings-11.md
 audience: OSI license-review / license-discuss participants, licence reviewers, 監査人
-last-updated: 2026-12-22
+last-updated: 2027-01-01
 reachable-via: ACD-1.0.review-readings.md
 canonical-ref: LICENSES/ACD-1.0.review-readings.md / LICENSES/ACD-1.0.review-readings-10.md / LICENSES/READ-THREADS.txt / LICENSES/AS-OF.md
 ---
@@ -119,6 +119,13 @@ against-2 #342 と objection-map O84 は、Chestek 氏 2026-06-21 の *"Is a non
 3. **RPL の審査で holder は問われたか** —— 件名に *RPL* か *Reciprocal Public* を持つ 2002〜2008 年の通 40 本（`~/osi-archive-cache`・引用の行を除いた本人の文）で、*holder* が出るのは 2 通だけだった。提出者 Randall Burns 氏が 2002-05-22 に本文を貼った通と、Walter van Holst 氏 2007-09-25 の EU の逆解析の文脈の通である。Licensor を *copyright holder* で名指す文は、2002-05-22 の 1.0 の提案（Burns 氏の通の、本文の前文）から在り、2002-11 の 1.1 では定義の 1.8 になった。これはアーカイブの写し（`license-discuss-2002-May.txt`・`license-discuss-2002-November.txt`）で確かめた。通は 1,094 行あり、1 file の上限（Check 365）を越えるので、rounds/ には置いていない。この 40 本の中で、それを問うた人はいない。
 
 **ACD に当たる所**: (a) §1.572 の逆側の「ACD の用法は重い」は、項 1 で和らぐ。GPL-3.0 と RPL-1.5 は、定めの無い holder で許諾する者そのものを決める。非独占の被許諾者は holder か、という Chestek 氏の問いは、この 2 本にも同じ形で立つ。(b) 2 つの語の並びについて、1.6 草案は §1.6 で著作権の側を *holds*（定めない）、§1.7 で特許の側を *owns, solely or jointly, or controls* と言い、*controls* を定める。これは項 2 の GPL-3.0 の型と同じである。〔2026-12-22 補い（採掘 94cc3c・本文の照らし）〕同じなのは、言い分けの向きだけである。違いが 2 つある。(1) GPL-3.0 は *control* を *includes* で開いた定めにしている。1.6 草案は *if, and only if* で閉じ、上流への違反も支払いも生じないことを条件にする。(2) 1.6 草案の *controls* は *"a claim or right"* について定められ、特許でないものは §2.5 の約束で測る。§2.5(d) は *"holds or controls"* に届く。だから「著作権 = holds / 特許 = owns or controls」の言い分けは許諾の側だけのもので、約束の側では特許でないものにも *controls* を使う。本文の判断では、これは (a) の「何が渡るか」の重さの材料で、#342 の不利に足すものではない。(c) **提出の対象の 1.4 には、不利な点がある**。1.4 §1.4 は Dedicator を [*"to the extent that person or entity holds or may hold Covered Rights, Moral Rights, or patent claims in it"*](ACD-1.4.txt#L84-L86) と定め、特許も *hold* で言う。一方 §8.5 は [*"they reach only patent claims the Dedicator owns or controls"*](ACD-1.4.txt#L427-L428) と言い、他人の特許を *"claim held by another person"* と書く。特許の側で 2 つの語が並ぶ。この文は 1.3 で E35 を直したときに入った（1.0〜1.2 の定めは *Covered Rights* だけ）。効果は §8.5 が決める（§1.4 は Dedicator である範囲を決めるだけで、§8.1〜§8.4 の届く請求項は §8.5 の *owns or controls* と *controlled* の定めで限られる）。1.5 と 1.6 草案は、Dedicator を適用で定め（1.6 草案 §1.3）、特許を §1.7 だけで言うので、この並びは無い。ドシエは、これを errata にも SELF-AUDIT にもせず、against-2 #342 の不利の側に置くと判断した。理由は 3 つある。これは効果の欠陥ではなく「違いの議論」である。1.7 で直すべき文が無い。#342 は既に 1.4 の *hold* を「開示しかできない」として持っている。
+
+**2027-01-01 補足（提出候補 ACD-1.4）**　上の (c) の「効果は §8.5 が決める」は、献呈者に当たることを前提にした請求項の範囲について読む。[§8.5](ACD-1.4.txt#L427-L433) は [§2.7](ACD-1.4.txt#L184-L188) に従うと明記し、支配の定義も、その人が既に Dedicator であることを前提にしている。[§1.3](ACD-1.4.txt#L79-L82) は Work を献呈者が本文を適用した素材として定めるので、素材を Work と呼ぶだけではこの前提を確かめられない。
+
+同じ人が同じ実装を自分の名で公開し、同じ適用通知を付けるとする。ACD-1.4 §2.6 の寄与には当たらず、本人には当該特許以外に実装についての権利がない。どちらの場合も、実装に含まれる構成のため、その使用が同じ請求項を侵害すると仮定する。本人は義務違反や他人への支払いなしに §8.1 と §8.4 の許諾を全範囲で出せる。違いはその根拠だけで、甲では本人が特許を単独所有し、乙では非独占の許諾を受けて再許諾できる。乙は所有者の代理ではない。
+
+- 乙の持つ再許諾権限を [§16.3](ACD-1.4.txt#L663-L667) の本人の権利とし、[§1.4](ACD-1.4.txt#L84-L89) の *"holds or may hold"* にも含めれば、乙もその権限内で [§8.1](ACD-1.4.txt#L388-L395) の許諾を出せる。§8.5 が所有と別に支配を挙げることと [§15.1](ACD-1.4.txt#L604-L607) がこの読みを支える。
+- 乙が持つのは再許諾権限だけで請求項を持つのは所有者と読むと、[§11.4](ACD-1.4.txt#L519-L525) が他人の持つ権利を除くため、甲と違って乙からは許諾が出ない余地がある。[§8.6](ACD-1.4.txt#L435-L443) の不行使の約束も献呈者がするので、その人が献呈者かという問いは残る。これは §1.572 の著作権についての問いを特許に当てた反例で、Chestek 氏が特許について述べた意見ではない。
 
 **逆側**: GPL-3.0 と RPL-1.5 の holder は誰が許諾するかを決め、ACD の *holds* は何が渡るかを決める。これは同じ重さではない。2 本の審査で holder が問われなかったことは、項 3 の 40 本の窓（RPL だけ・件名で選んだ）でしか確かめていない。GPL-3.0 は OSI の審査の外（FSF の公開の起草）で書かれたので、OSI のリストでの沈黙は材料にならない。承認済みの本文が同じ型を持つことは、ACD の型が審査で問われないことを意味しない。Chestek 氏は 2026 年に、別の提出の同じ語に問いを立てた。
 
