@@ -179,7 +179,7 @@ narrow band where those assumptions fail together.
 
    What follows from the choice:
    - ACD has no clause that moves your material to a later version; it stays under the version you name.
-   - To move it, apply the later version yourself.
+   - To extend coverage to a later version, identify the material you can dedicate and apply that version to it. A function omitted from the new release can still be used under the earlier dedication. Adding a version does not withdraw the old grant (§2.2 of ACD-1.4).
    - You may apply a later version in addition to an earlier one.
    - An approval, if one comes, names a version.
 
