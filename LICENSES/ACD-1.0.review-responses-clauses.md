@@ -543,7 +543,7 @@ output は、この Dedication によっても Dedicator のいかなる Covered
 > - **A model trained on the Work, then run for inference.** The listed acts include use of a
 >   model resulting from Computational Use. That answers whether inference is an excluded
 >   type of act; it does not license every claim that the model might infringe. Identify the
->   infringing feature and its connection to the content of the Work.
+>   infringing feature and its connection to the content of the Work. One inference might implicate a claim on a ranking rule taught by the Work and another on a chip’s memory layout. If the layout was independently fixed and neither taught nor embodied by the Work, running that model on the chip supplies no link for the second claim.
 > - **Operating a service rather than distributing anything.** Distribution is not required:
 >   operating the model can be a use. The same feature-and-content test still applies. A service
 >   operator's separate patent exposure is not covered merely because the service uses the Work.
