@@ -407,13 +407,13 @@ OSI のリストは法的な場だが、AI 学習に対する価値判断は 202
 
 > **English:**
 >
-> The main intended beneficiary is the recipient. Section 10.4 removes any
-> condition or termination mechanism triggered by the recipient's conduct;
-> Section 15.5 (Section 2.2 in ACD-1.4) stops non-enforcement from being read as
-> reserving rights, and Sections 2.8 and 12.4 address successors.
-> That is not a claim that I have no protection or that nothing is enforceable:
-> Sections 13 and 14 protect the Dedicator through disclaimers and limitations
-> to the extent law permits, while the promises I make can constrain me.
+> ACD-1.4 §10.4 contains no mechanism for terminating permissions under the text.
+> Section 2.2 addresses a different risk. If a Dedicator watches a distributor omit
+> credit for years, neither that silence nor a later change in enforcement policy
+> supplies a power under ACD to demand credit retrospectively. The permission already
+> lacked that condition (§4.3). Check a separate misrepresentation under §11.3
+> independently. Sections 13 and 14 can protect the Dedicator within their limits,
+> while §§2.8 and 12.4 address what may bind successors.
 >
 > The intended beneficiary is a downstream user — increasingly an automated one —
 > who needs to determine, without legal advice and without contacting me, whether
