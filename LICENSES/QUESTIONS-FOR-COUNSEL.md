@@ -313,7 +313,7 @@ have made, use, offer, sell, lend, lease, import, export, keep, possess, and oth
 the Work or anything derived from it"* in §8.1, and the same verbs with *"any model, parameter set, weight, embedding, output, or other data, in each case resulting from Computational Use of the Work"* as their object in §8.4, so the acts that Japanese, German and United
 Kingdom patent law name are in the words. *"offer"* replaces *"offer to sell"* because those laws also
 count an offer to use a patented method; it is wider than the *"offer to sell"* of 35 U.S.C. §271(a) and
-of Apache-2.0 §3. *"otherwise practise"* stays for any act a law names that the list still misses.
+of Apache-2.0 §3. *"otherwise practise"* stays for any act a law names that the list still misses. Assume a storage provider holds a device for its customer without running it. If possession alone would infringe a claim, does §8.1 reach the provider’s own act where the claim turns on software in the Work? Would the answer change if the only relevant feature belonged to the device casing? Identify the licensed object as well as the verb.
 For a process patent, TRIPS Article 28.1(b) extends the owner's right to *"the product obtained directly
 by that process"* (`rounds/2026-11-20-patent-usc-patg-berne-trips-snapshot.txt`); §8.4's list of acts reaches a model or output that
 results from Computational Use, so a model that is the direct product of a patented training method is
