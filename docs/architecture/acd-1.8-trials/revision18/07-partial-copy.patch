@@ -1,0 +1,21 @@
+ACD-REVISION18-07   §1.8   生成結果が引用一片を含むときコピー除外が残部へ広がるのを防ぐ
+OpenAI Codex (ChatGPT) · AI-generated · 未採決の条文候補
+
+対象   https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L78-L82
+基準   新規基準 3・7   https://opensource.org/licenses/review-process
+語数   +7（空白区切り）
+理由   Result に複製が入っているというだけで全出力を複製扱いすると、新規部分に §2.3(b) を検討する余地が消える。
+反例   生成した解説に元コードを一行引用する。その一行だけの再掲と、新しく生成された解説中の機能に別々の経路を当てる。
+不利益・留保   混在物を一単位で処理できなくなる。翻案と複製の区別や特許要件は別に残る。
+
+本文役の比較用。上の版の作業用コピーで git apply --check を行う。
+本案のみで採用・法的効果・OSI 適合を確定しない。
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -81,3 +81,3 @@
+        including object code compiled from it and a copy contained in a Result,
+-       is not itself a Result.
++       is not itself a Result. This exclusion extends only to the copy.
+ 
