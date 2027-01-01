@@ -183,7 +183,7 @@ clauses behind it, criterion by criterion, are in §B.0 section 3, and
 
 | OSI asks for | Fact for ACD-1.4 |
 | :-- | :-- |
-| Subject line | The list uses the form For Approval: followed by the licence name and version; here, Autonomous Commons Dedication 1.4 (ACD-1.4) |
+| Subject line | The subject follows a mailing list convention. An example for this version is “For Approval: Autonomous Commons Dedication 1.4 (ACD-1.4)”. |
 | The licence text, attached as plain text | The part of `LICENSES/ACD-1.4.txt` below the line of 80 hyphens, which the file's own header names as the end of its description; its size, its SHA-256 and the command that reproduces them are in the Canonical text field of §A (decision 4 of the five). The fixed file itself is at `https://yutapr0117-design.github.io/portfolio/LICENSES/ACD-1.4.txt`, fixed on 2026-11-23, pinned by SHA-256 in `LICENSES/FROZEN.md` and checked in CI |
 | License name and version | Autonomous Commons Dedication, version 1.4 |
 | Legacy or new | New |
