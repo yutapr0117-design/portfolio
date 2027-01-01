@@ -1,0 +1,49 @@
+ACD 1.8 working text | ACD-REASON18-42 | Section 7.6
+登録簿が後から様式を改訂した場合の再署名の範囲を限定する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L448-L452
+新規基準 2・6 | https://opensource.org/licenses/review-process
+
+Problem
+いったん登録された許諾について、様式の新版が出るたび署名を繰り返す義務があると読めば、将来の履行負担を予測できない。記録の維持に必須の変更は別に考えたい。
+
+Reading for review
+Compare an optional move to a newer form with a mandatory re-filing to keep an
+existing entry effective. Preserve the request trigger, the expense allocation
+and the limit on public disclosure. Registration remains separate from the
+licence grant.
+
+Cost and counterexample
+A Dedicator may face repeat work when a registry makes renewal compulsory. A
+recipient loses the argument that a cosmetic reissue alone requires cooperation.
+Neither party is promised a successful registration.
+
+採否の判断
+様式改訂だけなら再署名不要とする。旧記録が実際に失効する場合は、匿名性の制限を保ちながら記録維持の協力を対象に含める。
+
+Trial word count  5249 -> 5269 (+20)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/42-registry-versions.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -447,7 +447,8 @@
+
+-  7.6  The Dedicator covenants to sign, on request and at the requester's
+-       expense, any document that a public register requires to record the
+-       requester's licence under Section 2.2 or 2.3. The Dedicator need not
+-       thereby disclose publicly any identity the Dedicator has not already
+-       disclosed publicly.
++  7.6  The Dedicator covenants to sign, on request and at the requester's
++       expense, any document that a public register requires to record or
++       maintain the record of the requester's licence under Section 2.2 or 2.3.
++       A new form alone requires no further signature while the record remains
++       effective without it. The Dedicator need not thereby disclose publicly
++       any identity the Dedicator has not already disclosed publicly.
+
