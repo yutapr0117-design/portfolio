@@ -118,8 +118,11 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
     # 「前の版」の印は提出対象より前の版 (2026-11-29・d7): 決め打ちの `1\.[0-3]` は提出対象が 1.4 のいまは正しいが、提出対象を替えた日に
     #   古くなる (472b は提出対象 1.0 の時代の `1\.[1-9]` のまま残り、1.4 へ替えた後に向きが逆になって週次 probe で SURVIVED した)
     older = "".join(str(i) for i in range(int(tv.split(".")[1]))) or "x"
-    d += " " + (n(tp.read_text(encoding="utf-8")) if tp.exists() else "")
-    G = g(" ".join(n(p.read_text(encoding="utf-8")) for p in sorted(lic.glob("ACD-1.*.txt"))))
+    # 末尾と次の版の冒頭をつないだ引用・5語列に証拠能力を与えない。
+    witnesses = (d, n(tp.read_text(encoding="utf-8")) if tp.exists() else "")
+    G = set()
+    for p in sorted(lic.glob("ACD-1.*.txt")):
+        G.update(g(p.read_text(encoding="utf-8")))
     frozen = {p.stem[4:]: n(p.read_text(encoding="utf-8").split(RULE, 1)[-1]) for p in lic.glob("ACD-1.[0-9].txt")}
     cref = [p.name for p in sorted(lic.glob("ACD-1.[1-9]-CLAUSE-REFERENCE-DRAFT.md"))
             if not (lic / p.name.replace("-CLAUSE-REFERENCE-DRAFT.md", ".txt")).exists()]
@@ -148,7 +151,7 @@ def stale_draft_quotes(root: Path) -> list[tuple[str, str, str]]:
                 basis = f in uniq and fl.startswith("- §") and 0 <= fl.find("根拠") < m.start() and "改まった" not in fl
                 for fr in re.split(r"\s*(?:…|\.\.\.)\s*", m.group(1)):
                     nf, gs = n(fr), g(fr)
-                    if len(fr.split()) >= 5 and nf not in d and not named_version_has(fl[:m.start()], nf, frozen) and gs and (basis or len(gs & G) >= 0.4 * len(gs)):
+                    if len(fr.split()) >= 5 and not any(nf in w for w in witnesses) and not named_version_has(fl[:m.start()], nf, frozen) and gs and (basis or len(gs & G) >= 0.4 * len(gs)):
                         out.append((f, fl[:60], fr))
     return out
 
@@ -184,6 +187,15 @@ def selftest_errors() -> list[str]:
         (lic / "ACD-1.9-UNIQUE-READING.md").write_text("- §1.6 | x |\n", encoding="utf-8")
         if uncovered_changed_clauses(lic) != (["1.6"], []):
             errors.append(f"動かした条に行が在る: 実際 {uncovered_changed_clauses(lic)}")
+        # 提出版の先頭にだけ後半がある。単独の版にないため根拠の引用に使えない。
+        lic = lic / "LICENSES"
+        lic.mkdir()
+        (lic / "ACD-1.9-DRAFT.txt").write_text("the grant under this", encoding="utf-8")
+        (lic / "ACD-1.0.txt").write_text("dedication survives", encoding="utf-8")
+        (lic / "ACD-1.9-UNIQUE-READING.md").write_text(
+            '- §2.5 | 根拠 *"the grant under this dedication survives"* |', encoding="utf-8")
+        if len(stale_draft_quotes(lic.parent)) != 1:
+            errors.append("2 版をまたぐ引用を見落とした")
     import doctest
     r = doctest.testmod(__import__("_lib_draft_books"))
     if r.failed or not r.attempted:
