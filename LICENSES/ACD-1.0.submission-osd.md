@@ -383,6 +383,20 @@ which rights are covered, not the terms. A contributor's statement under §2.6 i
   a recipient may be asked to pay the society (#341). The Dedication asks for no royalty, which is what OSD 1
   speaks of, but the recipient's position differs from one Work to another, and ACD-1.4 does not say so.
 
+**Does free access to the source carry permission to redistribute it?** Take the parser in [§3](#acd-osd-2-rationale).
+On first publication the sole rightsholder places an ACD-1.4 notice over both the binary and the grammar.
+A prominent free download supplies the exact grammar used for that build. Assume it contains protected expression
+absent from the binary and needed to edit the parser. Vary only the notice in the grammar file.
+
+- **Mining opt-out alone.** A [Reservation](ACD-1.4.txt#L130-L136) assigns nothing to other terms under [§16.2](ACD-1.4.txt#L648-L661). The package grant stands ([§6.2](ACD-1.4.txt#L338-L346)). [§4.2](ACD-1.4.txt#L226-L232) permits distribution of both forms.
+- **Inspection only, expressly in place of ACD.** The narrower notice excludes the grammar under §16.2. [§2.1](ACD-1.4.txt#L140-L141) covers separable parts of the Work. Neither it nor §4.2 supplies rights in the excluded expression. If copying it requires permission and no other grant applies, users can obtain the complete source but cannot redistribute it.
+- **[MIT](https://opensource.org/license/mit) in place of ACD.** The same exclusion applies. Users can redistribute the grammar under MIT by carrying its copyright and permission notices.
+
+On our reading the inspection-only release fails [OSD 2](https://opensource.org/osd). The [OSI FAQ on distribution without source](https://opensource.org/faq) distinguishes permission to ship binaries alone from the status of the source.
+We see a release defect because the terms for the covered material stay the same. A reviewer could object under standard 5
+because §16.2 itself allows the only editable source to be excluded. Compare [Smith’s distinction between terms and practice](rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L579-L587)
+on another licence. That message did not address ACD.
+
 **The 1.7 draft settles the first point in words**: Section 10.2 says that *"a notice that adds terms to
 this Dedication, or expresses anything Section 4.4 describes, puts nothing under other terms"*, so the
 first reading holds, and only a notice that puts the material under other terms in place of the
