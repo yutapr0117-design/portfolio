@@ -66,7 +66,7 @@ Trademark law, Chestek wrote, does not treat that as infringement, and any
 **A worked example.** A Dedicator owns the mark FOO and dedicates a tool that runs as `foo`. You may copy, change and
 sell the tool, and the file named `foo` may be copied as part of the Work (§§4.1, 4.2). You may say that your version is based on FOO, as far
 as ACD-1.4 is concerned (§11.2). Selling your version *as* FOO is another matter: ACD-1.4 gives no permission for it. If the
-Dedicator says that even the command must be renamed, ACD-1.4 neither supports nor forbids that demand.
+Dedicator imposes command renaming by contract, ask whether trademark rights actually support that obligation under §5.2(b).
 
 **Why the exception is there.** Without it, a Dedicator who gives away the code could lose the means to stop a
 stranger from passing off other software as theirs. An approved licence draws the line in the same place:
