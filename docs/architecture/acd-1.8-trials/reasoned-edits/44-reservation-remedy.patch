@@ -1,0 +1,46 @@
+ACD 1.8 working text | ACD-REASON18-44 | Section 8.2(c)
+新たな留保を作る行為と既存の留保を援用する行為で損害免責が違う点を直す
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L477-L480
+新規基準 2・5 | https://opensource.org/licenses/review-process
+
+Problem
+§3.1は将来の留保を作らない部分を covenant と呼び、既存の留保には disclaims reliance と書く。既存の留保を再利用した場合だけ、§8.2(c)の文言上の保護が弱くなり得る。
+
+Reading for review
+Hold harm constant. Compare creation of a fresh reservation with actual reliance
+on an old one to stop the same mining. The proposed exception addresses reliance
+even where no separate Section 2.5 assertion can be shown.
+
+Cost and counterexample
+The Dedicator faces a wider exception to the exclusion of liability. Mere
+existence of stale metadata is insufficient. A claimant still needs a basis for
+liability, causation and loss.
+
+採否の判断
+古い信号が残っているだけなら免責の例外を増やさず、その信号を本人が現に持ち出した場合のみ追加する。損害賠償の成立を保証しない。
+
+Trial word count  5249 -> 5259 (+10)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/44-reservation-remedy.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -476,6 +476,7 @@
+
+-       (c)  liability for asserting a claim or exercising a right, or, other
+-            than as the law requires, authorising or assisting another person to
+-            do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
+-            breach of a covenant in Section 3.1, 5.1, or 7.5.
++       (c)  liability for asserting a claim or exercising a right, or, other
++            than as the law requires, authorising or assisting another person to
++            do either, in breach of Section 2.5, 5.1, 5.2, 5.3, or 5.6, or for a
++            breach of a covenant in Section 3.1, 5.1 or 7.5 or for relying on a
++            Reservation contrary to Section 3.1.
+
