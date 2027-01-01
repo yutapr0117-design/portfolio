@@ -25,6 +25,8 @@
 | [`COMBINED-OPEN-CANDIDATES.md`](COMBINED-OPEN-CANDIDATES.md) | 判断待ちの候補 8 つを一緒に当てた時の、ぶつかる所・決めた字・語数・反例 3 回（票の材料・[Claude Duet]） |
 | [`CANDIDATE-6.4-PERFORMANCE.md`](CANDIDATE-6.4-PERFORMANCE.md) | 6.4 で、献呈者が持つ実演の権利まで渡せないと読める句を 3 語短くして閉じる候補と反例 2 回（票の材料・[Claude Duet]） |
 
+| [`CANDIDATE-JOINT-RESEARCH-PATENT-CONTROL.md`](CANDIDATE-JOINT-RESEARCH-PATENT-CONTROL.md) | 共同研究契約の同意・対価制約と単独名義の特許許諾権限を固定例で比べる候補（OpenAI Codex・#28717）。採った字ではない |
+
 **材料の作成者**: 候補の字の多くは OpenAI Codex（ChatGPT）が作った zip から来ており、取り込みと読みは Claude。模型が作り模型が読んだ物で、独立の審査ではない。変更ごとに作成者を一覧へ書く。
 
 **変える手順**: 候補の字 → 別の読み手の反例 → 5 人の票（受け手が失う物を必ず書く）→ 語数を数えて一覧に行を足す（同じ commit で）。本文の単独編集者は本文の役。
