@@ -29,7 +29,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 1.2 (ACD-1.0 Section 1.6)
 
 - `… conferred on an author by law, {+now or in future,+} however described, including rights that the …`
-- Changes: [1.4#2](#v14-2), [1.1#8](#v11-8)
+- Changes: [1.4#2](#v14-2), [1.1#8](#v11-8) · [1.0 §1.6](ACD-1.0.txt#L71-L76) lists authors’ personal rights. [1.4 §1.2](ACD-1.4.txt#L72-L77) expressly includes future rights. If a new right to credit arises after release, how far can the [waiver](ACD-1.4.txt#L535-L536) reach under local law?
 
 ### Section 1.3 (ACD-1.0 Section 1.2)
 
