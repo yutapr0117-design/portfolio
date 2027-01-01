@@ -1,0 +1,47 @@
+ACD 1.8 working text | ACD-REASON18-05 | Section 2.2 末文
+上流から受けた権利の制限が、自作部分の独立した権原に波及するのを防ぐ
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L151-L154
+OSD 3・7 | https://opensource.org/osd
+
+Problem
+自社モジュールを含む製品について、同じ会社が原著作権と、販売元からの制約付きライセンスの両方を持つ。a Covered Right … under a licence が権利全体を指すと、自己の権原でも許諾が狭まりうる。
+
+Reading for review
+Separate the sources of authority for the same act. On the assumed facts, the
+publisher may control the distribution package while the author can still grant
+rights in its own code directly. Retain the time window for later permission.
+
+Cost and counterexample
+The recipient must establish which title supports the act. A separate promise by
+the owner to a distributor may still expose the owner to a contractual dispute.
+The edit supplies no title and releases nobody from that promise.
+
+採否の判断
+同一コードへの自前の権原がない場合には、上流の再許諾制限が残ること。自作物の権利を既に全部譲渡した場合は独立の根拠に数えない。
+
+Trial word count  5249 -> 5260 (+11)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/05-inbound-ceiling.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -150,6 +150,8 @@
+        Dedication is to permit every use, known or unknown, as fully as if no
+-       Covered Right subsisted. As to a Covered Right the Dedicator has under a
+-       licence, Section 2.2 reaches only what, when Section 2.2 first reaches
+-       that right or at any later time, the Dedicator may grant without
+-       breaching an obligation to, or incurring a payment to, another person.
++       Covered Right subsisted. To the extent the Dedicator derives a Covered
++       Right from a licence, Section 2.2 reaches only what the Dedicator may
++       grant, when this Section first reaches that right or later, without
++       breaching an obligation to or incurring a payment to another person. This
++       limit does not qualify an independent grant under the Dedicator's own
++       title.
+
