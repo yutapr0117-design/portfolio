@@ -1,0 +1,53 @@
+{
+  "id": "04",
+  "topic": "A fork choosing the same terms",
+  "criterion": "OSD 3 · same terms",
+  "change": "The route from 1.4 §§4.5 and 16.3 becomes §§2.2, 4.3 and 10.3. A modifier can distribute an adaptation and apply the same text to rights of their own. Under §10.2, merely retaining an upstream notice beside new material does not itself apply it to the addition.",
+  "limit": "The upstream licence survives either way. Authority over a co-author’s share needs separate evidence.",
+  "test": "Compare a fork with only its inherited header to the same release with an authorized, versioned notice expressly covering the new module. Identify which grant supports the new lines in each.",
+  "evidence": [
+    {
+      "file": "osd",
+      "from": 84,
+      "to": 90,
+      "sha256": "2e0a00373ae019f5ecafc2346939d04f60e65e4e18700dbbb910b8d97a529e95"
+    },
+    {
+      "file": "1.4",
+      "from": 248,
+      "to": 264,
+      "sha256": "fe0283267f4893882efad36763a783babe48575f970db7b7ee32400060001233"
+    },
+    {
+      "file": "1.4",
+      "from": 663,
+      "to": 667,
+      "sha256": "a70cb98d1dac407e086584dc83991e150f7d6397e147f2d37089d14c6b69a29a"
+    },
+    {
+      "file": "trial",
+      "from": 142,
+      "to": 149,
+      "sha256": "4ad0afe16eb9b7aac49b06d71d9920f3349ce85a3cf186a5e8c5a8621b2e11b9"
+    },
+    {
+      "file": "trial",
+      "from": 291,
+      "to": 295,
+      "sha256": "06fc8d505f056b4e6cf275aeb604dad329046307b87d1e2bacb45ced0cc4182e"
+    },
+    {
+      "file": "trial",
+      "from": 526,
+      "to": 546,
+      "sha256": "df28a0d9ec84121abbddff20673100a663762f2ae651730e7fddd9adb27085c1"
+    },
+    {
+      "file": "trial",
+      "from": 560,
+      "to": 562,
+      "sha256": "4fbc4ada6c8227cb49d28cc7953a1eb527c6eefd7e59110d039315f226c40cd7"
+    }
+  ],
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
