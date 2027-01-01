@@ -646,7 +646,9 @@ The third is settled in ACD-1.4 by T91 for the terms; for a measure such as the 
 
 ## 6. Do the text-and-data-mining declarations do anything? (§6.2, §6.3)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6705.)* For a reservation issued by a different rightsholder, apply the ownership limit in [§2.7](ACD-1.4.txt#L184-L188) to the withdrawal and disclaimer of reliance in [§6.3](ACD-1.4.txt#L348-L355). **The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
+*(Reading aid, added 2026-12-03 from another AI's PR 6705.)* For a reservation issued by a different rightsholder, apply the ownership limit in [§2.7](ACD-1.4.txt#L184-L188) to the withdrawal and disclaimer of reliance in [§6.3](ACD-1.4.txt#L348-L355). Suppose an earlier distribution agreement obliges the Dedicator to keep a mining reservation visible. Can the Dedicator keep displaying it yet decline to rely on it? If withdrawal would breach that agreement, does §6.3 treat the Dedicator as able to withdraw? Identify separately any claim the distributor retains under the agreement.
+
+**The clauses.** §6.2: the Dedicator *"makes no Reservation … and expressly declines to make
 one"*, and no signal associated with the Work is to be read as a Reservation *"so far as the
 Covered Rights and patent claims of the Dedicator are concerned"*. §6.3: the Dedicator withdraws
 a Reservation made in respect of the Work *"to the fullest extent the Dedicator is able"*, and disclaims reliance on it; where the Reservation is another rightsholder's, made in exercise of rights of their own, *"the Dedicator has no power to withdraw it and Section 6.3 does not purport to give one; the disclaimer of reliance is given in every case"*. *(2026-11-29: matched to the ACD-1.4 text.)*
