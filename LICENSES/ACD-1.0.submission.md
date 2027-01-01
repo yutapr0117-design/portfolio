@@ -382,7 +382,7 @@ this one should be listed.
    that is also a fact about the licence, and stating it is better than implying a debate
    that did not happen.
 8. **Re-read section E** of this file. Its disclosures apply to whatever is posted, and the
-   provenance one (E.1) is the disclosure most likely to be discovered independently.
+   provenance record (§E.1) explains what a vote measures. If citing a tally such as 5/0/0, identify the model sessions behind it and any shared drafting role. Keep reports with unknown authorship separate. Neither count establishes independent legal review of the submitted text.
 9. **The version you are submitting has been on `license-discuss` for at least 30 days.**
    Pamela Chestek advised another submitter in January 2026 to allow *"at least 30 days for
    feedback on license-discuss before submitting to license-review"*, in the same message as a
