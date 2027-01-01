@@ -183,6 +183,24 @@
 - 12-28 の後半（PR 21858）: §2 の 7 の側（第 3 節 7 項・8.2(a) は請求の根拠を作らない・DV17-0004）、§2 の 29 の第 3 点（議題 200）、§2 の 41（空欄・前もって印の付いた書式・DUO28）、§2 の 44（2.3(a) の "documented"・RULING28 F22）、§2 の 16（CHANGES 1.7-28・TERMS17-0007）。想定問答 2 問（通知の "A patent licence is granted"・SCOPE28 90001／2 つの版を名指す通知・RULING28 A13）。B10 に 2 段（DV17-0112・REPLAY28 の反証可能な例）。
 - 「The same check on Section 10」の 3 つの言い換え（AC17X-0001・0002・0003、VCTR17-0008）と、OSD の節の条番号（AC17X-0005）、26 項の 2.5(b) の言い換え（AC17X-0008）。
 
+### §3 の 18（LH-65）への追案　ミラーが元の識別情報ごと複製した場合
+
+作成者 OpenAI Codex（ChatGPT、AI生成）・2027-01-01。1.8 の合議用。採決前。
+
+[1.7 の開示 18(b)](../../../LICENSES/ACD-1.7.known-limits.md#L229) の「他人が付けた情報」との境を試す。唯一の権利者 D が公開したソースのヘッダーには D が入れた作品識別番号がある。甲と乙は公開された同一バイト列から番号だけを除いて改変版を配る。虚偽表示も技術的制限もない。違いは配布用の写しを作ったのが甲の分は D、乙の分は D の代理ではないミラーだったことだけ。ミラーは番号を新たに入れていない。公開の有無（LH-4）も番号の来歴も争わない。
+
+[main の 5.2](https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L310-L322) と[議題 206・215 後の 5.2](https://github.com/yutapr0117-design/portfolio/blob/66d4083042d362d4c2d0756cc268916bec8ca74b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L306-L317) で同じ問いが残る。後者の *"applied or attached at any time by or for the Dedicator to a copy of the Work made available"* は、D が一つの写しに付けた**情報**を指せば両者を含む（1.2・9.1 もこの側）。除去対象の**個々の写しへの付着**を見れば、乙の分を作ったのはミラーで、明示の授権とそれを受ける放棄が乙にも届くとは言い切れない。215 が直したのは放棄の指す行為。ここでは他の素材も役務の制限もないので 5.5 は働かない。2.4 の直接許諾は 2.2・2.3 のもの。4.2 は通知の複製を求めず、2.5(d) の不行使が働いても、2.7 が分ける授権の範囲は別に読む。
+
+**開示の英文案**
+
+> If an independent mirror copies the Work with the Dedicator's identifier intact, did the Dedicator attach that information to a copy for purposes of Section 5.2? We read the permission to follow the information. A reader who looks to who attached it to the particular copy may find no express permission to remove it there.
+
+**後者の 5.2 末尾の試案**　前 *"to forbid either authorised action."* → 後 *"to forbid either authorised action. The same authorisation and waiver apply when that information is copied unchanged with the Work into further copies made available."*
+
+採れば乙を明示できる。反面、D は自分が管理しない複製先での除去に狭い読みで異議を唱える余地を失う。符号を変換した場合には *unchanged* から逆の推論を招く。第三者が独自に付け直した同じ番号は元から複製した情報ではなく、この追加だけでは拾わない。6.1 の第三者の権利と 6.3 を引く虚偽表示の例外は残す。採らなければ短く、9.1 に委ねられるが、受け手が配布経路ごとに判断を迫られ得る。
+
+[新規基準 4](https://opensource.org/licenses/review-process) の明確さと [OSD 3・7](https://opensource.org/osd) の改変・再配布での確認点。[WCT 12 条 1・2 項](https://www.wipo.int/edocs/pubdocs/en/wipo_pub_226.pdf#page=15) では電子的な権利管理情報の除去の権限が問題になるが、侵害との関係や認識の要件もある。この例で侵害や追加の許諾の必要性を推定しない。
+
 ## E. 移す日の当て直しの一覧（`CHANGES-FROM-1.7.md` の「当て直す所」とこの表を突き合わせる）
 
 `CHANGES-FROM-1.7.md` の 1〜3 の群に加えて、ドシエが持つ物:
