@@ -1,0 +1,52 @@
+ACD 1.8 working text | ACD-REASON18-45 | Section 9.1
+二人の受け手の利益が衝突したときに一方の許諾で他方を狭めない
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L487-L493
+新規基準 1・5 | https://opensource.org/licenses/review-process
+
+Problem
+素材を独占的に提供したい再配布者と、同じ素材を独立して配布する別の利用者がいる。more を先に交渉した人の排他性まで広げると、もう一人の直接許諾と衝突する。
+
+Reading for review
+A larger field of use for one recipient need not mean a power to exclude a
+second recipient. Read this constraint alongside non-exclusivity in Section 2.4.
+It does not prevent exclusive arrangements over independent additions.
+
+Cost and counterexample
+A downstream vendor cannot use the construction rule to protect scarcity. A
+competing claim based solely on a separate contract must not count as another
+direct permission under this rule.
+
+採否の判断
+同じWorkについて同時に二人が頒布できること。片方の独自追加機能を独占的に扱う別契約まで無効としない。
+
+Trial word count  5249 -> 5258 (+9)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/45-joint-benefit.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -486,9 +486,10 @@
+
+-  9.1  As to Covered Material, this Dedication is to be construed to give the
+-       widest permission and impose the least obligation upon You that its words
+-       allow. For Covered Material, the reading giving You more prevails. No
+-       rule construing this Dedication against its drafter or construing grants
+-       narrowly against grantees applies. Section 9.1 does not apply to Section
+-       8, or operate in favour of a person in that person's capacity as a
+-       Dedicator or as a person Section 7.2 binds.
++  9.1  As to Covered Material, this Dedication is to be construed to give the
++       widest permission and impose the least obligation upon You that its words
++       allow. For Covered Material, prefer the reading giving You more without
++       reducing another person's direct permissions under this Dedication. No
++       rule construing this Dedication against its drafter or construing grants
++       narrowly against grantees applies. Section 9.1 does not apply to Section
++       8, or operate in favour of a person in that person's capacity as a
++       Dedicator or as a person Section 7.2 binds.
+
