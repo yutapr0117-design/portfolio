@@ -105,7 +105,7 @@ see the Dedication at all? For one tool and version, report the signal it parsed
 it is written for (§6.5: *"a permission that an automated system cannot determine is, for the
 purposes of a work meant to be learned from, no permission at all"*).
 
-Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution.
+Compare a live response carrying a header with an offline copy of the same file. Which signals survive in each copy, and can the loader distinguish a missing header from an affirmative statement by the Dedicator? This tests what the tool can observe at each point in distribution. If the publisher’s encoding and the loader’s default differ, does the loader report an unreadable notice, substitute characters or report no matching signal? Compare the decoded text with what the publisher supplied. A decoding failure is evidence about the reader, and tells us nothing by itself about the rightsholder’s position.
 
 ## 5. What form would let a loader find the material this Dedication does not cover? (§2.6)
 
