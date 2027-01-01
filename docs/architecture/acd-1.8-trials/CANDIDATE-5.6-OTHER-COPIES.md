@@ -27,7 +27,9 @@
 
 **OSD 6 で業種別の実行サービスと取得したコードの業務利用を分けられるか**　[OSD 6](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L285–286](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L285-L286) · [L300–304](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L300-L304) · [L345–358](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L345-L358) を使った追加検討（未採用）。
 
-病院が献呈者のサイトからプログラムを取得した。同じ献呈者が運営する計算サービスは研究用に限られる。①そのサービスの計算枠を診療に使えない、②病院内の機械に保存した写しも診療に使えない、を分ける。\n\n①は 5.5(b) の役務だけに収まり得る。②は 5.6 が守る写しの使途に及ぶ。4.2 の分野を問わない許しを、役務の供給義務や診療への適合保証に広げない。
+病院が献呈者のサイトからプログラムを取得した。同じ献呈者が運営する計算サービスは研究用に限られる。①そのサービスの計算枠を診療に使えない、②病院内の機械に保存した写しも診療に使えない、を分ける。
+
+①は 5.5(b) の役務だけに収まり得る。②は 5.6 が守る写しの使途に及ぶ。4.2 の分野を問わない許しを、役務の供給義務や診療への適合保証に広げない。
 
 議題 212 後の語で、取得先が同一でも②を役務の例外で正当化できないことを確認する。外部の医療規制や別契約の効力はこの比較で決めない。
 
