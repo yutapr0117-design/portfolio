@@ -13,6 +13,14 @@
 
 1.8 草案の 6.3 が作者の手元に残すのは、「**献呈者が**作った・認めた・推した」などの偽りへの異議だけである。他人が作品を自分の作だと名乗ることへの人格権の異議は、2.5(c) と 2.6 で手放す。5.2 は、献呈者が付けた作者名の表示を書き換えることも許す。1.7 の変更の一覧の 1.7-44 は、これを受け手に広い変更として自分で書いている。出す版 1.4 は、残すとも読める（9.4・11.3・12.5）。
 
+**OSD 4 で改変ビルドに残る原作者名と追加した認証表示をどう扱うか**　[OSD 4](https://opensource.org/osd) ／ 1.8 試作 [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の [L140–149](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L140-L149) · [L274–276](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L276) · [L383–387](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L383-L387) · [L396–397](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L396-L397) を使った追加検討（未採用）。
+
+ソースを直してビルドし、元の著作権表示を残したまま実行形式を売る。別の版では、起動画面に原作者がこの改変を審査し認証したと虚偽の一行を足す。
+
+前者の表示の保持だけは 6.3 の虚偽表示にならない。後者では 6.3 が列挙した約束と同意等の限界を検討する。どちらでも 2.2 は改変物をオブジェクト形式で配布する根拠になり、4.2 は変更点の表示を求めない。
+
+案を採るときは、認証を偽った一行への異議からビルドの改名義務やパッチ限定を導かないことを確認する。別個の商標の使用は 6.2 で扱う。
+
 審査者がこの点を問う見込みは在る。
 
 - Rob Landley 氏は 2026-12-17、帰属を求めない別のライセンス（PMP-SBsSL 1.1）の審査で剽窃の話を出し、[*"A license can't make you the original"*](../../../LICENSES/rounds/2026-12-license-review-pmp-sbssl-1-1-review-dec-17-observed.txt#L205) *author* と書いた。
