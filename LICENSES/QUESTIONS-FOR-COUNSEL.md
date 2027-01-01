@@ -904,7 +904,7 @@ a new acronym before voting because the short name was also an organisation's na
 field: Josh Berkus, 2020-12-27, *"Were it otherwise acceptable I'd request a change of license
 acronym before voting to approve it."* (`review-readings-2.md` §1.254). They spoke as a
 non-lawyer, and that clash was in the same field; whether a mark held by a company outside open
-source licensing matters is what we cannot judge.
+source licensing matters is what we cannot judge. Compare the same identifier in a package’s licence metadata, in a compatibility table and in the product name on its sales page. Which uses identify the licence and which could indicate commercial origin or endorsement? Assess each in its market. Distinguish third-party marks from §16.4, which governs distribution of a modified licence text.
 
 **An answer would change** whether the identifier should change before the version to be submitted is fixed. Changing it later costs every notice, the SPDX request and the documents; changing it before the version is fixed costs only the draft and the dossier. ACD-1.4, the current submission target, is already frozen, so for 1.4 a change would mean a separately identified successor; the version submitted can still change only through `ACD-1.5-GATE.md`. Please distinguish evidence about the full name from evidence about the short identifier and identify the jurisdiction and use that create the concern.
 
