@@ -74,8 +74,8 @@ def render(path, sources, before):
     for ref in re.findall(r"§(\d+\.\d+)", head):
         check(ref in seen, f"{key}: unpinned trial reference {ref}")
     if before:
-        old = rows[key].split(" | ")
-        check(len(old) == 5, f"{key}: inspect table layout")
+        old = rows[key].strip("| ").split(" | ")
+        check(len(old) in (4, 5), f"{key}: inspect table layout")
         title, more = head.split("\n", 1)
         # Show the old assessment as literal text, including local Markdown links.
         return title + "\n\nPrevious assessment in the map\n\n    " + old[3] + "\n" + more
