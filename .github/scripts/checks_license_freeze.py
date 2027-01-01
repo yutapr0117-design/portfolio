@@ -65,6 +65,49 @@ def draft_posting_selftest_errors() -> list[str]:
     return problems
 
 
+
+
+def freeze_heading_errors(text: str, rows: list[tuple[str, str]]) -> list[str]:
+    """FROZEN.md の見出しが FREEZE-DATA の凍結本文集合を名乗っているか調べる。"""
+    lines = text.splitlines()
+    if not lines:
+        return ["FROZEN.md の冒頭見出しが無い"]
+    heading_versions = re.findall(r"\bACD-(\d+\.\d+)\b", lines[0])
+    data_versions = []
+    for _sha, _path in rows:
+        _match = re.fullmatch(r"LICENSES/ACD-(\d+\.\d+)\.txt", _path)
+        if _match:
+            data_versions.append(_match.group(1))
+    problems = []
+    if not heading_versions:
+        problems.append("FROZEN.md の冒頭見出しから凍結版を抽出できない")
+    if len(heading_versions) != len(set(heading_versions)):
+        problems.append(f"FROZEN.md の冒頭見出しに重複した版がある: {heading_versions}")
+    if sorted(heading_versions) != sorted(data_versions):
+        problems.append(
+            f"見出しの版 {sorted(heading_versions)} / FREEZE-DATA の凍結本文 {sorted(data_versions)}"
+        )
+    return problems
+
+
+def freeze_heading_selftest_errors() -> list[str]:
+    """見出しだけの版改変を 453e が検出することを確認する。"""
+    rows = [("0" * 64, f"LICENSES/ACD-{version}.txt")
+            for version in ("1.0", "1.1", "1.2", "1.3", "1.4", "1.5", "1.6")]
+    normal = "# ACD-1.0 ACD-1.1 ACD-1.2 ACD-1.3 ACD-1.4 ACD-1.5 ACD-1.6 — 凍結中\n"
+    cases = {
+        "normal": (normal, False),
+        "missing": (normal.replace(" ACD-1.6", ""), True),
+        "extra": (normal.replace(" —", " ACD-1.7 —"), True),
+        "duplicate": (normal.replace(" —", " ACD-1.6 —"), True),
+    }
+    problems = []
+    for name, (text, should_fail) in cases.items():
+        failed = bool(freeze_heading_errors(text, rows))
+        if failed != should_fail:
+            problems.append(f"freeze heading self-test {name}: failed={failed}")
+    return problems
+
 def run(ctx):
     ROOT = ctx.ROOT
     check = ctx.check
@@ -87,6 +130,7 @@ def run(ctx):
         from _lib_freeze_data import freeze_rows, freeze_record_selftest_errors
         _txt453 = _fz453.read_text(encoding="utf-8")
         _bad453 = freeze_record_selftest_errors()
+        _bad453e = []
         try:
             _rows453 = freeze_rows(_txt453)
         except ValueError as _exc453:
@@ -142,6 +186,16 @@ def run(ctx):
              "直さず、LICENSES/ACD-1.0.errata.md に記録して次版の草案で直せ。審査中の差し替えは、"
              "審査側が見ているテキストとの乖離を生む。"
              "解除はオーナーが結果を伝えたときに FROZEN.md を削除して行う"),
+
+            blocking=True,
+        )
+        # 453e — FROZEN.md 冒頭の版目録と FREEZE-DATA の凍結本文集合を一致させる。
+        # 453 系は表の hash と入口の表を検査するが、冒頭見出しだけの版改変を見逃し得る。
+        _bad453e = freeze_heading_errors(_txt453, _rows453) + freeze_heading_selftest_errors()
+        check(
+            not _bad453e,
+            f"Check 453e: FROZEN.md 冒頭の凍結版目録が FREEZE-DATA の凍結本文 {sum(1 for _sha, _path in _rows453 if re.fullmatch(r'LICENSES/ACD-\d+\.\d+\.txt', _path))} 版と一致",
+            f"Check 453e: {_bad453e}。見出しと FREEZE-DATA の集合を同時に更新せよ。",
             blocking=True,
         )
         # 453b — 自分で「FROZEN TEXT」と名乗る版の本文 (と、あればその記述子) が FREEZE-DATA に入っていること。
