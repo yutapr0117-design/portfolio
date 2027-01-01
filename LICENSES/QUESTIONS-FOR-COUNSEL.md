@@ -805,7 +805,9 @@ statute gives the administrator the power (`jurisdictions-2.md` §3; the statuto
 
 ## 9. Does the limitation of liability reach a breach of the Dedicator's own covenants? (§14.1, §5, §8.6, §12.2)
 
-*(Reading aid, added 2026-12-03 from another AI's PR 6708.)* For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592). **The clauses.** §14.1, set in capitals: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
+*(Reading aid, added 2026-12-03 from another AI's PR 6708.)* For the asserted breach, identify the conduct and covenant named in the final sentence of [§14.2](ACD-1.4.txt#L594-L599) before applying the general limitation in [§14.1](ACD-1.4.txt#L585-L592). Compare a request for technical information with a letter alleging infringement of a covered patent and demanding that distribution stop. If neither leads to suit, which, if either, counts as asserting a claim under §§8.6 and 14.2? If §14 ceases to limit recovery, what independent basis for liability and proof of loss would still be needed?
+
+**The clauses.** §14.1, set in capitals: except for liability for wilful misconduct, gross negligence, death or personal injury where applicable law does not permit it to be excluded, and *"TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW"*, the Dedicator *"IS NOT LIABLE TO YOU OR TO
 ANY OTHER PERSON, ON ANY LEGAL THEORY, FOR ANY … LOSS OR DAMAGE ARISING OUT OF THIS DEDICATION OR
 THE USE OF THE WORK"*. §5.1 and
 §8.6 are promises by the Dedicator not to assert claims against You, and §12.2 a promise not to exercise Moral Rights against You with a consent; §5.3 lets You
