@@ -170,7 +170,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 > **Where the law may still let the author end it (added 2026-12-24).** The text cannot remove these
 > rights. This is our reading, and no lawyer has checked how they apply to a free licence offered to everyone.
 >
-> - *United States*: the author may terminate a licence in a five-year window that opens thirty-five
+> - *United States*: if [17 U.S.C. §203(a)(3)–(5)](https://www.law.cornell.edu/uscode/text/17/203) applies, termination requires advance notice and recordation. For a grant covering publication, the five-year window starts at the earlier of 35 years after publication under the grant or 40 years after execution. Otherwise it generally starts thirty-five
 >   years after the grant, whatever was agreed. Works made for hire are outside this (17 U.S.C. §203).
 > - *Germany*: an author whose convictions have changed may recall a right of use, and cannot waive that
 >   in advance. The recall takes effect once the author has covered the holder's expenses, or once the
