@@ -50,7 +50,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 1.7
 
 - `… any model, parameter set, weight, embedding, {+output,+} or [-output resulting-] {+other data that results+} from that processing.`
-- Changes: [1.4#31](#v14-31), [1.4#52](#v14-52)
+- Changes: [1.4#31](#v14-31), [1.4#52](#v14-52) · [1.0 §1.7](ACD-1.0.txt#L78-L84) ends its list with output. [1.4 §1.7](ACD-1.4.txt#L109-L115) adds other resulting data. For a published error table, how would [§6.4](ACD-1.4.txt#L357-L364) treat measured values beside manually supplied targets?
 
 ### Section 1.9
 
