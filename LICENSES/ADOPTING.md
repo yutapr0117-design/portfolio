@@ -16,7 +16,7 @@ choice. Section numbers below are the same in every version from ACD-1.0 to ACD-
 - **The text gives you no way to take it back.** Nothing in it lets you end the surrender in §3 or
   the licence in §4.1, and what you have given stays given (§2.2). The law may still leave an author a way
   out, and no wording removes it. Do not plan on one: each has its own conditions. In the United States, 17 U.S.C.
-  §203 may let you end the licence in a five-year window that opens thirty-five years after the grant,
+  [§203](https://www.law.cornell.edu/uscode/text/17/203) has a five-year termination window with special timing for publication grants. Under §203(b)(1), an authorised derivative prepared before termination can still be used on the grant’s terms. That exception does not cover making new derivatives afterwards. Section 203(b)(5) leaves rights under other laws, including patents, unaffected. The author’s grant may qualify for termination if the statutory criteria are met,
   unless the work was made for hire ([`ACD-1.0.jurisdictions.md`](ACD-1.0.jurisdictions.md) §5a). In
   Germany, an author whose convictions have changed may recall a right of use, and cannot waive that in
   advance; the recall takes effect once the author has covered the holder's expenses or given security
