@@ -1,0 +1,24 @@
+{
+  "id": "ACD-PORT18-21",
+  "topic": "新規基準3・侵害特徴の由来",
+  "question": "学習量が少ない場合と処理履歴しか分からない場合を分ける",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    214,
+    214
+  ],
+  "predecessor_index": 1631,
+  "predecessor_sha256": "194b72cd03d1d1a04d17680bfb9bc9589e279d6e98cfc1674c9a09eff05571c1",
+  "context_sha256": "ba47e0921a370747e6068133169793c1d2f1e9bdfb0ec3e53343ef8aaccbb6f1",
+  "before": "§8.4 reaches a claim only where the infringing feature results, in whole or in part, from the content of the Work.",
+  "after": "For a controlled claim (§1.7), §2.3(b) asks whether the Work teaches or embodies the infringing feature or the feature is extracted or learned from its content. A single line might teach it. A record that the entire corpus was processed does not, by itself, establish that link.",
+  "reason": "学習量の下限がないことを、データセットにファイルが入っただけで全特徴に特許が及ぶと要約できてしまいます。",
+  "control": "一行から抽出した特徴と、全量を処理したが別のデータで得た特徴を対比し、内容との関係と管理権限の両方を確認すること。",
+  "clauses": {
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "1.7": "420c58c1cfce63c03c58c8df52a00b3c95ece0680d62a8167947fbfac8413eff"
+  }
+}
