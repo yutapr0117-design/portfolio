@@ -1,0 +1,53 @@
+{
+  "id": "02",
+  "topic": "One invoice, two possible bargains",
+  "criterion": "OSD 1 · resale",
+  "change": "Read the 1.4 bundle example against §§2.2, 2.4, 5.1 and 5.4(c). The trial permits sale. The exception covers an agreed price for a copy the Dedicator provides or its service. It does not authorize charging for permission to use the Work.",
+  "limit": "The text supplies no allocation formula for a single price covering delivery and permission. Describe the consideration actually promised.",
+  "test": "Keep the price fixed. Replace delivery of installation media with a promise to allow resale of existing stock. Only the former fits the copy rationale.",
+  "evidence": [
+    {
+      "file": "osd",
+      "from": 50,
+      "to": 61,
+      "sha256": "c4f750716f72f5badc8754efb2cc68513f01671e62a96d0a9a3bb2cc6b98969a"
+    },
+    {
+      "file": "1.4",
+      "from": 226,
+      "to": 240,
+      "sha256": "01bcb4ec255353d1423262d021d982963eec2fb08f4780276b4731e16cef249e"
+    },
+    {
+      "file": "1.4",
+      "from": 280,
+      "to": 289,
+      "sha256": "60ccfd170f64c83105f3dbe0f28af702c86a29e846eeedf69c06ca803448d669"
+    },
+    {
+      "file": "trial",
+      "from": 142,
+      "to": 149,
+      "sha256": "4ad0afe16eb9b7aac49b06d71d9920f3349ce85a3cf186a5e8c5a8621b2e11b9"
+    },
+    {
+      "file": "trial",
+      "from": 183,
+      "to": 190,
+      "sha256": "55be889f5efb1b0c4f9a271b71e6b0b45c3b6020e47b33096e51711905be4a67"
+    },
+    {
+      "file": "trial",
+      "from": 304,
+      "to": 308,
+      "sha256": "f86a663f6d7d281b9153a75e50b1521378badf08fe7069f475c738a975921b61"
+    },
+    {
+      "file": "trial",
+      "from": 341,
+      "to": 343,
+      "sha256": "d849a5b4e5e95eeef6699073145931d1c5af4efd2174134326551d5f16a41ac5"
+    }
+  ],
+  "author": "OpenAI Codex (ChatGPT) · AI-generated"
+}
