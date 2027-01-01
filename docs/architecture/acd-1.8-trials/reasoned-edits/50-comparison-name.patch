@@ -1,0 +1,53 @@
+ACD 1.8 working text | ACD-REASON18-50 | Section 10.5
+改変文書の名称と変更履歴での原典の引用を分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L594-L600
+新規基準 1・8 | https://opensource.org/licenses/review-process
+
+Problem
+別名で公表する改変ライセンスが変更履歴で元の名称を示している。under a name の読みを広げすぎると出典の明記まで妨げ、狭めすぎると出典欄を看板にして同一文書と装える。
+
+Reading for review
+The words can identify a comparison column without becoming the title of the new
+instrument. Check the displayed name and identifier of the altered text
+separately. Section 10.7 keeps these document rules apart from software rights.
+
+Cost and counterexample
+A fork could try to market under a prominent source credit. The qualification by
+itself leaves room to treat a heading actually used as the new title as such. It
+gives no trademark permission.
+
+採否の判断
+出典の比較欄だけに元名を置いた場合は許し、改変版の正式名称や識別子として使った場合の制限は残す。ソフトの名称変更を条件にしない。
+
+Trial word count  5249 -> 5266 (+17)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/50-comparison-name.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -593,9 +593,11 @@
+
+-  10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
+-       modify this text. Modified texts may be distributed under any name and
+-       identifier, but never under a name containing "Autonomous Commons
+-       Dedication" or an identifier containing "ACD-" followed by a digit or
+-       containing "Autonomous-Commons-Dedication", in each case regardless of
+-       case. Line breaks, indentation and markup are not modifications. The
+-       following are not modified texts and anyone may distribute them:
++  10.5 Anyone may copy and distribute this text verbatim. Anyone may freely
++       modify this text. Modified texts may be distributed under any name and
++       identifier, but never under a name containing "Autonomous Commons
++       Dedication" or an identifier containing "ACD-" followed by a digit or
++       containing "Autonomous-Commons-Dedication", in each case regardless of
++       case. Identifying the source in a comparison or change history is not by
++       itself naming the modified text. Line breaks, indentation and markup are
++       not modifications. The following are not modified texts and anyone may
++       distribute them:
+
