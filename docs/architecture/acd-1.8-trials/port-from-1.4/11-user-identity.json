@@ -1,0 +1,25 @@
+{
+  "id": "ACD-PORT18-11",
+  "topic": "OSD 5・個人と集団",
+  "question": "自動処理の委託元に対する許諾と配布サーバーへの接続を分ける",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission-osd.md",
+  "source_lines": [
+    100,
+    103
+  ],
+  "predecessor_index": 1183,
+  "predecessor_sha256": "75bf820478a292127058a346337a984289d70d670d302ce72a0ce4539afe0fa0",
+  "context_sha256": "60f1b1d4652ede4bd7188b2cc81fa90241df802c00968d4d9bc83ecc8990725e",
+  "before": "- **OSD 5 (No discrimination against persons or groups).** <a id=\"acd-osd-5-rationale\"></a>[Reviewer objection](#acd-osd-5-objection). §4.3 states the licence is not\n  conditioned \"on the identity, character, size, revenue, or purpose of the user, on the scale of use or the number of users served, or on any restriction as to\n  persons, groups, technologies, endeavours, or jurisdictions.\" §2.3 adds that the grant takes\n  effect without any act of acceptance, while §§1.6 and 4.1 identify the recipient and grant the licence. A large commercial operator and a volunteer receive the same grant. Access to a particular distributor's server is a separate question. The annotation to OSD 5 lets a licence warn about export restrictions but not incorporate them; ACD-1.4 does neither. What that costs, and what a Dedicator who must block some downloads has promised, is answered in [`review-responses-clauses-2.md`](ACD-1.0.review-responses-clauses-2.md) (the question on export control and sanctions).",
+  "after": "- **OSD 5 (No discrimination against persons or groups).** <a id=\"acd-osd-5-rationale\"></a>[Reviewer objection](#acd-osd-5-objection). Under §1.4 a person falls within You even before exercising a permission. A permission exercised by an automated system also extends to its operator and whoever it acts for. A volunteer and a corporation using the same contractor face no identity or scale test (§4.2). Section 2.4 gives each person a direct grant. Access to a particular server is a separate question.",
+  "reason": "旧版は行使者を軸に受け手を説明しますが、試案は権利をまだ行使していない者を含みます。受託会社だけが権利を持つという誤読を防ぎます。",
+  "control": "同じ処理をボランティアが実行した場合と委託先の自動処理が実行した場合で、運営者と委託元の範囲を確かめること。",
+  "clauses": {
+    "1.4": "6b2a59395b7cc21a332bf371069d1851f059b6818751fa620c56daa148ee253b",
+    "4.2": "6b6b9304a02dc90c01e29e6ec7237891a5b9fbec7b0866c73aceb368ee35bfa2",
+    "2.4": "3ebadf25491ca0ae9b9c3dcb17b1135f522d3bbba3076cf2d029e96045a689b1"
+  }
+}
