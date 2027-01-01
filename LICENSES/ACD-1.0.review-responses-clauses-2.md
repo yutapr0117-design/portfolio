@@ -354,9 +354,9 @@ of copyright** or words of the same purport **that such person knows to be false
 
 > **English:**
 >
-> **The asymmetry is real.** Sections 13 and 14 of ACD-1.4 protect the Dedicator and nobody else. A
+> **The asymmetry is real.** Sections 13.2 and 14.1 of ACD-1.4 expressly name the Dedicator. Section 13.1 describes the Work as provided without warranty and leaves the provider unnamed. We would not infer a general liability shield for every intermediary from that passive wording. A
 > person who applies the Dedication to changes of their own becomes a Dedicator as to those changes
-> (§1.4, §16.3) and is protected as one. A person who only passes the Work on is not protected. That
+> (§1.4, §16.3) and is protected as one. A person who only passes the Work on has no express assurance of equivalent protection. That
 > person may add a disclaimer of their own (§4.5); where they add none, the law of each place decides
 > what they answer for. Most other one-sided provisions run against the Dedicator: §3 gives up
 > rights, §§4 and 8 grant them, §12 gives up the enforcement of moral rights, and under §§10.1 and
