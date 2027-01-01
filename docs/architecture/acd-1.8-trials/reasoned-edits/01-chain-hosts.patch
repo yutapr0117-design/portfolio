@@ -1,0 +1,48 @@
+ACD 1.8 working text | ACD-REASON18-01 | Section 2.3(a)
+接続仕様が二つ連なるだけで最終機器まで特許許諾が広がるかを明確にする
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L164-L167
+新規基準 3・7 | https://opensource.org/licenses/review-process
+Comparator  https://opensource.org/license/upl-1.0
+
+Problem
+ライブラリAは中継器Bを、Bは機器Cを指定する。AとCを併用して初めて侵害するとき、二つの指定だけでAがCとの使用を予定したと言えるか。
+
+Reading for review
+Test the end-to-end use. A bridge between interfaces does not itself document
+the final configuration. A manual for A describing operation with C through B
+supplies different evidence. Compare the UPL route that names Larger Works in a
+file.
+
+Cost and counterexample
+Users of a generic adapter lose a possible inference from compatibility alone.
+Do not require direct attachment, a named device or a written list. Routinely
+expected use through the adapter must remain capable of qualifying.
+
+採否の判断
+中継仕様だけの例に、Aの通常の用途としてCを利用する事実を一つ加える。直接接続も名指しもなく合理的な予想が成り立つ余地を残す。
+
+Trial word count  5249 -> 5257 (+8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/01-chain-hosts.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -163,6 +163,7 @@
+
+-       (a)  as to the Work or anything derived from it, where the infringement
+-            is caused by subject matter in the Work, alone or combined with
+-            material with which it is designed, documented, or reasonably
+-            expected to be used; or
++       (a)  as to the Work or anything derived from it, where subject matter in
++            the Work causes the infringement alone or combined with material
++            with which it is designed, documented, or reasonably expected to be
++            used. Compatibility through an intermediary alone does not establish
++            that expectation; or
+
