@@ -271,6 +271,10 @@ def permit_count(s: str) -> int:
     0
     >>> permit_count("an act that this Dedication permits may accept it")
     0
+    >>> permit_count("Distribution is" + chr(10) + "   permitted.")
+    1
+    >>> permit_count("a right which a licensee is" + chr(10) + "permitted to use")
+    0
     >>> permit_count("You may distribute the Work")
     1
 
@@ -281,6 +285,7 @@ def permit_count(s: str) -> int:
     >>> permit_count("in which they hold or may hold rights")
     0
     """
+    s = " ".join(s.split())
     return len(_PERMIT.findall(_MAY_CHAR.sub(" ", _REL_PERMIT.sub(" ", _AS_MAY.sub(" ", s)))))
 
 
