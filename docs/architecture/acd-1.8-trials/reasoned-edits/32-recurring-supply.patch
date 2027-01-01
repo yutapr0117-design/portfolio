@@ -1,0 +1,44 @@
+ACD 1.8 working text | ACD-REASON18-32 | Section 5.4(c)
+更新の配信が終わった後も手元の版を使うための継続料を切り分ける
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L341-L343
+OSD 1・8 | https://opensource.org/osd
+
+Problem
+月額契約を解約すると、次版の配信が止まると同時に、受領済み版の実行にも更新料を要求される。継続提供と継続利用を同じ対価にまとめたときの境界が必要になる。
+
+Reading for review
+The supplier can stop delivering new releases when the service ends. Test
+whether the payment is also demanded to permit continued local use of the old
+release. An existing debt for delivery is a separate question.
+
+Cost and counterexample
+A vendor may have to separate subscription components. Recipients gain no right
+to future updates, continued hosting or release of a new build. Preserve
+collection of a genuine unpaid instalment for the copy.
+
+採否の判断
+残った分割代金の回収、将来の更新停止、支払い済み旧版を動かすためだけの料金の三つを区別する。最後だけをこの例外から外す。
+
+Trial word count  5249 -> 5256 (+7)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/32-recurring-supply.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -340,5 +340,6 @@
+
+-       (c)  a payment You agreed to make for a copy that the Dedicator provides
+-            or for a service of the Dedicator, in either case not for permission
+-            to use the Work; or
++       (c)  an agreed charge for a copy the Dedicator supplies or for the
++            Dedicator's service, including delivery of updates, except to the
++            extent charged for permission to use the Work, including continued
++            use of a copy already supplied; or
+
