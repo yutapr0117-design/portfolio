@@ -1,0 +1,27 @@
+{
+  "id": "ACD-PORT18-09",
+  "topic": "OSD 3・派生物",
+  "question": "改変版を同一条件で配る場合に変更者が付与できる範囲を示す",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    205,
+    205
+  ],
+  "predecessor_index": 1625,
+  "predecessor_sha256": "0be21a4b96838a39224f6f12d058360a523fc8453e97e22f28a2f3f125858ed0",
+  "context_sha256": "97b6d8cf8d63b1387a81d28fb9d05e881f487a3f063e6ad332b1f98729bfc604",
+  "before": "- OSD 3: §4.2 grants adaptation, modification and derivative works expressly; §4.3 attaches no condition to them; §4.5 lets them be distributed *\"under any terms You choose\"*, except that a Dedicator may not impose on its own material what §5 forbids. Second limb (*\"under the same terms as the license of the original software\"*): §4.5 covers it, and §16.3 lets anyone apply this text to material in which they hold or may hold rights of their own, so a derived work may carry ACD-1.4 itself.",
+  "after": "- OSD 3 — Section 2.2 permits modification and distribution of adaptations. A modifier can use the same terms for their own changes (§§10.2 and 10.3). The original grant continues under §4.3 even when the modifier chooses different terms for the changes. The distribution choice does not release a Dedicator from §5.1.",
+  "reason": "1.4の後半の説明を残すと、1.8の改変許可に1.4の適用手順を結び付けてしまいます。変更者が原作者の権利も再献呈するとの誤読も防ぐ必要があります。",
+  "control": "改変者が自分の差分に同じ版を適用できること、上流からの許諾の存続と追加条件への制限を一つの例で追えること。",
+  "clauses": {
+    "2.2": "155812ae202bfc1f1cbad340e1551a5d37c9839d98c3d714f59784590bd5f4d0",
+    "4.3": "ca72d08c222ed0872bc0771c1aaf0ffee31ba390cd2974606103e180fe7e9be7",
+    "10.3": "229b49f8eef62e9a2b12d48fdf0fd57f25779d25bef5538f0b3a5ddfffb1cde0",
+    "10.2": "fb38bf786dcfa66b035c705ee9b823442971bd8ca4cfa5fc57500a8f0d2482c2",
+    "5.1": "dbcd12eb33651ee396c28d41af291b52007c3cbe423c29da1517092ba235ca21"
+  }
+}
