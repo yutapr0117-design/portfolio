@@ -16,9 +16,9 @@ these systems would recognise their own acts in the words.
 
 **Which text.** Clause numbers and quotations are ACD-1.4's (fixed on 2026-11-23; "the 1.4 draft" below
 is that text before it was fixed, and the quotations were checked against the fixed text on 2026-11-24).
-The five questions are put on the 1.4 text, the version to be submitted. The table sets it beside the
-**ACD-1.7 draft** ([`ACD-1.7-DRAFT.txt`](ACD-1.7-DRAFT.txt)), the text proposed to take its place. The one-time
-reading that has to come first has not happened, and the draft can still change. This repository applies
+Answer for ACD-1.4, the current submission target. The comparison column describes the
+**ACD-1.7 draft** ([`ACD-1.7-DRAFT.txt`](ACD-1.7-DRAFT.txt)). The [plan for 1.8](REVIEWERS.md#which-text-you-are-looking-at)
+requires a separate reading of any changed language. This repository applies
 ACD-1.6, which uses the same clause numbers as the draft and, in the clauses cited here, words that differ
 in places. An answer about any of the three is useful if it names the version. *(Changed 2026-12-26: until
 then the third column cited ACD-1.5, which will not be submitted and has not been applied here since 2026-12-25.)*
