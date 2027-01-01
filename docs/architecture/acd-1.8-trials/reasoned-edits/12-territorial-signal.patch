@@ -1,0 +1,49 @@
+ACD 1.8 working text | ACD-REASON18-12 | Section 1.10
+特定地域での学習だけを拒む表示にも留保の定義を適用する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L91-L96
+OSD 5・6 | https://opensource.org/osd
+
+Problem
+許諾者が地域Rを除いて学習可と表示した。全面的な拒絶だけをReservationと読むと、Rの利用者には§3.1の撤回と不援用が届くか判然としない。
+
+Reading for review
+Classify a purported rights restriction before asking who can withdraw it. A
+regional label limiting the availability of a server may address supply alone.
+Section 3.1 concerns the signal as a reservation of rights.
+
+Cost and counterexample
+A publisher may lose the ability to rely on a narrow opt-out. A notice reporting
+an independent legal restriction is different from a rightsholder choosing to
+withhold permission.
+
+採否の判断
+同じ地域名を含む二行のうち、許諾者自身の留保だけを扱う。外部法令の紹介やサーバー設置地域の表示まで撤回する結論なら棄却する。
+
+Trial word count  5249 -> 5257 (+8)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/12-territorial-signal.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -90,8 +90,8 @@
+
+-  1.10 "Reservation" means any measure (including acts, notices, metadata,
+-       protocol elements, signals and contractual terms) whereby a rightsholder
+-       purports to withhold, or opt out of, permission for text and data mining
+-       or for the development of a machine learning model. Reservations include
+-       those under Article 4(3) of Directive (EU) 2019/790 or laws of similar
+-       effect.
++  1.10 "Reservation" means any measure by which a rightsholder purports to
++       withhold or opt out of permission for text and data mining or the
++       development of a machine learning model, even for a subset of uses, users
++       or territories. Measures include acts, notices, metadata, protocol
++       elements, signals and contract terms. Reservations include those under
++       Article 4(3) of Directive (EU) 2019/790 or similar laws.
+
