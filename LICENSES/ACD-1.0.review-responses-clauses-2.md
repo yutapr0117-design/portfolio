@@ -525,7 +525,7 @@ Piana 氏の 2024-04-20 の指摘（個人の資格・異議ではないと添�
 > holds the grant, because it does not travel through a chain of assent. This is the same structure
 > that MIT-0 and 0BSD rely on, both approved. Losing the notice does
 > not create a new condition under the Dedication. It can, however, deprive a
-> recipient of evidence identifying the Work, its Dedicator and the grant.
+> recipient of evidence identifying the Work, its Dedicator and the grant. Suppose an archive log proves the exact ACD-1.4 identifier accompanied the download. That may help identify the applicable text under §16.2. It does not show that the recipient saw the warranty exclusion in §13.1 before relying on the software.
 > The chain-of-custody answer above accepts the same cost for §8.1: the recipient
 > may need to show the connection to subject matter the Dedicator made available.
 > Stating an unconditional grant does not supply that missing provenance.
