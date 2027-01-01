@@ -79,6 +79,8 @@ model, the prompts and configuration, and any tool code that was generated. §1.
 object code, documentation, data, metadata"* separately, so say whether you would call generated code
 data, an output, or neither. *(Last two sentences added 2026-12-24.)*
 
+Consider a tokenizer that keeps the old vocabulary, adds tokens from the Work and renumbers every token by frequency in the combined corpus. Which of the spellings, counts and assignments of numbers would you describe as resulting from processing the Work? A new file date tells us little about an unchanged spelling. What would the before and after tables let you establish?
+
 ## 3. Can anyone tell whether a model's feature "results from" the Work? (§8.4)
 
 §8.4 reaches a patent claim *"only where the feature that infringes it results, in whole or in
