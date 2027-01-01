@@ -1,0 +1,46 @@
+ACD 1.8 working text | ACD-REASON18-37 | Section 6.2
+開発元の改称後も当時の名称で出所を記載できる範囲を示す
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L382-L385
+OSD 4・8 | https://opensource.org/osd
+
+Problem
+会社名と製品名が変わり、旧名称は別会社が使い始めた。公開時の履歴に残す記載と、新しい配布物の現在の提供者を示す表示の区別が必要になる。
+
+Reading for review
+Use the source’s historical name to identify a release accurately. Section
+5.4(a) refers back to this description, so the example can also affect the
+covenant analysis. A present-day endorsement remains a different assertion.
+
+Cost and counterexample
+A former rights holder loses an argument for removing accurate history under
+this text. A new holder of the name may have independent rights, and the example
+gives no assurance against those rights.
+
+採否の判断
+公開年を添えた旧社名の沿革と、新会社が現在の提供元だとする表示を区別する。新しい商標権者を拘束したことにしない。
+
+Trial word count  5249 -> 5262 (+13)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/37-former-name.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -381,6 +381,7 @@
+
+-  6.2  This Dedication grants no right in a trademark, trade name, logo, or
+-       personal name. Section 6.2 does not restrict nominative reference,
+-       including stating truthfully what the Work is, where it came from, and
+-       who made it.
++  6.2  This Dedication grants no right in a trademark, trade name, logo, or
++       personal name. Section 6.2 does not restrict nominative reference,
++       including stating truthfully what the Work is, where it came from and who
++       made it, including identifying a source by the name it used at the
++       relevant time.
+
