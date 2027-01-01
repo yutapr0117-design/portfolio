@@ -219,6 +219,19 @@ criterion met. MIT-0 and 0BSD supply examples of approved texts without notice-r
 the resulting evidentiary cost remains recorded as an adverse fact. This does not predict which
 criterion a reviewer will question, or displace the other open issues in the bottleneck register.
 
+**Can a mirror keep both the copyright notice and the ACD tag and still mislead a user about patents?**
+Yes. Compare two alternative first releases by the same sole owner. Both mark the package ACD-1.4.
+Only the second includes a separate notice placing the independent codec under [0BSD](https://opensource.org/license/0bsd) alone.
+A mirror omits that sheet. The files, copyright lines and package tag now look identical.
+The [OSI FAQ](https://opensource.org/faq) recommends keeping copyright notices for provenance. Even doing so cannot reconstruct the missing scope decision.
+
+Suppose running the codec alone would infringe the owner's claim solely because of code in that file.
+In the first release the codec is a [separable part](ACD-1.4.txt#L140-L141). On our reading of [§8.1](ACD-1.4.txt#L388-L395),
+a user who gets the codec from the mirror has the patent licence. Losing it solely because of the delivery route would raise the OSD 7 objection in E89 below.
+In the second, the [narrower notice](ACD-1.4.txt#L653-L661) excluded the codec from the start (E90).
+No ACD patent grant for that use arose even for direct recipients. 0BSD has no express patent clause. We draw no conclusion about implied rights.
+Check the owner's original package **including separate notices** before relying on the tag. That evidence check adds no acceptance step under [§2.3](ACD-1.4.txt#L149-L152).
+
 #### 3b-i. The wide reading of OSD 5, applied
 
 A criterion is a text, and the people who vote are still arguing about how wide some of them
