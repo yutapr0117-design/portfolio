@@ -1,0 +1,51 @@
+ACD 1.8 working text | ACD-REASON18-14 | Section 1.12
+一つの法律が複数の後継法に分かれたときの参照範囲を絞る
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L114-L119
+新規基準 3・8 | https://opensource.org/licenses/review-process
+
+Problem
+採掘の権利留保と行政報告を別々の新法に移す場合、replacement versions だけでは、§1.10の例示から無関係な報告制度まで参照するのか不明瞭になる。
+
+Reading for review
+Follow the subject through a legislative split. The example of a mining
+reservation need not import a separate reporting regime. A newly drafted
+reservation can still fall within the operative definition even without formal
+legislative succession.
+
+Cost and counterexample
+A reader must identify the subject of a reference instead of following the title
+of a statute. A new rule without a clear predecessor may be harder to
+characterise. External law remains independently applicable.
+
+採否の判断
+後継法が一つでも二つでも同じ留保を扱い、無関係の行政報告をACDの利用条件として組み込まない。
+
+Trial word count  5249 -> 5258 (+9)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/14-replacement-statutes.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -113,8 +113,9 @@
+
+-  1.12 The singular includes the plural and the reverse; "person" includes an
+-       entity, and so do "anyone", "everyone", "someone", and "whoever";
+-       "patent" includes a utility model and a registered design, and the design
+-       that a registered design protects is its claim; "include", "including",
+-       and "in particular" are non-exhaustive. Laws include their amended and
+-       replacement versions. In this Dedication, use of the Work or of a Result
++  1.12 The singular includes the plural and conversely. A "person" includes an
++       entity, as do "anyone", "everyone", "someone" and "whoever". A "patent"
++       includes a utility model and a registered design. The claim of a
++       registered design is the design it protects. "Include", "including" and
++       "in particular" are non-exhaustive. A reference to a law follows
++       amendments and replacements only as to the subject referred to. In this
++       Dedication, use of the Work or of a Result
+        includes every act that Section 2.2 or 2.3 names. A time stated by
