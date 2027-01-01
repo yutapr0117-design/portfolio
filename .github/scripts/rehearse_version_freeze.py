@@ -429,12 +429,12 @@ def historical_rewrite_paths(tree: Path, paths: list[str], nxt_draft: str, today
     >>> import tempfile
     >>> with tempfile.TemporaryDirectory() as directory:
     ...     root = Path(directory)
-    ...     (root / "round.txt").write_text("**2026-12-01 追記**: ACD-9.10-DRAFT.txt\\n", encoding="utf-8")
+    ...     (root / "round.txt").write_text("**2026-12-01 追記**: ACD-9.10-DRAFT.txt\n", encoding="utf-8")
     ...     historical_rewrite_paths(root, ["round.txt"], "ACD-9.10-DRAFT.txt", "2026-12-15")
     ['round.txt:1 (2026-12-01)']
     >>> with tempfile.TemporaryDirectory() as directory:
     ...     root = Path(directory)
-    ...     (root / "round.txt").write_text("**2026-12-20 追記**: ACD-9.10-DRAFT.txt\\n", encoding="utf-8")
+    ...     (root / "round.txt").write_text("**2026-12-20 追記**: ACD-9.10-DRAFT.txt\n", encoding="utf-8")
     ...     historical_rewrite_paths(root, ["round.txt"], "ACD-9.10-DRAFT.txt", "2026-12-15")
     []
     """
@@ -444,7 +444,7 @@ def historical_rewrite_paths(tree: Path, paths: list[str], nxt_draft: str, today
         if not path.exists():
             continue
         try:
-            lines = path.read_text(encoding="utf-8").split("\\n")
+            lines = path.read_text(encoding="utf-8").split("\n")
         except UnicodeDecodeError:
             continue
         for n, line in enumerate(lines, 1):
