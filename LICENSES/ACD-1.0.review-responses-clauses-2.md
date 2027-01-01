@@ -309,7 +309,7 @@ of copyright** or words of the same purport **that such person knows to be false
 > Section 2.7 says that the Dedication "reaches only rights the Dedicator holds, now or in future", and
 > Section 11.4 that it grants no permission under "any right held by a person other than the
 > Dedicator". If a company applies ACD-1.4 to material whose author kept the moral rights, the waiver,
-> the covenant and the consent in Section 12 are the company's. The author's rights stay with the
+> the covenant and the consent in Section 12 are the company's. Suppose the author separately consents to translation alone. Check that consent for its own scope. It does not by itself establish a separate application of ACD or a patent grant by the author. The author's rights stay with the
 > author.
 >
 > **How often two people are involved depends on the law and on the contract.**
