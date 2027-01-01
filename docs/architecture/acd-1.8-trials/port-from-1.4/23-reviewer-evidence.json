@@ -1,0 +1,25 @@
+{
+  "id": "ACD-PORT18-23",
+  "topic": "新規基準7・先例の射程",
+  "question": "特許範囲について過去の発言を試案の承認根拠に転用しない",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.submission.md",
+  "source_lines": [
+    237,
+    237
+  ],
+  "predecessor_index": 1642,
+  "predecessor_sha256": "44850208aff3eae497b5f2f85b3153fd0ed3963e4eb9415e1ef84954dc6be55b",
+  "context_sha256": "53b5940ef999d95e01d877ddf31507a9b7992bb5906c65018109db77e967abca",
+  "before": "- Patent scope, the grant for the Work (§8.1): it reaches claims the Dedicator owns or controls (§8.5) where the infringement is caused by *\"subject matter contained in the Work as made available by the Dedicator\"*. Two participants have described a limit of that kind, in other words. Bruce Perens, asked about a CC0 with a patent grant added, recommended a grant of patents *\"necessarily practiced in the work as issued by the grantor\"* (`license-discuss`, 2024-04-06; `ACD-1.0.review-corpus.md` §1.79). Pamela Chestek, in their personal capacity, wrote on 2025-02-14 that OSI will accept a grant [*\"limited to only the claims that are necessarily infringed by the patentee's contribution (alone or in combination with the preexisting software) and temporally limited to only what was granted at the time of the contribution\"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90). Do not call §8.1 the same limit: it says *caused by*, not *necessarily*, and it covers claims acquired later (*\"now or in future\"*). The wording dates from 2026-08-23, before either message had been read (repository history).",
+  "after": "- Patent scope for the Work (§2.3(a)) depends on control at application or later (§1.7) and infringement caused by the subject matter alone or in a designed, documented or reasonably expected combination. Two earlier comments concerned narrower formulations. Bruce Perens, asked about a CC0 with a patent grant added, recommended a grant of patents *\"necessarily practiced in the work as issued by the grantor\"* (`license-discuss`, 2024-04-06, `ACD-1.0.review-corpus.md` section 1.79). Pamela Chestek, in their personal capacity, wrote on 2025-02-14 that OSI will accept a grant [*\"limited to only the claims that are necessarily infringed by the patentee's contribution (alone or in combination with the preexisting software) and temporally limited to only what was granted at the time of the contribution\"*](rounds/2025-02-license-review-mgb-chestek-combination-temporal-limit-observed.txt#L87-L90). The cited views concern other wording. Neither establishes acceptance of later control or the expected-combination test. The separate covenant in §2.5(b) requires its own analysis.",
+  "reason": "提出資料の改訂で旧表の対照文が消えました。必要侵害に限る見解を、後日管理する請求項や合理的に予期された組合せにまで及ぶ試案の支持と読ませない修正が必要です。",
+  "control": "既存の二つの発言と原典リンクを残し、管理権限の時点、組合せ、必要侵害の違いを列挙して支持の推認を避けること。",
+  "clauses": {
+    "2.3": "343ccbaca0c651c3d6fe7df8eb559e51a270be80bff2344e90732147490f5dc3",
+    "1.7": "420c58c1cfce63c03c58c8df52a00b3c95ece0680d62a8167947fbfac8413eff",
+    "2.5": "7b28947e38215f1db3c1e2d4a60f6e7cc2635755613c571ad1f0297d7dd3bf47"
+  }
+}
