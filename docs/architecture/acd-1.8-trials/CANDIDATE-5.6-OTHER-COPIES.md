@@ -63,6 +63,16 @@
 - 関連会社や再販業者が、自分の名で課す規約（7.2 は移った権利の分だけを縛る）。
 - 役務に接続する道具としての P の使い方。候補は、接続する分だけ規約に残す。
 
+**改変したサービスの遠隔利用者はソースを請求できるか**
+
+自社で変更した検索プログラムをサーバで動かし、利用者には検索結果だけを返す。[AGPLv3 §13](https://opensource.org/license/agpl-3.0) の前提を満たせば、その改変版とネットワーク越しに対話する全利用者に対応ソース取得の機会を提示する。
+
+1.8 の 4.2・8.1 から同じ提供義務は導けない。利用者が別の経路で Work を得た時には、献呈者の役務規約でその写しの変更を禁じる問題が 5.6 に残る。
+
+結果だけの利用者と別経路で写しを得た利用者を分ける。遠隔でのソース還元が採用の必須条件なら、5.6 を足してもその要件を満たさないと記す。
+
+[新規基準 7・既存ライセンスとの差](https://opensource.org/licenses/review-process) · [#22414](https://github.com/yutapr0117-design/portfolio/pull/22414) の試作 [L274–286](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L274-L286) · [L345–358](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L345-L358) · [L455–458](https://github.com/yutapr0117-design/portfolio/blob/5684b8d57c6bdedc66a567781e1f32031ebafdf3/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L455-L458)（追加検討・未採用）
+
 ## 逆側
 
 - **44 語は、議題 200 が減らした 31 語より多い。** 決める側は長さを費用と見る。
