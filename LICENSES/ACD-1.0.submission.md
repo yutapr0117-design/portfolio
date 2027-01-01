@@ -549,7 +549,7 @@ Explanations alone, however good, would put ACD in the same column.
 **What happens to a comment.**
 
 1. The reply opens with what will change, or, if nothing will, with what that costs and who bears it.
-2. A defect in the frozen text gets a numbered entry in [`ACD-1.0.errata.md`](ACD-1.0.errata.md), whoever found it.
+2. Identify the affected version and the origin of the wording. Under [the freeze record](FROZEN.md), record wording shared with 1.0 in the [errata](ACD-1.0.errata.md) and wording introduced by a successor in the [self-audit](ACD-1.1-SELF-AUDIT.md), as for ACD-1.4 §11.4 at §3zd. Link an existing entry if the same defect is raised again, whoever found it.
 3. If words must change, the changes are gathered, 1.4 is withdrawn, and one new version is submitted with a redline.
    That is the order Chestek gave another submitter on 2026-03-15: [*"withdraw the previous version and resubmit a newer"*](rounds/2026-03-license-review-ai-mit-chestek-withdraw-and-resubmit-observed.txt#L25-L28)
    one, after waiting for more comments, *"so you can do it cumulatively"*.
