@@ -1,0 +1,26 @@
+{
+  "id": "ACD-PORT18-06",
+  "topic": "新規基準2・寄与者と利用者",
+  "question": "寄与時の出所確認と利用を縛る追加契約の扱いを区別する",
+  "author": "OpenAI Codex (ChatGPT) · AI-generated",
+  "status": "Internal 1.8 trial fragment only. No change of submission target.",
+  "base": "cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e",
+  "file": "ACD-1.0.objection-map-reasoning.md",
+  "source_lines": [
+    95,
+    95
+  ],
+  "predecessor_index": 171,
+  "predecessor_sha256": "029ea8aad23a70151b9695a6f6b490cc3eb5076ce56f4ea9410b76dec1f86f6f",
+  "context_sha256": "7071433c24a5fa69669101280e1f43e92a1ba7d6d8369f3312a78ecfcea9c0c0",
+  "before": "§2.6 is inbound=outbound and leaves the rest to project governance. It also makes a contributor a Dedicator as to that Contribution, unless they state otherwise at the time of submission, which asks more than the usual clause *(2026-11-29: matched to the ACD-1.4 text.)*",
+  "after": "A qualifying Contribution takes the same terms under §10.4, subject to the stated exclusions. A provenance undertaking about the submission may fit §5.4(d) and does not by itself displace that route (§1.11). A restriction on commercial use of a Result falls outside that exception to §5.1. The contributor therefore has a distinct role even with identical incoming and outgoing terms.",
+  "reason": "寄与時の契約をすべてプロジェクト運営に委ねる旧説明では、寄与の出所を尋ねる条件と利用分野を制約する条件の差が消えます。",
+  "control": "同じ寄与に対して出所の申告だけを求める場合と、Resultの商用利用禁止を求める場合を比較し、§5.4(d)だけで別ライセンス扱いにならないことを示すこと。",
+  "clauses": {
+    "1.11": "a4f8ce7211683882a7b6bd87320c49eaa435033d689b8453d8240d8dc3afd7bb",
+    "10.4": "abdb18eadb6d2b3078d8a5058abcfd2d98a9fbcce188a180ac20284d18bbf1de",
+    "5.4": "90d8ff2bb23be52d2c41676ac0fd59949cb0e479237de2eebae0701eb1924c0d",
+    "5.1": "dbcd12eb33651ee396c28d41af291b52007c3cbe423c29da1517092ba235ca21"
+  }
+}
