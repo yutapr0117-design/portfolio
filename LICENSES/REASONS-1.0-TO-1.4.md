@@ -55,7 +55,7 @@ Each clause of ACD-1.4 that differs from ACD-1.0, in the order of ACD-1.4, with 
 ### Section 1.9
 
 - `… Dedicator or to a repository or [-forum-] {+forum, in either case offering+} the [-Dedicator maintains,-] {+Work with a notice of this Dedication to the public or to those invited to contribute,+} for inclusion in the Work. A …`
-- Changes: [1.1#7](#v11-7), [1.4#5](#v14-5), [1.4#8](#v14-8), [1.4#60](#v14-60), [1.4#66](#v14-66)
+- Changes: [1.1#7](#v11-7), [1.4#5](#v14-5), [1.4#8](#v14-8), [1.4#60](#v14-60), [1.4#66](#v14-66) · [1.0 §1.9](ACD-1.0.txt#L90-L96) asks who maintains the forum. [1.4 §1.9](ACD-1.4.txt#L121-L128) asks how the Work is offered. If an independent forum shows the notice only to invitees, when does an intended patch trigger [§2.6](ACD-1.4.txt#L168-L182)?
 
 ### Section 2.2
 
