@@ -1,0 +1,46 @@
+ACD 1.8 working text | ACD-REASON18-43 | Section 8.1
+防御義務がないことを、利用者の防御費用を肩代わりさせる権限と区別する
+
+Proposed wording only. No vote, adoption, submission or legal review.
+Prepared by OpenAI Codex (ChatGPT) · AI-generated
+Base cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e
+Source https://github.com/yutapr0117-design/portfolio/blob/cf5664b5e42dc62ab96d901abc5bd9a5ea8eb14e/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt#L462-L465
+新規基準 2・3 | https://opensource.org/licenses/review-process
+
+Problem
+別の権利者が販売事業者を訴えた。defend the Work の対象が曖昧で、事業者を代理して防御する義務や、逆に事業者が献呈者の訴訟費用を負う義務を読み込む余地がある。
+
+Reading for review
+Read the clause together with Section 4.1. A suit against a distributor does not
+itself allocate defence costs to either side. The separate covenant against
+assisting a claimant in Section 2.5 can still operate.
+
+Cost and counterexample
+A distributor loses any argument for affirmative defence assistance based on
+this instrument. Preserve separately negotiated undertakings and any liability
+under Section 8.2(c).
+
+採否の判断
+第三者訴訟への防御費を負担しないことと、献呈者がその第三者を任意に助けてよいことを混同しない。独立した補償契約には触れない。
+
+Trial word count  5249 -> 5255 (+6)
+From a clean checkout of the base, preview with
+git apply --check docs/architecture/acd-1.8-trials/reasoned-edits/43-defence-costs.patch
+
+---
+
+diff --git a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+--- a/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
++++ b/docs/architecture/acd-1.8-trials/ACD-1.8-DRAFT.txt
+@@ -461,6 +461,7 @@
+        HOLDING OF SUCH A RIGHT, OR ANY SECTION'S EFFECTIVENESS IN ANY
+-       JURISDICTION. Section 8.1 does not limit Section 5.3 or the reliance that
+-       Section 7.1 invites, and neither of those Sections warrants that any
+-       Section is effective. The Dedicator need not maintain, support, defend or
+-       keep available the Work.
++       JURISDICTION. Section 8.1 limits neither Section 5.3 nor the reliance
++       Section 7.1 invites. Neither Section warrants effectiveness. The
++       Dedicator need not maintain, support, defend or keep available the Work.
++       Neither You nor the Dedicator must conduct or fund the other's defence
++       under this Dedication.
+
