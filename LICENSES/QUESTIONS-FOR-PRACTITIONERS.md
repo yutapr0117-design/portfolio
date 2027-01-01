@@ -92,6 +92,8 @@ content? Consider a feature present in the base checkpoint before fine-tuning on
 
 For an example under §8.4, describe the observable behaviour and the evidence linking it to particular content. If the example assumes that this behaviour infringes a patent claim, identify that as an assumption so a legal reviewer can examine it separately.
 
+**Which object is being distributed?** Take a generated patch offered on its own and then the Work with the patch applied. Identify the alleged feature in each and the operation that added it. [Section 8.4](ACD-1.4.txt#L417-L425) routes a feature added to the Work to [§8.1](ACD-1.4.txt#L388-L395) alone. What evidence would locate the cause of infringement in the Work as originally supplied?
+
 ## 4. Which signals would your crawler or loader read as an opt-out? (§6.2, §6.3)
 
 §6.2 says that *"no notice, marking, metadata, protocol element, header, robots directive, or
