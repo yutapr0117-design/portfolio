@@ -41,7 +41,7 @@ canonical-ref: LICENSES/ACD-1.4.txt (出す版・答えはこの本文に当て�
 
 ### A2. 通知や帰属表示を残す必要はあるか
 
-> **English:** No. Section 10.2 says in terms that You need not give attribution, reproduce any
+> **English:** No for a recipient under ACD-1.4. For a bundled component covered by other terms, check its own notice requirements separately (§2.7). Section 10.2 says in terms that You need not give attribution, reproduce any
 > notice, state that the Work was modified, make source available, license anything under this
 > Dedication or any other terms, **retain this file**, or inform anyone of anything.
 
