@@ -379,7 +379,7 @@ narrows this part (trial T103).** §12.3 now reads *"they are given in respect o
 Dedicator has chosen to place in the commons for the purpose stated in Section 6"*: the purpose is set
 in a non-restrictive clause about why the Dedicator placed the Work, not about which acts the consent
 covers, so the reading that confines the consent to acts serving §6 is weaker. Whether a court in a
-jurisdiction that reads advance consents narrowly would still use the purpose that way is the open part.
+jurisdiction that reads advance consents narrowly would still use the purpose that way is the open part. Consider two illustrations by the same author, only one covered by the notice. A publisher crops the first and places it beside the intact second illustration. Which work does an objection to the combined presentation concern? Could the consent cover the crop while leaving a distinct objection concerning the second work open under §12.3?
 (d) Whether any jurisdiction treats Moral Rights as transferable yet requires a formality, such as
 a signed writing, for a waiver. In ACD-1.0 to 1.3, §12.2's covenant would not operate there, since its trigger was that
 the rights are personal, inalienable, or incapable of waiver, while §12.1's waiver, given without a
