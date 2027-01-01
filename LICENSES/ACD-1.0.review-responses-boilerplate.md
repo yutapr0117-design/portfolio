@@ -331,15 +331,12 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 
 > **English (ACD-1.4; reference material, the owner answers in their own words):**
 >
-> The point was made about another licence, the "Irrevocable MIT License", in August 2025, not
-> about ACD. McCoy Smith, now chair of OSI's License Committee, wrote that
-> [*"Making a license irrevocable is fine, and many OSI licenses do that"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L20),
-> and then: [*"Since the license already says it is irrevocable, saying the copyright"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L31-L32)
-> *"holders "many not revoke" is surplusage."* Pamela Chestek, a former chair, agreed. For her, all that would need to be done was to
-> [*"insert the words "perpetual" and"*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L25-L26)
-> *""irrevocable" in the grant language."*
+> In August 2025, on the Irrevocable MIT License (MIT-I), McCoy Smith wrote [*"Making a license irrevocable is fine, and many OSI licenses do that"*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L21).
+> Smith then wrote [*"Since the license already says it is irrevocable, saying the copyright holders "many not revoke" is surplusage."*](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L31-L32) (“many” as written).
+> Pamela Chestek suggested [*"insert the words "perpetual" and "irrevocable" in the grant language."*](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L25-L26)
+> Both were discussing MIT-I, not ACD.
 >
-> **ACD-1.4 has those words in the grants, and says more around them.** The eight places, and what each adds:
+> **ACD-1.4 has those words in the grants.** The table’s reference to new terms concerns the Dedicator. [§2.2](ACD-1.4.txt#L143-L147) gives the Dedicator no authority to impose them on copies already made available. The separate promise and the distributor’s options are compared below.
 >
 > | Place in ACD-1.4 | What it adds |
 > | :-- | :-- |
@@ -361,11 +358,14 @@ Dedicator に残す方向へ使わないと述べていた。1.4 では §2.2 �
 > termination by the Dedicator. We found no place where the eight disagree. (§2.9 on insolvency and §10.3 on requests answer particular cases and
 > are not counted.) That is our reading; no lawyer has checked it. The text is frozen, so ACD-1.4 keeps the repetition.
 >
-> **What else was criticised there.** The proposed MIT-I paragraph reached back to earlier versions, forbade the holder to
-> modify the software or relicense it, and forbade removing it from public repositories to limit access. ACD-1.4 has no such rule
-> on earlier versions or on modifying, and §13.3 says that the Dedicator has no duty to [*"continue to make the Work available"*](ACD-1.4.txt#L579-L580). The
-> nearest thing here to the ban on relicensing is the half of §2.2 just named; it stops new terms on copies already made available, not
-> a later version under other terms.
+> **Can the same code travel under other terms?** The [MIT-I proposal](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L59-L64) referred to earlier versions released under those terms. [Smith](rounds/2025-08-license-review-mit-i-smith-may-not-revoke-surplusage-observed.txt#L34-L43) read a ban on modifying the software as an OSD 3 problem and asked whether “relicense” meant sublicensing or licensing on different terms.
+> [MIT](https://opensource.org/license/mit) already permits modification and sublicensing, subject to its notice condition. [ACD-1.4 §§4.1–4.3](ACD-1.4.txt#L222-L240) permit both without that condition.
+>
+> * A distributor who has dedicated nothing offers a modified release on terms forbidding further changes. [§§4.5–4.6](ACD-1.4.txt#L248-L263) allow that choice for what the distributor grants. The recipient still has direct permission to modify the original code [without acceptance](ACD-1.4.txt#L149-L152). Omitting the notice, as [§10.2](ACD-1.4.txt#L475-L478) allows, can make that permission harder to prove.
+> * The original Dedicator imposes the same ban by click-through on a later release combining the original code with a new module. [§5.2(b)](ACD-1.4.txt#L287-L293) commits the Dedicator to refrain from imposing it on the original code. [The closing paragraph of §5.2](ACD-1.4.txt#L314-L322) leaves terms confined to the new material outside the covenant if the module is outside the [Work](ACD-1.4.txt#L79-L82). A new version number alone changes neither result.
+>
+> A breach of that promise would still leave the separate question of contract enforceability. The [MIT-I removal clause](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L39-L45) concerned removal solely to limit access to previously distributed versions.
+> [ACD-1.4 §13.3](ACD-1.4.txt#L579-L580) requires no continued hosting. Taking down the repository does not withdraw permissions already granted ([§10.4](ACD-1.4.txt#L487-L490)).
 >
 > **What stays open.** [Chestek asked](rounds/2025-08-license-review-mit-i-chestek-surplusage-circular-perpetual-irrevocable-observed.txt#L26-L28) whether anyone tries to stop existing MIT recipients from continuing to use the software.
 > Josh Berkus called the wording for copies already distributed [*"a bit redundant"*](rounds/2025-08-license-review-mit-i-berkus-irrevocable-redundant-observed.txt#L32-L37).
