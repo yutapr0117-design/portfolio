@@ -41,8 +41,8 @@ Short identifier: Autonomous-Commons-Dedication-1.8
        through another with that person's authority. For each Dedicator the Work
        is the material to which that person has applied it. This Dedication
        operates severally. Failure of one Dedicator's act does not affect
-       another's. Neither succession to a Dedicator nor inclusion in Section 7.2
-       makes a person a Dedicator.
+       another's. Succession or coverage under Section 7.2 alone does not make
+       anyone a Dedicator.
 
   1.4  "You" means every person or automated system, whether or not exercising a
        permission given here. Each permission an automated system exercises
