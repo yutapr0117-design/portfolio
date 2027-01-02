@@ -277,9 +277,10 @@ def misplaced_rows(licenses: Path, version: str) -> list[str]:
 def rows(text: str) -> list[dict[str, str]]:
     out = []
     for line in text.splitlines():
-        if not re.match(r"^\| LH-\d+ \|", line):
+        if not re.match(r"^ {0,3}\|[ \t]*LH-\d+[ \t]*\|", line):
             continue
-        cells = [c.strip() for c in line.strip().strip("|").split(" | ")]
+        # GFM の表はセルの両端の空白を除く。欄内の \| は区切りにしない。
+        cells = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip()[1:].removesuffix("|"))]
         if len(cells) != len(COLUMNS):
             out.append({"LH": cells[0], "_bad": f"列の数 {len(cells)} (期待 {len(COLUMNS)})"})
             continue
@@ -852,6 +853,13 @@ def selftest_errors() -> list[str]:
             or exhausted_status(named("raw-sha=cccccccc"), good)[0] \
             or exhausted_status(named("raw-sha256=zz"), good)[0]:
         errs.append("開示の読みの印の名前つきの sha (raw で照らす・body は照らさない・読めない名前と崩れた形で止める)")
+    # 末尾の確認済み 2 回も開示の印も、表の空白だけで未解決行を消してはならない。
+    for row in ("|  LH-8 | L1 | 9.3 | x | y | 全般 | — | — | 開いている |",
+                r"  |LH-8|L1|9.3|x\|z|y|全般|—|—|開いている|"):
+        if any(ledger_counts(base + row)[-1] != 1 or exhausted_status(base + row, good)[0]
+               for base in (zero, disc)):
+            errs.append(f"表の空白で未解決行が消える: {row}")
+            break
     if summary(head + ok) != "7 行 —— 開いている 2 / 閉じた 3 / 残る（政策で残す） 1 / 残る（語で閉じない） 1（型: L1 4 / L2 1 / L4 2）":
         errs.append(f"数え: {summary(head + ok)}")
     errs += entrance_selftest_errors()  # 入口の数の文 (議題 82・2026-12-05)
@@ -884,7 +892,7 @@ if __name__ == "__main__":
         e = selftest_errors()
         for x in e:
             print(x, file=sys.stderr)
-        print(f"legal-holes self-test: {30 - len(e)} passed / 30")
+        print(f"legal-holes self-test: {31 - len(e)} passed / 31")
         sys.exit(1 if e else 0)
     ok, msg = advisory(Path(__file__).resolve().parents[2])
     print(msg)
