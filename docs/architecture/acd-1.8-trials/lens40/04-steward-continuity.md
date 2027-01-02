@@ -1,5 +1,7 @@
 # ACD-1.8 trial: Stewardの継続性と将来版公開の権限境界
 
+**作成:** OpenAI Codex (ChatGPT) · AI-generated
+
 **状態:** 未採択のガバナンス検討。法的レビュー前。既存版の許諾を変更しない。
 
 ## 1. 問い
