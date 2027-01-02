@@ -603,10 +603,23 @@ def uncovered_law_clauses(clauses: dict[str, str], text: str) -> list[str]:
     return [k for k, v in clauses.items() if not k.startswith("1.") and LAW_WORDS.search(v) and k not in cov]
 
 
+def _state_counts(rs: list[dict[str, str]]) -> Counter[str]:
+    """状態の語が不正なら未解決に数える。行番号と不正な語は problems が示す。"""
+    counts: Counter[str] = Counter()
+    for r in rs:
+        m = STATE.match(r["状態"])
+        if m and m.group(1):
+            counts["残る（政策）" if m.group(1) == "政策で残す" else "残る（語で閉じない）"] += 1
+        elif m and m.group(2):
+            counts["閉じた"] += 1
+        else:
+            counts["開いている"] += 1
+    return counts
+
+
 def summary(text: str) -> str:
     rs = [r for r in rows(text) if "_bad" not in r]
-    st = Counter(("閉じた" if r["状態"].startswith("閉じた") else "残る（政策）" if r["状態"].startswith("残る（政策")
-                  else "残る（語で閉じない）" if r["状態"].startswith("残る（語で") else "開いている") for r in rs)
+    st = _state_counts(rs)
     kinds = Counter(r["型"] for r in rs)
     return (f"{len(rs)} 行 —— 開いている {st['開いている']} / 閉じた {st['閉じた']} / 残る（政策で残す） {st['残る（政策）']} / "
             f"残る（語で閉じない） {st['残る（語で閉じない）']}（型: "
@@ -629,9 +642,8 @@ def _n(s: str) -> int:
 def ledger_counts(text: str) -> tuple[int, int, int, int]:
     """(行, 閉じた, 残る〔政策で残す + 語で閉じない〕, 開いている)。入口は残るを分けない (ドシエ・議題 82 の後)。"""
     rs = [r for r in rows(text) if "_bad" not in r]
-    closed = sum(1 for r in rs if r["状態"].startswith("閉じた"))
-    left = sum(1 for r in rs if r["状態"].startswith("残る"))
-    return len(rs), closed, left, len(rs) - closed - left
+    st = _state_counts(rs)
+    return len(rs), st["閉じた"], st["残る（政策）"] + st["残る（語で閉じない）"], st["開いている"]
 
 
 def entrance_sites(root: Path, today: str | None = None) -> tuple[list[dict], list[str]]:
@@ -866,6 +878,13 @@ def selftest_errors() -> list[str]:
         _g.run(_t, out=lambda s: None)
     if _g.failures or not _g.tries:
         errs.append("state_ok の doctest が外れた (状態の語の形・1.7 草案・§N / TN)")
+    # 9 列がそろっていても、状態の先頭だけで未解決 0 にしない。通常と開示の両方を照らす。
+    for state in ("閉じた？", "残る", "残る（政策で残す: ）", "閉じた（効果が 1 つに決まる）要再検討"):
+        for base in (zero, disc):
+            bad_state = base.replace("| 閉じた（効果が 1 つに決まる） |", f"| {state} |", 1)
+            if ledger_counts(bad_state) != (7, 4, 2, 1) or "開いている 1 / 閉じた 4" not in summary(bad_state) \
+                    or exhausted_status(bad_state, good)[0]:
+                errs.append(f"状態の語が不正な行を未解決に数えない: {state}")
     _h = doctest.DocTestRunner(verbose=False)  # 続きの冊に置いた前の冊の行への注 (議題 154・2026-12-23)
     for _fn in (ledger_notes, note_mark):
         for _t in doctest.DocTestFinder().find(_fn, _fn.__name__, globs={_fn.__name__: _fn, "Path": Path}):
