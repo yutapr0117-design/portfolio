@@ -99,6 +99,12 @@ def check_headers(part) -> None:
     for name in ("Content-Type", "Content-Disposition", "Content-Transfer-Encoding", "MIME-Version"):
         if len(part.get_all(name, [])) > 1:
             raise Stop("MIME の判定用 header が重複しています")
+    if part.get_content_maintype() == "multipart":
+        # RFC 2046 §5.1.1。get_boundary() は末尾の空白を除くため、
+        # その補正でしか添付が見つからない場合を宣言値で検出する。
+        boundary = part["Content-Type"].params.get("boundary", "")
+        if boundary.endswith(" ") or not re.fullmatch(r"[A-Za-z0-9'()+_,./:=? -]{1,70}", boundary):
+            raise Stop("multipart の boundary が RFC 2046 §5.1.1 の形式に合いません")
     if part.defects or any(getattr(value, "defects", ()) for _key, value in part.items()):
         raise Stop("MIME parser が構造または header の不備を検出しました")
     # get_filename() は disposition を優先する。もう一方の別名・別版を隠さない。
@@ -328,6 +334,13 @@ def self_test() -> int:
         ("RFC2231 invalid percent", mixed([part(disposition="attachment; filename*=utf-8''ACD%ZZ.txt")]), False),
         ("RFC2231 unknown charset", mixed([part(disposition="attachment; filename*=bogus''ACD-9.9.txt")]), False),
         ("RFC2231 invalid UTF8", mixed([part(disposition="attachment; filename*=utf-8''%FF.txt")]), False),
+        ("boundary trailing space", good.replace(b'boundary="fixture"', b'boundary="fixture "'), False),
+        ("nested boundary trailing space", mixed([good.replace(b'boundary="fixture"', b'boundary="fixture "')],
+                                                 boundary="outer"), False),
+        ("boundary invalid character", mixed([prose, part()], boundary="a@b"), False),
+        ("boundary too long", mixed([prose, part()], boundary="x" * 71), False),
+        ("boundary maximum", mixed([prose, part()], boundary="x" * 70), True),
+        ("boundary internal space and punctuation", mixed([prose, part()], boundary="a b'()+_,-./:=?"), True),
         ("missing close boundary", good.removesuffix(b"--fixture--\r\n"), False),
         ("missing start boundary", good.replace(b'boundary="fixture"', b'boundary="absent"'), False),
         ("empty", b"", False),
