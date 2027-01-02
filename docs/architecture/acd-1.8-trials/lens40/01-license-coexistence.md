@@ -1,5 +1,7 @@
 # ACD-1.8 trial: 既存OSSライセンスとの共存
 
+**作成:** OpenAI Codex (ChatGPT) · AI-generated
+
 **状態:** 未採択の検討資料。法的レビュー前。ACD-1.8の規範本文は変更しない。
 
 ## 1. 問い
